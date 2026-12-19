@@ -32,6 +32,12 @@ A new made-up number is a move its pull request explains, as a moved replay numb
 The ledger cannot see a bound with no limit word in its name, such as a literal in a condition, a retry count or a task's demand on a computer.
 The weekly audit reads the week's changes for those.
 
+## A crewmate's git
+
+A crewmate's git reaches a code host through the app's git endpoint (`docs/forge.md`, "Crew git through the app"), which refuses only on a typed fact or the person's consent, and says what passes.
+A push to the default branch or a working branch waits for the merge card, a tag for a write the person approves, and another task's branch for a new branch or the app's open change; every other branch the task owns passes, and fetches pass as before.
+The endpoint never judges what a push holds.
+
 ## The override counts
 
 The captain's words pass a soft hold through one recorded override (`docs/delivery-rigor.md`, "The holds").
@@ -105,10 +111,13 @@ One with no project runs in an empty folder of its own, `crewmates/<taskId>/read
 
 - Its session is fenced (`SessionSpec.fenced`): no shell, no file change and no browser, on both kinds of model session; its one way onto the web is `web_read` (below).
   Pi serves only its read, grep and ls tools (`fencedPiReadTools`): read and ls check every path they open, and grep checks its search root and leaves the files beneath it to ripgrep, which follows no links out of it.
+  Read also checks the path it sniffs for a picture's type, so it returns a picture in the working copy as an image, as Pi's own read does, never as its bytes in text.
   It leaves out find, which runs its own search program unasked, and stages no runbook or personal skills, which sit outside the working copy.
   Claude serves only Read, Grep and Glob, and a gate before each call refuses a path outside the working copy (`claudeFenceHook`); no skill is staged, since a plugin can bring hooks and servers of its own.
   A path's links are followed before the check, and a `~` path is refused whole (`outsideWorkingCopy`, `src/core/session/fencedReads.ts`).
 - None of the app's shell commands reach it, so it has no browser, and it gets no task reads, no knowledge, no programs and no workflow logs or artifacts: those would bring outside words in unfenced, or reach past its project.
+  It is told so, and asks the first mate with `needs_firstmate` for each of the captain's facts it needs before asking the captain; the report wake carries the first mate's half (`READER_FACTS_WORDS`, `src/core/orchestrator/reportWakes.ts`): search saved knowledge, start a read-only crewmate on a project that may hold the rest, and steer the reader with each fact found, with its value and where, or not found.
+  Only facts not found, and what only the captain can confirm, reach its card.
 - It reaches the captain's integrations through two typed tools, `integrations` and `use_integration` (`READER_INTEGRATIONS_TOOL`, `READER_USE_INTEGRATION_TOOL`), under the same rules as every task (`IntegrationsService.forReader`), with three of its own ("A reader's integrations" in `docs/integrations.md`).
 - `github_read` reaches only its own project, through the project's own sign-in, and a reader with no project is refused every read and write there before any sign-in is chosen, never falling back to the github.com sign-in an ordinary task with no project uses; and every answer comes fenced whole under its host's label, `github-data`, `gitlab-data` or `bitbucket-data` (`readerFenceLabel`), the way Google's words are (`docs/integrations.md`, "Data from outside"), with a fresh fence each read.
   Fencing the whole answer, not only the words of authors who cannot write to the project, keeps the host from judging who is trusted.
@@ -118,7 +127,8 @@ One with no project runs in an empty folder of its own, `crewmates/<taskId>/read
 - It writes no file, so its instructions name no evidence, temporary or card body folder: its card bodies go inline.
   It can never open an email's attachment or any other file an integration saves, and the first mate's `unsafe_data_reader` parameter says so, so a request that needs one starts an ordinary task.
 - Each of its cards carries one line, drawn by the app from its task's shape, saying it reads words anyone can write, so a link or request there may come from a stranger (`Card.unsafeData`).
-- It runs only on this computer: another computer's host rebuilds a session with the whole coding set, so the placement keeps it home (`runsOnlyHere`) and a placed session refuses a fenced spec.
+- It runs on a computer that runs work only when that computer lists the `fenced-reader` contract change: the home sends its spec `fenced` there, that computer's own session factories build the same fence, its shell grants none of the app's commands, and its `integrations`, `use_integration` and `web_read` are asked of the home, which answers them under the reader's rules and fences (`inf:work:reader-integrations`, `inf:work:reader-use-integration`, `inf:work:web-read`).
+  Placement keeps it on this computer when it has no project, since only this computer gives it the empty folder (`TaskPlacement.runsOnlyHere`), when its Runs on names a computer without that change, and under Automatic, which never compares computers for it (`TaskPlacement.runsOnFor`); an open of a fenced spec on such a computer, once it is in reach, is refused as behind (`PlacedOpens.open`, `askedSpec`).
 
 ### Web pages
 
@@ -154,6 +164,10 @@ What it says reaches the first mate between `reader-data` marks (`src/core/orche
   That split rests on the frame's own report, so a reader's card carries no script, which could set a field or rewrite the answers the frame sends (`CrewmateCards.crewmateCardWrite`).
 - A card's saved words are marked the same way on every read: the fence is a keyed digest under a secret the process draws once (`readerSavedAnswer`), so the context, which sends only what changed, leaves an unchanged reader card out, and the by-key read still shows a body its newest card and closing choice share once.
 - Its report refuses `recovery_ways`, `work_wait`, `result` and `check_back`, and a reader takes no `result_schema`: each is free text the host would pass on unmarked, so what it would say goes in the report's own words.
+
+The marks and their reminders speak to agents, so the captain's screens show the reader's words alone.
+Every read the home serves them - the board and its pushes, a key lookup, a search and the record with its Activity and timeline, which the Mac, both phones, other computers and the captain's `infinitary-axi` draw - takes the `reader-data` marks and reminders out (`withoutReaderMarksIn`, `withoutFences` in `src/shared/outsideData.ts`), while the saved record and every agent read keep them.
+The timeline takes them out before it cuts a summary to its first line, so a follow-up's filing line names why rather than the first reminder.
 
 ### A reader's offer rows
 

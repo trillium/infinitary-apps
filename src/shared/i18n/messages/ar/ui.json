@@ -1,5 +1,14 @@
 {
   "uiButtonPending": "جارٍ العمل...",
+  "uiCallConnecting": "جارٍ الاتصال…",
+  "uiCallControls": "مكالمة مع نائب القبطان",
+  "uiCallEnd": "إنهاء المكالمة",
+  "uiCallMute": "كتم الصوت",
+  "uiCallMuted": "الصوت مكتوم",
+  "uiCallMutedKey": "الصوت مكتوم · {key} الأيمن يفتح الميكروفون",
+  "uiCallSpoken": "قيلت في مكالمة",
+  "uiCallStart": "الاتصال بنائب القبطان",
+  "uiCallUnmute": "إلغاء كتم الصوت",
   "uiCardFind": "البحث في هذه البطاقة",
   "uiCardFindClose": "إغلاق البحث",
   "uiCardFindCount": "{current} من {total}",
@@ -42,6 +51,7 @@
   "uiCardPutEveryCardAsideRest": "وضع كل البطاقات جانبًا · كلٌّ منها ينتظر في المهام ويعود عندما يتغيّر",
   "uiCardRestore": "استعادة البطاقة",
   "uiCardSnoozedUntil": "مؤجلة حتى {when}",
+  "uiCardStackMarkShownRead": "وضع علامة مقروءة على هذه البطاقة",
   "uiCardStackNew": {
     "plural": "count",
     "zero": "{count} جديدة",
@@ -91,6 +101,7 @@
   "uiPictureViewerPicturesFrom": "صور من {title}",
   "uiPictureViewerPlay": "تشغيل",
   "uiPictureViewerPrevious": "الصورة السابقة",
+  "uiPictureViewerRemove": "إزالة من الرسالة",
   "uiPictureViewerReplay": "إعادة التشغيل",
   "uiPictureViewerSaveFailed": "تعذّر حفظ الصورة",
   "uiPictureViewerSaveToDownloads": "حفظ في التنزيلات",
@@ -186,6 +197,15 @@
   },
   "uiTaskResourceRunHigh": "أولوية عالية",
   "uiTaskResourceRunLow": "أولوية منخفضة",
+  "uiTaskResourceRunProgramEnded": {
+    "plural": "processes",
+    "zero": "انتهى البرنامج على {computer} · بقيت {processes} عملية",
+    "one": "انتهى البرنامج على {computer} · بقيت عملية واحدة",
+    "two": "انتهى البرنامج على {computer} · بقيت عمليتان",
+    "few": "انتهى البرنامج على {computer} · بقيت {processes} عمليات",
+    "many": "انتهى البرنامج على {computer} · بقيت {processes} عملية",
+    "other": "انتهى البرنامج على {computer} · بقيت {processes} عملية"
+  },
   "uiTaskResourceRunUnavailable": "حالة التشغيل غير متاحة على {computer}",
   "uiTaskResourceRunUrgent": "عاجلة",
   "uiTaskResourceRunWaited": {

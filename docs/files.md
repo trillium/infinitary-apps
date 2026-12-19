@@ -49,7 +49,7 @@ The home keeps the one `FileRouter` (`src/core/files/fileRouter.ts`), composed b
 
 - A file on the home is set aside there.
 - A file on a computer that runs work is set aside there by the order `inf:files:snapshot`, read piece by piece with `inf:files:read` into the home's `file-reach/fetched/`, checked against its sha256, and let go with `inf:files:release`.
-- The checked copy is delivered into the task's hand-over folder on the computer it runs on (`CrewSessions.deliverHandover`): a copy on the home, or the `inf:session:source-file` order with `into: handover` on a computer that runs work.
+- `CrewSessions.deliverHandover` calls `CrewHandover` to deliver the checked copy into the task's hand-over folder on the computer it runs on: a copy on the home, or the `inf:session:source-file` order with `into: handover` on a computer that runs work.
 
 A task on a computer that runs work asks the home through its task channel there, with the work requests `inf:work:files` (the computers and a listing) and `inf:work:copy-file` (a copy).
 A copy between two computers that run work goes through the home: read from one and delivered to the other.
@@ -112,7 +112,7 @@ A copy cut off by a lost connection answers that the copy may already be in the 
 - `src/core/files/fileReachLocks.integration.test.ts`: the app's own process, holding a record open as the app does, copies its database, log and shared memory through the real set-aside process, and keeps reading and writing after a fresh program opens the record while it writes; and a refusal and a file whole through that process.
 - `src/main/host/helperProcess.integration.test.ts`: a stand-in for the app run by the real Electron binary, asking before Electron is ready, as a work run on a Mac nobody is logged in to always does, sets files aside whole at once through the work run's own spawner, each in a copy of the app's own program that ends once stopped, and hears an empty file's refusal in its own words.
 - `src/core/files/fileRouter.test.ts`: the home's side over real readers on scratch homes - the computers' rows, a copy from a computer that runs work into a home task's hand-over folder with its record line, the home's database copied for a task elsewhere, every refusal copying nothing, a copy that did not arrive whole delivering nothing, and a computer that runs as another user on this Mac refused a home file only the captain can read and the captain's private folders, while a task on another computer copies the same file.
-- `src/core/devices/pairing.test.ts`, "finds whether a computer listed before that runs on this Mac from where it dials now".
+- `src/core/devices/pairingRecords.test.ts`, "finds whether a computer listed before that runs on this Mac from where it dials now".
 - `src/core/axi/channel.test.ts`, "the infinitary-files-axi command": the real launcher and command process reaching only the granted task's files, and a copy kept past the shell's limit and read with the next look.
 - `src/core/pi/piResources.crewmate.test.ts`: the computers paragraph names the command once the shell has it.
 - `src/core/files/cardFileSave.test.ts`: a card's file kept once at 0600 and reused by a later version, the refusals, a Save of the home's copy whole and checked into Downloads, a save that never writes over a file, a copy on a computer that runs work read only on Save and let go after the last piece, and a changed or missing copy saving nothing.

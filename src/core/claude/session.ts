@@ -257,7 +257,10 @@ export function createClaudeSessionFactory(deps: ClaudeSessionDeps): SessionFact
       // The machine's own client (F14): a session whose client is gone or too
       // old fails its open with the client's sentence, as any attach does.
       await refuseMissingClient(deps, env);
-      await assertClaudeWorkSettings(deps.resolveWorkSettings);
+      await assertClaudeWorkSettings(
+        deps.resolveWorkSettings,
+        configDirFor(deps, binding.accountId),
+      );
       // A missing token file refuses the open before a lease is taken.
       await readHandedToken(deps.setupToken, binding.accountId);
       if (spec.shape.turns === "rolling" && clock) {

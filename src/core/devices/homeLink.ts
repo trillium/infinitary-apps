@@ -35,6 +35,7 @@ import {
 } from "@shared/devices";
 import { HOME_MOVED_LIVE, type HomeMoved, homeMovedSchema } from "@shared/homeMove";
 import { type CoreInvokeChannel, invokeContract, PROTOCOL_VERSION, VIEW_FLOOR } from "@shared/ipc";
+import type { LocalYesRefusalShape } from "@shared/localYes";
 import {
   HOME_ROUTES_LIVE,
   homeRoutesSchema,
@@ -55,6 +56,7 @@ import { type LocalDoorRun, localDoorRunOf } from "../connection/localDoor";
 import { packInvokeFrames, STAGED_CHANNELS } from "../connection/stagedText";
 import { interactionId } from "../interactionTrail/scope";
 import { thisDeviceSystem } from "../platform";
+import { localYesRefusalOf } from "../policy/localYes";
 import { dialHome } from "./dial";
 import { FIRST_HOME_NUMBER, type HeardTakeOver } from "./homeNumber";
 import { keptRoutes } from "./reachAnother";
@@ -107,6 +109,8 @@ export type HomeLinkState = {
   readonly access: ContractAccess | null;
   /** The contract version the home speaks, from the newest welcome. */
   readonly homeVersion: string | null;
+  /** The home's own app version, from the newest welcome that carried one (`local-yes`). */
+  readonly homeAppVersion?: string | null;
   /**
    * The contract changes the home listed by name in the newest welcome
    * (`changes`, src/core/connection/contractChanges.ts): none when it listed
@@ -151,6 +155,21 @@ export type HomeLinkState = {
    * Absent until one answered.
    */
   readonly twoHomes?: { readonly name: string | null };
+};
+
+/** What one welcome said that a device keeps on its grant (`HomeLinkOptions.onWelcome`). */
+export type WelcomeSaid = {
+  /**
+   * Where the home answered and the other addresses it offered, as the link
+   * dials them from now on (`onRoutes`): told at every welcome, changed or
+   * not, so a device whose earlier write failed keeps them now. Null for a
+   * grant that reaches its home only through the home's SSH.
+   */
+  readonly routes: { at: string; also: string[] } | null;
+  /** The home's own name; null when this welcome did not say it. */
+  readonly name: string | null;
+  /** Whether the device runs on the home's own Mac; null when this welcome did not say it. */
+  readonly onHomeMac: boolean | null;
 };
 
 /** A request the device could not put to the home: it is out of reach, or it went mid-request. */
@@ -224,6 +243,13 @@ export type HomeLinkOptions = {
    */
   systemPackage?: () => boolean;
   canKeepCopy?: () => Promise<boolean>;
+  /**
+   * Its system package's own updater runs here with no password
+   * (docs/linux-packages.md, "Updates with no password"): read at each
+   * hello, which then says no `systemPackage`, so the home updates it by
+   * itself with the update order, as it does a computer that keeps its own copy.
+   */
+  updatesItself?: () => Promise<boolean>;
   keepsOwnCopy?: () => boolean;
   /**
    * Which system package it runs from (`package-install-order`), said beside
@@ -244,7 +270,8 @@ export type HomeLinkOptions = {
    * Opens the WebSocket; `dialHome` unless a test stands in its own. It is
    * told the grant's addresses as they stand, and tells `reached` the
    * address that answered when it is not the grant's `at`. `signal` ends a
-   * dial still under way, as when `reachAt` gives it another address.
+   * dial still under way, as when `reachAt` gives it another address or the
+   * link closes.
    */
   dial?: (
     grant: DeviceGrant,
@@ -254,9 +281,21 @@ export type HomeLinkOptions = {
   /**
    * The addresses the home offered and the one that answered, once a welcome
    * makes them differ from the grant's (docs/devices.md, "Finding the home
-   * again"): the next dial tries them, and the device keeps them on its grant.
+   * again"), or a move's, or the home's own between welcomes: the next dial
+   * tries them, and the device keeps them on its grant. A device with
+   * `onWelcome` hears a welcome's there instead.
    */
   onRoutes?: (routes: { at: string; also: string[] }) => void;
+  /**
+   * What each welcome said that the device keeps, told once per welcome
+   * before the state it changes. Given, a welcome's routes come only here,
+   * so a device keeps them with the home's name and where it runs in one
+   * write: Windows refuses to replace a file another program holds open, as
+   * one may right after the write before (docs/windows.md, "Joining another
+   * computer"). A move's routes, and those the home says between welcomes,
+   * still come to `onRoutes`.
+   */
+  onWelcome?: (said: WelcomeSaid) => void;
   /**
    * Every push the home numbers, in order, replayed ones included:
    * `replayed` for one a welcome sent again because the device missed it.
@@ -318,10 +357,12 @@ export type HomeLinkOptions = {
    * new addresses and number were taken, before the device dials there.
    */
   onMoved?: (moved: HomeMoved) => void;
+  /** The destination's worker alone can confirm the same home installed beside it. */
+  movedHere?: (moved: HomeMoved) => DeviceGrant | null;
   now?: () => number;
   /** Waits between attempts while the home is out of reach; the last repeats. */
   retryMs?: readonly number[];
-  /** How often the device pings the home; a ping unanswered by the next one drops it. */
+  /** How often the device pings the home; nothing arriving from one ping to the next drops it. */
   pingMs?: number;
   /** How long the WebSocket upgrade and welcome may take after the pinned TLS dial. */
   welcomeTimeoutMs?: number;
@@ -398,6 +439,7 @@ export class HomeLink {
     contact: "reaching",
     access: null,
     homeVersion: null,
+    homeAppVersion: null,
     homeChanges: null,
     name: null,
     takesWork: null,
@@ -484,8 +526,19 @@ export class HomeLink {
     return this.open ? { welcome: this.welcomes, run: localDoorRunOf(this.open) } : null;
   }
 
+  private stopOnAbort: (() => void) | undefined;
+
   /** Starts dialing; it keeps dialing until it is closed or the home removes the device. */
-  start(): void {
+  start(signal?: AbortSignal): void {
+    if (signal?.aborted) {
+      this.close(true);
+      return;
+    }
+    if (signal && !this.stopOnAbort && !this.stopped) {
+      const abort = () => this.close(true);
+      signal.addEventListener("abort", abort, { once: true });
+      this.stopOnAbort = () => signal.removeEventListener("abort", abort);
+    }
     if (this.stopped || this.attempting || this.open) return;
     void this.attempt();
   }
@@ -580,15 +633,22 @@ export class HomeLink {
     return heard;
   }
 
-  close(): void {
+  close(immediately = false): void {
     if (this.stopped) return;
+    this.stopOnAbort?.();
+    this.stopOnAbort = undefined;
     this.stopped = true;
     if (this.retryTimer) clearTimeout(this.retryTimer);
+    // A dial under way may be listening for the home on the local network
+    // through a dns-sd or avahi-browse run; ending the dial stops that run
+    // with the link, so none outlives an app that quit mid-dial.
+    this.dialing?.abort();
     const socket = this.socket;
     this.socket = null;
     this.open = null;
     try {
-      socket?.close(1000, "closing");
+      if (immediately) socket?.terminate();
+      else socket?.close(1000, "closing");
     } catch {
       socket?.terminate();
     }
@@ -655,7 +715,9 @@ export class HomeLink {
       let older = false;
       let second: Ending["second"];
       let refusedStatus: number | undefined;
-      let answered = true;
+      // The socket under the WebSocket, whose count of bytes read says the
+      // home is still heard before a whole message of it is.
+      let wire: { readonly bytesRead: number } | undefined;
       // A connection that skipped a push number hands on nothing after it.
       let holed = false;
       // A long frame comes as parts when this hello listed `frame-parts`.
@@ -666,11 +728,23 @@ export class HomeLink {
       }, this.welcomeTimeoutMs);
       // The close that follows an error is what ends the attempt.
       socket.on("error", () => {});
+      socket.once("upgrade", (response) => {
+        wire = response.socket;
+      });
       socket.once("unexpected-response", (_request, response) => {
         refusedStatus = response.statusCode ?? 0;
         socket.terminate();
       });
       socket.once("open", () => {
+        // Read once the connection is open, never before each dial: it asks
+        // sudo, which a home out of reach would have asked every few seconds.
+        void (this.options.updatesItself?.().catch(() => false) ?? Promise.resolve(false)).then(
+          (updatesItself) => {
+            if (socket.readyState === socket.OPEN) sendHello(updatesItself);
+          },
+        );
+      });
+      const sendHello = (updatesItself: boolean) => {
         const changes = this.options.changes ?? CONTRACT_CHANGES.names;
         socket.send(
           JSON.stringify({
@@ -678,8 +752,8 @@ export class HomeLink {
             protocolVersion: this.protocolVersion,
             ...(this.options.appVersion ? { appVersion: this.options.appVersion } : {}),
             ...failedUpdateOf(this.options.failedUpdate),
-            ...systemPackageSaid(this.options),
-            ...(canKeepCopy ? { canKeepCopy: true } : {}),
+            ...(updatesItself ? {} : systemPackageSaid(this.options)),
+            ...(canKeepCopy && !updatesItself ? { canKeepCopy: true } : {}),
             ...(this.options.keepsOwnCopy?.() ? { keepsOwnCopy: true } : {}),
             ...(this.options.build ? { build: this.options.build } : {}),
             ...(this.cursor ? { cursor: this.cursor } : {}),
@@ -697,14 +771,11 @@ export class HomeLink {
             ...changeLists(changes),
           }),
         );
-      });
+      };
       const heard = () => {
         this.lastHeard = this.now();
       };
-      socket.on("pong", () => {
-        answered = true;
-        heard();
-      });
+      socket.on("pong", heard);
       socket.on("ping", heard);
       socket.on("message", (raw: unknown, isBinary: boolean) => {
         if (isBinary || holed) return;
@@ -741,12 +812,15 @@ export class HomeLink {
           welcomed = true;
           clearTimeout(timer);
           this.welcome(socket, frame);
+          let read: number | undefined;
           heartbeat = setInterval(() => {
-            if (!answered) {
+            // The pong to the last ping waits behind what the home had sent
+            // when the link slowed, so bytes still arriving count as its answer.
+            if (wire?.bytesRead === read) {
               socket.terminate();
               return;
             }
-            answered = false;
+            read = wire?.bytesRead;
             try {
               socket.ping();
             } catch {
@@ -865,7 +939,7 @@ export class HomeLink {
     this.welcomes += 1;
     this.heardNumber(frame.homeNumber ?? FIRST_HOME_NUMBER);
     this.heardTakeOverOf(frame);
-    this.followRoutes(frame.addresses);
+    this.followWelcome(frame);
     const second = this.secondToTell;
     if (second && (frame.changes ?? []).includes(STANDBY_TAKE_OVER_CHANGE)) {
       this.secondToTell = null;
@@ -883,6 +957,7 @@ export class HomeLink {
       contact: "in-reach",
       access: frame.access,
       homeVersion: frame.protocolVersion,
+      homeAppVersion: frame.appVersion ?? null,
       homeChanges: sameNames(frame.changes ?? [], this.current.homeChanges),
       name: frame.name ?? this.current.name,
       takesWork: frame.takesWork ?? null,
@@ -919,15 +994,43 @@ export class HomeLink {
   }
 
   /**
-   * Keeps every address the home offers in this welcome, after the one that
-   * answered, so the next dial finds it wherever it is still listening.
+   * Keeps every address the home offers, after the one that answered, so
+   * the next dial finds it wherever it is still listening: the routes, when
+   * they changed.
    */
-  private followRoutes(offered: readonly string[] | undefined): void {
+  private takeRoutes(
+    offered: readonly string[] | undefined,
+  ): { at: string; also: string[] } | null {
     const routes = grantRoutes(this.grant, this.reachedAt, offered);
+    if (routes) this.grant = { ...this.grant, at: routes.at, also: routes.also };
+    return routes;
+  }
+
+  /** The home's addresses, said between welcomes, told to the device when they changed. */
+  private followRoutes(offered: readonly string[] | undefined): void {
+    const routes = this.takeRoutes(offered);
     if (!routes) return;
-    this.grant = { ...this.grant, at: routes.at, also: routes.also };
     try {
       this.options.onRoutes?.(routes);
+    } catch {
+      // Kept for this run all the same; the next welcome tells it again.
+    }
+  }
+
+  /** A welcome's addresses taken, and what it said that the device keeps told to it. */
+  private followWelcome(frame: Extract<HomeFrame, { t: "welcome" }>): void {
+    const routes = this.takeRoutes(frame.addresses);
+    try {
+      if (this.options.onWelcome)
+        this.options.onWelcome({
+          routes:
+            this.grant.via === "ssh"
+              ? null
+              : { at: this.grant.at, also: [...(this.grant.also ?? [])] },
+          name: frame.name ?? null,
+          onHomeMac: frame.onHomeMac ?? null,
+        });
+      else if (routes) this.options.onRoutes?.(routes);
     } catch {
       // Kept for this run all the same; the next welcome tells it again.
     }
@@ -1083,7 +1186,11 @@ export class HomeLink {
     const moved = read.data;
     this.heardNumber(moved.homeNumber);
     const [at, ...also] = moved.addresses;
-    if (at && this.grant.via !== "ssh") {
+    const local = moved.to === this.grant.deviceId && this.options.movedHere?.(moved);
+    if (local) {
+      this.grant = local;
+      this.reachedAt = local.at;
+    } else if (at && this.grant.via !== "ssh") {
       this.grant = { ...this.grant, at, also };
       this.reachedAt = at;
       try {
@@ -1116,13 +1223,21 @@ export class HomeLink {
     socket: WebSocket,
     frame: Extract<HomeFrame, { t: "invoke" }>,
   ): Promise<void> {
-    let outcome: { ok: true; value: unknown } | { ok: false; error: string };
+    let outcome:
+      | { ok: true; value: unknown }
+      | { ok: false; error: string; refusal?: LocalYesRefusalShape };
     try {
       if (!this.options.onInvoke)
         throw new Error(`${frame.channel} is not a request this device answers.`);
       outcome = { ok: true, value: await this.options.onInvoke(frame.channel, frame.args) };
     } catch (error) {
-      outcome = { ok: false, error: error instanceof Error ? error.message : String(error) };
+      // A wait for this computer's own person is typed, so the home reads it by its kind (`local-yes`).
+      const refusal = localYesRefusalOf(error);
+      outcome = {
+        ok: false,
+        error: error instanceof Error ? error.message : String(error),
+        ...(refusal ? { refusal: refusal.refusal } : {}),
+      };
     }
     // An answer for a connection that went is dropped: the home asks again.
     if (socket.readyState !== socket.OPEN) return;
@@ -1298,6 +1413,7 @@ export class HomeLink {
       next.contact === this.current.contact &&
       next.access === this.current.access &&
       next.homeVersion === this.current.homeVersion &&
+      (next.homeAppVersion ?? null) === (this.current.homeAppVersion ?? null) &&
       next.homeChanges === this.current.homeChanges &&
       next.name === this.current.name &&
       next.takesWork === this.current.takesWork &&

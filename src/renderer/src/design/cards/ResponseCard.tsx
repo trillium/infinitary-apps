@@ -54,8 +54,8 @@ export type ResponseCardProps = {
    * answer"). Never cut short and never a control.
    */
   quick?: boolean;
-  /** Mono metadata line: relative time, crewmate ref. */
-  meta?: string;
+  /** A short author label keeps its place like a task key; a task title may truncate. */
+  meta?: string | { author: string };
   /**
    * Where its task runs, for a card from a task on a computer that runs
    * work ("on Mac mini"): read right after the meta line, which gives way to
@@ -260,7 +260,7 @@ export function ResponseCard({
   taskKey,
   reviewFinding,
   quick,
-  meta,
+  meta: metadata,
   place,
   model,
   actions,
@@ -286,6 +286,7 @@ export function ResponseCard({
   bodyStyle,
   bodyRef,
 }: ResponseCardProps) {
+  const meta = typeof metadata === "object" ? metadata.author : metadata;
   const k = cardKinds[kind] || cardKinds.note;
   // While the find field is open it stands where the meta line, the task's
   // key and the model chip were, so nothing under the head moves while the
@@ -448,9 +449,7 @@ export function ResponseCard({
                             <span
                               data-card-meta=""
                               style={{
-                                // Asks for no room and grows to its words: the
-                                // line breaks on what the rest needs.
-                                width: 0,
+                                width: typeof metadata === "object" ? "max-content" : 0,
                                 flexGrow: 1,
                                 maxWidth: "max-content",
                                 overflow: "hidden",

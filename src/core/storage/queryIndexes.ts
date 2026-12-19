@@ -11,10 +11,12 @@ import { RUN_EVENT, RUN_NUMBER, RUN_RULE } from "./runTasks";
 
 export { hasQueryIndex, indexedBy };
 
+import { savedWorkNote } from "./savedWork";
 import { UNFILED_CHAIN, UNRESOLVED_SEND } from "./taskDeliveryStore";
 import { COMPACTION_CANDIDATE } from "./taskEventCompaction";
-import { ORIGIN_EVENT, STOP_LINE } from "./taskEventStore";
+import { ORIGIN_EVENT } from "./taskEventStore";
 import { EVERY_STATUS, MISSING_INVARIANTS } from "./taskInvariants";
+import { STOP_LINE } from "./taskStopLine";
 
 /**
  * The tables optional query indexes span, paired with the column whose pages
@@ -94,7 +96,10 @@ const OBSOLETE_QUERY_INDEXES = ["task_contracts_issue"] as const;
  * refuses that read rather than walking every note of a running task
  * (INF-2341). The origin read names the origin index the same way, so the
  * open-message walk reads a task's asks and origin notes, never the rest
- * of its history (`listOriginEvents`, INF-6434).
+ * of its history (`listOriginEvents`, INF-6434). The escalation read names
+ * the escalation index, whose rows are the stronger-model moves alone: left
+ * to choose, SQLite seeks every event of the task's kinds index, and the
+ * open-message walk asks it of every task it reaches (`escalationRefs`).
  * The reference index seeks the tasks whose basis, retry or branch names
  * a task by its trimmed, upper-cased name, which the answer-delivery sweep
  * reads for every task a message covers (INF-2971).
@@ -126,6 +131,17 @@ const OBSOLETE_QUERY_INDEXES = ["task_contracts_issue"] as const;
  * The ended-order index holds what the card search tests every ended card
  * on, so it walks them newest first without reading past their bodies,
  * which come before the dates in the row (`selectEndedCards`).
+ * The waiting-run index holds only the automation deliveries still
+ * waiting, which the minute tick and each rule's due check read, and the
+ * run-inbox index seeks the run a served inbox row carries, which each
+ * first mate turn's end reads for every row it served (`noteDecision`).
+ * Both name their index with `INDEXED BY`: without them each read walked
+ * every kept run, and a run's columns sit after its long prompt, so the
+ * walk read every prompt from disk (INF-11576).
+ * The saved-work indexes hold only the notes naming a commit a closed
+ * task's work was saved as and the tasks that left a copy on another
+ * computer, which each launch reads to name again a save whose ref is gone
+ * (`savedWorkPage`), instead of every event of the record.
  *
  * `openCheckedDatabase(..., { deferQueryIndexes: true })` leaves missing or
  * changed indexes for `schedulePendingQueryIndexes` after the core runs, so
@@ -205,6 +221,11 @@ export const QUERY_INDEXES: readonly QueryIndexDefinition[] = [
     sql: "CREATE INDEX decisions_chosen_task_at ON decisions (kind, task_id, at DESC, id DESC) WHERE provider IS NOT NULL",
   },
   {
+    name: "decisions_account_pick",
+    table: "decisions",
+    sql: "CREATE INDEX decisions_account_pick ON decisions (account_id, at DESC) WHERE kind = 'account'",
+  },
+  {
     name: "decisions_routing_model_recent",
     table: "decisions",
     sql: "CREATE INDEX decisions_routing_model_recent ON decisions (provider, model, id DESC) WHERE kind = 'routing' AND provider IS NOT NULL",
@@ -213,6 +234,11 @@ export const QUERY_INDEXES: readonly QueryIndexDefinition[] = [
     name: "task_events_task_kind_at",
     table: "task_events",
     sql: "CREATE INDEX task_events_task_kind_at ON task_events (task_id, kind, at DESC, id DESC)",
+  },
+  {
+    name: "task_events_escalated",
+    table: "task_events",
+    sql: "CREATE INDEX task_events_escalated ON task_events (task_id, at, id) WHERE kind = 'escalated'",
   },
   {
     name: "task_events_firstmate_action",
@@ -252,12 +278,27 @@ export const QUERY_INDEXES: readonly QueryIndexDefinition[] = [
     sql: "CREATE INDEX schedule_runs_last_fire ON schedule_runs (schedule_id, id DESC, fired_at)",
   },
   {
+    name: "schedule_runs_waiting",
+    table: "schedule_runs",
+    sql: "CREATE INDEX schedule_runs_waiting ON schedule_runs (schedule_id, id) WHERE delivery = 'waiting'",
+  },
+  {
+    name: "schedule_runs_inbox",
+    table: "schedule_runs",
+    sql: "CREATE INDEX schedule_runs_inbox ON schedule_runs (inbox_id) WHERE inbox_id IS NOT NULL",
+  },
+  {
     name: "task_events_leftovers",
     table: "task_events",
     sql: `CREATE INDEX task_events_leftovers ON task_events (
       json_extract(data_json, '$.leftoversComputerId'), at, id
     ) WHERE kind = 'note'
       AND CASE WHEN json_valid(data_json) THEN json_extract(data_json, '$.leftoversUnresolved') END = 1`,
+  },
+  {
+    name: "task_events_saved_work",
+    table: "task_events",
+    sql: `CREATE INDEX task_events_saved_work ON task_events (id) WHERE ${savedWorkNote()}`,
   },
   {
     name: "task_permissions_unresolved_send",
@@ -365,6 +406,11 @@ export const QUERY_INDEXES: readonly QueryIndexDefinition[] = [
     table: "task_placement_requests",
     sql: "CREATE INDEX task_placement_requests_side_effect ON task_placement_requests (json_type(value_json, '$.side_effect'))",
   },
+  {
+    name: "task_placement_requests_away_copies",
+    table: "task_placement_requests",
+    sql: "CREATE INDEX task_placement_requests_away_copies ON task_placement_requests (json_type(value_json, '$.away_copies'))",
+  },
 ];
 
 function normalizeIndexSql(sql: string): string {
@@ -437,6 +483,8 @@ export type SchedulePendingQueryIndexesOptions = {
   /** Reads a table in chunks in a separate read-only process so pages are warm before `CREATE INDEX`. */
   warmTable?: (table: WarmableTable, afterRowid: number, limit: number) => Promise<number | null>;
   log?: (line: string) => void;
+  /** Every index that could be built is: a read that names one may run. Never called once cancelled. */
+  ready?: () => void;
 };
 
 /**
@@ -448,10 +496,11 @@ export type SchedulePendingQueryIndexesOptions = {
 export function schedulePendingQueryIndexes(
   options: SchedulePendingQueryIndexesOptions,
 ): () => void {
-  const { db, warmTable, log } = options;
+  const { db, warmTable, log, ready } = options;
   const pending = options.pending ?? findPendingQueryIndexes(db);
   if (pending.create.length === 0 && pending.drop.length === 0) {
     clearPendingQueryIndexes(db);
+    ready?.();
     return () => {};
   }
 
@@ -523,6 +572,7 @@ export function schedulePendingQueryIndexes(
       const warmPart = warmed ? `warmed ${warmMs} ms, ` : "";
       log?.(`[start] deferred query indexes (${built.join(", ")}): ${warmPart}built ${buildMs} ms`);
     }
+    ready?.();
   })();
 
   return () => {

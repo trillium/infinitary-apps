@@ -3,9 +3,9 @@ source:
   start:
     "ffd055e0083c7e6c"
   "#add-a-project":
-    "090669ea089c0625"
+    "c5bba8ab6df7d818"
   "#your-github-gitlab-or-bitbucket-sign-in":
-    "6c6452e7d2e1708f"
+    "8b807317fe0ac828"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -17,11 +17,11 @@ source:
   "#focus-on-one-project":
     "2972d5ea4b4ea0fb"
   "#how-changes-reach-your-project":
-    "7e170e250ea7e211"
+    "d37258f023b743b7"
   "#settings-from-a-projects-files":
-    "0a8db2ad1713381e"
+    "4ec23274f83c72d3"
   "#the-accounts-a-project-uses":
-    "a5e960276b4c3c6e"
+    "6b0171e915a198d4"
   "#remove-a-project":
     "075fb61057ceb150"
   "#next":
@@ -48,7 +48,8 @@ Puedes agregar un proyecto de dos formas.
 
 La fila **Agregar proyecto** tiene cuatro botones:
 
-1. **Carpeta en esta computadora** agrega una carpeta que ya tienes.
+1. **Carpeta en esta computadora** agrega una carpeta que ya tienes en la computadora donde vive tu primer oficial.
+   En una computadora que controla a tu primer oficial, la opción nombra la computadora de tu primer oficial, como **Carpeta en Mac mini**, y toma la ruta de la carpeta allí.
    Si la carpeta todavía no usa git, Infinitary inicia git ahí con una primera confirmación vacía.
 2. **Repositorio de GitHub**, **Repositorio de GitLab** o **Repositorio de Bitbucket** clona un proyecto desde donde se aloja.
    Elígelo en **Tus repositorios de GitHub**, usa **Buscar un repositorio** para buscar, o pega su enlace.
@@ -87,12 +88,12 @@ Los cambios de un proyecto de Bitbucket se ofrecen como solicitudes de incorpora
 La descripción de una solicitud de incorporación de cambios de Bitbucket lleva la historia como texto, y sus imágenes se quedan en la tarjeta.
 Un proyecto de Bitbucket también puede elegir solicitudes de incorporación de cambios por lotes, y sus fusiones siguen las estrategias y la cola de fusión que su rama principal tiene en bitbucket.org.
 En un proyecto de Bitbucket, tu tripulación también puede leer las canalizaciones del proyecto y el registro de un paso, poner un archivo de una versión en sus Descargas y despertarse con los comentarios nuevos en su solicitud de incorporación de cambios, igual que en GitHub y GitLab; Bitbucket no ofrece la descarga de los artefactos de una canalización.
-Tu inicio de sesión se queda en esta computadora.
+Tu inicio de sesión se queda en la computadora donde vive tu primer oficial.
 
 Si un inicio de sesión deja de funcionar, una tarjeta te pide que vuelvas a iniciar sesión.
 El trabajo que lo necesita espera hasta que lo hagas.
 
-En **Ajustes → Integraciones**, abre **Identidad de los commits** en una conexión de GitHub o GitLab para elegir el nombre y el correo de los nuevos commits de las tareas.
+En **Ajustes → Integraciones**, pulsa **Cambiar** en **Confirma como**, debajo de un inicio de sesión en el grupo de una computadora, para elegir el nombre y el correo de las nuevas confirmaciones de las tareas en esa computadora.
 Elige **Usar la configuración de Git** para mantener los valores predeterminados.
 Esto no cambia tu inicio de sesión ni los commits anteriores.
 
@@ -204,17 +205,9 @@ Los detalles de la tarea y su tarjeta de fusión nombran esa rama.
 
 - **solicitudes de incorporación de cambios**: cada cambio se ofrece como una solicitud de incorporación de cambios en GitHub, GitLab o Bitbucket.
 - **solicitudes de incorporación de cambios por lotes**: tus cambios aprobados se combinan en una solicitud de incorporación de cambios del lote, con una confirmación por cada cambio, y se fusionan cuando se superan sus comprobaciones.
-- **fusión local**: el cambio se fusiona en el proyecto en esta computadora, sin solicitud de incorporación de cambios.
+- **fusión local**: el cambio se fusiona en el proyecto en la computadora donde vive tu primer oficial, sin solicitud de incorporación de cambios.
 
-Un proyecto que solo se aloja en esta computadora ofrece solo **fusión local**.
-
-Cuando el proyecto es tu bifurcación de otro, **Target project** ofrece **Original project**, **My fork** y **Preguntar en cada cambio**.
-**Original project** ofrece cada cambio como solicitud de incorporación de cambios desde tu bifurcación al proyecto del que lo bifurcaste.
-**My fork** guarda los cambios en tu bifurcación.
-**Preguntar en cada cambio** te pregunta cada vez: antes de que un cambio empiece, una tarjeta lo nombra y pregunta a dónde debe ir, con **Contribute to original**, **Keep in my fork** y **Not now**.
-Tu primer oficial sugiere una respuesta con un motivo de una línea, tomado de lo que leyó en el proyecto, y la tarjeta empieza con esa sugerencia; si no la hay, con **Keep in my fork**.
-**Contribute to original** envía ese único cambio al proyecto original, partiendo de la rama principal del original, incluso en un proyecto que por lo demás compila localmente.
-Tu respuesta no cambia la elección del proyecto, así que el siguiente cambio vuelve a preguntar.
+Un proyecto que solo se aloja en la computadora donde vive tu primer oficial ofrece solo **fusión local**.
 
 Cuando un cambio está listo, su tripulante te trae una tarjeta de fusión.
 El botón de la tarjeta dice lo que hace, como **Fusionar la solicitud de incorporación de cambios**, **Fusionar la rama** o **Fusionar en el próximo lote**.
@@ -232,14 +225,20 @@ Un lote espera las comprobaciones que ejecuta su propia solicitud de incorporaci
 Cuando un lote espera dos horas sin que empiece ninguna comprobación, tu primer oficial se entera una vez y ofrece una salida, como desactivar **Exigir comprobaciones en las solicitudes de incorporación de cambios** en un proyecto cuyas solicitudes no ejecutan comprobaciones.
 Mientras una reparación está en marcha o una corrección espera tu aprobación, el panel **Lotes** muestra solo el estado (con **Revisar la corrección** o **Abrir su tarjeta** cuando una tarjeta te espera), y las acciones manuales quedan en **Configuración → Proyectos** bajo **Intervenir tú mismo**.
 El panel dice qué está pasando, como **reparando 14 min** o **te necesita 14 min**, quién tiene el siguiente paso y la última línea del informe de la reparación, y muestra su barra de comprobaciones solo mientras se ejecutan comprobaciones.
-Bajo los cambios en espera, una línea cuenta cuántos encajan en el siguiente lote, se están reconstruyendo, esperan una reparación o están sin comprobar aún, y nombra la corrección de un lote retenido que espera allí, así que los números suman los cambios en espera.
+Bajo los cambios en espera, una línea cuenta cuántos encajan en el siguiente lote, se están reconstruyendo, esperan una reparación, esperan a otro cambio sobre el que están construidos (nombrado por su clave) o están sin comprobar aún, y nombra la corrección de un lote retenido que espera allí, así que los números suman los cambios en espera.
+Mientras las comprobaciones de un lote retenido se ejecutan de nuevo con su corrección, esa línea cuenta los cambios en espera contra la versión de esa ejecución, marcada **en ejecución anticipada**, y no pide reconstruir ningún cambio hasta que esa ejecución pase a ser la versión del lote; sin esa ejecución, dice cuántos esperan la reparación del lote.
 Su tarjeta de detalles, desde el botón de la cabecera del panel o desde la fila de un lote, que la abre en ese lote, enumera cada comprobación fallida, la corrección y los cambios del lote, y cómo encaja cada cambio en espera en el siguiente lote, incluso cuando se comprueba contra la instantánea de un lote retenido sin mezclar el trabajo en espera con su reparación.
 
 Cuando las comprobaciones de tu proyecto vuelven a escribir sus archivos generados en un lote (los archivos que su `.gitattributes` marca como `linguist-generated`), un cambio que choca con el lote solo en esos archivos entra de todos modos.
 Esos archivos conservan la copia del lote, el lote los vuelve a escribir y la descripción de la solicitud de incorporación de cambios del lote los nombra.
 
 **Preguntar antes de fusionar** decide quién fusiona.
-Está activado para un proyecto nuevo, así que el trabajo terminado espera tu palabra.
+Esta opción está activada en los proyectos nuevos.
+Cuando se propone una fusión, el modelo compara la tarjeta y la lista de archivos modificados con tus directrices permanentes, sin leer el contenido del diff.
+Si una directriz permite el cambio, la aplicación fusiona la versión propuesta e indica qué directriz siguió.
+Si pediste decidir tú, la tarjeta espera tu clic.
+Si ninguna directriz decide, se aplica el ajuste del proyecto.
+Si añades o cambias una directriz mientras espera una fusión que otra de tus directrices aprobó, el modelo vuelve a leer esa misma versión: la fusión sigue si una directriz aún la permite y, si no, te espera, y la tarea indica qué directriz cambió.
 Desactívalo, y el trabajo que supera las comprobaciones puede fusionarse sin preguntarte.
 
 **Las fusiones necesitan revisión** se activa sola cuando las reglas del proyecto, o su primera solicitud de incorporación de cambios, muestran que una fusión espera la revisión de una persona, y también puedes activarla o desactivarla tú.
@@ -263,32 +262,14 @@ Cambia la línea y pulsa **Guardar**, o desactiva el interruptor para no incluir
 
 ## Ajustes desde los archivos de un proyecto {#settings-from-a-projects-files}
 
-Un repositorio puede fijar su propio **Alcance**, **Cuidado**, **Exigir comprobaciones en las solicitudes de incorporación de cambios** y **Rama de trabajo** en `.infinitary/settings.json` de su rama predeterminada.
-
-```json
-{
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
-  "scope": "The website and its blog.",
-  "rigor": "reviewed",
-  "requireChecks": true,
-  "workingBranch": "staging"
-}
-```
-
-`rigor` es `quick`, `standard` o `reviewed`, para **Rápido**, **Predeterminado** o **Cuidadoso**.
-`workingBranch` nombra la rama a la que va el trabajo nuevo, como hace **Rama de trabajo**, mientras el propio archivo se sigue leyendo de la rama predeterminada.
-
-- Un ajuste que el archivo nombra aparece en la página del proyecto en **Configuración → Proyectos** con el archivo y la versión de la que viene, y solo cambia en el archivo.
-- Un ajuste que el archivo omite sigue siendo tuyo para cambiarlo en Configuración, y quitar un ajuste del archivo devuelve el valor que guardó Configuración.
-- En un proyecto de varios repositorios, cada archivo fija solo su propio repositorio.
-- Un cambio que fusionaste tú surte efecto en cuanto está en la rama predeterminada.
-  Si llega a ella desde la rama de trabajo en un solo commit combinado, espera a **Aplicar** en su lugar.
-  Cualquier otro cambio espera en la página del repositorio con **Antes**, **Después** y **Aplicar**.
-- Las etiquetas, **Adónde van los cambios**, **Preguntar antes de fusionar**, **Tarjetas de decisión** y el límite de coste se quedan en Configuración.
+Un repositorio puede fijar su propio **Alcance**, **Cuidado**, **Exigir comprobaciones en las solicitudes de incorporación de cambios** y **Rama de trabajo** en `.infinitary/settings.json` de su rama predeterminada, para que todos los que trabajan en él los compartan.
+Un ajuste que el archivo nombra aparece en la página del proyecto con el archivo y la versión de la que viene, y solo cambia en el archivo.
+Un cambio que no fusionaste tú espera a **Aplicar** en la página del proyecto.
+Consulta [Archivos del proyecto](/es/project-files/) para ver cada ajuste, un ejemplo y lo que se queda en Configuración.
 
 ## Las cuentas de un proyecto {#the-accounts-a-project-uses}
 
-En cuanto una cuenta se limita con **Usar en**, la página de un proyecto en **Configuración → Proyectos** muestra una línea **Cuentas**: las cuentas en las que puede ejecutarse su trabajo, en este ordenador y en tus otros ordenadores.
+En cuanto una cuenta se limita con **Usar en**, la página de un proyecto en **Configuración → Proyectos** muestra una línea **Cuentas**: las cuentas en las que puede ejecutarse su trabajo, en la computadora donde vive tu primer oficial y en tus otras computadoras.
 Para cambiarlo, abre el menú de la cuenta en **Configuración → Inteligencia** y elige **Usar en**; consulta [Elegir qué hace cada cuenta](/es/subscriptions-and-quota/#choose-which-account-does-what).
 Si ninguna cuenta puede ejecutar el proyecto, su trabajo espera hasta que alguna pueda.
 

@@ -63,7 +63,7 @@ describe("the captain_at line on a first mate turn", () => {
     });
     await drained(session, 1);
     expect(decodeContext(session.prompts[0] as string).captain_at).toBe(
-      "Studio - the captain wrote or clicked from this computer's window. A window's own setting (window true in app_state) goes to Studio via app_change computer unless their words name another computer",
+      "Studio - the captain wrote or clicked from that computer's window. A window's own setting (window true in app_state) goes to Studio via app_change computer unless their words name another computer",
     );
   });
 
@@ -148,7 +148,7 @@ describe("the captain_at line on a first mate turn", () => {
     );
     await drained(f.session, 1);
     expect(decodeContext(f.session.prompts[0] as string).captain_at).toContain(
-      "Studio - the captain wrote or clicked from this computer's window.",
+      "Studio - the captain wrote or clicked from that computer's window.",
     );
     f.session.emitTurnEnd("Updated.");
     f.session.resolveNextPrompt();
@@ -160,7 +160,7 @@ describe("the captain_at line on a first mate turn", () => {
     });
     await drained(f.session, 2);
     expect(decodeContext(f.session.prompts[1] as string).captain_at).toContain(
-      "Studio - the captain wrote or clicked from this computer's window.",
+      "Studio - the captain wrote or clicked from that computer's window.",
     );
   });
 });

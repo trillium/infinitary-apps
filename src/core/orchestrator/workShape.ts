@@ -11,6 +11,8 @@ import {
   type WorkShape,
   type WorkShapeAsk,
 } from "@shared/routingPolicy";
+import { seatWords } from "../axi/appToolWords";
+import { recordsCopy } from "../computers/copyClose";
 import { withoutFirstmateHint } from "../overflow";
 import { CLASSIFY_TIMEOUT_MS } from "../routing/decisionKindClassifier";
 import { KIND_SOURCE, type KindInput, resolveKind } from "../routing/kindClassifier";
@@ -135,7 +137,7 @@ export function resolveEscalation(
   const floor = escalationFloor(previous.difficulty ?? "medium", attempt);
   if ("refused" in floor) {
     throw new Error(
-      `Cannot escalate ${handle}: ${floor.refused}. Ask the captain which model to try instead and pass it as override_model_id. ${softHoldWords("escalation", "firstmate")}`,
+      `Cannot escalate ${handle}: ${floor.refused}. Ask the captain which model to try instead and pass it as override_model_id. ${seatWords(softHoldWords("escalation", "firstmate"))}`,
     );
   }
   // R1a outranks R1b: the captain's premium click still spends a bounded
@@ -150,9 +152,10 @@ export function resolveEscalation(
       tier: servedFloor,
       ...(previous.model ? { previousModel: previous.model } : {}),
       ...(previous.outcome ? { previousOutcome: previous.outcome } : {}),
-      // The attempt's worktree and branch go when it is superseded; what
-      // it did is saved on its kept ref first (`supersedeAttempt`).
-      ...(previous.worktreeDir && previous.workspaceState === "present"
+      // The attempt's worktree and branch go when it is superseded, here or
+      // on the computer that ran it; what it did is saved on its kept ref
+      // here first (`supersedeAttempt`).
+      ...(recordsCopy(previous) && previous.workspaceState === "present"
         ? { previousWork: keptRefFor(previous.id) }
         : {}),
       // A failure leaves its pull request open (`TaskClosing.closeRecord`):
@@ -777,8 +780,8 @@ export function handOffShape(
   if ("refused" in merging) return merging;
   // The first mate's branch name is taken as written or refused in words,
   // never rewritten to fit (docs/architecture.md, "A task's branch").
-  const branch = ask?.branch?.trim();
-  const branchRefused = branch ? branchNameRefusal(branch) : undefined;
+  const branch = ask?.branch;
+  const branchRefused = branch === undefined ? undefined : branchNameRefusal(branch);
   if (branchRefused) return { refused: branchRefused };
   const ref = ask?.branch_from?.trim();
   const source = ref ? branchFromSource(tasks, ref, repoId, selfId) : undefined;

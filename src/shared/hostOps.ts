@@ -1,3 +1,5 @@
+import { TERMINAL_STEP_OP } from "./terminalStep.ts";
+
 /**
  * The host's own operations, carried only by the cards it authors (the
  * agent-down set, the consent card, and the idle-stall card): re-run an
@@ -38,9 +40,9 @@
  * docs/automation.md, "Offering the screen"). A rule's run card answers
  * its rows with `answer-run-card` (`arg` = `send` or `decline` and the
  * rule's id, joined by a colon; docs/automation.md, "A run's card"). A
- * computer's update card, Update now and Match run the update on the home
- * with `update-computer` (`arg` = the computer's id, `now:` in front for
- * Update now; docs/devices.md, "From any view"). A
+ * computer's update card and Match run the update on the home with
+ * `update-computer` (`arg` = the computer's id; docs/devices.md, "From any
+ * view"). A
  * service's connect card answers with `connector-allow` or `connector-decline`
  * (`arg` = the service's name, and its press card's are `press:<name>` or
  * `everything:<name>`, the ask number being in the card's button ids; docs/connector.md). A curated card page's note
@@ -110,4 +112,6 @@ export const HOST_OPS = [
   "update-computer",
   "open-card-page",
   "end-card-page",
+  // Run in Terminal on a step's card (`arg` = `TerminalStepPress` as JSON; docs/required-actions.md).
+  TERMINAL_STEP_OP,
 ] as const;

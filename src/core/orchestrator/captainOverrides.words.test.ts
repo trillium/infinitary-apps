@@ -62,6 +62,13 @@ describe("citedWordsForAct", () => {
     expect(!kept.ok && kept.text).toContain("scheduled");
   });
 
+  // Intent: INF-11307 - a call's words are a transcript, never the captain's own typed words.
+  it("refuses the words of a call", () => {
+    const call = citedWordsForAct({ ...typedTurn(), spoken: true }, {}, none, true);
+    expect(call.ok).toBe(false);
+    expect(!call.ok && call.text).toContain("spoken on a call");
+  });
+
   it("refuses everything with the switch off", () => {
     const off = citedWordsForAct(typedTurn(), {}, none, false);
     expect(off.ok).toBe(false);

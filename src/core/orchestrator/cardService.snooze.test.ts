@@ -64,7 +64,7 @@ describe("snoozing a card", () => {
     w.cards.dispose();
   });
 
-  it("returns the card on top, marked as a new arrival, once it is due and not before", () => {
+  it("returns the card on top once it is due and not before", () => {
     const w = world();
     const other = w.cards.emitCrewmateCard("launch", { ...decision, id: "second-choice" }, "m");
     w.cards.closeOut({ kind: "crewmate", taskId: "launch" }, "idle");
@@ -84,7 +84,9 @@ describe("snoozing a card", () => {
     expect(back.minimized).toBeUndefined();
     expect(back.snoozedUntil).toBeUndefined();
     expect(back.priority).toBeGreaterThan((w.cards.get(other) as Card).priority);
-    expect(shown().currentUpdateSeen).toBe(false);
+    // The return asks what the card asked before, with only the app's own lines between, so it is a quiet
+    // revision (INF-11335, docs/card-threads.md "A quiet revision") and reads as seen.
+    expect(shown().currentUpdateSeen).toBe(true);
     // A restart reads the same: nothing is left snoozed.
     expect(w.make().get(w.id)).toMatchObject({ priority: back.priority });
     expect(w.make().get(w.id)?.snoozedUntil).toBeUndefined();

@@ -93,6 +93,7 @@ A computer viewing from before the floor says none and reads closed lists strict
 A client outside its window is answered its reads (`effect: "read"`) and sent every push, and each change (`effect: "change"`) is refused, as the result's error, until the older side is updated.
 A view outside its window is still answered the few changes `READ_ONLY_ASKS` lists (`src/shared/contractFeatures.ts`), each in a shape no major changes: a plain-text message to the first mate, `inf:converse` with one string, so the captain keeps talking to the first mate across a version split (`messages-while-reading`).
 The home's own update is the other: `inf:home-update:install` and `inf:home-update:later`, beside the read `inf:home-update:status`, keep their names and shapes on every major, so a view can end the split it is on (`home-update`, `src/shared/homeUpdate.ts`).
+`inf:home-update:check` passes too, since it changes nothing there but what the home last read, and so does `inf:devices:app-follow`, an older app's own word on whether it can catch up by itself (`home-update-check`).
 A view keeps its message box on while reading only from a home that lists that change or speaks a newer major (`homeHearsWhileReading`), and sends it words alone.
 A client on an answered major keeps everything it knows whatever its minor, because a minor only adds.
 
@@ -154,7 +155,7 @@ These wait within a major, and every one but the last is older than major 10, so
 | Number | What waits for it |
 | --- | --- |
 | `PLACED_WORK_SINCE` (1.64) | A computer takes work at all (`takesWork`), and the published `orders` start here. |
-| `CUSTOM_API_SIGN_INS_SINCE` (2.6) | The home asks a computer the custom API sign-in orders (`speaksCustomApi`), and refuses with "Update Infinitary on" that computer "first." otherwise. |
+| `CUSTOM_API_SIGN_INS_SINCE` (2.6) | The home asks a computer the custom API sign-in orders (`speaksCustomApi`), and refuses with "Update Infinitary on" that computer "first." otherwise; a computer out of reach reports no version, so it is refused as out of reach before this is read. |
 | `PLACED_SEED_SINCE` (3.1) | A computer takes a task with no project (`speaksSeed`). |
 | `KNOWLEDGE_THERE_SINCE` (5.5) | The home names the knowledge pair among a task's tools and writes its saved-knowledge line into the brief (`speaksKnowledge`; `docs/knowledge.md`, "The tools"). |
 | `RESOURCE_OBSERVATIONS_SINCE` (6.3) | The home asks a computer its CPU and memory (`speaksResources`); an older one's reading is unknown, `unsupported`. |
@@ -206,6 +207,8 @@ A card's data files (`docs/card-authoring.md`, "Data by reference"; added before
 
 A saved story's `version` is 1 or 2: version 2 carries up to six typed `checked` facts beside folded `verification` and optional `cardSections`, filled from the staged story's `sections` (`docs/forge.md`, "A section"), and a version-1 story stays readable and keeps its rendering (`docs/forge.md`, "Saved change stories").
 `inf:work:prepare-change` stages a saved change story, and change publication and merge cards may carry its revision.
+`story-squash-text` adds optional `squash` text to a staged story and `recovery.squash` to `inf:work:open-change` for a reading-bound reconciliation.
+A computer running work sends these fields only when the home lists that change; it never drops the author's commit words to satisfy an older schema.
 `open_change`'s input (`inf:work:open-change`) takes an optional `around`: one exact passage of the words around a published story and what replaces it.
 A home before `STORY_AROUND_SINCE` would strip `around` and answer as if nothing was asked, so a computer that runs work refuses such a call to it and sends nothing.
 
@@ -241,7 +244,7 @@ A plan item's `label` and `short` in `inf:tasks:detail` carry no length limit: a
 `retrieval` is a work and usage kind, and `R10` one of the model reason rules.
 The retired teaching kind is no longer published; ongoing work and requested intelligence are generic declarations (`docs/routing.md`).
 
-Crew speed has a per-model write (`inf:models:speed:set`), the placed speed read (`inf:work:speed`), and optional speed fields on model rows (`speed`, `speeds`), task shapes (`override_speed`) and the placed spec (`speed`).
+Crew speed has a per-model write (`inf:models:speed:set`), the placed speed read (`inf:work:speed`), and optional speed fields on model rows (`speed`, `speeds`, and `servedSpeed`, the speed a reply last served for a provider whose replies name it), work computers' sign-in model rows (`speeds`, `speedsUntil`, `servedSpeed`, `servedSpeedAt`), task shapes (`override_speed`) and the placed spec (`speed`).
 Speed capability stays on the executing computer; only the requested setting is read from the home.
 Keeping a model to simple work has a per-model write (`inf:models:simple-only:set`) and an optional `simpleOnly` field on model rows (`simple-work-only.md`); a side without the change draws no such field and reads the row at the levels it lists.
 
@@ -341,6 +344,7 @@ A background job's end (`inf:work:job-exit`) may carry `interrupted` (`docs/help
 It is `quit` or `crash` at a computer's next start, for a job its last run's end cut off, so the home tells the crewmate the job never exited.
 It is `client` at once for each background task a Claude client still ran when the client ended while the computer ran on: the home let go of it, a moved contract reopened the conversation, or the client stopped by itself.
 A home before `CLIENT_JOB_ENDS_SINCE` hears a client end without `interrupted`, and words it as an exit by signal.
+It may carry `stopped: "owner"` for a job its crewmate stopped with its load command's cancel, sent only to a home that lists the `job-stopped-by-owner` change; an older home hears the plain exit.
 
 The read-only `inf:computer:placement` order carries actual served models and project, tool and physical-computer facts, and projects and tasks may declare placement requirements and keep placement explanations.
 Each account a computer's sign-ins serve may carry `accountList`, the ids a Codex or Grok account's own model list named there, beside Pi's catalog for it, which the home narrows behind its own rail (`docs/helper.md`, "Its own sign-ins").

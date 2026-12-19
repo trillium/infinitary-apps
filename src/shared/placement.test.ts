@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { type PlacementSnapshot, placementCandidateLines, placementUseWhenWait } from "./placement";
+import {
+  directionQuote,
+  type PlacementSnapshot,
+  placementCandidateLines,
+  placementUseWhenWait,
+} from "./placement";
 
 /**
  * A saved placement keeps its rejection and the core reach reading, so
@@ -87,5 +92,32 @@ describe("placementUseWhenWait", () => {
 
   it("says it starts once an account is allowed when no clock decides", () => {
     expect(placementUseWhenWait(undefined, now).said).toEqual({ m: "placeUseWhenWaitOpen" });
+  });
+});
+
+/**
+ * INF-14679's review: the direction behind this work runs to a paragraph, and
+ * a Devices row, a wait or an Activity line that quoted it whole was crowded.
+ */
+describe("a standing direction as a line quotes it", () => {
+  it("quotes a short one whole, less its closing full stop", () => {
+    expect(directionQuote("Use the Mac mini\n only after 6 PM.")).toBe(
+      "Use the Mac mini only after 6 PM",
+    );
+  });
+
+  it("quotes a long one by its opening, cut after a whole word", () => {
+    const direction =
+      "Coding tasks run on the Mac mini first, since it stays awake and has the most memory, and wait for it while it is busy. Between 2 and 8 in the morning, local time, coding tasks may also run on the MacBook, so nothing waits overnight; outside those hours no new coding task goes to the MacBook.";
+    expect(directionQuote(direction)).toBe(
+      "Coding tasks run on the Mac mini first, since it stays awake and has the most memory, and wait for it while it is busy. Between 2 and 8 in the morning, local…",
+    );
+  });
+
+  it("cuts a long one in a language without spaces at the same length", () => {
+    const sentence = "这台电脑只在凌晨两点到八点之间承担新的编码任务，";
+    const quoted = directionQuote(sentence.repeat(8));
+    expect(quoted).toHaveLength(160);
+    expect(quoted.endsWith("…")).toBe(true);
   });
 });

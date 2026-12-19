@@ -4,6 +4,7 @@ import type { AccountView } from "./accounts";
 import { useOnSchema } from "./accountUseOn";
 import { preferForSchema } from "./accountUseWhen";
 import { accountUseWhenLines } from "./accountUseWhenActions";
+import type { ActionLine, ActionTier, HandoverOffer } from "./actionLine";
 import { allowanceReaderOfferLines } from "./allowanceReaderOfferActions";
 import { ambientLines } from "./ambientActions";
 import { appearanceLines } from "./appearanceActions";
@@ -18,7 +19,6 @@ import { crewSimpleOnlyLines } from "./crewSimpleOnlyActions";
 import { crewSpeedSchema, SPEED_NAMES } from "./crewSpeed";
 import { type DecisionsView, decisionAnswererSchema, decisionModelDone } from "./decisions";
 import { deviceAbilitySchema } from "./deviceAbilities";
-import type { DeviceMake } from "./deviceArrival";
 import { abilityFormOffer, addressFormOffer, addressOffer, deviceInviteLine } from "./deviceInvite";
 import { anotherUserHere, COMPUTER, HERE } from "./deviceNames";
 import {
@@ -56,6 +56,7 @@ import {
   type KnowledgeDirectionHeard,
   type KnowledgeDirections,
   knowledgeDirectionChangeSchema,
+  servedUntil,
 } from "./knowledge";
 import { modelPinLines } from "./modelPinActions";
 import { reasoningChoiceSchema, slotSchema } from "./modelSlots";
@@ -67,7 +68,7 @@ import { normalizePrivateSite, type PrivateSitesView } from "./privateSites";
 import { projectMoveLines } from "./projectMoveActions";
 import { projectSettingsRead } from "./projectSettingsRead";
 import { projectSetupProposalSchema } from "./projectSetup";
-import { catalogEntry } from "./providers";
+import { catalogEntry, speedOffersLine } from "./providers";
 import { reasoningWordInEnglish } from "./reasoning";
 import type { ReleaseNotesView } from "./releaseTracking";
 import { remoteLoginAddressSchema, remoteLoginWords } from "./remoteLogin";
@@ -95,192 +96,7 @@ import { WORDS_ARRIVAL_ONLY, WORDS_STAY_YOURS, type WordsPassed } from "./wordsA
 import { wordsSettingsLines } from "./wordsSettingsActions";
 import { signInsUnansweredInEnglish, workSetupWordsInEnglish } from "./workSetupWords";
 
-/**
- * Stable permissions, independent of Settings tabs. Captain can run every
- * line. `asked` and `own-words` are the first mate's at any wake, on its
- * judgment that the captain asked - in any form for `asked`, in his typed
- * words for `own-words` - with that evidence (INF-751). `judgment` is the
- * first mate's own judgment of what the captain wants, whatever began its
- * turn (INF-638), with its reason as evidence.
- */
-export type ActionTier = "asked" | "own-words" | "hands" | "yours" | "judgment";
-export type ActionLine = {
-  alwaysTrail?: boolean;
-  /** Settings owned inside a shared request object (or its selector enum). */
-  fields?: string[];
-  /**
-   * Of `fields`, those this value's request sets, when it sets fewer than
-   * all: what a window checks and sets of its own value (docs/view.md, "What
-   * the first mate asks of a window"). Absent, every one of `fields`.
-   */
-  sets?: (value: Record<string, unknown>) => string[];
-  /**
-   * The value that takes this act back, from the value it ran with and the
-   * line's value as read before; null when it has none. "Undo that" on the
-   * captain's words runs it (docs/orchestrator-contract.md, "Your words").
-   */
-  reverse?: (
-    value: Record<string, unknown>,
-    before: Record<string, unknown>,
-  ) => Record<string, unknown> | null;
-  area:
-    | "projects"
-    | "appearance"
-    | "general"
-    | "panels"
-    | "intelligence"
-    | "automation"
-    | "integrations";
-  tier: ActionTier;
-  /** A core request, or a window's own that only a window answers (`WINDOW_ONLY_CHANNELS`). */
-  change: CoreInvokeChannel | "inf:keyboard:reminders:set" | null;
-  channels?: CoreInvokeChannel[];
-  handover?: "settings" | "subscriptions" | "projects" | "devices";
-  /**
-   * A multi-machine line (docs/devices.md): with no host to hand it over,
-   * the Firstmate is told the line alone, since no button it can put on a
-   * card opens what the line needs. Every line whose handover is `devices`
-   * is one already.
-   */
-  multiMachine?: boolean;
-  /**
-   * A hands line whose card the host writes from the checked request, at
-   * any wake (the setup card, docs/fleet.md "Asking the first mate to add a
-   * project"): app_change puts it up through its delegate's `propose`, and
-   * only the captain's click on it runs the line's change.
-   */
-  proposes?: true;
-  /**
-   * The card a hands line offers in place of acting, from the value the
-   * Firstmate passed and the line's current value: its words and its one
-   * button. Absent, the host offers a plain Open Settings card. It throws a
-   * reason when the value names nothing it can offer.
-   */
-  offer?: (
-    value: Record<string, unknown>,
-    current: unknown,
-    /**
-     * The system the home runs, for a line whose words name its settings,
-     * and what `offerReads` read, for an offer whose row reads it too.
-     */
-    here: { platform: string; also?: unknown },
-  ) => HandoverOffer;
-  /** What an act that cannot be undone reads back before it runs on words (`WORDS_DANGER`), from the value, the line's `current` read and its `offerReads`. */
-  says?: (value: Record<string, unknown>, current: unknown, also?: unknown) => string;
-  /** Runs beside the catalog's one-at-a-time queue, as the button did: a Cancel must not wait behind the work it stops. */
-  unqueued?: boolean;
-  /** Writes its trail for the first mate's act on cited words only; the captain's own press leaves what the handler wrote. */
-  trailOnWords?: boolean;
-  /** A second read an offer needs beside `current`, as the Settings row it opens reads it. */
-  offerReads?: CoreInvokeChannel;
-  current: CoreInvokeChannel | "inf:keyboard:reminders" | null;
-  value: z.ZodType;
-  line: string;
-  /** The line as served on a home of this system, where its words differ by system; `line` elsewhere. */
-  lineOn?: (platform: string) => string;
-  toRequest: (
-    value: Record<string, unknown>,
-    current: unknown,
-    expandHome: (path: string) => string,
-    /** The first mate's evidence, for a line whose request keeps it. */
-    evidence?: string,
-  ) => unknown[];
-  readValue: (current: unknown) => Record<string, unknown>;
-  done: (value: Record<string, unknown>) => string;
-  /**
-   * The whole Activity line as a fact, so it follows its reader's language
-   * (docs/i18n.md, "Saved facts"): `done` led by who changed it, and naming
-   * the computer whose window it changed. Absent or undefined, the line is
-   * `done` in English.
-   */
-  doneSaid?: (
-    value: Record<string, unknown>,
-    lead: { who: string | SaidPart; computer?: string },
-  ) => Said | undefined;
-  /**
-   * A setting with a scale: the words of the captain's settled run
-   * (docs/orchestrator-contract.md, "Settled runs"), from the value where
-   * the run started to the value where it settled, each as `readValue`
-   * reads it. Absent, a run says `done` of where it settled.
-   */
-  settled?: (from: Record<string, unknown>, to: Record<string, unknown>) => string;
-  /**
-   * The trail of a line whose request does more than this line's act, or
-   * whose act leaves no value to compare, or a value too narrow to show it
-   * (own ambient styles, read by name): the value its feed line says, from
-   * the request, the handler's answer and the line's value read before, or
-   * null when this request was not the line's act (a secret action other
-   * than ending a read), so it leaves no line of this one's.
-   */
-  trailOf?: (
-    args: readonly unknown[],
-    result: unknown,
-    before: unknown,
-  ) => Record<string, unknown> | null;
-  /** What the handler's answer tells the first mate beside the value read after, for an act. */
-  answers?: (result: unknown) => Record<string, unknown>;
-  /**
-   * A line that runs only part of its request's acts: why the first mate's
-   * request asks another of them, or null when it is this line's act. The
-   * dispatcher checks it before every first mate request on the channel.
-   */
-  refuses?: (args: readonly unknown[]) => string | null;
-};
-/**
- * The card the host files for the captain when the Firstmate asks for a
- * hands action (app_change): built by the host from typed facts, never by
- * the Firstmate, so its button does exactly what its words say.
- */
-export type HandoverOffer = {
-  /** Stable, so asking twice revises one card. */
-  cardId: string;
-  title: string;
-  /** Plain text, one sentence or two each. */
-  paragraphs: string[];
-  /** The default button, which opens Settings on the line's section. */
-  label: string;
-  danger?: boolean;
-  /** The button that closes the card and does nothing. */
-  decline: string;
-  /** What the step leaves undone, said to the first mate, when the page can only open. */
-  note?: string;
-  /**
-   * The facts its title, paragraphs and buttons were worded from, when they
-   * are the app's catalog words: the card keeps them (`cardWordsMark`,
-   * `saidMark`), so each view words it in its own language.
-   */
-  said?: { title: Said; paragraphs: Said[]; label: Said; decline: Said };
-  /** Paragraphs keeping catalog facts beside legacy English (`saidMark`); `paragraphs` in English. */
-  parts?: readonly (readonly (string | Said)[])[];
-  /**
-   * What the section does on arrival (`openEffectSchema`): a phone's link,
-   * or the exact place it opens (`section`, and the `item` it shows), and
-   * whether the act there is only on the first mate's own computer (`fromHome`).
-   */
-  arrival?:
-    | { make: DeviceMake }
-    | { phone: true }
-    | { item: string; fromHome?: true }
-    | { section: string; item: string; fromHome?: true }
-    | { fromHome: true }
-    | { forgeSignInOn: { deviceId: string; host: string } }
-    | { remove: string }
-    | { section: string }
-    | { addAccount: string }
-    | { restoreAccountId: string }
-    | Record<string, never>
-    | { add: string }
-    | { addressForm: true }
-    | { addFormCan: "control" | "work" }
-    | { update: string }
-    | { tailscale: boolean }
-    | { ability: { deviceId: string; ability: "control" | "work"; on: boolean } }
-    | { privateSite: string }
-    | { signIn: string }
-    | { signInOn: { deviceId: string; providerId: string } };
-  /** Opens the log page instead of Settings (docs/web-view.md, "The log page"): on words, in the browser of the device `on` names or the one they came from; by the button, in the browser of the device that presses it. */
-  opensLog?: { on?: string };
-};
+export type { ActionLine, ActionTier, HandoverOffer };
 
 /** An integration as the catalog reads it back: its settings, without its actions' words. */
 /**
@@ -752,7 +568,7 @@ const actionLines = {
         throw new Error(
           [m.devicesSourceNotMac({ device: label }), m.devicesSourceKeepsVersion()].join(" "),
         );
-      if (installedThere(device)) throw new Error(installItThereWords(label));
+      if (installedThere(device, device.otherVersion)) throw new Error(installItThereWords(label));
       const cardId = `app-device-update-${cardSlug(device.id)}`;
       const title = `Update Infinitary on ${label}`;
       const stops = "Its running work stops for a moment and goes on after.";
@@ -1024,14 +840,17 @@ const actionLines = {
     toRequest: () => [],
     readValue: (c) => ({ ready: (c as { modelReady: boolean }).modelReady }),
   },
-  "account-sign-in": guidance(
-    "intelligence",
-    "hands",
-    "Add or sign in again to an account in Settings → Intelligence.",
-    ["inf:accounts:add", "inf:accounts:sign-in"],
-    "subscriptions",
-    "account sign-in requested",
-  ),
+  "account-sign-in": {
+    ...guidance(
+      "intelligence",
+      "hands",
+      "Add or sign in again to an account in Settings → Intelligence.",
+      ["inf:accounts:add", "inf:accounts:sign-in"],
+      "subscriptions",
+      "account sign-in requested",
+    ),
+    waitsOnPerson: true,
+  },
   "custom-connection": guidance(
     "intelligence",
     "hands",
@@ -1051,14 +870,14 @@ const actionLines = {
   "panel-remove": guidance(
     "panels",
     "own-words",
-    "Use personalize to remove a panel, only on the captain's own words.",
-    ["inf:plugins:remove"],
+    "Use personalize to remove a panel, and install_plugin's remove to remove an added runbook, only on the captain's own words.",
+    ["inf:plugins:remove", "inf:settings:runbooks:remove"],
   ),
   "task-actions": guidance(
     "general",
     "asked",
-    "Use update_task, interrupt_crewmate or steer_crewmate for task start, stop, continue and drop, and move_task to move started work to another computer.",
-    ["inf:task:abort", "inf:task:delete", "inf:task:run", "inf:task:move"],
+    "Use update_task, interrupt_crewmate or steer_crewmate for task start, stop, continue, drop and a switch to another model, and move_task to move started work to another computer.",
+    ["inf:task:abort", "inf:task:delete", "inf:task:run", "inf:task:move", "inf:task:switch-model"],
   ),
   settle: guidance(
     "general",
@@ -1111,7 +930,7 @@ const actionLines = {
     change: "inf:knowledge:direction:set",
     current: "inf:knowledge:directions",
     value: directionValueSchema,
-    line: "Add, revise or retire one of the captain's standing directions on your own judgment of what they want, whatever began the turn: their words, their choice on any card, a click. evidence is the reason its history keeps. add takes text and scope: everywhere (Everywhere: you and every crewmate read it, in every project or none, for how work is done), captain (First mate only: no crewmate reads it, for how you run the work, such as routing, merges and starts) or a project id (you and that project's crewmates). A heard direction is a yes wherever a crewmate reads it. revise takes id and text, and scope to move it, keeping its id and history; widening to everywhere needs from, the captain's own words or click; retire takes id; expectedRevision is optional. from cites where the captain's own words for this change were heard: turn for words they typed this turn, a card's id for their reply or click there, or crewmate-tab or standing with task naming the task; the host checks them and marks the revision heard there, and refuses a citation it cannot find, saving nothing. Leave from out to save on your judgment alone: the revision is not heard, even when an earlier one was, guides work as an instruction, and is no yes.",
+    line: "Add, revise or retire one of the captain's standing directions on your own judgment of what they want, whatever began the turn: their words, their choice on any card, a click. evidence is the reason its history keeps. add takes text and scope: everywhere (Everywhere: you and every crewmate read it, in every project or none, for how work is done), captain (First mate only: no crewmate reads it, for how you run the work, such as routing, merges and starts) or a project id (you and that project's crewmates). A heard direction is a yes wherever a crewmate reads it. revise takes id and text, and scope to move it, keeping its id and history; widening to everywhere needs from, the captain's own words or click; retire takes id; expectedRevision is optional. from cites where the captain's own words for this change were heard: turn for words they typed this turn, a card's id for their reply or click there, or crewmate-tab or standing with task naming the task; the host checks them and marks the revision heard there, and refuses a citation it cannot find, saving nothing. Leave from out to save on your judgment alone: the revision is not heard, even when an earlier one was, guides work as an instruction, and is no yes. until {task: a key} on add or revise keeps a rule the captain wants now only until that open task is done: a change task when its change ships, a side-effect task or one assigned to you by closing done after its own waits (a tag holding a build, an outside event). The app retires it then and tells you if the task closes any other way; a revise without until keeps the current one, and until null clears it. While their decision uses are on, the app itself follows directions for which computer a task on automatic starts on and when (by hour, day or whether someone is using a computer), which model reviews a change, whether it merges, and whether a computer stays awake while it works; you apply the rest with your tools, and when neither can do what one asks, tell the captain that nothing follows it.",
     toRequest: (v, _current, _expandHome, evidence) => {
       const { from: _from, task: _task, ...change } = v as Record<string, unknown>;
       return [{ ...change, reason: evidence }];
@@ -1126,6 +945,7 @@ const actionLines = {
               project: row.scopeName,
               revision: row.revision,
               heard: row.heard ?? false,
+              ...servedUntil(row.until),
               text: row.text,
             })),
             total: read.total,
@@ -1136,7 +956,9 @@ const actionLines = {
       const { op, direction, wasHeard } = result as KnowledgeDirectionChanged;
       const id = `d:${direction.id}`;
       if (op === "retire") return { id, revision: direction.revision, retired: true };
-      if (direction.heard) return { id, revision: direction.revision, heard: direction.heard };
+      const until = servedUntil(direction.until);
+      if (direction.heard)
+        return { id, revision: direction.revision, heard: direction.heard, ...until };
       const note =
         op === "add"
           ? // i18n-exempt: tool answer served to the first mate, never shown to a person
@@ -1146,7 +968,7 @@ const actionLines = {
               `Revised ${id} to revision ${direction.revision} without a citation: it dropped heard from the earlier revision, so this revision is not heard from the captain, is no yes, and passes no hold. To mark it heard, revise it citing from.`
             : // i18n-exempt: tool answer served to the first mate, never shown to a person
               `Revised ${id} to revision ${direction.revision} without a citation: it is not heard from the captain, so it is no yes and passes no hold. To mark it heard, revise it citing from.`;
-      return { id, revision: direction.revision, heard: false, note };
+      return { id, revision: direction.revision, heard: false, ...until, note };
     },
     done: (v) => {
       const text = String(v.text);
@@ -1196,7 +1018,16 @@ const actionLines = {
     line: "Check an integration's connection now when asked; its row and integrations read the same answer.",
     toRequest: (v) => [v.id],
     readValue: (c) => ({ integrations: integrationsBrief(c as IntegrationsView) }),
-    done: (v) => `Checked integration ${v.id}`,
+    // A check whose answer changed the checked row names it; one that found it as it was is no line.
+    trailOf: ([id], result, before) => {
+      const rowOf = (view: unknown) =>
+        integrationsBrief(view as IntegrationsView).find((row) => row.id === id);
+      const now = rowOf(result);
+      return now && JSON.stringify(now) !== JSON.stringify(rowOf(before))
+        ? { name: now.name }
+        : null;
+    },
+    done: (v) => `Checked integration ${v.name}`,
   },
   "forge-sign-out": {
     area: "projects",
@@ -1354,7 +1185,7 @@ const actionLines = {
     change: "inf:models:speed:set",
     current: "inf:models:slots",
     value: z.strictObject({ key: z.string().regex(/^[^/]+\/.+$/), speed: crewSpeedSchema }),
-    line: "Set one Codex model’s crew speed across supporting accounts. Ultrafast uses 8× plan allowance or 6× purchased credits; Standard is the default. The first mate and Decisions stay Standard.",
+    line: `Set one model’s crew speed across supporting accounts, for a provider that offers one. ${speedOffersLine()} Standard is the default. The first mate and Decisions stay Standard.`,
     toRequest: (v) => [v.key, v.speed],
     readValue: (c) => ({ slots: c }),
     done: (v) => `${v.key}: ${SPEED_NAMES[crewSpeedSchema.parse(v.speed)]}`,

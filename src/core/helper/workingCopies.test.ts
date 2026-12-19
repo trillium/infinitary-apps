@@ -96,6 +96,47 @@ function readBundle(copies: WorkingCopies, task: string, ref: "branch" | "kept",
 }
 
 describe("the working copies a computer that runs work keeps", () => {
+  // What the git endpoint lets a task's push move here (docs/forge.md,
+  // "Crew git through the app", "The push rule"): the branches the home
+  // named, never the repository's own mark, which the crew can write.
+  it("keeps the branch and working branch the home named, whatever the repository's mark says", async () => {
+    const { origin, seed } = await project();
+    await git(seed, ["push", "--quiet", "origin", "HEAD:staging"]);
+    // The project lives at an https address, which git here reads from the bare repository on disk.
+    const at = "https://git.example.test/octo/site.git";
+    const settings = join(scratchDir("infinitary-copies-settings-"), "gitconfig");
+    writeFileSync(settings, `[url "${origin}"]\n\tinsteadOf = ${at}\n`);
+    const before = process.env.GIT_CONFIG_GLOBAL;
+    process.env.GIT_CONFIG_GLOBAL = settings;
+    try {
+      const { copies } = computer();
+      const made = await copies.prepare(
+        "t-named",
+        { origin: at },
+        undefined,
+        undefined,
+        "inf/named-by-home",
+        "staging",
+      );
+      expect(made.branch).toBe("inf/named-by-home");
+      // The crewmate moves the task's mark onto main in the shared repository.
+      const repo = await git(made.dir, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
+      await git(repo, ["config", "branch.main.infinitaryTask", "t-named"]);
+      await git(made.dir, ["checkout", "--quiet", "-B", "main"]);
+      expect(await copies.branchOf("t-named")).toBe("inf/named-by-home");
+      expect(await copies.workingBranchesOf("git.example.test", "octo/site.git")).toEqual([
+        "staging",
+      ]);
+      expect(await copies.workingBranchesOf("git.example.test", "octo/site")).toEqual(["staging"]);
+      expect(await copies.workingBranchesOf("git.example.test", "octo/other")).toEqual([]);
+      await copies.discard("t-named");
+      expect(await copies.branchOf("t-named")).toBeNull();
+    } finally {
+      if (before === undefined) delete process.env.GIT_CONFIG_GLOBAL;
+      else process.env.GIT_CONFIG_GLOBAL = before;
+    }
+  });
+
   it("starts a new working copy from the working branch the prepare order names", async () => {
     const { origin, main, seed } = await project();
     await git(seed, ["checkout", "-b", "staging"]);
@@ -311,6 +352,36 @@ describe("the working copies a computer that runs work keeps", () => {
     await expect(copies.revision("t-lines", "f".repeat(40))).rejects.toThrow();
   });
 
+  // INF-11899's plan, part b: a reviewer on another computer that read an earlier head is
+  // handed the commits since it, read where the working copy lives.
+  it("answers the commits and paths since the version a reviewer last read, only when asked", async () => {
+    const { origin } = await project();
+    const { copies } = computer();
+    const { dir } = await copies.prepare("t-since", { origin });
+    writeFileSync(join(dir, "README.md"), "# website\nA footer for the website.\n");
+    const first = await commitAll(dir, "fix: describe the footer");
+    writeFileSync(join(dir, "README.md"), "# revised website\n");
+    const second = await commitAll(dir, "fix: revise the website");
+    const read = await copies.revision(
+      "t-since",
+      second,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      first,
+    );
+    expect(read.since).toEqual({
+      from: first,
+      ancestor: true,
+      commits: [{ sha: second, subject: "fix: revise the website" }],
+      commitCount: 1,
+      paths: ["README.md"],
+      pathCount: 1,
+    });
+    expect((await copies.revision("t-since", second)).since).toBeUndefined();
+  });
+
   // INF-4517 piece 3 and the independent review's finding on it: a part built on an earlier
   // part's approved version is read on the computer that runs it from that version, while its
   // head builds on it, and the answer names the version it read from.
@@ -449,6 +520,7 @@ describe("the working copies a computer that runs work keeps", () => {
       dirty: true,
       unlandedCommits: 1,
       origin,
+      folder: copies.dir("t-keep"),
       checkedOut: { branch: "fm/task-t-keep", head: tip, dirty: true },
     });
 
@@ -551,6 +623,7 @@ describe("the working copies a computer that runs work keeps", () => {
       dirty: false,
       unlandedCommits: 2,
       origin,
+      folder: copies.dir(task),
       checkedOut: { branch: null, head: checkedOut, dirty: false },
     });
 
@@ -675,6 +748,7 @@ describe("the working copies a computer that runs work keeps", () => {
       dirty: true,
       unlandedCommits: 0,
       origin,
+      folder: copies.dir(task),
       checkedOut: { branch: `fm/task-${task}`, head: main, dirty: true },
     });
     const { kept } = await copies.keep(task);
@@ -860,6 +934,7 @@ describe("the working copies a computer that runs work keeps", () => {
       dirty: true,
       unlandedCommits: 1,
       origin: null,
+      folder: copies.dir("t-meter"),
       checkedOut: { branch: "fm/task-t-meter", head, dirty: true },
     });
     const { kept } = await copies.keep("t-meter");

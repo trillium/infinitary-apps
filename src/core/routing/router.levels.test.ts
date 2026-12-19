@@ -1,5 +1,4 @@
 import type { AccountUseWhen } from "@shared/accountUseWhen";
-import type { ApprovalMode } from "@shared/approvalMode";
 import type { Slot } from "@shared/modelSlots";
 import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it } from "vitest";
@@ -37,7 +36,6 @@ describe("A start's limit wait with only models on no level left", () => {
     own: {
       pins?: { provider: string; id: string }[];
       placed?: [{ provider: string; id: string }, Slot][];
-      mode?: ApprovalMode;
     } = {},
   ) {
     const db = openInMemoryDatabase();
@@ -103,7 +101,6 @@ describe("A start's limit wait with only models on no level left", () => {
       } as unknown as QuotaService,
       availableModels: () => models,
       slots,
-      crewMode: () => own.mode ?? "full",
       servesProject: (provider, taskId, modelId, placed) =>
         accounts.servesProject(provider, taskId, modelId, placed),
       servesRules: (provider, taskId, modelId, placed) =>
@@ -157,7 +154,8 @@ describe("A start's limit wait with only models on no level left", () => {
   });
 
   // A pin is taken wherever it sits, so the pinned Claude model the rule
-  // holds is what the task waits for, not the Codex level the mode keeps out.
+  // holds is what the task waits for, not the Codex model placed at low, off
+  // an unclear task's ladder.
   it("waits on Use when for a pinned model on no level that its rule holds", () => {
     const router = routerOver(
       [
@@ -165,11 +163,10 @@ describe("A start's limit wait with only models on no level left", () => {
         { id: "codex", providerId: "openai-codex" },
       ],
       [OPUS, TERRA],
-      { pins: [OPUS], placed: [[TERRA, "medium"]], mode: "auto" },
+      { pins: [OPUS], placed: [[TERRA, "low"]] },
     );
     const result = decide(router, UNCLEAR);
     expect(result?.choice).toBeUndefined();
-    expect(result?.approvalOnly).toBeUndefined();
     expect(result?.useWhenOnly).toBe(true);
     expect(result?.useWhenUntil).toBe(at(23));
   });

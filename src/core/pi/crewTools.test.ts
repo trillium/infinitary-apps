@@ -631,6 +631,16 @@ describe("crew tools", () => {
     expect(spent).toContain("Task ab12's model hy4-flash-free has spent its free limit");
     expect(spent).toContain("once the limit resets");
     expect(spent).not.toContain("usage credits");
+    // A model held for its group's own spent limit names the group (#982).
+    const group = await answer({
+      kind: "account",
+      model: "claude-opus-5-5",
+      limit: "Claude and GPT models",
+    });
+    expect(group).toContain(
+      "Task ab12's model claude-opus-5-5 is in its provider's Claude and GPT models group, whose own limit is used up",
+    );
+    expect(group).not.toContain("usage credits");
     expect(await answer({ kind: "out-of-reach" })).toContain("out of reach");
     expect(await answer({ kind: "update" })).toContain("being updated");
     expect(await answer({ kind: "move" })).toContain("moving to another computer");
@@ -669,17 +679,23 @@ describe("crew tools", () => {
     const moved = await byName
       .get("move_task")
       ?.execute("t1", { task_id: "ab12", computer: " Mac mini " });
-    expect(moveTask).toHaveBeenCalledWith("ab12", "Mac mini", undefined);
+    expect(moveTask).toHaveBeenCalledWith("ab12", "Mac mini", undefined, undefined, undefined);
     expect(moved?.content[0]?.text).toBe("Moving to Mac mini.");
     // Ignored files the move must carry ride as named (INF-1772 R7).
     await byName
       .get("move_task")
       ?.execute("t1", { task_id: "ab12", computer: "Mac mini", keep: [".env.local"] });
-    expect(moveTask).toHaveBeenLastCalledWith("ab12", "Mac mini", [".env.local"]);
+    expect(moveTask).toHaveBeenLastCalledWith(
+      "ab12",
+      "Mac mini",
+      [".env.local"],
+      undefined,
+      undefined,
+    );
     const cancelled = await byName
       .get("move_task")
       ?.execute("t1", { task_id: "ab12", computer: "Mac mini", cancel: true });
-    expect(moveTask).toHaveBeenLastCalledWith("ab12", null, undefined);
+    expect(moveTask).toHaveBeenLastCalledWith("ab12", null, undefined, undefined, undefined);
     expect(cancelled?.content[0]?.text).toBe("It stays.");
     const unnamed = await byName.get("move_task")?.execute("t1", { task_id: "ab12" });
     expect(unnamed?.content[0]?.text).toMatch(/Name the computer/);
@@ -688,7 +704,24 @@ describe("crew tools", () => {
     await byName
       .get("move_task")
       ?.execute("t1", { task_id: "ab12", computer: "Mac mini", leave_behind: true });
-    expect(moveTask).toHaveBeenLastCalledWith("ab12", "Mac mini", undefined, true);
+    expect(moveTask).toHaveBeenLastCalledWith("ab12", "Mac mini", undefined, true, undefined);
+    // INF-10198 finding 1: the card the captain chose the move on, and why a cancel ends it.
+    await byName.get("move_task")?.execute("t1", {
+      task_id: "ab12",
+      computer: "this-mac",
+      from_card: " line-move-home ",
+    });
+    expect(moveTask).toHaveBeenLastCalledWith("ab12", "this-mac", undefined, undefined, {
+      fromCard: "line-move-home",
+    });
+    await byName.get("move_task")?.execute("t1", {
+      task_id: "ab12",
+      cancel: true,
+      why: "Its review needs it here",
+    });
+    expect(moveTask).toHaveBeenLastCalledWith("ab12", null, undefined, undefined, {
+      why: "Its review needs it here",
+    });
   });
 
   // INF-547: a close of started work the captain did not click carries the
@@ -919,9 +952,11 @@ describe("spawn_crewmate's groups (contract v4.12, primitives P7)", () => {
     return tools.find((tool) => tool.name === "spawn_crewmate")?.parameters as Schema;
   };
 
-  it("serves nineteen top-level parameters, the two groups one level deep", () => {
+  it("serves twenty-one top-level parameters, the two groups one level deep", () => {
     const properties = spawnSchema().properties ?? {};
-    expect(Object.keys(properties)).toHaveLength(19);
+    expect(Object.keys(properties)).toHaveLength(21);
+    expect(properties.short_title?.type).toBe("string");
+    expect(properties.direction?.type).toBe("string");
     expect(Object.keys(properties.shape?.properties ?? {})).toEqual([
       "ongoing",
       "intelligence",
@@ -947,6 +982,7 @@ describe("spawn_crewmate's groups (contract v4.12, primitives P7)", () => {
       "after_task",
       "when_quota_resets",
       "at_time",
+      "reason",
     ]);
     // Since v4.13 every field's rule rides its group's own description, the
     // level a Claude seat's client serves, and no field keeps one of its own.

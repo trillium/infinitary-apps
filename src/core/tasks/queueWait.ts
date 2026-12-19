@@ -1,11 +1,12 @@
 import { regionalLocale } from "@shared/i18n/current";
 import { dateTimeFormat, formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { wordSaid } from "@shared/i18n/said";
+import { saidPart, wordSaid } from "@shared/i18n/said";
 import { providerLabel } from "@shared/modelSlots";
 import { assignedToFirstmate } from "@shared/routingPolicy";
 import type { TaskView } from "@shared/tasks";
 import type { TaskRecord } from "../storage/taskRecords";
+import { savedStartNotice } from "./roomRetry";
 import { type CrewFilingState, crewFilingWaitWords, waitedTaskWords } from "./taskWaits";
 
 /**
@@ -19,6 +20,30 @@ export function eventStartWait(record: Pick<TaskRecord, "status" | "gate">): str
   return gate?.kind === "at-time" && gate.until === undefined && gate.reason
     ? gate.reason
     : undefined;
+}
+
+/** A step for the captain whose card still waits: shown, put off or waiting on work. */
+export function waitingStep(
+  record: Pick<TaskRecord, "status" | "kind" | "delivery"> | undefined,
+): boolean {
+  const state = record?.delivery?.captainAction?.state;
+  return (
+    record?.status === "open" &&
+    record.kind === "operation" &&
+    (state === "blocked" || state === "ready" || state === "deferred")
+  );
+}
+
+/**
+ * The gate an outside event's wait leaves behind once it lifts: a step for
+ * the captain goes back to waiting on its own card (docs/required-actions.md,
+ * "A step's waits"), and any other task to no gate.
+ */
+export function gateAfterEventWait(
+  record: Pick<TaskRecord, "kind" | "delivery"> | undefined,
+): TaskRecord["gate"] {
+  const action = record?.kind === "operation" ? record.delivery?.captainAction : undefined;
+  return action ? { kind: "captain", ref: action.cardId } : null;
 }
 
 /**
@@ -159,6 +184,22 @@ export function queueWaitOf(
     ...blockers.map((task) => task.closedAt ?? record.createdAt),
     ...parts.map((part) => part.closedAt ?? record.createdAt),
   );
+  // A start that failed says why, and whether it starts again by itself,
+  // in place of the go it waits for (docs/task-graph.md, "A start that found no room").
+  const failed = savedStartNotice(record.startNotice);
+  if (failed && record.startPolicy === "on-request") {
+    const at = failed.at ?? since;
+    const wait = failed.room
+      ? m.taskQueueWaitCouldNotStartRetries({ reason: failed.reason })
+      : m.cardRecordCouldNotStart({ reason: failed.reason });
+    return {
+      line: m.taskQueueWaitSince({ wait, since: sinceWords(at) }),
+      said: failed.room
+        ? saidPart("taskQueueWaitCouldNotStartRetries", { reason: failed.reason })
+        : saidPart("cardRecordCouldNotStart", { reason: failed.reason }),
+      since: at,
+    };
+  }
   if (filing) {
     // Saved with its fact, so the phone words it in its own language (`PhoneTask.QueueWait`).
     return {

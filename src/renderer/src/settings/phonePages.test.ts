@@ -1,14 +1,33 @@
 import type { AccountView } from "@shared/accounts";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
-import { automationRuleSchema, automationRunSchema, eventsWords } from "@shared/automation";
+import {
+  type AutomationList,
+  automationRuleSchema,
+  automationRunSchema,
+  eventsWords,
+} from "@shared/automation";
 import { inLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
 import { quotaSnapshotViewSchema } from "@shared/quota";
 import { repoViewSchema } from "@shared/repos";
+import { runbookViewSchema } from "@shared/runbooks";
 import { deviceSignInsSchema } from "@shared/signIns";
 import { projectViewSchema } from "@shared/tasks";
+import {
+  EMPTY_USAGE_AMOUNT,
+  type UsageAmount,
+  type UsageModel,
+  type UsageSummary,
+} from "@shared/usage";
 import { describe, expect, it } from "vitest";
-import { automationRulePage, intelligencePage, projectsPage } from "./phonePages";
+import {
+  automationPage,
+  automationRulePage,
+  intelligencePage,
+  projectsPage,
+  runbooksPage,
+  usagePage,
+} from "./phonePages";
 
 /**
  * INF-3563's Intelligence page groups accounts by the computer they are on
@@ -513,5 +532,147 @@ describe("the phone's pages once an account's Use on limits it to some projects"
         home: "Studio",
       }).projects[0]?.notes,
     ).toEqual([{ text: m.settingsProjectsAccountsNone(), warn: true }]);
+  });
+});
+
+describe("the phone's Usage page for a model with no price", () => {
+  // In dollars, the phone row adds the recorded token count beside the provider
+  // when a price is unavailable. In tokens, the count is the row's value instead.
+  const NEON: UsageAmount = {
+    tokens: { input: 20_110_807, output: 637_366, cacheRead: 407_448_517, cacheWrite: 0 },
+    records: 599,
+    counted: 599,
+    tokenReported: { input: 599, output: 599, cacheRead: 599, cacheWrite: 599 },
+    cost: null,
+    priced: 0,
+    costParts: { input: null, output: null, cacheRead: null, cacheWrite: null },
+    split: 0,
+  };
+  const neon: UsageModel = {
+    id: "google-antigravity/gemini-4-neon",
+    provider: ANTIGRAVITY_PROVIDER_ID,
+    providerName: "Antigravity",
+    model: "gemini-4-neon",
+    name: "Gemini 4 Neon",
+    attribution: "served",
+    priceSources: [],
+    amount: NEON,
+    places: [],
+    where: { firstmate: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
+  };
+  const summary: UsageSummary = {
+    query: { period: "30d", scope: "all" },
+    since: null,
+    at: 0,
+    total: NEON,
+    days: [],
+    models: [neon],
+    places: [],
+    where: { firstmate: EMPTY_USAGE_AMOUNT, projects: [], other: EMPTY_USAGE_AMOUNT },
+    finished: 0,
+    finishedEver: 0,
+  };
+  const page = (unit: "usd" | "tokens") => usagePage({ summary, unit, home: "Studio" });
+
+  it("names the recorded tokens on the row, in dollars only", () => {
+    expect(page("usd").models.rows[0]).toMatchObject({
+      name: "Gemini 4 Neon",
+      line: "Antigravity · 428.20M tokens recorded, no price",
+      value: "Not available",
+    });
+    expect(page("tokens").models.rows[0]).toMatchObject({
+      line: "Antigravity",
+      value: "428.20M",
+    });
+  });
+});
+
+// The runbooks key (docs/managed-policy.md, "The runbooks key", the approved
+// enterprise plan's locked values part): the phone keeps its row's switch,
+// which the home refuses, so the row's one line says the organization sets it,
+// naming the first mate's computer, since the phone is not that computer
+// (INF-14374's approved plan: this computer means only the screen showing it).
+describe("the phone's Runbooks page under a policy that locks a runbook", () => {
+  it("says on a locked runbook's row that the organization sets it on the named computer, and on no other", () => {
+    const books = [
+      {
+        id: "lessons",
+        name: "lessons",
+        description: "",
+        enabled: false,
+        source: "builtin",
+        policyLocked: true,
+      },
+      { id: "sequences", name: "sequences", description: "", enabled: true, source: "builtin" },
+    ].map((book) => runbookViewSchema.parse(book));
+    const rows = runbooksPage({ books, home: "Studio Mac" }).groups[0]?.books;
+    expect(rows?.map((row) => [row.id, row.enabled, row.error])).toEqual([
+      [
+        "lessons",
+        false,
+        "Set by your organization on Studio Mac: the Lessons runbook. It cannot be changed here.",
+      ],
+      ["sequences", true, undefined],
+    ]);
+  });
+  // The captain's answer on this change's review: a built-in kept off because
+  // a runbook the policy keeps on replaces it names that runbook.
+  it("names the runbook kept on in a built-in's place on that built-in's row", () => {
+    const books = [
+      {
+        id: "sequences",
+        name: "sequences",
+        description: "",
+        enabled: false,
+        source: "builtin",
+        policyReplacedBy: "My workflows",
+      },
+    ].map((book) => runbookViewSchema.parse(book));
+    const rows = runbooksPage({ books, home: "Studio Mac" }).groups[0]?.books;
+    expect(rows?.map((row) => [row.id, row.enabled, row.error])).toEqual([
+      [
+        "sequences",
+        false,
+        "Off: your organization keeps the My workflows runbook on in its place. It cannot be changed here.",
+      ],
+    ]);
+  });
+});
+
+/**
+ * INF-13784: the Runbooks and Automation rows' one line is said in the
+ * phone's language, as the other rows' lines are; an Arabic phone read
+ * "11 on · 7 off" and "1 active · 2 paused" in English, laid out right to
+ * left. Fixture: runbooks and rules as the home lists them, parsed by the
+ * published schemas, with a draft among the rules that neither count names.
+ */
+describe("the phone's Runbooks and Automation rows in the phone's language", () => {
+  it("say how many runbooks are on and off", () => {
+    const books = [
+      { id: "lessons", enabled: false },
+      { id: "sequences", enabled: true },
+      { id: "naming", enabled: true },
+    ].map((book) =>
+      runbookViewSchema.parse({ ...book, name: book.id, description: "", source: "builtin" }),
+    );
+    const summary = inLanguage("ar", () => runbooksPage({ books, home: "Studio Mac" }).summary);
+    expect(summary).toBe("مفعّلة: 2 · معطّلة: 1");
+  });
+
+  it("say how many automations are active and paused, and when they cannot be read", () => {
+    const rule = (id: string, state: "enabled" | "paused" | "draft") =>
+      automationRuleSchema.parse({ ...eventRule("enabled"), id, state, lastFired: null });
+    const rules = [
+      rule("rule_invoices", "enabled"),
+      rule("rule_quotes", "paused"),
+      rule("rule_receipts", "paused"),
+      rule("rule_orders", "draft"),
+    ];
+    const summary = (list: AutomationList) =>
+      inLanguage("ar", () => automationPage({ list, home: "Studio Mac" }).summary);
+    expect(summary({ state: "ready", rules })).toBe("نشطة: 1 · موقوفة مؤقتًا: 2");
+    expect(summary({ state: "unavailable", reason: "The rules file is locked", rules })).toBe(
+      "نشطة: 1 · موقوفة مؤقتًا: 2 · تتعذّر قراءتها",
+    );
   });
 });

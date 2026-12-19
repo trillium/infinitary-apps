@@ -1,8 +1,8 @@
 # One loop for the computers' readings, and a limit on what waits for a web view page
 
-- Status: kept (compared with upstream main 706e9a6e1)
+- Status: partly superseded (compared with upstream main a5f3b9c006)
 - Commits: `910c876aa`
-- Upstream change: none
+- Upstream change: `e8824c959`
 
 ## What
 
@@ -20,8 +20,8 @@ src/core/placed/computerResourceFeed.ts (`ticking`, `looping`), src/main/webView
 
 ## Checked against upstream
 
-Upstream main 706e9a6e1 has the fork's earlier computerResourceFeed.ts unchanged, so it starts the extra loops too, and it has no web view.
+Upstream's e8824c959 (in main, after v0.8.19) ends the same extra loops by setting the next round's timer before the round runs; the fork carries its tests (computerResourceFeed.rounds.test.ts) and they pass on the fork's order. Upstream has no web view, so nothing there limits what waits for a page.
 
 ## For the merge
 
-Keep. In computerResourceFeed.ts, keep every start of the loop behind `looping`, and the timer set after `refresh`, through any change upstream makes to the feed.
+Keep the web view's limit. In computerResourceFeed.ts, keep every start of the loop behind `looping` and the timer set after `refresh`: set before it, the timer finds every computer a moment short of due and reads each only every other round. Take upstream's order once it reads each computer every round.

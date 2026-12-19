@@ -21,7 +21,8 @@ You can add a project in two ways.
 
 The **Add project** row has four buttons:
 
-1. **Folder on this computer** adds a folder you already have.
+1. **Folder on this computer** adds a folder you already have on the computer where your first mate lives.
+   On a computer that controls your first mate, it names that computer, such as **Folder on Mac mini**, and takes the folder's path there.
    If the folder does not use git yet, Infinitary starts git there with an empty first commit.
 2. **GitHub repo**, **GitLab repo** or **Bitbucket repo** clones a project from where it lives.
    Pick it from **Your GitHub repos**, use **Find a repo** to search, or paste its link.
@@ -60,12 +61,12 @@ A Bitbucket project's changes are offered as pull requests, as on GitHub and Git
 A Bitbucket pull request's description carries the story as text, and its pictures stay on the card.
 A Bitbucket project can also choose batched pull requests, and its merges follow the strategies and merge queue its main branch has on bitbucket.org.
 On a Bitbucket project your crew can also read the project's pipelines and a step's log, put a release file in its Downloads, and wake on new comments on its pull request, as on GitHub and GitLab; Bitbucket offers no download of a pipeline's artifacts.
-Your sign-in stays on this computer.
+Your sign-in stays on the computer where your first mate lives.
 
 If a sign-in stops working, a card asks you to sign in again.
 Work that needs it waits until you do.
 
-In **Settings → Integrations**, open **Commit identity** on a GitHub or GitLab connection to set the name and email for new task commits.
+In **Settings → Integrations**, press **Change** on **Commits as**, under a sign-in in a computer's group, to set the name and email for new task commits on that computer.
 Choose **Use Git’s settings** to keep the default.
 This changes neither your sign-in nor past commits.
 
@@ -177,9 +178,9 @@ The task's details and its merge card name that branch.
 
 - **pull requests**: each change is offered as a pull request on GitHub, GitLab or Bitbucket.
 - **batched pull requests**: your approved changes are combined into one batch pull request, one commit for each change, and merged once its checks pass.
-- **local merge**: the change is merged into the project on this computer, with no pull request.
+- **local merge**: the change is merged into the project on the computer where your first mate lives, with no pull request.
 
-A project that lives only on this computer offers **local merge** alone.
+A project that lives only on the computer where your first mate lives offers **local merge** alone.
 
 When the project is your fork of another one, **Target project** offers **Original project**, **My fork** and **Ask on each change**.
 **Original project** offers each change to the project you forked as a pull request from your fork.
@@ -205,14 +206,20 @@ A batch waits for the checks its own pull request runs, even when each change's 
 When a batch waits two hours with no check started, your first mate hears about it once and offers a way out, such as turning off **Require pull request checks** for a project whose pull requests run no checks.
 While a repair is working or a fix waits for your approval, the **Batches** panel shows status only (with **Review the fix** or **Open its card** when a card waits on you), and by-hand overrides stay in **Settings → Projects** under **Step in yourself**.
 The panel says what is happening, such as **repairing 14m** or **needs you 14m**, who has the next step and the repair's latest report, and shows its checks bar only while checks are running.
-Under its changes waiting, one line counts how many fit the next batch, are rebuilding, wait on a repair or are not checked yet, and names a held batch's fix waiting there, so the counts add up to the changes waiting.
+Under its changes waiting, one line counts how many fit the next batch, are rebuilding, wait on a repair, wait for another change they are built on (named by its key) or are not checked yet, and names a held batch's fix waiting there, so the counts add up to the changes waiting.
+While a held batch's checks run again with its fix, that line counts the waiting changes against the run's version, marked **on early run**, and asks no change to rebuild until that run becomes the batch's version; with no such run, it says how many wait for the batch's repair.
 Its details card, from the panel's header button or a batch's row, which opens it on that batch, lists each failed check, the fix and the changes in the batch, and how each waiting change fits the next batch, including when checked against a held batch's snapshot without mixing waiting work into its repair.
 
 When your project's checks write its generated files again on a batch (the files its `.gitattributes` marks `linguist-generated`), a change that clashes with the batch only in such files still goes in.
 Those files keep the batch's copy, the batch writes them again, and the batch pull request's description names them.
 
 **Ask before merging** decides who merges.
-It is on for a new project, so finished work waits for your word.
+It is on for a new project.
+When a crewmate offers a merge, the decision model checks your standing directions against the card and the list of changed files, not the diff.
+If one of your directions permits this change, the app merges the offered version and shows you which direction it followed.
+If your directions say to ask, the merge waits for your click.
+When no direction decides, the project setting applies.
+When you add or change a direction while a merge one of them approved still waits, the decision model reads that same version again: the merge goes on if a direction still permits it, and otherwise waits for you, with the task saying which direction changed.
 Turn it off, and work that passes the checks may merge without asking you.
 
 **Merges need a review** turns on by itself when the project's rules, or its first pull request, show that a merge waits for a person's review, and you can turn it on or off yourself.
@@ -236,32 +243,14 @@ Change the line and press **Save**, or turn the switch off to leave it out.
 
 ## Settings from a project's files
 
-A repository can set its own **Scope**, **Rigor**, **Require pull request checks** and **Working branch** in `.infinitary/settings.json` on its default branch.
-
-```json
-{
-  "$schema": "https://docs.getinfinitary.com/schemas/project-settings.schema.json",
-  "scope": "The website and its blog.",
-  "rigor": "reviewed",
-  "requireChecks": true,
-  "workingBranch": "staging"
-}
-```
-
-`rigor` is `quick`, `standard` or `reviewed`, for **Quick**, **Default** or **Careful**.
-`workingBranch` names the branch new work goes into, as **Working branch** does, while the file itself is still read from the default branch.
-
-- A setting the file names shows on the project's page in **Settings → Projects** with the file and the version it came from, and changes only in the file.
-- A setting the file leaves out stays yours to change in Settings, and removing a setting from the file brings back the value Settings kept.
-- In a project of several repositories, each file sets only its own repository.
-- A change you merged yourself takes effect once it is on the default branch.
-  If it reaches the default branch from your working branch in one squashed commit, it waits for **Apply** instead.
-  Any other change waits on the repository's page with **Before**, **After** and **Apply**.
-- Tags, **Where changes go**, **Ask before merging**, **Decision cards** and the cost limit stay in Settings.
+A repository can set its own **Scope**, **Rigor**, **Require pull request checks** and **Working branch** in `.infinitary/settings.json` on its default branch, so everyone who works on it shares them.
+A setting the file names shows on the project's page with the file and the version it came from, and changes only in the file.
+A change you did not merge yourself waits for **Apply** on the project's page.
+See [Project files](/project-files/) for each setting, an example and what stays in Settings.
 
 ## The accounts a project uses
 
-Once an account is limited with **Use on**, a project's page in **Settings → Projects** shows an **Accounts** line: the accounts its work may run on, on this computer and on your other computers.
+Once an account is limited with **Use on**, a project's page in **Settings → Projects** shows an **Accounts** line: the accounts its work may run on, on the computer where your first mate lives and on your other computers.
 To change it, open the account's menu in **Settings → Intelligence** and choose **Use on**; see [Choose which account does what](/subscriptions-and-quota/#choose-which-account-does-what).
 If no account may run the project, its work waits until one does.
 

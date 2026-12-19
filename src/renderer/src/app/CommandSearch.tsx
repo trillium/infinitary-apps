@@ -10,20 +10,27 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { usePresence } from "../ambient/presence";
 import { cardTaskOf } from "../cards/cardTask";
 import { taskKeyIndex } from "../cards/taskLinks";
 import { Input, KeyCap } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
 import { usePopoverPresence } from "../design/motion";
+import { showFirstMate } from "../devices/FirstMateSwitcher";
+import { sectionWaitsForUpdate, showsSection } from "../devices/viewWords";
+import { pluginHost } from "../plugins/host";
+import { beginPointing, settingsPlaceState } from "../plugins/point/settingsPlace";
 import { type CardSearchRow, cardSearchRows } from "./cardSearchRows";
 import { cardStageUnreadSnapshot, subscribeCardStage } from "./cardStage";
 import { windowCommandLabels } from "./commandLabels";
 import { type CommandRow, commandRows, selectedSearchIndex, stepSelection } from "./commandRows";
+import { useCrewGroupingShown } from "./crewGroupingShown";
 import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchRows";
 import { goToPlace, noPlaceWords, type PlaceRow, placeRows } from "./goTo";
 import { projectFocus, useProjectFocus } from "./projectFocus";
 import { type ProjectSearchRow, projectSearchRows } from "./projectSearchRows";
+import { type SettingSearchRow, settingSearchRows } from "./settingSearchRows";
 import { closeCommandSearch, runWindowCommand, windowCommandRefusal } from "./shellCommands";
 import { useShellStore } from "./store";
 import { useTaskKeyNames } from "./taskKeyNames";
@@ -59,11 +66,18 @@ export function CommandSearch() {
 
 const NO_TRIGGER = { current: null };
 
-type SearchRow = CommandRow | FirstMateSearchRow | ProjectSearchRow | CardSearchRow | PlaceRow;
+type SearchRow =
+  | CommandRow
+  | FirstMateSearchRow
+  | ProjectSearchRow
+  | CardSearchRow
+  | SettingSearchRow
+  | PlaceRow;
 
 function rowIdentity(row: SearchRow): string {
   if ("placeId" in row) return `${row.kind}:${row.placeId}`;
   if ("cardId" in row) return `card:${row.cardId}`;
+  if ("setting" in row) return `setting:${row.setting.section}:${row.setting.item}`;
   if ("firstMateId" in row) return `first-mate:${row.firstMateId}`;
   if ("projectId" in row) return `project:${row.projectId}`;
   return `command:${row.id}`;
@@ -76,29 +90,42 @@ function SearchPanel({
   panel: React.RefObject<HTMLDivElement | null>;
   open: boolean;
 }) {
-  const [query, setQuery] = useState("");
+  // Words typed into Settings' own field open it with them (`openCommandSearch`),
+  // also when this panel first mounts for that opening.
+  const startWords = useShellStore((s) => s.commandSearchWords);
+  const [query, setQuery] = useState(startWords);
   const [selected, setSelected] = useState<string | null>(null);
   // The window as it would stand once search closes: every row is read
   // again whenever the shell changes, so a reason never goes stale.
   const shell = useShellStore();
   // Reveal can change New's availability without changing the shell selection.
   useSyncExternalStore(subscribeCardStage, cardStageUnreadSnapshot);
-  const { bindings, panels } = useInstalledKeymap();
+  const { bindings, panels, saved } = useInstalledKeymap();
+  const presenceWatched = usePresence((s) => s.watched);
   const picks = shell.commandSearchPicks;
-  const cardsOnly = shell.commandSearchCardsOnly && picks === null;
-  const opening = open ? (picks ?? (cardsOnly ? "cards" : "mixed")) : null;
+  const only = picks === null ? shell.commandSearchOnly : null;
+  const opening = open ? (picks ?? only ?? "mixed") : null;
   const [previousOpening, setPreviousOpening] = useState(opening);
   if (opening !== previousOpening) {
     setPreviousOpening(opening);
     if (opening !== null) {
-      setQuery("");
+      setQuery(startWords);
       setSelected(null);
     }
   }
-  const includeCards = picks === null && (cardsOnly || query.trim() !== "");
+  // Words typed into Settings' own field after it opened the search, before this field took focus.
+  const [previousWords, setPreviousWords] = useState(startWords);
+  if (startWords !== previousWords) {
+    setPreviousWords(startWords);
+    if (opening !== null) setQuery(startWords);
+  }
+  const typed = query.trim() !== "";
+  const includeCards = picks === null && (only === "cards" || (only === null && typed));
+  const includeSettings = picks === null && (only === "settings" || (only === null && typed));
   const focus = useProjectFocus();
   const { projectNames } = focus;
   const { labels } = useTaskKeyNames();
+  const groupingShown = useCrewGroupingShown();
   useEffect(
     () => (open && (includeCards || picks === "task") ? taskKeyIndex.hold() : undefined),
     [open, includeCards, picks],
@@ -107,7 +134,7 @@ function SearchPanel({
 
   const places = picks === null ? [] : placeRows(picks, query);
   const commands =
-    cardsOnly || picks !== null
+    only || picks !== null
       ? []
       : commandRows(
           query,
@@ -116,6 +143,7 @@ function SearchPanel({
           {
             devices: shell.devicesShown,
             secrets: shell.secretsShown,
+            calls: shell.callsShown,
             browserDisabled: shell.browserDisabled,
           },
           panels,
@@ -135,19 +163,47 @@ function SearchPanel({
       })
     : [];
   // Each kept first mate by its computer's name, after the window's commands.
-  const firstMates =
-    cardsOnly || picks !== null ? [] : firstMateSearchRows(shell.firstMates, query);
+  const firstMates = only || picks !== null ? [] : firstMateSearchRows(shell.firstMates, query);
   // Each project the top bar's pill offers, found by "filter by project" and its name.
-  const projects = cardsOnly || picks !== null ? [] : projectSearchRows(focus, query);
-  const rows: SearchRow[] = [...commands, ...firstMates, ...projects, ...cards, ...places];
+  const projects = only || picks !== null ? [] : projectSearchRows(focus, query);
+  const settings = includeSettings
+    ? settingSearchRows(query, {
+        thisMac: shell.thisMac,
+        dock: thisDesktop().dock,
+        material: thisDesktop().material,
+        tmux: saved.preset === "tmux",
+        grouping: groupingShown,
+        presence: presenceWatched,
+        sectionLabel: (id) => {
+          const section = pluginHost.settingsSections.get(id);
+          // A section behind a gate (Secrets, Devices) is known only once read; none holds a listed row.
+          return section &&
+            !section.enabled &&
+            showsSection(shell.thisMac, section) &&
+            !sectionWaitsForUpdate(shell.thisMac, section)
+            ? section.label
+            : undefined;
+        },
+      })
+    : [];
+  const rows: SearchRow[] = [
+    ...commands,
+    ...firstMates,
+    ...projects,
+    ...cards,
+    ...settings,
+    ...places,
+  ];
   const label =
     picks === "task"
       ? m.shellTaskSearchLabel()
       : picks === "panel"
         ? m.shellPanelSearchLabel()
-        : cardsOnly
+        : only === "cards"
           ? m.shellCardSearchLabel()
-          : m.shellCommandSearchLabel();
+          : only === "settings"
+            ? m.shellSettingSearchLabel()
+            : m.shellCommandSearchLabel();
   const first = rows[0] ? rowIdentity(rows[0]) : null;
   const at = selectedSearchIndex(rows.map(rowIdentity), selected);
   const chosen = at >= 0 ? rows[at] : undefined;
@@ -156,7 +212,11 @@ function SearchPanel({
   const field = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (opening !== null) field.current?.querySelector("input")?.focus({ preventScroll: true });
+    if (opening === null) return;
+    const input = field.current?.querySelector("input");
+    input?.focus({ preventScroll: true });
+    // Words it opened with keep typing on after the last of them.
+    input?.setSelectionRange(input.value.length, input.value.length);
   }, [opening]);
 
   // Pin the first result once it is drawn so later board updates cannot retarget Enter.
@@ -191,7 +251,11 @@ function SearchPanel({
     } else if ("firstMateId" in row) {
       if (row.refusal !== null) return;
       closeCommandSearch();
-      void window.infinitary.devices.showFirstMate(row.firstMateId).catch(() => undefined);
+      void showFirstMate(row.firstMateId, { menu: true });
+    } else if ("setting" in row) {
+      closeCommandSearch();
+      beginPointing();
+      useShellStore.setState(settingsPlaceState(row.setting));
     } else if ("projectId" in row) {
       if (row.refusal !== null) return;
       closeCommandSearch();
@@ -308,9 +372,11 @@ function SearchPanel({
             ? m.shellTaskSearchGroup()
             : picks === "panel"
               ? m.shellPanelSearchGroup()
-              : cardsOnly
+              : only === "cards"
                 ? m.shellCardSearchGroup()
-                : m.shellCommandSearchList()
+                : only === "settings"
+                  ? m.shellSettingSearchGroup()
+                  : m.shellCommandSearchList()
         }
         style={{
           display: "flex",
@@ -323,26 +389,31 @@ function SearchPanel({
         {rows.map((row, index) => {
           const place = "placeId" in row ? row : undefined;
           const card = "cardId" in row ? row : undefined;
+          const setting = "setting" in row ? row : undefined;
           const firstMate = "firstMateId" in row ? row : undefined;
           const project = "projectId" in row ? row : undefined;
           const command = "id" in row ? row : undefined;
           const previous = rows[index - 1];
           const previousPanel = previous && "panel" in previous ? previous.panel : undefined;
-          const heading = card
-            ? index === commands.length + firstMates.length + projects.length
-              ? m.shellCardSearchGroup()
+          const heading = setting
+            ? index === commands.length + firstMates.length + projects.length + cards.length
+              ? m.shellSettingSearchGroup()
               : undefined
-            : project
-              ? index === commands.length + firstMates.length
-                ? m.commandProjectFocusGroup()
+            : card
+              ? index === commands.length + firstMates.length + projects.length
+                ? m.shellCardSearchGroup()
                 : undefined
-              : firstMate
-                ? index === commands.length
-                  ? m.commandFirstMatesGroup()
+              : project
+                ? index === commands.length + firstMates.length
+                  ? m.commandProjectFocusGroup()
                   : undefined
-                : command?.panel !== previousPanel
-                  ? command?.panel
-                  : undefined;
+                : firstMate
+                  ? index === commands.length
+                    ? m.commandFirstMatesGroup()
+                    : undefined
+                  : command?.panel !== previousPanel
+                    ? command?.panel
+                    : undefined;
           return (
             <Fragment key={rowIdentity(row)}>
               {heading !== undefined && (
@@ -350,6 +421,7 @@ function SearchPanel({
                   role="presentation"
                   data-command-panel={command?.panel}
                   data-command-cards={card ? "" : undefined}
+                  data-command-settings={setting ? "" : undefined}
                   style={{
                     padding: "var(--space-2) var(--space-3) 0",
                     fontSize: "var(--text-xs)",
@@ -376,6 +448,8 @@ function SearchPanel({
                 data-command={command?.id}
                 data-command-card={card?.cardId}
                 data-command-place={place ? `${place.kind}:${place.placeId}` : undefined}
+                data-command-setting={setting ? setting.setting.item : undefined}
+                data-command-setting-section={setting?.setting.section}
                 data-command-first-mate={firstMate?.firstMateId}
                 data-command-project={project?.projectId}
                 onPointerMove={() => {
@@ -410,7 +484,7 @@ function SearchPanel({
                   >
                     {row.label}
                   </span>
-                  {(card ?? firstMate ?? project ?? place)?.context && (
+                  {(card ?? setting ?? firstMate ?? project ?? place)?.context && (
                     <span
                       style={{
                         fontSize: "var(--text-sm)",
@@ -418,7 +492,7 @@ function SearchPanel({
                         overflowWrap: "anywhere",
                       }}
                     >
-                      {(card ?? firstMate ?? project ?? place)?.context}
+                      {(card ?? setting ?? firstMate ?? project ?? place)?.context}
                     </span>
                   )}
                   {row.refusal !== null && (
@@ -458,7 +532,7 @@ function SearchPanel({
           color: "var(--fg-3)",
         }}
       >
-        {m.shellCommandSearchHint()}
+        {only === "settings" ? m.shellSettingSearchHint() : m.shellCommandSearchHint()}
       </p>
       {chosen?.refusal && (
         <span role="status" style={VISUALLY_HIDDEN}>

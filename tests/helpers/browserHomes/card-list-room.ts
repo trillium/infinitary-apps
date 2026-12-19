@@ -4,49 +4,77 @@ import { seedTask } from "../../../src/core/tasks/seedTask";
 import { TaskService } from "../../../src/core/tasks/taskService";
 import type { HomeRead } from "../browserFreshHome";
 
-type Row = { title: string; task?: string };
-type Input = { waiting: Row[]; aside: Row[] };
+/**
+ * The card-list-room test's story: the decisions waiting on the stage, the
+ * crewmates' cards put aside, and the first mate's own card put aside about
+ * a task, which its row names by that task's project before First mate.
+ */
+type Input = { waiting: string[]; aside: string[]; firstmate: string };
 
-const WAITING = 14;
-const idOf = (index: number) => `list-room-${index + 1}`;
+const waitingId = (index: number) => `room-waiting-${index + 1}`;
 
-/** Each waiting card's thread, read when the stage under the list prepares it. */
-export const asked: HomeRead[] = Array.from({ length: WAITING }, (_, i) => [
+/** Each waiting card's thread, read when the stage under the list shows or prepares it. */
+export const asked: HomeRead[] = Array.from({ length: 12 }, (_, index) => [
   "inf:cards:thread",
-  [idOf(i)],
+  [waitingId(index)],
 ]);
 
-/**
- * Ready crewmate decisions in the stack, the first on top, some about a
- * task; then `aside`, put aside, so the list folds them at its foot.
- */
-export default function seed(userDataDir: string, { waiting, aside }: Input): void {
-  if (waiting.length !== WAITING) throw new Error(`The seed stacks exactly ${WAITING} cards`);
+export default function seed(userDataDir: string, { waiting, aside, firstmate }: Input): void {
+  if (waiting.length !== asked.length)
+    throw new Error(`The seed stacks exactly ${asked.length} waiting cards`);
   const db = openDatabase(userDataDir);
   try {
     const tasks = new TaskService({ db, strict: true });
     const cards = new CardStore(db);
-    for (const [index, row] of [...waiting, ...aside].entries()) {
-      const task = row.task
-        ? seedTask(tasks, { id: `task-${idOf(index)}`, title: row.task, status: "idle" })
-        : undefined;
+    const decision = [
+      { id: "yes", label: "Approve", default: true },
+      { id: "no", label: "Not now" },
+    ];
+    for (const [index, title] of waiting.entries()) {
+      const task = seedTask(tasks, { id: `room-task-${index + 1}`, title, status: "idle" });
       cards.upsert({
-        id: idOf(index),
-        ...(index >= waiting.length ? { minimized: true as const } : {}),
+        id: waitingId(index),
         author: "crewmate",
         meta: "crewmate",
-        ...(task ? { taskId: task.id } : {}),
-        priority: 25,
-        title: row.title,
-        body: `<p>${row.title}.</p>`,
-        actions: [
-          { id: "yes", label: "Approve", default: true },
-          { id: "no", label: "Not now" },
-        ],
+        taskId: task.id,
+        priority: 20,
+        title,
+        body: `<p>${title}.</p>`,
+        actions: decision,
         status: "ready",
-        createdAt: 1000 + index,
+        createdAt: 10_000 + index,
       });
     }
+    for (const [index, title] of aside.entries()) {
+      const task = seedTask(tasks, { id: `room-aside-task-${index + 1}`, title, status: "idle" });
+      cards.upsert({
+        id: `room-aside-${index + 1}`,
+        author: "crewmate",
+        meta: "crewmate",
+        taskId: task.id,
+        priority: 20,
+        title,
+        body: `<p>${title}.</p>`,
+        actions: decision,
+        status: "ready",
+        minimized: true,
+        createdAt: 5_000 + index,
+      });
+    }
+    const about = seedTask(tasks, { id: "room-firstmate-task", title: firstmate, status: "idle" });
+    cards.upsert({
+      id: "room-firstmate",
+      author: "firstmate",
+      meta: "firstmate",
+      taskId: about.id,
+      priority: 20,
+      title: firstmate,
+      body: `<p>${firstmate}?</p>`,
+      actions: decision,
+      status: "ready",
+      minimized: true,
+      createdAt: 4_000,
+    });
   } finally {
     db.close();
   }

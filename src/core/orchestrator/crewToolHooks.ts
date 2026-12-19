@@ -22,7 +22,8 @@ import type {
   GithubWriteInput,
   ReadWorkflowInput,
 } from "../forge";
-import { hostEnv } from "../hostEnv";
+import { unstepped } from "../freeze/passSteps";
+import { hostEnv, withTaskGitKey } from "../hostEnv";
 import { knowledgeBinding } from "../knowledge/knowledgeTools";
 import {
   crewmateCardBodiesDir,
@@ -34,7 +35,7 @@ import {
 } from "../paths";
 import type { PanelPlaceResult } from "../personal/personalExtensions";
 import { renderPlaceText } from "../pi/panelTools";
-import { forOlderComputer } from "../secrets/elsewhere";
+import { forOlderComputer, withoutFirstInPlace, withoutRunFiles } from "../secrets/elsewhere";
 import { followCompletions } from "../session/followCompletions";
 import {
   type LimitedRequest,
@@ -68,27 +69,56 @@ import { deliverableOf } from "./workShape";
 const SECRET_USE_CONFIRMATION = contractChange("secret-use-confirmation");
 /** Allow for this task on a computer that runs work (`secret-task-yes-elsewhere.md`). */
 const SECRET_TASK_YES_ELSEWHERE = contractChange("secret-task-yes-elsewhere");
+/** A receipt's count of removed files, and an in-place pre-check (`secret-run-files.md`). */
+const SECRET_RUN_FILES = contractChange("secret-run-files");
+/** Allow for this task's first run starts in place there too (`secret-first-run-in-place.md`). */
+const SECRET_FIRST_RUN_IN_PLACE = contractChange("secret-first-run-in-place");
 
 /**
  * A task's uses as `machine` reads them: the typed confirmation refusal only
  * where that computer listed `secret-use-confirmation`, `forOlderComputer`'s
  * answer otherwise; and the computer marked `inPlace`, so its runs can be
- * allowed for their task, only where it listed `secret-task-yes-elsewhere`.
+ * allowed for their task, only where it listed `secret-task-yes-elsewhere`;
+ * and where a run's files go only where it listed `secret-run-files`; and
+ * that a card's Allow for this task starts its run in place, in the check's
+ * answer and a taken use, only where it listed `secret-first-run-in-place`.
  */
-export function usesForComputer<T extends Pick<SecretUsesElsewhere, "use">>(
+export function usesForComputer<
+  T extends Pick<SecretUsesElsewhere, "use"> & Partial<Pick<SecretUsesElsewhere, "take">>,
+>(
   uses: T,
   machine: string,
   machines?: { listsChange?(machine: string, change: ContractChangeName): boolean },
 ): T {
   const inPlace = machines?.listsChange?.(machine, SECRET_TASK_YES_ELSEWHERE) === true;
   const confirmation = machines?.listsChange?.(machine, SECRET_USE_CONFIRMATION) === true;
-  if (!inPlace && confirmation) return uses;
+  const runFiles = machines?.listsChange?.(machine, SECRET_RUN_FILES) === true;
+  const firstInPlace = machines?.listsChange?.(machine, SECRET_FIRST_RUN_IN_PLACE) === true;
+  if (!inPlace && confirmation && runFiles && firstInPlace) return uses;
+  const take = uses.take;
   return {
     ...uses,
     use: async (computer, input) => {
       const answer = await uses.use(inPlace ? { ...computer, inPlace: true } : computer, input);
-      return confirmation ? answer : forOlderComputer(answer);
+      const read = confirmation ? answer : forOlderComputer(answer);
+      const shaped = runFiles ? read : withoutRunFiles(read);
+      return firstInPlace ? shaped : withoutFirstInPlace(shaped);
     },
+    // An older computer's strict schema refuses the field: it starts the run as bound.
+    ...(take && !firstInPlace
+      ? {
+          take: async (
+            computer: Parameters<SecretUsesElsewhere["take"]>[0],
+            request: string,
+            call: string,
+          ) => {
+            const answer = await take(computer, request, call);
+            if (!("values" in answer)) return answer;
+            const { inPlace: _inPlace, ...values } = answer;
+            return values;
+          },
+        }
+      : {}),
   };
 }
 
@@ -198,6 +228,25 @@ export class CrewToolHooks {
       ...(workBranch && goesIntoOwnBranch(record, project) ? { ownBranch: true } : {}),
       ...(reader ? { fenced: true as const } : {}),
       onSpeed: (model, selection) => this.noteSpeed(task.id, model, selection),
+      ...(this.core.options.actionGate
+        ? {
+            actionGate: (action, signal, approval) =>
+              this.core.options.actionGate?.(task.id, machine, action, signal, approval) ??
+              Promise.reject(new Error("No action gate.")),
+          }
+        : {}),
+      ...(this.core.options.hooks
+        ? {
+            hooks: {
+              runs: () =>
+                this.core.options.hooks?.runsFor(
+                  this.core.options.tasks.get(task.id)?.repoId ?? null,
+                  this.core.options.policyOf?.(task.id),
+                ) ?? [],
+              context: { copies: this.core.options.hooks.copies(), owner: task.id },
+            },
+          }
+        : {}),
       requestedSpeed: (model) =>
         this.core.options.tasks.get(task.id)?.shape?.override_speed ??
         this.core.options.crewSpeed?.(model) ??
@@ -435,6 +484,9 @@ export class CrewToolHooks {
           this.appCommandHome(taskId, command),
         );
     }
+    // Its git reaches a code host only through the app's endpoint, with this
+    // task's own key (docs/forge.md, "Crew git through the app").
+    shell = withTaskGitKey(shell, taskId);
     return commitName ? withCommitName(shell, await commitName(spec.cwd, taskId)) : shell;
   }
 
@@ -494,7 +546,8 @@ export class CrewToolHooks {
    * here, in this Mac's knowledge, whatever computer the task runs on. A
    * computer that runs work forwards each call here once it speaks
    * `KNOWLEDGE_THERE_SINCE`. Its working copy there is no folder of this
-   * Mac's, so a kept source is checked where a reader with none checks it.
+   * Mac's, so a kept source naming a file is checked in the task's copy
+   * there through the computer port.
    */
   private knowledgeHooks(task: TaskRuntime, machine: string): Pick<CrewmateSpec, "knowledge"> {
     const knowledge = this.knowledgeFor(task.id, machine);
@@ -502,13 +555,23 @@ export class CrewToolHooks {
     const repoId = record?.repoId;
     if (!knowledge) return {};
     const cwd = machine === LOCAL_MACHINE_ID ? task.workspace?.cwd : undefined;
+    const copiesOf = this.core.options.copiesOf;
     return {
-      knowledge: knowledgeBinding(knowledge, () => ({
-        kind: "crewmate",
-        taskId: task.id,
-        repoId: repoId ?? "",
-        ...(cwd ? { cwd } : {}),
-      })),
+      knowledge: knowledgeBinding(
+        knowledge,
+        () => ({
+          kind: "crewmate",
+          taskId: task.id,
+          repoId: repoId ?? "",
+          ...(cwd ? { cwd } : {}),
+        }),
+        undefined,
+        // A task on another computer has its copy there (`ComputerCopiesSide.checkFiles`);
+        // one here, a task working in place included, is read in its own folder (`cwd`).
+        copiesOf && machine !== LOCAL_MACHINE_ID
+          ? (files) => copiesOf(record?.deviceId ?? machine).checkFiles(task.id, files)
+          : undefined,
+      ),
     };
   }
 
@@ -573,12 +636,16 @@ export class CrewToolHooks {
         } else if (event.type === "request_started") {
           task.unreadSteers = [];
           task.requestSince = this.core.now();
+          task.lastRequestStartedAt = task.requestSince;
         }
         this.core.steer.readInput(task, event);
         // The directions it read stay held until a fold (INF-2599).
         task.directions = heardDirections(task.directions, event);
         task.heldAssignment = heardDirections(task.heldAssignment, event);
+        task.heldReview = heardDirections(task.heldReview, event);
         task.heldPending = heardDirections(task.heldPending, event);
+        task.heldComputers = heardDirections(task.heldComputers, event);
+        task.heldTimeZone = heardDirections(task.heldTimeZone, event);
         // A fold is told on the next input, until its session reads it.
         this.core.sessions.hearFold(task, event);
         if (event.type === "background_work_changed") {
@@ -604,6 +671,7 @@ export class CrewToolHooks {
             event.unheard,
             event.promptUnread,
             event.leftOut,
+            event.cut ? { unexpected: event.unexpected === true } : undefined,
           );
           return;
         }
@@ -817,17 +885,20 @@ export class CrewToolHooks {
   /**
    * The live-build checks a crewmate on the personal workspace gets (Step 4):
    * absent on every other posture, so the tools never appear where there is
-   * no panel to check.
+   * no panel to check. Its own writes and edits are told to the workspace,
+   * so a turn's commit carries the folders this task wrote and leaves out
+   * those another live task wrote.
    */
   private panelToolHooks(
     task: TaskRuntime,
     personal: PersonalLiveDelegate | undefined,
-  ): Pick<CrewmateSpec, "onLintPanel" | "onPlacePanel" | "onCapturePanel"> {
+  ): Pick<CrewmateSpec, "onLintPanel" | "onPlacePanel" | "onCapturePanel" | "edits"> {
     if (!personal) return {};
     return {
       onLintPanel: (input) => personal.lint(input),
       onPlacePanel: (input) => this.placePanel(task, personal, input.id),
       onCapturePanel: (input) => personal.capture({ id: input.id, taskId: task.id }),
+      edits: (path) => personal.wrote(task.id, path),
     };
   }
 
@@ -887,14 +958,14 @@ export class CrewToolHooks {
         task.lastTurnCutOff = event.cutOff;
         task.lastTurnContextOverflow = event.contextOverflow;
         task.lastTurnRefused = event.refused;
+        task.lastTurnServerReason = event.serverReason;
         task.lastTurnBypassWithheld = event.bypassWithheld;
-        task.lastTurnAskFirst = event.askFirst;
         task.lastTurnCut = event.cut;
         task.lastTurnUnexpected = event.unexpected;
         // A crewmate's turn on any computer says the policy stopped it, so
         // the notice goes up for a computer that runs work too, whose
         // client's own report never reaches the home, naming that computer.
-        if (event.bypassWithheld && !event.askFirst) {
+        if (event.bypassWithheld) {
           const machine = this.core.facts.machineOf(task.id);
           this.core.cards.hostCards.addClaudeBypassCard(
             machine === LOCAL_MACHINE_ID
@@ -944,7 +1015,13 @@ export class CrewToolHooks {
       (repoId) => this.core.options.repos.get(repoId)?.name,
       (taskId) => servedNewestBody(this.core.cards, taskId),
       (taskId) => servedResolutionForTask(this.core.cards, taskId),
-      this.taskQueryReach(),
+      {
+        ...this.taskQueryReach(),
+        // INF-14038: crew reads held 44.7 s of alpha.202's stalls, which the
+        // pass record could not time; tallied, since crews read many a minute.
+        step: (run) =>
+          (this.core.options.step ?? unstepped)("crew-task-read", run, { tally: true }),
+      },
     );
   }
 
@@ -958,9 +1035,11 @@ export class CrewToolHooks {
     return {
       select: this.core.options.taskSelection,
       timeline: this.core.options.taskTimeline,
+      time: this.core.options.taskTime,
       pendingResponses: (taskId) => this.core.options.inbox.pendingResponses(taskId),
       cardWords: (taskId) => servedNewestWords(this.core.cards, taskId),
       projectFolder: (repoId) => this.core.options.repos.get(repoId)?.path,
+      tags: this.core.inPlaceWork.tagWaits.reader,
       sessionFolderOf: (record) => ({
         dir: crewmateSessionsDir(this.core.options.paths, record.id),
         computer: HOME.the,

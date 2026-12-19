@@ -5,6 +5,7 @@ import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { carefulFromAnswers } from "../tasks/planChain";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
+import { addCardWriterColumns } from "./cardMigrations";
 import { CardStore } from "./cardStore";
 import { openDatabase, PLAN_CHAIN_TICKS_VERSION } from "./db";
 
@@ -45,6 +46,7 @@ function savedProfile() {
   const older = openDatabase(dir, PLAN_CHAIN_TICKS_VERSION - 1);
   // Today's card writer names the later `snoozed_until` column, lent to the older schema here; its own migration leaves a column already there.
   older.exec("ALTER TABLE cards ADD COLUMN snoozed_until INTEGER");
+  addCardWriterColumns(older);
   const tasks = new TaskService({ db: older, now: () => 1_000 });
   const cards = new CardStore(older);
   const plan = (id: string, chain: PlanChain, body: string) => {

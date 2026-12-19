@@ -1,12 +1,18 @@
 import type { UseWhenCondition } from "@shared/accountUseWhen";
 import type { QuotaBudget } from "@shared/budget";
-import { type DecisionAnswer, decisionAnswerSchema } from "@shared/decisions";
-import type { CrewDecidedBy, ReviewerOutcomeKind } from "@shared/modelChoice";
+import {
+  type DecisionAnswer,
+  decisionAnswerSchema,
+  decisionOutcomeSchema,
+} from "@shared/decisions";
+import type { CandidateOutcome, CrewDecidedBy, ReviewerOutcomeKind } from "@shared/modelChoice";
+import type { Slot } from "@shared/modelSlots";
 import type { SpendBand } from "@shared/quotaSignals";
 import { z } from "zod";
 import type { WakeFacts } from "../orchestrator/wakes";
 import type { ChargeFact } from "../routing/placedWork";
 import type { AppDatabase } from "./db";
+import { indexedBy } from "./indexReadiness";
 import { prepared } from "./statements";
 
 /**
@@ -33,7 +39,28 @@ import { prepared } from "./statements";
  * or new.
  */
 
-export type DecisionKind = "routing" | "account" | "sort" | "correction";
+export type DecisionKind = "routing" | "account" | "sort" | "correction" | "merge";
+
+const mergeReceiptSchema = z.object({
+  outcome: decisionOutcomeSchema.optional(),
+  head: z.string(),
+  version: z.string(),
+  stateSha: z.string(),
+  contextSha: z.string(),
+  choice: z.string(),
+  direction: z.object({ id: z.string(), revision: z.number(), words: z.string() }).optional(),
+  /** The card's words the question read, so it can be asked again at the same version. */
+  card: z.object({ title: z.string(), text: z.string() }).optional(),
+  /** Each fact the question read, digested apart, so a later reading can name what changed. */
+  digest: z
+    .object({
+      parts: z.record(z.string(), z.string()),
+      directions: z.array(z.object({ id: z.string(), revision: z.number(), sha: z.string() })),
+    })
+    .optional(),
+});
+export type MergeReceipt = z.infer<typeof mergeReceiptSchema> & { row: number };
+export type MergeFactsDigest = NonNullable<MergeReceipt["digest"]>;
 
 const correctionFactsSchema = z.object({
   version: z.literal(1),
@@ -126,6 +153,13 @@ export type RoutingCandidateFact = {
   budget?: QuotaBudget;
   /** What became of it: picked, eligible (ranked, not picked), or why it was skipped. */
   status: string;
+  /**
+   * The same as a typed fact (INF-11730), so a reader never parses the
+   * status words; absent on rows before it, and on a model placed at no level.
+   */
+  outcome?: CandidateOutcome;
+  /** The levels it was placed at when the decision was made; absent on rows before INF-11730. */
+  levels?: Slot[];
   charge?: ChargeFact;
 };
 
@@ -183,6 +217,8 @@ export type CandidateFacts =
       selection?: SelectionFacts;
       /** The task named a model (rule R0): whether this choice serves it. */
       named?: boolean;
+      /** How many offered models sat at no level (INF-11730); absent on rows before it. */
+      unplaced?: number;
     }
   | {
       kind: "account-candidates";
@@ -354,6 +390,48 @@ const ROUTING_COLUMNS = `id, task_id, provider, model, bucket, rule, served, at,
 export class DecisionStore {
   constructor(private readonly db: AppDatabase) {}
 
+  recordMerge(
+    taskId: string,
+    target: string,
+    at: number,
+    facts: Omit<MergeReceipt, "row">,
+    model?: string,
+  ): MergeReceipt {
+    const { lastInsertRowid } = prepared(
+      this.db,
+      // i18n-exempt: the decision ledger’s prepared SQL
+      `INSERT INTO decisions (kind,task_id,at,wake,rule,verdict,model,facts_json) VALUES ('merge',?,?,?,?,?,?,?)`,
+    ).run(
+      taskId,
+      at,
+      target,
+      facts.direction?.id ?? null,
+      facts.choice,
+      model ?? null,
+      JSON.stringify(facts),
+    );
+    return { ...facts, row: Number(lastInsertRowid) };
+  }
+
+  endMergeDecisions(at: number): void {
+    prepared(
+      this.db,
+      // i18n-exempt: the decision ledger’s prepared SQL
+      `INSERT INTO decisions (kind,task_id,at,rule) VALUES ('merge','',?,'use-off')`,
+    ).run(at);
+  }
+
+  merge(taskId: string, target: string): MergeReceipt | undefined {
+    const row = prepared(
+      this.db,
+      // i18n-exempt: the decision ledger’s prepared SQL
+      `SELECT id, facts_json FROM decisions WHERE kind='merge' AND task_id=? AND wake=? AND id > COALESCE((SELECT MAX(id) FROM decisions WHERE kind='merge' AND task_id='' AND rule='use-off'),0) ORDER BY id DESC LIMIT 1`,
+    ).get(taskId, target) as { id: number; facts_json: string } | undefined;
+    if (!row) return undefined;
+    const facts = mergeReceiptSchema.safeParse(JSON.parse(row.facts_json));
+    return facts.success ? { ...facts.data, row: row.id } : undefined;
+  }
+
   /** Run a decision + its effect atomically (the store-first guarantee). */
   transaction<T>(fn: () => T): T {
     return this.db.transaction(fn)();
@@ -451,6 +529,23 @@ export class DecisionStore {
         input.facts ? JSON.stringify(input.facts) : null,
       );
     return Number(info.lastInsertRowid);
+  }
+
+  /**
+   * When an account was last picked, by the id its pick recorded (this
+   * Mac's own by its id, a computer's by its key); undefined when never:
+   * the turn-taking among equal accounts every computer's selector starts
+   * from after a restart (`SelectionMarks`).
+   */
+  lastAccountPick(account: string): number | undefined {
+    // i18n-exempt: a statement, never shown
+    const row = this.db
+      .prepare(
+        `SELECT at FROM decisions ${indexedBy(this.db, "decisions_account_pick")}
+         WHERE kind = 'account' AND account_id = ? ORDER BY at DESC LIMIT 1`,
+      )
+      .get(account) as { at: number } | undefined;
+    return row?.at;
   }
 
   /** The candidate facts a routing row saved, by its id; null when it saved none. */

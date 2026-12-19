@@ -42,6 +42,7 @@ import type { TaskBrowserHandle } from "@shared/taskBrowser";
 import { ACTION_VALUE_MAX_BYTES } from "../../shared/plugins/bridge";
 import { askedFromAView, askingViewLists } from "../askedFromAView";
 import { throughNow } from "../askedFromTheCommand";
+import { wordsNow } from "../askedOnWords";
 import { keepFiles, keepImages } from "../attachments";
 import { browserPolicyResult, isOpenBrowser } from "../browser/browserPolicy";
 import type { BrowserReturned, BrowserSlotFree, PageUnanswered } from "../browser/taskBrowsers";
@@ -613,6 +614,7 @@ export class CardActions {
       ...(submission !== undefined ? { submission } : {}),
       ...(valueJson !== undefined ? { frameValue: valueJson } : {}),
       ...(context ? { context } : { contextGap: decisionTaskId ? "task-missing" : "no-task" }),
+      ...(source === "chrome" && wordsNow() ? { fromWords: wordsNow() } : {}),
     };
     const by = source === "chrome" ? "captain" : scriptChooser(card.author);
     // Resolution records the choice and its true source, not operation

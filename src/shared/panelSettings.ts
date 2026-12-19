@@ -111,6 +111,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "show-card": { unreadable: "act" },
   "show-task": { unreadable: "act" },
   "show-settings": { unreadable: "act" },
+  "card-press": { unreadable: "act" },
   "words-act-like-clicks": { unreadable: "home" },
   "update-install": { unreadable: "act" },
   "update-later": { unreadable: "act" },

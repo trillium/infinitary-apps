@@ -77,6 +77,7 @@ A message typed on a paired view is a captain message (the captain's pick on FI3
 `app_change` then takes `from` (`turn`, a card's id, `crewmate-tab`, or `standing` with `task`): the host checks that message the way `heardDirection` does, and runs the line as the captain on a passing citation (`primitives/app-actions.md`, "Your words").
 A crewmate's report that quotes the captain passes nothing: only the cited message's own mark counts.
 On the captain's cited words a sign-in, key or link line runs its card's own arrival in the window they spoke from (this computer's for a phone, a command or a program) and files no card, and an act marked destructive or permanent returns readback words first; with no citation it files its card.
+`card-press` presses a declared button on an open card as the captain's click on the same cited words, with a readback first for a danger or discard button, and refuses what needs the card's own fields or an administrator's password.
 The served text names none of this repository's setup.
 `judgment` is the first mate's at any wake too, on its own judgment: its evidence is its reason, which the change keeps, never the captain's ask.
 `direction` (INF-638, `judgment`) adds, revises and retires one of the captain's standing directions through `inf:knowledge:direction:set`, and lists them as its current value from `inf:knowledge:directions`.

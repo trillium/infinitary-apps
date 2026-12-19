@@ -204,9 +204,15 @@ The program has one such card, which a later refusal revises in place, and its m
 ## Words through a connector
 
 A message that arrives through a connector carries the mark `connector:<name>`.
-When the captain cites it with `from` on `app_change`, it runs a `hands` or `yours` line only if that service holds every consent kind the act's own click needs: `app`, `danger` too for a destructive or permanent act, and the act's own kind where it has one, such as `integration`, `install`, `account` or `secrets` (`wordsConsentKinds`, `wordsPassOrigin` in `src/shared/wordsAuthority.ts`; `holds` in `connector.ts`).
+When the captain cites it with `from` on `app_change`, it runs a `hands` or `yours` line (except `card-press`, below) only if that service holds every consent kind the act's own click needs: `app`, `danger` too for a destructive or permanent act, and the act's own kind where it has one, such as `integration`, `install`, `account` or `secrets` (`wordsConsentKinds`, `wordsPassOrigin` in `src/shared/wordsAuthority.ts`; `holds` in `connector.ts`).
 It never runs the switch Your words act like your clicks, and never a `connector` consent, so a program's words never widen its own ticks.
 Nor does it pause, retick, remove or end the answer page of any program (`WORDS_ABOUT_PROGRAMS`), its own included.
+
+### Words that press
+
+`card-press` (`app_change`, `src/core/connector/cardPress.ts`) presses a button on an open card on cited words, and is the one `yours` line that needs the `answer` ability and the button's own ticks rather than the app tick.
+Its consents are the button's own, read by `consentKindsOf` (`consentsAsked` in `cardGate.ts`) and held against the service the cited message came through; a program's words never press a `connector` consent, and a press that opens a page refuses when no window takes it.
+A program's words press a merge, discard, kept write, allow, validation approval, required action, integration approval or danger button only with that tick; a window-only button refuses for any origin.
 
 ## An admin program
 

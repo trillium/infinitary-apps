@@ -11,6 +11,7 @@ import { automationLines } from "./automationActions";
 import { batchLines } from "./batchActions";
 import { budgetLines } from "./budgetActions";
 import { shortCommit } from "./buildIdentity";
+import { cardPressLines } from "./cardPressActions";
 import { type AppCostLimitView, costLimitSchema, formatUsd } from "./costLimit";
 import { crewActionsLines } from "./crewActionsActions";
 import { crewSimpleOnlyLines } from "./crewSimpleOnlyActions";
@@ -419,6 +420,7 @@ const actionLines = {
   ...projectMoveLines,
   ...modelPinLines,
   ...wordsActLines,
+  ...cardPressLines,
   "project-setup": {
     area: "projects",
     tier: "hands",

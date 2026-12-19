@@ -111,7 +111,15 @@ The captain's typed words carry their click's authority (`src/shared/wordsAuthor
   Words that came through any connected program never run a line in `WORDS_ABOUT_PROGRAMS` (a program's pause, ticks, removal and answer page), so a program cannot change its own place; the answer-page line runs only to end it, since making or copying one puts its key in a message.
   The check, cancel and discover steps of a sign-in the captain started are lines too and carry no key, code or password; starting a sign-in and answering its prompt stay outside as credentials.
   Four stay in `ACTION_EXCEPTIONS` with their ground: `inf:secrets:decide` (a device's signature), `inf:update:hold` (the window's own hold), and `inf:app:reset-prepare` and `inf:home-reset:start` (the system's confirmation).
-  A card's own buttons are outside this table (`inf:cards:act`).
+  A card's own buttons are pressed by `card-press` below.
+- `card-press` (`src/shared/cardPressActions.ts`, `src/core/connector/cardPress.ts`) presses a declared button on an open card as the captain's click, through `CardActions.act`, on cited typed words: `value` is `card`, `version` (`<revision>/<lifecycle>`, the card's offer and lifecycle ids, as `cards` prints it), `button` and `answers` by question name as the window's footer sends them (`windowAnswers`).
+  The host reads the button's consents with `consentKindsOf` and holds them against where the words came from: a window, paired view, phone or the `command` door passes; a connected program's words press only when it is connected and not paused, holds the `answer` ability and every kind the button asks for, and never a `connector` kind (a program's words never widen its own ticks).
+  A press that opens a page refuses when no window can open it, and an answer written in words must be quoted from the cited words: a Something else row, `anything_else` and a free-text field; a pick, number or date is a typed fact.
+  A card read at another version presses nothing and answers with the card as it is now.
+  A button that goes with typed fields or an administrator's password (`windowOnlyReason`) refuses and brings its card to the front instead.
+  A `danger` button or a `settle discard` first reads back the card's title and words and runs only on a newer typed yes, as the lines in `WORDS_DANGER` do.
+  A Secrets approval still asks the home computer's own system confirmation, since the press only starts its flow.
+  The press is recorded on the card's `action` observation as `fromWords` (`docs/card-evidence.md`).
 - Settings > General has the switch `words-act-like-clicks` (`inf:settings:words-act:get/set`, on by default, shown in every window that reaches a home with the contract change `words-act-switch`).
   Words change it, and a program's words never turn it on or widen the service's own ticks.
 

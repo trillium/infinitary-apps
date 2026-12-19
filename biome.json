@@ -408,6 +408,7 @@
         "!src/core/core.settings.trail.test.ts",
         "!src/core/core.settingsParity.test.ts",
         "!src/core/core.wordsAuthority.test.ts",
+        "!src/core/core.cardPress.test.ts",
         "!src/core/core.wiring.test.ts",
         "!src/core/core.feedback.test.ts",
         "!src/core/forge/providers/plainGit.test.ts",

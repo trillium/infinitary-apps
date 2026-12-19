@@ -38,6 +38,7 @@ import {
 import { parseWithZodRefusal } from "@shared/zodRefusal";
 import { Type } from "typebox";
 import { LOCAL_CLIENT } from "../connection/connection";
+import type { CardPressRead } from "../connector/cardPress";
 import type { CoreDispatch } from "../dispatcher";
 import { renderSignInRefusal, SignInRequiredError } from "../forge";
 import { DIRECTION_HEARD_FIELD_REFUSAL } from "../orchestrator/captainOverrides";
@@ -97,6 +98,14 @@ export type AppToolsDelegate = {
     | { opened: true; device: string; note?: string }
     | { opened: false; message: string; unknown?: true }
   >;
+  /**
+   * Reads a card press on the captain's words (`card-press`): the version, the
+   * button's consents against where the words came from, and the answers as
+   * the window sends them.
+   */
+  press?: (value: unknown, words: WordsPassed) => Promise<CardPressRead>;
+  /** Opens in the captain's window what a pressed button opens, and says what came of it. */
+  openPressed?: (effect: { target?: string }, words: WordsPassed) => Promise<string>;
   /** The newest act run on the captain's words, read from its saved operation, with the value that takes it back. */
   lastWordsAct?: () => { action: ActionName; reverse: Record<string, unknown> | null } | undefined;
   /** The home's system, for an offer whose words name its settings; a Mac's unless named. */
@@ -470,8 +479,31 @@ export function createAppTools(delegate: AppToolsDelegate) {
           // from the offer, so a computer the card would refuse is never acted on.
           if (words && line.tier === "hands" && line.change && line.offer)
             await handoverOffer(delegate.dispatch, action, value, delegate.platform);
+          // A press is read against its card first: the version, the button's
+          // own consents and the answers; a danger or discard button reads back.
+          let pressSays: string | undefined;
+          let pressLabel = "";
+          let earlier: string | undefined;
+          if (action === "card-press") {
+            if (!words)
+              return {
+                text: "Words refused: nothing ran. card-press runs only on the captain's typed words; cite them with from (turn, a card's id, crewmate-tab or standing with task).",
+              };
+            if (!delegate.press) return { text: "This seat cannot press a card." };
+            // The yes that follows a readback quotes nothing: answers are checked against the words they were read back for too.
+            earlier = params.readback ? readbacks.get(params.readback)?.said : undefined;
+            const read = await delegate.press(
+              value,
+              earlier ? { ...words, words: `${earlier}\n${words.words}` } : words,
+            );
+            if (!read.ok) return { text: read.text };
+            value = read.value;
+            pressSays = read.readback;
+            pressLabel = read.label;
+            words = { ...words, press: { button: read.label, card: read.title } };
+          }
           // A readback names what will run and waits for a yes typed after it.
-          if (words && needsReadback(action)) {
+          if (words && (needsReadback(action) || pressSays !== undefined)) {
             const held = params.readback ? readbacks.get(params.readback) : undefined;
             const wording = JSON.stringify(value);
             const answered =
@@ -481,7 +513,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
               (words.seq !== undefined ? words.seq > held.seq : (words.at ?? 0) > held.at);
             if (!answered) {
               // The card's own words name the computer and the effect.
-              let says = action === "purge" ? PURGE_SAYS : "";
+              let says = action === "purge" ? PURGE_SAYS : (pressSays ?? "");
               if (line.says) {
                 const read = line.current
                   ? await delegate.dispatch(line.current as CoreInvokeChannel, []).catch(() => null)
@@ -505,6 +537,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
                 value: wording,
                 seq: delegate.wordsSeq?.() ?? words.seq ?? 0,
                 at: Date.now(),
+                said: earlier ? `${earlier}\n${words.words}` : words.words,
               });
               return {
                 text: JSON.stringify({
@@ -629,6 +662,15 @@ export function createAppTools(delegate: AppToolsDelegate) {
             return {
               text: `Nothing changed: ${ABILITY_REFUSED[refused] ?? `the app refused it (${refused})`}`,
             };
+          // A press the card refused ran nothing: say only that.
+          if (action === "card-press" && (answer as { refusal?: string } | null)?.refusal)
+            return { text: `Nothing was pressed: ${(answer as { refusal: string }).refusal}` };
+          // A pressed button that opens a page does it in the window they spoke from.
+          const pressedEffect = (answer as { effect?: { target?: string } } | null)?.effect;
+          const opened =
+            action === "card-press" && pressedEffect && words
+              ? await delegate.openPressed?.(pressedEffect, words)
+              : undefined;
           // A window answers its whole value with the change, checked as it
           // arrives, so a change it made is never lost to a read after it.
           const result =
@@ -643,6 +685,8 @@ export function createAppTools(delegate: AppToolsDelegate) {
               ...(notice ? { notice } : {}),
               action,
               ...(words ? { onYourWords: true } : {}),
+              ...(pressLabel ? { pressed: pressLabel } : {}),
+              ...(opened ? { window: opened } : {}),
               ...(line.answers ? { answer: line.answers(answer) } : {}),
               ...((action === "integration-settings" &&
                 (result as IntegrationsView).refreshPending) ||

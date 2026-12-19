@@ -1,4 +1,9 @@
-import { FRAME_BRIDGE_VERSION } from "@shared/plugins/bridge";
+import {
+  FRAME_BRIDGE_VERSION,
+  FRAME_HATS_LINE_MAX,
+  FRAME_HATS_LINES_MAX,
+  frameMessageSchema,
+} from "@shared/plugins/bridge";
 import { frameCsp } from "@shared/plugins/containment";
 import { buildFrameDocument } from "@shared/plugins/frameDocument";
 import { expect, test } from "vitest";
@@ -342,4 +347,70 @@ test("an edit goes into the box the hat names even when another box holds focus,
   expect(await inFrame(() => (document.getElementById("s") as HTMLInputElement).value, null)).toBe(
     "hunter",
   );
+});
+
+test("white space between two inline elements keeps their words apart, and a preformatted line made of spans keeps its newline", async () => {
+  const host = await mounted(
+    `<p><b>Ship</b> <a href="#x">docs</a></p><pre><span>first</span>\n<span>second</span></pre>`,
+    "",
+  );
+  const lines = await read(host, 1);
+  expect(lines.map((line) => line.text)).toEqual(["Ship docs", "first", "second"]);
+});
+
+test("white space between blocks opens no run of its own, so the text after it keeps the first run's identity", async () => {
+  const host = await mounted(`<div>one</div> <div>two</div>tail`, "");
+  const lines = await read(host, 1);
+  const tail = lines.find((line) => line.text.startsWith("tail"));
+  expect(tail?.base).toBe(0);
+});
+
+test("a frame that reports more lines than the limit sends the limit, in a message the window's schema takes", async () => {
+  const cells = Array.from(
+    { length: FRAME_HATS_LINES_MAX + 200 },
+    () => `<span style="display:inline-block;width:8px;height:4px;overflow:hidden">x</span>`,
+  ).join("");
+  const host = await mounted(`<div style="font-size:4px;line-height:4px">${cells}</div>`, "");
+  const lines = await read(host, 1);
+  expect(lines).toHaveLength(FRAME_HATS_LINES_MAX);
+  expect(
+    frameMessageSchema.safeParse(host.heard.find((m) => m.type === "hats-lines")).success,
+  ).toBe(true);
+});
+
+test("a line longer than the limit keeps its first characters", async () => {
+  const host = await mounted(`<p>${"word ".repeat(FRAME_HATS_LINE_MAX)}</p>`, "");
+  const lines = await read(host, 1);
+  expect(lines.map((line) => line.text.length)).toEqual([FRAME_HATS_LINE_MAX]);
+  expect(
+    frameMessageSchema.safeParse(host.heard.find((m) => m.type === "hats-lines")).success,
+  ).toBe(true);
+});
+
+test("words inside a closed details are not read, and the summary is", async () => {
+  const host = await mounted(
+    `<details><summary>Summary</summary><p>hidden words</p></details>`,
+    "",
+  );
+  const texts = (await read(host, 1)).map((line) => line.text);
+  expect(texts).toContain("Summary");
+  expect(texts).not.toContain("hidden words");
+});
+
+test("each read arms one move message: the next scroll or change sends it, and a second change sends nothing until the next read", async () => {
+  const host = await mounted(`<div style="height:3000px"><p id="plain">Plain</p></div>`, "");
+  const moved = () => host.heard.filter((m) => m.type === "hats-moved").length;
+  await read(host, 1);
+  await inFrame(() => window.scrollTo(0, 200), null);
+  await expect.poll(moved).toBe(1);
+  await inFrame(() => {
+    (document.getElementById("plain") as HTMLElement).textContent = "Changed";
+  }, null);
+  await new Promise((done) => setTimeout(done, 500));
+  expect(moved()).toBe(1);
+  await read(host, 2);
+  await inFrame(() => {
+    (document.getElementById("plain") as HTMLElement).textContent = "Changed again";
+  }, null);
+  await expect.poll(moved).toBe(2);
 });

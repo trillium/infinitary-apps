@@ -411,7 +411,11 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
           (SKIPPED.has(node.tagName.toUpperCase()) && !(node instanceof SVGElement))
         )
           return NodeFilter.FILTER_ACCEPT;
-        return node instanceof HTMLElement && node.hidden
+        const closed =
+          node.parentElement instanceof HTMLDetailsElement &&
+          !node.parentElement.open &&
+          node.tagName !== "SUMMARY";
+        return (node instanceof HTMLElement && node.hidden) || closed
           ? NodeFilter.FILTER_REJECT
           : NodeFilter.FILTER_SKIP;
       }

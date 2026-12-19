@@ -155,3 +155,13 @@ test("a line break between two words is a space, never one glued word", () => {
   scan.release();
   expect(texts).toEqual(["one two"]);
 });
+
+test("words inside a closed details wear no hat, and its summary does", () => {
+  mount(
+    `<details style="font:16px monospace"><summary>Summary</summary><p>hidden words</p></details>`,
+  );
+  const scan = scanHatLines();
+  const texts = scan.lines.map((line) => line.text);
+  scan.release();
+  expect(texts).toEqual(["Summary"]);
+});

@@ -88,11 +88,12 @@ A card's or panel's frame is another page, so its bridge (`src/shared/plugins/fr
 The window sends `hats-read` with the part of the frame the person sees, and the bridge answers `hats-lines` with its lines (the same grouping as the window's) and the values of its text boxes, at most `FRAME_HATS_LINES_MAX` lines of `FRAME_HATS_LINE_MAX` characters.
 The window allocates hats over the frame's lines and the window's own as one view, asks `hats-place` for where each hat's character sits, and draws the hat over the frame.
 The window draws every hat, never the page, so one allocation, one set of colors and one legend serve the window and its frames; it draws only the points the page answers that fall inside the part of the frame that shows.
-A page that scrolls or changes after a read says so with `hats-moved`, a moment after and only while the window keeps reading, so the window reads again and its hats follow.
+Each read arms one `hats-moved` in the page: the first scroll or change after it says so, a moment later and with no time limit, and the window's next read arms it again, so the window reads again and its hats follow.
 A hat action goes back as `hats-act` after the window gives the frame its focus, since a page may click or edit only while its frame holds focus: `take` selects the word in the frame, `follow` clicks its link or button, and `edit` chucks or changes a word in a text box of the card, leaving the caret there.
 Bring from a text box of a card sends `insert`, which writes the word into the box the page holds focus in, never a secret one.
 A word is acted on only while the page still reads it as it did at the read, so a card that rewrites its text in between gets `moved`.
-The window shows its own hats first and the pages' when they answer, so a page that never answers costs only its own hats.
+The window shows its own hats first and the pages' when they answer, keeping the pages' last hats drawn and allocated meanwhile, so a card's hat neither blinks nor changes letter and a page that never answers costs only its own hats.
+Escape leaves hat mode at once, even while a page has not answered.
 The bridge answers `hats-acted` with `done`, `moved` (the page changed since the read), `none` (nothing to follow) or `locked` (read-only text, a read-only or disabled box, or a word outside a text box), and the window says so in words.
 Every message carries the document id and a sequence number, and the window takes an answer only for the sequence it asked.
 A secret field is never read, placed or edited, and a card's page cannot learn more than it already shows.

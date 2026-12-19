@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "5965e6afc95bdb4b"
+    "de67d075fc8d28fd"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -371,12 +371,13 @@ Tant que tu n'as pas répondu, chacun de ses appels est refusé, et **Pas mainte
 Une fois autorisé, ce qu'il change est marqué **De** suivi de son nom, dans la fenêtre et auprès de ton premier officier.
 Un programme autorisé à répondre aux cartes presse les boutons d'une carte et répond à ses questions comme le ferait ton clic dans la fenêtre : le bouton par défaut attend chaque réponse obligatoire, et une carte qui a changé depuis que le programme l'a lue est refusée, le refus montrant la carte telle qu'elle est maintenant.
 Un programme apprend quels choix il ne peut pas faire, et pourquoi : une carte à laquelle il ne peut pas répondre, un consentement que tu n'as pas coché, ou un bouton qui demande ta présence.
-Sous **Services connectés**, dans le même cadre, chaque programme montre ses capacités et ses consentements sous forme de cases, et quand il a demandé pour la dernière fois, avec **Mettre en pause** et **Retirer**.
+Dès qu’un programme est connecté, **Services connectés** est le premier cadre de la page. Là, chaque programme montre ses capacités et ses consentements sous forme de cases, et quand il a demandé pour la dernière fois, avec **Mettre en pause** et **Retirer**.
 Tu coches ou décoches chacune d'elles là, à tout moment, sans retirer le programme.
 Décocher une case s'applique à l'appel suivant du programme, et les outils d'une capacité nouvellement cochée apparaissent quand le programme relit la liste de ses outils, par exemple à son redémarrage.
 Un consentement que tu n'as pas coché est refusé à ce programme et laissé à ton propre clic.
 Infinitary te demande aussi sur une carte quand un bouton est refusé à un programme : **Autoriser ce type** ajoute les consentements manquants, **Tout autoriser** laisse le programme appuyer sur chaque bouton, maintenant et plus tard, Fusionner et les dépenses compris, et **Pas maintenant** ne change rien et ne redemande pas pour ce bouton. Le programme appuie de nouveau une fois que tu l'as autorisé.
 Chaque programme a un interrupteur, **Me demander sur une carte quand ce programme appuie sur un bouton qui lui est interdit**, dans Réglages, Intégrations. Il est activé jusqu'à ce que tu le désactives ; désactivé, un bouton refusé ne demande rien et reste là pour ton propre clic.
+Chaque programme a aussi un interrupteur **Tout autoriser**. Activé, chaque capacité et chaque consentement compte comme autorisé, y compris les types ajoutés plus tard, et les cases isolées apparaissent couvertes ; désactivé, vos propres cases comptent de nouveau comme vous les avez laissées. Chaque changement que vous ou un programme administrateur faites à une capacité, un consentement ou l’interrupteur laisse une ligne dans Activité, avec le nom du programme et ce qui a changé.
 Chaque type de bouton a le sien, d'une fusion à une approbation de Secrets, si bien qu'un programme dont toutes les cases sont cochées presse les boutons que tu presses.
 **Autoriser ou refuser d'autres programmes et choisir ce que chacun peut faire** fait d'un programme un administrateur : il laisse entrer d'autres programmes sans carte, choisit ce que chacun peut faire et peut en faire un autre administrateur.
 Un programme auquel tu as répondu **Pas maintenant**, ou que tu as limité à un projet, reste comme tu l'as laissé.

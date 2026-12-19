@@ -380,6 +380,7 @@
   "settingsConnectorCardTitle": "允许 {service} 使用 Infinitary 吗？",
   "settingsConnectorClientOf": "{project} 的客户端：可查看并按下该项目任务的每张未结卡片，立即生效，标注为来自 {service}。不按任何同意。",
   "settingsConnectorEverything": "全部允许",
+  "settingsConnectorEverythingCovered": "关闭它或取消一个勾选,你自己的勾选就会恢复。开启期间,下面每个勾选都视为已允许。",
   "settingsConnectorEverythingNote": "“全部允许”让 {service} 以及以该名称连接的所有程序按下任何按钮(包括合并和支出),并放行其他程序,之后新增的类别也包括在内。在设置、集成中取消一个勾选即可结束。",
   "settingsConnectorGrants": "可按下：{kinds}",
   "settingsConnectorIntro": "你允许通过 MCP 命令使用 Infinitary 的程序。每个程序只在同意被勾选时才能按下它。",

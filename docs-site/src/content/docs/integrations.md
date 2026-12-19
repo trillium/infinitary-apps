@@ -336,12 +336,13 @@ Until you answer, every call it makes is refused, and **Not now** keeps it refus
 Once it is allowed, what it changes is marked **From** its name, in the window and to your first mate.
 A program allowed to answer cards presses a card's buttons and answers its questions as your click in the window would: the default button waits for every required answer, and a card that changed since the program read it is refused, with the card as it is now.
 A program is told which choices it may not make, and why: a card it may not answer, a consent you did not tick, or a button that needs you in person.
-Under **Connected services** in the same box, each program shows its abilities and consents as ticks, and when it last asked, with **Pause** and **Remove**.
+Once a program is connected, **Connected services** is the first box on the page. Each program there shows its abilities and consents as ticks, and when it last asked, with **Pause** and **Remove**.
 You tick or clear any of them there at any time, without removing the program.
 Clearing one applies on the program's next call, and a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts.
 A consent you did not tick is refused to that program and left for your own click.
 Infinitary also asks you on a card when a program is refused a button: **Allow this kind** adds the missing consents, **Allow everything** lets the program press every button now and later, Merge and spending included, and **Not now** changes nothing and does not ask again about that button. The program presses again once you allow it.
 Each program has a switch, **Ask me on a card when this program presses a button it may not**, in Settings, Integrations. It is on until you turn it off; off, a refused button asks nothing and stays for your own click there.
+Each program also has an **Allow everything** switch. On, every ability and consent counts as allowed, kinds added later too, and the single ticks show as covered; off, your own ticks count again as you left them. Every change you or an admin program make to an ability, a consent or the switch leaves a line in Activity naming the program and what changed.
 Every kind of button has one, from a merge to a Secrets approval, so a program with all of them ticked presses the buttons you press.
 **Allow or refuse other programs, and set what each may do** makes a program an admin: it lets other programs in with no card, sets what each may do, and can make another one an admin.
 A program you answered **Not now**, or limited to one project, stays as you left it.

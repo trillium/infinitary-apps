@@ -596,6 +596,8 @@ export function IntegrationsTab() {
         </div>
       </div>
       <SettingError error={error} />
+      {/* First, so a person who let a program in finds what it may do without scrolling past every computer's rows. */}
+      <ConnectorsSection services={view.connectors} onView={setView} />
       <div className="fm-forges-box" data-integrations-list="">
         {loaded && connected.length === 0 && !computerRows && (
           <div className="fm-forges-quiet" data-integrations-quiet="">
@@ -891,7 +893,6 @@ export function IntegrationsTab() {
         }}
         onLink={() => change(() => window.infinitary.integrations.linkInbox())}
       />
-      <ConnectorsSection services={view.connectors} onView={setView} />
       <LogLinksSection />
       {/* What task browsers may reach beyond public websites (docs/task-browser.md). */}
       <PrivateSitesSection />

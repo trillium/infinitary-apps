@@ -634,7 +634,10 @@ export class ConnectorStore {
    */
   tick(
     name: string,
-    tick: Exclude<ConnectorTick, ConnectorGrantChange | { asks: boolean }>,
+    tick: Exclude<
+      ConnectorTick,
+      ConnectorGrantChange | { asks: boolean } | { everything: boolean }
+    >,
   ): boolean {
     const service = this.find(name);
     if (!service || service.state !== "connected") return false;
@@ -768,6 +771,7 @@ export class ConnectorStore {
         ...(service.lastUsedAt !== undefined ? { lastUsedAt: service.lastUsedAt } : {}),
         picks: service.picks,
         ...(service.noAsk ? { asks: false as const } : {}),
+        ...(this.holdsAll(service) ? { everything: true as const } : {}),
       };
     });
   }

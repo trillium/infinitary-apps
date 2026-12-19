@@ -1900,6 +1900,10 @@ public enum PhoneMessages {
     public static func `feedComputerWorkOn`(`name`: String, `where`: String) -> String { PhoneWords.format("feedComputerWorkOn", [`name`, `where`]) }
     public static func `feedConnectorAllowedEverything`(`service`: String) -> String { PhoneWords.format("feedConnectorAllowedEverything", [`service`]) }
     public static func `feedConnectorAllowedKinds`(`kinds`: String, `service`: String) -> String { PhoneWords.format("feedConnectorAllowedKinds", [`kinds`, `service`]) }
+    public static func `feedConnectorEverythingOff`(`service`: String) -> String { PhoneWords.format("feedConnectorEverythingOff", [`service`]) }
+    public static func `feedConnectorGave`(`names`: String, `service`: String) -> String { PhoneWords.format("feedConnectorGave", [`names`, `service`]) }
+    public static func `feedConnectorGaveTook`(`added`: String, `removed`: String, `service`: String) -> String { PhoneWords.format("feedConnectorGaveTook", [`added`, `removed`, `service`]) }
+    public static func `feedConnectorTook`(`names`: String, `service`: String) -> String { PhoneWords.format("feedConnectorTook", [`names`, `service`]) }
     public static func `feedContainerFinished`() -> String { PhoneWords.format("feedContainerFinished", []) }
     public static func `feedContainerStopped`() -> String { PhoneWords.format("feedContainerStopped", []) }
     public static func `feedCrewActionsAskFirst`() -> String { PhoneWords.format("feedCrewActionsAskFirst", []) }
@@ -4652,6 +4656,7 @@ public enum PhoneMessages {
     public static func `settingsConnectorCardTitle`(`service`: String) -> String { PhoneWords.format("settingsConnectorCardTitle", [`service`]) }
     public static func `settingsConnectorClientOf`(`project`: String, `service`: String) -> String { PhoneWords.format("settingsConnectorClientOf", [`project`, `service`]) }
     public static func `settingsConnectorEverything`() -> String { PhoneWords.format("settingsConnectorEverything", []) }
+    public static func `settingsConnectorEverythingCovered`() -> String { PhoneWords.format("settingsConnectorEverythingCovered", []) }
     public static func `settingsConnectorEverythingNote`(`service`: String) -> String { PhoneWords.format("settingsConnectorEverythingNote", [`service`]) }
     public static func `settingsConnectorGrants`(`kinds`: String) -> String { PhoneWords.format("settingsConnectorGrants", [`kinds`]) }
     public static func `settingsConnectorIntro`() -> String { PhoneWords.format("settingsConnectorIntro", []) }
@@ -9337,6 +9342,10 @@ extension PhoneWords {
         "feedComputerWorkOn": ["name", "where"],
         "feedConnectorAllowedEverything": ["service"],
         "feedConnectorAllowedKinds": ["kinds", "service"],
+        "feedConnectorEverythingOff": ["service"],
+        "feedConnectorGave": ["names", "service"],
+        "feedConnectorGaveTook": ["added", "removed", "service"],
+        "feedConnectorTook": ["names", "service"],
         "feedContainerFinished": [],
         "feedContainerStopped": [],
         "feedCrewActionsAskFirst": [],
@@ -12089,6 +12098,7 @@ extension PhoneWords {
         "settingsConnectorCardTitle": ["service"],
         "settingsConnectorClientOf": ["project", "service"],
         "settingsConnectorEverything": [],
+        "settingsConnectorEverythingCovered": [],
         "settingsConnectorEverythingNote": ["service"],
         "settingsConnectorGrants": ["kinds"],
         "settingsConnectorIntro": [],

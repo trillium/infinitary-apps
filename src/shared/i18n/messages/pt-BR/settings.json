@@ -390,6 +390,7 @@
   "settingsConnectorCardTitle": "Permitir que {service} use o Infinitary?",
   "settingsConnectorClientOf": "Cliente de {project}: vê e pressiona na hora cada cartão aberto das tarefas desse projeto, marcado De {service}. Não pressiona consentimentos.",
   "settingsConnectorEverything": "Permitir tudo",
+  "settingsConnectorEverythingCovered": "Ao desativar, ou ao desmarcar uma opção, suas próprias marcas voltam. Enquanto está ativado, cada marca abaixo conta como permitida.",
   "settingsConnectorEverythingNote": "Permitir tudo deixa {service}, e todo programa que se conectar com esse nome, pressionar qualquer botão, inclusive Mesclar e gastos, e deixar outros programas entrarem, também nos tipos adicionados depois. Desmarcar uma opção em Configurações, Integrações encerra isso.",
   "settingsConnectorGrants": "Pode apertar: {kinds}",
   "settingsConnectorIntro": "Programas que você deixa usar o Infinitary pelo comando MCP. Cada um só aperta um consentimento enquanto ele estiver marcado.",

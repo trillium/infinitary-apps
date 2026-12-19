@@ -1827,6 +1827,10 @@
 "feedComputerWorkOn" = "%1$@ peut de nouveau prendre du travail.%2$@";
 "feedConnectorAllowedEverything" = "%1$@ autorisé à tout faire, y compris les types ajoutés plus tard";
 "feedConnectorAllowedKinds" = "%2$@ autorisé à appuyer sur %1$@";
+"feedConnectorEverythingOff" = "Tout autoriser terminé pour %1$@ ; ses propres cases comptent de nouveau";
+"feedConnectorGave" = "%2$@ a reçu : %1$@";
+"feedConnectorGaveTook" = "%3$@ a reçu : %1$@. Retiré : %2$@";
+"feedConnectorTook" = "%2$@ a perdu : %1$@";
 "feedContainerFinished" = "Terminée : tout ce qu’elle contient est fini";
 "feedContainerStopped" = "Arrêtée : rien de ce qu’elle contient n’a abouti";
 "feedCrewActionsAskFirst" = "« Actions de l’équipage » est réglé sur « Demander d’abord » : cet équipier ne peut ni exécuter de commandes ni modifier de fichiers tant que « Actions de l’équipage » n’est pas réglé sur « Accès complet » ou « Revue automatique »";
@@ -4463,6 +4467,7 @@
 "settingsConnectorCardTitle" = "Autoriser %1$@ à utiliser Infinitary ?";
 "settingsConnectorClientOf" = "Client de %1$@ : voit et appuie aussitôt sur chaque carte ouverte des tâches de ce projet, marqué De %2$@. N'appuie sur aucun consentement.";
 "settingsConnectorEverything" = "Tout autoriser";
+"settingsConnectorEverythingCovered" = "En le désactivant, ou en décochant une case, vos propres cases reviennent. Tant qu’il est activé, chaque case ci-dessous compte comme autorisée.";
 "settingsConnectorEverythingNote" = "Tout autoriser permet à %1$@, et à tout programme qui se connecte sous ce nom, d’appuyer sur chaque bouton, Fusionner et les dépenses compris, et de laisser entrer d’autres programmes, y compris pour les types ajoutés plus tard. Décocher une case dans Réglages, Intégrations y met fin.";
 "settingsConnectorGrants" = "Peut appuyer sur : %1$@";
 "settingsConnectorIntro" = "Programmes que vous laissez utiliser Infinitary avec sa commande MCP. Chacun n'appuie sur un consentement que s'il est coché.";

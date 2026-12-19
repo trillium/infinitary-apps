@@ -53388,6 +53388,10 @@
                   "type": "boolean",
                   "const": false
                 },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -54171,6 +54175,10 @@
                   "type": "boolean",
                   "const": false
                 },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -54422,6 +54430,18 @@
                 },
                 "required": [
                   "asks"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "everything": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "everything"
                 ],
                 "additionalProperties": false
               }
@@ -55123,6 +55143,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -55903,6 +55927,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -56980,6 +57008,10 @@
                   "type": "boolean",
                   "const": false
                 },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -57771,6 +57803,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -58899,6 +58935,10 @@
                   "type": "boolean",
                   "const": false
                 },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -59678,6 +59718,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -60475,6 +60519,10 @@
                   "type": "boolean",
                   "const": false
                 },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -61268,6 +61316,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -62109,6 +62161,10 @@
                       "type": "boolean",
                       "const": false
                     },
+                    "everything": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "picks": {
                       "maxItems": 20,
                       "type": "array",
@@ -62894,6 +62950,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -63683,6 +63743,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -64492,6 +64556,10 @@
                     "asks": {
                       "type": "boolean",
                       "const": false
+                    },
+                    "everything": {
+                      "type": "boolean",
+                      "const": true
                     },
                     "picks": {
                       "maxItems": 20,
@@ -65338,6 +65406,10 @@
                   "type": "boolean",
                   "const": false
                 },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -66110,6 +66182,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -175721,6 +175797,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,

@@ -1827,6 +1827,10 @@
 "feedComputerWorkOn" = "%1$@ can take work again.%2$@";
 "feedConnectorAllowedEverything" = "Allowed %1$@ to do everything, kinds added later included";
 "feedConnectorAllowedKinds" = "Allowed %2$@ to press %1$@";
+"feedConnectorEverythingOff" = "Ended Allow everything for %1$@; its own ticks count again";
+"feedConnectorGave" = "Gave %2$@: %1$@";
+"feedConnectorGaveTook" = "Gave %3$@: %1$@. Took from it: %2$@";
+"feedConnectorTook" = "Took from %2$@: %1$@";
 "feedContainerFinished" = "Done: everything under it is finished";
 "feedContainerStopped" = "Stopped: nothing under it went ahead";
 "feedCrewActionsAskFirst" = "Crew actions is Ask first, so this crewmate cannot run commands or edit files until Crew actions is Full access or Automatic review";
@@ -4463,6 +4467,7 @@
 "settingsConnectorCardTitle" = "Allow %1$@ to use Infinitary?";
 "settingsConnectorClientOf" = "Client of %1$@: sees and presses every open card of that project's tasks at once, marked From %2$@. Presses no consents.";
 "settingsConnectorEverything" = "Allow everything";
+"settingsConnectorEverythingCovered" = "Turning it off, or clearing a tick, brings your own ticks back. While it is on, every tick below counts as allowed.";
 "settingsConnectorEverythingNote" = "Allow everything lets %1$@, and every program that connects under that name, press every button, Merge and spending included, and let other programs in, kinds added later too. Clearing a tick in Settings, Integrations ends it.";
 "settingsConnectorGrants" = "May press: %1$@";
 "settingsConnectorIntro" = "Programs you let use Infinitary through its MCP command. Each presses a consent only while it is ticked.";

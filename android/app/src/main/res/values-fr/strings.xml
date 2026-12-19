@@ -2169,6 +2169,10 @@
     <string name="feedComputerWorkOn">%1$s peut de nouveau prendre du travail.%2$s</string>
     <string name="feedConnectorAllowedEverything">%1$s autorisé à tout faire, y compris les types ajoutés plus tard</string>
     <string name="feedConnectorAllowedKinds">%2$s autorisé à appuyer sur %1$s</string>
+    <string name="feedConnectorEverythingOff">Tout autoriser terminé pour %1$s ; ses propres cases comptent de nouveau</string>
+    <string name="feedConnectorGave">%2$s a reçu : %1$s</string>
+    <string name="feedConnectorGaveTook">%3$s a reçu : %1$s. Retiré : %2$s</string>
+    <string name="feedConnectorTook">%2$s a perdu : %1$s</string>
     <string name="feedContainerFinished">Terminée : tout ce qu’elle contient est fini</string>
     <string name="feedContainerStopped">Arrêtée : rien de ce qu’elle contient n’a abouti</string>
     <string name="feedCrewActionsAskFirst">« Actions de l’équipage » est réglé sur « Demander d’abord » : cet équipier ne peut ni exécuter de commandes ni modifier de fichiers tant que « Actions de l’équipage » n’est pas réglé sur « Accès complet » ou « Revue automatique »</string>
@@ -5385,6 +5389,7 @@
     <string name="settingsConnectorCardTitle">Autoriser %1$s à utiliser Infinitary ?</string>
     <string name="settingsConnectorClientOf">Client de %1$s : voit et appuie aussitôt sur chaque carte ouverte des tâches de ce projet, marqué De %2$s. N\'appuie sur aucun consentement.</string>
     <string name="settingsConnectorEverything">Tout autoriser</string>
+    <string name="settingsConnectorEverythingCovered">En le désactivant, ou en décochant une case, vos propres cases reviennent. Tant qu’il est activé, chaque case ci-dessous compte comme autorisée.</string>
     <string name="settingsConnectorEverythingNote">Tout autoriser permet à %1$s, et à tout programme qui se connecte sous ce nom, d’appuyer sur chaque bouton, Fusionner et les dépenses compris, et de laisser entrer d’autres programmes, y compris pour les types ajoutés plus tard. Décocher une case dans Réglages, Intégrations y met fin.</string>
     <string name="settingsConnectorGrants">Peut appuyer sur : %1$s</string>
     <string name="settingsConnectorIntro">Programmes que vous laissez utiliser Infinitary avec sa commande MCP. Chacun n\'appuie sur un consentement que s\'il est coché.</string>

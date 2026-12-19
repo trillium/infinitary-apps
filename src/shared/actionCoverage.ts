@@ -195,7 +195,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:connector:allowed": [
     "consent",
-    "The captain ticks or clears a connected service's abilities and grants in Settings or with their own command, or lets an admin program do it by its connector consent; the first mate has no tool for it",
+    "The captain ticks or clears a connected service's abilities and grants, or turns its Allow everything on or off, in Settings or with their own command, or lets an admin program do it by its connector consent; the first mate has no tool for it",
   ],
   "inf:connector:remove": [
     "consent",

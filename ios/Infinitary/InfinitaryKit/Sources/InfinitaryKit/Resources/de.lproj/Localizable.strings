@@ -1827,6 +1827,10 @@
 "feedComputerWorkOn" = "%1$@ kann wieder Arbeit übernehmen.%2$@";
 "feedConnectorAllowedEverything" = "%1$@ erlaubt, alles zu tun, auch später hinzugekommene Arten";
 "feedConnectorAllowedKinds" = "%2$@ erlaubt, %1$@ zu drücken";
+"feedConnectorEverythingOff" = "Alles erlauben für %1$@ beendet; seine eigenen Haken gelten wieder";
+"feedConnectorGave" = "%2$@ gegeben: %1$@";
+"feedConnectorGaveTook" = "%3$@ gegeben: %1$@. Entzogen: %2$@";
+"feedConnectorTook" = "%2$@ entzogen: %1$@";
 "feedContainerFinished" = "Erledigt: Alles darunter ist abgeschlossen";
 "feedContainerStopped" = "Gestoppt: Nichts darunter wurde weitergeführt";
 "feedCrewActionsAskFirst" = "„Crew-Aktionen“ steht auf „Vorher fragen“, daher kann dieses Crewmitglied keine Befehle ausführen und keine Dateien bearbeiten, bis „Crew-Aktionen“ auf „Voller Zugriff“ oder „Automatisches Review“ steht";
@@ -4463,6 +4467,7 @@
 "settingsConnectorCardTitle" = "%1$@ die Nutzung von Infinitary erlauben?";
 "settingsConnectorClientOf" = "Client von %1$@: sieht und drückt sofort jede offene Karte der Aufgaben dieses Projekts, gekennzeichnet Von %2$@. Drückt keine Zustimmungen.";
 "settingsConnectorEverything" = "Alles erlauben";
+"settingsConnectorEverythingCovered" = "Beim Ausschalten oder Abwählen eines Hakens kehren Ihre eigenen Haken zurück. Solange es an ist, gilt jeder Haken unten als erlaubt.";
 "settingsConnectorEverythingNote" = "Alles erlauben lässt %1$@ und jedes Programm, das sich unter diesem Namen verbindet, jeden Button drücken, auch Zusammenführen und Ausgaben, und andere Programme zulassen, auch später hinzugekommene Arten. Das Abwählen eines Hakens in Einstellungen, Integrationen beendet es.";
 "settingsConnectorGrants" = "Darf bestätigen: %1$@";
 "settingsConnectorIntro" = "Programme, die du Infinitary über seinen MCP-Befehl nutzen lässt. Jedes bestätigt eine Einwilligung nur, solange sie angehakt ist.";

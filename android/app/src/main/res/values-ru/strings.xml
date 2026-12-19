@@ -2237,6 +2237,10 @@
     <string name="feedComputerWorkOn">Компьютер %1$s снова может брать задачи.%2$s</string>
     <string name="feedConnectorAllowedEverything">%1$s разрешено всё, включая виды, добавленные позже</string>
     <string name="feedConnectorAllowedKinds">%2$s разрешено нажимать: %1$s</string>
+    <string name="feedConnectorEverythingOff">«Разрешить всё» для %1$s отключено; его собственные галочки снова действуют</string>
+    <string name="feedConnectorGave">%2$s получил: %1$s</string>
+    <string name="feedConnectorGaveTook">%3$s получил: %1$s. Убрано: %2$s</string>
+    <string name="feedConnectorTook">У %2$s убрано: %1$s</string>
     <string name="feedContainerFinished">Готово: всё, что в неё входит, завершено</string>
     <string name="feedContainerStopped">Остановлена: ничего из того, что в неё входит, не выполнено</string>
     <string name="feedCrewActionsAskFirst">Для «Действия экипажа» выбрано «Сначала спрашивать», поэтому этот член экипажа не может выполнять команды и изменять файлы, пока для «Действия экипажа» не выбрано «Полный доступ» или «Автоматическое ревью»</string>
@@ -5569,6 +5573,7 @@
     <string name="settingsConnectorCardTitle">Разрешить программе %1$s использовать Infinitary?</string>
     <string name="settingsConnectorClientOf">Клиент проекта %1$s: видит и сразу нажимает каждую открытую карточку задач этого проекта, с пометкой От %2$s. Не нажимает согласий.</string>
     <string name="settingsConnectorEverything">Разрешить всё</string>
+    <string name="settingsConnectorEverythingCovered">Если выключить или снять галочку, ваши собственные галочки вернутся. Пока включено, каждая галочка ниже считается разрешённой.</string>
     <string name="settingsConnectorEverythingNote">«Разрешить всё» позволяет %1$s и любой программе, подключающейся под этим именем, нажимать любые кнопки, включая слияние и траты, и впускать другие программы, в том числе для видов, добавленных позже. Снятая галочка в Настройках, Интеграциях это отменяет.</string>
     <string name="settingsConnectorGrants">Может нажимать: %1$s</string>
     <string name="settingsConnectorIntro">Программы, которым вы разрешили использовать Infinitary через его команду MCP. Каждая даёт согласие, только пока оно отмечено.</string>

@@ -230,6 +230,24 @@ describe("asking the captain when a connected program's press is refused", () =>
     expect(call.connector.store.get("svc")?.grants).toEqual([]);
   });
 
+  it("the Settings switch accepts a press the program was refused, and refuses it again once the switch is off (FORK-667: the captain's complaint was the refused press)", async () => {
+    const h = setup(fakeCrewmate());
+    raiseMerge(h, "card-first");
+    raiseMerge(h, "card-second");
+    const call = await connect(h, ["discard"]);
+    expect((await choose(h, call, "card-first")).isError).toBe(true);
+
+    call.connector.tick("svc", { everything: true });
+    const allowed = await choose(h, call, "card-first");
+    expect(allowed.isError, allowed.content[0]?.text).toBeUndefined();
+
+    call.connector.tick("svc", { everything: false });
+    const again = await choose(h, call, "card-second");
+    expect(again.isError).toBe(true);
+    expect(again.content[0]?.text).toContain("holds no merge grant");
+    expect(h.supervisor.cards.get("card-second")?.status).toBe("ready");
+  });
+
   it("Allow everything holds every ability and kind, later ones too, and keeps the ticks", async () => {
     const h = setup(fakeCrewmate());
     raiseMerge(h, "card-ship");

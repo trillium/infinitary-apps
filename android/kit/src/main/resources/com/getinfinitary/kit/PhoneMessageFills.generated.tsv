@@ -1894,6 +1894,10 @@ feedComputerWorkOff	name,where
 feedComputerWorkOn	name,where	
 feedConnectorAllowedEverything	service	
 feedConnectorAllowedKinds	kinds,service	
+feedConnectorEverythingOff	service	
+feedConnectorGave	names,service	
+feedConnectorGaveTook	added,removed,service	
+feedConnectorTook	names,service	
 feedContainerFinished		
 feedContainerStopped		
 feedCrewActionsAskFirst		
@@ -4646,6 +4650,7 @@ settingsConnectorCardPress
 settingsConnectorCardTitle	service	
 settingsConnectorClientOf	project,service	
 settingsConnectorEverything		
+settingsConnectorEverythingCovered		
 settingsConnectorEverythingNote	service	
 settingsConnectorGrants	kinds	
 settingsConnectorIntro		

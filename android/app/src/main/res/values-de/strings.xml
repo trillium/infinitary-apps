@@ -2101,6 +2101,10 @@
     <string name="feedComputerWorkOn">%1$s kann wieder Arbeit übernehmen.%2$s</string>
     <string name="feedConnectorAllowedEverything">%1$s erlaubt, alles zu tun, auch später hinzugekommene Arten</string>
     <string name="feedConnectorAllowedKinds">%2$s erlaubt, %1$s zu drücken</string>
+    <string name="feedConnectorEverythingOff">Alles erlauben für %1$s beendet; seine eigenen Haken gelten wieder</string>
+    <string name="feedConnectorGave">%2$s gegeben: %1$s</string>
+    <string name="feedConnectorGaveTook">%3$s gegeben: %1$s. Entzogen: %2$s</string>
+    <string name="feedConnectorTook">%2$s entzogen: %1$s</string>
     <string name="feedContainerFinished">Erledigt: Alles darunter ist abgeschlossen</string>
     <string name="feedContainerStopped">Gestoppt: Nichts darunter wurde weitergeführt</string>
     <string name="feedCrewActionsAskFirst">„Crew-Aktionen“ steht auf „Vorher fragen“, daher kann dieses Crewmitglied keine Befehle ausführen und keine Dateien bearbeiten, bis „Crew-Aktionen“ auf „Voller Zugriff“ oder „Automatisches Review“ steht</string>
@@ -5201,6 +5205,7 @@
     <string name="settingsConnectorCardTitle">%1$s die Nutzung von Infinitary erlauben?</string>
     <string name="settingsConnectorClientOf">Client von %1$s: sieht und drückt sofort jede offene Karte der Aufgaben dieses Projekts, gekennzeichnet Von %2$s. Drückt keine Zustimmungen.</string>
     <string name="settingsConnectorEverything">Alles erlauben</string>
+    <string name="settingsConnectorEverythingCovered">Beim Ausschalten oder Abwählen eines Hakens kehren Ihre eigenen Haken zurück. Solange es an ist, gilt jeder Haken unten als erlaubt.</string>
     <string name="settingsConnectorEverythingNote">Alles erlauben lässt %1$s und jedes Programm, das sich unter diesem Namen verbindet, jeden Button drücken, auch Zusammenführen und Ausgaben, und andere Programme zulassen, auch später hinzugekommene Arten. Das Abwählen eines Hakens in Einstellungen, Integrationen beendet es.</string>
     <string name="settingsConnectorGrants">Darf bestätigen: %1$s</string>
     <string name="settingsConnectorIntro">Programme, die du Infinitary über seinen MCP-Befehl nutzen lässt. Jedes bestätigt eine Einwilligung nur, solange sie angehakt ist.</string>

@@ -593,7 +593,7 @@ The inbox has no replies to a sender, attachments, voice, phone or network door,
 
 ## Settings -> Integrations
 
-The tab sits between Automation and Devices (`IntegrationsTab.tsx`; design skill `components/integrations/IntegrationRow`), and opens from command search as Open Integrations (`settings.integrations`).
+While any program is connected through the command, its Connected services box (`ConnectorsSection.tsx`, `docs/connector.md`) is the first on the tab, above the list; the tab sits between Automation and Devices (`IntegrationsTab.tsx`; design skill `components/integrations/IntegrationRow`), and opens from command search as Open Integrations (`settings.integrations`).
 Each row shows its health dot, its name, who it is signed in as or what it runs, and how many actions are on; its chevron opens its actions, each with what it does, its rule and a switch, then what it can tell, and its menu checks it now, pauses or resumes it, offers Edit command for local MCP servers, or signs out and removes it.
 The chips at the foot connect a kind not yet connected; for GitHub that starts the device flow and shows the code in the tab.
 Where GitHub CLI is on this computer, one line under that code, and under the GitHub Enterprise key form, offers "Use GitHub CLI" for an organization that blocks apps like Infinitary.

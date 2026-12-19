@@ -2,6 +2,7 @@ import type { TurnImage } from "@shared/cards";
 import type { ConnectorAbility } from "@shared/connector";
 import type { ScreenPictureTaken } from "../devices/screenPictures";
 import type { ScreenView } from "../devices/screens";
+import { onMachine } from "./screensTool";
 
 /**
  * The connector's `screenshot` tool (docs/screens.md, "A picture of a
@@ -53,7 +54,7 @@ export function screenshotDescription(allowed: { abilities: readonly ConnectorAb
   // i18n-exempt: read by the connected program, never shown to a person
   return [
     "A picture of one screen as it is drawn this moment, answered as an image beside the screen's row: its computer, its front card and the picture's size.",
-    "screen is a screen id screens lists, or the name of the computer or phone it is on, which takes the screen on view there, else the newest.",
+    "screen is a screen id screens lists, or the computer or phone it is on, by the name on shows or its own name, in any case, which takes the screen on view there, else the newest.",
     "With words, the same picture goes with them to the first mate as talk_to_first_mate sends them, about the card that screen shows, and the answer waits up to wait_seconds for its reply the same way; with to, a task's key, the words and the picture go to that task's crewmate as steer_task sends words.",
     "A phone, and a window on a build from before screen pictures, cannot take one yet and say so.",
     ...(allowed.abilities.includes("read")
@@ -69,14 +70,14 @@ export function screenshotDescription(allowed: { abilities: readonly ConnectorAb
 
 /**
  * The screen a word names: a screen's own id, else the computer or phone
- * it is on, by the name `screens` gives it in any case, which takes that
- * computer's screen on view, else its newest, as `screens` orders them.
+ * it is on, by either of its names as `screens`' machine takes them, which
+ * takes that computer's screen on view, else its newest, as `screens`
+ * orders them.
  */
 export function screenNamed(screens: ScreenView[], word: string): ScreenView {
   const byId = screens.find((one) => one.screen === word);
   if (byId) return byId;
-  const name = word.trim().toLowerCase();
-  const on = screens.find((one) => one.on.toLowerCase() === name);
+  const [on] = onMachine(screens, word);
   if (on) return on;
   const up = [...new Set(screens.map((one) => one.on))];
   throw new Error(

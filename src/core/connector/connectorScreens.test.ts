@@ -443,7 +443,7 @@ describe("a picture of what a screen draws now", () => {
     expect(taken.images).toEqual([{ type: "image", data: DRAWN.data, mimeType: "image/png" }]);
   });
 
-  it("takes the screen on view on a computer named in any case, and lists the computers up for a name it lacks", async () => {
+  it("takes the screen on view on a computer named by either of its names in any case, and lists the computers up for a name it lacks", async () => {
     const connector = await connected(["screens", "read"]);
     screens.shown(ownWindow(), undefined, { screen: "window-back", card: null, visible: false });
     screens.shown(ownWindow(), undefined, { screen: "window-front", card: null, visible: true });
@@ -451,6 +451,8 @@ describe("a picture of what a screen draws now", () => {
 
     const taken = await pictured(connector, { screen: "office mac MINI" });
     expect(JSON.parse(taken.text).screen).toBe("window-front");
+    const byOwnName = await pictured(connector, { screen: "Office-Mini" });
+    expect(JSON.parse(byOwnName.text).screen).toBe("window-front");
 
     const missing = await pictured(connector, { screen: "Kitchen iPad" });
     expect(missing.error).toBe(true);

@@ -551,8 +551,7 @@ describe("a picture of what a screen draws now", () => {
 describe("each screen's picture in the same screens call as its card", () => {
   /** The second window's drawing, its own colour, so a picture answered for the wrong row shows. */
   const BACK = { ...solidPng(200, 60, 30), width: 1200, height: 800 };
-  const screensWith = (connector: Connector, args: unknown) =>
-    pictured(connector, args, "screens");
+  const screensWith = (connector: Connector, args: unknown) => pictured(connector, args, "screens");
 
   it("answers every picture after the list, each row naming its own image, and says why a phone has none", async () => {
     const connector = await connected(["screens", "read"]);
@@ -584,7 +583,11 @@ describe("each screen's picture in the same screens call as its card", () => {
       data: DRAWN.data,
       mimeType: "image/png",
     });
-    expect(imageOf("window-back")).toEqual({ type: "image", data: BACK.data, mimeType: "image/png" });
+    expect(imageOf("window-back")).toEqual({
+      type: "image",
+      data: BACK.data,
+      mimeType: "image/png",
+    });
     expect(rows.find((row) => row.screen === "window-back")?.picture).toEqual({
       image: expect.any(Number),
       mime_type: "image/png",
@@ -624,6 +627,31 @@ describe("each screen's picture in the same screens call as its card", () => {
       taken_at: new Date(1_797_000_000_000).toISOString(),
     });
     expect(answer.images).toEqual([{ type: "image", data: DRAWN.data, mimeType: "image/png" }]);
+  });
+
+  // The review of this change: a picture waits up to 10 seconds, and a revision read after it
+  // would mark a change made meanwhile as read, so a program's next after would never hear it.
+  it("answers the revision its list was read at, so a screen that changes while its picture is taken is heard after it", async () => {
+    const connector = await connected(["screens", "read"]);
+    const turning: BrowserViewer = {
+      ...viewer(),
+      picture: async () => {
+        screens.shown(turning, undefined, {
+          screen: "window-a",
+          card: "card-deploy",
+          visible: true,
+        });
+        return DRAWN;
+      },
+    };
+    screens.shown(turning, undefined, { screen: "window-a", card: "card-release", visible: true });
+    const listed = screens.revision();
+
+    const read = JSON.parse((await screensWith(connector, { include: { screenshot: true } })).text);
+
+    expect(read.screens[0].card.id).toBe("card-release");
+    expect(read.revision).toBe(listed);
+    expect(screens.revision()).toBeGreaterThan(listed);
   });
 
   it("takes no picture for a program not allowed to read cards", async () => {

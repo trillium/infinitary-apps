@@ -1492,13 +1492,9 @@ export class ConnectorTools {
           const card = input.include?.card === true;
           const pictured = input.include?.screenshot === true;
           // Every refusal comes before the wait, so a refused call never holds the program for wait_seconds.
-          if (pictured && !this.readsCards(caller.service))
+          if ((card || pictured) && !this.readsCards(caller.service))
             throw new ToolRefused(
-              `${caller.service} was not allowed to read cards, which include screenshot needs, since a picture shows every word a screen draws; ${WHO_ALLOWS}, in Infinitary's Settings, Integrations. Without include, screens names each front card by its id.`,
-            );
-          if (card && !this.readsCards(caller.service))
-            throw new ToolRefused(
-              `${caller.service} was not allowed to read cards, which include card needs; ${WHO_ALLOWS}, in Infinitary's Settings, Integrations. Without include, screens names each front card by its id.`,
+              `${caller.service} was not allowed to read cards, which include ${pictured ? `${card ? "card and screenshot need" : "screenshot needs"}, since a picture shows every word a screen draws` : "card needs"}; ${WHO_ALLOWS}, in Infinitary's Settings, Integrations. Without include, screens names each front card by its id.`,
             );
           if (pictured && !this.host.picture)
             throw new ToolRefused("This first mate takes no pictures of its screens");

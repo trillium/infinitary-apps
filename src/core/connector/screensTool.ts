@@ -1,7 +1,7 @@
 import { deviceNamed } from "@shared/devices";
 import { z } from "zod";
 import type { ScreenPictureTaken } from "../devices/screenPictures";
-import type { ScreenView } from "../devices/screens";
+import type { Screens, ScreenView } from "../devices/screens";
 
 /**
  * The `screens` tool's own arguments and words (docs/screens.md, "What a
@@ -99,4 +99,61 @@ export async function picturesOf(
     };
   });
   return { rows, images };
+}
+
+/** What `screens` reaches of the connector for one caller. */
+export type ScreensReach<C extends { id: string }> = {
+  screens: Pick<Screens, "list" | "revision">;
+  /** The open cards the caller reads; undefined for one not allowed to read cards, which gets each front card's id alone. */
+  cards: (() => Promise<C[]>) | undefined;
+  /** A front card as its screen's row carries it. */
+  cardRow: (card: C) => unknown;
+  picture: ((screen: string) => Promise<ScreenPictureTaken>) | undefined;
+  now: () => number;
+};
+
+/**
+ * `screens`' answer: every screen, or those on the machine named, each with
+ * its front card, and with `pictured` each screen's picture as `images`,
+ * which the connector serves beside the list.
+ */
+export async function screensAnswer<C extends { id: string }>(
+  asked: { machine?: string; pictured?: boolean },
+  reach: ScreensReach<C>,
+): Promise<{ answer: Record<string, unknown>; images?: { mimeType: string; data: string }[] }> {
+  const cards = reach.cards ? await reach.cards() : [];
+  const every = reach.screens.list();
+  // Read with the list, so a screen that changes while the pictures are taken shows after this revision.
+  const revision = reach.screens.revision();
+  const shown = onMachine(every, asked.machine);
+  const notes = [
+    ...(reach.cards
+      ? []
+      : [
+          // i18n-exempt: read by the connected program, never shown to a person
+          "Each card is named by its id alone; a service allowed to read cards also gets its title, buttons and questions.",
+        ]),
+    ...(asked.machine !== undefined && shown.length === 0
+      ? [noScreenOn(asked.machine, every)]
+      : []),
+  ];
+  const pictures =
+    asked.pictured && reach.picture ? await picturesOf(shown, reach.picture, reach.now) : undefined;
+  const answer = {
+    revision,
+    screens: shown.map((one, at) => {
+      const card = one.card ? cards.find((open) => open.id === one.card) : undefined;
+      return {
+        screen: one.screen,
+        on: one.on,
+        kind: one.kind,
+        visible: one.visible,
+        since: new Date(one.since).toISOString(),
+        card: card ? reach.cardRow(card) : one.card,
+        ...(pictures ? { picture: pictures.rows[at] } : {}),
+      };
+    }),
+    ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
+  };
+  return pictures ? { answer, images: pictures.images } : { answer };
 }

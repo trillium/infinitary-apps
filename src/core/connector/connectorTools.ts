@@ -46,11 +46,9 @@ import {
   screenshotDescription,
 } from "./screenshotTool";
 import {
-  noScreenOn,
-  onMachine,
-  picturesOf,
   SCREENS_DESCRIPTION,
   type ScreensAsked,
+  screensAnswer,
   screensArguments,
 } from "./screensTool";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
@@ -436,65 +434,6 @@ export class ConnectorTools {
   private screensKept(): NonNullable<ConnectorHost["screens"]> {
     if (!this.host.screens) throw new ToolRefused("This first mate keeps no screens");
     return this.host.screens;
-  }
-
-  /**
-   * Every screen and the card it shows: the card's title, version, buttons
-   * and questions only for a service also allowed to read cards, or the
-   * card's whole contents when it asked for them. `machine` keeps the
-   * screens on one computer or phone, by either of its names, and
-   * `screenshot` answers each screen's picture beside the list.
-   */
-  private async screenRows(
-    service: string,
-    asked: { machine?: string; card?: boolean; screenshot?: boolean },
-  ): Promise<Record<string, unknown> | PicturedAnswer> {
-    const screens = this.screensKept();
-    const reads = this.readsCards(service);
-    const cards = reads ? await this.cards(service) : [];
-    const every = screens.list();
-    const shown = onMachine(every, asked.machine);
-    const notes = [
-      ...(reads
-        ? []
-        : [
-            "Each card is named by its id alone; a service allowed to read cards also gets its title, buttons and questions.",
-          ]),
-      ...(asked.machine !== undefined && shown.length === 0
-        ? [noScreenOn(asked.machine, every)]
-        : []),
-    ];
-    const pictures =
-      asked.screenshot && this.host.picture
-        ? await picturesOf(shown, this.host.picture, this.now)
-        : undefined;
-    const answer = {
-      revision: screens.revision(),
-      screens: shown.map((one, at) => {
-        const card = one.card ? cards.find((open) => open.id === one.card) : undefined;
-        return {
-          screen: one.screen,
-          on: one.on,
-          kind: one.kind,
-          visible: one.visible,
-          since: new Date(one.since).toISOString(),
-          card: card
-            ? asked.card
-              ? this.detailOf(card, service, true)
-              : {
-                  id: card.id,
-                  title: card.title,
-                  version: versionOf(card),
-                  actions: buttonsOf(card, this.host.holds(card.id)),
-                  questions: questionsAskedOf(card),
-                }
-            : one.card,
-          ...(pictures ? { picture: pictures.rows[at] } : {}),
-        };
-      }),
-      ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
-    };
-    return pictures ? new PicturedAnswer(answer, pictures.images) : answer;
   }
 
   private readsCards(service: string): boolean {
@@ -1563,13 +1502,29 @@ export class ConnectorTools {
             );
           if (pictured && !this.host.picture)
             throw new ToolRefused("This first mate takes no pictures of its screens");
+          const screens = this.screensKept();
           if (input.after !== undefined && input.wait_seconds)
-            await this.screensKept().changedAfter(input.after, input.wait_seconds * 1000);
-          return this.screenRows(caller.service, {
-            ...(input.machine !== undefined ? { machine: input.machine } : {}),
-            card,
-            screenshot: pictured,
-          });
+            await screens.changedAfter(input.after, input.wait_seconds * 1000);
+          const { answer, images } = await screensAnswer(
+            { ...(input.machine !== undefined ? { machine: input.machine } : {}), pictured },
+            {
+              screens,
+              cards: this.readsCards(caller.service) ? () => this.cards(caller.service) : undefined,
+              cardRow: (open) =>
+                card
+                  ? this.detailOf(open, caller.service, true)
+                  : {
+                      id: open.id,
+                      title: open.title,
+                      version: versionOf(open),
+                      actions: buttonsOf(open, this.host.holds(open.id)),
+                      questions: questionsAskedOf(open),
+                    },
+              picture: this.host.picture,
+              now: this.now,
+            },
+          );
+          return images ? new PicturedAnswer(answer, images) : answer;
         },
       }),
       t({

@@ -100,7 +100,7 @@ export class EventJournal {
  * what the newest of each leaves (docs/connection.md, "Catching up").
  */
 export const WHOLE_LISTS: ReadonlyMap<string, ReadonlySet<string>> = new Map([
-  ["inf:cards", new Set(["inf:cards"])],
+  ["inf:cards", new Set(["inf:cards", "inf:cards:delta"])],
   ["inf:tasks", new Set(["inf:tasks", "inf:tasks:delta"])],
 ]);
 

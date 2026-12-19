@@ -8,7 +8,21 @@
       "body": "When your other computer was sending a lot, a window controlling it could cut its own connection while it was still receiving data. The window now treats any data as proof the connection is alive. If a connection is cut while your message is on its way, the box now says the message may have arrived and asks you to check the conversation, instead of saying it did not send.",
       "noPicture": "The change is a rare notice's wording and when a connection is cut; there is no steady view to photograph.",
       "noDocsSite": "No docs site page describes the connection check or this notice.",
-      "provenance": { "origin": "change" }
+      "provenance": {
+        "origin": "change"
+      }
+    },
+    {
+      "id": "busy-link-saves-arrive-sooner",
+      "kind": "improvement",
+      "area": "devices",
+      "title": "A window controlling another computer hears \"saved\" sooner",
+      "body": "A window controlling another computer now receives card changes as only the cards that changed, and the answer to your own message or click goes ahead of updates still waiting to be sent. On a busy connection the answer no longer waits behind the whole card list.",
+      "noPicture": "The change is how fast an answer arrives over the connection; the screen looks the same.",
+      "noDocsSite": "No docs site page describes how the connection orders what it sends.",
+      "provenance": {
+        "origin": "change"
+      }
     }
   ],
   "exclusions": []

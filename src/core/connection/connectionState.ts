@@ -6,10 +6,12 @@ import type { TaskBrowserFrame } from "@shared/taskBrowser";
 import type { WebSocket } from "ws";
 import type { BrowserViewer } from "../browser/browserViews";
 import type { CardReads } from "./cardCompatibility";
+import type { CardsWritten } from "./cardDeltas";
 import type { CatchUpWatch } from "./catchUpLog";
 import type { PairedDevice } from "./connectionTypes";
 import type { OpenLocalDoor } from "./localDoor";
 import type { Outbox } from "./outbox";
+import type { SentTally } from "./sentTally";
 import type { ActionReads } from "./taskAllow";
 import type { Unnumbered } from "./viewHello";
 
@@ -53,6 +55,13 @@ export type Client = {
   closing: boolean;
   /** What the home writes to it, paced by its answers. */
   readonly out: Outbox;
+  /** What was written to it, by kind of frame: the cause named when it is cut for being behind. */
+  readonly sent: SentTally;
+  /**
+   * For a view whose hello lists `card-deltas`: the card list as last written to it, so the next
+   * card push can go as what changed. Absent for any other device, which is sent the whole list.
+   */
+  cardsWritten?: CardsWritten;
   /** It answered a ping since the last heartbeat: a piece's or the heartbeat's own. */
   answeredPing: boolean;
   waitedForHello: boolean;

@@ -412,6 +412,78 @@ describe("the order the outbox writes frames in", () => {
     ]);
   });
 
+  // SCR-1887: "saved" waited behind every queued update, about 9 s on a busy link.
+  describe("the answer to a change", () => {
+    const changeAnswer = (id: number) => ({
+      text: JSON.stringify({ t: "result", id, ok: true }),
+      about: "change-result" as FrameAbout,
+    });
+
+    it("goes ahead of every push, live frame and read answer that has not begun", () => {
+      const { socket, out } = outbox({ pieceBytes: 64, aheadTrips: 2 });
+      out.parts = true;
+      const begun = push(1, "inf:cards", 300);
+      const board = push(2, "inf:tasks", 300);
+      const read = result(1, 2);
+      const live = JSON.stringify({ t: "live", channel: "inf:event", payload: "typing" });
+      const saved = changeAnswer(7);
+      for (const frame of [begun, board, read]) out.send(frame.text, undefined, frame.about);
+      out.send(live, undefined, "live");
+      out.send(saved.text, undefined, saved.about);
+      socket.answerAll();
+      expect(framesRead(socket, true)).toEqual([
+        begun.text,
+        saved.text,
+        board.text,
+        read.text,
+        live,
+      ]);
+    });
+
+    it("leaves a read's answer behind the pushes queued before it", () => {
+      const { socket, out } = outbox({ pieceBytes: 64, aheadTrips: 2 });
+      out.parts = true;
+      const begun = push(1, "inf:cards", 300);
+      const board = push(2, "inf:tasks", 300);
+      const read = result(1, 2);
+      out.send(begun.text, undefined, begun.about);
+      out.send(board.text, undefined, board.about);
+      out.send(read.text, undefined, read.about);
+      socket.answerAll();
+      expect(framesRead(socket, true)).toEqual([begun.text, board.text, read.text]);
+    });
+
+    it("keeps the answers to changes in the order they were sent, ahead of the pushes", () => {
+      const { socket, out } = outbox({ pieceBytes: 64, aheadTrips: 2 });
+      out.parts = true;
+      const begun = push(1, "inf:cards", 300);
+      const board = push(2, "inf:tasks", 300);
+      const first = changeAnswer(1);
+      const second = changeAnswer(2);
+      out.send(begun.text, undefined, begun.about);
+      out.send(board.text, undefined, board.about);
+      out.send(first.text, undefined, first.about);
+      out.send(second.text, undefined, second.about);
+      socket.answerAll();
+      expect(framesRead(socket, true)).toEqual([begun.text, first.text, second.text, board.text]);
+    });
+
+    it("does not pass a frame sent with nothing said of it, or one already begun", () => {
+      const { socket, out } = outbox({ pieceBytes: 64, aheadTrips: 2 });
+      out.parts = true;
+      const begun = push(1, "inf:cards", 300);
+      const order = JSON.stringify({ t: "invoke", id: 9, padding: "o".repeat(200) });
+      const board = push(2, "inf:tasks", 300);
+      const saved = changeAnswer(3);
+      out.send(begun.text, undefined, begun.about);
+      out.sendOrder(order);
+      out.send(board.text, undefined, board.about);
+      out.send(saved.text, undefined, saved.about);
+      socket.answerAll();
+      expect(framesRead(socket, true)).toEqual([begun.text, order, saved.text, board.text]);
+    });
+  });
+
   it("sends a waiting whole list a newer one replaces as the empty push under its number", () => {
     const { socket, out } = outbox({ pieceBytes: 256, aheadTrips: 2 });
     out.parts = true;

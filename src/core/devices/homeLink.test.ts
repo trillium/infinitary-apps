@@ -471,6 +471,90 @@ describe("the device's side of the connection", () => {
     expect(at.asked.filter((asked) => asked.channel === "inf:cards:close")).toEqual([]);
   });
 
+  // SCR-1887: every card change resent the whole stack, over 2 MB with 269 cards.
+  describe("a card change", () => {
+    const stack = () => [
+      harbourCard(1, "Moor at the north quay", true),
+      harbourCard(2, "Tide turns at six", true),
+      harbourCard(3, "Pilot boat at the outer mark", true),
+    ];
+    const pushFrames = (air: ReturnType<typeof follow>) =>
+      air.wire.heard.filter(
+        (frame) => frame.t === "push" && /^inf:cards/.test(String(frame.channel)),
+      );
+
+    it("reaches the window as only what changed, and the window still reads the whole list", async () => {
+      const at = await home();
+      const air = follow(await at.join());
+      air.link.start();
+      await air.until(() => air.link.state().contact === "in-reach");
+      const before = stack();
+      at.events.emit("inf:cards", before);
+      await air.until(() => air.pushes.length === 1);
+      const after = [
+        before[2] as (typeof before)[number],
+        harbourCard(1, "Moor at the south quay", true),
+        before[1] as (typeof before)[number],
+      ];
+      at.events.emit("inf:cards", after);
+      await air.until(() => air.pushes.length === 2);
+
+      expect(air.pushes.map((push) => push.channel)).toEqual(["inf:cards", "inf:cards"]);
+      expect(air.pushes[1]?.payload).toEqual(JSON.parse(JSON.stringify(after)));
+      const frames = pushFrames(air);
+      expect(frames.map((frame) => frame.channel)).toEqual(["inf:cards", "inf:cards:delta"]);
+      // The new title is the only card that went again: its body is 62 KB, the list's three about 190 KB.
+      expect(Buffer.byteLength(JSON.stringify(frames[1]))).toBeLessThan(
+        Buffer.byteLength(JSON.stringify(frames[0])) / 2,
+      );
+      expect(frames[1]).toMatchObject({
+        payload: { changed: [{ title: "Moor at the south quay" }] },
+      });
+    });
+
+    it("starts again from a whole list on a new connection, then goes on as changes", async () => {
+      const at = await home();
+      const air = follow(await at.join());
+      air.link.start();
+      await air.until(() => air.link.state().contact === "in-reach");
+      const first = stack();
+      at.events.emit("inf:cards", first);
+      await air.until(() => air.pushes.length === 1);
+      air.sockets.at(-1)?.terminate();
+      const second = [...first, harbourCard(4, "Fog signal tested", true)];
+      at.events.emit("inf:cards", second);
+      await air.until(() => air.catchUps.length === 2);
+      await air.until(() => air.pushes.length === 2);
+      const third = second.slice(1);
+      at.events.emit("inf:cards", third);
+      await air.until(() => air.pushes.length === 3);
+
+      expect(air.pushes.map((push) => push.payload)).toEqual(
+        [first, second, third].map((list) => JSON.parse(JSON.stringify(list))),
+      );
+      // The new connection's first card push is whole, whether replayed or sent live.
+      expect(pushFrames(air).map((frame) => frame.channel)).toEqual([
+        "inf:cards",
+        "inf:cards",
+        "inf:cards:delta",
+      ]);
+    });
+
+    it("is sent whole to a window whose hello does not list the change", async () => {
+      const at = await home();
+      const air = follow(await at.join(), {
+        changes: CONTRACT_CHANGES.names.filter((name) => name !== "card-deltas"),
+      });
+      air.link.start();
+      await air.until(() => air.link.state().contact === "in-reach");
+      const before = stack();
+      at.events.emit("inf:cards", before);
+      at.events.emit("inf:cards", before.slice(1));
+      await air.until(() => air.pushes.length === 2);
+      expect(pushFrames(air).map((frame) => frame.channel)).toEqual(["inf:cards", "inf:cards"]);
+    });
+  });
+
   // SCR-1887: a busy link held the pong behind queued pushes, and the link check cut a link that
   // was carrying data. A removed pong listener stands in for a pong stuck in the home's queue.
   it("keeps a link that carries data but whose pong is held back", async () => {

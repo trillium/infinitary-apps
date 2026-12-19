@@ -44,6 +44,7 @@ import {
 } from "@shared/standby";
 import type { SystemPackageKind } from "@shared/workUpdate";
 import type { WebSocket } from "ws";
+import { CARDS_CHANNEL, CARDS_DELTA_CHANNEL, CardsHeld } from "../connection/cardDeltas";
 import {
   CONTRACT_CHANGES,
   changeLists,
@@ -661,6 +662,8 @@ export class HomeLink {
       let holed = false;
       // A long frame comes as parts when this hello listed `frame-parts`.
       const parts = new FramePartsReader();
+      // The card list this connection was sent, which a delta changes (`card-deltas`).
+      const cardsHeld = new CardsHeld();
       let heartbeat: NodeJS.Timeout | undefined;
       const timer = setTimeout(() => {
         if (!welcomed) socket.terminate();
@@ -765,14 +768,23 @@ export class HomeLink {
             return;
           }
           if (this.cursor) this.cursor = { epoch: this.cursor.epoch, seq: frame.seq };
+          let channel = ownChannel(frame.channel);
+          let payload = frame.payload;
+          if (channel === CARDS_DELTA_CHANNEL) {
+            // What changed in the card list, made whole again here so no reader hears of deltas.
+            const whole = cardsHeld.apply(frame.seq, payload);
+            if (!whole) {
+              // Reconnecting starts from a whole list, which a delta that follows nothing held cannot be.
+              socket.terminate();
+              return;
+            }
+            channel = CARDS_CHANNEL;
+            payload = whole;
+          } else if (channel === CARDS_CHANNEL) cardsHeld.whole(frame.seq, payload);
           // A replayed push a later whole list replaced moves the cursor and carries nothing.
-          if (ownChannel(frame.channel) !== REPLACED_PUSH_CHANNEL) {
+          if (channel !== REPLACED_PUSH_CHANNEL) {
             try {
-              this.options.onPush(
-                ownChannel(frame.channel),
-                frame.payload,
-                frame.seq <= this.welcomedAt,
-              );
+              this.options.onPush(channel, payload, frame.seq <= this.welcomedAt);
             } catch {
               // One listener's failure is not the connection's.
             }

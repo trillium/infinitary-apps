@@ -342,6 +342,14 @@ A newer whole list (`WHOLE_LISTS`: a card list, or a whole board) replaces each 
 Results already come in whatever order the answers finish ("Requests"), and a view takes a push that lands before an older read's answer as newer than it (`src/renderer/src/plugins/reads/executor.ts`; `readCardsAgain`; Settings' device list and allowance snapshot; the phone's `supersede`).
 Waiting for the device to answer for what was sent (`Outbox.whenAnswered`, which the phone's catch-up log times) waits for the frame last in line when it is asked, however frames go ahead of it later, and a frame a newer whole list replaced is answered for as its empty push.
 
+The answer to a request that changes something (`effect: "change"`, sent as `change-result`) also goes ahead of every push, live frame and read's answer that has not begun, since it is what a person waits on to hear their act was taken.
+It never passes an earlier change's answer, a frame sent with nothing said of it or a frame already begun, and it lets a long answer be passed by no more than that answer's own length.
+A read's answer stays behind the pushes queued before it, since a push that landed after it would read as newer than it.
+Before this, "saved" waited behind everything queued: on a link carrying 3.7 MB/s with 32 MiB waiting, about 9 seconds.
+
+What was written to each device is counted by kind of frame (`SentTally`: each push under its channel, and `result`, `live` or `other`), read through `HomeConnection.sentBytes()`.
+A cut for being behind says in its problem line what was waiting and written so far, largest kinds first, so the cause of a backlog is named instead of inferred.
+
 So a device on a slow link answers every piece while a long catch-up arrives, instead of only once all of it has, and is not cut while it is still receiving.
 Before the outbox, the home's ping waited behind everything it was sending: at 1 KB/s a catch-up over about 30 to 60 KB was cut 60 seconds in and started over.
 The window bounds the other direction too: a ping a device sends, and the home's pong to it, wait behind about one window rather than the whole catch-up, so a Mac's link (`src/core/devices/homeLink.ts`, a ping every 10 seconds) and the phone's own ping are answered while it arrives.
@@ -365,6 +373,16 @@ Only one order waits in the outbox, so what waits never passes one order and the
 An order may still be larger than half the limit, up to a whole frame: the personal set travels whole in one order (`docs/personal-resources.md`), about 42 MiB of text for a set of 31 MiB.
 So `behind` counts the order waiting in the outbox (`Outbox.waitingOrder`) for at most the half the window leaves it; the home holds that order whole either way, and an answer or push sent behind it is counted in full.
 A computer that stops reading is cut by the heartbeat.
+
+### The card list as what changed
+
+Any change to any card pushes the whole `inf:cards` list, which on a long record is over 2 MB.
+A view whose hello lists `card-deltas` is sent that list once per connection, whole: its first card push, or the newest whole list of a replay.
+Every card push after it goes as `inf:cards:delta` under the push's own number: `after`, the number of the card push it follows, `order`, every card id in the list's order, and `changed`, each card that is new or differs from the one before, compared as the JSON text the view would be sent (`CardsWritten`, `src/core/connection/cardDeltas.ts`).
+The window's link (`HomeLink`) turns each delta back into the whole `inf:cards` list before anything reads it (`CardsHeld`), so no reader of the card list changes.
+A delta that does not follow the push the link holds, or names a card it lacks, drops the connection, which starts again from a whole list, so a hole is mended and never shown.
+A phone, a computer that runs work and a window from before the change are sent the whole list as before.
+A whole list the outbox sends replaces the card pushes still waiting, deltas included (`WHOLE_LISTS`), but a delta replaces nothing: each follows the one before it.
 
 ## Where a device dials
 

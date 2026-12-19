@@ -327,6 +327,13 @@ const versionSchema = z.string().regex(/^\d+\.\d+\.\d+$/);
 export const REPLACED_PUSH_CHANNEL = "inf:replaced";
 
 /**
+ * The push that carries what changed in the card list in place of the whole list, to a view whose
+ * hello lists `card-deltas`. A device turns it back into `inf:cards` before anything reads it, so
+ * it is part of the connection's envelope, not a push a window listens to.
+ */
+export const CARDS_DELTA_CHANNEL = "inf:cards:delta";
+
+/**
  * The contract change by which a phone says how long its catch-up took
  * (docs/connection.md, "The catch-up log"): a phone that lists it sends
  * `shown` once, and only to a home whose welcome lists it, since an older

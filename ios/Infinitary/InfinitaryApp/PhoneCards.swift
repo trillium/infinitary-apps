@@ -1422,7 +1422,8 @@ struct PhoneCardPane: View {
                     PhoneCardSizeButton()
                     putAsideButton(.back)
                 }
-                Text(card.title).font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted).lineLimit(1)
+                PhoneReadWords(card.title, card: card.id, place: .title)
+                    .font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted).lineLimit(1)
                     .padding(.bottom, PhoneTheme.space2).accessibilityIdentifier("thread-title")
             }
             .padding(.leading, PhoneTheme.space3).padding(.trailing, PhoneTheme.space4)
@@ -1551,7 +1552,8 @@ struct PhoneCardPane: View {
             if card.author == "firstmate", let meta = card.meta, meta != "firstmate" {
                 Text(meta).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
             }
-            Text(card.title).font(.custom("SpaceGrotesk-Light", size: 20, relativeTo: .title3).weight(.semibold))
+            PhoneReadWords(card.title, card: card.id, place: .title)
+                .font(.custom("SpaceGrotesk-Light", size: 20, relativeTo: .title3).weight(.semibold))
                 .accessibilityIdentifier("card-title")
             if let revised { Text(revised).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("card-revised") }
             if let asked = card.asked {

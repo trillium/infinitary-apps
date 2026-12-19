@@ -3714,6 +3714,8 @@
     <string name="phoneReadAloud">Lire à voix haute</string>
     <string name="phoneReadChoices">Choix</string>
     <string name="phoneReadDefault">%1$s, le choix par défaut</string>
+    <string name="phoneReadHighlight">Surligner chaque phrase</string>
+    <string name="phoneReadHighlightHint">Surligne chaque phrase pendant sa lecture et la garde visible.</string>
     <string name="phoneReadLines">Ligne %2$s sur %1$s</string>
     <string name="phoneReadNext">Ligne suivante</string>
     <string name="phoneReadNone">Aucune carte en attente à lire.</string>

@@ -3492,6 +3492,8 @@
     <string name="phoneReadAloud">소리 내어 읽기</string>
     <string name="phoneReadChoices">선택지</string>
     <string name="phoneReadDefault">%1$s, 기본값</string>
+    <string name="phoneReadHighlight">문장마다 강조 표시</string>
+    <string name="phoneReadHighlightHint">읽는 문장을 강조 표시하고 화면 안에 보이도록 유지합니다.</string>
     <string name="phoneReadLines">%1$s줄 중 %2$s번째</string>
     <string name="phoneReadNext">다음 줄</string>
     <string name="phoneReadNone">읽을 대기 중인 카드가 없습니다.</string>

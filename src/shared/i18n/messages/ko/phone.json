@@ -305,6 +305,8 @@
   "phoneReadAloud": "소리 내어 읽기",
   "phoneReadChoices": "선택지",
   "phoneReadDefault": "{label}, 기본값",
+  "phoneReadHighlight": "문장마다 강조 표시",
+  "phoneReadHighlightHint": "읽는 문장을 강조 표시하고 화면 안에 보이도록 유지합니다.",
   "phoneReadLines": "{count}줄 중 {current}번째",
   "phoneReadNext": "다음 줄",
   "phoneReadNone": "읽을 대기 중인 카드가 없습니다.",

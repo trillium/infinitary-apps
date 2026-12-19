@@ -208,10 +208,12 @@ struct PhoneChoiceStyle: ButtonStyle {
     var chosen = false
     /// The button a program the captain allowed pressed (design skill Button, "A program's press").
     var programPress = false
+    /// A reading aloud is saying this choice: it is lit as Point at lights a part of the body.
+    var lit = false
     @Environment(\.isEnabled) private var enabled
 
-    init(_ kind: Kind, chosen: Bool = false, programPress: Bool = false) {
-        self.kind = kind; self.chosen = chosen; self.programPress = programPress
+    init(_ kind: Kind, chosen: Bool = false, programPress: Bool = false, lit: Bool = false) {
+        self.kind = kind; self.chosen = chosen; self.programPress = programPress; self.lit = lit
     }
     init(primary: Bool, danger: Bool = false) { kind = primary ? .primary : danger ? .danger : .secondary }
 
@@ -222,8 +224,12 @@ struct PhoneChoiceStyle: ButtonStyle {
             .foregroundStyle(kind == .primary ? PhoneTheme.onAccent : kind == .danger ? PhoneTheme.danger : kind == .muted ? PhoneTheme.muted : PhoneTheme.text)
             .padding(.horizontal, PhoneTheme.space4).padding(.vertical, PhoneTheme.space2)
             .frame(minHeight: PhoneChoiceRow.drawnHeight)
-            .background { if kind == .primary { shape.fill(PhoneTheme.accent) } }
+            .background { if kind == .primary { shape.fill(PhoneTheme.accent) } else if lit { shape.fill(PhoneTheme.accentDim) } }
             .overlay {
+                if lit {
+                    RoundedRectangle(cornerRadius: PhoneTheme.controlRadius + 3, style: .continuous).strokeBorder(PhoneTheme.accentDim, lineWidth: 3).padding(-3)
+                    RoundedRectangle(cornerRadius: PhoneTheme.controlRadius + 4, style: .continuous).strokeBorder(PhoneTheme.lineStrong).padding(-4)
+                }
                 if chosen { shape.strokeBorder(PhoneTheme.accent, lineWidth: 1.5) }
                 else if kind != .primary { shape.strokeBorder(kind == .danger ? PhoneTheme.danger : PhoneTheme.line) }
             }

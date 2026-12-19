@@ -305,6 +305,8 @@
   "phoneReadAloud": "Đọc to",
   "phoneReadChoices": "Lựa chọn",
   "phoneReadDefault": "{label}, lựa chọn mặc định",
+  "phoneReadHighlight": "Tô sáng từng câu",
+  "phoneReadHighlightHint": "Tô sáng từng câu khi đang đọc và giữ câu đó trong tầm nhìn.",
   "phoneReadLines": "Dòng {current} trên {count}",
   "phoneReadNext": "Dòng sau",
   "phoneReadNone": "Không có thẻ nào đang chờ để đọc.",

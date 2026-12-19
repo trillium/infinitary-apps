@@ -376,11 +376,11 @@ private struct PhoneConversationRoundView: View {
             } else {
                 MateMark(working: working, still: false).frame(width: 16, height: 16).alignmentGuide(.firstTextBaseline) { $0[.bottom] - 3 }
             }
-            Text(words ?? PhoneMessages.phoneComposerWorking()).font(PhoneFont.callout)
+            PhoneReadWords(words ?? PhoneMessages.phoneComposerWorking(), card: CardReader.messageID, place: .message(round.id)).font(PhoneFont.callout)
                 .foregroundStyle(words == nil ? PhoneTheme.muted : problem ? PhoneTheme.danger : PhoneTheme.text)
                 .textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityIdentifier("conversation-words")
-            if !crewmate, let words { ReadAloudButton(lines: [words]) }
+            if !crewmate, let words { ReadAloudButton(lines: [.init(text: words, place: .message(round.id))]) }
         }
     }
 }

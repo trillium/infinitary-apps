@@ -117,7 +117,8 @@ extension PhoneCardPane {
                             }
                         }
                         .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : footerKind(action), chosen: chosenID == action["id"],
-                                                      programPress: pressed))
+                                                      programPress: pressed, lit: light(on: action) != nil))
+                        .phoneReadPlace(light(on: action))
                         .disabled(card.isPast || host.changing || !session.canChange || !host.revealed || carry.holds || bringsNothing(action)
                                   || (programPress != nil && !pressed))
                         .accessibilityValue(chosenID == action["id"] ? PhoneMessages.phoneCardsChosen() : "")

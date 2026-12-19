@@ -3264,6 +3264,8 @@ phoneReachSince	time
 phoneReadAloud		
 phoneReadChoices		
 phoneReadDefault	label	
+phoneReadHighlight		
+phoneReadHighlightHint		
 phoneReadLines	count,current	
 phoneReadNext		
 phoneReadNone		

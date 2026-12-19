@@ -305,6 +305,8 @@
   "phoneReadAloud": "朗讀",
   "phoneReadChoices": "選項",
   "phoneReadDefault": "{label}，預設選項",
+  "phoneReadHighlight": "醒目標示每個句子",
+  "phoneReadHighlightHint": "朗讀時醒目標示目前的句子，並讓它保持在可見範圍內。",
   "phoneReadLines": "第 {current} 行，共 {count} 行",
   "phoneReadNext": "下一行",
   "phoneReadNone": "沒有等待朗讀的卡片。",

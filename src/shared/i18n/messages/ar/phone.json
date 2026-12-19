@@ -335,6 +335,8 @@
   "phoneReadAloud": "قراءة بصوت عالٍ",
   "phoneReadChoices": "الخيارات",
   "phoneReadDefault": "{label}، الخيار الافتراضي",
+  "phoneReadHighlight": "تمييز كل جملة",
+  "phoneReadHighlightHint": "يضيء كل جملة أثناء قراءتها ويُبقيها ظاهرة على الشاشة.",
   "phoneReadLines": "السطر {current} من {count}",
   "phoneReadNext": "السطر التالي",
   "phoneReadNone": "لا توجد بطاقة منتظرة للقراءة.",

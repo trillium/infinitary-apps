@@ -3603,6 +3603,8 @@
     <string name="phoneReadAloud">Read aloud</string>
     <string name="phoneReadChoices">Choices</string>
     <string name="phoneReadDefault">%1$s, the default</string>
+    <string name="phoneReadHighlight">Highlight each sentence</string>
+    <string name="phoneReadHighlightHint">Lights up each sentence as it is read and keeps it in view.</string>
     <string name="phoneReadLines">Line %2$s of %1$s</string>
     <string name="phoneReadNext">Next line</string>
     <string name="phoneReadNone">There is no waiting card to read.</string>

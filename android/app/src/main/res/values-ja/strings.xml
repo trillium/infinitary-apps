@@ -3492,6 +3492,8 @@
     <string name="phoneReadAloud">読み上げる</string>
     <string name="phoneReadChoices">選択肢</string>
     <string name="phoneReadDefault">%1$s、既定の選択肢</string>
+    <string name="phoneReadHighlight">文ごとにハイライト</string>
+    <string name="phoneReadHighlightHint">読み上げている文をハイライトし、画面内に表示し続けます。</string>
     <string name="phoneReadLines">%1$s 行中 %2$s 行目</string>
     <string name="phoneReadNext">次の行</string>
     <string name="phoneReadNone">読み上げる待機中のカードはありません。</string>

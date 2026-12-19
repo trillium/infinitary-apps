@@ -3153,6 +3153,8 @@
 "phoneReadAloud" = "Đọc to";
 "phoneReadChoices" = "Lựa chọn";
 "phoneReadDefault" = "%1$@, lựa chọn mặc định";
+"phoneReadHighlight" = "Tô sáng từng câu";
+"phoneReadHighlightHint" = "Tô sáng từng câu khi đang đọc và giữ câu đó trong tầm nhìn.";
 "phoneReadLines" = "Dòng %2$@ trên %1$@";
 "phoneReadNext" = "Dòng sau";
 "phoneReadNone" = "Không có thẻ nào đang chờ để đọc.";

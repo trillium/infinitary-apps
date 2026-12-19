@@ -3492,6 +3492,8 @@
     <string name="phoneReadAloud">朗讀</string>
     <string name="phoneReadChoices">選項</string>
     <string name="phoneReadDefault">%1$s，預設選項</string>
+    <string name="phoneReadHighlight">醒目標示每個句子</string>
+    <string name="phoneReadHighlightHint">朗讀時醒目標示目前的句子，並讓它保持在可見範圍內。</string>
     <string name="phoneReadLines">第 %2$s 行，共 %1$s 行</string>
     <string name="phoneReadNext">下一行</string>
     <string name="phoneReadNone">沒有等待朗讀的卡片。</string>

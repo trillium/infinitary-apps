@@ -1,26 +1,28 @@
 import { expect, test } from "vitest";
 import script from "../../ios/Infinitary/InfinitaryApp/CardAssets/CardRead.generated.js?raw";
 import { cardBodyMarkup, cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
-import { type ReadLine, readBody } from "../../src/shared/readAloud";
+import { type ReadLine, type ReadMap, readBody, shownWords } from "../../src/shared/readAloud";
 import fixture from "./fixtures/plan-card-body.html?raw";
 
 /**
  * INA-167's approved plan, "reads": the phone reads a card's drawn body in drawn order, a figure's label then the
  * sentence beside it, a question's legend then its options with the recommended ones marked, a table row by row, and a
  * folded section by its name only. The body here is a real plan card (the one that asked for this feature), and the
- * script is the bundle the phone injects (`CardRead.generated.js`).
+ * script is the bundle the phone injects (`CardRead.generated.js`). The captain's ask, "The read aloud should highlight
+ * the section being read, sentence per sentence", is the light's tests: what is lit for a stretch of a line.
  */
 
 /** A body as the card frame draws it: through `cardBodyMarkup`, under the frame's own stylesheet. */
-function lines(body: string): ReadLine[] {
+function read(body: string): ReadMap {
   const style = document.createElement("style");
   style.textContent = cardStylesheet();
   const box = document.createElement("div");
   box.innerHTML = cardBodyMarkup(body).html;
   document.head.replaceChildren(style);
   document.body.replaceChildren(box);
-  return readBody(box).lines;
+  return readBody(box);
 }
+const lines = (body: string): ReadLine[] => read(body).lines;
 const texts = (read: ReadLine[]) => read.map((line) => line.text);
 
 test("a real plan card reads in drawn order, figure label before the next sentence", () => {
@@ -113,7 +115,13 @@ type FrameWin = Omit<Window, "webkit"> & {
   webkit?: unknown;
   MouseEvent: typeof MouseEvent;
   eval(source: string): unknown;
-  infRead: { lines(): ReadLine[]; reading(on: boolean): void };
+  CSS: typeof CSS;
+  infRead: {
+    lines(): ReadLine[];
+    reading(on: boolean): void;
+    light(line: number, from: number, to: number): { top: number; height: number } | null;
+    unlight(): void;
+  };
 };
 
 function mountFrame(markup: string): { frame: HTMLIFrameElement; said: unknown[] } {
@@ -156,4 +164,92 @@ test("the injected script names the tapped line only while reading, and never st
   const before = said.length;
   doc.getElementById("l")?.click();
   expect(said.length).toBe(before);
+});
+
+/** The card's page with the phone's script in it, as a body frame draws one. */
+async function drawn(body: string): Promise<FrameWin> {
+  const { frame } = mountFrame(`<style>${cardStylesheet()}</style>${cardBodyMarkup(body).html}`);
+  await new Promise((done) => frame.addEventListener("load", done, { once: true }));
+  const win = frame.contentWindow as unknown as FrameWin;
+  win.webkit = { messageHandlers: { cardRead: { postMessage: () => undefined } } };
+  win.eval(script);
+  return win;
+}
+
+/** The words lit in the page, and the elements lit whole. */
+function lit(win: FrameWin): { words: string; whole: string[] } {
+  const ranges = Array.from(win.CSS.highlights.get("inf-read") ?? []) as Range[];
+  return {
+    words: ranges.map(String).join(""),
+    whole: Array.from(win.document.querySelectorAll("[data-inf-read-lit]")).map(
+      (each) => each.localName,
+    ),
+  };
+}
+
+test("only the sentence being said is lit, through bold and links, as a mark is, and it goes out when reading ends", async () => {
+  const win = await drawn(
+    `<p>The <b>footer</b> moved.
+      Nothing <a href="#x">else</a> did.</p><p id="next">Merge it?</p><p><mark>Noted</mark></p>`,
+  );
+  expect(texts(win.infRead.lines()).slice(0, 2)).toEqual([
+    "The footer moved. Nothing else did.",
+    "Merge it?",
+  ]);
+  const root = win.document.documentElement;
+  const tint = () => win.getComputedStyle(root, "::highlight(inf-read)").backgroundColor;
+
+  win.infRead.light(0, 18, 35);
+  expect(lit(win)).toEqual({ words: "Nothing else did.", whole: [] });
+  expect(tint()).toBe(
+    win.getComputedStyle(win.document.querySelector("mark") as Element).backgroundColor,
+  );
+
+  const place = win.infRead.light(1, 0, 9);
+  expect(lit(win)).toEqual({ words: "Merge it?", whole: [] });
+  const next = win.document.getElementById("next")?.getBoundingClientRect() as DOMRect;
+  expect(place?.top).toBeGreaterThanOrEqual(next.top);
+  expect((place?.top ?? 0) + (place?.height ?? 0)).toBeLessThanOrEqual(next.bottom);
+
+  win.infRead.unlight();
+  expect(lit(win)).toEqual({ words: "", whole: [] });
+});
+
+test("a picture and a closed select, whose words show nowhere as text, are lit whole", async () => {
+  const win = await drawn(
+    `<p>Before.</p><img alt="The footer, now below the last card" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="40" height="40">
+     <label for="v">Voice</label> <select id="v" name="v"><option value="a">Phone voice</option></select>`,
+  );
+  const said = texts(win.infRead.lines());
+  win.infRead.light(said.indexOf("The footer, now below the last card"), 0, 35);
+  expect(lit(win)).toEqual({ words: "", whole: ["img"] });
+  win.infRead.light(said.indexOf("Phone voice"), 0, 11);
+  expect(lit(win)).toEqual({ words: "", whole: ["select"] });
+  win.infRead.light(0, 0, 7);
+  expect(lit(win)).toEqual({ words: "Before.", whole: [] });
+});
+
+test("a section folded since the reading began is lit by its name", async () => {
+  const win = await drawn(`<details open><summary>How it fits</summary><p>Inside.</p></details>`);
+  const at = texts(win.infRead.lines()).indexOf("Inside.");
+  win.infRead.light(at, 0, 7);
+  expect(lit(win).words).toBe("Inside.");
+  win.document.querySelector("details")?.removeAttribute("open");
+  win.infRead.light(at, 0, 7);
+  expect(lit(win)).toEqual({ words: "", whole: ["summary"] });
+});
+
+test("a charted option and its row of the folded table are lit at the option's mark on the chart", () => {
+  const { lines: said, spots } = read(fixture);
+  const shown = (text: string) => {
+    const at = texts(said).indexOf(text);
+    return shownWords(spots[at] ?? [], 0, text.length).map((part) =>
+      part instanceof Element ? part.getAttribute("data-inf-tradeoff-pick") : String(part),
+    );
+  };
+  const option = shown("iPhone and iPad only, recorded as an approved exception");
+  expect(option).toEqual(["phone"]);
+  expect(shown("Phone only, one app to build and check, the Mac stays silent")).toEqual(option);
+  // The legend above them stands as text.
+  expect(shown("Where should reading aloud ship?")).toEqual(["Where should reading aloud ship?"]);
 });

@@ -3153,6 +3153,8 @@
 "phoneReadAloud" = "Leer en voz alta";
 "phoneReadChoices" = "Opciones";
 "phoneReadDefault" = "%1$@, la opción predeterminada";
+"phoneReadHighlight" = "Resaltar cada frase";
+"phoneReadHighlightHint" = "Resalta cada frase mientras se lee y la mantiene a la vista.";
 "phoneReadLines" = "Línea %2$@ de %1$@";
 "phoneReadNext" = "Línea siguiente";
 "phoneReadNone" = "No hay ninguna tarjeta en espera para leer.";

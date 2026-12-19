@@ -311,6 +311,8 @@
   "phoneReadAloud": "Read aloud",
   "phoneReadChoices": "Choices",
   "phoneReadDefault": "{label}, the default",
+  "phoneReadHighlight": "Highlight each sentence",
+  "phoneReadHighlightHint": "Lights up each sentence as it is read and keeps it in view.",
   "phoneReadLines": "Line {current} of {count}",
   "phoneReadNext": "Next line",
   "phoneReadNone": "There is no waiting card to read.",

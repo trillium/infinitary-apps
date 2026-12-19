@@ -3603,6 +3603,8 @@
     <string name="phoneReadAloud">Vorlesen</string>
     <string name="phoneReadChoices">Auswahl</string>
     <string name="phoneReadDefault">%1$s, die Voreinstellung</string>
+    <string name="phoneReadHighlight">Jeden Satz hervorheben</string>
+    <string name="phoneReadHighlightHint">Hebt jeden Satz beim Vorlesen hervor und hält ihn im Blick.</string>
     <string name="phoneReadLines">Zeile %2$s von %1$s</string>
     <string name="phoneReadNext">Nächste Zeile</string>
     <string name="phoneReadNone">Es wartet keine Karte zum Vorlesen.</string>

@@ -3153,6 +3153,8 @@
 "phoneReadAloud" = "Vorlesen";
 "phoneReadChoices" = "Auswahl";
 "phoneReadDefault" = "%1$@, die Voreinstellung";
+"phoneReadHighlight" = "Jeden Satz hervorheben";
+"phoneReadHighlightHint" = "Hebt jeden Satz beim Vorlesen hervor und hält ihn im Blick.";
 "phoneReadLines" = "Zeile %2$@ von %1$@";
 "phoneReadNext" = "Nächste Zeile";
 "phoneReadNone" = "Es wartet keine Karte zum Vorlesen.";

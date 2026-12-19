@@ -16,8 +16,8 @@ import { answered, say } from "./windowWords";
 /**
  * The captain's ask that log links be made for them: their words open the log
  * in the browser of the computer they type at, and one press of the card's
- * button opens it on the device that presses, each browser taking a link of
- * its own that is never shown (docs/web-view.md, "The log page").
+ * button opens it on the device that presses, or on the one whose words press
+ * it, each browser taking a link of its own that is never shown (docs/web-view.md, "The log page").
  * Data: the first mate on the mock provider with its web view on loopback,
  * and a second app joined to it as a window, both on this computer with their
  * own data. The system browser is a recorder; a real Chromium opens what it
@@ -193,11 +193,40 @@ test("words open the log in the browser of the computer they came from, one pres
     await expectNoCard(home.page, CARD);
   });
 
+  await test.step("words that press the card's button open the log on the computer they were typed on, and leave the home's link", async () => {
+    await say(studio, "put the log's button up again", { action: "open-log", value: {} });
+    await answered(home, "put the log's button up again");
+    const card = await home.page.evaluate(
+      async (title) => (await window.infinitary.cards.list()).find((one) => one.title === title),
+      CARD,
+    );
+    if (!card) throw new Error("The log's card is not up");
+    await say(studio, "press Open the log for me", {
+      action: "card-press",
+      value: {
+        card: card.id,
+        version: `${card.offerId ?? ""}/${card.lifecycleId ?? ""}`,
+        button: "open-log",
+      },
+      from: "turn",
+    });
+    await expect.poll(() => opened(studio), { timeout: 60_000 }).toHaveLength(3);
+    const address = (await opened(studio))[2] ?? "";
+    await openIn("MacBook", address);
+    await answered(home, "press Open the log for me");
+    expect(await opened(home)).toHaveLength(1);
+    await expect
+      .poll(async () => (await links(home)).map((link) => link.name).sort())
+      .toEqual(["Desk", "MacBook"]);
+    expect(await told(home)).not.toContain(PASS.exec(address)?.[1] ?? address);
+    await expectNoCard(studio.page, CARD);
+  });
+
   await test.step("with the web view off the same words open nothing, make no link and ask for no press", async () => {
     await home.page.evaluate(() => window.infinitary.webView.set(false));
     await say(studio, "open your log once more", { action: "open-log", value: {}, from: "turn" });
     await answered(home, "open your log once more");
-    expect(await opened(studio)).toHaveLength(2);
+    expect(await opened(studio)).toHaveLength(3);
     expect(await links(home)).toHaveLength(2);
     await expectNoCard(studio.page, CARD);
   });

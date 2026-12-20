@@ -1339,7 +1339,6 @@ function stringParam(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
 }
 
-/** The one window the captain's words came from, or this computer's when the record keeps none. */
 /**
  * What an act on the captain's words reads (`citedWordsForAct`): whose words
  * they are is the running action's own authority, while how each of the
@@ -1357,6 +1356,7 @@ function wordsTurn(host: FirstmateToolHost): WordsTurn {
   };
 }
 
+/** The one window the captain's words came from, or this computer's when the record keeps none. */
 function windowOf(words: WordsPassed): { deviceId: string; name: string } {
   // i18n-exempt: names this computer in an answer served to the first mate
   return spokenFrom(words.place, "this computer");

@@ -171,7 +171,13 @@ export class KeptMerge {
   private async runFront(taskId: string, authorization: MergeAuthorization): Promise<boolean> {
     const record = this.host.tasks.get(taskId);
     if (!record || TaskService.isClosed(record)) return false;
-    if (record.pendingSettle || this.locks.working(taskId)) return false;
+    // A give-up that does not ask the lock leaves this approval unrun once
+    // the merge that waited for this turn finishes.
+    if (this.locks.working(taskId)) {
+      this.locks.deferKept(taskId);
+      return false;
+    }
+    if (record.pendingSettle) return false;
     if (authorization.attempt) {
       await this.reconcileAttempt(taskId, authorization);
       return false;

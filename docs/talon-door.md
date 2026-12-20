@@ -76,6 +76,24 @@ It is dropped when a change reached its word or joined onto it: the hat stays on
 The window's text is measured again for every command, so words dictated a moment ago are there for a command that names no hat; "take that" and "follow that" reach text in a later phrase while it has not moved.
 A command whose word has moved or been relabelled since is refused in words, so a hat never presses or selects another word or button than the one it named.
 
+## The fallback
+
+When the cursor is not in an editor the window edits, a command whose target or destination is the cursor is answered with a fallback, as VS Code's command server does for its find box.
+Talon's cursorless-talon already types that fallback where the cursor is.
+The window does not type it, and neither Talon nor the engine is changed.
+
+`getFocusedElementType` in `engineHost.ts` reports the focus when the request runs.
+The page with no text box focused, and a message box (`data-composer-field`, which an Annotate note box also carries), are `textEditor`, so the engine edits them.
+Any other input or textarea, a card's or panel's frame, and a task browser's page (`data-browser-page`) are `other`, so the engine returns the fallback.
+A frame that is not in a card or a panel stays with the page.
+
+The commands that fall back are bring, change this, paste, chuck this, take line, wrap and call.
+A command that names the cursor another way, such as bring after this, is refused in words: "Naming the cursor that way has no meaning on Infinitary's window".
+While focus is in a text box the engine does not edit, no other box is the active editor, so that refusal is never a write into the nearest message box.
+
+Scout (`findInDocument`) opens find in the shown card with the target's words.
+Scout all (`findInWorkspace`) stays refused by name.
+
 ## A command that opens a box
 
 Cursorless's `executeCommand` action runs an id and then puts the old selection back.
@@ -92,5 +110,5 @@ The captain's answer for this feature is that every button may be pressed this w
 ## Tests
 
 `src/main/commandServer/commandServerDoor.test.ts` holds the files: the 3-second age, the one-line response, the lock and the key.
-`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, following and taking a link, a button and an address with no dot by "link", a written-out address in a link, in plain words and in a message box, "take file" over two paragraphs in either drawing order, "take block" on the page and in a message box, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, and highlights that outlive a change of text.
-`tests/e2e/talon-door.spec.ts` starts the app, finds the folder already made, then writes requests and presses the key: a take, a command that opens the message box, a line, a refused edit, a follow on a button of the window and on a card's Approve and Merge buttons, "follow link" and "take link" on a link that shows a name and one to an address with no dot, "take block" across that link, "take file" from a button of the page, "follow link" on a card's two-word button, a phrase over the real signal file after words were typed, the toggles, and a real window command, command search, that opens a box from the message.
+`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, following and taking a link, a button and an address with no dot by "link", a written-out address in a link, in plain words and in a message box, "take file" over two paragraphs in either drawing order, "take block" on the page and in a message box, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, highlights that outlive a change of text, each focus kind and the fallback it answers, a cursor named another way refused without a write into the nearest box, and scout opening find while scout all is refused by name.
+`tests/e2e/talon-door.spec.ts` starts the app, finds the folder already made, then writes requests and presses the key: a take, a command that opens the message box, a line, a refused edit, a follow on a button of the window and on a card's Approve and Merge buttons, "follow link" and "take link" on a link that shows a name and one to an address with no dot, "take block" across that link, "take file" from a button of the page, "follow link" on a card's two-word button, a phrase over the real signal file after words were typed, the toggles, a real window command, command search, that opens a box from the message, and a bring with the cursor in a card's find field whose fallback is read from `response.json`.

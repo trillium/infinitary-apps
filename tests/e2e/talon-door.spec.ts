@@ -96,13 +96,17 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
   });
   let sent = 0;
   /** Writes one request as Talon's client does, presses the key, and reads the answer it leaves. */
-  async function ask(commandId: string, args: unknown[]): Promise<Record<string, unknown>> {
+  async function ask(
+    commandId: string,
+    args: unknown[],
+    output = false,
+  ): Promise<Record<string, unknown>> {
     const uuid = `00000000-0000-4000-8000-${String(++sent).padStart(12, "0")}`;
     const response = join(folder, "response.json");
     rmSync(response, { force: true });
     writeFileSync(
       join(folder, "request.json"),
-      JSON.stringify({ uuid, commandId, args, returnCommandOutput: false, waitForFinish: true }),
+      JSON.stringify({ uuid, commandId, args, returnCommandOutput: output, waitForFinish: true }),
     );
     await pressWindowKey(app, "F17", ["meta", "shift"]);
     await expect
@@ -266,6 +270,67 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       expect(answer.error).toBeNull();
       await expect(page.locator("#talon-door-probe")).toHaveAttribute("data-presses", "1");
       await page.evaluate(() => document.querySelector("#talon-door-probe")?.remove());
+    });
+
+    await test.step("scout opens the card's find, and bring with the cursor there answers with a fallback", async () => {
+      await showCard(page, "Ready to merge");
+      const scouted = await hatOver(page, "Merge");
+      const opened = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "scout Merge",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "findInDocument",
+            target: {
+              type: "primitive",
+              mark: {
+                type: "decoratedSymbol",
+                symbolColor: scouted.style,
+                character: scouted.char,
+              },
+            },
+          },
+        },
+      ]);
+      expect(opened.error).toBeNull();
+      const find = page.locator("[data-card-find-field]");
+      await expect(find).toBeVisible();
+      await expect(find).toHaveValue("Merge");
+      await find.focus();
+      const before = await promptInput(page).inputValue();
+      const brought = await hatOver(page, "beta");
+      const answer = await ask(
+        "cursorless.command",
+        [
+          {
+            version: 7,
+            spokenForm: "bring beta",
+            usePrePhraseSnapshot: false,
+            action: {
+              name: "replaceWithTarget",
+              source: {
+                type: "primitive",
+                mark: {
+                  type: "decoratedSymbol",
+                  symbolColor: brought.style,
+                  character: brought.char,
+                },
+              },
+              destination: { type: "implicit" },
+            },
+          },
+        ],
+        true,
+      );
+      expect(answer.error).toBeNull();
+      expect(answer.returnValue).toEqual({
+        fallback: { action: "insert", modifiers: [], text: "beta" },
+      });
+      await expect(find).toHaveValue("Merge");
+      await expect(promptInput(page)).toHaveValue(before);
+      await page.keyboard.press("Escape");
+      await expect(find).toBeHidden();
     });
 
     for (const [title, label, id] of [

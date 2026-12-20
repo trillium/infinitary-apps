@@ -16,8 +16,10 @@ import {
   actionNameOf,
   BoxEditor,
   beginCommand,
+  cursorNamedAnotherWay,
   editsOfCommand,
   endCommand,
+  NOT_IN_WINDOW,
 } from "../hats/windowEditor";
 import type { CommandRunner } from "../hats/windowIde";
 import { isWebViewPage } from "../webView/webViewPage";
@@ -183,6 +185,9 @@ export async function runCommandServerRequest(
     case "cursorless.command": {
       beginCommand(actionNameOf(args[0]));
       try {
+        if (cursorNamedAnotherWay(args[0])) {
+          throw new Error(NOT_IN_WINDOW("Naming the cursor that way"));
+        }
         await placeNow(asksForPhraseStart(args), context.prePhrase);
         const engine = await cursorlessEngine();
         const value = await engine.commandApi.runCommandSafe(...args);

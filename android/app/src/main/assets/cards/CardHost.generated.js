@@ -228171,7 +228171,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       /** For each asked place that named an end, the rectangles of its characters, which the window flashes or highlights; otherwise empty. */
       boxes: array(
         array(
-          tuple([number().finite(), number().finite(), number().finite(), number().finite()])
+          tuple([
+            number().finite(),
+            number().finite(),
+            number().finite(),
+            number().finite()
+          ])
         ).max(64)
       ).max(FRAME_HATS_LINES_MAX * 64).optional()
     }),

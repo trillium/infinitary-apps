@@ -1,13 +1,9 @@
 {
-  "entries": [
+  "entries": [],
+  "exclusions": [
     {
       "id": "kept-merge-after-busy",
-      "kind": "fix",
-      "area": "tasks",
-      "title": "An approved merge still runs after one that waited",
-      "body": "When a kept merge approval steps aside because its crewmate is still working, it now runs after the merge that waited for that turn, instead of staying unrun. Two merges still never run at once.",
-      "noPicture": "Nothing on screen changes; the approved merge runs after the other one finishes.",
-      "provenance": { "origin": "change" }
+      "reason": "Remembers a mid-turn kept-merge give-up on the settle lock until the next settle ends. The turn's own end already runs that approval, so a person sees no change."
     }
   ]
 }

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { HEAD, PR, settleWorld, standingApproval, TASK } from "../../../tests/helpers/settleHarness";
+import {
+  HEAD,
+  PR,
+  settleWorld,
+  standingApproval,
+  TASK,
+} from "../../../tests/helpers/settleHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 
 /**

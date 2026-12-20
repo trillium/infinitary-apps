@@ -3,8 +3,8 @@ import type { CursorlessEngine } from "../cursorless/lib-engine/api/CursorlessEn
 import type { HatTokenMapImpl } from "../cursorless/lib-engine/core/HatTokenMapImpl";
 import { createCursorlessEngine } from "../cursorless/lib-engine/cursorlessEngine";
 import { windowIde } from "../hats/hatAllocator";
-import { windowScopeHandlers } from "../hats/windowScopes";
 import { isMessageBox, isTextBox } from "../hats/windowEditor";
+import { windowScopeHandlers } from "../hats/windowScopes";
 
 const noDisposal = { dispose: () => {} };
 

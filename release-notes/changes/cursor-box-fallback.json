@@ -7,7 +7,7 @@
       "title": "Spoken commands type in the box the cursor is in",
       "body": "While the cursor is in a box other than a message box, a spoken command that names the cursor, such as bring or paste, types in that box instead of writing into the nearest message box. A command that names the cursor another way is refused instead. Scout opens Find in the shown card with the named words.",
       "noPicture": "The typing happens in the box that already has the cursor, and Find is the card's existing field, so a still cannot show the new path apart from words that could already be typed.",
-      "docsSite": ["keyboard"],
+      "noDocsSite": "The Keyboard page is written by a script from the app's own data, so a note cannot name it. The spoken-command behavior is in the project's Talon door page, not a hand-written docs site page.",
       "provenance": { "origin": "change" }
     }
   ]

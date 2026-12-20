@@ -28,6 +28,8 @@ import { type HatLine, mirrorOf } from "./hatTargets";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const NOT_IN_WINDOW = (what: string) => `${what} has no meaning on Infinitary's window`;
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
+export const CURSOR_NAMED_ANOTHER_WAY = NOT_IN_WINDOW("Naming the cursor that way");
+// i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const NOTHING_TO_FOLLOW = "There is no link or button there to follow";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const NOT_AVAILABLE = "That button cannot be pressed right now";

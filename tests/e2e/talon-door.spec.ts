@@ -297,7 +297,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       const find = page.locator("[data-card-find-field]");
       await expect(find).toBeVisible();
       await expect(find).toHaveValue("Merge");
-      await find.focus();
+      await focusOn(find);
       const before = await promptInput(page).inputValue();
       const brought = await hatOver(page, "beta");
       const answer = await ask(

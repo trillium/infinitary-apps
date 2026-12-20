@@ -49,7 +49,7 @@ Any other id is refused by name.
 
 `src/renderer/src/cursorless/` is Cursorless's own engine, `lib-engine`, `lib-common` and `lib-sentence-parser`, copied at the commit `README.md` there names.
 The window is a set of text editors (`src/renderer/src/hats/windowEditor.ts`) over the lines the hats scan reads (`docs/hats.md`, "What wears a hat"): the page's read-only text is one, and every text box is another over its whole value, so a message box with several lines, one line or nothing in it all work as VS Code's editors do.
-`windowIde.ts` is the IDE the engine runs in; it gives the engine each change a message box takes, so the cursor and selections follow the text, and the focused box is the active editor.
+`windowIde.ts` is the IDE the engine runs in; it gives the engine each change a message box takes, so the cursor and selections follow the text. A focused message box is the active editor. A focus the engine does not edit is not stood in for by another box.
 The engine's own hat allocator is not used: the overlay places the hats a person sees and hands them to the engine before each command, so a spoken hat names the hat that is drawn.
 When hats are hidden the engine gets the lines with no hats.
 
@@ -60,7 +60,7 @@ Cursorless's "link" (scope type `url`) on the page is the whole text of the link
 A word in no link or button, and every text box, keeps Cursorless's own address pattern, as in VS Code: a written-out web address with a dot in it is a link there, and following one in plain text is refused in words, since nothing holds it to press.
 Cursorless's "block" (scope type `paragraph`) ends at a blank line, and the page's text has none, so on the page it is the paragraph, bullet or other block a word sits in, across its bold words and links; a text box keeps Cursorless's own.
 The window gives both scopes (`src/renderer/src/hats/windowScopes.ts`) through a hook in the copied engine that asks the host's own scope handlers before the engine's (`README.md` there).
-Edits work only in a message box (`data-composer-field`), through the box's own edit, so undo and the draft see them as typing; on anything else, or on text that moved, the command is refused in words.
+A hat edit works only in a message box (`data-composer-field`), through the box's own edit, so undo and the draft see them as typing; on anything else, or on text that moved, that edit is refused in words. A cursor command in a place the engine does not edit answers with the fallback instead.
 Paste inserts what the clipboard held when the request began; the main process reads the clipboard for a paste alone, sends it to the page only for that command, and refuses a clipboard longer than 100,000 characters in words.
 The page never reads the clipboard itself, and drops what it was sent when the command ends.
 A snippet inserts its text through Cursorless's own snippet parser: each placeholder shows its default, a choice its first option, the selected-text variable the words of the range it wraps, and the cursor goes to the first placeholder.

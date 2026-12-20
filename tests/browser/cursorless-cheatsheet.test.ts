@@ -1,0 +1,298 @@
+import { DEFAULT_HATS } from "@shared/hats";
+import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
+import { applyCheatsheet, resetCheatsheet } from "../../src/renderer/src/hats/cheatsheetState";
+import {
+  ACTION_SUPPORT,
+  refusalOf,
+  WORKING_MARKS,
+  WORKING_MODIFIERS,
+  WORKING_PAIRS,
+  WORKING_SCOPES,
+} from "../../src/renderer/src/hats/cursorlessSupport";
+import { forgetHats, placeHats } from "../../src/renderer/src/hats/hatAllocator";
+import { applyHats, resetHats } from "../../src/renderer/src/hats/hatsState";
+import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
+
+/**
+ * Intent (FORK-907 part cheatsheet-panel, the approved plan): the support
+ * table the Cheatsheet lists is the truth. Every action the table says works
+ * runs through the engine in a real page, on any word or in a message box as
+ * the table says, and every other action is refused in the table's words, so
+ * the page never promises what the window cannot do.
+ */
+
+const mounted: HTMLElement[] = [];
+const noCommands = async () => ({ ran: true, message: "ran" });
+const TEXT = "alpha beta gamma\ndelta epsilon";
+
+function mount(html: string) {
+  const root = document.createElement("div");
+  root.style.font = "16px monospace";
+  root.innerHTML = html;
+  document.body.append(root);
+  mounted.push(root);
+  return root;
+}
+
+function drawHats() {
+  const scan = scanHatLines();
+  const placed = placeHats(scan, DEFAULT_HATS, { x: 0, y: 0 });
+  scan.release();
+  return placed;
+}
+
+function hatOn(word: string) {
+  const hat = drawHats().find((placed) => placed.word === word);
+  expect(hat, `a hat on ${word}`).toBeDefined();
+  return {
+    type: "primitive",
+    mark: {
+      type: "decoratedSymbol",
+      symbolColor: hat?.style ?? "",
+      character: hat?.grapheme ?? "",
+    },
+  };
+}
+
+// The headless page refuses clipboard writes; the engine's own copy and cut are what the test runs.
+const clipboard = {
+  text: "",
+  writeText: async (text: string) => {
+    clipboard.text = text;
+  },
+  readText: async () => clipboard.text,
+};
+
+beforeEach(() => {
+  Object.defineProperty(navigator, "clipboard", { value: clipboard, configurable: true });
+  resetHats();
+  applyHats({ ...DEFAULT_HATS, enabled: true, showOnStart: true });
+  forgetHats();
+});
+
+afterEach(() => {
+  for (const root of mounted.splice(0)) root.remove();
+  window.getSelection()?.removeAllRanges();
+  document.querySelector("[data-cursorless-ranges]")?.remove();
+});
+
+const to = (target: unknown) => ({ type: "primitive", insertionMode: "to", target });
+const after = (target: unknown) => ({ type: "primitive", insertionMode: "after", target });
+
+/** One command of each action, with the arguments its descriptor needs. */
+function descriptorOf(name: string): Record<string, unknown> {
+  const beta = hatOn("beta");
+  const gamma = hatOn("gamma");
+  switch (name) {
+    case "replaceWithTarget":
+    case "moveToTarget":
+      return { name, source: beta, destination: to(gamma) };
+    case "swapTargets":
+      return { name, target1: beta, target2: gamma };
+    case "callAsFunction":
+      return { name, callee: beta, argument: gamma };
+    case "pasteFromClipboard":
+      return { name, destination: after(gamma) };
+    case "executeCommand":
+      return { name, commandId: "cards.annotate", target: beta };
+    case "replace":
+      return { name, replaceWith: ["x"], destination: to(beta) };
+    case "editNew":
+      return { name, destination: after(beta) };
+    case "wrapWithPairedDelimiter":
+    case "rewrapWithPairedDelimiter":
+      return { name, left: "(", right: ")", target: beta };
+    case "insertSnippet":
+      return {
+        name,
+        snippetDescription: { type: "custom", body: "snip" },
+        destination: after(beta),
+      };
+    case "wrapWithSnippet":
+      return {
+        name,
+        snippetDescription: { type: "custom", body: "[$body]", variableName: "body" },
+        target: beta,
+      };
+    case "parsed":
+      return { name, content: "take <target1>", arguments: [beta] };
+    default:
+      return { name, target: beta };
+  }
+}
+
+/** The page each action runs on: a link for the ones that follow one, a pair for the one that rewraps. */
+function fixtureOf(name: string, where: string) {
+  if (name.startsWith("followLink"))
+    return `<p>alpha <button type="button">beta</button> gamma</p>`;
+  if (name === "rewrapWithPairedDelimiter") {
+    return `<textarea data-composer-field style="width:300px;height:80px">alpha (beta) gamma</textarea>`;
+  }
+  return where === "any"
+    ? `<p>${TEXT.replace("\n", " ")}</p>`
+    : `<textarea data-composer-field style="width:300px;height:80px">${TEXT}</textarea>`;
+}
+
+const ACTIONS = Object.keys(ACTION_SUPPORT);
+
+describe("every action of Cursorless's grammar", () => {
+  test.each(ACTIONS)("%s is run or refused as the support table says", async (name) => {
+    const row = ACTION_SUPPORT[name as keyof typeof ACTION_SUPPORT];
+    // A message box holds every word, so a hat there names the word for any row; a plain
+    // paragraph is the read-only text a row marked `any` must also work on.
+    mount(fixtureOf(name, row.where));
+    const answer = await runCommandServerRequest(
+      "cursorless.command",
+      [{ version: 7, spokenForm: "", usePrePhraseSnapshot: false, action: descriptorOf(name) }],
+      noCommands,
+    );
+    if (row.where === "none") {
+      expect(answer.ran).toBe(false);
+      expect(answer.message).toBe(refusalOf(name));
+    } else {
+      expect(answer.message, `${name} on ${row.where}`).not.toBe(refusalOf(name));
+      expect(answer.ran, `${name}: ${answer.message}`).toBe(true);
+    }
+  });
+});
+
+describe("the words the page lists besides actions", () => {
+  const run = async (target: unknown, text = TEXT) => {
+    mount(`<textarea data-composer-field style="width:300px;height:80px">${text}</textarea>`);
+    return runCommandServerRequest(
+      "cursorless.command",
+      [
+        {
+          version: 7,
+          spokenForm: "",
+          usePrePhraseSnapshot: false,
+          action: { name: "setSelection", target },
+        },
+      ],
+      noCommands,
+    );
+  };
+
+  /** The hat on a word of a box holding `text`, drawn after the box is there. */
+  const hatOnIn = (word: string, text: string) => {
+    mount(`<textarea data-composer-field style="width:300px;height:80px">${text}</textarea>`);
+    return hatOn(word);
+  };
+
+  test.each(WORKING_SCOPES)("the %s scope finds text", async (scope) => {
+    const inside = scope === "url" ? "see https://beta.example.com now" : TEXT;
+    const answer = await run(
+      {
+        ...hatOnIn("beta", inside),
+        modifiers: [{ type: "containingScope", scopeType: { type: scope } }],
+      },
+      inside,
+    );
+    expect(answer.ran, answer.message).toBe(true);
+  });
+
+  test("a scope of code finds nothing, so the page does not list it", async () => {
+    const answer = await run({
+      type: "primitive",
+      modifiers: [{ type: "containingScope", scopeType: { type: "functionName" } }],
+    });
+    expect(answer.ran).toBe(false);
+  });
+
+  test.each(WORKING_PAIRS)("the %s paired delimiter is understood", async (pair) => {
+    mount(
+      `<textarea data-composer-field style="width:300px;height:80px">say "alpha" (beta)</textarea>`,
+    );
+    const answer = await runCommandServerRequest(
+      "cursorless.command",
+      [
+        {
+          version: 7,
+          spokenForm: "",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "setSelection",
+            target: {
+              type: "primitive",
+              modifiers: [
+                {
+                  type: "containingScope",
+                  scopeType: { type: "surroundingPair", delimiter: pair },
+                },
+              ],
+            },
+          },
+        },
+      ],
+      noCommands,
+    );
+    // Either the pair is found or none is around the cursor; a refusal for an unknown word is what the page must never list.
+    expect(answer.message).not.toMatch(/unknown|not supported|unsupported/i);
+  });
+
+  // Cursorless's mark type for each reference id the page lists.
+  const MARK_TYPE = {
+    currentSelection: "cursor",
+    previousTarget: "that",
+    previousSource: "source",
+    nothing: "nothing",
+  } as const;
+  test.each(WORKING_MARKS)("the %s mark is understood", async (mark) => {
+    const answer = await run({ type: "primitive", mark: { type: MARK_TYPE[mark] } });
+    expect(answer.message).not.toMatch(/^Unknown mark/);
+  });
+
+  const word = { type: "word" };
+  const MODIFIERS: Record<(typeof WORKING_MODIFIERS)[number], unknown[]> = {
+    everyScope: [{ type: "everyScope", scopeType: word }],
+    ordinalScope: [{ type: "ordinalScope", scopeType: word, start: 0, length: 2 }],
+    relativeScope: [
+      { type: "relativeScope", scopeType: word, offset: 1, length: 1, direction: "forward" },
+    ],
+    interiorOnly: [{ type: "interiorOnly" }],
+    excludeInterior: [{ type: "excludeInterior" }],
+    leading: [{ type: "leading" }],
+    trailing: [{ type: "trailing" }],
+    extendThroughStartOf: [{ type: "extendThroughStartOf" }],
+    extendThroughEndOf: [{ type: "extendThroughEndOf" }],
+    startOf: [{ type: "startOf" }],
+    endOf: [{ type: "endOf" }],
+    keepContentFilter: [{ type: "keepContentFilter" }],
+    keepEmptyFilter: [{ type: "keepEmptyFilter" }],
+  };
+
+  test.each(WORKING_MODIFIERS)("the %s modifier is understood", async (modifier) => {
+    const text = `say "alpha beta" now`;
+    mount(`<textarea data-composer-field style="width:300px;height:80px">${text}</textarea>`);
+    const answer = await run({ ...hatOn("beta"), modifiers: MODIFIERS[modifier] }, text);
+    expect(answer.message).not.toMatch(/unknown|not supported|unsupported|invalid/i);
+  });
+});
+
+describe("Talon's showCheatsheet request", () => {
+  afterEach(() => resetCheatsheet());
+
+  test("runs the panel's command in the window while the switch is on", async () => {
+    applyCheatsheet({ enabled: true });
+    const ran: string[] = [];
+    const answer = await runCommandServerRequest("cursorless.showCheatsheet", [], async (id) => {
+      ran.push(id);
+      return { ran: true, message: "ran" };
+    });
+    expect(ran).toEqual(["panel:cursorless/open"]);
+    expect(answer.ran).toBe(true);
+  });
+
+  test("is refused in words, and runs nothing, while the switch is off", async () => {
+    applyCheatsheet({ enabled: false });
+    const ran: string[] = [];
+    const answer = await runCommandServerRequest("cursorless.showCheatsheet", [], async (id) => {
+      ran.push(id);
+      return { ran: true, message: "ran" };
+    });
+    expect(ran).toEqual([]);
+    expect(answer.ran).toBe(false);
+    expect(answer.message).toMatch(/cheatsheet/i);
+  });
+});

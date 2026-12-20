@@ -6485,6 +6485,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panels-switch": ["consent", "The panels switch is the captain's consent to run panels at all"],
     dictation: true,
     hats: true,
+    "cursorless-cheatsheet": [
+      "ruling",
+      "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless"
+    ],
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,
@@ -146084,6 +146088,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cursorless`;
   }
+  function settingsKeyboardCursorlessCheatsheet() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥéáţšĥééţ þáñéļ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Cheatsheet panel‬`;
+    }
+    return `Cheatsheet panel`;
+  }
+  function settingsKeyboardCursorlessCheatsheetDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ á þáñéļ ţĥáţ ļîšţš ŵĥáţ Çûŕšöŕļéšš ðöéš îñ ţĥîš ŵîñðöŵ: îţš šþöķéñ ƒöŕɱš, šçöþéš áñð ĥáţ ɱöðé ķéýš, ŵîţĥ á ƒûļļ þáĝé ţĥáţ öþéñš áš á çáŕð. Îţ šĥöŵš öñļý ŵĥîļé Çûŕšöŕļéšš îš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.‬`;
+    }
+    return `Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.`;
+  }
   function settingsKeyboardCursorlessColors() {
     switch (currentLanguage()) {
       case "ar":
@@ -209509,6 +209531,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Update Infinitary on ${mac} before opening a site over http here.`;
   }
+  function viewCheatsheetUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš Çûŕšöŕļéšš çĥéáţšĥééţ šŵîţçĥ ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its Cursorless cheatsheet switch from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to read and change its Cursorless cheatsheet switch from here.`;
+  }
   function viewControlOnAgain(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -217926,6 +217958,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardClashMovesKeeps,
     settingsKeyboardClashMovesNoKey,
     settingsKeyboardCursorless,
+    settingsKeyboardCursorlessCheatsheet,
+    settingsKeyboardCursorlessCheatsheetDescription,
     settingsKeyboardCursorlessColors,
     settingsKeyboardCursorlessColorsDescription,
     settingsKeyboardCursorlessDescription,
@@ -219844,6 +219878,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     updateWindowsShutdownTimeout,
     viewBrowserAddressUpdateThere,
     viewBrowserHttpUpdateThere,
+    viewCheatsheetUpdateThere,
     viewControlOnAgain,
     viewDevicesAddAbilitiesUpdateThere,
     viewFromHomeOnly,
@@ -224095,6 +224130,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardClashMovesKeeps": ["clash", "command"],
     "settingsKeyboardClashMovesNoKey": ["clash", "command"],
     "settingsKeyboardCursorless": [],
+    "settingsKeyboardCursorlessCheatsheet": [],
+    "settingsKeyboardCursorlessCheatsheetDescription": [],
     "settingsKeyboardCursorlessColors": [],
     "settingsKeyboardCursorlessColorsDescription": [],
     "settingsKeyboardCursorlessDescription": ["take", "toggle"],
@@ -226013,6 +226050,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "updateWindowsShutdownTimeout": [],
     "viewBrowserAddressUpdateThere": ["mac"],
     "viewBrowserHttpUpdateThere": ["mac"],
+    "viewCheatsheetUpdateThere": ["mac"],
     "viewControlOnAgain": ["name"],
     "viewDevicesAddAbilitiesUpdateThere": ["mac"],
     "viewFromHomeOnly": ["mac"],
@@ -235667,6 +235705,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   const BUILTIN_FRAME_PANELS = [
     "activity",
     "automation",
+    "cursorless",
     "knowledge",
     "now",
     "batches-panel"
@@ -245400,7 +245439,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     "cost-limit",
     "summary-point",
     "personal-resources",
-    "panels-switch"
+    "panels-switch",
+    "hats"
   ];
   const panelSettingNameSchema = _enum(PANEL_SETTING_NAMES);
   const panelSettingNamesSchema = array(panelSettingNameSchema).min(1).max(PANEL_SETTING_NAMES.length);
@@ -246113,7 +246153,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       args: strictObject({ names: panelSettingNamesSchema }),
       toRequest: (args) => [args.names],
       invalidate: {
-        pushes: ["inf:shell:preferences"],
+        pushes: ["inf:shell:preferences", "inf:settings:hats"],
         events: (event) => event.type === "personalized",
         sameValue: (current, next) => JSON.stringify(current) === JSON.stringify(next)
       },

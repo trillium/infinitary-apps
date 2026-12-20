@@ -232,6 +232,8 @@ export const REQUEST_COPY = {
   },
   "inf:settings:hats:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
   "inf:settings:hats:set": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:settings:cursorless-cheatsheet:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
+  "inf:settings:cursorless-cheatsheet:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:runbooks:set": {
     fallback: "Could not save this runbook. Please try again.",
     prefix: "",

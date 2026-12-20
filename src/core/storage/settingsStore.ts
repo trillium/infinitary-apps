@@ -18,6 +18,11 @@ import { type ApprovalMode, approvalModeSchema, DEFAULT_APPROVAL_MODE } from "@s
 import { colorThemeSchema } from "@shared/colorThemes";
 import { type CostLimit, costLimitSchema, DEFAULT_COST_LIMIT } from "@shared/costLimit";
 import {
+  type CheatsheetSettings,
+  cheatsheetSettingsSchema,
+  DEFAULT_CHEATSHEET,
+} from "@shared/cursorlessCheatsheet";
+import {
   DEFAULT_DECISIONS,
   type DecisionRefusals,
   type DecisionsSettings,
@@ -943,6 +948,16 @@ export class SettingsStore {
 
   setHats(setting: HatsSettings): void {
     this.set("hats", setting);
+  }
+
+  /** The Cheatsheet panel switch, a row of its own beside `hats`; a row this build cannot read is on. */
+  getCursorlessCheatsheet(): CheatsheetSettings {
+    const parsed = cheatsheetSettingsSchema.safeParse(this.get("cursorlessCheatsheet"));
+    return parsed.success ? parsed.data : { ...DEFAULT_CHEATSHEET };
+  }
+
+  setCursorlessCheatsheet(setting: CheatsheetSettings): void {
+    this.set("cursorlessCheatsheet", setting);
   }
 
   getRunbookStates(): Record<string, boolean> {

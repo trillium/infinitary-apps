@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ActionLine } from "./actions";
+import type { CheatsheetSettings } from "./cursorlessCheatsheet";
 import type { HatsSettings } from "./hats";
 
 /** The catalog line for the Cursorless switch and Show hats at start (docs/hats.md). */
@@ -30,5 +31,18 @@ export const hatsLines = {
     }),
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `Cursorless hats ${v.enabled === false ? "off" : v.enabled ? "on" : "unchanged"}`,
+  },
+  "cursorless-cheatsheet": {
+    area: "general",
+    tier: "asked",
+    change: "inf:settings:cursorless-cheatsheet:set",
+    current: "inf:settings:cursorless-cheatsheet:get",
+    value: z.strictObject({ enabled: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Turn the Cursorless cheatsheet panel (Settings, Keyboard, Cursorless) on or off. It shows only while the Cursorless switch is on too.",
+    toRequest: (v) => [{ enabled: v.enabled as boolean }],
+    readValue: (c) => ({ enabled: (c as CheatsheetSettings).enabled }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `Cursorless cheatsheet panel ${v.enabled ? "on" : "off"}`,
   },
 } as const satisfies Record<string, ActionLine>;

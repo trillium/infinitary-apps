@@ -643,6 +643,16 @@ export function createApi(
         readableRequest("inf:settings:hats:get", () => invoke("inf:settings:hats:get")),
       setHats: (setting) =>
         readableRequest("inf:settings:hats:set", () => invoke("inf:settings:hats:set", setting)),
+      onCursorlessCheatsheet: (listener) =>
+        subscribe("inf:settings:cursorless-cheatsheet", listener),
+      getCursorlessCheatsheet: () =>
+        readableRequest("inf:settings:cursorless-cheatsheet:get", () =>
+          invoke("inf:settings:cursorless-cheatsheet:get"),
+        ),
+      setCursorlessCheatsheet: (setting) =>
+        readableRequest("inf:settings:cursorless-cheatsheet:set", () =>
+          invoke("inf:settings:cursorless-cheatsheet:set", setting),
+        ),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),
       readRunbook: (id) => invoke("inf:settings:runbooks:files", id),
       openRunbooksFolder: () => invoke("inf:app:open-runbook-folder", { kind: "personal" }),

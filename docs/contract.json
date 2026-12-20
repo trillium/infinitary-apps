@@ -118054,7 +118054,7 @@
         "prefixItems": [
           {
             "minItems": 1,
-            "maxItems": 12,
+            "maxItems": 13,
             "type": "array",
             "items": {
               "type": "string",
@@ -118070,7 +118070,8 @@
                 "cost-limit",
                 "summary-point",
                 "personal-resources",
-                "panels-switch"
+                "panels-switch",
+                "hats"
               ]
             }
           }
@@ -122372,6 +122373,61 @@
           "shapes",
           "sizeAdjustment",
           "verticalOffset"
+        ]
+      }
+    },
+    "inf:settings:cursorless-cheatsheet:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      }
+    },
+    "inf:settings:cursorless-cheatsheet:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "enabled"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
         ]
       }
     },
@@ -172546,6 +172602,19 @@
           "shapes",
           "sizeAdjustment",
           "verticalOffset"
+        ]
+      }
+    },
+    "inf:settings:cursorless-cheatsheet": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
         ]
       }
     },

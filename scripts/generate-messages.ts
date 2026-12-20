@@ -158,6 +158,7 @@ const phoneAppStrings = (tag: string, table: string) => `ios/Infinitary/Infinita
 export const APP_PANEL_PREFIXES: Readonly<Record<string, string>> = {
   activity: "activityPanel",
   automation: "automationPanel",
+  cursorless: "cursorlessPanel",
   knowledge: "knowledgePanel",
   now: "nowPanel",
   "batches-panel": "batchesPanel",

@@ -1196,6 +1196,8 @@
   "settingsKeyboardClashMovesKeeps": "{clash}. Saving moves it here, and “{command}” keeps its other keys.",
   "settingsKeyboardClashMovesNoKey": "{clash}. Saving moves it here, and “{command}” will have no key.",
   "settingsKeyboardCursorless": "Cursorless",
+  "settingsKeyboardCursorlessCheatsheet": "Cheatsheet panel",
+  "settingsKeyboardCursorlessCheatsheetDescription": "Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.",
   "settingsKeyboardCursorlessColors": "Hat colors",
   "settingsKeyboardCursorlessColorsDescription": "The colors a hat may have. Fewer colors mean fewer hats on one screen.",
   "settingsKeyboardCursorlessDescription": "Put a colored hat over the words the window shows, and name a word by its hat. Its commands are {toggle} and {take}.",

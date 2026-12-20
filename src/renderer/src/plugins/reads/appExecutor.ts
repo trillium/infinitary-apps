@@ -113,6 +113,8 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
     window.infinitary.settings.onDictation(listener),
   // Settings → Keyboard's Cursorless rows: the hats follower subscribes directly.
   "inf:settings:hats": (_channel, listener) => window.infinitary.settings.onHats(listener),
+  "inf:settings:cursorless-cheatsheet": (_channel, listener) =>
+    window.infinitary.settings.onCursorlessCheatsheet(listener),
   "inf:sharing": (_channel, listener) => window.infinitary.settings.onSharing(listener),
   // The release notes the app showed: no read names it; the shell store subscribes directly.
   "inf:release-notes": (_channel, listener) => window.infinitary.releaseNotes.onChange(listener),

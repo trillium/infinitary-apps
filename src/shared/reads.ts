@@ -717,7 +717,7 @@ export const readCatalog = {
     args: z.strictObject({ names: panelSettingNamesSchema }),
     toRequest: (args) => [args.names],
     invalidate: {
-      pushes: ["inf:shell:preferences"],
+      pushes: ["inf:shell:preferences", "inf:settings:hats"],
       events: (event) => event.type === "personalized",
       sameValue: (current, next) => JSON.stringify(current) === JSON.stringify(next),
     },

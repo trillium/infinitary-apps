@@ -269,6 +269,11 @@ export function HatsOverlay() {
       if (timer === undefined) timer = window.setTimeout(() => void measure(), RESCAN_MS);
     };
     void measure();
+    // A text box that sizes its draft in pixels (ComposerField) refits to a
+    // change of spacing only after this scan, from its own watch of the mark,
+    // and a height it sets is no change the watch below sees: one more scan
+    // reads its words where they end up.
+    soon();
     const observer = new MutationObserver((records) => {
       if (!records.every(isOwn)) soon();
     });

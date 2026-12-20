@@ -91,6 +91,26 @@ function draftBox(): HTMLTextAreaElement {
   return box;
 }
 
+/**
+ * How many of the draft's lines wear a hat: a hat over a word of a line sits
+ * in the top of that line's box, above its letters, so its bottom is within
+ * half a line of the line box's top.
+ */
+function draftLinesWithHats(): number {
+  const box = draftBox();
+  const style = getComputedStyle(box);
+  const line = Number.parseFloat(style.lineHeight);
+  const first =
+    box.getBoundingClientRect().top + Number.parseFloat(style.paddingTop) - box.scrollTop;
+  const hats = [...document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat]")].map(
+    (hat) => hat.getBoundingClientRect(),
+  );
+  return DRAFT.split("\n").filter((_, index) => {
+    const top = first + index * line;
+    return hats.some((hat) => Math.abs(hat.bottom - top) < line / 2);
+  }).length;
+}
+
 const spaced = () => document.documentElement.hasAttribute(HATS_LINE_HEIGHT_MARK);
 const titleLineHeight = () => Number.parseFloat(getComputedStyle(cardTitle()).lineHeight);
 
@@ -143,6 +163,15 @@ test("hats sit clear of the line above while the line height for hats is on, and
   await expect.poll(spaced).toBe(true);
   await expect.poll(() => draftBox().getBoundingClientRect().height).toBeGreaterThan(tight);
   expect(draftBox().scrollHeight).toBeLessThanOrEqual(draftBox().clientHeight);
+  // Once the box has refit, each line of the draft wears a hat.
+  await expect.poll(draftLinesWithHats).toBe(DRAFT.split("\n").length);
+  // A bigger hat spaces the lines further apart: the box grows again, and each line still wears a hat.
+  const roomyBox = draftBox().getBoundingClientRect().height;
+  bridge.push("inf:settings:hats", { ...DEFAULT_HATS, sizeAdjustment: 100 });
+  await expect.poll(() => draftBox().getBoundingClientRect().height).toBeGreaterThan(roomyBox);
+  await expect.poll(draftLinesWithHats).toBe(DRAFT.split("\n").length);
+  bridge.push("inf:settings:hats", DEFAULT_HATS);
+  await expect.poll(() => draftBox().getBoundingClientRect().height).toBe(roomyBox);
   bridge.push("inf:keyboard:command", { command: "hats.line-height" });
   await expect.poll(spaced).toBe(false);
   await expect.poll(() => draftBox().getBoundingClientRect().height).toBe(tight);

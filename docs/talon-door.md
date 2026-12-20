@@ -83,13 +83,13 @@ Talon's cursorless-talon already types that fallback where the cursor is.
 The window does not type it, and neither Talon nor the engine is changed.
 
 `getFocusedElementType` in `engineHost.ts` reports the focus when the request runs.
-The page with no text box focused, and a message box (`data-composer-field`, which an Annotate note box also carries), are `textEditor`, so the engine edits them.
-Any other input or textarea, a card's or panel's frame, and a task browser's page (`data-browser-page`) are `other`, so the engine returns the fallback.
+The page with no text box focused, a message box (`data-composer-field`, which an Annotate note box also carries), and a focused checkbox, radio, button or file input are `textEditor`, so the engine edits them.
+A text entry that is not a message box, including a time or datetime-local field, a card's or panel's frame, and a task browser's page (`data-browser-page`) are `other`, so the engine returns the fallback.
 A frame that is not in a card or a panel stays with the page.
 
 The commands that fall back are bring, change this, paste, chuck this, take line, wrap and call.
 A command that names the cursor another way, such as bring after this, is refused in words: "Naming the cursor that way has no meaning on Infinitary's window".
-While focus is in a text box the engine does not edit, no other box is the active editor, so that refusal is never a write into the nearest message box.
+While focus is other, no other box is the active editor, so that refusal is never a write into the nearest message box.
 
 Scout (`findInDocument`) opens find in the shown card with the target's words.
 Scout all (`findInWorkspace`) stays refused by name.

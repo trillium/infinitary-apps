@@ -3,7 +3,7 @@ import type { CursorlessEngine } from "../cursorless/lib-engine/api/CursorlessEn
 import type { HatTokenMapImpl } from "../cursorless/lib-engine/core/HatTokenMapImpl";
 import { createCursorlessEngine } from "../cursorless/lib-engine/cursorlessEngine";
 import { windowIde } from "../hats/hatAllocator";
-import { isMessageBox, isTextBox } from "../hats/windowEditor";
+import { focusIsOther } from "../hats/windowEditor";
 import { windowScopeHandlers } from "../hats/windowScopes";
 
 const noDisposal = { dispose: () => {} };
@@ -28,30 +28,16 @@ export function setPrePhraseVersion(version: string | null): void {
   prePhraseVersion = version;
 }
 
+/** A message box and the page are editors. Anywhere else the engine does not edit is not. */
+export function focusedElementType(): FocusedElementType {
+  return focusIsOther(document.activeElement) ? "other" : "textEditor";
+}
+
 /**
  * Cursorless's phrase-start signal, which Talon's client touches as a phrase
  * begins: when its version changes, the engine keeps the hats as they are then,
  * and a command of the phrase that asks for them (`usePrePhraseSnapshot`) names those.
  */
-/**
- * A message box is an editor the window edits, so the engine keeps the command.
- * Any other text box, a card or panel frame, and the task browser's page are
- * not, so the engine hands a cursor command back as a fallback for Talon to type.
- * A frame outside a card or panel stays with the page: only those frames are named.
- */
-export function focusedElementType(): FocusedElementType {
-  const focused = document.activeElement;
-  if (isMessageBox(isTextBox(focused) ? focused : null)) return "textEditor";
-  if (isTextBox(focused)) return "other";
-  if (focused instanceof HTMLIFrameElement && isCardOrPanelFrame(focused)) return "other";
-  if (focused instanceof Element && focused.closest("[data-browser-page]") !== null) return "other";
-  return "textEditor";
-}
-
-function isCardOrPanelFrame(frame: HTMLIFrameElement): boolean {
-  return frame.closest("[data-card-body], [data-side-panel]") !== null;
-}
-
 const commandServerApi: CommandServerApi = {
   getFocusedElementType: async () => focusedElementType(),
   signals: { prePhrase: { getVersion: async () => prePhraseVersion } },

@@ -68,7 +68,7 @@ const CURSOR_PER_TARGET = new Set([
  */
 export function cursorNamedAnotherWay(command: unknown): boolean {
   const focused = typeof document === "undefined" ? null : document.activeElement;
-  if (!isTextEntry(focused) || isMessageBox(focused)) return false;
+  if (!focusIsOther(focused)) return false;
   const action = (command as { action?: unknown } | null)?.action;
   if (!action || typeof action !== "object") return false;
   return usesCursorOutsideFallback(action as Record<string, unknown>);
@@ -216,7 +216,7 @@ export function isTextBox(element: Element | null): element is Field {
   return element instanceof HTMLTextAreaElement || element instanceof HTMLInputElement;
 }
 
-/** A box a person types in. A checkbox, radio or button is an input, and is not one of these. */
+/** A box a person types in. A checkbox, radio, button or file input is not one of these. */
 export function isTextEntry(element: Element | null): element is Field {
   if (element instanceof HTMLTextAreaElement) return true;
   if (!(element instanceof HTMLInputElement)) return false;
@@ -229,8 +229,37 @@ export function isTextEntry(element: Element | null): element is Field {
     type === "email" ||
     type === "password" ||
     type === "number" ||
+    type === "time" ||
+    type === "datetime-local" ||
+    type === "date" ||
+    type === "month" ||
+    type === "week" ||
     type === ""
   );
+}
+
+/**
+ * Whether focus is a place the engine does not edit. The focus report, the active
+ * editor and the refusal all use this, so they cannot disagree.
+ * A message box is checked first because it is a text entry the engine does edit.
+ * The browser page is checked last, so a checkbox on the page stays an editor and
+ * one inside the browser page does not.
+ */
+export function focusIsOther(focused: Element | null): boolean {
+  if (isMessageBox(focused instanceof HTMLTextAreaElement ? focused : null)) {
+    return false;
+  }
+  if (isTextEntry(focused)) return true;
+  if (
+    focused instanceof HTMLIFrameElement &&
+    focused.closest("[data-card-body], [data-side-panel]") !== null
+  ) {
+    return true;
+  }
+  if (focused instanceof Element && focused.closest("[data-browser-page]") !== null) {
+    return true;
+  }
+  return false;
 }
 
 export function isMessageBox(field: Field | null): field is HTMLTextAreaElement {

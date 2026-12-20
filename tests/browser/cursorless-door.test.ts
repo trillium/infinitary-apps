@@ -1362,9 +1362,18 @@ test("each other focus answers a cursor command with a fallback and writes nothi
   const message = root.querySelector("#msg") as HTMLTextAreaElement;
   const plain = root.querySelector("#plain") as HTMLInputElement;
   const other = root.querySelector("#other") as HTMLTextAreaElement;
+  const time = document.createElement("input");
+  time.id = "time";
+  time.type = "time";
+  const when = document.createElement("input");
+  when.id = "when";
+  when.type = "datetime-local";
+  root.append(time, when);
   const focuses: HTMLElement[] = [
     plain,
     other,
+    time,
+    when,
     root.querySelector("#card") as HTMLIFrameElement,
     root.querySelector("#panel") as HTMLIFrameElement,
     root.querySelector("#browser") as HTMLElement,
@@ -1462,6 +1471,50 @@ test("bring after this, with the cursor in an empty box, is refused and writes n
   expect(answer.message).toBe("Naming the cursor that way has no meaning on Infinitary's window");
   expect(message.value).toBe("hello there");
   expect(find.value).toBe("");
+});
+
+test("a checkbox, radio, button or file input stays an editor, so bring writes the page", async () => {
+  const root = mount(
+    `<textarea id="msg" data-composer-field style="width:300px">alpha beta</textarea>` +
+      `<input id="tick" type="checkbox"><input id="pick" type="radio">` +
+      `<input id="go" type="button"><input id="file" type="file">`,
+  );
+  const box = root.querySelector("#msg") as HTMLTextAreaElement;
+  for (const id of ["tick", "pick", "go", "file"]) {
+    box.value = "alpha beta";
+    box.setSelectionRange(10, 10);
+    root.querySelector<HTMLElement>(`#${id}`)?.focus();
+    const answer = await runCommandServerRequest("cursorless.command", [bringBeta()], noCommands);
+    expect(answer.ran, id).toBe(true);
+    expect(fallbackOf(answer), id).toBeUndefined();
+    expect(box.value, id).toBe("alpha betabeta");
+  }
+});
+
+test("bring after this is refused on every focus the engine does not edit", async () => {
+  const root = mount(
+    `<textarea id="msg" data-composer-field style="width:300px">hello there</textarea><p>alpha beta</p>` +
+      `<input id="time" type="time"><input id="when" type="datetime-local">` +
+      `<div data-card-body><iframe id="card" tabindex="0"></iframe></div>` +
+      `<section data-side-panel><iframe id="panel" tabindex="0"></iframe></section>` +
+      `<div id="browser" data-browser-page tabindex="0"></div>`,
+  );
+  const message = root.querySelector("#msg") as HTMLTextAreaElement;
+  const after = command({
+    name: "replaceWithTarget",
+    source: hatOn("beta"),
+    destination: { type: "primitive", insertionMode: "after", target: cursor },
+  });
+  for (const id of ["time", "when", "card", "panel", "browser"]) {
+    message.value = "hello there";
+    root.querySelector<HTMLElement>(`#${id}`)?.focus();
+    const answer = await runCommandServerRequest("cursorless.command", [after], noCommands);
+    expect(answer.ran, id).toBe(false);
+    expect(answer.message, id).toBe(
+      "Naming the cursor that way has no meaning on Infinitary's window",
+    );
+    expect(message.value, id).toBe("hello there");
+  }
 });
 
 test("scout opens find with the target's words, and scout all is refused by name", async () => {

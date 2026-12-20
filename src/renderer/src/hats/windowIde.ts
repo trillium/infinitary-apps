@@ -12,8 +12,7 @@ import {
 } from "../cursorless/lib-common/index";
 import {
   BoxEditor,
-  isMessageBox,
-  isTextEntry,
+  focusIsOther,
   NOT_IN_WINDOW,
   noteBoxOpened,
   returnCursorToStart,
@@ -72,9 +71,9 @@ export class WindowIde extends FakeIDE {
       (editor) => "field" in editor && (editor as BoxEditor).field === focused,
     );
     if (focusedEditor) return focusedEditor;
-    // A text box the engine does not edit is never stood in for by another box.
+    // Focus the engine does not edit is never stood in for by another box.
     // The door refuses a cursor named another way; the engine would otherwise answer Done.
-    if (isTextEntry(focused) && !isMessageBox(focused)) return undefined;
+    if (focusIsOther(focused)) return undefined;
     return this.editors?.nearest ?? all[0];
   }
 

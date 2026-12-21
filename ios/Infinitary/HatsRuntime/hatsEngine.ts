@@ -63,7 +63,7 @@ type PhoneHat = {
 };
 
 /**
- * The phone reads no node or text box, so a line's slot belongs to its text:
+ * The phone reads no node, so a line's slot belongs to its text:
  * the same words read again after a scroll keep their slot, and so their
  * hats. Lines that say the same thing take the next slot of that text in
  * reading order. The slots are forgotten past `KEPT_SLOTS`, so a long session
@@ -73,11 +73,16 @@ const KEPT_SLOTS = 20_000;
 let slots = new Map<string, number>();
 let nextSlot = 0;
 let previous: readonly TokenHat[] = [];
+/** The lines the last allocation read and their slots' offsets, by the line numbers its hats name. */
+let previousLines: readonly PhoneLine[] = [];
+let previousStarts: readonly number[] = [];
 
 function forgetAll(): void {
   slots = new Map();
   nextSlot = 0;
   previous = [];
+  previousLines = [];
+  previousStarts = [];
 }
 
 function slotsOf(lines: readonly PhoneLine[]): number[] {
@@ -118,10 +123,14 @@ class PhoneEditor implements TextEditor {
   readonly options = { insertSpaces: true, tabSize: 4 };
   readonly document: WindowDocument;
   readonly visibleRanges: Range[];
+  readonly lines: readonly PhoneLine[];
+  readonly starts: readonly number[];
   /** Hats are ranked from a cursor on the line nearest the focused control, as in the window. */
   readonly selections: Selection[];
 
   constructor(lines: readonly PhoneLine[], starts: readonly number[], nearest: number) {
+    this.lines = lines;
+    this.starts = starts;
     this.document = new WindowDocument(lines, starts);
     this.visibleRanges = lines.map(
       (line, index) => new Range(new Position(index, 0), new Position(index, line.text.length)),
@@ -134,6 +143,84 @@ class PhoneEditor implements TextEditor {
   }
 }
 
+const wordsOf = (text: string) => text.split(/\s+/).filter((word) => word !== "");
+
+/**
+ * The last allocation's hats, each on its word in this reading. A line read
+ * again word for word keeps its slot, so its hats stand as they are. A line
+ * read a little differently, as at the frame's edge where a bar's blur hides
+ * a word, or where a mark reads as a letter, takes a new slot, and Cursorless
+ * keys an old hat by its token's offsets, so its words would take other hats.
+ * Each such old line pairs with the new line in this reading that shares more
+ * than half the words of the longer of the two, the one sharing most first,
+ * and each of its hats moves to the same occurrence of its word there. Only a
+ * line no hat stands on takes them, so no word holds two old hats.
+ */
+function carried(
+  hats: readonly TokenHat[],
+  before: readonly PhoneLine[],
+  starts: readonly number[],
+  editor: PhoneEditor,
+): TokenHat[] {
+  const lines = editor.lines;
+  const now = new Set(editor.starts);
+  const then = new Set(starts);
+  const pairs = new Map<number, number>();
+  const taken = new Set<number>();
+  const candidates: { from: number; to: number; shared: number }[] = [];
+  for (const [from, was] of before.entries()) {
+    if (now.has(starts[from] ?? -1)) continue;
+    const oldWords = wordsOf(was.text);
+    for (const [to, line] of lines.entries()) {
+      if (then.has(editor.starts[to] ?? -1)) continue;
+      const words = new Set(wordsOf(line.text));
+      const shared = oldWords.filter((word) => words.has(word)).length;
+      if (shared * 2 > Math.max(oldWords.length, words.size)) candidates.push({ from, to, shared });
+    }
+  }
+  for (const { from, to } of candidates.sort((a, b) => b.shared - a.shared)) {
+    if (pairs.has(from) || taken.has(to)) continue;
+    pairs.set(from, to);
+    taken.add(to);
+  }
+  const document = editor.document;
+  const kept: TokenHat[] = [];
+  for (const hat of hats) {
+    const from = hat.token.range.start.line;
+    if (now.has(starts[from] ?? -1)) {
+      kept.push(hat);
+      continue;
+    }
+    const to = pairs.get(from);
+    const was = before[from];
+    if (to === undefined || !was) continue;
+    const nth = occurrences(was.text, hat.token.text).indexOf(hat.token.range.start.character);
+    const character = occurrences(lines[to]?.text ?? "", hat.token.text)[nth];
+    if (nth < 0 || character === undefined) continue;
+    const start = new Position(to, character);
+    const end = new Position(to, character + hat.token.text.length);
+    const at = character + hat.hatRange.start.character - hat.token.range.start.character;
+    kept.push({
+      ...hat,
+      token: {
+        editor,
+        text: hat.token.text,
+        range: new Range(start, end),
+        offsets: { start: document.offsetAt(start), end: document.offsetAt(end) },
+      },
+      hatRange: new Range(new Position(to, at), new Position(to, at + hat.grapheme.length)),
+    });
+  }
+  return kept;
+}
+
+/** Where `token` starts in `text`, each time it appears. */
+function occurrences(text: string, token: string): number[] {
+  const found: number[] = [];
+  for (let at = text.indexOf(token); at >= 0 && token !== ""; at = text.indexOf(token, at + 1)) found.push(at);
+  return found;
+}
+
 /** Hats over the lines in frame, near `at` first, each word keeping its hat from the last allocation. */
 export function allocate(input: string): string {
   const { lines, row, at } = JSON.parse(input) as {
@@ -143,6 +230,8 @@ export function allocate(input: string): string {
   };
   if (lines.length === 0) {
     previous = [];
+    previousLines = [];
+    previousStarts = [];
     return "[]";
   }
   const distanceTo = (line: PhoneLine) => (line.left - at.x) ** 2 + (line.top - at.y) ** 2;
@@ -155,12 +244,15 @@ export function allocate(input: string): string {
     slotsOf(lines).map((slot) => slot * SLOT_SPAN),
     nearest,
   );
+  const kept = carried(previous, previousLines, previousStarts, editor);
+  previousLines = lines;
+  previousStarts = editor.starts;
   previous = allocateHats({
     ide,
     tokenGraphemeSplitter: splitter,
     enabledHatStyles: hatStyleMap(row),
     forceTokenHats: undefined,
-    oldTokenHats: previous,
+    oldTokenHats: kept,
     hatStability: HatStability.balanced,
     activeTextEditor: editor,
     visibleTextEditors: [editor],

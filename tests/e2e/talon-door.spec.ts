@@ -1,14 +1,15 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { communicationDir } from "../../src/main/commandServer/commandServerIo";
 import { scratchDir } from "../helpers/scratchDirs";
+import { cardBody, cardBodyElement } from "./frames";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
-import { showCard } from "./stack";
+import { clickInBody, showCard, shownEntry } from "./stack";
 import { focusOn, pressWindowKey } from "./windowKeys";
 
 /**
@@ -53,6 +54,14 @@ function seedCards(userDataDir: string): void {
       actions: [{ id: "publish", label: "Publish changelog", variant: "primary", default: true }],
       priority: 10,
     } as never);
+    cards.upsert({
+      ...base,
+      id: "card-door-words",
+      title: "Name the export",
+      body: `<p>Ship the release today</p><input type="text" name="file" aria-label="File name" value="remove this word">`,
+      actions: [{ id: "approve", label: "Approve", variant: "primary", default: true }],
+      priority: 5,
+    } as never);
   } finally {
     db.close();
   }
@@ -60,24 +69,43 @@ function seedCards(userDataDir: string): void {
 
 const hats = (page: Page) => page.locator("[data-hats-overlay] [data-hat]");
 
-/** The hat over a word of the message box, read from where it is drawn. */
-async function hatOver(page: Page, word: string): Promise<{ style: string; char: string }> {
-  await expect
-    .poll(() =>
-      page.evaluate(
-        (word) =>
-          document.querySelector<HTMLElement>(`[data-hats-overlay] [data-hat-word="${word}"]`)
-            ?.dataset.hat ?? "",
-        word,
-      ),
-    )
-    .not.toBe("");
-  const found = await page.evaluate(
-    (word) =>
-      document.querySelector<HTMLElement>(`[data-hats-overlay] [data-hat-word="${word}"]`)?.dataset
-        .hat ?? "",
-    word,
-  );
+/**
+ * The hat over a word, read from where it is drawn. With `within`, only the hat
+ * drawn over that control counts: a card's body can hold the same word.
+ */
+async function hatOver(
+  page: Page,
+  word: string,
+  within?: Locator,
+): Promise<{ style: string; char: string }> {
+  const read = async (): Promise<string> => {
+    const box = within ? await within.boundingBox() : null;
+    return page.evaluate(
+      ([word, box]) => {
+        const all = [
+          ...document.querySelectorAll<HTMLElement>(
+            `[data-hats-overlay] [data-hat-word="${word}"]`,
+          ),
+        ];
+        const over = (el: HTMLElement) => {
+          if (!box) return true;
+          const r = el.getBoundingClientRect();
+          const x = r.left + r.width / 2;
+          // A hat sits just above its word, so allow it to rise over the control's top edge.
+          return (
+            x >= box.x &&
+            x <= box.x + box.width &&
+            r.top >= box.y - 24 &&
+            r.top <= box.y + box.height
+          );
+        };
+        return all.find(over)?.dataset.hat ?? "";
+      },
+      [word, box] as const,
+    );
+  };
+  await expect.poll(read).not.toBe("");
+  const found = await read();
   const split = found.lastIndexOf("-");
   return { style: found.slice(0, split), char: found.slice(split + 1) };
 }
@@ -274,7 +302,13 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
 
     await test.step("scout opens the card's find, and bring with the cursor there answers with a fallback", async () => {
       await showCard(page, "Ready to merge");
-      const scouted = await hatOver(page, "Merge");
+      // Wait for the card page's first read: a command names hats as they are after it.
+      await hatOver(page, "Merge", cardBodyElement(page, "Ready to merge"));
+      const scouted = await hatOver(
+        page,
+        "Merge",
+        shownEntry(page).getByRole("button", { name: "Merge" }),
+      );
       const opened = await ask("cursorless.command", [
         {
           version: 7,
@@ -333,13 +367,19 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       await expect(find).toBeHidden();
     });
 
-    for (const [title, label, id] of [
-      ["Ready to ship", "Approve", "card-door-approve"],
-      ["Ready to merge", "Merge", "card-door-merge"],
+    for (const [title, label, id, bodyWord] of [
+      ["Ready to ship", "Approve", "card-door-approve", "change"],
+      ["Ready to merge", "Merge", "card-door-merge", "Merge"],
     ] as const) {
       await test.step(`follow on a hat over a card's ${label} button presses it`, async () => {
         await showCard(page, title);
-        const hat = await hatOver(page, label);
+        // Wait for the card page's first read: a command names hats as they are after it.
+        await hatOver(page, bodyWord, cardBodyElement(page, title));
+        const hat = await hatOver(
+          page,
+          label,
+          shownEntry(page).getByRole("button", { name: label }),
+        );
         const answer = await ask("cursorless.command", [
           {
             version: 7,
@@ -483,12 +523,23 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
 
     await test.step("follow link on a word of a card's two-word button presses it", async () => {
       await showCard(page, "Ready to publish");
+      // Wait for the card page's first read: a command names hats as they are after it.
+      await hatOver(page, "Send", cardBodyElement(page, "Ready to publish"));
       const answer = await ask("cursorless.command", [
         {
           version: 7,
           spokenForm: "follow link changelog",
           usePrePhraseSnapshot: false,
-          action: { name: "followLink", target: linkOn(await hatOver(page, "changelog")) },
+          action: {
+            name: "followLink",
+            target: linkOn(
+              await hatOver(
+                page,
+                "changelog",
+                shownEntry(page).getByRole("button", { name: "Publish changelog" }),
+              ),
+            ),
+          },
         },
       ]);
       expect(answer.error).toBeNull();
@@ -505,6 +556,88 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
           ),
         )
         .toBe("publish");
+    });
+
+    /** Intent (the captain's answer on the review of FORK-57, "build Talon on card words"): Talon takes, scrolls to and chucks words inside a card's own page. */
+    await test.step("take, crown and chuck on a hat over a card's words run through the card's page", async () => {
+      await showCard(page, "Name the export");
+      const onWord = async (word: string) => {
+        const hat = await hatOver(page, word);
+        return {
+          type: "primitive",
+          mark: { type: "decoratedSymbol", symbolColor: hat.style, character: hat.char },
+        };
+      };
+      const body = cardBody(page, "Name the export");
+      let answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "take release",
+          usePrePhraseSnapshot: false,
+          action: { name: "setSelection", target: await onWord("release") },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect
+        .poll(() => body.locator("body").evaluate(() => String(getSelection())))
+        .toBe("release");
+      answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "crown release",
+          usePrePhraseSnapshot: false,
+          action: { name: "scrollToTop", target: await onWord("release") },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await focusOn(promptInput(page));
+      answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "chuck this",
+          usePrePhraseSnapshot: false,
+          action: { name: "remove", target: await onWord("this") },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect(body.getByLabel("File name")).toHaveValue("remove word");
+      // The cursor goes back to the message box the command was said from.
+      await expect(promptInput(page)).toBeFocused();
+      // "change" removes a word of the card's box and leaves the caret there, with no refusal.
+      await clickInBody(body.getByLabel("File name"));
+      answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "change remove",
+          usePrePhraseSnapshot: false,
+          action: { name: "clearAndSetSelection", target: await onWord("remove") },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect(body.getByLabel("File name")).toHaveValue(" word");
+      await expect(body.getByLabel("File name")).toBeFocused();
+      // "bring" to the cursor in a card's box is answered with the fallback, which Talon types there; the window writes nothing in the box.
+      answer = await ask(
+        "cursorless.command",
+        [
+          {
+            version: 7,
+            spokenForm: "bring release",
+            usePrePhraseSnapshot: false,
+            action: {
+              name: "replaceWithTarget",
+              source: await onWord("release"),
+              destination: { type: "implicit" },
+            },
+          },
+        ],
+        true,
+      );
+      expect(answer.error).toBeNull();
+      expect(answer.returnValue).toEqual({
+        fallback: { action: "insert", modifiers: [], text: "release" },
+      });
+      await expect(body.getByLabel("File name")).toHaveValue(" word");
     });
 
     await test.step("a phrase names the hats drawn when it began, after words were typed and the overlay drew again", async () => {

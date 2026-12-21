@@ -21,8 +21,18 @@ import {
   SnippetParser,
 } from "../cursorless/lib-engine/snippets/vendor/vscodeSnippet/snippetParser";
 import { editMessageBox } from "../design/core/ComposerField";
+import { giveFocusBack } from "../plugins/frames/frameFocus";
 import { pressControlAround } from "./doorPress";
-import { type HatLine, mirrorOf } from "./hatTargets";
+import { actOnCardLine, type CardBoxes, measureCardLine } from "./frameActs";
+import {
+  edgeIn,
+  elementAt,
+  type HatLine,
+  lineMoved,
+  mirrorOf,
+  offsetIn,
+  pointIn,
+} from "./hatTargets";
 
 /** Why Cursorless cannot do an action on the window's text, in words Talon prints. */
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
@@ -34,11 +44,20 @@ export const NOTHING_TO_FOLLOW = "There is no link or button there to follow";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const NOT_AVAILABLE = "That button cannot be pressed right now";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
-export const READ_ONLY_WORDS = "That text is read-only; only the message boxes can be edited";
+export const READ_ONLY_WORDS =
+  "That text is read-only; only the message boxes and the text boxes of cards can be edited";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const MOVED_WORDS = "That text moved before the command ran; say it again";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
+export const CARD_PAGE_WORDS =
+  "That selection runs over more than one line of a card's own page, which a Talon command cannot select";
+// i18n-exempt: the answer of a Talon command, read where Talon prints it
+export const NO_CARET_WORDS = "A card's read-only words have no caret to put there";
+// i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const ONE_SELECTION_WORDS = "The window has one selection, so a command cannot add another";
+
+/** The card frames a Talon edit of the running command changed, which a focusing selection then returns focus to (the page restores the caret). */
+const cardsEdited = new Set<HTMLIFrameElement>();
 
 /** Each page line's offsets start at a slot of its own, so a hat stays on its word as the view changes (`hatAllocator.ts`). */
 export const SLOT_SPAN = 2 ** 24;
@@ -169,6 +188,7 @@ export function editsOfCommand(): readonly EditLogEntry[] {
 
 export function beginCommand(action: string | null = null): void {
   editLog = [];
+  cardsEdited.clear();
   commandStart = document.activeElement;
   // A checkbox or radio button is a text box to isTextBox but has no selection to give back.
   startSelection =
@@ -201,6 +221,7 @@ export function returnCursorToStart(): void {
 }
 
 export function endCommand(): void {
+  cardsEdited.clear();
   commandStart = null;
   startSelection = null;
   openedBox = null;
@@ -319,9 +340,49 @@ abstract class WindowEditorBase implements EditableTextEditor {
   abstract edit(edits: Edit[]): Promise<boolean>;
   abstract insertSnippet(snippet: string, ranges?: Range[]): Promise<void>;
   /** The element a line sits in, which a reveal scrolls to and `follow` looks in for a link or a button. */
-  protected abstract elementOf(line: number): Element | undefined;
+  protected abstract elementOf(line: number, character?: number): Element | undefined;
   /** Where the characters of a range are drawn now, for the flash and highlight. */
   abstract rectsOf(range: GeneralizedRange): DOMRect[];
+  /** The line when it is a card's own page, which the page acts on itself (`actOnCardLine`). */
+  protected cardLine(_line: number): HatLine | undefined {
+    return undefined;
+  }
+
+  /**
+   * Has the card's page act on characters `from` to `to` of a card line, and
+   * says whether the line was one. A range with no characters acts on the
+   * line's first character, where a reveal of a whole line points; a caret
+   * is the one act that takes a place between characters.
+   */
+  protected async onCardPage(
+    line: number,
+    from: number,
+    to: number,
+    act: "take" | "follow" | "scroll" | "caret",
+    block?: "start" | "center" | "end",
+  ): Promise<boolean> {
+    const held = this.cardLine(line);
+    if (!held) return false;
+    let start = Math.min(from, to);
+    let end = Math.max(from, to);
+    if (act !== "caret") {
+      if (end <= start) {
+        start = held.text.length - held.text.trimStart().length;
+        end = start + 1;
+      }
+      if (!held.text.slice(start, end).trim()) throw new Error(NOTHING_TO_FOLLOW);
+    }
+    const result = await actOnCardLine(held, {
+      act,
+      from: start,
+      to: end,
+      ...(block ? { block } : {}),
+    });
+    if (result === "moved") throw new Error(MOVED_WORDS);
+    if (result === "none") throw new Error(NOTHING_TO_FOLLOW);
+    if (result === "locked") throw new Error(READ_ONLY_WORDS);
+    return true;
+  }
   /** Whether the text a line named is no longer what the window shows there. */
   protected abstract moved(line: number): boolean;
 
@@ -334,11 +395,17 @@ abstract class WindowEditorBase implements EditableTextEditor {
   }
 
   async revealRange(range: Range): Promise<void> {
+    if (
+      await this.onCardPage(range.start.line, range.start.character, range.end.character, "scroll")
+    )
+      return;
     this.reveal(range.start.line, "nearest");
   }
 
   async revealLine(lineNumber: number, at: RevealLineAt): Promise<void> {
-    this.reveal(lineNumber, at === "top" ? "start" : at === "bottom" ? "end" : "center");
+    const block = at === "top" ? "start" : at === "bottom" ? "end" : "center";
+    if (await this.onCardPage(lineNumber, 0, 0, "scroll", block)) return;
+    this.reveal(lineNumber, block);
   }
 
   private reveal(line: number, block: ScrollLogicalPosition): void {
@@ -355,8 +422,12 @@ abstract class WindowEditorBase implements EditableTextEditor {
   }
 
   async openLink(range: Range): Promise<void> {
+    if (
+      await this.onCardPage(range.start.line, range.start.character, range.end.character, "follow")
+    )
+      return;
     if (this.moved(range.start.line)) throw new Error(MOVED_WORDS);
-    const element = this.elementOf(range.start.line);
+    const element = this.elementOf(range.start.line, range.start.character);
     const outcome = element ? pressControlAround(element) : "none";
     if (outcome === "none") throw new Error(NOTHING_TO_FOLLOW);
     if (outcome === "unavailable") throw new Error(NOT_AVAILABLE);
@@ -454,8 +525,10 @@ export class WindowDocument implements TextDocument {
 /**
  * The window's read-only text, which no text box holds, as one text editor
  * Cursorless's engine runs commands on (docs/talon-door.md). Selecting,
- * scrolling and copying work on any text a hat names; every edit refuses in
- * words, since only a message box can be edited (`BoxEditor`).
+ * scrolling and copying work on the window's own text a hat names, and copying
+ * works on a card page's words too, which its own page selects, scrolls to,
+ * follows and, in a text box, edits; every other edit refuses in words, since
+ * only a message box can be edited (`BoxEditor`).
  */
 export class WindowEditor extends WindowEditorBase {
   readonly id = "window";
@@ -496,17 +569,13 @@ export class WindowEditor extends WindowEditorBase {
     const selection = window.getSelection();
     if (selection && !selection.isCollapsed && selection.rangeCount > 0) {
       const range = selection.getRangeAt(0);
-      const found = this.lines.findIndex((line) => line.node === range.startContainer);
+      const found = this.lines.findIndex(
+        (line) => offsetIn(line, range.startContainer, range.startOffset) !== null,
+      );
       const line = this.lines[found];
-      if (line && range.endContainer === range.startContainer)
-        return [
-          new Selection(
-            found,
-            Math.max(range.startOffset - line.base, 0),
-            found,
-            Math.max(range.endOffset - line.base, 0),
-          ),
-        ];
+      const start = line ? offsetIn(line, range.startContainer, range.startOffset) : null;
+      const end = line ? offsetIn(line, range.endContainer, range.endOffset) : null;
+      if (start !== null && end !== null) return [new Selection(found, start, found, end)];
     }
     return [new Selection(this.nearest, 0, this.nearest, 0)];
   }
@@ -517,7 +586,28 @@ export class WindowEditor extends WindowEditorBase {
     if (!first || cursorStaysInOpenedBox(opts) || restoreElsewhere(opts, null)) return;
     const { start, end } = first;
     if (!this.lines[start.line] || !this.lines[end.line]) return;
-    if (this.moved(start.line) || this.moved(end.line)) throw new Error(MOVED_WORDS);
+    let reachable = false;
+    for (let at = start.line; at <= end.line; at++) if (!this.lines[at]?.inFrame) reachable = true;
+    if (!reachable) {
+      if (start.line !== end.line) throw new Error(CARD_PAGE_WORDS);
+      const framed = this.cardLine(start.line)?.inFrame;
+      // A change removed words of the card's box and now puts the cursor where they were: the page gives its box focus and caret back.
+      if (framed && cardsEdited.has(framed.frame)) {
+        if (opts?.focusEditor === true) giveFocusBack(framed.frame);
+        return;
+      }
+      if (end.character <= start.character) {
+        // A cursor with nothing selected goes into a text box of the card, and has no place in its read-only words.
+        if (framed?.writable)
+          await this.onCardPage(start.line, start.character, start.character, "caret");
+        else if (opts?.focusEditor === true) throw new Error(NO_CARET_WORDS);
+        return;
+      }
+      await this.onCardPage(start.line, start.character, end.character, "take");
+      return;
+    }
+    const ends = [start.line, end.line].filter((at) => !this.lines[at]?.inFrame);
+    if (ends.some((at) => this.moved(at))) throw new Error(MOVED_WORDS);
     // The lines run in reading order and the page's one selection in the order of its nodes,
     // so it runs from the earliest place one of the lines starts to the latest place one ends.
     let from: Point | null = null;
@@ -525,15 +615,14 @@ export class WindowEditor extends WindowEditorBase {
     for (let at = start.line; at <= end.line; at++) {
       const line = this.lines[at];
       // A line between the two ends whose text changed holds no place to start or end at.
-      if (!line || this.moved(at)) continue;
-      const head = {
-        node: line.node,
-        offset: line.base + (at === start.line ? start.character : 0),
-      };
-      const tail = {
-        node: line.node,
-        offset: line.base + (at === end.line ? end.character : line.text.length),
-      };
+      if (!line || line.inFrame || this.moved(at)) continue;
+      const wanted = at === start.line ? start.character : 0;
+      const last = at === end.line ? end.character : line.text.length;
+      const head =
+        pointIn(line, wanted, "start") ?? pointIn(line, wanted, "end") ?? edgeIn(line, "start");
+      const tail =
+        pointIn(line, last, "end") ?? pointIn(line, last, "start") ?? edgeIn(line, "end");
+      if (!head || !tail) continue;
       if (!from || before(head, from)) from = head;
       if (!to || before(to, tail)) to = tail;
     }
@@ -549,29 +638,67 @@ export class WindowEditor extends WindowEditorBase {
   async edit(edits: Edit[]): Promise<boolean> {
     // A bring asks every editor of its targets to apply the edits it filtered to it, which may be none.
     if (edits.length === 0) return true;
-    throw new Error(READ_ONLY_WORDS);
+    const writable = edits.every(
+      (edit) =>
+        edit.range.start.line === edit.range.end.line &&
+        this.cardLine(edit.range.start.line)?.inFrame?.writable === 1,
+    );
+    if (!writable) throw new Error(READ_ONLY_WORDS);
+    // Before any text changes: one cursor per target cannot be left afterwards.
+    if (oneCursorCommand && edits.length > 1) throw new Error(ONE_SELECTION_WORDS);
+    // Last edit first, so each earlier range still means what the page read: it checks every word against its own read.
+    const ordered = [...edits].sort(
+      (a, b) =>
+        b.range.start.line - a.range.start.line ||
+        b.range.start.character - a.range.start.character,
+    );
+    let frame: HTMLIFrameElement | undefined;
+    for (const { range, text } of ordered) {
+      const card = this.cardLine(range.start.line);
+      if (!card || (range.isEmpty && !text)) continue;
+      frame = card.inFrame?.frame;
+      if (frame) cardsEdited.add(frame);
+      const result = await actOnCardLine(card, {
+        act: "edit",
+        from: range.start.character,
+        to: range.end.character,
+        text,
+      });
+      if (result === "moved") throw new Error(MOVED_WORDS);
+      if (result !== "done") throw new Error(READ_ONLY_WORDS);
+    }
+    // The act put the window's focus in the card; the cursor goes back to where the command began, as a message box's edit does.
+    if (commandStart !== frame) returnCursorToStart();
+    return true;
   }
 
   async insertSnippet(): Promise<void> {
     throw new Error(READ_ONLY_WORDS);
   }
 
-  protected elementOf(line: number): Element | undefined {
-    return this.lines[line]?.element;
+  protected elementOf(line: number, character = 0): Element | undefined {
+    const held = this.lines[line];
+    return (held && (elementAt(held, character) ?? elementAt(held, 0))) ?? undefined;
   }
 
-  /** The element a line's words sit in, which the page's own scopes read (`windowScopes.ts`). */
-  lineElement(line: number): Element | undefined {
-    return this.lines[line]?.element;
+  /** The pieces of a line and the element each sits in, which the page's own scopes read (`windowScopes.ts`); none for a card's page line. */
+  linePieces(line: number): { at: number; length: number; element: Element }[] {
+    return (this.lines[line]?.segments ?? []).map((piece) => ({
+      at: piece.at,
+      length: piece.to - piece.from,
+      element: piece.element,
+    }));
+  }
+
+  protected override cardLine(line: number): HatLine | undefined {
+    const held = this.lines[line];
+    return held?.inFrame ? held : undefined;
   }
 
   /** A button or word React relabelled in place no longer says what the hat named. */
   protected moved(line: number): boolean {
     const held = this.lines[line];
-    return (
-      !held?.node.isConnected ||
-      held.node.data.slice(held.base, held.base + held.text.length) !== held.text
-    );
+    return !held || (!held.inFrame && lineMoved(held));
   }
 
   rectsOf(range: GeneralizedRange): DOMRect[] {
@@ -584,7 +711,29 @@ export class WindowEditor extends WindowEditorBase {
       if (!line || this.moved(at)) continue;
       const from = range.type === "character" && at === first ? range.start.character : 0;
       const to = range.type === "character" && at === last ? range.end.character : line.text.length;
-      out.push(...rectsIn(line.node, line.base + from, line.base + to, 0));
+      for (const piece of line.segments) {
+        const length = piece.to - piece.from;
+        const a = Math.max(from, piece.at);
+        const b = Math.min(to, piece.at + length);
+        if (b > a)
+          out.push(...rectsIn(piece.node, piece.from + a - piece.at, piece.from + b - piece.at, 0));
+      }
+    }
+    return out;
+  }
+
+  /** Where the words of a range that sit in a card are drawn, as each card's page measured them. */
+  async cardBoxesOf(range: GeneralizedRange): Promise<CardBoxes[]> {
+    const first = range.type === "line" ? range.start : range.start.line;
+    const last = range.type === "line" ? range.end : range.end.line;
+    const out: CardBoxes[] = [];
+    for (let at = first; at <= last; at++) {
+      const card = this.cardLine(at);
+      if (!card) continue;
+      const from = range.type === "character" && at === first ? range.start.character : 0;
+      const to = range.type === "character" && at === last ? range.end.character : card.text.length;
+      const held = await measureCardLine(card, from, to);
+      if (held) out.push(held);
     }
     return out;
   }
@@ -637,7 +786,7 @@ export class BoxEditor extends WindowEditorBase {
     this.live = false;
     this.visibleRanges = scan.length
       ? scan.map((line) => {
-          const at = this.document.positionAt(line.base).line;
+          const at = this.document.positionAt(line.ownerBase).line;
           return new Range(at, line.shown?.from ?? 0, at, line.shown?.to ?? 0);
         })
       : [this.document.range];
@@ -650,7 +799,7 @@ export class BoxEditor extends WindowEditorBase {
   /** The scanned line that starts at this line of the document, which a hat's place is measured in. */
   hatLine(line: number): HatLine | undefined {
     const base = this.document.offsetAt(new Position(line, 0));
-    return this.scan.find((candidate) => candidate.base === base);
+    return this.scan.find((candidate) => candidate.ownerBase === base);
   }
 
   get selections(): Selection[] {

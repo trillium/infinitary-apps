@@ -1,18 +1,22 @@
 import { DEFAULT_HATS } from "@shared/hats";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { expect, test, vi } from "vitest";
 import { useCardFind } from "../../src/renderer/src/cards/cardFind";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { Range } from "../../src/renderer/src/cursorless/lib-common/index";
 import { personsClick } from "../../src/renderer/src/hats/doorPress";
-import {
-  forgetHats,
-  latestPlacement,
-  placeHats,
-  windowIde,
-} from "../../src/renderer/src/hats/hatAllocator";
-import { applyHats, resetHats, toggleHats } from "../../src/renderer/src/hats/hatsState";
-import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
+import { latestPlacement, windowIde } from "../../src/renderer/src/hats/hatAllocator";
+import { applyHats, toggleHats } from "../../src/renderer/src/hats/hatsState";
 import { actionNameOf } from "../../src/renderer/src/hats/windowEditor";
+
+import {
+  command,
+  drawHats,
+  hatOn,
+  installDoorPage,
+  mount,
+  noCommands,
+  takeHatTarget,
+} from "./cursorlessDoorKit";
 
 /**
  * Intent (FORK-25, approved part talon-door): a spoken Cursorless command that
@@ -21,50 +25,7 @@ import { actionNameOf } from "../../src/renderer/src/hats/windowEditor";
  * cursor stays there (the captain's Dec 17 answer on the hats card).
  */
 
-const mounted: HTMLElement[] = [];
-
-function mount(html: string): HTMLElement {
-  const root = document.createElement("div");
-  root.style.font = "16px monospace";
-  root.innerHTML = html;
-  document.body.append(root);
-  mounted.push(root);
-  return root;
-}
-
-/** What the overlay does on each scan: place the hats and keep the placement for the engine. */
-function drawHats() {
-  const scan = scanHatLines();
-  const placed = placeHats(scan, DEFAULT_HATS, { x: 0, y: 0 });
-  scan.release();
-  return placed;
-}
-
-const noCommands = async () => ({ ran: false, message: "no window command in this test" });
-
-beforeEach(() => {
-  resetHats();
-  applyHats({ ...DEFAULT_HATS, enabled: true, showOnStart: true });
-  forgetHats();
-});
-
-afterEach(() => {
-  for (const root of mounted.splice(0)) root.remove();
-  window.getSelection()?.removeAllRanges();
-  document.querySelector("[data-cursorless-ranges]")?.remove();
-  useCardFind.setState({ open: false, words: "", current: 0, total: 0, focus: 0, found: null });
-});
-
-function takeHatTarget(hat: { style: string; grapheme: string } | undefined) {
-  return {
-    type: "primitive",
-    mark: {
-      type: "decoratedSymbol",
-      symbolColor: hat?.style ?? "",
-      character: hat?.grapheme ?? "",
-    },
-  };
-}
+installDoorPage();
 
 /** Cursorless's command for "take <hat>" with a hat's own color and character. */
 function takeHat(style: string, character: string) {
@@ -218,17 +179,6 @@ test("a command that opens a box keeps the cursor in it", async () => {
   expect(document.activeElement?.id).toBe("note");
   expect(latestPlacement()).not.toBeNull();
 });
-
-/** The hat on a word, as the overlay drew it, as a Cursorless mark. */
-function hatOn(word: string) {
-  const hat = drawHats().find((placed) => placed.word === word);
-  expect(hat, `a hat on ${word}`).toBeDefined();
-  return takeHatTarget(hat);
-}
-
-function command(action: Record<string, unknown>) {
-  return { version: 7, spokenForm: "", usePrePhraseSnapshot: false, action };
-}
 
 const lineScope = {
   type: "primitive",
@@ -467,6 +417,24 @@ test("a written-out web address stays a link in a link, in plain words and in a 
   );
   expect(typed.message).toBe("Done");
   expect(box.value.slice(box.selectionStart, box.selectionEnd)).toBe("https://gamma.dev/three");
+});
+
+/**
+ * Intent (the review of FORK-57, restoring FORK-863's documented behaviour): a
+ * written-out address in a paragraph that also holds a link keeps Cursorless's
+ * own address scope, since only the link's own words are held by the link.
+ */
+test("a written-out address beside a link in one paragraph stays a link", async () => {
+  mount(
+    `<p>Open <a id="guide" href="#guide">the guide</a> or read https://beta.dev/two later.</p>`,
+  );
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "setSelection", target: linkOf("beta") })],
+    noCommands,
+  );
+  expect(answer.message).toBe("Done");
+  expect(window.getSelection()?.toString()).toBe("https://beta.dev/two");
 });
 
 /** Cursorless's "take file": the document of the editor the cursor is in, with no hat. */

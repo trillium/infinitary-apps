@@ -12,7 +12,7 @@ import {
 } from "../cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
 import { tokenize } from "../cursorless/lib-engine/tokenizer/index";
 import { allocateHats } from "../cursorless/lib-engine/util/allocateHats";
-import type { HatLine, HatScan } from "./hatTargets";
+import { type HatLine, type HatScan, pointIn } from "./hatTargets";
 import { BoxEditor, type EditLogEntry, SLOT_SPAN, WindowEditor } from "./windowEditor";
 import { forgetHighlights, redrawHighlights } from "./windowFlash";
 import { type WindowEditors, WindowIde } from "./windowIde";
@@ -29,10 +29,16 @@ export type PlacedHat = {
   word: string;
   fontPx: number;
   line: HatLine;
-  /** The word's characters in its node's or text box's own text. */
+  /** The word's characters in its line's own text. */
+  from: number;
+  to: number;
+  /** The word's characters in its owner's text, which a text box's value is. */
   start: number;
   end: number;
 };
+
+/** A hat on a word of a card's page, whose place only that page can measure. */
+export type FramedHat = { hat: TokenHat; line: HatLine };
 
 /** The IDE the allocator and the engine share (`windowIde.ts`). */
 export const windowIde = new WindowIde();
@@ -43,10 +49,10 @@ let previous: readonly TokenHat[] = [];
 
 /**
  * Each page line's offsets start at a slot that belongs to the line itself,
- * the text node it came from plus where in it the line starts, never to its
+ * the run of a paragraph, bullet or row it came from (or a card page's own numbering) plus where in it the line starts, never to its
  * place among the lines in view. The engine recognises a word's old hat by the
  * word's offsets, so scrolling, or text above changing, must not move them;
- * when a node's text changes the slots of the lines after the edit follow
+ * when the owner's text changes the slots of the lines after the edit follow
  * their lines to their new starts (`carried`). A text box is its own document
  * with plain offsets, and its old hats move by its edit (`movedByEdit`).
  */
@@ -240,8 +246,8 @@ export function hatsCarriedToNow(
 }
 
 function slotFor(line: HatLine, round: Set<object>): number {
-  const owner = line.node;
-  const text = line.node.data;
+  const { owner } = line;
+  const text = line.ownerText;
   let held = kept.get(owner);
   if (!held) {
     held = { text, slots: new Map() };
@@ -251,10 +257,10 @@ function slotFor(line: HatLine, round: Set<object>): number {
     kept.set(owner, held);
   }
   round.add(owner);
-  const known = held.slots.get(line.base);
+  const known = held.slots.get(line.ownerBase);
   if (known !== undefined) return known;
   const slot = slots++;
-  held.slots.set(line.base, slot);
+  held.slots.set(line.ownerBase, slot);
   return slot;
 }
 
@@ -276,11 +282,12 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   let nearestLine: HatLine | undefined;
   for (const line of lines)
     if (!nearestLine || distanceTo(line) < distanceTo(nearestLine)) nearestLine = line;
-  const nearestPage = pageLines.reduce(
-    (best, line, index) =>
-      distanceTo(line) < distanceTo(pageLines[best] as HatLine) ? index : best,
-    0,
-  );
+  // The cursor sits on a line of the window's own text: a card's page cannot be selected in.
+  const nearestPage = pageLines.reduce((best, line, index) => {
+    if (line.inFrame) return best;
+    const held = pageLines[best];
+    return !held || held.inFrame || distanceTo(line) < distanceTo(held) ? index : best;
+  }, 0);
   const page = pageLines.length ? new WindowEditor(pageLines, starts, nearestPage) : null;
   const byBox = new Map<Field, HatLine[]>();
   for (const line of lines)
@@ -300,7 +307,7 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
       (best, line) => (!best || distanceTo(line) < distanceTo(best) ? line : best),
       undefined,
     );
-    editor.place(scanned, near?.base ?? null);
+    editor.place(scanned, near?.ownerBase ?? null);
     return editor;
   });
   const nearest: TextEditor | undefined =
@@ -402,20 +409,21 @@ export function allocateOver(
 }
 
 /**
- * Places hats over the scanned lines and measures where each sits. Hats whose
- * character is not one a person can type (Cursorless's unknown grapheme) are
- * left off, since no key names them.
+ * Places hats over the scanned lines and measures where each sits in the
+ * window. Hats whose character is not one a person can type (Cursorless's
+ * unknown grapheme) are left off, since no key names them. A hat on a card's
+ * page is returned apart, for that page to measure (`hatFrames.ts`).
  */
-export function placeHats(
-  scan: HatScan,
+export function placeAllHats(
+  lines: readonly HatLine[],
   settings: HatsSettings,
   at: { x: number; y: number },
-): PlacedHat[] {
-  const { lines } = scan;
+): { placed: PlacedHat[]; framed: FramedHat[] } {
   const pageLines = lines.filter((line) => !line.field);
   const hats = allocateOver(lines, settings, at);
   const range = document.createRange();
   const placed: PlacedHat[] = [];
+  const framed: FramedHat[] = [];
   for (const hat of hats) {
     if (hat.grapheme === UNKNOWN) continue;
     const editor = hat.token.editor;
@@ -424,22 +432,51 @@ export function placeHats(
         ? editor.hatLine(hat.hatRange.start.line)
         : pageLines[hat.hatRange.start.line];
     if (!line) continue;
-    range.setStart(line.node, line.base + hat.hatRange.start.character);
-    range.setEnd(line.node, line.base + hat.hatRange.end.character);
+    if (line.inFrame) {
+      framed.push({ hat, line });
+      continue;
+    }
+    const point = pointIn(line, hat.hatRange.start.character, "start");
+    if (!point) continue;
+    range.setStart(point.node, point.offset);
+    range.setEnd(point.node, point.offset + 1);
     const rect = range.getBoundingClientRect();
-    const start = line.base + hat.token.range.start.character;
-    placed.push({
-      id: `${editor.id}:${hat.token.offsets.start}:${hat.token.offsets.end}`,
-      style: hat.hatStyle,
-      grapheme: hat.grapheme,
-      x: rect.left + rect.width / 2,
-      y: rect.top + line.yShift,
-      word: hat.token.text,
-      fontPx: line.fontPx,
-      line,
-      start,
-      end: start + hat.token.text.length,
-    });
+    placed.push(
+      placedHat(hat, line, rect.left + rect.width / 2, rect.top + line.yShift, line.fontPx),
+    );
   }
-  return placed;
+  return { placed, framed };
+}
+
+/** The hats of the window's own text, placed and measured. */
+export function placeHats(
+  scan: HatScan,
+  settings: HatsSettings,
+  at: { x: number; y: number },
+): PlacedHat[] {
+  return placeAllHats(scan.lines, settings, at).placed;
+}
+
+export function placedHat(
+  hat: TokenHat,
+  line: HatLine,
+  x: number,
+  y: number,
+  fontPx: number,
+): PlacedHat {
+  const from = hat.token.range.start.character;
+  return {
+    id: `${hat.token.editor.id}:${hat.token.offsets.start}:${hat.token.offsets.end}`,
+    style: hat.hatStyle,
+    grapheme: hat.grapheme,
+    x,
+    y,
+    word: hat.token.text,
+    fontPx,
+    line,
+    from,
+    to: from + hat.token.text.length,
+    start: line.ownerBase + from,
+    end: line.ownerBase + from + hat.token.text.length,
+  };
 }

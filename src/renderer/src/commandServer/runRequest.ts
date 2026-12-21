@@ -10,7 +10,7 @@ import {
   textsOf,
   windowIde,
 } from "../hats/hatAllocator";
-import { hatsActive, hatsView, rescanHats, toggleHats } from "../hats/hatsState";
+import { hatsActive, hatsView, releaseRescan, rescanHats, toggleHats } from "../hats/hatsState";
 import { scanHatLines } from "../hats/hatTargets";
 import {
   actionNameOf,
@@ -139,7 +139,7 @@ async function placeNow(wantsPhraseStart: boolean, signal: string | null): Promi
   setPrePhraseVersion(versionSeen);
   if (hatsActive(view)) {
     // Hat mode freezes the hats a person is reading, so a spoken command names those.
-    if (view.taking === null) rescanHats();
+    if (view.taking === null) await rescanHats();
     const placement = latestPlacement();
     if (placement) {
       windowIde.setEditors(placement.editors);
@@ -180,7 +180,7 @@ export async function runCommandServerRequest(
       return { ran: true, message: WORDS.done };
     }
     case "cursorless.recomputeDecorations":
-      rescanHats();
+      void rescanHats(false);
       return { ran: true, message: WORDS.done };
     case "cursorless.command": {
       beginCommand(actionNameOf(args[0]));
@@ -203,6 +203,7 @@ export async function runCommandServerRequest(
         };
       } finally {
         endCommand();
+        releaseRescan();
         carryPastCommand();
         windowIde.setClipboard("");
       }

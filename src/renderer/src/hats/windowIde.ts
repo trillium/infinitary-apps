@@ -10,6 +10,7 @@ import {
   type TextDocumentChangeEvent,
   type TextEditor,
 } from "../cursorless/lib-common/index";
+import { type CardBoxes, cardRectsNow } from "./frameActs";
 import {
   BoxEditor,
   focusIsOther,
@@ -109,7 +110,11 @@ export class WindowIde extends FakeIDE {
   }
 
   async flashRanges(descriptors: FlashDescriptor[]): Promise<void> {
-    for (const { editor, range, style } of descriptors) flash(rectsOf(editor, range), style);
+    for (const { editor, range, style } of descriptors)
+      flash(
+        [...rectsOf(editor, range), ...(await cardBoxesOf(editor, range)).flatMap(cardRectsNow)],
+        style,
+      );
   }
 
   async setHighlightRanges(
@@ -120,11 +125,16 @@ export class WindowIde extends FakeIDE {
     if (ranges.length === 0) clearHighlight(id ?? "", editor.id);
     else {
       const said = editor instanceof BoxEditor ? editor.document.text : null;
+      // A card's page measures its own words once; each draw places them by the frame's position then, and drops them once the page reads again.
+      const inCards = (await Promise.all(ranges.map((range) => cardBoxesOf(editor, range)))).flat();
       highlight(id ?? "", editor.id, () =>
         // Words the text no longer holds where the range named them are not highlighted.
         editor instanceof BoxEditor && editor.document.text !== said
           ? []
-          : ranges.flatMap((range) => rectsOf(editor, range)),
+          : [
+              ...ranges.flatMap((range) => rectsOf(editor, range)),
+              ...inCards.flatMap(cardRectsNow),
+            ],
       );
     }
   }
@@ -154,6 +164,10 @@ export class WindowIde extends FakeIDE {
     else returnCursorToStart();
     return undefined;
   }
+}
+
+async function cardBoxesOf(editor: TextEditor, range: GeneralizedRange): Promise<CardBoxes[]> {
+  return editor instanceof WindowEditor ? editor.cardBoxesOf(range) : [];
 }
 
 function rectsOf(editor: TextEditor, range: GeneralizedRange): DOMRect[] {

@@ -16,11 +16,21 @@ import {
   resolveHatKeys,
 } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
-import { useEffect, useMemo, useRef, useState } from "react";
+import type { RecordedKey } from "@shared/ipc";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { onHatsMoved } from "../plugins/frames/frameHatsAsk";
 import { runHatAction } from "./hatActions";
-import { forgetHats, type PlacedHat, placeHats } from "./hatAllocator";
-import { followRescan, hatReturnField, hatsActive, setTaking, useHats } from "./hatsState";
-import { scanHatLines } from "./hatTargets";
+import { forgetHats, type PlacedHat, placeAllHats } from "./hatAllocator";
+import { hasFramePages, pageIsLive, placeFramedHats, readFrameLines } from "./hatFrames";
+import {
+  followRescan,
+  type HatsView,
+  hatReturnField,
+  hatsActive,
+  setTaking,
+  useHats,
+} from "./hatsState";
+import { type HatLine, scanHatLines } from "./hatTargets";
 import "./hats.css";
 
 /** How soon after the page changes the hats are measured again, so typing and scrolling stay smooth. */
@@ -84,24 +94,38 @@ function isOwn(record: MutationRecord): boolean {
 export function HatsOverlay() {
   const view = useHats();
   const active = hatsActive(view);
-  const [hats, setHats] = useState<PlacedHat[]>([]);
+  const [hats, setHatsState] = useState<PlacedHat[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
   const isTaking = view.taking !== null;
-  const hatsRef = useRef(hats);
-  hatsRef.current = hats;
+  const hatsRef = useRef<PlacedHat[]>([]);
+  /** The page lines and hats of the last round that landed, kept on screen and in the allocation while the next round waits for the pages. */
+  const pagesRef = useRef<{ lines: HatLine[]; hats: PlacedHat[] }>({ lines: [], hats: [] });
+  /** Sets the hats drawn, and the ones the keys resolve against, in one step: the keys never wait for a render. */
+  const setHats = useCallback((next: PlacedHat[]) => {
+    hatsRef.current = next;
+    setHatsState(next);
+  }, []);
   const taking = view.taking;
   const takingRef = useRef(taking);
   takingRef.current = taking;
+  /** Hat mode's keys wait here until the freezing read lands, and `handleKey` takes them then. */
+  const frozen = useRef(false);
+  const held = useRef<RecordedKey[]>([]);
+  const handleKey = useRef<((press: RecordedKey) => void) | null>(null);
 
   useEffect(() => {
     if (!active) {
       forgetHats();
+      pagesRef.current = { lines: [], hats: [] };
       setHats([]);
       return;
     }
     let timer: number | undefined;
-    const measure = () => {
-      timer = undefined;
+    let stopped = false;
+    let running = false;
+    let again = false;
+    /** The window's own hats over `framed`, measured now: the scan's measuring copies are gone before anything waits. */
+    const place = (framed: HatLine[]) => {
       const focused = document.activeElement?.getBoundingClientRect();
       const at =
         focused && focused.width > 0
@@ -109,27 +133,122 @@ export function HatsOverlay() {
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
       const scan = scanHatLines();
       try {
-        setHats(placeHats(scan, view.settings, at));
+        return placeAllHats(
+          [...scan.lines, ...framed].sort(
+            (left, right) => left.top - right.top || left.left - right.left,
+          ),
+          view.settings,
+          at,
+        );
       } finally {
         scan.release();
       }
     };
-    followRescan(measure);
+    // One round at a time: a page that answers late costs only its own hats,
+    // since the window's hats show before any page is waited for.
+    const showKept = () => {
+      const kept = {
+        lines: pagesRef.current.lines.filter(pageIsLive),
+        hats: pagesRef.current.hats.filter((hat) => pageIsLive(hat.line)),
+      };
+      setHats([...place(kept.lines).placed, ...kept.hats]);
+    };
+    const round = async () => {
+      const pages = hasFramePages() ? readFrameLines() : null;
+      // The pages' last hats stay drawn and allocated until they answer, so a card's hat neither blinks nor changes letter; a closed card's go at once.
+      showKept();
+      if (!pages) {
+        pagesRef.current = { lines: [], hats: [] };
+        return;
+      }
+      const framed = await pages;
+      if (stopped) return;
+      const found = place(framed);
+      const inPages = await placeFramedHats(found.framed);
+      if (stopped) return;
+      pagesRef.current = { lines: framed, hats: inPages };
+      setHats([...found.placed, ...inPages]);
+    };
+    let loop: Promise<void> = Promise.resolve();
+    // A running command's hats name the pages' latest read, so rounds wait for the command to end; one that asks waits for the round after its call only.
+    let commandHolds = false;
+    let owed = false;
+    const waiters: (() => void)[] = [];
+    const start = (): Promise<void> => {
+      timer = undefined;
+      if (running) {
+        again = true;
+        return loop;
+      }
+      running = true;
+      loop = (async () => {
+        try {
+          do {
+            again = false;
+            const mine = waiters.splice(0);
+            try {
+              await round();
+            } finally {
+              for (const done of mine) done();
+            }
+          } while (again && !stopped && (!commandHolds || waiters.length > 0));
+        } finally {
+          running = false;
+        }
+      })();
+      return loop;
+    };
+    const measure = (): Promise<void> => {
+      if (commandHolds) {
+        owed = true;
+        return Promise.resolve();
+      }
+      return start();
+    };
+    followRescan(
+      (hold) => {
+        if (!hold) return measure();
+        commandHolds = true;
+        const landed = new Promise<void>((done) => waiters.push(done));
+        // The window's own words are measured now, even while a page round waits.
+        if (running) showKept();
+        void start();
+        return landed;
+      },
+      () => {
+        commandHolds = false;
+        if (owed) {
+          owed = false;
+          void measure();
+        }
+      },
+    );
     if (isTaking) {
       // Hat mode freezes the hats, so a key never meets a hat that moved. It
       // freezes the page as it is now, not as the last scan, up to a rescan
-      // delay ago, saw it.
-      measure();
-      return () => followRescan(null);
+      // delay ago, saw it; the keys wait until that read has landed.
+      frozen.current = false;
+      const release = () => {
+        if (stopped) return;
+        frozen.current = true;
+        for (const press of held.current.splice(0)) handleKey.current?.(press);
+      };
+      void measure().then(release, release);
+      return () => {
+        followRescan(null, null);
+        stopped = true;
+        for (const done of waiters.splice(0)) done();
+      };
     }
     const soon = () => {
-      if (timer === undefined) timer = window.setTimeout(measure, RESCAN_MS);
+      if (timer === undefined) timer = window.setTimeout(() => void measure(), RESCAN_MS);
     };
-    measure();
+    void measure();
     const observer = new MutationObserver((records) => {
       if (!records.every(isOwn)) soon();
     });
     observer.observe(document.body, { subtree: true, childList: true, characterData: true });
+    const offMoved = onHatsMoved(soon);
     window.addEventListener("scroll", soon, true);
     window.addEventListener("resize", soon);
     document.addEventListener("input", soon, true);
@@ -137,8 +256,11 @@ export function HatsOverlay() {
     document.addEventListener("transitionend", soon, true);
     document.addEventListener("animationend", soon, true);
     return () => {
-      followRescan(null);
+      followRescan(null, null);
+      stopped = true;
+      for (const done of waiters.splice(0)) done();
       observer.disconnect();
+      offMoved();
       window.removeEventListener("scroll", soon, true);
       window.removeEventListener("resize", soon);
       document.removeEventListener("input", soon, true);
@@ -146,22 +268,27 @@ export function HatsOverlay() {
       document.removeEventListener("animationend", soon, true);
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [active, view.settings, isTaking]);
+  }, [active, view.settings, isTaking, setHats]);
 
   useEffect(() => {
     if (!isTaking) return;
     setNotice(null);
     // Hat mode records every key in the main process, so these arrive before
     // any page, frame or preset window key could take them.
-    const offKeys = window.infinitary.keyboard.onRecorded((press) => {
+    const set = (next: HatsView["taking"]) => {
+      // Keys that arrive in a burst each meet the state the one before left.
+      takingRef.current = next;
+      setTaking(next);
+    };
+    const handle = (press: RecordedKey) => {
       const now = takingRef.current;
       if (!now) return;
       if (press.key === "Escape") {
-        setTaking(null);
+        set(null);
         return;
       }
       if (press.key === "Backspace") {
-        setTaking({ ...now, typed: [...now.typed].slice(0, -1).join("") });
+        set({ ...now, typed: [...now.typed].slice(0, -1).join("") });
         return;
       }
       const key = hatKeyOf(press);
@@ -170,29 +297,38 @@ export function HatsOverlay() {
         const action = HAT_ACTIONS.find(
           (a) => HAT_ACTION_KEYS[a] !== "" && HAT_ACTION_KEYS[a] === key.letter,
         );
-        if (action && now.typed === "") setTaking({ action, typed: "" });
+        if (action && now.typed === "") set({ action, typed: "" });
         return;
       }
       const typed = now.typed + key.char;
       const found = resolveHatKeys(typed, hatsRef.current);
       if (found.kind === "more") {
-        setTaking({ ...now, typed });
+        set({ ...now, typed });
         return;
       }
       if (found.kind === "none") {
         setNotice(m.hatsNoHat({ keys: typed }));
-        setTaking({ ...now, typed: "" });
+        set({ ...now, typed: "" });
         return;
       }
-      setTaking(null);
+      set(null);
       const outcome = runHatAction(now.action, found.hat, hatReturnField());
       if ("refused" in outcome) setNotice(outcome.refused);
-      else outcome.copying?.then((failed) => failed && setNotice(failed));
+      else outcome.later?.then((failed) => failed && setNotice(failed));
+    };
+    handleKey.current = handle;
+    const offKeys = window.infinitary.keyboard.onRecorded((press) => {
+      // Escape leaves at once, however long a page takes to answer.
+      if (press.key === "Escape") held.current = [];
+      if (!frozen.current && press.key !== "Escape") held.current.push(press);
+      else handle(press);
     });
     const leave = () => setTaking(null);
     window.addEventListener("blur", leave);
     return () => {
       offKeys();
+      handleKey.current = null;
+      held.current = [];
       window.removeEventListener("blur", leave);
     };
   }, [isTaking]);

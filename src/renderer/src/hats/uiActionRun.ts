@@ -78,9 +78,44 @@ const TASK_VIEW_COMMANDS = new Set([
   "cards.show-browser",
 ]);
 
-/** Window commands that act on the card shown, which a hat outside every card cannot name. */
-const isCardCommand = (id: string): boolean =>
-  id.startsWith("cards.") || id === "focus.card-actions";
+/**
+ * Window commands that act on one card, which a hat outside every card cannot
+ * name. The commands of the card list (next, previous, go to, find, minimize
+ * all) name no card and run anywhere.
+ */
+const CARD_COMMANDS = new Set([
+  "cards.choice-1",
+  "cards.choice-2",
+  "cards.choice-3",
+  "cards.choice-4",
+  "cards.done",
+  "cards.decline",
+  "cards.maximize",
+  "cards.minimize",
+  "cards.snooze",
+  "cards.snooze-hour",
+  "cards.snooze-tonight",
+  "cards.snooze-tomorrow",
+  "cards.point-at",
+  "cards.thread",
+  "cards.thread-new",
+  "cards.sound",
+  "cards.show-info",
+  "cards.show-files",
+  "cards.show-activity",
+  "cards.show-crewmate",
+  "cards.show-browser",
+  "focus.card-actions",
+]);
+
+/** Shows another task's own view: its record, its crewmate's work or its browser. */
+function showTaskView(id: string, taskId: string): boolean {
+  if (!goToPlace("task", taskId)) return false;
+  const shell = useShellStore.getState();
+  if (id === "cards.show-crewmate") shell.openCrewmateView(taskId);
+  else if (id === "cards.show-browser") shell.openBrowserView(taskId);
+  return true;
+}
 
 /**
  * Runs the command a word is tied to on the card or task under the hat
@@ -96,14 +131,14 @@ export async function runCommandOn(
   const action = uiActionOf(id);
   if (!action || action.run === "window") {
     if (TASK_VIEW_COMMANDS.has(id)) {
-      // A hat on another task's key or row opens that task's record, never the shown card's.
+      // A hat on another task's key or row opens that task's own view, never the shown card's.
       const named = await namedTask(target);
       if (named && named.id !== target.cardTaskId) {
-        if (!goToPlace("task", named.id)) throw new Error(m.hatsAnswerNoTask());
+        if (!showTaskView(id, named.id)) throw new Error(m.hatsAnswerNoTask());
         return;
       }
     }
-    if (isCardCommand(id) && !target.cardId) throw new Error(m.hatsAnswerNoCard());
+    if (CARD_COMMANDS.has(id) && !target.cardId) throw new Error(m.hatsAnswerNoCard());
     await bringForward(target);
     const answer = await run(id);
     if (!answer.ran) throw new Error(answer.message || m.hatsAnswerUnknown({ id }));

@@ -34,7 +34,7 @@ const frameOf = (target: HatTarget): HTMLIFrameElement | null =>
 export async function foldAtTarget(open: boolean, target: HatTarget): Promise<void> {
   if (await foldSectionAt(target, open)) return;
   const entry = target.cardId ? CSS.escape(target.cardId) : null;
-  if (!entry || target.at) throw new Error(m.hatsAnswerNoSection());
+  if (!entry) throw new Error(m.hatsAnswerNoSection());
   const threadOpen = document.querySelector(`[data-card-thread="${entry}"]`) !== null;
   if (threadOpen !== open) await runOnTarget("cards.thread", target);
 }

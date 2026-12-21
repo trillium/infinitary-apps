@@ -22,6 +22,7 @@ import {
   NOT_IN_WINDOW,
   noteBoxOpened,
   returnCursorToStart,
+  targetedEditor,
   WindowEditor,
 } from "./windowEditor";
 import { clearHighlight, flash, highlight } from "./windowFlash";
@@ -180,9 +181,13 @@ export class WindowIde extends FakeIDE {
     return scoutAll(query, this.targetNow());
   }
 
-  /** The target the engine just selected, read from the active editor's own selection. */
+  /**
+   * The target the engine just selected: the editor it selected on, which a
+   * card's page or panel is even when the engine gave that frame focus and no
+   * editor is active; else the active editor's own selection.
+   */
   private targetNow() {
-    const editor = this.activeTextEditor;
+    const editor = targetedEditor() ?? this.activeTextEditor;
     return editor instanceof WindowEditor || editor instanceof BoxEditor
       ? editor.hatTarget()
       : hatTarget(focusedPlace());

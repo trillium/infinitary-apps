@@ -198,6 +198,12 @@ export function targetedOn(editor: object): Range | undefined {
   return targeted?.editor === editor ? targeted.range : undefined;
 }
 
+/** The window or message-box editor the engine selected the running command's target on, if it did. */
+export function targetedEditor(): WindowEditor | BoxEditor | undefined {
+  const editor = targeted?.editor;
+  return editor instanceof WindowEditor || editor instanceof BoxEditor ? editor : undefined;
+}
+
 export function beginCommand(action: string | null = null): void {
   targeted = null;
   editLog = [];

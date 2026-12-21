@@ -364,7 +364,7 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   const pageLines = readOnly.filter((line) => !line.code);
   const slotsOf = (own: readonly HatLine[]) => own.map((line) => slotted.get(line) ?? 0);
   const distanceTo = (line: HatLine) => (line.left - at.x) ** 2 + (line.top - at.y) ** 2;
-  // An empty box is a hat's target, never where a cursor command lands when focus is elsewhere: it was no line on main.
+  // An empty box is a hat's target, never where a cursor command lands when focus is elsewhere.
   let nearestLine: HatLine | undefined;
   for (const line of lines)
     if (!line.empty && (!nearestLine || distanceTo(line) < distanceTo(nearestLine)))

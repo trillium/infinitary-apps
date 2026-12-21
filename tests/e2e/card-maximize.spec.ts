@@ -10,8 +10,8 @@ import {
   RESTORE_LABEL,
 } from "../../src/renderer/src/design/cards/cardSizeWords";
 import { POINT_AT } from "../../src/shared/cardNotes";
-import * as m from "../../src/shared/i18n/messages.generated";
 import type { Card } from "../../src/shared/cards";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { ANY_CARD_BODY_SELECTOR, cardBody } from "./frames";
 import { launchApp } from "./launch";

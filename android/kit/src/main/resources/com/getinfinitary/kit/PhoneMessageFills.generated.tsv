@@ -1547,6 +1547,8 @@ commandPanelBatchesPanelStartNow
 commandPanelBatchesPanelStartNowWords		
 commandPanelBatchesPanelStop		
 commandPanelBatchesPanelStopWords		
+commandPanelCursorlessOpen		
+commandPanelCursorlessOpenWords		
 commandPanelKnowledgeOpen		
 commandPanelKnowledgeOpenWords		
 commandPanelNowBoard		
@@ -1807,6 +1809,36 @@ crewmateWaitsForModelByRule	left
 crewmateWaitsForUpdate	computer,left	
 crewmateWaitsForUpdateByRule	computer,left	
 crewmateWorking		
+cursorlessPanelActionsHeading		
+cursorlessPanelCardBoxActions		
+cursorlessPanelCardBoxOnly		
+cursorlessPanelCardColors		
+cursorlessPanelCardFind		
+cursorlessPanelCardFindLabel		
+cursorlessPanelCardHatKeys		
+cursorlessPanelCardHatKeysStart	key	
+cursorlessPanelCardLegend		
+cursorlessPanelCardLegendDestination		
+cursorlessPanelCardLegendTarget		
+cursorlessPanelCardMeaning		
+cursorlessPanelCardNoMatch		
+cursorlessPanelCardNote1		
+cursorlessPanelCardNote2		
+cursorlessPanelCardNote3		
+cursorlessPanelCardNote4		
+cursorlessPanelCardNote5		
+cursorlessPanelCardNotes		
+cursorlessPanelCardShapes		
+cursorlessPanelCardSpokenForm		
+cursorlessPanelCardSubtitle		
+cursorlessPanelCardTitle		
+cursorlessPanelCount	count	count
+cursorlessPanelFind		
+cursorlessPanelFindLabel		
+cursorlessPanelHatKeysHeading		
+cursorlessPanelNothing		
+cursorlessPanelOpenRow	form	
+cursorlessPanelScopesHeading		
 devicesAbilityCardControlOff		
 devicesAbilityCardControlOffTitle	device	
 devicesAbilityCardControlOn		
@@ -6501,6 +6533,8 @@ settingsKeyboardClashPlaceWindow
 settingsKeyboardClashSame	command,keys,place	
 settingsKeyboardClashStarts	command,keys,place	
 settingsKeyboardCursorless		
+settingsKeyboardCursorlessCheatsheet		
+settingsKeyboardCursorlessCheatsheetDescription		
 settingsKeyboardCursorlessColors		
 settingsKeyboardCursorlessColorsDescription		
 settingsKeyboardCursorlessDescription	take,toggle	
@@ -8935,6 +8969,7 @@ updateWindowsNoCopy	page
 updateWindowsShutdownTimeout		
 viewBrowserAddressUpdateThere	mac	
 viewBrowserHttpUpdateThere	mac	
+viewCheatsheetUpdateThere	mac	
 viewControlOnAgain	name	
 viewDevicesAddAbilitiesUpdateThere	mac	
 viewFromHomeOnly	mac	

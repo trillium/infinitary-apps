@@ -838,6 +838,8 @@ describe("ipc contract", () => {
       "inf:settings:crew-grouping:get",
       "inf:settings:crew-grouping:set",
       "inf:settings:current",
+      "inf:settings:cursorless-cheatsheet:get",
+      "inf:settings:cursorless-cheatsheet:set",
       "inf:settings:decisions",
       "inf:settings:decisions:set",
       "inf:settings:firstmate-account:get",

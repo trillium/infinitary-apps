@@ -10,12 +10,13 @@ The group copies VS Code's Cursorless settings (cursorless-dev/cursorless at 3c7
 `src/shared/hats.ts` owns the model and the saved row (`hatsSettingsSchema`).
 The row is `settings.hats`, read and written through `inf:settings:hats:get` and `inf:settings:hats:set`, and pushed whole on `inf:settings:hats` after every write, so every window agrees.
 A window that views another Mac's first mate reads and saves the same row, asked of a first mate that lists `hats-settings` (`docs/view.md`).
-The first mate reaches it through the `hats` line of the action catalog (`src/shared/actions.ts`), with the value `{ enabled?, showOnStart? }`; a panel cannot read it yet (`PANEL_SETTINGS.hats`).
+The first mate reaches it through the `hats` line of the action catalog (`src/shared/actions.ts`), with the value `{ enabled?, showOnStart? }`; a panel reads it through `settings.current`'s `hats` name, which delivers `{ enabled, colors, shapes }`, the colors and shapes that are on; the cheatsheet card draws only those.
 A row an older or newer build wrote that this build cannot read is the defaults, which have the switch on.
 
 | Row | VS Code's setting | Default |
 | --- | --- | --- |
 | Cursorless switch | none: Infinitary's own | on |
+| Cheatsheet panel | none: Infinitary's own | on |
 | Show hats at start | `cursorless.showOnStart` | on |
 | Hat colors | `cursorless.hatEnablement.colors` | blue, green, red, pink, yellow |
 | Hat shapes | `cursorless.hatEnablement.shapes` | none beyond the plain shape |
@@ -114,6 +115,31 @@ A secret field is never read, placed or edited, and a card's page cannot learn m
 
 The hats' colours are the `--hat-*` tokens of `src/renderer/src/design/tokens/colors.css`, one for grey and one for each of VS Code's nine colours, in the dark and the light theme.
 
+## The cheatsheet
+
+Cursorless's own help page lists what its spoken commands do; the Cursorless panel, `src/panels/cursorless/`, lists what they do in this window.
+It is an app panel folder on the right rail, open only while the Cursorless switch and the Cheatsheet panel switch of Settings → Keyboard → Cursorless are both on (`gate: "cursorless-cheatsheet"`, `docs/ui-plugins.md`, "A folder that waits on a gate").
+The Cheatsheet panel switch is a saved row of its own, `settings.cursorlessCheatsheet` (`src/shared/cursorlessCheatsheet.ts`), read and written through `inf:settings:cursorless-cheatsheet:get` and `:set`, pushed whole on `inf:settings:cursorless-cheatsheet`, and on in every home.
+It is never a key of `settings.hats`, which is strict: a build that did not know the key would read the row as unreadable and reset the hat colors and shapes.
+The first mate reaches it through the `cursorless-cheatsheet` line of the action catalog; a panel cannot read or change it.
+A window that views another Mac's first mate asks the first mate for it, and says to update there when the first mate does not list `cursorless-cheatsheet-switch`.
+
+The panel is a Find field over a short list of actions and scopes and the hat mode keys.
+Its header button and its one command, Open cheatsheet (`panel:cursorless/open`, ⌃⌥/ where that key is free; cheatsheet, cheat, sheet, cursorless, reference, help and spoken find it), put up the card: a wide, fill-height page in Cursorless's own cheatsheet layout, drawn in Infinitary's tokens.
+Its sections are Actions, Actions in a message box, Destinations, Scopes, Modifiers, Paired delimiters, Special marks, Compound targets (the ranges Cursorless names, such as between and past), the Colors and Shapes that are on in Settings, Hat mode keys, a Legend and Notes.
+The card reads; it never writes.
+
+The page's rows come from one place:
+
+- `src/renderer/src/cursorless/lib-common/cheatsheet/` is Cursorless's `getCheatsheetInfo` at the pinned commit, with the spoken forms and meanings Cursorless itself shows.
+- `src/renderer/src/hats/cursorlessSupport.ts` holds one typed support table over every Cursorless action id: it works on any word, works where text can be edited (a message box, and a card's text box except for snippets), or is not here, with its reason.
+  The Talon door refuses a not-here action by that reason before reading any text, and `WindowEditor`'s refusals read the same table.
+  Scout all and snip make are refused with Infinitary's own words.
+  The same file lists the scopes, modifiers, paired delimiters and marks that work.
+- `scripts/generate-cursorless-cheatsheet.ts` writes `src/panels/cursorless/data.generated.ts` from both; `pnpm check` runs it with `--check`, and `src/renderer/src/hats/cheatsheetBuild.test.ts` fails when the file is stale.
+
+Vertical ranges, a compound target that needs a cursor on each of several targets, are left off, and a code scope such as a function is left off too, since the window holds no syntax trees.
+
 ## Tests
 
 `src/shared/hats.test.ts` holds the model and the key resolution.
@@ -130,6 +156,8 @@ The hats' colours are the `--hat-*` tokens of `src/renderer/src/design/tokens/co
 `tests/browser/card-hats-note-box.test.tsx` chucks a word in Annotate's note box.
 `tests/e2e/cursorless-frame-hats.spec.ts` takes and chucks words by their hats inside a card, brings a word of the card and of the window into the card's text box, finds none over a password box, and, in a fill panel, shows hats over the first rows, moves them with a scroll inside the panel and takes a word there.
 `tests/e2e/hats-view.spec.ts` joins a second app to a first mate as its window: one run reads and saves the first mate's Cursorless row, the other withholds `hats-settings` and expects the update-there words and no hats.
+`tests/browser/cursorless-cheatsheet.test.ts` runs every action of the support table through the engine in a real page (a working row must run, any other row must be refused in the table's words), the listed scopes, modifiers, paired delimiters and marks, and Talon's `cursorless.showCheatsheet`.
+`tests/e2e/cursorless-cheatsheet.spec.ts` opens the card by ⌃⌥/ (a Mac's key), by command search and by the door request.
 A window started again reads the row once more when its first mate answers (`rereadHats`, held by `hatsState.test.ts` and, through the store's return to reach, `store.reconnect.test.ts`).
 A journey's launch (`launchApp`) saves the hats row off in the launched folder before the app starts, unless the journey passes `hats: true` or already saved a row, so a journey that does not test hats keeps its pixels and hit tests and the board counts no task.
 A folder seeded at another schema is left unopened and its row is turned off through the app; a journey that starts a first mate on a folder before launching a window on it saves the row first, and a window joined to another first mate leaves that first mate's row alone.

@@ -111,6 +111,10 @@ export const PANEL_CHANGES = {
   "panels-switch": ["consent", "The panels switch is the captain's consent to run panels at all"],
   dictation: true,
   hats: true,
+  "cursorless-cheatsheet": [
+    "ruling",
+    "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless",
+  ],
   "firstmate-model": true,
   "firstmate-account": true,
   "crew-slots": true,

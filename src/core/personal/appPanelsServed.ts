@@ -24,13 +24,26 @@ export function appPanelGates(from: GateSources): AppPanelGates {
   return {
     knowledge: from.knowledge?.held() ?? false,
     automation: from.scheduler.rules().length > 0 || from.keptJobs.list().length > 0,
+    "cursorless-cheatsheet": cheatsheetShows(from.settings),
     // Read on every feed line and project event (`watchAppPanels`), so from the last walk.
     ...runbookGatesOf(from.runbooks.list({ kept: true })),
   };
 }
 
+/** Open while the Cursorless switch and the Cheatsheet panel switch are both on. */
+export function cheatsheetShows(settings: GateSources["settings"]): boolean {
+  return settings
+    ? settings.getHats().enabled && settings.getCursorlessCheatsheet().enabled
+    : false;
+}
+
 /** What the gates read: the knowledge kept, the rules saved, the jobs kept running and the runbooks. */
 type GateSources = {
+  /** The two switches the Cursorless cheatsheet waits on (docs/hats.md, "The cheatsheet"). */
+  settings?: {
+    getHats(): { enabled: boolean };
+    getCursorlessCheatsheet(): { enabled: boolean };
+  };
   knowledge?: { held(): boolean };
   scheduler: { rules(): readonly unknown[] };
   keptJobs: { list(): readonly unknown[] };
@@ -45,9 +58,10 @@ export function appPanelGatesOf(
     keptRunning: { list(): { jobs: readonly unknown[] } };
   },
 ): AppPanelGates {
-  const { knowledge, scheduler, runbooks, keptRunning } = services;
+  const { knowledge, scheduler, runbooks, keptRunning, settings } = services;
   return appPanelGates({
     knowledge,
+    settings,
     scheduler,
     runbooks,
     keptJobs: { list: () => keptRunning.list().jobs },
@@ -165,6 +179,9 @@ export function watchAppPanels(options: {
     options.emit("inf:plugins:app-panels", next);
   };
   const stopEvents = options.subscribe((channel, payload) => {
+    // Either Cursorless switch turning opens or shuts the cheatsheet's gate.
+    if (channel === "inf:settings:hats" || channel === "inf:settings:cursorless-cheatsheet")
+      return readAgain();
     if (channel !== "inf:event") return;
     const type = (payload as { type?: unknown } | null)?.type;
     if (typeof type === "string" && (GATE_EVENTS.has(type) || type.startsWith("repo_")))

@@ -1054,6 +1054,8 @@ declare module "@infinitary/contracts" {
     "personal-resources": { enabled: boolean };
     /** Whether the captain's own panels are on. */
     "panels-switch": { enabled: boolean };
+    /** The Cursorless switch and the hat colors and shapes that are on. */
+    hats: { enabled: boolean; colors: string[]; shapes: string[] };
   };
 
   export type PanelSettingName = keyof PanelSettingValues;

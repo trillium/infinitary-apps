@@ -8,6 +8,7 @@ import {
   crewModelNamesValue,
   enabledValue,
   fontsValue,
+  hatsPanelValue,
   panelsSwitchValue,
   sizeValue,
   taskKeyNamesValue,
@@ -60,6 +61,7 @@ const readable = {
   "summary-point": { value: (c) => ({ point: (c as SummaryPointView).point }) },
   "personal-resources": { value: enabledValue },
   "panels-switch": { value: panelsSwitchValue },
+  hats: { value: hatsPanelValue },
 } satisfies Record<PanelSettingName, PanelSetting>;
 
 /** The value each readable line answers, as the core builds it. */
@@ -188,7 +190,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   purge: { unreadable: "act" },
   "kept-files": { unreadable: "later" },
   dictation: { unreadable: "home" },
-  hats: { unreadable: "later" },
+  "cursorless-cheatsheet": { unreadable: "later" },
   "ambient-own-style": { unreadable: "own" },
   "own-theme": { unreadable: "own" },
   "firstmate-model": { unreadable: "unchecked" },

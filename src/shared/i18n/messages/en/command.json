@@ -184,6 +184,8 @@
   "commandPanelBatchesPanelStartNowWords": "batch, start, now, early, form",
   "commandPanelBatchesPanelStop": "Stop the open batch",
   "commandPanelBatchesPanelStopWords": "batch, stop, close, cancel",
+  "commandPanelCursorlessOpen": "Open cheatsheet",
+  "commandPanelCursorlessOpenWords": "cheatsheet, cheat, sheet, cursorless, reference, help, spoken",
   "commandPanelKnowledgeOpen": "Open Knowledge",
   "commandPanelKnowledgeOpenWords": "concepts, findings, graph, learned, evidence, directions, notes",
   "commandPanelNowBoard": "Open task board",

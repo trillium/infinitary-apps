@@ -17,6 +17,10 @@ export type AppPanelCommandWords = { label: () => string; words?: () => string }
 export const APP_PANEL_COMMAND_WORDS: Readonly<
   Partial<Record<PanelCommandId, AppPanelCommandWords>>
 > = {
+  "panel:cursorless/open": {
+    label: m.commandPanelCursorlessOpen,
+    words: m.commandPanelCursorlessOpenWords,
+  },
   "panel:now/find": { label: m.commandPanelNowFind },
   "panel:now/board": { label: m.commandPanelNowBoard, words: m.commandPanelNowBoardWords },
   "panel:now/board-find": {

@@ -9,6 +9,7 @@ import {
   claudeTokenMintRequestSchema,
 } from "../claudeTokenFolder";
 import { appCostLimitViewSchema, costLimitSchema } from "../costLimit";
+import { cheatsheetSettingsSchema } from "../cursorlessCheatsheet";
 import { dictationSettingsSchema } from "../dictation";
 import { hatsSettingsSchema } from "../hats";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";
@@ -369,6 +370,21 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([hatsSettingsSchema]),
     response: hatsSettingsSchema,
+  },
+  // The Cheatsheet panel switch beside it (docs/hats.md, "The cheatsheet"): a row of its own.
+  "inf:settings:cursorless-cheatsheet:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: cheatsheetSettingsSchema,
+  },
+  "inf:settings:cursorless-cheatsheet:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([cheatsheetSettingsSchema]),
+    response: cheatsheetSettingsSchema,
   },
   "inf:settings:runbooks:get": {
     effect: "read",

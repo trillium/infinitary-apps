@@ -8,6 +8,7 @@ import {
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { Switch } from "../design";
+import { saveCheatsheet, useCheatsheet } from "../hats/cheatsheetState";
 import { saveHats, useHats } from "../hats/hatsState";
 import { ROW_GAP, SettingRow } from "./settingRows";
 
@@ -146,7 +147,15 @@ function PercentRow({
 
 export function CursorlessRows() {
   const { settings, read, refused } = useHats();
+  const cheatsheet = useCheatsheet();
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [cheatsheetError, setCheatsheetError] = useState<string | null>(null);
+  const writeCheatsheet = (enabled: boolean) => {
+    setCheatsheetError(null);
+    void saveCheatsheet({ enabled }).catch((error: unknown) =>
+      setCheatsheetError(error instanceof Error ? error.message : String(error)),
+    );
+  };
   const write = (next: HatsSettings) => {
     setSaveError(null);
     void saveHats(next).catch((error: unknown) =>
@@ -170,6 +179,20 @@ export function CursorlessRows() {
             checked={read && settings.enabled}
             disabled={!read}
             onChange={(enabled) => write({ ...settings, enabled })}
+          />
+        }
+      />
+      <SettingRow
+        id="cursorless-cheatsheet"
+        error={cheatsheetError ?? cheatsheet.refused}
+        title={m.settingsKeyboardCursorlessCheatsheet()}
+        description={m.settingsKeyboardCursorlessCheatsheetDescription()}
+        control={
+          <Switch
+            aria-label={m.settingsKeyboardCursorlessCheatsheet()}
+            checked={cheatsheet.read && cheatsheet.settings.enabled}
+            disabled={!cheatsheet.read}
+            onChange={writeCheatsheet}
           />
         }
       />

@@ -223,6 +223,7 @@ The app's own Tasks panel is an ordinary panel folder (`docs/ui-plugins.md`, "Th
 | --- | --- | --- |
 | `panel:now/find`, Find a task | presses the header's Search tasks: the panel comes out of its collapse, and out from behind a card that folds it ("A panel's commands"), and opens its search with the caret in it, or puts the caret back; with nothing to list it refuses, "There are no tasks yet" | ⇧⌘F |
 | `panel:now/board`, Open task board | puts the task board up at the front with focus on its tiles' stop (`docs/task-board.md`); the header's Open task board does the same without moving focus | ⌘B (kanban and columns find it too) |
+| `panel:cursorless/open`, Open cheatsheet | puts the Cursorless cheatsheet card up at the front (`docs/hats.md`, "The cheatsheet"); the header's Open cheatsheet does the same; the panel and its command exist only while the Cursorless and Cheatsheet panel switches are both on | ⌃⌥/ on a Mac; none on Linux and Windows, where Ctrl takes ⌘'s place and a chord a Mac holds ⌃ for has no key (cheatsheet, cheat, sheet, cursorless, reference, help and spoken find it) |
 | `panel:now/board-find`, Find on task board | the board, with the caret in its Find | none: chosen by name |
 | `panel:now/board-backlog`, Show the backlog | the board, its Backlog list shown with focus on its rows | none: chosen by name |
 | `panel:now/board-done`, Show done tasks | the board, its Done · 7d list shown with focus on its rows | none: chosen by name |

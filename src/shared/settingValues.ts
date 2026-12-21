@@ -1,5 +1,6 @@
 import { themeOf } from "./colorThemes";
 import type { CostLimit } from "./costLimit";
+import type { HatsSettings } from "./hats";
 import type { OwnList } from "./ownList";
 import {
   type Appearance,
@@ -90,3 +91,13 @@ export const costLimitValue = (c: unknown) => ({ limit: (c as { limit: CostLimit
 export const panelsSwitchValue = (c: unknown) => ({
   enabled: (c as Pick<ShellPreferences, "panels">).panels.enabled,
 });
+
+/** Which hat colors and shapes are on, in Cursorless's own words, for the cheatsheet that lists only those. */
+export const hatsPanelValue = (c: unknown) => {
+  const hats = c as HatsSettings;
+  const on = (switches: Record<string, boolean>) =>
+    Object.entries(switches)
+      .filter(([, enabled]) => enabled)
+      .map(([name]) => name);
+  return { enabled: hats.enabled, colors: on(hats.colors), shapes: on(hats.shapes) };
+};

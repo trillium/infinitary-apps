@@ -81,6 +81,7 @@ Text in a card's or panel's frame wears hats through the bridge ("Cards and pane
 A text node whose paragraph, bullet or row is out of view is skipped before any line of it is measured.
 A scan keeps at most `HAT_SCAN_LIMIT` lines that show in the window and runs again, a moment after the page changes, scrolls or resizes.
 A change the overlay itself makes (its hats, its mirror) never starts a scan.
+The lost-focus fallback (`guardLostFocus`) ignores those changes too, through `isHatsOwnMutation`, so a scan never lands focus or draws frames of its own.
 
 ## Empty boxes
 

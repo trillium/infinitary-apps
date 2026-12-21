@@ -42,6 +42,7 @@ import {
   useHats,
 } from "./hatsState";
 import { type HatLine, scanHatLines } from "./hatTargets";
+import { isHatsOwnMutation } from "./ownMutation";
 import "./hats.css";
 
 /** How soon after the page changes the hats are measured again, so typing and scrolling stay smooth. */
@@ -81,21 +82,6 @@ const SHAPE_WORDS: Record<Exclude<HatShape, "default">, () => string> = {
   crosshairs: m.hatsShapeCrosshairs,
   eye: m.hatsShapeEye,
 };
-
-/** Whether a mutation is the overlay's own, or the scanner's measuring copy of a text box. */
-function isOwn(record: MutationRecord): boolean {
-  const own = (node: Node) =>
-    node instanceof Element &&
-    (node.hasAttribute("data-hats-overlay") || node.hasAttribute("data-hats-mirror"));
-  const inside = (node: Node) =>
-    (node instanceof Element ? node : node.parentElement)?.closest(
-      "[data-hats-overlay], [data-hats-mirror]",
-    ) != null;
-  return (
-    inside(record.target) ||
-    (record.target === document.body && [...record.addedNodes, ...record.removedNodes].every(own))
-  );
-}
 
 /**
  * The one overlay that draws every hat (docs/hats.md). It exists only while
@@ -294,7 +280,7 @@ export function HatsOverlay() {
     };
     void measure();
     const observer = new MutationObserver((records) => {
-      if (!records.every(isOwn)) soon();
+      if (!records.every(isHatsOwnMutation)) soon();
     });
     observer.observe(document.body, { subtree: true, childList: true, characterData: true });
     const offMoved = onHatsMoved(soon);

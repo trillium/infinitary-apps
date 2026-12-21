@@ -37,6 +37,7 @@ import { waitForFirstmateIdle } from "./crew";
 import { openDevices } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import { regionShot } from "./pictures";
@@ -217,6 +218,8 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
   await expect
     .poll(answer.outcome, { timeout: 30_000 })
     .toMatchObject({ state: "closed", results: calls.map(() => expect.any(String)) });
+  // The send brings the conversation up over the stage and the side panels the journeys read next.
+  await leaveConversation(app.page);
   return answer.outcome().results;
 }
 

@@ -456,7 +456,7 @@ The messages add no frame permission, network access or host action declaration;
 
 ## Hats in a card
 
-Cursorless hats over a card's words (`docs/hats.md`, "Cards and panels") use the `hats-read`, `hats-place`, `hats-act` and `hats-space` messages, which the bridge takes only from its parent for the current document id with a sequence number, and which it answers with `hats-lines`, `hats-placed` and `hats-acted`.
+Cursorless hats over a card's words (`docs/hats.md`, "Cards and panels") use the `hats-read`, `hats-place` and `hats-act` messages, which the bridge takes only from its parent for the current document id with a sequence number, and which it answers with `hats-lines`, `hats-placed` and `hats-acted`, and `hats-space`, which it takes only from its parent for the current document id and answers with nothing.
 The bridge hands out the words its page shows (at most `FRAME_HATS_LINES_MAX` lines), the values of its text boxes but never a secret field's, and points inside the frame; `hats-acted` is one of four closed words.
 A page's own script can post its own answer: the window takes each only for the sequence it asked and draws only points inside the part of the frame that shows, so a forged answer changes at most the hats drawn over that card.
 `hats-moved` carries no words, only that the page scrolled or changed, and an `insert` act writes the window's own word into the text box the page already holds focus in, never a secret one.

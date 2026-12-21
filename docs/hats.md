@@ -130,8 +130,8 @@ A word is acted on only while the page still reads it as it did at the read, so 
 The window shows its own hats first and the pages' when they answer, keeping the pages' last hats drawn and allocated meanwhile, so a card's hat neither blinks nor changes letter and a page that never answers costs only its own hats.
 Escape leaves hat mode at once, even while a page has not answered.
 The bridge answers `hats-acted` with `done`, `moved` (the page changed since the read), `none` (nothing to follow) or `locked` (read-only text, a read-only or disabled box, or a word outside a text box), and the window says so in words.
-`hats-read` also carries Line height for hats' line height, or none, and `hats-space` sets only that, with no answer: the bridge keeps the rule in a constructed style sheet adopted by the document, so it adds no node the page or its own watch sees, and a change of it arms nothing new but says `hats-moved` once a read armed it, since the page's height changes with it.
-Every message carries the document id and a sequence number, and the window takes an answer only for the sequence it asked.
+`hats-read` also carries the line height Line height for hats sets, or none, and `hats-space` carries only that, with no sequence number and no answer: the bridge keeps the rule in a constructed style sheet adopted by the document, so it adds no node the page or its own watch sees, and a change of it arms nothing new but says `hats-moved` once a read armed it, since the page's height changes with it.
+Every message carries the document id, each but `hats-space` a sequence number, and the window takes an answer only for the sequence it asked.
 A secret field is never read, placed or edited, and a card's page cannot learn more than it already shows.
 `docs/live-prototype-security.md`, "Hats in a card" holds the permissions.
 

@@ -4,6 +4,7 @@
   "shareAddYourName": "إضافة اسمك",
   "shareAuthorNote": "{name} (شارك هذه البطاقة)",
   "shareCancel": "إلغاء",
+  "shareCardView": "البطاقة",
   "shareClearAnchor": "إزالة",
   "shareClearAnchorLabel": "إيقاف إشارة هذه الملاحظة إليه",
   "shareClose": "إغلاق",
@@ -42,8 +43,19 @@
   "shareNotSent": "لم يُرسَل ذلك. أعد المحاولة بعد دقيقة.",
   "shareNoteLabel": "ملاحظتك",
   "shareNotePlaceholder": "ملاحظتك. يراها كل من لديه الرابط.",
+  "shareNotesCollapse": "طي الملاحظات",
+  "shareNotesCount": {
+    "plural": "count",
+    "zero": "{count} ملاحظة",
+    "one": "{count} ملاحظة",
+    "two": "{count} ملاحظتان",
+    "few": "{count} ملاحظات",
+    "many": "{count} ملاحظةً",
+    "other": "{count} ملاحظة"
+  },
   "shareNotesFull": "بلغت هذه البطاقة الحد الأقصى من الملاحظات.",
   "shareNotesHeading": "الملاحظات",
+  "shareNotesShow": "عرض الملاحظات، {notes}",
   "shareNotesTab": {
     "plural": "count",
     "zero": "الملاحظات · {count}",

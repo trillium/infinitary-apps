@@ -15,13 +15,13 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "46c8283e108c757a"
+    "d48caadd371bf438"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
     "fb91b4ea095a405d"
   "#choosing-its-model":
-    "72df05391e84e110"
+    "1c170c380fa1cb10"
   "#keep-its-computer-on":
     "08c683de7b7b2fe4"
 title: El primer oficial
@@ -107,6 +107,14 @@ Para cambiar la tecla, o desactivar el dictado, usa **Dictado** en [Configuraci�
 
 En una llamada hablas en voz alta con tu primer oficial, y te responde en voz alta.
 Sabe qué tarjeta tienes delante y hace lo que le pides, como lo haría con un mensaje escrito.
+En una llamada, también recorre tus tarjetas en cuanto se lo pides: la tarjeta siguiente, la anterior o la siguiente nueva, una tarjeta por su título, desplazar la tarjeta que tienes delante, maximizarla, su hilo y las pestañas de una tarjeta de tarea, y apartar la tarjeta que tienes delante o recuperar todas las tarjetas.
+También responde por ti la tarjeta que tienes delante: elige opciones, escribe en sus campos y en su cuadro de respuesta, responde en su hilo y pulsa un botón diciendo sus palabras al hacerlo; un botón que espera tu clic, como una fusión, necesita tu sí: tu primer oficial lo ilumina, te lo lee y te pregunta si estás seguro, y solo lo pulsa cuando dices que sí a continuación.
+Cualquier otra cosa entre medias, como que otra tarjeta pase al frente o que la tarjeta cambie, apaga la luz y no pulsa nada.
+Algunos botones siguen siendo tu propio clic incluso así: permitir siempre o hacer permanente un sí, una fusión saltándose las reglas de la rama, un paso que ejecutas en Terminal, guardar o traer secretos y los botones que abren Ajustes.
+Con los modelos en vivo de Gemini y Nova Sonic, que no marcan dónde empiezan tus turnos de habla, un botón que espera tu clic sigue siendo tu clic.
+En una llamada desde un teléfono, los botones que abren Ajustes, te pasan el navegador de una tarea o deciden una solicitud de secretos esperan tu clic en el ordenador.
+Una tarjeta que pides por su título pasa al frente esté donde esté, aunque la hayas apartado o se muestre dentro de la tarjeta de una automatización.
+Funciona con todos los modelos de voz en directo salvo GPT-Live, que solo habla.
 
 Primero elige un modelo de voz en vivo en Configuración → **Inteligencia** → **Modelos** → **Voz en vivo**.
 Ahí aparecen las voces a las que llegan tus inicios de sesión: Grok Voice con una suscripción de Grok, los modelos en vivo de Gemini con una clave de Gemini que agregas ahí, GPT-Live y GPT-Realtime con una [API personalizada](/es/subscriptions-and-quota/#custom-api) que usa tu clave de OpenAI en `https://api.openai.com/v1`, Nova Sonic con una cuenta de Amazon Bedrock, y Grok Voice a través de OpenRouter.
@@ -163,6 +171,8 @@ Tu primer oficial responde a través de una de tus suscripciones.
 Para elegir qué modelo, abre Configuración → Inteligencia y usa **Modelo del primer oficial**.
 **Automático (según las suscripciones)** deja que Infinitary elija entre lo que ofrecen tus suscripciones.
 Un cambio se aplica la próxima vez que tu primer oficial esté inactivo.
+Pasar entre dos modelos de tu suscripción de Claude, o entre dos de tus otras suscripciones como Codex y GitHub Copilot, conserva su conversación.
+Pasar entre tu suscripción de Claude y otra comienza una nueva conversación allí: tu primer oficial recibe un breve resumen de sus últimos turnos, y Actividad dice que comienza una nueva conversación.
 
 Si tienes dos cuentas con el mismo proveedor, la fila dice **Modelo y cuenta del primer oficial**, y también puedes elegir la cuenta.
 El trabajo de tu tripulación puede preferir otra cuenta: usa **Preferir para el trabajo de la tripulación** en el menú de esa cuenta.

@@ -843,9 +843,10 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // say how serious the problem is and what people would notice, lose or risk.
   // INF-14374's approved plan (part served-names) names a computer by its own name on cards, replies and reports.
   // INF-11791's approved plan (enforce: guidance) shows each option in the open, keeping <select> for a long list of like names.
+  // INF-11793's approved plan (part block-copy) puts text the captain takes out whole in one block marked data-inf-copy.
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   expect(hash(CARD_AUTHORING)).toBe(
-    "579c7725d2e6d5f613ba35cd982d4d291ceb200df48206bf86b642d50341cac1",
+    "9f36e5033d0607410456c1f894cc9179f2f8d1d66630332758297468f6b32e19",
   );
   // INF-416 piece H drops HANDOFF's restatement of reading the saved plan by key; the core still says it.
   // INF-976 widens the first mate's check before a start to filing, read off the built-on work.
@@ -893,5 +894,6 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // and has one that undoes no earlier choice say so beside its recommendation.
   // INF-14081's approved plan, part step-moment, has a plan step waiting on a part's merge alone say at_merge true,
   // and a side-effect task name waits_for for an outside event, following a standing direction that says which.
-  expect(hash(HANDOFF)).toBe("d8d85668feb8f43a3090fc36b45cb7a523b9f2085758c250781c8c2dcf294441");
+  // The approved conditional handoff adds the owner, merge prerequisite and verdict rules to the plans guide.
+  expect(hash(HANDOFF)).toBe("a3aab7b8bb18aeb10348546c7c300b35b3ee4d14f2801b1c182354d99ad4653e");
 });

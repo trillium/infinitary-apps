@@ -60,7 +60,7 @@ import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { WorkspaceService } from "../workspace/workspaceService";
 import type { PrCiOverall } from "./changeChecks";
 import type { MergeGuard, PrOutcome } from "./changeMerge";
-import type { WatchedReading } from "./checkWatch";
+import type { CheckWatcherHost } from "./checkWatch";
 import type { CrewmateSpec } from "./crewSession";
 import type { RunBatchFacts } from "./deliveryWakes";
 import type { WriteAskSent } from "./githubGateway";
@@ -70,6 +70,7 @@ import type { BoundJob } from "./jobWakes";
 import type { MainBranchReading } from "./mainCheckWake";
 import type { MergedStory } from "./mergedStory";
 import type { ProjectFilter } from "./projectFilter";
+import type { PurgedFolderHolds } from "./purgedFolders";
 import type { IdleRule, ReportSortRule } from "./reportSort";
 import type { RunReading } from "./runWatch";
 import type { TypedWake, WakeFacts } from "./wakes";
@@ -344,6 +345,16 @@ export type CrewSupervisorOptions = {
    */
   fileRules?: (repoId: string) => readonly Pick<ScheduleRecord, "name" | "source">[];
   /**
+   * The runbooks a repository's own folder brings, for the same line, which
+   * names each by its name and the project it arrives in.
+   */
+  projectRunbooks?: Pick<
+    import("../projectFiles/projectRunbooks").ProjectRunbooks,
+    "folderOf" | "projectOf"
+  >;
+  /** The panels a repository's own folder brings, for the same line, which names each by its title. */
+  projectPanels?: Pick<import("../projectFiles/projectPanels").ProjectPanels, "views">;
+  /**
    * The cancellable timer the home's limit on crewmate requests runs on
    * (`RequestLimit`), for deterministic checks. Absent, `setTimeout`.
    */
@@ -377,6 +388,19 @@ export type CrewSupervisorOptions = {
   automaticPlacement?: AutomaticPlacement;
   /** Whether Automatic follows a direction's hours now (`readsHours`); omitted reads as not. */
   automaticReadsHours?: () => boolean;
+  /**
+   * What the end of a direction's hours reads (`HoursEnd`, docs/helper.md,
+   * "When the hours in a direction end"): the decision model, the
+   * directions that apply to a project and every computer that takes work.
+   * Omitted, work already on a computer is never moved or paused for them.
+   */
+  hoursEnd?: {
+    models: import("../placed/computerChoice").ComputerChoiceModels;
+    directions(repoId: string): readonly string[];
+    computers(): readonly import("../placed/hoursEnd").HoursEndComputer[];
+    /** The wall clock and the person's zone; absent, `Date.now` and the local zone. */
+    clock?: { now(): number; zone(): string };
+  };
   /**
    * Starts the process a program's script runs in (docs/programs.md).
    * Absent, a program is refused when it is filed.
@@ -594,8 +618,9 @@ export type CrewSupervisorOptions = {
     taskId: string,
   ) => ReturnType<import("../storage/usageStore").UsageStore["latestForTask"]>;
   /**
-   * The task's newest ledger rows, newest first, as the quiet look reads its
-   * cache (`UsageStore.cacheReadings`); absent, no look goes.
+   * The newest ledger rows of the task's own conversation, newest first, as
+   * the quiet look reads its cache (`UsageStore.cacheReadings`); absent, no
+   * look goes.
    */
   cacheReadings?: (
     taskId: string,
@@ -676,6 +701,12 @@ export type CrewSupervisorOptions = {
   oldestLineJob?: (taskId: string, now: number) => BoundJob | undefined;
   /** Kills a task's background jobs when the task ends (R2). */
   killJobs?: (taskId: string) => void;
+  /**
+   * The purge's hold on each folder a session it let go of may still write
+   * into, kept across a quit for the next start (docs/task-retention.md).
+   * Absent, a quit before such a session closes leaves that folder (tests).
+   */
+  purgedFolders?: Pick<PurgedFolderHolds, "hold" | "release">;
   /** What a closed task left running here, stopped at its close (docs/leftover-programs.md). */
   leftovers?: {
     begin(taskId: string, after?: Promise<unknown>): Promise<void>;
@@ -687,6 +718,7 @@ export type CrewSupervisorOptions = {
    * close" and "Work outside the pass"); absent, the work only runs.
    */
   step?: StepRunner;
+  sendDraftOnly?: import("./changeDelivery").ChangeDelivery["sendDraftOnly"];
   /**
    * Put the change in where the project lives (the forge seam), injected
    * beside check_pr_ci; a merge under the captain's kept approval passes
@@ -735,7 +767,8 @@ export type CrewSupervisorOptions = {
   /**
    * The pinned pull request by its number, for a kept approval's reconcile,
    * in the repository it pinned (`place`) when named. `mergeTask` asks the
-   * host how a merge it took and had not confirmed ended (`ForgePull.mergeTaskRefused`).
+   * host how a merge it took and had not confirmed ended (`ForgePull.mergeTaskFailed`,
+   * `ForgePull.mergeTaskRefused`).
    */
   readPull?: (
     taskId: string,
@@ -760,7 +793,10 @@ export type CrewSupervisorOptions = {
    */
   checkCi?: (
     taskId: string,
-  ) => Promise<PrCiOverall | { overall: PrCiOverall; recorded: boolean; problem?: string }>;
+  ) => Promise<
+    | PrCiOverall
+    | { overall: PrCiOverall; recorded: boolean; problem?: string; blockedUnread?: true }
+  >;
   /**
    * The crewmate's own pair where the project lives (git integration PR
    * 1.2): `open_change` offers the task's branch as a proposed change and
@@ -826,7 +862,7 @@ export type CrewSupervisorOptions = {
    * again when they finish. Absent means
    * nothing is watched and a standing watch never holds the idle ladder.
    */
-  readCheckWatch?: (taskId: string) => Promise<WatchedReading>;
+  readCheckWatch?: CheckWatcherHost["read"];
   /**
    * The quiet refresh's comment reading (`PullComments.readTask`,
    * docs/forge.md "Comments on a pull request"): new comments on the task's

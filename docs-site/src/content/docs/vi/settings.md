@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "4d08e39a17869528"
+    "0b527c3fb40bd1dd"
   "#appearance":
     "0c4162f994912117"
   "#fonts":
@@ -94,6 +94,8 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 - **Chia sẻ** chứa công tắc **Chẩn đoán**, một dòng về những gì lần kiểm tra cập nhật cho chúng tôi biết bất kể công tắc đó ở trạng thái nào, và **Những gì sẽ rời khỏi máy tính này**.
   **Chính sách quyền riêng tư** mở chính sách quyền riêng tư của chúng tôi, bằng tiếng Anh, trong trình duyệt của bạn; Cài đặt → **Điện thoại này** → **Giới thiệu** trên điện thoại cũng có mục này.
   Xem [Những gì rời khỏi máy tính của bạn](/vi/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
+- **Liên kết thẻ** liệt kê mọi thẻ bạn đã chia sẻ dưới dạng liên kết, kèm **Sao chép liên kết** và **Kết thúc liên kết**; **Đặt lại Infinitary** kết thúc tất cả chúng trước tiên.
+  Xem [Chia sẻ thẻ dưới dạng liên kết](/vi/share-a-card/).
 - **Phiên bản** nêu phiên bản bạn đang chạy, và mở lại từng ghi chú phát hành bạn đã được xem.
   Bên dưới, Infinitary cho biết bạn đã cập nhật mới nhất hay chưa, kèm một nút như **Kiểm tra bản cập nhật**.
   Trên một máy tính điều khiển thuyền phó của bạn, khu vực cập nhật sẽ mở ra với máy tính nơi thuyền phó của bạn ở, rồi đến từng máy tính theo phiên bản của máy đó.
@@ -101,9 +103,6 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
 Trên máy tính do tổ chức của bạn quản lý, Chung cũng hiển thị **Do tổ chức của bạn đặt**: những gì chính sách của tổ chức tắt, và mỗi cài đặt đến từ đâu.
 Không có gì ở đó có thể thay đổi trong ứng dụng; xem [Quản lý Infinitary trong tổ chức của bạn](/vi/manage-in-your-organization/).
-
-Trên một máy tính điều khiển thuyền phó từ nơi khác, Chung cũng liệt kê **Đăng nhập trang web**: các trang bạn đã đăng nhập trong [trình duyệt của một tác vụ](/vi/the-crews-browser/#signed-in-sites) ở đó.
-Trên máy tính nơi thuyền phó của bạn sống, chúng nằm dưới **Trang đã đăng nhập** trong **Bí mật**.
 
 ## Giao diện {#appearance}
 

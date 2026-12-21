@@ -17,11 +17,11 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "4d15d2c5c879f1e9"
+    "c918b32c4789e214"
   "#keep-a-computer-awake-while-it-works":
     "b15bd2620c0aef19"
   "#disk-space-on-a-computer-that-runs-work":
-    "3f75e051c41b4c21"
+    "4cc1823a0ed39d32"
   "#move-a-task-to-another-computer":
     "459a5044ad06307a"
   "#files-on-another-computer":
@@ -189,6 +189,8 @@ Automatisch prüft sie anhand deiner Ortszeit und daran, ob gerade jemand den je
 Ein Linux-Computer kann nicht erkennen, ob ihn gerade jemand benutzt.
 Eine Aufgabe, die du mit **Jetzt starten** startest, startet trotzdem.
 Einstellungen → **Geräte** zitiert die Vorgabe in der Zeile jedes Computers, und die **Aktivität** der Aufgabe sagt, welcher Vorgabe sie gefolgt ist.
+Auch laufende Arbeit folgt ihnen: Enden die Zeiten eines Computers, zieht eine Aufgabe, die Automatisch dort gestartet hat, am Ende ihres Zugs auf einen Computer um, den deine Vorgaben erlauben, oder pausiert dort, bis einer sie übernehmen darf, und ihre **Aktivität** sagt warum und zitiert die Vorgabe.
+Eine Vorgabe kann stattdessen sagen, dass solche Arbeit dort zu Ende läuft, umzieht oder pausiert, und eine Aufgabe, die du auf einen Computer gelegt, dort gehalten oder deren Umzug du abgebrochen hast, bleibt.
 Verlangt eine Vorgabe etwas zu deinen Computern, das nichts befolgen kann, etwa wie viele Aufgaben einer übernimmt, sagt es dir dein erster Offizier.
 
 Ein Computer kann auch als anderer Benutzer auf dem Computer Arbeit ausführen, auf dem dein erster Offizier lebt.
@@ -226,6 +228,8 @@ Ein Linux-Computer, dessen Desktop keine Möglichkeit bietet, den Ruhezustand au
 Die Aktivität warnt einmal, wenn ein Datenträger voraussichtlich innerhalb von zwei Stunden voll ist oder weniger als 20 GiB frei hat, auch wenn die Crew gerade nicht arbeitet.
 Dein Erster Offizier wendet sich an das Crewmitglied, dessen Aufgabe die Datei schreibt, oder fragt dich, wenn die Crew nicht helfen kann.
 Eine Warnung verhindert nicht, dass neue Aufgaben starten.
+Solange das Laufwerk mit der Arbeit einer Aufgabe weniger als 10 GiB frei hat, startet ihr Computer auf diesem Laufwerk nur einen rechenintensiven Lauf nach dem anderen, etwa eine Installation, einen Build oder eine Prüfung, damit auch ein kleines Laufwerk seine Arbeit schafft; laufende Läufe laufen weiter.
+Der Aufgabeneintrag zeigt einen Lauf, der auf seine Reihe wartet, als wartend auf Speicherplatz, mit dem freien Speicher, und er startet von selbst, sobald der Lauf davor endet oder das Laufwerk mehr frei hat.
 Sinkt der freie Speicher auf einem Mac unter 10 GiB, kann Infinitary genau ein Aufgabenprogramm pausieren, dessen Datei weiter wächst und das Laufwerk innerhalb von 30 Minuten füllen würde.
 Aktivität und Aufgabenprotokoll nennen das Programm. Andere Aufgaben laufen weiter, und dauerhaft knapper, aber unveränderter Speicher löst keine Pause aus.
 Das Crewmitglied kann das Programm beenden oder fortsetzen. Infinitary setzt es nie automatisch fort.

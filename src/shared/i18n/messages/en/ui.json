@@ -1,5 +1,6 @@
 {
   "uiButtonPending": "Working...",
+  "uiCallArmed": "Waiting for your yes",
   "uiCallConnecting": "Connecting…",
   "uiCallControls": "Call with your first mate",
   "uiCallEnd": "End call",
@@ -18,6 +19,7 @@
   "uiCardFindPrevious": "Previous match",
   "uiCardKindAttention": "Attention",
   "uiCardKindDecision": "Decision",
+  "uiCardKindEnded": "Ended",
   "uiCardKindNote": "Note",
   "uiCardKindTask": "Task",
   "uiCardListAside": {
@@ -110,7 +112,7 @@
   "uiSlotHigh": "Hard",
   "uiSlotLow": "Simple",
   "uiSlotMedium": "Normal",
-  "uiSlotPremium": "Premium",
+  "uiSlotPremium": "On demand",
   "uiSnoozeHour": "1 hour",
   "uiSnoozeMenuLabel": "Snooze card until",
   "uiSnoozeTomorrow": "Tomorrow",
@@ -162,6 +164,7 @@
   "uiTaskPriorityNormal": "Normal",
   "uiTaskPriorityUrgent": "Urgent",
   "uiTaskResourceRun": "Run",
+  "uiTaskResourceRunDisk": "waiting for disk space · {space} GB free",
   "uiTaskResourceRunFree": {
     "plural": "processors",
     "one": "first in line · {processors} processor and {memory} GB free",

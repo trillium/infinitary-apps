@@ -3,6 +3,7 @@ import { type Query, query as sdkQuery } from "@anthropic-ai/claude-agent-sdk";
 import { FULL_ACCESS } from "@shared/approvalMode";
 import { PROGRESS_TOOL_NAMES } from "@shared/events";
 import type { Reasoning } from "@shared/reasoning";
+import { sandboxedCrewSpec } from "../axi/crewCommandTool";
 import type { ServedInstructions, ServedState } from "../orchestrator/seat";
 import { TICK_PERIOD_MS } from "../orchestrator/ticker";
 import { fseventsdGeneration } from "../placed/fseventsdReading";
@@ -56,7 +57,11 @@ import {
   claudeRequestedMode,
   OPEN_CLAUDE_MODE_POLICY,
 } from "./claudePermissionMode";
-import { type ClaudeProjectResources, claudeProjectResources } from "./claudeProjectResources";
+import {
+  type ClaudeProjectResources,
+  claudePersonalHome,
+  claudeProjectResources,
+} from "./claudeProjectResources";
 import {
   CLAUDE_CONTROL_PROFILE,
   CLAUDE_MODEL_PROVIDER,
@@ -466,7 +471,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
     const previous = this.record.personalAtStart(this.id);
     const current = this.spec.personalResources
       ? personalResources(
-          this.spec.personalRoot ?? this.config.env.HOME,
+          claudePersonalHome(this.spec, this.config.env),
           new Set(projectSkillFolders(this.spec).map((skill) => skill.name)),
           await personalPluginSource(this.spec),
         ).digests
@@ -703,7 +708,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
     this.staging ??= await claimStagingFolder(shape.record.dir);
     const { project, personalDigests } = await claudeProjectResources(
       this.spec,
-      this.spec.personalRoot ?? this.config.env.HOME,
+      claudePersonalHome(this.spec, this.config.env),
       this.staging.dir,
       (line) => this.note(line),
     );
@@ -817,7 +822,10 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
         this.stillServing(mine);
       }
       const options = claudeSessionOptions({
-        spec: this.spec,
+        // Under a policy whose sandbox no command leaves, the crew's commands ride the app's tool,
+        // and none of its tools starts a program outside the sandbox.
+        spec:
+          role === "crew" && policy.sandboxesCommands ? sandboxedCrewSpec(this.spec) : this.spec,
         env,
         configDir,
         executable: resolveClaudeExecutable(env),
@@ -843,6 +851,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
                   approval: () => this.spec.approval?.() ?? FULL_ACCESS,
                   ask: this.spec.actionGate,
                   clientMode: () => permission.reported ?? permission.requested,
+                  ...(policy.managedRulesOnly ? { managedRulesOnly: true as const } : {}),
                   ...(this.spec.edits ? { edits: this.spec.edits } : {}),
                   ...(this.spec.hooks
                     ? {

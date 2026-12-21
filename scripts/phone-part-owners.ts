@@ -102,6 +102,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneReport.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCards.swift",
+    // A call's voice moves through Home's cards and the record's tabs from every part's call (PhoneCards.swift).
+    "ios/Infinitary/InfinitaryApp/PhoneVoiceMoves.swift",
     "ios/Infinitary/InfinitaryApp/PhoneStageGreeting.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardFoot.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardActions.swift",
@@ -160,6 +162,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneUpdate.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneWords.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession+CardPresentation.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession+Changes.swift",
     // INF-5445 piece 2: every card's draft, which the session reads at each welcome and every card on Home writes.
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCardDrafts.swift",
@@ -276,6 +279,14 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   // card on Home.
   { parts: [...family("cards"), ...family("panels"), "body-field"], files: ["ios/Infinitary/InfinitaryApp/PhoneTypingWebView.swift"] },
   { parts: ["cards-reads"], files: ["tests/helpers/phoneCardReads.ts"] },
+  // INF-14427's share-phones part: the test home's card to share and the person who votes on its link.
+  { parts: ["cards-share"], files: [
+    "tests/helpers/phoneShareCard.ts", "tests/helpers/shareViewer.ts",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCardLinks.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneShareSheet.swift", "ios/Infinitary/InfinitaryApp/PhoneLinkInputSheet.swift",
+  ] },
+  // The card menu and a shared card's count sit in every card's top bar.
+  { parts: ["cards-share", "cards-top-bar"], files: ["ios/Infinitary/InfinitaryApp/PhoneCardShare.swift"] },
   // A card's sound strip: the cards-media part plays, pauses and leaves a clip, and task-files plays one from a record.
   { parts: ["cards-media", "task-files"], files: ["ios/Infinitary/InfinitaryApp/CardSoundStrip.swift"] },
   // INF-7850 part 2: a card's file rows and their Open, read, checks and copy, which the cards-files part opens and a
@@ -336,6 +347,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/NearbyComputers.swift",
     "ios/Infinitary/InfinitaryApp/NearbyMacs.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/JoinLink.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/JoinText.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneIdentity.swift",
   ] },
   // INF-4207 piece 9: Take over on Settings' Your computer page, the link to a computer that keeps a copy and the test
@@ -444,6 +456,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneCallSound.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCallViews.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCall.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCallSoundKeeper.swift",
     "tests/helpers/phoneCall.ts",
     "tests/helpers/liveVoiceHome.ts",
     "src/core/call/voiceStandIn.ts",

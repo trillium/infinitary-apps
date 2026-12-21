@@ -75,6 +75,7 @@
   "refuseThisCardIsPlayingNoSound": "This card is not playing a sound",
   "refuseThisCardIsWorking": "This card is working",
   "refuseThisCardTakesNoReply": "This card takes no reply",
+  "refuseThisCardWasNeverShared": "This card was never shared as a link",
   "refuseThisIsTheOnlyCard": "This is the only card",
   "refuseTonightIsOfferedUntil8": "Tonight is offered from 4:00 AM until 8:00 PM",
   "refuseUpdatesAreOffInThisBuild": "Updates are off in this build"

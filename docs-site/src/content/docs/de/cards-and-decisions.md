@@ -19,23 +19,27 @@ source:
   "#the-reply-field-and-the-thread":
     "8861058583725f9d"
   "#pointing-at-part-of-a-card":
-    "59a116f170d01d5d"
+    "17ae29046cff3be6"
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
-    "991e188c22a3d426"
+    "141f9d556dcc6aad"
   "#snoozing-a-card":
-    "70db74ae00e07fc0"
+    "8de6b67aa2cc8099"
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
     "7933ab3dbe226270"
   "#finding-words-in-a-card":
-    "b8d71a7e044ef381"
+    "e60b2c150ee7b36d"
   "#links-in-a-card":
     "385e226415cbfc72"
+  "#copying-text-from-a-card":
+    "5d35743894a1d425"
+  "#sharing-a-card":
+    "763d878c61598082"
   "#merge-cards":
-    "2d88f0eeb6edcf79"
+    "59de266b96e346e0"
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
@@ -171,7 +175,7 @@ Deine Worte bleiben als Antwort der Karte erhalten, sodass dieselbe Frage nicht 
 
 Um zu sagen, um welchen Teil einer Karte es dir geht, zeig darauf.
 
-1. Drück **Zeigen auf**, den Zeiger oben rechts auf der Karte, vor der Lupe, oder ⇧⌘A (Ctrl+Shift+A unter Linux und Windows).
+1. Drück **Zeigen auf**, den Zeiger oben rechts auf der Karte, vor dem Menü **⋯** der Karte, oder ⇧⌘A (Ctrl+Shift+A unter Linux und Windows).
 2. Klick auf einen Teil der Karte, oder geh mit den Pfeiltasten dorthin und drück Enter.
 3. Schreib einen Kommentar, oder lass ihn leer, und drück **Vormerken**.
 
@@ -220,10 +224,12 @@ Bei einer Entscheidung bleibt die Arbeit, die auf diese Entscheidung wartet, ang
 - **Alle Karten beiseitelegen oder zurückholen**: ⌥⇧⌘M (Ctrl+Alt+Shift+M unter Linux und Windows).
 
 Um eine Karte zurückzuholen, klick in „Aufgaben“ auf ihre Aufgabe.
+Dein erster Offizier legt eine Karte nur beiseite, wenn du ihn darum bittest, und kann eine Karte oder alle Karten zurückholen.
+Eine Karte, die in der Karte einer Automatisierung gezeigt wird, bewegt sich mit dieser Karte.
 
 ## Eine Karte zurückstellen {#snoozing-a-card}
 
-Halte das Minus einer Karte gedrückt oder klicke mit der rechten Maustaste darauf, oder drücke **Karte zurückstellen** (⇧⌘S, Strg+Umschalt+S unter Linux und Windows), um sie bis zu einer gewählten Zeit beiseitezulegen: **1 Stunde**, **Heute Abend** um 21:00 Uhr (bis 20:00 Uhr wählbar) oder **Morgen** um 8:00 Uhr.
+Halte das Minus einer Karte gedrückt oder klicke mit der rechten Maustaste darauf, oder drücke **Karte zurückstellen** (⌥⌘S, Ctrl+Alt+S unter Linux und Windows), um sie bis zu einer gewählten Zeit beiseitezulegen: **1 Stunde**, **Heute Abend** um 21:00 Uhr (bis 20:00 Uhr wählbar) oder **Morgen** um 8:00 Uhr.
 Der Tag wechselt um 4:00 Uhr, daher meint Morgen um 1:00 Uhr denselben Morgen, und die Zeiten folgen der Zeitzone dieses Bildschirms.
 Die Karte verlässt deinen Stapel und wartet in der Beiseite-Gruppe der Liste und unter Wartet auf dich in Aufgaben, markiert mit **Zurückgestellt bis** ihrer Zeit.
 Sobald die Zeit da ist, kommt sie als neue Karte nach oben zurück; öffnest du sie früher, endet das Zurückstellen.
@@ -249,7 +255,7 @@ Für jeden Grund, aus dem eine Karte weg soll, gibt es einen Weg:
 
 ## Worte in einer Karte suchen {#finding-words-in-a-card}
 
-Drück ⌘F (Ctrl+F unter Linux und Windows) oder die Lupe oben in der Karte, um in der Karte auf dem Bildschirm nach Worten zu suchen.
+Drück ⌘F (Ctrl+F unter Linux und Windows) oder wähl **In dieser Karte suchen** im Menü **⋯** oben in der Karte, um in der Karte auf dem Bildschirm nach Worten zu suchen.
 Schreib in das Feld, das sich öffnet, und die Treffer leuchten auf, während du tippst.
 Groß- und Kleinschreibung und Akzente spielen keine Rolle.
 Ein Zähler wie „2 von 7“ sagt, bei welchem Treffer du bist.
@@ -273,6 +279,20 @@ Eine lange Adresse bricht innerhalb der Karte um.
 Eine Adresse, die die App nicht öffnen kann, bleibt als Text stehen, in der Karte und in ihrem Verlauf, damit sie nie wie ein Link aussieht, der nichts tut.
 Eine Adresse im Verlauf einer Karte, in deinen Antworten und in denen der Crew, öffnet sich genauso.
 
+## Text aus einer Karte kopieren {#copying-text-from-a-card}
+
+Wenn eine Karte Text enthält, den du so, wie er dasteht, aus der App mitnehmen sollst, etwa eine entworfene E-Mail, eine Antwort zum Einfügen oder einen Befehl, steht dieser Text in einem eigenen Kasten mit **Kopieren** in der oberen rechten Ecke.
+Klicke oder tippe auf **Kopieren**, oder erreiche es mit Tab und drücke Enter, und der ganze Kasten landet als reiner Text in deiner Zwischenablage, mit jeder Zeile, jeder Leerzeile und jeder Einrückung.
+Die Schaltfläche zeigt kurz **Kopiert**.
+Nichts wird gesendet: Du fügst den Text dort ein, wo du ihn brauchst.
+**Kopieren** funktioniert genauso auf deinem Computer, in einem Fenster auf einem anderen Computer, auf deinem iPhone, iPad und Android-Telefon und auf einer früheren Karte.
+
+## Eine Karte teilen {#sharing-a-card}
+
+Wähle **Teilen …** im Menü **⋯** der Karte oder drück ⇧⌘S (Ctrl+Shift+S unter Linux und Windows), um die Karte als Webseite zu senden, die jeder mit dem Link lesen, auf der er abstimmen und Notizen hinterlassen kann.
+Eine geteilte Karte zeigt direkt vor ihrem Menü **⋯**, wie viele Stimmen und Notizen hereinkamen.
+Siehe [Eine Karte als Link teilen](/de/share-a-card/).
+
 ## Karten zum Zusammenführen {#merge-cards}
 
 Wenn eine Änderung bereit ist, bringt ihr Crewmitglied eine Karte zum Zusammenführen.
@@ -290,6 +310,7 @@ Oben rechts auf der Karte bewertet eine kleine Zeichnung die Änderung nach sieb
 Jeder ist niedrig, mittel oder hoch, und die Form wächst zu den höheren hin.
 Halt den Zeiger auf einen Punkt, um die Begründung des Crewmitglieds zu lesen.
 Es gibt keine Gesamtnote.
+Deine dauerhaften Vorgaben können diese Bewertungen nennen, um die [Sorgfalt](/de/tasks-and-crewmates/#rigor) einer Aufgabe festzulegen oder zu bestimmen, [wer zusammenführt](/de/projects/).
 
 **Dateien zum Sichern.**
 Eine Änderung kann dir Dateien zum Behalten mitbringen, etwa ein Dokument, das sie bearbeitet, oder ein daraus erstelltes Bild.
@@ -300,9 +321,14 @@ Eine Datei in der Änderung stammt aus der angebotenen Version, und die Zeile sa
 
 **Die Schaltflächen.**
 **Pull Request zusammenführen** führt ihn zusammen, **Sorgfältig prüfen** bittet zuerst um ein unabhängiges Review, und **Verwerfen** gibt die Arbeit auf.
+**Sorgfältig prüfen** erscheint auch in einem Projekt, das von selbst zusammenführt, wenn das Crewmitglied dir diese Zusammenführung nach einer deiner Vorgaben überlässt.
 Wenn der Host des Projekts noch das Review einer Person braucht, heißt die Schaltfläche **Zusammenführen, sobald genehmigt**: Dein Klick bleibt bestehen, die Aufgabe wartet auf die genannten Reviewer, und die Änderung wird zusammengeführt, sobald sie zustimmen. Wenn GitHub deiner Anmeldung erlaubt, ohne das Review zusammenzuführen, bleibt die Schaltfläche **Pull Request zusammenführen**, die Zeile **Genehmigung** sagt, dass deine Anmeldung ohne sie zusammenführen darf, und dein Klick führt sofort zusammen.
 Wenn das Zusammenführen in einem Projekt ein Review braucht, öffnet sich sein Pull Request als Entwurf, und die Schaltfläche lautet **Zum Review senden**: Dein Klick markiert ihn als bereit für die Reviewer, die die Karte nennt, oder die Karte sagt, wer zustimmen darf, wenn der Host niemanden fragt, und die Änderung wird zusammengeführt, sobald sie genehmigt ist.
 Unter [Deine erste Aufgabe](/de/your-first-task/) steht, was jede Schaltfläche tut, während die Überprüfungen laufen oder nachdem sie fehlgeschlagen sind.
+
+Besteht der Pull Request der Aufgabe bereits als Entwurf, markiert **Nur zum Review senden** ihn als bereit, ohne das Zusammenführen zu genehmigen. Das gilt auch, wenn Überprüfungen Entwürfe überspringen.
+Auch nach einem weiteren Push wartet dieser Pull Request darauf, dass du die aktuelle Version per Klick zum Zusammenführen freigibst.
+Nennst du in einer Antwort eine Person für das Review, wird sie angefragt. Der Entwurf bleibt ein Entwurf.
 
 ## Einen Plan kritisieren lassen {#critique-a-plan}
 

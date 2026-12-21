@@ -117,6 +117,10 @@ export const ANDROID_PARTS = [
   { name: "cards-run", test: "com.getinfinitary.app.journeys.CardsRunJourney", iphone: "cards-run" },
   // A card's live reads: it reads the shown card's body through `CardBodyJourney`.
   { name: "cards-reads", test: "com.getinfinitary.app.journeys.CardsReadsJourney", iphone: "cards-reads", owns: [CARD_BODY] },
+  // A card shared from its menu, a vote and a note from its link, and End link: it reads the body's counts through `CardBodyJourney`.
+  { name: "cards-share", test: "com.getinfinitary.app.journeys.CardsShareJourney", iphone: "cards-share", devices: ["tablet"], why: "the Share sheet and From the link open beside the sidebar in the wide layout, and Android's share sheet comes up over it", owns: [CARD_BODY] },
+  // A tap on Copy puts a card's whole block of text to take out on the device's clipboard, read in the app's process.
+  { name: "cards-copy", test: "com.getinfinitary.app.journeys.CardsCopyJourney", iphone: "cards-copy" },
   { name: "cards-place", test: "com.getinfinitary.app.journeys.CardsPlaceJourney", iphone: "cards-place" },
   // A card's place through a turn and a new look, each of which makes Android's window again while the iPhone keeps its
   // own: an Android-only device check.
@@ -220,6 +224,7 @@ export const PHONE_GENERATORS = [
 /** The Android check's own files: a change to one checks the check. */
 export const ANDROID_LANE_FILES = [
   ".github/workflows/android.yml",
+  ".github/workflows/android-release-launch.yml",
   "scripts/android-test-plan.ts",
   "scripts/affected-android.ts",
   "scripts/android-part-times.json",
@@ -233,6 +238,7 @@ export const ANDROID_LANE_FILES = [
   "scripts/android-doze-post.sh",
   "scripts/phone-test-home.ts",
   "scripts/android-alignment.ts",
+  "scripts/android-release-launch.ts",
   "scripts/build-android-tailscale.sh",
   ".github/actions/android-tailscale/action.yml",
 ] as const;

@@ -1,4 +1,4 @@
-import { NOTE_DONE_ACTION_ID } from "@shared/cardLeave";
+import { NOTE_DONE_ACTION_ID, wordedNoteDone } from "@shared/cardLeave";
 import { queuedNotesWords } from "@shared/cardNotes";
 import {
   CARD_FILES_FIRST,
@@ -33,6 +33,7 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import { useCallStore } from "../../call/callController";
 import { PointAtButton } from "../../cards/AnnotationControls";
 import { AskedLine } from "../../cards/AskedLine";
 import { afterMergeParts } from "../../cards/afterMergeStrip";
@@ -68,6 +69,7 @@ import { revisedLine } from "../../cards/revisedLine";
 import { SecretAskFields } from "../../cards/SecretAskFields";
 import { SecretBringPicks } from "../../cards/SecretBringPicks";
 import { useBodyEntrance } from "../../cards/SurfaceReveal";
+import { LinkButtonVotes } from "../../cards/share/LinkInputPanel";
 import { CardProjectParts, CardTaskKey, KeyedText } from "../../cards/TaskKey";
 import { useChoiceAttachmentsHome } from "../../cards/useAnnotationHome";
 import { Button, ResponseCard } from "../../design";
@@ -230,6 +232,9 @@ export function StackedCard({
   const offWords = useShellStore((s) =>
     changesOff(s.thisMac) && isView(s.thisMac) ? changesOffWords(s.thisMac) : null,
   );
+  // The button a call's voice got ready here, lit while it waits for the
+  // captain's yes to its read-back (docs/live-voice.md, "Buttons held for the click").
+  const armed = useCallStore((s) => (s.armed?.cardId === card.id ? s.armed.actionId : null));
   // A button done only on that Mac - one that opens one of its Settings
   // sections, or hands the captain a task's browser - says so on rest,
   // before the click; the click sends nothing (`actOnCard`).
@@ -411,6 +416,7 @@ export function StackedCard({
   // Every live note's one button sits where a decision's default does, on ⌘1
   // (INF-2794); a core from before it still sends only an answer's Done.
   const noteDone = !bare && card.actions.length === 0 ? card.noteDone : undefined;
+  const noteWords = noteDone && wordedNoteDone(noteDone);
   const pressNote = useShellStore((s) => s.pressNote);
   // What a press would carry, named once beside the buttons.
   const carriedLine =
@@ -532,9 +538,11 @@ export function StackedCard({
               action.effect.op === "confirm-required-action" &&
               card.awaiting === "answer";
             const actionOff = answering ? m.shellCardMateAnswering() : offWords;
+            const lit = armed === action.id;
             return (
               <Button
                 key={action.id}
+                data-voice-armed={lit ? "" : undefined}
                 // Where Go to the card's buttons lands (docs/keyboard.md).
                 data-card-action-default={action.default ? "" : undefined}
                 // `cards.decline` presses the decision's way to say no (INF-3108).
@@ -562,6 +570,7 @@ export function StackedCard({
                         borderColor: "var(--line-1)",
                       }
                     : {}),
+                  ...(lit ? { boxShadow: "0 0 0 2px var(--accent), var(--glow-accent)" } : {}),
                 }}
                 pending={pending?.actionId === action.id}
                 // The program's button stays lit while the others wait for its press.
@@ -574,6 +583,7 @@ export function StackedCard({
                   noticeCovers
                     ? undefined
                     : (actionOff ??
+                      (lit ? m.uiCallArmed() : undefined) ??
                       (filesFirst ? pendingReplyWords : thereWords(action)) ??
                       // Where in Settings it opens, named before the press.
                       settingsPlaceWords(action))
@@ -598,6 +608,7 @@ export function StackedCard({
                 }}
               >
                 {wordedCardText(action.label, card.body)}
+                <LinkButtonVotes cardId={card.id} actionId={action.id} />
               </Button>
             );
           }),
@@ -625,7 +636,7 @@ export function StackedCard({
                   note={
                     noticeCovers
                       ? undefined
-                      : (offWords ?? (filesFirst ? pendingReplyWords : noteDone.restWords))
+                      : (offWords ?? (filesFirst ? pendingReplyWords : noteWords?.restWords))
                   }
                   aria-description={offWords ?? undefined}
                   onClick={(event) => {
@@ -642,7 +653,7 @@ export function StackedCard({
                     );
                   }}
                 >
-                  {noteDone.label}
+                  {noteWords?.label}
                 </Button>,
               ]
             : []),
@@ -882,6 +893,7 @@ export function StackedCard({
         ) : (
           <HtmlCardBody
             cardId={cardTakesReplies(card) ? card.id : undefined}
+            linkCardId={card.id}
             {...afterMergeParts(card)}
             body={body}
             reveal={bodyEntrance.reveal}

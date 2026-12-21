@@ -5,6 +5,7 @@ import type {
   IntegrationDoorView,
   IntegrationEffect,
   IntegrationKind,
+  IntegrationSignInTarget,
   IntegrationView,
 } from "@shared/integrations";
 import type { McpServerFacts } from "@shared/mcpPolicy";
@@ -65,6 +66,13 @@ export type IntegrationActionSpec = {
   effect: IntegrationEffect;
   /** What it does and how to call it, for the first mate and the crew. */
   description: string;
+  /**
+   * The place marks the action destructive (MCP's `destructiveHint`): a
+   * group press never sets it, nor does a group's standing rule cover it,
+   * and every yes binds the mark (`actionSignature`). A mark only makes the
+   * app ask more, so trusting the place's word is safe.
+   */
+  destructive?: true;
   /**
    * What the place offers for this action right now (an MCP server's
    * resource addresses), read by the crew after `description`. No yes binds
@@ -253,6 +261,17 @@ export type IntegrationConnection = {
 };
 
 /** An action's answer: words for the caller, or a refusal that says why and what to do. */
+/** Binary content an answer carries: its file name to save under, its media type, its bytes, and what it is in words. */
+export type IntegrationMedia = { name: string; type: string; bytes: Buffer; said: string };
+
+export type IntegrationAnswerPart = string | IntegrationMedia;
+
+/** A media item where it is not saved, as every caller read it before files were saved. */
+// i18n-exempt: words served to the crew, which stay English
+export function mediaWords(media: IntegrationMedia, why = "not shown"): string {
+  return `[${media.said}, ${why}]`;
+}
+
 export type IntegrationAnswer = {
   text: string;
   refused?: "refused" | "invalid";
@@ -272,6 +291,15 @@ export type IntegrationAnswer = {
    * an agent's words or cross the connection.
    */
   file?: { name: string; type?: string; bytes: Buffer };
+  /**
+   * The answer in its order when it holds pictures, sounds or other binary
+   * content beside its words (an MCP tool's image or audio block, a
+   * resource's blob): `text` is these joined by lines, each media item
+   * read as `mediaWords`. The service saves each item into a calling
+   * crewmate's hand-over folder and answers its name, type, size and path in
+   * its place, so its bytes never reach an agent's words (#1957).
+   */
+  parts?: IntegrationAnswerPart[];
   /**
    * The place stopped the call to ask the person first (Google's
    * confirmation, docs/integrations.md, "Google"): its own words and
@@ -352,8 +380,11 @@ export type IntegrationSignInHandle = {
  */
 export type IntegrationOneConnection = {
   why: string;
-  until?: "google-accounts" | "code-host-accounts";
+  until?: "code-host-accounts";
 };
+
+/** Which account a sign-in or a client file is for, on a kind that takes several (Google's). */
+export type { IntegrationSignInTarget };
 
 export type IntegrationBinding = {
   kind: IntegrationKind;
@@ -365,12 +396,14 @@ export type IntegrationBinding = {
   one?: IntegrationOneConnection;
   /**
    * A kind with one connection (`one`), whose identity exists even while
-   * signed out (GitHub's project sign-in, Google's). Its id, default name
-   * and saved name belong to it; another connection cannot take them while
-   * it is absent. Once its kind takes several connections, its id is the
-   * old fixed id a call may no longer pick one of them by.
+   * signed out (GitHub's project sign-in). Its id, default name and saved
+   * name belong to it; another connection cannot take them while it is
+   * absent. Once its kind takes several connections, its id is the old
+   * fixed id a call may no longer pick one of them by. `several` marks a
+   * kind that takes several connections and keeps the identity for its
+   * first account alone (Google's), so it declares no `one`.
    */
-  identity?: { id: string; name: string };
+  identity?: { id: string; name: string; several?: true };
   /**
    * Text with any key the kind holds in memory replaced (`REDACTED`), for
    * every answer and refusal that leaves the service; a key kept in Secrets
@@ -444,18 +477,35 @@ export type IntegrationBinding = {
    * hears the sign-in end only then (`SignInReturnTo.ended`), since a phone
    * reads the connections as it hears it.
    */
-  signIn?: (signal: AbortSignal, settle: () => boolean, over: AbortSignal) => Promise<string>;
+  signIn?: (
+    signal: AbortSignal,
+    settle: () => boolean,
+    over: AbortSignal,
+    target?: IntegrationSignInTarget,
+  ) => Promise<string>;
+  /**
+   * A sign-in that came back as another account than the row it was for,
+   * held for the person's answer (Google's): the row stays as it was.
+   */
+  otherAccount?: () => { connection: string; account: string } | undefined;
+  /**
+   * The person's answer to `otherAccount`: add it as a row of its own,
+   * answering its id, or let it go, answering nothing.
+   */
+  answerOtherAccount?: (add: boolean) => Promise<string | undefined>;
   /**
    * The client a kind signs in as, when it signs in as the person's own
    * (Google's): whether one is kept, and what the place said of it and of
-   * the sign-in made with it (`IntegrationView.client`).
+   * the sign-in made with it (`IntegrationView.client`): a row's, by its id,
+   * or without one the client the next account's setup keeps.
    */
-  client?: () => IntegrationClientView;
+  client?: (id?: string) => IntegrationClientView;
   /**
    * Keep the person's own client from the file its place gave them, as they
-   * dropped or pasted it; throws words when it is not such a file.
+   * dropped or pasted it, for the account `target` names; throws words when
+   * it is not such a file.
    */
-  keepClientFile?: (text: string) => Promise<void>;
+  keepClientFile?: (text: string, target?: IntegrationSignInTarget) => Promise<void>;
   /** Ask the place who the person is now, and keep its answer as the health. */
   check: (id: string) => Promise<void>;
   /** Discover the replacement before handing its synchronous publish to the service. */

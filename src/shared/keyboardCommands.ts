@@ -543,7 +543,7 @@ export const KEYBOARD_COMMANDS = {
     runs: "shell",
     repeat: false,
     risk: "view",
-    keys: [{ key: "s", meta: true, shift: true }],
+    keys: [{ key: "s", meta: true, alt: true }],
   },
   "cards.snooze-hour": {
     get label() {
@@ -616,7 +616,8 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCardsMaximizeWords());
     },
   },
-  // Share in the card's menu (docs/card-links.md, "The Share panel"): opens the shown card's Share panel; chosen by name.
+  // Share in the card's menu (docs/card-links.md, "The Share panel"): opens the shown card's Share panel. INF-15064
+  // gives it ⇧⌘S once Share moved into the ⋯ menu, a key no other command, preset or system key holds.
   "cards.share": {
     get label() {
       return m.commandCardsShare();
@@ -625,9 +626,24 @@ export const KEYBOARD_COMMANDS = {
     runs: "shell",
     repeat: false,
     risk: "view",
-    keys: [],
+    keys: [{ key: "s", meta: true, shift: true }],
     get searchWords() {
       return searchWords(m.commandCardsShareWords());
+    },
+  },
+  // What came in from the link (docs/card-links.md, "What came in from the link"): opens the shown card's From the
+  // link view; chosen by name.
+  "cards.link-input": {
+    get label() {
+      return m.commandCardsLinkInput();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandCardsLinkInputWords());
     },
   },
   // INF-5167's plan: ⌘F finds words in the shown card, as ⌘F finds in a
@@ -1374,7 +1390,7 @@ export const KEYBOARD_COMMANDS = {
     get searchWords() {
       return searchWords(m.commandSettingsSecretsWords());
     },
-    section: "secrets",
+    section: "secretsTab",
   },
   // INF-4718's plan, piece 2: starts the ask to move secrets from another tool
   // in the message box, for the captain to name the tool; no default key.

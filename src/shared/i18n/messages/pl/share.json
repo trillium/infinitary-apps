@@ -4,6 +4,7 @@
   "shareAddYourName": "Dodaj swoje imię",
   "shareAuthorNote": "{name} (udostępnia tę kartę)",
   "shareCancel": "Anuluj",
+  "shareCardView": "Karta",
   "shareClearAnchor": "Usuń",
   "shareClearAnchorLabel": "Przestań to wskazywać tą uwagą",
   "shareClose": "Zamknij",
@@ -42,8 +43,17 @@
   "shareNotSent": "Nie udało się wysłać. Spróbuj ponownie za minutę.",
   "shareNoteLabel": "Twoja uwaga",
   "shareNotePlaceholder": "Twoja uwaga. Widzi ją każdy, kto ma link.",
+  "shareNotesCollapse": "Zwiń uwagi",
+  "shareNotesCount": {
+    "plural": "count",
+    "one": "{count} uwaga",
+    "few": "{count} uwagi",
+    "many": "{count} uwag",
+    "other": "{count} uwagi"
+  },
   "shareNotesFull": "Ta karta mieści już tyle uwag, ile może.",
   "shareNotesHeading": "Uwagi",
+  "shareNotesShow": "Pokaż uwagi, {notes}",
   "shareNotesTab": {
     "plural": "count",
     "one": "Uwagi · {count}",

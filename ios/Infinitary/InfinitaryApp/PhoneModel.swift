@@ -294,6 +294,8 @@ struct AddressJoin: Equatable {
     /// INF-5265: a link proposes another computer while one is shown too; joining it keeps the one shown.
     func propose(_ text: String) {
         guard !busy else { return }
+        // A pasted download address says where the joining link is; any other text keeps JoinLink's own words.
+        if JoinText(text) == .download { problem = PhoneMessages.phoneJoinPasteAppLink(); return }
         do { proposal = try JoinLink(text); problem = nil }
         catch { problem = error.localizedDescription }
     }
@@ -308,7 +310,7 @@ struct AddressJoin: Equatable {
         guard restore(), let identity else { proposal = nil; return }
         // A shared record this build must leave stops the join before the computer is paired with a key it could not keep.
         do { _ = try editable() } catch {
-            problem = error is PhoneKeptMacsHeld ? PhoneMessages.phoneModelSharedListHeld() : error.localizedDescription
+            problem = error is PhoneKeptMacsHeld ? PhoneMessages.phoneModelSharedListHeld() : PhoneJoinFailure.words(error)
             proposal = nil; return
         }
         busy = true; proposal = nil; problem = nil; failedTailscaleJoinLink = nil
@@ -346,7 +348,9 @@ struct AddressJoin: Equatable {
                 keptPushes()
                 proposal = nil; removed = false; failedTailscaleJoinLink = nil; CharacterCues.greetOnNextSight(); showKept()
                 connection?.noteUsage(.ftueJoined)
-            } catch { problem = error is PhoneKeptMacsHeld ? PhoneMessages.phoneModelSharedListHeld() : error.localizedDescription }
+            } catch {
+                problem = error is PhoneKeptMacsHeld ? PhoneMessages.phoneModelSharedListHeld() : PhoneJoinFailure.words(error) ?? problem
+            }
         }
     }
 

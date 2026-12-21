@@ -25,12 +25,14 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Allow for this task (secrets approval button) | 在此任务中允许 | Lets the same program use the secret again within one task. |
 | allowance reader (a command that reads an allowance Infinitary cannot) | 额度读取器 | The row's menu item and its tag's short form follow it. |
 | allowance reading (one measurement of an allowance) | 读数 | “没有读数”, as the spent-allowance card says. |
-| Always allow (secrets approval button) | 始终允许 | Saves one exact run for any task. |
+| Always allow (secrets approval button) | 始终允许 | Sets the secrets its run names to Always allowed. |
+| Always allowed (a secret's or an integration action's setting) | “始终允许” | Quoted mid-sentence; the status line writes it bare. |
 | Always use | 始终使用 | The setting that sends all crew work to one model; quoted as “始终使用” in sentences. |
 | Appearance | 外观 | |
 | approval mode (`allowedApprovalModes`, what Crew actions picks) | 审批模式 | The administrator guide's word for Full access, Automatic review and Ask first together. |
 | Approves secret uses (switch) | 批准机密使用 | The computer's Settings → Devices should show the same words. |
 | Ask first | 先询问 | a Crew actions mode |
+| Asks you (the other choice of that setting) | “询问你” | |
 | audit log / audit event (sent to an organization's collector) | 审计日志 / 审计事件 | What the crew did outside a person's projects, as the administrator guide names it. |
 | Automatic review | 自动审查 | a Crew actions mode |
 | Automation / an automation | 自动化 | The Settings section and one scheduled prompt alike, counted with 项. |
@@ -68,6 +70,8 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | credits (X's pay-per-use credits, bought on its developer console) | 点数 | The same word as a provider's credits; 按量付费点数 where the pay-per-use sense matters. |
 | crew | 船员 / 船员们 | 船员们 where the sentence needs the group. |
 | Crew actions | 船员操作 | Settings → General's setting |
+| crew sections (a runbook's) | 船员章节 | What a runbook tells its crewmates. |
+| Crew use (a secret's label for Always allowed or Asks you) | 船员使用 | |
 | crewmate | 船员 | One helper of the first mate. |
 | custom API (a connection the person adds) | 自定义 API | The Accounts form and its chip; a saved one is a 连接 (connection), and Disconnect is 断开连接. |
 | decision (a card kind) | 决定 | |
@@ -95,15 +99,18 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | feed / activity | 动态 | |
 | feedback (/feedback, to Infinitary's maker) | 反馈 | “发送反馈”; the card's button is “提交反馈”. |
 | file (to the backlog) | 放入待办 | Used only for the backlog, never for a task that starts now. |
+| file picker (the computer's own) | 文件选择器 | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | finding | 发现 | Measure word 条, as on cards. |
 | fingerprint (a computer's key) | 指纹 |  |
 | first mate | 大副 | The ship's second-in-command, a common noun, never a name. |
+| first-mate guide (a runbook's) | 大副指南 | What a runbook tells the first mate. |
 | fold (where an iPhone Duo folds) | 折痕 | |
 | folder picker (the computer's own) | 文件夹选择器 | What Work in a folder on my computer opens; as the file picker is 文件选择器. |
 | font (Settings → Appearance) | 字体 | |
 | forget (a computer, on the phone) | 忘记 | Leave stays 离开. |
 | fork | fork | As GitHub's Simplified Chinese pages write it; the repository is “fork 出来的仓库”. |
 | frame (a frame inside a web page) | 框架 | In the administrator guide's section on the crew's browser. |
+| From your projects (Settings, Runbooks group) | 来自你的项目 | Runbooks a repository keeps in its own `.infinitary/runbooks` folder. |
 | Full access | 完全访问 | a Crew actions mode |
 | gate (the checks work passes before it merges) | 把关 | The same word as the Rigor setting: 不经过任何把关. |
 | Group Policy (Windows) | 组策略 | Microsoft's own Simplified Chinese name. |
@@ -132,7 +139,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | kinds of work (Why this model): Plan, Research, Lookup, Reproduce, Build, Fix, Maintenance, Review, Operation, Unclear | 计划、调研、查询、复现、实现、修复、维护、审查、运维、不明确 | Usage's kinds; step label “1 类型”. |
 | Knowledge (the panel) | 知识 | The panel's name. |
 | Leave (a device) | 离开 | |
-| level (a model's level; also "slot") | 级别 | The Models board's Premium / High / Med / Low; "slot" and "slotted model" say the same thing. |
+| level (a model's level; also "slot") | 级别 | The Models board's On demand / Hard / Normal / Simple; "slot" and "slotted model" say the same thing. |
 | link (to add a device) | 链接 | The one-time link that adds a computer or phone. |
 | live validation | 实测验证 | Trying the change for real; kept apart from the checks. |
 | live voice / live voice model | 实时语音 / 实时语音模型 | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
@@ -141,6 +148,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | loopback (a computer's own network address) | 环回接口 | The computer's own network address. |
 | maintainers (of another project, who review a contribution) | 维护者 | |
 | managed settings (Claude Code's) | 托管设置 | The file an administrator gives Claude Code; kept apart from 策略 (Infinitary's own policy). |
+| manifest (a runbook's runbook.json) | 清单文件 | |
 | mark (a place marked on a picture or a page) | 标记 | “标记 {mark}”, “带标记的图片”. |
 | matcher (a Claude Code hook's) | 匹配器 | Claude Code's matcher field. |
 | MCP service (one turned on in a Google Cloud project) | MCP 服务 | “Gmail 的 MCP 服务”; on and off are 开启 and 关闭. |
@@ -160,6 +168,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | note (a comment pointed at part of a card) | 批注 | The queued comment, measure word 条: “发送 2 条批注”; a note card stays 便笺. |
 | Notifications (the phone's Settings row) | 通知 | Under This phone. |
 | Observe | 观测 | |
+| On demand / Hard / Normal / Simple (a task's level), Difficulty | 按需 / 困难 / 普通 / 简单, 难度 | How hard the task is, never a reasoning word; On demand is the level the person asks for. |
 | Only this time (secrets approval button) | 仅此一次 | Gives the secret to one run. |
 | out of reach | 无法联系 | Used instead of offline or disconnected. |
 | Overruled (the Wrapped number) | 推翻建议 | |
@@ -179,7 +188,6 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | polkit authentication agent (Linux, the desktop program that asks for the password) | polkit 身份验证代理 | The technical name Linux guides use; never an AI agent (智能体). |
 | port (a computer's SSH port) | 端口 | |
 | PR #N | PR #N | Kept as is in mono. |
-| Premium / Hard / Normal / Simple (a task's level), Difficulty | 顶级 / 困难 / 普通 / 简单, 难度 | How hard the task is, never a reasoning word. |
 | press (a button) / press (a key) | 点击 / 按 | |
 | priority: urgent / high / normal / low (a task's) | 紧急 / 高 / 普通 / 低 | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | private network | 私有网络 | A network that joins computers wherever they are. |
@@ -229,6 +237,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | setup token (what `claude setup-token` makes) | 设置令牌 | The long-lived token `claude setup-token` makes, named as that command names it; 令牌 as for a token command. The one place a sign-in is called a token. |
 | sign-in / sign in | 登录 | Used instead of token, OAuth or credential. |
 | Signed-in sites (Settings → Secrets) | 已登录的网站 | The sites the crew's browser stays signed in to. |
+| skills (an agent's) | 技能 | |
 | standing direction | 长期指引 | 指引 with 长期 for standing. |
 | standing reply (your words kept on a task, which pass its holds) | 有效回复 | |
 | start | 开始 | |

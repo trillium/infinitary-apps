@@ -128,7 +128,7 @@ Your words are kept as the card's answer, so the same question is not asked agai
 
 To say which part of a card your words are about, point at it.
 
-1. Press **Point at**, the pointer at the top right of the card, before the magnifying glass, or ⇧⌘A (Ctrl+Shift+A on Linux and Windows).
+1. Press **Point at**, the pointer at the top right of the card, before the card's **⋯** menu, or ⇧⌘A (Ctrl+Shift+A on Linux and Windows).
 2. Click a part of the card, or move to it with the arrow keys and press Enter.
 3. Type a comment, or leave it empty, and press **Queue**.
 
@@ -177,10 +177,12 @@ On a decision, the work waiting on that decision stays held until you answer or 
 - **Put every card aside or bring them back**: ⌥⇧⌘M (Ctrl+Alt+Shift+M on Linux and Windows).
 
 To bring a card back, click its task in Tasks.
+Your first mate puts a card aside only when you ask it to, and can bring one card or every card back.
+A card shown inside an automation's card moves with that card.
 
 ## Snoozing a card
 
-Hold or right-click a card's minus, or press **Snooze card** (⇧⌘S, Ctrl+Shift+S on Linux and Windows), to put it aside until a time you pick: **1 hour**, **Tonight** at 9:00 PM (offered until 8:00 PM) or **Tomorrow** at 8:00 AM.
+Hold or right-click a card's minus, or press **Snooze card** (⌥⌘S, Ctrl+Alt+S on Linux and Windows), to put it aside until a time you pick: **1 hour**, **Tonight** at 9:00 PM (offered until 8:00 PM) or **Tomorrow** at 8:00 AM.
 The day turns at 4:00 AM, so Tomorrow at 1:00 AM means that same morning, and times follow this screen's time zone.
 The card leaves your stack and waits in the list's put-aside group and under Waiting on you in Tasks, marked **Snoozed until** its time.
 When the time comes it returns on top as a new card, and opening it early ends the snooze.
@@ -206,7 +208,7 @@ Each reason you want a card gone has one way:
 
 ## Finding words in a card
 
-Press ⌘F (Ctrl+F on Linux and Windows), or the magnifying glass at the card's top, to find words in the card on screen.
+Press ⌘F (Ctrl+F on Linux and Windows), or pick **Find in this card** in the **⋯** menu at the card's top, to find words in the card on screen.
 Type in the field that opens, and the matches light up as you type.
 Capital letters and accents make no difference.
 A count such as "2 of 7" says which match you are on.
@@ -230,6 +232,20 @@ A long address wraps inside the card.
 An address the app cannot open stays as words, in the card and in its thread, so it never looks like a link that does nothing.
 An address in a card's thread, in your replies and in the crew's, opens the same way.
 
+## Copying text from a card
+
+When a card holds text for you to take out of the app as written, such as a drafted email, a reply to paste or a command, that text sits in its own box with **Copy** in the top-right corner.
+Click or tap **Copy**, or press Tab to reach it and press Enter, and the whole box goes to your clipboard as plain text, every line, blank line and indent included.
+The button reads **Copied** for a moment.
+Nothing is sent: you paste the text where you want it.
+**Copy** works the same on your computer, in a window on another computer, on your iPhone, iPad and Android phone, and on a past card.
+
+## Sharing a card
+
+Pick **Share…** in the card's **⋯** menu, or press ⇧⌘S (Ctrl+Shift+S on Linux and Windows), to send the card as a web page that anyone with the link can read, vote on and leave notes on.
+A shared card shows how many votes and notes came in, just before its **⋯** menu.
+See [Share a card as a link](/share-a-card/).
+
 ## Merge cards
 
 When a change is ready, its crewmate brings a merge card.
@@ -247,6 +263,7 @@ At the card's top right, a small drawing rates the change on seven things: Blast
 Each is low, medium or high, and the shape grows toward the higher ones.
 Rest on a dot to read the crewmate's reason.
 There is no overall score.
+Your standing directions can name these ratings to set a task's [Rigor](/tasks-and-crewmates/#rigor) or [who merges](/projects/).
 
 **Files to save.**
 A change can bring files for you to keep, such as a document it edits or a picture made from it.
@@ -257,9 +274,14 @@ A file in the change comes from the version on offer, and the row says when a fi
 
 **The buttons.**
 **Merge the pull request** merges it, **Review carefully** asks for an independent review first, and **Discard** drops the work.
+**Review carefully** also shows on a project that merges on its own when the crewmate, following one of your directions, leaves this merge to you.
 When the project's host still needs a person's review, the button reads **Merge once approved**: your click is kept, the task waits on the reviewers it names, and the change merges once they approve. If GitHub lets your sign-in merge without the review, the button keeps **Merge the pull request**, the Approval line says your sign-in may merge without it, and your click merges at once.
 When a project's merges need a review, its pull request opens as a draft, and the button reads **Send for review**: your click marks it ready for the reviewers the card names, or says who may approve where the host asks no one, and the change merges once approved.
 See [Your first task](/your-first-task/) for what each button does while the checks run or after they fail.
+
+If the task’s pull request already exists as a draft, **Send for review only** marks it ready without approving a merge, even when checks skip drafts.
+Even after another push, this pull request waits for you to click Merge on its current version.
+A reply naming a reviewer asks that person for review; it does not mark the draft ready.
 
 ## Critique a plan
 

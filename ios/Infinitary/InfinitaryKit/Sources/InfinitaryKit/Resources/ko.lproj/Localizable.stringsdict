@@ -381,6 +381,20 @@
       <string>%1$ld개 %2$@ 대기</string>
     </dict>
   </dict>
+  <key>batchesPanelStateMergeFailing</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>검사 통과, %3$@부터 병합 중. 프로젝트가 있는 곳에서 병합이 %1$ld번 실패해서 앱이 계속 다시 시도해요(%2$@)</string>
+    </dict>
+  </dict>
   <key>batchesPanelStopSays</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -745,6 +759,48 @@
       <string>다른 부분 %1$ld개 중단됨</string>
     </dict>
   </dict>
+  <key>cardLinkNoteCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>메모 %1$ld개</string>
+    </dict>
+  </dict>
+  <key>cardLinkVoteCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>투표 %1$ld개</string>
+    </dict>
+  </dict>
+  <key>cardLinkVotesFromLink</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>링크에서 온 투표 %1$ld개</string>
+    </dict>
+  </dict>
   <key>cardNoteQueued</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -911,6 +967,34 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld일</string>
+    </dict>
+  </dict>
+  <key>cardShareDayCountAfterFirstWeek</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld일 (첫 주 이후)</string>
+    </dict>
+  </dict>
+  <key>cardShareDayCountFrom</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>%1$ld일 (%2$@부터)</string>
     </dict>
   </dict>
   <key>cardShareDetailCount</key>
@@ -1289,6 +1373,20 @@
       <string>ld</string>
       <key>other</key>
       <string>%2$@이(가) 켜졌어요.</string>
+    </dict>
+  </dict>
+  <key>keptOpenWorkParts</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>부분 %2$@이(가) 아직 열려 있어요</string>
     </dict>
   </dict>
   <key>knowledgePanelAllDirections</key>
@@ -2341,6 +2439,34 @@
       <string>열린 작업 %1$ld개가 %2$@에 합류하고, 키는 그대로예요:</string>
     </dict>
   </dict>
+  <key>projectsMovePanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>옮기는 저장소의 파일에서 온 패널 %1$ld개는 꺼진 채로 %2$@에 들어가요. 표시하려면 그곳에서 각각 다시 추가하세요.</string>
+    </dict>
+  </dict>
+  <key>projectsMoveRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>옮기는 저장소의 파일에서 온 런북 %1$ld개는 꺼진 채로 %2$@에 들어가요. 쓰려면 그곳에서 각각 다시 추가하세요.</string>
+    </dict>
+  </dict>
   <key>projectsPickerCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2367,6 +2493,34 @@
       <string>ld</string>
       <key>other</key>
       <string>프로젝트 %1$ld개를 추가할까요?</string>
+    </dict>
+  </dict>
+  <key>projectsSetupPanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>파일에 패널 %1$ld개가 들어 있고, 꺼진 채로 들어와요. 설정, 패널에서 각각 켤 수 있어요.</string>
+    </dict>
+  </dict>
+  <key>projectsSetupRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>파일에 런북 %1$ld개가 들어 있고, 꺼진 채로 들어와요. 설정, 런북에서 각각 켤 수 있어요.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -2758,7 +2912,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>Infinitary에 표시된 비밀 정보 사용 %1$ld건을 지금과 다시 요청될 때마다 그대로 허용해요.</string>
+      <string>Infinitary에 표시된 비밀 정보 사용 %1$ld건을 지금 허용하고, 그 비밀 정보를 모든 프로그램에 “항상 허용”으로 설정해요.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>
@@ -3209,6 +3363,20 @@
       <string>ld</string>
       <key>other</key>
       <string>지침 %1$ld개</string>
+    </dict>
+  </dict>
+  <key>settingsIntegrationsGroupDestructive</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>파괴적인 동작 %1$ld개는 각자의 규칙을 유지해요</string>
     </dict>
   </dict>
   <key>settingsIntegrationsHomeLine</key>
@@ -3671,6 +3839,20 @@
       <string>ld</string>
       <key>other</key>
       <string>동시 에이전트 %1$ld개 한도에 도달했습니다</string>
+    </dict>
+  </dict>
+  <key>shareNotesCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>메모 %1$ld개</string>
     </dict>
   </dict>
   <key>shareNotesTab</key>

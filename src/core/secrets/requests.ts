@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
+import type { SecretUseFailure } from "@shared/secretUseFailure";
 import type { SecretAskAnswer, SecretAskInput, SecretAskStatus } from "./asks";
 import { type BrokeredUse, brokerInputDigest, validBrokeredUse } from "./brokers";
 import {
@@ -36,6 +37,8 @@ export type UseState =
  * (docs/secrets.md, "On a computer that cannot confirm you"). `filesRemoved`
  * counts the files the run left in its private folder, removed with it
  * (docs/secrets.md, "Files a run saves"); absent when it left none.
+ * `failure` says why a run failed, from a closed list worked out before its
+ * folder was removed (docs/secrets.md, "Why a run failed"); never output text.
  */
 export type UseReceipt = {
   request: string;
@@ -43,14 +46,19 @@ export type UseReceipt = {
   exitCode?: number;
   filesRemoved?: number;
   reason?: UseRefused["refused"];
+  failure?: UseFailure;
 };
+
+/** Why a protected run failed (`secretUseFailureSchema`): a value of a closed list, never output text. */
+export type UseFailure = SecretUseFailure;
 
 /**
  * An inject's answer: its receipt, and `privateCopy` while a run that starts
  * its script or file arguments from private copies waits or runs, so the asker
- * hears where its files go before they are gone.
+ * hears where its files go before they are gone. `allowedBy` says it ran with
+ * no card because every secret it names is set to Always allowed.
  */
-export type InjectAnswer = UseReceipt & { privateCopy?: true };
+export type InjectAnswer = UseReceipt & { privateCopy?: true; allowedBy?: "setting" };
 
 /** What the crew's pre-check reads: an injection's run, before it is asked with a reason. */
 export type UseCheckInput = Pick<Injection, "argv" | "env" | "cwd">;
@@ -87,6 +95,8 @@ export type UseCheck =
   | { problem: UseCheckProblem }
   | {
       decision: "never" | "ask" | "allow";
+      /** Every secret it names is set to Always allowed, so it runs with no card. */
+      allowedBy?: "setting";
       program: string;
       interpreter?: string;
       files: string[];
@@ -135,7 +145,13 @@ export type ElsewhereUse = {
  */
 export type ElsewhereCheck =
   | { problem: "secret" | "unavailable" }
-  | { decision: "never" | "ask" | "allow"; inPlace?: true; firstInPlace?: true };
+  | {
+      decision: "never" | "ask" | "allow";
+      inPlace?: true;
+      firstInPlace?: true;
+      /** Every secret it names is set to Always allowed, so it runs with no card. */
+      allowedBy?: "setting";
+    };
 
 export type EndedUseReceipt = UseReceipt & {
   state: Exclude<UseState, "waiting" | "executing">;
@@ -152,6 +168,8 @@ export type PreparedUse = {
   /** Canonical digest of the backend-checked complete operation, including secret versions and policy. */
   digest: string;
   rule: "never" | "ask" | "allow";
+  /** Every secret it names is set to Always allowed, which is why `rule` is allow. */
+  allowedBy?: "setting";
   /** Revalidates every bound fact, including custody availability, immediately before consumption. */
   current: () => Promise<boolean>;
   /**
@@ -161,12 +179,14 @@ export type PreparedUse = {
    * `launched` is called once the last authorization check passed and the effect began,
    * after which a change to the saved decisions no longer stops it.
    */
-  execute: (
-    launched?: () => void,
-  ) => Promise<
-    | { exitCode: number; filesRemoved?: number }
+  execute: (launched?: () => void) => Promise<
+    | { exitCode: number; filesRemoved?: number; failure?: UseFailure }
     | { completed: true }
-    | { state: "invalidated" | "unavailable" | "unknown"; filesRemoved?: number }
+    | {
+        state: "invalidated" | "unavailable" | "unknown";
+        filesRemoved?: number;
+        failure?: UseFailure;
+      }
   >;
   /** Dispose snapshots and private output, recording how the use ended; failure makes the outcome unknown. */
   dispose: (ended: UseState) => Promise<void>;
@@ -505,6 +525,11 @@ export class SecretRequests {
     return kept ? this.view(kept) : undefined;
   }
 
+  /** Why a use was allowed with no card, when its secrets' Always allowed setting allowed it. */
+  allowedBy(request: string): "setting" | undefined {
+    return this.requests.get(request)?.prepared?.allowedBy;
+  }
+
   /** A terminal observation only after disposal/journaling, for callers attaching after submission. */
   settled(request: string): EndedUseReceipt | undefined {
     const receipt = this.requests.get(request)?.notified;
@@ -665,10 +690,12 @@ export class SecretRequests {
             /* Observers cannot alter the effect's outcome. */
           }
         });
-        const removed =
-          "filesRemoved" in result && result.filesRemoved !== undefined
+        const removed = {
+          ...("filesRemoved" in result && result.filesRemoved !== undefined
             ? { filesRemoved: result.filesRemoved }
-            : {};
+            : {}),
+          ...("failure" in result && result.failure ? { failure: result.failure } : {}),
+        };
         if ("state" in result) kept.receipt = { ...kept.receipt, state: result.state, ...removed };
         else if ("completed" in result)
           kept.receipt = { request: kept.receipt.request, state: "completed" };

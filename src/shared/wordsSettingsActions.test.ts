@@ -27,6 +27,14 @@ describe("the Settings buttons that run on the captain's words", () => {
         "inf:card-links:update",
         "inf:card-links:show-decision",
         "inf:card-links:end",
+        // It takes a viewer's note off a shared card's page, which anyone with its link opens.
+        "inf:card-link-input:remove",
+        // Each lets a repository's own runbook or panel reach the first mate, the crew or the window,
+        // which only the captain's click at the commit Settings showed grants.
+        "inf:settings:runbooks:apply",
+        "inf:settings:project-panels:apply",
+        "inf:settings:project-panels:set",
+        "inf:plugins:allow",
         // A pick is kept only after its approval screen and a test call.
         "inf:settings:live-voice:set",
       ].sort(),

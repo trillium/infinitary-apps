@@ -24,6 +24,7 @@ export const MAC_UNIT_FILES = [
   "src/core/utilityQos.test.ts",
   "src/core/jobs/jobManager.test.ts",
   "src/core/workspace/git.test.ts",
+  "src/core/workspace/worktreeSeeds.integration.test.ts",
   "src/core/devices/relay.test.ts",
   "src/core/devices/remoteLogin.test.ts",
   "src/core/devices/remoteLoginDownload.test.ts",
@@ -84,8 +85,13 @@ export const MAC_UNIT_FILES = [
   "tests/mac-app-launcher.test.ts",
   // ImageIO's conversion of the App Store's pictures (scripts/app-store-opaque.swift).
   "tests/app-store-pictures.test.ts",
+  // A protected run's start refused with ENOEXEC, which only macOS's posix_spawn returns.
+  "src/core/secrets/protected.notStarted.test.ts",
   // The live Mac catalog retains its existing offline/opt-in behavior.
   "src/core/pi/piCatalogProbe.test.ts",
+  // The installed Google Chrome's zoomed window in the Dock, which only a Mac's
+  // Chrome reads as maximized there; the file skips where Chrome is not installed.
+  "src/main/host/chrome/chromeEngine.integration.test.ts",
 ] as const;
 
 // Shell command substitution in verify.yml passes these exact file filters to

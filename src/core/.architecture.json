@@ -606,7 +606,7 @@
     {
       "from": "claude",
       "to": "axi",
-      "why": "names the program its client runs each shell command through"
+      "why": "names the program its client runs each shell command through, and serves a crewmate the app's command tool under a sandbox policy"
     },
     {
       "from": "claude",
@@ -754,6 +754,11 @@
       "why": "checks hand-over files"
     },
     {
+      "from": "files",
+      "to": "standby",
+      "why": "refuses the sign-ins and keys in a kept copy of the record"
+    },
+    {
       "from": "folderMove",
       "to": "claude",
       "why": "moves Claude's session folders"
@@ -767,6 +772,11 @@
       "from": "folderMove",
       "to": "storage",
       "why": "locks and checks the data folder"
+    },
+    {
+      "from": "forge",
+      "to": "secrets",
+      "why": "keeps each sign-in's lasting value as a hidden entry, spent through its broker"
     },
     {
       "from": "forge",
@@ -1051,7 +1061,7 @@
     {
       "from": "orchestrator",
       "to": "placed",
-      "why": "places work on other computers and reads declared runs for supervision"
+      "why": "places work on other computers, moves or pauses it when a direction's hours end, and reads declared runs for supervision"
     },
     {
       "from": "orchestrator",
@@ -1271,12 +1281,12 @@
     {
       "from": "placed",
       "to": "storage",
-      "why": "reads timelines and session calls, and keeps resource warnings from repeating"
+      "why": "reads timelines and session calls, keeps resource warnings from repeating, and saves the one wake a moved task's crewmate is owed"
     },
     {
       "from": "placed",
       "to": "tasks",
-      "why": "records leftovers, hand-over files and disk pauses, and forgets a closed task's shell groups"
+      "why": "records leftovers, hand-over files, disk pauses and the line places a moved task's runs keep, and forgets a closed task's shell groups"
     },
     {
       "from": "placed",
@@ -1937,6 +1947,11 @@
       "from": "axi",
       "to": "jobs",
       "why": "reads a background job's id shape"
+    },
+    {
+      "from": "axi",
+      "to": "storage",
+      "why": "names the Claude seat's tool server for a crewmate's command tool"
     },
     {
       "from": "axi",
@@ -2835,6 +2850,11 @@
     },
     {
       "from": "homeMove",
+      "to": "forge",
+      "why": "seals the code-host sign-ins Secrets keep before the record leaves"
+    },
+    {
+      "from": "homeMove",
       "to": "storage",
       "why": "opens the record it hands over"
     },
@@ -3567,6 +3587,7 @@
       "states": [
         "in line",
         "checking",
+        "merging",
         "waiting for its merge",
         "verifying delivered version",
         "held",
@@ -3582,24 +3603,54 @@
         },
         {
           "from": "checking",
+          "to": "merging",
+          "why": "its checks pass with nothing holding it, so the merge is sent once the host reads it mergeable",
+          "by": "batches"
+        },
+        {
+          "from": "merging",
+          "to": "merging",
+          "why": "the host fails the merge with an error the app treats as passing, so the next pass sends it again, and half an hour after its checks passed the first mate hears it once",
+          "by": "batches"
+        },
+        {
+          "from": "merging",
+          "to": "held",
+          "why": "a check fails on a new reading, a rule where it lives blocks it, the project allows no merge that keeps its commits, the host refuses the merge or removes it from the branch's merge queue",
+          "by": "batches"
+        },
+        {
+          "from": "merging",
+          "to": "checking",
+          "why": "its checks run again, an approval is withdrawn, a change's commit words are revised or the default branch moved, so it is combined again",
+          "by": "batches"
+        },
+        {
+          "from": "merging",
+          "to": "withdrawn",
+          "why": "every change in it lost its approval",
+          "by": "batches"
+        },
+        {
+          "from": "merging",
           "to": "merged",
-          "why": "the checks pass and the host confirms delivery of the approved batch version, directly or through its merge queue",
+          "why": "the host takes the merge and confirms delivery of the approved batch version, directly or through its merge queue",
           "by": "batches"
         },
         {
           "from": "checking",
           "to": "held",
-          "why": "a check fails, the project allows no merge that keeps its commits, a rule where it lives blocks it, or the host removes it from the branch's merge queue",
+          "why": "a check fails or a rule where it lives blocks it",
           "by": "batches"
         },
         {
-          "from": "checking",
+          "from": "merging",
           "to": "waiting for its merge",
-          "why": "the host took the merge and still reads it as running, so nothing is sent again",
+          "why": "the host took the merge and still reads it as running or could not say how it ended, so nothing is sent again",
           "by": "batches"
         },
         {
-          "from": "checking",
+          "from": "merging",
           "to": "verifying delivered version",
           "why": "a successful write retains its source, endpoint and sent members read-only until confirmation and receipt preparation succeed",
           "by": "batches"
@@ -3637,7 +3688,7 @@
         {
           "from": "waiting for its merge",
           "to": "held",
-          "why": "the host says the merge failed",
+          "why": "the host says the merge failed, or gave no way to read it and the pull request is still open",
           "by": "batches"
         },
         {

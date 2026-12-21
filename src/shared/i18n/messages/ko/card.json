@@ -236,6 +236,7 @@
   "cardConsentReaches": "적용 범위",
   "cardConsentReachesAll": "모든 프로젝트와 개인 작업 공간",
   "cardConsentReachesNamed": "지정한 프로젝트",
+  "cardConsentReachesProject": "일등항해사의 안내와 {project}의 작업",
   "cardConsentReads": "읽기",
   "cardConsentReadsList": "읽기: {list}",
   "cardConsentReadsNothing": "내 데이터를 읽지 않아요",
@@ -253,6 +254,7 @@
   },
   "cardConsentTurnBackOn": "다시 켤 수 있어요.",
   "cardConsentTurnsOff": "끄는 항목",
+  "cardConsentTurnsOffInProject": "이 런북이 켜져 있는 동안 {project}의 작업에서만요.",
   "cardConsentUses": "사용",
   "cardConsentUsesActions": {
     "plural": "count",
@@ -276,6 +278,13 @@
   "cardCrewmateSendFailed": "지금은 이 줄을 보낼 수 없어요.",
   "cardCrewmateSurface": "선원",
   "cardDecline": "거절",
+  "cardEndedClose": "닫기",
+  "cardEndedCloseCard": "카드 닫기",
+  "cardEndedCloseRest": "닫기 · 이 카드에서 선장님을 기다리는 것이 없어요",
+  "cardEndedLineCrewmate": "선원이 이 카드를 끝냈어요. 이 카드에서 선장님을 기다리는 것이 없어요.",
+  "cardEndedLineCrewmateReason": "선원이 이 카드를 끝냈어요: {reason}. 이 카드에서 선장님을 기다리는 것이 없어요.",
+  "cardEndedLineFirstmate": "일등항해사가 이 카드를 끝냈어요. 이 카드에서 선장님을 기다리는 것이 없어요.",
+  "cardEndedLineFirstmateReason": "일등항해사가 이 카드를 끝냈어요: {reason}. 이 카드에서 선장님을 기다리는 것이 없어요.",
   "cardEndedSettledLine": "선장님의 답장으로 정해졌어요: {reason}. 이 카드에서 선장님을 기다리는 것이 없어요.",
   "cardFileInChange": "변경에 포함됨",
   "cardFileInFolder": "{folder} 폴더에 저장됨",
@@ -311,6 +320,9 @@
   "cardFirstmateCrewOnlyTitle": "일등항해사가 {model}(으)로 옮겼어요",
   "cardGateStripHeading": "{label}을(를) 누르면 멈춘 이 호출이 한 번 실행됩니다",
   "cardGateStripNote": "클릭하기 전에는 아무것도 실행되지 않습니다. 같은 호출을 다시 하려면 다시 허락해야 합니다.",
+  "cardGotIt": "확인",
+  "cardGotItRest": "확인 · 알림은 저장된 채로 남아요",
+  "cardGotItRestRecord": "확인 · 알림은 {key} 기록에 남아요",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",
@@ -347,8 +359,32 @@
   "cardLeaveHide": "숨기기",
   "cardLeaveHidePanelRest": "숨기기 · 보기는 계속 쓸 수 있어요",
   "cardLeaveHideRest": "숨기기 · 작업은 계속돼요",
+  "cardLinkInputEmpty": "링크에서 아직 아무것도 오지 않았어요.",
+  "cardLinkInputLead": "링크를 가진 사람들이 쓴 내용이에요. 이름은 직접 입력한 것이고 아무도 확인하지 않았어요.",
+  "cardLinkInputOpen": "링크에서: {counts}",
+  "cardLinkInputTitle": "링크에서",
+  "cardLinkInputVotes": "투표",
+  "cardLinkNoteCount": {
+    "plural": "count",
+    "other": "메모 {count}개"
+  },
+  "cardLinkNoteOnCard": "카드 전체에 대해",
+  "cardLinkNoteOnPicture": "그림에 대해",
+  "cardLinkNoteOnWords": "“{excerpt}”에 대해",
+  "cardLinkNoteQuote": "링크를 본 사람({who})이 쓴 내용:",
+  "cardLinkNoteRemove": "삭제",
+  "cardLinkNoteRemoveFailed": "공유 서비스에 연결하지 못했어요. 메모를 삭제하지 않았어요.",
+  "cardLinkNoteUse": "내 답장에 사용",
   "cardLinkRefused": "Infinitary가 이 주소를 열지 않았어요",
   "cardLinkRefusedDismiss": "닫기",
+  "cardLinkVoteCount": {
+    "plural": "count",
+    "other": "투표 {count}개"
+  },
+  "cardLinkVotesFromLink": {
+    "plural": "count",
+    "other": "링크에서 온 투표 {count}개"
+  },
   "cardModelAndEffort": "{model} · 추론: {level}",
   "cardModelCreditsMove": "그때까지 일등항해사를 {model}(으)로 옮길까요?",
   "cardModelCreditsOthers": "다른 모델에는 아직 사용량이 남아 있고, 메시지는 저장돼 있어요.",
@@ -493,6 +529,7 @@
   "cardRecordYouSaid": "내가 한 말",
   "cardReplyHint": "덧붙일 말이 있나요?",
   "cardRequiredActionCrewBrowser": "선원들의 브라우저에서 하기",
+  "cardRequiredActionMergedApart": "{task}은(는) {project}에, 나머지 작업은 {rest}에 병합되어서 모두를 담는 태그는 없어요.",
   "cardRequiredActionNothingMerged": "{task} 작업이 병합되지 않고 닫혀서 그 작업을 포함할 태그는 없어요.",
   "cardRequiredActionTagFound": "태그 {tag}에 이 단계가 기다리던 작업이 포함되어 있어요.",
   "cardRequiredActionTerminalClosed": "아무것도 실행되지 않았어요. Return 키를 누르기 전에 터미널이 닫혔어요.",
@@ -584,6 +621,14 @@
   "cardShareDayCount": {
     "plural": "count",
     "other": "{count}일"
+  },
+  "cardShareDayCountAfterFirstWeek": {
+    "plural": "count",
+    "other": "{count}일 (첫 주 이후)"
+  },
+  "cardShareDayCountFrom": {
+    "plural": "count",
+    "other": "{count}일 ({date}부터)"
   },
   "cardShareDays": "링크 유지 기간",
   "cardShareDetailCount": {

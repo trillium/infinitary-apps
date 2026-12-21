@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "4d08e39a17869528"
+    "0b527c3fb40bd1dd"
   "#appearance":
     "0c4162f994912117"
   "#fonts":
@@ -93,6 +93,8 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
 - **Teilen** enthält den Schalter **Diagnose**, eine Zeile dazu, was die Update-Prüfung uns unabhängig von diesem Schalter mitteilt, und **Was diesen Computer verlassen würde**.
   **Datenschutzerklärung** öffnet unsere Datenschutzerklärung, die auf Englisch ist, in deinem Browser; die Einstellungen des Telefons → **Dieses Telefon** → **Über** haben sie auch.
   Siehe [Was deinen Computer verlässt](/de/what-leaves-your-computer/#diagnostics-the-one-switch-that-sends-to-us).
+- **Kartenlinks** listet jede Karte auf, die du als Link geteilt hast, mit **Link kopieren** und **Link beenden**; **Infinitary zurücksetzen** beendet sie alle zuerst.
+  Siehe [Eine Karte als Link teilen](/de/share-a-card/).
 - **Version** nennt die Version, die du nutzt, und öffnet jede Release-Note, die dir gezeigt wurde, noch einmal.
   Darunter sagt Infinitary, ob du auf dem neuesten Stand bist, mit einer Schaltfläche wie **Nach Updates suchen**.
   Auf einem Computer, der deinen ersten Offizier steuert, beginnt der Update-Bereich stattdessen mit dem Computer, auf dem dein erster Offizier lebt, und zeigt danach jeden Computer, der seiner Version folgt.
@@ -100,9 +102,6 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
 
 Auf einem Computer, den deine Organisation verwaltet, zeigt Allgemein außerdem **Von deiner Organisation festgelegt**: was ihre Richtlinie ausschaltet und woher jede Einstellung kommt.
 Dort lässt sich in der App nichts ändern; siehe [Infinitary in deiner Organisation verwalten](/de/manage-in-your-organization/).
-
-Auf einem Computer, der deinen ersten Offizier von anderswo steuert, listet Allgemein außerdem **Website-Anmeldungen**: die Websites, bei denen du dich dort im [Browser einer Aufgabe](/de/the-crews-browser/#signed-in-sites) angemeldet hast.
-Auf dem Computer, auf dem dein erster Offizier lebt, stehen sie unter **Angemeldete Websites** in **Geheimnisse**.
 
 Du kannst ein eigenes oder hinzugefügtes Panel direkt aus der Liste entfernen, ohne die Panels wieder einzuschalten, auch im abgesicherten Modus.
 Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in **Einstellungen → Allgemein**. Wähle neben dem Panel **Entfernen** und bestätige das Entfernen.

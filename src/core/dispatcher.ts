@@ -38,7 +38,7 @@ import { batchesViewOf } from "./batches/viewSources";
 import { browserPolicyResult, withoutBrowserAttachment } from "./browser/browserPolicy";
 import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
 import { prepareComposerTurn } from "./composerTurn";
-import { contractChange } from "./connection/contractChanges";
+import { contractChange, listsChange } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
 import { setDeviceAbility } from "./devices/abilityChanges";
 import { isCaptainInput } from "./devices/captainPlaces";
@@ -50,7 +50,11 @@ import { appearanceHandlers } from "./dispatcher/appearanceHandlers";
 import { automationHandlers } from "./dispatcher/automationHandlers";
 import { browserHandlers, NO_TASK_BROWSERS } from "./dispatcher/browserHandlers";
 import { cardMediaHandlers } from "./dispatcher/cardMedia";
-import { type CoreHandlers, createCatalogDispatch } from "./dispatcher/catalogDispatch";
+import {
+  type CoreHandlers,
+  catalogLines,
+  createCatalogDispatch,
+} from "./dispatcher/catalogDispatch";
 import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
 import { homeSelfHandlers } from "./dispatcher/homeSelfHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
@@ -114,6 +118,10 @@ export type CoreActor = ActionActor | { kind: "device"; deviceId: string };
 
 /** A Crewmate tab read answered with the lines from the first one that moved (`crewmate-transcript-tails.md`). */
 const CREWMATE_TRANSCRIPT_TAILS = contractChange("crewmate-transcript-tails");
+/** A call's voice moving through its window's cards (`call-voice-moves.md`). */
+const CALL_VOICE_MOVES = contractChange("call-voice-moves");
+/** A call's voice pressing a button held for the click, lit in its window (`call-voice-held-presses.md`). */
+const CALL_VOICE_HELD_PRESSES = contractChange("call-voice-held-presses");
 
 /**
  * Remote Login refusals always carry their typed kind and lines; other failures reject.
@@ -728,6 +736,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:cards:list": (options) =>
       services.supervisor.cards.ended.stack(options).map(withoutDisabledBrowser),
+    "inf:cards:places": () => {
+      const { places, rows } = services.supervisor.cards.places();
+      return { places, rows: rows.map(withoutDisabledBrowser) };
+    },
 
     // INF-2553: a captain's choice or close goes out to every view before its
     // result does, so a view settling its prediction on the next snapshot
@@ -955,6 +967,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:call:start": refuse(CALL_WINDOW_ONLY),
     "inf:call:audio": refuse(CALL_WINDOW_ONLY),
     "inf:call:card": refuse(CALL_WINDOW_ONLY),
+    "inf:call:moved": refuse(CALL_WINDOW_ONLY),
     "inf:call:end": refuse(CALL_WINDOW_ONLY),
     "inf:screens:shown": screenOnly,
     ...localYesHandlers(services),
@@ -988,8 +1001,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       // to it has stopped; a stable build has none and leaves its folder
       // alone (docs/knowledge.md). Pending reply checks and their cases go
       // too, with the captain's words they hold (docs/decision-models.md).
-      // The Claude client's own copies stay.
-      const purgedTasks = await services.supervisor.purgeAllTasks();
+      // The Claude client's own copies stay. A task folder that refused
+      // removal fails the purge only after every other part has gone.
+      const { purged: purgedTasks, refusal } = await services.supervisor.purgeAllTasks();
       services.corrections?.cases.purge();
       await services.firstmate.reset();
       services.activity.clear();
@@ -999,6 +1013,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       await services.keptFiles.removeAll();
       // The links of the cards the purge removed end; the fingerprint stays (docs/card-links.md).
       await services.cardLinks.endWhereCardGone();
+      if (refusal !== undefined) throw refusal;
       return { purgedTasks };
     },
 
@@ -1033,7 +1048,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:crew:counts": () => services.supervisor.facts.crewCounts(),
 
-    "inf:tasks:board": (read) => services.taskProtocol.board(read),
+    "inf:tasks:board": (read) => services.taskProtocol.boardRead(read),
 
     "inf:tasks:detail": (taskId, read) => namedFor(read, services.taskProtocol.detail(taskId)),
 
@@ -1054,7 +1069,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:tasks:crewmate:picture": (taskId, ref) =>
       services.taskProtocol.crewmatePicture(taskId, ref),
 
-    "inf:tasks:search": (query) => services.taskProtocol.search(query),
+    "inf:tasks:search": (query, read) => services.taskProtocol.search(query, read),
     "inf:tasks:keys": (keys) => services.taskProtocol.byKeys(keys),
 
     "inf:tasks:opened": (taskId) => ({ opened: services.tasks.markOpened(taskId) }),
@@ -1154,6 +1169,13 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:card-links:end": (linkId) => services.cardLinks.end(linkId),
 
     "inf:card-links:show-decision": (linkId, on) => services.cardLinks.showDecision(linkId, on),
+
+    // Votes and notes from a card's links, for the author's windows alone (docs/card-links.md).
+    "inf:card-link-input:counts": () => services.cardLinkInput.counts(),
+
+    "inf:card-link-input:card": (cardId) => services.cardLinkInput.input(cardId),
+
+    "inf:card-link-input:remove": (cardId, noteId) => services.cardLinkInput.remove(cardId, noteId),
 
     "inf:settings:dictation:get": () => services.settings.getDictation(),
     "inf:settings:dictation:set": (setting) => {
@@ -1490,6 +1512,13 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:plugins:db": (request) => services.personal.storeRequest(request),
     "inf:plugins:retry": (extensionId, options) => services.personal.retry(extensionId, options),
     "inf:plugins:update": (extensionId) => services.personal.askUpdate(extensionId),
+    // A project panel's Allow puts its add card up: the panel's own, or its runbook's.
+    "inf:plugins:allow": (extensionId) => {
+      const panel = services.projectPanels.itemOf(extensionId);
+      if (panel) return services.projectPanels.allow(panel);
+      const runbook = services.projectRunbooks.itemOf(extensionId);
+      return runbook ? services.projectRunbooks.allow(runbook) : false;
+    },
     "inf:plugins:ask-firstmate": (extensionId) => services.personal.askFirstmate(extensionId),
     "inf:plugins:off-panels": () => services.personal.offPanels(),
     "inf:plugins:remove": (extensionId, source) => services.removePanel(extensionId, source),
@@ -1610,7 +1639,13 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       const [input] = parseInvokeRequest("inf:call:start", rawArgs);
       const hear = viewer.hear;
       if (!hear) return { started: false, reason: "failed" };
-      return services.calls.start(input, { hear, onGone: (listener) => viewer.onGone(listener) });
+      return services.calls.start(input, {
+        hear,
+        onGone: (listener) => viewer.onGone(listener),
+        moves: listsChange(viewer.changes, CALL_VOICE_MOVES),
+        held: listsChange(viewer.changes, CALL_VOICE_HELD_PRESSES),
+        phone: viewer.phone === true,
+      });
     }
     if (channel === "inf:call:audio") {
       const [callId, pcm] = parseInvokeRequest("inf:call:audio", rawArgs);
@@ -1620,6 +1655,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     if (channel === "inf:call:card") {
       const [callId, cardId] = parseInvokeRequest("inf:call:card", rawArgs);
       services.calls.card(callId, cardId ?? undefined);
+      return { ok: true };
+    }
+    if (channel === "inf:call:moved") {
+      const [callId, moveId, moved] = parseInvokeRequest("inf:call:moved", rawArgs);
+      services.calls.moved(callId, moveId, moved);
       return { ok: true };
     }
     if (channel === "inf:call:end") {
@@ -1701,24 +1741,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   ): Promise<InvokeResponse<C>> {
     // A read an act runs (Check for updates) writes nothing, so it waits
     // behind no Settings write.
-    if (
-      invokeContract[channel].effect !== "change" ||
-      !ACTION_NAMES.some(
-        (name) =>
-          ACTIONS[name].change === channel ||
-          (ACTIONS[name].alwaysTrail && ACTIONS[name].channels?.includes(channel)),
-      )
-    )
+    const lines = catalogLines(channel, actor ?? { kind: "captain" });
+    if (invokeContract[channel].effect !== "change" || lines.length === 0)
       return dispatch(channel, rawArgs, actor);
     // A sign-in waits on a person for minutes, and nothing in line may hold
     // its first step: it runs at once, in no queue (`waitsOnPerson`).
-    if (
-      ACTION_NAMES.every(
-        (name) =>
-          ACTIONS[name].waitsOnPerson ||
-          (ACTIONS[name].change !== channel && !ACTIONS[name].channels?.includes(channel)),
-      )
-    )
+    if (lines.every((name) => ACTIONS[name].waitsOnPerson))
       return dispatch(channel, rawArgs, actor);
     if (ACTION_NAMES.some((name) => ACTIONS[name].change === channel && ACTIONS[name].unqueued))
       return dispatch(channel, rawArgs, actor);

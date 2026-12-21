@@ -22,6 +22,8 @@ export type BrowserViewer = {
   hear?(live: CallLive): void;
   /** The contract changes its connection's hello listed, for a viewer on one. */
   readonly changes?: readonly string[];
+  /** A phone, by its kept pairing record, for a viewer on a connection. */
+  readonly phone?: boolean;
   /**
    * A picture of what its window draws now (docs/screens.md, "A picture of a
    * screen"); only a desktop window's own viewer takes one, never a

@@ -24,7 +24,8 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | allowance left | restant | "40 % restant". |
 | allowance reader (a command that reads an allowance Infinitary cannot) | lecteur d’allocation | The row's menu item and its tag's short form follow it. |
 | allowance reading (one measurement of an allowance) | mesure | « Aucune mesure », as the spent-allowance card says. |
-| Always allow (secrets approval button) | Toujours autoriser | Saves one exact run for any task. |
+| Always allow (secrets approval button) | Toujours autoriser | Sets the secrets its run names to Always allowed. |
+| Always allowed (a secret's or an integration action's setting) | « Toujours autorisée » | Quoted mid-sentence; the status line writes it bare. |
 | Appearance | Apparence | |
 | approval mode (`allowedApprovalModes`) | mode d’approbation | One of the Crew actions modes an organization's policy allows. |
 | approval screen (a provider's, before its model is turned on) | écran d’approbation | |
@@ -32,6 +33,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Ask before merging | Demander avant de fusionner | |
 | Ask first | Demander d’abord | a Crew actions mode |
 | Asks first | Demande d’abord | |
+| Asks you (the other choice of that setting) | « Vous demande » | |
 | audit log / audit event | journal d’audit / événement d’audit | What Infinitary sends an organization's collector about what the crew did; masculine "journal", kept apart from a check's "journal" by "d’audit". |
 | Automatic review | Revue automatique | a Crew actions mode |
 | automation | automatisation | The Settings section and each scheduled prompt in it; feminine ("créée par votre second"). |
@@ -68,6 +70,8 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | credits (X's pay-per-use credits, bought on its developer console) | crédits | The same word as a provider's credits; « crédits à l’usage » where the sense matters. |
 | crew | équipage | |
 | Crew actions | Actions de l’équipage | Settings → General's setting |
+| crew section (a runbook's guidance for crewmates) | section de l’équipage | Feminine. |
+| Crew use (a secret's label for Always allowed or Asks you) | Utilisation par l’équipage | |
 | crewmate | équipier | Masculine; shorter than "membre d’équipage" and natural for one member of a crew. |
 | custom API | API personnalisée | Feminine: "une API personnalisée". |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartes de décision / Me demander / Proposer les choix par défaut / Décider automatiquement | |
@@ -96,8 +100,10 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | feedback (/feedback, to Infinitary's maker) | avis | "Envoyer un avis"; the card's button is "Envoyer l’avis". |
 | fetch (a server's list of models) | récupérer | "Récupérer depuis le serveur", "Récupération…". |
 | file (to the backlog) | classer | "Pourquoi elle a été classée"; only for the backlog. |
+| file picker (the computer's own) | sélecteur de fichiers | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | empreinte |  |
 | first mate | second | The French navy and merchant-marine term for a ship's second-in-command ("le second"); a common noun, "votre second", "Second" only as a short label or at a sentence start. |
+| first-mate guide (a runbook's guidance for the first mate) | guide du second | Masculine; the card's consent rows say "consignes" for the guidance itself. |
 | fold (where an iPhone Duo folds) | le pli | |
 | folder picker | sélecteur de dossier | The system window for choosing a folder, as the app's own message names it. |
 | font (Settings → Appearance) | police | |
@@ -143,6 +149,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | main message | message principal | |
 | maintainers (of another project, who review a contribution) | mainteneurs | |
 | managed settings (Claude Code's) | réglages gérés | The file an administrator places for Claude Code, as "Settings" is "Réglages". |
+| manifest (a runbook's runbook.json) | manifeste | Masculine. |
 | mark (a place marked on a picture or a page) | repère | Masculine: "repère {mark}", "Image avec ses repères". |
 | matcher (a Claude Code hook's) | matcher | Masculine; Claude Code's own field name, kept. |
 | maximize (a card) | agrandir | "Agrandir la carte"; a maximized card is "une carte agrandie". |
@@ -159,6 +166,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | note (a comment pointed at part of a card) | note | The queued comment, feminine: "Non envoyée", "Envoyer 2 notes". |
 | Notifications (the phone's Settings row) | Notifications | Under This phone. |
 | offline, disconnected (never said) | hors de portée | |
+| On demand / Hard / Normal / Simple (a task's level), Difficulty | À la demande / Difficile / Normale / Simple, Difficulté | How hard the task is, never a reasoning word; On demand is the level the person asks for. |
 | Only this time (secrets approval button) | Seulement cette fois | Gives the secret to one run. |
 | out of reach | hors de portée | Never "hors ligne" or "déconnecté". |
 | Overruled (the Wrapped number) | Corrigées | |
@@ -174,7 +182,6 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | policy address | adresse de stratégie | The HTTPS address an administrator serves a signed policy from. |
 | polkit authentication agent (Linux, the desktop program that asks for the password) | agent d’authentification polkit | The technical name Linux guides use; never an AI agent. |
 | PR #N | PR #N | Kept as is, in mono. |
-| Premium / Hard / Normal / Simple (a task's level), Difficulty | Premium / Difficile / Normale / Simple, Difficulté | How hard the task is, never a reasoning word. |
 | priority: urgent / high / normal / low (a task's) | Urgente / Haute / Normale / Basse | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | project | projet | |
 | project files (a repository's `.infinitary` folder) | fichiers du projet | The docs page and glossary entry for the folder. |
@@ -226,6 +233,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | setup token (what `claude setup-token` makes) | jeton de configuration | The long-lived token `claude setup-token` makes, named as that command names it. The one place a sign-in is called a jeton, since the person made it by that name. |
 | sign in / sign in again | se connecter / se reconnecter | |
 | sign-in | connexion | "votre connexion GitHub", "la connexion {place} de l’app". |
+| skill (a runbook's, for crewmates) | compétence | Feminine, as the Runbooks examples already say. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | budget de dépenses | "Budget" alone on the button, the row and the task's facts; the crew "répartit son travail" (paces) according to it. |
 | standing reply (your words kept on a task, which pass its holds) | réponse permanente | Feminine. |
 | start | démarrer | "Démarrée", "Démarrer un nouveau projet". |

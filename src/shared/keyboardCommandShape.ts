@@ -57,8 +57,13 @@ export type WindowCommandRunner = "main" | "shell";
  */
 export type CommandRisk = "view" | "edit" | "navigate" | "close";
 
-/** A part of the app a build may not offer, and whether this one does; one unread is not offered. */
-export type CommandSection = "devices" | "secrets" | "calls";
+/**
+ * A part of the app a build may not offer, and whether this one does; one
+ * unread is not offered. `secretsTab` is Settings -> Secrets, offered with
+ * protected storage or for Signed-in sites alone; `secrets` is protected
+ * storage itself.
+ */
+export type CommandSection = "devices" | "secrets" | "secretsTab" | "calls";
 export type CommandSections = Partial<Record<CommandSection, boolean>> & {
   browserDisabled?: boolean;
 };

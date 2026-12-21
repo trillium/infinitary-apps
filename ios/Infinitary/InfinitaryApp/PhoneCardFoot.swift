@@ -78,19 +78,26 @@ extension PhoneCardPane {
     /// height. A note asks nothing in its body, so one whose body stopped is not left waiting for a Retry to work.
     var footReady: Bool { host.revealed || (card.actions.isEmpty && host.failure != nil) }
 
+    /// The button a call's voice got ready on this card, lit with a ring while it waits for the captain's yes
+    /// to its read-back, as the Mac's window lights it (docs/live-voice.md, "Buttons held for the click").
+    func armed(_ action: PhoneJSON) -> Bool {
+        guard let armed = session.call.armed, !card.isPast else { return false }
+        return armed.card == card.id && armed.action == action["id"].text
+    }
+
     @ViewBuilder var choiceRow: some View {
             // INF-2794: every live note's one button, Done or Got it, where a decision's default sits.
-            if card.actions.isEmpty, !card.isPast, let label = card.value["noteDone"]["label"].text {
+            if card.actions.isEmpty, !card.isPast, let noteDone = card.noteDone {
                 PhoneChoiceRow {
                     Button { if !endsTypingInstead() { pressNote() } } label: {
                         HStack(spacing: 6) {
-                            Text(label)
+                            Text(noteDone.label)
                             if pending == Self.noteDoneID { ProgressView().controlSize(.mini).accessibilityLabel(PhoneMessages.phoneCommonSending()) }
                         }
                     }
                     .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : .primary))
                     .disabled(host.changing || !session.canChange || !footReady || carry.holds)
-                    .accessibilityHint(rest(card.value["noteDone"]["restWords"].text ?? ""))
+                    .accessibilityHint(rest(noteDone.rest))
                     .accessibilityIdentifier("note-done")
                 }
             }
@@ -112,6 +119,7 @@ extension PhoneCardPane {
                     // A program's press (docs/screens.md): its button is drawn pressed, and the others wait until it ends.
                     let programPress = card.isPast ? nil : session.screens.presses[card.id]
                     ForEach(Array(footerOrder.filter { !savesFromBack($0) }.enumerated()), id: \.offset) { _, action in
+                        let lit = armed(action)
                         let pressed = programPress != nil && programPress == action["id"].text
                         Button { if programPress == nil && !endsTypingInstead() { choose(action) } } label: {
                             HStack(spacing: 6) {
@@ -119,11 +127,11 @@ extension PhoneCardPane {
                                 if pending != nil && pending == action["id"].text { ProgressView().controlSize(.mini).accessibilityLabel(PhoneMessages.phoneCommonSending()) }
                             }
                         }
-                        .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : footerKind(action), chosen: chosenID == action["id"],
+                        .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : footerKind(action), chosen: chosenID == action["id"], armed: lit,
                                                       programPress: pressed))
                         .disabled(card.isPast || host.changing || !session.canChange || !host.revealed || carry.holds || bringsNothing(action)
                                   || (programPress != nil && !pressed))
-                        .accessibilityValue(chosenID == action["id"] ? PhoneMessages.phoneCardsChosen() : "")
+                        .accessibilityValue(lit ? PhoneMessages.uiCallArmed() : chosenID == action["id"] ? PhoneMessages.phoneCardsChosen() : "")
                         .accessibilityAddTraits(pressed ? .isSelected : [])
                         .accessibilityIdentifier("card-action-\(action["id"].text ?? "")")
                     }
@@ -327,7 +335,7 @@ extension PhoneCardPane {
     var kind: some View {
         let attention = !card.isPast && card.author == "host"
         let ended = !card.isPast && card.value["ended"] != .null
-        return Text(card.isPast ? PhoneMessages.cardPastMark() : ended ? PhoneMessages.phoneCardsKindEnded() : attention ? PhoneMessages.uiCardKindAttention()
+        return Text(card.isPast ? PhoneMessages.cardPastMark() : ended ? PhoneMessages.uiCardKindEnded() : attention ? PhoneMessages.uiCardKindAttention()
             : card.actions.isEmpty ? PhoneMessages.uiCardKindNote() : PhoneMessages.uiCardKindDecision())
             .font(.custom("JetBrainsMono-Regular", size: 11, relativeTo: .caption2))
             .foregroundStyle(attention ? PhoneTheme.danger : card.actions.isEmpty || card.isPast ? PhoneTheme.secondary : PhoneTheme.accent)

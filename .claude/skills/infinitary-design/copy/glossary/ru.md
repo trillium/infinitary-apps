@@ -28,13 +28,15 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Allow for this task (secrets approval button) | Разрешить для этой задачи | Lets the same program use the secret again within one task. |
 | allowance reader | чтение лимита | The command that reads an account's allowance; the menu item and title are «Чтение лимита», its tag «Чтение». |
 | allowance reading, as of | данные на | "Данные на 5 мин назад", "данные устарели"; an allowance not read is "лимит не прочитан". |
-| Always allow (secrets approval button) | Разрешать всегда | Saves one exact run for any task. |
+| Always allow (secrets approval button) | Разрешать всегда | Sets the secrets its run names to Always allowed. |
+| Always allowed (a secret's or an integration action's setting) | «Всегда разрешено» | Quoted mid-sentence; the status line writes it bare. |
 | Always use | Всегда использовать | Quoted «Всегда использовать» mid-sentence. |
 | Appearance | Оформление | As macOS Russian names it. |
 | approval mode (`allowedApprovalModes`) | режим одобрения | One of the Crew actions modes an organization's policy allows. |
 | Approves secret uses (switch) | Одобряет использование секретов | The computer's Settings → Devices should show the same words. |
 | Ask first | Сначала спрашивать | a Crew actions mode |
 | Asks first | Сначала спрашивает | |
+| Asks you (the other choice of that setting) | «Спрашивает вас» | |
 | audit log, audit event (sent to an organization's collector) | журнал аудита, событие аудита | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
 | Automatic review | Автоматическое ревью | a Crew actions mode |
 | Automation | Автоматизация | The Settings section; one of them is "автоматизация", feminine. |
@@ -79,6 +81,8 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | credits (X's pay-per-use credits, bought on its developer console) | кредиты | The same word as a provider's credits; «кредиты оплаты по факту» where the pay-per-use sense matters. |
 | crew | экипаж | A ship's crew; kept apart from "команда", which names a keyboard command. |
 | Crew actions | Действия экипажа | Settings → General's setting |
+| crew sections (a runbook's) | разделы для экипажа | What a runbook tells its crewmates; a list item in a merge card's runbook line. |
+| Crew use (a secret's label for Always allowed or Asks you) | Использование экипажем | |
 | crewmate | член экипажа | Masculine, plural "члены экипажа"; "его член экипажа". |
 | custom API | свой API | A connection to a model server the person adds; "Добавить свой API". |
 | decision / note (card kinds) | решение / заметка | |
@@ -109,15 +113,18 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | feedback (/feedback, to Infinitary's maker) | отзыв | "Отправить отзыв". |
 | file (to the backlog) | отложить в бэклог | "Почему её отложили в бэклог". |
 | file change service (fseventsd) | служба изменений файлов | |
+| file picker (the computer's own) | окно выбора файлов | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | отпечаток | |
 | first mate | старпом | The Russian navy's everyday word for the captain's first assistant (старший помощник); a common noun, lowercase mid-sentence ("ваш старпом"). |
 | first mate (thread author tag) | Старпом | The short author label in a card's thread. |
+| first-mate guide (a runbook's) | указания для старпома | What a runbook tells the first mate; kept apart from "руководство", the runbook itself. |
 | fold (where an iPhone Duo folds) | сгиб | |
 | folder picker (the computer's own) | окно выбора папки | What Work in a folder on my computer opens. |
 | font (Settings → Appearance) | шрифт | |
 | forget (a computer, on the phone) | забыть | Pairs with "Покинуть" for Leave. |
 | fork | форк | As GitHub's Russian docs say it. |
 | frame (a frame inside a web page) | фрейм | In the administrator guide's section on the crew's browser. |
+| From your projects (Settings, Runbooks group) | Из ваших проектов | Runbooks a repository keeps in its own `.infinitary/runbooks` folder; as the docs site's section names the group. |
 | Full access | Полный доступ | a Crew actions mode |
 | gate (what work passes before it merges) | контроль | Kept apart from "проверки" and "ревью". |
 | General (Settings section) | Основные | As macOS Russian names its General settings. |
@@ -161,6 +168,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | main message | главное сообщение | |
 | maintainers (of another project, who review a contribution) | сопровождающие | |
 | managed settings (Claude Code's) | управляемые настройки | "файл управляемых настроек". |
+| manifest (a runbook's runbook.json) | манифест | |
 | mark (a place marked on a picture or a page) | отметка | "Отметка {mark}", "изображение с отметками"; kept apart from "метка", a task's tag. |
 | Match (a computer's Infinitary to this one's) | Синхронизировать | The button; "синхронизация" in a sentence. |
 | matcher (a Claude Code hook's) | матчер | Masculine; Claude Code's matcher field, transliterated as Russian developers say it. |
@@ -181,6 +189,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Not now | Не сейчас | |
 | note (a comment pointed at part of a card) | пометка | The queued comment, "Отправить 2 пометки"; a note card stays "заметка". |
 | Notifications (the phone's Settings row) | Уведомления | Under This phone. |
+| On demand / Hard / Normal / Simple (a task's level), Difficulty | По запросу / Сложная / Обычная / Простая, Сложность | How hard the task is, agreeing with "задача"; never a reasoning word; On demand is the level the person asks for. |
 | on pace / empty (allowance verdicts) | в норме / исчерпан | "исчерпан через 2 ч", "исчерпан сейчас". |
 | Only this time (secrets approval button) | Только в этот раз | Gives the secret to one run. |
 | out of reach | вне досягаемости | Replaces offline and unreachable. |
@@ -201,7 +210,6 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | polkit authentication agent (Linux, the desktop program that asks for the password) | агент аутентификации polkit | The technical name Linux guides use; never an AI agent ("ИИ-агент"). |
 | port (a computer's SSH port) | порт | "его порт, если это не 22". |
 | PR #N | PR #N | Stays as is, in mono. |
-| Premium / Hard / Normal / Simple (a task's level), Difficulty | Премиум / Сложная / Обычная / Простая, Сложность | How hard the task is, agreeing with "задача"; never a reasoning word. |
 | preset (keyboard) | набор | "Набор сочетаний клавиш" where the sentence needs it. |
 | priority: urgent / high / normal / low (a task's) | Срочно / Высокий / Обычный / Низкий | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | project | проект | |

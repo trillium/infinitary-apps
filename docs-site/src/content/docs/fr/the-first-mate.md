@@ -15,13 +15,13 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "46c8283e108c757a"
+    "d48caadd371bf438"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
     "fb91b4ea095a405d"
   "#choosing-its-model":
-    "72df05391e84e110"
+    "1c170c380fa1cb10"
   "#keep-its-computer-on":
     "08c683de7b7b2fe4"
 title: Le second
@@ -107,6 +107,14 @@ Pour changer la touche, ou désactiver la dictée, utilisez **Dictée** dans [R�
 
 Pendant un appel, vous parlez à voix haute avec votre second, et il vous répond à voix haute.
 Il sait quelle carte est devant vous et fait ce que vous demandez, comme pour un message tapé.
+Lors d’un appel, il parcourt aussi vos cartes dès que vous le demandez : la carte suivante, précédente ou la prochaine nouvelle, une carte d’après son titre, faire défiler la carte devant vous, l’agrandir, son fil et les onglets d’une carte de tâche, et mettre la carte devant vous de côté ou ramener toutes les cartes.
+Il répond aussi pour toi à la carte au premier plan : il choisit des options, tape dans ses champs et sa zone de réponse, répond dans son fil et appuie sur un bouton en disant ses mots ; un bouton qui attend ton clic, comme une fusion, demande ton oui : ton second l'éclaire, te le relit et te demande si tu es sûr, et ne l'appuie que si tu dis oui juste après.
+Tout autre chose entre les deux, comme une autre carte qui passe au premier plan ou une carte qui change, éteint la lumière et n'appuie sur rien.
+Quelques boutons restent ton propre clic même alors : toujours autoriser ou rendre un oui permanent, une fusion qui contourne les règles de la branche, une étape que tu lances dans Terminal, garder ou apporter des secrets, et les boutons qui ouvrent les Réglages.
+Avec les modèles en direct de Gemini et Nova Sonic, qui ne marquent pas où commencent tes tours de parole, un bouton qui attend ton clic reste ton clic.
+Lors d’un appel depuis un téléphone, les boutons qui ouvrent les Réglages, vous passent le navigateur d’une tâche ou tranchent une demande de secrets attendent votre clic sur l’ordinateur.
+Une carte demandée d’après son titre passe devant où qu’elle soit, même si vous l’avez mise de côté ou qu’elle est affichée dans la carte d’une automatisation.
+Cela marche avec tous les modèles de voix en direct sauf GPT-Live, qui ne fait que parler.
 
 Choisissez d’abord un modèle de voix en direct dans Réglages → **Intelligence** → **Modèles** → **Voix en direct**.
 On y trouve les voix que vos connexions atteignent : Grok Voice avec un abonnement Grok, les modèles en direct de Gemini avec une clé Gemini que vous y ajoutez, GPT-Live et GPT-Realtime avec une [API personnalisée](/fr/subscriptions-and-quota/#custom-api) qui utilise votre clé OpenAI à `https://api.openai.com/v1`, Nova Sonic avec un compte Amazon Bedrock, et Grok Voice via OpenRouter.
@@ -163,6 +171,8 @@ Votre second répond grâce à l’un de vos abonnements.
 Pour choisir le modèle, ouvrez Réglages → Intelligence et utilisez **Modèle du second**.
 **Auto (selon les abonnements)** laisse Infinitary choisir parmi ce que proposent vos abonnements.
 Un changement s’applique la prochaine fois que votre second est inactif.
+Passer d’un modèle à un autre de votre abonnement Claude, ou entre deux de vos autres abonnements comme Codex et GitHub Copilot, garde sa conversation.
+Passer de votre abonnement Claude à un autre commence une nouvelle conversation : votre second reçoit un court résumé de ses derniers tours, et Activité indique qu’il commence une nouvelle conversation.
 
 Si vous avez deux comptes chez le même fournisseur, la ligne indique **Modèle et compte du second**, et vous pouvez aussi choisir le compte.
 Le travail de votre équipage peut privilégier un autre compte : utilisez **Privilégier pour le travail de l’équipage** dans le menu de ce compte.

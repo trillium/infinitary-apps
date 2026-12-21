@@ -134,6 +134,12 @@ function workComputer(
     withoutRunFiles?: boolean;
     /** Lists no `secret-first-run-in-place`, as a computer on an older build. */
     withoutFirstInPlace?: boolean;
+    /** Lists no `secret-use-failure`, as a computer on an older build. */
+    withoutFailure?: boolean;
+    /** Lists no `secret-always-allowed`, as a computer on an older build. */
+    withoutAlwaysAllowed?: boolean;
+    /** False where the home lists no `secret-use-failure`, so it refuses a typed reason. */
+    homeReadsFailure?: boolean;
     /** Each take answer as it crosses the work route, before that computer parses it. */
     taken?: unknown[];
     /** False where the home lists no `secret-run-files`, so it refuses a count. */
@@ -153,7 +159,9 @@ function workComputer(
     (name) =>
       (!older || name !== "secret-task-yes-elsewhere") &&
       (!options.withoutRunFiles || name !== "secret-run-files") &&
-      (!options.withoutFirstInPlace || name !== "secret-first-run-in-place"),
+      (!options.withoutFirstInPlace || name !== "secret-first-run-in-place") &&
+      (!options.withoutFailure || name !== "secret-use-failure") &&
+      (!options.withoutAlwaysAllowed || name !== "secret-always-allowed"),
   );
   const uses = usesForComputer(
     {
@@ -185,6 +193,7 @@ function workComputer(
     environment: () => ({ PATH: "/usr/bin:/bin" }),
     ...(options.homeReadsRunFiles === false ? {} : { takesFilesRemoved: () => true }),
     takesCheckedAgain: () => true,
+    takesFailure: () => options.homeReadsFailure !== false,
   });
 }
 
@@ -563,6 +572,47 @@ describe("Allow for this task on a computer that runs work", () => {
         },
       );
 
+  // Intent: INF-7917's approved plan, part 2: a failed run there carries its
+  // typed reason to the home's receipt and Use history, and neither side
+  // sends the other a field its build refuses (`secret-use-failure.md`),
+  // over every pair of builds. Only this time runs check.sh from a private
+  // copy, without the helper beside it (#505).
+  for (const computerReads of [true, false])
+    for (const homeReads of [true, false])
+      it(
+        `${computerReads && homeReads ? "carries a failed run's reason" : "sends no reason"} with ${computerReads ? "a current" : "an older"} computer and ${homeReads ? "a current" : "an older"} home`,
+        BUDGET,
+        async () => {
+          const h = home();
+          await h.settings.put(secret("deploy-key", "Deploy key"));
+          const asked: unknown[] = [];
+          const answers: unknown[] = [];
+          const there = workComputer(h, BUILD_MAC, TASK, {
+            withoutFailure: !computerReads,
+            homeReadsFailure: homeReads,
+            asked,
+            answers,
+          });
+          const f = await folder();
+          const first = await there.inject(f.use("check", ["/bin/sh", "check.sh"]));
+          expect(first.state).toBe("waiting");
+          await h.click(SECRETS_WORDS.once);
+          await h.settled(first.request);
+          const carried = computerReads && homeReads;
+          const receipt = await there.status(first.request);
+          expect(receipt).toMatchObject({ request: first.request, state: "completed" });
+          expect(receipt?.exitCode).not.toBe(0);
+          expect(receipt?.failure).toEqual(carried ? { reason: "missing-beside" } : undefined);
+          expect(JSON.stringify(asked).includes("failure")).toBe(homeReads);
+          expect(JSON.stringify(answers).includes("failure")).toBe(carried);
+          const history = (await h.settings.view()).history;
+          expect(history.find((item) => item.request === first.request)?.failure).toEqual(
+            homeReads ? { reason: "missing-beside" } : undefined,
+          );
+          expect(await f.ran()).toEqual([]);
+        },
+      );
+
   // A native program the person could change ran from a private copy before
   // INF-14684 (the captain's choice: native programs run where they are). A
   // Never saved for that run there names its earlier key, which the computer
@@ -610,10 +660,12 @@ describe("Allow for this task on a computer that runs work", () => {
     },
   );
 
-  // Intent: the plan's choice "native programs where they are" leaves the
-  // card's Always allow line as it was there: "This exact run on <computer>".
+  // Intent: the plan's choice "native programs where they are": the card of a
+  // native program there outside a project says it runs where it is; since
+  // INF-15946's plan, part 1, its Always allow line is the one that reaches
+  // any program on any of the person's computers.
   it.runIf(process.platform !== "win32")(
-    "says on that computer on the card of a native program there outside a project",
+    "says it runs where it is, and offers Always allow, on the card of a native program there outside a project",
     BUDGET,
     async () => {
       const h = home();
@@ -626,8 +678,7 @@ describe("Allow for this task on a computer that runs work", () => {
       const asked = await there.inject(f.use("native", [tool, "--release"]));
       expect(asked.state).toBe("waiting");
       const body = h.cards.at(-1)?.body ?? "";
-      expect(body).toContain(SECRET_APPROVAL_CARD_WORDS.alwaysOn(BUILD_MAC.label));
-      expect(body).not.toContain(SECRET_APPROVAL_CARD_WORDS.alwaysProject);
+      expect(body).toContain(SECRET_APPROVAL_CARD_WORDS.always);
       expect(body).toContain(SECRET_CHECKED_WORDS.inPlaceWindows);
     },
   );
@@ -675,4 +726,48 @@ describe("Allow for this task on a computer that runs work", () => {
     expect(body).toContain(SECRET_CHECKED_WORDS.inPlace);
     expect(body).not.toContain(SECRET_CHECKED_WORDS.inPlaceWindows);
   });
+});
+
+// Intent: INF-15946's plan, part 1, the captain's ask that a secret "never ask
+// the user for approval (always allow for any usage from within infinitary)":
+// a run on a computer that runs work naming only Always allowed secrets runs
+// there in place with no card, its crew is told the setting allowed it, and
+// Use history says so; a computer on an older build hears a plain allow.
+describe("A secret set to Always allowed, used on a computer that runs work", () => {
+  it(
+    "runs there in place with no card, and the crew there hears the setting allowed it",
+    BUDGET,
+    async () => {
+      const h = home();
+      await h.settings.put(secret("deploy-key", "Deploy key"));
+      await h.settings.action({ kind: "always-on", ref: "deploy-key" });
+      const there = workComputer(h, BUILD_MAC);
+      const f = await folder();
+      const run = f.use("check", ["/bin/sh", "check.sh", "--always"]);
+
+      expect(await there.check({ cwd: run.cwd, argv: [...run.argv], env: run.env })).toMatchObject({
+        decision: "allow",
+        allowedBy: "setting",
+      });
+      const cards = h.cards.length;
+      const answer = await there.inject(run);
+      expect(answer).toMatchObject({ allowedBy: "setting" });
+      expect(answer).not.toHaveProperty("privateCopy");
+      await h.settled(answer.request);
+      expect(h.cards).toHaveLength(cards);
+      // check.sh found the file beside it, so it ran where it is.
+      expect(await f.ran()).toEqual(["check --always"]);
+      expect(
+        (await h.settings.view()).history.find((item) => item.request === answer.request),
+      ).toMatchObject({ bySetting: true, computer: BUILD_MAC.label });
+
+      const older = workComputer(h, LINUX_BOX, TASK, { withoutAlwaysAllowed: true });
+      const check = await older.check({ cwd: run.cwd, argv: [...run.argv], env: run.env });
+      expect(check).toMatchObject({ decision: "allow" });
+      expect(check).not.toHaveProperty("allowedBy");
+      const plain = await older.inject(f.use("older", ["/bin/sh", "upload.sh", "--older"]));
+      expect(plain).not.toHaveProperty("allowedBy");
+      await h.settled(plain.request);
+    },
+  );
 });

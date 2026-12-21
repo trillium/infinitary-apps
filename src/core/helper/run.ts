@@ -97,6 +97,7 @@ import { hostPlatform } from "../platform";
 import { gateHomeOrder } from "../policy/localYesOrders";
 import { createManagedPolicy } from "../policy/managedPolicy";
 import { POLICY_ADDRESS_FOLDER, policyUserAgent } from "../policy/policyAddress";
+import { policyChangeRecordPath } from "../policy/policyChangeRecord";
 import { policyForHome, reportPolicy } from "../policy/reportPolicy";
 import { restClock } from "../restClock";
 import { beginRunNote } from "../runNote";
@@ -278,6 +279,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     ? Promise.resolve(options.managedPolicy)
     : createManagedPolicy({
         standIns: { policyDir },
+        changes: policyChangeRecordPath(dataDir),
         address: {
           folder: join(dataDir, POLICY_ADDRESS_FOLDER),
           userAgent: policyUserAgent(options.appVersion),
@@ -380,6 +382,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     repeat: restClock.every,
     observed: (observation, processes, started, window, cpuWindow) =>
       loadLine.observe(observation, processes, started, window, cpuWindow),
+    diskObserved: (disk) => loadLine.observeDisk(disk),
   });
   // Its git reaches where projects live through its own endpoint, which adds
   // this computer's own sign-in there (docs/forge.md, "Crew git through the
@@ -502,6 +505,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
           ...(options.keychain ? { keychain: options.keychain } : {}),
           ...(options.appVersion ? { appVersion: options.appVersion } : {}),
           homeChanges: () => link.state().homeChanges,
+          ...(options.standbyLock ? { custody: options.standbyLock.custody } : {}),
         }),
       )
       .then((held) => {
@@ -840,9 +844,10 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       );
   }
   /**
-   * The first mate started on the work this run handed over: it ends as
-   * `HandOverEnd` says, removing nothing; with its grant set aside, its
-   * background start does not start it again.
+   * The first mate started on the work this run handed over, and the
+   * move's old home heard it: it ends as `HandOverEnd` says, removing
+   * nothing; with its grant set aside, its background start does not start
+   * it again.
    */
   function endHandedOver(): void {
     handedOver = true;
@@ -942,6 +947,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
         place = homePlace(local, options.interfaces);
       }),
       () => handedOver,
+      (homeNumber) => homeMove.oldHomeHeard(homeNumber),
     ),
     // A computer that runs work is sent no pushes.
     onPush: () => {},
@@ -1073,8 +1079,10 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
         }
       }
       // A run that handed its work over is no device of any home: the old
-      // home dropping it, or the new one not knowing it, removes nothing here.
+      // home dropping it, or the new one not knowing it, removes nothing
+      // here, and an old home that dropped it asks after no arrival again.
       if (handedOver) {
+        if (state.removed) homeMove.oldHomeHeard();
         if (state.removed || state.contact !== "in-reach") handOverEnd.letGo();
         return;
       }

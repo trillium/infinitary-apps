@@ -71,7 +71,9 @@ export type LaneHold =
   | { kind: "update" }
   | { kind: "out-of-reach" }
   /** Its computer waits for its person's yes (docs/managed-policy.md, "A yes on this computer"). */
-  | { kind: "local-yes"; computer: string };
+  | { kind: "local-yes"; computer: string }
+  /** The standing directions keep it off its computer now and none they allow can take it (`WorkShape.hours_watch`). */
+  | { kind: "hours"; computer: string };
 
 /** Who issued a steer, how it arrived, and the decision behind it (R2 capture). */
 export type SteerSource = {
@@ -120,6 +122,15 @@ export const SUPERVISOR_STEER: SteerSource = {
  * rather than holding the quit.
  */
 export const QUIT_SETTLE_MS = 2_000;
+
+/**
+ * How long the retention purge waits for the sessions it let go of to close
+ * before it removes their tasks' folders (`removePurgedFolders`): a session
+ * closes once its client has exited and its record's last copy has landed.
+ * A slower session's folder goes once it closes, so the person's press
+ * waits no longer than this.
+ */
+export const PURGE_SETTLE_MS = 10_000;
 
 /** What placement reads of a task, or of one about to exist (docs/helper.md, "Runs on"). */
 export type PlacementRecord = {

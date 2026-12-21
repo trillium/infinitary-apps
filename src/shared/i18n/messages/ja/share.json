@@ -4,6 +4,7 @@
   "shareAddYourName": "名前を追加",
   "shareAuthorNote": "{name}（このカードを共有した人）",
   "shareCancel": "キャンセル",
+  "shareCardView": "カード",
   "shareClearAnchor": "外す",
   "shareClearAnchorLabel": "このメモで指し示すのをやめる",
   "shareClose": "閉じる",
@@ -42,8 +43,14 @@
   "shareNotSent": "送信できませんでした。1分後にもう一度お試しください。",
   "shareNoteLabel": "メモ",
   "shareNotePlaceholder": "メモ。リンクを知っている全員に表示されます。",
+  "shareNotesCollapse": "メモを折りたたむ",
+  "shareNotesCount": {
+    "plural": "count",
+    "other": "{count}件のメモ"
+  },
   "shareNotesFull": "このカードに残せるメモは上限に達しています。",
   "shareNotesHeading": "メモ",
+  "shareNotesShow": "メモを表示、{notes}",
   "shareNotesTab": {
     "plural": "count",
     "other": "メモ · {count}"

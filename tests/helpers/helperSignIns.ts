@@ -31,6 +31,7 @@ import { WorkDevices } from "../../src/core/placed/workDevices";
 import { SaidPolicies } from "../../src/core/policy/computerPolicies";
 import type { QuotaHttp } from "../../src/core/quota/http";
 import { ModelSlots } from "../../src/core/routing/modelSlots";
+import type { StandbyLockHost } from "../../src/core/standby/lock";
 import { openInMemoryDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { claimedPort } from "./claimedPort";
@@ -402,6 +403,8 @@ export async function joined(
     onStep?: (signInId: string, step: SignInStep) => void;
     /** The Codex CLI there; none by default, so no test starts the real one. */
     codex?: ReturnType<typeof standInCodex>;
+    /** That computer's native custody, the standby lock's; none by default, so its sign-ins stay in their files. */
+    standbyLock?: StandbyLockHost;
     /**
      * A scratch token folder there and the stand-in client that makes its tokens;
      * without it the computer adopts no token files and can add none.
@@ -536,6 +539,7 @@ export async function joined(
     log: (line) => logs.push(line),
     ...(options.gitHelper ? { gitHelper: options.gitHelper } : {}),
     ...(keychain ? { keychain } : {}),
+    ...(options.standbyLock ? { standbyLock: options.standbyLock } : {}),
     signIns: (start) => {
       held = startSignIns({
         ...start,

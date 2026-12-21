@@ -130,6 +130,7 @@ data class PhoneTask(
     val reviewOf: String? = null,
     val program: Boolean? = null,
     val workPosture: WorkPosture? = null,
+    /** Only the record's read carries it from a Mac with `board-rows-slim`; its Tasks rows send null. */
     val goal: String? = null,
     val startedAt: Double? = null,
     val moves: Map<String, PhoneMove>? = null,
@@ -331,6 +332,7 @@ data class PhoneTask(
         val title: String,
         val state: String,
         val minimized: Boolean?,
+        /** How a closed card ended, as its past card's line says it, in the app's language (`read`). */
         val ending: String?,
         val at: Double,
         /** What the card holds for the Files tab, each absent when it holds none, kept as the computer sent it. */
@@ -339,11 +341,17 @@ data class PhoneTask(
         val sounds: JsonElement?,
     ) {
         companion object {
+            /**
+             * A closed card's ending reads in the app's language from the fact the Mac saved beside its English
+             * (`endingSaid`); an older Mac's, or one this catalog cannot word, keeps the English the Mac wrote.
+             */
             fun read(value: JsonElement): CardRow {
                 val f = PhoneFields.of(value)
+                val fact = runCatching { f.objOr("endingSaid", PhoneSaid::read) }.getOrNull()
                 return CardRow(
                     f.string("id"), f.string("kind"), f.string("title"), f.string("state"), f.boolOr("minimized"),
-                    f.stringOr("ending"), f.double("at"), f.raw("files"), f.raw("pictures"), f.raw("sounds"),
+                    f.stringOr("ending")?.let { english -> fact?.let(PhoneWords::word) ?: english },
+                    f.double("at"), f.raw("files"), f.raw("pictures"), f.raw("sounds"),
                 )
             }
         }

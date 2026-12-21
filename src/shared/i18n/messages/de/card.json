@@ -248,6 +248,7 @@
   "cardConsentReaches": "Gilt für",
   "cardConsentReachesAll": "Jedes Projekt und deinen persönlichen Arbeitsbereich",
   "cardConsentReachesNamed": "Die Projekte, die er nennt",
+  "cardConsentReachesProject": "Die Anleitungen deines ersten Offiziers und die Aufgaben von {project}",
   "cardConsentReads": "Liest",
   "cardConsentReadsList": "Liest {list}",
   "cardConsentReadsNothing": "Liest nichts von dir",
@@ -268,6 +269,7 @@
   },
   "cardConsentTurnBackOn": "Du kannst ihn wieder einschalten.",
   "cardConsentTurnsOff": "Schaltet aus",
+  "cardConsentTurnsOffInProject": "Nur für die Aufgaben von {project}, solange dieser Leitfaden an ist.",
   "cardConsentUses": "Nutzt",
   "cardConsentUsesActions": {
     "plural": "count",
@@ -293,6 +295,13 @@
   "cardCrewmateSendFailed": "Diese Zeile konnte gerade nicht gesendet werden.",
   "cardCrewmateSurface": "Crewmitglied",
   "cardDecline": "Ablehnen",
+  "cardEndedClose": "Schließen",
+  "cardEndedCloseCard": "Karte schließen",
+  "cardEndedCloseRest": "Schließen · nichts darauf wartet auf dich",
+  "cardEndedLineCrewmate": "Sein Crewmitglied hat diese Karte beendet. Nichts darauf wartet auf dich.",
+  "cardEndedLineCrewmateReason": "Sein Crewmitglied hat diese Karte beendet: {reason}. Nichts darauf wartet auf dich.",
+  "cardEndedLineFirstmate": "Dein erster Offizier hat diese Karte beendet. Nichts darauf wartet auf dich.",
+  "cardEndedLineFirstmateReason": "Dein erster Offizier hat diese Karte beendet: {reason}. Nichts darauf wartet auf dich.",
   "cardEndedSettledLine": "Durch deine Antwort entschieden: {reason}. Nichts darauf wartet auf dich.",
   "cardFileInChange": "in der Änderung",
   "cardFileInFolder": "im Ordner {folder} gesichert",
@@ -330,6 +339,9 @@
   "cardFirstmateCrewOnlyTitle": "Dein erster Offizier ist zu {model} gewechselt",
   "cardGateStripHeading": "{label} lässt diesen gestoppten Aufruf einmal laufen",
   "cardGateStripNote": "Vor deinem Klick läuft nichts. Derselbe Aufruf braucht beim nächsten Mal erneut ein Ja.",
+  "cardGotIt": "Verstanden",
+  "cardGotItRest": "Verstanden · die Notiz bleibt gespeichert",
+  "cardGotItRestRecord": "Verstanden · die Notiz bleibt im Protokoll von {key}",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",
@@ -369,8 +381,35 @@
   "cardLeaveHide": "Ausblenden",
   "cardLeaveHidePanelRest": "Ausblenden · die Ansicht bleibt verfügbar",
   "cardLeaveHideRest": "Ausblenden · die Aufgabe geht weiter",
+  "cardLinkInputEmpty": "Über den Link ist noch nichts gekommen.",
+  "cardLinkInputLead": "Das haben Personen mit dem Link geschrieben. Namen sind, was sie eingegeben haben, und niemand hat sie geprüft.",
+  "cardLinkInputOpen": "Über den Link: {counts}",
+  "cardLinkInputTitle": "Über den Link",
+  "cardLinkInputVotes": "Stimmen",
+  "cardLinkNoteCount": {
+    "plural": "count",
+    "one": "{count} Notiz",
+    "other": "{count} Notizen"
+  },
+  "cardLinkNoteOnCard": "Zur ganzen Karte",
+  "cardLinkNoteOnPicture": "Zu einem Bild",
+  "cardLinkNoteOnWords": "Zu „{excerpt}“",
+  "cardLinkNoteQuote": "Eine Person mit dem Link, {who}, schrieb:",
+  "cardLinkNoteRemove": "Entfernen",
+  "cardLinkNoteRemoveFailed": "Der Teilen-Dienst war nicht erreichbar. Die Notiz wurde nicht entfernt.",
+  "cardLinkNoteUse": "In meiner Antwort verwenden",
   "cardLinkRefused": "Infinitary hat diese Adresse nicht geöffnet",
   "cardLinkRefusedDismiss": "Ausblenden",
+  "cardLinkVoteCount": {
+    "plural": "count",
+    "one": "{count} Stimme",
+    "other": "{count} Stimmen"
+  },
+  "cardLinkVotesFromLink": {
+    "plural": "count",
+    "one": "{count} Stimme über den Link",
+    "other": "{count} Stimmen über den Link"
+  },
   "cardModelAndEffort": "{model} · Denkaufwand: {level}",
   "cardModelCreditsMove": "Deinen ersten Offizier bis dahin zu {model} wechseln?",
   "cardModelCreditsOthers": "Die anderen Modelle haben noch Kontingent, und deine Nachrichten bleiben gespeichert.",
@@ -519,6 +558,7 @@
   "cardRecordYouSaid": "Du hast gesagt",
   "cardReplyHint": "noch etwas hinzuzufügen?",
   "cardRequiredActionCrewBrowser": "Im Browser der Crew erledigen",
+  "cardRequiredActionMergedApart": "{task} wurde in {project} zusammengeführt und der Rest der Arbeit in {rest}, daher wird kein einzelnes Tag alles enthalten.",
   "cardRequiredActionNothingMerged": "{task} wurde ohne Merge geschlossen, daher wird kein Tag ihre Arbeit enthalten.",
   "cardRequiredActionTagFound": "Das Tag {tag} enthält die Arbeit, auf die dieser Schritt gewartet hat.",
   "cardRequiredActionTerminalClosed": "Nichts lief: Das Terminal wurde geschlossen, bevor du Return gedrückt hast.",
@@ -618,6 +658,16 @@
     "plural": "count",
     "one": "{count} Tag",
     "other": "{count} Tage"
+  },
+  "cardShareDayCountAfterFirstWeek": {
+    "plural": "count",
+    "one": "{count} Tag, nach deiner ersten Woche",
+    "other": "{count} Tage, nach deiner ersten Woche"
+  },
+  "cardShareDayCountFrom": {
+    "plural": "count",
+    "one": "{count} Tag, ab dem {date}",
+    "other": "{count} Tage, ab dem {date}"
   },
   "cardShareDays": "Link gilt",
   "cardShareDetailCount": {

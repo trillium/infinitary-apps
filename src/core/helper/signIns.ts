@@ -26,10 +26,12 @@ import {
 } from "../codex/savedResets";
 import { signInsReport } from "../computers/signInsReport";
 import { contractChange, listsChange } from "../connection/contractChanges";
+import { sealedSignInValues } from "../forge/signInValues";
 import type { HostKeychain } from "../host";
 import { hostEnv } from "../hostEnv";
 import { OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
 import type { AuthInteractionBridge } from "../pi/piAuth";
+import type { SecretCustody } from "../secrets/custody";
 import {
   type ComputerAccounts,
   type ComputerAccountsOptions,
@@ -741,6 +743,13 @@ export async function startSignIns(options: {
   homeChanges?: () => readonly string[] | null | undefined;
   /** Stand-ins for the mint's client and environment; a test never reaches a real sign-in. */
   mints?: Partial<MintDeps>;
+  /**
+   * This computer's native custody, the standby lock's: its sign-ins' tokens
+   * are sealed under a key it keeps (docs/helper.md, "Its own sign-ins").
+   * Absent where this computer has no native store, and each file keeps its
+   * own token, as before.
+   */
+  custody?: SecretCustody;
 }): Promise<HeldSignIns> {
   let host: SignInHost | undefined;
   const version = options.appVersion ?? "0.0.0";
@@ -762,6 +771,7 @@ export async function startSignIns(options: {
     // A sign-in made or gone, or its health, is news to the home.
     onChange: () => void host?.report(),
     log: options.log,
+    ...(options.custody ? { values: sealedSignInValues(options.custody) } : {}),
   });
   const mints = accounts.tokenDir ? makeMints(accounts.tokenDir, options.mints) : undefined;
   host = new SignInHost({

@@ -75,6 +75,7 @@
   "refuseThisCardIsPlayingNoSound": "Эта карточка не воспроизводит звук",
   "refuseThisCardIsWorking": "Эта карточка ещё выполняет действие",
   "refuseThisCardTakesNoReply": "Эта карточка не принимает ответов",
+  "refuseThisCardWasNeverShared": "Этой карточкой никогда не делились по ссылке",
   "refuseThisIsTheOnlyCard": "Это единственная карточка",
   "refuseTonightIsOfferedUntil8": "«Сегодня вечером» доступно с 4:00 до 20:00",
   "refuseUpdatesAreOffInThisBuild": "В этой сборке обновления выключены"

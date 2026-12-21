@@ -4,6 +4,7 @@
   "shareAddYourName": "Добавить своё имя",
   "shareAuthorNote": "{name} (поделился этой карточкой)",
   "shareCancel": "Отменить",
+  "shareCardView": "Карточка",
   "shareClearAnchor": "Убрать",
   "shareClearAnchorLabel": "Больше не указывать на это пометкой",
   "shareClose": "Закрыть",
@@ -42,8 +43,17 @@
   "shareNotSent": "Не получилось отправить. Повторите попытку через минуту.",
   "shareNoteLabel": "Ваша пометка",
   "shareNotePlaceholder": "Ваша пометка. Её увидят все, у кого есть ссылка.",
+  "shareNotesCollapse": "Свернуть пометки",
+  "shareNotesCount": {
+    "plural": "count",
+    "one": "{count} пометка",
+    "few": "{count} пометки",
+    "many": "{count} пометок",
+    "other": "{count} пометки"
+  },
   "shareNotesFull": "В этой карточке уже столько пометок, сколько она вмещает.",
   "shareNotesHeading": "Пометки",
+  "shareNotesShow": "Показать пометки, {notes}",
   "shareNotesTab": {
     "plural": "count",
     "one": "Пометки · {count}",

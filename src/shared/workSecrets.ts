@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { secretStateSchema } from "./secrets";
+import { secretUseFailureSchema } from "./secretUseFailure";
 
 /**
  * The shapes a computer that runs work and its home exchange for a task's
@@ -72,6 +73,8 @@ export const placedSecretReceiptSchema = z.strictObject({
   filesRemoved: z.number().int().positive().optional(),
   /** Why an unavailable use asked nothing, to a computer listing `secret-use-confirmation`. */
   reason: z.literal("confirmation").optional(),
+  /** Why the run failed, from the closed list, to a computer listing `secret-use-failure`. */
+  failure: secretUseFailureSchema.optional(),
 });
 
 /**
@@ -100,15 +103,19 @@ export const placedSecretUseInputSchema = z.discriminatedUnion("op", [
     op: z.literal("ended"),
     request: z.string().min(1),
     result: z.union([
-      // `filesRemoved` only to a home listing `secret-run-files`.
+      // `filesRemoved` only to a home listing `secret-run-files`; `failure`
+      // and `notStarted` only to one listing `secret-use-failure`.
       z.strictObject({
         exitCode: z.number().int(),
         filesRemoved: z.number().int().positive().optional(),
+        failure: secretUseFailureSchema.optional(),
       }),
       z.strictObject({
         signal: z.string(),
         filesRemoved: z.number().int().positive().optional(),
+        failure: secretUseFailureSchema.optional(),
       }),
+      z.strictObject({ notStarted: z.enum(["ENOENT", "EACCES", "ENOEXEC", "other"]) }),
       z.strictObject({ outcome: z.enum(["changed", "undeliverable", "failed", "lost"]) }),
     ]),
   }),
@@ -128,6 +135,11 @@ export const placedSecretUseAnswerSchema = z.union([
          * it is, only to a computer listing `secret-first-run-in-place`.
          */
         firstInPlace: z.literal(true).optional(),
+        /**
+         * Every secret it names is set to Always allowed, so it runs with no
+         * card, only to a computer listing `secret-always-allowed`.
+         */
+        allowedBy: z.literal("setting").optional(),
       }),
     ]),
   }),
@@ -139,6 +151,11 @@ export const placedSecretUseAnswerSchema = z.union([
      * only to a computer listing `secret-task-yes-elsewhere`.
      */
     inPlace: z.literal(true).optional(),
+    /**
+     * Every secret it names is set to Always allowed, so it runs with no
+     * card, only to a computer listing `secret-always-allowed`.
+     */
+    allowedBy: z.literal("setting").optional(),
   }),
   z.strictObject({ ok: z.literal(true) }),
 ]);

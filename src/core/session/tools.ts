@@ -742,6 +742,13 @@ export type BoundTool<N extends string = string, T extends TObject = TObject> = 
    */
   prepareArguments?: (args: Record<string, unknown>) => Record<string, unknown>;
   run: ToolRun;
+  /**
+   * Words a schema refusal adds, by top-level parameter, when the check
+   * refuses that parameter: what its value is for and what to send instead,
+   * which its type alone cannot say. They reach the model only on a refusal,
+   * so the served schema and its fixed context stay as they are.
+   */
+  refusalHints?: Readonly<Record<string, string>>;
 };
 
 export type ToolCallOf<Tool> = Tool extends { name: infer N; parameters: infer T extends TObject }
@@ -759,6 +766,7 @@ export function boundTool<const N extends string, T extends TObject>(spec: {
   parameters: T;
   prepareArguments?: (args: Record<string, unknown>) => Record<string, unknown>;
   run: (params: Static<T>, signal?: AbortSignal) => ToolOutput | Promise<ToolOutput>;
+  refusalHints?: Readonly<Record<string, string>>;
 }): BoundTool<N, T> {
   return {
     name: spec.name,
@@ -766,6 +774,7 @@ export function boundTool<const N extends string, T extends TObject>(spec: {
     description: spec.description,
     parameters: spec.parameters,
     ...(spec.prepareArguments ? { prepareArguments: spec.prepareArguments } : {}),
+    ...(spec.refusalHints ? { refusalHints: spec.refusalHints } : {}),
     run: async (params, signal) => {
       try {
         return await (signal === undefined

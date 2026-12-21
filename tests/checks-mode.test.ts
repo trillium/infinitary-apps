@@ -154,9 +154,10 @@ describe("where the heavy checks run", () => {
   // changes: one tracked file of each kind in each top folder.
   it("hands Biome every changed file the full lint would check", () => {
     const sample = new Map<string, string>();
-    // The repository's file list outgrows Node's 1 MiB default buffer, which the branch check's Linux run hit (ENOBUFS).
-    const tracked = execFileSync("git", ["ls-files"], { encoding: "utf8", maxBuffer: MAX_BUFFER });
-    for (const file of tracked.split("\n")) {
+    for (const file of execFileSync("git", ["ls-files"], {
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
+    }).split("\n")) {
       const kind = `${file.includes("/") ? file.split("/")[0] : "."} ${extname(file)}`;
       if (file && !sample.has(kind)) sample.set(kind, file);
     }

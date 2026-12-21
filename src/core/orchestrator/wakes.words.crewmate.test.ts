@@ -62,7 +62,7 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
         },
       },
       words:
-        "Host handoff from INF-2761 at 4be7c1d90a2f: The committed repair is ready.\nRead the builder's changed head, evidence revision or validation state assigned to this turn, and the captain's newest answer on your Review finding card in the history. When nothing changed since your last verdict and no answer of the captain's is new, this is the builder's answer to your findings at the same version, such as a dispute or a fix only the first mate can route: judge it and record a typed review at this head, keeping each finding the answer leaves open and dropping one it settles. A finding you keep that this answer disputes, or says it cannot make, becomes an ask-user finding for the captain, never the same auto-fix again. A code pass already recorded at this head makes this a proof read only. A finding you settled without asking that the builder's report disputes becomes an ask-user finding in your review. Read only the difference after an earlier code pass. The review history carries the captain's latest decisions. Report your typed review; the host delivers it directly to the builder. Escalate only a decision or a handoff you cannot complete. The project's instructions, a check that asks for a person and the captain's words come before this handoff: when one says to pause or ask before it goes on, go no further and report with stop, why naming that instruction, check or words and until naming what starts it again.",
+        "Host handoff from INF-2761 at 4be7c1d90a2f: The committed repair is ready.\nRead the builder's changed head, evidence revision or validation state assigned to this turn, and the captain's newest answer on your Review finding card in the history. When nothing changed since your last verdict and no answer of the captain's is new, this is the builder's answer to your findings at the same version, such as a dispute or a fix only the first mate can route: judge it and record a typed review at this head, keeping each finding the answer leaves open and dropping one it settles. A finding you keep that this answer disputes, or says it cannot make, becomes an ask-user finding for the captain, never the same auto-fix again: the host refuses a review that keeps as auto-fix a finding id it already sent the builder at this version, unless the captain answered or replied under your card since, so record that finding as ask-user or drop it if the answer settles it; a finding with a new id still goes to the builder as a fix. A code pass already recorded at this head makes this a proof read only. A finding you settled without asking that the builder's report disputes becomes an ask-user finding in your review. Read only the difference after an earlier code pass. The review history carries the captain's latest decisions. Report your typed review; the host delivers it directly to the builder. Escalate only a decision or a handoff you cannot complete. The project's instructions, a check that asks for a person and the captain's words come before this handoff: when one says to pause or ask before it goes on, go no further and report with stop, why naming that instruction, check or words and until naming what starts it again.",
     },
     {
       // INF-4338: the captain's choice on the reviewer's own card reaches the
@@ -319,6 +319,58 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
       wake: { facts: { kind: "work-handed-over", running: true } },
       words:
         "Your first mate moved to the computer your task already ran on and took over the work that computer ran for it. Your conversation reopened here as it was. Your working copy stays at the same path, and your evidence, your card bodies and your handed files were moved into the folders your instructions name now. Paths in your earlier messages that name your task's folders name the old ones, so use the ones your instructions name now. Your turn was under way when the work was handed over, and it stopped where nothing was lost: read your task's record, then carry on from where it stopped.",
+    },
+  ],
+  // INF-15034: every end of a task's move, naming what left the line for it and where the task runs now.
+  "computer-move-ended": [
+    {
+      name: "landed with one run that left the line",
+      wake: {
+        facts: {
+          kind: "computer-move-ended",
+          computer: "Mac mini",
+          runs: [{ processors: 4, memoryMib: 8192 }],
+          goesOn: true,
+        },
+      },
+      words:
+        "Your task moved to Mac mini and runs there now. A heavy run that waited in line when the move began kept its place: 4 processors and 8192 MiB. Run the same command again with the same processors and memory, and it rejoins Mac mini's line at its place, its wait counted from when it first joined; a run with other processors or memory joins at the back. Carry on with your task from where its record shows it stands.",
+    },
+    {
+      name: "landed with nothing in line, in the backlog",
+      wake: { facts: { kind: "computer-move-ended", computer: "Mac mini", runs: [] } },
+      words:
+        "Your task moved to Mac mini and runs there now. None of its heavy runs left the line for the move.",
+    },
+    {
+      name: "failed with two runs that left the line",
+      wake: {
+        facts: {
+          kind: "computer-move-ended",
+          computer: "MacBook Pro",
+          stayed: { to: "Mac mini", reason: "Mac mini could not open the working copy." },
+          runs: [
+            { processors: 1, memoryMib: 64 },
+            { processors: 2, memoryMib: 4096 },
+          ],
+          goesOn: true,
+        },
+      },
+      words:
+        "Your task's move to Mac mini did not finish: Mac mini could not open the working copy. It stays on MacBook Pro, with its work and conversation. 2 heavy runs that waited in line when the move began kept their places: 1 processor and 64 MiB; 2 processors and 4096 MiB. Run the same command again with the same processors and memory, and it rejoins MacBook Pro's line at its place, its wait counted from when it first joined; a run with other processors or memory joins at the back. Carry on with your task from where its record shows it stands.",
+    },
+    {
+      name: "called off while stopped",
+      wake: {
+        facts: {
+          kind: "computer-move-ended",
+          computer: "MacBook Pro",
+          stayed: { to: "Mac mini" },
+          runs: [],
+        },
+      },
+      words:
+        "Your task's move to Mac mini was called off. It stays on MacBook Pro, with its work and conversation. None of its heavy runs left the line for the move.",
     },
   ],
   "task-policies-changed": [

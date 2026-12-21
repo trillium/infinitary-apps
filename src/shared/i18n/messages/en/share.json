@@ -4,6 +4,7 @@
   "shareAddYourName": "Add your name",
   "shareAuthorNote": "{name} (shared this card)",
   "shareCancel": "Cancel",
+  "shareCardView": "Card",
   "shareClearAnchor": "Remove",
   "shareClearAnchorLabel": "Stop pointing this note at it",
   "shareClose": "Close",
@@ -42,8 +43,15 @@
   "shareNotSent": "That did not go through. Try again in a minute.",
   "shareNoteLabel": "Your note",
   "shareNotePlaceholder": "Your note. Everyone with the link sees it.",
+  "shareNotesCollapse": "Collapse notes",
+  "shareNotesCount": {
+    "plural": "count",
+    "one": "{count} note",
+    "other": "{count} notes"
+  },
   "shareNotesFull": "This card holds as many notes as it can.",
   "shareNotesHeading": "Notes",
+  "shareNotesShow": "Show notes, {notes}",
   "shareNotesTab": {
     "plural": "count",
     "one": "Notes · {count}",

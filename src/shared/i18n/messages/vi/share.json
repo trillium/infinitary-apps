@@ -4,6 +4,7 @@
   "shareAddYourName": "Thêm tên của bạn",
   "shareAuthorNote": "{name} (người chia sẻ thẻ này)",
   "shareCancel": "Hủy",
+  "shareCardView": "Thẻ",
   "shareClearAnchor": "Gỡ",
   "shareClearAnchorLabel": "Ngừng để ghi chú này chỉ vào đó",
   "shareClose": "Đóng",
@@ -42,8 +43,14 @@
   "shareNotSent": "Chưa gửi được. Hãy thử lại sau một phút.",
   "shareNoteLabel": "Ghi chú của bạn",
   "shareNotePlaceholder": "Ghi chú của bạn. Mọi người có liên kết đều thấy.",
+  "shareNotesCollapse": "Thu gọn ghi chú",
+  "shareNotesCount": {
+    "plural": "count",
+    "other": "{count} ghi chú"
+  },
   "shareNotesFull": "Thẻ này đã chứa tối đa số ghi chú.",
   "shareNotesHeading": "Ghi chú",
+  "shareNotesShow": "Hiện ghi chú, {notes}",
   "shareNotesTab": {
     "plural": "count",
     "other": "Ghi chú · {count}"

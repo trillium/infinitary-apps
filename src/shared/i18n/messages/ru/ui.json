@@ -1,5 +1,6 @@
 {
   "uiButtonPending": "Выполняется…",
+  "uiCallArmed": "Ждёт вашего согласия",
   "uiCallConnecting": "Соединение…",
   "uiCallControls": "Звонок со старпомом",
   "uiCallEnd": "Завершить звонок",
@@ -18,6 +19,7 @@
   "uiCardFindPrevious": "Предыдущее совпадение",
   "uiCardKindAttention": "Внимание",
   "uiCardKindDecision": "Решение",
+  "uiCardKindEnded": "Завершена",
   "uiCardKindNote": "Заметка",
   "uiCardKindTask": "Задача",
   "uiCardListAside": {
@@ -116,7 +118,7 @@
   "uiSlotHigh": "Сложная",
   "uiSlotLow": "Простая",
   "uiSlotMedium": "Обычная",
-  "uiSlotPremium": "Премиум",
+  "uiSlotPremium": "По запросу",
   "uiSnoozeHour": "1 час",
   "uiSnoozeMenuLabel": "Отложить карточку до",
   "uiSnoozeTomorrow": "Завтра",
@@ -174,6 +176,7 @@
   "uiTaskPriorityNormal": "Обычный",
   "uiTaskPriorityUrgent": "Срочно",
   "uiTaskResourceRun": "Запуск",
+  "uiTaskResourceRunDisk": "ждёт места на диске · свободно: {space} ГБ",
   "uiTaskResourceRunFree": {
     "plural": "processors",
     "one": "первый в очереди · свободно: {processors} процессор и {memory} ГБ",

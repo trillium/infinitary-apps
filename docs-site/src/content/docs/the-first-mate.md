@@ -82,6 +82,15 @@ To change the key, or turn dictation off, use **Dictation** in [Settings → Gen
 
 On a call you talk with your first mate out loud, and it answers out loud.
 It knows which card is in front of you and does what you ask, as it would for a typed message.
+On a call, it also moves through your cards the moment you ask: the next, previous or next new card, a card by its title, scrolling the card in front, maximizing it, its thread and a task card's tabs, and putting the card in front aside or bringing every card back.
+It also answers the card in front for you: it picks options, types into its fields and reply box, replies in its thread, and presses a button, saying the button's words as it does.
+A button that waits for your click, such as a merge, needs your yes: your first mate lights the button, reads it back and asks if you are sure, and presses it only when you say yes next.
+Anything else in between, such as another card coming to the front or the card changing, puts the light out and presses nothing.
+A few buttons stay your own click even then: **Always allow**, **Yes, make it standing**, a merge past the branch rules, a step you run in Terminal, keeping or bringing secrets, and buttons that open Settings.
+On a call from a phone, buttons that open Settings, hand you a task's browser or decide a request for secrets wait for your click on your computer.
+With Gemini's live models and Nova Sonic, which do not mark where your turns start, a button that waits for your click stays your click.
+A card you name by its title comes to the front wherever it is, even when you put it aside or it is shown inside an automation's card.
+This works with every live voice model but GPT-Live, which only talks.
 
 First pick a live voice model in Settings → **Intelligence** → **Models** → **Live voice**.
 It lists the voices your sign-ins reach: Grok Voice with a Grok subscription, Gemini's live models with a Gemini key you add there, GPT-Live and GPT-Realtime with a [custom API](/subscriptions-and-quota/#custom-api) that uses your OpenAI key at `https://api.openai.com/v1`, Nova Sonic with an Amazon Bedrock account, and Grok Voice through OpenRouter.
@@ -138,6 +147,8 @@ Your first mate answers through one of your subscriptions.
 To choose which model, open Settings → Intelligence and use **First mate model**.
 **Auto (from subscriptions)** lets Infinitary pick from what your subscriptions offer.
 A change applies the next time your first mate is idle.
+Moving between two models of your Claude subscription, or between two of your other subscriptions such as Codex and GitHub Copilot, keeps its conversation.
+Moving between your Claude subscription and another one starts a new conversation there: your first mate gets a short summary of its last few turns, and the Activity panel says it starts a new conversation.
 
 If you have two accounts with the same provider, the row reads **First mate model and account**, and you can pick the account too.
 Your crew's work can prefer another account: use **Prefer for crew work** in that account's menu.

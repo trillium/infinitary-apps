@@ -12,6 +12,7 @@ import { automationLines } from "./automationActions";
 import { batchLines } from "./batchActions";
 import { budgetLines } from "./budgetActions";
 import { shortCommit } from "./buildIdentity";
+import { cardMoveLines } from "./cardMoveActions";
 import { cardPressLines } from "./cardPressActions";
 import { type AppCostLimitView, costLimitSchema, formatUsd } from "./costLimit";
 import { crewActionsLines } from "./crewActionsActions";
@@ -79,6 +80,7 @@ import {
   runsHereOnly,
   runsOnSaid,
 } from "./repos";
+import { type RunbookView, runbooksForFirstmate } from "./runbooks";
 import { savedResetLines } from "./savedResetActions";
 import { settingsActs } from "./settingsActs";
 import { costLimitValue, enabledValue, fontsValue, panelsSwitchValue } from "./settingValues";
@@ -94,6 +96,7 @@ import { withOptional } from "./withOptional";
 import { wordsActLines } from "./wordsActions";
 import { WORDS_ARRIVAL_ONLY, WORDS_STAY_YOURS, type WordsPassed } from "./wordsAuthority";
 import { wordsSettingsLines } from "./wordsSettingsActions";
+import { commitSchema } from "./workIdentity";
 import { signInsUnansweredInEnglish, workSetupWordsInEnglish } from "./workSetupWords";
 
 export type { ActionLine, ActionTier, HandoverOffer };
@@ -109,7 +112,8 @@ export function integrationSignInValue(
   channel: CoreInvokeChannel,
   args: readonly unknown[],
 ): { kind?: IntegrationKind; host?: string } {
-  if (channel === "inf:integrations:sign-in") return { kind: args[0] as IntegrationKind };
+  if (channel === "inf:integrations:sign-in" || channel === "inf:integrations:other-account")
+    return { kind: args[0] as IntegrationKind };
   if (channel === "inf:forges:sign-in") {
     const host = String(args[0]);
     if (host === INTEGRATIONS_SIGN_IN_HOST) return { kind: "github" };
@@ -293,7 +297,7 @@ const actionLines = {
     current: "inf:repos:list",
     value: z.strictObject({
       repoId: z.string().min(1),
-      commit: z.string().regex(/^[0-9a-f]{40}$/),
+      commit: commitSchema,
     }),
     // i18n-exempt: served to the first mate, a model, never shown
     line: "A change to a repository's .infinitary/settings.json that the captain did not merge applies only after their Apply in Settings.",
@@ -897,18 +901,6 @@ const actionLines = {
     "yours",
     "An ask-first project's merge stays yours on its merge card.",
   ),
-  "show-card": {
-    area: "general",
-    tier: "asked",
-    change: "inf:cards:show",
-    current: "inf:app:healthcheck",
-    value: z.strictObject({ cardId: z.string().trim().min(1).max(128) }),
-    line: "Bring a card forward when the captain asks to show or revisit it. A minimized open card returns to the stack; a closed card is read-only. Read cardId from open cards or resolution.card.id in tasks by key. It makes no new card and runs nothing. Never minimize a card yourself.",
-    alwaysTrail: true,
-    toRequest: (v) => [v.cardId],
-    readValue: () => ({}),
-    done: (v) => `showed the earlier card "${v.title}"`,
-  },
   "show-whats-new": {
     area: "general",
     tier: "asked",
@@ -1421,7 +1413,7 @@ const actionLines = {
     value: z.strictObject({ id: z.string(), enabled: z.boolean() }),
     line: "Turn a named runbook on or off when asked. Read the available names and ids first.",
     toRequest: (v) => [v.id, v.enabled],
-    readValue: (current) => ({ runbooks: current }),
+    readValue: (current) => ({ runbooks: runbooksForFirstmate(current as RunbookView[]) }),
     done: (v) =>
       `${v.name} ${v.enabled ? "on" : "off"}${v.replacement ? `; ${v.replacement} off` : ""}`,
   },
@@ -1433,7 +1425,7 @@ const actionLines = {
     value: z.strictObject({ id: z.string(), copyId: z.string(), name: z.string().min(1) }),
     line: "Copy a built-in runbook into the personal workspace when asked. Choose an unused copyId and a name. The copy starts off and its path is returned in the runbooks list. Edit its files there; turning it on with runbook turns the named built-in off. To restore ours, turn the copy off and ours on.",
     toRequest: (v) => [v.id, v.copyId, v.name],
-    readValue: (current) => ({ runbooks: current }),
+    readValue: (current) => ({ runbooks: runbooksForFirstmate(current as RunbookView[]) }),
     done: (v) =>
       `copied ${v.source} as ${v.name} in your personal workspace; off until you turn it on`,
   },
@@ -1501,6 +1493,7 @@ const actionLines = {
   ...accountUseWhenLines,
   ...handoverLines,
   ...showLines,
+  ...cardMoveLines,
   ...summaryPointLines,
   ...crewActionsLines,
   ...crewSimpleOnlyLines,

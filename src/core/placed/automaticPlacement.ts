@@ -57,6 +57,7 @@ import {
   quarterHourOf,
 } from "./computerChoice";
 import type { ComputerResourceFeed } from "./computerResourceFeed";
+import type { HoursEndComputer } from "./hoursEnd";
 import { withoutSignIn } from "./placedCopies";
 import { readPlacementFacts } from "./placementFacts";
 import { resourceCapacity } from "./resourceCapacity";
@@ -575,10 +576,12 @@ export class AutomaticPlacement {
         const continued = current && !existing ? this.continuedOn(current) : undefined;
         const basis = continued?.task;
         const basisComputer = continued ? { computerId: continued.computerId } : undefined;
+        const approvedBaseReaders = this.approvedBaseReaders(current);
         const decision = evaluatePlacement({
           requirements,
           candidates,
           ...(basisComputer ? { basisComputer } : {}),
+          ...(approvedBaseReaders ? { approvedBaseReaders } : {}),
           reservations: pending.flatMap((task) =>
             task.placement
               ? [
@@ -787,8 +790,51 @@ export class AutomaticPlacement {
       // The readings are read again: a pick is checked against fresh facts.
       return this.choose(record, repo, prompt, shape, options);
     }
-    if (result && "computerId" in result) this.picks.delete(record.id);
+    if (result && "computerId" in result) {
+      // An answer that moves with the clock or with who uses a computer is
+      // watched once the task runs, so the end of a direction's hours reaches
+      // it (`HoursEnd`); a captain's Start now is never held for the hours.
+      const depends = this.picks.get(record.id)?.depends;
+      if (
+        allowed &&
+        !options.captainStart &&
+        (depends?.clock || depends?.someone) &&
+        !this.options.tasks.get(record.id)?.shape?.hours_watch
+      )
+        this.options.tasks.placement.setHoursWatch(record.id, { watched: true });
+      this.picks.delete(record.id);
+    }
     return result;
+  }
+
+  /**
+   * Every computer that takes work, this one first, as the question about
+   * the end of a direction's hours names them (`HoursEnd`): its name and
+   * whether someone is using it now, by its fresh reading.
+   */
+  hoursComputers(): HoursEndComputer[] {
+    const live = this.options.resources.snapshot().computers;
+    const using = (computerId: string | null) => {
+      const now = usingOf(live, computerId);
+      return now === undefined ? {} : { using: now };
+    };
+    return [
+      {
+        computerId: null,
+        name: this.options.homeName?.() ?? HERE.This,
+        here: true,
+        ...using(null),
+      },
+      ...this.options
+        .devices()
+        .filter(deviceTakesWork)
+        .map((device) => ({
+          computerId: device.id,
+          name: deviceLabel(device),
+          here: false,
+          ...using(device.id),
+        })),
+    ];
   }
 
   /** Whether someone uses each computer now, by its fresh reading, as one comparable text. */
@@ -803,7 +849,8 @@ export class AutomaticPlacement {
   /**
    * The computers the decision model chooses among: each that can run the
    * task apart from room and which computer serves the better model, and
-   * each out of reach that last said it runs a system the task allows.
+   * each out of reach that last said it runs a system the task allows and
+   * is not bound elsewhere.
    */
   private choices(
     record: TaskRecord,
@@ -811,9 +858,12 @@ export class AutomaticPlacement {
     computers: readonly { computerId: string | null; name: string; system?: string }[],
     candidates: readonly PlacementCandidate[],
   ): ComputerChoiceComputer[] {
+    const current = this.options.tasks.get(record.id);
+    const approvedBaseReaders = this.approvedBaseReaders(current);
     const decision = evaluatePlacement({
       requirements,
       candidates,
+      ...(approvedBaseReaders ? { approvedBaseReaders } : {}),
       reservations: this.options.tasks.placement.pendingPlacements().flatMap((task) =>
         task.placement
           ? [
@@ -826,7 +876,6 @@ export class AutomaticPlacement {
           : [],
       ),
     });
-    const current = this.options.tasks.get(record.id);
     const continued = current ? this.continuedOn(current) : undefined;
     const live = this.options.resources.snapshot().computers;
     const using = new Map(
@@ -860,10 +909,24 @@ export class AutomaticPlacement {
       }
       const away =
         row.rejections.includes("out-of-reach") &&
+        !row.rejections.includes("bound-elsewhere") &&
         computer.system !== undefined &&
         requirements.systems.some((system) => system === computer.system);
       return away ? [{ ...base, status: "away" }] : [];
     });
+  }
+
+  /**
+   * The computers whose start can read the approved version this task
+   * starts on (`TaskGraph.approvedBase`); undefined when it starts on none.
+   * This computer fetches that version from its pushed branch
+   * (`WorkspaceService.approvedBaseAt`), while a computer that runs work
+   * reads it only from the working copy it holds, by the earlier part's
+   * recorded computer (`CrewStarts.placedApprovedBase`).
+   */
+  private approvedBaseReaders(current: TaskRecord | undefined): (string | null)[] | undefined {
+    const approved = current ? this.options.tasks.graph.approvedBase(current) : undefined;
+    return approved ? [null, approved.task.deviceId ?? null] : undefined;
   }
 
   /**

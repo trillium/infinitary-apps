@@ -1,5 +1,6 @@
 {
   "uiButtonPending": "Wird ausgeführt ...",
+  "uiCallArmed": "Wartet auf deine Zustimmung",
   "uiCallConnecting": "Verbindet …",
   "uiCallControls": "Anruf mit deinem ersten Offizier",
   "uiCallEnd": "Anruf beenden",
@@ -18,6 +19,7 @@
   "uiCardFindPrevious": "Vorheriger Treffer",
   "uiCardKindAttention": "Achtung",
   "uiCardKindDecision": "Entscheidung",
+  "uiCardKindEnded": "Beendet",
   "uiCardKindNote": "Notiz",
   "uiCardKindTask": "Aufgabe",
   "uiCardListAside": {
@@ -110,7 +112,7 @@
   "uiSlotHigh": "Schwer",
   "uiSlotLow": "Einfach",
   "uiSlotMedium": "Normal",
-  "uiSlotPremium": "Premium",
+  "uiSlotPremium": "Auf Abruf",
   "uiSnoozeHour": "1 Stunde",
   "uiSnoozeMenuLabel": "Karte zurückstellen bis",
   "uiSnoozeTomorrow": "Morgen",
@@ -162,6 +164,7 @@
   "uiTaskPriorityNormal": "Normal",
   "uiTaskPriorityUrgent": "Dringend",
   "uiTaskResourceRun": "Lauf",
+  "uiTaskResourceRunDisk": "wartet auf Speicherplatz · {space} GB frei",
   "uiTaskResourceRunFree": {
     "plural": "processors",
     "one": "als Nächster an der Reihe · {processors} Prozessor und {memory} GB frei",

@@ -15,13 +15,13 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "46c8283e108c757a"
+    "d48caadd371bf438"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
     "fb91b4ea095a405d"
   "#choosing-its-model":
-    "72df05391e84e110"
+    "1c170c380fa1cb10"
   "#keep-its-computer-on":
     "08c683de7b7b2fe4"
 title: Der erste Offizier
@@ -107,6 +107,14 @@ Um die Taste zu ändern oder das Diktat auszuschalten, nutz **Diktat** unter [Ei
 
 Bei einem Anruf sprichst du laut mit deinem ersten Offizier, und er antwortet laut.
 Er weiß, welche Karte vor dir liegt, und tut, worum du ihn bittest, wie bei einer getippten Nachricht.
+Bei einem Anruf blättert er außerdem sofort durch deine Karten, sobald du darum bittest: die nächste, vorherige oder nächste neue Karte, eine Karte nach ihrem Titel, die Karte vor dir scrollen, sie maximieren, ihren Verlauf und die Tabs einer Aufgabenkarte, und die Karte vor dir beiseitelegen oder alle Karten zurückholen.
+Es beantwortet auch die Karte vorne für dich: Es wählt Optionen, tippt in ihre Felder und ihr Antwortfeld, antwortet in ihrem Verlauf und drückt eine Schaltfläche, deren Worte es dabei sagt; eine Schaltfläche, die auf deinen Klick wartet, etwa ein Merge, braucht dein Ja: Dein erster Offizier hebt sie hervor, liest sie dir vor und fragt, ob du sicher bist, und drückt sie erst, wenn du als Nächstes Ja sagst.
+Alles andere dazwischen, etwa eine andere Karte vorne oder eine geänderte Karte, löscht die Hervorhebung und drückt nichts.
+Einige Schaltflächen bleiben auch dann dein eigener Klick: immer erlauben oder ein Ja dauerhaft machen, ein Merge an den Branch-Regeln vorbei, ein Schritt, den du im Terminal ausführst, Geheimnisse speichern oder hereinholen und Schaltflächen, die die Einstellungen öffnen.
+Mit den Live-Modellen von Gemini und Nova Sonic, die nicht markieren, wo deine Redebeiträge beginnen, bleibt eine Schaltfläche, die auf deinen Klick wartet, dein Klick.
+Bei einem Anruf vom Telefon warten Schaltflächen, die die Einstellungen öffnen, dir den Browser einer Aufgabe übergeben oder über eine Anfrage zu Geheimnissen entscheiden, auf deinen Klick am Computer.
+Eine Karte, die du nach ihrem Titel nennst, kommt nach vorn, wo immer sie ist, auch wenn du sie beiseitegelegt hast oder sie in der Karte einer Automatisierung gezeigt wird.
+Das klappt mit jedem Live-Sprachmodell außer GPT-Live, das nur spricht.
 
 Wähl zuerst ein Live-Sprachmodell unter Einstellungen → **Intelligenz** → **Modelle** → **Live-Sprache**.
 Dort stehen die Stimmen, die deine Anmeldungen erreichen: Grok Voice mit einem Grok-Abo, die Live-Modelle von Gemini mit einem Gemini-Schlüssel, den du dort hinzufügst, GPT-Live und GPT-Realtime mit einer [eigenen API](/de/subscriptions-and-quota/#custom-api), die deinen OpenAI-Schlüssel unter `https://api.openai.com/v1` nutzt, Nova Sonic mit einem Amazon-Bedrock-Konto und Grok Voice über OpenRouter.
@@ -163,6 +171,8 @@ Dein erster Offizier antwortet über eines deiner Abos.
 Um das Modell zu wählen, öffne Einstellungen → Intelligenz und nutz **Modell des ersten Offiziers**.
 **Automatisch (aus den Abos)** lässt Infinitary aus dem wählen, was deine Abos bieten.
 Eine Änderung gilt, sobald dein erster Offizier das nächste Mal untätig ist.
+Ein Wechsel zwischen zwei Modellen deines Claude-Abos oder zwischen zwei deiner anderen Abos, etwa Codex und GitHub Copilot, behält die Unterhaltung bei.
+Ein Wechsel zwischen deinem Claude-Abo und einem anderen beginnt dort eine neue Unterhaltung: Dein erster Offizier bekommt eine kurze Zusammenfassung seiner letzten Durchgänge, und die Aktivität sagt, dass er eine neue Unterhaltung beginnt.
 
 Hast du zwei Konten beim selben Anbieter, heißt die Zeile **Modell und Konto des ersten Offiziers**, und du kannst auch das Konto wählen.
 Die Arbeit deiner Crew kann ein anderes Konto bevorzugen: Nutz **Für Crew-Arbeit bevorzugen** im Menü dieses Kontos.

@@ -121,6 +121,19 @@ export function abstentionOf(question: DecisionQuestion): string {
 }
 
 /**
+ * How an adapter's word is recorded. A question that offers its abstention
+ * as an option of its own (`explicitAbstention`) takes that word as an
+ * answer, as a native model's confident choice of it is: unclear evidence is
+ * then a finding, not a model declining. Otherwise the word is an abstention.
+ */
+export function adaptedOutcome(
+  question: DecisionQuestion,
+  value: string,
+): DecisionAnswer["outcome"] {
+  return value === question.abstain && !question.explicitAbstention ? "abstained" : "answered";
+}
+
+/**
  * The words the ADAPTER may answer with: the declared options plus the
  * abstention. A native model never sees the abstention - so its own
  * distribution is over the real options - but a chat model has no
@@ -267,6 +280,32 @@ export function parseOption(answer: string, options: readonly string[]): string 
 }
 
 /**
+ * A reasoned reply's answer: its last line with words, read only when it is
+ * one option alone, after an optional label such as "Answer:" and with
+ * Markdown emphasis dropped. A stray line with no words after the answer,
+ * such as a closing tag, is passed over; the reasoning above the answer line
+ * is never read. A last line still reasoning, as in a reply cut short, reads
+ * as nothing even when it names one option: "so it is not none" is no answer.
+ */
+export function reasonedOption(text: string, options: readonly string[]): string | undefined {
+  const lines = text
+    .split("\n")
+    .map((line) => line.trim().replace(/^[*_`]+|[*_`.]+$/g, ""))
+    .filter((line) => /[A-Za-z]/.test(line.replace(/<[^>]*>/g, "")));
+  const last = lines.at(-1);
+  if (!last) return undefined;
+  // A label's colon is followed by a space; an option's own colons, as in
+  // merge:d:<id>, never are.
+  const alone = last
+    .replace(/^[A-Za-z][A-Za-z ]{0,30}:[*_`]*\s+/, "")
+    .replace(/^[*_`]+/, "")
+    .trim();
+  if (options.some((option) => option.includes(":")))
+    return options.find((option) => option === alone);
+  return options.find((option) => option.toLowerCase() === alone.toLowerCase());
+}
+
+/**
  * What the adapter serves as its system prompt: the consumer's pinned text
  * when it has one, else the question rendered - the instructions, the
  * options with what each means, and the closed list to answer from.
@@ -280,7 +319,13 @@ export function renderAdapterInstruction(question: DecisionQuestion): string {
       `${option} - ${question.criteria[option] ?? "you cannot tell from what you were given"}`,
     );
   }
-  lines.push("", `Answer with exactly one of: ${options.join(", ")}.`);
+  lines.push(
+    "",
+    question.reasoned
+      ? // i18n-exempt: served to the decision model
+        `First write at most three short sentences of reasoning. Then write exactly one of these alone on the last line, with nothing else on it: ${options.join(", ")}.`
+      : `Answer with exactly one of: ${options.join(", ")}.`,
+  );
   return lines.join("\n");
 }
 
@@ -453,7 +498,7 @@ export class AdaptedDecisionModel implements DecisionModel {
       answers[id] = value
         ? {
             value,
-            outcome: value === question.abstain ? "abstained" : "answered",
+            outcome: adaptedOutcome(question, value),
             source: turn.source,
             version,
           }
@@ -478,18 +523,22 @@ export class AdaptedDecisionModel implements DecisionModel {
       text: renderAdapterState(state),
       signal,
       ...(named ? { named } : {}),
+      ...(question.reasoned ? { reasoned: true } : {}),
+      ...(question.promptCache ? { promptCache: question.promptCache } : {}),
     });
     const usage = burnedBy(turn);
     if ("failed" in turn)
       return { answer: failedAnswer(question, turn.failed, version, turn.source), usage };
-    const value = parseOption(turn.text, adapterOptions(question));
+    const value = question.reasoned
+      ? reasonedOption(turn.text, adapterOptions(question))
+      : parseOption(turn.text, adapterOptions(question));
     if (!value) {
       return { answer: failedAnswer(question, "unparsed", version, turn.source), usage };
     }
     return {
       answer: {
         value,
-        outcome: value === question.abstain ? "abstained" : "answered",
+        outcome: adaptedOutcome(question, value),
         source: turn.source,
         version,
       },
@@ -558,7 +607,12 @@ export type DecisionModelsOptions = {
    */
   createNative?: (row: DecisionModelCatalogRow, key: string) => DecisionModel;
   mergeUseOff?: () => void;
-  recordUsage?: (input: { taskId: string } & DecisionUsage) => void;
+  /**
+   * Books one request's usage: under the caller's task, or its purpose when
+   * none, and naming the question by that purpose, so the ledger keeps it
+   * apart from the task's own conversation (`UsageInput.question`).
+   */
+  recordUsage?: (input: { taskId: string; question: string } & DecisionUsage) => void;
   /**
    * One feed line, when a native model's key is rejected by its own vendor.
    * Once per key: a rejected credential the user has not replaced is a
@@ -862,6 +916,7 @@ export class DecisionModels {
     for (const burned of run.usage)
       this.options.recordUsage?.({
         taskId: DECISION_CHECK_PURPOSE,
+        question: DECISION_CHECK_PURPOSE,
         ...(burned.accountId ? { accountId: burned.accountId } : {}),
         ...(burned.model ? { model: burned.model } : {}),
         usage: burned.usage,
@@ -985,6 +1040,7 @@ export class DecisionModels {
     for (const burned of run.usage) {
       this.options.recordUsage?.({
         taskId: caller.taskId ?? caller.purpose,
+        question: caller.purpose,
         ...(burned.accountId ? { accountId: burned.accountId } : {}),
         ...(burned.model ? { model: burned.model } : {}),
         usage: burned.usage,

@@ -236,6 +236,7 @@
   "cardConsentReaches": "适用范围",
   "cardConsentReachesAll": "所有项目和你的个人工作区",
   "cardConsentReachesNamed": "它指定的项目",
+  "cardConsentReachesProject": "给大副的指导，以及 {project} 的任务",
   "cardConsentReads": "读取",
   "cardConsentReadsList": "读取{list}",
   "cardConsentReadsNothing": "不读取你的任何内容",
@@ -253,6 +254,7 @@
   },
   "cardConsentTurnBackOn": "你可以重新开启它。",
   "cardConsentTurnsOff": "关闭",
+  "cardConsentTurnsOffInProject": "仅限 {project} 的任务，且只在此操作手册开启期间。",
   "cardConsentUses": "使用",
   "cardConsentUsesActions": {
     "plural": "count",
@@ -276,6 +278,13 @@
   "cardCrewmateSendFailed": "这条消息暂时无法发送。",
   "cardCrewmateSurface": "船员",
   "cardDecline": "拒绝",
+  "cardEndedClose": "关闭",
+  "cardEndedCloseCard": "关闭卡片",
+  "cardEndedCloseRest": "关闭 · 这张卡片上没有等你处理的事",
+  "cardEndedLineCrewmate": "它的船员结束了这张卡片。这张卡片上没有等你处理的事。",
+  "cardEndedLineCrewmateReason": "它的船员结束了这张卡片：{reason}。这张卡片上没有等你处理的事。",
+  "cardEndedLineFirstmate": "你的大副结束了这张卡片。这张卡片上没有等你处理的事。",
+  "cardEndedLineFirstmateReason": "你的大副结束了这张卡片：{reason}。这张卡片上没有等你处理的事。",
   "cardEndedSettledLine": "已按你的回复定下：{reason}。这张卡片上没有等你处理的事。",
   "cardFileInChange": "在这次更改中",
   "cardFileInFolder": "已保存到文件夹 {folder}",
@@ -311,6 +320,9 @@
   "cardFirstmateCrewOnlyTitle": "你的大副已换到 {model}",
   "cardGateStripHeading": "“{label}”让这个被拦下的调用运行一次",
   "cardGateStripNote": "点击之前不会运行任何内容。同一调用再次运行需要再次同意。",
+  "cardGotIt": "知道了",
+  "cardGotItRest": "知道了 · 便笺会保留",
+  "cardGotItRestRecord": "知道了 · 便笺会保留在 {key} 的记录中",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",
@@ -347,8 +359,32 @@
   "cardLeaveHide": "隐藏",
   "cardLeaveHidePanelRest": "隐藏 · 视图仍可使用",
   "cardLeaveHideRest": "隐藏 · 任务继续进行",
+  "cardLinkInputEmpty": "链接那边还没有任何内容。",
+  "cardLinkInputLead": "这些是持有链接的人写的。名字是他们自己输入的，没有人核实过。",
+  "cardLinkInputOpen": "来自链接：{counts}",
+  "cardLinkInputTitle": "来自链接",
+  "cardLinkInputVotes": "投票",
+  "cardLinkNoteCount": {
+    "plural": "count",
+    "other": "{count} 条笔记"
+  },
+  "cardLinkNoteOnCard": "针对整张卡片",
+  "cardLinkNoteOnPicture": "针对一张图片",
+  "cardLinkNoteOnWords": "针对“{excerpt}”",
+  "cardLinkNoteQuote": "一位查看链接的人（{who}）写道：",
+  "cardLinkNoteRemove": "移除",
+  "cardLinkNoteRemoveFailed": "无法连接分享服务。笔记没有移除。",
+  "cardLinkNoteUse": "用在我的回复里",
   "cardLinkRefused": "Infinitary 没有打开此地址",
   "cardLinkRefusedDismiss": "关闭",
+  "cardLinkVoteCount": {
+    "plural": "count",
+    "other": "{count} 票"
+  },
+  "cardLinkVotesFromLink": {
+    "plural": "count",
+    "other": "来自链接的 {count} 票"
+  },
   "cardModelAndEffort": "{model} · 推理：{level}",
   "cardModelCreditsMove": "在那之前把你的大副改用 {model} 吗？",
   "cardModelCreditsOthers": "它的其他模型仍有额度，你的消息也已保存。",
@@ -493,6 +529,7 @@
   "cardRecordYouSaid": "你说了",
   "cardReplyHint": "还有要补充的吗？",
   "cardRequiredActionCrewBrowser": "在船员的浏览器中完成",
+  "cardRequiredActionMergedApart": "{task} 合并到了 {project}，其余工作合并到了 {rest}，因此不会有一个标签包含全部工作。",
   "cardRequiredActionNothingMerged": "{task} 未合并就已关闭，因此不会有标签包含它的工作。",
   "cardRequiredActionTagFound": "标签 {tag} 已包含此步骤等待的工作。",
   "cardRequiredActionTerminalClosed": "什么都没有运行：在你按下 Return 键之前终端已关闭。",
@@ -584,6 +621,14 @@
   "cardShareDayCount": {
     "plural": "count",
     "other": "{count} 天"
+  },
+  "cardShareDayCountAfterFirstWeek": {
+    "plural": "count",
+    "other": "{count} 天（第一周后）"
+  },
+  "cardShareDayCountFrom": {
+    "plural": "count",
+    "other": "{count} 天（{date} 起）"
   },
   "cardShareDays": "链接有效期",
   "cardShareDetailCount": {

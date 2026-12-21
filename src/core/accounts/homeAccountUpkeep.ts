@@ -8,20 +8,24 @@ import { CATALOG_REFRESH_EVERY_MS } from "../models/accountStore";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { FirstmateAgent } from "../orchestrator/firstmateAgent";
 import type { Flagship } from "../orchestrator/flagship";
-import type { Ticker } from "../orchestrator/ticker";
-import { accountKey } from "../placed/placedAccounts";
+import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
+import { accountKey, accountOnKey } from "../placed/placedAccounts";
 import type { startHomeCredits } from "../quota/homeCredits";
 import type { QuotaService } from "../quota/quotaService";
 import type { HomeRouting } from "../routing/homeRouting";
 import { reconcileModelNews, reportsOf } from "../routing/modelNews";
 import type { PlacedWorkScores } from "../routing/placedWork";
+import { registerPreferEnds } from "../routing/preferEnds";
 import { LOCAL_MACHINE_ID } from "../session/session";
+import type { SettingsStore } from "../storage/settingsStore";
 import type { OwnAccounts } from "./ownAccounts";
 
 /**
  * The home's account upkeep: model news reconciliation across every computer,
- * sign-in report handling, quota-refresh reactions, and the daily liveness and
- * catalog refresh timers (docs/model-lists.md, docs/quota.md).
+ * sign-in report handling, quota-refresh reactions, the daily liveness and
+ * catalog refresh timers (docs/model-lists.md, docs/quota.md), and the ticks
+ * that end a Prefer for crew work (docs/use-when.md) and adopt a new setup
+ * token file (docs/claude-client.md).
  */
 export function startHomeAccountUpkeep({
   own,
@@ -44,6 +48,9 @@ export function startHomeAccountUpkeep({
   firstmate,
   reconcileFirstRun,
   step,
+  selectors,
+  settings,
+  adoptTokens,
 }: {
   own: Pick<OwnAccounts, "vault" | "served" | "refreshCatalogs" | "antigravity">;
   deviceSignIns: HomeDevices["signIns"];
@@ -63,13 +70,38 @@ export function startHomeAccountUpkeep({
     signInEnded: (accountId: string) => void;
     mintEnded: (computer: string | null, name: string, outcome?: string) => void;
   };
-  ticker: Pick<Ticker, "now">;
+  ticker: Pick<Ticker, "now" | "register">;
   quota: Pick<QuotaService, "latest" | "recatalog">;
   firstmate: Pick<FirstmateAgent, "onQuotaRefreshed">;
   reconcileFirstRun: () => void;
   step: StepRunner;
+  selectors: HomeRouting["selectors"];
+  settings: Pick<SettingsStore, "preferEnds" | "setPreferEnd">;
+  /** This Mac's setup-token folder adoption, when the installed app adopts it. */
+  adoptTokens?: () => Promise<void>;
 }) {
   const { vault, served, refreshCatalogs, antigravity } = own;
+  // Prefer for crew work for an hour ends on its own: a tick unpins the account, so the
+  // star and the first mate's read stop saying it is preferred (docs/use-when.md).
+  registerPreferEnds({
+    ticker,
+    period: TICK_PERIOD_MS,
+    ends: () => settings.preferEnds(),
+    split: accountOnKey,
+    selectors,
+    unpin: (deviceId, providerId) =>
+      computerPort.at(deviceId).signIns.set({ kind: "pin", providerId, accountId: null }),
+    forget: (key) => settings.setPreferEnd(key, null),
+  });
+  // A token file placed in the folder is adopted within a tick, so the sign-in
+  // card's Use a setup token needs no restart.
+  if (adoptTokens) {
+    ticker.register("setup-token-adopt", TICK_PERIOD_MS, async () => {
+      if (vault.setupTokens.busy()) return;
+      await adoptTokens();
+      syncClaudeCards();
+    });
+  }
   // Models a read brought in or took away, seeded and said once each
   // (modelNews.ts), over every computer's read lists.
   const reconcileActivation = async () =>

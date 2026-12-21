@@ -246,6 +246,10 @@ export type PanelTaskRow = {
    * and on an older home: the title's first three words stand in for it.
    */
   shortTitle?: string;
+  /**
+   * The goal text: null on a board, search or key row, whole on `tasks.detail`;
+   * an older home sends it on every row.
+   */
   goal: string | null;
   /** 0 urgent .. 3 low. */
   priority: number;
@@ -603,6 +607,11 @@ export type PanelBatchRepo = {
       at: number;
       checks: string[];
       detail: string | null;
+      /**
+       * The host never said how its merge ended, and its pull request is still open there:
+       * not confirmed, never refused. Absent otherwise, and from an older home.
+       */
+      unconfirmed?: true;
     } | null;
     /** In the host's own merge queue. */
     queued: boolean;
@@ -615,6 +624,12 @@ export type PanelBatchRepo = {
      * since the batch first waited for it; absent with none, and from an older home.
      */
     waits?: (PanelBatchTask & { since: number })[];
+    /**
+     * Its checks passed at its version with nothing holding it: since when, how many merges the
+     * host failed since, and the host's words for the last. Absent while its checks run or it is
+     * held, and from an older home.
+     */
+    merging?: { since: number; tries: number; said: string | null };
     checks: PanelBatchChecks | null;
     /**
      * The task repairing its hold: the one recorded as its repair, or a held batch of one's own

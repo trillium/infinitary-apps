@@ -19,23 +19,27 @@ source:
   "#the-reply-field-and-the-thread":
     "8861058583725f9d"
   "#pointing-at-part-of-a-card":
-    "59a116f170d01d5d"
+    "17ae29046cff3be6"
   "#pointing-at-a-picture":
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
-    "991e188c22a3d426"
+    "141f9d556dcc6aad"
   "#snoozing-a-card":
-    "70db74ae00e07fc0"
+    "8de6b67aa2cc8099"
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
     "7933ab3dbe226270"
   "#finding-words-in-a-card":
-    "b8d71a7e044ef381"
+    "e60b2c150ee7b36d"
   "#links-in-a-card":
     "385e226415cbfc72"
+  "#copying-text-from-a-card":
+    "5d35743894a1d425"
+  "#sharing-a-card":
+    "763d878c61598082"
   "#merge-cards":
-    "2d88f0eeb6edcf79"
+    "59de266b96e346e0"
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
@@ -171,7 +175,7 @@ Tus palabras quedan como la respuesta de la tarjeta, así que no se vuelve a hac
 
 Para decir de qué parte de una tarjeta hablan tus palabras, señálala.
 
-1. Presiona **Señalar**, el puntero arriba a la derecha de la tarjeta, antes de la lupa, o ⇧⌘A (Ctrl+Shift+A en Linux y Windows).
+1. Presiona **Señalar**, el puntero arriba a la derecha de la tarjeta, antes del menú **⋯** de la tarjeta, o ⇧⌘A (Ctrl+Shift+A en Linux y Windows).
 2. Haz clic en una parte de la tarjeta, o ve hasta ella con las teclas de flecha y presiona Enter.
 3. Escribe un comentario, o déjalo vacío, y presiona **Poner en cola**.
 
@@ -220,10 +224,12 @@ En una decisión, el trabajo que espera esa decisión sigue detenido hasta que r
 - **Apartar todas las tarjetas o traerlas de vuelta**: ⌥⇧⌘M (Ctrl+Alt+Shift+M en Linux y Windows).
 
 Para traer de vuelta una tarjeta, haz clic en su tarea en Tareas.
+Tu primer oficial aparta una tarjeta solo cuando se lo pides, y puede traer de vuelta una tarjeta o todas.
+Una tarjeta que se muestra dentro de la tarjeta de una automatización se mueve con esa tarjeta.
 
 ## Posponer una tarjeta {#snoozing-a-card}
 
-Mantén pulsado el signo menos de una tarjeta o haz clic derecho en él, o pulsa **Posponer tarjeta** (⇧⌘S, Ctrl+Mayús+S en Linux y Windows), para apartarla hasta la hora que elijas: **1 hora**, **Esta noche** a las 21:00 (se ofrece hasta las 20:00) o **Mañana** a las 8:00.
+Mantén pulsado el signo menos de una tarjeta o haz clic derecho en él, o pulsa **Posponer tarjeta** (⌥⌘S, Ctrl+Alt+S en Linux y Windows), para apartarla hasta la hora que elijas: **1 hora**, **Esta noche** a las 21:00 (se ofrece hasta las 20:00) o **Mañana** a las 8:00.
 El día cambia a las 4:00, así que Mañana a la 1:00 significa esa misma mañana, y las horas siguen la zona horaria de esta pantalla.
 La tarjeta sale de tu pila y espera en el grupo de apartadas de la lista y en Esperando tu respuesta de Tareas, marcada con **Pospuesta hasta** su hora.
 Cuando llega la hora vuelve arriba como tarjeta nueva, y abrirla antes termina el aplazamiento.
@@ -249,7 +255,7 @@ Cada motivo por el que quieres quitar una tarjeta tiene una forma:
 
 ## Buscar palabras en una tarjeta {#finding-words-in-a-card}
 
-Presiona ⌘F (Ctrl+F en Linux y Windows), o la lupa de la parte superior de la tarjeta, para buscar palabras en la tarjeta en pantalla.
+Presiona ⌘F (Ctrl+F en Linux y Windows), o elige **Buscar en esta tarjeta** en el menú **⋯** de la parte superior de la tarjeta, para buscar palabras en la tarjeta en pantalla.
 Escribe en el campo que se abre, y las coincidencias se iluminan mientras escribes.
 Las mayúsculas y los acentos no importan.
 Un contador como «2 de 7» dice en qué coincidencia estás.
@@ -273,6 +279,20 @@ Una dirección larga se ajusta dentro de la tarjeta.
 Una dirección que la app no puede abrir se queda como texto, en la tarjeta y en su hilo, para que nunca parezca un enlace que no hace nada.
 Una dirección en el hilo de una tarjeta, en tus respuestas y en las de la tripulación, se abre de la misma manera.
 
+## Copiar texto de una tarjeta {#copying-text-from-a-card}
+
+Cuando una tarjeta contiene texto para que lo saques de la app tal como está escrito, como un correo redactado, una respuesta para pegar o un comando, ese texto va en su propio recuadro con **Copiar** en la esquina superior derecha.
+Haz clic o toca **Copiar**, o llega a él con Tab y pulsa Intro, y todo el recuadro pasa a tu portapapeles como texto sin formato, con cada línea, línea en blanco y sangría.
+El botón muestra **Copiado** un momento.
+No se envía nada: pegas el texto donde lo quieras.
+**Copiar** funciona igual en tu computadora, en una ventana de otra computadora, en tu iPhone, iPad y teléfono Android, y en una tarjeta pasada.
+
+## Compartir una tarjeta {#sharing-a-card}
+
+Elige **Compartir…** en el menú **⋯** de la tarjeta, o presiona ⇧⌘S (Ctrl+Shift+S en Linux y Windows), para enviar la tarjeta como una página web que cualquiera con el enlace puede leer, en la que puede votar y dejar notas.
+Una tarjeta compartida muestra cuántos votos y notas llegaron, justo antes de su menú **⋯**.
+Consulta [Compartir una tarjeta como enlace](/es/share-a-card/).
+
 ## Tarjetas de fusión {#merge-cards}
 
 Cuando un cambio está listo, su tripulante trae una tarjeta de fusión.
@@ -290,6 +310,7 @@ En la esquina superior derecha de la tarjeta, un pequeño dibujo evalúa el camb
 Cada uno es bajo, medio o alto, y la forma crece hacia los más altos.
 Deja el puntero sobre un punto para leer el motivo del tripulante.
 No hay una puntuación global.
+Tus directrices permanentes pueden nombrar estas calificaciones para fijar el [Cuidado](/es/tasks-and-crewmates/#rigor) de una tarea o [quién fusiona](/es/projects/).
 
 **Archivos para guardar.**
 Un cambio puede traerte archivos para conservar, como un documento que edita o una imagen hecha a partir de él.
@@ -300,9 +321,14 @@ Un archivo del cambio sale de la versión que se ofrece, y la fila indica cuánd
 
 **Los botones.**
 **Fusionar la solicitud de incorporación de cambios** la fusiona, **Revisar con cuidado** pide primero una revisión independiente, y **Descartar** abandona el trabajo.
+**Revisar con cuidado** también aparece en un proyecto que fusiona por su cuenta cuando el tripulante, siguiendo una de tus directrices, te deja esta fusión a ti.
 Cuando el servidor del proyecto todavía necesita la revisión de una persona, el botón dice **Fusionar cuando se apruebe**: tu clic se guarda, la tarea espera a los revisores que nombra, y el cambio se fusiona en cuanto lo aprueban. Si GitHub permite a tu sesión fusionar sin la revisión, el botón sigue diciendo **Fusionar la solicitud de incorporación de cambios**, la línea **Aprobación** dice que tu sesión puede fusionar sin ella, y tu clic fusiona en el acto.
 Cuando las fusiones de un proyecto necesitan revisión, su solicitud de incorporación de cambios se abre como un borrador, y el botón dice **Enviar a revisión**: tu clic la marca como lista para las personas que nombra la tarjeta, o la tarjeta dice quién puede aprobarla cuando el servicio no pide revisión a nadie, y el cambio se fusiona cuando se aprueba.
 Consulta [Tu primera tarea](/es/your-first-task/) para saber qué hace cada botón mientras las comprobaciones están en curso o después de que fallan.
+
+Si la solicitud de incorporación de cambios de la tarea ya existe como borrador, **Enviar solo para revisión** la marca como lista sin aprobar la fusión, incluso si las comprobaciones omiten los borradores.
+Aunque se envíen más cambios, la solicitud espera a que hagas clic para fusionar su versión actual.
+Nombrar a alguien en una respuesta le pide una revisión; no marca el borrador como listo.
 
 ## Criticar un plan {#critique-a-plan}
 

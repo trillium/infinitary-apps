@@ -248,6 +248,7 @@
   "cardConsentReaches": "Reaches",
   "cardConsentReachesAll": "Every project and your personal workspace",
   "cardConsentReachesNamed": "The projects it names",
+  "cardConsentReachesProject": "Your first mate's guides and the tasks of {project}",
   "cardConsentReads": "Reads",
   "cardConsentReadsList": "Reads {list}",
   "cardConsentReadsNothing": "Reads nothing of yours",
@@ -268,6 +269,7 @@
   },
   "cardConsentTurnBackOn": "You can turn it back on.",
   "cardConsentTurnsOff": "Turns off",
+  "cardConsentTurnsOffInProject": "Only for the tasks of {project}, while this is on.",
   "cardConsentUses": "Uses",
   "cardConsentUsesActions": {
     "plural": "count",
@@ -293,6 +295,13 @@
   "cardCrewmateSendFailed": "This line could not be sent right now.",
   "cardCrewmateSurface": "Crewmate",
   "cardDecline": "Decline",
+  "cardEndedClose": "Close",
+  "cardEndedCloseCard": "Close card",
+  "cardEndedCloseRest": "Close · nothing on it waits on you",
+  "cardEndedLineCrewmate": "Its crewmate ended this card. Nothing on it waits on you.",
+  "cardEndedLineCrewmateReason": "Its crewmate ended this card: {reason}. Nothing on it waits on you.",
+  "cardEndedLineFirstmate": "Your first mate ended this card. Nothing on it waits on you.",
+  "cardEndedLineFirstmateReason": "Your first mate ended this card: {reason}. Nothing on it waits on you.",
   "cardEndedSettledLine": "Settled by your reply: {reason}. Nothing on it waits on you.",
   "cardFileInChange": "in the change",
   "cardFileInFolder": "saved in the folder {folder}",
@@ -330,6 +339,9 @@
   "cardFirstmateCrewOnlyTitle": "Your first mate moved to {model}",
   "cardGateStripHeading": "{label} lets this stopped call run once",
   "cardGateStripNote": "Nothing runs before your click. The same call again needs another yes.",
+  "cardGotIt": "Got it",
+  "cardGotItRest": "Got it · the note stays saved",
+  "cardGotItRestRecord": "Got it · the note stays on {key}'s record",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",
@@ -369,8 +381,35 @@
   "cardLeaveHide": "Hide",
   "cardLeaveHidePanelRest": "Hide · the view stays available",
   "cardLeaveHideRest": "Hide · the task goes on",
+  "cardLinkInputEmpty": "Nothing has come in from the link yet.",
+  "cardLinkInputLead": "People with the link wrote these. Names are what they typed, and nobody checked them.",
+  "cardLinkInputOpen": "From the link: {counts}",
+  "cardLinkInputTitle": "From the link",
+  "cardLinkInputVotes": "Votes",
+  "cardLinkNoteCount": {
+    "plural": "count",
+    "one": "{count} note",
+    "other": "{count} notes"
+  },
+  "cardLinkNoteOnCard": "On the whole card",
+  "cardLinkNoteOnPicture": "On a picture",
+  "cardLinkNoteOnWords": "On “{excerpt}”",
+  "cardLinkNoteQuote": "A viewer of the link, {who}, wrote:",
+  "cardLinkNoteRemove": "Remove",
+  "cardLinkNoteRemoveFailed": "The share service could not be reached. The note was not removed.",
+  "cardLinkNoteUse": "Use in my reply",
   "cardLinkRefused": "Infinitary did not open this address",
   "cardLinkRefusedDismiss": "Dismiss",
+  "cardLinkVoteCount": {
+    "plural": "count",
+    "one": "{count} vote",
+    "other": "{count} votes"
+  },
+  "cardLinkVotesFromLink": {
+    "plural": "count",
+    "one": "{count} vote from the link",
+    "other": "{count} votes from the link"
+  },
   "cardModelAndEffort": "{model} · Reasoning: {level}",
   "cardModelCreditsMove": "Move your first mate to {model} until then?",
   "cardModelCreditsOthers": "Its other models still have allowance, and your messages are kept.",
@@ -519,6 +558,7 @@
   "cardRecordYouSaid": "You said",
   "cardReplyHint": "anything to add?",
   "cardRequiredActionCrewBrowser": "Do it in the crew's browser",
+  "cardRequiredActionMergedApart": "{task} merged in {project} and the rest of the work in {rest}, so no one tag will hold all of it.",
   "cardRequiredActionNothingMerged": "{task} closed without merging, so no tag will hold its work.",
   "cardRequiredActionTagFound": "{tag} holds the work this step waited for.",
   "cardRequiredActionTerminalClosed": "Nothing ran: the terminal closed before you pressed Return.",
@@ -618,6 +658,16 @@
     "plural": "count",
     "one": "{count} day",
     "other": "{count} days"
+  },
+  "cardShareDayCountAfterFirstWeek": {
+    "plural": "count",
+    "one": "{count} day, after your first week",
+    "other": "{count} days, after your first week"
+  },
+  "cardShareDayCountFrom": {
+    "plural": "count",
+    "one": "{count} day, from {date}",
+    "other": "{count} days, from {date}"
   },
   "cardShareDays": "Link lasts",
   "cardShareDetailCount": {

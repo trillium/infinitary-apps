@@ -153,6 +153,20 @@ function claudeSessionEnv(base?: NodeJS.ProcessEnv, configDir?: string): NodeJS.
 }
 
 /**
+ * The client's switches that write a session's prompt cache for five
+ * minutes instead of one hour, handed only to a one-shot question that asks
+ * for it (`SessionSpec.promptCache`). The installed 2.1.346 honors either;
+ * older clients, such as the SDK's bundled one, know only
+ * `FORCE_PROMPT_CACHING_5M`, so both go. A client that knows neither writes
+ * its own lifetime, as before (docs/claude-client.md, "The prompt cache's
+ * lifetime").
+ */
+export const CLAUDE_FIVE_MINUTE_CACHE_ENV = {
+  CLAUDE_CODE_PROMPT_CACHE_TTL: "5m",
+  FORCE_PROMPT_CACHING_5M: "1",
+} as const;
+
+/**
  * The one place a setup token enters a client's environment. `claudeEnvFor`
  * has already removed any ambient one, so what is here is the token this
  * session was given and nothing else.
@@ -611,6 +625,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       // never an answer-only cap inherited from the shell (INF-1451).
       CLAUDE_CODE_MAX_OUTPUT_TOKENS: undefined,
       ...outputCap,
+      ...(spec.promptCache === "5m" ? CLAUDE_FIVE_MINUTE_CACHE_ENV : {}),
       ...handed.env,
     },
     settings: { ...input.access, ...CLAUDE_COMPACTION_SETTINGS },

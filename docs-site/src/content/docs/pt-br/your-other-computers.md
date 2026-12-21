@@ -17,11 +17,11 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "4d15d2c5c879f1e9"
+    "c918b32c4789e214"
   "#keep-a-computer-awake-while-it-works":
     "b15bd2620c0aef19"
   "#disk-space-on-a-computer-that-runs-work":
-    "3f75e051c41b4c21"
+    "4cc1823a0ed39d32"
   "#move-a-task-to-another-computer":
     "459a5044ad06307a"
   "#files-on-another-computer":
@@ -189,6 +189,8 @@ O Automático as compara com o seu horário local e com se alguém está usando 
 Um computador com Linux não consegue saber se alguém está usando ele.
 Uma tarefa que você começa com **Começar agora** começa mesmo assim.
 Ajustes → **Dispositivos** cita a diretriz na linha de cada computador, e a **Atividade** da tarefa diz qual diretriz ela seguiu.
+O trabalho que já está rodando também as segue: quando o horário de um computador termina, uma tarefa que o Automático começou nele passa, ao fim do seu turno, para um computador que suas diretrizes permitem, ou pausa onde está até que um possa pegá-la, e a **Atividade** dela diz por quê, citando a diretriz.
+Uma diretriz pode dizer em vez disso que esse trabalho termina onde está, muda de computador ou pausa, e uma tarefa que você colocou em um computador, manteve nele ou cuja mudança você cancelou, fica.
 Quando uma diretriz pede algo sobre seus computadores que nada consegue seguir, como quantas tarefas um deles pega, seu imediato avisa você.
 
 Um computador também pode rodar trabalho como outro usuário no computador onde seu imediato mora.
@@ -226,6 +228,8 @@ Um computador Linux cuja área de trabalho não oferece um modo de impedir o son
 A Atividade avisa uma vez quando o disco pode ficar cheio em até duas horas ou tem menos de 20 GiB livres, mesmo quando a tripulação não está trabalhando.
 Seu imediato avisa o tripulante cuja tarefa está gravando o arquivo ou consulta você se a tripulação não puder agir.
 Um aviso não impede que novas tarefas sejam iniciadas.
+Enquanto o disco que guarda o trabalho de uma tarefa tiver menos de 10 GiB livres, o computador dela roda uma execução pesada por vez nesse disco, como uma instalação, um build ou uma verificação, para que um disco pequeno também conclua seu trabalho; as que já estão rodando continuam.
+O registro da tarefa mostra uma execução que aguarda a vez como aguardando espaço em disco, com o espaço livre, e ela começa sozinha assim que a execução anterior termina ou o disco tiver mais.
 Se o espaço livre em um Mac cair abaixo de 10 GiB, o Infinitary pode pausar um programa de uma tarefa cujo arquivo continua crescendo e ocuparia todo o disco em 30 minutos.
 A atividade e o registro da tarefa mostram qual programa foi pausado. As outras tarefas continuam, e nada é pausado quando o pouco espaço livre permanece estável.
 O tripulante pode encerrar ou retomar o programa. O Infinitary nunca o retoma automaticamente.

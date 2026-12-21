@@ -129,7 +129,7 @@ export function downgradeLine(
   served: RouteResult["bucket"],
   routed: Pick<RouteResult, "bucket" | "withheld" | "picturesUnread">,
 ): string {
-  const lead = `"${title}" is a ${levelName(routed.bucket)} task on ${levelModel(served)}`;
+  const lead = `"${title}" is ${routed.bucket === "premium" ? "an" : "a"} ${levelName(routed.bucket)} task on ${levelModel(served)}`;
   const withheld = routed.withheld;
   if (!withheld && routed.picturesUnread) {
     return `${lead}. None of your ${levelModels(routed.bucket)} can read the pictures it carries.`;
@@ -869,11 +869,15 @@ export class CrewStarts {
         const automatic = record !== undefined && this.core.placement.automaticFor(record);
         if (refused && automatic) {
           this.core.options.automaticPlacement?.refusedThere(taskId, machine);
+          // Automatic leaves that computer out of this task's comparisons
+          // now, so its choice there goes too, even once preparation began:
+          // a commitment kept, ended or not, binds the next start to a
+          // computer it no longer compares, and the task never starts. A
+          // working copy made there goes by the leftover rule.
           if (record?.placement)
-            this.core.options.tasks.placement.releasePlacement(
+            this.core.options.tasks.placement.clearPlacement(
               taskId,
               record.placement.snapshot.orderId,
-              "ended",
             );
         }
         // A Start after Not now that met it still standing tries again, unasked so far.

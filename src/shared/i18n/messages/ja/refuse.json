@@ -75,6 +75,7 @@
   "refuseThisCardIsPlayingNoSound": "このカードはサウンドを再生していません",
   "refuseThisCardIsWorking": "このカードは処理中です",
   "refuseThisCardTakesNoReply": "このカードは返信を受け付けません",
+  "refuseThisCardWasNeverShared": "このカードはリンクで共有されたことがありません",
   "refuseThisIsTheOnlyCard": "カードはこれだけです",
   "refuseTonightIsOfferedUntil8": "「今夜」は午前4:00から午後8:00まで選べます",
   "refuseUpdatesAreOffInThisBuild": "このビルドではアップデートが無効です"

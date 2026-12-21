@@ -29,7 +29,7 @@ import { adoptTaskBranch } from "../workspace/adoptTaskBranch";
 import { writeArtifact } from "../workspace/artifacts";
 import { bundleRef, commitOf, sha256Of, takeBundle } from "../workspace/bundles";
 import { changeFileStats } from "../workspace/changeFileStats";
-import { cloneProject } from "../workspace/clone";
+import { cloneProject, objectFormatOf } from "../workspace/clone";
 import { copyKeeper } from "../workspace/copyKeeper";
 import { forgeAuthRequired } from "../workspace/forgeAuth";
 import {
@@ -40,6 +40,7 @@ import {
   unpushedPast,
   withWorktreeFiles,
 } from "../workspace/git";
+import { clearOtherFormat } from "../workspace/objectFormat";
 import { branchOfTask, defaultTaskBranch, taskBranches } from "../workspace/taskBranches";
 import { type MovedFolders, packWork, readManifest, unpackWork } from "../workspace/workMove";
 import {
@@ -78,7 +79,7 @@ function checkPushOrigin(project: { origin: string; pushOrigin?: string } | unde
 /**
  * The working copies a computer that runs work keeps for its home
  * (docs/helper.md, "Its working copies"), the one writer over `repos/`,
- * `worktrees/`, `worktree-pool/`, `worktree-trash/`, `default-workspace/`,
+ * `worktrees/`, `worktree-pool/`, `worktree-seeds/`, `worktree-trash/`, `default-workspace/`,
  * `bundles/` and `artifacts/` in its data folder.
  *
  * A project is cloned here once, from where it lives, with this computer's
@@ -168,6 +169,7 @@ export class WorkingCopies {
         worktreesDir: this.worktreesDir,
         worktreeTrashDir: join(dataDir, "worktree-trash"),
         worktreePoolDir: join(dataDir, "worktree-pool"),
+        worktreeSeedsDir: join(dataDir, "worktree-seeds"),
         defaultWorkspaceDir: this.defaultWorkspaceDir,
       },
       {
@@ -386,14 +388,16 @@ export class WorkingCopies {
    * (`inf:working-copy:seed`): the commit named is asked for first, then the
    * bundle's pieces gather outside the working copy and, once whole and
    * matching its digest, are fetched into `SEEDED_REF` of this computer's
-   * own default workspace, never its checked-out branch.
+   * own default workspace, never its checked-out branch. That workspace is
+   * kept in the object format the commit is written in, which the home's
+   * git chose and this computer's may not have.
    */
   seed(
     request: WorkOrderRequest<"inf:working-copy:seed">[0],
   ): Promise<WorkOrderResponse<"inf:working-copy:seed">> {
     const { task, sha, piece } = request;
     return this.serial(`${task}:seed`, async () => {
-      const repo = await this.workspace.ensureDefaultRepo();
+      const repo = await this.workspace.ensureDefaultRepo(objectFormatOf(sha));
       if (!piece) {
         const seeded = await commitOf(repo, SEEDED_REF);
         if (seeded === sha) return { outcome: "have" as const };
@@ -485,12 +489,20 @@ export class WorkingCopies {
   /**
    * The project's clone here: made once per origin, as a bare repository
    * that knows only `origin`'s default branch, under a temporary name that
-   * becomes its own only once it is whole.
+   * becomes its own only once it is whole. A clone deleted while the app
+   * runs, as removing a project's copies by hand does, is made again: the
+   * remembered one is forgotten only while it is still the one remembered,
+   * so starts racing past the same deletion share one new clone.
    */
   private cloneOf(origin: string): Promise<{ dir: string; cloned: boolean }> {
     const key = createHash("sha256").update(origin).digest("hex").slice(0, 16);
     const known = this.cloning.get(key);
-    if (known) return known.then(({ dir }) => ({ dir, cloned: false }));
+    if (known)
+      return known.then(({ dir }) => {
+        if (existsSync(dir)) return { dir, cloned: false };
+        if (this.cloning.get(key) === known) this.cloning.delete(key);
+        return this.cloneOf(origin);
+      });
     const run = this.cloneOnce(origin, join(this.reposDir, key));
     this.cloning.set(key, run);
     run.catch(() => this.cloning.delete(key));
@@ -499,16 +511,31 @@ export class WorkingCopies {
 
   /**
    * The repository here for a project the home keeps only on itself: empty
-   * at first, so the home's bundle carries every commit a moved task needs.
+   * at first, so the home's bundle carries every commit a moved task needs,
+   * and made in the object format `commit`, one of the project's, is written
+   * in, as a bundle fetches only into a repository of its own format. One a
+   * move that failed before left in the other format is made again while it
+   * still holds no ref (INF-15853), one move of the project at a time.
    */
-  private async localProject(repoId: string): Promise<string> {
+  private async localProject(repoId: string, commit: string): Promise<string> {
     if (!/^[A-Za-z0-9_-]{1,64}$/.test(repoId)) throw new Error(`No project is named ${repoId}.`);
     const dir = join(this.reposDir, `local-${repoId}`);
-    if (!existsSync(dir)) {
-      await mkdir(this.reposDir, { recursive: true, mode: 0o700 });
-      await git(this.reposDir, ["init", "--quiet", "--bare", dir]);
-    }
-    return dir;
+    const format = objectFormatOf(commit);
+    return this.serial(`local-project:${repoId}`, async () => {
+      if (existsSync(dir))
+        await clearOtherFormat(
+          dir,
+          format,
+          // i18n-exempt: an error's subject, which reaches Error in clearOtherFormat
+          "The repository here for this project",
+          async () => false,
+        );
+      if (!existsSync(dir)) {
+        await mkdir(this.reposDir, { recursive: true, mode: 0o700 });
+        await git(this.reposDir, ["init", "--quiet", "--bare", `--object-format=${format}`, dir]);
+      }
+      return dir;
+    });
   }
 
   /**
@@ -887,7 +914,7 @@ export class WorkingCopies {
         ? await this.workspace.ensureDefaultRepo()
         : "origin" in project
           ? (await this.cloneOf(project.origin)).dir
-          : await this.localProject(project.local);
+          : await this.localProject(project.local, project.base.sha);
       if (seed && (await commitOf(repoDir, SEEDED_REF)) !== seed)
         throw new Error("The home's workspace did not arrive here before the moved work.");
       if (!request.pack) {

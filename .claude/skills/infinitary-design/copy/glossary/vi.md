@@ -24,7 +24,8 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | allowance left | hạn mức còn lại | "còn 40% hạn mức". |
 | allowance reader (a command that reads an allowance Infinitary cannot) | trình đọc hạn mức | The row's menu item and its tag's short form follow it. |
 | allowance reading (one measurement of an allowance) | lần đọc hạn mức | “Chưa đọc hạn mức” when none was read. |
-| Always allow (secrets approval button) | Luôn cho phép | Saves one exact run for any task. |
+| Always allow (secrets approval button) | Luôn cho phép | Sets the secrets its run names to Always allowed. |
+| Always allowed (a secret's or an integration action's setting) | “Luôn cho phép” | Quoted mid-sentence; the status line writes it bare. |
 | Appearance | Giao diện | |
 | approval mode (`allowedApprovalModes`) | chế độ phê duyệt | One of the Crew actions modes an organization's policy allows. |
 | Approve and build / Save and defer (a plan card's buttons) | Duyệt và xây dựng / Lưu và để sau | |
@@ -32,6 +33,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Ask before merging | Hỏi trước khi gộp | |
 | Ask first | Hỏi trước | a Crew actions mode |
 | Asks first | Hỏi trước | |
+| Asks you (the other choice of that setting) | “Hỏi bạn” | |
 | audit log, audit event (sent to an organization's collector) | nhật ký kiểm tra, sự kiện kiểm tra | What the crew did outside the person's projects, sent through Claude Code's managed settings. |
 | Automatic review | Rà soát tự động | a Crew actions mode |
 | automation | tự động hóa | The Settings section and each scheduled prompt in it. |
@@ -72,6 +74,8 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | credits (X's pay-per-use credits, bought on its developer console) | tín dụng | The same word as a provider's credits; "tín dụng trả theo mức dùng" where the pay-per-use sense matters. |
 | crew | thủy thủ đoàn | |
 | Crew actions | Thao tác của thủy thủ đoàn | Settings → General's setting |
+| crew sections (a runbook's) | các mục cho thủy thủ đoàn | What a runbook tells its crewmates. |
+| Crew use (a secret's label for Always allowed or Asks you) | Quyền dùng của thủy thủ đoàn | |
 | crew's browser (a task's own browser) | trình duyệt của thủy thủ đoàn | |
 | crewmate | thủy thủ | Pairs directly with thuyền trưởng, thuyền phó and thủy thủ đoàn. |
 | custom API | API tùy chỉnh | |
@@ -101,14 +105,17 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | fetch (a server's list of models) | lấy danh sách | "Lấy từ máy chủ", "Đang lấy…". |
 | file (to the backlog) | đưa vào kho chờ | Only for the backlog. |
 | file chip (an attachment in the message box) | chip tệp | Never "thẻ", which is a card. |
+| file picker (the computer's own) | hộp chọn tệp | The system window for choosing a file, as Save encrypted backup and Restore from backup open it. |
 | fingerprint (a computer's key) | dấu vân tay | |
 | first mate | thuyền phó | A ship's second-in-command; common noun, lowercase mid-sentence ("thuyền phó của bạn"), "Thuyền phó" as a short label or sentence start. |
+| first-mate guide (a runbook's) | hướng dẫn cho thuyền phó | What a runbook tells the first mate. |
 | fold (where an iPhone Duo folds) | nếp gấp | |
 | folder picker | trình chọn thư mục | The system window for choosing a folder. |
 | font (Settings → Appearance) | phông chữ | |
 | forget (a computer, on the phone) | Quên | Pairs with "Rời khỏi" for Leave. |
 | fork | bản fork | Giữ nguyên “fork”, như tài liệu tiếng Việt của GitHub. |
 | frame (a frame inside a web page) | khung | In the administrator guide's section on the crew's browser. |
+| From your projects (Settings, Runbooks group) | Từ các dự án của bạn | Runbooks a repository keeps in its own `.infinitary/runbooks` folder. |
 | Full access | Toàn quyền | a Crew actions mode |
 | gate (the checks work passes before it merges) | cổng kiểm duyệt | Kept apart from "các kiểm tra" (the checks). |
 | Group Policy (Windows) | Chính sách Nhóm | |
@@ -149,6 +156,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | main message | tin nhắn chính | |
 | maintainers (of another project, who review a contribution) | người bảo trì | |
 | managed settings (Claude Code's) | cài đặt được quản lý | "tệp cài đặt được quản lý". |
+| manifest (a runbook's runbook.json) | tệp kê khai | |
 | mark (a place marked on a picture or a page) | dấu đánh dấu | "dấu {mark}", "Ảnh đã đánh dấu". |
 | matcher (a Claude Code hook's) | matcher | Claude Code's own field name, kept. |
 | MCP service (one turned on in a Google Cloud project) | dịch vụ MCP | "dịch vụ MCP cho Gmail"; off is "tắt", turn on is "bật". |
@@ -165,6 +173,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | note (a comment pointed at part of a card) | ghi chú | The queued comment: "Chưa gửi", "Gửi {count} ghi chú". |
 | Notifications (the phone's Settings row) | Thông báo | Under This phone. |
 | offline, disconnected (never said) | ngoài tầm với | |
+| On demand / Hard / Normal / Simple (a task's level), Difficulty | Theo yêu cầu / Khó / Thường / Đơn giản, Độ khó | How hard the task is, never a reasoning word; On demand is the level the person asks for. |
 | Only this time (secrets approval button) | Chỉ lần này | Gives the secret to one run. |
 | out of reach | ngoài tầm với | Never "ngoại tuyến" or "mất kết nối". |
 | Overruled (the Wrapped number) | Đã điều chỉnh | |
@@ -185,7 +194,6 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | polkit authentication agent (Linux, the desktop program that asks for the password) | tác nhân xác thực polkit | The technical name Linux guides use; never an AI agent. |
 | port (a computer's SSH port) | cổng | "cổng, nếu khác 22". |
 | PR #N | PR #N | Kept as is, in mono. |
-| Premium / Hard / Normal / Simple (a task's level), Difficulty | Cao cấp / Khó / Thường / Đơn giản, Độ khó | How hard the task is, never a reasoning word. |
 | preset (keyboard) | bộ phím mẫu | |
 | priority: urgent / high / normal / low (a task's) | Khẩn cấp / Cao / Bình thường / Thấp | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
 | private sites; signed-in sites | trang riêng tư; trang đã đăng nhập | Settings → Secrets and the browser page use the same words. |
@@ -242,6 +250,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | setup token (what `claude setup-token` makes) | mã thiết lập | "Mã thiết lập Claude"; the long-lived token `claude setup-token` makes, named as that command names it. The one place a sign-in is called a mã, since the person made it by that name. |
 | sign in / sign in again | đăng nhập / đăng nhập lại | |
 | sign-in | đăng nhập | "tài khoản đăng nhập GitHub của bạn", "đăng nhập {place} của ứng dụng". |
+| skills (an agent's) | kỹ năng | |
 | Something else (a card question's last option) | Điều khác | |
 | standing direction | chỉ dẫn cố định | As the card's "Có, và đặt làm chỉ dẫn cố định". |
 | standing reply (your words kept on a task, which pass its holds) | phản hồi cố định | |

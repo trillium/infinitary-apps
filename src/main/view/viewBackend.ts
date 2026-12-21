@@ -212,6 +212,8 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:sharing",
   // Settings -> Sharing lists the first mate's card links.
   "inf:card-links",
+  // A shared card's corner counts the votes and notes from its link.
+  "inf:card-link-input",
   "inf:devices",
   "inf:devices:addresses",
   "inf:devices:tailscale",
@@ -594,7 +596,10 @@ export class ViewBackend {
       hearsPolicy: () => listsChange(this.link.state().homeChanges, POLICY_LOCKED_VALUES),
       hearsHomeFirst: () => listsChange(this.link.state().homeChanges, HOME_FIRST),
     });
-    this.calls = new CallsOverLink((live) => options.broadcast("inf:call:live", live));
+    this.calls = new CallsOverLink(
+      (live) => options.broadcast("inf:call:live", live),
+      (callId) => this.link.invoke("inf:call:end", [callId]),
+    );
     const open = options.link ?? ((linkOptions) => new HomeLink(linkOptions));
     this.link = open({
       grant: options.record.grant,
@@ -1174,7 +1179,8 @@ export class ViewBackend {
               InvokeResponse<"inf:devices:sign-ins">
             >,
         );
-        answer = await this.link.invoke(sent.channel, sent.args);
+        const ask = () => this.link.invoke(sent.channel, sent.args);
+        answer = channel === "inf:call:start" ? await this.calls.start(ask, viewer) : await ask();
       }
       if (
         (signedRemovals || pairedCopy || setUp) &&

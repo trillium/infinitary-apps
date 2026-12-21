@@ -65,12 +65,21 @@ const isolatedUnit = [
   "src/core/runbooks/runbooks.scanReads.test.ts",
   "src/core/tasks/keptJobs.reads.test.ts",
   "src/core/userBin.keptLookup.test.ts",
+  // Reads as Windows by mocking ../platform, which a shared worker may
+  // already hold through another file's import.
+  "src/core/claude/claudeCli.windowsHome.test.ts",
+  // Runs as Windows with its saved Path stood in for by mocking ./platform and
+  // ./windowsSavedPath, which a shared worker may already hold through hostEnv.
+  "src/core/hostEnv.windowsSavedPath.test.ts",
   // Counts the resolver's walks by mocking ../claude/claudeTranscript, which a
   // shared worker may already hold through the resolver's other importers.
   "src/core/observe/transcriptSource.test.ts",
   // Stands in for a runtime without ML-KEM by mocking node:crypto, which a
   // shared worker may already hold through another file's import.
   "src/core/standby/noKem.test.ts",
+  // Draws change ids in falling order by mocking node:crypto, which a shared
+  // worker may already hold through another file's import.
+  "src/core/storage/changeStore.ownFirst.test.ts",
   // Stands in for a sandbox probe that passes by mocking node:child_process,
   // which a shared worker may already hold through packageCopy's other importers.
   "src/core/helper/packageCopy.test.ts",
@@ -117,6 +126,9 @@ const isolatedUnit = [
   // Importing the Claude SDK writes a process environment variable.
   "src/core/claude/claudeSetupToken.test.ts",
   "src/core/claude/claudeStoreLease.test.ts",
+  // Reads as Windows by mocking ../platform, which a shared worker may
+  // already hold through another file's import.
+  "src/core/claude/claudeQuota.windowsHome.test.ts",
   // Importing the Claude SDK writes a process environment variable.
   "src/core/claude/claudeToolValidation.test.ts",
   // Reads which Claude Code plugins are on through the Claude SDK's reader.
@@ -179,6 +191,7 @@ const isolatedUnit = [
   "src/core/pi/customApiHomeAccounts.test.ts",
   "src/core/pi/customApiHomeChecks.test.ts",
   "src/core/pi/customApiListedReasoningOwner.test.ts",
+  "src/core/pi/customApiMixedStrictTools.test.ts",
   "src/core/pi/customApiParallelChecks.test.ts",
   "src/core/pi/customApiRefusedProfileOwner.test.ts",
   "src/core/pi/customApiThinkingReplaySession.test.ts",
@@ -339,22 +352,26 @@ const isolatedUnit = [
   "src/main/presence.test.ts",
   "src/main/windows.test.ts",
   "tests/phone-caret-outcome.test.ts",
-  // It loads the Claude SDK through the first mate's harness.
+  // Each loads the Claude SDK through the first mate's harness.
   "src/core/orchestrator/firstmateAgent.appToolWords.test.ts",
+  "src/core/orchestrator/firstmateAgent.summaryPoint.test.ts",
   // Each of these mocks a module the shared unit worker may already hold
   // (utilityQos, node:fs, node:timers), so the guard in pureProject.ts refuses it there.
+  "src/core/integrations/groupRules.test.ts",
+  "src/core/integrations/providers/mcp/mcpMedia.test.ts",
   "src/core/integrations/providers/mcp/serverPolicy.test.ts",
   "src/core/integrations/providers/mcp/x.test.ts",
   "src/core/integrations/providers/mcp/xEvents.test.ts",
   "src/core/orchestrator/firstmateAgent.actionAuthority.test.ts",
   "src/core/orchestrator/firstmateAgent.gotItReplyWaiting.test.ts",
+  "src/core/orchestrator/firstmateAgent.originRefusal.test.ts",
   "src/core/orchestrator/firstmateAgent.timedWaits.test.ts",
   "src/core/orchestrator/outsideActionMoment.test.ts",
-  "src/core/orchestrator/taskMoves.computerCarryOn.test.ts",
   "src/core/orchestrator/taskShortTitles.test.ts",
   "src/core/orchestrator/turnAuthority.bounded.test.ts",
   "src/core/personal/personalExtensions.lostEvent.test.ts",
   "src/core/placed/diskVolumes.test.ts",
+  "src/main/ownDisplay.test.ts",
   "tests/note-place-eval.test.ts",
 ];
 

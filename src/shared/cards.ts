@@ -35,7 +35,7 @@ import { SETTLE_FACTS_OPEN } from "./settleFacts.ts";
 
 export { CARD_WIDTHS, type CardWidth, cardWidthSchema, widerCardWidth } from "./cardWidth.ts";
 
-import { throughSchema } from "./through.ts";
+import { markedThroughSchema } from "./through.ts";
 
 export {
   SETTLE_FACT_VALUE_CLASS,
@@ -169,6 +169,8 @@ export const cardActionSchema = z.object({
    * it, and a body's script cannot press it.
    */
   critique: z.literal(true).optional(),
+  /** Only the host binds this send to a draft observation; it carries no merge effect. */
+  sendDraft: z.string().optional(),
   /** The choice says no to every other one (INF-3108); a decision with none gets `withAppDecline`'s. */
   declines: z.literal(true).optional(),
   /** A put-off ("Not until…", INF-3846 piece 3): the host keeps the card and raises it again (`./putOff`). */
@@ -338,7 +340,12 @@ export const MERGE_HELD_MARK = "data-inf-merge-held";
  */
 type FactsCard = Pick<Card, "actions" | "reviewTaskId" | "risk"> & { body?: string };
 export function takesTaskFacts(card: FactsCard): boolean {
-  if (card.reviewTaskId || card.body?.includes(MERGE_HELD_MARK)) return true;
+  if (
+    card.reviewTaskId ||
+    card.body?.includes(MERGE_HELD_MARK) ||
+    card.actions.some((a) => a.sendDraft)
+  )
+    return true;
   if (card.actions.some((action) => settleEffectOf(action) || mergeEffectOf(action))) return true;
   return card.risk !== undefined && card.actions.length === 0;
 }
@@ -987,8 +994,8 @@ export const cardMessageSchema = z.strictObject({
    * together (`replyWithSettings`).
    */
   answers: cardAnswersSchema.optional(),
-  /** On a captain's line: sent from his own command, `infinitary-axi`, or a connected service, not the window. */
-  through: throughSchema.optional(),
+  /** On a captain's line: sent from his own command, `infinitary-axi`, a connected service or a call's voice, not the window. */
+  through: markedThroughSchema.optional(),
   /** On a captain's line: the pictures it sent, each read with `inf:pictures:sent`. */
   sent: sentPicturesSchema.optional(),
   ...sentLineFields,
@@ -1158,6 +1165,23 @@ export function requestWriteEffectOf(
 }
 
 /**
+ * The task's browser view to open, as the card's attachment named it, with
+ * the card it came from (docs/task-browser.md, "Asking for help").
+ */
+export const shellBrowserSchema = z.object({
+  taskId: z.string(),
+  session: z.string(),
+  generation: z.number().int().positive(),
+  cardId: z.string(),
+  /**
+   * The card stays up unanswered, docked beside the page, so what the
+   * press carried from its field goes back there (`choice-attachments`).
+   */
+  docked: z.literal(true).optional(),
+});
+export type ShellBrowser = z.infer<typeof shellBrowserSchema>;
+
+/**
  * What the shell does after a click, when the core asks it to: open
  * Settings, on a section, and - for the host's restore-account op - with
  * the account whose sign-in the Subscriptions tab re-runs on arrival, or -
@@ -1185,24 +1209,8 @@ export const shellEffectSchema = z.object({
    * (docs/web-view.md, "The log page").
    */
   cardPage: z.object({ address: z.string().min(1).max(2048) }).optional(),
-  /**
-   * `browser`: the task's browser view to open, as the card's attachment
-   * named it, with the card it came from (docs/task-browser.md, "Asking
-   * for help").
-   */
-  browser: z
-    .object({
-      taskId: z.string(),
-      session: z.string(),
-      generation: z.number().int().positive(),
-      cardId: z.string(),
-      /**
-       * The card stays up unanswered, docked beside the page, so what the
-       * press carried from its field goes back there (`choice-attachments`).
-       */
-      docked: z.literal(true).optional(),
-    })
-    .optional(),
+  /** `browser`: the task's browser view to open. */
+  browser: shellBrowserSchema.optional(),
   restoreAccountId: z.string().optional(),
   /** Opens Add a token with the mint started (`setup-token-mint-on-work`); `computer` is absent for this Mac's own. */
   mintToken: z

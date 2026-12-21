@@ -1,5 +1,6 @@
 {
   "uiButtonPending": "处理中...",
+  "uiCallArmed": "正在等待许可",
   "uiCallConnecting": "连接中…",
   "uiCallControls": "与你的大副通话",
   "uiCallEnd": "结束通话",
@@ -18,6 +19,7 @@
   "uiCardFindPrevious": "上一个匹配",
   "uiCardKindAttention": "注意",
   "uiCardKindDecision": "决定",
+  "uiCardKindEnded": "已结束",
   "uiCardKindNote": "便笺",
   "uiCardKindTask": "任务",
   "uiCardListAside": {
@@ -107,7 +109,7 @@
   "uiSlotHigh": "困难",
   "uiSlotLow": "简单",
   "uiSlotMedium": "普通",
-  "uiSlotPremium": "顶级",
+  "uiSlotPremium": "按需",
   "uiSnoozeHour": "1 小时",
   "uiSnoozeMenuLabel": "将卡片推迟到",
   "uiSnoozeTomorrow": "明天",
@@ -156,6 +158,7 @@
   "uiTaskPriorityNormal": "普通",
   "uiTaskPriorityUrgent": "紧急",
   "uiTaskResourceRun": "运行",
+  "uiTaskResourceRunDisk": "等待磁盘空间 · 空闲 {space} GB",
   "uiTaskResourceRunFree": {
     "plural": "processors",
     "other": "排在最前 · 空闲 {processors} 个处理器和 {memory} GB"

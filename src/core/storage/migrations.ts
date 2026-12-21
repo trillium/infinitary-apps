@@ -1,3 +1,4 @@
+import { addCardLinkInput } from "../cardLinks/cardLinkInputStore";
 import { addCardLinks } from "../cardLinks/cardLinkStore";
 import { addColumn } from "./addColumn";
 import {
@@ -1731,4 +1732,12 @@ export const MIGRATIONS: readonly Migration[] = [
   (db) => addColumn(db, "captain_asks", "spoken", "INTEGER"),
   // Cards shared as links and the share fingerprint; its own comment says what and how to undo it.
   addCardLinks,
+  // What came in from shared cards' links; its own comment says what and how to undo it.
+  addCardLinkInput,
+  // The decision question a ledger row's request answered
+  // (docs/saved-data-compatibility.md, "A decision question's ledger rows"):
+  // null on every existing row, which reads as the task's own conversation.
+  // `UsageStore` is the only writer; no published view reads it. Dropping
+  // the column reverses it.
+  (db) => addColumn(db, "usage_events", "question", "TEXT"),
 ];

@@ -159,6 +159,16 @@ describe("CaptainOverrides.typedWordsFor", () => {
     expect(!found.ok && found.text).toContain("a click on its buttons is a choice");
   });
 
+  // Intent: the fork's rule that a call's words are a transcript, never typed words, meets upstream 0.8.20's voice mark on card replies.
+  it("refuses a reply spoken on a call under a card, whose words are a transcript", () => {
+    const found = overridesWith({ id: 3, at: 50, through: "voice" }, "remove it").typedWordsFor(
+      "c1",
+      undefined,
+    );
+    expect(found.ok).toBe(false);
+    expect(!found.ok && found.text).toContain("spoken on a call, not typed");
+  });
+
   it("reads the line typed in a Crewmate tab, with the command's mark", () => {
     const found = overridesWith({ id: 1, at: 1 }, "x").typedWordsFor("crewmate-tab", "T-1");
     expect(found).toEqual({ ok: true, words: "stop the sync", at: 7, through: "command" });

@@ -27,6 +27,7 @@ Open a row to see its actions, and what it can tell your automations.
 The menu at the end of a row has:
 
 - **Paused**: while its switch is on, nobody reaches it.
+- **Use on**: which projects' work may reach it (see [Use on](#use-on)).
 - **Check now**, which checks that the connection still works.
 - **Edit command**, available for a local MCP server.
 - **Sign out and remove**, or **Remove** for an MCP server.
@@ -107,6 +108,12 @@ In those last two, you stay signed in, and nothing needs to be set up again.
 
 On your iPhone or iPad, the Google row sets up the same way: you choose the client file, or paste what it holds.
 
+To connect another Google account, press **Google** under **Connections** again, or **Add another Google account** on your iPhone, iPad or Android phone.
+It goes through the same setup, with a client made in that account's own Google Cloud project, so sign in on Google's page with that account each time.
+Each account is a row of its own, with its own name, rules and approvals, and your first mate and crew name the account they use.
+If you sign in on a row with a different Google account, the row stays as it was, and Infinitary offers to add that account as a row of its own.
+**Sign out and remove** on a Google row deletes what Infinitary saved from every Google account, so with another Google row connected it asks first.
+
 With Google connected, your first mate and crew can search and read your mail, save an attachment into a task's folder, label or archive a message, draft a message and send one.
 From February 1, 2027, Google lets no AI agent fetch a file attached to a message, so from then on you save one from Gmail yourself.
 In Calendar they can list your calendars and events, read an event, find times when everyone is free, and create or update an event.
@@ -173,6 +180,16 @@ When two rows reach the same service, your first mate and your crew name the row
 A request that names only the service, such as Notion, is refused rather than guessed, and when your words leave the account open, they ask you before anything is sent or changed.
 The approval card says which account would act when the service says who is signed in.
 GitHub and Google take one account each for now.
+
+### Use on
+
+Each connection in **Connections** can serve every project, or only the projects you pick.
+Choose **Use on** in its row's menu, then **All projects** or **Selected projects**; a limited row names its projects.
+When you connect a second account of a service, Infinitary asks once which projects the new one serves.
+A crewmate working in a project left out doesn't see that connection, and its calls are refused, whatever you allowed before.
+Your first mate's own requests, and automations tied to no project, reach only connections on **All projects**, so an automation on a limited connection needs one of its projects.
+Each project's page in Settings → **Projects** lists the limited connections its work may reach.
+GitHub, GitLab, GitHub Enterprise and Bitbucket always serve every project, and a panel keeps what you allowed on its own card.
 
 ### On a computer your organization manages
 
@@ -283,6 +300,13 @@ Under an action, each place you chose **Always allow here** for has a **Remove**
 On GitHub, GitLab and Bitbucket, the row also lists each project whose directions you gave your first mate can let a crewmate's change go, and how many, with **Show** to read them in Knowledge.
 The switch beside an action turns it off, and then nobody can run it.
 
+An open row groups its actions under **Reads**, **Changes** and **Sends**, each with how many actions it holds and one rule for the whole group: **Asks you**, **Always allowed**, or **Mixed** with how many are allowed.
+Press it to set every action in the group at once; you can still set any action on its own line afterwards.
+An action its MCP server marks **Destructive** keeps its own rule, and the **Sends** group only sets its actions to **Asks you**, because a send reaches other people: allow a send on its own line.
+After you set **Reads** or **Changes** to **Always allowed**, an action the server adds later takes that rule at once, unless the server marks it destructive, and the group's line says **Added later: Always allowed** for as long as it holds.
+An action you set with the group's rule or on its own line asks you again when its description changes; one the server added later keeps following its group's rule.
+A server with many actions starts with its groups folded under **Find an action**, which shows only the actions whose name holds your words; a group's rule still sets the whole group.
+
 When your first mate or a crewmate uses an action that asks you, Infinitary puts up its own approval card.
 The card shows exactly what would run, and the reason it was given.
 A crewmate's change on GitHub, GitLab or Bitbucket that waits for you comes on the same card, under the same choices, whichever way the crewmate made it.
@@ -370,6 +394,8 @@ See [Automation](/automation/#when-it-runs).
 
 The **Infinitary command** box is for programs you run on the computer where your first mate lives, and for your own AI agents.
 With one command, they can read and act on your cards and tasks and talk to your first mate as you.
+Each card it lists says where it is: in front of you, inside an automation's card, put aside, waiting, or ended and still shown until you close it, so a program can tell which cards you can see.
+It can also put a card aside, bring one forward, or bring every card back, as your own minus does.
 A crewmate's programs get it only once you turn on **Let the crew run it** in the same box, which stays off until you do.
 Then a program a crewmate runs, such as an install step, can read, watch and leave notes, and never presses a card, replies or talks to your first mate as you.
 

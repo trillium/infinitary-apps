@@ -2,12 +2,15 @@ import { readFileSync } from "node:fs";
 import { hostname, userInfo } from "node:os";
 import { join } from "node:path";
 import type { Card } from "@shared/cards";
+import { isAlphaVersion } from "@shared/semver";
 import type { CoreEventSink } from "../events";
 import { cardConsents } from "../orchestrator/automaticChoice";
 import { type AppPaths, crewmateCardPicturesDir } from "../paths";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
 import type { AppDatabase } from "../storage/db";
 import type { TaskService } from "../tasks/taskService";
+import { CardLinkInput } from "./cardLinkInput";
+import { CardLinkInputStore } from "./cardLinkInputStore";
 import { CardLinkStore } from "./cardLinkStore";
 import { CardLinks } from "./cardLinks";
 import { SHARE_SERVICE_ADDRESS, ShareServiceClient } from "./shareService";
@@ -21,7 +24,10 @@ function accountName(): string | undefined {
   }
 }
 
-/** Cards shared as links on the first mate's computer, started once at boot (docs/card-links.md). */
+/**
+ * Cards shared as links on the first mate's computer, started once at boot (docs/card-links.md), and what came in from
+ * them, read only by the author's windows (`CardLinkInput`).
+ */
 export function startHomeCardLinks(options: {
   db: AppDatabase;
   paths: AppPaths;
@@ -29,17 +35,37 @@ export function startHomeCardLinks(options: {
   policy: Pick<ManagedPolicyOwner, "current" | "subscribe">;
   tasks: Pick<TaskService, "get">;
   card: (cardId: string) => Card | undefined;
-  answeredWith: (cardId: string) => { said?: string } | undefined;
+  /** The id of the button that answered a card, `host:`-prefixed for a host step; undefined while it is open. */
+  chosenAction: (cardId: string) => string | undefined;
   homeKey: () => string;
   computerNames: () => string[];
+  /** The running build's version; an alpha version (`isAlphaVersion`) reads the share service's alpha open. */
+  version: string;
   /** A stand-in share service's address, read only in an unpackaged build (`standIns.ts`). */
   serviceAddress?: string;
-}): CardLinks {
+}): { cardLinks: CardLinks; cardLinkInput: CardLinkInput } {
+  const store = new CardLinkStore(options.db);
+  const client = new ShareServiceClient(options.serviceAddress ?? SHARE_SERVICE_ADDRESS, fetch);
+  const input = new CardLinkInput({
+    store: new CardLinkInputStore(options.db),
+    links: store,
+    client,
+    cardKept: (cardId) => options.card(cardId) !== undefined,
+    now: Date.now,
+    emit: (counts) => options.emit("inf:card-link-input", counts),
+  });
   const links = new CardLinks({
-    store: new CardLinkStore(options.db),
-    client: new ShareServiceClient(options.serviceAddress ?? SHARE_SERVICE_ADDRESS, fetch),
+    store,
+    client,
+    channel: isAlphaVersion(options.version) ? "alpha" : "stable",
     card: options.card,
-    answeredWith: options.answeredWith,
+    answeredWith: (cardId) => {
+      const action = options.chosenAction(cardId);
+      if (action === undefined) return undefined;
+      const id = action.replace(/^host:/, "");
+      const said = options.card(cardId)?.actions.find((one) => one.id === id)?.label;
+      return said ? { said } : {};
+    },
     consentOn: (card) => {
       const record = card.taskId ? options.tasks.get(card.taskId) : undefined;
       const { allowance, validationDecision } = cardConsents(record?.delivery, card.id);
@@ -63,8 +89,15 @@ export function startHomeCardLinks(options: {
       }
     },
     now: Date.now,
-    emit: (view) => options.emit("inf:card-links", view),
+    emit: (view) => {
+      options.emit("inf:card-links", view);
+      // A link made, ended or forgotten opens or closes its owner connection.
+      input.sync();
+    },
+    shared: (row, copy) => input.shared(row, copy),
+    cardsGone: () => input.forgetGoneCards(),
   });
   options.policy.subscribe(() => options.emit("inf:card-links", links.view()));
-  return links;
+  input.sync();
+  return { cardLinks: links, cardLinkInput: input };
 }

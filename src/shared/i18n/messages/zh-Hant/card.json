@@ -236,6 +236,7 @@
   "cardConsentReaches": "適用範圍",
   "cardConsentReachesAll": "所有專案和你的個人工作區",
   "cardConsentReachesNamed": "它指定的專案",
+  "cardConsentReachesProject": "給大副的指引，以及 {project} 的任務",
   "cardConsentReads": "讀取",
   "cardConsentReadsList": "讀取{list}",
   "cardConsentReadsNothing": "不讀取你的任何內容",
@@ -253,6 +254,7 @@
   },
   "cardConsentTurnBackOn": "你可以重新開啟它。",
   "cardConsentTurnsOff": "關閉",
+  "cardConsentTurnsOffInProject": "僅限 {project} 的任務，且只在這份作業手冊開啟期間。",
   "cardConsentUses": "使用",
   "cardConsentUsesActions": {
     "plural": "count",
@@ -276,6 +278,13 @@
   "cardCrewmateSendFailed": "這一行現在無法送出。",
   "cardCrewmateSurface": "船員",
   "cardDecline": "拒絕",
+  "cardEndedClose": "關閉",
+  "cardEndedCloseCard": "關閉卡片",
+  "cardEndedCloseRest": "關閉 · 這張卡片上沒有等你處理的事",
+  "cardEndedLineCrewmate": "它的船員結束了這張卡片。這張卡片上沒有等你處理的事。",
+  "cardEndedLineCrewmateReason": "它的船員結束了這張卡片：{reason}。這張卡片上沒有等你處理的事。",
+  "cardEndedLineFirstmate": "你的大副結束了這張卡片。這張卡片上沒有等你處理的事。",
+  "cardEndedLineFirstmateReason": "你的大副結束了這張卡片：{reason}。這張卡片上沒有等你處理的事。",
   "cardEndedSettledLine": "已按你的回覆定下：{reason}。這張卡片上沒有等你處理的事。",
   "cardFileInChange": "在這次變更中",
   "cardFileInFolder": "已儲存到檔案夾 {folder}",
@@ -311,6 +320,9 @@
   "cardFirstmateCrewOnlyTitle": "你的大副已換到 {model}",
   "cardGateStripHeading": "「{label}」讓這個被攔下的呼叫執行一次",
   "cardGateStripNote": "點擊之前不會執行任何內容。同一呼叫再次執行需要再次同意。",
+  "cardGotIt": "知道了",
+  "cardGotItRest": "知道了 · 筆記會保留",
+  "cardGotItRestRecord": "知道了 · 筆記會留在 {key} 的紀錄中",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",
@@ -347,8 +359,32 @@
   "cardLeaveHide": "隱藏",
   "cardLeaveHidePanelRest": "隱藏 · 這個檢視仍可使用",
   "cardLeaveHideRest": "隱藏 · 任務繼續進行",
+  "cardLinkInputEmpty": "連結那邊還沒有任何內容。",
+  "cardLinkInputLead": "這些是持有連結的人寫的。名字是他們自己輸入的，沒有人核實過。",
+  "cardLinkInputOpen": "來自連結：{counts}",
+  "cardLinkInputTitle": "來自連結",
+  "cardLinkInputVotes": "投票",
+  "cardLinkNoteCount": {
+    "plural": "count",
+    "other": "{count} 則筆記"
+  },
+  "cardLinkNoteOnCard": "針對整張卡片",
+  "cardLinkNoteOnPicture": "針對一張圖片",
+  "cardLinkNoteOnWords": "針對「{excerpt}」",
+  "cardLinkNoteQuote": "一位查看連結的人（{who}）寫道：",
+  "cardLinkNoteRemove": "移除",
+  "cardLinkNoteRemoveFailed": "無法連線到分享服務。筆記沒有移除。",
+  "cardLinkNoteUse": "用在我的回覆裡",
   "cardLinkRefused": "Infinitary 沒有開啟此位址",
   "cardLinkRefusedDismiss": "關閉",
+  "cardLinkVoteCount": {
+    "plural": "count",
+    "other": "{count} 票"
+  },
+  "cardLinkVotesFromLink": {
+    "plural": "count",
+    "other": "來自連結的 {count} 票"
+  },
   "cardModelAndEffort": "{model} · 推理：{level}",
   "cardModelCreditsMove": "在那之前把你的大副改用 {model} 嗎？",
   "cardModelCreditsOthers": "它的其他模型仍有額度，你的訊息也已儲存。",
@@ -493,6 +529,7 @@
   "cardRecordYouSaid": "你說了",
   "cardReplyHint": "還有要補充的嗎？",
   "cardRequiredActionCrewBrowser": "在船員的瀏覽器中完成",
+  "cardRequiredActionMergedApart": "{task} 合併到了 {project}，其餘工作合併到了 {rest}，因此不會有一個標籤包含全部工作。",
   "cardRequiredActionNothingMerged": "{task} 未合併就已關閉，因此不會有標籤包含它的工作。",
   "cardRequiredActionTagFound": "標籤 {tag} 已包含此步驟等待的工作。",
   "cardRequiredActionTerminalClosed": "什麼都沒有執行：在你按下 Return 鍵之前終端機已關閉。",
@@ -584,6 +621,14 @@
   "cardShareDayCount": {
     "plural": "count",
     "other": "{count} 天"
+  },
+  "cardShareDayCountAfterFirstWeek": {
+    "plural": "count",
+    "other": "{count} 天（第一週後）"
+  },
+  "cardShareDayCountFrom": {
+    "plural": "count",
+    "other": "{count} 天（{date} 起）"
   },
   "cardShareDays": "連結有效期",
   "cardShareDetailCount": {

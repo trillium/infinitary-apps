@@ -1,5 +1,6 @@
 {
   "uiButtonPending": "처리 중...",
+  "uiCallArmed": "허용 대기 중",
   "uiCallConnecting": "연결 중…",
   "uiCallControls": "일등항해사와 통화",
   "uiCallEnd": "통화 끝내기",
@@ -18,6 +19,7 @@
   "uiCardFindPrevious": "이전 일치 항목",
   "uiCardKindAttention": "주의",
   "uiCardKindDecision": "결정",
+  "uiCardKindEnded": "끝남",
   "uiCardKindNote": "알림",
   "uiCardKindTask": "작업",
   "uiCardListAside": {
@@ -107,7 +109,7 @@
   "uiSlotHigh": "어려움",
   "uiSlotLow": "간단",
   "uiSlotMedium": "보통",
-  "uiSlotPremium": "프리미엄",
+  "uiSlotPremium": "온디맨드",
   "uiSnoozeHour": "1시간",
   "uiSnoozeMenuLabel": "카드를 다시 알릴 시간",
   "uiSnoozeTomorrow": "내일",
@@ -156,6 +158,7 @@
   "uiTaskPriorityNormal": "보통",
   "uiTaskPriorityUrgent": "긴급",
   "uiTaskResourceRun": "실행",
+  "uiTaskResourceRunDisk": "디스크 공간 대기 중 · {space}GB 여유",
   "uiTaskResourceRunFree": {
     "plural": "processors",
     "other": "다음 차례 · 프로세서 {processors}개와 {memory}GB 여유"

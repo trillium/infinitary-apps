@@ -4,6 +4,7 @@
   "shareAddYourName": "Ajouter votre nom",
   "shareAuthorNote": "{name} (a partagé cette carte)",
   "shareCancel": "Annuler",
+  "shareCardView": "Carte",
   "shareClearAnchor": "Retirer",
   "shareClearAnchorLabel": "Ne plus le désigner avec cette note",
   "shareClose": "Fermer",
@@ -42,8 +43,16 @@
   "shareNotSent": "L’envoi n’a pas abouti. Réessayez dans une minute.",
   "shareNoteLabel": "Votre note",
   "shareNotePlaceholder": "Votre note. Toute personne qui a le lien la voit.",
+  "shareNotesCollapse": "Replier les notes",
+  "shareNotesCount": {
+    "plural": "count",
+    "one": "{count} note",
+    "many": "{count} notes",
+    "other": "{count} notes"
+  },
   "shareNotesFull": "Cette carte contient déjà autant de notes que possible.",
   "shareNotesHeading": "Notes",
+  "shareNotesShow": "Afficher les notes, {notes}",
   "shareNotesTab": {
     "plural": "count",
     "one": "Notes · {count}",

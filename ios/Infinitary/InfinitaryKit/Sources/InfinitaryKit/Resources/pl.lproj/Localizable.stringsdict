@@ -539,6 +539,26 @@
       <string>%1$ld czeka na zadanie %2$@</string>
     </dict>
   </dict>
+  <key>batchesPanelStateMergeFailing</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Kontrole zaliczone; scalanie trwa od %3$@. Scalenie raz nie powiodło się tam, gdzie znajduje się projekt; aplikacja próbuje dalej (%2$@)</string>
+      <key>few</key>
+      <string>Kontrole zaliczone; scalanie trwa od %3$@. Scalenie %1$ld razy nie powiodło się tam, gdzie znajduje się projekt; aplikacja próbuje dalej (%2$@)</string>
+      <key>many</key>
+      <string>Kontrole zaliczone; scalanie trwa od %3$@. Scalenie %1$ld razy nie powiodło się tam, gdzie znajduje się projekt; aplikacja próbuje dalej (%2$@)</string>
+      <key>other</key>
+      <string>Kontrole zaliczone; scalanie trwa od %3$@. Scalenie %1$ld razy nie powiodło się tam, gdzie znajduje się projekt; aplikacja próbuje dalej (%2$@)</string>
+    </dict>
+  </dict>
   <key>batchesPanelStopSays</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1059,6 +1079,66 @@
       <string>%1$ld innej części porzuconej</string>
     </dict>
   </dict>
+  <key>cardLinkNoteCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld notatka</string>
+      <key>few</key>
+      <string>%1$ld notatki</string>
+      <key>many</key>
+      <string>%1$ld notatek</string>
+      <key>other</key>
+      <string>%1$ld notatki</string>
+    </dict>
+  </dict>
+  <key>cardLinkVoteCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld głos</string>
+      <key>few</key>
+      <string>%1$ld głosy</string>
+      <key>many</key>
+      <string>%1$ld głosów</string>
+      <key>other</key>
+      <string>%1$ld głosu</string>
+    </dict>
+  </dict>
+  <key>cardLinkVotesFromLink</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld głos z linku</string>
+      <key>few</key>
+      <string>%1$ld głosy z linku</string>
+      <key>many</key>
+      <string>%1$ld głosów z linku</string>
+      <key>other</key>
+      <string>%1$ld głosu z linku</string>
+    </dict>
+  </dict>
   <key>cardNoteQueued</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1297,6 +1377,46 @@
       <string>%1$ld dni</string>
       <key>other</key>
       <string>%1$ld dnia</string>
+    </dict>
+  </dict>
+  <key>cardShareDayCountAfterFirstWeek</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld dzień, po pierwszym tygodniu</string>
+      <key>few</key>
+      <string>%1$ld dni, po pierwszym tygodniu</string>
+      <key>many</key>
+      <string>%1$ld dni, po pierwszym tygodniu</string>
+      <key>other</key>
+      <string>%1$ld dnia, po pierwszym tygodniu</string>
+    </dict>
+  </dict>
+  <key>cardShareDayCountFrom</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld dzień, od %2$@</string>
+      <key>few</key>
+      <string>%1$ld dni, od %2$@</string>
+      <key>many</key>
+      <string>%1$ld dni, od %2$@</string>
+      <key>other</key>
+      <string>%1$ld dnia, od %2$@</string>
     </dict>
   </dict>
   <key>cardShareDetailCount</key>
@@ -1837,6 +1957,26 @@
       <string>Usługi %2$@ są włączone.</string>
       <key>other</key>
       <string>Usługi %2$@ są włączone.</string>
+    </dict>
+  </dict>
+  <key>keptOpenWorkParts</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>jego część %2$@ jest wciąż otwarta</string>
+      <key>few</key>
+      <string>jego części %2$@ są wciąż otwarte</string>
+      <key>many</key>
+      <string>jego części %2$@ są wciąż otwarte</string>
+      <key>other</key>
+      <string>jego części %2$@ są wciąż otwarte</string>
     </dict>
   </dict>
   <key>knowledgePanelAllDirections</key>
@@ -3327,6 +3467,46 @@
       <string>%1$ld otwartego zadania dołącza do projektu %2$@, z zachowaniem kluczy:</string>
     </dict>
   </dict>
+  <key>projectsMovePanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld panel z plików przenoszonych repozytoriów trafia do projektu %2$@ jako wyłączony; aby go pokazać, dodaj go tam ponownie.</string>
+      <key>few</key>
+      <string>%1$ld panele z plików przenoszonych repozytoriów trafiają do projektu %2$@ jako wyłączone; aby je pokazać, dodaj tam każdy ponownie.</string>
+      <key>many</key>
+      <string>%1$ld paneli z plików przenoszonych repozytoriów trafia do projektu %2$@ jako wyłączone; aby je pokazać, dodaj tam każdy ponownie.</string>
+      <key>other</key>
+      <string>%1$ld panelu z plików przenoszonych repozytoriów trafia do projektu %2$@ jako wyłączone; aby je pokazać, dodaj tam każdy ponownie.</string>
+    </dict>
+  </dict>
+  <key>projectsMoveRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld procedura z plików przenoszonych repozytoriów trafia do projektu %2$@ jako wyłączona; aby jej używać, dodaj ją tam ponownie.</string>
+      <key>few</key>
+      <string>%1$ld procedury z plików przenoszonych repozytoriów trafiają do projektu %2$@ jako wyłączone; aby ich używać, dodaj tam każdą ponownie.</string>
+      <key>many</key>
+      <string>%1$ld procedur z plików przenoszonych repozytoriów trafia do projektu %2$@ jako wyłączone; aby ich używać, dodaj tam każdą ponownie.</string>
+      <key>other</key>
+      <string>%1$ld procedury z plików przenoszonych repozytoriów trafia do projektu %2$@ jako wyłączone; aby ich używać, dodaj tam każdą ponownie.</string>
+    </dict>
+  </dict>
   <key>projectsPickerCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3365,6 +3545,46 @@
       <string>Dodać %1$ld projektów?</string>
       <key>other</key>
       <string>Dodać %1$ld projektu?</string>
+    </dict>
+  </dict>
+  <key>projectsSetupPanels</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Jego pliki zawierają %1$ld panel, który przychodzi wyłączony; włącz go w sekcji Ustawienia → Panele.</string>
+      <key>few</key>
+      <string>Jego pliki zawierają %1$ld panele, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.</string>
+      <key>many</key>
+      <string>Jego pliki zawierają %1$ld paneli, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.</string>
+      <key>other</key>
+      <string>Jego pliki zawierają %1$ld panelu, które przychodzą wyłączone; włącz każdy w sekcji Ustawienia → Panele.</string>
+    </dict>
+  </dict>
+  <key>projectsSetupRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Jego pliki zawierają %1$ld procedurę, która przychodzi wyłączona; włącz ją w sekcji Ustawienia → Procedury.</string>
+      <key>few</key>
+      <string>Jego pliki zawierają %1$ld procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.</string>
+      <key>many</key>
+      <string>Jego pliki zawierają %1$ld procedur, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.</string>
+      <key>other</key>
+      <string>Jego pliki zawierają %1$ld procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>
@@ -3918,13 +4138,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>Zezwól na %1$ld dokładnie określone użycie sekretów pokazane w Infinitary – teraz i za każdym razem, gdy pojawi się o nie prośba.</string>
+      <string>Zezwól teraz na %1$ld użycie sekretów pokazane w Infinitary i ustaw jego sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
       <key>few</key>
-      <string>Zezwól na %1$ld dokładnie określone użycia sekretów pokazane w Infinitary – teraz i za każdym razem, gdy pojawi się prośba o któreś z nich.</string>
+      <string>Zezwól teraz na %1$ld użycia sekretów pokazane w Infinitary i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
       <key>many</key>
-      <string>Zezwól na %1$ld dokładnie określonych użyć sekretów pokazanych w Infinitary – teraz i za każdym razem, gdy pojawi się prośba o któreś z nich.</string>
+      <string>Zezwól teraz na %1$ld użyć sekretów pokazanych w Infinitary i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
       <key>other</key>
-      <string>Zezwól na %1$ld dokładnie określonego użycia sekretów pokazanego w Infinitary – teraz i za każdym razem, gdy pojawi się prośba o któreś z nich.</string>
+      <string>Zezwól teraz na %1$ld użycia sekretów pokazanego w Infinitary i ustaw ich sekrety na „Zawsze dozwolone” dla dowolnego programu.</string>
     </dict>
   </dict>
   <key>secretsRowsConfirmOnce</key>
@@ -4561,6 +4781,26 @@
       <string>%1$ld wytycznych</string>
       <key>other</key>
       <string>%1$ld wytycznej</string>
+    </dict>
+  </dict>
+  <key>settingsIntegrationsGroupDestructive</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld niszczące zachowuje własną regułę</string>
+      <key>few</key>
+      <string>%1$ld niszczące zachowują własne reguły</string>
+      <key>many</key>
+      <string>%1$ld niszczących zachowuje własne reguły</string>
+      <key>other</key>
+      <string>%1$ld niszczącego zachowuje własne reguły</string>
     </dict>
   </dict>
   <key>settingsIntegrationsHomeLine</key>
@@ -5253,6 +5493,26 @@
       <string>its limit of %1$ld agent at once is reached</string>
       <key>other</key>
       <string>its limit of %1$ld agents at once is reached</string>
+    </dict>
+  </dict>
+  <key>shareNotesCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld uwaga</string>
+      <key>few</key>
+      <string>%1$ld uwagi</string>
+      <key>many</key>
+      <string>%1$ld uwag</string>
+      <key>other</key>
+      <string>%1$ld uwagi</string>
     </dict>
   </dict>
   <key>shareNotesTab</key>

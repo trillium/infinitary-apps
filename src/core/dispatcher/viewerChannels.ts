@@ -22,5 +22,6 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
   "inf:call:start",
   "inf:call:audio",
   "inf:call:card",
+  "inf:call:moved",
   "inf:call:end",
 ]);

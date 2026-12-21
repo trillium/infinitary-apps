@@ -765,6 +765,7 @@ describe("CI job names (INF-2410 scheme A, trigger first)", () => {
     const called = new Set([
       "alpha-wait.yml",
       "android-play-pictures.yml",
+      "android-release-launch.yml",
       "batch-checks.yml",
       "linux-startup.yml",
       "mac-installer.yml",
@@ -798,6 +799,7 @@ describe("CI job names (INF-2410 scheme A, trigger first)", () => {
     expect(callOnly.toSorted()).toEqual([
       "alpha-wait.yml",
       "android-play-pictures.yml",
+      "android-release-launch.yml",
       "batch-checks.yml",
       "linux-startup.yml",
       "mac-installer.yml",

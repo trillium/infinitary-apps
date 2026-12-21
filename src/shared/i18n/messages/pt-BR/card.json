@@ -260,6 +260,7 @@
   "cardConsentReaches": "Alcance",
   "cardConsentReachesAll": "Todos os projetos e seu espaço de trabalho pessoal",
   "cardConsentReachesNamed": "Os projetos que ele nomeia",
+  "cardConsentReachesProject": "As orientações do seu imediato e as tarefas de {project}",
   "cardConsentReads": "Lê",
   "cardConsentReadsList": "Lê {list}",
   "cardConsentReadsNothing": "Não lê nada seu",
@@ -283,6 +284,7 @@
   },
   "cardConsentTurnBackOn": "Você pode ativá-lo de novo.",
   "cardConsentTurnsOff": "Desativa",
+  "cardConsentTurnsOffInProject": "Só nas tarefas de {project}, enquanto este manual estiver ativado.",
   "cardConsentUses": "Usa",
   "cardConsentUsesActions": {
     "plural": "count",
@@ -310,6 +312,13 @@
   "cardCrewmateSendFailed": "Não foi possível enviar esta linha agora.",
   "cardCrewmateSurface": "Tripulante",
   "cardDecline": "Recusar",
+  "cardEndedClose": "Fechar",
+  "cardEndedCloseCard": "Fechar cartão",
+  "cardEndedCloseRest": "Fechar · nada nele aguarda você",
+  "cardEndedLineCrewmate": "O tripulante encerrou este cartão. Nada nele aguarda você.",
+  "cardEndedLineCrewmateReason": "O tripulante encerrou este cartão: {reason}. Nada nele aguarda você.",
+  "cardEndedLineFirstmate": "Seu imediato encerrou este cartão. Nada nele aguarda você.",
+  "cardEndedLineFirstmateReason": "Seu imediato encerrou este cartão: {reason}. Nada nele aguarda você.",
   "cardEndedSettledLine": "Resolvido pela sua resposta: {reason}. Nada nele aguarda você.",
   "cardFileInChange": "na mudança",
   "cardFileInFolder": "salvo na pasta {folder}",
@@ -349,6 +358,9 @@
   "cardFirstmateCrewOnlyTitle": "Seu imediato passou para {model}",
   "cardGateStripHeading": "{label} deixa esta chamada interrompida rodar uma vez",
   "cardGateStripNote": "Nada roda antes do seu clique. A mesma chamada de novo precisa de outro sim.",
+  "cardGotIt": "Entendi",
+  "cardGotItRest": "Entendi · a nota fica salva",
+  "cardGotItRestRecord": "Entendi · a nota fica no registro de {key}",
   "cardHeadMoreProjects": "+{count}",
   "cardHeadMoreProjectsLabel": {
     "plural": "count",
@@ -391,8 +403,38 @@
   "cardLeaveHide": "Ocultar",
   "cardLeaveHidePanelRest": "Ocultar · a visualização continua disponível",
   "cardLeaveHideRest": "Ocultar · a tarefa continua",
+  "cardLinkInputEmpty": "Nada chegou pelo link ainda.",
+  "cardLinkInputLead": "Pessoas com o link escreveram isto. Os nomes são o que elas digitaram, e ninguém os verificou.",
+  "cardLinkInputOpen": "Pelo link: {counts}",
+  "cardLinkInputTitle": "Pelo link",
+  "cardLinkInputVotes": "Votos",
+  "cardLinkNoteCount": {
+    "plural": "count",
+    "one": "{count} nota",
+    "many": "{count} de notas",
+    "other": "{count} notas"
+  },
+  "cardLinkNoteOnCard": "Sobre o cartão inteiro",
+  "cardLinkNoteOnPicture": "Sobre uma imagem",
+  "cardLinkNoteOnWords": "Sobre “{excerpt}”",
+  "cardLinkNoteQuote": "Uma pessoa com o link, {who}, escreveu:",
+  "cardLinkNoteRemove": "Remover",
+  "cardLinkNoteRemoveFailed": "Não foi possível acessar o serviço de compartilhamento. A nota não foi removida.",
+  "cardLinkNoteUse": "Usar na minha resposta",
   "cardLinkRefused": "O Infinitary não abriu este endereço",
   "cardLinkRefusedDismiss": "Dispensar",
+  "cardLinkVoteCount": {
+    "plural": "count",
+    "one": "{count} voto",
+    "many": "{count} de votos",
+    "other": "{count} votos"
+  },
+  "cardLinkVotesFromLink": {
+    "plural": "count",
+    "one": "{count} voto pelo link",
+    "many": "{count} de votos pelo link",
+    "other": "{count} votos pelo link"
+  },
   "cardModelAndEffort": "{model} · Raciocínio: {level}",
   "cardModelCreditsMove": "Mudar seu imediato para {model} até lá?",
   "cardModelCreditsOthers": "Os outros modelos ainda têm franquia, e suas mensagens ficam guardadas.",
@@ -545,6 +587,7 @@
   "cardRecordYouSaid": "Você disse",
   "cardReplyHint": "algo a acrescentar?",
   "cardRequiredActionCrewBrowser": "Fazer no navegador da tripulação",
+  "cardRequiredActionMergedApart": "{task} foi mesclada em {project} e o resto do trabalho em {rest}, então nenhuma tag vai conter tudo.",
   "cardRequiredActionNothingMerged": "{task} foi fechada sem merge, então nenhuma tag vai conter o trabalho dela.",
   "cardRequiredActionTagFound": "A tag {tag} contém o trabalho que esta etapa esperava.",
   "cardRequiredActionTerminalClosed": "Nada foi executado: o terminal foi fechado antes de você pressionar Return.",
@@ -652,6 +695,18 @@
     "one": "{count} dia",
     "many": "{count} dias",
     "other": "{count} dias"
+  },
+  "cardShareDayCountAfterFirstWeek": {
+    "plural": "count",
+    "one": "{count} dia, depois da sua primeira semana",
+    "many": "{count} dias, depois da sua primeira semana",
+    "other": "{count} dias, depois da sua primeira semana"
+  },
+  "cardShareDayCountFrom": {
+    "plural": "count",
+    "one": "{count} dia, a partir de {date}",
+    "many": "{count} dias, a partir de {date}",
+    "other": "{count} dias, a partir de {date}"
   },
   "cardShareDays": "Duração do link",
   "cardShareDetailCount": {

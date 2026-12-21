@@ -10,6 +10,11 @@ import {
   taskFileRefSchema,
 } from "../cardFiles";
 import {
+  cardLinkInputCountsSchema,
+  cardLinkInputSchema,
+  cardLinkNoteRemovedSchema,
+} from "../cardLinkInput";
+import {
   cardLinkEndResultSchema,
   cardLinkResultSchema,
   cardLinksViewSchema,
@@ -26,6 +31,7 @@ import {
   CARD_MEDIA_TYPES,
   CARD_TYPEFACE_TYPES,
 } from "../cardPictures";
+import { cardPlacesSchema } from "../cardPlace";
 import {
   cardSearchAnswerSchema,
   cardSearchRequestSchema,
@@ -41,11 +47,12 @@ import {
   pastCardSchema,
   shellEffectSchema,
 } from "../cards";
+import { pastedFilesSchema } from "../composer";
 import { FILE_VIEW_ID, fileViewAnswerSchema } from "../fileViewer";
 import { messageFilesSchema, messagePicturesSchema } from "../pictureSets";
 import { screenShownSchema } from "../screens";
 import { taskBrowserHandleSchema } from "../taskBrowser";
-import { type ChannelDeclaration, okSchema, pastedFilesSchema } from "./common";
+import { type ChannelDeclaration, okSchema } from "./common";
 
 export const cardChannels = {
   "inf:cards:list": {
@@ -386,6 +393,17 @@ export const cardChannels = {
     request: z.tuple([z.string().min(1).max(256), z.string().min(1).max(128).nullable()]),
     response: openCardFileResultSchema,
   },
+  // Where every open card stands for the captain, and every ended card the
+  // stack still draws (docs/card-threads.md, "Where a card is"): a pure
+  // read, with the rows an automation card draws, which `inf:cards:list`
+  // leaves out, as the stage shows them.
+  "inf:cards:places": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: cardPlacesSchema,
+  },
   // A closed card as the captain last saw it (FI3-579 piece 2): a pure
   // read, null for a card that is open or unknown.
   "inf:cards:past": {
@@ -521,5 +539,30 @@ export const cardChannels = {
     reach: "views",
     request: z.tuple([z.string().min(1).max(64), z.boolean()]),
     response: cardLinkResultSchema,
+  },
+  // What came in from a card's links (docs/card-links.md, "What came in from the link"): strangers' words, read by the
+  // author's windows alone; no agent, prompt, search or report reads it.
+  // Which cards have votes and notes from their links, and how many; never the words.
+  "inf:card-link-input:counts": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: cardLinkInputCountsSchema,
+  },
+  "inf:card-link-input:card": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(128)]),
+    response: cardLinkInputSchema,
+  },
+  // The author's Remove: the share service deletes the note with its replies, and the app forgets them.
+  "inf:card-link-input:remove": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(128), z.string().min(1).max(64)]),
+    response: cardLinkNoteRemovedSchema,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

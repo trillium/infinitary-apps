@@ -41,7 +41,7 @@ import {
 } from "./roomRetry";
 import { START_AGAIN_KEY, TaskGraphRefusal } from "./taskGraph";
 import { TaskService } from "./taskService";
-import { keyOrId, type TaskWriter } from "./taskWriter";
+import { keyOrId, START_GO_REF, type TaskWriter } from "./taskWriter";
 
 /** Who gave a task's first start a go that outlasts a wait (`TaskStarts.recordGo`). */
 export type StartGo = "captain" | "firstmate" | "as-is";
@@ -52,13 +52,6 @@ export const REQUESTED_GO_LINES = {
   captain: saidLine(said("recordGoCaptain")),
   firstmate: saidLine(said("recordGoFirstmate")),
 } as const;
-/**
- * The ref every go carries, so one indexed read finds it: the captain's
- * queue's line, a requested start's line when it ended short of its claim,
- * the start as is, and a claim's starting line, since a claim follows only
- * a go.
- */
-const START_GO_REF = "start-go";
 
 /** The record's status line when a start whose outcome is unknown goes back to the queue. */
 export const UNCONFIRMED_START_RETURNED = "returned to the queue - the start was not confirmed";
@@ -542,7 +535,7 @@ export class TaskStarts {
   crewStopOf(record: TaskRecord): CrewStop | undefined {
     if (record.kind !== "work" || record.status !== "active" || record.backlogSince == null)
       return undefined;
-    const line = this.writer.events.latestStopLine(record.id);
+    const line = this.writer.latestStopLine(record.id);
     if (!line || line.at < record.backlogSince || line.data?.backlog !== "entered")
       return undefined;
     const stop = crewStopSchema.safeParse(line.data?.crewStop);
@@ -551,7 +544,7 @@ export class TaskStarts {
 
   /** When the newest line that stopped or started this task was written, if any. */
   latestStopAt(id: string): number | undefined {
-    return this.writer.events.latestStopLine(id)?.at;
+    return this.writer.latestStopLine(id)?.at;
   }
 
   /**
@@ -577,7 +570,7 @@ export class TaskStarts {
     const open = record.status === "open" && record.startPolicy === "on-request";
     const parked = record.status === "active" && record.backlogSince != null;
     if (!open && !parked) return false;
-    const line = this.writer.events.latestStopLine(record.id);
+    const line = this.writer.latestStopLine(record.id);
     if (!line) return false;
     if (parked && line.at < (record.backlogSince ?? 0)) return false;
     if (line.data?.captainStop === true) return true;
@@ -692,11 +685,12 @@ export class TaskStarts {
 
   /** Whether a go for the task's first start is on its timeline (`recordGo`). */
   hadGo(id: string): boolean {
-    const events = this.writer.events;
-    return (
-      events.latestAtForRef(id, "note", START_GO_REF) !== undefined ||
-      events.latestAtForRef(id, "status", START_GO_REF) !== undefined
-    );
+    return this.goAt(id) !== undefined;
+  }
+
+  /** When the go for the task's first start was written (`recordGo`), if one was. */
+  goAt(id: string): number | undefined {
+    return this.writer.startGoAt(id);
   }
 
   /** The attempt is claimed, refused, or no longer the thing the board should preview. */

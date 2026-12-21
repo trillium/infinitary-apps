@@ -33,6 +33,7 @@ import type { CommandRelay } from "./axi/commandRelay";
 import type { Batches } from "./batches/batches";
 import type { Calls } from "./call/calls";
 import type { LiveVoiceModels } from "./call/liveVoiceModels";
+import type { CardLinkInput } from "./cardLinks/cardLinkInput";
 import type { CardLinks } from "./cardLinks/cardLinks";
 import type { ClaudeTokenFolders } from "./claude/claudeTokenFolders";
 import type { ComputerPort } from "./computers/computers";
@@ -166,6 +167,10 @@ export type CoreServices = {
   scheduler: Scheduler;
   /** Rules from each repository's own files (docs/project-files.md). */
   projectFiles: ProjectFileRules;
+  /** The runbooks repositories' own folders bring (docs/runbooks.md, "From a project"). */
+  projectRunbooks: import("./projectFiles/projectRunbooks").ProjectRunbooks;
+  /** The panels repositories' own folders bring (docs/project-files.md, "Panels"). */
+  projectPanels: import("./projectFiles/projectPanels").ProjectPanels;
   /** The host's one clock and interval (P5); stopped at dispose. */
   ticker: Ticker;
   jobs: JobManager;
@@ -520,6 +525,11 @@ export type CoreServices = {
   reports: OutputReports;
   /** Cards shared as links (docs/card-links.md): the one place a card's copy is built, sealed and sent. */
   cardLinks: CardLinks;
+  /**
+   * Votes and notes people left on shared cards (docs/card-links.md, "What came in from the link"): strangers' words,
+   * read only by the author's windows through `inf:card-link-input:card`, never by an agent.
+   */
+  cardLinkInput: CardLinkInput;
   activity: ActivityStore;
   /** Knowledge (docs/knowledge.md); present in every home, absent only in a helper or test. */
   knowledge?: KnowledgeService;

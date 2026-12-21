@@ -8,7 +8,7 @@ import { leaveSettings } from "./handoverCards";
 import { launchApp } from "./launch";
 import { seedPersonalWorkspace } from "./personalFixtures";
 import { settingRow, settingsSection } from "./settings";
-import { commandSearch, pressKey, pressKeyTakingFrame, pressWindowKey } from "./windowKeys";
+import { commandSearch, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
  * The fork's owner asked that each fork build be named by its upstream version and the build's
@@ -113,7 +113,8 @@ test("the settings-pointer panel's point and command search each land on the thr
       await test.step(`point.openSettings lands on ${item}`, async () => {
         const body = panelBody(page, POINTER);
         await body.locator("[data-pointer-item]").fill(item);
-        await pressKeyTakingFrame(body.locator(`[data-pointer-open="${section}"]`), "Enter");
+        // Settings folds the panel away behind it and keeps its frame, so the key is a plain press.
+        await pressKey(body.locator(`[data-pointer-open="${section}"]`), "Enter");
         await expect(settingRow(page, item)).toHaveAttribute("data-setting-landed", "on");
         await leaveSettings(page);
       });

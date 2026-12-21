@@ -1,19 +1,27 @@
 import { createRequire } from "node:module";
 import { Worker } from "node:worker_threads";
 import { unpackedAsarPath } from "../plainFs";
+import type { SessionFileLook, SessionFileRead } from "./sessionReader";
 
 /**
- * SQLite databases on a thread of their own, for a store whose writes the
- * main thread must never wait on: the completion journal
- * (`SessionCompletionStore`), which commits as a crewmate's transcript
- * grows. Each commit waits for the disk to keep it, and on a busy disk that
- * wait held the whole app (the alpha.205 freeze record).
+ * SQLite databases, and the transcripts they index, on a thread of their
+ * own, for a store whose disk work the main thread must never wait on: the
+ * completion journal (`SessionCompletionStore`), which reads a crewmate's
+ * transcript as it grows and commits what it found. Each read and each
+ * commit waits for the disk, and on a busy disk those waits held the whole
+ * app (the alpha.205 freeze record).
  *
- * - One thread runs every database's work, one ask at a time, in the order
- *   asked, so a write asked before another is kept before it.
+ * - One thread runs every database's work and every read, one ask at a
+ *   time, in the order asked, so a write asked before another is kept
+ *   before it, and a follower's read and write run in its scan's order.
  * - A write is one transaction: all its statements are kept, or none.
  * - The thread holds nothing a lost thread would need: a database it had
- *   open is gone with it, and its owner opens it again.
+ *   open is gone with it, and its owner opens it again; a read opens and
+ *   closes its file within the ask.
+ * - An ask keeps its process alive until it is answered, as a pending file
+ *   write would, and an idle thread, open databases and all, keeps none
+ *   alive: a plain Node process that used it ends on its own once its last
+ *   ask is answered, and not before.
  */
 
 export type SqliteValue = string | number | null;
@@ -31,13 +39,16 @@ export type SqliteThread = {
   /** The statements, in order, in one transaction. */
   write(handle: number, statements: readonly SqliteStatement[]): Promise<void>;
   close(handle: number): Promise<void>;
+  /** A look at a file (`SessionFileLook`), read on the thread. */
+  read: SessionFileLook;
 };
 
 type Ask =
   | { kind: "open"; path: string; setup: string }
   | { kind: "all"; handle: number; sql: string; params: readonly SqliteValue[] }
   | { kind: "write"; handle: number; statements: readonly SqliteStatement[] }
-  | { kind: "close"; handle: number };
+  | { kind: "close"; handle: number }
+  | { kind: "read"; path: string; from: number; max: number };
 
 type Answer = { id: number; value?: unknown; error?: string };
 
@@ -49,6 +60,7 @@ type Answer = { id: number; value?: unknown; error?: string };
  */
 const THREAD = `
 const { parentPort, workerData } = require("node:worker_threads");
+const fs = require("node:fs");
 const Database = require(workerData.sqlite);
 const databases = new Map();
 let next = 0;
@@ -88,12 +100,38 @@ function answer(ask) {
       if (database) database.db.close();
       return null;
     }
+    case "read": {
+      let fd;
+      try {
+        fd = fs.openSync(ask.path, "r");
+      } catch (error) {
+        if (error && (error.code === "ENOENT" || error.code === "ENOTDIR")) return null;
+        throw error;
+      }
+      try {
+        // The size and the bytes come from the one file opened, even when
+        // another is renamed into its place meanwhile.
+        const { ino, size } = fs.fstatSync(fd);
+        const bytes = new Uint8Array(Math.max(0, Math.min(ask.max, size - ask.from)));
+        let read = 0;
+        while (read < bytes.length) {
+          const count = fs.readSync(fd, bytes, read, bytes.length - read, ask.from + read);
+          if (count === 0) break;
+          read += count;
+        }
+        return { ino, size, bytes: bytes.subarray(0, read) };
+      } finally {
+        fs.closeSync(fd);
+      }
+    }
   }
   throw new Error("no such ask: " + ask.kind);
 }
 parentPort.on("message", ({ id, ask }) => {
   try {
-    parentPort.postMessage({ id, value: answer(ask) });
+    const value = answer(ask);
+    // A read's bytes move to the main thread rather than being copied.
+    parentPort.postMessage({ id, value }, value && value.bytes ? [value.bytes.buffer] : []);
   } catch (error) {
     parentPort.postMessage({ id, error: error && error.message ? error.message : String(error) });
   }
@@ -134,11 +172,17 @@ class SqliteWorker implements SqliteThread {
     await this.ask({ kind: "close", handle });
   }
 
+  async read(path: string, from: number, max: number): Promise<SessionFileRead | undefined> {
+    const read = (await this.ask({ kind: "read", path, from, max })) as SessionFileRead | null;
+    return read ?? undefined;
+  }
+
   private ask(ask: Ask): Promise<unknown> {
     const worker = this.started();
     const id = ++this.id;
     return new Promise((resolve, reject) => {
       this.waiting.set(id, { resolve, reject });
+      if (this.waiting.size === 1) worker.ref();
       worker.postMessage({ id, ask });
     });
   }
@@ -146,12 +190,11 @@ class SqliteWorker implements SqliteThread {
   private started(): Worker {
     if (this.worker) return this.worker;
     const worker = new Worker(THREAD, { eval: true, workerData: { sqlite: sqliteEntry() } });
-    // An open database keeps no process alive; its owner closes it.
-    worker.unref();
     worker.on("message", (answer: Answer) => {
       const waiter = this.waiting.get(answer.id);
       if (!waiter) return;
       this.waiting.delete(answer.id);
+      if (this.waiting.size === 0) worker.unref();
       if (answer.error !== undefined) waiter.reject(new Error(answer.error));
       else waiter.resolve(answer.value);
     });
@@ -166,6 +209,9 @@ class SqliteWorker implements SqliteThread {
     worker.on("error", (error) => lost(error.message));
     // i18n-exempt: a line in the app's own log, read in English like its others
     worker.on("exit", () => lost("the database thread stopped"));
+    // After the listeners: adding a worker's first "message" listener refs
+    // it again in Node, and an idle thread must keep no process alive.
+    worker.unref();
     this.worker = worker;
     return worker;
   }

@@ -4,6 +4,7 @@
   "shareAddYourName": "이름 추가",
   "shareAuthorNote": "{name} (이 카드를 공유한 사람)",
   "shareCancel": "취소",
+  "shareCardView": "카드",
   "shareClearAnchor": "제거",
   "shareClearAnchorLabel": "이 메모로 가리키지 않기",
   "shareClose": "닫기",
@@ -42,8 +43,14 @@
   "shareNotSent": "보내지 못했어요. 1분 후 다시 시도하세요.",
   "shareNoteLabel": "메모",
   "shareNotePlaceholder": "메모를 입력하세요. 링크가 있는 모든 사람이 볼 수 있어요.",
+  "shareNotesCollapse": "메모 접기",
+  "shareNotesCount": {
+    "plural": "count",
+    "other": "메모 {count}개"
+  },
   "shareNotesFull": "이 카드에 남길 수 있는 메모가 다 찼어요.",
   "shareNotesHeading": "메모",
+  "shareNotesShow": "메모 보기, {notes}",
   "shareNotesTab": {
     "plural": "count",
     "other": "메모 · {count}"

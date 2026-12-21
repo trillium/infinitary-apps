@@ -77,6 +77,21 @@ export const decisionQuestionSchema = z.object({
    * `instructions` and `criteria` itself.
    */
   adapterInstruction: z.string().min(1).optional(),
+  /**
+   * The adapter lets a chat model reason in a few sentences before its
+   * answer, and reads the answer from the reply's last line alone. A native
+   * model answers its distribution as before.
+   */
+  reasoned: z.literal(true).optional(),
+  /**
+   * The prompt cache lifetime the adapter's Claude session writes for this
+   * question, in place of the client's own (one hour on a subscription
+   * within its plan's usage). A question asked many times a minute whose
+   * message changes on every ask reads back only its instruction, which a
+   * later ask within five minutes still finds (the action reviewer, issue
+   * #2123). Pi already writes five minutes; a native model has no cache.
+   */
+  promptCache: z.literal("5m").optional(),
 });
 export type DecisionQuestion = z.infer<typeof decisionQuestionSchema>;
 

@@ -4,6 +4,7 @@
   "shareAddYourName": "Añade tu nombre",
   "shareAuthorNote": "{name} (compartió esta tarjeta)",
   "shareCancel": "Cancelar",
+  "shareCardView": "Tarjeta",
   "shareClearAnchor": "Quitar",
   "shareClearAnchorLabel": "Dejar de señalarlo con esta nota",
   "shareClose": "Cerrar",
@@ -42,8 +43,16 @@
   "shareNotSent": "No se pudo enviar. Vuelve a intentarlo en un minuto.",
   "shareNoteLabel": "Tu nota",
   "shareNotePlaceholder": "Tu nota. La ve cualquiera que tenga el enlace.",
+  "shareNotesCollapse": "Contraer las notas",
+  "shareNotesCount": {
+    "plural": "count",
+    "one": "{count} nota",
+    "many": "{count} de notas",
+    "other": "{count} notas"
+  },
   "shareNotesFull": "Esta tarjeta ya tiene todas las notas que admite.",
   "shareNotesHeading": "Notas",
+  "shareNotesShow": "Mostrar notas, {notes}",
   "shareNotesTab": {
     "plural": "count",
     "one": "Notas · {count}",

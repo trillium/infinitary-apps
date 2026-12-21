@@ -2,6 +2,7 @@ import { z } from "zod";
 import { HERE } from "./deviceNames.ts";
 import { formatList, formatNumber } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
+import { secretUseFailureSchema } from "./secretUseFailure.ts";
 
 export const secretRefSchema = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/);
 export const secretRuleSchema = z.strictObject({
@@ -106,6 +107,8 @@ export const secretUseSchema = z.strictObject({
   shortReadEligible: z.boolean(),
   expires: z.number().nullable(),
   exitCode: z.number().optional(),
+  /** Why the run failed, from the closed list (`secretUseFailureSchema`). */
+  failure: secretUseFailureSchema.optional(),
 });
 export const secretHistorySchema = z.strictObject({
   request: z.string(),
@@ -116,6 +119,8 @@ export const secretHistorySchema = z.strictObject({
   requestedAt: z.number(),
   state: secretStateSchema,
   exitCode: z.number().optional(),
+  /** Why the run failed, from the closed list (`secretUseFailureSchema`). */
+  failure: secretUseFailureSchema.optional(),
   approval: z.enum(["local", "remote", "rule", "short-read"]).optional(),
   /**
    * The app spent its own sign-in, made in the app, which was the consent
@@ -139,6 +144,12 @@ export const secretHistorySchema = z.strictObject({
    * card (docs/secrets.md, "Allow for this task"), so it has no `approval`.
    */
   forTask: z.literal(true).optional(),
+  /**
+   * Every secret it named is set to Always allowed, so that setting allowed it
+   * (docs/secrets.md, "Always allowed"); its `approval` reads `rule`, which an
+   * older view shows as a saved decision.
+   */
+  bySetting: z.literal(true).optional(),
   device: z.string().optional(),
   reconciled: z.literal(true).optional(),
   /** Historical metadata imported from a recovery archive, never live authority. */
@@ -232,6 +243,8 @@ export const secretQuestionSchema = z.strictObject({
     z.strictObject({ kind: z.literal("rule"), rule: z.string() }),
     z.strictObject({ kind: z.literal("device"), device: z.string() }),
     z.strictObject({ kind: z.literal("history") }),
+    // Asks you again on a secret set to Always allowed; only a window that sent `always-off` is asked it.
+    z.strictObject({ kind: z.literal("always"), ref: secretRefSchema }),
   ]),
   title: z.string(),
   lines: z.array(z.string()),
@@ -298,6 +311,18 @@ export const secretsViewSchema = z.strictObject({
    * "Allow for this task"); absent from an older home.
    */
   allowances: z.array(secretTaskAllowanceSchema).optional(),
+  /**
+   * The captain's own secrets set to Always allowed (docs/secrets.md, "Always
+   * allowed"), each used with no card; absent from an older home, which offers
+   * no such setting, so a newer view shows no switch for it.
+   */
+  alwaysAllowed: z.array(secretRefSchema).optional(),
+  /**
+   * The administrator's policy turned Always allowed off
+   * (`disableSecretsWithoutAsking`): no switch is offered and a saved one
+   * applies to nothing.
+   */
+  alwaysOff: z.literal(true).optional(),
   devices: z.array(secretApprovalDeviceSchema),
   /** Paired phones the captain is turning on; absent from an older home. */
   phones: z.array(secretPhoneSetupSchema).optional(),
@@ -388,6 +413,12 @@ export const secretEntryInputSchema = z.strictObject({
     .regex(/^[0-9a-f]{64}$/)
     .nullable(),
   environment: z.string(),
+  /**
+   * A new secret the captain set to Always allowed as they added it, which
+   * asks this computer's own confirmation once the value is kept; absent, it
+   * asks you.
+   */
+  alwaysAllowed: z.boolean().optional(),
 });
 export const secretRehearsalInputSchema = z.strictObject({
   argv: z.array(z.string()).min(1),
@@ -452,6 +483,10 @@ export const secretActionSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("end-read"), id: z.string() }),
   z.strictObject({ kind: z.literal("end-allowance"), id: z.string() }),
   z.strictObject({ kind: z.literal("save-rules"), rules: z.array(secretRuleSchema) }),
+  // A secret's Always allowed setting (docs/secrets.md, "Always allowed"): on only
+  // in this computer's own window, under its fresh confirmation; off asks on its row.
+  z.strictObject({ kind: z.literal("always-on"), ref: secretRefSchema }),
+  z.strictObject({ kind: z.literal("always-off"), ref: secretRefSchema }),
   z.strictObject({ kind: z.literal("forget"), ref: secretRefSchema }),
   z.strictObject({ kind: z.literal("delete-history") }),
   z.strictObject({ kind: z.literal("backup-recovery") }),
@@ -1256,11 +1291,9 @@ export const SECRET_APPROVAL_CARD_WORDS = {
   get always() {
     return m.secretsApprovalAlways();
   },
-  /** The same line for a run on a computer that runs work, whose saved decision covers only that computer. */
-  alwaysOn: (computer: string) => m.secretsApprovalAlwaysOn({ computer }),
-  /** The line for a run inside the task's working copy, whose saved decision follows the project to every computer. */
-  get alwaysProject() {
-    return m.secretsApprovalAlwaysProject();
+  /** Follows `keep` on a card that offers Always allow (the approved plan's warning). */
+  get alwaysCap() {
+    return m.secretsApprovalAlwaysCap();
   },
   /** The muted line under the button lines: what still holds whichever yes it is. */
   keep: (many: boolean) => (many ? m.secretsApprovalKeepMany() : m.secretsApprovalKeepOne()),
@@ -1486,7 +1519,9 @@ export const SECRET_CHECKED_WORDS = {
   secrets: "Secrets go in as",
   gets: "gets",
   output: "Output",
-  outputValue: "Stays private. The crew hears only whether it finished and its exit code.",
+  /** A failed run's reason comes from a closed list Infinitary works out itself (docs/secrets.md, "Why a run failed"). */
+  outputValue:
+    "Stays private. The crew hears only whether it finished, its exit code and, when it fails, a reason from a fixed list.",
   limit: "Not checked",
   limitValue: "Other files the program reads while it runs, and what it does with the secrets.",
   /** A file this user could change runs from a copy taken when it was checked, without the files beside it. */

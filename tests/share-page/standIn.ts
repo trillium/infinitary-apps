@@ -111,7 +111,7 @@ export class ShareStandIn {
     parts: string[],
   ): Promise<void> {
     const method = request.method ?? "GET";
-    if (parts[0] === "status") return send(response, 200, { open: true });
+    if (parts[0] === "status") return send(response, 200, { open: true, stable: true });
     if (parts[0] !== "links") return send(response, 404, { error: "not-found" });
     if (parts.length === 1 && method === "POST") {
       const card = await body(request);
@@ -172,6 +172,34 @@ export class ShareStandIn {
       link.closed = true;
       if (decision) link.decision = decision;
       this.broadcast(link, () => ({ t: "closed", ...(decision ? { decision } : {}) }));
+      return send(response, 204);
+    }
+    // The owner's read of everything that came in, and the owner's Remove (the service's contract, "The owner").
+    if (method === "GET" && rest[0] === "items") {
+      const guestOf = (viewer: string) => link.people.get(viewer)?.guest ?? 0;
+      return send(response, 200, {
+        version: link.version,
+        expires: link.expires,
+        closed: link.closed,
+        paused: link.paused,
+        people: link.people.size,
+        votes: [...link.votes.values()].map((vote) => ({
+          q: vote.q,
+          o: vote.o,
+          guest: guestOf(vote.viewer),
+        })),
+        notes: [...link.notes.values()].map(({ writer: _writer, ...note }) => note),
+      });
+    }
+    if (method === "DELETE" && rest[0] === "notes" && rest[1]) {
+      const note = link.notes.get(rest[1]);
+      if (!note) return send(response, 404, { error: "not-found" });
+      const gone = [
+        note.id,
+        ...[...link.notes.values()].filter((n) => n.parent === note.id).map((n) => n.id),
+      ];
+      for (const n of gone) link.notes.delete(n);
+      for (const n of gone) this.broadcast(link, () => ({ t: "unnote", id: n }));
       return send(response, 204);
     }
     if (method === "DELETE" && rest.length === 0) {

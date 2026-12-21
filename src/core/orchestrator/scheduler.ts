@@ -29,6 +29,13 @@ import { fileRuleRefusal } from "./fileRules";
 import { HEARTBEAT_LINE, HEARTBEAT_MINUTES, type HeartbeatBeat } from "./heartbeat";
 import { checkNotesPage } from "./notesChecks";
 import { PACE_RUNS_READ, PACED_RULE_REFUSAL, pacedChange, pacedWords } from "./quietPace";
+import {
+  letsUnderUseOn,
+  looksAt,
+  type RuleStop,
+  ruleWordsUnderUseOn,
+  stopUnderUseOn,
+} from "./ruleUseOn";
 import { type RunView, runView } from "./scheduleRunView";
 import {
   checkTimes,
@@ -92,6 +99,12 @@ export type ListenedEvent = {
   paused?: boolean;
   /** Why a filter's value could never match, refused when the rule is saved; undefined when it can. */
   checkFilter?: (filter: Record<string, string> | undefined) => string | undefined;
+  /**
+   * The connection's Use on, which the rule's project must be on
+   * (docs/integrations.md, "Use on"): absent while every project may use
+   * it, `unread` while the app cannot read it.
+   */
+  useOn?: readonly string[] | "unread";
 };
 
 /**
@@ -143,6 +156,8 @@ export type SchedulerEvents = {
     filter: Record<string, string> | undefined,
     connection: string,
     task?: string,
+    /** The rule's project, which the connection's Use on must list; a hold's rule reads its task's. */
+    project?: string | null,
   ): Promise<EventLook>;
 };
 
@@ -287,14 +302,6 @@ export type RuleChanges = {
    */
   paced?: boolean;
 };
-
-/** Whether a rule looks at the event it found: the same connection, its integration not paused. */
-function looksAt(
-  record: Pick<ScheduleRecord, "connection">,
-  listened: ListenedEvent | undefined,
-): listened is ListenedEvent {
-  return !!listened && listened.connection === record.connection && !listened.paused;
-}
 
 /** One event across every rule listening to it, whatever each one filters. */
 function listenerKey(spec: { integration: string; event: string }): string {
@@ -786,6 +793,7 @@ export class Scheduler {
         record.spec.filter,
         found.connection,
         record.task,
+        record.task ? undefined : (record.projectId ?? null),
       );
     } catch (error: unknown) {
       if (unchanged()) this.lookFailed(record, found, error);
@@ -1124,7 +1132,11 @@ export class Scheduler {
       standingStarts?: AutomationStandingStarts;
     } & SaysChange = {},
   ): ScheduleRecord {
-    const { spec, connection } = this.checkEvent(normalized(given));
+    // A hold's rule hands what arrived to its task, whose own project its look reads.
+    const { spec, connection } = this.checkEvent(
+      normalized(given),
+      options.task ? undefined : (projectId ?? null),
+    );
     const trimmed = prompt.trim();
     const now = this.now();
     validate(spec, trimmed, now);
@@ -1176,6 +1188,9 @@ export class Scheduler {
     const refusal = record.source && fileRuleRefusal(record, changes);
     if (refusal) throw new Error(refusal);
     const now = this.now();
+    const nextProject =
+      changes.projectId === undefined ? record.projectId : changes.projectId || undefined;
+    const project = record.task ? undefined : (nextProject ?? null);
     const checked = changes.spec ? this.checkEvent(normalized(changes.spec)) : undefined;
     const spec = checked?.spec ?? record.spec;
     // The rule keeps its connection unless the person pointed it at an
@@ -1191,6 +1206,15 @@ export class Scheduler {
         : repointed || record.spec.kind !== "event"
           ? (checked?.connection ?? this.checkEvent(spec).connection)
           : record.connection;
+    // Only pointing the rule at an event or moving it to another project is checked against Use on.
+    // Settings sends the rule's spec on every save, so a rename, a prompt edit or a From now on
+    // tick on a rule the limit leaves waiting still lands; its looks stay refused (`looksAt`).
+    if (
+      spec.kind === "event" &&
+      project !== undefined &&
+      (repointed || record.spec.kind !== "event" || nextProject !== record.projectId)
+    )
+      this.checkEvent(spec, project);
     const prompt = (changes.prompt ?? record.prompt).trim();
     validate(spec, prompt, now);
     // Pacing follows an every-N-minutes rule saved in the app; a rule moved
@@ -1401,7 +1425,15 @@ export class Scheduler {
    * An event rule names an event something connected declares: kept by the
    * integration's id, found by its id or its name.
    */
-  checkEvent(spec: ScheduleSpec): { spec: ScheduleSpec; connection?: string } {
+  checkEvent(
+    spec: ScheduleSpec,
+    /**
+     * The rule's project, which the connection's Use on must list
+     * (docs/integrations.md, "Use on"); undefined skips that check, for a
+     * hold's rule, whose look reads its task's project.
+     */
+    project?: string | null,
+  ): { spec: ScheduleSpec; connection?: string } {
     if (spec.kind !== "event") return { spec };
     const found = this.options.events?.find(spec.integration, spec.event);
     if (!found) {
@@ -1411,6 +1443,8 @@ export class Scheduler {
         `${refused ?? `Nothing connected tells "${spec.event}" from "${spec.integration}".`} ${seatWords("The integrations tool")} lists each one's events.`,
       );
     }
+    if (project !== undefined && !letsUnderUseOn(found, project))
+      throw new Error(ruleWordsUnderUseOn(found));
     if (
       Object.keys(spec.filter ?? {}).some(
         (key) => !found.filters?.some((field) => field.name === key),
@@ -1466,20 +1500,37 @@ export class Scheduler {
   /**
    * Why an event rule waits though its integration's id is connected
    * (docs/automation.md, "Events"): the id stands for another connection
-   * now, or the rule was saved before the app could tell. Undefined for a
-   * rule that listens, a schedule, or an integration not connected now.
+   * now, the rule was saved before the app could tell, or the connection's
+   * Use on leaves the rule's project out. Undefined for a rule that listens,
+   * a schedule, or an integration not connected now.
    */
   stopped(
-    record: Pick<ScheduleRecord, "spec" | "connection">,
+    record: Pick<ScheduleRecord, "spec" | "connection" | "projectId" | "task">,
     events: EventFinder | undefined = this.options.events,
   ): string | undefined {
+    return this.stopReason(record, events)?.words;
+  }
+
+  /**
+   * `stopped` with which stop it is: a `connection` stop is picked again by a
+   * save with `reconnect`, and a `use-on` stop is `stopUnderUseOn`'s.
+   */
+  stopReason(
+    record: Pick<ScheduleRecord, "spec" | "connection" | "projectId" | "task">,
+    events: EventFinder | undefined = this.options.events,
+  ): RuleStop | undefined {
     const spec = record.spec;
     if (spec.kind !== "event") return undefined;
     const found = events?.find(spec.integration, spec.event);
-    if (!found || found.connection === record.connection) return undefined;
-    return record.connection === undefined
-      ? "It was saved before the app could tell one connection from another, so it waits until its integration is picked again."
-      : "Its integration was removed or replaced, so it waits until its integration is picked again.";
+    if (!found) return undefined;
+    if (found.connection === record.connection) return stopUnderUseOn(record, found);
+    return {
+      words:
+        record.connection === undefined
+          ? "It was saved before the app could tell one connection from another, so it waits until its integration is picked again."
+          : "Its integration was removed or replaced, so it waits until its integration is picked again.",
+      by: "connection",
+    };
   }
 
   private checkProject(projectId: string | undefined): void {

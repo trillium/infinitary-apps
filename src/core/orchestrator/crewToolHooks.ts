@@ -35,7 +35,13 @@ import {
 } from "../paths";
 import type { PanelPlaceResult } from "../personal/personalExtensions";
 import { renderPlaceText } from "../pi/panelTools";
-import { forOlderComputer, withoutFirstInPlace, withoutRunFiles } from "../secrets/elsewhere";
+import {
+  forOlderComputer,
+  withoutAllowedBy,
+  withoutFailure,
+  withoutFirstInPlace,
+  withoutRunFiles,
+} from "../secrets/elsewhere";
 import { followCompletions } from "../session/followCompletions";
 import {
   type LimitedRequest,
@@ -73,6 +79,10 @@ const SECRET_TASK_YES_ELSEWHERE = contractChange("secret-task-yes-elsewhere");
 const SECRET_RUN_FILES = contractChange("secret-run-files");
 /** Allow for this task's first run starts in place there too (`secret-first-run-in-place.md`). */
 const SECRET_FIRST_RUN_IN_PLACE = contractChange("secret-first-run-in-place");
+/** A failed run's typed reason (`secret-use-failure.md`). */
+const SECRET_USE_FAILURE = contractChange("secret-use-failure");
+/** That the Always allowed setting allowed a run (`secret-always-allowed.md`). */
+const SECRET_ALWAYS_ALLOWED = contractChange("secret-always-allowed");
 
 /**
  * A task's uses as `machine` reads them: the typed confirmation refusal only
@@ -81,7 +91,10 @@ const SECRET_FIRST_RUN_IN_PLACE = contractChange("secret-first-run-in-place");
  * allowed for their task, only where it listed `secret-task-yes-elsewhere`;
  * and where a run's files go only where it listed `secret-run-files`; and
  * that a card's Allow for this task starts its run in place, in the check's
- * answer and a taken use, only where it listed `secret-first-run-in-place`.
+ * answer and a taken use, only where it listed `secret-first-run-in-place`;
+ * and a failed run's typed reason only where it listed `secret-use-failure`;
+ * and that the Always allowed setting allowed a run only where it listed
+ * `secret-always-allowed`.
  */
 export function usesForComputer<
   T extends Pick<SecretUsesElsewhere, "use"> & Partial<Pick<SecretUsesElsewhere, "take">>,
@@ -94,7 +107,9 @@ export function usesForComputer<
   const confirmation = machines?.listsChange?.(machine, SECRET_USE_CONFIRMATION) === true;
   const runFiles = machines?.listsChange?.(machine, SECRET_RUN_FILES) === true;
   const firstInPlace = machines?.listsChange?.(machine, SECRET_FIRST_RUN_IN_PLACE) === true;
-  if (!inPlace && confirmation && runFiles && firstInPlace) return uses;
+  const failure = machines?.listsChange?.(machine, SECRET_USE_FAILURE) === true;
+  const allowedBy = machines?.listsChange?.(machine, SECRET_ALWAYS_ALLOWED) === true;
+  if (!inPlace && confirmation && runFiles && firstInPlace && failure && allowedBy) return uses;
   const take = uses.take;
   return {
     ...uses,
@@ -102,7 +117,9 @@ export function usesForComputer<
       const answer = await uses.use(inPlace ? { ...computer, inPlace: true } : computer, input);
       const read = confirmation ? answer : forOlderComputer(answer);
       const shaped = runFiles ? read : withoutRunFiles(read);
-      return firstInPlace ? shaped : withoutFirstInPlace(shaped);
+      const started = firstInPlace ? shaped : withoutFirstInPlace(shaped);
+      const told = failure ? started : withoutFailure(started);
+      return allowedBy ? told : withoutAllowedBy(told);
     },
     // An older computer's strict schema refuses the field: it starts the run as bound.
     ...(take && !firstInPlace
@@ -322,10 +339,10 @@ export class CrewToolHooks {
   }
 
   /**
-   * An unsafe data reader's integrations, as typed tools since it has no
-   * shell for the command: its task's rules, every answer fenced whole, and
-   * every call that waits kept on its one approval card
-   * (`IntegrationsService.forReader`).
+   * An unsafe data reader's integrations, which it holds itself since it has
+   * no task channel, as tools or through its command tool: its task's rules,
+   * every answer fenced whole, and every call that waits kept on its one
+   * approval card (`IntegrationsService.forReader`).
    */
   private readerIntegrationHooks(
     task: TaskRuntime,
@@ -467,7 +484,10 @@ export class CrewToolHooks {
   /** Grants bound app tools (after openReads.serve and serveAnswerFiles) and commit name on this Mac. */
   async homeShell(
     taskId: string,
-    spec: Pick<import("../session/session").SessionSpec, "tools" | "appCommands" | "shell" | "cwd">,
+    spec: Pick<
+      import("../session/session").SessionSpec,
+      "tools" | "appCommands" | "appCommandTool" | "shell" | "cwd"
+    >,
     commitName?: (
       cwd: string,
       taskId: string,
@@ -475,7 +495,8 @@ export class CrewToolHooks {
   ): Promise<import("../session/session").TaskShell | undefined> {
     let shell = spec.shell;
     const taskCommands = this.core.options.taskCommands;
-    if (taskCommands?.grantAppTools) {
+    // Commands its command tool runs are granted to no shell.
+    if (taskCommands?.grantAppTools && !spec.appCommandTool) {
       // Served commands, it holds them only in its shell; otherwise its
       // shell is granted the bridged tools it is also served.
       const bridged = spec.appCommands ?? spec.tools.filter((tool) => isBridgedAppTool(tool.name));

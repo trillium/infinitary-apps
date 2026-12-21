@@ -292,7 +292,7 @@ export class Router {
         piProviderId: string,
         taskId?: string,
         modelId?: string,
-        placed?: PlacedWorkData,
+        evaluation?: PlacedWorkData,
       ) => boolean;
       /**
        * Whether a model's own Use when rule lets routing place work on it now

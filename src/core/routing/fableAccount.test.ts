@@ -1,4 +1,5 @@
 import type { AccountView } from "@shared/accounts";
+import type { AccountUseWhen } from "@shared/accountUseWhen";
 import { ACTIONS } from "@shared/actions";
 import { type Said, said } from "@shared/i18n/said";
 import type { QuotaProviderView, QuotaSnapshotView } from "@shared/quota";
@@ -100,13 +101,40 @@ function claudeSelector(options: {
   holder: () => string | undefined;
   connected?: Record<string, boolean>;
   decisions?: DecisionStore;
+  /** The models each account's sign-in lists, as its status check reads them; absent, none has a list yet. */
+  listed?: Record<string, string[]>;
+  /** Each account's Use when rule; absent, every account serves whenever it is allowed. */
+  rules?: Record<string, AccountUseWhen>;
 }) {
+  const { listed, rules } = options;
   return new AccountSelector({
     pool: claudePool(options.connected),
+    ...(rules
+      ? {
+          useWhen: {
+            rule: (accountId) => rules[accountId],
+            preferEnd: () => undefined,
+            baseline: () => undefined,
+            keepBaseline: () => {},
+            agentsOn: () => 0,
+            hereNow: () => false,
+            lastHereAt: () => undefined,
+          },
+        }
+      : {}),
     quota: { latest: () => snapshotOf(options.readings()) },
     flagshipAccountId: () => null,
     decisions: options.decisions ?? new DecisionStore(openInMemoryDatabase()),
     now: () => NOW,
+    ...(listed
+      ? {
+          accountModels: () =>
+            Object.entries(listed).map(([accountId, ids]) => ({
+              accountId,
+              models: ids.map((id) => ({ provider: CLAUDE, id })),
+            })),
+        }
+      : {}),
     fable: options.holder,
     logins: {
       signedInAs: (accountId) => ACCOUNTS.find((account) => account.id === accountId)?.login,
@@ -163,6 +191,69 @@ describe("the account pick keeps Fable on one Claude login", () => {
     expect(selector.crewAccount(CLAUDE, SONNET, undefined, "task-build")).toBe("acct_builds");
     expect(selector.servesRules(CLAUDE, "task-build", SONNET)).toBe(true);
     expect(selector.fableHolds(CLAUDE, "task-build", SONNET)).toBe(false);
+  });
+
+  it("binds a build to the building login before its first status check lists its models", async () => {
+    const decisions = new DecisionStore(openInMemoryDatabase());
+    const selector = claudeSelector({
+      readings: () => [
+        claudeReading("acct_plans", { weekly: 10, fable: 10 }),
+        claudeReading("acct_builds", { weekly: 10, fable: 10 }),
+      ],
+      holder: () => PLANS,
+      // Only the Fable login's sign-in has listed its models so far.
+      listed: { acct_plans: [FABLE, SONNET] },
+      decisions,
+    });
+    expect(await selector.selectForSpawn("task-build", CLAUDE, { model: SONNET })).toBe(
+      "acct_builds",
+    );
+    expect(selector.servesRules(CLAUDE, "task-build", SONNET)).toBe(true);
+    expect(selector.fableHolds(CLAUDE, "task-build", SONNET)).toBe(false);
+    decisions.recordRouting({
+      taskId: "task-build",
+      provider: CLAUDE,
+      model: SONNET,
+      bucket: "low",
+      rule: "default",
+      served: "low",
+      reasons: [],
+    });
+    expect(selector.ruleHold("task-build")).toBeUndefined();
+  });
+
+  it("holds a build the same way before and after the building login's status check lists its models", () => {
+    const decisions = new DecisionStore(openInMemoryDatabase());
+    // The building login serves only from 23:00 to 07:00, and it is daytime there.
+    const night: AccountUseWhen = {
+      use: "rules",
+      when: [{ k: "hours", from: 23, to: 7, days: "every" }],
+    };
+    decisions.recordRouting({
+      taskId: "task-build",
+      provider: CLAUDE,
+      model: SONNET,
+      bucket: "low",
+      rule: "default",
+      served: "low",
+      reasons: [],
+    });
+    const holdWith = (listed: Record<string, string[]>) =>
+      claudeSelector({
+        readings: () => [
+          claudeReading("acct_plans", { weekly: 10, fable: 10 }),
+          claudeReading("acct_builds", { weekly: 10, fable: 10 }),
+        ],
+        holder: () => PLANS,
+        listed,
+        rules: { acct_builds: night },
+        decisions,
+      }).ruleHold("task-build");
+    // Its own Use when hours hold the building login too, so the Fable account is not alone in holding it.
+    const before = holdWith({ acct_plans: [FABLE, SONNET] });
+    expect(before).toBeDefined();
+    expect(before?.fable).toBeUndefined();
+    expect(holdWith({ acct_plans: [FABLE, SONNET], acct_builds: [FABLE, SONNET] })).toEqual(before);
   });
 
   it("keeps Fable off the building login while the Fable login cannot serve, so Fable work waits", () => {

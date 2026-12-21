@@ -505,9 +505,13 @@ export class AccountSelector {
    * The accounts that serve the task's provider and model but for their
    * rules: on, serving, and allowed by Use on. The provider and model are
    * those the task's newest routing named; a task with none reads every
-   * provider's.
+   * provider's. `keep` leaves accounts out before the model's lists are
+   * read, as the Fable account rule does in `candidatesFor`.
    */
-  private ruleOpen(taskId: string | undefined): {
+  private ruleOpen(
+    taskId: string | undefined,
+    keep?: (accountId: string, provider: string, model: string | undefined) => boolean,
+  ): {
     accounts: { id: string }[];
     provider: string;
     model?: string;
@@ -516,7 +520,10 @@ export class AccountSelector {
     const latest = taskId ? this.options.decisions.latestRouting(taskId) : undefined;
     const provider = latest?.provider ?? undefined;
     const listed = (provider ? this.options.pool.list(provider) : this.options.pool.list()).filter(
-      (account) => this.servingButSpent(account.id) && this.allows(account.id, project),
+      (account) =>
+        this.servingButSpent(account.id) &&
+        this.allows(account.id, project) &&
+        (!keep || keep(account.id, provider ?? "", latest?.model ?? undefined)),
     );
     if (!provider) return { accounts: listed, provider: "" };
     return latest?.model
@@ -532,19 +539,23 @@ export class AccountSelector {
    * Whether the rules alone hold the task: some account that is on, serves
    * and that Use on allows exists, and every such account is skipped by its
    * rule or the Fable account rule. Names when the rules next allow it, as
-   * `ruleWaitUntil`, or `fable` when every such account's own rule allows
-   * it, so the Fable account rule alone holds it.
+   * `ruleWaitUntil`, or `fable` when the Fable account rule allows none of
+   * them and every one's own rule allows it, so the Fable account rule alone
+   * holds it. The Fable account rule filters before the model's lists are
+   * read, as in `candidatesFor`.
    */
   ruleHold(taskId: string | undefined): { until?: number; fable?: true } | undefined {
     const who = this.whoFor(taskId, true);
     const open = this.ruleOpen(taskId);
-    const allowed = open.accounts.filter((account) => this.ruleVerdict(account.id, who).ok);
-    if (
-      open.accounts.length === 0 ||
-      allowed.some((account) => this.fableAllows(account.id, open.provider, open.model))
-    )
-      return undefined;
-    if (allowed.length === open.accounts.length) return { fable: true };
+    const allowed = (accounts: { id: string }[]) =>
+      accounts.filter((account) => this.ruleVerdict(account.id, who).ok);
+    if (open.accounts.length === 0) return undefined;
+    const fableOpen = this.ruleOpen(taskId, (accountId, provider, model) =>
+      this.fableAllows(accountId, provider, model),
+    );
+    if (allowed(fableOpen.accounts).length > 0) return undefined;
+    if (fableOpen.accounts.length === 0 && allowed(open.accounts).length === open.accounts.length)
+      return { fable: true };
     const until = this.ruleWaitUntil(taskId);
     return until === undefined ? {} : { until };
   }
@@ -952,16 +963,22 @@ export class AccountSelector {
     if (all.length === 0) return undefined;
     const lists = model ? this.modelLists(placed) : undefined;
     const who = this.whoFor(taskId, true);
-    const serving = this.offering(all, piProviderId, model, lists).filter((account) =>
-      this.servingButSpent(account.id),
-    );
-    if (serving.length === 0) return undefined;
-    const allowed = serving.filter((account) => this.ruleVerdict(account.id, who, placed).ok);
+    const serving = (accounts: typeof all) =>
+      this.offering(accounts, piProviderId, model, lists).filter((account) =>
+        this.servingButSpent(account.id),
+      );
+    const allowed = (accounts: typeof all) =>
+      serving(accounts).some((account) => this.ruleVerdict(account.id, who, placed).ok);
+    if (serving(all).length === 0) return undefined;
     return {
-      byRules: allowed.length > 0,
-      // The Fable account rule is one of the rules: the accounts it keeps off the model never serve it.
-      withFable: allowed.some((account) =>
-        this.fableAllows(account.id, piProviderId, model, who, placed?.readings),
+      byRules: allowed(all),
+      // The Fable account rule is one of the rules: the accounts it keeps off the model never
+      // serve it, and it filters before `offering`, as in `candidatesFor`, so an account with no
+      // model list yet stands in for the model when no account the rule allows lists it.
+      withFable: allowed(
+        all.filter((account) =>
+          this.fableAllows(account.id, piProviderId, model, who, placed?.readings),
+        ),
       ),
     };
   }

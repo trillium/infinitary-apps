@@ -1021,7 +1021,7 @@ describe("a full copy of a database larger than one read holds", () => {
     const { s, state } = stream(at, [one]);
     s.start();
     s.name("one", true);
-    await until(() => asFullCopy !== null && state("one")?.state === "in-sync", "in sync");
+    await until(() => asFullCopy !== null && state("one")?.state === "in-sync", "in sync", 18_000);
     expect(saved).toBeGreaterThan(1);
     expect(asFullCopy).toEqual({ integrity: "ok", notes: 4_000, meanwhile: 0 });
     expect(one.asks.filter((ask) => ask === STANDBY_FULL_ORDER)).toHaveLength(1);

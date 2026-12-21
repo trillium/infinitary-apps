@@ -60,3 +60,4 @@ dispatcher.panelReads.test.ts points the app at an empty Claude folder. Upstream
 The window-opened case in firstmateAgent.delivery.test.ts answers the managed policy read that upstream's `app_change` now makes before a device line, as upstream's own first mate tests do.
 
 In standby.test.ts the wait for the first copy of 400 crew folders and a long conversation ("a full copy's files in packs") is 18 seconds, not the file's 8: on a busy CI runner that copy took longer than 8 seconds. Nothing else in that test changes; keep the longer wait when upstream changes it.
+The wait for "in sync" in "a database copied over many turns" is 18 seconds too, inside that file's 20-second test timeout: its 16 MB database took longer than 8 seconds to copy on a busy CI runner. Keep it when upstream changes the test.

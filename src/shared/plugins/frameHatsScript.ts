@@ -23,6 +23,7 @@ import { FRAME_HATS_EDIT_MAX, FRAME_HATS_LINE_MAX, FRAME_HATS_LINES_MAX } from "
  */
 export const FRAME_HATS_SCRIPT = `
   var hatsRound = { seq: 0, lines: [] };
+  var hatsPast = [];
   var hatsIds = new WeakMap();
   var hatsNextId = 1;
   var HATS_REJECT = "script,style,noscript,template,svg,title,select,option,[data-inf-hats-mirror]";
@@ -278,6 +279,7 @@ export const FRAME_HATS_SCRIPT = `
       });
     });
     mirrors.forEach(function (mirror) { mirror.remove(); });
+    hatsPast = hatsPast.concat(hatsRound).slice(-4);
     hatsRound = { seq: data.seq, lines: flat };
     post({ type: "hats-lines", document: documentId, seq: data.seq, lines: lines, values: values });
   }
@@ -365,14 +367,16 @@ export const FRAME_HATS_SCRIPT = `
   }
   function hatsAct(data) {
     if (data.act === "insert") { hatsInsert(data); return; }
-    var line = data.seq === hatsRound.seq && Number.isSafeInteger(data.line) ? hatsRound.lines[data.line] : null;
+    // A spoken phrase names the hats drawn when it began, which an earlier read may hold; each line is still checked live below.
+    var round = data.seq === hatsRound.seq ? hatsRound : hatsPast.filter(function (past) { return past.seq === data.seq; })[0];
+    var line = round && Number.isSafeInteger(data.line) ? round.lines[data.line] : null;
     var reply = function (result) { post({ type: "hats-acted", document: documentId, seq: data.seq, result: result }); };
     if (!line) { reply("moved"); return; }
     var from = data.from, to = data.to, word = typeof data.word === "string" ? data.word : "";
     // A take of one block of code may run on to a later line of the same block; the later line is checked as the first is.
     var tail = null;
     if (data.lineEnd !== undefined) {
-      tail = data.act === "take" && Number.isSafeInteger(data.lineEnd) && data.lineEnd > data.line ? hatsRound.lines[data.lineEnd] : null;
+      tail = data.act === "take" && Number.isSafeInteger(data.lineEnd) && data.lineEnd > data.line ? round.lines[data.lineEnd] : null;
       var endWord = typeof data.endWord === "string" ? data.endWord : "";
       if (!tail || tail.field || line.field || !line.code || !tail.code || tail.code[0] !== line.code[0] || !Number.isSafeInteger(data.endTo) || data.endTo < 1 || data.endTo > tail.text.length || to !== line.text.length || !endWord || tail.text.slice(0, data.endTo) !== endWord || !hatsLive(tail, 0, data.endTo)) { reply("moved"); return; }
     }

@@ -195,6 +195,23 @@ test("a take runs over the lines of one block of code, and refuses to run into a
   expect(await act(host, 1, { ...seen, lineEnd: last, endTo: 1, endWord: "x" })).toBe("moved");
 });
 
+/** Intent (FORK-61 review): a spoken phrase names the hats drawn when it began, which a newer read may have followed, and the page still acts on words that read as they did. */
+test("a word of an earlier read is taken while it still reads as it did, and refused once it changed", async () => {
+  const host = await mounted(`<p>Alpha beta</p><p id="two">Gamma delta</p>`, "");
+  const first = await read(host, 1);
+  await read(host, 2);
+  const at = first.findIndex((line) => line.text === "Alpha beta");
+  expect(await act(host, 1, { act: "take", line: at, from: 0, to: 5, word: "Alpha" })).toBe("done");
+  const gamma = first.findIndex((line) => line.text === "Gamma delta");
+  await inFrame(() => {
+    const text = document.querySelector("#two")?.firstChild as Text;
+    text.data = "Omega delta";
+  }, null);
+  expect(await act(host, 1, { act: "take", line: gamma, from: 0, to: 5, word: "Gamma" })).toBe(
+    "moved",
+  );
+});
+
 test("a text box with a secret value is never read, however it is marked", async () => {
   const host = await mounted();
   const lines = await read(host, 1);

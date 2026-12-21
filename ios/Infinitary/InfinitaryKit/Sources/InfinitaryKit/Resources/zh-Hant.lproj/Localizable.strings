@@ -378,7 +378,7 @@
 "accountsOpenCodeMissing" = "%1$@ 上尚未安裝 OpenCode。請安裝 OpenCode 2.5.1 或更高版本，以執行不用於訓練的免費模型。";
 "accountsOpenCodeNoModel" = "OpenCode 沒有提供 Infinitary 會執行的任何免費模型。";
 "accountsOpenCodeNoReader" = "OpenCode 無法執行讀取外部資料的船員，因為它的工具不能限制為唯讀。";
-"accountsOpenCodeNotAllowed" = "Infinitary 只在不用於訓練的免費模型上執行 OpenCode，而 %1$@ 不是其中之一。";
+"accountsOpenCodeNotAllowed" = "Infinitary 只在已核對條款的免費模型上執行 OpenCode，而 %1$@ 不是其中之一。";
 "accountsOpenCodeNotOn" = "%1$@ 上尚未開啟 OpenCode 免費模型。";
 "accountsOpenCodeOtherModel" = "OpenCode 把這一輪改到了 %1$@。Infinitary 不執行該模型，因此停止了這一輪。";
 "accountsOpenCodeStopped" = "OpenCode 已停止。";

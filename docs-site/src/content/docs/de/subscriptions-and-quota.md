@@ -11,7 +11,7 @@ source:
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
   "#opencodes-free-models":
-    "dc916cb924607432"
+    "b52f57483be55f76"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -152,8 +152,10 @@ Das Kontingent des aktiven Kontos wird alle fünf Minuten gelesen, solange deine
 Die kostenlosen Modelle von OpenCode brauchen keine Anmeldung.
 Infinitary führt das OpenCode-Programm aus, das du installiert hast, Version 2.5.1 oder neuer, und liefert keines aus und lädt keines herunter.
 Unter **Konto hinzufügen** wählst du **OpenCode free models**.
-Deine Crewmitglieder können dann mit den kostenlosen Modellen arbeiten, deren Anbieter deine Nachrichten nicht zum Trainieren nutzen.
-Diese Modelle starten bei Einfach.
+Deine Crewmitglieder können dann mit den kostenlosen Modellen von OpenCode arbeiten, die bei Einfach starten.
+In jedem Projekt nutzen sie die kostenlosen Modelle, deren Anbieter deine Nachrichten nicht zum Trainieren nutzen.
+Big Pickle, Flint 1.1 Free und Iceman Free dürfen deine Nachrichten nutzen, um ihre Modelle zu verbessern, deshalb übernehmen sie nur Arbeit an einem öffentlichen Projekt, das GitHub oder GitLab als MIT-lizenziert führt.
+Um sie auch von dieser Arbeit fernzuhalten, nimm sie auf der **Modelltafel** aus Einfach heraus.
 Dein erster Offizier sitzt nicht auf ihnen.
 Ohne installiertes OpenCode ist der Chip ausgegraut, und der Link daneben öffnet [OpenCodes Installationsseite](https://opencode.ai/download).
 Ein Computer, der Arbeit ausführt, kann das dort installierte OpenCode-Programm nutzen, nachdem beide Computer aktualisiert sind.

@@ -11,7 +11,7 @@ source:
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
   "#opencodes-free-models":
-    "dc916cb924607432"
+    "b52f57483be55f76"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -152,8 +152,10 @@ Antigravity의 Orchestrator 모델은 Antigravity 안에서만 작동해서 제�
 OpenCode의 무료 모델은 로그인이 필요 없어요.
 Infinitary는 설치한 OpenCode 프로그램(버전 2.5.1 이상)을 실행하며, 프로그램을 포함하거나 다운로드하지 않아요.
 **계정 추가**에서 **OpenCode free models**를 고르세요.
-선원은 제공자가 메시지를 학습에 쓰지 않는 무료 모델로 일할 수 있어요.
-이 모델들은 간단에서 시작해요.
+선원은 OpenCode의 무료 모델로 일할 수 있고, 이 모델들은 간단에서 시작해요.
+어느 프로젝트에서든 제공자가 메시지를 학습에 쓰지 않는 무료 모델을 써요.
+Big Pickle, Flint 1.1 Free, Iceman Free는 메시지를 모델 개선에 쓸 수 있어서, GitHub나 GitLab이 MIT 라이선스로 표시하는 공개 프로젝트의 작업만 맡아요.
+그 작업에서도 빼려면 **모델** 보드에서 간단에서 빼세요.
 일등항해사는 이 모델에 앉지 않아요.
 OpenCode가 설치되어 있지 않으면 칩이 회색으로 표시되고, 옆의 링크가 [OpenCode 설치 페이지](https://opencode.ai/download)를 열어요.
 작업을 실행하는 컴퓨터는 두 컴퓨터를 업데이트한 뒤, 그곳에 설치된 OpenCode 프로그램을 쓸 수 있어요.

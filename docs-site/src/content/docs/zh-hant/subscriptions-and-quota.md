@@ -11,7 +11,7 @@ source:
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
   "#opencodes-free-models":
-    "dc916cb924607432"
+    "b52f57483be55f76"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -152,8 +152,10 @@ Antigravity 的 Orchestrator 模型只能在 Antigravity 內使用，因此不�
 OpenCode 的免費模型不需要登入。
 Infinitary 執行你安裝的 OpenCode 程式，版本 2.5.1 或更高，並且不附帶也不下載該程式。
 在 **新增帳號** 下選擇 **OpenCode free models**。
-你的船員隨後可以在提供方不用你的訊息訓練的免費模型上工作。
-這些模型從簡單開始。
+你的船員隨後可以在 OpenCode 的免費模型上工作，這些模型從簡單開始。
+在任何專案上，他們使用提供方不用你的訊息訓練的免費模型。
+Big Pickle、Flint 1.1 Free 和 Iceman Free 可能用你的訊息改進它們的模型，所以它們只接 GitHub 或 GitLab 標為 MIT 授權的公開專案的工作。
+如果連這類工作也不想讓它們接，在 **模型** 看板上把它們移出簡單。
 你的大副不坐在它們上面。
 沒有安裝 OpenCode 時，芯片是灰色的，旁邊的連結會開啟 [OpenCode 的安裝頁面](https://opencode.ai/download)。
 一台執行工作的電腦可以在兩台電腦都更新之後，使用安裝在那裡的 OpenCode 程式。

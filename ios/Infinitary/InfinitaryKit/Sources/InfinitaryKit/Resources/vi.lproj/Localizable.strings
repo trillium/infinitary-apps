@@ -378,7 +378,7 @@
 "accountsOpenCodeMissing" = "OpenCode chưa được cài trên %1$@. Hãy cài OpenCode 2.5.1 trở lên để chạy các mô hình miễn phí không được dùng để huấn luyện.";
 "accountsOpenCodeNoModel" = "OpenCode không cung cấp mô hình miễn phí nào mà Infinitary chạy.";
 "accountsOpenCodeNoReader" = "OpenCode không thể chạy một thủy thủ đọc dữ liệu bên ngoài, vì công cụ của nó không thể giới hạn ở việc đọc.";
-"accountsOpenCodeNotAllowed" = "Infinitary chỉ chạy OpenCode trên các mô hình miễn phí không được dùng để huấn luyện, và %1$@ không thuộc nhóm đó.";
+"accountsOpenCodeNotAllowed" = "Infinitary chỉ chạy OpenCode trên các mô hình miễn phí mà nó đã kiểm tra điều khoản, và %1$@ không thuộc nhóm đó.";
 "accountsOpenCodeNotOn" = "Các mô hình miễn phí của OpenCode chưa được bật trên %1$@.";
 "accountsOpenCodeOtherModel" = "OpenCode đã chuyển lượt này sang %1$@, mô hình Infinitary không chạy, nên lượt đã dừng.";
 "accountsOpenCodeStopped" = "OpenCode đã dừng.";

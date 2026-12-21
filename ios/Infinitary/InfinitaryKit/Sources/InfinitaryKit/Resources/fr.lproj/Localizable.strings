@@ -378,7 +378,7 @@
 "accountsOpenCodeMissing" = "OpenCode n’est pas installé sur %1$@. Installez OpenCode 2.5.1 ou plus récent pour exécuter des modèles gratuits qui ne servent pas à l’entraînement.";
 "accountsOpenCodeNoModel" = "OpenCode n’a proposé aucun des modèles gratuits qu’Infinitary exécute.";
 "accountsOpenCodeNoReader" = "OpenCode ne peut pas exécuter un équipier qui lit des données extérieures, car ses outils ne peuvent pas être limités à la lecture.";
-"accountsOpenCodeNotAllowed" = "Infinitary n’exécute OpenCode que sur des modèles gratuits qui ne servent pas à l’entraînement, et %1$@ n’en fait pas partie.";
+"accountsOpenCodeNotAllowed" = "Infinitary n’exécute OpenCode que sur des modèles gratuits dont il a vérifié les conditions, et %1$@ n’en fait pas partie.";
 "accountsOpenCodeNotOn" = "Les modèles gratuits d’OpenCode ne sont pas activés sur %1$@.";
 "accountsOpenCodeOtherModel" = "OpenCode a déplacé ce tour vers %1$@, qu’Infinitary n’exécute pas, donc le tour s’est arrêté.";
 "accountsOpenCodeStopped" = "OpenCode s’est arrêté.";

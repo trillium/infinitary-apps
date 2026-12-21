@@ -123,7 +123,7 @@
     {
       "name": "opencode",
       "path": "src/core/opencode",
-      "about": "Crewmates on OpenCode's no-training free models through the installed program",
+      "about": "Crewmates on OpenCode's free models through the installed program",
       "group": "Models and accounts"
     },
     {
@@ -1360,6 +1360,16 @@
       "why": "keeps routing decisions"
     },
     {
+      "from": "routing",
+      "to": "opencode",
+      "why": "reads which free models train on prompts"
+    },
+    {
+      "from": "routing",
+      "to": "forge",
+      "why": "asks whether a task's project is public and MIT-licensed"
+    },
+    {
       "from": "runbooks",
       "to": "session",
       "why": "finds skill folders"
@@ -2257,7 +2267,7 @@
     {
       "from": "helper",
       "to": "opencode",
-      "why": "opens crewmate sessions on the program installed on that computer"
+      "why": "opens crewmate sessions on the program installed on that computer, and offers an older home none of the models that train on prompts"
     },
     {
       "from": "accounts",

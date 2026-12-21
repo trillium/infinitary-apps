@@ -1,12 +1,12 @@
-import { OPENCODE_MODELS_URL } from "@shared/opencode";
+import { OPENCODE_FREE_PROVIDER_ID, OPENCODE_MODELS_URL } from "@shared/opencode";
+import { servedProviderOf } from "@shared/quota";
 import type { OfferedModel } from "../acp/acpReading";
 import type { ServedModel } from "../models/servedModels";
 
 /**
- * Free models whose providers do not train on prompts, from OpenCode's
- * privacy terms (Console models page, Privacy section). A model stays on
- * this list until a fix ships after the terms change. The wire id is
- * `opencode/<id>`.
+ * The free models Infinitary runs, from OpenCode's privacy terms (Console
+ * models page, Privacy section). A model stays on this list until a fix
+ * ships after the terms change. The wire id is `opencode/<id>`.
  */
 export type OpenCodeFreeModel = {
   readonly id: string;
@@ -16,11 +16,21 @@ export type OpenCodeFreeModel = {
   /** The day those words were read, YYYY-MM-DD. */
   readonly read: string;
   readonly link: string;
+  /**
+   * Its provider may use prompts to improve the model. Routing gives such a
+   * model only work on a public MIT project (`trainsOnPrompts`,
+   * docs/opencode-client.md, "Models that train on prompts").
+   */
+  readonly trains: boolean;
 };
 
 /**
- * Read 2026-12-13 and checked again 2026-12-14 on OpenCode's models page.
- * MiMo stays: the privacy section names no training exception.
+ * The first five read 2026-12-13 and checked again 2026-12-14 on OpenCode's
+ * models page; MiMo stays, since the privacy section names no training
+ * exception. The models that train were read 2026-12-21. The Nemotron free
+ * models stay off: NVIDIA's trial terms say to submit no confidential data,
+ * which a crewmate's brief can hold whatever the project's license. The
+ * first row is the program's default, so it is one that does not train.
  */
 // i18n-exempt: model names and OpenCode's own privacy words, kept as read
 export const OPENCODE_FREE_MODELS: readonly OpenCodeFreeModel[] = [
@@ -30,6 +40,7 @@ export const OPENCODE_FREE_MODELS: readonly OpenCodeFreeModel[] = [
     privacy: "Zero-retention. Does not use your data for model training.",
     read: "2026-12-14",
     link: OPENCODE_MODELS_URL,
+    trains: false,
   },
   {
     id: "hy4-flash-free",
@@ -37,6 +48,7 @@ export const OPENCODE_FREE_MODELS: readonly OpenCodeFreeModel[] = [
     privacy: "Zero-retention. Does not use your data for model training.",
     read: "2026-12-14",
     link: OPENCODE_MODELS_URL,
+    trains: false,
   },
   {
     id: "mimo-v2.6-flash-free",
@@ -45,6 +57,7 @@ export const OPENCODE_FREE_MODELS: readonly OpenCodeFreeModel[] = [
       "The privacy section lists no training exception. The free-model note says the team collects feedback.",
     read: "2026-12-14",
     link: OPENCODE_MODELS_URL,
+    trains: false,
   },
   {
     id: "subq-savant-1.4-free",
@@ -52,6 +65,7 @@ export const OPENCODE_FREE_MODELS: readonly OpenCodeFreeModel[] = [
     privacy: "Not used for model training. Requests are retained and may be reviewed for misuse.",
     read: "2026-12-14",
     link: OPENCODE_MODELS_URL,
+    trains: false,
   },
   {
     id: "muse-ember-1.1-free",
@@ -59,6 +73,32 @@ export const OPENCODE_FREE_MODELS: readonly OpenCodeFreeModel[] = [
     privacy: "Not used for model training. Data is retained for 30 days.",
     read: "2026-12-14",
     link: OPENCODE_MODELS_URL,
+    trains: false,
+  },
+  {
+    id: "big-pickle",
+    name: "Big Pickle",
+    privacy: "During its free period, collected data may be used to improve the model.",
+    read: "2026-12-21",
+    link: OPENCODE_MODELS_URL,
+    trains: true,
+  },
+  {
+    id: "flint-v1.1-free",
+    name: "Flint 1.1 Free",
+    privacy:
+      "During its free period, collected data may be used to improve the model. Data is retained for 30 days.",
+    read: "2026-12-21",
+    link: OPENCODE_MODELS_URL,
+    trains: true,
+  },
+  {
+    id: "iceman-free",
+    name: "Iceman Free",
+    privacy: "During its free period, collected data is retained and used to improve the model.",
+    read: "2026-12-21",
+    link: OPENCODE_MODELS_URL,
+    trains: true,
   },
 ];
 
@@ -77,6 +117,14 @@ export function wireOpenCodeModelId(id: string): string {
 
 export function isAllowedOpenCodeModel(id: string): boolean {
   return BY_ID.has(bareOpenCodeModelId(id));
+}
+
+/** Whether routing may give this model only work on a public MIT project. */
+export function trainsOnPrompts(model: { provider: string; id: string }): boolean {
+  return (
+    servedProviderOf(model.provider) === OPENCODE_FREE_PROVIDER_ID &&
+    BY_ID.get(bareOpenCodeModelId(model.id))?.trains === true
+  );
 }
 
 /** The allowed models among what the program offered, in list order. */

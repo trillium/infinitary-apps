@@ -371,8 +371,7 @@ export async function createServices(
     beforeAct,
   });
   startTimings.mark("forges");
-  const forgeSignIns = forges.signIns;
-  const forgeFor = forges.forgeFor;
+  const { signIns: forgeSignIns, forgeFor } = forges;
   knownForgeHosts = () => forgeSignIns.knownHosts();
   // The host's one clock and one interval (P5, docs/architecture.md §17):
   // the watchdog, the idle ladder, the sweeps and the schedules register
@@ -570,6 +569,7 @@ export async function createServices(
   const homeRouting = startHomeRouting({
     someoneHere: () => someoneHereNow,
     crewMode: (machineId) => crewApproval(machineId).mode,
+    openProjects: forges.openProjects(tasks, ticker.now),
     onSpentAt: (piProviders, deviceId) => onSpentAt(piProviders, deviceId),
     onCreditsAt: (piProviders, deviceId) => onCreditsAt(piProviders, deviceId),
     standIns,

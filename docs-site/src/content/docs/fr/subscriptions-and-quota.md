@@ -11,7 +11,7 @@ source:
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
   "#opencodes-free-models":
-    "dc916cb924607432"
+    "b52f57483be55f76"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -152,8 +152,10 @@ L’allocation du compte actif est lue toutes les cinq minutes pendant que votre
 Les modèles gratuits d’OpenCode n’ont pas besoin de connexion.
 Infinitary lance le programme OpenCode que vous avez installé, version 2.5.1 ou ultérieure, et il n’en livre ni n’en télécharge aucun.
 Sous **Ajouter un compte**, choisissez **OpenCode free models**.
-Vos équipiers peuvent alors travailler sur les modèles gratuits dont les fournisseurs n’entraînent pas leurs modèles avec vos messages.
-Ces modèles commencent à Simple.
+Vos équipiers peuvent alors travailler sur les modèles gratuits d’OpenCode, qui commencent à Simple.
+Sur tout projet, ils utilisent les modèles gratuits dont les fournisseurs n’entraînent pas leurs modèles avec vos messages.
+Big Pickle, Flint 1.1 Free et Iceman Free peuvent utiliser vos messages pour améliorer leurs modèles, ils ne prennent donc que le travail d’un projet public que GitHub ou GitLab indique sous licence MIT.
+Pour les tenir aussi à l’écart de ce travail, retirez-les de Simple sur le tableau **Modèles**.
 Votre second ne s’y assoit pas.
 Sans OpenCode installé, la puce est grisée et le lien à côté ouvre [la page d’installation d’OpenCode](https://opencode.ai/download).
 Un ordinateur qui exécute le travail peut utiliser le programme OpenCode installé là, une fois les deux ordinateurs mis à jour.

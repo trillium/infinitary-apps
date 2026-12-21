@@ -7,6 +7,7 @@ The app ships no OpenCode binary and downloads none.
 The provider id is `opencode-free-models`.
 Its chip reads OpenCode free models.
 Turning it on checks the installed program, keeps the allowed models that program offered, and places those models at Simple.
+A model whose provider trains on prompts takes only work on a public MIT project ("Models that train on prompts" below).
 The first mate has no seat on this provider.
 A crewmate that reads outside data never routes here, because the program's tools cannot be limited to reading.
 
@@ -62,8 +63,10 @@ The crewmate's note says so, and that a server is started with `&` and its outpu
 ## The models
 
 A typed list decides what is offered.
-Each row names the model id, OpenCode's privacy words, the day those words were read, and the page they were read from.
-The list today is DeepSeek V4.1 Flash Free, Hy4 flash Free, MiMo-V2.6-Flash Free, SubQ Savant 1.4 Free and Muse Ember 1.1 Free.
+Each row names the model id, OpenCode's privacy words, the day those words were read, the page they were read from, and whether those words let the provider train on prompts (`trains`).
+The list today is DeepSeek V4.1 Flash Free, Hy4 flash Free, MiMo-V2.6-Flash Free, SubQ Savant 1.4 Free and Muse Ember 1.1 Free, which do not train, and Big Pickle, Flint 1.1 Free and Iceman Free, which do.
+The Nemotron free models stay off the list, because NVIDIA's trial terms ask for no confidential data.
+The first row is the program's default model, so it is one that does not train.
 A model stays on the list until a fix ships after the terms change.
 The wire id is `opencode/<id>`.
 Every open sets that id and refuses the turn unless OpenCode's answer to that request names it.
@@ -72,6 +75,18 @@ A model update that names any other model ends the turn and stops the program; t
 A child session ends the turn the same way, since its updates name no model.
 
 With no allowance reading, these models rank behind measured paid models in the same slot.
+
+## Models that train on prompts
+
+OpenCode's words for Big Pickle, Flint 1.1 Free and Iceman Free say collected data may be used to improve the model during its free period.
+Routing gives such a model only a task whose project is public and MIT-licensed where it lives (`trainsOnPrompts`, `OpenProjects`).
+The project is the one the work lands in, the upstream project for a contribution from an owned fork.
+GitHub's answer is `visibility` and `license.spdx_id` of `GET /repos/{owner}/{repo}`; GitLab's is `visibility` and `license.key` of `GET /projects/:id?license=true`.
+A project on Bitbucket or a plain Git host, a task with no project, a failed read and a read that takes longer than five seconds all count as not open, and the work goes to a model that does not train.
+An answer is kept for ten minutes and a failed read for one minute.
+The project is read only while such a model is among the available models, so a person without one never sends the read.
+The Models board is the switch: taking these models out of Simple keeps them off open-source work too.
+A task that names one for other work gets a model it may use instead, as with any named model routing cannot give.
 
 ## A spent free limit
 
@@ -83,5 +98,6 @@ The account itself is not cut off: the other free models serve on, and routing r
 
 A computer that runs work offers the provider only when both sides list the change `opencode-free-models`.
 An older home does not see the row, and an older computer does not receive a turn on this backend.
+It offers the models that train on prompts only to a home that also lists `opencode-open-source-models`, since an older home would route them to any project.
 The account row is an ordinary registry string.
 No secret is stored.

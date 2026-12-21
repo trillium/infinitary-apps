@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "opencode-open-source-models",
+      "kind": "feature",
+      "area": "subscriptions",
+      "title": "Big Pickle and two more OpenCode free models take open-source work",
+      "body": "OpenCode free models now also places Big Pickle, Flint 1.1 Free and Iceman Free at Simple. Their providers may use your prompts to improve their models, so these three take only work on a public project that GitHub or GitLab lists as MIT-licensed. Other work stays on the free models that do not train on your prompts. To keep the three off open-source work too, take them out of Simple on the Models board.",
+      "picture": {
+        "dark": "opencode-open-source-models-dark.webp",
+        "light": "opencode-open-source-models-light.webp",
+        "alt": "The Models board's Simple level listing eight OpenCode free models, Big Pickle, Flint 1.1 Free and Iceman Free among them"
+      },
+      "docsSite": ["subscriptions-and-quota"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

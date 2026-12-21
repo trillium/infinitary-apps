@@ -8,6 +8,7 @@ import { antigravityReasoningCapabilities } from "../antigravity/antigravityMode
 import { claudeReasoningCapabilities } from "../claude/reasoning";
 import { AccountSelectors, SelectionMarks } from "../computers/accountChoice";
 import type { DeviceSignIns } from "../devices/deviceSignIns";
+import type { OpenProjects } from "../forge/openProjects";
 import type { ServedModels } from "../models/servedModels";
 import { createServedStarters } from "../models/servedStarters";
 import type { Ticker } from "../orchestrator/ticker";
@@ -92,6 +93,8 @@ export function startHomeRouting(options: {
   onCreditsAt?: (piProviders: string[], deviceId?: string) => void;
   /** The crew's approval mode on a computer (`Router` option `crewMode`). */
   crewMode?: (machineId: string) => ApprovalMode;
+  /** Which tasks' projects are public and MIT-licensed (`Router` option `openProjects`). */
+  openProjects?: OpenProjects;
 }): HomeRouting {
   const { standIns, settings, vault, served, auth, quota, placedWork, ledger, ticker } = options;
   // The routing pool: account-served models plus base-runtime custom
@@ -302,6 +305,7 @@ export function startHomeRouting(options: {
     ...(options.onSpentAt ? { onSpentAt: options.onSpentAt } : {}),
     ...(options.onCreditsAt ? { onCreditsAt: options.onCreditsAt } : {}),
     ...(options.crewMode ? { crewMode: options.crewMode } : {}),
+    ...(options.openProjects ? { openProjects: options.openProjects } : {}),
   });
   const ruleStates = () => {
     const states: UseWhenStates = {};

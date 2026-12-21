@@ -378,7 +378,7 @@
 "accountsOpenCodeMissing" = "OpenCode не установлен на %1$@. Установите OpenCode 2.5.1 или новее, чтобы запускать бесплатные модели, которые не используются для обучения.";
 "accountsOpenCodeNoModel" = "OpenCode не предложил ни одной бесплатной модели, которую запускает Infinitary.";
 "accountsOpenCodeNoReader" = "OpenCode не может запустить члена экипажа, который читает внешние данные, потому что его инструменты нельзя ограничить чтением.";
-"accountsOpenCodeNotAllowed" = "Infinitary запускает OpenCode только на бесплатных моделях, которые не используются для обучения, и %1$@ к ним не относится.";
+"accountsOpenCodeNotAllowed" = "Infinitary запускает OpenCode только на бесплатных моделях, условия которых он проверил, и %1$@ к ним не относится.";
 "accountsOpenCodeNotOn" = "Бесплатные модели OpenCode не включены на %1$@.";
 "accountsOpenCodeOtherModel" = "OpenCode перевёл этот ход на %1$@, которую Infinitary не запускает, поэтому ход остановлен.";
 "accountsOpenCodeStopped" = "OpenCode остановился.";

@@ -428,7 +428,7 @@
     <string name="accountsOpenCodeMissing">OpenCode غير مثبّت على %1$s. ثبّت OpenCode 2.5.1 أو أحدث لتشغيل النماذج المجانية التي لا تُستخدم للتدريب.</string>
     <string name="accountsOpenCodeNoModel">لم يقدّم OpenCode أيًا من النماذج المجانية التي يشغّلها Infinitary.</string>
     <string name="accountsOpenCodeNoReader">لا يستطيع OpenCode تشغيل فرد الطاقم الذي يقرأ بيانات خارجية، لأن أدواته لا يمكن حصرها في القراءة.</string>
-    <string name="accountsOpenCodeNotAllowed">يشغّل Infinitary ‏OpenCode على النماذج المجانية التي لا تُستخدم للتدريب فقط، و%1$s ليس منها.</string>
+    <string name="accountsOpenCodeNotAllowed">يشغّل Infinitary ‏OpenCode على النماذج المجانية التي راجع شروطها فقط، و%1$s ليس منها.</string>
     <string name="accountsOpenCodeNotOn">نماذج OpenCode المجانية غير مفعّلة على %1$s.</string>
     <string name="accountsOpenCodeOtherModel">نقل OpenCode هذه الجولة إلى %1$s، وهو نموذج لا يشغّله Infinitary، فتوقفت الجولة.</string>
     <string name="accountsOpenCodeStopped">توقف OpenCode.</string>

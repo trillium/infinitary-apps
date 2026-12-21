@@ -92,22 +92,26 @@ function draftBox(): HTMLTextAreaElement {
 }
 
 /**
- * How many of the draft's lines wear a hat: a hat over a word of a line sits
- * in the top of that line's box, above its letters, so its bottom is within
- * half a line of the line box's top.
+ * How many of the draft's lines wear a hat: a hat over a word of a line names
+ * that word, lies across the box, and sits in the top of that line's box,
+ * above its letters, so its bottom is within half a line of the line box's top.
  */
 function draftLinesWithHats(): number {
   const box = draftBox();
+  const edges = box.getBoundingClientRect();
   const style = getComputedStyle(box);
   const line = Number.parseFloat(style.lineHeight);
-  const first =
-    box.getBoundingClientRect().top + Number.parseFloat(style.paddingTop) - box.scrollTop;
-  const hats = [...document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat]")].map(
-    (hat) => hat.getBoundingClientRect(),
-  );
-  return DRAFT.split("\n").filter((_, index) => {
+  const first = edges.top + Number.parseFloat(style.paddingTop) - box.scrollTop;
+  const hats = [...document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat]")]
+    .map((hat) => ({ word: hat.dataset.hatWord ?? "", at: hat.getBoundingClientRect() }))
+    .filter(({ at }) => {
+      const middle = at.left + at.width / 2;
+      return edges.left <= middle && middle <= edges.right;
+    });
+  return DRAFT.split("\n").filter((text, index) => {
     const top = first + index * line;
-    return hats.some((hat) => Math.abs(hat.bottom - top) < line / 2);
+    const words = new Set(text.match(/[\p{L}\p{N}]+/gu));
+    return hats.some(({ word, at }) => words.has(word) && Math.abs(at.bottom - top) < line / 2);
   }).length;
 }
 

@@ -118,6 +118,8 @@ export function HatsOverlay() {
   const held = useRef<RecordedKey[]>([]);
   const handleKey = useRef<((press: RecordedKey) => void) | null>(null);
   const spacing = useRef<LineSpacing | null>(null);
+  /** Whether the spacing ended since the last round, which moved the lines as a change of it does. */
+  const unspaced = useRef(false);
 
   // The spacing has an effect of its own, declared before the scan's so it is
   // in place for the scan's first round: hat mode and the hat settings re-run
@@ -131,6 +133,7 @@ export function HatsOverlay() {
     spacing.current = lines;
     return () => {
       spacing.current = null;
+      unspaced.current = true;
       lines.end();
     };
   }, [active, spaced]);
@@ -178,7 +181,15 @@ export function HatsOverlay() {
     };
     const round = async () => {
       // The lines are spaced before each round reads them, so a hat is measured where it is drawn.
-      spacing.current?.measure(view.settings);
+      const moved = spacing.current?.measure(view.settings) || unspaced.current;
+      unspaced.current = false;
+      // A text box that sizes its draft in pixels (ComposerField) refits to a
+      // change of spacing from its own watch of the mark, and a height it sets
+      // is no change the watch below sees. That watch's callback is a
+      // microtask queued when the mark changed, ahead of this wait, so one
+      // wait reads the draft's words where they end up.
+      if (moved) await Promise.resolve();
+      if (stopped) return;
       const pages = hasFramePages() ? readFrameLines() : null;
       // The pages' last hats stay drawn and allocated until they answer, so a card's hat neither blinks nor changes letter; a closed card's go at once.
       showKept();
@@ -269,11 +280,6 @@ export function HatsOverlay() {
       if (timer === undefined) timer = window.setTimeout(() => void measure(), RESCAN_MS);
     };
     void measure();
-    // A text box that sizes its draft in pixels (ComposerField) refits to a
-    // change of spacing only after this scan, from its own watch of the mark,
-    // and a height it sets is no change the watch below sees: one more scan
-    // reads its words where they end up.
-    soon();
     const observer = new MutationObserver((records) => {
       if (!records.every(isOwn)) soon();
     });

@@ -30,8 +30,11 @@ function textBoxShare(): number {
 }
 
 export type LineSpacing = {
-  /** Measures the faces again and sets the line height they and the hat settings need; before every scan. */
-  measure: (settings: Pick<HatsSettings, "sizeAdjustment" | "verticalOffset">) => void;
+  /**
+   * Measures the faces again and sets the line height they and the hat
+   * settings need, before every scan; true when that moved the lines.
+   */
+  measure: (settings: Pick<HatsSettings, "sizeAdjustment" | "verticalOffset">) => boolean;
   /** Gives the window back its own line heights. */
   end: () => void;
 };
@@ -51,9 +54,10 @@ export function spaceLinesForHats(rescan: () => void): LineSpacing {
   return {
     measure: (settings) => {
       const height = String(hatLineHeight(textBoxShare(), settings));
-      if (root.getAttribute(HATS_LINE_HEIGHT_MARK) === height) return;
+      if (root.getAttribute(HATS_LINE_HEIGHT_MARK) === height) return false;
       root.style.setProperty(LINE_HEIGHT_TOKEN, height);
       root.setAttribute(HATS_LINE_HEIGHT_MARK, height);
+      return true;
     },
     end: () => {
       document.fonts?.removeEventListener("loadingdone", rescan);

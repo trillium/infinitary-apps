@@ -537,15 +537,13 @@ export async function createServices(
     step,
     copies: () => budgetCopies(),
   });
-  const quota = homeQuota.quota;
+  const { quota, catalogModels: quotaCatalogModels, recordClaudeRateLimit, noteCutOff } = homeQuota;
   const laidBudgets = (signIns: ComputerSignIns | null) =>
     withBudgetRows(signIns, homeQuota.budgetRowOf, (id) => vault.cutOff(id), ticker.now());
   antigravity.connect(vault, homeQuota.pushed, quota, homeQuota.noteCutOff, {
     served,
     accountsDir: paths.accountsDir,
   });
-  const quotaCatalogModels = homeQuota.catalogModels;
-  const { recordClaudeRateLimit, noteCutOff } = homeQuota;
   const savedQuota = quota.latest();
   if (savedQuota) placedWork.observe("home", savedQuota);
   // The crew's run-out card, once per spent allowance of an account (docs/quota.md
@@ -570,6 +568,7 @@ export async function createServices(
     someoneHere: () => someoneHereNow,
     crewMode: (machineId) => crewApproval(machineId).mode,
     openProjects: forges.openProjects(tasks, ticker.now),
+    outsideRead: (taskId) => outsideReads.holds(taskId),
     onSpentAt: (piProviders, deviceId) => onSpentAt(piProviders, deviceId),
     onCreditsAt: (piProviders, deviceId) => onCreditsAt(piProviders, deviceId),
     standIns,

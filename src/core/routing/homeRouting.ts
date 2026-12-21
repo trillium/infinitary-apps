@@ -95,6 +95,8 @@ export function startHomeRouting(options: {
   crewMode?: (machineId: string) => ApprovalMode;
   /** Which tasks' projects are public and MIT-licensed (`Router` option `openProjects`). */
   openProjects?: OpenProjects;
+  /** Which tasks' conversations hold words from outside (`Router` option `outsideRead`). */
+  outsideRead?: (taskId: string) => boolean;
 }): HomeRouting {
   const { standIns, settings, vault, served, auth, quota, placedWork, ledger, ticker } = options;
   // The routing pool: account-served models plus base-runtime custom
@@ -306,6 +308,7 @@ export function startHomeRouting(options: {
     ...(options.onCreditsAt ? { onCreditsAt: options.onCreditsAt } : {}),
     ...(options.crewMode ? { crewMode: options.crewMode } : {}),
     ...(options.openProjects ? { openProjects: options.openProjects } : {}),
+    ...(options.outsideRead ? { outsideRead: options.outsideRead } : {}),
   });
   const ruleStates = () => {
     const states: UseWhenStates = {};

@@ -7,7 +7,7 @@ The app ships no OpenCode binary and downloads none.
 The provider id is `opencode-free-models`.
 Its chip reads OpenCode free models.
 Turning it on checks the installed program, keeps the allowed models that program offered, and places those models at Simple.
-A model whose provider trains on prompts takes only work on a public MIT project ("Models that train on prompts" below).
+A model whose provider trains on prompts takes only work on a public MIT project, and its task reaches no integration ("Models that train on prompts" below).
 The first mate has no seat on this provider.
 A crewmate that reads outside data never routes here, because the program's tools cannot be limited to reading.
 
@@ -87,6 +87,9 @@ An answer is kept for ten minutes and a failed read for one minute.
 The project is read only while such a model is among the available models, so a person without one never sends the read.
 The Models board is the switch: taking these models out of Simple keeps them off open-source work too.
 A task that names one for other work gets a model it may use instead, as with any named model routing cannot give.
+Such a model takes development work only, never the captain's own data (the captain's answer on its review: "We should be using them for development only, not reading my email").
+A task on one reaches no integration, Gmail and the rest: its call, ask ahead, kept ask and hold's look are refused ([Integrations](integrations.md#models-that-train-on-prompts)).
+A task whose conversation already holds words from outside (`OutsideReads.holds`) never routes or moves to one, whatever its project.
 
 ## A spent free limit
 

@@ -11,7 +11,7 @@ source:
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
   "#opencodes-free-models":
-    "b52f57483be55f76"
+    "72e9da1a62e1933c"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -155,6 +155,7 @@ Infinitary は、インストールした OpenCode プログラム（バージ�
 乗組員は OpenCode の無料モデルで作業でき、これらは簡単から始まります。
 どのプロジェクトでも、プロバイダーがあなたのメッセージで学習しない無料モデルを使います。
 Big Pickle、Flint 1.1 Free、Iceman Free はあなたのメッセージをモデルの改善に使うことがあるため、GitHub または GitLab が MIT ライセンスと示す公開プロジェクトの作業だけを受け持ちます。
+これらは Gmail などのあなたの連携には一切触れず、連携から読み取った作業がこれらに移ることもありません。
 その作業にも使わないようにするには、**モデル** ボードで簡単から外します。
 一等航海士はそれらには座りません。
 OpenCode がインストールされていないと、チップはグレーになり、横のリンクが [OpenCode のインストールページ](https://opencode.ai/download) を開きます。

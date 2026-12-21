@@ -332,6 +332,12 @@ export class Router {
         open(taskId?: string): boolean;
         state(): unknown;
       };
+      /**
+       * Whether a task's conversation holds words or a file from outside
+       * (`OutsideReads.holds`): such a task never routes to a model that
+       * trains on prompts, whatever its project. Absent, no task holds any.
+       */
+      outsideRead?: (taskId: string) => boolean;
     },
   ) {}
 
@@ -483,12 +489,16 @@ export class Router {
         ? (model: { provider: string; id: string }) => asked(model) && forTask(model)
         : (asked ?? forTask);
     const reader = shape.unsafe_data_reader === true;
-    const openProject = this.options.openProjects?.open(options.taskId) === true;
+    const taskId = options.taskId;
+    const trainingMayTake =
+      this.options.openProjects?.open(taskId) === true &&
+      (taskId === undefined || this.options.outsideRead?.(taskId) !== true);
     // What the work's data allows: an unsafe data reader only on a provider
-    // that fences it, a model that trains on prompts only on an open project.
+    // that fences it, a model that trains on prompts only on an open project
+    // whose task has read nothing from outside.
     const dataAllows = (model: { provider: string; id: string }) =>
       (!reader || providerFencesReaders(servedProviderOf(model.provider))) &&
-      (openProject || !trainsOnPrompts(model));
+      (trainingMayTake || !trainsOnPrompts(model));
     const approval = this.crewModeOn(options.pool?.deviceId);
     const approves = (model: { provider: string }) => this.approvesModel(model, approval);
     const tier = tierFor(shape);

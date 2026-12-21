@@ -11,7 +11,7 @@ source:
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
   "#opencodes-free-models":
-    "b52f57483be55f76"
+    "72e9da1a62e1933c"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -155,6 +155,7 @@ Sous **Ajouter un compte**, choisissez **OpenCode free models**.
 Vos équipiers peuvent alors travailler sur les modèles gratuits d’OpenCode, qui commencent à Simple.
 Sur tout projet, ils utilisent les modèles gratuits dont les fournisseurs n’entraînent pas leurs modèles avec vos messages.
 Big Pickle, Flint 1.1 Free et Iceman Free peuvent utiliser vos messages pour améliorer leurs modèles, ils ne prennent donc que le travail d’un projet public que GitHub ou GitLab indique sous licence MIT.
+Ils n’atteignent jamais vos intégrations, comme Gmail, et un travail qui a déjà lu une intégration ne passe jamais sur eux.
 Pour les tenir aussi à l’écart de ce travail, retirez-les de Simple sur le tableau **Modèles**.
 Votre second ne s’y assoit pas.
 Sans OpenCode installé, la puce est grisée et le lien à côté ouvre [la page d’installation d’OpenCode](https://opencode.ai/download).

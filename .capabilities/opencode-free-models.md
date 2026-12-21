@@ -6,7 +6,7 @@
 
 ## What
 
-A crew-only provider, OpenCode free models, runs the person's installed OpenCode 2.5.1 or later as `opencode acp`, with no sign-in. It offers only the typed free models, sets and confirms the model on every open, and rests a model that answers with a spent free limit until its retry, while the others serve on. The models whose terms let the provider train on prompts (Big Pickle, Flint 1.1 Free, Iceman Free) take only work on a project GitHub or GitLab lists as public and MIT-licensed; the others take any work.
+A crew-only provider, OpenCode free models, runs the person's installed OpenCode 2.5.1 or later as `opencode acp`, with no sign-in. It offers only the typed free models, sets and confirms the model on every open, and rests a model that answers with a spent free limit until its retry, while the others serve on. The models whose terms let the provider train on prompts (Big Pickle, Flint 1.1 Free, Iceman Free) take only work on a project GitHub or GitLab lists as public and MIT-licensed, reach no integration, and never take a task that already read words from outside; the others take any work.
 
 ## Why
 
@@ -14,7 +14,7 @@ Simple crew work can use those free models without a subscription. Open-source M
 
 ## Where it lives
 
-src/core/opencode/, src/shared/opencode.ts, src/shared/contract-changes/opencode-free-models.md, src/shared/contract-changes/opencode-open-source-models.md, src/core/forge/openProjects.ts, the router's project gate in src/core/routing/router.ts, docs/opencode-client.md
+src/core/opencode/, src/shared/opencode.ts, src/shared/contract-changes/opencode-free-models.md, src/shared/contract-changes/opencode-open-source-models.md, src/core/forge/openProjects.ts, the router's project gate in src/core/routing/router.ts, the integrations withhold in src/core/integrations/withheld.ts, docs/opencode-client.md
 
 ## Checked against upstream
 
@@ -22,4 +22,4 @@ Upstream has no OpenCode free-models backend, no `opencode` session backend and 
 
 ## For the merge
 
-Keep. No saved-data migration: an ordinary account row, a `training` field in `offered.json` that earlier builds ignore, and two named contract changes. See docs/saved-data-compatibility.md, "OpenCode's free models". When upstream's `Forge` or `Router` changes, carry `projectLicense` and the `openProjects` option across.
+Keep. No saved-data migration: an ordinary account row, a `training` field in `offered.json` that earlier builds ignore, and two named contract changes. See docs/saved-data-compatibility.md, "OpenCode's free models". When upstream's `Forge` or `Router` changes, carry `projectLicense` and the `openProjects` and `outsideRead` options across; when its `IntegrationsService` changes, carry the `training` option and `Withheld`.

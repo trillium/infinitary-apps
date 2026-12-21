@@ -11,7 +11,7 @@ source:
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
   "#opencodes-free-models":
-    "b52f57483be55f76"
+    "72e9da1a62e1933c"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -155,6 +155,7 @@ Unter **Konto hinzufügen** wählst du **OpenCode free models**.
 Deine Crewmitglieder können dann mit den kostenlosen Modellen von OpenCode arbeiten, die bei Einfach starten.
 In jedem Projekt nutzen sie die kostenlosen Modelle, deren Anbieter deine Nachrichten nicht zum Trainieren nutzen.
 Big Pickle, Flint 1.1 Free und Iceman Free dürfen deine Nachrichten nutzen, um ihre Modelle zu verbessern, deshalb übernehmen sie nur Arbeit an einem öffentlichen Projekt, das GitHub oder GitLab als MIT-lizenziert führt.
+Sie erreichen nie deine Integrationen, etwa Gmail, und Arbeit, die schon aus einer Integration gelesen hat, wechselt nie zu ihnen.
 Um sie auch von dieser Arbeit fernzuhalten, nimm sie auf der **Modelltafel** aus Einfach heraus.
 Dein erster Offizier sitzt nicht auf ihnen.
 Ohne installiertes OpenCode ist der Chip ausgegraut, und der Link daneben öffnet [OpenCodes Installationsseite](https://opencode.ai/download).

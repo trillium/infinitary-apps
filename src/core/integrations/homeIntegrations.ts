@@ -2,10 +2,12 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { settingFrom } from "@shared/envSettings";
 import { SERVER_INTEGRATION_KINDS } from "@shared/forgeKinds";
+import { parseOfferingKey } from "@shared/modelSlots";
 import type { CoreEventSink } from "../events";
 import type { ForgeSignIns } from "../forge";
 import type { HostCapabilities } from "../host";
 import { hostEnv } from "../hostEnv";
+import { trainsOnPrompts } from "../opencode/opencodeModels";
 import { isAllowedOpenExternalUrl } from "../openExternal";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { GithubGatewayService } from "../orchestrator/githubGateway";
@@ -232,6 +234,11 @@ export function startHomeIntegrations(options: {
     readers: {
       is: (taskId) => tasks.get(taskId)?.shape?.unsafe_data_reader === true,
       holds: (taskId, what) => tasks.delivery.markReaderHolds(taskId, what),
+    },
+    // The record names the model doing the task's work (`CrewServing.recordServedModel`).
+    training: (taskId) => {
+      const model = tasks.get(taskId)?.model;
+      return model ? trainsOnPrompts(parseOfferingKey(model)) : false;
     },
     deleteOutside: () => options.deleteOutside(),
     // A decision model may place a call inside a job the captain allowed (INF-7339 piece 6).

@@ -891,6 +891,11 @@
     },
     {
       "from": "integrations",
+      "to": "opencode",
+      "why": "reads which free models train on prompts, whose tasks reach no integration"
+    },
+    {
+      "from": "integrations",
       "to": "pi",
       "why": "guards custom addresses"
     },

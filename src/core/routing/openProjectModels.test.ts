@@ -4,7 +4,9 @@ import { expect, it } from "vitest";
 import { choiceOver } from "../../../tests/helpers/accountSelectors";
 import { openCodeStore } from "../../../tests/helpers/opencodeStore";
 import { GITHUB_MIT, GITHUB_PRIVATE_MIT } from "../../../tests/helpers/projectLicenses";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { githubProjectLicense, OpenProjects } from "../forge/openProjects";
+import { OutsideReads } from "../integrations/outsideReads";
 import type { AccountVault } from "../pi/accountVault";
 import type { QuotaService } from "../quota/quotaService";
 import { openInMemoryDatabase } from "../storage/db";
@@ -18,8 +20,11 @@ import { Router, type RoutingPool } from "./router";
  * Intent: OpenCode's free models, Big Pickle among them, take Simple work on
  * MIT-licensed open-source projects; one whose provider may train on prompts
  * never takes another project's work, here or on a computer that runs work.
- * Real parts: the account vault with OpenCode turned on, the slot record,
- * the router and the project reading. Stand-ins: the OpenCode program, which
+ * The captain's answer on its review, "We should be using them for
+ * development only, not reading my email": nor does a task whose
+ * conversation holds words from outside. Real parts: the account vault with
+ * OpenCode turned on, the slot record, the router, the project reading and
+ * the outside-reads ledger. Stand-ins: the OpenCode program, which
  * speaks its protocol, and the host, which answers with GitHub's own answers.
  */
 
@@ -43,7 +48,12 @@ async function routerOffering(offered: { value: string; name: string }[]) {
     quotaModels: () => undefined,
   });
   slots.reconcile();
-  const answers: Record<string, unknown> = { express: GITHUB_MIT, billing: GITHUB_PRIVATE_MIT };
+  const answers: Record<string, unknown> = {
+    express: GITHUB_MIT,
+    "express-mail": GITHUB_MIT,
+    billing: GITHUB_PRIVATE_MIT,
+  };
+  const reads = new OutsideReads(scratchDir("fm-outside-reads-"));
   const router = new Router({
     slots,
     decisions: new DecisionStore(db),
@@ -57,8 +67,9 @@ async function routerOffering(offered: { value: string; name: string }[]) {
           ? { key: taskId, read: async () => githubProjectLicense(answers[taskId]) }
           : undefined,
     }),
+    outsideRead: (taskId) => reads.holds(taskId),
   });
-  return { vault, id, router };
+  return { vault, id, router, reads };
 }
 
 /** What the home routes among for a computer that said `vault`'s own rows. */
@@ -120,4 +131,28 @@ it("routes another project's Simple work to a free model that does not train, ev
     prepared,
   );
   expect(named?.choice).toMatchObject(HY4);
+});
+
+it("keeps a public MIT project's task that read words from outside off Big Pickle, named, rerouted or on a computer that runs work", async () => {
+  const { vault, id, router, reads } = await routerOffering([
+    { value: "opencode/big-pickle", name: "Big Pickle" },
+  ]);
+  expect(await routed(router, "express-mail")).toEqual(BIG_PICKLE);
+  // The task read a Gmail message on another model; the ledger notes its conversation.
+  reads.note("express-mail", Date.now());
+  expect(await routed(router, "express-mail")).toBeUndefined();
+  const prepared = await router.prepare({}, "express-mail");
+  const named = router.decide(
+    "express-mail",
+    "tidy the README",
+    { ...SIMPLE, override_model_id: "big-pickle" },
+    prepared,
+  );
+  expect(named?.choice).toBeUndefined();
+  expect(await routed(router, "express-mail", await poolThere(vault, id))).toBeUndefined();
+  // A file from outside in a task's hand-over folder counts too, until the ledger forgets the task.
+  reads.saved("express", "invoice-2214.pdf", "Google", Date.now());
+  expect(await routed(router, "express")).toBeUndefined();
+  reads.forget("express");
+  expect(await routed(router, "express")).toEqual(BIG_PICKLE);
 });

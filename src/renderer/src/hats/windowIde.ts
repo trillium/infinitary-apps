@@ -88,7 +88,10 @@ export class WindowIde extends FakeIDE {
     // The page's own clipboard, in place of the stand-in's memory; the page never reads the
     // clipboard itself, so a paste reads what the main process saw when the request began.
     this.clipboard.readText = async () => this.clipboardText;
-    this.clipboard.writeText = (value) => copyText(value);
+    // An empty box's hat is empty text; copying it must leave the person's clipboard alone.
+    this.clipboard.writeText = async (value) => {
+      if (value !== "") await copyText(value);
+    };
     this.onDidChangeTextDocument = ((listener: (event: TextDocumentChangeEvent) => void) => {
       this.listeners.add(listener);
       return { dispose: () => this.listeners.delete(listener) };

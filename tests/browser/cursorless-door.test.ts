@@ -1548,7 +1548,7 @@ test("a phrase that began before any hats were drawn is refused in words", async
  * hat that names the box itself, so `take <hat>` puts the cursor there; its
  * words are never text; `bring air to <hat>` writes only in a message, note
  * or card box under the answer message-boxes, in any non-secret box under
- * every-box, and the refusal names the two steps.
+ * every-box (the default), and the refusal names the two steps.
  */
 function hatOnBox(id: string) {
   const hat = drawHats().find((placed) => placed.line.field?.id === id);
@@ -1568,6 +1568,7 @@ test("take on an empty box's hat puts the cursor in the box", async () => {
   expect(hat?.word).toBe("");
   expect(hat?.line.text).toBe("Search messages");
   // One hat for the box, over a letter of the first word of its hint.
+  expect(drawHats().filter((placed) => placed.line.field?.id === "find")).toHaveLength(1);
   expect("search".includes(hat?.grapheme ?? "!")).toBe(true);
   const answer = await runCommandServerRequest("cursorless.command", [takeBox("find")], noCommands);
   expect(answer.ran, answer.message).toBe(true);
@@ -1578,19 +1579,20 @@ test("take on an empty box's hat puts the cursor in the box", async () => {
 
 test("copy of an empty box's hat copies nothing, as a hint is never text", async () => {
   const root = mount(`<input id="find" placeholder="Search messages" style="width:200px">`);
-  const write = vi.spyOn(windowIde.clipboard, "writeText").mockResolvedValue(undefined);
+  const write = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
   const answer = await runCommandServerRequest(
     "cursorless.command",
     [command({ name: "copyToClipboard", target: hatOnBox("find").mark })],
     noCommands,
   );
   expect(answer.ran, answer.message).toBe(true);
-  expect(write.mock.calls.map(([text]) => text).filter((text) => text !== "")).toEqual([]);
+  expect(write).not.toHaveBeenCalled();
   expect(root.querySelector<HTMLInputElement>("#find")?.value).toBe("");
   write.mockRestore();
 });
 
-test("bring air to an empty message box's hat writes in it, and a plain box's hat refuses in two steps", async () => {
+test("bring air to an empty message box's hat writes in it, and under message-boxes a plain box's hat refuses in two steps", async () => {
+  applyHats({ ...DEFAULT_HATS, enabled: true, showOnStart: true, hatWrites: "message-boxes" });
   const root = mount(
     `<p>alpha beta</p><textarea id="msg" data-composer-field placeholder="Message" style="width:200px"></textarea>` +
       `<input id="plain" placeholder="Filter files" style="width:200px">`,
@@ -1679,4 +1681,24 @@ test("take then bring air types in a plain box through the fallback, as the two 
   );
   expect(fallbackOf(bring)).toEqual({ action: "insert", modifiers: [], text: "beta" });
   expect(plain.value).toBe("");
+});
+
+test("an empty box is never the nearest editor while focus sits on a button", async () => {
+  const root = mount(
+    `<button id="tab" aria-label="Tab" style="width:20px;height:20px"></button><input id="plain" placeholder="Filter files" style="width:200px"><p style="margin-top:400px">alpha beta</p>`,
+  );
+  root.querySelector<HTMLButtonElement>("#tab")?.focus();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [
+      command({
+        name: "replaceWithTarget",
+        source: hatOn("beta"),
+        destination: { type: "implicit" },
+      }),
+    ],
+    noCommands,
+  );
+  expect(answer.ran, answer.message).toBeDefined();
+  expect(root.querySelector<HTMLInputElement>("#plain")?.value).toBe("");
 });

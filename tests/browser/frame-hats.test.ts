@@ -803,7 +803,9 @@ test("an empty box is a line of its own: its hint, else its name, and the answer
     ["Project title", "name"],
   ]);
   const tags = (await read(host, 2, "tag")) as EmptyLine[];
-  expect(tags.find((line) => line.text.length === 1 && line.empty === "tag")).toBeDefined();
+  // Under the tag answer the Project title box wears its one-letter tag, never the name.
+  expect(tags.find((line) => line.text === "p" && line.empty === "tag")).toBeDefined();
+  expect(tags.find((line) => line.text === "Project title")).toBeUndefined();
   const bare = (await read(host, 3, "bare")) as EmptyLine[];
   expect(bare.filter((line) => line.empty === "name" || line.empty === "tag")).toEqual([]);
   expect(bare.find((line) => line.empty === "hint")?.text).toBe("Search the notes");
@@ -836,4 +838,41 @@ test("a secret box is named but never read, and taking an empty box puts the car
   expect(
     await inFrame(() => (document.getElementById("locked") as HTMLInputElement).value, null),
   ).toBe("hunter two");
+});
+
+test("follow on an empty box's hat puts the caret in the box, as take does", async () => {
+  const host = await mounted(EMPTY_BOXES, "");
+  const lines = (await read(host, 1, "name")) as EmptyLine[];
+  const named = lines.findIndex((line) => line.empty === "hint");
+  await inFrame(() => {
+    const heardFocus: string[] = [];
+    (window as unknown as { log: string[] }).log = heardFocus;
+    document.addEventListener(
+      "focusin",
+      (event) => heardFocus.push(`focusin:${(event.target as HTMLElement).id}`),
+      true,
+    );
+  }, null);
+  expect(await act(host, 1, { act: "follow", line: named, from: 0, to: 0, word: "" })).toBe("done");
+  expect(await inFrame(() => (window as unknown as { log: string[] }).log, null)).toContain(
+    "focusin:named",
+  );
+});
+
+test("a box named by two aria-labelledby ids, one holding the letter s, shows both names", async () => {
+  const host = await mounted(
+    `<span id="first">Street</span><span id="second">address</span><input id="addr" type="text" aria-labelledby="first second" value="">`,
+    "",
+  );
+  const lines = (await read(host, 1, "name")) as EmptyLine[];
+  expect(lines.find((line) => line.empty === "name")?.text).toBe("Street address");
+});
+
+test("a disabled empty box wears no hat, as it cannot take the caret", async () => {
+  const host = await mounted(
+    `<input id="off" type="text" placeholder="Not here" disabled value=""><input id="on" type="text" placeholder="Here" value="">`,
+    "",
+  );
+  const lines = (await read(host, 1, "name")) as EmptyLine[];
+  expect(lines.filter((line) => line.empty).map((line) => line.text)).toEqual(["Here"]);
 });

@@ -1158,8 +1158,12 @@ export class FrameController {
   }
 
   /** The lines of words the page shows inside `view`, the part of the frame that shows, spaced by `leading` first (docs/hats.md, "Cards and panels"). */
-  hatsRead(...ask: HatsRead) {
-    return this.hats.read(this.hatsSend(), ...ask);
+  hatsRead(
+    view: Parameters<FrameHatsAsk["read"]>[1],
+    leading: number | null,
+    empty?: Parameters<FrameHatsAsk["read"]>[3],
+  ) {
+    return this.hats.read(this.hatsSend(), view, leading, empty);
   }
 
   /** Sets Line height for hats' spacing on the page's lines, or its own spacing with null, with no read (docs/hats.md). */

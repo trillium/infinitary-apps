@@ -630,6 +630,8 @@ export function scanHatLines(
       // A secret box is never read, so it wears the empty box's hat whatever it holds.
       const secret = isSecretBox(node);
       if (secret || !node.value) {
+        // A disabled box cannot take focus, so a hat on it would answer done and move nothing.
+        if (node.disabled) continue;
         empties.push({ field: node, secret });
         counted += 1;
         continue;

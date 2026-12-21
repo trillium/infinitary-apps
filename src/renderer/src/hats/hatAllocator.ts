@@ -364,9 +364,11 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   const pageLines = readOnly.filter((line) => !line.code);
   const slotsOf = (own: readonly HatLine[]) => own.map((line) => slotted.get(line) ?? 0);
   const distanceTo = (line: HatLine) => (line.left - at.x) ** 2 + (line.top - at.y) ** 2;
+  // An empty box is a hat's target, never where a cursor command lands when focus is elsewhere: it was no line on main.
   let nearestLine: HatLine | undefined;
   for (const line of lines)
-    if (!nearestLine || distanceTo(line) < distanceTo(nearestLine)) nearestLine = line;
+    if (!line.empty && (!nearestLine || distanceTo(line) < distanceTo(nearestLine)))
+      nearestLine = line;
   // The cursor sits on a line of the window's own text: a card's page cannot be selected in.
   const nearestPage = pageLines.reduce((best, line, index) => {
     if (line.inFrame) return best;

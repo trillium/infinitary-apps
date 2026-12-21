@@ -92,7 +92,8 @@ export type HatWrites = (typeof HAT_WRITES_ANSWERS)[number];
 /**
  * Settings → Keyboard's Cursorless group. The switch is Infinitary's own and
  * starts on; a person who turns it off runs no hat work at all, and the
- * rows under it are VS Code's settings under their own names:
+ * rows under it are VS Code's settings under their own names, besides
+ * `noHintBox` and `hatWrites`, which are Infinitary's own:
  * `cursorless.showOnStart`, `cursorless.hatEnablement.colors`,
  * `cursorless.hatEnablement.shapes`, `cursorless.hatSizeAdjustment` and
  * `cursorless.hatVerticalOffset`.
@@ -108,8 +109,8 @@ export const hatsSettingsSchema = z.strictObject({
   verticalOffset: z.number().int().min(-100).max(100),
   /** What a box with no hint shows; a row an older build saved has none, which reads as `name`. */
   noHintBox: z.enum(NO_HINT_BOX_ANSWERS).default("name"),
-  /** Where a spoken bring, chuck or change may write; a row an older build saved reads as `message-boxes`. */
-  hatWrites: z.enum(HAT_WRITES_ANSWERS).default("message-boxes"),
+  /** Where a spoken bring, chuck or change may write; a row an older build saved reads as `every-box`. */
+  hatWrites: z.enum(HAT_WRITES_ANSWERS).default("every-box"),
 });
 export type HatsSettings = z.infer<typeof hatsSettingsSchema>;
 
@@ -148,7 +149,7 @@ export const DEFAULT_HATS: HatsSettings = {
   sizeAdjustment: 0,
   verticalOffset: 0,
   noHintBox: "name",
-  hatWrites: "message-boxes",
+  hatWrites: "every-box",
 };
 
 /** Cursorless's default colour: the grey hat, always on, with no penalty. */

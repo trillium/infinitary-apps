@@ -2773,8 +2773,8 @@
     <string name="hatsCopyFailed">단어를 복사하지 못했습니다</string>
     <string name="hatsModeLine">모자 모드: %1$s. 모자 아래의 문자를 입력하세요. 색깔이나 모양이 있는 모자는 먼저 ⇧를 누른 채 색이나 모양의 글자를 입력하세요. Escape로 나갑니다.</string>
     <string name="hatsNoHat">%1$s라는 모자가 없습니다</string>
-    <string name="hatsNoTextBox">단어를 가져올 메시지 입력란이 없습니다</string>
-    <string name="hatsNotEditable">chuck과 change는 메시지 입력란에서만 작동합니다</string>
+    <string name="hatsNoTextBox">단어를 가져올 텍스트 입력란이 없습니다</string>
+    <string name="hatsNotEditable">chuck과 change는 편집할 수 있는 텍스트 입력란에서만 작동하며, 비밀 입력란에서는 작동하지 않습니다</string>
     <string name="hatsNothingToFollow">그 단어는 링크도 버튼도 아닙니다</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>

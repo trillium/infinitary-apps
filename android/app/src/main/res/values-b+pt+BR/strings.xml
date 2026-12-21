@@ -2961,8 +2961,8 @@
     <string name="hatsCopyFailed">Não foi possível copiar a palavra</string>
     <string name="hatsModeLine">Modo chapéu: %1$s. Digite o caractere sob um chapéu. Para um chapéu colorido ou com forma, segure ⇧ e digite antes a letra da cor ou da forma. Escape sai.</string>
     <string name="hatsNoHat">Nenhum chapéu se chama %1$s</string>
-    <string name="hatsNoTextBox">Não há caixa de mensagem para trazer a palavra</string>
-    <string name="hatsNotEditable">Chuck e change só funcionam nas caixas de mensagem</string>
+    <string name="hatsNoTextBox">Não há caixa de texto para trazer a palavra</string>
+    <string name="hatsNotEditable">Chuck e change só funcionam em caixas de texto editáveis, nunca em uma secreta</string>
     <string name="hatsNothingToFollow">Essa palavra não é um link nem um botão</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>

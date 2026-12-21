@@ -2484,8 +2484,8 @@
 "hatsCopyFailed" = "No se pudo copiar la palabra";
 "hatsModeLine" = "Modo sombrero: %1$@. Escribe el carácter bajo un sombrero. Para un sombrero de color o de forma, mantén ⇧ y escribe antes la letra de su color o forma. Escape sale.";
 "hatsNoHat" = "Ningún sombrero se llama %1$@";
-"hatsNoTextBox" = "No hay un cuadro de mensaje donde traer la palabra";
-"hatsNotEditable" = "Chuck y change solo funcionan en los cuadros de mensaje";
+"hatsNoTextBox" = "No hay un cuadro de texto donde traer la palabra";
+"hatsNotEditable" = "Chuck y change solo funcionan en cuadros de texto editables, nunca en uno secreto";
 "hatsNothingToFollow" = "Esa palabra no es un enlace ni un botón";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";

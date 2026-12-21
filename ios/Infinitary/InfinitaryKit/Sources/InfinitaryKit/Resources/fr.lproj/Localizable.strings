@@ -2484,8 +2484,8 @@
 "hatsCopyFailed" = "Le mot n’a pas pu être copié";
 "hatsModeLine" = "Mode chapeau : %1$@. Tapez le caractère sous un chapeau. Pour un chapeau coloré ou à forme, maintenez ⇧ et tapez d’abord la lettre de sa couleur ou de sa forme. Échap quitte.";
 "hatsNoHat" = "Aucun chapeau ne s’appelle %1$@";
-"hatsNoTextBox" = "Aucune zone de message n’est disponible pour y amener le mot";
-"hatsNotEditable" = "Chuck et change ne fonctionnent que dans les zones de message";
+"hatsNoTextBox" = "Aucune zone de texte n’est disponible pour y amener le mot";
+"hatsNotEditable" = "Chuck et change ne fonctionnent que dans les zones de texte modifiables, jamais dans une zone secrète";
 "hatsNothingToFollow" = "Ce mot n’est ni un lien ni un bouton";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";

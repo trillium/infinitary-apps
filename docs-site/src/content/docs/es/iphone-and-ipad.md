@@ -26,8 +26,10 @@ source:
     "06967864c42e18e7"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
+  "#read-a-card-aloud":
+    "2ce2a60cbf4c19ef"
   "#shortcuts-and-siri":
-    "87b7285fd69ba52f"
+    "433e58fd1774c87e"
   "#settings-on-the-phone":
     "7ff5290fa5aced0a"
   "#when-your-computer-is-out-of-reach":
@@ -180,9 +182,24 @@ Se actualiza mientras Infinitary está abierto en tu teléfono; mientras Infinit
 Los nombres de tarjetas y tareas se muestran mientras tu teléfono está desbloqueado.
 Cuando dejas u olvidas la computadora mostrada, el widget se vacía y te pide abrir Infinitary.
 
+## Leer una tarjeta en voz alta {#read-a-card-aloud}
+
+**Leer tarjetas en voz alta** viene activado para que puedas escuchar una tarjeta en vez de leerla. Desactívalo en los ajustes del teléfono si prefieres no usarlo.
+Mientras esté desactivado, nada de esto aparece.
+
+- Un botón de altavoz en cada tarjeta, o `⌥⌘S` con teclado, lee la tarjeta con la voz de tu teléfono: su título, luego su cuerpo tal como se ve y luego sus opciones, indicando la predeterminada.
+- Una barra bajo la tarjeta muestra la línea, Pausa o Reproducir, Detener, la línea anterior y la siguiente, y la velocidad. Mientras lee, toca un párrafo del cuerpo para saltar allí.
+- Toca el botón de altavoz junto a una respuesta del primer oficial o un mensaje del hilo de una tarjeta para escuchar solo ese. Detener termina la lectura.
+- Dile a Siri «Lee mi tarjeta de Infinitary» para leer la primera tarjeta en espera. El teléfono te pide desbloquearlo antes.
+
+Puedes añadir más voces en Ajustes > Accesibilidad > Contenido hablado > Voces de iOS.
+La lectura se detiene cuando pulsas Detener, llegas al final, respondes o cierras la tarjeta, abres otra, reproduces un clip de sonido o la tarjeta se revisa.
+Una llamada, desconectar los auriculares, bloquear el teléfono o salir de Infinitary la pausan.
+Leer nunca marca una tarjeta como vista.
+
 ## Atajos y Siri {#shortcuts-and-siri}
 
-Infinitary añade tres acciones a la app Atajos, que también puedes ejecutar desde Siri o Spotlight.
+Infinitary añade cuatro acciones a la app Atajos, que también puedes ejecutar desde Siri o Spotlight.
 
 - **Escribir a tu primer oficial** envía un mensaje al primer oficial de la computadora que muestra tu teléfono, sin abrir Infinitary.
   Solo dice que lo envió cuando tu computadora tiene el mensaje; si tu computadora sigue fuera de alcance durante 15 segundos, dice que no se envió nada y no vuelve a intentarlo.
@@ -190,6 +207,7 @@ Infinitary añade tres acciones a la app Atajos, que también puedes ejecutar de
   Si tu computadora está fuera de alcance, responde con lo último que vio Infinitary y cuándo.
   En un atajo, pasa los recuentos y las tarjetas en espera a la siguiente acción.
 - **Abrir una tarjeta que espera** abre Infinitary en la primera tarjeta en espera, o en una que elijas.
+- **Leer mi tarjeta** abre la primera tarjeta en espera y la lee en voz alta. Funciona mientras **Leer tarjetas en voz alta** no esté desactivado en los Ajustes del teléfono.
 
 Cuando tu teléfono está bloqueado, cada acción pide primero Face ID o tu código.
 Ninguna acción responde una tarjeta ni cambia tu trabajo.

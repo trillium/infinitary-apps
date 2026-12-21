@@ -24,6 +24,10 @@ struct PhoneShortcutsProvider: AppShortcutsProvider {
                     // i18n-exempt: a phrase iOS keys its translations by, checked against the catalog's English
                     phrases: ["Open a waiting card in \(.applicationName)", "Open my \(.applicationName) card"],
                     shortTitle: "phoneShortcutOpenTitle", systemImageName: "rectangle.portrait.on.rectangle.portrait")
+        AppShortcut(intent: ReadWaitingCardIntent(),
+                    // i18n-exempt: a phrase iOS keys its translations by, checked against the catalog's English
+                    phrases: ["Read my \(.applicationName) card"],
+                    shortTitle: "phoneShortcutReadTitle", systemImageName: "speaker.wave.2")
     }
 }
 
@@ -90,6 +94,32 @@ struct OpenWaitingCardIntent: AppIntent {
         model.open(.card(id: opened.id, computer: opened.computer))
         // Siri speaks what opened; on screen the card itself shows.
         return .result(dialog: "\(opened.title)")
+    }
+}
+
+/// Opens the first waiting card from the widget's record and reads it aloud once its body draws, the same reading the
+/// card's speaker button starts (docs/ios.md, "Reading a card aloud"). With Read cards aloud off in Settings it only says so.
+struct ReadWaitingCardIntent: AppIntent {
+    static let title: LocalizedStringResource = "phoneShortcutReadTitle"
+    static let description = IntentDescription("phoneShortcutReadDescription")
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
+    static let openAppWhenRun = true
+
+    @Dependency private var model: PhoneModel
+
+    @MainActor func perform() async throws -> some IntentResult & ProvidesDialog {
+        let glance = PhoneGlanceStore.shown()
+        switch CardReadAsk.outcome(enabled: CardReader.enabled, joined: glance?.computer != nil, firstCard: glance?.cards.first?.id) {
+        case .off: return .result(dialog: "\(PhoneMessages.phoneReadOff())")
+        case .notJoined: return .result(dialog: "\(PhoneMessages.phoneWidgetJoin())")
+        case .none:
+            model.open(.home)
+            return .result(dialog: "\(PhoneMessages.phoneReadNone())")
+        case .read(let card):
+            CardReader.shared.read(onceDrawn: card)
+            if let computer = glance?.computer { model.open(.card(id: card, computer: computer.pin)) }
+        }
+        return .result(dialog: "")
     }
 }
 

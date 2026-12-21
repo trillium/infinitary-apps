@@ -29,6 +29,9 @@ struct PhoneSettingsSheet: View {
     @FocusState private var swipeFocused: Bool
     @FocusState private var foldFocused: Bool
     @FocusState private var pencilFocused: Bool
+    @FocusState private var readFocused: Bool
+    /// This device's own Read cards aloud switch, on until a person turns it off (docs/ios.md, "Reading a card aloud").
+    @AppStorage(CardReader.enabledKey) private var readCardsAloud = true
     @FocusState private var groupingFocused: Bool
     /// Which General link the keyboard rings; none until Tab is pressed.
     @State private var generalRing: String?
@@ -513,6 +516,7 @@ struct PhoneSettingsSheet: View {
             swipeToDecide(appearance)
             if appearance.foldSeen { foldSplit(appearance) }
             if appearance.pencilSeen { pencilTop(appearance) }
+            readCardsAloudRow
             if groupingShown { crewGrouping }
         }
     }
@@ -595,6 +599,29 @@ struct PhoneSettingsSheet: View {
             }
             .padding(.top, PhoneTheme.space3)
             Text(PhoneMessages.phoneSettingsFoldSplitScope())
+                .font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// Read cards aloud: this device's own switch, on until a person turns it off. While it is off the card shows no speaker button, ⌥⌘S does
+    /// nothing, no message offers Read aloud, and the Siri phrase says reading is off. Return or Space turns it.
+    private var readCardsAloudRow: some View {
+        VStack(alignment: .leading, spacing: PhoneTheme.space2) {
+            HStack(spacing: PhoneTheme.space3) {
+                Text(PhoneMessages.phoneReadSetting()).font(PhoneFont.headline)
+                Spacer(minLength: 0)
+                Toggle(PhoneMessages.phoneReadSetting(), isOn: $readCardsAloud)
+                    .labelsHidden().tint(PhoneTheme.accent)
+                    .focusable().focused($readFocused)
+                    .onKeyPress(.return) { readCardsAloud.toggle(); return .handled }
+                    .onKeyPress(.space) { readCardsAloud.toggle(); return .handled }
+                    .overlay { if readFocused { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
+                    .accessibilityIdentifier("phone-read-cards-aloud")
+                    // The switch's one writer stops a reading itself: a reply or thread message read with no card pane mounted has no pane to hear it go off.
+                    .onChange(of: readCardsAloud) { _, on in if !on { CardReader.shared.handle(.switchedOff) } }
+            }
+            .padding(.top, PhoneTheme.space3)
+            Text(PhoneMessages.phoneReadSettingHint())
                 .font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary).fixedSize(horizontal: false, vertical: true)
         }
     }

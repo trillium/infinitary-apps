@@ -26,8 +26,10 @@ source:
     "06967864c42e18e7"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
+  "#read-a-card-aloud":
+    "2ce2a60cbf4c19ef"
   "#shortcuts-and-siri":
-    "87b7285fd69ba52f"
+    "433e58fd1774c87e"
   "#settings-on-the-phone":
     "7ff5290fa5aced0a"
   "#when-your-computer-is-out-of-reach":
@@ -180,9 +182,24 @@ Ele se atualiza enquanto o Infinitary está aberto no seu celular; enquanto o In
 Os nomes de cartões e tarefas aparecem enquanto seu celular está desbloqueado.
 Quando você sai do computador mostrado ou o esquece, o widget se esvazia e pede que você abra o Infinitary.
 
+## Ouvir um cartão em voz alta {#read-a-card-aloud}
+
+**Ler cartões em voz alta** vem ativado para você ouvir um cartão em vez de lê-lo. Desative nos ajustes do celular se preferir.
+Enquanto estiver desligado, nada disto aparece.
+
+- Um botão de alto-falante em cada cartão, ou `⌥⌘S` com teclado, lê o cartão com a voz do seu celular: o título, depois o corpo como está desenhado e depois as opções, dizendo qual é a padrão.
+- Uma barra sob o cartão mostra a linha, Pausar ou Reproduzir, Parar, a linha anterior e a seguinte e a velocidade. Enquanto lê, toque em um parágrafo do corpo para pular até ele.
+- Toque no botão de alto-falante ao lado de uma resposta do primeiro imediato ou de uma mensagem da conversa de um cartão para ouvir só essa. Parar encerra a leitura.
+- Diga à Siri “Leia meu cartão do Infinitary” para ler o primeiro cartão em espera. O celular pede que você o desbloqueie antes.
+
+Você pode adicionar mais vozes em Ajustes > Acessibilidade > Conteúdo Falado > Vozes, no iOS.
+A leitura para quando você toca em Parar, chega ao fim, responde ou fecha o cartão, abre outro cartão, toca um clipe de som ou o cartão é revisado.
+Uma chamada, fones desconectados, bloquear o celular ou sair do Infinitary a pausam.
+A leitura nunca marca um cartão como visto.
+
 ## Atalhos e Siri {#shortcuts-and-siri}
 
-O Infinitary adiciona três ações ao app Atalhos, que você também pode executar pela Siri ou pelo Spotlight.
+O Infinitary adiciona quatro ações ao app Atalhos, que você também pode executar pela Siri ou pelo Spotlight.
 
 - **Escrever ao seu imediato** envia uma mensagem ao imediato do computador que seu celular mostra, sem abrir o Infinitary.
   Ela só diz que enviou quando seu computador já tem a mensagem; se seu computador continuar fora de alcance por 15 segundos, ela diz que nada foi enviado e não tenta de novo.
@@ -190,6 +207,7 @@ O Infinitary adiciona três ações ao app Atalhos, que você também pode execu
   Se seu computador estiver fora de alcance, ela responde com o que o Infinitary viu por último, e quando.
   Em um atalho, ela passa as contagens e os cartões em espera para a próxima ação.
 - **Abrir um cartão aguardando** abre o Infinitary no primeiro cartão em espera, ou em um que você escolher.
+- **Ler meu cartão** abre o primeiro cartão em espera e o lê em voz alta. Funciona enquanto **Ler cartões em voz alta** não estiver desativado nos Ajustes do celular.
 
 Quando seu celular está bloqueado, cada ação pede primeiro o Face ID ou seu código.
 Nenhuma ação responde a um cartão ou muda seu trabalho.

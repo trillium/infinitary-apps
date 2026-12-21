@@ -1,17 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { isStreamedEvent } from "./events";
-import { CORE_INVOKE_CHANNELS, invokeContract } from "./ipc";
+import { CORE_INVOKE_CHANNELS, HOST_INVOKE_CHANNELS, invokeContract } from "./ipc";
 import { isReadName, READ_NAMES, readCatalog } from "./reads";
 import { DEFAULT_USAGE_QUERY, USAGE_TASK_PAGE } from "./usage";
 import { DEFAULT_USAGE_WRAPPED_QUERY } from "./usageWrapped";
 
 /**
  * The read catalog is named once, in the protocol's own terms: every entry
- * rides a core channel, its args map onto that channel's request tuple,
+ * rides a core channel (but for the window's own `cursorless.cheatsheet`), its args map onto that channel's request tuple,
  * and nothing account-, auth-, or card-shaped is in it.
  */
 describe("the read catalog", () => {
-  it("freezes the names (v0, the three task reads of task-system P3, the preferences of talk-to-personalize Step 1, the open changes of git integration PR 1.2, and the record through SQL of Phase B, Settings → Usage, the knowledge browser, and a card's knowledge references and a task's knowledge used, and the task card's Crewmate tab, and the window's lookup of task keys, and an automation rule's notes, and the jobs kept running past their task's close, and the settings a panel reads, and the Batches panel's batches)", () => {
+  it("freezes the names (v0, the three task reads of task-system P3, the preferences of talk-to-personalize Step 1, the open changes of git integration PR 1.2, and the record through SQL of Phase B, Settings → Usage, the knowledge browser, and a card's knowledge references and a task's knowledge used, and the task card's Crewmate tab, and the window's lookup of task keys, and an automation rule's notes, and the jobs kept running past their task's close, and the settings a panel reads, and the Batches panel's batches, and the Cursorless cheatsheet's Talon words)", () => {
     expect([...READ_NAMES].sort()).toEqual([
       "automation.history",
       "automation.kept",
@@ -20,6 +20,7 @@ describe("the read catalog", () => {
       "batches.list",
       "computers.resources",
       "crew.counts",
+      "cursorless.cheatsheet",
       "feed.recent",
       "forge.changes",
       "knowledge.collections",
@@ -63,7 +64,10 @@ describe("the read catalog", () => {
     const core = new Set<string>(CORE_INVOKE_CHANNELS);
     for (const name of READ_NAMES) {
       const entry = readCatalog[name];
-      expect(core.has(entry.channel), name).toBe(true);
+      // `cursorless.cheatsheet` is the one read the window's own computer answers, over a host channel.
+      if (name === "cursorless.cheatsheet") {
+        expect(HOST_INVOKE_CHANNELS).toContain(entry.channel);
+      } else expect(core.has(entry.channel), name).toBe(true);
       const shape = "shape" in entry.args ? (entry.args.shape as Record<string, unknown>) : {};
       const sample =
         name === "sql"

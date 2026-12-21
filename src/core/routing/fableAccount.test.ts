@@ -105,6 +105,8 @@ function claudeSelector(options: {
   listed?: Record<string, string[]>;
   /** Each account's Use when rule; absent, every account serves whenever it is allowed. */
   rules?: Record<string, AccountUseWhen>;
+  /** The selector's clock; absent, NOW. */
+  now?: number;
 }) {
   const { listed, rules } = options;
   return new AccountSelector({
@@ -125,7 +127,7 @@ function claudeSelector(options: {
     quota: { latest: () => snapshotOf(options.readings()) },
     flagshipAccountId: () => null,
     decisions: options.decisions ?? new DecisionStore(openInMemoryDatabase()),
-    now: () => NOW,
+    now: () => options.now ?? NOW,
     ...(listed
       ? {
           accountModels: () =>
@@ -224,7 +226,9 @@ describe("the account pick keeps Fable on one Claude login", () => {
 
   it("holds a build the same way before and after the building login's status check lists its models", () => {
     const decisions = new DecisionStore(openInMemoryDatabase());
-    // The building login serves only from 23:00 to 07:00, and it is daytime there.
+    // The building login serves only from 23:00 to 07:00, and hours rules read local time, so the
+    // clock is noon where the test runs.
+    const noon = new Date(2026, 11, 14, 12).getTime();
     const night: AccountUseWhen = {
       use: "rules",
       when: [{ k: "hours", from: 23, to: 7, days: "every" }],
@@ -248,6 +252,7 @@ describe("the account pick keeps Fable on one Claude login", () => {
         listed,
         rules: { acct_builds: night },
         decisions,
+        now: noon,
       }).ruleHold("task-build");
     // Its own Use when hours hold the building login too, so the Fable account is not alone in holding it.
     const before = holdWith({ acct_plans: [FABLE, SONNET] });

@@ -1016,6 +1016,17 @@
 "cardPlanCritiqueStarting" = "الانتقاد: يبدأ.";
 "cardPlanCritiqueStopped" = "الانتقاد: لم يجرِ، لأنه توقف قبل أن يقدّم تقريره.";
 "cardQuickAnswer" = "إجابة سريعة";
+"cardReadAloud" = "Read aloud";
+"cardReadAloudChoices" = "Choices";
+"cardReadAloudDefault" = "%1$@, the default";
+"cardReadAloudLines" = "Line %2$@ of %1$@";
+"cardReadAloudNext" = "Next line";
+"cardReadAloudPrevious" = "Previous line";
+"cardReadAloudRecommended" = "%1$@, recommended";
+"cardReadAloudSays" = "%1$@:";
+"cardReadAloudSpeed" = "Speed %1$@";
+"cardReadAloudStop" = "Stop reading";
+"cardReadAloudWord" = "Reading";
 "cardReaderAsksTitle" = "هل تسمح بالكتابة على %1$@ وبصفحات الويب؟";
 "cardReaderCallChanges" = "يغيّر شيئًا خارج مشروعك.";
 "cardReaderCallReads" = "يقرأ فقط ولا يغيّر شيئًا.";
@@ -1371,6 +1382,8 @@
 "commandCardsPreviousTab" = "علامة التبويب السابقة";
 "commandCardsPreviousTabWords" = "مهمة, علامة تبويب";
 "commandCardsQuestionWords" = "قرار, اختيار, خيار, إجابة, انتقال";
+"commandCardsReadAloud" = "Read the shown card aloud";
+"commandCardsReadAloudWords" = "card, read, aloud, speak, voice, speech, stop reading";
 "commandCardsSelectWords" = "تحديد كلمات في البطاقة";
 "commandCardsSelectWordsWords" = "مرئي، vim، تحديد، تمييز، نسخ، ملاحظة";
 "commandCardsShare" = "مشاركة البطاقة كرابط";
@@ -3448,6 +3461,7 @@
 "panelChangeProjectRunsOn" = "الحاسوب الذي ينفّذ مهام مشروع";
 "panelChangeProjectSettings" = "إعدادات مشروع";
 "panelChangeProjectsFolder" = "مجلد المشاريع";
+"panelChangeReadCardsAloud" = "Read cards aloud";
 "panelChangeRefreshUsage" = "تحديث الاستخدام";
 "panelChangeReleasePage" = "فتح صفحة إصدار";
 "panelChangeRunbook" = "أدلة التشغيل المفعّلة";
@@ -4804,6 +4818,7 @@
 "refuseOnlyAnOpenCardCanBeSnoozed" = "لا يمكن تأجيل إلا بطاقة مفتوحة";
 "refuseOnlyOneFirstMate" = "لا يوجد هنا سوى نائب قبطان واحد";
 "refuseProjectFocusedNow" = "إنه في التركيز الآن";
+"refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "مجلد أدلة التشغيل على %1$@";
 "refuseSecretsIsNotInThisBuild" = "الأسرار غير موجودة في هذا الإصدار";
 "refuseSecretsTab" = "الأسرار";
@@ -4829,6 +4844,7 @@
 "refuseTheseAreTheLastProjects" = "هذه المشاريع الأخيرة";
 "refuseThisCardAsksNoQuestions" = "لا تطرح هذه البطاقة أسئلة";
 "refuseThisCardCannotBeFound" = "يُبحث عن الكلمات في بطاقة أو بطاقة سابقة أو سجل مهمة";
+"refuseThisCardCannotBeReadAloud" = "This card cannot be read aloud";
 "refuseThisCardCannotBeShared" = "لا يمكن مشاركة هذه البطاقة";
 "refuseThisCardHasNoBodyToSelect" = "لا تحتوي هذه البطاقة على نص لتحديد كلماته";
 "refuseThisCardHasNoButtons" = "ليس في هذه البطاقة أزرار";
@@ -5165,6 +5181,8 @@
 "settingsAppearanceNewOpensCards" = "فتح البطاقات الجديدة من عددها";
 "settingsAppearanceNewOpensCardsDescription" = "أسفل المحادثة وقائمة البطاقات، يفتح الضغط على «3 جديدة» بجانب «66 بطاقة» أول بطاقة جديدة، ثم التالية.";
 "settingsAppearanceOwnLook" = "مضبوط على %2$@ فقط. يحتفظ %1$@ بإعداده الخاص.";
+"settingsAppearanceReadCardsAloud" = "Read cards aloud";
+"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this Mac's own voice. Reading stops when you answer or leave the card.";
 "settingsAppearanceSendOpensConversation" = "فتح المحادثة عند إرسال رسالة";
 "settingsAppearanceSendOpensConversationDescription" = "الرسالة التي ترسلها من مربع الرسالة تفتح المحادثة مع نائب القبطان، وتظهر أمامها البطاقة التي يأتي بها الرد.";
 "settingsAppearanceSideBySide" = "عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة";

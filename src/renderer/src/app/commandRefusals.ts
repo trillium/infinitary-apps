@@ -97,6 +97,7 @@ export type RefusalState = Pick<
       | "viewBand"
       | "newOpensCards"
       | "cardBack"
+      | "readCardsAloud"
     >
   >;
 
@@ -134,6 +135,8 @@ export type WindowFacts = {
   threadJump?: boolean;
   /** The shown card draws its sound strip: the captain pressed one of its clips' Listen. */
   soundStrip?: boolean;
+  /** The shown card draws its speaker, Read aloud or Stop reading (docs/card-authoring.md, "Reading a card aloud"). */
+  readAloud?: boolean;
   /** The shown task record offers Move to a computer. */
   taskMove?: boolean;
   /** The shown task record's Model value opens its model menu. */
@@ -616,6 +619,12 @@ const REFUSALS: Readonly<
   },
   "cards.sound": (s, facts) =>
     cardRefusal(s) ?? (facts.soundStrip ? null : m.refuseThisCardIsPlayingNoSound()),
+  "cards.read-aloud": (s, facts) => {
+    const refused = cardRefusal(s);
+    if (refused) return refused;
+    if (s.readCardsAloud === false) return m.refuseReadCardsAloudIsOff();
+    return facts.readAloud ? null : m.refuseThisCardCannotBeReadAloud();
+  },
   "settings.open": (s) => (s.view === "settings" ? m.refuseSettingsIsAlreadyOpen() : null),
   // From anywhere, Settings included: it goes to the Keyboard tab.
   "settings.keyboard": () => null,

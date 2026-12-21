@@ -70,6 +70,8 @@
   "commandCardsPreviousTab": "Previous tab",
   "commandCardsPreviousTabWords": "task, tab",
   "commandCardsQuestionWords": "decision, pick, option, answer, jump",
+  "commandCardsReadAloud": "Read the shown card aloud",
+  "commandCardsReadAloudWords": "card, read, aloud, speak, voice, speech, stop reading",
   "commandCardsSelectWords": "Select words in the card",
   "commandCardsSelectWordsWords": "visual, vim, select, highlight, copy, annotate",
   "commandCardsShare": "Share card as a link",

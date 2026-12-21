@@ -1016,6 +1016,17 @@
 "cardPlanCritiqueStarting" = "Critique: starting.";
 "cardPlanCritiqueStopped" = "Critique: not run, because it stopped before it reported.";
 "cardQuickAnswer" = "Quick answer";
+"cardReadAloud" = "Read aloud";
+"cardReadAloudChoices" = "Choices";
+"cardReadAloudDefault" = "%1$@, the default";
+"cardReadAloudLines" = "Line %2$@ of %1$@";
+"cardReadAloudNext" = "Next line";
+"cardReadAloudPrevious" = "Previous line";
+"cardReadAloudRecommended" = "%1$@, recommended";
+"cardReadAloudSays" = "%1$@:";
+"cardReadAloudSpeed" = "Speed %1$@";
+"cardReadAloudStop" = "Stop reading";
+"cardReadAloudWord" = "Reading";
 "cardReaderAsksTitle" = "Allow writes on %1$@ and web pages?";
 "cardReaderCallChanges" = "Changes something outside your project.";
 "cardReaderCallReads" = "Reads and changes nothing.";
@@ -1371,6 +1382,8 @@
 "commandCardsPreviousTab" = "Previous tab";
 "commandCardsPreviousTabWords" = "task, tab";
 "commandCardsQuestionWords" = "decision, pick, option, answer, jump";
+"commandCardsReadAloud" = "Read the shown card aloud";
+"commandCardsReadAloudWords" = "card, read, aloud, speak, voice, speech, stop reading";
 "commandCardsSelectWords" = "Select words in the card";
 "commandCardsSelectWordsWords" = "visual, vim, select, highlight, copy, annotate";
 "commandCardsShare" = "Share card as a link";
@@ -3448,6 +3461,7 @@
 "panelChangeProjectRunsOn" = "Which computer runs a project's tasks";
 "panelChangeProjectSettings" = "A project's settings";
 "panelChangeProjectsFolder" = "The projects folder";
+"panelChangeReadCardsAloud" = "Read cards aloud";
 "panelChangeRefreshUsage" = "Refresh usage";
 "panelChangeReleasePage" = "Open a version's release page";
 "panelChangeRunbook" = "Which runbooks are on";
@@ -4804,6 +4818,7 @@
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Only an open card can be snoozed";
 "refuseOnlyOneFirstMate" = "Only one first mate is kept here";
 "refuseProjectFocusedNow" = "It is focused now";
+"refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "Your runbooks folder is on %1$@";
 "refuseSecretsIsNotInThisBuild" = "Secrets is not in this build";
 "refuseSecretsTab" = "Secrets";
@@ -4829,6 +4844,7 @@
 "refuseTheseAreTheLastProjects" = "These are the last projects";
 "refuseThisCardAsksNoQuestions" = "This card asks no questions";
 "refuseThisCardCannotBeFound" = "Words are found in a card, a past card or a task's record";
+"refuseThisCardCannotBeReadAloud" = "This card cannot be read aloud";
 "refuseThisCardCannotBeShared" = "This card cannot be shared";
 "refuseThisCardHasNoBodyToSelect" = "This card has no body to select words in";
 "refuseThisCardHasNoButtons" = "This card has no buttons";
@@ -5165,6 +5181,8 @@
 "settingsAppearanceNewOpensCards" = "Open new cards from the new count";
 "settingsAppearanceNewOpensCardsDescription" = "Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.";
 "settingsAppearanceOwnLook" = "Set on %2$@ only. %1$@ keeps its own.";
+"settingsAppearanceReadCardsAloud" = "Read cards aloud";
+"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this Mac's own voice. Reading stops when you answer or leave the card.";
 "settingsAppearanceSendOpensConversation" = "Open the conversation when you send a message";
 "settingsAppearanceSendOpensConversationDescription" = "A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.";
 "settingsAppearanceSideBySide" = "Show views side by side on wide windows";

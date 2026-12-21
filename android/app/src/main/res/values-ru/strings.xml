@@ -1379,6 +1379,17 @@
     <string name="cardPlanCritiqueStarting">Критика: запускается.</string>
     <string name="cardPlanCritiqueStopped">Критика: не выполнена, потому что остановилась до отчёта.</string>
     <string name="cardQuickAnswer">Быстрый ответ</string>
+    <string name="cardReadAloud">Read aloud</string>
+    <string name="cardReadAloudChoices">Choices</string>
+    <string name="cardReadAloudDefault">%1$s, the default</string>
+    <string name="cardReadAloudLines">Line %2$s of %1$s</string>
+    <string name="cardReadAloudNext">Next line</string>
+    <string name="cardReadAloudPrevious">Previous line</string>
+    <string name="cardReadAloudRecommended">%1$s, recommended</string>
+    <string name="cardReadAloudSays">%1$s:</string>
+    <string name="cardReadAloudSpeed">Speed %1$s</string>
+    <string name="cardReadAloudStop">Stop reading</string>
+    <string name="cardReadAloudWord">Reading</string>
     <string name="cardReaderAsksTitle">Разрешить запись на %1$s и открытие веб-страниц?</string>
     <string name="cardReaderCallChanges">Меняет что-то за пределами вашего проекта.</string>
     <string name="cardReaderCallReads">Читает и ничего не меняет.</string>
@@ -1830,6 +1841,8 @@
     <string name="commandCardsPreviousTab">Перейти на предыдущую вкладку</string>
     <string name="commandCardsPreviousTabWords">задача, вкладка</string>
     <string name="commandCardsQuestionWords">решение, выбрать, вариант, ответ, перейти</string>
+    <string name="commandCardsReadAloud">Read the shown card aloud</string>
+    <string name="commandCardsReadAloudWords">card, read, aloud, speak, voice, speech, stop reading</string>
     <string name="commandCardsSelectWords">Выделить текст в карточке</string>
     <string name="commandCardsSelectWordsWords">визуальный, vim, выделить, подсветить, копировать, пометка</string>
     <string name="commandCardsShare">Поделиться карточкой по ссылке</string>
@@ -4223,6 +4236,7 @@
     <string name="panelChangeProjectRunsOn">Какой компьютер выполняет задачи проекта</string>
     <string name="panelChangeProjectSettings">Настройки проекта</string>
     <string name="panelChangeProjectsFolder">Папка проектов</string>
+    <string name="panelChangeReadCardsAloud">Read cards aloud</string>
     <string name="panelChangeRefreshUsage">Обновить данные об использовании</string>
     <string name="panelChangeReleasePage">Открыть страницу выпуска версии</string>
     <string name="panelChangeRunbook">Какие руководства включены</string>
@@ -6005,6 +6019,7 @@
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Отложить можно только открытую карточку</string>
     <string name="refuseOnlyOneFirstMate">Здесь хранится только один старпом</string>
     <string name="refuseProjectFocusedNow">Он уже показан один</string>
+    <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">Папка ваших руководств находится на компьютере %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Раздела «Секреты» нет в этой сборке</string>
     <string name="refuseSecretsTab">Секреты</string>
@@ -6030,6 +6045,7 @@
     <string name="refuseTheseAreTheLastProjects">Это последние проекты</string>
     <string name="refuseThisCardAsksNoQuestions">В этой карточке нет вопросов</string>
     <string name="refuseThisCardCannotBeFound">Искать текст можно в карточке, прошлой карточке или журнале задачи</string>
+    <string name="refuseThisCardCannotBeReadAloud">This card cannot be read aloud</string>
     <string name="refuseThisCardCannotBeShared">Этой карточкой нельзя поделиться</string>
     <string name="refuseThisCardHasNoBodyToSelect">В этой карточке нет текста, в котором можно выделить слова</string>
     <string name="refuseThisCardHasNoButtons">В этой карточке нет кнопок</string>
@@ -6450,6 +6466,8 @@
     <string name="settingsAppearanceNewOpensCards">Открывать новые карточки по их числу</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Под разговором и списком карточек нажатие на «3 новые» рядом с «66 карточек» открывает первую новую карточку, затем следующую.</string>
     <string name="settingsAppearanceOwnLook">Задано только для одного компьютера: %2$s. У компьютера %1$s своё оформление.</string>
+    <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
+    <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this Mac\'s own voice. Reading stops when you answer or leave the card.</string>
     <string name="settingsAppearanceSendOpensConversation">Открывать разговор при отправке сообщения</string>
     <string name="settingsAppearanceSendOpensConversationDescription">Сообщение, отправленное из поля сообщения, открывает разговор со старпомом, а карточка, которую приносит ответ, появляется поверх разговора.</string>
     <string name="settingsAppearanceSideBySide">Показывать виды рядом в широких окнах</string>

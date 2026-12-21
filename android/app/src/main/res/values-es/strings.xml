@@ -1319,6 +1319,17 @@
     <string name="cardPlanCritiqueStarting">Crítica: empezando.</string>
     <string name="cardPlanCritiqueStopped">Crítica: no se hizo, porque se detuvo antes de informar.</string>
     <string name="cardQuickAnswer">Respuesta rápida</string>
+    <string name="cardReadAloud">Read aloud</string>
+    <string name="cardReadAloudChoices">Choices</string>
+    <string name="cardReadAloudDefault">%1$s, the default</string>
+    <string name="cardReadAloudLines">Line %2$s of %1$s</string>
+    <string name="cardReadAloudNext">Next line</string>
+    <string name="cardReadAloudPrevious">Previous line</string>
+    <string name="cardReadAloudRecommended">%1$s, recommended</string>
+    <string name="cardReadAloudSays">%1$s:</string>
+    <string name="cardReadAloudSpeed">Speed %1$s</string>
+    <string name="cardReadAloudStop">Stop reading</string>
+    <string name="cardReadAloudWord">Reading</string>
     <string name="cardReaderAsksTitle">¿Permitir escrituras en %1$s y páginas web?</string>
     <string name="cardReaderCallChanges">Cambia algo fuera de tu proyecto.</string>
     <string name="cardReaderCallReads">Solo lee y no cambia nada.</string>
@@ -1754,6 +1765,8 @@
     <string name="commandCardsPreviousTab">Pestaña anterior</string>
     <string name="commandCardsPreviousTabWords">tarea, pestaña</string>
     <string name="commandCardsQuestionWords">decisión, elegir, opción, respuesta, saltar</string>
+    <string name="commandCardsReadAloud">Read the shown card aloud</string>
+    <string name="commandCardsReadAloudWords">card, read, aloud, speak, voice, speech, stop reading</string>
     <string name="commandCardsSelectWords">Seleccionar palabras en la tarjeta</string>
     <string name="commandCardsSelectWordsWords">visual, vim, seleccionar, resaltar, copiar, anotar</string>
     <string name="commandCardsShare">Compartir tarjeta como enlace</string>
@@ -4095,6 +4108,7 @@
     <string name="panelChangeProjectRunsOn">Qué computadora ejecuta las tareas de un proyecto</string>
     <string name="panelChangeProjectSettings">Los ajustes de un proyecto</string>
     <string name="panelChangeProjectsFolder">La carpeta de proyectos</string>
+    <string name="panelChangeReadCardsAloud">Read cards aloud</string>
     <string name="panelChangeRefreshUsage">Actualizar el uso</string>
     <string name="panelChangeReleasePage">Abrir la página de una versión</string>
     <string name="panelChangeRunbook">Qué manuales están activados</string>
@@ -5806,6 +5820,7 @@
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Solo se puede posponer una tarjeta abierta</string>
     <string name="refuseOnlyOneFirstMate">Aquí solo hay un primer oficial</string>
     <string name="refuseProjectFocusedNow">Ya está enfocado</string>
+    <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">Tu carpeta de manuales está en %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Secretos no está en esta compilación</string>
     <string name="refuseSecretsTab">Secretos</string>
@@ -5831,6 +5846,7 @@
     <string name="refuseTheseAreTheLastProjects">Estos son los últimos proyectos</string>
     <string name="refuseThisCardAsksNoQuestions">Esta tarjeta no hace preguntas</string>
     <string name="refuseThisCardCannotBeFound">Las palabras se buscan en una tarjeta, una tarjeta anterior o el registro de una tarea</string>
+    <string name="refuseThisCardCannotBeReadAloud">This card cannot be read aloud</string>
     <string name="refuseThisCardCannotBeShared">Esta tarjeta no se puede compartir</string>
     <string name="refuseThisCardHasNoBodyToSelect">Esta tarjeta no tiene un cuerpo donde seleccionar palabras</string>
     <string name="refuseThisCardHasNoButtons">Esta tarjeta no tiene botones</string>
@@ -6237,6 +6253,8 @@
     <string name="settingsAppearanceNewOpensCards">Abrir las tarjetas nuevas desde el número de nuevas</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Bajo la conversación y la lista de tarjetas, pulsar «3 nuevas» junto a «66 tarjetas» abre la primera tarjeta nueva y luego la siguiente.</string>
     <string name="settingsAppearanceOwnLook">Solo se aplica en %2$s. %1$s conserva el suyo.</string>
+    <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
+    <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this Mac\'s own voice. Reading stops when you answer or leave the card.</string>
     <string name="settingsAppearanceSendOpensConversation">Abrir la conversación al enviar un mensaje</string>
     <string name="settingsAppearanceSendOpensConversationDescription">Un mensaje que envías desde el cuadro de mensaje abre la conversación con tu primer oficial, y una tarjeta que trae la respuesta aparece delante de ella.</string>
     <string name="settingsAppearanceSideBySide">Mostrar las vistas lado a lado en ventanas anchas</string>

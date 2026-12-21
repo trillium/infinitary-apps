@@ -248,6 +248,8 @@ describe("the command catalog", () => {
       "cards.thread-new",
       // INF-4543's plan: the shown card's sound strip.
       "cards.sound",
+      // FORK-225's follow-up, INA-167's approved plan: the shown card read aloud on ⌥⌘S, as on the phone.
+      "cards.read-aloud",
       "cards.show-info",
       // The plan for outside request #457: a Show Timeline command reaches the record's Timeline tab.
       "cards.show-timeline",

@@ -1016,6 +1016,17 @@
 "cardPlanCritiqueStarting" = "Критика: запускается.";
 "cardPlanCritiqueStopped" = "Критика: не выполнена, потому что остановилась до отчёта.";
 "cardQuickAnswer" = "Быстрый ответ";
+"cardReadAloud" = "Read aloud";
+"cardReadAloudChoices" = "Choices";
+"cardReadAloudDefault" = "%1$@, the default";
+"cardReadAloudLines" = "Line %2$@ of %1$@";
+"cardReadAloudNext" = "Next line";
+"cardReadAloudPrevious" = "Previous line";
+"cardReadAloudRecommended" = "%1$@, recommended";
+"cardReadAloudSays" = "%1$@:";
+"cardReadAloudSpeed" = "Speed %1$@";
+"cardReadAloudStop" = "Stop reading";
+"cardReadAloudWord" = "Reading";
 "cardReaderAsksTitle" = "Разрешить запись на %1$@ и открытие веб-страниц?";
 "cardReaderCallChanges" = "Меняет что-то за пределами вашего проекта.";
 "cardReaderCallReads" = "Читает и ничего не меняет.";
@@ -1371,6 +1382,8 @@
 "commandCardsPreviousTab" = "Перейти на предыдущую вкладку";
 "commandCardsPreviousTabWords" = "задача, вкладка";
 "commandCardsQuestionWords" = "решение, выбрать, вариант, ответ, перейти";
+"commandCardsReadAloud" = "Read the shown card aloud";
+"commandCardsReadAloudWords" = "card, read, aloud, speak, voice, speech, stop reading";
 "commandCardsSelectWords" = "Выделить текст в карточке";
 "commandCardsSelectWordsWords" = "визуальный, vim, выделить, подсветить, копировать, пометка";
 "commandCardsShare" = "Поделиться карточкой по ссылке";
@@ -3448,6 +3461,7 @@
 "panelChangeProjectRunsOn" = "Какой компьютер выполняет задачи проекта";
 "panelChangeProjectSettings" = "Настройки проекта";
 "panelChangeProjectsFolder" = "Папка проектов";
+"panelChangeReadCardsAloud" = "Read cards aloud";
 "panelChangeRefreshUsage" = "Обновить данные об использовании";
 "panelChangeReleasePage" = "Открыть страницу выпуска версии";
 "panelChangeRunbook" = "Какие руководства включены";
@@ -4804,6 +4818,7 @@
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Отложить можно только открытую карточку";
 "refuseOnlyOneFirstMate" = "Здесь хранится только один старпом";
 "refuseProjectFocusedNow" = "Он уже показан один";
+"refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "Папка ваших руководств находится на компьютере %1$@";
 "refuseSecretsIsNotInThisBuild" = "Раздела «Секреты» нет в этой сборке";
 "refuseSecretsTab" = "Секреты";
@@ -4829,6 +4844,7 @@
 "refuseTheseAreTheLastProjects" = "Это последние проекты";
 "refuseThisCardAsksNoQuestions" = "В этой карточке нет вопросов";
 "refuseThisCardCannotBeFound" = "Искать текст можно в карточке, прошлой карточке или журнале задачи";
+"refuseThisCardCannotBeReadAloud" = "This card cannot be read aloud";
 "refuseThisCardCannotBeShared" = "Этой карточкой нельзя поделиться";
 "refuseThisCardHasNoBodyToSelect" = "В этой карточке нет текста, в котором можно выделить слова";
 "refuseThisCardHasNoButtons" = "В этой карточке нет кнопок";
@@ -5165,6 +5181,8 @@
 "settingsAppearanceNewOpensCards" = "Открывать новые карточки по их числу";
 "settingsAppearanceNewOpensCardsDescription" = "Под разговором и списком карточек нажатие на «3 новые» рядом с «66 карточек» открывает первую новую карточку, затем следующую.";
 "settingsAppearanceOwnLook" = "Задано только для одного компьютера: %2$@. У компьютера %1$@ своё оформление.";
+"settingsAppearanceReadCardsAloud" = "Read cards aloud";
+"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this Mac's own voice. Reading stops when you answer or leave the card.";
 "settingsAppearanceSendOpensConversation" = "Открывать разговор при отправке сообщения";
 "settingsAppearanceSendOpensConversationDescription" = "Сообщение, отправленное из поля сообщения, открывает разговор со старпомом, а карточка, которую приносит ответ, появляется поверх разговора.";
 "settingsAppearanceSideBySide" = "Показывать виды рядом в широких окнах";

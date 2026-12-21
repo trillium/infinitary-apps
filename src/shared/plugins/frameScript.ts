@@ -24,6 +24,7 @@ import { FRAME_KEYBOARD_SCRIPT } from "./frameKeyboardScript";
 import { FRAME_LINK_SCRIPT } from "./frameLinkScript";
 import { FRAME_PICTURE_SCRIPT } from "./framePictureScript";
 import { FRAME_PRESS_SCRIPT } from "./framePressScript";
+import { FRAME_READ_SCRIPT } from "./frameReadScript";
 import { FRAME_SOUND_SCRIPT } from "./frameSoundScript";
 import { FRAME_VISUAL_SCRIPT } from "./frameVisualScript";
 import { CLASSIC_WEBRTC_GUARD } from "./frameWebRtc";
@@ -223,6 +224,7 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   ${FRAME_ANNOTATION_SCRIPT}
   ${FRAME_FIND_SCRIPT}
   ${FRAME_HATS_SCRIPT}
+  ${FRAME_READ_SCRIPT}
   ${FRAME_VISUAL_SCRIPT}
   var nextId = 1;
   var pending = {};
@@ -654,6 +656,12 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
     } else if (data.type === "find-read") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
       readFind(data.seq);
+    } else if (data.type === "read") {
+      if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
+      readLines(data.seq);
+    } else if (data.type === "reading") {
+      if (data.document !== documentId) return;
+      aloud.on = data.on === true;
     } else if (data.type === "find-mark") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1 || !Number.isSafeInteger(data.mark) || data.mark < 1) return;
       markFind(data);
@@ -1062,4 +1070,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-L7HbYna1Bf/tWyrlb8EsEt98xnNYeIZbYwZP7I4NRgY=";
+export const FRAME_BRIDGE_SHA256 = "sha256-sTEr1GyorDOYxY+e7PQKqBtzZZCEVDTXbT+hN58ZnpQ=";

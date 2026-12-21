@@ -818,6 +818,7 @@ export class SettingsStore {
       ...(this.get("new-opens-cards") === false ? { newOpensCards: false } : {}),
       ...(this.get("choice-leaves-at-once") === false ? { choiceLeavesAtOnce: false } : {}),
       ...(this.get("card-back") === false ? { cardBack: false } : {}),
+      ...(this.get("read-cards-aloud") === false ? { readCardsAloud: false } : {}),
       ...(this.get("build-contents") === false ? { buildContents: false } : {}),
       ...(this.get("crew-finishes-declared") === false ? { crewFinishesDeclared: false } : {}),
       ...(this.get("send-opens-conversation") === false ? { sendOpensConversation: false } : {}),
@@ -863,7 +864,8 @@ export class SettingsStore {
    * `card-view`, and side-by-side views are `side-by-side-views`, kept only
    * while off, as "N new" opening cards is `new-opens-cards`, a choice
    * leaving at once `choice-leaves-at-once`, going back to the last card
-   * used `card-back`, the list of what a build
+   * used `card-back`, Read aloud on cards `read-cards-aloud`, the list
+   * of what a build
    * adds `build-contents`, the app finishing what a crewmate declared
    * `crew-finishes-declared`, a sent message opening the conversation
    * `send-opens-conversation` and the line height for Cursorless hats
@@ -910,6 +912,7 @@ export class SettingsStore {
       newOpensCards,
       choiceLeavesAtOnce,
       cardBack,
+      readCardsAloud,
       buildContents,
       crewFinishesDeclared,
       sendOpensConversation,
@@ -959,6 +962,8 @@ export class SettingsStore {
     else this.remove("choice-leaves-at-once");
     if (cardBack === false) this.set("card-back", false);
     else this.remove("card-back");
+    if (readCardsAloud === false) this.set("read-cards-aloud", false);
+    else this.remove("read-cards-aloud");
     if (buildContents === false) this.set("build-contents", false);
     else this.remove("build-contents");
     if (crewFinishesDeclared === false) this.set("crew-finishes-declared", false);

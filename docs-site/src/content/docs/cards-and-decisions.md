@@ -233,6 +233,19 @@ It looks through the whole card: its title, its body, its folded sections and it
 A folded section opens when the match is inside it.
 It works the same in a past card, in [the whole conversation](/the-first-mate/#the-whole-conversation) and on a task's card, except on its Browser tab.
 
+## Reading a card aloud
+
+With **Read cards aloud** on, as it is until you turn it off in [Settings → Appearance](/settings/#read-cards-aloud), each card has a speaker button at its top.
+Press it, or ⌥⌘S (Ctrl+Alt+S on Linux and Windows), to hear the card in your computer's own voice: its title, then its body as drawn, then its choices, naming the default.
+With the card's thread open, it reads each message in the thread, with who wrote it, instead of the body.
+
+- A strip under the card shows the line it is on, **Pause** or **Play**, **Stop**, the previous and the next line, and the speed: 1×, 1.25×, 1.5× or 2×.
+- While it reads, click a paragraph in the card to jump there; the click still does what it does.
+- The speed you pick stays for the next card.
+
+Reading stops when you press **Stop** or the speaker again, reach the end, press one of the card's choices, close the card or put it aside, bring another card to the front, play a sound clip, or when the card is revised.
+It keeps reading while the window is hidden, and ambient music goes quiet while a card is read.
+
 ## Links in a card
 
 A web address in a card opens in your default browser when you click it, tap it or press Enter on it.

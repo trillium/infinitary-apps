@@ -1199,6 +1199,17 @@
     <string name="cardPlanCritiqueStarting">評審：正在開始。</string>
     <string name="cardPlanCritiqueStopped">評審：未進行，因為它在報告前停止了。</string>
     <string name="cardQuickAnswer">快速回答</string>
+    <string name="cardReadAloud">Read aloud</string>
+    <string name="cardReadAloudChoices">Choices</string>
+    <string name="cardReadAloudDefault">%1$s, the default</string>
+    <string name="cardReadAloudLines">Line %2$s of %1$s</string>
+    <string name="cardReadAloudNext">Next line</string>
+    <string name="cardReadAloudPrevious">Previous line</string>
+    <string name="cardReadAloudRecommended">%1$s, recommended</string>
+    <string name="cardReadAloudSays">%1$s:</string>
+    <string name="cardReadAloudSpeed">Speed %1$s</string>
+    <string name="cardReadAloudStop">Stop reading</string>
+    <string name="cardReadAloudWord">Reading</string>
     <string name="cardReaderAsksTitle">允許在 %1$s 上寫入並開啟網頁嗎？</string>
     <string name="cardReaderCallChanges">變更你專案之外的內容。</string>
     <string name="cardReaderCallReads">只讀取，不變更任何內容。</string>
@@ -1602,6 +1613,8 @@
     <string name="commandCardsPreviousTab">上一個分頁</string>
     <string name="commandCardsPreviousTabWords">任務, 分頁</string>
     <string name="commandCardsQuestionWords">決定, 選擇, 選項, 回答, 跳轉</string>
+    <string name="commandCardsReadAloud">Read the shown card aloud</string>
+    <string name="commandCardsReadAloudWords">card, read, aloud, speak, voice, speech, stop reading</string>
     <string name="commandCardsSelectWords">選取卡片中的文字</string>
     <string name="commandCardsSelectWordsWords">可視, vim, 選取, 醒目, 拷貝, 加註</string>
     <string name="commandCardsShare">以連結分享卡片</string>
@@ -3839,6 +3852,7 @@
     <string name="panelChangeProjectRunsOn">執行專案任務的電腦</string>
     <string name="panelChangeProjectSettings">專案的設定</string>
     <string name="panelChangeProjectsFolder">專案資料夾</string>
+    <string name="panelChangeReadCardsAloud">Read cards aloud</string>
     <string name="panelChangeRefreshUsage">重新整理用量</string>
     <string name="panelChangeReleasePage">開啟版本的發行頁面</string>
     <string name="panelChangeRunbook">啟用的作業手冊</string>
@@ -5408,6 +5422,7 @@
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">只能延後未結束的卡片</string>
     <string name="refuseOnlyOneFirstMate">這裡只有一位大副</string>
     <string name="refuseProjectFocusedNow">已在聚焦</string>
+    <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">你的作業手冊資料夾在 %1$s 上</string>
     <string name="refuseSecretsIsNotInThisBuild">這個版本沒有機密功能</string>
     <string name="refuseSecretsTab">機密</string>
@@ -5433,6 +5448,7 @@
     <string name="refuseTheseAreTheLastProjects">這已經是最後面的專案</string>
     <string name="refuseThisCardAsksNoQuestions">這張卡片沒有提問</string>
     <string name="refuseThisCardCannotBeFound">只能在卡片、過去的卡片或任務紀錄中尋找文字</string>
+    <string name="refuseThisCardCannotBeReadAloud">This card cannot be read aloud</string>
     <string name="refuseThisCardCannotBeShared">這張卡片無法分享</string>
     <string name="refuseThisCardHasNoBodyToSelect">這張卡片沒有可選取文字的內文</string>
     <string name="refuseThisCardHasNoButtons">這張卡片沒有按鈕</string>
@@ -5811,6 +5827,8 @@
     <string name="settingsAppearanceNewOpensCards">從新卡片數打開新卡片</string>
     <string name="settingsAppearanceNewOpensCardsDescription">在對話和卡片清單下方，按「66 張卡片」旁的「3 張新的」會打開第一張新卡片，再按一次打開下一張。</string>
     <string name="settingsAppearanceOwnLook">只在 %2$s 上設定。%1$s 保留自己的設定。</string>
+    <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
+    <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this Mac\'s own voice. Reading stops when you answer or leave the card.</string>
     <string name="settingsAppearanceSendOpensConversation">送出訊息時打開對話</string>
     <string name="settingsAppearanceSendOpensConversationDescription">從訊息框送出訊息會打開與大副的對話，回覆帶來的卡片會出現在對話前面。</string>
     <string name="settingsAppearanceSideBySide">在寬視窗中並排顯示檢視</string>

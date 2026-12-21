@@ -1499,6 +1499,17 @@
     <string name="cardPlanCritiqueStarting">الانتقاد: يبدأ.</string>
     <string name="cardPlanCritiqueStopped">الانتقاد: لم يجرِ، لأنه توقف قبل أن يقدّم تقريره.</string>
     <string name="cardQuickAnswer">إجابة سريعة</string>
+    <string name="cardReadAloud">Read aloud</string>
+    <string name="cardReadAloudChoices">Choices</string>
+    <string name="cardReadAloudDefault">%1$s, the default</string>
+    <string name="cardReadAloudLines">Line %2$s of %1$s</string>
+    <string name="cardReadAloudNext">Next line</string>
+    <string name="cardReadAloudPrevious">Previous line</string>
+    <string name="cardReadAloudRecommended">%1$s, recommended</string>
+    <string name="cardReadAloudSays">%1$s:</string>
+    <string name="cardReadAloudSpeed">Speed %1$s</string>
+    <string name="cardReadAloudStop">Stop reading</string>
+    <string name="cardReadAloudWord">Reading</string>
     <string name="cardReaderAsksTitle">هل تسمح بالكتابة على %1$s وبصفحات الويب؟</string>
     <string name="cardReaderCallChanges">يغيّر شيئًا خارج مشروعك.</string>
     <string name="cardReaderCallReads">يقرأ فقط ولا يغيّر شيئًا.</string>
@@ -1982,6 +1993,8 @@
     <string name="commandCardsPreviousTab">علامة التبويب السابقة</string>
     <string name="commandCardsPreviousTabWords">مهمة, علامة تبويب</string>
     <string name="commandCardsQuestionWords">قرار, اختيار, خيار, إجابة, انتقال</string>
+    <string name="commandCardsReadAloud">Read the shown card aloud</string>
+    <string name="commandCardsReadAloudWords">card, read, aloud, speak, voice, speech, stop reading</string>
     <string name="commandCardsSelectWords">تحديد كلمات في البطاقة</string>
     <string name="commandCardsSelectWordsWords">مرئي، vim، تحديد، تمييز، نسخ، ملاحظة</string>
     <string name="commandCardsShare">مشاركة البطاقة كرابط</string>
@@ -4479,6 +4492,7 @@
     <string name="panelChangeProjectRunsOn">الحاسوب الذي ينفّذ مهام مشروع</string>
     <string name="panelChangeProjectSettings">إعدادات مشروع</string>
     <string name="panelChangeProjectsFolder">مجلد المشاريع</string>
+    <string name="panelChangeReadCardsAloud">Read cards aloud</string>
     <string name="panelChangeRefreshUsage">تحديث الاستخدام</string>
     <string name="panelChangeReleasePage">فتح صفحة إصدار</string>
     <string name="panelChangeRunbook">أدلة التشغيل المفعّلة</string>
@@ -6403,6 +6417,7 @@
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">لا يمكن تأجيل إلا بطاقة مفتوحة</string>
     <string name="refuseOnlyOneFirstMate">لا يوجد هنا سوى نائب قبطان واحد</string>
     <string name="refuseProjectFocusedNow">إنه في التركيز الآن</string>
+    <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">مجلد أدلة التشغيل على %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">الأسرار غير موجودة في هذا الإصدار</string>
     <string name="refuseSecretsTab">الأسرار</string>
@@ -6428,6 +6443,7 @@
     <string name="refuseTheseAreTheLastProjects">هذه المشاريع الأخيرة</string>
     <string name="refuseThisCardAsksNoQuestions">لا تطرح هذه البطاقة أسئلة</string>
     <string name="refuseThisCardCannotBeFound">يُبحث عن الكلمات في بطاقة أو بطاقة سابقة أو سجل مهمة</string>
+    <string name="refuseThisCardCannotBeReadAloud">This card cannot be read aloud</string>
     <string name="refuseThisCardCannotBeShared">لا يمكن مشاركة هذه البطاقة</string>
     <string name="refuseThisCardHasNoBodyToSelect">لا تحتوي هذه البطاقة على نص لتحديد كلماته</string>
     <string name="refuseThisCardHasNoButtons">ليس في هذه البطاقة أزرار</string>
@@ -6876,6 +6892,8 @@
     <string name="settingsAppearanceNewOpensCards">فتح البطاقات الجديدة من عددها</string>
     <string name="settingsAppearanceNewOpensCardsDescription">أسفل المحادثة وقائمة البطاقات، يفتح الضغط على «3 جديدة» بجانب «66 بطاقة» أول بطاقة جديدة، ثم التالية.</string>
     <string name="settingsAppearanceOwnLook">مضبوط على %2$s فقط. يحتفظ %1$s بإعداده الخاص.</string>
+    <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
+    <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this Mac\'s own voice. Reading stops when you answer or leave the card.</string>
     <string name="settingsAppearanceSendOpensConversation">فتح المحادثة عند إرسال رسالة</string>
     <string name="settingsAppearanceSendOpensConversationDescription">الرسالة التي ترسلها من مربع الرسالة تفتح المحادثة مع نائب القبطان، وتظهر أمامها البطاقة التي يأتي بها الرد.</string>
     <string name="settingsAppearanceSideBySide">عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة</string>

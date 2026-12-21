@@ -80,6 +80,11 @@ export type AppearanceSlice = {
   choiceLeavesAtOnce: boolean;
   /** Whether Go back to the last card you used works (docs/keyboard.md, "Going back to a card"). */
   cardBack: boolean;
+  /**
+   * Whether a card offers Read aloud, read in this computer's own voice
+   * (docs/card-authoring.md, "Reading a card aloud").
+   */
+  readCardsAloud: boolean;
   /** Whether Settings lists what this build adds (docs/alpha.md, "Fork versions"). */
   buildContents: boolean;
   /** Whether the app finishes what a crewmate declared (docs/delivery-rigor.md). */
@@ -154,6 +159,7 @@ export type AppearanceSlice = {
   setChoiceLeavesAtOnce: (on: boolean) => void;
   setCardBack: (on: boolean) => void;
   setCrewFinishesDeclared: (on: boolean) => void;
+  setReadCardsAloud: (on: boolean) => void;
   setBuildContents: (on: boolean) => void;
   setSendOpensConversation: (on: boolean) => void;
   setFastPathPresses: (on: boolean) => void;
@@ -194,6 +200,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     newOpensCards: appearance.newOpensCards ?? true,
     choiceLeavesAtOnce: appearance.choiceLeavesAtOnce ?? true,
     cardBack: appearance.cardBack ?? true,
+    readCardsAloud: appearance.readCardsAloud ?? true,
     buildContents: appearance.buildContents ?? true,
     crewFinishesDeclared: appearance.crewFinishesDeclared ?? true,
     sendOpensConversation: appearance.sendOpensConversation ?? true,
@@ -297,6 +304,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         newOpensCards: s.newOpensCards,
         choiceLeavesAtOnce: s.choiceLeavesAtOnce,
         cardBack: s.cardBack,
+        readCardsAloud: s.readCardsAloud,
         buildContents: s.buildContents,
         crewFinishesDeclared: s.crewFinishesDeclared,
         sendOpensConversation: s.sendOpensConversation,
@@ -337,6 +345,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     newOpensCards: true,
     choiceLeavesAtOnce: true,
     cardBack: true,
+    readCardsAloud: true,
     buildContents: true,
     crewFinishesDeclared: true,
     sendOpensConversation: true,
@@ -455,6 +464,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setCrewFinishesDeclared: (crewFinishesDeclared) => {
       set({ crewFinishesDeclared });
       saveAppearance("crewFinishesDeclared", { crewFinishesDeclared });
+    },
+    setReadCardsAloud: (readCardsAloud) => {
+      set({ readCardsAloud });
+      saveAppearance("readCardsAloud", { readCardsAloud });
     },
     setBuildContents: (buildContents) => {
       set({ buildContents });

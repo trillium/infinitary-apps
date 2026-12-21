@@ -174,6 +174,8 @@ export function AppearanceTab() {
   const setChoiceLeavesAtOnce = useShellStore((s) => s.setChoiceLeavesAtOnce);
   const cardBack = useShellStore((s) => s.cardBack);
   const setCardBack = useShellStore((s) => s.setCardBack);
+  const readCardsAloud = useShellStore((s) => s.readCardsAloud);
+  const setReadCardsAloud = useShellStore((s) => s.setReadCardsAloud);
   const sendOpensConversation = useShellStore((s) => s.sendOpensConversation);
   const fastPathPresses = useShellStore((s) => s.fastPathPresses);
   const setSendOpensConversation = useShellStore((s) => s.setSendOpensConversation);
@@ -386,6 +388,19 @@ export function AppearanceTab() {
               checked={cardBack}
               aria-label={m.settingsAppearanceCardBack()}
               onChange={setCardBack}
+            />
+          }
+        />
+        <SettingRow
+          id="read-cards-aloud"
+          error={errorFor("readCardsAloud")}
+          title={m.settingsAppearanceReadCardsAloud()}
+          description={m.settingsAppearanceReadCardsAloudDescription()}
+          control={
+            <Switch
+              checked={readCardsAloud}
+              aria-label={m.settingsAppearanceReadCardsAloud()}
+              onChange={setReadCardsAloud}
             />
           }
         />

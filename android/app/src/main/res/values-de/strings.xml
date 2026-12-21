@@ -1259,6 +1259,17 @@
     <string name="cardPlanCritiqueStarting">Kritik: startet.</string>
     <string name="cardPlanCritiqueStopped">Kritik: nicht gelaufen, weil sie vor ihrem Bericht anhielt.</string>
     <string name="cardQuickAnswer">Schnelle Antwort</string>
+    <string name="cardReadAloud">Read aloud</string>
+    <string name="cardReadAloudChoices">Choices</string>
+    <string name="cardReadAloudDefault">%1$s, the default</string>
+    <string name="cardReadAloudLines">Line %2$s of %1$s</string>
+    <string name="cardReadAloudNext">Next line</string>
+    <string name="cardReadAloudPrevious">Previous line</string>
+    <string name="cardReadAloudRecommended">%1$s, recommended</string>
+    <string name="cardReadAloudSays">%1$s:</string>
+    <string name="cardReadAloudSpeed">Speed %1$s</string>
+    <string name="cardReadAloudStop">Stop reading</string>
+    <string name="cardReadAloudWord">Reading</string>
     <string name="cardReaderAsksTitle">Schreibzugriffe auf %1$s und Webseiten erlauben?</string>
     <string name="cardReaderCallChanges">Ändert etwas außerhalb deines Projekts.</string>
     <string name="cardReaderCallReads">Liest nur und ändert nichts.</string>
@@ -1678,6 +1689,8 @@
     <string name="commandCardsPreviousTab">Vorheriger Tab</string>
     <string name="commandCardsPreviousTabWords">Aufgabe, Tab</string>
     <string name="commandCardsQuestionWords">Entscheidung, wählen, Option, Antwort, springen</string>
+    <string name="commandCardsReadAloud">Read the shown card aloud</string>
+    <string name="commandCardsReadAloudWords">card, read, aloud, speak, voice, speech, stop reading</string>
     <string name="commandCardsSelectWords">Wörter in der Karte auswählen</string>
     <string name="commandCardsSelectWordsWords">visuell, vim, auswählen, markieren, kopieren, anmerken</string>
     <string name="commandCardsShare">Karte als Link teilen</string>
@@ -3967,6 +3980,7 @@
     <string name="panelChangeProjectRunsOn">Welcher Computer die Aufgaben eines Projekts ausführt</string>
     <string name="panelChangeProjectSettings">Einstellungen eines Projekts</string>
     <string name="panelChangeProjectsFolder">Projektordner</string>
+    <string name="panelChangeReadCardsAloud">Read cards aloud</string>
     <string name="panelChangeRefreshUsage">Nutzung aktualisieren</string>
     <string name="panelChangeReleasePage">Release-Seite einer Version öffnen</string>
     <string name="panelChangeRunbook">Welche Leitfäden aktiv sind</string>
@@ -5607,6 +5621,7 @@
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Nur eine offene Karte kann zurückgestellt werden</string>
     <string name="refuseOnlyOneFirstMate">Hier gibt es nur einen ersten Offizier</string>
     <string name="refuseProjectFocusedNow">Darauf liegt gerade der Fokus</string>
+    <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">Dein Leitfäden-Ordner ist auf %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Geheimnisse ist in diesem Build nicht enthalten</string>
     <string name="refuseSecretsTab">Geheimnisse</string>
@@ -5632,6 +5647,7 @@
     <string name="refuseTheseAreTheLastProjects">Das sind die letzten Projekte</string>
     <string name="refuseThisCardAsksNoQuestions">Diese Karte stellt keine Fragen</string>
     <string name="refuseThisCardCannotBeFound">Wörter werden in einer Karte, einer früheren Karte oder der Akte einer Aufgabe gefunden</string>
+    <string name="refuseThisCardCannotBeReadAloud">This card cannot be read aloud</string>
     <string name="refuseThisCardCannotBeShared">Diese Karte kann nicht geteilt werden</string>
     <string name="refuseThisCardHasNoBodyToSelect">Diese Karte hat keinen Inhalt, in dem sich Wörter auswählen lassen</string>
     <string name="refuseThisCardHasNoButtons">Diese Karte hat keine Tasten</string>
@@ -6024,6 +6040,8 @@
     <string name="settingsAppearanceNewOpensCards">Neue Karten über die Anzahl neuer Karten öffnen</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Unter der Unterhaltung und der Kartenliste öffnet ein Druck auf „3 neu“ neben „66 Karten“ die erste neue Karte, dann die nächste.</string>
     <string name="settingsAppearanceOwnLook">Nur auf %2$s eingestellt. %1$s behält seine eigene Einstellung.</string>
+    <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
+    <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this Mac\'s own voice. Reading stops when you answer or leave the card.</string>
     <string name="settingsAppearanceSendOpensConversation">Unterhaltung öffnen, wenn du eine Nachricht sendest</string>
     <string name="settingsAppearanceSendOpensConversationDescription">Eine Nachricht, die du im Nachrichtenfeld sendest, öffnet die Unterhaltung mit deinem ersten Offizier, und eine Karte, die die Antwort mitbringt, erscheint davor.</string>
     <string name="settingsAppearanceSideBySide">Ansichten in breiten Fenstern nebeneinander zeigen</string>

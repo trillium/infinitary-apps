@@ -28,6 +28,7 @@ import {
   type FrameLog,
   type FramePicture,
   type FrameQuestioned,
+  type FrameReadLines,
   type FrameRequest,
   type FrameSound,
   type FrameTaskPoint,
@@ -171,6 +172,11 @@ export type FrameMountSpec = {
    * no Listen button.
    */
   onSound?: (sound: FrameSound) => void;
+  /**
+   * While the host reads this document aloud (`setReading`), a click on a body line that is not a control: the
+   * line of the last `readLines`, counted from 0 (docs/card-authoring.md, "Reading a card aloud").
+   */
+  onReadJump?: (line: number) => void;
   /**
    * The task keys a card body or a task's record writes that name recorded
    * tasks (FI3-594, FI3-1271): pushed to every document after its `ready`
@@ -525,6 +531,10 @@ export class FrameController {
     mark?: (box: { top: number; height: number } | undefined) => void;
     markId?: number;
   };
+  private readSeq = 0;
+  private readWaiter?: { seq: number; done: (read: FrameReadLines | undefined) => void };
+  /** Whether the host reads this mount aloud, told again to each document born while it does. */
+  private readingOn = false;
   private collectSeq = 0;
   private questionSeq = 0;
   private questioning?: { seq: number; resolve: (where: FrameQuestioned | undefined) => void };
@@ -778,6 +788,8 @@ export class FrameController {
         if (message.document)
           this.port.post({ fm: V, type: "initialize", document: message.document });
         if (this.activated) this.port.post({ fm: V, type: "activate" });
+        if (this.readingOn && message.document)
+          this.port.post({ fm: V, type: "reading", document: message.document, on: true });
         this.armWatchdog();
         this.listenToStore();
         this.spec.onBorn?.();
@@ -851,6 +863,15 @@ export class FrameController {
       }
       case "hats-moved": {
         if (message.document === this.documentId) notifyHatsMoved();
+        return;
+      }
+      case "read-lines": {
+        if (this.readWaiter?.seq === message.seq)
+          this.readWaiter.done({ lines: message.lines, language: message.language });
+        return;
+      }
+      case "read-jump": {
+        if (this.readingOn) this.spec.onReadJump?.(message.line);
         return;
       }
       case "found": {
@@ -1112,6 +1133,36 @@ export class FrameController {
       this.finding = { seq, read: finish };
       this.port.post({ fm: V, type: "find-read", document: this.documentId!, seq });
     });
+  }
+
+  /**
+   * The body's lines to read aloud, in drawn order by the shared reading rule, and the document's language
+   * (docs/card-authoring.md, "Reading a card aloud"); undefined when the document is not born or does not answer.
+   * A click on a line names it by its place in the latest read.
+   */
+  readLines(): Promise<FrameReadLines | undefined> {
+    const document = this.documentId;
+    if (this.disposed || !this.ready || !document) return Promise.resolve(undefined);
+    this.readWaiter?.done(undefined);
+    const seq = ++this.readSeq;
+    return new Promise((resolve) => {
+      const timer = globalThis.setTimeout(() => done(undefined), FRAME_COLLECT_TIMEOUT_MS);
+      const done = (read: FrameReadLines | undefined) => {
+        globalThis.clearTimeout(timer);
+        if (this.readWaiter?.seq === seq) this.readWaiter = undefined;
+        resolve(read);
+      };
+      this.readWaiter = { seq, done };
+      this.port.post({ fm: V, type: "read", document, seq });
+    });
+  }
+
+  /** Whether the host reads this mount aloud now: only then does a click on a body line come back as `onReadJump`. */
+  setReading(on: boolean): void {
+    if (this.disposed || on === this.readingOn) return;
+    this.readingOn = on;
+    if (this.ready && this.documentId)
+      this.port.post({ fm: V, type: "reading", document: this.documentId, on });
   }
 
   /**

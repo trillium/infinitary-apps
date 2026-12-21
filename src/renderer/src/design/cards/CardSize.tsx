@@ -158,7 +158,7 @@ export function CardCorner({
   style,
 }: {
   buttonRef?: React.Ref<HTMLButtonElement> | undefined;
-  /** What comes first, before the menu: the card's Point at (INF-9039). */
+  /** What comes first, before the menu: the card's Point at (INF-9039), then its Read aloud. */
   lead?: React.ReactNode;
   style?: React.CSSProperties;
 }) {

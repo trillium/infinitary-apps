@@ -7,11 +7,11 @@ extension PhoneJourney {
     /// Data: this part's computer keeps Cursorless on as every home starts it, with a card whose one-word choice follow
     /// presses and two screens of tasks (tests/helpers/phoneHats.ts).
     /// Completion: hats sit over the words in frame as the app opens; a scroll keeps the hats of words still in frame and
-    /// gives hats to the words it brings in; Settings → Keyboard's switch turns them off and on, on the computer too;
-    /// hat mode's keys take, chuck and change a word in the message box, bring and copy a card's word into it, take a
-    /// word of a card's page and follow its button, refuse chuck and follow where they cannot act, and follow presses the
-    /// card's choice; Show or hide hats hides them and
-    /// hat mode then says so; a computer without the row draws none.
+    /// gives hats to the words it brings in, and a tab switch leaves hats over the shown tab's words alone; Settings →
+    /// Keyboard's switch turns them off and on, on the computer too; hat mode's keys take, chuck and change a word in the
+    /// message box, bring and copy a card's word into it, take a word of a card's page and follow its button, refuse
+    /// chuck and follow where they cannot act, and follow presses the card's choice; Show or hide hats hides them and hat
+    /// mode then says so; a computer without the row draws none.
     /// Platform: either device's simulator; the probe and its switch exist only in a simulator build of the gate.
     /// Resources: this part's own simulator and test home; no account, sign-in or signing material.
     func testHatsOverWhatIsInFrame() async throws {
@@ -121,7 +121,7 @@ extension PhoneJourney {
         picture("hats-message-box")
     }
 
-    /// A card's words: chuck refuses on words no message box holds, bring writes one into the message box at its caret,
+    /// A card's words: they wear hats on Home and none on Tasks, chuck refuses on words no message box holds, bring writes one into the message box at its caret,
     /// copy puts one on the clipboard, take selects one of the card's own page for the keyboard's copy, follow presses the
     /// body's own button, refuses where no button is under the hat and presses the button under a hat as a tap would, so
     /// the card's choice reaches the computer.
@@ -129,6 +129,16 @@ extension PhoneJourney {
         let card = try await home("hats-card")
         let choice = try XCTUnwrap(card["choice"] as? String)
         let draft = try XCTUnwrap(card["draft"] as? String)
+        XCTAssertTrue(cardHeading("The harbour chart").waitForPresence(timeout: 20), app.debugDescription)
+        // Only the shown tab's words wear hats: on Tasks no hat stays over the card's words, which wear hats on Home.
+        let words: Set<String> = ["harbour", "buoy", "twenty", "metres"]
+        _ = try waitForHats("hats over the card's words") { !Set($0.hats.map(\.word)).isDisjoint(with: words) }
+        try await pressPhoneKey("2", modifiers: .command, in: app)
+        _ = try waitForHats("hats over the Tasks tab's words alone") { reading in
+            let worn = Set(reading.hats.map(\.word))
+            return worn.contains("Check") && worn.isDisjoint(with: words)
+        }
+        try await pressPhoneKey("1", modifiers: .command, in: app)
         XCTAssertTrue(cardHeading("The harbour chart").waitForPresence(timeout: 20), app.debugDescription)
         let input = app.textFields["message-box"]
         try await hatAction("x", on: "chart")

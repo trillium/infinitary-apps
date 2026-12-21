@@ -5,6 +5,7 @@ import { communicationDir } from "../../src/main/commandServer/commandServerIo";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { panelHeaderButton, shownPanelCard, shownPanelCardBody } from "./panelCards";
+import { MAC_ONLY_TAG } from "./tags";
 import { pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -12,7 +13,7 @@ import { pressWindowKey, runFromSearch } from "./windowKeys";
  * part cheatsheet-panel): "a panel ... that shows what is supported within
  * Infinitary", in Cursorless's own cheatsheet style.
  *
- * - Promised result: the wide cheatsheet card opens by its key ⌃⌥/, by its command in
+ * - Promised result: the wide cheatsheet card opens by its key ⌃⌥/ (a Mac's), by its command in
  *   command search and by the door request Talon's "cheatsheet" sends, each with
  *   the page's sections and a Find field that narrows them.
  * - Data: a fresh home with Cursorless on (the launcher's `hats: true`); the
@@ -26,8 +27,16 @@ import { pressWindowKey, runFromSearch } from "./windowKeys";
 const PANEL = "cursorless";
 const CARD = "cheatsheet";
 
-test("the cheatsheet opens by its key, by command search and by Talon's door request", async () => {
-  test.setTimeout(180_000);
+type Ctx = {
+  app: Awaited<ReturnType<typeof launchApp>>["app"];
+  page: Awaited<ReturnType<typeof launchApp>>["page"];
+  ask: (commandId: string) => Promise<Record<string, unknown>>;
+  folder: string;
+  expectPageAndHide: () => Promise<void>;
+};
+
+/** Launches a fresh home with the panel on and hands the test its door and its page check. */
+async function withCheatsheet(run: (ctx: Ctx) => Promise<void>): Promise<void> {
   const userDataDir = scratchDir("infinitary-cheatsheet-");
   const temp = scratchDir("infinitary-cheatsheet-tmp-");
   const folder = communicationDir({ TMPDIR: temp });
@@ -72,12 +81,26 @@ test("the cheatsheet opens by its key, by command search and by Talon's door req
   try {
     await expect(page.locator(`[data-side-panel="${PANEL}"]`)).toBeAttached({ timeout: 30_000 });
     await expect(panelHeaderButton(page, PANEL, "open")).toBeVisible();
+    await run({ app, page, ask, folder, expectPageAndHide });
+  } finally {
+    await close();
+  }
+}
 
-    await test.step("its key opens the card", async () => {
-      await pressWindowKey(app, "/", ["control", "alt"]);
-      await expectPageAndHide();
-    });
+// Ctrl takes ⌘'s place on Linux, so a chord a Mac holds ⌃ for has no key there
+// (docs/keyboard.md, "Keys on each system"): ⌃⌥/ opens the card on a Mac alone.
+test("the cheatsheet opens by its key", { tag: MAC_ONLY_TAG }, async () => {
+  test.skip(process.platform !== "darwin", "⌃⌥/ is a Mac's key");
+  test.setTimeout(180_000);
+  await withCheatsheet(async ({ app, expectPageAndHide }) => {
+    await pressWindowKey(app, "/", ["control", "alt"]);
+    await expectPageAndHide();
+  });
+});
 
+test("the cheatsheet opens by command search and by Talon's door request", async () => {
+  test.setTimeout(180_000);
+  await withCheatsheet(async ({ app, page, ask, folder, expectPageAndHide }) => {
     await test.step("command search opens it by its words", async () => {
       await runFromSearch(app, page, `panel:${PANEL}/open`);
       await expectPageAndHide();
@@ -89,7 +112,5 @@ test("the cheatsheet opens by its key, by command search and by Talon's door req
       expect(answer.error).toBeNull();
       await expectPageAndHide();
     });
-  } finally {
-    await close();
-  }
+  });
 });

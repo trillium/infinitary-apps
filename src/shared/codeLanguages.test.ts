@@ -25,6 +25,8 @@ describe("the language a file path names", () => {
 
   it("names none for a file with no extension, a dotfile or a language the window does not parse", () => {
     expect(codeLanguageOfPath("Makefile")).toBeNull();
+    expect(codeLanguageOfPath(".json")).toBeNull();
+    expect(codeLanguageOfPath(".eslintrc.json")).toBe("json");
     expect(codeLanguageOfPath("a.d/ts")).toBeNull();
     expect(codeLanguageOfPath("notes.txt")).toBeNull();
   });

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "person-word-test-node-26",
+      "reason": "The person-word integration test starts its stand-in copies without a Node flag Node 26 refuses, so it passes on a computer whose tests run on Node 26; only how the project is checked changes."
+    }
+  ]
+}

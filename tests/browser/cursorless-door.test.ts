@@ -1569,6 +1569,20 @@ test("take on an empty box's hat puts the cursor in the box", async () => {
   expect(find.value).toBe("");
 });
 
+test("follow on an empty box's hat puts the cursor in the box, as take does", async () => {
+  const root = mount(
+    `<p>alpha beta</p><button id="other">Other</button><input id="find" placeholder="Search messages" style="width:200px">`,
+  );
+  root.querySelector<HTMLButtonElement>("#other")?.focus();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "followLink", target: hatOnBox("find").mark })],
+    noCommands,
+  );
+  expect(answer.ran, answer.message).toBe(true);
+  expect(document.activeElement).toBe(root.querySelector("#find"));
+});
+
 test("copy of an empty box's hat copies nothing, as a hint is never text", async () => {
   const root = mount(`<input id="find" placeholder="Search messages" style="width:200px">`);
   const write = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);

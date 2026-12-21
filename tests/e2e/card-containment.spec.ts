@@ -276,6 +276,7 @@ test("a card's scripts reach no STUN or TURN server they name through WebRTC", a
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${WEBRTC_CARD_PROMPT_MARKER}`);
   await input.press("Enter");
+  await leaveConversation(page);
   await expect(() => showCard(page, WEBRTC_CARD_TITLE)).toPass({ timeout: 60_000 });
   await expect(cardBodyElement(page, WEBRTC_CARD_TITLE)).toHaveAttribute(
     "src",

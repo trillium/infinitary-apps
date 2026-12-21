@@ -170,7 +170,8 @@ test("a 40-line log's chip opens its whole text in every message box, Esc return
   await opensAndReturns(inCrew, document.querySelector(`${inCrew} textarea`) as HTMLElement);
   expect(bridge.requests("inf:task:steer")).toEqual([]);
   // Section: having been read, the paste still sends exactly as the clipboard gave it. It goes last:
-  // sending the message moves the card stack on, so the card sections above read it first.
+  // a main-box send opens the conversation in front of the stage (send-opens-conversation), which
+  // hides the card the sections above read.
   bridge.answer("inf:converse", { ok: true });
   await userEvent.click(messageBoxLocator());
   await userEvent.keyboard("{Enter}");

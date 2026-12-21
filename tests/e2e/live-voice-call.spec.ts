@@ -17,7 +17,7 @@ import { seedOpenAiConnection } from "../helpers/openAiConnection";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry } from "./accountFixtures";
 import { DICTATION_KEY, holdPastTheHold, voiceSettled } from "./dictation";
-import { bubbleWords, conversation, mateBubble, yourBubble } from "./lastTurn";
+import { bubbleWords, conversation, leaveConversation, mateBubble, yourBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
@@ -381,6 +381,7 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
     await expect(row.locator("[data-call-wave]")).toHaveAttribute("data-call-wave", "talking");
     await typeInto(promptInput(page), TYPED);
     await pressKey(promptInput(page), "Enter");
+    await leaveConversation(page);
     await expect(bubbleWords(yourBubble(page))).toHaveText(TYPED);
     await expect(yourBubble(page).getByRole("img", { name: m.uiCallSpoken() })).toHaveCount(0);
   });

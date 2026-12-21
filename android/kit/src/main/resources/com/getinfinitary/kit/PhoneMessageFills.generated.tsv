@@ -1504,28 +1504,17 @@ crewmateWaitsForUpdate	computer,left
 crewmateWaitsForUpdateByRule	computer,left	
 crewmateWorking		
 cursorlessPanelActionsHeading		
-cursorlessPanelCardActions		
 cursorlessPanelCardBoxActions		
 cursorlessPanelCardBoxOnly		
 cursorlessPanelCardColors		
-cursorlessPanelCardDestinations		
 cursorlessPanelCardFind		
 cursorlessPanelCardFindLabel		
 cursorlessPanelCardHatKeys		
 cursorlessPanelCardHatKeysStart	key	
-cursorlessPanelCardKeyBring		
-cursorlessPanelCardKeyChange		
-cursorlessPanelCardKeyChuck		
-cursorlessPanelCardKeyCopy		
-cursorlessPanelCardKeyFollow		
-cursorlessPanelCardKeyPoint		
-cursorlessPanelCardKeyTake		
 cursorlessPanelCardLegend		
 cursorlessPanelCardLegendDestination		
 cursorlessPanelCardLegendTarget		
-cursorlessPanelCardMarks		
 cursorlessPanelCardMeaning		
-cursorlessPanelCardModifiers		
 cursorlessPanelCardNoMatch		
 cursorlessPanelCardNote1		
 cursorlessPanelCardNote2		
@@ -1533,8 +1522,6 @@ cursorlessPanelCardNote3
 cursorlessPanelCardNote4		
 cursorlessPanelCardNote5		
 cursorlessPanelCardNotes		
-cursorlessPanelCardPairs		
-cursorlessPanelCardScopes		
 cursorlessPanelCardShapes		
 cursorlessPanelCardSpokenForm		
 cursorlessPanelCardSubtitle		

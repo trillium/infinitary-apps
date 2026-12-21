@@ -1510,28 +1510,17 @@ public enum PhoneMessages {
     public static func `crewmateWaitsForUpdateByRule`(`computer`: String, `left`: String) -> String { PhoneWords.format("crewmateWaitsForUpdateByRule", [`computer`, `left`]) }
     public static func `crewmateWorking`() -> String { PhoneWords.format("crewmateWorking", []) }
     public static func `cursorlessPanelActionsHeading`() -> String { PhoneWords.format("cursorlessPanelActionsHeading", []) }
-    public static func `cursorlessPanelCardActions`() -> String { PhoneWords.format("cursorlessPanelCardActions", []) }
     public static func `cursorlessPanelCardBoxActions`() -> String { PhoneWords.format("cursorlessPanelCardBoxActions", []) }
     public static func `cursorlessPanelCardBoxOnly`() -> String { PhoneWords.format("cursorlessPanelCardBoxOnly", []) }
     public static func `cursorlessPanelCardColors`() -> String { PhoneWords.format("cursorlessPanelCardColors", []) }
-    public static func `cursorlessPanelCardDestinations`() -> String { PhoneWords.format("cursorlessPanelCardDestinations", []) }
     public static func `cursorlessPanelCardFind`() -> String { PhoneWords.format("cursorlessPanelCardFind", []) }
     public static func `cursorlessPanelCardFindLabel`() -> String { PhoneWords.format("cursorlessPanelCardFindLabel", []) }
     public static func `cursorlessPanelCardHatKeys`() -> String { PhoneWords.format("cursorlessPanelCardHatKeys", []) }
     public static func `cursorlessPanelCardHatKeysStart`(`key`: String) -> String { PhoneWords.format("cursorlessPanelCardHatKeysStart", [`key`]) }
-    public static func `cursorlessPanelCardKeyBring`() -> String { PhoneWords.format("cursorlessPanelCardKeyBring", []) }
-    public static func `cursorlessPanelCardKeyChange`() -> String { PhoneWords.format("cursorlessPanelCardKeyChange", []) }
-    public static func `cursorlessPanelCardKeyChuck`() -> String { PhoneWords.format("cursorlessPanelCardKeyChuck", []) }
-    public static func `cursorlessPanelCardKeyCopy`() -> String { PhoneWords.format("cursorlessPanelCardKeyCopy", []) }
-    public static func `cursorlessPanelCardKeyFollow`() -> String { PhoneWords.format("cursorlessPanelCardKeyFollow", []) }
-    public static func `cursorlessPanelCardKeyPoint`() -> String { PhoneWords.format("cursorlessPanelCardKeyPoint", []) }
-    public static func `cursorlessPanelCardKeyTake`() -> String { PhoneWords.format("cursorlessPanelCardKeyTake", []) }
     public static func `cursorlessPanelCardLegend`() -> String { PhoneWords.format("cursorlessPanelCardLegend", []) }
     public static func `cursorlessPanelCardLegendDestination`() -> String { PhoneWords.format("cursorlessPanelCardLegendDestination", []) }
     public static func `cursorlessPanelCardLegendTarget`() -> String { PhoneWords.format("cursorlessPanelCardLegendTarget", []) }
-    public static func `cursorlessPanelCardMarks`() -> String { PhoneWords.format("cursorlessPanelCardMarks", []) }
     public static func `cursorlessPanelCardMeaning`() -> String { PhoneWords.format("cursorlessPanelCardMeaning", []) }
-    public static func `cursorlessPanelCardModifiers`() -> String { PhoneWords.format("cursorlessPanelCardModifiers", []) }
     public static func `cursorlessPanelCardNoMatch`() -> String { PhoneWords.format("cursorlessPanelCardNoMatch", []) }
     public static func `cursorlessPanelCardNote1`() -> String { PhoneWords.format("cursorlessPanelCardNote1", []) }
     public static func `cursorlessPanelCardNote2`() -> String { PhoneWords.format("cursorlessPanelCardNote2", []) }
@@ -1539,8 +1528,6 @@ public enum PhoneMessages {
     public static func `cursorlessPanelCardNote4`() -> String { PhoneWords.format("cursorlessPanelCardNote4", []) }
     public static func `cursorlessPanelCardNote5`() -> String { PhoneWords.format("cursorlessPanelCardNote5", []) }
     public static func `cursorlessPanelCardNotes`() -> String { PhoneWords.format("cursorlessPanelCardNotes", []) }
-    public static func `cursorlessPanelCardPairs`() -> String { PhoneWords.format("cursorlessPanelCardPairs", []) }
-    public static func `cursorlessPanelCardScopes`() -> String { PhoneWords.format("cursorlessPanelCardScopes", []) }
     public static func `cursorlessPanelCardShapes`() -> String { PhoneWords.format("cursorlessPanelCardShapes", []) }
     public static func `cursorlessPanelCardSpokenForm`() -> String { PhoneWords.format("cursorlessPanelCardSpokenForm", []) }
     public static func `cursorlessPanelCardSubtitle`() -> String { PhoneWords.format("cursorlessPanelCardSubtitle", []) }
@@ -9034,28 +9021,17 @@ extension PhoneWords {
         "crewmateWaitsForUpdateByRule": ["computer", "left"],
         "crewmateWorking": [],
         "cursorlessPanelActionsHeading": [],
-        "cursorlessPanelCardActions": [],
         "cursorlessPanelCardBoxActions": [],
         "cursorlessPanelCardBoxOnly": [],
         "cursorlessPanelCardColors": [],
-        "cursorlessPanelCardDestinations": [],
         "cursorlessPanelCardFind": [],
         "cursorlessPanelCardFindLabel": [],
         "cursorlessPanelCardHatKeys": [],
         "cursorlessPanelCardHatKeysStart": ["key"],
-        "cursorlessPanelCardKeyBring": [],
-        "cursorlessPanelCardKeyChange": [],
-        "cursorlessPanelCardKeyChuck": [],
-        "cursorlessPanelCardKeyCopy": [],
-        "cursorlessPanelCardKeyFollow": [],
-        "cursorlessPanelCardKeyPoint": [],
-        "cursorlessPanelCardKeyTake": [],
         "cursorlessPanelCardLegend": [],
         "cursorlessPanelCardLegendDestination": [],
         "cursorlessPanelCardLegendTarget": [],
-        "cursorlessPanelCardMarks": [],
         "cursorlessPanelCardMeaning": [],
-        "cursorlessPanelCardModifiers": [],
         "cursorlessPanelCardNoMatch": [],
         "cursorlessPanelCardNote1": [],
         "cursorlessPanelCardNote2": [],
@@ -9063,8 +9039,6 @@ extension PhoneWords {
         "cursorlessPanelCardNote4": [],
         "cursorlessPanelCardNote5": [],
         "cursorlessPanelCardNotes": [],
-        "cursorlessPanelCardPairs": [],
-        "cursorlessPanelCardScopes": [],
         "cursorlessPanelCardShapes": [],
         "cursorlessPanelCardSpokenForm": [],
         "cursorlessPanelCardSubtitle": [],

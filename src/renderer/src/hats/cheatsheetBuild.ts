@@ -19,7 +19,7 @@ import {
  * The cheatsheet's data (docs/hats.md, "The cheatsheet"): Cursorless's own
  * sections for its default spoken forms, kept to what the window answers.
  * `scripts/generate-cursorless-cheatsheet.ts` writes the result beside the
- * panel, and `src/panels/cursorless/data.test.ts` fails when that file is
+ * panel, and `src/renderer/src/hats/cheatsheetBuild.test.ts` fails when that file is
  * stale.
  */
 

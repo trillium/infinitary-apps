@@ -145,11 +145,9 @@ export const WORKING_SCOPES = [
   "url",
 ] as const;
 export const WORKING_MODIFIERS = [
-  "everyScope",
   "ordinalScope",
   "relativeScope",
   "interiorOnly",
-  "excludeInterior",
   "leading",
   "trailing",
   "extendThroughStartOf",
@@ -157,7 +155,6 @@ export const WORKING_MODIFIERS = [
   "startOf",
   "endOf",
   "keepContentFilter",
-  "keepEmptyFilter",
 ] as const;
 export const WORKING_PAIRS = [
   "doubleQuotes",
@@ -176,5 +173,5 @@ export const WORKING_MARKS = [
   "previousSource",
   "nothing",
 ] as const;
-/** Compound targets that need several cursors, which the window does not have. */
-export const REFUSED_COMPOUND_TARGETS = ["verticalRange"] as const;
+/** Compound forms and the every modifier that set more than one selection, which the window does not have. */
+export const REFUSED_COMPOUND_TARGETS = ["verticalRange", "listConnective"] as const;

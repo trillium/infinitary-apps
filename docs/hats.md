@@ -126,7 +126,7 @@ A window that views another Mac's first mate asks the first mate for it, and say
 
 The panel is a Find field over a short list of actions and scopes and the hat mode keys.
 Its header button and its one command, Open cheatsheet (`panel:cursorless/open`, ⌃⌥/ where that key is free; cheatsheet, cheat, sheet, cursorless, reference, help and spoken find it), put up the card: a wide, fill-height page in Cursorless's own cheatsheet layout, drawn in Infinitary's tokens.
-Its sections are Actions, Actions in a message box, Destinations, Scopes, Modifiers, Paired delimiters, Special marks, the Colors and Shapes that are on in Settings, Hat mode keys, a Legend and Notes.
+Its sections are Actions, Actions in a message box, Destinations, Scopes, Modifiers, Paired delimiters, Special marks, Compound targets (the ranges Cursorless names, such as between and past), the Colors and Shapes that are on in Settings, Hat mode keys, a Legend and Notes.
 The card reads; it never writes.
 
 The page's rows come from one place:
@@ -138,7 +138,7 @@ The page's rows come from one place:
   The same file lists the scopes, modifiers, paired delimiters and marks that work.
 - `scripts/generate-cursorless-cheatsheet.ts` writes `src/panels/cursorless/data.generated.ts` from both; `pnpm check` runs it with `--check`, and `src/renderer/src/hats/cheatsheetBuild.test.ts` fails when the file is stale.
 
-Cursorless's compound targets with several cursors, such as vertical ranges, are left off, and a code scope such as a function is left off too, since the window holds no syntax trees.
+Cursorless's compound targets and the every modifier that set several selections, such as vertical ranges, "and" lists and "every", are left off, and a code scope such as a function is left off too, since the window holds no syntax trees.
 
 ## Tests
 

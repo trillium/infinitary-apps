@@ -245,13 +245,11 @@ describe("the words the page lists besides actions", () => {
 
   const word = { type: "word" };
   const MODIFIERS: Record<(typeof WORKING_MODIFIERS)[number], unknown[]> = {
-    everyScope: [{ type: "everyScope", scopeType: word }],
-    ordinalScope: [{ type: "ordinalScope", scopeType: word, start: 0, length: 2 }],
+    ordinalScope: [{ type: "ordinalScope", scopeType: word, start: 0, length: 1 }],
     relativeScope: [
       { type: "relativeScope", scopeType: word, offset: 1, length: 1, direction: "forward" },
     ],
     interiorOnly: [{ type: "interiorOnly" }],
-    excludeInterior: [{ type: "excludeInterior" }],
     leading: [{ type: "leading" }],
     trailing: [{ type: "trailing" }],
     extendThroughStartOf: [{ type: "extendThroughStartOf" }],
@@ -259,14 +257,16 @@ describe("the words the page lists besides actions", () => {
     startOf: [{ type: "startOf" }],
     endOf: [{ type: "endOf" }],
     keepContentFilter: [{ type: "keepContentFilter" }],
-    keepEmptyFilter: [{ type: "keepEmptyFilter" }],
   };
 
   test.each(WORKING_MODIFIERS)("the %s modifier is understood", async (modifier) => {
     const text = `say "alpha beta" now`;
     mount(`<textarea data-composer-field style="width:300px;height:80px">${text}</textarea>`);
-    const answer = await run({ ...hatOn("beta"), modifiers: MODIFIERS[modifier] }, text);
-    expect(answer.message).not.toMatch(/unknown|not supported|unsupported|invalid/i);
+    const answer = await run(
+      { ...hatOn(modifier === "trailing" ? "alpha" : "beta"), modifiers: MODIFIERS[modifier] },
+      text,
+    );
+    expect(answer.ran, `${modifier}: ${answer.message}`).toBe(true);
   });
 });
 

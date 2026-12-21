@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { type LaunchedApp, launchApp } from "./launch";
 import { readInMain } from "./mainProcess";
 import { readSavedData } from "./savedData";
+import { boardEntry } from "./taskBoard";
 import { commandSearch, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -59,6 +60,15 @@ test("Zen mode takes the whole screen by key, by words and by button, and is lef
     await expect.poll(() => zenMarked(launched)).toBe(true);
     await expect(page.locator("[data-topbar]")).toBeHidden();
     await expect.poll(() => savedRows(userDataDir)).toEqual({ "zen-mode": true });
+
+    // The captain's answers: Escape never leaves Zen, and a side panel's own key still opens it.
+    await page.keyboard.press("Escape");
+    expect(await zenMarked(launched)).toBe(true);
+    expect(await inFullScreen(launched)).toBe(true);
+    await pressWindowKey(app, "b", ["meta"]);
+    await expect(boardEntry(page)).toBeVisible();
+    expect(await zenMarked(launched)).toBe(true);
+    await pressWindowKey(app, "b", ["meta"]);
 
     // A pointer resting on the top edge brings the top bar back, with the button to leave.
     await page.mouse.move(400, 1);

@@ -134,8 +134,8 @@ test("hats sit clear of the line above while the line height for hats is on, and
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
 
-  // Section: a fresh home has the setting on, and every hat on the title's
-  // wrapped lines sits below the letters of the line above.
+  // Section: with the setting on, as a fresh install has it, every hat on the
+  // title's wrapped lines sits below the letters of the line above.
   expect(saved.hatsLineHeight).toBeUndefined();
   await expect.poll(spaced).toBe(true);
   await expect.poll(() => clearances(cardTitle()).length).toBeGreaterThan(0);

@@ -925,8 +925,11 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           reloadWeights.set(frame.channel, wholeBytes);
         if (outcome.ok && frame.channel === "inf:tasks:board" && asksLightBoard(frame.args))
           lightBoardWeight = wholeBytes;
-        // The answer to a change is what a person waits on, so it goes ahead of queued pushes.
+        // The answer to a change is what a person waits on, so it goes ahead of queued pushes. A change to
+        // the cards is the exception: its answer releases the window's pending card state, so it must
+        // arrive after the card pushes queued before it, or an older list would draw the card again.
         const changes =
+          !frame.channel.startsWith("inf:cards:") &&
           (invokeContract as Record<string, { effect: string } | undefined>)[frame.channel]
             ?.effect === "change";
         send(client, text, changes ? "change-result" : "result");

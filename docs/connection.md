@@ -343,6 +343,7 @@ Results already come in whatever order the answers finish ("Requests"), and a vi
 Waiting for the device to answer for what was sent (`Outbox.whenAnswered`, which the phone's catch-up log times) waits for the frame last in line when it is asked, however frames go ahead of it later, and a frame a newer whole list replaced is answered for as its empty push.
 
 The answer to a request that changes something (`effect: "change"`, sent as `change-result`) also goes ahead of every push, live frame and read's answer that has not begun, since it is what a person waits on to hear their act was taken.
+The answer to a change of the cards (`inf:cards:*`) is the exception and goes as a read's answer does, behind queued pushes, since its arrival releases the window's pending card state and an older list must not land after it.
 It never passes an earlier short change's answer, a frame sent with nothing said of it or a frame already begun, and it passes a long answer by no more than that answer's own length.
 A read's answer stays behind the pushes queued before it, since a push that landed after it would read as newer than it.
 

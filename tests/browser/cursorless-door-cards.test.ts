@@ -49,10 +49,6 @@ async function withCardPage(
       asked.push(ask);
       return answer;
     },
-    hatsInsert: async (text: string) => {
-      asked.push({ act: "insert", text });
-      return answer;
-    },
     hatsMeasure: async () => [[[10, 20, 30, 12]]],
     hatsReadSeq: () => readSeq,
     returnFocus: () => {},

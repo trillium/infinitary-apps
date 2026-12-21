@@ -21,7 +21,7 @@ import {
   SnippetParser,
 } from "../cursorless/lib-engine/snippets/vendor/vscodeSnippet/snippetParser";
 import { editMessageBox } from "../design/core/ComposerField";
-import { controllerOf, giveFocusBack } from "../plugins/frames/frameFocus";
+import { giveFocusBack } from "../plugins/frames/frameFocus";
 import { pressControlAround } from "./doorPress";
 import { actOnCardLine, type CardBoxes, measureCardLine } from "./frameActs";
 import {

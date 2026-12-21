@@ -574,20 +574,27 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       expect(answer.error).toBeNull();
       await expect(body.getByLabel("File name")).toHaveValue(" word");
       await expect(body.getByLabel("File name")).toBeFocused();
-      // "bring" to the cursor in a card's box is left to Talon's typing: the window answers and writes nothing there.
-      answer = await ask("cursorless.command", [
-        {
-          version: 7,
-          spokenForm: "bring release",
-          usePrePhraseSnapshot: false,
-          action: {
-            name: "replaceWithTarget",
-            source: await onWord("release"),
-            destination: { type: "implicit" },
+      // "bring" to the cursor in a card's box is answered with the fallback, which Talon types there; the window writes nothing in the box.
+      answer = await ask(
+        "cursorless.command",
+        [
+          {
+            version: 7,
+            spokenForm: "bring release",
+            usePrePhraseSnapshot: false,
+            action: {
+              name: "replaceWithTarget",
+              source: await onWord("release"),
+              destination: { type: "implicit" },
+            },
           },
-        },
-      ]);
+        ],
+        true,
+      );
       expect(answer.error).toBeNull();
+      expect(answer.returnValue).toEqual({
+        fallback: { action: "insert", modifiers: [], text: "release" },
+      });
       await expect(body.getByLabel("File name")).toHaveValue(" word");
     });
 

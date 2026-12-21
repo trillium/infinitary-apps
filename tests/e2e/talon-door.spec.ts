@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { communicationDir } from "../../src/main/commandServer/commandServerIo";
@@ -69,26 +69,61 @@ function seedCards(userDataDir: string): void {
 
 const hats = (page: Page) => page.locator("[data-hats-overlay] [data-hat]");
 
-/** The hat over a word of the message box, read from where it is drawn. */
-async function hatOver(page: Page, word: string): Promise<{ style: string; char: string }> {
+/**
+ * The hat over a word, read from where it is drawn. With `within`, only the hat
+ * drawn over that control counts: a card's body can hold the same word.
+ */
+async function hatOver(
+  page: Page,
+  word: string,
+  within?: Locator,
+): Promise<{ style: string; char: string }> {
+  const read = async (): Promise<string> => {
+    const box = within ? await within.boundingBox() : null;
+    return page.evaluate(
+      ([word, box]) => {
+        const all = [
+          ...document.querySelectorAll<HTMLElement>(
+            `[data-hats-overlay] [data-hat-word="${word}"]`,
+          ),
+        ];
+        const over = (el: HTMLElement) => {
+          if (!box) return true;
+          const r = el.getBoundingClientRect();
+          const x = r.left + r.width / 2;
+          // A hat sits just above its word, so allow it to rise over the control's top edge.
+          return (
+            x >= box.x &&
+            x <= box.x + box.width &&
+            r.top >= box.y - 24 &&
+            r.top <= box.y + box.height
+          );
+        };
+        return all.find(over)?.dataset.hat ?? "";
+      },
+      [word, box] as const,
+    );
+  };
+  await expect.poll(read).not.toBe("");
+  const found = await read();
+  const split = found.lastIndexOf("-");
+  return { style: found.slice(0, split), char: found.slice(split + 1) };
+}
+
+/**
+ * Waits until a word of the shown card's own page wears a hat. A command
+ * without a phrase snapshot reads the page again and names hats as they are
+ * then, so a hat read before the page's first read can move.
+ */
+async function cardPageHatted(page: Page, bodyWord: string): Promise<void> {
   await expect
     .poll(() =>
       page.evaluate(
-        (word) =>
-          document.querySelector<HTMLElement>(`[data-hats-overlay] [data-hat-word="${word}"]`)
-            ?.dataset.hat ?? "",
-        word,
+        (word) => document.querySelectorAll(`[data-hats-overlay] [data-hat-word="${word}"]`).length,
+        bodyWord,
       ),
     )
-    .not.toBe("");
-  const found = await page.evaluate(
-    (word) =>
-      document.querySelector<HTMLElement>(`[data-hats-overlay] [data-hat-word="${word}"]`)?.dataset
-        .hat ?? "",
-    word,
-  );
-  const split = found.lastIndexOf("-");
-  return { style: found.slice(0, split), char: found.slice(split + 1) };
+    .toBeGreaterThan(0);
 }
 
 test("Talon's command client takes a word by its hat, hides the hats and is refused what it may not do", async () => {
@@ -283,7 +318,8 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
 
     await test.step("scout opens the card's find, and bring with the cursor there answers with a fallback", async () => {
       await showCard(page, "Ready to merge");
-      const scouted = await hatOver(page, "Merge");
+      await cardPageHatted(page, "the");
+      const scouted = await hatOver(page, "Merge", page.getByRole("button", { name: "Merge" }));
       const opened = await ask("cursorless.command", [
         {
           version: 7,
@@ -348,7 +384,8 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
     ] as const) {
       await test.step(`follow on a hat over a card's ${label} button presses it`, async () => {
         await showCard(page, title);
-        const hat = await hatOver(page, label);
+        await cardPageHatted(page, "the");
+        const hat = await hatOver(page, label, page.getByRole("button", { name: label }));
         const answer = await ask("cursorless.command", [
           {
             version: 7,
@@ -492,12 +529,22 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
 
     await test.step("follow link on a word of a card's two-word button presses it", async () => {
       await showCard(page, "Ready to publish");
+      await cardPageHatted(page, "Send");
       const answer = await ask("cursorless.command", [
         {
           version: 7,
           spokenForm: "follow link changelog",
           usePrePhraseSnapshot: false,
-          action: { name: "followLink", target: linkOn(await hatOver(page, "changelog")) },
+          action: {
+            name: "followLink",
+            target: linkOn(
+              await hatOver(
+                page,
+                "changelog",
+                page.getByRole("button", { name: "Publish changelog" }),
+              ),
+            ),
+          },
         },
       ]);
       expect(answer.error).toBeNull();

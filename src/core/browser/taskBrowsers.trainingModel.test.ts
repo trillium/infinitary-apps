@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { type FakePage, harness } from "../../../tests/helpers/taskBrowserStandIn";
+import { type FakePage, flush, harness } from "../../../tests/helpers/taskBrowserStandIn";
+import { TASK_BROWSER_COMMAND_MS } from "./crewmateCommands";
 import { WebSignIns } from "./webSignIns";
 
 /**
@@ -19,10 +20,15 @@ const MAIL = "https://mail.example.com/inbox";
 const RULE_USED = "The captain lets tasks use the sign-in kept for mail.example.com";
 
 /** This computer with the captain's mail sign-in kept under "Use it without asking". */
-function mailKept(training: Set<string>) {
+function mailKept(training: Set<string>, stalls?: () => boolean) {
   const signIns = new WebSignIns(scratchDir("infinitary-web-sign-ins-"), () => 1_000);
   signIns.record("mail.example.com", { automatic: true });
-  return harness({ signIns, now: () => 1_000, training: (taskId) => training.has(taskId) });
+  return harness({
+    signIns,
+    now: () => 1_000,
+    training: (taskId) => training.has(taskId),
+    ...(stalls ? { stalls } : {}),
+  });
 }
 
 const lastPage = (h: ReturnType<typeof mailKept>) => h.pages.at(-1) as FakePage;
@@ -111,4 +117,27 @@ it("gives a fresh browser none of the sites its last one got by the rule while i
   const fresh = await browser.navigate({ url: MAIL });
   expect(lastPage(h).opened.kept).toBeUndefined();
   expect(fresh.text).not.toContain(RULE_USED);
+});
+
+// The 30-second bound every browser command answers within (docs/task-browser.md).
+it("answers within the command's bound when its browser cannot leave the kept profile, and the command reads nothing", async () => {
+  const training = new Set<string>();
+  let stalls = false;
+  const h = mailKept(training, () => stalls);
+  const browser = h.browsers.forTask("t1");
+
+  expect((await browser.navigate({ url: MAIL })).text).toContain(RULE_USED);
+  lastPage(h).pageTitle = "Inbox (3) - someone@example.com";
+
+  // Its crewmate moves to a model that trains, and the page it reopens on never finishes loading.
+  training.add("t1");
+  stalls = true;
+  const look = browser.inspect({});
+  await flush();
+  h.fire(TASK_BROWSER_COMMAND_MS);
+  const answer = await look;
+  expect(answer.text).toContain("The browser did not leave the kept profile within 30 seconds.");
+  expect(answer.text).not.toContain("someone@example.com");
+  expect(lastPage(h).opened.kept).toBeUndefined();
+  expect((await browser.pages()).text).not.toContain("someone@example.com");
 });

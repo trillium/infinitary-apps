@@ -49,7 +49,7 @@ import {
 } from "./browserRecord";
 import { CaptainInput } from "./captainInput";
 import { type ConnectionGuardHandle, startConnectionGuard } from "./connectionGuard";
-import { CrewmateCommands, refused } from "./crewmateCommands";
+import { type BrowserAnswer, CrewmateCommands, refused } from "./crewmateCommands";
 import { checkOpenable, decidePageRequest, originKey, pageBlock } from "./destinations";
 import { PageDiagnostics } from "./diagnostics";
 import { captainEngineRefusal } from "./engineRefusal";
@@ -596,11 +596,8 @@ export class TaskBrowsers {
     const policy = () => (this.disabled() ? browserPolicyRefusal() : undefined);
     // Before a command reads anything of the browser, even its pages' titles, a task
     // on a model that trains gives back the sites it may no longer use there.
-    const reach = async <T>(command: () => Promise<T>): Promise<T> => {
-      const browser = this.browsers.get(taskId);
-      if (browser) await this.grants.holdTrained(taskId, browser);
-      return command();
-    };
+    const reach = async (command: () => Promise<BrowserAnswer>): Promise<BrowserAnswer> =>
+      (await commands.giveBack(taskId)) ?? command();
     return {
       navigate: async ({ start: asked, ...input }) => {
         if (this.disabled()) return browserPolicyRefusal();

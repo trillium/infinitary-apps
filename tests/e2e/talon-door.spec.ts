@@ -574,7 +574,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       expect(answer.error).toBeNull();
       await expect(body.getByLabel("File name")).toHaveValue(" word");
       await expect(body.getByLabel("File name")).toBeFocused();
-      // "bring" writes a word of the page at the caret of the card's box the command began in.
+      // "bring" to the cursor in a card's box is left to Talon's typing: the window answers and writes nothing there.
       answer = await ask("cursorless.command", [
         {
           version: 7,
@@ -588,7 +588,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
         },
       ]);
       expect(answer.error).toBeNull();
-      await expect(body.getByLabel("File name")).toHaveValue(/release/);
+      await expect(body.getByLabel("File name")).toHaveValue(" word");
     });
 
     await test.step("a phrase names the hats drawn when it began, after words were typed and the overlay drew again", async () => {

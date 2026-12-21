@@ -13,7 +13,6 @@ import {
   beginCommand,
   endCommand,
   MOVED_WORDS,
-  NO_CARD_BOX_WORDS,
   NO_CARET_WORDS,
   NOTHING_TO_FOLLOW,
   ONE_SELECTION_WORDS,
@@ -181,48 +180,6 @@ test("a caret in a card's read-only words puts nothing in the page", async () =>
     await editor.setSelections([new Selection(1, 5, 1, 5)]);
     expect(asked).toEqual([]);
   }, 0);
-});
-
-test("a bring with no place named writes at the caret of the card's box the command began in", async () => {
-  await withCardPage(async (editor, asked) => {
-    editor.goLive();
-    const [frame] = document.querySelectorAll("iframe");
-    frame?.focus();
-    beginCommand();
-    try {
-      // The window's own selection elsewhere does not matter: the cursor is the card box's caret.
-      const [caret] = editor.selections;
-      if (!caret) throw new Error("the card's box has a caret");
-      expect(caret.start.line).toBe(1);
-      await editor.edit([{ range: new Range(caret.start, caret.end), text: "air" }]);
-      // An explicit bring before the first word of the card's first line is an edit of its words, not a bring to the caret.
-      await expect(editor.edit([{ range: new Range(0, 0, 0, 0), text: "air" }])).rejects.toThrow(
-        READ_ONLY_WORDS,
-      );
-      expect(asked).toEqual([{ act: "insert", text: "air" }]);
-    } finally {
-      endCommand();
-    }
-  });
-  await withCardPage(
-    async (editor) => {
-      editor.goLive();
-      const [frame] = document.querySelectorAll("iframe");
-      frame?.focus();
-      beginCommand();
-      try {
-        const [caret] = editor.selections;
-        if (!caret) throw new Error("the card's box has a caret");
-        await expect(
-          editor.edit([{ range: new Range(caret.start, caret.end), text: "air" }]),
-        ).rejects.toThrow(NO_CARD_BOX_WORDS);
-      } finally {
-        endCommand();
-      }
-    },
-    1,
-    "none",
-  );
 });
 
 /**

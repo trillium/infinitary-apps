@@ -54,16 +54,7 @@ export const CARD_PAGE_WORDS =
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const NO_CARET_WORDS = "A card's read-only words have no caret to put there";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
-export const NO_CARD_BOX_WORDS =
-  "There is no text box with a caret in it on that card to write into";
-// i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const ONE_SELECTION_WORDS = "The window has one selection, so a command cannot add another";
-
-/**
- * The place the window reports for the caret of the card's text box a command
- * began in, past any line's end so no word's place is taken for it.
- */
-const CARD_CARET = 2 ** 20;
 
 /** The card frames a Talon edit of the running command changed, which a focusing selection then returns focus to (the page restores the caret). */
 const cardsEdited = new Set<HTMLIFrameElement>();
@@ -575,10 +566,6 @@ export class WindowEditor extends WindowEditorBase {
   /** The page's own selection, read each time, as VS Code's editor reads its own. */
   get selections(): Selection[] {
     if (!this.live) return [new Selection(this.nearest, 0, this.nearest, 0)];
-    // With a card focused its text box's caret is the cursor, not the window's own selection.
-    const inCard = this.lines.findIndex((line) => line.inFrame?.frame === commandStart);
-    if (commandStart instanceof HTMLIFrameElement && inCard >= 0)
-      return [new Selection(inCard, CARD_CARET, inCard, CARD_CARET)];
     const selection = window.getSelection();
     if (selection && !selection.isCollapsed && selection.rangeCount > 0) {
       const range = selection.getRangeAt(0);
@@ -604,7 +591,6 @@ export class WindowEditor extends WindowEditorBase {
     if (!reachable) {
       if (start.line !== end.line) throw new Error(CARD_PAGE_WORDS);
       const framed = this.cardLine(start.line)?.inFrame;
-      if (start.character === CARD_CARET) return;
       // A change removed words of the card's box and now puts the cursor where they were: the page gives its box focus and caret back.
       if (framed && cardsEdited.has(framed.frame)) {
         if (opts?.focusEditor === true) giveFocusBack(framed.frame);
@@ -652,19 +638,6 @@ export class WindowEditor extends WindowEditorBase {
   async edit(edits: Edit[]): Promise<boolean> {
     // A bring asks every editor of its targets to apply the edits it filtered to it, which may be none.
     if (edits.length === 0) return true;
-    const [only] = edits;
-    // A bring with no place named writes at the caret of the card's text box the person is in, which only the page knows.
-    if (
-      edits.length === 1 &&
-      only &&
-      only.range.isEmpty &&
-      only.range.start.character === CARD_CARET &&
-      commandStart instanceof HTMLIFrameElement
-    ) {
-      const result = await controllerOf(commandStart)?.hatsInsert(only.text);
-      if (result === "done") return true;
-      throw new Error(result === "locked" ? READ_ONLY_WORDS : NO_CARD_BOX_WORDS);
-    }
     const writable = edits.every(
       (edit) =>
         edit.range.start.line === edit.range.end.line &&

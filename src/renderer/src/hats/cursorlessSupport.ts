@@ -10,8 +10,8 @@ import type { ActionType } from "../cursorless/lib-common/index";
  * `tests/browser/cursorless-cheatsheet.test.ts` runs each row against the
  * engine and expects its answer.
  *
- * - `any`: works on any text a hat names, the page's read-only words included.
- * - `box`: edits, so it works only in a message box (`data-composer-field`).
+ * - `any`: works on any text a hat names, the page's read-only words included, except that pre and post refuse on a card's read-only words (no cursor can sit there).
+ * - `box`: edits, so it works in a message box (`data-composer-field`) and, except snippets, in a card's text box.
  * - `none`: refused by name, with the row's words.
  */
 export type ActionSupport =

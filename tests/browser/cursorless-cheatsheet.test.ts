@@ -1,5 +1,4 @@
-import { DEFAULT_HATS } from "@shared/hats";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test } from "vitest";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { applyCheatsheet, resetCheatsheet } from "../../src/renderer/src/hats/cheatsheetState";
 import {
@@ -10,9 +9,7 @@ import {
   WORKING_PAIRS,
   WORKING_SCOPES,
 } from "../../src/renderer/src/hats/cursorlessSupport";
-import { forgetHats, placeHats } from "../../src/renderer/src/hats/hatAllocator";
-import { applyHats, resetHats } from "../../src/renderer/src/hats/hatsState";
-import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
+import { hatOn, installDoorPage, mount } from "./cursorlessDoorKit";
 
 /**
  * Intent (FORK-907 part cheatsheet-panel, the approved plan): the support
@@ -22,38 +19,8 @@ import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
  * the page never promises what the window cannot do.
  */
 
-const mounted: HTMLElement[] = [];
 const noCommands = async () => ({ ran: true, message: "ran" });
 const TEXT = "alpha beta gamma\ndelta epsilon";
-
-function mount(html: string) {
-  const root = document.createElement("div");
-  root.style.font = "16px monospace";
-  root.innerHTML = html;
-  document.body.append(root);
-  mounted.push(root);
-  return root;
-}
-
-function drawHats() {
-  const scan = scanHatLines();
-  const placed = placeHats(scan, DEFAULT_HATS, { x: 0, y: 0 });
-  scan.release();
-  return placed;
-}
-
-function hatOn(word: string) {
-  const hat = drawHats().find((placed) => placed.word === word);
-  expect(hat, `a hat on ${word}`).toBeDefined();
-  return {
-    type: "primitive",
-    mark: {
-      type: "decoratedSymbol",
-      symbolColor: hat?.style ?? "",
-      character: hat?.grapheme ?? "",
-    },
-  };
-}
 
 // The headless page refuses clipboard writes; the engine's own copy and cut are what the test runs.
 const clipboard = {
@@ -64,17 +31,10 @@ const clipboard = {
   readText: async () => clipboard.text,
 };
 
+installDoorPage();
+
 beforeEach(() => {
   Object.defineProperty(navigator, "clipboard", { value: clipboard, configurable: true });
-  resetHats();
-  applyHats({ ...DEFAULT_HATS, enabled: true, showOnStart: true });
-  forgetHats();
-});
-
-afterEach(() => {
-  for (const root of mounted.splice(0)) root.remove();
-  window.getSelection()?.removeAllRanges();
-  document.querySelector("[data-cursorless-ranges]")?.remove();
 });
 
 const to = (target: unknown) => ({ type: "primitive", insertionMode: "to", target });

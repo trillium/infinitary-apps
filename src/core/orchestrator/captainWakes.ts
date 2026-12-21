@@ -938,6 +938,7 @@ function renderAnswerMissing(facts: Extract<WakeFacts, { kind: "answer-missing" 
   // Under a card, its thread is the one place for the answer (INF-5202):
   // a wake naming two places had the first mate answer in both. A refused
   // card already names where its answer goes.
+  // i18n-exempt: a wake served to the first mate, never shown to a person
   const answer =
     facts.aboutCard && !facts.refusal
       ? ` Answer it once, in that card's thread: ${seatTool("emit_card")} with id ${facts.aboutCard.id}, reply and answers_message ${facts.aboutCard.messageId ?? "naming their message"}. Change the card itself only when the answer changes what it says. A reaction may stand in only when the message asks for nothing.`

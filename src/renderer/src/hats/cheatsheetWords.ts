@@ -9,7 +9,11 @@ import { buildCheatsheetData } from "./cheatsheetBuild";
  * words; any other answer is the page's defaults, with why.
  */
 export function presentCheatsheet(answer: SpokenFormsAnswer): CheatsheetRead {
-  return answer.status === "read"
-    ? { words: "own", data: buildCheatsheetData(answer.entries) }
-    : { words: "default", reason: answer.status };
+  if (answer.status !== "read") return { words: "default", reason: answer.status };
+  try {
+    return { words: "own", data: buildCheatsheetData(answer.entries) };
+  } catch {
+    // Words the page cannot be built from are a file it cannot use, said under the title as an unreadable one.
+    return { words: "default", reason: "unreadable" };
+  }
 }

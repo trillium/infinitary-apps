@@ -32,7 +32,7 @@ No other file writes a view's SQL, and a plugin's query reaches those names and 
 
 ## Operations and lifecycle
 
-Each catalog entry maps one name onto a `surface: "core"` channel of [`../src/shared/ipc.ts`](../src/shared/ipc.ts), a strict args schema (a subscriber chooses a parameter, never composes a query), a `toRequest`, and a declared invalidation.
+Each catalog entry maps one name onto a channel (`surface: "core"`, except the host channel of `cursorless.cheatsheet`) of [`../src/shared/ipc.ts`](../src/shared/ipc.ts), a strict args schema (a subscriber chooses a parameter, never composes a query), a `toRequest`, and a declared invalidation.
 An invalidation is any of: an `inf:event` predicate (`events`), a push channel (`pushes`), a push whose payload is the value (`valueFromPush`), a push carrying a change folded onto the held value (`deltaFromPush`), a presentation overlay (`presentation`), or a poll (`pollMs`); `sameValue` keeps a re-run that says the same thing from being delivered twice.
 `ReadExecutor.subscribe(name, args, listener, grant)` validates the name and args synchronously, reads, and re-reads on each declared invalidation, coalescing bursts to one read per `COALESCE_MS` with exactly one follow-up for an invalidation that lands mid-read.
 A read that started before a pushed value landed is dropped as stale; a delta that cannot apply (a gap, no value yet) falls back to a full read.

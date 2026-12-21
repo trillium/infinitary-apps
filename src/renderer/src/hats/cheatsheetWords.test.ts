@@ -22,3 +22,11 @@ it("says why the defaults stay when there is no readable file", () => {
     reason: "unreadable",
   });
 });
+
+it("shows a file that turns a spoken form off as the page without that row", () => {
+  const read = presentCheatsheet({
+    status: "read",
+    entries: [{ type: "simpleScopeTypeType", id: "word", spokenForms: [] }],
+  });
+  expect(read.words).toBe("own");
+});

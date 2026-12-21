@@ -47,10 +47,11 @@ import { usageWrappedQuerySchema, WRAPPED_POLL_MS } from "./usageWrapped";
  * The frame never holds IPC, never sees `window.infinitary`, and never
  * composes a query: it names a catalog entry its manifest declared, hands
  * over args the entry's own schema bounds, and the host executes and
- * pushes. Every entry maps to a `surface: "core"` channel of the contract
- * (src/shared/ipc.ts), so the catalog is named exactly once, where the
+ * pushes. Every entry maps to a channel of the contract (src/shared/ipc.ts),
+ * a `surface: "core"` one except `cursorless.cheatsheet`, which this window's
+ * own computer answers, so the catalog is named exactly once, where the
  * protocol lives, and a client other than the Electron renderer could serve
- * it from the same table (the reconciliation the proposal asked for).
+ * the core ones from the same table (the reconciliation the proposal asked for).
  *
  * Deliberately absent, by design: `cards.list` (a plugin must not read other
  * emitters' card content) and anything account- or auth-shaped.

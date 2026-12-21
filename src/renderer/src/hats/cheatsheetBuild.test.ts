@@ -72,3 +72,10 @@ it("shows a hat color the file renames by its own word", () => {
   expect(own.colors.find((item) => item.id === "blue")?.variations[0]?.spokenForm).toBe("sky");
   expect(own.colors.find((item) => item.id === "green")?.variations[0]?.spokenForm).toBe("green");
 });
+
+it("drops the row of a form the person's file turns off, and still builds the page", () => {
+  const own = buildCheatsheetData([{ type: "simpleScopeTypeType", id: "word", spokenForms: [] }]);
+  const scopes = own.sections.find((section) => section.id === "scopes")?.items ?? [];
+  expect(scopes.some((item) => item.id === "word")).toBe(false);
+  expect(scopes.some((item) => item.id === "character")).toBe(true);
+});

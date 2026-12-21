@@ -29,6 +29,8 @@ Changes from upstream, each only to run here:
   from the page's elements (`src/renderer/src/hats/windowScopes.ts`).
 - `lib-engine/util/allocateHats/getRankedTokens.ts` takes `shared`, a list of editors whose tokens rank as one list under the host's own comparison, and `allocateHats.ts` passes it as `sharedRanking`: the window's page and its blocks of code rank by distance down one column of text (`src/renderer/src/hats/hatAllocator.ts`).
 - `queries/` comes from `resources/queries` for the languages the window bundles (`src/shared/codeLanguages.ts`) and the files they import; the grammars are `@cursorless/tree-sitter-wasms`, read by `../commandServer/windowTreeSitter.ts`.
+- `lib-common/cheatsheet/getCheatsheetInfo.ts` has `getDefaultCheatsheetInfo`, and `getDefaultSpokenFormEntries` (the default map's entries, which `getDefaultSpokenFormEntriesOf` builds), so a person's Talon file can be laid over them
+  (`../hats/cheatsheetBuild.ts`).
 - `lib-common/index.ts` and `lib-engine/index.ts` drop the exports of the
   files left out, and `lib-common/index.ts` exports `FakeCapabilities`.
 

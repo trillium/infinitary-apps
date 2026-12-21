@@ -94,9 +94,10 @@ export function buildCheatsheetData(own?: readonly SpokenFormsEntry[]): Cheatshe
   const worksAt = (where: "any" | "box") =>
     actions.filter((item) => rows[item.id]?.where === where).map(meant);
 
-  // A kept id Cursorless no longer has fails the build, so the list cannot silently shrink.
+  // A kept id Cursorless no longer has fails the generator's build, so the list cannot silently shrink.
+  // A person's own file may turn a form off, which drops that row from the page, so only the stock build asks.
   for (const [id, kept] of Object.entries(KEPT_SECTIONS)) {
-    if (kept === "all") continue;
+    if (kept === "all" || own !== undefined) continue;
     const have = new Set(section(id).items.map((item) => item.id));
     const missing = kept.filter((name) => !have.has(name));
     if (missing.length > 0) throw new Error(`${id}: Cursorless has no ${missing.join(", ")}`);

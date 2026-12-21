@@ -356,8 +356,7 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   // The page and its blocks of code are one column of text to a person, so their words rank by distance down it, as the page's lines did before a block was an editor of its own.
   const order = new Map(readOnly.map((line, index) => [line, index]));
   const anchor = readOnly.reduce<HatLine | undefined>(
-    (best, line) =>
-      line.inFrame || (best && distanceTo(line) >= distanceTo(best)) ? best : line,
+    (best, line) => (line.inFrame || (best && distanceTo(line) >= distanceTo(best)) ? best : line),
     undefined,
   );
   const reading = [...(page ? [page] : []), ...code];

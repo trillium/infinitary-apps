@@ -1,21 +1,24 @@
 import { appendFileSync } from "node:fs";
-import { hostname, tmpdir } from "node:os";
+import { homedir, hostname, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { inspect } from "node:util";
 import { runCli } from "@core/helper/cli";
 import { watchRunStop } from "@core/helper/windowsTask";
 import { helperWords } from "@core/helper/words";
 import type { HostKeychain } from "@core/host";
+import { hostEnv } from "@core/hostEnv";
 import { fseventsdHelperPath } from "@core/placed/fseventsdAutoRestart";
 import { dataFolderRefusal } from "@core/storage/dataFolderRefusal";
 import { keepDataFolderPrivate } from "@core/storage/ownerOnly";
 import { configureWindowsGit, findWindowsGit } from "@core/windowsGit";
 import { settingFrom } from "@shared/envSettings";
-import { app } from "electron";
+import { app, powerMonitor, powerSaveBlocker } from "electron";
 import { hostPlatform } from "../core/platform";
 import { readSelfSourceAsync } from "../core/selfSource/resolve";
+import { electronAwakePort } from "./awakeHold";
 import { ownBuildIdentity } from "./buildIdentity";
 import { registerFrameScheme } from "./frames/frameScheme";
+import { askNotification } from "./host/askNotification";
 import { createAxiProcessSpawner } from "./host/axiProcess";
 import { diskDiscovery } from "./host/diskDiscovery";
 import { hostProbes } from "./host/hostProbes";
@@ -24,6 +27,7 @@ import { nativeStandbyLock } from "./host/nativeSecrets";
 import { createSetAsideProcessSpawner } from "./host/setAsideProcess";
 import { createTaskBrowserHost } from "./host/taskBrowser";
 import { startOwnDisplay, xvfbFailedWords } from "./ownDisplay";
+import { choosePresenceReading } from "./presence";
 import { followProcessesGone } from "./processesGone";
 import { openWindowOnReopen } from "./runReopen";
 import { onStopSignals } from "./stopSignals";
@@ -219,6 +223,8 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
     watchRunStop(place.dataDir, new Date(), () => stop());
 
   const isolated = !app.isPackaged && Boolean(settingFrom(process.env, "HELPER_DATA_DIR")?.trim());
+  // A run a test isolated reads nobody's presence, as an isolated app does.
+  choosePresenceReading(isolated);
   const standbyLock = isolated
     ? undefined
     : nativeStandbyLock({
@@ -226,8 +232,11 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
         flavor: place.flavor,
       });
 
+  // The yes at this computer asks its person with a notification while the work runs here.
+  const ask = askNotification({ isolated, packaged: app.isPackaged });
   void runCli(args, {
     version: app.getVersion(),
+    ...(ask ? { notifications: { ask } } : {}),
     processesGone: (hear) => {
       followProcessesGone(app, hear);
     },
@@ -247,11 +256,12 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
     // installed app itself, or Electron with the checkout's folder.
     launcher,
     serviceManager,
+    homeDir: homedir(),
     backgroundEnv,
     // The app's own git helper, outside the archive in a packaged app.
-    gitAskpass: app.isPackaged
-      ? join(process.resourcesPath, "git-askpass")
-      : join(app.getAppPath(), "resources", "git-askpass"),
+    gitHelper: app.isPackaged
+      ? join(process.resourcesPath, "git-credential-infinitary")
+      : join(app.getAppPath(), "resources", "git-credential-infinitary"),
     ...(hostPlatform() === "darwin"
       ? {
           fseventsdHelper: fseventsdHelperPath({
@@ -275,6 +285,16 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
     // (docs/devices.md, "Secrets on a computer that keeps a copy"), never in
     // a run a test isolated, which keeps no Secrets of the person's.
     ...(standbyLock ? { standbyLock } : {}),
+    // Its own turns keep it awake as the home's rule says (docs/helper.md, "Staying awake while it works").
+    awake: electronAwakePort({
+      electron: { powerSaveBlocker, powerMonitor },
+      platform: hostPlatform(),
+      packaged: app.isPackaged,
+      env: process.env,
+      childEnv: () => hostEnv(),
+      ready: app.whenReady(),
+      log: (line) => console.warn(`[awake] ${line}`),
+    }),
     // A card's demo recording and a preview's project font are read here
     // before the card goes to the home, as they are on the home.
     ...hostProbes(),

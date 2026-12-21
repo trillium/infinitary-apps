@@ -26,12 +26,13 @@ export type AccountServeability = {
   cutOff(accountId: string): { class: CutOffClass; since: number; resetsAt?: number } | undefined;
   /**
    * A hold on one model of the account, for spent usage credits or a spent
-   * free limit (`AccountVault.modelHolds`, or a computer's row of its own account); absent, none.
+   * free limit, or for its model group's own spent limit (`limit`)
+   * (`AccountVault.modelHolds`, or a computer's row of its own account); absent, none.
    */
   modelHeld?(
     accountId: string,
     model: string,
-  ): { since: number; resetsAt: number; freeLimit?: true } | undefined;
+  ): { since: number; resetsAt: number; limit?: string; freeLimit?: true } | undefined;
   /** The account's provider as the captain names it. */
   providerName(accountId: string): string;
   /**
@@ -99,6 +100,7 @@ export class AccountHolds {
           since: number;
           resetsAt?: number;
           model?: string;
+          limit?: string;
           freeLimit?: true;
         };
       }
@@ -117,6 +119,7 @@ export class AccountHolds {
             since: held.since,
             resetsAt: held.resetsAt,
             model,
+            ...(held.limit !== undefined ? { limit: held.limit } : {}),
             ...(held.freeLimit ? { freeLimit: true } : {}),
           },
         }
@@ -238,6 +241,7 @@ export class AccountHolds {
           id: accountId,
           provider: serveability.providerName(accountId),
           model,
+          ...(held.limit !== undefined ? { limit: held.limit } : {}),
           ...(held.freeLimit ? { freeLimit: true } : {}),
         },
         { class: "no_headroom", since: held.since, resetsAt: held.resetsAt },
@@ -247,7 +251,9 @@ export class AccountHolds {
         onModel,
         wake,
         // i18n-exempt: the decision ledger's reason, read by no person
-        `its model ${model} ${held.freeLimit ? "has spent its free limit" : "needs usage credits that are used up"}, so its lane holds with its guidance kept; the first mate heard it once for the model.`,
+        held.limit !== undefined
+          ? `its model ${model} is in the ${held.limit} group, whose own limit is used up, so its lane holds with its guidance kept; the first mate heard it once for the model.`
+          : `its model ${model} ${held.freeLimit ? "has spent its free limit" : "needs usage credits that are used up"}, so its lane holds with its guidance kept; the first mate heard it once for the model.`,
         "provider-cut-off",
       );
     }

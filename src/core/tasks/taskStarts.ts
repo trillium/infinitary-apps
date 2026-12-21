@@ -32,6 +32,13 @@ import {
 import { type CrewStop, crewStopSchema, isUnstartedWork } from "@shared/tasks";
 import type { TaskEventActor } from "../storage/taskEventStore";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
+import {
+  noticeWithoutRoom,
+  roomRetryDue,
+  type SavedStartNotice,
+  type StartRoom,
+  triedBefore,
+} from "./roomRetry";
 import { START_AGAIN_KEY, TaskGraphRefusal } from "./taskGraph";
 import { TaskService } from "./taskService";
 import { keyOrId, type TaskWriter } from "./taskWriter";
@@ -64,7 +71,9 @@ const UNFINISHED_START_RETURNED = "returned to the queue - the start did not fin
  * task open and never started, so its record offers Drop task:
  * - `retry`: the outcome is unknown, not a failure, and whatever started it
  *   tries again; its line reaches Activity only with `feed`, as one a quit
- *   cut short does.
+ *   cut short does. With `backlog`, nothing starts it again by itself: it
+ *   waits in the backlog for your Start, as after the person at the computer
+ *   it runs on said Not now (docs/managed-policy.md, "A yes on this computer").
  * - `held`: it waits behind a gate, such as a sign-in, that clears it.
  * - `failed`: Could not start, back in the backlog for your word. With
  *   `feed`, Activity says so with its reason: the queue's own start, which
@@ -75,12 +84,18 @@ const UNFINISHED_START_RETURNED = "returned to the queue - the start did not fin
  *   that computer is back (INF-5142 part 4), whoever asked for it. A working
  *   copy on the computer it runs on stays for that start (`keepWorkspace`);
  *   one here is given up, as a failed start gives it up.
+ * - `behind`: the computer it runs on refused the start until it is updated
+ *   (`ComputerBehindError`), and this Mac ended it with no crewmate turn
+ *   begun, so it goes back in line, as a lost start does, and starts by
+ *   itself once that computer lists what it lacked; the working copy there
+ *   stays.
  */
 export type StartReturn =
-  | { kind: "retry"; text: string; feed?: true; said?: Said }
+  | { kind: "retry"; text: string; feed?: true; said?: Said; backlog?: true }
   | { kind: "lost"; text: string; step: string; keepWorkspace: boolean }
+  | { kind: "behind"; text: string; said: Said }
   | { kind: "held"; gate: TaskGate }
-  | { kind: "failed"; reason: string; feed?: true };
+  | { kind: "failed"; reason: string; feed?: true; room?: Omit<StartRoom, "tried"> };
 
 export type DispatchInput = {
   workspace: {
@@ -153,6 +168,7 @@ export class TaskStarts {
         id: input.id,
         kind: "work",
         title: old.title,
+        shortTitle: old.shortTitle,
         goal: old.goal,
         intent: old.intent,
         prompt: old.prompt,
@@ -252,6 +268,8 @@ export class TaskStarts {
       reason?: string;
       /** The crew's own stop on started work, which its line names (`crewStopOf`). */
       stop?: CrewStop;
+      /** The host's own line when it moves started work, such as after Not now at its computer. */
+      line?: { text: string; said: Said };
     },
   ): { ok: true; changed: boolean } | { ok: false; text: string } {
     const run = this.writer.write(
@@ -270,7 +288,7 @@ export class TaskStarts {
             recoveryAt: null,
             updatedAt: at,
           });
-          const crewLine = input.stop ? crewStopActivity(input.stop) : undefined;
+          const crewLine = input.stop ? crewStopActivity(input.stop) : input.line;
           this.writer.addEvent({
             taskId: id,
             at,
@@ -283,6 +301,7 @@ export class TaskStarts {
               backlog: "entered",
               ...(input.reason ? { reason: input.reason } : {}),
               ...(input.stop ? { crewStop: input.stop, said: crewLine?.said } : {}),
+              ...(input.line ? { said: input.line.said } : {}),
               ...(input.via ? { via: input.via } : {}),
               ...(input.panel ? { panel: input.panel } : {}),
               news: true,
@@ -409,7 +428,10 @@ export class TaskStarts {
         if (!waits) return { ok: false, text: captainStopRefusal(keyOrId(record)) };
         if (this.stoppedByCaptain(record)) return { ok: true, changed: false };
         const at = this.writer.now();
-        this.writer.patch(id, { updatedAt: at });
+        this.writer.patch(id, {
+          startNotice: noticeWithoutRoom(record.startNotice),
+          updatedAt: at,
+        });
         this.writer.addEvent({
           taskId: id,
           at,
@@ -422,6 +444,92 @@ export class TaskStarts {
         return { ok: true, changed: true };
       },
     );
+    return run();
+  }
+
+  /**
+   * A failed start whose computer now has room for it starts again by itself
+   * (docs/task-graph.md, "A start that found no room"): it is queued, so the
+   * ready sweep starts it on the go it already had, and one line says why.
+   * `model` is the model a start there would take now. The rule
+   * (`roomRetryDue`) is weighed inside this write against the record as it
+   * stands, so a stop or a start that came first wins. True when it queued.
+   */
+  retryForRoom(id: string, device: string, model: string | undefined): boolean {
+    const run = this.writer.write(() => {
+      const record = this.writer.store.get(id);
+      if (!record) return false;
+      const key = roomRetryDue({
+        record,
+        device,
+        stopLine: this.writer.events.latestStopLine(id),
+        hadGo: this.hadGo(id),
+        starting: this.startAttempts.has(id),
+        model,
+      });
+      if (key === undefined) return false;
+      const at = this.writer.now();
+      const line = saidLine(said("taskRecordStartAgainRoom"));
+      this.writer.patch(id, { startPolicy: "when-ready", startNotice: null, updatedAt: at });
+      this.writer.addEvent({
+        taskId: id,
+        at,
+        actor: "host",
+        kind: "status",
+        text: line.text,
+        data: {
+          said: line.said,
+          startPolicy: "when-ready",
+          roomRetry: { device, key },
+          news: true,
+        },
+        feed: false,
+      });
+      return true;
+    });
+    return run();
+  }
+
+  /**
+   * The captain's stop on a task held behind other work ends once that work
+   * has closed (docs/task-graph.md, "A hold behind another task"): the task
+   * waited on the captain's word (`stoppedByCaptain`), every task it waits on
+   * is closed, and the last of them closed after the stop, so the stop was
+   * made while it still waited on them. One line ends the stop; the caller
+   * tells the first mate, who asks the captain. Undefined when no hold ended.
+   */
+  endCaptainHold(id: string): { stopAt: number; behind: TaskRecord[] } | undefined {
+    const run = this.writer.write(() => {
+      const record = this.writer.store.get(id);
+      if (!record || !this.stoppedByCaptain(record)) return undefined;
+      const behind = this.tasks.graph.blockers(id);
+      if (behind.length === 0 || behind.some((task) => !TaskService.isClosed(task)))
+        return undefined;
+      const stop = this.writer.events.latestStopLine(id);
+      const lastClose = Math.max(...behind.map((task) => task.closedAt ?? 0));
+      if (!stop || lastClose < stop.at) return undefined;
+      const at = this.writer.now();
+      const line = saidLine(
+        said("taskRecordHoldEnded", { tasks: behind.map((task) => keyOrId(task)).join(", ") }),
+      );
+      this.writer.patch(id, { startNotice: noticeWithoutRoom(record.startNotice), updatedAt: at });
+      this.writer.addEvent({
+        taskId: id,
+        at,
+        actor: "host",
+        kind: "note",
+        text: line.text,
+        // The policy it keeps makes this a stop line, which ends the captain's stop.
+        data: {
+          said: line.said,
+          startPolicy: record.startPolicy,
+          holdEnded: behind.map((task) => task.id),
+          news: true,
+        },
+        feed: false,
+      });
+      return { stopAt: stop.at, behind };
+    });
     return run();
   }
 
@@ -654,18 +762,37 @@ export class TaskStarts {
       this.startAttempts.delete(id);
       if (!record || record.status === "done" || record.status === "dropped") return;
       if (outcome.kind === "retry" && !beganNothing(record)) return;
-      // Only a claimed start this Mac ended goes back in line as lost.
-      if (outcome.kind === "lost" && record.status !== "active") return;
+      // Only a claimed start this Mac ended goes back in line as lost or behind.
+      if ((outcome.kind === "lost" || outcome.kind === "behind") && record.status !== "active")
+        return;
+      // A failure for want of room keeps the room it already tried, so the
+      // app starts it again only once something new has room (`roomRetryDue`).
+      const tried =
+        outcome.kind === "failed" && outcome.room
+          ? triedBefore(this.writer.events.latestStopLine(id), outcome.room.device)
+          : undefined;
+      const notice: SavedStartNotice | undefined =
+        outcome.kind === "failed"
+          ? {
+              reason: outcome.reason,
+              at,
+              ...(outcome.room
+                ? { room: { ...outcome.room, ...(tried === undefined ? {} : { tried }) } }
+                : {}),
+            }
+          : undefined;
       const unclaimed =
         outcome.kind === "failed"
-          ? { gate: null, startNotice: JSON.stringify({ reason: outcome.reason }) }
+          ? { gate: null, startNotice: JSON.stringify(notice) }
           : outcome.kind === "held"
             ? { gate: outcome.gate }
-            : outcome.kind === "lost"
+            : outcome.kind === "lost" || outcome.kind === "behind"
               ? { gate: null, startNotice: null, startPolicy: "when-ready" as const }
               : {};
       const keepsWorkspace =
-        outcome.kind === "retry" || (outcome.kind === "lost" && outcome.keepWorkspace);
+        outcome.kind === "retry" ||
+        outcome.kind === "behind" ||
+        (outcome.kind === "lost" && outcome.keepWorkspace);
       this.writer.patch(id, {
         status: "open",
         activity: null,
@@ -676,7 +803,9 @@ export class TaskStarts {
           ? {}
           : { repoDir: "", worktreeDir: "", branch: "", workspaceState: "none" as const }),
         ...unclaimed,
-        ...(outcome.kind === "failed" ? { startPolicy: "on-request" as const } : {}),
+        ...(outcome.kind === "failed" || (outcome.kind === "retry" && outcome.backlog)
+          ? { startPolicy: "on-request" as const }
+          : {}),
         updatedAt: at,
       });
       this.writer.addEvent({
@@ -688,21 +817,31 @@ export class TaskStarts {
           ? {
               text: outcome.text,
               feed: outcome.feed ?? false,
-              ...(outcome.said ? { data: { said: outcome.said } } : {}),
+              ...(outcome.said || outcome.backlog
+                ? {
+                    data: {
+                      ...(outcome.said ? { said: outcome.said } : {}),
+                      // Back on request: the next-move check reads it as a new stay.
+                      ...(outcome.backlog ? { startPolicy: "on-request" } : {}),
+                    },
+                  }
+                : {}),
             }
           : outcome.kind === "lost"
             ? { text: outcome.text, data: { startLost: outcome.step }, feed: false }
-            : outcome.kind === "held"
-              ? {
-                  text: `returned to the queue${outcome.gate.reason ? ` - ${outcome.gate.reason}` : ""}`,
-                  data: { gate: outcome.gate },
-                }
-              : {
-                  text: `could not start - ${outcome.reason}`,
-                  // Back on request: the next-move check reads it as a new stay.
-                  data: { startNotice: { reason: outcome.reason }, startPolicy: "on-request" },
-                  feed: outcome.feed ?? false,
-                }),
+            : outcome.kind === "behind"
+              ? { text: outcome.text, data: { said: outcome.said }, feed: false }
+              : outcome.kind === "held"
+                ? {
+                    text: `returned to the queue${outcome.gate.reason ? ` - ${outcome.gate.reason}` : ""}`,
+                    data: { gate: outcome.gate },
+                  }
+                : {
+                    text: `could not start - ${outcome.reason}`,
+                    // Back on request: the next-move check reads it as a new stay.
+                    data: { startNotice: notice, startPolicy: "on-request" },
+                    feed: outcome.feed ?? false,
+                  }),
       });
     });
     run();

@@ -47,7 +47,10 @@ Each ordinary task appears once, under its own shared group (`nowGroupOf`, `src/
 - Backlog, Queued, Working and Done · 7d; Backlog also counts crew filings the captain has not opened (`· N new`) and tasks that could not start (`· N could not start`).
 - Dropped · 7d: work dropped in the board's seven days, read-only.
 
-Pinned work closed before the seven days is on the board only for the Tasks panel's Pinned (`pinnedPastWeek`, `src/shared/taskPin.ts`): it is in no lane, list or count here, and it brings no old closed parent with it.
+Work closed before the seven days is still on the board as the parent of open or recently closed work, such as a plan whose parts are still open, for a put-aside card, or for the Tasks panel's Pinned.
+It is never in Done · 7d or Dropped · 7d here, nor in the Tasks panel's done · 7d group (`closedPastWeek`, `src/shared/tasks.ts`); a put-aside card still lists it under Waiting on you, and its parts' tiles still read part of its key.
+The iPhone and iPad task list (`PhoneBoard.groups`, from the board's `at`) and the command line's lanes (`laneOf` in `src/core/axi/captainCommands.ts`) read the same rule.
+Pinned work closed before the seven days is in no lane, list or count here, and it brings no old closed parent with it (`pinnedPastWeek`, `src/shared/taskPin.ts`).
 Find still reaches it: done work of this kind lists under Earlier matches like any older done work (`boardEarlierOf`).
 
 Answered questions, decisions and operations stay off the board, as they stay off the panel.
@@ -122,6 +125,7 @@ A confirmed failure returns it to Backlog with Could not start, first in Backlog
 Every start that began no crewmate ends in one place (`TaskStarts.returnStart`), whoever started it: the captain's Start, the ready sweep, or the first mate.
 It leaves the task open and never started, so its record always offers Drop task: Could not start in Backlog, which Start tries again, or, when a sign-in refused it, queued behind that sign-in until it is back.
 The record says Could not start and its reason in its bar, between Drop task and Try again, never in its title row.
+Its row says the reason under its title in Backlog too, as its wait line, and whether it starts again by itself once a subscription where it runs has room (`docs/task-graph.md`, "A start that found no room").
 A start the first mate asked for - a spawn, a review or its `start_now` - keeps any working copy the start made for the retry, and the first mate hears that the task is still open (`queued-start-failed` with `open`).
 A start a spent allowance stopped is the exception: its group's one `spent-start` wake tells the first mate instead, or nothing once that wake went, and after the captain chose Wait each later one is told on its own with `spent-start` and `left` (docs/routing.md, "A start a spent allowance stops").
 A start behind the first mate's answer queues a backlog task while it starts (`TaskStarts.queueForStart`), so a quit that stops it tells nobody it failed and the next launch's ready sweep starts it, and a wait it ends in starts it when that wait ends; a failure puts it back in Backlog, and once it starts it is back on request (`TaskStarts.keepOnRequest`), as a started backlog task always was.

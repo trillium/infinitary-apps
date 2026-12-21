@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { ActionLine } from "./actions";
 import { HERE } from "./deviceNames";
 import { type DeviceView, deviceWords } from "./devices";
+import type { HooksChange, HooksView } from "./hooks";
 import { type CoreInvokeChannel, invokeContract } from "./ipc";
 import { RUNS_ON_THIS_MAC } from "./repos";
 import { type DeviceSignIns, signInPlace } from "./signIns";
@@ -16,9 +17,11 @@ import { type DeviceSignIns, signInPlace } from "./signIns";
  * move the first mate, keep one of two, forget a kept job) carry the same
  * change on their own lines in `handoverActions.ts`.
  *
- * Four buttons stay outside, each with its ground in `actionCoverage.ts`: a
- * device's signed secret decision, the window's own update hold, and the two
- * resets whose system confirmation only the person at the computer gives.
+ * These stay outside, each with its ground in `actionCoverage.ts`: a device's
+ * signed secret decision, the window's own update hold, the two resets whose
+ * system confirmation only the person at the computer gives, a yes that person
+ * gives another device, a shared card's link, which anyone who has it opens,
+ * and the live voice pick, kept only after its approval screen and test call.
  */
 
 /** The request a line sends: the channel's own argument list. */
@@ -162,6 +165,24 @@ function answerLinkRefusal(args: readonly unknown[]): string | null {
 
 const asName = (value: unknown) => String(value);
 
+type SwitchRow = { id: string; allowed: boolean };
+
+/** A list of services, each with its own switch, by the id its request takes. */
+function switchRows(current: unknown): Record<string, unknown> {
+  return {
+    rows: ((current as { rows?: SwitchRow[] }).rows ?? []).map(({ id, allowed }) => ({
+      id,
+      allowed,
+    })),
+  };
+}
+
+function switchRowReverse(value: Record<string, unknown>, before: Record<string, unknown>) {
+  const row = argAt(value, 0);
+  const was = (before.rows as SwitchRow[] | undefined)?.find((entry) => entry.id === row);
+  return was ? { args: [row, was.allowed] } : null;
+}
+
 /** Each saved sign-in a computer keeps, with the id its automatic switch takes. */
 function signInsValue(current: unknown): Record<string, unknown> {
   const view = current as {
@@ -290,6 +311,29 @@ export const wordsSettingsLines = {
     line: "Put off the update on the computer that holds the first mate, as its Update later does. args is [].",
     did: () => "put off the update on the first mate's computer",
   }),
+  "home-update-check": wordsLine("inf:home-update:check", {
+    area: "general",
+    current: "inf:home-update:status",
+    line: "Check for updates of the computer that holds the first mate, from the app controlling it, as its Check for updates does. args is [].",
+    did: () => "checked for updates of the first mate's computer",
+  }),
+  "home-update-channel": wordsLine("inf:home-update:channel", {
+    area: "general",
+    current: "inf:home-update:status",
+    line: 'Choose which releases the computer that holds the first mate updates to, which every computer then follows, as its Update channel does. args is ["stable" | "alpha"].',
+    readValue: (current) => ({ channel: (current as { channel?: string } | null)?.channel }),
+    reverse: (_value, before) =>
+      typeof before.channel === "string" ? { args: [before.channel] } : null,
+    did: (args) => `updates of the first mate's computer follow the ${asName(args[0])} releases`,
+  }),
+  "update-password-free-off": wordsLine("inf:update:password-free-off", {
+    area: "general",
+    current: "inf:update:status",
+    line: "Turn off updates with no password on this computer, as Turn off beside it does. args is []. Only the person at that computer can allow them again.",
+    did: () => "turned off updates with no password",
+    says: () =>
+      "This turns off updates with no password on this computer. Each update asks for its password until someone at that computer allows them again.",
+  }),
   "device-update-app": wordsLine("inf:devices:update-app", {
     area: "general",
     current: "inf:devices:list",
@@ -351,19 +395,8 @@ export const wordsSettingsLines = {
     area: "general",
     current: "inf:settings:web-search:get",
     line: "Choose where web searches go: turn one service on or off, as Settings' Web search list does. args is [row, true | false] with a row id from this action's current value.",
-    readValue: (current) => ({
-      rows: ((current as { rows?: { id: string; allowed: boolean }[] }).rows ?? []).map((row) => ({
-        id: row.id,
-        allowed: row.allowed,
-      })),
-    }),
-    reverse: (value, before) => {
-      const row = argAt(value, 0);
-      const was = (before.rows as { id: string; allowed: boolean }[] | undefined)?.find(
-        (entry) => entry.id === row,
-      );
-      return was ? { args: [row, was.allowed] } : null;
-    },
+    readValue: switchRows,
+    reverse: switchRowReverse,
     did: (args) =>
       `${args[1] === true ? "allowed" : "turned off"} web search through ${asName(args[0])}`,
   }),
@@ -374,6 +407,29 @@ export const wordsSettingsLines = {
     did: (args) => `removed the ${asName(args[0])} search service`,
     says: (value) =>
       `This removes the ${asName(argAt(value, 0))} search service and the key kept for it.`,
+  }),
+  "image-generation-set": wordsLine("inf:settings:image-generation:set", {
+    area: "general",
+    current: "inf:settings:image-generation:get",
+    line: "Choose which plan the crew makes pictures on: turn one on or off, as Settings' Image generation list does. Each picture's words go to that plan's company. args is [row, true | false] with a row id from this action's current value.",
+    readValue: switchRows,
+    reverse: switchRowReverse,
+    did: (args) =>
+      `${args[1] === true ? "allowed" : "turned off"} pictures through ${asName(args[0])}`,
+  }),
+  "hooks-change": wordsLine("inf:settings:hooks:change", {
+    area: "general",
+    current: "inf:settings:hooks:get",
+    line: 'Change the captain\'s own hooks, as Settings\' Hooks list does: args is [{kind: "enabled", enabled}] for the Hooks switch, [{kind: "on", id, fingerprint}] or [{kind: "off", id}] for one hook with its id and fingerprint from this value\'s hooks, [{kind: "write", hook: {event, matcher, command}}] to write one, which starts off, or [{kind: "unwrite", id}] to delete one from this value\'s written. A hook runs its command at every crewmate call it matches, so the captain\'s words must say which one, and give a written command whole.',
+    readValue: hooksValue,
+    reverse: (value, before) => {
+      const change = argAt(value, 0) as HooksChange | undefined;
+      return change?.kind === "enabled" && typeof before.enabled === "boolean"
+        ? { args: [{ kind: "enabled", enabled: before.enabled }] }
+        : null;
+    },
+    did: (args, _result, before) => hookDid(args[0] as HooksChange, before),
+    says: (value, current) => hookSays(argAt(value, 0) as HooksChange | undefined, current),
   }),
   "usage-connection-remove": wordsLine("inf:settings:usage-connection:remove", {
     area: "general",
@@ -796,4 +852,81 @@ function describeTool(tool: unknown): string {
     return `the address ${JSON.stringify(row.url)}${row.allowPlainHttp ? " (plain http allowed)" : ""}`;
   // i18n-exempt: an Activity line or a readback served to the first mate, written in the project's own language
   return "no tool";
+}
+
+/** Each hook by the id and fingerprint its request takes, with the command and files it runs. */
+function hooksValue(current: unknown): Record<string, unknown> {
+  const view = current as HooksView;
+  return {
+    enabled: view.enabled,
+    hooks: view.rows.map(({ hook, state }) => ({
+      id: hook.id,
+      fingerprint: hook.fingerprint,
+      event: hook.event,
+      matcher: hook.matcher,
+      command: hook.command,
+      files: hook.files.map((file) => file.path),
+      state: hook.notRun ? "not-run" : state,
+    })),
+    written: view.written.map(({ id, event, matcher, command }) => ({
+      id,
+      event,
+      matcher,
+      command,
+    })),
+  };
+}
+
+type HookShown = { event: string; matcher: string; command: string; files?: { path: string }[] };
+
+// i18n-exempt: readbacks and Activity lines served to the first mate, written in the project's own language
+const HOOK_WORDS = {
+  /** The whole command, when it runs and the files it names. */
+  runs: ({ event, matcher, command, files = [] }: HookShown) =>
+    `the command ${JSON.stringify(command)} ${event === "PreToolUse" ? "before" : "after"} every crewmate call${
+      matcher ? ` matching ${JSON.stringify(matcher)}` : ""
+    }${files.length > 0 ? `, with the files ${files.map((file) => file.path).join(", ")}` : ""}`,
+  none: "This names no change to your hooks.",
+  gone: "This names a hook that is gone or changed since it was read, so nothing would run.",
+  enable: "This turns Hooks on, so each hook you turned on runs at the crewmate calls it matches.",
+  disable: "This turns Hooks off, so none of your hooks runs at a crewmate call.",
+  write: (runs: string) => `This writes a hook, off until you turn it on, that runs ${runs}.`,
+  on: (runs: string) => `This runs ${runs}.`,
+  off: (runs: string) => `This stops running ${runs}.`,
+  unwrite: (runs: string) => `This deletes the hook you wrote, which runs ${runs}.`,
+  did: {
+    enable: "turned Hooks on",
+    disable: "turned Hooks off",
+    write: "wrote a hook",
+    on: "turned on a hook",
+    off: "turned off a hook",
+    unwrite: "deleted a hook",
+  },
+  that: (command: string) => ` that runs ${JSON.stringify(command)}`,
+};
+
+/** The row a change names. A hook to turn on is the one at that fingerprint, since the home refuses any other. */
+function hookNamed(change: HooksChange, current: unknown): HookShown | undefined {
+  const view = current as HooksView | null;
+  if (change.kind === "unwrite") return view?.written.find((hook) => hook.id === change.id);
+  if (change.kind === "write") return change.hook;
+  if (change.kind === "enabled") return undefined;
+  const row = view?.rows.find(({ hook }) => hook.id === change.id);
+  if (change.kind === "on")
+    return row?.hook.fingerprint === change.fingerprint ? row.hook : undefined;
+  return row?.approved ?? row?.hook;
+}
+
+function hookSays(change: HooksChange | undefined, current: unknown): string {
+  if (change === undefined) return HOOK_WORDS.none;
+  if (change.kind === "enabled") return change.enabled ? HOOK_WORDS.enable : HOOK_WORDS.disable;
+  const hook = hookNamed(change, current);
+  return hook ? HOOK_WORDS[change.kind](HOOK_WORDS.runs(hook)) : HOOK_WORDS.gone;
+}
+
+function hookDid(change: HooksChange, before: unknown): string {
+  if (change.kind === "enabled")
+    return change.enabled ? HOOK_WORDS.did.enable : HOOK_WORDS.did.disable;
+  const hook = hookNamed(change, before);
+  return `${HOOK_WORDS.did[change.kind]}${hook ? HOOK_WORDS.that(hook.command) : ""}`;
 }

@@ -49,6 +49,7 @@
     "src/panels/activity/feedRows.ts",
     "src/renderer/src/cards/recordFooter.ts",
     "src/renderer/src/cards/cardFileWords.ts",
+    "src/renderer/src/cards/taskTimeWords.ts",
     "src/renderer/src/plugins/reads/executor.ts",
     "src/renderer/src/cards/cardGeometry.ts",
     "src/renderer/src/cards/cardKeys.ts",
@@ -93,6 +94,7 @@
     "src/renderer/src/character/crew/crewmate.ts",
     "src/renderer/src/character/crew/constellation.ts",
     "src/renderer/src/character/crew/orbit.ts",
+    "src/renderer/src/character/crew/orbitFrame.ts",
     "src/renderer/src/character/crew/orbitPaths.ts",
     "src/renderer/src/character/crew/companions.ts",
     "src/renderer/src/character/crew/programs.ts",
@@ -159,6 +161,7 @@
     // Numbers the e2e specs read from their owner: the frame watchdog's pace
     // and misses, and the knowledge graph's camera steps.
     "src/renderer/src/plugins/frames/frameController.ts",
+    "src/renderer/src/plugins/frames/frameAnswerValues.ts",
     "src/renderer/src/plugins/frames/frameHatsAsk.ts",
     "src/renderer/src/app/draftSync.ts",
     "src/renderer/src/plugins/frames/frameLink.ts",

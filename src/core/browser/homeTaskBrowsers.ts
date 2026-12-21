@@ -1,6 +1,7 @@
 import { join } from "node:path";
+import { browserRulesOf } from "@shared/browserRules";
 import type { FmEvent } from "@shared/events";
-import type { ManagedPolicy } from "@shared/managedPolicy";
+import { browserRuleValues, type ManagedPolicy } from "@shared/managedPolicy";
 import { canOpenAgain } from "@shared/taskBrowser";
 import { AxiChannel } from "../axi/channel";
 import type { DevicePairing } from "../devices/pairing";
@@ -17,6 +18,7 @@ import {
 import type { ShellGroups } from "../placed/shellGroups";
 import type { TaskService } from "../tasks/taskService";
 import type { OrgTelemetry } from "../usageReport/orgTelemetry";
+import { computerSizeStandIn, taskBrowserLimit, thisComputerSize } from "./browserLimit";
 import { browserLookup } from "./connectionGuard";
 import { keptPagesIn } from "./keptPages";
 import { PageStarts } from "./pageStarts";
@@ -73,8 +75,12 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
   const privateSites = new PrivateSites(paths.privateSitesFile);
   const localBrowsers = new TaskBrowsers({
     host: host.browser,
+    max: taskBrowserLimit(
+      computerSizeStandIn(process.env, host.app.packaged) ?? thisComputerSize(),
+    ),
     disabled: () => options.policy().disableBrowser === true,
     installedOnly: () => options.policy().disableBuiltInBrowserEngine === true,
+    rules: () => browserRulesOf(options.policy()),
     ...browserLookup(host.app.packaged),
     ...(host.loopbackRelay ? { relay: host.loopbackRelay } : {}),
     evidenceDir: (taskId) => crewmateEvidenceDir(paths, taskId),
@@ -139,6 +145,7 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
         .map((device) => device.id),
     privateSites,
     installedOnly: () => options.policy().disableBuiltInBrowserEngine === true,
+    browserRules: () => browserRuleValues(options.policy()),
     note: (taskId, text) => tasks.note(taskId, text, { news: true }),
     onChange: (taskId) => broadcastEvent({ type: "task_browser", taskId }),
     onReturned: (taskId, returned) => cardStack()?.cardActions.browserReturned(taskId, returned),

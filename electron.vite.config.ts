@@ -7,6 +7,7 @@ import { buildFseventsdRestartHelper, buildLoadSupervisor } from "./scripts/buil
 import { BUNDLED_PACKAGES, bundledPackagesPlugin } from "./scripts/bundled-packages";
 import { frameLibPlugin } from "./scripts/frame-lib";
 import { writeCompiledMessages } from "./scripts/generate-messages";
+import { minifyMainPlugin } from "./scripts/minify-main";
 import { contractChangeFiles } from "./src/core/connection/contractChanges";
 import { contractRevisionFiles } from "./src/core/prompts/contractVersion";
 import { PRODUCTION_CSP } from "./src/shared/csp";
@@ -124,6 +125,7 @@ export default defineConfig({
       bundledPackagesPlugin(__dirname),
       frameLibPlugin(__dirname, resolve(__dirname, "out/frame-lib")),
       asciiSourcePlugin(),
+      minifyMainPlugin(),
     ],
   },
   preload: {
@@ -159,17 +161,13 @@ export default defineConfig({
     },
     build: {
       outDir: "out/renderer",
-      // Keep the audio capture worklet a real emitted file rather than an
-      // inlined data: URL: audioWorklet.addModule() must load it from
-      // 'self', and a data: URL is blocked by the packaged renderer's
-      // script-src CSP (a verified gotcha).
-      // The design system's fonts are real files too: a small one would
-      // inline as a data: URL, which the page's font-src (`'self'` and the
-      // frame scheme) refuses, in the web view's browser as in the window.
-      assetsInlineLimit: (filePath: string) =>
-        filePath.includes("captureWorklet") || /\.(woff2?|ttf|otf)$/.test(filePath)
-          ? false
-          : undefined,
+      // Keep every asset a real emitted file, never an inlined data: URL:
+      // the packaged renderer's CSP refuses data: for scripts, fonts and
+      // fetches, so the audio capture worklet would not load and a typeface
+      // under Vite's 4 KiB default, such as a 2 KB JetBrains Mono subset,
+      // would fall back to another face. The dev server serves files, so
+      // only a built window shows this.
+      assetsInlineLimit: 0,
       rollupOptions: {
         // The log page is a page of its own (docs/web-view.md, "The log page"), served at /log by the web view.
         input: {

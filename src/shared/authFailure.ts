@@ -117,6 +117,10 @@ export type CutOffClass = (typeof CUT_OFF_CLASSES)[number];
  * model and not the account: a Claude credits-only model whose usage credits
  * are spent while the plan may have room, or a free model whose free limit is
  * spent, which `freeLimit` marks so no words call it paid usage.
+ * `limit` rides such a `model` when what is spent is a limit the model
+ * shares with a group of the account's models, named as the provider names
+ * the group (an Antigravity usage report's "Claude and GPT models"), not
+ * usage credits.
  * `credits` rides a `refused` the provider gave because this sign-in has too
  * few usage credits for what it sent, not because it declines the sign-in.
  */
@@ -124,6 +128,7 @@ export type CutOff = {
   class: CutOffClass;
   resetsAt?: number;
   model?: string;
+  limit?: string;
   credits?: true;
   freeLimit?: true;
 };

@@ -41,6 +41,7 @@ import { QUIET_CARD_MS } from "../orchestrator/crewWatch";
 import { RESTART_REPLAY_NOTE, renderWake } from "../orchestrator/wakes";
 import { crewmatePlacedDir } from "../paths";
 import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
+import { crewmateComputersNote } from "../pi/piResources";
 import { answeredReadText } from "../session/openReads";
 import { createOrgTelemetry } from "../usageReport/createOrgTelemetry";
 import type { OrgTelemetry } from "../usageReport/orgTelemetry";
@@ -523,19 +524,28 @@ describe("a task that runs on a computer that runs work", () => {
             return copies;
           })
           .toBeGreaterThan(before);
+        // The crewmate carried on after the restart answers in words and ends its turn.
+        claude.answer({ text: "Picked the background check up again." });
         await at.restartComputer();
         await at.inReach(taskId);
+        // continuation-cut.md: the restart cut the turn the crewmate carried
+        // on by itself, as the home's own quit cuts one, so the home ends it
+        // with no failure and carries the crewmate on.
+        // Its computer reopened, so the conversation there may have started
+        // over or folded: the computers paragraph rides the turn again.
+        await claude.receivedInput(
+          `${renderWake({ facts: { kind: "turn-resumed", stopped: "quit" } })}\n\n${crewmateComputersNote(
+            { here: "Builder", workers: [{ name: "Builder", sameComputer: true }] },
+          )}`,
+        );
+        await expect
+          .poll(() => home.tasks.get(taskId)?.outcome)
+          .toBe("Picked the background check up again.");
         if (check === "home-turn") {
-          await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("idle");
-          const failure = home.wakes.find((wake) => wake.facts?.kind === "turn-failed");
-          const computer = at
-            .pairing()
-            .list()
-            .find((device) => device.id === at.deviceId);
-          expect(computer).toBeDefined();
-          expect(failure?.facts).toMatchObject({
-            error: `${computer?.name} quit before this turn finished.`,
-          });
+          expect(home.tasks.timeline(taskId).some((event) => event.kind === "failed")).toBe(false);
+          expect(home.events.some((event) => event.type === "turn_failed")).toBe(false);
+          expect(home.wakes.map((wake) => wake.facts?.kind)).not.toContain("turn-failed");
+          expect(JSON.stringify(home.wakes)).not.toContain("quit before this turn finished");
         } else {
           await expect
             .poll(async () => {
@@ -640,12 +650,17 @@ describe("a task that runs on a computer that runs work", () => {
         // for the new instructions, and the home heard it.
         await expect.poll(() => opens.length).toBeGreaterThan(1);
         await expect.poll(() => home.tasks.get(taskId)?.sessionFile).not.toBe(earlier);
-        const renewal = { from: earlier, changed: ["prompt" as const] };
+        // Only the words moved: the restart names that, never an update it cannot show.
+        const renewal = {
+          from: earlier,
+          changed: ["prompt" as const],
+          parts: { words: true as const },
+        };
         expect(
           home.tasks
             .timeline(taskId)
             .filter(
-              (event) => event.kind === "note" && event.text === crewmateRenewedNote(renewal),
+              (event) => event.kind === "note" && event.text === crewmateRenewedNote(renewal).text,
             ),
         ).toHaveLength(1);
         const asked = claude.served().length;

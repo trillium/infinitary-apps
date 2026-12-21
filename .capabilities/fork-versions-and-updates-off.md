@@ -1,6 +1,6 @@
 # Fork versions and builds that take no upstream updates
 
-- Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
+- Status: kept (compared with upstream main a5f3b9c006 and release v0.8.19 ac237236f)
 - Commits: `84cfc881d` `8c330ad11` `a95e6a372` `86c2f4525` `1e4dfc412` `ad561c5df` `329504838` `5cb593bda` `b648b8c8d` `34fe4f833` `e82e24107` `bba004957` `87faa4553` `4b057fe56` `11e8f7a85`
 - Upstream change: none
 
@@ -22,8 +22,14 @@ a02c8153b also carries a formatting change to tests/app-switch.test.ts; it is na
 
 ## Checked against upstream
 
-Upstream has no commit touching src/core/update or scripts/rebuild.sh since the sync point; its release.yml changes (cf92de2a1, 4d28adedc, 9a9ad14e5, 39ee5548d, 86238d130, 7d0baf1fa) are CI lane changes. Upstream's batch rebuild notes are a different feature that shares the word.
+Upstream main a5f3b9c006 and v0.8.19 have no build stamped to take no updates. Upstream now changes the update code often; these commits touch it since the sync point: ee9e59014, e68bc2811, b0c4dc335, d16730443, 6e22b896a, 6f97284da, f4f5bad5e, 02db77c32, bfeb7de72, 44ee6ca1e, 202e491df, 4ff065a5c, 993450082, bfa628bf0 and dd828f870. Each route they add stays closed to a fork build, read from the code at that commit:
+
+- The app's own update, with its AppImage, Homebrew and Windows routes that follow the home's version (993450082) and the Ubuntu and Fedora packages that update with one yes (bfeb7de72), stops at the stamp check in `createInstalledUpdateChecker` (updateChecker.ts), before any feed is read; electronHost.ts keeps the Mac driver from starting.
+- The published builds a home sends another computer, the Windows zip included (44ee6ca1e), go through `publishedBuildsFor`, which answers none for a stamped build whatever the system. So a fork home updates no Windows PC: the fork makes no Windows build of its own to send.
+- A joined Ubuntu or Fedora package computer (`packageSelfUpdate`, src/core/helper) does not read the stamp. It installs only its home's exact version, and a fork version is in no published feed, so it refuses.
+
+Upstream's batch rebuild notes are a different feature that shares the word. Its release.yml changes (cf92de2a1, 4d28adedc, 9a9ad14e5, 39ee5548d, 86238d130, 7d0baf1fa) are CI lane changes.
 
 ## For the merge
 
-Keep. Upstream main since the recorded sync point adds a Windows zip to the published builds (`PublishedWant` gains `windows`); keep `publishedBuildsFor`'s stamp check and route any new published kind through it. The fork's squashed catch-up a80307f93 already carries release.yml changes cf92de2a1, 4d28adedc, 39ee5548d and 9a9ad14e5 (their added lines are present). Still outstanding are 86238d130 (3 of 6 added release.yml lines present) and 7d0baf1fa (none present); take them at the merge and keep the fork's version gate.
+Keep. Keep `publishedBuildsFor`'s stamp check and route any new published kind through it, and read each new update commit of upstream's for a route that starts before the stamp check in `createInstalledUpdateChecker`. In release.yml take upstream's lanes and keep the fork's version gate.

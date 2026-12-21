@@ -53,6 +53,8 @@ const BODY = `
     <img id="n2" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="Two" src="${shot("Two")}">
     <img id="n3" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="Three" src="${shot("Three")}">
   </figure>
+  <table id="plain"><tr><th>Check</th></tr><tr><td>Unit</td></tr></table>
+  <table id="own" style="empty-cells:show"><tr><th>Check</th></tr><tr><td>Unit</td></tr></table>
   <h3 id="checked">Checked</h3>
   <p id="tail">${WORDS}</p>
   <ul id="list"><li>${WORDS}</li><li>${WORDS}</li></ul>
@@ -172,6 +174,18 @@ test("a stamped body lays out at the Mac width with phone words and pictures at 
   const page = await inFrame(() => document.documentElement.scrollWidth, null);
   expect(page).toBeGreaterThanOrEqual(2 * SHOT_WIDTH);
   expect(page).toBeGreaterThan(PHONE_WIDTH);
+});
+
+// A card table with no style of its own scrolls in its own box (CARD_TABLE_STYLE); on a canvas the
+// page pans instead, so it draws as one the author styled, which that rule leaves alone.
+test("a table with no style of its own keeps its own width in a canvas", async () => {
+  for (const pictures of ["own", "mac"] as const) {
+    await mounted({ ...STAMP, pictures });
+    const plain = await rect("plain");
+    const own = await rect("own");
+    expect(plain.width, pictures).toBeGreaterThan(0);
+    expect(plain, pictures).toMatchObject({ width: own.width, height: own.height });
+  }
 });
 
 test("text mac keeps the Mac's measure and pictures mac keeps its picture cap", async () => {

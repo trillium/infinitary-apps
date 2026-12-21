@@ -1,12 +1,12 @@
 # The captain's typed words run the Settings acts their click runs
 
-- Status: kept (upstream main 7fdd090c2 and release v0.8.17 have no words tier in the action catalog)
+- Status: kept (compared with upstream main a5f3b9c006 and release v0.8.19 ac237236f, which have no words tier in the action catalog)
 - Commits: `e8d718ea1` `cd9deab33`
 - Upstream change: none
 
 ## What
 
-`app_change` takes `from`: the captain's turn, a card's id, `crewmate-tab`, or `standing` with a task. The host checks the citation with the rule `heardDirection` uses and reads the cited message's `through` mark: a window, a paired view or the phone and the `command` door pass; `connector:<name>` passes only for a service that holds every consent kind the act's click needs (`app`, `danger` for a destructive or permanent act, and the act's own kind such as `integration` or `install`). A passing citation runs the lines the catalog marks `hands` and `yours` that are the captain's to run. Without one, a `hands` line still offers its card and a `yours` line refuses naming `from`. A card's close, a merge, plugin consent and recovery stay the captain's click.
+`app_change` takes `from`: the captain's turn, a card's id, `crewmate-tab`, or `standing` with a task. The host checks the citation with the rule `heardDirection` uses and reads the cited message's `through` mark: a window, a paired view or the phone and the `command` door pass; `connector:<name>` passes only for a service that holds every consent kind the act's click needs (`app`, `danger` for a destructive or permanent act, and the act's own kind such as `integration` or `install`). A passing citation runs the lines the catalog marks `hands` and `yours` that are the captain's to run. Without one, a `hands` line still offers its card and a `yours` line refuses naming `from`. A card's close, a merge, plugin consent and recovery stay the captain's click. Words spoken on a call (upstream's live voice) are a transcript, so citing that turn runs nothing and says to offer the card.
 
 A sign-in, key or joining link never goes through the first mate: its card's own arrival opens in the window, the provider's page or the exact field, and so does any hands line with no change of its own. An act marked destructive or permanent first returns host-written readback words and an id; it runs only on a later call that cites a typed message newer than the readback.
 
@@ -24,8 +24,10 @@ It edits files shared with upstream: src/shared/holds.ts (`HoldOverride.origin`)
 
 ## Checked against upstream
 
-Upstream main 7fdd090c2 and release v0.8.17 have tiers `asked`, `own-words`, `hands`, `yours` and `judgment` and no citation of a captain message by a crewmate or first mate for a `hands` or `yours` line.
+Upstream main a5f3b9c006 and release v0.8.19 have tiers `asked`, `own-words`, `hands`, `yours` and `judgment` and no citation of a captain message by a crewmate or first mate for a `hands` or `yours` line.
 
 ## For the merge
 
-Keep. In `actionRefusal` keep upstream's tiers and the fork's `actor.words` branch; a line upstream adds as `hands` or `yours` takes words with no further edit unless it is a credential, link or key (add it to `WORDS_ARRIVAL_ONLY`) or a consent only the click gives (`WORDS_STAY_YOURS`).
+Keep. Upstream reads who asked at each action (`authority()` on the first mate's tools) rather than once for the turn; `citedWordsForAct` takes that reading, and only what the citation itself needs (`throughs`, `askId`, `place`, `servedPlace`, `seq`) stays on the turn. In `actionRefusal` keep upstream's tiers and the fork's `actor.words` branch; a line upstream adds as `hands` or `yours` takes words with no further edit unless it is a credential, link or key (add it to `WORDS_ARRIVAL_ONLY`) or a consent only the click gives (`WORDS_STAY_YOURS`).
+
+The General row `words-act-like-clicks` has its place in `src/shared/settingsPlaces.ts`, which upstream's tests/settings-place-coverage.test.ts asks of every Settings row.

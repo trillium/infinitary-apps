@@ -365,7 +365,7 @@ describe("infinitary-axi", () => {
     expect(answer(read.stdout)).toMatchObject({ value: { key, title: "Tidy axi-read" } });
     const malformed = await run(["api", "inf:tasks:detail"]);
     expect(malformed.exitCode).toBe(2);
-    expect(malformed.stdout).toContain("inf:tasks:detail takes 1 argument, 0 given");
+    expect(malformed.stdout).toContain("inf:tasks:detail takes 1 to 2 arguments, 0 given");
     // Nothing that stays the window's, such as Secrets, is listed.
     const listed = answer((await run(["api", "list"])).stdout) as {
       channels: { channel: string }[];
@@ -742,7 +742,7 @@ describe("infinitary-axi", () => {
     });
     const malformed = await http("POST", COMMAND_PATH, { channel: "inf:tasks:detail" });
     expect(malformed.status).toBe(400);
-    expect(malformed.body.error).toContain("inf:tasks:detail takes 1 argument, 0 given");
+    expect(malformed.body.error).toContain("inf:tasks:detail takes 1 to 2 arguments, 0 given");
 
     // What the command does not reach, such as what only a window asks, is never sent on.
     sent.length = 0;

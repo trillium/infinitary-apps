@@ -19,7 +19,8 @@ import {
   type TaskPolicyEdits,
 } from "@shared/taskPolicies";
 import type { DropEffects } from "@shared/tasks";
-import { savedTaskTitle } from "@shared/taskTitle";
+import type { TaskTime } from "@shared/taskTime";
+import { savedShortTitle, savedTaskTitle, shortTitleRefusal } from "@shared/taskTitle";
 import type { RepetitionNotice, ToolObservation } from "@shared/toolCompletion";
 import type { BriefPart, SpawnIntent } from "../orchestrator/intentBrief";
 import { isHostRaisedShape } from "../storage/changeStore";
@@ -40,6 +41,7 @@ import type {
   TaskRetentionFields,
   TaskStartPolicy,
   TaskStatus,
+  TreeCounts,
 } from "../storage/taskRecords";
 import {
   REFERENCE_SHAPE_FIELDS,
@@ -57,6 +59,8 @@ import {
 import { compactBrief, expandBrief, reportHash } from "./briefReceipt";
 import { admitUnderParent, type ContainerLoop, reopenHeldContainers } from "./containerParents";
 import { CrewFilings, type FileFollowupInput, type FileFollowupResult } from "./crewFilings";
+import { GateAllowances } from "./gateAllowances";
+import { type KeptLoadRun, keepLoadRuns } from "./keptLoadRuns";
 import { ListedTasks } from "./listedTasks";
 import {
   joinWithRepositories,
@@ -233,6 +237,12 @@ export type UpdateTaskPatch = {
    */
   runsOn?: { ask: string | null; words: string };
   title?: string;
+  /**
+   * A new short title; empty clears it. A new title without one clears the
+   * saved one too, as it named the old title (docs/task-record.md, "A
+   * task's short title").
+   */
+  shortTitle?: string;
   goal?: string | null;
   priority?: number;
   startPolicy?: TaskStartPolicy;
@@ -244,6 +254,8 @@ export type CreateTaskInput = {
   id: string;
   kind?: TaskKind;
   title: string;
+  /** Its author's short title, already let through `shortTitleRefusal`. */
+  shortTitle?: string | null;
   prompt: string;
   goal?: string | null;
   intent?: SpawnIntent | null;
@@ -321,6 +333,8 @@ export class TaskService {
   readonly placement: TaskPlacement;
   /** The change, its validation, write asks and required actions (taskDeliveries.ts). */
   readonly delivery: TaskDeliveries;
+  /** The captain's yes that lets one stopped call run once (gateAllowances.ts). */
+  readonly gateAllowances: GateAllowances;
   /** A crewmate's turns: activity, reports, steers and replies (taskTurns.ts). */
   readonly turns: TaskTurns;
   /** Recorded sessions and specifications, import, discards and the purge (taskArchive.ts). */
@@ -343,6 +357,7 @@ export class TaskService {
     this.capture = new TaskCapture(this.writer, this);
     this.placement = new TaskPlacement(this.writer);
     this.delivery = new TaskDeliveries(this.writer, this);
+    this.gateAllowances = new GateAllowances(this.writer);
     this.turns = new TaskTurns(this.writer, this);
     this.archive = new TaskArchive(this.writer, this);
     this.closes = new RecordCloses(this.writer, this);
@@ -382,6 +397,11 @@ export class TaskService {
     new TaskRepetitionStore(this.writer.db).consume(id, event, enqueue);
   }
 
+  /** A stream's completions before `sequence` were lost on their way here (`TaskRepetitionStore.resume`). */
+  resumeObservations(id: string, stream: string, sequence: number): void {
+    new TaskRepetitionStore(this.writer.db).resume(id, stream, sequence);
+  }
+
   /** Publish derived host facts without rewriting activity or its idle clock. */
   refreshPresentation(taskIds: readonly string[]): void {
     this.writer.write(() => {
@@ -417,6 +437,8 @@ export class TaskService {
       blocksIn: new Map(),
       activeWaiters: new Map(),
       facts: new Map(),
+      attributions: new Map(),
+      originEvents: new Map(),
     };
     try {
       return run();
@@ -561,6 +583,11 @@ export class TaskService {
     return this.writer.store.countActiveByDevice();
   }
 
+  /** Where each running crewmate turn runs: a device id, or null on this computer (`TaskRecords.workingDevices`). */
+  workingDevices(): (string | null)[] {
+    return this.writer.store.workingDevices();
+  }
+
   /** How many active independent reviews each computer holds, counted without composing task records. */
   activeReviewCountsByDevice(): Map<string, number> {
     return this.writer.store.countActiveReviewsByDevice();
@@ -674,6 +701,11 @@ export class TaskService {
   /** How many children each of these parents has, and how many of them closed. */
   childCounts(parentIds: readonly string[]): Map<string, PartCounts> {
     return this.writer.store.childCounts(parentIds);
+  }
+
+  /** Every task under each of these parents at any depth, for a parent whose parts have parts. */
+  treeCounts(parentIds: readonly string[]): Map<string, TreeCounts> {
+    return this.writer.store.treeCounts(parentIds);
   }
 
   timeline(id: string): TaskEvent[] {
@@ -935,6 +967,7 @@ export class TaskService {
         // The last guard (docs/task-record.md, "A task's title"): a title
         // past its room that reaches the row is the host's own.
         title: savedTaskTitle(input.title),
+        shortTitle: savedRoomyShortTitle(input.shortTitle),
         goal: input.goal ?? input.intent?.goal ?? null,
         intent: input.intent ?? null,
         prompt: input.prompt,
@@ -1234,6 +1267,11 @@ export class TaskService {
     this.filings.noteProgress(...args);
   }
 
+  /** One action gate verdict onto the task's timeline (`crewFilings.ts`). */
+  noteActionVerdict(...args: Parameters<CrewFilings["noteActionVerdict"]>): void {
+    this.filings.noteActionVerdict(...args);
+  }
+
   /** A follow-up the crewmate found (`crewFilings.ts`). */
   fileFollowup(input: FileFollowupInput): FileFollowupResult {
     return this.filings.fileFollowup(input);
@@ -1372,6 +1410,23 @@ export class TaskService {
     run();
   }
 
+  /**
+   * Keeps declared heavy runs that left their lines on their tasks, each
+   * once (`keptLoadRuns.ts`); answers the ids its sender may stop sending.
+   */
+  keepLoadRuns(runs: readonly { taskId: string; run: KeptLoadRun }[]): string[] {
+    return keepLoadRuns(this.writer, runs);
+  }
+
+  /**
+   * How a close reads the task's time to keep its totals (docs/task-record.md,
+   * "A finished task's time, kept"): the read its Timeline tab draws, which
+   * needs owners built after this service.
+   */
+  keepTimeAtClose(read: (record: TaskRecord) => TaskTime): void {
+    this.writer.timeAtClose = read;
+  }
+
   /** Close the record (`recordCloses.ts`). */
   close(id: string, input: CloseInput): void {
     this.closes.close(id, input);
@@ -1403,4 +1458,14 @@ export class TaskService {
     }
     return this.projects.scratch();
   }
+}
+
+/**
+ * The last guard on a short title (docs/task-record.md, "A task's short
+ * title"): its authors refuse one past its room, so one that reaches the row
+ * anyway is saved as none rather than cut.
+ */
+export function savedRoomyShortTitle(shortTitle: string | null | undefined): string | null {
+  const saved = savedShortTitle(shortTitle);
+  return saved && !shortTitleRefusal(saved) ? saved : null;
 }

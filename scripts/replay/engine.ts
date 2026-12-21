@@ -33,6 +33,7 @@
 
 import { isolatedWorkspace, unplayedProgram, wireIsolatedHost } from "./isolatedHost.ts";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -102,6 +103,7 @@ import {
   stringColumn,
   type TableRow,
 } from "../recorded-tables.ts";
+import { type PlayedTool, playedTools } from "./commandCalls.ts";
 import { CrewPlayback } from "./crew.ts";
 import { ReplayIds } from "./ids.ts";
 import {
@@ -281,7 +283,8 @@ export type SessionReport = {
  * installer or knowledge store either: `personalize`, `install_plugin` and
  * the knowledge pair answer as recorded too, and so does the integrations
  * pair, which reaches GitHub through the captain's sign-in. `check_pr_ci` is
- * retired and answers as recorded for the same reason.
+ * retired and answers as recorded for the same reason. No call is live in a
+ * replay, so `say_on_call` answers as recorded too.
  */
 const RECORDED_ANSWER_TOOLS = new Set([
   "crew_status",
@@ -302,6 +305,7 @@ const RECORDED_ANSWER_TOOLS = new Set([
   "integrations",
   "use_integration",
   "ask_secret",
+  "say_on_call",
 ]);
 
 /** The first mate's emote tool, retired when its emote became a mark in its words. */
@@ -413,6 +417,8 @@ class Replay {
   private readonly settings = new SettingsStore(this.db);
   private supervisor!: CrewSupervisor;
   private firstmate!: FirstmateAgent;
+  /** The prompt the replayed first mate was served: its commands' list is part of it. */
+  private firstmatePromptSha: string | undefined;
   /**
    * The wakes the whose-turn rule escalated this run (S7c). The rule's
    * `captain` verdict IS the escalation now - the retired session's
@@ -482,7 +488,10 @@ class Replay {
     recordedAnswer: (args, ids) => this.recordedAnswer(args, ids),
   });
 
-  constructor(private readonly sources: ReplaySources) {}
+  constructor(
+    private readonly sources: ReplaySources,
+    private readonly firstmateCommands: boolean,
+  ) {}
 
   async run(): Promise<SessionReport> {
     this.load();
@@ -549,8 +558,11 @@ class Replay {
     const sessions: SessionFactory = {
       backend: "pi",
       controlProfile: PI_CONTROL_PROFILE,
-      open: async (spec) =>
-        spec.builtins === "coding" ? this.crewPlayback.open(spec) : this.firstmateSession(spec.tools),
+      open: async (spec) => {
+        if (spec.builtins === "coding") return this.crewPlayback.open(spec);
+        this.firstmatePromptSha = sha(spec.instructions.base);
+        return this.firstmateSession(spec.tools);
+      },
     };
     const cardStore = new CardStore(this.db);
     const crewOptions: ConstructorParameters<typeof CrewSupervisor>[0] = {
@@ -606,6 +618,7 @@ class Replay {
       // services.ts wires it, so the duplicate metric counts it.
       flagDuplicate: (input) => this.supervisor.flagDuplicate(input),
       seats: { pi: sessions },
+      appToolCommands: () => this.firstmateCommands,
     };
     const host = wireIsolatedHost(crewOptions, seatOptions);
     this.supervisor = host.supervisor;
@@ -694,7 +707,7 @@ class Replay {
   }
 
   private firstmateSession(served: readonly BoundTool[]): ModelSession {
-    const tools = new Map(served.map((tool) => [tool.name, tool]));
+    const tools = playedTools(served);
     const listeners = new Set<(event: SessionEvent) => void>();
     this.streamFirstmate = (text) => {
       const event: SessionEvent = { type: "assistant_delta", taskId: FIRSTMATE_SESSION_ID, text };
@@ -731,10 +744,22 @@ class Replay {
       prompt: async (text) => {
         streaming = true;
         this.inflight += 1;
+        // The recorded model read each input it played, as a live session
+        // says: the host takes the captain's authority only from messages the
+        // turn read (docs/task-capture.md, "Mechanics").
+        const read = (input: string) => {
+          const event: SessionEvent = {
+            type: "input_read",
+            textSha256: createHash("sha256").update(input).digest("hex"),
+          };
+          for (const listener of listeners) listener(event);
+        };
         try {
+          read(text);
           endTurn(await this.onFirstmatePrompt(text, tools));
           while (this.pendingCaptainSteers.length > 0) {
             const steer = this.pendingCaptainSteers.shift() as string;
+            read(steer);
             endTurn(await this.onFirstmatePrompt(steer, tools));
           }
         } finally {
@@ -860,7 +885,7 @@ class Replay {
 
   private async onFirstmatePrompt(
     text: string,
-    tools: Map<string, BoundTool>,
+    tools: Map<string, PlayedTool>,
   ): Promise<{ text: string; failed: boolean; error: string | null }> {
     const parts = firstmatePromptParts(text);
     if (parts.user !== null) {
@@ -987,7 +1012,7 @@ class Replay {
 
   private async playCalls(
     calls: RecordedCall[],
-    tools: Map<string, BoundTool>,
+    tools: Map<string, PlayedTool>,
   ): Promise<PlayedTurn> {
     const played: PlayedTurn = { cardsShown: [], actions: 0, spawned: false, delivery: [] };
     for (const call of calls) {
@@ -1045,12 +1070,24 @@ class Replay {
         if (SPAWN_TOOLS.has(call.name) && recorded) {
           this.pendingSpawnAlias = taskIdFromSpawnResult(recorded.text);
         }
+        const attempt = async (): Promise<[string, boolean]> => {
+          try {
+            return [(await tool.run(args)).text, false];
+          } catch (caught) {
+            return [caught instanceof Error ? caught.message : String(caught), true];
+          }
+        };
         try {
-          text = (await tool.run(args)).text;
-          isError = false;
-        } catch (caught) {
-          text = caught instanceof Error ? caught.message : String(caught);
-          isError = true;
+          [text, isError] = await attempt();
+          // A recorded call that left its source to a turn holding the
+          // captain's message beside another source is refused today
+          // (docs/task-capture.md, "Mechanics"); the live model names the
+          // message the refusal lists and calls again, so the replay does too.
+          const listed = isError && args.ask_id === undefined ? refusedMessage(text) : undefined;
+          if (listed) {
+            args.ask_id = listed;
+            [text, isError] = await attempt();
+          }
         } finally {
           if (SPAWN_TOOLS.has(call.name)) this.pendingSpawnAlias = null;
         }
@@ -1475,7 +1512,7 @@ class Replay {
       session: this.sources.name,
       window: window ? { from: iso(window.from), to: iso(window.to) } : null,
       provenance: {
-        firstmate_prompt_sha: sha(buildFirstmateSystemPrompt()),
+        firstmate_prompt_sha: this.firstmatePromptSha ?? sha(buildFirstmateSystemPrompt()),
         crewmate_prompt_sha: sha(buildCrewmateSystemPrompt()),
       },
       fidelity: { ...this.fidelity, missing_tools: [...this.fidelity.missing_tools].sort() },
@@ -1542,6 +1579,19 @@ class Replay {
   }
 }
 
-export async function replaySession(sources: ReplaySources): Promise<SessionReport> {
-  return new Replay(sources).run();
+/** The newest captain message a refusal for leaving the source to the turn lists. */
+function refusedMessage(text: string): string | undefined {
+  if (!text.includes("name the one this action answers")) return undefined;
+  return [...text.matchAll(/the captain's message (\w+) \(ask_id\)/g)].at(-1)?.[1];
+}
+
+/**
+ * `firstmateCommands` serves the first mate its tools as commands (docs/axi-commands.md, "The first
+ * mate's commands"), and its recorded calls play as those commands' lines.
+ */
+export async function replaySession(
+  sources: ReplaySources,
+  firstmateCommands = false,
+): Promise<SessionReport> {
+  return new Replay(sources, firstmateCommands).run();
 }

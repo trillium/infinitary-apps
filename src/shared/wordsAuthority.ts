@@ -124,6 +124,8 @@ export const WORDS_DANGER: ReadonlySet<string> = new Set([
   "allowance-reader-set",
   "allowance-reader-check",
   "connector-remove",
+  "update-password-free-off",
+  "hooks-change",
 ]);
 
 /** What a readback says for a line with no card of its own to read from. */

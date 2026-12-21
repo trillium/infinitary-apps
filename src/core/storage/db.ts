@@ -15,9 +15,13 @@ import {
 import { addOriginalCaptainText } from "./correctionMigrations";
 import { addCrewResponses } from "./inboxMigrations";
 import { migrateChanges } from "./migrateChanges";
-import { addHousekeepingIndexes, guardStableWriteAsks, MIGRATIONS } from "./migrations";
+import {
+  addHousekeepingIndexes,
+  addPluginKind,
+  guardStableWriteAsks,
+  MIGRATIONS,
+} from "./migrations";
 import { stampPlanChainTicks } from "./planChainTicks";
-import { addPluginKind } from "./pluginKindMigration";
 import { privateCopy } from "./privateCopy";
 import { createQueryIndexes, markDeferredQueryIndexes } from "./queryIndexes";
 import { moveReleaseWaitsToTags } from "./releaseWaitMigration";

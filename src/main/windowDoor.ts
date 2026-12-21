@@ -21,7 +21,7 @@ import { createKeyIdentity } from "@core/devices/identity";
 import { INFINITARY_COMMAND } from "@core/integrations/commandWords";
 import type { ShellGroup } from "@core/placed/shellGroups";
 import type { ViewWindows } from "@core/viewWindows";
-import { windowRunChannels } from "@core/windowRunChannels";
+import type { windowRunChannels } from "@core/windowRunChannels";
 import {
   COMMAND_RELAY_WORDS,
   type CommandRelayAnswer,
@@ -31,6 +31,8 @@ import { COMMAND_PATH } from "@shared/connection";
 import type { WindowRunAnswer, WindowRunAsk } from "@shared/windowRun";
 import { BROWSER_SCREEN, HERE_SCREEN } from "@shared/windowRun";
 import { askOf } from "./windowRuns";
+
+type OwnScreenChannels = ReturnType<typeof windowRunChannels>;
 
 /** What a crew program is told here: this door never admits it, whatever the first mate's switches say. */
 export const WINDOW_CREW_REFUSED = `${INFINITARY_COMMAND} is for you, and a program Infinitary started asked on a computer that only controls a first mate, which never lets the crew run it, so nothing was sent.`; // i18n-exempt: a terminal command's answer, never shown in the window
@@ -222,15 +224,24 @@ export class WindowDoor {
     return on ? undefined : { refused: INBOX_OFF_WORDS, help: INBOX_OFF_HELP };
   }
 
-  /** This computer's own screens' window commands, answered as the first mate's core answers them. */
-  private readonly ownScreen = windowRunChannels(
-    {
-      ask: async (_window, channel, args) => ({
-        result: await this.options.windowRuns(askOf(channel as "inf:window:run", args)),
-      }),
-    } as Pick<ViewWindows, "ask"> as ViewWindows,
-    { devices: () => [], ownName: () => "" },
-  );
+  /**
+   * This computer's own screens' window commands, answered as the first mate's core answers them. Loaded at the
+   * first such command, so the window's main process loads no core module at its start (window-loads-no-core).
+   */
+  private ownScreenChannels: Promise<OwnScreenChannels> | undefined;
+  private ownScreen(): Promise<OwnScreenChannels> {
+    this.ownScreenChannels ??= import("@core/windowRunChannels").then(({ windowRunChannels }) =>
+      windowRunChannels(
+        {
+          ask: async (_window, channel, args) => ({
+            result: await this.options.windowRuns(askOf(channel as "inf:window:run", args)),
+          }),
+        } as Pick<ViewWindows, "ask"> as ViewWindows,
+        { devices: () => [], ownName: () => "" },
+      ),
+    );
+    return this.ownScreenChannels;
+  }
 
   private async relayed(
     op: CommandRelayOp,
@@ -261,13 +272,14 @@ export class WindowDoor {
       ) {
         // Counted and parsed as the first mate's door does, before the window hears anything.
         const args = parsedArguments(input.channel, given) as unknown[];
+        const screen = await this.ownScreen();
         const value =
           input.channel === "inf:window:run"
-            ? await this.ownScreen["inf:window:run"](
-                ...(args as Parameters<(typeof this.ownScreen)["inf:window:run"]>),
+            ? await screen["inf:window:run"](
+                ...(args as Parameters<OwnScreenChannels["inf:window:run"]>),
               )
-            : await this.ownScreen["inf:window:commands"](
-                ...(args as Parameters<(typeof this.ownScreen)["inf:window:commands"]>),
+            : await screen["inf:window:commands"](
+                ...(args as Parameters<OwnScreenChannels["inf:window:commands"]>),
               );
         return { value: value as unknown };
       }

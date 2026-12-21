@@ -8,9 +8,11 @@ import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { attachmentPath, keepImages } from "../attachments";
 import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
+import type { TaskRecord } from "../storage/taskRecords";
 import { seedTask } from "./seedTask";
-import { queryTasks, taskResolutionBody } from "./taskQuery";
+import { queryTasks, queryTasksAsync, taskResolutionBody } from "./taskQuery";
 import { TaskService } from "./taskService";
+import { taskTimeFrom } from "./taskTimeRead";
 
 /**
  * The `tasks` query's by-key fetch (crew-posture rationalization Task B):
@@ -419,6 +421,37 @@ describe("the tasks query's page", () => {
   });
 });
 
+// INF-14038, the captain's pick: a crew read's main-thread time lands in the
+// freeze recorder's pass record, and a list read builds its rows on the main
+// thread only after the record's thread answers its page.
+describe("the tasks query's steps", () => {
+  it("builds a list read's rows inside the step, after its page comes back", async () => {
+    const { tasks } = setup();
+    seedTask(tasks, { id: "plan", title: "Steady the meter", status: "running" });
+    seedTask(tasks, { id: "gauge", title: "Calibrate the gauge", status: "queued" });
+    const answered: unknown[] = [];
+    const found = await queryTasksAsync(
+      tasks,
+      { status: "live" },
+      undefined,
+      undefined,
+      undefined,
+      {
+        select: async (input) => tasks.select(input),
+        step: (run) => {
+          const result = run();
+          answered.push(result);
+          return result;
+        },
+      },
+    );
+    expect(found.rows.map((row) => row.task_id).sort()).toEqual(["gauge", "plan"]);
+    expect(answered).toHaveLength(2);
+    expect(answered[0]).toBeInstanceOf(Promise);
+    expect(answered[1]).toEqual(found);
+  });
+});
+
 // INF-1607: a reader that collects done tasks page by page sees each one once,
 // past the first page (moved here when the release check that relied on it retired).
 describe("task query pages (INF-1607)", () => {
@@ -462,5 +495,55 @@ describe("a crew filing's wait in the tasks reader (#690)", () => {
     expect(waiting()).toBe("Your first mate has not looked at it yet");
     tasks.updateFields("filed", { verdict: "Leave planned: it waits for your call." }, "firstmate");
     expect(waiting()).toBe("Waits for your Start");
+  });
+});
+
+describe("the tasks query's time field", () => {
+  // The plan for outside request #457, part time-on-record: the crew's tasks
+  // key read carries where a task's time went as a time field, read as the
+  // record's Timeline tab reads it.
+  it("carries a by-key read's time and leaves it off a list", () => {
+    const created = Date.parse("2026-11-02T17:00:00.000Z");
+    const now = created + 10 * 60_000;
+    const db = openInMemoryDatabase();
+    const tasks = new TaskService({ db, repos: { get: () => undefined }, now: () => created });
+    const cards = new CardStore(db);
+    seedTask(tasks, {
+      id: "harbour",
+      title: "Chart the harbour",
+      intent: { goal: "Chart the harbour's soundings.", userWords: "Chart the harbour for me." },
+      status: "queued",
+    });
+    const reach = {
+      time: (record: TaskRecord) =>
+        taskTimeFrom({
+          record,
+          events: tasks.timeline(record.id),
+          children: tasks.graph.children(record.id),
+          observations: cards.observationsForTask(record.id),
+          turns: [],
+          runs: [],
+          runningTurnFrom: null,
+          now,
+        }),
+    };
+    const read = (input: Parameters<typeof queryTasks>[1]) =>
+      queryTasks(tasks, input, undefined, undefined, undefined, reach).rows;
+    const empty = { spans: [], totalMs: 0 };
+    expect(read({ key: "harbour" })[0]?.time).toEqual({
+      from: created,
+      to: now,
+      open: true,
+      lanes: [
+        { lane: "working", ...empty },
+        { lane: "checks", ...empty },
+        { lane: "review", ...empty },
+        { lane: "waiting-on-you", ...empty },
+        { lane: "waiting-in-line", spans: [{ from: created, to: now }], totalMs: 10 * 60_000 },
+        { lane: "merging", ...empty },
+        { lane: "nothing-recorded", ...empty },
+      ],
+    });
+    expect(read({ text: "harbour" })[0]).not.toHaveProperty("time");
   });
 });

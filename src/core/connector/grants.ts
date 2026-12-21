@@ -66,7 +66,7 @@ function isPlaceConsent(place: string): place is PlaceConsent {
  * started work, `app` is any other choice that reaches further or opens
  * something on the captain's screen, `secrets` answers a Secrets approval, and
  * `connector` sets what another program may do, so a service holding it can
- * open any grant. `typed` and `password` need the person at a computer, so no
+ * open any grant. `typed`, `password` and `terminal` need the person at a computer, so no
  * grant covers them. A new op must be placed here, or the types refuse it.
  */
 const HOST_OP_PLACE: Record<
@@ -122,6 +122,8 @@ const HOST_OP_PLACE: Record<
   "connector-decline": "connector",
   // It updates a computer, which restarts its crew's work.
   "update-computer": "install",
+  // It opens a terminal only for a window in front of a computer the step names (docs/required-actions.md).
+  "run-terminal-step": "terminal",
   "open-card-page": "app",
   "end-card-page": "app",
 };
@@ -149,15 +151,16 @@ export function lacksToEnd(
  * Why a button needs the person at a computer, which its refusal tells the
  * program: `typed` for a Secrets button that goes with what was typed or
  * ticked in the window's own fields, and `password` for one that opens an
- * administrator's password prompt. A press without either does nothing, so
- * these are the only buttons no grant opens.
+ * administrator's password prompt, and `terminal` for a step's Run in
+ * Terminal, which opens only where the captain sits. A press without one does
+ * nothing, so these are the only buttons no grant opens.
  */
-export type WindowOnlyReason = "typed" | "password";
+export type WindowOnlyReason = "typed" | "password" | "terminal";
 
 export function windowOnlyReason(action: Pick<CardAction, "effect">): WindowOnlyReason | undefined {
   if (action.effect?.kind !== "host") return undefined;
   const place = hostOpPlace(action.effect.op);
-  return place === "typed" || place === "password" ? place : undefined;
+  return place === "typed" || place === "password" || place === "terminal" ? place : undefined;
 }
 
 /**
@@ -189,6 +192,8 @@ const WINDOW_ONLY_WHY: Record<WindowOnlyReason, string> = {
     "it goes to Secrets with what the captain types or ticks in the window's own fields, which no choice carries",
   password:
     "it asks for an administrator's password on that computer, so the captain presses it there",
+  terminal:
+    "it opens a terminal on a computer the step names, only in a window in front of it, so the captain presses it there",
 };
 
 /** A service pressed a button that needs the person at a computer. */

@@ -1,10 +1,9 @@
 import type { AccountView } from "@shared/accounts";
-import {
-  AUTOMATION_UNREADABLE,
-  type AutomationList,
-  type AutomationRule,
-  type AutomationRun,
-  type AutomationSave,
+import type {
+  AutomationList,
+  AutomationRule,
+  AutomationRun,
+  AutomationSave,
 } from "@shared/automation";
 import {
   automationDateWords,
@@ -30,7 +29,7 @@ import { catalogEntry, isOneActiveProvider, type ProviderView } from "@shared/pr
 import type { AccountSpend, QuotaSnapshotView } from "@shared/quota";
 import { hostTakesBatches, projectDeliveryChoices, type RepoView } from "@shared/repos";
 import type { RunbookView } from "@shared/runbooks";
-import { runbooksSummary } from "@shared/runbookWords";
+import { runbookName, runbooksSummary } from "@shared/runbookWords";
 import { type DeviceSignIns, signInPlace, wordedPlace } from "@shared/signIns";
 import type { ProjectView } from "@shared/tasks";
 import {
@@ -460,9 +459,9 @@ export function automationPage(input: { list: AutomationList; home: string }): P
   const unreadable = list.state === "unavailable";
   const running = list.rules.filter((rule) => rule.state === "enabled").length;
   return {
-    summary: automationSummary(list.rules, unreadable).join(" · "),
+    summary: automationSummary(list.rules, unreadable),
     lead: m.settingsPhoneAutomationLead(),
-    ...(unreadable ? { unreadable: AUTOMATION_UNREADABLE } : {}),
+    ...(unreadable ? { unreadable: m.settingsAutomationUnreadable() } : {}),
     rules: list.rules.map((rule) => {
       const action = ruleAction(rule);
       return {
@@ -798,7 +797,7 @@ export function usagePage(input: {
       rows: sortedModels(summary.models, unit).map((model) => ({
         id: model.id,
         name: modelName(model),
-        line: modelLine(model),
+        line: modelLine(model, unit),
         value: formatAmount(model.amount, unit),
       })),
     },
@@ -1101,6 +1100,21 @@ export function runbooksPage(input: { books: RunbookView[]; home: string }): Pho
     ...(book.error ? { error: book.error } : {}),
     // The phone's row has one line beside a runbook it cannot switch: the policy's words ride it.
     ...(book.policyOff && !book.error ? { error: m.settingsRunbooksPersonalPolicy() } : {}),
+    ...(book.policyBlocked && !book.error ? { error: m.settingsRunbooksBlockedPolicy() } : {}),
+    // The policy is the first mate's computer's, and a phone is never that computer, so it names it.
+    ...(book.policyLocked && !book.error
+      ? {
+          error: hereAs(
+            m.settingsPolicyRefused({
+              setting: m.settingsPolicyRunbook({ name: runbookName(book) }),
+            }),
+            home,
+          ),
+        }
+      : {}),
+    ...(book.policyReplacedBy && !book.error
+      ? { error: m.settingsRunbooksReplacedByPolicy({ name: book.policyReplacedBy }) }
+      : {}),
   });
   const builtin = books.filter((book) => book.source === "builtin");
   const yours = books.filter((book) => book.source !== "builtin");

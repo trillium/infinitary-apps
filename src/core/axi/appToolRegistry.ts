@@ -23,6 +23,28 @@ export type AppToolVerbDef = {
   readonly tool: string;
   /** What the verb does, as a clause of its command's description when a seat holds only some verbs. */
   readonly does: string;
+  /**
+   * Optional fields the verb's call template shows beside its required ones: a field most first
+   * calls need, which a session copying the template would otherwise send only after a help read.
+   */
+  readonly shows?: readonly string[];
+  /**
+   * Optional fields its call template shows in brackets, passed only when they apply: a field a
+   * session otherwise sent with no value, though it takes one.
+   */
+  readonly showsWhenNeeded?: readonly string[];
+  /**
+   * Its tool's description sits whole under its call template in the prompt, because it says when
+   * to call the verb, which a template cannot show and a help read comes too late to tell.
+   */
+  readonly describedWhole?: true;
+  /**
+   * Sentences of its tool's own text that sit under its call template, each found by its opening
+   * words in the tool's description, or in a field's description when `field` names it. The rule
+   * keeps its one home in the tool; this names it, and a sentence the tool's version lacks is left
+   * out.
+   */
+  readonly rulesUnder?: readonly { readonly field?: string; readonly opens: string }[];
 };
 
 export type AppToolCommandDef = {
@@ -36,14 +58,32 @@ export const APP_TOOL_COMMANDS = [
     command: TASK_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
     description:
-      "Report finished work, note timeline progress, file follow-ups, start programs, and query the task record.",
+      "Report finished work, note progress, file follow-ups, start programs, and query tasks.",
     // i18n-exempt: served to the crew in English
     verbs: [
-      { verb: "report", tool: "report", does: "report finished work" },
-      { verb: "progress", tool: "note_progress", does: "note timeline progress" },
-      { verb: "followup", tool: "file_followup", does: "file follow-ups" },
+      {
+        verb: "report",
+        tool: "report",
+        does: "report finished work",
+        shows: ["summary"],
+        showsWhenNeeded: ["needs_firstmate", "check_back"],
+      },
+      {
+        verb: "progress",
+        tool: "note_progress",
+        does: "note timeline progress",
+        shows: ["plan"],
+        describedWhole: true,
+      },
+      { verb: "followup", tool: "file_followup", does: "file follow-ups", shows: ["short_title"] },
       { verb: "program", tool: "start_program", does: "start programs" },
-      { verb: "tasks", tool: "tasks", does: "query the task record" },
+      {
+        verb: "tasks",
+        tool: "tasks",
+        does: "query the task record",
+        shows: ["key"],
+        showsWhenNeeded: ["field", "limit"],
+      },
     ],
   },
   {
@@ -53,7 +93,17 @@ export const APP_TOOL_COMMANDS = [
       "Show cards to the captain, close your own cards, gather cards onto one page, reply in card threads, and revise required actions.",
     // i18n-exempt: served to the crew in English
     verbs: [
-      { verb: "emit", tool: "emit_card", does: "show cards to the captain" },
+      {
+        verb: "emit",
+        tool: "emit_card",
+        does: "show cards to the captain",
+        shows: ["id", "body_file"],
+        showsWhenNeeded: ["asking", "actions"],
+        rulesUnder: [
+          { opens: "A decision gives 2 or 3 actions" },
+          { field: "browser_handoff", opens: "A hand-off is a decision" },
+        ],
+      },
       { verb: "close", tool: "close_card", does: "close your own cards" },
       { verb: "gather", tool: "gather_cards", does: "gather cards onto one page" },
       { verb: "reply", tool: "reply", does: "reply in card threads" },
@@ -64,26 +114,60 @@ export const APP_TOOL_COMMANDS = [
     command: CHANGE_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
     description:
-      "Prepare change stories, open pull or merge requests, check CI status, and show merge cards.",
+      "Prepare change stories, open pull or merge requests, check CI, and show merge cards.",
     // i18n-exempt: served to the crew in English
     verbs: [
       { verb: "prepare", tool: "prepare_change", does: "prepare change stories" },
-      { verb: "open", tool: "open_change", does: "open pull or merge requests" },
-      { verb: "check", tool: "check_change", does: "check CI status" },
-      { verb: "merge-card", tool: "show_merge_card", does: "show merge cards" },
+      {
+        verb: "open",
+        tool: "open_change",
+        does: "open pull or merge requests",
+        shows: ["presentation"],
+      },
+      {
+        verb: "check",
+        tool: "check_change",
+        does: "check CI status",
+        showsWhenNeeded: ["diagnosis"],
+      },
+      {
+        verb: "merge-card",
+        tool: "show_merge_card",
+        does: "show merge cards",
+      },
     ],
   },
   {
     command: FORGE_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
     description:
-      "Read and write where your project lives, inspect CI workflow runs and logs, and download CI artifacts.",
+      "Read and write where your project lives, read CI runs and logs, and download artifacts.",
     // i18n-exempt: served to the crew in English
     verbs: [
-      { verb: "read", tool: "github_read", does: "read where your project lives" },
-      { verb: "write", tool: "github_write", does: "write where your project lives" },
-      { verb: "workflow", tool: "read_workflow", does: "inspect CI workflow runs and logs" },
-      { verb: "artifact", tool: "download_artifact", does: "download CI artifacts" },
+      {
+        verb: "read",
+        tool: "github_read",
+        does: "read where your project lives",
+        shows: ["fields"],
+      },
+      {
+        verb: "write",
+        tool: "github_write",
+        does: "write where your project lives",
+        showsWhenNeeded: ["body", "allowance"],
+      },
+      {
+        verb: "workflow",
+        tool: "read_workflow",
+        does: "inspect CI workflow runs and logs",
+        showsWhenNeeded: ["jobId", "limit"],
+      },
+      {
+        verb: "artifact",
+        tool: "download_artifact",
+        does: "download CI artifacts",
+        showsWhenNeeded: ["list"],
+      },
     ],
   },
   {
@@ -131,19 +215,37 @@ export const APP_TOOL_COMMANDS = [
 
 export type BridgedAppToolName = (typeof APP_TOOL_COMMANDS)[number]["verbs"][number]["tool"];
 
-const BY_COMMAND = new Map<string, AppToolCommandDef>(
-  APP_TOOL_COMMANDS.map((entry) => [entry.command, entry]),
-);
+/**
+ * One kind of seat's commands, read both ways. The bridge takes the crew's
+ * unless it is given the first mate's (`SEAT_COMMAND_TABLE`, seatRegistry.ts).
+ */
+export type AppToolTable = {
+  readonly commands: readonly AppToolCommandDef[];
+  readonly byCommand: ReadonlyMap<string, AppToolCommandDef>;
+  readonly byTool: ReadonlyMap<string, { command: string; verb: string }>;
+  /** Whether a flag may name a file: a seat with no file access is offered no such form. */
+  readonly files: boolean;
+};
 
-const BY_TOOL = new Map<string, { command: string; verb: string }>();
-const BY_COMMAND_VERB = new Map<string, string>();
-
-for (const entry of APP_TOOL_COMMANDS) {
-  for (const { verb, tool } of entry.verbs) {
-    BY_TOOL.set(tool, { command: entry.command, verb });
-    BY_COMMAND_VERB.set(`${entry.command}:${verb}`, tool);
-  }
+export function appToolTable(commands: readonly AppToolCommandDef[], files: boolean): AppToolTable {
+  return {
+    commands,
+    byCommand: new Map(commands.map((entry) => [entry.command, entry])),
+    byTool: new Map(
+      commands.flatMap((entry) =>
+        entry.verbs.map(({ verb, tool }) => [tool, { command: entry.command, verb }] as const),
+      ),
+    ),
+    files,
+  };
 }
+
+export const CREW_COMMAND_TABLE: AppToolTable = appToolTable(APP_TOOL_COMMANDS, true);
+
+const { byCommand: BY_COMMAND, byTool: BY_TOOL } = CREW_COMMAND_TABLE;
+const BY_COMMAND_VERB = new Map<string, string>(
+  [...BY_TOOL].map(([tool, { command, verb }]) => [`${command}:${verb}`, tool]),
+);
 
 /**
  * The command's description for a seat that holds `verbs`: the whole description when it holds
@@ -166,12 +268,18 @@ export function isAppToolCommand(name: string): boolean {
   return BY_COMMAND.has(ownTaskCommand(name));
 }
 
-export function appToolCommandSpec(command: string): AppToolCommandDef | undefined {
-  return BY_COMMAND.get(ownTaskCommand(command));
+export function appToolCommandSpec(
+  command: string,
+  table: AppToolTable = CREW_COMMAND_TABLE,
+): AppToolCommandDef | undefined {
+  return table.byCommand.get(ownTaskCommand(command));
 }
 
-export function appCommandForTool(toolName: string): { command: string; verb: string } | undefined {
-  return BY_TOOL.get(toolName);
+export function appCommandForTool(
+  toolName: string,
+  table: AppToolTable = CREW_COMMAND_TABLE,
+): { command: string; verb: string } | undefined {
+  return table.byTool.get(toolName);
 }
 
 export function isBridgedAppTool(toolName: string): boolean {

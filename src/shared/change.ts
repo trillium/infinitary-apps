@@ -81,6 +81,14 @@ export type ChangeOverride = z.infer<typeof changeOverrideSchema>;
  * override given for that version alone.
  */
 export const changeConsentSchema = z.object({
+  direction: z
+    .object({
+      id: z.string(),
+      revision: z.number().int(),
+      row: z.number().int(),
+      status: z.enum(["standing", "consumed", "revoked", "invalidated", "superseded"]),
+    })
+    .optional(),
   click: z
     .object({
       authorization: z.string(),
@@ -121,6 +129,12 @@ export const changeReceiptSchema = z.object({
   reason: taskClosedReasonSchema.optional(),
   head: z.string().optional(),
   sha: z.string().optional(),
+  /**
+   * For a local land, the commit its branch stood at before it: the land
+   * brought in every commit from here to `sha`, which for a fast-forward
+   * is more than `sha` alone.
+   */
+  from: z.string().optional(),
   by: z.literal("captain").optional(),
   at: z.number().nullable(),
 });

@@ -178,6 +178,13 @@ export function addCardLiveReads(db: AppDatabase): void {
   addColumn(db, "cards", "live_reads_json", "TEXT");
 }
 
+/** Older card versions have no recorded writer; the migration does not infer one from the current card. */
+export function addCardWriterColumns(db: AppDatabase): void {
+  addColumn(db, "cards", "model_effort", "TEXT");
+  addColumn(db, "card_revisions", "model", "TEXT");
+  addColumn(db, "card_revisions", "model_effort", "TEXT");
+}
+
 /**
  * When a card returns from a snooze (docs/saved-data-compatibility.md,
  * "Snoozed cards"), as milliseconds: null on every existing card. `CardStore`

@@ -1,13 +1,16 @@
 /** What the home asks a computer that runs work to open, how a conversation there opens again, and what it confirmed it opened against what the home asked. */
 import type { CrewApproval } from "@shared/approvalMode";
+import type { HookRun } from "@shared/hooks";
 import { offeringKey } from "@shared/modelSlots";
-import { backendForProvider } from "@shared/providers";
+import { backendForProvider, type SpeedOffer, speedOfferFor } from "@shared/providers";
+import { ROUTED_SEARCH } from "@shared/webSearch";
 import { type PlacedSpec, type PlacedState, placedSpecSchema, workOrders } from "@shared/work";
 import {
   ComputerBehindError,
   type ContractChangeName,
   contractChange,
 } from "../connection/contractChanges";
+import { GENERATE_IMAGE_TOOL_NAME } from "../pi/generateImageTool";
 import { compactionNow } from "../session/compaction";
 import type { SessionBackend, SessionShape, SessionSpec } from "../session/session";
 import { sameNames } from "../session/workRecovery";
@@ -28,8 +31,60 @@ const REASONING_ABOVE_XHIGH = contractChange("reasoning-max");
 const WEB_SEARCH_LIST = contractChange("web-search-list");
 
 const BROWSER_POLICY = contractChange("task-browser-policy");
+/** A computer that builds an unsafe data reader's fence (`fenced-reader.md`). */
+export const FENCED_READER = contractChange("fenced-reader");
 /** A computer that opens a crewmate under the crew's approval mode (`crew-approval.md`). */
 export const CREW_APPROVAL = contractChange("crew-approval");
+/** A computer that asks the home's action gate before a crewmate's calls (`action-gate.md`). */
+export const ACTION_GATE = contractChange("action-gate");
+
+/** A computer that runs the person's hooks at its crewmates' calls (`personal-hooks.md`). */
+export const PERSONAL_HOOKS = contractChange("personal-hooks");
+
+/** A computer that runs an organization's hooks as the home sends them, refusals included (`organization-hooks.md`). */
+export const ORGANIZATION_HOOKS = contractChange("organization-hooks");
+
+/** The task's hooks a computer is sent now: the organization's, and the person's while Hooks is on. */
+export function hooksNow(spec: Pick<SessionSpec, "hooks">): HookRun[] | undefined {
+  const runs = spec.hooks?.runs();
+  return runs && runs.length > 0 ? [...runs] : undefined;
+}
+
+/**
+ * The refusal for a computer without `personal-hooks.md` while the task has
+ * a hook to run, or without `organization-hooks.md` while one is the
+ * organization's: it would run the crewmate's calls with no hook, or run a
+ * hook the policy wrote wrong instead of stopping its calls, so no message
+ * is sent there until it updates. It holds only while such a hook is
+ * there, read again each time.
+ */
+export function hooksRefusal(
+  spec: Pick<SessionSpec, "hooks">,
+  deviceId: string,
+  lists: (change: ContractChangeName) => boolean,
+): ComputerBehindError | undefined {
+  // A computer without personal-hooks.md lacks organization-hooks.md too, so the organization's words come first.
+  const organization = () =>
+    (hooksNow(spec) ?? []).some((hook) => hook.organization) && !lists(ORGANIZATION_HOOKS);
+  const personal = () => hooksNow(spec) !== undefined && !lists(PERSONAL_HOOKS);
+  if (organization())
+    return new ComputerBehindError(
+      // i18n-exempt: served to the first mate, which words it for the captain.
+      "This computer must be updated before a crewmate can work on it while the organization's policy sets hooks.",
+      deviceId,
+      ORGANIZATION_HOOKS,
+      organization,
+    );
+  if (personal())
+    return new ComputerBehindError(
+      // i18n-exempt: served to the first mate, which words it for the captain.
+      "This computer must be updated before a crewmate can work on it while Hooks is on in Settings, General.",
+      deviceId,
+      PERSONAL_HOOKS,
+      personal,
+    );
+  return undefined;
+}
 
 /**
  * The crew's approval a computer is sent now: nothing at Full access with no
@@ -42,25 +97,29 @@ export function approvalNow(spec: Pick<SessionSpec, "approval">): CrewApproval |
 }
 
 /**
- * The refusal for a computer without `crew-approval.md` while the crew's
- * approval has to be sent: it would run its crewmate with full access and no
- * review rules, looser than the crew's mode, so no message is sent
- * there until it updates. The refusal holds only while that is still so,
- * read again each time (`ComputerBehindError.stillRequired`), so a return to
+ * The refusal for a computer without `crew-approval.md` or `action-gate.md`
+ * while the crew's approval has to be sent: it would run its crewmate with
+ * full access and no gate, looser than the crew's mode, so no message is
+ * sent there until it updates. The refusal names a change the computer
+ * lacks, since its task's wait ends as soon as the computer lists the named
+ * one (`waitsForUpdateThere`). It holds only while that is still so, read
+ * again each time (`ComputerBehindError.stillRequired`), so a return to
  * Full access ends the wait without the update.
  */
 export function approvalRefusal(
   spec: Pick<SessionSpec, "approval">,
   deviceId: string,
-  listed: () => boolean,
+  lists: (change: ContractChangeName) => boolean,
 ): ComputerBehindError | undefined {
-  const required = () => approvalNow(spec) !== undefined && !listed();
-  if (!required()) return undefined;
+  const lacking = () => [ACTION_GATE, CREW_APPROVAL].find((change) => !lists(change));
+  const required = () => approvalNow(spec) !== undefined && lacking() !== undefined;
+  const change = lacking();
+  if (!required() || !change) return undefined;
   return new ComputerBehindError(
     // i18n-exempt: served to the first mate, which words it for the captain.
     "This computer must be updated before a crewmate can work on it under your organization's approval rules or a Crew actions setting other than Full access.",
     deviceId,
-    CREW_APPROVAL,
+    change,
     required,
   );
 }
@@ -75,6 +134,24 @@ export function takesSpeed(version: string | undefined): boolean {
       (Number(version.split(".")[0]) > 5 ||
         (Number(version.split(".")[0]) === 5 && Number(version.split(".")[1]) >= 2)),
   );
+}
+
+/** The change each provider's crew speed waits for on a computer that runs work (`SpeedOffer.since`). */
+const SPEED_SINCE: Record<NonNullable<SpeedOffer["since"]>, ContractChangeName> = {
+  "grok-crew-speed": contractChange("grok-crew-speed"),
+};
+
+/**
+ * Whether a computer that takes crew speed settings also sends this
+ * provider's speed: a provider whose speed came later (`SpeedOffer.since`)
+ * waits for that change in the computer's list.
+ */
+export function providerSpeedThere(
+  provider: string | undefined,
+  lists: (change: ContractChangeName) => boolean,
+): boolean {
+  const since = provider ? speedOfferFor(provider)?.since : undefined;
+  return since === undefined || lists(SPEED_SINCE[since]);
 }
 
 /** What a computer takes, as the spec the home asks of it reads it (`PlacedSessions`). */
@@ -130,6 +207,13 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
   // until it may run one (`placedOpens`' order for inf:session:prompt): a
   // refusal here would fail the task's start, which waits only for a turn.
   const approval = takes.listsChange(deviceId, CREW_APPROVAL) ? approvalNow(spec) : undefined;
+  // Sent without its fence, a reader would get the whole coding set there.
+  if (spec.fenced && !takes.listsChange(deviceId, FENCED_READER))
+    throw new ComputerBehindError(
+      "The computer must be updated before it can hold an unsafe data reader's fenced conversation.",
+      deviceId,
+      FENCED_READER,
+    );
   return placedSpecSchema.parse({
     binding: {
       backend,
@@ -150,6 +234,7 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
     instructions: spec.instructions.base,
     ...(spec.homeSource ? { homeSource: spec.homeSource } : {}),
     ...(spec.runbookSkills ? { runbookSkills: spec.runbookSkills } : {}),
+    ...(spec.runbooks ? { runbooks: spec.runbooks } : {}),
     ...(spec.personalResources !== undefined
       ? {
           // A computer that cannot leave plugin skills out reads no personal
@@ -164,6 +249,8 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
       : {}),
     ...(spec.noRepositorySkills ? { noRepositorySkills: true } : {}),
     ...(taskKey ? { taskKey } : {}),
+    // Only to a computer that builds the fence, refused above for any other.
+    ...(spec.fenced ? { fenced: true } : {}),
     // Served commands, it binds the bridged tools there too, for its shell alone.
     tools: [...spec.tools, ...(spec.appCommands ?? [])].map((tool) => tool.name),
     ...(spec.appCommands ? { appCommands: true } : {}),
@@ -217,16 +304,34 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
     // The rule as it stands when the conversation opens there (`summary-point.md`).
     ...(compaction ? { compaction } : {}),
     ...(approval ? { approval } : {}),
+    ...(takes.listsChange(deviceId, PERSONAL_HOOKS) && hooksNow(spec)
+      ? { hooks: hooksNow(spec) }
+      : {}),
   });
 }
 
 /**
- * The spec to open there again. Tool names are what the supervisor binds
- * now (`names`); instructions stay exactly as the home opened the
- * conversation with them, so a restart does not start it over.
+ * The tools a session is served beside its crewmate's own (`crewHostedTools`),
+ * each only where its instructions name it: the routed `web_search`
+ * (docs/web-search.md) and `generate_image` (docs/image-generation.md).
+ */
+const HOSTED_TOOLS: ReadonlySet<string> = new Set([ROUTED_SEARCH.tool, GENERATE_IMAGE_TOOL_NAME]);
+
+/**
+ * The spec to open there again. Instructions stay exactly as the home
+ * opened the conversation with them, so a restart does not start it over,
+ * and so do the hosted tools, which those instructions name: the supervisor
+ * binds no hosted tool (`toolsNow`), so taking them from `names` would drop
+ * them, and a Claude conversation whose tools changed starts over
+ * (`renewIfChanged`). The other tool names are what the supervisor binds now.
  */
 export function withToolsNow(spec: PlacedSpec, names: readonly string[] | undefined): PlacedSpec {
-  return names && !sameNames(names, spec.tools) ? { ...spec, tools: [...names] } : spec;
+  if (!names) return spec;
+  const tools = [
+    ...names.filter((name) => !HOSTED_TOOLS.has(name)),
+    ...spec.tools.filter((name) => HOSTED_TOOLS.has(name)),
+  ];
+  return sameNames(tools, spec.tools) ? spec : { ...spec, tools };
 }
 
 export function withReplacementBrowser(

@@ -4,6 +4,7 @@ import {
   CORE_INVOKE_CHANNELS,
   type CoreInvokeChannel,
   invokeContract,
+  PERSON_HERE_CHANNELS,
   PROGRAM_ONLY_CHANNELS,
 } from "@shared/ipc";
 import { cutText } from "@shared/textCut";
@@ -13,9 +14,11 @@ import { asTheCommand } from "../askedFromTheCommand";
 import { isJsonCommand } from "../connection/commandAdmission";
 import { EventJournal, type JournalEntry, type JournalLimits } from "../connection/journal";
 import type { Connector } from "../connector/connector";
-import { type CoreDispatch, VIEWER_CHANNELS } from "../dispatcher";
+import type { CoreDispatch } from "../dispatcher";
+import { VIEWER_CHANNELS } from "../dispatcher/viewerChannels";
 import type { CoreEventBus } from "../events";
-import { INFINITARY_COMMAND, type Inbox } from "../integrations";
+import type { Inbox } from "../integrations";
+import { INFINITARY_COMMAND } from "../integrations/commandWords";
 import { loopbackCaller } from "../placed/loopbackCaller";
 import type { ShellGroup, ShellGroups } from "../placed/shellGroups";
 import { type AxiChannel, CaptainInvalid, type CaptainTool, type TaskTools } from "./channel";
@@ -143,7 +146,9 @@ export function commandReaches(channel: CoreInvokeChannel): boolean {
     // Only the window's own program asks these, such as a link it holds.
     !PROGRAM_ONLY_CHANNELS.has(channel) &&
     // No request through the command turns Let the crew run it on: that is a click in Settings.
-    channel !== "inf:integrations:command-crew:set"
+    channel !== "inf:integrations:command-crew:set" &&
+    // Only the person at this computer answers its yes, never a program.
+    !PERSON_HERE_CHANNELS.has(channel)
   );
 }
 

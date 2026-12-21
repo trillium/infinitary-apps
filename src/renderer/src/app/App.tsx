@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef } from "react";
 import { guardStrayFileDrops } from "../attachments/strayDrops";
 import { closeCardFind, useCardFind } from "../cards/cardFind";
+import { SharePanelHost } from "../cards/share/SharePanel";
 import { markShellPainted } from "../design/reveals";
 import { CommandStoppedNotice } from "../devices/CommandStopped";
 import { ViewPill } from "../devices/RemoteControl";
@@ -27,6 +28,7 @@ import { HomePrompt } from "./HomePrompt";
 import { HomeScreen } from "./HomeScreen";
 import { guardHeldPresses } from "./heldKeys";
 import { KeyReminder } from "./KeyReminder";
+import { LocalYesSheet } from "./LocalYesSheet";
 import { NextKeysHint } from "./NextKeysHint";
 import {
   escapeToMaximizedCard,
@@ -271,6 +273,10 @@ export function App() {
     >
       {/* Over the whole window: the command this window stood beside stopped (docs/run.md). */}
       <CommandStoppedNotice />
+      {/* Another device waits for a yes at this computer (docs/managed-policy.md). */}
+      <LocalYesSheet />
+      {/* A card's Share panel, over the whole window (docs/card-links.md). */}
+      <SharePanelHost />
       {home && <HomeMate />}
       <div
         data-rail-row=""

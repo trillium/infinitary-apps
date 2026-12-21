@@ -8,7 +8,12 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { HomeMoveOrderChannel, HomeMoveProgress } from "@shared/homeMove";
 import { vi } from "vitest";
-import { HOME_ARRIVING_DIR, IncomingHomeMove } from "../../src/core/homeMove/arriving";
+import {
+  type HandOverHost,
+  HOME_ARRIVING_DIR,
+  type HomeAtLogin,
+  IncomingHomeMove,
+} from "../../src/core/homeMove/arriving";
 import {
   type HomeHandOver,
   OutgoingHomeMove,
@@ -79,15 +84,24 @@ export const ROOMY = 1024 ** 4;
 export const GB = 1024 ** 3;
 
 /** The destination: a computer that runs work, its app's data folder beside its work folder. */
-export function destination(startHome?: () => Promise<boolean>, free: () => number = () => ROOMY) {
+export function destination(
+  startHome?: (signal?: AbortSignal) => Promise<boolean>,
+  free: () => number = () => ROOMY,
+  remoteAccessSignal?: () => AbortSignal,
+  /** The work service whose work the arrive hands over, given the destination's data folder. */
+  handOver?: (homeData: string) => HandOverHost,
+  /** Start at login there, given its data folder and home folder; absent, it can set none. */
+  homeAtLogin?: (homeData: string, homeDir: string) => HomeAtLogin,
+) {
   const root = scratchDir("infinitary-home-move-new-");
   const homeData = join(root, "data");
   const homeDir = join(root, "home");
   mkdirSync(join(homeData, "work"), { recursive: true });
   const started: string[] = [];
-  const incomingAt = (start = startHome) =>
+  const incomingAt = (start = startHome, atLogin = homeAtLogin) =>
     new IncomingHomeMove({
       homeData,
+      remoteAccessSignal,
       arrivingDir: join(homeData, "work", HOME_ARRIVING_DIR),
       homeDir,
       claudeDir: null,
@@ -102,6 +116,8 @@ export function destination(startHome?: () => Promise<boolean>, free: () => numb
           started.push(homeData);
           return true;
         }),
+      ...(handOver ? { handOver: handOver(homeData) } : {}),
+      ...(atLogin ? { homeAtLogin: atLogin(homeData, homeDir) } : {}),
       log: () => {},
     });
   return { root, homeData, homeDir, incoming: incomingAt(), incomingAt, started } as {
@@ -145,7 +161,8 @@ export function move(
     claudeDir: null,
     appVersion: VERSION,
     ownName: async () => "MacBook Pro",
-    computer: (id) => (id === "mini" ? { name: "Mac mini", runsWork: true } : undefined),
+    computer: (id) =>
+      id === "mini" ? { name: "Mac mini", shown: "Mac mini", runsWork: true } : undefined,
     ask: async (_id, channel, args) => {
       orders.push(channel);
       const answer = await to.incoming.answer(

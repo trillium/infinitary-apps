@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import type { BatchCheckFact, BatchSendBackFact } from "@shared/batches";
+import { type BatchCheckFact, type BatchSendBackFact, isBatchCheckName } from "@shared/batches";
 import {
   CHECK_FAILURE_ALLOWED_WORDS,
   CHECK_WAITING_TO_START_WORDS,
@@ -54,8 +54,9 @@ import { armWatch, type WatchedCheck, type WatchedReading } from "./checkWatch";
 import { manualHoldWords } from "./deliveryWakes";
 import type { DraftReadiness } from "./draftReadiness";
 import type { MainBranchReading } from "./mainCheckWake";
-import { approvalClosesOn } from "./mergeAuthorization";
+import { closingApprovalOn } from "./mergeAuthorization";
 import { type MergedStory, mergedStoryOf } from "./mergedStory";
+import { approvalOwner, type MergeIssuer } from "./mergeIssuerWords";
 import { told as toldOfComments } from "./pullComments";
 import { observePullReview } from "./pullReviews";
 
@@ -101,8 +102,7 @@ type Audience = "firstmate" | "crewmate" | "watch";
  * about the change.
  */
 export function hostChecks<T extends { items: ForgeCheck[] }>(reading: T): T {
-  const left = (check: ForgeCheck) =>
-    check.name === BATCH_CHECK || check.name.startsWith(`${BATCH_CHECK} [`);
+  const left = (check: ForgeCheck) => isBatchCheckName(check.name);
   if (!reading.items.some(left)) return reading;
   return { ...reading, items: reading.items.filter((check) => !left(check)) };
 }
@@ -131,7 +131,7 @@ export class ChangeChecks {
   /**
    * check_pr_ci's verdict alone, for a caller that only needs the overall
    * reading rather than the tool's descriptive text - the crewmate
-   * completion-card CI gate (`CrewmateCards.pendingCiGate`), which must
+   * completion-card CI gate (`pendingCiGate` in `crewmateCardChecks.ts`), which must
    * not let a stale or never-checked reading read as green. Answers
    * "pending" unless THIS call recorded a reading: an early return or a
    * failed forge call leaves an earlier reading on the record, and that
@@ -191,14 +191,14 @@ export class ChangeChecks {
       const read = hostChecks(await forge.checks(change));
       const checks = batched ? this.withBatchCheck(taskId, batched, change.headSha, read) : read;
       const main = await this.mainEvidence(record, forge, change, checks);
-      this.assertCheckTarget(record);
+      this.assertCheckTarget(record, change);
       if (
         contributesUpstream(record.delivery?.contribution) &&
         change.number !== undefined &&
         forge.pull
       ) {
         const pull = await forge.pull(change.number);
-        this.assertCheckTarget(record);
+        this.assertCheckTarget(record, change);
         this.observeContribution(record, forge, pull);
       }
       const words = changeWords(forge, change);
@@ -212,7 +212,7 @@ export class ChangeChecks {
         !this.checksPending(record, { change, forge, ...project }, checks)
           ? await forge.pull(change.number).catch(() => undefined)
           : undefined;
-      this.assertCheckTarget(record);
+      this.assertCheckTarget(record, change);
       // The reading's record writes run as one step, after every read came back.
       const observationId = (this.options.step ?? unstepped)("evidence-record", () => {
         if (reviewed) this.observeReview(taskId, reviewed);
@@ -265,6 +265,9 @@ export class ChangeChecks {
         head: change.headSha,
         change: words,
         checks: named(checks.items),
+        ...(reviewed?.state === "open" && !reviewed.merged && reviewed.headSha === change.headSha
+          ? { readiness: reviewed.readiness }
+          : {}),
       };
     } catch (caught) {
       if (isSignInForgeFailure(caught)) {
@@ -369,10 +372,19 @@ export class ChangeChecks {
     }
   }
 
-  private assertCheckTarget(record: NonNullable<ReturnType<TaskService["get"]>>): void {
+  private assertCheckTarget(
+    record: NonNullable<ReturnType<TaskService["get"]>>,
+    read?: ForgeChange,
+  ): void {
+    const before = record.delivery;
+    const now = this.options.tasks.get(record.id)?.delivery;
     if (
-      this.options.tasks.get(record.id)?.delivery?.checkTarget?.id !==
-      record.delivery?.checkTarget?.id
+      now?.checkTarget?.id !== before?.checkTarget?.id ||
+      // open_change made another of the branch's requests current meanwhile (#354).
+      (before?.prNumber !== undefined &&
+        now?.prNumber !== undefined &&
+        now.prNumber !== before.prNumber &&
+        now.prNumber !== read?.number)
     )
       throw new Error("A newer pull request selection superseded this check reading.");
   }
@@ -385,7 +397,7 @@ export class ChangeChecks {
     repo: RepoView | undefined,
   ): Promise<ForgeChange | null> {
     const target = record.delivery?.checkTarget;
-    if (!target) return forge.changeFor(branch);
+    if (!target) return this.context.openRequest(forge, record, branch);
     const origin = forgeOf(repo?.origin);
     if (
       origin.host !== target.host ||
@@ -423,7 +435,7 @@ export class ChangeChecks {
           changePageUrl(target.kind, target.host, `${target.owner}/${target.name}`, target.number),
       };
     }
-    const change = await forge.changeFor(target.branch);
+    const change = await forge.changeFor(target.branch, { number: target.number });
     if (change && (change.number !== target.number || change.branch !== target.branch)) {
       throw new Error(
         "The selected branch now names a different pull request; select the intended pull request again.",
@@ -538,7 +550,8 @@ export class ChangeChecks {
                   forge,
                   pull,
                   audience,
-                  approvalClosesOn(this.options.tasks.get(record.id)?.delivery, pull.number),
+                  closingApprovalOn(this.options.tasks.get(record.id)?.delivery, pull.number)
+                    ?.issuer,
                   mergedStoryOf(this.options.tasks, record.id, forge, branch, pull),
                 ),
             recorded: true,
@@ -566,7 +579,7 @@ export class ChangeChecks {
       noteStep("reading the pull request");
       const mergeability =
         change.number !== undefined && forge.pull ? await forge.pull(change.number) : undefined;
-      this.assertCheckTarget(record);
+      this.assertCheckTarget(record, change);
       if (mergeability) {
         this.observeContribution(record, forge, mergeability);
         this.observeReview(taskId, mergeability);
@@ -1195,14 +1208,14 @@ function mergedWords(
   forge: Forge,
   pull: ForgePull,
   audience: Audience,
-  closes: boolean,
+  closes: MergeIssuer | undefined,
   story: MergedStory | undefined,
 ): string {
   const next =
     audience !== "crewmate"
       ? "Nothing is left to merge. Read the task's remaining work before closing it; a merged PR alone does not mean its work is complete."
       : closes
-        ? "Nothing is left to merge, and the captain's kept merge approval already says this merge closes the task: put up no merge card. Finish any remaining work; once your turn ends with nothing else open on the task, the app closes it as merged."
+        ? `Nothing is left to merge, and ${approvalOwner(closes)} kept merge approval already says this merge closes the task: put up no merge card. Finish any remaining work; once your turn ends with nothing else open on the task, the app closes it as merged.`
         : story && "refused" in story
           ? `Nothing is left to merge. ${story.refused}`
           : "Nothing is left to merge. Continue any remaining work; when this merge finished all of it, put up your merge card for this pull request with after close, and the app closes the task as merged without merging again.";

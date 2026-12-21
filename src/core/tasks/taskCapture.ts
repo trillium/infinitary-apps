@@ -4,6 +4,7 @@ import {
   type SentPictureOwner,
   type SentPictureRead,
 } from "@shared/attachments";
+import type { CardResolutionHow } from "@shared/cardLeave";
 import {
   type CardAnswer,
   type CardDecisionContext,
@@ -71,6 +72,8 @@ export type OpenAskInput = {
   typedUnder?: AskTypedUnder;
   /** The message this one replaces: taken back in the same write that saves this one. */
   correctionOf?: string;
+  /** Spoken on a call with the first mate (docs/live-voice.md). */
+  spoken?: true;
 };
 
 /**
@@ -445,6 +448,11 @@ export class TaskCapture {
     return this.threads.coverage(askIds, before, options);
   }
 
+  /** Reads ahead, into the current projection, what these messages' walks read (`AskThreads.readAhead`). */
+  readThreadsAhead(askIds: readonly string[]): void {
+    this.threads.readAhead(askIds);
+  }
+
   /** The captain's messages whose thread includes this task, newest first (`AskThreads.asksAbove`). */
   asksAbove(id: string, ties = true): AskRecord[] {
     return this.threads.asksAbove(id, ties);
@@ -594,6 +602,11 @@ export class TaskCapture {
   /** The captain's newest message's id: the one a turn's reply line answers. */
   latestAskId(): string | undefined {
     return this.writer.asks.latestId();
+  }
+
+  /** The newest message the first mate was handed (`AskStore.latestForFirstmate`). */
+  latestFirstmateAsk(): AskRecord | undefined {
+    return this.writer.asks.latestForFirstmate();
   }
 
   /** The last turn above the input: the newest message and its reply line. */
@@ -758,6 +771,7 @@ export class TaskCapture {
       crewmateAskedAt: null,
       // A message the captain's own command or a connected service sent says so (INF-3898 piece 2).
       ...(throughNow() ? { through: throughNow() } : {}),
+      ...(input.spoken ? { spoken: true as const } : {}),
       ...(input.typedUnder ? { typedUnder: input.typedUnder } : {}),
       ...(input.correctionOf ? { correctionOf: input.correctionOf } : {}),
     };
@@ -1179,6 +1193,10 @@ export class TaskCapture {
     return this.writer.events.latestAtOtherRef(id, "card_resolved", exceptCardId);
   }
 
+  cardResolvedAs(id: string, cardId: string, action: string): boolean {
+    return this.writer.events.cardResolvedAs(id, cardId, action);
+  }
+
   cardRaisedAt(id: string, cardId: string): number | undefined {
     return this.writer.events.latestAtForRef(id, "card_raised", cardId);
   }
@@ -1281,6 +1299,12 @@ export class TaskCapture {
       cardId: string;
       title: string;
       action: string;
+      /**
+       * How the card ended (`CardResolved`): its readers go by this, never by
+       * `action`, which a declared choice may spell like an app ending.
+       * Events saved before it existed carry none.
+       */
+      how?: CardResolutionHow;
       actor?: TaskEventActor;
       /** The captain's answers to the body's own questions (contract 4.22). */
       answers?: CardAnswer[];
@@ -1306,6 +1330,7 @@ export class TaskCapture {
         data: {
           cardId: input.cardId,
           action: input.action,
+          ...(input.how ? { how: input.how } : {}),
           ...(input.answers ? { answers: input.answers } : {}),
           ...(input.observation ? { observation: input.observation } : {}),
           ...(input.carried ? { carried: input.carried } : {}),

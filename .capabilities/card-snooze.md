@@ -1,6 +1,6 @@
 # Snooze a card until a time
 
-- Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
+- Status: kept (compared with upstream main a5f3b9c006 and release v0.8.19 ac237236f)
 - Commits: `45b4e654f` `015b479bf`
 - Upstream change: none
 - Present in the tree: `src/shared/cardSnooze.ts` `tests/e2e/card-snooze.spec.ts`
@@ -15,12 +15,12 @@ Put aside keeps a card off the stack until the captain brings it back by hand; a
 
 ## Where it lives
 
-src/shared/cardSnooze.ts, src/core/orchestrator (cardService, cardEmit, cardRelease, stackHold, integrationAsks), src/core/storage (cardMigrations `addCardSnooze`, cardStore, migrations, db, and pluginKindMigration.ts, where this commit moved `addPluginKind` out of migrations.ts), src/core/notifications.ts, src/core/axi/captainCommands.ts, src/core/connection/cardCompatibility.ts, src/main/view/homeCardReads.ts, src/panels/now (the Tasks rows), src/renderer/src/app (stage/SnoozeMenu, stage/CardList, cardActions, shellCommands, commandRefusals, cardSearchRows, snoozeWords), src/renderer/src/design/cards/CardSize.tsx, docs/card-threads.md ("Snooze"), docs/keyboard.md, docs/saved-data-compatibility.md ("Snoozed cards"), docs/axi-commands.md, the docs site's cards-and-decisions and keyboard pages, and tests/e2e/card-snooze.spec.ts
+src/shared/cardSnooze.ts, src/core/orchestrator (cardService, cardEmit, cardRelease, stackHold, integrationAsks), src/core/storage (cardMigrations `addCardSnooze`, cardStore, migrations, db), src/core/notifications.ts, src/core/axi/captainCommands.ts, src/core/connection/cardCompatibility.ts, src/main/view/homeCardReads.ts, src/panels/now (the Tasks rows), src/renderer/src/app (stage/SnoozeMenu, stage/CardList, cardActions, shellCommands, commandRefusals, cardSearchRows, snoozeWords), src/renderer/src/design/cards/CardSize.tsx, docs/card-threads.md ("Snooze"), docs/keyboard.md, docs/saved-data-compatibility.md ("Snoozed cards"), docs/axi-commands.md, the docs site's cards-and-decisions and keyboard pages, and tests/e2e/card-snooze.spec.ts
 
 ## Checked against upstream
 
-Upstream main 260ee2de9 and v0.8.18 have no snooze of any kind (git grep -i snooze over the whole tree finds nothing). Upstream's commits since the recorded sync point split cardStore.ts (3aec58673) and migrations.ts (bececb30b) along their owners, bececb30b moving `addPluginKind` into schemaMigrations.ts, and add two migrations after `conversations_json` (`addQuietLookFacts`, `addTaskTimeTotals`).
+Upstream main a5f3b9c006 and v0.8.19 have no snooze of any kind (git grep -i snooze over the whole tree finds nothing). Upstream's commits since the recorded sync point split cardStore.ts (3aec58673) and migrations.ts (bececb30b) along their owners, bececb30b moving `addPluginKind` into schemaMigrations.ts, and add seven migrations after `conversations_json`: `addQuietLookFacts`, `addTaskTimeTotals`, `addCardWriterColumns`, the `short_title` column, the `plugins.registry` column, the `captain_asks.spoken` column and `addCardLinks`.
 
 ## For the merge
 
-Keep. It includes a saved-data migration: migrations are recorded by their place in `MIGRATIONS`, so keep `addCardSnooze` at the place fork homes already recorded, right after `conversations_json`, and put upstream's newer migrations after it. Move the snooze code in cardStore.ts and migrations.ts into whichever of upstream's split files now owns it. Take upstream's `addPluginKind` in schemaMigrations.ts and delete src/core/storage/pluginKindMigration.ts with its imports in db.ts and migrations.ts: `PLUGIN_KIND_MIGRATION_VERSION` in db.ts is `MIGRATIONS.indexOf(addPluginKind) + 1`, so db.ts and `MIGRATIONS` must import the same function, or it reads 0. See docs/saved-data-compatibility.md ("Snoozed cards").
+Keep. It includes a saved-data migration: migrations are recorded by their place in `MIGRATIONS`, so keep `addCardSnooze` at the place fork homes already recorded, right after `conversations_json`, and put upstream's newer migrations after it. Move the snooze code in cardStore.ts and migrations.ts into whichever of upstream's split files now owns it. The fork uses upstream's `addPluginKind` in schemaMigrations.ts and has no copy of its own: `PLUGIN_KIND_MIGRATION_VERSION` in db.ts is `MIGRATIONS.indexOf(addPluginKind) + 1`, so db.ts and `MIGRATIONS` must import the same function, or it reads 0. See docs/saved-data-compatibility.md ("Snoozed cards").

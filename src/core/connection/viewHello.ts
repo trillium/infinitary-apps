@@ -22,24 +22,31 @@ import {
   COLOR_THEME,
   COMMANDS_ABILITY_UNREAD,
   COMMANDS_CHANGE,
+  COMPUTER_AWAKE,
   COMPUTER_RESTARTING,
   COMPUTER_TAILNET,
   COMPUTER_UPDATING,
   CONNECTOR_ADMIN_CHANGE,
   CREW_GROUPING,
+  CREW_GROUPING_NONE,
+  CREW_GROUPING_NONE_UNREAD,
+  CREW_LABELS,
   DEVICE_ADDS_BY_ADDRESS,
   DEVICE_SAVED_NAMES,
   EVERY_BUTTON_CHANGE,
   EVERY_BUTTON_UNREAD,
   FORGE_COMMIT_IDENTITY,
   HOME_ADDED_ADDRESSES,
+  INTEGRATION_RUNS_AT,
   MCP_COMMAND_EDIT,
+  MCP_OWN_APP_TOKEN_HOST,
   NEW_OPENS_CARDS,
   OWN_CHOICES_UNREAD,
   OWN_COLOR_THEMES,
   PACKAGE_INSTALL_ORDER,
   PACKAGE_KEPT_COPY,
   PHONE_TAILSCALE,
+  REMOTE_ALLOW_LIST,
   SCREENS_ABILITY_UNREAD,
   SCREENS_CHANGE,
   SEND_OPENS_CONVERSATION,
@@ -53,7 +60,9 @@ import {
   UPDATE_LET_GO_CHANGE,
   USAGE_WRAPPED_CHOICES,
   USAGE_WRAPPED_OPENED,
+  WORK_JOINS_HOME,
   WORK_UPDATE_SAVING,
+  X_INTEGRATION,
 } from "./cardCompatibility";
 import { listsChange } from "./contractChanges";
 import { DEVICE_ABILITIES_CHANGE } from "./controlOff";
@@ -131,6 +140,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, AMBIENT_STYLE) ? [] : ["ambientStyle"]),
     ...(listsChange(hello.changes, AMBIENT_AWAY) ? [] : ["ambientPlaysWhenAway"]),
     ...(listsChange(hello.changes, CREW_GROUPING) ? [] : ["crewGrouping"]),
+    ...(listsChange(hello.changes, CREW_GROUPING_NONE) ? [] : [CREW_GROUPING_NONE_UNREAD]),
+    ...(listsChange(hello.changes, CREW_LABELS) ? [] : ["crewLabels"]),
     ...(listsChange(hello.changes, CARD_VIEW) ? [] : ["cardView"]),
     ...(listsChange(hello.changes, SIDE_BY_SIDE_VIEWS) ? [] : ["sideBySideViews"]),
     ...(listsChange(hello.changes, NEW_OPENS_CARDS) ? [] : ["newOpensCards"]),
@@ -160,6 +171,10 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, COMPUTER_UPDATING) ? [] : ["updating"]),
     // A device's restart, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, COMPUTER_RESTARTING) ? [] : ["restarting"]),
+    // A computer's awake line, which an older view's strict device list and own names cannot read.
+    ...(listsChange(hello.changes, COMPUTER_AWAKE) ? [] : ["awake"]),
+    // A work service that could not join its home, which an older view's strict device list cannot read.
+    ...(listsChange(hello.changes, WORK_JOINS_HOME) ? [] : ["joinFailed"]),
     // A device's own name under the one the person chose, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, DEVICE_SAVED_NAMES) ? [] : ["ownName"]),
     ...(listsChange(hello.changes, COMPUTER_TAILNET) ? [] : ["tailscaleCaller"]),
@@ -173,6 +188,8 @@ export function unreadLook(hello: ViewHello): string[] {
     // A computer's package install order and its line, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, PACKAGE_INSTALL_ORDER) ? [] : ["packageOrder", "packageLine"]),
     ...(listsChange(hello.changes, MCP_COMMAND_EDIT) ? [] : ["runsRevision"]),
+    // Where an MCP server's row runs, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, INTEGRATION_RUNS_AT) ? [] : ["runsAt"]),
     // A browser sign-in's attempt, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, SIGN_IN_ATTEMPTS) ? [] : ["signInAttempt"]),
     // The connected services list, which an older view's strict integrations view cannot read.
@@ -188,11 +205,17 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, CLIENT_PROJECT_CHANGE) ? [] : [CLIENT_PROJECT_UNREAD]),
     // A client's answer page, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, ANSWER_PAGE_CHANGE) ? [] : [ANSWER_PAGE_UNREAD]),
+    // The host an own app's secret goes to, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, MCP_OWN_APP_TOKEN_HOST) ? [] : ["signInTokenHost"]),
+    // X's credits line, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, X_INTEGRATION) ? [] : ["outOfCredits"]),
     // A service's switch for the press card, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, ASK_ON_REFUSAL_CHANGE) ? [] : [ASK_ON_REFUSAL_UNREAD]),
     // A service's Allow everything switch, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, ALLOW_EVERYTHING_CHANGE) ? [] : [ALLOW_EVERYTHING_UNREAD]),
     // An Android phone's system word, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, ANDROID_SYSTEM) ? [] : ["androidSystem"]),
+    // A switch's policy reason, which an older view's strict device list cannot read.
+    ...(listsChange(hello.changes, REMOTE_ALLOW_LIST) ? [] : ["abilityFixedPolicy"]),
   ];
 }

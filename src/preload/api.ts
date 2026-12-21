@@ -245,6 +245,8 @@ export function createApi(
             : invoke("inf:task:steer", taskId, text),
         ),
       interrupt: (taskId) => invoke("inf:task:interrupt", taskId),
+      switchModel: (taskId, to) => invoke("inf:task:switch-model", taskId, to),
+      switchOptions: (taskId) => invoke("inf:task:switch-options", taskId),
     },
     automation: {
       list: () => invoke("inf:automation:list"),
@@ -382,12 +384,21 @@ export function createApi(
             : leave
               ? invoke("inf:home-move:ready", deviceId, leave)
               : invoke("inf:home-move:ready", deviceId),
-        start: (deviceId, leave, address) =>
-          address
-            ? invoke("inf:home-move:start", deviceId, leave ?? KEEP_BOTH, address)
-            : leave
-              ? invoke("inf:home-move:start", deviceId, leave)
-              : invoke("inf:home-move:start", deviceId),
+        start: (deviceId, leave, address, startAtLogin) =>
+          startAtLogin !== undefined
+            ? invoke(
+                "inf:home-move:start",
+                deviceId,
+                leave ?? KEEP_BOTH,
+                address ?? null,
+                startAtLogin,
+              )
+            : address
+              ? invoke("inf:home-move:start", deviceId, leave ?? KEEP_BOTH, address)
+              : leave
+                ? invoke("inf:home-move:start", deviceId, leave)
+                : invoke("inf:home-move:start", deviceId),
+        now: () => invoke("inf:home-move:now"),
         cancel: () => invoke("inf:home-move:cancel"),
         startHere: () => invoke("inf:home-move:start-here"),
         lookForSpace: (deviceId, line) => invoke("inf:home-move:look-for-space", deviceId, line),
@@ -410,6 +421,7 @@ export function createApi(
         ),
       onDevices: (listener) => subscribe("inf:devices", listener),
       onResources: (listener) => subscribe("inf:computers:resources", listener),
+      directions: () => invoke("inf:computers:directions"),
       nearby: (watching) => invoke("inf:devices:nearby", watching),
       onNearby: (listener) => subscribe("inf:devices:nearby", listener),
       addresses: () => invoke("inf:devices:addresses"),
@@ -449,7 +461,8 @@ export function createApi(
       homeAt: (address, options) => invoke("inf:devices:home-at", address, options),
       cancelHomeAt: (address) => invoke("inf:devices:home-at-cancel", address),
       joinHeld: (choice) => invoke("inf:devices:join-held", choice),
-      leave: () => invoke("inf:devices:leave"),
+      leave: (id) =>
+        id === undefined ? invoke("inf:devices:leave") : invoke("inf:devices:leave", id),
       firstMates: () => invoke("inf:devices:first-mates"),
       onFirstMates: (listener) => subscribe("inf:devices:first-mates", listener),
       showFirstMate: (id) => invoke("inf:devices:show-first-mate", id),
@@ -651,6 +664,10 @@ export function createApi(
         readableRequest("inf:settings:runbooks:set", () =>
           invoke("inf:settings:runbooks:set", id, enabled),
         ),
+      removeRunbook: (id) =>
+        readableRequest("inf:settings:runbooks:remove", () =>
+          invoke("inf:settings:runbooks:remove", id),
+        ),
       getPersonalResources: () => invoke("inf:settings:personal-resources:get"),
       setPersonalResources: (enabled) =>
         readableRequest("inf:settings:personal-resources:set", () =>
@@ -658,8 +675,14 @@ export function createApi(
         ),
       getCrewActions: () => invoke("inf:settings:crew-actions:get"),
       setCrewActions: (pick) => invoke("inf:settings:crew-actions:set", pick),
+      getHooks: () => invoke("inf:settings:hooks:get"),
+      changeHooks: (change) => invoke("inf:settings:hooks:change", change),
+      readHookFile: (id, sha256) => invoke("inf:settings:hooks:file", id, sha256),
       getSummaryPoint: () => invoke("inf:settings:summary-point:get"),
       setSummaryPoint: (point) => invoke("inf:settings:summary-point:set", point),
+      getImageGeneration: () => invoke("inf:settings:image-generation:get"),
+      setImageGeneration: (row, allowed) =>
+        invoke("inf:settings:image-generation:set", row, allowed),
       getWebSearch: () => invoke("inf:settings:web-search:get"),
       setWebSearch: (row, allowed) => invoke("inf:settings:web-search:set", row, allowed),
       addWebSearchService: (service, key) => invoke("inf:settings:web-search:add", service, key),
@@ -759,6 +782,10 @@ export function createApi(
         readableRequest("inf:decisions:key:remove", () => invoke("inf:decisions:key:remove", id)),
       setDecisionUse: (request) =>
         readableRequest("inf:decisions:use:set", () => invoke("inf:decisions:use:set", request)),
+      liveVoice: () => invoke("inf:settings:live-voice"),
+      setLiveVoice: (sent) => invoke("inf:settings:live-voice:set", sent),
+      setLiveVoiceKey: (key) => invoke("inf:live-voice:key:set", key),
+      removeLiveVoiceKey: () => invoke("inf:live-voice:key:remove"),
     },
     update: {
       status: () => invoke("inf:update:status"),
@@ -768,6 +795,7 @@ export function createApi(
       openReleasePage: () => invoke("inf:update:open-release"),
       install: (options) => invoke("inf:update:install", options),
       later: () => invoke("inf:update:later"),
+      passwordFreeOff: () => invoke("inf:update:password-free-off"),
       onAsked: (listener) => subscribe("inf:update:asked", listener),
       unsent: (holds) => invoke("inf:update:unsent", holds),
       home: {
@@ -776,6 +804,11 @@ export function createApi(
         install: (options) =>
           options ? invoke("inf:home-update:install", options) : invoke("inf:home-update:install"),
         later: () => invoke("inf:home-update:later"),
+        check: () => invoke("inf:home-update:check"),
+        setChannel: (channel) =>
+          readableRequest("inf:home-update:channel", () =>
+            invoke("inf:home-update:channel", channel),
+          ),
       },
     },
     releaseNotes: {
@@ -784,10 +817,32 @@ export function createApi(
       onChange: (listener) => subscribe("inf:release-notes", listener),
       buildContents: () => invoke("inf:app:build-contents"),
     },
+    cardLinks: {
+      get: () => invoke("inf:card-links:get"),
+      card: (cardId) => invoke("inf:card-links:card", cardId),
+      preview: (cardId, choices, look) => invoke("inf:card-links:preview", cardId, choices, look),
+      create: (cardId, choices, look) => invoke("inf:card-links:create", cardId, choices, look),
+      update: (linkId, choices, look) => invoke("inf:card-links:update", linkId, choices, look),
+      end: (linkId) => invoke("inf:card-links:end", linkId),
+      showDecision: (linkId, on) => invoke("inf:card-links:show-decision", linkId, on),
+      onChange: (listener) => subscribe("inf:card-links", listener),
+    },
     policy: {
       get: () => invoke("inf:policy:get"),
       onChange: (listener) => subscribe("inf:policy", listener),
       onWorkerChange: (listener) => subscribe("inf:policy:worker", listener),
+    },
+    localYes: {
+      get: () => invoke("inf:local-yes:get"),
+      answer: (ask, answer) => invoke("inf:local-yes:answer", ask, answer),
+      end: (device) => invoke("inf:local-yes:end", device),
+      onChange: (listener) => subscribe("inf:local-yes", listener),
+      work: {
+        get: () => invoke("inf:local-yes:work-get"),
+        answer: (ask, answer) => invoke("inf:local-yes:work-answer", ask, answer),
+        end: (device) => invoke("inf:local-yes:work-end", device),
+        onChange: (listener) => subscribe("inf:local-yes:work", listener),
+      },
     },
     claudePolicy: {
       get: () => invoke("inf:claude-policy:get"),
@@ -800,9 +855,11 @@ export function createApi(
     retention: {
       purge: () => readableRequest("inf:retention:purge", () => invoke("inf:retention:purge")),
       scope: () => invoke("inf:retention:scope"),
-      deleteOutside: () =>
+      deleteOutside: (label) =>
         readableRequest("inf:retention:delete-outside", () =>
-          invoke("inf:retention:delete-outside"),
+          label === undefined
+            ? invoke("inf:retention:delete-outside")
+            : invoke("inf:retention:delete-outside", label),
         ),
       keptFiles: () => invoke("inf:retention:kept-files:get"),
       keptFilesComputers: () => invoke("inf:retention:kept-files:computers"),
@@ -830,6 +887,12 @@ export function createApi(
       // The window's clips are never backed by shared memory, which IPC cannot carry.
       transcribe: (audio) => invoke("inf:voice:transcribe", audio as Float32Array<ArrayBuffer>),
       onProgress: (listener) => subscribe("inf:voice:progress", listener),
+      callShown: () => invoke("inf:call:shown"),
+      callStart: (input) => invoke("inf:call:start", input),
+      callAudio: (callId, pcm) => invoke("inf:call:audio", callId, pcm),
+      callCard: (callId, cardId) => invoke("inf:call:card", callId, cardId),
+      callEnd: (callId) => invoke("inf:call:end", callId),
+      onCall: (listener) => subscribe("inf:call:live", listener),
     },
     auth: {
       providers: () => invoke("inf:auth:providers"),
@@ -857,9 +920,11 @@ export function createApi(
                 : invoke("inf:accounts:custom:review", baseUrl, mode),
           ),
         address: (baseUrl, deviceId) =>
-          deviceId
-            ? invoke("inf:accounts:custom:address", baseUrl, deviceId)
-            : invoke("inf:accounts:custom:address", baseUrl),
+          readableRequest("inf:accounts:custom:address", () =>
+            deviceId
+              ? invoke("inf:accounts:custom:address", baseUrl, deviceId)
+              : invoke("inf:accounts:custom:address", baseUrl),
+          ),
         connect: (input, deviceId) =>
           readableRequest("inf:accounts:custom:connect", () =>
             deviceId

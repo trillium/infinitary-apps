@@ -4,20 +4,33 @@ import { ACTIONS, type ActionName } from "./actions";
 import { WORDS_DANGER, wordsPassOrigin } from "./wordsAuthority";
 import { wordsSettingsLines } from "./wordsSettingsActions";
 
-// Intent: FORK-737 part 2 - every consent and destructive channel becomes a words line, four stay outside.
+// Intent: FORK-737 part 2 - every consent and destructive channel becomes a words line, unless a named reason keeps it the captain's own act.
 describe("the Settings buttons that run on the captain's words", () => {
-  it("leaves outside only the four channels with a named reason, among the consent and destructive ones", () => {
+  it("leaves outside only the channels with a named reason, among the consent and destructive ones", () => {
     const stay = Object.entries(ACTION_EXCEPTIONS)
       .filter(([, [ground]]) => ground === "consent" || ground === "destructive")
       .map(([channel]) => channel)
       .filter((channel) => !channel.startsWith("inf:cards:"))
       .sort();
-    expect(stay).toEqual([
-      "inf:app:reset-prepare",
-      "inf:home-reset:start",
-      "inf:secrets:decide",
-      "inf:update:hold",
-    ]);
+    expect(stay).toEqual(
+      [
+        // A device's signature, the window's own hold and the system's confirmation.
+        "inf:secrets:decide",
+        "inf:update:hold",
+        "inf:app:reset-prepare",
+        "inf:home-reset:start",
+        // The person at the computer itself says this yes.
+        "inf:local-yes:answer",
+        "inf:local-yes:end",
+        // Each shows or takes back a card for anyone who has its link.
+        "inf:card-links:create",
+        "inf:card-links:update",
+        "inf:card-links:show-decision",
+        "inf:card-links:end",
+        // A pick is kept only after its approval screen and a test call.
+        "inf:settings:live-voice:set",
+      ].sort(),
+    );
   });
 
   it("keeps a credential channel outside unless it is a check, cancel or discover step", () => {
@@ -130,6 +143,77 @@ describe("the Settings buttons that run on the captain's words", () => {
         true,
       );
     }
+  });
+
+  const HOOK = {
+    id: "user-1",
+    source: "user",
+    event: "PreToolUse",
+    matcher: "Bash",
+    type: "command",
+    command: "~/hooks/check.sh --strict",
+    timeout: 60,
+    files: [{ path: "/Users/me/hooks/check.sh", sha256: "0".repeat(64), size: 12, exec: true }],
+    parts: [],
+    fingerprint: "seen",
+  };
+  const hooks = {
+    enabled: true,
+    rows: [{ hook: HOOK, state: "off" }],
+    written: [{ id: "w1", event: "PostToolUse", matcher: "", command: "notify done" }],
+    organization: [],
+  };
+
+  // Intent: a hook runs its command at every crewmate call, so the captain hears the whole command before their yes, as an allowance reader's.
+  it("reads back the whole command, when it runs and its files before a hook is turned on", () => {
+    const line = wordsSettingsLines["hooks-change"];
+    const say = (change: Record<string, unknown>) => line.says?.({ args: [change] }, hooks);
+    expect(WORDS_DANGER.has("hooks-change")).toBe(true);
+    expect(say({ kind: "on", id: "user-1", fingerprint: "seen" })).toBe(
+      'This runs the command "~/hooks/check.sh --strict" before every crewmate call matching "Bash", with the files /Users/me/hooks/check.sh.',
+    );
+    expect(say({ kind: "on", id: "user-1", fingerprint: "older" })).toBe(
+      "This names a hook that is gone or changed since it was read, so nothing would run.",
+    );
+    expect(
+      say({
+        kind: "write",
+        hook: { event: "PostToolUse", matcher: "Edit", command: "lint --fix" },
+      }),
+    ).toBe(
+      'This writes a hook, off until you turn it on, that runs the command "lint --fix" after every crewmate call matching "Edit".',
+    );
+    expect(say({ kind: "unwrite", id: "w1" })).toBe(
+      'This deletes the hook you wrote, which runs the command "notify done" after every crewmate call.',
+    );
+  });
+
+  it("serves each hook's id and fingerprint, and takes back only the Hooks switch", () => {
+    const line = wordsSettingsLines["hooks-change"];
+    const before = line.readValue?.(hooks) ?? {};
+    expect(before).toMatchObject({
+      enabled: true,
+      hooks: [{ id: "user-1", fingerprint: "seen", state: "off" }],
+      written: [{ id: "w1" }],
+    });
+    expect(line.reverse?.({ args: [{ kind: "enabled", enabled: false }] }, before)).toEqual({
+      args: [{ kind: "enabled", enabled: true }],
+    });
+    expect(line.reverse?.({ args: [{ kind: "off", id: "user-1" }] }, before)).toBeNull();
+  });
+
+  it("puts the first mate's computer's update channel and a pictures plan back as they stood", () => {
+    const channel = wordsSettingsLines["home-update-channel"];
+    expect(
+      channel.reverse?.({ args: ["alpha"] }, channel.readValue?.({ channel: "stable" }) ?? {}),
+    ).toEqual({ args: ["stable"] });
+    const pictures = wordsSettingsLines["image-generation-set"];
+    expect(
+      pictures.reverse?.(
+        { args: ["codex", false] },
+        pictures.readValue?.({ rows: [{ id: "codex", allowed: true }] }) ?? {},
+      ),
+    ).toEqual({ args: ["codex", true] });
   });
 
   it("offers a token fix only, since a pin is always refused", () => {

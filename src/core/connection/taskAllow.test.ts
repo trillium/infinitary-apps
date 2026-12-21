@@ -788,8 +788,8 @@ describe("an update card for a view without update-computer", () => {
       },
       {
         id: "update@source:c",
-        label: "Update now",
-        effect: { kind: "host", op: "update-computer", arg: "now:mac-mini" },
+        label: "Match",
+        effect: { kind: "host", op: "update-computer", arg: "mac-mini" },
       },
       { id: "not-now@0.8.17>0.8.16", label: "Not now" },
     ],
@@ -798,7 +798,7 @@ describe("an update card for a view without update-computer", () => {
   const effects = (text: string) =>
     JSON.parse(text).payload[0].actions.map((action: { effect?: unknown }) => action.effect);
 
-  it("reads Update it and Update now as the open effects that update on arrival", () => {
+  it("reads Update it and Match as the open effects that update on arrival", () => {
     const reads = actionReadsFor({
       protocolVersion: PROTOCOL_VERSION,
       changes: [],
@@ -807,7 +807,7 @@ describe("an update card for a view without update-computer", () => {
     expect(reads.updateComputer).toBe(false);
     expect(effects(frameWithoutUnreadActions(frame, reads))).toEqual([
       { kind: "open", target: "devices", update: "m1studio1" },
-      { kind: "open", target: "devices", updateNow: "mac-mini" },
+      { kind: "open", target: "devices", update: "mac-mini" },
       undefined,
     ]);
   });

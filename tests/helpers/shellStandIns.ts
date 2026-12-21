@@ -9,11 +9,15 @@ import type { Core } from "@core/index";
 import { SomeoneHere } from "@core/someoneHere";
 import { buildUpdateTarget } from "@core/update/updateChannels";
 import { createUpdateChecker, type UpdateChecker } from "@core/update/updateChecker";
+import { ACTIONS } from "@shared/actions";
 import { APP_UPDATE_LIVE } from "@shared/appFollow";
 import type { Card } from "@shared/cards";
 import type { DeviceKind } from "@shared/devices";
-import { HOME_CAPABILITIES } from "@shared/ipc";
+import { type CoreInvokeChannel, HOME_CAPABILITIES } from "@shared/ipc";
 import { DEFAULT_SAVED_KEYMAP, type SavedKeymap } from "@shared/keymap";
+import { UNMANAGED } from "@shared/managedPolicy";
+import type { PanelSettingName } from "@shared/panelSettingNames";
+import { panelSettingsNow } from "@shared/panelSettings";
 import type { PanelFiles } from "@shared/personal/panelFiles";
 import { DEFAULT_SHELL_PREFERENCES, type ShellPreferences } from "@shared/preferences";
 import { DEFAULT_TAILSCALE_STATUS, type TailscaleStatus } from "@shared/tailscale";
@@ -135,6 +139,11 @@ export async function otherMac(
       return { status: 200, page: "Signed in to Google." };
     }
     if (channel === "inf:settings:notifications:get") return stage.notifications;
+    // A panel's settings, each line read from its own current answer, as the core reads them.
+    if (channel === "inf:settings:current")
+      return panelSettingsNow((args as [PanelSettingName[]])[0], (name) =>
+        dispatch(ACTIONS[name].current as CoreInvokeChannel, [], actor),
+      );
     const said = answerInOwnWords(channel);
     if (said !== undefined) return said;
     if (channel === "inf:plugins:files") return stage.panel;
@@ -295,6 +304,7 @@ export function ownCore(): OwnCore {
   const core = {
     services: {
       preferences,
+      policy: { current: () => UNMANAGED, subscribe: () => () => {} },
       workDevices: { attach, tellGoodbye: goodbye },
       devices: { followNetwork: follow },
       sshConnections: ssh,
@@ -302,7 +312,7 @@ export function ownCore(): OwnCore {
       resetFarewells: { start: () => () => {}, resume: () => {} },
       settings: { getDictation: () => ({ enabled: true }) },
       quota: { onWindowFocus: vi.fn(), onResumed: vi.fn() },
-      personal: { framePanelDir: () => "/own/panels" },
+      personal: { framePanelDir: () => "/own/panels", windowFocused: vi.fn() },
       // What this program's window reads of its computer, for the phone (src/main/attendance.ts).
       someoneHere: new SomeoneHere(),
       // This Mac's own built-in Tailscale, which another computer's Settings -> Devices can switch.

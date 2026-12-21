@@ -1,5 +1,4 @@
 import InfinitaryKit
-import PhotosUI
 import SwiftUI
 
 /// What the card pane does on a press: secret fields, choosing, replying, notes, putting aside and connecting the host.
@@ -78,9 +77,24 @@ extension PhoneCardPane {
             pending = id
             defer { pending = nil }
             let prepared = try await buildSwipeRequest(.action(action, label: label))
+            guard let flyDirection else { try await sendStaying(prepared); return }
             let sent = await dispatchPrepared(prepared, flyOff: flyDirection)
             if sent { host.chosen = true; onSent() }
         }
+    }
+
+    /// A press that answers nothing, a plan's Critique (#426): it goes with no choice intent, so the card neither leaves
+    /// the stage nor turns chosen, and the computer redraws it in place, as the Mac's `cardActions.ts` keeps it. The
+    /// field's words, photos and notes went with it, so they leave the field once it is accepted.
+    private func sendStaying(_ prepared: PhoneSwipePreparedSend) async throws {
+        CharacterCues.pressed(card.id)
+        let result = try await session.ask(prepared.channel, prepared.args)
+        if let refusal = result["refusal"].text { throw PhoneRequestError(refusal) }
+        if prepared.clearsDraft {
+            if replyWords == prepared.words { reply = "" }
+            PhoneCardHeld(photos: prepared.photos, notes: prepared.notes).take(from: $photos, $notes)
+        }
+        onSent()
     }
 
     /// The answers as the home reads them: one that does not list `card-answer-skipped` reads them strictly, so each skip's
@@ -303,7 +317,7 @@ extension PhoneCardPane {
             PhoneSwipeCardState(
                 canChange: session.canChange,
                 changing: host.changing,
-                revealed: host.revealed,
+                revealed: footReady,
                 showsBack: showsBack,
                 requiredUnanswered: unanswered,
                 carryHolds: carry.holds,

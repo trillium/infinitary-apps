@@ -1592,6 +1592,8 @@
 "commandViewsRightWords" = "danh sách, xếp chồng, cuộc trò chuyện, chế độ xem, phải";
 "commandWhatsNewShow" = "Xem có gì mới";
 "commandWhatsNewShowWords" = "phát hành, ghi chú, thay đổi, phiên bản";
+"commandWindowZen" = "Enter or leave Zen mode";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, hide, top bar, panels";
 "composerContinueWriting" = "Tiếp tục viết";
 "composerFileOver1gb" = "Tệp đó lớn hơn 1 GB, mức tối đa mà một thủy thủ có thể sao chép.";
 "composerFilePickerWebView" = "Trình chọn tệp không dùng được trong chế độ xem web. Hãy dùng Infinitary trên máy tính đang cung cấp chế độ xem này.";
@@ -3087,6 +3089,7 @@
 "menuSendFeedback" = "Gửi phản hồi…";
 "menuSettings" = "Cài đặt…";
 "menuWhatsNew" = "Có gì mới trong Infinitary";
+"menuZenMode" = "Enter or Leave Zen Mode";
 "mergeButtonAfterFixing" = "Gộp sau khi sửa các sự cố";
 "mergeButtonBatch" = "Gộp trong lô tiếp theo";
 "mergeButtonBranch" = "Gộp nhánh";
@@ -3469,6 +3472,8 @@
 "panelChangeVoiceModel" = "Mô hình giọng nói";
 "panelChangeWindowSize" = "Cỡ chữ";
 "panelChangeWindowWash" = "Lớp phủ cửa sổ";
+"panelChangeZenMode" = "Enter or leave Zen mode";
+"panelChangeZenModeOffered" = "Offer Zen mode";
 "panelCollapse" = "Thu gọn %1$@";
 "panelCommandGone" = "Bảng của lệnh này hiện không có ở đây";
 "panelCommandHidden" = "Bảng %1$@ đang bị ẩn";
@@ -4850,6 +4855,7 @@
 "refuseThisIsTheOnlyCard" = "Đây là thẻ duy nhất";
 "refuseTonightIsOfferedUntil8" = "Lựa chọn tối nay có từ 4:00 đến 20:00";
 "refuseUpdatesAreOffInThisBuild" = "Cập nhật đã tắt trong bản dựng này";
+"refuseZenModeIsOff" = "Zen mode is turned off in Settings → Appearance";
 "resetCommandDone" = "Đã đặt lại Infinitary. Ứng dụng sẽ mở ở màn hình chào mừng vào lần tới.";
 "resetCommandHelp" = "Xóa mọi thứ Infinitary lưu tại đây, sau khi bạn xác nhận chính là bạn.";
 "resetCommandKept" = "Bạn chưa xác nhận, nên chưa có gì bị đặt lại.";
@@ -5191,6 +5197,8 @@
 "settingsAppearanceWash" = "Lớp phủ cửa sổ";
 "settingsAppearanceWashDescription" = "Mức độ màu chủ đề phủ lên nền mờ. Mặc định là 40%%.";
 "settingsAppearanceWashValue" = "Độ mờ %1$@%%";
+"settingsAppearanceZenMode" = "Zen mode";
+"settingsAppearanceZenModeDescription" = "Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.";
 "settingsAutomationAddTime" = "Thêm giờ";
 "settingsAutomationBack" = "Quay lại";
 "settingsAutomationBroughtNote" = "Đi kèm với quy trình Heartbeat. Để thay đổi hoặc gỡ bỏ, hãy tắt quy trình này trong Cài đặt, Quy trình.";
@@ -8412,6 +8420,8 @@
 "shellTopBarRestore" = "Khôi phục";
 "shellTopBarSettings" = "Cài đặt";
 "shellTopBarWrapped" = "Wrapped %1$@";
+"shellTopBarZenEnter" = "Enter Zen mode";
+"shellTopBarZenLeave" = "Leave Zen mode";
 "shellTranscribeFailed" = "Không thể chuyển lời nói thành chữ. Bạn vẫn có thể gõ.";
 "shellUpdateAlpha" = "Cập nhật bản thử nghiệm";
 "shellUpdateAvailable" = "Có bản cập nhật: %1$@";

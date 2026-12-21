@@ -39,7 +39,7 @@ const ELECTRON_MENU = {
   ],
 } as unknown as Menu;
 
-function actions(whatsNew: boolean, checksUpdates = true) {
+function actions(whatsNew: boolean, checksUpdates = true, zenOffered = true) {
   const shell = vi.fn();
   const menuActions: AppMenuActions = {
     size: { "size.larger": vi.fn(), "size.smaller": vi.fn(), "size.reset": vi.fn() },
@@ -47,12 +47,51 @@ function actions(whatsNew: boolean, checksUpdates = true) {
     resetAllKeys: vi.fn(),
     whatsNew: () => whatsNew,
     checksUpdates: () => checksUpdates,
+    zenOffered: () => zenOffered,
   };
   return { shell, menuActions };
 }
 
 const submenu = (entry: MenuItemConstructorOptions | undefined) =>
   (entry?.submenu ?? []) as MenuItemConstructorOptions[];
+
+/** Electron's View menu in brief: its zoom items are the size commands (see windowSize.ts). */
+const WITH_VIEW_MENU = {
+  items: [
+    item({
+      role: "viewMenu",
+      label: "View",
+      submenu: { items: [item({ role: "resetZoom", label: "Actual Size" })] },
+    }),
+  ],
+} as unknown as Menu;
+
+// FORK-905's approved plan: View → Enter or Leave Zen Mode, offered only while the switch is on.
+describe("the View menu's Zen item", () => {
+  it("comes after the zoom items with the command's ⌥⌘Z, and tells the page window.zen", () => {
+    const { shell, menuActions } = actions(false);
+    const view = appMenuTemplate(WITH_VIEW_MENU, DEFAULT_BINDINGS, menuActions)[0];
+    const zen = submenu(view).at(-1);
+    expect(zen).toMatchObject({
+      id: "window-zen",
+      label: "Enter or Leave Zen Mode",
+      enabled: true,
+      accelerator: "Command+Alt+Z",
+    });
+    const click = zen?.click as (() => void) | undefined;
+    click?.();
+    expect(shell).toHaveBeenCalledWith("window.zen");
+  });
+
+  it("is greyed out while Zen mode is not offered", () => {
+    const view = appMenuTemplate(
+      WITH_VIEW_MENU,
+      DEFAULT_BINDINGS,
+      actions(false, true, false).menuActions,
+    )[0];
+    expect(submenu(view).at(-1)?.enabled).toBe(false);
+  });
+});
 
 describe("the Help menu", () => {
   it("comes last, with What's New greyed out until a release note was shown", () => {
@@ -190,21 +229,26 @@ const viewBase = {
   ],
 } as unknown as Menu;
 
-it.each([false, true])("View menu release=%s removes only developer roles", (release) => {
-  const { menuActions } = actions(false);
-  const view = submenu(appMenuTemplate(viewBase, DEFAULT_BINDINGS, menuActions, release)[0]);
-  expect(view.map((entry) => entry.id ?? entry.role)).toEqual([
-    ...(release ? [] : ["reload", "forceReload", "toggleDevTools"]),
-    "appearance-size-reset",
-    "appearance-size-in",
-    "appearance-size-out",
-    "togglefullscreen",
-  ]);
-  const reset = view.find((entry) => entry.id === "appearance-size-reset");
-  if (!reset?.click) throw new Error("Missing size reset handler");
-  (reset.click as () => void)();
-  expect(menuActions.size["size.reset"]).toHaveBeenCalledOnce();
-});
+it.each([false, true])(
+  "View menu release=%s removes only developer roles and ends with Zen",
+  (release) => {
+    const { menuActions } = actions(false);
+    const view = submenu(appMenuTemplate(viewBase, DEFAULT_BINDINGS, menuActions, release)[0]);
+    expect(view.map((entry) => entry.id ?? entry.role)).toEqual([
+      ...(release ? [] : ["reload", "forceReload", "toggleDevTools"]),
+      "appearance-size-reset",
+      "appearance-size-in",
+      "appearance-size-out",
+      "togglefullscreen",
+      undefined,
+      "window-zen",
+    ]);
+    const reset = view.find((entry) => entry.id === "appearance-size-reset");
+    if (!reset?.click) throw new Error("Missing size reset handler");
+    (reset.click as () => void)();
+    expect(menuActions.size["size.reset"]).toHaveBeenCalledOnce();
+  },
+);
 
 // A Mac's app menu read "About infinitary", "Hide infinitary" and "Quit
 // infinitary" while the Dock and the menu bar said Infinitary: Electron words

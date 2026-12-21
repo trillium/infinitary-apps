@@ -1592,6 +1592,8 @@
 "commandViewsRightWords" = "lista, pila, conversación, vista, derecha";
 "commandWhatsNewShow" = "Mostrar las novedades";
 "commandWhatsNewShowWords" = "lanzamiento, notas, cambios, versión";
+"commandWindowZen" = "Enter or leave Zen mode";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, hide, top bar, panels";
 "composerContinueWriting" = "Seguir escribiendo";
 "composerFileOver1gb" = "Ese archivo supera 1 GB, el máximo que un compañero puede copiar.";
 "composerFilePickerWebView" = "El selector de archivos no está disponible en la vista web. Usa Infinitary en la computadora que la ofrece.";
@@ -3087,6 +3089,7 @@
 "menuSendFeedback" = "Enviar comentarios…";
 "menuSettings" = "Configuración…";
 "menuWhatsNew" = "Novedades de Infinitary";
+"menuZenMode" = "Enter or Leave Zen Mode";
 "mergeButtonAfterFixing" = "Fusionar tras corregir los errores";
 "mergeButtonBatch" = "Fusionar en el próximo lote";
 "mergeButtonBranch" = "Fusionar la rama";
@@ -3469,6 +3472,8 @@
 "panelChangeVoiceModel" = "Modelo de voz";
 "panelChangeWindowSize" = "Tamaño del texto";
 "panelChangeWindowWash" = "Velo de la ventana";
+"panelChangeZenMode" = "Enter or leave Zen mode";
+"panelChangeZenModeOffered" = "Offer Zen mode";
 "panelCollapse" = "Contraer %1$@";
 "panelCommandGone" = "Su panel no está aquí ahora";
 "panelCommandHidden" = "El panel %1$@ está oculto";
@@ -4850,6 +4855,7 @@
 "refuseThisIsTheOnlyCard" = "Esta es la única tarjeta";
 "refuseTonightIsOfferedUntil8" = "Esta noche se ofrece de 4:00 a 20:00";
 "refuseUpdatesAreOffInThisBuild" = "Las actualizaciones están desactivadas en esta compilación";
+"refuseZenModeIsOff" = "Zen mode is turned off in Settings → Appearance";
 "resetCommandDone" = "Infinitary se restableció. La próxima vez se abre en la pantalla de bienvenida.";
 "resetCommandHelp" = "Elimina todo lo que Infinitary guarda aquí, una vez que confirmes que eres tú.";
 "resetCommandKept" = "No lo confirmaste, así que no se restableció nada.";
@@ -5191,6 +5197,8 @@
 "settingsAppearanceWash" = "Velo de la ventana";
 "settingsAppearanceWashDescription" = "Cuánto del color del tema cubre el fondo desenfocado. 40 %% es el valor predeterminado.";
 "settingsAppearanceWashValue" = "%1$@ %% de opacidad";
+"settingsAppearanceZenMode" = "Zen mode";
+"settingsAppearanceZenModeDescription" = "Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.";
 "settingsAutomationAddTime" = "Añadir una hora";
 "settingsAutomationBack" = "Atrás";
 "settingsAutomationBroughtNote" = "Viene con el manual Heartbeat. Para cambiarla o quitarla, desactiva el manual en Configuración, Manuales.";
@@ -8412,6 +8420,8 @@
 "shellTopBarRestore" = "Restaurar";
 "shellTopBarSettings" = "Configuración";
 "shellTopBarWrapped" = "Wrapped %1$@";
+"shellTopBarZenEnter" = "Enter Zen mode";
+"shellTopBarZenLeave" = "Leave Zen mode";
 "shellTranscribeFailed" = "No se pudo transcribir. Puedes seguir escribiendo.";
 "shellUpdateAlpha" = "Actualizaciones alfa";
 "shellUpdateAvailable" = "Actualización disponible: %1$@";

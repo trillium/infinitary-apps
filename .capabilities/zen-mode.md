@@ -1,0 +1,25 @@
+# Zen mode takes this computer's window to the whole screen
+
+- Status: kept (compared with upstream 7fdd090c2, the commit the fork carries; upstream has no such mode)
+- Commits: none yet (named once it lands on the fork's main)
+- Upstream change: none
+
+## What
+
+Settings, Appearance, "Zen mode" offers a mode that takes this computer's window to the whole screen, hides the top bar until the pointer has rested on the screen's top edge for 300 ms, and folds the side panels away through the fold a card and the main message already use. It is entered and left by one command, `window.zen` (⌥⌘Z, Ctrl+Alt+Z on Linux and Windows), also reached by the top bar's Zen button before Settings, View, Enter or Leave Zen Mode, command search, `infinitary-axi window run`, a connected program's `window_run`, and the first mate's `zen-mode` line; the switch is the first mate's `zen-mode-offered` line. A window left in Zen opens in it again, and leaving full screen the system's way leaves Zen. A Mac takes simple full screen, which stays on the current desktop; Linux and Windows take the system's full screen; a browser's page asks for its own. Turned off, the switch removes the button, key and words and leaves Zen. It is on by default.
+
+## Why
+
+The captain asked for a mode that takes the entire screen of the whole desktop area and reduces the wasted space within the visual.
+
+## Where it lives
+
+src/main/windowZen.ts (`followWindowZen`), src/main/mainWindow.ts, src/main/appMenu.ts (the View item), src/renderer/src/app/zenMode.ts, src/renderer/src/app/pageFullScreen.ts, src/renderer/src/app/appearance.ts (`zenOffered`, `zen`), src/renderer/src/app/TopBar.tsx, src/renderer/src/app/shellLayout.ts (the `zen` fold), src/renderer/src/design/styles.css, src/renderer/src/settings/AppearanceTab.tsx, the `window.zen` command in src/shared/keyboardCommands.ts with its refusal and shell command, the `zen-mode` and `zen-mode-offered` appearance lines, src/shared/contract-changes/zen-mode.md, docs/renderer.md ("Zen mode"), docs/keyboard.md, docs/saved-data-compatibility.md ("Zen mode"), the docs site's settings page, tests/e2e/zen-mode.spec.ts, tests/browser/zen-mode.test.tsx and src/main/windowZen.test.ts
+
+## Checked against upstream
+
+Upstream 7fdd090c2 has no full-screen mode of its own; its View menu's Toggle Full Screen is Electron's role and changes nothing in the window.
+
+## For the merge
+
+Keep. No saved-data migration: the switch is its own `zen-mode-offered` row, written only while off, and the window's state its own `zen-mode` row, written only while on, under a named contract change. The card and message box fill under Zen are the next parts of the plan (zen-fill, zen-pack), not this entry.

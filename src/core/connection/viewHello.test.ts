@@ -138,6 +138,29 @@ describe("a look sent to a view that may not know the line height for hats", () 
   });
 });
 
+// FORK-905's approved plan: a view's look carries Zen mode's switch and this
+// computer's Zen state only when its hello lists `zen-mode`, as an older
+// view's strict look refuses a field it does not know.
+describe("a look sent to a view that may not know Zen mode", () => {
+  const older = { protocolVersion: "16.0.0", system: "macos", changes: ["side-by-side-views"] };
+  const newer = { ...older, changes: ["side-by-side-views", "zen-mode"] };
+  const look = { theme: "dark", zenOffered: false, zen: true, sideBySideViews: false };
+
+  it("leaves both fields out for an older view and keeps the rest of the look", () => {
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(older))).toEqual({
+      theme: "dark",
+      sideBySideViews: false,
+    });
+    expect(
+      lookFor("inf:shell:preferences", { appearance: look, layout: {} }, unreadLook(older)),
+    ).toEqual({ appearance: { theme: "dark", sideBySideViews: false }, layout: {} });
+  });
+
+  it("sends a view that lists zen-mode both fields", () => {
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(newer))).toEqual(look);
+  });
+});
+
 it("answers and pushes an android phone as ios to a connected view that does not list android-system", async () => {
   const pixel: DeviceView = {
     id: "pixel",

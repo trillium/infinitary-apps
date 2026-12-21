@@ -33,6 +33,7 @@ import {
   markMainWindow,
   openMainWindows,
 } from "./windows";
+import { followWindowZen } from "./windowZen";
 
 /**
  * The app's main window (docs/translucent-window.md, docs/keyboard.md): how
@@ -113,6 +114,7 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
   launchMarks.mark("windowCreated");
   followRendererRecovery(win.webContents);
   followWindowSize(win, shell.preferences);
+  followWindowZen(win, shell);
   if (desktop.windowControls === "app") followWindowState(win);
   followPresence(win);
   followWindowMenu(win);
@@ -208,10 +210,19 @@ export function openMainWindow(start: MainWindowStart): {
             resetAllKeys: () => resetAllKeysAfterAsking(shell.keymap, focusedWindow()),
             whatsNew: () => notesShown,
             checksUpdates: () => updatesChecked,
+            zenOffered: () => shell.preferences.get().appearance.zenOffered ?? true,
           },
           isRelease,
         )
       : () => {};
+  // The View menu's Zen item is greyed out while the switch is off.
+  let zenInMenu = shell.preferences.get().appearance.zenOffered ?? true;
+  shell.preferences.subscribe((preferences) => {
+    const offered = preferences.appearance.zenOffered ?? true;
+    if (offered === zenInMenu) return;
+    zenInMenu = offered;
+    rebuildMenu();
+  });
   // The Help menu's What's New is greyed out until a release note was
   // shown (docs/release-notes.md "Reading a note again"): read now, then
   // followed through the push that says a new one was shown.

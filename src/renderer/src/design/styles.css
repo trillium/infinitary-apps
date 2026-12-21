@@ -254,6 +254,36 @@ html[data-rails-folded]:not([data-rails-folded-for-settings])
    panel slot and More. The rest of its column, such as the space above
    collapsed headers at its foot, is the stage, where the crew under it are
    read and pressed as anywhere else (docs/crew-orbits.md). */
+/* Zen mode (docs/renderer.md, "Zen mode"): the top bar steps out of the window and
+   returns over it while the pointer rests on the top edge (`data-zen-bar`,
+   app/zenMode.ts). The side panels fold through `data-rails-folded`. Out of
+   sight it is out of reach of Tab too, as a folded rail is. */
+html[data-zen] [data-topbar],
+html[data-zen] [data-window-controls] {
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform var(--dur-med) var(--ease-out),
+    opacity var(--dur-med) var(--ease-out),
+    visibility 0s linear var(--dur-med);
+}
+html[data-zen][data-zen-bar] [data-topbar],
+html[data-zen][data-zen-bar] [data-window-controls] {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    transform var(--dur-med) var(--ease-out),
+    opacity var(--dur-med) var(--ease-out);
+}
+html[data-zen][data-zen-bar] [data-topbar] {
+  z-index: 40;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line-1);
+}
 [data-rail] {
   flex: 0 0 auto;
   box-sizing: border-box;

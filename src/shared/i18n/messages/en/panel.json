@@ -94,6 +94,8 @@
   "panelChangeVoiceModel": "Voice model",
   "panelChangeWindowSize": "Text size",
   "panelChangeWindowWash": "Window wash",
+  "panelChangeZenMode": "Enter or leave Zen mode",
+  "panelChangeZenModeOffered": "Offer Zen mode",
   "panelCollapse": "Collapse {title}",
   "panelCommandGone": "Its panel is not here now",
   "panelCommandHidden": "The {title} panel is hidden",

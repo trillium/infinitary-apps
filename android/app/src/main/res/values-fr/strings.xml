@@ -1975,6 +1975,8 @@
     <string name="commandViewsRightWords">liste, pile, conversation, vue, droite</string>
     <string name="commandWhatsNewShow">Afficher les nouveautés</string>
     <string name="commandWhatsNewShowWords">version, notes, nouveautés, modifications</string>
+    <string name="commandWindowZen">Enter or leave Zen mode</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, hide, top bar, panels</string>
     <string name="composerContinueWriting">Continuer à écrire</string>
     <string name="composerFileOver1gb">Ce fichier dépasse 1 Go, le maximum qu’un équipier peut copier.</string>
     <string name="composerFilePickerWebView">Le sélecteur de fichiers n’est pas disponible dans la vue web. Utilisez Infinitary sur l’ordinateur qui la fournit.</string>
@@ -3674,6 +3676,7 @@
     <string name="menuSendFeedback">Envoyer un avis…</string>
     <string name="menuSettings">Réglages…</string>
     <string name="menuWhatsNew">Nouveautés d’Infinitary</string>
+    <string name="menuZenMode">Enter or Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">Fusionner après correction des erreurs</string>
     <string name="mergeButtonBatch">Fusionner dans le prochain lot</string>
     <string name="mergeButtonBranch">Fusionner la branche</string>
@@ -4116,6 +4119,8 @@
     <string name="panelChangeVoiceModel">Modèle vocal</string>
     <string name="panelChangeWindowSize">Taille du texte</string>
     <string name="panelChangeWindowWash">Voile de la fenêtre</string>
+    <string name="panelChangeZenMode">Enter or leave Zen mode</string>
+    <string name="panelChangeZenModeOffered">Offer Zen mode</string>
     <string name="panelCollapse">Replier %1$s</string>
     <string name="panelCommandGone">Son panneau n’est pas là pour l’instant</string>
     <string name="panelCommandHidden">Le panneau %1$s est masqué</string>
@@ -5852,6 +5857,7 @@
     <string name="refuseThisIsTheOnlyCard">C’est la seule carte</string>
     <string name="refuseTonightIsOfferedUntil8">Ce soir est proposé de 4 h à 20 h</string>
     <string name="refuseUpdatesAreOffInThisBuild">Les mises à jour sont désactivées dans cette version</string>
+    <string name="refuseZenModeIsOff">Zen mode is turned off in Settings → Appearance</string>
     <string name="resetCommandDone">Infinitary est réinitialisé. Il s’ouvrira sur l’écran d’accueil la prochaine fois.</string>
     <string name="resetCommandHelp">Supprime tout ce qu’Infinitary garde ici, une fois que vous avez confirmé que c’est bien vous.</string>
     <string name="resetCommandKept">Vous n’avez pas confirmé, rien n’a donc été réinitialisé.</string>
@@ -6263,6 +6269,8 @@
     <string name="settingsAppearanceWash">Voile de la fenêtre</string>
     <string name="settingsAppearanceWashDescription">La part de la couleur du thème qui couvre l’arrière-plan flou. 40 %% est la valeur par défaut.</string>
     <string name="settingsAppearanceWashValue">%1$s %% d’opacité</string>
+    <string name="settingsAppearanceZenMode">Zen mode</string>
+    <string name="settingsAppearanceZenModeDescription">Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.</string>
     <string name="settingsAutomationAddTime">Ajouter une heure</string>
     <string name="settingsAutomationBack">Retour</string>
     <string name="settingsAutomationBroughtNote">Fournie par la procédure Heartbeat. Pour la modifier ou la retirer, désactivez la procédure dans Réglages, Procédures.</string>
@@ -9828,6 +9836,8 @@
     <string name="shellTopBarRestore">Restaurer</string>
     <string name="shellTopBarSettings">Réglages</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
+    <string name="shellTopBarZenEnter">Enter Zen mode</string>
+    <string name="shellTopBarZenLeave">Leave Zen mode</string>
     <string name="shellTranscribeFailed">Transcription impossible. Vous pouvez toujours taper.</string>
     <string name="shellUpdateAlpha">Mises à jour alpha</string>
     <string name="shellUpdateAvailable">Mise à jour disponible : %1$s</string>

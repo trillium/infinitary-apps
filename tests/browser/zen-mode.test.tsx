@@ -1,0 +1,89 @@
+import type { Appearance } from "@shared/preferences";
+import { expect, test } from "vitest";
+import { cdp, page, userEvent } from "vitest/browser";
+import { fakeBridge } from "./bridge";
+import { freshHome } from "./freshHome";
+import { openSize, openWindow } from "./window";
+
+/**
+ * Zen mode (docs/renderer.md, "Zen mode"), FORK-905's approved plan: the captain asked for a mode
+ * that takes the whole screen and cuts wasted space. In the window it hides the top bar and folds
+ * the side panels, the top bar returns once the pointer has rested on the top edge for 300 ms,
+ * the top bar's Zen button and Settings' switch both reach it, and the switch's off removes the
+ * button and leaves Zen.
+ */
+
+const root = document.documentElement;
+const bar = () => document.querySelector<HTMLElement>("[data-topbar]");
+const zenButton = () => document.querySelector<HTMLElement>("[data-zen-button]");
+const shown = () =>
+  bar() ? getComputedStyle(bar() as HTMLElement).visibility === "visible" : false;
+const pointerAt = (y: number) =>
+  cdp().send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 400, y });
+
+test("the button enters Zen, the top bar returns after a 300 ms rest on the top edge, and the switch's off leaves", async () => {
+  const home = freshHome();
+  const read = home["inf:settings:appearance:get"];
+  if (!read || typeof read === "function") throw new Error("The home reads no appearance");
+  let saved: Appearance = read;
+  const bridge = fakeBridge(home);
+  bridge.answer("inf:settings:appearance:get", () => saved);
+  bridge.answer("inf:settings:appearance:set", (appearance) => {
+    saved = appearance;
+    return saved;
+  });
+  await openSize();
+  await openWindow(bridge);
+
+  // Section: the usual window has the button before Settings and no Zen mark.
+  await expect.poll(() => zenButton()?.getAttribute("aria-label")).toBe("Enter Zen mode");
+  const actions = [...(bar()?.querySelector("[data-topbar-actions]")?.children ?? [])];
+  const labels = actions.map((each) => each.getAttribute("aria-label"));
+  expect(labels.indexOf("Enter Zen mode")).toBe(labels.indexOf("Settings") - 1);
+  expect(root.hasAttribute("data-zen")).toBe(false);
+  expect(shown()).toBe(true);
+
+  // Section: a press saves this window's Zen, hides the top bar and folds the side panels.
+  await userEvent.click(page.getByRole("button", { name: "Enter Zen mode" }));
+  await expect.poll(() => saved.zen).toBe(true);
+  await expect.poll(() => root.hasAttribute("data-zen")).toBe(true);
+  expect(root.hasAttribute("data-rails-folded")).toBe(true);
+  await expect.poll(shown).toBe(false);
+
+  // Section: a pointer passing the top edge in well under 300 ms brings nothing back.
+  await pointerAt(1);
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  await pointerAt(300);
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  expect(root.hasAttribute("data-zen-bar")).toBe(false);
+  expect(shown()).toBe(false);
+
+  // Section: a pointer that rests on it brings the bar back over the window, and leaving it sends it away.
+  await pointerAt(1);
+  await new Promise((resolve) => setTimeout(resolve, 150));
+  expect(root.hasAttribute("data-zen-bar")).toBe(false);
+  await expect.poll(() => root.hasAttribute("data-zen-bar")).toBe(true);
+  await expect.poll(shown).toBe(true);
+  expect(zenButton()?.getAttribute("aria-label")).toBe("Leave Zen mode");
+  await pointerAt(400);
+  await expect.poll(() => root.hasAttribute("data-zen-bar")).toBe(false);
+  await expect.poll(shown).toBe(false);
+
+  // Section: the switch's off, from Settings, leaves Zen and removes the button.
+  await pointerAt(1);
+  await expect.poll(shown).toBe(true);
+  await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
+  await userEvent.click(page.getByRole("tab", { name: "Appearance", exact: true }));
+  const row = () => document.querySelector<HTMLElement>('[data-setting="zen-mode-offered"]');
+  await expect
+    .poll(() => row()?.querySelector('[role="switch"]')?.getAttribute("aria-checked"))
+    .toBe("true");
+  await userEvent.click(page.getByRole("switch", { name: "Zen mode", exact: true }));
+  await expect.poll(() => saved.zenOffered).toBe(false);
+  expect(saved.zen).toBe(false);
+  await expect.poll(() => root.hasAttribute("data-zen")).toBe(false);
+  expect(root.hasAttribute("data-rails-folded")).toBe(false);
+  await userEvent.keyboard("{Escape}");
+  await expect.poll(() => bar()?.querySelector("[data-topbar-actions]") !== null).toBe(true);
+  expect(zenButton()).toBeNull();
+});

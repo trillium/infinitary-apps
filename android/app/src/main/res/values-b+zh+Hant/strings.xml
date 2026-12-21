@@ -1823,6 +1823,8 @@
     <string name="commandViewsRightWords">清單, 卡片堆, 對話, 檢視, 右</string>
     <string name="commandWhatsNewShow">顯示新功能</string>
     <string name="commandWhatsNewShowWords">發布, 說明, 變更, 版本</string>
+    <string name="commandWindowZen">Enter or leave Zen mode</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, hide, top bar, panels</string>
     <string name="composerContinueWriting">繼續輸入</string>
     <string name="composerFileOver1gb">該檔案超過 1 GB，已超出船員可複製的上限。</string>
     <string name="composerFilePickerWebView">網頁檢視中無法使用檔案選擇器。請在提供它的電腦上使用 Infinitary。</string>
@@ -3442,6 +3444,7 @@
     <string name="menuSendFeedback">傳送意見回饋…</string>
     <string name="menuSettings">設定…</string>
     <string name="menuWhatsNew">Infinitary 的新功能</string>
+    <string name="menuZenMode">Enter or Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">修正錯誤後合併</string>
     <string name="mergeButtonBatch">隨下一個批次合併</string>
     <string name="mergeButtonBranch">合併分支</string>
@@ -3860,6 +3863,8 @@
     <string name="panelChangeVoiceModel">語音模型</string>
     <string name="panelChangeWindowSize">文字大小</string>
     <string name="panelChangeWindowWash">視窗底色</string>
+    <string name="panelChangeZenMode">Enter or leave Zen mode</string>
+    <string name="panelChangeZenModeOffered">Offer Zen mode</string>
     <string name="panelCollapse">收合 %1$s</string>
     <string name="panelCommandGone">它的面板目前不在這裡</string>
     <string name="panelCommandHidden">「%1$s」面板已隱藏</string>
@@ -5454,6 +5459,7 @@
     <string name="refuseThisIsTheOnlyCard">這是唯一一張卡片</string>
     <string name="refuseTonightIsOfferedUntil8">「今晚」可在凌晨 4:00 到晚上 8:00 之間選擇</string>
     <string name="refuseUpdatesAreOffInThisBuild">此版本已關閉更新</string>
+    <string name="refuseZenModeIsOff">Zen mode is turned off in Settings → Appearance</string>
     <string name="resetCommandDone">Infinitary 已重設。下次開啟時會顯示歡迎畫面。</string>
     <string name="resetCommandHelp">確認是你本人後，刪除 Infinitary 在這裡保存的一切。</string>
     <string name="resetCommandKept">你沒有確認，所以沒有重設任何內容。</string>
@@ -5837,6 +5843,8 @@
     <string name="settingsAppearanceWash">視窗底色</string>
     <string name="settingsAppearanceWashDescription">主題顏色覆蓋模糊背景的程度。預設為 40%%。</string>
     <string name="settingsAppearanceWashValue">%1$s%% 不透明度</string>
+    <string name="settingsAppearanceZenMode">Zen mode</string>
+    <string name="settingsAppearanceZenModeDescription">Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.</string>
     <string name="settingsAutomationAddTime">新增時間</string>
     <string name="settingsAutomationBack">返回</string>
     <string name="settingsAutomationBroughtNote">隨 Heartbeat 作業手冊提供。若要變更或移除，請在設定的作業手冊中關閉該手冊。</string>
@@ -9266,6 +9274,8 @@
     <string name="shellTopBarRestore">還原</string>
     <string name="shellTopBarSettings">設定</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
+    <string name="shellTopBarZenEnter">Enter Zen mode</string>
+    <string name="shellTopBarZenLeave">Leave Zen mode</string>
     <string name="shellTranscribeFailed">無法轉成文字。你仍然可以用打字的。</string>
     <string name="shellUpdateAlpha">Alpha 版更新</string>
     <string name="shellUpdateAvailable">有可用的更新：%1$s</string>

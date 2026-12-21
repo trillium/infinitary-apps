@@ -83,7 +83,7 @@ export function useShellLayout(): ShellLayout {
  * message, or Settings, which keeps its own centred composition while the
  * rails' panels keep their pages behind it.
  */
-export type RailFold = "card" | "prompt" | "settings";
+export type RailFold = "card" | "prompt" | "settings" | "zen";
 
 const folding = new Set<RailFold>();
 const foldListeners = new Set<() => void>();

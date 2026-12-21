@@ -290,5 +290,7 @@
   "commandViewsRight": "Show the view on the right",
   "commandViewsRightWords": "list, stack, conversation, view, right",
   "commandWhatsNewShow": "Show what's new",
-  "commandWhatsNewShowWords": "release, notes, changes, version"
+  "commandWhatsNewShowWords": "release, notes, changes, version",
+  "commandWindowZen": "Enter or leave Zen mode",
+  "commandWindowZenWords": "zen, full screen, fullscreen, focus, quiet, hide, top bar, panels"
 }

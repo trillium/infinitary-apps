@@ -1975,6 +1975,8 @@
     <string name="commandViewsRightWords">lista, pilha, conversa, visualização, direita</string>
     <string name="commandWhatsNewShow">Mostrar as novidades</string>
     <string name="commandWhatsNewShowWords">lançamento, notas, novidades, alterações, versão</string>
+    <string name="commandWindowZen">Enter or leave Zen mode</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, hide, top bar, panels</string>
     <string name="composerContinueWriting">Continuar escrevendo</string>
     <string name="composerFileOver1gb">Esse arquivo passa de 1 GB, o máximo que um tripulante pode copiar.</string>
     <string name="composerFilePickerWebView">O seletor de arquivos não está disponível na visualização web. Use o Infinitary no computador que a fornece.</string>
@@ -3674,6 +3676,7 @@
     <string name="menuSendFeedback">Enviar feedback…</string>
     <string name="menuSettings">Ajustes…</string>
     <string name="menuWhatsNew">Novidades do Infinitary</string>
+    <string name="menuZenMode">Enter or Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">Mesclar depois de corrigir os erros</string>
     <string name="mergeButtonBatch">Mesclar no próximo lote</string>
     <string name="mergeButtonBranch">Mesclar o branch</string>
@@ -4116,6 +4119,8 @@
     <string name="panelChangeVoiceModel">Modelo de voz</string>
     <string name="panelChangeWindowSize">Tamanho do texto</string>
     <string name="panelChangeWindowWash">Véu da janela</string>
+    <string name="panelChangeZenMode">Enter or leave Zen mode</string>
+    <string name="panelChangeZenModeOffered">Offer Zen mode</string>
     <string name="panelCollapse">Recolher %1$s</string>
     <string name="panelCommandGone">O painel dele não está aqui agora</string>
     <string name="panelCommandHidden">O painel %1$s está oculto</string>
@@ -5852,6 +5857,7 @@
     <string name="refuseThisIsTheOnlyCard">Este é o único cartão</string>
     <string name="refuseTonightIsOfferedUntil8">Hoje à noite é oferecido das 4:00 às 20:00</string>
     <string name="refuseUpdatesAreOffInThisBuild">As atualizações estão desativadas nesta versão</string>
+    <string name="refuseZenModeIsOff">Zen mode is turned off in Settings → Appearance</string>
     <string name="resetCommandDone">O Infinitary foi redefinido. Na próxima vez, ele abre na tela de boas-vindas.</string>
     <string name="resetCommandHelp">Apaga tudo o que o Infinitary guarda aqui, depois que você confirmar que é você.</string>
     <string name="resetCommandKept">Você não confirmou, então nada foi redefinido.</string>
@@ -6263,6 +6269,8 @@
     <string name="settingsAppearanceWash">Véu da janela</string>
     <string name="settingsAppearanceWashDescription">Quanto da cor do tema cobre o fundo desfocado. 40%% é o padrão.</string>
     <string name="settingsAppearanceWashValue">%1$s%% de opacidade</string>
+    <string name="settingsAppearanceZenMode">Zen mode</string>
+    <string name="settingsAppearanceZenModeDescription">Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.</string>
     <string name="settingsAutomationAddTime">Adicionar horário</string>
     <string name="settingsAutomationBack">Voltar</string>
     <string name="settingsAutomationBroughtNote">Vem com o manual Heartbeat. Para alterá-la ou removê-la, desative o manual em Ajustes, Manuais.</string>
@@ -9828,6 +9836,8 @@
     <string name="shellTopBarRestore">Restaurar</string>
     <string name="shellTopBarSettings">Ajustes</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
+    <string name="shellTopBarZenEnter">Enter Zen mode</string>
+    <string name="shellTopBarZenLeave">Leave Zen mode</string>
     <string name="shellTranscribeFailed">Não foi possível transcrever isso. Você ainda pode digitar.</string>
     <string name="shellUpdateAlpha">Atualizações alfa</string>
     <string name="shellUpdateAvailable">Atualização disponível: %1$s</string>

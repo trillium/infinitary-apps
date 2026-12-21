@@ -1592,6 +1592,8 @@
 "commandViewsRightWords" = "list, stack, conversation, view, right";
 "commandWhatsNewShow" = "Show what's new";
 "commandWhatsNewShowWords" = "release, notes, changes, version";
+"commandWindowZen" = "Enter or leave Zen mode";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, hide, top bar, panels";
 "composerContinueWriting" = "Continue writing";
 "composerFileOver1gb" = "That file is over 1 GB, the most a crewmate can copy.";
 "composerFilePickerWebView" = "The file picker is not available in the web view. Use Infinitary on the computer that serves it.";
@@ -3087,6 +3089,7 @@
 "menuSendFeedback" = "Send Feedback…";
 "menuSettings" = "Settings…";
 "menuWhatsNew" = "What’s New in Infinitary";
+"menuZenMode" = "Enter or Leave Zen Mode";
 "mergeButtonAfterFixing" = "Merge after fixing errors";
 "mergeButtonBatch" = "Merge in the next batch";
 "mergeButtonBranch" = "Merge the branch";
@@ -3469,6 +3472,8 @@
 "panelChangeVoiceModel" = "Voice model";
 "panelChangeWindowSize" = "Text size";
 "panelChangeWindowWash" = "Window wash";
+"panelChangeZenMode" = "Enter or leave Zen mode";
+"panelChangeZenModeOffered" = "Offer Zen mode";
 "panelCollapse" = "Collapse %1$@";
 "panelCommandGone" = "Its panel is not here now";
 "panelCommandHidden" = "The %1$@ panel is hidden";
@@ -4850,6 +4855,7 @@
 "refuseThisIsTheOnlyCard" = "This is the only card";
 "refuseTonightIsOfferedUntil8" = "Tonight is offered from 4:00 AM until 8:00 PM";
 "refuseUpdatesAreOffInThisBuild" = "Updates are off in this build";
+"refuseZenModeIsOff" = "Zen mode is turned off in Settings → Appearance";
 "resetCommandDone" = "Infinitary is reset. It opens on the welcome screen next time.";
 "resetCommandHelp" = "Deletes everything Infinitary keeps here, once you confirm it is you.";
 "resetCommandKept" = "You did not confirm, so nothing was reset.";
@@ -5191,6 +5197,8 @@
 "settingsAppearanceWash" = "Window wash";
 "settingsAppearanceWashDescription" = "How much of the theme color covers the blurred background. 40%% is the default.";
 "settingsAppearanceWashValue" = "%1$@%% opacity";
+"settingsAppearanceZenMode" = "Zen mode";
+"settingsAppearanceZenModeDescription" = "Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.";
 "settingsAutomationAddTime" = "Add a time";
 "settingsAutomationBack" = "Back";
 "settingsAutomationBroughtNote" = "Comes with the Heartbeat runbook. To change or remove it, turn the runbook off in Settings, Runbooks.";
@@ -8412,6 +8420,8 @@
 "shellTopBarRestore" = "Restore";
 "shellTopBarSettings" = "Settings";
 "shellTopBarWrapped" = "Wrapped %1$@";
+"shellTopBarZenEnter" = "Enter Zen mode";
+"shellTopBarZenLeave" = "Leave Zen mode";
 "shellTranscribeFailed" = "Could not transcribe that. You can still type.";
 "shellUpdateAlpha" = "Alpha updates";
 "shellUpdateAvailable" = "Update available: %1$@";

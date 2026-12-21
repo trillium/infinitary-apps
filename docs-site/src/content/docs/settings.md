@@ -153,6 +153,14 @@ Fast path sets the task to Urgent, so its waiting heavy runs start ahead of ever
 **Leave fast path** puts back the priority the task had.
 Turned off, the buttons are hidden and every task's priority stays as it is.
 
+### Zen mode
+
+**Zen mode** is on by default.
+It takes this computer's window to the whole screen, hides the top bar until the pointer rests on the top edge of the screen, and folds the side panels away; their keys still open them.
+Press **Option+Command+Z** (**Ctrl+Alt+Z** on Linux and Windows), the Zen button before Settings in the top bar, **View → Enter or Leave Zen Mode**, or say "zen mode" to your first mate or to command search.
+A window left in Zen mode opens in it again, and leaving full screen the system's way leaves Zen mode too.
+Turned off in **Appearance**, the button, the key and the words go, and the window leaves Zen mode.
+
 ### Fonts
 
 Infinitary has three fonts you can choose:

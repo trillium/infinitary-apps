@@ -1673,6 +1673,8 @@ public enum PhoneMessages {
     public static func `commandViewsRightWords`() -> String { PhoneWords.format("commandViewsRightWords", []) }
     public static func `commandWhatsNewShow`() -> String { PhoneWords.format("commandWhatsNewShow", []) }
     public static func `commandWhatsNewShowWords`() -> String { PhoneWords.format("commandWhatsNewShowWords", []) }
+    public static func `commandWindowZen`() -> String { PhoneWords.format("commandWindowZen", []) }
+    public static func `commandWindowZenWords`() -> String { PhoneWords.format("commandWindowZenWords", []) }
     public static func `composerContinueWriting`() -> String { PhoneWords.format("composerContinueWriting", []) }
     public static func `composerFileOver1gb`() -> String { PhoneWords.format("composerFileOver1gb", []) }
     public static func `composerFilePickerWebView`() -> String { PhoneWords.format("composerFilePickerWebView", []) }
@@ -3209,6 +3211,7 @@ public enum PhoneMessages {
     public static func `menuSendFeedback`() -> String { PhoneWords.format("menuSendFeedback", []) }
     public static func `menuSettings`() -> String { PhoneWords.format("menuSettings", []) }
     public static func `menuWhatsNew`() -> String { PhoneWords.format("menuWhatsNew", []) }
+    public static func `menuZenMode`() -> String { PhoneWords.format("menuZenMode", []) }
     public static func `mergeButtonAfterFixing`() -> String { PhoneWords.format("mergeButtonAfterFixing", []) }
     public static func `mergeButtonBatch`() -> String { PhoneWords.format("mergeButtonBatch", []) }
     public static func `mergeButtonBranch`() -> String { PhoneWords.format("mergeButtonBranch", []) }
@@ -3603,6 +3606,8 @@ public enum PhoneMessages {
     public static func `panelChangeVoiceModel`() -> String { PhoneWords.format("panelChangeVoiceModel", []) }
     public static func `panelChangeWindowSize`() -> String { PhoneWords.format("panelChangeWindowSize", []) }
     public static func `panelChangeWindowWash`() -> String { PhoneWords.format("panelChangeWindowWash", []) }
+    public static func `panelChangeZenMode`() -> String { PhoneWords.format("panelChangeZenMode", []) }
+    public static func `panelChangeZenModeOffered`() -> String { PhoneWords.format("panelChangeZenModeOffered", []) }
     public static func `panelCollapse`(`title`: String) -> String { PhoneWords.format("panelCollapse", [`title`]) }
     public static func `panelCommandGone`() -> String { PhoneWords.format("panelCommandGone", []) }
     public static func `panelCommandHidden`(`title`: String) -> String { PhoneWords.format("panelCommandHidden", [`title`]) }
@@ -5055,6 +5060,7 @@ public enum PhoneMessages {
     public static func `refuseThisIsTheOnlyCard`() -> String { PhoneWords.format("refuseThisIsTheOnlyCard", []) }
     public static func `refuseTonightIsOfferedUntil8`() -> String { PhoneWords.format("refuseTonightIsOfferedUntil8", []) }
     public static func `refuseUpdatesAreOffInThisBuild`() -> String { PhoneWords.format("refuseUpdatesAreOffInThisBuild", []) }
+    public static func `refuseZenModeIsOff`() -> String { PhoneWords.format("refuseZenModeIsOff", []) }
     public static func `resetCommandDone`() -> String { PhoneWords.format("resetCommandDone", []) }
     public static func `resetCommandHelp`() -> String { PhoneWords.format("resetCommandHelp", []) }
     public static func `resetCommandKept`() -> String { PhoneWords.format("resetCommandKept", []) }
@@ -5410,6 +5416,8 @@ public enum PhoneMessages {
     public static func `settingsAppearanceWash`() -> String { PhoneWords.format("settingsAppearanceWash", []) }
     public static func `settingsAppearanceWashDescription`() -> String { PhoneWords.format("settingsAppearanceWashDescription", []) }
     public static func `settingsAppearanceWashValue`(`percent`: String) -> String { PhoneWords.format("settingsAppearanceWashValue", [`percent`]) }
+    public static func `settingsAppearanceZenMode`() -> String { PhoneWords.format("settingsAppearanceZenMode", []) }
+    public static func `settingsAppearanceZenModeDescription`() -> String { PhoneWords.format("settingsAppearanceZenModeDescription", []) }
     public static func `settingsAutomationAddTime`() -> String { PhoneWords.format("settingsAutomationAddTime", []) }
     public static func `settingsAutomationBack`() -> String { PhoneWords.format("settingsAutomationBack", []) }
     public static func `settingsAutomationBroughtNote`() -> String { PhoneWords.format("settingsAutomationBroughtNote", []) }
@@ -8700,6 +8708,8 @@ public enum PhoneMessages {
     public static func `shellTopBarRestore`() -> String { PhoneWords.format("shellTopBarRestore", []) }
     public static func `shellTopBarSettings`() -> String { PhoneWords.format("shellTopBarSettings", []) }
     public static func `shellTopBarWrapped`(`year`: String) -> String { PhoneWords.format("shellTopBarWrapped", [`year`]) }
+    public static func `shellTopBarZenEnter`() -> String { PhoneWords.format("shellTopBarZenEnter", []) }
+    public static func `shellTopBarZenLeave`() -> String { PhoneWords.format("shellTopBarZenLeave", []) }
     public static func `shellTranscribeFailed`() -> String { PhoneWords.format("shellTranscribeFailed", []) }
     public static func `shellUpdateAlpha`() -> String { PhoneWords.format("shellUpdateAlpha", []) }
     public static func `shellUpdateAvailable`(`version`: String) -> String { PhoneWords.format("shellUpdateAvailable", [`version`]) }
@@ -10968,6 +10978,8 @@ extension PhoneWords {
         "commandViewsRightWords": [],
         "commandWhatsNewShow": [],
         "commandWhatsNewShowWords": [],
+        "commandWindowZen": [],
+        "commandWindowZenWords": [],
         "composerContinueWriting": [],
         "composerFileOver1gb": [],
         "composerFilePickerWebView": [],
@@ -12504,6 +12516,7 @@ extension PhoneWords {
         "menuSendFeedback": [],
         "menuSettings": [],
         "menuWhatsNew": [],
+        "menuZenMode": [],
         "mergeButtonAfterFixing": [],
         "mergeButtonBatch": [],
         "mergeButtonBranch": [],
@@ -12898,6 +12911,8 @@ extension PhoneWords {
         "panelChangeVoiceModel": [],
         "panelChangeWindowSize": [],
         "panelChangeWindowWash": [],
+        "panelChangeZenMode": [],
+        "panelChangeZenModeOffered": [],
         "panelCollapse": ["title"],
         "panelCommandGone": [],
         "panelCommandHidden": ["title"],
@@ -14350,6 +14365,7 @@ extension PhoneWords {
         "refuseThisIsTheOnlyCard": [],
         "refuseTonightIsOfferedUntil8": [],
         "refuseUpdatesAreOffInThisBuild": [],
+        "refuseZenModeIsOff": [],
         "resetCommandDone": [],
         "resetCommandHelp": [],
         "resetCommandKept": [],
@@ -14705,6 +14721,8 @@ extension PhoneWords {
         "settingsAppearanceWash": [],
         "settingsAppearanceWashDescription": [],
         "settingsAppearanceWashValue": ["percent"],
+        "settingsAppearanceZenMode": [],
+        "settingsAppearanceZenModeDescription": [],
         "settingsAutomationAddTime": [],
         "settingsAutomationBack": [],
         "settingsAutomationBroughtNote": [],
@@ -17995,6 +18013,8 @@ extension PhoneWords {
         "shellTopBarRestore": [],
         "shellTopBarSettings": [],
         "shellTopBarWrapped": ["year"],
+        "shellTopBarZenEnter": [],
+        "shellTopBarZenLeave": [],
         "shellTranscribeFailed": [],
         "shellUpdateAlpha": [],
         "shellUpdateAvailable": ["version"],

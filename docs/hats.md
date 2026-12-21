@@ -12,7 +12,7 @@ The row is `settings.hats`, read and written through `inf:settings:hats:get` and
 A window that views another Mac's first mate reads and saves the same row, asked of a first mate that lists `hats-settings` (`docs/view.md`).
 The first mate reaches it through the `hats` line of the action catalog (`src/shared/actions.ts`), with the value `{ enabled?, showOnStart? }`; a panel reads it through `settings.current`'s `hats` name, which delivers `{ enabled, colors, shapes }`, the colors and shapes that are on; the cheatsheet card draws only those.
 A row an older or newer build wrote that this build cannot read is the defaults, which have the switch on.
-Hat stability is kept in a row of its own, `settings.hats-stability`, and joined into the hats row as `stability`, so a build from before it still reads the hats row it strictly knows; a view or first mate without the change `hats-stability` is neither sent the field nor asked to save it (`src/shared/contract-changes/hats-stability.md`).
+Hat stability is kept in a row of its own, `settings.hats-stability`, and joined into the hats row as `stability`, so a build from before it still reads the hats row it strictly knows; a view or first mate without the change `hats-stability` is neither sent the field nor asked to save it, and a hats row written without it keeps the saved pick (`src/shared/contract-changes/hats-stability.md`).
 
 | Row | VS Code's setting | Default |
 | --- | --- | --- |

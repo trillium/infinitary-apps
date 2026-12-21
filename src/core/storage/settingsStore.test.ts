@@ -1004,9 +1004,10 @@ describe("dictation", () => {
 });
 
 // FORK-909 (the captain: "I like greedy hat reallocation in cursorless"): Hat stability is kept
-// in a row of its own, so the hats row stays the one a build from before it strictly reads, and
-// a hats row that build saved still reads with its other choices.
-it("keeps hat stability beside the hats row an older build reads", () => {
+// in a row of its own, so the hats row stays the one a build from before it strictly reads, a
+// hats row that build saved still reads with its other choices, and a view from before it, which
+// saves the hats row without the field, leaves the captain's pick as it was.
+it("keeps hat stability beside the hats row an older build reads, and through its saves", () => {
   const db = openInMemoryDatabase();
   try {
     const settings = new SettingsStore(db);
@@ -1023,8 +1024,12 @@ it("keeps hat stability beside the hats row an older build reads", () => {
     expect(new SettingsStore(db).getHats()).toEqual({ ...older, stability: "balanced" });
     const kept = hatsSettingsSchema.omit({ stability: true }).strict();
     expect(kept.parse(JSON.parse(readRow("hats") ?? "null"))).toEqual(older);
-    settings.setHats(older);
-    expect(readRow("hats-stability")).toBeUndefined();
+    settings.setHats({ ...older, sizeAdjustment: 30 });
+    expect(new SettingsStore(db).getHats()).toEqual({
+      ...older,
+      sizeAdjustment: 30,
+      stability: "balanced",
+    });
   } finally {
     db.close();
   }

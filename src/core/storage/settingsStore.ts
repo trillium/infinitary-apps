@@ -1176,7 +1176,8 @@ export class SettingsStore {
   /**
    * Settings → Keyboard's Cursorless group; a row this build cannot read is the
    * shipped defaults, on. Hat stability is kept in a row of its own, so a build
-   * from before it still reads the hats row it strictly knows.
+   * from before it still reads the hats row it strictly knows, and a row written
+   * without it, as a view from before it writes one, keeps the saved pick.
    */
   getHats(): HatsSettings {
     const parsed = hatsSettingsSchema.safeParse(this.get("hats"));
@@ -1190,8 +1191,7 @@ export class SettingsStore {
   setHats(setting: HatsSettings): void {
     const { stability, ...row } = setting;
     this.set("hats", row);
-    if (stability === undefined) this.remove("hats-stability");
-    else this.set("hats-stability", { stability });
+    if (stability !== undefined) this.set("hats-stability", { stability });
   }
 
   /** The Cheatsheet panel switch, a row of its own beside `hats`; a row this build cannot read is on. */

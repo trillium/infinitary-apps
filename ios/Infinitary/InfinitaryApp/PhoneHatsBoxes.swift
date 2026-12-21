@@ -8,7 +8,17 @@ import UIKit
     /// Where each message box sits, by the view drawn behind it.
     static let markers = NSHashTable<UIView>.weakObjects()
 
-    /// The text box whose frame holds the point, if any; never a secret one, which no action reads or writes.
+    /// The screen on top of the window: the last sheet or cover presented, or the window's own screen. A sheet leaves the
+    /// screen under it in the window, neither hidden nor transparent, so the boxes and buttons a hat can reach are the top
+    /// screen's alone.
+    static func topScreen(of window: UIWindow) -> UIView {
+        var top = window.rootViewController
+        while let next = top?.presentedViewController, !next.isBeingDismissed { top = next }
+        return top?.view ?? window
+    }
+
+    /// The text box whose frame holds the point, if any, on the top screen; never a secret one, which no action reads or
+    /// writes.
     static func field(at point: CGPoint, in window: UIWindow) -> (UIView & UITextInput)? {
         var found: (UIView & UITextInput)?
         func walk(_ view: UIView) {
@@ -19,7 +29,7 @@ import UIKit
             }
             view.subviews.forEach(walk)
         }
-        walk(window)
+        walk(topScreen(of: window))
         return found
     }
 
@@ -35,7 +45,8 @@ import UIKit
     /// word, so a box the picture shows words in gives its own lines in place of the read ones. A box the picture shows
     /// no words in is covered, scrolled away or blank and gives none, so no hat lands on a sheet over it. The words drawn
     /// in an empty box are its placeholder, which the box does not hold, so they get no hat, as the desktop puts none
-    /// on a placeholder. A box that holds a secret gives no words either, so no hat, copy or bring can reach its text.
+    /// on a placeholder. A box that holds a secret gives no words either, so no hat, copy or bring can reach its text. A box
+    /// on a screen under a sheet leaves the read lines alone, which are the sheet's words over it.
     static func lines(_ read: [PhoneHatsReading.Line], in window: UIWindow) -> [PhoneHatsReading.Line] {
         var lines = read
         func walk(_ view: UIView) {
@@ -53,7 +64,7 @@ import UIKit
             }
             view.subviews.forEach(walk)
         }
-        walk(window)
+        walk(topScreen(of: window))
         return lines.sorted { ($0.frame.minY, $0.frame.minX) < ($1.frame.minY, $1.frame.minX) }
     }
 
@@ -131,7 +142,7 @@ import UIKit
     }
 
     static func isMessageBox(_ field: UITextView) -> Bool {
-        guard field.isEditable, let window = field.window else { return false }
+        guard field.isEditable, let window = field.window, field.isDescendant(of: topScreen(of: window)) else { return false }
         let center = field.convert(CGPoint(x: field.bounds.midX, y: field.bounds.midY), to: window)
         return markers.allObjects.contains { $0.window === window && $0.convert($0.bounds, to: window).contains(center) }
     }
@@ -189,10 +200,12 @@ import UIKit
 @MainActor enum PhoneHatTargets {
     static let markers = NSHashTable<PhoneHatFollowMarker.Marker>.weakObjects()
 
-    /// Presses the button drawn at the point, as a tap would, so a button that is off takes nothing; false when none is.
+    /// Presses the button drawn at the point on the top screen, as a tap would, so a button that is off takes nothing;
+    /// false when none is.
     static func press(at point: CGPoint, in window: UIWindow) -> Bool {
+        let screen = PhoneHatsBoxes.topScreen(of: window)
         guard let marker = markers.allObjects.last(where: {
-            $0.window === window && !$0.isHiddenOnScreen && $0.convert($0.bounds, to: window).contains(point)
+            $0.window === window && $0.isDescendant(of: screen) && !$0.isHiddenOnScreen && $0.convert($0.bounds, to: window).contains(point)
         }) else { return false }
         if marker.enabled { marker.press?() }
         return true

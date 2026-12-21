@@ -1664,6 +1664,7 @@ public enum PhoneMessages {
     public static func `composerHintReplaces`() -> String { PhoneWords.format("composerHintReplaces", []) }
     public static func `composerHintSendsAsNew`() -> String { PhoneWords.format("composerHintSendsAsNew", []) }
     public static func `composerLines`(`count`: Int) -> String { PhoneWords.format("composerLines", [`count`]) }
+    public static func `composerMaybeSent`() -> String { PhoneWords.format("composerMaybeSent", []) }
     public static func `composerPictureOpen`(`name`: String) -> String { PhoneWords.format("composerPictureOpen", [`name`]) }
     public static func `composerPicturePeekHint`() -> String { PhoneWords.format("composerPicturePeekHint", []) }
     public static func `composerPictureTooBig`(`max`: String) -> String { PhoneWords.format("composerPictureTooBig", [`max`]) }
@@ -10741,6 +10742,7 @@ extension PhoneWords {
         "composerHintReplaces": [],
         "composerHintSendsAsNew": [],
         "composerLines": ["count"],
+        "composerMaybeSent": [],
         "composerPictureOpen": ["name"],
         "composerPicturePeekHint": [],
         "composerPictureTooBig": ["max"],

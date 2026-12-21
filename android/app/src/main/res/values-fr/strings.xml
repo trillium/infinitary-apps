@@ -1970,6 +1970,7 @@
         <item quantity="many">%1$s lignes</item>
         <item quantity="other">%1$s lignes</item>
     </plurals>
+    <string name="composerMaybeSent">That message may have arrived. Check the conversation before sending it again.</string>
     <string name="composerPictureOpen">Ouvrir %1$s</string>
     <string name="composerPicturePeekHint">Cliquez ou appuyez sur Entrée pour ouvrir</string>
     <string name="composerPictureTooBig">Cette image est trop volumineuse, elle n’a donc pas été ajoutée. Chaque image peut faire jusqu’à %1$s Mo.</string>

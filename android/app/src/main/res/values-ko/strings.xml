@@ -1816,6 +1816,7 @@
     <plurals name="composerLines">
         <item quantity="other">%1$s줄</item>
     </plurals>
+    <string name="composerMaybeSent">That message may have arrived. Check the conversation before sending it again.</string>
     <string name="composerPictureOpen">%1$s 열기</string>
     <string name="composerPicturePeekHint">클릭하거나 Enter를 눌러 열기</string>
     <string name="composerPictureTooBig">이 사진은 너무 커서 추가하지 않았어요. 사진은 한 장에 %1$sMB까지 넣을 수 있어요.</string>

@@ -651,6 +651,7 @@ On macOS it dials through macOS's own nc, as every device does (`docs/devices.md
   `heardAt` is the last moment it heard anything, recorded at each change of contact.
 - **Requests** ride only a welcomed connection.
   A change asked while the other Mac is out of reach is refused at once, and a request in flight when the connection drops is refused and never asked again, whether or not the other Mac had done it.
+  The message box words a send refused that way as `maybe-sent` ("That message may have arrived"), never as not sent, and keeps the words in the box; a send refused with the link already down is `not-sent`.
   Only a read asked while the device is still reaching the other Mac - at its start, or in the one attempt right after a drop - waits for that attempt.
 - **Catching up**: a welcome that replays sends the missed pushes in order and nothing else is needed.
   A push that skips a number was lost on the way: the link drops that connection and dials again at once from the push it held, so the other Mac replays the rest (`docs/connection.md`, "Catching up").

@@ -13,6 +13,7 @@
     "one": "{count} line",
     "other": "{count} lines"
   },
+  "composerMaybeSent": "That message may have arrived. Check the conversation before sending it again.",
   "composerPictureOpen": "Open {name}",
   "composerPicturePeekHint": "Click or Enter to open",
   "composerPictureTooBig": "That picture is too large, so it was not added. Each picture can be up to {max} MB.",

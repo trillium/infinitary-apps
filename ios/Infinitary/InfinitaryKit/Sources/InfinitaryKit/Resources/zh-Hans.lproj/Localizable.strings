@@ -1582,6 +1582,7 @@
 "composerHintFeedback" = "%1$@：向 Infinitary 的开发者报告问题或提出想法";
 "composerHintReplaces" = "替换 ·";
 "composerHintSendsAsNew" = "作为新消息发送";
+"composerMaybeSent" = "That message may have arrived. Check the conversation before sending it again.";
 "composerPictureOpen" = "打开 %1$@";
 "composerPicturePeekHint" = "点击或按 Enter 打开";
 "composerPictureTooBig" = "该图片太大，未添加。每张图片最大 %1$@ MB。";

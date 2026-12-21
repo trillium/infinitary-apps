@@ -2201,6 +2201,7 @@
         <item quantity="many">%1$s سطرًا</item>
         <item quantity="other">%1$s سطر</item>
     </plurals>
+    <string name="composerMaybeSent">That message may have arrived. Check the conversation before sending it again.</string>
     <string name="composerPictureOpen">فتح %1$s</string>
     <string name="composerPicturePeekHint">انقر أو اضغط Enter للفتح</string>
     <string name="composerPictureTooBig">هذه الصورة كبيرة جدًا، لذا لم تُضف. يمكن أن يصل حجم كل صورة إلى %1$s ميغابايت.</string>

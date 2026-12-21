@@ -2045,6 +2045,7 @@
         <item quantity="many">%1$s wierszy</item>
         <item quantity="other">%1$s wiersza</item>
     </plurals>
+    <string name="composerMaybeSent">That message may have arrived. Check the conversation before sending it again.</string>
     <string name="composerPictureOpen">Otwórz %1$s</string>
     <string name="composerPicturePeekHint">Kliknij lub naciśnij Enter, aby otworzyć</string>
     <string name="composerPictureTooBig">Ten obraz jest za duży, więc nie został dodany. Każdy obraz może mieć do %1$s MB.</string>

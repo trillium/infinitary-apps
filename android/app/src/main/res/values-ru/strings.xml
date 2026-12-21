@@ -2047,6 +2047,7 @@
         <item quantity="many">%1$s строк</item>
         <item quantity="other">%1$s строки</item>
     </plurals>
+    <string name="composerMaybeSent">That message may have arrived. Check the conversation before sending it again.</string>
     <string name="composerPictureOpen">Открыть %1$s</string>
     <string name="composerPicturePeekHint">Клик или Enter — открыть</string>
     <string name="composerPictureTooBig">Это изображение слишком большое, поэтому оно не добавлено. Каждое изображение может занимать до %1$s МБ.</string>

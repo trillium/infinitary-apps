@@ -1816,6 +1816,7 @@
     <plurals name="composerLines">
         <item quantity="other">%1$s dòng</item>
     </plurals>
+    <string name="composerMaybeSent">That message may have arrived. Check the conversation before sending it again.</string>
     <string name="composerPictureOpen">Mở %1$s</string>
     <string name="composerPicturePeekHint">Nhấp hoặc nhấn Enter để mở</string>
     <string name="composerPictureTooBig">Ảnh đó quá lớn nên chưa được thêm. Mỗi ảnh tối đa %1$s MB.</string>

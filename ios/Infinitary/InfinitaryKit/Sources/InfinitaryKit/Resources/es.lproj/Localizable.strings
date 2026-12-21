@@ -1582,6 +1582,7 @@
 "composerHintFeedback" = "%1$@: cuéntale al creador de Infinitary un problema o una idea";
 "composerHintReplaces" = "reemplaza ·";
 "composerHintSendsAsNew" = "envía como nuevo";
+"composerMaybeSent" = "That message may have arrived. Check the conversation before sending it again.";
 "composerPictureOpen" = "Abrir %1$@";
 "composerPicturePeekHint" = "Haz clic o pulsa Enter para abrir";
 "composerPictureTooBig" = "Esa imagen es demasiado grande, así que no se añadió. Cada imagen puede tener hasta %1$@ MB.";

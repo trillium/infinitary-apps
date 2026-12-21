@@ -109,6 +109,7 @@ commandTrailExportWords
 commandUpdatesNow
 commandUpdatesNowWords
 composerFilePickerWebView
+composerMaybeSent
 contributionAskEachChange
 contributionAskTaskBody
 contributionAskTaskPick

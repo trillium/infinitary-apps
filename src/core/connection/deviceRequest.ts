@@ -117,7 +117,14 @@ export async function answerRequest(
       wholeBytes = Buffer.byteLength(text);
     }
     if (outcome.ok) weigh(frame.channel, frame.args, wholeBytes);
-    send(client, text, "result");
+    // The answer to a change is what a person waits on, so it goes ahead of queued pushes. A change to
+    // the cards is the exception: its answer releases the window's pending card state, so it must
+    // arrive after the card pushes queued before it, or an older list would draw the card again.
+    const changes =
+      !frame.channel.startsWith("inf:cards:") &&
+      (invokeContract as Record<string, { effect: string } | undefined>)[frame.channel]?.effect ===
+        "change";
+    send(client, text, changes ? "change-result" : "result");
     if (client.catchUp?.answered(frame.channel, text)) settleCatchUp(client);
   };
   if (refused) return reply({ ok: false, error: refused });

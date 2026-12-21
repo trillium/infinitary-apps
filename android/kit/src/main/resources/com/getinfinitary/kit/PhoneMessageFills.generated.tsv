@@ -1658,6 +1658,7 @@ composerHintFeedback	command
 composerHintReplaces		
 composerHintSendsAsNew		
 composerLines	count	count
+composerMaybeSent		
 composerPictureOpen	name	
 composerPicturePeekHint		
 composerPictureTooBig	max	

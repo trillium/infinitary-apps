@@ -11,7 +11,8 @@ import { FRAME_HATS_EDIT_MAX, FRAME_HATS_LINE_MAX, FRAME_HATS_LINES_MAX } from "
  * the window, for the current document, so the page's own script cannot start
  * them; what the bridge hands out is the page's own text, which the page's
  * script could always read, and a forged answer from the page reaches only the
- * hats drawn over that one frame.
+ * hats drawn over that one frame. `hats-read` and `hats-space` also carry Line
+ * height for hats' spacing, which the bridge sets on the page's lines.
  *
  * A line is the unit Annotate lights: a paragraph, a bullet or a table row,
  * across the bold words and links inside it. Every box that is not inline
@@ -28,6 +29,7 @@ export const FRAME_HATS_SCRIPT = `
   var HATS_FIELD_TYPES = /^(text|search|url|tel)$/;
   var HATS_SECRET = /(password|one-time-code|cc-number|cc-csc)/;
   var hatsHost = null, hatsShadow = null, hatsArmed = false, hatsTimer = 0;
+  var hatsSheet = null, hatsLeading = null;
   var HATS_FOLLOW = "a[href], button, [role=button], [role=link], [role=tab], summary, label, [data-inf-action], [data-inf-draft]";
   function hatsIdOf(thing) {
     var id = hatsIds.get(thing);
@@ -166,8 +168,30 @@ export const FRAME_HATS_SCRIPT = `
   document.addEventListener("load", hatsTellMoved, true);
   var hatsWatch = new MutationObserver(hatsTellMoved);
   hatsWatch.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true });
+  // Line height for hats (docs/hats.md): every line of the page takes the
+  // window's spacing, a multiple of its own font size, as the window's own
+  // lines do (hats.css), and the type tokens with it; an inline style still
+  // wins. The rule lives in a constructed sheet, so it adds no node the page
+  // or its watchers see. The page's height changes with it, which moves words
+  // without a mutation, so it tells the window as a scroll does. The biggest
+  // hat with the highest lift asks about 4.5, so 10 bounds only a wrong value.
+  function hatsSpace(leading) {
+    var next = typeof leading === "number" && Number.isFinite(leading) && leading >= 1 && leading <= 10 ? leading : null;
+    if (next === hatsLeading || typeof CSSStyleSheet !== "function" || !document.adoptedStyleSheets) return;
+    hatsLeading = next;
+    if (!hatsSheet) hatsSheet = new CSSStyleSheet();
+    var others = Array.prototype.filter.call(document.adoptedStyleSheets, function (sheet) { return sheet !== hatsSheet; });
+    if (next === null) document.adoptedStyleSheets = others;
+    else {
+      hatsSheet.replaceSync(":root { --leading-body: " + next + "; --leading-tight: " + next + "; } :root body :not(#inf-hats-line-height) { line-height: " + next + "; }");
+      document.adoptedStyleSheets = others.concat([hatsSheet]);
+    }
+    hatsTellMoved();
+  }
   function hatsRead(data) {
     hatsArmed = true;
+    // The lines are spaced before they are read, so a hat is placed where it is drawn.
+    hatsSpace(data.leading);
     var view = data.view;
     if (!view || ![view.left, view.top, view.right, view.bottom].every(Number.isFinite)) return;
     var seenMemo = new Map(), inlineMemo = new Map(), clipMemo = new Map(), viewMemo = new Map(), unitRuns = new Map(), runs = [], run = null;

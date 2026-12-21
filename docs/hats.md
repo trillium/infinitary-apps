@@ -48,7 +48,9 @@ Such a box refits from its watch of the mark, and a height it sets is no change 
 `hatLineHeight` in `src/shared/hats.ts` works it out as a multiple of each line's font size: the tallest text box, the hat's size at Hat size (never less than a usual hat, so lines never draw closer), the Hat height lift when it is raised, and a tenth of the font size for the whole pixels the overlay rounds the hat to.
 `hats.css` then sets every element of the window's own document to that line height, and the type tokens `--leading-body` and `--leading-tight` with it; an element whose own style fixes its line height, such as a button's or a key cap's, keeps it, so a control's size does not change.
 Hidden hats, Cursorless off or the setting off remove the mark, and the window has its own spacing again.
-The lines inside a card's or a panel's frame are the page's own document, which the window's style does not reach, so they keep the page's spacing and a hat there sits where the bridge places it ("Cards and panels").
+A card's or a panel's frame is a page of its own, which the window's style does not reach, so the window sends the same line height with every `hats-read`, and its bridge sets it on the page's lines and the page's type tokens before it reads them; an element whose own style fixes its line height keeps it, as in the window ("Cards and panels").
+Hidden hats, Cursorless off or the setting off send `hats-space` with no line height to every page, and the page has its own spacing again.
+A page sets its words in the window's own faces (`docs/fonts.md`, a frame's document carries the fonts of its birth), so the window's multiple fits them.
 
 The Settings switch sits under Show hats at start and is greyed while Cursorless is off.
 `hats.line-height`, Turn line height for hats on or off, flips it from command search or `infinitary-axi window run`, which a voice program can call (`docs/keyboard.md`, "From outside the window"); it has no default key, and refuses in words where `hats.toggle` does.
@@ -128,6 +130,7 @@ A word is acted on only while the page still reads it as it did at the read, so 
 The window shows its own hats first and the pages' when they answer, keeping the pages' last hats drawn and allocated meanwhile, so a card's hat neither blinks nor changes letter and a page that never answers costs only its own hats.
 Escape leaves hat mode at once, even while a page has not answered.
 The bridge answers `hats-acted` with `done`, `moved` (the page changed since the read), `none` (nothing to follow) or `locked` (read-only text, a read-only or disabled box, or a word outside a text box), and the window says so in words.
+`hats-read` also carries Line height for hats' line height, or none, and `hats-space` sets only that, with no answer: the bridge keeps the rule in a constructed style sheet adopted by the document, so it adds no node the page or its own watch sees, and a change of it arms nothing new but says `hats-moved` once a read armed it, since the page's height changes with it.
 Every message carries the document id and a sequence number, and the window takes an answer only for the sequence it asked.
 A secret field is never read, placed or edited, and a card's page cannot learn more than it already shows.
 `docs/live-prototype-security.md`, "Hats in a card" holds the permissions.

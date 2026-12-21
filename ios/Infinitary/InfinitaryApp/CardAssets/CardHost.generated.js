@@ -230044,6 +230044,7 @@ ${FRAME_TAG_SCRIPT}
   var HATS_FIELD_TYPES = /^(text|search|url|tel)$/;
   var HATS_SECRET = /(password|one-time-code|cc-number|cc-csc)/;
   var hatsHost = null, hatsShadow = null, hatsArmed = false, hatsTimer = 0;
+  var hatsSheet = null, hatsLeading = null;
   var HATS_FOLLOW = "a[href], button, [role=button], [role=link], [role=tab], summary, label, [data-inf-action], [data-inf-draft]";
   function hatsIdOf(thing) {
     var id = hatsIds.get(thing);
@@ -230182,8 +230183,30 @@ ${FRAME_TAG_SCRIPT}
   document.addEventListener("load", hatsTellMoved, true);
   var hatsWatch = new MutationObserver(hatsTellMoved);
   hatsWatch.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true });
+  // Line height for hats (docs/hats.md): every line of the page takes the
+  // window's spacing, a multiple of its own font size, as the window's own
+  // lines do (hats.css), and the type tokens with it; an inline style still
+  // wins. The rule lives in a constructed sheet, so it adds no node the page
+  // or its watchers see. The page's height changes with it, which moves words
+  // without a mutation, so it tells the window as a scroll does. The biggest
+  // hat with the highest lift asks about 4.5, so 10 bounds only a wrong value.
+  function hatsSpace(leading) {
+    var next = typeof leading === "number" && Number.isFinite(leading) && leading >= 1 && leading <= 10 ? leading : null;
+    if (next === hatsLeading || typeof CSSStyleSheet !== "function" || !document.adoptedStyleSheets) return;
+    hatsLeading = next;
+    if (!hatsSheet) hatsSheet = new CSSStyleSheet();
+    var others = Array.prototype.filter.call(document.adoptedStyleSheets, function (sheet) { return sheet !== hatsSheet; });
+    if (next === null) document.adoptedStyleSheets = others;
+    else {
+      hatsSheet.replaceSync(":root { --leading-body: " + next + "; --leading-tight: " + next + "; } :root body :not(#inf-hats-line-height) { line-height: " + next + "; }");
+      document.adoptedStyleSheets = others.concat([hatsSheet]);
+    }
+    hatsTellMoved();
+  }
   function hatsRead(data) {
     hatsArmed = true;
+    // The lines are spaced before they are read, so a hat is placed where it is drawn.
+    hatsSpace(data.leading);
     var view = data.view;
     if (!view || ![view.left, view.top, view.right, view.bottom].every(Number.isFinite)) return;
     var seenMemo = new Map(), inlineMemo = new Map(), clipMemo = new Map(), viewMemo = new Map(), unitRuns = new Map(), runs = [], run = null;
@@ -232689,6 +232712,9 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
     } else if (data.type === "find-mark") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1 || !Number.isSafeInteger(data.mark) || data.mark < 1) return;
       markFind(data);
+    } else if (data.type === "hats-space") {
+      if (data.document !== documentId) return;
+      hatsSpace(data.leading);
     } else if (data.type === "hats-read" || data.type === "hats-place" || data.type === "hats-act") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
       if (data.type === "hats-read") hatsRead(data);
@@ -233067,7 +233093,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-C8pTbKeyUhm1FIOwwC4swB35pk0trchw/6EKvjm6Im4=";
+  const FRAME_BRIDGE_SHA256 = "sha256-SrCWX4vS8/goyOLcXREIz1ZsScP+q/ZcycjsbMiwQfk=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";

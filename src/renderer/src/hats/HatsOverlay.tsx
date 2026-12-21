@@ -23,7 +23,13 @@ import { useShellStore } from "../app/store";
 import { onHatsMoved } from "../plugins/frames/frameHatsAsk";
 import { runHatAction } from "./hatActions";
 import { forgetHats, type PlacedHat, placeAllHats } from "./hatAllocator";
-import { hasFramePages, pageIsLive, placeFramedHats, readFrameLines } from "./hatFrames";
+import {
+  hasFramePages,
+  pageIsLive,
+  placeFramedHats,
+  readFrameLines,
+  unspaceFramePages,
+} from "./hatFrames";
 import { type LineSpacing, spaceLinesForHats } from "./hatsLineHeight";
 import {
   followRescan,
@@ -135,6 +141,9 @@ export function HatsOverlay() {
       spacing.current = null;
       unspaced.current = true;
       lines.end();
+      // A page reads the spacing with the window's next read of its lines,
+      // and hats hidden or Cursorless off read none.
+      unspaceFramePages();
     };
   }, [active, spaced]);
 
@@ -190,7 +199,7 @@ export function HatsOverlay() {
       // wait reads the draft's words where they end up.
       if (moved) await Promise.resolve();
       if (stopped) return;
-      const pages = hasFramePages() ? readFrameLines() : null;
+      const pages = hasFramePages() ? readFrameLines(spacing.current?.leading() ?? null) : null;
       // The pages' last hats stay drawn and allocated until they answer, so a card's hat neither blinks nor changes letter; a closed card's go at once.
       showKept();
       if (!pages) {

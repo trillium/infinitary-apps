@@ -46,6 +46,8 @@ const controller = {
     acts.push(ask);
     return "done";
   },
+  // Line height for hats gives the page its own spacing back as the overlay goes; this page has no lines of its own to space.
+  hatsSpace: () => {},
 };
 const answer = (seq: number) => ({ seq, lines: [CARD], values: [] });
 const settle = () => act(() => new Promise((done) => setTimeout(done, 400)));

@@ -4,7 +4,7 @@
       "id": "hats-line-height",
       "kind": "improvement",
       "title": "Cursorless hats sit above the words instead of over the line above",
-      "body": "While Cursorless hats show, the window now spaces its lines apart, so each hat sits between its word and the line above instead of over the letters there. Line height for hats, in Settings under Keyboard, starts on. Turn it off there, from command search, or by asking your first mate, and the window keeps its usual spacing.",
+      "body": "While Cursorless hats show, the window, card bodies and panels now space their lines apart, so each hat sits between its word and the line above instead of over the letters there. Line height for hats, in Settings under Keyboard, starts on. Turn it off there, from command search, or by asking your first mate, and the window keeps its usual spacing.",
       "area": "settings",
       "picture": {
         "dark": "hats-line-height-dark.webp",

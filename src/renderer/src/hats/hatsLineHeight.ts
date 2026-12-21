@@ -35,6 +35,8 @@ export type LineSpacing = {
    * settings need, before every scan; true when that moved the lines.
    */
   measure: (settings: Pick<HatsSettings, "sizeAdjustment" | "verticalOffset">) => boolean;
+  /** The line height the last measure set, which a card's or a panel's page sets on its own lines (hatFrames.ts). */
+  leading: () => number | null;
   /** Gives the window back its own line heights. */
   end: () => void;
 };
@@ -50,15 +52,18 @@ export type LineSpacing = {
  */
 export function spaceLinesForHats(rescan: () => void): LineSpacing {
   const root = document.documentElement;
+  let leading: number | null = null;
   document.fonts?.addEventListener("loadingdone", rescan);
   return {
     measure: (settings) => {
-      const height = String(hatLineHeight(textBoxShare(), settings));
+      leading = hatLineHeight(textBoxShare(), settings);
+      const height = String(leading);
       if (root.getAttribute(HATS_LINE_HEIGHT_MARK) === height) return false;
       root.style.setProperty(LINE_HEIGHT_TOKEN, height);
       root.setAttribute(HATS_LINE_HEIGHT_MARK, height);
       return true;
     },
+    leading: () => leading,
     end: () => {
       document.fonts?.removeEventListener("loadingdone", rescan);
       root.removeAttribute(HATS_LINE_HEIGHT_MARK);

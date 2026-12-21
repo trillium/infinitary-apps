@@ -400,6 +400,9 @@ test("a line typed in the Crewmate tab steers a Claude crewmate mid-turn, queued
     await input.fill(`${SPAWN_PROMPT_MARKER} ${TYPING_TITLE}`);
     await input.press("Enter");
     await expect.poll(() => mockProvider?.heldRequests(), { timeout: 30_000 }).toBe(1);
+    // The message brings the conversation up once the core has taken it, which can come after
+    // the row press and cover the crewmate's record, so it is closed first.
+    await leaveConversation(page);
     const task = await boardTask(page, TYPING_TITLE);
 
     await pressRow(page, task.key);

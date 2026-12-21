@@ -2490,6 +2490,7 @@
 "hatsNoTextBox" = "단어를 가져올 메시지 입력란이 없습니다";
 "hatsNotEditable" = "chuck과 change는 메시지 입력란에서만 작동합니다";
 "hatsNothingToFollow" = "그 단어는 링크도 버튼도 아닙니다";
+"hatsPhoneOnlyLit" = "이 텍스트는 선택할 수 없어 대신 단어를 강조했습니다";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -6461,6 +6462,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Cursorless를 켜면 모자가 바로 표시됩니다. 아니면 표시할 때까지 숨겨져 있습니다.";
 "settingsKeyboardCursorlessSize" = "모자 크기";
 "settingsKeyboardCursorlessSizeDescription" = "모자를 보통보다 얼마나 크거나 작게 그리는지 퍼센트로 정합니다.";
+"settingsKeyboardCursorlessSummaryOff" = "Cursorless 모자가 꺼져 있습니다";
+"settingsKeyboardCursorlessSummaryOn" = "Cursorless 모자가 켜져 있습니다";
 "settingsKeyboardFree" = "다른 명령이 쓰지 않는 키예요.";
 "settingsKeyboardHeading" = "키보드";
 "settingsKeyboardJobChangesInputSource" = "%1$@은(는) 입력 소스를 바꿔요";

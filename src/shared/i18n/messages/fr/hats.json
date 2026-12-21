@@ -21,6 +21,7 @@
   "hatsNoTextBox": "Aucune zone de message n’est disponible pour y amener le mot",
   "hatsNotEditable": "Chuck et change ne fonctionnent que dans les zones de message",
   "hatsNothingToFollow": "Ce mot n’est ni un lien ni un bouton",
+  "hatsPhoneOnlyLit": "Ce texte ne peut pas être sélectionné, le mot est donc mis en évidence",
   "hatsShapeBolt": "bolt",
   "hatsShapeCrosshairs": "crosshairs",
   "hatsShapeCurve": "curve",

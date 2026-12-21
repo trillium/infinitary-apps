@@ -225,6 +225,29 @@ A hat color or shape the file renames shows its own word.
 A file that is missing or cannot be read leaves Cursorless's own words, and the page's subtitle says which.
 A phone has no Talon file and reads nothing of this kind: the panel keeps Cursorless's own words there.
 
+## On the iPhone
+
+The iPhone and iPad app draws hats over the words in frame and has hat mode from a hardware keyboard (`ios/Infinitary/InfinitaryApp/PhoneHats.swift`).
+It follows the computer's row: the phone reads `settings.hats` over the view's `inf:settings:hats:get` and the push, so the Settings switch on the phone and the computer's are one, and a computer that does not list `hats-settings`, like the sample, draws no hats on the phone.
+Settings → Keyboard on the phone holds the same Cursorless group, built from the computer's row by `keyboardPage` in `src/renderer/src/settings/phonePages.ts`, and saves through `inf:settings:hats:set`; against a computer that does not list `hats-settings` the page says to update there.
+
+iOS hands an app neither the words its labels draw nor where their letters sit, so the phone reads its own screen.
+`PhoneHatsScanner` takes a picture of the app's window, which leaves the hats' own window out, and reads its words on the device with Vision, with nothing sent anywhere; a letter's place across its word is worked out from the system font's widths.
+The lines go to the desktop's own code run in JavaScriptCore: `ios/Infinitary/HatsRuntime/hatsEngine.ts`, bundled with the vendored engine, the allocator adapter (`allocateRanked`), the row's schema, hat mode's step and its words by `node scripts/generate-phone-hats.ts` into `HatsEngine.generated.js`, which `pnpm check` keeps current.
+A line's slot belongs to its text, since the phone reads no node or text box, so words read again after a scroll keep their hats.
+Words drawn inside an empty text box are its placeholder, which the box does not hold, so they get no hat, as the desktop puts none on a placeholder.
+
+The hats are drawn in a window of their own over the app (`PhoneHatsLayer.swift`) that never takes a touch or a key, in the desktop's shapes and its `--hat-*` colours (`PhoneHatColors.generated.swift`).
+They are allocated again over what is in frame whenever the frame changes (`PhoneHatsWatch`): a finger lifting once every scroller has come to rest, the keyboard showing or hiding, a text box's text changing, the app coming back, and a look every 1.5 seconds, while no scroller moves, at a small picture of the window that catches a new card, tab, sheet or a list that changed on its own.
+While a finger is down the hats are taken away, so none is left over a word that moved, and a reading whose frame moved while it was read, such as a list still gliding, is dropped with the hats it would replace.
+
+Hat mode starts from ⌃⌘H and Show or hide hats is ⌃⌥H, as on a Mac; both are key commands on the scene (`PhoneHatsKeys.swift`), and hat mode's keys are registered only while it is on, ahead of the text box under them.
+The keys, the status line and its legend are the desktop's (`hatModeStep`, `hatLegend`).
+Take, point and copy select the word when it is in a text field and otherwise light its box for a moment, saying the text cannot be selected (`hatsPhoneOnlyLit`); copy writes the clipboard.
+Chuck, change and bring write only in a message box marked with `.phoneHatMessageBox()`: the composer, a card's reply and a task's steer box.
+Follow presses a control marked with `.phoneHatFollows(when:)`, which a card's choices and its Done carry, and refuses in words where no marked control is under the hat.
+Without a hardware keyboard hats still show, and nothing on screen starts hat mode.
+
 ## Tests
 
 `src/shared/hats.test.ts` holds the model and the key resolution.
@@ -266,3 +289,6 @@ The phone check's test home saves the Cheatsheet panel switch off before its cor
 The Cursorless panel is set to no project, so it would stay on Panels under every focus.
 `tests/e2e/cursorless-hats.spec.ts` starts with Cursorless on, turns it off and on again in Settings, turns Line height for hats off by its switch's keys and on from command search, hides and shows hats from command search, and takes, copies, brings, follows and chucks words by their hats with real keys under the default Vim preset.
 It also scrolls the message by a line and expects each hat to stay, and, on a Mac, starts hat mode with a card's frame focused and expects the frame to hear no key.
+`tests/phone-hats-engine.test.ts` runs the bundled phone script as the phone does: a word keeping its hat as its line moves in frame and only words in frame wearing one, each hat over a character of its own word, hat mode's take, chuck and Escape, and a row that cannot be read reading as the defaults.
+The hats part of the phone check (`PhoneJourney+Hats.swift`, `tests/helpers/phoneHats.ts`) starts with the row on, scrolls Tasks and expects the hats to follow what is in frame, turns Cursorless off and on in the phone's Settings, chucks, changes and takes words in the message box by their hats, follows a card's choice, hides the hats, and joins as a computer that does not list `hats-settings`.
+Every other phone part launches with the row off.

@@ -420,6 +420,22 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   { parts: family("pick"), files: [
     "ios/Infinitary/InfinitaryApp/PhoneMenuTapProbe.swift",
   ] },
+  // Cursorless hats on the phone (docs/hats.md, "On the iPhone"): every other part's computer keeps them off, so the
+  // hats part alone draws them and presses their keys; their Keyboard page is a row on the settings parts' list too.
+  { parts: ["hats"], files: [
+    "ios/Infinitary/HatsRuntime/hatsEngine.ts",
+    "ios/Infinitary/InfinitaryApp/HatsEngine.generated.js",
+    "ios/Infinitary/InfinitaryApp/PhoneHatColors.generated.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneHats.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneHatsBoxes.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneHatsKeys.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneHatsLayer.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneHatsScanner.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneHatsWatch.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneHatsEngine.swift",
+  ] },
+  { parts: ["hats", ...family("settings")], files: ["ios/Infinitary/InfinitaryApp/PhoneKeyboardPage.swift"] },
+  { parts: ["hats"], files: ["scripts/generate-phone-hats.ts", "tests/helpers/phoneHats.ts"] },
   // The Files tab journey reads its own fixture, never the task list's.
   { parts: family("task").filter((part) => part !== "task-files"), files: ["tests/helpers/phoneTaskFixtures.ts"] },
   // INF-9315 part files-place-phone: a task record's Files tab and the list it draws. The same record's Timeline tab

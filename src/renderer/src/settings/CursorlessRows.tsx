@@ -3,13 +3,8 @@ import {
   separatorsFrom,
   separatorsText,
 } from "@shared/cursorlessEngine";
-import {
-  HAT_COLORS,
-  HAT_SHAPES,
-  type HatColor,
-  type HatShape,
-  type HatsSettings,
-} from "@shared/hats";
+import { HAT_COLORS, HAT_SHAPES, type HatsSettings } from "@shared/hats";
+import { HAT_COLOR_WORDS, HAT_SHAPE_WORDS } from "@shared/hatWords";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { useShellStore } from "../app/store";
@@ -25,31 +20,6 @@ import { ROW_GAP, SettingRow } from "./settingRows";
  * window's line height for hats, which is this Mac's look rather than the
  * hats' settings. While the switch is off no hat is measured or drawn.
  */
-
-const COLOR_WORDS: Record<HatColor, () => string> = {
-  blue: m.hatsColorBlue,
-  green: m.hatsColorGreen,
-  red: m.hatsColorRed,
-  pink: m.hatsColorPink,
-  yellow: m.hatsColorYellow,
-  userColor1: m.hatsColorUserColor1,
-  userColor2: m.hatsColorUserColor2,
-  userColor3: m.hatsColorUserColor3,
-  userColor4: m.hatsColorUserColor4,
-};
-
-const SHAPE_WORDS: Record<Exclude<HatShape, "default">, () => string> = {
-  bolt: m.hatsShapeBolt,
-  curve: m.hatsShapeCurve,
-  fox: m.hatsShapeFox,
-  frame: m.hatsShapeFrame,
-  play: m.hatsShapePlay,
-  wing: m.hatsShapeWing,
-  hole: m.hatsShapeHole,
-  ex: m.hatsShapeEx,
-  crosshairs: m.hatsShapeCrosshairs,
-  eye: m.hatsShapeEye,
-};
 
 function Checks<K extends string>({
   name,
@@ -322,7 +292,7 @@ export function CursorlessRows() {
           <Checks
             name={m.settingsKeyboardCursorlessColors()}
             keys={HAT_COLORS}
-            words={COLOR_WORDS}
+            words={HAT_COLOR_WORDS}
             values={settings.colors}
             disabled={off}
             onChange={(key, on) =>
@@ -340,7 +310,7 @@ export function CursorlessRows() {
           <Checks
             name={m.settingsKeyboardCursorlessShapes()}
             keys={HAT_SHAPES.filter((shape) => shape !== "default")}
-            words={SHAPE_WORDS}
+            words={HAT_SHAPE_WORDS}
             values={settings.shapes}
             disabled={off}
             onChange={(key, on) =>

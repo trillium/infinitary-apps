@@ -1609,6 +1609,8 @@
   "settingsKeyboardCursorlessShowOnStartDescription": "عند تشغيل Cursorless تظهر القبعات فورًا. وإلا تبقى مخفية حتى تظهرها.",
   "settingsKeyboardCursorlessSize": "حجم القبعة",
   "settingsKeyboardCursorlessSizeDescription": "مقدار تكبير القبعات أو تصغيرها عن المعتاد، بالنسبة المئوية.",
+  "settingsKeyboardCursorlessSummaryOff": "قبعات Cursorless متوقفة",
+  "settingsKeyboardCursorlessSummaryOn": "قبعات Cursorless مفعّلة",
   "settingsKeyboardFree": "لا يستخدمه أي أمر آخر.",
   "settingsKeyboardHeading": "لوحة المفاتيح",
   "settingsKeyboardJobChangesInputSource": "{key} يغيّر مصدر الإدخال",

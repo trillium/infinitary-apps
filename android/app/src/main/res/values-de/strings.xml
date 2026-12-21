@@ -2873,6 +2873,7 @@
     <string name="hatsNoTextBox">Es gibt kein Nachrichtenfeld, in das das Wort kommen könnte</string>
     <string name="hatsNotEditable">Löschen und Ändern funktionieren nur in den Nachrichtenfeldern</string>
     <string name="hatsNothingToFollow">Dieses Wort ist kein Link und keine Schaltfläche</string>
+    <string name="hatsPhoneOnlyLit">Dieser Text lässt sich nicht auswählen, deshalb wird das Wort stattdessen hervorgehoben</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -7436,6 +7437,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Beim Einschalten von Cursorless erscheinen die Hüte sofort. Sonst bleiben sie verborgen, bis du sie zeigst.</string>
     <string name="settingsKeyboardCursorlessSize">Hutgröße</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Wie viel größer oder kleiner als normal die Hüte gezeichnet werden, in Prozent.</string>
+    <string name="settingsKeyboardCursorlessSummaryOff">Cursorless-Hüte sind aus</string>
+    <string name="settingsKeyboardCursorlessSummaryOn">Cursorless-Hüte sind an</string>
     <string name="settingsKeyboardFree">Kein anderer Befehl nutzt sie.</string>
     <string name="settingsKeyboardHeading">Tastatur</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s wechselt die Eingabequelle</string>

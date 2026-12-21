@@ -51,6 +51,7 @@ public enum PhoneContract {
     public static let ownThemesWorked = "own-themes-worked"
     public static let crewGrouping = "crew-grouping"
     public static let crewGroupingNone = "crew-grouping-none"
+    public static let hatsSettings = "hats-settings"
     public static let automationSeveralTimes = "automation-several-times"
     public static let automationPreviewRule = "automation-preview-rule"
     public static let projectFileRules = "project-file-rules"
@@ -217,8 +218,10 @@ public enum PhoneRequest: String, Sendable {
     case cardLinkCounts = "inf:card-link-input:counts"
     case cardLinkInput = "inf:card-link-input:card"
     case cardLinkRemove = "inf:card-link-input:remove"
+    case hats = "inf:settings:hats:get"
+    case hatsSet = "inf:settings:hats:set"
     public var changes: Bool {
-        switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .otherAccount, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .runbookApply, .homeUpdateInstall, .homeUpdateLater, .homeUpdateCheck, .devicesPush, .takeBack, .callStart, .callAudio, .callCard, .callEnd, .callMoved, .viewAnswer, .devicesAddedAddressAdd, .report, .cardLinkCreate, .cardLinkUpdate, .cardLinkEnd, .cardLinkDecision, .cardLinkRemove: true; default: false }
+        switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .otherAccount, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .runbookApply, .homeUpdateInstall, .homeUpdateLater, .homeUpdateCheck, .devicesPush, .takeBack, .callStart, .callAudio, .callCard, .callEnd, .callMoved, .viewAnswer, .devicesAddedAddressAdd, .report, .cardLinkCreate, .cardLinkUpdate, .cardLinkEnd, .cardLinkDecision, .cardLinkRemove, .hatsSet: true; default: false }
     }
 }
 

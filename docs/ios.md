@@ -593,11 +593,11 @@ Nothing moves while a field holds focus or while the Pencil writes on one: a wai
 An iPad on its side moves the box to the top of the stage column beside the sidebar the same way; a window with a fold and a maximized card keep the box where it was, and an iPhone, which never sees a Pencil, never changes.
 The placement is held only while the app runs, never saved or sent to the computer.
 Settings is this phone's own sheet, `PhoneSettingsSheet`, which shows one of two sides at a time under a switch at its top (INF-14041, the captain's approved plan): **First mate**, the computer's settings, and **This phone** (**This iPad** on a tablet), this device's own.
-First mate opens first: the computer's row (`PhoneComputerPage`, "Several computers"), then Projects, Intelligence, Runbooks, Usage, Automation and Integrations, the desktop's names in the desktop's order.
+First mate opens first: the computer's row (`PhoneComputerPage`, "Several computers"), then Keyboard, Projects, Intelligence, Runbooks, Usage, Automation and Integrations, the desktop's names in the desktop's order.
 This phone holds Notifications, Appearance, Secrets approvals and About.
 The left and right arrows move between the sides, mirrored in a right-to-left language, and put the ring on the side's first row.
 The names, the sheet's own Settings title and Back are the catalog's messages, never words typed into the sheet (`docs/i18n.md`, "On the phone").
-The phone's own sections, Your computer among them (`phoneComputerTitle`), Settings, Done and Back to Settings are the phone's own messages (`PhoneMessages.phoneSettings…`, `phoneCommonSettings`, `phoneCommonDone`); the five pages read from the computer take the computer's own tab names (`PhoneMessages.panelSettings…`).
+The phone's own sections, Your computer among them (`phoneComputerTitle`), Settings, Done and Back to Settings are the phone's own messages (`PhoneMessages.phoneSettings…`, `phoneCommonSettings`, `phoneCommonDone`); the pages read from the computer take the computer's own tab names (`PhoneMessages.panelSettings…`).
 About holds Infinitary and the phone's version, then **Privacy policy** (`phoneSettingsPrivacy`), which opens the published policy in the browser (`docs/sharing.md`), then **Infinitary on the App Store** (`phoneSettingsAppStore`), which opens the App Store listing.
 Return opens the privacy policy with nothing ringed; Tab or the arrows ring one link at a time, and Return opens the ringed one.
 Back's spoken name on a page under a section is `phoneSettingsBackTo`, and from a page under a page it is the shared `shellTopBarBack`.
@@ -606,13 +606,13 @@ Each row has its name, one current-state line and a chevron, with no icon save t
 The computer's row says its reach and, while the phone keeps other computers, how many (`phoneSettingsMoreComputers`); Notifications says On or Off, and Secrets approvals On, Off, Confirm on the computer or Set up approvals again.
 The computer's page holds, under its computers, what this phone can do there and that the conversation stays on the computer, then Infinitary on the computer with its update, then Tailscale in this app.
 Appearance holds Theme, Text size, Language, Swipe to decide, Group crew animation, Read cards aloud ("Reading a card aloud" below), Show a pin on each task ("The pin on a task's record" below) and, on a device that folds, Split at the fold, each this device's own; Integrations holds Google on the computer it controls (below); Secrets approvals holds the existing Approves secret uses switch while the computer offers it.
-Projects, Intelligence, Runbooks, Usage and Automation are the computer's own pages ("Settings pages in the computer's words", below).
+Keyboard, Projects, Intelligence, Runbooks, Usage and Automation are the computer's own pages ("Settings pages in the computer's words", below).
 Back goes one page back, from a page under a section to that section and from a section to the list on that section's side, Command-[ presses Back, Done closes from any page, and Command-Comma opens the list.
 The sheet keeps its own Command-Comma, since the bar's behind it does not answer while the sheet shows.
 A request that reaches Settings while it shows or slides in, such as a held Command-Comma's repeat, moves the open sheet to the list, the asked page or Your computer in place (`PhoneSettingsRequest`), since a new sheet would slide the open one away first and a tap made during that slide is lost.
 The list starts focused on its first row, the computer's; up and down move among the rows and Return or Space opens the focused section, with native keyboard focus on its controls.
 The row a key moves to scrolls into view where the list is longer than the sheet.
-Sections with nothing to show stay off the list, so Integrations shows once the computer answers its connections, the five computer pages show together once the computer has answered them, Notifications shows once the phone can post them and Secrets approvals while the computer offers it; the computer's row, always the first, keeps the computer's name, reach, address and Leave or Forget.
+Sections with nothing to show stay off the list, so Integrations shows once the computer answers its connections, the computer's pages show together once the computer has answered them, Notifications shows once the phone can post them and Secrets approvals while the computer offers it; the computer's row, always the first, keeps the computer's name, reach, address and Leave or Forget.
 A panel's link to the desktop's General opens About, and one to Devices opens the computer's page (`PhoneSettingsPlace`).
 Theme is this device's own (`PhoneLook`, `PhoneAppearance`): one group of tiles like the computer's (`PhoneThemeTiles`), Device, Dark, Light and the computer's built-in color themes under their makers' names, each a small window in its own colors, under a line saying it is set on this iPhone only (this iPad on an iPad) and the computer keeps its own.
 It starts on Device, which follows iOS's own setting and its Automatic switching; Dark or Light sets the window's interface style, so every screen, sheet, the keyboard, the crew, card bodies and the picture viewer follow it at once.
@@ -1273,7 +1273,7 @@ The isolated phone check opens no browser: the simulator shares its computer's l
 
 ## Settings pages in the computer's words
 
-Projects, Intelligence, Runbooks, Usage and Automation in the phone's Settings are the computer's own pages, read from the computer the phone controls and said in that computer's words (INF-3563).
+Keyboard, Projects, Intelligence, Runbooks, Usage and Automation in the phone's Settings are the computer's own pages, read from the computer the phone controls and said in that computer's words (INF-3563).
 An account row's marks include its Use when rule as words, read only (`AccountView.useWhen`, `docs/use-when.md`, "In Settings"); the phone sets none.
 Each row's line is the page's state: how many projects, how many accounts and how many need a sign-in, how many runbooks are on and off, the period's tokens, and how many automations are active and paused.
 The phone asks what the computer's own Settings asks, over channels a paired view may ask (`PhoneRequest`'s Settings entries, `scripts/generate-phone-contract.ts`), and hands the answers as they came to one script, `SettingsWords.generated.js`.
@@ -1282,7 +1282,7 @@ The app runs it in JavaScriptCore (`PhoneSettingsWords`) with no page, network o
 A sentence the computer's own Settings says too has one owner both read, and the pages' own sentences are catalog messages (`settingsPhone…` in `docs/i18n.md`'s catalog); the phone sets the script's language to its own as it loads it, so the pages speak the phone's language, as the rest of the phone does.
 `pnpm check` refuses a script that is not current (`generate-phone-settings.ts --check`), so a change to a rule or a word on the computer reaches the phone in the same pull request.
 Where the computer's sentence says this computer, the phone's names the computer, as a computer that controls a first mate does (`docs/view.md`, "Settings on a view").
-`PhoneSettings` holds the pages: Settings reads all five as it opens, a page the computer refuses stays off the list, and out of reach each keeps its last reading.
+`PhoneSettings` holds the pages: Settings reads them all as it opens, a page the computer refuses stays off the list, and out of reach each keeps its last reading.
 The open page reads again when the computer comes into reach and once the computer's words about accounts, allowance, projects or runbooks settle (`ReadOnlySession.settingsRevision`); Intelligence also reads every ten seconds and Automation every thirty.
 On a phone the computer lets only read, every page shows with its switches and buttons off.
 Signing in, and making, changing or deleting, stay on the computer, and each page's last line says where.
@@ -1316,6 +1316,10 @@ Adding or removing a project, its folder and where it runs stay on the computer.
 
 Runbooks lists the built-in runbooks and the person's own, each with the computer's switch (`inf:settings:runbooks:set`), then one group per project whose own files bring runbooks, each row naming its repository and commit, what waits on the person, and Apply for a change the person did not merge (`inf:settings:runbooks:apply`; `docs/runbooks.md`, "From a project").
 Writing a runbook and opening its folder stay on the computer.
+
+Keyboard holds the computer's Cursorless group (`docs/hats.md`, "On the iPhone"), read with `inf:settings:hats:get` and built by `keyboardPage`: the Cursorless switch, Show hats at start, the hat colours and shapes, each a switch, and the hat size and height, each a stepper of five percent.
+Each saves the computer's row through `inf:settings:hats:set`, so the computer's own Settings and every phone follow it, and its line reads whether Cursorless is on.
+A computer that does not list `hats-settings` shows the page with the words saying to update there and no rows; the sample shows no Keyboard row.
 
 Every row and control on these pages is a keyboard stop (`PhoneStopsPage`): the up and down arrows and Tab walk them and keep the one under the ring in view, Return or Space presses it, the left and right arrows step a choice, and Esc or Command-[ goes back one page.
 `tests/phone-settings-pages.test.ts` builds every page from a stand-in computer's answers, read as a paired phone reads them, with the committed script; `phonePages.test.ts` owns the grouping by computer; and the settings-pages part of the phone check drives the pages on a home that holds accounts, rules, usage, projects and runbooks (`tests/helpers/phoneSettings.ts`).

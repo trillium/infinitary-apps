@@ -1,0 +1,222 @@
+import XCTest
+
+/// The hats part (scripts/phone-test-plan.ts): its test and the steps only it takes.
+extension PhoneJourney {
+    /// The ask "I want the hats in the iPhone app too", and its direction: the device draws the hats and allocates them
+    /// again by what is in frame (docs/hats.md, "On the iPhone").
+    /// Data: this part's computer keeps Cursorless on as every home starts it, with a card whose one-word choice follow
+    /// presses and two screens of tasks (tests/helpers/phoneHats.ts).
+    /// Completion: hats sit over the words in frame as the app opens; a scroll keeps the hats of words still in frame and
+    /// gives hats to the words it brings in; Settings → Keyboard's switch turns them off and on, on the computer too;
+    /// hat mode's keys take, chuck and change a word in the message box, bring and copy a card's word into it, refuse
+    /// chuck and follow where they cannot act, and follow presses the card's choice; Show or hide hats hides them and
+    /// hat mode then says so; a computer without the row draws none.
+    /// Platform: either device's simulator; the probe and its switch exist only in a simulator build of the gate.
+    /// Resources: this part's own simulator and test home; no account, sign-in or signing material.
+    func testHatsOverWhatIsInFrame() async throws {
+        app.launchEnvironment["INFINITARY_TEST_HATS_PROBE"] = "1"
+        try await launchJoined()
+        XCTAssertTrue(hatsProbe.waitForPresence(timeout: 10), app.debugDescription)
+
+        // Hats on start: the row is on and Show hats at start too, so the words in frame wear hats at once.
+        let opened = try waitForHats("hats over the opened app") { $0.on && $0.showing && !$0.hats.isEmpty }
+        let height = app.windows.firstMatch.frame.height
+        XCTAssertTrue(opened.hats.allSatisfy { (0...Int(height)).contains($0.y) }, "Every hat sits over a word in frame")
+        picture("hats-home")
+
+        try await hatsFollowFrame(height: height)
+        try await hatsSwitchInSettings()
+        try await hatsEditTheMessageBox()
+        try await hatsOnTheCard()
+        try await hatsHideAndOlderComputer()
+    }
+
+    /// The captain's direction: hats placed again by what is in frame. A word still in frame keeps its hat; a word the
+    /// scroll brings in gets one, and a word gone out of frame keeps none.
+    private func hatsFollowFrame(height: CGFloat) async throws {
+        let seeded = try await home("hats-tasks")
+        let titles = try XCTUnwrap(seeded["titles"] as? [String])
+        let words = Set(titles.compactMap { $0.split(separator: " ").last.map(String.init) })
+        tab("Tasks")
+        let column = phoneTasksColumn(app)
+        XCTAssertTrue(column.waitForPresence(timeout: 10), app.debugDescription)
+        let before = try waitForHats("hats over the tasks in frame") { reading in reading.hats.contains { words.contains($0.word) } }
+        let first = Dictionary(before.hats.filter { words.contains($0.word) }.map { ($0.word, $0) }, uniquingKeysWith: { a, _ in a })
+        picture("hats-tasks")
+        column.swipeUp()
+        let after = try waitForHats("hats placed again after the scroll") { reading in
+            reading.hats.contains { words.contains($0.word) && first[$0.word] == nil }
+        }
+        let second = Dictionary(after.hats.filter { words.contains($0.word) }.map { ($0.word, $0) }, uniquingKeysWith: { a, _ in a })
+        XCTAssertTrue(after.hats.allSatisfy { (0...Int(height)).contains($0.y) }, "Every hat sits over a word in frame: \(hatsProbe.label)")
+        for (word, hat) in second {
+            guard let earlier = first[word] else { continue }
+            XCTAssertEqual("\(hat.style) \(hat.grapheme)", "\(earlier.style) \(earlier.grapheme)", "\(word) keeps its hat across the scroll")
+        }
+        XCTAssertFalse(Set(first.keys).isSubset(of: Set(second.keys)), "A word the scroll took out of frame keeps no hat")
+        picture("hats-tasks-scrolled")
+        // The same frame in the dark appearance, once the hats are placed again over it, then back to light.
+        _ = try await home("display-dark", budget: displayBudget)
+        app.activate()
+        let dark = try waitForHats("hats placed again in the dark") { $0.placings > after.placings && !$0.hats.isEmpty }
+        picture("hats-tasks-scrolled-dark")
+        _ = try await home("display-light", budget: displayBudget)
+        app.activate()
+        _ = try waitForHats("hats placed again in the light") { $0.placings > dark.placings && !$0.hats.isEmpty }
+        tab("Home")
+    }
+
+    /// Settings → Keyboard's Cursorless switch is the computer's own row: off takes every hat away, on brings them back.
+    private func hatsSwitchInSettings() async throws {
+        tapOnPhone(app.buttons["phone-settings"], repeatDiscarded: false)
+        let row = app.buttons["phone-settings-keyboard"]
+        XCTAssertTrue(row.waitForPresence(timeout: 20), app.debugDescription)
+        picture("hats-settings-list")
+        tapOnPhone(row, repeatDiscarded: false)
+        let toggle = app.switches["hats-enabled"]
+        XCTAssertTrue(toggle.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(toggle.value as? String, "1")
+        picture("hats-keyboard-settings")
+        tapOnPhone(toggle, repeatDiscarded: false)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '0'"), object: toggle, timeout: 10), .completed)
+        let off = try await home("hats-state", method: "GET")
+        XCTAssertEqual((off["row"] as? [String: Any])?["enabled"] as? Bool, false, "The computer's row turned off: \(off)")
+        _ = try waitForHats("no hats with Cursorless off") { !$0.on && $0.hats.isEmpty }
+        tapOnPhone(toggle, repeatDiscarded: false)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: toggle, timeout: 10), .completed)
+        let on = try await home("hats-state", method: "GET")
+        XCTAssertEqual((on["row"] as? [String: Any])?["enabled"] as? Bool, true, "The computer's row turned on: \(on)")
+        closeComputerDetails(repeatDiscarded: false)
+        _ = try waitForHats("hats back with Cursorless on") { $0.on && $0.showing && !$0.hats.isEmpty }
+    }
+
+    /// Hat mode in the message box: take selects the word, so typing replaces it; chuck takes the word and its space;
+    /// change clears the word and leaves the caret there.
+    private func hatsEditTheMessageBox() async throws {
+        let input = app.textFields["message-box"]
+        XCTAssertTrue(input.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(input)
+        input.typeText("pull the harbour rope")
+        try await hatAction("x", on: "harbour", among: ["rope"], picture: "hats-mode-chuck")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == 'pull the rope'"), object: input, timeout: 10), .completed,
+                       "Chuck took the word and its space: \(input.value ?? "")")
+        try await hatAction("g", on: "rope", without: ["harbour"])
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == 'pull the '"), object: input, timeout: 10), .completed,
+                       "Change cleared the word: \(input.value ?? "")")
+        input.typeText("line")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == 'pull the line'"), object: input, timeout: 10), .completed,
+                       "Change left the caret where the word was: \(input.value ?? "")")
+        try await hatAction(nil, on: "pull", among: ["line"])
+        input.typeText("tie")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == 'tie the line'"), object: input, timeout: 10), .completed,
+                       "Take selected the word: \(input.value ?? "")")
+        picture("hats-message-box")
+    }
+
+    /// A card's words: chuck refuses on words no message box holds, bring writes one into the message box at its caret,
+    /// copy puts one on the clipboard, follow refuses where no button is under the hat and presses the button under a
+    /// hat as a tap would, so the card's choice reaches the computer.
+    private func hatsOnTheCard() async throws {
+        let card = try await home("hats-card")
+        let choice = try XCTUnwrap(card["choice"] as? String)
+        XCTAssertTrue(cardHeading("The harbour chart").waitForPresence(timeout: 20), app.debugDescription)
+        let input = app.textFields["message-box"]
+        try await hatAction("x", on: "chart")
+        let refused = try waitForHats("chuck refused on a card's title") { $0.notice != nil }
+        print("Chuck on a card's title: \(refused.notice ?? "")")
+        XCTAssertEqual(input.value as? String, "tie the line", "Chuck changed nothing outside the message box")
+        tapOnPhone(input)
+        app.typeKey(.rightArrow, modifierFlags: .command)
+        input.typeText(" ")
+        try await hatAction("b", on: "buoy")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == 'tie the line buoy'"), object: input, timeout: 10), .completed,
+                       "Bring wrote the card's word at the caret: \(input.value ?? "")")
+        try await hatAction("c", on: "north")
+        input.typeText(" ")
+        app.typeKey("v", modifierFlags: .command)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == 'tie the line buoy north'"), object: input, timeout: 10), .completed,
+                       "Copy put the card's word on the clipboard: \(input.value ?? "")")
+        try await hatAction("o", on: "twenty")
+        let nothing = try waitForHats("follow refused with no button under the hat") { $0.notice != nil }
+        print("Follow with no button: \(nothing.notice ?? "")")
+        try await hatAction("o", on: choice)
+        // The answered card leaves Home once the computer took the choice.
+        XCTAssertTrue(cardHeading("The harbour chart").waitForAbsence(timeout: 20), app.debugDescription)
+        let state = try await home("hats-state", method: "GET")
+        XCTAssertEqual(state["chosen"] as? String, "chart", "Follow pressed the card's choice: \(state)")
+    }
+
+    /// Show or hide hats hides them while Cursorless stays on, and hat mode then says they are hidden; a computer that
+    /// keeps no Cursorless row draws none.
+    private func hatsHideAndOlderComputer() async throws {
+        try await pressPhoneKey("h", modifiers: [.control, .option], in: app)
+        _ = try waitForHats("hats hidden") { $0.on && !$0.showing && $0.hats.isEmpty }
+        try await pressPhoneKey("h", modifiers: [.control, .command], in: app)
+        let hidden = try waitForHats("hat mode refused while hidden") { $0.notice != nil && $0.mode == nil }
+        print("Hat mode while hidden: \(hidden.notice ?? "")")
+        try await pressPhoneKey("h", modifiers: [.control, .option], in: app)
+        _ = try waitForHats("hats shown again") { $0.showing && !$0.hats.isEmpty }
+        _ = try await home("hats-older-home")
+        _ = try waitForHats("no hats from a computer without the row") { !$0.on && $0.hats.isEmpty }
+        // Its Keyboard page says to update that computer, and offers no switch that would change nothing.
+        tapOnPhone(app.buttons["phone-settings"], repeatDiscarded: false)
+        let keyboard = app.buttons["phone-settings-keyboard"]
+        XCTAssertTrue(keyboard.waitForPresence(timeout: 20), app.debugDescription)
+        tapOnPhone(keyboard, repeatDiscarded: false)
+        XCTAssertTrue(app.descendants(matching: .any)["hats-update-there"].waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(app.switches["hats-enabled"].exists, app.debugDescription)
+        picture("hats-keyboard-older-computer")
+        closeComputerDetails(repeatDiscarded: false)
+        _ = try await home("hats-current-home")
+        _ = try waitForHats("hats back from a computer with the row") { $0.on && !$0.hats.isEmpty }
+    }
+
+    /// Starts hat mode, chooses the action by its ⌃ letter (none for take) and types the keys of `word`'s hat; `name`
+    /// keeps a picture of hat mode's status line before the keys. A line's hats follow its text, so after an edit the
+    /// keys are read from hats placed over the text as it is now: wearing every word in `among`, and none in `without`.
+    private func hatAction(_ action: String?, on word: String, among: Set<String> = [], without: Set<String> = [],
+                           picture name: String? = nil) async throws {
+        let shown = try waitForHats("a hat over \(word) in the text as it is now") { reading in
+            let worn = Set(reading.hats.map(\.word))
+            return worn.contains(word) && among.isSubset(of: worn) && worn.isDisjoint(with: without)
+        }
+        let hat = try XCTUnwrap(shown.hats.first { $0.word == word })
+        try await pressPhoneKey("h", modifiers: [.control, .command], in: app)
+        _ = try waitForHats("hat mode") { $0.mode == "take" }
+        if let action {
+            try await pressPhoneKey(action, modifiers: .control, in: app)
+            _ = try waitForHats("hat mode's action") { $0.mode != nil && $0.mode != "take" }
+        }
+        if let name { picture(name) }
+        // ⇧ with each colour's or shape's letter, then the character, as the hat's keys name them.
+        for key in hat.keys.map(String.init) {
+            let shifted = key != key.lowercased()
+            app.typeKey(key.lowercased(), modifierFlags: shifted ? .shift : [])
+        }
+        _ = try waitForHats("hat mode over") { $0.mode == nil }
+    }
+
+    private struct HatsReading: Decodable {
+        struct Hat: Decodable { let word: String; let grapheme: String; let style: String; let keys: String; let x: Int; let y: Int }
+        let on: Bool
+        let showing: Bool
+        let mode: String?
+        let line: String?
+        let notice: String?
+        let lit: Bool
+        let placings: Int
+        let hats: [Hat]
+    }
+
+    private var hatsProbe: XCUIElement { app.descendants(matching: .any).matching(identifier: "phone-hats-probe").firstMatch }
+
+    private func hatsReading() -> HatsReading? {
+        try? JSONDecoder().decode(HatsReading.self, from: Data(hatsProbe.label.utf8))
+    }
+
+    private func waitForHats(_ what: String, timeout: TimeInterval = 30, _ holds: @escaping (HatsReading) -> Bool) throws -> HatsReading {
+        let predicate = NSPredicate { [self] _, _ in hatsReading().map(holds) ?? false }
+        XCTAssertEqual(waitForPhonePredicate(predicate, object: nil, timeout: timeout), .completed, "\(what): \(hatsProbe.label)")
+        return try XCTUnwrap(hatsReading())
+    }
+}

@@ -2490,6 +2490,7 @@
 "hatsNoTextBox" = "Không có ô tin nhắn để đưa từ vào";
 "hatsNotEditable" = "Chuck và change chỉ dùng được trong các ô tin nhắn";
 "hatsNothingToFollow" = "Từ đó không phải liên kết hay nút";
+"hatsPhoneOnlyLit" = "Không thể chọn văn bản này, nên từ được làm nổi bật thay vào đó";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -6461,6 +6462,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Khi bật Cursorless, các mũ hiện ngay. Nếu không, chúng ẩn cho đến khi bạn hiện chúng.";
 "settingsKeyboardCursorlessSize" = "Cỡ mũ";
 "settingsKeyboardCursorlessSizeDescription" = "Mũ được vẽ lớn hơn hoặc nhỏ hơn bình thường bao nhiêu, tính theo phần trăm.";
+"settingsKeyboardCursorlessSummaryOff" = "Mũ Cursorless đang tắt";
+"settingsKeyboardCursorlessSummaryOn" = "Mũ Cursorless đang bật";
 "settingsKeyboardFree" = "Không có lệnh nào khác dùng phím này.";
 "settingsKeyboardHeading" = "Bàn phím";
 "settingsKeyboardJobChangesInputSource" = "%1$@ đổi nguồn nhập";

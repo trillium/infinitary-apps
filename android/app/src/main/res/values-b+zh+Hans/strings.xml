@@ -2779,6 +2779,7 @@
     <string name="hatsNoTextBox">没有可放入该单词的消息框</string>
     <string name="hatsNotEditable">chuck 和 change 只能在消息框中使用</string>
     <string name="hatsNothingToFollow">该单词不是链接或按钮</string>
+    <string name="hatsPhoneOnlyLit">无法选中这段文字，因此改为突出显示该词</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -7195,6 +7196,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">开启 Cursorless 时立即显示帽子。否则帽子保持隐藏，直到你显示它们。</string>
     <string name="settingsKeyboardCursorlessSize">帽子大小</string>
     <string name="settingsKeyboardCursorlessSizeDescription">帽子比正常大小放大或缩小多少，以百分比计。</string>
+    <string name="settingsKeyboardCursorlessSummaryOff">Cursorless 帽子已关闭</string>
+    <string name="settingsKeyboardCursorlessSummaryOn">Cursorless 帽子已开启</string>
     <string name="settingsKeyboardFree">没有其他命令使用它。</string>
     <string name="settingsKeyboardHeading">键盘</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s 用于切换输入法</string>

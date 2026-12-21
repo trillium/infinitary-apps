@@ -21,6 +21,7 @@
   "hatsNoTextBox": "没有可放入该单词的消息框",
   "hatsNotEditable": "chuck 和 change 只能在消息框中使用",
   "hatsNothingToFollow": "该单词不是链接或按钮",
+  "hatsPhoneOnlyLit": "无法选中这段文字，因此改为突出显示该词",
   "hatsShapeBolt": "bolt",
   "hatsShapeCrosshairs": "crosshairs",
   "hatsShapeCurve": "curve",

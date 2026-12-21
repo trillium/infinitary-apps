@@ -2490,6 +2490,7 @@
 "hatsNoTextBox" = "لا يوجد مربع رسالة لإحضار الكلمة إليه";
 "hatsNotEditable" = "يعمل chuck وchange في مربعات الرسائل فقط";
 "hatsNothingToFollow" = "هذه الكلمة ليست رابطًا ولا زرًا";
+"hatsPhoneOnlyLit" = "لا يمكن تحديد هذا النص، لذا أُضيئت الكلمة بدلًا من ذلك";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -6461,6 +6462,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "عند تشغيل Cursorless تظهر القبعات فورًا. وإلا تبقى مخفية حتى تظهرها.";
 "settingsKeyboardCursorlessSize" = "حجم القبعة";
 "settingsKeyboardCursorlessSizeDescription" = "مقدار تكبير القبعات أو تصغيرها عن المعتاد، بالنسبة المئوية.";
+"settingsKeyboardCursorlessSummaryOff" = "قبعات Cursorless متوقفة";
+"settingsKeyboardCursorlessSummaryOn" = "قبعات Cursorless مفعّلة";
 "settingsKeyboardFree" = "لا يستخدمه أي أمر آخر.";
 "settingsKeyboardHeading" = "لوحة المفاتيح";
 "settingsKeyboardJobChangesInputSource" = "%1$@ يغيّر مصدر الإدخال";

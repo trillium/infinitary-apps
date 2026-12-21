@@ -2779,6 +2779,7 @@
     <string name="hatsNoTextBox">単語を持ってくるメッセージ欄がありません</string>
     <string name="hatsNotEditable">chuck と change はメッセージ欄でのみ使えます</string>
     <string name="hatsNothingToFollow">その単語はリンクでもボタンでもありません</string>
+    <string name="hatsPhoneOnlyLit">このテキストは選択できないため、代わりに単語を強調表示しました</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -7195,6 +7196,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Cursorless をオンにするとすぐ帽子が表示されます。オフの場合は表示するまで隠れたままです。</string>
     <string name="settingsKeyboardCursorlessSize">帽子のサイズ</string>
     <string name="settingsKeyboardCursorlessSizeDescription">帽子を標準より大きく、または小さく描く割合（パーセント）です。</string>
+    <string name="settingsKeyboardCursorlessSummaryOff">Cursorless の帽子はオフです</string>
+    <string name="settingsKeyboardCursorlessSummaryOn">Cursorless の帽子はオンです</string>
     <string name="settingsKeyboardFree">ほかのコマンドでは使われていません。</string>
     <string name="settingsKeyboardHeading">キーボード</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s は入力ソースを切り替えます</string>

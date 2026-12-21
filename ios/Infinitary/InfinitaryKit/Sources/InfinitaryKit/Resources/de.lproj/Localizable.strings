@@ -2490,6 +2490,7 @@
 "hatsNoTextBox" = "Es gibt kein Nachrichtenfeld, in das das Wort kommen könnte";
 "hatsNotEditable" = "Löschen und Ändern funktionieren nur in den Nachrichtenfeldern";
 "hatsNothingToFollow" = "Dieses Wort ist kein Link und keine Schaltfläche";
+"hatsPhoneOnlyLit" = "Dieser Text lässt sich nicht auswählen, deshalb wird das Wort stattdessen hervorgehoben";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -6461,6 +6462,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Beim Einschalten von Cursorless erscheinen die Hüte sofort. Sonst bleiben sie verborgen, bis du sie zeigst.";
 "settingsKeyboardCursorlessSize" = "Hutgröße";
 "settingsKeyboardCursorlessSizeDescription" = "Wie viel größer oder kleiner als normal die Hüte gezeichnet werden, in Prozent.";
+"settingsKeyboardCursorlessSummaryOff" = "Cursorless-Hüte sind aus";
+"settingsKeyboardCursorlessSummaryOn" = "Cursorless-Hüte sind an";
 "settingsKeyboardFree" = "Kein anderer Befehl nutzt sie.";
 "settingsKeyboardHeading" = "Tastatur";
 "settingsKeyboardJobChangesInputSource" = "%1$@ wechselt die Eingabequelle";

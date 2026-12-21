@@ -92130,6 +92130,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `That word is not a link or a button`;
   }
+  function hatsPhoneOnlyLit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن تحديد هذا النص، لذا أُضيئت الكلمة بدلًا من ذلك`;
+      case "de":
+        return `Dieser Text lässt sich nicht auswählen, deshalb wird das Wort stattdessen hervorgehoben`;
+      case "es":
+        return `Este texto no se puede seleccionar, así que se resalta la palabra`;
+      case "fr":
+        return `Ce texte ne peut pas être sélectionné, le mot est donc mis en évidence`;
+      case "ja":
+        return `このテキストは選択できないため、代わりに単語を強調表示しました`;
+      case "ko":
+        return `이 텍스트는 선택할 수 없어 대신 단어를 강조했습니다`;
+      case "pt-BR":
+        return `Este texto não pode ser selecionado, então a palavra foi destacada`;
+      case "ru":
+        return `Этот текст нельзя выделить, поэтому слово подсвечено`;
+      case "vi":
+        return `Không thể chọn văn bản này, nên từ được làm nổi bật thay vào đó`;
+      case "zh-Hans":
+        return `无法选中这段文字，因此改为突出显示该词`;
+      case "zh-Hant":
+        return `無法選取這段文字，因此改為醒目顯示該詞`;
+      case "en-XA":
+        return `[Ţĥîš ţéẋţ çáññöţ ƀé šéļéçţéð, šö ţĥé ŵöŕð îš ļîţ îñšţéáð ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This text cannot be selected, so the word is lit instead‬`;
+    }
+    return `This text cannot be selected, so the word is lit instead`;
+  }
   function hatsShapeBolt() {
     switch (currentLanguage()) {
       case "ar":
@@ -192196,6 +192227,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `How much larger or smaller than normal the hats draw, in percent.`;
   }
+  function settingsKeyboardCursorlessSummaryOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبعات Cursorless متوقفة`;
+      case "de":
+        return `Cursorless-Hüte sind aus`;
+      case "es":
+        return `Los sombreros de Cursorless están desactivados`;
+      case "fr":
+        return `Les chapeaux Cursorless sont désactivés`;
+      case "ja":
+        return `Cursorless の帽子はオフです`;
+      case "ko":
+        return `Cursorless 모자가 꺼져 있습니다`;
+      case "pt-BR":
+        return `Os chapéus do Cursorless estão desativados`;
+      case "ru":
+        return `Шляпы Cursorless выключены`;
+      case "vi":
+        return `Mũ Cursorless đang tắt`;
+      case "zh-Hans":
+        return `Cursorless 帽子已关闭`;
+      case "zh-Hant":
+        return `Cursorless 帽子已關閉`;
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ĥáţš áŕé öƒƒ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless hats are off‬`;
+    }
+    return `Cursorless hats are off`;
+  }
+  function settingsKeyboardCursorlessSummaryOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبعات Cursorless مفعّلة`;
+      case "de":
+        return `Cursorless-Hüte sind an`;
+      case "es":
+        return `Los sombreros de Cursorless están activados`;
+      case "fr":
+        return `Les chapeaux Cursorless sont activés`;
+      case "ja":
+        return `Cursorless の帽子はオンです`;
+      case "ko":
+        return `Cursorless 모자가 켜져 있습니다`;
+      case "pt-BR":
+        return `Os chapéus do Cursorless estão ativados`;
+      case "ru":
+        return `Шляпы Cursorless включены`;
+      case "vi":
+        return `Mũ Cursorless đang bật`;
+      case "zh-Hans":
+        return `Cursorless 帽子已开启`;
+      case "zh-Hant":
+        return `Cursorless 帽子已開啟`;
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ĥáţš áŕé öñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless hats are on‬`;
+    }
+    return `Cursorless hats are on`;
+  }
   function settingsKeyboardFree() {
     switch (currentLanguage()) {
       case "ar":
@@ -284351,6 +284444,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsNoTextBox,
     hatsNotEditable,
     hatsNothingToFollow,
+    hatsPhoneOnlyLit,
     hatsShapeBolt,
     hatsShapeCrosshairs,
     hatsShapeCurve,
@@ -287212,6 +287306,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardCursorlessShowOnStartDescription,
     settingsKeyboardCursorlessSize,
     settingsKeyboardCursorlessSizeDescription,
+    settingsKeyboardCursorlessSummaryOff,
+    settingsKeyboardCursorlessSummaryOn,
     settingsKeyboardFree,
     settingsKeyboardHeading,
     settingsKeyboardJobChangesInputSource,
@@ -292196,6 +292292,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsNoTextBox": [],
     "hatsNotEditable": [],
     "hatsNothingToFollow": [],
+    "hatsPhoneOnlyLit": [],
     "hatsShapeBolt": [],
     "hatsShapeCrosshairs": [],
     "hatsShapeCurve": [],
@@ -295057,6 +295154,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardCursorlessShowOnStartDescription": [],
     "settingsKeyboardCursorlessSize": [],
     "settingsKeyboardCursorlessSizeDescription": [],
+    "settingsKeyboardCursorlessSummaryOff": [],
+    "settingsKeyboardCursorlessSummaryOn": [],
     "settingsKeyboardFree": [],
     "settingsKeyboardHeading": [],
     "settingsKeyboardJobChangesInputSource": ["key"],

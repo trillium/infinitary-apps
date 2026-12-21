@@ -2779,6 +2779,7 @@
     <string name="hatsNoTextBox">단어를 가져올 메시지 입력란이 없습니다</string>
     <string name="hatsNotEditable">chuck과 change는 메시지 입력란에서만 작동합니다</string>
     <string name="hatsNothingToFollow">그 단어는 링크도 버튼도 아닙니다</string>
+    <string name="hatsPhoneOnlyLit">이 텍스트는 선택할 수 없어 대신 단어를 강조했습니다</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -7195,6 +7196,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Cursorless를 켜면 모자가 바로 표시됩니다. 아니면 표시할 때까지 숨겨져 있습니다.</string>
     <string name="settingsKeyboardCursorlessSize">모자 크기</string>
     <string name="settingsKeyboardCursorlessSizeDescription">모자를 보통보다 얼마나 크거나 작게 그리는지 퍼센트로 정합니다.</string>
+    <string name="settingsKeyboardCursorlessSummaryOff">Cursorless 모자가 꺼져 있습니다</string>
+    <string name="settingsKeyboardCursorlessSummaryOn">Cursorless 모자가 켜져 있습니다</string>
     <string name="settingsKeyboardFree">다른 명령이 쓰지 않는 키예요.</string>
     <string name="settingsKeyboardHeading">키보드</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s은(는) 입력 소스를 바꿔요</string>

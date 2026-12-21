@@ -2490,6 +2490,7 @@
 "hatsNoTextBox" = "There is no message box to bring the word into";
 "hatsNotEditable" = "Chuck and change work only in the message boxes";
 "hatsNothingToFollow" = "That word is not a link or a button";
+"hatsPhoneOnlyLit" = "This text cannot be selected, so the word is lit instead";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -6461,6 +6462,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "When Cursorless turns on, the hats show at once. Otherwise they stay hidden until you show them.";
 "settingsKeyboardCursorlessSize" = "Hat size";
 "settingsKeyboardCursorlessSizeDescription" = "How much larger or smaller than normal the hats draw, in percent.";
+"settingsKeyboardCursorlessSummaryOff" = "Cursorless hats are off";
+"settingsKeyboardCursorlessSummaryOn" = "Cursorless hats are on";
 "settingsKeyboardFree" = "Nie używa go żadne inne polecenie.";
 "settingsKeyboardHeading" = "Klawiatura";
 "settingsKeyboardJobChangesInputSource" = "Skrót %1$@ zmienia źródło wprowadzania";

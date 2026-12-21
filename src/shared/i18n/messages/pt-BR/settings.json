@@ -1519,6 +1519,8 @@
   "settingsKeyboardCursorlessShowOnStartDescription": "Quando o Cursorless liga, os chapéus aparecem na hora. Senão, ficam ocultos até você mostrá-los.",
   "settingsKeyboardCursorlessSize": "Tamanho do chapéu",
   "settingsKeyboardCursorlessSizeDescription": "Quanto maiores ou menores que o normal os chapéus são desenhados, em porcentagem.",
+  "settingsKeyboardCursorlessSummaryOff": "Os chapéus do Cursorless estão desativados",
+  "settingsKeyboardCursorlessSummaryOn": "Os chapéus do Cursorless estão ativados",
   "settingsKeyboardFree": "Nenhum outro comando a usa.",
   "settingsKeyboardHeading": "Teclado",
   "settingsKeyboardJobChangesInputSource": "{key} muda a fonte de entrada",

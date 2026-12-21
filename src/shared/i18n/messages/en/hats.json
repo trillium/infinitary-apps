@@ -45,6 +45,7 @@
   "hatsNoTextBox": "There is no message box to bring the word into",
   "hatsNotEditable": "Chuck and change work only in the message boxes",
   "hatsNothingToFollow": "That word is not a link or a button",
+  "hatsPhoneOnlyLit": "This text cannot be selected, so the word is lit instead",
   "hatsShapeBolt": "bolt",
   "hatsShapeCrosshairs": "crosshairs",
   "hatsShapeCurve": "curve",

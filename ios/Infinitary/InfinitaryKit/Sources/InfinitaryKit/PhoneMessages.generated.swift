@@ -2590,6 +2590,7 @@ public enum PhoneMessages {
     public static func `hatsNoTextBox`() -> String { PhoneWords.format("hatsNoTextBox", []) }
     public static func `hatsNotEditable`() -> String { PhoneWords.format("hatsNotEditable", []) }
     public static func `hatsNothingToFollow`() -> String { PhoneWords.format("hatsNothingToFollow", []) }
+    public static func `hatsPhoneOnlyLit`() -> String { PhoneWords.format("hatsPhoneOnlyLit", []) }
     public static func `hatsShapeBolt`() -> String { PhoneWords.format("hatsShapeBolt", []) }
     public static func `hatsShapeCrosshairs`() -> String { PhoneWords.format("hatsShapeCrosshairs", []) }
     public static func `hatsShapeCurve`() -> String { PhoneWords.format("hatsShapeCurve", []) }
@@ -6709,6 +6710,8 @@ public enum PhoneMessages {
     public static func `settingsKeyboardCursorlessShowOnStartDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessShowOnStartDescription", []) }
     public static func `settingsKeyboardCursorlessSize`() -> String { PhoneWords.format("settingsKeyboardCursorlessSize", []) }
     public static func `settingsKeyboardCursorlessSizeDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessSizeDescription", []) }
+    public static func `settingsKeyboardCursorlessSummaryOff`() -> String { PhoneWords.format("settingsKeyboardCursorlessSummaryOff", []) }
+    public static func `settingsKeyboardCursorlessSummaryOn`() -> String { PhoneWords.format("settingsKeyboardCursorlessSummaryOn", []) }
     public static func `settingsKeyboardFree`() -> String { PhoneWords.format("settingsKeyboardFree", []) }
     public static func `settingsKeyboardHeading`() -> String { PhoneWords.format("settingsKeyboardHeading", []) }
     public static func `settingsKeyboardJobChangesInputSource`(`key`: String) -> String { PhoneWords.format("settingsKeyboardJobChangesInputSource", [`key`]) }
@@ -11885,6 +11888,7 @@ extension PhoneWords {
         "hatsNoTextBox": [],
         "hatsNotEditable": [],
         "hatsNothingToFollow": [],
+        "hatsPhoneOnlyLit": [],
         "hatsShapeBolt": [],
         "hatsShapeCrosshairs": [],
         "hatsShapeCurve": [],
@@ -16004,6 +16008,8 @@ extension PhoneWords {
         "settingsKeyboardCursorlessShowOnStartDescription": [],
         "settingsKeyboardCursorlessSize": [],
         "settingsKeyboardCursorlessSizeDescription": [],
+        "settingsKeyboardCursorlessSummaryOff": [],
+        "settingsKeyboardCursorlessSummaryOn": [],
         "settingsKeyboardFree": [],
         "settingsKeyboardHeading": [],
         "settingsKeyboardJobChangesInputSource": ["key"],

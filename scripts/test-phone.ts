@@ -770,9 +770,10 @@ const onePart = async () => {
   const { startPhoneHome } = await runner.import<typeof import("../tests/helpers/phoneHome")>(join(REPO_ROOT, "tests/helpers/phoneHome.ts"));
   await demo.prepare();
   // INF-3563: only the part that reads the phone's Settings pages starts its computer with accounts, projects,
-  // recorded usage and automations; every other part's computer stays as it was.
+  // recorded usage and automations; every other part's computer stays as it was. Only the hats part's computer keeps
+  // Cursorless on.
   fixture = await startPhoneHome(root, recording, { settings: values.part![0] === "settings-pages", call: values.part![0] === "call",
-    launch: values.test?.includes(PHONE_STORE_TEST) });
+    launch: values.test?.includes(PHONE_STORE_TEST), hats: values.part![0] === "hats" });
   writeFileSync(join(evidence, "published-client.json"), JSON.stringify(await fixture.checkPublishedClient(), null, 2));
   const destination = ["-parallel-testing-enabled", "NO", "-destination", `platform=iOS Simulator,id=${owned}`,
     "-resultBundlePath", join(evidence, "phone.xcresult")];

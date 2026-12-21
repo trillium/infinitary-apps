@@ -2490,6 +2490,7 @@
 "hatsNoTextBox" = "No hay un cuadro de mensaje donde traer la palabra";
 "hatsNotEditable" = "Chuck y change solo funcionan en los cuadros de mensaje";
 "hatsNothingToFollow" = "Esa palabra no es un enlace ni un botón";
+"hatsPhoneOnlyLit" = "Este texto no se puede seleccionar, así que se resalta la palabra";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -6461,6 +6462,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Al activar Cursorless, los sombreros se muestran de inmediato. Si no, siguen ocultos hasta que los muestres.";
 "settingsKeyboardCursorlessSize" = "Tamaño del sombrero";
 "settingsKeyboardCursorlessSizeDescription" = "Cuánto más grandes o pequeños que lo normal se dibujan los sombreros, en porcentaje.";
+"settingsKeyboardCursorlessSummaryOff" = "Los sombreros de Cursorless están desactivados";
+"settingsKeyboardCursorlessSummaryOn" = "Los sombreros de Cursorless están activados";
 "settingsKeyboardFree" = "Ningún otro comando la usa.";
 "settingsKeyboardHeading" = "Teclado";
 "settingsKeyboardJobChangesInputSource" = "%1$@ cambia la fuente de entrada";

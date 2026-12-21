@@ -2490,6 +2490,7 @@
 "hatsNoTextBox" = "沒有可放入該單字的訊息方塊";
 "hatsNotEditable" = "chuck 和 change 只能在訊息方塊中使用";
 "hatsNothingToFollow" = "該單字不是連結或按鈕";
+"hatsPhoneOnlyLit" = "無法選取這段文字，因此改為醒目顯示該詞";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -6461,6 +6462,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "開啟 Cursorless 時立即顯示帽子。否則帽子保持隱藏，直到你顯示它們。";
 "settingsKeyboardCursorlessSize" = "帽子大小";
 "settingsKeyboardCursorlessSizeDescription" = "帽子比正常大小放大或縮小多少，以百分比計。";
+"settingsKeyboardCursorlessSummaryOff" = "Cursorless 帽子已關閉";
+"settingsKeyboardCursorlessSummaryOn" = "Cursorless 帽子已開啟";
 "settingsKeyboardFree" = "沒有其他指令使用它。";
 "settingsKeyboardHeading" = "鍵盤";
 "settingsKeyboardJobChangesInputSource" = "%1$@ 用於切換輸入方式";

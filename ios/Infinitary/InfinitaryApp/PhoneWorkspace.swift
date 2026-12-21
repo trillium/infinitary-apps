@@ -213,6 +213,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     @State private var messageContext: PhoneMessageContext
     @State private var rail = Rail.tasks
     @State private var panels: PhonePanelsModel
+    @State private var hats = PhoneHats()
 
     init(session: ReadOnlySession, tasks: Tasks?, composer: Composer?) {
         self.session = session; self.tasks = tasks; self.composer = composer
@@ -446,6 +447,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             if let probe = PhoneMenuTapProbe.shared { PhoneMenuTapProbeReading(probe: probe).id(probe.redraws) }
         }
         .task { PhoneMenuTapProbe.shared?.install(session) }
+        .modifier(PhoneHatsHost(session: session, hats: hats))
         .task(id: session.servesPanels) { await panels.run() }
         // A panel that decides for itself whether it shows runs out of sight until it says so.
         .background { PhonePanelsOutOfSight(model: panels) }

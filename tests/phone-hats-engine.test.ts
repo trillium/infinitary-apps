@@ -1,0 +1,148 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import vm from "node:vm";
+import { DEFAULT_HATS } from "@shared/hats";
+import * as m from "@shared/i18n/messages.generated";
+import { beforeEach, describe, expect, it } from "vitest";
+
+// Cursorless hats on the iPhone (docs/hats.md, "On the iPhone") run the desktop window's own allocator and hat mode
+// keys from one bundled script, `HatsEngine.generated.js`, which the app runs in JavaScriptCore with nothing but the
+// language itself. This file runs the committed script the same way and owns its seam: the lines the phone reads in
+// frame become hats, and keys become hat mode steps.
+// Fixture: lines as the phone's screen reading hands them over, a Tasks list's titles in window points.
+type Hat = {
+  line: number;
+  start: number;
+  end: number;
+  at: number;
+  style: string;
+  grapheme: string;
+  word: string;
+};
+type Call = (input?: string) => string;
+type Engine = { allocate: Call; forget: Call; step: Call; settings: Call };
+
+function load(): Engine {
+  const script = readFileSync(
+    join(import.meta.dirname, "../ios/Infinitary/InfinitaryApp/HatsEngine.generated.js"),
+    "utf8",
+  );
+  const sandbox: Record<string, unknown> = {};
+  vm.runInNewContext(script, sandbox);
+  return sandbox.PhoneHatsEngine as Engine;
+}
+
+const engine = load();
+const lines = (texts: string[]) =>
+  texts.map((text, at) => ({ text, left: 16, top: 100 + at * 44 }));
+const allocate = (texts: string[]) =>
+  JSON.parse(
+    engine.allocate(
+      JSON.stringify({ lines: lines(texts), row: DEFAULT_HATS, at: { x: 200, y: 100 } }),
+    ),
+  ) as Hat[];
+const byWord = (texts: string[], hats: Hat[]) =>
+  Object.fromEntries(
+    hats.map((hat) => [`${texts[hat.line]}/${hat.word}`, `${hat.style} ${hat.grapheme}`]),
+  );
+
+beforeEach(() => engine.forget());
+
+/** Intent: the captain's words on the iPhone limits card: "they need to be reallocated based on viewport, eg what is in frame". */
+describe("hats over the lines in frame", () => {
+  const before = [
+    "Fix login timeout",
+    "Cursorless hats in the iPhone app",
+    "Release notes for alpha",
+    "Sync the fork",
+  ];
+  const after = [
+    "Release notes for alpha",
+    "Sync the fork",
+    "Trim the agent memory",
+    "Phone journey for hats",
+  ];
+
+  it("keeps a word's hat when its line moves in frame, and gives hats only to the words now in frame", () => {
+    const first = byWord(before, allocate(before));
+    const second = byWord(after, allocate(after));
+    for (const word of [
+      "Release notes for alpha/notes",
+      "Sync the fork/Sync",
+      "Sync the fork/fork",
+    ])
+      expect(second[word]).toBe(first[word]);
+    expect(Object.keys(second).some((key) => key.startsWith("Fix login timeout"))).toBe(false);
+    expect(second["Phone journey for hats/journey"]).toBeDefined();
+  });
+
+  it("puts each hat over a character of its own word", () => {
+    for (const hat of allocate(before)) {
+      expect(hat.at).toBeGreaterThanOrEqual(hat.start);
+      expect(hat.at).toBeLessThan(hat.end);
+      const text = before[hat.line] ?? "";
+      expect(text.slice(hat.start, hat.end)).toBe(hat.word);
+      expect(text.charAt(hat.at).toLowerCase()).toBe(hat.grapheme);
+    }
+  });
+});
+
+/** Intent: desktop hat mode's keys (docs/hats.md, "Hat mode"), the same on the phone. */
+describe("hat mode keys", () => {
+  const press = (key: string, extra: Record<string, boolean> = {}) => ({
+    key,
+    code: /^[a-z]$/i.test(key) ? `Key${key.toUpperCase()}` : key,
+    meta: false,
+    ctrl: false,
+    alt: false,
+    shift: false,
+    ...extra,
+  });
+  const step = (
+    taking: { action: string; typed: string },
+    key: ReturnType<typeof press>,
+    hats: Hat[],
+  ) => JSON.parse(engine.step(JSON.stringify({ taking, press: key, hats })));
+
+  it("names a grey hat by its character and takes the word", () => {
+    const hats = allocate(["Sync the fork"]);
+    const grey = hats.findIndex((hat) => hat.style === "default");
+    expect(step({ action: "take", typed: "" }, press(hats[grey]?.grapheme ?? ""), hats)).toEqual({
+      kind: "hat",
+      index: grey,
+      action: "take",
+      writes: false,
+    });
+  });
+
+  it("chooses chuck with Control-X, which writes", () => {
+    const hats = allocate(["Sync the fork"]);
+    const chuck = step({ action: "take", typed: "" }, press("x", { ctrl: true }), hats);
+    expect(chuck).toEqual({ kind: "wait", taking: { action: "chuck", typed: "" } });
+    expect(step(chuck.taking, press(hats[0]?.grapheme ?? ""), hats)).toMatchObject({
+      kind: "hat",
+      action: "chuck",
+      writes: true,
+    });
+  });
+
+  it("says no hat is named by keys nothing wears, and leaves on Escape", () => {
+    const hats = allocate(["Sync"]);
+    expect(step({ action: "take", typed: "" }, press("q"), hats)).toEqual({
+      kind: "none",
+      taking: { action: "take", typed: "" },
+      notice: m.hatsNoHat({ keys: "q" }),
+    });
+    expect(step({ action: "take", typed: "" }, press("Escape"), hats)).toEqual({ kind: "leave" });
+  });
+});
+
+/** Intent: a row that cannot be read is the defaults, which have the switch on (docs/hats.md, "The setting"). */
+describe("the computer's row", () => {
+  it("reads as the defaults when it cannot be read", () => {
+    expect(JSON.parse(engine.settings('{"enabled":"maybe"}'))).toEqual(DEFAULT_HATS);
+    expect(
+      JSON.parse(engine.settings(JSON.stringify({ ...DEFAULT_HATS, enabled: false }))).enabled,
+    ).toBe(false);
+  });
+});

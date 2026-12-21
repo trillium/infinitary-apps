@@ -1,0 +1,95 @@
+import { URI } from "vscode-uri";
+import { InMemoryTextLine } from "../cursorless/lib-common/ide/inMemoryTextEditor/InMemoryTextLine";
+import { Position, Range, type TextDocument, type TextLine } from "../cursorless/lib-common/index";
+
+/**
+ * The read-only text of the page, or of one named block of code in it, as a
+ * document whose offsets count through `getText()`, as the engine's searches
+ * of the whole text do. It reads no page, so the phone's hats engine ranks the
+ * words it read off the screen in the same document (`ios/Infinitary/HatsRuntime`).
+ */
+export class WindowDocument implements TextDocument {
+  readonly uri: URI;
+  readonly filename: string;
+  readonly eol = "LF" as const;
+  /** The words as a version number: the engine's tree-sitter cache is keyed by it, so changed code is read again. */
+  readonly version: number;
+  /** Where each line starts in `getText()`. */
+  private readonly starts: readonly number[];
+  private readonly length: number;
+
+  constructor(
+    private readonly lines: readonly { readonly text: string }[],
+    /** The page's own prose is plain text; a block of code names its language and is a file of its own. */
+    readonly languageId = "plaintext",
+    id = "window",
+  ) {
+    this.uri = URI.parse(`infinitary://${id.replace(":", "/")}`);
+    this.filename = id;
+    let next = 0;
+    this.starts = lines.map((line) => {
+      const start = next;
+      next += line.text.length + 1;
+      return start;
+    });
+    this.length = Math.max(next - 1, 0);
+    let hash = 0;
+    if (languageId !== "plaintext")
+      for (const line of lines)
+        for (let at = 0; at <= line.text.length; at++)
+          hash = (Math.imul(hash, 31) + (line.text.charCodeAt(at) || 10)) | 0;
+    this.version = hash;
+  }
+
+  get lineCount(): number {
+    return this.lines.length;
+  }
+
+  get range(): Range {
+    const last = Math.max(this.lines.length - 1, 0);
+    return new Range(0, 0, last, this.lines[last]?.text.length ?? 0);
+  }
+
+  lineAt(lineOrPosition: number | Position): TextLine {
+    const index = typeof lineOrPosition === "number" ? lineOrPosition : lineOrPosition.line;
+    const clamped = Math.min(Math.max(index, 0), Math.max(this.lines.length - 1, 0));
+    const last = clamped === this.lines.length - 1;
+    return new InMemoryTextLine(
+      clamped,
+      this.starts[clamped] ?? 0,
+      this.lines[clamped]?.text ?? "",
+      last ? undefined : "\n",
+    );
+  }
+
+  offsetAt({ line, character }: Position): number {
+    if (line < 0) return 0;
+    const start = this.starts[line];
+    if (start === undefined) return this.length;
+    return start + Math.min(Math.max(character, 0), this.lines[line]?.text.length ?? 0);
+  }
+
+  positionAt(offset: number): Position {
+    const inText = Math.min(Math.max(offset, 0), this.length);
+    const line = Math.max(
+      this.starts.findLastIndex((start) => start <= inText),
+      0,
+    );
+    return new Position(line, inText - (this.starts[line] ?? 0));
+  }
+
+  getText(range?: Range): string {
+    if (!range) return this.lines.map((line) => line.text).join("\n");
+    const out: string[] = [];
+    for (let at = range.start.line; at <= range.end.line; at++) {
+      const text = this.lines[at]?.text ?? "";
+      out.push(
+        text.slice(
+          at === range.start.line ? range.start.character : 0,
+          at === range.end.line ? range.end.character : text.length,
+        ),
+      );
+    }
+    return out.join("\n");
+  }
+}

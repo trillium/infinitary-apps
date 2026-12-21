@@ -1699,7 +1699,7 @@
     <string name="crewmateWorking">Arbeitet …</string>
     <string name="cursorlessPanelActionsHeading">Actions</string>
     <string name="cursorlessPanelCardBoxActions">Actions in a message box</string>
-    <string name="cursorlessPanelCardBoxOnly">Write, so they work only in a message box.</string>
+    <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box. With the cursor in another text box, Talon types the command there.</string>
     <string name="cursorlessPanelCardColors">Colors</string>
     <string name="cursorlessPanelCardFind">Find</string>
     <string name="cursorlessPanelCardFindLabel">Find a spoken form on the page</string>
@@ -1711,7 +1711,7 @@
     <string name="cursorlessPanelCardMeaning">Meaning</string>
     <string name="cursorlessPanelCardNoMatch">Nothing on this page matches.</string>
     <string name="cursorlessPanelCardNote1">Append, indent, fold, rename, hover and git have no meaning on this window, so it refuses them by name.</string>
-    <string name="cursorlessPanelCardNote2">Scout, scout all and snip make are refused here.</string>
+    <string name="cursorlessPanelCardNote2">Scout all and snip make are refused here.</string>
     <string name="cursorlessPanelCardNote3">Code scopes such as function and class find nothing, since this window holds no syntax trees.</string>
     <string name="cursorlessPanelCardNote4">The window has one selection, so a command that would add another is refused.</string>
     <string name="cursorlessPanelCardNote5">These are Cursorless\'s own words; a Talon file of your own may speak some of them differently.</string>

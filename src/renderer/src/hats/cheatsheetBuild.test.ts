@@ -11,11 +11,11 @@ it("is what the generator writes from the support table", () => {
   expect(CHEATSHEET_DATA).toEqual(JSON.parse(JSON.stringify(buildCheatsheetData())));
 });
 
-it("lists no action the window refuses, and no scout, scout all or snip make", () => {
+it("lists no action the window refuses, and no scout all or snip make", () => {
   const spoken = [
     ...CHEATSHEET_DATA.sections.flatMap((section) => section.items),
     ...CHEATSHEET_DATA.boxActions,
   ].flatMap((item) => item.variations.map((variation) => variation.description.toLowerCase()));
-  for (const refused of ["scout", "scout all", "snip make", "append", "fold", "rename", "hover"])
+  for (const refused of ["scout all", "snip make", "append", "fold", "rename", "hover"])
     expect(spoken.filter((words) => words === refused)).toEqual([]);
 });

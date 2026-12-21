@@ -134,7 +134,7 @@ The page's rows come from one place:
 - `src/renderer/src/cursorless/lib-common/cheatsheet/` is Cursorless's `getCheatsheetInfo` at the pinned commit, with the spoken forms and meanings Cursorless itself shows.
 - `src/renderer/src/hats/cursorlessSupport.ts` holds one typed support table over every Cursorless action id: it works on any word, works in a message box only, or is not here, with its reason.
   The Talon door refuses a not-here action by that reason before reading any text, and `WindowEditor`'s refusals read the same table.
-  Scout, scout all and snip make are refused with Infinitary's own words.
+  Scout all and snip make are refused with Infinitary's own words.
   The same file lists the scopes, modifiers, paired delimiters and marks that work.
 - `scripts/generate-cursorless-cheatsheet.ts` writes `src/panels/cursorless/data.generated.ts` from both; `pnpm check` runs it with `--check`, and `src/renderer/src/hats/cheatsheetBuild.test.ts` fails when the file is stale.
 

@@ -99,6 +99,16 @@ export const CHEATSHEET_DATA: CheatsheetData = {
           ]
         },
         {
+          "id": "findInDocument",
+          "type": "action",
+          "variations": [
+            {
+              "spokenForm": "scout <target>",
+              "description": "Find in document"
+            }
+          ]
+        },
+        {
           "id": "followLink",
           "type": "action",
           "variations": [
@@ -980,9 +990,9 @@ export const CHEATSHEET_DATA: CheatsheetData = {
     }
   ],
   "working": {
-    "any": 13,
+    "any": 14,
     "box": 25,
-    "refused": 24
+    "refused": 23
   },
   "colors": [
     {

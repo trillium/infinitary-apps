@@ -1445,7 +1445,7 @@
 "crewmateWorking" = "Trabajando…";
 "cursorlessPanelActionsHeading" = "Actions";
 "cursorlessPanelCardBoxActions" = "Actions in a message box";
-"cursorlessPanelCardBoxOnly" = "Write, so they work only in a message box.";
+"cursorlessPanelCardBoxOnly" = "Write, so they work in a message box. With the cursor in another text box, Talon types the command there.";
 "cursorlessPanelCardColors" = "Colors";
 "cursorlessPanelCardFind" = "Find";
 "cursorlessPanelCardFindLabel" = "Find a spoken form on the page";
@@ -1457,7 +1457,7 @@
 "cursorlessPanelCardMeaning" = "Meaning";
 "cursorlessPanelCardNoMatch" = "Nothing on this page matches.";
 "cursorlessPanelCardNote1" = "Append, indent, fold, rename, hover and git have no meaning on this window, so it refuses them by name.";
-"cursorlessPanelCardNote2" = "Scout, scout all and snip make are refused here.";
+"cursorlessPanelCardNote2" = "Scout all and snip make are refused here.";
 "cursorlessPanelCardNote3" = "Code scopes such as function and class find nothing, since this window holds no syntax trees.";
 "cursorlessPanelCardNote4" = "The window has one selection, so a command that would add another is refused.";
 "cursorlessPanelCardNote5" = "These are Cursorless's own words; a Talon file of your own may speak some of them differently.";

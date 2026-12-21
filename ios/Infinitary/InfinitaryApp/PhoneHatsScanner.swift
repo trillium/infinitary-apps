@@ -45,25 +45,33 @@ enum PhoneHatsScanner {
                 request.recognitionLevel = .accurate
                 request.usesLanguageCorrection = false
                 request.automaticallyDetectsLanguage = true
-                try? VNImageRequestHandler(cgImage: image, options: [:]).perform([request])
-                let lines = (request.results ?? []).compactMap { line(of: $0, in: size) }
+                let letters = VNDetectTextRectanglesRequest()
+                letters.reportCharacterBoxes = true
+                try? VNImageRequestHandler(cgImage: image, options: [:]).perform([request, letters])
+                let boxes = (letters.results ?? []).flatMap { $0.characterBoxes ?? [] }.map { window($0.boundingBox, size) }
+                let lines = (request.results ?? []).compactMap { line(of: $0, letters: boxes, in: size) }
                 done.resume(returning: PhoneHatsReading(lines: lines.sorted { ($0.frame.minY, $0.frame.minX) < ($1.frame.minY, $1.frame.minX) }, size: size))
             }
         }
     }
 
-    /// One line in window points. Vision boxes each word but not each letter, so a letter's place across its word is
-    /// worked out from the system font's widths, which follow a proportional face closely enough to land a hat on
-    /// its letter.
-    private static func line(of observation: VNRecognizedTextObservation, in size: CGSize) -> PhoneHatsReading.Line? {
+    /// A box Vision gives, from its unit square with the origin at the bottom, in window points.
+    private static func window(_ box: CGRect, _ size: CGSize) -> CGRect {
+        CGRect(x: box.minX * size.width, y: (1 - box.maxY) * size.height,
+               width: box.width * size.width, height: box.height * size.height)
+    }
+
+    /// One line in window points. Reading boxes each word but not each letter, so a letter sits where the letter boxes
+    /// Vision finds apart from reading put it, when the word's box holds one for each of its characters. Otherwise its
+    /// place across the word is worked out from the system font's widths, which miss on a monospaced word or a
+    /// ligature by up to half a letter.
+    private static func line(of observation: VNRecognizedTextObservation, letters: [CGRect],
+                             in size: CGSize) -> PhoneHatsReading.Line? {
         guard let candidate = observation.topCandidates(1).first else { return nil }
         let text = candidate.string
         let units = text.utf16.count
         guard units > 0 else { return nil }
-        let toWindow = { (box: CGRect) in
-            CGRect(x: box.minX * size.width, y: (1 - box.maxY) * size.height,
-                   width: box.width * size.width, height: box.height * size.height)
-        }
+        let toWindow = { (box: CGRect) in window(box, size) }
         let frame = toWindow(observation.boundingBox)
         var centers = [CGFloat](repeating: frame.midX, count: units)
         var boxes = [CGRect](repeating: frame, count: units)
@@ -73,9 +81,22 @@ enum PhoneHatsScanner {
             let end = text[index...].firstIndex(where: \.isWhitespace) ?? text.endIndex
             let word = String(text[index..<end])
             let box = (try? candidate.boundingBox(for: index..<end)).map { toWindow($0.boundingBox) } ?? frame
+            let first = text.utf16.distance(from: text.utf16.startIndex, to: index.samePosition(in: text.utf16) ?? text.utf16.startIndex)
+            let found = letters.filter { box.contains(CGPoint(x: $0.midX, y: $0.midY)) }.sorted { $0.minX < $1.minX }
+            if found.count == word.count {
+                var offset = first
+                for (character, letter) in zip(word, found) {
+                    for _ in 0..<character.utf16.count {
+                        centers[offset] = letter.midX
+                        boxes[offset] = box
+                        offset += 1
+                    }
+                }
+                index = end
+                continue
+            }
             let font = UIFont.systemFont(ofSize: max(box.height * 0.8, 4))
             let full = max((word as NSString).size(withAttributes: [.font: font]).width, 1)
-            let first = text.utf16.distance(from: text.utf16.startIndex, to: index.samePosition(in: text.utf16) ?? text.utf16.startIndex)
             var before: CGFloat = 0
             for (offset, unit) in word.utf16.enumerated() {
                 let one = (String(utf16CodeUnits: [unit], count: 1) as NSString).size(withAttributes: [.font: font]).width

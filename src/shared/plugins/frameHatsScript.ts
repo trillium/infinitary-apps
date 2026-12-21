@@ -29,7 +29,7 @@ export const FRAME_HATS_SCRIPT = `
   var HATS_FIELD_TYPES = /^(text|search|url|tel)$/;
   var HATS_SECRET = /(password|one-time-code|cc-number|cc-csc)/;
   var hatsHost = null, hatsShadow = null, hatsArmed = false, hatsTimer = 0;
-  var hatsSheet = null, hatsLeading = null;
+  var hatsSheet = null, hatsLeading = null, hatsOwn = null;
   var HATS_FOLLOW = "a[href], button, [role=button], [role=link], [role=tab], summary, label, [data-inf-action], [data-inf-draft]";
   function hatsIdOf(thing) {
     var id = hatsIds.get(thing);
@@ -171,22 +171,40 @@ export const FRAME_HATS_SCRIPT = `
   // Line height for hats (docs/hats.md): every line of the page takes the
   // window's spacing, a multiple of its own font size, as the window's own
   // lines do (hats.css), and the type tokens with it; an inline style still
-  // wins. The rule lives in a constructed sheet, so it adds no node the page
-  // or its watchers see. The page's height changes with it, which moves words
-  // without a mutation, so it tells the window as a scroll does. The biggest
-  // hat with the highest lift asks about 4.5, so 10 bounds only a wrong value.
+  // wins. A drawing keeps the page's own spacing, read before the sheet goes
+  // in: no hat is drawn in one (HATS_REJECT), and text sized to fill a box of
+  // its own would grow out of it. The rule lives in a constructed sheet, so it
+  // adds no node the page or its watchers see, and the page's own values reach
+  // it through its rules, never its text. The page's height changes with it,
+  // which moves words without a mutation, so it tells the window as a scroll
+  // does. The biggest hat with the highest lift asks about 4.5, so 10 bounds
+  // only a wrong value.
   function hatsSpace(leading) {
     var next = typeof leading === "number" && Number.isFinite(leading) && leading >= 1 && leading <= 10 ? leading : null;
     if (next === hatsLeading || typeof CSSStyleSheet !== "function" || !document.adoptedStyleSheets) return;
+    if (hatsLeading === null) hatsOwn = hatsOwnSpacing();
     hatsLeading = next;
     if (!hatsSheet) hatsSheet = new CSSStyleSheet();
     var others = Array.prototype.filter.call(document.adoptedStyleSheets, function (sheet) { return sheet !== hatsSheet; });
     if (next === null) document.adoptedStyleSheets = others;
     else {
-      hatsSheet.replaceSync(":root { --leading-body: " + next + "; --leading-tight: " + next + "; } :root body :not(#inf-hats-line-height) { line-height: " + next + "; }");
+      hatsSheet.replaceSync(":root { --leading-body: " + next + "; --leading-tight: " + next + "; } :root body :not(#inf-hats-line-height):not(svg, svg *) { line-height: " + next + "; } :where(svg:not(svg *)) {}");
+      for (var name in hatsOwn) hatsSheet.cssRules[2].style.setProperty(name, hatsOwn[name]);
       document.adoptedStyleSheets = others.concat([hatsSheet]);
     }
     hatsTellMoved();
+  }
+  // The body's line height as a multiple of its font size, as a drawing inherits it.
+  function hatsOwnSpacing() {
+    var root = getComputedStyle(document.documentElement);
+    var body = document.body ? getComputedStyle(document.body) : null;
+    var size = body ? parseFloat(body.fontSize) : NaN;
+    var height = body ? parseFloat(body.lineHeight) : NaN;
+    return {
+      "--leading-body": root.getPropertyValue("--leading-body").trim() || "initial",
+      "--leading-tight": root.getPropertyValue("--leading-tight").trim() || "initial",
+      "line-height": size > 0 && height > 0 ? String(height / size) : "normal",
+    };
   }
   function hatsRead(data) {
     hatsArmed = true;

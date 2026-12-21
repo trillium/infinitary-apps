@@ -16,6 +16,8 @@ import { openSize, openWindow } from "./window";
  * style does not reach, so its bridge spaces its lines: a hat over a word on
  * a wrapped line of the body sits clear of the letters of the line above,
  * and off, hidden hats and Cursorless off give the page its own spacing back.
+ * A drawing, where no hat is drawn, keeps the page's own spacing throughout,
+ * so words sized to fill its box stay inside it (FORK-961's page-spacing-svg).
  */
 
 const TITLE = "Choose which export files to keep";
@@ -23,9 +25,14 @@ const PARAGRAPH =
   "The export holds three files: the quarterly report as a spreadsheet, the same figures as a printable page, and the raw rows the reviewers asked for last week. Keep the ones the team still reads and delete the rest before the Monday meeting starts, so nobody opens an old copy by mistake.";
 
 type Box = { left: number; top: number; right: number; bottom: number };
-type BodyWords = { boxes: Box[]; lineHeight: number };
+const DRAWING: [string, string] = ["Report 4 MB, printable page 2 MB", "Raw rows 9 MB"];
 
-/** Inside the body's page: each word's text box in the page's pixels, and the paragraph's line height. */
+type BodyWords = { boxes: Box[]; lineHeight: number; drawing: number[] };
+
+/**
+ * Inside the body's page: each word's text box in the page's pixels, the
+ * paragraph's line height, and the line height of each line of the drawing.
+ */
 function readBody(): BodyWords {
   const paragraph = document.querySelector("p");
   if (!paragraph) throw new Error("The card's body has no paragraph");
@@ -40,7 +47,10 @@ function readBody(): BodyWords {
       boxes.push({ left: box.left, top: box.top, right: box.right, bottom: box.bottom });
     }
   }
-  return { boxes, lineHeight: Number.parseFloat(getComputedStyle(paragraph).lineHeight) };
+  const drawing = [...document.querySelectorAll("svg foreignObject div")].map((line) =>
+    Number.parseFloat(getComputedStyle(line).lineHeight),
+  );
+  return { boxes, lineHeight: Number.parseFloat(getComputedStyle(paragraph).lineHeight), drawing };
 }
 
 /** The body's words with their text boxes in the window's pixels, where the window draws the hats. */
@@ -54,6 +64,7 @@ async function bodyWords(): Promise<BodyWords> {
   const top = rect.top + frame.clientTop * scale;
   return {
     lineHeight: read.lineHeight,
+    drawing: read.drawing,
     boxes: read.boxes.map((box) => ({
       left: left + box.left * scale,
       top: top + box.top * scale,
@@ -109,9 +120,12 @@ async function allClear(): Promise<boolean> {
 
 const spaced = () => document.documentElement.hasAttribute(HATS_LINE_HEIGHT_MARK);
 const bodyLineHeight = async () => (await bodyWords()).lineHeight;
+const drawingLineHeights = async () => (await bodyWords()).drawing;
 
 test("a card body's hats sit clear of the line above while the line height for hats is on, and the page's own spacing returns when it is off", async () => {
-  const home = subscribed(await seededHome({ title: TITLE, paragraph: PARAGRAPH }));
+  const home = subscribed(
+    await seededHome({ title: TITLE, paragraph: PARAGRAPH, drawing: DRAWING }),
+  );
   const read = home["inf:settings:appearance:get"];
   if (!read || typeof read === "function") throw new Error("The home reads no appearance");
   let saved: Appearance = read;
@@ -145,17 +159,24 @@ test("a card body's hats sit clear of the line above while the line height for h
   await expect.poll(() => saved.hatsLineHeight).toBe(false);
   await expect.poll(bodyLineHeight).toBeLessThan(roomy);
   const own = await bodyLineHeight();
+  const drawn = await drawingLineHeights();
+  expect(drawn).toHaveLength(DRAWING.length);
+  expect(drawn.every((height) => height > 0)).toBe(true);
   await expect.poll(async () => (await clearances()).length).toBeGreaterThan(0);
   bridge.push("inf:keyboard:command", { command: "hats.line-height" });
   await expect.poll(() => saved.hatsLineHeight).toBe(true);
   await expect.poll(bodyLineHeight).toBe(roomy);
   await expect.poll(allClear).toBe(true);
 
+  // Section: while the body is spaced, the drawing keeps the page's own spacing.
+  expect(await drawingLineHeights()).toEqual(drawn);
+
   // Section: a bigger hat spaces the body further apart, and its hats still
   // clear the line above.
   bridge.push("inf:settings:hats", { ...DEFAULT_HATS, sizeAdjustment: 100 });
   await expect.poll(bodyLineHeight).toBeGreaterThan(roomy);
   await expect.poll(allClear).toBe(true);
+  expect(await drawingLineHeights()).toEqual(drawn);
   bridge.push("inf:settings:hats", DEFAULT_HATS);
   await expect.poll(bodyLineHeight).toBe(roomy);
 

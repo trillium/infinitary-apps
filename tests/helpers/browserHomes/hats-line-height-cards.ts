@@ -10,12 +10,14 @@ export const asked: HomeRead[] = [["inf:cards:thread", [CARD_ID]]];
 
 /**
  * A lone note of the first mate's whose body is one paragraph that wraps over
- * several lines, with Line height for hats on, as a fresh install has it:
- * every other browser home saves it off (tests/helpers/browserFreshHome.ts).
+ * several lines and a drawing whose words fill a box of their own, one line
+ * at the body's spacing and one at the type token's, with Line height for
+ * hats on, as a fresh install has it: every other browser home saves it off
+ * (tests/helpers/browserFreshHome.ts).
  */
 export default function seed(
   userDataDir: string,
-  { title, paragraph }: { title: string; paragraph: string },
+  { title, paragraph, drawing }: { title: string; paragraph: string; drawing: [string, string] },
 ): void {
   const db = openDatabase(userDataDir);
   try {
@@ -27,7 +29,13 @@ export default function seed(
       meta: "firstmate",
       priority: 25,
       title,
-      body: `<p>${paragraph}</p>`,
+      body: [
+        `<p>${paragraph}</p>`,
+        `<figure aria-label="${drawing[0]}"><svg viewBox="0 0 320 64" width="320" height="64">`,
+        `<foreignObject x="0" y="0" width="320" height="64">`,
+        `<div>${drawing[0]}</div><div style="line-height: var(--leading-tight)">${drawing[1]}</div>`,
+        "</foreignObject></svg></figure>",
+      ].join(""),
       actions: [],
       status: "ready",
       createdAt: 1000,

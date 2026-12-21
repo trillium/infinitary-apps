@@ -433,6 +433,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneHatsScanner.swift",
     "ios/Infinitary/InfinitaryApp/PhoneHatsWatch.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneHatsEngine.swift",
+    // The computer's Cursorless row as the session reads and saves it; other parts' welcomes read it off and draw nothing.
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession+Hats.swift",
   ] },
   { parts: ["hats", ...family("settings")], files: ["ios/Infinitary/InfinitaryApp/PhoneKeyboardPage.swift"] },
   { parts: ["hats"], files: ["scripts/generate-phone-hats.ts", "tests/helpers/phoneHats.ts"] },

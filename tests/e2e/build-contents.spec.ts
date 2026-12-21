@@ -1,6 +1,6 @@
 import { join } from "node:path";
-import * as m from "@shared/i18n/messages.generated";
 import { expect, type Page, test } from "@playwright/test";
+import * as m from "@shared/i18n/messages.generated";
 import type { BuildContents } from "../../src/shared/buildContents";
 import { scratchDir } from "../helpers/scratchDirs";
 import { panelBody } from "./frames";
@@ -87,7 +87,11 @@ test("an installed build shows its name and what landed in it, and keeps the lis
  * Upstream's settings-place-coverage rule and d:d-3s8tgh require it; a person finds them this way.
  */
 const LANDING_ROWS = [
-  { section: "appearance", item: "send-opens-conversation", title: m.settingsAppearanceSendOpensConversation },
+  {
+    section: "appearance",
+    item: "send-opens-conversation",
+    title: m.settingsAppearanceSendOpensConversation,
+  },
   { section: "general", item: "build-contents", title: m.settingsBuildContentsTitle },
   { section: "general", item: "web-view-keyless", title: m.settingsGeneralWebViewKeyless },
 ] as const;
@@ -97,7 +101,12 @@ const POINTER_FIXTURE = join(process.cwd(), "tests", "fixtures", "panel-cards", 
 test("the settings-pointer panel's point and command search each land on the three fork Settings rows", async () => {
   const userDataDir = scratchDir("settings-rows-land-");
   seedPersonalWorkspace(userDataDir, POINTER_FIXTURE, POINTER);
-  const launched = await launchApp({ packaged: true, version: VERSION, contents: CONTENTS, userDataDir });
+  const launched = await launchApp({
+    packaged: true,
+    version: VERSION,
+    contents: CONTENTS,
+    userDataDir,
+  });
   try {
     const { app, page } = launched;
     for (const { section, item, title } of LANDING_ROWS) {

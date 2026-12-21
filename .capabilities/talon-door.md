@@ -23,4 +23,4 @@ Upstream main 260ee2de9 and v0.8.18 have no Cursorless support of any kind.
 
 ## For the merge
 
-Keep. Upstream v0.8.18's window ask schema has no `command-server` kind; add it to `windowRunAskSchema` with the result's `value` and `warnings`. The new packages in package.json (lodash-es, itertools, vscode-uri, immer, immutability-helper, uuid, tinycolor2, nearley, moo, web-tree-sitter and @cursorless/talon-tools) come with the vendored engine.
+Keep. Upstream v0.8.18's window ask schema has no `command-server` kind; add it to `windowRunAskSchema` with the result's `value` and `warnings`. The new packages in package.json (lodash-es, itertools, vscode-uri, immer, immutability-helper, uuid, tinycolor2, nearley, moo, web-tree-sitter and @cursorless/talon-tools) come with the vendored engine. The Settings row `cursorless-type-at-cursor` (src/renderer/src/settings/CursorlessRows.tsx) needs its place in `src/shared/settingsPlaces.ts` beside the other Cursorless rows.

@@ -23,4 +23,4 @@ Upstream main 260ee2de9 and v0.8.18 have no Cursorless support of any kind (git 
 
 ## For the merge
 
-Keep. Upstream v0.8.18 asks every Settings row for a place, so the six Cursorless rows need theirs in `src/shared/settingsPlaces.ts`, as commit 3b252fd6e3 on the build-line branch does. Regenerate the phone contract and `docs/contract.json` after the merge.
+Keep. Upstream v0.8.18 asks every Settings row for a place, so the seven Cursorless rows, the seventh being `cursorless-type-at-cursor`, need theirs in `src/shared/settingsPlaces.ts`, as commit 3b252fd6e3 on the build-line branch does. Regenerate the phone contract and `docs/contract.json` after the merge.

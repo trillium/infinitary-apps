@@ -5182,7 +5182,7 @@
 "settingsAppearanceNewOpensCardsDescription" = "在对话和卡片列表下方，按“66 张卡片”旁的“3 张新卡片”会打开第一张新卡片，再按一次打开下一张。";
 "settingsAppearanceOwnLook" = "仅在 %2$@ 上设置。%1$@ 保留自己的设置。";
 "settingsAppearanceReadCardsAloud" = "Read cards aloud";
-"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this Mac's own voice. Reading stops when you answer or leave the card.";
+"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
 "settingsAppearanceSendOpensConversation" = "发送消息时打开对话";
 "settingsAppearanceSendOpensConversationDescription" = "从消息框发送消息会打开与大副的对话，回复带来的卡片会出现在对话前面。";
 "settingsAppearanceSideBySide" = "在宽窗口中并排显示视图";

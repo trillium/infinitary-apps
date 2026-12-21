@@ -5182,7 +5182,7 @@
 "settingsAppearanceNewOpensCardsDescription" = "Bên dưới cuộc trò chuyện và danh sách thẻ, nhấn “3 mới” cạnh “66 thẻ” sẽ mở thẻ mới đầu tiên, rồi thẻ tiếp theo.";
 "settingsAppearanceOwnLook" = "Chỉ đặt trên %2$@. %1$@ giữ cài đặt riêng.";
 "settingsAppearanceReadCardsAloud" = "Read cards aloud";
-"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this Mac's own voice. Reading stops when you answer or leave the card.";
+"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
 "settingsAppearanceSendOpensConversation" = "Mở cuộc trò chuyện khi bạn gửi tin nhắn";
 "settingsAppearanceSendOpensConversationDescription" = "Tin nhắn bạn gửi từ ô tin nhắn sẽ mở cuộc trò chuyện với thuyền phó, và thẻ mà câu trả lời mang theo hiện ra phía trước cuộc trò chuyện.";
 "settingsAppearanceSideBySide" = "Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng";

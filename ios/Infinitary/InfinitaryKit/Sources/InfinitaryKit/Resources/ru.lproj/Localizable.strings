@@ -5182,7 +5182,7 @@
 "settingsAppearanceNewOpensCardsDescription" = "Под разговором и списком карточек нажатие на «3 новые» рядом с «66 карточек» открывает первую новую карточку, затем следующую.";
 "settingsAppearanceOwnLook" = "Задано только для одного компьютера: %2$@. У компьютера %1$@ своё оформление.";
 "settingsAppearanceReadCardsAloud" = "Read cards aloud";
-"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this Mac's own voice. Reading stops when you answer or leave the card.";
+"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
 "settingsAppearanceSendOpensConversation" = "Открывать разговор при отправке сообщения";
 "settingsAppearanceSendOpensConversationDescription" = "Сообщение, отправленное из поля сообщения, открывает разговор со старпомом, а карточка, которую приносит ответ, появляется поверх разговора.";
 "settingsAppearanceSideBySide" = "Показывать виды рядом в широких окнах";

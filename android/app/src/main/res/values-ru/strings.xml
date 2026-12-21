@@ -6467,7 +6467,7 @@
     <string name="settingsAppearanceNewOpensCardsDescription">Под разговором и списком карточек нажатие на «3 новые» рядом с «66 карточек» открывает первую новую карточку, затем следующую.</string>
     <string name="settingsAppearanceOwnLook">Задано только для одного компьютера: %2$s. У компьютера %1$s своё оформление.</string>
     <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
-    <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this Mac\'s own voice. Reading stops when you answer or leave the card.</string>
+    <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this computer\'s own voice. Reading stops when you answer or leave the card.</string>
     <string name="settingsAppearanceSendOpensConversation">Открывать разговор при отправке сообщения</string>
     <string name="settingsAppearanceSendOpensConversationDescription">Сообщение, отправленное из поля сообщения, открывает разговор со старпомом, а карточка, которую приносит ответ, появляется поверх разговора.</string>
     <string name="settingsAppearanceSideBySide">Показывать виды рядом в широких окнах</string>

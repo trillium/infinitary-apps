@@ -1,5 +1,4 @@
-var infReadAloud = (function(exports) {
-  "use strict";(function() {
+(function() {
   "use strict";
   function getEnumValues(entries) {
     const numericValues = Object.values(entries).filter((v) => typeof v === "number");
@@ -147162,11 +147161,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAppearanceReadCardsAloudDescription() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Åððš á Ŕéáð áļöûð ƀûţţöñ ţö éáçĥ çáŕð, ŵĥîçĥ ŕéáðš îţ îñ ţĥîš Ṁáç'š öŵñ ṽöîçé. Ŕéáðîñĝ šţöþš ŵĥéñ ýöû áñšŵéŕ öŕ ļéáṽé ţĥé çáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åððš á Ŕéáð áļöûð ƀûţţöñ ţö éáçĥ çáŕð, ŵĥîçĥ ŕéáðš îţ îñ ţĥîš çöɱþûţéŕ'š öŵñ ṽöîçé. Ŕéáðîñĝ šţöþš ŵĥéñ ýöû áñšŵéŕ öŕ ļéáṽé ţĥé çáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Adds a Read aloud button to each card, which reads it in this Mac's own voice. Reading stops when you answer or leave the card.‬`;
+        return `‮Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.‬`;
     }
-    return `Adds a Read aloud button to each card, which reads it in this Mac's own voice. Reading stops when you answer or leave the card.`;
+    return `Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.`;
   }
   function settingsAppearanceSendOpensConversation() {
     switch (currentLanguage()) {
@@ -306962,7 +306961,8 @@ ${FRAME_TAG_SCRIPT}
   }, true);
   window.addEventListener("keydown", function () { press.acted = false; }, true);
 `;
-  const FRAME_READ_RULE = `
+  const FRAME_READ_RULE = `var infReadAloud = (function(exports) {
+  'use strict';
   const INLINE = /* @__PURE__ */ new Set([
     "a",
     "abbr",
@@ -308920,7 +308920,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-sTEr1GyorDOYxY+e7PQKqBtzZZCEVDTXbT+hN58ZnpQ=";
+  const FRAME_BRIDGE_SHA256 = "sha256-5vMQ2a43Ly/6jF91pBb2dbcjw5K4VTqV5K/QIMbMac4=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

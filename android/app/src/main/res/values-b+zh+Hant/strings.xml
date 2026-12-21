@@ -5828,7 +5828,7 @@
     <string name="settingsAppearanceNewOpensCardsDescription">在對話和卡片清單下方，按「66 張卡片」旁的「3 張新的」會打開第一張新卡片，再按一次打開下一張。</string>
     <string name="settingsAppearanceOwnLook">只在 %2$s 上設定。%1$s 保留自己的設定。</string>
     <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
-    <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this Mac\'s own voice. Reading stops when you answer or leave the card.</string>
+    <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this computer\'s own voice. Reading stops when you answer or leave the card.</string>
     <string name="settingsAppearanceSendOpensConversation">送出訊息時打開對話</string>
     <string name="settingsAppearanceSendOpensConversationDescription">從訊息框送出訊息會打開與大副的對話，回覆帶來的卡片會出現在對話前面。</string>
     <string name="settingsAppearanceSideBySide">在寬視窗中並排顯示檢視</string>

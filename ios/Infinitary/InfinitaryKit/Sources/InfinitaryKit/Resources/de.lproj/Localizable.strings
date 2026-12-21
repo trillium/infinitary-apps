@@ -5182,7 +5182,7 @@
 "settingsAppearanceNewOpensCardsDescription" = "Unter der Unterhaltung und der Kartenliste öffnet ein Druck auf „3 neu“ neben „66 Karten“ die erste neue Karte, dann die nächste.";
 "settingsAppearanceOwnLook" = "Nur auf %2$@ eingestellt. %1$@ behält seine eigene Einstellung.";
 "settingsAppearanceReadCardsAloud" = "Read cards aloud";
-"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this Mac's own voice. Reading stops when you answer or leave the card.";
+"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
 "settingsAppearanceSendOpensConversation" = "Unterhaltung öffnen, wenn du eine Nachricht sendest";
 "settingsAppearanceSendOpensConversationDescription" = "Eine Nachricht, die du im Nachrichtenfeld sendest, öffnet die Unterhaltung mit deinem ersten Offizier, und eine Karte, die die Antwort mitbringt, erscheint davor.";
 "settingsAppearanceSideBySide" = "Ansichten in breiten Fenstern nebeneinander zeigen";

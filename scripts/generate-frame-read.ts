@@ -29,7 +29,13 @@ const result = await build({
 });
 const chunk = Array.isArray(result) ? result[0]?.output[0] : undefined;
 if (chunk?.type !== "chunk") throw new Error("The reading rule's bundle produced no script");
-const script = chunk.code.trimEnd();
+// Vite's library build looks anywhere in an IIFE bundle's code for the first `var X = (function(...) { "use strict";`
+// and moves everything before it after that text (injectEsbuildHelpers), so the phone's card and panel hosts, which
+// carry this rule as text inside the bridge, would be cut at the rule's head and no longer parse. The same directive
+// in single quotes is not that text.
+const script = chunk.code.trimEnd().replace(/(\{\s*)"use strict";/g, "$1'use strict';");
+if (/(?:const|var)\s+\S+\s*=\s*\(?function\([^()]*\)\s*\{\s*"use strict";/.test(script))
+  throw new Error("The reading rule's bundle still opens as Vite's IIFE head, which would cut the phone bundles");
 if (/<\/script/i.test(script)) throw new Error("The reading rule's bundle holds a closing script tag");
 // A template literal keeps the bundle's own lines, so two changes to the rule merge line by line.
 const literal = script.replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${");

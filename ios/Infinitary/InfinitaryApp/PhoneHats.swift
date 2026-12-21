@@ -39,10 +39,13 @@ import UIKit
     @ObservationIgnored private var watch: PhoneHatsWatch?
     @ObservationIgnored private var scanning = false
     @ObservationIgnored private var again = false
-    /// Hat mode started while no hat was placed, as between a frame that moved and its next reading, so the next
-    /// reading places hats for it and the keys typed meanwhile wait for them, as the desktop holds them for a fresh read.
+    /// Hat mode started while no hat was placed, as between a frame that moved and its next reading, or the frame moved
+    /// under it, so the next reading places hats for it and the keys typed meanwhile wait for them, as the desktop holds
+    /// them for a fresh read.
     @ObservationIgnored private var awaiting = false
     @ObservationIgnored private var held: [PhoneHatPress] = []
+    /// How many times the keyboard said it would move the frame, so a reading begun before it is dropped.
+    @ObservationIgnored private var moves = 0
     @ObservationIgnored private var lastThumb: PhoneHatsThumb?
     @ObservationIgnored private var lines: [PhoneHatsReading.Line] = []
     /// The message box that had focus as hat mode started, which bring writes into.
@@ -96,7 +99,8 @@ import UIKit
         dressOverlay()
         if watch == nil {
             watch = PhoneHatsWatch(window: window, changed: { [weak self] in self?.scanIfChanged() },
-                                   touched: { [weak self] in self?.touched() }, settled: { [weak self] in self?.scan() })
+                                   touched: { [weak self] in self?.touched() }, moving: { [weak self] in self?.keyboardMoving() },
+                                   settled: { [weak self] in self?.scan() })
         }
         scan()
     }
@@ -141,6 +145,16 @@ import UIKit
         placed = []
     }
 
+    /// The on-screen keyboard is about to move the frame, as a hardware key puts it away between two keys of a hat: a
+    /// hat kept over the frame as it was would act where its word no longer is, so the hats go, hat mode holds the keys
+    /// typed until a reading places hats over the frame as it is now, and a reading already under way is dropped.
+    private func keyboardMoving() {
+        guard active else { return }
+        moves += 1
+        placed = []
+        if taking != nil { awaiting = true }
+    }
+
     func scan() {
         guard active, taking == nil || awaiting, let window, let engine, let row else { return }
         if scanning { again = true; return }
@@ -148,7 +162,7 @@ import UIKit
         scanning = true
         let seen = PhoneHatsThumb(window)
         lastThumb = seen
-        let size = window.bounds.size
+        let size = window.bounds.size, startMoves = moves
         Task { [weak self] in
             let reading = await PhoneHatsScanner.read(image, size: size)
             guard let self else { return }
@@ -157,7 +171,9 @@ import UIKit
             // so its reading is dropped with the hats it would replace, and the next look reads the frame again.
             let moved = PhoneHatsThumb(window).map { now in seen.map { now.differs(from: $0) } ?? true } ?? true
             if self.active, self.taking == nil || self.awaiting {
-                if moved || window.bounds.size != reading.size || self.watch?.touching == true { self.placed = [] }
+                if moved || self.moves != startMoves || window.bounds.size != reading.size || self.watch?.touching == true {
+                    self.placed = []
+                }
                 else {
                     self.place(reading, engine: engine, row: row, in: window)
                     self.release()

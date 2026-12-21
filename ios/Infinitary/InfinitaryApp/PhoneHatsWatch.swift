@@ -37,9 +37,13 @@ import UIKit.UIGestureRecognizerSubclass
             watches.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main, using: soon))
         }
         // A hardware key can put the on-screen keyboard away between two keys of a hat, and the frame then moves before
-        // its did-hide or the next look; the will-change comes first, before the frame moves.
+        // its did-hide or the next look; the will-change comes first, before the frame moves. UIKit also sends it with
+        // the keyboard staying where it is, which moves nothing, so only a notice whose start and end differ counts.
         watches.append(NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillChangeFrameNotification,
-                                                              object: nil, queue: .main) { [weak self] _ in
+                                                              object: nil, queue: .main) { [weak self] notice in
+            let from = notice.userInfo?[UIResponder.keyboardFrameBeginUserInfoKey] as? CGRect
+            let to = notice.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect
+            guard from != to else { return }
             MainActor.assumeIsolated {
                 self?.moving()
                 self?.settleSoon()

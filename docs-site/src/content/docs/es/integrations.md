@@ -33,7 +33,7 @@ source:
   "#the-infinitary-command":
     "61175b3078ca0a47"
   "#connect-a-program-as-a-service":
-    "f74cad560019cd2c"
+    "ced008227e8702e0"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -468,7 +468,7 @@ Cada programa tiene un interruptor, **Preguntarme en una tarjeta cuando este pro
 Cada programa tiene además un interruptor **Permitir todo**. Activado, cada capacidad y consentimiento cuenta como permitido, también los tipos que se añadan después, y las casillas sueltas aparecen cubiertas; desactivado, tus propias marcas vuelven a contar tal como las dejaste. Cada cambio que tú o un programa administrador hagáis en una capacidad, un consentimiento o el interruptor deja una línea en Actividad con el nombre del programa y lo que cambió.
 Cada tipo de botón tiene uno, desde una fusión hasta una aprobación de Secretos, así que un programa con todos marcados pulsa los botones que pulsas tú.
 Un programa con la casilla **Ver y guiar la tarjeta que muestra cada pantalla, tomar imágenes de tus ventanas y ampliar o reducir una ventana** marcada lee qué tarjeta está al frente en cada pantalla, trae una al frente y lee cómo muestra su tarjeta cada ventana, iPhone y iPad: si está maximizada, hasta dónde está desplazada y qué imagen está abierta. También puede ajustar lo mismo: maximizar o restaurar una tarjeta, desplazarla hasta un punto y abrir o cerrar una de sus imágenes. Una tarjeta que maximizó vuelve a tu propio tamaño cuando aparece otra tarjeta.
-**Let programs see and guide your screens**, en la parte superior de **Servicios conectados**, está activado hasta que lo desactives. Desactivado, ningún programa lee tus pantallas ni las guía de este modo, tenga las casillas que tenga. Un programa con la casilla **Ejecutar los comandos de Infinitary en tus pantallas** marcada sigue ejecutando esos comandos, como ir a una tarjeta o maximizarla.
+**Let programs see and guide your screens**, en la parte superior de **Servicios conectados**, está activado hasta que lo desactives. Desactivado, ningún programa lee tus pantallas, toma imágenes de ellas ni las guía de este modo, tenga las casillas que tenga. Un programa con la casilla **Ejecutar los comandos de Infinitary en tus pantallas** marcada sigue ejecutando esos comandos, como ir a una tarjeta o maximizarla.
 **Permitir o rechazar otros programas y decidir qué puede hacer cada uno** convierte a un programa en administrador: deja entrar a otros programas sin tarjeta, decide qué puede hacer cada uno y puede hacer administrador a otro.
 Un programa al que respondiste **Ahora no**, o que limitaste a un proyecto, se queda como lo dejaste.
 Una aprobación de Secretos que permita un programa sigue pidiendo la confirmación del sistema en tu ordenador.

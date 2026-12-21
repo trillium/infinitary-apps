@@ -33,7 +33,7 @@ source:
   "#the-infinitary-command":
     "61175b3078ca0a47"
   "#connect-a-program-as-a-service":
-    "f74cad560019cd2c"
+    "ced008227e8702e0"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -468,7 +468,7 @@ Jedes Programm hat in den Einstellungen unter Integrationen einen Schalter, **Mi
 Jedes Programm hat außerdem einen Schalter **Alles erlauben**. Ist er an, gilt jede Fähigkeit und Zustimmung als erlaubt, auch später hinzugekommene Arten, und die einzelnen Haken erscheinen als abgedeckt; ist er aus, gelten Ihre eigenen Haken wieder, so wie Sie sie gelassen haben. Jede Änderung, die Sie oder ein Admin-Programm an einer Fähigkeit, einer Zustimmung oder dem Schalter vornehmen, hinterlässt eine Zeile in der Aktivität mit dem Namen des Programms und dem, was sich geändert hat.
 Für jede Art von Schaltfläche gibt es eine, vom Zusammenführen bis zu einer Freigabe für Geheimnisse, sodass ein Programm mit allen Häkchen die Schaltflächen drückt, die du drückst.
 Ein Programm mit Häkchen bei **Sehen und ändern, wie jeder Bildschirm eine Karte zeigt, Bilder deiner Fenster aufnehmen und ein Fenster vergrößern oder verkleinern** liest, welche Karte auf jedem Bildschirm vorn ist, holt eine nach vorn und liest, wie jedes Fenster, iPhone und iPad seine Karte zeigt: ob sie maximiert ist, wie weit sie gescrollt ist und welches Bild geöffnet ist. Es kann dasselbe auch einstellen: eine Karte maximieren oder wiederherstellen, sie an eine Stelle scrollen und eines ihrer Bilder öffnen oder schließen. Eine Karte, die es maximiert hat, kehrt zu deiner eigenen Größe zurück, sobald eine andere Karte erscheint.
-**Let programs see and guide your screens**, ganz oben in **Verbundene Dienste**, ist an, bis du es ausschaltest. Ist es aus, liest kein Programm deine Bildschirme oder steuert sie auf diesem Weg, egal welche Häkchen es hat. Ein Programm mit Häkchen bei **Infinitary-Befehle auf deinen Bildschirmen ausführen** führt diese Befehle weiterhin aus, etwa zu einer Karte gehen oder sie maximieren.
+**Let programs see and guide your screens**, ganz oben in **Verbundene Dienste**, ist an, bis du es ausschaltest. Ist es aus, liest kein Programm deine Bildschirme, nimmt keine Bilder von ihnen auf und steuert sie nicht auf diesem Weg, egal welche Häkchen es hat. Ein Programm mit Häkchen bei **Infinitary-Befehle auf deinen Bildschirmen ausführen** führt diese Befehle weiterhin aus, etwa zu einer Karte gehen oder sie maximieren.
 **Andere Programme erlauben oder ablehnen und festlegen, was jedes darf** macht ein Programm zum Admin: Es lässt andere Programme ohne Karte zu, legt fest, was jedes darf, und kann ein weiteres zum Admin machen.
 Ein Programm, bei dem du **Nicht jetzt** gewählt oder das du auf ein Projekt beschränkt hast, bleibt, wie du es gelassen hast.
 Eine Freigabe für Geheimnisse, die ein Programm erlaubt, verlangt weiterhin die Systembestätigung auf deinem Computer.

@@ -1699,6 +1699,8 @@
     <string name="commandPanelBatchesPanelStartNowWords">دفعة, ابدأ, الآن, مبكرًا, تكوين</string>
     <string name="commandPanelBatchesPanelStop">أوقف الدفعة المفتوحة</string>
     <string name="commandPanelBatchesPanelStopWords">دفعة, إيقاف, إغلاق, إلغاء</string>
+    <string name="commandPanelCursorlessOpen">Open cheatsheet</string>
+    <string name="commandPanelCursorlessOpenWords">cheatsheet, cheat, sheet, cursorless, reference, help, spoken</string>
     <string name="commandPanelKnowledgeOpen">فتح المعرفة</string>
     <string name="commandPanelKnowledgeOpenWords">مفاهيم, نتائج, المخطط, ما تعلّمه, الأدلة, توجيهات, ملاحظات</string>
     <string name="commandPanelNowBoard">فتح لوح المهام</string>

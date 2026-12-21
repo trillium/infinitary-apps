@@ -1409,6 +1409,8 @@
     <string name="commandPanelBatchesPanelStartNowWords">一括, 開始, 今すぐ, 早め, 作成</string>
     <string name="commandPanelBatchesPanelStop">開いている一括プルリクエストを停止</string>
     <string name="commandPanelBatchesPanelStopWords">一括, 停止, 閉じる, 取り消し</string>
+    <string name="commandPanelCursorlessOpen">Open cheatsheet</string>
+    <string name="commandPanelCursorlessOpenWords">cheatsheet, cheat, sheet, cursorless, reference, help, spoken</string>
     <string name="commandPanelKnowledgeOpen">ナレッジを開く</string>
     <string name="commandPanelKnowledgeOpenWords">概念, 知見, グラフ, 学んだこと, 根拠, 方針, ノート</string>
     <string name="commandPanelNowBoard">タスクボードを開く</string>

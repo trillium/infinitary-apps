@@ -1296,6 +1296,8 @@ public enum PhoneMessages {
     public static func `commandPanelBatchesPanelStartNowWords`() -> String { PhoneWords.format("commandPanelBatchesPanelStartNowWords", []) }
     public static func `commandPanelBatchesPanelStop`() -> String { PhoneWords.format("commandPanelBatchesPanelStop", []) }
     public static func `commandPanelBatchesPanelStopWords`() -> String { PhoneWords.format("commandPanelBatchesPanelStopWords", []) }
+    public static func `commandPanelCursorlessOpen`() -> String { PhoneWords.format("commandPanelCursorlessOpen", []) }
+    public static func `commandPanelCursorlessOpenWords`() -> String { PhoneWords.format("commandPanelCursorlessOpenWords", []) }
     public static func `commandPanelKnowledgeOpen`() -> String { PhoneWords.format("commandPanelKnowledgeOpen", []) }
     public static func `commandPanelKnowledgeOpenWords`() -> String { PhoneWords.format("commandPanelKnowledgeOpenWords", []) }
     public static func `commandPanelNowBoard`() -> String { PhoneWords.format("commandPanelNowBoard", []) }
@@ -8807,6 +8809,8 @@ extension PhoneWords {
         "commandPanelBatchesPanelStartNowWords": [],
         "commandPanelBatchesPanelStop": [],
         "commandPanelBatchesPanelStopWords": [],
+        "commandPanelCursorlessOpen": [],
+        "commandPanelCursorlessOpenWords": [],
         "commandPanelKnowledgeOpen": [],
         "commandPanelKnowledgeOpenWords": [],
         "commandPanelNowBoard": [],

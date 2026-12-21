@@ -1525,6 +1525,8 @@
     <string name="commandPanelBatchesPanelStartNowWords">lot, démarrer, maintenant, tôt, former</string>
     <string name="commandPanelBatchesPanelStop">Arrêter le lot ouvert</string>
     <string name="commandPanelBatchesPanelStopWords">lot, arrêter, fermer, annuler</string>
+    <string name="commandPanelCursorlessOpen">Open cheatsheet</string>
+    <string name="commandPanelCursorlessOpenWords">cheatsheet, cheat, sheet, cursorless, reference, help, spoken</string>
     <string name="commandPanelKnowledgeOpen">Ouvrir Connaissances</string>
     <string name="commandPanelKnowledgeOpenWords">concepts, constats, graphe, appris, éléments, consignes, notes</string>
     <string name="commandPanelNowBoard">Ouvrir le tableau des tâches</string>

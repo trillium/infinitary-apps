@@ -45891,6 +45891,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `batch, stop, close, cancel`;
   }
+  function commandPanelCursorlessOpen() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öþéñ çĥéáţšĥééţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Open cheatsheet‬`;
+    }
+    return `Open cheatsheet`;
+  }
+  function commandPanelCursorlessOpenWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[çĥéáţšĥééţ, çĥéáţ, šĥééţ, çûŕšöŕļéšš, ŕéƒéŕéñçé, ĥéļþ, šþöķéñ ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮cheatsheet, cheat, sheet, cursorless, reference, help, spoken‬`;
+    }
+    return `cheatsheet, cheat, sheet, cursorless, reference, help, spoken`;
+  }
   function commandPanelKnowledgeOpen() {
     switch (currentLanguage()) {
       case "ar":
@@ -214571,6 +214589,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandPanelBatchesPanelStartNowWords,
     commandPanelBatchesPanelStop,
     commandPanelBatchesPanelStopWords,
+    commandPanelCursorlessOpen,
+    commandPanelCursorlessOpenWords,
     commandPanelKnowledgeOpen,
     commandPanelKnowledgeOpenWords,
     commandPanelNowBoard,
@@ -220743,6 +220763,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandPanelBatchesPanelStartNowWords": [],
     "commandPanelBatchesPanelStop": [],
     "commandPanelBatchesPanelStopWords": [],
+    "commandPanelCursorlessOpen": [],
+    "commandPanelCursorlessOpenWords": [],
     "commandPanelKnowledgeOpen": [],
     "commandPanelKnowledgeOpenWords": [],
     "commandPanelNowBoard": [],

@@ -1467,6 +1467,8 @@
     <string name="commandPanelBatchesPanelStartNowWords">Bündel, starten, jetzt, früh, bilden</string>
     <string name="commandPanelBatchesPanelStop">Offenes Bündel stoppen</string>
     <string name="commandPanelBatchesPanelStopWords">Bündel, stoppen, schließen, abbrechen</string>
+    <string name="commandPanelCursorlessOpen">Open cheatsheet</string>
+    <string name="commandPanelCursorlessOpenWords">cheatsheet, cheat, sheet, cursorless, reference, help, spoken</string>
     <string name="commandPanelKnowledgeOpen">Wissen öffnen</string>
     <string name="commandPanelKnowledgeOpenWords">Begriffe, Erkenntnisse, Graph, gelernt, Belege, Vorgaben, Notizen</string>
     <string name="commandPanelNowBoard">Aufgabenboard öffnen</string>

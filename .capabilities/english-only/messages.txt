@@ -77,6 +77,8 @@ commandCrewGroupingToggle
 commandCrewGroupingToggleWords
 commandDevicesUpdateNow
 commandDevicesUpdateNowWords
+commandPanelCursorlessOpen
+commandPanelCursorlessOpenWords
 commandPanelsGoTo
 commandPanelsGoToWords
 commandProjectFocusGroup

@@ -1296,6 +1296,8 @@ object PhoneMessages {
     fun `commandPanelBatchesPanelStartNowWords`(): String = PhoneWords.format("commandPanelBatchesPanelStartNowWords", listOf())
     fun `commandPanelBatchesPanelStop`(): String = PhoneWords.format("commandPanelBatchesPanelStop", listOf())
     fun `commandPanelBatchesPanelStopWords`(): String = PhoneWords.format("commandPanelBatchesPanelStopWords", listOf())
+    fun `commandPanelCursorlessOpen`(): String = PhoneWords.format("commandPanelCursorlessOpen", listOf())
+    fun `commandPanelCursorlessOpenWords`(): String = PhoneWords.format("commandPanelCursorlessOpenWords", listOf())
     fun `commandPanelKnowledgeOpen`(): String = PhoneWords.format("commandPanelKnowledgeOpen", listOf())
     fun `commandPanelKnowledgeOpenWords`(): String = PhoneWords.format("commandPanelKnowledgeOpenWords", listOf())
     fun `commandPanelNowBoard`(): String = PhoneWords.format("commandPanelNowBoard", listOf())

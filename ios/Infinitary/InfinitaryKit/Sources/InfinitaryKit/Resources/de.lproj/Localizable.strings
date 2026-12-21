@@ -1233,6 +1233,8 @@
 "commandPanelBatchesPanelStartNowWords" = "Bündel, starten, jetzt, früh, bilden";
 "commandPanelBatchesPanelStop" = "Offenes Bündel stoppen";
 "commandPanelBatchesPanelStopWords" = "Bündel, stoppen, schließen, abbrechen";
+"commandPanelCursorlessOpen" = "Open cheatsheet";
+"commandPanelCursorlessOpenWords" = "cheatsheet, cheat, sheet, cursorless, reference, help, spoken";
 "commandPanelKnowledgeOpen" = "Wissen öffnen";
 "commandPanelKnowledgeOpenWords" = "Begriffe, Erkenntnisse, Graph, gelernt, Belege, Vorgaben, Notizen";
 "commandPanelNowBoard" = "Aufgabenboard öffnen";

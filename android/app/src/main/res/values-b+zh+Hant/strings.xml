@@ -1409,6 +1409,8 @@
     <string name="commandPanelBatchesPanelStartNowWords">批次, 開始, 立即, 提前, 組成</string>
     <string name="commandPanelBatchesPanelStop">停止開啟的批次</string>
     <string name="commandPanelBatchesPanelStopWords">批次, 停止, 關閉, 取消</string>
+    <string name="commandPanelCursorlessOpen">Open cheatsheet</string>
+    <string name="commandPanelCursorlessOpenWords">cheatsheet, cheat, sheet, cursorless, reference, help, spoken</string>
     <string name="commandPanelKnowledgeOpen">開啟知識</string>
     <string name="commandPanelKnowledgeOpenWords">概念, 發現, 圖譜, 學到, 證據, 指引, 筆記</string>
     <string name="commandPanelNowBoard">開啟任務看板</string>

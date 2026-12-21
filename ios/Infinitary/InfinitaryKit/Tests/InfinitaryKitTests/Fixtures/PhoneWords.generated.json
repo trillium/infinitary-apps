@@ -1276,6 +1276,8 @@
   {"said":{"m":"commandPanelBatchesPanelStartNowWords"},"words":"batch, start, now, early, form"},
   {"said":{"m":"commandPanelBatchesPanelStop"},"words":"Stop the open batch"},
   {"said":{"m":"commandPanelBatchesPanelStopWords"},"words":"batch, stop, close, cancel"},
+  {"said":{"m":"commandPanelCursorlessOpen"},"words":"Open cheatsheet"},
+  {"said":{"m":"commandPanelCursorlessOpenWords"},"words":"cheatsheet, cheat, sheet, cursorless, reference, help, spoken"},
   {"said":{"m":"commandPanelKnowledgeOpen"},"words":"Open Knowledge"},
   {"said":{"m":"commandPanelKnowledgeOpenWords"},"words":"concepts, findings, graph, learned, evidence, directions, notes"},
   {"said":{"m":"commandPanelNowBoard"},"words":"Open task board"},

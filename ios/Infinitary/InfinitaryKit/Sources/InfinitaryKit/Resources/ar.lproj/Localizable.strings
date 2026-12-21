@@ -1233,6 +1233,8 @@
 "commandPanelBatchesPanelStartNowWords" = "دفعة, ابدأ, الآن, مبكرًا, تكوين";
 "commandPanelBatchesPanelStop" = "أوقف الدفعة المفتوحة";
 "commandPanelBatchesPanelStopWords" = "دفعة, إيقاف, إغلاق, إلغاء";
+"commandPanelCursorlessOpen" = "Open cheatsheet";
+"commandPanelCursorlessOpenWords" = "cheatsheet, cheat, sheet, cursorless, reference, help, spoken";
 "commandPanelKnowledgeOpen" = "فتح المعرفة";
 "commandPanelKnowledgeOpenWords" = "مفاهيم, نتائج, المخطط, ما تعلّمه, الأدلة, توجيهات, ملاحظات";
 "commandPanelNowBoard" = "فتح لوح المهام";

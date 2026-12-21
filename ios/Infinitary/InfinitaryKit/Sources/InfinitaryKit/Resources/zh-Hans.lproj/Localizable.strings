@@ -1233,6 +1233,8 @@
 "commandPanelBatchesPanelStartNowWords" = "批量, 开始, 立即, 提前, 组成";
 "commandPanelBatchesPanelStop" = "停止开着的这批";
 "commandPanelBatchesPanelStopWords" = "批量, 停止, 关闭, 取消";
+"commandPanelCursorlessOpen" = "Open cheatsheet";
+"commandPanelCursorlessOpenWords" = "cheatsheet, cheat, sheet, cursorless, reference, help, spoken";
 "commandPanelKnowledgeOpen" = "打开知识";
 "commandPanelKnowledgeOpenWords" = "概念, 发现, 图谱, 学到, 证据, 指引, 笔记";
 "commandPanelNowBoard" = "打开任务看板";

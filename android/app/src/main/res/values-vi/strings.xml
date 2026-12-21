@@ -1409,6 +1409,8 @@
     <string name="commandPanelBatchesPanelStartNowWords">lô, bắt đầu, ngay, sớm, tạo</string>
     <string name="commandPanelBatchesPanelStop">Dừng lô đang mở</string>
     <string name="commandPanelBatchesPanelStopWords">lô, dừng, đóng, hủy</string>
+    <string name="commandPanelCursorlessOpen">Open cheatsheet</string>
+    <string name="commandPanelCursorlessOpenWords">cheatsheet, cheat, sheet, cursorless, reference, help, spoken</string>
     <string name="commandPanelKnowledgeOpen">Mở Kiến thức</string>
     <string name="commandPanelKnowledgeOpenWords">khái niệm, phát hiện, đồ thị, đã học, bằng chứng, chỉ dẫn, ghi chú</string>
     <string name="commandPanelNowBoard">Mở bảng tác vụ</string>

@@ -1233,6 +1233,8 @@
 "commandPanelBatchesPanelStartNowWords" = "пакет, запустить, сейчас, раньше, собрать";
 "commandPanelBatchesPanelStop" = "Остановить открытый пакет";
 "commandPanelBatchesPanelStopWords" = "пакет, остановить, закрыть, отменить";
+"commandPanelCursorlessOpen" = "Open cheatsheet";
+"commandPanelCursorlessOpenWords" = "cheatsheet, cheat, sheet, cursorless, reference, help, spoken";
 "commandPanelKnowledgeOpen" = "Открыть Знания";
 "commandPanelKnowledgeOpenWords" = "понятия, выводы, граф, изученное, свидетельства, указания, заметки";
 "commandPanelNowBoard" = "Открыть доску задач";

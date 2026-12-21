@@ -1233,6 +1233,8 @@
 "commandPanelBatchesPanelStartNowWords" = "lote, começar, agora, cedo, formar";
 "commandPanelBatchesPanelStop" = "Parar o lote aberto";
 "commandPanelBatchesPanelStopWords" = "lote, parar, fechar, cancelar";
+"commandPanelCursorlessOpen" = "Open cheatsheet";
+"commandPanelCursorlessOpenWords" = "cheatsheet, cheat, sheet, cursorless, reference, help, spoken";
 "commandPanelKnowledgeOpen" = "Abrir Conhecimento";
 "commandPanelKnowledgeOpenWords" = "conceitos, constatações, grafo, aprendido, evidências, diretrizes, notas";
 "commandPanelNowBoard" = "Abrir o quadro de tarefas";

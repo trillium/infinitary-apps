@@ -1583,6 +1583,8 @@
     <string name="commandPanelBatchesPanelStartNowWords">пакет, запустить, сейчас, раньше, собрать</string>
     <string name="commandPanelBatchesPanelStop">Остановить открытый пакет</string>
     <string name="commandPanelBatchesPanelStopWords">пакет, остановить, закрыть, отменить</string>
+    <string name="commandPanelCursorlessOpen">Open cheatsheet</string>
+    <string name="commandPanelCursorlessOpenWords">cheatsheet, cheat, sheet, cursorless, reference, help, spoken</string>
     <string name="commandPanelKnowledgeOpen">Открыть Знания</string>
     <string name="commandPanelKnowledgeOpenWords">понятия, выводы, граф, изученное, свидетельства, указания, заметки</string>
     <string name="commandPanelNowBoard">Открыть доску задач</string>

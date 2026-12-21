@@ -1233,6 +1233,8 @@
 "commandPanelBatchesPanelStartNowWords" = "일괄, 시작, 지금, 일찍, 만들기";
 "commandPanelBatchesPanelStop" = "열린 일괄 끌어오기 요청 중지";
 "commandPanelBatchesPanelStopWords" = "일괄, 중지, 닫기, 취소";
+"commandPanelCursorlessOpen" = "Open cheatsheet";
+"commandPanelCursorlessOpenWords" = "cheatsheet, cheat, sheet, cursorless, reference, help, spoken";
 "commandPanelKnowledgeOpen" = "지식 열기";
 "commandPanelKnowledgeOpenWords" = "개념, 발견, 그래프, 배운 것, 근거, 지침, 노트";
 "commandPanelNowBoard" = "작업 보드 열기";

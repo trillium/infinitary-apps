@@ -1467,6 +1467,8 @@
     <string name="commandPanelBatchesPanelStartNowWords">batch, start, now, early, form</string>
     <string name="commandPanelBatchesPanelStop">Stop the open batch</string>
     <string name="commandPanelBatchesPanelStopWords">batch, stop, close, cancel</string>
+    <string name="commandPanelCursorlessOpen">Open cheatsheet</string>
+    <string name="commandPanelCursorlessOpenWords">cheatsheet, cheat, sheet, cursorless, reference, help, spoken</string>
     <string name="commandPanelKnowledgeOpen">Open Knowledge</string>
     <string name="commandPanelKnowledgeOpenWords">concepts, findings, graph, learned, evidence, directions, notes</string>
     <string name="commandPanelNowBoard">Open task board</string>

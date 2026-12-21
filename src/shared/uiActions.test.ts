@@ -10,7 +10,9 @@ describe("every action has a command id", () => {
   const withId = new Set(UI_ACTIONS.flatMap((action) => action.channels));
 
   it("gives every contract channel an action id or lists it as no action", () => {
-    const missing = channels.filter((channel) => !withId.has(channel) && !NOT_AN_ACTION.has(channel));
+    const missing = channels.filter(
+      (channel) => !withId.has(channel) && !NOT_AN_ACTION.has(channel),
+    );
     expect(
       missing,
       `Give each channel a command id in src/shared/uiActions.ts, or list it in src/shared/uiActionsNot.ts if no person takes it: ${missing.join(", ")}`,

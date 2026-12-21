@@ -1,17 +1,17 @@
 import { afterEach, beforeEach, expect, onTestFinished, test, vi } from "vitest";
+import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { Position, Range } from "../../src/renderer/src/cursorless/lib-common/index";
 import {
   ANNOTATE_UNREACHABLE,
   NO_LABEL,
   setActionRunner,
 } from "../../src/renderer/src/hats/hatActionMap";
+import { clearHatNotice, hatNoticeWords } from "../../src/renderer/src/hats/hatsState";
 import type { HatLine } from "../../src/renderer/src/hats/hatTargets";
 import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
-import { WindowEditor } from "../../src/renderer/src/hats/windowEditor";
 import { ACTION_WORDS, runCommandOn } from "../../src/renderer/src/hats/uiActionRun";
+import { WindowEditor } from "../../src/renderer/src/hats/windowEditor";
 import { trackFrame } from "../../src/renderer/src/plugins/frames/frameFocus";
-import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
-import { clearHatNotice, hatNoticeWords } from "../../src/renderer/src/hats/hatsState";
 import { command, hatOn, installDoorPage, mount } from "./cursorlessDoorKit";
 
 installDoorPage();
@@ -160,8 +160,8 @@ test("a command id runs on the task under the hat, and an id that needs input is
   const bridge = window.infinitary;
   Object.assign(window, { infinitary: { ...bridge, task: { run, pin: run } } });
   onTestFinished(() => {
-      Object.assign(window, { infinitary: bridge });
-    });
+    Object.assign(window, { infinitary: bridge });
+  });
   const target = { cardId: null, taskKey: "SCR-1", taskId: "task-1" };
   await runCommandOn("action.task.drop", target, async () => ({ ran: true, message: "" }));
   expect(run).toHaveBeenCalledWith("task-1", "drop-task");

@@ -1,6 +1,6 @@
-import { cardTaskOf } from "../cards/cardTask";
 import { shownEntry } from "../app/stack";
 import { useShellStore } from "../app/store";
+import { cardTaskOf } from "../cards/cardTask";
 
 /** The card and task a spoken command's hat sits on, as far as the window can tell. */
 export type HatTarget = {

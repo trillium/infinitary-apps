@@ -23,6 +23,7 @@ import {
 import { editMessageBox } from "../design/core/ComposerField";
 import { giveFocusBack } from "../plugins/frames/frameFocus";
 import { pressControlAround } from "./doorPress";
+import { actOnCardLine, type CardBoxes, measureCardLine } from "./frameActs";
 import {
   annotateFrame,
   annotateWholeCard,
@@ -30,7 +31,6 @@ import {
   hoverAtTarget,
   runOnTarget,
 } from "./hatActionMap";
-import { actOnCardLine, type CardBoxes, measureCardLine } from "./frameActs";
 import {
   edgeIn,
   elementAt,
@@ -454,7 +454,11 @@ abstract class WindowEditorBase implements EditableTextEditor {
     }
     if (range && held && !range.isEmpty)
       await this.onCardPage(range.start.line, range.start.character, range.end.character, "take");
-    else if (!held && (range?.isEmpty ?? true) && document.activeElement instanceof HTMLIFrameElement)
+    else if (
+      !held &&
+      (range?.isEmpty ?? true) &&
+      document.activeElement instanceof HTMLIFrameElement
+    )
       frame = document.activeElement;
     noteBoxOpened(await annotateFrame(frame));
   }

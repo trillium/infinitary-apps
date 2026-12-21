@@ -61,3 +61,5 @@ The window-opened case in firstmateAgent.delivery.test.ts answers the managed po
 
 In standby.test.ts the wait for the first copy of 400 crew folders and a long conversation ("a full copy's files in packs") is 18 seconds, not the file's 8: on a busy CI runner that copy took longer than 8 seconds. Nothing else in that test changes; keep the longer wait when upstream changes it.
 The wait for "in sync" in "a database copied over many turns" is 18 seconds too, inside that file's 20-second test timeout: its 16 MB database took longer than 8 seconds to copy on a busy CI runner. Keep it when upstream changes the test.
+
+`byteLength`, `questionsOf` and `plainAnswer` live in src/renderer/src/plugins/frames/frameAnswerValues.ts, listed beside frameController.ts in tsconfig.node.json, so the fork's frameController.ts stays under the 1,800-line warning line. Upstream keeps all three in frameController.ts: at each upstream merge, carry upstream's edits to them into frameAnswerValues.ts, and move them back once frameController.ts has room.

@@ -4531,6 +4531,7 @@ public enum PhoneMessages {
     public static func `placeDirectedChose`(`computer`: String, `direction`: String) -> String { PhoneWords.format("placeDirectedChose", [`computer`, `direction`]) }
     public static func `placeDirectedHoldWait`(`computer`: String, `direction`: String) -> String { PhoneWords.format("placeDirectedHoldWait", [`computer`, `direction`]) }
     public static func `placeDirectedRoomWait`(`computer`: String, `direction`: String) -> String { PhoneWords.format("placeDirectedRoomWait", [`computer`, `direction`]) }
+    public static func `placeFableAccountWait`() -> String { PhoneWords.format("placeFableAccountWait", []) }
     public static func `placeHeldRoomWait`() -> String { PhoneWords.format("placeHeldRoomWait", []) }
     public static func `placeHere`() -> String { PhoneWords.format("placeHere", []) }
     public static func `placeHoldWait`(`computer`: String) -> String { PhoneWords.format("placeHoldWait", [`computer`]) }
@@ -13802,6 +13803,7 @@ extension PhoneWords {
         "placeDirectedChose": ["computer", "direction"],
         "placeDirectedHoldWait": ["computer", "direction"],
         "placeDirectedRoomWait": ["computer", "direction"],
+        "placeFableAccountWait": [],
         "placeHeldRoomWait": [],
         "placeHere": [],
         "placeHoldWait": ["computer"],

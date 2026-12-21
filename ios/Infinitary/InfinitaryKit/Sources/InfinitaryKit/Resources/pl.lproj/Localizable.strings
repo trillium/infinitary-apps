@@ -4365,6 +4365,7 @@
 "placeDirectedChose" = "Automatycznie wybrano %1$@ zgodnie z twoją stałą wytyczną „%2$@”.";
 "placeDirectedHoldWait" = "Oczekiwanie, aż twoja stała wytyczna pozwoli komputerowi %1$@ je przejąć: „%2$@”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeDirectedRoomWait" = "Oczekiwanie na miejsce na komputerze %1$@, zgodnie z twoją stałą wytyczną: „%2$@”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
+"placeFableAccountWait" = "Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.";
 "placeHeldRoomWait" = "Oczekiwanie na miejsce zarezerwowane dla innych uruchamianych zadań. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeHere" = "tutaj";
 "placeHoldWait" = "Oczekiwanie, aż twoje stałe wytyczne pozwolą komputerowi %1$@ je przejąć. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";

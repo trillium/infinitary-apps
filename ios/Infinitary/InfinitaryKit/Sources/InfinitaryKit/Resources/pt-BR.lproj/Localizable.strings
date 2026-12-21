@@ -4365,6 +4365,7 @@
 "placeDirectedChose" = "O Automático escolheu %1$@, seguindo sua diretriz permanente “%2$@”.";
 "placeDirectedHoldWait" = "Aguardando sua diretriz permanente deixar %1$@ assumir: “%2$@”. O trabalho existente fica onde começou.";
 "placeDirectedRoomWait" = "Aguardando espaço em %1$@, como diz sua diretriz permanente: “%2$@”. O trabalho existente fica onde começou.";
+"placeFableAccountWait" = "Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.";
 "placeHeldRoomWait" = "Aguardando espaço reservado para outras tarefas que estão começando. O trabalho existente fica onde começou.";
 "placeHere" = "aqui";
 "placeHoldWait" = "Aguardando suas diretrizes permanentes deixarem %1$@ assumir. O trabalho existente fica onde começou.";

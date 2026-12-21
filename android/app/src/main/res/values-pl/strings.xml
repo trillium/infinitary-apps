@@ -5330,6 +5330,7 @@
     <string name="placeDirectedChose">Automatycznie wybrano %1$s zgodnie z twoją stałą wytyczną „%2$s”.</string>
     <string name="placeDirectedHoldWait">Oczekiwanie, aż twoja stała wytyczna pozwoli komputerowi %1$s je przejąć: „%2$s”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placeDirectedRoomWait">Oczekiwanie na miejsce na komputerze %1$s, zgodnie z twoją stałą wytyczną: „%2$s”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
+    <string name="placeFableAccountWait">Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.</string>
     <string name="placeHeldRoomWait">Oczekiwanie na miejsce zarezerwowane dla innych uruchamianych zadań. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placeHere">tutaj</string>
     <string name="placeHoldWait">Oczekiwanie, aż twoje stałe wytyczne pozwolą komputerowi %1$s je przejąć. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>

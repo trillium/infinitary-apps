@@ -4852,6 +4852,7 @@
     <string name="placeDirectedChose">Tự động đã chọn %1$s, theo chỉ dẫn cố định của bạn “%2$s”.</string>
     <string name="placeDirectedHoldWait">Đang chờ đến khi chỉ dẫn cố định của bạn cho phép %1$s nhận việc: “%2$s”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeDirectedRoomWait">Đang chờ chỗ trên %1$s, theo chỉ dẫn cố định của bạn: “%2$s”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
+    <string name="placeFableAccountWait">Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.</string>
     <string name="placeHeldRoomWait">Đang chờ chỗ đang được giữ cho các tác vụ khác đang bắt đầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeHere">tại đây</string>
     <string name="placeHoldWait">Đang chờ đến khi các chỉ dẫn cố định của bạn cho phép %1$s nhận việc. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>

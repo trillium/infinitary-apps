@@ -83,8 +83,11 @@ export type RouteResult = {
    */
   useWhenOnly?: true;
   useWhenUntil?: number;
-  /** Which rules hold the task, when its models' own rules do: unset means its accounts' alone. */
-  useWhenCause?: "models" | "both";
+  /**
+   * Which rules hold the task, when its models' own rules do or the Fable
+   * account rule alone does: unset means its accounts' Use when alone.
+   */
+  useWhenCause?: "models" | "both" | "fable";
   /** The policy row that asked for this tier (S2), for the record. */
   rule: RuleId;
   /** Why a review's preferred model did not take the turn (`RoutingDecision.preferPassed`). */
@@ -134,6 +137,8 @@ export type RoutingPool = {
   leftOut?: PiModelRef[];
   /** Models only accounts whose Use when rules skip for this task serve there. */
   ruledOut?: PiModelRef[];
+  /** Of those, the models the Fable account rule alone keeps from the task there. */
+  fableRuled?: PiModelRef[];
   /** The moment those rules next allow it, when a clock alone decides that. */
   ruleUntil?: number;
   /**
@@ -282,6 +287,13 @@ export class Router {
         placed?: PlacedWorkData,
       ) => boolean;
       ruleWaitUntil?: (taskId?: string) => number | undefined;
+      /** Whether the Fable account rule alone keeps the model from the task (`AccountSelector.fableHolds`). */
+      fableHolds?: (
+        piProviderId: string,
+        taskId?: string,
+        modelId?: string,
+        placed?: PlacedWorkData,
+      ) => boolean;
       /**
        * Whether a model's own Use when rule lets routing place work on it now
        * (`ModelRules.verdict`, docs/use-when.md, "On a model"). A model the
@@ -669,8 +681,25 @@ export class Router {
       useWhenOnly && untils.length > 0 && !untils.some((until) => until === undefined)
         ? Math.min(...(untils as number[]))
         : undefined;
+    const fableHolds = this.options.fableHolds;
+    const fableRuled = (model: { provider: string; id: string }) =>
+      options.pool
+        ? (options.pool.fableRuled ?? []).some((held) => sameOffering(held, model))
+        : fableHolds?.(
+            servedProviderOf(model.provider),
+            options.taskId,
+            model.id,
+            options.placed,
+          ) === true;
+    // The models the wait is for: the one the task names, or every one a pick could reach.
+    const namedHeld = modelId ? findNamedOffering(modelId, ruledOutAll) : undefined;
+    const holding = modelId ? (namedHeld ? [namedHeld] : []) : counted;
     const useWhenCause: RouteResult["useWhenCause"] = !counted.some(modelRuled)
-      ? undefined
+      ? useWhenOnly &&
+        holding.length > 0 &&
+        holding.every((model) => !modelRuled(model) && fableRuled(model))
+        ? "fable"
+        : undefined
       : counted.some((model) => ruledOut.some((held) => sameOffering(held, model)))
         ? "both"
         : "models";

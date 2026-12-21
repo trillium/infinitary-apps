@@ -4365,6 +4365,7 @@
 "placeDirectedChose" = "自動は方針「%2$@」に従って %1$@ を選びました。";
 "placeDirectedHoldWait" = "方針で %1$@ が引き受けられるようになるまで待っています:「%2$@」。既存の作業は始まった場所に残ります。";
 "placeDirectedRoomWait" = "方針どおり %1$@ の余裕を待っています:「%2$@」。既存の作業は始まった場所に残ります。";
+"placeFableAccountWait" = "Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.";
 "placeHeldRoomWait" = "開始中のほかのタスクのために確保された余裕を待っています。既存の作業は始まった場所に残ります。";
 "placeHere" = "ここで";
 "placeHoldWait" = "方針で %1$@ が引き受けられるようになるまで待っています。既存の作業は始まった場所に残ります。";

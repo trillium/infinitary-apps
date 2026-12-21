@@ -4365,6 +4365,7 @@
 "placeDirectedChose" = "Automatique a choisi %1$@, selon votre consigne permanente « %2$@ ».";
 "placeDirectedHoldWait" = "En attente que votre consigne permanente laisse %1$@ la prendre : « %2$@ ». Le travail existant reste là où il a commencé.";
 "placeDirectedRoomWait" = "En attente de place sur %1$@, comme le dit votre consigne permanente : « %2$@ ». Le travail existant reste là où il a commencé.";
+"placeFableAccountWait" = "Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.";
 "placeHeldRoomWait" = "En attente de place réservée à d’autres tâches qui démarrent. Le travail existant reste là où il a commencé.";
 "placeHere" = "ici";
 "placeHoldWait" = "En attente que vos consignes permanentes laissent %1$@ la prendre. Le travail existant reste là où il a commencé.";

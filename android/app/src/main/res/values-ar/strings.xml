@@ -5652,6 +5652,7 @@
     <string name="placeDirectedChose">اختار التلقائي %1$s اتباعًا لتوجيهك الدائم: «%2$s».</string>
     <string name="placeDirectedHoldWait">في الانتظار حتى يسمح توجيهك الدائم لـ %1$s بتولّيها: «%2$s». يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeDirectedRoomWait">في انتظار سعة على %1$s كما يقول توجيهك الدائم: «%2$s». يبقى العمل الحالي حيث بدأ.</string>
+    <string name="placeFableAccountWait">Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.</string>
     <string name="placeHeldRoomWait">في انتظار سعة محجوزة لمهام أخرى تبدأ الآن. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeHere">هنا</string>
     <string name="placeHoldWait">في الانتظار حتى تسمح توجيهاتك الدائمة لـ %1$s بتولّيها. يبقى العمل الحالي حيث بدأ.</string>

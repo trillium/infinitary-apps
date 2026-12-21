@@ -5012,6 +5012,7 @@
     <string name="placeDirectedChose">Automatisch hat %1$s gewählt, nach deiner dauerhaften Vorgabe „%2$s“.</string>
     <string name="placeDirectedHoldWait">Wartet, bis deine dauerhafte Vorgabe %1$s die Aufgabe erlaubt: „%2$s“. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeDirectedRoomWait">Wartet auf Platz auf %1$s, wie deine dauerhafte Vorgabe sagt: „%2$s“. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
+    <string name="placeFableAccountWait">Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.</string>
     <string name="placeHeldRoomWait">Wartet auf Platz, der für andere startende Aufgaben reserviert ist. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeHere">hier</string>
     <string name="placeHoldWait">Wartet, bis deine dauerhaften Vorgaben %1$s die Aufgabe erlauben. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>

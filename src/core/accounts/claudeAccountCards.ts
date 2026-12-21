@@ -87,12 +87,12 @@ export type ClaudeAccountCardsOptions = {
   waitingOn: (accountId: string) => WaitingTask[];
   /**
    * The account that would take `project`'s work if the captain moved it
-   * (`AccountSelector.roomElsewhere`).
+   * (`AccountSelector.roomElsewhere`); with `taskId`, that task's work.
    */
   roomElsewhere: (
     fromAccountId: string,
     project: string | null,
-    options?: { providerId?: string; includeSelf?: boolean },
+    options?: { providerId?: string; includeSelf?: boolean; taskId?: string },
   ) => string | undefined;
   /** The active account (pin) of a one-active provider, or undefined when none is active. */
   activeAccount?: (providerId: string) => string | undefined;
@@ -408,8 +408,12 @@ export class ClaudeAccountCards {
       return;
     }
     const reason: "spent" | "paused" = !enabled ? "paused" : "spent";
-    const offer = switchOffer(waiting, (project) =>
-      this.options.roomElsewhere(from, project, oneActive ? { providerId } : undefined),
+    const offer = switchOffer(waiting, (task) =>
+      this.options.roomElsewhere(
+        from,
+        task.project,
+        oneActive ? { providerId, taskId: task.id } : { taskId: task.id },
+      ),
     );
     const raised = this.offered.get(from);
     if (!offer) {
@@ -519,8 +523,12 @@ export class ClaudeAccountCards {
         : "none_active";
     const fromId = singlePaused ?? [...removedSources][0] ?? cardKey;
     const fromLabel = singlePaused ? label(singlePaused) : providerName;
-    const offer = switchOffer(waiting, (project) =>
-      this.options.roomElsewhere(fromId, project, { providerId, includeSelf: true }),
+    const offer = switchOffer(waiting, (task) =>
+      this.options.roomElsewhere(fromId, task.project, {
+        providerId,
+        includeSelf: true,
+        taskId: task.id,
+      }),
     );
     if (!offer) {
       withdraw();
@@ -549,8 +557,12 @@ export class ClaudeAccountCards {
     label: (id: string) => string,
     where: string | undefined,
   ): void {
-    const offer = switchOffer(waiting, (project) =>
-      this.options.roomElsewhere(from, project, { providerId, includeSelf: true }),
+    const offer = switchOffer(waiting, (task) =>
+      this.options.roomElsewhere(from, task.project, {
+        providerId,
+        includeSelf: true,
+        taskId: task.id,
+      }),
     );
     const raised = this.offered.get(from);
     if (!offer) {
@@ -581,20 +593,18 @@ export class ClaudeAccountCards {
 
 /**
  * The account the switch card offers, and the work it names: each waiting
- * task's project reads its own account with room (`roomElsewhere`), and the
- * card offers the one that takes the most of the work, naming only that.
- * Ties go to the first task's account. Undefined when no project's work
- * has room anywhere.
+ * task reads its own account with room (`roomElsewhere`), which follows its
+ * project's Use on and its model's Fable account rule, and the card offers
+ * the one that takes the most of the work, naming only that. Ties go to the
+ * first task's account. Undefined when no task's work has room anywhere.
  */
 export function switchOffer(
   waiting: readonly WaitingTask[],
-  roomFor: (project: string | null) => string | undefined,
+  roomFor: (task: WaitingTask) => string | undefined,
 ): SwitchOffer | undefined {
   const byAccount = new Map<string, WaitingTask[]>();
-  const read = new Map<string | null, string | undefined>();
   for (const task of waiting) {
-    if (!read.has(task.project)) read.set(task.project, roomFor(task.project));
-    const to = read.get(task.project);
+    const to = roomFor(task);
     if (to !== undefined) byAccount.set(to, [...(byAccount.get(to) ?? []), task]);
   }
   let best: SwitchOffer | undefined;

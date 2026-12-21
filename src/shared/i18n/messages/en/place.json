@@ -4,6 +4,7 @@
   "placeDirectedChose": "Automatic chose {computer}, following your standing direction “{direction}”.",
   "placeDirectedHoldWait": "Waiting until your standing direction lets {computer} take it: “{direction}”. Existing work stays where it started.",
   "placeDirectedRoomWait": "Waiting for room on {computer}, as your standing direction says: “{direction}”. Existing work stays where it started.",
+  "placeFableAccountWait": "Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.",
   "placeHeldRoomWait": "Waiting for room set aside for other tasks that are starting. Existing work stays where it started.",
   "placeHere": "here",
   "placeHoldWait": "Waiting until your standing directions let {computer} take it. Existing work stays where it started.",

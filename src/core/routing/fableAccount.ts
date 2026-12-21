@@ -98,7 +98,10 @@ function claudeAccounts(
 export type FableAccount = {
   /** Every Claude login that is on, on every computer, sorted. */
   logins(): string[];
-  /** The login that alone serves Fable now, or undefined while the rule does not hold. */
+  /**
+   * The login that alone serves Fable, or undefined while the rule does not
+   * hold, as the newest clock step or change found it.
+   */
   holder(): string | undefined;
   view(): FableAccountView;
   /**
@@ -132,21 +135,33 @@ export function createFableAccount(options: {
     return left.length > 0 ? Math.max(...left) : undefined;
   };
   const view = () => fableAccountView(options.settings.fableAccount(), logins());
+  // Every account pick reads the holder, many times a turn, so it is worked
+  // out at each clock step and change and kept between them: a sign-in or
+  // sign-out reaches the rule within one step.
+  let held: { login: string | undefined } | undefined;
+  const resolve = () => {
+    held = { login: fableHolder(options.settings.fableAccount(), logins()) };
+    return held.login;
+  };
   const tick = () => {
     const before = options.settings.fableAccount();
     const moved = fableTick(before, logins(), options.now(), fableLeft);
-    if (!moved) return;
-    options.settings.setFableAccount(moved.next);
-    const account = moved.next.login as string;
-    options.note(
-      moved.moved === "swapped" && before.login
-        ? said("feedFableSwapped", { account, previous: before.login })
-        : said("feedFableChosen", { account }),
-    );
+    if (moved) {
+      options.settings.setFableAccount(moved.next);
+      const account = moved.next.login as string;
+      // Whole weeks can bring Fable back to the login that held it: its week moves on, and nothing moved to say.
+      if (account !== before.login)
+        options.note(
+          moved.moved === "swapped" && before.login
+            ? said("feedFableSwapped", { account, previous: before.login })
+            : said("feedFableChosen", { account }),
+        );
+    }
+    resolve();
   };
   return {
     logins,
-    holder: () => fableHolder(options.settings.fableAccount(), logins()),
+    holder: () => (held ? held.login : resolve()),
     view,
     change: (change) => {
       const all = logins();

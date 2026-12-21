@@ -375,7 +375,7 @@ export class ModelReroutes {
         !passed.has(offeringKey(model)) &&
         failed?.has(offeringKey(model)) !== true;
       let useOnOnly = false; // The newest look found none as Use on alone keeps them out.
-      let useWhen: { until?: number; cause?: "models" | "both" } | undefined; // Or as Use when alone does.
+      let useWhen: { until?: number; cause?: RouteResult["useWhenCause"] } | undefined; // Or as Use when alone does.
       const look = (on = prepared) => {
         const preview = router.preview(record.prompt, shape, { ...on, only, taskId });
         const choice = preview.result.choice;

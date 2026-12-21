@@ -73,10 +73,12 @@ The rule holds while it is on, two logins or more are signed in and the saved lo
 While it holds, a pick for a Fable model (a model whose id has the word `fable`, `isFableModel`) takes only the accounts signed in as the holder, and a pick for any other Claude model takes only the others (`fableAllows`).
 Once the holder's own Fable allowance is spent, a Fable-scoped window at 0% with its reset still ahead or a standing model hold on a Fable model (`AccountSelector.fableSpent`), the holder serves the other models too.
 Fable itself stays on the holder while it is spent, so a Fable task waits for the holder's reset rather than spending another login's Fable allowance.
-The first mate's own work, a pick that names no model (a switch card's offer, a decision model's pick) and every other provider are never narrowed.
+The first mate's own work, a pick that names no model (a decision model's pick) and every other provider are never narrowed.
+A switch card offers each waiting task only an account the rule lets serve the model its newest routing named (`AccountSelector.roomElsewhere` with the task), so its click never moves work a turn would let go again.
 
 The pick reads it beside Use on (`AccountSelector.fableAllows`): `candidatesFor` leaves out the accounts it keeps off the model, so no stand-in crosses it; `servesRules` counts it as a rule, so a model no allowed account serves is passed over as `ruledOut` and the task waits ("When nothing is allowed"); `ruleHold` and `ruleWaitUntil` say that wait without a clock; and the run-out fallback ranks a spent holder by its own reading (`crewAccount`).
 On a computer that runs work the pool's levels leave such a model out the same way (`PoolChoice.servesModel`, `computerPool` and `actualComputerPool`).
+A task the rule alone holds, every account it keeps off the model serving it by its own rules, waits with the Fable account's own words rather than the Use when wait (`placeFableAccountWait`: `AccountSelector.fableHolds` on this Mac, `RoutingPool.fableRuled` on a computer, and `ruleHold`'s `fable` for a conversation that let go).
 A running conversation whose account the rule stops allowing lets go at its next turn (`fableAllowsTask`, read by `selectorsAttachment.rulesAllowTask`).
 `AccountSelector.servingState` includes each account's login, whether its Fable allowance is spent and the holder, so a waiting task tries again once Fable moves or the holder's allowance resets.
 
@@ -84,7 +86,8 @@ A clock step once a minute keeps it (`createFableAccount` and `registerFableSwap
 With no saved login it gives Fable to the login with the most Fable allowance left, an unread one counting least and a tie going to the first login in sorted order, and saves `since` as now.
 Once a whole week has passed since `since`, it moves Fable to the next login in sorted order and moves `since` forward by whole weeks, so the swap keeps its weekday and hour.
 A saved login that no computer reports now, such as one on a computer that has not reported since a restart, keeps its week while the rule does not hold, and the step chooses again at the week's end.
-Each choice and swap writes a feed line naming the login that now serves Fable (`feedFableChosen`, `feedFableSwapped`).
+The step's first choice and each weekly move to another login write a feed line naming the login that now serves Fable (`feedFableChosen`, `feedFableSwapped`); whole weeks that bring Fable back to the login that held it move `since` with no line, and a change from Settings or the first mate writes none, since it answers the one who made it.
+The step also works out the holder, which every pick reads, and keeps it until the next step or change, so a sign-in or sign-out reaches the rule within a minute.
 
 `inf:accounts:fable` takes one change: `{ on }`, `{ login }`, which gives Fable to that login now and starts its week again, or `{ swap: true }`, which moves Fable to the next login now and starts its week again; a login no Claude account is signed in as is refused with the logins there are.
 `inf:accounts:fable:read` answers whether it is on, the holder, when Fable moves next and the logins; the first mate reaches both as the asked action `fable-account`.

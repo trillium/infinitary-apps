@@ -4525,6 +4525,7 @@ placeDirectedAwayWait	computer,direction
 placeDirectedChose	computer,direction	
 placeDirectedHoldWait	computer,direction	
 placeDirectedRoomWait	computer,direction	
+placeFableAccountWait		
 placeHeldRoomWait		
 placeHere		
 placeHoldWait	computer	

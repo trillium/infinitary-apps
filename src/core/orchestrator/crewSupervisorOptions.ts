@@ -323,10 +323,11 @@ export type AccountAttachment = {
   /**
    * When every account Use on allows the task serves it but for its rules,
    * and when a clock alone lets one serve again (`AccountSelector.ruleWaitUntil`),
-   * on the computer the task runs on (absent or null, this Mac); undefined
-   * when the rules are not what holds it.
+   * on the computer the task runs on (absent or null, this Mac), or `fable`
+   * when the Fable account rule alone holds it; undefined when the rules
+   * are not what holds it.
    */
-  ruleHold?(taskId: string, deviceId?: string | null): { until?: number } | undefined;
+  ruleHold?(taskId: string, deviceId?: string | null): { until?: number; fable?: true } | undefined;
   /**
    * If `toAccountKey` (or `account@deviceId`) belongs to a one-active provider,
    * set it as the provider's active account (pin), rebind the seat at its next

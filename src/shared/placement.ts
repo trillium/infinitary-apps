@@ -341,13 +341,19 @@ export function placementUseOnWait(project: string): PlacementWait {
 /**
  * A task every account it could use leaves to its Use when rules
  * (docs/use-when.md): it waits, naming the moment the rules next allow it
- * when a clock alone decides that, saved as a fact beside its English.
+ * when a clock alone decides that, saved as a fact beside its English. A
+ * task the Fable account rule alone holds (`cause` fable) names that rule.
  */
 export function placementUseWhenWait(
   until: number | undefined,
   now: number,
-  cause?: "models" | "both",
+  cause?: "models" | "both" | "fable",
 ): PlacementWait {
+  // The Fable account's hold ends when an account it allows can serve again, which no clock says.
+  if (cause === "fable") {
+    const held = saidPart("placeFableAccountWait");
+    return { kind: "model", words: englishOf(held), said: held };
+  }
   // The rules that hold the task are its accounts', its models', or both, and the wait says which.
   // i18n-exempt: the suffix of a catalog key, not words.
   const part = cause === "models" ? "Models" : cause === "both" ? "Any" : "";

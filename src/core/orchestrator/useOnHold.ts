@@ -163,7 +163,7 @@ export function boundLeftOutWait(
     record.id,
     machine === LOCAL_MACHINE_ID ? null : machine,
   );
-  if (held) return placementUseWhenWait(held.until, core.now());
+  if (held) return placementUseWhenWait(held.until, core.now(), held.fable ? "fable" : undefined);
   const project = projectName(core, record);
   return project ? placementUseOnWait(project) : MODEL_WAIT;
 }

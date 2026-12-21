@@ -5172,6 +5172,7 @@
     <string name="placeDirectedChose">Automatique a choisi %1$s, selon votre consigne permanente « %2$s ».</string>
     <string name="placeDirectedHoldWait">En attente que votre consigne permanente laisse %1$s la prendre : « %2$s ». Le travail existant reste là où il a commencé.</string>
     <string name="placeDirectedRoomWait">En attente de place sur %1$s, comme le dit votre consigne permanente : « %2$s ». Le travail existant reste là où il a commencé.</string>
+    <string name="placeFableAccountWait">Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.</string>
     <string name="placeHeldRoomWait">En attente de place réservée à d’autres tâches qui démarrent. Le travail existant reste là où il a commencé.</string>
     <string name="placeHere">ici</string>
     <string name="placeHoldWait">En attente que vos consignes permanentes laissent %1$s la prendre. Le travail existant reste là où il a commencé.</string>

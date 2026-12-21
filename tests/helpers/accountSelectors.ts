@@ -34,6 +34,8 @@ export function computerSelectors(
     /** The Use when rules every computer's accounts read, and the Recommendation tool they ask. */
     useWhen?: AccountSelectorsOptions["useWhen"];
     recommendation?: AccountSelectorsOptions["recommendation"];
+    /** The login that holds Fable (`AccountSelectorsOptions.fable`); absent, nothing is narrowed by it. */
+    fable?: AccountSelectorsOptions["fable"];
   } = {},
 ): AccountSelectors {
   const now = options.now ?? Date.now;
@@ -51,6 +53,7 @@ export function computerSelectors(
     ...(options.readFacts ? { readFacts: options.readFacts } : {}),
     ...(options.useWhen ? { useWhen: options.useWhen } : {}),
     ...(options.recommendation ? { recommendation: options.recommendation } : {}),
+    ...(options.fable ? { fable: options.fable } : {}),
   });
 }
 

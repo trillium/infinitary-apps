@@ -4365,6 +4365,7 @@
 "placeDirectedChose" = "Automatisch hat %1$@ gewählt, nach deiner dauerhaften Vorgabe „%2$@“.";
 "placeDirectedHoldWait" = "Wartet, bis deine dauerhafte Vorgabe %1$@ die Aufgabe erlaubt: „%2$@“. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeDirectedRoomWait" = "Wartet auf Platz auf %1$@, wie deine dauerhafte Vorgabe sagt: „%2$@“. Bestehende Arbeit bleibt, wo sie begonnen hat.";
+"placeFableAccountWait" = "Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.";
 "placeHeldRoomWait" = "Wartet auf Platz, der für andere startende Aufgaben reserviert ist. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeHere" = "hier";
 "placeHoldWait" = "Wartet, bis deine dauerhaften Vorgaben %1$@ die Aufgabe erlauben. Bestehende Arbeit bleibt, wo sie begonnen hat.";

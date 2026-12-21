@@ -4,6 +4,8 @@ import * as m from "@shared/i18n/messages.generated";
 import type { ComputerSignIns } from "@shared/signIns";
 import { describe, expect, it } from "vitest";
 import { computerSelectors, computersSaying } from "../../../tests/helpers/accountSelectors";
+import { openInMemoryDatabase } from "../storage/db";
+import { DecisionStore } from "../storage/decisionStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { TOKEN_PATH_WAIT_MS } from "./claudeAccountCards";
 import { startClaudeAccountCards } from "./claudeAccountCardsHost";
@@ -36,8 +38,15 @@ function claude(id: string, extra: Partial<AccountView> = {}): AccountView {
   };
 }
 
-/** The Mac mini's accounts as it last said them, and its started tasks each waiting on one. */
-function world(accounts: AccountView[]) {
+/**
+ * The Mac mini's accounts as it last said them, and its started tasks each
+ * waiting on one; `fable` is the login the Fable account rule gives Fable,
+ * and `decisions` records each task's routed model.
+ */
+function world(
+  accounts: AccountView[],
+  rule: { fable?: () => string | undefined; decisions?: DecisionStore } = {},
+) {
   const state = {
     signIns: { providers: [], accounts, quota: null } as ComputerSignIns | null,
     listed: true,
@@ -78,6 +87,8 @@ function world(accounts: AccountView[]) {
         now: () => NOW,
         projectOf: (taskId) =>
           [...state.waiting.values()].flat().find((task) => task.id === taskId)?.project ?? null,
+        ...(rule.fable ? { fable: rule.fable } : {}),
+        ...(rule.decisions ? { decisions: rule.decisions } : {}),
       }),
     tasks: { listActive: started },
     boundAccount: (record) => (record as unknown as { bound: string }).bound,
@@ -278,6 +289,42 @@ describe("the card offering to move work waiting on a spent Claude account there
     expect(state.up.get(`card-claude-switch-max@${MINI}`)?.title).toBe(
       "Move waiting Claude work to seat@example.com?",
     );
+  });
+
+  // The captain's ask (FORK-918): the second account is used only for Fable
+  // until it runs out of Fable, and only one account is used on Fable.
+  it("offers no move that would put builds on the Fable login, and moves Fable work there", () => {
+    const decisions = new DecisionStore(openInMemoryDatabase());
+    const routed = (taskId: string, model: string) =>
+      decisions.recordRouting({
+        taskId,
+        provider: "anthropic-claude",
+        model,
+        bucket: "high",
+        rule: "default",
+        served: "high",
+        reasons: [],
+      });
+    const { state, cards } = world([claude("max", { cutOff: spent }), claude("pro")], {
+      fable: () => "pro@example.com",
+      decisions,
+    });
+    state.waiting.set("max", [
+      { id: "t-fix-the-login-page", title: "Fix the login page", project: "site" },
+    ]);
+    routed("t-fix-the-login-page", "claude-sonnet-5-5");
+    cards.sync();
+    expect(state.up.size).toBe(0);
+    state.waiting.set("max", [
+      { id: "t-fix-the-login-page", title: "Fix the login page", project: "site" },
+      { id: "t-plan-the-billing-page", title: "Plan the billing page", project: "site" },
+    ]);
+    routed("t-plan-the-billing-page", "claude-fable-5-2");
+    cards.sync();
+    const card = state.up.get(`card-claude-switch-max@${MINI}`);
+    expect(card?.title).toBe("Move waiting Claude work to pro@example.com?");
+    expect(card?.body).toContain("Plan the billing page");
+    expect(card?.body).not.toContain("Fix the login page");
   });
 
   it("offers nothing while the account still has allowance, or nothing there has room", () => {

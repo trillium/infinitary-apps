@@ -5012,6 +5012,7 @@
     <string name="placeDirectedChose">Automatic chose %1$s, following your standing direction “%2$s”.</string>
     <string name="placeDirectedHoldWait">Waiting until your standing direction lets %1$s take it: “%2$s”. Existing work stays where it started.</string>
     <string name="placeDirectedRoomWait">Waiting for room on %1$s, as your standing direction says: “%2$s”. Existing work stays where it started.</string>
+    <string name="placeFableAccountWait">Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.</string>
     <string name="placeHeldRoomWait">Waiting for room set aside for other tasks that are starting. Existing work stays where it started.</string>
     <string name="placeHere">here</string>
     <string name="placeHoldWait">Waiting until your standing directions let %1$s take it. Existing work stays where it started.</string>

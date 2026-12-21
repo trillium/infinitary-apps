@@ -304,6 +304,7 @@ phoneSettingsNotificationsViaStore
 phoneShortcutPhraseRead
 phoneShortcutReadDescription
 phoneShortcutReadTitle
+placeFableAccountWait
 placeUseWhenWait
 placeUseWhenWaitAny
 placeUseWhenWaitAnyDays

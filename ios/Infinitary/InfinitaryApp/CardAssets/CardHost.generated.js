@@ -114973,6 +114973,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting for room on ${computer}, as your standing direction says: “${direction}”. Existing work stays where it started.`;
   }
+  function placeFableAccountWait() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵáîţîñĝ: ţĥé Ƒáƀļé áççöûñţ ķééþš Ƒáƀļé öñ öñé Çļáûðé áççöûñţ áñð éṽéŕý öţĥéŕ ɱöðéļ öñ ţĥé öţĥéŕš, áñð ñöñé îţ áļļöŵš çáñ ŕûñ ţĥîš ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ öñçé öñé çáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.‬`;
+    }
+    return `Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.`;
+  }
   function placeHeldRoomWait() {
     switch (currentLanguage()) {
       case "ar":
@@ -284847,6 +284856,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     placeDirectedChose,
     placeDirectedHoldWait,
     placeDirectedRoomWait,
+    placeFableAccountWait,
     placeHeldRoomWait,
     placeHere,
     placeHoldWait,
@@ -292671,6 +292681,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "placeDirectedChose": ["computer", "direction"],
     "placeDirectedHoldWait": ["computer", "direction"],
     "placeDirectedRoomWait": ["computer", "direction"],
+    "placeFableAccountWait": [],
     "placeHeldRoomWait": [],
     "placeHere": [],
     "placeHoldWait": ["computer"],

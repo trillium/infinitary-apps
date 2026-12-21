@@ -235,7 +235,10 @@ export function startClaudeAccountCards(deps: {
       roomElsewhere: (key, project, opts) => {
         const providerId = opts?.providerId ?? account(key)?.providerId ?? CLAUDE_PROVIDER_ID;
         const exclude = opts?.includeSelf ? undefined : accountOnKey(key).accountId;
-        const to = deps.selectors().at(computer).roomElsewhere(providerId, exclude, project);
+        const to = deps
+          .selectors()
+          .at(computer)
+          .roomElsewhere(providerId, exclude, project, opts?.taskId);
         return to ? accountKeyOn(computer, to) : undefined;
       },
       activeAccount: (providerId) => {

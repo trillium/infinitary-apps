@@ -532,20 +532,19 @@ export class AccountSelector {
    * Whether the rules alone hold the task: some account that is on, serves
    * and that Use on allows exists, and every such account is skipped by its
    * rule or the Fable account rule. Names when the rules next allow it, as
-   * `ruleWaitUntil`.
+   * `ruleWaitUntil`, or `fable` when every such account's own rule allows
+   * it, so the Fable account rule alone holds it.
    */
-  ruleHold(taskId: string | undefined): { until?: number } | undefined {
+  ruleHold(taskId: string | undefined): { until?: number; fable?: true } | undefined {
     const who = this.whoFor(taskId, true);
     const open = this.ruleOpen(taskId);
+    const allowed = open.accounts.filter((account) => this.ruleVerdict(account.id, who).ok);
     if (
       open.accounts.length === 0 ||
-      open.accounts.some(
-        (account) =>
-          this.ruleVerdict(account.id, who).ok &&
-          this.fableAllows(account.id, open.provider, open.model),
-      )
+      allowed.some((account) => this.fableAllows(account.id, open.provider, open.model))
     )
       return undefined;
+    if (allowed.length === open.accounts.length) return { fable: true };
     const until = this.ruleWaitUntil(taskId);
     return until === undefined ? {} : { until };
   }
@@ -914,25 +913,57 @@ export class AccountSelector {
     model?: string,
     placed?: PlacedWorkData,
   ): boolean {
+    const reach = this.rulesReach(piProviderId, taskId, model, placed);
+    return !reach || reach.withFable;
+  }
+
+  /**
+   * Whether the Fable account rule alone keeps the provider's model from
+   * the task (`servesRules`): an account Use on allows, that is on and its
+   * own rule allows would serve it, and the Fable rule keeps every such
+   * account off the model. Its wait then names the Fable account.
+   */
+  fableHolds(
+    piProviderId: string,
+    taskId?: string,
+    model?: string,
+    placed?: PlacedWorkData,
+  ): boolean {
+    const reach = this.rulesReach(piProviderId, taskId, model, placed);
+    return reach?.byRules === true && !reach.withFable;
+  }
+
+  /**
+   * What the rules leave of the accounts Use on allows that are on and
+   * would serve the model: whether one passes its own rule (`byRules`), and
+   * one passes the Fable account rule too (`withFable`). Undefined when no
+   * such account exists, so no rule holds the task.
+   */
+  private rulesReach(
+    piProviderId: string,
+    taskId: string | undefined,
+    model: string | undefined,
+    placed: PlacedWorkData | undefined,
+  ): { byRules: boolean; withFable: boolean } | undefined {
     const project = this.projectOf(taskId);
     const all = this.options.pool
       .list(piProviderId)
       .filter((account) => this.allows(account.id, project));
-    if (all.length === 0) return true;
+    if (all.length === 0) return undefined;
     const lists = model ? this.modelLists(placed) : undefined;
     const who = this.whoFor(taskId, true);
-    const serving = (accounts: typeof all) =>
-      this.offering(accounts, piProviderId, model, lists).filter((account) =>
-        this.servingButSpent(account.id),
-      );
-    if (serving(all).length === 0) return true;
-    // The Fable account rule is one of the rules: the accounts it keeps off the model never serve it.
-    const ruled = serving(
-      all.filter((account) =>
+    const serving = this.offering(all, piProviderId, model, lists).filter((account) =>
+      this.servingButSpent(account.id),
+    );
+    if (serving.length === 0) return undefined;
+    const allowed = serving.filter((account) => this.ruleVerdict(account.id, who, placed).ok);
+    return {
+      byRules: allowed.length > 0,
+      // The Fable account rule is one of the rules: the accounts it keeps off the model never serve it.
+      withFable: allowed.some((account) =>
         this.fableAllows(account.id, piProviderId, model, who, placed?.readings),
       ),
-    );
-    return ruled.some((account) => this.ruleVerdict(account.id, who, placed).ok);
+    };
   }
 
   /** Whether the account's Use on allows `project` (`usedOn`). */
@@ -996,16 +1027,22 @@ export class AccountSelector {
   /**
    * The account of the provider that would take `project`'s work off
    * `fromAccountId` if the captain moved it (the switch card): past the pin,
-   * since the captain's click is the move, never past Use on. Records
-   * nothing.
+   * since the captain's click is the move, never past Use on, and with
+   * `taskId` never past the Fable account rule for that task's routed model
+   * (`fableAllowsTask`), whose next turn would let the work go again.
+   * Records nothing.
    */
   roomElsewhere(
     piProviderId: string,
     fromAccountId: string | undefined,
     project: string | null,
+    taskId?: string,
   ): string | undefined {
     const candidates = this.candidatesFor(piProviderId, undefined, undefined, project).filter(
-      (row) => !row.useWhen && (fromAccountId === undefined || row.accountId !== fromAccountId),
+      (row) =>
+        !row.useWhen &&
+        (fromAccountId === undefined || row.accountId !== fromAccountId) &&
+        (taskId === undefined || this.fableAllowsTask(row.accountId, taskId)),
     );
     if (candidates.length === 0) return undefined;
     const flagship = this.options.flagshipAccountId();

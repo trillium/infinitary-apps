@@ -7,7 +7,7 @@
 
 ## What
 
-With two Claude logins or more, one login serves only Fable and the others serve every other Claude model, until the Fable login's own Fable allowance is spent, when it serves the others too. A clock step chooses the first Fable login, the one with the most Fable allowance left, and moves Fable to the next login once a week, saying each move in the feed. The account pick reads the rule beside Use on on every computer, so a Fable task binds the Fable login and a build on another model binds the others, and a task the rule leaves no account for waits. Settings, Intelligence, Subscriptions holds the Fable account row (a switch, on by default, the login that serves Fable and when it moves, a Serves Fable select and Swap now), and the first mate reaches it as the asked action `fable-account`.
+With two Claude logins or more, one login serves only Fable and the others serve every other Claude model, until the Fable login's own Fable allowance is spent, when it serves the others too. A clock step chooses the first Fable login, the one with the most Fable allowance left, and moves Fable to the next login once a week, saying each move in the feed. The account pick reads the rule beside Use on on every computer, so a Fable task binds the Fable login and a build on another model binds the others, and a task the rule leaves no account for waits, saying the Fable account holds it; a switch card offers each waiting task only an account the rule allows. Settings, Intelligence, Subscriptions holds the Fable account row (a switch, on by default, the login that serves Fable and when it moves, a Serves Fable select and Swap now), and the first mate reaches it as the asked action `fable-account`.
 
 ## Why
 
@@ -15,7 +15,7 @@ The captain plans on Fable and builds on other models with two Claude subscripti
 
 ## Where it lives
 
-src/shared/fableAccount.ts (setting, rule, weekly step), src/core/routing/fableAccount.ts (logins across computers, the home's own logins `vaultLogins`, the clock step and the change), src/core/routing (accountRouter.ts `AccountLogins`, `fableAllows`, `fableAllowsTask`, `servesRules`, `candidatesFor`, `crewAccount`; computerPool.ts `PoolChoice.servesModel`; homeRouting.ts), src/core/computers/accountChoice.ts (`ReportedAccounts.logins`), src/core/storage/settingsStore.ts (`fableAccount`), src/shared/channels/signIns.ts (`inf:accounts:fable`, `inf:accounts:fable:read`), src/shared/accountUseWhenActions.ts (`fable-account`), src/renderer/src/settings/FableAccountRow.tsx, docs/use-when.md ("The Fable account")
+src/shared/fableAccount.ts (setting, rule, weekly step), src/core/routing/fableAccount.ts (logins across computers, the home's own logins `vaultLogins`, the clock step and the change), src/core/routing (accountRouter.ts `AccountLogins`, `fableAllows`, `fableAllowsTask`, `servesRules`, `fableHolds`, `roomElsewhere`, `candidatesFor`, `crewAccount`; computerPool.ts `PoolChoice.servesModel`; router.ts `useWhenCause` fable and `RoutingPool.fableRuled`; homeRouting.ts), src/core/computers/accountChoice.ts (`ReportedAccounts.logins`, `limitsThere`), src/core/accounts/claudeAccountCards.ts (`switchOffer` per waiting task), src/shared/placement.ts (`placeFableAccountWait`), src/core/storage/settingsStore.ts (`fableAccount`), src/shared/channels/signIns.ts (`inf:accounts:fable`, `inf:accounts:fable:read`), src/shared/accountUseWhenActions.ts (`fable-account`), src/renderer/src/settings/FableAccountRow.tsx, docs/use-when.md ("The Fable account")
 
 ## Checked against upstream
 

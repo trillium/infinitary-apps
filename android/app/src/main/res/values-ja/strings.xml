@@ -4852,6 +4852,7 @@
     <string name="placeDirectedChose">自動は方針「%2$s」に従って %1$s を選びました。</string>
     <string name="placeDirectedHoldWait">方針で %1$s が引き受けられるようになるまで待っています:「%2$s」。既存の作業は始まった場所に残ります。</string>
     <string name="placeDirectedRoomWait">方針どおり %1$s の余裕を待っています:「%2$s」。既存の作業は始まった場所に残ります。</string>
+    <string name="placeFableAccountWait">Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.</string>
     <string name="placeHeldRoomWait">開始中のほかのタスクのために確保された余裕を待っています。既存の作業は始まった場所に残ります。</string>
     <string name="placeHere">ここで</string>
     <string name="placeHoldWait">方針で %1$s が引き受けられるようになるまで待っています。既存の作業は始まった場所に残ります。</string>

@@ -4365,6 +4365,7 @@
 "placeDirectedChose" = "اختار التلقائي %1$@ اتباعًا لتوجيهك الدائم: «%2$@».";
 "placeDirectedHoldWait" = "في الانتظار حتى يسمح توجيهك الدائم لـ %1$@ بتولّيها: «%2$@». يبقى العمل الحالي حيث بدأ.";
 "placeDirectedRoomWait" = "في انتظار سعة على %1$@ كما يقول توجيهك الدائم: «%2$@». يبقى العمل الحالي حيث بدأ.";
+"placeFableAccountWait" = "Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.";
 "placeHeldRoomWait" = "في انتظار سعة محجوزة لمهام أخرى تبدأ الآن. يبقى العمل الحالي حيث بدأ.";
 "placeHere" = "هنا";
 "placeHoldWait" = "في الانتظار حتى تسمح توجيهاتك الدائمة لـ %1$@ بتولّيها. يبقى العمل الحالي حيث بدأ.";

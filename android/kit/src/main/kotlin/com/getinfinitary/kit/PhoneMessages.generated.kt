@@ -4531,6 +4531,7 @@ object PhoneMessages {
     fun `placeDirectedChose`(`computer`: String, `direction`: String): String = PhoneWords.format("placeDirectedChose", listOf(`computer`, `direction`))
     fun `placeDirectedHoldWait`(`computer`: String, `direction`: String): String = PhoneWords.format("placeDirectedHoldWait", listOf(`computer`, `direction`))
     fun `placeDirectedRoomWait`(`computer`: String, `direction`: String): String = PhoneWords.format("placeDirectedRoomWait", listOf(`computer`, `direction`))
+    fun `placeFableAccountWait`(): String = PhoneWords.format("placeFableAccountWait", listOf())
     fun `placeHeldRoomWait`(): String = PhoneWords.format("placeHeldRoomWait", listOf())
     fun `placeHere`(): String = PhoneWords.format("placeHere", listOf())
     fun `placeHoldWait`(`computer`: String): String = PhoneWords.format("placeHoldWait", listOf(`computer`))

@@ -324,6 +324,8 @@ export function startHomeRouting(options: {
     servesRules: (provider, taskId, modelId, evaluation) =>
       accounts.servesRules(provider, taskId, modelId, evaluation),
     ruleWaitUntil: (taskId) => accounts.ruleWaitUntil(taskId),
+    fableHolds: (provider, taskId, modelId, placed) =>
+      accounts.fableHolds(provider, taskId, modelId, placed),
     askTools: (taskId, deviceId) => selectors.at(deviceId ?? null).askConditioned(taskId),
     crewAccount: (provider, model, evaluation, taskId) =>
       accounts.crewAccount(provider, model, evaluation, taskId),

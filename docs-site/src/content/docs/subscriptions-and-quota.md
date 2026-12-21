@@ -70,7 +70,7 @@ The **Fable account** row, in **Settings → Intelligence** under the account li
 It names the account that serves Fable and when Fable moves next; **Serves Fable** gives Fable to another account now, and **Swap now** moves it to the next one, and either starts the week again.
 At first, Infinitary gives Fable to the account with the most Fable allowance left.
 Once that account's own Fable allowance runs out, it serves other models too, and Fable work waits for that allowance to come back rather than using another account's.
-A line in your feed says each time Fable moves.
+A line in your feed says when Infinitary first gives Fable to an account and each week when Fable moves to another one.
 Accounts signed in to the same Claude login on two computers count as one, and your first mate's own conversation stays on the account you picked for it.
 Turn the row off and every Claude account serves every model again.
 

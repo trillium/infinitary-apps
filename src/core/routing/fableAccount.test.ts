@@ -4,14 +4,22 @@ import { type Said, said } from "@shared/i18n/said";
 import type { QuotaProviderView, QuotaSnapshotView } from "@shared/quota";
 import type { ComputerSignIns } from "@shared/signIns";
 import { describe, expect, it } from "vitest";
-import { AccountSelectors, choiceThere, SelectionMarks } from "../computers/accountChoice";
+import {
+  AccountSelectors,
+  choiceThere,
+  limitsThere,
+  SelectionMarks,
+} from "../computers/accountChoice";
+import { limitWaitFor } from "../orchestrator/useOnHold";
 import { parseClaudeUsage } from "../quota/providers/claude";
+import type { QuotaService } from "../quota/quotaService";
 import { openInMemoryDatabase } from "../storage/db";
 import { DecisionStore } from "../storage/decisionStore";
 import { SettingsStore } from "../storage/settingsStore";
 import { type AccountPool, AccountSelector } from "./accountRouter";
-import { computerPool } from "./computerPool";
+import { computerPool, type PoolChoice } from "./computerPool";
 import { createFableAccount } from "./fableAccount";
+import { Router } from "./router";
 
 // The captain's ask (FORK-918): one Claude account serves only Fable until it
 // runs out of Fable, the other does the building on Sonnet, only one account
@@ -139,6 +147,24 @@ describe("the account pick keeps Fable on one Claude login", () => {
     expect(selector.servesRules(CLAUDE, "task-plan", FABLE)).toBe(true);
   });
 
+  it("keeps builds off the Fable login when the building login runs out while Fable has room", async () => {
+    const selector = claudeSelector({
+      readings: () => [
+        claudeReading("acct_plans", { weekly: 10, fable: 10 }),
+        claudeReading("acct_builds", { weekly: 100, fable: 10 }),
+      ],
+      holder: () => PLANS,
+    });
+    expect(await selector.selectForSpawn("task-build", CLAUDE, { model: SONNET })).toBeUndefined();
+    // Running builds stay to wait for the building login's reset; Fable work there moves to the Fable login.
+    expect(selector.runOutTarget(CLAUDE, "acct_builds", SONNET, null)).toBeUndefined();
+    expect(selector.runOutTarget(CLAUDE, "acct_builds", FABLE, null)).toBe("acct_plans");
+    // Routing ranks the spent building login, so a build waits for its allowance, not for a rule.
+    expect(selector.crewAccount(CLAUDE, SONNET, undefined, "task-build")).toBe("acct_builds");
+    expect(selector.servesRules(CLAUDE, "task-build", SONNET)).toBe(true);
+    expect(selector.fableHolds(CLAUDE, "task-build", SONNET)).toBe(false);
+  });
+
   it("keeps Fable off the building login while the Fable login cannot serve, so Fable work waits", () => {
     const decisions = new DecisionStore(openInMemoryDatabase());
     const selector = claudeSelector({
@@ -152,6 +178,9 @@ describe("the account pick keeps Fable on one Claude login", () => {
     });
     expect(selector.servesRules(CLAUDE, "task-plan", FABLE)).toBe(false);
     expect(selector.servesRules(CLAUDE, "task-build", SONNET)).toBe(true);
+    // No Use when rule holds either account, so the wait names the Fable account.
+    expect(selector.fableHolds(CLAUDE, "task-plan", FABLE)).toBe(true);
+    expect(selector.fableHolds(CLAUDE, "task-build", SONNET)).toBe(false);
     decisions.recordRouting({
       taskId: "task-plan",
       provider: CLAUDE,
@@ -161,7 +190,67 @@ describe("the account pick keeps Fable on one Claude login", () => {
       served: "high",
       reasons: [],
     });
-    expect(selector.ruleHold("task-plan")).toEqual({});
+    expect(selector.ruleHold("task-plan")).toEqual({ fable: true });
+  });
+
+  it("says the Fable account holds work only it keeps from the one login that could take it", () => {
+    const decisions = new DecisionStore(openInMemoryDatabase());
+    let connected: Record<string, boolean> = { acct_plans: false };
+    // The one model the task's level places, as when Settings puts Fable on planning and Sonnet on builds.
+    let placed = FABLE;
+    const selector = () =>
+      claudeSelector({
+        readings: () => [
+          claudeReading("acct_plans", { weekly: 10, fable: 10 }),
+          claudeReading("acct_builds", { weekly: 10, fable: 10 }),
+        ],
+        holder: () => PLANS,
+        connected,
+        decisions,
+      });
+    const router = new Router({
+      decisions,
+      settings: new SettingsStore(openInMemoryDatabase()),
+      quota: {
+        latest: () => undefined,
+        latestModels: () => ({
+          generatedAt: "now",
+          models: [
+            { provider: "claude", id: placed, label: placed, effectivePercentRemaining: 90 },
+          ],
+        }),
+      } as unknown as QuotaService,
+      availableModels: () => [{ provider: CLAUDE, id: placed }],
+      servesRules: (provider, taskId, modelId, at) =>
+        selector().servesRules(provider, taskId, modelId, at),
+      fableHolds: (provider, taskId, modelId, at) =>
+        selector().fableHolds(provider, taskId, modelId, at),
+      ruleWaitUntil: (taskId) => selector().ruleWaitUntil(taskId),
+    });
+    const waitFor = (taskId: string) => {
+      const { result } = router.preview(
+        "the work",
+        { kind: "unclear", kind_source: "none" },
+        { taskId, placed: { work: [], samples: [], charges: {} } },
+      );
+      const core = { options: { repos: { projectOf: () => undefined } } } as never;
+      return { result, wait: limitWaitFor(core, { repoId: null, projectId: "home" }, result, NOW) };
+    };
+    const FABLE_WAIT =
+      "Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.";
+    // The Fable login is signed out: Fable work waits rather than run on the building login.
+    const plan = waitFor("task-plan");
+    expect(plan.result.choice).toBeUndefined();
+    expect(plan.result.useWhenCause).toBe("fable");
+    expect(plan.wait?.words).toBe(FABLE_WAIT);
+    // The building login is signed out while the Fable login's Fable has room: builds wait.
+    connected = { acct_builds: false };
+    placed = SONNET;
+    const build = waitFor("task-build");
+    expect(build.result.choice).toBeUndefined();
+    expect(build.wait?.words).toBe(FABLE_WAIT);
+    connected = {};
+    expect(waitFor("task-build").result.choice).toEqual({ provider: CLAUDE, id: SONNET });
   });
 
   it("lets a running Fable conversation go from its login once Fable moves", () => {
@@ -267,6 +356,22 @@ describe("a computer that runs work keeps to the Fable login", () => {
       ).available.map((model) => model.id);
     expect(offered("studio")).toEqual([FABLE]);
     expect(offered("mini")).toEqual([SONNET]);
+    // What the rule alone keeps from a task there, so its wait names the Fable account.
+    const kept = (deviceId: string) => {
+      const poolOf = (choice: PoolChoice) =>
+        computerPool(deviceId, said[deviceId], catalog, NOW, choice);
+      const selector = selectors.at(deviceId);
+      const pool = poolOf(choiceThere(selector, said[deviceId]));
+      return limitsThere(selector, "task-plan", pool?.available ?? [], poolOf);
+    };
+    expect(kept("mini")).toEqual({
+      ruledOut: [expect.objectContaining({ id: FABLE })],
+      fableRuled: [expect.objectContaining({ id: FABLE })],
+    });
+    expect(kept("studio")).toEqual({
+      ruledOut: [expect.objectContaining({ id: SONNET })],
+      fableRuled: [expect.objectContaining({ id: SONNET })],
+    });
   });
 });
 
@@ -313,6 +418,48 @@ describe("the weekly swap at the home", () => {
     expect(fable.holder()).toBe(PLANS);
     expect(notes.at(-1)).toEqual(said("feedFableSwapped", { account: PLANS, previous: BUILDS }));
     expect(settings.fableAccount()).toEqual({ on: true, login: PLANS, since: NOW + WEEK });
+
+    // Two whole weeks with two logins bring Fable back to the login that holds it: nothing moved to say.
+    const notesBefore = notes.length;
+    now = NOW + 3 * WEEK;
+    fable.tick();
+    expect(fable.holder()).toBe(PLANS);
+    expect(settings.fableAccount()).toEqual({ on: true, login: PLANS, since: NOW + 3 * WEEK });
+    expect(notes).toHaveLength(notesBefore);
+  });
+
+  it("works the holder out at each clock step and keeps it for the picks between them", () => {
+    const settings = new SettingsStore(openInMemoryDatabase());
+    let listed = ACCOUNTS;
+    let reads = 0;
+    const fable = createFableAccount({
+      settings,
+      home: {
+        list: () => {
+          reads += 1;
+          return listed.map((account) => ({
+            id: account.id,
+            providerId: CLAUDE,
+            label: account.login,
+            enabled: true,
+          }));
+        },
+        signedInAs: (accountId) => ACCOUNTS.find((account) => account.id === accountId)?.login,
+        readings: () => [],
+      },
+      computers: () => [],
+      now: () => NOW,
+      note: () => {},
+    });
+    fable.change({ login: PLANS });
+    const before = reads;
+    for (let pick = 0; pick < 50; pick += 1) expect(fable.holder()).toBe(PLANS);
+    expect(reads).toBe(before);
+    // The Fable login signs out: the rule lets go at the next step, never on a pick's read.
+    listed = ACCOUNTS.filter((account) => account.login === BUILDS);
+    expect(fable.holder()).toBe(PLANS);
+    fable.tick();
+    expect(fable.holder()).toBeUndefined();
   });
 
   it("refuses a login no Claude account is signed in as, and the switch keeps the chosen login", () => {

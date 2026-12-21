@@ -5332,6 +5332,7 @@
     <string name="placeDirectedChose">Автоматически выбран %1$s по вашему постоянному указанию: «%2$s».</string>
     <string name="placeDirectedHoldWait">Ожидание, пока ваше постоянное указание не позволит компьютеру %1$s взять задачу: «%2$s». Уже начатая работа остаётся там, где началась.</string>
     <string name="placeDirectedRoomWait">Ожидание места на компьютере %1$s, как сказано в вашем постоянном указании: «%2$s». Уже начатая работа остаётся там, где началась.</string>
+    <string name="placeFableAccountWait">Waiting: the Fable account keeps Fable on one Claude account and every other model on the others, and none it allows can run this now. It starts by itself once one can.</string>
     <string name="placeHeldRoomWait">Ожидание места, отложенного для других запускающихся задач. Уже начатая работа остаётся там, где началась.</string>
     <string name="placeHere">здесь</string>
     <string name="placeHoldWait">Ожидание, пока ваши постоянные указания не позволят компьютеру %1$s взять задачу. Уже начатая работа остаётся там, где началась.</string>

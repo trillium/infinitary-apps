@@ -110,6 +110,20 @@ Every message carries the document id and a sequence number, and the window take
 A secret field is never read, placed or edited, and a card's page cannot learn more than it already shows.
 `docs/live-prototype-security.md`, "Hats in a card" holds the permissions.
 
+## Code scopes
+
+A block of code is a file in its language, so Cursorless's language scopes ("function", "class", "key" and the rest) work on it as in VS Code.
+The window and a card's bridge name a block by its `pre`: the language comes from a `language-ts` or `lang-py` class or a `data-language` on the `pre` or its `code`, read by `codeLanguageOf` (`src/shared/codeLanguages.ts`, which also lists the 13 language ids and the grammar each uses: TypeScript, TSX, JavaScript, JSX, Python, JSON, JSON with comments, CSS, HTML, shell, YAML, Go and Rust).
+A block that names no such language stays plain text in the page's editor, where only the scopes that read text alone work.
+`editorsOf` (`hatAllocator.ts`) makes each named block an editor of its own (`windowEditor.ts`, `code:<n>`, stable while the page changes), so its lines are the file the grammar parses and its hats rank beside the page's.
+A card page's blocks arrive as the `code` pair (block id, language) on each `hats-lines` line (`frameHatsScript.ts`); a line's blank neighbours are not read, so the parsed file has no blank lines.
+Before each command, `loadCodeLanguages` (`commandServer/engineHost.ts`) reads the grammar and Cursorless's own queries for each language in view, and only then does the engine ask for a scope.
+The grammars are `@cursorless/tree-sitter-wasms`' files and the parser is web-tree-sitter's, both bundled by the build (`commandServer/windowTreeSitter.ts`) and read from the app, never fetched from outside; the window's policy already allows WebAssembly (`wasm-unsafe-eval`, `docs/architecture.md`, section 4), so the policy is unchanged.
+The queries are Cursorless's, copied for those ids at the pinned commit into `src/renderer/src/cursorless/queries/` (`README.md` there), and each loads when its language is first met.
+Together they add about 8.3 MB to the app: 8.07 MB of grammars, 0.21 MB for the parser's wasm and 0.12 MB of queries, with 0.16 MB of the parser's script in the engine's chunk that loads only once the switch is on.
+A take that runs over several lines of a card's block selects them as one, inside that block only: `hats-act` carries the later line (`lineEnd`, `endTo`, `endWord`), and the page refuses it, in words, when either end moved or the later line is in another block or in prose.
+Code is read-only, so scopes select, copy and flash there and the edits stay refused in words.
+
 ## Hat colors
 
 The hats' colours are the `--hat-*` tokens of `src/renderer/src/design/tokens/colors.css`, one for grey and one for each of VS Code's nine colours, in the dark and the light theme.
@@ -118,6 +132,8 @@ The hats' colours are the `--hat-*` tokens of `src/renderer/src/design/tokens/co
 
 `src/shared/hats.test.ts` holds the model and the key resolution.
 `src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls, and which letters stay bare.
+`src/renderer/src/commandServer/webTreeSitter.test.ts` runs Cursorless's own queries over each bundled grammar and finds a scope in a sample of each language.
+`tests/browser/cursorless-door-code.test.ts` runs "take funk" and "take key" on code in a real layout, and `tests/e2e/cursorless-code-scopes.spec.ts` runs it in a card of the packaged window under its own policy.
 `src/renderer/src/hats/hatsState.test.ts` holds the switch, the toggle and the key recording.
 `src/renderer/src/hats/hatActions.test.ts` holds which fields chuck, change and bring may write, and copy's write and its notice.
 `tests/browser/hats-settings.test.tsx` draws the real window: a card's title wears a hat on every word, and Settings, Appearance puts hats on its tabs and theme tiles and none on a row's title or description.

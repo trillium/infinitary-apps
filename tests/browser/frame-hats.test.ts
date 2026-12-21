@@ -47,6 +47,7 @@ type Line = {
   top: number;
   left: number;
   field: 0 | 1 | 2;
+  code?: [number, string] | null;
 };
 type Heard = { type: string; [key: string]: unknown };
 
@@ -112,6 +113,9 @@ async function act(
     word: string;
     text?: string;
     block?: string;
+    lineEnd?: number;
+    endTo?: number;
+    endWord?: string;
   },
 ): Promise<unknown> {
   host.heard.length = 0;
@@ -145,6 +149,50 @@ test("preformatted text is cut at its newlines and a text box's lines carry its 
   expect(note?.field).toBe(1);
   const values = host.heard.find((m) => m.type === "hats-lines")?.values as [number, string][];
   expect(values.some(([, value]) => value === "remove this word")).toBe(true);
+});
+
+/** Intent (FORK-25, approved part code-scopes): a card's fenced code names its block and language, so the window's language scopes read it as a file. */
+test("lines of a fenced block carry one block and its language, and other words carry none", async () => {
+  const host = await mounted(
+    `<p>Prose</p><pre><code class="language-ts">const a = 1;\nconst b = 2;</code></pre><pre><code class="language-cobol">MOVE A TO B</code></pre><pre><code>plain words</code></pre>`,
+    "",
+  );
+  const lines = await read(host, 1);
+  const named = (text: string) => lines.find((line) => line.text === text);
+  expect(named("const a = 1;")?.code?.[1]).toBe("typescript");
+  expect(named("const b = 2;")?.code).toEqual(named("const a = 1;")?.code);
+  expect(named("Prose")?.code ?? null).toBeNull();
+  expect(named("MOVE A TO B")?.code ?? null).toBeNull();
+  expect(named("plain words")?.code ?? null).toBeNull();
+  for (const message of host.heard.filter((m) => m.type === "hats-lines"))
+    expect(frameMessageSchema.safeParse({ fm: FRAME_BRIDGE_VERSION, ...message }).success).toBe(
+      true,
+    );
+});
+
+/** Intent (FORK-25, approved part code-scopes): "take funk" on a card's code selects every line of the function, which the page selects as one. */
+test("a take runs over the lines of one block of code, and refuses to run into another block or prose", async () => {
+  const host = await mounted(
+    `<p>Prose</p><pre><code class="language-ts">function a() {\n  return 1;\n}</code></pre><pre><code class="language-ts">const b = 2;</code></pre>`,
+    "",
+  );
+  const lines = await read(host, 1);
+  const at = (text: string) => lines.findIndex((line) => line.text === text);
+  const first = at("function a() {");
+  const last = at("}");
+  const seen = { act: "take", line: first, from: 0, to: 14, word: "function a() {" };
+  expect(await act(host, 1, { ...seen, lineEnd: last, endTo: 1, endWord: "}" })).toBe("done");
+  expect((await inFrame(() => String(window.getSelection()), null)).replaceAll("\n\n", "\n")).toBe(
+    "function a() {\n  return 1;\n}",
+  );
+  const other = at("const b = 2;");
+  expect(await act(host, 1, { ...seen, lineEnd: other, endTo: 12, endWord: "const b = 2;" })).toBe(
+    "moved",
+  );
+  expect(await act(host, 1, { ...seen, lineEnd: at("Prose"), endTo: 5, endWord: "Prose" })).toBe(
+    "moved",
+  );
+  expect(await act(host, 1, { ...seen, lineEnd: last, endTo: 1, endWord: "x" })).toBe("moved");
 });
 
 test("a text box with a secret value is never read, however it is marked", async () => {

@@ -5,6 +5,7 @@ import { createCursorlessEngine } from "../cursorless/lib-engine/cursorlessEngin
 import { windowIde } from "../hats/hatAllocator";
 import { focusIsOther } from "../hats/windowEditor";
 import { windowScopeHandlers } from "../hats/windowScopes";
+import { windowQueryProvider, windowTreeSitter } from "./windowTreeSitter";
 
 const noDisposal = { dispose: () => {} };
 
@@ -52,8 +53,19 @@ export function cursorlessEngine(): Promise<CursorlessEngine> {
     hats: overlayHats,
     commandServerApi,
     scopeHandlers: windowScopeHandlers,
+    treeSitter: windowTreeSitter,
+    treeSitterQueryProvider: windowQueryProvider,
   });
   return engine;
+}
+
+/**
+ * Reads the grammar and queries of every language a block of code in the
+ * window is in, which the engine's scopes ask for as a command runs.
+ */
+export async function loadCodeLanguages(engine: CursorlessEngine): Promise<void> {
+  const ids = new Set(windowIde.visibleTextEditors.map((editor) => editor.document.languageId));
+  await Promise.all([...ids].map((id) => engine.loadLanguage(id)));
 }
 
 /** What the engine resolves a spoken hat against: the hats as the overlay drew them. */

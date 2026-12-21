@@ -264,6 +264,19 @@ function slotFor(line: HatLine, round: Set<object>): number {
   return slot;
 }
 
+const codeIds = new WeakMap<object, string>();
+let codeIdsMade = 0;
+
+/** A block of code keeps one editor id while the page changes, so its hats keep their names. */
+function codeEditorId(block: object): string {
+  let id = codeIds.get(block);
+  if (!id) {
+    id = `code:${codeIdsMade++}`;
+    codeIds.set(block, id);
+  }
+  return id;
+}
+
 type Field = HTMLTextAreaElement | HTMLInputElement;
 const boxEditors = new WeakMap<Field, BoxEditor>();
 
@@ -276,8 +289,14 @@ const boxEditors = new WeakMap<Field, BoxEditor>();
  */
 function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): WindowEditors {
   const round = new Set<object>();
-  const pageLines = lines.filter((line) => !line.field);
-  const starts = pageLines.map((line) => slotFor(line, round) * SLOT_SPAN);
+  const readOnly = lines.filter((line) => !line.field);
+  const slotted = new Map(readOnly.map((line) => [line, slotFor(line, round) * SLOT_SPAN]));
+  // A block of code is a file of its own, so the language's scopes read it and not the prose around it.
+  const blocks = new Map<object, HatLine[]>();
+  for (const line of readOnly)
+    if (line.code) blocks.set(line.code.block, [...(blocks.get(line.code.block) ?? []), line]);
+  const pageLines = readOnly.filter((line) => !line.code);
+  const starts = pageLines.map((line) => slotted.get(line) ?? 0);
   const distanceTo = (line: HatLine) => (line.left - at.x) ** 2 + (line.top - at.y) ** 2;
   let nearestLine: HatLine | undefined;
   for (const line of lines)
@@ -289,6 +308,19 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
     return !held || held.inFrame || distanceTo(line) < distanceTo(held) ? index : best;
   }, 0);
   const page = pageLines.length ? new WindowEditor(pageLines, starts, nearestPage) : null;
+  const code = [...blocks].map(([block, own]) => {
+    const near = own.reduce(
+      (best, line, index) => (distanceTo(line) < distanceTo(own[best] ?? line) ? index : best),
+      0,
+    );
+    return new WindowEditor(
+      own,
+      own.map((line) => slotted.get(line) ?? 0),
+      near,
+      codeEditorId(block),
+      own[0]?.code?.language,
+    );
+  });
   const byBox = new Map<Field, HatLine[]>();
   for (const line of lines)
     if (line.field) byBox.set(line.field, [...(byBox.get(line.field) ?? []), line]);
@@ -310,11 +342,15 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
     editor.place(scanned, near?.ownerBase ?? null);
     return editor;
   });
+  const inBlock = nearestLine?.code
+    ? code.find((editor) => editor.id === codeEditorId(nearestLine?.code?.block ?? {}))
+    : undefined;
   const nearest: TextEditor | undefined =
     (nearestLine?.field ? boxes.find((box) => box.field === nearestLine?.field) : page) ??
+    inBlock ??
     page ??
     boxes[0];
-  return { page, boxes, nearest: nearest ?? new WindowEditor([], [], 0) };
+  return { page, code, boxes, nearest: nearest ?? new WindowEditor([], [], 0) };
 }
 
 /** Editors over the lines with no hats, for a command that names text without one. */
@@ -330,6 +366,7 @@ export function editorsOver(
 
 function goLive(editors: WindowEditors): void {
   editors.page?.goLive();
+  for (const one of editors.code ?? []) one.goLive();
   for (const box of editors.boxes) box.goLive();
 }
 
@@ -419,7 +456,6 @@ export function placeAllHats(
   settings: HatsSettings,
   at: { x: number; y: number },
 ): { placed: PlacedHat[]; framed: FramedHat[] } {
-  const pageLines = lines.filter((line) => !line.field);
   const hats = allocateOver(lines, settings, at);
   const range = document.createRange();
   const placed: PlacedHat[] = [];
@@ -430,7 +466,9 @@ export function placeAllHats(
     const line =
       editor instanceof BoxEditor
         ? editor.hatLine(hat.hatRange.start.line)
-        : pageLines[hat.hatRange.start.line];
+        : editor instanceof WindowEditor
+          ? editor.lines[hat.hatRange.start.line]
+          : undefined;
     if (!line) continue;
     if (line.inFrame) {
       framed.push({ hat, line });

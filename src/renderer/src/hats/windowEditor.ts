@@ -464,16 +464,28 @@ abstract class WindowEditorBase implements EditableTextEditor {
 
 /** The read-only text of the page as one document, with offsets that belong to each line's own slot. */
 export class WindowDocument implements TextDocument {
-  readonly uri = URI.parse("infinitary://window");
-  readonly filename = "window";
-  readonly languageId = "plaintext";
-  readonly version = 0;
+  readonly uri: URI;
+  readonly filename: string;
   readonly eol = "LF" as const;
+  /** The words as a version number: the engine's tree-sitter cache is keyed by it, so changed code is read again. */
+  readonly version: number;
 
   constructor(
     private readonly lines: readonly HatLine[],
     private readonly starts: readonly number[],
-  ) {}
+    /** The page's own prose is plain text; a block of code names its language and is a file of its own. */
+    readonly languageId = "plaintext",
+    id = "window",
+  ) {
+    this.uri = URI.parse(`infinitary://${id.replace(":", "/")}`);
+    this.filename = id;
+    let hash = 0;
+    if (languageId !== "plaintext")
+      for (const line of lines)
+        for (let at = 0; at <= line.text.length; at++)
+          hash = (Math.imul(hash, 31) + (line.text.charCodeAt(at) || 10)) | 0;
+    this.version = hash;
+  }
 
   get lineCount(): number {
     return this.lines.length;
@@ -531,18 +543,19 @@ export class WindowDocument implements TextDocument {
  * only a message box can be edited (`BoxEditor`).
  */
 export class WindowEditor extends WindowEditorBase {
-  readonly id = "window";
   readonly document: WindowDocument;
   readonly visibleRanges: Range[];
 
   constructor(
-    private readonly lines: readonly HatLine[],
+    readonly lines: readonly HatLine[],
     starts: readonly number[],
     /** The line a cursor sits on when nothing is selected: the one nearest the focused control. */
     private readonly nearest: number,
+    readonly id = "window",
+    languageId = "plaintext",
   ) {
     super();
-    this.document = new WindowDocument(lines, starts);
+    this.document = new WindowDocument(lines, starts, languageId, id);
     this.visibleRanges = lines.map(
       (line, index) =>
         new Range(
@@ -589,7 +602,11 @@ export class WindowEditor extends WindowEditorBase {
     let reachable = false;
     for (let at = start.line; at <= end.line; at++) if (!this.lines[at]?.inFrame) reachable = true;
     if (!reachable) {
-      if (start.line !== end.line) throw new Error(CARD_PAGE_WORDS);
+      if (start.line !== end.line) {
+        // One block of code in a card's page is a file, and its scopes run over its lines.
+        await this.takeCodeLines(start, end);
+        return;
+      }
       const framed = this.cardLine(start.line)?.inFrame;
       // A change removed words of the card's box and now puts the cursor where they were: the page gives its box focus and caret back.
       if (framed && cardsEdited.has(framed.frame)) {
@@ -633,6 +650,31 @@ export class WindowEditor extends WindowEditorBase {
     const selection = window.getSelection();
     selection?.removeAllRanges();
     selection?.addRange(range);
+  }
+
+  /** Takes the words of a block of code in a card's page that run over several of its lines, which the page selects as one. */
+  private async takeCodeLines(start: Position, end: Position): Promise<void> {
+    const first = this.cardLine(start.line);
+    // A range that ends at the start of a line ends at the end of the line before it.
+    const last =
+      end.character === 0 && end.line > start.line
+        ? { line: end.line - 1, to: this.lines[end.line - 1]?.text.length ?? 0 }
+        : { line: end.line, to: end.character };
+    const tail = this.cardLine(last.line);
+    const same =
+      first?.code &&
+      tail?.code?.block === first.code.block &&
+      tail.inFrame?.frame === first.inFrame?.frame;
+    if (!first || !tail || !same || last.line === start.line || last.to < 1)
+      throw new Error(CARD_PAGE_WORDS);
+    const result = await actOnCardLine(first, {
+      act: "take",
+      from: start.character,
+      to: first.text.length,
+      end: { line: tail, to: last.to },
+    });
+    if (result === "moved") throw new Error(MOVED_WORDS);
+    if (result === "locked") throw new Error(READ_ONLY_WORDS);
   }
 
   async edit(edits: Edit[]): Promise<boolean> {

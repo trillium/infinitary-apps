@@ -23,7 +23,7 @@ import {
 } from "../hats/windowEditor";
 import type { CommandRunner } from "../hats/windowIde";
 import { isWebViewPage } from "../webView/webViewPage";
-import { cursorlessEngine, nameHats, setPrePhraseVersion } from "./engineHost";
+import { cursorlessEngine, loadCodeLanguages, nameHats, setPrePhraseVersion } from "./engineHost";
 
 // i18n-exempt: the answers of a Talon command, read where Talon prints them
 const WORDS = {
@@ -190,6 +190,7 @@ export async function runCommandServerRequest(
         }
         await placeNow(asksForPhraseStart(args), context.prePhrase);
         const engine = await cursorlessEngine();
+        await loadCodeLanguages(engine);
         const value = await engine.commandApi.runCommandSafe(...args);
         return {
           ran: true,

@@ -5,8 +5,9 @@ import { FRAME_BRIDGE_SHA256 } from "./plugins/frameScript";
  * One source of truth used by the main process (response headers) and the
  * build-time meta fallback injected into index.html.
  *
- * The wasm / worker / app-model allowances exist solely for the voice
- * stack. `app-frame:` is the host's own frame scheme (src/main/frames/):
+ * The worker / app-model allowances exist solely for the voice stack, and
+ * the wasm one also runs the bundled tree-sitter grammars of Cursorless's
+ * language scopes (docs/hats.md, "Code scopes"). `app-frame:` is the host's own frame scheme (src/main/frames/):
  * frame-src admits the template documents it serves, font-src admits
  * the design system's typefaces it serves to every frame and the project
  * fonts a preview names, and img-src admits the verified card pictures it

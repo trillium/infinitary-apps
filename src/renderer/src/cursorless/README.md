@@ -26,6 +26,7 @@ Changes from upstream, each only to run here:
   `ScopeHandlerFactoryImpl.ts` take `scopeHandlers`, the host's own scope
   handlers, asked before the engine's: the window's "link" and "block" come
   from the page's elements (`src/renderer/src/hats/windowScopes.ts`).
+- `queries/` comes from `resources/queries` for the languages the window bundles (`src/shared/codeLanguages.ts`) and the files they import; the grammars are `@cursorless/tree-sitter-wasms`, read by `../commandServer/windowTreeSitter.ts`.
 - `lib-common/index.ts` and `lib-engine/index.ts` drop the exports of the
   files left out, and `lib-common/index.ts` exports `FakeCapabilities`.
 

@@ -1,3 +1,4 @@
+import { isCodeLanguage } from "@shared/codeLanguages";
 import { controllerOf } from "../plugins/frames/frameFocus";
 import { type FramedHat, type PlacedHat, placedHat } from "./hatAllocator";
 import { type HatLine, shownBox } from "./hatTargets";
@@ -79,6 +80,10 @@ async function readOne(frame: HTMLIFrameElement): Promise<HatLine[]> {
     if (document.elementFromPoint(left, top + (line.font * scale) / 2) !== frame) return;
     lines.push({
       text: line.text,
+      code:
+        line.code && isCodeLanguage(line.code[1])
+          ? { block: ownerOf(frame, `c${line.code[0]}`), language: line.code[1] }
+          : null,
       owner: ownerOf(frame, line.field ? `f${line.owner}` : `e${line.owner}:${line.base}`),
       ownerText: line.field ? (values.get(line.owner) ?? line.text) : line.text,
       ownerBase: line.field ? line.base : 0,

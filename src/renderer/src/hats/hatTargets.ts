@@ -1,3 +1,4 @@
+import { type CodeLanguageId, codeLanguageOf } from "@shared/codeLanguages";
 import { HAT_SCAN_LIMIT } from "@shared/hats";
 import { CONTROLS } from "./doorPress";
 
@@ -38,8 +39,17 @@ export type HatFrameLine = {
   scale: number;
 };
 
+/** The block of code a line belongs to, whose words are one file for the language scopes (docs/hats.md, "Code scopes"). */
+export type HatCode = {
+  /** Stays with the block while the page changes, and is the same object for each of its lines. */
+  block: object;
+  language: CodeLanguageId;
+};
+
 export type HatLine = {
   text: string;
+  /** The preformatted block of code the line is a line of, when its language is one the window parses. */
+  code?: HatCode | null;
   /** What keeps the line's hats on its words as the page changes (`slotFor`): a box, an element or the frame's own number. */
   owner: object;
   /** The owner's whole text, and where the line starts in it. */
@@ -336,7 +346,21 @@ function unitOf(element: Element, memo: Map<Element, boolean>): Element {
   return (at.localName === "td" || at.localName === "th" ? at.closest("tr") : null) ?? at;
 }
 
+/** The block of code a unit is in, named by the language of its `pre` or its `code`: a class such as `language-ts` or a `data-language`. */
+export function codeBlockOf(unit: Element): HatCode | null {
+  const pre = unit.closest("pre");
+  if (!pre) return null;
+  const code = pre.querySelector("code");
+  const names = [pre, code].flatMap((element) =>
+    element ? [element.getAttribute("data-language") ?? "", ...element.classList] : [],
+  );
+  const language = codeLanguageOf(names);
+  return language ? { block: ownerOf(pre, -1), language } : null;
+}
+
 type Run = {
+  /** The block of code the run's words are in. */
+  code?: HatCode | null;
   /** The text box, or the box the run's words belong to. */
   field: Field | null;
   unit: Element;
@@ -430,6 +454,7 @@ function addLines(out: HatLine[], range: Range, run: Run, owner: (start: number)
       continue;
     out.push({
       text,
+      code: run.code,
       owner: run.field ?? owner(start),
       ownerText: run.field ? run.field.value : text,
       ownerBase: run.field ? start : 0,
@@ -535,6 +560,7 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
       const index: number = unitRuns.get(unit) ?? 0;
       unitRuns.set(unit, index + 1);
       run = {
+        code: codeBlockOf(unit),
         field: null,
         unit,
         index,

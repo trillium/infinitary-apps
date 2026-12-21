@@ -22,7 +22,8 @@ import { SentTally } from "./sentTally";
  * answer of at most one piece goes ahead of longer answers that have not
  * begun (`FrameAbout`), each of which lets at most its own length by, so a
  * click's answer does not wait behind a long read that has not started. A
- * short answer to a change also goes ahead of every push that has not begun.
+ * short answer the sender marks `change-result` also goes ahead of every push
+ * that has not begun.
  * A frame already begun always ends whole first.
  */
 export type OutboxOptions = {
@@ -67,7 +68,7 @@ const RATE_TRIPS = 10;
 export type PushAbout = { seq: number; channel: string; spelling: Spelling };
 /**
  * What a frame is, as its sender knows it, for the order frames wait in: a
- * numbered push, an answer to a read (`result`) or to a change (`change-result`), or a live frame. A frame sent
+ * numbered push, an answer (`result`, or `change-result` for one a person waits on, which goes ahead of pushes), or a live frame. A frame sent
  * without one (a welcome, an order) keeps its place, and nothing sent after
  * it goes ahead of it.
  */
@@ -302,8 +303,9 @@ export class Outbox {
    * at most one piece (`change-result`) also goes ahead of every push, live
    * frame and other answer that has not begun: it is what the person waits
    * on to hear their act was taken, and the pushes it passes arrive after it,
-   * in their numbered order. A read's answer never
-   * passes a push, since a push that landed after it would read as newer
+   * in their numbered order. The sender marks an answer `change-result` for a
+   * change except a change of the cards, whose answer is sent as `result`. A `result`
+   * never passes a push, since a push that landed after it would read as newer
    * than it. A change's answer never passes an earlier short change's answer or a frame sent with
    * nothing said of it, so answers to changes keep their order. So frames
    * that go ahead keep their order among themselves, pushes keep their

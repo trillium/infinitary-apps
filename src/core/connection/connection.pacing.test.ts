@@ -199,7 +199,7 @@ describe("pacing and liveness", () => {
     }
   });
 
-  // The captain's choice on the review of this change: a card change's answer releases the window's pending card
+  // A card change's answer releases the window's pending card
   // state, so an older card list must not land after it; any other change's answer ("saved") goes ahead of pushes.
   it("answers a card change behind queued card pushes and another change ahead of them", async () => {
     const core = standInCore();

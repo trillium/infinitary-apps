@@ -29,4 +29,7 @@ it("shows a file that turns a spoken form off as the page without that row", () 
     entries: [{ type: "simpleScopeTypeType", id: "word", spokenForms: [] }],
   });
   expect(read.words).toBe("own");
+  if (read.words !== "own") return;
+  const scopes = read.data.sections.find((section) => section.id === "scopes");
+  expect(scopes?.items.some((item) => item.id === "word")).toBe(false);
 });

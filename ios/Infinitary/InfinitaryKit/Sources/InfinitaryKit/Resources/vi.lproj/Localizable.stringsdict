@@ -885,6 +885,22 @@
       <string>Tin nhắn gửi %2$@ đã được giữ lại, nhưng %1$ld ảnh sau bốn ảnh đầu tiên không tới được thư mục của nó. Hãy gửi lại nếu cần.</string>
     </dict>
   </dict>
+  <key>cursorlessPanelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld action</string>
+      <key>other</key>
+      <string>%1$ld actions</string>
+    </dict>
+  </dict>
   <key>devicesCarryStayed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

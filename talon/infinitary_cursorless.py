@@ -1,12 +1,29 @@
 # Cursorless in Infinitary's window, set up as cursorless-talon's and the
 # command client's VS Code contexts set it up in VS Code (docs/talon-door.md).
-from talon import Context
+from talon import Context, actions
 
 ctx = Context()
 ctx.matches = r"""
 app: infinitary
 """
 ctx.tags = ["user.cursorless", "user.command_client"]
+
+# cursorless-talon's "cursorless cheat sheet" writes an HTML file and opens it in
+# a browser; this context is more specific, so Infinitary's window draws its own
+# cheatsheet card instead and no browser tab opens (docs/talon-door.md).
+cheatsheet_ctx = Context()
+cheatsheet_ctx.matches = r"""
+app: infinitary
+tag: user.cursorless
+"""
+
+
+@cheatsheet_ctx.action_class("user")
+class CheatsheetActions:
+    def private_cursorless_cheat_sheet_show_html():
+        actions.user.private_cursorless_run_rpc_command_and_wait(
+            "cursorless.showCheatsheet", {"version": 1}
+        )
 
 
 @ctx.action_class("user")

@@ -1,0 +1,146 @@
+/* The Cursorless panel (./panel.tsx; docs/hats.md, "The cheatsheet"): a Find
+   field over short lists of shared rows. */
+
+.fm-cursorless-panel {
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+
+.fm-cursorless-panel-find {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-sm);
+  background: var(--bg-1);
+  color: var(--fg-1);
+  font: inherit;
+}
+
+.fm-cursorless-panel-find:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.fm-cursorless-panel-heading {
+  margin: 0;
+  padding: 10px 6px 4px;
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.fm-cursorless-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fm-cursorless-panel-said {
+  margin: 0;
+  padding: 5px 6px;
+  color: var(--fg-3);
+}
+
+/* The cheatsheet card (./cards/cheatsheet.tsx): Cursorless's layout in the app's tokens. */
+.fm-cheatsheet {
+  box-sizing: border-box;
+  padding: 16px 20px 28px;
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+
+.fm-cheatsheet-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.fm-cheatsheet-title {
+  margin: 0;
+  color: var(--fg-1);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.fm-cheatsheet-subtitle {
+  margin: 0;
+  color: var(--fg-3);
+}
+
+.fm-cheatsheet-find {
+  max-width: 360px;
+}
+
+.fm-cheatsheet-columns {
+  columns: 360px;
+  column-gap: 16px;
+}
+
+.fm-cheatsheet-block {
+  break-inside: avoid;
+  margin: 0 0 16px;
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-sm);
+  background: var(--bg-1);
+  overflow: hidden;
+}
+
+.fm-cheatsheet-block-title {
+  margin: 0;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line-1);
+  background: var(--bg-2);
+  color: var(--fg-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.fm-cheatsheet-note {
+  margin: 0;
+  padding: 6px 10px;
+  color: var(--fg-3);
+}
+
+.fm-cheatsheet-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fm-cheatsheet-table th {
+  padding: 4px 10px;
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-align: start;
+}
+
+.fm-cheatsheet-table td {
+  padding: 4px 10px;
+  vertical-align: top;
+}
+
+.fm-cheatsheet-table tbody tr:nth-child(even) {
+  background: var(--bg-2);
+}
+
+.fm-cheatsheet-capture {
+  color: var(--fg-3);
+}
+
+.fm-cheatsheet-legend {
+  margin: 0;
+  padding: 6px 10px;
+  background: var(--accent-dim);
+}
+
+.fm-cheatsheet-notes {
+  margin: 0;
+  padding: 8px 10px 8px 26px;
+}

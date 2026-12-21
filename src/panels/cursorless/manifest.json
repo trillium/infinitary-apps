@@ -1,0 +1,27 @@
+{
+  "api": 1,
+  "title": "Cursorless",
+  "placement": { "x": "right", "y": "bottom" },
+  "order": 40,
+  "size": "content",
+  "presence": { "code": true },
+  "reads": ["settings.current"],
+  "cards": {
+    "cheatsheet": {
+      "view": "cheatsheet",
+      "title": "Cursorless cheatsheet",
+      "width": "wide",
+      "height": "fill"
+    }
+  },
+  "header": [{ "id": "open", "icon": "open", "label": "Open cheatsheet", "emits": "cheatsheet" }],
+  "commands": [
+    {
+      "id": "open",
+      "label": "Open cheatsheet",
+      "emits": "cheatsheet",
+      "key": "⌃⌥/",
+      "words": ["cheatsheet", "cheat", "sheet", "cursorless", "reference", "help", "spoken"]
+    }
+  ]
+}

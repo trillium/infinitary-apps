@@ -200,6 +200,26 @@ describe("the built-in plugin", () => {
       "knowledge",
     ]);
   });
+
+  // Intent (FORK-907 part cheatsheet-panel): the Cursorless panel, its card and its
+  // command (key ⌃⌥/) exist only where the gate is open.
+  it("registers the Cursorless panel, its card and its keyed command only where its gate is open", () => {
+    const shut = appLikeHost();
+    registerBuiltinPlugin(shut);
+    registerGatedPanels(shut, { "cursorless-cheatsheet": false });
+    expect(shut.sidePanels.get("cursorless")).toBeUndefined();
+
+    const open = appLikeHost();
+    registerBuiltinPlugin(open);
+    registerGatedPanels(open, { "cursorless-cheatsheet": true });
+    const panel = open.sidePanels.get("cursorless");
+    expect(panel?.title).toBe("Cursorless");
+    expect(panel?.cardViews).toEqual(["cheatsheet"]);
+    expect(panel?.commands?.map((command) => [command.id, command.key])).toEqual([["open", "⌃⌥/"]]);
+    expect([...open.declaredReads(gatedPluginId("cursorless-cheatsheet"))]).toEqual([
+      "settings.current",
+    ]);
+  });
 });
 
 describe("startGatedPanels reconnect re-asks (INF-9434)", () => {
@@ -223,7 +243,13 @@ describe("startGatedPanels reconnect re-asks (INF-9434)", () => {
     vi.stubGlobal("window", {
       infinitary: {
         knowledge: { enabled: knowledgeEnabled },
-        settings: { getRunbooks },
+        settings: {
+          getRunbooks,
+          getHats: vi.fn(async () => Promise.reject(new Error("unreadable"))),
+          onHats: vi.fn(() => () => {}),
+          getCursorlessCheatsheet: vi.fn(async () => Promise.reject(new Error("unreadable"))),
+          onCursorlessCheatsheet: vi.fn(() => () => {}),
+        },
         events: { on: vi.fn(() => () => {}) },
         automation: {
           list: vi.fn(async () => ({ state: "ready", rules: [] })),

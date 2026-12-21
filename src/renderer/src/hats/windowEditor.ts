@@ -22,6 +22,7 @@ import {
 } from "../cursorless/lib-engine/snippets/vendor/vscodeSnippet/snippetParser";
 import { editMessageBox } from "../design/core/ComposerField";
 import { giveFocusBack } from "../plugins/frames/frameFocus";
+import { NOT_IN_WINDOW, ONE_SELECTION_WORDS, refusalOf } from "./cursorlessSupport";
 import { pressControlAround } from "./doorPress";
 import { actOnCardLine, type CardBoxes, measureCardLine } from "./frameActs";
 import {
@@ -34,9 +35,7 @@ import {
   pointIn,
 } from "./hatTargets";
 
-/** Why Cursorless cannot do an action on the window's text, in words Talon prints. */
-// i18n-exempt: the answer of a Talon command, read where Talon prints it
-export const NOT_IN_WINDOW = (what: string) => `${what} has no meaning on Infinitary's window`;
+export { NOT_IN_WINDOW, ONE_SELECTION_WORDS } from "./cursorlessSupport";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const CURSOR_NAMED_ANOTHER_WAY = NOT_IN_WINDOW("Naming the cursor that way");
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
@@ -53,8 +52,6 @@ export const CARD_PAGE_WORDS =
   "That selection runs over more than one line of a card's own page, which a Talon command cannot select";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const NO_CARET_WORDS = "A card's read-only words have no caret to put there";
-// i18n-exempt: the answer of a Talon command, read where Talon prints it
-export const ONE_SELECTION_WORDS = "The window has one selection, so a command cannot add another";
 
 /** The card frames a Talon edit of the running command changed, which a focusing selection then returns focus to (the page restores the caret). */
 const cardsEdited = new Set<HTMLIFrameElement>();
@@ -435,27 +432,32 @@ abstract class WindowEditorBase implements EditableTextEditor {
 
   editNewNotebookCellAbove = this.unsupported("Notebook cells");
   editNewNotebookCellBelow = this.unsupported("Notebook cells");
-  fold = this.unsupported("Fold");
-  unfold = this.unsupported("Unfold");
-  toggleBreakpoint = this.unsupported("Break point");
-  toggleLineComment = this.unsupported("Comment");
-  indentLine = this.unsupported("Indent");
-  outdentLine = this.unsupported("Outdent");
+  // The words of each refusal are the support table's, which the door reads first (`cursorlessSupport.ts`).
+  fold = this.refuses("foldRegion");
+  unfold = this.refuses("unfoldRegion");
+  toggleBreakpoint = this.refuses("toggleLineBreakpoint");
+  toggleLineComment = this.refuses("toggleLineComment");
+  indentLine = this.refuses("indentLine");
+  outdentLine = this.refuses("outdentLine");
   insertLineAfter = this.unsupported("Insert line");
-  rename = this.unsupported("Rename");
-  showReferences = this.unsupported("References");
-  quickFix = this.unsupported("Quick fix");
-  revealDefinition = this.unsupported("Define");
-  revealTypeDefinition = this.unsupported("Define type");
-  showHover = this.unsupported("Hover");
-  showDebugHover = this.unsupported("Debug hover");
-  extractVariable = this.unsupported("Extract");
-  gitAccept = this.unsupported("Git accept");
-  gitRevert = this.unsupported("Git revert");
-  gitStageFile = this.unsupported("Git stage");
-  gitUnstageFile = this.unsupported("Git unstage");
-  gitStageRange = this.unsupported("Git stage");
-  gitUnstageRange = this.unsupported("Git unstage");
+  rename = this.refuses("rename");
+  showReferences = this.refuses("showReferences");
+  quickFix = this.refuses("showQuickFix");
+  revealDefinition = this.refuses("revealDefinition");
+  revealTypeDefinition = this.refuses("revealTypeDefinition");
+  showHover = this.refuses("showHover");
+  showDebugHover = this.refuses("showDebugHover");
+  extractVariable = this.refuses("extractVariable");
+  gitAccept = this.refuses("gitAccept");
+  gitRevert = this.refuses("gitRevert");
+  gitStageFile = this.refuses("gitStage");
+  gitUnstageFile = this.refuses("gitUnstage");
+  gitStageRange = this.refuses("gitStage");
+  gitUnstageRange = this.refuses("gitUnstage");
+
+  private refuses(action: string): () => Promise<void> {
+    return () => Promise.reject(new Error(refusalOf(action) ?? NOT_IN_WINDOW(action)));
+  }
 
   private unsupported(what: string): () => Promise<void> {
     return () => Promise.reject(new Error(NOT_IN_WINDOW(what)));

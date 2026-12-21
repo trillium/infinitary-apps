@@ -1,6 +1,8 @@
 import { CURSORLESS_OFF_WORDS, type WindowRunResult } from "@shared/windowRun";
 import type { TokenHat } from "../cursorless/lib-common/index";
 import { UNKNOWN } from "../cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
+import { cheatsheetView } from "../hats/cheatsheetState";
+import { refusalOf } from "../hats/cursorlessSupport";
 import {
   editorsOver,
   hatsCarriedToNow,
@@ -32,7 +34,11 @@ const WORDS = {
   unknown: (id: string) => `Infinitary does not answer ${id}`,
   done: "Done",
   noHats: "Infinitary had drawn no hats when you began speaking; say it again",
+  cheatsheetOff: "The Cursorless cheatsheet is off in Settings, Keyboard",
 };
+
+/** The window command the cheatsheet panel's one command runs (`src/panels/cursorless/manifest.json`). */
+export const CHEATSHEET_COMMAND = "panel:cursorless/open";
 
 /**
  * The commands of Talon's command client that Infinitary answers
@@ -43,6 +49,7 @@ export const COMMAND_SERVER_COMMANDS = [
   "cursorless.command",
   "cursorless.toggleDecorations",
   "cursorless.recomputeDecorations",
+  "cursorless.showCheatsheet",
 ] as const;
 
 /** What the running request brings from outside the page. */
@@ -179,11 +186,21 @@ export async function runCommandServerRequest(
       toggleHats(typeof show === "boolean" ? show : undefined);
       return { ran: true, message: WORDS.done };
     }
+    case "cursorless.showCheatsheet": {
+      // Talon's "cursorless cheat sheet" asks the window to draw the page itself, so no browser tab opens.
+      if (!cheatsheetView().settings.enabled) return { ran: false, message: WORDS.cheatsheetOff };
+      const answer = await runWindowCommand(CHEATSHEET_COMMAND);
+      return answer.ran ? { ran: true, message: WORDS.done } : answer;
+    }
     case "cursorless.recomputeDecorations":
       void rescanHats(false);
       return { ran: true, message: WORDS.done };
     case "cursorless.command": {
-      beginCommand(actionNameOf(args[0]));
+      const action = actionNameOf(args[0]);
+      // An action the support table says the window has no answer to is refused by name, before any text is read.
+      const refused = refusalOf(action);
+      if (refused) return { ran: false, message: refused };
+      beginCommand(action);
       try {
         if (cursorNamedAnotherWay(args[0])) {
           throw new Error(CURSOR_NAMED_ANOTHER_WAY);

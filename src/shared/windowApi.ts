@@ -63,6 +63,7 @@ import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";
 import type { CrewPicture, CrewResultText, CrewSendResult } from "./crewTranscript";
+import type { CheatsheetSettings } from "./cursorlessCheatsheet";
 import type {
   CustomApiAddress,
   CustomApiConnectInput,
@@ -1116,6 +1117,10 @@ export type FirstmateApi = {
     onHats: (listener: (setting: HatsSettings) => void) => () => void;
     getHats: () => Promise<HatsSettings>;
     setHats: (setting: HatsSettings) => Promise<HatsSettings>;
+    /** The Cheatsheet panel switch of the same group, pushed whole after every write (docs/hats.md, "The cheatsheet"). */
+    onCursorlessCheatsheet: (listener: (setting: CheatsheetSettings) => void) => () => void;
+    getCursorlessCheatsheet: () => Promise<CheatsheetSettings>;
+    setCursorlessCheatsheet: (setting: CheatsheetSettings) => Promise<CheatsheetSettings>;
     getRunbooks: () => Promise<RunbookView[]>;
     /** A runbook's files for the viewer, read-only (docs/runbooks.md, "Viewing a runbook"). */
     readRunbook: (id: string) => Promise<RunbookFiles>;

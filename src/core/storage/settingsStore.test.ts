@@ -840,3 +840,30 @@ it("keeps personal resources off until explicitly enabled and persists the choic
     db.close();
   }
 });
+
+/**
+ * Intent (FORK-907 part cheatsheet-panel): the Cheatsheet panel switch is on in
+ * every home, is a saved row of its own, and never touches the strict `hats`
+ * row, which a build that does not know a new key resets to its defaults.
+ */
+describe("SettingsStore Cheatsheet panel switch", () => {
+  it("is on in a home that never saved it, and when its row cannot be read", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    expect(settings.getCursorlessCheatsheet()).toEqual({ enabled: true });
+    db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)").run(
+      "cursorlessCheatsheet",
+      '{"enabled":"later"}',
+    );
+    expect(settings.getCursorlessCheatsheet()).toEqual({ enabled: true });
+  });
+
+  it("saves off without changing the hats row", () => {
+    const settings = new SettingsStore(openInMemoryDatabase());
+    const hats = { ...settings.getHats(), enabled: true };
+    settings.setHats(hats);
+    settings.setCursorlessCheatsheet({ enabled: false });
+    expect(settings.getCursorlessCheatsheet()).toEqual({ enabled: false });
+    expect(settings.getHats()).toEqual(hats);
+  });
+});

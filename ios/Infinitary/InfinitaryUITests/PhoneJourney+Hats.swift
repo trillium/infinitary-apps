@@ -163,8 +163,12 @@ extension PhoneJourney {
         _ = try waitForHats("hats shown again") { $0.showing && !$0.hats.isEmpty }
         _ = try await home("hats-older-home")
         _ = try waitForHats("no hats from a computer without the row") { !$0.on && $0.hats.isEmpty }
+        // The message box keeps its focus from the card's part, and while it does Done stands in Settings' place.
+        let done = app.navigationBars.buttons["dismiss-phone-keyboard"]
+        if done.exists { tapOnPhone(done, repeatDiscarded: false) }
+        XCTAssertTrue(settingsButton.waitForPresence(timeout: 20), app.debugDescription)
         // Its Keyboard page says to update that computer, and offers no switch that would change nothing.
-        tapOnPhone(app.buttons["phone-settings"], repeatDiscarded: false)
+        tapOnPhone(settingsButton, repeatDiscarded: false)
         let keyboard = app.buttons["phone-settings-keyboard"]
         XCTAssertTrue(keyboard.waitForPresence(timeout: 20), app.debugDescription)
         tapOnPhone(keyboard, repeatDiscarded: false)

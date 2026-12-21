@@ -198,6 +198,19 @@ extension View {
         background(PhoneHatFollowMarker(enabled: enabled, press: press).allowsHitTesting(false))
     }
 
+    /// Lets follow press each segment of a segmented control (`PhoneHatTargets`), whose segments the control draws the
+    /// same width side by side, in `items`' order.
+    func phoneHatFollowsSegments<Item: Hashable>(_ items: [Item], _ press: @escaping (Item) -> Void) -> some View {
+        background {
+            HStack(spacing: 0) {
+                ForEach(items, id: \.self) { item in
+                    Color.clear.frame(maxWidth: .infinity, maxHeight: .infinity).phoneHatFollows { press(item) }
+                }
+            }
+            .allowsHitTesting(false)
+        }
+    }
+
     /// Marks a message box, which hat mode's chuck, change and bring write into (`PhoneHatsBoxes`).
     func phoneHatMessageBox() -> some View {
         background(PhoneHatBoxMarker().allowsHitTesting(false))

@@ -248,7 +248,7 @@ The keys, the status line and its legend are the desktop's (`hatModeStep`, `hatL
 Hat mode keeps the hats it starts over while the frame stays still; started while none is placed, as just after the frame moved, or when the frame moves under it, as when a hardware key hides the on-screen keyboard, it waits for the next reading and holds the keys typed meanwhile, as the desktop holds them for a fresh read.
 Take, point and copy select the word when it is in a text field and otherwise light its box for a moment, saying the text cannot be selected (`hatsPhoneOnlyLit`); copy writes the clipboard.
 Chuck, change and bring write only in a message box marked with `.phoneHatMessageBox()`: the composer, a card's reply and a task's steer box.
-Follow presses a control marked with `.phoneHatFollows(when:)`, which a card's choices and its Done carry, and refuses in words where no marked control is under the hat.
+Follow presses a control marked with `.phoneHatFollows(when:)`, which a card's choices and its Done carry, and each segment of the tab strip and the sidebar's picker (`.phoneHatFollowsSegments`), and refuses in words where no marked control is under the hat.
 Without a hardware keyboard hats still show, and nothing on screen starts hat mode.
 
 ## Tests

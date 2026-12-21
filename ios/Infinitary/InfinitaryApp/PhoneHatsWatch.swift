@@ -4,7 +4,8 @@ import UIKit.UIGestureRecognizerSubclass
 /// When the frame changes, so the hats are read again over what is in frame (docs/hats.md, "On the iPhone"): a finger
 /// lifting once every scroller has come to rest, the keyboard or a text box changing, the app coming back, and a
 /// look every moment at a small picture of the window, which catches a new card, a tab, a sheet or a list that
-/// changed on its own.
+/// changed on its own. The keyboard says it is about to move before the frame moves (`moving`), so no hat outlives
+/// the place its word left.
 @MainActor final class PhoneHatsWatch {
     /// How often the small picture is compared with the one the last reading saw.
     static let lookEvery: Duration = .milliseconds(1500)
@@ -12,16 +13,19 @@ import UIKit.UIGestureRecognizerSubclass
     private weak var window: UIWindow?
     private let changed: () -> Void
     private let touched: () -> Void
+    private let moving: () -> Void
     private let settled: () -> Void
     private var recognizer: Touches?
     private var watches: [NSObjectProtocol] = []
     private var looking: Task<Void, Never>?
     private var resting: Task<Void, Never>?
 
-    init(window: UIWindow, changed: @escaping () -> Void, touched: @escaping () -> Void, settled: @escaping () -> Void) {
+    init(window: UIWindow, changed: @escaping () -> Void, touched: @escaping () -> Void, moving: @escaping () -> Void,
+         settled: @escaping () -> Void) {
         self.window = window
         self.changed = changed
         self.touched = touched
+        self.moving = moving
         self.settled = settled
         let touches = Touches { [weak self] down in self?.finger(down) }
         window.addGestureRecognizer(touches)
@@ -32,6 +36,15 @@ import UIKit.UIGestureRecognizerSubclass
                      UIApplication.didBecomeActiveNotification] {
             watches.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main, using: soon))
         }
+        // A hardware key can put the on-screen keyboard away between two keys of a hat, and the frame then moves before
+        // its did-hide or the next look; the will-change comes first, before the frame moves.
+        watches.append(NotificationCenter.default.addObserver(forName: UIResponder.keyboardWillChangeFrameNotification,
+                                                              object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.moving()
+                self?.settleSoon()
+            }
+        })
         looking = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: Self.lookEvery)

@@ -246,6 +246,7 @@ While a finger is down the hats are taken away, so none is left over a word that
 Hat mode starts from ⌃⌘H and Show or hide hats is ⌃⌥H, as on a Mac; both are key commands on the scene (`PhoneHatsKeys.swift`), and hat mode's keys are registered only while it is on, ahead of the text box under them.
 The keys, the status line and its legend are the desktop's (`hatModeStep`, `hatLegend`).
 Hat mode keeps the hats it starts over while the frame stays still; started while none is placed, as just after the frame moved, or when the frame moves under it, as when a hardware key hides the on-screen keyboard, it waits for the next reading and holds the keys typed meanwhile, as the desktop holds them for a fresh read.
+The keyboard's will-change notice takes the hats away before the frame moves and drops a reading already under way, so a key typed as the on-screen keyboard goes waits for the hats placed over the moved frame instead of acting where its word was.
 Take, point and copy select the word when it is in a text field and otherwise light its box for a moment, saying the text cannot be selected (`hatsPhoneOnlyLit`); copy writes the clipboard.
 Over a card body's own words, take selects the word in the card's page through the page's hats bridge (`phoneCard.hat` in `ios/Infinitary/CardRuntime/cardHost.ts`), which finds the word the phone read where its hat sits, and the body then holds focus, so ⌘C copies it.
 Chuck, change and bring write only in a message box marked with `.phoneHatMessageBox()`: the composer, a card's reply and a task's steer box.

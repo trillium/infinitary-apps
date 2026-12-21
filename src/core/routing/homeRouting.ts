@@ -12,7 +12,7 @@ import type { DeviceSignIns } from "../devices/deviceSignIns";
 import type { OpenProjects } from "../forge/openProjects";
 import type { ServedModels } from "../models/servedModels";
 import type { ServedStartersReader } from "../models/servedStarters";
-import type { Ticker } from "../orchestrator/ticker";
+import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
 import type { AccountVault } from "../pi/accountVault";
 import { createModelCapabilityLookup } from "../pi/modelCapability";
 import type { PiAuthService } from "../pi/piAuth";
@@ -25,7 +25,12 @@ import type { SettingsStore } from "../storage/settingsStore";
 import type { AccountSelector, AccountSelectorOptions } from "./accountRouter";
 import { accountUseWhenSource } from "./accountUseWhenSource";
 import { computerBoardModels, computerServedSpeed } from "./computerPool";
-import { createFableAccount, type FableAccount } from "./fableAccount";
+import {
+  createFableAccount,
+  type FableAccount,
+  registerFableSwap,
+  vaultLogins,
+} from "./fableAccount";
 import { vaultHeldModels } from "./heldModels";
 import { ModelRules } from "./modelRules";
 import { ModelSlots } from "./modelSlots";
@@ -262,17 +267,19 @@ export function startHomeRouting(options: {
     options.tasks,
     options.accountOf,
   );
+  const logins = vaultLogins(vault);
   const fable = createFableAccount({
     settings,
     home: {
       list: () => vault.list(),
-      signedInAs: (accountId) => vault.signedInAs(accountId),
+      signedInAs: logins.signedInAs,
       readings: () => quota.latest()?.providers ?? [],
     },
     computers: () => computerSignIns.view?.() ?? [],
     now: ticker.now,
     note: (fact) => options.fableNote?.(fact),
   });
+  registerFableSwap({ ticker, period: TICK_PERIOD_MS, fable });
   const recommendation = new RecommendationTool({
     setting: () => settings.recommendationTool(),
     now: ticker.now,

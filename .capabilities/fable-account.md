@@ -15,7 +15,7 @@ The captain plans on Fable and builds on other models with two Claude subscripti
 
 ## Where it lives
 
-src/shared/fableAccount.ts (setting, rule, weekly step), src/core/routing/fableAccount.ts (logins across computers, the clock step and the change), src/core/routing (accountRouter.ts `fableAllows`, `fableAllowsTask`, `servesRules`, `candidatesFor`, `crewAccount`; computerPool.ts `PoolChoice.servesModel`; homeRouting.ts), src/core/computers/accountChoice.ts, src/core/pi/accountVault.ts (`signedInAs`, `heldModelIds`), src/core/storage/settingsStore.ts (`fableAccount`), src/shared/channels/signIns.ts (`inf:accounts:fable`, `inf:accounts:fable:read`), src/shared/accountUseWhenActions.ts (`fable-account`), src/renderer/src/settings/FableAccountRow.tsx, docs/use-when.md ("The Fable account")
+src/shared/fableAccount.ts (setting, rule, weekly step), src/core/routing/fableAccount.ts (logins across computers, the home's own logins `vaultLogins`, the clock step and the change), src/core/routing (accountRouter.ts `AccountLogins`, `fableAllows`, `fableAllowsTask`, `servesRules`, `candidatesFor`, `crewAccount`; computerPool.ts `PoolChoice.servesModel`; homeRouting.ts), src/core/computers/accountChoice.ts (`ReportedAccounts.logins`), src/core/storage/settingsStore.ts (`fableAccount`), src/shared/channels/signIns.ts (`inf:accounts:fable`, `inf:accounts:fable:read`), src/shared/accountUseWhenActions.ts (`fable-account`), src/renderer/src/settings/FableAccountRow.tsx, docs/use-when.md ("The Fable account")
 
 ## Checked against upstream
 

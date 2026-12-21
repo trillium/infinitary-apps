@@ -13,7 +13,9 @@ import { type Said, said } from "@shared/i18n/said";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import type { QuotaProviderView } from "@shared/quota";
 import type { ComputerSignIns } from "@shared/signIns";
+import type { AccountVault } from "../pi/accountVault";
 import { allowanceRowProviderOf } from "../quota/catalog";
+import type { AccountLogins } from "./accountRouter";
 
 /**
  * The Fable account at the home (docs/use-when.md, "The Fable account"):
@@ -29,6 +31,27 @@ export type FableHome = {
   signedInAs(accountId: string): string | undefined;
   readings(): readonly QuotaProviderView[];
 };
+
+/**
+ * The home's own accounts' logins and held models (`AccountLogins`): the
+ * email its client named or its setup token's login, else its label.
+ */
+export function vaultLogins(
+  vault: Pick<AccountVault, "get" | "identitySync" | "setupTokens" | "modelHolds">,
+): AccountLogins {
+  return {
+    signedInAs: (accountId) => {
+      const account = vault.get(accountId);
+      if (!account) return undefined;
+      return loginKey({
+        identity: vault.identitySync(accountId),
+        tokenLogin: vault.setupTokens.rowFacts(accountId).tokenLogin?.login,
+        label: account.label,
+      });
+    },
+    heldModelIds: (accountId) => vault.modelHolds.standing(accountId).map((hold) => hold.model),
+  };
+}
 
 /** Each computer that runs work, as it last said its sign-ins. */
 export type FableComputers = () => readonly { signIns?: ComputerSignIns | null | undefined }[];

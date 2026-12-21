@@ -71,13 +71,14 @@ export type AccountPool = {
    * reading still shows room.
    */
   heldSpent?(accountId: string): boolean;
-  /**
-   * The login the account is signed in as, comparable across computers
-   * (`loginKey`), for the Fable account rule; undefined when unknown.
-   */
-  signedInAs?(accountId: string): string | undefined;
+};
+
+/** What the Fable account rule reads of one computer's accounts (docs/use-when.md, "The Fable account"). */
+export type AccountLogins = {
+  /** The login the account is signed in as, comparable across computers (`loginKey`); undefined when unknown. */
+  signedInAs(accountId: string): string | undefined;
   /** The models a spent allowance holds on the account now, by id (`ModelHoldBook.standing`). */
-  heldModelIds?(accountId: string): readonly string[];
+  heldModelIds(accountId: string): readonly string[];
 };
 
 /**
@@ -163,6 +164,8 @@ export type AccountSelectorOptions = {
    * fewer than two logins, when every account serves every model it lists.
    */
   fable?: () => string | undefined;
+  /** Each account's login and held models, which the Fable account rule reads. */
+  logins?: AccountLogins;
 };
 
 export class AccountSelector {
@@ -583,7 +586,7 @@ export class AccountSelector {
       return true;
     const holder = this.options.fable?.();
     if (!holder) return true;
-    const login = this.options.pool.signedInAs?.(accountId);
+    const login = this.options.logins?.signedInAs(accountId);
     // Only the holder's own Fable allowance is read, and only for a model that is not Fable.
     const spent = login === holder && !isFableModel(model) && this.fableSpent(accountId, readings);
     return fableAllows(holder, login, model, spent);
@@ -595,7 +598,7 @@ export class AccountSelector {
    * with its reset still ahead.
    */
   private fableSpent(accountId: string, readings?: readonly QuotaProviderView[]): boolean {
-    if (this.options.pool.heldModelIds?.(accountId).some(isFableModel)) return true;
+    if (this.options.logins?.heldModelIds(accountId).some(isFableModel)) return true;
     const quotaId = allowanceRowProviderOf(CLAUDE_PROVIDER_ID);
     const row = (readings ?? this.options.quota.latest()?.providers)?.find(
       (reading) => reading.accountId === accountId && reading.provider === quotaId,
@@ -633,7 +636,7 @@ export class AccountSelector {
           rows
             .filter((row) => row.accountId === account.id)
             .map((row) => [row.provider, spentScopes(row, now)]),
-          pool.signedInAs?.(account.id) ?? null,
+          this.options.logins?.signedInAs(account.id) ?? null,
           account.providerId === CLAUDE_PROVIDER_ID ? this.fableSpent(account.id) : null,
         ]),
       this.options.accountModels?.() ?? null,

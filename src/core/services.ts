@@ -76,7 +76,7 @@ import { startHomeCrew } from "./orchestrator/homeCrew";
 import { startHomeFirstmate } from "./orchestrator/homeFirstmate";
 import { LocalOrchestratorService } from "./orchestrator/localOrchestrator";
 import { OfferAnswers } from "./orchestrator/offerAnswers";
-import { printSlowPass, TICK_PERIOD_MS, Ticker, tickPeriodFor } from "./orchestrator/ticker";
+import { printSlowPass, Ticker, tickPeriodFor } from "./orchestrator/ticker";
 import type { TypedWake } from "./orchestrator/wakes";
 import { initOverflowDir } from "./overflow";
 import { appPathsFor } from "./paths";
@@ -114,7 +114,6 @@ import { startHomeCredits } from "./quota/homeCredits";
 import { claudeLoginFoldersOf, startHomeQuota } from "./quota/homeQuota";
 import { RecordReader } from "./recordReads/recordReader";
 import { restClock } from "./restClock";
-import { registerFableSwap } from "./routing/fableAccount";
 import { startHomeRouting } from "./routing/homeRouting";
 import { PlacedWorkScores } from "./routing/placedWork";
 import { startHomeRunbooks } from "./runbooks/homeRunbooks";
@@ -416,7 +415,7 @@ export async function createServices(
   let awakeBackgroundMoved: () => void = () => {};
   // Every event broadcast passes one seam (eventSeam.ts).
   const eventSeam = createEventSeam({ tasks, activity, sharing, crewLive, emit });
-  const broadcastEvent = eventSeam.broadcastEvent;
+  const { broadcastEvent, noteSaid } = eventSeam;
   const modelLabel = (model: string) => slots.nameOf(parseOfferingKey(model));
   // The record's Activity, timeline and transcripts read what each crewmate did from its kept sessions.
   const crewRecords = startHomeCrewRecords({ paths, vault, tasks, cards: cardStore, modelLabel });
@@ -542,7 +541,7 @@ export async function createServices(
     // A resume or pick on a computer that runs work narrows its last report once per run of reads.
     readFacts: (read) => tasks.readProjection(read),
     ticker,
-    fableNote: (fact) => broadcastEvent({ type: "firstmate_note", ...saidLine(fact) }),
+    fableNote: noteSaid,
   });
   const { availableModels, slots, routableModels, router } = homeRouting;
   piBackend.custom.keep = (p, ids) =>
@@ -1535,8 +1534,6 @@ export async function createServices(
     settings,
     ...(tokenDir ? { adoptTokens: adoptTokenAccounts } : {}),
   });
-  // The Fable account chooses its Claude login and swaps it each week (docs/use-when.md).
-  registerFableSwap({ ticker, period: TICK_PERIOD_MS, fable: homeRouting.fable });
   workComputers = () => deviceSignIns.deviceIds().map((deviceId) => computerPort.at(deviceId));
   imageSignIns = (machineId) => computerPort.atMachine(machineId).signIns.now();
   firstmate.startDeliveryAtBoot();

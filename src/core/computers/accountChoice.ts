@@ -58,7 +58,7 @@ export class SelectionMarks {
 
 /** What a computer's selector reads of its facts, besides the accounts. */
 export type ReportedAccounts = AccountPool &
-  Pick<AccountSelectorOptions, "quota" | "accountModels">;
+  Pick<AccountSelectorOptions, "quota" | "accountModels" | "logins">;
 
 /**
  * One computer's accounts as the selector reads them, from its account
@@ -107,20 +107,22 @@ export function reportedAccountPool(
       const account = row(accountId);
       return account !== undefined && standingCutOff(account, now())?.class === "no_headroom";
     },
-    signedInAs: (accountId) => {
-      const account = row(accountId);
-      return account
-        ? loginKey({
-            identity: account.identity,
-            tokenLogin: account.tokenLogin?.login,
-            label: account.label,
-          })
-        : undefined;
+    logins: {
+      signedInAs: (accountId) => {
+        const account = row(accountId);
+        return account
+          ? loginKey({
+              identity: account.identity,
+              tokenLogin: account.tokenLogin?.login,
+              label: account.label,
+            })
+          : undefined;
+      },
+      heldModelIds: (accountId) =>
+        (row(accountId)?.modelHolds ?? [])
+          .filter((hold) => hold.resetsAt > now())
+          .map((hold) => hold.model),
     },
-    heldModelIds: (accountId) =>
-      (row(accountId)?.modelHolds ?? [])
-        .filter((hold) => hold.resetsAt > now())
-        .map((hold) => hold.model),
     markSelected: (accountId) => marks.mark(accountKeyOn(deviceId, accountId)),
     limitedToSync: (accountId) => row(accountId)?.useOn,
     quota: { latest: () => readingNow(facts()?.quota, now()) },
@@ -251,7 +253,7 @@ export class AccountSelectors {
    * as what an Automatic placement just asked of it.
    */
   over(deviceId: string | null, facts: () => AccountFacts | null | undefined): AccountSelector {
-    const { quota, accountModels, ...pool } = reportedAccountPool(
+    const { quota, accountModels, logins, ...pool } = reportedAccountPool(
       deviceId,
       facts,
       this.options.marks,
@@ -268,6 +270,7 @@ export class AccountSelectors {
       // The work running there charges this computer's own reading, which the
       // home observes as each computer says its sign-ins.
       ...(placedWork && deviceId !== null ? { placedSource: deviceId } : {}),
+      ...(logins ? { logins } : {}),
       // The first mate never runs on a computer that runs work.
       flagshipAccountId:
         deviceId === null ? (this.options.flagshipAccountId ?? (() => null)) : () => null,

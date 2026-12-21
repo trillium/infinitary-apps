@@ -1,4 +1,5 @@
 import type { AccountView } from "@shared/accounts";
+import { ACTIONS } from "@shared/actions";
 import { type Said, said } from "@shared/i18n/said";
 import type { QuotaProviderView, QuotaSnapshotView } from "@shared/quota";
 import type { ComputerSignIns } from "@shared/signIns";
@@ -65,26 +66,24 @@ const snapshotOf = (providers: QuotaProviderView[]): QuotaSnapshotView => ({
 });
 
 /** This Mac's two Claude accounts, each signed in to its own login. */
+const ACCOUNTS = [
+  { id: "acct_plans", login: PLANS },
+  { id: "acct_builds", login: BUILDS },
+];
+
 function claudePool(connected: Record<string, boolean> = {}): AccountPool {
-  const accounts = [
-    { id: "acct_plans", login: PLANS },
-    { id: "acct_builds", login: BUILDS },
-  ];
   return {
     list: (providerId) =>
-      accounts
-        .filter(() => providerId === undefined || providerId === CLAUDE)
-        .map((account) => ({
-          id: account.id,
-          providerId: CLAUDE,
-          label: account.login,
-          enabled: true,
-        })),
+      ACCOUNTS.filter(() => providerId === undefined || providerId === CLAUDE).map((account) => ({
+        id: account.id,
+        providerId: CLAUDE,
+        label: account.login,
+        enabled: true,
+      })),
     pinnedAccount: () => undefined,
     connectedSync: (accountId) => connected[accountId],
     withheldReason: () => undefined,
     markSelected: () => {},
-    signedInAs: (accountId) => accounts.find((account) => account.id === accountId)?.login,
   };
 }
 
@@ -101,6 +100,10 @@ function claudeSelector(options: {
     decisions: options.decisions ?? new DecisionStore(openInMemoryDatabase()),
     now: () => NOW,
     fable: options.holder,
+    logins: {
+      signedInAs: (accountId) => ACCOUNTS.find((account) => account.id === accountId)?.login,
+      heldModelIds: () => [],
+    },
   });
 }
 
@@ -335,5 +338,47 @@ describe("the weekly swap at the home", () => {
     expect(fable.change({ on: false })).toEqual({ ok: true, on: false, logins: [BUILDS, PLANS] });
     expect(fable.change({ on: true }).holder).toBe(PLANS);
     expect(fable.change({ swap: true }).holder).toBe(BUILDS);
+  });
+});
+
+// Intent: the captain's ask (FORK-918) for a Fable account behind a setting that is on by
+// default, which the first mate sets through its action line as Settings does.
+describe("the first mate's fable-account action", () => {
+  const line = ACTIONS["fable-account"];
+
+  it("asks for the change it names and says the rule the answer gives back", () => {
+    const settings = new SettingsStore(openInMemoryDatabase());
+    const fable = createFableAccount({
+      settings,
+      home: {
+        list: () => [
+          { id: "acct_plans", providerId: CLAUDE, label: PLANS, enabled: true },
+          { id: "acct_builds", providerId: CLAUDE, label: BUILDS, enabled: true },
+        ],
+        signedInAs: (accountId) => (accountId === "acct_plans" ? PLANS : BUILDS),
+        readings: () => [],
+      },
+      computers: () => [],
+      now: () => NOW,
+      note: () => {},
+    });
+    const act = (value: object) => {
+      const parsed = line.value.parse(value) as Record<string, unknown>;
+      const request = line.toRequest(parsed, fable.view(), (path) => path);
+      const [change] = request as [Parameters<typeof fable.change>[0]];
+      return line.done(line.trailOf?.(request, fable.change(change), undefined) ?? {});
+    };
+    expect(line.readValue(fable.view())).toEqual({ on: true, logins: [BUILDS, PLANS] });
+    expect(act({ change: { on: false } })).toBe("the Fable account is off");
+    expect(settings.fableAccount()).toEqual({ on: false });
+    expect(act({ change: { on: true } })).toBe(`${BUILDS} holds Fable`);
+    expect(act({ change: { login: PLANS } })).toBe(`${PLANS} holds Fable`);
+    expect(line.readValue(fable.view())).toEqual({
+      on: true,
+      holder: PLANS,
+      nextSwapAt: NOW + WEEK,
+      logins: [BUILDS, PLANS],
+    });
+    expect(() => line.value.parse({ change: { login: "" } })).toThrow();
   });
 });

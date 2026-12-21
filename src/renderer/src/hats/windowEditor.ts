@@ -462,7 +462,7 @@ abstract class WindowEditorBase implements EditableTextEditor {
   }
 }
 
-/** The read-only text of the page as one document, with offsets that belong to each line's own slot. */
+/** The read-only text of the page, or of one named block of code in it, as a document with offsets that belong to each line's own slot. */
 export class WindowDocument implements TextDocument {
   readonly uri: URI;
   readonly filename: string;
@@ -535,8 +535,9 @@ export class WindowDocument implements TextDocument {
 }
 
 /**
- * The window's read-only text, which no text box holds, as one text editor
- * Cursorless's engine runs commands on (docs/talon-door.md). Selecting,
+ * The window's read-only text, which no text box holds, as the text editors
+ * Cursorless's engine runs commands on (docs/talon-door.md): the page's
+ * prose, and each named block of code as one of its own. Selecting,
  * scrolling and copying work on the window's own text a hat names, and copying
  * works on a card page's words too, which its own page selects, scrolls to,
  * follows and, in a text box, edits; every other edit refuses in words, since

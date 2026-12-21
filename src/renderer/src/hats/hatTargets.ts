@@ -348,6 +348,15 @@ function unitOf(element: Element, memo: Map<Element, boolean>): Element {
 
 /** The block of code a unit is in, named by the language of its `pre` or its `code`: a class such as `language-ts` or a `data-language`. */
 export function codeBlockOf(unit: Element): HatCode | null {
+  // A crewmate's edit diff: its added and unchanged rows are the file's lines in the language its path names, and its removed rows stay plain text outside the file.
+  const diff = unit.closest("[data-crew-diff]");
+  if (diff) {
+    const kind = unit.closest("[data-diff]")?.getAttribute("data-diff");
+    const language = codeLanguageOf([diff.getAttribute("data-language") ?? ""]);
+    return language && (kind === "added" || kind === "context")
+      ? { block: ownerOf(diff, -1), language }
+      : null;
+  }
   const pre = unit.closest("pre");
   if (!pre) return null;
   const code = pre.querySelector("code");

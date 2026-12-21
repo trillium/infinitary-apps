@@ -183,4 +183,21 @@ describe("hats written down from Cursorless's documented rules", () => {
     );
     expect(byLine).toEqual({ 0: "default a", 1: "default b" });
   });
+
+  /** Intent (FORK-61 review, FORK-25 part code-scopes): a block of code ranks by distance down the window beside its prose, as it did when its lines were the page's. */
+  it("gives a block of code near the cursor a hat before far prose, when the window has more words than hats", () => {
+    forgetHats();
+    const block = {};
+    const lines = linesOf(Array.from({ length: 8 }, () => "a"));
+    const last = lines[7];
+    if (last) last.code = { block, language: "typescript" };
+    // Six hats take a letter; the cursor sits on the last prose line, the code line is one line away, and the two farthest prose lines stay bare.
+    const hats = allocateOver(lines, DEFAULT_HATS, { x: 0, y: 120 });
+    const hatted = hats
+      .map((hat) =>
+        hat.token.editor.id.startsWith("code") ? "code" : `page ${hat.token.range.start.line}`,
+      )
+      .sort();
+    expect(hatted).toEqual(["code", "page 2", "page 3", "page 4", "page 5", "page 6"]);
+  });
 });

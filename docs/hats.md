@@ -112,15 +112,17 @@ A secret field is never read, placed or edited, and a card's page cannot learn m
 
 ## Code scopes
 
-A block of code is a file in its language, so Cursorless's language scopes ("function", "class", "key" and the rest) work on it as in VS Code.
+A block of code is a file in its language, so Cursorless's language scopes ("function", "class", "key" and the others whose queries read one syntax tree) work on it as in VS Code; "pair" and the comma-separated item scopes misplace on window text (FORK-959).
+The file holds only the lines in view, as everything in view is what wears a hat, so a function partly scrolled out is taken and copied in part.
 The window and a card's bridge name a block by its `pre`: the language comes from a `language-ts` or `lang-py` class or a `data-language` on the `pre` or its `code`, read by `codeLanguageOf` (`src/shared/codeLanguages.ts`, which also lists the 13 language ids and the grammar each uses: TypeScript, TSX, JavaScript, JSX, Python, JSON, JSON with comments, CSS, HTML, shell, YAML, Go and Rust).
 A block that names no such language stays plain text in the page's editor, where only the scopes that read text alone work.
-`editorsOf` (`hatAllocator.ts`) makes each named block an editor of its own (`windowEditor.ts`, `code:<n>`, stable while the page changes), so its lines are the file the grammar parses and its hats rank beside the page's.
+`editorsOf` (`hatAllocator.ts`) makes each named block an editor of its own (`windowEditor.ts`, `code:<n>`, stable while the page changes), so its lines are the file the grammar parses, and its words rank by distance down the window's text beside the page's, as the page's lines did before a block was an editor (`sharedRanking`).
+A crewmate's Edit diff is a block too, when its path names a language: its added and unchanged rows are the file, and its removed rows stay plain text outside it.
 A card page's blocks arrive as the `code` pair (block id, language) on each `hats-lines` line (`frameHatsScript.ts`); a line's blank neighbours are not read, so the parsed file has no blank lines.
-Before each command, `loadCodeLanguages` (`commandServer/engineHost.ts`) reads the grammar and Cursorless's own queries for each language in view, and only then does the engine ask for a scope.
+While a block is in view, `loadCodeLanguages` (`commandServer/engineHost.ts`) reads the grammar and Cursorless's own queries for each language in view, and only then does the engine ask for a scope.
 The grammars are `@cursorless/tree-sitter-wasms`' files and the parser is web-tree-sitter's, both bundled by the build (`commandServer/windowTreeSitter.ts`) and read from the app, never fetched from outside; the window's policy already allows WebAssembly (`wasm-unsafe-eval`, `docs/architecture.md`, section 4), so the policy is unchanged.
 The queries are Cursorless's, copied for those ids at the pinned commit into `src/renderer/src/cursorless/queries/` (`README.md` there), and each loads when its language is first met.
-Together they add about 8.3 MB to the app: 8.07 MB of grammars, 0.21 MB for the parser's wasm and 0.12 MB of queries, with 0.16 MB of the parser's script in the engine's chunk that loads only once the switch is on.
+The grammars, parser wasm and queries are built into the renderer's assets and are the app's only addition; the package that holds the grammars is a build-time input, so the packaged app carries no second copy.
 A take that runs over several lines of a card's block selects them as one, inside that block only: `hats-act` carries the later line (`lineEnd`, `endTo`, `endWord`), and the page refuses it, in words, when either end moved or the later line is in another block or in prose.
 Code is read-only, so scopes select, copy and flash there and the edits stay refused in words.
 

@@ -44,6 +44,18 @@ test("the block is an editor of its own language and the prose stays in the page
   expect(editors?.page?.document.getText()).toBe("Prose around it.");
 });
 
+/** Intent (FORK-61 review of FORK-25 part code-scopes, which names diffs): a crewmate's edit diff is a file in its path's language, made of its added and unchanged rows. */
+test("an edit diff is an editor of its path's language, and its removed rows stay out of the file", () => {
+  mount(
+    `<p>Prose around it.</p><div data-crew-diff="" data-language="typescript"><div data-diff="context">function add(a) {</div><div data-diff="removed">  return a;</div><div data-diff="added">  return a + 1;</div><div data-diff="context">}</div></div>`,
+  );
+  drawHats();
+  const editors = latestPlacement()?.editors;
+  expect(editors?.code?.map((editor) => editor.document.languageId)).toEqual(["typescript"]);
+  expect(editors?.code?.[0]?.document.getText()).toBe("function add(a) {\n  return a + 1;\n}");
+  expect(editors?.page?.document.getText()).toContain("return a;");
+});
+
 test("a block that names no bundled language stays plain text, where language scopes find nothing", async () => {
   mount(`<pre class="language-cobol"><code>${FUNCTION}</code></pre>`);
   drawHats();

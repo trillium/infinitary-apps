@@ -10,6 +10,7 @@ import {
   type TextDocumentChangeEvent,
   type TextEditor,
 } from "../cursorless/lib-common/index";
+import type { SharedRanking } from "../cursorless/lib-engine/util/allocateHats/getRankedTokens";
 import { type CardBoxes, cardRectsNow } from "./frameActs";
 import {
   BoxEditor,
@@ -32,6 +33,8 @@ export type WindowEditors = {
   boxes: readonly BoxEditor[];
   /** The editor the hats were ranked from. */
   nearest: TextEditor;
+  /** Set when blocks of code stand beside prose: the editors whose words rank as one list. */
+  sharedRanking?: SharedRanking;
 };
 
 /**

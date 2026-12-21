@@ -147,6 +147,15 @@
   white-space: pre-wrap;
   color: var(--fg-3);
 }
+.fm-crew-diff > [data-diff="added"]::before {
+  content: "+ ";
+}
+.fm-crew-diff > [data-diff="removed"]::before {
+  content: "- ";
+}
+.fm-crew-diff > [data-diff="context"]::before {
+  content: "  ";
+}
 .fm-crew-diff > [data-diff="added"] {
   color: var(--ok);
   background: var(--ok-dim);

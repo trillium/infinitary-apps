@@ -3,6 +3,7 @@ import {
   HatStability,
   Range,
   type TextEditor,
+  type Token,
   type TokenHat,
 } from "../cursorless/lib-common/index";
 import { DisabledTalonSpokenForms } from "../cursorless/lib-engine/disabledComponents/DisabledTalonSpokenForms";
@@ -12,6 +13,7 @@ import {
 } from "../cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
 import { tokenize } from "../cursorless/lib-engine/tokenizer/index";
 import { allocateHats } from "../cursorless/lib-engine/util/allocateHats";
+import type { SharedRanking } from "../cursorless/lib-engine/util/allocateHats/getRankedTokens";
 import { type HatLine, type HatScan, pointIn } from "./hatTargets";
 import { BoxEditor, type EditLogEntry, SLOT_SPAN, WindowEditor } from "./windowEditor";
 import { forgetHighlights, redrawHighlights } from "./windowFlash";
@@ -282,7 +284,7 @@ const boxEditors = new WeakMap<Field, BoxEditor>();
 
 /**
  * The window's text as the editors Cursorless's allocator ranks tokens in and
- * its commands run on: the page's read-only lines as one, and each text box
+ * its commands run on: the page's read-only prose as one, each named block of code as one of its own, and each text box
  * over its whole value, a message box that holds nothing yet included, so a
  * command can write into it. A box keeps its editor while its text stays, so a
  * phrase's later commands read the document the earlier ones edited.
@@ -346,11 +348,38 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
     ? code.find((editor) => editor.id === codeEditorId(nearestLine?.code?.block ?? {}))
     : undefined;
   const nearest: TextEditor | undefined =
-    (nearestLine?.field ? boxes.find((box) => box.field === nearestLine?.field) : page) ??
-    inBlock ??
+    (nearestLine?.field
+      ? boxes.find((box) => box.field === nearestLine?.field)
+      : (inBlock ?? page)) ??
     page ??
     boxes[0];
-  return { page, code, boxes, nearest: nearest ?? new WindowEditor([], [], 0) };
+  // The page and its blocks of code are one column of text to a person, so their words rank by distance down it, as the page's lines did before a block was an editor of its own.
+  const order = new Map(readOnly.map((line, index) => [line, index]));
+  const anchor = readOnly.reduce<HatLine | undefined>(
+    (best, line) =>
+      line.inFrame || (best && distanceTo(line) >= distanceTo(best)) ? best : line,
+    undefined,
+  );
+  const reading = [...(page ? [page] : []), ...code];
+  const lineOf = (token: Token) =>
+    order.get((token.editor as WindowEditor).lines[token.range.start.line] as HatLine) ?? 0;
+  const away = anchor ? (order.get(anchor) ?? 0) : 0;
+  const sharedRanking: SharedRanking | undefined =
+    code.length > 0 && page
+      ? {
+          editors: reading,
+          compare: (a, b) =>
+            Math.abs(lineOf(a) - away) - Math.abs(lineOf(b) - away) ||
+            a.range.start.character - b.range.start.character,
+        }
+      : undefined;
+  return {
+    page,
+    code,
+    boxes,
+    nearest: nearest ?? new WindowEditor([], [], 0),
+    sharedRanking,
+  };
 }
 
 /** Editors over the lines with no hats, for a command that names text without one. */
@@ -434,6 +463,7 @@ export function allocateOver(
     hatStability: HatStability.balanced,
     activeTextEditor: editors.nearest,
     visibleTextEditors: visible,
+    sharedRanking: editors.sharedRanking,
   });
   goLive(editors);
   remember({

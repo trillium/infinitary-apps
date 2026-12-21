@@ -114,11 +114,14 @@ import UIKit
 
     // MARK: - Reading the frame
 
-    /// Reads the frame again unless it shows what the last reading saw.
+    /// Reads the frame again unless it shows what the last reading saw. A frame that moves in hat mode, as when a
+    /// hardware key hides the on-screen keyboard, would leave the kept hats beside their words, so hat mode waits for
+    /// the hats placed over it and holds the keys typed meanwhile.
     private func scanIfChanged() {
-        guard active, taking == nil || awaiting, let window else { return }
+        guard active, let window else { return }
         let thumb = PhoneHatsThumb(window)
         if let thumb, let lastThumb, !thumb.differs(from: lastThumb) { return }
+        if taking != nil { awaiting = true }
         scan()
     }
 

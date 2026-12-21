@@ -115,6 +115,8 @@ extension PhoneJourney {
         input.typeText("tie")
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == 'tie the line'"), object: input, timeout: 10), .completed,
                        "Take selected the word: \(input.value ?? "")")
+        // Typing brings the on-screen keyboard up, and a frame that moves wears no hats until a reading of it places them.
+        _ = try waitForHats("hats over the edited message box") { Set($0.hats.map(\.word)).isSuperset(of: ["tie", "line"]) }
         picture("hats-message-box")
     }
 

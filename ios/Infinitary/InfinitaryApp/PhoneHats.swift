@@ -281,7 +281,8 @@ import UIKit
             if action == "chuck", let text = box.text as NSString?, NSMaxRange(range) < text.length,
                text.character(at: NSMaxRange(range)) == 0x20 { range.length += 1 }
             PhoneHatsBoxes.select(range, in: box)
-            box.deleteBackward()
+            // A replacement takes only the range; iOS's smart delete of a selected word takes the space before it too.
+            if let selected = box.selectedTextRange { box.replace(selected, withText: "") }
         default: break
         }
     }

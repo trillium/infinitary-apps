@@ -22,4 +22,4 @@ Upstream main has no speech code on the phone.
 
 ## For the merge
 
-Keep. If upstream adds its own read-aloud, keep upstream's and drop this one.
+Keep. If upstream adds its own read-aloud, keep upstream's and drop this one. The iOS entry for the read-aloud phrases in `tests/fixtures/phone-phrase-exceptions.json` stays until the Android reader (FORK-975) lands, then goes.

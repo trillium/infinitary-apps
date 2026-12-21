@@ -1,7 +1,7 @@
 # A sent message opens the conversation
 
 - Status: kept (compared with upstream 7fdd090c2, the commit the fork carries; upstream shows only the lines above the message box)
-- Commits: `45eb52d44`
+- Commits: `45eb52d44` `4ae2a3509`
 - Upstream change: none
 
 ## What

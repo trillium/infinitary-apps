@@ -784,6 +784,7 @@ test("a snippet wrapped round a word keeps the word, and puts the cursor at its 
   const box = document.querySelector("textarea") as HTMLTextAreaElement;
   drawHats();
   const editor = boxEditor();
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: a snippet body in Cursorless's own syntax, not a template.
   await editor.insertSnippet("[${TM_SELECTED_TEXT}${1:note}]", [new Range(0, 6, 0, 10)]);
   expect(box.value).toBe("alpha [betanote] gamma");
   expect(box.selectionStart).toBe(11);
@@ -794,6 +795,7 @@ test("a snippet inserts its defaults, an escaped dollar sign whole, and a choice
   mount(`<p>page</p><textarea data-composer-field style="width:300px"></textarea>`);
   const box = document.querySelector("textarea") as HTMLTextAreaElement;
   drawHats();
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: a snippet body in Cursorless's own syntax, not a template.
   await boxEditor().insertSnippet("cost \\$5 ${1|low,high|} ${2:${3:deep}} $0", [
     new Range(0, 0, 0, 0),
   ]);
@@ -1233,6 +1235,7 @@ test("a spoken snippet insert and a snippet wrap go through the engine into the 
     [
       command({
         name: "insertSnippet",
+        // biome-ignore lint/suspicious/noTemplateCurlyInString: a snippet body in Cursorless's own syntax, not a template.
         snippetDescription: { type: "custom", body: "<${1:tag}>" },
         destination: { type: "primitive", insertionMode: "after", target: hatOn("beta") },
       }),
@@ -1248,6 +1251,7 @@ test("a spoken snippet insert and a snippet wrap go through the engine into the 
         name: "wrapWithSnippet",
         snippetDescription: {
           type: "custom",
+          // biome-ignore lint/suspicious/noTemplateCurlyInString: a snippet body in Cursorless's own syntax, not a template.
           body: "(${TM_SELECTED_TEXT})",
           variableName: "TM_SELECTED_TEXT",
         },

@@ -1141,7 +1141,7 @@ export class FrameController {
   }
 
   /** Where this frame's hat messages go: nowhere until its document is born, and never after it is gone. */
-  private hatsSend(): HatsSend | undefined {
+  hatsSend(): HatsSend | undefined {
     if (this.disposed || !this.ready || !this.documentId) return undefined;
     const document = this.documentId;
     return (message) => this.port.post({ fm: V, document, ...message } as HostMessage);
@@ -1164,12 +1164,6 @@ export class FrameController {
   /** The rectangles of `[line, from, to]` places of a read, an empty list for each the page cannot measure. */
   hatsMeasure(seq: number, at: [number, number, number][]) {
     return this.hats.measure(this.hatsSend(), seq, at);
-  }
-
-  /** Annotate on the words selected in the page now: its note box opens with the caret in it (the page's `annotate-selection`). */
-  annotateSelection(): void {
-    if (!this.ready || !this.documentId || !this.spec.onAnnotation) return;
-    this.port.post({ fm: V, type: "annotate-selection", document: this.documentId });
   }
 
   /** Acts on a word of a read; the closed word the page answered, or undefined when it did not. */

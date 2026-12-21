@@ -6,7 +6,9 @@ import { type RunWindowCommand, runCommandOn } from "./uiActionRun";
 // i18n-exempt: the answers of a Talon command, read where Talon prints them and in the hat status line
 export const ANNOTATE_UNREACHABLE =
   "Annotate reaches the words in a card's body, and that text is not in one";
+// i18n-exempt: the answers of a Talon command, read where Talon prints them and in the hat status line
 export const NO_LABEL = "That word has no label to show";
+// i18n-exempt: the answers of a Talon command, read where Talon prints them and in the hat status line
 export const PICK_A_PART = "Pick the part of the card to annotate";
 
 let runner: RunWindowCommand | null = null;
@@ -82,7 +84,7 @@ export async function annotateFrame(frame: HTMLIFrameElement | null): Promise<HT
   const cardId = frame ? annotatableCard(frame) : null;
   const controller = frame ? controllerOf(frame) : null;
   if (!frame || !cardId || !controller) throw new Error(ANNOTATE_UNREACHABLE);
-  controller.annotateSelection();
+  controller.hatsSend()?.({ type: "annotate-selection" });
   const box = await noteBox();
   if (!box) throw new Error(ANNOTATE_UNREACHABLE);
   box.focus();

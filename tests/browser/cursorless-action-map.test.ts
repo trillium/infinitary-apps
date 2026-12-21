@@ -53,7 +53,7 @@ async function withCard(
     hatsMeasure: async () => null,
     hatsReadSeq: () => 7,
     returnFocus: () => {},
-    annotateSelection: () => {
+    hatsSend: () => () => {
       asked.push("annotate");
       const pop = document.createElement("div");
       pop.className = "inf-annotation-popover";
@@ -159,7 +159,9 @@ test("a command id runs on the task under the hat, and an id that needs input is
   const run = vi.fn(async () => ({ ok: true as const }));
   const bridge = window.infinitary;
   Object.assign(window, { infinitary: { ...bridge, task: { run, pin: run } } });
-  onTestFinished(() => Object.assign(window, { infinitary: bridge }));
+  onTestFinished(() => {
+      Object.assign(window, { infinitary: bridge });
+    });
   const target = { cardId: null, taskKey: "SCR-1", taskId: "task-1" };
   await runCommandOn("action.task.drop", target, async () => ({ ran: true, message: "" }));
   expect(run).toHaveBeenCalledWith("task-1", "drop-task");

@@ -5,7 +5,7 @@ export const HATS_ANSWER_TIMEOUT_MS = 1_000;
 
 type HatsKind = "hats-lines" | "hats-placed" | "hats-acted";
 
-type HatsOut = Extract<HostMessage, { type: "hats-read" | "hats-place" | "hats-act" }>;
+type HatsOut = Extract<HostMessage, { type: "hats-read" | "hats-place" | "hats-act" | "annotate-selection" }>;
 /** Posts one hat message to the frame's page, which adds the frame's marker and document. */
 export type HatsSend = (
   message: HatsOut extends infer M

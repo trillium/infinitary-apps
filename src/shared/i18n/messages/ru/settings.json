@@ -1549,6 +1549,8 @@
   "settingsKeyboardCursorlessShowOnStartDescription": "Когда Cursorless включается, шляпы появляются сразу. Иначе они скрыты, пока вы их не покажете.",
   "settingsKeyboardCursorlessSize": "Размер шляп",
   "settingsKeyboardCursorlessSizeDescription": "Насколько шляпы крупнее или мельче обычного, в процентах.",
+  "settingsKeyboardCursorlessSummaryOff": "Шляпы Cursorless выключены",
+  "settingsKeyboardCursorlessSummaryOn": "Шляпы Cursorless включены",
   "settingsKeyboardFree": "Другие команды это сочетание не используют.",
   "settingsKeyboardHeading": "Клавиатура",
   "settingsKeyboardJobChangesInputSource": "Сочетание {key} меняет источник ввода",

@@ -178,6 +178,10 @@ import Observation
     public private(set) var crewGrouping: String?
     /// Whether the computer answers its grouping, so the phone's Appearance offers its own choice.
     public private(set) var homeGroupsCrew = false
+    /// The computer's Cursorless row (ReadOnlySession+Hats.swift); nil until read and while the computer does not
+    /// list `hats-settings`, which `homeKeepsHats` says.
+    public internal(set) var hats: PhoneJSON?
+    public private(set) var homeKeepsHats = false
     /// Whether the computer counts a saved interval rule's preview from that rule's own next run when the phone names
     /// the rule beside its schedule (`automation-preview-rule`); a computer without it refuses the rule's id.
     public private(set) var homePreviewsRule = false
@@ -854,7 +858,7 @@ import Observation
         PhoneContract.cardAnswerSkipped, PhoneContract.cardDrafts, PhoneContract.settingsCurrent,
         PhoneContract.choiceAttachments, PhoneContract.cardAnsweredByCrewmate, PhoneContract.catchUpShown,
         PhoneContract.removalNotice,
-        PhoneContract.crewGrouping, PhoneContract.crewGroupingNone, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
+        PhoneContract.crewGrouping, PhoneContract.crewGroupingNone, PhoneContract.hatsSettings, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
         PhoneContract.sentFiles, PhoneContract.planStepsInBody, PhoneContract.projectFileRules,
         PhoneContract.integrationUseOn,
         PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails,
@@ -1339,6 +1343,8 @@ import Observation
             homeGroupsCrew = homeChanges.contains(PhoneContract.crewGrouping)
             homePreviewsRule = homeChanges.contains(PhoneContract.automationPreviewRule)
             if !homeGroupsCrew { crewGrouping = nil }
+            homeKeepsHats = homeChanges.contains(PhoneContract.hatsSettings)
+            if !homeKeepsHats { hats = nil }
             homeWorksOutOwnThemes = homeChanges.contains(PhoneContract.ownThemesWorked)
             homeTakesPushes = homeChanges.contains(PhoneContract.phonePush)
             homeTakesReports = homeChanges.contains(PhoneContract.outputReport)
@@ -1485,6 +1491,7 @@ import Observation
                let look = (frame["payload"] as? [String: Any])?["appearance"] as? [String: Any] {
                 crewGrouping = look["crewGrouping"] as? String ?? "computer"
             }
+            if homeKeepsHats, frame["channel"] as? String == "inf:settings:hats" { heardHats(frame["payload"]) }
             // Saving, changing or removing an own theme changes the look; a replay ends in the welcome's own read.
             if !replayed, homeWorksOutOwnThemes, frame["channel"] as? String == "inf:shell:preferences" {
                 Task { [weak self] in try? await self?.readOwnThemes() }
@@ -1619,7 +1626,7 @@ import Observation
         if reached { reachRoute() }
         contact = "in-reach"
         if missed { missed = false; returns += 1 }
-        if reached { reaches += 1; onSecretsChanged?(); wakeReachWaiters(); handUsage(); giveAddress(); onReached?(); readDrafts(); readCrewGrouping(); screens.welcome()
+        if reached { reaches += 1; onSecretsChanged?(); wakeReachWaiters(); handUsage(); giveAddress(); onReached?(); readDrafts(); readCrewGrouping(); readHats(); screens.welcome()
             if resyncOnReach { resyncOnReach = false; onPanelResync?(); for page in readPages.values { page.resync() } }
             conversationReadable = true; readStrip()
             if let id = openOnReach { openOnReach = nil; openCard(id) }

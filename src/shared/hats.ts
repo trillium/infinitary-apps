@@ -354,3 +354,44 @@ export function hatKeyOf(press: {
       : null;
   return { kind: "char", char: press.key };
 }
+
+/** Hat mode as the keys left it: the action they chose and the hat keys typed so far. */
+export type HatTaking = { action: HatAction; typed: string };
+
+/** What one press does in hat mode (docs/hats.md, "Hat mode"). */
+export type HatModeStep<Hat extends NamedHat> =
+  | { kind: "leave" }
+  | { kind: "wait"; taking: HatTaking }
+  | { kind: "none"; keys: string; taking: HatTaking }
+  | { kind: "hat"; hat: Hat; action: HatAction }
+  | { kind: "ignore" };
+
+/**
+ * One press in hat mode, on any screen: Escape leaves, Backspace takes back a
+ * key, ⌃ with an action's letter before any hat key chooses the action, and
+ * the hat keys name a hat, wait for more, or name none and start again.
+ */
+export function hatModeStep<Hat extends NamedHat>(
+  taking: HatTaking,
+  press: Parameters<typeof hatKeyOf>[0],
+  hats: readonly Hat[],
+): HatModeStep<Hat> {
+  if (press.key === "Escape") return { kind: "leave" };
+  if (press.key === "Backspace")
+    return { kind: "wait", taking: { ...taking, typed: [...taking.typed].slice(0, -1).join("") } };
+  const key = hatKeyOf(press);
+  if (!key) return { kind: "ignore" };
+  if (key.kind === "action") {
+    const action = HAT_ACTIONS.find(
+      (named) => HAT_ACTION_KEYS[named] !== "" && HAT_ACTION_KEYS[named] === key.letter,
+    );
+    return action && taking.typed === ""
+      ? { kind: "wait", taking: { action, typed: "" } }
+      : { kind: "ignore" };
+  }
+  const typed = taking.typed + key.char;
+  const found = resolveHatKeys(typed, hats);
+  if (found.kind === "more") return { kind: "wait", taking: { ...taking, typed } };
+  if (found.kind === "none") return { kind: "none", keys: typed, taking: { ...taking, typed: "" } };
+  return { kind: "hat", hat: found.hat, action: taking.action };
+}

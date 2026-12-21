@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "cursorless-hats-on-iphone",
+      "kind": "feature",
+      "title": "Cursorless hats on iPhone and iPad",
+      "body": "The iPhone and iPad app now puts Cursorless hats over the words on screen, as the Mac window does, and moves them to whatever is in view as you scroll or open something new. They follow the Cursorless switch in your computer's Settings, which is on from the start, and the app's Settings has a Keyboard page with the same rows. With a hardware keyboard, ⌃⌘H starts hat mode and ⌃⌥H shows or hides the hats: take or copy a word, follow a card's choice, or chuck, change and bring words in the message box.",
+      "area": "settings",
+      "picture": {
+        "dark": "cursorless-hats-on-iphone-dark.webp",
+        "light": "cursorless-hats-on-iphone-light.webp",
+        "alt": "The iPhone app's Tasks list with a grey hat over one letter of each task's words"
+      },
+      "docsSite": ["iphone-and-ipad"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -378,3 +378,40 @@ public struct PhoneRunbooksPage: Decodable, Sendable, Equatable {
     public let groups: [Group]
     public let foot: String
 }
+
+/// Settings → Keyboard as the script answers it: the computer's Cursorless group (docs/hats.md, "On the iPhone"), or,
+/// from a computer that keeps no Cursorless row, the words saying to update there.
+public struct PhoneKeyboardPage: Decodable, Sendable, Equatable {
+    public struct Switch: Decodable, Sendable, Equatable {
+        public let title: String
+        public let description: String
+        public let on: Bool
+    }
+    public struct Check: Decodable, Sendable, Equatable, Identifiable {
+        public let id: String
+        public let word: String
+        public let on: Bool
+    }
+    public struct Checks: Decodable, Sendable, Equatable {
+        public let title: String
+        public let description: String
+        public let items: [Check]
+    }
+    public struct Percent: Decodable, Sendable, Equatable {
+        public let title: String
+        public let description: String
+        public let value: Int
+        public let min: Int
+        public let max: Int
+    }
+    public let summary: String
+    public let update: String?
+    /// The row as the script read it, which a change hands back to the computer whole with one field changed.
+    public let row: PhoneJSON?
+    public let cursorless: Switch?
+    public let showOnStart: Switch?
+    public let colors: Checks?
+    public let shapes: Checks?
+    public let size: Percent?
+    public let height: Percent?
+}

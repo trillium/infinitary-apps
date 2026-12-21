@@ -1459,6 +1459,8 @@
   "settingsKeyboardCursorlessShowOnStartDescription": "開啟 Cursorless 時立即顯示帽子。否則帽子保持隱藏，直到你顯示它們。",
   "settingsKeyboardCursorlessSize": "帽子大小",
   "settingsKeyboardCursorlessSizeDescription": "帽子比正常大小放大或縮小多少，以百分比計。",
+  "settingsKeyboardCursorlessSummaryOff": "Cursorless 帽子已關閉",
+  "settingsKeyboardCursorlessSummaryOn": "Cursorless 帽子已開啟",
   "settingsKeyboardFree": "沒有其他指令使用它。",
   "settingsKeyboardHeading": "鍵盤",
   "settingsKeyboardJobChangesInputSource": "{key} 用於切換輸入方式",

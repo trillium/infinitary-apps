@@ -231,6 +231,7 @@ hatsNoHat
 hatsNoTextBox
 hatsNotEditable
 hatsNothingToFollow
+hatsPhoneOnlyLit
 hatsShapeBolt
 hatsShapeCrosshairs
 hatsShapeCurve
@@ -606,6 +607,8 @@ settingsKeyboardCursorlessShowOnStart
 settingsKeyboardCursorlessShowOnStartDescription
 settingsKeyboardCursorlessSize
 settingsKeyboardCursorlessSizeDescription
+settingsKeyboardCursorlessSummaryOff
+settingsKeyboardCursorlessSummaryOn
 settingsKeyboardLineEnderWords
 settingsKeyboardLineEnderWordsDescription
 settingsKeyboardLineEnders

@@ -52,13 +52,13 @@ struct PhoneSettingsSheet: View {
     private enum Side: Hashable { case computer, phone }
 
     private enum Section: String, CaseIterable {
-        case computer, projects, intelligence, runbooks, usage, automation, integrations
+        case computer, keyboard, projects, intelligence, runbooks, usage, automation, integrations
         case notifications, appearance, approvals, about
         var id: String { rawValue }
 
         var side: Side {
             switch self {
-            case .computer, .projects, .intelligence, .runbooks, .usage, .automation, .integrations: .computer
+            case .computer, .keyboard, .projects, .intelligence, .runbooks, .usage, .automation, .integrations: .computer
             case .notifications, .appearance, .approvals, .about: .phone
             }
         }
@@ -68,6 +68,7 @@ struct PhoneSettingsSheet: View {
         var title: String {
             switch self {
             case .computer: PhoneMessages.phoneComputerTitle()
+            case .keyboard: PhoneMessages.panelSettingsKeyboard()
             case .projects: PhoneMessages.panelSettingsProjects()
             case .intelligence: PhoneMessages.panelSettingsIntelligence()
             case .runbooks: PhoneMessages.panelSettingsRunbooks()
@@ -84,6 +85,7 @@ struct PhoneSettingsSheet: View {
         /// The computer's page behind the section, where it has one.
         var live: PhoneSettings.Section? {
             switch self {
+            case .keyboard: .keyboard
             case .projects: .projects
             case .intelligence: .intelligence
             case .runbooks: .runbooks
@@ -154,6 +156,9 @@ struct PhoneSettingsSheet: View {
         // INF-3454: Integrations shows once the computer answered its connections; one that cannot hides it.
         .task(id: session.contact) { await google?.refresh() }
         .task(id: watch) { await follow() }
+        // The Cursorless row comes with the computer's own change notice, which Keyboard reads at once.
+        .onChange(of: session.hats) { Task { await settings?.refresh(.keyboard) } }
+        .onChange(of: session.homeKeepsHats) { Task { await settings?.refresh(.keyboard) } }
         // A page the computer stopped answering leaves the list, and the sheet with it.
         .onChange(of: shown) { _, shown in
             if let section, !shown.contains(section), !waiting(section) { path = []; settings?.closeRule(); self.section = nil }
@@ -161,7 +166,7 @@ struct PhoneSettingsSheet: View {
         .onAppear { arrive(request) }
         .onChange(of: request) { _, request in arrive(request) }
         .font(PhoneFont.body).foregroundStyle(PhoneTheme.text).tint(PhoneTheme.accent)
-        // The switch and seven rows do not fit half a screen: Settings opens at full height, with no half stop on the way down.
+        // The switch and eight rows do not fit half a screen: Settings opens at full height, with no half stop on the way down.
         .presentationDragIndicator(.visible).phoneSheetSurface()
     }
 
@@ -250,7 +255,7 @@ struct PhoneSettingsSheet: View {
             }
         case .approvals:
             if let secrets, secrets.standing != .unavailable { approvals(secrets) }
-        case .projects, .intelligence, .runbooks, .usage, .automation:
+        case .keyboard, .projects, .intelligence, .runbooks, .usage, .automation:
             EmptyView()
         }
     }
@@ -264,6 +269,8 @@ struct PhoneSettingsSheet: View {
             if let page = settings.usage { PhoneUsageView(page: page, settings: settings, back: back) }
         case .runbooks:
             if let page = settings.runbooks { PhoneRunbooksView(page: page, settings: settings, back: back) }
+        case .keyboard:
+            if let page = settings.keyboard { PhoneKeyboardView(page: page, settings: settings, back: back) }
         case .projects:
             if case .project(let id) = detail, let project = settings.projects?.projects.first(where: { $0.id == id }) {
                 PhoneProjectView(project: project, settings: settings, back: back)
@@ -474,6 +481,7 @@ struct PhoneSettingsSheet: View {
             case .projects: settings?.read == true && settings?.projects != nil
             case .intelligence: settings?.read == true && settings?.intelligence != nil
             case .runbooks: settings?.read == true && settings?.runbooks != nil
+            case .keyboard: settings?.read == true && settings?.keyboard != nil
             case .usage: settings?.read == true && settings?.usage != nil
             case .automation: settings?.read == true && settings?.automation != nil
             case .notifications: !session.isSample && (pushes != nil || !PhoneVariant.current.pushes)
@@ -503,6 +511,7 @@ struct PhoneSettingsSheet: View {
         case .projects: settings?.projects?.summary ?? ""
         case .intelligence: settings?.intelligence?.summary ?? ""
         case .runbooks: settings?.runbooks?.summary ?? ""
+        case .keyboard: settings?.keyboard?.summary ?? ""
         case .usage: settings?.usage?.summary ?? ""
         case .automation: settings?.automation?.summary ?? ""
         case .integrations: PhoneMessages.phoneSettingsGoogleSummary(account: google.flatMap { $0.rows.isEmpty ? nil : PhoneFormats.list($0.rows.map { $0.account ?? PhoneMessages.phoneSettingsGoogleSignedIn() }) } ?? PhoneMessages.phoneSettingsGoogleSignedOut())

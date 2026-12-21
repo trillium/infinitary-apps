@@ -21,6 +21,7 @@
   "hatsNoTextBox": "沒有可放入該單字的訊息方塊",
   "hatsNotEditable": "chuck 和 change 只能在訊息方塊中使用",
   "hatsNothingToFollow": "該單字不是連結或按鈕",
+  "hatsPhoneOnlyLit": "無法選取這段文字，因此改為醒目顯示該詞",
   "hatsShapeBolt": "bolt",
   "hatsShapeCrosshairs": "crosshairs",
   "hatsShapeCurve": "curve",

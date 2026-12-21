@@ -1,0 +1,280 @@
+import InfinitaryKit
+import SwiftUI
+import UIKit
+
+/// Cursorless hats on the phone (docs/hats.md, "On the iPhone"): a hat over one letter of each word in frame, drawn in
+/// a window of its own over the app, and hat mode from a hardware keyboard. The phone follows the computer's
+/// Cursorless row, so its Settings switch and the computer's are one; without the row, as on a computer that does
+/// not list `hats-settings` or in the sample, no hat is drawn and nothing is read.
+@MainActor @Observable final class PhoneHats {
+    /// A hat placed in the window: where its letter sits and the box of its word, in window points.
+    struct Placed: Identifiable, Equatable {
+        let id: String
+        let hat: PhoneHat
+        let center: CGPoint
+        let box: CGRect
+        let size: CGFloat
+        let lift: CGFloat
+    }
+
+    private(set) var placed: [Placed] = []
+    private(set) var taking: PhoneHatTaking?
+    private(set) var status: PhoneHatStatus?
+    private(set) var notice: String?
+    /// The word a take lit where iOS gives no selection, for a moment.
+    private(set) var lit: CGRect?
+    /// Whether hats show; Show or hide hats turns this alone, and leaves Cursorless on.
+    private(set) var showing = false
+    private(set) var row: PhoneHatsRow?
+    /// How many times hats were placed over a reading, so a test can wait for a placing after the frame changed.
+    private(set) var placings = 0
+
+    var active: Bool { row?.enabled == true && showing }
+
+    @ObservationIgnored private let engine: PhoneHatsEngine?
+    @ObservationIgnored private weak var window: UIWindow?
+    @ObservationIgnored private var overlay: UIWindow?
+    @ObservationIgnored private var watch: PhoneHatsWatch?
+    @ObservationIgnored private var scanning = false
+    @ObservationIgnored private var again = false
+    @ObservationIgnored private var lastThumb: PhoneHatsThumb?
+    @ObservationIgnored private var lines: [PhoneHatsReading.Line] = []
+    /// The message box that had focus as hat mode started, which bring writes into.
+    @ObservationIgnored private weak var returnBox: UITextView?
+    @ObservationIgnored private var noticeTask: Task<Void, Never>?
+    @ObservationIgnored private var litTask: Task<Void, Never>?
+
+    static let script = Bundle.main.url(forResource: "HatsEngine.generated", withExtension: "js")
+        .flatMap { try? String(contentsOf: $0, encoding: .utf8) }
+
+    init() {
+        engine = Self.script.flatMap { PhoneHatsEngine(script: $0) }
+    }
+
+    // MARK: - The row and the window
+
+    /// The computer's row as it stands now; nil when the computer keeps none.
+    func follow(_ raw: PhoneJSON?, keeps: Bool) {
+        guard let engine else { return }
+        let next = keeps && raw != nil ? engine.row(raw) : nil
+        guard next != row else { return }
+        let turnedOn = next?.enabled == true && row?.enabled != true
+        row = next
+        // Turning Cursorless on starts as Show hats at start says, as VS Code does at launch.
+        if next?.enabled != true { showing = false; taking = nil; engine.forget() }
+        else if turnedOn { showing = next?.showOnStart ?? false }
+        settle()
+    }
+
+    func attach(to window: UIWindow?) {
+        guard window !== self.window else { return }
+        self.window = window
+        watch?.stop()
+        watch = nil
+        settle()
+    }
+
+    /// Shows or hides the hats' window and starts or stops reading the frame, as the row and the toggle say.
+    private func settle() {
+        guard let window, active else {
+            watch?.stop()
+            watch = nil
+            placed = []
+            lines = []
+            lastThumb = nil
+            overlay?.isHidden = taking == nil && notice == nil
+            return
+        }
+        let shown = overlay ?? makeOverlay(over: window)
+        shown.isHidden = false
+        shown.overrideUserInterfaceStyle = window.overrideUserInterfaceStyle
+        if watch == nil {
+            watch = PhoneHatsWatch(window: window, changed: { [weak self] in self?.scanIfChanged() },
+                                   touched: { [weak self] in self?.touched() }, settled: { [weak self] in self?.scan() })
+        }
+        scan()
+    }
+
+    private func makeOverlay(over window: UIWindow) -> UIWindow {
+        let made: UIWindow = window.windowScene.map { UIWindow(windowScene: $0) } ?? UIWindow(frame: window.frame)
+        made.windowLevel = window.windowLevel + 1
+        // The hats never take a touch or a key: the app under them keeps every one.
+        made.isUserInteractionEnabled = false
+        let host = UIHostingController(rootView: PhoneHatsLayer(hats: self))
+        host.view.backgroundColor = .clear
+        made.rootViewController = host
+        made.isHidden = false
+        overlay = made
+        return made
+    }
+
+    // MARK: - Reading the frame
+
+    /// Reads the frame again unless it shows what the last reading saw.
+    private func scanIfChanged() {
+        guard active, taking == nil, let window else { return }
+        let thumb = PhoneHatsThumb(window)
+        if let thumb, let lastThumb, !thumb.differs(from: lastThumb) { return }
+        scan()
+    }
+
+    /// While a finger is down the frame may move under the hats, so they wait until it settles.
+    private func touched() {
+        guard taking == nil else { return }
+        placed = []
+    }
+
+    func scan() {
+        guard active, taking == nil, let window, let engine, let row else { return }
+        if scanning { again = true; return }
+        guard let image = PhoneHatsScanner.picture(of: window) else { return }
+        scanning = true
+        let seen = PhoneHatsThumb(window)
+        lastThumb = seen
+        let size = window.bounds.size
+        Task { [weak self] in
+            let reading = await PhoneHatsScanner.read(image, size: size)
+            guard let self else { return }
+            self.scanning = false
+            // A frame that moved while it was read, such as a list still gliding, would put each hat beside its word,
+            // so its reading is dropped with the hats it would replace, and the next look reads the frame again.
+            let moved = PhoneHatsThumb(window).map { now in seen.map { now.differs(from: $0) } ?? true } ?? true
+            if self.active, self.taking == nil {
+                if moved || window.bounds.size != reading.size || self.watch?.touching == true { self.placed = [] }
+                else { self.place(reading, engine: engine, row: row, in: window) }
+            }
+            if self.again { self.again = false; self.scan() }
+        }
+    }
+
+    private func place(_ reading: PhoneHatsReading, engine: PhoneHatsEngine, row: PhoneHatsRow, in window: UIWindow) {
+        let empty = PhoneHatsBoxes.emptyFrames(in: window)
+        lines = reading.lines.filter { line in !empty.contains { $0.contains(CGPoint(x: line.frame.midX, y: line.frame.midY)) } }
+        placings += 1
+        let at = window.phoneFirstResponder().map { $0.convert(CGPoint(x: $0.bounds.midX, y: $0.bounds.midY), to: window) }
+            ?? CGPoint(x: window.bounds.midX, y: window.bounds.midY)
+        let hats = engine.allocate(lines.map { PhoneHatsLine(text: $0.text, left: $0.frame.minX, top: $0.frame.minY) },
+                                   row: row, at: at)
+        placed = hats.compactMap { hat in
+            guard let line = lines[safe: hat.line], let center = line.centers[safe: hat.at],
+                  let box = line.boxes[safe: hat.at] else { return nil }
+            let measured = engine.measure(fontSize: box.height, row: row)
+            return Placed(id: "\(hat.line):\(hat.start):\(hat.style):\(hat.grapheme)", hat: hat,
+                          center: CGPoint(x: center, y: box.minY), box: box,
+                          size: measured.size, lift: measured.lift)
+        }
+    }
+
+    // MARK: - Keys
+
+    /// Show or hide hats (⌃⌥H): leaves Cursorless on, so hat mode refuses while they are hidden.
+    func toggle() {
+        guard let engine, row?.enabled == true else { return say(engine?.notice(.off)) }
+        showing.toggle()
+        if !showing { taking = nil }
+        settle()
+    }
+
+    /// Hat mode (⌃⌘H): freezes the hats and reads the keys that name one.
+    func startTaking() {
+        guard let engine, let row else { return }
+        guard row.enabled else { return say(engine.notice(.off)) }
+        guard showing else { return say(engine.notice(.hidden)) }
+        returnBox = PhoneHatsBoxes.box(focusedIn: window)
+        notice = nil
+        taking = PhoneHatTaking()
+        status = engine.status("take", row: row)
+        overlay?.isHidden = false
+    }
+
+    func press(_ press: PhoneHatPress) {
+        guard let engine, let row, let taking else { return }
+        switch engine.step(taking, press: press, hats: placed.map(\.hat)) {
+        case .ignore: break
+        case .leave: leave()
+        case .wait(let next):
+            self.taking = next
+            if next.action != taking.action { status = engine.status(next.action, row: row) }
+        case .none(let next, let words):
+            self.taking = next
+            say(words)
+        case .hat(let index, let action, let writes):
+            // The action runs before hat mode ends, so the frame is read again after its edit, never before it.
+            let target = placed[safe: index]
+            self.taking = nil
+            status = nil
+            if let target { run(action, writes: writes, on: target) }
+            settle()
+        }
+    }
+
+    private func leave() {
+        taking = nil
+        status = nil
+        settle()
+    }
+
+    private func say(_ words: String?) {
+        guard let words, !words.isEmpty else { return }
+        notice = words
+        overlay?.isHidden = false
+        noticeTask?.cancel()
+        noticeTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(4))
+            guard !Task.isCancelled, let self else { return }
+            self.notice = nil
+            if !self.active, self.taking == nil { self.overlay?.isHidden = true }
+        }
+    }
+
+    // MARK: - Actions
+
+    private func run(_ action: String, writes: Bool, on target: Placed) {
+        guard let engine, let window else { return }
+        let point = CGPoint(x: target.center.x, y: target.box.midY)
+        let word = target.hat.word
+        let field = PhoneHatsBoxes.field(at: point, in: window)
+        let box = field.flatMap { $0 as? UITextView }.flatMap { PhoneHatsBoxes.isMessageBox($0) ? $0 : nil }
+        if writes && box == nil { return say(engine.notice(.notEditable)) }
+        switch action {
+        case "take", "point", "copy":
+            if action == "copy" { UIPasteboard.general.string = word }
+            if let field {
+                guard let range = PhoneHatsBoxes.range(of: word, near: point, in: field) else { return say(engine.notice(.wordMoved)) }
+                PhoneHatsBoxes.select(range, in: field)
+            } else {
+                light(target.box)
+                if action != "copy" { say(engine.notice(.onlyLit)) }
+            }
+        case "bring":
+            guard let into = returnBox, into.window != nil, PhoneHatsBoxes.isMessageBox(into) else { return say(engine.notice(.noTextBox)) }
+            _ = into.becomeFirstResponder()
+            into.insertText(word)
+        case "follow":
+            if !PhoneHatTargets.press(at: point, in: window) { say(engine.notice(.nothingToFollow)) }
+        case "chuck", "change":
+            guard let box else { return say(engine.notice(.notEditable)) }
+            guard var range = PhoneHatsBoxes.range(of: word, near: point, in: box) else { return say(engine.notice(.wordMoved)) }
+            // A chuck takes one space after the word with it, as Cursorless does.
+            if action == "chuck", let text = box.text as NSString?, NSMaxRange(range) < text.length,
+               text.character(at: NSMaxRange(range)) == 0x20 { range.length += 1 }
+            PhoneHatsBoxes.select(range, in: box)
+            box.deleteBackward()
+        default: break
+        }
+    }
+
+    private func light(_ box: CGRect) {
+        lit = box
+        litTask?.cancel()
+        litTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(1.5))
+            guard !Task.isCancelled else { return }
+            self?.lit = nil
+        }
+    }
+}
+
+extension Array {
+    subscript(safe index: Int) -> Element? { indices.contains(index) ? self[index] : nil }
+}

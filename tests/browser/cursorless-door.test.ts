@@ -1489,7 +1489,7 @@ test("bring after this is refused on every focus the engine does not edit", asyn
   }
 });
 
-test("scout opens find with the target's words, and scout all is refused by name", async () => {
+test("scout opens the card's find with the target's words, and scout all runs the tasks find", async () => {
   const root = mount(
     `<p>alpha beta</p><textarea data-composer-field style="width:300px">keep</textarea>`,
   );
@@ -1505,13 +1505,17 @@ test("scout opens find with the target's words, and scout all is refused by name
   expect(box.value).toBe("keep");
 
   useCardFind.setState({ open: false, words: "", current: 0, total: 0, focus: 0, found: null });
+  const found: string[] = [];
   const all = await runCommandServerRequest(
     "cursorless.command",
     [command({ name: "findInWorkspace", target: hatOn("beta") })],
-    noCommands,
+    async (id) => {
+      found.push(id);
+      return { ran: true, message: "ok" };
+    },
   );
-  expect(all.ran).toBe(false);
-  expect(all.message).toContain("scout all");
+  expect(all.ran).toBe(true);
+  expect(found).toEqual(["panel:now/find"]);
   expect(useCardFind.getState().open).toBe(false);
   expect(box.value).toBe("keep");
 });

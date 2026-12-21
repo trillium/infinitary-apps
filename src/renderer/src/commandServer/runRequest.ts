@@ -10,7 +10,14 @@ import {
   textsOf,
   windowIde,
 } from "../hats/hatAllocator";
-import { hatsActive, hatsView, releaseRescan, rescanHats, toggleHats } from "../hats/hatsState";
+import {
+  hatsActive,
+  hatsView,
+  releaseRescan,
+  rescanHats,
+  showHatNotice,
+  toggleHats,
+} from "../hats/hatsState";
 import { scanHatLines } from "../hats/hatTargets";
 import {
   actionNameOf,
@@ -197,10 +204,10 @@ export async function runCommandServerRequest(
           ...(value === undefined ? {} : { value: JSON.parse(JSON.stringify(value)) }),
         };
       } catch (error) {
-        return {
-          ran: false,
-          message: String(error instanceof Error ? error.message : error).slice(0, 400),
-        };
+        const message = String(error instanceof Error ? error.message : error).slice(0, 400);
+        // The hat status line says what Talon is told, so a refusal is seen where the words were spoken.
+        showHatNotice(message);
+        return { ran: false, message };
       } finally {
         endCommand();
         releaseRescan();

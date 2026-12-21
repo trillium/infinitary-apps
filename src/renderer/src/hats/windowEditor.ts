@@ -23,6 +23,13 @@ import {
 import { editMessageBox } from "../design/core/ComposerField";
 import { giveFocusBack } from "../plugins/frames/frameFocus";
 import { pressControlAround } from "./doorPress";
+import {
+  annotateFrame,
+  annotateWholeCard,
+  foldAtTarget,
+  hoverAtTarget,
+  runOnTarget,
+} from "./hatActionMap";
 import { actOnCardLine, type CardBoxes, measureCardLine } from "./frameActs";
 import {
   edgeIn,
@@ -421,7 +428,9 @@ abstract class WindowEditorBase implements EditableTextEditor {
     throw new Error(NOT_IN_WINDOW("Pasting through the editor"));
   }
 
-  async openLink(range: Range): Promise<void> {
+  async openLink(range: Range, options?: { openAside: boolean }): Promise<void> {
+    // Follow split shows the task's Browser tab beside the card, which a link opens in.
+    if (options?.openAside) return runOnTarget("cards.show-browser");
     if (
       await this.onCardPage(range.start.line, range.start.character, range.end.character, "follow")
     )
@@ -433,22 +442,62 @@ abstract class WindowEditorBase implements EditableTextEditor {
     if (outcome === "unavailable") throw new Error(NOT_AVAILABLE);
   }
 
+  /** Cursorless's comment is Annotate on the target (docs/talon-door.md, "Comment is Annotate"). */
+  async toggleLineComment(ranges?: Range[]): Promise<void> {
+    if (ranges && ranges.length > 1) throw new Error(ONE_SELECTION_WORDS);
+    const range = ranges?.[0];
+    const held = range ? this.cardLine(range.start.line) : undefined;
+    let frame: HTMLIFrameElement | null = held?.inFrame?.frame ?? null;
+    if (range && held && range.start.line !== range.end.line) {
+      await annotateWholeCard(frame as HTMLIFrameElement);
+      return;
+    }
+    if (range && held && !range.isEmpty)
+      await this.onCardPage(range.start.line, range.start.character, range.end.character, "take");
+    else if (!held && (range?.isEmpty ?? true) && document.activeElement instanceof HTMLIFrameElement)
+      frame = document.activeElement;
+    noteBoxOpened(await annotateFrame(frame));
+  }
+
+  async fold(): Promise<void> {
+    await foldAtTarget(false);
+  }
+
+  async unfold(): Promise<void> {
+    await foldAtTarget(true);
+  }
+
+  async showReferences(): Promise<void> {
+    await runOnTarget("cards.point-at");
+  }
+
+  async revealDefinition(): Promise<void> {
+    await runOnTarget("cards.show-info");
+  }
+
+  async revealTypeDefinition(): Promise<void> {
+    await runOnTarget("project-focus.open");
+  }
+
+  async showDebugHover(): Promise<void> {
+    await runOnTarget("cards.show-crewmate");
+  }
+
+  async quickFix(): Promise<void> {
+    await runOnTarget("focus.card-actions");
+  }
+
+  async showHover(): Promise<void> {
+    hoverAtTarget();
+  }
+
   editNewNotebookCellAbove = this.unsupported("Notebook cells");
   editNewNotebookCellBelow = this.unsupported("Notebook cells");
-  fold = this.unsupported("Fold");
-  unfold = this.unsupported("Unfold");
   toggleBreakpoint = this.unsupported("Break point");
-  toggleLineComment = this.unsupported("Comment");
   indentLine = this.unsupported("Indent");
   outdentLine = this.unsupported("Outdent");
   insertLineAfter = this.unsupported("Insert line");
   rename = this.unsupported("Rename");
-  showReferences = this.unsupported("References");
-  quickFix = this.unsupported("Quick fix");
-  revealDefinition = this.unsupported("Define");
-  revealTypeDefinition = this.unsupported("Define type");
-  showHover = this.unsupported("Hover");
-  showDebugHover = this.unsupported("Debug hover");
   extractVariable = this.unsupported("Extract");
   gitAccept = this.unsupported("Git accept");
   gitRevert = this.unsupported("Git revert");

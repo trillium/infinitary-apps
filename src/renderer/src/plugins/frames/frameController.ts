@@ -1166,6 +1166,12 @@ export class FrameController {
     return this.hats.measure(this.hatsSend(), seq, at);
   }
 
+  /** Annotate on the words selected in the page now: its note box opens with the caret in it (the page's `annotate-selection`). */
+  annotateSelection(): void {
+    if (!this.ready || !this.documentId || !this.spec.onAnnotation) return;
+    this.port.post({ fm: V, type: "annotate-selection", document: this.documentId });
+  }
+
   /** Acts on a word of a read; the closed word the page answered, or undefined when it did not. */
   hatsAct(ask: Omit<Extract<HostMessage, { type: "hats-act" }>, "fm" | "type" | "document">) {
     return this.hats.act(this.hatsSend(), ask);

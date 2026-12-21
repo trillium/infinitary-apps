@@ -28,6 +28,7 @@ Changes from upstream, each only to run here:
   from the page's elements (`src/renderer/src/hats/windowScopes.ts`).
 - `lib-common/index.ts` and `lib-engine/index.ts` drop the exports of the
   files left out, and `lib-common/index.ts` exports `FakeCapabilities`.
+- `lib-common/ide/fake/FakeCapabilities.ts` types `commands` as `CommandCapabilityMap`, so the window's IDE can answer an action (`WindowCapabilities` in `src/renderer/src/hats/windowIde.ts`).
 
 The IDE the engine runs in is `../hats/windowIde.ts`, and the editor is
 `../hats/windowEditor.ts` (`docs/talon-door.md`). Update the pinned commit

@@ -81,13 +81,52 @@ Flash and highlight draw over the words they name; a highlight is measured again
 A selection may span lines of the page, so "take file" selects the page's whole text, from the earliest place one of its lines starts in the page's own order to the latest place one ends, even where the page draws a list last item first.
 The window has one selection, so "append", "append pre", "append post", a take of two targets, and "change", "pour", "drink" and a snippet inserted at two targets, named in a custom command too, are refused in words before any text changes.
 An edit leaves the cursor where it was, moved by the text around it, in the box the command began in, and a put-back selection reaches only that box.
-Actions that mean nothing on a window (break point, rename, git, fold) are refused in words by name.
+Actions that mean nothing on a window (append, break point, rename, extract, git, indent, outdent and snippet making) are refused in words by name, and the status line says so (`docs/hats.md`, "The status line").
 Tree-sitter is not loaded, so language scopes such as "function" and "class" find nothing; the scopes that read text alone, such as line, token, word and sentence, work.
 A command that asks for the phrase's hats (`usePrePhraseSnapshot`) names the hats the overlay had drawn when the phrase began: the last placement drawn at or before the moment Talon touched its signal, kept for 30 seconds beside newer ones.
 Every command of the phrase names them again as the window's text reads now: a hat in a message box moves with what was typed in the box since the phrase's last command and with each write the last command made, one write at a time, so a word between the two places of a move or a swap keeps its hat.
 It is dropped when a change reached its word or joined onto it: the hat stays only where the engine's tokenizer still finds a word at that place (typing "max" after "beta" makes another word).
 The window's text is measured again for every command, so words dictated a moment ago are there for a command that names no hat; "take that" and "follow that" reach text in a later phrase while it has not moved.
 A command whose word has moved or been relabelled since is refused in words, so a hat never presses or selects another word or button than the one it named.
+
+## Cursorless's actions as Infinitary's
+
+Each action the engine asks its host for runs a window command on the card or task under the hat, as command search runs it, after that card is shown (`runOnTarget`, `src/renderer/src/hats/hatActionMap.ts`).
+A press follows the press answer above: "follow" presses any button, a merge included.
+
+| Cursorless word | Infinitary action |
+| --- | --- |
+| follow | the link or button around the word is pressed |
+| follow split | `cards.show-browser`: the task's Browser tab beside the card; it does not navigate to the link |
+| scout, scout all | `cards.find` with the words; `panel:now/find` |
+| reference | `cards.point-at` |
+| define | `cards.show-info` |
+| type deaf | `project-focus.open` |
+| inspect | `cards.show-crewmate` |
+| quick fix | `focus.card-actions` |
+| hover | the label of the control or word, said in the status line; a word with none is refused |
+| fold, unfold | the `<details>` section the word sits in closes or opens; otherwise `cards.thread` |
+| crown, center, bottom | the word is scrolled to the top, middle or bottom |
+
+A word inside a card's own page cannot close or open that page's sections from the window, so fold and unfold there fall back to `cards.thread`.
+
+### Comment is Annotate
+
+Cursorless's `comment` (`toggleLineComment`) opens Annotate on its target with the caret in the note box.
+The target is a word, a range, a line or the current selection of a card's body: the card's page selects it and the note box opens, as Annotate's own button does (`annotate-selection` in the card's bridge).
+A target across lines of one card points at the card instead, and the status line says to pick the part to annotate.
+Where Annotate cannot reach, which is every word outside a card's body, such as the conversation, a task row, a card's head or a text box, and a card that takes no Point at, `comment` is refused in words ("Annotate reaches the words in a card's body, and that text is not in one") and the status line shows them.
+
+## Command ids
+
+Cursorless sends a custom word as `executeCommand` with a command id and its target.
+The id is a window command of the catalog or a panel's, run on the card or task under the hat after that card is shown, or an action's id.
+`src/shared/uiActions.ts` gives every action a person takes an id: an action with a window command keeps its id, and the others take `action.<area>.<verb>`.
+A task action (`action.task.start`, `.queue`, `.drop`, `.pin`, `.interrupt` and the like) runs on the task a task key in the hat's words names, otherwise the card's task, through the same calls the record's buttons make.
+An action that needs words, a choice or a file a spoken id does not carry (a reply, a setting's value, an attachment) has its id so a word can be tied to it, and is refused in words until it can run.
+An id that is neither is refused with the window's answer.
+
+`src/shared/uiActions.test.ts` reads the contract (`docs/contract.json`) and refuses a request channel that has no id in `uiActions.ts` and is not listed in `src/shared/uiActionsNot.ts` as no person's action, so a new action comes with its id.
 
 ## The fallback
 
@@ -105,7 +144,7 @@ A command that names the cursor another way, such as bring after this, is refuse
 While focus is other, no other box is the active editor, so that refusal is never a write into the nearest message box.
 
 Scout (`findInDocument`) opens find in the shown card with the target's words.
-Scout all (`findInWorkspace`) stays refused by name.
+Scout all (`findInWorkspace`) runs the tasks panel's find (`panel:now/find`).
 
 ## A command that opens a box
 
@@ -124,5 +163,6 @@ The captain's answer for this feature is that every button may be pressed this w
 
 `src/main/commandServer/commandServerDoor.test.ts` holds the files: the 3-second age, the one-line response, the lock and the key.
 `tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, following and taking a link, a button and an address with no dot by "link", a written-out address in a link, in plain words and in a message box, "take file" over two paragraphs in either drawing order, "take block" on the page and in a message box, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, highlights that outlive a change of text, each focus kind and the fallback it answers, a cursor named another way refused without a write into the nearest box, and scout opening find while scout all is refused by name.
+`tests/browser/cursorless-action-map.test.ts` runs comment on a card's word, on the whole card and where Annotate cannot reach, fold and unfold, the mapped actions, hover, a command id on a task and its refusals, and the status line's words through the engine.
 `tests/browser/cursorless-door-cards.test.ts` runs a card page's words through a stand-in page: take, follow, crown, caret, chuck and change, several chucks of one box last first, a read-only caret refused, a scroll keeping focus, a change giving the cursor back, the rectangles of a flash following the frame, and a change at two words refused before the page receives an edit.
 `tests/e2e/talon-door.spec.ts` starts the app, finds the folder already made, then writes requests and presses the key: a take, a command that opens the message box, a line, a refused edit, a follow on a button of the window and on a card's Approve and Merge buttons, "follow link" and "take link" on a link that shows a name and one to an address with no dot, "take block" across that link, "take file" from a button of the page, "follow link" on a card's two-word button, a phrase over the real signal file after words were typed, the toggles, a real window command, command search, that opens a box from the message, and a bring with the cursor in a card's find field whose fallback is read from `response.json`.

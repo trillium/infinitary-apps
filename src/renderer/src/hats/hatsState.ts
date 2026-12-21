@@ -132,6 +132,48 @@ export function startTaking(): void {
   publish({ ...current, taking: { action: "take", typed: "" } });
 }
 
+/**
+ * What the hat status line says outside hat mode: the words of a refused
+ * command or a hat's label (docs/hats.md, "The status line"). A newer notice
+ * replaces the one showing.
+ */
+let notice: { words: string; version: number } | null = null;
+let noticeVersion = 0;
+const noticeListeners = new Set<() => void>();
+
+export function showHatNotice(words: string): void {
+  noticeVersion += 1;
+  notice = { words, version: noticeVersion };
+  for (const listener of noticeListeners) listener();
+}
+
+export function clearHatNotice(version?: number): void {
+  if (!notice || (version !== undefined && notice.version !== version)) return;
+  notice = null;
+  for (const listener of noticeListeners) listener();
+}
+
+/** The words the status line shows for a command now, or null. */
+export function hatNoticeWords(): string | null {
+  return notice?.words ?? null;
+}
+
+function noticeNow(): typeof notice {
+  return notice;
+}
+
+function subscribeNotice(listener: () => void): () => void {
+  noticeListeners.add(listener);
+  return () => {
+    noticeListeners.delete(listener);
+  };
+}
+
+/** The notice a command left for the status line, or null. */
+export function useHatNotice(): { words: string; version: number } | null {
+  return useSyncExternalStore(subscribeNotice, noticeNow, noticeNow);
+}
+
 export function setTaking(taking: HatsView["taking"]): void {
   publish({ ...current, taking });
 }

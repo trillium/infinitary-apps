@@ -3,6 +3,7 @@ import { copyText } from "../clipboard";
 import {
   type EditableTextEditor,
   type Event,
+  FakeCapabilities,
   FakeIDE,
   type FlashDescriptor,
   type GeneralizedRange,
@@ -11,6 +12,9 @@ import {
   type TextEditor,
 } from "../cursorless/lib-common/index";
 import { type CardBoxes, cardRectsNow } from "./frameActs";
+import { runOnTarget, setActionRunner } from "./hatActionMap";
+import { hatTarget } from "./hatTarget";
+import { runCommandOn } from "./uiActionRun";
 import {
   BoxEditor,
   focusIsOther,
@@ -33,6 +37,33 @@ export type WindowEditors = {
 };
 
 /**
+ * The actions the window answers, each with the card or text under the hat
+ * and no location, since the window holds one selection: the engine selects
+ * the target first. Comment takes its target's range, for the card's page to
+ * select. The rest of the engine's actions refuse in words, by name.
+ */
+class WindowCapabilities extends FakeCapabilities {
+  override commands = {
+    ...new FakeCapabilities().commands,
+    toggleLineComment: { acceptsLocation: true },
+    fold: { acceptsLocation: false },
+    unfold: { acceptsLocation: false },
+    showReferences: { acceptsLocation: false },
+    quickFix: { acceptsLocation: false },
+    revealDefinition: { acceptsLocation: false },
+    revealTypeDefinition: { acceptsLocation: false },
+    showHover: { acceptsLocation: false },
+    showDebugHover: { acceptsLocation: false },
+    rename: { acceptsLocation: false },
+    extractVariable: { acceptsLocation: false },
+    gitAccept: { acceptsLocation: false },
+    gitRevert: { acceptsLocation: false },
+    gitStage: { acceptsLocation: false },
+    gitUnstage: { acceptsLocation: false },
+  };
+}
+
+/**
  * Cursorless's IDE for Infinitary's window (docs/talon-door.md): the page's
  * read-only text and each text box are editors, as the last placement saw
  * them. The members the engine reads and a window has no answer to refuse in
@@ -41,6 +72,7 @@ export type WindowEditors = {
  */
 export class WindowIde extends FakeIDE {
   runMode: RunMode = "production";
+  override capabilities = new WindowCapabilities();
   private editors: WindowEditors | undefined;
   private runner: CommandRunner | undefined;
   private clipboardText = "";
@@ -95,6 +127,7 @@ export class WindowIde extends FakeIDE {
 
   setCommandRunner(runner: CommandRunner): void {
     this.runner = runner;
+    setActionRunner(runner);
   }
 
   /** What the clipboard held when the request began, for a paste. */
@@ -146,14 +179,23 @@ export class WindowIde extends FakeIDE {
     return Promise.resolve();
   }
 
+  /** Scout all finds the words across the tasks panel's tasks. */
   findInWorkspace(): Promise<void> {
-    return Promise.reject(new Error(NOT_IN_WINDOW("scout all")));
+    return runOnTarget("panel:now/find");
   }
 
+  /**
+   * A custom word's id (docs/talon-door.md, "Command ids"): run on the card or
+   * task under the hat, as command search runs it.
+   */
   async executeCommand<T>(command: string): Promise<T | undefined> {
     const before = document.activeElement;
-    const answer = await this.runner?.(command);
-    if (!answer?.ran) throw new Error(answer?.message || NOT_IN_WINDOW(command));
+    const target = hatTarget();
+    await runCommandOn(
+      command,
+      target,
+      this.runner ?? (async () => ({ ran: false, message: NOT_IN_WINDOW(command) })),
+    );
     // A command that opens a box focuses it after the page draws; Cursorless
     // restores the old selection once this returns, so wait for that draw.
     await new Promise<void>((settled) => requestAnimationFrame(() => setTimeout(settled, 0)));

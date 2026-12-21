@@ -5,10 +5,13 @@ import { afterEach, beforeEach, expect, test } from "vitest";
 import { HatsOverlay } from "../../src/renderer/src/hats/HatsOverlay";
 import {
   applyHats,
+  clearHatNotice,
   releaseRescan,
   rescanHats,
   resetHats,
+  showHatNotice,
   startTaking,
+  toggleHats,
 } from "../../src/renderer/src/hats/hatsState";
 import { trackFrame } from "../../src/renderer/src/plugins/frames/frameFocus";
 
@@ -195,4 +198,23 @@ test("a window change after a recompute request starts a new read without a rele
   await act(async () => reads.at(-1)?.resolve(answer(8)));
   await settle();
   expect(reads.length).toBeGreaterThan(asked);
+});
+
+/**
+ * Intent (the captain's Dec 17 words, "refusals show in the hat status line"):
+ * a refused spoken command says why in the status line, hats showing or hidden.
+ */
+test("a refused command shows its words in the status line, with hats hidden too", async () => {
+  await settle();
+  await act(async () => showHatNotice("Annotate reaches the words in a card's body"));
+  expect(document.querySelector("[data-hats-status]")?.textContent).toBe(
+    "Annotate reaches the words in a card's body",
+  );
+  await act(async () => toggleHats(false));
+  await act(async () => showHatNotice("That word moved; say it again"));
+  expect(document.querySelector("[data-hats-status]")?.textContent).toBe(
+    "That word moved; say it again",
+  );
+  await act(async () => clearHatNotice());
+  expect(document.querySelector("[data-hats-status]")).toBeNull();
 });

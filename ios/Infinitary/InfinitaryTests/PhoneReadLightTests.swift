@@ -10,6 +10,8 @@ import XCTest
     /// Keeps whether each move it was asked for is animated.
     private final class Scroller: UIScrollView {
         private(set) var animations: [Bool] = []
+        var dragged = false
+        override var isDragging: Bool { dragged }
         override func setContentOffset(_ offset: CGPoint, animated: Bool) {
             animations.append(animated)
             super.setContentOffset(offset, animated: animated)
@@ -110,6 +112,17 @@ import XCTest
         card.scroller.contentOffset.y = 0
         card.say(0, top: 1520, height: 20)
         XCTAssertEqual(card.scroller.contentOffset.y, 0, "the sentence told again leaves the card where it was scrolled to")
+    }
+
+    /// The lit words told their place again while a thread was dragged away from them and still showed in part, and the
+    /// thread went back to them under the finger on an iPhone.
+    func testADragIsLeftWhereTheFingerTakesItThoughTheSentenceStillShows() {
+        let card = Card()
+        card.say(0, top: 1500)
+        card.scroller.dragged = true
+        card.scroller.contentOffset.y = 1520
+        card.say(0, top: 1500, height: 30)
+        XCTAssertEqual(card.scroller.contentOffset.y, 1520, "the card stays where the finger has dragged it")
     }
 
     func testAReadingGoesOnFromOneMessageToTheNextThoughEachHasAViewOfItsOwn() {

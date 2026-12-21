@@ -152,6 +152,9 @@ extension EnvironmentValues {
         scroller = view.enclosingScroller()
         if let scroller { stood = view.convert(box, to: scroller) }
         guard follows, let room = scroller?.room() else { return }
+        // A drag goes on from wherever the content stands, so a move made under the finger undoes the drag: on an iPhone,
+        // a thread dragged away from the message being read went back to it while that message still showed in part.
+        if room.scroller.isDragging || room.scroller.isDecelerating { return }
         let place = view.convert(box, to: nil), tall = place.height > room.foot - room.top
         // One too tall for the room needs only its first line in view.
         if place.minY >= room.top - 1, tall ? place.minY < room.foot : place.maxY <= room.foot + 1 { return }

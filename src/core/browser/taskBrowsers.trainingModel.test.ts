@@ -7,9 +7,10 @@ import { WebSignIns } from "./webSignIns";
  * The captain's answer on the review of OpenCode's free models that train
  * on prompts: "We should be using them for development only, not reading my
  * email". A task whose crewmate runs on such a model never opens a site the
- * captain kept signed in by its "Use it without asking" rule; only the
- * captain's click on its request card gives it the site (docs/task-browser.md,
- * "Signed-in sites"). Real parts: the task browsers and this computer's list
+ * captain kept signed in by its "Use it without asking" rule, nor keeps one
+ * its browser got by the rule before the move; only the captain's click on
+ * its request card gives it the site (docs/task-browser.md, "Signed-in sites").
+ * Real parts: the task browsers and this computer's list
  * of signed-in sites; stand-in: the browser engine (`taskBrowserStandIn`),
  * and the model fact, `TaskBrowsersOptions.training`.
  */
@@ -61,6 +62,9 @@ it("gives a task on a model that trains the site only on the captain's click, an
   });
   expect(await h.browsers.grantSavedSignIn("t1", handle)).toEqual({ ok: true });
   expect(lastPage(h).opened.kept).toBe(true);
+  // The site the captain's click gave stays through the crewmate's next command.
+  await asking.navigate({ url: MAIL });
+  expect(lastPage(h).opened.kept).toBe(true);
 
   // The same browser, its crewmate moved to a model that does not train: the rule applies at its next open.
   const moving = h.browsers.forTask("t2");
@@ -68,5 +72,28 @@ it("gives a task on a model that trains the site only on the captain's click, an
   expect(lastPage(h).opened.kept).toBeUndefined();
   training.delete("t2");
   expect((await moving.navigate({ url: MAIL })).text).toContain(RULE_USED);
+  expect(lastPage(h).opened.kept).toBe(true);
+});
+
+it("takes back a site a browser got by the rule once its task moves to a model that trains, and gives it again after it moves off", async () => {
+  const training = new Set<string>();
+  const h = mailKept(training);
+  const browser = h.browsers.forTask("t1");
+
+  expect((await browser.navigate({ url: MAIL })).text).toContain(RULE_USED);
+  const signedIn = lastPage(h);
+  expect(signedIn.opened.kept).toBe(true);
+
+  // Its crewmate moves to a model that trains; the browser stays open in the kept profile.
+  training.add("t1");
+  const look = await browser.inspect({});
+  expect(lastPage(h)).not.toBe(signedIn);
+  expect(lastPage(h).opened.kept).toBeUndefined();
+  expect(look.text).toContain("This task may not use the captain's sign-ins at mail.example.com");
+  await browser.navigate({ url: MAIL });
+  expect(lastPage(h).opened.kept).toBeUndefined();
+
+  training.delete("t1");
+  expect((await browser.navigate({ url: MAIL })).text).toContain(RULE_USED);
   expect(lastPage(h).opened.kept).toBe(true);
 });

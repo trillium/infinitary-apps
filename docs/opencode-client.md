@@ -89,9 +89,10 @@ The Models board is the switch: taking these models out of Simple keeps them off
 A task that names one for other work gets a model it may use instead, as with any named model routing cannot give.
 Such a model takes development work only, never the captain's own data (the captain's answer on its review: "We should be using them for development only, not reading my email").
 A task on one reaches no integration, Gmail and the rest: its call, ask ahead, kept ask and hold's look are refused ([Integrations](integrations.md#models-that-train-on-prompts)).
-Its browser never uses a signed-in site by the site's `Use it without asking` rule, only by the captain's click on its request card ([Task browser](task-browser.md#signed-in-sites)).
+Its browser never uses a signed-in site by the site's `Use it without asking` rule, only by the captain's click on its request card, and a site it got by the rule before the move goes before its next command ([Task browser](task-browser.md#signed-in-sites)).
 A task whose conversation already holds words from outside (`OutsideReads.holds`) never routes or moves to one, whatever its project.
 The ledger names only fenced kinds - Google, the inbox and an MCP server reached at an address - and files from outside, so a task that read a forge connection or an MCP program run on the computer can still move to one.
+Pages a task read in a signed-in browser are not noted either, so what it read there stays in its conversation after a move to one.
 
 ## A spent free limit
 

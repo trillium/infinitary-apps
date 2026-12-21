@@ -780,7 +780,10 @@ export class CrewmateCommands {
     const bound = new Promise<never>((_, reject) => {
       cancel = this.core.timer(TASK_BROWSER_COMMAND_MS, () => reject(new BoundExceeded()));
     });
-    const work = run();
+    const work = (async () => {
+      await this.core.grants.holdTrained(taskId, browser);
+      return run();
+    })();
     // A command past its bound may still settle; its outcome has no one left to tell.
     work.catch(() => undefined);
     try {

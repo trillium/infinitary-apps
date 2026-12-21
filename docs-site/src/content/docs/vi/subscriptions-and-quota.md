@@ -11,7 +11,7 @@ source:
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
   "#opencodes-free-models":
-    "1752bd98f6269018"
+    "2d30ec283b7d775d"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -156,7 +156,7 @@ Thủy thủ có thể làm việc trên các mô hình miễn phí của OpenCo
 Ở mọi dự án, họ dùng các mô hình miễn phí mà nhà cung cấp không dùng lời nhắn của bạn để huấn luyện.
 Big Pickle, Flint 1.1 Free và Iceman Free có thể dùng lời nhắn của bạn để cải thiện mô hình của họ, nên chúng chỉ nhận công việc trên một dự án công khai mà GitHub hoặc GitLab ghi là giấy phép MIT.
 Chúng không bao giờ chạm tới các tích hợp của bạn, như Gmail, và chỉ dùng một trang mà trình duyệt của thủy thủ đoàn giữ đăng nhập khi bạn bấm cho phép.
-Công việc đã đọc từ tài khoản Google của bạn, ghi chú Infinitary Inbox hoặc một máy chủ MCP ở một địa chỉ web không bao giờ chuyển sang chúng.
+Công việc đã đọc từ tài khoản Google của bạn qua tích hợp Google của Infinitary, ghi chú Infinitary Inbox hoặc một máy chủ MCP ở một địa chỉ web không bao giờ chuyển sang chúng.
 Để giữ chúng khỏi cả công việc đó, hãy bỏ chúng khỏi Đơn giản trên bảng **Mô hình**.
 Thuyền phó không ngồi trên chúng.
 Khi chưa cài OpenCode, chip bị làm mờ và liên kết bên cạnh mở [trang cài đặt của OpenCode](https://opencode.ai/download).

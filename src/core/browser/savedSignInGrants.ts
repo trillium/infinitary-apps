@@ -275,6 +275,27 @@ export class SavedSignInGrants {
   }
 
   /**
+   * While the task's crewmate runs on a model that trains on prompts, its
+   * browser keeps only the signed-in sites the captain's own click gave it
+   * (docs/task-browser.md, "Signed-in sites"): one it got by a site's rule,
+   * or carried over from an earlier browser, goes before the crewmate's
+   * command runs, and a kept page no site left allows reopens out of the
+   * kept profile. Its rule may apply again once the task runs on another model.
+   */
+  async holdTrained(taskId: string, browser: Browser): Promise<void> {
+    if (browser.saved.size === 0 || this.core.options.training?.(taskId) !== true) return;
+    const dropped = [...browser.saved].filter(([, id]) => !browser.byCaptain?.has(id));
+    if (dropped.length === 0) return;
+    for (const [site] of dropped) {
+      browser.saved.delete(site);
+      for (const tried of browser.automaticTried ?? []) {
+        if (sameSignInSite(tried, site)) browser.automaticTried?.delete(tried);
+      }
+    }
+    await this.reconcileKept(taskId, browser);
+  }
+
+  /**
    * Where the crewmate's own open of `url` loads (docs/task-browser.md,
    * "Signed-in sites"): out of the kept profile for a site its task may not
    * use there, into it for one it may - one it was given, or one whose rule
@@ -390,6 +411,7 @@ export class SavedSignInGrants {
       const via = [...(browser.passed ?? []), pageSite].filter((one) => signInSite(one) !== site);
       const record = store.record(site, { automatic, via });
       browser.saved.set(record.site, record.id);
+      browser.byCaptain = new Set([...(browser.byCaptain ?? []), record.id]);
       return undefined;
     } catch {
       return "Control returned, but the sign-in could not be added to the list. It was not retried.";
@@ -422,6 +444,7 @@ export class SavedSignInGrants {
       const request = browser.request;
       const after = request?.after;
       browser.saved.set(record.site, record.id);
+      browser.byCaptain = new Set([...(browser.byCaptain ?? []), record.id]);
       browser.passed = new Set([...(browser.passed ?? []), ...(record.via ?? [])]);
       browser.control = "crewmate";
       browser.request = undefined;
@@ -435,6 +458,7 @@ export class SavedSignInGrants {
       }
       if (!outcome && !browser.kept) {
         browser.saved.delete(record.site);
+        browser.byCaptain?.delete(record.id);
         browser.control = "waiting";
         browser.request = request;
         return { ok: false, text: `${HERE.This} could not open its kept profile right now.` };

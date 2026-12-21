@@ -11,7 +11,7 @@ source:
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
   "#opencodes-free-models":
-    "1752bd98f6269018"
+    "2d30ec283b7d775d"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -156,7 +156,7 @@ Vos équipiers peuvent alors travailler sur les modèles gratuits d’OpenCode, 
 Sur tout projet, ils utilisent les modèles gratuits dont les fournisseurs n’entraînent pas leurs modèles avec vos messages.
 Big Pickle, Flint 1.1 Free et Iceman Free peuvent utiliser vos messages pour améliorer leurs modèles, ils ne prennent donc que le travail d’un projet public que GitHub ou GitLab indique sous licence MIT.
 Ils n’atteignent jamais vos intégrations, comme Gmail, et n’utilisent un site où le navigateur de l’équipage reste connecté que si vous l’autorisez d’un clic.
-Un travail qui a déjà lu votre compte Google, des notes d’Infinitary Inbox ou un serveur MCP à une adresse web ne passe jamais sur eux.
+Un travail qui a déjà lu votre compte Google par l’intégration Google d’Infinitary, des notes d’Infinitary Inbox ou un serveur MCP à une adresse web ne passe jamais sur eux.
 Pour les tenir aussi à l’écart de ce travail, retirez-les de Simple sur le tableau **Modèles**.
 Votre second ne s’y assoit pas.
 Sans OpenCode installé, la puce est grisée et le lien à côté ouvre [la page d’installation d’OpenCode](https://opencode.ai/download).

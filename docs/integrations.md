@@ -207,6 +207,7 @@ A call, every row of an ask ahead, a kept ask the captain's click takes, Allow f
 Its list and a show name no account a connection signed in as, which is the captain's own.
 A task whose conversation already holds words from outside, as the ledger of reads names it (`OutsideReads.holds`: fenced words a pass has not replaced, or a file from outside in its hand-over folder), never routes or moves to such a model ([Routing](routing.md)).
 The ledger notes only kinds with a fence of their own - Google, the inbox and an MCP server reached at an address - so a task that read only a forge connection or an MCP program run on the computer can still move to one, where its calls are then refused.
+Pages a task read in a signed-in task browser are not noted either, so what it read there stays in its conversation after such a move ([Task browser](task-browser.md#signed-in-sites)).
 
 ## Keys
 

@@ -103,7 +103,7 @@ Your crewmates can then work on OpenCode's free models, which start at Simple.
 On any project they use the free models whose providers do not train on your prompts.
 Big Pickle, Flint 1.1 Free and Iceman Free may use your prompts to improve their models, so they take only work on a public project that GitHub or GitLab lists as MIT-licensed.
 They never reach your integrations, such as Gmail, and use a site your crew's browser keeps signed in only when you click to allow it.
-Work that has read your Google account, Infinitary Inbox notes or an MCP server at a web address never moves to them.
+Work that has read your Google account through Infinitary's Google integration, Infinitary Inbox notes or an MCP server at a web address never moves to them.
 To keep them off that work too, take them out of Simple on the **Models** board.
 Your first mate does not sit on them.
 Without OpenCode installed, the chip is greyed out and the link beside it opens [OpenCode's install page](https://opencode.ai/download).

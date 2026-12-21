@@ -464,5 +464,9 @@ describe('a task on a model that trains, on a computer that runs work (docs/task
     trains = false;
     await browser.navigate({ url: "https://mail.example.com/inbox" });
     expect(pages.at(-1)?.opened.kept).toBe(true);
+    // Back on a model that trains, the site the rule gave goes at its next command.
+    trains = true;
+    await browser.navigate({ url: "https://mail.example.com/inbox" });
+    expect(pages.at(-1)?.opened.kept).toBeUndefined();
   });
 });

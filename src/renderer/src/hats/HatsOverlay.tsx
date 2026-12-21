@@ -360,6 +360,7 @@ export function HatsOverlay() {
               top: hat.line.top,
               maxWidth: empty.width || undefined,
               fontSize: hat.line.fontPx,
+              fontFamily: empty.fontFamily,
               lineHeight: `${empty.height}px`,
             }}
           >

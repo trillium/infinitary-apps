@@ -9,7 +9,11 @@
       "provenance": {
         "origin": "change"
       },
-      "noPicture": "The change is a small mark over each empty box, the same hat the other release pictures of hats already show on words, so a still of it would add nothing a person could not read from the note.",
+      "picture": {
+        "dark": "cursorless-empty-box-hats-dark.webp",
+        "light": "cursorless-empty-box-hats-light.webp",
+        "alt": "A card with two empty text boxes: one with a hint, Search the notes, and one with no hint that shows its name, File name, dimly, each with a small hat over its first letters."
+      },
       "noDocsSite": "The Keyboard page is written from the app's command list and its words, which this change leaves as they were; no hand-written page covers hats."
     }
   ],

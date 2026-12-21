@@ -214,6 +214,13 @@ export const shellChannels = {
     request: z.tuple([z.boolean()]),
     response: webViewStateSchema,
   },
+  // Whether your own tailnet devices open the page with no link (docs/web-view.md, "Who gets in").
+  "inf:webview:keyless:set": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.boolean()]),
+    response: webViewStateSchema,
+  },
   // The overlay's page starts: the card the newest notification was about, never taken from the
   // click, and this opening's message - the window's unsent one, words kept from an earlier overlay,
   // or an empty one (docs/card-overlay.md, "The message box").

@@ -5856,6 +5856,8 @@
 "settingsGeneralWebViewCopied" = "Đã sao chép";
 "settingsGeneralWebViewCopy" = "Sao chép liên kết";
 "settingsGeneralWebViewDescription" = "Mở Infinitary trong trình duyệt trên máy tính này hoặc trên thiết bị khác trong mạng Tailscale của bạn. Bạn bật và tắt tại đây trong khi ứng dụng vẫn chạy.";
+"settingsGeneralWebViewKeyless" = "Open with no link from your own devices";
+"settingsGeneralWebViewKeylessDescription" = "A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.";
 "settingsGeneralWebViewLaunch" = "Lần chạy này được khởi động bằng INFINITARY_WEB_VIEW, nên chế độ xem web cũng bật mỗi khi Infinitary khởi động.";
 "settingsGeneralWebViewLinkFor" = "Liên kết cho %1$@";
 "settingsGeneralWebViewLinksNote" = "Mỗi lần bật sẽ tạo liên kết mới. Ai có liên kết đều mở được chế độ xem web, nên chỉ chia sẻ cho thiết bị của chính bạn.";

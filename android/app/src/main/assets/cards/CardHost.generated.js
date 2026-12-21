@@ -175264,6 +175264,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open Infinitary in a browser on this computer or on another device on your Tailscale network. It starts and stops here while the app keeps running.`;
   }
+  function settingsGeneralWebViewKeyless() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öþéñ ŵîţĥ ñö ļîñķ ƒŕöɱ ýöûŕ öŵñ ðéṽîçéš ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open with no link from your own devices‬`;
+    }
+    return `Open with no link from your own devices`;
+  }
+  function settingsGeneralWebViewKeylessDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å ðéṽîçé ýöû áŕé šîĝñéð îñ ţö Ţáîļšçáļé áš, ŵîţĥ ñö ţáĝš, öþéñš ţĥé ŵéƀ ṽîéŵ'š áððŕéšš ŵîţĥ ñö ļîñķ. Öţĥéŕ ðéṽîçéš šţîļļ ñééð ţĥé ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.‬`;
+    }
+    return `A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.`;
+  }
   function settingsGeneralWebViewLaunch() {
     switch (currentLanguage()) {
       case "ar":
@@ -272144,6 +272162,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralWebViewCopied,
     settingsGeneralWebViewCopy,
     settingsGeneralWebViewDescription,
+    settingsGeneralWebViewKeyless,
+    settingsGeneralWebViewKeylessDescription,
     settingsGeneralWebViewLaunch,
     settingsGeneralWebViewLinkFor,
     settingsGeneralWebViewLinksNote,
@@ -279459,6 +279479,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralWebViewCopied": [],
     "settingsGeneralWebViewCopy": [],
     "settingsGeneralWebViewDescription": [],
+    "settingsGeneralWebViewKeyless": [],
+    "settingsGeneralWebViewKeylessDescription": [],
     "settingsGeneralWebViewLaunch": [],
     "settingsGeneralWebViewLinkFor": ["address"],
     "settingsGeneralWebViewLinksNote": [],

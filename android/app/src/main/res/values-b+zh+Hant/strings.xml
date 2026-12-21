@@ -6526,6 +6526,8 @@
     <string name="settingsGeneralWebViewCopied">已拷貝</string>
     <string name="settingsGeneralWebViewCopy">拷貝連結</string>
     <string name="settingsGeneralWebViewDescription">在這台電腦或 Tailscale 網路中的其他裝置上，用瀏覽器開啟 Infinitary。App 保持執行，在這裡即可開啟或關閉。</string>
+    <string name="settingsGeneralWebViewKeyless">Open with no link from your own devices</string>
+    <string name="settingsGeneralWebViewKeylessDescription">A device you are signed in to Tailscale as, with no tags, opens the web view\'s address with no link. Other devices still need the link.</string>
     <string name="settingsGeneralWebViewLaunch">這次執行是以 INFINITARY_WEB_VIEW 啟動的，因此每次啟動 Infinitary 時網頁檢視也會啟動。</string>
     <string name="settingsGeneralWebViewLinkFor">%1$s 的連結</string>
     <string name="settingsGeneralWebViewLinksNote">每次啟動都會產生新連結。任何拿到連結的人都能開啟網頁檢視，請只分享給你自己的裝置。</string>

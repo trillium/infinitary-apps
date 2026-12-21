@@ -763,6 +763,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "window",
     "This computer's web view switch, which hands out a link holding the run's token; set where the person sees the link, never by a page or a command",
   ],
+  "inf:webview:keyless:set": [
+    "window",
+    "This computer's switch for opening the web view with no link from the person's own tailnet devices, set where the person sees the web view's Settings row, never by a page or a command",
+  ],
   "inf:overlay:ready": ["window", "The card overlay's page drew its card, so its panel shows"],
   "inf:overlay:hide": ["window", "The card overlay's page let go, so its panel goes"],
   "inf:overlay:hand-back": [

@@ -16,7 +16,9 @@ describe("the web view's frames", () => {
   });
   it("refuses a frame that is neither", () => {
     expect(webViewReplyFrame.safeParse({ kind: "answer", id: 1 }).success).toBe(false);
-    expect(webViewRequestFrame.safeParse({ kind: "hello" }).success).toBe(false);
+    // A hello with no token is a page with no key, which the Mac may let in from a tailnet device.
+    expect(webViewRequestFrame.safeParse({ kind: "hello" }).success).toBe(true);
+    expect(webViewRequestFrame.safeParse({ kind: "hello", token: "" }).success).toBe(false);
     expect(
       webViewRequestFrame.safeParse({ kind: "invoke", id: -1, channel: "c", args: [] }).success,
     ).toBe(false);

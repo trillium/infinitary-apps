@@ -16,6 +16,7 @@ import { serveBrowserRuns, windowRuns } from "../shellWindowRuns";
 import { ownRunFlavor } from "../workContext";
 import { createWebViewControl, type WebViewControl } from "./control";
 import { TailnetName } from "./tailnetName";
+import { keylessPeerFor, ownerCheck } from "./tailnetOwner";
 import {
   startWebView,
   type WebView,
@@ -43,7 +44,11 @@ type WebViewHostOptions = {
  * is never logged: a command on this Mac asks for it once with the key
  * written under the data folder, and this Mac's own window shows it.
  */
-async function begin(options: WebViewHostOptions, setting: string): Promise<WebView> {
+async function begin(
+  options: WebViewHostOptions,
+  setting: string,
+  keyless: () => boolean,
+): Promise<WebView> {
   const { shell, keyReminders, cardOverlay } = options;
   const none =
     (value: unknown): WebViewLocalAnswer =>
@@ -108,6 +113,8 @@ async function begin(options: WebViewHostOptions, setting: string): Promise<WebV
     setting,
     reach: webViewReach(settingFrom(process.env, "WEB_VIEW_REACH")),
     linkKeyFile: join(options.dataDir, "web-view", "key"),
+    // A page with no key is let in only from the captain's own untagged tailnet devices, while the Settings switch is on.
+    keylessPeer: keylessPeerFor(keyless, ownerCheck()),
     port,
     log: (line) => console.info(`[infinitary] ${line}`),
   });
@@ -126,7 +133,7 @@ export function webViewControlFor(options: WebViewHostOptions): WebViewControl {
   return createWebViewControl({
     file: join(options.dataDir, "web-view.json"),
     launchSetting: webViewAsked(asked) ? asked : undefined,
-    start: (setting) => begin(options, setting),
+    start: (setting, keyless) => begin(options, setting, keyless),
     tailnetName: new TailnetName(),
     log: (line) => console.info(`[infinitary] ${line}`),
   });

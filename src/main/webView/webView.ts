@@ -55,7 +55,8 @@ import { terminalCode } from "../linkCommand";
  * Tailscale address (`tailnetAddress`, then `listenAddresses`), it answers
  * only a peer on loopback or the tailnet, and every
  * socket must open with the run's token, a hello in its first ten seconds,
- * from a page of its own Origin. The page itself is the same public bundle
+ * from a page of its own Origin, or, from a tailnet device the owner check
+ * admits, with no token at all (`keylessAdmitted`). The page itself is the same public bundle
  * the app ships; nothing it shows comes from it. A page watches (reads
  * alone) unless the run asks for the captain's full reach.
  */
@@ -194,6 +195,12 @@ export type WebViewOptions = {
   port: number;
   /** A test hands its own token; a run makes a fresh one. */
   token?: string;
+  /**
+   * Whether a tailnet device may open a page with no key. Asked only for a
+   * tailnet peer that sends a hello with no token; loopback never reaches it.
+   * Without it, no keyless page is let in.
+   */
+  keylessPeer?: (address: string) => Promise<boolean>;
   log?: (line: string) => void;
 };
 
@@ -218,6 +225,8 @@ export type WebView = {
   links: string[];
   /** The link a phone opens as a code: the first tailnet address's, IPv4 before IPv6; null while none listens there. */
   phoneLink: string | null;
+  /** Drops every page let in with no key, the pending ones included, as the Settings switch going off does. */
+  dropKeyless(): void;
   token: string;
   reach: WebViewReach;
   /**
@@ -272,15 +281,38 @@ export function tailnetInterfaceAddresses(
  * besides loopback the web view listens on or answers a peer from.
  */
 export function onTailnet(address: string): boolean {
-  const plain = address.toLowerCase().replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/, "");
+  const plain = plainAddress(address);
   const family = isIP(plain);
   return family !== 0 && TAILNET.check(plain, family === 4 ? "ipv4" : "ipv6");
+}
+
+/** An address as a peer's socket names it, lower-cased, with an IPv4-mapped IPv6 form read as plain IPv4. */
+function plainAddress(address: string): string {
+  return address.toLowerCase().replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/, "");
+}
+
+/**
+ * Whether a keyless hello from a peer is let in: only from a tailnet address
+ * the check admits, never loopback, and a check that throws is a no. The
+ * decision the socket takes, as a function of the address and the check, so
+ * each refusal can be tested without a tailnet.
+ */
+export async function keylessAdmitted(
+  address: string,
+  check: (plain: string) => Promise<boolean>,
+): Promise<boolean> {
+  if (!onTailnet(address)) return false;
+  try {
+    return (await check(plainAddress(address))) === true;
+  } catch {
+    return false;
+  }
 }
 
 /** Whether a peer's address is loopback or on the tailnet: the only peers the web view answers. */
 export function peerIsOurs(address: string | undefined): boolean {
   if (!address) return false;
-  const plain = address.toLowerCase().replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/, "");
+  const plain = plainAddress(address);
   const family = isIP(plain);
   if (family === 0) return false;
   return LOOPBACK.check(plain, family === 4 ? "ipv4" : "ipv6") || onTailnet(plain);
@@ -288,7 +320,7 @@ export function peerIsOurs(address: string | undefined): boolean {
 
 /** Whether a peer's address is this Mac's loopback. */
 function peerIsLoopback(address: string | undefined): boolean {
-  const plain = (address ?? "").toLowerCase().replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/, "");
+  const plain = plainAddress(address ?? "");
   const family = isIP(plain);
   return family !== 0 && LOOPBACK.check(plain, family === 4 ? "ipv4" : "ipv6");
 }
@@ -406,6 +438,10 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     CORE_INVOKE_CHANNELS.filter((c) => !PROGRAM_ONLY_CHANNELS.has(c)),
   );
   const clients = new Set<WebSocket>();
+  // The sockets let in with no key, pending ones included: dropped when the switch goes off.
+  const keyless = new Set<WebSocket>();
+  // Set once the web view closes: no socket is welcomed after that.
+  let stopping = false;
   // Each connected page's send, and when the person last used it (a key, a press or focus there): the newest is the one a browser run goes to.
   const pages = new Map<WebSocket, { push: (c: PushChannel, p: unknown) => void; spoke: number }>();
   /** The bytes of the pushes each page's socket has not yet taken. */
@@ -825,8 +861,21 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     };
     // i18n-exempt: a close reason on the wire, read by the page's code
     const hello = setTimeout(() => ws.close(4401, "No hello."), HELLO_MS);
+    // Set while a keyless hello from a tailnet peer waits on the check; a frame before welcome still closes the socket.
+    let pendingKeyless = false;
+
+    function welcome(): void {
+      if (stopping || ws.readyState !== WebSocket.OPEN) return;
+      welcomed = true;
+      clearTimeout(hello);
+      clients.add(ws);
+      pages.set(ws, { push: client.push, spoke: Date.now() });
+      send(ws, { kind: "welcome" });
+    }
 
     ws.on("message", (raw: RawData, isBinary: boolean) => {
+      // A socket already closing, such as a page the switch dropped, is served nothing more.
+      if (ws.readyState !== WebSocket.OPEN) return;
       // i18n-exempt: a close reason on the wire, read by the page's code
       if (isBinary) return void ws.close(4400, "Text frames only.");
       let frame: ReturnType<typeof webViewRequestFrame.safeParse>;
@@ -840,14 +889,25 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       if (!frame.success) return void ws.close(4400, "Not a frame.");
       const asked = frame.data;
       if (asked.kind === "hello") {
-        if (welcomed) return;
+        if (welcomed || pendingKeyless) return;
+        if (asked.token === undefined) {
+          // Loopback keeps the key; a tailnet peer is let in only when the check admits its address.
+          pendingKeyless = true;
+          keyless.add(ws);
+          void keylessAdmitted(
+            from,
+            (plain) => options.keylessPeer?.(plain) ?? Promise.resolve(false),
+          ).then((allowed) => {
+            pendingKeyless = false;
+            // i18n-exempt: a close reason on the wire, read by the page's code
+            if (!allowed) return void ws.close(4401, "Wrong token.");
+            welcome();
+          });
+          return;
+        }
         // i18n-exempt: a close reason on the wire, read by the page's code
         if (!tokenMatches(asked.token, token)) return void ws.close(4401, "Wrong token.");
-        welcomed = true;
-        clearTimeout(hello);
-        clients.add(ws);
-        pages.set(ws, { push: client.push, spoke: Date.now() });
-        return send(ws, { kind: "welcome" });
+        return welcome();
       }
       // i18n-exempt: a close reason on the wire, read by the page's code
       if (!welcomed) return void ws.close(4401, "Hello first.");
@@ -922,6 +982,7 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     }
 
     ws.on("close", () => {
+      keyless.delete(ws);
       clearTimeout(hello);
       clients.delete(ws);
       pages.delete(ws);
@@ -961,9 +1022,16 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
         },
       };
     },
+    dropKeyless() {
+      // i18n-exempt: a close reason on the wire, read by the page's code
+      for (const ws of keyless) ws.close(4401, "Wrong token.");
+      keyless.clear();
+    },
     async close() {
+      stopping = true;
       stopPushes();
-      for (const ws of clients) ws.terminate();
+      // Every socket the server holds, welcomed or still on its hello, so the server closes at once.
+      for (const ws of sockets.clients) ws.terminate();
       await Promise.all(servers.map(close));
       if (options.linkKeyFile) await rm(options.linkKeyFile, { force: true });
     },

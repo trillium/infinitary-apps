@@ -6083,6 +6083,8 @@ object PhoneMessages {
     fun `settingsGeneralWebViewCopied`(): String = PhoneWords.format("settingsGeneralWebViewCopied", listOf())
     fun `settingsGeneralWebViewCopy`(): String = PhoneWords.format("settingsGeneralWebViewCopy", listOf())
     fun `settingsGeneralWebViewDescription`(): String = PhoneWords.format("settingsGeneralWebViewDescription", listOf())
+    fun `settingsGeneralWebViewKeyless`(): String = PhoneWords.format("settingsGeneralWebViewKeyless", listOf())
+    fun `settingsGeneralWebViewKeylessDescription`(): String = PhoneWords.format("settingsGeneralWebViewKeylessDescription", listOf())
     fun `settingsGeneralWebViewLaunch`(): String = PhoneWords.format("settingsGeneralWebViewLaunch", listOf())
     fun `settingsGeneralWebViewLinkFor`(`address`: String): String = PhoneWords.format("settingsGeneralWebViewLinkFor", listOf(`address`))
     fun `settingsGeneralWebViewLinksNote`(): String = PhoneWords.format("settingsGeneralWebViewLinksNote", listOf())

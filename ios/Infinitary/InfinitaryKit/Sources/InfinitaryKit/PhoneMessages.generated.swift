@@ -6083,6 +6083,8 @@ public enum PhoneMessages {
     public static func `settingsGeneralWebViewCopied`() -> String { PhoneWords.format("settingsGeneralWebViewCopied", []) }
     public static func `settingsGeneralWebViewCopy`() -> String { PhoneWords.format("settingsGeneralWebViewCopy", []) }
     public static func `settingsGeneralWebViewDescription`() -> String { PhoneWords.format("settingsGeneralWebViewDescription", []) }
+    public static func `settingsGeneralWebViewKeyless`() -> String { PhoneWords.format("settingsGeneralWebViewKeyless", []) }
+    public static func `settingsGeneralWebViewKeylessDescription`() -> String { PhoneWords.format("settingsGeneralWebViewKeylessDescription", []) }
     public static func `settingsGeneralWebViewLaunch`() -> String { PhoneWords.format("settingsGeneralWebViewLaunch", []) }
     public static func `settingsGeneralWebViewLinkFor`(`address`: String) -> String { PhoneWords.format("settingsGeneralWebViewLinkFor", [`address`]) }
     public static func `settingsGeneralWebViewLinksNote`() -> String { PhoneWords.format("settingsGeneralWebViewLinksNote", []) }
@@ -14787,6 +14789,8 @@ extension PhoneWords {
         "settingsGeneralWebViewCopied": [],
         "settingsGeneralWebViewCopy": [],
         "settingsGeneralWebViewDescription": [],
+        "settingsGeneralWebViewKeyless": [],
+        "settingsGeneralWebViewKeylessDescription": [],
         "settingsGeneralWebViewLaunch": [],
         "settingsGeneralWebViewLinkFor": ["address"],
         "settingsGeneralWebViewLinksNote": [],

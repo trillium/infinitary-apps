@@ -340,6 +340,7 @@ export function registerIpc(options: IpcOptions): void {
   // The web view's switch and where it listens, for this computer's own window alone (docs/web-view.md).
   handleInvoke("inf:webview:state", rendererSource, () => webView.state());
   handleInvoke("inf:webview:set", rendererSource, (_event, on) => webView.set(on));
+  handleInvoke("inf:webview:keyless:set", rendererSource, (_event, on) => webView.setKeyless(on));
   handleInvoke("inf:overlay:settings", rendererSource, () => cardOverlay.controller.current());
   handleInvoke("inf:overlay:settings:set", rendererSource, (_event, next) => cardOverlay.set(next));
   // The rest are the overlay page's alone: any other page asking changes nothing.

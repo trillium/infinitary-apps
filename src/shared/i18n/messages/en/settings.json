@@ -1210,6 +1210,8 @@
   "settingsGeneralWebViewCopied": "Copied",
   "settingsGeneralWebViewCopy": "Copy link",
   "settingsGeneralWebViewDescription": "Open Infinitary in a browser on this computer or on another device on your Tailscale network. It starts and stops here while the app keeps running.",
+  "settingsGeneralWebViewKeyless": "Open with no link from your own devices",
+  "settingsGeneralWebViewKeylessDescription": "A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.",
   "settingsGeneralWebViewLaunch": "This run was started with INFINITARY_WEB_VIEW, so the web view also starts whenever Infinitary starts.",
   "settingsGeneralWebViewLinkFor": "Link for {address}",
   "settingsGeneralWebViewLinksNote": "Each start makes new links. Anyone who has a link can open the web view, so share it only with your own devices.",

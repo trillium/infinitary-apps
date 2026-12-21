@@ -75,6 +75,8 @@ Upstream main e217a3e23 and v0.8.18 3941e74d6 still key them that way and read n
 
 Upstream main cffdf54592 has no `execArgv` or OpenSSL configuration in its vitest.config.ts and no `tests/helpers/certificateRequest.cnf`; the certificate-request change was not pushed upstream, so it is fork-only.
 
+Upstream main 9a0b34be08 still starts the person-word stand-in copies with `--experimental-transform-types` (src/main/personWord.integration.test.ts, from feat(devices) d579176a72), so that file fails the same way under Node 26; the fix can be offered upstream.
+
 Upstream main 529cddca9 has no module-mock refusal: its tests/helpers/pureProject.ts leaves vi.mock alone, and its shared unit project still runs files that call vi.mock, among them three the fork does not have yet: src/core/orchestrator/firstmateAgent.actionAuthority.test.ts, src/core/orchestrator/turnAuthority.bounded.test.ts and tests/note-place-eval.test.ts.
 
 Upstream main bbaf6e999 still names `journeys.yml` and `verify.yml` with `perf` as the latency check's routes, in docs/testing.md and the spec's skip reason; the doc fix can be offered upstream.
@@ -88,6 +90,8 @@ check:changed's main block changed upstream (its own hold's payload, `say`); kee
 Keep the newest-registration readiness logic and the deferring-rules hold (`receiveRules`, `focused` and the log predicate's rules line) in tests/helpers/phoneKeyboard.ts; upstream has not changed that helper or tests/phone-keyboard.test.ts since the sync point.
 
 Keep `execArgv: certificateRequest` in vitest.config.ts and tests/helpers/certificateRequest.cnf through a conflict there: without them, a test that fetches a Mac's curl under Node 26 fails again.
+
+Keep `--experimental-transform-types` out of `NODE_SOURCE` in src/main/personWord.integration.test.ts through a conflict there: with it, that file fails again under Node 26.
 
 Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's isolatedUnit every upstream test file that calls vi.mock or vi.doMock outside it, those three included; a file the merge misses fails with the refusal's message.
 

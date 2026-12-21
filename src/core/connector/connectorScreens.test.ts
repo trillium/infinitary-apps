@@ -498,15 +498,22 @@ describe("how a screen views its card", () => {
 
 // FORK-844, the captain's standing ask: each feature ships behind a setting that is on until they turn it off.
 describe("the switch over the screens", () => {
-  it("starts on, refuses both tools by its name in Settings while off, and stays off across a restart", async () => {
-    const connector = await connected(["screens"]);
+  it("starts on, refuses screens, show_card and screenshot by its name in Settings while off, and stays off across a restart", async () => {
+    const connector = await connected(["screens", "read"]);
     expect(connector.store.screensOn()).toBe(true);
     onPhone("card-release");
+    screens.shown(ownWindow(), undefined, {
+      screen: "window-office",
+      card: "card-release",
+      visible: true,
+    });
     connector.store.setScreensOn(false);
     const show = { screen: "phone-a", card: "card-deploy" };
     for (const refused of [
       await call(connector, "screens", {}),
+      await call(connector, "screens", { include: { screenshot: true } }),
       await call(connector, "show_card", show),
+      await call(connector, "screenshot", { screen: "window-office" }),
     ]) {
       expect(refused.error).toBe(true);
       expect(refused.text).toContain("Let programs see and guide your screens is off");

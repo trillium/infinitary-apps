@@ -9,7 +9,7 @@
       "picture": {
         "dark": "cursorless-hats-on-iphone-dark.webp",
         "light": "cursorless-hats-on-iphone-light.webp",
-        "alt": "The iPhone app's Tasks list with a grey hat over one letter of each task's words"
+        "alt": "The iPhone app's Tasks list with a colored hat over one letter of each word"
       },
       "docsSite": ["iphone-and-ipad"],
       "provenance": { "origin": "change" }

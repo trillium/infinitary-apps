@@ -148,8 +148,7 @@ import UIKit
     }
 
     private func place(_ reading: PhoneHatsReading, engine: PhoneHatsEngine, row: PhoneHatsRow, in window: UIWindow) {
-        let empty = PhoneHatsBoxes.emptyFrames(in: window)
-        lines = reading.lines.filter { line in !empty.contains { $0.contains(CGPoint(x: line.frame.midX, y: line.frame.midY)) } }
+        lines = PhoneHatsBoxes.lines(reading.lines, in: window)
         placings += 1
         let at = window.phoneFirstResponder().map { $0.convert(CGPoint(x: $0.bounds.midX, y: $0.bounds.midY), to: window) }
             ?? CGPoint(x: window.bounds.midX, y: window.bounds.midY)

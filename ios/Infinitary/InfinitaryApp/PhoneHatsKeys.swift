@@ -35,6 +35,8 @@ struct PhoneHatsKeys: UIViewRepresentable {
 
         /// Every key hat mode names: a hat's character, ⇧ with a colour's or shape's letter, ⌃ with an action's letter,
         /// Backspace and Escape. A symbol typed with ⇧ is its own command, since a key command hands on no event.
+        /// A ⇧ letter is registered as the letter and as its capital, so the press reaches hat mode whichever of the
+        /// two UIKit matches it by: with the letter alone, the simulator's ⇧G never reached it.
         private static let taking: [UIKeyCommand] = {
             let letters = "abcdefghijklmnopqrstuvwxyz".map(String.init)
             let plain = letters + "0123456789".map(String.init) + "-=[];',./`\\".map(String.init)
@@ -42,6 +44,7 @@ struct PhoneHatsKeys: UIViewRepresentable {
             let none: UIKeyModifierFlags = [], shift: UIKeyModifierFlags = .shift, control: UIKeyModifierFlags = .control
             var made: [(String, UIKeyModifierFlags)] = plain.map { ($0, none) }
             made += letters.map { ($0, shift) }
+            made += letters.map { ($0.uppercased(), shift) }
             made += letters.map { ($0, control) }
             made += shifted.map { ($0, shift) }
             made += [(UIKeyCommand.inputEscape, none), ("\u{8}", none)]
@@ -86,8 +89,8 @@ struct PhoneHatsKeys: UIViewRepresentable {
         static func press(_ input: String, _ flags: UIKeyModifierFlags) -> PhoneHatPress {
             if input == UIKeyCommand.inputEscape { return PhoneHatPress(key: "Escape", code: "Escape") }
             if input == "\u{8}" { return PhoneHatPress(key: "Backspace", code: "Backspace") }
-            let shift = flags.contains(.shift)
             let letter = input.count == 1 && input.first?.isLetter == true
+            let shift = flags.contains(.shift) || (letter && input != input.lowercased())
             let key = shift && letter ? input.uppercased() : input
             return PhoneHatPress(key: key, code: letter ? "Key\(input.uppercased())" : "", ctrl: flags.contains(.control),
                                  shift: shift)

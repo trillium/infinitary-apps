@@ -23,19 +23,104 @@ import UIKit
         return found
     }
 
-    /// Where the empty text boxes sit. The words drawn in one are its placeholder, which the box does not hold, so they
-    /// get no hat, as the desktop puts none on a placeholder.
-    static func emptyFrames(in window: UIWindow) -> [CGRect] {
-        var found: [CGRect] = []
+    /// The screen's lines with each text box's words taken from the box itself. A box holds its words exactly and
+    /// where each letter sits, which a reading of the screen can run together, as it once read "harbour rope" as one
+    /// word, so a box the picture shows words in gives its own lines in place of the read ones. A box the picture shows
+    /// no words in is covered, scrolled away or blank and gives none, so no hat lands on a sheet over it. The words drawn
+    /// in an empty box are its placeholder, which the box does not hold, so they get no hat, as the desktop puts none
+    /// on a placeholder.
+    static func lines(_ read: [PhoneHatsReading.Line], in window: UIWindow) -> [PhoneHatsReading.Line] {
+        var lines = read
         func walk(_ view: UIView) {
             guard !view.isHidden, view.alpha > 0.01 else { return }
-            if view is UITextView || view is UITextField, text(of: view)?.isEmpty ?? true {
-                found.append(view.convert(view.bounds, to: window))
+            if let field = view as? (UIView & UITextInput), view is UITextView || view is UITextField {
+                let frame = view.convert(view.bounds, to: window)
+                let inside = { (line: PhoneHatsReading.Line) in frame.contains(CGPoint(x: line.frame.midX, y: line.frame.midY)) }
+                let held = text(of: view) ?? ""
+                if held.isEmpty {
+                    lines.removeAll(where: inside)
+                } else if lines.contains(where: inside), let own = ownLines(of: field, text: held, in: window, visible: frame) {
+                    lines.removeAll(where: inside)
+                    lines += own
+                }
             }
             view.subviews.forEach(walk)
         }
         walk(window)
-        return found
+        return lines.sorted { ($0.frame.minY, $0.frame.minX) < ($1.frame.minY, $1.frame.minX) }
+    }
+
+    /// The box's text as it lays it out, one line per row it draws, in window points; nil when the box gives no place
+    /// for a letter, as a field not being edited can, so the screen's reading stands.
+    private static func ownLines(of field: UIView & UITextInput, text: String, in window: UIWindow,
+                                 visible: CGRect) -> [PhoneHatsReading.Line]? {
+        let units = text.utf16.count
+        // A box past a screen of text is read from the screen; placing every letter would hold up the frame.
+        guard units <= 1_000 else { return nil }
+        let size = ((field as? UITextView)?.font ?? (field as? UITextField)?.font)?.pointSize
+        let shown = visible.intersection(window.bounds)
+        var rects: [CGRect] = []
+        rects.reserveCapacity(units)
+        var lines: [PhoneHatsReading.Line] = []
+        var start = 0
+        var row: CGFloat?
+        func close(at end: Int) {
+            defer { start = end; row = nil }
+            guard end > start, let line = line(text, rects, start..<end, size: size), shown.contains(CGPoint(x: line.frame.midX, y: line.frame.midY))
+            else { return }
+            lines.append(line)
+        }
+        var offset = 0
+        for character in text {
+            let length = String(character).utf16.count
+            defer { offset += length }
+            guard let from = field.position(from: field.beginningOfDocument, offset: offset),
+                  let to = field.position(from: from, offset: length), let range = field.textRange(from: from, to: to) else { return nil }
+            let rect = field.convert(field.firstRect(for: range), to: window)
+            guard !rect.isNull, rect.minX.isFinite, rect.minY.isFinite, rect.height > 0 else { return nil }
+            if character.isNewline {
+                rects += Array(repeating: rect, count: length)
+                close(at: offset)
+                start = offset + length
+                continue
+            }
+            // A wrapped line starts where a letter sits a row lower than the line's first.
+            if let row, abs(rect.midY - row) > rect.height / 2 { close(at: offset) }
+            if row == nil { row = rect.midY }
+            rects += Array(repeating: rect, count: length)
+        }
+        close(at: units)
+        return lines
+    }
+
+    /// One drawn row of the box: each word's box at the font's size, centred on the row, as the screen reading boxes a
+    /// word, so a hat sits the same height over a box's words as over the rest.
+    private static func line(_ text: String, _ rects: [CGRect], _ units: Range<Int>, size: CGFloat?) -> PhoneHatsReading.Line? {
+        let string = (text as NSString).substring(with: NSRange(location: units.lowerBound, length: units.count))
+        guard string.contains(where: { !$0.isWhitespace }) else { return nil }
+        let utf16 = Array(string.utf16)
+        let own = Array(rects[units])
+        let centers = own.map(\.midX)
+        var boxes = own
+        var frame: CGRect?
+        var index = 0
+        while index < utf16.count {
+            guard !isSpace(utf16[index]) else { index += 1; continue }
+            var end = index
+            while end < utf16.count, !isSpace(utf16[end]) { end += 1 }
+            let union = own[index..<end].reduce(CGRect.null) { $0.union($1) }
+            let height = size ?? union.height
+            let box = CGRect(x: union.minX, y: union.midY - height / 2, width: union.width, height: height)
+            for unit in index..<end { boxes[unit] = box }
+            frame = frame?.union(box) ?? box
+            index = end
+        }
+        guard let frame else { return nil }
+        return PhoneHatsReading.Line(text: string, frame: frame, centers: centers, boxes: boxes)
+    }
+
+    private static func isSpace(_ unit: UInt16) -> Bool {
+        unit == 0x20 || unit == 0x09 || unit == 0x0A || unit == 0x0D || unit == 0xA0
     }
 
     static func isMessageBox(_ field: UITextView) -> Bool {

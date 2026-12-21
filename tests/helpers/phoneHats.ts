@@ -33,6 +33,8 @@ export function phoneHatsControls(
 ) {
   const row = () => core.services.settings.getHats();
   const save = (next: HatsSettings) => core.dispatch("inf:settings:hats:set", [next]);
+  // The first mate's card gets an id of its own from the one asked for, which a closed card is read by.
+  let card = HATS_CARD;
   return {
     async command(key: string): Promise<unknown> {
       switch (key) {
@@ -40,7 +42,7 @@ export function phoneHatsControls(
           return { row: row() };
         case "GET hats-chosen": {
           // The phone takes a pressed card off Home before this computer closes it with the choice.
-          const past = () => core.services.supervisor.cards.past(HATS_CARD);
+          const past = () => core.services.supervisor.cards.past(card);
           await until(() => past() !== undefined);
           return { chosen: past()?.ending.actionId ?? null };
         }
@@ -50,7 +52,7 @@ export function phoneHatsControls(
           return { row: row() };
         case "POST hats-card": {
           await clearPhoneCards(core);
-          const id = core.services.supervisor.addFirstmateCard({
+          card = core.services.supervisor.addFirstmateCard({
             id: HATS_CARD,
             title: "The harbour chart",
             body: "<p>The north buoy moved twenty metres east.</p>",
@@ -58,7 +60,7 @@ export function phoneHatsControls(
           });
           core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
           core.services.supervisor.cards.flushBroadcast();
-          return { id, choice: HATS_CARD_CHOICE.label };
+          return { id: card, choice: HATS_CARD_CHOICE.label };
         }
         case "POST hats-tasks": {
           // Two screens of titles that each end in their own word, so a scroll brings words into frame that the first

@@ -2368,6 +2368,7 @@
     <string name="hatsActionFollow">Seguir</string>
     <string name="hatsActionPoint">Señalar</string>
     <string name="hatsActionTake">Tomar</string>
+    <string name="hatsAnswerAnnotateNoBox">Annotate did not open a note box for those words in time; say it again</string>
     <string name="hatsAnswerAnnotateUnreachable">Annotate reaches the words in a card\'s body, and that text is not in one</string>
     <string name="hatsAnswerCardPage">That selection runs over more than one line of a card\'s own page, which a Talon command cannot select</string>
     <string name="hatsAnswerControl">%1$s is a control on the page; take its hat to press it</string>

@@ -880,7 +880,7 @@ export type HostMessage =
       type: "hats-act";
       document: string;
       seq: number;
-      act: "take" | "follow" | "edit" | "insert" | "scroll" | "caret";
+      act: "take" | "follow" | "edit" | "insert" | "scroll" | "caret" | "fold";
       line: number;
       from: number;
       to: number;
@@ -888,6 +888,8 @@ export type HostMessage =
       text?: string;
       /** Where `scroll` puts the word in the page's view; the nearest edge when absent. */
       block?: "start" | "center" | "end";
+      /** What `fold` does to the closest `<details>` around the word: open it, close it, or toggle it when absent. */
+      open?: boolean;
       /** A `take` that runs on to character `endTo` of the read's line `endLine`; `endWord` is the characters before `endTo`, which the page checks as `word`. */
       endLine?: number;
       endTo?: number;

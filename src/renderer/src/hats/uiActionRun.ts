@@ -5,7 +5,8 @@ import { goToPlace, taskNamed } from "../app/goTo";
 import { shownEntry } from "../app/stack";
 import { useShellStore } from "../app/store";
 import { taskKeyIndex } from "../cards/taskLinks";
-import type { HatTarget } from "./hatTarget";
+import { actOnCardLine } from "./frameActs";
+import { type HatTarget, namedTask } from "./hatTarget";
 
 /** Asks the shell page to run a window command by its id. */
 export type RunWindowCommand = (id: string) => Promise<{ ran: boolean; message: string }>;
@@ -44,15 +45,42 @@ async function bringForward(target: HatTarget): Promise<void> {
   });
 }
 
-/** The task's id a hat sits on, from a key in its words or the card's task. */
+/** The task's id a hat sits on: the task its words name, else the task of the card it sits in. */
 export async function taskIdOf(target: HatTarget): Promise<string> {
-  if (target.taskId) return target.taskId;
-  if (target.taskKey) {
-    const task = (await taskNamed(target.taskKey)) ?? undefined;
-    if (task) return task.id;
-  }
-  throw new Error(m.hatsAnswerNoTask());
+  const named = await namedTask(target);
+  const id = named?.id ?? target.cardTaskId;
+  if (!id) throw new Error(m.hatsAnswerNoTask());
+  return id;
 }
+
+/**
+ * Opens, closes or (with no direction) toggles the `<details>` section the
+ * hat's words sit in: in the window itself, or in a card's or panel's page,
+ * which only that page can reach. False when the words sit in no section.
+ */
+export async function foldSectionAt(target: HatTarget, open?: boolean): Promise<boolean> {
+  if (target.at) {
+    const { line, from, to } = target.at;
+    const result = await actOnCardLine(line, { act: "fold", from, to, open });
+    if (result === "moved") throw new Error(m.hatsAnswerMoved());
+    return result === "done";
+  }
+  const section = target.element?.closest("details");
+  if (!section) return false;
+  section.open = open ?? !section.open;
+  return true;
+}
+
+/** Window commands that show a task's own view, which a hat naming another task opens for that task. */
+const TASK_VIEW_COMMANDS = new Set([
+  "cards.show-info",
+  "cards.show-crewmate",
+  "cards.show-browser",
+]);
+
+/** Window commands that act on the card shown, which a hat outside every card cannot name. */
+const isCardCommand = (id: string): boolean =>
+  id.startsWith("cards.") || id === "focus.card-actions";
 
 /**
  * Runs the command a word is tied to on the card or task under the hat
@@ -67,6 +95,15 @@ export async function runCommandOn(
 ): Promise<void> {
   const action = uiActionOf(id);
   if (!action || action.run === "window") {
+    if (TASK_VIEW_COMMANDS.has(id)) {
+      // A hat on another task's key or row opens that task's record, never the shown card's.
+      const named = await namedTask(target);
+      if (named && named.id !== target.cardTaskId) {
+        if (!goToPlace("task", named.id)) throw new Error(m.hatsAnswerNoTask());
+        return;
+      }
+    }
+    if (isCardCommand(id) && !target.cardId) throw new Error(m.hatsAnswerNoCard());
     await bringForward(target);
     const answer = await run(id);
     if (!answer.ran) throw new Error(answer.message || m.hatsAnswerUnknown({ id }));
@@ -75,14 +112,13 @@ export async function runCommandOn(
   if (action.run === "input") throw new Error(m.hatsAnswerNeedsInput({ id }));
   if (action.run === "control") throw new Error(m.hatsAnswerControl({ id }));
   if (action.run === "card:toggle-details") {
-    const section = target.element?.closest("details");
-    if (!section) throw new Error(m.hatsAnswerNoSection());
-    section.open = !section.open;
+    if (!(await foldSectionAt(target))) throw new Error(m.hatsAnswerNoSection());
     return;
   }
-  const taskId = await taskIdOf(target);
   if (action.run === "card:open-page") {
     if (!target.cardId) throw new Error(m.hatsAnswerNoCard());
+    const taskId = target.cardTaskId;
+    if (!taskId) throw new Error(m.hatsAnswerNoTask());
     const answer = await window.infinitary.cards.openPage(target.cardId);
     if (answer.refusal) throw new Error(answer.refusal);
     if (answer.browser)
@@ -91,6 +127,7 @@ export async function runCommandOn(
         .openBrowserView(taskId, { cardId: target.cardId, ...answer.browser });
     return;
   }
+  const taskId = await taskIdOf(target);
   const [, op] = action.run.split(":") as [string, string];
   if (action.run === "task:open") {
     goToPlace("task", taskId);

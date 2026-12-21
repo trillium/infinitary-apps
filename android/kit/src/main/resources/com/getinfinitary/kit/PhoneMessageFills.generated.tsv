@@ -2077,6 +2077,7 @@ hatsActionCopy
 hatsActionFollow		
 hatsActionPoint		
 hatsActionTake		
+hatsAnswerAnnotateNoBox		
 hatsAnswerAnnotateUnreachable		
 hatsAnswerCardPage		
 hatsAnswerControl	id	

@@ -119,6 +119,7 @@ dialogTrailSavedDetail
 dialogTrailSavedWithoutFirstMate
 feedCrewActionsAskFirst
 feedProviderRefusedSignIn
+hatsAnswerAnnotateNoBox
 hatsAnswerAnnotateUnreachable
 hatsAnswerCardPage
 hatsAnswerControl

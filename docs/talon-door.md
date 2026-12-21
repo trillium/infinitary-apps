@@ -106,11 +106,12 @@ A press follows the press answer above: "follow" presses any button, a merge inc
 | inspect | `cards.show-crewmate` |
 | quick fix | `focus.card-actions` |
 | hover | the label of the control under the hat, or its words in full when the window cuts them short, said in the status line; a word with none, and any word inside a card's page, is refused |
-| fold, unfold | the `<details>` section the word sits in closes or opens; otherwise the card's thread closes or opens, only in the word's own direction |
+| fold, unfold | the `<details>` section the word sits in, in the window or in a card's or panel's page, closes or opens; otherwise the card's thread closes or opens, only in the word's own direction |
 | crown, center, bottom | the word is scrolled to the top, middle or bottom |
 
 A word inside a card's own page cannot close or open that page's sections from the window, so fold and unfold there act on the card's thread.
-The card and task a hat acts on come from the hat's own line: the card whose stage entry holds it, and the task a key in the selected words names, else the one key its line holds, else the card's task.
+The card and task a hat acts on come from the hat's own line: the card whose stage entry holds it, and the task a recorded task key in the selected words names, else the one key its line holds, else the card's task.
+A card command on a hat outside every card is refused in words; a task view (define, inspect, the Browser tab) on a hat naming another task opens that task's own record.
 A hat outside a card names no card, and a task action there with no key to read is refused in words.
 
 ### Comment is Annotate
@@ -125,7 +126,7 @@ Where Annotate cannot reach, which is every word outside a card's body, such as 
 Cursorless sends a custom word as `executeCommand` with a command id and its target.
 The id is a window command of the catalog or a panel's, run on the card or task under the hat after that card is shown, or an action's id.
 `src/shared/uiActions.ts` gives every action a person takes an id: an action with a window command keeps its id, and the others take `action.<area>.<verb>`.
-A task action (`action.task.start`, `.queue`, `.drop`, `.pin`, `.interrupt` and the like) runs on the task a task key in the hat's words names, otherwise the card's task, through the same calls the record's buttons make.
+A task action (`action.task.start`, `.queue`, `.drop`, `.pin`, `.interrupt` and the like) runs on the task a recorded task key in the hat's words names (a key-shaped word like UTF-8 that names no task does not count), otherwise the card's task, through the same calls the record's buttons make.
 An action that needs words, a choice or a file a spoken id does not carry (a reply, a setting's value, an attachment) has its id so a word can be tied to it, and is refused in words until it can run; a control the page draws where it is (a link, a settings exit) is refused in words that point at its own hat.
 The card's page and the section under the hat run from their id.
 An id that is neither is refused with the window's answer.

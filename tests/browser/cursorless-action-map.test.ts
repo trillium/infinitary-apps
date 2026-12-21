@@ -5,10 +5,10 @@ import { afterEach, beforeEach, expect, onTestFinished, test, vi } from "vitest"
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { useAnnotationBridge } from "../../src/renderer/src/cards/annotationBridge";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
-import { Position, Range } from "../../src/renderer/src/cursorless/lib-common/index";
+import { Position, Range, Selection } from "../../src/renderer/src/cursorless/lib-common/index";
 import { setActionRunner } from "../../src/renderer/src/hats/hatActionMap";
 import { clearHatNotice, hatNoticeWords } from "../../src/renderer/src/hats/hatsState";
-import { hatTarget } from "../../src/renderer/src/hats/hatTarget";
+import { hatTarget, namedTask } from "../../src/renderer/src/hats/hatTarget";
 import type { HatLine } from "../../src/renderer/src/hats/hatTargets";
 import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
 import { runCommandOn } from "../../src/renderer/src/hats/uiActionRun";
@@ -23,6 +23,46 @@ function Bound({ cardId }: { cardId: string }) {
 }
 
 installDoorPage();
+
+/** Puts a card on the stack as the shown one, so a window command on it needs no bringing forward. */
+function showCard(id: string): void {
+  const before = useShellStore.getState();
+  useShellStore.setState({ cards: [{ id } as never], cardIndex: 0 });
+  onTestFinished(() =>
+    useShellStore.setState({ cards: before.cards, cardIndex: before.cardIndex }),
+  );
+}
+
+/** Lets the window's task board read these rows, as the board's push and read would give them. */
+function seedBoard(rows: { id: string; key: string }[]): void {
+  const board = {
+    seq: 1,
+    at: 0,
+    projects: [],
+    tasks: rows.map((row) => ({ ...row, projectId: "project-1", status: "running" })),
+    links: [],
+  };
+  const held = window.infinitary;
+  const bridge = held as unknown as Record<string, unknown> | undefined;
+  window.infinitary = {
+    ...bridge,
+    tasks: {
+      onBoardJson: (listener: (json: string) => void) => {
+        queueMicrotask(() => listener(JSON.stringify(board)));
+        return () => {};
+      },
+      onBoardDelta: () => () => {},
+    },
+    events: { on: () => () => {} },
+    plugins: {
+      ...(bridge?.plugins as object),
+      read: async (name: string) => (name === "tasks.board" ? board : []),
+    },
+  } as never;
+  onTestFinished(() => {
+    window.infinitary = held;
+  });
+}
 
 /**
  * Intent (the captain's Dec 17 words on FORK-25): Cursorless's comment is
@@ -47,6 +87,7 @@ afterEach(() => {
 
 type Ask = {
   act: string;
+  open?: boolean;
   line: number;
   from: number;
   to: number;
@@ -54,9 +95,18 @@ type Ask = {
   endTo?: number;
 };
 
+/** What the card's page answers to a fold, and whether Annotate opens a note box for a pick. */
+let foldAnswer = "done";
+let boxless = false;
+beforeEach(() => {
+  foldAnswer = "done";
+  boxless = false;
+});
+
 async function withCard(
   cardId: string,
   run: (editor: WindowEditor, asked: (Ask | "annotate")[], host: HTMLElement) => Promise<void>,
+  lines: string[] = ["Card words here", "Second line"],
 ) {
   const host = mount(
     `<div data-stage-entry-id="${cardId}"><div data-card-body=""><iframe></iframe></div></div><p>Window words</p>`,
@@ -76,13 +126,14 @@ async function withCard(
   const stop = trackFrame({ current: frame }, {
     hatsAct: async (ask: Ask) => {
       asked.push(ask);
-      return "done";
+      return ask.act === "fold" ? foldAnswer : "done";
     },
     hatsMeasure: async () => null,
     hatsReadSeq: () => 7,
     returnFocus: () => {},
     hatsSend: () => () => {
       asked.push("annotate");
+      if (boxless) return;
       const pop = document.createElement("div");
       pop.className = "inf-annotation-popover";
       pop.append(document.createElement("textarea"));
@@ -102,8 +153,8 @@ async function withCard(
   try {
     await run(
       new WindowEditor(
-        [windowLine, cardLine(0, "Card words here"), cardLine(1, "Second line")],
-        [0, 2 ** 24, 2 * 2 ** 24],
+        [windowLine, ...lines.map((text, index) => cardLine(index, text))],
+        [0, ...lines.map((_, index) => (index + 1) * 2 ** 24)],
         0,
       ),
       asked,
@@ -151,9 +202,20 @@ test("comment on the current selection annotates what the card's page already se
   await withCard("card-1", async (editor, asked, host) => {
     editor.goLive();
     (host.querySelector("iframe") as HTMLIFrameElement).focus();
-    await editor.toggleLineComment([]);
+    // What the engine sends for "this": the window's own cursor, an empty range on a window line.
+    await editor.toggleLineComment([new Range(new Position(0, 0), new Position(0, 0))]);
     expect(asked).toEqual(["annotate"]);
     expect(document.activeElement).toBe(document.querySelector(".inf-annotation-popover textarea"));
+  });
+});
+
+test("comment says its own words when Annotate opens no note box in time", async () => {
+  boxless = true;
+  await withCard("card-1", async (editor) => {
+    editor.goLive();
+    await expect(
+      editor.toggleLineComment([new Range(new Position(1, 5), new Position(1, 10))]),
+    ).rejects.toThrow(m.hatsAnswerAnnotateNoBox());
   });
 });
 
@@ -204,6 +266,44 @@ test("fold closes the section a word sits in and unfold opens it", async () => {
   scan.release();
 });
 
+test("fold, unfold and toggle-details reach the section around a word of a card's page", async () => {
+  await withCard("card-1", async (editor, asked) => {
+    editor.goLive();
+    const word = new Range(new Position(1, 5), new Position(1, 10));
+    await editor.fold([word]);
+    await editor.unfold([word]);
+    await runCommandOn("action.card.toggle-details", editor.hatTarget(word), async () => ({
+      ran: true,
+      message: "",
+    }));
+    expect(asked).toMatchObject([
+      { act: "fold", open: false, line: 0, from: 5, to: 10 },
+      { act: "fold", open: true, line: 0, from: 5, to: 10 },
+      { act: "fold", line: 0, from: 5, to: 10 },
+    ]);
+    expect(asked[2]).not.toHaveProperty("open", expect.anything());
+    foldAnswer = "none";
+    await expect(editor.fold([word])).rejects.toThrow(m.hatsAnswerNoSection());
+    expect(ran).toEqual([]);
+  });
+});
+
+test("a hat on a frame line of a card that is not shown keeps its line and the card for the command that follows", async () => {
+  await withCard(
+    "card-9",
+    async (editor) => {
+      editor.goLive();
+      // The engine selects the target before it runs a command; the command then reads it back.
+      await editor.setSelections([new Selection(new Position(2, 0), new Position(2, 6))]);
+      const target = editor.hatTarget();
+      expect(target).toMatchObject({ cardId: "card-9", keys: ["SCR-12"] });
+      expect(target.element).toBeInstanceOf(HTMLIFrameElement);
+      expect(target.at).toMatchObject({ from: 0, to: 6 });
+    },
+    ["Card words here", "SCR-12 failed"],
+  );
+});
+
 test("fold and unfold outside a section move the card's thread only in their own direction", async () => {
   const before = useShellStore.getState();
   useShellStore.setState({ cards: [{ id: "card-1" } as never], cardIndex: 0 });
@@ -226,7 +326,8 @@ test("fold and unfold outside a section move the card's thread only in their own
 });
 
 test("the part 4 actions run their Infinitary actions on the target", async () => {
-  mount(`<p>Window words</p>`);
+  showCard("card-1");
+  mount(`<div data-stage-entry-id="card-1"><p>Window words</p></div>`);
   const scan = scanHatLines();
   const editor = new WindowEditor(scan.lines as HatLine[], [0], 0);
   await editor.showReferences();
@@ -257,7 +358,21 @@ test("hover says the label under the hat, and refuses where there is none", asyn
   scan.release();
 });
 
-test("a hat on a card that is not shown names that card, and one in a panel names the task its line holds", () => {
+test("hover does not borrow the label of a region around a plain word", async () => {
+  const host = mount(`<div aria-label="Card list"><p>Plain words</p></div>`);
+  const scan = scanHatLines();
+  const editor = new WindowEditor(scan.lines as HatLine[], [0], 0);
+  const plain = host.querySelector("p")?.firstChild as Text;
+  window.getSelection()?.setBaseAndExtent(plain, 0, plain, 5);
+  editor.goLive();
+  clearHatNotice();
+  await expect(editor.showHover()).rejects.toThrow(m.hatsAnswerNoLabel());
+  expect(hatNoticeWords()).not.toBe("Card list");
+  scan.release();
+});
+
+test("a hat on a card that is not shown names that card, and one in a panel names the task its line holds", async () => {
+  seedBoard([{ id: "task-12", key: "SCR-12" }]);
   const host = mount(
     `<div data-stage-entry-id="card-9"><p>Card words</p></div><section><p>SCR-12 build failed</p><p>SCR-3 and SCR-4</p></section>`,
   );
@@ -269,14 +384,48 @@ test("a hat on a card that is not shown names that card, and one in a panel name
     hatTarget({ element: one ?? null, line: "SCR-12 build failed", selected: "" }),
   ).toMatchObject({
     cardId: null,
-    taskKey: "SCR-12",
+    keys: ["SCR-12"],
   });
+  expect(hatTarget({ element: two ?? null, line: "SCR-3 and SCR-4", selected: "" }).keys).toEqual(
+    [],
+  );
   expect(
-    hatTarget({ element: two ?? null, line: "SCR-3 and SCR-4", selected: "" }).taskKey,
-  ).toBeNull();
+    hatTarget({ element: two ?? null, line: "SCR-3 and SCR-4", selected: "SCR-4" }).keys,
+  ).toEqual(["SCR-4"]);
+  // Words shaped like a key but recorded as no task's name no task, so the card's own task stays.
   expect(
-    hatTarget({ element: two ?? null, line: "SCR-3 and SCR-4", selected: "SCR-4" }).taskKey,
-  ).toBe("SCR-4");
+    (
+      await namedTask(
+        hatTarget({ element: one ?? null, line: "SCR-12 build failed", selected: "" }),
+      )
+    )?.id,
+  ).toBe("task-12");
+  const looks = hatTarget({ element: one ?? null, line: "uses UTF-8 here", selected: "" });
+  expect(looks.keys).toEqual(["UTF-8"]);
+  expect(await namedTask(looks)).toBeUndefined();
+});
+
+test("a card command on a hat outside every card is refused, and a task view opens the task the hat names", async () => {
+  seedBoard([{ id: "task-12", key: "SCR-12" }]);
+  const host = mount(`<section><p>SCR-12 build failed</p></section>`);
+  const target = hatTarget({
+    element: host.querySelector("p"),
+    line: "SCR-12 build failed",
+    selected: "",
+  });
+  ran.length = 0;
+  const opened: string[] = [];
+  const held = useShellStore.getState().openRecord;
+  useShellStore.setState({ openRecord: ((id: string) => opened.push(id)) as never });
+  onTestFinished(() => useShellStore.setState({ openRecord: held }));
+  const run = async (id: string) => {
+    ran.push(id);
+    return { ran: true, message: "" };
+  };
+  await expect(runCommandOn("cards.point-at", target, run)).rejects.toThrow(m.hatsAnswerNoCard());
+  await runCommandOn("cards.show-info", target, run);
+  expect(ran).toEqual([]);
+  expect(opened).toEqual(["task-12"]);
 });
 
 test("a command id runs on the task under the hat, and an id that needs input is refused", async () => {
@@ -286,7 +435,7 @@ test("a command id runs on the task under the hat, and an id that needs input is
   onTestFinished(() => {
     Object.assign(window, { infinitary: bridge });
   });
-  const target = { cardId: null, taskKey: "SCR-1", taskId: "task-1", element: null };
+  const target = { cardId: null, keys: [], cardTaskId: "task-1", element: null, at: null };
   await runCommandOn("action.task.stop", target, async () => ({ ran: true, message: "" }));
   expect(run).toHaveBeenCalledWith("task-1", "stop-task");
   await expect(
@@ -296,12 +445,12 @@ test("a command id runs on the task under the hat, and an id that needs input is
     runCommandOn("action.card.open-link", target, async () => ({ ran: true, message: "" })),
   ).rejects.toThrow(m.hatsAnswerControl({ id: "action.card.open-link" }));
   await expect(
-    runCommandOn("cards.nope", target, async () => ({ ran: false, message: "No such command" })),
+    runCommandOn("nope.nothing", target, async () => ({ ran: false, message: "No such command" })),
   ).rejects.toThrow("No such command");
   await expect(
     runCommandOn(
       "action.task.stop",
-      { cardId: null, taskKey: null, taskId: null, element: null },
+      { cardId: null, keys: [], cardTaskId: null, element: null, at: null },
       async () => ({ ran: true, message: "" }),
     ),
   ).rejects.toThrow(m.hatsAnswerNoTask());
@@ -315,7 +464,8 @@ const runner = async (id: string) => {
 
 test("Cursorless's comment, reference and scout all reach their actions through the engine", async () => {
   recorded.length = 0;
-  mount("<p>alpha beta gamma</p>");
+  showCard("card-1");
+  mount(`<div data-stage-entry-id="card-1"><p>alpha beta gamma</p></div>`);
   const comment = await runCommandServerRequest(
     "cursorless.command",
     [command({ name: "toggleLineComment", target: hatOn("beta") })],

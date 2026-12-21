@@ -4,12 +4,12 @@
       "id": "cursorless-action-map",
       "kind": "improvement",
       "title": "Cursorless commands run Infinitary actions, and comment opens Annotate",
-      "body": "With Cursorless on, Talon's follow, scout all, reference, define, type deaf, inspect, quick fix, hover, fold and unfold run the matching Infinitary action on the card or task under a hat, and comment opens Annotate on the words, a range or the whole card with the caret in the note box. Every action a person takes in the window has a command id a spoken word can be tied to, as in Cursorless's custom actions. When a command is refused, the hat status line shows why, even with hats hidden.",
+      "body": "With Cursorless on, Talon's follow, scout all, reference, define, type deaf, inspect, quick fix, hover, fold and unfold run the matching Infinitary action on the card or task under a hat, and comment opens Annotate on the words, a range or the whole card with the caret in the note box. Window commands and the card and task actions a spoken word can run have command ids it can be tied to, as in Cursorless's custom actions. When a command is refused, the hat status line shows why, even with hats hidden.",
       "area": "settings",
       "provenance": {
         "origin": "change"
       },
-      "noDocsSite": "The Keyboard page is written from the app's command list and its words, which this change leaves as they were; no hand-written page covers hats.",
+      "docsSite": ["keyboard"],
       "picture": {
         "dark": "cursorless-action-map-dark.png",
         "light": "cursorless-action-map-light.png",

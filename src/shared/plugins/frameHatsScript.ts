@@ -384,6 +384,13 @@ export const FRAME_HATS_SCRIPT = `
       reply("done");
       return;
     }
+    if (data.act === "fold") {
+      var section = first && first.element.closest("details");
+      if (!section) { reply("none"); return; }
+      section.open = typeof data.open === "boolean" ? data.open : !section.open;
+      reply("done");
+      return;
+    }
     if (data.act === "follow") {
       var control = first && first.element.closest(HATS_FOLLOW);
       if (!control) { reply("none"); return; }

@@ -2006,6 +2006,7 @@
 "hatsActionFollow" = "たどる";
 "hatsActionPoint" = "指す";
 "hatsActionTake" = "選ぶ";
+"hatsAnswerAnnotateNoBox" = "Annotate did not open a note box for those words in time; say it again";
 "hatsAnswerAnnotateUnreachable" = "Annotate reaches the words in a card's body, and that text is not in one";
 "hatsAnswerCardPage" = "That selection runs over more than one line of a card's own page, which a Talon command cannot select";
 "hatsAnswerControl" = "%1$@ is a control on the page; take its hat to press it";

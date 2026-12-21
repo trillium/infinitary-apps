@@ -2105,6 +2105,7 @@
   {"said":{"m":"hatsActionFollow"},"words":"Follow"},
   {"said":{"m":"hatsActionPoint"},"words":"Point"},
   {"said":{"m":"hatsActionTake"},"words":"Take"},
+  {"said":{"m":"hatsAnswerAnnotateNoBox"},"words":"Annotate did not open a note box for those words in time; say it again"},
   {"said":{"m":"hatsAnswerAnnotateUnreachable"},"words":"Annotate reaches the words in a card's body, and that text is not in one"},
   {"said":{"m":"hatsAnswerCardPage"},"words":"That selection runs over more than one line of a card's own page, which a Talon command cannot select"},
   {"said":{"m":"hatsAnswerControl","a":{"id":"‹id›"}},"words":"‹id› is a control on the page; take its hat to press it"},

@@ -15,17 +15,19 @@ function beside(text: string, at: number): string {
  * control around them, replace them, or with no characters between, put a text
  * box's caret there or insert there. A page that answers no more, or one read
  * since, is "moved". The frame gets the window's focus first, since a page's
- * own focus and selection calls are refused while focus is elsewhere; a scroll
+ * own focus and selection calls are refused while focus is elsewhere; a scroll or a fold
  * needs none and leaves focus where it is.
  */
 export async function actOnCardLine(
   line: HatLine,
   ask: {
-    act: "take" | "follow" | "edit" | "scroll" | "caret";
+    act: "take" | "follow" | "edit" | "scroll" | "caret" | "fold";
     from: number;
     to: number;
     text?: string;
     block?: "start" | "center" | "end";
+    /** `fold` opens or closes the section around the word; absent, it toggles. */
+    open?: boolean;
     /** A take that runs on to character `to` of another line of the same page read. */
     end?: { line: HatLine; to: number };
   },
@@ -33,7 +35,7 @@ export async function actOnCardLine(
   const where = line.inFrame;
   const controller = where ? controllerOf(where.frame) : null;
   if (!where || !controller) return "moved";
-  if (ask.act !== "scroll") focusFrame(where.frame);
+  if (ask.act !== "scroll" && ask.act !== "fold") focusFrame(where.frame);
   const { end, ...rest } = ask;
   const endsIn = end?.line.inFrame;
   // A span ends on a line of the page read it started on, or the page cannot tell where it runs.

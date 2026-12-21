@@ -1,33 +1,45 @@
+import { taskKeysIn } from "@shared/taskKeys";
+import type { TaskView } from "@shared/tasks";
+import { taskNamed } from "../app/goTo";
 import { useShellStore } from "../app/store";
 import { cardTaskOf } from "../cards/cardTask";
+import type { HatLine } from "./hatTargets";
 
 /** The card and task a spoken command's hat sits on, as far as the window can tell. */
 export type HatTarget = {
   /** The card whose words the hat sits in; null when the hat is on the window itself or on a panel. */
   cardId: string | null;
-  /** The task the hat sits on: a task key in its own words or line, else the task of the card it sits in. */
-  taskKey: string | null;
-  /** The card's task, by its id, which a task action needs when no key was named. */
-  taskId: string | null;
+  /**
+   * Keys of the form a task key takes that the hat's own words name, the
+   * words selected first. Only a key the board knows names a task
+   * (`namedTask`), so words like GPT-4 name none.
+   */
+  keys: string[];
+  /** The id of the task of the card the hat sits in, which a task action needs when no key names another. */
+  cardTaskId: string | null;
   /** The hat's own element: the control or the frame its words sit in. */
   element: Element | null;
+  /** The characters of a card's page the hat sits on, which only that page can act on; null outside a frame. */
+  at: HatAt | null;
 };
 
+/** Characters `from` to `to` of one line of a card's or panel's page read. */
+export type HatAt = { line: HatLine; from: number; to: number };
+
 /** Where the engine's target sits: the element its line is drawn in, that line's words and the words selected. */
-export type HatPlace = { element: Element | null; line: string; selected: string };
-
-const TASK_KEY = /\b[A-Za-z][A-Za-z0-9]*-\d+\b/g;
-
-function keysIn(words: string): string[] {
-  return [...new Set(words.match(TASK_KEY) ?? [])];
-}
+export type HatPlace = {
+  element: Element | null;
+  line: string;
+  selected: string;
+  at?: HatAt | null;
+};
 
 /**
  * What a spoken command acts on (docs/talon-door.md, "Command ids"), read from
- * the hat's own place: the card whose stage entry holds its element, and the
- * task a key in the selected words names, else the one key its line holds,
- * else the card's task. A hat outside a card names no card, so a task action
- * there acts on a key it can read or is refused, never on the card shown.
+ * the hat's own place: the card whose stage entry holds its element, the keys
+ * its selected words, its element or its one-key line name, and the card's
+ * task. A hat outside a card names no card, so a card command there is
+ * refused and a task action acts on a key it can read, never on the card shown.
  */
 export function hatTarget(place: HatPlace): HatTarget {
   const state = useShellStore.getState();
@@ -35,18 +47,29 @@ export function hatTarget(place: HatPlace): HatTarget {
   const cardId =
     element?.closest("[data-stage-entry-id]")?.getAttribute("data-stage-entry-id") ?? null;
   const card = cardId ? state.cards.find((one) => one.id === cardId) : undefined;
-  const task = card ? cardTaskOf(card) : undefined;
-  const onLine = keysIn(place.line);
-  const named =
-    keysIn(place.selected)[0] ??
-    element?.closest("[data-task-key]")?.getAttribute("data-task-key") ??
-    (onLine.length === 1 ? onLine[0] : undefined);
+  const onLine = taskKeysIn(place.line);
+  const marked = element?.closest("[data-task-key]")?.getAttribute("data-task-key");
+  const keys = [
+    ...taskKeysIn(place.selected),
+    ...(marked ? taskKeysIn(marked) : []),
+    ...(onLine.length === 1 ? onLine : []),
+  ];
   return {
     cardId,
-    taskKey: named ?? task?.key ?? null,
-    taskId: named ? null : (task?.id ?? null),
+    keys: [...new Set(keys)],
+    cardTaskId: (card ? cardTaskOf(card)?.id : undefined) ?? null,
     element,
+    at: place.at ?? null,
   };
+}
+
+/** The recorded task the hat's own words name, or undefined when none of its keys is a task's. */
+export async function namedTask(target: HatTarget): Promise<TaskView | undefined> {
+  for (const key of target.keys) {
+    const task = await taskNamed(key);
+    if (task) return task;
+  }
+  return undefined;
 }
 
 /** The place of whatever holds focus, for a command that names no editor line. */

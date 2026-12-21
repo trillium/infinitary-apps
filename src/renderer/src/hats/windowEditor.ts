@@ -186,7 +186,20 @@ export function editsOfCommand(): readonly EditLogEntry[] {
   return editLog;
 }
 
+/**
+ * The range the engine last selected as a command's target, until the command
+ * ends: a custom word's id reads it, since a card's page keeps its own
+ * selection and the window's selections never show it (`executeCommand`).
+ */
+let targeted: { editor: object; range: Range } | null = null;
+
+/** The target the engine selected on `editor` in the running command, if it did. */
+export function targetedOn(editor: object): Range | undefined {
+  return targeted?.editor === editor ? targeted.range : undefined;
+}
+
 export function beginCommand(action: string | null = null): void {
+  targeted = null;
   editLog = [];
   cardsEdited.clear();
   commandStart = document.activeElement;
@@ -421,20 +434,22 @@ abstract class WindowEditorBase implements EditableTextEditor {
     throw new Error(NOT_IN_WINDOW(m.hatsWhatPaste()));
   }
 
-  /** What the command acts on, from the place its target sits in: the range given, else the window's own selection. */
+  /** What the command acts on, from the place its target sits in: the range given, else the one the engine selected, else the window's own selection. */
   hatTarget(range?: Range): HatTarget {
-    const at = range ?? (this.selections[0] as Range | undefined);
+    const at = range ?? targetedOn(this) ?? (this.selections[0] as Range | undefined);
     const line = at?.start.line ?? 0;
     const held = this.cardLine(line);
     const element = held?.inFrame?.frame ?? this.elementOf(line, at?.start.character);
     const text = this.document.lineAt(line).text;
+    const single = at && !at.isEmpty && at.isSingleLine;
+    const from = at?.start.character ?? 0;
     return hatTarget({
       element: element ?? null,
       line: text,
-      selected:
-        at && !at.isEmpty && at.isSingleLine
-          ? text.slice(at.start.character, at.end.character)
-          : "",
+      selected: single ? text.slice(from, at.end.character) : "",
+      at: held?.inFrame
+        ? { line: held, from, to: single ? at.end.character : Math.min(from + 1, text.length) }
+        : null,
     });
   }
 
@@ -491,38 +506,38 @@ abstract class WindowEditorBase implements EditableTextEditor {
     noteBoxOpened(await annotateFrame(frame));
   }
 
-  async fold(): Promise<void> {
-    await foldAtTarget(false, this.hatTarget());
+  async fold(ranges?: Range[]): Promise<void> {
+    await foldAtTarget(false, this.hatTarget(ranges?.[0]));
   }
 
-  async unfold(): Promise<void> {
-    await foldAtTarget(true, this.hatTarget());
+  async unfold(ranges?: Range[]): Promise<void> {
+    await foldAtTarget(true, this.hatTarget(ranges?.[0]));
   }
 
-  async showReferences(): Promise<void> {
-    await referenceAtTarget(this.hatTarget());
+  async showReferences(range?: Range): Promise<void> {
+    await referenceAtTarget(this.hatTarget(range));
   }
 
-  async revealDefinition(): Promise<void> {
-    await runOnTarget("cards.show-info", this.hatTarget());
+  async revealDefinition(range?: Range): Promise<void> {
+    await runOnTarget("cards.show-info", this.hatTarget(range));
   }
 
-  async revealTypeDefinition(): Promise<void> {
-    const projectId = await projectOfTarget(this.hatTarget());
+  async revealTypeDefinition(range?: Range): Promise<void> {
+    const projectId = await projectOfTarget(this.hatTarget(range));
     if (!projectId) throw new Error(m.hatsAnswerNoTask());
     projectFocus.pick(projectId);
   }
 
-  async showDebugHover(): Promise<void> {
-    await runOnTarget("cards.show-crewmate", this.hatTarget());
+  async showDebugHover(range?: Range): Promise<void> {
+    await runOnTarget("cards.show-crewmate", this.hatTarget(range));
   }
 
-  async quickFix(): Promise<void> {
-    await runOnTarget("focus.card-actions", this.hatTarget());
+  async quickFix(range?: Range): Promise<void> {
+    await runOnTarget("focus.card-actions", this.hatTarget(range));
   }
 
-  async showHover(): Promise<void> {
-    hoverAtTarget(this.hatTarget());
+  async showHover(range?: Range): Promise<void> {
+    hoverAtTarget(this.hatTarget(range));
   }
 
   editNewNotebookCellAbove = this.unsupported(() => m.hatsWhatNotebook());
@@ -667,6 +682,7 @@ export class WindowEditor extends WindowEditorBase {
     if (selections.length > 1) throw new Error(ONE_SELECTION_WORDS());
     const [first] = selections;
     if (!first || cursorStaysInOpenedBox(opts) || restoreElsewhere(opts, null)) return;
+    targeted = { editor: this, range: first };
     const { start, end } = first;
     if (!this.lines[start.line] || !this.lines[end.line]) return;
     let reachable = false;
@@ -900,6 +916,7 @@ export class BoxEditor extends WindowEditorBase {
     if (selections.length > 1) throw new Error(ONE_SELECTION_WORDS());
     const [first] = selections;
     if (!first || cursorStaysInOpenedBox(opts) || restoreElsewhere(opts, this.field)) return;
+    targeted = { editor: this, range: first };
     if (!this.field.isConnected) throw new Error(MOVED_WORDS());
     // Offsets of an older text name other characters than the hat did.
     if (opts?.focusEditor === true && !this.current) throw new Error(MOVED_WORDS());

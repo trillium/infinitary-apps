@@ -5,7 +5,7 @@ import { taskKeyIndex } from "../cards/taskLinks";
 import { controllerOf } from "../plugins/frames/frameFocus";
 import { showHatNotice } from "./hatsState";
 import type { HatTarget } from "./hatTarget";
-import { type RunWindowCommand, runCommandOn, taskIdOf } from "./uiActionRun";
+import { foldSectionAt, type RunWindowCommand, runCommandOn, taskIdOf } from "./uiActionRun";
 
 let runner: RunWindowCommand | null = null;
 
@@ -29,30 +29,26 @@ const frameOf = (target: HatTarget): HTMLIFrameElement | null =>
 /**
  * Fold and unfold (docs/talon-door.md, "Cursorless's actions as Infinitary's"):
  * the `<details>` section the word sits in closes or opens; otherwise the
- * card's thread folds or opens, only in the word's own direction. A word in a
- * card's page reaches no section, since the page keeps its own.
+ * card's thread folds or opens, only in the word's own direction.
  */
 export async function foldAtTarget(open: boolean, target: HatTarget): Promise<void> {
-  const section = target.element?.closest("details");
-  if (section) {
-    section.open = open;
-    return;
-  }
+  if (await foldSectionAt(target, open)) return;
   const entry = target.cardId ? CSS.escape(target.cardId) : null;
-  if (!entry) throw new Error(m.hatsAnswerNoSection());
+  if (!entry || target.at) throw new Error(m.hatsAnswerNoSection());
   const threadOpen = document.querySelector(`[data-card-thread="${entry}"]`) !== null;
   if (threadOpen !== open) await runOnTarget("cards.thread", target);
 }
 
 /**
- * Hover: the label of the control under the hat, or its words in full when the
- * window cuts them short, said in the hat status line. A word in a card's page
+ * Hover: the label of the hat's own element or of the control it sits in, or
+ * its words in full when the window cuts them short, said in the hat status
+ * line. A region around the word is not its label, and a word in a card's page
  * has no label the window can read.
  */
 export function hoverAtTarget(target: HatTarget): void {
   const element = target.element;
   if (!element || element instanceof HTMLIFrameElement) throw new Error(m.hatsAnswerNoLabel());
-  const control = element.closest("button, a, [role=button], [aria-label], [title]") ?? element;
+  const control = element.closest("button, a, [role=button]") ?? element;
   const cutShort = control.scrollWidth > control.clientWidth;
   const label =
     control.getAttribute("aria-label") ??
@@ -103,7 +99,7 @@ export async function annotateFrame(frame: HTMLIFrameElement | null): Promise<HT
   const before = useShellStore.getState().annotationPick ?? undefined;
   controller.hatsSend()?.({ type: "annotate-selection" });
   const box = await noteBox(cardId, before);
-  if (!box) throw new Error(m.hatsAnswerAnnotateUnreachable());
+  if (!box) throw new Error(m.hatsAnswerAnnotateNoBox());
   box.focus();
   return box;
 }

@@ -71926,6 +71926,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Take`;
   }
+  function hatsAnswerAnnotateNoBox() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åññöţáţé ðîð ñöţ öþéñ á ñöţé ƀöẋ ƒöŕ ţĥöšé ŵöŕðš îñ ţîɱé; šáý îţ áĝáîñ ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Annotate did not open a note box for those words in time; say it again‬`;
+    }
+    return `Annotate did not open a note box for those words in time; say it again`;
+  }
   function hatsAnswerAnnotateUnreachable() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -215650,6 +215659,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsActionFollow,
     hatsActionPoint,
     hatsActionTake,
+    hatsAnswerAnnotateNoBox,
     hatsAnswerAnnotateUnreachable,
     hatsAnswerCardPage,
     hatsAnswerControl,
@@ -221854,6 +221864,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsActionFollow": [],
     "hatsActionPoint": [],
     "hatsActionTake": [],
+    "hatsAnswerAnnotateNoBox": [],
     "hatsAnswerAnnotateUnreachable": [],
     "hatsAnswerCardPage": [],
     "hatsAnswerControl": ["id"],
@@ -230679,6 +230690,13 @@ ${FRAME_TAG_SCRIPT}
       reply("done");
       return;
     }
+    if (data.act === "fold") {
+      var section = first && first.element.closest("details");
+      if (!section) { reply("none"); return; }
+      section.open = typeof data.open === "boolean" ? data.open : !section.open;
+      reply("done");
+      return;
+    }
     if (data.act === "follow") {
       var control = first && first.element.closest(HATS_FOLLOW);
       if (!control) { reply("none"); return; }
@@ -233354,7 +233372,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-wpekUS2XGzNNpzmRLp2X5ZpyphlltCzzZ5AiWDVWgjQ=";
+  const FRAME_BRIDGE_SHA256 = "sha256-9f2RmHNJq1iJ92Y1ZWCF5TpXPm2HbaADrm3DHSc6TKY=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";

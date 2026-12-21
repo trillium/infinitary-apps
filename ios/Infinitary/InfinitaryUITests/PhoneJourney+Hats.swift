@@ -163,19 +163,19 @@ extension PhoneJourney {
         print("Hat mode while hidden: \(hidden.notice ?? "")")
         try await pressPhoneKey("h", modifiers: [.control, .option], in: app)
         _ = try waitForHats("hats shown again") { $0.showing && !$0.hats.isEmpty }
-        _ = try await home("hats-older-home")
-        _ = try waitForHats("no hats from a computer without the row") { !$0.on && $0.hats.isEmpty }
-        // The message box keeps its focus from the card's part, and while it does Done stands in Settings' place.
-        let done = app.navigationBars.buttons["dismiss-phone-keyboard"]
-        if done.exists { tapOnPhone(done, repeatDiscarded: false) }
-        XCTAssertTrue(settingsButton.waitForPresence(timeout: 20), app.debugDescription)
-        // Its Keyboard page says to update that computer, and offers no switch that would change nothing.
-        tapOnPhone(settingsButton, repeatDiscarded: false)
+        // Settings opens from its key: Home's crew move behind its button, which a tap waits to hold still, and a key
+        // from the attached keyboard has put the on-screen one away, so the bar holds Settings and not Done.
+        try await pressPhoneKey(",", modifiers: .command, in: app)
         let keyboard = app.buttons["phone-settings-keyboard"]
         XCTAssertTrue(keyboard.waitForPresence(timeout: 20), app.debugDescription)
         tapOnPhone(keyboard, repeatDiscarded: false)
-        XCTAssertTrue(app.descendants(matching: .any)["hats-update-there"].waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertFalse(app.switches["hats-enabled"].exists, app.debugDescription)
+        XCTAssertTrue(app.switches["hats-enabled"].waitForPresence(timeout: 10), app.debugDescription)
+        // A computer without the row: the open Keyboard page says to update Infinitary there, and offers no switch
+        // that would change nothing.
+        _ = try await home("hats-older-home")
+        XCTAssertTrue(app.descendants(matching: .any)["hats-update-there"].waitForPresence(timeout: 20), app.debugDescription)
+        XCTAssertTrue(app.switches["hats-enabled"].waitForAbsence(timeout: 10), app.debugDescription)
+        _ = try waitForHats("no hats from a computer without the row") { !$0.on && $0.hats.isEmpty }
         picture("hats-keyboard-older-computer")
         closeComputerDetails(repeatDiscarded: false)
         _ = try await home("hats-current-home")

@@ -170,6 +170,29 @@ describe("hat mode keys", () => {
   });
 });
 
+/** Intent: the computer's colour and shape rows choose the phone's hats, as they choose the window's (docs/hats.md). */
+describe("hat styles", () => {
+  it("dresses words in only the colours and shapes the computer's row turns on", () => {
+    const row = {
+      ...DEFAULT_HATS,
+      colors: { ...DEFAULT_HATS.colors, blue: false, red: false, pink: false, yellow: false },
+      shapes: { ...DEFAULT_HATS.shapes, bolt: true },
+    };
+    // Seven one-letter words share one character, so each hat on them needs its own style.
+    const hats = JSON.parse(
+      engine.allocate(
+        JSON.stringify({ lines: lines(["a a a a a a a"]), row, at: { x: 200, y: 100 } }),
+      ),
+    ) as Hat[];
+    expect(hats.map((hat) => hat.style).sort()).toEqual([
+      "default",
+      "default-bolt",
+      "green",
+      "green-bolt",
+    ]);
+  });
+});
+
 /** Intent: a row that cannot be read is the defaults, which have the switch on (docs/hats.md, "The setting"). */
 describe("the computer's row", () => {
   it("reads as the defaults when it cannot be read", () => {

@@ -302,12 +302,26 @@ test("the Mac reads a card aloud with its strip, jumps on a click, and stops whe
   ]);
   await showCard(READ.title);
 
-  // Section: pressing one of the card's choices stops the reading.
+  // Section: pressing one of the card's choices stops the reading. With Move to the next card as soon as you choose
+  // off and the choice not yet answered, the card stays in front while it is sent, so the press alone stops it.
+  bridge.push("inf:shell:preferences", {
+    ...preferences,
+    appearance: { ...preferences.appearance, choiceLeavesAtOnce: false },
+  });
+  let answerChoice = () => {};
+  bridge.answer("inf:cards:act", (_card, action) => {
+    acted.push(String(action));
+    return new Promise((resolve) => {
+      answerChoice = () => resolve({});
+    });
+  });
   await press(speaker(), "Read aloud");
   await expect.poll(strip).not.toBeNull();
   await userEvent.click(region(READ.title).getByRole("button", { name: "Save for later" }));
   await expect.poll(() => acted).toEqual(["later"]);
-  await expect.poll(() => document.querySelector("[data-card-reading]")).toBeNull();
+  await expect.poll(strip).toBeNull();
+  expect(document.querySelector(SHOWN_ENTRY)?.textContent).toContain(READ.title);
+  answerChoice();
 });
 
 /**

@@ -37,6 +37,10 @@ import UIKit
     @ObservationIgnored private var watch: PhoneHatsWatch?
     @ObservationIgnored private var scanning = false
     @ObservationIgnored private var again = false
+    /// Hat mode started while no hat was placed, as between a frame that moved and its next reading, so the next
+    /// reading places hats for it and the keys typed meanwhile wait for them, as the desktop holds them for a fresh read.
+    @ObservationIgnored private var awaiting = false
+    @ObservationIgnored private var held: [PhoneHatPress] = []
     @ObservationIgnored private var lastThumb: PhoneHatsThumb?
     @ObservationIgnored private var lines: [PhoneHatsReading.Line] = []
     /// The message box that had focus as hat mode started, which bring writes into.
@@ -61,7 +65,7 @@ import UIKit
         let turnedOn = next?.enabled == true && row?.enabled != true
         row = next
         // Turning Cursorless on starts as Show hats at start says, as VS Code does at launch.
-        if next?.enabled != true { showing = false; taking = nil; engine.forget() }
+        if next?.enabled != true { showing = false; taking = nil; awaiting = false; held = []; engine.forget() }
         else if turnedOn { showing = next?.showOnStart ?? false }
         settle()
     }
@@ -112,7 +116,7 @@ import UIKit
 
     /// Reads the frame again unless it shows what the last reading saw.
     private func scanIfChanged() {
-        guard active, taking == nil, let window else { return }
+        guard active, taking == nil || awaiting, let window else { return }
         let thumb = PhoneHatsThumb(window)
         if let thumb, let lastThumb, !thumb.differs(from: lastThumb) { return }
         scan()
@@ -125,7 +129,7 @@ import UIKit
     }
 
     func scan() {
-        guard active, taking == nil, let window, let engine, let row else { return }
+        guard active, taking == nil || awaiting, let window, let engine, let row else { return }
         if scanning { again = true; return }
         guard let image = PhoneHatsScanner.picture(of: window) else { return }
         scanning = true
@@ -139,9 +143,12 @@ import UIKit
             // A frame that moved while it was read, such as a list still gliding, would put each hat beside its word,
             // so its reading is dropped with the hats it would replace, and the next look reads the frame again.
             let moved = PhoneHatsThumb(window).map { now in seen.map { now.differs(from: $0) } ?? true } ?? true
-            if self.active, self.taking == nil {
+            if self.active, self.taking == nil || self.awaiting {
                 if moved || window.bounds.size != reading.size || self.watch?.touching == true { self.placed = [] }
-                else { self.place(reading, engine: engine, row: row, in: window) }
+                else {
+                    self.place(reading, engine: engine, row: row, in: window)
+                    self.release()
+                }
             }
             if self.again { self.again = false; self.scan() }
         }
@@ -170,7 +177,7 @@ import UIKit
     func toggle() {
         guard let engine, row?.enabled == true else { return say(engine?.notice(.off)) }
         showing.toggle()
-        if !showing { taking = nil }
+        if !showing { taking = nil; awaiting = false; held = [] }
         settle()
     }
 
@@ -184,10 +191,24 @@ import UIKit
         taking = PhoneHatTaking()
         status = engine.status("take", row: row)
         overlay?.isHidden = false
+        if placed.isEmpty {
+            awaiting = true
+            scan()
+        }
+    }
+
+    /// The keys typed while hat mode waited for hats, now that a reading placed them.
+    private func release() {
+        guard awaiting else { return }
+        awaiting = false
+        let presses = held
+        held = []
+        presses.forEach(press)
     }
 
     func press(_ press: PhoneHatPress) {
         guard let engine, let row, let taking else { return }
+        if awaiting && press.key != "Escape" { return held.append(press) }
         switch engine.step(taking, press: press, hats: placed.map(\.hat)) {
         case .ignore: break
         case .leave: leave()
@@ -210,6 +231,8 @@ import UIKit
     private func leave() {
         taking = nil
         status = nil
+        awaiting = false
+        held = []
         settle()
     }
 

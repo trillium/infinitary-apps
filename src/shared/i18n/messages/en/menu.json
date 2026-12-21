@@ -11,5 +11,6 @@
   "menuSendFeedback": "Send Feedback…",
   "menuSettings": "Settings…",
   "menuWhatsNew": "What’s New in Infinitary",
-  "menuZenMode": "Enter or Leave Zen Mode"
+  "menuZenEnter": "Enter Zen Mode",
+  "menuZenLeave": "Leave Zen Mode"
 }

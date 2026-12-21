@@ -1824,7 +1824,7 @@
     <string name="commandWhatsNewShow">Xem có gì mới</string>
     <string name="commandWhatsNewShowWords">phát hành, ghi chú, thay đổi, phiên bản</string>
     <string name="commandWindowZen">Enter or leave Zen mode</string>
-    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, hide, top bar, panels</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels</string>
     <string name="composerContinueWriting">Tiếp tục viết</string>
     <string name="composerFileOver1gb">Tệp đó lớn hơn 1 GB, mức tối đa mà một thủy thủ có thể sao chép.</string>
     <string name="composerFilePickerWebView">Trình chọn tệp không dùng được trong chế độ xem web. Hãy dùng Infinitary trên máy tính đang cung cấp chế độ xem này.</string>
@@ -3444,7 +3444,8 @@
     <string name="menuSendFeedback">Gửi phản hồi…</string>
     <string name="menuSettings">Cài đặt…</string>
     <string name="menuWhatsNew">Có gì mới trong Infinitary</string>
-    <string name="menuZenMode">Enter or Leave Zen Mode</string>
+    <string name="menuZenEnter">Enter Zen Mode</string>
+    <string name="menuZenLeave">Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">Gộp sau khi sửa các sự cố</string>
     <string name="mergeButtonBatch">Gộp trong lô tiếp theo</string>
     <string name="mergeButtonBranch">Gộp nhánh</string>
@@ -9274,8 +9275,7 @@
     <string name="shellTopBarRestore">Khôi phục</string>
     <string name="shellTopBarSettings">Cài đặt</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
-    <string name="shellTopBarZenEnter">Enter Zen mode</string>
-    <string name="shellTopBarZenLeave">Leave Zen mode</string>
+    <string name="shellTopBarZen">Zen mode</string>
     <string name="shellTranscribeFailed">Không thể chuyển lời nói thành chữ. Bạn vẫn có thể gõ.</string>
     <string name="shellUpdateAlpha">Cập nhật bản thử nghiệm</string>
     <string name="shellUpdateAvailable">Có bản cập nhật: %1$s</string>

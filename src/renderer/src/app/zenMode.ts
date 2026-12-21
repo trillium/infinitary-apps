@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { isWebViewPage } from "../webView/webViewPage";
+import { useLayoutEffect } from "react";
 import { foldRails } from "./shellLayout";
 import { useShellStore } from "./store";
 
@@ -23,12 +22,13 @@ function barInUse(): boolean {
  * Zen mode on the page (docs/renderer.md, "Zen mode"): `html[data-zen]` while
  * the window is in it, the side panels folded through `foldRails`, and the
  * top bar returned as an overlay (`data-zen-bar`) once the pointer has rested
- * on the top edge for `ZEN_REST_MS`, going again when it leaves the bar. In a
- * browser's page the browser's own way out of full screen leaves Zen too.
+ * on the top edge for `ZEN_REST_MS`, going again when it leaves the bar. Only
+ * the Zen switch leaves Zen, even where the browser ends its full screen.
  */
 export function useZenMode(): void {
   const zen = useShellStore((s) => s.zen && s.zenOffered);
-  useEffect(() => {
+  // Before paint, so a window reopened in Zen never shows the bar and panels first.
+  useLayoutEffect(() => {
     const root = document.documentElement;
     root.toggleAttribute("data-zen", zen);
     foldRails("zen", zen);
@@ -52,23 +52,19 @@ export function useZenMode(): void {
       rest = undefined;
       if (event.clientY > ZEN_BAR_REACH_PX && !barInUse()) showBar(false);
     };
-    const onLeave = () => {
+    const onLeave = (event: PointerEvent) => {
+      // A Mac's menu bar drops over the top edge and takes the pointer there: that is not leaving the bar.
+      if (event.clientY <= ZEN_BAR_REACH_PX) return;
       window.clearTimeout(rest);
       rest = undefined;
       if (!barInUse()) showBar(false);
     };
-    // Only a browser's page: the window's own full screen is the main process's to follow.
-    const onFullScreen = () => {
-      if (isWebViewPage() && !document.fullscreenElement) useShellStore.getState().setZen(false);
-    };
     document.addEventListener("pointermove", onMove);
     document.documentElement.addEventListener("pointerleave", onLeave);
-    document.addEventListener("fullscreenchange", onFullScreen);
     return () => {
       window.clearTimeout(rest);
       document.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
-      document.removeEventListener("fullscreenchange", onFullScreen);
       root.removeAttribute("data-zen");
       root.removeAttribute("data-zen-bar");
       foldRails("zen", false);

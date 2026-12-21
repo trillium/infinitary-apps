@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { type LaunchedApp, launchApp } from "./launch";
 import { readInMain } from "./mainProcess";
 import { readSavedData } from "./savedData";
-import { pressWindowKey, runFromSearch } from "./windowKeys";
+import { commandSearch, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
  * Zen mode (docs/renderer.md, "Zen mode"), FORK-905's approved plan part 1: the captain asked for
@@ -63,7 +63,8 @@ test("Zen mode takes the whole screen by key, by words and by button, and is lef
     // A pointer resting on the top edge brings the top bar back, with the button to leave.
     await page.mouse.move(400, 1);
     await expect(page.locator("[data-topbar]")).toBeVisible();
-    const leave = page.getByRole("button", { name: "Leave Zen mode", exact: true });
+    const leave = page.locator("[data-zen-button]");
+    await expect(leave).toHaveAttribute("aria-pressed", "true");
     await leave.click();
     await expect.poll(() => inFullScreen(launched)).toBe(false);
     await expect.poll(() => zenMarked(launched)).toBe(false);
@@ -94,7 +95,7 @@ test("Zen mode's switch, turned off, leaves Zen and takes away its button, key a
   const launched = await launchApp({ withMockProvider: true });
   try {
     const { app, page, userDataDir } = launched;
-    const button = page.getByRole("button", { name: "Enter Zen mode", exact: true });
+    const button = page.getByRole("button", { name: "Zen mode", exact: true });
     await expect(button).toBeVisible();
     await button.click();
     await expect.poll(() => zenMarked(launched)).toBe(true);
@@ -113,6 +114,16 @@ test("Zen mode's switch, turned off, leaves Zen and takes away its button, key a
     await expect(page.getByRole("button", { name: "Settings", exact: true })).toBeVisible();
     await expect(button).toHaveCount(0);
     await pressWindowKey(app, "z", ["meta", "alt"]);
+    // Keys reach the page in order: command search opening shows the Zen key was handled before it,
+    // and it lists no Zen command while the switch is off.
+    const search = commandSearch(page);
+    await pressWindowKey(app, "k", ["meta"]);
+    await expect(search.dialog).toBeVisible();
+    await expect(search.rows.first()).toBeVisible();
+    await expect(search.row("window.zen")).toHaveCount(0);
+    await search.field.fill("distraction");
+    await expect(search.row("window.zen")).toHaveCount(0);
+    await page.keyboard.press("Escape");
     expect(await zenMarked(launched)).toBe(false);
     expect(await inFullScreen(launched)).toBe(false);
 

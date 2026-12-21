@@ -1593,7 +1593,7 @@
 "commandWhatsNewShow" = "Xem có gì mới";
 "commandWhatsNewShowWords" = "phát hành, ghi chú, thay đổi, phiên bản";
 "commandWindowZen" = "Enter or leave Zen mode";
-"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, hide, top bar, panels";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "Tiếp tục viết";
 "composerFileOver1gb" = "Tệp đó lớn hơn 1 GB, mức tối đa mà một thủy thủ có thể sao chép.";
 "composerFilePickerWebView" = "Trình chọn tệp không dùng được trong chế độ xem web. Hãy dùng Infinitary trên máy tính đang cung cấp chế độ xem này.";
@@ -3089,7 +3089,8 @@
 "menuSendFeedback" = "Gửi phản hồi…";
 "menuSettings" = "Cài đặt…";
 "menuWhatsNew" = "Có gì mới trong Infinitary";
-"menuZenMode" = "Enter or Leave Zen Mode";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "Gộp sau khi sửa các sự cố";
 "mergeButtonBatch" = "Gộp trong lô tiếp theo";
 "mergeButtonBranch" = "Gộp nhánh";
@@ -8420,8 +8421,7 @@
 "shellTopBarRestore" = "Khôi phục";
 "shellTopBarSettings" = "Cài đặt";
 "shellTopBarWrapped" = "Wrapped %1$@";
-"shellTopBarZenEnter" = "Enter Zen mode";
-"shellTopBarZenLeave" = "Leave Zen mode";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "Không thể chuyển lời nói thành chữ. Bạn vẫn có thể gõ.";
 "shellUpdateAlpha" = "Cập nhật bản thử nghiệm";
 "shellUpdateAvailable" = "Có bản cập nhật: %1$@";

@@ -438,8 +438,8 @@ The main process's own commands, the size keys, are never refused by the page.
 - `ambient.toggle`, Play or stop ambient music (⌥⌘P, INF-5053), turns Settings → Appearance's Ambient music switch on or off, as the top bar's sound button does (`docs/ambient-music.md`).
 - `ambient.style`, Choose ambient music (INF-5610), turns the music on if it was off and opens the sound button's style list with focus on the chosen style (`docs/ambient-music.md`, "Turning it on").
 - `window.zen`, Enter or leave Zen mode (⌥⌘Z, Ctrl+Alt+Z on Linux and Windows, FORK-905), takes this computer's window to the whole screen with the top bar hidden and the side panels folded, or back (`docs/renderer.md`, "Zen mode").
-  It is refused, and its key, menu item, button and words go, while Settings → Appearance's Zen mode switch is off.
-  The View menu's Enter or Leave Zen Mode and the top bar's Zen button before Settings run it too, and `infinitary-axi window run window.zen` or a connected program's `window_run` reach it.
+  While Settings → Appearance's Zen mode switch is off its key is refused, its button and words go from command search, Keyboard settings and the `window run` list, and its View menu item is greyed out.
+  The View menu's Enter Zen Mode, which reads Leave Zen Mode while the window is in Zen, and the top bar's Zen button before Settings run it too, and `infinitary-axi window run window.zen` or a connected program's `window_run` reach it.
 - `crew-grouping.computer`, `crew-grouping.project` and `crew-grouping.none` (INF-6955, INF-14053) pick By computer, By project or No grouping in Settings → Appearance's Group crew animation on this computer (`docs/crew-orbits.md`, "Grouping the crew").
   They replace `crew-grouping.toggle`, whose saved key carries to `crew-grouping.project` (`RETIRED_COMMANDS`).
   While the crew sit by project, command search shows `computers.previous` and `computers.next` as Previous projects and Next projects, found by those words, and their refusals say projects (`commandRows`' `labels`).

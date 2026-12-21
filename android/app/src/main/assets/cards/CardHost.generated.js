@@ -61227,6 +61227,27 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `release, notes, changes, version`;
   }
+<<<<<<< HEAD
+=======
+  function commandWindowZen() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Éñţéŕ öŕ ļéáṽé Žéñ ɱöðé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Enter or leave Zen mode‬`;
+    }
+    return `Enter or leave Zen mode`;
+  }
+  function commandWindowZenWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[žéñ, ƒûļļ šçŕééñ, ƒûļļšçŕééñ, ƒöçûš, ǫûîéţ, ðîšţŕáçţîöñ, ƒîļļ, ĥîðé, ţöþ ƀáŕ, þáñéļš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels‬`;
+    }
+    return `zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels`;
+  }
+>>>>>>> a1f731c1bb (fix(zen): settle review findings on Zen's offer, menu, button, page and first paint)
   function composerContinueWriting() {
     switch (currentLanguage()) {
       case "ar":
@@ -104154,6 +104175,27 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What’s New in Infinitary`;
   }
+<<<<<<< HEAD
+=======
+  function menuZenEnter() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Éñţéŕ Žéñ Ṁöðé ~~~~~]`;
+      case "ar-XB":
+        return `‮Enter Zen Mode‬`;
+    }
+    return `Enter Zen Mode`;
+  }
+  function menuZenLeave() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéáṽé Žéñ Ṁöðé ~~~~~]`;
+      case "ar-XB":
+        return `‮Leave Zen Mode‬`;
+    }
+    return `Leave Zen Mode`;
+  }
+>>>>>>> a1f731c1bb (fix(zen): settle review findings on Zen's offer, menu, button, page and first paint)
   function mergeButtonAfterFixing() {
     switch (currentLanguage()) {
       case "ar":
@@ -260997,6 +261039,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Wrapped ${year}`;
   }
+<<<<<<< HEAD
+=======
+  function shellTopBarZen() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Žéñ ɱöðé ~~~]`;
+      case "ar-XB":
+        return `‮Zen mode‬`;
+    }
+    return `Zen mode`;
+  }
+>>>>>>> a1f731c1bb (fix(zen): settle review findings on Zen's offer, menu, button, page and first paint)
   function shellTranscribeFailed() {
     switch (currentLanguage()) {
       case "ar":
@@ -284736,6 +284790,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     menuSendFeedback,
     menuSettings,
     menuWhatsNew,
+<<<<<<< HEAD
+=======
+    menuZenEnter,
+    menuZenLeave,
+>>>>>>> a1f731c1bb (fix(zen): settle review findings on Zen's offer, menu, button, page and first paint)
     mergeButtonAfterFixing,
     mergeButtonBatch,
     mergeButtonBranch,
@@ -289203,6 +289262,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellTopBarRestore,
     shellTopBarSettings,
     shellTopBarWrapped,
+<<<<<<< HEAD
+=======
+    shellTopBarZen,
+>>>>>>> a1f731c1bb (fix(zen): settle review findings on Zen's offer, menu, button, page and first paint)
     shellTranscribeFailed,
     shellUpdateAlpha,
     shellUpdateAvailable,
@@ -292581,6 +292644,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "menuSendFeedback": [],
     "menuSettings": [],
     "menuWhatsNew": [],
+<<<<<<< HEAD
+=======
+    "menuZenEnter": [],
+    "menuZenLeave": [],
+>>>>>>> a1f731c1bb (fix(zen): settle review findings on Zen's offer, menu, button, page and first paint)
     "mergeButtonAfterFixing": [],
     "mergeButtonBatch": [],
     "mergeButtonBranch": [],
@@ -297048,6 +297116,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellTopBarRestore": [],
     "shellTopBarSettings": [],
     "shellTopBarWrapped": ["year"],
+<<<<<<< HEAD
+=======
+    "shellTopBarZen": [],
+>>>>>>> a1f731c1bb (fix(zen): settle review findings on Zen's offer, menu, button, page and first paint)
     "shellTranscribeFailed": [],
     "shellUpdateAlpha": [],
     "shellUpdateAvailable": ["version"],

@@ -507,7 +507,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       if (now === s.zen) return;
       set({ zen: now });
       // The page asks its own full screen here, inside the press or key that came, which a browser requires.
-      if (isWebViewPage()) setPageFullScreen(now, () => set({ zen: false }));
+      if (isWebViewPage()) setPageFullScreen(now);
       else saveAppearance("zen", { zen: now });
     },
     setAmbientMusic: (ambientMusic) => {

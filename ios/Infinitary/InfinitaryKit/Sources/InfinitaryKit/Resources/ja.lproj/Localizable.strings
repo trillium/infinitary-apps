@@ -1593,7 +1593,7 @@
 "commandWhatsNewShow" = "新機能を表示";
 "commandWhatsNewShowWords" = "リリース, ノート, 変更, バージョン";
 "commandWindowZen" = "Enter or leave Zen mode";
-"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, hide, top bar, panels";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "入力を続ける";
 "composerFileOver1gb" = "このファイルは1 GBを超えています。クルーメイトがコピーできる上限は1 GBです。";
 "composerFilePickerWebView" = "ファイル選択はWebビューでは使えません。Webビューを提供しているコンピューターで Infinitary を使ってください。";
@@ -3089,7 +3089,8 @@
 "menuSendFeedback" = "フィードバックを送信…";
 "menuSettings" = "設定…";
 "menuWhatsNew" = "Infinitary の新機能";
-"menuZenMode" = "Enter or Leave Zen Mode";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "エラーを修正してからマージ";
 "mergeButtonBatch" = "次の一括プルリクエストでマージ";
 "mergeButtonBranch" = "ブランチをマージ";
@@ -8420,8 +8421,7 @@
 "shellTopBarRestore" = "元に戻す";
 "shellTopBarSettings" = "設定";
 "shellTopBarWrapped" = "Wrapped %1$@";
-"shellTopBarZenEnter" = "Enter Zen mode";
-"shellTopBarZenLeave" = "Leave Zen mode";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "文字に起こせませんでした。入力はできます。";
 "shellUpdateAlpha" = "アルファ版のアップデート";
 "shellUpdateAvailable" = "アップデートがあります：%1$@";

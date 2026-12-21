@@ -2052,7 +2052,7 @@
     <string name="commandWhatsNewShow">Показать, что нового</string>
     <string name="commandWhatsNewShowWords">выпуск, заметки, изменения, версия</string>
     <string name="commandWindowZen">Enter or leave Zen mode</string>
-    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, hide, top bar, panels</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels</string>
     <string name="composerContinueWriting">Продолжить писать</string>
     <string name="composerFileOver1gb">Этот файл больше 1 ГБ — это максимум, который может скопировать член экипажа.</string>
     <string name="composerFilePickerWebView">Окно выбора файла недоступно в веб-виде. Используйте Infinitary на компьютере, который его предоставляет.</string>
@@ -3792,7 +3792,8 @@
     <string name="menuSendFeedback">Отправить отзыв…</string>
     <string name="menuSettings">Настройки…</string>
     <string name="menuWhatsNew">Что нового в Infinitary</string>
-    <string name="menuZenMode">Enter or Leave Zen Mode</string>
+    <string name="menuZenEnter">Enter Zen Mode</string>
+    <string name="menuZenLeave">Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">Слить после исправления ошибок</string>
     <string name="mergeButtonBatch">Слить в следующем пакете</string>
     <string name="mergeButtonBranch">Слить ветку</string>
@@ -10117,8 +10118,7 @@
     <string name="shellTopBarRestore">Восстановить</string>
     <string name="shellTopBarSettings">Настройки</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
-    <string name="shellTopBarZenEnter">Enter Zen mode</string>
-    <string name="shellTopBarZenLeave">Leave Zen mode</string>
+    <string name="shellTopBarZen">Zen mode</string>
     <string name="shellTranscribeFailed">Не удалось распознать речь. Вы по-прежнему можете печатать.</string>
     <string name="shellUpdateAlpha">Альфа-обновления</string>
     <string name="shellUpdateAvailable">Доступно обновление: %1$s</string>

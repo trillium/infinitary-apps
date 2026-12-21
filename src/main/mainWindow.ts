@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import type { HatsSettings } from "@shared/hats";
 import { MAC_WINDOW_BUTTONS } from "@shared/macWindowButtons";
+import type { ShellPreferences } from "@shared/preferences";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { checksUpdates } from "@shared/update";
@@ -33,7 +34,7 @@ import {
   markMainWindow,
   openMainWindows,
 } from "./windows";
-import { followWindowZen } from "./windowZen";
+import { followWindowZen, zenWanted } from "./windowZen";
 
 /**
  * The app's main window (docs/translucent-window.md, docs/keyboard.md): how
@@ -211,16 +212,19 @@ export function openMainWindow(start: MainWindowStart): {
             whatsNew: () => notesShown,
             checksUpdates: () => updatesChecked,
             zenOffered: () => shell.preferences.get().appearance.zenOffered ?? true,
+            zenOn: () => zenWanted(shell.preferences.get()),
           },
           isRelease,
         )
       : () => {};
-  // The View menu's Zen item is greyed out while the switch is off.
-  let zenInMenu = shell.preferences.get().appearance.zenOffered ?? true;
+  // The View menu's Zen item is greyed out while the switch is off and names Enter or Leave from the window's state.
+  const zenInMenu = (preferences: ShellPreferences) =>
+    `${preferences.appearance.zenOffered ?? true}:${zenWanted(preferences)}`;
+  let zenMenuState = zenInMenu(shell.preferences.get());
   shell.preferences.subscribe((preferences) => {
-    const offered = preferences.appearance.zenOffered ?? true;
-    if (offered === zenInMenu) return;
-    zenInMenu = offered;
+    const state = zenInMenu(preferences);
+    if (state === zenMenuState) return;
+    zenMenuState = state;
     rebuildMenu();
   });
   // The Help menu's What's New is greyed out until a release note was

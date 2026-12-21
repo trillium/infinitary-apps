@@ -1593,7 +1593,7 @@
 "commandWhatsNewShow" = "Show what's new";
 "commandWhatsNewShowWords" = "release, notes, changes, version";
 "commandWindowZen" = "Enter or leave Zen mode";
-"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, hide, top bar, panels";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "Continue writing";
 "composerFileOver1gb" = "That file is over 1 GB, the most a crewmate can copy.";
 "composerFilePickerWebView" = "The file picker is not available in the web view. Use Infinitary on the computer that serves it.";
@@ -3089,7 +3089,8 @@
 "menuSendFeedback" = "Send Feedback…";
 "menuSettings" = "Settings…";
 "menuWhatsNew" = "What’s New in Infinitary";
-"menuZenMode" = "Enter or Leave Zen Mode";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "Merge after fixing errors";
 "mergeButtonBatch" = "Merge in the next batch";
 "mergeButtonBranch" = "Merge the branch";
@@ -8420,8 +8421,7 @@
 "shellTopBarRestore" = "Restore";
 "shellTopBarSettings" = "Settings";
 "shellTopBarWrapped" = "Wrapped %1$@";
-"shellTopBarZenEnter" = "Enter Zen mode";
-"shellTopBarZenLeave" = "Leave Zen mode";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "Could not transcribe that. You can still type.";
 "shellUpdateAlpha" = "Alpha updates";
 "shellUpdateAvailable" = "Update available: %1$@";

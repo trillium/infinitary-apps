@@ -49,6 +49,8 @@ export type AppMenuActions = {
   checksUpdates: () => boolean;
   /** Whether Zen mode is offered: its View item is greyed out while it is not. */
   zenOffered: () => boolean;
+  /** Whether this computer's window is in Zen mode, which names the View item Enter or Leave. */
+  zenOn: () => boolean;
 };
 
 const DEVELOPER_ROLES = new Set(["reload", "forcereload", "toggledevtools"]);
@@ -92,11 +94,11 @@ function settingsItems(bindings: Bindings, actions: AppMenuActions): MenuItemCon
   ];
 }
 
-/** The View menu's Enter or Leave Zen Mode, which tells the page the command its key would. */
+/** The View menu's Enter Zen Mode or Leave Zen Mode, which tells the page the command its key would. */
 function zenItem(bindings: Bindings, actions: AppMenuActions): MenuItemConstructorOptions {
   return {
     id: "window-zen",
-    label: m.menuZenMode(),
+    label: actions.zenOn() ? m.menuZenLeave() : m.menuZenEnter(),
     accelerator: menuAccelerator("window.zen", bindings),
     enabled: actions.zenOffered(),
     click: () => actions.shell("window.zen"),

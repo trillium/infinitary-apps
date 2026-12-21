@@ -36,15 +36,15 @@ test("the button enters Zen, the top bar returns after a 300 ms rest on the top 
   await openWindow(bridge);
 
   // Section: the usual window has the button before Settings and no Zen mark.
-  await expect.poll(() => zenButton()?.getAttribute("aria-label")).toBe("Enter Zen mode");
+  await expect.poll(() => zenButton()?.getAttribute("aria-pressed")).toBe("false");
   const actions = [...(bar()?.querySelector("[data-topbar-actions]")?.children ?? [])];
   const labels = actions.map((each) => each.getAttribute("aria-label"));
-  expect(labels.indexOf("Enter Zen mode")).toBe(labels.indexOf("Settings") - 1);
+  expect(labels.indexOf("Zen mode")).toBe(labels.indexOf("Settings") - 1);
   expect(root.hasAttribute("data-zen")).toBe(false);
   expect(shown()).toBe(true);
 
   // Section: a press saves this window's Zen, hides the top bar and folds the side panels.
-  await userEvent.click(page.getByRole("button", { name: "Enter Zen mode" }));
+  await userEvent.click(page.getByRole("button", { name: "Zen mode" }));
   await expect.poll(() => saved.zen).toBe(true);
   await expect.poll(() => root.hasAttribute("data-zen")).toBe(true);
   expect(root.hasAttribute("data-rails-folded")).toBe(true);
@@ -64,7 +64,8 @@ test("the button enters Zen, the top bar returns after a 300 ms rest on the top 
   expect(root.hasAttribute("data-zen-bar")).toBe(false);
   await expect.poll(() => root.hasAttribute("data-zen-bar")).toBe(true);
   await expect.poll(shown).toBe(true);
-  expect(zenButton()?.getAttribute("aria-label")).toBe("Leave Zen mode");
+  expect(zenButton()?.getAttribute("aria-label")).toBe("Zen mode");
+  expect(zenButton()?.getAttribute("aria-pressed")).toBe("true");
   await pointerAt(400);
   await expect.poll(() => root.hasAttribute("data-zen-bar")).toBe(false);
   await expect.poll(shown).toBe(false);

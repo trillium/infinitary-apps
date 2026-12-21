@@ -1900,7 +1900,7 @@
     <string name="commandWhatsNewShow">Show what\'s new</string>
     <string name="commandWhatsNewShowWords">release, notes, changes, version</string>
     <string name="commandWindowZen">Enter or leave Zen mode</string>
-    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, hide, top bar, panels</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels</string>
     <string name="composerContinueWriting">Continue writing</string>
     <string name="composerFileOver1gb">That file is over 1 GB, the most a crewmate can copy.</string>
     <string name="composerFilePickerWebView">The file picker is not available in the web view. Use Infinitary on the computer that serves it.</string>
@@ -3560,7 +3560,8 @@
     <string name="menuSendFeedback">Send Feedback…</string>
     <string name="menuSettings">Settings…</string>
     <string name="menuWhatsNew">What’s New in Infinitary</string>
-    <string name="menuZenMode">Enter or Leave Zen Mode</string>
+    <string name="menuZenEnter">Enter Zen Mode</string>
+    <string name="menuZenLeave">Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">Merge after fixing errors</string>
     <string name="mergeButtonBatch">Merge in the next batch</string>
     <string name="mergeButtonBranch">Merge the branch</string>
@@ -9555,8 +9556,7 @@
     <string name="shellTopBarRestore">Restore</string>
     <string name="shellTopBarSettings">Settings</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
-    <string name="shellTopBarZenEnter">Enter Zen mode</string>
-    <string name="shellTopBarZenLeave">Leave Zen mode</string>
+    <string name="shellTopBarZen">Zen mode</string>
     <string name="shellTranscribeFailed">Could not transcribe that. You can still type.</string>
     <string name="shellUpdateAlpha">Alpha updates</string>
     <string name="shellUpdateAvailable">Update available: %1$s</string>

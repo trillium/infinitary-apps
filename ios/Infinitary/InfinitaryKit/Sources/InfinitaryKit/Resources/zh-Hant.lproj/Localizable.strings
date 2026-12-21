@@ -1593,7 +1593,7 @@
 "commandWhatsNewShow" = "顯示新功能";
 "commandWhatsNewShowWords" = "發布, 說明, 變更, 版本";
 "commandWindowZen" = "Enter or leave Zen mode";
-"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, hide, top bar, panels";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "繼續輸入";
 "composerFileOver1gb" = "該檔案超過 1 GB，已超出船員可複製的上限。";
 "composerFilePickerWebView" = "網頁檢視中無法使用檔案選擇器。請在提供它的電腦上使用 Infinitary。";
@@ -3089,7 +3089,8 @@
 "menuSendFeedback" = "傳送意見回饋…";
 "menuSettings" = "設定…";
 "menuWhatsNew" = "Infinitary 的新功能";
-"menuZenMode" = "Enter or Leave Zen Mode";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "修正錯誤後合併";
 "mergeButtonBatch" = "隨下一個批次合併";
 "mergeButtonBranch" = "合併分支";
@@ -8420,8 +8421,7 @@
 "shellTopBarRestore" = "還原";
 "shellTopBarSettings" = "設定";
 "shellTopBarWrapped" = "Wrapped %1$@";
-"shellTopBarZenEnter" = "Enter Zen mode";
-"shellTopBarZenLeave" = "Leave Zen mode";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "無法轉成文字。你仍然可以用打字的。";
 "shellUpdateAlpha" = "Alpha 版更新";
 "shellUpdateAvailable" = "有可用的更新：%1$@";

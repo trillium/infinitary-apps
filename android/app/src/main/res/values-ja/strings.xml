@@ -1824,7 +1824,7 @@
     <string name="commandWhatsNewShow">新機能を表示</string>
     <string name="commandWhatsNewShowWords">リリース, ノート, 変更, バージョン</string>
     <string name="commandWindowZen">Enter or leave Zen mode</string>
-    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, hide, top bar, panels</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels</string>
     <string name="composerContinueWriting">入力を続ける</string>
     <string name="composerFileOver1gb">このファイルは1 GBを超えています。クルーメイトがコピーできる上限は1 GBです。</string>
     <string name="composerFilePickerWebView">ファイル選択はWebビューでは使えません。Webビューを提供しているコンピューターで Infinitary を使ってください。</string>
@@ -3444,7 +3444,8 @@
     <string name="menuSendFeedback">フィードバックを送信…</string>
     <string name="menuSettings">設定…</string>
     <string name="menuWhatsNew">Infinitary の新機能</string>
-    <string name="menuZenMode">Enter or Leave Zen Mode</string>
+    <string name="menuZenEnter">Enter Zen Mode</string>
+    <string name="menuZenLeave">Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">エラーを修正してからマージ</string>
     <string name="mergeButtonBatch">次の一括プルリクエストでマージ</string>
     <string name="mergeButtonBranch">ブランチをマージ</string>
@@ -9274,8 +9275,7 @@
     <string name="shellTopBarRestore">元に戻す</string>
     <string name="shellTopBarSettings">設定</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
-    <string name="shellTopBarZenEnter">Enter Zen mode</string>
-    <string name="shellTopBarZenLeave">Leave Zen mode</string>
+    <string name="shellTopBarZen">Zen mode</string>
     <string name="shellTranscribeFailed">文字に起こせませんでした。入力はできます。</string>
     <string name="shellUpdateAlpha">アルファ版のアップデート</string>
     <string name="shellUpdateAvailable">アップデートがあります：%1$s</string>

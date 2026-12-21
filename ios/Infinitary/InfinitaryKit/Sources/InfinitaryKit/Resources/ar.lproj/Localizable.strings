@@ -1593,7 +1593,7 @@
 "commandWhatsNewShow" = "عرض ما الجديد";
 "commandWhatsNewShowWords" = "إصدار, ملاحظات, تغييرات, نسخة";
 "commandWindowZen" = "Enter or leave Zen mode";
-"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, hide, top bar, panels";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "متابعة الكتابة";
 "composerFileOver1gb" = "يتجاوز هذا الملف 1 جيجابايت، وهو الحد الأقصى لما يمكن لعضو الطاقم نسخه.";
 "composerFilePickerWebView" = "منتقي الملفات غير متاح في عرض الويب. استخدم Infinitary على الحاسوب الذي يقدّمه.";
@@ -3089,7 +3089,8 @@
 "menuSendFeedback" = "إرسال ملاحظات…";
 "menuSettings" = "الإعدادات…";
 "menuWhatsNew" = "ما الجديد في Infinitary";
-"menuZenMode" = "Enter or Leave Zen Mode";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "الدمج بعد إصلاح الأخطاء";
 "mergeButtonBatch" = "الدمج في الدفعة التالية";
 "mergeButtonBranch" = "دمج الفرع";
@@ -8420,8 +8421,7 @@
 "shellTopBarRestore" = "استعادة";
 "shellTopBarSettings" = "الإعدادات";
 "shellTopBarWrapped" = "Wrapped %1$@";
-"shellTopBarZenEnter" = "Enter Zen mode";
-"shellTopBarZenLeave" = "Leave Zen mode";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "تعذّر تحويل ذلك إلى نص. لا يزال بإمكانك الكتابة.";
 "shellUpdateAlpha" = "تحديثات ألفا";
 "shellUpdateAvailable" = "يتوفر تحديث: %1$@";

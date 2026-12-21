@@ -1593,7 +1593,7 @@
 "commandWhatsNewShow" = "Показать, что нового";
 "commandWhatsNewShowWords" = "выпуск, заметки, изменения, версия";
 "commandWindowZen" = "Enter or leave Zen mode";
-"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, hide, top bar, panels";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "Продолжить писать";
 "composerFileOver1gb" = "Этот файл больше 1 ГБ — это максимум, который может скопировать член экипажа.";
 "composerFilePickerWebView" = "Окно выбора файла недоступно в веб-виде. Используйте Infinitary на компьютере, который его предоставляет.";
@@ -3089,7 +3089,8 @@
 "menuSendFeedback" = "Отправить отзыв…";
 "menuSettings" = "Настройки…";
 "menuWhatsNew" = "Что нового в Infinitary";
-"menuZenMode" = "Enter or Leave Zen Mode";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "Слить после исправления ошибок";
 "mergeButtonBatch" = "Слить в следующем пакете";
 "mergeButtonBranch" = "Слить ветку";
@@ -8420,8 +8421,7 @@
 "shellTopBarRestore" = "Восстановить";
 "shellTopBarSettings" = "Настройки";
 "shellTopBarWrapped" = "Wrapped %1$@";
-"shellTopBarZenEnter" = "Enter Zen mode";
-"shellTopBarZenLeave" = "Leave Zen mode";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "Не удалось распознать речь. Вы по-прежнему можете печатать.";
 "shellUpdateAlpha" = "Альфа-обновления";
 "shellUpdateAvailable" = "Доступно обновление: %1$@";

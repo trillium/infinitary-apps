@@ -1976,7 +1976,7 @@
     <string name="commandWhatsNewShow">Mostrar las novedades</string>
     <string name="commandWhatsNewShowWords">lanzamiento, notas, cambios, versión</string>
     <string name="commandWindowZen">Enter or leave Zen mode</string>
-    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, hide, top bar, panels</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels</string>
     <string name="composerContinueWriting">Seguir escribiendo</string>
     <string name="composerFileOver1gb">Ese archivo supera 1 GB, el máximo que un compañero puede copiar.</string>
     <string name="composerFilePickerWebView">El selector de archivos no está disponible en la vista web. Usa Infinitary en la computadora que la ofrece.</string>
@@ -3676,7 +3676,8 @@
     <string name="menuSendFeedback">Enviar comentarios…</string>
     <string name="menuSettings">Configuración…</string>
     <string name="menuWhatsNew">Novedades de Infinitary</string>
-    <string name="menuZenMode">Enter or Leave Zen Mode</string>
+    <string name="menuZenEnter">Enter Zen Mode</string>
+    <string name="menuZenLeave">Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">Fusionar tras corregir los errores</string>
     <string name="mergeButtonBatch">Fusionar en el próximo lote</string>
     <string name="mergeButtonBranch">Fusionar la rama</string>
@@ -9836,8 +9837,7 @@
     <string name="shellTopBarRestore">Restaurar</string>
     <string name="shellTopBarSettings">Configuración</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
-    <string name="shellTopBarZenEnter">Enter Zen mode</string>
-    <string name="shellTopBarZenLeave">Leave Zen mode</string>
+    <string name="shellTopBarZen">Zen mode</string>
     <string name="shellTranscribeFailed">No se pudo transcribir. Puedes seguir escribiendo.</string>
     <string name="shellUpdateAlpha">Actualizaciones alfa</string>
     <string name="shellUpdateAvailable">Actualización disponible: %1$s</string>

@@ -1593,7 +1593,7 @@
 "commandWhatsNewShow" = "새로운 기능 보기";
 "commandWhatsNewShowWords" = "릴리스, 노트, 변경, 버전";
 "commandWindowZen" = "Enter or leave Zen mode";
-"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, hide, top bar, panels";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "계속 쓰기";
 "composerFileOver1gb" = "이 파일은 1 GB를 초과합니다. 크루메이트가 복사할 수 있는 최대 크기입니다.";
 "composerFilePickerWebView" = "웹 보기에서는 파일 선택 창을 쓸 수 없어요. 웹 보기를 제공하는 컴퓨터에서 Infinitary를 사용하세요.";
@@ -3089,7 +3089,8 @@
 "menuSendFeedback" = "피드백 보내기…";
 "menuSettings" = "설정…";
 "menuWhatsNew" = "Infinitary의 새로운 기능";
-"menuZenMode" = "Enter or Leave Zen Mode";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "오류를 고친 뒤 병합";
 "mergeButtonBatch" = "다음 일괄 끌어오기 요청으로 병합";
 "mergeButtonBranch" = "분기 병합";
@@ -8422,8 +8423,7 @@
 "shellTopBarRestore" = "복원";
 "shellTopBarSettings" = "설정";
 "shellTopBarWrapped" = "Wrapped %1$@";
-"shellTopBarZenEnter" = "Enter Zen mode";
-"shellTopBarZenLeave" = "Leave Zen mode";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "받아쓰지 못했어요. 그래도 입력할 수 있어요.";
 "shellUpdateAlpha" = "알파 버전 업데이트";
 "shellUpdateAvailable" = "업데이트 가능: %1$@";

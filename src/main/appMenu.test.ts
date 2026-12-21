@@ -39,7 +39,7 @@ const ELECTRON_MENU = {
   ],
 } as unknown as Menu;
 
-function actions(whatsNew: boolean, checksUpdates = true, zenOffered = true) {
+function actions(whatsNew: boolean, checksUpdates = true, zenOffered = true, zenOn = false) {
   const shell = vi.fn();
   const menuActions: AppMenuActions = {
     size: { "size.larger": vi.fn(), "size.smaller": vi.fn(), "size.reset": vi.fn() },
@@ -48,6 +48,7 @@ function actions(whatsNew: boolean, checksUpdates = true, zenOffered = true) {
     whatsNew: () => whatsNew,
     checksUpdates: () => checksUpdates,
     zenOffered: () => zenOffered,
+    zenOn: () => zenOn,
   };
   return { shell, menuActions };
 }
@@ -66,7 +67,7 @@ const WITH_VIEW_MENU = {
   ],
 } as unknown as Menu;
 
-// FORK-905's approved plan: View → Enter or Leave Zen Mode, offered only while the switch is on.
+// FORK-905's approved plan: View → Enter Zen Mode, or Leave Zen Mode, offered only while the switch is on.
 describe("the View menu's Zen item", () => {
   it("comes after the zoom items with the command's ⌥⌘Z, and tells the page window.zen", () => {
     const { shell, menuActions } = actions(false);
@@ -74,13 +75,22 @@ describe("the View menu's Zen item", () => {
     const zen = submenu(view).at(-1);
     expect(zen).toMatchObject({
       id: "window-zen",
-      label: "Enter or Leave Zen Mode",
+      label: "Enter Zen Mode",
       enabled: true,
       accelerator: "Command+Alt+Z",
     });
     const click = zen?.click as (() => void) | undefined;
     click?.();
     expect(shell).toHaveBeenCalledWith("window.zen");
+  });
+
+  it("reads Leave Zen Mode while the window is in Zen", () => {
+    const view = appMenuTemplate(
+      WITH_VIEW_MENU,
+      DEFAULT_BINDINGS,
+      actions(false, true, true, true).menuActions,
+    )[0];
+    expect(submenu(view).at(-1)?.label).toBe("Leave Zen Mode");
   });
 
   it("is greyed out while Zen mode is not offered", () => {

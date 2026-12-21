@@ -148,6 +148,7 @@ function SearchPanel({
             secretsTab: shell.secretsShown || shell.secretsSitesOnly,
             calls: shell.callsShown,
             browserDisabled: shell.browserDisabled,
+            zenOffered: shell.zenOffered,
           },
           panels,
           thisDesktop().keys,

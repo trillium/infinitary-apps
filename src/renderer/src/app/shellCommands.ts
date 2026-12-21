@@ -1169,6 +1169,7 @@ export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswe
     devices: s.devicesShown,
     secrets: s.secretsShown,
     secretsTab: s.secretsShown || s.secretsSitesOnly,
+    zenOffered: s.zenOffered,
   };
   if (ask.kind === "list") {
     const rows = commandRows(

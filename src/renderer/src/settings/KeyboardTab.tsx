@@ -115,6 +115,7 @@ export function KeyboardTab() {
     secretsTab: useShellStore((s) => s.secretsShown || s.secretsSitesOnly),
     calls: useShellStore((s) => s.callsShown),
     browserDisabled: useShellStore((s) => s.browserDisabled),
+    zenOffered: useShellStore((s) => s.zenOffered),
   };
   const [query, setQuery] = useState("");
   const [recording, setRecordingState] = useState<Recording | null>(null);

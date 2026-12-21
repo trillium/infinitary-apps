@@ -3,7 +3,7 @@
     {
       "id": "zen-mode",
       "kind": "feature",
-      "area": "window",
+      "area": "settings",
       "title": "Zen mode takes the whole screen and hides the top bar and side panels",
       "body": "Press ⌥⌘Z (Ctrl+Alt+Z on Linux and Windows), use View, or press the new button beside Settings, and the window takes the whole screen with the top bar and side panels out of the way. Rest the pointer on the top edge to bring the top bar back. Settings, Appearance has a Zen mode switch that is on by default; turning it off removes the button, key and words.",
       "picture": {

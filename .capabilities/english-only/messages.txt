@@ -292,12 +292,17 @@ listenWordsSummary
 listenWordsUp
 listenWordsYes
 menuExportTrail
+<<<<<<< HEAD
 nowPanelBoardCannotFastPath
 nowPanelBoardDoneFastPath
 nowPanelBoardDoneLeftFastPath
 nowPanelBoardFastPathDetail
 nowPanelBoardLeaveFastPathDetail
 menuZenMode
+=======
+menuZenEnter
+menuZenLeave
+>>>>>>> a1f731c1bb (fix(zen): settle review findings on Zen's offer, menu, button, page and first paint)
 nowPanelRowSnoozedUntil
 panelChangeAccountUseWhen
 panelChangeBuildContents
@@ -790,10 +795,14 @@ shellPanelSearchGroup
 shellPanelSearchLabel
 shellTaskSearchGroup
 shellTaskSearchLabel
+<<<<<<< HEAD
 taskFastPathOff
 taskFastPathOn
 shellTopBarZenEnter
 shellTopBarZenLeave
+=======
+shellTopBarZen
+>>>>>>> a1f731c1bb (fix(zen): settle review findings on Zen's offer, menu, button, page and first paint)
 uiCardListNoProject
 uiCardSnoozedUntil
 uiSnoozeHour

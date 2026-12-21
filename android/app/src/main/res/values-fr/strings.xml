@@ -1976,7 +1976,7 @@
     <string name="commandWhatsNewShow">Afficher les nouveautés</string>
     <string name="commandWhatsNewShowWords">version, notes, nouveautés, modifications</string>
     <string name="commandWindowZen">Enter or leave Zen mode</string>
-    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, hide, top bar, panels</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels</string>
     <string name="composerContinueWriting">Continuer à écrire</string>
     <string name="composerFileOver1gb">Ce fichier dépasse 1 Go, le maximum qu’un équipier peut copier.</string>
     <string name="composerFilePickerWebView">Le sélecteur de fichiers n’est pas disponible dans la vue web. Utilisez Infinitary sur l’ordinateur qui la fournit.</string>
@@ -3676,7 +3676,8 @@
     <string name="menuSendFeedback">Envoyer un avis…</string>
     <string name="menuSettings">Réglages…</string>
     <string name="menuWhatsNew">Nouveautés d’Infinitary</string>
-    <string name="menuZenMode">Enter or Leave Zen Mode</string>
+    <string name="menuZenEnter">Enter Zen Mode</string>
+    <string name="menuZenLeave">Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">Fusionner après correction des erreurs</string>
     <string name="mergeButtonBatch">Fusionner dans le prochain lot</string>
     <string name="mergeButtonBranch">Fusionner la branche</string>
@@ -9836,8 +9837,7 @@
     <string name="shellTopBarRestore">Restaurer</string>
     <string name="shellTopBarSettings">Réglages</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
-    <string name="shellTopBarZenEnter">Enter Zen mode</string>
-    <string name="shellTopBarZenLeave">Leave Zen mode</string>
+    <string name="shellTopBarZen">Zen mode</string>
     <string name="shellTranscribeFailed">Transcription impossible. Vous pouvez toujours taper.</string>
     <string name="shellUpdateAlpha">Mises à jour alpha</string>
     <string name="shellUpdateAvailable">Mise à jour disponible : %1$s</string>

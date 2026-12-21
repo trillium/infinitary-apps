@@ -1824,7 +1824,7 @@
     <string name="commandWhatsNewShow">顯示新功能</string>
     <string name="commandWhatsNewShowWords">發布, 說明, 變更, 版本</string>
     <string name="commandWindowZen">Enter or leave Zen mode</string>
-    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, hide, top bar, panels</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels</string>
     <string name="composerContinueWriting">繼續輸入</string>
     <string name="composerFileOver1gb">該檔案超過 1 GB，已超出船員可複製的上限。</string>
     <string name="composerFilePickerWebView">網頁檢視中無法使用檔案選擇器。請在提供它的電腦上使用 Infinitary。</string>
@@ -3444,7 +3444,8 @@
     <string name="menuSendFeedback">傳送意見回饋…</string>
     <string name="menuSettings">設定…</string>
     <string name="menuWhatsNew">Infinitary 的新功能</string>
-    <string name="menuZenMode">Enter or Leave Zen Mode</string>
+    <string name="menuZenEnter">Enter Zen Mode</string>
+    <string name="menuZenLeave">Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">修正錯誤後合併</string>
     <string name="mergeButtonBatch">隨下一個批次合併</string>
     <string name="mergeButtonBranch">合併分支</string>
@@ -9274,8 +9275,7 @@
     <string name="shellTopBarRestore">還原</string>
     <string name="shellTopBarSettings">設定</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
-    <string name="shellTopBarZenEnter">Enter Zen mode</string>
-    <string name="shellTopBarZenLeave">Leave Zen mode</string>
+    <string name="shellTopBarZen">Zen mode</string>
     <string name="shellTranscribeFailed">無法轉成文字。你仍然可以用打字的。</string>
     <string name="shellUpdateAlpha">Alpha 版更新</string>
     <string name="shellUpdateAvailable">有可用的更新：%1$s</string>

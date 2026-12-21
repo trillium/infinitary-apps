@@ -326,7 +326,8 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
         {/* Zen mode's button, before Settings (docs/renderer.md, "Zen mode"); gone while the switch is off. */}
         {view !== "settings" && zenOffered && (
           <IconButton
-            label={zen ? m.shellTopBarZenLeave() : m.shellTopBarZenEnter()}
+            label={m.shellTopBarZen()}
+            tone={zen ? "accent" : "neutral"}
             onClick={() => useShellStore.getState().setZen(!zen)}
             style={noDrag}
             data-zen-button=""

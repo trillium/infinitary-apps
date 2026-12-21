@@ -3211,7 +3211,8 @@ public enum PhoneMessages {
     public static func `menuSendFeedback`() -> String { PhoneWords.format("menuSendFeedback", []) }
     public static func `menuSettings`() -> String { PhoneWords.format("menuSettings", []) }
     public static func `menuWhatsNew`() -> String { PhoneWords.format("menuWhatsNew", []) }
-    public static func `menuZenMode`() -> String { PhoneWords.format("menuZenMode", []) }
+    public static func `menuZenEnter`() -> String { PhoneWords.format("menuZenEnter", []) }
+    public static func `menuZenLeave`() -> String { PhoneWords.format("menuZenLeave", []) }
     public static func `mergeButtonAfterFixing`() -> String { PhoneWords.format("mergeButtonAfterFixing", []) }
     public static func `mergeButtonBatch`() -> String { PhoneWords.format("mergeButtonBatch", []) }
     public static func `mergeButtonBranch`() -> String { PhoneWords.format("mergeButtonBranch", []) }
@@ -8708,8 +8709,7 @@ public enum PhoneMessages {
     public static func `shellTopBarRestore`() -> String { PhoneWords.format("shellTopBarRestore", []) }
     public static func `shellTopBarSettings`() -> String { PhoneWords.format("shellTopBarSettings", []) }
     public static func `shellTopBarWrapped`(`year`: String) -> String { PhoneWords.format("shellTopBarWrapped", [`year`]) }
-    public static func `shellTopBarZenEnter`() -> String { PhoneWords.format("shellTopBarZenEnter", []) }
-    public static func `shellTopBarZenLeave`() -> String { PhoneWords.format("shellTopBarZenLeave", []) }
+    public static func `shellTopBarZen`() -> String { PhoneWords.format("shellTopBarZen", []) }
     public static func `shellTranscribeFailed`() -> String { PhoneWords.format("shellTranscribeFailed", []) }
     public static func `shellUpdateAlpha`() -> String { PhoneWords.format("shellUpdateAlpha", []) }
     public static func `shellUpdateAvailable`(`version`: String) -> String { PhoneWords.format("shellUpdateAvailable", [`version`]) }
@@ -12516,7 +12516,8 @@ extension PhoneWords {
         "menuSendFeedback": [],
         "menuSettings": [],
         "menuWhatsNew": [],
-        "menuZenMode": [],
+        "menuZenEnter": [],
+        "menuZenLeave": [],
         "mergeButtonAfterFixing": [],
         "mergeButtonBatch": [],
         "mergeButtonBranch": [],
@@ -18013,8 +18014,7 @@ extension PhoneWords {
         "shellTopBarRestore": [],
         "shellTopBarSettings": [],
         "shellTopBarWrapped": ["year"],
-        "shellTopBarZenEnter": [],
-        "shellTopBarZenLeave": [],
+        "shellTopBarZen": [],
         "shellTranscribeFailed": [],
         "shellUpdateAlpha": [],
         "shellUpdateAvailable": ["version"],

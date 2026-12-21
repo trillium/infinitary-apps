@@ -1593,7 +1593,7 @@
 "commandWhatsNewShow" = "Neuigkeiten anzeigen";
 "commandWhatsNewShowWords" = "Versionshinweise, Neuigkeiten, Änderungen, Version";
 "commandWindowZen" = "Enter or leave Zen mode";
-"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, hide, top bar, panels";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "Weiterschreiben";
 "composerFileOver1gb" = "Diese Datei ist größer als 1 GB, das Maximum, das ein Crewmate kopieren kann.";
 "composerFilePickerWebView" = "Die Dateiauswahl ist in der Webansicht nicht verfügbar. Nutze Infinitary auf dem Computer, der sie bereitstellt.";
@@ -3089,7 +3089,8 @@
 "menuSendFeedback" = "Feedback senden …";
 "menuSettings" = "Einstellungen …";
 "menuWhatsNew" = "Neu in Infinitary";
-"menuZenMode" = "Enter or Leave Zen Mode";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "Nach dem Beheben der Fehler zusammenführen";
 "mergeButtonBatch" = "Im nächsten Bündel zusammenführen";
 "mergeButtonBranch" = "Branch zusammenführen";
@@ -8420,8 +8421,7 @@
 "shellTopBarRestore" = "Wiederherstellen";
 "shellTopBarSettings" = "Einstellungen";
 "shellTopBarWrapped" = "Wrapped %1$@";
-"shellTopBarZenEnter" = "Enter Zen mode";
-"shellTopBarZenLeave" = "Leave Zen mode";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "Das konnte nicht umgewandelt werden. Du kannst trotzdem tippen.";
 "shellUpdateAlpha" = "Alpha-Updates";
 "shellUpdateAvailable" = "Update verfügbar: %1$@";

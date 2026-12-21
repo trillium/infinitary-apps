@@ -1900,7 +1900,7 @@
     <string name="commandWhatsNewShow">Neuigkeiten anzeigen</string>
     <string name="commandWhatsNewShowWords">Versionshinweise, Neuigkeiten, Änderungen, Version</string>
     <string name="commandWindowZen">Enter or leave Zen mode</string>
-    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, hide, top bar, panels</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels</string>
     <string name="composerContinueWriting">Weiterschreiben</string>
     <string name="composerFileOver1gb">Diese Datei ist größer als 1 GB, das Maximum, das ein Crewmate kopieren kann.</string>
     <string name="composerFilePickerWebView">Die Dateiauswahl ist in der Webansicht nicht verfügbar. Nutze Infinitary auf dem Computer, der sie bereitstellt.</string>
@@ -3560,7 +3560,8 @@
     <string name="menuSendFeedback">Feedback senden …</string>
     <string name="menuSettings">Einstellungen …</string>
     <string name="menuWhatsNew">Neu in Infinitary</string>
-    <string name="menuZenMode">Enter or Leave Zen Mode</string>
+    <string name="menuZenEnter">Enter Zen Mode</string>
+    <string name="menuZenLeave">Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">Nach dem Beheben der Fehler zusammenführen</string>
     <string name="mergeButtonBatch">Im nächsten Bündel zusammenführen</string>
     <string name="mergeButtonBranch">Branch zusammenführen</string>
@@ -9555,8 +9556,7 @@
     <string name="shellTopBarRestore">Wiederherstellen</string>
     <string name="shellTopBarSettings">Einstellungen</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
-    <string name="shellTopBarZenEnter">Enter Zen mode</string>
-    <string name="shellTopBarZenLeave">Leave Zen mode</string>
+    <string name="shellTopBarZen">Zen mode</string>
     <string name="shellTranscribeFailed">Das konnte nicht umgewandelt werden. Du kannst trotzdem tippen.</string>
     <string name="shellUpdateAlpha">Alpha-Updates</string>
     <string name="shellUpdateAvailable">Update verfügbar: %1$s</string>

@@ -2204,7 +2204,7 @@
     <string name="commandWhatsNewShow">عرض ما الجديد</string>
     <string name="commandWhatsNewShowWords">إصدار, ملاحظات, تغييرات, نسخة</string>
     <string name="commandWindowZen">Enter or leave Zen mode</string>
-    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, hide, top bar, panels</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels</string>
     <string name="composerContinueWriting">متابعة الكتابة</string>
     <string name="composerFileOver1gb">يتجاوز هذا الملف 1 جيجابايت، وهو الحد الأقصى لما يمكن لعضو الطاقم نسخه.</string>
     <string name="composerFilePickerWebView">منتقي الملفات غير متاح في عرض الويب. استخدم Infinitary على الحاسوب الذي يقدّمه.</string>
@@ -4024,7 +4024,8 @@
     <string name="menuSendFeedback">إرسال ملاحظات…</string>
     <string name="menuSettings">الإعدادات…</string>
     <string name="menuWhatsNew">ما الجديد في Infinitary</string>
-    <string name="menuZenMode">Enter or Leave Zen Mode</string>
+    <string name="menuZenEnter">Enter Zen Mode</string>
+    <string name="menuZenLeave">Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">الدمج بعد إصلاح الأخطاء</string>
     <string name="mergeButtonBatch">الدمج في الدفعة التالية</string>
     <string name="mergeButtonBranch">دمج الفرع</string>
@@ -10679,8 +10680,7 @@
     <string name="shellTopBarRestore">استعادة</string>
     <string name="shellTopBarSettings">الإعدادات</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
-    <string name="shellTopBarZenEnter">Enter Zen mode</string>
-    <string name="shellTopBarZenLeave">Leave Zen mode</string>
+    <string name="shellTopBarZen">Zen mode</string>
     <string name="shellTranscribeFailed">تعذّر تحويل ذلك إلى نص. لا يزال بإمكانك الكتابة.</string>
     <string name="shellUpdateAlpha">تحديثات ألفا</string>
     <string name="shellUpdateAvailable">يتوفر تحديث: %1$s</string>

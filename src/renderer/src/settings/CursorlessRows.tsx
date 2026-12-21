@@ -4,13 +4,11 @@ import {
   type HatColor,
   type HatShape,
   type HatsSettings,
-  typesAtCursor,
-  withTypeAtCursor,
 } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { Switch } from "../design";
-import { saveHats, useHats } from "../hats/hatsState";
+import { saveHats, saveTypeAtCursor, useHats } from "../hats/hatsState";
 import { ROW_GAP, SettingRow } from "./settingRows";
 
 /**
@@ -147,7 +145,7 @@ function PercentRow({
 }
 
 export function CursorlessRows() {
-  const { settings, read, refused } = useHats();
+  const { settings, read, refused, typeAtCursor } = useHats();
   const [saveError, setSaveError] = useState<string | null>(null);
   const write = (next: HatsSettings) => {
     setSaveError(null);
@@ -188,19 +186,26 @@ export function CursorlessRows() {
           />
         }
       />
-      <SettingRow
-        id="cursorless-type-at-cursor"
-        title={m.settingsKeyboardCursorlessTypeAtCursor()}
-        description={m.settingsKeyboardCursorlessTypeAtCursorDescription()}
-        control={
-          <Switch
-            aria-label={m.settingsKeyboardCursorlessTypeAtCursor()}
-            checked={typesAtCursor(settings)}
-            disabled={off}
-            onChange={(on) => write(withTypeAtCursor(settings, on))}
-          />
-        }
-      />
+      {typeAtCursor !== null && (
+        <SettingRow
+          id="cursorless-type-at-cursor"
+          title={m.settingsKeyboardCursorlessTypeAtCursor()}
+          description={m.settingsKeyboardCursorlessTypeAtCursorDescription()}
+          control={
+            <Switch
+              aria-label={m.settingsKeyboardCursorlessTypeAtCursor()}
+              checked={typeAtCursor}
+              disabled={off}
+              onChange={(on) => {
+                setSaveError(null);
+                void saveTypeAtCursor(on).catch((error: unknown) =>
+                  setSaveError(error instanceof Error ? error.message : String(error)),
+                );
+              }}
+            />
+          }
+        />
+      )}
       <SettingRow
         id="cursorless-colors"
         title={m.settingsKeyboardCursorlessColors()}

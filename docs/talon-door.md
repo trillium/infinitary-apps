@@ -101,7 +101,7 @@ VS Code's command server tells the engine where focus is (`textEditor`, `termina
 The window answers the same (`src/renderer/src/hats/focusedElementType.ts`): the page and the message boxes are `textEditor`, and any other input or note box, any frame and the task browser's page while the person holds it are `other`, so a word is typed where the cursor is.
 A password box is `textEditor` and is no editor of the engine's, so no word is handed to Talon to type there.
 In a box the engine does not edit, a password box or any box while the setting is off included, the window's active editor is an empty one that refuses edits in words (`WindowIde.activeTextEditor`), so no other box, such as a message box nearby, is written meanwhile.
-Settings → Keyboard's "Type at the cursor in input boxes" (`typeAtCursor`) turns it off, and the window then reports no focus, as before; the first mate changes it through the `hats` line.
-The key is in the saved row only while the switch is off (`typesAtCursor`, `withTypeAtCursor`), so an older build reads a row the same as before until a person turns it off.
+Settings → Keyboard's "Type at the cursor in input boxes" turns it off, and the window then reports no focus, as before; the first mate changes it through the `hats-type-at-cursor` line.
+The switch is its own row (`type-at-cursor`, read with `inf:settings:type-at-cursor:get`), written only while off and never a key of the hats row, so an older build reads the hats row as before.
 "Scout" (`findInDocument`) opens the card find on the shown card with the hat's words, and is refused in words where no card is shown.
 A box with no hats, such as a card's find box, takes only these fallbacks; naming a hat in an empty box is not built.

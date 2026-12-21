@@ -6485,6 +6485,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panels-switch": ["consent", "The panels switch is the captain's consent to run panels at all"],
     dictation: true,
     hats: true,
+    "hats-type-at-cursor": true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,

@@ -836,6 +836,8 @@ describe("ipc contract", () => {
       "inf:settings:sharing:viewed",
       "inf:settings:summary-point:get",
       "inf:settings:summary-point:set",
+      "inf:settings:type-at-cursor:get",
+      "inf:settings:type-at-cursor:set",
       "inf:settings:usage-connection:get",
       "inf:settings:usage-connection:remove",
       "inf:settings:usage-connection:save",

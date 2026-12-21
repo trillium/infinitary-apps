@@ -1,5 +1,4 @@
-# Hats: type at the cursor in input boxes
-
-The hats settings row (`inf:settings:hats:get`, `inf:settings:hats:set` and the push `inf:settings:hats`) may carry an optional field `typeAtCursor`, which is only ever `false`: the key is left out while the switch is on.
-A home or window without this change reads a row that carries it as malformed, so it matters only after a person turns the switch off; until then no side sees a difference.
-A window without the change never sends it, and a home without it refuses a save that carries it, saying the save failed.
+Adds the requests `inf:settings:type-at-cursor:get` and `inf:settings:type-at-cursor:set`, which read and write whether Cursorless commands type at the cursor in an input box.
+The switch is a row of its own, kept only while it is off, and the hats row (`inf:settings:hats:get`, `inf:settings:hats:set`) is unchanged.
+A home without the change has no such request, so a window asks only a home that lists this change and says to update one that does not.
+A window without the change never asks, and every side reads the hats row as before.

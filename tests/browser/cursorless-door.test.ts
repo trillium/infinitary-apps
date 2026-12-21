@@ -1,4 +1,4 @@
-import { DEFAULT_HATS, withTypeAtCursor } from "@shared/hats";
+import { DEFAULT_HATS } from "@shared/hats";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { useCardFind } from "../../src/renderer/src/cards/cardFind";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
@@ -10,7 +10,12 @@ import {
   placeHats,
   windowIde,
 } from "../../src/renderer/src/hats/hatAllocator";
-import { applyHats, resetHats, toggleHats } from "../../src/renderer/src/hats/hatsState";
+import {
+  applyHats,
+  applyTypeAtCursor,
+  resetHats,
+  toggleHats,
+} from "../../src/renderer/src/hats/hatsState";
 import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
 import { actionNameOf } from "../../src/renderer/src/hats/windowEditor";
 
@@ -1359,7 +1364,7 @@ test("bring with the setting off writes into no box and types nothing for Talon"
   );
   const beta = drawHats().find((hat) => hat.word === "beta");
   (document.getElementById("find") as HTMLInputElement).focus();
-  applyHats(withTypeAtCursor(DEFAULT_HATS, false));
+  applyTypeAtCursor(false);
   const answer = await runCommandServerRequest("cursorless.command", [bringHat(beta)], noCommands);
   expect(answer.ran).toBe(false);
   expect(answer.value).toBeUndefined();
@@ -1380,7 +1385,7 @@ test.each([
     );
     const beta = drawHats().find((hat) => hat.word === "beta");
     (document.getElementById("spot") as HTMLElement).focus();
-    applyHats(withTypeAtCursor(DEFAULT_HATS, false));
+    applyTypeAtCursor(false);
     const answer = await runCommandServerRequest(
       "cursorless.command",
       [bringHat(beta)],

@@ -10,9 +10,9 @@ The group copies VS Code's Cursorless settings (cursorless-dev/cursorless at 3c7
 `src/shared/hats.ts` owns the model and the saved row (`hatsSettingsSchema`).
 The row is `settings.hats`, read and written through `inf:settings:hats:get` and `inf:settings:hats:set`, and pushed whole on `inf:settings:hats` after every write, so every window agrees.
 A window that views another Mac's first mate reads and saves the same row, asked of a first mate that lists `hats-settings` (`docs/view.md`).
-The first mate reaches it through the `hats` line of the action catalog (`src/shared/actions.ts`), with the value `{ enabled?, showOnStart?, typeAtCursor? }`; a panel cannot read it yet (`PANEL_SETTINGS.hats`).
+The first mate reaches it through the `hats` line of the action catalog (`src/shared/actions.ts`), with the value `{ enabled?, showOnStart? }`; a panel cannot read it yet (`PANEL_SETTINGS.hats`).
 A row an older or newer build wrote that this build cannot read is the defaults, which have the switch on.
-The `typeAtCursor` key is in the row only while that switch is off, so a row of a person who never turned it off reads in older builds as before.
+Type at the cursor in input boxes is a row of its own (`type-at-cursor`, `inf:settings:type-at-cursor:get` and `:set`, the first mate's `hats-type-at-cursor` line), never a key of this row, so older builds read this row as before; a window re-reads it on every push of the hats row and hides its Settings row where the home cannot answer it.
 
 | Row | VS Code's setting | Default |
 | --- | --- | --- |

@@ -122013,10 +122013,6 @@
           "showOnStart": {
             "type": "boolean"
           },
-          "typeAtCursor": {
-            "type": "boolean",
-            "const": false
-          },
           "colors": {
             "type": "object",
             "properties": {
@@ -122143,10 +122139,6 @@
               "showOnStart": {
                 "type": "boolean"
               },
-              "typeAtCursor": {
-                "type": "boolean",
-                "const": false
-              },
               "colors": {
                 "type": "object",
                 "properties": {
@@ -122272,10 +122264,6 @@
           "showOnStart": {
             "type": "boolean"
           },
-          "typeAtCursor": {
-            "type": "boolean",
-            "const": false
-          },
           "colors": {
             "type": "object",
             "properties": {
@@ -122385,6 +122373,36 @@
           "sizeAdjustment",
           "verticalOffset"
         ]
+      }
+    },
+    "inf:settings:type-at-cursor:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:type-at-cursor:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "boolean"
       }
     },
     "inf:settings:runbooks:get": {
@@ -138834,6 +138852,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -139530,6 +139549,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -140466,6 +140486,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -170694,6 +170715,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -171390,6 +171412,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -172186,6 +172209,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -172449,10 +172473,6 @@
           },
           "showOnStart": {
             "type": "boolean"
-          },
-          "typeAtCursor": {
-            "type": "boolean",
-            "const": false
           },
           "colors": {
             "type": "object",

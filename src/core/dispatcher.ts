@@ -1220,6 +1220,13 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:hats", services.settings.getHats());
       return services.settings.getHats();
     },
+    "inf:settings:type-at-cursor:get": () => services.settings.getTypeAtCursor(),
+    "inf:settings:type-at-cursor:set": (on) => {
+      services.settings.setTypeAtCursor(on);
+      // The hats push is what a window re-reads the switch on, so every window learns it at once.
+      emit("inf:settings:hats", services.settings.getHats());
+      return services.settings.getTypeAtCursor();
+    },
     ...plainSettingsChannels(services),
     "inf:settings:words-act:get": () => services.settings.getWordsActLikeClicks(),
     "inf:settings:words-act:set": (enabled) => {

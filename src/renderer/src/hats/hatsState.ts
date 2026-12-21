@@ -19,6 +19,12 @@ export type HatsView = {
    */
   refused: string | null;
   showing: boolean;
+  /**
+   * Whether Cursorless commands type at the cursor in an input box, a row of
+   * its own. Null until read, and for good where the home cannot answer it;
+   * the engine treats that as on, its default.
+   */
+  typeAtCursor: boolean | null;
   /** Hat mode: the next keys name a hat. `action` is what the hat will be made to do. */
   taking: null | { action: HatAction; typed: string };
 };
@@ -33,6 +39,7 @@ const UNREAD: HatsView = {
   read: false,
   refused: null,
   showing: false,
+  typeAtCursor: null,
   taking: null,
 };
 
@@ -62,6 +69,7 @@ export function applyHats(settings: HatsSettings): void {
     read: true,
     refused: null,
     showing: !settings.enabled ? false : turnedOn ? settings.showOnStart : current.showing,
+    typeAtCursor: current.typeAtCursor,
     taking: settings.enabled ? current.taking : null,
   });
 }
@@ -119,7 +127,11 @@ export function hatsView(): HatsView {
 function follow(): void {
   if (following || typeof window === "undefined" || !window.infinitary) return;
   following = true;
-  window.infinitary.settings.onHats(applyHats);
+  // The switch is saved apart from the row, and the core pushes the row after every write of it.
+  window.infinitary.settings.onHats((settings) => {
+    applyHats(settings);
+    readTypeAtCursor();
+  });
   readHats();
 }
 
@@ -128,8 +140,24 @@ function readHats(): void {
   if (typeof window === "undefined" || !window.infinitary) return;
   void window.infinitary.settings
     .getHats()
-    .then(applyHats)
+    .then((settings) => {
+      applyHats(settings);
+      readTypeAtCursor();
+    })
     .catch((error: unknown) => refuseHats(error instanceof Error ? error.message : String(error)));
+}
+
+/** The saved switch arrives. */
+export function applyTypeAtCursor(on: boolean): void {
+  publish({ ...current, typeAtCursor: on });
+}
+
+/** A home that cannot answer leaves the switch unread, which reads as on. */
+function readTypeAtCursor(): void {
+  void window.infinitary.settings
+    .getTypeAtCursor()
+    .then(applyTypeAtCursor)
+    .catch(() => {});
 }
 
 /**
@@ -162,6 +190,11 @@ export function useHats(): HatsView {
 /** The settings write: the core pushes the saved row back to every window. */
 export async function saveHats(next: HatsSettings): Promise<void> {
   applyHats(await window.infinitary.settings.setHats(next));
+}
+
+/** The switch's write: the core pushes the row back, which reads the switch again. */
+export async function saveTypeAtCursor(on: boolean): Promise<void> {
+  applyTypeAtCursor(await window.infinitary.settings.setTypeAtCursor(on));
 }
 
 /** For tests: back to a window that has read nothing and follows nothing yet. */

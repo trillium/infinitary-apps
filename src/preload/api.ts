@@ -642,6 +642,11 @@ export function createApi(
         readableRequest("inf:settings:hats:get", () => invoke("inf:settings:hats:get")),
       setHats: (setting) =>
         readableRequest("inf:settings:hats:set", () => invoke("inf:settings:hats:set", setting)),
+      getTypeAtCursor: () => invoke("inf:settings:type-at-cursor:get"),
+      setTypeAtCursor: (on) =>
+        readableRequest("inf:settings:type-at-cursor:set", () =>
+          invoke("inf:settings:type-at-cursor:set", on),
+        ),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),
       readRunbook: (id) => invoke("inf:settings:runbooks:files", id),
       openRunbooksFolder: () => invoke("inf:app:open-runbook-folder", { kind: "personal" }),

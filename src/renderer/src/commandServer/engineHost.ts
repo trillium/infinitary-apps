@@ -1,4 +1,3 @@
-import { typesAtCursor } from "@shared/hats";
 import type { CommandServerApi, Hats } from "../cursorless/lib-common/index";
 import type { CursorlessEngine } from "../cursorless/lib-engine/api/CursorlessEngineApi";
 import type { HatTokenMapImpl } from "../cursorless/lib-engine/core/HatTokenMapImpl";
@@ -37,7 +36,7 @@ export function setPrePhraseVersion(version: string | null): void {
  */
 const commandServerApi: CommandServerApi = {
   getFocusedElementType: async () =>
-    focusedElementType(document.activeElement, typesAtCursor(hatsView().settings)),
+    focusedElementType(document.activeElement, hatsView().typeAtCursor !== false),
   signals: { prePhrase: { getVersion: async () => prePhraseVersion } },
 };
 

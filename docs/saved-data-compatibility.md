@@ -19,9 +19,9 @@ The migration history guard refuses a build that predates the new column before 
 
 ## Cursorless hats row: type at the cursor
 
-The hats row (`settings.hats`) gains the key `typeAtCursor`, written only as `false` while Settings → Keyboard's "Type at the cursor in input boxes" is off and left out otherwise.
-A build from before it reads the row strictly, so once a person turns the switch off, that build reads the whole row as the defaults (hats on, the default colors and shapes) until the switch is turned on again, which removes the key.
-A person who never turns it off has a row every build reads as before.
+Settings → Keyboard's "Type at the cursor in input boxes" is the settings row `type-at-cursor`, written only as `false` while the switch is off and removed when it is on, so a profile with nothing chosen needs no migration.
+The hats row (`settings.hats`) is untouched, so a build from before it reads that row, and an older view reads the pushed row, exactly as before; such a build ignores the new row and always types at the cursor.
+A window asks the home for the switch only where the home lists the `hats-type-at-cursor` change, and hides the Settings row where it does not.
 
 ## Snoozed cards
 

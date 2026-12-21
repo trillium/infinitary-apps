@@ -9,8 +9,6 @@ import {
   hatsSettingsSchema,
   parseHatStyle,
   resolveHatKeys,
-  typesAtCursor,
-  withTypeAtCursor,
 } from "./hats";
 import { hatsLines } from "./hatsActions";
 
@@ -156,34 +154,28 @@ describe("the key a press is in hat mode", () => {
   });
 });
 
-/** Intent: FORK-860 part 1 and the captain's standing direction (d:d-3c69tv): type at the cursor ships on, the saved row carries its key only while it is off, and the first mate can switch it. */
-describe("the type-at-cursor switch", () => {
-  it("is on in the defaults and in a row without the key", () => {
-    expect(typesAtCursor(DEFAULT_HATS)).toBe(true);
-    expect(hatsSettingsSchema.parse(DEFAULT_HATS).typeAtCursor).toBeUndefined();
-  });
+/** Intent: FORK-860 part 1 and the captain's choice to save the type-at-cursor switch as a row of its own: the hats row stays as older builds read it, and the first mate switches it through its own line. */
+describe("the type-at-cursor switch's catalog line", () => {
+  const line = hatsLines["hats-type-at-cursor"];
 
-  it("leaves a key only while off, and a row that never had it reads as before", () => {
-    const off = withTypeAtCursor(DEFAULT_HATS, false);
-    expect(off.typeAtCursor).toBe(false);
-    expect(typesAtCursor(hatsSettingsSchema.parse(off))).toBe(false);
-    expect("typeAtCursor" in withTypeAtCursor(off, true)).toBe(false);
-  });
-
-  it("refuses a saved true, which no build writes", () => {
-    expect(hatsSettingsSchema.safeParse({ ...DEFAULT_HATS, typeAtCursor: true }).success).toBe(
+  it("leaves the hats row without the switch, so an older build reads it as before", () => {
+    expect(hatsSettingsSchema.safeParse({ ...DEFAULT_HATS, typeAtCursor: false }).success).toBe(
       false,
     );
+    expect(Object.keys(hatsLines.hats.value.parse({ enabled: false }))).toEqual(["enabled"]);
   });
 
-  it("is set by the first mate's line, which keeps the other fields and names what changed", () => {
-    const line = hatsLines.hats;
-    const [row] = line.toRequest({ typeAtCursor: false }, DEFAULT_HATS) as [typeof DEFAULT_HATS];
-    expect(row).toEqual({ ...DEFAULT_HATS, typeAtCursor: false });
-    expect(line.readValue(row)).toMatchObject({ enabled: true, typeAtCursor: false });
-    expect(line.done({ typeAtCursor: false })).toBe("type at the cursor in input boxes off");
-    expect(line.done({ enabled: false, typeAtCursor: true })).toBe(
-      "Cursorless hats off; type at the cursor in input boxes on",
-    );
+  it("sends the switch alone to its own request and reads the saved boolean back", () => {
+    expect(line.change).toBe("inf:settings:type-at-cursor:set");
+    expect(line.toRequest({ on: false })).toEqual([false]);
+    expect(line.toRequest({ on: true })).toEqual([true]);
+    expect(line.readValue(false)).toEqual({ on: false });
+    expect(line.readValue(true)).toEqual({ on: true });
+  });
+
+  it("names what changed and undoes to the value before", () => {
+    expect(line.done({ on: false })).toBe("type at the cursor in input boxes off");
+    expect(line.done({ on: true })).toBe("type at the cursor in input boxes on");
+    expect(line.reverse?.({ on: false }, { on: true })).toEqual({ on: true });
   });
 });

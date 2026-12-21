@@ -15,7 +15,7 @@ A person who works by voice names any word or button on the screen with Cursorle
 
 ## Where it lives
 
-src/main/commandServer (the files and the key), src/main/windowRuns.ts and src/shared/windowRun.ts (the `command-server` ask), src/renderer/src/commandServer (the engine and the requests it answers), src/renderer/src/cursorless (the vendored engine), src/renderer/src/hats/windowEditor.ts, windowIde.ts, focusedElementType.ts and windowScopes.ts, src/shared/hats.ts (`typeAtCursor`), talon/ (Talon's side), docs/talon-door.md.
+src/main/commandServer (the files and the key), src/main/windowRuns.ts and src/shared/windowRun.ts (the `command-server` ask), src/renderer/src/commandServer (the engine and the requests it answers), src/renderer/src/cursorless (the vendored engine), src/renderer/src/hats/windowEditor.ts, windowIde.ts, focusedElementType.ts and windowScopes.ts, src/shared/hatsActions.ts (`hats-type-at-cursor`), src/core/storage/settingsStore.ts (`type-at-cursor`), talon/ (Talon's side), docs/talon-door.md.
 
 ## Checked against upstream
 

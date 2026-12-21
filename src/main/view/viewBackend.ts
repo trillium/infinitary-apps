@@ -133,6 +133,8 @@ const COMPUTER_SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
 /** The Cursorless hats row a window reads and saves (`hats-settings.md`). */
 const HATS_SETTINGS = contractChange("hats-settings");
+/** The switch for typing at the cursor in an input box, a row of its own (`hats-type-at-cursor.md`). */
+const HATS_TYPE_AT_CURSOR = contractChange("hats-type-at-cursor");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
 const SECRET_APPROVER_FROM_CONTROLLER = contractChange("secret-approver-from-controller");
@@ -226,6 +228,9 @@ const HATS_CHANNELS: ReadonlySet<string> = new Set([
   "inf:settings:hats:get",
   "inf:settings:hats:set",
 ]);
+
+/** The requests of the type-at-cursor switch (`hats-type-at-cursor.md`). */
+const TYPE_AT_CURSOR = ["inf:settings:type-at-cursor:get", "inf:settings:type-at-cursor:set"];
 
 /** A panel being built shows only in a window on the first mate's own computer. */
 function withoutDrafts(payload: unknown): unknown {
@@ -977,6 +982,12 @@ export class ViewBackend {
       throw new Error(`${channel} is answered only on ${HOME.the}.`);
     // A home without the change has no hats row to read or save, so nothing is sent.
     if (HATS_CHANNELS.has(channel) && !listsChange(this.link.state().homeChanges, HATS_SETTINGS))
+      throw new Error(m.viewHatsUpdateThere({ mac: this.homeName() }));
+    // A home without the change has no switch to read or save, so nothing is sent.
+    if (
+      TYPE_AT_CURSOR.includes(channel) &&
+      !listsChange(this.link.state().homeChanges, HATS_TYPE_AT_CURSOR)
+    )
       throw new Error(m.viewHatsUpdateThere({ mac: this.homeName() }));
     // A home without the change keeps no trail to read (docs/interaction-trail.md).
     if (

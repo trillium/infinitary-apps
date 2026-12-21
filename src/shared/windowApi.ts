@@ -1115,6 +1115,9 @@ export type FirstmateApi = {
     onHats: (listener: (setting: HatsSettings) => void) => () => void;
     getHats: () => Promise<HatsSettings>;
     setHats: (setting: HatsSettings) => Promise<HatsSettings>;
+    /** Whether Cursorless commands type at the cursor in an input box; a row of its own (docs/talon-door.md). */
+    getTypeAtCursor: () => Promise<boolean>;
+    setTypeAtCursor: (on: boolean) => Promise<boolean>;
     getRunbooks: () => Promise<RunbookView[]>;
     /** A runbook's files for the viewer, read-only (docs/runbooks.md, "Viewing a runbook"). */
     readRunbook: (id: string) => Promise<RunbookFiles>;

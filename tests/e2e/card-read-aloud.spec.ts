@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { leaveSettings } from "./handoverCards";
 import { launchApp } from "./launch";
@@ -46,8 +47,8 @@ const strip = (page: Page) => page.locator(`${SHOWN_ENTRY} [data-card-reading]`)
 const readSwitch = (page: Page) => settingRow(page, "read-cards-aloud").getByRole("switch");
 
 async function openAppearance(page: Page): Promise<void> {
-  await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+  await page.getByRole("button", { name: m.shellTopBarSettings(), exact: true }).click();
+  await page.getByRole("tab", { name: m.panelSettingsAppearance(), exact: true }).click();
   await expect(settingsSection(page, "appearance")).toBeVisible();
 }
 
@@ -77,14 +78,14 @@ test("⌥⌘S reads the shown card aloud and stops it, and Read cards aloud off 
     await standInSpeech(page);
 
     await test.step("⌥⌘S reads the shown card, and again stops it", async () => {
-      await expect(speaker(page)).toHaveAttribute("aria-label", "Read aloud");
+      await expect(speaker(page)).toHaveAttribute("aria-label", m.cardReadAloud());
       await pressWindowKey(app, "S", ["alt", "meta"]);
       await expect.poll(() => spoken(page)).toEqual([TITLE]);
       await expect(strip(page)).toBeVisible();
-      await expect(speaker(page)).toHaveAttribute("aria-label", "Stop reading");
+      await expect(speaker(page)).toHaveAttribute("aria-label", m.cardReadAloudStop());
       await pressWindowKey(app, "S", ["alt", "meta"]);
       await expect(strip(page)).toHaveCount(0);
-      await expect(speaker(page)).toHaveAttribute("aria-label", "Read aloud");
+      await expect(speaker(page)).toHaveAttribute("aria-label", m.cardReadAloud());
     });
 
     await test.step("turned off in Appearance, the card has no speaker and the key is refused", async () => {
@@ -106,7 +107,7 @@ test("⌥⌘S reads the shown card aloud and stops it, and Read cards aloud off 
       await pressWindowKey(app, "S", ["alt", "meta"]);
       await pressWindowKey(app, "k", ["meta"]);
       await expect(commandSearch(page).row("cards.read-aloud")).toContainText(
-        "Read cards aloud is off in Settings",
+        m.refuseReadCardsAloudIsOff(),
       );
       expect(await spoken(page)).toEqual([TITLE]);
       await expect(strip(page)).toHaveCount(0);
@@ -127,7 +128,7 @@ test("⌥⌘S reads the shown card aloud and stops it, and Read cards aloud off 
       await pressKey(readSwitch(page), "Space");
       await expect(readSwitch(page)).toBeChecked();
       await leaveSettings(page);
-      await expect(speaker(page)).toHaveAttribute("aria-label", "Read aloud");
+      await expect(speaker(page)).toHaveAttribute("aria-label", m.cardReadAloud());
     });
   } finally {
     await second.close();

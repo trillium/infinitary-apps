@@ -147,7 +147,7 @@ extension PhoneJourney {
         try await hatAction("o", on: choice)
         // The answered card leaves Home once the computer took the choice.
         XCTAssertTrue(cardHeading("The harbour chart").waitForAbsence(timeout: 20), app.debugDescription)
-        let state = try await home("hats-state", method: "GET")
+        let state = try await home("hats-chosen", method: "GET")
         XCTAssertEqual(state["chosen"] as? String, "chart", "Follow pressed the card's choice: \(state)")
     }
 

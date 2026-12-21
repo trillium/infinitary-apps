@@ -714,7 +714,7 @@ export async function startPhoneHome(
     connection = connect(...welcome);
     await connection.settled();
   };
-  const hats = phoneHatsControls(core, (without) =>
+  const hats = phoneHatsControls(core, until, (without) =>
     reconnect(PROTOCOL_VERSION, true, undefined, without),
   );
   const secondHome = phoneSecondHome();

@@ -1,7 +1,7 @@
-import { WEB_VIEW_PAGE_ATTRIBUTE } from "../../src/renderer/src/webView/webViewPage";
 import type { Appearance } from "@shared/preferences";
 import { expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { WEB_VIEW_PAGE_ATTRIBUTE } from "../../src/renderer/src/webView/webViewPage";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
 import { openSize, openWindow } from "./window";

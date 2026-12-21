@@ -28,6 +28,7 @@ export function saveHatsOff(core: Core): void {
  */
 export function phoneHatsControls(
   core: Core,
+  until: (predicate: () => boolean) => Promise<void>,
   welcome: (without: readonly string[]) => Promise<void>,
 ) {
   const row = () => core.services.settings.getHats();
@@ -35,9 +36,13 @@ export function phoneHatsControls(
   return {
     async command(key: string): Promise<unknown> {
       switch (key) {
-        case "GET hats-state": {
-          const past = await core.dispatch("inf:cards:past", [HATS_CARD]);
-          return { row: row(), chosen: past?.ending.actionId ?? null };
+        case "GET hats-state":
+          return { row: row() };
+        case "GET hats-chosen": {
+          // The phone takes a pressed card off Home before this computer closes it with the choice.
+          const past = () => core.services.supervisor.cards.past(HATS_CARD);
+          await until(() => past() !== undefined);
+          return { chosen: past()?.ending.actionId ?? null };
         }
         case "POST hats-on":
         case "POST hats-off":

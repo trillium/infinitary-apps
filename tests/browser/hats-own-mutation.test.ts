@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from "vitest";
 import { isHatsOwnMutation } from "../../src/renderer/src/hats/ownMutation";
 
-/** The review's finding f-body-attribute-own: the lost-focus fallback must still hear attribute changes on the body. */
+/** A mutation record of the given kind, as an observer of the page delivers it. */
 function record(type: MutationRecordType, target: Node, added: Node[] = []): MutationRecord {
   return { type, target, addedNodes: added, removedNodes: [] } as unknown as MutationRecord;
 }
@@ -22,6 +22,7 @@ test("another element added under the body is not", () => {
   ).toBe(false);
 });
 
+// The lost-focus fallback must still hear attribute changes on the body, such as `inert`.
 test("an attribute change on the body itself is not, as it adds no nodes", () => {
   expect(isHatsOwnMutation(record("attributes", document.body))).toBe(false);
 });

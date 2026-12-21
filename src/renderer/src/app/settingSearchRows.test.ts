@@ -28,6 +28,7 @@ function facts(over: Partial<SettingSearchFacts> = {}): SettingSearchFacts {
     tmux: true,
     grouping: true,
     presence: true,
+    contents: true,
     sectionLabel: (id) => SECTIONS[id],
     ...over,
   };
@@ -72,6 +73,9 @@ it("lists only the rows this kind of window draws", () => {
   expect(items("group crew animation", facts({ grouping: false }))).toEqual([]);
   expect(items("away")).toEqual(["ambient-away"]);
   expect(items("away", facts({ presence: false }))).toEqual([]);
+  // INA-530's review: a build with no list of what it adds, such as a run from source, draws no What's in this build.
+  expect(items("what's in this build")).toEqual(["build-contents"]);
+  expect(items("what's in this build", facts({ contents: false }))).toEqual([]);
   // Drawn only while something Settings reads holds, which no window knows before Settings draws.
   for (const query of ["delete inbox notes", "contribution", "local model", "channel", "overlay"])
     expect(items(query)).toEqual([]);

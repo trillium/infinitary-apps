@@ -27,4 +27,4 @@ Upstream main d89de8d2b names its builds by `X.Y.Z` and `X.Y.Z-alpha.N` alone an
 
 Keep. Upstream's own edits to `compareSemver` must keep the stamp branch, which runs only when both cores and prereleases are equal.
 
-The `build-contents` row has its place in `src/shared/settingsPlaces.ts` (General); keep it through any merge that moves the row.
+The `build-contents` row has its place in `src/shared/settingsPlaces.ts` (General), drawn only in a build that carries a contents list (`drawnOn: "contents"`, read by `useBuildContents` in `BuildContentsRow.tsx`), so Find a setting leaves it out of a run from source; keep both through any merge that moves the row.

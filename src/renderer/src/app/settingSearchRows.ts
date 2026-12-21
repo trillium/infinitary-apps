@@ -28,6 +28,8 @@ export type SettingSearchFacts = {
   grouping: boolean;
   /** This computer watches whether you are away (`usePresence().watched`). */
   presence: boolean;
+  /** This build carries a list of what it adds (`useBuildContents`). */
+  contents: boolean;
   /**
    * A section's name in the window's language when this window shows it,
    * else undefined: its rows are then not listed.
@@ -58,6 +60,8 @@ export function drawsPlace(place: SettingsPlace, facts: SettingSearchFacts): boo
       return facts.grouping;
     case "presence":
       return facts.presence;
+    case "contents":
+      return facts.contents;
     case "state":
       return false;
   }

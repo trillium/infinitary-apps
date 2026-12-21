@@ -21,6 +21,7 @@ import { showFirstMate } from "../devices/FirstMateSwitcher";
 import { sectionWaitsForUpdate, showsSection } from "../devices/viewWords";
 import { pluginHost } from "../plugins/host";
 import { beginPointing, settingsPlaceState } from "../plugins/point/settingsPlace";
+import { useBuildContents } from "../settings/BuildContentsRow";
 import { type CardSearchRow, cardSearchRows } from "./cardSearchRows";
 import { cardStageUnreadSnapshot, subscribeCardStage } from "./cardStage";
 import { windowCommandLabels } from "./commandLabels";
@@ -102,6 +103,7 @@ function SearchPanel({
   useSyncExternalStore(subscribeCardStage, cardStageUnreadSnapshot);
   const { bindings, panels, saved } = useInstalledKeymap();
   const presenceWatched = usePresence((s) => s.watched);
+  const buildContents = useBuildContents();
   const picks = shell.commandSearchPicks;
   const only = picks === null ? shell.commandSearchOnly : null;
   const opening = open ? (picks ?? only ?? "mixed") : null;
@@ -175,6 +177,7 @@ function SearchPanel({
         tmux: saved.preset === "tmux",
         grouping: groupingShown,
         presence: presenceWatched,
+        contents: (buildContents?.length ?? 0) > 0,
         sectionLabel: (id) => {
           const section = pluginHost.settingsSections.get(id);
           // A section behind a gate (Secrets, Devices) is known only once read; none holds a listed row.

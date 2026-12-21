@@ -32,10 +32,11 @@ export type SettingsPlace = {
    * `tmux` only under the tmux preset; `grouping` only where Group crew
    * animation shows (two projects, a second computer that runs work, or a
    * choice other than By computer); `presence` only where this computer
-   * watches whether you are away; `state` only while something Settings
-   * reads holds, such as the inbox being on, which no window knows before
-   * Settings draws. Command search lists a row only where its window draws
-   * it, so never a `state` row.
+   * watches whether you are away; `contents` only in a build that carries a
+   * list of what it adds (`releaseNotes.buildContents`); `state` only while
+   * something Settings reads holds, such as the inbox being on, which no
+   * window knows before Settings draws. Command search lists a row only where
+   * its window draws it, so never a `state` row.
    */
   drawnOn?:
     | "home"
@@ -46,6 +47,7 @@ export type SettingsPlace = {
     | "tmux"
     | "grouping"
     | "presence"
+    | "contents"
     | "state";
 };
 
@@ -326,7 +328,12 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   { section: "subscriptions", item: "recommendation-tool", title: m.settingsRecToolTitle },
   { section: "general", item: "web-view", title: m.settingsGeneralWebView },
   { section: "general", item: "web-view-keyless", title: m.settingsGeneralWebViewKeyless },
-  { section: "general", item: "build-contents", title: m.settingsBuildContentsTitle },
+  {
+    section: "general",
+    item: "build-contents",
+    title: m.settingsBuildContentsTitle,
+    drawnOn: "contents",
+  },
   // A computer that controls the home draws it too, but only once that home's build has the switch.
   {
     section: "general",

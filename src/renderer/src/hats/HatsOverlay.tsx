@@ -27,6 +27,7 @@ import {
   useHats,
 } from "./hatsState";
 import { type HatLine, inReadingOrder, scanHatLines } from "./hatTargets";
+import { isHatsOwnMutation } from "./ownMutation";
 import "./hats.css";
 
 /** How soon after the page changes the hats are measured again, so typing and scrolling stay smooth. */
@@ -240,7 +241,7 @@ export function HatsOverlay() {
     };
     void measure();
     const observer = new MutationObserver((records) => {
-      if (!records.every(isOwn)) soon();
+      if (!records.every(isHatsOwnMutation)) soon();
     });
     observer.observe(document.body, { subtree: true, childList: true, characterData: true });
     const offMoved = onHatsMoved(soon);

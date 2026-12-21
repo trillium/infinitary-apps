@@ -1,3 +1,5 @@
+import { isHatsOwnMutation } from "../hats/ownMutation";
+
 /** A live control must still be visible and usable, including through its ancestors. */
 export function available(element: Element): element is HTMLElement {
   if (!(element instanceof HTMLElement) || !element.isConnected) return false;
@@ -63,7 +65,10 @@ export function guardLostFocus(wayBack: () => boolean, landing: Landing): () => 
       recover();
     });
   };
-  const observer = new MutationObserver((records) => {
+  const observer = new MutationObserver((all) => {
+    // The hats' scan adds and removes measuring copies; none of it moves focus.
+    const records = all.filter((record) => !isHatsOwnMutation(record));
+    if (records.length === 0) return;
     if (landing.waiting()) {
       schedule();
       return;

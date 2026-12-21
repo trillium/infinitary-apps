@@ -43,6 +43,7 @@ import { copyInWindow, showBrowserMenu } from "../browserMenu";
 import { ownBuildContents } from "../buildContents";
 import { callsHere } from "../callsHere";
 import type { CardOverlayHost } from "../cardOverlayWindow";
+import { readSpokenForms } from "../cursorless/spokenForms";
 import type { FileViews } from "../frames/fileViews";
 import type { FrameMountRegistry } from "../frames/frameMounts";
 import {
@@ -65,7 +66,6 @@ import { micAccess, micSettingsUrl } from "../voice/micAccess";
 import type { WebViewControl } from "../webView/control";
 import { controlWindow, windowState } from "../windowControls";
 import { pushWindows } from "../windows";
-import { readSpokenForms } from "../cursorless/spokenForms";
 import { markDownload } from "./downloadMark";
 import { removeDroppedFile } from "./droppedFile";
 import { eventBatch } from "./eventBatch";

@@ -394,7 +394,7 @@ How the keyboard moves among the columns is in `docs/keyboard.md`, "Side-by-side
 
 Zen mode (FORK-905) takes this computer's window to the whole screen and clears the wasted space around the stage; the part that fills the card and the message box is its own part of the plan.
 Settings → Appearance → Zen mode (`appearance.zenOffered`, on by default on every computer) offers it: its top bar button, its key, its View menu item and its words in command search, "distraction" and "fill" among them.
-Turning it off removes all of them and leaves Zen, in the same save (`setZenOffered`); the switch is its own `zen-mode-offered` row, written only while off.
+Turning it off removes the button, key and words, greys out the View menu item and leaves Zen, in the same save (`setZenOffered`); the switch is its own `zen-mode-offered` row, written only while off.
 Whether this computer's window is in Zen (`appearance.zen`) is kept like Size, for each computer's window and not the first mate's: its own `zen-mode` row, written only while on and never while the switch is off, so a window opens as it was left (`docs/saved-data-compatibility.md`, "Zen mode").
 One command, `window.zen` (⌥⌘Z, Ctrl+Alt+Z on Linux and Windows; `docs/keyboard.md`), turns it, and the top bar's Zen button, View → Enter Zen Mode or Leave Zen Mode (greyed out while the switch is off), command search, `infinitary-axi window run` and a connected program's `window_run` reach it the same way; the first mate's `zen-mode` and `zen-mode-offered` lines turn it and the switch.
 Leaving is only through that command, its button or the switch; on Linux and Windows leaving full screen the system's way leaves Zen too, and on a Mac, whose simple full screen raises no such leave, only the switch does.
@@ -405,7 +405,7 @@ A browser's page asks for its own full screen from the press or key that came (`
 
 Under `html[data-zen]` (`useZenMode`, `app/zenMode.ts`) the top bar and the window's own buttons step out of the window (`design/styles.css`), and the docked side panels fold through `foldRails("zen")`, the fold a card and the main message use, so their keys still open them.
 The top bar returns over the window as an overlay (`data-zen-bar`) once the pointer has rested on the top edge, its top 4 px, for 300 ms, and goes when the pointer leaves it below the top edge (the Mac's menu bar dropping over the edge is not leaving), unless a menu opened from it or focus inside it still holds it.
-`tests/browser/zen-mode.test.tsx` holds the button, the rest and the switch; `tests/e2e/zen-mode.spec.ts` holds the whole screen on a Mac.
+`tests/browser/zen-mode.test.tsx` holds the button, the rest, the menu bar's leave at the top edge and the switch, and `tests/browser/zen-web-page.test.tsx` a browser's page keeping Zen; `tests/e2e/zen-mode.spec.ts` holds the whole screen on a Mac.
 
 ## The list view
 

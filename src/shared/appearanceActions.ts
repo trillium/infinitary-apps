@@ -242,7 +242,7 @@ export const appearanceLines = {
     current: "inf:settings:appearance:get",
     value: z.strictObject({ on: z.boolean() }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Offer Zen mode, when asked: on (the default) offers Zen mode's top bar button, its key, its View menu item and its words in command search; off removes all of them and leaves Zen mode if this computer's window was in it. It changes only what this computer's window offers, never any card.",
+    line: "Offer Zen mode, when asked: on (the default) offers Zen mode's top bar button, its key, its View menu item and its words in command search; off removes the button, key and words, greys out the View menu item, and leaves Zen mode if this computer's window was in it. It changes only what this computer's window offers, never any card.",
     toRequest: (v, current) => [
       {
         ...(current as Appearance),

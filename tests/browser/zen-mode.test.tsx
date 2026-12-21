@@ -66,6 +66,19 @@ test("the button enters Zen, the top bar returns after a 300 ms rest on the top 
   await expect.poll(shown).toBe(true);
   expect(zenButton()?.getAttribute("aria-label")).toBe("Zen mode");
   expect(zenButton()?.getAttribute("aria-pressed")).toBe("true");
+  // Section: a Mac's menu bar dropping over the top edge takes the pointer out of the window there;
+  // that is not leaving the bar, but a leave below its reach is.
+  const leaveAt = (clientY: number) =>
+    root.dispatchEvent(new PointerEvent("pointerleave", { clientY, pointerType: "mouse" }));
+  leaveAt(0);
+  await new Promise((resolve) => setTimeout(resolve, 100));
+  expect(root.hasAttribute("data-zen-bar")).toBe(true);
+  leaveAt(400);
+  await expect.poll(() => root.hasAttribute("data-zen-bar")).toBe(false);
+  // The same leave during a rest keeps the rest running, so the bar still returns.
+  await pointerAt(1);
+  leaveAt(0);
+  await expect.poll(() => root.hasAttribute("data-zen-bar")).toBe(true);
   await pointerAt(400);
   await expect.poll(() => root.hasAttribute("data-zen-bar")).toBe(false);
   await expect.poll(shown).toBe(false);

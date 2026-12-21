@@ -341,13 +341,31 @@ describe("the words the page lists besides actions", () => {
         expect(answer.ran, `${action} ${name}: ${answer.message}`).toBe(true);
       }
     });
-    test("every scope on take is refused, as the window has one selection", async () => {
+    test("an and list and every word of a selection on take are refused, as the window has one selection", async () => {
       mount(
         `<textarea data-composer-field style="width:300px;height:80px">${MANY_TEXT}</textarea>`,
       );
-      const answer = await command({ name: "setSelection", target: forms.and() });
-      expect(answer.ran).toBe(false);
-      expect(answer.message).toMatch(/one selection/);
+      const selected = await command({
+        name: "setSelection",
+        target: {
+          type: "range",
+          anchor: hatOn("alpha"),
+          active: hatOn("now"),
+          excludeAnchor: false,
+          excludeActive: false,
+        },
+      });
+      expect(selected.ran, selected.message).toBe(true);
+      const everyWord = {
+        type: "primitive",
+        mark: { type: "cursor" },
+        modifiers: [{ type: "everyScope", scopeType: word }],
+      };
+      for (const target of [forms.and(), everyWord]) {
+        const answer = await command({ name: "setSelection", target });
+        expect(answer.ran).toBe(false);
+        expect(answer.message).toMatch(/one selection/);
+      }
     });
   });
 });

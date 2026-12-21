@@ -789,16 +789,20 @@ export class CrewmateCommands {
    * Before a command reads anything of the browser, a task on a model that
    * trains gives back the sites it may no longer use there
    * (`SavedSignInGrants.holdTrained`), within the command's bound: words when
-   * that does not finish, and then the command does not run, so nothing is
-   * read from a page still signed in.
+   * that does not finish or leaves the browser in the kept profile, and then
+   * the command does not run, so nothing is read from a page still signed in.
    */
   async giveBack(taskId: string): Promise<BrowserAnswer | undefined> {
     const browser = this.core.browsers.get(taskId);
     if (!browser) return undefined;
-    return this.bounded(taskId, browser, "leave the kept profile", async () => {
-      await this.core.grants.holdTrained(taskId, browser);
-      return undefined;
-    });
+    // i18n-exempt: the crewmate's tool answer, served only to a model
+    return this.bounded(taskId, browser, "leave the kept profile", async () =>
+      (await this.core.grants.holdTrained(taskId, browser))
+        ? undefined
+        : refused(
+            "The browser could not reopen its page out of the kept profile, where the captain's sign-ins this task may not use on its model stay, so the command did not run. Run it again to try once more.",
+          ),
+    );
   }
 
   /** `run` within a command's bound, or words for a stuck page or a failed effect. */

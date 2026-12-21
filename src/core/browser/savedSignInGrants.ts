@@ -96,6 +96,8 @@ export function failedSignInNote(kept: string, page: string): string {
 export class SavedSignInGrants {
   /** Browsers held by the captain when Remove ran, reconciled once Return control finishes. */
   private readonly pendingReturn = new WeakSet<Browser>();
+  /** A training task's reopen out of the kept profile still under way, which a later command waits for instead of starting another. */
+  private readonly leaving = new WeakMap<Browser, Promise<unknown>>();
 
   constructor(private readonly core: BrowsersCore) {}
 
@@ -280,19 +282,30 @@ export class SavedSignInGrants {
    * (docs/task-browser.md, "Signed-in sites"): one it got by a site's rule,
    * or carried over from an earlier browser, goes before the crewmate's
    * command reads anything of the browser (`TaskBrowsers.forTask`), and a
-   * kept page no site left allows reopens out of the kept profile. Its rule may apply again once the task runs on another model.
+   * kept page no site left allows reopens out of the kept profile. Its rule
+   * may apply again once the task runs on another model. False while the
+   * browser is still in the kept profile on such a page: the command then
+   * does not run.
    */
-  async holdTrained(taskId: string, browser: Browser): Promise<void> {
-    if (browser.saved.size === 0 || this.core.options.training?.(taskId) !== true) return;
-    const dropped = [...browser.saved].filter(([, id]) => !browser.byCaptain?.has(id));
-    if (dropped.length === 0) return;
-    for (const [site] of dropped) {
+  async holdTrained(taskId: string, browser: Browser): Promise<boolean> {
+    if (this.core.options.training?.(taskId) !== true) return true;
+    for (const [site, id] of [...browser.saved]) {
+      if (browser.byCaptain?.has(id)) continue;
       browser.saved.delete(site);
       for (const tried of browser.automaticTried ?? []) {
         if (sameSignInSite(tried, site)) browser.automaticTried?.delete(tried);
       }
     }
-    await this.reconcileKept(taskId, browser);
+    // Where the browser is decides, not what this call dropped: a reopen
+    // whose page could not open, or still opens, is tried again next time.
+    if (!browser.kept) return true;
+    let leaving = this.leaving.get(browser);
+    if (!leaving) {
+      leaving = this.reconcileKept(taskId, browser).finally(() => this.leaving.delete(browser));
+      this.leaving.set(browser, leaving);
+    }
+    await leaving;
+    return !browser.kept || this.keptAllowed(browser);
   }
 
   /**
@@ -482,6 +495,14 @@ export class SavedSignInGrants {
     });
   }
 
+  /** Every open page of the browser is one its remaining sites allow in the kept profile. */
+  private keptAllowed(browser: Browser): boolean {
+    return (
+      browser.saved.size > 0 &&
+      browser.pages.every((entry) => this.allows(browser, addressOf(browser, entry)))
+    );
+  }
+
   /** Recompute `passed` from the entries still in `browser.saved`. */
   private recomputePassed(browser: Browser): void {
     const via = this.viaOf(browser);
@@ -518,12 +539,9 @@ export class SavedSignInGrants {
     if (browser.control === "captain" || browser.control === "taking") return undefined;
     this.recomputePassed(browser);
     if (!browser.kept) return undefined;
+    if (this.keptAllowed(browser)) return undefined;
     const currentUrl = addressOf(browser, browser.current);
     const keepCurrent = browser.saved.size > 0 && this.allows(browser, currentUrl);
-    const allAllowed =
-      keepCurrent &&
-      browser.pages.every((entry) => this.allows(browser, addressOf(browser, entry)));
-    if (allAllowed) return undefined;
     const before = browser.notices.pageNotes.length;
     await this.move(taskId, browser, keepCurrent, currentUrl);
     return browser.notices.pageNotes.slice(before).at(-1);

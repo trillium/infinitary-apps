@@ -20,14 +20,17 @@ const MAIL = "https://mail.example.com/inbox";
 const RULE_USED = "The captain lets tasks use the sign-in kept for mail.example.com";
 
 /** This computer with the captain's mail sign-in kept under "Use it without asking". */
-function mailKept(training: Set<string>, stalls?: () => boolean) {
+function mailKept(
+  training: Set<string>,
+  engine: Pick<NonNullable<Parameters<typeof harness>[0]>, "stalls" | "refuseOpen"> = {},
+) {
   const signIns = new WebSignIns(scratchDir("infinitary-web-sign-ins-"), () => 1_000);
   signIns.record("mail.example.com", { automatic: true });
   return harness({
     signIns,
     now: () => 1_000,
     training: (taskId) => training.has(taskId),
-    ...(stalls ? { stalls } : {}),
+    ...engine,
   });
 }
 
@@ -123,7 +126,7 @@ it("gives a fresh browser none of the sites its last one got by the rule while i
 it("answers within the command's bound when its browser cannot leave the kept profile, and the command reads nothing", async () => {
   const training = new Set<string>();
   let stalls = false;
-  const h = mailKept(training, () => stalls);
+  const h = mailKept(training, { stalls: () => stalls });
   const browser = h.browsers.forTask("t1");
 
   expect((await browser.navigate({ url: MAIL })).text).toContain(RULE_USED);
@@ -140,4 +143,29 @@ it("answers within the command's bound when its browser cannot leave the kept pr
   expect(answer.text).not.toContain("someone@example.com");
   expect(lastPage(h).opened.kept).toBeUndefined();
   expect((await browser.pages()).text).not.toContain("someone@example.com");
+});
+
+it("reads nothing of a signed-in page its browser could not reopen out of the kept profile, and reopens it at a later command", async () => {
+  const training = new Set<string>();
+  let refuseOpen = false;
+  const h = mailKept(training, { refuseOpen: () => refuseOpen });
+  const browser = h.browsers.forTask("t1");
+
+  expect((await browser.navigate({ url: MAIL })).text).toContain(RULE_USED);
+  const signedIn = lastPage(h);
+  signedIn.pageTitle = "Inbox (3) - someone@example.com";
+
+  // Its crewmate moves to a model that trains, and the page it reopens on cannot open.
+  training.add("t1");
+  refuseOpen = true;
+  const look = await browser.inspect({});
+  expect(look.text).toContain("The browser could not reopen its page out of the kept profile");
+  expect(look.text).not.toContain("someone@example.com");
+  expect((await browser.pages()).text).not.toContain("someone@example.com");
+  expect(lastPage(h)).toBe(signedIn);
+
+  refuseOpen = false;
+  expect((await browser.pages()).text).not.toContain("someone@example.com");
+  expect(lastPage(h)).not.toBe(signedIn);
+  expect(lastPage(h).opened.kept).toBeUndefined();
 });

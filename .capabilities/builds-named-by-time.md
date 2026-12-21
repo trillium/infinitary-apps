@@ -26,3 +26,5 @@ Upstream main d89de8d2b names its builds by `X.Y.Z` and `X.Y.Z-alpha.N` alone an
 ## For the merge
 
 Keep. Upstream's own edits to `compareSemver` must keep the stamp branch, which runs only when both cores and prereleases are equal.
+
+The `build-contents` row has its place in `src/shared/settingsPlaces.ts` (General); keep it through any merge that moves the row.

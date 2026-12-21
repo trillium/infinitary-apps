@@ -298,6 +298,41 @@ describe("the core, driven with no Electron in the process", () => {
     }
   });
 
+  // Intent: the captain's ask (FORK-918) for a Fable account behind a setting that is on by
+  // default, which the first mate sets through its action line as Settings does.
+  it("sets the Fable account through the first mate action, refusing a login no account is signed in as", async () => {
+    const change = createAppTools({
+      dispatch: core.dispatch,
+      actor: () => ({ kind: "firstmate", wake: "captain" }),
+    }).find((tool) => tool.name === "app_change");
+    if (!change) throw new Error("Missing app_change");
+    expect(await core.dispatch("inf:accounts:fable:read", [])).toEqual({
+      ok: true,
+      on: true,
+      logins: [],
+    });
+    try {
+      const off = await change.run({
+        action: "fable-account",
+        value: { change: { on: false } },
+        evidence: "Turn the Fable account off",
+      });
+      expect(JSON.parse(off.text).current).toEqual({ on: false, logins: [] });
+      expect(core.services.settings.fableAccount()).toEqual({ on: false });
+      const refused = await change.run({
+        action: "fable-account",
+        value: { change: { login: "plans@example.com" } },
+        evidence: "Give Fable to the plans login",
+      });
+      expect(refused.text).toContain(
+        "No Claude account is signed in as plans@example.com. The logins there are: none.",
+      );
+      expect(core.services.settings.fableAccount()).toEqual({ on: false });
+    } finally {
+      await core.dispatch("inf:accounts:fable", [{ on: true }]);
+    }
+  });
+
   // Intent: the captain's ask that batch controls be "something the user can do on the batch
   // panel, and through first mate as well": the first mate pauses and resumes a batched
   // project's new batches when asked, and its operation names the project.

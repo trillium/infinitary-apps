@@ -2811,6 +2811,8 @@
     <string name="feedDiskLow">Mało miejsca na dysku · %1$s</string>
     <string name="feedDiskWriterPaused">Zapauzowano %1$s: mało miejsca na dysku</string>
     <string name="feedDropped">Porzucone: %1$s</string>
+    <string name="feedFableChosen">%1$s now serves Fable, and your other Claude accounts serve every other model.</string>
+    <string name="feedFableSwapped">Fable moved to %1$s for this week, and %2$s now serves every other model.</string>
     <string name="feedFailed">Niepowodzenie: %1$s</string>
     <string name="feedFileSettingsApplied">Projekt %2$s · używa teraz ustawień z pliku .infinitary/settings.json w wersji %1$s.</string>
     <string name="feedFileSettingsCleared">Projekt %2$s · plik .infinitary/settings.json w wersji %1$s niczego już nie ustawia, więc znów obowiązują zapisane ustawienia samego projektu.</string>
@@ -7410,6 +7412,13 @@
     <string name="settingsDevicesWorkRemovalUnfinished">Jego praca nie może się jeszcze uruchomić: wcześniejsze usuwanie na komputerze %1$s jeszcze się nie zakończyło.</string>
     <string name="settingsDevicesWorkStarting">Jego praca na komputerze %1$s właśnie się uruchamia.</string>
     <string name="settingsDevicesWorksOnce">działa raz · zostało %1$s</string>
+    <string name="settingsFableChooseLabel">Serves Fable</string>
+    <string name="settingsFableDescription">With two Claude accounts or more, one of them serves only Fable until its own Fable allowance is spent, and the others serve every other model. Each week Fable moves to the next account.</string>
+    <string name="settingsFableHolds">%1$s serves Fable. Fable moves to the next account on %2$s.</string>
+    <string name="settingsFableNeedsTwo">Waits for a second Claude account.</string>
+    <string name="settingsFableNotChosen">Not chosen yet</string>
+    <string name="settingsFableSwapNow">Swap now</string>
+    <string name="settingsFableTitle">Fable account</string>
     <string name="settingsFirstMatesLabel">Twoi pierwsi oficerowie</string>
     <string name="settingsFirstMatesListedAsWork">Pierwszy oficer na komputerze %1$s ma ten komputer na liście wykonujących pracę; żadna praca tu nie działa</string>
     <string name="settingsFirstMatesRunsWork">Ten komputer przyjmuje dla niego pracę</string>

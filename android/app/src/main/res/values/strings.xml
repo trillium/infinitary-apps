@@ -2633,6 +2633,8 @@
     <string name="feedDiskLow">Disk low · %1$s</string>
     <string name="feedDiskWriterPaused">Paused %1$s: disk space low</string>
     <string name="feedDropped">Dropped: %1$s</string>
+    <string name="feedFableChosen">%1$s now serves Fable, and your other Claude accounts serve every other model.</string>
+    <string name="feedFableSwapped">Fable moved to %1$s for this week, and %2$s now serves every other model.</string>
     <string name="feedFailed">Failed: %1$s</string>
     <string name="feedFileSettingsApplied">Project %2$s · now uses the settings in its .infinitary/settings.json at %1$s.</string>
     <string name="feedFileSettingsCleared">Project %2$s · its .infinitary/settings.json at %1$s sets nothing now, so the project\'s own saved settings apply again.</string>
@@ -6966,6 +6968,13 @@
     <string name="settingsDevicesWorkRemovalUnfinished">Its work cannot start yet: an earlier removal on %1$s has not finished.</string>
     <string name="settingsDevicesWorkStarting">Its work on %1$s is starting.</string>
     <string name="settingsDevicesWorksOnce">works once · %1$s left</string>
+    <string name="settingsFableChooseLabel">Serves Fable</string>
+    <string name="settingsFableDescription">With two Claude accounts or more, one of them serves only Fable until its own Fable allowance is spent, and the others serve every other model. Each week Fable moves to the next account.</string>
+    <string name="settingsFableHolds">%1$s serves Fable. Fable moves to the next account on %2$s.</string>
+    <string name="settingsFableNeedsTwo">Waits for a second Claude account.</string>
+    <string name="settingsFableNotChosen">Not chosen yet</string>
+    <string name="settingsFableSwapNow">Swap now</string>
+    <string name="settingsFableTitle">Fable account</string>
     <string name="settingsFirstMatesLabel">Your first mates</string>
     <string name="settingsFirstMatesListedAsWork">%1$s lists this computer as one that runs work; none runs here</string>
     <string name="settingsFirstMatesRunsWork">This computer takes work for it</string>

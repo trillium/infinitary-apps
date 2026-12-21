@@ -17,6 +17,8 @@ type AccountHandlers = {
     | "inf:accounts:use-when"
     | "inf:accounts:use-when:read"
     | "inf:accounts:recommendation-tool"
+    | "inf:accounts:fable"
+    | "inf:accounts:fable:read"
     | "inf:accounts:allowance-reader"
     | "inf:accounts:allowance-reader-check"
     | "inf:accounts:budget"
@@ -129,6 +131,8 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
       services.settings.setRecommendationTool(setting);
       return { ok: true as const };
     },
+    "inf:accounts:fable": (change) => services.fable.change(change),
+    "inf:accounts:fable:read": () => services.fable.view(),
     "inf:accounts:pin": async (providerId, accountId, deviceId, preferFor) => {
       const target = deviceId ?? undefined;
       // Prefer for crew work gains an end: an hour from now, or until switched back.

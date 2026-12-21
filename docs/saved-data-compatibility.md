@@ -538,6 +538,7 @@ An older build refuses the profile on its migration history ("Before services st
 
 Use when (`docs/use-when.md`) adds four settings rows and no table or column: `account-use-when` (each account's rule by account key), `account-prefer-ends` (when a Prefer for crew work ends, by account key), `account-use-when-stretch` (the percent left a share condition counts from, by account key) and `model-use-when` (each model's rule by `provider/id`).
 The Recommendation tool adds one more settings row, `recommendation-tool` (none, an address or a command path); a build that does not know it ignores the row, and a saved Use when rule with the condition `{ "k": "tool" }` fails to parse there, so that one account's rule reads as By the rules with no condition (`SettingsStore.accountUseWhen` leaves out an entry that does not parse).
+The Fable account (`docs/use-when.md`, "The Fable account") adds the settings row `fable-account` (`on`, the login that serves Fable and when it took Fable); with no row the Fable account is on with no login chosen, and the first clock step chooses one; a build that does not know the row ignores it and serves every Claude account every model as before.
 `SettingsStore` is the only writer.
 An account with no row is By the rules with no condition, and a Prefer with no end holds until switched back, as every account and preference saved before.
 A rule an older build cannot read is left out, never the others; an older build ignores all four rows and serves every account as before.

@@ -105,6 +105,7 @@ import type {
 } from "./devices";
 import type { DictationSettings } from "./dictation";
 import type { CrewCounts, FmEvent } from "./events";
+import type { FableAccountChange, FableAccountView } from "./fableAccount";
 import type { FeedLine } from "./feed";
 import type { FileViewAnswer } from "./fileViewer";
 import type { MoveLeave } from "./firstMateRoles";
@@ -1538,6 +1539,10 @@ export type FirstmateApi = {
     }>;
     /** Saves the Recommendation tool: none, an address or a command (docs/use-when.md, "Asking my tool"). */
     setRecommendationTool: (setting: RecommendationToolSetting) => Promise<{ ok: true }>;
+    /** The Fable account as it stands (docs/use-when.md, "The Fable account"). */
+    fable: () => Promise<FableAccountView>;
+    /** Switches the Fable account, chooses its login, or swaps it now. */
+    setFable: (change: FableAccountChange) => Promise<FableAccountView>;
     /** Keep going on credits once the allowance is spent (docs/quota.md), on or off. */
     /** With `deviceId`, the account is that computer that runs work's own. */
     keepGoing: (accountId: string, on: boolean, deviceId?: string) => Promise<{ ok: true }>;

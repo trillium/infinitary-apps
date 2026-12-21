@@ -23,6 +23,7 @@ import {
   isCustomApiProvider,
 } from "@shared/customApi";
 import type { CustomFileConnection, CustomHomeDefinition } from "@shared/customApiFile";
+import { loginKey } from "@shared/fableAccount";
 import type { ReasoningCapabilities } from "@shared/modelSlots";
 import type { BackendId } from "@shared/providers";
 import {
@@ -762,6 +763,26 @@ export class AccountVault {
    */
   heldSpent(accountId: string): boolean {
     return this.cutOff(accountId)?.class === "no_headroom";
+  }
+
+  /**
+   * The login the account is signed in as, as every computer compares it
+   * (`loginKey`, `AccountPool.signedInAs`): the email its client named or
+   * its setup token's login, else its label.
+   */
+  signedInAs(accountId: string): string | undefined {
+    const account = this.get(accountId);
+    if (!account) return undefined;
+    return loginKey({
+      identity: this.identitySync(accountId),
+      tokenLogin: this.setupTokens.rowFacts(accountId).tokenLogin?.login,
+      label: account.label,
+    });
+  }
+
+  /** The models a spent allowance holds on the account now (`AccountPool.heldModelIds`). */
+  heldModelIds(accountId: string): string[] {
+    return this.modelHolds.standing(accountId).map((hold) => hold.model);
   }
 
   cutOff(accountId: string): AccountCutOff | undefined {

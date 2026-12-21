@@ -2266,6 +2266,8 @@
 "feedDiskLow" = "磁盘空间不足 · %1$@";
 "feedDiskWriterPaused" = "已暂停 %1$@：磁盘空间不足";
 "feedDropped" = "已放弃：%1$@";
+"feedFableChosen" = "%1$@ now serves Fable, and your other Claude accounts serve every other model.";
+"feedFableSwapped" = "Fable moved to %1$@ for this week, and %2$@ now serves every other model.";
 "feedFailed" = "失败：%1$@";
 "feedFileSettingsApplied" = "项目 %2$@ · 现在使用 %1$@ 处其 .infinitary/settings.json 中的设置。";
 "feedFileSettingsCleared" = "项目 %2$@ · 其 %1$@ 处的 .infinitary/settings.json 不再设置任何内容，因此项目自己保存的设置重新生效。";
@@ -6051,6 +6053,13 @@
 "settingsDevicesWorkRemovalUnfinished" = "它的工作暂时无法开始：%1$@ 上之前的一次移除还没有完成。";
 "settingsDevicesWorkStarting" = "%1$@ 上的工作正在启动。";
 "settingsDevicesWorksOnce" = "仅可使用一次 · 剩余 %1$@";
+"settingsFableChooseLabel" = "Serves Fable";
+"settingsFableDescription" = "With two Claude accounts or more, one of them serves only Fable until its own Fable allowance is spent, and the others serve every other model. Each week Fable moves to the next account.";
+"settingsFableHolds" = "%1$@ serves Fable. Fable moves to the next account on %2$@.";
+"settingsFableNeedsTwo" = "Waits for a second Claude account.";
+"settingsFableNotChosen" = "Not chosen yet";
+"settingsFableSwapNow" = "Swap now";
+"settingsFableTitle" = "Fable account";
 "settingsFirstMatesLabel" = "你的大副";
 "settingsFirstMatesListedAsWork" = "%1$@ 将这台电脑列为运行工作的电脑，但这里没有运行任何工作";
 "settingsFirstMatesRunsWork" = "这台电脑为它接工作";

@@ -6524,6 +6524,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "account-prefer": true,
     "account-use-on": true,
     "account-use-when": true,
+    "fable-account": true,
     "account-keep-going": ["consent", "Keep going on credits spends money past the plan"],
     "account-budget": ["consent", "Sets how much routed work may spend on a pay-per-use account"],
     "account-use-reset": ["consent", "Spends one of an account's saved resets"],
@@ -85296,6 +85297,27 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Dropped: ‬${sentence}`;
     }
     return `Dropped: ${sentence}`;
+  }
+  function feedFableChosen(input2) {
+    const account = input2.account;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${account} ñöŵ šéŕṽéš Ƒáƀļé, áñð ýöûŕ öţĥéŕ Çļáûðé áççöûñţš šéŕṽé éṽéŕý öţĥéŕ ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${account}‮ now serves Fable, and your other Claude accounts serve every other model.‬`;
+    }
+    return `${account} now serves Fable, and your other Claude accounts serve every other model.`;
+  }
+  function feedFableSwapped(input2) {
+    const account = input2.account;
+    const previous = input2.previous;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒáƀļé ɱöṽéð ţö ${account} ƒöŕ ţĥîš ŵééķ, áñð ${previous} ñöŵ šéŕṽéš éṽéŕý öţĥéŕ ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fable moved to ‬${account}‮ for this week, and ‬${previous}‮ now serves every other model.‬`;
+    }
+    return `Fable moved to ${account} for this week, and ${previous} now serves every other model.`;
   }
   function feedFailed(input2) {
     const problem = input2.problem;
@@ -178346,6 +178368,71 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮works once · ‬${left}‮ left‬`;
     }
     return `works once · ${left} left`;
+  }
+  function settingsFableChooseLabel() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šéŕṽéš Ƒáƀļé ~~~~]`;
+      case "ar-XB":
+        return `‮Serves Fable‬`;
+    }
+    return `Serves Fable`;
+  }
+  function settingsFableDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵîţĥ ţŵö Çļáûðé áççöûñţš öŕ ɱöŕé, öñé öƒ ţĥéɱ šéŕṽéš öñļý Ƒáƀļé ûñţîļ îţš öŵñ Ƒáƀļé áļļöŵáñçé îš šþéñţ, áñð ţĥé öţĥéŕš šéŕṽé éṽéŕý öţĥéŕ ɱöðéļ. Éáçĥ ŵééķ Ƒáƀļé ɱöṽéš ţö ţĥé ñéẋţ áççöûñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮With two Claude accounts or more, one of them serves only Fable until its own Fable allowance is spent, and the others serve every other model. Each week Fable moves to the next account.‬`;
+    }
+    return `With two Claude accounts or more, one of them serves only Fable until its own Fable allowance is spent, and the others serve every other model. Each week Fable moves to the next account.`;
+  }
+  function settingsFableHolds(input2) {
+    const account = input2.account;
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${account} šéŕṽéš Ƒáƀļé. Ƒáƀļé ɱöṽéš ţö ţĥé ñéẋţ áççöûñţ öñ ${when}. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${account}‮ serves Fable. Fable moves to the next account on ‬${when}‮.‬`;
+    }
+    return `${account} serves Fable. Fable moves to the next account on ${when}.`;
+  }
+  function settingsFableNeedsTwo() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵáîţš ƒöŕ á šéçöñð Çļáûðé áççöûñţ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waits for a second Claude account.‬`;
+    }
+    return `Waits for a second Claude account.`;
+  }
+  function settingsFableNotChosen() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñöţ çĥöšéñ ýéţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Not chosen yet‬`;
+    }
+    return `Not chosen yet`;
+  }
+  function settingsFableSwapNow() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šŵáþ ñöŵ ~~~]`;
+      case "ar-XB":
+        return `‮Swap now‬`;
+    }
+    return `Swap now`;
+  }
+  function settingsFableTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒáƀļé áççöûñţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Fable account‬`;
+    }
+    return `Fable account`;
   }
   function settingsFirstMatesLabel() {
     switch (currentLanguage()) {
@@ -284329,6 +284416,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedDiskLow,
     feedDiskWriterPaused,
     feedDropped,
+    feedFableChosen,
+    feedFableSwapped,
     feedFailed,
     feedFileSettingsApplied,
     feedFileSettingsCleared,
@@ -286993,6 +287082,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesWorkRemovalUnfinished,
     settingsDevicesWorkStarting,
     settingsDevicesWorksOnce,
+    settingsFableChooseLabel,
+    settingsFableDescription,
+    settingsFableHolds,
+    settingsFableNeedsTwo,
+    settingsFableNotChosen,
+    settingsFableSwapNow,
+    settingsFableTitle,
     settingsFirstMatesLabel,
     settingsFirstMatesListedAsWork,
     settingsFirstMatesRunsWork,
@@ -292144,6 +292240,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedDiskLow": ["computer"],
     "feedDiskWriterPaused": ["program"],
     "feedDropped": ["sentence"],
+    "feedFableChosen": ["account"],
+    "feedFableSwapped": ["account", "previous"],
     "feedFailed": ["problem"],
     "feedFileSettingsApplied": ["commit", "name"],
     "feedFileSettingsCleared": ["commit", "name"],
@@ -294808,6 +294906,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesWorkRemovalUnfinished": ["device"],
     "settingsDevicesWorkStarting": ["device"],
     "settingsDevicesWorksOnce": ["left"],
+    "settingsFableChooseLabel": [],
+    "settingsFableDescription": [],
+    "settingsFableHolds": ["account", "when"],
+    "settingsFableNeedsTwo": [],
+    "settingsFableNotChosen": [],
+    "settingsFableSwapNow": [],
+    "settingsFableTitle": [],
     "settingsFirstMatesLabel": [],
     "settingsFirstMatesListedAsWork": ["name"],
     "settingsFirstMatesRunsWork": [],

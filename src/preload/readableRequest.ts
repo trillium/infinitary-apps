@@ -222,6 +222,7 @@ export const REQUEST_COPY = {
   "inf:accounts:budget": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:use-on": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:recommendation-tool": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:accounts:fable": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:models:use-when": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:use-when": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:set-enabled": {

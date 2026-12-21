@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "fable-account",
+      "kind": "feature",
+      "title": "Keep Fable on one Claude account and swap it each week",
+      "body": "With two Claude accounts or more, one of them now serves only Fable and the others serve every other Claude model, so planning on Fable and building on other models spend separate allowances. Each week Fable moves to the next account, and a line in your feed says so. Once the Fable account's own Fable allowance runs out, it serves other models too. The Fable account row in Settings → Intelligence is on by default; it names the account that serves Fable and when it moves next, and lets you choose the account or swap now.",
+      "area": "subscriptions",
+      "picture": {
+        "dark": "fable-account-dark.webp",
+        "light": "fable-account-light.webp",
+        "alt": "The Fable account row in Settings, switched on, saying which Claude account serves Fable and when it moves next, with the Serves Fable list and Swap now"
+      },
+      "docsSite": ["subscriptions-and-quota"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

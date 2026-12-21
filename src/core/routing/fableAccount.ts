@@ -1,0 +1,153 @@
+import {
+  changeFableAccount,
+  type FableAccountChange,
+  type FableAccountSetting,
+  type FableAccountView,
+  fableAccountView,
+  fableHolder,
+  fableLeftIn,
+  fableTick,
+  loginKey,
+} from "@shared/fableAccount";
+import { type Said, said } from "@shared/i18n/said";
+import { CLAUDE_PROVIDER_ID } from "@shared/providers";
+import type { QuotaProviderView } from "@shared/quota";
+import type { ComputerSignIns } from "@shared/signIns";
+import { allowanceRowProviderOf } from "../quota/catalog";
+
+/**
+ * The Fable account at the home (docs/use-when.md, "The Fable account"):
+ * which Claude logins the fleet holds, which of them holds Fable now, the
+ * weekly swap that moves it, and the one change Settings and the first mate
+ * make. The rule itself is `src/shared/fableAccount.ts`; every computer's
+ * account pick reads the holder (`AccountSelectorOptions.fable`).
+ */
+
+/** What the Fable account reads of the home's own accounts and allowance. */
+export type FableHome = {
+  list(): { id: string; providerId: string; label: string; enabled: boolean }[];
+  signedInAs(accountId: string): string | undefined;
+  readings(): readonly QuotaProviderView[];
+};
+
+/** Each computer that runs work, as it last said its sign-ins. */
+export type FableComputers = () => readonly { signIns?: ComputerSignIns | null | undefined }[];
+
+const CLAUDE_QUOTA = allowanceRowProviderOf(CLAUDE_PROVIDER_ID);
+
+/** Every Claude account that is on, here and on each computer, with its login and reading. */
+function claudeAccounts(
+  home: FableHome,
+  computers: FableComputers,
+): { login: string; reading?: QuotaProviderView | undefined }[] {
+  const here = home
+    .list()
+    .filter((account) => account.enabled && account.providerId === CLAUDE_PROVIDER_ID)
+    .flatMap((account) => {
+      const login = home.signedInAs(account.id);
+      if (!login) return [];
+      const reading = home
+        .readings()
+        .find((row) => row.accountId === account.id && row.provider === CLAUDE_QUOTA);
+      return [{ login, reading }];
+    });
+  const there = computers().flatMap((computer) => {
+    const signIns = computer.signIns;
+    if (!signIns) return [];
+    return signIns.accounts
+      .filter((account) => account.enabled && account.providerId === CLAUDE_PROVIDER_ID)
+      .flatMap((account) => {
+        const login = loginKey({
+          identity: account.identity,
+          tokenLogin: account.tokenLogin?.login,
+          label: account.label,
+        });
+        if (!login) return [];
+        const reading = signIns.quota?.providers.find(
+          (row) => row.accountId === account.id && row.provider === CLAUDE_QUOTA,
+        );
+        return [{ login, reading }];
+      });
+  });
+  return [...here, ...there];
+}
+
+export type FableAccount = {
+  /** Every Claude login that is on, on every computer, sorted. */
+  logins(): string[];
+  /** The login that alone serves Fable now, or undefined while the rule does not hold. */
+  holder(): string | undefined;
+  view(): FableAccountView;
+  /**
+   * One change from Settings or the first mate. A login that no computer's
+   * Claude account is signed in as is refused, naming the logins there are.
+   */
+  change(change: FableAccountChange): FableAccountView;
+  /** The clock's step: chooses a login, or swaps one held a whole week; says so on the feed. */
+  tick(): void;
+};
+
+export function createFableAccount(options: {
+  settings: {
+    fableAccount(): FableAccountSetting;
+    setFableAccount(setting: FableAccountSetting): void;
+  };
+  home: FableHome;
+  computers: FableComputers;
+  now: () => number;
+  /** A feed line, as the app's own words. */
+  note: (fact: Said) => void;
+}): FableAccount {
+  const accounts = () => claudeAccounts(options.home, options.computers);
+  const logins = () => [...new Set(accounts().map((account) => account.login))].sort();
+  /** The most Fable left any account signed in as `login` reads, or undefined with no Fable window. */
+  const fableLeft = (login: string) => {
+    const left = accounts()
+      .filter((account) => account.login === login && account.reading)
+      .map((account) => fableLeftIn(account.reading?.windows ?? []))
+      .filter((value): value is number => value !== undefined);
+    return left.length > 0 ? Math.max(...left) : undefined;
+  };
+  const view = () => fableAccountView(options.settings.fableAccount(), logins());
+  const tick = () => {
+    const before = options.settings.fableAccount();
+    const moved = fableTick(before, logins(), options.now(), fableLeft);
+    if (!moved) return;
+    options.settings.setFableAccount(moved.next);
+    const account = moved.next.login as string;
+    options.note(
+      moved.moved === "swapped" && before.login
+        ? said("feedFableSwapped", { account, previous: before.login })
+        : said("feedFableChosen", { account }),
+    );
+  };
+  return {
+    logins,
+    holder: () => fableHolder(options.settings.fableAccount(), logins()),
+    view,
+    change: (change) => {
+      const all = logins();
+      if ("login" in change && !all.includes(change.login))
+        throw new Error(
+          // i18n-exempt: a refusal answered to the first mate's model or Settings' own check, never a person's first read
+          `No Claude account is signed in as ${change.login}. The logins there are: ${all.join(", ") || "none"}.`,
+        );
+      options.settings.setFableAccount(
+        changeFableAccount(options.settings.fableAccount(), change, all, options.now()),
+      );
+      // Switched on with no login chosen, it chooses one now rather than at the next clock step.
+      tick();
+      return view();
+    },
+    tick,
+  };
+}
+
+/** Registers the clock step that chooses the Fable login and swaps it each week. */
+export function registerFableSwap(options: {
+  ticker: { register(name: string, period: number, run: () => Promise<void>): void };
+  period: number;
+  fable: Pick<FableAccount, "tick">;
+}): void {
+  options.ticker.register("fable-account", options.period, async () => options.fable.tick());
+}

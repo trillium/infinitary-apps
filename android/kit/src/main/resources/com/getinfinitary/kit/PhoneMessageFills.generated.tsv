@@ -2356,6 +2356,8 @@ feedDiskFilling	computer
 feedDiskLow	computer	
 feedDiskWriterPaused	program	
 feedDropped	sentence	
+feedFableChosen	account	
+feedFableSwapped	account,previous	
 feedFailed	problem	
 feedFileSettingsApplied	commit,name	
 feedFileSettingsCleared	commit,name	
@@ -6278,6 +6280,13 @@ settingsDevicesWorkOtherHome	device
 settingsDevicesWorkRemovalUnfinished	device	
 settingsDevicesWorkStarting	device	
 settingsDevicesWorksOnce	left	
+settingsFableChooseLabel		
+settingsFableDescription		
+settingsFableHolds	account,when	
+settingsFableNeedsTwo		
+settingsFableNotChosen		
+settingsFableSwapNow		
+settingsFableTitle		
 settingsFirstMatesLabel		
 settingsFirstMatesListedAsWork	name	
 settingsFirstMatesRunsWork		

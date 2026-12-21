@@ -60280,6 +60280,128 @@
         ]
       }
     },
+    "inf:accounts:fable": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "on"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "login": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 320
+                  }
+                },
+                "required": [
+                  "login"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "swap": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "swap"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          },
+          "on": {
+            "type": "boolean"
+          },
+          "holder": {
+            "type": "string"
+          },
+          "nextSwapAt": {
+            "type": "number"
+          },
+          "logins": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "ok",
+          "on",
+          "logins"
+        ]
+      }
+    },
+    "inf:accounts:fable:read": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          },
+          "on": {
+            "type": "boolean"
+          },
+          "holder": {
+            "type": "string"
+          },
+          "nextSwapAt": {
+            "type": "number"
+          },
+          "logins": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "ok",
+          "on",
+          "logins"
+        ]
+      }
+    },
     "inf:accounts:use-when:read": {
       "effect": "read",
       "reach": "views",
@@ -165221,6 +165343,7 @@
                       "account-prefer",
                       "account-use-on",
                       "account-use-when",
+                      "fable-account",
                       "projects-folder",
                       "custom-connection-file",
                       "project-batch-answer",
@@ -165945,6 +166068,7 @@
                       "account-prefer",
                       "account-use-on",
                       "account-use-when",
+                      "fable-account",
                       "projects-folder",
                       "custom-connection-file",
                       "project-batch-answer",
@@ -166888,6 +167012,7 @@
                       "account-prefer",
                       "account-use-on",
                       "account-use-when",
+                      "fable-account",
                       "projects-folder",
                       "custom-connection-file",
                       "project-batch-answer",
@@ -200983,6 +201108,7 @@
                       "account-prefer",
                       "account-use-on",
                       "account-use-when",
+                      "fable-account",
                       "projects-folder",
                       "custom-connection-file",
                       "project-batch-answer",
@@ -201707,6 +201833,7 @@
                       "account-prefer",
                       "account-use-on",
                       "account-use-when",
+                      "fable-account",
                       "projects-folder",
                       "custom-connection-file",
                       "project-batch-answer",
@@ -202510,6 +202637,7 @@
                       "account-prefer",
                       "account-use-on",
                       "account-use-when",
+                      "fable-account",
                       "projects-folder",
                       "custom-connection-file",
                       "project-batch-answer",

@@ -69,6 +69,12 @@ export type PoolChoice = {
    * routing reads the spent allowance and a start it stops says so.
    */
   heldSpent?: (account: AccountView) => boolean;
+  /**
+   * Whether an account that serves may serve this one model of its
+   * provider (`AccountSelector.fableAllows`); absent, it serves every model
+   * it lists. A model no serving account there may serve leaves the pool.
+   */
+  servesModel?: (account: AccountView, provider: string, model: string) => boolean;
   account: (provider: string, model?: string) => string | undefined;
 };
 
@@ -263,7 +269,16 @@ export function computerPool(
       add(model.provider, model.id, model.name ?? model.id);
     }
   }
-  const offered = [...listed.filter((model) => accounts.has(model.provider)), ...extra];
+  const modelServed = (model: { provider: string; id: string }) =>
+    !choice.servesModel ||
+    serving.some(
+      (account) =>
+        account.providerId === model.provider &&
+        choice.servesModel?.(account, model.provider, model.id) !== false,
+    );
+  const offered = [...listed.filter((model) => accounts.has(model.provider)), ...extra].filter(
+    modelServed,
+  );
   const quota = readingNow(signIns?.quota, nowMs);
   const readings = heldReadings(
     quota?.providers ?? [],
@@ -342,18 +357,24 @@ export function actualComputerPool(
       .filter((account) => choice.serves(account) || choice.heldSpent?.(account) === true)
       .map((account) => account.id),
   );
+  const servedModels = (row: NonNullable<ComputerSignIns["served"]>[number]) => {
+    const account = signIns.accounts.find((entry) => entry.id === row.accountId);
+    return row.models.filter(
+      (model) => !account || choice.servesModel?.(account, model.provider, model.id) !== false,
+    );
+  };
   const actual = new Map(
     signIns.served
       .filter((row) => serving.has(row.accountId))
       .flatMap((row) =>
-        row.models.map((model) => [`${model.provider}/${model.id}`, model] as const),
+        servedModels(row).map((model) => [`${model.provider}/${model.id}`, model] as const),
       ),
   );
   const described = models.filter((model) => actual.has(`${model.provider}/${model.id}`));
   const servedBy = new Map<string, Set<string>>();
   for (const row of signIns.served)
     if (serving.has(row.accountId))
-      for (const model of row.models) {
+      for (const model of servedModels(row)) {
         const key = `${model.provider}/${model.id}`;
         servedBy.set(key, (servedBy.get(key) ?? new Set()).add(row.accountId));
       }

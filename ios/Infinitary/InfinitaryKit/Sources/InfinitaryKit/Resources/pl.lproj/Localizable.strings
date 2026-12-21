@@ -2266,6 +2266,8 @@
 "feedDiskLow" = "Mało miejsca na dysku · %1$@";
 "feedDiskWriterPaused" = "Zapauzowano %1$@: mało miejsca na dysku";
 "feedDropped" = "Porzucone: %1$@";
+"feedFableChosen" = "%1$@ now serves Fable, and your other Claude accounts serve every other model.";
+"feedFableSwapped" = "Fable moved to %1$@ for this week, and %2$@ now serves every other model.";
 "feedFailed" = "Niepowodzenie: %1$@";
 "feedFileSettingsApplied" = "Projekt %2$@ · używa teraz ustawień z pliku .infinitary/settings.json w wersji %1$@.";
 "feedFileSettingsCleared" = "Projekt %2$@ · plik .infinitary/settings.json w wersji %1$@ niczego już nie ustawia, więc znów obowiązują zapisane ustawienia samego projektu.";
@@ -6051,6 +6053,13 @@
 "settingsDevicesWorkRemovalUnfinished" = "Jego praca nie może się jeszcze uruchomić: wcześniejsze usuwanie na komputerze %1$@ jeszcze się nie zakończyło.";
 "settingsDevicesWorkStarting" = "Jego praca na komputerze %1$@ właśnie się uruchamia.";
 "settingsDevicesWorksOnce" = "działa raz · zostało %1$@";
+"settingsFableChooseLabel" = "Serves Fable";
+"settingsFableDescription" = "With two Claude accounts or more, one of them serves only Fable until its own Fable allowance is spent, and the others serve every other model. Each week Fable moves to the next account.";
+"settingsFableHolds" = "%1$@ serves Fable. Fable moves to the next account on %2$@.";
+"settingsFableNeedsTwo" = "Waits for a second Claude account.";
+"settingsFableNotChosen" = "Not chosen yet";
+"settingsFableSwapNow" = "Swap now";
+"settingsFableTitle" = "Fable account";
 "settingsFirstMatesLabel" = "Twoi pierwsi oficerowie";
 "settingsFirstMatesListedAsWork" = "Pierwszy oficer na komputerze %1$@ ma ten komputer na liście wykonujących pracę; żadna praca tu nie działa";
 "settingsFirstMatesRunsWork" = "Ten komputer przyjmuje dla niego pracę";

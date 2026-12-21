@@ -2266,6 +2266,8 @@
 "feedDiskLow" = "디스크 공간 부족 · %1$@";
 "feedDiskWriterPaused" = "%1$@ 일시 정지: 디스크 공간 부족";
 "feedDropped" = "중단함: %1$@";
+"feedFableChosen" = "%1$@ now serves Fable, and your other Claude accounts serve every other model.";
+"feedFableSwapped" = "Fable moved to %1$@ for this week, and %2$@ now serves every other model.";
 "feedFailed" = "실패: %1$@";
 "feedFileSettingsApplied" = "프로젝트 %2$@ · 이제 %1$@ 시점의 .infinitary/settings.json 설정을 사용합니다.";
 "feedFileSettingsCleared" = "프로젝트 %2$@ · %1$@ 시점의 .infinitary/settings.json이 아무것도 설정하지 않으므로 프로젝트에 저장된 설정이 다시 적용됩니다.";
@@ -6051,6 +6053,13 @@
 "settingsDevicesWorkRemovalUnfinished" = "아직 작업을 시작할 수 없어요. %1$@에서 이전 제거가 끝나지 않았어요.";
 "settingsDevicesWorkStarting" = "%1$@의 작업을 시작하고 있어요.";
 "settingsDevicesWorksOnce" = "한 번만 사용 가능 · %1$@ 남음";
+"settingsFableChooseLabel" = "Serves Fable";
+"settingsFableDescription" = "With two Claude accounts or more, one of them serves only Fable until its own Fable allowance is spent, and the others serve every other model. Each week Fable moves to the next account.";
+"settingsFableHolds" = "%1$@ serves Fable. Fable moves to the next account on %2$@.";
+"settingsFableNeedsTwo" = "Waits for a second Claude account.";
+"settingsFableNotChosen" = "Not chosen yet";
+"settingsFableSwapNow" = "Swap now";
+"settingsFableTitle" = "Fable account";
 "settingsFirstMatesLabel" = "내 일등항해사";
 "settingsFirstMatesListedAsWork" = "%1$@은(는) 이 컴퓨터를 작업을 실행하는 컴퓨터로 표시하지만, 여기서는 아무 작업도 실행되지 않아요";
 "settingsFirstMatesRunsWork" = "이 컴퓨터가 작업을 맡아요";

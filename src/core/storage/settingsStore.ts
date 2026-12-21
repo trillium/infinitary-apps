@@ -43,6 +43,11 @@ import {
   type DictationSettings,
   dictationSettingsSchema,
 } from "@shared/dictation";
+import {
+  FABLE_ACCOUNT_DEFAULT,
+  type FableAccountSetting,
+  fableAccountSettingSchema,
+} from "@shared/fableAccount";
 import { EMPTY_FIRST_RUN, type FirstRunRecord, firstRunRecordSchema } from "@shared/firstRun";
 import { fontChoicesSchema } from "@shared/fonts";
 import { DEFAULT_HATS, type HatsSettings, hatsSettingsSchema } from "@shared/hats";
@@ -383,6 +388,20 @@ export class SettingsStore {
 
   setRecommendationTool(setting: RecommendationToolSetting): void {
     this.set("recommendation-tool", recommendationToolSchema.parse(setting));
+  }
+
+  /**
+   * The Fable account (docs/use-when.md, "The Fable account"): on or off,
+   * the login that holds Fable and since when. No row, or one that does not
+   * parse, reads as on with no login chosen.
+   */
+  fableAccount(): FableAccountSetting {
+    const parsed = fableAccountSettingSchema.safeParse(this.get("fable-account"));
+    return parsed.success ? parsed.data : FABLE_ACCOUNT_DEFAULT;
+  }
+
+  setFableAccount(setting: FableAccountSetting): void {
+    this.set("fable-account", fableAccountSettingSchema.parse(setting));
   }
 
   /**

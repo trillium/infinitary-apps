@@ -2362,6 +2362,8 @@ public enum PhoneMessages {
     public static func `feedDiskLow`(`computer`: String) -> String { PhoneWords.format("feedDiskLow", [`computer`]) }
     public static func `feedDiskWriterPaused`(`program`: String) -> String { PhoneWords.format("feedDiskWriterPaused", [`program`]) }
     public static func `feedDropped`(`sentence`: String) -> String { PhoneWords.format("feedDropped", [`sentence`]) }
+    public static func `feedFableChosen`(`account`: String) -> String { PhoneWords.format("feedFableChosen", [`account`]) }
+    public static func `feedFableSwapped`(`account`: String, `previous`: String) -> String { PhoneWords.format("feedFableSwapped", [`account`, `previous`]) }
     public static func `feedFailed`(`problem`: String) -> String { PhoneWords.format("feedFailed", [`problem`]) }
     public static func `feedFileSettingsApplied`(`commit`: String, `name`: String) -> String { PhoneWords.format("feedFileSettingsApplied", [`commit`, `name`]) }
     public static func `feedFileSettingsCleared`(`commit`: String, `name`: String) -> String { PhoneWords.format("feedFileSettingsCleared", [`commit`, `name`]) }
@@ -6284,6 +6286,13 @@ public enum PhoneMessages {
     public static func `settingsDevicesWorkRemovalUnfinished`(`device`: String) -> String { PhoneWords.format("settingsDevicesWorkRemovalUnfinished", [`device`]) }
     public static func `settingsDevicesWorkStarting`(`device`: String) -> String { PhoneWords.format("settingsDevicesWorkStarting", [`device`]) }
     public static func `settingsDevicesWorksOnce`(`left`: String) -> String { PhoneWords.format("settingsDevicesWorksOnce", [`left`]) }
+    public static func `settingsFableChooseLabel`() -> String { PhoneWords.format("settingsFableChooseLabel", []) }
+    public static func `settingsFableDescription`() -> String { PhoneWords.format("settingsFableDescription", []) }
+    public static func `settingsFableHolds`(`account`: String, `when`: String) -> String { PhoneWords.format("settingsFableHolds", [`account`, `when`]) }
+    public static func `settingsFableNeedsTwo`() -> String { PhoneWords.format("settingsFableNeedsTwo", []) }
+    public static func `settingsFableNotChosen`() -> String { PhoneWords.format("settingsFableNotChosen", []) }
+    public static func `settingsFableSwapNow`() -> String { PhoneWords.format("settingsFableSwapNow", []) }
+    public static func `settingsFableTitle`() -> String { PhoneWords.format("settingsFableTitle", []) }
     public static func `settingsFirstMatesLabel`() -> String { PhoneWords.format("settingsFirstMatesLabel", []) }
     public static func `settingsFirstMatesListedAsWork`(`name`: String) -> String { PhoneWords.format("settingsFirstMatesListedAsWork", [`name`]) }
     public static func `settingsFirstMatesRunsWork`() -> String { PhoneWords.format("settingsFirstMatesRunsWork", []) }
@@ -11624,6 +11633,8 @@ extension PhoneWords {
         "feedDiskLow": ["computer"],
         "feedDiskWriterPaused": ["program"],
         "feedDropped": ["sentence"],
+        "feedFableChosen": ["account"],
+        "feedFableSwapped": ["account", "previous"],
         "feedFailed": ["problem"],
         "feedFileSettingsApplied": ["commit", "name"],
         "feedFileSettingsCleared": ["commit", "name"],
@@ -15546,6 +15557,13 @@ extension PhoneWords {
         "settingsDevicesWorkRemovalUnfinished": ["device"],
         "settingsDevicesWorkStarting": ["device"],
         "settingsDevicesWorksOnce": ["left"],
+        "settingsFableChooseLabel": [],
+        "settingsFableDescription": [],
+        "settingsFableHolds": ["account", "when"],
+        "settingsFableNeedsTwo": [],
+        "settingsFableNotChosen": [],
+        "settingsFableSwapNow": [],
+        "settingsFableTitle": [],
         "settingsFirstMatesLabel": [],
         "settingsFirstMatesListedAsWork": ["name"],
         "settingsFirstMatesRunsWork": [],

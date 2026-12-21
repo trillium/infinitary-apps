@@ -30,6 +30,7 @@ import {
   customNetworkModeSchema,
 } from "../customApi";
 import { customApiFileViewSchema } from "../customApiFile";
+import { fableAccountChangeSchema, fableAccountViewSchema } from "../fableAccount";
 import {
   commitIdentitySchema,
   forgeBrowserSignInSchema,
@@ -422,6 +423,23 @@ export const signInChannels = {
     reach: "views",
     request: z.tuple([recommendationToolSchema]),
     response: z.strictObject({ ok: z.literal(true) }),
+  },
+  // The Fable account (docs/use-when.md, "The Fable account"): switch it, choose the
+  // Claude login that alone serves Fable, or swap it now; answers the rule as it stands.
+  "inf:accounts:fable": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([fableAccountChangeSchema]),
+    response: fableAccountViewSchema,
+  },
+  // The Fable account as it stands: on or off, the login that serves Fable, its next swap.
+  "inf:accounts:fable:read": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: fableAccountViewSchema,
   },
   // Every account's Use when rule by account key, and when each preference ends.
   "inf:accounts:use-when:read": {

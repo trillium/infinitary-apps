@@ -114,6 +114,8 @@
   "feedDiskLow": "Disk low · {computer}",
   "feedDiskWriterPaused": "Paused {program}: disk space low",
   "feedDropped": "Dropped: {sentence}",
+  "feedFableChosen": "{account} now serves Fable, and your other Claude accounts serve every other model.",
+  "feedFableSwapped": "Fable moved to {account} for this week, and {previous} now serves every other model.",
   "feedFailed": "Failed: {problem}",
   "feedFileSettingsApplied": "Project {name} · now uses the settings in its .infinitary/settings.json at {commit}.",
   "feedFileSettingsCleared": "Project {name} · its .infinitary/settings.json at {commit} sets nothing now, so the project's own saved settings apply again.",

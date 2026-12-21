@@ -98,6 +98,7 @@ import type { ShellPreferencesService } from "./preferences/shellPreferences";
 import type { AppDataWatch } from "./privacy/appDataWatch";
 import type { ProjectFileRules } from "./projectFiles/projectFileRules";
 import type { QuotaService } from "./quota/quotaService";
+import type { FableAccount } from "./routing/fableAccount";
 import type { ModelSlots } from "./routing/modelSlots";
 import type { Runbooks } from "./runbooks/runbooks";
 import type { RunNote } from "./runNote";
@@ -163,6 +164,8 @@ export type CoreServices = {
    * (`accountKeyOn`), on this Mac and on each computer that runs work.
    */
   useWhenRead: () => { state: UseWhenStates; toolOutcomes: RecommendationOutcomes };
+  /** The Fable account: which Claude login alone serves Fable, and its weekly swap (docs/use-when.md). */
+  fable: FableAccount;
   flagship: Flagship;
   scheduler: Scheduler;
   /** Rules from each repository's own files (docs/project-files.md). */

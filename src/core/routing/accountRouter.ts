@@ -10,8 +10,9 @@ import {
   type UseWhenVerdict,
   type WorkKind,
 } from "@shared/accountUseWhen";
-import { isOneActiveProvider } from "@shared/providers";
-import type { QuotaSnapshotView } from "@shared/quota";
+import { fableAllows, fableWindowSpent, isFableModel } from "@shared/fableAccount";
+import { CLAUDE_PROVIDER_ID, isOneActiveProvider } from "@shared/providers";
+import type { QuotaProviderView, QuotaSnapshotView } from "@shared/quota";
 import { compareRunOutRoom } from "@shared/quotaSignals";
 import { RECOMMENDATION_EVERY_MS, type RecommendationAnswer } from "@shared/recommendationTool";
 import {
@@ -70,6 +71,13 @@ export type AccountPool = {
    * reading still shows room.
    */
   heldSpent?(accountId: string): boolean;
+  /**
+   * The login the account is signed in as, comparable across computers
+   * (`loginKey`), for the Fable account rule; undefined when unknown.
+   */
+  signedInAs?(accountId: string): string | undefined;
+  /** The models a spent allowance holds on the account now, by id (`ModelHoldBook.standing`). */
+  heldModelIds?(accountId: string): readonly string[];
 };
 
 /**
@@ -149,6 +157,12 @@ export type AccountSelectorOptions = {
    * each read goes to its source.
    */
   readFacts?: <T>(read: () => T) => T;
+  /**
+   * The Claude login that alone serves Fable now (docs/use-when.md, "The
+   * Fable account"), by `loginKey`; undefined while the rule is off or has
+   * fewer than two logins, when every account serves every model it lists.
+   */
+  fable?: () => string | undefined;
 };
 
 export class AccountSelector {
@@ -473,9 +487,12 @@ export class AccountSelector {
   ruleWaitUntil(taskId: string | undefined): number | undefined {
     const who = this.whoFor(taskId, true);
     const untils: (number | undefined)[] = [];
-    for (const account of this.ruleOpen(taskId)) {
+    const open = this.ruleOpen(taskId);
+    for (const account of open.accounts) {
       const verdict = this.ruleVerdict(account.id, who);
       if (!verdict.ok) untils.push(verdict.until);
+      // The Fable account moves with its week or a spent allowance, never a clock read here.
+      else if (!this.fableAllows(account.id, open.provider, open.model)) untils.push(undefined);
     }
     if (untils.length === 0 || untils.some((until) => until === undefined)) return undefined;
     return Math.min(...(untils as number[]));
@@ -487,27 +504,44 @@ export class AccountSelector {
    * those the task's newest routing named; a task with none reads every
    * provider's.
    */
-  private ruleOpen(taskId: string | undefined): { id: string }[] {
+  private ruleOpen(taskId: string | undefined): {
+    accounts: { id: string }[];
+    provider: string;
+    model?: string;
+  } {
     const project = this.projectOf(taskId);
     const latest = taskId ? this.options.decisions.latestRouting(taskId) : undefined;
     const provider = latest?.provider ?? undefined;
     const listed = (provider ? this.options.pool.list(provider) : this.options.pool.list()).filter(
       (account) => this.servingButSpent(account.id) && this.allows(account.id, project),
     );
-    return provider && latest?.model
-      ? this.offering(listed, provider, latest.model, this.modelLists(undefined))
-      : listed;
+    if (!provider) return { accounts: listed, provider: "" };
+    return latest?.model
+      ? {
+          accounts: this.offering(listed, provider, latest.model, this.modelLists(undefined)),
+          provider,
+          model: latest.model,
+        }
+      : { accounts: listed, provider };
   }
 
   /**
    * Whether the rules alone hold the task: some account that is on, serves
    * and that Use on allows exists, and every such account is skipped by its
-   * rule. Names when the rules next allow it, as `ruleWaitUntil`.
+   * rule or the Fable account rule. Names when the rules next allow it, as
+   * `ruleWaitUntil`.
    */
   ruleHold(taskId: string | undefined): { until?: number } | undefined {
     const who = this.whoFor(taskId, true);
     const open = this.ruleOpen(taskId);
-    if (open.length === 0 || open.some((account) => this.ruleVerdict(account.id, who).ok))
+    if (
+      open.accounts.length === 0 ||
+      open.accounts.some(
+        (account) =>
+          this.ruleVerdict(account.id, who).ok &&
+          this.fableAllows(account.id, open.provider, open.model),
+      )
+    )
       return undefined;
     const until = this.ruleWaitUntil(taskId);
     return until === undefined ? {} : { until };
@@ -516,6 +550,57 @@ export class AccountSelector {
   /** Whether the account's rule lets it serve the task's work now (`ruleVerdict`). */
   ruleAllows(accountId: string, taskId?: string): boolean {
     return this.ruleVerdict(accountId, this.whoFor(taskId, true)).ok;
+  }
+
+  /**
+   * Whether the Fable account rule lets the account go on serving the
+   * model the task's newest routing named (`fableAllows`), so a running
+   * conversation lets go at its next turn once the Fable login moves.
+   */
+  fableAllowsTask(accountId: string, taskId: string): boolean {
+    const latest = this.options.decisions.latestRouting(taskId);
+    if (!latest?.provider || !latest.model) return true;
+    return this.fableAllows(accountId, latest.provider, latest.model);
+  }
+
+  /**
+   * Whether the Fable account rule lets the account serve `model` of
+   * `piProviderId` (docs/use-when.md, "The Fable account"): while a login
+   * holds Fable, a Claude model of Fable runs only on accounts signed in as
+   * it, and every other Claude model only on the others, or on it too once
+   * its own Fable allowance is spent. Any other provider, a pick that names
+   * no model, and the first mate's own work, which is the captain's pick,
+   * are never read.
+   */
+  fableAllows(
+    accountId: string,
+    piProviderId: string,
+    model: string | undefined,
+    who: Who = { kind: "crew" },
+    readings?: readonly QuotaProviderView[],
+  ): boolean {
+    if (model === undefined || piProviderId !== CLAUDE_PROVIDER_ID || who.kind === "firstmate")
+      return true;
+    const holder = this.options.fable?.();
+    if (!holder) return true;
+    const login = this.options.pool.signedInAs?.(accountId);
+    // Only the holder's own Fable allowance is read, and only for a model that is not Fable.
+    const spent = login === holder && !isFableModel(model) && this.fableSpent(accountId, readings);
+    return fableAllows(holder, login, model, spent);
+  }
+
+  /**
+   * Whether the account's own Fable allowance is spent: a spent allowance
+   * holds a Fable model on it, or its reading's own Fable window is spent
+   * with its reset still ahead.
+   */
+  private fableSpent(accountId: string, readings?: readonly QuotaProviderView[]): boolean {
+    if (this.options.pool.heldModelIds?.(accountId).some(isFableModel)) return true;
+    const quotaId = allowanceRowProviderOf(CLAUDE_PROVIDER_ID);
+    const row = (readings ?? this.options.quota.latest()?.providers)?.find(
+      (reading) => reading.accountId === accountId && reading.provider === quotaId,
+    );
+    return row !== undefined && fableWindowSpent(row.windows, this.options.now?.() ?? Date.now());
   }
 
   /**
@@ -548,8 +633,11 @@ export class AccountSelector {
           rows
             .filter((row) => row.accountId === account.id)
             .map((row) => [row.provider, spentScopes(row, now)]),
+          pool.signedInAs?.(account.id) ?? null,
+          account.providerId === CLAUDE_PROVIDER_ID ? this.fableSpent(account.id) : null,
         ]),
       this.options.accountModels?.() ?? null,
+      this.options.fable?.() ?? null,
     ]);
   }
 
@@ -773,8 +861,15 @@ export class AccountSelector {
     // allowed one with the most, so it reads as spent and the task waits.
     // Undefined would rank it by the provider's whole reading, a left-out
     // account's room among it.
+    // So does the Fable account rule: a model it keeps on accounts that are spent
+    // is ranked by them, never by the room of an account it keeps the model off.
     const all = this.options.pool.list(piProviderId);
-    if (all.every((account) => this.allows(account.id, project))) return undefined;
+    const fableNarrows = all.some(
+      (account) =>
+        account.enabled &&
+        !this.fableAllows(account.id, piProviderId, model, undefined, placed?.readings),
+    );
+    if (all.every((account) => this.allows(account.id, project)) && !fableNarrows) return undefined;
     return this.candidatesFor(piProviderId, model, placed, project, this.whoFor(taskId, true))
       .filter((row) => row.enabled && !row.useWhen && !passing?.includes(row.accountId))
       .sort(compareRunOutRoom)[0]?.accountId;
@@ -823,13 +918,18 @@ export class AccountSelector {
     if (all.length === 0) return true;
     const lists = model ? this.modelLists(placed) : undefined;
     const who = this.whoFor(taskId, true);
-    const serving = this.offering(all, piProviderId, model, lists).filter((account) =>
-      this.servingButSpent(account.id),
+    const serving = (accounts: typeof all) =>
+      this.offering(accounts, piProviderId, model, lists).filter((account) =>
+        this.servingButSpent(account.id),
+      );
+    if (serving(all).length === 0) return true;
+    // The Fable account rule is one of the rules: the accounts it keeps off the model never serve it.
+    const ruled = serving(
+      all.filter((account) =>
+        this.fableAllows(account.id, piProviderId, model, who, placed?.readings),
+      ),
     );
-    return (
-      serving.length === 0 ||
-      serving.some((account) => this.ruleVerdict(account.id, who, placed).ok)
-    );
+    return ruled.some((account) => this.ruleVerdict(account.id, who, placed).ok);
   }
 
   /** Whether the account's Use on allows `project` (`usedOn`). */
@@ -1147,10 +1247,12 @@ export class AccountSelector {
     const data = placed;
     const lists = model ? this.modelLists(placed) : undefined;
     // Use on comes first: an account the project may not use never stands
-    // in for, or is stood in for by, one it may.
+    // in for, or is stood in for by, one it may. The Fable account rule
+    // comes with it, so an account it keeps off the model never stands in either.
     const accounts = this.options.pool
       .list(piProviderId)
-      .filter((account) => anyProject || this.allows(account.id, project));
+      .filter((account) => anyProject || this.allows(account.id, project))
+      .filter((account) => this.fableAllows(account.id, piProviderId, model, who, rows));
     return this.offering(accounts, piProviderId, model, lists).map((account) => {
       const row = rows?.find(
         (provider) => provider.accountId === account.id && provider.provider === quotaId,

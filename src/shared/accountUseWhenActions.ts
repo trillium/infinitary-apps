@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { accountUseWhenSchema } from "./accountUseWhen";
 import type { ActionLine } from "./actions";
+import { fableAccountChangeSchema } from "./fableAccount";
 import { modelUseWhenSchema } from "./modelUseWhen";
 import { withOptional } from "./withOptional";
 
@@ -48,5 +49,41 @@ export const accountUseWhenLines = {
     trailOf: ([key, rule]) => ({ key, rule }),
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `${v.key} used ${v.rule === null ? "always" : "by its rule"}`,
+  },
+  "fable-account": {
+    area: "intelligence",
+    tier: "asked",
+    change: "inf:accounts:fable",
+    current: "inf:accounts:fable:read",
+    value: z.strictObject({ change: fableAccountChangeSchema }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Set the Fable account, which keeps Fable on one Claude login while every other Claude login builds, and swaps that login each week. change is {on: true|false} for its switch, {login} to give Fable to one of the value's logins from now, or {swap: true} to pass it to the next login now. The value names the login holding Fable (holder), every Claude login (logins) and when it next swaps (nextSwapAt, ms).",
+    toRequest: (v) => [v.change],
+    readValue: (c) => {
+      const view = (c ?? {}) as {
+        on?: boolean;
+        holder?: string;
+        nextSwapAt?: number;
+        logins?: string[];
+      };
+      return {
+        on: view.on === true,
+        ...(view.holder ? { holder: view.holder } : {}),
+        ...(view.nextSwapAt !== undefined ? { nextSwapAt: view.nextSwapAt } : {}),
+        logins: view.logins ?? [],
+      };
+    },
+    // The answer is the rule as it stands after the change, which names the login holding Fable.
+    trailOf: ([change], result) => {
+      const { on, holder } = (result ?? {}) as { on?: boolean; holder?: string };
+      return { change, on: on === true, ...(holder ? { holder } : {}) };
+    },
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) =>
+      v.on === false
+        ? "the Fable account is off"
+        : v.holder
+          ? `${String(v.holder)} holds Fable`
+          : "the Fable account is on and waits for a second Claude login",
   },
 } satisfies Record<string, ActionLine>;

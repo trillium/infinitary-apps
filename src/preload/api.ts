@@ -1079,6 +1079,9 @@ export function createApi(
         readableRequest("inf:accounts:recommendation-tool", () =>
           invoke("inf:accounts:recommendation-tool", setting),
         ),
+      fable: () => invoke("inf:accounts:fable:read"),
+      setFable: (change) =>
+        readableRequest("inf:accounts:fable", () => invoke("inf:accounts:fable", change)),
       keepGoing: (accountId, on, deviceId) =>
         readableRequest("inf:accounts:keep-going", () =>
           deviceId

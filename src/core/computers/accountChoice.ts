@@ -1,6 +1,7 @@
 import { type AccountView, standingCutOff } from "@shared/accounts";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { CLAUDE_CLIENT_MISSING_TEXT, CLIENT_MISSING, CLIENT_OUTDATED } from "@shared/claudeClient";
+import { loginKey } from "@shared/fableAccount";
 import { backendForProvider } from "@shared/providers";
 import type { ComputerSignIns } from "@shared/signIns";
 import { CUT_OFF_REFUSED, CUT_OFF_SIGNED_OUT } from "../accounts/credentialHealth";
@@ -106,6 +107,20 @@ export function reportedAccountPool(
       const account = row(accountId);
       return account !== undefined && standingCutOff(account, now())?.class === "no_headroom";
     },
+    signedInAs: (accountId) => {
+      const account = row(accountId);
+      return account
+        ? loginKey({
+            identity: account.identity,
+            tokenLogin: account.tokenLogin?.login,
+            label: account.label,
+          })
+        : undefined;
+    },
+    heldModelIds: (accountId) =>
+      (row(accountId)?.modelHolds ?? [])
+        .filter((hold) => hold.resetsAt > now())
+        .map((hold) => hold.model),
     markSelected: (accountId) => marks.mark(accountKeyOn(deviceId, accountId)),
     limitedToSync: (accountId) => row(accountId)?.useOn,
     quota: { latest: () => readingNow(facts()?.quota, now()) },
@@ -187,6 +202,8 @@ export type AccountSelectorsOptions = {
    * is narrowed once per run of reads, not once per account lookup.
    */
   readFacts?: AccountSelectorOptions["readFacts"];
+  /** The Fable login, kept at the home by login: every computer's accounts read the same one. */
+  fable?: AccountSelectorOptions["fable"];
 };
 
 /**
@@ -266,6 +283,7 @@ export class AccountSelectors {
           }
         : {}),
       ...(this.options.readFacts ? { readFacts: this.options.readFacts } : {}),
+      ...(this.options.fable ? { fable: this.options.fable } : {}),
     });
   }
 }
@@ -312,9 +330,9 @@ export function selectorsAttachment(
       selectors.at(deviceId ?? null).activeAccount(providerId),
     rulesAllowTask: (accountKey, taskId) => {
       const there = parseAccountKey(accountKey);
-      return selectors
-        .at(there?.deviceId ?? null)
-        .ruleAllows(there?.accountId ?? accountKey, taskId);
+      const selector = selectors.at(there?.deviceId ?? null);
+      const accountId = there?.accountId ?? accountKey;
+      return selector.ruleAllows(accountId, taskId) && selector.fableAllowsTask(accountId, taskId);
     },
     ruleHold: (taskId, deviceId) => selectors.at(deviceId ?? null).ruleHold(taskId),
     signInHold: (deviceId) => selectors.signInHold(deviceId ?? null),
@@ -345,6 +363,7 @@ export function choiceThere(
   return {
     serves: (account) => selector.offers(account.id, taskId),
     heldSpent: (account) => selector.heldOnlySpent(account.id, taskId),
+    servesModel: (account, provider, model) => selector.fableAllows(account.id, provider, model),
     account: (provider, model) =>
       selector.crewAccount(provider, model, undefined, taskId, passed(provider, model)),
   };
@@ -369,9 +388,11 @@ export function limitsThere(
 ): Pick<RoutingPool, "leftOut" | "ruledOut" | "ruleUntil"> {
   const keys = new Set(kept.map((model) => `${model.provider}/${model.id}`));
   const notKept = (model: PiModelRef) => !keys.has(`${model.provider}/${model.id}`);
+  // The Fable account rule is one of the rules, so a model it alone keeps out is ruled out, never left out.
   const leftOut = (
     poolOf({
       serves: (account) => selector.serving(account.id) && selector.ruleAllows(account.id, taskId),
+      servesModel: (account, provider, model) => selector.fableAllows(account.id, provider, model),
       account: () => undefined,
     })?.available ?? []
   ).filter(notKept);

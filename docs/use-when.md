@@ -63,6 +63,34 @@ A row's tag and Why this account read the last answer however old (`AccountSelec
 The setting reads in Settings as the Recommendation tool row (`RecommendationToolRow.tsx`): a select of None, An address or A command, the field, the Allow a plain http address switch, the line saying why a saved value is not used, and Save; Enter in a field saves, and every control is native, so each works from the keyboard.
 Only the home's own picks ask: a computer that runs work picks through the home's selectors, and the helper's own pick (`src/core/helper/conversations.ts`) reads no Use when rule either.
 
+## The Fable account
+
+With two Claude logins or more, one login serves Fable and the others serve every other Claude model, and each week Fable moves to the next login, so Fable work and builds on other models draw on separate allowances.
+The setting is kept at the home in the settings row `fable-account` (`SettingsStore.fableAccount`, shape and pure rule `src/shared/fableAccount.ts`): `on`, true by default, the `login` that holds Fable and `since`, when it took Fable.
+The logins are every Claude account that is on, on this Mac and on each computer that runs work, by the login it is signed in as (`loginKey`: its identity, else its setup token's login, else its label, lowercased), so one login signed in on two computers counts once.
+The rule holds while it is on, two logins or more are signed in and the saved login is among them (`fableHolder`); otherwise every account serves every model it lists.
+
+While it holds, a pick for a Fable model (a model whose id has the word `fable`, `isFableModel`) takes only the accounts signed in as the holder, and a pick for any other Claude model takes only the others (`fableAllows`).
+Once the holder's own Fable allowance is spent, a Fable-scoped window at 0% with its reset still ahead or a standing model hold on a Fable model (`AccountSelector.fableSpent`), the holder serves the other models too.
+Fable itself stays on the holder while it is spent, so a Fable task waits for the holder's reset rather than spending another login's Fable allowance.
+The first mate's own work, a pick that names no model (a switch card's offer, a decision model's pick) and every other provider are never narrowed.
+
+The pick reads it beside Use on (`AccountSelector.fableAllows`): `candidatesFor` leaves out the accounts it keeps off the model, so no stand-in crosses it; `servesRules` counts it as a rule, so a model no allowed account serves is passed over as `ruledOut` and the task waits ("When nothing is allowed"); `ruleHold` and `ruleWaitUntil` say that wait without a clock; and the run-out fallback ranks a spent holder by its own reading (`crewAccount`).
+On a computer that runs work the pool's levels leave such a model out the same way (`PoolChoice.servesModel`, `computerPool` and `actualComputerPool`).
+A running conversation whose account the rule stops allowing lets go at its next turn (`fableAllowsTask`, read by `selectorsAttachment.rulesAllowTask`).
+`AccountSelector.servingState` includes each account's login, whether its Fable allowance is spent and the holder, so a waiting task tries again once Fable moves or the holder's allowance resets.
+
+A clock step once a minute keeps it (`createFableAccount` and `registerFableSwap`, `src/core/routing/fableAccount.ts`; `fableTick`).
+With no saved login it gives Fable to the login with the most Fable allowance left, an unread one counting least and a tie going to the first login in sorted order, and saves `since` as now.
+Once a whole week has passed since `since`, it moves Fable to the next login in sorted order and moves `since` forward by whole weeks, so the swap keeps its weekday and hour.
+A saved login that no computer reports now, such as one on a computer that has not reported since a restart, keeps its week while the rule does not hold, and the step chooses again at the week's end.
+Each choice and swap writes a feed line naming the login that now serves Fable (`feedFableChosen`, `feedFableSwapped`).
+
+`inf:accounts:fable` takes one change: `{ on }`, `{ login }`, which gives Fable to that login now and starts its week again, or `{ swap: true }`, which moves Fable to the next login now and starts its week again; a login no Claude account is signed in as is refused with the logins there are.
+`inf:accounts:fable:read` answers whether it is on, the holder, when Fable moves next and the logins; the first mate reaches both as the asked action `fable-account`.
+Settings, Intelligence, Subscriptions draws it as the Fable account row (`FableAccountRow.tsx`): a switch, a line naming the login that serves Fable and when Fable moves next, a Serves Fable select of the logins and Swap now; every control is native, so each works from the keyboard.
+The phone shows nothing of it.
+
 ## What a pick records
 
 Each pick records which rule skipped each account: a `skipped <label>: its Use when rule (<condition>)` reason and the status `skipped: use when (<condition>)` on the account's candidate fact.

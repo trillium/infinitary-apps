@@ -2723,6 +2723,8 @@
     <string name="feedDiskLow">Peu d’espace disque · %1$s</string>
     <string name="feedDiskWriterPaused">%1$s en pause : espace disque faible</string>
     <string name="feedDropped">Écartée : %1$s</string>
+    <string name="feedFableChosen">%1$s now serves Fable, and your other Claude accounts serve every other model.</string>
+    <string name="feedFableSwapped">Fable moved to %1$s for this week, and %2$s now serves every other model.</string>
     <string name="feedFailed">Échec : %1$s</string>
     <string name="feedFileSettingsApplied">Projet %2$s · utilise désormais les réglages de son .infinitary/settings.json à %1$s.</string>
     <string name="feedFileSettingsCleared">Projet %2$s · son .infinitary/settings.json à %1$s ne fixe plus rien, donc les réglages enregistrés du projet s’appliquent à nouveau.</string>
@@ -7192,6 +7194,13 @@
     <string name="settingsDevicesWorkRemovalUnfinished">Son travail ne peut pas encore démarrer : un retrait précédent sur %1$s n’est pas terminé.</string>
     <string name="settingsDevicesWorkStarting">Son travail sur %1$s démarre.</string>
     <string name="settingsDevicesWorksOnce">fonctionne une fois · reste %1$s</string>
+    <string name="settingsFableChooseLabel">Serves Fable</string>
+    <string name="settingsFableDescription">With two Claude accounts or more, one of them serves only Fable until its own Fable allowance is spent, and the others serve every other model. Each week Fable moves to the next account.</string>
+    <string name="settingsFableHolds">%1$s serves Fable. Fable moves to the next account on %2$s.</string>
+    <string name="settingsFableNeedsTwo">Waits for a second Claude account.</string>
+    <string name="settingsFableNotChosen">Not chosen yet</string>
+    <string name="settingsFableSwapNow">Swap now</string>
+    <string name="settingsFableTitle">Fable account</string>
     <string name="settingsFirstMatesLabel">Vos seconds</string>
     <string name="settingsFirstMatesListedAsWork">%1$s indique que cet ordinateur exécute du travail ; aucun ne tourne ici</string>
     <string name="settingsFirstMatesRunsWork">Cet ordinateur prend du travail pour lui</string>

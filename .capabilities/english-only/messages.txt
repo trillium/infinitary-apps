@@ -169,6 +169,8 @@ feedConnectorEverythingOff
 feedConnectorGave
 feedConnectorGaveTook
 feedConnectorTook
+feedFableChosen
+feedFableSwapped
 feedHeavyRunWaited
 feedModelFreeLimitSpent
 feedProviderRefusedSignIn
@@ -507,6 +509,13 @@ settingsDevicesTokenProvider
 settingsDevicesTokenTitle
 settingsDevicesTokenUnavailable
 settingsDevicesTokenUpdate
+settingsFableChooseLabel
+settingsFableDescription
+settingsFableHolds
+settingsFableNeedsTwo
+settingsFableNotChosen
+settingsFableSwapNow
+settingsFableTitle
 settingsForgeCommitIdentitySummary
 settingsGeneralWebView
 settingsGeneralWebViewBeside

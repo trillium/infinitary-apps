@@ -1,5 +1,6 @@
 import type { UseWhenStates } from "@shared/accountUseWhen";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import type { Said } from "@shared/i18n/said";
 import { backendForProvider, CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { servedModelKey, servedProviderOf } from "@shared/quota";
 import type { RecommendationOutcomes } from "@shared/recommendationTool";
@@ -24,6 +25,7 @@ import type { SettingsStore } from "../storage/settingsStore";
 import type { AccountSelector, AccountSelectorOptions } from "./accountRouter";
 import { accountUseWhenSource } from "./accountUseWhenSource";
 import { computerBoardModels, computerServedSpeed } from "./computerPool";
+import { createFableAccount, type FableAccount } from "./fableAccount";
 import { vaultHeldModels } from "./heldModels";
 import { ModelRules } from "./modelRules";
 import { ModelSlots } from "./modelSlots";
@@ -63,6 +65,8 @@ export type HomeRouting = {
   attachComputerSignIns: (signIns: Pick<DeviceSignIns, "view" | "lastSaid">) => void;
   /** What the window's Use when read answers: each account's state on this Mac and every computer, by account key, and how the tool's last answer for each provider went. */
   useWhenRead: () => { state: UseWhenStates; toolOutcomes: RecommendationOutcomes };
+  /** The Fable account: which Claude login alone serves Fable, and its weekly swap. */
+  fable: FableAccount;
 };
 
 export function startHomeRouting(options: {
@@ -96,6 +100,8 @@ export function startHomeRouting(options: {
   openProjects?: OpenProjects;
   /** Which tasks' conversations hold words from outside (`Router` option `outsideRead`). */
   outsideRead?: (taskId: string) => boolean;
+  /** A feed line the Fable account's clock says when its login moves. */
+  fableNote?: (fact: Said) => void;
 }): HomeRouting {
   const { servedStarters, settings, vault, served, auth, quota, placedWork, ledger, ticker } =
     options;
@@ -256,6 +262,17 @@ export function startHomeRouting(options: {
     options.tasks,
     options.accountOf,
   );
+  const fable = createFableAccount({
+    settings,
+    home: {
+      list: () => vault.list(),
+      signedInAs: (accountId) => vault.signedInAs(accountId),
+      readings: () => quota.latest()?.providers ?? [],
+    },
+    computers: () => computerSignIns.view?.() ?? [],
+    now: ticker.now,
+    note: (fact) => options.fableNote?.(fact),
+  });
   const recommendation = new RecommendationTool({
     setting: () => settings.recommendationTool(),
     now: ticker.now,
@@ -279,6 +296,7 @@ export function startHomeRouting(options: {
     recommendation,
     now: ticker.now,
     ...(options.readFacts ? { readFacts: options.readFacts } : {}),
+    fable: () => fable.holder(),
   });
   const accounts = selectors.at(null);
   const router = new Router({
@@ -329,6 +347,7 @@ export function startHomeRouting(options: {
     selectors,
     router,
     useWhenRead: () => ({ state: ruleStates(), toolOutcomes: recommendation.outcomes() }),
+    fable,
     attachComputerSignIns: (signIns) => {
       computerSignIns.view = () => signIns.view();
       computerSignIns.lastSaid = (deviceId) => signIns.lastSaid(deviceId);

@@ -2543,6 +2543,8 @@
     <string name="feedDiskLow">磁盘空间不足 · %1$s</string>
     <string name="feedDiskWriterPaused">已暂停 %1$s：磁盘空间不足</string>
     <string name="feedDropped">已放弃：%1$s</string>
+    <string name="feedFableChosen">%1$s now serves Fable, and your other Claude accounts serve every other model.</string>
+    <string name="feedFableSwapped">Fable moved to %1$s for this week, and %2$s now serves every other model.</string>
     <string name="feedFailed">失败：%1$s</string>
     <string name="feedFileSettingsApplied">项目 %2$s · 现在使用 %1$s 处其 .infinitary/settings.json 中的设置。</string>
     <string name="feedFileSettingsCleared">项目 %2$s · 其 %1$s 处的 .infinitary/settings.json 不再设置任何内容，因此项目自己保存的设置重新生效。</string>
@@ -6740,6 +6742,13 @@
     <string name="settingsDevicesWorkRemovalUnfinished">它的工作暂时无法开始：%1$s 上之前的一次移除还没有完成。</string>
     <string name="settingsDevicesWorkStarting">%1$s 上的工作正在启动。</string>
     <string name="settingsDevicesWorksOnce">仅可使用一次 · 剩余 %1$s</string>
+    <string name="settingsFableChooseLabel">Serves Fable</string>
+    <string name="settingsFableDescription">With two Claude accounts or more, one of them serves only Fable until its own Fable allowance is spent, and the others serve every other model. Each week Fable moves to the next account.</string>
+    <string name="settingsFableHolds">%1$s serves Fable. Fable moves to the next account on %2$s.</string>
+    <string name="settingsFableNeedsTwo">Waits for a second Claude account.</string>
+    <string name="settingsFableNotChosen">Not chosen yet</string>
+    <string name="settingsFableSwapNow">Swap now</string>
+    <string name="settingsFableTitle">Fable account</string>
     <string name="settingsFirstMatesLabel">你的大副</string>
     <string name="settingsFirstMatesListedAsWork">%1$s 将这台电脑列为运行工作的电脑，但这里没有运行任何工作</string>
     <string name="settingsFirstMatesRunsWork">这台电脑为它接工作</string>

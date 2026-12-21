@@ -2723,6 +2723,8 @@
     <string name="feedDiskLow">Pouco espaço em disco · %1$s</string>
     <string name="feedDiskWriterPaused">%1$s em pausa: pouco espaço em disco</string>
     <string name="feedDropped">Abandonada: %1$s</string>
+    <string name="feedFableChosen">%1$s now serves Fable, and your other Claude accounts serve every other model.</string>
+    <string name="feedFableSwapped">Fable moved to %1$s for this week, and %2$s now serves every other model.</string>
     <string name="feedFailed">Falhou: %1$s</string>
     <string name="feedFileSettingsApplied">Projeto %2$s · agora usa as configurações do seu .infinitary/settings.json em %1$s.</string>
     <string name="feedFileSettingsCleared">Projeto %2$s · seu .infinitary/settings.json em %1$s não define mais nada, então as configurações salvas do projeto voltam a valer.</string>
@@ -7192,6 +7194,13 @@
     <string name="settingsDevicesWorkRemovalUnfinished">O trabalho dele ainda não pode começar: uma remoção anterior em %1$s não terminou.</string>
     <string name="settingsDevicesWorkStarting">O trabalho dele em %1$s está começando.</string>
     <string name="settingsDevicesWorksOnce">funciona uma vez · faltam %1$s</string>
+    <string name="settingsFableChooseLabel">Serves Fable</string>
+    <string name="settingsFableDescription">With two Claude accounts or more, one of them serves only Fable until its own Fable allowance is spent, and the others serve every other model. Each week Fable moves to the next account.</string>
+    <string name="settingsFableHolds">%1$s serves Fable. Fable moves to the next account on %2$s.</string>
+    <string name="settingsFableNeedsTwo">Waits for a second Claude account.</string>
+    <string name="settingsFableNotChosen">Not chosen yet</string>
+    <string name="settingsFableSwapNow">Swap now</string>
+    <string name="settingsFableTitle">Fable account</string>
     <string name="settingsFirstMatesLabel">Seus imediatos</string>
     <string name="settingsFirstMatesListedAsWork">%1$s lista este computador como um que executa trabalho; nenhum é executado aqui</string>
     <string name="settingsFirstMatesRunsWork">Este computador aceita trabalho para ele</string>

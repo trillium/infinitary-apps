@@ -62,6 +62,18 @@ See [A computer that runs work](/your-other-computers/#a-computer-that-runs-work
 Each Claude account must be your own subscription.
 Anthropic's terms don't allow sharing a sign-in, and its plan limits assume ordinary, individual use.
 
+## The Fable account
+
+With two Claude accounts or more, signed in to different Claude logins, one of them serves only Fable and the others serve every other Claude model, so planning on Fable and building on other models spend separate allowances.
+Each week Fable moves to the next account, so each login's weekly Fable allowance takes its turn.
+The **Fable account** row, in **Settings → Intelligence** under the account list, is on by default.
+It names the account that serves Fable and when Fable moves next; **Serves Fable** gives Fable to another account now, and **Swap now** moves it to the next one, and either starts the week again.
+At first, Infinitary gives Fable to the account with the most Fable allowance left.
+Once that account's own Fable allowance runs out, it serves other models too, and Fable work waits for that allowance to come back rather than using another account's.
+A line in your feed says each time Fable moves.
+Accounts signed in to the same Claude login on two computers count as one, and your first mate's own conversation stays on the account you picked for it.
+Turn the row off and every Claude account serves every model again.
+
 ## Your Google AI plan through Antigravity
 
 Antigravity runs your crewmates only, never your first mate.

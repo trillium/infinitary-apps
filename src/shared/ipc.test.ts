@@ -541,6 +541,8 @@ describe("ipc contract", () => {
       "inf:accounts:custom:recheck",
       "inf:accounts:custom:review",
       "inf:accounts:custom:save",
+      "inf:accounts:fable",
+      "inf:accounts:fable:read",
       "inf:accounts:keep-going",
       "inf:accounts:list",
       "inf:accounts:pin",

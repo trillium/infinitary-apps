@@ -2543,6 +2543,8 @@
     <string name="feedDiskLow">Ổ đĩa gần hết dung lượng · %1$s</string>
     <string name="feedDiskWriterPaused">Đã tạm dừng %1$s: ổ đĩa gần hết dung lượng</string>
     <string name="feedDropped">Đã bỏ qua: %1$s</string>
+    <string name="feedFableChosen">%1$s now serves Fable, and your other Claude accounts serve every other model.</string>
+    <string name="feedFableSwapped">Fable moved to %1$s for this week, and %2$s now serves every other model.</string>
     <string name="feedFailed">Không thành công: %1$s</string>
     <string name="feedFileSettingsApplied">Dự án %2$s · hiện đang dùng cài đặt trong tệp .infinitary/settings.json tại %1$s.</string>
     <string name="feedFileSettingsCleared">Dự án %2$s · tệp .infinitary/settings.json tại %1$s hiện không đặt mục nào, nên cài đặt đã lưu của dự án được áp dụng lại.</string>
@@ -6740,6 +6742,13 @@
     <string name="settingsDevicesWorkRemovalUnfinished">Chưa thể khởi chạy công việc: lần gỡ bỏ trước đó trên %1$s chưa hoàn tất.</string>
     <string name="settingsDevicesWorkStarting">Công việc trên %1$s đang khởi chạy.</string>
     <string name="settingsDevicesWorksOnce">dùng một lần · còn %1$s</string>
+    <string name="settingsFableChooseLabel">Serves Fable</string>
+    <string name="settingsFableDescription">With two Claude accounts or more, one of them serves only Fable until its own Fable allowance is spent, and the others serve every other model. Each week Fable moves to the next account.</string>
+    <string name="settingsFableHolds">%1$s serves Fable. Fable moves to the next account on %2$s.</string>
+    <string name="settingsFableNeedsTwo">Waits for a second Claude account.</string>
+    <string name="settingsFableNotChosen">Not chosen yet</string>
+    <string name="settingsFableSwapNow">Swap now</string>
+    <string name="settingsFableTitle">Fable account</string>
     <string name="settingsFirstMatesLabel">Các thuyền phó của bạn</string>
     <string name="settingsFirstMatesListedAsWork">%1$s ghi máy tính này là máy chạy công việc; nhưng không có công việc nào chạy ở đây</string>
     <string name="settingsFirstMatesRunsWork">Máy tính này nhận công việc cho thuyền phó đó</string>

@@ -2266,6 +2266,8 @@
 "feedDiskLow" = "مساحة القرص منخفضة · %1$@";
 "feedDiskWriterPaused" = "تم إيقاف %1$@ مؤقتًا: مساحة القرص منخفضة";
 "feedDropped" = "أُسقطت: %1$@";
+"feedFableChosen" = "%1$@ now serves Fable, and your other Claude accounts serve every other model.";
+"feedFableSwapped" = "Fable moved to %1$@ for this week, and %2$@ now serves every other model.";
 "feedFailed" = "فشل: %1$@";
 "feedFileSettingsApplied" = "المشروع %2$@ · يستخدم الآن الإعدادات في ملفه ‎.infinitary/settings.json‎ عند %1$@.";
 "feedFileSettingsCleared" = "المشروع %2$@ · لم يعد ملفه ‎.infinitary/settings.json‎ عند %1$@ يضبط شيئًا، لذا تعود إعدادات المشروع المحفوظة للتطبيق.";
@@ -6051,6 +6053,13 @@
 "settingsDevicesWorkRemovalUnfinished" = "لا يمكن أن يبدأ عمله بعد: لم تنتهِ إزالة سابقة على %1$@.";
 "settingsDevicesWorkStarting" = "عمله على %1$@ يبدأ الآن.";
 "settingsDevicesWorksOnce" = "يعمل مرة واحدة · متبقٍّ %1$@";
+"settingsFableChooseLabel" = "Serves Fable";
+"settingsFableDescription" = "With two Claude accounts or more, one of them serves only Fable until its own Fable allowance is spent, and the others serve every other model. Each week Fable moves to the next account.";
+"settingsFableHolds" = "%1$@ serves Fable. Fable moves to the next account on %2$@.";
+"settingsFableNeedsTwo" = "Waits for a second Claude account.";
+"settingsFableNotChosen" = "Not chosen yet";
+"settingsFableSwapNow" = "Swap now";
+"settingsFableTitle" = "Fable account";
 "settingsFirstMatesLabel" = "نواب القبطان لديك";
 "settingsFirstMatesListedAsWork" = "يُدرج %1$@ هذا الكمبيوتر كجهاز يشغّل العمل، لكن لا عمل يعمل هنا";
 "settingsFirstMatesRunsWork" = "يأخذ هذا الحاسوب العمل له";

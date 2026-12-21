@@ -1281,6 +1281,7 @@ export type PanelChangeSetting =
   | "device-rename"
   | "device-try-again"
   | "dictation"
+  | "fable-account"
   | "firstmate-account"
   | "firstmate-model"
   | "font"

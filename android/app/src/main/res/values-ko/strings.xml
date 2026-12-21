@@ -2543,6 +2543,8 @@
     <string name="feedDiskLow">디스크 공간 부족 · %1$s</string>
     <string name="feedDiskWriterPaused">%1$s 일시 정지: 디스크 공간 부족</string>
     <string name="feedDropped">중단함: %1$s</string>
+    <string name="feedFableChosen">%1$s now serves Fable, and your other Claude accounts serve every other model.</string>
+    <string name="feedFableSwapped">Fable moved to %1$s for this week, and %2$s now serves every other model.</string>
     <string name="feedFailed">실패: %1$s</string>
     <string name="feedFileSettingsApplied">프로젝트 %2$s · 이제 %1$s 시점의 .infinitary/settings.json 설정을 사용합니다.</string>
     <string name="feedFileSettingsCleared">프로젝트 %2$s · %1$s 시점의 .infinitary/settings.json이 아무것도 설정하지 않으므로 프로젝트에 저장된 설정이 다시 적용됩니다.</string>
@@ -6740,6 +6742,13 @@
     <string name="settingsDevicesWorkRemovalUnfinished">아직 작업을 시작할 수 없어요. %1$s에서 이전 제거가 끝나지 않았어요.</string>
     <string name="settingsDevicesWorkStarting">%1$s의 작업을 시작하고 있어요.</string>
     <string name="settingsDevicesWorksOnce">한 번만 사용 가능 · %1$s 남음</string>
+    <string name="settingsFableChooseLabel">Serves Fable</string>
+    <string name="settingsFableDescription">With two Claude accounts or more, one of them serves only Fable until its own Fable allowance is spent, and the others serve every other model. Each week Fable moves to the next account.</string>
+    <string name="settingsFableHolds">%1$s serves Fable. Fable moves to the next account on %2$s.</string>
+    <string name="settingsFableNeedsTwo">Waits for a second Claude account.</string>
+    <string name="settingsFableNotChosen">Not chosen yet</string>
+    <string name="settingsFableSwapNow">Swap now</string>
+    <string name="settingsFableTitle">Fable account</string>
     <string name="settingsFirstMatesLabel">내 일등항해사</string>
     <string name="settingsFirstMatesListedAsWork">%1$s은(는) 이 컴퓨터를 작업을 실행하는 컴퓨터로 표시하지만, 여기서는 아무 작업도 실행되지 않아요</string>
     <string name="settingsFirstMatesRunsWork">이 컴퓨터가 작업을 맡아요</string>

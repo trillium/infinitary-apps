@@ -60302,68 +60302,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `update, later, cancel, saving, work`;
   }
-  function commandUpdatesNow() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `التحديث الآن`;
-      case "de":
-        return `Jetzt aktualisieren`;
-      case "es":
-        return `Actualizar ahora`;
-      case "fr":
-        return `Mettre à jour maintenant`;
-      case "ja":
-        return `今すぐアップデート`;
-      case "ko":
-        return `지금 업데이트`;
-      case "pt-BR":
-        return `Atualizar agora`;
-      case "ru":
-        return `Обновить сейчас`;
-      case "vi":
-        return `Cập nhật ngay`;
-      case "zh-Hans":
-        return `立即更新`;
-      case "zh-Hant":
-        return `立即更新`;
-      case "en-XA":
-        return `[Ûþðáţé ñöŵ ~~~~]`;
-      case "ar-XB":
-        return `‮Update now‬`;
-    }
-    return `Update now`;
-  }
-  function commandUpdatesNowWords() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تحديث, الآن, إعادة تشغيل, تثبيت`;
-      case "de":
-        return `Update, jetzt, Neustart, installieren`;
-      case "es":
-        return `actualizar, ahora, reiniciar, instalar`;
-      case "fr":
-        return `mise à jour, maintenant, redémarrer, installer`;
-      case "ja":
-        return `アップデート, 今すぐ, 再起動, インストール`;
-      case "ko":
-        return `업데이트, 지금, 다시 시작, 설치`;
-      case "pt-BR":
-        return `atualização, agora, reiniciar, instalar`;
-      case "ru":
-        return `обновление, сейчас, перезапуск, установить, прервано`;
-      case "vi":
-        return `cập nhật, ngay, khởi động lại, cài đặt, hoãn`;
-      case "zh-Hans":
-        return `更新, 立即, 重启, 安装`;
-      case "zh-Hant":
-        return `更新, 立即, 重新啟動, 安裝`;
-      case "en-XA":
-        return `[ûþðáţé, ñöŵ, ŕéšţáŕţ, îñšţáļļ, ļéţ ĝö ~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮update, now, restart, install, let go‬`;
-    }
-    return `update, now, restart, install, let go`;
-  }
   function commandUpdatesShow() {
     switch (currentLanguage()) {
       case "ar":
@@ -281613,8 +281551,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandUpdatesCheckWords,
     commandUpdatesLater,
     commandUpdatesLaterWords,
-    commandUpdatesNow,
-    commandUpdatesNowWords,
     commandUpdatesShow,
     commandUpdatesShowWords,
     commandUsageUnit,
@@ -289279,8 +289215,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandUpdatesCheckWords": [],
     "commandUpdatesLater": [],
     "commandUpdatesLaterWords": [],
-    "commandUpdatesNow": [],
-    "commandUpdatesNowWords": [],
     "commandUpdatesShow": [],
     "commandUpdatesShowWords": [],
     "commandUsageUnit": [],
@@ -297323,7 +297257,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   strictObject({
     state: _enum(["available", "waiting"]),
     waitingOn: cardAwaitingSchema.optional(),
-    cause: _enum(["emit", "revise", "put", "close-out", "reply", "answered", "restore"]),
+    // `snooze`: a snoozed card back at its time, never a quiet update (`QuietUpdates`).
+    cause: _enum(["emit", "revise", "put", "close-out", "reply", "answered", "restore", "snooze"]),
     closeOut: _enum(["report", "idle", "turn-end", "restart"]).optional(),
     replaces: string().optional(),
     lifecycle: _enum(["started", "reopened", "legacy-initial-snapshot"]).optional(),

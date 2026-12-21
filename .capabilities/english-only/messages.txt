@@ -108,8 +108,6 @@ commandTasksGoTo
 commandTasksGoToWords
 commandTrailExport
 commandTrailExportWords
-commandUpdatesNow
-commandUpdatesNowWords
 composerFilePickerWebView
 composerMaybeSent
 contributionAskEachChange

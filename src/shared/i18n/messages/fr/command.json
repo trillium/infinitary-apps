@@ -269,8 +269,6 @@
   "commandUpdatesCheckWords": "mise à jour, version, publication, nouveau",
   "commandUpdatesLater": "Mettre à jour plus tard",
   "commandUpdatesLaterWords": "mise à jour, plus tard, annuler, enregistrement, travail",
-  "commandUpdatesNow": "Mettre à jour maintenant",
-  "commandUpdatesNowWords": "mise à jour, maintenant, redémarrer, installer",
   "commandUpdatesShow": "Afficher la mise à jour disponible",
   "commandUpdatesShowWords": "mise à jour, redémarrer, stable, alpha",
   "commandUsageUnit": "Changer les unités d’Utilisation",

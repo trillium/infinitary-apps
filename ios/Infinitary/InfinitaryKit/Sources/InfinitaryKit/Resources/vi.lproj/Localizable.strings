@@ -1559,8 +1559,6 @@
 "commandUpdatesCheckWords" = "cập nhật, phiên bản, phát hành, mới";
 "commandUpdatesLater" = "Cập nhật sau";
 "commandUpdatesLaterWords" = "cập nhật, sau, hủy, lưu, công việc";
-"commandUpdatesNow" = "Cập nhật ngay";
-"commandUpdatesNowWords" = "cập nhật, ngay, khởi động lại, cài đặt, hoãn";
 "commandUpdatesShow" = "Hiện bản cập nhật hiện có";
 "commandUpdatesShowWords" = "cập nhật, khởi động lại, ổn định, alpha";
 "commandUsageUnit" = "Chuyển đơn vị Sử dụng";

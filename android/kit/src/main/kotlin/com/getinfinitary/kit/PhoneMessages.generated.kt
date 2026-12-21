@@ -1640,8 +1640,6 @@ object PhoneMessages {
     fun `commandUpdatesCheckWords`(): String = PhoneWords.format("commandUpdatesCheckWords", listOf())
     fun `commandUpdatesLater`(): String = PhoneWords.format("commandUpdatesLater", listOf())
     fun `commandUpdatesLaterWords`(): String = PhoneWords.format("commandUpdatesLaterWords", listOf())
-    fun `commandUpdatesNow`(): String = PhoneWords.format("commandUpdatesNow", listOf())
-    fun `commandUpdatesNowWords`(): String = PhoneWords.format("commandUpdatesNowWords", listOf())
     fun `commandUpdatesShow`(): String = PhoneWords.format("commandUpdatesShow", listOf())
     fun `commandUpdatesShowWords`(): String = PhoneWords.format("commandUpdatesShowWords", listOf())
     fun `commandUsageUnit`(): String = PhoneWords.format("commandUsageUnit", listOf())

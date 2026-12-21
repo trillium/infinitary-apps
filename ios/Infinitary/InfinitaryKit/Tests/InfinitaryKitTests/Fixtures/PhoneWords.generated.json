@@ -1641,8 +1641,6 @@
   {"said":{"m":"commandUpdatesCheckWords"},"words":"update, version, release, new"},
   {"said":{"m":"commandUpdatesLater"},"words":"Update later"},
   {"said":{"m":"commandUpdatesLaterWords"},"words":"update, later, cancel, saving, work"},
-  {"said":{"m":"commandUpdatesNow"},"words":"Update now"},
-  {"said":{"m":"commandUpdatesNowWords"},"words":"update, now, restart, install, let go"},
   {"said":{"m":"commandUpdatesShow"},"words":"Show available update"},
   {"said":{"m":"commandUpdatesShowWords"},"words":"update, restart, stable, alpha"},
   {"said":{"m":"commandUsageUnit"},"words":"Switch Usage units"},

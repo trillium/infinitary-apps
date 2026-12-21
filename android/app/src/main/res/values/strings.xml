@@ -1866,8 +1866,6 @@
     <string name="commandUpdatesCheckWords">update, version, release, new</string>
     <string name="commandUpdatesLater">Update later</string>
     <string name="commandUpdatesLaterWords">update, later, cancel, saving, work</string>
-    <string name="commandUpdatesNow">Update now</string>
-    <string name="commandUpdatesNowWords">update, now, restart, install, let go</string>
     <string name="commandUpdatesShow">Show available update</string>
     <string name="commandUpdatesShowWords">update, restart, stable, alpha</string>
     <string name="commandUsageUnit">Switch Usage units</string>

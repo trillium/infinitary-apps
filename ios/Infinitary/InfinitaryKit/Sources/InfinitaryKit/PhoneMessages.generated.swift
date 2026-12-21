@@ -1640,8 +1640,6 @@ public enum PhoneMessages {
     public static func `commandUpdatesCheckWords`() -> String { PhoneWords.format("commandUpdatesCheckWords", []) }
     public static func `commandUpdatesLater`() -> String { PhoneWords.format("commandUpdatesLater", []) }
     public static func `commandUpdatesLaterWords`() -> String { PhoneWords.format("commandUpdatesLaterWords", []) }
-    public static func `commandUpdatesNow`() -> String { PhoneWords.format("commandUpdatesNow", []) }
-    public static func `commandUpdatesNowWords`() -> String { PhoneWords.format("commandUpdatesNowWords", []) }
     public static func `commandUpdatesShow`() -> String { PhoneWords.format("commandUpdatesShow", []) }
     public static func `commandUpdatesShowWords`() -> String { PhoneWords.format("commandUpdatesShowWords", []) }
     public static func `commandUsageUnit`() -> String { PhoneWords.format("commandUsageUnit", []) }
@@ -10753,8 +10751,6 @@ extension PhoneWords {
         "commandUpdatesCheckWords": [],
         "commandUpdatesLater": [],
         "commandUpdatesLaterWords": [],
-        "commandUpdatesNow": [],
-        "commandUpdatesNowWords": [],
         "commandUpdatesShow": [],
         "commandUpdatesShowWords": [],
         "commandUsageUnit": [],

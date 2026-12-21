@@ -1559,8 +1559,6 @@
 "commandUpdatesCheckWords" = "aktualizacja, wersja, wydanie, nowa";
 "commandUpdatesLater" = "Zaktualizuj później";
 "commandUpdatesLaterWords" = "aktualizacja, później, anuluj, zapisywanie, praca";
-"commandUpdatesNow" = "Update now";
-"commandUpdatesNowWords" = "update, now, restart, install, let go";
 "commandUpdatesShow" = "Pokaż dostępną aktualizację";
 "commandUpdatesShowWords" = "aktualizacja, uruchom ponownie, stabilna, alfa";
 "commandUsageUnit" = "Przełącz jednostki Użycia";

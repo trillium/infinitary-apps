@@ -1790,8 +1790,6 @@
     <string name="commandUpdatesCheckWords">cập nhật, phiên bản, phát hành, mới</string>
     <string name="commandUpdatesLater">Cập nhật sau</string>
     <string name="commandUpdatesLaterWords">cập nhật, sau, hủy, lưu, công việc</string>
-    <string name="commandUpdatesNow">Cập nhật ngay</string>
-    <string name="commandUpdatesNowWords">cập nhật, ngay, khởi động lại, cài đặt, hoãn</string>
     <string name="commandUpdatesShow">Hiện bản cập nhật hiện có</string>
     <string name="commandUpdatesShowWords">cập nhật, khởi động lại, ổn định, alpha</string>
     <string name="commandUsageUnit">Chuyển đơn vị Sử dụng</string>

@@ -2170,8 +2170,6 @@
     <string name="commandUpdatesCheckWords">تحديث, نسخة, إصدار, جديد</string>
     <string name="commandUpdatesLater">التحديث لاحقًا</string>
     <string name="commandUpdatesLaterWords">تحديث, لاحقًا, إلغاء, حفظ, عمل</string>
-    <string name="commandUpdatesNow">التحديث الآن</string>
-    <string name="commandUpdatesNowWords">تحديث, الآن, إعادة تشغيل, تثبيت</string>
     <string name="commandUpdatesShow">عرض التحديث المتاح</string>
     <string name="commandUpdatesShowWords">تحديث, إعادة تشغيل, مستقر, ألفا</string>
     <string name="commandUsageUnit">تبديل وحدات الاستخدام</string>

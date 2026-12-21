@@ -1790,8 +1790,6 @@
     <string name="commandUpdatesCheckWords">업데이트, 버전, 릴리스, 새로운</string>
     <string name="commandUpdatesLater">나중에 업데이트</string>
     <string name="commandUpdatesLaterWords">업데이트, 나중에, 취소, 저장, 작업</string>
-    <string name="commandUpdatesNow">지금 업데이트</string>
-    <string name="commandUpdatesNowWords">업데이트, 지금, 다시 시작, 설치</string>
     <string name="commandUpdatesShow">사용 가능한 업데이트 보기</string>
     <string name="commandUpdatesShowWords">업데이트, 다시 시작, 안정, 알파</string>
     <string name="commandUsageUnit">사용량 단위 바꾸기</string>

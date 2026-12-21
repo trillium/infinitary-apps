@@ -1559,8 +1559,6 @@
 "commandUpdatesCheckWords" = "تحديث, نسخة, إصدار, جديد";
 "commandUpdatesLater" = "التحديث لاحقًا";
 "commandUpdatesLaterWords" = "تحديث, لاحقًا, إلغاء, حفظ, عمل";
-"commandUpdatesNow" = "التحديث الآن";
-"commandUpdatesNowWords" = "تحديث, الآن, إعادة تشغيل, تثبيت";
 "commandUpdatesShow" = "عرض التحديث المتاح";
 "commandUpdatesShowWords" = "تحديث, إعادة تشغيل, مستقر, ألفا";
 "commandUsageUnit" = "تبديل وحدات الاستخدام";

@@ -1942,8 +1942,6 @@
     <string name="commandUpdatesCheckWords">atualização, versão, lançamento, novo</string>
     <string name="commandUpdatesLater">Atualizar mais tarde</string>
     <string name="commandUpdatesLaterWords">atualização, depois, cancelar, salvando, trabalho</string>
-    <string name="commandUpdatesNow">Atualizar agora</string>
-    <string name="commandUpdatesNowWords">atualização, agora, reiniciar, instalar</string>
     <string name="commandUpdatesShow">Mostrar a atualização disponível</string>
     <string name="commandUpdatesShowWords">atualização, atualizar, reiniciar, estável, alfa</string>
     <string name="commandUsageUnit">Trocar as unidades de Uso</string>

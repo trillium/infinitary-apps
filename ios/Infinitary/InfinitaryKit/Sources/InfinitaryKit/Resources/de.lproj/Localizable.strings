@@ -1559,8 +1559,6 @@
 "commandUpdatesCheckWords" = "Update, Aktualisierung, Version, neu";
 "commandUpdatesLater" = "Später aktualisieren";
 "commandUpdatesLaterWords" = "Update, später, abbrechen, sichern, Arbeit";
-"commandUpdatesNow" = "Jetzt aktualisieren";
-"commandUpdatesNowWords" = "Update, jetzt, Neustart, installieren";
 "commandUpdatesShow" = "Verfügbares Update anzeigen";
 "commandUpdatesShowWords" = "Update, Aktualisierung, neu starten, stabil, Alpha";
 "commandUsageUnit" = "Einheit der Nutzung wechseln";

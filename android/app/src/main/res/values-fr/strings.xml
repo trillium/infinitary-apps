@@ -1942,8 +1942,6 @@
     <string name="commandUpdatesCheckWords">mise à jour, version, publication, nouveau</string>
     <string name="commandUpdatesLater">Mettre à jour plus tard</string>
     <string name="commandUpdatesLaterWords">mise à jour, plus tard, annuler, enregistrement, travail</string>
-    <string name="commandUpdatesNow">Mettre à jour maintenant</string>
-    <string name="commandUpdatesNowWords">mise à jour, maintenant, redémarrer, installer</string>
     <string name="commandUpdatesShow">Afficher la mise à jour disponible</string>
     <string name="commandUpdatesShowWords">mise à jour, redémarrer, stable, alpha</string>
     <string name="commandUsageUnit">Changer les unités d’Utilisation</string>

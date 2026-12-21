@@ -1790,8 +1790,6 @@
     <string name="commandUpdatesCheckWords">アップデート, バージョン, リリース, 新しい</string>
     <string name="commandUpdatesLater">後でアップデート</string>
     <string name="commandUpdatesLaterWords">アップデート, 後で, キャンセル, 保存中, 作業</string>
-    <string name="commandUpdatesNow">今すぐアップデート</string>
-    <string name="commandUpdatesNowWords">アップデート, 今すぐ, 再起動, インストール</string>
     <string name="commandUpdatesShow">利用可能なアップデートを表示</string>
     <string name="commandUpdatesShowWords">アップデート, 再起動, 安定版, アルファ版</string>
     <string name="commandUsageUnit">使用量の単位を切り替える</string>

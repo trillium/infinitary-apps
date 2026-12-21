@@ -271,8 +271,6 @@
   "commandUpdatesCheckWords": "update, version, release, new",
   "commandUpdatesLater": "Update later",
   "commandUpdatesLaterWords": "update, later, cancel, saving, work",
-  "commandUpdatesNow": "Update now",
-  "commandUpdatesNowWords": "update, now, restart, install, let go",
   "commandUpdatesShow": "Show available update",
   "commandUpdatesShowWords": "update, restart, stable, alpha",
   "commandUsageUnit": "Switch Usage units",

@@ -290,7 +290,7 @@ export const wordsSettingsLines = {
   "update-install": wordsLine("inf:update:install", {
     area: "general",
     current: "inf:update:status",
-    line: "Install the update now on this computer, as Settings' Update now does. args is the install request's list: [] for the usual install, or [{…}] with its options. The app restarts; running work is saved first.",
+    line: "Install the update now on this computer, as Settings' Install or Update and restart does. args is the install request's list: [] for the usual install, or [{…}] with its options. The app restarts; running work is saved first.",
     did: () => "started installing the update; the app restarts",
   }),
   "update-later": wordsLine("inf:update:later", {
@@ -302,7 +302,7 @@ export const wordsSettingsLines = {
   "home-update-install": wordsLine("inf:home-update:install", {
     area: "general",
     current: "inf:home-update:status",
-    line: "Install the update on the computer that holds the first mate, from the app controlling it, as its Update now does. args is [] or [{…}] with the install options.",
+    line: "Install the update on the computer that holds the first mate, from the app controlling it, as the Update button for that computer in Settings does. args is [] or [{…}] with the install options.",
     did: () => "asked the first mate's computer to install the update",
   }),
   "home-update-later": wordsLine("inf:home-update:later", {

@@ -2016,8 +2016,6 @@
     <string name="commandUpdatesCheckWords">aktualizacja, wersja, wydanie, nowa</string>
     <string name="commandUpdatesLater">Zaktualizuj później</string>
     <string name="commandUpdatesLaterWords">aktualizacja, później, anuluj, zapisywanie, praca</string>
-    <string name="commandUpdatesNow">Update now</string>
-    <string name="commandUpdatesNowWords">update, now, restart, install, let go</string>
     <string name="commandUpdatesShow">Pokaż dostępną aktualizację</string>
     <string name="commandUpdatesShowWords">aktualizacja, uruchom ponownie, stabilna, alfa</string>
     <string name="commandUsageUnit">Przełącz jednostki Użycia</string>

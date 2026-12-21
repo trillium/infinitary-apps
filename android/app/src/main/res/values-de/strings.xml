@@ -1866,8 +1866,6 @@
     <string name="commandUpdatesCheckWords">Update, Aktualisierung, Version, neu</string>
     <string name="commandUpdatesLater">Später aktualisieren</string>
     <string name="commandUpdatesLaterWords">Update, später, abbrechen, sichern, Arbeit</string>
-    <string name="commandUpdatesNow">Jetzt aktualisieren</string>
-    <string name="commandUpdatesNowWords">Update, jetzt, Neustart, installieren</string>
     <string name="commandUpdatesShow">Verfügbares Update anzeigen</string>
     <string name="commandUpdatesShowWords">Update, Aktualisierung, neu starten, stabil, Alpha</string>
     <string name="commandUsageUnit">Einheit der Nutzung wechseln</string>

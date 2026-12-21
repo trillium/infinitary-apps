@@ -2018,8 +2018,6 @@
     <string name="commandUpdatesCheckWords">обновление, версия, выпуск, новое</string>
     <string name="commandUpdatesLater">Обновить позже</string>
     <string name="commandUpdatesLaterWords">обновление, позже, отменить, сохранение, работа</string>
-    <string name="commandUpdatesNow">Обновить сейчас</string>
-    <string name="commandUpdatesNowWords">обновление, сейчас, перезапуск, установить, прервано</string>
     <string name="commandUpdatesShow">Показать доступное обновление</string>
     <string name="commandUpdatesShowWords">обновление, перезапуск, стабильная, альфа</string>
     <string name="commandUsageUnit">Переключить единицы в разделе «Использование»</string>

@@ -1790,8 +1790,6 @@
     <string name="commandUpdatesCheckWords">更新, 版本, 發布, 新版</string>
     <string name="commandUpdatesLater">稍後更新</string>
     <string name="commandUpdatesLaterWords">更新, 稍後, 取消, 儲存, 工作</string>
-    <string name="commandUpdatesNow">立即更新</string>
-    <string name="commandUpdatesNowWords">更新, 立即, 重新啟動, 安裝</string>
     <string name="commandUpdatesShow">顯示可用的更新</string>
     <string name="commandUpdatesShowWords">更新, 重新啟動, 穩定版, 測試版</string>
     <string name="commandUsageUnit">切換用量單位</string>

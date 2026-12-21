@@ -9,7 +9,7 @@
       "provenance": {
         "origin": "change"
       },
-      "docsSite": ["keyboard"],
+      "noDocsSite": "The Keyboard page that describes hats is written by a script from the app's own words, which this change leaves as they were; no hand-written page covers hats.",
       "picture": {
         "dark": "cursorless-action-map-dark.png",
         "light": "cursorless-action-map-light.png",

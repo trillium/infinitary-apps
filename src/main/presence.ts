@@ -16,9 +16,9 @@ import { watchWindowsDisplay } from "./windowsDisplay";
  */
 let watch: PresenceWatch | null = null;
 /**
- * `events` hears only the lock and unlock a journey sends itself, never this
- * computer's own state, so a journey that locks the screen does not depend on
- * whether the screen is locked, asleep or saved when it starts.
+ * `events` reads none of this computer's state when it starts and hears no
+ * screen, screen-saver or session change, but it still hears the lock and
+ * unlock events, so a lock or unlock during the run changes presence.
  */
 type Reading = "none" | "events" | "system";
 let reading: Reading = "system";
@@ -27,14 +27,15 @@ let reading: Reading = "system";
  * Called once before any window opens. An isolated run reads no presence, so
  * every journey sees cards marked seen as on a computer that cannot tell;
  * `INFINITARY_PRESENCE=system` reads this computer's own there anyway, and
- * `INFINITARY_PRESENCE=events` hears only the events the journey sends.
+ * `INFINITARY_PRESENCE=events` reads no state at start and hears only the lock
+ * and unlock events (see `Reading`).
  */
 export function choosePresenceReading(isolated: boolean): void {
   const chosen = settingFrom(process.env, "PRESENCE");
   reading = !isolated ? "system" : chosen === "system" || chosen === "events" ? chosen : "none";
 }
 
-/** Whether this run reads the computer's own presence rather than only the events a journey sends. */
+/** Whether this run reads the computer's own presence, not only the lock and unlock events. */
 export function readsComputerPresence(): boolean {
   return reading === "system";
 }

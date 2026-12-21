@@ -425,8 +425,8 @@ test("ambient music pauses while the screen is locked and plays again at the unl
   // A Linux desktop tells the app nothing of a lock, so it never pauses there.
   test.skip(process.platform !== "darwin", "only a Mac and a Windows PC say a lock");
   // An isolated run reads no presence unless asked (src/main/presence.ts). Asking
-  // for "events" hears only the lock this test sends, never this Mac's own lock,
-  // screen or screen saver, which would make it fail on a locked screen.
+  // for "events" reads no state at start and hears no screen or screen-saver
+  // change, so a Mac already locked when this test starts does not fail it.
   const { app, page, close, userDataDir } = await launchApp({
     withMockProvider: true,
     env: { INFINITARY_PRESENCE: "events" },

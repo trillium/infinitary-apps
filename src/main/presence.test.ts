@@ -92,7 +92,7 @@ it("reads only its own session: another user's locked session leaves this one pr
   expect(watch.presence()).toEqual({ away: false, watched: true });
 });
 
-it("under events, hears only the lock and unlock a journey sends, never the Mac's own state", async () => {
+it("under events, reads no state at start and hears only the lock and unlock, not the screen or session", async () => {
   // The ambient music journey locks the screen itself; a Mac locked when the
   // journey starts must not count as away, or the journey fails there.
   const watch = await startedIsolated("events");

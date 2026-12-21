@@ -224,7 +224,8 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
   // they take the right (design skill readme, "Linux desktop conventions").
   const appControls = thisDesktop().windowControls === "app";
   // A browser draws no traffic lights to clear, and a phone has no width to spare for their room.
-  const startInset = usePhoneWidth() ? 16 : MAC_WINDOW_BUTTONS_CLEARANCE;
+  const phoneWidth = usePhoneWidth();
+  const startInset = phoneWidth ? 16 : MAC_WINDOW_BUTTONS_CLEARANCE;
   const barRef = useRef<HTMLDivElement>(null);
   const startRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -323,8 +324,9 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
         {/* The call, while this view covers its row in the message box (docs/live-voice.md, "The look"). */}
         <CoveredCall style={noDrag} covered={view === "settings"} />
         {view !== "settings" && <AmbientSoundControl />}
-        {/* Zen mode's button, before Settings (docs/renderer.md, "Zen mode"); gone while the switch is off. */}
-        {view !== "settings" && zenOffered && (
+        {/* Zen mode's button, before Settings (docs/renderer.md, "Zen mode"); gone while the switch is off,
+            and at a phone's width, where the bar has no room for another button beside the project row. */}
+        {view !== "settings" && zenOffered && !phoneWidth && (
           <IconButton
             label={m.shellTopBarZen()}
             tone={zen ? "accent" : "neutral"}

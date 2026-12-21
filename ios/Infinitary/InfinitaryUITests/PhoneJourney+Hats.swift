@@ -188,12 +188,16 @@ extension PhoneJourney {
             _ = try waitForHats("hat mode's action") { $0.mode != nil && $0.mode != "take" }
         }
         if let name { picture(name) }
-        // ⇧ with each colour's or shape's letter, then the character, as the hat's keys name them.
+        // ⇧ with each colour's or shape's letter, then the character, as the hat's keys name them; hat mode shows each
+        // key it read until the last names the hat.
+        var typed = ""
         for key in hat.keys.map(String.init) {
             let shifted = key != key.lowercased()
             app.typeKey(key.lowercased(), modifierFlags: shifted ? .shift : [])
+            typed += key
+            let read = typed, last = read == hat.keys
+            _ = try waitForHats(last ? "hat mode over" : "hat mode read \(read)") { last ? $0.mode == nil : $0.typed == read }
         }
-        _ = try waitForHats("hat mode over") { $0.mode == nil }
     }
 
     private struct HatsReading: Decodable {
@@ -201,6 +205,7 @@ extension PhoneJourney {
         let on: Bool
         let showing: Bool
         let mode: String?
+        let typed: String?
         let line: String?
         let notice: String?
         let lit: Bool

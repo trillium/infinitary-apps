@@ -203,12 +203,13 @@ struct PhoneHatsProbeReading: View {
     private var reading: String {
         struct Hat: Encodable { let word: String; let grapheme: String; let style: String; let keys: String; let x: Int; let y: Int }
         struct Reading: Encodable {
-            let on: Bool; let showing: Bool; let mode: String?; let line: String?; let notice: String?; let lit: Bool
-            let placings: Int
+            let on: Bool; let showing: Bool; let mode: String?; let typed: String?; let line: String?; let notice: String?
+            let lit: Bool; let placings: Int
             let hats: [Hat]
         }
         let reading = Reading(
-            on: hats.row?.enabled == true, showing: hats.showing, mode: hats.taking?.action, line: hats.status?.line,
+            on: hats.row?.enabled == true, showing: hats.showing, mode: hats.taking?.action, typed: hats.taking?.typed,
+            line: hats.status?.line,
             notice: hats.notice, lit: hats.lit != nil, placings: hats.placings,
             hats: hats.placed.map { Hat(word: $0.hat.word, grapheme: $0.hat.grapheme, style: $0.hat.style, keys: $0.hat.keys,
                                          x: Int($0.center.x.rounded()), y: Int($0.box.midY.rounded())) })

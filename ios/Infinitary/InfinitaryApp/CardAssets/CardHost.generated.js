@@ -325636,6 +325636,79 @@ ${startersHtml()}`;
   function sharePreviewPage(preview) {
     return `<div data-share-preview-page data-inf-target="${PREVIEW_PAGE_PART}" style="padding:var(--space-3);display:flow-root"><h1 data-share-preview-title style="font-size:var(--text-md);font-weight:500;margin:0 0 var(--space-3)">${escapeText(preview.title)}</h1>${preview.html}</div>`;
   }
+  const HATS_ANSWER_TIMEOUT_MS = 1e3;
+  class FrameHatsAsk {
+    seq = 0;
+    /** The number of the read the page last answered: a card's measured places belong to it and are void once the page reads again. */
+    lastRead = 0;
+    waiting = /* @__PURE__ */ new Map();
+    next() {
+      return ++this.seq;
+    }
+    ask(seq, kind, send2) {
+      return new Promise((resolve) => {
+        const finish = (answer) => {
+          globalThis.clearTimeout(timer);
+          if (this.waiting.get(seq) === finish) this.waiting.delete(seq);
+          resolve(
+            answer?.type === kind ? answer : void 0
+          );
+        };
+        const timer = globalThis.setTimeout(() => finish(void 0), HATS_ANSWER_TIMEOUT_MS);
+        this.waiting.get(seq)?.(void 0);
+        this.waiting.set(seq, finish);
+        send2();
+      });
+    }
+    /**
+     * The lines of words the page shows inside `view`, with the number the next
+     * place and act name this read by; the page first sets `leading`, Line
+     * height for hats' spacing or null for its own (docs/hats.md).
+     */
+    async read(send2, view, leading) {
+      if (!send2) return void 0;
+      const seq = this.next();
+      const answer = await this.ask(
+        seq,
+        "hats-lines",
+        () => send2({ type: "hats-read", seq, view, leading })
+      );
+      if (answer) this.lastRead = seq;
+      return answer ? { seq, lines: answer.lines, values: answer.values } : void 0;
+    }
+    async place(send2, seq, at) {
+      if (!send2) return void 0;
+      return (await this.ask(seq, "hats-placed", () => send2({ type: "hats-place", seq, at })))?.points;
+    }
+    /** The rectangles of each `[line, from, to]` of a read, in the page's pixels. */
+    async measure(send2, seq, at) {
+      if (!send2) return void 0;
+      return (await this.ask(seq, "hats-placed", () => send2({ type: "hats-place", seq, at })))?.boxes;
+    }
+    async act(send2, ask) {
+      if (!send2) return void 0;
+      return (await this.ask(ask.seq, "hats-acted", () => send2({ type: "hats-act", ...ask })))?.result;
+    }
+    async insert(send2, text) {
+      return this.act(send2, {
+        seq: this.next(),
+        act: "insert",
+        line: 0,
+        from: 0,
+        to: 0,
+        word: text,
+        text
+      });
+    }
+    /** Hands a page's answer to the ask for its sequence number, if one is waiting. */
+    answer(message) {
+      this.waiting.get(message.seq)?.(message);
+    }
+    /** Lets every waiting ask go with no answer, as when the frame is gone. */
+    clear() {
+      for (const finish of [...this.waiting.values()]) finish(void 0);
+    }
+  }
   function recordBarOf(task) {
     if (task.status === "done") return null;
     if (task.status === "dropped") {
@@ -326422,21 +326495,8 @@ svg { ${pinned} }
   const questioned = (message) => message.end === true ? "end" : message.top === void 0 || message.height === void 0 ? "none" : { top: message.top, height: message.height };
   const pressed = () => document.hasFocus() && navigator.userActivation.isActive;
   let following = false;
-  const hatAnswers = /* @__PURE__ */ new Map();
-  function hatsAsk(seq, kind, message) {
-    return new Promise((resolve) => {
-      const timer = setTimeout(() => {
-        hatAnswers.delete(seq);
-        resolve(void 0);
-      }, 1e3);
-      hatAnswers.set(seq, (answer) => {
-        clearTimeout(timer);
-        hatAnswers.delete(seq);
-        resolve(answer.type === kind ? answer : void 0);
-      });
-      send({ ...message, document: documentID, seq });
-    });
-  }
+  const hats = new FrameHatsAsk();
+  const hatsSend = (message) => send({ ...message, document: documentID });
   let next = 0;
   const collections = /* @__PURE__ */ new Map();
   const send = (message) => frame?.contentWindow?.postMessage({ fm: 2, ...message }, "*");
@@ -326645,7 +326705,7 @@ svg { ${pinned} }
       case "hats-lines":
       case "hats-placed":
       case "hats-acted":
-        hatAnswers.get(message.seq)?.(message);
+        hats.answer(message);
         break;
       case "revealed": {
         const done = reveals.get(message.seq);
@@ -326871,22 +326931,22 @@ svg { ${pinned} }
     async hat(ask) {
       if (!documentID || !frame || input.expanded || ask.act !== "take" && ask.act !== "follow" || typeof ask.word !== "string" || !ask.word) return "moved";
       const box = frame.getBoundingClientRect(), x = ask.x - box.left, y = ask.y - box.top;
-      const seq = ++next;
-      const read = await hatsAsk(seq, "hats-lines", { type: "hats-read", view: { left: 0, top: y - 48, right: box.width, bottom: y + 48 } });
+      const read = await hats.read(hatsSend, { left: 0, top: y - 48, right: box.width, bottom: y + 48 });
+      if (!read) return "moved";
       const places = [];
-      read?.lines.forEach((line22, index) => {
+      read.lines.forEach((line22, index) => {
         for (let at = line22.text.indexOf(ask.word); at >= 0 && places.length < 256; at = line22.text.indexOf(ask.word, at + 1)) places.push([index, at, at + ask.word.length]);
       });
       if (!places.length) return "moved";
-      const boxes = (await hatsAsk(seq, "hats-placed", { type: "hats-place", at: places }))?.boxes ?? [];
+      const boxes = await hats.measure(hatsSend, read.seq, places) ?? [];
       const under = places.find((_, index) => (boxes[index] ?? []).some(([left, top, width, height]) => x >= left - 4 && x <= left + width + 4 && y >= top - 4 && y <= top + height + 4));
       if (!under) return "moved";
       const [line2, from, to] = under;
       if (ask.act === "take") frame.focus({ preventScroll: true });
       following = ask.act === "follow";
-      const acted = await hatsAsk(seq, "hats-acted", { type: "hats-act", act: ask.act, line: line2, from, to, word: ask.word });
+      const acted = await hats.act(hatsSend, { seq: read.seq, act: ask.act, line: line2, from, to, word: ask.word });
       following = false;
-      return acted?.result ?? "moved";
+      return acted ?? "moved";
     },
     reveal(value) {
       const note = cardNoteSchema.safeParse(value);

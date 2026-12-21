@@ -1367,6 +1367,8 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FRAME_HATS_LINES_MAX: physical("none yet: lines past the bound wear no hat, as with the window's own scan limit"),
     FRAME_HATS_LINE_MAX: physical("none yet: a line past the bound is cut, so its later words wear no hat"),
     FRAME_HATS_EDIT_MAX: physical("refused as locked: a word past the bound is not edited"),
+    FRAME_READ_LINES_MAX: physical("none yet: a body's lines past the bound are not read aloud"),
+    FRAME_READ_LINE_MAX: physical("none yet: a line's words past the bound are not read aloud"),
     FRAME_PICTURE_ALT_MAX: physical("none yet: the image message is dropped; the picture does not open"),
     FRAME_PICTURE_WHERE_MAX: physical("clipped by the bridge to fit the viewer's header; the card body keeps the whole header"),
     FRAME_EXPAND_STATE_MAX: physical("inf.expand returns false and posts nothing; the part opens its still picture"),

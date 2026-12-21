@@ -170,7 +170,11 @@ export function HatsOverlay() {
       setHats([...found.placed, ...inPages]);
     };
     let loop: Promise<void> = Promise.resolve();
-    const measure = (): Promise<void> => {
+    // A running command's hats name the pages' latest read, so rounds wait for the command to end; one that asks waits for the round after its call only.
+    let commandHolds = false;
+    let owed = false;
+    const waiters: (() => void)[] = [];
+    const start = (): Promise<void> => {
       timer = undefined;
       if (running) {
         again = true;
@@ -181,23 +185,43 @@ export function HatsOverlay() {
         try {
           do {
             again = false;
-            await round();
-          } while (again && !stopped);
+            const mine = waiters.splice(0);
+            try {
+              await round();
+            } finally {
+              for (const done of mine) done();
+            }
+          } while (again && !stopped && (!commandHolds || waiters.length > 0));
         } finally {
           running = false;
         }
       })();
       return loop;
     };
-    // A command that asks for the hats now gets the window's own words measured now, and waits for the pages' round, since a page answers an act only for its latest read.
-    followRescan(() => {
-      if (running) {
-        again = true;
-        showKept();
-        return loop;
+    const measure = (): Promise<void> => {
+      if (commandHolds) {
+        owed = true;
+        return Promise.resolve();
       }
-      return measure();
-    });
+      return start();
+    };
+    followRescan(
+      () => {
+        commandHolds = true;
+        const landed = new Promise<void>((done) => waiters.push(done));
+        // The window's own words are measured now, even while a page round waits.
+        if (running) showKept();
+        void start();
+        return landed;
+      },
+      () => {
+        commandHolds = false;
+        if (owed) {
+          owed = false;
+          void measure();
+        }
+      },
+    );
     if (isTaking) {
       // Hat mode freezes the hats, so a key never meets a hat that moved. It
       // freezes the page as it is now, not as the last scan, up to a rescan
@@ -210,8 +234,9 @@ export function HatsOverlay() {
       };
       void measure().then(release, release);
       return () => {
-        followRescan(null);
+        followRescan(null, null);
         stopped = true;
+        for (const done of waiters.splice(0)) done();
       };
     }
     const soon = () => {
@@ -230,8 +255,9 @@ export function HatsOverlay() {
     document.addEventListener("transitionend", soon, true);
     document.addEventListener("animationend", soon, true);
     return () => {
-      followRescan(null);
+      followRescan(null, null);
       stopped = true;
+      for (const done of waiters.splice(0)) done();
       observer.disconnect();
       offMoved();
       window.removeEventListener("scroll", soon, true);

@@ -28,6 +28,7 @@ import {
   NO_CARD_BOX_WORDS,
   NO_CARET_WORDS,
   NOTHING_TO_FOLLOW,
+  ONE_SELECTION_WORDS,
   READ_ONLY_WORDS,
   WindowEditor,
 } from "../../src/renderer/src/hats/windowEditor";
@@ -732,6 +733,25 @@ test("a scroll leaves focus where it was and a card edit gives the cursor back t
   } finally {
     box.remove();
   }
+});
+
+/** Intent (docs/talon-door.md: a command that leaves one cursor per target is refused before any text changes): "change" at two card words sends the page no edit. */
+test("change at two words of a card's text box is refused before the page receives an edit", async () => {
+  await withCardPage(async (editor, asked) => {
+    editor.goLive();
+    beginCommand("clearAndSetSelection");
+    try {
+      await expect(
+        editor.edit([
+          { range: new Range(1, 0, 1, 4), text: "" },
+          { range: new Range(1, 5, 1, 10), text: "" },
+        ]),
+      ).rejects.toThrow(ONE_SELECTION_WORDS);
+      expect(asked).toEqual([]);
+    } finally {
+      endCommand();
+    }
+  });
 });
 
 /** Intent (the review of FORK-57, build-now: flash and highlight): card words are drawn where the page measured them by the frame's place now, and not once the page has read again. */

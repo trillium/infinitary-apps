@@ -3,7 +3,13 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { HatsOverlay } from "../../src/renderer/src/hats/HatsOverlay";
-import { applyHats, resetHats, startTaking } from "../../src/renderer/src/hats/hatsState";
+import {
+  applyHats,
+  releaseRescan,
+  rescanHats,
+  resetHats,
+  startTaking,
+} from "../../src/renderer/src/hats/hatsState";
 import { trackFrame } from "../../src/renderer/src/plugins/frames/frameFocus";
 
 /**
@@ -145,4 +151,34 @@ test("hat mode runs keys sent before the page answered against the hats of its f
   await act(async () => heard?.(key("Escape", { code: "Escape" })));
   await settle();
   expect(document.querySelector("[data-hats-status]")).toBeNull();
+});
+
+/** Intent (the review of FORK-57): a Talon command waits for one round of reads, never for the window to go still. */
+test("a command's rescan resolves with the round that follows it while changes keep asking for rounds", async () => {
+  await settle();
+  const landed = rescanHats();
+  let done = false;
+  void landed.then(() => {
+    done = true;
+  });
+  // The changes keep coming while the page's read is out.
+  for (let i = 0; i < 4; i++) {
+    await act(async () => window.dispatchEvent(new Event("resize")));
+    await act(() => new Promise((wait) => setTimeout(wait, 150)));
+  }
+  expect(done).toBe(false);
+  // The round already out lands first; the command waits for the one after its call.
+  await act(async () => reads.at(-1)?.resolve(answer(5)));
+  await settle();
+  expect(done).toBe(false);
+  const asked = reads.length;
+  await act(async () => reads.at(-1)?.resolve(answer(6)));
+  await landed;
+  expect(done).toBe(true);
+  // The changes held back run once the command ends, not before.
+  await settle();
+  expect(reads.length).toBe(asked);
+  releaseRescan();
+  await settle();
+  expect(reads.length).toBeGreaterThan(asked);
 });

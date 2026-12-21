@@ -671,6 +671,8 @@ export class WindowEditor extends WindowEditorBase {
         this.cardLine(edit.range.start.line)?.inFrame?.writable === 1,
     );
     if (!writable) throw new Error(READ_ONLY_WORDS);
+    // Before any text changes: one cursor per target cannot be left afterwards.
+    if (oneCursorCommand && edits.length > 1) throw new Error(ONE_SELECTION_WORDS);
     // Last edit first, so each earlier range still means what the page read: it checks every word against its own read.
     const ordered = [...edits].sort(
       (a, b) =>

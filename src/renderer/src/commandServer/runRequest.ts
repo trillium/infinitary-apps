@@ -10,7 +10,7 @@ import {
   textsOf,
   windowIde,
 } from "../hats/hatAllocator";
-import { hatsActive, hatsView, rescanHats, toggleHats } from "../hats/hatsState";
+import { hatsActive, hatsView, releaseRescan, rescanHats, toggleHats } from "../hats/hatsState";
 import { scanHatLines } from "../hats/hatTargets";
 import {
   actionNameOf,
@@ -203,6 +203,7 @@ export async function runCommandServerRequest(
         };
       } finally {
         endCommand();
+        releaseRescan();
         carryPastCommand();
         windowIde.setClipboard("");
       }

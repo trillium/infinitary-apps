@@ -1157,11 +1157,11 @@ export class FrameController {
     return this.hats.place(this.hatsSend(), seq, at);
   }
 
-  /** The read the page last answered, and the rectangles of `[line, from, to]` places of a read. */
+  /** The number of the read the page last answered. */
   hatsReadSeq(): number {
     return this.hats.lastRead;
   }
-
+  /** The rectangles of `[line, from, to]` places of a read, an empty list for each the page cannot measure. */
   hatsMeasure(seq: number, at: [number, number, number][]) {
     return this.hats.measure(this.hatsSend(), seq, at);
   }

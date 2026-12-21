@@ -84,6 +84,11 @@ export const LEDGER: Ledger = {
   "inf:presence:get": windowOnly,
   "inf:presence:set": windowOnly,
   "inf:app:reset-prepare": windowOnly,
+  // The fork's `infinitary-axi window run` (.capabilities/axi-window-run.md): the command door
+  // and a connected program ask these of the first mate's computer, which runs the command on the
+  // screen the run names.
+  "inf:window:run": tool,
+  "inf:window:commands": tool,
 
   "secret:copy": secrets,
   "secret:clear-copy": secrets,

@@ -4,7 +4,7 @@ import type { ComputerDirected } from "@shared/placement";
 import { RowMenu } from "../design";
 import { RenameQuestion, THIS_ROW } from "./DeviceRename";
 import { DirectedLine } from "./DirectedLine";
-import { awakeWords, thisFacts } from "./ownComputerNames";
+import { awakeWords } from "./ownComputerNames";
 
 /**
  * This computer's own row on Your devices (docs/devices.md, "A name the
@@ -16,7 +16,7 @@ export function OwnComputerRow({
   renaming,
   names,
   home,
-  fromAView,
+  detail,
   directions,
   onRename,
   onClose,
@@ -24,7 +24,8 @@ export function OwnComputerRow({
   renaming: boolean;
   names: OwnComputerNames | null;
   home: string;
-  fromAView: boolean;
+  /** The line under its name, as `thisFacts` words it for the window showing the tab. */
+  detail: string;
   directions: readonly ComputerDirected[] | undefined;
   onRename: () => void;
   onClose: (saved: boolean) => void;
@@ -43,7 +44,7 @@ export function OwnComputerRow({
       <span className="fm-devices-dot" data-tone="ok" />
       <span className="fm-devices-text">
         <span className="fm-devices-name">{home}</span>
-        <span className="fm-devices-detail">{thisFacts(fromAView, names)}</span>
+        <span className="fm-devices-detail">{detail}</span>
         <DirectedLine directions={directions} computerId={null} />
         {names?.awake && (
           <span className="fm-devices-summary" data-device-awake="" title={names.awake.direction}>

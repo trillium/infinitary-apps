@@ -46,7 +46,7 @@ import "./devices.css";
 import { AddedAddresses } from "./AddedAddresses";
 import type { DevicesTabViewProps } from "./devicesState";
 import { OwnComputerRow } from "./OwnComputerRow";
-import { useOwnComputerNames } from "./ownComputerNames";
+import { thisFacts, useOwnComputerNames } from "./ownComputerNames";
 import { SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
 
 /**
@@ -216,7 +216,7 @@ export function DevicesTabView(
       renaming={renaming === THIS_ROW}
       names={ownNames}
       home={home}
-      fromAView={fromAView}
+      detail={thisFacts(fromAView, ownNames)}
       directions={props.directions}
       onRename={() => ask(setRenaming)(THIS_ROW)}
       onClose={(saved) => {

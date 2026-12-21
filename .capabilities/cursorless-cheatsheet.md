@@ -24,3 +24,5 @@ Upstream main 260ee2de9 and v0.8.18 have no Cursorless support of any kind.
 ## For the merge
 
 Keep. Regenerate the phone contract, `docs/contract.json`, the personal-panel environment and the compiled messages after the merge.
+
+Its Settings switch, `cursorless-cheatsheet`, has its place in upstream's src/shared/settingsPlaces.ts (Keyboard, after `cursorless`), which tests/settings-place-coverage.test.ts holds to the rows drawn. Keep that place through any merge that moves the Cursorless rows.

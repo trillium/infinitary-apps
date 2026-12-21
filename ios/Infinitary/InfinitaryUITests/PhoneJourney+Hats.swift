@@ -11,7 +11,8 @@ extension PhoneJourney {
     /// Keyboard's switch turns them off and on, on the computer too; hat mode's keys take, chuck and change a word in the
     /// message box, bring and copy a card's word into it, take a word of a card's page and follow its button, refuse
     /// chuck and follow where they cannot act, and follow presses the card's choice; no hat sits over a secret box; Show or
-    /// hide hats hides them and hat mode then says so; a computer without the row draws none.
+    /// hide hats hides them and hat mode then says so; Settings over Home leaves no hat over the message box's words under
+    /// it; a computer without the row draws none.
     /// Platform: either device's simulator; the probe and its switch exist only in a simulator build of the gate.
     /// Resources: this part's own simulator and test home; no account, sign-in or signing material.
     func testHatsOverWhatIsInFrame() async throws {
@@ -211,8 +212,8 @@ extension PhoneJourney {
         XCTAssertTrue(cardHeading(title).waitForAbsence(timeout: 20), app.debugDescription)
     }
 
-    /// Show or hide hats hides them while Cursorless stays on, and hat mode then says they are hidden; a computer that
-    /// keeps no Cursorless row draws none.
+    /// Show or hide hats hides them while Cursorless stays on, and hat mode then says they are hidden; a sheet over Home
+    /// leaves no hat over the words under it; a computer that keeps no Cursorless row draws none.
     private func hatsHideAndOlderComputer() async throws {
         try await pressPhoneKey("h", modifiers: [.control, .option], in: app)
         _ = try waitForHats("hats hidden") { $0.on && !$0.showing && $0.hats.isEmpty }
@@ -221,11 +222,21 @@ extension PhoneJourney {
         print("Hat mode while hidden: \(hidden.notice ?? "")")
         try await pressPhoneKey("h", modifiers: [.control, .option], in: app)
         _ = try waitForHats("hats shown again") { $0.showing && !$0.hats.isEmpty }
+        // A word in the message box wears a hat while Home is in frame.
+        let input = app.textFields["message-box"]
+        tapOnPhone(input)
+        app.typeKey(.rightArrow, modifierFlags: .command)
+        input.typeText(" dinghy")
+        _ = try waitForHats("a hat over the message box's word") { $0.hats.contains { $0.word == "dinghy" } }
         // Settings opens from its key: Home's crew move behind its button, which a tap waits to hold still, and a key
         // from the attached keyboard has put the on-screen one away, so the bar holds Settings and not Done.
         try await pressPhoneKey(",", modifiers: .command, in: app)
         let keyboard = app.buttons["phone-settings-keyboard"]
         XCTAssertTrue(keyboard.waitForPresence(timeout: 20), app.debugDescription)
+        // Settings is a sheet, which leaves Home under it in the window: the message box's word there is out of frame, so
+        // the hats placed over Settings name none of it.
+        let sheet = try waitForHats("hats over Settings") { $0.hats.contains { $0.word == "Keyboard" } }
+        XCTAssertFalse(sheet.hats.contains { $0.word == "dinghy" }, "A hat named a word under the sheet: \(hatsProbe.label)")
         tapOnPhone(keyboard, repeatDiscarded: false)
         XCTAssertTrue(app.switches["hats-enabled"].waitForPresence(timeout: 10), app.debugDescription)
         // A computer without the row: the open Keyboard page says to update Infinitary there, and offers no switch

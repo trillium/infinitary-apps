@@ -14,6 +14,8 @@ Linux journey jobs install Playwright's headless Chromium, and the Mac-only gate
 
 Under a Node that bundles OpenSSL 4 or newer, the test workers start with `--openssl-config` naming `tests/helpers/certificateRequest.cnf`, so a TLS server lists OpenSSL 3.5's client-certificate signature algorithms and a Mac's own curl can join the tests' home. Node 24, which CI runs, gets no argument.
 
+The person-word integration test starts its stand-in copies with Node's default type stripping and no `--experimental-transform-types`, so they run under Node 24 and Node 26 alike.
+
 The phone journeys' checks that something never comes, panels-files' cancelled Show and homes' notification question asked once, hold their 3 seconds on the wall clock and read every half second (`staysAway` in PhoneWaits.swift).
 The rest part's check that a tap on Got it while the reply types leaves the note in place holds its 2 seconds the same way (`phoneStaysUnsatisfied` on the button's absence).
 
@@ -39,6 +41,8 @@ The latency check's doc named a `journeys.yml` request with `perf` on as a way t
 
 Node 26 bundles OpenSSL 4, whose TLS server lists 33 client-certificate signature algorithms. A Mac's LibreSSL 3.3.6 curl refuses more than 32 with a decode error, so `cardAdds.test.ts` and about 100 TLS and remote-login tests failed on a Mac under Node 26 while passing under Node 24.
 
+Node 26 refuses `--experimental-transform-types` and exits before running anything, so under a Vitest started by Node 26 every stand-in copy in `personWord.integration.test.ts` ended at once: 10 of its 13 cases failed on a Mac, six reading `unshown` and four waiting for a start that never came, while Node 24 passed them. The source the copy loads needs only type stripping.
+
 ## Where it lives
 
 .github/workflows/source-journeys.yml, scripts/unit-reach.ts, tests/mac-unit-gates.test.ts
@@ -54,6 +58,8 @@ vitest.config.ts (isolatedUnit, the pure project's exclude), tests/helpers/pureP
 tests/helpers/certificateRequest.cnf, vitest.config.ts (`certificateRequest` and `execArgv`), docs/test-cohorts.md, release-notes/changes/test-workers-certificate-request-list.json
 
 docs/testing.md ("The latency check"), tests/e2e/latency.check.spec.ts (its skip reason), release-notes/changes/latency-check-graded-by-hand.json
+
+src/main/personWord.integration.test.ts (`NODE_SOURCE`), tests/helpers/sourceImports.preload.mjs, release-notes/changes/person-word-test-node-26.json
 
 ## Checked against upstream
 

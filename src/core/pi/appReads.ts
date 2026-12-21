@@ -21,7 +21,7 @@ import {
 import { offModelsOf } from "@shared/modelSlots";
 import { findOwnTheme, noOwnTheme } from "@shared/ownColorThemes";
 import type { KeySystem } from "@shared/platform";
-import { type ReadName, readCatalog } from "@shared/reads";
+import { type CoreReadName, type ReadName, readCatalog } from "@shared/reads";
 import { DEFAULT_USAGE_QUERY, USAGE_TASK_PAGE } from "@shared/usage";
 import { DEFAULT_USAGE_WRAPPED_QUERY } from "@shared/usageWrapped";
 import { z } from "zod";
@@ -84,7 +84,7 @@ export async function windowComputer(
   return { deviceId: found.id, name: found.name };
 }
 
-function fromCatalog(name: ReadName, defaults?: Record<string, unknown>): AppRead {
+function fromCatalog(name: CoreReadName, defaults?: Record<string, unknown>): AppRead {
   const entry = readCatalog[name];
   return {
     about: entry.description,

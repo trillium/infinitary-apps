@@ -65,6 +65,7 @@ import { micAccess, micSettingsUrl } from "../voice/micAccess";
 import type { WebViewControl } from "../webView/control";
 import { controlWindow, windowState } from "../windowControls";
 import { pushWindows } from "../windows";
+import { readSpokenForms } from "../cursorless/spokenForms";
 import { markDownload } from "./downloadMark";
 import { removeDroppedFile } from "./droppedFile";
 import { eventBatch } from "./eventBatch";
@@ -267,6 +268,9 @@ export function registerIpc(options: IpcOptions): void {
   // What this app is on its Mac, joining another with a pasted link, and
   // leaving it (docs/view.md).
   handleInvoke("inf:devices:this-mac", rendererSource, () => shell.thisMac());
+  // The person's own Talon words, from this computer's home folder whatever first mate
+  // the window shows (docs/hats.md, "The cheatsheet").
+  handleInvoke("inf:cursorless:spoken-forms", rendererSource, () => readSpokenForms(homedir()));
   handleInvoke("inf:devices:local-tailscale:get", rendererSource, () => shell.tailscale.status());
   handleInvoke("inf:devices:local-tailscale:set", rendererSource, (_event, args) =>
     shell.tailscale.setEnabled(args.enabled),

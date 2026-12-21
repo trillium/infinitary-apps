@@ -201,6 +201,17 @@ The page's rows come from one place:
 
 Vertical ranges, a compound target that needs a cursor on each of several targets, are left off, and a code scope such as a function is left off too, since it finds text only on a block of code ("Code scopes").
 
+### The person's own Talon words
+
+The page shows the person's own spoken forms when cursorless-talon wrote them, as Cursorless's VS Code cheatsheet does.
+`~/.cursorless/state.json`, which cursorless-talon writes beside Talon, is read on the computer whose window shows the page, which is the computer Talon presses keys on.
+`inf:cursorless:spoken-forms` is a host channel, so the window's own shell answers it (`src/main/cursorless/spokenForms.ts`) and never the first mate: a window that views another Mac's first mate still reads its own computer's file.
+The `cursorless.cheatsheet` read (`src/shared/reads.ts`) carries that channel to the panel's frame and again every five seconds, so a changed file reaches an open page.
+The window turns the answer into the page's data (`presentCheatsheet`, `src/renderer/src/hats/cheatsheetWords.ts`): the file's entries are laid over Cursorless's own and given to the vendored `getCheatsheetInfo`, so a type the file does not carry keeps Cursorless's rows, then kept to the rows the support table lists.
+A hat color or shape the file renames shows its own word.
+A file that is missing or cannot be read leaves Cursorless's own words, and the page's subtitle says which.
+A phone has no Talon file and reads nothing of this kind: the panel keeps Cursorless's own words there.
+
 ## Tests
 
 `src/shared/hats.test.ts` holds the model and the key resolution.

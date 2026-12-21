@@ -1,9 +1,9 @@
 import type { PanelProps } from "@infinitary/contracts";
 import { Row } from "@infinitary/ui";
 import { useEffect, useMemo, useState } from "react";
-import { CHEATSHEET_DATA } from "./data.generated";
 import * as m from "./messages.generated";
 import styles from "./panel.css";
+import { useWords } from "./useWords";
 import { filterSections, matchingKeys } from "./words";
 
 /**
@@ -21,10 +21,9 @@ const SHORT = 6;
 /** The sections of the data the short lists show; their names are the page's own. */
 const SHORT_SECTIONS = ["actions", "scopes"];
 
-const data = CHEATSHEET_DATA;
-
-export default function CursorlessPanel({ cards, rail }: PanelProps) {
+export default function CursorlessPanel({ cards, rail, reads }: PanelProps) {
   const [query, setQuery] = useState("");
+  const { data } = useWords(reads);
 
   useEffect(() => {
     // The panel stands whenever its gate is open, so it always has something to show.
@@ -32,7 +31,7 @@ export default function CursorlessPanel({ cards, rail }: PanelProps) {
     rail?.summarize([
       { text: m.cursorlessPanelCount({ count: data.working.any + data.working.box }) },
     ]);
-  }, [rail]);
+  }, [rail, data]);
 
   const sections = useMemo(
     () =>
@@ -40,9 +39,9 @@ export default function CursorlessPanel({ cards, rail }: PanelProps) {
         data.sections.filter((section) => SHORT_SECTIONS.includes(section.id)),
         query,
       ),
-    [query],
+    [data, query],
   );
-  const keys = useMemo(() => matchingKeys(data.hatModeKeys, query), [query]);
+  const keys = useMemo(() => matchingKeys(data.hatModeKeys, query), [data, query]);
 
   const open = () => {
     void cards

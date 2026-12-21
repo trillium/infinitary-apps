@@ -484,7 +484,8 @@ try {
   // panel's own store, files or background work.
   const { PANEL_READ_NAMES } = await runner.import<typeof import("../src/shared/personal/manifest.ts")>(join(REPO_ROOT, "src/shared/personal/manifest.ts"));
   const readsByName = readCatalog as unknown as Record<string, { channel: string }>;
-  const cardReadChannels = [...new Set([...[...PANEL_READ_NAMES, "sql"].map((name) => readsByName[name]!.channel), "inf:cards:list"])].sort();
+  // A read the window's own computer answers (a host channel, `cursorless.cheatsheet`) is no ask the phone makes: it reads Talon's file on a Mac.
+  const cardReadChannels = [...new Set([...[...PANEL_READ_NAMES, "sql"].map((name) => readsByName[name]!.channel).filter((channel) => contract.requests[channel] !== undefined), "inf:cards:list"])].sort();
   for (const channel of cardReadChannels) {
     if (!panelChannels.includes(channel) || contract.requests[channel]?.effect === "change") throw new Error(`A card on the phone cannot ask ${channel}`);
   }

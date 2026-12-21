@@ -85,6 +85,7 @@ Unknown values stay unknown in a read and in a view column (a count nobody recor
 - A crewmate's card reads what its `emit_card` declared while it is open ([`../tests/e2e/card-live-reads.spec.ts`](../tests/e2e/card-live-reads.spec.ts)).
 - Panels read the app's settings through `settings.current`: each action catalog line's panel value (`PANEL_SETTINGS` in [`../src/shared/panelSettings.ts`](../src/shared/panelSettings.ts)), answered in core over `inf:settings:current`; a line without one, such as anything naming a project, computer or account, is refused.
   A window on another computer reads the settings its own look holds from that look, and asks the first mate only for the rest (docs/view.md, "The switch and the layout").
+- A read may name a host channel instead of a core one, which the window's own computer answers whatever first mate the window shows: `cursorless.cheatsheet` reads Talon's `~/.cursorless/state.json` there (docs/hats.md, "The cheatsheet"). The phone's contract lists only core channels, so such a read is the desktop's alone.
 
 ## Checks
 

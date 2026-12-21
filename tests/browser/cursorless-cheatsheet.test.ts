@@ -200,35 +200,33 @@ describe("the words the page lists besides actions", () => {
     expect(answer.ran).toBe(false);
   });
 
-  test.each(WORKING_PAIRS)("the %s paired delimiter is understood", async (pair) => {
-    mount(
-      `<textarea data-composer-field style="width:300px;height:80px">say "alpha" (beta)</textarea>`,
-    );
-    const answer = await runCommandServerRequest(
+  const command = (action: Record<string, unknown>) =>
+    runCommandServerRequest(
       "cursorless.command",
-      [
-        {
-          version: 7,
-          spokenForm: "",
-          usePrePhraseSnapshot: false,
-          action: {
-            name: "setSelection",
-            target: {
-              type: "primitive",
-              modifiers: [
-                {
-                  type: "containingScope",
-                  scopeType: { type: "surroundingPair", delimiter: pair },
-                },
-              ],
-            },
-          },
-        },
-      ],
+      [{ version: 7, spokenForm: "", usePrePhraseSnapshot: false, action }],
       noCommands,
     );
-    // Either the pair is found or none is around the cursor; a refusal for an unknown word is what the page must never list.
-    expect(answer.message).not.toMatch(/unknown|not supported|unsupported/i);
+
+  const PAIR_TEXT: Record<(typeof WORKING_PAIRS)[number], string> = {
+    doubleQuotes: `say "alpha beta" now`,
+    singleQuotes: `say 'alpha beta' now`,
+    backtickQuotes: "say `alpha beta` now",
+    parentheses: "say (alpha beta) now",
+    curlyBrackets: "say {alpha beta} now",
+    squareBrackets: "say [alpha beta] now",
+    angleBrackets: "say <alpha beta> now",
+    any: `say (alpha beta) now`,
+  };
+  test.each(WORKING_PAIRS)("the %s paired delimiter finds its pair", async (pair) => {
+    const text = PAIR_TEXT[pair];
+    const target = {
+      ...hatOnIn("beta", text),
+      modifiers: [
+        { type: "containingScope", scopeType: { type: "surroundingPair", delimiter: pair } },
+      ],
+    };
+    const answer = await command({ name: "setSelection", target });
+    expect(answer.ran, `${pair}: ${answer.message}`).toBe(true);
   });
 
   // Cursorless's mark type for each reference id the page lists.
@@ -238,13 +236,51 @@ describe("the words the page lists besides actions", () => {
     previousSource: "source",
     nothing: "nothing",
   } as const;
-  test.each(WORKING_MARKS)("the %s mark is understood", async (mark) => {
-    const answer = await run({ type: "primitive", mark: { type: MARK_TYPE[mark] } });
-    expect(answer.message).not.toMatch(/^Unknown mark/);
+  test.each(WORKING_MARKS)("the %s mark runs", async (mark) => {
+    mount(`<textarea data-composer-field style="width:300px;height:80px">${TEXT}</textarea>`);
+    // Marks of an earlier command: a bring names a source and a that.
+    const first = await command({
+      name: "replaceWithTarget",
+      source: hatOn("beta"),
+      destination: to(hatOn("gamma")),
+    });
+    expect(first.ran, first.message).toBe(true);
+    const target = { type: "primitive", mark: { type: MARK_TYPE[mark] } };
+    // Nothing names no place to select, so it is a paste's place to put nothing.
+    const answer = await command(
+      mark === "nothing"
+        ? { name: "pasteFromClipboard", destination: to(target) }
+        : { name: "setSelection", target },
+    );
+    expect(answer.ran, `${mark}: ${answer.message}`).toBe(true);
   });
 
+  const RANGES = {
+    rangeExclusive: { excludeAnchor: true, excludeActive: true },
+    rangeInclusive: { excludeAnchor: false, excludeActive: false },
+    rangeExcludingEnd: { excludeAnchor: false, excludeActive: true },
+  } as const;
+  const LISTED_RANGES = ["rangeExclusive", "rangeInclusive", "rangeExcludingEnd"] as const;
+  test.each(LISTED_RANGES)("the %s compound target selects a range", async (range) => {
+    mount(`<textarea data-composer-field style="width:300px;height:80px">${TEXT}</textarea>`);
+    const answer = await command({
+      name: "setSelection",
+      target: {
+        type: "range",
+        anchor: hatOn("alpha"),
+        active: hatOn("gamma"),
+        ...RANGES[range],
+      },
+    });
+    expect(answer.ran, `${range}: ${answer.message}`).toBe(true);
+  });
+
+  type Modifier = (typeof WORKING_MODIFIERS)[number];
+  // These set several selections, so the forms below run them on commands that take several targets.
+  type MultiModifier = "everyScope" | "excludeInterior" | "keepEmptyFilter";
+  const MULTI: readonly MultiModifier[] = ["everyScope", "excludeInterior", "keepEmptyFilter"];
   const word = { type: "word" };
-  const MODIFIERS: Record<(typeof WORKING_MODIFIERS)[number], unknown[]> = {
+  const MODIFIERS: Record<Exclude<Modifier, MultiModifier>, unknown[]> = {
     ordinalScope: [{ type: "ordinalScope", scopeType: word, start: 0, length: 1 }],
     relativeScope: [
       { type: "relativeScope", scopeType: word, offset: 1, length: 1, direction: "forward" },
@@ -259,7 +295,11 @@ describe("the words the page lists besides actions", () => {
     keepContentFilter: [{ type: "keepContentFilter" }],
   };
 
-  test.each(WORKING_MODIFIERS)("the %s modifier is understood", async (modifier) => {
+  test.each(
+    WORKING_MODIFIERS.filter(
+      (m): m is Exclude<Modifier, MultiModifier> => !MULTI.includes(m as MultiModifier),
+    ),
+  )("the %s modifier is understood", async (modifier) => {
     const text = `say "alpha beta" now`;
     mount(`<textarea data-composer-field style="width:300px;height:80px">${text}</textarea>`);
     const answer = await run(
@@ -267,6 +307,48 @@ describe("the words the page lists besides actions", () => {
       text,
     );
     expect(answer.ran, `${modifier}: ${answer.message}`).toBe(true);
+  });
+
+  describe("the forms that set several targets", () => {
+    const MANY_TEXT = "say (alpha beta) now\n\nlast";
+    const forms = {
+      and: () => ({ type: "list", elements: [hatOn("alpha"), hatOn("now")] }),
+      every: () => ({ ...hatOn("alpha"), modifiers: [{ type: "everyScope", scopeType: word }] }),
+      bounds: () => ({
+        ...hatOn("alpha"),
+        modifiers: [
+          {
+            type: "containingScope",
+            scopeType: { type: "surroundingPair", delimiter: "parentheses" },
+          },
+          { type: "excludeInterior" },
+        ],
+      }),
+      empty: () => ({
+        ...hatOn("alpha"),
+        modifiers: [
+          { type: "everyScope", scopeType: { type: "line" } },
+          { type: "keepEmptyFilter" },
+        ],
+      }),
+    };
+    test.each(Object.keys(forms))("%s runs with chuck and carve", async (name) => {
+      for (const action of ["remove", "cutToClipboard"]) {
+        mount(
+          `<textarea data-composer-field style="width:300px;height:80px">${MANY_TEXT}</textarea>`,
+        );
+        const answer = await command({ name: action, target: forms[name as keyof typeof forms]() });
+        expect(answer.ran, `${action} ${name}: ${answer.message}`).toBe(true);
+      }
+    });
+    test("every scope on take is refused, as the window has one selection", async () => {
+      mount(
+        `<textarea data-composer-field style="width:300px;height:80px">${MANY_TEXT}</textarea>`,
+      );
+      const answer = await command({ name: "setSelection", target: forms.and() });
+      expect(answer.ran).toBe(false);
+      expect(answer.message).toMatch(/one selection/);
+    });
   });
 });
 

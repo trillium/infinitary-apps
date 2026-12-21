@@ -127,9 +127,10 @@ export function refusalOf(action: string | null): string | null {
 /**
  * The other words of the grammar the window can run, by their reference id in
  * `lib-common/references`: only text scopes (Tree-sitter is not loaded, so no
- * code scope finds anything), and the modifiers, paired delimiters and marks
- * `tests/browser/cursorless-cheatsheet.test.ts` runs in a real page. The
- * Cheatsheet lists exactly these.
+ * code scope finds anything), and the modifiers, paired delimiters, marks and
+ * ranges `tests/browser/cursorless-cheatsheet.test.ts` runs to a result in a
+ * real page. The Cheatsheet lists exactly these; whitespace as a pair fails
+ * in the engine there, so it is left off.
  */
 export const WORKING_SCOPES = [
   "character",
@@ -152,6 +153,9 @@ export const WORKING_MODIFIERS = [
   "trailing",
   "extendThroughStartOf",
   "extendThroughEndOf",
+  "everyScope",
+  "excludeInterior",
+  "keepEmptyFilter",
   "startOf",
   "endOf",
   "keepContentFilter",
@@ -164,7 +168,6 @@ export const WORKING_PAIRS = [
   "curlyBrackets",
   "squareBrackets",
   "angleBrackets",
-  "whitespace",
   "any",
 ] as const;
 export const WORKING_MARKS = [
@@ -173,5 +176,5 @@ export const WORKING_MARKS = [
   "previousSource",
   "nothing",
 ] as const;
-/** Compound forms and the every modifier that set more than one selection, which the window does not have. */
-export const REFUSED_COMPOUND_TARGETS = ["verticalRange", "listConnective"] as const;
+/** Compound targets that need a cursor on each of several targets, which the window's one selection cannot hold. */
+export const REFUSED_COMPOUND_TARGETS = ["verticalRange"] as const;

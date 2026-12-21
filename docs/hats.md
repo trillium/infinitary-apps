@@ -138,7 +138,7 @@ The page's rows come from one place:
   The same file lists the scopes, modifiers, paired delimiters and marks that work.
 - `scripts/generate-cursorless-cheatsheet.ts` writes `src/panels/cursorless/data.generated.ts` from both; `pnpm check` runs it with `--check`, and `src/renderer/src/hats/cheatsheetBuild.test.ts` fails when the file is stale.
 
-Cursorless's compound targets and the every modifier that set several selections, such as vertical ranges, "and" lists and "every", are left off, and a code scope such as a function is left off too, since the window holds no syntax trees.
+Vertical ranges, a compound target that needs a cursor on each of several targets, are left off, and a code scope such as a function is left off too, since the window holds no syntax trees.
 
 ## Tests
 

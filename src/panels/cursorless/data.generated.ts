@@ -297,6 +297,16 @@ export const CHEATSHEET_DATA: CheatsheetData = {
       "name": "Modifiers",
       "items": [
         {
+          "id": "everyScope",
+          "type": "modifier",
+          "variations": [
+            {
+              "spokenForm": "every <scope>",
+              "description": "Every instance of <scope>"
+            }
+          ]
+        },
+        {
           "id": "ordinalScope",
           "type": "modifier",
           "variations": [
@@ -399,6 +409,16 @@ export const CHEATSHEET_DATA: CheatsheetData = {
           ]
         },
         {
+          "id": "excludeInterior",
+          "type": "modifier",
+          "variations": [
+            {
+              "spokenForm": "bounds",
+              "description": "Bounding paired delimiters"
+            }
+          ]
+        },
+        {
           "id": "leading",
           "type": "modifier",
           "variations": [
@@ -473,6 +493,16 @@ export const CHEATSHEET_DATA: CheatsheetData = {
             {
               "spokenForm": "content",
               "description": "Keep content filter"
+            }
+          ]
+        },
+        {
+          "id": "keepEmptyFilter",
+          "type": "modifier",
+          "variations": [
+            {
+              "spokenForm": "empty",
+              "description": "Keep empty filter"
             }
           ]
         }
@@ -553,16 +583,6 @@ export const CHEATSHEET_DATA: CheatsheetData = {
           ]
         },
         {
-          "id": "whitespace",
-          "type": "pairedDelimiter",
-          "variations": [
-            {
-              "spokenForm": "void",
-              "description": "Space"
-            }
-          ]
-        },
-        {
           "id": "any",
           "type": "pairedDelimiter",
           "variations": [
@@ -624,6 +644,16 @@ export const CHEATSHEET_DATA: CheatsheetData = {
       "name": "Compound targets",
       "id": "compoundTargets",
       "items": [
+        {
+          "id": "listConnective",
+          "type": "compoundTargetConnective",
+          "variations": [
+            {
+              "spokenForm": "<target 1> and <target 2>",
+              "description": "<target 1> and <target 2>"
+            }
+          ]
+        },
         {
           "id": "rangeExclusive",
           "type": "compoundTargetConnective",

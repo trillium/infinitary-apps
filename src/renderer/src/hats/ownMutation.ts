@@ -14,6 +14,9 @@ export function isHatsOwnMutation(record: MutationRecord): boolean {
     ) != null;
   return (
     inside(record.target) ||
-    (record.target === document.body && [...record.addedNodes, ...record.removedNodes].every(own))
+    (record.target === document.body &&
+      // An attribute record adds and removes no nodes, which would pass `every` on its own.
+      record.type === "childList" &&
+      [...record.addedNodes, ...record.removedNodes].every(own))
   );
 }

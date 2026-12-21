@@ -190,7 +190,10 @@ function spliceDocs(git, root, paths) {
 }
 
 function runGenerators(git, root, upstream) {
-  const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  const pkgText = readFileSync(join(root, "package.json"), "utf8");
+  // A conflicted package.json names no scripts yet, so the generators wait for `finish` like any other a hand conflict holds back.
+  if (hasConflictMarkers(pkgText)) return [{ generator: "package.json", error: "package.json still holds conflict markers" }];
+  const pkg = JSON.parse(pkgText);
   const env = { PATH: `${join(root, "node_modules/.bin")}:${process.env.PATH}` };
   const failures = [];
   // A fork tree from before the lists has no refresh to run.

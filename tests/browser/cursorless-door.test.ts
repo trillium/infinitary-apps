@@ -8,8 +8,8 @@ import {
   RevealLineAt,
   Selection,
 } from "../../src/renderer/src/cursorless/lib-common/index";
-import { cardRectsNow } from "../../src/renderer/src/hats/frameActs";
 import { personsClick } from "../../src/renderer/src/hats/doorPress";
+import { cardRectsNow } from "../../src/renderer/src/hats/frameActs";
 import {
   editorsOver,
   forgetHats,

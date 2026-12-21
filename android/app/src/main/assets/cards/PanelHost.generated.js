@@ -235923,6 +235923,8 @@ ${FRAME_KEYBOARD_SCRIPT}
   const HATS_ANSWER_TIMEOUT_MS = 1e3;
   class FrameHatsAsk {
     seq = 0;
+    /** The number of the read the page last answered: a card's measured places belong to it and are void once the page reads again. */
+    lastRead = 0;
     waiting = /* @__PURE__ */ new Map();
     next() {
       return ++this.seq;
@@ -235947,6 +235949,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       if (!send) return void 0;
       const seq = this.next();
       const answer = await this.ask(seq, "hats-lines", () => send({ type: "hats-read", seq, view }));
+      if (answer) this.lastRead = seq;
       return answer ? { seq, lines: answer.lines, values: answer.values } : void 0;
     }
     async place(send, seq, at) {
@@ -247133,7 +247136,10 @@ ${FRAME_KEYBOARD_SCRIPT}
     hatsPlace(seq, at) {
       return this.hats.place(this.hatsSend(), seq, at);
     }
-    /** The rectangles of characters `from` to `to` of lines of a read, one list for each place asked, empty where the page cannot measure. */
+    /** The read the page last answered, and the rectangles of `[line, from, to]` places of a read. */
+    hatsReadSeq() {
+      return this.hats.lastRead;
+    }
     hatsMeasure(seq, at) {
       return this.hats.measure(this.hatsSend(), seq, at);
     }

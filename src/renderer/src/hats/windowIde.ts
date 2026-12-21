@@ -10,6 +10,7 @@ import {
   type TextDocumentChangeEvent,
   type TextEditor,
 } from "../cursorless/lib-common/index";
+import { type CardBoxes, cardRectsNow } from "./frameActs";
 import {
   BoxEditor,
   focusIsOther,
@@ -18,7 +19,6 @@ import {
   returnCursorToStart,
   WindowEditor,
 } from "./windowEditor";
-import { type CardBoxes, cardRectsNow } from "./frameActs";
 import { clearHighlight, flash, highlight } from "./windowFlash";
 
 /** Runs a window command by its id; the shell supplies it (`commandServer/runRequest.ts`). */

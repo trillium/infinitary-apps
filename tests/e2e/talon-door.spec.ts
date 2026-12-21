@@ -9,7 +9,7 @@ import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
-import { showCard } from "./stack";
+import { clickInBody, showCard } from "./stack";
 import { focusOn, pressWindowKey } from "./windowKeys";
 
 /**
@@ -562,7 +562,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       // The cursor goes back to the message box the command was said from.
       await expect(promptInput(page)).toBeFocused();
       // "change" removes a word of the card's box and leaves the caret there, with no refusal.
-      await body.getByLabel("File name").click();
+      await clickInBody(body.getByLabel("File name"));
       answer = await ask("cursorless.command", [
         {
           version: 7,

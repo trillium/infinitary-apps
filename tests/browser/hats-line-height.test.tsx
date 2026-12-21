@@ -5,6 +5,7 @@ import { page, userEvent } from "vitest/browser";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
+import { DRAFT, DRAFT_LINES, draftLinesWithHats } from "./hatsDraft";
 import { messageBox, messageBoxLocator } from "./prompt";
 import { answerStack, shownEntry } from "./stack";
 import { openSize, openWindow } from "./window";
@@ -77,42 +78,10 @@ function clearances(title: HTMLElement): { word: string; line: number; gap: numb
   return result;
 }
 
-/** Four lines, under the message box's cap, so the box grows to hold each of them. */
-const DRAFT = [
-  "Please gather the quarterly figures,",
-  "then bring the glossary up to date,",
-  "keep the jumpy paragraphs apart,",
-  "and copy every heading into the index.",
-].join("\n");
-
 function draftBox(): HTMLTextAreaElement {
   const box = messageBox();
   if (!box) throw new Error("The window draws no message box");
   return box;
-}
-
-/**
- * How many of the draft's lines wear a hat: a hat over a word of a line names
- * that word, lies across the box, and sits in the top of that line's box,
- * above its letters, so its bottom is within half a line of the line box's top.
- */
-function draftLinesWithHats(): number {
-  const box = draftBox();
-  const edges = box.getBoundingClientRect();
-  const style = getComputedStyle(box);
-  const line = Number.parseFloat(style.lineHeight);
-  const first = edges.top + Number.parseFloat(style.paddingTop) - box.scrollTop;
-  const hats = [...document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat]")]
-    .map((hat) => ({ word: hat.dataset.hatWord ?? "", at: hat.getBoundingClientRect() }))
-    .filter(({ at }) => {
-      const middle = at.left + at.width / 2;
-      return edges.left <= middle && middle <= edges.right;
-    });
-  return DRAFT.split("\n").filter((text, index) => {
-    const top = first + index * line;
-    const words = new Set(text.match(/[\p{L}\p{N}]+/gu));
-    return hats.some(({ word, at }) => words.has(word) && Math.abs(at.bottom - top) < line / 2);
-  }).length;
 }
 
 const spaced = () => document.documentElement.hasAttribute(HATS_LINE_HEIGHT_MARK);
@@ -168,17 +137,19 @@ test("hats sit clear of the line above while the line height for hats is on, and
   await expect.poll(() => draftBox().getBoundingClientRect().height).toBeGreaterThan(tight);
   expect(draftBox().scrollHeight).toBeLessThanOrEqual(draftBox().clientHeight);
   // Once the box has refit, each line of the draft wears a hat.
-  await expect.poll(draftLinesWithHats).toBe(DRAFT.split("\n").length);
+  await expect.poll(() => draftLinesWithHats(draftBox())).toBe(DRAFT_LINES);
   // A bigger hat spaces the lines further apart: the box grows again, and each line still wears a hat.
   const roomyBox = draftBox().getBoundingClientRect().height;
   bridge.push("inf:settings:hats", { ...DEFAULT_HATS, sizeAdjustment: 100 });
   await expect.poll(() => draftBox().getBoundingClientRect().height).toBeGreaterThan(roomyBox);
-  await expect.poll(draftLinesWithHats).toBe(DRAFT.split("\n").length);
+  await expect.poll(() => draftLinesWithHats(draftBox())).toBe(DRAFT_LINES);
   bridge.push("inf:settings:hats", DEFAULT_HATS);
   await expect.poll(() => draftBox().getBoundingClientRect().height).toBe(roomyBox);
   bridge.push("inf:keyboard:command", { command: "hats.line-height" });
   await expect.poll(spaced).toBe(false);
   await expect.poll(() => draftBox().getBoundingClientRect().height).toBe(tight);
+  // The hats follow the draft's lines back to the window's own spacing.
+  await expect.poll(() => draftLinesWithHats(draftBox())).toBe(DRAFT_LINES);
   bridge.push("inf:keyboard:command", { command: "hats.line-height" });
   await expect.poll(spaced).toBe(true);
   await userEvent.clear(messageBoxLocator());

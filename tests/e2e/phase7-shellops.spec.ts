@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { purgedTasksText } from "../../src/renderer/src/settings/generalWords";
 import { waitForFirstmateIdle } from "./crew";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -38,6 +39,8 @@ test("the purge control removes every task and its data", async () => {
   });
   await waitForFirstmateIdle(page, 20_000);
   await expect.poll(() => readdirSync(join(userDataDir, "worktrees")).length).toBeGreaterThan(0);
+  // The message brought the conversation up; closed, the stage shows the tasks' cards the purge dismisses.
+  await leaveConversation(page);
 
   // The mock seat writes Pi files. Plant the Claude copies and a retired
   // supervision transcripts dir the purge must remove with them.

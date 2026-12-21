@@ -39,7 +39,8 @@ test("the purge control removes every task and its data", async () => {
   });
   await waitForFirstmateIdle(page, 20_000);
   await expect.poll(() => readdirSync(join(userDataDir, "worktrees")).length).toBeGreaterThan(0);
-  // The message brought the conversation up; closed, the stage shows the tasks' cards the purge dismisses.
+  // The message brought the conversation up and the purge leaves it open, so it closes here for
+  // the stage to read Null state once Settings closes.
   await leaveConversation(page);
 
   // The mock seat writes Pi files. Plant the Claude copies and a retired

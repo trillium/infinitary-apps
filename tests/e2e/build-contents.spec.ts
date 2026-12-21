@@ -94,7 +94,7 @@ const LANDING_ROWS = [
 const POINTER = "settings-pointer";
 const POINTER_FIXTURE = join(process.cwd(), "tests", "fixtures", "panel-cards", POINTER);
 
-test("a card's point and command search each land on the three fork Settings rows", async () => {
+test("the settings-pointer panel's point and command search each land on the three fork Settings rows", async () => {
   const userDataDir = scratchDir("settings-rows-land-");
   seedPersonalWorkspace(userDataDir, POINTER_FIXTURE, POINTER);
   const launched = await launchApp({ packaged: true, version: VERSION, contents: CONTENTS, userDataDir });
@@ -112,7 +112,7 @@ test("a card's point and command search each land on the three fork Settings row
         const search = commandSearch(page);
         await pressWindowKey(app, "k", ["meta"]);
         await search.field.fill(title());
-        // A settings row carries no command id; its option is found by its title and section.
+        // A settings row carries no command id; its option is found by its title.
         const option = search.dialog.getByRole("option").filter({ hasText: title() });
         await expect(option).toHaveAttribute("aria-selected", "true");
         await page.keyboard.press("Enter");

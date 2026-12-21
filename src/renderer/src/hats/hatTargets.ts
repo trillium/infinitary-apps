@@ -59,6 +59,8 @@ export type EmptyBoxLine = {
   /** The width the label may fill, and its line's height, for the overlay to draw a name or tag in the box. */
   width: number;
   height: number;
+  /** The box's own font family, so the name sits in the letters the hat was measured over; a card's box leaves it to the overlay's. */
+  fontFamily?: string;
 };
 
 export type HatLine = {
@@ -563,6 +565,7 @@ function emptyBoxLine(
         secret,
         width: Number.isFinite(inner) ? Math.max(inner, 0) : rect.width,
         height: measured.first.height,
+        fontFamily: style.fontFamily,
       },
     },
   };

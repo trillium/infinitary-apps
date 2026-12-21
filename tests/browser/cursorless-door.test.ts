@@ -1691,6 +1691,7 @@ test("an empty box is never the nearest editor while focus sits on a button", as
     ],
     noCommands,
   );
-  expect(answer.ran, answer.message).toBeDefined();
+  // The read-only paragraph is the nearest editor, so the command is refused there.
+  expect(answer.ran).toBe(false);
   expect(root.querySelector<HTMLInputElement>("#plain")?.value).toBe("");
 });

@@ -112,6 +112,12 @@ Scout (`findInDocument`) runs Find in this card (`cards.find`) as the window's o
 Wherever Find in this card is refused, as with no card shown, on a panel's card, on a task's Browser tab or with Settings open, scout is refused in Find's own words, such as "No card is shown", so no Find is left open for the next card to show with the words in it.
 Scout all (`findInWorkspace`) stays refused by name.
 
+## Empty boxes
+
+An empty text box wears a hat that names the box (`docs/hats.md`, "Empty boxes"), so "take" with that hat puts the cursor in it, and pre, post and follow do the same.
+Its token is the empty spot at offset 0 of the box's editor, so copy gives nothing and chuck and change refuse in words.
+A bring to the hat writes only in a message, note or card box while `hatWrites` is `message-boxes`, and any other box refuses in words that name the two steps, take its hat, then bring air, which the fallback types; `every-box` writes every text box but a secret one, which is take only.
+
 ## A command that opens a box
 
 Cursorless's `executeCommand` action runs an id and then puts the old selection back.
@@ -128,7 +134,7 @@ The captain's answer for this feature is that every button may be pressed this w
 ## Tests
 
 `src/main/commandServer/commandServerDoor.test.ts` holds the files: the 3-second age, the one-line response, the lock and the key.
-`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, following and taking a link, a button and an address with no dot by "link", a written-out address in a link, in plain words and in a message box, "take file" over two paragraphs in either drawing order, "take block" on the page and in a message box, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, highlights that outlive a change of text, each focus kind and the fallback it answers, a cursor named another way refused without a write into the nearest box, and scout asking the window for Find in this card while scout all is refused by name.
+`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, following and taking a link, a button and an address with no dot by "link", a written-out address in a link, in plain words and in a message box, "take file" over two paragraphs in either drawing order, "take block" on the page and in a message box, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, highlights that outlive a change of text, each focus kind and the fallback it answers, a cursor named another way refused without a write into the nearest box, and scout asking the window for Find in this card while scout all is refused by name, and an empty box's hat: take puts the cursor in it, copy gives nothing, bring writes a message box or, under every-box, a plain box, a secret box refuses, and the refusal names take then bring air.
 `tests/browser/cursorless-scout-find.test.tsx` sends scout to the whole window as Talon's ask arrives from the main process: with no card shown it is refused in Find in this card's own words, the card that comes up next shows no Find, and on that card scout opens Find with the hat's word focused and selected.
 `tests/browser/cursorless-door-cards.test.ts` runs a card page's words through a stand-in page: take, follow, crown, caret, chuck and change, several chucks of one box last first, a read-only caret refused, a scroll keeping focus, a change giving the cursor back, the rectangles of a flash following the frame, and a change at two words refused before the page receives an edit.
 `tests/browser/cursorless-cheatsheet.test.ts` runs every action of the support table through the engine.

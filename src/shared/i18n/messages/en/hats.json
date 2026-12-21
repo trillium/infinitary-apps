@@ -16,6 +16,7 @@
   "hatsColorUserColor4": "User color 4",
   "hatsColorYellow": "yellow",
   "hatsCopyFailed": "The word could not be copied",
+  "hatsEmptyBoxNoWords": "That box is empty, so there are no words to bring, chuck or change; take it and type",
   "hatsModeLine": "Hat mode: {action}. Type the character under a hat. For a colored or shaped hat, hold ⇧ and type its color's or shape's letter first. Escape leaves.",
   "hatsNoHat": "No hat is named {keys}",
   "hatsNoTextBox": "There is no message box to bring the word into",

@@ -1534,3 +1534,141 @@ test("a phrase that began before any hats were drawn is refused in words", async
   expect(answer.ran).toBe(false);
   expect(answer.message).toBe("Infinitary had drawn no hats when you began speaking; say it again");
 });
+
+/**
+ * Intent (FORK-860, approved part empty-box-hats): an empty text box wears one
+ * hat that names the box itself, so `take <hat>` puts the cursor there; its
+ * words are never text; `bring air to <hat>` writes only in a message, note
+ * or card box under the answer message-boxes, in any non-secret box under
+ * every-box, and the refusal names the two steps.
+ */
+function hatOnBox(id: string) {
+  const hat = drawHats().find((placed) => placed.line.field?.id === id);
+  expect(hat, `a hat on the box ${id}`).toBeDefined();
+  return { hat, mark: takeHatTarget(hat) };
+}
+
+const takeBox = (id: string) => command({ name: "setSelection", target: hatOnBox(id).mark });
+
+test("take on an empty box's hat puts the cursor in the box", async () => {
+  const root = mount(
+    `<p>alpha beta</p><input id="find" placeholder="Search messages" style="width:200px">` +
+      `<textarea id="note" placeholder="Add a note" style="width:200px"></textarea>`,
+  );
+  const find = root.querySelector("#find") as HTMLInputElement;
+  const { hat } = hatOnBox("find");
+  expect(hat?.word).toBe("");
+  expect(hat?.line.text).toBe("Search messages");
+  // One hat for the box, over a letter of the first word of its hint.
+  expect("search".includes(hat?.grapheme ?? "!")).toBe(true);
+  const answer = await runCommandServerRequest("cursorless.command", [takeBox("find")], noCommands);
+  expect(answer.ran, answer.message).toBe(true);
+  expect(document.activeElement).toBe(find);
+  expect(find.selectionStart).toBe(0);
+  expect(find.value).toBe("");
+});
+
+test("copy of an empty box's hat copies nothing, as a hint is never text", async () => {
+  const root = mount(`<input id="find" placeholder="Search messages" style="width:200px">`);
+  const write = vi.spyOn(windowIde.clipboard, "writeText").mockResolvedValue(undefined);
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "copyToClipboard", target: hatOnBox("find").mark })],
+    noCommands,
+  );
+  expect(answer.ran, answer.message).toBe(true);
+  expect(write.mock.calls.map(([text]) => text).filter((text) => text !== "")).toEqual([]);
+  expect(root.querySelector<HTMLInputElement>("#find")?.value).toBe("");
+  write.mockRestore();
+});
+
+test("bring air to an empty message box's hat writes in it, and a plain box's hat refuses in two steps", async () => {
+  const root = mount(
+    `<p>alpha beta</p><textarea id="msg" data-composer-field placeholder="Message" style="width:200px"></textarea>` +
+      `<input id="plain" placeholder="Filter files" style="width:200px">`,
+  );
+  const message = root.querySelector("#msg") as HTMLTextAreaElement;
+  const plain = root.querySelector("#plain") as HTMLInputElement;
+  const bring = (id: string) =>
+    command({
+      name: "replaceWithTarget",
+      source: hatOn("beta"),
+      destination: {
+        type: "primitive",
+        insertionMode: "to",
+        target: hatOnBox(id).mark,
+      },
+    });
+  const written = await runCommandServerRequest("cursorless.command", [bring("msg")], noCommands);
+  expect(written.ran, written.message).toBe(true);
+  expect(message.value).toBe("beta");
+
+  const refused = await runCommandServerRequest("cursorless.command", [bring("plain")], noCommands);
+  expect(refused.ran).toBe(false);
+  expect(refused.message).toContain("take");
+  expect(refused.message).toContain("bring air");
+  expect(plain.value).toBe("");
+});
+
+test("every-box widens the write to a plain box but never a secret one", async () => {
+  applyHats({ ...DEFAULT_HATS, enabled: true, showOnStart: true, hatWrites: "every-box" });
+  const root = mount(
+    `<p>alpha beta</p><input id="plain" placeholder="Filter files" style="width:200px">` +
+      `<input id="secret" type="password" placeholder="Passphrase" style="width:200px">`,
+  );
+  const plain = root.querySelector("#plain") as HTMLInputElement;
+  const secret = root.querySelector("#secret") as HTMLInputElement;
+  const bring = (id: string) =>
+    command({
+      name: "replaceWithTarget",
+      source: hatOn("beta"),
+      destination: { type: "primitive", insertionMode: "to", target: hatOnBox(id).mark },
+    });
+  const written = await runCommandServerRequest("cursorless.command", [bring("plain")], noCommands);
+  expect(written.ran, written.message).toBe(true);
+  expect(plain.value).toBe("beta");
+
+  const refused = await runCommandServerRequest(
+    "cursorless.command",
+    [bring("secret")],
+    noCommands,
+  );
+  expect(refused.ran).toBe(false);
+  expect(refused.message).toContain("secret");
+  expect(secret.value).toBe("");
+  // A secret box still takes the cursor.
+  const taken = await runCommandServerRequest(
+    "cursorless.command",
+    [takeBox("secret")],
+    noCommands,
+  );
+  expect(taken.ran, taken.message).toBe(true);
+  expect(document.activeElement).toBe(secret);
+});
+
+test("take then bring air types in a plain box through the fallback, as the two steps say", async () => {
+  const root = mount(
+    `<p>alpha beta</p><input id="plain" placeholder="Filter files" style="width:200px">`,
+  );
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [takeBox("plain")],
+    noCommands,
+  );
+  expect(answer.ran, answer.message).toBe(true);
+  const plain = root.querySelector("#plain") as HTMLInputElement;
+  expect(document.activeElement).toBe(plain);
+  const bring = await runCommandServerRequest(
+    "cursorless.command",
+    [
+      command({
+        name: "replaceWithTarget",
+        source: hatOn("beta"),
+        destination: { type: "implicit" },
+      }),
+    ],
+    noCommands,
+  );
+  expect(fallbackOf(bring)).toEqual({ action: "insert", modifiers: [], text: "beta" });
+  expect(plain.value).toBe("");
+});

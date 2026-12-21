@@ -20,7 +20,10 @@ import { FRAME_HATS_EDIT_MAX, FRAME_HATS_LINE_MAX, FRAME_HATS_LINES_MAX } from "
  * stands alone, so a button or a flex item is a line of its own. This is the
  * same grouping as `scanHatLines` in the window (src/renderer/src/hats/
  * hatTargets.ts); keep the two together. A text box whose value is secret
- * (a password or a one-time code) is never read, placed or edited.
+ * (a password or a one-time code) is never read, placed or edited; it and every
+ * empty box get one line that names the box itself (its hint, its name or a
+ * tag, as `emptyBoxes.ts` words them), whose hat only takes the cursor there,
+ * and a secret box's line is never written to.
  */
 export const FRAME_HATS_SCRIPT = `
   var hatsRound = { seq: 0, lines: [] };
@@ -32,6 +35,7 @@ export const FRAME_HATS_SCRIPT = `
   var HATS_REJECT = "script,style,noscript,template,svg,title,select,option,[data-inf-hats-mirror]";
   var HATS_FIELD_TYPES = /^(text|search|url|tel)$/;
   var HATS_SECRET = /(password|one-time-code|cc-number|cc-csc)/;
+  var HATS_BOX_TYPES = /^(text|search|url|tel|email|password|number)$/;
   var hatsHost = null, hatsShadow = null, hatsArmed = false, hatsTimer = 0;
   var hatsSheet = null, hatsLeading = null, hatsOwn = null;
   var HATS_FOLLOW = "a[href], button, [role=button], [role=link], [role=tab], summary, label, [data-inf-action], [data-inf-draft]";
@@ -61,6 +65,40 @@ export const FRAME_HATS_SCRIPT = `
     if (node.localName === "textarea") return !HATS_SECRET.test(node.autocomplete || "") ? node : null;
     if (node.localName !== "input" || !HATS_FIELD_TYPES.test(node.type || "text")) return null;
     return HATS_SECRET.test(node.autocomplete || "") ? null : node;
+  }
+  // Every box a person types in, a secret one included: the empty box's hat names the box, never its value.
+  function hatsBoxOf(node) {
+    if (node.localName === "textarea") return node;
+    return node.localName === "input" && HATS_BOX_TYPES.test(node.type || "text") ? node : null;
+  }
+  function hatsIsSecret(box) {
+    return box.type === "password" || HATS_SECRET.test(box.autocomplete || "");
+  }
+  function hatsNameOf(box) {
+    var direct = (box.getAttribute("aria-label") || "").trim();
+    if (direct) return direct;
+    var by = box.getAttribute("aria-labelledby");
+    if (by) {
+      var named = by.split(/s+/).map(function (id) { var one = document.getElementById(id); return one ? (one.textContent || "").trim() : ""; }).filter(Boolean).join(" ");
+      if (named) return named;
+    }
+    var labels = box.labels ? Array.prototype.slice.call(box.labels) : [];
+    for (var at = 0; at < labels.length; at++) {
+      var text = (labels[at].textContent || "").trim();
+      if (text) return text;
+    }
+    return (box.title || "").trim();
+  }
+  // What names an empty box for a hat: its hint, or its name or a one-letter tag, or nothing under "bare".
+  function hatsEmptyName(box, mode) {
+    var hint = (box.placeholder || "").trim();
+    if (hint) return { kind: "hint", text: hint.slice(0, ${FRAME_HATS_LINE_MAX}) };
+    if (mode === "bare") return null;
+    var name = hatsNameOf(box);
+    if (mode !== "tag" && name) return { kind: "name", text: name.slice(0, ${FRAME_HATS_LINE_MAX}) };
+    var named = /\\p{L}/u.exec(name);
+    var kind = box.localName === "input" ? (box.type || "text").charAt(0) : "t";
+    return { kind: "tag", text: named ? named[0].toLowerCase() : /\\p{L}/u.test(kind) ? kind : "t" };
   }
   function hatsSeen(element, memo) {
     var known = memo.get(element);
@@ -112,7 +150,7 @@ export const FRAME_HATS_SCRIPT = `
     }
     return hatsShadow;
   }
-  function hatsMirror(field) {
+  function hatsMirror(field, words) {
     var style = getComputedStyle(field), rect = field.getBoundingClientRect(), mirror = document.createElement("div");
     ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "textTransform", "textIndent", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "tabSize"].forEach(function (name) { mirror.style[name] = style[name]; });
     var borders = Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.borderRightWidth);
@@ -121,7 +159,7 @@ export const FRAME_HATS_SCRIPT = `
     mirror.style.visibility = "hidden"; mirror.style.pointerEvents = "none";
     mirror.style.whiteSpace = field.localName === "textarea" ? "pre-wrap" : "pre"; mirror.style.overflowWrap = "break-word";
     mirror.setAttribute("data-inf-hats-mirror", "");
-    mirror.textContent = field.value;
+    mirror.textContent = typeof words === "string" ? words : field.value;
     hatsRoot().appendChild(mirror);
     return mirror;
   }
@@ -232,6 +270,7 @@ export const FRAME_HATS_SCRIPT = `
     // The lines are spaced before they are read, so a hat is placed where it is drawn.
     hatsSpace(data.leading);
     var view = data.view;
+    var emptyMode = data.empty === "tag" || data.empty === "bare" ? data.empty : "name";
     if (!view || ![view.left, view.top, view.right, view.bottom].every(Number.isFinite)) return;
     var seenMemo = new Map(), inlineMemo = new Map(), clipMemo = new Map(), viewMemo = new Map(), unitRuns = new Map(), runs = [], run = null;
     var inView = function (element) {
@@ -260,6 +299,16 @@ export const FRAME_HATS_SCRIPT = `
           continue;
         }
         run = null;
+        var box = hatsBoxOf(node);
+        if (box && inView(box) && hatsSeen(box, seenMemo) && box.getClientRects().length) {
+          // A secret box is never read: its hat is for taking the cursor there, whatever it holds.
+          var secret = hatsIsSecret(box);
+          if (secret || !box.value) {
+            var named = hatsEmptyName(box, emptyMode);
+            if (named) { runs.push({ field: box, text: named.text, pre: true, empty: named.kind, secret: secret }); total++; }
+            continue;
+          }
+        }
         var field = hatsFieldOf(node);
         if (field && field.value && inView(field) && hatsSeen(field, seenMemo) && field.getClientRects().length) { runs.push({ field: field, text: field.value, pre: true }); total++; }
         continue;
@@ -293,13 +342,13 @@ export const FRAME_HATS_SCRIPT = `
       var shift = 0, clip = null, element, clipFor;
       if (one.field) {
         element = one.field;
-        var mirror = hatsMirror(one.field); mirrors.push(mirror);
+        var mirror = hatsMirror(one.field, one.empty ? one.text : undefined); mirrors.push(mirror);
         one.segments = [{ node: mirror.firstChild, at: 0, length: one.text.length, element: one.field }];
         shift = -one.field.scrollTop;
         var box = one.field.getBoundingClientRect();
         clip = { left: Math.max(view.left, box.left), top: Math.max(view.top, box.top), right: Math.min(view.right, box.right), bottom: Math.min(view.bottom, box.bottom) };
         clipFor = function () { return clip; };
-        if (values.length < 64) values.push([owner, one.text.slice(0, ${FRAME_HATS_LINE_MAX} * 8)]);
+        if (!one.empty && values.length < 64) values.push([owner, one.text.slice(0, ${FRAME_HATS_LINE_MAX} * 8)]);
       } else {
         element = one.unit;
         clipFor = function (piece) { return hatsClip(piece.element, view, clipMemo); };
@@ -313,12 +362,15 @@ export const FRAME_HATS_SCRIPT = `
         if (!shown) return;
         var hit = document.elementFromPoint(shown.first.left + shown.first.width / 2, shown.first.top + shown.first.height / 2);
         if (!hit || !(element.contains(hit) || hit.contains(element) || shown.first.element.contains(hit) || hit.contains(shown.first.element))) return;
-        flat.push({ pieces: pieces, text: text, field: one.field || null, base: cut[0], shift: shift, pre: one.pre, code: code });
+        flat.push({ pieces: pieces, text: text, field: one.field || null, base: cut[0], shift: shift, pre: one.pre, code: code, empty: one.empty || null });
         lines.push({
           owner: owner, base: (one.index || 0) * 10000000 + (one.field || one.pre ? cut[0] : 0), text: text, from: shown.from, to: Math.min(shown.to, text.length),
           top: shown.first.top, left: shown.first.left, font: Number.parseFloat(getComputedStyle(shown.first.element).fontSize) || 14,
-          field: one.field ? (one.field.readOnly || one.field.disabled ? 2 : 1) : 0,
-          code: code
+          field: one.field ? (one.secret || one.field.readOnly || one.field.disabled ? 2 : 1) : 0,
+          code: code,
+          empty: one.empty || undefined, secret: one.secret ? true : undefined,
+          room: one.empty ? Math.max(0, one.field.clientWidth - Number.parseFloat(getComputedStyle(one.field).paddingLeft) - Number.parseFloat(getComputedStyle(one.field).paddingRight)) : undefined,
+          tall: one.empty ? shown.first.height : undefined
         });
       });
     });
@@ -339,7 +391,7 @@ export const FRAME_HATS_SCRIPT = `
       if (end <= start || out.length >= 64) return;
       if (line.field) {
         if (!line.field.isConnected) return;
-        var mirror = mirrors.get(line.field) || hatsMirror(line.field);
+        var mirror = mirrors.get(line.field) || hatsMirror(line.field, line.empty ? line.text : undefined);
         mirrors.set(line.field, mirror);
         node = mirror.firstChild;
         // The copy never scrolls, and the box may have scrolled since the read, so its scroll is read here and not taken from the read's shift.
@@ -364,7 +416,7 @@ export const FRAME_HATS_SCRIPT = `
         if (piece && line.field) {
           if (!line.field.isConnected) piece = null;
           else {
-            var mirror = mirrors.get(line.field) || hatsMirror(line.field);
+            var mirror = mirrors.get(line.field) || hatsMirror(line.field, line.empty ? line.text : undefined);
             mirrors.set(line.field, mirror);
             node = mirror.firstChild;
           }
@@ -454,6 +506,29 @@ export const FRAME_HATS_SCRIPT = `
     }
     reply(drawn ? "done" : "moved");
   }
+  // An empty box's hat names the box itself: taking it puts the caret in the box, and only a box that can be written takes words.
+  function hatsActEmpty(line, data, reply) {
+    var box = line.field;
+    if (!box || !box.isConnected) { reply("moved"); return; }
+    if (data.act === "scroll") {
+      var block = data.block === "start" || data.block === "center" || data.block === "end" ? data.block : "nearest";
+      box.scrollIntoView({ block: block, behavior: "instant" });
+      reply("done");
+      return;
+    }
+    if (data.act === "edit") {
+      var text = typeof data.text === "string" ? data.text : "";
+      if (!text || text.length > ${FRAME_HATS_EDIT_MAX} || box.readOnly || box.disabled || hatsIsSecret(box)) { reply("locked"); return; }
+      if (box.value) { reply("moved"); return; }
+      hatsEdit(box, 0, 0, text);
+      reply("done");
+      return;
+    }
+    if (data.act !== "take" && data.act !== "caret") { reply("none"); return; }
+    box.focus({ preventScroll: true });
+    try { box.setSelectionRange(0, 0); } catch (e) { /* an email or number box has no caret to place */ }
+    reply("done");
+  }
   function hatsAct(data) {
     if (data.act === "insert") { hatsInsert(data); return; }
     // A spoken phrase names the hats drawn when it began, which an earlier read may hold; each line is still checked live below.
@@ -461,6 +536,7 @@ export const FRAME_HATS_SCRIPT = `
     var line = round && Number.isSafeInteger(data.line) ? round.lines[data.line] : null;
     var reply = function (result) { post({ type: "hats-acted", document: documentId, seq: data.seq, result: result }); };
     if (!line) { reply("moved"); return; }
+    if (line.empty) { hatsActEmpty(line, data, reply); return; }
     var from = data.from, to = data.to, word = typeof data.word === "string" ? data.word : "";
     // A take of one block of code may run on to a later line of the same block; the later line is checked as the first is.
     var tail = null;

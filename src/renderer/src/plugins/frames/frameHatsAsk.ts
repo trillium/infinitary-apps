@@ -24,6 +24,11 @@ type ActAsk = Omit<Extract<HostMessage, { type: "hats-act" }>, "fm" | "type" | "
  * panels"): each ask waits for the answer of its own kind and sequence number,
  * so a forged or late answer changes nothing else.
  */
+export type HatsView = { left: number; top: number; right: number; bottom: number };
+export type HatsEmpty = "name" | "tag" | "bare";
+/** What a read takes besides the way to send: the part of the frame that shows, and how a box with no hint is named. */
+export type HatsRead = [view: HatsView, leading: number | null, empty?: HatsEmpty];
+
 export class FrameHatsAsk {
   private seq = 0;
   /** The number of the read the page last answered: a card's measured places belong to it and are void once the page reads again. */
@@ -63,13 +68,14 @@ export class FrameHatsAsk {
    */
   async read(
     send: HatsSend | undefined,
-    view: { left: number; top: number; right: number; bottom: number },
+    view: HatsView,
     leading: number | null,
+    empty?: HatsEmpty,
   ) {
     if (!send) return undefined;
     const seq = this.next();
     const answer = await this.ask(seq, "hats-lines", () =>
-      send({ type: "hats-read", seq, view, leading }),
+      send({ type: "hats-read", seq, view, leading, ...(empty ? { empty } : {}) }),
     );
     if (answer) this.lastRead = seq;
     return answer ? { seq, lines: answer.lines, values: answer.values } : undefined;

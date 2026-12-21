@@ -1,7 +1,9 @@
+import { DEFAULT_HATS } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { runHatAction } from "./hatActions";
 import type { PlacedHat } from "./hatAllocator";
+import { applyHats, resetHats } from "./hatsState";
 
 /** Intent: FORK-25's plan card: chuck and change write only in the message box (`data-composer-field`), and refuse in words elsewhere. */
 
@@ -147,5 +149,82 @@ describe("the copy hat action", () => {
     const outcome = runHatAction("copy", hatOver(box, "beta"), null);
     if (!("later" in outcome)) throw new Error("copy gave no write to wait for");
     await expect(outcome.later).resolves.toBe(m.hatsCopyFailed());
+  });
+});
+
+/**
+ * Intent (FORK-860, approved part empty-box-hats): in hat mode the default key
+ * on an empty box's hat puts the cursor in the box, copy takes it and puts
+ * nothing on the clipboard, and no hat writes into a secret box.
+ */
+describe("the hat of an empty box", () => {
+  beforeEach(() => {
+    vi.stubGlobal("HTMLTextAreaElement", FakeTextArea);
+    vi.stubGlobal("HTMLInputElement", FakeInput);
+    vi.stubGlobal("document", { execCommand: () => false });
+    resetHats();
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  function emptyBoxHat(field: FakeField): PlacedHat {
+    return {
+      word: "",
+      start: 0,
+      end: 0,
+      line: {
+        field,
+        inFrame: null,
+        segments: [],
+        empty: { kind: "hint", secret: false, width: 100, height: 16 },
+      },
+    } as unknown as PlacedHat;
+  }
+
+  it("takes the box, with its cursor at the empty spot, for take and for copy", () => {
+    const written: string[] = [];
+    vi.stubGlobal("navigator", {
+      clipboard: { writeText: async (text: string) => void written.push(text) },
+    });
+    for (const action of ["take", "point", "follow", "copy"] as const) {
+      const box = new FakeInput("", []);
+      let focused = false;
+      box.focus = () => {
+        focused = true;
+      };
+      box.selectionStart = 5;
+      expect(runHatAction(action, emptyBoxHat(box), null), action).toEqual({ done: true });
+      expect(focused, action).toBe(true);
+      expect(box.selectionStart, action).toBe(0);
+    }
+    expect(written).toEqual([]);
+  });
+
+  it("refuses bring, chuck and change in words, since the box has no words", () => {
+    const box = new FakeTextArea("", ["data-composer-field"]);
+    for (const action of ["chuck", "change"] as const)
+      expect(runHatAction(action, emptyBoxHat(box), null)).toEqual({
+        refused: m.hatsEmptyBoxNoWords(),
+      });
+    expect(runHatAction("bring", emptyBoxHat(box), null)).toEqual({
+      refused: m.hatsEmptyBoxNoWords(),
+    });
+  });
+
+  it("brings a word into a plain box only under every-box, and never into a secret one", () => {
+    const source = hatOver(null, "word");
+    const plain = new FakeInput("", []);
+    expect(runHatAction("bring", source, plain as unknown as HTMLInputElement)).toHaveProperty(
+      "refused",
+    );
+    applyHats({ ...DEFAULT_HATS, hatWrites: "every-box" });
+    expect(runHatAction("bring", source, plain as unknown as HTMLInputElement)).toEqual({
+      done: true,
+    });
+    expect(plain.value).toBe("word");
+    const secret = Object.assign(new FakeInput("", []), { type: "password" });
+    expect(runHatAction("bring", source, secret as unknown as HTMLInputElement)).toHaveProperty(
+      "refused",
+    );
+    expect(secret.value).toBe("");
   });
 });

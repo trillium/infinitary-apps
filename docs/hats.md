@@ -22,6 +22,8 @@ A row an older or newer build wrote that this build cannot read is the defaults,
 | Hat shapes | `cursorless.hatEnablement.shapes` | none beyond the plain shape |
 | Hat size | `cursorless.hatSizeAdjustment` | 0 percent |
 | Hat height | `cursorless.hatVerticalOffset` | 0 percent |
+| A box with no hint (`noHintBox`) | none: Infinitary's own | name |
+| Where bring writes (`hatWrites`) | none: Infinitary's own | message boxes |
 | Line height for hats | none: Infinitary's own, this Mac's look | on |
 | Cursorless uses the card cursor | none: Infinitary's own, this Mac's look | on |
 | Word separators | `cursorless.wordSeparators` | `_` |
@@ -79,6 +81,26 @@ Text in a card's or panel's frame wears hats through the bridge ("Cards and pane
 A text node whose paragraph, bullet or row is out of view is skipped before any line of it is measured.
 A scan keeps at most `HAT_SCAN_LIMIT` lines that show in the window and runs again, a moment after the page changes, scrolls or resizes.
 A change the overlay itself makes (its hats, its mirror) never starts a scan.
+
+## Empty boxes
+
+Each visible empty text box (an input or a textarea) wears one hat that names the box itself, so `take <hat>` puts the cursor in it (`emptyBoxes.ts`, `hatTargets.ts`).
+The hat sits over a letter of the first word of the box's hint (its placeholder), placed by the same allocator among the other hats: the scan hands the allocator the hint as the box's text, and afterwards the hat's token is the box's empty spot, offset 0 of its `BoxEditor` (`nameEmptyBoxes` in `hatAllocator.ts`).
+Hint words are never text, so copy gives nothing, and a hint hat is dropped once the box holds text, whose own words wear hats; `take file` and `post file` already name the whole box.
+`noHintBox` says what a box with no hint shows:
+
+- `name` (the default) shows the box's accessible name (its label or aria-label), dim inside the box and drawn by the overlay only while hats show, with the hat on it;
+- `tag` shows a one-letter tag at the box's left edge wearing the hat;
+- `bare` gives that box no hat.
+
+Take, pre, post, follow and hat mode's default key put the cursor at the empty spot; chuck and change have no word to act on and refuse in words.
+A secret, disabled or read-only box gets a hat for take only, and its value is never read.
+`hatWrites` says where bring writes at an empty box's hat (`boxWriteRule` in `windowEditor.ts`):
+
+- `message-boxes` (the default) writes only in a message, note or card box, and refuses any other in words that name the two steps, "take its hat, then bring air";
+- `every-box` widens the message box's own edit (`editAnyBox`) to every text box but secret ones, which stay take only.
+
+A card's or panel's box wears the same hat through the bridge ("Cards and panels"), under the same secret rule.
 
 ## Where hats are left out
 
@@ -215,8 +237,8 @@ Vertical ranges, a compound target that needs a cursor on each of several target
 `tests/browser/hats-line-height-cards.test.tsx` draws the real window with a card whose body wraps over four lines: as a fresh read of the page draws them, the hats over its later lines sit below the letters of the line above, with a bigger hat too, and the command, hidden hats and Cursorless off give the page its own spacing back; a drawing in the body keeps the page's own line height throughout.
 `src/core/core.settingsParity.forkSwitches.test.ts` reads Line height for hats on in a fresh home and turns it off and on through the first mate's `app_change`, as its Settings switch does.
 `tests/browser/hats-settings.test.tsx` draws the real window: a card's title wears a hat on every word, and Settings, Appearance puts hats on its tabs and theme tiles and none on a row's title or description.
-`tests/browser/hats-scan.test.ts` scans a real layout: a bullet with bold words and a link, a table row, a button and a preformatted block as lines, clipped and scrolled text, a covered message box and the measuring a busy window needs, counted, never timed.
-`tests/browser/frame-hats.test.ts` runs the real bridge in a sandboxed frame: line grouping, secret fields, take, follow, chuck and its refusals, placement, and the rectangles of a text box's words however far the box is scrolled.
+`tests/browser/hats-scan.test.ts` (which also scans an empty box's hint, name, tag and a secret box that is never read) scans a real layout: a bullet with bold words and a link, a table row, a button and a preformatted block as lines, clipped and scrolled text, a covered message box and the measuring a busy window needs, counted, never timed.
+`tests/browser/frame-hats.test.ts` runs the real bridge in a sandboxed frame: line grouping, secret fields, take, follow, chuck and its refusals, placement, and a card's empty boxes named by hint or name, a secret box never read and take putting the caret in a box, and the rectangles of a text box's words however far the box is scrolled.
 `tests/browser/hats-focused-box.test.ts` holds that a focused text box ranks first, though a button's corner is nearer its middle than its own lines, so its words keep their hats when more of the window's words join.
 `tests/browser/hats-overlay-pages.test.tsx` runs the overlay over a stand-in page: a page that never answers costs only its own hats, a card's hat keeps its letter across a rescan, a closed card's hats go, hat mode holds its keys until the fresh read lands, and Escape leaves at once.
 `tests/browser/hat-frames-places.test.ts` holds that a point a page answers outside the part of the frame that shows draws no hat.

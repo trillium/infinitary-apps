@@ -188,3 +188,91 @@ test("a link scrolled out of a showing paragraph leaves the words after it where
   expect(after).toEqual(whole);
   expect(whole.join(" ")).toContain("first link text here and then");
 });
+
+/**
+ * Intent (FORK-860, approved part empty-box-hats): every visible empty text
+ * box is one line that names the box, over the first word of its hint; a box
+ * with no hint follows the answer to no-hint-box; a secret box is never read.
+ */
+test("an empty box with a hint is one line whose hat word is the hint's first word", () => {
+  mount(
+    `<input id="find" placeholder="Search messages here" style="font:16px monospace;width:240px">` +
+      `<textarea id="note" placeholder="Add a note" style="font:16px monospace;width:240px"></textarea>`,
+  );
+  const scan = scanHatLines();
+  const find = scan.lines.find((line) => line.field?.id === "find");
+  const note = scan.lines.find((line) => line.field?.id === "note");
+  scan.release();
+  expect(find?.text).toBe("Search messages here");
+  expect(find?.empty).toMatchObject({ kind: "hint", secret: false });
+  expect(note?.empty?.kind).toBe("hint");
+  expect(scan.lines.filter((line) => line.field?.id === "find")).toHaveLength(1);
+});
+
+test("a box holding text keeps its word lines and is not an empty box", () => {
+  mount(
+    `<input id="held" placeholder="Search" value="alpha beta" style="font:16px monospace;width:240px">`,
+  );
+  const scan = scanHatLines();
+  scan.release();
+  expect(scan.lines.map((line) => line.text)).toEqual(["alpha beta"]);
+  expect(scan.lines[0]?.empty).toBeUndefined();
+});
+
+test("a box with no hint shows its name, a tag or nothing, as the answer says", () => {
+  mount(
+    `<label for="who">Your email</label><input id="who" style="font:16px monospace;width:240px">` +
+      `<input id="aria" aria-label="Branch name" style="font:16px monospace;width:240px">` +
+      `<input id="bare" style="font:16px monospace;width:240px">`,
+  );
+  const named = scanHatLines(document.body, "name");
+  const byName = (id: string) => named.lines.find((line) => line.field?.id === id);
+  expect(byName("who")?.text).toBe("Your email");
+  expect(byName("who")?.empty?.kind).toBe("name");
+  expect(byName("aria")?.text).toBe("Branch name");
+  // A box with no name at all still has something to wear a hat on.
+  expect(byName("bare")?.empty?.kind).toBe("tag");
+  named.release();
+
+  const tagged = scanHatLines(document.body, "tag");
+  const tag = tagged.lines.find((line) => line.field?.id === "who");
+  tagged.release();
+  expect(tag?.text).toBe("y");
+  expect(tag?.empty?.kind).toBe("tag");
+
+  const none = scanHatLines(document.body, "bare");
+  none.release();
+  expect(none.lines.filter((line) => line.field)).toEqual([]);
+});
+
+test("a hint wins over the answer, and bare leaves a hinted box its hat", () => {
+  mount(`<input id="find" placeholder="Search" style="font:16px monospace;width:240px">`);
+  const scan = scanHatLines(document.body, "bare");
+  scan.release();
+  expect(scan.lines.map((line) => line.empty?.kind)).toEqual(["hint"]);
+});
+
+test("a secret box gets a hat and its value is never read", () => {
+  mount(
+    `<input id="pass" type="password" placeholder="Passphrase" style="font:16px monospace;width:240px">` +
+      `<input id="code" autocomplete="one-time-code" placeholder="Code" style="font:16px monospace;width:240px">`,
+  );
+  const reads: string[] = [];
+  for (const id of ["pass", "code"]) {
+    const field = document.getElementById(id) as HTMLInputElement;
+    Object.defineProperty(field, "value", {
+      get() {
+        reads.push(id);
+        return "hunter2";
+      },
+      set() {},
+    });
+  }
+  const scan = scanHatLines();
+  scan.release();
+  expect(scan.lines.map((line) => [line.field?.id, line.empty?.secret])).toEqual([
+    ["pass", true],
+    ["code", true],
+  ]);
+  expect(reads).toEqual([]);
+});

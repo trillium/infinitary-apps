@@ -43,7 +43,7 @@ import {
 } from "./frameCapture";
 import type { FrameControllerDeps, WatchdogTimers } from "./frameControllerDeps";
 import { FrameFind, type FrameSection } from "./frameFind";
-import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
+import { FrameHatsAsk, type HatsRead, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { questionsOf } from "./frameQuestions";
 import { FrameReadAloud } from "./frameReadAloud";
@@ -1169,11 +1169,8 @@ export class FrameController {
   }
 
   /** The lines of words the page shows inside `view`, the part of the frame that shows, spaced by `leading` first (docs/hats.md, "Cards and panels"). */
-  hatsRead(
-    view: { left: number; top: number; right: number; bottom: number },
-    leading: number | null,
-  ) {
-    return this.hats.read(this.hatsSend(), view, leading);
+  hatsRead(...ask: HatsRead) {
+    return this.hats.read(this.hatsSend(), ...ask);
   }
 
   /** Sets Line height for hats' spacing on the page's lines, or its own spacing with null, with no read (docs/hats.md). */

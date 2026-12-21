@@ -231,6 +231,12 @@ Scout (`findInDocument`) runs Find in this card (`cards.find`) as the window's o
 Wherever Find in this card is refused, as with no card shown, on a panel's card, on a task's Browser tab or with Settings open, scout is refused in Find's own words, such as "No card is shown", so no Find is left open for the next card to show with the words in it.
 Scout all (`findInWorkspace`) runs the tasks panel's find (`panel:now/find`) with the target's words.
 
+## Empty boxes
+
+An empty text box wears a hat that names the box (`docs/hats.md`, "Empty boxes"), so "take" with that hat puts the cursor in it, and pre, post and follow do the same.
+Its token is the empty spot at offset 0 of the box's editor, so copy gives nothing and chuck and change refuse in words.
+A bring to the hat writes only in a message, note or card box while `hatWrites` is `message-boxes`, and any other box refuses in words that name the two steps, take its hat, then bring air, which the fallback types; `every-box` writes every text box but a secret one, which is take only.
+
 ## A command that opens a box
 
 Cursorless's `executeCommand` action runs an id and then puts the old selection back.
@@ -279,7 +285,12 @@ a bring with the cursor in a password box writing nothing in it or in a message 
 a bring with the setting off writing into no box and typing nothing for Talon,
 and crown,
 center and bottom putting a word of a long paragraph at the top,
-middle and bottom of its list.
+middle and bottom of its list,
+and an empty box's hat: take puts the cursor in it,
+copy gives nothing,
+bring writes a message box or, under every-box, a plain box,
+a secret box refuses,
+and the refusal names take then bring air.
 `tests/browser/cursorless-action-map.test.ts` runs comment on a card's word, on a range across lines, on the whole card, on the current selection, a second comment while a note box is open, and where Annotate cannot reach, fold and unfold in both directions, the mapped actions, scout all with its words, hover, the card and task a hat names, a command id on a task and its refusals, and the status line's words through the engine.
 `tests/browser/cursorless-scout-find.test.tsx` sends scout to the whole window as Talon's ask arrives from the main process: with no card shown it is refused in Find in this card's own words, the card that comes up next shows no Find, and on that card scout opens Find with the hat's word focused and selected.
 `tests/browser/cursorless-door-cards.test.ts` runs a card page's words through a stand-in page: take, follow, crown on a whole line and on a word, caret, chuck and change, several chucks of one box last first, a read-only caret refused, a scroll keeping focus, a change giving the cursor back, the rectangles of a flash following the frame, and a change at two words refused before the page receives an edit.

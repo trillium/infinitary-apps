@@ -9,6 +9,13 @@ import { Position, Range, type TextDocument, type TextLine } from "../cursorless
  * words it read off the screen in the same document (`ios/Infinitary/HatsRuntime`).
  */
 export class WindowDocument implements TextDocument {
+  /**
+   * Whether the words that name an empty box show as text. They do only while
+   * hats are allocated, which tokenizes them; a command reads them as no text,
+   * since a hint is never text (docs/hats.md, "Empty boxes").
+   */
+  exposed = false;
+
   readonly uri: URI;
   readonly filename: string;
   readonly eol = "LF" as const;
@@ -19,7 +26,7 @@ export class WindowDocument implements TextDocument {
   private readonly length: number;
 
   constructor(
-    private readonly lines: readonly { readonly text: string }[],
+    private readonly lines: readonly { readonly text: string; readonly empty?: unknown }[],
     /** The page's own prose is plain text; a block of code names its language and is a file of its own. */
     readonly languageId = "plaintext",
     id = "window",
@@ -45,9 +52,14 @@ export class WindowDocument implements TextDocument {
     return this.lines.length;
   }
 
+  private textOf(index: number): string {
+    const line = this.lines[index];
+    return !line || (line.empty && !this.exposed) ? "" : line.text;
+  }
+
   get range(): Range {
     const last = Math.max(this.lines.length - 1, 0);
-    return new Range(0, 0, last, this.lines[last]?.text.length ?? 0);
+    return new Range(0, 0, last, this.textOf(last).length);
   }
 
   lineAt(lineOrPosition: number | Position): TextLine {
@@ -57,7 +69,7 @@ export class WindowDocument implements TextDocument {
     return new InMemoryTextLine(
       clamped,
       this.starts[clamped] ?? 0,
-      this.lines[clamped]?.text ?? "",
+      this.textOf(clamped),
       last ? undefined : "\n",
     );
   }
@@ -79,10 +91,10 @@ export class WindowDocument implements TextDocument {
   }
 
   getText(range?: Range): string {
-    if (!range) return this.lines.map((line) => line.text).join("\n");
+    if (!range) return this.lines.map((_, index) => this.textOf(index)).join("\n");
     const out: string[] = [];
     for (let at = range.start.line; at <= range.end.line; at++) {
-      const text = this.lines[at]?.text ?? "";
+      const text = this.textOf(at);
       out.push(
         text.slice(
           at === range.start.line ? range.start.character : 0,

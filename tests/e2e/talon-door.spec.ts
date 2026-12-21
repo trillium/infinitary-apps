@@ -302,6 +302,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
 
     await test.step("scout opens the card's find, and bring with the cursor there answers with a fallback", async () => {
       await showCard(page, "Ready to merge");
+      // Wait for the card page's first read: a command names hats as they are after it.
       await hatOver(page, "Merge", cardBodyElement(page, "Ready to merge"));
       const scouted = await hatOver(
         page,
@@ -372,6 +373,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
     ] as const) {
       await test.step(`follow on a hat over a card's ${label} button presses it`, async () => {
         await showCard(page, title);
+        // Wait for the card page's first read: a command names hats as they are after it.
         await hatOver(page, bodyWord, cardBodyElement(page, title));
         const hat = await hatOver(
           page,
@@ -521,6 +523,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
 
     await test.step("follow link on a word of a card's two-word button presses it", async () => {
       await showCard(page, "Ready to publish");
+      // Wait for the card page's first read: a command names hats as they are after it.
       await hatOver(page, "Send", cardBodyElement(page, "Ready to publish"));
       const answer = await ask("cursorless.command", [
         {

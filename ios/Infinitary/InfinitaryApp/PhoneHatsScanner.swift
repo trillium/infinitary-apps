@@ -106,6 +106,22 @@ enum PhoneHatsScanner {
             }
             index = end
         }
-        return PhoneHatsReading.Line(text: text, frame: frame, centers: centers, boxes: boxes)
+        return PhoneHatsReading.Line(text: text, frame: frame, centers: centers, boxes: even(boxes, letters: letters, in: frame))
+    }
+
+    /// The line's word boxes from its letters' baseline and capital height, so its hats share one size and one height
+    /// over the letters. Vision's word boxes are no measure of the font: two rows of the same words in the same font
+    /// can come back one and a half times as tall as each other. A capital is about
+    /// seven tenths of the font's size; a line with fewer than three letters boxed keeps Vision's boxes.
+    private static func even(_ boxes: [CGRect], letters: [CGRect], in frame: CGRect) -> [CGRect] {
+        let inside = letters.filter { frame.contains(CGPoint(x: $0.midX, y: $0.midY)) }
+        guard inside.count >= 3 else { return boxes }
+        let bottoms = inside.map(\.maxY).sorted()
+        let baseline = bottoms[bottoms.count / 2]
+        // The tallest letters stand a capital high; the highest few are left out, being a joined pair or a mark.
+        let heights = inside.map { baseline - $0.minY }.sorted()
+        let capital = heights[Int(Double(heights.count - 1) * 0.85)]
+        guard capital > 0 else { return boxes }
+        return boxes.map { CGRect(x: $0.minX, y: baseline - capital, width: $0.width, height: capital / 0.7) }
     }
 }

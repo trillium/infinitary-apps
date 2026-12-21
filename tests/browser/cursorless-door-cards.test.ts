@@ -1,0 +1,356 @@
+import { expect, test, vi } from "vitest";
+import {
+  Position,
+  Range,
+  RevealLineAt,
+  Selection,
+} from "../../src/renderer/src/cursorless/lib-common/index";
+import { cardRectsNow } from "../../src/renderer/src/hats/frameActs";
+import { editorsOver } from "../../src/renderer/src/hats/hatAllocator";
+import type { HatLine } from "../../src/renderer/src/hats/hatTargets";
+import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
+import {
+  beginCommand,
+  endCommand,
+  MOVED_WORDS,
+  NO_CARD_BOX_WORDS,
+  NO_CARET_WORDS,
+  NOTHING_TO_FOLLOW,
+  ONE_SELECTION_WORDS,
+  READ_ONLY_WORDS,
+  WindowEditor,
+} from "../../src/renderer/src/hats/windowEditor";
+import { trackFrame } from "../../src/renderer/src/plugins/frames/frameFocus";
+import { installDoorPage, mount } from "./cursorlessDoorKit";
+
+installDoorPage();
+
+/**
+ * Intent (the captain's answer on the review of FORK-57, "build Talon on card
+ * words into this change"): a Talon command on a card word runs through the
+ * card's own page, which reads, selects, scrolls to, follows and edits it.
+ */
+/** The read of the card page the stand-in has last answered, which a card's measured places belong to. */
+let readSeq = 7;
+
+async function withCardPage(
+  run: (editor: WindowEditor, asked: Record<string, unknown>[]) => Promise<void>,
+  writable: 0 | 1 = 1,
+  answer: string = "done",
+) {
+  readSeq = 7;
+  mount(`<p>Window words here.</p>`);
+  const scan = scanHatLines();
+  const [windowLine] = scan.lines as [HatLine];
+  const frame = document.createElement("iframe");
+  document.body.append(frame);
+  const asked: Record<string, unknown>[] = [];
+  const stop = trackFrame({ current: frame }, {
+    hatsAct: async (ask: Record<string, unknown>) => {
+      asked.push(ask);
+      return answer;
+    },
+    hatsInsert: async (text: string) => {
+      asked.push({ act: "insert", text });
+      return answer;
+    },
+    hatsMeasure: async () => [[[10, 20, 30, 12]]],
+    hatsReadSeq: () => readSeq,
+    returnFocus: () => {},
+  } as never);
+  const cardLine = {
+    ...windowLine,
+    text: "Card words",
+    segments: [],
+    inFrame: { frame, seq: 7, index: 3, scale: 1, writable },
+  } as unknown as HatLine;
+  try {
+    const next = { ...cardLine, inFrame: { ...cardLine.inFrame, index: 4 } } as HatLine;
+    await run(new WindowEditor([windowLine, cardLine, next], [0, 2 ** 24, 2 * 2 ** 24], 0), asked);
+  } finally {
+    stop();
+    frame.remove();
+    scan.release();
+  }
+}
+
+test("a card page's word is selected, followed, scrolled to and edited through its page", async () => {
+  await withCardPage(async (editor, asked) => {
+    editor.goLive();
+    await editor.setSelections([new Selection(1, 5, 1, 10)]);
+    await editor.openLink(new Range(1, 0, 1, 4));
+    await editor.revealRange(new Range(1, 5, 1, 10));
+    await editor.revealLine(1, RevealLineAt.bottom);
+    await editor.edit([{ range: new Range(1, 0, 1, 5), text: "" }]);
+    expect(
+      asked.map(({ act, from, to, word, block, text, seq, line }) => ({
+        act,
+        from,
+        to,
+        word,
+        block,
+        text,
+        seq,
+        line,
+      })),
+    ).toEqual([
+      {
+        act: "take",
+        from: 5,
+        to: 10,
+        word: "words",
+        block: undefined,
+        text: undefined,
+        seq: 7,
+        line: 3,
+      },
+      {
+        act: "follow",
+        from: 0,
+        to: 4,
+        word: "Card",
+        block: undefined,
+        text: undefined,
+        seq: 7,
+        line: 3,
+      },
+      {
+        act: "scroll",
+        from: 5,
+        to: 10,
+        word: "words",
+        block: undefined,
+        text: undefined,
+        seq: 7,
+        line: 3,
+      },
+      { act: "scroll", from: 0, to: 1, word: "C", block: "end", text: undefined, seq: 7, line: 3 },
+      { act: "edit", from: 0, to: 5, word: "Card ", block: undefined, text: "", seq: 7, line: 3 },
+    ]);
+  });
+});
+
+test("a card page's refusals are in true words: moved, nothing to follow, read-only", async () => {
+  await withCardPage(
+    async (editor) => {
+      await expect(editor.setSelections([new Selection(1, 0, 1, 4)])).rejects.toThrow(MOVED_WORDS);
+    },
+    1,
+    "moved",
+  );
+  await withCardPage(
+    async (editor) => {
+      await expect(editor.openLink(new Range(1, 0, 1, 4))).rejects.toThrow(NOTHING_TO_FOLLOW);
+    },
+    1,
+    "none",
+  );
+  await withCardPage(async (editor) => {
+    await expect(editor.edit([{ range: new Range(1, 0, 1, 4), text: "" }])).rejects.toThrow(
+      READ_ONLY_WORDS,
+    );
+  }, 0);
+});
+
+/**
+ * Intent (the review of FORK-57, build-now: "edits of a card's text boxes"): pre,
+ * post, bring and a chuck of several words work in a card's text box, each
+ * edit checked by the page against its own read, last first.
+ */
+test("a caret, an insertion and several chucks in a card's text box go through its page, last first", async () => {
+  await withCardPage(async (editor, asked) => {
+    editor.goLive();
+    await editor.setSelections([new Selection(1, 5, 1, 5)]);
+    await editor.edit([{ range: new Range(1, 5, 1, 5), text: "new " }]);
+    await editor.edit([
+      { range: new Range(1, 0, 1, 4), text: "" },
+      { range: new Range(1, 5, 1, 10), text: "" },
+    ]);
+    expect(asked.map(({ act, from, to, word, text }) => ({ act, from, to, word, text }))).toEqual([
+      { act: "caret", from: 5, to: 5, word: " w", text: undefined },
+      { act: "edit", from: 5, to: 5, word: " w", text: "new " },
+      { act: "edit", from: 5, to: 10, word: "words", text: "" },
+      { act: "edit", from: 0, to: 4, word: "Card", text: "" },
+    ]);
+  });
+});
+
+test("a caret in a card's read-only words puts nothing in the page", async () => {
+  await withCardPage(async (editor, asked) => {
+    editor.goLive();
+    await editor.setSelections([new Selection(1, 5, 1, 5)]);
+    expect(asked).toEqual([]);
+  }, 0);
+});
+
+test("a bring with no place named writes at the caret of the card's box the command began in", async () => {
+  await withCardPage(async (editor, asked) => {
+    editor.goLive();
+    const [frame] = document.querySelectorAll("iframe");
+    frame?.focus();
+    beginCommand();
+    try {
+      // The window's own selection elsewhere does not matter: the cursor is the card box's caret.
+      const [caret] = editor.selections;
+      if (!caret) throw new Error("the card's box has a caret");
+      expect(caret.start.line).toBe(1);
+      await editor.edit([{ range: new Range(caret.start, caret.end), text: "air" }]);
+      // An explicit bring before the first word of the card's first line is an edit of its words, not a bring to the caret.
+      await expect(editor.edit([{ range: new Range(0, 0, 0, 0), text: "air" }])).rejects.toThrow(
+        READ_ONLY_WORDS,
+      );
+      expect(asked).toEqual([{ act: "insert", text: "air" }]);
+    } finally {
+      endCommand();
+    }
+  });
+  await withCardPage(
+    async (editor) => {
+      editor.goLive();
+      const [frame] = document.querySelectorAll("iframe");
+      frame?.focus();
+      beginCommand();
+      try {
+        const [caret] = editor.selections;
+        if (!caret) throw new Error("the card's box has a caret");
+        await expect(
+          editor.edit([{ range: new Range(caret.start, caret.end), text: "air" }]),
+        ).rejects.toThrow(NO_CARD_BOX_WORDS);
+      } finally {
+        endCommand();
+      }
+    },
+    1,
+    "none",
+  );
+});
+
+/**
+ * Intent (the review of FORK-57): a Talon command on a card word does not take
+ * the window's focus from where the command began: a scroll takes none, and a
+ * chuck gives the cursor back to the message box it was said from.
+ */
+test("a scroll leaves focus where it was and a card edit gives the cursor back to the box it began in", async () => {
+  const box = document.createElement("textarea");
+  document.body.append(box);
+  try {
+    await withCardPage(async (editor) => {
+      editor.goLive();
+      box.focus();
+      box.value = "draft";
+      box.setSelectionRange(2, 4);
+      beginCommand();
+      try {
+        await editor.revealRange(new Range(1, 5, 1, 10));
+        expect(document.activeElement).toBe(box);
+        await editor.edit([{ range: new Range(1, 0, 1, 5), text: "" }]);
+        expect(document.activeElement).toBe(box);
+        expect([box.selectionStart, box.selectionEnd]).toEqual([2, 4]);
+      } finally {
+        endCommand();
+      }
+    });
+  } finally {
+    box.remove();
+  }
+});
+
+/** Intent (docs/talon-door.md: a command that leaves one cursor per target is refused before any text changes): "change" at two card words sends the page no edit. */
+test("change at two words of a card's text box is refused before the page receives an edit", async () => {
+  await withCardPage(async (editor, asked) => {
+    editor.goLive();
+    beginCommand("clearAndSetSelection");
+    try {
+      await expect(
+        editor.edit([
+          { range: new Range(1, 0, 1, 4), text: "" },
+          { range: new Range(1, 5, 1, 10), text: "" },
+        ]),
+      ).rejects.toThrow(ONE_SELECTION_WORDS);
+      expect(asked).toEqual([]);
+    } finally {
+      endCommand();
+    }
+  });
+});
+
+/** Intent (the review of FORK-57, build-now: flash and highlight): card words are drawn where the page measured them by the frame's place now, and not once the page has read again. */
+test("a card word's rectangles follow the frame and are dropped once the page reads again", async () => {
+  await withCardPage(async (editor) => {
+    const [frame] = document.querySelectorAll("iframe");
+    const at = frame?.getBoundingClientRect() as DOMRect;
+    const [held] = await editor.cardBoxesOf({
+      type: "character",
+      start: new Position(1, 0),
+      end: new Position(1, 4),
+    });
+    const [rect] = cardRectsNow(held as never);
+    expect([rect?.left, rect?.top, rect?.width, rect?.height]).toEqual([
+      at.left + 10,
+      at.top + 20,
+      30,
+      12,
+    ]);
+    (frame as HTMLElement).style.marginLeft = "50px";
+    expect(cardRectsNow(held as never)[0]?.left).toBe(
+      (frame as HTMLElement).getBoundingClientRect().left + 10,
+    );
+    readSeq = 8;
+    expect(cardRectsNow(held as never)).toEqual([]);
+    expect(await editor.cardBoxesOf({ type: "line", start: 0, end: 0 })).toEqual([]);
+  });
+});
+
+/** Intent (the review of FORK-57): "change" on a card word removes it and the cursor lands in the card's box, with no refusal; a caret in read-only card words is refused in words. */
+test("change on a card word gives the card's box focus back, and a caret in read-only words is refused", async () => {
+  await withCardPage(async (editor, asked) => {
+    editor.goLive();
+    const [frame] = document.querySelectorAll("iframe");
+    const giveBack = vi.spyOn(frame as HTMLElement, "focus");
+    beginCommand();
+    try {
+      await editor.edit([{ range: new Range(1, 0, 1, 5), text: "" }]);
+      giveBack.mockClear();
+      await editor.setSelections([new Selection(1, 0, 1, 5)], { focusEditor: true });
+      expect(giveBack).toHaveBeenCalled();
+      expect(asked.filter(({ act }) => act === "take")).toEqual([]);
+    } finally {
+      endCommand();
+    }
+  });
+  await withCardPage(async (editor) => {
+    editor.goLive();
+    await expect(
+      editor.setSelections([new Selection(1, 5, 1, 5)], { focusEditor: true }),
+    ).rejects.toThrow(NO_CARET_WORDS);
+  }, 0);
+});
+
+test("a selection over window text and a card page keeps the window's, and one over two card lines is refused", async () => {
+  await withCardPage(async (editor, asked) => {
+    editor.goLive();
+    await editor.setSelections([new Selection(0, 0, 1, 4)]);
+    expect(window.getSelection()?.toString()).toBe("Window words here.");
+    expect(asked).toEqual([]);
+    await expect(editor.setSelections([new Selection(1, 0, 2, 4)])).rejects.toThrow();
+  });
+});
+
+/** Intent (the review of FORK-57): with a card focused, the cursor hats are ranked from stays on a line of the window's own text. */
+test("the reference cursor stays off a card page's line even when it is the nearest", () => {
+  mount(`<p>Window words here.</p>`);
+  const scan = scanHatLines();
+  const [windowLine] = scan.lines as [HatLine];
+  const cardLine = {
+    ...windowLine,
+    text: "Card words",
+    segments: [],
+    inFrame: {},
+    left: windowLine.left + 400,
+    top: windowLine.top + 400,
+  } as unknown as HatLine;
+  window.getSelection()?.removeAllRanges();
+  const { page } = editorsOver([cardLine, windowLine], { x: cardLine.left, y: cardLine.top });
+  expect(page?.selections[0]?.active.line).toBe(1);
+  scan.release();
+});

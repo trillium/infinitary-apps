@@ -163,9 +163,10 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
     return answer;
   }
   /**
-   * Hats rank from the cursor and from the words in sight, so a hat read just after this test moves
-   * focus or scrolls can be one the next round gives another word. Talon's recompute answers once the
-   * hats are drawn again, and a person reads the hats drawn after the move, as the step then does.
+   * Hats rank from the cursor and from the words in sight, so a hat read just after this test or a
+   * command moves the cursor or focus, or scrolls, can be one the next round gives another word.
+   * Talon's recompute answers once the hats are drawn again, and a person reads the hats drawn after
+   * the move, as the step then does.
    */
   async function hatsDrawnAgain(): Promise<void> {
     expect((await ask("cursorless.recomputeDecorations", [])).error).toBeNull();
@@ -206,6 +207,8 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
 
     await test.step("a command that opens a box leaves the cursor in it", async () => {
       await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await hatsDrawnAgain();
+      const focused = await hatOver(page, "beta");
       const answer = await ask("cursorless.command", [
         {
           version: 7,
@@ -216,7 +219,11 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
             commandId: "focus.main-message",
             target: {
               type: "primitive",
-              mark: { type: "decoratedSymbol", symbolColor: beta.style, character: beta.char },
+              mark: {
+                type: "decoratedSymbol",
+                symbolColor: focused.style,
+                character: focused.char,
+              },
             },
           },
         },
@@ -492,6 +499,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
     });
 
     await test.step("take block on a word of a link selects the paragraph it sits in, across the link", async () => {
+      await hatsDrawnAgain();
       const weekly = await hatOver(page, "weekly");
       const answer = await ask("cursorless.command", [
         {
@@ -550,6 +558,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       await showCard(page, "Ready to publish");
       // Wait for the card page's first read: a command names hats as they are after it.
       await hatOver(page, "Send", cardBodyElement(page, "Ready to publish"));
+      await hatsDrawnAgain();
       const answer = await ask("cursorless.command", [
         {
           version: 7,
@@ -620,6 +629,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       await expect
         .poll(() => body.locator("body").evaluate(() => String(getSelection())))
         .toBe("release ");
+      await hatsDrawnAgain();
       answer = await ask("cursorless.command", [
         {
           version: 7,
@@ -645,6 +655,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       await expect(promptInput(page)).toBeFocused();
       // "change" removes a word of the card's box and leaves the caret there, with no refusal.
       await clickInBody(body.getByLabel("File name"));
+      await hatsDrawnAgain();
       answer = await ask("cursorless.command", [
         {
           version: 7,
@@ -656,6 +667,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       expect(answer.error).toBeNull();
       await expect(body.getByLabel("File name")).toHaveValue(" word");
       await expect(body.getByLabel("File name")).toBeFocused();
+      await hatsDrawnAgain();
       // "bring" to the cursor in a card's box is answered with the fallback, which Talon types there; the window writes nothing in the box.
       answer = await ask(
         "cursorless.command",

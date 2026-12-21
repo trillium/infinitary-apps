@@ -1,12 +1,5 @@
 import { cardDataName } from "@shared/cardPictures";
-import {
-  CARD_QUESTIONS_MAX_BYTES,
-  type CardAnswer,
-  type CardQuestionsGap,
-  type CardWidth,
-  cardQuestionsBytes,
-  cardQuestionsSchema,
-} from "@shared/cards";
+import { type CardAnswer, type CardWidth, collectedQuestions } from "@shared/cards";
 import type { MoveKey } from "@shared/keyboard";
 import {
   PERSONAL_STORE_VALUE_MAX_BYTES,
@@ -434,26 +427,6 @@ type Asker = { id: number; document: string | undefined; birth: number };
 function byteLength(value: unknown): number {
   const text = JSON.stringify(value) ?? "";
   return new TextEncoder().encode(text).byteLength;
-}
-
-/**
- * A collect's question definitions, validated on their own and under their
- * bound (docs/card-evidence.md): definitions the host cannot read become the
- * reason there are none, never a lost reading.
- */
-function questionsOf(message: {
-  questions?: unknown;
-  questionsGap?: CardQuestionsGap | undefined;
-}): Pick<FrameAnswers, "questions" | "questionsGap"> {
-  if (message.questions === undefined) {
-    return message.questionsGap ? { questionsGap: message.questionsGap } : {};
-  }
-  const questions = cardQuestionsSchema.safeParse(message.questions);
-  if (!questions.success) return { questionsGap: "invalid" };
-  if (cardQuestionsBytes(questions.data) > CARD_QUESTIONS_MAX_BYTES) {
-    return { questionsGap: "too-large" };
-  }
-  return { questions: questions.data };
 }
 
 /** Where a revealed part is, and the pictures its picture opens with when the host asked for them. */
@@ -987,7 +960,7 @@ export class FrameController {
         };
         this.spec.form.onAnswers(reading);
         if (seq !== undefined) {
-          this.collecting.get(seq)?.({ ...reading, ...questionsOf(message) });
+          this.collecting.get(seq)?.({ ...reading, ...collectedQuestions(message) });
           this.collecting.delete(seq);
         }
         return;

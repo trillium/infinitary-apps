@@ -228883,6 +228883,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return new TextEncoder().encode(JSON.stringify(questions)).byteLength;
   }
   const cardQuestionsGapSchema = _enum(["no-fresh-reading", "too-large", "invalid"]);
+  function collectedQuestions(message) {
+    if (message.questions === void 0) {
+      return message.questionsGap ? { questionsGap: message.questionsGap } : {};
+    }
+    const questions = cardQuestionsSchema.safeParse(message.questions);
+    if (!questions.success) return { questionsGap: "invalid" };
+    if (cardQuestionsBytes(questions.data) > CARD_QUESTIONS_MAX_BYTES) {
+      return { questionsGap: "too-large" };
+    }
+    return { questions: questions.data };
+  }
   const cardPressInputSchema = strictObject({
     kind: _enum(["pointer", "key", "command-search"]),
     pointer: _enum(["mouse", "pen", "touch"]).optional(),
@@ -246735,17 +246746,6 @@ ${FRAME_KEYBOARD_SCRIPT}
     const text = JSON.stringify(value) ?? "";
     return new TextEncoder().encode(text).byteLength;
   }
-  function questionsOf(message) {
-    if (message.questions === void 0) {
-      return message.questionsGap ? { questionsGap: message.questionsGap } : {};
-    }
-    const questions = cardQuestionsSchema.safeParse(message.questions);
-    if (!questions.success) return { questionsGap: "invalid" };
-    if (cardQuestionsBytes(questions.data) > CARD_QUESTIONS_MAX_BYTES) {
-      return { questionsGap: "too-large" };
-    }
-    return { questions: questions.data };
-  }
   class FrameController {
     constructor(spec, theme, deps, port) {
       this.deps = deps;
@@ -247180,7 +247180,7 @@ ${FRAME_KEYBOARD_SCRIPT}
           };
           this.spec.form.onAnswers(reading);
           if (seq !== void 0) {
-            this.collecting.get(seq)?.({ ...reading, ...questionsOf(message) });
+            this.collecting.get(seq)?.({ ...reading, ...collectedQuestions(message) });
             this.collecting.delete(seq);
           }
           return;

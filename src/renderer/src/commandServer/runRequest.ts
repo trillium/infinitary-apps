@@ -16,6 +16,8 @@ import {
   actionNameOf,
   BoxEditor,
   beginCommand,
+  CURSOR_NAMED_ANOTHER_WAY,
+  cursorNamedAnotherWay,
   editsOfCommand,
   endCommand,
 } from "../hats/windowEditor";
@@ -183,6 +185,9 @@ export async function runCommandServerRequest(
     case "cursorless.command": {
       beginCommand(actionNameOf(args[0]));
       try {
+        if (cursorNamedAnotherWay(args[0])) {
+          throw new Error(CURSOR_NAMED_ANOTHER_WAY);
+        }
         await placeNow(asksForPhraseStart(args), context.prePhrase);
         const engine = await cursorlessEngine();
         const value = await engine.commandApi.runCommandSafe(...args);

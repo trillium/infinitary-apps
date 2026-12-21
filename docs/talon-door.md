@@ -49,7 +49,9 @@ Any other id is refused by name.
 
 `src/renderer/src/cursorless/` is Cursorless's own engine, `lib-engine`, `lib-common` and `lib-sentence-parser`, copied at the commit `README.md` there names.
 The window is a set of text editors (`src/renderer/src/hats/windowEditor.ts`) over the lines the hats scan reads (`docs/hats.md`, "What wears a hat"): the page's read-only text is one, and every text box is another over its whole value, so a message box with several lines, one line or nothing in it all work as VS Code's editors do.
-`windowIde.ts` is the IDE the engine runs in; it gives the engine each change a message box takes, so the cursor and selections follow the text, and the focused box is the active editor.
+`windowIde.ts` is the IDE the engine runs in; it gives the engine each change a message box takes, so the cursor and selections follow the text.
+A focused message box is the active editor.
+A focus the engine does not edit is not stood in for by another box.
 The engine's own hat allocator is not used: the overlay places the hats a person sees and hands them to the engine before each command, so a spoken hat names the hat that is drawn.
 When hats are hidden the engine gets the lines with no hats.
 
@@ -60,7 +62,8 @@ Cursorless's "link" (scope type `url`) on the page is the whole text of the link
 A word in no link or button, and every text box, keeps Cursorless's own address pattern, as in VS Code: a written-out web address with a dot in it is a link there, and following one in plain text is refused in words, since nothing holds it to press.
 Cursorless's "block" (scope type `paragraph`) ends at a blank line, and the page's text has none, so on the page it is the paragraph, bullet or other block a word sits in, across its bold words and links; a text box keeps Cursorless's own.
 The window gives both scopes (`src/renderer/src/hats/windowScopes.ts`) through a hook in the copied engine that asks the host's own scope handlers before the engine's (`README.md` there).
-Edits work only in a message box (`data-composer-field`), through the box's own edit, so undo and the draft see them as typing; on anything else, or on text that moved, the command is refused in words.
+A hat edit works only in a message box (`data-composer-field`), through the box's own edit, so undo and the draft see them as typing; on anything else, or on text that moved, that edit is refused in words.
+A cursor command in a place the engine does not edit answers with the fallback instead.
 Paste inserts what the clipboard held when the request began; the main process reads the clipboard for a paste alone, sends it to the page only for that command, and refuses a clipboard longer than 100,000 characters in words.
 The page never reads the clipboard itself, and drops what it was sent when the command ends.
 A snippet inserts its text through Cursorless's own snippet parser: each placeholder shows its default, a choice its first option, the selected-text variable the words of the range it wraps, and the cursor goes to the first placeholder.
@@ -75,6 +78,24 @@ Every command of the phrase names them again as the window's text reads now: a h
 It is dropped when a change reached its word or joined onto it: the hat stays only where the engine's tokenizer still finds a word at that place (typing "max" after "beta" makes another word).
 The window's text is measured again for every command, so words dictated a moment ago are there for a command that names no hat; "take that" and "follow that" reach text in a later phrase while it has not moved.
 A command whose word has moved or been relabelled since is refused in words, so a hat never presses or selects another word or button than the one it named.
+
+## The fallback
+
+When the cursor is not in an editor the window edits, a command whose target or destination is the cursor is answered with a fallback, as VS Code's command server does for its find box.
+Talon's cursorless-talon already types that fallback where the cursor is.
+The window does not type it, and neither Talon nor the engine is changed.
+
+`getFocusedElementType` in `engineHost.ts` reports the focus when the request runs.
+The page with no text box focused, a message box (`data-composer-field`, which an Annotate note box also carries), and a focused checkbox, radio, button or file input are `textEditor`, so the engine edits them.
+A text entry that is not a message box, including a time or datetime-local field, a card's or panel's frame, and a task browser's page (`data-browser-page`) are `other`, so the engine returns the fallback.
+A frame that is not in a card or a panel stays with the page.
+
+The commands that fall back are bring, change this, paste, chuck this, take line, wrap and call.
+A command that names the cursor another way, such as bring after this, is refused in words: "Naming the cursor that way has no meaning on Infinitary's window".
+While focus is other, no other box is the active editor, so that refusal is never a write into the nearest message box.
+
+Scout (`findInDocument`) opens find in the shown card with the target's words.
+Scout all (`findInWorkspace`) stays refused by name.
 
 ## A command that opens a box
 
@@ -92,5 +113,5 @@ The captain's answer for this feature is that every button may be pressed this w
 ## Tests
 
 `src/main/commandServer/commandServerDoor.test.ts` holds the files: the 3-second age, the one-line response, the lock and the key.
-`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, following and taking a link, a button and an address with no dot by "link", a written-out address in a link, in plain words and in a message box, "take file" over two paragraphs in either drawing order, "take block" on the page and in a message box, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, and highlights that outlive a change of text.
-`tests/e2e/talon-door.spec.ts` starts the app, finds the folder already made, then writes requests and presses the key: a take, a command that opens the message box, a line, a refused edit, a follow on a button of the window and on a card's Approve and Merge buttons, "follow link" and "take link" on a link that shows a name and one to an address with no dot, "take block" across that link, "take file" from a button of the page, "follow link" on a card's two-word button, a phrase over the real signal file after words were typed, the toggles, and a real window command, command search, that opens a box from the message.
+`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, following and taking a link, a button and an address with no dot by "link", a written-out address in a link, in plain words and in a message box, "take file" over two paragraphs in either drawing order, "take block" on the page and in a message box, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, highlights that outlive a change of text, each focus kind and the fallback it answers, a cursor named another way refused without a write into the nearest box, and scout opening find while scout all is refused by name.
+`tests/e2e/talon-door.spec.ts` starts the app, finds the folder already made, then writes requests and presses the key: a take, a command that opens the message box, a line, a refused edit, a follow on a button of the window and on a card's Approve and Merge buttons, "follow link" and "take link" on a link that shows a name and one to an address with no dot, "take block" across that link, "take file" from a button of the page, "follow link" on a card's two-word button, a phrase over the real signal file after words were typed, the toggles, a real window command, command search, that opens a box from the message, and a bring with the cursor in a card's find field whose fallback is read from `response.json`.

@@ -28,6 +28,8 @@ import { type HatLine, mirrorOf } from "./hatTargets";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const NOT_IN_WINDOW = (what: string) => `${what} has no meaning on Infinitary's window`;
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
+export const CURSOR_NAMED_ANOTHER_WAY = NOT_IN_WINDOW("Naming the cursor that way");
+// i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const NOTHING_TO_FOLLOW = "There is no link or button there to follow";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const NOT_AVAILABLE = "That button cannot be pressed right now";
@@ -58,6 +60,76 @@ const CURSOR_PER_TARGET = new Set([
   "editNewLineBefore",
   "insertSnippet",
 ]);
+
+/**
+ * The engine treats a cursor with no editor as no destinations and answers Done.
+ * A command that names the cursor in a way the fallback does not cover, while focus
+ * is in a box the engine does not edit, is refused here instead of that no-op.
+ */
+export function cursorNamedAnotherWay(command: unknown): boolean {
+  const focused = typeof document === "undefined" ? null : document.activeElement;
+  if (!focusIsOther(focused)) return false;
+  const action = (command as { action?: unknown } | null)?.action;
+  if (!action || typeof action !== "object") return false;
+  return usesCursorOutsideFallback(action as Record<string, unknown>);
+}
+
+function usesCursorOutsideFallback(action: Record<string, unknown>): boolean {
+  switch (action.name) {
+    case "replace":
+    case "replaceWithTarget":
+    case "moveToTarget":
+    case "pasteFromClipboard":
+      return destinationNamesCursorAnotherWay(action.destination);
+    case "callAsFunction":
+      return !targetIsSelection(action.argument) && containsCursor(action.argument);
+    case "wrapWithPairedDelimiter":
+    case "rewrapWithPairedDelimiter":
+      return !targetIsSelection(action.target) && containsCursor(action.target);
+    default:
+      return !targetIsSelection(action.target) && containsCursor(action.target ?? action);
+  }
+}
+
+function destinationNamesCursorAnotherWay(destination: unknown): boolean {
+  if (!destination || typeof destination !== "object") return false;
+  const described = destination as {
+    type?: string;
+    destinations?: unknown[];
+    insertionMode?: string;
+    target?: unknown;
+  };
+  if (described.type === "list") {
+    return (described.destinations ?? []).some(destinationNamesCursorAnotherWay);
+  }
+  if (described.type === "implicit") return false;
+  if (
+    described.type === "primitive" &&
+    described.insertionMode === "to" &&
+    targetIsSelection(described.target)
+  ) {
+    return false;
+  }
+  return containsCursor(described.target ?? destination);
+}
+
+function targetIsSelection(target: unknown): boolean {
+  if (!target || typeof target !== "object") return false;
+  const described = target as { type?: string; mark?: { type?: string } | null };
+  if (described.type === "implicit") return true;
+  if (described.type === "primitive") {
+    return described.mark == null || described.mark.type === "cursor";
+  }
+  return false;
+}
+
+function containsCursor(value: unknown): boolean {
+  if (!value || typeof value !== "object") return false;
+  if (Array.isArray(value)) return value.some(containsCursor);
+  const node = value as { type?: string; mark?: { type?: string } | null };
+  if (node.type === "implicit" || node.mark?.type === "cursor") return true;
+  return Object.values(node).some(containsCursor);
+}
 
 /** The name of the action a Cursorless command asks for, in any version of its shape. */
 export function actionNameOf(command: unknown): string | null {
@@ -142,6 +214,52 @@ export function noteBoxOpened(box: Element): void {
 
 export function isTextBox(element: Element | null): element is Field {
   return element instanceof HTMLTextAreaElement || element instanceof HTMLInputElement;
+}
+
+/** A box a person types in. A checkbox, radio, button or file input is not one of these. */
+export function isTextEntry(element: Element | null): element is Field {
+  if (element instanceof HTMLTextAreaElement) return true;
+  if (!(element instanceof HTMLInputElement)) return false;
+  const type = element.type;
+  return (
+    type === "text" ||
+    type === "search" ||
+    type === "url" ||
+    type === "tel" ||
+    type === "email" ||
+    type === "password" ||
+    type === "number" ||
+    type === "time" ||
+    type === "datetime-local" ||
+    type === "date" ||
+    type === "month" ||
+    type === "week" ||
+    type === ""
+  );
+}
+
+/**
+ * Whether focus is a place the engine does not edit. The focus report, the active
+ * editor and the refusal all use this, so they cannot disagree.
+ * A message box is checked first because it is a text entry the engine does edit.
+ * The browser page is checked last, so a checkbox on the page stays an editor and
+ * one inside the browser page does not.
+ */
+export function focusIsOther(focused: Element | null): boolean {
+  if (isMessageBox(focused instanceof HTMLTextAreaElement ? focused : null)) {
+    return false;
+  }
+  if (isTextEntry(focused)) return true;
+  if (
+    focused instanceof HTMLIFrameElement &&
+    focused.closest("[data-card-body], [data-side-panel]") !== null
+  ) {
+    return true;
+  }
+  if (focused instanceof Element && focused.closest("[data-browser-page]") !== null) {
+    return true;
+  }
+  return false;
 }
 
 export function isMessageBox(field: Field | null): field is HTMLTextAreaElement {

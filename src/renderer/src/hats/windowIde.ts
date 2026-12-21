@@ -1,3 +1,4 @@
+import { openCardFind, setCardFindWords } from "../cards/cardFind";
 import { copyText } from "../clipboard";
 import {
   type EditableTextEditor,
@@ -11,6 +12,7 @@ import {
 } from "../cursorless/lib-common/index";
 import {
   BoxEditor,
+  focusIsOther,
   NOT_IN_WINDOW,
   noteBoxOpened,
   returnCursorToStart,
@@ -65,11 +67,14 @@ export class WindowIde extends FakeIDE {
   get activeTextEditor(): TextEditor | undefined {
     const all = this.visibleTextEditors;
     const focused = typeof document === "undefined" ? null : document.activeElement;
-    return (
-      all.find((editor) => "field" in editor && (editor as BoxEditor).field === focused) ??
-      this.editors?.nearest ??
-      all[0]
+    const focusedEditor = all.find(
+      (editor) => "field" in editor && (editor as BoxEditor).field === focused,
     );
+    if (focusedEditor) return focusedEditor;
+    // Focus the engine does not edit is never stood in for by another box.
+    // The door refuses a cursor named another way; the engine would otherwise answer Done.
+    if (focusIsOther(focused)) return undefined;
+    return this.editors?.nearest ?? all[0];
   }
 
   get activeEditableTextEditor(): EditableTextEditor | undefined {
@@ -125,6 +130,16 @@ export class WindowIde extends FakeIDE {
   }
 
   /** Cursorless's custom actions: the id is a window command's, which runs as command search runs it. */
+  findInDocument(query: string): Promise<void> {
+    openCardFind(false);
+    setCardFindWords(query);
+    return Promise.resolve();
+  }
+
+  findInWorkspace(): Promise<void> {
+    return Promise.reject(new Error(NOT_IN_WINDOW("scout all")));
+  }
+
   async executeCommand<T>(command: string): Promise<T | undefined> {
     const before = document.activeElement;
     const answer = await this.runner?.(command);

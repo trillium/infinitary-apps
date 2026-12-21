@@ -1,5 +1,6 @@
 import { DEFAULT_HATS } from "@shared/hats";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { useCardFind } from "../../src/renderer/src/cards/cardFind";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { Range } from "../../src/renderer/src/cursorless/lib-common/index";
 import { personsClick } from "../../src/renderer/src/hats/doorPress";
@@ -51,6 +52,7 @@ afterEach(() => {
   for (const root of mounted.splice(0)) root.remove();
   window.getSelection()?.removeAllRanges();
   document.querySelector("[data-cursorless-ranges]")?.remove();
+  useCardFind.setState({ open: false, words: "", current: 0, total: 0, focus: 0, found: null });
 });
 
 function takeHatTarget(hat: { style: string; grapheme: string } | undefined) {
@@ -782,6 +784,7 @@ test("a snippet wrapped round a word keeps the word, and puts the cursor at its 
   const box = document.querySelector("textarea") as HTMLTextAreaElement;
   drawHats();
   const editor = boxEditor();
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: a snippet body in Cursorless's own syntax, not a template.
   await editor.insertSnippet("[${TM_SELECTED_TEXT}${1:note}]", [new Range(0, 6, 0, 10)]);
   expect(box.value).toBe("alpha [betanote] gamma");
   expect(box.selectionStart).toBe(11);
@@ -792,6 +795,7 @@ test("a snippet inserts its defaults, an escaped dollar sign whole, and a choice
   mount(`<p>page</p><textarea data-composer-field style="width:300px"></textarea>`);
   const box = document.querySelector("textarea") as HTMLTextAreaElement;
   drawHats();
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: a snippet body in Cursorless's own syntax, not a template.
   await boxEditor().insertSnippet("cost \\$5 ${1|low,high|} ${2:${3:deep}} $0", [
     new Range(0, 0, 0, 0),
   ]);
@@ -1231,6 +1235,7 @@ test("a spoken snippet insert and a snippet wrap go through the engine into the 
     [
       command({
         name: "insertSnippet",
+        // biome-ignore lint/suspicious/noTemplateCurlyInString: a snippet body in Cursorless's own syntax, not a template.
         snippetDescription: { type: "custom", body: "<${1:tag}>" },
         destination: { type: "primitive", insertionMode: "after", target: hatOn("beta") },
       }),
@@ -1246,6 +1251,7 @@ test("a spoken snippet insert and a snippet wrap go through the engine into the 
         name: "wrapWithSnippet",
         snippetDescription: {
           type: "custom",
+          // biome-ignore lint/suspicious/noTemplateCurlyInString: a snippet body in Cursorless's own syntax, not a template.
           body: "(${TM_SELECTED_TEXT})",
           variableName: "TM_SELECTED_TEXT",
         },
@@ -1281,6 +1287,265 @@ test("a spoken snippet insert at two targets is refused before any text changes"
   expect(answer.ran).toBe(false);
   expect(answer.message).toContain("one selection");
   expect(box.value).toBe("alpha beta gamma");
+});
+
+/**
+ * Intent (FORK-860, approved part cursor-box-fallback): the door reports the
+ * focused element, a cursor command in a box the engine does not edit answers
+ * with a fallback, a cursor named another way is refused without a write into
+ * the nearest box, and scout opens the card's find.
+ */
+const cursor = { type: "primitive", mark: { type: "cursor" } };
+const bringBeta = () =>
+  command({
+    name: "replaceWithTarget",
+    source: hatOn("beta"),
+    destination: { type: "implicit" },
+  });
+
+function fallbackOf(answer: { value?: unknown }): unknown {
+  const value = answer.value as { fallback?: unknown } | undefined;
+  return value?.fallback;
+}
+
+test("the page and a message box are editors, so bring writes and answers with no fallback", async () => {
+  const root = mount(
+    `<div id="page" tabindex="0"></div><textarea id="msg" data-composer-field style="width:300px">alpha beta</textarea>`,
+  );
+  const box = root.querySelector("#msg") as HTMLTextAreaElement;
+  box.setSelectionRange(10, 10);
+  root.querySelector<HTMLElement>("#page")?.focus();
+  const onPage = await runCommandServerRequest("cursorless.command", [bringBeta()], noCommands);
+  expect(onPage.ran, onPage.message).toBe(true);
+  expect(fallbackOf(onPage)).toBeUndefined();
+  expect(box.value).toBe("alpha betabeta");
+
+  // The first bring joined the source word onto itself, so the next command needs the word back.
+  box.value = "alpha beta";
+  const note = document.createElement("textarea");
+  note.id = "note";
+  note.setAttribute("data-composer-field", "");
+  note.style.width = "300px";
+  root.append(note);
+  note.focus();
+  const inNote = await runCommandServerRequest("cursorless.command", [bringBeta()], noCommands);
+  expect(inNote.ran).toBe(true);
+  expect(fallbackOf(inNote)).toBeUndefined();
+  expect(note.value).toBe("beta");
+  expect(box.value).toBe("alpha beta");
+
+  box.value = "";
+  box.focus();
+  const inMessage = await runCommandServerRequest("cursorless.command", [bringBeta()], noCommands);
+  expect(inMessage.ran).toBe(true);
+  expect(fallbackOf(inMessage)).toBeUndefined();
+  expect(box.value).toBe("beta");
+});
+
+test("a frame outside a card or panel stays an editor", async () => {
+  const root = mount(
+    `<iframe id="settings" tabindex="0"></iframe><textarea data-composer-field style="width:300px">alpha beta</textarea>`,
+  );
+  const box = root.querySelector("textarea") as HTMLTextAreaElement;
+  box.setSelectionRange(10, 10);
+  root.querySelector<HTMLIFrameElement>("#settings")?.focus();
+  const answer = await runCommandServerRequest("cursorless.command", [bringBeta()], noCommands);
+  expect(answer.ran).toBe(true);
+  expect(fallbackOf(answer)).toBeUndefined();
+  expect(box.value).toBe("alpha betabeta");
+});
+
+test("each other focus answers a cursor command with a fallback and writes nothing", async () => {
+  const root = mount(
+    `<p>alpha beta</p><textarea id="msg" data-composer-field style="width:300px">keep</textarea>` +
+      `<input id="plain" style="width:200px"><textarea id="other" style="width:200px">held</textarea>` +
+      `<div data-card-body><iframe id="card" tabindex="0" data-frame-mount></iframe></div>` +
+      `<section data-side-panel><iframe id="panel" tabindex="0"></iframe></section>` +
+      `<div id="browser" data-browser-page tabindex="0"></div>`,
+  );
+  const message = root.querySelector("#msg") as HTMLTextAreaElement;
+  const plain = root.querySelector("#plain") as HTMLInputElement;
+  const other = root.querySelector("#other") as HTMLTextAreaElement;
+  const time = document.createElement("input");
+  time.id = "time";
+  time.type = "time";
+  const when = document.createElement("input");
+  when.id = "when";
+  when.type = "datetime-local";
+  root.append(time, when);
+  const focuses: HTMLElement[] = [
+    plain,
+    other,
+    time,
+    when,
+    root.querySelector("#card") as HTMLIFrameElement,
+    root.querySelector("#panel") as HTMLIFrameElement,
+    root.querySelector("#browser") as HTMLElement,
+  ];
+  const commands: { name: string; action: Record<string, unknown>; fallback: unknown }[] = [
+    {
+      name: "bring",
+      action: {
+        name: "replaceWithTarget",
+        source: hatOn("beta"),
+        destination: { type: "implicit" },
+      },
+      fallback: { action: "insert", modifiers: [], text: "beta" },
+    },
+    {
+      name: "change this",
+      action: { name: "clearAndSetSelection", target: cursor },
+      fallback: { action: "clearAndSetSelection", modifiers: [] },
+    },
+    {
+      name: "paste",
+      action: { name: "pasteFromClipboard", destination: { type: "implicit" } },
+      fallback: { action: "pasteFromClipboard", modifiers: [] },
+    },
+    {
+      name: "chuck this",
+      action: { name: "remove", target: { type: "implicit" } },
+      fallback: { action: "remove", modifiers: [] },
+    },
+    {
+      name: "take line",
+      action: {
+        name: "setSelection",
+        target: {
+          type: "primitive",
+          modifiers: [{ type: "containingScope", scopeType: { type: "line" } }],
+        },
+      },
+      fallback: {
+        action: "setSelection",
+        modifiers: [{ type: "containingScope", scopeType: { type: "line" } }],
+      },
+    },
+    {
+      name: "wrap",
+      action: { name: "wrapWithPairedDelimiter", left: "(", right: ")", target: cursor },
+      fallback: { action: "wrapWithPairedDelimiter", modifiers: [], left: "(", right: ")" },
+    },
+    {
+      name: "call",
+      action: { name: "callAsFunction", callee: hatOn("beta"), argument: cursor },
+      fallback: { action: "callAsFunction", modifiers: [], callee: "beta" },
+    },
+  ];
+  for (const focused of focuses) {
+    for (const spoken of commands) {
+      focused.focus();
+      const answer = await runCommandServerRequest(
+        "cursorless.command",
+        [command(spoken.action)],
+        noCommands,
+      );
+      expect(answer.ran, spoken.name).toBe(true);
+      expect(fallbackOf(answer), spoken.name).toEqual(spoken.fallback);
+      expect(message.value, spoken.name).toBe("keep");
+      expect(plain.value, spoken.name).toBe("");
+      expect(other.value, spoken.name).toBe("held");
+    }
+  }
+});
+
+test("bring after this, with the cursor in an empty box, is refused and writes nothing", async () => {
+  const root = mount(
+    `<textarea id="msg" data-composer-field style="width:300px">hello there</textarea><p>alpha beta</p><input id="find" style="width:200px">`,
+  );
+  const message = root.querySelector("#msg") as HTMLTextAreaElement;
+  const find = root.querySelector("#find") as HTMLInputElement;
+  find.focus();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [
+      command({
+        name: "replaceWithTarget",
+        source: hatOn("beta"),
+        destination: {
+          type: "primitive",
+          insertionMode: "after",
+          target: cursor,
+        },
+      }),
+    ],
+    noCommands,
+  );
+  expect(answer.ran).toBe(false);
+  expect(answer.message).toBe("Naming the cursor that way has no meaning on Infinitary's window");
+  expect(message.value).toBe("hello there");
+  expect(find.value).toBe("");
+});
+
+test("a checkbox, radio, button or file input stays an editor, so bring writes the page", async () => {
+  const root = mount(
+    `<textarea id="msg" data-composer-field style="width:300px">alpha beta</textarea>` +
+      `<input id="tick" type="checkbox"><input id="pick" type="radio">` +
+      `<input id="go" type="button"><input id="file" type="file">`,
+  );
+  const box = root.querySelector("#msg") as HTMLTextAreaElement;
+  for (const id of ["tick", "pick", "go", "file"]) {
+    box.value = "alpha beta";
+    box.setSelectionRange(10, 10);
+    root.querySelector<HTMLElement>(`#${id}`)?.focus();
+    const answer = await runCommandServerRequest("cursorless.command", [bringBeta()], noCommands);
+    expect(answer.ran, id).toBe(true);
+    expect(fallbackOf(answer), id).toBeUndefined();
+    expect(box.value, id).toBe("alpha betabeta");
+  }
+});
+
+test("bring after this is refused on every focus the engine does not edit", async () => {
+  const root = mount(
+    `<textarea id="msg" data-composer-field style="width:300px">hello there</textarea><p>alpha beta</p>` +
+      `<input id="time" type="time"><input id="when" type="datetime-local">` +
+      `<div data-card-body><iframe id="card" tabindex="0"></iframe></div>` +
+      `<section data-side-panel><iframe id="panel" tabindex="0"></iframe></section>` +
+      `<div id="browser" data-browser-page tabindex="0"></div>`,
+  );
+  const message = root.querySelector("#msg") as HTMLTextAreaElement;
+  const after = command({
+    name: "replaceWithTarget",
+    source: hatOn("beta"),
+    destination: { type: "primitive", insertionMode: "after", target: cursor },
+  });
+  for (const id of ["time", "when", "card", "panel", "browser"]) {
+    message.value = "hello there";
+    root.querySelector<HTMLElement>(`#${id}`)?.focus();
+    const answer = await runCommandServerRequest("cursorless.command", [after], noCommands);
+    expect(answer.ran, id).toBe(false);
+    expect(answer.message, id).toBe(
+      "Naming the cursor that way has no meaning on Infinitary's window",
+    );
+    expect(message.value, id).toBe("hello there");
+  }
+});
+
+test("scout opens find with the target's words, and scout all is refused by name", async () => {
+  const root = mount(
+    `<p>alpha beta</p><textarea data-composer-field style="width:300px">keep</textarea>`,
+  );
+  const box = root.querySelector("textarea") as HTMLTextAreaElement;
+  const scouted = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "findInDocument", target: hatOn("beta") })],
+    noCommands,
+  );
+  expect(scouted.ran).toBe(true);
+  expect(useCardFind.getState().open).toBe(true);
+  expect(useCardFind.getState().words).toBe("beta");
+  expect(box.value).toBe("keep");
+
+  useCardFind.setState({ open: false, words: "", current: 0, total: 0, focus: 0, found: null });
+  const all = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "findInWorkspace", target: hatOn("beta") })],
+    noCommands,
+  );
+  expect(all.ran).toBe(false);
+  expect(all.message).toContain("scout all");
+  expect(useCardFind.getState().open).toBe(false);
+  expect(box.value).toBe("keep");
 });
 
 test("a phrase that began before any hats were drawn is refused in words", async () => {

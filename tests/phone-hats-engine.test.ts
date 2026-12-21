@@ -97,11 +97,15 @@ describe("hats over the lines in frame", () => {
     const second = byWord(scrolled, allocate(scrolled));
     for (const word of ["nautical", "Check", "the"]) {
       expect(first[`SCR-17 Check the nautical/${word}`], word).toBeDefined();
-      expect(second[`Check the nautical/${word}`], word).toBe(first[`SCR-17 Check the nautical/${word}`]);
+      expect(second[`Check the nautical/${word}`], word).toBe(
+        first[`SCR-17 Check the nautical/${word}`],
+      );
     }
     for (const word of ["SCR", "Check", "the", "offshore"]) {
       expect(first[`SCR-18 Check the offshore/${word}`], word).toBeDefined();
-      expect(second[`SCR-18 Check the offshore/${word}`], word).toBe(first[`SCR-18 Check the offshore/${word}`]);
+      expect(second[`SCR-18 Check the offshore/${word}`], word).toBe(
+        first[`SCR-18 Check the offshore/${word}`],
+      );
     }
   });
 

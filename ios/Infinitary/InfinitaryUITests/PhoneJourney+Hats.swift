@@ -194,6 +194,9 @@ extension PhoneJourney {
         revealPhoneCardReading(field, in: app.scrollViews["card-scroll"], app: app)
         tapOnPhone(field)
         field.typeText("harbourmaster")
+        // The on-screen keyboard came up under the card and shortened it, so the field is brought wholly into frame again,
+        // where a reading sees its masked characters.
+        revealPhoneCardReading(field, in: app.scrollViews["card-scroll"], app: app)
         // Each reading of the frame from here on takes the box's text as it is now.
         let typed = try XCTUnwrap(hatsReading()).placings
         let reading = try waitForHats("hats placed with the secret typed") { $0.placings > typed && !$0.hats.isEmpty }

@@ -11,7 +11,7 @@ source:
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
   "#opencodes-free-models":
-    "72e9da1a62e1933c"
+    "1752bd98f6269018"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -155,7 +155,8 @@ Infinitary는 설치한 OpenCode 프로그램(버전 2.5.1 이상)을 실행하�
 선원은 OpenCode의 무료 모델로 일할 수 있고, 이 모델들은 간단에서 시작해요.
 어느 프로젝트에서든 제공자가 메시지를 학습에 쓰지 않는 무료 모델을 써요.
 Big Pickle, Flint 1.1 Free, Iceman Free는 메시지를 모델 개선에 쓸 수 있어서, GitHub나 GitLab이 MIT 라이선스로 표시하는 공개 프로젝트의 작업만 맡아요.
-이 모델은 Gmail 같은 연동에 절대 닿지 않고, 연동에서 읽은 작업은 이 모델로 옮겨 가지 않아요.
+이 모델은 Gmail 같은 연동에 절대 닿지 않고, 선원들의 브라우저가 로그인해 둔 사이트도 직접 클릭해 허용할 때만 써요.
+Google 계정, Infinitary Inbox 메모, 웹 주소의 MCP 서버에서 읽은 작업은 이 모델로 옮겨 가지 않아요.
 그 작업에서도 빼려면 **모델** 보드에서 간단에서 빼세요.
 일등항해사는 이 모델에 앉지 않아요.
 OpenCode가 설치되어 있지 않으면 칩이 회색으로 표시되고, 옆의 링크가 [OpenCode 설치 페이지](https://opencode.ai/download)를 열어요.

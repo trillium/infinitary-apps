@@ -206,6 +206,7 @@ The fact is the model the task's record names as doing its work (`IntegrationsSe
 A call, every row of an ask ahead, a kept ask the captain's click takes, Allow for this task included, and a look by the task's hold's rule are each refused before anything reaches the integration, beside the first mate's own withhold (`Withheld`, `src/core/integrations/withheld.ts`), and the refusal says a move to a model that does not train lifts it.
 Its list and a show name no account a connection signed in as, which is the captain's own.
 A task whose conversation already holds words from outside, as the ledger of reads names it (`OutsideReads.holds`: fenced words a pass has not replaced, or a file from outside in its hand-over folder), never routes or moves to such a model ([Routing](routing.md)).
+The ledger notes only kinds with a fence of their own - Google, the inbox and an MCP server reached at an address - so a task that read only a forge connection or an MCP program run on the computer can still move to one, where its calls are then refused.
 
 ## Keys
 
@@ -531,7 +532,7 @@ It says a crewmate can make Google Docs and Sheets and change their text and cel
 Its summary says each message Infinitary sends waits for the person's approval, and that Google asks itself before Infinitary reads or changes what others own or see, while labels, drafts and changes to the person's own events, docs and sheets go with no question unless they set that action to Asks you (INF-10361).
 People already signed in are not shown the notice again: an action added later starts at its rule, so its first card, Infinitary's or Google's, is where they meet it.
 The person's agreement and settings with their provider decide whether that provider trains on what it receives, while Google does not allow its data to train AI models, so the notice says both and asks the person to check their provider before connecting.
-A model the app itself knows may train on prompts never receives Google's words, nor any integration's ("Models that train on prompts").
+A task on a model the app itself knows may train on prompts reaches no integration, and a task holding Google's words never moves to one ("Models that train on prompts").
 The core holds the accept as a fact of the sign-in: `IntegrationsService.signIn` refuses a kind with a notice unless the request carries `{ noticeAccepted: true }`, before any browser opens, before a waiting sign-in ends and before anything is asked of Google.
 The accept covers one sign-in and is never saved, so every way into Google's sign-in shows the notice again: the chip, a row's Sign in again, and a card that opens Google's sign-in.
 Its last group says what the app does against a message written to mislead an agent, and the way out it cannot close: a crewmate's own reach to the internet (INF-951, [Google data flow and prompt injection](google-verification.md#prompt-injection)).

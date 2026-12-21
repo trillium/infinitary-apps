@@ -11,7 +11,7 @@ source:
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
   "#opencodes-free-models":
-    "72e9da1a62e1933c"
+    "1752bd98f6269018"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -155,7 +155,8 @@ Infinitary 執行你安裝的 OpenCode 程式，版本 2.5.1 或更高，並且�
 你的船員隨後可以在 OpenCode 的免費模型上工作，這些模型從簡單開始。
 在任何專案上，他們使用提供方不用你的訊息訓練的免費模型。
 Big Pickle、Flint 1.1 Free 和 Iceman Free 可能用你的訊息改進它們的模型，所以它們只接 GitHub 或 GitLab 標為 MIT 授權的公開專案的工作。
-它們從不接觸你的整合，例如 Gmail；已經從整合讀取過內容的工作也不會轉給它們。
+它們從不接觸你的整合，例如 Gmail；船員的瀏覽器保持登入的網站，也只有在你點擊允許時才會使用。
+已經從你的 Google 帳號、Infinitary Inbox 筆記或某個網址上的 MCP 伺服器讀取過內容的工作，也不會轉給它們。
 如果連這類工作也不想讓它們接，在 **模型** 看板上把它們移出簡單。
 你的大副不坐在它們上面。
 沒有安裝 OpenCode 時，芯片是灰色的，旁邊的連結會開啟 [OpenCode 的安裝頁面](https://opencode.ai/download)。

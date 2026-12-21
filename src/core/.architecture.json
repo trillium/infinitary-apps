@@ -576,6 +576,11 @@
     },
     {
       "from": "browser",
+      "to": "opencode",
+      "why": "reads which free models train on prompts, whose tasks use no signed-in site without the captain's click"
+    },
+    {
+      "from": "browser",
       "to": "placed",
       "why": "drives browsers on a computer that runs work and hands the task channel its shell groups"
     },
@@ -2272,7 +2277,7 @@
     {
       "from": "helper",
       "to": "opencode",
-      "why": "opens crewmate sessions on the program installed on that computer, and offers an older home none of the models that train on prompts"
+      "why": "opens crewmate sessions on the program installed on that computer, offers an older home none of the models that train on prompts, and keeps their tasks' browsers off signed-in sites used without asking"
     },
     {
       "from": "accounts",

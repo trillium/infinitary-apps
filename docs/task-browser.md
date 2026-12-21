@@ -799,6 +799,8 @@ A browser using a signed-in site keeps what "A signed-in page" keeps: a picture 
 **Use it without asking.**
 A site whose rule is `Use it without asking` needs no card: the crewmate's own open of that site reopens its browser in the kept profile, signed in, its next answer says the captain's rule allowed it, and the task's timeline gets `used your sign-in at <site>, as your rule for it allows`.
 It never stands in for a help or payment review card.
+A task whose crewmate runs on a model whose provider may use prompts to train it never uses a site by this rule, on this computer or one that runs work ([OpenCode](opencode-client.md#models-that-train-on-prompts)): its own open stays out of the kept profile, and only the captain's click on its request card gives it the site.
+The fact is read at each open (`TaskBrowsersOptions.training`): on the home, the model the task's record names (`recordedModelTrains`); on a computer that runs work, the model its conversation there runs (`ComputerBrowsers.grant`'s `trains`).
 The rule lasts across restarts and applies to tasks across every project on that computer.
 Changing it to `Ask me each time` stops later uses and leaves a browser already using the site signed in; Remove signs it out.
 

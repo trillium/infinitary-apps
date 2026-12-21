@@ -11,7 +11,7 @@ source:
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
   "#opencodes-free-models":
-    "72e9da1a62e1933c"
+    "1752bd98f6269018"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -155,7 +155,8 @@ En **Agregar cuenta**, elige **OpenCode free models**.
 Tus tripulantes pueden entonces trabajar con los modelos gratuitos de OpenCode, que empiezan en Simple.
 En cualquier proyecto usan los modelos gratuitos cuyos proveedores no entrenan con tus mensajes.
 Big Pickle, Flint 1.1 Free e Iceman Free pueden usar tus mensajes para mejorar sus modelos, así que solo toman trabajo en un proyecto público que GitHub o GitLab registra con licencia MIT.
-Nunca acceden a tus integraciones, como Gmail, y el trabajo que ya leyó de una integración nunca pasa a ellos.
+Nunca acceden a tus integraciones, como Gmail, y solo usan un sitio en el que el navegador de la tripulación mantiene la sesión iniciada cuando lo permites con un clic.
+El trabajo que ya leyó de tu cuenta de Google, de notas de Infinitary Inbox o de un servidor MCP en una dirección web nunca pasa a ellos.
 Para mantenerlos también fuera de ese trabajo, sácalos de Simple en el tablero **Modelos**.
 Tu primer oficial no se sienta en ellos.
 Sin OpenCode instalado, el chip aparece en gris y el enlace junto a él abre [la página de instalación de OpenCode](https://opencode.ai/download).

@@ -15,7 +15,7 @@ source:
   "#when-a-page-needs-you":
     "00899ce5117f2c30"
   "#signed-in-sites":
-    "9238972fb5a402e0"
+    "53d1b7482d1cbba2"
   "#private-sites":
     "bd4710d2c0eb5f8b"
   "#purchases-and-bookings-are-yours":
@@ -159,6 +159,7 @@ Khi bạn nhấn **Trả lại quyền điều khiển**, một câu hỏi phía
 - **Dùng mà không cần hỏi** đứng đầu và được chọn sẵn cho một trang mới.
   Một tác vụ sau mở trang đó ở trạng thái đã đăng nhập, không có thẻ nào, và Hoạt động của tác vụ ghi lại điều đó mỗi lần.
   Quy tắc này không bao giờ áp dụng cho một lần thanh toán hay một lần gửi cuối cùng.
+  Một tác vụ chạy trên mô hình có thể dùng lời nhắn của bạn để cải thiện mô hình, như Big Pickle, không bao giờ làm vậy mà hỏi trên thẻ của nó.
 - **Hỏi tôi mỗi lần** khiến một tác vụ sau cần trang đó phải hỏi trên thẻ của nó, thẻ này thêm **Dùng đăng nhập example.com của tôi** bên cạnh **Tôi tự đăng nhập**.
   Một cú nhấp cho phép trình duyệt của tác vụ đó dùng trang, ở trạng thái đã đăng nhập, và bạn không phải gõ gì.
 

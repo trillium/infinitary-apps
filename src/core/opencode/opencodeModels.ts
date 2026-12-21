@@ -1,3 +1,4 @@
+import { parseOfferingKey } from "@shared/modelSlots";
 import { OPENCODE_FREE_PROVIDER_ID, OPENCODE_MODELS_URL } from "@shared/opencode";
 import { servedProviderOf } from "@shared/quota";
 import type { OfferedModel } from "../acp/acpReading";
@@ -125,6 +126,15 @@ export function trainsOnPrompts(model: { provider: string; id: string }): boolea
     servedProviderOf(model.provider) === OPENCODE_FREE_PROVIDER_ID &&
     BY_ID.get(bareOpenCodeModelId(model.id))?.trains === true
   );
+}
+
+/**
+ * Whether the model a task's record names (`provider/id`, as
+ * `CrewServing.recordServedModel` writes it) trains on prompts: the fact
+ * that keeps such a task from integrations and signed-in sites.
+ */
+export function recordedModelTrains(model: string | null | undefined): boolean {
+  return model ? trainsOnPrompts(parseOfferingKey(model)) : false;
 }
 
 /** The allowed models among what the program offered, in list order. */

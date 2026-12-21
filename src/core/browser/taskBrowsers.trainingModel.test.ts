@@ -1,0 +1,72 @@
+import { expect, it } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { type FakePage, harness } from "../../../tests/helpers/taskBrowserStandIn";
+import { WebSignIns } from "./webSignIns";
+
+/**
+ * The captain's answer on the review of OpenCode's free models that train
+ * on prompts: "We should be using them for development only, not reading my
+ * email". A task whose crewmate runs on such a model never opens a site the
+ * captain kept signed in by its "Use it without asking" rule; only the
+ * captain's click on its request card gives it the site (docs/task-browser.md,
+ * "Signed-in sites"). Real parts: the task browsers and this computer's list
+ * of signed-in sites; stand-in: the browser engine (`taskBrowserStandIn`),
+ * and the model fact, `TaskBrowsersOptions.training`.
+ */
+
+const MAIL = "https://mail.example.com/inbox";
+const RULE_USED = "The captain lets tasks use the sign-in kept for mail.example.com";
+
+/** This computer with the captain's mail sign-in kept under "Use it without asking". */
+function mailKept(training: Set<string>) {
+  const signIns = new WebSignIns(scratchDir("infinitary-web-sign-ins-"), () => 1_000);
+  signIns.record("mail.example.com", { automatic: true });
+  return harness({ signIns, now: () => 1_000, training: (taskId) => training.has(taskId) });
+}
+
+const lastPage = (h: ReturnType<typeof mailKept>) => h.pages.at(-1) as FakePage;
+
+it("keeps a task on a model that trains out of a site kept with Use it without asking, while a task on another model opens it signed in", async () => {
+  const h = mailKept(new Set(["t1"]));
+
+  const pickle = await h.browsers.forTask("t1").navigate({ url: MAIL });
+  expect(lastPage(h).opened.kept).toBeUndefined();
+  expect(pickle.text).not.toContain(RULE_USED);
+
+  const crew = await h.browsers.forTask("t2").navigate({ url: MAIL });
+  expect(lastPage(h).opened.kept).toBe(true);
+  expect(crew.text).toContain(RULE_USED);
+  expect(h.notes).toContain(
+    "t2: used your sign-in at mail.example.com, as your rule for it allows",
+  );
+  expect(h.notes.filter((note) => note.startsWith("t1: used your sign-in"))).toEqual([]);
+});
+
+it("gives a task on a model that trains the site only on the captain's click, and by the rule once it moves to another model", async () => {
+  const training = new Set(["t1", "t2"]);
+  const h = mailKept(training);
+
+  const asking = h.browsers.forTask("t1");
+  await asking.navigate({ url: MAIL });
+  const handle = { session: h.browsers.session, generation: 1 };
+  expect(
+    await h.browsers.requestHelp("t1", {
+      site: "mail.example.com",
+      reason: "The inbox needs your sign-in",
+      after: "read the newest message",
+    }),
+  ).toEqual({ ok: true, handle });
+  expect(h.browsers.savedSignInFor("t1", "mail.example.com")).toMatchObject({
+    site: "mail.example.com",
+  });
+  expect(await h.browsers.grantSavedSignIn("t1", handle)).toEqual({ ok: true });
+  expect(lastPage(h).opened.kept).toBe(true);
+
+  // The same browser, its crewmate moved to a model that does not train: the rule applies at its next open.
+  const moving = h.browsers.forTask("t2");
+  await moving.navigate({ url: MAIL });
+  expect(lastPage(h).opened.kept).toBeUndefined();
+  training.delete("t2");
+  expect((await moving.navigate({ url: MAIL })).text).toContain(RULE_USED);
+  expect(lastPage(h).opened.kept).toBe(true);
+});

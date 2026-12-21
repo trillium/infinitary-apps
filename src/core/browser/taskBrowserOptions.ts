@@ -93,6 +93,14 @@ export type TaskBrowsersOptions = {
   /** The signed-in sites this computer keeps; with none, nothing is kept or offered. */
   signIns?: SignInStore;
   /**
+   * Whether a task's crewmate runs on a model whose provider may use prompts
+   * to train it (`trainsOnPrompts`), read at each open: such a task's browser
+   * never uses a signed-in site by its "Use it without asking" rule, only by
+   * the captain's click on its request card (docs/task-browser.md,
+   * "Signed-in sites"). Absent, no task runs on one.
+   */
+  training?: (taskId: string) => boolean;
+  /**
    * The captain's private sites list (docs/task-browser.md, "Private
    * sites"): the home's own, or the one it lends a computer that runs work,
    * read as a task's browser opens and at each of its crewmate's opens.

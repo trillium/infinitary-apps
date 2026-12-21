@@ -87,7 +87,8 @@ export function failedSignInNote(kept: string, page: string): string {
  * copied anywhere. A browser starts in its own empty context; it opens in
  * the kept profile when the captain takes it to sign in, when the captain
  * lets it use a site on its request card, or when its crewmate opens a site whose
- * rule lets tasks use it without asking. There its pages open only the
+ * rule lets tasks use it without asking and runs on a model that does not
+ * train on prompts. There its pages open only the
  * sites it may use and the sign-in pages passed through on the way; any
  * other site opens in an empty context again. Remove signs the site out
  * of the kept profile.
@@ -277,7 +278,8 @@ export class SavedSignInGrants {
    * Where the crewmate's own open of `url` loads (docs/task-browser.md,
    * "Signed-in sites"): out of the kept profile for a site its task may not
    * use there, into it for one it may - one it was given, or one whose rule
-   * lets tasks use it without asking - and otherwise where it is. The
+   * lets tasks use it without asking, unless its crewmate runs on a model
+   * that trains on prompts - and otherwise where it is. The
    * outcome of a load in the other profile, or nothing to load it here.
    */
   async openIn(
@@ -296,7 +298,11 @@ export class SavedSignInGrants {
       browser.passed = new Set([...(browser.passed ?? []), ...this.viaOf(browser)]);
       return this.move(taskId, browser, true, url);
     }
-    if (browser.saved.size >= SAVED_SIGN_INS_PER_TASK || browser.automaticTried?.has(site)) {
+    if (
+      browser.saved.size >= SAVED_SIGN_INS_PER_TASK ||
+      browser.automaticTried?.has(site) ||
+      this.core.options.training?.(taskId) === true
+    ) {
       return undefined;
     }
     browser.automaticTried ??= new Set();

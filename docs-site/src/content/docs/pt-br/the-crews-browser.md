@@ -15,7 +15,7 @@ source:
   "#when-a-page-needs-you":
     "00899ce5117f2c30"
   "#signed-in-sites":
-    "9238972fb5a402e0"
+    "53d1b7482d1cbba2"
   "#private-sites":
     "bd4710d2c0eb5f8b"
   "#purchases-and-bookings-are-yours":
@@ -159,6 +159,7 @@ Quando você aperta **Devolver o controle**, uma pergunta acima da página pede 
 - **Usar sem perguntar** vem primeiro e já vem escolhido para um site novo.
   Uma próxima tarefa abre o site com login feito, sem cartão, e a Atividade dela avisa isso a cada vez.
   Isso nunca vale para um pagamento ou um envio final.
+  Uma tarefa em um modelo que pode usar suas mensagens para melhorá-lo, como o Big Pickle, nunca faz isso e pergunta no cartão dela.
 - Com **Perguntar toda vez**, uma próxima tarefa que precise do site pergunta no cartão dela, que adiciona **Usar meu login em example.com** ao lado de **Fazer login eu mesmo**.
   Um clique deixa o navegador dessa tarefa usar o site, com login feito, sem você digitar nada.
 

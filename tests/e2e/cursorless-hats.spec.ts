@@ -292,8 +292,7 @@ test("hats are on from the start, Settings turns them off and on, and they name 
     await test.step("hat mode takes the empty message box by its hat and puts the cursor in it", async () => {
       await promptInput(page).fill("");
       // The window puts focus back in the main message when nothing holds it, so the cursor waits in the card's own reply box.
-      await cardReply(page).field.focus();
-      await expect(cardReply(page).field).toBeFocused();
+      await focusOn(cardReply(page).field);
       await runCommand(app, page, ...TAKE);
       await expect(page.locator("[data-hats-status]")).toBeVisible();
       await expect.poll(async () => (await hatOnEmptyMessageBox(page))?.char ?? "").not.toBe("");

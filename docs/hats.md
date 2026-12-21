@@ -233,8 +233,8 @@ Settings → Keyboard on the phone holds the same Cursorless group, built from t
 
 iOS hands an app neither the words its labels draw nor where their letters sit, so the phone reads its own screen.
 `PhoneHatsScanner` takes a picture of the app's window, which leaves the hats' own window out, and reads its words on the device with Vision, with nothing sent anywhere; a letter's place across its word is worked out from the system font's widths.
-The lines go to the desktop's own code run in JavaScriptCore: `ios/Infinitary/HatsRuntime/hatsEngine.ts`, bundled with the vendored engine, the allocator adapter (`allocateRanked`), the row's schema, hat mode's step and its words by `node scripts/generate-phone-hats.ts` into `HatsEngine.generated.js`, which `pnpm check` keeps current.
 A line's slot belongs to its text, since the phone reads no node or text box, so words read again after a scroll keep their hats.
+The lines go to the desktop's own code run in JavaScriptCore: `ios/Infinitary/HatsRuntime/hatsEngine.ts`, bundled with the vendored engine's allocator over the window's own document (`src/renderer/src/hats/windowDocument.ts`), the row's schema, hat mode's step and its words by `node scripts/generate-phone-hats.ts` into `HatsEngine.generated.js`, which `pnpm check` keeps current.
 Words drawn inside an empty text box are its placeholder, which the box does not hold, so they get no hat, as the desktop puts none on a placeholder.
 
 The hats are drawn in a window of their own over the app (`PhoneHatsLayer.swift`) that never takes a touch or a key, in the desktop's shapes and its `--hat-*` colours (`PhoneHatColors.generated.swift`).

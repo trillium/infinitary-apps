@@ -860,7 +860,11 @@ function windowFacts(s: ShellState): WindowFacts {
     onCall: callOn(useCallStore.getState()),
     viewerPointAt: viewerPointAt() !== null,
     viewerOpen: document.querySelector("[data-picture-viewer], [data-file-viewer]") !== null,
-    trailKept: window.infinitary.trail.kept,
+    // Read on demand: only `trail.export`'s refusal needs it, so every other command's check
+    // runs in a window whose bridge lacks the trail.
+    get trailKept() {
+      return window.infinitary.trail.kept;
+    },
     browserPointAt: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && browserPointAt(id) !== null;

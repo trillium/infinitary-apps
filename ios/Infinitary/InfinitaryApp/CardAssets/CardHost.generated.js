@@ -110016,6 +110016,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Dictation`;
   }
+  function panelChangeFableAccount() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥîçĥ Çļáûðé áççöûñţ ķééþš Ƒáƀļé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Which Claude account keeps Fable‬`;
+    }
+    return `Which Claude account keeps Fable`;
+  }
   function panelChangeFastPathPresses() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -284711,6 +284720,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeDeviceRename,
     panelChangeDeviceTryAgain,
     panelChangeDictation,
+    panelChangeFableAccount,
     panelChangeFastPathPresses,
     panelChangeFirstmateAccount,
     panelChangeFirstmateModel,
@@ -292536,6 +292546,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeDeviceRename": [],
     "panelChangeDeviceTryAgain": [],
     "panelChangeDictation": [],
+    "panelChangeFableAccount": [],
     "panelChangeFastPathPresses": [],
     "panelChangeFirstmateAccount": [],
     "panelChangeFirstmateModel": [],

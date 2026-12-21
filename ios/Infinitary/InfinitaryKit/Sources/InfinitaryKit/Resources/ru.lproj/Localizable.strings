@@ -3386,6 +3386,7 @@
 "panelChangeDeviceRename" = "Переименовать устройство";
 "panelChangeDeviceTryAgain" = "Повторить попытку для компьютера";
 "panelChangeDictation" = "Диктовка";
+"panelChangeFableAccount" = "Which Claude account keeps Fable";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "Аккаунт старпома";
 "panelChangeFirstmateModel" = "Модель старпома";

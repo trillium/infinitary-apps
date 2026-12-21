@@ -4033,6 +4033,7 @@
     <string name="panelChangeDeviceRename">Renomear um dispositivo</string>
     <string name="panelChangeDeviceTryAgain">Tentar um computador de novo</string>
     <string name="panelChangeDictation">Ditado</string>
+    <string name="panelChangeFableAccount">Which Claude account keeps Fable</string>
     <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">A conta do imediato</string>
     <string name="panelChangeFirstmateModel">O modelo do imediato</string>

@@ -3520,6 +3520,7 @@ public enum PhoneMessages {
     public static func `panelChangeDeviceRename`() -> String { PhoneWords.format("panelChangeDeviceRename", []) }
     public static func `panelChangeDeviceTryAgain`() -> String { PhoneWords.format("panelChangeDeviceTryAgain", []) }
     public static func `panelChangeDictation`() -> String { PhoneWords.format("panelChangeDictation", []) }
+    public static func `panelChangeFableAccount`() -> String { PhoneWords.format("panelChangeFableAccount", []) }
     public static func `panelChangeFastPathPresses`() -> String { PhoneWords.format("panelChangeFastPathPresses", []) }
     public static func `panelChangeFirstmateAccount`() -> String { PhoneWords.format("panelChangeFirstmateAccount", []) }
     public static func `panelChangeFirstmateModel`() -> String { PhoneWords.format("panelChangeFirstmateModel", []) }
@@ -12792,6 +12793,7 @@ extension PhoneWords {
         "panelChangeDeviceRename": [],
         "panelChangeDeviceTryAgain": [],
         "panelChangeDictation": [],
+        "panelChangeFableAccount": [],
         "panelChangeFastPathPresses": [],
         "panelChangeFirstmateAccount": [],
         "panelChangeFirstmateModel": [],

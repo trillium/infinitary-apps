@@ -3180,6 +3180,7 @@
   {"said":{"m":"panelChangeDeviceRename"},"words":"Rename a device"},
   {"said":{"m":"panelChangeDeviceTryAgain"},"words":"Try a computer again"},
   {"said":{"m":"panelChangeDictation"},"words":"Dictation"},
+  {"said":{"m":"panelChangeFableAccount"},"words":"Which Claude account keeps Fable"},
   {"said":{"m":"panelChangeFastPathPresses"},"words":"Show Fast path buttons on tasks"},
   {"said":{"m":"panelChangeFirstmateAccount"},"words":"The first mate's account"},
   {"said":{"m":"panelChangeFirstmateModel"},"words":"The first mate's model"},

@@ -3777,6 +3777,7 @@
     <string name="panelChangeDeviceRename">Đổi tên thiết bị</string>
     <string name="panelChangeDeviceTryAgain">Thử lại một máy tính</string>
     <string name="panelChangeDictation">Nhập giọng nói</string>
+    <string name="panelChangeFableAccount">Which Claude account keeps Fable</string>
     <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">Tài khoản của thuyền phó</string>
     <string name="panelChangeFirstmateModel">Mô hình của thuyền phó</string>

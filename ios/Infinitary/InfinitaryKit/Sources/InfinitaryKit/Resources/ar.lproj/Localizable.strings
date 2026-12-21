@@ -3386,6 +3386,7 @@
 "panelChangeDeviceRename" = "إعادة تسمية جهاز";
 "panelChangeDeviceTryAgain" = "إعادة محاولة حاسوب";
 "panelChangeDictation" = "الإملاء";
+"panelChangeFableAccount" = "Which Claude account keeps Fable";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "حساب نائب القبطان";
 "panelChangeFirstmateModel" = "نموذج نائب القبطان";

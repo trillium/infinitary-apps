@@ -273,6 +273,7 @@ panelChangeCrewFinishesDeclared
 panelChangeCrewSimpleOnly
 panelChangeCursorlessCardCursor
 panelChangeCursorlessEngine
+panelChangeFableAccount
 panelChangeFastPathPresses
 panelChangeHats
 panelChangeHatsLineHeight

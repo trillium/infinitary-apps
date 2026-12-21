@@ -3386,6 +3386,7 @@
 "panelChangeDeviceRename" = "Ein Gerät umbenennen";
 "panelChangeDeviceTryAgain" = "Computer erneut versuchen";
 "panelChangeDictation" = "Diktat";
+"panelChangeFableAccount" = "Which Claude account keeps Fable";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "Konto des Ersten Offiziers";
 "panelChangeFirstmateModel" = "Modell des Ersten Offiziers";

@@ -3386,6 +3386,7 @@
 "panelChangeDeviceRename" = "Renomear um dispositivo";
 "panelChangeDeviceTryAgain" = "Tentar um computador de novo";
 "panelChangeDictation" = "Ditado";
+"panelChangeFableAccount" = "Which Claude account keeps Fable";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "A conta do imediato";
 "panelChangeFirstmateModel" = "O modelo do imediato";

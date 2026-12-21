@@ -3905,6 +3905,7 @@
     <string name="panelChangeDeviceRename">Ein Gerät umbenennen</string>
     <string name="panelChangeDeviceTryAgain">Computer erneut versuchen</string>
     <string name="panelChangeDictation">Diktat</string>
+    <string name="panelChangeFableAccount">Which Claude account keeps Fable</string>
     <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">Konto des Ersten Offiziers</string>
     <string name="panelChangeFirstmateModel">Modell des Ersten Offiziers</string>

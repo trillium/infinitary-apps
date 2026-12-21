@@ -3777,6 +3777,7 @@
     <string name="panelChangeDeviceRename">重命名设备</string>
     <string name="panelChangeDeviceTryAgain">重试电脑</string>
     <string name="panelChangeDictation">听写</string>
+    <string name="panelChangeFableAccount">Which Claude account keeps Fable</string>
     <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">大副的账号</string>
     <string name="panelChangeFirstmateModel">大副的模型</string>

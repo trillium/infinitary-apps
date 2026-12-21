@@ -4161,6 +4161,7 @@
     <string name="panelChangeDeviceRename">Переименовать устройство</string>
     <string name="panelChangeDeviceTryAgain">Повторить попытку для компьютера</string>
     <string name="panelChangeDictation">Диктовка</string>
+    <string name="panelChangeFableAccount">Which Claude account keeps Fable</string>
     <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">Аккаунт старпома</string>
     <string name="panelChangeFirstmateModel">Модель старпома</string>

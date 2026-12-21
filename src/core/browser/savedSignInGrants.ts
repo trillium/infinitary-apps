@@ -296,8 +296,9 @@ export class SavedSignInGrants {
         if (sameSignInSite(tried, site)) browser.automaticTried?.delete(tried);
       }
     }
-    // Where the browser is decides, not what this call dropped: a reopen
-    // whose page could not open, or still opens, is tried again next time.
+    // Where the browser is decides, not what this call dropped: at the next
+    // command a reopen whose page could not open is tried again, and one still
+    // under way is waited for.
     if (!browser.kept) return true;
     let leaving = this.leaving.get(browser);
     if (!leaving) {

@@ -7195,6 +7195,11 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Cursorless를 켜면 모자가 바로 표시됩니다. 아니면 표시할 때까지 숨겨져 있습니다.</string>
     <string name="settingsKeyboardCursorlessSize">모자 크기</string>
     <string name="settingsKeyboardCursorlessSizeDescription">모자를 보통보다 얼마나 크거나 작게 그리는지 퍼센트로 정합니다.</string>
+    <string name="settingsKeyboardCursorlessStability">Hat stability</string>
+    <string name="settingsKeyboardCursorlessStabilityBalanced">Balanced</string>
+    <string name="settingsKeyboardCursorlessStabilityDescription">How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.</string>
+    <string name="settingsKeyboardCursorlessStabilityGreedy">Greedy</string>
+    <string name="settingsKeyboardCursorlessStabilityStable">Stable</string>
     <string name="settingsKeyboardFree">다른 명령이 쓰지 않는 키예요.</string>
     <string name="settingsKeyboardHeading">키보드</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s은(는) 입력 소스를 바꿔요</string>

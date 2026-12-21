@@ -72,7 +72,9 @@ export class FrameHatsAsk {
       send({ type: "hats-read", seq, view, leading }),
     );
     if (answer) this.lastRead = seq;
-    return answer ? { seq, lines: answer.lines, values: answer.values } : undefined;
+    return answer
+      ? { seq, lines: answer.lines, values: answer.values, cursor: answer.cursor }
+      : undefined;
   }
 
   async place(send: HatsSend | undefined, seq: number, at: [number, number][]) {

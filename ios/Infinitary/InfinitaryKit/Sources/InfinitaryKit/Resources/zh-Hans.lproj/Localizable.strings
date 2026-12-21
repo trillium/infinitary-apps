@@ -6461,6 +6461,11 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "开启 Cursorless 时立即显示帽子。否则帽子保持隐藏，直到你显示它们。";
 "settingsKeyboardCursorlessSize" = "帽子大小";
 "settingsKeyboardCursorlessSizeDescription" = "帽子比正常大小放大或缩小多少，以百分比计。";
+"settingsKeyboardCursorlessStability" = "Hat stability";
+"settingsKeyboardCursorlessStabilityBalanced" = "Balanced";
+"settingsKeyboardCursorlessStabilityDescription" = "How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.";
+"settingsKeyboardCursorlessStabilityGreedy" = "Greedy";
+"settingsKeyboardCursorlessStabilityStable" = "Stable";
 "settingsKeyboardFree" = "没有其他命令使用它。";
 "settingsKeyboardHeading" = "键盘";
 "settingsKeyboardJobChangesInputSource" = "%1$@ 用于切换输入法";

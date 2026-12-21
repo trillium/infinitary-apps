@@ -1,5 +1,10 @@
 import type { CursorlessEngineSettings } from "@shared/cursorlessEngine";
-import { type HatsSettings, hatStyleMap } from "@shared/hats";
+import {
+  DEFAULT_HAT_STABILITY,
+  type HatStabilityChoice,
+  type HatsSettings,
+  hatStyleMap,
+} from "@shared/hats";
 import {
   HatStability,
   Position,
@@ -16,7 +21,7 @@ import {
 import { tokenize } from "../cursorless/lib-engine/tokenizer/index";
 import { allocateHats } from "../cursorless/lib-engine/util/allocateHats";
 import type { SharedRanking } from "../cursorless/lib-engine/util/allocateHats/getRankedTokens";
-import { type HatLine, type HatScan, pointIn } from "./hatTargets";
+import { type HatLine, type HatScan, offsetIn, pointIn } from "./hatTargets";
 import { BoxEditor, type EditLogEntry, WindowEditor } from "./windowEditor";
 import { forgetHighlights, redrawHighlights } from "./windowFlash";
 import { type WindowEditors, WindowIde } from "./windowIde";
@@ -43,6 +48,13 @@ export type PlacedHat = {
 
 /** A hat on a word of a card's page, whose place only that page can measure. */
 export type FramedHat = { hat: TokenHat; line: HatLine };
+
+/** Cursorless's own stability for each choice of Settings' Hat stability row. */
+const HAT_STABILITY: Record<HatStabilityChoice, HatStability> = {
+  greedy: HatStability.greedy,
+  balanced: HatStability.balanced,
+  stable: HatStability.stable,
+};
 
 /** The IDE the allocator and the engine share (`windowIde.ts`). */
 export const windowIde = new WindowIde();
@@ -328,6 +340,43 @@ type Field = HTMLTextAreaElement | HTMLInputElement;
 const boxEditors = new WeakMap<Field, BoxEditor>();
 
 /**
+ * Where the cursor is among the page's lines, which hats are ranked from as
+ * VS Code ranks them from an editor's cursor: in the card or panel that holds
+ * focus, where its page said its caret or selection is; otherwise the window's
+ * own selection. Null while a text box of the window holds focus, which ranks
+ * from its own caret, or when no line holds the cursor.
+ */
+function cursorIn(lines: readonly HatLine[]): Position | null {
+  if (typeof document === "undefined") return null;
+  const focused = document.activeElement;
+  if (focused instanceof HTMLIFrameElement) {
+    const index = lines.findIndex(
+      (line) => line.inFrame?.frame === focused && line.inFrame.cursor !== undefined,
+    );
+    const at = lines[index]?.inFrame?.cursor;
+    return at === undefined ? null : new Position(index, at);
+  }
+  if (focused instanceof HTMLTextAreaElement || focused instanceof HTMLInputElement) return null;
+  const selection = window.getSelection();
+  const node = selection?.focusNode;
+  if (!selection || !node) return null;
+  for (const [index, line] of lines.entries()) {
+    if (line.inFrame) continue;
+    const at = offsetIn(line, node, selection.focusOffset);
+    if (at !== null) return new Position(index, at);
+  }
+  return null;
+}
+
+/** Where a text box's cursor is: the end its selection was made toward, as VS Code's `active`. */
+function caretOf(field: Field): number | null {
+  const start = field.selectionStart;
+  const end = field.selectionEnd;
+  if (start === null || end === null) return null;
+  return field.selectionDirection === "backward" ? start : end;
+}
+
+/**
  * The window's text as the editors Cursorless's allocator ranks tokens in and
  * its commands run on: the page's read-only prose as one, each named block of code as one of its own, and each text box
  * over its whole value, a message box that holds nothing yet included, so a
@@ -350,14 +399,29 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   let nearestLine: HatLine | undefined;
   for (const line of lines)
     if (!nearestLine || distanceTo(line) < distanceTo(nearestLine)) nearestLine = line;
-  // The cursor sits on a line of the window's own text: a card's page cannot be selected in.
+  // A command's cursor sits on a line of the window's own text: a card's page cannot be selected in.
   const nearestPage = pageLines.reduce((best, line, index) => {
     if (line.inFrame) return best;
     const held = pageLines[best];
     return !held || held.inFrame || distanceTo(line) < distanceTo(held) ? index : best;
   }, 0);
+  // The cursor's place among the read-only lines, which the page or a block of code holds.
+  const cursorAt = cursorIn(readOnly);
+  const cursorLine = cursorAt ? readOnly[cursorAt.line] : undefined;
+  const cursorFor = (own: readonly HatLine[]): Position | undefined => {
+    const index = cursorLine ? own.indexOf(cursorLine) : -1;
+    return cursorAt && index >= 0 ? new Position(index, cursorAt.character) : undefined;
+  };
   const page = pageLines.length
-    ? new WindowEditor(pageLines, slotsOf(pageLines), nearestPage, "window", "plaintext", windowOwn)
+    ? new WindowEditor(
+        pageLines,
+        slotsOf(pageLines),
+        nearestPage,
+        "window",
+        "plaintext",
+        windowOwn,
+        cursorFor(pageLines),
+      )
     : null;
   const code = [...blocks].map(([block, own]) => {
     const near = own.reduce(
@@ -371,6 +435,7 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
       codeEditorId(block),
       own[0]?.code?.language,
       windowOwn,
+      cursorFor(own),
     );
   });
   const byBox = new Map<Field, HatLine[]>();
@@ -391,45 +456,51 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
       (best, line) => (!best || distanceTo(line) < distanceTo(best) ? line : best),
       undefined,
     );
-    editor.place(scanned, near?.ownerBase ?? null);
+    const focused = typeof document !== "undefined" && document.activeElement === field;
+    editor.place(scanned, near?.ownerBase ?? null, focused ? caretOf(field) : null);
     return editor;
   });
   const anchor = readOnly.reduce<HatLine | undefined>(
     (best, line) => (line.inFrame || (best && distanceTo(line) >= distanceTo(best)) ? best : line),
     undefined,
   );
-  // The cursor stays on the window's own text, a block of code in it included, never on a card's page.
+  // A command's cursor stays on the window's own text, a block of code in it included, never on a card's page.
   const inBlock = anchor?.code
     ? code.find((editor) => editor.id === codeEditorId(anchor.code?.block ?? {}))
     : undefined;
-  // Cursorless ranks from the editor that holds focus, so a box being typed in keeps its
-  // words' hats when other words join the window, such as a panel's that answer later.
-  // Distance alone cannot find it: a tall box's lines start at its left edge, and a
-  // button's corner above it can be nearer the box's middle than any of them.
-  const focused = typeof document === "undefined" ? null : document.activeElement;
-  const focusedBox = boxes.find(
-    (box) => box.field === focused && (byBox.get(box.field)?.length ?? 0) > 0,
-  );
+  const withCursor = cursorLine
+    ? [...(page ? [page] : []), ...code].find((editor) => editor.lines.includes(cursorLine))
+    : undefined;
+  // The editor the cursor is in comes first, as VS Code's active editor does
+  // and as the IDE answers a command (`windowIde.ts`): the text box that holds
+  // focus, or the page or block of code its cursor is in, in a card's page or
+  // the window's text. A focused message box with no words in sight still
+  // comes first, since a command such as bring writes into it.
   const nearest: TextEditor | undefined =
-    focusedBox ??
+    boxes.find((box) => typeof document !== "undefined" && document.activeElement === box.field) ??
+    withCursor ??
     (nearestLine?.field
       ? boxes.find((box) => box.field === nearestLine?.field)
       : (inBlock ?? page)) ??
     page ??
     boxes[0];
-  // The page and its blocks of code are one column of text to a person, so their words rank by distance down it.
+  // The page and its blocks of code are one column of text to a person, so their words rank by
+  // distance down it from the cursor, as one editor's words rank from its cursor (`getTokenComparator`).
   const order = new Map(readOnly.map((line, index) => [line, index]));
   const reading = [...(page ? [page] : []), ...code];
   const lineOf = (token: Token) =>
     order.get((token.editor as WindowEditor).lines[token.range.start.line] as HatLine) ?? 0;
-  const away = anchor ? (order.get(anchor) ?? 0) : 0;
+  const from = cursorLine ?? anchor;
+  const away = from ? (order.get(from) ?? 0) : 0;
+  const column = cursorAt?.character ?? 0;
   const sharedRanking: SharedRanking | undefined =
     code.length > 0 && page
       ? {
           editors: reading,
           compare: (a, b) =>
             Math.abs(lineOf(a) - away) - Math.abs(lineOf(b) - away) ||
-            a.range.start.character - b.range.start.character,
+            Math.abs(a.range.start.character - column) -
+              Math.abs(b.range.start.character - column),
         }
       : undefined;
   return {
@@ -522,7 +593,7 @@ export function allocateOver(
       ...(editors.page ? [editors.page] : []),
       ...(editors.code ?? []),
     ]),
-    hatStability: HatStability.balanced,
+    hatStability: HAT_STABILITY[settings.stability ?? DEFAULT_HAT_STABILITY],
     activeTextEditor: editors.nearest,
     visibleTextEditors: visible,
     sharedRanking: editors.sharedRanking,

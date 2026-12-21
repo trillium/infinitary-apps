@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "talon-crown-card-words",
+      "kind": "improvement",
+      "title": "Crown, center and bottom move a card to the word",
+      "body": "With Cursorless on, Talon's \"crown\", \"center\" and \"bottom\" on a hat inside a card or panel scroll the card so that word sits at its top, middle or bottom, not the start of its paragraph, and they do the same for the window's own lists. Hats are also given again from the cursor each time it moves, greedily as Cursorless can in VS Code, so the words beside the cursor wear the plainest hats. A new Hat stability choice in Settings, Keyboard, Cursorless picks Greedy, Balanced or Stable; Greedy is the default.",
+      "area": "settings",
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "The Keyboard page's Cursorless section stays true: it names the group, hat mode and its keys, which this change leaves alone; no page covers Talon's commands or how hats are ranked, and the new Hat stability row says what it does in Settings.",
+      "picture": {
+        "dark": "talon-crown-card-words-dark.webp",
+        "light": "talon-crown-card-words-light.webp",
+        "alt": "A decision card scrolled by \"crown jury\": the line naming the jury sits just under the card's title, at the top of its body, with Cursorless hats over every word."
+      }
+    }
+  ],
+  "exclusions": []
+}

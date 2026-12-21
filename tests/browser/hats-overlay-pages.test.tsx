@@ -2,6 +2,7 @@ import { DEFAULT_HATS } from "@shared/hats";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, test } from "vitest";
+import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { HatsOverlay } from "../../src/renderer/src/hats/HatsOverlay";
 import {
   applyHats,
@@ -224,4 +225,31 @@ test("a refused command shows its words in the status line, with hats hidden too
   );
   await act(async () => clearHatNotice());
   expect(document.querySelector("[data-hats-status]")).toBeNull();
+});
+
+/**
+ * Intent (FORK-909, the captain: "we will need to recalculate hats based on cursor position"): hats rank
+ * from the cursor, so a hat read just after the cursor moves can be one the next round gives away. Talon's
+ * recompute answers only once the read it started has landed, so a hat read after its answer is the one a
+ * command then names.
+ */
+test("a recompute request answers once the read it started has landed", async () => {
+  await settle();
+  await act(async () => reads.at(-1)?.resolve(answer(9)));
+  await settle();
+  const asked = reads.length;
+  let answered = false;
+  const request = runCommandServerRequest("cursorless.recomputeDecorations", [], async () => ({
+    ran: false,
+    message: "no window command here",
+  })).then((result) => {
+    answered = true;
+    return result;
+  });
+  await settle();
+  expect(reads.length).toBe(asked + 1);
+  expect(answered).toBe(false);
+  await act(async () => reads.at(-1)?.resolve(answer(10)));
+  expect(await request).toEqual({ ran: true, message: "Done" });
+  expect(answered).toBe(true);
 });

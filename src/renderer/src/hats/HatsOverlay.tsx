@@ -301,6 +301,10 @@ export function HatsOverlay() {
     // Transitions and animations move words without touching the document.
     document.addEventListener("transitionend", soon, true);
     document.addEventListener("animationend", soon, true);
+    // Hats rank from the cursor, so a cursor that moves or a focus that moves ranks them again.
+    document.addEventListener("selectionchange", soon);
+    document.addEventListener("focusin", soon, true);
+    document.addEventListener("focusout", soon, true);
     return () => {
       followRescan(null, null);
       stopped = true;
@@ -312,6 +316,9 @@ export function HatsOverlay() {
       document.removeEventListener("input", soon, true);
       document.removeEventListener("transitionend", soon, true);
       document.removeEventListener("animationend", soon, true);
+      document.removeEventListener("selectionchange", soon);
+      document.removeEventListener("focusin", soon, true);
+      document.removeEventListener("focusout", soon, true);
       if (timer !== undefined) window.clearTimeout(timer);
     };
   }, [active, view.settings, engine, isTaking, setHats, spaced]);

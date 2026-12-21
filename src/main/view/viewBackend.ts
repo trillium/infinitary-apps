@@ -147,6 +147,8 @@ const CURSORLESS_CHEATSHEET_SWITCH = contractChange("cursorless-cheatsheet-switc
 const CURSORLESS_ENGINE_SETTINGS = contractChange("cursorless-engine-settings");
 /** Settings → Keyboard → Line enders, read and saved there (`line-enders-settings.md`). */
 const LINE_ENDERS_SETTINGS = contractChange("line-enders-settings");
+/** Hat stability in that row (`hats-stability.md`). */
+const HATS_STABILITY = contractChange("hats-stability");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
 const SECRET_APPROVER_FROM_CONTROLLER = contractChange("secret-approver-from-controller");
@@ -1042,6 +1044,15 @@ export class ViewBackend {
       !listsChange(this.link.state().homeChanges, LINE_ENDERS_SETTINGS)
     )
       throw new Error(m.viewLineEndersUpdateThere({ mac: this.homeName() }));
+    // A home without hat stability reads a saved hats row strictly, so a row carrying it is not sent.
+    if (
+      channel === "inf:settings:hats:set" &&
+      typeof rawArgs[0] === "object" &&
+      rawArgs[0] !== null &&
+      "stability" in rawArgs[0] &&
+      !listsChange(this.link.state().homeChanges, HATS_STABILITY)
+    )
+      throw new Error(m.viewHatsUpdateThere({ mac: this.homeName() }));
     // A home without the change keeps no trail to read (docs/interaction-trail.md).
     if (
       channel === "inf:trail:records" &&

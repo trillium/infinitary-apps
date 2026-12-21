@@ -129,6 +129,17 @@ export const PHONE_TAILSCALE = contractChange(PHONE_TAILSCALE_CHANGE);
 /** The answers and push of where devices find a home, which an older desktop reads strictly. */
 const ADDRESS_CHANNELS = new Set(["inf:devices:addresses", "inf:devices:address:set"]);
 
+/** Hat stability in the Cursorless hats row (`hats-stability.md`). */
+export const HATS_STABILITY = contractChange("hats-stability");
+/** What `unreadLook` names for a view that reads the hats row without hat stability. */
+export const HATS_STABILITY_UNREAD = "hatsStability";
+/** The hats row's read, its write's answer and its push, which a view reads strictly. */
+const HATS_ROW_CHANNELS = new Set([
+  "inf:settings:hats",
+  "inf:settings:hats:get",
+  "inf:settings:hats:set",
+]);
+
 /** A view that can edit a local MCP command reads the row’s capability flag. */
 export const MCP_COMMAND_EDIT = contractChange("mcp-command-edit");
 /**
@@ -492,6 +503,8 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
   )
     return (value as { grouping?: unknown }).grouping === "none" ? { grouping: "computer" } : value;
   if (ADDRESS_CHANNELS.has(channel)) return without(value, unread);
+  if (HATS_ROW_CHANNELS.has(channel))
+    return unread.includes(HATS_STABILITY_UNREAD) ? without(value, ["stability"]) : value;
   if (devicesRead(channel, unread)) {
     const fields = DEVICE_FIELDS.filter((field) => unread.includes(field));
     // An update's question for the address carries the line by hand, and a
@@ -1056,6 +1069,7 @@ function lookPushFor(entry: JournalEntry, spelling: Spelling, unread: readonly s
     entry.channel === "inf:shell:preferences" ||
     entry.channel === "inf:plugins:personal" ||
     ADDRESS_CHANNELS.has(entry.channel) ||
+    HATS_ROW_CHANNELS.has(entry.channel) ||
     integrationRowsRead(entry.channel, unread) ||
     devicesRead(entry.channel, unread);
   if (unread.length === 0 || !looks) return spelled;

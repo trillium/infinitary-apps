@@ -75,12 +75,24 @@ const shapeSwitches = z.object({
 });
 
 /**
+ * VS Code's `cursorless.experimental.hatStability`: how readily a word gives
+ * its hat up for a better one as the cursor moves and the view changes.
+ * Greedy gives the words nearest the cursor the best hats every time, balanced
+ * keeps a hat unless a much better one is free, and stable keeps every hat it can.
+ */
+export const HAT_STABILITY_CHOICES = ["greedy", "balanced", "stable"] as const;
+export type HatStabilityChoice = (typeof HAT_STABILITY_CHOICES)[number];
+
+/** Greedy, which differs from VS Code's own default of balanced: hats follow the cursor. */
+export const DEFAULT_HAT_STABILITY: HatStabilityChoice = "greedy";
+
+/**
  * Settings → Keyboard's Cursorless group. The switch is Infinitary's own and
  * starts on; a person who turns it off runs no hat work at all, and the
  * rows under it are VS Code's settings under their own names:
  * `cursorless.showOnStart`, `cursorless.hatEnablement.colors`,
- * `cursorless.hatEnablement.shapes`, `cursorless.hatSizeAdjustment` and
- * `cursorless.hatVerticalOffset`.
+ * `cursorless.hatEnablement.shapes`, `cursorless.hatSizeAdjustment`,
+ * `cursorless.hatVerticalOffset` and `cursorless.experimental.hatStability`.
  */
 export const hatsSettingsSchema = z.strictObject({
   enabled: z.boolean(),
@@ -91,6 +103,8 @@ export const hatsSettingsSchema = z.strictObject({
   sizeAdjustment: z.number().int().min(-90).max(300),
   /** Percent of the font size the hat moves up; positive is up, as in VS Code. */
   verticalOffset: z.number().int().min(-100).max(100),
+  /** Absent is `DEFAULT_HAT_STABILITY`; saved apart from the rest of the row (`settingsStore.ts`). */
+  stability: z.enum(HAT_STABILITY_CHOICES).optional(),
 });
 export type HatsSettings = z.infer<typeof hatsSettingsSchema>;
 

@@ -1,6 +1,7 @@
 import * as m from "@shared/i18n/messages.generated";
 import { URI } from "vscode-uri";
 import { projectFocus } from "../app/projectFocus";
+import { bringIntoView, type RevealBlock } from "../cards/cardFind";
 import { InMemoryTextDocument } from "../cursorless/lib-common/ide/inMemoryTextEditor/InMemoryTextDocument";
 import { InMemoryTextLine } from "../cursorless/lib-common/ide/inMemoryTextEditor/InMemoryTextLine";
 import {
@@ -27,7 +28,13 @@ import { giveFocusBack } from "../plugins/frames/frameFocus";
 import { cursorCharacter, markCardWords } from "./cardTake";
 import { NOT_IN_WINDOW, ONE_SELECTION_WORDS, refusalOf } from "./cursorlessSupport";
 import { pressControlAround } from "./doorPress";
-import { actOnCardLine, type CardActResult, type CardBoxes, measureCardLine } from "./frameActs";
+import {
+  actOnCardLine,
+  type CardActResult,
+  type CardBoxes,
+  cardRectsInWindow,
+  measureCardLine,
+} from "./frameActs";
 import {
   annotateFrame,
   foldAtTarget,
@@ -326,6 +333,14 @@ function restoreElsewhere(opts: SetSelectionsOpts | undefined, owner: Field | nu
   return owner === null ? isTextBox(commandStart) : owner !== commandStart;
 }
 
+/** The top of the highest rectangle and the bottom of the lowest. */
+function extentOf(rects: readonly DOMRect[]): [number, number] {
+  return [
+    Math.min(...rects.map((rect) => rect.top)),
+    Math.max(...rects.map((rect) => rect.bottom)),
+  ];
+}
+
 /** The rectangles of a range of characters laid out in a text node, as the page draws them. */
 function rectsIn(node: Text, from: number, to: number): DOMRect[] {
   const range = document.createRange();
@@ -366,9 +381,10 @@ abstract class WindowEditorBase implements EditableTextEditor {
 
   /**
    * Has the card's page act on characters `from` to `to` of a card line, and
-   * says whether the line was one. A range with no characters acts on the
-   * line's first character, where a reveal of a whole line points; a caret
-   * is the one act that takes a place between characters.
+   * answers the characters it acted on, or null when the line is not one. A
+   * range with no characters acts on the line's first character, where a
+   * reveal of a whole line points; a caret is the one act that takes a place
+   * between characters.
    */
   protected async onCardPage(
     line: number,
@@ -376,9 +392,9 @@ abstract class WindowEditorBase implements EditableTextEditor {
     to: number,
     act: "take" | "follow" | "scroll" | "caret",
     block?: "start" | "center" | "end",
-  ): Promise<boolean> {
+  ): Promise<{ start: number; end: number } | null> {
     const held = this.cardLine(line);
-    if (!held) return false;
+    if (!held) return null;
     let start = Math.min(from, to);
     let end = Math.max(from, to);
     if (act !== "caret") {
@@ -395,8 +411,9 @@ abstract class WindowEditorBase implements EditableTextEditor {
       ...(block ? { block } : {}),
     });
     this.refuseCardMark(result);
-    return true;
+    return { start, end };
   }
+
   /** Starts the card's visual mode over several lines of one body; null when the lines are not read-only words of one (`cardTake.ts`). */
   protected async markCardLines(
     start: { line: number; character: number },
@@ -435,21 +452,75 @@ abstract class WindowEditorBase implements EditableTextEditor {
   }
 
   async revealRange(range: Range): Promise<void> {
-    if (
-      await this.onCardPage(range.start.line, range.start.character, range.end.character, "scroll")
-    )
-      return;
-    this.reveal(range.start.line, "nearest");
+    const { line, character } = range.start;
+    const to =
+      range.end.line === line ? range.end.character : this.document.lineAt(line).text.length;
+    await this.revealAt(line, character, to);
   }
 
   async revealLine(lineNumber: number, at: RevealLineAt): Promise<void> {
-    const block = at === "top" ? "start" : at === "bottom" ? "end" : "center";
-    if (await this.onCardPage(lineNumber, 0, 0, "scroll", block)) return;
-    this.reveal(lineNumber, block);
+    const length = this.document.lineAt(lineNumber).text.length;
+    await this.revealRangeAt(new Range(lineNumber, 0, lineNumber, length), at);
   }
 
-  private reveal(line: number, block: ScrollLogicalPosition): void {
-    this.elementOf(line)?.scrollIntoView({ block, behavior: "instant" });
+  /**
+   * Crown, center and bottom (`Scroll.ts`): the characters of `range` on the
+   * line VS Code would reveal go to the top, middle or bottom of what each
+   * scroller holding them shows. One line here can be a whole paragraph, so
+   * the words themselves go there, not the paragraph's first line.
+   */
+  async revealRangeAt(range: Range, at: RevealLineAt): Promise<void> {
+    const block = at === "top" ? "start" : at === "bottom" ? "end" : "center";
+    const line =
+      at === "top"
+        ? range.start.line
+        : at === "bottom"
+          ? range.end.line
+          : Math.floor((range.start.line + range.end.line) / 2);
+    const from = line === range.start.line ? range.start.character : 0;
+    const to =
+      line === range.end.line ? range.end.character : this.document.lineAt(line).text.length;
+    await this.revealAt(line, from, to, block);
+  }
+
+  /**
+   * Scrolls characters `from` to `to` of a line to `block` of every scroller
+   * holding them, or with none only as far as brings them into sight. A
+   * card's page places them in its own scrollers first; the window then
+   * measures where they ended and moves its own, since a page never scrolls
+   * the window.
+   */
+  protected async revealAt(
+    line: number,
+    from: number,
+    to: number,
+    block?: "start" | "center" | "end",
+  ): Promise<void> {
+    const card = this.cardLine(line);
+    const span = await this.onCardPage(line, from, to, "scroll", block);
+    const at: RevealBlock = block ?? "nearest";
+    if (card?.inFrame && span) {
+      const measured = await measureCardLine(card, span.start, span.end);
+      const rects = measured ? cardRectsInWindow(measured) : [];
+      if (rects.length) bringIntoView(card.inFrame.frame, ...extentOf(rects), at);
+      return;
+    }
+    const element = this.elementOf(line, from);
+    if (!element) return;
+    // A line whose text changed measures nothing (`rectsOf`), so its element stands in.
+    const rects =
+      to > from
+        ? this.rectsOf({
+            type: "character",
+            start: new Position(line, from),
+            end: new Position(line, to),
+          })
+        : [];
+    bringIntoView(
+      element,
+      ...extentOf(rects.length ? rects : [element.getBoundingClientRect()]),
+      at,
+    );
   }
 
   /** Copying joins every target through the IDE's clipboard (`windowIde.ts`), so this editor is never asked to. */
@@ -700,7 +771,7 @@ export class WindowEditor extends WindowEditorBase {
     readonly lines: readonly HatLine[],
     /** The number each line keeps while the view changes, which its hats are known by (`slotFor` in `hatAllocator.ts`). */
     readonly slots: readonly number[],
-    /** The line a cursor sits on when nothing is selected: the one nearest the focused control. */
+    /** The line a command's cursor sits on when nothing is selected: the one nearest the focused control. */
     private readonly nearest: number,
     readonly id = "window",
     languageId = "plaintext",
@@ -710,6 +781,8 @@ export class WindowEditor extends WindowEditorBase {
      * lines selects: another editor's lines can lie between its two ends.
      */
     private readonly around: readonly HatLine[] = lines,
+    /** Where hats are ranked from: the cursor's place, in a card's page too, or the start of `nearest`. */
+    private readonly rankFrom: Position = new Position(nearest, 0),
   ) {
     super();
     this.document = new WindowDocument(lines, languageId, id);
@@ -725,9 +798,8 @@ export class WindowEditor extends WindowEditorBase {
   private live = false;
 
   /**
-   * Hats are ranked from a cursor on the line nearest the focused control, so
-   * they do not move as a selection does; once they are placed, a command
-   * reads the window's own selection (`selections`).
+   * Hats are ranked from where the cursor is (`rankFrom`); once they are
+   * placed, a command reads the window's own selection (`selections`).
    */
   goLive(): void {
     this.live = true;
@@ -735,7 +807,7 @@ export class WindowEditor extends WindowEditorBase {
 
   /** The page's own selection, read each time, as VS Code's editor reads its own. */
   get selections(): Selection[] {
-    if (!this.live) return [new Selection(this.nearest, 0, this.nearest, 0)];
+    if (!this.live) return [new Selection(this.rankFrom, this.rankFrom)];
     const selection = window.getSelection();
     if (selection && !selection.isCollapsed && selection.rangeCount > 0) {
       const range = selection.getRangeAt(0);
@@ -1062,7 +1134,7 @@ export class BoxEditor extends WindowEditorBase {
   document: InMemoryTextDocument;
   visibleRanges: Range[] = [];
   private scan: readonly HatLine[] = [];
-  private nearest = 0;
+  private rankFrom = new Position(0, 0);
   private live = false;
 
   constructor(
@@ -1088,10 +1160,17 @@ export class BoxEditor extends WindowEditorBase {
     return this.field.isConnected && this.field.value === this.document.text;
   }
 
-  /** The lines of the box that show, and the one nearest where the hats are ranked from. */
-  place(scan: readonly HatLine[], nearestBase: number | null): void {
+  /**
+   * The lines of the box that show, and where its hats are ranked from: its
+   * caret while it holds focus, otherwise the start of the line nearest the
+   * focused control.
+   */
+  place(scan: readonly HatLine[], nearestBase: number | null, caret: number | null = null): void {
     this.scan = scan;
-    this.nearest = nearestBase === null ? 0 : this.document.positionAt(nearestBase).line;
+    this.rankFrom =
+      caret !== null
+        ? this.document.positionAt(caret)
+        : new Position(nearestBase === null ? 0 : this.document.positionAt(nearestBase).line, 0);
     this.live = false;
     this.visibleRanges = scan.length
       ? scan.map((line) => {
@@ -1112,7 +1191,7 @@ export class BoxEditor extends WindowEditorBase {
   }
 
   get selections(): Selection[] {
-    if (!this.live) return [new Selection(this.nearest, 0, this.nearest, 0)];
+    if (!this.live) return [new Selection(this.rankFrom, this.rankFrom)];
     const start = this.document.positionAt(this.field.selectionStart ?? 0);
     const end = this.document.positionAt(this.field.selectionEnd ?? 0);
     return [
@@ -1212,6 +1291,16 @@ export class BoxEditor extends WindowEditorBase {
 
   protected elementOf(): Element | undefined {
     return this.field;
+  }
+
+  /** A text box scrolls its own words; the window brings the box itself into sight. */
+  protected override async revealAt(
+    _line: number,
+    _from: number,
+    _to: number,
+    block?: "start" | "center" | "end",
+  ): Promise<void> {
+    this.field.scrollIntoView({ block: block ?? "nearest", behavior: "instant" });
   }
 
   protected moved(): boolean {

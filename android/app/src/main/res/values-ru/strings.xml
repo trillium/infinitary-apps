@@ -7918,6 +7918,11 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Когда Cursorless включается, шляпы появляются сразу. Иначе они скрыты, пока вы их не покажете.</string>
     <string name="settingsKeyboardCursorlessSize">Размер шляп</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Насколько шляпы крупнее или мельче обычного, в процентах.</string>
+    <string name="settingsKeyboardCursorlessStability">Hat stability</string>
+    <string name="settingsKeyboardCursorlessStabilityBalanced">Balanced</string>
+    <string name="settingsKeyboardCursorlessStabilityDescription">How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.</string>
+    <string name="settingsKeyboardCursorlessStabilityGreedy">Greedy</string>
+    <string name="settingsKeyboardCursorlessStabilityStable">Stable</string>
     <string name="settingsKeyboardFree">Другие команды это сочетание не используют.</string>
     <string name="settingsKeyboardHeading">Клавиатура</string>
     <string name="settingsKeyboardJobChangesInputSource">Сочетание %1$s меняет источник ввода</string>

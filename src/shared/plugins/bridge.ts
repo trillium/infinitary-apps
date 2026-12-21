@@ -508,6 +508,17 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     values: z
       .array(z.tuple([z.number().int().nonnegative(), z.string().max(FRAME_HATS_LINE_MAX * 8)]))
       .max(64),
+    /** Where the page's cursor is, as an index in `lines` and a place in that line's text, which the window ranks hats from; absent when it is on none of them. */
+    cursor: z
+      .tuple([
+        z
+          .number()
+          .int()
+          .nonnegative()
+          .max(FRAME_HATS_LINES_MAX - 1),
+        z.number().int().nonnegative().max(FRAME_HATS_LINE_MAX),
+      ])
+      .optional(),
   }),
   /** Where each hat of the host's `hats-place` of that number sits: its character's middle and top, or null. */
   z.object({

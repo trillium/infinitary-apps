@@ -45,7 +45,12 @@ import {
 } from "@shared/dictation";
 import { EMPTY_FIRST_RUN, type FirstRunRecord, firstRunRecordSchema } from "@shared/firstRun";
 import { fontChoicesSchema } from "@shared/fonts";
-import { DEFAULT_HATS, type HatsSettings, hatsSettingsSchema } from "@shared/hats";
+import {
+  DEFAULT_HATS,
+  HAT_STABILITY_CHOICES,
+  type HatsSettings,
+  hatsSettingsSchema,
+} from "@shared/hats";
 import {
   approvedHookSchema,
   type SavedHooks,
@@ -223,6 +228,7 @@ const ambientMusicRowSchema = z.strictObject({ on: z.boolean(), volume: ambientV
 
 /** The `ambient-style` row: which style the ambient music plays (docs/ambient-music.md). */
 const ambientStyleRowSchema = z.strictObject({ style: ambientStyleSchema });
+const hatStabilityRowSchema = z.strictObject({ stability: z.enum(HAT_STABILITY_CHOICES) });
 /** The `ambient-own-styles` row: the person's own styles (docs/ambient-music.md, "Your own styles"). */
 const ambientOwnRowSchema = z.strictObject({ styles: ownStylesSchema });
 /**
@@ -1167,14 +1173,25 @@ export class SettingsStore {
     this.set("dictation", setting);
   }
 
-  /** Settings → Keyboard's Cursorless group; a row this build cannot read is the shipped defaults, on. */
+  /**
+   * Settings → Keyboard's Cursorless group; a row this build cannot read is the
+   * shipped defaults, on. Hat stability is kept in a row of its own, so a build
+   * from before it still reads the hats row it strictly knows.
+   */
   getHats(): HatsSettings {
     const parsed = hatsSettingsSchema.safeParse(this.get("hats"));
-    return parsed.success ? parsed.data : { ...DEFAULT_HATS };
+    const stability = hatStabilityRowSchema.safeParse(this.get("hats-stability"));
+    return {
+      ...(parsed.success ? parsed.data : DEFAULT_HATS),
+      ...(stability.success ? { stability: stability.data.stability } : {}),
+    };
   }
 
   setHats(setting: HatsSettings): void {
-    this.set("hats", setting);
+    const { stability, ...row } = setting;
+    this.set("hats", row);
+    if (stability === undefined) this.remove("hats-stability");
+    else this.set("hats-stability", { stability });
   }
 
   /** The Cheatsheet panel switch, a row of its own beside `hats`; a row this build cannot read is on. */

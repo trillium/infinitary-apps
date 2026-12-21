@@ -6461,6 +6461,11 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Khi bật Cursorless, các mũ hiện ngay. Nếu không, chúng ẩn cho đến khi bạn hiện chúng.";
 "settingsKeyboardCursorlessSize" = "Cỡ mũ";
 "settingsKeyboardCursorlessSizeDescription" = "Mũ được vẽ lớn hơn hoặc nhỏ hơn bình thường bao nhiêu, tính theo phần trăm.";
+"settingsKeyboardCursorlessStability" = "Hat stability";
+"settingsKeyboardCursorlessStabilityBalanced" = "Balanced";
+"settingsKeyboardCursorlessStabilityDescription" = "How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.";
+"settingsKeyboardCursorlessStabilityGreedy" = "Greedy";
+"settingsKeyboardCursorlessStabilityStable" = "Stable";
 "settingsKeyboardFree" = "Không có lệnh nào khác dùng phím này.";
 "settingsKeyboardHeading" = "Bàn phím";
 "settingsKeyboardJobChangesInputSource" = "%1$@ đổi nguồn nhập";

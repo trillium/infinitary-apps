@@ -1,4 +1,5 @@
 import { DEFAULT_DICTATION } from "@shared/dictation";
+import { DEFAULT_HATS, hatsSettingsSchema } from "@shared/hats";
 import { appearanceSchema, DEFAULT_CREW_LABELS } from "@shared/preferences";
 import { describe, expect, it } from "vitest";
 import { openInMemoryDatabase } from "./db";
@@ -1000,6 +1001,33 @@ describe("dictation", () => {
     expect(new SettingsStore(db).getDictation()).toEqual({ enabled: false, key: "ControlRight" });
     db.close();
   });
+});
+
+// FORK-909 (the captain: "I like greedy hat reallocation in cursorless"): Hat stability is kept
+// in a row of its own, so the hats row stays the one a build from before it strictly reads, and
+// a hats row that build saved still reads with its other choices.
+it("keeps hat stability beside the hats row an older build reads", () => {
+  const db = openInMemoryDatabase();
+  try {
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      (
+        db.prepare("SELECT value FROM settings WHERE key = ?").get(key) as
+          | { value: string }
+          | undefined
+      )?.value;
+    const older = { ...DEFAULT_HATS, sizeAdjustment: 20 };
+    settings.setHats(older);
+    expect(new SettingsStore(db).getHats()).toEqual(older);
+    settings.setHats({ ...older, stability: "balanced" });
+    expect(new SettingsStore(db).getHats()).toEqual({ ...older, stability: "balanced" });
+    const kept = hatsSettingsSchema.omit({ stability: true }).strict();
+    expect(kept.parse(JSON.parse(readRow("hats") ?? "null"))).toEqual(older);
+    settings.setHats(older);
+    expect(readRow("hats-stability")).toBeUndefined();
+  } finally {
+    db.close();
+  }
 });
 
 it("keeps personal resources off until explicitly enabled and persists the choice", () => {

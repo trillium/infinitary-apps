@@ -284,7 +284,9 @@ it("keeps Secrets' requests from a first mate there without the change, and send
 
 // FORK-742: a window on another Mac reads and saves the Cursorless row of the first mate it views, and hears its
 // pushes, so that Mac's switch is the one it draws hats by; a first mate without `hats-settings` is sent nothing.
-it("sends the hats row's requests to a first mate there that lists hats-settings, and says to update one that does not", async () => {
+// FORK-909 (hats-stability.md): one from before Hat stability reads a saved row strictly, so a row naming the
+// choice goes only to a first mate that lists `hats-stability`.
+it("sends the hats row's requests to a first mate there that lists hats-settings, a row naming hat stability only to one that lists hats-stability, and says to update the others", async () => {
   let changes: HomeLinkState["homeChanges"] = [];
   const row = { ...DEFAULT_HATS };
   const invoke = vi.fn(async () => row);
@@ -314,9 +316,18 @@ it("sends the hats row's requests to a first mate there that lists hats-settings
   await expect(
     view.dispatch("inf:settings:hats:set", [{ ...row, enabled: false }]),
   ).resolves.toEqual(row);
+  await expect(
+    view.dispatch("inf:settings:hats:set", [{ ...row, stability: "balanced" }]),
+  ).rejects.toThrow(m.viewHatsUpdateThere({ mac: "MacBook Pro" }));
+
+  changes = ["hats-settings", "hats-stability"];
+  await expect(
+    view.dispatch("inf:settings:hats:set", [{ ...row, stability: "balanced" }]),
+  ).resolves.toEqual(row);
   expect(invoke.mock.calls).toEqual([
     ["inf:settings:hats:get", []],
     ["inf:settings:hats:set", [{ ...row, enabled: false }]],
+    ["inf:settings:hats:set", [{ ...row, stability: "balanced" }]],
   ]);
   expect(VIEW_PUSHES.has("inf:settings:hats")).toBe(true);
 });

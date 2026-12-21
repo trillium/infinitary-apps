@@ -74,30 +74,35 @@ export async function measureCardLine(
 }
 
 /**
- * Where measured card words are drawn now, in the window's pixels: from the
- * frame's position at this moment, and only while the page has not read again,
- * since a read that follows a scroll or change means other words may sit there.
+ * Where measured card words are drawn now, in the window's pixels, whether or
+ * not that part of the frame shows: from the frame's position at this moment,
+ * and only while the page has not read again, since a read that follows a
+ * scroll or change means other words may sit there.
  */
-export function cardRectsNow(held: CardBoxes): DOMRect[] {
+export function cardRectsInWindow(held: CardBoxes): DOMRect[] {
   const controller = controllerOf(held.frame);
-  const shown = held.frame.isConnected ? shownBox(held.frame) : null;
-  if (!controller || controller.hatsReadSeq() !== held.seq || !shown) return [];
+  if (!controller || !held.frame.isConnected || controller.hatsReadSeq() !== held.seq) return [];
   const frame = held.frame.getBoundingClientRect();
-  return held.boxes
-    .map(
-      ([x, y, width, height]) =>
-        new DOMRect(
-          frame.left + x * held.scale,
-          frame.top + y * held.scale,
-          width * held.scale,
-          height * held.scale,
-        ),
-    )
-    .filter(
-      (rect) =>
-        rect.right > shown.left &&
-        rect.left < shown.right &&
-        rect.bottom > shown.top &&
-        rect.top < shown.bottom,
-    );
+  return held.boxes.map(
+    ([x, y, width, height]) =>
+      new DOMRect(
+        frame.left + x * held.scale,
+        frame.top + y * held.scale,
+        width * held.scale,
+        height * held.scale,
+      ),
+  );
+}
+
+/** Where measured card words are drawn now and show in the window (`cardRectsInWindow`). */
+export function cardRectsNow(held: CardBoxes): DOMRect[] {
+  const shown = held.frame.isConnected ? shownBox(held.frame) : null;
+  if (!shown) return [];
+  return cardRectsInWindow(held).filter(
+    (rect) =>
+      rect.right > shown.left &&
+      rect.left < shown.right &&
+      rect.bottom > shown.top &&
+      rect.top < shown.bottom,
+  );
 }

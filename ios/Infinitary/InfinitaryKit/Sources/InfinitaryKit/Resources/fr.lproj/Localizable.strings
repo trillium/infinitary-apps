@@ -6461,6 +6461,11 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Quand Cursorless s’active, les chapeaux s’affichent aussitôt. Sinon ils restent masqués jusqu’à ce que vous les affichiez.";
 "settingsKeyboardCursorlessSize" = "Taille des chapeaux";
 "settingsKeyboardCursorlessSizeDescription" = "De combien les chapeaux sont plus grands ou plus petits que la normale, en pourcentage.";
+"settingsKeyboardCursorlessStability" = "Hat stability";
+"settingsKeyboardCursorlessStabilityBalanced" = "Balanced";
+"settingsKeyboardCursorlessStabilityDescription" = "How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.";
+"settingsKeyboardCursorlessStabilityGreedy" = "Greedy";
+"settingsKeyboardCursorlessStabilityStable" = "Stable";
 "settingsKeyboardFree" = "Aucune autre commande ne l’utilise.";
 "settingsKeyboardHeading" = "Clavier";
 "settingsKeyboardJobChangesInputSource" = "%1$@ change de source de saisie";

@@ -1542,3 +1542,41 @@ test("a phrase that began before any hats were drawn is refused in words", async
   expect(answer.ran).toBe(false);
   expect(answer.message).toBe("Infinitary had drawn no hats when you began speaking; say it again");
 });
+
+/**
+ * Intent (FORK-909, the captain: crown, center and bottom as in Cursorless, "crown jury ... will move the
+ * screens area to the ... J token"): on a word of the window's own text in a list that scrolls, the word
+ * itself, not its paragraph's first line, goes to the top, middle and bottom of what the list shows, less
+ * the reading margin the window keeps: the --space-6 token, 32 pixels on this list.
+ */
+test("crown, center and bottom put a word of a long paragraph at the top, middle and bottom of its list", async () => {
+  const words = Array.from({ length: 25 }, (_, n) => `word${n}`).join(" ");
+  mount(
+    `<div id="list" style="height:300px;overflow:auto;width:400px;--space-6:32px"><div style="height:200px">space</div>` +
+      `<p id="long">${words} jury ${words}</p><div style="height:900px">more</div></div>`,
+  );
+  const list = document.getElementById("list") as HTMLElement;
+  const jury = () => {
+    const text = document.getElementById("long")?.firstChild as Text;
+    const range = document.createRange();
+    const start = text.data.indexOf("jury");
+    range.setStart(text, start);
+    range.setEnd(text, start + 4);
+    const box = range.getBoundingClientRect();
+    return { top: box.top, middle: (box.top + box.bottom) / 2, bottom: box.bottom };
+  };
+  for (const [name, edge, place] of [
+    ["scrollToTop", "top", 32],
+    ["scrollToCenter", "middle", 150],
+    ["scrollToBottom", "bottom", 300 - 32],
+  ] as const) {
+    const answer = await runCommandServerRequest(
+      "cursorless.command",
+      [command({ name, target: hatOn("jury") })],
+      noCommands,
+    );
+    expect(answer.message).toBe("Done");
+    const sight = list.getBoundingClientRect().top + list.clientTop;
+    expect(Math.abs(jury()[edge] - (sight + place))).toBeLessThanOrEqual(1);
+  }
+});

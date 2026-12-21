@@ -311,6 +311,92 @@ test("scroll brings a word of the page to the top of the page's view, and a chan
   );
 });
 
+/**
+ * Intent (FORK-909, the captain: "I can crown jury, for example, and that will move the screens area to the
+ * ... J token"): crown, center and bottom put the word itself, not its paragraph's first line, at the top,
+ * middle and bottom of the page's own list, each less the reading margin the window's cards keep: the
+ * --space-6 token, 32 pixels on this list.
+ */
+test("crown, center and bottom put a word of a long paragraph at the top, middle and bottom of the page's list", async () => {
+  const words = Array.from({ length: 50 }, (_, n) => `word${n}`).join(" ");
+  const host = await mounted(
+    `<div id="list" style="height:300px;overflow:auto;--space-6:32px"><div style="height:250px">space</div><p id="long">${words} jury ${words}</p><div style="height:900px">more</div></div>`,
+    "",
+  );
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text.includes(" jury "));
+  expect(at).toBeGreaterThanOrEqual(0);
+  const from = lines[at]?.text.indexOf("jury") ?? -1;
+  /** The word's top, middle and bottom, and the list's top, in the page's pixels. */
+  const measure = () =>
+    inFrame(() => {
+      const text = document.getElementById("long")?.firstChild as Text;
+      const range = document.createRange();
+      const start = text.data.indexOf("jury");
+      range.setStart(text, start);
+      range.setEnd(text, start + 4);
+      const word = range.getBoundingClientRect();
+      const list = document.getElementById("list") as HTMLElement;
+      return {
+        top: word.top,
+        middle: (word.top + word.bottom) / 2,
+        bottom: word.bottom,
+        list: list.getBoundingClientRect().top + list.clientTop,
+        page: window.scrollY,
+      };
+    }, null);
+  const before = await measure();
+  expect(before.top).toBeGreaterThan(before.list + 300);
+  for (const [block, edge, place] of [
+    ["start", "top", 32],
+    ["center", "middle", 150],
+    ["end", "bottom", 300 - 32],
+  ] as const) {
+    expect(
+      await act(host, 1, { act: "scroll", line: at, from, to: from + 4, word: "jury", block }),
+    ).toBe("done");
+    const after = await measure();
+    expect(Math.abs(after[edge] - (after.list + place))).toBeLessThanOrEqual(1);
+    expect(after.page).toBe(0);
+  }
+});
+
+/**
+ * Intent (FORK-909, the captain: "we will need to recalculate hats based on cursor position"): a read says
+ * where the page's cursor is, as a line and a place in it: the caret of its focused text box, or the end
+ * its selection was made toward; none while a secret box holds focus.
+ */
+test("a read says where the page's cursor is: a text box's caret or a selection's end, and never a secret box's", async () => {
+  const host = await mounted(
+    `<p id="plain">Plain paragraph here</p><textarea id="box">remove this word</textarea><input id="s" type="password" value="hunter">`,
+    "",
+  );
+  const cursorOf = async (seq: number) => {
+    const lines = await read(host, seq);
+    const message = host.heard.find((m) => m.type === "hats-lines" && m.seq === seq);
+    expect(frameMessageSchema.safeParse(message).success).toBe(true);
+    return { lines, cursor: message?.cursor };
+  };
+  await inFrame(() => {
+    const box = document.getElementById("box") as HTMLTextAreaElement;
+    box.focus();
+    box.setSelectionRange(7, 7);
+  }, null);
+  let { lines, cursor } = await cursorOf(1);
+  expect(cursor).toEqual([lines.findIndex((line) => line.text === "remove this word"), 7]);
+  await inFrame(() => {
+    (document.activeElement as HTMLElement).blur();
+    const text = document.getElementById("plain")?.firstChild as Text;
+    // Made from character 16 back to 6, so the cursor is at 6.
+    getSelection()?.setBaseAndExtent(text, 16, text, 6);
+  }, null);
+  ({ lines, cursor } = await cursorOf(2));
+  expect(cursor).toEqual([lines.findIndex((line) => line.text === "Plain paragraph here"), 6]);
+  await inFrame(() => (document.getElementById("s") as HTMLInputElement).focus(), null);
+  ({ cursor } = await cursorOf(3));
+  expect(cursor).toBeUndefined();
+});
+
 test("follow clicks the link around a word, and a word with no control says so", async () => {
   const host = await mounted();
   const lines = await read(host, 1);

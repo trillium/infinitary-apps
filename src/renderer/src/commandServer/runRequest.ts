@@ -211,7 +211,9 @@ async function answerRequest(
       return answer.ran ? { ran: true, message: DONE } : answer;
     }
     case "cursorless.recomputeDecorations":
-      void rescanHats(false);
+      // It answers once the hats are drawn again, so a hat read after it is the one a command
+      // names: hats rank from the cursor, and a move the last round did not see changes them.
+      await rescanHats(false);
       return { ran: true, message: DONE };
     case "cursorless.command": {
       const action = actionNameOf(args[0]);

@@ -6703,6 +6703,11 @@ settingsKeyboardCursorlessShowOnStart
 settingsKeyboardCursorlessShowOnStartDescription		
 settingsKeyboardCursorlessSize		
 settingsKeyboardCursorlessSizeDescription		
+settingsKeyboardCursorlessStability		
+settingsKeyboardCursorlessStabilityBalanced		
+settingsKeyboardCursorlessStabilityDescription		
+settingsKeyboardCursorlessStabilityGreedy		
+settingsKeyboardCursorlessStabilityStable		
 settingsKeyboardFree		
 settingsKeyboardHeading		
 settingsKeyboardJobChangesInputSource	key	

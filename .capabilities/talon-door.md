@@ -30,3 +30,5 @@ Keep. Upstream v0.8.18's window ask schema has no `command-server` kind; add it 
 A copy over several lines of the window's own text copies the words a take of the range selects, a block of code between its ends included and another column's lines left out: the vendored `CopyToClipboard.ts` reads `takenText` from the target's editor, an optional member the fork adds to `TextEditor` in `lib-common/types/TextEditor.ts`, in place of `contentText` (`src/renderer/src/cursorless/README.md`). Keep both at an engine update, and keep `WindowDocument.getText` unfiltered, since the engine's searches count offsets through it.
 
 The app leaves the command server folder in its temp folder when it quits, so any journey that starts the app with an environment of its own gives it its own TMPDIR, as tests/e2e/user-data-folder.spec.ts does; otherwise the run ends with "left 1 temp entry behind".
+
+Crown, center and bottom put the named word itself at the top, middle or bottom of each list holding it, in a card's page and in the window, through the vendored engine's `Scroll.ts`, which calls the window editor's `revealRangeAt` (named in `src/renderer/src/cursorless/README.md`).

@@ -5,13 +5,13 @@ extension PhoneJourney {
     /// The ask "I want the hats in the iPhone app too", and its direction: the device draws the hats and allocates them
     /// again by what is in frame (docs/hats.md, "On the iPhone").
     /// Data: this part's computer keeps Cursorless on as every home starts it, with a card whose one-word choice follow
-    /// presses and two screens of tasks (tests/helpers/phoneHats.ts).
+    /// presses, two screens of tasks (tests/helpers/phoneHats.ts) and the real Secrets controller's ask to keep a secret.
     /// Completion: hats sit over the words in frame as the app opens; a scroll keeps the hats of words still in frame and
     /// gives hats to the words it brings in, and a tab switch leaves hats over the shown tab's words alone; Settings →
     /// Keyboard's switch turns them off and on, on the computer too; hat mode's keys take, chuck and change a word in the
     /// message box, bring and copy a card's word into it, take a word of a card's page and follow its button, refuse
-    /// chuck and follow where they cannot act, and follow presses the card's choice; Show or hide hats hides them and hat
-    /// mode then says so; a computer without the row draws none.
+    /// chuck and follow where they cannot act, and follow presses the card's choice; no hat sits over a secret box; Show or
+    /// hide hats hides them and hat mode then says so; a computer without the row draws none.
     /// Platform: either device's simulator; the probe and its switch exist only in a simulator build of the gate.
     /// Resources: this part's own simulator and test home; no account, sign-in or signing material.
     func testHatsOverWhatIsInFrame() async throws {
@@ -29,6 +29,7 @@ extension PhoneJourney {
         try await hatsSwitchInSettings()
         try await hatsEditTheMessageBox()
         try await hatsOnTheCard()
+        try await hatsSecretBox()
         try await hatsHideAndOlderComputer()
     }
 
@@ -178,6 +179,33 @@ extension PhoneJourney {
         XCTAssertTrue(cardHeading("The harbour chart").waitForAbsence(timeout: 20), app.debugDescription)
         let state = try await home("hats-chosen", method: "GET")
         XCTAssertEqual(state["chosen"] as? String, "chart", "Follow pressed the card's choice: \(state)")
+    }
+
+    /// A secret box: the masked field of the computer's ask to keep a secret holds what was typed, and no hat sits over
+    /// it, so no hat, copy or bring can reach that text (docs/hats.md, "On the iPhone").
+    private func hatsSecretBox() async throws {
+        _ = try await home("secrets-ready")
+        let asked = try await home("secrets-ask-keep")
+        let title = try XCTUnwrap(asked["title"] as? String)
+        showCard(title)
+        waitForShownBodyRevealed()
+        let field = app.secureTextFields["secret-ask-s1"]
+        XCTAssertTrue(field.waitForPresence(timeout: 10), app.debugDescription)
+        revealPhoneCardReading(field, in: app.scrollViews["card-scroll"], app: app)
+        tapOnPhone(field)
+        field.typeText("harbourmaster")
+        // Each reading of the frame from here on takes the box's text as it is now.
+        let typed = try XCTUnwrap(hatsReading()).placings
+        let reading = try waitForHats("hats placed with the secret typed") { $0.placings > typed && !$0.hats.isEmpty }
+        let box = field.frame
+        XCTAssertFalse(reading.hats.contains { $0.word.contains("harbourmaster") }, "A hat named the secret: \(hatsProbe.label)")
+        XCTAssertFalse(reading.hats.contains { box.contains(CGPoint(x: $0.x, y: $0.y)) },
+                       "A hat sits over the secret box \(box): \(hatsProbe.label)")
+        picture("hats-secret-box")
+        let decline = app.buttons["card-action-\(try XCTUnwrap(asked["dontSave"] as? String))"]
+        revealPhoneCardReading(decline, in: app.scrollViews["card-scroll"], app: app)
+        tapOnPhone(decline)
+        XCTAssertTrue(cardHeading(title).waitForAbsence(timeout: 20), app.debugDescription)
     }
 
     /// Show or hide hats hides them while Cursorless stays on, and hat mode then says they are hidden; a computer that

@@ -1552,10 +1552,11 @@ test("a phrase that began before any hats were drawn is refused in words", async
 test("crown, center and bottom put a word of a long paragraph at the top, middle and bottom of its list", async () => {
   const words = Array.from({ length: 25 }, (_, n) => `word${n}`).join(" ");
   mount(
-    `<div id="list" style="height:300px;overflow:auto;width:400px;--space-6:32px"><div style="height:200px">space</div>` +
+    `<div id="list" style="height:300px;overflow:auto;width:400px;--space-6:32px"><div style="height:400px">space</div>` +
       `<p id="long">${words} jury ${words}</p><div style="height:900px">more</div></div>`,
   );
   const list = document.getElementById("list") as HTMLElement;
+  const sight = () => list.getBoundingClientRect().top + list.clientTop;
   const jury = () => {
     const text = document.getElementById("long")?.firstChild as Text;
     const range = document.createRange();
@@ -1565,6 +1566,10 @@ test("crown, center and bottom put a word of a long paragraph at the top, middle
     const box = range.getBoundingClientRect();
     return { top: box.top, middle: (box.top + box.bottom) / 2, bottom: box.bottom };
   };
+  // The line jury wraps onto, and each line's height, follow the system's monospace font (Linux's
+  // draws taller lines than a Mac's), so the word starts measured into the middle of the list, whole
+  // in sight and wearing a hat on every system, with room to scroll either way.
+  list.scrollTop += jury().middle - (sight() + 150);
   for (const [name, edge, place] of [
     ["scrollToTop", "top", 32],
     ["scrollToCenter", "middle", 150],
@@ -1576,7 +1581,6 @@ test("crown, center and bottom put a word of a long paragraph at the top, middle
       noCommands,
     );
     expect(answer.message).toBe("Done");
-    const sight = list.getBoundingClientRect().top + list.clientTop;
-    expect(Math.abs(jury()[edge] - (sight + place))).toBeLessThanOrEqual(1);
+    expect(Math.abs(jury()[edge] - (sight() + place))).toBeLessThanOrEqual(1);
   }
 });

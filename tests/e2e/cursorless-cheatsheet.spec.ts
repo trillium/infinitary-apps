@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { communicationDir } from "../../src/main/commandServer/commandServerIo";
@@ -36,7 +36,10 @@ type Ctx = {
 };
 
 /** Launches a fresh home with the panel on and hands the test its door and its page check. */
-async function withCheatsheet(run: (ctx: Ctx) => Promise<void>): Promise<void> {
+async function withCheatsheet(
+  run: (ctx: Ctx) => Promise<void>,
+  prepareHome?: (homeDir: string) => void,
+): Promise<void> {
   const userDataDir = scratchDir("infinitary-cheatsheet-");
   const temp = scratchDir("infinitary-cheatsheet-tmp-");
   const folder = communicationDir({ TMPDIR: temp });
@@ -44,6 +47,7 @@ async function withCheatsheet(run: (ctx: Ctx) => Promise<void>): Promise<void> {
     userDataDir,
     withMockProvider: true,
     hats: true,
+    ...(prepareHome ? { prepareHome } : {}),
     env: { TMPDIR: temp },
   });
   let sent = 0;
@@ -113,4 +117,51 @@ test("the cheatsheet opens by command search and by Talon's door request", async
       await expectPageAndHide();
     });
   });
+});
+
+/**
+ * Own Talon words (docs/hats.md, "The cheatsheet"; FORK-907 part own-talon-words):
+ * the page shows the words of `~/.cursorless/state.json` in the window's own home,
+ * and says under its title when it shows Cursorless's instead.
+ * Data: the three entries the captain's own file renames, typed from it (character
+ * char to car, word sub to word, snippet action snip to snippet), seeded into the launcher's throwaway HOME.
+ */
+const seedState = (text: string) => (homeDir: string) => {
+  mkdirSync(join(homeDir, ".cursorless"), { recursive: true });
+  writeFileSync(join(homeDir, ".cursorless", "state.json"), text);
+};
+
+const OWN_STATE = JSON.stringify({
+  version: 0,
+  spokenForms: [
+    { type: "simpleScopeTypeType", id: "character", spokenForms: ["car"] },
+    { type: "simpleScopeTypeType", id: "word", spokenForms: ["word"] },
+    { type: "action", id: "insertSnippet", spokenForms: ["snippet"] },
+  ],
+});
+
+test("the page shows the person's own Talon words", async () => {
+  test.setTimeout(180_000);
+  await withCheatsheet(async ({ app, page }) => {
+    await runFromSearch(app, page, `panel:${PANEL}/open`);
+    const body = shownPanelCardBody(page, PANEL, CARD);
+    await expect(body.getByText("in your own Talon words")).toBeVisible({ timeout: 30_000 });
+    await expect(body.getByRole("cell", { name: "“car”" })).toBeVisible();
+    await expect(body.getByRole("cell", { name: "“char”" })).toHaveCount(0);
+  }, seedState(OWN_STATE));
+});
+
+test("the page says so when there is no Talon file or it cannot be read", async () => {
+  test.setTimeout(240_000);
+  for (const [home, said] of [
+    [undefined, "no Talon file of your own words yet"],
+    [seedState("{ not json"), "could not be read"],
+  ] as const) {
+    await withCheatsheet(async ({ app, page }) => {
+      await runFromSearch(app, page, `panel:${PANEL}/open`);
+      const body = shownPanelCardBody(page, PANEL, CARD);
+      await expect(body.getByText(said)).toBeVisible({ timeout: 30_000 });
+      await expect(body.getByRole("cell", { name: "“char”" })).toBeVisible();
+    }, home);
+  }
 });

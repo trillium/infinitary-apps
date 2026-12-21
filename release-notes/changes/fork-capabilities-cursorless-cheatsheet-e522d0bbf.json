@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-cursorless-cheatsheet-e522d0bbf",
+      "reason": "Names a landed commit in the fork's .capabilities/cursorless-cheatsheet.md; it changes no code a person runs."
+    }
+  ]
+}

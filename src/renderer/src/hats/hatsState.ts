@@ -82,14 +82,15 @@ export function hatsActive(view: HatsView = current): boolean {
 }
 
 /** Measures the hats now; the overlay registers it while hats show, so a spoken command names the words as they are. */
-let rescan: (() => void) | null = null;
+let rescan: (() => Promise<void>) | null = null;
 
-export function followRescan(measure: (() => void) | null): void {
+export function followRescan(measure: (() => Promise<void>) | null): void {
   rescan = measure;
 }
 
-export function rescanHats(): void {
-  rescan?.();
+/** Resolves once the round it starts has landed, or when the pages are late, so a command's hats and the pages' reads agree. */
+export function rescanHats(): Promise<void> {
+  return rescan?.() ?? Promise.resolve();
 }
 
 /** The text box that had focus when hat mode began: where `bring` writes. */

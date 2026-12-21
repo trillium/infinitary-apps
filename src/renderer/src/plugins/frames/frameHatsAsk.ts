@@ -23,6 +23,8 @@ type ActAsk = Omit<Extract<HostMessage, { type: "hats-act" }>, "fm" | "type" | "
  */
 export class FrameHatsAsk {
   private seq = 0;
+  /** The number of the read the page last answered: a card's measured places belong to it and are void once the page reads again. */
+  lastRead = 0;
   private readonly waiting = new Map<number, (answer: unknown) => void>();
 
   next(): number {
@@ -59,6 +61,7 @@ export class FrameHatsAsk {
     if (!send) return undefined;
     const seq = this.next();
     const answer = await this.ask(seq, "hats-lines", () => send({ type: "hats-read", seq, view }));
+    if (answer) this.lastRead = seq;
     return answer ? { seq, lines: answer.lines, values: answer.values } : undefined;
   }
 

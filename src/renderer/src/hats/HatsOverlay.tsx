@@ -169,28 +169,34 @@ export function HatsOverlay() {
       pagesRef.current = { lines: framed, hats: inPages };
       setHats([...found.placed, ...inPages]);
     };
-    const measure = async () => {
+    let loop: Promise<void> = Promise.resolve();
+    const measure = (): Promise<void> => {
       timer = undefined;
       if (running) {
         again = true;
-        return;
+        return loop;
       }
       running = true;
-      try {
-        do {
-          again = false;
-          await round();
-        } while (again && !stopped);
-      } finally {
-        running = false;
-      }
+      loop = (async () => {
+        try {
+          do {
+            again = false;
+            await round();
+          } while (again && !stopped);
+        } finally {
+          running = false;
+        }
+      })();
+      return loop;
     };
-    // A command that asks for the hats now gets the window's own words measured now, even while a page round waits.
+    // A command that asks for the hats now gets the window's own words measured now, and waits for the pages' round, since a page answers an act only for its latest read.
     followRescan(() => {
       if (running) {
         again = true;
         showKept();
-      } else void measure();
+        return loop;
+      }
+      return measure();
     });
     if (isTaking) {
       // Hat mode freezes the hats, so a key never meets a hat that moved. It

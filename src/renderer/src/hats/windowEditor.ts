@@ -21,9 +21,9 @@ import {
   SnippetParser,
 } from "../cursorless/lib-engine/snippets/vendor/vscodeSnippet/snippetParser";
 import { editMessageBox } from "../design/core/ComposerField";
-import { controllerOf } from "../plugins/frames/frameFocus";
+import { controllerOf, giveFocusBack } from "../plugins/frames/frameFocus";
 import { pressControlAround } from "./doorPress";
-import { actOnCardLine, measureCardLine } from "./frameActs";
+import { actOnCardLine, type CardBoxes, measureCardLine } from "./frameActs";
 import {
   edgeIn,
   elementAt,
@@ -52,10 +52,21 @@ export const MOVED_WORDS = "That text moved before the command ran; say it again
 export const CARD_PAGE_WORDS =
   "That selection runs over more than one line of a card's own page, which a Talon command cannot select";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
+export const NO_CARET_WORDS = "A card's read-only words have no caret to put there";
+// i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const NO_CARD_BOX_WORDS =
   "There is no text box with a caret in it on that card to write into";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const ONE_SELECTION_WORDS = "The window has one selection, so a command cannot add another";
+
+/**
+ * The place the window reports for the caret of the card's text box a command
+ * began in, past any line's end so no word's place is taken for it.
+ */
+const CARD_CARET = 2 ** 20;
+
+/** The card frames a Talon edit of the running command changed, which a focusing selection then returns focus to (the page restores the caret). */
+const cardsEdited = new Set<HTMLIFrameElement>();
 
 /** Each page line's offsets start at a slot of its own, so a hat stays on its word as the view changes (`hatAllocator.ts`). */
 export const SLOT_SPAN = 2 ** 24;
@@ -186,6 +197,7 @@ export function editsOfCommand(): readonly EditLogEntry[] {
 
 export function beginCommand(action: string | null = null): void {
   editLog = [];
+  cardsEdited.clear();
   commandStart = document.activeElement;
   // A checkbox or radio button is a text box to isTextBox but has no selection to give back.
   startSelection =
@@ -218,6 +230,7 @@ export function returnCursorToStart(): void {
 }
 
 export function endCommand(): void {
+  cardsEdited.clear();
   commandStart = null;
   startSelection = null;
   openedBox = null;
@@ -562,6 +575,10 @@ export class WindowEditor extends WindowEditorBase {
   /** The page's own selection, read each time, as VS Code's editor reads its own. */
   get selections(): Selection[] {
     if (!this.live) return [new Selection(this.nearest, 0, this.nearest, 0)];
+    // With a card focused its text box's caret is the cursor, not the window's own selection.
+    const inCard = this.lines.findIndex((line) => line.inFrame?.frame === commandStart);
+    if (commandStart instanceof HTMLIFrameElement && inCard >= 0)
+      return [new Selection(inCard, CARD_CARET, inCard, CARD_CARET)];
     const selection = window.getSelection();
     if (selection && !selection.isCollapsed && selection.rangeCount > 0) {
       const range = selection.getRangeAt(0);
@@ -586,10 +603,18 @@ export class WindowEditor extends WindowEditorBase {
     for (let at = start.line; at <= end.line; at++) if (!this.lines[at]?.inFrame) reachable = true;
     if (!reachable) {
       if (start.line !== end.line) throw new Error(CARD_PAGE_WORDS);
+      const framed = this.cardLine(start.line)?.inFrame;
+      if (start.character === CARD_CARET) return;
+      // A change removed words of the card's box and now puts the cursor where they were: the page gives its box focus and caret back.
+      if (framed && cardsEdited.has(framed.frame)) {
+        if (opts?.focusEditor === true) giveFocusBack(framed.frame);
+        return;
+      }
       if (end.character <= start.character) {
         // A cursor with nothing selected goes into a text box of the card, and has no place in its read-only words.
-        if (this.cardLine(start.line)?.inFrame?.writable)
+        if (framed?.writable)
           await this.onCardPage(start.line, start.character, start.character, "caret");
+        else if (opts?.focusEditor === true) throw new Error(NO_CARET_WORDS);
         return;
       }
       await this.onCardPage(start.line, start.character, end.character, "take");
@@ -633,8 +658,7 @@ export class WindowEditor extends WindowEditorBase {
       edits.length === 1 &&
       only &&
       only.range.isEmpty &&
-      only.range.start.line === this.nearest &&
-      only.range.start.character === 0 &&
+      only.range.start.character === CARD_CARET &&
       commandStart instanceof HTMLIFrameElement
     ) {
       const result = await controllerOf(commandStart)?.hatsInsert(only.text);
@@ -658,6 +682,7 @@ export class WindowEditor extends WindowEditorBase {
       const card = this.cardLine(range.start.line);
       if (!card || (range.isEmpty && !text)) continue;
       frame = card.inFrame?.frame;
+      if (frame) cardsEdited.add(frame);
       const result = await actOnCardLine(card, {
         act: "edit",
         from: range.start.character,
@@ -722,17 +747,18 @@ export class WindowEditor extends WindowEditorBase {
     return out;
   }
 
-  /** Where the words of a range that sit in a card are drawn, which each card's page measures. */
-  async cardRectsOf(range: GeneralizedRange): Promise<DOMRect[]> {
+  /** Where the words of a range that sit in a card are drawn, as each card's page measured them. */
+  async cardBoxesOf(range: GeneralizedRange): Promise<CardBoxes[]> {
     const first = range.type === "line" ? range.start : range.start.line;
     const last = range.type === "line" ? range.end : range.end.line;
-    const out: DOMRect[] = [];
+    const out: CardBoxes[] = [];
     for (let at = first; at <= last; at++) {
       const card = this.cardLine(at);
       if (!card) continue;
       const from = range.type === "character" && at === first ? range.start.character : 0;
       const to = range.type === "character" && at === last ? range.end.character : card.text.length;
-      out.push(...(await measureCardLine(card, from, to)));
+      const held = await measureCardLine(card, from, to);
+      if (held) out.push(held);
     }
     return out;
   }

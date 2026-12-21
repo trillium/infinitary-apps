@@ -561,6 +561,34 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       await expect(body.getByLabel("File name")).toHaveValue("remove word");
       // The cursor goes back to the message box the command was said from.
       await expect(promptInput(page)).toBeFocused();
+      // "change" removes a word of the card's box and leaves the caret there, with no refusal.
+      await body.getByLabel("File name").click();
+      answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "change remove",
+          usePrePhraseSnapshot: false,
+          action: { name: "clearAndSetSelection", target: await onWord("remove") },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect(body.getByLabel("File name")).toHaveValue(" word");
+      await expect(body.getByLabel("File name")).toBeFocused();
+      // "bring" writes a word of the page at the caret of the card's box the command began in.
+      answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "bring release",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "replaceWithTarget",
+            source: await onWord("release"),
+            destination: { type: "implicit" },
+          },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect(body.getByLabel("File name")).toHaveValue(/release/);
     });
 
     await test.step("a phrase names the hats drawn when it began, after words were typed and the overlay drew again", async () => {

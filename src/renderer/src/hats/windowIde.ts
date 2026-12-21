@@ -18,6 +18,7 @@ import {
   returnCursorToStart,
   WindowEditor,
 } from "./windowEditor";
+import { type CardBoxes, cardRectsNow } from "./frameActs";
 import { clearHighlight, flash, highlight } from "./windowFlash";
 
 /** Runs a window command by its id; the shell supplies it (`commandServer/runRequest.ts`). */
@@ -110,7 +111,10 @@ export class WindowIde extends FakeIDE {
 
   async flashRanges(descriptors: FlashDescriptor[]): Promise<void> {
     for (const { editor, range, style } of descriptors)
-      flash([...rectsOf(editor, range), ...(await cardRectsOf(editor, range))], style);
+      flash(
+        [...rectsOf(editor, range), ...(await cardBoxesOf(editor, range)).flatMap(cardRectsNow)],
+        style,
+      );
   }
 
   async setHighlightRanges(
@@ -121,17 +125,17 @@ export class WindowIde extends FakeIDE {
     if (ranges.length === 0) clearHighlight(id ?? "", editor.id);
     else {
       const said = editor instanceof BoxEditor ? editor.document.text : null;
-      // A card's page measures its own words, so they are measured again after each draw, and a page that answers nothing keeps the last place.
-      let inCards = (await Promise.all(ranges.map((range) => cardRectsOf(editor, range)))).flat();
-      highlight(id ?? "", editor.id, () => {
-        void Promise.all(ranges.map((range) => cardRectsOf(editor, range))).then((now) => {
-          if (now.some((one) => one.length)) inCards = now.flat();
-        });
+      // A card's page measures its own words once; each draw places them by the frame's position then, and drops them once the page reads again.
+      const inCards = (await Promise.all(ranges.map((range) => cardBoxesOf(editor, range)))).flat();
+      highlight(id ?? "", editor.id, () =>
         // Words the text no longer holds where the range named them are not highlighted.
-        return editor instanceof BoxEditor && editor.document.text !== said
+        editor instanceof BoxEditor && editor.document.text !== said
           ? []
-          : [...ranges.flatMap((range) => rectsOf(editor, range)), ...inCards];
-      });
+          : [
+              ...ranges.flatMap((range) => rectsOf(editor, range)),
+              ...inCards.flatMap(cardRectsNow),
+            ],
+      );
     }
   }
 
@@ -162,8 +166,8 @@ export class WindowIde extends FakeIDE {
   }
 }
 
-async function cardRectsOf(editor: TextEditor, range: GeneralizedRange): Promise<DOMRect[]> {
-  return editor instanceof WindowEditor ? editor.cardRectsOf(range) : [];
+async function cardBoxesOf(editor: TextEditor, range: GeneralizedRange): Promise<CardBoxes[]> {
+  return editor instanceof WindowEditor ? editor.cardBoxesOf(range) : [];
 }
 
 function rectsOf(editor: TextEditor, range: GeneralizedRange): DOMRect[] {

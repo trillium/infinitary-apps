@@ -58,8 +58,10 @@ When hats are hidden the engine gets the lines with no hats.
 Selecting, copying, scrolling and following work on any text of the window a hat names.
 The words of a card's or panel's own page wear hats too, and a command on one runs through that page's bridge (`hats-act`, `src/renderer/src/hats/frameActs.ts`): taking a word selects it in the page, "follow" presses the control around it, "crown" scrolls the page to it without moving focus, "pre" and "post" put the caret of a text box there, and "chuck", "change", "bring" and a swap or move inside one box edit its words, never a secret box.
 Several edits of one box go last first, one act each, and the page checks every word against its read.
-A "bring" with no place named writes at the caret of the card's text box the command began in; with that box not holding a caret it is refused in words.
-A flash or highlight over a card's words is drawn over the rectangles the page measures (`hats-place` with an end), and a highlight is measured again with each scan.
+With a card's frame holding focus, the window's cursor is that card's text box caret, marked by a place past every line's end; a "bring" to it writes at the caret through the page, and with no box holding a caret it is refused in words.
+"Pre" and "post" on a card's read-only words are refused in words, since they hold no caret.
+A "change" removes the word through the page and gives the card's frame focus back, whose page puts the caret in the box.
+A flash or highlight over a card's words is drawn over the rectangles the page measured (`hats-place` with an end), placed by the frame's position at each draw and dropped once the page reads again, so it never sits on other words.
 A page that changed since the hats were drawn refuses in words.
 A selection over two lines of a card's page is refused, one across the window's text and a card's page keeps the window's text, and "follow link" and "take link" find no link there, since the page's own link scope is the window's alone.
 Copying several targets joins them as VS Code does, so "carve air and bat" removes both and puts both on the clipboard.

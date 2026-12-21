@@ -12,6 +12,9 @@ export const NO_LABEL = "That word has no label to show";
 // i18n-exempt: the answers of a Talon command, read where Talon prints them and in the hat status line
 export const PICK_A_PART = "Pick the part of the card to annotate";
 
+// i18n-exempt: the answers of a Talon command, read where Talon prints them and in the hat status line
+const NO_WINDOW = "No window to run it in";
+
 let runner: RunWindowCommand | null = null;
 
 /** The window's own command runner, given by the door for the command it is running. */
@@ -24,7 +27,7 @@ export function runOnTarget(id: string): Promise<void> {
   return runCommandOn(
     id,
     hatTarget(),
-    runner ?? (async () => ({ ran: false, message: "No window to run it in" })),
+    runner ?? (async () => ({ ran: false, message: NO_WINDOW })),
   );
 }
 

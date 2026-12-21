@@ -300,9 +300,16 @@ extension PhoneJourney {
         try? JSONDecoder().decode(HatsReading.self, from: Data(hatsProbe.label.utf8))
     }
 
+    /// The probe's reading that held: the hats can go a moment later, as when the on-screen keyboard moves the frame, so
+    /// a second look at the probe may no longer show what the wait saw.
     private func waitForHats(_ what: String, timeout: TimeInterval = 30, _ holds: @escaping (HatsReading) -> Bool) throws -> HatsReading {
-        let predicate = NSPredicate { [self] _, _ in hatsReading().map(holds) ?? false }
+        var held: HatsReading?
+        let predicate = NSPredicate { [self] _, _ in
+            guard let reading = hatsReading(), holds(reading) else { return false }
+            held = reading
+            return true
+        }
         XCTAssertEqual(waitForPhonePredicate(predicate, object: nil, timeout: timeout), .completed, "\(what): \(hatsProbe.label)")
-        return try XCTUnwrap(hatsReading())
+        return try XCTUnwrap(held, "\(what): \(hatsProbe.label)")
     }
 }

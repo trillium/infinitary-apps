@@ -1,6 +1,6 @@
 # Upstream commit the fork carries
 
-Upstream commit: `a5f3b9c006891c17171c0b3d8b7c8ba4437ab738`
+Upstream commit: `205dcebba1581a0c8c33ae25cede2ed8986b27fc`
 
 The fork lands upstream merges as a squash, which leaves git with no record of what upstream state the fork holds, so the next merge would name an old base and conflict across hundreds of files. This file records the upstream commit whose content the fork's main carries after the last merge.
 

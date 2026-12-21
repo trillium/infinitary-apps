@@ -1,8 +1,14 @@
+import { join } from "node:path";
+import * as m from "@shared/i18n/messages.generated";
 import { expect, type Page, test } from "@playwright/test";
 import type { BuildContents } from "../../src/shared/buildContents";
+import { scratchDir } from "../helpers/scratchDirs";
+import { panelBody } from "./frames";
+import { leaveSettings } from "./handoverCards";
 import { launchApp } from "./launch";
+import { seedPersonalWorkspace } from "./personalFixtures";
 import { settingRow, settingsSection } from "./settings";
-import { pressKey } from "./windowKeys";
+import { commandSearch, pressKey, pressKeyTakingFrame, pressWindowKey } from "./windowKeys";
 
 /**
  * The fork's owner asked that each fork build be named by its upstream version and the build's
@@ -71,5 +77,50 @@ test("an installed build shows its name and what landed in it, and keeps the lis
     await expect(changes(page)).toHaveCount(CONTENTS.length);
   } finally {
     await second.close();
+  }
+});
+
+/**
+ * The three fork rows a card's show-settings or a command search lands on (src/shared/settingsPlaces.ts):
+ * each opens its own section, rings its row and marks it (`data-setting-landed`), reached by the
+ * panel's point.openSettings (the same landing as a card's show-settings) and by command search.
+ * Upstream's settings-place-coverage rule and d:d-3s8tgh require it; a person finds them this way.
+ */
+const LANDING_ROWS = [
+  { section: "appearance", item: "send-opens-conversation", title: m.settingsAppearanceSendOpensConversation },
+  { section: "general", item: "build-contents", title: m.settingsBuildContentsTitle },
+  { section: "general", item: "web-view-keyless", title: m.settingsGeneralWebViewKeyless },
+] as const;
+const POINTER = "settings-pointer";
+const POINTER_FIXTURE = join(process.cwd(), "tests", "fixtures", "panel-cards", POINTER);
+
+test("a card's point and command search each land on the three fork Settings rows", async () => {
+  const userDataDir = scratchDir("settings-rows-land-");
+  seedPersonalWorkspace(userDataDir, POINTER_FIXTURE, POINTER);
+  const launched = await launchApp({ packaged: true, version: VERSION, contents: CONTENTS, userDataDir });
+  try {
+    const { app, page } = launched;
+    for (const { section, item, title } of LANDING_ROWS) {
+      await test.step(`point.openSettings lands on ${item}`, async () => {
+        const body = panelBody(page, POINTER);
+        await body.locator("[data-pointer-item]").fill(item);
+        await pressKeyTakingFrame(body.locator(`[data-pointer-open="${section}"]`), "Enter");
+        await expect(settingRow(page, item)).toHaveAttribute("data-setting-landed", "on");
+        await leaveSettings(page);
+      });
+      await test.step(`command search lands on ${item}`, async () => {
+        const search = commandSearch(page);
+        await pressWindowKey(app, "k", ["meta"]);
+        await search.field.fill(title());
+        // A settings row carries no command id; its option is found by its title and section.
+        const option = search.dialog.getByRole("option").filter({ hasText: title() });
+        await expect(option).toHaveAttribute("aria-selected", "true");
+        await page.keyboard.press("Enter");
+        await expect(settingRow(page, item)).toHaveAttribute("data-setting-landed", "on");
+        await leaveSettings(page);
+      });
+    }
+  } finally {
+    await launched.close();
   }
 });

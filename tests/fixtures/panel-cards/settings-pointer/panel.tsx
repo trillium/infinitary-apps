@@ -8,7 +8,7 @@ import { useState } from "react";
  * `point.openSettings`, naming the section by its button and the item by
  * what is typed in its field, and says what each call answered.
  */
-const SECTIONS = ["projects", "devices", "secrets"] as const;
+const SECTIONS = ["projects", "devices", "secrets", "general", "appearance"] as const;
 
 export default function Panel({ id, point }: PanelProps) {
   const [item, setItem] = useState("");

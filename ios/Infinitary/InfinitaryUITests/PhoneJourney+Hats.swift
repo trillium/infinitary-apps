@@ -182,8 +182,10 @@ extension PhoneJourney {
         XCTAssertEqual(state["chosen"] as? String, "chart", "Follow pressed the card's choice: \(state)")
     }
 
-    /// A secret box: the masked field of the computer's ask to keep a secret holds what was typed, and no hat sits over
-    /// it, so no hat, copy or bring can reach that text (docs/hats.md, "On the iPhone").
+    /// A secret box: with a word typed into the masked field of the computer's ask to keep a secret, the hats placed over
+    /// the card name none of it and none sits over the box (docs/hats.md, "On the iPhone"). The simulator draws only dots
+    /// there, which a reading takes no line from, so this step passes even when the box's own text is not kept from its
+    /// lines (`PhoneHatsBoxes.holdsSecret`): it shows what a person sees, not that guard.
     private func hatsSecretBox() async throws {
         _ = try await home("secrets-ready")
         let asked = try await home("secrets-ask-keep")

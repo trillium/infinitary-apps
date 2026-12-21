@@ -206,7 +206,8 @@ export function HatsOverlay() {
       return start();
     };
     followRescan(
-      () => {
+      (hold) => {
+        if (!hold) return measure();
         commandHolds = true;
         const landed = new Promise<void>((done) => waiters.push(done));
         // The window's own words are measured now, even while a page round waits.

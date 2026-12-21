@@ -180,7 +180,7 @@ export async function runCommandServerRequest(
       return { ran: true, message: WORDS.done };
     }
     case "cursorless.recomputeDecorations":
-      void rescanHats();
+      void rescanHats(false);
       return { ran: true, message: WORDS.done };
     case "cursorless.command": {
       beginCommand(actionNameOf(args[0]));

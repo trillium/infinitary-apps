@@ -182,3 +182,17 @@ test("a command's rescan resolves with the round that follows it while changes k
   await settle();
   expect(reads.length).toBeGreaterThan(asked);
 });
+
+/** Intent (the review of FORK-57): a recompute request only measures again, so a change after it still starts a read at once. */
+test("a window change after a recompute request starts a new read without a release", async () => {
+  await settle();
+  void rescanHats(false);
+  await act(async () => reads.at(-1)?.resolve(answer(7)));
+  await settle();
+  await act(async () => window.dispatchEvent(new Event("resize")));
+  const asked = reads.length;
+  // The round out lands, and the change that came meanwhile starts the next with no release.
+  await act(async () => reads.at(-1)?.resolve(answer(8)));
+  await settle();
+  expect(reads.length).toBeGreaterThan(asked);
+});

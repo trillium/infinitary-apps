@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { applyCheatsheet, resetCheatsheet } from "../../src/renderer/src/hats/cheatsheetState";
 import {

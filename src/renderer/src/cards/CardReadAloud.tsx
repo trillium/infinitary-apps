@@ -78,9 +78,12 @@ export function useCardReadAloud({
   const latest = useRef({ active, title, showThread, messages, choices });
   latest.current = { active, title, showThread, messages, choices };
 
+  // Turned on with a card already drawn, no body draws again to get the voices ready (`cardBodyDrawn`).
+  const wasEnabled = useRef(enabled);
   useEffect(() => {
-    if (enabled) prepareCardSpeech();
-    else cardReadingEvent({ kind: "switched-off" });
+    if (enabled && !wasEnabled.current) prepareCardSpeech();
+    wasEnabled.current = enabled;
+    if (!enabled) cardReadingEvent({ kind: "switched-off" });
   }, [enabled]);
   // Leaving the front ends it as closing does: another card in front, put aside, or gone.
   useEffect(() => {
@@ -132,6 +135,15 @@ export function useCardReadAloud({
   }, [cardId, bodyElement, enabled]);
 
   return { offered: enabled, start };
+}
+
+/**
+ * A card's body, or its thread in the body's place, has drawn: with Read cards aloud on, the voices are asked for
+ * now. Asked for as the card mounted, the system's loading of them held a Mac's first card body back by about a
+ * second.
+ */
+export function cardBodyDrawn(): void {
+  if (useShellStore.getState().readCardsAloud) prepareCardSpeech();
 }
 
 /** A click on a line of a card's body while that card is read: the reading jumps there. */

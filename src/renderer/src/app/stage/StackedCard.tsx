@@ -44,6 +44,7 @@ import { CardAttachment } from "../../cards/CardAttachment";
 import { CardFiles } from "../../cards/CardFiles";
 import {
   CardReadingStrip,
+  cardBodyDrawn,
   ReadAloudButton,
   useCardReadAloud,
   useReadingCard,
@@ -324,6 +325,7 @@ export function StackedCard({
     if (!bodyPending && showThread) {
       bodyEntrance.onDrawn();
       onDrawn?.();
+      cardBodyDrawn();
     }
   }, [bodyPending, showThread, bodyEntrance.onDrawn, onDrawn]);
   // A settle card's fact strip stands above its buttons, in view however
@@ -942,6 +944,7 @@ export function StackedCard({
             onDrawn={() => {
               bodyEntrance.onDrawn();
               onDrawn?.();
+              cardBodyDrawn();
             }}
             onInteraction={onInteraction}
             admit={() => admitted.current}

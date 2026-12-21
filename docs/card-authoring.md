@@ -1248,7 +1248,7 @@ An author writes nothing for it: every card offers it.
   A late end of a line already left is let go by a turn token, and the ambient music hushes while a card is read (`docs/ambient-music.md`).
 - **The voice** is the Web Speech API's (`speechSynthesis`), in the card's language, which is the body document's `lang`, the window's own, and in the engine's voice for that language, the system's default voice where it speaks it.
   It stands behind `CardSpeech` (`src/renderer/src/cards/cardReader.ts`), so another voice can take its place.
-  Chromium on a Mac first lists a provisional set of voices, alphabetical with Albert as its default, and the system's own set about a second later; a line spoken before then is spoken in Albert, so the window asks for the voices as soon as a card offers Read aloud.
+  Chromium on a Mac first lists a provisional set of voices, alphabetical with Albert as its default, and the system's own set about a second later; a line spoken before then is spoken in Albert, so the window asks for the voices as soon as a card's body has drawn, and not before: asked as the card mounted, their loading held the first card body back by about a second.
 - `tests/browser/card-read-aloud.test.tsx` holds the reading, the strip, the jumps, each stop, and INA-167's plan card read in the same lines as the phone's rule reads it; `tests/e2e/card-read-aloud.spec.ts` holds ⌥⌘S through the main process and the switch across a restart.
 
 ## Replying to a card

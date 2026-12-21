@@ -36,8 +36,8 @@ export type CardSpeech = {
  *
  * Chromium on a Mac lists its voices twice: first a provisional list, alphabetical with its first voice (a novelty
  * voice, Albert) marked default, then, about a second later, the system's own default first. A line spoken before
- * the second list is spoken in the provisional voice, so `prepare` asks for the list as soon as a card offers Read
- * aloud, well before a press.
+ * the second list is spoken in the provisional voice, so `prepare` asks for the list as soon as the shown card's
+ * body has drawn, well before a press (`cardBodyDrawn`).
  */
 const systemSpeech: CardSpeech = {
   speak(line, language, rate, done) {

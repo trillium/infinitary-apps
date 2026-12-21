@@ -888,6 +888,10 @@ export type HostMessage =
       text?: string;
       /** Where `scroll` puts the word in the page's view; the nearest edge when absent. */
       block?: "start" | "center" | "end";
+      /** A `take` that runs on to character `endTo` of the read's line `endLine`; `endWord` is the characters before `endTo`, which the page checks as `word`. */
+      endLine?: number;
+      endTo?: number;
+      endWord?: string;
     }
   /**
    * The document may report its drawing. `latePictures`: the host's pictures can arrive long after the body,

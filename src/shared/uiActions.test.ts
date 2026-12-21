@@ -6,21 +6,26 @@ import { NOT_AN_ACTION } from "./uiActionsNot";
 
 /** Intent: the captain's Dec 17 words, "each action has the ability to be tied to a command", and the check that refuses a new action without an id. */
 describe("every action has a command id", () => {
-  const channels = Object.keys(contract.requests);
+  const requests: Record<string, { effect: string }> = contract.requests;
+  const channels = Object.keys(requests);
+  /** A channel that only reads changes nothing a person did, so it needs no id. */
+  const reads = new Set(channels.filter((channel) => requests[channel]?.effect === "read"));
   const withId = new Set(UI_ACTIONS.flatMap((action) => action.channels));
 
   it("gives every contract channel an action id or lists it as no action", () => {
     const missing = channels.filter(
-      (channel) => !withId.has(channel) && !NOT_AN_ACTION.has(channel),
+      (channel) => !withId.has(channel) && !NOT_AN_ACTION.has(channel) && !reads.has(channel),
     );
     expect(
       missing,
-      `Give each channel a command id in src/shared/uiActions.ts, or list it in src/shared/uiActionsNot.ts if no person takes it: ${missing.join(", ")}`,
+      `Give each channel a command id in src/shared/uiActions.ts, or list it in src/shared/uiActionsNot.ts with the reason no person takes it: ${missing.join(", ")}`,
     ).toEqual([]);
   });
 
   it("lists no channel as both an action and no action, nor one the contract lacks", () => {
-    expect([...NOT_AN_ACTION].filter((channel) => withId.has(channel))).toEqual([]);
+    expect(
+      [...NOT_AN_ACTION].filter((channel) => withId.has(channel) || reads.has(channel)),
+    ).toEqual([]);
     expect([...NOT_AN_ACTION, ...withId].filter((channel) => !channels.includes(channel))).toEqual(
       [],
     );

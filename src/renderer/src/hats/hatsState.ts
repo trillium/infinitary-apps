@@ -21,6 +21,8 @@ export type HatsView = {
   showing: boolean;
   /** Hat mode: the next keys name a hat. `action` is what the hat will be made to do. */
   taking: null | { action: HatAction; typed: string };
+  /** The words a command left for the status line, which hide with their version after a few seconds. */
+  notice: null | { words: string; version: number };
 };
 
 /**
@@ -34,6 +36,7 @@ const UNREAD: HatsView = {
   refused: null,
   showing: false,
   taking: null,
+  notice: null,
 };
 
 let current: HatsView = UNREAD;
@@ -63,6 +66,7 @@ export function applyHats(settings: HatsSettings): void {
     refused: null,
     showing: !settings.enabled ? false : turnedOn ? settings.showOnStart : current.showing,
     taking: settings.enabled ? current.taking : null,
+    notice: current.notice,
   });
 }
 
@@ -137,41 +141,23 @@ export function startTaking(): void {
  * command or a hat's label (docs/hats.md, "The status line"). A newer notice
  * replaces the one showing.
  */
-let notice: { words: string; version: number } | null = null;
 let noticeVersion = 0;
-const noticeListeners = new Set<() => void>();
 
 export function showHatNotice(words: string): void {
   noticeVersion += 1;
-  notice = { words, version: noticeVersion };
-  for (const listener of noticeListeners) listener();
+  publish({ ...current, notice: { words, version: noticeVersion } });
 }
 
+/** Takes a notice down; given a version, only that notice, so a newer one stays. */
 export function clearHatNotice(version?: number): void {
-  if (!notice || (version !== undefined && notice.version !== version)) return;
-  notice = null;
-  for (const listener of noticeListeners) listener();
+  const shown = current.notice;
+  if (!shown || (version !== undefined && shown.version !== version)) return;
+  publish({ ...current, notice: null });
 }
 
 /** The words the status line shows for a command now, or null. */
 export function hatNoticeWords(): string | null {
-  return notice?.words ?? null;
-}
-
-function noticeNow(): typeof notice {
-  return notice;
-}
-
-function subscribeNotice(listener: () => void): () => void {
-  noticeListeners.add(listener);
-  return () => {
-    noticeListeners.delete(listener);
-  };
-}
-
-/** The notice a command left for the status line, or null. */
-export function useHatNotice(): { words: string; version: number } | null {
-  return useSyncExternalStore(subscribeNotice, noticeNow, noticeNow);
+  return current.notice?.words ?? null;
 }
 
 export function setTaking(taking: HatsView["taking"]): void {

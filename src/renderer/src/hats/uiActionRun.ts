@@ -1,3 +1,4 @@
+import * as m from "@shared/i18n/messages.generated";
 import { taskLifecycleOpSchema } from "@shared/cardEffects";
 import { uiActionOf } from "@shared/uiActions";
 import { goToPlace, taskNamed } from "../app/goTo";
@@ -6,32 +7,51 @@ import { useShellStore } from "../app/store";
 import { taskKeyIndex } from "../cards/taskLinks";
 import type { HatTarget } from "./hatTarget";
 
-// i18n-exempt: the answers of a Talon command, read where Talon prints them and in the hat status line
-export const ACTION_WORDS = {
-  unknown: (id: string) => `Infinitary has no command ${id}`,
-  needsInput: (id: string) =>
-    `${id} needs words, a choice or a file that a spoken command does not carry`,
-  noTask: "There is no task under that hat",
-  refused: (text: string) => text,
-};
-
 /** Asks the shell page to run a window command by its id. */
 export type RunWindowCommand = (id: string) => Promise<{ ran: boolean; message: string }>;
 
-/** Brings the card or task a hat sits on forward, so a window command acts on it and not on the one shown. */
-function bringForward(target: HatTarget): void {
-  const shown = shownEntry(useShellStore.getState())?.id;
-  if (target.cardId && target.cardId !== shown) goToPlace("card", target.cardId);
+const FORWARD_WAIT_MS = 1_000;
+
+/**
+ * Brings the card a hat sits on forward and waits until the stage shows it,
+ * so a window command acts on that card and not on the one shown before. A
+ * hat on no card leaves the shown card as it is.
+ */
+async function bringForward(target: HatTarget): Promise<void> {
+  const shownNow = () => shownEntry(useShellStore.getState())?.id;
+  if (!target.cardId || target.cardId === shownNow()) return;
+  if (!goToPlace("card", target.cardId)) throw new Error(m.hatsAnswerNoCard());
+  const cardId = target.cardId;
+  await new Promise<void>((resume, refuse) => {
+    const stop = (): void => {
+      unsubscribe();
+      window.clearTimeout(timer);
+    };
+    const unsubscribe = useShellStore.subscribe(() => {
+      if (shownNow() !== cardId) return;
+      stop();
+      // The stage registers the card it shows after it draws it.
+      requestAnimationFrame(() => setTimeout(resume, 0));
+    });
+    const timer = window.setTimeout(() => {
+      stop();
+      refuse(new Error(m.hatsAnswerNoCard()));
+    }, FORWARD_WAIT_MS);
+    if (shownNow() === cardId) {
+      stop();
+      resume();
+    }
+  });
 }
 
-/** The task's id a hat sits on, from the card's task or a key in its words. */
-async function taskIdOf(target: HatTarget): Promise<string> {
+/** The task's id a hat sits on, from a key in its words or the card's task. */
+export async function taskIdOf(target: HatTarget): Promise<string> {
   if (target.taskId) return target.taskId;
   if (target.taskKey) {
     const task = (await taskNamed(target.taskKey)) ?? undefined;
     if (task) return task.id;
   }
-  throw new Error(ACTION_WORDS.noTask);
+  throw new Error(m.hatsAnswerNoTask());
 }
 
 /**
@@ -47,13 +67,30 @@ export async function runCommandOn(
 ): Promise<void> {
   const action = uiActionOf(id);
   if (!action || action.run === "window") {
-    bringForward(target);
+    await bringForward(target);
     const answer = await run(id);
-    if (!answer.ran) throw new Error(answer.message || ACTION_WORDS.unknown(id));
+    if (!answer.ran) throw new Error(answer.message || m.hatsAnswerUnknown({ id }));
     return;
   }
-  if (action.run === "input") throw new Error(ACTION_WORDS.needsInput(id));
+  if (action.run === "input") throw new Error(m.hatsAnswerNeedsInput({ id }));
+  if (action.run === "control") throw new Error(m.hatsAnswerControl({ id }));
+  if (action.run === "card:toggle-details") {
+    const section = target.element?.closest("details");
+    if (!section) throw new Error(m.hatsAnswerNoSection());
+    section.open = !section.open;
+    return;
+  }
   const taskId = await taskIdOf(target);
+  if (action.run === "card:open-page") {
+    if (!target.cardId) throw new Error(m.hatsAnswerNoCard());
+    const answer = await window.infinitary.cards.openPage(target.cardId);
+    if (answer.refusal) throw new Error(answer.refusal);
+    if (answer.browser)
+      useShellStore
+        .getState()
+        .openBrowserView(taskId, { cardId: target.cardId, ...answer.browser });
+    return;
+  }
   const [, op] = action.run.split(":") as [string, string];
   if (action.run === "task:open") {
     goToPlace("task", taskId);
@@ -70,5 +107,5 @@ export async function runCommandOn(
             ? await window.infinitary.browser.reopen(taskId)
             : await window.infinitary.task.run(taskId, taskLifecycleOpSchema.parse(op));
   if (result && typeof result === "object" && "ok" in result && result.ok === false)
-    throw new Error(ACTION_WORDS.refused(String((result as { text?: string }).text ?? "")));
+    throw new Error(String((result as { text?: string }).text ?? ""));
 }

@@ -1,3 +1,4 @@
+import * as m from "@shared/i18n/messages.generated";
 import { CURSORLESS_OFF_WORDS, type WindowRunResult } from "@shared/windowRun";
 import type { TokenHat } from "../cursorless/lib-common/index";
 import { UNKNOWN } from "../cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
@@ -28,18 +29,12 @@ import {
   editsOfCommand,
   endCommand,
 } from "../hats/windowEditor";
-import type { CommandRunner } from "../hats/windowIde";
+import type { RunWindowCommand } from "../hats/uiActionRun";
 import { isWebViewPage } from "../webView/webViewPage";
 import { cursorlessEngine, nameHats, setPrePhraseVersion } from "./engineHost";
 
-// i18n-exempt: the answers of a Talon command, read where Talon prints them
-const WORDS = {
-  off: CURSORLESS_OFF_WORDS,
-  webView: "Cursorless does not run in a browser's page",
-  unknown: (id: string) => `Infinitary does not answer ${id}`,
-  done: "Done",
-  noHats: "Infinitary had drawn no hats when you began speaking; say it again",
-};
+// i18n-exempt: Talon's own word for a command that ran
+const DONE = "Done";
 
 /**
  * The commands of Talon's command client that Infinitary answers
@@ -123,7 +118,7 @@ async function placeNow(wantsPhraseStart: boolean, signal: string | null): Promi
   if (phrase) {
     if (phraseHeld?.signal !== signal) {
       const placement = hatsActive(view) ? placementAt(Number(signal)) : null;
-      if (hatsActive(view) && !placement) throw new Error(WORDS.noHats);
+      if (hatsActive(view) && !placement) throw new Error(m.hatsAnswerNoHats());
       phraseHeld = { signal, placement, carried: null };
     }
     measureEditors();
@@ -169,45 +164,60 @@ function asksForPhraseStart(args: readonly unknown[]): boolean {
   );
 }
 
-/** One request of Talon's command client, run in this window. */
+/**
+ * One request of Talon's command client, run in this window. A refusal is
+ * said in the hat status line as well, so it is seen where the words were
+ * spoken, not only where Talon prints them.
+ */
 export async function runCommandServerRequest(
   commandId: string,
   args: readonly unknown[],
-  runWindowCommand: CommandRunner,
+  runWindowCommand: RunWindowCommand,
+  context: RequestContext = { clipboard: "", prePhrase: null },
+): Promise<WindowRunResult> {
+  const result = await answerRequest(commandId, args, runWindowCommand, context);
+  if (!result.ran) showHatNotice(result.message);
+  return result;
+}
+
+async function answerRequest(
+  commandId: string,
+  args: readonly unknown[],
+  runWindowCommand: RunWindowCommand,
   context: RequestContext = { clipboard: "", prePhrase: null },
 ): Promise<WindowRunResult> {
   windowIde.setCommandRunner(runWindowCommand);
   windowIde.setClipboard(context.clipboard);
-  if (!hatsView().settings.enabled) return { ran: false, message: WORDS.off };
-  if (isWebViewPage()) return { ran: false, message: WORDS.webView };
+  if (!hatsView().settings.enabled) return { ran: false, message: CURSORLESS_OFF_WORDS };
+  if (isWebViewPage()) return { ran: false, message: m.hatsAnswerWebView() };
   switch (commandId) {
     case "cursorless.toggleDecorations": {
       const [show] = args;
       toggleHats(typeof show === "boolean" ? show : undefined);
-      return { ran: true, message: WORDS.done };
+      return { ran: true, message: DONE };
     }
     case "cursorless.recomputeDecorations":
       void rescanHats(false);
-      return { ran: true, message: WORDS.done };
+      return { ran: true, message: DONE };
     case "cursorless.command": {
       beginCommand(actionNameOf(args[0]));
       try {
         if (cursorNamedAnotherWay(args[0])) {
-          throw new Error(CURSOR_NAMED_ANOTHER_WAY);
+          throw new Error(CURSOR_NAMED_ANOTHER_WAY());
         }
         await placeNow(asksForPhraseStart(args), context.prePhrase);
         const engine = await cursorlessEngine();
         const value = await engine.commandApi.runCommandSafe(...args);
         return {
           ran: true,
-          message: WORDS.done,
+          message: DONE,
           ...(value === undefined ? {} : { value: JSON.parse(JSON.stringify(value)) }),
         };
       } catch (error) {
-        const message = String(error instanceof Error ? error.message : error).slice(0, 400);
-        // The hat status line says what Talon is told, so a refusal is seen where the words were spoken.
-        showHatNotice(message);
-        return { ran: false, message };
+        return {
+          ran: false,
+          message: String(error instanceof Error ? error.message : error).slice(0, 400),
+        };
       } finally {
         endCommand();
         releaseRescan();
@@ -216,6 +226,6 @@ export async function runCommandServerRequest(
       }
     }
     default:
-      return { ran: false, message: WORDS.unknown(commandId) };
+      return { ran: false, message: m.hatsAnswerUnknownCommand({ id: commandId }) };
   }
 }

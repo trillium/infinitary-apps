@@ -1,19 +1,11 @@
+import * as m from "@shared/i18n/messages.generated";
+import { useShellStore } from "../app/store";
+import { offersPointAt } from "../cards/annotationBridge";
+import { taskKeyIndex } from "../cards/taskLinks";
 import { controllerOf } from "../plugins/frames/frameFocus";
 import { showHatNotice } from "./hatsState";
-import { hatTarget, targetElement } from "./hatTarget";
-import { type RunWindowCommand, runCommandOn } from "./uiActionRun";
-
-// i18n-exempt: the answers of a Talon command, read where Talon prints them and in the hat status line
-export const ANNOTATE_UNREACHABLE =
-  // i18n-exempt: the answers of a Talon command, read where Talon prints them and in the hat status line
-  "Annotate reaches the words in a card's body, and that text is not in one";
-// i18n-exempt: the answers of a Talon command, read where Talon prints them and in the hat status line
-export const NO_LABEL = "That word has no label to show";
-// i18n-exempt: the answers of a Talon command, read where Talon prints them and in the hat status line
-export const PICK_A_PART = "Pick the part of the card to annotate";
-
-// i18n-exempt: the answers of a Talon command, read where Talon prints them and in the hat status line
-const NO_WINDOW = "No window to run it in";
+import type { HatTarget } from "./hatTarget";
+import { type RunWindowCommand, runCommandOn, taskIdOf } from "./uiActionRun";
 
 let runner: RunWindowCommand | null = null;
 
@@ -23,37 +15,50 @@ export function setActionRunner(next: RunWindowCommand | null): void {
 }
 
 /** Runs a window command on the card or task under the hat, as a custom word's id does. */
-export function runOnTarget(id: string): Promise<void> {
+export function runOnTarget(id: string, target: HatTarget): Promise<void> {
   return runCommandOn(
     id,
-    hatTarget(),
-    runner ?? (async () => ({ ran: false, message: NO_WINDOW })),
+    target,
+    runner ?? (async () => ({ ran: false, message: m.hatsAnswerNoWindow() })),
   );
 }
 
+const frameOf = (target: HatTarget): HTMLIFrameElement | null =>
+  target.element instanceof HTMLIFrameElement ? target.element : null;
+
 /**
  * Fold and unfold (docs/talon-door.md, "Cursorless's actions as Infinitary's"):
- * the `<details>` section the word sits in closes or opens, otherwise the
- * card's thread folds or opens, as `cards.thread` does.
+ * the `<details>` section the word sits in closes or opens; otherwise the
+ * card's thread folds or opens, only in the word's own direction. A word in a
+ * card's page reaches no section, since the page keeps its own.
  */
-export async function foldAtTarget(open: boolean): Promise<void> {
-  const section = targetElement()?.closest("details");
+export async function foldAtTarget(open: boolean, target: HatTarget): Promise<void> {
+  const section = target.element?.closest("details");
   if (section) {
     section.open = open;
     return;
   }
-  await runOnTarget("cards.thread");
+  const entry = target.cardId ? CSS.escape(target.cardId) : null;
+  if (!entry) throw new Error(m.hatsAnswerNoSection());
+  const threadOpen = document.querySelector(`[data-card-thread="${entry}"]`) !== null;
+  if (threadOpen !== open) await runOnTarget("cards.thread", target);
 }
 
-/** Hover: the label of the control or word under the hat, said in the hat status line. */
-export function hoverAtTarget(): void {
-  const element = targetElement();
-  const labelled = element?.closest("[aria-label], [title]");
+/**
+ * Hover: the label of the control under the hat, or its words in full when the
+ * window cuts them short, said in the hat status line. A word in a card's page
+ * has no label the window can read.
+ */
+export function hoverAtTarget(target: HatTarget): void {
+  const element = target.element;
+  if (!element || element instanceof HTMLIFrameElement) throw new Error(m.hatsAnswerNoLabel());
+  const control = element.closest("button, a, [role=button], [aria-label], [title]") ?? element;
+  const cutShort = control.scrollWidth > control.clientWidth;
   const label =
-    labelled?.getAttribute("aria-label") ??
-    labelled?.getAttribute("title") ??
-    element?.closest("button, a")?.textContent?.trim();
-  if (!label) throw new Error(NO_LABEL);
+    control.getAttribute("aria-label") ??
+    control.getAttribute("title") ??
+    (cutShort ? control.textContent?.trim() : undefined);
+  if (!label) throw new Error(m.hatsAnswerNoLabel());
   showHatNotice(label.slice(0, 200));
 }
 
@@ -61,19 +66,27 @@ export function hoverAtTarget(): void {
 export function annotatableCard(frame: HTMLIFrameElement): string | null {
   if (!frame.closest("[data-card-body]")) return null;
   const cardId = frame.closest("[data-stage-entry-id]")?.getAttribute("data-stage-entry-id");
-  // The card's Point at button is drawn only where Annotate reaches its body; the frame's own
-  // controller still refuses when the page takes no annotation.
-  const offered = cardId
-    ? document.querySelector(`[data-card-point-at="${CSS.escape(cardId)}"]:not(:disabled)`)
-    : null;
-  return cardId && offered ? cardId : null;
+  return cardId && offersPointAt(cardId) ? cardId : null;
 }
 
-/** Waits for the note box Annotate opened, which takes the caret once the card's page has answered. */
-async function noteBox(): Promise<HTMLTextAreaElement | null> {
+/** Waits for the note box that belongs to the pick this card's page made, which then takes the caret. */
+async function noteBox(
+  cardId: string,
+  before: object | undefined,
+): Promise<HTMLTextAreaElement | null> {
   for (let tries = 0; tries < 30; tries++) {
-    const box = document.querySelector<HTMLTextAreaElement>(".inf-annotation-popover textarea");
-    if (box) return box;
+    const pick = useShellStore.getState().annotationPick;
+    // The page's own pick, or the box of the same note that is already open, which the page refocuses itself.
+    if (
+      pick?.cardId === cardId &&
+      (pick !== before || document.activeElement?.localName === "textarea")
+    ) {
+      const boxes = document.querySelectorAll<HTMLTextAreaElement>(
+        ".inf-annotation-popover textarea",
+      );
+      const box = boxes[boxes.length - 1];
+      if (box) return box;
+    }
     await new Promise<void>((resume) => setTimeout(resume, 20));
   }
   return null;
@@ -81,23 +94,48 @@ async function noteBox(): Promise<HTMLTextAreaElement | null> {
 
 /**
  * Cursorless's comment is Annotate (the captain's words, Dec 17): the words
- * selected in the card's body open a note box with the caret in it. A target
- * across the card's lines points at the card instead, to pick its part.
+ * selected in the card's body open a note box with the caret in it.
  */
 export async function annotateFrame(frame: HTMLIFrameElement | null): Promise<HTMLTextAreaElement> {
   const cardId = frame ? annotatableCard(frame) : null;
   const controller = frame ? controllerOf(frame) : null;
-  if (!frame || !cardId || !controller) throw new Error(ANNOTATE_UNREACHABLE);
+  if (!frame || !cardId || !controller) throw new Error(m.hatsAnswerAnnotateUnreachable());
+  const before = useShellStore.getState().annotationPick ?? undefined;
   controller.hatsSend()?.({ type: "annotate-selection" });
-  const box = await noteBox();
-  if (!box) throw new Error(ANNOTATE_UNREACHABLE);
+  const box = await noteBox(cardId, before);
+  if (!box) throw new Error(m.hatsAnswerAnnotateUnreachable());
   box.focus();
   return box;
 }
 
-/** The whole card as the target: Point at starts on it, to pick which part the note is on. */
-export async function annotateWholeCard(frame: HTMLIFrameElement): Promise<void> {
-  if (!annotatableCard(frame)) throw new Error(ANNOTATE_UNREACHABLE);
-  await runOnTarget("cards.point-at");
-  showHatNotice(PICK_A_PART);
+/** Reference: Point at starts, and the words under the hat in a card's body are its pick. */
+export async function referenceAtTarget(target: HatTarget): Promise<void> {
+  const frame = frameOf(target);
+  await runOnTarget("cards.point-at", target);
+  if (frame && annotatableCard(frame)) await annotateFrame(frame);
+}
+
+/** Type deaf: the project of the task under the hat is the only one the window shows. */
+export async function projectOfTarget(target: HatTarget): Promise<string | null> {
+  return taskKeyIndex.byId(await taskIdOf(target))?.projectId ?? null;
+}
+
+/**
+ * Scout all: the Tasks panel's find opens, and the words go into its box once
+ * the panel's page holds focus there. A panel that takes no words opens empty,
+ * and the status line says so.
+ */
+export async function scoutAll(words: string, target: HatTarget): Promise<void> {
+  await runOnTarget("panel:now/find", target);
+  if (!words) return;
+  for (let tries = 0; tries < 25; tries++) {
+    const focused = document.activeElement;
+    const controller = focused instanceof HTMLIFrameElement ? controllerOf(focused) : null;
+    if (controller) {
+      if ((await controller.hatsInsert(words)) === "done") return;
+      break;
+    }
+    await new Promise<void>((resume) => setTimeout(resume, 20));
+  }
+  showHatNotice(m.hatsAnswerFindEmpty());
 }

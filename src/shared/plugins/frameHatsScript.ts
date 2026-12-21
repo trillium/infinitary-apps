@@ -397,12 +397,20 @@ export const FRAME_HATS_SCRIPT = `
       reply("done");
       return;
     }
-    var last = line.pieces.filter(function (piece) { return to > piece.at && to <= piece.at + (piece.to - piece.from); })[0];
+    var endLine = line, endTo = to;
+    if (Number.isSafeInteger(data.endLine)) {
+      endLine = hatsRound.lines[data.endLine];
+      endTo = data.endTo;
+      var endWord = typeof data.endWord === "string" ? data.endWord : "";
+      var endFrom = Number.isSafeInteger(endTo) ? endTo - endWord.length : -1;
+      if (!endLine || endLine.field || line.field || !endWord || endFrom < 0 || endTo > endLine.text.length || endLine.text.slice(endFrom, endTo) !== endWord || !hatsLive(endLine, endFrom, endTo)) { reply("moved"); return; }
+    }
+    var last = endLine.pieces.filter(function (piece) { return endTo > piece.at && endTo <= piece.at + (piece.to - piece.from); })[0];
     var selection = window.getSelection();
     if (!first || !last || !selection) { reply("moved"); return; }
     var span = document.createRange();
     span.setStart(first.node, first.from + from - first.at);
-    span.setEnd(last.node, last.from + to - last.at);
+    span.setEnd(last.node, last.from + endTo - last.at);
     selection.removeAllRanges();
     selection.addRange(span);
     reply("done");

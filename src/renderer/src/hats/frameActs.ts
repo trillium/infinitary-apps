@@ -26,17 +26,30 @@ export async function actOnCardLine(
     to: number;
     text?: string;
     block?: "start" | "center" | "end";
+    /** A take that runs on to character `to` of another line of the same page read. */
+    end?: { line: HatLine; to: number };
   },
 ): Promise<CardActResult> {
   const where = line.inFrame;
   const controller = where ? controllerOf(where.frame) : null;
   if (!where || !controller) return "moved";
   if (ask.act !== "scroll") focusFrame(where.frame);
+  const { end, ...rest } = ask;
+  const endsIn = end?.line.inFrame;
+  // A span ends on a line of the page read it started on, or the page cannot tell where it runs.
+  if (end && (endsIn?.frame !== where.frame || endsIn.seq !== where.seq)) return "moved";
   const result = await controller.hatsAct({
     seq: where.seq,
     line: where.index,
     word: ask.from === ask.to ? beside(line.text, ask.from) : line.text.slice(ask.from, ask.to),
-    ...ask,
+    ...rest,
+    ...(end && endsIn
+      ? {
+          endLine: endsIn.index,
+          endTo: end.to,
+          endWord: end.line.text.slice(Math.max(0, end.to - 40), end.to),
+        }
+      : {}),
   });
   return result ?? "moved";
 }

@@ -1,3 +1,4 @@
+import * as m from "@shared/i18n/messages.generated";
 import { openCardFind, setCardFindWords } from "../cards/cardFind";
 import { copyText } from "../clipboard";
 import {
@@ -12,9 +13,9 @@ import {
   type TextEditor,
 } from "../cursorless/lib-common/index";
 import { type CardBoxes, cardRectsNow } from "./frameActs";
-import { runOnTarget, setActionRunner } from "./hatActionMap";
-import { hatTarget } from "./hatTarget";
-import { runCommandOn } from "./uiActionRun";
+import { runOnTarget, scoutAll, setActionRunner } from "./hatActionMap";
+import { focusedPlace, hatTarget } from "./hatTarget";
+import type { RunWindowCommand } from "./uiActionRun";
 import {
   BoxEditor,
   focusIsOther,
@@ -24,9 +25,6 @@ import {
   WindowEditor,
 } from "./windowEditor";
 import { clearHighlight, flash, highlight } from "./windowFlash";
-
-/** Runs a window command by its id; the shell supplies it (`commandServer/runRequest.ts`). */
-export type CommandRunner = (id: string) => Promise<{ ran: boolean; message: string }>;
 
 /** The editors of the window as the last placement made them (`hatAllocator.ts`). */
 export type WindowEditors = {
@@ -54,12 +52,12 @@ class WindowCapabilities extends FakeCapabilities {
     revealTypeDefinition: { acceptsLocation: false },
     showHover: { acceptsLocation: false },
     showDebugHover: { acceptsLocation: false },
-    rename: { acceptsLocation: false },
-    extractVariable: { acceptsLocation: false },
-    gitAccept: { acceptsLocation: false },
-    gitRevert: { acceptsLocation: false },
-    gitStage: { acceptsLocation: false },
-    gitUnstage: { acceptsLocation: false },
+    rename: { acceptsLocation: true },
+    extractVariable: { acceptsLocation: true },
+    gitAccept: { acceptsLocation: true },
+    gitRevert: { acceptsLocation: true },
+    gitStage: { acceptsLocation: true },
+    gitUnstage: { acceptsLocation: true },
   };
 }
 
@@ -74,7 +72,6 @@ export class WindowIde extends FakeIDE {
   runMode: RunMode = "production";
   override capabilities = new WindowCapabilities();
   private editors: WindowEditors | undefined;
-  private runner: CommandRunner | undefined;
   private clipboardText = "";
   private readonly listeners = new Set<(event: TextDocumentChangeEvent) => void>();
 
@@ -125,8 +122,7 @@ export class WindowIde extends FakeIDE {
     this.editors = editors;
   }
 
-  setCommandRunner(runner: CommandRunner): void {
-    this.runner = runner;
+  setCommandRunner(runner: RunWindowCommand): void {
     setActionRunner(runner);
   }
 
@@ -139,7 +135,7 @@ export class WindowIde extends FakeIDE {
     // Any editor the window made: an older one refuses text that moved, in words, by itself.
     if (editor instanceof WindowEditor || editor instanceof BoxEditor)
       return editor as EditableTextEditor;
-    throw new Error(NOT_IN_WINDOW("That editor"));
+    throw new Error(NOT_IN_WINDOW(m.hatsWhatEditor()));
   }
 
   async flashRanges(descriptors: FlashDescriptor[]): Promise<void> {
@@ -172,7 +168,7 @@ export class WindowIde extends FakeIDE {
     }
   }
 
-  /** Cursorless's custom actions: the id is a window command's, which runs as command search runs it. */
+  /** Scout: the card's find box, with the words typed in. */
   findInDocument(query: string): Promise<void> {
     openCardFind(false);
     setCardFindWords(query);
@@ -180,8 +176,16 @@ export class WindowIde extends FakeIDE {
   }
 
   /** Scout all finds the words across the tasks panel's tasks. */
-  findInWorkspace(): Promise<void> {
-    return runOnTarget("panel:now/find");
+  findInWorkspace(query: string): Promise<void> {
+    return scoutAll(query, this.targetNow());
+  }
+
+  /** The target the engine just selected, read from the active editor's own selection. */
+  private targetNow() {
+    const editor = this.activeTextEditor;
+    return editor instanceof WindowEditor || editor instanceof BoxEditor
+      ? editor.hatTarget()
+      : hatTarget(focusedPlace());
   }
 
   /**
@@ -190,12 +194,7 @@ export class WindowIde extends FakeIDE {
    */
   async executeCommand<T>(command: string): Promise<T | undefined> {
     const before = document.activeElement;
-    const target = hatTarget();
-    await runCommandOn(
-      command,
-      target,
-      this.runner ?? (async () => ({ ran: false, message: NOT_IN_WINDOW(command) })),
-    );
+    await runOnTarget(command, this.targetNow());
     // A command that opens a box focuses it after the page draws; Cursorless
     // restores the old selection once this returns, so wait for that draw.
     await new Promise<void>((settled) => requestAnimationFrame(() => setTimeout(settled, 0)));

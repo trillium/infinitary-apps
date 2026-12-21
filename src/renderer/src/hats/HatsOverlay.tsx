@@ -29,7 +29,6 @@ import {
   hatReturnField,
   hatsActive,
   setTaking,
-  useHatNotice,
   useHats,
 } from "./hatsState";
 import { type HatLine, scanHatLines } from "./hatTargets";
@@ -98,7 +97,7 @@ export function HatsOverlay() {
   const active = hatsActive(view);
   const [hats, setHatsState] = useState<PlacedHat[]>([]);
   const [keyNotice, setNotice] = useState<string | null>(null);
-  const commandNotice = useHatNotice();
+  const commandNotice = view.notice;
   const notice = keyNotice ?? commandNotice?.words ?? null;
   const isTaking = view.taking !== null;
   const hatsRef = useRef<PlacedHat[]>([]);

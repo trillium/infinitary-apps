@@ -8,6 +8,11 @@ import type { TaskLifecycleOp } from "./cardEffects";
  * - `task:<op>`: a move of the task's record (`inf:task:run`).
  * - `task:pin`, `task:interrupt`, `task:browser-stop`, `task:browser-reopen`
  *   and `task:open`: the task's own call.
+ * - `card:open-page` and `card:toggle-details`: the card's own page, and the
+ *   section under the hat, which need nothing but the hat's target.
+ * - `control`: a control the page draws where it is; its id exists so a word
+ *   can be tied to it, and the word is refused in words that point at the
+ *   control's own hat.
  * - `input`: an action that needs words, a choice or a file a spoken id does
  *   not carry; its id exists so a word can be tied to it, and it is refused
  *   in words until it can run.
@@ -15,6 +20,9 @@ import type { TaskLifecycleOp } from "./cardEffects";
 export type UiActionRun =
   | "window"
   | "input"
+  | "control"
+  | "card:open-page"
+  | "card:toggle-details"
   | "task:open"
   | "task:pin"
   | "task:interrupt"
@@ -67,13 +75,13 @@ const ROWS: readonly (readonly [string, readonly string[], UiActionRun])[] = [
   ["action.card.pick-answer", ["inf:cards:draft"], "input"],
   ["action.card.type-reply", ["inf:cards:drafts"], "input"],
   ["action.card.send-reply", ["inf:cards:reply"], "input"],
-  ["action.card.open-page", ["inf:cards:open-page"], "input"],
+  ["action.card.open-page", ["inf:cards:open-page"], "card:open-page"],
   ["action.card.show-past", ["inf:cards:show-past"], "input"],
-  ["action.card.toggle-details", [], "input"],
+  ["action.card.toggle-details", [], "card:toggle-details"],
   ["action.card.attach-file", [], "input"],
   ["action.card.view-file", [], "input"],
   ["action.card.save-file", [], "input"],
-  ["action.card.open-link", [], "input"],
+  ["action.card.open-link", [], "control"],
   ["action.task.open-record", ["inf:tasks:opened"], "task:open"],
   ["action.task.start", ["inf:task:run"], "task:start-task"],
   ["action.task.start-again", [], "task:start-again"],
@@ -90,12 +98,12 @@ const ROWS: readonly (readonly [string, readonly string[], UiActionRun])[] = [
   ["action.task.browser-stop", ["inf:browser:stop"], "task:browser-stop"],
   ["action.task.browser-reopen", ["inf:browser:reopen"], "task:browser-reopen"],
   ["action.chat.send", ["inf:converse"], "input"],
-  ["action.chat.show-everything", [], "input"],
+  ["action.chat.show-everything", [], "control"],
   ["action.chat.attach-file", [], "input"],
   ["action.chat.talk", ["inf:voice:status"], "input"],
   ["action.nav.fold-panel", [], "input"],
   ["action.nav.window-control", [], "input"],
-  ["action.settings.leave", [], "input"],
+  ["action.settings.leave", [], "control"],
   ["action.settings.open-section", [], "input"],
   ["action.settings.appearance", ["inf:settings:appearance:set"], "input"],
   ["action.settings.firstmate-model", ["inf:settings:firstmate-model:set"], "input"],
@@ -135,6 +143,209 @@ const ROWS: readonly (readonly [string, readonly string[], UiActionRun])[] = [
   ["action.device.set-ability", ["inf:devices:set-ability"], "input"],
   ["action.device.remove", ["inf:devices:remove"], "input"],
   ["action.app.reset", ["inf:app:reset-prepare"], "input"],
+  ["action.account.pin", ["inf:accounts:pin"], "input"],
+  ["action.account.rename", ["inf:accounts:rename"], "input"],
+  ["action.account.sign-in", ["inf:accounts:sign-in", "inf:auth:cancel"], "input"],
+  [
+    "action.account.use",
+    [
+      "inf:accounts:use-on",
+      "inf:accounts:use-when",
+      "inf:accounts:use-saved-reset",
+      "inf:accounts:use-saved-resets",
+      "inf:accounts:keep-going",
+      "inf:models:use-when",
+    ],
+    "input",
+  ],
+  [
+    "action.account.custom",
+    ["inf:accounts:custom:connect", "inf:accounts:custom:save", "inf:accounts:custom:cancel"],
+    "input",
+  ],
+  [
+    "action.browser.private-sites",
+    ["inf:browser:private-sites:add", "inf:browser:private-sites:remove"],
+    "input",
+  ],
+  [
+    "action.browser.sign-ins",
+    [
+      "inf:browser:sign-ins:remove",
+      "inf:browser:sign-ins:remove-all",
+      "inf:browser:sign-ins:automatic",
+    ],
+    "input",
+  ],
+  [
+    "action.connector.manage",
+    ["inf:connector:pause", "inf:connector:remove", "inf:connector:zoom:set"],
+    "input",
+  ],
+  [
+    "action.decisions.key",
+    ["inf:decisions:key:set", "inf:decisions:key:remove", "inf:settings:decisions:set"],
+    "input",
+  ],
+  ["action.device.rename", ["inf:devices:rename"], "input"],
+  [
+    "action.device.power",
+    [
+      "inf:devices:restart",
+      "inf:devices:stop",
+      "inf:devices:update-app",
+      "inf:devices:update-later",
+    ],
+    "input",
+  ],
+  [
+    "action.device.sign-in",
+    [
+      "inf:devices:sign-in",
+      "inf:devices:sign-out",
+      "inf:devices:forge-sign-in",
+      "inf:devices:forge-sign-in-browser",
+      "inf:devices:forge-sign-in-cli",
+      "inf:devices:forge-sign-in-key",
+      "inf:devices:forge-sign-out",
+    ],
+    "input",
+  ],
+  [
+    "action.device.network",
+    [
+      "inf:devices:tailscale:logout",
+      "inf:devices:tailscale:set",
+      "inf:devices:address:set",
+      "inf:devices:add",
+      "inf:devices:home-at",
+      "inf:devices:runs-on",
+      "inf:devices:keep",
+      "inf:devices:carry-on",
+      "inf:devices:fold",
+      "inf:devices:push",
+    ],
+    "input",
+  ],
+  [
+    "action.forge.sign-in",
+    [
+      "inf:forges:sign-in",
+      "inf:forges:sign-in-browser",
+      "inf:forges:sign-in-cli",
+      "inf:forges:sign-in-key",
+      "inf:forges:sign-out",
+    ],
+    "input",
+  ],
+  [
+    "action.home.move",
+    [
+      "inf:home-move:start",
+      "inf:home-move:start-here",
+      "inf:home-reset:start",
+      "inf:home-update:later",
+    ],
+    "input",
+  ],
+  [
+    "action.integration.manage",
+    [
+      "inf:integrations:add",
+      "inf:integrations:check",
+      "inf:integrations:configure",
+      "inf:integrations:forget-place",
+      "inf:integrations:sign-in-again",
+      "inf:integrations:command-crew:set",
+      "inf:integrations:secret",
+    ],
+    "input",
+  ],
+  ["action.knowledge.direction", ["inf:knowledge:direction:set"], "input"],
+  ["action.model.simple-only", ["inf:models:simple-only:set", "inf:models:slots:reset"], "input"],
+  [
+    "action.plugin.manage",
+    [
+      "inf:plugins:remove",
+      "inf:plugins:update",
+      "inf:plugins:retry",
+      "inf:plugins:ask-again",
+      "inf:plugins:settings:change",
+    ],
+    "input",
+  ],
+  ["action.project.suggest-tags", ["inf:projects:suggest-tags"], "input"],
+  [
+    "action.project.folder",
+    [
+      "inf:repos:move",
+      "inf:repos:folder:set",
+      "inf:repos:apply-file-settings",
+      "inf:repos:batch-control",
+    ],
+    "input",
+  ],
+  [
+    "action.retention.purge",
+    [
+      "inf:retention:purge",
+      "inf:retention:delete-outside",
+      "inf:retention:kept-files:remove",
+      "inf:retention:kept-files:set",
+    ],
+    "input",
+  ],
+  ["action.runbook.folder", ["inf:runbooks:folder", "inf:settings:runbooks:copy"], "input"],
+  [
+    "action.secret.manage",
+    [
+      "inf:secrets:enroll",
+      "inf:secrets:keep",
+      "inf:secrets:decide",
+      "inf:secrets:bring",
+      "inf:secrets:action",
+    ],
+    "input",
+  ],
+  [
+    "action.settings.claude-tokens",
+    ["inf:settings:claude-tokens:mint", "inf:settings:claude-tokens:change"],
+    "input",
+  ],
+  [
+    "action.settings.firstmate",
+    [
+      "inf:settings:local-orchestrator:set",
+      "inf:settings:summary-point:set",
+      "inf:settings:words-act:set",
+      "inf:settings:personal-resources:set",
+    ],
+    "input",
+  ],
+  ["action.settings.routing", ["inf:settings:routing:set"], "input"],
+  [
+    "action.settings.own-list",
+    ["inf:settings:own-list:join", "inf:settings:own-list:remove", "inf:settings:own-list:set"],
+    "input",
+  ],
+  [
+    "action.settings.usage-connection",
+    ["inf:settings:usage-connection:save", "inf:settings:usage-connection:remove"],
+    "input",
+  ],
+  [
+    "action.settings.web-search",
+    [
+      "inf:settings:web-search:add",
+      "inf:settings:web-search:remove",
+      "inf:settings:web-search:set",
+    ],
+    "input",
+  ],
+  ["action.task.discard", ["inf:task:abort", "inf:task:delete"], "input"],
+  ["action.update.hold", ["inf:update:hold", "inf:update:open-release"], "input"],
+  ["action.automation.kept", ["inf:automation:kept-forget", "inf:automation:kept-remove"], "input"],
+  ["action.voice.model", ["inf:voice:ensure-model"], "input"],
 ];
 
 export const UI_ACTIONS: readonly UiAction[] = ROWS.map(([id, channels, run]) => ({
@@ -147,9 +358,4 @@ const BY_ID = new Map(UI_ACTIONS.map((action) => [action.id, action]));
 
 export function uiActionOf(id: string): UiAction | undefined {
   return BY_ID.get(id);
-}
-
-/** The ids that are not window commands: the ones this table alone runs or refuses. */
-export function isActionId(id: string): boolean {
-  return id.startsWith("action.") && BY_ID.has(id);
 }

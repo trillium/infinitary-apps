@@ -132,6 +132,8 @@ export const PHONE_APP_INTENT_MESSAGES: readonly string[] = [
   "phoneShortcutOpenCard",
   "phoneShortcutOpenDescription",
   "phoneShortcutOpenTitle",
+  "phoneShortcutReadDescription",
+  "phoneShortcutReadTitle",
 ];
 /**
  * The phrases Siri and Spotlight offer for the Shortcuts actions, each with one `{app}` blank for the app's name. iOS
@@ -143,6 +145,7 @@ export const PHONE_SHORTCUT_PHRASES: readonly string[] = [
   "phoneShortcutPhraseMessage",
   "phoneShortcutPhraseMyCard",
   "phoneShortcutPhraseOpen",
+  "phoneShortcutPhraseRead",
   "phoneShortcutPhraseWaiting",
 ];
 export const PHONE_SHORTCUTS_SWIFT = "ios/Infinitary/InfinitaryApp/PhoneShortcuts.swift";

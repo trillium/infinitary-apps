@@ -1,8 +1,9 @@
-import type { CommandServerApi, Hats } from "../cursorless/lib-common/index";
+import type { CommandServerApi, FocusedElementType, Hats } from "../cursorless/lib-common/index";
 import type { CursorlessEngine } from "../cursorless/lib-engine/api/CursorlessEngineApi";
 import type { HatTokenMapImpl } from "../cursorless/lib-engine/core/HatTokenMapImpl";
 import { createCursorlessEngine } from "../cursorless/lib-engine/cursorlessEngine";
 import { windowIde } from "../hats/hatAllocator";
+import { focusIsOther } from "../hats/windowEditor";
 import { windowScopeHandlers } from "../hats/windowScopes";
 
 const noDisposal = { dispose: () => {} };
@@ -27,13 +28,18 @@ export function setPrePhraseVersion(version: string | null): void {
   prePhraseVersion = version;
 }
 
+/** A message box and the page are editors. Anywhere else the engine does not edit is not. */
+export function focusedElementType(): FocusedElementType {
+  return focusIsOther(document.activeElement) ? "other" : "textEditor";
+}
+
 /**
  * Cursorless's phrase-start signal, which Talon's client touches as a phrase
  * begins: when its version changes, the engine keeps the hats as they are then,
  * and a command of the phrase that asks for them (`usePrePhraseSnapshot`) names those.
  */
 const commandServerApi: CommandServerApi = {
-  getFocusedElementType: async () => undefined,
+  getFocusedElementType: async () => focusedElementType(),
   signals: { prePhrase: { getVersion: async () => prePhraseVersion } },
 };
 

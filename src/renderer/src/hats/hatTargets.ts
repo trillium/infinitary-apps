@@ -3,21 +3,54 @@ import { CONTROLS } from "./doorPress";
 
 /**
  * The window's text as a Cursorless document (docs/hats.md, "What wears a
- * hat"): each line of a text node or of a text box's value is one line of the
- * document, in reading order, and the part of it that shows is its visible
- * range. The engine allocates hats over that document; the measuring here
- * turns a hat's place in it back into a place in the window.
+ * hat"): a line is the unit Annotate lights, a paragraph, a bullet or a table
+ * row, across the bold words and links inside it; a text box's value and a
+ * preformatted block are cut at their newlines. The lines come in reading
+ * order, and the part of each that shows is its visible range. The engine
+ * allocates hats over that document; the measuring here turns a hat's place in
+ * it back into a place in the window. A card's page is another document, read
+ * by its own bridge (`hatFrames.ts`); keep its grouping, `FRAME_HATS_SCRIPT`,
+ * and this one together.
  */
+type Field = HTMLTextAreaElement | HTMLInputElement;
+
+/** A run of one line's text that lives in one text node: where it sits in the line and in the node. */
+export type HatSegment = {
+  node: Text;
+  /** Where the piece starts in the line's text. */
+  at: number;
+  /** The piece's characters in its node, `from` to `to`. */
+  from: number;
+  to: number;
+  element: Element;
+  /** The box that clips the piece's words: an ancestor that hides or scrolls its overflow. */
+  clip: DOMRect | null;
+};
+
+/** The line of a card's page that a hat sits in, read by its bridge. */
+export type HatFrameLine = {
+  frame: HTMLIFrameElement;
+  /** The read the line is of, which a place and an act name. */
+  seq: number;
+  /** The line's index in that read. */
+  index: number;
+  /** The frame's scale in the window, which maps the page's pixels to the window's. */
+  scale: number;
+};
+
 export type HatLine = {
   text: string;
-  /** Where the line starts in its node's or field's own text. */
-  base: number;
-  /** The text node the line is measured in: the page's own, or a mirror's for a text box. */
-  node: Text;
-  /** The text box the line is the value of, or null for read-only text. */
-  field: HTMLTextAreaElement | HTMLInputElement | null;
-  /** The element the line sits in, which `follow` looks in for a link or a button. */
-  element: Element;
+  /** What keeps the line's hats on its words as the page changes (`slotFor`): a box, an element or the frame's own number. */
+  owner: object;
+  /** The owner's whole text, and where the line starts in it. */
+  ownerText: string;
+  ownerBase: number;
+  /** The pieces of the line in the window's own document; empty for a frame's line. */
+  segments: HatSegment[];
+  /** The text box the line is the value of, or null for read-only text. A frame's line says 1 if it can be written. */
+  field: Field | null;
+  /** The card page the line is read from, or null for the window's own text. */
+  inFrame: (HatFrameLine & { writable: 0 | 1 | 2 }) | null;
   fontPx: number;
   /** The characters that show, as offsets in the line; null when none does. */
   shown: { from: number; to: number } | null;
@@ -25,7 +58,6 @@ export type HatLine = {
   left: number;
   /** A text box's scroll, which the mirror does not have. */
   yShift: number;
-  clip: DOMRect | null;
 };
 
 export type HatScan = {
@@ -33,6 +65,73 @@ export type HatScan = {
   /** Removes the measuring mirrors; the scan's measuring is done before it runs. */
   release: () => void;
 };
+
+/** The node and offset a line's character is at, for a selection or a measure; `end` takes the piece a word ends in. */
+export function pointIn(
+  line: HatLine,
+  offset: number,
+  edge: "start" | "end",
+): { node: Text; offset: number; element: Element } | null {
+  for (const piece of line.segments) {
+    const length = piece.to - piece.from;
+    const inside =
+      edge === "start"
+        ? offset >= piece.at && offset < piece.at + length
+        : offset > piece.at && offset <= piece.at + length;
+    if (inside)
+      return { node: piece.node, offset: piece.from + offset - piece.at, element: piece.element };
+  }
+  return null;
+}
+
+/** The place in a line's text a node and offset of the page are at, or null when the line has no such piece. */
+export function offsetIn(line: HatLine, node: Node, offset: number): number | null {
+  for (const piece of line.segments)
+    if (piece.node === node && offset >= piece.from && offset <= piece.to)
+      return piece.at + offset - piece.from;
+  return null;
+}
+
+/** Whether the line's words are no longer what the page holds, because a piece was removed or relabelled in place. */
+export function lineMoved(line: HatLine): boolean {
+  return !line.segments.every((piece) => {
+    if (!piece.node.isConnected) return false;
+    const live = piece.node.data.slice(piece.from, piece.to);
+    return live.replace(/\n/g, " ") === line.text.slice(piece.at, piece.at + piece.to - piece.from);
+  });
+}
+
+/** The first or last place a line's characters can be selected at: its start, or its end. */
+export function edgeIn(
+  line: HatLine,
+  edge: "start" | "end",
+): { node: Text; offset: number } | null {
+  const piece = edge === "start" ? line.segments[0] : line.segments[line.segments.length - 1];
+  if (!piece) return null;
+  return { node: piece.node, offset: edge === "start" ? piece.from : piece.to };
+}
+
+/** The element the character at `offset` is in. */
+export function elementAt(line: HatLine, offset: number): Element | null {
+  return pointIn(line, offset, "start")?.element ?? null;
+}
+
+const owners = new WeakMap<Element, Map<number, object>>();
+
+/** One stable object for an element's lines starting at `base`, which the allocator keys a line's slots by. */
+function ownerOf(element: Element, base: number): object {
+  let bases = owners.get(element);
+  if (!bases) {
+    bases = new Map();
+    owners.set(element, bases);
+  }
+  let owner = bases.get(base);
+  if (!owner) {
+    owner = {};
+    bases.set(base, owner);
+  }
+  return owner;
+}
 
 const SKIPPED = new Set([
   "SCRIPT",
@@ -219,52 +318,129 @@ function wholeInView(rect: DOMRect, clip: DOMRect | null): boolean {
   );
 }
 
-/** Adds the lines of one text node or one text box value; text that is hidden or covered adds none. */
-function addLines(
-  out: HatLine[],
+/** Whether an element's words run on from its parent's, as a bold word or a link inside a paragraph does. */
+function isInline(element: Element, memo: Map<Element, boolean>): boolean {
+  const known = memo.get(element);
+  if (known !== undefined) return known;
+  const { display } = getComputedStyle(element);
+  const inline = display === "inline" || display === "contents";
+  memo.set(element, inline);
+  return inline;
+}
+
+/** The box a line belongs to: the nearest ancestor that is not inline, and a table's cells join their row. */
+function unitOf(element: Element, memo: Map<Element, boolean>): Element {
+  let at = element;
+  while (at.parentElement && at.localName !== "td" && at.localName !== "th" && isInline(at, memo))
+    at = at.parentElement;
+  return (at.localName === "td" || at.localName === "th" ? at.closest("tr") : null) ?? at;
+}
+
+type Run = {
+  /** The text box, or the box the run's words belong to. */
+  field: Field | null;
+  unit: Element;
+  /** Which run of its unit this is: a button or chip inside a paragraph splits it into runs that need their own hat identities. */
+  index: number;
+  text: string;
+  pre: boolean;
+  segments: { node: Text; at: number; length: number; element: Element; clip: DOMRect | null }[];
+  cell: Element | null;
+  fontPx: () => number;
+  clip: DOMRect | null;
+  yShift: number;
+};
+
+/** The characters of a line that show, and the box of its first word, over its pieces. */
+function measureLine(
   range: Range,
-  node: Text,
-  text: string,
-  field: HatLine["field"],
-  element: Element,
-  fontPx: () => number,
-  clip: DOMRect | null,
+  pieces: HatSegment[],
   yShift: number,
-): void {
-  let base = 0;
-  for (const lineText of text.split("\n")) {
-    const start = base;
-    base += lineText.length + 1;
-    if (!lineText.trim() || out.length >= HAT_SCAN_LIMIT) continue;
-    range.setStart(node, start);
-    range.setEnd(node, start + lineText.length);
+): { shown: { from: number; to: number }; first: DOMRect; piece: HatSegment } | null {
+  let from = -1;
+  let to = -1;
+  let first: DOMRect | null = null;
+  let firstPiece: HatSegment | null = null;
+  for (const piece of pieces) {
+    const length = piece.to - piece.from;
+    range.setStart(piece.node, piece.from);
+    range.setEnd(piece.node, piece.to);
     const rect = range.getBoundingClientRect();
-    if (!visibleBox(new DOMRect(rect.left, rect.top + yShift, rect.width, rect.height))) continue;
-    const whole = wholeInView(
-      new DOMRect(rect.left, rect.top + yShift, rect.width, rect.height),
-      clip,
-    );
-    const shown = whole
-      ? { from: 0, to: lineText.length }
-      : shownSpan(range, node, start, lineText.length, clip, yShift);
-    if (!shown) continue;
-    range.setStart(node, start + shown.from);
-    range.setEnd(node, start + shown.from + 1);
-    const first = range.getBoundingClientRect();
-    if (!hitsWord(element, first.left + first.width / 2, first.top + yShift + first.height / 2))
+    if (rect.width === 0 && rect.height === 0) continue;
+    const moved = new DOMRect(rect.left, rect.top + yShift, rect.width, rect.height);
+    if (!visibleBox(moved)) continue;
+    const span = wholeInView(moved, piece.clip)
+      ? { from: 0, to: length }
+      : shownSpan(range, piece.node, piece.from, length, piece.clip, yShift);
+    if (!span) continue;
+    if (from < 0 || piece.at + span.from < from) from = piece.at + span.from;
+    to = Math.max(to, piece.at + span.to);
+    if (!first) {
+      let at = span.from;
+      while (at < span.to - 1 && !/\S/.test(piece.node.data.charAt(piece.from + at))) at += 1;
+      range.setStart(piece.node, piece.from + at);
+      range.setEnd(piece.node, piece.from + at + 1);
+      first = range.getBoundingClientRect();
+      firstPiece = piece;
+    }
+  }
+  return first && firstPiece && from >= 0
+    ? { shown: { from, to }, first, piece: firstPiece }
+    : null;
+}
+
+/** Adds the lines of one run: one line, or one per newline for a text box or preformatted words. */
+function addLines(out: HatLine[], range: Range, run: Run, owner: (start: number) => object): void {
+  const cuts: [number, number][] = [];
+  if (run.pre) {
+    let start = 0;
+    for (const lineText of run.text.split("\n")) {
+      cuts.push([start, start + lineText.length]);
+      start += lineText.length + 1;
+    }
+  } else cuts.push([0, run.text.length]);
+  for (const [start, end] of cuts) {
+    if (out.length >= HAT_SCAN_LIMIT) return;
+    const text = run.text.slice(start, end);
+    if (!text.trim()) continue;
+    const pieces: HatSegment[] = [];
+    for (const segment of run.segments) {
+      const from = Math.max(start, segment.at);
+      const to = Math.min(end, segment.at + segment.length);
+      if (to > from)
+        pieces.push({
+          node: segment.node,
+          at: from - start,
+          from: from - segment.at,
+          to: to - segment.at,
+          element: segment.element,
+          clip: segment.clip,
+        });
+    }
+    const measured = measureLine(range, pieces, run.yShift);
+    if (!measured) continue;
+    const { first, piece } = measured;
+    if (
+      !hitsWord(
+        run.field ?? piece.element,
+        first.left + first.width / 2,
+        first.top + run.yShift + first.height / 2,
+      )
+    )
       continue;
     out.push({
-      text: lineText,
-      base: start,
-      node,
-      field,
-      element,
-      fontPx: fontPx(),
-      shown,
-      top: first.top + yShift,
+      text,
+      owner: run.field ?? owner(start),
+      ownerText: run.field ? run.field.value : text,
+      ownerBase: run.field ? start : 0,
+      segments: pieces,
+      field: run.field,
+      inFrame: null,
+      fontPx: run.fontPx(),
+      shown: measured.shown,
+      top: first.top + run.yShift,
       left: first.left,
-      yShift,
-      clip,
+      yShift: run.yShift,
     });
   }
 }
@@ -278,9 +454,16 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
       if (node instanceof Element) {
         if (node.hasAttribute("data-hats-overlay") || node.hasAttribute("data-hats-mirror"))
           return NodeFilter.FILTER_REJECT;
-        if (SKIPPED.has(node.tagName.toUpperCase()) && !(node instanceof SVGElement))
+        if (
+          node.tagName === "BR" ||
+          (SKIPPED.has(node.tagName.toUpperCase()) && !(node instanceof SVGElement))
+        )
           return NodeFilter.FILTER_ACCEPT;
-        return node instanceof HTMLElement && node.hidden
+        const closed =
+          node.parentElement instanceof HTMLDetailsElement &&
+          !node.parentElement.open &&
+          node.tagName !== "SUMMARY";
+        return (node instanceof HTMLElement && node.hidden) || closed
           ? NodeFilter.FILTER_REJECT
           : NodeFilter.FILTER_SKIP;
       }
@@ -290,50 +473,98 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
   const range = document.createRange();
   const shown = new Map<Element, boolean>();
   const clips = new Map<Element, DOMRect | null>();
-  for (
-    let node = walker.nextNode();
-    node && out.length < HAT_SCAN_LIMIT;
-    node = walker.nextNode()
-  ) {
+  const inline = new Map<Element, boolean>();
+  const inView = new Map<Element, boolean>();
+  const runs: Run[] = [];
+  const unitRuns = new Map<Element, number>();
+  let run: Run | null = null;
+  let counted = 0;
+  for (let node = walker.nextNode(); node && counted < HAT_SCAN_LIMIT; node = walker.nextNode()) {
+    if (node instanceof HTMLBRElement) {
+      if (run) run.text += run.pre ? "\n" : " ";
+      continue;
+    }
     if (
       node instanceof HTMLTextAreaElement ||
       (node instanceof HTMLInputElement && node.type === "text")
     ) {
+      run = null;
       if (!node.value || !visibleBox(node.getBoundingClientRect()) || !seen(node, shown)) continue;
       const mirror = mirrorOf(node);
       document.body.append(mirror);
       mirrors.push(mirror);
-      addLines(
-        out,
-        range,
-        mirror.firstChild as Text,
-        node.value,
-        node,
-        node,
-        () => Number.parseFloat(getComputedStyle(node).fontSize) || 14,
-        node.getBoundingClientRect(),
-        -node.scrollTop,
-      );
+      const field = node;
+      runs.push({
+        field,
+        unit: field,
+        index: 0,
+        text: field.value,
+        pre: true,
+        segments: [
+          {
+            node: mirror.firstChild as Text,
+            at: 0,
+            length: field.value.length,
+            element: field,
+            clip: field.getBoundingClientRect(),
+          },
+        ],
+        cell: null,
+        fontPx: () => Number.parseFloat(getComputedStyle(field).fontSize) || 14,
+        clip: field.getBoundingClientRect(),
+        yShift: -field.scrollTop,
+      });
+      counted += 1;
       continue;
     }
-    if (!(node instanceof Text) || !node.data.trim()) continue;
+    if (!(node instanceof Text) || !node.data) continue;
     const parent = node.parentElement;
     if (!parent || SKIPPED.has(parent.tagName.toUpperCase()) || !wearsHats(parent)) continue;
-    // A text node whose element is out of view adds no line, so the long thread
-    // above the screen costs one box per element, not a measure per line.
-    if (!visibleBox(parent.getBoundingClientRect()) || !seen(parent, shown)) continue;
-    addLines(
-      out,
-      range,
+    // The hidden text of a closed details still measures, so its state decides: only its summary shows.
+    if (parent instanceof HTMLDetailsElement && !parent.open) continue;
+    const unit = unitOf(parent, inline);
+    // In view is the unit's judgment, not the piece's: a link scrolled out of a showing
+    // paragraph keeps its characters in the line, so the offsets after it never shift.
+    let visible = inView.get(parent);
+    if (visible === undefined) {
+      visible = visibleBox(unit.getBoundingClientRect()) && seen(parent, shown);
+      inView.set(parent, visible);
+    }
+    if (!visible) continue;
+    if (!run || run.unit !== unit) {
+      const index: number = unitRuns.get(unit) ?? 0;
+      unitRuns.set(unit, index + 1);
+      run = {
+        field: null,
+        unit,
+        index,
+        text: "",
+        pre: getComputedStyle(unit).whiteSpace.startsWith("pre"),
+        segments: [],
+        cell: null,
+        fontPx: () => Number.parseFloat(getComputedStyle(parent).fontSize) || 14,
+        clip: null,
+        yShift: 0,
+      };
+      runs.push(run);
+      counted += 1;
+    }
+    const cell = parent.closest("td, th");
+    if (run.segments.length && cell !== run.cell) run.text += " ";
+    run.cell = cell;
+    run.segments.push({
       node,
-      node.data,
-      null,
-      parent,
-      () => Number.parseFloat(getComputedStyle(parent).fontSize) || 14,
-      clipOf(parent, clips),
-      0,
-    );
+      at: run.text.length,
+      length: node.data.length,
+      element: parent,
+      clip: clipOf(parent, clips),
+    });
+    run.text += run.pre ? node.data : node.data.replace(/\n/g, " ");
   }
+  for (const one of runs)
+    addLines(out, range, one, (start) =>
+      ownerOf(one.unit, one.index * 10_000_000 + (one.pre ? start : 0)),
+    );
   out.sort((left, right) => left.top - right.top || left.left - right.left);
   return {
     lines: out,
@@ -341,4 +572,19 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
       for (const mirror of mirrors) mirror.remove();
     },
   };
+}
+
+/**
+ * The part of an element that shows in the window: its box cut by every
+ * ancestor that hides or scrolls its overflow and by the window itself. Null
+ * when none of it shows.
+ */
+export function shownBox(element: Element): DOMRect | null {
+  const box = element.getBoundingClientRect();
+  const above = element.parentElement ? clipOf(element.parentElement, new Map()) : null;
+  const left = Math.max(box.left, above?.left ?? 0, 0);
+  const top = Math.max(box.top, above?.top ?? 0, 0);
+  const right = Math.min(box.right, above?.right ?? window.innerWidth, window.innerWidth);
+  const bottom = Math.min(box.bottom, above?.bottom ?? window.innerHeight, window.innerHeight);
+  return right > left && bottom > top ? new DOMRect(left, top, right - left, bottom - top) : null;
 }

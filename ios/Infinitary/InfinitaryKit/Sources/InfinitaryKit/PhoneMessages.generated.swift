@@ -3780,6 +3780,21 @@ public enum PhoneMessages {
     public static func `phoneReachSince`(`time`: String) -> String { PhoneWords.format("phoneReachSince", [`time`]) }
     public static func `phoneReachTry`() -> String { PhoneWords.format("phoneReachTry", []) }
     public static func `phoneReachTrying`() -> String { PhoneWords.format("phoneReachTrying", []) }
+    public static func `phoneReadAloud`() -> String { PhoneWords.format("phoneReadAloud", []) }
+    public static func `phoneReadChoices`() -> String { PhoneWords.format("phoneReadChoices", []) }
+    public static func `phoneReadDefault`(`label`: String) -> String { PhoneWords.format("phoneReadDefault", [`label`]) }
+    public static func `phoneReadLines`(`count`: String, `current`: String) -> String { PhoneWords.format("phoneReadLines", [`count`, `current`]) }
+    public static func `phoneReadNext`() -> String { PhoneWords.format("phoneReadNext", []) }
+    public static func `phoneReadNone`() -> String { PhoneWords.format("phoneReadNone", []) }
+    public static func `phoneReadOff`() -> String { PhoneWords.format("phoneReadOff", []) }
+    public static func `phoneReadPrevious`() -> String { PhoneWords.format("phoneReadPrevious", []) }
+    public static func `phoneReadRecommended`() -> String { PhoneWords.format("phoneReadRecommended", []) }
+    public static func `phoneReadSays`(`who`: String) -> String { PhoneWords.format("phoneReadSays", [`who`]) }
+    public static func `phoneReadSetting`() -> String { PhoneWords.format("phoneReadSetting", []) }
+    public static func `phoneReadSettingHint`() -> String { PhoneWords.format("phoneReadSettingHint", []) }
+    public static func `phoneReadSpeed`(`rate`: String) -> String { PhoneWords.format("phoneReadSpeed", [`rate`]) }
+    public static func `phoneReadStop`() -> String { PhoneWords.format("phoneReadStop", []) }
+    public static func `phoneReadWord`() -> String { PhoneWords.format("phoneReadWord", []) }
     public static func `phoneRecordAttentionBlockedGuidance`() -> String { PhoneWords.format("phoneRecordAttentionBlockedGuidance", []) }
     public static func `phoneRecordAttentionDependencyDropped`() -> String { PhoneWords.format("phoneRecordAttentionDependencyDropped", []) }
     public static func `phoneRecordAttentionDependencyDroppedGuidance`() -> String { PhoneWords.format("phoneRecordAttentionDependencyDroppedGuidance", []) }
@@ -4134,7 +4149,10 @@ public enum PhoneMessages {
     public static func `phoneShortcutPhraseMessage`(`app`: String) -> String { PhoneWords.format("phoneShortcutPhraseMessage", [`app`]) }
     public static func `phoneShortcutPhraseMyCard`(`app`: String) -> String { PhoneWords.format("phoneShortcutPhraseMyCard", [`app`]) }
     public static func `phoneShortcutPhraseOpen`(`app`: String) -> String { PhoneWords.format("phoneShortcutPhraseOpen", [`app`]) }
+    public static func `phoneShortcutPhraseRead`(`app`: String) -> String { PhoneWords.format("phoneShortcutPhraseRead", [`app`]) }
     public static func `phoneShortcutPhraseWaiting`(`app`: String) -> String { PhoneWords.format("phoneShortcutPhraseWaiting", [`app`]) }
+    public static func `phoneShortcutReadDescription`() -> String { PhoneWords.format("phoneShortcutReadDescription", []) }
+    public static func `phoneShortcutReadTitle`() -> String { PhoneWords.format("phoneShortcutReadTitle", []) }
     public static func `phoneShortcutSent`(`computer`: String) -> String { PhoneWords.format("phoneShortcutSent", [`computer`]) }
     public static func `phoneShortcutUnconfirmed`(`computer`: String) -> String { PhoneWords.format("phoneShortcutUnconfirmed", [`computer`]) }
     public static func `phoneShortcutWaiting`(`computer`: String, `count`: Int) -> String { PhoneWords.format("phoneShortcutWaiting", [`computer`, `count`]) }
@@ -12486,6 +12504,21 @@ extension PhoneWords {
         "phoneReachSince": ["time"],
         "phoneReachTry": [],
         "phoneReachTrying": [],
+        "phoneReadAloud": [],
+        "phoneReadChoices": [],
+        "phoneReadDefault": ["label"],
+        "phoneReadLines": ["count", "current"],
+        "phoneReadNext": [],
+        "phoneReadNone": [],
+        "phoneReadOff": [],
+        "phoneReadPrevious": [],
+        "phoneReadRecommended": [],
+        "phoneReadSays": ["who"],
+        "phoneReadSetting": [],
+        "phoneReadSettingHint": [],
+        "phoneReadSpeed": ["rate"],
+        "phoneReadStop": [],
+        "phoneReadWord": [],
         "phoneRecordAttentionBlockedGuidance": [],
         "phoneRecordAttentionDependencyDropped": [],
         "phoneRecordAttentionDependencyDroppedGuidance": [],
@@ -12840,7 +12873,10 @@ extension PhoneWords {
         "phoneShortcutPhraseMessage": ["app"],
         "phoneShortcutPhraseMyCard": ["app"],
         "phoneShortcutPhraseOpen": ["app"],
+        "phoneShortcutPhraseRead": ["app"],
         "phoneShortcutPhraseWaiting": ["app"],
+        "phoneShortcutReadDescription": [],
+        "phoneShortcutReadTitle": [],
         "phoneShortcutSent": ["computer"],
         "phoneShortcutUnconfirmed": ["computer"],
         "phoneShortcutWaiting": ["computer", "count"],

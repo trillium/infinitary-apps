@@ -17,6 +17,7 @@ import {
 import { MAP_DATA } from "../../../../../tests/helpers/architectureMap";
 import { COALESCE_MS, type ReadApi, ReadExecutor } from "../reads/executor";
 import { FrameController, type FrameMountSpec, type FrameStoreDeps } from "./frameController";
+import { onHatsMoved } from "./frameHatsAsk";
 
 /**
  * The host side of bridge v2 against a fake frame: every verb answered by
@@ -61,6 +62,17 @@ function harness(
 }
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+describe("a page born after the window read its hats", () => {
+  it("tells the hats' listeners so the window reads the new page", () => {
+    const heard = vi.fn();
+    const stop = onHatsMoved(heard);
+    const { controller } = harness();
+    controller.receive({ fm: 2, type: "ready", document: "d1" });
+    stop();
+    expect(heard).toHaveBeenCalledTimes(1);
+  });
+});
 
 describe("FrameController", () => {
   it("layers plan: forwards key offers only from the current document and never as a command", () => {

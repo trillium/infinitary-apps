@@ -49,6 +49,15 @@ export const FRAME_PICTURE_SRC_MAX = 16 * 1024 * 1024;
  * page is read up to here.
  */
 export const FRAME_FIND_TEXT_MAX = 16 * 1024 * 1024;
+/**
+ * What a card's page hands the window for hats (docs/hats.md, "Cards and panels"): at most this many lines of one read, each at most
+ * `FRAME_HATS_LINE_MAX` characters long. A longer line keeps its first
+ * characters, which are the ones that wear hats.
+ */
+export const FRAME_HATS_LINES_MAX = 600;
+export const FRAME_HATS_LINE_MAX = 2_000;
+/** The words one hat edit writes into a card's text box. */
+export const FRAME_HATS_EDIT_MAX = 2_000;
 /** A picture's alt in an `image` message. */
 export const FRAME_PICTURE_ALT_MAX = 4_096;
 /** A picture's `where` in an `image` message: a column's header or a heading, never a passage. */
@@ -449,6 +458,78 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     top: z.number().finite().nonnegative().max(1_000_000).optional(),
     height: z.number().finite().nonnegative().max(1_000_000).optional(),
   }),
+  /**
+   * The lines of words a page shows, answering the host's `hats-read` of that
+   * number (docs/hats.md, "Cards and panels"). A line is a paragraph,
+   * a bullet or a table row, as the bridge's own reading groups them; its
+   * place is in the document's own pixels. Text boxes with a secret value
+   * (a password, a one-time code) never appear.
+   */
+  z.object({
+    fm: fmMarker,
+    type: z.literal("hats-lines"),
+    document: z.string(),
+    seq: correlationId,
+    lines: z
+      .array(
+        z.object({
+          /** Stays with the page's element, so a line keeps its hats as the page changes. */
+          owner: z.number().int().nonnegative(),
+          /** Where the line starts in a text box's value or a preformatted block; 0 otherwise. */
+          base: z.number().int().nonnegative(),
+          text: z.string().max(FRAME_HATS_LINE_MAX),
+          /** The characters of the line that show, as offsets in `text`. */
+          from: z.number().int().nonnegative(),
+          to: z.number().int().nonnegative(),
+          top: z.number().finite(),
+          left: z.number().finite(),
+          font: z.number().finite().positive().max(1_000),
+          /** 0 for read-only text, 1 for a text box that can be written, 2 for one that cannot. */
+          field: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+        }),
+      )
+      .max(FRAME_HATS_LINES_MAX),
+    /** The whole value of each text box in `lines`, by owner, which keeps hats on an edited box's later lines. */
+    values: z
+      .array(z.tuple([z.number().int().nonnegative(), z.string().max(FRAME_HATS_LINE_MAX * 8)]))
+      .max(64),
+  }),
+  /** Where each hat of the host's `hats-place` of that number sits: its character's middle and top, or null. */
+  z.object({
+    fm: fmMarker,
+    type: z.literal("hats-placed"),
+    document: z.string(),
+    seq: correlationId,
+    points: z
+      .array(z.union([z.tuple([z.number().finite(), z.number().finite()]), z.null()]))
+      .max(FRAME_HATS_LINES_MAX * 64),
+    /** For each asked place that named an end, the rectangles of its characters, which the window flashes or highlights; otherwise empty. */
+    boxes: z
+      .array(
+        z
+          .array(
+            z.tuple([
+              z.number().finite(),
+              z.number().finite(),
+              z.number().finite(),
+              z.number().finite(),
+            ]),
+          )
+          .max(64),
+      )
+      .max(FRAME_HATS_LINES_MAX * 64)
+      .optional(),
+  }),
+  /** The page scrolled or changed since a `hats-read`, so the window reads again; carries no words. */
+  z.object({ fm: fmMarker, type: z.literal("hats-moved"), document: z.string() }),
+  /** What became of the host's `hats-act` of that number, as a closed word the window turns into its own. */
+  z.object({
+    fm: fmMarker,
+    type: z.literal("hats-acted"),
+    document: z.string(),
+    seq: correlationId,
+    result: z.enum(["done", "moved", "none", "locked"]),
+  }),
   z.object({
     fm: fmMarker,
     type: z.literal("ready"),
@@ -767,6 +848,51 @@ export type HostMessage =
       mark: number;
       spans: [number, number][];
       current: number;
+    }
+  /**
+   * Hand out the lines the page shows inside `view`, the part of the frame
+   * that shows in the window (its own pixels), for hats (`hats-lines`).
+   */
+  | {
+      fm: typeof FRAME_BRIDGE_VERSION;
+      type: "hats-read";
+      document: string;
+      seq: number;
+      view: { left: number; top: number; right: number; bottom: number };
+    }
+  /**
+   * Where the hats sit: for the read of the same number, each hat's line (its
+   * index in that read) and the character offset in the line (`hats-placed`).
+   */
+  | {
+      fm: typeof FRAME_BRIDGE_VERSION;
+      type: "hats-place";
+      document: string;
+      seq: number;
+      /** A third number asks for the rectangles of the characters from the second to it. */
+      at: [number, number, number?][];
+    }
+  /**
+   * Act on a word of the read of the same number: select it (`take`), click the
+   * link or button around it (`follow`), or replace it with `text` in a text
+   * box (`edit`, with the empty text to chuck). `word` is what the hat named,
+   * so a word that changed since is refused (`hats-acted`). `caret` puts the
+   * caret of a text box between two characters, and an `edit` with no
+   * characters inserts there; `word` is then the characters beside the place.
+   */
+  | {
+      fm: typeof FRAME_BRIDGE_VERSION;
+      type: "hats-act";
+      document: string;
+      seq: number;
+      act: "take" | "follow" | "edit" | "insert" | "scroll" | "caret";
+      line: number;
+      from: number;
+      to: number;
+      word: string;
+      text?: string;
+      /** Where `scroll` puts the word in the page's view; the nearest edge when absent. */
+      block?: "start" | "center" | "end";
     }
   /**
    * The document may report its drawing. `latePictures`: the host's pictures can arrive long after the body,

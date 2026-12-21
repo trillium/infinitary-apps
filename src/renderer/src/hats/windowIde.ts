@@ -1,3 +1,4 @@
+import { openCardFind, setCardFindWords } from "../cards/cardFind";
 import { copyText } from "../clipboard";
 import {
   type EditableTextEditor,
@@ -9,8 +10,10 @@ import {
   type TextDocumentChangeEvent,
   type TextEditor,
 } from "../cursorless/lib-common/index";
+import { type CardBoxes, cardRectsNow } from "./frameActs";
 import {
   BoxEditor,
+  focusIsOther,
   NOT_IN_WINDOW,
   noteBoxOpened,
   returnCursorToStart,
@@ -65,11 +68,14 @@ export class WindowIde extends FakeIDE {
   get activeTextEditor(): TextEditor | undefined {
     const all = this.visibleTextEditors;
     const focused = typeof document === "undefined" ? null : document.activeElement;
-    return (
-      all.find((editor) => "field" in editor && (editor as BoxEditor).field === focused) ??
-      this.editors?.nearest ??
-      all[0]
+    const focusedEditor = all.find(
+      (editor) => "field" in editor && (editor as BoxEditor).field === focused,
     );
+    if (focusedEditor) return focusedEditor;
+    // Focus the engine does not edit is never stood in for by another box.
+    // The door refuses a cursor named another way; the engine would otherwise answer Done.
+    if (focusIsOther(focused)) return undefined;
+    return this.editors?.nearest ?? all[0];
   }
 
   get activeEditableTextEditor(): EditableTextEditor | undefined {
@@ -104,7 +110,11 @@ export class WindowIde extends FakeIDE {
   }
 
   async flashRanges(descriptors: FlashDescriptor[]): Promise<void> {
-    for (const { editor, range, style } of descriptors) flash(rectsOf(editor, range), style);
+    for (const { editor, range, style } of descriptors)
+      flash(
+        [...rectsOf(editor, range), ...(await cardBoxesOf(editor, range)).flatMap(cardRectsNow)],
+        style,
+      );
   }
 
   async setHighlightRanges(
@@ -115,16 +125,31 @@ export class WindowIde extends FakeIDE {
     if (ranges.length === 0) clearHighlight(id ?? "", editor.id);
     else {
       const said = editor instanceof BoxEditor ? editor.document.text : null;
+      // A card's page measures its own words once; each draw places them by the frame's position then, and drops them once the page reads again.
+      const inCards = (await Promise.all(ranges.map((range) => cardBoxesOf(editor, range)))).flat();
       highlight(id ?? "", editor.id, () =>
         // Words the text no longer holds where the range named them are not highlighted.
         editor instanceof BoxEditor && editor.document.text !== said
           ? []
-          : ranges.flatMap((range) => rectsOf(editor, range)),
+          : [
+              ...ranges.flatMap((range) => rectsOf(editor, range)),
+              ...inCards.flatMap(cardRectsNow),
+            ],
       );
     }
   }
 
   /** Cursorless's custom actions: the id is a window command's, which runs as command search runs it. */
+  findInDocument(query: string): Promise<void> {
+    openCardFind(false);
+    setCardFindWords(query);
+    return Promise.resolve();
+  }
+
+  findInWorkspace(): Promise<void> {
+    return Promise.reject(new Error(NOT_IN_WINDOW("scout all")));
+  }
+
   async executeCommand<T>(command: string): Promise<T | undefined> {
     const before = document.activeElement;
     const answer = await this.runner?.(command);
@@ -139,6 +164,10 @@ export class WindowIde extends FakeIDE {
     else returnCursorToStart();
     return undefined;
   }
+}
+
+async function cardBoxesOf(editor: TextEditor, range: GeneralizedRange): Promise<CardBoxes[]> {
+  return editor instanceof WindowEditor ? editor.cardBoxesOf(range) : [];
 }
 
 function rectsOf(editor: TextEditor, range: GeneralizedRange): DOMRect[] {

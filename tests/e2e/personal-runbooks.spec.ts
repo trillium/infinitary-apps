@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 import { runbookIndexEntry } from "../../src/core/runbooks/runbooks";
 import { ACTIONS } from "../../src/shared/actions";
 import { runbookManifestSchema } from "../../src/shared/runbooks";
-import { askFirstmate } from "./lastTurn";
+import { askFirstmate, leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
@@ -36,6 +36,9 @@ test("copy a built-in, edit it in place, replace it and restore it", async ({}, 
     askFirstmate(at.page, APP_CATALOG_PROMPT_MARKER + JSON.stringify({ action, value }));
   try {
     await ask("runbook-copy", { id: builtin.id, copyId: copy.id, name: copy.name });
+    // The ask brought the conversation up, which folds the rails, and Esc from
+    // Settings would bring it back: closed, Esc there lands on the open Activity rail.
+    await leaveConversation(at.page);
     await expect(
       feedLine(at.page, ACTIONS["runbook-copy"].done({ source: builtin.name, name: copy.name })),
     ).toBeVisible();

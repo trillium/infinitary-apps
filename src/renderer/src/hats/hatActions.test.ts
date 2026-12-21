@@ -45,7 +45,7 @@ function hatOver(field: FakeField | null, word: string): PlacedHat {
     word,
     start,
     end: start + word.length,
-    line: { field, element: {}, node: {} },
+    line: { field, inFrame: null, segments: [] },
   } as unknown as PlacedHat;
 }
 
@@ -134,8 +134,8 @@ describe("the copy hat action", () => {
     const box = new FakeTextArea("alpha beta", ["data-composer-field"]);
     const outcome = runHatAction("copy", hatOver(box, "beta"), null);
     expect(outcome).toMatchObject({ done: true });
-    if (!("copying" in outcome)) throw new Error("copy gave no write to wait for");
-    await expect(outcome.copying).resolves.toBeNull();
+    if (!("later" in outcome)) throw new Error("copy gave no write to wait for");
+    await expect(outcome.later).resolves.toBeNull();
     expect(written).toEqual(["beta"]);
   });
 
@@ -145,7 +145,7 @@ describe("the copy hat action", () => {
     });
     const box = new FakeTextArea("alpha beta", ["data-composer-field"]);
     const outcome = runHatAction("copy", hatOver(box, "beta"), null);
-    if (!("copying" in outcome)) throw new Error("copy gave no write to wait for");
-    await expect(outcome.copying).resolves.toBe(m.hatsCopyFailed());
+    if (!("later" in outcome)) throw new Error("copy gave no write to wait for");
+    await expect(outcome.later).resolves.toBe(m.hatsCopyFailed());
   });
 });

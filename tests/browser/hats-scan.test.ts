@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from "vitest";
-import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
+import { pointIn, scanHatLines } from "../../src/renderer/src/hats/hatTargets";
 
 /**
  * Intent: FORK-25's plan says hats go "only on what is on screen": words cut
@@ -98,4 +98,93 @@ test("a window of thousands of lines measures only the lines that show", () => {
   expect(kept).toBeLessThan(80);
   // Text beyond the window is skipped by one box per element, so only text in view is measured by range.
   expect(measured).toBeLessThan(kept * 8 + 100);
+});
+
+/** Intent: the captain's Dec 17 answer (a): a hat's line is the unit Annotate lights, a paragraph, a bullet or a table row, across bold words and links, not each text node. */
+test("a bullet with a bold word and a link is one line, and so is a table row", () => {
+  mount(`<div style="font:16px monospace">
+    <ul><li>Ship the <b>hat engine</b> with a <a href="#x">docs page</a> today</li></ul>
+    <p>Plain paragraph</p>
+    <table><tr><td>Alpha</td><td>Beta</td><td>Gamma</td></tr></table>
+    <button type="button">Press go</button>
+    <pre>one line
+two line</pre></div>`);
+  const scan = scanHatLines();
+  const texts = scan.lines.map((line) => line.text);
+  scan.release();
+  expect(texts).toEqual([
+    "Ship the hat engine with a docs page today",
+    "Plain paragraph",
+    "Alpha Beta Gamma",
+    "Press go",
+    "one line",
+    "two line",
+  ]);
+});
+
+test("a character of a joined line is found in the piece that holds it, so a hat after a bold word still sits on its own word", () => {
+  mount(`<p style="font:16px monospace">Ship the <b>hat engine</b> with <a href="#x">docs</a></p>`);
+  const scan = scanHatLines();
+  const [line] = scan.lines;
+  scan.release();
+  const at = (word: string) => pointIn(line as never, (line?.text ?? "").indexOf(word), "start");
+  expect(at("Ship")?.node.data).toBe("Ship the ");
+  expect(at("engine")?.node.data).toBe("hat engine");
+  expect(at("engine")?.offset).toBe(4);
+  expect(at("docs")?.element.localName).toBe("a");
+  expect(pointIn(line as never, (line?.text ?? "").length, "end")?.element.localName).toBe("a");
+});
+
+test("a button inside a paragraph splits it into two lines that each keep their own hat identity", () => {
+  mount(
+    `<div style="font:16px monospace"><p>Press <button type="button">Go</button> now</p></div>`,
+  );
+  const scan = scanHatLines();
+  const lines = scan.lines;
+  scan.release();
+  const press = lines.find((line) => line.text.trim() === "Press");
+  const now = lines.find((line) => line.text.trim() === "now");
+  expect(press && now).toBeTruthy();
+  expect(press?.owner).not.toBe(now?.owner);
+});
+
+test("a line break between two words is a space, never one glued word", () => {
+  mount(`<p style="font:16px monospace">one<br>two</p>`);
+  const scan = scanHatLines();
+  const texts = scan.lines.map((line) => line.text);
+  scan.release();
+  expect(texts).toEqual(["one two"]);
+});
+
+test("words inside a closed details wear no hat, and its summary does", () => {
+  mount(
+    `<details style="font:16px monospace"><summary>Summary</summary><p>hidden words</p></details>`,
+  );
+  const scan = scanHatLines();
+  const texts = scan.lines.map((line) => line.text);
+  scan.release();
+  expect(texts).toEqual(["Summary"]);
+});
+
+test("bare words inside a closed details wear no hat", () => {
+  mount(`<details style="font:16px monospace"><summary>Summary</summary>plain words</details>`);
+  const scan = scanHatLines();
+  const texts = scan.lines.map((line) => line.text);
+  scan.release();
+  expect(texts).toEqual(["Summary"]);
+});
+
+test("a link scrolled out of a showing paragraph leaves the words after it where they were", () => {
+  mount(
+    `<div id="box" style="font:16px/20px monospace;width:200px;height:40px;overflow:auto"><p style="margin:0;width:200px"><a href="#x">first link text here</a> and then the rest of the paragraph</p></div>`,
+  );
+  const first = scanHatLines();
+  const whole = first.lines.map((line) => line.text);
+  first.release();
+  (document.getElementById("box") as HTMLElement).scrollTop = 20;
+  const next = scanHatLines();
+  const after = next.lines.map((line) => line.text);
+  next.release();
+  expect(after).toEqual(whole);
+  expect(whole.join(" ")).toContain("first link text here and then");
 });

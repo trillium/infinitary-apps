@@ -509,6 +509,8 @@ export class CrewmateCommands {
         );
       }
       this.core.stopped.delete(taskId);
+      // A fresh browser takes the sites its last one could use: the same rule applies to them.
+      await this.core.grants.holdTrained(taskId, browser);
       fresh = why
         ? browser.saved.size > 0
           ? // i18n-exempt: the crewmate's tool answer, served only to a model
@@ -780,10 +782,7 @@ export class CrewmateCommands {
     const bound = new Promise<never>((_, reject) => {
       cancel = this.core.timer(TASK_BROWSER_COMMAND_MS, () => reject(new BoundExceeded()));
     });
-    const work = (async () => {
-      await this.core.grants.holdTrained(taskId, browser);
-      return run();
-    })();
+    const work = run();
     // A command past its bound may still settle; its outcome has no one left to tell.
     work.catch(() => undefined);
     try {

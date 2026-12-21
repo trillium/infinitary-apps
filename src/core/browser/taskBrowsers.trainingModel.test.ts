@@ -75,7 +75,7 @@ it("gives a task on a model that trains the site only on the captain's click, an
   expect(lastPage(h).opened.kept).toBe(true);
 });
 
-it("takes back a site a browser got by the rule once its task moves to a model that trains, and gives it again after it moves off", async () => {
+it("takes back a site a browser got by the rule once its task moves to a model that trains, before even its page list, and gives it again after it moves off", async () => {
   const training = new Set<string>();
   const h = mailKept(training);
   const browser = h.browsers.forTask("t1");
@@ -83,17 +83,32 @@ it("takes back a site a browser got by the rule once its task moves to a model t
   expect((await browser.navigate({ url: MAIL })).text).toContain(RULE_USED);
   const signedIn = lastPage(h);
   expect(signedIn.opened.kept).toBe(true);
+  signedIn.pageTitle = "Inbox (3) - someone@example.com";
 
   // Its crewmate moves to a model that trains; the browser stays open in the kept profile.
   training.add("t1");
-  const look = await browser.inspect({});
+  const list = await browser.pages();
+  expect(list.text).not.toContain("someone@example.com");
   expect(lastPage(h)).not.toBe(signedIn);
   expect(lastPage(h).opened.kept).toBeUndefined();
-  expect(look.text).toContain("This task may not use the captain's sign-ins at mail.example.com");
-  await browser.navigate({ url: MAIL });
+  const again = await browser.navigate({ url: MAIL });
+  expect(again.text).toContain("This task may not use the captain's sign-ins at mail.example.com");
   expect(lastPage(h).opened.kept).toBeUndefined();
 
   training.delete("t1");
   expect((await browser.navigate({ url: MAIL })).text).toContain(RULE_USED);
   expect(lastPage(h).opened.kept).toBe(true);
+});
+
+it("gives a fresh browser none of the sites its last one got by the rule while its task runs on a model that trains", async () => {
+  const training = new Set<string>();
+  const h = mailKept(training);
+  const browser = h.browsers.forTask("t1");
+
+  expect((await browser.navigate({ url: MAIL })).text).toContain(RULE_USED);
+  await browser.close();
+  training.add("t1");
+  const fresh = await browser.navigate({ url: MAIL });
+  expect(lastPage(h).opened.kept).toBeUndefined();
+  expect(fresh.text).not.toContain(RULE_USED);
 });

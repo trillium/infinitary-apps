@@ -279,8 +279,8 @@ export class SavedSignInGrants {
    * browser keeps only the signed-in sites the captain's own click gave it
    * (docs/task-browser.md, "Signed-in sites"): one it got by a site's rule,
    * or carried over from an earlier browser, goes before the crewmate's
-   * command runs, and a kept page no site left allows reopens out of the
-   * kept profile. Its rule may apply again once the task runs on another model.
+   * command reads anything of the browser (`TaskBrowsers.forTask`), and a
+   * kept page no site left allows reopens out of the kept profile. Its rule may apply again once the task runs on another model.
    */
   async holdTrained(taskId: string, browser: Browser): Promise<void> {
     if (browser.saved.size === 0 || this.core.options.training?.(taskId) !== true) return;

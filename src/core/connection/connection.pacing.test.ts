@@ -1,9 +1,5 @@
 import { once } from "node:events";
-import {
-  createServer as createPlainServer,
-  connect as plainConnect,
-  type Socket,
-} from "node:net";
+import { createServer as createPlainServer, connect as plainConnect, type Socket } from "node:net";
 import { Readable, Writable } from "node:stream";
 import { cardSchema } from "@shared/cards";
 import { FETCH_SOURCE_PATH } from "@shared/connection";
@@ -59,8 +55,7 @@ async function slowLink(home: string, bytesPerSec: number) {
   server.listen(0, "127.0.0.1");
   await once(server, "listening");
   const address = server.address();
-  if (!address || typeof address === "string")
-    throw new Error("The slow link did not listen");
+  if (!address || typeof address === "string") throw new Error("The slow link did not listen");
   return {
     dial: { target: { address: `127.0.0.1:${address.port}` }, relay: null },
     close: async () => {
@@ -73,8 +68,7 @@ async function slowLink(home: string, bytesPerSec: number) {
 
 /** A card whose body is about `bytes` long, as a long-running computer's grown record holds. */
 function heavyCard(bytes: number) {
-  const line =
-    "<p>The harbour log kept every tide, mooring and pilot boat of the season.</p>";
+  const line = "<p>The harbour log kept every tide, mooring and pilot boat of the season.</p>";
   return cardSchema.parse({
     id: "card-harbour-log",
     title: "The season's harbour log",
@@ -116,17 +110,13 @@ describe("pacing and liveness", () => {
       const push = await Promise.race([
         device.push((received) => received.channel === "inf:cards"),
         device.closed.then((code) => {
-          throw new Error(
-            `The home cut the device (${code}) before the push arrived`,
-          );
+          throw new Error(`The home cut the device (${code}) before the push arrived`);
         }),
       ]);
       const [received] = push.payload as { id: string; body: string }[];
       expect(received?.id).toBe(card.id);
       expect(received?.body).toBe(card.body);
-      expect(heard).toEqual([
-        { deviceId: grant.deviceId, contact: "in-reach" },
-      ]);
+      expect(heard).toEqual([{ deviceId: grant.deviceId, contact: "in-reach" }]);
       await device.close();
     } finally {
       await link.close();
@@ -144,30 +134,21 @@ describe("pacing and liveness", () => {
     });
     // INF-3042: current peers need no retired name; older views still negotiate it.
     const reads = await connectClient(await at.join());
-    const named = await connectClient(
-      await at.join("view", "Named older view"),
-      {
-        protocolVersion: "14.0.0",
-        changes: [FRAME_PARTS],
-      },
-    );
+    const named = await connectClient(await at.join("view", "Named older view"), {
+      protocolVersion: "14.0.0",
+      changes: [FRAME_PARTS],
+    });
     const older = await connectClient(await at.join("view", "Older Mac"), {
       protocolVersion: "14.0.0",
     });
-    const [readsBefore, namedBefore, olderBefore] = [
-      reads.joined,
-      named.joined,
-      older.joined,
-    ];
+    const [readsBefore, namedBefore, olderBefore] = [reads.joined, named.joined, older.joined];
     const card = heavyCard(96 * 1024);
     at.events.emit("inf:cards", [card]);
     for (const device of [reads, named, older]) {
       const push = await Promise.race([
         device.push((received) => received.channel === "inf:cards"),
         device.closed.then((code) => {
-          throw new Error(
-            `The home cut the device (${code}) before the push arrived`,
-          );
+          throw new Error(`The home cut the device (${code}) before the push arrived`);
         }),
       ]);
       const [received] = push.payload as { id: string; body: string }[];
@@ -189,8 +170,7 @@ describe("pacing and liveness", () => {
     let reads = 0;
     const core = standInCore();
     const dispatch = (async (channel, args, actor) => {
-      if (channel !== "inf:cards:list")
-        return core.dispatch(channel, args, actor);
+      if (channel !== "inf:cards:list") return core.dispatch(channel, args, actor);
       reads++;
       return reads === 1 ? [long] : [];
     }) as CoreDispatch;
@@ -203,9 +183,7 @@ describe("pacing and liveness", () => {
       const device = await connectClient(grant, { dial: link.dial });
       const arrived: string[] = [];
       at.events.emit("inf:cards", [heavyCard(96 * 1024)]);
-      const pushed = device.push(
-        (received) => received.channel === "inf:cards",
-      );
+      const pushed = device.push((received) => received.channel === "inf:cards");
       const longRead = device.invoke("inf:cards:list", []).then((cards) => {
         arrived.push(`read of ${cards.length} card`);
       });
@@ -214,11 +192,7 @@ describe("pacing and liveness", () => {
       });
       await pushed.then(() => arrived.push("card list pushed"));
       await Promise.all([longRead, shortRead]);
-      expect(arrived).toEqual([
-        "card list pushed",
-        "read of 0 cards",
-        "read of 1 card",
-      ]);
+      expect(arrived).toEqual(["card list pushed", "read of 0 cards", "read of 1 card"]);
       await device.close();
     } finally {
       await link.close();
@@ -230,8 +204,7 @@ describe("pacing and liveness", () => {
   it("answers a card change behind queued card pushes and another change ahead of them", async () => {
     const core = standInCore();
     const dispatch = (async (channel, args, actor) => {
-      if (channel === "inf:cards:act" || channel === "inf:task:abort")
-        return { ok: true };
+      if (channel === "inf:cards:act" || channel === "inf:task:abort") return { ok: true };
       return core.dispatch(channel, args, actor);
     }) as CoreDispatch;
     const at = await home({ dispatch, heartbeatMs: 1_000, pieceBytes: 1024 });
@@ -239,8 +212,7 @@ describe("pacing and liveness", () => {
     const link = await slowLink(at.at, 256 * 1024);
     try {
       const device = await connectClient(grant, { dial: link.dial });
-      const lists = () =>
-        device.pushes.filter((p) => p.channel === "inf:cards").length;
+      const lists = () => device.pushes.filter((p) => p.channel === "inf:cards").length;
       // The first list is being sent when the second waits behind it, not begun.
       at.events.emit("inf:cards", [heavyCard(96 * 1024)]);
       at.events.emit("inf:cards", [heavyCard(96 * 1024)]);
@@ -268,9 +240,7 @@ describe("pacing and liveness", () => {
     const frozen = await pausedDevice(grant);
     await expect.poll(() => heard.at(-1)?.contact).toBe("in-reach");
     at.events.emit("inf:cards", [heavyCard(96 * 1024)]);
-    await expect
-      .poll(() => heard.at(-1)?.contact, { timeout: 2_000 })
-      .toBe("gone");
+    await expect.poll(() => heard.at(-1)?.contact, { timeout: 2_000 }).toBe("gone");
     frozen.ws.resume();
     await frozen.closed;
   });
@@ -300,12 +270,9 @@ describe("this home's source, for a computer it asks to build it", () => {
         done();
       },
     });
-    return fetchFromHome(
-      grant,
-      sink,
-      {},
-      { path: FETCH_SOURCE_PATH, body: { commit } },
-    ).then(() => Buffer.concat(came));
+    return fetchFromHome(grant, sink, {}, { path: FETCH_SOURCE_PATH, body: { commit } }).then(() =>
+      Buffer.concat(came),
+    );
   };
 
   it("sends a computer that runs work the commit this home runs, counted as it is sent", async () => {
@@ -314,9 +281,7 @@ describe("this home's source, for a computer it asks to build it", () => {
     at.connection.onAppSent((_deviceId, bytes) => sent.push(bytes));
     const grant = await at.join("work", "Mac mini");
     expect(await fetchSource(grant, COMMIT)).toEqual(archive);
-    expect(sent.reduce((total, bytes) => total + bytes, 0)).toBe(
-      archive.length,
-    );
+    expect(sent.reduce((total, bytes) => total + bytes, 0)).toBe(archive.length);
   });
 
   it("refuses another commit, a home that runs no source, and a device that runs no work", async () => {
@@ -330,9 +295,7 @@ describe("this home's source, for a computer it asks to build it", () => {
       refused: "unknown",
     });
     const plain = await home();
-    await expect(
-      fetchSource(await plain.join("work", "Mac mini"), COMMIT),
-    ).rejects.toMatchObject({
+    await expect(fetchSource(await plain.join("work", "Mac mini"), COMMIT)).rejects.toMatchObject({
       refused: "none",
     });
   });

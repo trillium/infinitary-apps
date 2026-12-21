@@ -1,6 +1,7 @@
 import { type CodeLanguageId, codeLanguageOf } from "@shared/codeLanguages";
-import { HAT_SCAN_LIMIT } from "@shared/hats";
+import { type EmptyBoxKind, HAT_SCAN_LIMIT, type NoHintBox } from "@shared/hats";
 import { CONTROLS } from "./doorPress";
+import { emptyBoxLabel, firstWord, isEntryBox, isSecretBox } from "./emptyBoxes";
 
 /**
  * The window's text as a Cursorless document (docs/hats.md, "What wears a
@@ -46,6 +47,20 @@ export type HatCode = {
   language: CodeLanguageId;
 };
 
+/**
+ * What an empty text box's line is: its hint, its name or its tag
+ * (docs/hats.md, "Empty boxes"). The line's words are never the box's text:
+ * they name the box, and the hat's token is the box's empty spot.
+ */
+export type EmptyBoxLine = {
+  kind: EmptyBoxKind;
+  /** A secret box, read for nothing but its cursor: it is never read, copied or written. */
+  secret: boolean;
+  /** The width the label may fill, and its line's height, for the overlay to draw a name or tag in the box. */
+  width: number;
+  height: number;
+};
+
 export type HatLine = {
   text: string;
   /** The preformatted block of code the line is a line of, when its language is one the window parses. */
@@ -66,6 +81,8 @@ export type HatLine = {
   shown: { from: number; to: number } | null;
   top: number;
   left: number;
+  /** Set when the line names an empty text box instead of holding words. */
+  empty?: EmptyBoxLine;
 };
 
 export type HatScan = {
@@ -257,7 +274,11 @@ export function fieldSight(field: Field): DOMRect {
  * words. It sits as far up and to the side as the box is scrolled, so a
  * character's rectangle in it is where the box draws that character.
  */
-export function mirrorOf(field: HTMLTextAreaElement | HTMLInputElement): HTMLDivElement {
+export function mirrorOf(
+  field: HTMLTextAreaElement | HTMLInputElement,
+  /** The words to lay out, which a secret box's value never is. */
+  text?: string,
+): HTMLDivElement {
   const style = getComputedStyle(field);
   const rect = field.getBoundingClientRect();
   const mirror = document.createElement("div");
@@ -296,7 +317,7 @@ export function mirrorOf(field: HTMLTextAreaElement | HTMLInputElement): HTMLDiv
   mirror.style.whiteSpace = field instanceof HTMLTextAreaElement ? "pre-wrap" : "pre";
   mirror.style.overflowWrap = "break-word";
   mirror.setAttribute("data-hats-mirror", "");
-  mirror.textContent = field.value;
+  mirror.textContent = text ?? field.value;
   return mirror;
 }
 
@@ -490,8 +511,80 @@ function addLines(out: HatLine[], range: Range, run: Run, owner: (start: number)
   }
 }
 
+/**
+ * The line that names an empty text box: its hint, or what the answer to
+ * `noHintBox` says, laid out in the box as the browser draws a hint. The box's
+ * own value is never read, so a secret box is measured the same way.
+ */
+function emptyBoxLine(
+  range: Range,
+  field: Field,
+  secret: boolean,
+  noHint: NoHintBox,
+): { line: HatLine; mirror: HTMLElement } | null {
+  const label = emptyBoxLabel(field, noHint);
+  if (!label) return null;
+  const mirror = mirrorOf(field, label.text);
+  document.body.append(mirror);
+  const rect = field.getBoundingClientRect();
+  const piece: HatSegment = {
+    node: mirror.firstChild as Text,
+    at: 0,
+    from: 0,
+    to: label.text.length,
+    element: field,
+    clip: rect,
+  };
+  const measured = measureLine(range, [piece], 0);
+  const word = firstWord(label.text);
+  if (
+    !measured ||
+    !word ||
+    !hitsWord(
+      field,
+      measured.first.left + measured.first.width / 2,
+      measured.first.top + measured.first.height / 2,
+    )
+  ) {
+    mirror.remove();
+    return null;
+  }
+  const style = getComputedStyle(field);
+  const inner =
+    field.clientWidth -
+    Number.parseFloat(style.paddingLeft) -
+    Number.parseFloat(style.paddingRight);
+  return {
+    mirror,
+    line: {
+      text: label.text,
+      owner: field,
+      ownerText: "",
+      ownerBase: 0,
+      segments: [piece],
+      field,
+      inFrame: null,
+      fontPx: Number.parseFloat(style.fontSize) || 14,
+      shown: { from: 0, to: word.length },
+      top: measured.first.top,
+      left: measured.first.left,
+      yShift: 0,
+      empty: {
+        kind: label.kind,
+        secret,
+        width: Number.isFinite(inner) ? Math.max(inner, 0) : rect.width,
+        height: measured.first.height,
+      },
+    },
+  };
+}
+
 /** Every line of text in the window, in reading order, with the text boxes' own values. */
-export function scanHatLines(root: HTMLElement = document.body): HatScan {
+export function scanHatLines(
+  root: HTMLElement = document.body,
+  /** What a box with no hint shows (`noHintBox`, docs/hats.md, "Empty boxes"). */
+  noHint: NoHintBox = "name",
+): HatScan {
   const out: HatLine[] = [];
   const mirrors: HTMLElement[] = [];
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
@@ -521,6 +614,7 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
   const inline = new Map<Element, boolean>();
   const inView = new Map<Element, boolean>();
   const runs: Run[] = [];
+  const empties: { field: Field; secret: boolean }[] = [];
   const unitRuns = new Map<Element, number>();
   let run: Run | null = null;
   let counted = 0;
@@ -529,12 +623,18 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
       if (run) run.text += run.pre ? "\n" : " ";
       continue;
     }
-    if (
-      node instanceof HTMLTextAreaElement ||
-      (node instanceof HTMLInputElement && node.type === "text")
-    ) {
+    if (node instanceof HTMLTextAreaElement || node instanceof HTMLInputElement) {
       run = null;
-      if (!node.value || !visibleBox(node.getBoundingClientRect()) || !seen(node, shown)) continue;
+      if (!isEntryBox(node) || !visibleBox(node.getBoundingClientRect()) || !seen(node, shown))
+        continue;
+      // A secret box is never read, so it wears the empty box's hat whatever it holds.
+      const secret = isSecretBox(node);
+      if (secret || !node.value) {
+        empties.push({ field: node, secret });
+        counted += 1;
+        continue;
+      }
+      if (node instanceof HTMLInputElement && node.type !== "text") continue;
       const mirror = mirrorOf(node);
       document.body.append(mirror);
       mirrors.push(mirror);
@@ -610,6 +710,13 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
     addLines(out, range, one, (start) =>
       ownerOf(one.unit, one.index * 10_000_000 + (one.pre ? start : 0)),
     );
+  for (const { field, secret } of empties) {
+    if (out.length >= HAT_SCAN_LIMIT) break;
+    const line = emptyBoxLine(range, field, secret, noHint);
+    if (!line) continue;
+    mirrors.push(line.mirror);
+    out.push(line.line);
+  }
   out.sort((left, right) => left.top - right.top || left.left - right.left);
   return {
     lines: out,

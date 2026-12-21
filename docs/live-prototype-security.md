@@ -527,4 +527,5 @@ The page's own spacing that a drawing keeps goes into that sheet's rules as prop
 A `hats-lines` line may also carry the block of code it is in and a language id the bridge looks up in a fixed list; a forged id reaches only which grammar reads those words in the window.
 A `take` over several lines asks the page to select between two of its own lines, and the page refuses an end that moved, or two ends that are not both in one block of code or both in none.
 An edit goes only into a text box the page shows, through the box's own edit commands, so the page sees it as typing; it never reaches a secret, read-only or disabled box.
+An empty text box, a secret one included, is a line of its own that carries its hint or name and flags (`empty`, `secret`), never its value; the only acts on it are `take`, `caret` and `scroll`, and `edit` refuses for a secret, read-only or disabled box.
 The messages add no frame permission, network access or host action declaration; sandbox tokens and CSP sources stay unchanged, and the bridge hash is repinned with its script.

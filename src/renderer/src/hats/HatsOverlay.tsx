@@ -173,7 +173,7 @@ export function HatsOverlay() {
         focused && focused.width > 0
           ? { x: focused.left + focused.width / 2, y: focused.top + focused.height / 2 }
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-      const scan = scanHatLines();
+      const scan = scanHatLines(document.body, view.settings.noHintBox);
       try {
         return placeAllHats(
           [...scan.lines, ...framed].sort(
@@ -206,7 +206,7 @@ export function HatsOverlay() {
       // wait reads the draft's words where they end up.
       if (moved) await Promise.resolve();
       if (stopped) return;
-      const pages = hasFramePages() ? readFrameLines(spacing.current?.leading() ?? null) : null;
+      const pages = hasFramePages() ? readFrameLines(spacing.current?.leading() ?? null, view.settings.noHintBox) : null;
       // The pages' last hats stay drawn and allocated until they answer, so a card's hat neither blinks nor changes letter; a closed card's go at once.
       showKept();
       if (!pages) {
@@ -425,6 +425,26 @@ export function HatsOverlay() {
   const { sizeAdjustment, verticalOffset } = view.settings;
   return (
     <div className="hats-overlay" data-hats-overlay="" aria-hidden={taking ? undefined : true}>
+      {hats.map((hat) => {
+        const empty = hat.line.empty;
+        if (!empty || empty.kind === "hint") return null;
+        return (
+          <span
+            key={`label-${hat.id}`}
+            className="hats-label"
+            data-hats-label={empty.kind}
+            style={{
+              left: hat.line.left,
+              top: hat.line.top,
+              maxWidth: empty.width || undefined,
+              fontSize: hat.line.fontPx,
+              lineHeight: `${empty.height}px`,
+            }}
+          >
+            {hat.line.text}
+          </span>
+        );
+      })}
       {hats.map((hat) => {
         const style = parseHatStyle(hat.style);
         const size = hatSize(hat.fontPx * HAT_FONT_SHARE, sizeAdjustment);

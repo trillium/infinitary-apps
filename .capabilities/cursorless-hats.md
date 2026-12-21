@@ -38,3 +38,5 @@ Hats rank from the text box that holds focus while it shows text, as Cursorless 
 Cursorless's actions also run Infinitary's: follow, scout all, reference, define, type deaf, inspect, quick fix, hover, fold and unfold run window commands on the card or task under the hat, comment opens Annotate with the caret in the note box (refused in words where Annotate cannot reach), every action has a command id (`src/shared/uiActions.ts`, checked against the contract by `uiActions.test.ts`), and refusals show in the hat status line (`docs/talon-door.md`, `docs/hats.md`).
 
 In a one-line text box scrolled sideways, the window's or a card's, each hat, flash and highlight sits on the word it names, since the hidden copy that measures a box's words is placed as the box is scrolled (`tests/browser/hats-sideways-box.test.ts`).
+
+Each visible empty text box wears one hat that names the box itself (hint, name or tag by `noHintBox`), so take puts the cursor in it, in the window and in cards; bring writes a message box, or every box but a secret one under `hatWrites`.

@@ -144635,6 +144635,23 @@
             "type": "integer",
             "minimum": -100,
             "maximum": 100
+          },
+          "noHintBox": {
+            "default": "name",
+            "type": "string",
+            "enum": [
+              "name",
+              "tag",
+              "bare"
+            ]
+          },
+          "hatWrites": {
+            "default": "message-boxes",
+            "type": "string",
+            "enum": [
+              "message-boxes",
+              "every-box"
+            ]
           }
         },
         "required": [
@@ -144643,7 +144660,9 @@
           "colors",
           "shapes",
           "sizeAdjustment",
-          "verticalOffset"
+          "verticalOffset",
+          "noHintBox",
+          "hatWrites"
         ]
       }
     },
@@ -144761,6 +144780,23 @@
                 "type": "integer",
                 "minimum": -100,
                 "maximum": 100
+              },
+              "noHintBox": {
+                "default": "name",
+                "type": "string",
+                "enum": [
+                  "name",
+                  "tag",
+                  "bare"
+                ]
+              },
+              "hatWrites": {
+                "default": "message-boxes",
+                "type": "string",
+                "enum": [
+                  "message-boxes",
+                  "every-box"
+                ]
               }
             },
             "required": [
@@ -144886,6 +144922,23 @@
             "type": "integer",
             "minimum": -100,
             "maximum": 100
+          },
+          "noHintBox": {
+            "default": "name",
+            "type": "string",
+            "enum": [
+              "name",
+              "tag",
+              "bare"
+            ]
+          },
+          "hatWrites": {
+            "default": "message-boxes",
+            "type": "string",
+            "enum": [
+              "message-boxes",
+              "every-box"
+            ]
           }
         },
         "required": [
@@ -144894,7 +144947,9 @@
           "colors",
           "shapes",
           "sizeAdjustment",
-          "verticalOffset"
+          "verticalOffset",
+          "noHintBox",
+          "hatWrites"
         ]
       }
     },
@@ -202861,6 +202916,23 @@
             "type": "integer",
             "minimum": -100,
             "maximum": 100
+          },
+          "noHintBox": {
+            "default": "name",
+            "type": "string",
+            "enum": [
+              "name",
+              "tag",
+              "bare"
+            ]
+          },
+          "hatWrites": {
+            "default": "message-boxes",
+            "type": "string",
+            "enum": [
+              "message-boxes",
+              "every-box"
+            ]
           }
         },
         "required": [
@@ -202869,7 +202941,9 @@
           "colors",
           "shapes",
           "sizeAdjustment",
-          "verticalOffset"
+          "verticalOffset",
+          "noHintBox",
+          "hatWrites"
         ]
       }
     },

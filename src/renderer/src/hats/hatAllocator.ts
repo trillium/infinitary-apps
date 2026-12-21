@@ -120,6 +120,9 @@ function carried(before: Kept, text: string): Map<number, number> {
   return moved;
 }
 
+/** The hats whose token was a word that only names an empty box, in the allocator's own terms (`nameEmptyBoxes`). */
+const hintHats = new WeakSet<TokenHat>();
+
 /** The text of each box when its hats were last allocated, to find where an edit has since been. */
 let boxTexts = new Map<string, string>();
 
@@ -169,6 +172,9 @@ function carriedOffsets(
   offsets: { start: number; end: number },
   change: ReturnType<typeof differenceOf>,
 ): { start: number; end: number } | null {
+  // An empty box's hat names the box's empty spot, which stays while the box stays empty.
+  if (offsets.start === offsets.end)
+    return change.beforeLength === 0 && change.shift === 0 ? offsets : null;
   const candidates: { start: number; end: number }[] = [];
   if (offsets.end <= change.prefix) candidates.push(offsets);
   if (offsets.start >= change.beforeLength - change.suffix)
@@ -217,6 +223,8 @@ function movedByEdit(old: readonly TokenHat[], boxes: readonly BoxEditor[]): rea
     const change = differenceOf(before, now);
     hats = hats.flatMap((hat) => {
       if (hat.token.editor.id !== box.id) return [hat];
+      // A hint's hat belongs to the box while it is empty; text typed in ends it.
+      if (hintHats.has(hat)) return [];
       const offsets = carriedOffsets(hat.token.offsets, change);
       return offsets ? [{ ...hat, token: { ...hat.token, offsets } }] : [];
     });
@@ -324,6 +332,15 @@ function codeEditorId(block: object): string {
   return id;
 }
 
+/** The first word the engine's tokenizer finds in the words that name a box, or null when it finds none. */
+function firstWordSpan(text: string): { from: number; to: number } | null {
+  const found = tokenize(windowIde, text, "plaintext", (match) => {
+    const from = match.index ?? 0;
+    return { from, to: from + match[0].length, word: match[0] };
+  }).find((one) => /[\p{L}\p{N}]/u.test(one.word));
+  return found ? { from: found.from, to: found.to } : null;
+}
+
 type Field = HTMLTextAreaElement | HTMLInputElement;
 const boxEditors = new WeakMap<Field, BoxEditor>();
 
@@ -335,6 +352,8 @@ const boxEditors = new WeakMap<Field, BoxEditor>();
  * phrase's later commands read the document the earlier ones edited.
  */
 function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): WindowEditors {
+  // An empty box wears one hat, over the first word of what names it.
+  for (const line of lines) if (line.empty) line.shown = firstWordSpan(line.text);
   const round = new Set<object>();
   const readOnly = lines.filter((line) => !line.field);
   const slotted = new Map(readOnly.map((line) => [line, slotFor(line, round)]));
@@ -504,28 +523,70 @@ export function allocateOver(
   const visible = windowIde.visibleTextEditors.filter(
     (editor) => !(editor instanceof BoxEditor && editor.hidden),
   );
-  previous = allocateHats({
-    ide: windowIde,
-    tokenGraphemeSplitter: splitter,
-    enabledHatStyles: hatStyleMap(settings),
-    forceTokenHats: undefined,
-    oldTokenHats: movedWithLines(movedByEdit(previous, editors.boxes), [
-      ...(editors.page ? [editors.page] : []),
-      ...(editors.code ?? []),
-    ]),
-    hatStability: HatStability.balanced,
-    activeTextEditor: editors.nearest,
-    visibleTextEditors: visible,
-    sharedRanking: editors.sharedRanking,
-  });
+  const old = movedWithLines(movedByEdit(previous, editors.boxes), [
+    ...(editors.page ? [editors.page] : []),
+    ...(editors.code ?? []),
+  ]);
+  // The words that name empty boxes are tokens only while the engine allocates over them.
+  exposeNames(editors, true);
+  try {
+    previous = allocateHats({
+      ide: windowIde,
+      tokenGraphemeSplitter: splitter,
+      enabledHatStyles: hatStyleMap(settings),
+      forceTokenHats: undefined,
+      oldTokenHats: old,
+      hatStability: HatStability.balanced,
+      activeTextEditor: editors.nearest,
+      visibleTextEditors: visible,
+      sharedRanking: editors.sharedRanking,
+    });
+  } finally {
+    exposeNames(editors, false);
+  }
   goLive(editors);
+  const named = nameEmptyBoxes(previous);
   remember({
     editors,
-    hats: previous,
+    hats: named,
     texts: new Map(editors.boxes.map((box) => [box.id, box.document.text])),
   });
   redrawHighlights();
-  return previous;
+  return named;
+}
+
+function exposeNames(editors: WindowEditors, on: boolean): void {
+  editors.page?.expose(on);
+  for (const box of editors.boxes) box.expose(on);
+}
+
+/**
+ * A hat over the words that name an empty box is a hat on the box's empty spot
+ * (docs/hats.md, "Empty boxes"): its token is the zero-width range at the start
+ * of the box's document, so a command that takes it puts the cursor there and a
+ * copy of it gives nothing. The allocator keeps the named word as its own token
+ * between rounds, so a hat stays on its letter.
+ */
+function nameEmptyBoxes(hats: readonly TokenHat[]): readonly TokenHat[] {
+  return hats.map((hat) => {
+    const editor = hat.token.editor;
+    const empty =
+      editor instanceof BoxEditor
+        ? editor.emptyLine !== undefined
+        : editor instanceof WindowEditor && editor.isEmptyLine(hat.token.range.start.line);
+    if (!empty) return hat;
+    hintHats.add(hat);
+    const spot = hat.token.range.start;
+    return {
+      ...hat,
+      token: {
+        ...hat.token,
+        text: "",
+        range: new Range(spot, spot),
+        offsets: { start: hat.token.offsets.start, end: hat.token.offsets.start },
+      },
+    };
+  });
 }
 
 /**

@@ -126,6 +126,27 @@ async function untilHat(page: Page, word: string, where: "message" | "button"): 
   return hat;
 }
 
+/** The hat over the empty message box, which names the box itself: its word is empty and it sits on the box's hint. */
+async function hatOnEmptyMessageBox(page: Page): Promise<Found | null> {
+  const found = await page.evaluate(() => {
+    const box = document
+      .querySelector<HTMLElement>("[data-composer-field]")
+      ?.getBoundingClientRect();
+    if (!box) return "";
+    for (const hat of document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat]")) {
+      if (hat.dataset.hatWord !== "") continue;
+      const at = hat.getBoundingClientRect();
+      if (at.left >= box.left && at.right <= box.right && at.top >= box.top - 12)
+        return hat.dataset.hat ?? "";
+    }
+    return "";
+  });
+  const split = found.lastIndexOf("-");
+  return split < 1
+    ? null
+    : { style: found.slice(0, split), char: found.slice(split + 1), word: "" };
+}
+
 const selected = (page: Page) =>
   promptInput(page).evaluate((field) => {
     const input = field as HTMLTextAreaElement;
@@ -265,6 +286,21 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       await pressHat(app, hat);
       await expect(page.locator("[data-hats-status]")).toBeHidden();
       await expect.poll(() => selected(page)).toBe("alpha");
+    });
+
+    await test.step("hat mode takes the empty message box by its hat and puts the cursor in it", async () => {
+      await promptInput(page).fill("");
+      await promptInput(page).evaluate((field) => (field as HTMLTextAreaElement).blur());
+      await expect(promptInput(page)).not.toBeFocused();
+      await runCommand(app, page, ...TAKE);
+      await expect(page.locator("[data-hats-status]")).toBeVisible();
+      await expect.poll(async () => (await hatOnEmptyMessageBox(page))?.char ?? "").not.toBe("");
+      const hat = await hatOnEmptyMessageBox(page);
+      if (!hat) throw new Error("no hat on the empty message box");
+      await pressHat(app, hat);
+      await expect(page.locator("[data-hats-status]")).toBeHidden();
+      await expect(promptInput(page)).toBeFocused();
+      await promptInput(page).fill("alpha beta gamma");
     });
 
     await test.step("copy takes a word onto the clipboard and leaves hat mode", async () => {

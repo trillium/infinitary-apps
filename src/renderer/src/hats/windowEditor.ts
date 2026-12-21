@@ -22,12 +22,14 @@ import {
   Placeholder,
   SnippetParser,
 } from "../cursorless/lib-engine/snippets/vendor/vscodeSnippet/snippetParser";
-import { editMessageBox } from "../design/core/ComposerField";
 import { giveFocusBack } from "../plugins/frames/frameFocus";
 import { cursorCharacter, markCardWords } from "./cardTake";
 import { NOT_IN_WINDOW, ONE_SELECTION_WORDS, refusalOf } from "./cursorlessSupport";
 import { pressControlAround } from "./doorPress";
+import { editAnyBox } from "./editBox";
+import { isEntryBox, isSecretBox } from "./emptyBoxes";
 import { actOnCardLine, type CardActResult, type CardBoxes, measureCardLine } from "./frameActs";
+import { hatsView } from "./hatsState";
 import {
   annotateFrame,
   foldAtTarget,
@@ -56,6 +58,8 @@ export const READ_ONLY_WORDS = () => m.hatsAnswerReadOnly();
 export const MOVED_WORDS = () => m.hatsAnswerMoved();
 export const CARD_PAGE_WORDS = () => m.hatsAnswerCardPage();
 export const NO_CARET_WORDS = () => m.hatsAnswerNoCaret();
+export const BOX_TWO_STEPS_WORDS = () => m.hatsAnswerBoxTwoSteps();
+export const SECRET_BOX_WORDS = () => m.hatsAnswerSecretBox();
 
 /** The card frames a Talon edit of the running command changed, which a focusing selection then returns focus to (the page restores the caret). */
 const cardsEdited = new Set<HTMLIFrameElement>();
@@ -304,6 +308,26 @@ export function isMessageBox(field: Field | null): field is HTMLTextAreaElement 
   return field instanceof HTMLTextAreaElement && field.hasAttribute("data-composer-field");
 }
 
+/**
+ * Whether a command may write in this box (docs/hats.md, "What a hat does").
+ * A message or note box always; any other text box only under the answer
+ * `every-box`; a secret box never. `two-steps` is a refusal that says how the
+ * box is written instead: take its hat, then bring air.
+ */
+export function boxWriteRule(field: Field): "yes" | "secret" | "two-steps" {
+  if (isMessageBox(field)) return "yes";
+  if (isSecretBox(field)) return "secret";
+  return hatsView().settings.hatWrites === "every-box" && isEntryBox(field) ? "yes" : "two-steps";
+}
+
+/** Puts a text box's selection where a command says; a box type with no selection keeps its focus alone. */
+function selectIn(field: Field, start: number, end: number, direction?: "forward" | "backward") {
+  try {
+    field.setSelectionRange(start, end, direction);
+  } catch {
+    // An email or number box has no selection to set.
+  }
+}
 /**
  * A command that moved focus to an element, such as one that opens a card's
  * note box or takes focus to a button, keeps it there. Cursorless puts the old
@@ -597,6 +621,13 @@ abstract class WindowEditorBase implements EditableTextEditor {
 
 /** The read-only text of the page, or of one named block of code in it, as a document whose offsets count through `getText()`, as the engine's searches of the whole text do. */
 export class WindowDocument implements TextDocument {
+  /**
+   * Whether the words that name an empty box show as text. They do only while
+   * hats are allocated, which tokenizes them; a command reads them as no text,
+   * since a hint is never text (docs/hats.md, "Empty boxes").
+   */
+  exposed = false;
+
   readonly uri: URI;
   readonly filename: string;
   readonly eol = "LF" as const;
@@ -633,9 +664,14 @@ export class WindowDocument implements TextDocument {
     return this.lines.length;
   }
 
+  private textOf(index: number): string {
+    const line = this.lines[index];
+    return !line || (line.empty && !this.exposed) ? "" : line.text;
+  }
+
   get range(): Range {
     const last = Math.max(this.lines.length - 1, 0);
-    return new Range(0, 0, last, this.lines[last]?.text.length ?? 0);
+    return new Range(0, 0, last, this.textOf(last).length);
   }
 
   lineAt(lineOrPosition: number | Position): TextLine {
@@ -645,7 +681,7 @@ export class WindowDocument implements TextDocument {
     return new InMemoryTextLine(
       clamped,
       this.starts[clamped] ?? 0,
-      this.lines[clamped]?.text ?? "",
+      this.textOf(clamped),
       last ? undefined : "\n",
     );
   }
@@ -667,10 +703,10 @@ export class WindowDocument implements TextDocument {
   }
 
   getText(range?: Range): string {
-    if (!range) return this.lines.map((line) => line.text).join("\n");
+    if (!range) return this.lines.map((_, index) => this.textOf(index)).join("\n");
     const out: string[] = [];
     for (let at = range.start.line; at <= range.end.line; at++) {
-      const text = this.lines[at]?.text ?? "";
+      const text = this.textOf(at);
       out.push(
         text.slice(
           at === range.start.line ? range.start.character : 0,
@@ -716,6 +752,16 @@ export class WindowEditor extends WindowEditorBase {
   }
 
   private live = false;
+
+  /** Shows the words that name empty boxes as text while hats are allocated, and hides them again for a command. */
+  expose(on: boolean): void {
+    this.document.exposed = on;
+  }
+
+  /** Whether a line names an empty text box of a card's page, which has no words of its own. */
+  isEmptyLine(index: number): boolean {
+    return this.lines[index]?.empty !== undefined;
+  }
 
   /**
    * Hats are ranked from a cursor on the line nearest the focused control, so
@@ -781,7 +827,8 @@ export class WindowEditor extends WindowEditorBase {
       }
       if (end.character <= start.character) {
         // A cursor with nothing selected goes into a text box of the card, and has no place in its read-only words.
-        if (framed?.writable)
+        // An empty box's hat names the box itself, so it takes the cursor whatever the box allows.
+        if (framed?.writable || this.cardLine(start.line)?.empty)
           await this.onCardPage(start.line, start.character, start.character, "caret");
         else if (opts?.focusEditor === true) {
           const held = this.cardLine(start.line);
@@ -995,6 +1042,9 @@ export class BoxEditor extends WindowEditorBase {
   private scan: readonly HatLine[] = [];
   private nearest = 0;
   private live = false;
+  /** The box's document with no words in it, and the one that holds its hint while hats are allocated. */
+  private bare: InMemoryTextDocument;
+  private named: InMemoryTextDocument | null = null;
 
   constructor(
     readonly field: Field,
@@ -1007,29 +1057,47 @@ export class BoxEditor extends WindowEditorBase {
       idOfBox.set(field, id);
     }
     this.id = id;
-    this.document = new InMemoryTextDocument(
+    // A secret box's value is never read: it is an empty spot to put a cursor in.
+    this.bare = new InMemoryTextDocument(
       URI.parse(`infinitary://${id}`),
       "plaintext",
-      field.value,
+      isSecretBox(field) ? "" : field.value,
     );
+    this.document = this.bare;
+  }
+
+  /** The line that names this box while it is empty: its hint, name or tag. */
+  get emptyLine(): HatLine | undefined {
+    return this.scan.find((line) => line.empty !== undefined);
+  }
+
+  /** Shows the words that name the box as its text while hats are allocated, and hides them again for a command. */
+  expose(on: boolean): void {
+    this.document = on && this.named ? this.named : this.bare;
   }
 
   /** Whether the box still holds the text this editor's document has. */
   get current(): boolean {
-    return this.field.isConnected && this.field.value === this.document.text;
+    if (!this.field.isConnected) return false;
+    return isSecretBox(this.field) || this.field.value === this.bare.text;
   }
 
   /** The lines of the box that show, and the one nearest where the hats are ranked from. */
   place(scan: readonly HatLine[], nearestBase: number | null): void {
     this.scan = scan;
-    this.nearest = nearestBase === null ? 0 : this.document.positionAt(nearestBase).line;
     this.live = false;
+    const naming = scan.find((line) => line.empty !== undefined);
+    this.named = naming
+      ? new InMemoryTextDocument(URI.parse(`infinitary://${this.id}`), "plaintext", naming.text)
+      : null;
+    this.document = this.bare;
+    this.nearest = nearestBase === null ? 0 : this.bare.positionAt(nearestBase).line;
     this.visibleRanges = scan.length
       ? scan.map((line) => {
-          const at = this.document.positionAt(line.ownerBase).line;
+          const at = this.bare.positionAt(line.ownerBase).line;
           return new Range(at, line.shown?.from ?? 0, at, line.shown?.to ?? 0);
         })
-      : [this.document.range];
+      : [this.bare.range];
   }
 
   goLive(): void {
@@ -1065,7 +1133,17 @@ export class BoxEditor extends WindowEditorBase {
     if (opts?.focusEditor === true || this.field === commandStart) this.field.focus();
     const start = this.document.offsetAt(first.start);
     const end = this.document.offsetAt(first.end);
-    this.field.setSelectionRange(start, end, first.isReversed ? "backward" : "forward");
+    selectIn(this.field, start, end, first.isReversed ? "backward" : "forward");
+  }
+
+  /** `follow` on an empty box's hat puts the cursor in the box, as take does; on a word it presses the control around it. */
+  override async openLink(range: Range): Promise<void> {
+    if (this.emptyLine) {
+      this.field.focus();
+      selectIn(this.field, 0, 0);
+      return;
+    }
+    return super.openLink(range);
   }
 
   /**
@@ -1075,7 +1153,9 @@ export class BoxEditor extends WindowEditorBase {
    */
   async edit(edits: Edit[]): Promise<boolean> {
     if (edits.length === 0) return true;
-    if (!isMessageBox(this.field)) throw new Error(READ_ONLY_WORDS());
+    const rule = boxWriteRule(this.field);
+    if (rule === "secret") throw new Error(SECRET_BOX_WORDS());
+    if (rule === "two-steps") throw new Error(BOX_TWO_STEPS_WORDS());
     if (!this.current) throw new Error(MOVED_WORDS());
     // Before any text changes: one cursor per target cannot be left afterwards.
     if (oneCursorCommand && edits.length > 1) throw new Error(ONE_SELECTION_WORDS());
@@ -1095,8 +1175,8 @@ export class BoxEditor extends WindowEditorBase {
       spans: spans.map(({ start, end, text }) => ({ start, end, length: text.length })),
     });
     for (const span of spans) {
-      box.setSelectionRange(span.start, span.end);
-      if (!editMessageBox(box, span.text)) throw new Error(READ_ONLY_WORDS());
+      selectIn(box, span.start, span.end);
+      if (!editAnyBox(box, span.text)) throw new Error(READ_ONLY_WORDS());
     }
     const changes = this.document.edit(edits);
     this.changed({ document: this.document, contentChanges: changes });
@@ -1134,11 +1214,11 @@ export class BoxEditor extends WindowEditorBase {
     });
     await this.edit(filled.map(({ range, text }) => ({ range, text })));
     const [head] = filled;
-    if (!head || !isMessageBox(this.field)) return;
+    if (!head) return;
     const base = this.document.offsetAt(head.range.start);
     const at = base + (head.cursor?.at ?? head.text.length);
     this.field.focus();
-    this.field.setSelectionRange(at, at + (head.cursor?.length ?? 0));
+    selectIn(this.field, at, at + (head.cursor?.length ?? 0));
   }
 
   protected elementOf(): Element | undefined {
@@ -1151,11 +1231,11 @@ export class BoxEditor extends WindowEditorBase {
 
   /** A box that holds text and shows none of it, because a card covers it or it is scrolled away. */
   get hidden(): boolean {
-    return this.scan.length === 0 && this.document.text !== "";
+    return this.scan.length === 0 && this.bare.text !== "";
   }
 
   rectsOf(range: GeneralizedRange): DOMRect[] {
-    if (!this.current) return [];
+    if (!this.current || isSecretBox(this.field)) return [];
     const mirror = mirrorOf(this.field);
     document.body.append(mirror);
     try {

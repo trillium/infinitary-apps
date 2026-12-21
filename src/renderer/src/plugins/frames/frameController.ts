@@ -39,7 +39,7 @@ import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fet
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
 import type { ReadExecutor } from "../reads/executor";
-import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
+import { FrameHatsAsk, type HatsRead, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
 import { StoreSeen } from "./storeSeen";
@@ -1158,11 +1158,8 @@ export class FrameController {
   }
 
   /** The lines of words the page shows inside `view`, the part of the frame that shows, spaced by `leading` first (docs/hats.md, "Cards and panels"). */
-  hatsRead(
-    view: { left: number; top: number; right: number; bottom: number },
-    leading: number | null,
-  ) {
-    return this.hats.read(this.hatsSend(), view, leading);
+  hatsRead(...ask: HatsRead) {
+    return this.hats.read(this.hatsSend(), ...ask);
   }
 
   /** Sets Line height for hats' spacing on the page's lines, or its own spacing with null, with no read (docs/hats.md). */

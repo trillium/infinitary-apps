@@ -1,3 +1,5 @@
+import type { NoHintBox } from "@shared/hats";
+
 import type { FrameMessage, HostMessage } from "../../../../shared/plugins/bridge";
 
 /** How long the window waits for a page's hat answer; the page is then read as silent. */
@@ -19,6 +21,8 @@ export type HatsSend = (
 ) => void;
 type ActAsk = Omit<Extract<HostMessage, { type: "hats-act" }>, "fm" | "type" | "document">;
 
+export type HatsView = { left: number; top: number; right: number; bottom: number };
+
 /**
  * Take or follow from a hat the phone drew over a card body's own words
  * (docs/hats.md, "On the iPhone"): the word the phone read there and where its
@@ -33,11 +37,6 @@ export type HatResult = "done" | "moved" | "none" | "locked";
  * panels"): each ask waits for the answer of its own kind and sequence number,
  * so a forged or late answer changes nothing else.
  */
-export type HatsView = { left: number; top: number; right: number; bottom: number };
-export type HatsEmpty = "name" | "tag" | "bare";
-/** What a read takes besides the way to send: the part of the frame that shows, and how a box with no hint is named. */
-export type HatsRead = [view: HatsView, leading: number | null, empty?: HatsEmpty];
-
 export class FrameHatsAsk {
   private seq = 0;
   /** The number of the read the page last answered: rectangles kept for a flash or highlight are dropped once the page has read again (`cardRectsNow`). */
@@ -75,12 +74,7 @@ export class FrameHatsAsk {
    * place and act name this read by; the page first sets `leading`, Line
    * height for hats' spacing or null for its own (docs/hats.md).
    */
-  async read(
-    send: HatsSend | undefined,
-    view: HatsView,
-    leading: number | null,
-    empty?: HatsEmpty,
-  ) {
+  async read(send: HatsSend | undefined, view: HatsView, leading: number | null, empty?: NoHintBox) {
     if (!send) return undefined;
     const seq = this.next();
     const answer = await this.ask(seq, "hats-lines", () =>

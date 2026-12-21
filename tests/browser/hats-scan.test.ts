@@ -276,3 +276,13 @@ test("a secret box gets a hat and its value is never read", () => {
   ]);
   expect(reads).toEqual([]);
 });
+
+test("a disabled empty box wears no hat, since it cannot take the cursor", () => {
+  mount(
+    `<input id="off" disabled placeholder="Not now" style="font:16px monospace;width:240px">` +
+      `<input id="on" placeholder="Search here" style="font:16px monospace;width:240px">`,
+  );
+  const scan = scanHatLines();
+  scan.release();
+  expect(scan.lines.map((line) => line.field?.id)).toEqual(["on"]);
+});

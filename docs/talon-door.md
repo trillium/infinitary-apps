@@ -234,8 +234,9 @@ Scout all (`findInWorkspace`) runs the tasks panel's find (`panel:now/find`) wit
 ## Empty boxes
 
 An empty text box wears a hat that names the box (`docs/hats.md`, "Empty boxes"), so "take" with that hat puts the cursor in it, and pre, post and follow do the same.
-Its token is the empty spot at offset 0 of the box's editor, so copy gives nothing and chuck and change refuse in words.
-A bring to the hat writes only in a message, note or card box while `hatWrites` is `message-boxes`, and any other box refuses in words that name the two steps, take its hat, then bring air, which the fallback types; `every-box` writes every text box but a secret one, which is take only.
+Its token is the empty spot at offset 0 of the box's editor, so copy gives nothing and leaves the clipboard alone, and chuck and change remove nothing.
+A bring to the hat writes every text box but a secret one, which is take only, while `hatWrites` is `every-box` (the default); under `message-boxes` it writes only a message, note or card box, and any other box refuses in words that name the two steps, take its hat, then bring air, which the fallback types.
+A box with no hat of its own (a disabled one) is never a cursor command's nearest editor; "follow" on a card's empty box puts the cursor in it, as take does.
 
 ## A command that opens a box
 
@@ -287,8 +288,10 @@ and crown,
 center and bottom putting a word of a long paragraph at the top,
 middle and bottom of its list,
 and an empty box's hat: take puts the cursor in it,
-copy gives nothing,
-bring writes a message box or, under every-box, a plain box,
+copy gives nothing and leaves the clipboard alone,
+bring writes a message box or,
+under the default every-box,
+a plain box,
 a secret box refuses,
 and the refusal names take then bring air.
 `tests/browser/cursorless-action-map.test.ts` runs comment on a card's word, on a range across lines, on the whole card, on the current selection, a second comment while a note box is open, and where Annotate cannot reach, fold and unfold in both directions, the mapped actions, scout all with its words, hover, the card and task a hat names, a command id on a task and its refusals, and the status line's words through the engine.

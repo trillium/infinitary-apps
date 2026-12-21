@@ -53,11 +53,16 @@ function hatOver(field: FakeField | null, word: string): PlacedHat {
 
 describe("hat actions that write", () => {
   beforeEach(() => {
+    // The refusals below are those of the answer message-boxes; every-box, the default, is tested under the empty box.
+    applyHats({ ...DEFAULT_HATS, hatWrites: "message-boxes" });
     vi.stubGlobal("HTMLTextAreaElement", FakeTextArea);
     vi.stubGlobal("HTMLInputElement", FakeInput);
     vi.stubGlobal("document", { execCommand: () => false });
   });
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    resetHats();
+  });
 
   it("chucks a word and its space in the message box", () => {
     const box = new FakeTextArea("alpha beta", ["data-composer-field"]);
@@ -213,6 +218,7 @@ describe("the hat of an empty box", () => {
   it("brings a word into a plain box only under every-box, and never into a secret one", () => {
     const source = hatOver(null, "word");
     const plain = new FakeInput("", []);
+    applyHats({ ...DEFAULT_HATS, hatWrites: "message-boxes" });
     expect(runHatAction("bring", source, plain as unknown as HTMLInputElement)).toHaveProperty(
       "refused",
     );

@@ -1428,7 +1428,8 @@ export const cardOfferPayloadSchema = z.strictObject({
 export const cardAvailabilityPayloadSchema = z.strictObject({
   state: z.enum(["available", "waiting"]),
   waitingOn: cardAwaitingSchema.optional(),
-  cause: z.enum(["emit", "revise", "put", "close-out", "reply", "answered", "restore"]),
+  // `snooze`: a snoozed card back at its time, never a quiet update (`QuietUpdates`).
+  cause: z.enum(["emit", "revise", "put", "close-out", "reply", "answered", "restore", "snooze"]),
   closeOut: z.enum(["report", "idle", "turn-end", "restart"]).optional(),
   replaces: z.string().optional(),
   lifecycle: z.enum(["started", "reopened", "legacy-initial-snapshot"]).optional(),

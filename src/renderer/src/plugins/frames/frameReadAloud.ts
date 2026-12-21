@@ -2,8 +2,8 @@ import {
   FRAME_BRIDGE_VERSION,
   type FrameMessage,
   type FrameReadLines,
-  type HostMessage,
 } from "@shared/plugins/bridge";
+import type { FramePage } from "./frameFindAsk";
 
 /**
  * Reading a card aloud for one frame (docs/card-authoring.md, "Reading a card
@@ -16,11 +16,7 @@ export class FrameReadAloud {
   private on = false;
 
   constructor(
-    private readonly page: {
-      post(message: HostMessage): void;
-      /** The born document's id; undefined before its `ready` and once the frame is gone. */
-      document(): string | undefined;
-    },
+    private readonly page: FramePage,
     private readonly timeoutMs: number,
   ) {}
 

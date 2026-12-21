@@ -40,7 +40,7 @@ import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fet
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
 import type { ReadExecutor } from "../reads/executor";
-import { FrameFindAsk } from "./frameFindAsk";
+import { FrameFindAsk, type FramePage } from "./frameFindAsk";
 import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { FrameReadAloud } from "./frameReadAloud";
@@ -526,7 +526,7 @@ export class FrameController {
   };
   private readonly hats = new FrameHatsAsk();
   /** Where find's and reading's messages go: the born document, or nowhere before and after it. */
-  private readonly page = {
+  private readonly page: FramePage = {
     post: (message: HostMessage) => this.port.post(message),
     document: () => (this.disposed || !this.ready ? undefined : this.documentId),
   };

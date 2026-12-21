@@ -2,6 +2,12 @@ import { FRAME_BRIDGE_VERSION, type FrameMessage, type HostMessage } from "@shar
 
 type Box = { top: number; height: number };
 
+export type FramePage = {
+  post(message: HostMessage): void;
+  /** The born document's id; undefined before its `ready` and once the frame is gone. */
+  document(): string | undefined;
+};
+
 /**
  * Finding in the shown card for one frame (docs/keyboard.md, "Finding in the
  * shown card"): a read of the words the document shows, and the marks drawn
@@ -19,11 +25,7 @@ export class FrameFindAsk {
   };
 
   constructor(
-    private readonly page: {
-      post(message: HostMessage): void;
-      /** The born document's id; undefined before its `ready` and once the frame is gone. */
-      document(): string | undefined;
-    },
+    private readonly page: FramePage,
     private readonly timeoutMs: number,
   ) {}
 

@@ -20,6 +20,7 @@ import {
   toggleHats,
 } from "../hats/hatsState";
 import { scanHatLines } from "../hats/hatTargets";
+import type { RunWindowCommand } from "../hats/uiActionRun";
 import {
   actionNameOf,
   BoxEditor,
@@ -29,7 +30,6 @@ import {
   editsOfCommand,
   endCommand,
 } from "../hats/windowEditor";
-import type { RunWindowCommand } from "../hats/uiActionRun";
 import { isWebViewPage } from "../webView/webViewPage";
 import { cursorlessEngine, nameHats, setPrePhraseVersion } from "./engineHost";
 

@@ -110,7 +110,8 @@ A press follows the press answer above: "follow" presses any button, a merge inc
 | crown, center, bottom | the word is scrolled to the top, middle or bottom |
 
 A word inside a card's own page cannot close or open that page's sections from the window, so fold and unfold there act on the card's thread.
-The card and task a hat acts on come from the hat's own line: the card whose stage entry holds it, and the task a key in the selected words names, else the one key its line holds, else the card's task. A hat outside a card names no card, and a task action there with no key to read is refused in words.
+The card and task a hat acts on come from the hat's own line: the card whose stage entry holds it, and the task a key in the selected words names, else the one key its line holds, else the card's task.
+A hat outside a card names no card, and a task action there with no key to read is refused in words.
 
 ### Comment is Annotate
 

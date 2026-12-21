@@ -1,5 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import { URI } from "vscode-uri";
+import { projectFocus } from "../app/projectFocus";
 import { InMemoryTextDocument } from "../cursorless/lib-common/ide/inMemoryTextEditor/InMemoryTextDocument";
 import { InMemoryTextLine } from "../cursorless/lib-common/ide/inMemoryTextEditor/InMemoryTextLine";
 import {
@@ -23,7 +24,6 @@ import {
 } from "../cursorless/lib-engine/snippets/vendor/vscodeSnippet/snippetParser";
 import { editMessageBox } from "../design/core/ComposerField";
 import { giveFocusBack } from "../plugins/frames/frameFocus";
-import { projectFocus } from "../app/projectFocus";
 import { pressControlAround } from "./doorPress";
 import { actOnCardLine, type CardBoxes, measureCardLine } from "./frameActs";
 import {

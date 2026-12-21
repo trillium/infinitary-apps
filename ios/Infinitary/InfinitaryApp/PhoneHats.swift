@@ -91,7 +91,7 @@ import UIKit
         }
         let shown = overlay ?? makeOverlay(over: window)
         shown.isHidden = false
-        shown.overrideUserInterfaceStyle = window.overrideUserInterfaceStyle
+        dressOverlay()
         if watch == nil {
             watch = PhoneHatsWatch(window: window, changed: { [weak self] in self?.scanIfChanged() },
                                    touched: { [weak self] in self?.touched() }, settled: { [weak self] in self?.scan() })
@@ -110,6 +110,14 @@ import UIKit
         made.isHidden = false
         overlay = made
         return made
+    }
+
+    /// The hats' window wears the app window's look, its light or dark and its colour theme, so the status line and
+    /// the hats' outline draw in the app's own colours; an appearance changed in the app changes the frame, whose next
+    /// placing dresses it again.
+    private func dressOverlay() {
+        guard let window, let overlay else { return }
+        PhoneWindowLook.Marker.Drawn(of: window).apply(to: overlay)
     }
 
     // MARK: - Reading the frame
@@ -160,6 +168,7 @@ import UIKit
     private func place(_ reading: PhoneHatsReading, engine: PhoneHatsEngine, row: PhoneHatsRow, in window: UIWindow) {
         lines = PhoneHatsBoxes.lines(reading.lines, in: window)
         placings += 1
+        dressOverlay()
         let at = window.phoneFirstResponder().map { $0.convert(CGPoint(x: $0.bounds.midX, y: $0.bounds.midY), to: window) }
             ?? CGPoint(x: window.bounds.midX, y: window.bounds.midY)
         let hats = engine.allocate(lines.map { PhoneHatsLine(text: $0.text, left: $0.frame.minX, top: $0.frame.minY) },
@@ -242,6 +251,7 @@ import UIKit
     private func say(_ words: String?) {
         guard let words, !words.isEmpty else { return }
         notice = words
+        dressOverlay()
         overlay?.isHidden = false
         noticeTask?.cancel()
         noticeTask = Task { [weak self] in

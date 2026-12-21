@@ -86,7 +86,7 @@ A project on Bitbucket or a plain Git host, a task with no project, a failed rea
 An answer is kept for ten minutes and a failed read for one minute.
 The project is read only while such a model is among the available models, so a person without one never sends the read.
 The Models board is the switch: taking these models out of Simple keeps them off open-source work too.
-A task that names one for other work gets a model it may use instead, as with any named model routing cannot give.
+A task that names one for other work waits instead of starting on another model, as any task does whose named model no computer it may run on serves, and the first mate hears it once (`namedModelWaitWake`).
 Such a model takes development work only, never the captain's own data (the captain's answer on its review: "We should be using them for development only, not reading my email").
 A task on one reaches no integration, Gmail and the rest: its call, ask ahead, kept ask and hold's look are refused ([Integrations](integrations.md#models-that-train-on-prompts)).
 Its browser never uses a signed-in site by the site's `Use it without asking` rule, only by the captain's click on its request card, and a site it got by the rule before the move goes before its next command ([Task browser](task-browser.md#signed-in-sites)).

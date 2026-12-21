@@ -8,12 +8,12 @@ import UIKit
     /// Where each message box sits, by the view drawn behind it.
     static let markers = NSHashTable<UIView>.weakObjects()
 
-    /// The text box whose frame holds the point, if any.
+    /// The text box whose frame holds the point, if any; never a secret one, which no action reads or writes.
     static func field(at point: CGPoint, in window: UIWindow) -> (UIView & UITextInput)? {
         var found: (UIView & UITextInput)?
         func walk(_ view: UIView) {
             guard !view.isHidden, view.alpha > 0.01, view.isUserInteractionEnabled else { return }
-            if let input = view as? (UIView & UITextInput), view is UITextView || view is UITextField,
+            if let input = view as? (UIView & UITextInput), view is UITextView || view is UITextField, !holdsSecret(view),
                view.convert(view.bounds, to: window).contains(point) {
                 found = input
             }
@@ -28,7 +28,7 @@ import UIKit
     /// word, so a box the picture shows words in gives its own lines in place of the read ones. A box the picture shows
     /// no words in is covered, scrolled away or blank and gives none, so no hat lands on a sheet over it. The words drawn
     /// in an empty box are its placeholder, which the box does not hold, so they get no hat, as the desktop puts none
-    /// on a placeholder.
+    /// on a placeholder. A box that holds a secret gives no words either, so no hat, copy or bring can reach its text.
     static func lines(_ read: [PhoneHatsReading.Line], in window: UIWindow) -> [PhoneHatsReading.Line] {
         var lines = read
         func walk(_ view: UIView) {
@@ -37,7 +37,7 @@ import UIKit
                 let frame = view.convert(view.bounds, to: window)
                 let inside = { (line: PhoneHatsReading.Line) in frame.contains(CGPoint(x: line.frame.midX, y: line.frame.midY)) }
                 let held = text(of: view) ?? ""
-                if held.isEmpty {
+                if held.isEmpty || holdsSecret(view) {
                     lines.removeAll(where: inside)
                 } else if lines.contains(where: inside), let own = ownLines(of: field, text: held, in: window, visible: frame) {
                     lines.removeAll(where: inside)
@@ -158,6 +158,14 @@ import UIKit
         guard let start = field.position(from: field.beginningOfDocument, offset: range.location),
               let end = field.position(from: start, offset: range.length) else { return }
         field.selectedTextRange = field.textRange(from: start, to: end)
+    }
+
+    /// A password, one-time code or card number box, as the desktop's hats leave such a box alone (docs/hats.md).
+    private static func holdsSecret(_ view: UIView) -> Bool {
+        let field = view as? UITextField, area = view as? UITextView
+        if field?.isSecureTextEntry == true || area?.isSecureTextEntry == true { return true }
+        guard let kind = field?.textContentType ?? area?.textContentType else { return false }
+        return [.password, .newPassword, .oneTimeCode, .creditCardNumber, .creditCardSecurityCode].contains(kind)
     }
 
     private static func text(of field: UIView) -> String? {

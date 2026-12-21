@@ -4,8 +4,7 @@ import { hatTarget, targetElement } from "./hatTarget";
 import { type RunWindowCommand, runCommandOn } from "./uiActionRun";
 
 // i18n-exempt: the answers of a Talon command, read where Talon prints them and in the hat status line
-export const ANNOTATE_UNREACHABLE =
-  "Annotate reaches the words in a card's body, and that text is not in one";
+export const ANNOTATE_UNREACHABLE = "Annotate reaches the words in a card's body, and that text is not in one";
 // i18n-exempt: the answers of a Talon command, read where Talon prints them and in the hat status line
 export const NO_LABEL = "That word has no label to show";
 // i18n-exempt: the answers of a Talon command, read where Talon prints them and in the hat status line

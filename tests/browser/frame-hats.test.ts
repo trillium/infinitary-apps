@@ -199,7 +199,7 @@ test("a take runs over the lines of one block of code, and refuses to run into a
 test("a word of an earlier read is taken while it still reads as it did, and refused once it changed", async () => {
   const host = await mounted(`<p>Alpha beta</p><p id="two">Gamma delta</p>`, "");
   const first = await read(host, 1);
-  await read(host, 2);
+  for (let seq = 2; seq <= 8; seq++) await read(host, seq);
   const at = first.findIndex((line) => line.text === "Alpha beta");
   expect(await act(host, 1, { act: "take", line: at, from: 0, to: 5, word: "Alpha" })).toBe("done");
   const gamma = first.findIndex((line) => line.text === "Gamma delta");

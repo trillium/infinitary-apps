@@ -232587,7 +232587,10 @@ ${FRAME_TAG_SCRIPT}
     rs: "rust"
   };
   const FRAME_HATS_SCRIPT = `
-  var hatsRound = { seq: 0, lines: [] };
+  var hatsRound = { seq: 0, at: 0, lines: [] };
+  var hatsPast = [];
+  // The window keeps a phrase's placement for 30 s while it re-reads the frame on every change beside it, so the reads it may name are kept as long; the count only bounds memory.
+  var HATS_PAST_MS = 30000, HATS_PAST_MAX = 256;
   var hatsIds = new WeakMap();
   var hatsNextId = 1;
   var HATS_REJECT = "script,style,noscript,template,svg,title,select,option,[data-inf-hats-mirror]";
@@ -232843,7 +232846,9 @@ ${FRAME_TAG_SCRIPT}
       });
     });
     mirrors.forEach(function (mirror) { mirror.remove(); });
-    hatsRound = { seq: data.seq, lines: flat };
+    var now = Date.now();
+    hatsPast = hatsPast.concat(hatsRound).filter(function (past) { return now - past.at < HATS_PAST_MS; }).slice(-HATS_PAST_MAX);
+    hatsRound = { seq: data.seq, at: now, lines: flat };
     post({ type: "hats-lines", document: documentId, seq: data.seq, lines: lines, values: values });
   }
   // The rectangles of characters AT to TO of a line, which the window draws a flash or highlight over; none when no end was asked for.
@@ -232930,14 +232935,16 @@ ${FRAME_TAG_SCRIPT}
   }
   function hatsAct(data) {
     if (data.act === "insert") { hatsInsert(data); return; }
-    var line = data.seq === hatsRound.seq && Number.isSafeInteger(data.line) ? hatsRound.lines[data.line] : null;
+    // A spoken phrase names the hats drawn when it began, which an earlier read may hold; each line is still checked live below.
+    var round = data.seq === hatsRound.seq ? hatsRound : hatsPast.filter(function (past) { return past.seq === data.seq; })[0];
+    var line = round && Number.isSafeInteger(data.line) ? round.lines[data.line] : null;
     var reply = function (result) { post({ type: "hats-acted", document: documentId, seq: data.seq, result: result }); };
     if (!line) { reply("moved"); return; }
     var from = data.from, to = data.to, word = typeof data.word === "string" ? data.word : "";
     // A take of one block of code may run on to a later line of the same block; the later line is checked as the first is.
     var tail = null;
     if (data.lineEnd !== undefined) {
-      tail = data.act === "take" && Number.isSafeInteger(data.lineEnd) && data.lineEnd > data.line ? hatsRound.lines[data.lineEnd] : null;
+      tail = data.act === "take" && Number.isSafeInteger(data.lineEnd) && data.lineEnd > data.line ? round.lines[data.lineEnd] : null;
       var endWord = typeof data.endWord === "string" ? data.endWord : "";
       if (!tail || tail.field || line.field || !line.code || !tail.code || tail.code[0] !== line.code[0] || !Number.isSafeInteger(data.endTo) || data.endTo < 1 || data.endTo > tail.text.length || to !== line.text.length || !endWord || tail.text.slice(0, data.endTo) !== endWord || !hatsLive(tail, 0, data.endTo)) { reply("moved"); return; }
     }
@@ -235644,7 +235651,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-HUBd7/ZRFO0Z8cm0D/JYzx/d6uu7R/EdrqqkK++Vq1E=";
+  const FRAME_BRIDGE_SHA256 = "sha256-e1SqK9tErTk1KUMPHMtUsSh33R3h/BG351hzuAmIGG8=";
   const APP_FRAME_SCHEME = "app-frame";
   const FILE_VIEW_KEYS = [
     "Escape",

@@ -314,9 +314,16 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "choice-leaves-at-once",
     title: m.settingsAppearanceChoiceLeavesAtOnce,
   },
+  {
+    section: "appearance",
+    item: "send-opens-conversation",
+    title: m.settingsAppearanceSendOpensConversation,
+  },
   { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
   { section: "subscriptions", item: "recommendation-tool", title: m.settingsRecToolTitle },
   { section: "general", item: "web-view", title: m.settingsGeneralWebView },
+  { section: "general", item: "web-view-keyless", title: m.settingsGeneralWebViewKeyless },
+  { section: "general", item: "build-contents", title: m.settingsBuildContentsTitle },
   // A computer that controls the home draws it too, but only once that home's build has the switch.
   {
     section: "general",

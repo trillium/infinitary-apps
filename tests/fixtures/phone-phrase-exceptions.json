@@ -117,6 +117,29 @@
     {
       "reason": "Apple's build sends no notifications itself: they come through the App Store app, where Android uses Firebase (see the Android delivery entry).",
       "phrases": ["phoneSettingsNotificationsViaStore"]
+    },
+    {
+      "reason": "Read cards aloud ships on iPhone and iPad first; the Android reader is filed as FORK-975 \"Read a card aloud on Android\", so these phrases have no Android counterpart yet.",
+      "phrases": [
+        "phoneReadAloud",
+        "phoneReadChoices",
+        "phoneReadDefault",
+        "phoneReadLines",
+        "phoneReadNext",
+        "phoneReadNone",
+        "phoneReadOff",
+        "phoneReadPrevious",
+        "phoneReadRecommended",
+        "phoneReadSays",
+        "phoneReadSetting",
+        "phoneReadSettingHint",
+        "phoneReadSpeed",
+        "phoneReadStop",
+        "phoneReadWord",
+        "phoneShortcutPhraseRead",
+        "phoneShortcutReadDescription",
+        "phoneShortcutReadTitle"
+      ]
     }
   ],
   "android": [

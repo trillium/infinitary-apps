@@ -5,11 +5,11 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { communicationDir } from "../../src/main/commandServer/commandServerIo";
 import { scratchDir } from "../helpers/scratchDirs";
-import { cardBody } from "./frames";
+import { cardBody, cardBodyElement } from "./frames";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
-import { clickInBody, showCard } from "./stack";
+import { clickInBody, showCard, shownEntry } from "./stack";
 import { focusOn, pressWindowKey } from "./windowKeys";
 
 /**
@@ -108,22 +108,6 @@ async function hatOver(
   const found = await read();
   const split = found.lastIndexOf("-");
   return { style: found.slice(0, split), char: found.slice(split + 1) };
-}
-
-/**
- * Waits until a word of the shown card's own page wears a hat. A command
- * without a phrase snapshot reads the page again and names hats as they are
- * then, so a hat read before the page's first read can move.
- */
-async function cardPageHatted(page: Page, bodyWord: string): Promise<void> {
-  await expect
-    .poll(() =>
-      page.evaluate(
-        (word) => document.querySelectorAll(`[data-hats-overlay] [data-hat-word="${word}"]`).length,
-        bodyWord,
-      ),
-    )
-    .toBeGreaterThan(0);
 }
 
 test("Talon's command client takes a word by its hat, hides the hats and is refused what it may not do", async () => {
@@ -318,8 +302,12 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
 
     await test.step("scout opens the card's find, and bring with the cursor there answers with a fallback", async () => {
       await showCard(page, "Ready to merge");
-      await cardPageHatted(page, "the");
-      const scouted = await hatOver(page, "Merge", page.getByRole("button", { name: "Merge" }));
+      await hatOver(page, "Merge", cardBodyElement(page, "Ready to merge"));
+      const scouted = await hatOver(
+        page,
+        "Merge",
+        shownEntry(page).getByRole("button", { name: "Merge" }),
+      );
       const opened = await ask("cursorless.command", [
         {
           version: 7,
@@ -378,14 +366,18 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       await expect(find).toBeHidden();
     });
 
-    for (const [title, label, id] of [
-      ["Ready to ship", "Approve", "card-door-approve"],
-      ["Ready to merge", "Merge", "card-door-merge"],
+    for (const [title, label, id, bodyWord] of [
+      ["Ready to ship", "Approve", "card-door-approve", "change"],
+      ["Ready to merge", "Merge", "card-door-merge", "Merge"],
     ] as const) {
       await test.step(`follow on a hat over a card's ${label} button presses it`, async () => {
         await showCard(page, title);
-        await cardPageHatted(page, "the");
-        const hat = await hatOver(page, label, page.getByRole("button", { name: label }));
+        await hatOver(page, bodyWord, cardBodyElement(page, title));
+        const hat = await hatOver(
+          page,
+          label,
+          shownEntry(page).getByRole("button", { name: label }),
+        );
         const answer = await ask("cursorless.command", [
           {
             version: 7,
@@ -529,7 +521,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
 
     await test.step("follow link on a word of a card's two-word button presses it", async () => {
       await showCard(page, "Ready to publish");
-      await cardPageHatted(page, "Send");
+      await hatOver(page, "Send", cardBodyElement(page, "Ready to publish"));
       const answer = await ask("cursorless.command", [
         {
           version: 7,
@@ -541,7 +533,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
               await hatOver(
                 page,
                 "changelog",
-                page.getByRole("button", { name: "Publish changelog" }),
+                shownEntry(page).getByRole("button", { name: "Publish changelog" }),
               ),
             ),
           },

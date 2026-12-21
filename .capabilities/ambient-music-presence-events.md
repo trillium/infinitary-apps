@@ -1,7 +1,7 @@
 # Ambient music journey reads presence from events, not the Mac's state
 
 - Status: kept (compared with upstream main 7c2e9e285 only for the presence module; the ambient music feature itself was not compared)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `6c1f39879`
 - Upstream change: none
 - Present in the tree: `src/main/presence.ts` `src/main/presence.test.ts` `tests/e2e/ambient-music.spec.ts` `docs/ambient-music.md` `release-notes/changes/ambient-music-events-presence.json`
 

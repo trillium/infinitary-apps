@@ -2455,8 +2455,8 @@
 "hatsCopyFailed" = "Não foi possível copiar a palavra";
 "hatsModeLine" = "Modo chapéu: %1$@. Digite o caractere sob um chapéu. Para um chapéu colorido ou com forma, segure ⇧ e digite antes a letra da cor ou da forma. Escape sai.";
 "hatsNoHat" = "Nenhum chapéu se chama %1$@";
-"hatsNoTextBox" = "Não há caixa de mensagem para trazer a palavra";
-"hatsNotEditable" = "Chuck e change só funcionam nas caixas de mensagem";
+"hatsNoTextBox" = "Não há caixa de texto para trazer a palavra";
+"hatsNotEditable" = "Chuck e change só funcionam em caixas de texto editáveis, nunca em uma secreta";
 "hatsNothingToFollow" = "Essa palavra não é um link nem um botão";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";

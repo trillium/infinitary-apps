@@ -79,7 +79,7 @@ export const FRAME_HATS_SCRIPT = `
     if (direct) return direct;
     var by = box.getAttribute("aria-labelledby");
     if (by) {
-      var named = by.split(/s+/).map(function (id) { var one = document.getElementById(id); return one ? (one.textContent || "").trim() : ""; }).filter(Boolean).join(" ");
+      var named = by.split(/\\s+/).map(function (id) { var one = document.getElementById(id); return one ? (one.textContent || "").trim() : ""; }).filter(Boolean).join(" ");
       if (named) return named;
     }
     var labels = box.labels ? Array.prototype.slice.call(box.labels) : [];
@@ -304,6 +304,8 @@ export const FRAME_HATS_SCRIPT = `
           // A secret box is never read: its hat is for taking the cursor there, whatever it holds.
           var secret = hatsIsSecret(box);
           if (secret || !box.value) {
+            // A disabled box cannot take focus, so a hat on it would answer done and move nothing.
+            if (box.disabled) continue;
             var named = hatsEmptyName(box, emptyMode);
             if (named) { runs.push({ field: box, text: named.text, pre: true, empty: named.kind, secret: secret }); total++; }
             continue;
@@ -524,7 +526,7 @@ export const FRAME_HATS_SCRIPT = `
       reply("done");
       return;
     }
-    if (data.act !== "take" && data.act !== "caret") { reply("none"); return; }
+    if (data.act !== "take" && data.act !== "caret" && data.act !== "follow") { reply("none"); return; }
     box.focus({ preventScroll: true });
     try { box.setSelectionRange(0, 0); } catch (e) { /* an email or number box has no caret to place */ }
     reply("done");

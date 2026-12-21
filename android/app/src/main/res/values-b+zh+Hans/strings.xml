@@ -2744,8 +2744,8 @@
     <string name="hatsCopyFailed">无法复制这个词</string>
     <string name="hatsModeLine">帽子模式：%1$s。输入帽子下方的字符。带颜色或形状的帽子，先按住 ⇧ 输入其颜色或形状的字母。按 Escape 退出。</string>
     <string name="hatsNoHat">没有名为 %1$s 的帽子</string>
-    <string name="hatsNoTextBox">没有可放入该单词的消息框</string>
-    <string name="hatsNotEditable">chuck 和 change 只能在消息框中使用</string>
+    <string name="hatsNoTextBox">没有可放入该单词的文本框</string>
+    <string name="hatsNotEditable">chuck 和 change 只能在可编辑的文本框中使用，不能用于机密框</string>
     <string name="hatsNothingToFollow">该单词不是链接或按钮</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>

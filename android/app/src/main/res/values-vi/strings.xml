@@ -2744,8 +2744,8 @@
     <string name="hatsCopyFailed">Không sao chép được từ này</string>
     <string name="hatsModeLine">Chế độ mũ: %1$s. Gõ ký tự dưới một chiếc mũ. Với mũ có màu hoặc hình dạng, giữ ⇧ và gõ trước chữ cái của màu hoặc hình dạng đó. Escape để thoát.</string>
     <string name="hatsNoHat">Không có mũ nào tên %1$s</string>
-    <string name="hatsNoTextBox">Không có ô tin nhắn để đưa từ vào</string>
-    <string name="hatsNotEditable">Chuck và change chỉ dùng được trong các ô tin nhắn</string>
+    <string name="hatsNoTextBox">Không có ô văn bản để đưa từ vào</string>
+    <string name="hatsNotEditable">Chuck và change chỉ dùng được trong các ô văn bản có thể sửa, không dùng được trong ô bí mật</string>
     <string name="hatsNothingToFollow">Từ đó không phải liên kết hay nút</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>

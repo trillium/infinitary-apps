@@ -2455,8 +2455,8 @@
 "hatsCopyFailed" = "Das Wort konnte nicht kopiert werden";
 "hatsModeLine" = "Hutmodus: %1$@. Tippe das Zeichen unter einem Hut. Für einen farbigen oder geformten Hut halte zuerst ⇧ und tippe den Buchstaben seiner Farbe oder Form. Escape beendet.";
 "hatsNoHat" = "Kein Hut heißt %1$@";
-"hatsNoTextBox" = "Es gibt kein Nachrichtenfeld, in das das Wort kommen könnte";
-"hatsNotEditable" = "Löschen und Ändern funktionieren nur in den Nachrichtenfeldern";
+"hatsNoTextBox" = "Es gibt kein Textfeld, in das das Wort kommen könnte";
+"hatsNotEditable" = "Löschen und Ändern funktionieren nur in bearbeitbaren Textfeldern, nie in einem geheimen";
 "hatsNothingToFollow" = "Dieses Wort ist kein Link und keine Schaltfläche";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";

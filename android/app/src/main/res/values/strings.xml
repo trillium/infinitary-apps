@@ -2838,8 +2838,8 @@
     <string name="hatsCopyFailed">The word could not be copied</string>
     <string name="hatsModeLine">Hat mode: %1$s. Type the character under a hat. For a colored or shaped hat, hold ⇧ and type its color\'s or shape\'s letter first. Escape leaves.</string>
     <string name="hatsNoHat">No hat is named %1$s</string>
-    <string name="hatsNoTextBox">There is no message box to bring the word into</string>
-    <string name="hatsNotEditable">Chuck and change work only in the message boxes</string>
+    <string name="hatsNoTextBox">There is no text box to bring the word into</string>
+    <string name="hatsNotEditable">Chuck and change work only in text boxes you can edit, never in a secret one</string>
     <string name="hatsNothingToFollow">That word is not a link or a button</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>

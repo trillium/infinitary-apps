@@ -47,7 +47,7 @@ export const NOTHING_TO_FOLLOW = "There is no link or button there to follow";
 export const NOT_AVAILABLE = "That button cannot be pressed right now";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const READ_ONLY_WORDS =
-  "That text is read-only; only the message boxes and the text boxes of cards can be edited";
+  "That text is read-only; only text boxes can be edited, and never a secret one";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const BOX_TWO_STEPS_WORDS =
   "That box is written in two steps: say take and its hat to put the cursor in it, then bring air";

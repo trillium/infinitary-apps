@@ -93,12 +93,14 @@ Hint words are never text, so copy gives nothing, and a hint hat is dropped once
 - `tag` shows a one-letter tag at the box's left edge wearing the hat;
 - `bare` gives that box no hat.
 
-Take, pre, post, follow and hat mode's default key put the cursor at the empty spot; chuck and change have no word to act on and refuse in words.
-A secret, disabled or read-only box gets a hat for take only, and its value is never read.
-`hatWrites` says where bring writes at an empty box's hat (`boxWriteRule` in `windowEditor.ts`):
+Take, pre, post, follow and hat mode's default key put the cursor at the empty spot; chuck and change have no word there, so hat mode refuses them in words and the Talon door removes nothing.
+A secret or read-only box gets a hat for take only, and its value is never read; a disabled box wears none, since it cannot take the cursor.
+`hatWrites` says where any write may reach, spoken or by hat mode: bring, chuck and change (`boxWriteRule` in `windowEditor.ts`):
 
-- `message-boxes` (the default) writes only in a message, note or card box, and refuses any other in words that name the two steps, "take its hat, then bring air";
-- `every-box` widens the message box's own edit (`editAnyBox`) to every text box but secret ones, which stay take only.
+- `every-box` (the default) widens the message box's own edit (`editAnyBox`) to every text box but secret ones, which stay take only;
+- `message-boxes` writes only in a message, note or card box, and refuses any other in words that name the two steps, "take its hat, then bring air".
+
+A row an older build saved without the answer reads as `every-box`.
 
 A card's or panel's box wears the same hat through the bridge ("Cards and panels"), under the same secret rule.
 
@@ -138,12 +140,12 @@ It records the window's keys (`window.infinitary.keyboard.record`), so no key re
    On a layout without Latin letters a letter is the physical key's, as for every key (`docs/keyboard.md`), and a symbol typed with Option or AltGr names the hat over that symbol (`hatKeyOf`).
    For a coloured hat, first hold ⇧ with the colour's letter (`HAT_COLOR_KEYS`), then for a shaped hat ⇧ with the shape's letter (`HAT_SHAPE_KEYS`), then the character.
    The two letter sets never share a letter, and the legend under the status line names each colour and shape that is on.
-2. Hold ⌃ with an action's letter first to change what the hat does (`HAT_ACTION_KEYS`): the default takes the word, ⌃C copies it, ⌃B brings it into the message box that had focus, ⌃P points at it, ⌃O follows it by clicking its link or button, ⌃X chucks it and ⌃G changes it.
+2. Hold ⌃ with an action's letter first to change what the hat does (`HAT_ACTION_KEYS`): the default takes the word, ⌃C copies it, ⌃B brings it into the text box that had focus, ⌃P points at it, ⌃O follows it by clicking its link or button, ⌃X chucks it and ⌃G changes it.
 3. Backspace takes back a key and Escape leaves.
 
-Chuck, change and bring write, so they work only in a message box or text box that can be edited: a field marked `data-composer-field`, which includes the Annotate note box, or a text box inside a card.
-They refuse in words in any other field, in a secret field (a password, one-time code or card-number box), in a read-only or disabled box, in read-only text, or when the word is no longer where its hat was drawn (`runHatAction`).
-The writes go through the message box's own edit (`editMessageBox`), so undo and the field's draft see them as typing.
+Chuck, change and bring write, so they work only in a text box that can be edited: a message box (a field marked `data-composer-field`, which includes the Annotate note box), a text box inside a card, and under `hatWrites` `every-box` any other text box.
+They refuse in words in any other field (every one under `message-boxes`), in a secret field (a password, one-time code or card-number box), in a read-only or disabled box, in read-only text, or when the word is no longer where its hat was drawn (`runHatAction`).
+The writes go through the message box's own edit (`editAnyBox`), so undo and the field's draft see them as typing.
 Copy uses the clipboard helper and says so in the status line when the write is refused.
 A hat with no match, or an action that cannot run, says so in the status line and keeps nothing selected.
 Take and point both select the word, so they read alike.
@@ -166,7 +168,7 @@ The bridge answers `hats-acted` with `done`, `moved` (the page changed since the
 `hats-read` also carries the line height Line height for hats sets, or none, and `hats-space` carries only that, with no sequence number and no answer: the bridge keeps the rule in a constructed style sheet adopted by the document, so it adds no node the page or its own watch sees, and a change of it arms nothing new but says `hats-moved` once a read armed it, since the page's height changes with it.
 Every message carries the document id, each but `hats-space` a sequence number, and the window takes an answer only for the sequence it asked.
 The page keeps each read for 30 seconds after a newer read replaced it, the span the window keeps a phrase's placement beside newer ones, so a spoken phrase that names hats drawn when it began still acts on that read's words while each still reads as it did, and refuses once it changed.
-A secret field is never read, placed or edited, and a card's page cannot learn more than it already shows.
+A secret field is never read or edited, and wears a hat for take only, and a card's page cannot learn more than it already shows.
 `docs/live-prototype-security.md`, "Hats in a card" holds the permissions.
 
 ## Code scopes

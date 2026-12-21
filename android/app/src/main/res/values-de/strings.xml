@@ -2838,8 +2838,8 @@
     <string name="hatsCopyFailed">Das Wort konnte nicht kopiert werden</string>
     <string name="hatsModeLine">Hutmodus: %1$s. Tippe das Zeichen unter einem Hut. Für einen farbigen oder geformten Hut halte zuerst ⇧ und tippe den Buchstaben seiner Farbe oder Form. Escape beendet.</string>
     <string name="hatsNoHat">Kein Hut heißt %1$s</string>
-    <string name="hatsNoTextBox">Es gibt kein Nachrichtenfeld, in das das Wort kommen könnte</string>
-    <string name="hatsNotEditable">Löschen und Ändern funktionieren nur in den Nachrichtenfeldern</string>
+    <string name="hatsNoTextBox">Es gibt kein Textfeld, in das das Wort kommen könnte</string>
+    <string name="hatsNotEditable">Löschen und Ändern funktionieren nur in bearbeitbaren Textfeldern, nie in einem geheimen</string>
     <string name="hatsNothingToFollow">Dieses Wort ist kein Link und keine Schaltfläche</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>

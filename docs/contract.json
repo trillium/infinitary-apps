@@ -144509,7 +144509,7 @@
             ]
           },
           "hatWrites": {
-            "default": "message-boxes",
+            "default": "every-box",
             "type": "string",
             "enum": [
               "message-boxes",
@@ -144654,7 +144654,7 @@
                 ]
               },
               "hatWrites": {
-                "default": "message-boxes",
+                "default": "every-box",
                 "type": "string",
                 "enum": [
                   "message-boxes",
@@ -144796,7 +144796,7 @@
             ]
           },
           "hatWrites": {
-            "default": "message-boxes",
+            "default": "every-box",
             "type": "string",
             "enum": [
               "message-boxes",
@@ -202295,7 +202295,7 @@
             ]
           },
           "hatWrites": {
-            "default": "message-boxes",
+            "default": "every-box",
             "type": "string",
             "enum": [
               "message-boxes",

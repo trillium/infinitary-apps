@@ -8,8 +8,9 @@ extension PhoneJourney {
     /// presses and two screens of tasks (tests/helpers/phoneHats.ts).
     /// Completion: hats sit over the words in frame as the app opens; a scroll keeps the hats of words still in frame and
     /// gives hats to the words it brings in; Settings → Keyboard's switch turns them off and on, on the computer too;
-    /// hat mode's keys take, chuck and change a word in the message box, bring and copy a card's word into it, refuse
-    /// chuck and follow where they cannot act, and follow presses the card's choice; Show or hide hats hides them and
+    /// hat mode's keys take, chuck and change a word in the message box, bring and copy a card's word into it, take a
+    /// word of a card's page and follow its button, refuse chuck and follow where they cannot act, and follow presses the
+    /// card's choice; Show or hide hats hides them and
     /// hat mode then says so; a computer without the row draws none.
     /// Platform: either device's simulator; the probe and its switch exist only in a simulator build of the gate.
     /// Resources: this part's own simulator and test home; no account, sign-in or signing material.
@@ -121,11 +122,13 @@ extension PhoneJourney {
     }
 
     /// A card's words: chuck refuses on words no message box holds, bring writes one into the message box at its caret,
-    /// copy puts one on the clipboard, follow refuses where no button is under the hat and presses the button under a
-    /// hat as a tap would, so the card's choice reaches the computer.
+    /// copy puts one on the clipboard, take selects one of the card's own page for the keyboard's copy, follow presses the
+    /// body's own button, refuses where no button is under the hat and presses the button under a hat as a tap would, so
+    /// the card's choice reaches the computer.
     private func hatsOnTheCard() async throws {
         let card = try await home("hats-card")
         let choice = try XCTUnwrap(card["choice"] as? String)
+        let draft = try XCTUnwrap(card["draft"] as? String)
         XCTAssertTrue(cardHeading("The harbour chart").waitForPresence(timeout: 20), app.debugDescription)
         let input = app.textFields["message-box"]
         try await hatAction("x", on: "chart")
@@ -143,6 +146,20 @@ extension PhoneJourney {
         app.typeKey("v", modifierFlags: .command)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == 'tie the line buoy north'"), object: input, timeout: 10), .completed,
                        "Copy put the card's word on the clipboard: \(input.value ?? "")")
+        // Take selects the word in the card's own page, which then holds focus, so the attached keyboard's copy copies it.
+        try await hatAction(nil, on: "metres")
+        _ = try waitForHats("the card's page took the word") { $0.inCard == 0 }
+        app.typeKey("c", modifierFlags: .command)
+        tapOnPhone(input)
+        app.typeKey(.rightArrow, modifierFlags: .command)
+        input.typeText(" ")
+        app.typeKey("v", modifierFlags: .command)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == 'tie the line buoy north metres'"), object: input, timeout: 10),
+                       .completed, "Take selected the card's word for the copy: \(input.value ?? "")")
+        // The body's own button puts its draft at the start of the message box, pressed through the card's page.
+        try await hatAction("o", on: "Recheck")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == %@", "\(draft) tie the line buoy north metres"), object: input,
+                                             timeout: 10), .completed, "Follow pressed the card body's button: \(input.value ?? "")")
         try await hatAction("o", on: "twenty")
         let nothing = try waitForHats("follow refused with no button under the hat") { $0.notice != nil }
         print("Follow with no button: \(nothing.notice ?? "")")
@@ -221,6 +238,7 @@ extension PhoneJourney {
         let notice: String?
         let lit: Bool
         let placings: Int
+        let inCard: Int
         let hats: [Hat]
     }
 

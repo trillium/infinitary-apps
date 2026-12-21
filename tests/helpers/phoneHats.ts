@@ -8,6 +8,8 @@ import { clearPhoneCards } from "./phoneCrewCards";
 const HATS_CARD = "phone-hats";
 /** The choice follow presses: its label is one word, so the word's hat names the button alone. */
 export const HATS_CARD_CHOICE = { id: "chart", label: "Chart" } as const;
+/** The words the card body's own Recheck button puts at the start of the message box. */
+const HATS_CARD_DRAFT = "Recheck the buoy";
 /** The Cursorless row's change, which a computer from before the row leaves out of its welcome. */
 const HATS_SETTINGS = contractChange("hats-settings");
 
@@ -55,12 +57,13 @@ export function phoneHatsControls(
           card = core.services.supervisor.addFirstmateCard({
             id: HATS_CARD,
             title: "The harbour chart",
-            body: "<p>The north buoy moved twenty metres east.</p>",
+            // The body's own button puts a draft in the message box, which follow presses through the card's page.
+            body: `<p>The north buoy moved twenty metres east.</p><p><button data-inf-draft="${HATS_CARD_DRAFT}">Recheck</button></p>`,
             actions: [HATS_CARD_CHOICE, { id: "later", label: "Ask me later" }],
           });
           core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
           core.services.supervisor.cards.flushBroadcast();
-          return { id: card, choice: HATS_CARD_CHOICE.label };
+          return { id: card, choice: HATS_CARD_CHOICE.label, draft: HATS_CARD_DRAFT };
         }
         case "POST hats-tasks": {
           // Two screens of titles that each end in their own word, so a scroll brings words into frame that the first

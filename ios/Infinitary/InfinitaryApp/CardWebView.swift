@@ -185,6 +185,7 @@ import SwiftUI
         view.onQuestionKey = { [weak self] key, shift in self?.questionKey(key, shift: shift) }
         view.annotates = annotates
         view.onAnnotateSelection = { [weak self] in self?.annotateSelection() }
+        view.onHat = { [weak self] act, point, word in await self?.hat(act, at: point, word: word) }
         view.allowsLinkPreview = false
         view.navigationDelegate = self; view.uiDelegate = self
         view.isOpaque = false; view.backgroundColor = .clear; view.scrollView.backgroundColor = .clear
@@ -430,6 +431,17 @@ import SwiftUI
                                                          in: nil, contentWorld: .page)
         return Self.questionStep(try? PhoneJSON.read(result as Any))
     }
+    /// Take or follow from a hat over the body's own words (docs/hats.md, "On the iPhone"), at the hat's place in the body view's
+    /// points: the page's hats bridge selects the word or presses the control around it, and says `done`, `moved`, `none`
+    /// or `locked`; nil while the body has not drawn. A take gives the body focus, so its selection shows and copies.
+    func hat(_ act: String, at point: CGPoint, word: String) async -> String? {
+        guard drawn, failure == nil, revealed, let view else { return nil }
+        if act == "take" { _ = view.becomeFirstResponder() }
+        let ask: [String: Any] = ["act": act, "x": point.x, "y": point.y, "word": word]
+        let result = try? await view.callAsyncJavaScript("return await window.phoneCard.hat(ask)", arguments: ["ask": ask],
+                                                         in: nil, contentWorld: .page)
+        return result as? String
+    }
     /// A number key or Return that reached the body's view: WebKit gave it no keydown in the body, though the body's frame held
     /// the focus a question step put on a question, so the body's bridge presses it on that question's control itself.
     private func questionKey(_ key: String, shift: Bool) {
@@ -652,6 +664,8 @@ final class CardBodyView: PhoneTypingWebView {
     /// INF-3296's phone piece: selected words in a card that takes notes offer Annotate beside Copy in their menu.
     var annotates = false
     var onAnnotateSelection: (() -> Void)?
+    /// Take or follow from a hat over the body's words, at a place in this view's points (`CardWebHost.hat`).
+    var onHat: (@MainActor (String, CGPoint, String) async -> String?)?
     override func buildMenu(with builder: UIMenuBuilder) {
         super.buildMenu(with: builder)
         guard annotates, let onAnnotateSelection else { return }

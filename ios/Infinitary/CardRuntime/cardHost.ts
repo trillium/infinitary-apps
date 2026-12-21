@@ -37,6 +37,7 @@ declare global {
       fill(answers: unknown): boolean;
       reads(value: CardReads): void; push(channel: string, payload: unknown): void; resync(): void;
       votes(value: unknown): void; preview(value: Preview): Promise<void>; stylesheet(): string;
+      hat(ask: HatAsk): Promise<HatResult>;
     };
   }
 }
@@ -96,6 +97,14 @@ type Revealed = { top: number; height: number } | "missing" | "unavailable";
 type QuestionAsk = { step: 1 | -1; unpicked: boolean; keyboard: boolean };
 /** Where a step went: the box of the question now marked, `end` past the last one, or `none` when the body asks none. */
 type Questioned = { top: number; height: number } | "end" | "none";
+/**
+ * Take or follow from a hat the phone drew over the body's own words (docs/hats.md, "On the iPhone"): the word the phone
+ * read there and where its hat sits, in this page's pixels, which are the body view's points.
+ */
+type HatAsk = { act: "take" | "follow"; x: number; y: number; word: string };
+/** The bridge's answer (`hats-acted`); `moved` also when the page shows no such word there or does not answer. */
+type HatResult = "done" | "moved" | "none" | "locked";
+type HatAnswer = Extract<FrameMessage, { type: "hats-lines" | "hats-placed" | "hats-acted" }>;
 /** The phone's own stamp, which the bridge's reveal asks for, as the Mac's revision navigation writes its offer. */
 const OFFER = "phone";
 const native = (message: unknown) => window.webkit.messageHandlers.cardHost.postMessage(message);
@@ -151,6 +160,21 @@ const questioned = (message: { end?: boolean; top?: number; height?: number }): 
   message.end === true ? "end" : message.top === undefined || message.height === undefined ? "none" : { top: message.top, height: message.height };
 /** The captain's own press in the body, as a picture's viewer asks: only then does a link, draft or key leave it. */
 const pressed = () => document.hasFocus() && navigator.userActivation.isActive;
+/** A follow the phone asked for is pressing a control in the body, as a press of the captain's own would. */
+let following = false;
+const hatAnswers = new Map<number, (answer: HatAnswer) => void>();
+/** One round trip of the body's hats bridge, answered by the message of `kind` with the same number, or undefined. */
+function hatsAsk<Kind extends HatAnswer["type"]>(seq: number, kind: Kind, message: object): Promise<Extract<HatAnswer, { type: Kind }> | undefined> {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => { hatAnswers.delete(seq); resolve(undefined); }, 1000);
+    hatAnswers.set(seq, (answer) => {
+      clearTimeout(timer);
+      hatAnswers.delete(seq);
+      resolve(answer.type === kind ? answer as Extract<HatAnswer, { type: Kind }> : undefined);
+    });
+    send({ ...message, document: documentID, seq });
+  });
+}
 let next = 0;
 const collections = new Map<number, { resolve: (answers: FrameAnswers) => void; reject: (error: Error) => void; timer: ReturnType<typeof setTimeout> }>();
 const send = (message: object) => frame?.contentWindow?.postMessage({ fm: 2, ...message }, "*");
@@ -287,10 +311,10 @@ window.addEventListener("message", (event: MessageEvent) => {
       break;
     // INF-1524: a link opens in the phone's own browser, a draft goes to the message box and a key opens its record.
     case "link":
-      if (pressed() && isSafeCardHref(message.href)) void native({ type: "link", href: message.href }).catch(() => {});
+      if ((pressed() || following) && isSafeCardHref(message.href)) void native({ type: "link", href: message.href }).catch(() => {});
       break;
     case "draft":
-      if (pressed()) void native({ type: "draft", text: message.text }).catch(() => {});
+      if (pressed() || following) void native({ type: "draft", text: message.text }).catch(() => {});
       break;
     // A block's Copy whose copy the web view refused: the device's clipboard takes its text on the captain's own press.
     case "copy":
@@ -320,6 +344,7 @@ window.addEventListener("message", (event: MessageEvent) => {
       done(questioned(message));
       break;
     }
+    case "hats-lines": case "hats-placed": case "hats-acted": hatAnswers.get(message.seq)?.(message); break;
     case "revealed": {
       const done = reveals.get(message.seq);
       if (!done) break;
@@ -507,6 +532,31 @@ window.phoneCard = {
     if (input.expanded || typeof state !== "string") return;
     if (bodyDrawn) send({ type: "expanded", document: documentID, index, state });
     else handedBack = { index, state };
+  },
+  // The body's own lines beside the hat, the places of the hat's word in them, then the act on the place under the hat;
+  // the phone read the word from the screen, so a place counts only where its characters are drawn under the hat. The
+  // read is a band around the hat, since a long body holds more lines than one read hands out.
+  async hat(ask) {
+    if (!documentID || !frame || input.expanded || (ask.act !== "take" && ask.act !== "follow") || typeof ask.word !== "string" || !ask.word) return "moved";
+    const box = frame.getBoundingClientRect(), x = ask.x - box.left, y = ask.y - box.top;
+    const seq = ++next;
+    const read = await hatsAsk(seq, "hats-lines", { type: "hats-read", view: { left: 0, top: y - 48, right: box.width, bottom: y + 48 } });
+    const places: [number, number, number][] = [];
+    read?.lines.forEach((line, index) => {
+      for (let at = line.text.indexOf(ask.word); at >= 0 && places.length < 256; at = line.text.indexOf(ask.word, at + 1)) places.push([index, at, at + ask.word.length]);
+    });
+    if (!places.length) return "moved";
+    const boxes = (await hatsAsk(seq, "hats-placed", { type: "hats-place", at: places }))?.boxes ?? [];
+    const under = places.find((_, index) => (boxes[index] ?? []).some(([left, top, width, height]) =>
+      x >= left - 4 && x <= left + width + 4 && y >= top - 4 && y <= top + height + 4));
+    if (!under) return "moved";
+    const [line, from, to] = under;
+    // The page's own selection calls are refused while its frame holds no focus.
+    if (ask.act === "take") frame.focus({ preventScroll: true });
+    following = ask.act === "follow";
+    const acted = await hatsAsk(seq, "hats-acted", { type: "hats-act", act: ask.act, line, from, to, word: ask.word });
+    following = false;
+    return acted?.result ?? "moved";
   },
   reveal(value) {
     const note = cardNoteSchema.safeParse(value);

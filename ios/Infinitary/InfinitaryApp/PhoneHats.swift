@@ -28,6 +28,8 @@ import UIKit
     private(set) var row: PhoneHatsRow?
     /// How many times hats were placed over a reading, so a test can wait for a placing after the frame changed.
     private(set) var placings = 0
+    /// Takes and follows a card's page has not answered yet, so a test can wait for the page to act.
+    private(set) var inCard = 0
 
     var active: Bool { row?.enabled == true && showing }
 
@@ -277,6 +279,8 @@ import UIKit
             if let field {
                 guard let range = PhoneHatsBoxes.range(of: word, near: point, in: field) else { return say(engine.notice(.wordMoved)) }
                 PhoneHatsBoxes.select(range, in: field)
+            } else if action == "take", let body = PhoneHatsBoxes.cardBody(at: point, in: window) {
+                inCardBody("take", at: point, of: body, word: word, box: target.box)
             } else {
                 light(target.box)
                 if action != "copy" { say(engine.notice(.onlyLit)) }
@@ -286,7 +290,12 @@ import UIKit
             _ = into.becomeFirstResponder()
             into.insertText(word)
         case "follow":
-            if !PhoneHatTargets.press(at: point, in: window) { say(engine.notice(.nothingToFollow)) }
+            if PhoneHatTargets.press(at: point, in: window) { break }
+            if let body = PhoneHatsBoxes.cardBody(at: point, in: window) {
+                inCardBody("follow", at: point, of: body, word: word, box: target.box)
+            } else {
+                say(engine.notice(.nothingToFollow))
+            }
         case "chuck", "change":
             guard let box else { return say(engine.notice(.notEditable)) }
             guard var range = PhoneHatsBoxes.range(of: word, near: point, in: box) else { return say(engine.notice(.wordMoved)) }
@@ -297,6 +306,26 @@ import UIKit
             // A replacement takes only the range; iOS's smart delete of a selected word takes the space before it too.
             if let selected = box.selectedTextRange { box.replace(selected, withText: "") }
         default: break
+        }
+    }
+
+    /// Take or follow over a card body's own words, which its page's hats bridge selects or presses as the desktop's does
+    /// (docs/hats.md, "Cards and panels"). A take the page cannot place lights the word, as over words iOS gives no
+    /// selection, and a follow with no link or button around the word refuses as anywhere else.
+    private func inCardBody(_ action: String, at point: CGPoint, of body: CardBodyView, word: String, box: CGRect) {
+        guard let engine, let act = body.onHat, let window else { return }
+        let place = body.convert(point, from: window)
+        inCard += 1
+        Task { [weak self] in
+            let result = await act(action, place, word)
+            guard let self else { return }
+            self.inCard -= 1
+            switch (action, result) {
+            case (_, "done"): break
+            case ("take", _): self.light(box); self.say(engine.notice(.onlyLit))
+            case (_, "none"): self.say(engine.notice(.nothingToFollow))
+            default: self.say(engine.notice(.wordMoved))
+            }
         }
     }
 

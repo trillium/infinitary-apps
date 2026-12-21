@@ -247,8 +247,9 @@ Hat mode starts from ⌃⌘H and Show or hide hats is ⌃⌥H, as on a Mac; both
 The keys, the status line and its legend are the desktop's (`hatModeStep`, `hatLegend`).
 Hat mode keeps the hats it starts over while the frame stays still; started while none is placed, as just after the frame moved, or when the frame moves under it, as when a hardware key hides the on-screen keyboard, it waits for the next reading and holds the keys typed meanwhile, as the desktop holds them for a fresh read.
 Take, point and copy select the word when it is in a text field and otherwise light its box for a moment, saying the text cannot be selected (`hatsPhoneOnlyLit`); copy writes the clipboard.
+Over a card body's own words, take selects the word in the card's page through the page's hats bridge (`phoneCard.hat` in `ios/Infinitary/CardRuntime/cardHost.ts`), which finds the word the phone read where its hat sits, and the body then holds focus, so ⌘C copies it.
 Chuck, change and bring write only in a message box marked with `.phoneHatMessageBox()`: the composer, a card's reply and a task's steer box.
-Follow presses a control marked with `.phoneHatFollows(when:)`, which a card's choices and its Done carry, and each segment of the tab strip and the sidebar's picker (`.phoneHatFollowsSegments`), and refuses in words where no marked control is under the hat.
+Follow presses a control marked with `.phoneHatFollows(when:)`, which a card's choices and its Done carry, and each segment of the tab strip and the sidebar's picker (`.phoneHatFollowsSegments`); over a card body's own words the page's bridge presses the link or button around the word, as a press would, and follow refuses in words where neither is under the hat.
 Without a hardware keyboard hats still show, and nothing on screen starts hat mode.
 
 ## Tests

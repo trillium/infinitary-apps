@@ -221,7 +221,7 @@ See [Update and remove Infinitary](/update-and-remove/#your-other-computers-and-
 
 Infinitary puts a Cursorless hat over one letter of each word on your iPhone or iPad's screen, as it does in your computer's window, and moves the hats to what is in view once you scroll or open something.
 They follow the Cursorless switch on your computer, which is on from the start: open the phone's Settings → **Keyboard** to turn it off or change the hats' colors, shapes, size and height, for your computer and your phone at once.
-With a hardware keyboard, press ⌃⌘H for hat mode and type the letter under a grey hat to take its word, or hold ⌃ with an action's letter first: ⌃C copies the word, ⌃O follows a card's choice, and ⌃X, ⌃G and ⌃B chuck, change and bring words in the message box.
+With a hardware keyboard, press ⌃⌘H for hat mode and type the letter under a grey hat to take its word, or hold ⌃ with an action's letter first: ⌃C copies the word, ⌃O follows a card's choice, a link or button in a card, or a tab, and ⌃X, ⌃G and ⌃B chuck, change and bring words in the message box.
 Escape leaves hat mode, and ⌃⌥H hides or shows the hats.
 Your phone reads the words on its own screen; nothing is sent anywhere for it.
 

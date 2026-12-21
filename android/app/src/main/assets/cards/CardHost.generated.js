@@ -326421,6 +326421,22 @@ svg { ${pinned} }
   const questionings = /* @__PURE__ */ new Map();
   const questioned = (message) => message.end === true ? "end" : message.top === void 0 || message.height === void 0 ? "none" : { top: message.top, height: message.height };
   const pressed = () => document.hasFocus() && navigator.userActivation.isActive;
+  let following = false;
+  const hatAnswers = /* @__PURE__ */ new Map();
+  function hatsAsk(seq, kind, message) {
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => {
+        hatAnswers.delete(seq);
+        resolve(void 0);
+      }, 1e3);
+      hatAnswers.set(seq, (answer) => {
+        clearTimeout(timer);
+        hatAnswers.delete(seq);
+        resolve(answer.type === kind ? answer : void 0);
+      });
+      send({ ...message, document: documentID, seq });
+    });
+  }
   let next = 0;
   const collections = /* @__PURE__ */ new Map();
   const send = (message) => frame?.contentWindow?.postMessage({ fm: 2, ...message }, "*");
@@ -326576,11 +326592,11 @@ svg { ${pinned} }
         break;
       // INF-1524: a link opens in the phone's own browser, a draft goes to the message box and a key opens its record.
       case "link":
-        if (pressed() && isSafeCardHref(message.href)) void native({ type: "link", href: message.href }).catch(() => {
+        if ((pressed() || following) && isSafeCardHref(message.href)) void native({ type: "link", href: message.href }).catch(() => {
         });
         break;
       case "draft":
-        if (pressed()) void native({ type: "draft", text: message.text }).catch(() => {
+        if (pressed() || following) void native({ type: "draft", text: message.text }).catch(() => {
         });
         break;
       // A block's Copy whose copy the web view refused: the device's clipboard takes its text on the captain's own press.
@@ -326626,6 +326642,11 @@ svg { ${pinned} }
         done(questioned(message));
         break;
       }
+      case "hats-lines":
+      case "hats-placed":
+      case "hats-acted":
+        hatAnswers.get(message.seq)?.(message);
+        break;
       case "revealed": {
         const done = reveals.get(message.seq);
         if (!done) break;
@@ -326843,6 +326864,29 @@ svg { ${pinned} }
       if (input.expanded || typeof state !== "string") return;
       if (bodyDrawn) send({ type: "expanded", document: documentID, index, state });
       else handedBack = { index, state };
+    },
+    // The body's own lines beside the hat, the places of the hat's word in them, then the act on the place under the hat;
+    // the phone read the word from the screen, so a place counts only where its characters are drawn under the hat. The
+    // read is a band around the hat, since a long body holds more lines than one read hands out.
+    async hat(ask) {
+      if (!documentID || !frame || input.expanded || ask.act !== "take" && ask.act !== "follow" || typeof ask.word !== "string" || !ask.word) return "moved";
+      const box = frame.getBoundingClientRect(), x = ask.x - box.left, y = ask.y - box.top;
+      const seq = ++next;
+      const read = await hatsAsk(seq, "hats-lines", { type: "hats-read", view: { left: 0, top: y - 48, right: box.width, bottom: y + 48 } });
+      const places = [];
+      read?.lines.forEach((line22, index) => {
+        for (let at = line22.text.indexOf(ask.word); at >= 0 && places.length < 256; at = line22.text.indexOf(ask.word, at + 1)) places.push([index, at, at + ask.word.length]);
+      });
+      if (!places.length) return "moved";
+      const boxes = (await hatsAsk(seq, "hats-placed", { type: "hats-place", at: places }))?.boxes ?? [];
+      const under = places.find((_, index) => (boxes[index] ?? []).some(([left, top, width, height]) => x >= left - 4 && x <= left + width + 4 && y >= top - 4 && y <= top + height + 4));
+      if (!under) return "moved";
+      const [line2, from, to] = under;
+      if (ask.act === "take") frame.focus({ preventScroll: true });
+      following = ask.act === "follow";
+      const acted = await hatsAsk(seq, "hats-acted", { type: "hats-act", act: ask.act, line: line2, from, to, word: ask.word });
+      following = false;
+      return acted?.result ?? "moved";
     },
     reveal(value) {
       const note = cardNoteSchema.safeParse(value);

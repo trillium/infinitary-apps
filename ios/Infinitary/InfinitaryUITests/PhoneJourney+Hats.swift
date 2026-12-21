@@ -31,7 +31,8 @@ extension PhoneJourney {
         try await hatsHideAndOlderComputer()
     }
 
-    /// The captain's direction: hats placed again by what is in frame. A word still in frame keeps its hat; a word the
+    /// The captain's direction: hats placed again by what is in frame. A word still in frame keeps its hat unless a
+    /// word Cursorless ranks ahead of it, nearer the middle of the frame, took that hat, as on the computer; a word the
     /// scroll brings in gets one, and a word gone out of frame keeps none.
     private func hatsFollowFrame(height: CGFloat) async throws {
         let seeded = try await home("hats-tasks")
@@ -49,9 +50,13 @@ extension PhoneJourney {
         }
         let second = Dictionary(after.hats.filter { words.contains($0.word) }.map { ($0.word, $0) }, uniquingKeysWith: { a, _ in a })
         XCTAssertTrue(after.hats.allSatisfy { (0...Int(height)).contains($0.y) }, "Every hat sits over a word in frame: \(hatsProbe.label)")
+        let wearers = Dictionary(after.hats.map { ("\($0.style) \($0.grapheme)", $0.word) }, uniquingKeysWith: { a, _ in a })
         for (word, hat) in second {
             guard let earlier = first[word] else { continue }
-            XCTAssertEqual("\(hat.style) \(hat.grapheme)", "\(earlier.style) \(earlier.grapheme)", "\(word) keeps its hat across the scroll")
+            let was = "\(earlier.style) \(earlier.grapheme)"
+            guard "\(hat.style) \(hat.grapheme)" != was else { continue }
+            XCTAssertNotNil(wearers[was].flatMap { $0 == word ? nil : $0 },
+                            "\(word) gave up its hat \(was) only to another word: before \(first), after \(hatsProbe.label)")
         }
         XCTAssertFalse(Set(first.keys).isSubset(of: Set(second.keys)), "A word the scroll took out of frame keeps no hat")
         picture("hats-tasks-scrolled")

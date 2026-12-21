@@ -76,6 +76,35 @@ describe("hats over the lines in frame", () => {
     expect(second["Phone journey for hats/journey"]).toBeDefined();
   });
 
+  // The Tasks list's rows as the phone read them, then scrolled so the nautical row sits under the top bar's blur,
+  // which hides its key: the reading of that row then lacks it, as in a phone journey's run.
+  const rows = [
+    "SCR-14 Check the keel",
+    "SCR-15 Check the lantern",
+    "SCR-16 Check the mooring",
+    "SCR-17 Check the nautical",
+    "SCR-18 Check the offshore",
+  ];
+  const scrolled = [
+    "Check the nautical",
+    "SCR-18 Check the offshore",
+    "SCR-19 Check the pier",
+    "SCR-20 Check the quay",
+  ];
+
+  it("keeps a word's hat when its line is read a little differently, and a line read the same keeps its own", () => {
+    const first = byWord(rows, allocate(rows));
+    const second = byWord(scrolled, allocate(scrolled));
+    for (const word of ["nautical", "Check", "the"]) {
+      expect(first[`SCR-17 Check the nautical/${word}`], word).toBeDefined();
+      expect(second[`Check the nautical/${word}`], word).toBe(first[`SCR-17 Check the nautical/${word}`]);
+    }
+    for (const word of ["SCR", "Check", "the", "offshore"]) {
+      expect(first[`SCR-18 Check the offshore/${word}`], word).toBeDefined();
+      expect(second[`SCR-18 Check the offshore/${word}`], word).toBe(first[`SCR-18 Check the offshore/${word}`]);
+    }
+  });
+
   it("puts each hat over a character of its own word", () => {
     for (const hat of allocate(before)) {
       expect(hat.at).toBeGreaterThanOrEqual(hat.start);

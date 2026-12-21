@@ -13010,10 +13010,14 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
   let slots = /* @__PURE__ */ new Map();
   let nextSlot = 0;
   let previous = [];
+  let previousLines = [];
+  let previousStarts = [];
   function forgetAll() {
     slots = /* @__PURE__ */ new Map();
     nextSlot = 0;
     previous = [];
+    previousLines = [];
+    previousStarts = [];
   }
   function slotsOf(lines) {
     if (slots.size > KEPT_SLOTS) forgetAll();
@@ -13047,9 +13051,13 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
     options = { insertSpaces: true, tabSize: 4 };
     document;
     visibleRanges;
+    lines;
+    starts;
     /** Hats are ranked from a cursor on the line nearest the focused control, as in the window. */
     selections;
     constructor(lines, starts, nearest) {
+      this.lines = lines;
+      this.starts = starts;
       this.document = new WindowDocument(lines, starts);
       this.visibleRanges = lines.map(
         (line, index) => new Range(new Position(index, 0), new Position(index, line.text.length))
@@ -13060,10 +13068,70 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
       return other.id === this.id;
     }
   }
+  const wordsOf = (text) => text.split(/\s+/).filter((word) => word !== "");
+  function carried(hats, before, starts, editor) {
+    const lines = editor.lines;
+    const now = new Set(editor.starts);
+    const then = new Set(starts);
+    const pairs = /* @__PURE__ */ new Map();
+    const taken = /* @__PURE__ */ new Set();
+    const candidates = [];
+    for (const [from, was] of before.entries()) {
+      if (now.has(starts[from] ?? -1)) continue;
+      const oldWords = wordsOf(was.text);
+      for (const [to, line] of lines.entries()) {
+        if (then.has(editor.starts[to] ?? -1)) continue;
+        const words = new Set(wordsOf(line.text));
+        const shared = oldWords.filter((word) => words.has(word)).length;
+        if (shared * 2 > Math.max(oldWords.length, words.size)) candidates.push({ from, to, shared });
+      }
+    }
+    for (const { from, to } of candidates.sort((a2, b2) => b2.shared - a2.shared)) {
+      if (pairs.has(from) || taken.has(to)) continue;
+      pairs.set(from, to);
+      taken.add(to);
+    }
+    const document = editor.document;
+    const kept = [];
+    for (const hat of hats) {
+      const from = hat.token.range.start.line;
+      if (now.has(starts[from] ?? -1)) {
+        kept.push(hat);
+        continue;
+      }
+      const to = pairs.get(from);
+      const was = before[from];
+      if (to === void 0 || !was) continue;
+      const nth = occurrences(was.text, hat.token.text).indexOf(hat.token.range.start.character);
+      const character = occurrences(lines[to]?.text ?? "", hat.token.text)[nth];
+      if (nth < 0 || character === void 0) continue;
+      const start = new Position(to, character);
+      const end = new Position(to, character + hat.token.text.length);
+      const at = character + hat.hatRange.start.character - hat.token.range.start.character;
+      kept.push({
+        ...hat,
+        token: {
+          editor,
+          text: hat.token.text,
+          range: new Range(start, end),
+          offsets: { start: document.offsetAt(start), end: document.offsetAt(end) }
+        },
+        hatRange: new Range(new Position(to, at), new Position(to, at + hat.grapheme.length))
+      });
+    }
+    return kept;
+  }
+  function occurrences(text, token) {
+    const found = [];
+    for (let at = text.indexOf(token); at >= 0 && token !== ""; at = text.indexOf(token, at + 1)) found.push(at);
+    return found;
+  }
   function allocate(input) {
     const { lines, row, at } = JSON.parse(input);
     if (lines.length === 0) {
       previous = [];
+      previousLines = [];
+      previousStarts = [];
       return "[]";
     }
     const distanceTo = (line) => (line.left - at.x) ** 2 + (line.top - at.y) ** 2;
@@ -13076,12 +13144,15 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
       slotsOf(lines).map((slot) => slot * SLOT_SPAN),
       nearest
     );
+    const kept = carried(previous, previousLines, previousStarts, editor);
+    previousLines = lines;
+    previousStarts = editor.starts;
     previous = allocateHats({
       ide,
       tokenGraphemeSplitter: splitter,
       enabledHatStyles: hatStyleMap(row),
       forceTokenHats: void 0,
-      oldTokenHats: previous,
+      oldTokenHats: kept,
       hatStability: HatStability.balanced,
       activeTextEditor: editor,
       visibleTextEditors: [editor]

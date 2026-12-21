@@ -1577,6 +1577,7 @@
         <item quantity="one">%1$s line</item>
         <item quantity="other">%1$s lines</item>
     </plurals>
+    <string name="composerMaybeSent">That message may have arrived. Check the conversation before sending it again.</string>
     <string name="composerPictureTooBig">That picture is too large, so it was not added. Each picture can be up to %1$s MB.</string>
     <string name="composerPicturesBudget">A message takes up to %1$s MB of pictures together.</string>
     <string name="composerReplacesLast">Replaces your last message</string>

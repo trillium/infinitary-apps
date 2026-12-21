@@ -1518,6 +1518,7 @@
     <plurals name="composerLines">
         <item quantity="other">%1$s줄</item>
     </plurals>
+    <string name="composerMaybeSent">That message may have arrived. Check the conversation before sending it again.</string>
     <string name="composerPictureTooBig">이 사진은 너무 커서 추가하지 않았어요. 사진은 한 장에 %1$sMB까지 넣을 수 있어요.</string>
     <string name="composerPicturesBudget">메시지 하나에는 사진을 합쳐서 %1$sMB까지 담을 수 있어요.</string>
     <string name="composerReplacesLast">마지막 메시지를 대신해요</string>

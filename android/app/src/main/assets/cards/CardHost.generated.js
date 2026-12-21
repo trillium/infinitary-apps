@@ -49290,6 +49290,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} lines`;
     }
   }
+  function composerMaybeSent() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ɱéššáĝé ɱáý ĥáṽé áŕŕîṽéð. Çĥéçķ ţĥé çöñṽéŕšáţîöñ ƀéƒöŕé šéñðîñĝ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That message may have arrived. Check the conversation before sending it again.‬`;
+    }
+    return `That message may have arrived. Check the conversation before sending it again.`;
+  }
   function composerPictureTooBig(input2) {
     const max = input2.max;
     switch (currentLanguage()) {
@@ -214641,6 +214650,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     composerHintReplaces,
     composerHintSendsAsNew,
     composerLines,
+    composerMaybeSent,
     composerPictureTooBig,
     composerPicturesBudget,
     composerReplacesLast,
@@ -220809,6 +220819,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "composerHintReplaces": [],
     "composerHintSendsAsNew": [],
     "composerLines": ["count"],
+    "composerMaybeSent": [],
     "composerPictureTooBig": ["max"],
     "composerPicturesBudget": ["max"],
     "composerReplacesLast": [],

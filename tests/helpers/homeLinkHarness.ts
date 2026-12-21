@@ -219,6 +219,8 @@ export function follow(
      * answers true for never reaches the link, every part of a long one included.
      */
     lose?: (frame: Record<string, unknown>) => boolean;
+    /** A frame the link reads in place of the one the home wrote, as a corrupted one would be. */
+    rewrite?: (frame: Record<string, unknown>) => Record<string, unknown>;
   } = {},
 ) {
   const states: HomeLinkState[] = [];
@@ -274,6 +276,9 @@ export function follow(
         const frame = JSON.parse(text);
         if (options.lose?.(frame)) return true;
         reading = typeof frame.seq === "number" ? frame.seq : -1;
+        const rewritten = options.rewrite?.(frame);
+        if (rewritten && rewritten !== frame)
+          return emit("message", Buffer.from(JSON.stringify(rewritten)), false);
         for (const part of whole) emit("message", part, false);
         return true;
       }) as typeof socket.emit;

@@ -1339,6 +1339,7 @@
 "composerHintFeedback" = "%1$@：向 Infinitary 的開發者回報問題或提出想法";
 "composerHintReplaces" = "取代 ·";
 "composerHintSendsAsNew" = "作為新訊息送出";
+"composerMaybeSent" = "That message may have arrived. Check the conversation before sending it again.";
 "composerPictureTooBig" = "該圖片太大，未新增。每張圖片最大 %1$@ MB。";
 "composerPicturesBudget" = "一則訊息的圖片合計最多 %1$@ MB。";
 "composerReplacesLast" = "取代你的上一則訊息";

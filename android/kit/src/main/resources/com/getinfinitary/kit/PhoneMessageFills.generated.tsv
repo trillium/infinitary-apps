@@ -1397,6 +1397,7 @@ composerHintFeedback	command
 composerHintReplaces		
 composerHintSendsAsNew		
 composerLines	count	count
+composerMaybeSent		
 composerPictureTooBig	max	
 composerPicturesBudget	max	
 composerReplacesLast		

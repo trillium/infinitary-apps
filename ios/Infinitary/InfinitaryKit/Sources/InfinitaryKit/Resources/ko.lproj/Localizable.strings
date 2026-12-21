@@ -1339,6 +1339,7 @@
 "composerHintFeedback" = "%1$@: Infinitary 제작자에게 문제나 아이디어를 알립니다";
 "composerHintReplaces" = "대신 보내기 ·";
 "composerHintSendsAsNew" = "새로 보내기";
+"composerMaybeSent" = "That message may have arrived. Check the conversation before sending it again.";
 "composerPictureTooBig" = "이 사진은 너무 커서 추가하지 않았어요. 사진은 한 장에 %1$@MB까지 넣을 수 있어요.";
 "composerPicturesBudget" = "메시지 하나에는 사진을 합쳐서 %1$@MB까지 담을 수 있어요.";
 "composerReplacesLast" = "마지막 메시지를 대신해요";

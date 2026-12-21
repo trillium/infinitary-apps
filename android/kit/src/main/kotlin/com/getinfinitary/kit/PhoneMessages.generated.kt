@@ -1403,6 +1403,7 @@ object PhoneMessages {
     fun `composerHintReplaces`(): String = PhoneWords.format("composerHintReplaces", listOf())
     fun `composerHintSendsAsNew`(): String = PhoneWords.format("composerHintSendsAsNew", listOf())
     fun `composerLines`(`count`: Int): String = PhoneWords.format("composerLines", listOf(`count`), count = `count`)
+    fun `composerMaybeSent`(): String = PhoneWords.format("composerMaybeSent", listOf())
     fun `composerPictureTooBig`(`max`: String): String = PhoneWords.format("composerPictureTooBig", listOf(`max`))
     fun `composerPicturesBudget`(`max`: String): String = PhoneWords.format("composerPicturesBudget", listOf(`max`))
     fun `composerReplacesLast`(): String = PhoneWords.format("composerReplacesLast", listOf())

@@ -196,10 +196,13 @@ export default defineConfig({
       react(),
       cspMetaPlugin(),
       asciiSourcePlugin(),
-      pageBundleFencePlugin(__dirname, [
-        resolve(__dirname, "src/shared/ipc.ts"),
-        `${resolve(__dirname, "src/shared/channels")}/`,
-      ]),
+      pageBundleFencePlugin(
+        __dirname,
+        [resolve(__dirname, "src/shared/ipc.ts"), `${resolve(__dirname, "src/shared/channels")}/`],
+        // A browser's page loads the web view's bridge in place of the preload, and it checks
+        // answers and pushes against the contract as the preload does (docs/web-view.md).
+        [resolve(__dirname, "src/renderer/src/webView/webBridge.ts")],
+      ),
     ],
   },
 });

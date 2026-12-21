@@ -41,4 +41,6 @@ In src/renderer/src/app/stage/CardList.tsx, take upstream's heights: its 0e0cb3a
 In src/renderer/src/cards/prototypeSrcdoc.ts, take upstream's `CARD_TABLE_STYLE`: its fb0f08da4 (in main, after v0.8.19) scrolls a wide card table sideways on every device, which replaces the fork's touch-device rule.
 In src/renderer/src/accounts/CustomApiForm.tsx, src/renderer/src/settings/McpAddForm.tsx and src/renderer/src/cards/CardRefusedLink.tsx, keep `randomId()` and `copyText()` through any change upstream makes there; `pnpm check` names a direct `crypto.randomUUID` or `navigator.clipboard.writeText` the merge brings in.
 
+Upstream's page bundle fence (`scripts/page-bundle-fence.ts`, in v0.8.20) refuses a page build that holds the message contract, which the web view's bridge, `src/renderer/src/webView/webBridge.ts`, checks answers against in a browser; electron.vite.config.ts passes that bridge as `browserOnly`, so the fence still refuses any other import path to the contract. Keep that argument and the walk that honours it through any change upstream makes to the fence.
+
 The `web-view-keyless` row has its place in `src/shared/settingsPlaces.ts` (General); keep it through any merge that moves the row.

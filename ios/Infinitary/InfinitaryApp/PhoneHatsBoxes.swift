@@ -23,6 +23,13 @@ import UIKit
         return found
     }
 
+    /// The card body a press at the point would reach, whose own page takes and follows its words (`CardWebHost.hat`).
+    static func cardBody(at point: CGPoint, in window: UIWindow) -> CardBodyView? {
+        var view = window.hitTest(point, with: nil)
+        while let at = view, !(at is CardBodyView) { view = at.superview }
+        return view as? CardBodyView
+    }
+
     /// The screen's lines with each text box's words taken from the box itself. A box holds its words exactly and
     /// where each letter sits, which a reading of the screen can run together, as it once read "harbour rope" as one
     /// word, so a box the picture shows words in gives its own lines in place of the read ones. A box the picture shows

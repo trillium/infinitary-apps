@@ -1,6 +1,6 @@
 # One loop for the computers' readings, and a limit on what waits for a web view page
 
-- Status: partly superseded (compared with upstream main a5f3b9c006)
+- Status: partly superseded (compared with upstream release v0.8.20 205dcebba and upstream main a5f3b9c006)
 - Commits: `910c876aa`
 - Upstream change: `e8824c959`
 
@@ -20,7 +20,7 @@ src/core/placed/computerResourceFeed.ts (`ticking`, `looping`), src/main/webView
 
 ## Checked against upstream
 
-Upstream's e8824c959 (in main, after v0.8.19) ends the same extra loops by setting the next round's timer before the round runs; the fork carries its tests (computerResourceFeed.rounds.test.ts) and they pass on the fork's order. Upstream has no web view, so nothing there limits what waits for a page.
+Upstream's e8824c959 (in main, after v0.8.19) ends the same extra loops by setting the next round's timer before the round runs; the fork carries its tests (computerResourceFeed.rounds.test.ts) and they pass on the fork's order. Upstream's 53475b953 (in v0.8.20) samples only while crew work runs or a screen asks (`crewAtWork`) and leaves the loop's start and its timer's order as they were, so the fork's `looping` guard stands. Upstream has no web view, so nothing there limits what waits for a page.
 
 ## For the merge
 

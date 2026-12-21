@@ -1,4 +1,4 @@
-import { codeLanguageOf } from "@shared/codeLanguages";
+import { codeLanguageOfPath } from "@shared/codeLanguages";
 import {
   type CrewLine,
   type CrewPicture,
@@ -215,7 +215,7 @@ function ToolLine({
             <div
               className="fm-crew-diff"
               data-crew-diff=""
-              data-language={codeLanguageOf([line.target.split(".").pop() ?? ""]) ?? undefined}
+              data-language={codeLanguageOfPath(line.target) ?? undefined}
             >
               {diff.lines.map((row, index) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: a diff's rows are its order.

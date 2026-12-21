@@ -344,8 +344,13 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
     editor.place(scanned, near?.ownerBase ?? null);
     return editor;
   });
-  const inBlock = nearestLine?.code
-    ? code.find((editor) => editor.id === codeEditorId(nearestLine?.code?.block ?? {}))
+  const anchor = readOnly.reduce<HatLine | undefined>(
+    (best, line) => (line.inFrame || (best && distanceTo(line) >= distanceTo(best)) ? best : line),
+    undefined,
+  );
+  // The cursor stays on the window's own text, a block of code in it included, never on a card's page.
+  const inBlock = anchor?.code
+    ? code.find((editor) => editor.id === codeEditorId(anchor.code?.block ?? {}))
     : undefined;
   const nearest: TextEditor | undefined =
     (nearestLine?.field
@@ -353,12 +358,8 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
       : (inBlock ?? page)) ??
     page ??
     boxes[0];
-  // The page and its blocks of code are one column of text to a person, so their words rank by distance down it, as the page's lines did before a block was an editor of its own.
+  // The page and its blocks of code are one column of text to a person, so their words rank by distance down it.
   const order = new Map(readOnly.map((line, index) => [line, index]));
-  const anchor = readOnly.reduce<HatLine | undefined>(
-    (best, line) => (line.inFrame || (best && distanceTo(line) >= distanceTo(best)) ? best : line),
-    undefined,
-  );
   const reading = [...(page ? [page] : []), ...code];
   const lineOf = (token: Token) =>
     order.get((token.editor as WindowEditor).lines[token.range.start.line] as HatLine) ?? 0;

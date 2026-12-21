@@ -1,7 +1,15 @@
 import { expect, test } from "vitest";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { latestPlacement } from "../../src/renderer/src/hats/hatAllocator";
-import { command, drawHats, hatOn, installDoorPage, mount, noCommands } from "./cursorlessDoorKit";
+import {
+  command,
+  drawHats,
+  hatOn,
+  installDoorPage,
+  mount,
+  noCommands,
+  phraseBegins,
+} from "./cursorlessDoorKit";
 
 /**
  * Intent (FORK-25, approved part code-scopes): a block of code in the window
@@ -69,7 +77,22 @@ test("a block that names no bundled language stays plain text, where language sc
   expect(answer.message).toMatch(/function/i);
 });
 
-test("take key on a JSON block selects the pair a hat's word is the key of", async () => {
+/** Intent (FORK-61 review): Talon's command, sent with the phrase's hats while the block is in a card the window's own scan does not read, still finds its language's grammar. */
+test("a phrase's take funk loads the language of a hat that sits where the window's own scan no longer reads", async () => {
+  const root = mount(`<pre class="language-py"><code>def add(a):\n    return a + 1</code></pre>`);
+  const target = hatOn("return");
+  const phrase = await phraseBegins();
+  root.replaceChildren();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [{ ...takeScope({ type: "namedFunction" }, target), usePrePhraseSnapshot: true }],
+    noCommands,
+    phrase,
+  );
+  expect(answer.message).not.toMatch(/language definition/i);
+});
+
+test("take key on a JSON block selects the key a hat's word names, and not its pair", async () => {
   mount(`<pre data-language="json"><code>{\n  "name": "x",\n  "size": 3\n}</code></pre>`);
   const answer = await runCommandServerRequest(
     "cursorless.command",
@@ -77,5 +100,5 @@ test("take key on a JSON block selects the pair a hat's word is the key of", asy
     noCommands,
   );
   expect(answer).toMatchObject({ ran: true });
-  expect(window.getSelection()?.toString()).toContain("size");
+  expect(window.getSelection()?.toString()).toBe('"size"');
 });

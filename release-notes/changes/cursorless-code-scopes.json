@@ -4,7 +4,7 @@
       "id": "cursorless-code-scopes",
       "kind": "improvement",
       "title": "Cursorless knows the code in a card",
-      "body": "A block of code in a card, such as TypeScript, JavaScript, Python, JSON, CSS, HTML, shell, YAML, Go or Rust, now counts as a file of that language for Talon's Cursorless commands. Say \"take funk\" on a word to select the whole function, or \"take key\" for a JSON or YAML key, with the same words as in VS Code. The grammars ride inside the app, so nothing is fetched, and they load when you give a command while a block of code shows. The app grows by about 8 MB.",
+      "body": "A block of code in a card, or in a crewmate's edit, such as TypeScript, JavaScript, Python, JSON, CSS, HTML, shell, YAML, Go or Rust, now counts as a file of that language for Talon's Cursorless commands. Say \"take funk\" on a word to select the whole function, or \"take key\" for a JSON or YAML key, with the same words as in VS Code. The grammars ride inside the app, so nothing is fetched, and they load when you give a command while a block of code shows. The app grows by about 8 MB.",
       "area": "settings",
       "provenance": {
         "origin": "change"

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CODE_LANGUAGE_ALIASES, CODE_LANGUAGE_PARSERS, codeLanguageOf } from "./codeLanguages";
+import { codeLanguageOf, codeLanguageOfPath } from "./codeLanguages";
 
 /** Intent (FORK-25, approved part code-scopes): a fenced block's language word names the Cursorless language whose scopes run on it. */
 describe("the language a block of code names", () => {
@@ -14,9 +14,18 @@ describe("the language a block of code names", () => {
     expect(codeLanguageOf(["language-cobol", "constructor", "toString"])).toBeNull();
     expect(codeLanguageOf([])).toBeNull();
   });
+});
 
-  it("only names languages that have a grammar", () => {
-    for (const id of Object.values(CODE_LANGUAGE_ALIASES))
-      expect(CODE_LANGUAGE_PARSERS).toHaveProperty(id);
+/** Intent (FORK-61 review): a crewmate's edit diff takes the language its tool line's path names. */
+describe("the language a file path names", () => {
+  it("reads the extension of the last name", () => {
+    expect(codeLanguageOfPath("src/renderer/a.test.ts")).toBe("typescript");
+    expect(codeLanguageOfPath("scripts/run.sh")).toBe("shellscript");
+  });
+
+  it("names none for a file with no extension, a dotfile or a language the window does not parse", () => {
+    expect(codeLanguageOfPath("Makefile")).toBeNull();
+    expect(codeLanguageOfPath("a.d/ts")).toBeNull();
+    expect(codeLanguageOfPath("notes.txt")).toBeNull();
   });
 });

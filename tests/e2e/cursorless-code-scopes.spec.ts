@@ -87,6 +87,8 @@ test("take funk on a word of a card's fenced code selects the whole function, wi
     const hat = await hatOverIn(page, "return");
     const response = join(folder, "response.json");
     rmSync(response, { force: true });
+    // Talon's client touches this file as a phrase begins; the hats drawn by then are the ones its commands name.
+    writeFileSync(join(folder, "signals", "prePhrase"), "");
     const uuid = "00000000-0000-4000-8000-000000000001";
     writeFileSync(
       join(folder, "request.json"),
@@ -97,7 +99,7 @@ test("take funk on a word of a card's fenced code selects the whole function, wi
           {
             version: 7,
             spokenForm: "take funk return",
-            usePrePhraseSnapshot: false,
+            usePrePhraseSnapshot: true,
             action: {
               name: "setSelection",
               target: {

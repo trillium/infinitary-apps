@@ -59,12 +59,19 @@ export function cursorlessEngine(): Promise<CursorlessEngine> {
   return engine;
 }
 
+/** The languages of the editors the last named hats sit in: a phrase's hats can sit in a card's code that the window's own scan does not see. */
+let hatLanguages = new Set<string>();
+
 /**
  * Reads the grammar and queries of every language a block of code in the
- * window is in, which the engine's scopes ask for as a command runs.
+ * window is in, and of the hats a command names, which the engine's scopes ask
+ * for as a command runs.
  */
 export async function loadCodeLanguages(engine: CursorlessEngine): Promise<void> {
-  const ids = new Set(windowIde.visibleTextEditors.map((editor) => editor.document.languageId));
+  const ids = new Set([
+    ...windowIde.visibleTextEditors.map((editor) => editor.document.languageId),
+    ...hatLanguages,
+  ]);
   await Promise.all([...ids].map((id) => engine.loadLanguage(id)));
 }
 
@@ -72,6 +79,7 @@ export async function loadCodeLanguages(engine: CursorlessEngine): Promise<void>
 export async function nameHats(
   tokenHats: Parameters<HatTokenMapImpl["setTokenHats"]>[0],
 ): Promise<void> {
+  hatLanguages = new Set(tokenHats.map((hat) => hat.token.editor.document.languageId));
   const { hatTokenMap } = await cursorlessEngine();
   await (hatTokenMap as HatTokenMapImpl).setTokenHats(tokenHats);
 }

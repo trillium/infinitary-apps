@@ -74,3 +74,10 @@ export function codeLanguageOf(names: readonly string[]): CodeLanguageId | null 
   }
   return null;
 }
+
+/** The language a file path names by its extension: `src/a.test.ts` is typescript, `Makefile` and `notes.txt` name none. */
+export function codeLanguageOfPath(path: string): CodeLanguageId | null {
+  const name = path.slice(path.lastIndexOf("/") + 1);
+  const dot = name.lastIndexOf(".");
+  return dot < 1 ? null : codeLanguageOf([name.slice(dot + 1)]);
+}

@@ -499,6 +499,10 @@ test("a card command on a hat outside every card is refused, and a task view ope
   expect(crewmate).toEqual(["task-12"]);
   await runCommandOn("cards.next", target, run);
   expect(ran).toEqual(["cards.next"]);
+  // A command on one card, such as Find in this card, is refused outside every card and runs nowhere.
+  for (const id of ["cards.find", "cards.select-words", "cards.next-tab"])
+    await expect(runCommandOn(id, target, run)).rejects.toThrow(m.hatsAnswerNoCard());
+  expect(ran).toEqual(["cards.next"]);
 });
 
 test("a key-shaped word that names no task answers at once, not after the wait", async () => {

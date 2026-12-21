@@ -80,10 +80,17 @@ const TASK_VIEW_COMMANDS = new Set([
 
 /**
  * Window commands that act on one card, which a hat outside every card cannot
- * name. The commands of the card list (next, previous, go to, find, minimize
- * all) name no card and run anywhere.
+ * name. The commands of the card list (next, previous, go to, minimize all) name no card and run anywhere.
  */
 const CARD_COMMANDS = new Set([
+  "cards.find",
+  "cards.find-next",
+  "cards.find-previous",
+  "cards.cursor",
+  "cards.select-words",
+  "cards.next-revision",
+  "cards.next-tab",
+  "cards.previous-tab",
   "cards.choice-1",
   "cards.choice-2",
   "cards.choice-3",

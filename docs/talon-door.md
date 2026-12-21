@@ -111,7 +111,7 @@ A press follows the press answer above: "follow" presses any button, a merge inc
 
 The card and task a hat acts on come from the hat's own line: the card whose stage entry holds it, and the task a recorded task key in the selected words names, else the one key its line holds, else the card's task.
 A card command on a hat outside every card is refused in words; a task view on a hat naming another task opens that task's own view: define its record, inspect its crewmate's work, the Browser tab its browser.
-The commands of the card list (next, previous, go to, find) run on a hat outside every card.
+The commands of the card list (next, previous, go to, minimize all) run on a hat outside every card.
 A hat outside a card names no card, and a task action there with no key to read is refused in words.
 
 ### Comment is Annotate

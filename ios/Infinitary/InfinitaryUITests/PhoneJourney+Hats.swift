@@ -225,7 +225,8 @@ extension PhoneJourney {
         // A word in the message box wears a hat while Home is in frame.
         let input = app.textFields["message-box"]
         tapOnPhone(input)
-        app.typeKey(.rightArrow, modifierFlags: .command)
+        // The box's text runs over several lines by now, where ⌘→ ends only the caret's own line: ⌘↓ ends the text.
+        app.typeKey(.downArrow, modifierFlags: .command)
         input.typeText(" dinghy")
         _ = try waitForHats("a hat over the message box's word") { $0.hats.contains { $0.word == "dinghy" } }
         // Settings opens from its key: Home's crew move behind its button, which a tap waits to hold still, and a key

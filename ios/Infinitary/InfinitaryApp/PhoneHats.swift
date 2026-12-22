@@ -165,7 +165,7 @@ import UIKit
         let seen = PhoneHatsThumb(window)
         lastThumb = seen
         let size = window.bounds.size, startMoves = moves
-        let icons = window.phoneHatsIconFrames()
+        let icons = window.phoneHatsIconFrames() + PhoneHatIcons.frames(in: window)
         Task { [weak self] in
             let reading = await PhoneHatsScanner.read(image, size: size, icons: icons)
             guard let self else { return }

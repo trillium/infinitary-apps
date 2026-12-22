@@ -212,7 +212,22 @@ import UIKit
     }
 }
 
+/// The icons a view marks with `phoneHatIcon`, which reading can take for characters (docs/hats.md, "On the iPhone").
+@MainActor enum PhoneHatIcons {
+    static let markers = NSHashTable<PhoneHatFollowMarker.Marker>.weakObjects()
+
+    /// Where the marked icons shown in the window sit, in its points.
+    static func frames(in window: UIWindow) -> [CGRect] {
+        markers.allObjects.filter { $0.window === window && !$0.isHiddenOnScreen }.map { $0.convert($0.bounds, to: window) }
+    }
+}
+
 extension View {
+    /// Marks an icon, so a word reading takes it for gets no hat (`PhoneHatIcons`).
+    func phoneHatIcon() -> some View {
+        background(PhoneHatIconMarker().allowsHitTesting(false))
+    }
+
     /// Lets hat mode's follow press this button (`PhoneHatTargets`) while it is on.
     func phoneHatFollows(when enabled: Bool = true, _ press: @escaping () -> Void) -> some View {
         background(PhoneHatFollowMarker(enabled: enabled, press: press).allowsHitTesting(false))
@@ -269,6 +284,15 @@ struct PhoneHatFollowMarker: UIViewRepresentable {
         }
         @available(*, unavailable) required init?(coder: NSCoder) { nil }
     }
+}
+
+private struct PhoneHatIconMarker: UIViewRepresentable {
+    func makeUIView(context: Context) -> PhoneHatFollowMarker.Marker {
+        let marker = PhoneHatFollowMarker.Marker()
+        PhoneHatIcons.markers.add(marker)
+        return marker
+    }
+    func updateUIView(_ marker: PhoneHatFollowMarker.Marker, context: Context) {}
 }
 
 private struct PhoneHatBoxMarker: UIViewRepresentable {

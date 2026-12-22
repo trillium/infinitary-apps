@@ -66,11 +66,11 @@ enum PhoneHatsScanner {
     /// place across the word is worked out from the system font's widths, which miss on a monospaced word or a
     /// ligature by up to half a letter.
     /// Reading takes some icons for characters, such as the Tasks tab's list for "0-", a chevron for "<" or the gear for
-    /// "203". A word read over one of `icons`, the symbol and template pictures UIKit draws, is such an icon whatever
-    /// reading made of it; so is a word with no letter that no letter box falls in, as an icon SwiftUI draws in the
-    /// window's content is. Either is left out of the line as spaces, which keeps each character's place, and gets no
-    /// hat; a line of nothing else gives none. Any other word with a letter stays, since the letter boxes miss some
-    /// words, such as white words on a coloured button.
+    /// "203". A word read over one of `icons`, the symbol and template pictures UIKit draws and the icons marked with
+    /// `phoneHatIcon`, is such an icon whatever reading made of it; so is a word with no letter that no letter box falls
+    /// in, as another icon SwiftUI draws is. Either is left out of the line as spaces, which keeps each character's place,
+    /// and gets no hat; a line of nothing else gives none. Any other word with a letter stays, since the letter boxes miss
+    /// some words, such as white words on a coloured button.
     private static func line(of observation: VNRecognizedTextObservation, letters: [CGRect], icons: [CGRect],
                              in size: CGSize) -> PhoneHatsReading.Line? {
         guard let candidate = observation.topCandidates(1).first else { return nil }

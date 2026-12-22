@@ -307,6 +307,8 @@
   "settingsBudgetTitle": "Presupuesto de gasto de {account}",
   "settingsBudgetWeek": "Semana",
   "settingsBudgetWindow": "Presupuesto",
+  "settingsCardExport": "Permitir que los agentes exporten una tarjeta como página",
+  "settingsCardExportDescription": "El primer oficial y la tripulación pueden escribir una tarjeta como una sola página web para enviar o guardar. Desactívalo para que toda exportación se rechace.",
   "settingsClaudePolicyAutoMode": "Modo automático",
   "settingsClaudePolicyCrew": "Tripulantes de Claude",
   "settingsClaudePolicyCrewAuto": "Trabajan en el modo automático de Claude Code, porque la política desactiva la omisión de permisos. El propio revisor de Claude Code comprueba cada acción, y una acción que retiene a la espera de un sí no se ejecuta.",

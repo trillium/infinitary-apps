@@ -297,6 +297,8 @@
   "settingsBudgetTitle": "{account} の支出予算",
   "settingsBudgetWeek": "週",
   "settingsBudgetWindow": "予算",
+  "settingsCardExport": "エージェントによるカードのページ書き出しを許可",
+  "settingsCardExportDescription": "一等航海士と乗組員は、1枚のカードを送信や保存用の1つのウェブページとして書き出せます。オフにするとすべての書き出しが拒否されます。",
   "settingsClaudePolicyAutoMode": "自動モード",
   "settingsClaudePolicyCrew": "Claude の乗組員",
   "settingsClaudePolicyCrewAuto": "ポリシーが権限のバイパスをオフにしているため、Claude Code の自動モードで作業します。Claude Code 自身のレビュアーが各操作を確認し、承認待ちで保留された操作は実行されません。",

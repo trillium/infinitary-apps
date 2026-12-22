@@ -888,6 +888,10 @@
     <string name="cardCrewmateSendFailed">這一行現在無法送出。</string>
     <string name="cardCrewmateSurface">船員</string>
     <string name="cardDecline">拒絕</string>
+    <string name="cardExportAnswerInApp">如需回答，請在 Infinitary 中開啟這張卡片。</string>
+    <string name="cardExportDefault">建議</string>
+    <string name="cardExportFromCrewmate">來自船員</string>
+    <string name="cardExportFromFirstmate">來自大副</string>
     <string name="cardFileInChange">在這次變更中</string>
     <string name="cardFileInFolder">已儲存到檔案夾 %1$s</string>
     <string name="cardFileLabel">檔案</string>
@@ -3032,6 +3036,7 @@
     <string name="panelChangeAutomationPauseAll">暫停所有自動化</string>
     <string name="panelChangeAutomationState">暫停或恢復自動化</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardExport">允許代理將卡片匯出為頁面</string>
     <string name="panelChangeCardSize">卡片大小</string>
     <string name="panelChangeChoiceLeavesAtOnce">選擇後立即前往下一張卡片</string>
     <string name="panelChangeCopyStop">停止在另一台電腦上保留副本</string>
@@ -5003,6 +5008,8 @@
     <string name="settingsBuildContentsFix">· fix</string>
     <string name="settingsBuildContentsImprovement">· improvement</string>
     <string name="settingsBuildContentsTitle">What\'s in this build</string>
+    <string name="settingsCardExport">允許代理將卡片匯出為頁面</string>
+    <string name="settingsCardExportDescription">大副與船員可以把一張卡片寫成單一網頁,用於傳送或保存。關閉後所有匯出都會被拒絕。</string>
     <string name="settingsClaudePolicyAutoMode">自動模式</string>
     <string name="settingsClaudePolicyCrew">Claude 船員</string>
     <string name="settingsClaudePolicyCrewAuto">由於該政策關閉了權限繞過，它們在 Claude Code 的自動模式下工作。Claude Code 自己的審查器會檢查每個操作，被它扣下等待同意的操作不會執行。</string>

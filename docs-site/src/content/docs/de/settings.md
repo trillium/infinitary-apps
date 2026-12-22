@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "dc60d6e31ea377f5"
+    "21247d4f1b41865d"
   "#appearance":
     "bb322c8abdfe0f84"
   "#fonts":
@@ -58,6 +58,9 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
   Aus lässt die Taste und das Mikrofon anderen Apps.
   Siehe [Der erste Offizier](/de/the-first-mate/#talk-instead-of-typing).
 - **Deine Panels** nimmt jedes Panel weg, das dein erster Offizier für dich gebaut hat, und die, die du hinzugefügt hast, bis du es wieder einschaltest.
+- **Agenten dürfen eine Karte als Seite exportieren** ist standardmäßig an.
+  So können dein erster Offizier und die Crew eine Karte, offen oder geschlossen, als einzelne Webseite zum Senden oder Aufbewahren schreiben, mit ihren Worten, Bildern und Schaltflächen als Beschriftungen und ohne etwas von deinen Antworten.
+  Aus lehnt jeden Export ab.
 - **Arbeitsdateien abgeschlossener Aufgaben behalten** legt fest, wie lange die Belege, der temporäre Ordner und die Entwürfe eines Crewmitglieds nach dem Abschluss seiner Aufgabe bleiben: **Eine Woche**, **30 Tage**, **90 Tage**, **Ein Jahr** oder **Bis ich sie entferne**.
   Eine längere Zeit verschiebt sie in einen Ordner für behaltene Arbeitsdateien, getrennt vom Verlauf der Aufgabe, und löscht sie, wenn die Zeit abläuft.
   **Ordner öffnen** zeigt sie, und **Entfernen** löscht sie nach einer Rückfrage alle; eine kürzere Zeit sagt, von wie vielen Aufgaben sie Dateien löscht, und fragt vorher.

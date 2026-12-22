@@ -968,6 +968,10 @@
     <string name="cardCrewmateSendFailed">Não foi possível enviar esta linha agora.</string>
     <string name="cardCrewmateSurface">Tripulante</string>
     <string name="cardDecline">Recusar</string>
+    <string name="cardExportAnswerInApp">Para responder, abra este cartão no Infinitary.</string>
+    <string name="cardExportDefault">Sugerido</string>
+    <string name="cardExportFromCrewmate">De um tripulante</string>
+    <string name="cardExportFromFirstmate">Do imediato</string>
     <string name="cardFileInChange">na mudança</string>
     <string name="cardFileInFolder">salvo na pasta %1$s</string>
     <string name="cardFileLabel">Arquivo</string>
@@ -3238,6 +3242,7 @@
     <string name="panelChangeAutomationPauseAll">Pausar todas as automações</string>
     <string name="panelChangeAutomationState">Pausar ou retomar uma automação</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardExport">Permitir que agentes exportem um cartão como página</string>
     <string name="panelChangeCardSize">Tamanho dos cartões</string>
     <string name="panelChangeChoiceLeavesAtOnce">Ir para o próximo cartão assim que você escolher</string>
     <string name="panelChangeCopyStop">Parar de manter uma cópia em outro computador</string>
@@ -5371,6 +5376,8 @@
     <string name="settingsBuildContentsFix">· fix</string>
     <string name="settingsBuildContentsImprovement">· improvement</string>
     <string name="settingsBuildContentsTitle">What\'s in this build</string>
+    <string name="settingsCardExport">Permitir que agentes exportem um cartão como página</string>
+    <string name="settingsCardExportDescription">O imediato e a tripulação podem escrever um cartão como uma única página web para enviar ou guardar. Desative para recusar toda exportação.</string>
     <string name="settingsClaudePolicyAutoMode">Modo automático</string>
     <string name="settingsClaudePolicyCrew">Tripulantes no Claude</string>
     <string name="settingsClaudePolicyCrewAuto">Eles trabalham no modo automático do Claude Code, porque a política desativa o bypass de permissões. O próprio revisor do Claude Code verifica cada ação, e uma ação que ele retém à espera de um sim não é executada.</string>

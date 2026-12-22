@@ -766,6 +766,10 @@
 "cardCrewmateSendFailed" = "Không thể gửi dòng này ngay lúc này.";
 "cardCrewmateSurface" = "Thủy thủ";
 "cardDecline" = "Từ chối";
+"cardExportAnswerInApp" = "Để trả lời, hãy mở thẻ này trong Infinitary.";
+"cardExportDefault" = "Đề xuất";
+"cardExportFromCrewmate" = "Từ một thủy thủ";
+"cardExportFromFirstmate" = "Từ thuyền phó";
 "cardFileInChange" = "trong thay đổi";
 "cardFileInFolder" = "đã lưu trong thư mục %1$@";
 "cardFileLabel" = "Tệp";
@@ -2717,6 +2721,7 @@
 "panelChangeAutomationPauseAll" = "Tạm dừng mọi tự động hóa";
 "panelChangeAutomationState" = "Tạm dừng hoặc tiếp tục một tự động hóa";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardExport" = "Cho phép tác tử xuất một thẻ thành trang";
 "panelChangeCardSize" = "Kích thước thẻ";
 "panelChangeChoiceLeavesAtOnce" = "Chuyển sang thẻ tiếp theo ngay khi bạn chọn";
 "panelChangeCopyStop" = "Ngừng giữ bản sao trên máy tính khác";
@@ -4441,6 +4446,8 @@
 "settingsBuildContentsFix" = "· fix";
 "settingsBuildContentsImprovement" = "· improvement";
 "settingsBuildContentsTitle" = "What's in this build";
+"settingsCardExport" = "Cho phép tác tử xuất một thẻ thành trang";
+"settingsCardExportDescription" = "Thuyền phó và thủy thủ đoàn có thể ghi một thẻ thành một trang web duy nhất để gửi hoặc lưu. Tắt để mọi lần xuất đều bị từ chối.";
 "settingsClaudePolicyAutoMode" = "Chế độ tự động";
 "settingsClaudePolicyCrew" = "Thủy thủ Claude";
 "settingsClaudePolicyCrewAuto" = "Họ làm việc ở chế độ tự động của Claude Code, vì chính sách tắt chế độ bỏ qua xác nhận quyền. Trình duyệt xét riêng của Claude Code kiểm tra từng thao tác, và thao tác nào bị giữ lại để chờ đồng ý thì không chạy.";

@@ -811,6 +811,10 @@ public enum PhoneMessages {
     public static func `cardCrewmateSendFailed`() -> String { PhoneWords.format("cardCrewmateSendFailed", []) }
     public static func `cardCrewmateSurface`() -> String { PhoneWords.format("cardCrewmateSurface", []) }
     public static func `cardDecline`() -> String { PhoneWords.format("cardDecline", []) }
+    public static func `cardExportAnswerInApp`() -> String { PhoneWords.format("cardExportAnswerInApp", []) }
+    public static func `cardExportDefault`() -> String { PhoneWords.format("cardExportDefault", []) }
+    public static func `cardExportFromCrewmate`() -> String { PhoneWords.format("cardExportFromCrewmate", []) }
+    public static func `cardExportFromFirstmate`() -> String { PhoneWords.format("cardExportFromFirstmate", []) }
     public static func `cardFileInChange`() -> String { PhoneWords.format("cardFileInChange", []) }
     public static func `cardFileInFolder`(`folder`: String) -> String { PhoneWords.format("cardFileInFolder", [`folder`]) }
     public static func `cardFileLabel`() -> String { PhoneWords.format("cardFileLabel", []) }
@@ -2826,6 +2830,7 @@ public enum PhoneMessages {
     public static func `panelChangeAutomationPauseAll`() -> String { PhoneWords.format("panelChangeAutomationPauseAll", []) }
     public static func `panelChangeAutomationState`() -> String { PhoneWords.format("panelChangeAutomationState", []) }
     public static func `panelChangeBuildContents`() -> String { PhoneWords.format("panelChangeBuildContents", []) }
+    public static func `panelChangeCardExport`() -> String { PhoneWords.format("panelChangeCardExport", []) }
     public static func `panelChangeCardSize`() -> String { PhoneWords.format("panelChangeCardSize", []) }
     public static func `panelChangeChoiceLeavesAtOnce`() -> String { PhoneWords.format("panelChangeChoiceLeavesAtOnce", []) }
     public static func `panelChangeCopyStop`() -> String { PhoneWords.format("panelChangeCopyStop", []) }
@@ -4632,6 +4637,8 @@ public enum PhoneMessages {
     public static func `settingsBuildContentsFix`() -> String { PhoneWords.format("settingsBuildContentsFix", []) }
     public static func `settingsBuildContentsImprovement`() -> String { PhoneWords.format("settingsBuildContentsImprovement", []) }
     public static func `settingsBuildContentsTitle`() -> String { PhoneWords.format("settingsBuildContentsTitle", []) }
+    public static func `settingsCardExport`() -> String { PhoneWords.format("settingsCardExport", []) }
+    public static func `settingsCardExportDescription`() -> String { PhoneWords.format("settingsCardExportDescription", []) }
     public static func `settingsClaudePolicyAutoMode`() -> String { PhoneWords.format("settingsClaudePolicyAutoMode", []) }
     public static func `settingsClaudePolicyCrew`() -> String { PhoneWords.format("settingsClaudePolicyCrew", []) }
     public static func `settingsClaudePolicyCrewAuto`() -> String { PhoneWords.format("settingsClaudePolicyCrewAuto", []) }
@@ -8324,6 +8331,10 @@ extension PhoneWords {
         "cardCrewmateSendFailed": [],
         "cardCrewmateSurface": [],
         "cardDecline": [],
+        "cardExportAnswerInApp": [],
+        "cardExportDefault": [],
+        "cardExportFromCrewmate": [],
+        "cardExportFromFirstmate": [],
         "cardFileInChange": [],
         "cardFileInFolder": ["folder"],
         "cardFileLabel": [],
@@ -10339,6 +10350,7 @@ extension PhoneWords {
         "panelChangeAutomationPauseAll": [],
         "panelChangeAutomationState": [],
         "panelChangeBuildContents": [],
+        "panelChangeCardExport": [],
         "panelChangeCardSize": [],
         "panelChangeChoiceLeavesAtOnce": [],
         "panelChangeCopyStop": [],
@@ -12145,6 +12157,8 @@ extension PhoneWords {
         "settingsBuildContentsFix": [],
         "settingsBuildContentsImprovement": [],
         "settingsBuildContentsTitle": [],
+        "settingsCardExport": [],
+        "settingsCardExportDescription": [],
         "settingsClaudePolicyAutoMode": [],
         "settingsClaudePolicyCrew": [],
         "settingsClaudePolicyCrewAuto": [],

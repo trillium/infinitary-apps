@@ -766,6 +766,10 @@
 "cardCrewmateSendFailed" = "Эту строку сейчас не удалось отправить.";
 "cardCrewmateSurface" = "Член экипажа";
 "cardDecline" = "Отклонить";
+"cardExportAnswerInApp" = "Чтобы ответить, откройте эту карточку в Infinitary.";
+"cardExportDefault" = "Предложено";
+"cardExportFromCrewmate" = "От члена экипажа";
+"cardExportFromFirstmate" = "От старпома";
 "cardFileInChange" = "в изменении";
 "cardFileInFolder" = "сохранён в папке %1$@";
 "cardFileLabel" = "Файл";
@@ -2717,6 +2721,7 @@
 "panelChangeAutomationPauseAll" = "Поставить на паузу все автоматизации";
 "panelChangeAutomationState" = "Поставить на паузу или возобновить автоматизацию";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardExport" = "Разрешить агентам экспортировать карточку как страницу";
 "panelChangeCardSize" = "Размер карточек";
 "panelChangeChoiceLeavesAtOnce" = "Сразу переходить к следующей карточке после выбора";
 "panelChangeCopyStop" = "Перестать хранить копию на другом компьютере";
@@ -4441,6 +4446,8 @@
 "settingsBuildContentsFix" = "· fix";
 "settingsBuildContentsImprovement" = "· improvement";
 "settingsBuildContentsTitle" = "What's in this build";
+"settingsCardExport" = "Разрешить агентам экспортировать карточку как страницу";
+"settingsCardExportDescription" = "Старпом и экипаж могут записать одну карточку как единую веб-страницу, чтобы отправить или сохранить. Выключите, чтобы любой экспорт отклонялся.";
 "settingsClaudePolicyAutoMode" = "Автоматический режим";
 "settingsClaudePolicyCrew" = "Члены экипажа на Claude";
 "settingsClaudePolicyCrewAuto" = "Они работают в автоматическом режиме Claude Code, потому что политика отключает обход разрешений. Собственный проверяющий Claude Code оценивает каждое действие, а действие, которое он задерживает до согласия, не выполняется.";

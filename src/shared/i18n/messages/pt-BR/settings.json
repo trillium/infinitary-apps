@@ -307,6 +307,8 @@
   "settingsBudgetTitle": "Orçamento de gastos de {account}",
   "settingsBudgetWeek": "Semana",
   "settingsBudgetWindow": "Orçamento",
+  "settingsCardExport": "Permitir que agentes exportem um cartão como página",
+  "settingsCardExportDescription": "O imediato e a tripulação podem escrever um cartão como uma única página web para enviar ou guardar. Desative para recusar toda exportação.",
   "settingsClaudePolicyAutoMode": "Modo automático",
   "settingsClaudePolicyCrew": "Tripulantes no Claude",
   "settingsClaudePolicyCrewAuto": "Eles trabalham no modo automático do Claude Code, porque a política desativa o bypass de permissões. O próprio revisor do Claude Code verifica cada ação, e uma ação que ele retém à espera de um sim não é executada.",

@@ -12,6 +12,8 @@ The project is named by its name or key; Scratch and the personal workspace are 
 The file lands inside the folder the crewmate's shell was in: a path out of it, or through a link out of it, is refused, and an existing file is replaced only when it is a plain file.
 `--title` is the page's heading; without it the heading is the catalog's "Project update", so the page never names the project unless the caller does.
 
+One card has its own export (`docs/card-export.md`), which reuses this renderer and these refusals.
+
 ## What the page says
 
 The projection is one strict schema (`src/core/clientCopy/projection.ts`): a field the schema does not name cannot be in it, and the builder writes each field from a typed source, never by spreading a record.

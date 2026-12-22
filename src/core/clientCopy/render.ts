@@ -17,9 +17,9 @@ import type { ClientCopy, ClientState, ClientTask } from "./projection";
  * click opens anything (`PAGE_FRAME_STYLE`, `withLogLinesAsWords`).
  */
 
-const escapeText = (text: string): string =>
+export const escapeText = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const escapeAttribute = (text: string): string => escapeText(text).replace(/"/g, "&quot;");
+export const escapeAttribute = (text: string): string => escapeText(text).replace(/"/g, "&quot;");
 
 /**
  * Fixed text, so the page's policy can name its hash and nothing else may run.
@@ -35,7 +35,7 @@ const escapeAttribute = (text: string): string => escapeText(text).replace(/"/g,
  * an empty scrollbar and every picture draws that much narrower.
  */
 // i18n-exempt: page script, read by a browser
-const SIZE_SCRIPT = `for (const frame of document.querySelectorAll("iframe.card-body")) {
+export const SIZE_SCRIPT = `for (const frame of document.querySelectorAll("iframe.card-body")) {
   let watched = null;
   const fit = () => {
     const doc = frame.contentDocument;
@@ -106,13 +106,47 @@ const STEP_WORDS = {
   skipped: m.clientCopyStepSkipped,
 } as const;
 
-function frameDocument(body: string, style: string, language: string): string {
+/**
+ * One card body as the frame's whole document. `fonts` lets the style's
+ * typefaces load, as `data:` addresses only; a page that carries none leaves
+ * the frame's policy as it was.
+ */
+export function frameDocument(
+  body: string,
+  style: string,
+  language: string,
+  fonts = false,
+): string {
   const html = withLogLinesAsWords(cardBodyMarkup(body).html);
-  const policy = "default-src 'none'; img-src data:; style-src 'unsafe-inline'";
+  const policy = `default-src 'none'; img-src data:; ${fonts ? "font-src data:; " : ""}style-src 'unsafe-inline'`;
   return (
     `<!doctype html><html lang="${escapeAttribute(language)}" dir="${textDirection(language)}"><head>` +
     `<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${policy}">` +
     `<base target="_blank"><style>${style}\n${PAGE_FRAME_STYLE}</style></head><body>${html}</body></html>`
+  );
+}
+
+/**
+ * A page's content-security policy: pictures, and typefaces when the page
+ * carries them, only as `data:`, and the one pinned script that sizes the
+ * frames. The one home of the policy the client copy's pages and a card
+ * export's page share.
+ */
+export function pagePolicy(fonts: boolean): string {
+  const scriptHash = createHash("sha256").update(SIZE_SCRIPT).digest("base64");
+  return (
+    `default-src 'none'; style-src 'unsafe-inline'; img-src data:; ${fonts ? "font-src data:; " : ""}frame-src about:; ` +
+    // i18n-exempt: a policy, not words
+    `script-src 'sha256-${scriptHash}'`
+  );
+}
+
+/** One card body's frame on a page: sandboxed so the body draws and can do no more. */
+export function cardFrame(title: string, srcdoc: string): string {
+  return (
+    `<iframe class="card-body" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" ` +
+    // i18n-exempt: markup, not words
+    `title="${escapeAttribute(title)}" srcdoc="${escapeAttribute(srcdoc)}"></iframe>`
   );
 }
 
@@ -128,9 +162,7 @@ function cardMarkup(card: ClientTask["cards"][number], style: string, language: 
   ].join("");
   return (
     `<article class="card"><h4>${escapeText(card.title)}</h4>` +
-    `<iframe class="card-body" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" ` +
-    // i18n-exempt: markup, not words
-    `title="${escapeAttribute(card.title)}" srcdoc="${escapeAttribute(frameDocument(card.body, style, language))}"></iframe>` +
+    cardFrame(card.title, frameDocument(card.body, style, language)) +
     `${lines}</article>`
   );
 }
@@ -171,11 +203,7 @@ export function renderClientCopy(
 ): string {
   const language = currentLanguage();
   const title = options.title?.trim() || m.clientCopyHeading();
-  const scriptHash = createHash("sha256").update(SIZE_SCRIPT).digest("base64");
-  const policy =
-    `default-src 'none'; style-src 'unsafe-inline'; img-src data:; frame-src about:; ` +
-    // i18n-exempt: a policy, not words
-    `script-src 'sha256-${scriptHash}'`;
+  const policy = pagePolicy(false);
   const pageStyle = `${options.style}
 body{margin:0;padding:2rem 1rem;background:var(--bg-0);color:var(--fg-1)}
 main{max-width:52rem;margin:0 auto}

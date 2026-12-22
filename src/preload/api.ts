@@ -661,6 +661,8 @@ export function createApi(
         readableRequest("inf:settings:runbooks:set", () =>
           invoke("inf:settings:runbooks:set", id, enabled),
         ),
+      getCardExport: () => invoke("inf:settings:card-export:get"),
+      setCardExport: (enabled) => invoke("inf:settings:card-export:set", enabled),
       getPersonalResources: () => invoke("inf:settings:personal-resources:get"),
       setPersonalResources: (enabled) =>
         readableRequest("inf:settings:personal-resources:set", () =>

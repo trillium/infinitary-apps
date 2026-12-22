@@ -805,6 +805,10 @@ cardCrewmateLog
 cardCrewmateSendFailed		
 cardCrewmateSurface		
 cardDecline		
+cardExportAnswerInApp		
+cardExportDefault		
+cardExportFromCrewmate		
+cardExportFromFirstmate		
 cardFileInChange		
 cardFileInFolder	folder	
 cardFileLabel		
@@ -2820,6 +2824,7 @@ panelChangeAutomationEdit
 panelChangeAutomationPauseAll		
 panelChangeAutomationState		
 panelChangeBuildContents		
+panelChangeCardExport		
 panelChangeCardSize		
 panelChangeChoiceLeavesAtOnce		
 panelChangeCopyStop		
@@ -4626,6 +4631,8 @@ settingsBuildContentsFeature
 settingsBuildContentsFix		
 settingsBuildContentsImprovement		
 settingsBuildContentsTitle		
+settingsCardExport		
+settingsCardExportDescription		
 settingsClaudePolicyAutoMode		
 settingsClaudePolicyCrew		
 settingsClaudePolicyCrewAuto		

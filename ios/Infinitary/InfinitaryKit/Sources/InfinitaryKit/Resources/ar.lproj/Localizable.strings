@@ -766,6 +766,10 @@
 "cardCrewmateSendFailed" = "تعذّر إرسال هذا السطر الآن.";
 "cardCrewmateSurface" = "فرد الطاقم";
 "cardDecline" = "رفض";
+"cardExportAnswerInApp" = "للرد، افتح هذه البطاقة في Infinitary.";
+"cardExportDefault" = "مقترح";
+"cardExportFromCrewmate" = "من فرد من الطاقم";
+"cardExportFromFirstmate" = "من نائب القبطان";
 "cardFileInChange" = "ضمن التغيير";
 "cardFileInFolder" = "حُفظ في المجلد %1$@";
 "cardFileLabel" = "ملف";
@@ -2717,6 +2721,7 @@
 "panelChangeAutomationPauseAll" = "إيقاف كل الأتمتة مؤقتًا";
 "panelChangeAutomationState" = "إيقاف أتمتة مؤقتًا أو استئنافها";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardExport" = "السماح للوكلاء بتصدير بطاقة كصفحة";
 "panelChangeCardSize" = "حجم البطاقات";
 "panelChangeChoiceLeavesAtOnce" = "الانتقال إلى البطاقة التالية فور الاختيار";
 "panelChangeCopyStop" = "إيقاف الاحتفاظ بنسخة على حاسوب آخر";
@@ -4441,6 +4446,8 @@
 "settingsBuildContentsFix" = "· fix";
 "settingsBuildContentsImprovement" = "· improvement";
 "settingsBuildContentsTitle" = "What's in this build";
+"settingsCardExport" = "السماح للوكلاء بتصدير بطاقة كصفحة";
+"settingsCardExportDescription" = "يمكن لنائب القبطان والطاقم كتابة بطاقة واحدة كصفحة ويب واحدة للإرسال أو الحفظ. أوقف التشغيل لرفض كل تصدير.";
 "settingsClaudePolicyAutoMode" = "الوضع التلقائي";
 "settingsClaudePolicyCrew" = "أفراد الطاقم على Claude";
 "settingsClaudePolicyCrewAuto" = "يعملون في الوضع التلقائي لـ Claude Code، لأن السياسة توقف تجاوز الأذونات. يتحقق مراجع Claude Code نفسه من كل إجراء، ولا يُنفَّذ الإجراء الذي يوقفه بانتظار الموافقة.";

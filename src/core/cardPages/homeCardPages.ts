@@ -4,6 +4,9 @@ import type { CardStore } from "../storage/cardStore";
 import { CardPageStore } from "./cardPageStore";
 import { CardPages } from "./cardPages";
 
+/** Card export is wired beside the card pages at the home. */
+export { startHomeCardExport } from "../clientCopy/cardExport";
+
 /**
  * The curated card pages (`docs/card-pages.md`): the one store of pages in the
  * data folder, the note each raises, and the sweep that ends one when its

@@ -888,6 +888,10 @@
     <string name="cardCrewmateSendFailed">지금은 이 줄을 보낼 수 없어요.</string>
     <string name="cardCrewmateSurface">선원</string>
     <string name="cardDecline">거절</string>
+    <string name="cardExportAnswerInApp">답하려면 Infinitary에서 이 카드를 여세요.</string>
+    <string name="cardExportDefault">추천</string>
+    <string name="cardExportFromCrewmate">선원이 보냄</string>
+    <string name="cardExportFromFirstmate">일등항해사가 보냄</string>
     <string name="cardFileInChange">변경에 포함됨</string>
     <string name="cardFileInFolder">%1$s 폴더에 저장됨</string>
     <string name="cardFileLabel">파일</string>
@@ -3032,6 +3036,7 @@
     <string name="panelChangeAutomationPauseAll">모든 자동화 일시 중지</string>
     <string name="panelChangeAutomationState">자동화 일시 중지 또는 재개</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardExport">에이전트가 카드를 페이지로 내보내도록 허용</string>
     <string name="panelChangeCardSize">카드 크기</string>
     <string name="panelChangeChoiceLeavesAtOnce">선택하면 바로 다음 카드로 이동</string>
     <string name="panelChangeCopyStop">다른 컴퓨터의 사본 보관 중지</string>
@@ -5003,6 +5008,8 @@
     <string name="settingsBuildContentsFix">· fix</string>
     <string name="settingsBuildContentsImprovement">· improvement</string>
     <string name="settingsBuildContentsTitle">What\'s in this build</string>
+    <string name="settingsCardExport">에이전트가 카드를 페이지로 내보내도록 허용</string>
+    <string name="settingsCardExportDescription">일등항해사와 선원들이 카드 한 장을 보내거나 보관할 수 있는 웹 페이지 하나로 저장할 수 있습니다. 끄면 모든 내보내기가 거부됩니다.</string>
     <string name="settingsClaudePolicyAutoMode">자동 모드</string>
     <string name="settingsClaudePolicyCrew">Claude 선원</string>
     <string name="settingsClaudePolicyCrewAuto">정책이 권한 우회를 꺼 두었기 때문에 Claude Code의 자동 모드에서 작업합니다. Claude Code 자체 검토자가 각 작업을 확인하며, 승인을 기다리며 보류된 작업은 실행되지 않습니다.</string>

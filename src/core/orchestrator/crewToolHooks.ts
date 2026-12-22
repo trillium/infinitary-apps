@@ -1,5 +1,6 @@
 import { homedir } from "node:os";
 import { join } from "node:path";
+import type { ExportCardInput } from "@shared/cardExport";
 import type { CheckChangeInput } from "@shared/checkRepair";
 import { type SpeedSelection, speedNote } from "@shared/crewSpeed";
 import { COMPUTER, HOME } from "@shared/deviceNames";
@@ -263,6 +264,7 @@ export class CrewToolHooks {
         ? {}
         : {
             onReadCard: (cardId: string) => this.core.crewmateCards.readCard(cardId),
+            onExportCard: (input: ExportCardInput) => this.core.hostOps.exportCard(input),
             onQueryTasks: (input: TaskQueryInput) => this.queryTasks(input),
             ...this.knowledgeHooks(task, machine),
             ...this.panelToolHooks(task, personal),

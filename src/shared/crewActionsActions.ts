@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { ActionLine } from "./actions";
 import { approvalModeSchema, type CrewActionsView } from "./approvalMode";
+import { cardExportLines } from "./cardExportActions";
 
 /**
  * The catalog line for the person's Crew actions pick (docs/managed-policy.md,
@@ -9,6 +10,8 @@ import { approvalModeSchema, type CrewActionsView } from "./approvalMode";
  * allow, naming the organization.
  */
 export const crewActionsLines = {
+  // Settings → General's two switches the first mate may change share one group, which keeps actions.ts under its line cap.
+  ...cardExportLines,
   "crew-actions": {
     area: "general",
     tier: "asked",

@@ -888,6 +888,10 @@
     <string name="cardCrewmateSendFailed">この行は今は送信できませんでした。</string>
     <string name="cardCrewmateSurface">乗組員</string>
     <string name="cardDecline">お断り</string>
+    <string name="cardExportAnswerInApp">回答するには、Infinitary でこのカードを開いてください。</string>
+    <string name="cardExportDefault">おすすめ</string>
+    <string name="cardExportFromCrewmate">乗組員から</string>
+    <string name="cardExportFromFirstmate">一等航海士から</string>
     <string name="cardFileInChange">変更に含まれる</string>
     <string name="cardFileInFolder">フォルダ %1$s に保存しました</string>
     <string name="cardFileLabel">ファイル</string>
@@ -3032,6 +3036,7 @@
     <string name="panelChangeAutomationPauseAll">すべての自動化を一時停止</string>
     <string name="panelChangeAutomationState">自動化の一時停止と再開</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardExport">エージェントによるカードのページ書き出しを許可</string>
     <string name="panelChangeCardSize">カードのサイズ</string>
     <string name="panelChangeChoiceLeavesAtOnce">選んだらすぐ次のカードへ進む</string>
     <string name="panelChangeCopyStop">別のコンピュータでのコピー保持をやめる</string>
@@ -5003,6 +5008,8 @@
     <string name="settingsBuildContentsFix">· fix</string>
     <string name="settingsBuildContentsImprovement">· improvement</string>
     <string name="settingsBuildContentsTitle">What\'s in this build</string>
+    <string name="settingsCardExport">エージェントによるカードのページ書き出しを許可</string>
+    <string name="settingsCardExportDescription">一等航海士と乗組員は、1枚のカードを送信や保存用の1つのウェブページとして書き出せます。オフにするとすべての書き出しが拒否されます。</string>
     <string name="settingsClaudePolicyAutoMode">自動モード</string>
     <string name="settingsClaudePolicyCrew">Claude の乗組員</string>
     <string name="settingsClaudePolicyCrewAuto">ポリシーが権限のバイパスをオフにしているため、Claude Code の自動モードで作業します。Claude Code 自身のレビュアーが各操作を確認し、承認待ちで保留された操作は実行されません。</string>

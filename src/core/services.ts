@@ -17,7 +17,7 @@ import { CommandRelay } from "./axi/commandRelay";
 import { recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
 import { openTaskChannel } from "./browser/homeTaskBrowsers";
-import { startHomeCardPages } from "./cardPages/homeCardPages";
+import { startHomeCardExport, startHomeCardPages } from "./cardPages/homeCardPages";
 import { readClaudeWorkSettings, resolvePlacedClaudePolicyFixture } from "./claude/claudeAccess";
 import { claudeCrewMode } from "./claude/claudePermissionMode";
 import { defaultClaudeConfigDir } from "./claude/claudeQuota";
@@ -1117,7 +1117,9 @@ export async function createServices(
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
   const cardPages = startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
   const logs = startHomeLog({ paths, host, devices, homeName, supervisor });
-  // Connected services (docs/connector.md) and the screens they read (docs/screens.md).
+  startHomeCardExport({ cardStore, paths, host, supervisor, settings });
+  // Services the captain connected through `infinitary-axi mcp` (docs/connector.md), and the
+  // screens they read: which card each window and phone shows in front (docs/screens.md).
   const { connector, screens } = startHomeConnector({
     dataDir: paths.userData,
     note: (text, source) => integrationInbox.door.note({ text, source }),

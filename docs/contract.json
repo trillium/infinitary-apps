@@ -118054,7 +118054,7 @@
         "prefixItems": [
           {
             "minItems": 1,
-            "maxItems": 13,
+            "maxItems": 14,
             "type": "array",
             "items": {
               "type": "string",
@@ -118065,6 +118065,7 @@
                 "window-size",
                 "crew-model-names",
                 "task-key-names",
+                "card-export",
                 "ambient-music",
                 "notifications",
                 "cost-limit",
@@ -123298,6 +123299,36 @@
         "required": [
           "rows"
         ]
+      }
+    },
+    "inf:settings:card-export:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:card-export:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "boolean"
       }
     },
     "inf:settings:personal-resources:get": {
@@ -138903,6 +138934,7 @@
                       "notifications",
                       "runbook",
                       "runbook-copy",
+                      "card-export",
                       "personal-resources",
                       "window-wash",
                       "window-size",
@@ -139599,6 +139631,7 @@
                       "notifications",
                       "runbook",
                       "runbook-copy",
+                      "card-export",
                       "personal-resources",
                       "window-wash",
                       "window-size",
@@ -140535,6 +140568,7 @@
                       "notifications",
                       "runbook",
                       "runbook-copy",
+                      "card-export",
                       "personal-resources",
                       "window-wash",
                       "window-size",
@@ -144606,6 +144640,68 @@
         "required": [
           "text"
         ]
+      }
+    },
+    "inf:work:export-card": {
+      "effect": "read",
+      "reach": "work",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "task": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "callId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "input": {
+                "type": "object",
+                "properties": {
+                  "cardId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "cardId"
+                ]
+              }
+            },
+            "required": [
+              "task",
+              "callId",
+              "input"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "html": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "refused": {
+            "type": "string",
+            "enum": [
+              "refused",
+              "invalid"
+            ]
+          }
+        }
       }
     },
     "inf:work:followup": {
@@ -170763,6 +170859,7 @@
                       "notifications",
                       "runbook",
                       "runbook-copy",
+                      "card-export",
                       "personal-resources",
                       "window-wash",
                       "window-size",
@@ -171459,6 +171556,7 @@
                       "notifications",
                       "runbook",
                       "runbook-copy",
+                      "card-export",
                       "personal-resources",
                       "window-wash",
                       "window-size",
@@ -172255,6 +172353,7 @@
                       "notifications",
                       "runbook",
                       "runbook-copy",
+                      "card-export",
                       "personal-resources",
                       "window-wash",
                       "window-size",

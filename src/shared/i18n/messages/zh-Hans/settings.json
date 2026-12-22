@@ -297,6 +297,8 @@
   "settingsBudgetTitle": "{account} 的支出预算",
   "settingsBudgetWeek": "每周",
   "settingsBudgetWindow": "预算",
+  "settingsCardExport": "允许代理将卡片导出为页面",
+  "settingsCardExportDescription": "大副和船员可以把一张卡片写成单个网页,用于发送或保存。关闭后所有导出都会被拒绝。",
   "settingsClaudePolicyAutoMode": "自动模式",
   "settingsClaudePolicyCrew": "Claude 船员",
   "settingsClaudePolicyCrewAuto": "由于该策略关闭了权限绕过，它们在 Claude Code 的自动模式下工作。Claude Code 自己的审查器会检查每个操作，被它扣下等待同意的操作不会运行。",

@@ -888,6 +888,10 @@
     <string name="cardCrewmateSendFailed">Không thể gửi dòng này ngay lúc này.</string>
     <string name="cardCrewmateSurface">Thủy thủ</string>
     <string name="cardDecline">Từ chối</string>
+    <string name="cardExportAnswerInApp">Để trả lời, hãy mở thẻ này trong Infinitary.</string>
+    <string name="cardExportDefault">Đề xuất</string>
+    <string name="cardExportFromCrewmate">Từ một thủy thủ</string>
+    <string name="cardExportFromFirstmate">Từ thuyền phó</string>
     <string name="cardFileInChange">trong thay đổi</string>
     <string name="cardFileInFolder">đã lưu trong thư mục %1$s</string>
     <string name="cardFileLabel">Tệp</string>
@@ -3032,6 +3036,7 @@
     <string name="panelChangeAutomationPauseAll">Tạm dừng mọi tự động hóa</string>
     <string name="panelChangeAutomationState">Tạm dừng hoặc tiếp tục một tự động hóa</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardExport">Cho phép tác tử xuất một thẻ thành trang</string>
     <string name="panelChangeCardSize">Kích thước thẻ</string>
     <string name="panelChangeChoiceLeavesAtOnce">Chuyển sang thẻ tiếp theo ngay khi bạn chọn</string>
     <string name="panelChangeCopyStop">Ngừng giữ bản sao trên máy tính khác</string>
@@ -5003,6 +5008,8 @@
     <string name="settingsBuildContentsFix">· fix</string>
     <string name="settingsBuildContentsImprovement">· improvement</string>
     <string name="settingsBuildContentsTitle">What\'s in this build</string>
+    <string name="settingsCardExport">Cho phép tác tử xuất một thẻ thành trang</string>
+    <string name="settingsCardExportDescription">Thuyền phó và thủy thủ đoàn có thể ghi một thẻ thành một trang web duy nhất để gửi hoặc lưu. Tắt để mọi lần xuất đều bị từ chối.</string>
     <string name="settingsClaudePolicyAutoMode">Chế độ tự động</string>
     <string name="settingsClaudePolicyCrew">Thủy thủ Claude</string>
     <string name="settingsClaudePolicyCrewAuto">Họ làm việc ở chế độ tự động của Claude Code, vì chính sách tắt chế độ bỏ qua xác nhận quyền. Trình duyệt xét riêng của Claude Code kiểm tra từng thao tác, và thao tác nào bị giữ lại để chờ đồng ý thì không chạy.</string>

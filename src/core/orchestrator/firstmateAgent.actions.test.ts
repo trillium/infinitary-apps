@@ -58,6 +58,7 @@ describe("FirstmateAgent", () => {
       "create_task",
       "crew_status",
       "emit_card",
+      "export_card",
       "flag_duplicate",
       "gather_cards",
       "interrupt_crewmate",

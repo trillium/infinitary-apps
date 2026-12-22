@@ -281,8 +281,8 @@ describe("task command help gives back what each typed tool's schema gives", () 
    * Rule: a verb's help gives back each of its schema's fields with its type,
    * whether it is required, each allowed value and each limit.
    */
-  it("gives back every field, requirement, allowed value and limit of all 23 tools", async () => {
-    expect(VERBS).toHaveLength(23);
+  it("gives back every field, requirement, allowed value and limit of all 24 tools", async () => {
+    expect(VERBS).toHaveLength(24);
     let jsonFlags = 0;
     for (const { command, verb, spec } of VERBS) {
       const help = decode(await helpText(command, [verb, "--help"])) as VerbHelp;

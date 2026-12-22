@@ -312,6 +312,8 @@
   "settingsBudgetTitle": "Бюджет расходов для аккаунта {account}",
   "settingsBudgetWeek": "Неделя",
   "settingsBudgetWindow": "Бюджет",
+  "settingsCardExport": "Разрешить агентам экспортировать карточку как страницу",
+  "settingsCardExportDescription": "Старпом и экипаж могут записать одну карточку как единую веб-страницу, чтобы отправить или сохранить. Выключите, чтобы любой экспорт отклонялся.",
   "settingsClaudePolicyAutoMode": "Автоматический режим",
   "settingsClaudePolicyCrew": "Члены экипажа на Claude",
   "settingsClaudePolicyCrewAuto": "Они работают в автоматическом режиме Claude Code, потому что политика отключает обход разрешений. Собственный проверяющий Claude Code оценивает каждое действие, а действие, которое он задерживает до согласия, не выполняется.",

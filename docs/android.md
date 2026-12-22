@@ -586,7 +586,7 @@ With no computer joined, as with the sample open or after Leave, each says to op
 None answers a card or changes work beyond the one message, and none runs on a locked phone: Android starts app shortcuts only from an unlocked launcher, and the panel does not show over the lock screen.
 
 Beside the four, the record's waiting cards are offered as dynamic shortcuts in Home's order (`CardShortcuts`), each opening its card through the widget's link; they follow each change of the record's waiting cards, so after Leave none is offered.
-A launcher shows as many shortcuts in an icon's menu as it has room for, and Android's guidance puts that at four, so beside the four fixed shortcuts a card shortcut may not show there.
+A launcher shows only as many shortcuts in an icon's menu as it has room for, and each launcher chooses which: a Pixel's shows four and keeps up to two card shortcuts by leaving out the last fixed ones, so while one card waits its menu leaves out Read my card, and while two wait Open a waiting card too; a shortcut placed on the home screen stays there either way.
 A write with the same cards asks nothing of Android, which allows an app out of the foreground about ten shortcut updates a day; an update that limit refuses, which Android answers with false, is asked again at the next write.
 A card shortcut placed on the home screen cannot be taken off it by the app, so once its card no longer waits it takes the words Open a waiting card and then turns off, and a card's title stays outside the app only until Android takes that retitle; it turns on again if the card waits again.
 Android's App Functions are left out.

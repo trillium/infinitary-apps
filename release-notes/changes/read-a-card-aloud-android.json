@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "cards",
       "title": "Have a card read aloud on Android",
-      "body": "Each card in the Android app now gets a speaker button, with Read cards aloud on in Settings unless you turn it off. It reads the card's title, its body and its choices in your phone's own voice, and a strip lets you pause, step between lines and change the speed. Tap a paragraph to jump there. A speaker button beside a first mate reply or a message in a card's thread reads just that one. Press and hold the app's icon and choose Read my card to hear the first waiting card, or press Ctrl+Alt+S on a keyboard.",
+      "body": "Each card in the Android app now gets a speaker button, with Read cards aloud on in Settings unless you turn it off. It reads the card's title, its body and its choices in your phone's own voice, and a strip lets you pause, step between lines and change the speed. Tap a paragraph to jump there. A speaker button beside a first mate reply or a message in a card's thread reads just that one. Read my card, an app shortcut you can keep on your home screen, reads the first waiting card, and Ctrl+Alt+S on a keyboard starts or stops a reading.",
       "noDocsSite": "The docs site has no Android page; its iPhone and iPad page already says how reading a card aloud works.",
       "provenance": {
         "origin": "change"

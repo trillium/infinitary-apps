@@ -243662,7 +243662,7 @@ svg { ${pinned} }
   let canvasFloor = "";
   function setCanvasFloor() {
     if (!canvasSeen || canvasPageWidth <= 0) return;
-    const whole = Math.min(1, canvasSeen.width * canvasSeen.scale / canvasPageWidth);
+    const whole = Math.min(1, Math.round(canvasSeen.width * canvasSeen.scale) / canvasPageWidth);
     const floor = whole.toFixed(3);
     if (floor === canvasFloor) return;
     canvasFloor = floor;

@@ -117,7 +117,7 @@ let canvasFloor = "";
  * `window.innerWidth` do on iOS. */
 function setCanvasFloor() {
   if (!canvasSeen || canvasPageWidth <= 0) return;
-  const whole = Math.min(1, canvasSeen.width * canvasSeen.scale / canvasPageWidth);
+  const whole = Math.min(1, Math.round(canvasSeen.width * canvasSeen.scale) / canvasPageWidth);
   // A pinch sends a view each frame; WebKit reads a viewport rewrite as a change even when the value is the same.
   const floor = whole.toFixed(3);
   if (floor === canvasFloor) return;

@@ -16473,6 +16473,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `このサーバーから追加したモデルは、無料かつ「簡単な作業のみ」で始まります。価格は「名前と価格」で、「簡単な作業のみ」は保存したモデルの行で変更できます。`;
       case "ko":
         return `이 서버에서 추가한 모델은 무료와 간단한 작업만으로 시작합니다. 가격은 이름과 가격에서, 간단한 작업만은 저장된 모델의 줄에서 바꿀 수 있습니다.`;
+      case "pl":
+        return `Modele dodane z tego serwera zaczynają jako Bezpłatne i tylko do prostej pracy. Ceny są w polu Nazwa i cena; „Tylko prosta praca” widnieje w wierszu zapisanego modelu.`;
       case "pt-BR":
         return `Os modelos que você adiciona deste servidor começam como Grátis e Somente trabalho simples. Os preços ficam em Nome e preço; Somente trabalho simples fica na linha do modelo salvo.`;
       case "ru":
@@ -16504,6 +16506,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `llama.cpp server`;
       case "ko":
         return `llama.cpp server`;
+      case "pl":
+        return `Serwer llama.cpp`;
       case "pt-BR":
         return `llama.cpp server`;
       case "ru":
@@ -16535,6 +16539,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `llama.cpp サーバーの既定ポートは 9931 です。古いビルドや Docker の例では 8080 を使います。該当する場合はアドレスを変更してください。`;
       case "ko":
         return `llama.cpp 서버의 기본 포트는 9931입니다. 이전 빌드와 Docker 예제는 8080을 사용하므로, 해당하면 주소를 바꾸세요.`;
+      case "pl":
+        return `Serwer llama.cpp domyślnie nasłuchuje na porcie 9931. Starsze wersje i przykłady Dockera używają portu 8080: zmień adres, jeśli twój tak robi.`;
       case "pt-BR":
         return `O servidor llama.cpp escuta na porta 9931 por padrão. Builds antigos e exemplos de Docker usam a porta 8080: mude o endereço se for o seu caso.`;
       case "ru":
@@ -16566,6 +16572,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `MLX server`;
       case "ko":
         return `MLX server`;
+      case "pl":
+        return `Serwer MLX`;
       case "pt-BR":
         return `MLX server`;
       case "ru":
@@ -16596,6 +16604,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ja":
         return `Ollama`;
       case "ko":
+        return `Ollama`;
+      case "pl":
         return `Ollama`;
       case "pt-BR":
         return `Ollama`;
@@ -16628,6 +16638,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `このサーバーはウィンドウサイズを示しません。各行のサイズを入力するか、保存時に提示されるサイズを使ってください。`;
       case "ko":
         return `이 서버는 창 크기를 알려주지 않습니다. 각 줄의 크기를 입력하거나 저장이 제안하는 크기를 사용하세요.`;
+      case "pl":
+        return `Ten serwer nie podaje rozmiaru okna. Wpisz rozmiary każdego wiersza albo użyj rozmiarów, które proponuje Zapis.`;
       case "pt-BR":
         return `Este servidor não informa o tamanho da janela. Digite os tamanhos de cada linha ou use os que Salvar oferece.`;
       case "ru":
@@ -16659,6 +16671,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `ローカルサーバーから始める`;
       case "ko":
         return `로컬 서버로 시작`;
+      case "pl":
+        return `Zacznij od serwera lokalnego`;
       case "pt-BR":
         return `Começar com um servidor local`;
       case "ru":

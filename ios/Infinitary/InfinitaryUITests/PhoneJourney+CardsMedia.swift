@@ -98,7 +98,7 @@ extension PhoneJourney {
         _ = try await home("capture-picture-start")
         canvas.pinch(withScale: 1.6, velocity: 1)
         let zoomedInWidth = canvas.images["Blue harbour survey"].firstMatch.frame.width
-        // The swipes pan the zoomed picture and move the view before a smaller pinch out.
+        // The swipes pan the zoomed picture and move the view before the pinch out.
         for _ in 0..<3 { canvas.swipeUp() }
         picture("canvas-zoomed")
         _ = try await home("capture-stop")

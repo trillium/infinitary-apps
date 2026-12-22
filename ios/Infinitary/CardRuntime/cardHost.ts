@@ -93,10 +93,6 @@ type CanvasView = { left: number; top: number; width: number; height: number; sc
 const OFFER = "phone";
 const native = (message: unknown) => window.webkit.messageHandlers.cardHost.postMessage(message);
 let frame: HTMLIFrameElement | undefined;
-// The screen's width in layout points, read while the page is empty. Once the frame is as wide as the Mac layout, iOS WebKit
-// reports that width as the document's, which made the zoom floor 1; the pinch moves innerWidth, so a rotation reads it only at rest.
-let deviceWidth = document.documentElement.clientWidth;
-window.addEventListener("resize", () => { if ((window.visualViewport?.scale ?? 1) < 1.01) deviceWidth = window.innerWidth; });
 let documentID: string | undefined;
 let input: Input;
 let linked: string[] = [];
@@ -114,6 +110,20 @@ const reveals = new Map<number, (revealed: Revealed) => void>();
 const questionings = new Map<number, (questioned: Questioned) => void>();
 /** What the phone last said is in view of the canvas, kept for a frame that was not listening yet. */
 let canvasSeen: CanvasView | undefined;
+let canvasPageWidth = 0;
+let canvasFloor = "";
+/** The phone zooms out to the page's whole width and in to four times it. The screen's width in layout points is what the phone
+ * sees times its zoom: neither the frame's width nor the pinch moves it, as `document.documentElement.clientWidth` and
+ * `window.innerWidth` do on iOS. */
+function setCanvasFloor() {
+  if (!canvasSeen || canvasPageWidth <= 0) return;
+  const whole = Math.min(1, canvasSeen.width * canvasSeen.scale / canvasPageWidth);
+  // A pinch sends a view each frame; WebKit reads a viewport rewrite as a change even when the value is the same.
+  const floor = whole.toFixed(3);
+  if (floor === canvasFloor) return;
+  canvasFloor = floor;
+  window.document.querySelector('meta[name="viewport"]')?.setAttribute("content", `width=device-width, initial-scale=1, minimum-scale=${floor}, maximum-scale=4, user-scalable=yes`);
+}
 function sendCanvasVisible() {
   if (documentID && input?.canvas && canvasSeen) send({ type: "canvas-visible", document: documentID, ...canvasSeen });
 }
@@ -247,10 +257,8 @@ window.addEventListener("message", (event: MessageEvent) => {
       if (message.width !== undefined && message.height !== undefined) {
         frame.style.width = `${Math.max(1, message.width)}px`;
         frame.style.height = `${Math.max(48, message.height)}px`;
-        // The phone zooms out to the page's whole width and in to four times it.
-        const meta = window.document.querySelector('meta[name="viewport"]');
-        const whole = Math.min(1, deviceWidth / Math.max(1, message.width));
-        meta?.setAttribute("content", `width=device-width, initial-scale=1, minimum-scale=${whole.toFixed(3)}, maximum-scale=4, user-scalable=yes`);
+        canvasPageWidth = message.width;
+        setCanvasFloor();
       }
       sendCanvasVisible();
       void native({ type: "canvas-view", block: message.block, blocks: message.blocks, width: message.width ?? null, height: message.height ?? null }).catch(() => {});
@@ -457,6 +465,7 @@ window.phoneCard = {
   // What the phone's scroll view shows of the canvas now, which the frame's map, nearest block and keys read.
   canvasVisible(view) {
     canvasSeen = view;
+    setCanvasFloor();
     sendCanvasVisible();
   },
   // Where the nth block of the body stands in the card's own frame, so the card scrolls there once its canvas closes.

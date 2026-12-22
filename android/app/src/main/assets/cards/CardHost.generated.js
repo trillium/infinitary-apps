@@ -243648,10 +243648,6 @@ svg { ${pinned} }
   const OFFER = "phone";
   const native = (message) => window.webkit.messageHandlers.cardHost.postMessage(message);
   let frame;
-  let deviceWidth = document.documentElement.clientWidth;
-  window.addEventListener("resize", () => {
-    if ((window.visualViewport?.scale ?? 1) < 1.01) deviceWidth = window.innerWidth;
-  });
   let documentID;
   let input;
   let linked = [];
@@ -243662,6 +243658,16 @@ svg { ${pinned} }
   const reveals = /* @__PURE__ */ new Map();
   const questionings = /* @__PURE__ */ new Map();
   let canvasSeen;
+  let canvasPageWidth = 0;
+  let canvasFloor = "";
+  function setCanvasFloor() {
+    if (!canvasSeen || canvasPageWidth <= 0) return;
+    const whole = Math.min(1, canvasSeen.width * canvasSeen.scale / canvasPageWidth);
+    const floor = whole.toFixed(3);
+    if (floor === canvasFloor) return;
+    canvasFloor = floor;
+    window.document.querySelector('meta[name="viewport"]')?.setAttribute("content", `width=device-width, initial-scale=1, minimum-scale=${floor}, maximum-scale=4, user-scalable=yes`);
+  }
   function sendCanvasVisible() {
     if (documentID && input?.canvas && canvasSeen) send({ type: "canvas-visible", document: documentID, ...canvasSeen });
   }
@@ -243809,9 +243815,8 @@ svg { ${pinned} }
         if (message.width !== void 0 && message.height !== void 0) {
           frame.style.width = `${Math.max(1, message.width)}px`;
           frame.style.height = `${Math.max(48, message.height)}px`;
-          const meta = window.document.querySelector('meta[name="viewport"]');
-          const whole = Math.min(1, deviceWidth / Math.max(1, message.width));
-          meta?.setAttribute("content", `width=device-width, initial-scale=1, minimum-scale=${whole.toFixed(3)}, maximum-scale=4, user-scalable=yes`);
+          canvasPageWidth = message.width;
+          setCanvasFloor();
         }
         sendCanvasVisible();
         void native({ type: "canvas-view", block: message.block, blocks: message.blocks, width: message.width ?? null, height: message.height ?? null }).catch(() => {
@@ -244071,6 +244076,7 @@ svg { ${pinned} }
     // What the phone's scroll view shows of the canvas now, which the frame's map, nearest block and keys read.
     canvasVisible(view) {
       canvasSeen = view;
+      setCanvasFloor();
       sendCanvasVisible();
     },
     // Where the nth block of the body stands in the card's own frame, so the card scrolls there once its canvas closes.

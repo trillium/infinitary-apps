@@ -62,6 +62,13 @@ describe("citedWordsForAct", () => {
     expect(!kept.ok && kept.text).toContain("scheduled");
   });
 
+  // Intent: INF-11307 - a call's words are a transcript, never the captain's own typed words.
+  it("refuses the words of a call", () => {
+    const call = citedWordsForAct({ ...typedTurn(), spoken: true }, {}, none, true);
+    expect(call.ok).toBe(false);
+    expect(!call.ok && call.text).toContain("spoken on a call");
+  });
+
   it("refuses everything with the switch off", () => {
     const off = citedWordsForAct(typedTurn(), {}, none, false);
     expect(off.ok).toBe(false);
@@ -150,6 +157,16 @@ describe("CaptainOverrides.typedWordsFor", () => {
     const found = overridesWith({ id: 3, at: 50 }, undefined).typedWordsFor("c1", undefined);
     expect(found.ok).toBe(false);
     expect(!found.ok && found.text).toContain("a click on its buttons is a choice");
+  });
+
+  // Intent: the fork's rule that a call's words are a transcript, never typed words, meets upstream 0.8.20's voice mark on card replies.
+  it("refuses a reply spoken on a call under a card, whose words are a transcript", () => {
+    const found = overridesWith({ id: 3, at: 50, through: "voice" }, "remove it").typedWordsFor(
+      "c1",
+      undefined,
+    );
+    expect(found.ok).toBe(false);
+    expect(!found.ok && found.text).toContain("spoken on a call, not typed");
   });
 
   it("reads the line typed in a Crewmate tab, with the command's mark", () => {

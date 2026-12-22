@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "devices",
       "title": "Update another computer from your phone",
-      "body": "When a card asks you to update Infinitary on another computer, such as Update Infinitary on a Mac mini, you can now press Update it, Update now or Match on your iPhone, iPad or Android phone and the first mate does it. A computer that needs a password, a command or a package line there still asks you on your computer.",
+      "body": "When a card asks you to update Infinitary on another computer, such as Update Infinitary on a Mac mini, you can now press Update it or Match on your iPhone, iPad or Android phone and the first mate does it. A computer that needs a password, a command or a package line there still asks you on your computer.",
       "picture": {
         "dark": "phone-presses-update-it-dark.webp",
         "light": "phone-presses-update-it-light.webp",

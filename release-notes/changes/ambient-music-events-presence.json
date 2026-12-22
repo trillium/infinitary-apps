@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "ambient-music-events-presence",
+      "reason": "Test-only presence reading: the ambient music journey asks for the events reading so a locked Mac at start cannot fail it; no app behavior changes for people using the app."
+    }
+  ]
+}

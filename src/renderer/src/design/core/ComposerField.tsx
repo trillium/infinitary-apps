@@ -8,8 +8,10 @@ import {
   normalizeLineEndings,
   shouldChip,
 } from "@shared/composer";
+import { HATS_LINE_HEIGHT_MARK } from "@shared/hats";
 import type React from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { revealCaretSoon } from "./composerCaret";
 import {
   type ComposerHistory,
   changedRange,
@@ -137,6 +139,8 @@ function asOwnEdit(field: HTMLTextAreaElement, kind: EditKind | "restore", edit:
     edit();
   } finally {
     ownEdit = outer;
+    // Chromium scrolls to the caret after a typed key, never after a scripted edit.
+    revealCaretSoon(field);
   }
 }
 
@@ -355,7 +359,7 @@ export function ComposerField({
   // Grow with the draft: one line at a time up to the cap, then scroll. An
   // empty field is one line, whatever its placeholder would wrap to, so it
   // shows the fullest form of its hint that fits that line. Measured only
-  // when the text, width, cap or font changes, once before paint.
+  // when the text, width, line height, cap or font changes, once before paint.
   const measured = useRef("");
   const metrics = useRef<{
     width: number;
@@ -368,10 +372,10 @@ export function ComposerField({
     const field = own.current;
     if (!field) return;
     const width = field.clientWidth;
+    const style = getComputedStyle(field);
+    const line = Number.parseFloat(style.lineHeight);
     let cached = metrics.current;
-    if (!cached || cached.width !== width) {
-      const style = getComputedStyle(field);
-      const line = Number.parseFloat(style.lineHeight);
+    if (!cached || cached.width !== width || cached.line !== line) {
       cached = {
         width,
         line,
@@ -386,9 +390,8 @@ export function ComposerField({
       const next = fittingHint(hints, Math.max(0, width - cached.padX), cached.widthOf);
       if (next !== hint) setFitted(next);
     }
-    const line = cached.line;
     if (!Number.isFinite(line) || line <= 0) return;
-    const key = `${field.value}\0${width}\0${lineCap}\0${frameMaxHeight ?? ""}\0${recording}`;
+    const key = `${field.value}\0${width}\0${line}\0${lineCap}\0${frameMaxHeight ?? ""}\0${recording}`;
     if (key === measured.current && field.style.height !== "" && field.style.height !== "auto")
       return;
     measured.current = key;
@@ -506,6 +509,15 @@ export function ComposerField({
       measureNow.current();
     });
     observer.observe(field);
+    return () => observer.disconnect();
+  }, []);
+
+  // Line height for hats (docs/hats.md) spaces the window's lines with no
+  // resize the observer above would see, and its mark on the root holds the
+  // line height it spaces them to, so each change of that mark measures again.
+  useEffect(() => {
+    const observer = new MutationObserver(() => measureNow.current());
+    observer.observe(document.documentElement, { attributeFilter: [HATS_LINE_HEIGHT_MARK] });
     return () => observer.disconnect();
   }, []);
 
@@ -666,6 +678,7 @@ export function ComposerCount({ length, max }: { length: number; max: number }) 
   return (
     <span
       data-composer-count={band}
+      dir="ltr"
       aria-hidden="true"
       style={{
         flexShrink: 0,

@@ -1,6 +1,6 @@
 # Russian and Vietnamese for the fork's own words
 
-- Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
+- Status: kept (compared with upstream main a5f3b9c006 and release v0.8.19 ac237236f)
 - Commits: `5e7673f39` `260a6cdfe` `e65f2897b` `b448c96da`
 - Upstream change: none
 
@@ -18,7 +18,7 @@ src/shared/i18n (72 generated files conflict), docs-site, phone bundles
 
 ## Checked against upstream
 
-Upstream already had Russian and Vietnamese before the sync point and keeps adding them (for example bc1676f24); it has no words for the fork's features, so each fork feature keeps its own words. Regenerate the catalogs at the merge.
+Upstream already had Russian and Vietnamese before the sync point and keeps adding them (for example bc1676f24); it has no words for the fork's features, so each fork feature keeps its own words. Upstream's Polish (799bd02c5, in main after v0.8.19) has none of the fork's phrases, which read in English there. Regenerate the catalogs at the merge.
 
 ## For the merge
 

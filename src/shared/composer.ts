@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { TURN_IMAGE_MAX_BYTES, TURN_IMAGES_MAX } from "./cards";
 import { COMPUTER } from "./deviceNames";
 import { FEEDBACK_WORD } from "./feedback";
@@ -18,6 +19,7 @@ export type ComposerNotice =
   | "picture-too-big"
   | "too-long"
   | "not-sent"
+  | "maybe-sent"
   | "away"
   | "files-max"
   | "files-budget"
@@ -90,6 +92,10 @@ export const COMPOSER_NOTICE_WORDS: Record<ComposerNotice, string> = {
   },
   "too-long": "Too long to send. Trim it, or paste the long part so it goes as a file.",
   "not-sent": "That message did not send.",
+  // A send cut mid-way: the home may have saved it, so the words come back but may be a second copy.
+  get "maybe-sent"() {
+    return m.composerMaybeSent();
+  },
   // A view's message past one frame, to a home that takes no message in parts (docs/connection.md).
   get "too-large-for-home"() {
     return m.composerTooLargeForHome();
@@ -271,6 +277,20 @@ export function composerCount(length: number, max: number): string {
 
 export const PASTE_FILE_MAX_BYTES = 5 * 1024 * 1024;
 export const PASTE_FILES_MAX = 4;
+
+/** The pasted texts a message carries as files, each within the composer's own limits. */
+export const pastedFilesSchema = z
+  .array(
+    z.object({
+      /** The file's display name when the text came from a dropped or chosen file. */
+      name: z.string().max(120).optional(),
+      text: z
+        .string()
+        .refine((text) => new TextEncoder().encode(text).length <= PASTE_FILE_MAX_BYTES),
+    }),
+  )
+  .max(PASTE_FILES_MAX);
+
 export function pasteRefusal(text: string, held: number): ComposerNotice | null {
   if (new TextEncoder().encode(text).length > PASTE_FILE_MAX_BYTES) return "file-too-big";
   return held >= PASTE_FILES_MAX ? "files-max" : null;

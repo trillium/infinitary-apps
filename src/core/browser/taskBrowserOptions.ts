@@ -48,6 +48,14 @@ export type TaskBrowsersOptions = {
    * as on.
    */
   installedOnly?: (taskId: string) => boolean | Promise<boolean>;
+  /**
+   * The organization's rules for the crew's browser on this computer
+   * (docs/task-browser.md, "An organization's rules"): its own effective
+   * policy, and on a computer that runs work the strictest of that and its
+   * home's, read as each page, request, header and download is decided, so a
+   * change applies at once. None when absent.
+   */
+  rules?: () => import("@shared/browserRules").BrowserRules;
   /** Where a task's pictures go: its evidence folder, outside the working copy. */
   evidenceDir: (taskId: string) => string;
   /**
@@ -74,6 +82,7 @@ export type TaskBrowsersOptions = {
    * control").
    */
   onReturned?: (taskId: string, returned: BrowserReturned) => void;
+  /** Task browsers this computer runs at once: its own limit (`browserLimit.ts`) when none is given. */
   max?: number;
   idleMs?: number;
   /** Runs `fn` after `ms` and answers its cancel; injected so a test drives the clock. */
@@ -92,6 +101,14 @@ export type TaskBrowsersOptions = {
   relay?: HostChildSpawner;
   /** The signed-in sites this computer keeps; with none, nothing is kept or offered. */
   signIns?: SignInStore;
+  /**
+   * Whether a task's crewmate runs on a model whose provider may use prompts
+   * to train it (`trainsOnPrompts`), read at each open: such a task's browser
+   * never uses a signed-in site by its "Use it without asking" rule, only by
+   * the captain's click on its request card (docs/task-browser.md,
+   * "Signed-in sites"). Absent, no task runs on one.
+   */
+  training?: (taskId: string) => boolean;
   /**
    * The captain's private sites list (docs/task-browser.md, "Private
    * sites"): the home's own, or the one it lends a computer that runs work,

@@ -127,11 +127,14 @@ const HOST_CARD_PATHS = [
   "src/core/orchestrator/hostCards.ts",
   "src/core/orchestrator/settleCardFacts.ts",
   "src/core/orchestrator/crewSupervisor.ts",
+  "src/core/orchestrator/crewSessionPlacement.ts",
   "src/core/orchestrator/cardActions.ts",
+  "src/core/orchestrator/cardDecisionActions.ts",
   "src/core/orchestrator/mergeCardActions.ts",
   "src/core/orchestrator/cardBrowserClicks.ts",
   "src/core/orchestrator/cardWriteAsks.ts",
   "src/core/orchestrator/crewmateCards.ts",
+  "src/core/orchestrator/crewmateCardChecks.ts",
   "src/renderer/src/design/cards/",
 ];
 export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly string[]; request?: true }[] = [
@@ -159,7 +162,13 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
     // The continued merge republishes a change's story at its repaired
     // version through these modules, which the journey reaches only through
     // the running app (INF-7820's weekly audit).
-    paths: ["src/core/orchestrator/changePresentations.ts", "src/core/orchestrator/changePublication.ts"],
+    paths: [
+      "src/core/orchestrator/changePresentations.ts",
+      "src/core/orchestrator/changePublication.ts",
+      "src/core/orchestrator/storyAttachments.ts",
+      "src/core/orchestrator/storyHostWords.ts",
+      "src/core/orchestrator/storyRetainedMedia.ts",
+    ],
     specs: ["continued-merge.spec.ts"],
     request: true,
   },
@@ -189,6 +198,8 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
       "devices-work-setup.spec.ts",
       // The move of the first mate to a computer that runs work.
       "home-move.spec.ts",
+      "home-move-command.spec.ts",
+      "home-move-secrets.spec.ts",
       // Your other devices' check of the computer the first mate moves to.
       "home-move-devices.spec.ts",
       // A computer that controls the first mate adds and removes one from its own Devices.
@@ -206,7 +217,12 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
   {
     // The move journey drives the move's two ends, even when no word it reads changes.
     paths: ["src/core/homeMove/"],
-    specs: ["home-move.spec.ts", "home-move-devices.spec.ts"],
+    specs: [
+      "home-move.spec.ts",
+      "home-move-command.spec.ts",
+      "home-move-secrets.spec.ts",
+      "home-move-devices.spec.ts",
+    ],
   },
   {
     // The copy journeys drive the stream on the home, the keeper and the lock on each computer and the link between copies;
@@ -295,6 +311,44 @@ export const FALLBACKS: readonly { paths: readonly string[]; specs: readonly str
     // journeys send real requests through Pi to stand-in providers (INF-8911).
     paths: ["patches/@earendil-works__pi-*"],
     specs: ["decision-models.spec.ts", "bedrock-provider.spec.ts"],
+    request: true,
+  },
+  {
+    // The Bedrock journey sends its turns through the running first mate,
+    // which reads source facts before answering (INF-10101).
+    paths: ["src/core/orchestrator/sourceFactsRead.ts"],
+    specs: ["bedrock-provider.spec.ts"],
+    request: true,
+  },
+  {
+    // The unsafe reader calls integrations through the running app (INF-10422).
+    paths: ["src/core/integrations/service.ts"],
+    specs: ["reader-integrations.spec.ts"],
+    request: true,
+  },
+  {
+    // Tool declarations occupy the first mate's context even when the
+    // compaction journey does not call those tools (INF-10419).
+    paths: ["src/core/orchestrator/firstmateTools.ts", "src/core/orchestrator/firstmateTaskTools.ts"],
+    specs: ["custom-context-compaction.spec.ts"],
+    request: true,
+  },
+  {
+    // The dependency-wait stand-in reads the served prompt, not its builder (INF-10609).
+    paths: ["src/core/orchestrator/promptContext.ts"],
+    specs: ["dependency-wait.spec.ts"],
+    request: true,
+  },
+  {
+    // The feedback journey reads task detail across the app's window bridge (INF-11732).
+    paths: ["src/core/tasks/taskDetail.ts"],
+    specs: ["card-action-feedback.spec.ts"],
+    request: true,
+  },
+  {
+    // The directions journey reads words drawn after the app loads its language (INF-10092).
+    paths: ["src/renderer/src/app/language.ts", "src/shared/i18n/start.ts", "src/shared/i18n/load.ts"],
+    specs: ["knowledge-directions.spec.ts"],
     request: true,
   },
 ];
@@ -1106,15 +1160,26 @@ export function named(list: string): Reasons {
   return reasons;
 }
 
-function main(): void {
+export async function localMacAdvice(files: readonly string[], base: string): Promise<string[]> {
+  if (files.length === 0) return [];
+  const { needsMac } = await import("../tests/lint/e2eMacTag.ts");
+  const shellWord = (word: string) =>
+    /^[\w./-]+$/.test(word) ? word : `'${word.replaceAll("'", "'\\''")}'`;
+  const commands = files.filter((file) => needsMac(readFileSync(join(ROOT, file), "utf8"), file))
+    .map((file) => `  node scripts/local-mac-journeys.ts ${shellWord(file)} --base ${shellWord(base)}`);
+  return commands.length ? ["On a Mac at the head you will push, run before pushing:", ...commands] : [];
+}
+
+async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const value = (flag: string, fallback: string) => {
     const at = args.indexOf(flag);
     return at >= 0 ? (args[at + 1] ?? fallback) : fallback;
   };
+  const base = value("--base", "origin/main");
   const chosen = args.includes("--named")
     ? named(value("--named", ""))
-    : affected(value("--base", "origin/main"), value("--head", "HEAD"));
+    : affected(base, value("--head", "HEAD"));
   const reasons = args.includes("--request") ? requested(chosen) : chosen;
   const files = [...reasons.keys()].sort();
   if (args.includes("--plan") || args.includes("--ran")) {
@@ -1124,7 +1189,12 @@ function main(): void {
     if (args.includes("--ran") && coverage.missing.length) process.exitCode = 1;
   } else if (args.includes("--json"))
     console.log(JSON.stringify(Object.fromEntries(files.map((file) => [file, reasons.get(file)])), null, 2));
-  else for (const file of files) console.log(relative(".", file));
+  else {
+    for (const file of files) console.log(relative(".", file));
+    // Stdout remains the file list for shell consumers; JSON stays machine-only.
+    if (args.includes("--request"))
+      for (const line of await localMacAdvice(files, base)) console.error(line);
+  }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) void main();

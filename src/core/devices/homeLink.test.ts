@@ -471,6 +471,143 @@ describe("the device's side of the connection", () => {
     expect(at.asked.filter((asked) => asked.channel === "inf:cards:close")).toEqual([]);
   });
 
+  // SCR-1887: every card change resent the whole stack, over 2 MB with 269 cards.
+  describe("a card change", () => {
+    const stack = () => [
+      harbourCard(1, "Moor at the north quay", true),
+      harbourCard(2, "Tide turns at six", true),
+      harbourCard(3, "Pilot boat at the outer mark", true),
+    ];
+    const pushFrames = (air: ReturnType<typeof follow>) =>
+      air.wire.heard.filter(
+        (frame) => frame.t === "push" && /^inf:cards/.test(String(frame.channel)),
+      );
+
+    it("reaches the window as only what changed, and the window still reads the whole list", async () => {
+      const at = await home();
+      const air = follow(await at.join());
+      air.link.start();
+      await air.until(() => air.link.state().contact === "in-reach");
+      const before = stack();
+      at.events.emit("inf:cards", before);
+      await air.until(() => air.pushes.length === 1);
+      const after = [
+        before[2] as (typeof before)[number],
+        harbourCard(1, "Moor at the south quay", true),
+        before[1] as (typeof before)[number],
+      ];
+      at.events.emit("inf:cards", after);
+      await air.until(() => air.pushes.length === 2);
+
+      expect(air.pushes.map((push) => push.channel)).toEqual(["inf:cards", "inf:cards"]);
+      expect(air.pushes[1]?.payload).toEqual(JSON.parse(JSON.stringify(after)));
+      const frames = pushFrames(air);
+      expect(frames.map((frame) => frame.channel)).toEqual(["inf:cards", "inf:cards:delta"]);
+      // The new title is the only card that went again: its body is 62 KB, the list's three about 190 KB.
+      expect(Buffer.byteLength(JSON.stringify(frames[1]))).toBeLessThan(
+        Buffer.byteLength(JSON.stringify(frames[0])) / 2,
+      );
+      expect(frames[1]).toMatchObject({
+        payload: { changed: [{ title: "Moor at the south quay" }] },
+      });
+    });
+
+    it("starts again from a whole list on a new connection, then goes on as changes", async () => {
+      const at = await home();
+      const air = follow(await at.join());
+      air.link.start();
+      await air.until(() => air.link.state().contact === "in-reach");
+      const first = stack();
+      at.events.emit("inf:cards", first);
+      await air.until(() => air.pushes.length === 1);
+      air.sockets.at(-1)?.terminate();
+      const second = [...first, harbourCard(4, "Fog signal tested", true)];
+      at.events.emit("inf:cards", second);
+      await air.until(() => air.catchUps.length === 2);
+      await air.until(() => air.pushes.length === 2);
+      const third = second.slice(1);
+      at.events.emit("inf:cards", third);
+      await air.until(() => air.pushes.length === 3);
+
+      expect(air.pushes.map((push) => push.payload)).toEqual(
+        [first, second, third].map((list) => JSON.parse(JSON.stringify(list))),
+      );
+      // The new connection's first card push is whole, whether replayed or sent live.
+      expect(pushFrames(air).map((frame) => frame.channel)).toEqual([
+        "inf:cards",
+        "inf:cards",
+        "inf:cards:delta",
+      ]);
+    });
+
+    it("replays the card list whole when a delta cannot be applied, never leaving the window on the old one", async () => {
+      const at = await home();
+      let tampered = 0;
+      const air = follow(await at.join(), {
+        rewrite: (frame) => {
+          if (frame.channel !== "inf:cards:delta" || tampered++) return frame;
+          return { ...frame, payload: { ...(frame.payload as object), after: 9_999 } };
+        },
+      });
+      air.link.start();
+      await air.until(() => air.link.state().contact === "in-reach");
+      const first = stack();
+      at.events.emit("inf:cards", first);
+      await air.until(() => air.pushes.length === 1);
+      const second = first.slice(1);
+      at.events.emit("inf:cards", second);
+      await air.until(() => air.pushes.length === 2);
+
+      expect(tampered).toBe(1);
+      expect(air.drops).toHaveLength(1);
+      expect(air.pushes[1]?.payload).toEqual(JSON.parse(JSON.stringify(second)));
+      expect(air.catchUps).toEqual(["reload", "replay"]);
+    });
+
+    it("is sent whole to a window whose hello does not list the change", async () => {
+      const at = await home();
+      const air = follow(await at.join(), {
+        changes: CONTRACT_CHANGES.names.filter((name) => name !== "card-deltas"),
+      });
+      air.link.start();
+      await air.until(() => air.link.state().contact === "in-reach");
+      const before = stack();
+      at.events.emit("inf:cards", before);
+      at.events.emit("inf:cards", before.slice(1));
+      await air.until(() => air.pushes.length === 2);
+      expect(pushFrames(air).map((frame) => frame.channel)).toEqual(["inf:cards", "inf:cards"]);
+    });
+  });
+
+  // SCR-1887: a busy link held the pong behind queued pushes, and the link check cut a link that
+  // was carrying data. A removed pong listener stands in for a pong stuck in the home's queue.
+  it("keeps a link that carries data but whose pong is held back", async () => {
+    const at = await home();
+    const air = follow(await at.join(), { pingMs: 60 });
+    air.link.start();
+    await air.until(() => air.link.state().contact === "in-reach");
+    air.sockets.at(-1)?.removeAllListeners("pong");
+    for (let n = 0; n < 30; n++) {
+      at.events.emit("inf:models:changed", { ok: true });
+      await new Promise((resolve) => setTimeout(resolve, 15));
+    }
+    expect(air.sockets).toHaveLength(1);
+    expect(air.drops).toEqual([]);
+    expect(air.pushes).toHaveLength(30);
+  });
+
+  it("still cuts a link that is silent and answers no ping", async () => {
+    const at = await home();
+    const air = follow(await at.join(), { pingMs: 60 });
+    air.link.start();
+    await air.until(() => air.link.state().contact === "in-reach");
+    // Any byte read counts as heard, a pong's too, so the device's pings go nowhere and nothing
+    // answers them; the home's own heartbeat is far slower than this wait.
+    const socket = air.sockets.at(-1);
+    if (socket) socket.ping = () => {};
+    await air.until(() => air.drops.length === 1);
+  });
+
   it("catches up exactly what it missed after a drop, in order", async () => {
     const at = await home();
     const air = follow(await at.join());
@@ -841,6 +978,30 @@ describe("the device's side of the connection", () => {
     air.link.start();
     await air.until(() => air.link.state().contact === "lost");
     expect(air.link.state().heardAt).toBeNull();
+  });
+
+  // Review of INF-12012 (F4): whether the package's updater needs no password
+  // asks sudo, so it is read once a connection is open, never before each dial.
+  it("reads whether its package updates itself once the connection opens, never while the home is out of reach", async () => {
+    const at = await home();
+    const grant = await at.joinWork();
+    await at.quit();
+    const reads = vi.fn(async () => true);
+    const air = follow(grant, { systemPackage: () => true, updatesItself: reads });
+    air.link.start();
+    await air.until(() => air.link.state().contact === "lost");
+    expect(reads).not.toHaveBeenCalled();
+    air.link.close();
+
+    const back = await home();
+    const again = await back.joinWork();
+    const near = follow(again, { systemPackage: () => true, updatesItself: reads });
+    near.link.start();
+    await near.until(() => near.link.state().contact === "in-reach");
+    expect(reads).toHaveBeenCalledTimes(1);
+    const hello = near.wire.sent.find((frame) => frame.t === "hello");
+    expect(hello).toBeDefined();
+    expect(hello?.systemPackage).toBeUndefined();
   });
 
   // Main's check failed on two uncaught "WebSocket was closed before the

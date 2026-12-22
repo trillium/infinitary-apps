@@ -26,3 +26,5 @@ Keep. TaskKey.tsx is a conflict file. 4f5ce2d05 also raised crewPrograms.test.ts
 
 On Appearance, this switch and upstream's Show views side by side on wide windows and Group crew animation by project sit below the theme tiles, so the tiles still show at the smallest window, with two projects or more too; upstream keeps both of its switches above them.
 Keep that order in AppearanceTab.tsx and in the Appearance list of docs-site's settings page in every language when upstream changes any of them.
+
+A project's name and number is read as a stored key by `storedKeyNamedIn` in src/core/storage/projectKeyNames.ts, which `TaskStore.byKey` calls: upstream's size check refuses a change that grows a code file past 1,800 lines, and src/core/storage/taskRecords.ts reached it after the merge of upstream's v0.8.20.

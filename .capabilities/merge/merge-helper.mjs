@@ -22,6 +22,9 @@ const DOCS_ROOT = "docs-site/src/content/docs";
  */
 const ENGLISH_ONLY_REFRESH = "scripts/refresh-english-only.ts";
 const ENGLISH_ONLY_LISTS = ".capabilities/english-only";
+/** Then the list of upstream's code files the size check leaves alone, rewritten from the merge's upstream side. */
+const UPSTREAM_FILES_REFRESH = "scripts/refresh-upstream-files.ts";
+const UPSTREAM_FILES_LIST = ".capabilities/upstream-code-files.txt";
 /** The generators of step 3, in the order they must run: the phone's strings first, since the rest read them. */
 const GENERATORS = [
   ["script", "generate:messages"],
@@ -198,6 +201,11 @@ function runGenerators(git, root, upstream) {
     const r = run("node", [ENGLISH_ONLY_REFRESH, upstream], { cwd: root, env });
     if (r.status !== 0) failures.push({ generator: ENGLISH_ONLY_REFRESH, error: (r.stderr || r.stdout).trim().split("\n").slice(-6).join("\n") });
     else git.out(["add", "--", ENGLISH_ONLY_LISTS]);
+  }
+  if (existsSync(join(root, UPSTREAM_FILES_REFRESH))) {
+    const r = run("node", [UPSTREAM_FILES_REFRESH, upstream], { cwd: root, env });
+    if (r.status !== 0) failures.push({ generator: UPSTREAM_FILES_REFRESH, error: (r.stderr || r.stdout).trim().split("\n").slice(-6).join("\n") });
+    else git.out(["add", "--", UPSTREAM_FILES_LIST]);
   }
   for (const [kind, what] of GENERATORS) {
     const command = kind === "script" ? pkg.scripts?.[what] : what;

@@ -49,6 +49,7 @@
   "batchesPanelHoldMergeWay": "معلّقة منذ {time}: إعدادات الدمج في مشروعك ترفض طريقة الدمج هذه",
   "batchesPanelHoldRefused": "معلّقة منذ {time}: رُفض الدمج ({detail})",
   "batchesPanelHoldRules": "معلّقة منذ {time}: قواعد الفروع في مشروعك ترفض الدمج",
+  "batchesPanelHoldUnconfirmed": "معلّقة منذ {time}: لم يُؤكَّد الدمج حيث يُستضاف مشروعك، وطلب السحب ما زال مفتوحًا",
   "batchesPanelHours": "{hours} س {minutes} د",
   "batchesPanelInQueue": "في قائمة انتظار الدمج",
   "batchesPanelLastDay": "آخر يوم",
@@ -68,6 +69,7 @@
   "batchesPanelMembersLabel": "التغييرات في هذه الدفعة",
   "batchesPanelMerged": "دُمجت",
   "batchesPanelMergedNumber": "#{number} دُمجت",
+  "batchesPanelMerging": "قيد الدمج منذ {duration}",
   "batchesPanelMinutes": {
     "plural": "count",
     "zero": "{count} د",
@@ -119,6 +121,15 @@
   "batchesPanelPausedFor": "متوقفة مؤقتًا منذ {duration}",
   "batchesPanelPausedHeading": "الدفعات الجديدة متوقفة مؤقتًا",
   "batchesPanelPausedLine": "أوقفت الدفعات الجديدة مؤقتًا عند {time}.",
+  "batchesPanelPracticeClashes": {
+    "plural": "count",
+    "zero": "{count} متعارضة",
+    "one": "{count} متعارض",
+    "two": "{count} متعارضان",
+    "few": "{count} متعارضة",
+    "many": "{count} متعارضاً",
+    "other": "{count} متعارضة"
+  },
   "batchesPanelPracticeFits": {
     "plural": "count",
     "zero": "{count} جاهزة",
@@ -130,6 +141,7 @@
   },
   "batchesPanelPracticeHeldNote": "تم التحقق على لقطة من الدفعة المعلّقة #{number}. التغييرات المنتظرة تبقى خارج إصلاحها.",
   "batchesPanelPracticeOnHeld": "على لقطة معلّقة",
+  "batchesPanelPracticeOnTrial": "على التشغيل المبكر",
   "batchesPanelPracticeRebuilding": {
     "plural": "count",
     "zero": "{count} قيد إعادة البناء",
@@ -139,6 +151,7 @@
     "many": "{count} قيد إعادة البناء",
     "other": "{count} قيد إعادة البناء"
   },
+  "batchesPanelPracticeTrialNote": "تم التحقق على التشغيل المبكر للدفعة المعلّقة #{number}. التغيير المتعارض هناك يُطلب إعادة بنائه فقط عندما يصبح هذا التشغيل نسخة الدفعة.",
   "batchesPanelPracticeUnchecked": {
     "plural": "count",
     "zero": "{count} لم تُفحص بعد",
@@ -157,6 +170,33 @@
     "many": "{count} بانتظار إصلاح",
     "other": "{count} بانتظار إصلاح"
   },
+  "batchesPanelPracticeWaitsBatchCombine": {
+    "plural": "count",
+    "zero": "{count} بانتظار إعادة دمج #{number}",
+    "one": "{count} ينتظر إعادة دمج #{number}",
+    "two": "{count} ينتظران إعادة دمج #{number}",
+    "few": "{count} تنتظر إعادة دمج #{number}",
+    "many": "{count} ينتظر إعادة دمج #{number}",
+    "other": "{count} تنتظر إعادة دمج #{number}"
+  },
+  "batchesPanelPracticeWaitsBatchRepair": {
+    "plural": "count",
+    "zero": "{count} بانتظار إصلاح #{number}",
+    "one": "{count} ينتظر إصلاح #{number}",
+    "two": "{count} ينتظران إصلاح #{number}",
+    "few": "{count} تنتظر إصلاح #{number}",
+    "many": "{count} ينتظر إصلاح #{number}",
+    "other": "{count} تنتظر إصلاح #{number}"
+  },
+  "batchesPanelPracticeWaitsFor": {
+    "plural": "count",
+    "zero": "{count} بانتظار {key}",
+    "one": "{count} ينتظر {key}",
+    "two": "{count} ينتظران {key}",
+    "few": "{count} تنتظر {key}",
+    "many": "{count} ينتظر {key}",
+    "other": "{count} تنتظر {key}"
+  },
   "batchesPanelRepairing": "قيد الإصلاح منذ {duration}",
   "batchesPanelRerunPassed": "نجحت إعادة التشغيل",
   "batchesPanelResume": "استئناف",
@@ -164,8 +204,19 @@
   "batchesPanelStartNow": "ابدأ الآن",
   "batchesPanelStateChecking": "قيد الفحص منذ {time}",
   "batchesPanelStateCombining": "يُعاد جمع التغييرات على أحدث نسخة من الفرع الرئيسي",
+  "batchesPanelStateMergeFailing": {
+    "plural": "count",
+    "zero": "نجحت الفحوصات؛ قيد الدمج منذ {time}. فشل الدمج {count} مرة حيث يوجد المشروع، ويواصل التطبيق المحاولة ({detail})",
+    "one": "نجحت الفحوصات؛ قيد الدمج منذ {time}. فشل الدمج مرة واحدة حيث يوجد المشروع، ويواصل التطبيق المحاولة ({detail})",
+    "two": "نجحت الفحوصات؛ قيد الدمج منذ {time}. فشل الدمج مرتين حيث يوجد المشروع، ويواصل التطبيق المحاولة ({detail})",
+    "few": "نجحت الفحوصات؛ قيد الدمج منذ {time}. فشل الدمج {count} مرات حيث يوجد المشروع، ويواصل التطبيق المحاولة ({detail})",
+    "many": "نجحت الفحوصات؛ قيد الدمج منذ {time}. فشل الدمج {count} مرة حيث يوجد المشروع، ويواصل التطبيق المحاولة ({detail})",
+    "other": "نجحت الفحوصات؛ قيد الدمج منذ {time}. فشل الدمج {count} مرة حيث يوجد المشروع، ويواصل التطبيق المحاولة ({detail})"
+  },
+  "batchesPanelStateMerging": "نجحت الفحوصات؛ قيد الدمج منذ {time}",
   "batchesPanelStateOpening": "يُفتح طلب السحب الخاص بالدفعة",
   "batchesPanelStateQueue": "نجحت فحوصاتها وتنتظر في قائمة انتظار الدمج في مشروعك",
+  "batchesPanelStateWaitsForWords": "نجحت الفحوصات؛ تنتظر منذ {time} أن يُجيب فرد طاقم {key} عن كلماتك الأحدث",
   "batchesPanelStop": "إيقاف",
   "batchesPanelStopAsk": "إيقاف الدفعة #{number}؟",
   "batchesPanelStopConfirm": "إيقاف الدفعة",
@@ -203,11 +254,16 @@
     "other": "المنتظرة: {count}"
   },
   "batchesPanelWaitingHeading": "منتظرة",
-  "batchesPanelWaitsAfter": "ينتظر دمج {key} أولًا",
+  "batchesPanelWaitsAfter": "يأتي مباشرةً بعد {key} الذي بُني عليه",
+  "batchesPanelWaitsBase": "ينتظر {key} قبل أن يُفحص للدفعة التالية",
   "batchesPanelWaitsBatch": "ينضم إلى الدفعة التي بعد #{number}",
+  "batchesPanelWaitsBatchCombine": "ينتظر إعادة دمج #{number} قبل أن يُفحص للدفعة التالية",
+  "batchesPanelWaitsBatchRepair": "ينتظر إصلاح #{number} قبل أن يُفحص للدفعة التالية",
+  "batchesPanelWaitsClashesTrial": "يتعارض على التشغيل المبكر لـ #{number}؛ يُعاد بناؤه عندما يصبح هذا التشغيل نسخة الدفعة",
   "batchesPanelWaitsFits": "جاهز للدفعة التالية",
   "batchesPanelWaitsFitsAfter": "جاهز للدفعة التالية مباشرة بعد {key}",
   "batchesPanelWaitsFix": "ينضم إلى الدفعة المعلّقة كإصلاح لها",
+  "batchesPanelWaitsForWords": "ينتظر {key} منذ {duration}",
   "batchesPanelWaitsGap": "ينضم إلى الدفعة التالية عند {time}",
   "batchesPanelWaitsNow": "ينضم إلى الدفعة التالية",
   "batchesPanelWaitsPaused": "ينضم إلى الدفعة التالية حين تبدأ الدفعات الجديدة أو تستأنفها",
@@ -241,5 +297,6 @@
   "batchesPanelWhoRule": "تُبقيها قاعدة حيث يُستضاف مشروعك معلّقة، مثل مراجعة مطلوبة.",
   "batchesPanelWhoSentBack": "أخرج {key} التغييرات التي فشلت ويصلح الباقي.",
   "batchesPanelWhoStalled": "لا شيء يحرّك هذه الدفعة: توقّف {key} ولا تعمل أي فحوصات.",
+  "batchesPanelWhoUnconfirmed": "لم يُؤكَّد الدمج حيث يُستضاف مشروعك. لم يُرسل شيء مرة أخرى: إعادة المحاولة ترسل دمجًا جديدًا.",
   "batchesReadWords": "دفعاتك من التغييرات المعتمدة"
 }

@@ -1,6 +1,8 @@
 {
   "crewAPart": "부분",
   "crewFirstmateLabel": "일등항해사 - {state}",
+  "crewLabelReview": "검토: {name}",
+  "crewLabels": "선원 라벨",
   "crewModelNames": "선원 모델 이름",
   "crewNextComputers": "다음 컴퓨터",
   "crewNextProjects": "다음 프로젝트",

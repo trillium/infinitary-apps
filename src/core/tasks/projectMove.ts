@@ -1,7 +1,9 @@
 import { deliveryForRecord, opensPullRequest } from "@shared/repos";
+import { seatTool } from "../axi/appToolWords";
 import type { ProjectRecord, ProjectStore } from "../storage/projectStore";
 import type { TaskEventActor } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
+import { clearPublicationIdentity } from "./movedPublication";
 import { type TaskGraph, TaskGraphRefusal } from "./taskGraph";
 import type { TaskServiceOptions } from "./taskService";
 import { carryProjectTags } from "./taskTags";
@@ -121,6 +123,7 @@ export function moveIntoProject(
   for (const { row, repoId: to } of moves) {
     const { seq, key } = writer.projects.allocateSeq(project.id);
     writer.patch(row.id, { projectId: project.id, key, seq, repoId: to, updatedAt: at });
+    if (to !== row.repoId) clearPublicationIdentity(writer, row);
     // A tag belongs to its project, so a task leaves its tags behind, and
     // owes automatic tagging its new project's tags (docs/task-tags.md).
     writer.store.tags.deleteFor(row.id);
@@ -169,7 +172,7 @@ export function refuseApartFromParent(
   const where = writer.projects.get(parent.projectId)?.name ?? parent.projectId;
   const movable = parent.status === "open" && !parent.worktreeDir && !parent.placement;
   // i18n-exempt: a tool answer served to the first mate, not shown to a person
-  const clear = `${part}'s parent in the same update_task (parent "") to move it on its own`;
+  const clear = `${part}'s parent in the same ${seatTool("update_task")} (parent "") to move it on its own`;
   // i18n-exempt: a tool answer served to the first mate, not shown to a person
   throw new TaskGraphRefusal(
     `Refused: ${part} is a part of ${above}, which stays in ${where}, and a part lives in its parent's project. ${

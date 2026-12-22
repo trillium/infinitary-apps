@@ -24,7 +24,7 @@ import { userTextOf, withoutWordsMarks } from "@shared/servedFrame";
 import { planItemStateSchema } from "@shared/taskPlan";
 import { cutText, cutTextEnd } from "@shared/textCut";
 import { bridgedToolFromShellCommand } from "../axi/appToolRegistry";
-import { runsTaskCommand, taskCommandShown } from "../axi/names";
+import { APP_COMMAND_TOOL_NAME, runsTaskCommand, taskCommandShown } from "../axi/names";
 import { redactObserveText } from "../observe/redact";
 import { CAPTAIN_MESSAGE_OPENINGS, CAPTAIN_WORDS_HEAD } from "../orchestrator/captainWakes";
 import { withoutOutsideWords } from "../storage/outsideDataScrub";
@@ -33,6 +33,7 @@ import { steerPictures } from "../storage/sentPictureRead";
 import {
   CLIENT_INTERRUPT_NOTICE,
   CLIENT_NOTICE,
+  type FollowerRead,
   SessionFollower,
   sessionFilesIn,
 } from "../storage/sessionReader";
@@ -65,6 +66,16 @@ export type CrewTranscriptsOptions = {
    * turn's tail the copy has not caught up with yet.
    */
   currentSession?: (task: TaskRecord) => string | null;
+};
+
+/**
+ * A session file of a task, and a read of it through this reader's follower,
+ * taken only when called, so a reader that already holds what it needs from
+ * an unchanged file neither parses it nor moves the followers' order.
+ */
+export type FollowedSession = {
+  path: string;
+  read: () => FollowerRead;
 };
 
 /** How many session files the reader follows at once, the least recently read let go first. */
@@ -198,6 +209,15 @@ export class CrewTranscripts {
     if (!path) return undefined;
     const { entries } = this.follower(path).read();
     return entries.find((candidate, index) => entryIdOf(candidate, index) === entryId);
+  }
+
+  /**
+   * The task's session files, each read on call through this reader's
+   * followers under their cap, for another reading of the same entries
+   * (`CrewTurnSpans`) that keeps none of them.
+   */
+  sessions(task: TaskRecord): FollowedSession[] {
+    return this.files(task).map((path) => ({ path, read: () => this.follower(path).read() }));
   }
 
   private files(task: TaskRecord): string[] {
@@ -772,7 +792,7 @@ function callLine(
   worktree: string,
 ): Extract<CrewLine, { kind: "tool" }> {
   const bridged =
-    name.toLowerCase() === "bash" && typeof args.command === "string"
+    carriesCommand(name) && typeof args.command === "string"
       ? bridgedToolFromShellCommand(args.command)
       : undefined;
   const shownName = bridged?.tool ?? name;
@@ -798,6 +818,11 @@ function callLine(
   };
 }
 
+/** A call whose `command` is a shell line: the shell's, or the app's command tool's (`crewCommandTool.ts`). */
+function carriesCommand(name: string): boolean {
+  return name.toLowerCase() === "bash" || name === APP_COMMAND_TOOL_NAME;
+}
+
 /** The one argument a call is about, in one line, a path in the working copy relative to it. */
 function targetOf(name: string, args: JsonRecord, worktree: string): string {
   const path = (value: unknown): string => {
@@ -808,13 +833,13 @@ function targetOf(name: string, args: JsonRecord, worktree: string): string {
   };
   const file = path(args.file_path ?? args.path ?? args.notebook_path);
   const pattern = firstLine(args.pattern);
+  if (carriesCommand(name)) {
+    // The app's own task command reads as what it was asked to do, never
+    // what a crewmate typed into a page with it (docs/axi-commands.md).
+    const command = firstLine(args.command);
+    return runsTaskCommand(command) ? taskCommandShown(command) : command;
+  }
   switch (name.toLowerCase()) {
-    case "bash": {
-      // The app's own task command reads as what it was asked to do, never
-      // what a crewmate typed into a page with it (docs/axi-commands.md).
-      const command = firstLine(args.command);
-      return runsTaskCommand(command) ? taskCommandShown(command) : command;
-    }
     case "grep":
       return pattern ? `"${pattern}"${file ? ` in ${file}` : ""}` : file;
     case "glob":

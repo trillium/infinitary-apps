@@ -1,6 +1,8 @@
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from "react";
 import { guardStrayFileDrops } from "../attachments/strayDrops";
 import { closeCardFind, useCardFind } from "../cards/cardFind";
+import { LinkInputPanelHost } from "../cards/share/LinkInputPanel";
+import { SharePanelHost } from "../cards/share/SharePanel";
 import { markShellPainted } from "../design/reveals";
 import { CommandStoppedNotice } from "../devices/CommandStopped";
 import { ViewPill } from "../devices/RemoteControl";
@@ -27,6 +29,7 @@ import { HomePrompt } from "./HomePrompt";
 import { HomeScreen } from "./HomeScreen";
 import { guardHeldPresses } from "./heldKeys";
 import { KeyReminder } from "./KeyReminder";
+import { LocalYesSheet } from "./LocalYesSheet";
 import { NextKeysHint } from "./NextKeysHint";
 import {
   escapeToMaximizedCard,
@@ -37,6 +40,7 @@ import {
 import { applyTheme } from "./preferences";
 import { projectFocus } from "./projectFocus";
 import { followShellCommands } from "./shellCommands";
+import { foldRails } from "./shellLayout";
 import {
   conversationShown,
   isHeldEntry,
@@ -247,11 +251,20 @@ export function App() {
   useEffect(() => {
     if (controlOff) closePanelFile();
   }, [controlOff]);
+  // Settings folds the rails away rather than ending them, so every panel's
+  // page runs on behind it and comes back as it was (outside request #2080).
+  // Before paint, so Settings never draws a frame with the rails beside it.
+  const away = view === "settings";
+  useLayoutEffect(() => {
+    foldRails("settings", away);
+    return () => foldRails("settings", false);
+  }, [away]);
 
   // The home shell (D5): two dock rails frame a STAGE that holds the fixed
   // geometry. An empty rail is zero-width (design/styles.css), so with both
   // empty the stage is the whole window and nothing below moves. The rails
-  // are home-only in v1; Settings keeps its own centred composition. The
+  // show on Home only; Settings keeps its own centred composition, with the
+  // rails folded away out of reach and their pages kept (`away`). The
   // activity feed is a panel on the left rail (phase 2, the built-in
   // plugin) - FYI lives in the feed (captain refinement 4a),
   // and the feed shows whenever it has lines, so an answered turn with zero
@@ -271,6 +284,11 @@ export function App() {
     >
       {/* Over the whole window: the command this window stood beside stopped (docs/run.md). */}
       <CommandStoppedNotice />
+      {/* Another device waits for a yes at this computer (docs/managed-policy.md). */}
+      <LocalYesSheet />
+      {/* A card's Share panel, over the whole window (docs/card-links.md). */}
+      <SharePanelHost />
+      <LinkInputPanelHost />
       {home && <HomeMate />}
       <div
         data-rail-row=""
@@ -282,7 +300,7 @@ export function App() {
           pointerEvents: "none",
         }}
       >
-        {board && <Rail side="left" panels={rails.left} theme={theme} />}
+        {!controlOff && <Rail side="left" panels={rails.left} theme={theme} away={away} />}
         <div
           data-stage=""
           tabIndex={-1}
@@ -300,10 +318,10 @@ export function App() {
           {board && <HomeScreen />}
           {view === "settings" && <SettingsScreen />}
         </div>
-        {board && <Rail side="right" panels={rails.right} theme={theme} />}
+        {!controlOff && <Rail side="right" panels={rails.right} theme={theme} away={away} />}
       </div>
       {/* The panels crewmates are building, out of sight (docs/personal-panels.md, "Built apart"). */}
-      {board && <PanelDrafts />}
+      {!controlOff && <PanelDrafts />}
       {board && <HomePrompt />}
       {board && <PanelRemoveBar />}
       {/* Above the rails, the cards and the input: a Tasks row's summary, or a

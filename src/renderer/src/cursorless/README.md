@@ -10,9 +10,10 @@ package of Cursorless's repository and is not on npm, so it is copied.
 - `lib-engine/` comes from `packages/lib-engine/src`.
 - `lib-common/` comes from `packages/lib-common/src`.
 - `lib-sentence-parser/` comes from `packages/lib-sentence-parser/src`.
+- `lib-common/cheatsheet/` comes from `packages/lib-common/src/cheatsheet`: `getCheatsheetInfo`, which the Cursorless panel's page is built from (`docs/hats.md`, "The cheatsheet").
 
 Left out, since nothing here reads them: every test and test helper, scripts,
-the cheat sheet, tutorials, scope visualizer decorations and the Vite helper.
+the cheat sheet's page (`lib-cheatsheet`, which the panel redraws), tutorials, scope visualizer decorations and the Vite helper.
 
 Changes from upstream, each only to run here:
 

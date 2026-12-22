@@ -8,13 +8,11 @@ import { fakeHost, quotaFixture, waitFor } from "../../../tests/helpers/bootedCo
 import { claimedPort } from "../../../tests/helpers/claimedPort";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { startConnection } from "../connection/connection";
-import { type Core, startCore } from "../index";
+import type { Core } from "../index";
 import { INBOX_ID } from "../integrations/providers/inbox";
 import { runCardIdOf } from "../orchestrator/runCards";
-import { catalogRefreshesSettled } from "../pi/modelRuntime";
 import { forkChildProcess } from "../sql/forkChildProcess";
 import { seedTask } from "../tasks/seedTask";
-import { openCommandDoor } from "./commandDoor";
 
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
@@ -37,7 +35,14 @@ let closeDoor: () => void;
 let app: ChildProcessWithoutNullStreams;
 
 beforeAll(async () => {
+  // The command process is bundled before the whole core is imported: Vite's
+  // build beside the imported core passed the 2 GiB heap a Linux test worker
+  // gets (docs/test-cohorts.md), and the worker died before its first test.
   const entry = await bundleAxiProcess();
+  const [{ startCore }, { openCommandDoor }] = await Promise.all([
+    import("../index"),
+    import("./commandDoor"),
+  ]);
   userDataDir = scratchDir("infinitary-connector-");
   quotaFixture("infinitary-connector-quota-");
   process.env.PI_OFFLINE = "1";
@@ -63,7 +68,7 @@ afterAll(async () => {
   closeDoor?.();
   await connection?.close();
   core?.dispose();
-  await catalogRefreshesSettled();
+  await (await import("../pi/modelRuntime")).catalogRefreshesSettled();
   delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
 });
 

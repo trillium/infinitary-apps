@@ -17,6 +17,7 @@ import {
   publishedSystems,
   ROOM_REJECTIONS,
   type WorkSystem,
+  waitRejections,
 } from "@shared/placement";
 import {
   RESOURCE_MAX_AGE_MS,
@@ -105,6 +106,8 @@ export type PlacementCandidate = {
   projectAccess: PlacementFact;
   /** The host whose sign-in this computer lacks for that project (`PlacementFacts.projectSignIn`). */
   projectSignIn?: string;
+  /** Its project read ran out of time before the host answered (`PlacementFacts.projectUnanswered`). */
+  projectUnanswered?: boolean;
   /** Known physical sharing group. No name/address/OS heuristic may supply this. */
   physicalComputerId: string | null;
   resources: ComputerResourceReading;
@@ -172,17 +175,24 @@ export function evaluatePlacement(input: {
   reservations: readonly PlacementReservation[];
   /** Explicit task/parent/review/local-only binding, resolved by the existing owner. */
   boundComputer?: { computerId: string | null };
+  /**
+   * The computers whose start can read the approved version a part starts
+   * on (`TaskGraph.approvedBase`), resolved by its owner; every other is
+   * bound elsewhere, whatever its room or the pick.
+   */
+  approvedBaseReaders?: readonly (string | null)[];
   /** Soft locality, applied only among fully admitted candidates at the best model preference. */
   basisComputer?: { computerId: string | null };
   /**
    * The decision model's pick among the computers that can run the task
    * (`src/core/placed/computerChoice.ts`). `start` starts there on its own
    * best model even when it is busy, as naming it does; `wait` starts
-   * there once it has room, and waits while it is busy or out of reach.
-   * A pick any other check refuses is no longer possible: the ordinary
-   * rules choose.
+   * there once it has room, and waits while it is busy or out of reach;
+   * `hold` waits whatever its room, since the person's directions keep the
+   * task off every computer now. A start or wait pick any other check
+   * refuses is no longer possible: the ordinary rules choose.
    */
-  pick?: { computerId: string | null; mode: "start" | "wait" };
+  pick?: { computerId: string | null; mode: "start" | "wait" | "hold" };
 }): PlacementDecision {
   const { requirements } = input;
   const groups = new Map<string, PlacementDemand>();
@@ -202,7 +212,10 @@ export function evaluatePlacement(input: {
     if (!candidate.inReach)
       rejections.push(candidate.olderFirstmate ? "older-firstmate" : "out-of-reach");
     if (!candidate.workEnabled) rejections.push("work-disabled");
-    if (input.boundComputer && candidate.computerId !== input.boundComputer.computerId)
+    if (
+      (input.boundComputer && candidate.computerId !== input.boundComputer.computerId) ||
+      (input.approvedBaseReaders && !input.approvedBaseReaders.includes(candidate.computerId))
+    )
       rejections.push("bound-elsewhere");
     if (
       !candidate.system ||
@@ -293,6 +306,19 @@ export function evaluatePlacement(input: {
       candidate.remaining.memoryBytes / requirements.demand.memoryBytes,
     );
   }
+  // A computer kept out only by a project read that ran out of time is
+  // compared for room too, so its wait reads room while room also refuses it
+  // (`waitRejections`); it stays refused, since an unanswered read never
+  // starts a task. No other computer is refused both for project access
+  // unknown and for room.
+  for (const [index, candidate] of evaluations.entries()) {
+    if (!input.candidates[index]?.projectUnanswered || !candidate.remaining) continue;
+    if (candidate.rejections.length !== 1 || candidate.rejections[0] !== "project-unknown")
+      continue;
+    if (candidate.remaining.cpu < requirements.demand.cpu) candidate.rejections.push("cpu-busy");
+    if (candidate.remaining.memoryBytes < requirements.demand.memoryBytes)
+      candidate.rejections.push("memory-busy");
+  }
   const ranked = compatible
     .filter((candidate) => candidate.rejections.length === 0)
     .sort((a, b) => {
@@ -356,9 +382,12 @@ export function pickable(evaluation: Pick<PlacementEvaluation, "rejections">): b
 /** How a pick decides now, from the picked computer's own checks; undefined when it no longer can. */
 function pickOutcome(
   evaluations: readonly PlacementEvaluation[],
-  pick: { computerId: string | null; mode: "start" | "wait" } | undefined,
+  pick: { computerId: string | null; mode: "start" | "wait" | "hold" } | undefined,
 ): "start" | "wait" | undefined {
   if (!pick) return undefined;
+  // A hold never starts anything, even once the computer it names is gone:
+  // the next comparison asks again or reads the answer against what is left.
+  if (pick.mode === "hold") return "wait";
   const row = evaluations.find((candidate) => candidate.computerId === pick.computerId);
   if (!row) return undefined;
   if (pick.mode === "start") return pickable(row) ? "start" : undefined;
@@ -521,25 +550,17 @@ export function floorHold(candidates: readonly PlacementEvaluation[]): RouteResu
 }
 
 /** The limit a waiting task names (`limitHold`), as a This computer start's route names it. */
-export type LimitHold = Pick<
-  RouteResult,
-  "useOnOnly" | "useWhenOnly" | "useWhenUntil" | "approvalOnly"
->;
+export type LimitHold = Pick<RouteResult, "useOnOnly" | "useWhenOnly" | "useWhenUntil">;
 
 /**
  * The limit a task no computer took waits on (docs/use-when.md,
- * docs/subscriptions-tab.md, "Use on", docs/managed-policy.md, "Approval
- * modes"): a computer that could otherwise take it was refused only because
- * Use when, Use on or the crew's approval mode keeps every model it could
- * take there (`RouteResult.useWhenOnly`, `useOnOnly`, `approvalOnly`), and
- * none waits only for room or for the level it asked for, which end the
- * wait their own way. Use when is named first, since it ends by itself,
- * with the soonest moment its rules allow the task on any such computer,
- * and with none when one of them names none. The approval mode is named
- * last, since its wait asks for a Claude sign-in or Full access, while a
- * computer Use when or Use on holds would take the task on a model the mode
- * there already allows: the router names those limits only for such models.
- * Undefined when the wait is anything else.
+ * docs/subscriptions-tab.md, "Use on"): a computer that could otherwise
+ * take it was refused only because Use when or Use on keeps every model it
+ * could take there (`RouteResult.useWhenOnly`, `useOnOnly`), and none waits
+ * only for room or for the level it asked for, which end the wait their own
+ * way. Use when is named first, since it ends by itself, with the soonest
+ * moment its rules allow the task on any such computer, and with none when
+ * one of them names none. Undefined when the wait is anything else.
  */
 export function limitHold(candidates: readonly PlacementEvaluation[]): LimitHold | undefined {
   const rejections = candidates.map((row) => row.rejections);
@@ -558,11 +579,7 @@ export function limitHold(candidates: readonly PlacementEvaluation[]): LimitHold
   });
   if (held.length === 0) return undefined;
   const ruled = held.filter((limit) => limit.useWhenOnly);
-  if (ruled.length === 0) {
-    if (held.some((limit) => limit.useOnOnly)) return { useOnOnly: true };
-    const mode = held.find((limit) => limit.approvalOnly)?.approvalOnly;
-    return mode ? { approvalOnly: mode } : undefined;
-  }
+  if (ruled.length === 0) return { useOnOnly: true };
   const until = ruled.flatMap((limit) =>
     limit.useWhenUntil === undefined ? [] : [limit.useWhenUntil],
   );
@@ -572,18 +589,14 @@ export function limitHold(candidates: readonly PlacementEvaluation[]): LimitHold
   };
 }
 
-/**
- * The limit one computer's route names alone (`RouteResult.useWhenOnly`,
- * `useOnOnly`, `approvalOnly`).
- */
+/** The limit one computer's route names alone (`RouteResult.useWhenOnly`, `useOnOnly`). */
 export function routeLimit(result: RouteResult): LimitHold | undefined {
   if (result.useWhenOnly)
     return {
       useWhenOnly: true,
       ...(result.useWhenUntil !== undefined ? { useWhenUntil: result.useWhenUntil } : {}),
     };
-  if (result.useOnOnly) return { useOnOnly: true };
-  return result.approvalOnly ? { approvalOnly: result.approvalOnly } : undefined;
+  return result.useOnOnly ? { useOnOnly: true } : undefined;
 }
 
 /**
@@ -598,7 +611,7 @@ export function signInHold(
   evaluations: readonly PlacementEvaluation[],
 ): { computerId: string | null; host: string } | undefined {
   const room = (reasons: readonly PlacementRejection[]) =>
-    reasons.every((reason) => ROOM_REJECTIONS.includes(reason));
+    waitRejections(reasons).every((reason) => ROOM_REJECTIONS.includes(reason));
   const rows = evaluations.flatMap((row) => {
     const host = candidates.find((each) => each.computerId === row.computerId)?.projectSignIn;
     return row.rejections.length > 0 ? [{ row, host }] : [];

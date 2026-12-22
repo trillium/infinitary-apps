@@ -1,7 +1,12 @@
 import { type ElectronApplication, expect, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
-import { HAT_COLOR_KEYS, HAT_SHAPE_KEYS, parseHatStyle } from "../../src/shared/hats";
+import {
+  HAT_COLOR_KEYS,
+  HAT_SHAPE_KEYS,
+  HATS_LINE_HEIGHT_MARK,
+  parseHatStyle,
+} from "../../src/shared/hats";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
@@ -10,14 +15,21 @@ import { readInMain } from "./mainProcess";
 import { promptInput } from "./prompt";
 import { showCard } from "./stack";
 import { MAC_ONLY_TAG } from "./tags";
-import { commandSearch, focusOn, frameHoldsWindowFocus, pressWindowKey } from "./windowKeys";
+import {
+  commandSearch,
+  focusOn,
+  frameHoldsWindowFocus,
+  pressKey,
+  pressWindowKey,
+} from "./windowKeys";
 
 /**
  * Cursorless hats (docs/hats.md; FORK-25's plan card): on from the start, Settings →
  * Keyboard turns the Cursorless switch off and on, and a hat over a letter of each
  * word the window shows, a Show or hide hats command that leaves Cursorless
- * on, and hat mode, where a hat's keys take, copy, bring, follow, chuck or
- * change a word. Every key is a real window key (`pressWindowKey`) under the
+ * on, Line height for hats, which spaces the window's lines so a hat sits
+ * above its word (FORK-910), and hat mode, where a hat's keys take, copy,
+ * bring, follow, chuck or change a word. Every key is a real window key (`pressWindowKey`) under the
  * default Vim preset, never `page.keyboard`.
  */
 
@@ -46,6 +58,7 @@ function seedHatsCard(userDataDir: string): void {
 // Both commands have a key only on a Mac, so they run from command search everywhere.
 const TOGGLE = ["hats.toggle", "show or hide hats"] as const;
 const TAKE = ["hats.take", "take a word by its hat"] as const;
+const LINE_HEIGHT = ["hats.line-height", "line height for hats"] as const;
 /** Runs a command by typing its words into command search, which narrows the list to it. */
 async function runCommand(
   app: ElectronApplication,
@@ -152,6 +165,26 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       await expect(search.dialog).toHaveCount(0);
       await row.getByRole("switch").click();
       await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
+    });
+
+    await test.step("Line height for hats spaces the lines while hats show, and its switch and command turn it off and on by keys", async () => {
+      const row = page.locator('[data-setting="cursorless-line-height"]');
+      const toggle = row.getByRole("switch");
+      const spaced = () =>
+        page.evaluate((mark) => document.documentElement.hasAttribute(mark), HATS_LINE_HEIGHT_MARK);
+      const leading = () =>
+        row.evaluate((el) => Number.parseFloat(getComputedStyle(el).lineHeight));
+      await expect(toggle).toBeChecked();
+      await expect.poll(spaced).toBe(true);
+      const roomy = await leading();
+      await pressKey(toggle, "Space");
+      await expect(toggle).not.toBeChecked();
+      await expect.poll(spaced).toBe(false);
+      expect(await leading()).toBeLessThan(roomy);
+      await runCommand(app, page, ...LINE_HEIGHT);
+      await expect(toggle).toBeChecked();
+      await expect.poll(spaced).toBe(true);
+      await expect.poll(leading).toBe(roomy);
     });
 
     await test.step("the Show or hide hats command hides hats and leaves Cursorless on", async () => {

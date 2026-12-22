@@ -1,6 +1,8 @@
 {
   "crewAPart": "جزء",
   "crewFirstmateLabel": "نائب القبطان - {state}",
+  "crewLabelReview": "مراجعة: {name}",
+  "crewLabels": "تسميات الطاقم",
   "crewModelNames": "أسماء نماذج الطاقم",
   "crewNextComputers": "الحواسيب التالية",
   "crewNextProjects": "المشاريع التالية",

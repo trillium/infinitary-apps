@@ -1,6 +1,6 @@
 # Upstream commit the fork carries
 
-Upstream commit: `7fdd090c221615d6bb16fc8f8e7b7f60e6698de7`
+Upstream commit: `205dcebba1581a0c8c33ae25cede2ed8986b27fc`
 
 The fork lands upstream merges as a squash, which leaves git with no record of what upstream state the fork holds, so the next merge would name an old base and conflict across hundreds of files. This file records the upstream commit whose content the fork's main carries after the last merge.
 
@@ -10,5 +10,6 @@ At the next upstream merge, before merging upstream main:
 2. `git merge -s ours <the commit above>` records it as already carried and changes no file.
 3. `git merge upstream/main` then has that commit as its base, so only real conflicts remain.
 4. `node scripts/refresh-english-only.ts upstream/main` rewrites the fork's English-only lists before the generators run, so the message check lets a language lack only what the fork has and upstream does not. The merge helper (merge/README.md) runs it itself.
+5. `node scripts/refresh-upstream-files.ts upstream/main` rewrites the list of upstream's code files, which the size check leaves alone (`docs/testing.md`, "The size check"). The merge helper runs it too. The list names the upstream commit it was read at, and `tests/upstream-files.test.ts` fails until the hash above names the same one.
 
 When a merge lands, replace the hash above with the upstream commit it merged, in the same change. A squash leaves the merge branch's own commits unreachable from main, so before it lands, take those hashes off the catch-up entry's (upstream-catch-up-fixups.md) Commits line and end that line with `none yet (named once it lands on the fork's main)`. The run on main then names the squash commit there (README.md, "Keeping it current"), and verify.sh passes again.

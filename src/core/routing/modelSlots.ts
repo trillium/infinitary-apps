@@ -1,5 +1,4 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
-import type { ApprovalMode } from "@shared/approvalMode";
 import type { CrewSpeed } from "@shared/crewSpeed";
 import { isCustomApiProvider } from "@shared/customApi";
 import * as m from "@shared/i18n/messages.generated";
@@ -21,9 +20,10 @@ import {
   starterMap,
   starterSlots,
 } from "@shared/modelSlots";
-import { backendForProvider, catalogEntry } from "@shared/providers";
+import { catalogEntry, providerServesRole, speedOfferFor } from "@shared/providers";
 import type { ModelsCatalogView } from "@shared/quota";
 import { servedModelKey } from "@shared/quota";
+import type { Reasoning } from "@shared/reasoning";
 import { levelDefaultReasoning } from "@shared/routingPolicy";
 import { isOfferedAntigravityModel } from "../antigravity/antigravityModelChoice";
 import { openingReasoning } from "../session/session";
@@ -93,6 +93,8 @@ export type AccountModels = {
     name?: string;
     reasoningCapabilities?: ReasoningCapabilities;
     speeds?: readonly CrewSpeed[];
+    /** What its last reply to a faster crew request served, while fresh (`ServedModels.servedSpeed`). */
+    servedSpeed?: { speed: CrewSpeed; at: number };
   }[];
   /** The computer these models run on, when they are not this Mac's. */
   place?: string;
@@ -110,13 +112,12 @@ export type ModelSlotsOptions = {
    * it answers a lookup the view then asks for every model it lists.
    */
   speeds?: () => (accountId: string, ref: PiModelRef) => readonly CrewSpeed[] | undefined;
+  /** What each of this computer's accounts' model last served a faster crew request, while fresh. */
+  servedSpeed?: (
+    accountId: string,
+    ref: PiModelRef,
+  ) => { speed: CrewSpeed; at: number } | undefined;
   reasoningCapabilities?: (ref: PiModelRef) => ReasoningCapabilities | undefined;
-  /**
-   * The crew's approval mode on the first mate's computer (docs/managed-policy.md,
-   * "Approval modes"): outside Full access the board marks each model only a
-   * backend other than Claude's serves as left out of the crew's routing.
-   */
-  crewMode?: () => ApprovalMode;
   accounts: () => AccountModels[];
   quotaModels: () => ModelsCatalogView | undefined;
   /**
@@ -205,6 +206,18 @@ export class ModelSlots {
     }
     if (changed) this.write(state);
     return notices;
+  }
+
+  /**
+   * `routable`'s ladder over the providers that can answer the first mate: a
+   * provider that runs crewmates only (Antigravity) keeps its starter rows,
+   * and over the whole pool those rows alone would hide every other
+   * subscription from the first mate, such as an OpenRouter key with none.
+   */
+  firstmateRoutable(available: PiModelRef[]): ReturnType<ModelSlots["routable"]> {
+    return this.routable(
+      available.filter((model) => providerServesRole(model.provider, "firstmate")),
+    );
   }
 
   /**
@@ -343,6 +356,16 @@ export class ModelSlots {
     return JSON.stringify(this.read());
   }
 
+  /**
+   * Every offering a person placed at a level, with its levels, whichever
+   * computer serves it: the record, not a pool.
+   */
+  placements(): { ref: PiModelRef; slots: Slot[] }[] {
+    return Object.entries(this.read().assignments)
+      .filter(([, slots]) => slots.length > 0)
+      .map(([key, slots]) => ({ ref: parseOfferingKey(key), slots: [...slots] }));
+  }
+
   /** The slots one offering sits in, empty when it is off. */
   slotsOf(ref: PiModelRef): Slot[] {
     return narrowedSlots(this.read(), offeringKey(ref));
@@ -468,8 +491,8 @@ export class ModelSlots {
     const model = [...this.view().models, ...this.view().byName].find(
       (row) => offeringKey(row) === key,
     );
-    if (model?.provider !== "openai-codex")
-      throw new Error("Crew speed is only available for Codex models.");
+    if (!model || !speedOfferFor(model.provider))
+      throw new Error("This model's provider offers no faster crew speed.");
     if (speed !== "standard" && !model.speeds?.includes(speed))
       throw new Error("No account currently offers that speed. Your saved choice has not changed.");
     const state = this.read();
@@ -553,17 +576,31 @@ export class ModelSlots {
     const accounts = this.options.accounts();
     const listed = this.listedKeysOf(accounts, state);
     const speedsOf = this.options.speeds?.();
-    const crewMode = this.options.crewMode?.() ?? "full";
     const byKey = new Map<string, SlotModelView>();
+    // The newest served speed per offering, across every account that served it.
+    const servedAt = new Map<string, number>();
     for (const account of accounts) {
       for (const model of account.models) {
         const key = offeringKey(model);
-        const speeds = model.speeds ?? speedsOf?.(account.accountId, model);
+        const offer = speedOfferFor(model.provider);
+        const speeds =
+          offer?.availability === "replies"
+            ? offer.speeds
+            : (model.speeds ?? speedsOf?.(account.accountId, model));
+        const served =
+          offer?.availability === "replies"
+            ? (model.servedSpeed ?? this.options.servedSpeed?.(account.accountId, model))
+            : undefined;
         const previous = byKey.get(key);
         if (previous) {
           if (speeds) previous.speeds = [...new Set([...(previous.speeds ?? []), ...speeds])];
+          if (served && served.at > (servedAt.get(key) ?? -1)) {
+            previous.servedSpeed = served.speed;
+            servedAt.set(key, served.at);
+          }
           continue;
         }
+        if (served) servedAt.set(key, served.at);
         const row = catalog.get(key);
         const capabilities =
           model.reasoningCapabilities ?? this.options.reasoningCapabilities?.(model);
@@ -574,16 +611,9 @@ export class ModelSlots {
                 SLOTS.map((slot) => {
                   const chosen = choices?.[slot];
                   const requested = chosen ?? levelDefaultReasoning(slot);
-                  const effective = !capabilities
-                    ? undefined
-                    : capabilities.fixed
-                      ? { level: capabilities.fixed }
-                      : (openingReasoning(
-                          ["low", "medium", "high", "xhigh", "max"],
-                          capabilities.levels,
-                          requested,
-                          false,
-                        ) ?? { level: "default" });
+                  const effective = capabilities
+                    ? effectiveReasoning(capabilities, requested)
+                    : undefined;
                   return [
                     slot,
                     { ...(chosen ? { chosen } : {}), ...(effective ? { effective } : {}) },
@@ -602,10 +632,11 @@ export class ModelSlots {
           label: rowLabel(model, row?.label),
           slots: narrowedSlots(state, key),
           ...(state.simpleOnly?.includes(key) ? { simpleOnly: true as const } : {}),
-          ...(model.provider === "openai-codex"
+          ...(offer
             ? {
                 speed: state.speed?.[key] ?? "standard",
                 ...(speeds ? { speeds: [...speeds] } : {}),
+                ...(served ? { servedSpeed: served.speed } : {}),
               }
             : {}),
           ...(capabilities ? { reasoningCapabilities: capabilities } : {}),
@@ -613,9 +644,6 @@ export class ModelSlots {
           ...(isMarked(state, key, now) ? { isNew: true as const } : {}),
           ...(account.place ? { place: account.place } : {}),
           ...this.ruleOf(model),
-          ...(crewMode !== "full" && backendForProvider(model.provider) !== "claude"
-            ? { crewActions: crewMode }
-            : {}),
         });
       }
     }
@@ -790,4 +818,26 @@ function listedKeysIn(models: readonly PiModelRef[], kept: ReadonlySet<string>):
     for (const id of listedIds(provider, ids, keptIds)) listed.add(offeringKey({ provider, id }));
   }
   return listed;
+}
+
+/**
+ * The reasoning a level's row shows a model running at for the level it
+ * asks for: the model's fixed entry, else the asked level or the nearest
+ * below it the model offers, as a session opening on it sends.
+ */
+export function effectiveReasoning(
+  capabilities: ReasoningCapabilities,
+  requested: ReasoningChoice,
+): Reasoning {
+  if (capabilities.fixed) return { level: capabilities.fixed };
+  return (
+    openingReasoning(
+      ["low", "medium", "high", "xhigh", "max"],
+      capabilities.levels,
+      requested,
+      false,
+    ) ?? {
+      level: "default",
+    }
+  );
 }

@@ -38,6 +38,10 @@ mkdirSync(".capabilities/english-only", { recursive: true });
 writeFileSync(".capabilities/english-only/messages.txt", ours.filter((id) => !theirs.includes(id)).sort().join("\\n") + "\\n");
 `;
 
+// The size check's scripts as the project has them, which rewrite its list of upstream's code files.
+const SIZE_SCRIPTS = ["file-sizes.ts", "github-errors.ts", "upstream-files.ts", "refresh-upstream-files.ts"];
+let upstreamTip;
+
 before(() => {
   const sh = inRepo;
   sh("init", "-q", "-b", "upstream");
@@ -66,6 +70,7 @@ before(() => {
   sh("rm", "-q", "src/gone.ts");
   put("src/icon.bin", "upstream\0icon");
   sh("commit", "-qam", "u1");
+  upstreamTip = sh("rev-parse", "HEAD");
   // The fork lands upstream's state as one squash, so git has no record of u0 in the fork's history.
   sh("checkout", "-q", "-b", "fork", root);
   sh("checkout", "-q", u0, "--", ".");
@@ -75,6 +80,8 @@ before(() => {
   // keepBoth stands for an id the list named before upstream gained it.
   put(".capabilities/english-only/messages.txt", "fromFork\nkeepBoth\n");
   put("scripts/refresh-english-only.ts", REFRESH);
+  for (const script of SIZE_SCRIPTS) put(`scripts/${script}`, readFileSync(join(HERE, "../../../scripts", script), "utf8"));
+  put(".capabilities/upstream-code-files.txt", `# Upstream commit: ${u0}\nsrc/app.ts\nsrc/gone.ts\n`);
   put("src/fork-only.ts", "export const forkOnly = 1;\n");
   put("src/shared/i18n/messages/en/a.json", json({ keepBoth: "fork wording", onlyBase: "base", fromFork: "f" }));
   put("out/words.txt", "STALE FORK COPY\n");
@@ -117,6 +124,16 @@ test("run records the carried commit, merges the catalog by key, regenerates, an
   assert.equal(readFileSync(join(dir, ".capabilities/english-only/messages.txt"), "utf8"), "fromFork\nstillRead\n");
   assert.equal(sh("diff", "--name-only", "--", ".capabilities/english-only"), "");
   assert.match(sh("diff", "--cached", "--name-only"), /^\.capabilities\/english-only\/messages\.txt$/m);
+  // Step 3 also rewrote the list of upstream's code files from the merge's upstream side and staged it: src/gone.ts,
+  // which upstream deleted, left it, and the fork's own scripts never joined it.
+  const upstreamList = readFileSync(join(dir, ".capabilities/upstream-code-files.txt"), "utf8");
+  assert.match(upstreamList, new RegExp(`^# Upstream commit: ${upstreamTip}$`, "m"));
+  assert.deepEqual(
+    upstreamList.split("\n").filter((line) => line && !line.startsWith("#")),
+    ["scripts/gen.mjs", "scripts/generate-phone-cards.ts", "scripts/generate-phone-settings.ts", "src/app.ts"],
+  );
+  assert.equal(sh("diff", "--name-only", "--", ".capabilities/upstream-code-files.txt"), "");
+  assert.match(sh("diff", "--cached", "--name-only"), /^\.capabilities\/upstream-code-files\.txt$/m);
   assert.equal(out.summary.generatedTakenFromUpstream, 1);
   // A file upstream deleted and the fork changed has no markers; it stays a conflict, never settled toward either side.
   assert.deepEqual(out.conflicts.map((c) => c.file), ["src/app.ts", "src/gone.ts", "src/icon.bin"]);

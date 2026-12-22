@@ -17,6 +17,12 @@ export class SettleLocks {
 
   private readonly leases = new Map<string, SettleLease>();
 
+  /**
+   * Kept approvals that gave up while the crewmate was mid-turn, before any
+   * settle held the task. The next claim takes them.
+   */
+  private readonly deferredKept = new Set<string>();
+
   /** What runs a task's kept merge approval; set by the settle owners. */
   runKept: (taskId: string) => void = () => {};
 
@@ -35,6 +41,7 @@ export class SettleLocks {
       this.host.cards.releaseMerged([taskId]);
       if (lease.retryKept) this.runAfterRelease(taskId);
     });
+    if (this.deferredKept.delete(taskId)) lease.retryKept = true;
     this.leases.set(taskId, lease);
     return lease;
   }
@@ -47,6 +54,28 @@ export class SettleLocks {
     const lease = this.leases.get(taskId);
     if (lease) lease.retryKept = true;
     else this.runAfterRelease(taskId);
+  }
+
+  /**
+   * A kept approval gave up because the crewmate is mid-turn. Remember it
+   * until the next settle takes the lock, then run it when that settle ends.
+   * Running at once while the crewmate is still mid-turn re-enters the
+   * give-up and never yields, so the merge that waits for this turn would
+   * finish without it.
+   */
+  deferKept(taskId: string): void {
+    const lease = this.leases.get(taskId);
+    if (lease) {
+      lease.retryKept = true;
+      this.deferredKept.delete(taskId);
+      return;
+    }
+    if (!this.working(taskId)) {
+      this.deferredKept.delete(taskId);
+      this.runAfterRelease(taskId);
+      return;
+    }
+    this.deferredKept.add(taskId);
   }
 
   /** After the releasing settle's own last synchronous write. */

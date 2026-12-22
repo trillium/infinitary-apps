@@ -95,12 +95,12 @@ export class EventJournal {
 
 /**
  * The pushes whose every one carries a whole list, each with the channels it
- * replaces: the card list replaces every earlier card list, and the whole
+ * replaces: the card list replaces every earlier card list and card delta, and the whole
  * board every earlier board and every change to one. A replay sends only
  * what the newest of each leaves (docs/connection.md, "Catching up").
  */
 export const WHOLE_LISTS: ReadonlyMap<string, ReadonlySet<string>> = new Map([
-  ["inf:cards", new Set(["inf:cards"])],
+  ["inf:cards", new Set(["inf:cards", "inf:cards:delta"])],
   ["inf:tasks", new Set(["inf:tasks", "inf:tasks:delta"])],
 ]);
 

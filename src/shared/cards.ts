@@ -5,12 +5,15 @@ import { cardAnswersSchema, cardPressInputSchema, cardQuestionsSchema } from "./
 import {
   cardEffectSchema,
   forgeSignInOnSchema,
-  type MergeEffect,
+  mergeEffectOf,
   type RequestWriteEffect,
   type SettleEffect,
   settingsPlaceShape,
   signInOnSchema,
 } from "./cardEffects.ts";
+
+export { isMergeDecision, mergeEffectOf } from "./cardEffects.ts";
+
 import { cardFileSchema } from "./cardFiles.ts";
 import { cardCornerSchema, noteDoneSchema } from "./cardLeave.ts";
 import { cardNotesSchema, pointedAtLines } from "./cardNotes.ts";
@@ -25,13 +28,14 @@ import { HOST_STYLE_OPENING } from "./hostStyle.ts";
 import * as m from "./i18n/messages.generated.ts";
 import { pastCarriedSchema } from "./pastCarried.ts";
 import { putOffUntilSchema } from "./putOff.ts";
+import { reasoningSchema, reasoningWord } from "./reasoning.ts";
 import { requiredActionsSchema } from "./requiredActions.ts";
 import { rigorSchema } from "./rigor.ts";
 import { SETTLE_FACTS_OPEN } from "./settleFacts.ts";
 
 export { CARD_WIDTHS, type CardWidth, cardWidthSchema, widerCardWidth } from "./cardWidth.ts";
 
-import { throughSchema } from "./through.ts";
+import { markedThroughSchema } from "./through.ts";
 
 export {
   SETTLE_FACT_VALUE_CLASS,
@@ -158,6 +162,15 @@ export const cardActionSchema = z.object({
    * press it.
    */
   passes: z.literal("checks").optional(),
+  /**
+   * Critique on a ready plan card (#426, docs/delivery-rigor.md "Critiquing
+   * a plan"): the press starts a critique of the plan shown and resolves
+   * nothing, so no automatic choice or swipe presses it. Only the host adds
+   * it, and a body's script cannot press it.
+   */
+  critique: z.literal(true).optional(),
+  /** Only the host binds this send to a draft observation; it carries no merge effect. */
+  sendDraft: z.string().optional(),
   /** The choice says no to every other one (INF-3108); a decision with none gets `withAppDecline`'s. */
   declines: z.literal(true).optional(),
   /** A put-off ("Not until…", INF-3846 piece 3): the host keeps the card and raises it again (`./putOff`). */
@@ -327,7 +340,12 @@ export const MERGE_HELD_MARK = "data-inf-merge-held";
  */
 type FactsCard = Pick<Card, "actions" | "reviewTaskId" | "risk"> & { body?: string };
 export function takesTaskFacts(card: FactsCard): boolean {
-  if (card.reviewTaskId || card.body?.includes(MERGE_HELD_MARK)) return true;
+  if (
+    card.reviewTaskId ||
+    card.body?.includes(MERGE_HELD_MARK) ||
+    card.actions.some((a) => a.sendDraft)
+  )
+    return true;
   if (card.actions.some((action) => settleEffectOf(action) || mergeEffectOf(action))) return true;
   return card.risk !== undefined && card.actions.length === 0;
 }
@@ -568,6 +586,12 @@ export function firstmateOwnCard(card: Pick<Card, "author" | "meta">): boolean {
   return card.author === "firstmate" && card.meta === FIRSTMATE_CARD_META;
 }
 
+export function cardModelWords(card: Pick<Card, "model" | "modelEffort">): string | undefined {
+  return card.model && card.modelEffort
+    ? m.cardModelAndEffort({ model: card.model, level: reasoningWord({ level: card.modelEffort }) })
+    : card.model;
+}
+
 /** How a card's meta line reads: the first mate's own cards say who wrote them in words, never the stored name. */
 export function cardMetaWords(meta: string): string {
   return meta === FIRSTMATE_CARD_META ? "first mate" : meta;
@@ -632,11 +656,12 @@ export const cardSchema = z.strictObject({
   title: z.string(),
   meta: z.string(),
   /**
-   * The model its author ran on, as a label (a crewmate's card). The chrome
+   * The model its author ran on, as a label. The chrome
    * paints it as a chip beside the meta line, never inside it. Absent on a
    * card with no model to name and on every card written before it.
    */
   model: z.string().optional(),
+  modelEffort: reasoningSchema.shape.level.optional(),
   /**
    * Where its task runs, for a crewmate's card from a task on a computer
    * that runs work, as the words after a verb ("on Mac mini", "as Builder";
@@ -969,8 +994,8 @@ export const cardMessageSchema = z.strictObject({
    * together (`replyWithSettings`).
    */
   answers: cardAnswersSchema.optional(),
-  /** On a captain's line: sent from his own command, `infinitary-axi`, or a connected service, not the window. */
-  through: throughSchema.optional(),
+  /** On a captain's line: sent from his own command, `infinitary-axi`, a connected service or a call's voice, not the window. */
+  through: markedThroughSchema.optional(),
   /** On a captain's line: the pictures it sent, each read with `inf:pictures:sent`. */
   sent: sentPicturesSchema.optional(),
   ...sentLineFields,
@@ -1020,6 +1045,7 @@ export const pastCardSchema = z.strictObject({
   title: z.string(),
   meta: z.string(),
   model: z.string().optional(),
+  modelEffort: reasoningSchema.shape.level.optional(),
   body: z.string(),
   actions: z.array(cardActionSchema.omit({ effect: true })),
   width: cardWidthSchema.optional(),
@@ -1120,33 +1146,6 @@ export function settleEffectOf(action: Pick<CardAction, "effect">): SettleEffect
 }
 
 /**
- * The merge a card action asks for, if any (INF-2744). A card saved before
- * the one merge effect reads as it: its settle merge as a merge of the
- * task's current change that closes it, its `request_merge` as a merge of
- * that review that continues it, as each one meant then.
- */
-export function mergeEffectOf(action: Pick<CardAction, "effect">): MergeEffect | undefined {
-  const effect = action.effect as
-    | { kind?: string; mode?: string; review?: unknown; proceedWithOpen?: true }
-    | undefined;
-  if (effect?.kind === "merge") return effect as MergeEffect;
-  if (effect?.kind === "settle" && effect.mode === "merge")
-    return {
-      kind: "merge",
-      after: "close",
-      ...(effect.proceedWithOpen ? { proceedWithOpen: true as const } : {}),
-    };
-  if (effect?.kind === "request_merge" && typeof effect.review === "string")
-    return { kind: "merge", review: effect.review, after: "continue" };
-  return undefined;
-}
-
-/** Whether a card's actions hold a merge, and so make it a merge decision. */
-export function isMergeDecision(actions: Pick<CardAction, "effect">[]): boolean {
-  return actions.some((action) => mergeEffectOf(action) !== undefined);
-}
-
-/**
  * A card's actions with every merge in the one merge effect (INF-2744): a
  * card saved with the older `settle merge` or `request_merge` reads as the
  * merge it was, so a past card's history and a view's strict read agree.
@@ -1164,6 +1163,23 @@ export function requestWriteEffectOf(
 ): RequestWriteEffect | undefined {
   return action.effect?.kind === "request_write" ? action.effect : undefined;
 }
+
+/**
+ * The task's browser view to open, as the card's attachment named it, with
+ * the card it came from (docs/task-browser.md, "Asking for help").
+ */
+export const shellBrowserSchema = z.object({
+  taskId: z.string(),
+  session: z.string(),
+  generation: z.number().int().positive(),
+  cardId: z.string(),
+  /**
+   * The card stays up unanswered, docked beside the page, so what the
+   * press carried from its field goes back there (`choice-attachments`).
+   */
+  docked: z.literal(true).optional(),
+});
+export type ShellBrowser = z.infer<typeof shellBrowserSchema>;
 
 /**
  * What the shell does after a click, when the core asks it to: open
@@ -1193,24 +1209,8 @@ export const shellEffectSchema = z.object({
    * (docs/web-view.md, "The log page").
    */
   cardPage: z.object({ address: z.string().min(1).max(2048) }).optional(),
-  /**
-   * `browser`: the task's browser view to open, as the card's attachment
-   * named it, with the card it came from (docs/task-browser.md, "Asking
-   * for help").
-   */
-  browser: z
-    .object({
-      taskId: z.string(),
-      session: z.string(),
-      generation: z.number().int().positive(),
-      cardId: z.string(),
-      /**
-       * The card stays up unanswered, docked beside the page, so what the
-       * press carried from its field goes back there (`choice-attachments`).
-       */
-      docked: z.literal(true).optional(),
-    })
-    .optional(),
+  /** `browser`: the task's browser view to open. */
+  browser: shellBrowserSchema.optional(),
   restoreAccountId: z.string().optional(),
   /** Opens Add a token with the mint started (`setup-token-mint-on-work`); `computer` is absent for this Mac's own. */
   mintToken: z
@@ -1246,7 +1246,7 @@ export const shellEffectSchema = z.object({
   ability: z
     .strictObject({ deviceId: z.string(), ability: deviceAbilitySchema, on: z.boolean() })
     .optional(),
-  updateNow: z.string().optional(), // Update now; an older view only opens Devices.
+  updateNow: z.string().optional(), // From a card saved before the limit cut; read as `update`.
   /** Settings -> Devices turns built-in Tailscale on or off on arrival; an older view only opens Devices. */
   tailscale: z.boolean().optional(),
   /** Settings -> General adds this private site for task browsers on arrival; the add checks it again. */
@@ -1399,6 +1399,7 @@ export const cardOfferPayloadSchema = z.strictObject({
   title: z.string(),
   meta: z.string(),
   model: z.string().optional(),
+  modelEffort: reasoningSchema.shape.level.optional(),
   place: z.string().optional(),
   body: z.string(),
   requiredActions: requiredActionsSchema.optional(),
@@ -1427,7 +1428,8 @@ export const cardOfferPayloadSchema = z.strictObject({
 export const cardAvailabilityPayloadSchema = z.strictObject({
   state: z.enum(["available", "waiting"]),
   waitingOn: cardAwaitingSchema.optional(),
-  cause: z.enum(["emit", "revise", "put", "close-out", "reply", "answered", "restore"]),
+  // `snooze`: a snoozed card back at its time, never a quiet update (`QuietUpdates`).
+  cause: z.enum(["emit", "revise", "put", "close-out", "reply", "answered", "restore", "snooze"]),
   closeOut: z.enum(["report", "idle", "turn-end", "restart"]).optional(),
   replaces: z.string().optional(),
   lifecycle: z.enum(["started", "reopened", "legacy-initial-snapshot"]).optional(),

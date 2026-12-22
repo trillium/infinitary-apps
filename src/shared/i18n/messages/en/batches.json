@@ -45,6 +45,7 @@
   "batchesPanelHoldMergeWay": "Held since {time}: your project's merge settings refuse this way to merge",
   "batchesPanelHoldRefused": "Held since {time}: the merge was refused ({detail})",
   "batchesPanelHoldRules": "Held since {time}: your project's branch rules refuse the merge",
+  "batchesPanelHoldUnconfirmed": "Held since {time}: the merge was not confirmed where your project lives, and the pull request is still open",
   "batchesPanelHours": "{hours}h {minutes}m",
   "batchesPanelInQueue": "in merge queue",
   "batchesPanelLastDay": "Last day",
@@ -60,6 +61,7 @@
   "batchesPanelMembersLabel": "Changes in this batch",
   "batchesPanelMerged": "merged",
   "batchesPanelMergedNumber": "#{number} merged",
+  "batchesPanelMerging": "merging {duration}",
   "batchesPanelMinutes": {
     "plural": "count",
     "one": "{count}m",
@@ -103,6 +105,11 @@
   "batchesPanelPausedFor": "paused {duration}",
   "batchesPanelPausedHeading": "New batches paused",
   "batchesPanelPausedLine": "You paused new batches at {time}.",
+  "batchesPanelPracticeClashes": {
+    "plural": "count",
+    "one": "{count} clashes",
+    "other": "{count} clash"
+  },
   "batchesPanelPracticeFits": {
     "plural": "count",
     "one": "{count} fits",
@@ -110,11 +117,13 @@
   },
   "batchesPanelPracticeHeldNote": "Checked on a snapshot of held #{number}. Waiting changes stay out of its repair.",
   "batchesPanelPracticeOnHeld": "on held snapshot",
+  "batchesPanelPracticeOnTrial": "on early run",
   "batchesPanelPracticeRebuilding": {
     "plural": "count",
     "one": "{count} rebuilding",
     "other": "{count} rebuilding"
   },
+  "batchesPanelPracticeTrialNote": "Checked on the early run of held #{number}. A change that clashes there is told to rebuild only once that run becomes the batch’s version.",
   "batchesPanelPracticeUnchecked": {
     "plural": "count",
     "one": "{count} not checked yet",
@@ -125,6 +134,21 @@
     "one": "{count} waiting on repair",
     "other": "{count} waiting on repair"
   },
+  "batchesPanelPracticeWaitsBatchCombine": {
+    "plural": "count",
+    "one": "{count} waits for #{number} to combine again",
+    "other": "{count} wait for #{number} to combine again"
+  },
+  "batchesPanelPracticeWaitsBatchRepair": {
+    "plural": "count",
+    "one": "{count} waits for #{number}’s repair",
+    "other": "{count} wait for #{number}’s repair"
+  },
+  "batchesPanelPracticeWaitsFor": {
+    "plural": "count",
+    "one": "{count} waits for {key}",
+    "other": "{count} wait for {key}"
+  },
   "batchesPanelRepairing": "repairing {duration}",
   "batchesPanelRerunPassed": "rerun passed",
   "batchesPanelResume": "Resume",
@@ -132,8 +156,15 @@
   "batchesPanelStartNow": "Start now",
   "batchesPanelStateChecking": "Checking since {time}",
   "batchesPanelStateCombining": "Combining the changes again on the newest main branch",
+  "batchesPanelStateMergeFailing": {
+    "plural": "count",
+    "one": "Checks passed; merging since {time}. The merge failed once where the project lives; the app keeps trying ({detail})",
+    "other": "Checks passed; merging since {time}. The merge failed {count} times where the project lives; the app keeps trying ({detail})"
+  },
+  "batchesPanelStateMerging": "Checks passed; merging since {time}",
   "batchesPanelStateOpening": "Opening the batch's pull request",
   "batchesPanelStateQueue": "Passed its checks and waiting in your project's merge queue",
+  "batchesPanelStateWaitsForWords": "Checks passed; waiting since {time} for {key}’s crewmate to answer your newer words",
   "batchesPanelStop": "Stop",
   "batchesPanelStopAsk": "Stop batch #{number}?",
   "batchesPanelStopConfirm": "Stop batch",
@@ -159,11 +190,16 @@
     "other": "{count} waiting"
   },
   "batchesPanelWaitingHeading": "waiting",
-  "batchesPanelWaitsAfter": "Waits for {key} to merge first",
+  "batchesPanelWaitsAfter": "Goes right behind {key}, which it is built on",
+  "batchesPanelWaitsBase": "Waits for {key} before it is checked for the next batch",
   "batchesPanelWaitsBatch": "Joins the batch after #{number}",
+  "batchesPanelWaitsBatchCombine": "Waits for #{number} to combine again before it is checked for the next batch",
+  "batchesPanelWaitsBatchRepair": "Waits for #{number}’s repair before it is checked for the next batch",
+  "batchesPanelWaitsClashesTrial": "Clashes on the early run of #{number}; told to rebuild once that run becomes the batch’s version",
   "batchesPanelWaitsFits": "Fits for the next batch",
   "batchesPanelWaitsFitsAfter": "Fits for the next batch right behind {key}",
   "batchesPanelWaitsFix": "Joins the held batch as its fix",
+  "batchesPanelWaitsForWords": "waits for {key} {duration}",
   "batchesPanelWaitsGap": "Joins the next batch at {time}",
   "batchesPanelWaitsNow": "Joins the next batch",
   "batchesPanelWaitsPaused": "Goes in the next batch once you start or resume new batches",
@@ -193,5 +229,6 @@
   "batchesPanelWhoRule": "A rule where your project lives holds it, such as a required review.",
   "batchesPanelWhoSentBack": "{key} took out the changes that failed and is fixing the rest.",
   "batchesPanelWhoStalled": "Nothing is moving this batch: {key} stopped and no checks are running.",
+  "batchesPanelWhoUnconfirmed": "Where your project lives, the merge was not confirmed. Nothing was sent again: Try again sends a new merge.",
   "batchesReadWords": "your batches of approved changes"
 }

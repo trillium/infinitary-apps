@@ -1,5 +1,4 @@
-import type { TrailTarget, TrailWindowState } from "@shared/interactionTrail";
-import type { TrailPress } from "@shared/windowApi";
+import type { TrailPress, TrailTarget, TrailWindowState } from "@shared/interactionTrail";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BUILTIN_PLUGIN_ID } from "../plugins/builtin/manifest";
 import { traceFrameAction, windowMoved, windowState } from "./interactionTrail";

@@ -11,6 +11,7 @@ import {
   foundToolsSchema,
   KEY_TEXT_PATTERN,
 } from "./devices";
+import { localYesRefusalSchema } from "./localYes";
 
 export type { FoundTools } from "./devices";
 
@@ -308,6 +309,13 @@ export const CONNECTION_MAX_FRAME_BYTES = 64 * 1024 * 1024;
 export const FRAME_REFUSAL =
   "This message is too long to send to the other computer at once, so nothing was sent. Send fewer pictures or shorter files with it, or update Infinitary there.";
 
+/**
+ * What the window's link says when it is cut while a request waits for its answer. The home may
+ * already have done the request, so the window words it as unconfirmed, never as unsent.
+ */
+// i18n-exempt: a connection refusal, as every other refusal the link answers is English
+export const MID_REQUEST_REFUSAL = "went mid-request";
+
 const versionSchema = z.string().regex(/^\d+\.\d+\.\d+$/);
 
 /**
@@ -318,6 +326,13 @@ const versionSchema = z.string().regex(/^\d+\.\d+\.\d+$/);
  * as it does any push it does not read.
  */
 export const REPLACED_PUSH_CHANNEL = "inf:replaced";
+
+/**
+ * The push that carries what changed in the card list in place of the whole list, to a view whose
+ * hello lists `card-deltas`. A device turns it back into `inf:cards` before anything reads it, so
+ * it is part of the connection's envelope, not a push a window listens to.
+ */
+export const CARDS_DELTA_CHANNEL = "inf:cards:delta";
 
 /**
  * The contract change by which a phone says how long its catch-up took
@@ -455,6 +470,8 @@ const resultFrameSchemas = [
     id: requestIdSchema,
     ok: z.literal(false),
     error: z.string(),
+    /** The order waits for, or was refused by, the person at the computer that answered (`local-yes`). */
+    refusal: localYesRefusalSchema.optional(),
   }),
 ] as const;
 
@@ -624,6 +641,12 @@ export const homeFrameSchema = z.union([
      * docs/helper.md). Absent for a view.
      */
     takesWork: z.boolean().optional(),
+    /**
+     * For a computer that runs work: the home's own app version, which an
+     * update that waits for a yes there names beside its own (`local-yes`).
+     * Absent for a view, and on a home from before.
+     */
+    appVersion: z.string().min(1).max(64).optional(),
     /**
      * For a computer that runs work: whether it runs on the home's own Mac,
      * as the home found where it joined from (`onThisMac` on its list), which

@@ -7,7 +7,7 @@ type HatsKind = "hats-lines" | "hats-placed" | "hats-acted";
 
 type HatsOut = Extract<
   HostMessage,
-  { type: "hats-read" | "hats-place" | "hats-act" | "annotate-selection" }
+  { type: "hats-read" | "hats-place" | "hats-act" | "hats-space" | "annotate-selection" }
 >;
 /** Posts one hat message to the frame's page, which adds the frame's marker and document. */
 export type HatsSend = (
@@ -56,14 +56,21 @@ export class FrameHatsAsk {
     });
   }
 
-  /** The lines of words the page shows inside `view`, with the number the next place and act name this read by. */
+  /**
+   * The lines of words the page shows inside `view`, with the number the next
+   * place and act name this read by; the page first sets `leading`, Line
+   * height for hats' spacing or null for its own (docs/hats.md).
+   */
   async read(
     send: HatsSend | undefined,
     view: { left: number; top: number; right: number; bottom: number },
+    leading: number | null,
   ) {
     if (!send) return undefined;
     const seq = this.next();
-    const answer = await this.ask(seq, "hats-lines", () => send({ type: "hats-read", seq, view }));
+    const answer = await this.ask(seq, "hats-lines", () =>
+      send({ type: "hats-read", seq, view, leading }),
+    );
     if (answer) this.lastRead = seq;
     return answer ? { seq, lines: answer.lines, values: answer.values } : undefined;
   }

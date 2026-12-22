@@ -27,3 +27,4 @@ Keep. Upstream has changed 36 of this commit's files since 7fdd090c2 and shares 
 - `HOST_OPS` (src/shared/hostOps.ts): upstream e44728c15 imports and appends `TERMINAL_STEP_OP`; this commit adds the open-card-page and end-card-page ops beside it. Keep both lists' entries.
 - src/core/orchestrator/hostOps.ts: upstream e44728c15 adds `setTerminalSteps` beside this commit's `setCardPages`, and f7c00bda0, b96c1fbe6 and bd5d1cd01 edit other parts of that file. Keep both.
 - src/core/pi/cardTool.ts (12 upstream commits), src/core/services.ts (25) and src/core/orchestrator/crewSupervisorOptions.ts (14): keep this commit's gather wiring and take upstream's other edits.
+- src/core/axi/appToolRegistry.ts: the card command's `gather` verb sits between `close` and `reply`. Upstream's readerCommandTool.bounded.test.ts (in v0.8.20) counts the verbs an unsafe data reader does not hold; the fork's count is upstream's plus this one.

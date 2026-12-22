@@ -200,6 +200,26 @@ describe("the built-in plugin", () => {
       "knowledge",
     ]);
   });
+
+  // Intent (FORK-907 part cheatsheet-panel): the Cursorless panel, its card and its
+  // command (key ⌃⌥/) exist only where the gate is open.
+  it("registers the Cursorless panel, its card and its keyed command only where its gate is open", () => {
+    const shut = appLikeHost();
+    registerBuiltinPlugin(shut);
+    registerGatedPanels(shut, { "cursorless-cheatsheet": false });
+    expect(shut.sidePanels.get("cursorless")).toBeUndefined();
+
+    const open = appLikeHost();
+    registerBuiltinPlugin(open);
+    registerGatedPanels(open, { "cursorless-cheatsheet": true });
+    const panel = open.sidePanels.get("cursorless");
+    expect(panel?.title).toBe("Cursorless");
+    expect(panel?.cardViews).toEqual(["cheatsheet"]);
+    expect(panel?.commands?.map((command) => [command.id, command.key])).toEqual([["open", "⌃⌥/"]]);
+    expect([...open.declaredReads(gatedPluginId("cursorless-cheatsheet"))]).toEqual([
+      "settings.current",
+    ]);
+  });
 });
 
 describe("startGatedPanels reconnect re-asks (INF-9434)", () => {
@@ -223,7 +243,13 @@ describe("startGatedPanels reconnect re-asks (INF-9434)", () => {
     vi.stubGlobal("window", {
       infinitary: {
         knowledge: { enabled: knowledgeEnabled },
-        settings: { getRunbooks },
+        settings: {
+          getRunbooks,
+          getHats: vi.fn(async () => Promise.reject(new Error("unreadable"))),
+          onHats: vi.fn(() => () => {}),
+          getCursorlessCheatsheet: vi.fn(async () => Promise.reject(new Error("unreadable"))),
+          onCursorlessCheatsheet: vi.fn(() => () => {}),
+        },
         events: { on: vi.fn(() => () => {}) },
         automation: {
           list: vi.fn(async () => ({ state: "ready", rules: [] })),
@@ -241,6 +267,7 @@ describe("startGatedPanels reconnect re-asks (INF-9434)", () => {
         conversation: { lastTurn: vi.fn(async () => null) },
         devices: { shown: vi.fn(async () => ({ shown: false })) },
         secrets: { shown: vi.fn(async () => ({ shown: false })) },
+        voice: { callShown: vi.fn(async () => ({ shown: false })) },
       },
     });
     return { knowledgeEnabled, getRunbooks };
@@ -296,6 +323,44 @@ describe("startGatedPanels reconnect re-asks (INF-9434)", () => {
 
     // Unchanged linkBack does not re-ask either gate.
     useShellStore.getState().applyThisMac({ role: "home", left: null, linkBack: 1 });
+    await settle();
+    expect(knowledgeEnabled).toHaveBeenCalledTimes(2);
+    expect(getRunbooks).toHaveBeenCalledTimes(2);
+  });
+
+  // INF-13045: a view's link that drops within its grace stays in reach and
+  // only raises linkBack, so a refused first ask left Batches out for good.
+  it("re-asks Knowledge and Batches when a view's link comes back while it stays in reach", async () => {
+    const { knowledgeEnabled, getRunbooks } = stubWindowWithRefusedFirstAsks();
+    const inReach = {
+      role: "view" as const,
+      // i18n-exempt: a test's stand-in computer name, never drawn for a person
+      name: "Studio",
+      address: "studio.local",
+      joinedAt: 1_000,
+      contact: "in-reach" as const,
+      readOnly: null,
+      heardAt: 1_500,
+      caughtUp: 0,
+    };
+    useShellStore.setState({ thisMac: inReach });
+    const host = appLikeHost();
+    registerBuiltinPlugin(host);
+
+    stop = startGatedPanels(host);
+    await settle();
+    expect(host.sidePanels.get("knowledge")).toBeUndefined();
+    expect(host.sidePanels.get("batches-panel")).toBeUndefined();
+
+    useShellStore.getState().applyThisMac({ ...inReach, heardAt: 2_000, linkBack: 1 });
+    await settle();
+    expect(host.sidePanels.get("knowledge")?.title).toBe("Knowledge");
+    expect(host.sidePanels.get("batches-panel")?.title).toBe("Batches");
+    expect(knowledgeEnabled).toHaveBeenCalledTimes(2);
+    expect(getRunbooks).toHaveBeenCalledTimes(2);
+
+    // Hearing from it again with linkBack unchanged asks neither gate.
+    useShellStore.getState().applyThisMac({ ...inReach, heardAt: 2_500, linkBack: 1 });
     await settle();
     expect(knowledgeEnabled).toHaveBeenCalledTimes(2);
     expect(getRunbooks).toHaveBeenCalledTimes(2);

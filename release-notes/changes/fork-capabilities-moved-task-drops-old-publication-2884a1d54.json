@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-moved-task-drops-old-publication-2884a1d54",
+      "reason": "Names a landed commit in the fork's .capabilities/moved-task-drops-old-publication.md; it changes no code a person runs."
+    }
+  ]
+}

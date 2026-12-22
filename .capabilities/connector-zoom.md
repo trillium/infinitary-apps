@@ -24,3 +24,5 @@ Upstream has no connector, so no program sets a window's Size there; upstream's 
 ## For the merge
 
 Keep. It rides on the connector entry (axi-connector.md), the screens entry (connector-screens.md) and upstream's `window-size` catalog line and window asks; if upstream renames the line or its sizes, follow it in `zoomTool.ts`.
+
+Its two requests, `inf:connector:zoom:get` and `inf:connector:zoom:set`, are answered in src/core/dispatcher/connectorHandlers.ts with the connector's other Settings requests.

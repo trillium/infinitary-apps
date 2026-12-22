@@ -22,6 +22,8 @@ export const BOUNDED_TABLES: Record<string, string> = {
     "filled once by its migration with the messages open at the update to one thread per message; nothing adds a row after",
   card_drafts:
     "rows only for open cards: its triggers delete a card's rows when the card is resolved or removed",
+  card_links:
+    "CardLinks.create refuses past the allowance's open links (CARD_LINK_ALLOWANCE), CardLinkStore.open deletes expired rows and End link deletes its row",
 };
 
 /**
@@ -42,6 +44,8 @@ export const ONE_TIME_CALLERS: Record<string, string> = {
   "src/core/folderMove/taskFolders.ts repairMovedTaskFolders":
     "runs at an open only after a folder move, and rewrites nothing once the rows name the new folder",
   "src/core/tasks/taskArchive.ts TaskArchive.purge": "the D-13 purge deletes every task at once",
+  "src/core/homeMove/handOver.ts handOverWork":
+    "runs once per move, when a first mate arrives over a computer's work service and takes its tasks over",
   "src/core/knowledge/directions.ts StandingDirections.carry":
     "carries the older record's standing directions into the knowledge collection once, then removes the old tables",
 };
@@ -52,6 +56,17 @@ export const ONE_TIME_CALLERS: Record<string, string> = {
  * why the walk is acceptable.
  */
 export const WALKS: Record<string, { walks: string[]; reason: string }> = {
+  "SELECT card_id AS cardId, (SELECT COUNT(*) FROM card_link_votes v WHERE v.card_id = s.card_id) AS votes, (SELECT COUNT(*) FROM card_link_notes n WHERE n.card_id = s.card_id) AS notes FROM card_link_shared s GROUP BY card_id":
+    {
+      walks: ["SCAN s USING COVERING INDEX card_link_shared_card"],
+      reason:
+        "What came in from shared cards' links, counted for every window whenever it changes (CardLinkInput.counts): one index entry per link a person ever made, which grows only with their own Create link presses, and each count reads its card's rows by index",
+    },
+  "SELECT DISTINCT card_id FROM card_link_shared": {
+    walks: ["SCAN card_link_shared USING COVERING INDEX card_link_shared_card"],
+    reason:
+      "Purge task data forgetting what came in for cards it removed (CardLinkInput.forgetGoneCards): one index entry per link a person ever made, read once per purge",
+  },
   "SELECT COUNT(*) AS n FROM changes WHERE json_extract(receipt_json, '$.outcome') = 'merged' AND (@from IS NULL OR COALESCE(json_extract(receipt_json, '$.at'), updated_at) >= @from)":
     {
       walks: ["SCAN changes"],
@@ -131,6 +146,11 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
     walks: ["SCAN captain_asks USING INDEX captain_asks_at"],
     reason: "reads the newest message through captain_asks_at and stops at its LIMIT",
   },
+  "SELECT * FROM captain_asks ORDER BY at DESC, rowid DESC LIMIT ?": {
+    walks: ["SCAN captain_asks USING INDEX captain_asks_at"],
+    reason:
+      "reads the newest FIRSTMATE_ASK_LOOKBACK messages through captain_asks_at and stops at its LIMIT (AskStore.latestForFirstmate)",
+  },
   "SELECT * FROM captain_asks ORDER BY at, rowid": {
     walks: ["SCAN captain_asks USING INDEX captain_asks_at"],
     reason: "every message, oldest first, for tests and the offline scripts (AskStore.list)",
@@ -157,7 +177,7 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
       reason:
         "the job rows a previous process left, read once at start; each row goes once its end is told (JobEnds.recover)",
     },
-  "SELECT d.id, d.scope, d.text, d.origin, d.revision, d.retired, d.created_at AS createdAt, d.updated_at AS updatedAt, h.revision AS marked, h.heard AS heard FROM directions d LEFT JOIN direction_heard h ON h.id = d.id AND h.revision = d.revision ORDER BY d.created_at, d.id":
+  "SELECT d.id, d.scope, d.text, d.origin, d.revision, d.retired, d.created_at AS createdAt, d.updated_at AS updatedAt, h.revision AS marked, h.heard AS heard, u.task_id AS untilTask, u.task_key AS untilKey FROM directions d LEFT JOIN direction_heard h ON h.id = d.id AND h.revision = d.revision LEFT JOIN direction_until u ON u.id = d.id AND u.revision = d.revision ORDER BY d.created_at, d.id":
     {
       walks: ["SCAN d USING INDEX sqlite_autoindex_directions_1", "USE TEMP B-TREE FOR ORDER BY"],
       reason: "one row per standing direction the captain keeps",
@@ -274,6 +294,14 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
       walks: ["SCAN repos", "USE TEMP B-TREE FOR ORDER BY"],
       reason: "one row per project the captain adds",
     },
+  "SELECT id, name, path FROM repos ORDER BY added_at": {
+    walks: ["SCAN repos", "USE TEMP B-TREE FOR ORDER BY"],
+    reason: "one row per project the captain adds",
+  },
+  "SELECT id, origin, forge_kind, forge_host FROM repos ORDER BY added_at": {
+    walks: ["SCAN repos", "USE TEMP B-TREE FOR ORDER BY"],
+    reason: "one row per project the captain adds",
+  },
   "SELECT 1 FROM repos WHERE kind != 'personal' LIMIT 1": {
     walks: ["SCAN repos"],
     reason:

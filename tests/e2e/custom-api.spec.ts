@@ -22,6 +22,7 @@ import {
 import { startCustomApiFixture } from "./customApiFixture";
 import { chooseWhereFirstMateLives, committedStageGreeting } from "./firstLaunch";
 import { cardBody } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import {
   ANSWER_PROMPT_MARKER,
@@ -435,6 +436,9 @@ for (const protocol of ["openai-completions", "openai-responses"] as const) {
     const task = board.tasks.find((entry) => entry.title === "custom API evidence task");
     expect(task?.model).toBe(`${account.providerId}/operator-model`);
     if (!task) throw new Error("The custom crew task is missing");
+    // The spawn message brings the conversation up once the core has taken it, which on a slow
+    // machine comes after the row press and covers the crewmate's record, so it is closed first.
+    await leaveConversation(page);
     await pressRow(page, task.key);
     await showRecordTab(page, "activity");
     await recordFrame(page)

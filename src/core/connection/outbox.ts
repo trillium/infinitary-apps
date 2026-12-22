@@ -3,6 +3,7 @@ import { REPLACED_PUSH_CHANNEL } from "@shared/connection";
 import { WebSocket } from "ws";
 import { partsHeader } from "./frameParts";
 import { replacedFrame, WHOLE_LISTS } from "./journal";
+import { SentTally } from "./sentTally";
 
 /**
  * What the home writes to one device, paced by the device's own answers
@@ -21,7 +22,9 @@ import { replacedFrame, WHOLE_LISTS } from "./journal";
  * answer of at most one piece goes ahead of longer answers that have not
  * begun (`FrameAbout`), each of which lets at most its own length by, so a
  * click's answer does not wait behind a long read that has not started. A
- * frame already begun always ends whole first.
+ * short answer the sender marks `change-result` also goes ahead of every push
+ * that has not begun.
+ * A frame already begun always ends whole first.
  */
 export type OutboxOptions = {
   /** The smallest piece, and the least that may go ahead of an answer. */
@@ -56,6 +59,19 @@ export const SECRET_ORDER_MAX_BYTES = 16 * 1024;
  * otherwise read as the link slowing tenfold.
  */
 export const LEAST_TRIP_MS = 25;
+/**
+ * The longest part a phone is sent. A phone hears a message only once all of
+ * it has arrived, since its socket says nothing of one still arriving, and
+ * cuts a connection quiet for 20 s while it awaits no answer
+ * (`ReadOnlySession.patience`, Android's `PhoneSession.PATIENCE_MS`). A
+ * frame's parts are cut as it is sent, a quarter of the window the link last
+ * measured, so after a fast spell a link that slowed still carried parts
+ * sized for the faster one, each taking minutes. 16 KiB arrives inside that
+ * patience down to about 0.8 KB/s, below the 1 KB/s a phone is kept on; a
+ * smaller part costs the phone more on a fast link, which it reads a message
+ * at a time.
+ */
+export const PHONE_PART_BYTES = 16 * 1024;
 /** How long the shortest round trip stands before a newer, longer one may replace it, as a path can change. */
 const TRIP_SPAN_MS = 10_000;
 /** How many round trips back the window takes the highest rate from, so one late answer does not shrink it. */
@@ -65,17 +81,31 @@ const RATE_TRIPS = 10;
 export type PushAbout = { seq: number; channel: string; spelling: Spelling };
 /**
  * What a frame is, as its sender knows it, for the order frames wait in: a
- * numbered push, an answer to a request, or a live frame. A frame sent
+ * numbered push, an answer (`result`, or `change-result` for one a person waits on, which goes ahead of pushes), or a live frame. A frame sent
  * without one (a welcome, an order) keeps its place, and nothing sent after
  * it goes ahead of it.
  */
-export type FrameAbout = PushAbout | "result" | "live";
+export type FrameAbout = PushAbout | "result" | "change-result" | "live";
+
+/** What a written piece counts under in `Outbox.sent`. */
+function kindOf(about: FrameAbout | undefined, piece: Piece): string {
+  if (typeof about === "object") return about.channel;
+  if (about === "change-result") return "result";
+  return about ?? (piece.order ? "order" : "other");
+}
+
+/** An answer to a request: a read's, or a change's. */
+function isAnswer(about: FrameAbout | undefined): boolean {
+  return about === "result" || about === "change-result";
+}
 
 type Piece = {
   data: Buffer;
   fin: boolean;
   /** Of a frame sent as an order (`sendOrder`), counted in `waitingOrder`. */
   order?: true;
+  /** Of a frame that answers the device's own request (`"result"`), counted in `waitingAnswers`. */
+  answer?: true;
   done?: (error?: Error) => void;
 };
 /** One frame waiting: its pieces not yet written, in order. */
@@ -113,6 +143,8 @@ type Mark = {
 };
 
 export class Outbox {
+  /** What was written, by kind of frame, as each piece went out. */
+  readonly sent = new SentTally();
   private readonly queue: Frame[] = [];
   /** What waits to join the queue until everything ahead of it has been written (`whenClear`). */
   private readonly held: (() => void)[] = [];
@@ -127,6 +159,7 @@ export class Outbox {
   private ended = false;
   private queuedBytes = 0;
   private orderBytes = 0;
+  private answerBytes = 0;
   private written = 0;
   private answered = 0;
   private marked = 0;
@@ -150,6 +183,8 @@ export class Outbox {
   private readonly now: () => number;
   /** Whether the device reads a frame longer than one piece as parts (`readsFrameParts`), from its hello. */
   parts = false;
+  /** The longest part the device is sent, a phone's `PHONE_PART_BYTES`; any other gets one piece. */
+  longestPart = Number.POSITIVE_INFINITY;
 
   constructor(
     private readonly ws: WebSocket,
@@ -171,8 +206,30 @@ export class Outbox {
     return this.orderBytes;
   }
 
+  /** Of `waiting`, the bytes of answers to the device's own requests. */
+  get waitingAnswers(): number {
+    return this.answerBytes;
+  }
+
   get unanswered(): number {
     return this.written - this.answered;
+  }
+
+  /** Of `waiting`, the bytes of each kind of frame, which a cut as behind names. */
+  waitingByKind(): Record<"answers" | "pushes" | "live" | "other", number> {
+    const by = { answers: 0, pushes: 0, live: 0, other: 0 };
+    for (const frame of this.queue) {
+      const kind =
+        frame.about === "result"
+          ? "answers"
+          : frame.about === "live"
+            ? "live"
+            : typeof frame.about === "object"
+              ? "pushes"
+              : "other";
+      for (const piece of frame.pieces) by[kind] += piece.data.length;
+    }
+    return by;
   }
 
   /**
@@ -241,8 +298,10 @@ export class Outbox {
       return;
     }
     const data = Buffer.from(text, "utf8");
+    const pieces = this.piecesOf(data, order, done);
+    if (about === "result") for (const piece of pieces) piece.answer = true;
     const frame: Frame = {
-      pieces: this.piecesOf(data, order, done),
+      pieces,
       begun: false,
       about,
       bytes: data.length,
@@ -258,7 +317,7 @@ export class Outbox {
   /** The pieces `data` is written in: the pieces of one message, or a header and parts. */
   private piecesOf(data: Buffer, order: boolean, done?: (error?: Error) => void): Piece[] {
     const pieces: Piece[] = [];
-    const size = this.pieceSize();
+    const size = this.parts ? Math.min(this.pieceSize(), this.longestPart) : this.pieceSize();
     const parted = this.parts && data.length > size;
     if (parted) pieces.push({ data: partsHeader(data.length), fin: true });
     let at = 0;
@@ -282,24 +341,36 @@ export class Outbox {
    * Puts a frame in line. A push, a live frame or an answer of at most one
    * piece goes ahead of the long answers at the end of the line that have
    * not begun, each while what it lets by, this frame included, comes to at
-   * most its own length; anything else goes last. So frames that go ahead
-   * keep their order among themselves, pushes keep their numbered order,
-   * and nothing goes ahead of a frame that is not a long answer.
+   * most its own length; anything else goes last. The answer to a change of
+   * at most one piece (`change-result`) also goes ahead of every push, live
+   * frame and other answer that has not begun: it is what the person waits
+   * on to hear their act was taken, and the pushes it passes arrive after it,
+   * in their numbered order. The sender marks an answer `change-result` for a
+   * change except a change of the cards, whose answer is sent as `result`. A `result`
+   * never passes a push, since a push that landed after it would read as newer
+   * than it. A change's answer never passes an earlier short change's answer or a frame sent with
+   * nothing said of it, so answers to changes keep their order. So frames
+   * that go ahead keep their order among themselves, pushes keep their
+   * numbered order, and nothing else goes ahead of a frame that is not a
+   * long answer.
    */
   private place(frame: Frame): void {
+    const answersChange = frame.about === "change-result" && !frame.long;
     const ahead =
       typeof frame.about === "object" ||
       frame.about === "live" ||
-      (frame.about === "result" && !frame.long);
+      (isAnswer(frame.about) && !frame.long);
     let at = this.queue.length;
     if (ahead)
       while (at > 0) {
         const before = this.queue[at - 1] as Frame;
-        const yields =
-          before.about === "result" &&
-          before.long &&
-          !before.begun &&
-          before.passed + frame.bytes <= before.bytes;
+        if (before.begun) break;
+        const longAnswer = isAnswer(before.about) && before.long;
+        // A long answer lets by at most its own length, whoever is passing it.
+        if (longAnswer && before.passed + frame.bytes > before.bytes) break;
+        const yields = answersChange
+          ? before.about !== undefined && !(before.about === "change-result" && !before.long)
+          : longAnswer;
         if (!yields) break;
         at--;
       }
@@ -424,6 +495,7 @@ export class Outbox {
   private counted(piece: Piece, sign: 1 | -1): void {
     this.queuedBytes += sign * piece.data.length;
     if (piece.order) this.orderBytes += sign * piece.data.length;
+    if (piece.answer) this.answerBytes += sign * piece.data.length;
   }
 
   /** A ping naming everything written so far: the heartbeat's, and each piece's. */
@@ -463,6 +535,7 @@ export class Outbox {
       this.writingFrom ??= this.now();
       this.ws.send(piece.data, { binary: false, fin: piece.fin }, piece.done);
       this.written += piece.data.length;
+      this.sent.add(kindOf(frame.about, piece), piece.data.length, !frame.pieces.length);
       if (!frame.pieces.length)
         for (const wait of this.awaited)
           if (wait.after === frame) {
@@ -547,6 +620,7 @@ export class Outbox {
     const waiting = this.queue.splice(0).flatMap((frame) => frame.pieces);
     this.queuedBytes = 0;
     this.orderBytes = 0;
+    this.answerBytes = 0;
     for (const piece of waiting)
       piece.done?.(new Error("The connection closed before this was sent."));
     for (const wait of this.awaited.splice(0)) wait.go(false);

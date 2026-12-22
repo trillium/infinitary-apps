@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "cards",
       "title": "Snooze a card until later",
-      "body": "Press ⇧⌘S on a card, or hold or right-click its minus, to snooze it for 1 hour, until tonight at 9:00 PM or until tomorrow at 8:00 AM. The card leaves your stack, waits in the list's put-aside group and in Tasks marked with the time, and comes back on top as a new card when its time comes. In a terminal, infinitary-axi card act with the card's id and snooze does the same. Once this build has run, older builds will not open your saved data.",
+      "body": "Press ⌥⌘S on a card, or hold or right-click its minus, to snooze it for 1 hour, until tonight at 9:00 PM or until tomorrow at 8:00 AM. The card leaves your stack, waits in the list's put-aside group and in Tasks marked with the time, and comes back on top as a new card when its time comes. In a terminal, infinitary-axi card act with the card's id and snooze does the same. Once this build has run, older builds will not open your saved data.",
       "noPicture": "The change is a new menu of times over a card's minus, which the release notes' hero pictures do not stage.",
       "docsSite": ["cards-and-decisions"],
       "provenance": { "origin": "change" }

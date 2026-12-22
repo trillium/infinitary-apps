@@ -1,6 +1,8 @@
 {
   "crewAPart": "一个部分",
   "crewFirstmateLabel": "大副 - {state}",
+  "crewLabelReview": "审查：{name}",
+  "crewLabels": "船员标签",
   "crewModelNames": "船员的模型名称",
   "crewNextComputers": "下一组电脑",
   "crewNextProjects": "下一组项目",

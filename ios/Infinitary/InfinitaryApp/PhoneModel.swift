@@ -243,6 +243,12 @@ struct AddressJoin: Equatable {
         !protectedDataAvailable() || (error as? CocoaError)?.code == .fileReadNoPermission
     }
 
+    /// Why forgetting a computer failed, naming it; a kept record too damaged to hold a name says your computer.
+    private func forgetProblem(_ error: Error, computer: String?) -> String {
+        let name = computer.flatMap { $0.isEmpty ? nil : $0 } ?? PhoneMessages.phoneJoinYourComputer()
+        return needsUnlock(error) ? PhoneMessages.phoneModelForgetUnlock(computer: name) : PhoneMessages.phoneModelForgetRetry(computer: name)
+    }
+
     private func discardDamagedMac() -> Bool {
         guard protectedDataAvailable() else {
             problem = PhoneMessages.phoneModelReadSavedUnlock()
@@ -257,7 +263,7 @@ struct AddressJoin: Equatable {
             openTapped()
             return true
         } catch {
-            problem = saveProblem(error)
+            problem = saveProblem(error, fallback: forgetProblem(error, computer: kept.shown?.name))
             return false
         }
     }
@@ -265,8 +271,7 @@ struct AddressJoin: Equatable {
     /// What a refused save says: the shared record is one this build leaves, or the usual unlock and retry lines.
     private func saveProblem(_ error: Error, fallback: String? = nil) -> String {
         if error is PhoneKeptMacsHeld { return PhoneMessages.phoneModelSharedListHeld() }
-        if let fallback { return fallback }
-        return needsUnlock(error) ? PhoneMessages.phoneModelForgetUnlock() : PhoneMessages.phoneModelForgetRetry()
+        return fallback ?? forgetProblem(error, computer: nil)
     }
 
     /// The list a change starts from. A build that shares re-reads the shared record first, since the other build may have
@@ -289,6 +294,8 @@ struct AddressJoin: Equatable {
     /// INF-5265: a link proposes another computer while one is shown too; joining it keeps the one shown.
     func propose(_ text: String) {
         guard !busy else { return }
+        // A pasted download address says where the joining link is; any other text keeps JoinLink's own words.
+        if JoinText(text) == .download { problem = PhoneMessages.phoneJoinPasteAppLink(); return }
         do { proposal = try JoinLink(text); problem = nil }
         catch { problem = error.localizedDescription }
     }
@@ -303,7 +310,7 @@ struct AddressJoin: Equatable {
         guard restore(), let identity else { proposal = nil; return }
         // A shared record this build must leave stops the join before the computer is paired with a key it could not keep.
         do { _ = try editable() } catch {
-            problem = error is PhoneKeptMacsHeld ? PhoneMessages.phoneModelSharedListHeld() : error.localizedDescription
+            problem = error is PhoneKeptMacsHeld ? PhoneMessages.phoneModelSharedListHeld() : PhoneJoinFailure.words(error)
             proposal = nil; return
         }
         busy = true; proposal = nil; problem = nil; failedTailscaleJoinLink = nil
@@ -341,7 +348,9 @@ struct AddressJoin: Equatable {
                 keptPushes()
                 proposal = nil; removed = false; failedTailscaleJoinLink = nil; CharacterCues.greetOnNextSight(); showKept()
                 connection?.noteUsage(.ftueJoined)
-            } catch { problem = error is PhoneKeptMacsHeld ? PhoneMessages.phoneModelSharedListHeld() : error.localizedDescription }
+            } catch {
+                problem = error is PhoneKeptMacsHeld ? PhoneMessages.phoneModelSharedListHeld() : PhoneJoinFailure.words(error) ?? problem
+            }
         }
     }
 
@@ -517,7 +526,7 @@ struct AddressJoin: Equatable {
             guard kept.others.contains(where: { $0.pin == pin }) else { return }
             var next: PhoneKeptMacs
             do { next = try editable(); next.forget(other: pin); try files.save(next) } catch {
-                problem = saveProblem(error)
+                problem = saveProblem(error, fallback: forgetProblem(error, computer: kept.others.first { $0.pin == pin }?.name))
                 return
             }
             kept = next
@@ -527,6 +536,7 @@ struct AddressJoin: Equatable {
             return
         }
         let pin = kept.shown?.pin
+        let name = kept.shown?.name
         do {
             try forget()
             close()
@@ -535,7 +545,7 @@ struct AddressJoin: Equatable {
             removed = false; proposal = nil; problem = nil
             showKept()
         } catch {
-            problem = saveProblem(error)
+            problem = saveProblem(error, fallback: forgetProblem(error, computer: name))
         }
     }
 
@@ -619,7 +629,8 @@ struct AddressJoin: Equatable {
             connection?.noteUsage(.opened)
             if let pushes { Task { await pushes.opened() } }
         }
-        else { nearby.stop(); keepThroughBackgroundTime() }
+        // Infinitary plays no sound in the background, so iOS would suspend a call with it: the call ends as the app leaves.
+        else { nearby.stop(); connection?.call.left(); keepThroughBackgroundTime() }
     }
 
     /// FORK-479: the other build that shares the list may have joined, forgotten or switched computers while this one was
@@ -707,7 +718,7 @@ struct AddressJoin: Equatable {
             let pin = session.mac.pin
             do { try forget(); glance.none() } catch {
                 // Not forgotten: the removed screen stays on this computer, and its Forget tries again.
-                problem = PhoneMessages.phoneModelForgetTryLeave(); removed = true; return
+                problem = PhoneMessages.phoneModelForgetTryLeave(computer: session.mac.name); removed = true; return
             }
             // INF-5265: while another computer is kept, it shows, and a line says this one removed the phone. The last
             // one lets go of its pushes now too, not only once the Removed screen's Forget is pressed.

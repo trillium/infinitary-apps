@@ -26,10 +26,16 @@ import {
 } from "../codex/savedResets";
 import { signInsReport } from "../computers/signInsReport";
 import { contractChange, listsChange } from "../connection/contractChanges";
+import { sealedSignInValues } from "../forge/signInValues";
 import type { HostKeychain } from "../host";
 import { hostEnv } from "../hostEnv";
-import { OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
+import { trainsOnPrompts } from "../opencode/opencodeModels";
+import {
+  OPENCODE_FREE_MODELS_CHANGE,
+  OPENCODE_OPEN_SOURCE_MODELS_CHANGE,
+} from "../opencode/placedContract";
 import type { AuthInteractionBridge } from "../pi/piAuth";
+import type { SecretCustody } from "../secrets/custody";
 import {
   type ComputerAccounts,
   type ComputerAccountsOptions,
@@ -69,6 +75,8 @@ type Running = {
 const CLAUDE_LOGIN_ROWS = contractChange("claude-login-on-account-rows");
 /** The home reads which projects each account may serve (`account-use-on.md`). */
 const ACCOUNT_USE_ON = contractChange("account-use-on");
+/** The home reads a move onto one Antigravity account (`antigravity-moved-on-sign-ins.md`). */
+const ANTIGRAVITY_MOVED = contractChange("antigravity-moved-on-sign-ins");
 /** The home reads the models held on an account's credits (`model-holds-on-rows.md`). */
 const MODEL_HOLD_ROWS = contractChange("model-holds-on-rows");
 /** The home asks this computer to make a setup token from a pasted code (`setup-token-mint-on-work.md`). */
@@ -149,6 +157,7 @@ export class SignInHost {
     const changes = this.options.homeChanges?.();
     const showsAntigravity = listsChange(changes, ANTIGRAVITY_ON_COMPUTERS);
     const showsOpenCode = listsChange(changes, OPENCODE_FREE_MODELS_CHANGE);
+    const showsTraining = listsChange(changes, OPENCODE_OPEN_SOURCE_MODELS_CHANGE);
     const canRead = (providerId: string) =>
       (showsAntigravity || providerId !== ANTIGRAVITY_PROVIDER_ID) &&
       (showsOpenCode || providerId !== OPENCODE_FREE_PROVIDER_ID);
@@ -165,6 +174,11 @@ export class SignInHost {
           : quota;
       },
       servedProvider: canRead,
+      // An older home is sent none: it has no card to raise.
+      antigravityMoved: listsChange(changes, ANTIGRAVITY_MOVED)
+        ? accounts.antigravityMoved
+        : () => undefined,
+      servedModel: (model) => showsTraining || !trainsOnPrompts(model),
     }).then((report) => (canAddToken ? { ...report, canAddToken: true } : report));
   }
 
@@ -383,6 +397,21 @@ export class SignInHost {
         this.ownAccount(set.accountId);
         // A paused account keeps its sign-in; the home's routing skips it.
         this.options.accounts.vault.setEnabled(set.accountId, set.enabled);
+        void this.report();
+        return { ok: true };
+      }
+      case "inf:sign-ins:hold-refused": {
+        const [hold] = request as SignInOrderRequest<"inf:sign-ins:hold-refused">;
+        this.ownAccount(hold.accountId);
+        // The home's routing reads the refusal from this computer's rows.
+        this.options.accounts.vault.noteCutOff(hold.accountId, { class: "refused" });
+        void this.report();
+        return { ok: true };
+      }
+      case "inf:sign-ins:try-again": {
+        const [attempt] = request as SignInOrderRequest<"inf:sign-ins:try-again">;
+        this.ownAccount(attempt.accountId);
+        this.options.accounts.vault.tryAgain(attempt.accountId);
         void this.report();
         return { ok: true };
       }
@@ -720,6 +749,13 @@ export async function startSignIns(options: {
   homeChanges?: () => readonly string[] | null | undefined;
   /** Stand-ins for the mint's client and environment; a test never reaches a real sign-in. */
   mints?: Partial<MintDeps>;
+  /**
+   * This computer's native custody, the standby lock's: its sign-ins' tokens
+   * are sealed under a key it keeps (docs/helper.md, "Its own sign-ins").
+   * Absent where this computer has no native store, and each file keeps its
+   * own token, as before.
+   */
+  custody?: SecretCustody;
 }): Promise<HeldSignIns> {
   let host: SignInHost | undefined;
   const version = options.appVersion ?? "0.0.0";
@@ -741,6 +777,7 @@ export async function startSignIns(options: {
     // A sign-in made or gone, or its health, is news to the home.
     onChange: () => void host?.report(),
     log: options.log,
+    ...(options.custody ? { values: sealedSignInValues(options.custody) } : {}),
   });
   const mints = accounts.tokenDir ? makeMints(accounts.tokenDir, options.mints) : undefined;
   host = new SignInHost({

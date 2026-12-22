@@ -15,6 +15,7 @@ import { themeFrameStyle, useThemeColorsDrawn } from "../../app/colorTheme";
 import { offerNotTypingKey } from "../../app/focusLanding";
 import { fontFrameStyle, useFontsDrawn } from "../../app/fonts";
 import { traceFrameAction } from "../../app/interactionTrail";
+import { railsFolded } from "../../app/shellLayout";
 import { useShellStore } from "../../app/store";
 import { reportFrameTyping } from "../../app/typingMarkState";
 import { Button } from "../../design";
@@ -63,8 +64,11 @@ export const PANEL_UNRESPONSIVE_LINE = "This panel stopped responding."; // i18n
 
 /**
  * A hidden page may not answer a ping. The watchdog does not count that as
- * a wedge: the window is hidden (the screen is off), or this frame sits in
- * a panel that is collapsed or off its rail. A showing card is watched.
+ * a wedge: the window is hidden (the screen is off), this frame sits in a
+ * panel that is collapsed or off its rail, or its rail is folded away under a
+ * wide card or the expanded message box. Windows runs a hidden frame's
+ * renderer at idle priority, so a busy computer gives it no time to answer
+ * (#475). A showing card is watched.
  */
 export function frameWatchPaused(frame: HTMLIFrameElement | null): boolean {
   if (document.hidden) return true;
@@ -72,6 +76,7 @@ export function frameWatchPaused(frame: HTMLIFrameElement | null): boolean {
   if (frame?.closest("[data-panel-draft]")) return true;
   // A populated task tab is retained but cannot draw while parked.
   if (frame?.closest('[data-stage-entry="parked"]')) return true;
+  if (railsFolded() && frame?.closest("[data-rail]")) return true;
   const panel = frame?.closest("[data-side-panel]");
   if (!panel) return false;
   return panel.hasAttribute("hidden") || panel.hasAttribute("data-side-panel-collapsed");
@@ -287,6 +292,7 @@ export function useFrameController(
     return () => {
       untrack();
       window.removeEventListener("message", listener);
+      specRef.current.onEnd?.(controller.liveReads());
       controller.dispose();
       forgetTyping();
       controllerRef.current = null;

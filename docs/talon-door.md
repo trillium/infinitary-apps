@@ -36,13 +36,17 @@ The folder's name is written twice, in that file and as `COMMAND_SERVER_NAME` in
 
 ## What it answers
 
-The page (`src/renderer/src/commandServer/runRequest.ts`) answers three ids, VS Code's own, so Talon's files need no change:
+The page (`src/renderer/src/commandServer/runRequest.ts`) answers four ids, VS Code's own, so Talon's files need no change:
 
 - `cursorless.command` runs a Cursorless command through the engine, with the full engine of `src/renderer/src/cursorless/`.
   A command's value comes back as `returnValue` when the request asks for it.
 - `cursorless.toggleDecorations` shows or hides the hats, as `hats.toggle` does; `true` shows, `false` hides and no value flips.
   Hiding leaves Cursorless on, so "take air" stops working and "take line" keeps working.
 - `cursorless.recomputeDecorations` measures the hats again.
+- `cursorless.showCheatsheet` runs the Open cheatsheet command (`docs/hats.md`, "The cheatsheet"), so the page is drawn in the window; with the Cheatsheet panel switch off it is refused in words.
+  `talon/infinitary_cursorless.py` overrides cursorless-talon's cheat sheet action in a context of `app: infinitary` and `tag: user.cursorless`, so Talon sends this request and opens no browser tab.
+
+A `cursorless.command` whose action the support table marks as not here (`src/renderer/src/hats/cursorlessSupport.ts`) is refused by name before any text is read.
 
 Any other id is refused by name.
 
@@ -171,4 +175,5 @@ The captain's answer for this feature is that every button may be pressed this w
 `tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, following and taking a link, a button and an address with no dot by "link", a written-out address in a link, in plain words and in a message box, "take file" over two paragraphs in either drawing order, "take block" on the page and in a message box, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, highlights that outlive a change of text, each focus kind and the fallback it answers, a cursor named another way refused without a write into the nearest box, and scout opening find.
 `tests/browser/cursorless-action-map.test.ts` runs comment on a card's word, on a range across lines, on the whole card, on the current selection, a second comment while a note box is open, and where Annotate cannot reach, fold and unfold in both directions, the mapped actions, scout all with its words, hover, the card and task a hat names, a command id on a task and its refusals, and the status line's words through the engine.
 `tests/browser/cursorless-door-cards.test.ts` runs a card page's words through a stand-in page: take, follow, crown, caret, chuck and change, several chucks of one box last first, a read-only caret refused, a scroll keeping focus, a change giving the cursor back, the rectangles of a flash following the frame, and a change at two words refused before the page receives an edit.
+`tests/browser/cursorless-cheatsheet.test.ts` runs every action of the support table through the engine.
 `tests/e2e/talon-door.spec.ts` starts the app, finds the folder already made, then writes requests and presses the key: a take, a command that opens the message box, a line, a refused edit, a follow on a button of the window and on a card's Approve and Merge buttons, "follow link" and "take link" on a link that shows a name and one to an address with no dot, "take block" across that link, "take file" from a button of the page, "follow link" on a card's two-word button, a phrase over the real signal file after words were typed, the toggles, a real window command, command search, that opens a box from the message, and a bring with the cursor in a card's find field whose fallback is read from `response.json`.

@@ -1,12 +1,12 @@
-import { ENDED_CHIP_LABEL } from "@shared/endedCard";
 import * as m from "@shared/i18n/messages.generated";
 import type React from "react";
 import { useLayoutEffect, useRef } from "react";
 import { Badge, type BadgeTone } from "../core/Badge";
 import { ICON_BUTTON_SIZE } from "../core/IconButton";
 import { ModelChip } from "../core/ModelChip";
-import { FIND_FIELD_ROOM, useCardFindField } from "./CardFind";
+import { useCardFindField } from "./CardFind";
 import { CardCorner } from "./CardSize";
+import { useFindFieldRoom } from "./findFieldRoom";
 
 /**
  * The chrome a card wears, derived from what it is and never declared on
@@ -54,8 +54,8 @@ export type ResponseCardProps = {
    * answer"). Never cut short and never a control.
    */
   quick?: boolean;
-  /** Mono metadata line: relative time, crewmate ref. */
-  meta?: string;
+  /** A short author label keeps its place like a task key; a task title may truncate. */
+  meta?: string | { author: string };
   /**
    * Where its task runs, for a card from a task on a computer that runs
    * work ("on Mac mini"): read right after the meta line, which gives way to
@@ -199,7 +199,12 @@ const cardKinds: Record<ResponseCardKind, { readonly label: string; tone: BadgeT
     tone: "neutral",
   },
   /** Its author ended it; nothing on it waits (INF-3071). */
-  ended: { label: ENDED_CHIP_LABEL, tone: "neutral" },
+  ended: {
+    get label() {
+      return m.uiCardKindEnded();
+    },
+    tone: "neutral",
+  },
 };
 
 /** The chip a card's head draws for its kind; the card list's rows draw the same one. */
@@ -260,7 +265,7 @@ export function ResponseCard({
   taskKey,
   reviewFinding,
   quick,
-  meta,
+  meta: metadata,
   place,
   model,
   actions,
@@ -286,11 +291,13 @@ export function ResponseCard({
   bodyStyle,
   bodyRef,
 }: ResponseCardProps) {
+  const meta = typeof metadata === "object" ? metadata.author : metadata;
   const k = cardKinds[kind] || cardKinds.note;
   // While the find field is open it stands where the meta line, the task's
   // key and the model chip were, so nothing under the head moves while the
   // line has the field's room beside the chips (FIND_FIELD_ROOM).
   const findField = useCardFindField();
+  const findRoom = useFindFieldRoom();
   // The title and the revised line give way to the chrome beside them.
   const asideRoom = aside ? `calc(20px + ${aside.width}px + var(--space-4))` : "20px";
   const middleRef = useRef<HTMLDivElement>(null);
@@ -383,11 +390,12 @@ export function ResponseCard({
                   // Beside the chips while the line has its room; under them
                   // whole, on a line of its own, where it has less.
                   <span
+                    ref={findRoom.ref}
                     style={{
                       display: "flex",
                       alignItems: "center",
                       minWidth: 0,
-                      flex: `1 1 ${FIND_FIELD_ROOM}px`,
+                      ...findRoom.style,
                     }}
                   >
                     {findField}
@@ -448,9 +456,7 @@ export function ResponseCard({
                             <span
                               data-card-meta=""
                               style={{
-                                // Asks for no room and grows to its words: the
-                                // line breaks on what the rest needs.
-                                width: 0,
+                                width: typeof metadata === "object" ? "max-content" : 0,
                                 flexGrow: 1,
                                 maxWidth: "max-content",
                                 overflow: "hidden",

@@ -22,9 +22,13 @@ Settings writes the same `repos` row `app_change project-settings` writes (`inf:
 
 ## Standing product principle (captain, 2026-09-24)
 
-Supported subscriptions are only those that run through Pi; Claude and Antigravity are the two exceptions.
+Supported subscriptions are only those that run through Pi; Claude, Antigravity and Cursor are the three exceptions.
 OpenCode's free models need no subscription and run on the person's installed OpenCode program, since OpenCode serves them to no other program (`docs/opencode-client.md`).
 The captain granted the Antigravity exception on 2026-11-11 (INF-3776): it runs on the person's installed Antigravity program, on the sign-in that program holds (`docs/antigravity-client.md`).
+The exception covers crewmates only: each runs Antigravity's own agent as Google ships it on a whole delegated task, and the first mate never runs on Antigravity, the use Google's reply on its issue tracker allows (https://github.com/google-antigravity/antigravity-cli/issues/2065).
+The captain granted the Cursor exception on 2026-12-11 for pull request #1091: crewmates only, through Grok Build, the program a Cursor plan uses, on the sign-in that program holds.
+The first mate never runs on Cursor.
+Unlike Antigravity, this grant has no written yes from the vendor: Cursor's acceptable use policy still bans automated access with no exception, and the risk sits on each person's Cursor account.
 
 ## Principles (captain, 2026-09-23)
 
@@ -134,7 +138,7 @@ A difference between the home and another computer stands only for one of seven 
 2. **One record**: only the home holds the task record, the cards, the first mate and merges.
 3. **Link**: an order can be lost, late or repeated, a report has an age, and a computer can be out of reach.
 4. **Older**: a computer may lack a contract change.
-5. **Nobody there**: no person sits at that computer to answer a prompt or a browser, so the home draws the step.
+5. **Nobody there**: no person sits at that computer to answer a prompt or a browser, so every window that controls the first mate draws the step.
 6. **Platform**: a service manager, an installer or a lock differs by operating system.
 7. **Captain**: the captain recorded a choice that keeps them apart.
 
@@ -159,10 +163,22 @@ A setup may stay out of a feature only for one of the seven reasons of "A rule a
 3. **Link**: an order can be lost, late or repeated, a report has an age, and a computer or a phone can be out of reach.
 4. **Older**: a computer or a phone may lack a contract change.
 5. **Nobody there**: no person sits at that computer or holds that phone to answer a prompt, a browser or a confirmation.
+   The first mate's own computer may be such a computer, so this reason never keeps a captain step there.
 6. **Platform**: an operating system lacks what the feature needs, such as a service manager, an installer, a lock or a way to confirm the person.
 7. **Captain**: the captain recorded a choice that keeps the setup out.
 
 A plan or a change that leaves a setup out names the setup and its reason, and the change's report lists both under Not done (`docs/delivery-rigor.md`).
+
+## A first mate's computer may be one nobody visits (captain, 2026-12-20)
+
+The captain's words: "we should assume the first mate machine may run on a headless machine no one visits. the user should be able to FULLY control the first mate from another machine's infinitary window"
+
+The first mate's computer may have no screen and nobody at it.
+Every captain control - each choice, consent, sign-in, setting, upkeep step and move - works from an Infinitary window on any computer that controls the first mate, the same as from the window on its own computer.
+No captain step is offered only there, and no feature waits on a prompt or dialog on its screen.
+A consent that needs the person confirmed is confirmed on the computer they are at, under its own confirmation and a key the first mate's computer checks.
+A window's own look, keys, voice, frames and files stay its own.
+A control stays on the first mate's computer only for one of the seven reasons in "A new feature works in every setup", or where an organization's policy there asks for the person at that computer, and the change names it under Not done.
 
 ## A refusal carries what passes (captain, 2026-12-04)
 
@@ -195,6 +211,7 @@ An approved exception is recorded here with its decision, and each holds on both
   The Android app shows the same sample ([Approved exceptions](android.md#approved-exceptions)).
 - **Swipe to decide (INF-9611's approved plan).**
   An opt-in switch under Settings → Appearance turns Home's cards into a deck answered by throwing on iPhone and iPad, with a popover menu for multiple other choices and a 4-second Undo hold ([Cards on the phone](ios.md#cards-on-the-phone)).
+  The Android app has the same switch and deck ([Approved exceptions](android.md#approved-exceptions)).
 
 ## Accessibility on the phone apps waits for the captain (captain)
 
@@ -204,11 +221,18 @@ Agents do not file, start or reopen this work until the captain asks for accessi
 ## The center crew animation stays the same across platforms (captain)
 
 Any change to the center crew animation updates the desktop app, the iOS app and the Android app the same way, in the same change.
-The Android app joins the rule once its crew scene exists ([The crew scene](android.md#the-crew-scene)); until then a change to the animation adds a line to the parity ledger ([The parity ledger](android.md#the-parity-ledger)).
 
 ## The two phone apps stay equal (captain, 2026-12-07)
 
 The captain's answer on INF-10335's Android plan: "Every phone change edits both phone apps in one change".
-It takes effect at the Phase 3 gate, when every part of the iPhone's check has an Android journey and the parity ledger is empty ([Phases](android.md#phases)).
-From then on, a change to what either phone app does edits the iOS app and the Android app in the same change, with each app's own checks.
-Until then, a phone change that the Android app does not yet carry adds or keeps its line in the parity ledger, and the phase that owns it builds it.
+A phone change edits both apps together and runs each app's own affected checks.
+If one app needs no edit, the change story names which app and why; an unnecessary edit does not count.
+A new iPhone check adds its Android counterpart in the same change.
+
+## The home computer updates first (captain, 2026-12-11)
+
+The captain's words: "we always let home update first (requires a click), and home then make other machines catch up... don't let each individual machine decide their own update automatically because that would cause a lot of inconsistencies and potential breakage".
+Every app update design lets the home computer update first, and that update starts only on a click.
+Once the home runs the new version, the home makes every other computer, and the app open on it, catch up to that version.
+No computer or app decides or starts its own update.
+Each machine choosing its own update on its own would leave copies on different versions, and those splits break things.

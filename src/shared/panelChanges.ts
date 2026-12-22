@@ -76,6 +76,10 @@ export const PANEL_CHANGES = {
   recovery: ["consent", "Recovery buttons stay on the recovery card"],
   "ask-first-merge": ["consent", "An ask-first project's merge stays on its merge card"],
   "show-card": ["crew-only", "A panel brings a card forward through its own pointing"],
+  "card-aside": [
+    "window",
+    "Putting a card aside stays the captain's minus, their voice and the first mate on their ask",
+  ],
   "show-whats-new": true,
   direction: [
     "consent",
@@ -87,9 +91,11 @@ export const PANEL_CHANGES = {
   "integration-add": ["credential", "Connecting an integration signs in to it"],
   "integration-add-mcp": ["consent", "Runs a program the captain names on this computer"],
   "integration-remove": ["destructive", "Forgets an integration and its sign-in"],
-  "delete-outside": ["destructive", "Deletes saved Google content"],
+  "delete-outside": ["destructive", "Deletes saved Google or X content"],
   "integration-settings": true,
   "integration-action-rule": ["consent", "An action's allowance is the captain's consent"],
+  "integration-group-rule": ["consent", "A group's allowance is the captain's consent"],
+  hooks: ["consent", "Only the captain's click in Settings turns a hook on"],
   "integration-key": ["credential", "An integration's key"],
   "integration-check": true,
   "forge-commit-identity": [
@@ -105,6 +111,11 @@ export const PANEL_CHANGES = {
   "panels-switch": ["consent", "The panels switch is the captain's consent to run panels at all"],
   dictation: true,
   hats: true,
+  "cursorless-cheatsheet": [
+    "ruling",
+    "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless",
+  ],
+  "hats-line-height": true,
   "firstmate-model": true,
   "firstmate-account": true,
   "crew-slots": true,
@@ -162,6 +173,7 @@ export const PANEL_CHANGES = {
   "window-wash": true,
   "window-size": true,
   "crew-model-names": true,
+  "crew-labels": true,
   "crew-grouping": true,
   "side-by-side-views": true,
   "new-opens-cards": true,
@@ -240,6 +252,26 @@ export const PANEL_CHANGES = {
   "home-update-later": [
     "consent",
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "home-update-check": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "home-update-channel": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "image-generation-set": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "hooks-change": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "update-password-free-off": [
+    "destructive",
+    "Cannot be undone, or moves or ends running work; the captain's click or typed words only",
   ],
   "device-update-app": [
     "consent",

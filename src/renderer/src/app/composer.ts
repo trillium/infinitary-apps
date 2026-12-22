@@ -6,7 +6,7 @@ import {
   type PastedText,
   pasteRefusal,
 } from "@shared/composer";
-import { CONNECTION_MAX_FRAME_BYTES, FRAME_REFUSAL } from "@shared/connection";
+import { CONNECTION_MAX_FRAME_BYTES, FRAME_REFUSAL, MID_REQUEST_REFUSAL } from "@shared/connection";
 import * as m from "@shared/i18n/messages.generated";
 import {
   messagePicturesGo,
@@ -183,6 +183,17 @@ export function mainMessageRefusal(
   if (s.recording) return m.shellMainMessageRecording();
   if (mainInputHeld(s)) return m.shellMainMessageConnectFirst();
   return null;
+}
+
+/**
+ * Why a new call cannot start now, or null: a build that offers none
+ * (docs/live-voice.md, "Where calls are offered"), or what holds the message
+ * box, whose dictation key the call would take.
+ */
+export function callRefusal(
+  s: Pick<ShellState, "callsShown"> & Parameters<typeof mainMessageRefusal>[0],
+): string | null {
+  return s.callsShown ? mainMessageRefusal(s) : m.refuseCallsAreNotInThisBuild();
 }
 
 /**
@@ -550,13 +561,16 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
               get().showSentMessage(get().lastTurn?.sentAt, emptyStage);
           },
           (caught: unknown) => {
-            // A turn the core never took. An empty composer gets it back; a
-            // newer draft is never overwritten, and the turn waits in the
-            // recall slot instead.
+            // A turn the core refused, or one whose answer a cut link lost: a cut says
+            // nothing about whether the core saved it, so its notice never claims it did
+            // not send. An empty composer gets the words back; a newer draft is never
+            // overwritten, and the turn waits in the recall slot instead.
             const composerNotice =
               caught instanceof Error && caught.message.includes(FRAME_REFUSAL)
                 ? "too-large-for-home"
-                : "not-sent";
+                : caught instanceof Error && caught.message.includes(MID_REQUEST_REFUSAL)
+                  ? "maybe-sent"
+                  : "not-sent";
             const now = get();
             if (
               !now.inputText.trim() &&

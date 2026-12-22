@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { DiskPause, DiskReceipt } from "@shared/diskResources";
-import { DISK_ORDER, type ComputerResourcesView, resourceOrders } from "@shared/resources";
+import { type ComputerResourcesView, DISK_ORDER, resourceOrders } from "@shared/resources";
 import { expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
@@ -11,11 +11,11 @@ import { seedTask } from "../tasks/seedTask";
 import { taskFeedLine } from "../tasks/taskFeed";
 import { TaskService } from "../tasks/taskService";
 import { attachComputerNotices } from "./computerNotices";
-import { LoadLine } from "./loadLine";
-import { processesFromPs } from "./processResources";
 import { ComputerResources } from "./computerResources";
 import { DiskPauses } from "./diskPauses";
 import type { DiskComputerSample } from "./diskWarning";
+import { LoadLine } from "./loadLine";
+import { processesFromPs } from "./processResources";
 
 const epoch = "bbbbe806-3888-479a-90fe-f43a03d5258a";
 const pauses = ["installer", "archive", "export"].map(

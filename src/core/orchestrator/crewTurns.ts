@@ -40,7 +40,6 @@ import type { PersonalLiveDelegate } from "./crewSupervisorOptions";
 import { isSignInFailure } from "./crewTurnSignIn";
 import { updatePauseLine } from "./crewUpdates";
 import { HeldWords } from "./heldWords";
-import { JOB_BOUND_MS } from "./idleLadder";
 import { type BriefPart, briefText } from "./intentBrief";
 import { outageFailedWake } from "./outageWakes";
 import { PlanCritiques } from "./planCritiques";

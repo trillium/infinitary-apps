@@ -796,24 +796,7 @@
         <item quantity="other">%1$s ждут</item>
     </plurals>
     <string name="batchesPanelWaitingHeading">ожидают</string>
-    <string name="batchesPanelWaitsAfter">Идёт сразу за %1$s, на которой построена</string>
-    <string name="batchesPanelWaitsBase">Ждёт %1$s, прежде чем пройти проверку для следующего пакета</string>
-    <string name="batchesPanelWaitsBatch">Войдёт в пакет, следующий за #%1$s</string>
-    <string name="batchesPanelWaitsBatchCombine">Ждёт повторной сборки #%1$s, прежде чем пройти проверку для следующего пакета</string>
-    <string name="batchesPanelWaitsBatchRepair">Ждёт починки #%1$s, прежде чем пройти проверку для следующего пакета</string>
-    <string name="batchesPanelWaitsClashesTrial">Конфликтует на раннем прогоне #%1$s; пересоберётся, когда этот прогон станет версией пакета</string>
-    <string name="batchesPanelWaitsFits">Подходит для следующего пакета</string>
-    <string name="batchesPanelWaitsFitsAfter">Подходит для следующего пакета сразу после %1$s</string>
-    <string name="batchesPanelWaitsFix">Войдёт в приостановленный пакет как его исправление</string>
     <string name="batchesPanelWaitsForWords">ждёт %2$s %1$s</string>
-    <string name="batchesPanelWaitsGap">Войдёт в следующий пакет в %1$s</string>
-    <string name="batchesPanelWaitsNow">Войдёт в следующий пакет</string>
-    <string name="batchesPanelWaitsPaused">Войдёт в следующий пакет, когда вы запустите или возобновите новые пакеты</string>
-    <string name="batchesPanelWaitsPracticed">%1$s. %2$s</string>
-    <string name="batchesPanelWaitsRebuilding">Пересобирается для следующего пакета</string>
-    <string name="batchesPanelWaitsRebuildingAhead">Пересобирается для следующего пакета (конфликт с %1$s)</string>
-    <string name="batchesPanelWaitsRepair">Ждёт завершения более ранней починки, чтобы пересобраться</string>
-    <string name="batchesPanelWaitsRepairAhead">Ждёт починки %1$s, чтобы пересобраться</string>
     <string name="batchesPanelWhoApprove">Задача %1$s подготовила исправление. Одобрите его, чтобы слить этот пакет.</string>
     <string name="batchesPanelWhoCard">Задаче %1$s нужен ваш ответ, чтобы продолжить.</string>
     <string name="batchesPanelWhoFixFailed">Проверки с исправлением %1$s не прошли.</string>
@@ -4606,7 +4589,6 @@
     <string name="phonePairLinkSpent">Эта ссылка больше не работает. Создайте новую в разделе «Устройства» на вашем компьютере.</string>
     <string name="phonePairRefused">Ваш компьютер не смог добавить этот телефон. Создайте новую ссылку в разделе «Устройства» и повторите попытку.</string>
     <string name="phonePairUpdateComputer">Обновите Infinitary на вашем компьютере, прежде чем подключать этот телефон.</string>
-    <string name="phonePairUpdateMac">Обновите Infinitary на вашем Mac, прежде чем подключать этот телефон.</string>
     <string name="phonePanelFileMismatch">Полученный файл не соответствует тому, что сохранила эта панель. Повторите попытку.</string>
     <string name="phonePanelFileWaiting">Ожидание компьютера %1$s</string>
     <string name="phonePanelIntegrity">Один из файлов панели не совпал с тем, что о нём сообщил компьютер, поэтому панель не запущена.</string>

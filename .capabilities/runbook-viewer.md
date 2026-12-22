@@ -1,8 +1,8 @@
 # Read a runbook's files in the app
 
-- Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
+- Status: kept (compared with upstream main c6e78e76da and release v0.8.20 205dcebba)
 - Commits: `c3cdf42ee` `0c569d240`
-- Upstream change: none
+- Upstream change: `a46cd095e7`
 
 ## What
 
@@ -18,8 +18,8 @@ src/renderer/src/settings/RunbookViewer.tsx, src/renderer/src/settings/runbookTe
 
 ## Checked against upstream
 
-Upstream's only runbookText is the crew session's served text (src/core/orchestrator/crewSession.ts), not a viewer; no upstream commit adds one.
+Upstream's only runbookText is the crew session's served text (src/core/orchestrator/crewSession.ts), not a viewer. Upstream a46cd095e7 adds the runbook file channels (`inf:runbooks:files`, `inf:runbooks:read`) and RunbookFiles, and the viewer reads through them.
 
 ## For the merge
 
-Keep.
+Keep. The viewer reads through upstream's channels, and shows View on every runbook row, guarded by the tab's canOpen. The text kinds and the size limit are owned by src/shared/runbooks.ts. The fork's viewFiles keeps its tests but has no app caller; see upstream-catch-up-fixups.md.

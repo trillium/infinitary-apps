@@ -322,7 +322,6 @@
   "phonePairLinkSpent": "Este link não funciona mais. Crie um novo em Dispositivos no seu computador.",
   "phonePairRefused": "Seu computador não conseguiu adicionar este celular. Crie um novo link em Dispositivos e tente de novo.",
   "phonePairUpdateComputer": "Atualize o Infinitary no seu computador antes de conectar este celular.",
-  "phonePairUpdateMac": "Atualize o Infinitary no seu Mac antes de conectar este celular.",
   "phonePanelFileMismatch": "O arquivo que chegou não corresponde ao que este painel guardou. Tente de novo.",
   "phonePanelFileWaiting": "Aguardando {computer}",
   "phonePanelIntegrity": "Um dos arquivos dele não correspondia ao que o computador disse que contém, então ele não foi executado.",

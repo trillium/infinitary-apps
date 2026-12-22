@@ -19,7 +19,12 @@ import { ACTIONS } from "../../shared/actions";
 import { NO_POLICY, PolicyLocked, type PolicyLocks, policyOf } from "../../shared/managedPolicy";
 import { repoDeliverySchema } from "../../shared/repos";
 import { rigorSchema } from "../../shared/rigor";
-import { CLEANUP_LOOK_OFFER, type RunbookFacts, runbookMatches } from "../../shared/runbooks";
+import {
+  CLEANUP_LOOK_OFFER,
+  RUNBOOK_FILE_TEXT_MAX,
+  type RunbookFacts,
+  runbookMatches,
+} from "../../shared/runbooks";
 import { renderAppToolMentions } from "../axi/appToolWords";
 import { crewmateSessionSpec } from "../orchestrator/crewSession";
 import { appPathsFor } from "../paths";
@@ -36,13 +41,7 @@ import { computerCleanupStaysOn } from "../storage/computerCleanupMigration";
 import { openDatabase, openInMemoryDatabase } from "../storage/db";
 import { MIGRATIONS } from "../storage/migrations";
 import { SettingsStore } from "../storage/settingsStore";
-import {
-  BUILTIN_RUNBOOK_ORDER,
-  crewServing,
-  RUNBOOK_FILE_TEXT_MAX,
-  Runbooks,
-  stageRunbookSkills,
-} from "./runbooks";
+import { BUILTIN_RUNBOOK_ORDER, crewServing, Runbooks, stageRunbookSkills } from "./runbooks";
 
 const root = join(__dirname, "../../../resources/runbooks");
 const code: RunbookFacts = {

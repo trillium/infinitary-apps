@@ -281,6 +281,13 @@ export const runbookFilesSchema = z.strictObject({
   files: z.array(z.strictObject({ path: z.string(), text: z.string().nullable() })),
 });
 export type RunbookFiles = z.infer<typeof runbookFilesSchema>;
+/** The viewer draws a file as text only when it is one of these kinds and at most this size. */
+export const RUNBOOK_FILE_TEXT_MAX = 256 * 1024;
+const RUNBOOK_TEXT_FILE_KINDS = new Set([".md", ".txt", ".json", ".html", ".css", ".svg"]);
+export function isRunbookTextFile(path: string): boolean {
+  const dot = path.lastIndexOf(".");
+  return dot >= 0 && RUNBOOK_TEXT_FILE_KINDS.has(path.slice(dot).toLowerCase());
+}
 export const runbookStateSchema = z.record(z.string(), z.boolean());
 
 /**

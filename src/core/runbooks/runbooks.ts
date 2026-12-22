@@ -25,7 +25,9 @@ import {
 import { runbookName } from "@shared/runbookWords";
 import {
   crewSectionsOf,
+  isRunbookTextFile,
   projectRunbookOf,
+  RUNBOOK_FILE_TEXT_MAX,
   type RunbookFacts,
   type RunbookFiles,
   type RunbookManifest,
@@ -124,8 +126,6 @@ type Scan = { entries: Entry[]; unreadable: RunbookView[] };
 
 /** The viewer's bounds: a runbook is guidance, so these are far past what one holds. */
 export const RUNBOOK_FILES_MAX = 200;
-export const RUNBOOK_FILE_TEXT_MAX = 256 * 1024;
-const RUNBOOK_TEXT_FILES = new Set([".md", ".txt", ".json", ".html", ".css", ".svg"]);
 
 const MAP_PART_FILE = "skills/advanced-architecture/parts/map.html";
 
@@ -444,9 +444,7 @@ export class Runbooks {
   }
   private folderToRead(id?: string): string {
     const root =
-      id === undefined
-        ? this.personalRoot
-        : this.bundled.find((entry) => entry.manifest.id === id)?.dir;
+      id === undefined ? this.personalRoot : this.entries.find((e) => e.manifest.id === id)?.dir;
     if (!root) throw new Error("Choose a built-in runbook or your runbooks folder.");
     return root;
   }
@@ -514,7 +512,7 @@ export class Runbooks {
         const stat = lstatSync(path);
         if (stat.isDirectory()) walk(path);
         else if (stat.isFile()) {
-          const shown = RUNBOOK_TEXT_FILES.has(extname(name).toLowerCase());
+          const shown = isRunbookTextFile(name);
           files.push({
             path: relative(entry.dir, path).split(sep).join("/"),
             text: shown && stat.size <= RUNBOOK_FILE_TEXT_MAX ? readFileSync(path, "utf8") : null,

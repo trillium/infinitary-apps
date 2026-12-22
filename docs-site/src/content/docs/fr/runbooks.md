@@ -184,6 +184,7 @@ Toute autre modification s’affiche sous la procédure avec chaque fichier modi
 
 Sur un ordinateur qui pilote votre second depuis ailleurs, les interrupteurs changent les procédures là où vit votre second.
 **Voir** et **Ouvrir le dossier** affichent les fichiers de cet ordinateur pour vous permettre de les lire dans cette fenêtre sans les modifier.
+**Afficher dans le dossier** ne fonctionne que sur l'ordinateur lui-même, et la ligne du dossier indique l'ordinateur.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/).
 
 ## Utiliser le clavier {#use-the-keyboard}

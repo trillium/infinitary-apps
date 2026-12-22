@@ -765,24 +765,7 @@
         <item quantity="other">%1$s en attente</item>
     </plurals>
     <string name="batchesPanelWaitingHeading">en attente</string>
-    <string name="batchesPanelWaitsAfter">Passe juste derrière %1$s, sur lequel il est construit</string>
-    <string name="batchesPanelWaitsBase">Attend %1$s avant d’être vérifié pour le prochain lot</string>
-    <string name="batchesPanelWaitsBatch">Rejoint le lot après #%1$s</string>
-    <string name="batchesPanelWaitsBatchCombine">Attend que #%1$s soit recombiné avant d’être vérifié pour le prochain lot</string>
-    <string name="batchesPanelWaitsBatchRepair">Attend la réparation de #%1$s avant d’être vérifié pour le prochain lot</string>
-    <string name="batchesPanelWaitsClashesTrial">En conflit sur l’exécution anticipée de #%1$s ; sera reconstruit une fois cette exécution devenue la version du lot</string>
-    <string name="batchesPanelWaitsFits">Prêt pour le prochain lot</string>
-    <string name="batchesPanelWaitsFitsAfter">Prêt pour le prochain lot juste derrière %1$s</string>
-    <string name="batchesPanelWaitsFix">Rejoint le lot retenu comme correctif</string>
     <string name="batchesPanelWaitsForWords">attend %2$s depuis %1$s</string>
-    <string name="batchesPanelWaitsGap">Rejoint le prochain lot à %1$s</string>
-    <string name="batchesPanelWaitsNow">Rejoint le prochain lot</string>
-    <string name="batchesPanelWaitsPaused">Rejoint le prochain lot dès que vous démarrez ou reprenez les nouveaux lots</string>
-    <string name="batchesPanelWaitsPracticed">%1$s. %2$s</string>
-    <string name="batchesPanelWaitsRebuilding">En reconstruction pour le prochain lot</string>
-    <string name="batchesPanelWaitsRebuildingAhead">En reconstruction pour le prochain lot (conflit avec %1$s)</string>
-    <string name="batchesPanelWaitsRepair">Attend une réparation précédente avant de reconstruire</string>
-    <string name="batchesPanelWaitsRepairAhead">Attend la réparation de %1$s avant de reconstruire</string>
     <string name="batchesPanelWhoApprove">%1$s a préparé un correctif. Approuvez-le pour fusionner ce lot.</string>
     <string name="batchesPanelWhoCard">%1$s a besoin de votre réponse pour continuer.</string>
     <string name="batchesPanelWhoFixFailed">Les vérifications avec le correctif de %1$s ont échoué.</string>
@@ -4470,7 +4453,6 @@
     <string name="phonePairLinkSpent">Ce lien ne fonctionne plus. Créez-en un nouveau dans Appareils sur votre ordinateur.</string>
     <string name="phonePairRefused">Votre ordinateur n’a pas pu ajouter ce téléphone. Créez un nouveau lien dans Appareils et réessayez.</string>
     <string name="phonePairUpdateComputer">Mettez à jour Infinitary sur votre ordinateur avant d’y joindre ce téléphone.</string>
-    <string name="phonePairUpdateMac">Mettez à jour Infinitary sur votre Mac avant d’y joindre ce téléphone.</string>
     <string name="phonePanelFileMismatch">Le fichier reçu ne correspond pas à ce que ce panneau a gardé. Réessayez.</string>
     <string name="phonePanelFileWaiting">En attente de %1$s</string>
     <string name="phonePanelIntegrity">L’un de ses fichiers ne correspondait pas à ce que l’ordinateur annonçait, il n’a donc pas été exécuté.</string>

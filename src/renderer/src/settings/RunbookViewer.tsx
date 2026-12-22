@@ -1,5 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
-import type { RunbookFiles } from "@shared/runbooks";
+import { isRunbookTextFile, RUNBOOK_FILE_TEXT_MAX, type RunbookFiles } from "@shared/runbooks";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { Button } from "../design/core/Button";
 import { runbookBlocks, runbookRuns } from "./runbookText";
@@ -7,23 +7,18 @@ import { ROW_GAP, SETTINGS_QUIET_TEXT } from "./settingRows";
 
 const MONO = { fontFamily: "var(--font-mono)", fontSize: "var(--text-sm)" } as const;
 
-/** The files the viewer draws as text; a picture or any other file is listed without its text. */
-const TEXT_FILES = new Set([".md", ".txt", ".json", ".html", ".css", ".svg"]);
-const TEXT_MAX = 256 * 1024;
-
 /**
  * One file's text through the runbook read, in pieces until its size is reached, or null for
  * a file the viewer leaves out (not a text kind, or past the size it draws).
  */
 async function readText(id: string, path: string): Promise<string | null> {
-  const dot = path.lastIndexOf(".");
-  if (dot < 0 || !TEXT_FILES.has(path.slice(dot).toLowerCase())) return null;
+  if (!isRunbookTextFile(path)) return null;
   const pieces: Uint8Array<ArrayBuffer>[] = [];
   let offset = 0;
   let size = 0;
   do {
     const next = await window.infinitary.settings.readRunbook(id, path, offset);
-    if (offset === 0 && next.size > TEXT_MAX) return null;
+    if (offset === 0 && next.size > RUNBOOK_FILE_TEXT_MAX) return null;
     const bytes = Uint8Array.from(atob(next.data), (c) => c.charCodeAt(0));
     if (bytes.length === 0 && offset < next.size) throw new Error("The runbook file is short.");
     pieces.push(bytes);

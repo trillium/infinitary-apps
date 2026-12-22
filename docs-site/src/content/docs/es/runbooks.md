@@ -184,6 +184,7 @@ Cualquier otro cambio aparece bajo el manual con cada archivo cambiado, **Antes*
 
 En una computadora que controla a tu primer oficial desde otro lugar, los interruptores cambian los manuales donde vive tu primer oficial.
 **Ver** y **Abrir carpeta** muestran los archivos de esa computadora para que puedas leerlos en esta ventana sin modificarlos.
+**Mostrar en la carpeta** funciona solo en la propia computadora, y la fila de la carpeta indica el equipo.
 Consulta [Tus otras computadoras](/es/your-other-computers/).
 
 ## Usar el teclado {#use-the-keyboard}

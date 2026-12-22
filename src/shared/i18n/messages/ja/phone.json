@@ -310,7 +310,6 @@
   "phonePairLinkSpent": "このリンクはもう使えません。コンピューターの「デバイス」で新しいリンクを作成してください。",
   "phonePairRefused": "コンピューターはこのスマートフォンを追加できませんでした。「デバイス」で新しいリンクを作成して、もう一度お試しください。",
   "phonePairUpdateComputer": "このスマートフォンを接続する前に、コンピューターの Infinitary をアップデートしてください。",
-  "phonePairUpdateMac": "このスマートフォンを接続する前に、Mac の Infinitary をアップデートしてください。",
   "phonePanelFileMismatch": "届いたファイルがこのパネルの保存したものと一致しません。もう一度試してください。",
   "phonePanelFileWaiting": "{computer} を待っています",
   "phonePanelIntegrity": "ファイルの1つがコンピューターの示した内容と一致しなかったため、実行しませんでした。",

@@ -44,9 +44,9 @@ No procedure is refused for exceeding the core budget.
 
 ## Viewing a runbook
 
-`inf:runbooks:files` and `inf:runbooks:read` list and read one runbook's plain files by id, read where the runbook lives and never written, so a view of another computer reads the first mate's own runbooks.
-Each file carries its path and its text; a picture, a file past `RUNBOOK_FILE_TEXT_MAX` and any file past `RUNBOOK_FILES_MAX` come without text, and the viewer says so.
-The manifest is listed last, since the guidance is what a person came for.
+`inf:runbooks:files` and `inf:runbooks:read` list and read one listed runbook's plain files, named by its id (or the personal folder with no id), read where the runbook lives and never written, so a view of another computer reads the first mate's own runbooks.
+The listing is alphabetical by path.
+A file is read as text only when its kind is Markdown, text, JSON, HTML, CSS or SVG and it is at most `RUNBOOK_FILE_TEXT_MAX` (both in `src/shared/runbooks.ts`); any other file, such as a picture or a larger file, is listed without its text, and the viewer reads each text file in pieces until its size is reached.
 `RunbookViewer` (`src/renderer/src/settings/RunbookViewer.tsx`) replaces the tab's list while it is open: Back, or Escape, returns to the list with focus on the View button it came from; a runbook with several files lists them as buttons to pick from.
 A Markdown file draws as text through `runbookBlocks` (`runbookText.ts`): headings, paragraphs, lists, fenced code, `code` and **bold** runs, and nothing becomes markup, so a runbook can put only words on the page; any other file shows as written.
 Show in folder is offered only on the computer that holds the first mate's folders.

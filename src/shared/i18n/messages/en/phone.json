@@ -316,7 +316,6 @@
   "phonePairLinkSpent": "This link no longer works. Make a new one in Devices on your computer.",
   "phonePairRefused": "Your computer could not add this phone. Make a new link in Devices and try again.",
   "phonePairUpdateComputer": "Update Infinitary on your computer before joining this phone.",
-  "phonePairUpdateMac": "Update Infinitary on your Mac before joining this phone.",
   "phonePanelFileMismatch": "The file that arrived does not match what this panel kept. Try again.",
   "phonePanelFileWaiting": "Waiting for {computer}",
   "phonePanelIntegrity": "One of its files did not match what the computer said it holds, so it was not run.",

@@ -880,8 +880,15 @@ const actionLines = {
   "task-actions": guidance(
     "general",
     "asked",
-    "Use update_task, interrupt_crewmate or steer_crewmate for task start, stop, continue, drop and a switch to another model, and move_task to move started work to another computer.",
-    ["inf:task:abort", "inf:task:delete", "inf:task:run", "inf:task:move", "inf:task:switch-model"],
+    "Use update_task, interrupt_crewmate or steer_crewmate for task start, stop, continue, drop and a switch to another model or effort, and move_task to move started work to another computer.",
+    [
+      "inf:task:abort",
+      "inf:task:delete",
+      "inf:task:run",
+      "inf:task:move",
+      "inf:task:switch-model",
+      "inf:task:switch-effort",
+    ],
   ),
   settle: guidance(
     "general",

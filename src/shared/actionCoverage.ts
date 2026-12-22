@@ -138,10 +138,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "The captain's own line in a task's Crewmate tab; conversation, not an app setting",
   ],
-  "inf:task:switch-effort": [
-    "consent",
-    "The captain's own Change now or Keep on a task record; the first mate names an effort with update_task",
-  ],
   "inf:auth:prompt-reply": ["credential", "Sign-in interaction"],
   "inf:accounts:custom:connect": ["credential", "Sign-in preparation"],
   "inf:accounts:custom:prepare": ["credential", "Sign-in preparation"],

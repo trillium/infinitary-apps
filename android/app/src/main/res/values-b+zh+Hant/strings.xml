@@ -703,24 +703,7 @@
         <item quantity="other">%1$s 項等待中</item>
     </plurals>
     <string name="batchesPanelWaitingHeading">等待中</string>
-    <string name="batchesPanelWaitsAfter">緊跟在它所基於的 %1$s 之後</string>
-    <string name="batchesPanelWaitsBase">等待 %1$s，之後才會為下一批次檢查</string>
-    <string name="batchesPanelWaitsBatch">加入 #%1$s 之後的批次</string>
-    <string name="batchesPanelWaitsBatchCombine">等待 #%1$s 重新合併，之後才會為下一批次檢查</string>
-    <string name="batchesPanelWaitsBatchRepair">等待 #%1$s 修復，之後才會為下一批次檢查</string>
-    <string name="batchesPanelWaitsClashesTrial">在 #%1$s 的提前執行上衝突；該執行成為批次的版本後再重建</string>
-    <string name="batchesPanelWaitsFits">可直接進入下一批次</string>
-    <string name="batchesPanelWaitsFitsAfter">緊隨 %1$s 之後進入下一批次</string>
-    <string name="batchesPanelWaitsFix">作為修正加入暫緩的批次</string>
     <string name="batchesPanelWaitsForWords">等待 %2$s %1$s</string>
-    <string name="batchesPanelWaitsGap">%1$s 加入下一個批次</string>
-    <string name="batchesPanelWaitsNow">加入下一個批次</string>
-    <string name="batchesPanelWaitsPaused">你開始或繼續新批次後，加入下一個批次</string>
-    <string name="batchesPanelWaitsPracticed">%1$s。%2$s</string>
-    <string name="batchesPanelWaitsRebuilding">正在為下一批次重建</string>
-    <string name="batchesPanelWaitsRebuildingAhead">正在為下一批次重建（與 %1$s 衝突）</string>
-    <string name="batchesPanelWaitsRepair">等待前序修復完成後再重建</string>
-    <string name="batchesPanelWaitsRepairAhead">等待 %1$s 修復完成後再重建</string>
     <string name="batchesPanelWhoApprove">%1$s 做好了修正。核准即可合併這個批次。</string>
     <string name="batchesPanelWhoCard">%1$s 需要你的回答才能繼續。</string>
     <string name="batchesPanelWhoFixFailed">帶著 %1$s 的修正執行的檢查失敗了。</string>
@@ -4198,7 +4181,6 @@
     <string name="phonePairLinkSpent">這個連結已失效。請在你電腦的「裝置」中產生新連結。</string>
     <string name="phonePairRefused">你的電腦無法加入這支手機。請在「裝置」中產生新連結，然後再試一次。</string>
     <string name="phonePairUpdateComputer">加入這支手機之前，請先更新你電腦上的 Infinitary。</string>
-    <string name="phonePairUpdateMac">加入這支手機之前，請先更新你 Mac 上的 Infinitary。</string>
     <string name="phonePanelFileMismatch">收到的檔案與此面板保存的不符。請重試。</string>
     <string name="phonePanelFileWaiting">正在等待 %1$s</string>
     <string name="phonePanelIntegrity">它的一個檔案與電腦聲明的內容不符，所以沒有執行。</string>

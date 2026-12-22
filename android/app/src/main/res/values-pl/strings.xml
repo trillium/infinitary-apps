@@ -794,24 +794,7 @@
         <item quantity="other">%1$s czeka</item>
     </plurals>
     <string name="batchesPanelWaitingHeading">oczekujące</string>
-    <string name="batchesPanelWaitsAfter">Idzie zaraz za zadaniem %1$s, na którym jest zbudowana</string>
-    <string name="batchesPanelWaitsBase">Czeka na zadanie %1$s, zanim zostanie sprawdzona pod kątem następnego pakietu</string>
-    <string name="batchesPanelWaitsBatch">Dołączy do pakietu po #%1$s</string>
-    <string name="batchesPanelWaitsBatchCombine">Czeka na ponowne połączenie pakietu #%1$s, zanim zostanie sprawdzona pod kątem następnego pakietu</string>
-    <string name="batchesPanelWaitsBatchRepair">Czeka na naprawę pakietu #%1$s, zanim zostanie sprawdzona pod kątem następnego pakietu</string>
-    <string name="batchesPanelWaitsClashesTrial">Koliduje na wczesnym przebiegu pakietu #%1$s; dostanie polecenie przebudowy, gdy ten przebieg stanie się wersją pakietu</string>
-    <string name="batchesPanelWaitsFits">Pasuje do następnego pakietu</string>
-    <string name="batchesPanelWaitsFitsAfter">Pasuje do następnego pakietu zaraz za zadaniem %1$s</string>
-    <string name="batchesPanelWaitsFix">Dołączy do wstrzymanego pakietu jako jego poprawka</string>
     <string name="batchesPanelWaitsForWords">czeka na zadanie %2$s %1$s</string>
-    <string name="batchesPanelWaitsGap">Dołączy do następnego pakietu o %1$s</string>
-    <string name="batchesPanelWaitsNow">Dołączy do następnego pakietu</string>
-    <string name="batchesPanelWaitsPaused">Wejdzie do następnego pakietu, gdy uruchomisz albo wznowisz nowe pakiety</string>
-    <string name="batchesPanelWaitsPracticed">%1$s. %2$s</string>
-    <string name="batchesPanelWaitsRebuilding">Przebudowa pod następny pakiet</string>
-    <string name="batchesPanelWaitsRebuildingAhead">Przebudowa pod następny pakiet (kolidowała z zadaniem %1$s)</string>
-    <string name="batchesPanelWaitsRepair">Czeka z przebudową na wcześniejszą naprawę</string>
-    <string name="batchesPanelWaitsRepairAhead">Czeka z przebudową na naprawę zadania %1$s</string>
     <string name="batchesPanelWhoApprove">Zadanie %1$s przygotowało poprawkę. Zatwierdź ją, aby scalić ten pakiet.</string>
     <string name="batchesPanelWhoCard">Zadanie %1$s potrzebuje twojej odpowiedzi, aby iść dalej.</string>
     <string name="batchesPanelWhoFixFailed">Kontrole z poprawką zadania %1$s niezaliczone.</string>
@@ -4604,7 +4587,6 @@
     <string name="phonePairLinkSpent">Ten link już nie działa. Utwórz nowy w Urządzeniach na swoim komputerze.</string>
     <string name="phonePairRefused">Twój komputer nie mógł dodać tego telefonu. Utwórz nowy link w Urządzeniach i spróbuj ponownie.</string>
     <string name="phonePairUpdateComputer">Zaktualizuj Infinitary na swoim komputerze, zanim połączysz z nim ten telefon.</string>
-    <string name="phonePairUpdateMac">Zaktualizuj Infinitary na swoim Macu, zanim połączysz z nim ten telefon.</string>
     <string name="phonePanelFileMismatch">Plik, który dotarł, nie zgadza się z tym, co zachował ten panel. Spróbuj ponownie.</string>
     <string name="phonePanelFileWaiting">Czekam na komputer %1$s</string>
     <string name="phonePanelIntegrity">Jeden z jego plików nie zgadzał się z tym, co według komputera powinien zawierać, więc nie został uruchomiony.</string>

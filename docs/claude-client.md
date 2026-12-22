@@ -596,7 +596,8 @@ The person names the program that prints it in the run's settings file (`claudeS
 
 The token reaches a client one way: written to descriptor 3 of the client a session starts, named by `CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR` (never `CLAUDE_CODE_OAUTH_TOKEN`) (`claudeSessionOptions`, the session deps' `setupToken`, read as each rolling or one-shot client starts).
 `claudeEnvFor` still removes that variable from every client's environment, so an ambient token never serves a login the person did not connect here; this is the one way back in, per client, and the session that asked for it gets it and nothing else.
-The client reads the descriptor and puts the token back into the environment of each shell it starts, so a crewmate's shell prefix (`resources/axi-bin/infinitary-crew-shell`) unsets both `CLAUDE_CODE_OAUTH_TOKEN` and `CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR` before the command runs, and no program a command starts inherits either.
+The client reads the descriptor and puts the token back into the environment of each shell it starts, so a crewmate's shell prefix (`resources/axi-bin/infinitary-crew-shell`) unsets both `CLAUDE_CODE_OAUTH_TOKEN` and `CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR` before the command runs, so no program a command starts inherits either.
+That holds wherever the app sets the prefix (`withCrewShell`). It does not hold where a person's own `CLAUDE_CODE_SHELL_PREFIX` is kept, where the prefix program's path holds ` -` and none is set, or on a computer where no bash or zsh is found.
 A program, pool or file token needs Claude Code 2.1.337 or newer (`DESCRIPTOR_CLIENT_FLOOR`): an older client, or one whose version cannot be read, is refused every session and its row reads degraded, never started with no token.
 A line the client writes to its stderr has the token taken out before it is logged (`redactSetupToken`).
 Claude Code's own precedence applies in the client: a token command (`apiKeyHelper`) outranks the token, and the backend reads them in the same order.
@@ -662,7 +663,7 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   A token the person's terminal sets (`CLAUDE_CODE_OAUTH_TOKEN`) is never used: `claudeEnvFor` strips it, so a Dock launch never lands on a stale login by default.
   A file, program or pool token is written to descriptor 3 (`CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`) when the installed client is Claude Code 2.1.337 or newer, the version confirmed to read that descriptor.
   An older client, or one whose version cannot be read, is refused the token rather than started with no token.
-  The token is never put in the environment.
+  The app never puts the token in the client's environment.
   Each token account runs in an empty Claude Code folder beside the terminal's, so a login stored there does not win over the file.
   No idle client starts for it, and nothing renews it.
   With no reader, each turn's `rate_limit_event` is that account's reading, and nothing asks Anthropic for it.

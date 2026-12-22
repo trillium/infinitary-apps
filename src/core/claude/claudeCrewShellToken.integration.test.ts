@@ -2,9 +2,8 @@ import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-// SCR-2156: the client re-exports the setup token it read from descriptor 3
-// into each shell it starts; the captain's words are that it never appears in
-// a crew shell's environment.
+// The client re-exports the setup token it read from descriptor 3 into each
+// shell it starts, so the prefix strips it.
 describe("the crew shell prefix and the setup token", () => {
   it("runs a command with neither setup-token variable in its environment", () => {
     const script = join(process.cwd(), "resources/axi-bin/infinitary-crew-shell");

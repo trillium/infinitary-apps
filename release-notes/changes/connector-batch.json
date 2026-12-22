@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "connector-batch",
+      "reason": "Adds two tools for connected programs and one Settings switch on the fork; no picture of the switch is kept, and the switch is described in docs/connector.md."
+    }
+  ]
+}

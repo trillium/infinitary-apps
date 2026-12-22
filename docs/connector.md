@@ -1,7 +1,7 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 29 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows, takes a picture of a screen and zooms a computer's window (`docs/screens.md`), runs the window's own commands on any screen by id, and, as an admin, says what other programs may do.
+Through 31 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows, takes a picture of a screen and zooms a computer's window (`docs/screens.md`), runs the window's own commands on any screen by id, and, as an admin, says what other programs may do.
 `src/core/connector/` owns it, `src/shared/connector.ts` holds its shapes, `src/core/dispatcher/connectorHandlers.ts` answers its Settings requests, and the two commands that reach it run in `src/core/axi/captainCommands.ts` (`mcp`) and `src/core/axi/windowProgramCommands.ts` (`program`).
 
 ## How a line travels
@@ -21,12 +21,12 @@ Allow connects it with what stayed ticked (the host ops `connector-allow` and `c
 Until the captain answers, every call is refused naming the card.
 A program is let in with no card when an admin program, the captain's command or an edit of the file says so first ("An admin program" and "Writing a grant into the file"), and a card already up comes down.
 
-## The 29 tools
+## The 31 tools
 
 | Ability | Tools |
 | --- | --- |
-| read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge` |
-| answer | `choose`, `done`, `close_card` |
+| read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge`, `read_cards` |
+| answer | `choose`, `done`, `done_many`, `close_card` |
 | talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates` |
 | run | `task_button` |
 | notes | `note` |
@@ -34,7 +34,7 @@ A program is let in with no card when an admin program, the captain's command or
 | commands | `window_commands`, `window_run` |
 | the `connector` consent | `programs`, `allow_program` |
 
-A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 27 at most.
+A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 29 at most.
 A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
 Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
 `choose` names the card version the service read and is refused when the card was redrawn or closed since; the refusal is a version conflict carrying the card as it is now (`ToolConflict`).
@@ -65,6 +65,23 @@ With a `filter` it searches open and ended cards ("Searching cards" below).
 `window_run` of `size.larger`, `size.smaller` or `size.reset` is refused while Let programs zoom your windows is off (`docs/screens.md`, "Zoom").
 A service ticked before `commands` existed does not hold it until Settings ticks it; Settings offers that tick only when the home lists the `window-run-screens` change, since an older home refuses it (`abilitiesToTick` in `ConnectorsSection.tsx`), and a view that does not list it reads the services without `commands` (`withoutNewerServiceFields` in `cardCompatibility.ts`).
 A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.
+
+
+## Many cards in one call
+
+`read_cards` (read) takes up to 50 card ids and answers `{ cards }` in the order asked: each row is what `card` answers for that id, with `full` and `thread` applied to every card, or `{ id, error }` for an id that names no card, so one missing card never hides the rest.
+It reads the open cards once for the whole call, where `card` reads them once for each id.
+`done_many` (answer) takes up to 50 `{ card, version, words? }` and presses Got it or Done on each as `done` does, one after another.
+Each note answers on its own: `{ card, done: "yes", now }`, or `{ card, done: "no", error }`, with `now` the card as it stands when it was redrawn or closed since the program read it, and a consent the program lacks recorded for the captain's click as a single press records it.
+A note that fails never stops the rest.
+Both come from the MCP usage review, where one conversation read 681 cards one call at a time and Duet pressed Done 54 times in 8 minutes.
+A program limited to one project is served neither (`CLIENT_TOOLS` is unchanged).
+
+Settings, Integrations, Connected services shows Let programs read and finish many cards at once (`ConnectorBatchRow.tsx`), on until the person turns it off.
+While it is off, `tools/list` leaves both tools out and a call is refused in words naming the setting and pointing at `card` and `done`.
+`inf:connector:batch:get` and `inf:connector:batch:set` read and set it, and `ConnectorStore` keeps it in `connector/connector.json` as `batchOff: true` only while it is off (`docs/saved-data-compatibility.md`, "A connected program's batch switch").
+Words typed to the first mate can turn it (`connector-batch` in `wordsSettingsActions.ts`), but never words that came through a connected program (`WORDS_ABOUT_PROGRAMS`), and a panel cannot.
+A home from before the switch refuses both requests, and the row stays hidden there (`src/shared/contract-changes/connector-batch.md`).
 
 ## Searching cards
 

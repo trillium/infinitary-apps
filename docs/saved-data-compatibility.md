@@ -1346,6 +1346,13 @@ An earlier build serves no `zoom` tool, so the field changes nothing there; its 
 This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
 The format revision therefore stays at 1.
 
+## A connected program's batch switch
+
+`connector/connector.json` may carry `batchOff: true` beside `services`, the person's Let programs read and finish many cards at once turned off (`docs/connector.md`, "Many cards in one call"); it is written only while the switch is off.
+An earlier build serves no `read_cards` or `done_many`, so the field changes nothing there; its next write drops it, so a later build reads the switch on again and the person turns it off again.
+This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
+The format revision therefore stays at 1.
+
 ## A grant written into the connector's file
 
 This build reads what the person or their agent writes into `connector/connector.json` while it runs (`docs/connector.md`, "Writing a grant into the file").

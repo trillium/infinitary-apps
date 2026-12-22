@@ -57,9 +57,9 @@ import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
 
 /**
- * The 29 tools a connected service calls (docs/connector.md, "The tools").
+ * The 31 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
- * (`ConnectorHost.dispatch`), marked From the service. 27 are each in one of
+ * (`ConnectorHost.dispatch`), marked From the service. 29 are each in one of
  * seven abilities the captain ticked on the connect card, and two are an
  * admin's, served on the `connector` consent alone.
  */
@@ -150,8 +150,13 @@ type TaskRow = Pick<
 
 const WORDS_CUT = 1200;
 const ROWS = 40;
+/** The most cards one read_cards or done_many call takes; a longer list is refused with this number. */
+export const BATCH_MAX = 50;
 /** What `inf:tasks:keys` takes: words it refuses, such as ones longer than a key, name no task. */
 const KEYS_REQUEST = taskChannels["inf:tasks:keys"].request;
+
+/** What a program that finds the batch tools off uses in their place. */
+const CARD_ONE_AT_A_TIME = "use card and done, one card at a time,";
 
 const noTask = (key: string) => `No task ${key}; tasks searches every task by its key or words`;
 
@@ -211,6 +216,8 @@ type Tool = {
    */
   offered?: (allowed: Allowed) => z.ZodType;
   run: (input: never, caller: Caller) => Promise<unknown>;
+  /** Served only while the captain's switch for it is on (`ConnectorStore.batchOn`). */
+  switch?: "batch";
 } & (
   | { ability: ConnectorAbility }
   /** Served on a consent in place of an ability, since what it does is that consent's alone. */
@@ -225,6 +232,14 @@ export function served(tool: Tool, allowed: Pick<Allowed, "abilities" | "grants"
 }
 
 type Caller = { service: string; channelsSeen?: string[] };
+
+type DoneInput = {
+  card: string;
+  version: string;
+  words?: string;
+  files?: { name: string; text: string }[];
+  images?: { mimeType: string; data: string; name?: string }[];
+};
 
 /**
  * What a past card shows a client, from an allow-list: its words, buttons,
@@ -564,6 +579,61 @@ export class ConnectorTools {
         { state: "open", ...this.detailOf(open, service) },
       );
     return open;
+  }
+
+  /**
+   * One card as the card tool answers it. `open` is the open cards already
+   * read, so a batch reads them once.
+   */
+  private async readOne(
+    input: { card: string; full?: boolean; thread?: boolean },
+    service: string,
+    open?: Card[],
+  ): Promise<Record<string, unknown>> {
+    const client = this.projectOf(service) !== undefined;
+    const found = open
+      ? open.find((one) => one.id === input.card)
+      : await this.openById(input.card, service);
+    if (!found) {
+      const past = await this.pastOf(input.card, service);
+      if (!past) throw new ToolRefused(`No card ${input.card}`);
+      const media = mediaNamesOf(past.body);
+      return {
+        past: true,
+        card: client ? pastForClient(past) : past,
+        ...(media.pictures.length ? { pictures: media.pictures } : {}),
+        ...(media.recordings.length ? { demos: media.recordings } : {}),
+      };
+    }
+    return {
+      ...this.detailOf(found, service, input.full === true),
+      ...(input.thread && !client
+        ? { thread: await this.host.dispatch("inf:cards:thread", [found.id]) }
+        : {}),
+    };
+  }
+
+  /** Got it or Done on one note, as the done tool presses it. */
+  private async doneOne(input: DoneInput, service: string): Promise<Record<string, unknown>> {
+    const open = await this.cardAt(input.card, input.version, service);
+    const answers = input.words
+      ? [{ name: "anything_else", values: [], changed: true, written: input.words }]
+      : [];
+    // The note's own button carries the field's files and pictures as a choice does.
+    const chrome =
+      answers.length > 0 || input.files?.length || input.images?.length
+        ? {
+            answers,
+            ...(input.files?.length ? { files: input.files } : {}),
+            ...(input.images?.length ? { images: input.images } : {}),
+          }
+        : undefined;
+    await this.host.dispatch("inf:cards:note-done", [
+      open.id,
+      { id: `connector-${randomUUID()}`, ...readVersion(input.version) },
+      ...(chrome ? [chrome] : []),
+    ]);
+    return { card: open.id, done: "yes", now: await this.stateOf(open.id, service) };
   }
 
   /** The task with exactly this key, open or closed at any age, from the record's key index. */
@@ -1103,26 +1173,32 @@ export class ConnectorTools {
           full: z.boolean().optional(),
           thread: z.boolean().optional(),
         }),
-        run: async (input: { card: string; full?: boolean; thread?: boolean }, caller) => {
-          const client = this.projectOf(caller.service) !== undefined;
-          const open = await this.openById(input.card, caller.service);
-          if (!open) {
-            const past = await this.pastOf(input.card, caller.service);
-            if (!past) throw new ToolRefused(`No card ${input.card}`);
-            const media = mediaNamesOf(past.body);
-            return {
-              past: true,
-              card: client ? pastForClient(past) : past,
-              ...(media.pictures.length ? { pictures: media.pictures } : {}),
-              ...(media.recordings.length ? { demos: media.recordings } : {}),
-            };
+        run: (input: { card: string; full?: boolean; thread?: boolean }, caller) =>
+          this.readOne(input, caller.service),
+      }),
+      t({
+        name: "read_cards",
+        ability: "read",
+        switch: "batch",
+        description: `Several cards in one call, each as card reads it: its words, buttons, questions and version. Use it instead of card in a loop. Takes up to ${BATCH_MAX} ids; full and thread apply to every card. Answers { cards } in the order asked, one row each: the card as card answers it, or { id, error } for one that does not exist, so one missing card never hides the rest.`,
+        input: z.strictObject({
+          cards: z.array(text(128)).min(1).max(BATCH_MAX),
+          full: z.boolean().optional(),
+          thread: z.boolean().optional(),
+        }),
+        run: async (input: { cards: string[]; full?: boolean; thread?: boolean }, caller) => {
+          // One read of the open cards serves every id, where card reads the list once for each.
+          const open = await this.cards(caller.service, { listed: true });
+          const rows: Record<string, unknown>[] = [];
+          for (const id of input.cards) {
+            try {
+              rows.push(await this.readOne({ ...input, card: id }, caller.service, open));
+            } catch (error) {
+              if (!(error instanceof ToolRefused)) throw error;
+              rows.push({ id, error: error.message });
+            }
           }
-          return {
-            ...this.detailOf(open, caller.service, input.full === true),
-            ...(input.thread && !client
-              ? { thread: await this.host.dispatch("inf:cards:thread", [open.id]) }
-              : {}),
-          };
+          return { cards: rows };
         },
       }),
       t({
@@ -1254,35 +1330,49 @@ export class ConnectorTools {
           files: files.optional(),
           images: images.optional(),
         }),
-        run: async (
-          input: {
-            card: string;
-            version: string;
-            words?: string;
-            files?: { name: string; text: string }[];
-            images?: { mimeType: string; data: string; name?: string }[];
-          },
-          caller,
-        ) => {
-          const open = await this.cardAt(input.card, input.version, caller.service);
-          const answers = input.words
-            ? [{ name: "anything_else", values: [], changed: true, written: input.words }]
-            : [];
-          // The note's own button carries the field's files and pictures as a choice does.
-          const chrome =
-            answers.length > 0 || input.files?.length || input.images?.length
-              ? {
-                  answers,
-                  ...(input.files?.length ? { files: input.files } : {}),
-                  ...(input.images?.length ? { images: input.images } : {}),
-                }
-              : undefined;
-          await this.host.dispatch("inf:cards:note-done", [
-            open.id,
-            { id: `connector-${randomUUID()}`, ...readVersion(input.version) },
-            ...(chrome ? [chrome] : []),
-          ]);
-          return { card: open.id, done: "yes", now: await this.stateOf(open.id, caller.service) };
+        run: (input: DoneInput, caller) => this.doneOne(input, caller.service),
+      }),
+      t({
+        name: "done_many",
+        ability: "answer",
+        switch: "batch",
+        description: `Got it or Done on several notes in one call, each as done presses it. Use it instead of done in a loop. Takes up to ${BATCH_MAX} entries of { card, version, words? } with the version card gave. The notes are pressed one after another and each answers on its own: { card, done: "yes", now }, or { card, done: "no", error } with now, the card as it stands, when it was redrawn or closed since you read it. A note that fails never stops the rest.`,
+        input: z.strictObject({
+          cards: z
+            .array(
+              z.strictObject({
+                card: text(128),
+                version: text(256),
+                words: z.string().max(20_000).optional(),
+              }),
+            )
+            .min(1)
+            .max(BATCH_MAX),
+        }),
+        run: async (input: { cards: DoneInput[] }, caller) => {
+          const rows: Record<string, unknown>[] = [];
+          for (const one of input.cards) {
+            try {
+              rows.push(await this.doneOne(one, caller.service));
+            } catch (error) {
+              if (error instanceof ConnectorGrantRefused)
+                // The same record the single press leaves for the captain's click, kept per note.
+                this.store.pick(caller.service, {
+                  card: error.card,
+                  action: error.action,
+                  label: error.label,
+                  kind: error.lacks[0],
+                });
+              else if (!(error instanceof ToolRefused)) throw error;
+              rows.push({
+                card: one.card,
+                done: "no",
+                error: (error as Error).message,
+                ...(error instanceof ToolConflict ? { now: error.now } : {}),
+              });
+            }
+          }
+          return { cards: rows };
         },
       }),
       t({
@@ -1714,6 +1804,11 @@ export class ConnectorTools {
     }));
   }
 
+  /** Whether the captain's switch for a tool is on; a tool with no switch is always on. */
+  offered(tool: Tool): boolean {
+    return tool.switch !== "batch" || this.store.batchOn();
+  }
+
   /** A tool's description for one program, from what the captain allowed it. */
   describe(tool: Tool, allowed: Allowed): string {
     return typeof tool.description === "string" ? tool.description : tool.description(allowed);
@@ -1730,6 +1825,10 @@ export class ConnectorTools {
     const found = this.store.get(service);
     if (!found || found.state !== "connected") throw new ToolRefused(`${service} is not connected`);
     if (found.paused) throw new ToolRefused(`${service} is paused in Settings, Integrations`);
+    if (!this.offered(tool))
+      throw new ToolRefused(
+        `${name} is switched off in Settings, Integrations, Connected services; ${CARD_ONE_AT_A_TIME} instead`,
+      );
     if (!served(tool, found))
       throw new ToolRefused(
         "consent" in tool

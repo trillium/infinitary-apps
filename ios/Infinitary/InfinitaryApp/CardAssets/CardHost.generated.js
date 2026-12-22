@@ -36822,6 +36822,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `そのカードはもうありません。`;
       case "ko":
         return `그 카드는 더 이상 없어요.`;
+      case "pl":
+        return `Tej karty już tu nie ma.`;
       case "pt-BR":
         return `Esse cartão não existe mais.`;
       case "ru":

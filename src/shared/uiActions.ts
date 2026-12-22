@@ -71,7 +71,7 @@ const ROWS: readonly (readonly [string, readonly string[], UiActionRun])[] = [
   ["models.check", ["inf:models:check"], "window"],
   ["automation.pause-all", ["inf:automation:pause-all"], "window"],
   ["devices.try-again", ["inf:devices:try-again"], "window"],
-  ["devices.update-now", ["inf:devices:update"], "window"],
+  ["action.device.update", ["inf:devices:update"], "input"],
   ["message.take-back", ["inf:conversation:take-back"], "window"],
   ["first-mates.open", [], "window"],
   ["runbooks.open-folder", [], "window"],

@@ -115,8 +115,9 @@ async function pages(
 /**
  * A pull request's conversation comments, line comments and reviews changed
  * at or after `since`, oldest first by id within each kind (docs/forge.md,
- * "Comments on a pull request"). The words are read only to tell the app's
- * own story comment and a review with none; they never leave this reader.
+ * "Comments on a pull request"). The words are read to tell the app's
+ * own story comment and a review with none, and a bot's are carried on as
+ * `words` for the bot comment screen; no other comment's leave this reader.
  */
 export async function readPullComments(
   get: (path: string) => Promise<unknown>,

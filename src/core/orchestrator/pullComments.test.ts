@@ -201,6 +201,53 @@ describe("the bot comment screen on a pull request's comments", () => {
     h.state.comments = [SKIP_NOTICE, TEAMMATE];
     await h.delivery().comments.readTask("invite");
     expect(h.wakes().flatMap((wake) => wake.comments.map((comment) => comment.id))).toEqual([2101]);
+    expect(h.tasks.get("invite")?.delivery?.commentCursor?.seen).toContain(2201);
+  });
+
+  it("leaves a quiet bot comment out of every member's wake on a batch's pull request", async () => {
+    const h = fixture();
+    for (const id of ["first", "second"]) {
+      seedTask(h.tasks, {
+        id,
+        title: `Change ${id}`,
+        status: "idle",
+        repoId: "project",
+        branch: `inf/${id}`,
+      });
+      seedDelivery(h.tasks, id, { servedWakes: [PULL_REQUEST_COMMENTS_WAKE] });
+    }
+    h.state.quiet = (ids) => ids.filter((id) => id === 2201);
+    h.state.pull = { ...h.state.pull, number: 41 };
+    h.state.comments = [SKIP_NOTICE, PASSERBY];
+    const member = (taskId: string, commit: string) => ({
+      taskId,
+      branch: `inf/${taskId}`,
+      head: commit,
+      title: taskId,
+      body: "",
+      at: 1,
+      commit,
+    });
+    const open = {
+      branch: "infinitary-batch/cd34",
+      head: "c2",
+      base: "b0",
+      number: 41,
+      members: [member("first", "c1"), member("second", "c2")],
+      since: 1,
+    };
+    await h.delivery().comments.readBatch({
+      repo: { id: "project" } as never,
+      open,
+      pull: h.state.pull,
+      forge: h.forge,
+    });
+    for (const id of ["first", "second"]) {
+      expect(h.wakes(id).flatMap((wake) => wake.comments.map((comment) => comment.id))).toEqual([
+        2102,
+      ]);
+      expect(h.tasks.get(id)?.delivery?.commentCursor?.seen).toContain(2201);
+    }
   });
 });
 

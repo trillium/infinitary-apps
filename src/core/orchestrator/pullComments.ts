@@ -20,7 +20,8 @@ import { observePullReview } from "./pullReviews";
  * batch reads its batch's, only when the host's last-changed time moved.
  * New comments by others reach the crewmate as one wake per reading,
  * naming each one's id, kind, author, the author's relation and place,
- * never its words. Every judgment about them is the runbook's.
+ * never its words. Every judgment about them is the runbook's, except that a
+ * bot's comment a decision model answers needs nothing is left out of the wake.
  */
 export class PullComments {
   constructor(

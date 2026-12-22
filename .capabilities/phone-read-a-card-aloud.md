@@ -6,7 +6,7 @@
 
 ## What
 
-With Read cards aloud on, as it is until a person turns it off in Settings, Appearance, each card on the iPhone and iPad gets a speaker button. It reads the card's title, body and choices with the phone's own speech voices, and a strip pauses, steps between lines and sets the speed. Tapping a paragraph jumps there, and a speaker beside a reply or a thread message reads just that one. Option-Command-S starts and stops it from a keyboard, and a Siri phrase and a Shortcuts action read a card. No voice is downloaded.
+With Read cards aloud on, as it is until a person turns it off in Settings, Appearance, each card on the iPhone, the iPad and Android gets a speaker button. It reads the card's title, body and choices with the phone's own speech voices, and a strip pauses, steps between lines and sets the speed. Tapping a paragraph jumps there, and a speaker beside a reply or a thread message reads just that one. Option-Command-S on the iPhone and iPad, and Ctrl+Alt+S on Android, start and stop it from a keyboard; a Siri phrase and a Shortcuts action read a card on the iPhone and iPad, and the Read my card app shortcut on Android. No voice is downloaded, and Android never uses a voice that needs the network.
 
 ## Why
 
@@ -15,6 +15,8 @@ The captain asked for audio feedback on what a card shows. The phone's own voice
 ## Where it lives
 
 ios/Infinitary/InfinitaryKit/Sources (CardReading.swift, PhoneFormats), ios/Infinitary/InfinitaryApp (CardReader, PhoneCardRead.swift, PhoneCardParts.swift, PhoneCards.swift, PhoneTurnKey.swift), src/shared/readAloud.ts and ios/Infinitary/CardRuntime/readAloudScript.ts, the phone catalog's read-aloud strings in every language, tests/browser/phone-read-aloud.test.ts, docs/ios.md ("Reading a card aloud"), the docs-site iphone-and-ipad pages, release-notes/changes/read-a-card-aloud-phone.json
+
+On Android: android/kit (CardReading.kt, PhoneFormats.decimal), android/app (CardReader.kt, CardBodyRead.kt, CardBar, CardBack, HomeScreen, MessageBox, ConversationSheet, SettingsSheet, PhoneKeyCommands, PhoneWorkspace, CardSound, ShortcutActivity, res/xml/shortcuts.xml, the shortcut_read drawables), src/shared/readAloudFrame.ts bundled into the Android app's CardRead.generated.js by scripts/generate-phone-cards.ts, tests/browser/android-read-aloud.test.ts, the cards-media and shortcuts journeys, the two Siri-only phrases in tests/fixtures/phone-phrase-exceptions.json, docs/android.md ("Reading a card aloud"), release-notes/changes/read-a-card-aloud-android.json
 
 ## Checked against upstream
 

@@ -21,7 +21,7 @@ import java.io.File
 /**
  * The app shortcuts' panel (docs/android.md, "App shortcuts") over the app's own background, standing in for the app in
  * use under it: Message asking for words, sending them, its answer once the computer accepted and words it cannot send,
- * and Check while it tries the computer and its longest answer.
+ * Check while it tries the computer and its longest answer, and Read my card saying Read cards aloud is off.
  */
 @Composable
 private fun OverApp(content: @Composable () -> Unit) = PhoneLook {
@@ -87,3 +87,9 @@ fun ShortcutCheckAnswerPicture() = OverApp {
 /** When the pictured facts were true, as the widget's pictures have them, and an hour after, when Check reads them. */
 private const val AT = 1_793_984_400_000.0
 private const val AN_HOUR = 3_600_000.0
+
+/** Read my card with Read cards aloud off in Settings: its panel says so and opens nothing. */
+@Composable
+fun ShortcutReadOffPicture() = OverApp {
+    ShortcutPanel(title = PhoneMessages.`phoneShortcutReadTitle`(), state = ShortcutPanel.Answered(PhoneMessages.`phoneReadOff`()), onClose = {})
+}

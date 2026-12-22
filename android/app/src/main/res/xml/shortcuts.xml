@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The three app shortcuts (docs/android.md, "App shortcuts"), the iPhone's Shortcuts actions. Each opens
-     ShortcutActivity, which draws Message's and Check's panel over the app in use and opens the app on a card for Open.
+<!-- The four app shortcuts (docs/android.md, "App shortcuts"), the iPhone's Shortcuts actions. Each opens
+     ShortcutActivity, which draws Message's and Check's panel over the app in use and opens the app on a card for Open
+     and Read.
      Their words are the catalog's, the same the iPhone's actions show. -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut
@@ -33,6 +34,17 @@
         android:shortcutLongLabel="@string/phoneShortcutOpenTitle">
         <intent
             android:action="com.getinfinitary.app.shortcut.OPEN"
+            android:targetPackage="com.getinfinitary.app"
+            android:targetClass="com.getinfinitary.app.ShortcutActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="read"
+        android:enabled="true"
+        android:icon="@drawable/shortcut_read"
+        android:shortcutShortLabel="@string/phoneShortcutReadTitle"
+        android:shortcutLongLabel="@string/phoneShortcutReadTitle">
+        <intent
+            android:action="com.getinfinitary.app.shortcut.READ"
             android:targetPackage="com.getinfinitary.app"
             android:targetClass="com.getinfinitary.app.ShortcutActivity" />
     </shortcut>

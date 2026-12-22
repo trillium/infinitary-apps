@@ -12,6 +12,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
 import androidx.test.uiautomator.By
+import com.getinfinitary.app.CardReader
+import com.getinfinitary.app.ClockSpeech
 import com.getinfinitary.app.PhoneApp
 import com.getinfinitary.app.PhoneGlanceStore
 import com.getinfinitary.app.PhoneHome
@@ -24,6 +26,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.regex.Pattern
@@ -31,10 +34,11 @@ import kotlin.math.abs
 
 /**
  * The `shortcuts` part (scripts/android-test-plan.ts), the app shortcuts of docs/android.md, "App shortcuts": each of the
- * three is started from the emulator's own launcher before any join and says to join, then, joined to the test home,
+ * four is started from the emulator's own launcher before any join and says to join, then, joined to the test home,
  * Message your first mate ends each way a send can end, Check what's waiting answers from the computer and from the
- * record, Open a waiting card and a waiting card's own shortcut open their cards, a placed card shortcut loses its title
- * once its card no longer waits, and Leave takes every card shortcut away.
+ * record, Open a waiting card and a waiting card's own shortcut open their cards, Read my card opens the first card
+ * reading aloud and says when Read cards aloud is off or no card waits, a placed card shortcut loses its title once its
+ * card no longer waits, and Leave takes every card shortcut away.
  *
  * Data: the test home's reading note and a card `homes-card` adds wait on Home; `talk-fixture` seeds the task whose talk
  * state counts the messages the first mate kept; `lose-reply`, `offline` and `online` take the answer or the computer
@@ -54,12 +58,20 @@ class ShortcutsJourney : CardLayoutJourney() {
         if (away) home("online")
     }
 
+    // An emulator in CI has no voice installed and no sound device, so a clock ends each line (`ClockSpeech`).
+    @Before fun speechClock() = instrumentation.runOnMainSync { CardReader.speech = ClockSpeech(LINE_MS) }
+
+    @After fun ownSpeech() = instrumentation.runOnMainSync { CardReader.stop(); CardReader.enable(true); CardReader.speech = null }
+
     @Test fun startEachShortcut() {
-        // Android lists the three, in order, in the catalog's words, each opening the shortcuts' panel.
+        // Android lists the four, in order, in the catalog's words, each opening the shortcuts' panel.
         val fixed = shortcuts.manifestShortcuts.sortedBy { it.rank }
-        assertEquals(listOf("message", "check", "open"), fixed.map { it.id })
+        assertEquals(listOf("message", "check", "open", "read"), fixed.map { it.id })
         assertEquals(
-            listOf(PhoneMessages.`phoneShortcutMessageTitle`(), PhoneMessages.`phoneShortcutCheckTitle`(), PhoneMessages.`phoneShortcutOpenTitle`()),
+            listOf(
+                PhoneMessages.`phoneShortcutMessageTitle`(), PhoneMessages.`phoneShortcutCheckTitle`(), PhoneMessages.`phoneShortcutOpenTitle`(),
+                PhoneMessages.`phoneShortcutReadTitle`(),
+            ),
             fixed.map { it.shortLabel.toString() },
         )
         fixed.forEach { assertEquals(ShortcutActivity::class.java.name, it.intent!!.component!!.className) }
@@ -157,6 +169,23 @@ class ShortcutsJourney : CardLayoutJourney() {
         start(cards[1])
         assertTrue("The card's own shortcut opened its card\n${dump()}", restsOn(offered.cards[1].title, REACH_MS))
 
+        // Read my card opens the record's first card and reads it aloud once its body has drawn, as the iPhone's action.
+        device.pressHome()
+        start(fixed.first { it.id == "read" })
+        assertTrue("Read my card opened the first card\n${dump()}", restsOn(offered.cards[0].title, REACH_MS))
+        val count = requireVisible(By.res("card-reading-count"), "the reading Read my card started", REACH_MS)
+        assertTrue("The reading starts at the title: ${count.text}", count.text.startsWith("Line 1 of "))
+        tap(By.res("card-reading-stop"))
+        assertTrue("Stop ends the reading\n${dump()}", waitForGone(By.res("card-reading")))
+        // With Read cards aloud off in Settings it says so and opens nothing.
+        instrumentation.runOnMainSync { CardReader.enable(false) }
+        device.pressHome()
+        start(fixed.first { it.id == "read" })
+        assertEquals(PhoneMessages.`phoneReadOff`(), answer())
+        picture("shortcut-read-off")
+        close()
+        instrumentation.runOnMainSync { CardReader.enable(true) }
+
         // A card shortcut placed on the home screen keeps no title once its card no longer waits.
         val placed = cards[0]
         assertTrue("The launcher takes a pinned shortcut", shortcuts.isRequestPinShortcutSupported)
@@ -177,6 +206,12 @@ class ShortcutsJourney : CardLayoutJourney() {
         picture("shortcut-open-none")
         close()
         requireVisible(By.res("settings-button"), "Home under the panel", REACH_MS)
+        // Read my card says the same over Home in its own words.
+        device.pressHome()
+        start(fixed.first { it.id == "read" })
+        assertEquals(PhoneMessages.`phoneReadNone`(), answer(WAIT_MS))
+        close()
+        requireVisible(By.res("settings-button"), "Home under Read my card's panel", REACH_MS)
 
         // Leave: the record names no computer, and the shortcuts say to join again.
         tap(By.res("settings-button"))
@@ -365,6 +400,8 @@ class ShortcutsJourney : CardLayoutJourney() {
         const val LATE_MS = 4_000L
         /** How long a send the phone might wrongly repeat is given to arrive. */
         const val SETTLE_MS = 5_000L
+        /** One line at speed 1 on the stand-in clock. */
+        const val LINE_MS = 2_000L
         val ADD: Pattern = Pattern.compile("(?i)add( to home screen| automatically)?")
     }
 }

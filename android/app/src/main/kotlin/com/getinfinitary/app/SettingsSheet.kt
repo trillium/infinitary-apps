@@ -456,6 +456,7 @@ private fun AppearancePage(session: PhoneSession, appearance: PhoneAppearance, c
         }
     }
     SwipeToDecide(appearance, device)
+    ReadCardsAloudRow()
     LocalFoldPrefs.current?.let { FoldSplit(it); StylusTop(it) }
 }
 

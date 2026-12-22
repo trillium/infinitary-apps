@@ -52,7 +52,7 @@ async function runClient(token: string): Promise<string> {
     args: ["-p", "hi"],
     env: {
       PATH: process.env.PATH,
-      // SystemRoot is what a Windows program needs to open a socket; the home and temp folders keep the client in the scratch folder.
+      // SystemRoot is what a Windows program needs to open a socket; the home folders keep the client in the scratch folder and the temp folders are the runner's own.
       ...(process.platform === "win32"
         ? {
             SystemRoot: process.env.SystemRoot,

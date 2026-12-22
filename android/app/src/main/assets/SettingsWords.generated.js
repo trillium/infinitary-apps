@@ -18932,9 +18932,10 @@ ${events}` : prompt;
       // i18n-exempt: a tool's own name
     },
     {
-      // The person's installed OpenCode, signed out, on free models whose
-      // providers do not train on prompts (docs/opencode-client.md). Crewmates
-      // only. No sign-in, no key, no first-mate seat, no allowance reading.
+      // The person's installed OpenCode, signed out, on the free models it
+      // lists; one whose provider trains on prompts takes only work on a public
+      // MIT project (docs/opencode-client.md). Crewmates only. No sign-in, no
+      // key, no first-mate seat, no allowance reading.
       id: OPENCODE_FREE_PROVIDER_ID,
       name: "OpenCode free models",
       // i18n-exempt: a product's own name

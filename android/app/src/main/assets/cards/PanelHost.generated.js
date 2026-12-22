@@ -19447,33 +19447,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const model = input2.model;
     switch (currentLanguage()) {
       case "ar":
-        return `يشغّل Infinitary ‏OpenCode على النماذج المجانية التي لا تُستخدم للتدريب فقط، و${model} ليس منها.`;
+        return `يشغّل Infinitary ‏OpenCode على النماذج المجانية التي راجع شروطها فقط، و${model} ليس منها.`;
       case "de":
-        return `Infinitary führt OpenCode nur auf kostenlosen Modellen aus, die nicht zum Training verwendet werden, und ${model} gehört nicht dazu.`;
+        return `Infinitary führt OpenCode nur auf kostenlosen Modellen aus, deren Bedingungen es geprüft hat, und ${model} gehört nicht dazu.`;
       case "es":
-        return `Infinitary ejecuta OpenCode solo en modelos gratuitos que no se usan para entrenar, y ${model} no es uno de ellos.`;
+        return `Infinitary ejecuta OpenCode solo en modelos gratuitos cuyas condiciones ha revisado, y ${model} no es uno de ellos.`;
       case "fr":
-        return `Infinitary n’exécute OpenCode que sur des modèles gratuits qui ne servent pas à l’entraînement, et ${model} n’en fait pas partie.`;
+        return `Infinitary n’exécute OpenCode que sur des modèles gratuits dont il a vérifié les conditions, et ${model} n’en fait pas partie.`;
       case "ja":
-        return `Infinitary は学習に使われない無料モデルだけで OpenCode を実行します。${model} はその対象ではありません。`;
+        return `Infinitary は利用条件を確認済みの無料モデルだけで OpenCode を実行します。${model} はその対象ではありません。`;
       case "ko":
-        return `Infinitary는 학습에 쓰이지 않는 무료 모델에서만 OpenCode를 실행해요. ${model}은 그중 하나가 아니에요.`;
+        return `Infinitary는 이용 약관을 확인한 무료 모델에서만 OpenCode를 실행해요. ${model}은 그중 하나가 아니에요.`;
       case "pt-BR":
-        return `O Infinitary executa o OpenCode apenas em modelos gratuitos que não são usados para treinamento, e ${model} não é um deles.`;
+        return `O Infinitary executa o OpenCode apenas em modelos gratuitos cujos termos ele verificou, e ${model} não é um deles.`;
       case "ru":
-        return `Infinitary запускает OpenCode только на бесплатных моделях, которые не используются для обучения, и ${model} к ним не относится.`;
+        return `Infinitary запускает OpenCode только на бесплатных моделях, условия которых он проверил, и ${model} к ним не относится.`;
       case "vi":
-        return `Infinitary chỉ chạy OpenCode trên các mô hình miễn phí không được dùng để huấn luyện, và ${model} không thuộc nhóm đó.`;
+        return `Infinitary chỉ chạy OpenCode trên các mô hình miễn phí mà nó đã kiểm tra điều khoản, và ${model} không thuộc nhóm đó.`;
       case "zh-Hans":
-        return `Infinitary 只在不用于训练的免费模型上运行 OpenCode，而 ${model} 不是其中之一。`;
+        return `Infinitary 只在已核对条款的免费模型上运行 OpenCode，而 ${model} 不是其中之一。`;
       case "zh-Hant":
-        return `Infinitary 只在不用於訓練的免費模型上執行 OpenCode，而 ${model} 不是其中之一。`;
+        return `Infinitary 只在已核對條款的免費模型上執行 OpenCode，而 ${model} 不是其中之一。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ŕûñš ÖþéñÇöðé öñ ƒŕéé ɱöðéļš ţĥáţ áŕé ñöţ ûšéð ƒöŕ ţŕáîñîñĝ, áñð ${model} îš ñöţ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý ŕûñš ÖþéñÇöðé öñļý öñ ţĥé ƒŕéé ɱöðéļš ŵĥöšé ţéŕɱš îţ ĥáš çĥéçķéð, áñð ${model} îš ñöţ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary runs OpenCode on free models that are not used for training, and ‬${model}‮ is not one.‬`;
+        return `‮Infinitary runs OpenCode only on the free models whose terms it has checked, and ‬${model}‮ is not one.‬`;
     }
-    return `Infinitary runs OpenCode on free models that are not used for training, and ${model} is not one.`;
+    return `Infinitary runs OpenCode only on the free models whose terms it has checked, and ${model} is not one.`;
   }
   function accountsOpenCodeNotOn(input2) {
     const here = input2.here;

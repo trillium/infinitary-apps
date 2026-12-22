@@ -398,7 +398,7 @@
     <string name="accountsOpenCodeMissing">%1$s 上未安装 OpenCode。请安装 OpenCode 2.5.1 或更高版本，以运行不用于训练的免费模型。</string>
     <string name="accountsOpenCodeNoModel">OpenCode 没有提供 Infinitary 会运行的任何免费模型。</string>
     <string name="accountsOpenCodeNoReader">OpenCode 无法运行读取外部数据的船员，因为它的工具不能限制为只读。</string>
-    <string name="accountsOpenCodeNotAllowed">Infinitary 只在不用于训练的免费模型上运行 OpenCode，而 %1$s 不是其中之一。</string>
+    <string name="accountsOpenCodeNotAllowed">Infinitary 只在已核对条款的免费模型上运行 OpenCode，而 %1$s 不是其中之一。</string>
     <string name="accountsOpenCodeNotOn">%1$s 上尚未开启 OpenCode 免费模型。</string>
     <string name="accountsOpenCodeOtherModel">OpenCode 把这一轮改到了 %1$s。Infinitary 不运行该模型，因此停止了这一轮。</string>
     <string name="accountsOpenCodeStopped">OpenCode 已停止。</string>

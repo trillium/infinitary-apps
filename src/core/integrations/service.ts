@@ -51,7 +51,6 @@ import { IntegrationConnectionNames, type IntegrationRow as Row } from "./connec
 import { checkGrant, commandRevision, reconcileRows, replaceCommand } from "./connectionRows";
 import { saveDeliveredFile } from "./deliveredFile";
 import { eventShown, eventView } from "./eventViews";
-import { undeletableWords } from "./firstmateWithheld";
 import { HELD_ROSTER_WORDS } from "./heldWords";
 import { type AskedCall, confirmAgain, keepAsk, keepConfirm, withRan } from "./keptAsks";
 import { FIRSTMATE_READER } from "./outsideReads";
@@ -74,6 +73,7 @@ import {
   type TaskIntegrations,
 } from "./serviceTypes";
 import type { IntegrationSettings } from "./store";
+import { Withheld } from "./withheld";
 import {
   actionSignature,
   IntegrationYeses,
@@ -147,14 +147,13 @@ export class IntegrationsService {
   private signInPage:
     | { name: string; attempt: string; page: string; again: () => Promise<void> }
     | undefined;
-  /** `withholdFromFirstmateWhile`; until named, the first mate's conversation is one deletion reaches. */
-  private firstmateUndeletable: () => boolean = () => false;
-
+  private readonly withheld: Withheld;
   private readonly yeses: IntegrationYeses;
   private readonly names: IntegrationConnectionNames;
   private readonly keeps: IntegrationPlaceKeeps;
 
   constructor(private readonly options: IntegrationsServiceOptions) {
+    this.withheld = new Withheld(options.training);
     this.yeses = new IntegrationYeses(options.store, options.asks, options.now ?? Date.now);
     this.keeps = new IntegrationPlaceKeeps(options.store, options.now ?? Date.now);
     this.names = new IntegrationConnectionNames(options.bindings, options.store, () => this.rows());
@@ -361,7 +360,7 @@ export class IntegrationsService {
       ...(spec.checkFilter ? { checkFilter: spec.checkFilter } : {}),
       ...(spec.atOnce ? { atOnce: true } : {}),
       ...(row.settings.paused ? { paused: true } : {}),
-      ...(this.withheldFromFirstmate(row) ? { withheldFromFirstmate: true as const } : {}),
+      ...(this.withheld.fromFirstmate(row) ? { withheldFromFirstmate: true as const } : {}),
     };
   }
 
@@ -509,8 +508,8 @@ export class IntegrationsService {
     }
     if (this.isReader(caller) && READER_REFUSED_KINDS.has(row.binding.kind))
       return { text: READER_WORDS.forge, refused: "refused" };
-    if (caller.kind === "firstmate" && this.withheldFromFirstmate(row))
-      return { text: undeletableWords(this.viewOf(row).name), refused: "refused" };
+    const withheld = this.withheld.from(caller, row);
+    if (withheld) return { text: withheld(this.viewOf(row).name), refused: "refused" };
     if (row.settings.paused)
       return {
         text: `${this.viewOf(row).name} is paused. The captain resumes it in Settings → Integrations.`,
@@ -719,8 +718,8 @@ export class IntegrationsService {
           : { kind: "task", taskId };
     const noFile = this.fileRefusal(caller, view.name, spec);
     if (noFile) return done({ kind: "refused", why: noFile });
-    if (caller.kind === "firstmate" && this.withheldFromFirstmate(row))
-      return done({ kind: "refused", why: undeletableWords(view.name) });
+    const withheld = this.withheld.from(caller, row);
+    if (withheld) return done({ kind: "refused", why: withheld(view.name) });
     // A row asked ahead keeps its task yes, for the scope its input still names, and runs nothing.
     if (ask.ahead) {
       if (caller.kind !== "task" || scopeOf(spec, parsed.data).key !== ask.scope?.key)
@@ -1118,11 +1117,21 @@ Do not repeat this call; read ${name} to check what happened first.`
     return this.places();
   }
 
-  /** What one task's crewmate reaches: every integration, under that task's rules. */
+  /**
+   * What one task's crewmate reaches: every integration, under that task's
+   * rules. On a model that trains on prompts it is refused every call
+   * (`Withheld`), and neither its list nor a show names the account a
+   * connection signed in as, which is the captain's own.
+   */
   forTask(taskId: string): TaskIntegrations {
+    const unnamed = <T extends Record<string, unknown>>(entry: T): Omit<T, "account"> | T => {
+      if (!this.withheld.trains(taskId)) return entry;
+      const { account: _account, ...rest } = entry;
+      return rest;
+    };
     return {
-      list: async () => this.roster(),
-      show: async (name) => this.show(name),
+      list: async () => this.roster().map(unnamed),
+      show: async (name) => unnamed(this.show(name)),
       call: (name, action, input, _signal, reason) =>
         this.call({ kind: "task", taskId }, name, action, input, reason),
       ahead: (rows) => this.ahead(taskId, rows),
@@ -1457,8 +1466,8 @@ Do not repeat this call; read ${name} to check what happened first.`
     const fields = row.connection.events?.find((spec) => spec.name === event)?.filters ?? [];
     if (Object.keys(filter ?? {}).some((key) => !fields.some((field) => field.name === key)))
       throw new IntegrationRefusal("This event does not declare that filter.");
-    if (reader.kind === "firstmate" && this.withheldFromFirstmate(row))
-      throw new IntegrationRefusal(undeletableWords(view.name));
+    const withheld = this.withheld.from(reader, row);
+    if (withheld) throw new IntegrationRefusal(withheld(view.name));
     const look = await row.binding.look(row.connection.id, event, cursor, filter);
     const label = row.connection.fence ?? row.binding.fence;
     if (!label) return look;
@@ -1494,23 +1503,13 @@ Do not repeat this call; read ${name} to check what happened first.`
   }
 
   /**
-   * A kind whose words are kept for a while, and must go when due or when
-   * the captain deletes them, never reaches a first mate whose conversation
-   * that delete cannot reach (`withholdFromFirstmateWhile`). A connection's own
-   * fence keeps no days, so it is not withheld.
-   */
-  private withheldFromFirstmate(row: Row): boolean {
-    return row.binding.kept !== undefined && !row.connection.fence && this.firstmateUndeletable();
-  }
-
-  /**
    * Names how to tell whether the first mate's conversation is kept where
    * deleting words from outside cannot reach it (Antigravity keeps its own
    * history): while so, the first mate reads no kind kept for a while,
    * called, asked or by a rule.
    */
   withholdFromFirstmateWhile(undeletable: () => boolean): void {
-    this.firstmateUndeletable = undeletable;
+    this.withheld.firstmateWhile(undeletable);
   }
 
   /** Each fenced kind kept for a while, and for how long (`IntegrationBinding.kept`). */

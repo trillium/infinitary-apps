@@ -87,7 +87,8 @@ export function failedSignInNote(kept: string, page: string): string {
  * copied anywhere. A browser starts in its own empty context; it opens in
  * the kept profile when the captain takes it to sign in, when the captain
  * lets it use a site on its request card, or when its crewmate opens a site whose
- * rule lets tasks use it without asking. There its pages open only the
+ * rule lets tasks use it without asking and runs on a model that does not
+ * train on prompts. There its pages open only the
  * sites it may use and the sign-in pages passed through on the way; any
  * other site opens in an empty context again. Remove signs the site out
  * of the kept profile.
@@ -95,6 +96,8 @@ export function failedSignInNote(kept: string, page: string): string {
 export class SavedSignInGrants {
   /** Browsers held by the captain when Remove ran, reconciled once Return control finishes. */
   private readonly pendingReturn = new WeakSet<Browser>();
+  /** A training task's reopen out of the kept profile still under way, which a later command waits for instead of starting another. */
+  private readonly leaving = new WeakMap<Browser, Promise<unknown>>();
 
   constructor(private readonly core: BrowsersCore) {}
 
@@ -274,10 +277,44 @@ export class SavedSignInGrants {
   }
 
   /**
+   * While the task's crewmate runs on a model that trains on prompts, its
+   * browser keeps only the signed-in sites the captain's own click gave it
+   * (docs/task-browser.md, "Signed-in sites"): one it got by a site's rule,
+   * or carried over from an earlier browser, goes before the crewmate's
+   * command reads anything of the browser (`TaskBrowsers.forTask`), and a
+   * kept page no site left allows reopens out of the kept profile. Its rule
+   * may apply again once the task runs on another model. False while the
+   * browser is still in the kept profile on such a page: the command then
+   * does not run.
+   */
+  async holdTrained(taskId: string, browser: Browser): Promise<boolean> {
+    if (this.core.options.training?.(taskId) !== true) return true;
+    for (const [site, id] of [...browser.saved]) {
+      if (browser.byCaptain?.has(id)) continue;
+      browser.saved.delete(site);
+      for (const tried of browser.automaticTried ?? []) {
+        if (sameSignInSite(tried, site)) browser.automaticTried?.delete(tried);
+      }
+    }
+    // Where the browser is decides, not what this call dropped: at the next
+    // command a reopen whose page could not open is tried again, and one still
+    // under way is waited for.
+    if (!browser.kept) return true;
+    let leaving = this.leaving.get(browser);
+    if (!leaving) {
+      leaving = this.reconcileKept(taskId, browser).finally(() => this.leaving.delete(browser));
+      this.leaving.set(browser, leaving);
+    }
+    await leaving;
+    return !browser.kept || this.keptAllowed(browser);
+  }
+
+  /**
    * Where the crewmate's own open of `url` loads (docs/task-browser.md,
    * "Signed-in sites"): out of the kept profile for a site its task may not
    * use there, into it for one it may - one it was given, or one whose rule
-   * lets tasks use it without asking - and otherwise where it is. The
+   * lets tasks use it without asking, unless its crewmate runs on a model
+   * that trains on prompts - and otherwise where it is. The
    * outcome of a load in the other profile, or nothing to load it here.
    */
   async openIn(
@@ -296,7 +333,11 @@ export class SavedSignInGrants {
       browser.passed = new Set([...(browser.passed ?? []), ...this.viaOf(browser)]);
       return this.move(taskId, browser, true, url);
     }
-    if (browser.saved.size >= SAVED_SIGN_INS_PER_TASK || browser.automaticTried?.has(site)) {
+    if (
+      browser.saved.size >= SAVED_SIGN_INS_PER_TASK ||
+      browser.automaticTried?.has(site) ||
+      this.core.options.training?.(taskId) === true
+    ) {
       return undefined;
     }
     browser.automaticTried ??= new Set();
@@ -384,6 +425,7 @@ export class SavedSignInGrants {
       const via = [...(browser.passed ?? []), pageSite].filter((one) => signInSite(one) !== site);
       const record = store.record(site, { automatic, via });
       browser.saved.set(record.site, record.id);
+      browser.byCaptain = new Set([...(browser.byCaptain ?? []), record.id]);
       return undefined;
     } catch {
       return "Control returned, but the sign-in could not be added to the list. It was not retried.";
@@ -416,6 +458,7 @@ export class SavedSignInGrants {
       const request = browser.request;
       const after = request?.after;
       browser.saved.set(record.site, record.id);
+      browser.byCaptain = new Set([...(browser.byCaptain ?? []), record.id]);
       browser.passed = new Set([...(browser.passed ?? []), ...(record.via ?? [])]);
       browser.control = "crewmate";
       browser.request = undefined;
@@ -429,6 +472,7 @@ export class SavedSignInGrants {
       }
       if (!outcome && !browser.kept) {
         browser.saved.delete(record.site);
+        browser.byCaptain?.delete(record.id);
         browser.control = "waiting";
         browser.request = request;
         return { ok: false, text: `${HERE.This} could not open its kept profile right now.` };
@@ -450,6 +494,14 @@ export class SavedSignInGrants {
       });
       return { ok: true };
     });
+  }
+
+  /** Every open page of the browser is one its remaining sites allow in the kept profile. */
+  private keptAllowed(browser: Browser): boolean {
+    return (
+      browser.saved.size > 0 &&
+      browser.pages.every((entry) => this.allows(browser, addressOf(browser, entry)))
+    );
   }
 
   /** Recompute `passed` from the entries still in `browser.saved`. */
@@ -488,12 +540,9 @@ export class SavedSignInGrants {
     if (browser.control === "captain" || browser.control === "taking") return undefined;
     this.recomputePassed(browser);
     if (!browser.kept) return undefined;
+    if (this.keptAllowed(browser)) return undefined;
     const currentUrl = addressOf(browser, browser.current);
     const keepCurrent = browser.saved.size > 0 && this.allows(browser, currentUrl);
-    const allAllowed =
-      keepCurrent &&
-      browser.pages.every((entry) => this.allows(browser, addressOf(browser, entry)));
-    if (allAllowed) return undefined;
     const before = browser.notices.pageNotes.length;
     await this.move(taskId, browser, keepCurrent, currentUrl);
     return browser.notices.pageNotes.slice(before).at(-1);

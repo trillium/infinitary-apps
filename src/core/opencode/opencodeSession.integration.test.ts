@@ -163,9 +163,11 @@ it("sets and confirms the allowed model on every open, and keeps the run out of 
   expect(events.find((event) => event.type === "assistant_delta")).toMatchObject({ text: "ready" });
 });
 
-it("refuses a model that is not on the no-training list before it starts the program (approved OpenCode plan)", async () => {
-  const { start } = setUp({}, { model: "big-pickle" });
-  await expect(start()).rejects.toThrow(m.accountsOpenCodeNotAllowed({ model: "big-pickle" }));
+it("refuses a model that is not on the list before it starts the program (approved OpenCode plan)", async () => {
+  const { start } = setUp({}, { model: "nemotron-3.5-lightning-free" });
+  await expect(start()).rejects.toThrow(
+    m.accountsOpenCodeNotAllowed({ model: "nemotron-3.5-lightning-free" }),
+  );
 });
 
 it("sends no work when OpenCode does not confirm the model (approved OpenCode plan)", async () => {

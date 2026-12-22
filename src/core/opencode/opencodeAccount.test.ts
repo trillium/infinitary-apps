@@ -47,7 +47,7 @@ it("keeps only the listed models the program offered, checked on the session's s
     signedIn: true,
     offered: [
       { value: "opencode/hy4-flash-free", name: "Hy4 flash Free" },
-      { value: "opencode/big-pickle", name: "Big Pickle" },
+      { value: "opencode/nemotron-3.5-lightning-free", name: "Nemotron 3.5 Lightning Free" },
       { value: "other/mimo-v2.6-flash-free", name: "Someone else's MiMo" },
     ],
   });
@@ -60,6 +60,20 @@ it("keeps only the listed models the program offered, checked on the session's s
   });
   // The scratch folder, with the copied sign-in's database, is gone.
   expect(readdirSync(dir)).toEqual(["offered.json"]);
+});
+
+it("keeps Big Pickle where a build from before the project gate never reads it (docs/saved-data-compatibility.md)", async () => {
+  const { dir, login } = connect({
+    offered: [
+      { value: "opencode/big-pickle", name: "Big Pickle" },
+      { value: "opencode/hy4-flash-free", name: "Hy4 flash Free" },
+    ],
+  });
+  await login();
+  expect(readOffered(dir)?.map((model) => model.id)).toEqual(["hy4-flash-free", "big-pickle"]);
+  // Such a build reads `models` alone and runs whatever it lists on any project.
+  const saved = JSON.parse(readFileSync(join(dir, "offered.json"), "utf8"));
+  expect(saved.models.map((model: { id: string }) => model.id)).toEqual(["hy4-flash-free"]);
 });
 
 it.each(["update", "set"] as const)(
@@ -85,7 +99,9 @@ it("tells a program too old as too old, and leaves no folder behind (approved Op
 it("keeps an offer with no listed model as empty (approved OpenCode plan)", () => {
   const offers = new OpenCodeOffers();
   offers.note("a", [{ id: "opencode/hy4-flash-free", name: "Hy4" }]);
-  offers.note("a", [{ id: "opencode/big-pickle", name: "Big Pickle" }]);
+  offers.note("a", [
+    { id: "opencode/nemotron-3.5-lightning-free", name: "Nemotron 3.5 Lightning Free" },
+  ]);
   expect(offers.models("a")).toEqual([]);
 });
 

@@ -52,7 +52,6 @@ extension PhoneJourney {
 
         try await muteAndOpen()
         try await callElsewhere()
-        try await callWhileReading()
 
         // A request said aloud becomes a message marked as spoken.
         _ = try await home("call-ask", body: "Name it North Harbour")
@@ -60,6 +59,7 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label CONTAINS %@", "Name it North Harbour"), object: message, timeout: 30), .completed, app.debugDescription)
         XCTAssertTrue(message.label.contains("Said on a call"), "The message says it was spoken: \(message.label)")
         picture("call-spoken-message")
+        try await callWhileReading()
 
         // End closes the phone's sound and the voice, and says nothing about it.
         tapOnPhone(app.buttons["call-end"])
@@ -136,7 +136,9 @@ extension PhoneJourney {
     /// FORK-734, the captain's choice "chip" on the review of the receding bars: on an iPhone, a long card read down takes
     /// the message box away with the call's row in it, so the chip stands for the row at the top with the time, Mute and
     /// End, and a short drag back up brings the row back in its place. An iPad keeps its bars, so it takes no step.
-    /// Data: the cards-top-bar part's long decision (`top-bar-card`), which replaces the call's two cards.
+    /// Data: the cards-top-bar part's long decision (`top-bar-card`), which replaces the call's two cards. It is a task's
+    /// card, and a request said with it in front lands in its thread, not the message box's last turn, so this step comes
+    /// after the spoken message's check.
     private func callWhileReading() async throws {
         guard UIDevice.current.userInterfaceIdiom == .phone else { return }
         let fixture = try await home("top-bar-card")

@@ -23,7 +23,7 @@ With the card in front, a screen says how it views it (`cardViewSchema`): `maxim
 `view` is null while no card is in front or the card is not drawn yet, and absent from a screen built before `screen-view`.
 A place is said once the card has rested for 250 ms, so one scroll is one word.
 
-- A window reads its shown card's own scroller and viewers (`useShownCardView`, `useCardViewers`), lent to its screen's report through `shownCardView.ts` from the body's first drawing on the stage.
+- A window reads its shown card's own scroller (`useShownCardView`) and what `CardLayer.tsx` has open over it (`openOverCard`), lent to its screen's report through `shownCardView.ts` from the body's first drawing on the stage; the hook reaches those viewers through `ShownViewers` to follow an ask.
   A file or a sent picture opened from outside the card's body counts through `useOpenOver`.
 - A phone's pane reads its face's scroller and what `CardWebHost` has open (`PhoneCardViewing.swift`).
   A file or a sent picture opened from outside the card's body counts through `phoneOverCard`.

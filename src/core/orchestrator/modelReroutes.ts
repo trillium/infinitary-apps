@@ -4,6 +4,7 @@ import { offeringKey } from "@shared/modelSlots";
 import type { PlacementWait } from "@shared/placement";
 import { levelDefaultReasoning } from "@shared/routingPolicy";
 import type { ComputerPool, ServedPool } from "../routing/computerPool";
+import type { RouteResult } from "../routing/router";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
 import { briefCarriesPictures } from "./crewBrief";

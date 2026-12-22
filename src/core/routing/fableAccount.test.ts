@@ -430,7 +430,7 @@ describe("a computer that runs work keeps to the Fable login", () => {
     };
     const decisions = { recordAccount: () => 0, latestRouting: () => undefined };
     const selectors = new AccountSelectors({
-      home: claudeSelector({ readings: () => [], holder: () => PLANS }),
+      home: () => null,
       said: (deviceId) => said[deviceId] ?? null,
       projectOf: () => null,
       decisions,

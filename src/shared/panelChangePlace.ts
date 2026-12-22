@@ -90,6 +90,7 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "crew-simple-only": "shared",
   "model-use-when": "shared",
   "account-use-when": "shared",
+  "fable-account": "shared",
   "new-opens-cards": "window",
   "choice-leaves-at-once": "window",
   "card-back": "window",

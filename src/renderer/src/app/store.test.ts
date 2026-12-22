@@ -354,7 +354,7 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
     ]) {
       useShellStore.setState({ records: [], cardIndex: 0 });
       for (const id of order) state().openPastCard(id);
-      state().openCardFromConversation("second", "first");
+      state().openCardFromConversation("second", true, "first");
       expect(shown()).toBe("past:second");
       state().closeRecord();
       expect(shown()).toBe("past:first");

@@ -3,21 +3,23 @@
 - Status: kept (compared with upstream main a5f3b9c006)
 - Commits: none yet
 - Upstream change: none
-- Present in the tree: `.github/workflows/ci.yml` `release-notes/changes/ci-pull-request-only.json`
+- Present in the tree: `.github/workflows/ci.yml` `tests/unit-repeats-workflow.test.ts` `release-notes/changes/ci-pull-request-only.json`
 
 ## What
 
-When the repository variable `CI_PULL_REQUEST_ONLY` is `true`, a push of an `inf/**` or `fm/task-*` branch starts none of `ci.yml`'s jobs, so a change whose pull request opens runs the branch check once, from the pull request. Unset, or any other value, keeps upstream's behavior. A manual request is unaffected.
-
-The edit to `ci.yml` is one clause on the six jobs a push starts.
+When the repository variable `CI_PULL_REQUEST_ONLY` is `true`, a push of an `inf/**` or `fm/task-*` branch starts only `journeys-list` and the journeys it lists; the code checks, the tests a change reaches, the browser tests and the build skip, and the pull request runs them once. Unset, or any other value, keeps upstream's behavior. A manual request is unaffected. The variable is set on the fork's repository.
 
 ## Why
 
-A push runs under `refs/heads/...` and its pull request under `refs/pull/N/merge`, so the concurrency group `ci-${{ github.ref }}` never matched and each version ran twice. The pull request's run is the one the host reads for a merge, since it keeps only `pull_request` runs.
+A push runs under `refs/heads/...` and its pull request under `refs/pull/N/merge`, so the concurrency group `ci-${{ github.ref }}` never matched and each version ran twice. The host keeps only `pull_request` check runs for a merge, so the pull request's run is the one kept.
 
-## What it gives up
+`journeys-list`, the journeys and the "Journeys the change requests" status exist only in the push run and no pull request run has them; that status is the push run's one path into the merge reading, so the captain chose to keep that job on a push.
 
-The journeys list, its journeys and the hold status "Journeys the change requests" come only from the push run (a pull request's run has no journeys-list job). With the variable on, a branch gets none of them from its pull request.
+## For the merge
+
+The edit is one clause on five upstream `if:` lines (`code-checks`, `reached-tests`, `browser-tests`, `reached-tests-parts`, `build`) plus a comment above the `push:` trigger. A merge of upstream that rewrites those lines must keep the clause; `tests/unit-repeats-workflow.test.ts` evaluates the jobs' conditions for a push with the variable on and fails when it is lost.
+
+A branch read before its pull request opens shows the push run's skipped jobs, which the host reads as finished and not blocking.
 
 ## Where it lives
 

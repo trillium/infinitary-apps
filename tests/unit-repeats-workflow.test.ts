@@ -50,11 +50,11 @@ describe("PR CI leaves edited-unit rounds to local proof", () => {
   });
 
   // The fork's own variable CI_PULL_REQUEST_ONLY leaves a task branch's check
-  // to its pull request, so each version runs ci once, not once for the push
-  // and once for the pull request.
-  it("starts no job on a push when CI_PULL_REQUEST_ONLY is true, and the pull request's jobs as before", () => {
+  // to its pull request; a push keeps only the journeys list, which no pull
+  // request run has and whose status the merge reading needs.
+  it("starts only the journeys list on a push when CI_PULL_REQUEST_ONLY is true, and the pull request's jobs as before", () => {
     const only = { CI_PULL_REQUEST_ONLY: "true" };
-    expect(selected("push", false, only)).toEqual([]);
+    expect(selected("push", false, only)).toEqual(["journeys-list"]);
     expect(selected("pull_request", false, only)).toEqual(selected("pull_request", false));
     expect(selected("push", false)).toContain("code-checks");
   });

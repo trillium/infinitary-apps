@@ -156921,6 +156921,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Resume`;
   }
+  function settingsConnectorStatus() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéţ þŕöĝŕáɱš ŕéáð ţĥé ƒîŕšţ ɱáţé'š šţáţûš ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let programs read the first mate's status‬`;
+    }
+    return `Let programs read the first mate's status`;
+  }
+  function settingsConnectorStatusNote() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å çöññéçţéð þŕöĝŕáɱ ţĥáţ ɱáý ŕéáð ýöûŕ çáŕðš çáñ ášķ ţĥé ƒîŕšţ ɱáţé'š šţáţé, ɱöðéļ, çöñţéẋţ šîžé áñð ļášţ éŕŕöŕ îñ öñé çáļļ, ŵîţĥöûţ öþéñîñĝ Îñƒîñîţáŕý'š ðáţáƀášé öŕ ļöĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A connected program that may read your cards can ask the first mate's state, model, context size and last error in one call, without opening Infinitary's database or logs.‬`;
+    }
+    return `A connected program that may read your cards can ask the first mate's state, model, context size and last error in one call, without opening Infinitary's database or logs.`;
+  }
   function settingsConnectorTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -284017,6 +284035,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorRefused,
     settingsConnectorRemove,
     settingsConnectorResume,
+    settingsConnectorStatus,
+    settingsConnectorStatusNote,
     settingsConnectorTitle,
     settingsConnectorWaiting,
     settingsConnectorZoom,
@@ -291678,6 +291698,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorRefused": [],
     "settingsConnectorRemove": [],
     "settingsConnectorResume": [],
+    "settingsConnectorStatus": [],
+    "settingsConnectorStatusNote": [],
     "settingsConnectorTitle": [],
     "settingsConnectorWaiting": [],
     "settingsConnectorZoom": [],
@@ -305782,6 +305804,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
     "connector-zoom": [
+      "consent",
+      "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
+    ],
+    "connector-status": [
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],

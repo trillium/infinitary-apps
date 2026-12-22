@@ -48,7 +48,7 @@ describe("plainProblem", () => {
       ["openai (429): rate_limit_exceeded", "the provider asked to slow down - try again shortly"],
       [
         "400: This model's maximum context length is 128000 tokens",
-        "the conversation grew too long for the model - try again",
+        "the conversation grew too long for the model - the app tries again on its own",
       ],
       ["Connection error.", "could not reach the provider - try again"],
       [
@@ -329,16 +329,25 @@ describe("a crewmate's refused request", () => {
     );
   });
 
-  it("says a crewmate's full conversation goes on in a new one, and leaves the first mate's own line as it was", () => {
+  it("says a crewmate's full conversation goes on in a new one, and that the app tries the first mate's words again", () => {
     // A user report: a crewmate's fresh conversation overflowed too, and the
-    // stall card told the captain to try again in the full one. The first
-    // mate keeps its full conversation after a second overflow
-    // (docs/firstmate-runaway-hardening.md, "Conversation length").
+    // stall card told the captain to try again in the full one. FORK-1159:
+    // the first mate's line asked the captain to try again, which the app
+    // already does (docs/firstmate-runaway-hardening.md, "Conversation length").
     const overflow = "This request exceeds the context window. Shorten it before trying again.";
     expect(crewProblem(overflow)).toBe(
       "the conversation grew too long for the model - it goes on in a new conversation",
     );
-    expect(plainProblem(overflow)).toBe("the conversation grew too long for the model - try again");
+    expect(plainProblem(overflow)).toBe(
+      "the conversation grew too long for the model - the app tries again on its own",
+    );
+    // Gemini's words, which no rule names, typed by the session as the limit.
+    const gemini =
+      "The input token count (1196265) exceeds the maximum number of tokens allowed (1048575)";
+    expect(plainProblem(gemini)).toBe("something went wrong - try again");
+    expect(plainProblem(gemini, { contextOverflow: true })).toBe(
+      "the conversation grew too long for the model - the app tries again on its own",
+    );
   });
 
   // Issue #703: the Codex client's answer that the model is not available to
@@ -373,7 +382,9 @@ describe("a crewmate's refused request", () => {
     expect(crewProblem(tooBig)).toBe(
       "the conversation grew too long for the model - it goes on in a new conversation",
     );
-    expect(plainProblem(tooBig)).toBe("the conversation grew too long for the model - try again");
+    expect(plainProblem(tooBig)).toBe(
+      "the conversation grew too long for the model - the app tries again on its own",
+    );
   });
 
   it("compares the same refusal's words without its per-response request id", () => {

@@ -664,6 +664,38 @@ describe("INF-1712: a context carries what changed, and a fold reads open work b
     expect(await turn(fixture, "and now?")).not.toHaveProperty("directions");
   });
 
+  // FORK-1089: after a summary the fold's complete context went out, then
+  // the captain's message steered in before it was read went out complete
+  // too, and the next request held two copies of every saved section.
+  it("steers the captain's message sent before the fold's recovery is read as changes only", async () => {
+    const fixture = setup({
+      seedTasks: [{ id: "t1", title: "Steady the meter", status: "running" }],
+    });
+    const { agent, session } = fixture;
+    await fixture.repos.setup({ kind: "adopt", path: process.cwd() });
+    await turn(fixture, "hello");
+    session.holdSteers();
+    await agent.converse("keep going");
+    session.emit({ type: "context_compacted", turn: "goes-on" });
+    await tick();
+    const recovery = decodeContext(session.steers.at(-1) as string);
+    expect(recovery.delivery).toBe(DELIVERY_COMPLETE);
+    expect(recovery).toHaveProperty("repos");
+    await agent.converse("and one more thing");
+    await tick();
+    const captain = decodeContext(session.steers.at(-1) as string);
+    expect(captain.delivery).toBe(DELIVERY_CHANGES);
+    expect(captain).not.toHaveProperty("repos");
+    expect(captain).not.toHaveProperty("crew");
+    session.readSteers();
+    session.emitTurnEnd("Read it back.");
+    session.resolveNextPrompt();
+    await tick();
+    const next = await turn(fixture, "anything new?");
+    expect(next.delivery).toBe(DELIVERY_CHANGES);
+    expect(next).not.toHaveProperty("repos");
+  });
+
   // A fold after the turn's last request, its input read, is the turn's
   // end: a steer then would start a model request of its own (the 48k
   // custom model journey), so the recovery waits for the next input.

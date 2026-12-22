@@ -1,4 +1,4 @@
-# CodeRabbit's review status messages are off on the fork
+# A CodeRabbit review_status setting that does not stop its stars note
 
 - Status: kept (compared with upstream main; upstream has no CodeRabbit configuration file)
 - Commits: `aa05f8ed0`
@@ -10,7 +10,7 @@ The repository's `.coderabbit.yaml` sets `reviews.review_status` to `false`, whi
 
 ## Why
 
-The fork is a personal project with fewer than 10 stars, so CodeRabbit's stars rule skips it and posts that note on every pull request, waking crewmates to read it. The intended fix is to remove the fork from the CodeRabbit GitHub App's repository access, an account-level change the captain has to approve; it has not run yet.
+The fork is a personal project with fewer than 10 stars, so CodeRabbit's stars rule skips it and posts that note on every pull request, waking crewmates to read it. The stars note stops only outside the repository: the fork is removed from the CodeRabbit GitHub App's repository access, an account-level change the captain approves.
 
 ## Where it lives
 

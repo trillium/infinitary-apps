@@ -303,7 +303,6 @@ describe("the key on a window", () => {
     const served = windowWith(true);
     served.follow(async () => ({ ran: true, message: "Done" }));
     await vi.waitFor(() => expect(existsSync(served.folder)).toBe(true));
-    writeRequest(REQUEST);
     const other = windowWith(false, join(dir, "another-infinitary"));
     // Another Infinitary of this user made this one and answers in it.
     await initializeCommunicationDir(other.folder);

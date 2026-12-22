@@ -1,4 +1,4 @@
-import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { HomeCopyOptions } from "@core/update/homeCopyFollow";
 import {
@@ -20,6 +20,24 @@ export function bundleOf(executable: string): string | undefined {
 }
 
 /**
+ * The setting that switches the route off, on by default (the fork's standing
+ * direction on features): `INFINITARY_FOLLOW_HOME_COPY=off`, or a file named
+ * `follow-home-copy-off` in this app's data folder, which the first mate can write.
+ */
+export function followHomeCopyOff(
+  env: Readonly<Record<string, string | undefined>>,
+  dataDir: string,
+): boolean {
+  const value = settingFrom(env, "FOLLOW_HOME_COPY")?.trim().toLowerCase();
+  return (
+    value === "off" ||
+    value === "0" ||
+    value === "false" ||
+    existsSync(join(dataDir, "follow-home-copy-off"))
+  );
+}
+
+/**
  * How a fork build open as a view follows its home from the home's own copy:
  * a packaged Mac copy whose updates are off (docs/view.md, "A fork build
  * follows the home's own copy"). Never a copy whose updates are on, which
@@ -35,6 +53,7 @@ export function homeCopyFor(input: {
   quit: () => void;
 }): ViewHomeCopy | undefined {
   const { env, packaged, dataDir } = input;
+  if (followHomeCopyOff(env, dataDir)) return undefined;
   if (!packaged) return standIn(env, dataDir);
   if (!input.updatesOff || input.platform !== "darwin") return undefined;
   return {

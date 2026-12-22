@@ -1094,7 +1094,9 @@ export class DevicePairing implements PairedDevices {
    * code is spent by `/pair` alone. With no code, a computer that runs work
    * already on the list gets it to update itself (docs/devices.md,
    * "Updating over the connection"): null when the key its TLS socket showed
-   * is that computer's.
+   * is that computer's. Asked as a view (`view`), the key of a computer that
+   * controls this one opens it instead (docs/view.md, "A fork build follows
+   * the home's own copy").
    */
   opened(body: unknown, on?: IncomingMessage): FetchAppRefusal | null {
     const request = fetchAppRequestSchema.safeParse(body);

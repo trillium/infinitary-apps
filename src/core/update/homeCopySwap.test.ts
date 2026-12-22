@@ -1,12 +1,15 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { startSwap } from "./homeCopyMac";
 
 // FORK-159's part view-follows-home: the app is replaced only once it has quit, by renaming,
 // never by copying onto a running bundle (docs/rebuild.md, "Switching between two builds").
+
+// Integration budget (docs/test-cohorts.md): each test starts a shell and a process and waits 1.5 s.
+vi.setConfig({ testTimeout: 15_000 });
 
 /** A folder holding the running bundle, the staged one and a stand-in `open` that records what it opened. */
 function folder() {
@@ -27,25 +30,31 @@ function folder() {
   return { dir, bundle, staged, previous, opened, opener };
 }
 
-async function waitFor(path: string): Promise<string> {
-  for (let tries = 0; tries < 100; tries++) {
-    if (existsSync(path)) return readFileSync(path, "utf8");
-    await new Promise((resolve) => setTimeout(resolve, 50));
-  }
-  throw new Error("The swap never opened the app.");
-}
+const read = (path: string) => readFileSync(path, "utf8");
 
 describe("the swap that replaces this app", () => {
   it("waits for the app to quit, keeps the replaced bundle and opens the new one in its place", async () => {
     const f = folder();
-    // A process standing for the app, which the swap must wait for.
-    const app = execFileSync("/bin/sh", ["-c", "sleep 1 & echo $!"], { encoding: "utf8" }).trim();
-    startSwap({ bundle: f.bundle, staged: f.staged, previous: f.previous }, Number(app), f.opener);
-    // Still running: nothing moved.
-    expect(readFileSync(join(f.bundle, "version"), "utf8")).toBe("old");
-    expect(await waitFor(f.opened)).toBe("new");
-    expect(readFileSync(join(f.bundle, "version"), "utf8")).toBe("new");
-    expect(readFileSync(join(f.previous, "version"), "utf8")).toBe("old");
+    // A process standing for the app, which the swap must wait for. Its output goes nowhere,
+    // so nothing here waits on it.
+    const app = spawn("/bin/sleep", ["30"], { stdio: "ignore" });
+    try {
+      startSwap(
+        { bundle: f.bundle, staged: f.staged, previous: f.previous },
+        app.pid as number,
+        f.opener,
+      );
+      // The swap has had time to run its first check, and the app is still running: nothing moved.
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      expect(read(join(f.bundle, "version"))).toBe("old");
+      expect(existsSync(f.opened)).toBe(false);
+    } finally {
+      app.kill();
+    }
+    await vi.waitFor(() => expect(existsSync(f.opened)).toBe(true), { timeout: 10_000 });
+    expect(read(f.opened)).toBe("new");
+    expect(read(join(f.bundle, "version"))).toBe("new");
+    expect(read(join(f.previous, "version"))).toBe("old");
     expect(existsSync(f.staged)).toBe(false);
   });
 
@@ -54,7 +63,8 @@ describe("the swap that replaces this app", () => {
     // A staged bundle that is gone, as a copy the person removed would be.
     execFileSync("/bin/rm", ["-rf", f.staged]);
     startSwap({ bundle: f.bundle, staged: f.staged, previous: f.previous }, 2 ** 22, f.opener);
-    expect(await waitFor(f.opened)).toBe("old");
-    expect(readFileSync(join(f.bundle, "version"), "utf8")).toBe("old");
+    await vi.waitFor(() => expect(existsSync(f.opened)).toBe(true), { timeout: 10_000 });
+    expect(read(f.opened)).toBe("old");
+    expect(read(join(f.bundle, "version"))).toBe("old");
   });
 });

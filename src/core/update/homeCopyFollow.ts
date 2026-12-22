@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { AppFollowResult } from "@shared/appFollow";
 import * as m from "@shared/i18n/messages.generated.ts";
@@ -49,6 +49,19 @@ export type HomeCopyOptions = {
 };
 
 const FOLDER = "followed-copy";
+/** Where the replaced bundles are kept, and a marker per version the swap was started for. */
+const KEPT = "previous";
+const TRIED = "tried";
+
+const safe = (text: string) => text.replace(/[^\w.+-]/g, "_");
+
+/** Removes every unpacked copy under `root` but `keep`; the replaced bundles and markers stay. */
+function clearCopies(root: string, keep?: string): void {
+  if (!existsSync(root)) return;
+  for (const name of readdirSync(root))
+    if (name !== KEPT && name !== TRIED && name !== keep)
+      rmSync(join(root, name), { recursive: true, force: true });
+}
 
 /** The staged `.app` in a folder the home's archive was unpacked into. */
 function stagedBundle(folder: string): string | undefined {
@@ -74,6 +87,12 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
     if (!options.replaceable(bundle))
       return cannotFollow("installation", m.updateHomeCopyNotWritable({ folder: dirname(bundle) }));
     if (busy) return { ok: false, failed: m.updateAlreadyInstalling() };
+    // The swap for this version was started and this copy is still older: it did not take.
+    if (
+      existsSync(join(root, TRIED, safe(version))) &&
+      (await options.versionOf(bundle)) !== version
+    )
+      return { ok: false, failed: m.updateHomeCopyNotSwapped({ version }), final: true };
     // A copy already unpacked and checked is ready again with nothing fetched.
     if (followed?.version === version && existsSync(followed.staged)) return { ok: true };
     followed = undefined;
@@ -81,46 +100,63 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
     const controller = new AbortController();
     fetching = controller;
     try {
-      const folder = join(root, version);
-      rmSync(folder, { recursive: true, force: true });
+      const folder = join(root, safe(version));
+      clearCopies(root);
       mkdirSync(folder, { recursive: true });
+      // A copy that is not taken is not kept: 1.3 GB each, and never installed.
+      let kept = false;
       try {
-        await options.fetch(folder, controller.signal);
-      } catch (caught) {
-        const refused = (caught as { refused?: unknown }).refused;
-        // A home that will not send itself, or from before a view could ask, is said as it is.
-        if (typeof refused === "string")
-          return cannotFollow("installation", (caught as Error).message);
-        return { ok: false, failed: m.updateHomeCopyNotWhole() };
+        return await check(folder, bundle, version, controller.signal, () => (kept = true));
+      } finally {
+        if (!kept) clearCopies(root);
       }
-      const staged = stagedBundle(folder);
-      if (!staged) return { ok: false, failed: m.updateHomeCopyNotWhole() };
-      const [own, theirs, found] = await Promise.all([
-        options.signing(bundle),
-        options.signing(staged),
-        options.versionOf(staged),
-      ]);
-      if (!theirs.whole) return { ok: false, failed: m.updateHomeCopyNotWhole(), final: true };
-      if (!own.identity || !theirs.identity)
-        return { ok: false, failed: m.updateHomeCopyNoIdentity(), final: true };
-      if (own.identity !== theirs.identity)
-        return {
-          ok: false,
-          failed: m.updateHomeCopyOtherIdentity({ theirs: theirs.identity, mine: own.identity }),
-          final: true,
-        };
-      if (found !== version)
-        return {
-          ok: false,
-          failed: m.updateHomeCopyOtherVersion({ found, wanted: version }),
-          final: true,
-        };
-      followed = { version, staged };
-      return { ok: true };
     } finally {
       busy = false;
       if (fetching === controller) fetching = undefined;
     }
+  };
+
+  const check = async (
+    folder: string,
+    bundle: string,
+    version: string,
+    signal: AbortSignal,
+    keep: () => void,
+  ): Promise<AppFollowResult> => {
+    try {
+      await options.fetch(folder, signal);
+    } catch (caught) {
+      const refused = (caught as { refused?: unknown }).refused;
+      // A home that will not send itself, or from before a view could ask, is said as it is.
+      if (typeof refused === "string")
+        return cannotFollow("installation", (caught as Error).message);
+      return { ok: false, failed: m.updateHomeCopyNotWhole() };
+    }
+    const staged = stagedBundle(folder);
+    if (!staged) return { ok: false, failed: m.updateHomeCopyNotWhole() };
+    const [own, theirs, found] = await Promise.all([
+      options.signing(bundle),
+      options.signing(staged),
+      options.versionOf(staged),
+    ]);
+    if (!theirs.whole) return { ok: false, failed: m.updateHomeCopyNotWhole(), final: true };
+    if (!own.identity || !theirs.identity)
+      return { ok: false, failed: m.updateHomeCopyNoIdentity(), final: true };
+    if (own.identity !== theirs.identity)
+      return {
+        ok: false,
+        failed: m.updateHomeCopyOtherIdentity({ theirs: theirs.identity, mine: own.identity }),
+        final: true,
+      };
+    if (found !== version)
+      return {
+        ok: false,
+        failed: m.updateHomeCopyOtherVersion({ found, wanted: version }),
+        final: true,
+      };
+    followed = { version, staged };
+    keep();
+    return { ok: true };
   };
 
   const installFollowed = async (
@@ -146,10 +182,13 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
       try {
         const previous = join(
           root,
-          "previous",
-          `${(await options.versionOf(bundle).catch(() => "app")).replace(/[^\w.+-]/g, "_")}-${(options.now ?? Date.now)()}.app`,
+          KEPT,
+          `${safe(await options.versionOf(bundle).catch(() => "app"))}-${(options.now ?? Date.now)()}.app`,
         );
         mkdirSync(dirname(previous), { recursive: true });
+        // Written before the app quits, so a swap that did not take is known when it opens again.
+        mkdirSync(join(root, TRIED), { recursive: true });
+        writeFileSync(join(root, TRIED, safe(version)), "");
         options.swap({ bundle, staged: wanted.staged, previous });
       } catch {
         options.saving.release();
@@ -169,6 +208,7 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
     unfollow: () => {
       fetching?.abort();
       followed = undefined;
+      if (!busy) clearCopies(root);
       base.unfollow?.();
     },
   };

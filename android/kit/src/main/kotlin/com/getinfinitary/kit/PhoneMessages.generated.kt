@@ -9077,6 +9077,7 @@ object PhoneMessages {
     fun `updateDownloadUnreachable`(): String = PhoneWords.format("updateDownloadUnreachable", listOf())
     fun `updateHomeCopyNoIdentity`(): String = PhoneWords.format("updateHomeCopyNoIdentity", listOf())
     fun `updateHomeCopyNoStart`(): String = PhoneWords.format("updateHomeCopyNoStart", listOf())
+    fun `updateHomeCopyNotSwapped`(`version`: String): String = PhoneWords.format("updateHomeCopyNotSwapped", listOf(`version`))
     fun `updateHomeCopyNotWhole`(): String = PhoneWords.format("updateHomeCopyNotWhole", listOf())
     fun `updateHomeCopyNotWritable`(`folder`: String): String = PhoneWords.format("updateHomeCopyNotWritable", listOf(`folder`))
     fun `updateHomeCopyOlderHome`(): String = PhoneWords.format("updateHomeCopyOlderHome", listOf())

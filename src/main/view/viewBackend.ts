@@ -43,7 +43,7 @@ import {
 import { AppFollowsHome } from "@core/update/appFollowsHome";
 import { followHomeCopy, type HomeCopyOptions } from "@core/update/homeCopyFollow";
 import type { UpdateChecker } from "@core/update/updateChecker";
-import { type CrewWorkForUpdate, createUpdateSaving } from "@core/update/updateWork";
+import { createUpdateSaving } from "@core/update/updateWork";
 import {
   APP_FETCH_AS_VIEW,
   APP_FOLLOW_HOME_FIRST,
@@ -311,8 +311,7 @@ export type ViewBackendOptions = {
    * copy (docs/view.md, "A fork build follows the home's own copy"); absent,
    * `updates` follows alone.
    */
-  homeCopy?: Omit<HomeCopyOptions, "fetch" | "saving"> &
-    Partial<Pick<HomeCopyOptions, "fetch">> & { work?: CrewWorkForUpdate };
+  homeCopy?: Omit<HomeCopyOptions, "fetch" | "saving"> & Partial<Pick<HomeCopyOptions, "fetch">>;
   /**
    * Opens a page in this computer's browser: one the first mate would have
    * opened there (`inf:app:open-page`). Absent, such a page is not opened.
@@ -615,7 +614,7 @@ export class ViewBackend {
       updates: options.homeCopy
         ? followHomeCopy(options.updates, {
             ...options.homeCopy,
-            saving: createUpdateSaving(options.homeCopy.work),
+            saving: createUpdateSaving(undefined),
             fetch: async (into, signal) => {
               // A home from before `app-fetch-as-view` refuses the request's field.
               if (

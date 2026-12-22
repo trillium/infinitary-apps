@@ -1,4 +1,4 @@
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import type { UpdateStatus } from "@shared/update";
@@ -13,7 +13,12 @@ import { createUpdateSaving } from "./updateWork";
 // identity as the running copy", and "A signature mismatch refuses and reports failed".
 
 const HOME_VERSION = "0.8.20-alpha.21";
-const MINE = "Authority=Infinitary Local Signing";
+const MINE =
+  'identifier "com.getinfinitary.infinitary.dev" and certificate leaf = H"fcc600c2b387a6bef455687b68d4c39dc3a9143c"';
+
+// Another Mac's certificate of the same name: the requirement differs by the leaf hash only.
+const OTHER_MAC =
+  'identifier "com.getinfinitary.infinitary.dev" and certificate leaf = H"0123456789abcdef0123456789abcdef01234567"';
 
 const status: UpdateStatus = {
   currentVersion: "0.8.14-alpha.113-1",
@@ -103,12 +108,12 @@ describe("a fork build following its home's own copy", () => {
   });
 
   it("refuses a copy signed by another identity as failed, with its words, and fetches nothing twice", async () => {
-    const r = route({ staged: { identity: "Authority=Developer ID Application: Someone" } });
+    const r = route({ staged: { identity: OTHER_MAC } });
     expect(await r.checker.follow?.(HOME_VERSION)).toEqual({
       ok: false,
       final: true,
       failed: m.updateHomeCopyOtherIdentity({
-        theirs: "Authority=Developer ID Application: Someone",
+        theirs: OTHER_MAC,
         mine: MINE,
       }),
     });
@@ -176,5 +181,24 @@ describe("a fork build following its home's own copy", () => {
     expect(await r.checker.follow?.(HOME_VERSION)).toEqual({ ok: true });
     expect(r.fetch).toHaveBeenCalledTimes(1);
     expect(await r.checker.installFollowed?.(HOME_VERSION, () => true)).toEqual({ ok: true });
+  });
+
+  it("removes a copy it refused, so no 1.3 GB copy that is never installed stays on disk", async () => {
+    const r = route({ staged: { identity: OTHER_MAC } });
+    await r.checker.follow?.(HOME_VERSION);
+    expect(existsSync(join(r.dir, "data", "followed-copy", HOME_VERSION))).toBe(false);
+  });
+
+  it("stops trying a version whose swap was started and left this app the older one", async () => {
+    const r = route();
+    await r.checker.follow?.(HOME_VERSION);
+    await r.checker.installFollowed?.(HOME_VERSION, () => true);
+    // The app opened again as the same older version: the rename did not take.
+    expect(await r.checker.follow?.(HOME_VERSION)).toEqual({
+      ok: false,
+      final: true,
+      failed: m.updateHomeCopyNotSwapped({ version: HOME_VERSION }),
+    });
+    expect(r.fetch).toHaveBeenCalledTimes(1);
   });
 });

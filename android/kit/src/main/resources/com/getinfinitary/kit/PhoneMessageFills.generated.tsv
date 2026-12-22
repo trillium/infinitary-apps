@@ -9071,6 +9071,7 @@ updateDownloadStopped
 updateDownloadUnreachable		
 updateHomeCopyNoIdentity		
 updateHomeCopyNoStart		
+updateHomeCopyNotSwapped	version	
 updateHomeCopyNotWhole		
 updateHomeCopyNotWritable	folder	
 updateHomeCopyOlderHome		

@@ -9077,6 +9077,7 @@ public enum PhoneMessages {
     public static func `updateDownloadUnreachable`() -> String { PhoneWords.format("updateDownloadUnreachable", []) }
     public static func `updateHomeCopyNoIdentity`() -> String { PhoneWords.format("updateHomeCopyNoIdentity", []) }
     public static func `updateHomeCopyNoStart`() -> String { PhoneWords.format("updateHomeCopyNoStart", []) }
+    public static func `updateHomeCopyNotSwapped`(`version`: String) -> String { PhoneWords.format("updateHomeCopyNotSwapped", [`version`]) }
     public static func `updateHomeCopyNotWhole`() -> String { PhoneWords.format("updateHomeCopyNotWhole", []) }
     public static func `updateHomeCopyNotWritable`(`folder`: String) -> String { PhoneWords.format("updateHomeCopyNotWritable", [`folder`]) }
     public static func `updateHomeCopyOlderHome`() -> String { PhoneWords.format("updateHomeCopyOlderHome", []) }
@@ -18346,6 +18347,7 @@ extension PhoneWords {
         "updateDownloadUnreachable": [],
         "updateHomeCopyNoIdentity": [],
         "updateHomeCopyNoStart": [],
+        "updateHomeCopyNotSwapped": ["version"],
         "updateHomeCopyNotWhole": [],
         "updateHomeCopyNotWritable": ["folder"],
         "updateHomeCopyOlderHome": [],

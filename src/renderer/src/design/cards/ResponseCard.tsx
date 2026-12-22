@@ -117,8 +117,9 @@ export type ResponseCardProps = {
    */
   pointAt?: React.ReactNode;
   /**
-   * The card's Read aloud, after Point at in the head's corner (design skill
-   * `components/cards/ResponseCard.prompt.md`, "Read aloud").
+   * The card's Read aloud, after the card menu in the head's corner (design skill
+   * `components/cards/ResponseCard.prompt.md`, "A reading strip"); after
+   * Point at at the head's top right where the head draws no corner.
    */
   readAloud?: React.ReactNode;
   children?: React.ReactNode;
@@ -496,17 +497,7 @@ export function ResponseCard({
                 )}
               </div>
               {corner ? (
-                <CardCorner
-                  buttonRef={closeRef}
-                  lead={
-                    pointAt || readAloud ? (
-                      <>
-                        {pointAt}
-                        {readAloud}
-                      </>
-                    ) : undefined
-                  }
-                />
+                <CardCorner buttonRef={closeRef} lead={pointAt} afterMenu={readAloud} />
               ) : (
                 (pointAt || readAloud) && (
                   <span

@@ -762,7 +762,7 @@ Task records, panels, Settings pages and the conversation are not in it, and the
 The words a card shows are found from the keyboard, as a browser finds words in its page (the captain: "cmd + f search functionality within cards").
 One finding runs at a time, in whichever entry the stage shows: a card, a past card, the conversation, or a task's record or Crewmate tab.
 
-- ⌘F, or Find in this card, the first row of the head's ⋯ menu between Point at and Maximize, opens a find field in the head in place of the meta line, the task's key and the model chip (`CardFindField.tsx`).
+- ⌘F, or Find in this card, the first row of the head's ⋯ menu after Point at and before Read aloud and Maximize, opens a find field in the head in place of the meta line, the task's key and the model chip (`CardFindField.tsx`).
   Nothing under the head moves, except where a head's line has less than the field's room beside its chips or a record's status pill (`FIND_FIELD_ROOM`), as beside the conversation's heading and pills, or a task record's or Crewmate tab's status pill, at a phone's width: there the field takes a line of its own under them, as wide as the whole head, under the corner's buttons too.
   Focus goes into the field with its words selected; ⌘F while it is open selects them again.
 - Matching starts as the person types and ignores case, accents and curly quotes, reads a Greek final sigma (ς) as σ, since a capital Σ alone lowercases to σ, and reads a run of spaces, in the words and in what was typed, as the one space a page draws (`findMatches` in `src/shared/cardFind.ts`); the field counts "2 of 7" in reading order, title, body, facts strip and thread, or says there are no matches.

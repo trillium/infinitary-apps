@@ -149,17 +149,21 @@ function useOptionHeld(): [boolean, (event: { altKey: boolean }) => void] {
 /**
  * The only card corner: Point at on a card whose field shows (`lead`), the
  * card's ⋯ menu where it holds Find in this card or a row of the card's own,
- * maximize, then a minus that never ends work. With ⌥ held the minus puts
- * every card aside, and its label says so (INF-4002).
+ * Read aloud while it is on (`afterMenu`), maximize, then a minus that never
+ * ends work. With ⌥ held the minus puts every card aside, and its label says
+ * so (INF-4002).
  */
 export function CardCorner({
   buttonRef,
   lead,
+  afterMenu,
   style,
 }: {
   buttonRef?: React.Ref<HTMLButtonElement> | undefined;
-  /** What comes first, before the menu: the card's Point at (INF-9039), then its Read aloud. */
+  /** What comes first, before the menu: the card's Point at (INF-9039). */
   lead?: React.ReactNode;
+  /** What comes after the menu that holds Find in this card, before maximize: the card's Read aloud, as the phone's head draws it just before its size control. */
+  afterMenu?: React.ReactNode;
   style?: React.CSSProperties;
 }) {
   const size = useContext(CardSizeContext);
@@ -199,6 +203,7 @@ export function CardCorner({
     >
       {lead}
       {menu}
+      {afterMenu}
       <CardSizeToggle />
       <IconButton
         ref={buttonRef}

@@ -239,7 +239,7 @@ One sound plays in the whole window, at normal speed: a new press replaces the s
 A clip that cannot be played turns the time into `This sound could not be played.` and switches the controls off.
 A past card does not draw the strip.
 **A reading strip.**
-While Read cards aloud is on, a card's head carries Read aloud in its corner, after Point at and before the magnifying glass (`docs/card-authoring.md`, "Reading a card aloud"): an `IconButton` with the outline speaker and its waves, labelled `Read aloud` with the `cards.read-aloud` key hint (default ⌥⌘S); while its card reads it reads `Stop reading`, its waves become a cross, its face fills `--accent-dim` and its speaker turns `--accent`.
+While Read cards aloud is on, a card's head carries Read aloud in its corner, after Point at and the card menu and before Maximize, where the phone's head also draws it (`docs/card-authoring.md`, "Reading a card aloud"): an `IconButton` with the outline speaker and its waves, labelled `Read aloud` with the `cards.read-aloud` key hint (default ⌥⌘S); while its card reads it reads `Stop reading`, its waves become a cross, its face fills `--accent-dim` and its speaker turns `--accent`.
 A press reads the card in a strip in the sound strip's place and style: the micro label `READING`, the line count in `--fg-2` that gives way with an ellipsis (`Line 3 of 11`), then 28 px icon buttons in `--fg-1` for Pause or Play, Stop reading, Previous line and Next line, each line step off at its end, and last a ghost small Button in mono with the speed (`1×`, `1.25×`, `1.5×`, `2×`), labelled `Speed 1.25×`.
 One sound plays at a time: a reading and a clip's strip replace each other, and the strip goes when the reading ends.
 A past card draws no speaker and no strip.
@@ -320,7 +320,7 @@ The body never scrolls sideways: a code line wraps, and a table wider than the b
 The body's document carries `data-width` (`regular`, `wide`, `full`) for the size it is shown at.
 
 **Point at.**
-A card that takes a reply carries Point at first in its head's corner, before Read aloud ("A reading strip"), the card menu, Maximize and the minus: an `IconButton` with the outline pointer arrow, labelled `Point at` with its installed key hint (default ⇧⌘A) on rest, and no native tooltip (`docs/card-threads.md`, "Pointing at a card").
+A card that takes a reply carries Point at first in its head's corner, before the card menu, Read aloud ("A reading strip"), Maximize and the minus: an `IconButton` with the outline pointer arrow, labelled `Point at` with its installed key hint (default ⇧⌘A) on rest, and no native tooltip (`docs/card-threads.md`, "Pointing at a card").
 It joins the head's other tools for the card's body, so the field's row keeps the room for words (the captain's ask, INF-9039).
 While it is on, its face fills `--accent-dim` and its arrow turns `--accent`; it is off, with the same look as any off icon button, while a reply sends.
 It stays while the find field is open, and keyboard focus comes back to it after Queue, Remove or a press outside a note's editor.

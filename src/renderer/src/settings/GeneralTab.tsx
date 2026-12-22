@@ -693,6 +693,7 @@ export function GeneralTab() {
           />
         )}
         <CrewActionsRow />
+        <CrewFinishesDeclaredRow />
         <HooksRow />
         {!remote && <DictationRow />}
         {!remote && <YourPanelsRow />}
@@ -732,7 +733,6 @@ export function GeneralTab() {
       {/* Open card links, under Sharing (docs/card-links.md, "Open links"). */}
       <CardLinksSection />
       <LocalSeatSection />
-      <CrewFinishesDeclaredRow />
       <div style={{ marginTop: SECTION_GAP, display: "grid", gap: ROW_GAP }}>
         {/* On a computer that controls another, the first mate's computer's update
             leads, and this computer only follows its version (INF-14651's plan). */}

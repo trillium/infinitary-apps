@@ -14,7 +14,6 @@ import {
 import {
   buildContentsValue,
   choiceLeavesAtOnceValue,
-  },
   crewGroupingValue,
   crewModelNamesValue,
   newOpensCardsValue,

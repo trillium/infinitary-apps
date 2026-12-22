@@ -6258,7 +6258,7 @@
   {"said":{"m":"settingsPrivateSitesOpen"},"words":"Site"},
   {"said":{"m":"settingsPrivateSitesTitle"},"words":"Private sites"},
   {"said":{"m":"settingsProjectMap"},"words":"Project map"},
-  {"said":{"m":"settingsProjectMapDescription"},"words":"Your first mate keeps each project's release stage, goal and gates, so you can see where it is going. Turning this off hides them and keeps what was recorded."},
+  {"said":{"m":"settingsProjectMapDescription"},"words":"Your first mate keeps each project's release stage, goal and gates, so you can see where it is going. A new task of a project with a goal is matched to a gate under Tag tasks automatically. Turning this off hides them and keeps what was recorded."},
   {"said":{"m":"settingsProjectsAccounts"},"words":"Accounts"},
   {"said":{"m":"settingsProjectsAccountsDescription"},"words":"The accounts this project's work may run on. Change an account's Use on in Settings → Intelligence."},
   {"said":{"m":"settingsProjectsAccountsLine","a":{"accounts":"‹accounts›"}},"words":"Accounts: ‹accounts›"},

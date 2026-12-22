@@ -1553,3 +1553,4 @@ The format revision therefore stays at 1.
 The release ladder, tracks, goals, gate results and task links (`docs/project-stages.md`) are `settings` rows whose keys start with `project-stages:`, and the Project map switch is the row `project-stages:off`, written only while it is off.
 A profile with nothing chosen needs no migration, and an older build ignores every such row.
 A row that cannot be read is treated as absent, so the default ladder shows until the first mate writes it again.
+The rows go through `SettingsStore.prefixed`, and a save never replaces a row this build cannot read.

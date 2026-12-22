@@ -768,7 +768,6 @@ export const HOME_ONLY_TOOLS = {
   lint_panel: "the personal workspace and its live panel are the home's own",
   place_panel: "the personal workspace and its live panel are the home's own",
   capture_panel: "the personal workspace and its live panel are the home's own",
-  project_gates: "the project map is kept in the home's own saved settings",
 } as const satisfies Partial<Record<CrewmateToolName, string>>;
 
 /**

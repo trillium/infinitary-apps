@@ -1,5 +1,9 @@
-import type { ProjectStagesView } from "@shared/projectStages";
-import { ProjectStagesRefusal } from "@shared/projectStages";
+import {
+  EVIDENCE_CHARS,
+  ProjectStagesRefusal,
+  type ProjectStagesView,
+  projectResultChangeSchema,
+} from "@shared/projectStages";
 import type { ProjectGatesInput } from "./projectGatesTool";
 import type { ProjectStagesService } from "./service";
 
@@ -23,24 +27,23 @@ export function projectGatesHook(
     try {
       const project = resolveProject(host, task.projectId, input.project);
       if (input.action === "read") return words(await host.service.read(project.id), project);
-      const missing = (["gate", "status", "evidence", "commit"] as const).filter(
-        (field) => !input[field],
-      );
-      if (missing.length > 0)
+      const parsed = projectResultChangeSchema.safeParse({
+        op: "result",
+        projectId: project.id,
+        gateId: input.gate,
+        status: input.status,
+        evidence: input.evidence,
+        commit: input.commit,
+        task: task.key,
+      });
+      if (!parsed.success)
         // i18n-exempt: a refusal served to the crewmate
-        return `Not recorded: record needs ${missing.join(", ")}.`;
-      const { done } = await host.service.change(
-        {
-          op: "result",
-          projectId: project.id,
-          gateId: input.gate as string,
-          status: input.status as "passes",
-          evidence: input.evidence as string,
-          commit: input.commit as string,
-          task: task.key,
-        },
-        { setter: "firstmate", task: task.key },
-      );
+        return `Not recorded: ${parsed.error.issues
+          .map((issue) => `${issue.path.join(".") || "call"} ${issue.message}`)
+          .join("; ")}. Evidence is one line of at most ${EVIDENCE_CHARS} characters (you sent ${
+          input.evidence?.length ?? 0
+        }) and commit is the full or abbreviated hexadecimal id the check ran on.`;
+      const { done } = await host.service.change(parsed.data, { setter: "firstmate" });
       // i18n-exempt: served to the crewmate
       return `Recorded: ${project.name}, ${String(done.gate)}: ${String(done.status)}.`;
     } catch (caught) {

@@ -7696,7 +7696,7 @@
     <string name="settingsPrivateSitesOpen">網站</string>
     <string name="settingsPrivateSitesTitle">私人網站</string>
     <string name="settingsProjectMap">Project map</string>
-    <string name="settingsProjectMapDescription">Your first mate keeps each project\'s release stage, goal and gates, so you can see where it is going. Turning this off hides them and keeps what was recorded.</string>
+    <string name="settingsProjectMapDescription">Your first mate keeps each project\'s release stage, goal and gates, so you can see where it is going. A new task of a project with a goal is matched to a gate under Tag tasks automatically. Turning this off hides them and keeps what was recorded.</string>
     <string name="settingsProjectsAccounts">帳號</string>
     <string name="settingsProjectsAccountsDescription">這個專案的工作可以使用的帳號。在 設定 → 智慧等級 中變更帳號的「用於」。</string>
     <string name="settingsProjectsAccountsLine">帳號：%1$s</string>

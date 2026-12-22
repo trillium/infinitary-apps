@@ -8926,7 +8926,7 @@
     <string name="settingsPrivateSitesOpen">موقع</string>
     <string name="settingsPrivateSitesTitle">المواقع الخاصة</string>
     <string name="settingsProjectMap">Project map</string>
-    <string name="settingsProjectMapDescription">Your first mate keeps each project\'s release stage, goal and gates, so you can see where it is going. Turning this off hides them and keeps what was recorded.</string>
+    <string name="settingsProjectMapDescription">Your first mate keeps each project\'s release stage, goal and gates, so you can see where it is going. A new task of a project with a goal is matched to a gate under Tag tasks automatically. Turning this off hides them and keeps what was recorded.</string>
     <string name="settingsProjectsAccounts">الحسابات</string>
     <string name="settingsProjectsAccountsDescription">الحسابات التي يمكن أن يعمل عليها عمل هذا المشروع. غيّر «الاستخدام في» لحساب من الإعدادات ← الذكاء.</string>
     <string name="settingsProjectsAccountsLine">الحسابات: %1$s</string>

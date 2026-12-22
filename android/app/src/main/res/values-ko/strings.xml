@@ -7696,7 +7696,7 @@
     <string name="settingsPrivateSitesOpen">사이트</string>
     <string name="settingsPrivateSitesTitle">비공개 사이트</string>
     <string name="settingsProjectMap">Project map</string>
-    <string name="settingsProjectMapDescription">Your first mate keeps each project\'s release stage, goal and gates, so you can see where it is going. Turning this off hides them and keeps what was recorded.</string>
+    <string name="settingsProjectMapDescription">Your first mate keeps each project\'s release stage, goal and gates, so you can see where it is going. A new task of a project with a goal is matched to a gate under Tag tasks automatically. Turning this off hides them and keeps what was recorded.</string>
     <string name="settingsProjectsAccounts">계정</string>
     <string name="settingsProjectsAccountsDescription">이 프로젝트의 작업이 실행될 수 있는 계정입니다. 계정의 사용 범위는 설정 → 지능에서 바꿉니다.</string>
     <string name="settingsProjectsAccountsLine">계정: %1$s</string>

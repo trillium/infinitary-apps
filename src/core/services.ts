@@ -948,7 +948,7 @@ export async function createServices(
   let automationScheduler: ReturnType<typeof startHomeAutomation>["scheduler"] | undefined;
   actionGate = actionGateAtHome(tasks, crewApproval, crewRecords, decisions);
   const projectStages = startProjectStages({
-    db,
+    settings,
     tasks,
     models: decisions,
     repos,

@@ -429,6 +429,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:work:close-card": WORK_REQUEST,
   "inf:work:gather-cards": WORK_REQUEST,
   "inf:work:followup": WORK_REQUEST,
+  "inf:work:project-gates": WORK_REQUEST,
   "inf:work:start-program": WORK_REQUEST,
   "inf:work:progress": WORK_REQUEST,
   "inf:work:speed-note": WORK_REQUEST,

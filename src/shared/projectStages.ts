@@ -284,40 +284,14 @@ export function nextStage(reached: StageId | null, last: StageId): StageId | nul
   return next && stageRank(next) <= stageRank(last) ? next : null;
 }
 
-export type GateReading = {
-  gate: Gate;
-  /** `null` while no result is recorded. */
-  latest: (GateResult & { commitsSince: number | null }) | null;
-  /** How many results the history holds. */
-  history: number;
-};
-
-export type ProjectStagesView = {
-  projectId: string;
-  goal: Goal | null;
-  track: Track | null;
-  /** The stage reached, or null while the first is not passed. */
-  stage: StageId | null;
-  /** The stage worked toward now. */
-  next: StageId | null;
-  gates: GateReading[];
-  /** Gates whose latest result passes, of all this project must pass. */
-  passing: number;
-};
-
-export type ProjectStagesRead = {
-  on: boolean;
-  ladder: Ladder;
-  tracks: Track[];
-  projects: ProjectStagesView[];
-};
-
-/** The first mate's line and Settings both name a refusal in the words the store throws. */
+/** A change the service refuses in words; the first mate, a crewmate and the handlers hand its message back. */
 export class ProjectStagesRefusal extends Error {}
 
-const evidenceLine = z.string().trim().min(1).max(EVIDENCE_CHARS);
-
-/** One change to the ladder, a goal, a track, a project's own gate or a task's link. */
+/**
+ * One change the captain asks of the first mate: the ladder, a goal, a track,
+ * a project's own gate or a task's link. A gate result is not among them: only
+ * the crew task that ran the check records one (`projectResultChangeSchema`).
+ */
 export const projectStagesChangeSchema = z.discriminatedUnion("op", [
   z.strictObject({
     op: z.literal("stage"),
@@ -358,17 +332,20 @@ export const projectStagesChangeSchema = z.discriminatedUnion("op", [
     aim: stageIdSchema.optional(),
   }),
   z.strictObject({ op: z.literal("unlink"), taskId: z.string().min(1) }),
-  z.strictObject({
-    op: z.literal("result"),
-    projectId: z.string().min(1),
-    gateId: idSchema,
-    status: gateStatusSchema,
-    evidence: evidenceLine,
-    commit: gateResultSchema.shape.commit,
-    task: z.string().max(40).optional(),
-  }),
 ]);
 export type ProjectStagesChange = z.infer<typeof projectStagesChangeSchema>;
+
+/** A gate result, recorded by the crew task that ran the check. */
+export const projectResultChangeSchema = z.strictObject({
+  op: z.literal("result"),
+  projectId: z.string().min(1),
+  gateId: idSchema,
+  status: gateStatusSchema,
+  evidence: gateResultSchema.shape.evidence,
+  commit: gateResultSchema.shape.commit,
+  task: z.string().max(40).optional(),
+});
+export type ProjectResultChange = z.infer<typeof projectResultChangeSchema>;
 
 export const projectStagesChangeResultSchema = z.object({
   done: z.record(z.string(), z.unknown()),
@@ -388,12 +365,17 @@ export const gateReadingSchema = z.strictObject({
 
 export const projectStagesViewSchema = z.strictObject({
   projectId: z.string(),
+  name: z.string(),
   goal: goalSchema.nullable(),
   track: trackSchema.nullable(),
   stage: stageIdSchema.nullable(),
   next: stageIdSchema.nullable(),
   gates: z.array(gateReadingSchema),
   passing: z.number().int().nonnegative(),
+  /** The gates this project added to its track's, by id. */
+  ownGates: z.array(idSchema),
+  /** Each task's link by task id, as the first mate or the decision model set it. */
+  links: z.record(z.string(), taskLinkSchema),
 });
 
 export const projectStagesReadSchema = z.strictObject({
@@ -402,3 +384,7 @@ export const projectStagesReadSchema = z.strictObject({
   tracks: z.array(trackSchema),
   projects: z.array(projectStagesViewSchema),
 });
+
+export type GateReading = z.infer<typeof gateReadingSchema>;
+export type ProjectStagesView = z.infer<typeof projectStagesViewSchema>;
+export type ProjectStagesRead = z.infer<typeof projectStagesReadSchema>;

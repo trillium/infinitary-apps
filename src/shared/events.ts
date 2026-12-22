@@ -105,9 +105,26 @@ const usageRequestSchema = z.union([
 ]);
 export type UsageRequest = z.infer<typeof usageRequestSchema>;
 
+/**
+ * How long the prompt cache a conversation's newest write keeps lives, as
+ * the provider's reply split what it wrote (Claude's `usage.cache_creation`):
+ * `1h` when the newest request that wrote wrote only the one-hour lifetime,
+ * `5m` when it wrote any five-minute share. The Claude client asks for the
+ * hour only on a subscription within its plan's usage (docs/claude-client.md,
+ * "The prompt cache's lifetime").
+ */
+export const CACHE_LIFETIMES = ["1h", "5m"] as const;
+export type CacheLifetime = (typeof CACHE_LIFETIMES)[number];
+
 export const usageSchema = usageCountsSchema.extend({
   /** Set by the Pi session for each of its requests; Claude's usage leaves it out. */
   request: usageRequestSchema.optional(),
+  /**
+   * The lifetime of the conversation's newest cache write as of this
+   * reading's newest main request (`CACHE_LIFETIMES`), where the session
+   * read the split; absent when nothing said it. Claude's usage sets it.
+   */
+  cacheLifetime: z.enum(CACHE_LIFETIMES).optional(),
   /**
    * Each model that served the turn, with its own share, when the session
    * names them (Claude does: a turn can call several). The counts above are
@@ -143,6 +160,8 @@ export const cutOffSchema = z.object({
   model: z.string().min(1).optional(),
   /** `model` spent its free limit; absent, it needs usage credits. */
   freeLimit: z.literal(true).optional(),
+  /** The model group whose own spent limit holds `model`, as the provider names it (`model-hold-limits.md`). */
+  limit: z.string().min(1).optional(),
 });
 
 /**
@@ -194,18 +213,19 @@ export const turnFailedSchema = z.object({
    */
   refused: z.object({ category: z.string().optional() }).optional(),
   /**
+   * The server's own reason for a request it refused, as a custom
+   * connection's guarded transport kept it: one cleaned line, cut, never a
+   * secret (docs/custom-api.md, "P1: guarded transport"). It rides beside
+   * `error`, never in it. Absent from every other backend, and on an older side.
+   */
+  serverReason: z.string().optional(),
+  /**
    * A Claude Code policy left the client in neither permission bypass nor
    * auto mode, so a crewmate's commands and edits would each wait for a yes
    * nobody can give: the turn stopped before its work (docs/claude-client.md, "A
    * policy that turns bypass off"). Absent on an older side.
    */
   bypassWithheld: z.literal(true).optional(),
-  /**
-   * With `bypassWithheld`: it was the crew's own Crew actions, Ask first, not
-   * a Claude Code policy, that left the client in ask-first mode
-   * (docs/managed-policy.md, "Approval modes"). Absent on an older side.
-   */
-  askFirst: z.literal(true).optional(),
   /**
    * The computer that ran the turn stopped or crashed before it ended, as
    * the home's own quit cuts one: no provider failed it, so its messages go
@@ -642,6 +662,8 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     text: z.string(),
     /** Sent from the captain's own command, `infinitary-axi`, or a connected service, not the window. */
     through: throughSchema.optional(),
+    /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
+    spoken: z.literal(true).optional(),
     /** The message's id, which a take back names (src/shared/lastTurn.ts). Absent from an older core. */
     askId: z.string().optional(),
     /** When the core accepted the message, in ms since the epoch. Absent from an older core. */

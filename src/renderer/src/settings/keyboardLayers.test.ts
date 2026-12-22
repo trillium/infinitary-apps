@@ -10,7 +10,6 @@ import {
 import {
   bindingProblem,
   bindingWarning,
-  clashesWith,
   DEFAULT_SAVED_KEYMAP,
   keymapRefusal,
   readSavedKeymap,
@@ -88,12 +87,6 @@ describe("keys used when not typing", () => {
   it("loads earlier function-key answers and still saves an unrelated command", () => {
     const closeCommands = COMMAND_IDS.filter((id) => KEYBOARD_COMMANDS[id].risk === "close");
     const functionKey = { key: "F13" };
-    // No default command may clash with this key, so the only refusal the save can
-    // meet is one the earlier function-key answer causes.
-    const freeKey = { key: "k", meta: true, shift: true };
-    expect(clashesWith(resolveBindings(DEFAULT_SAVED_KEYMAP), "settings.open", freeKey)).toEqual(
-      [],
-    );
     for (const id of closeCommands) {
       const legacy = { version: 1 as const, keys: { [id]: [functionKey] } };
       const read = readSavedKeymap(legacy);
@@ -104,6 +97,9 @@ describe("keys used when not typing", () => {
       });
       const installed = resolveBindings(read.saved);
       expect(commandFor({ ...press, key: "F13", code: "F13" }, {}, installed)).toBe(id);
+      // The new key must be free in the loaded keymap, so only the saved function key could refuse the save.
+      const freeKey = { key: "y", meta: true, shift: true };
+      expect(commandFor({ ...press, ...freeKey, code: "KeyY" }, {}, installed)).toBeUndefined();
       const changed = withKeys(read.saved, "settings.open", [freeKey]);
       expect(keymapRefusal(changed, read.saved)).toBeNull();
       expect(keysOf(resolveBindings(changed), id)).toEqual([functionKey]);

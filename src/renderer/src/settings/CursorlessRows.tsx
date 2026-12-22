@@ -7,6 +7,7 @@ import {
 } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
+import { useShellStore } from "../app/store";
 import { Switch } from "../design";
 import { saveCheatsheet, useCheatsheet } from "../hats/cheatsheetState";
 import { saveHats, saveTypeAtCursor, useHats } from "../hats/hatsState";
@@ -14,8 +15,9 @@ import { ROW_GAP, SettingRow } from "./settingRows";
 
 /**
  * Settings → Keyboard's Cursorless group (docs/hats.md): a switch, on by
- * default, and under it the rows of VS Code's own Cursorless settings. While
- * the switch is off no hat is measured or drawn.
+ * default, and under it the rows of VS Code's own Cursorless settings and the
+ * window's line height for hats, which is this Mac's look rather than the
+ * hats' settings. While the switch is off no hat is measured or drawn.
  */
 
 const COLOR_WORDS: Record<HatColor, () => string> = {
@@ -96,7 +98,7 @@ function Checks<K extends string>({
 }
 
 function PercentRow({
-  id,
+  name,
   title,
   description,
   value,
@@ -105,7 +107,7 @@ function PercentRow({
   disabled,
   onSave,
 }: {
-  id: string;
+  name: "size" | "height";
   title: string;
   description: string;
   value: number;
@@ -122,7 +124,7 @@ function PercentRow({
   };
   return (
     <SettingRow
-      id={id}
+      id={`cursorless-${name}`}
       title={title}
       description={description}
       control={
@@ -163,6 +165,11 @@ export function CursorlessRows() {
     );
   };
   const off = !read || !settings.enabled;
+  const lineHeight = useShellStore((s) => s.hatsLineHeight);
+  const setLineHeight = useShellStore((s) => s.setHatsLineHeight);
+  const lineHeightError = useShellStore((s) =>
+    s.appearanceError?.choice === "hatsLineHeight" ? s.appearanceError.message : null,
+  );
   return (
     <div data-cursorless-settings="" style={{ marginBottom: ROW_GAP }}>
       <SettingRow
@@ -230,6 +237,20 @@ export function CursorlessRows() {
         />
       )}
       <SettingRow
+        id="cursorless-line-height"
+        error={lineHeightError}
+        title={m.settingsKeyboardCursorlessLineHeight()}
+        description={m.settingsKeyboardCursorlessLineHeightDescription()}
+        control={
+          <Switch
+            aria-label={m.settingsKeyboardCursorlessLineHeight()}
+            checked={lineHeight}
+            disabled={off}
+            onChange={setLineHeight}
+          />
+        }
+      />
+      <SettingRow
         id="cursorless-colors"
         title={m.settingsKeyboardCursorlessColors()}
         description={m.settingsKeyboardCursorlessColorsDescription()}
@@ -266,7 +287,7 @@ export function CursorlessRows() {
         }
       />
       <PercentRow
-        id="cursorless-size"
+        name="size"
         title={m.settingsKeyboardCursorlessSize()}
         description={m.settingsKeyboardCursorlessSizeDescription()}
         value={settings.sizeAdjustment}
@@ -276,7 +297,7 @@ export function CursorlessRows() {
         onSave={(sizeAdjustment) => write({ ...settings, sizeAdjustment })}
       />
       <PercentRow
-        id="cursorless-height"
+        name="height"
         title={m.settingsKeyboardCursorlessHeight()}
         description={m.settingsKeyboardCursorlessHeightDescription()}
         value={settings.verticalOffset}

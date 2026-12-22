@@ -80,3 +80,31 @@ export class CardStage {
     return [...this.holds].filter(([, hold]) => hold.forMerge).map(([id]) => id);
   }
 }
+
+/**
+ * The card as the stage shows it: the version on it while a newer write
+ * waits, under the head's own wait (what it awaits, where it was sent), and
+ * still aside while its author's answer to that waits on its turn end; a
+ * snoozed head keeps its return time (docs/card-threads.md, "Snooze").
+ * What the views' stack draws (`CardService.snapshot`), and what a card's
+ * place is read from (`ownPlace`).
+ */
+export function stagedVersion(card: Card, hold: StageHold): Card {
+  const { shown: version, aside: heldAside } = hold;
+  const aside = !card.minimized && heldAside === true;
+  if (!version) return aside ? { ...card, minimized: true } : card;
+  const {
+    awaiting: _awaiting,
+    sentBackAt: _sentBackAt,
+    minimized: _minimized,
+    snoozedUntil: _snoozedUntil,
+    ...shown
+  } = version;
+  return {
+    ...shown,
+    ...(card.minimized || aside ? { minimized: true as const } : {}),
+    ...(card.minimized && card.snoozedUntil ? { snoozedUntil: card.snoozedUntil } : {}),
+    ...(card.awaiting ? { awaiting: card.awaiting } : {}),
+    ...(card.sentBackAt !== undefined ? { sentBackAt: card.sentBackAt } : {}),
+  };
+}

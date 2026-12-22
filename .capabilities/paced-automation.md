@@ -23,3 +23,5 @@ Upstream's scheduler.ts shares 1 of 28 of the fork's added lines and has no quie
 ## For the merge
 
 Keep. Includes a saved-data migration: see docs/saved-data-compatibility.md at the merge.
+
+After the merge of upstream's v0.8.20, upstream's size check (`node scripts/file-sizes.ts --headroom`) refuses a change that grows a code file past 1,800 lines, and src/core/orchestrator/scheduler.ts reached it. The rule's save check and its run reads live in quietPace.ts (`pacedOnSave`, `pacedChangeOf`), and scheduler.ts keeps a call to each. Keep the bulk there when upstream edits scheduler.ts.

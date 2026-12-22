@@ -21,7 +21,7 @@ import {
   type WorkInvokeChannel,
 } from "@shared/ipc";
 import type { KnowledgeDirectionChange, KnowledgeDirectionHeard } from "@shared/knowledge";
-import { PANEL_LINE_WORDS } from "@shared/panelActions";
+import { PANEL_LINE_WORDS, panelProjectsWords } from "@shared/panelActions";
 import {
   arrangePanels,
   defaultArrangement,
@@ -80,6 +80,24 @@ export function heardFromActor<A extends readonly unknown[]>(
   const heard: KnowledgeDirectionHeard | undefined =
     actor.kind === "captain" ? { from: "window" } : actor.heard;
   return [heard ? { ...change, heard } : change, ...args.slice(1)] as unknown as A;
+}
+
+/**
+ * Lines whose trail only the first mate writes: the captain's own card
+ * moves (the window's minus and show, the phone's, the command's) leave no
+ * line, so they run on their direct path, never queued behind Settings
+ * writes or reading the stack's places before and after.
+ */
+const FIRST_MATE_TRAILS: ReadonlySet<ActionName> = new Set(["show-card", "card-aside"]);
+
+/** The catalog lines a request runs for this actor, which `createCoreDispatcher` orders. */
+export function catalogLines(channel: CoreInvokeChannel, actor: ActionActor): ActionName[] {
+  return ACTION_NAMES.filter(
+    (name) =>
+      (ACTIONS[name].change === channel ||
+        (ACTIONS[name].alwaysTrail && ACTIONS[name].channels?.includes(channel))) &&
+      (actor.kind === "firstmate" || !FIRST_MATE_TRAILS.has(name)),
+  );
 }
 
 /**
@@ -201,11 +219,7 @@ export function createCatalogDispatch({
               ),
             );
     const args = heardFromActor(channel, parseInvokeRequest(channel, rawArgs), actor);
-    const names = ACTION_NAMES.filter(
-      (name) =>
-        ACTIONS[name].change === channel ||
-        (ACTIONS[name].alwaysTrail && ACTIONS[name].channels?.includes(channel)),
-    );
+    const names = catalogLines(channel, actor);
     // An act run on a read (Check for updates) changes nothing to compare:
     // its trail is its own answer, so it reads nothing before or after.
     const reads = invokeContract[channel].effect !== "change";
@@ -320,6 +334,13 @@ export function createCatalogDispatch({
           ),
         ),
       );
+      // A set without each panel's projects keeps the saved ones.
+      if (newLayout.panelProjects !== undefined) {
+        const was = oldLayout.panelProjects ?? {};
+        const now = newLayout.panelProjects;
+        for (const key of new Set([...Object.keys(was), ...Object.keys(now)]))
+          if (!isDeepStrictEqual(was[key], now[key])) changed.add(key);
+      }
       // A set without an arrangement keeps the saved one (INF-2344).
       if (newLayout.arrangement) {
         // The slot is the app's own chrome, not a panel: it is hidden or
@@ -403,8 +424,14 @@ export function createCatalogDispatch({
       if (trailOf) {
         if (ACTIONS[name].trailOnWords && !(actor?.kind === "firstmate" && actor.words)) continue;
         const said = trailOf(args, result, before.get(name));
-        const named = actor.kind === "firstmate" ? actor.words?.press : undefined;
-        if (said) trail(name, name === "card-press" && named ? { ...said, ...named } : said, actor);
+        const named = actor?.kind === "firstmate" ? actor.words?.press : undefined;
+        if (said)
+          trail(
+            name,
+            name === "card-press" && named ? { ...said, ...named } : said,
+            actor,
+            ACTIONS[name].settlesAs?.(said),
+          );
         continue;
       }
       // A window's setter answers its whole value, validated, so a change it
@@ -420,6 +447,14 @@ export function createCatalogDispatch({
         !ACTIONS[name].alwaysTrail &&
         name !== "refresh-usage" &&
         isDeepStrictEqual(actionValue(name, before.get(name)), actionValue(name, after))
+      )
+        continue;
+      const saidBy = ACTIONS[name].saidBy as ActionName | undefined;
+      if (
+        saidBy &&
+        names.includes(saidBy) &&
+        ACTIONS[saidBy].current === ACTIONS[name].current &&
+        !isDeepStrictEqual(actionValue(saidBy, before.get(saidBy)), actionValue(saidBy, after))
       )
         continue;
       const value = actionValue(name, after);
@@ -517,15 +552,17 @@ export function createCatalogDispatch({
         for (const surface of surfaces) {
           const previous = prior.find((s) => s.id === surface.id);
           if (!previous) continue;
-          const state = (view: typeof surface) => ({
+          const state = (view: typeof surface, layout: Layout) => ({
             placement: view.placement,
             place: view.place ?? null,
             hidden: view.hidden,
+            projects: layout.panelProjects?.[view.id] ?? null,
           });
-          const was = state(previous);
-          const now = state(surface);
+          const was = state(previous, old);
+          const now = state(surface, next);
           const movedHere = moved.length === 1 && moved[0] === surface.id;
-          if (!movedHere && was.hidden === now.hidden) continue;
+          const projectsMoved = !isDeepStrictEqual(was.projects, now.projects);
+          if (!movedHere && was.hidden === now.hidden && !projectsMoved) continue;
           // A settled run's line says what changed since its first step.
           const start = (runOf(name, surface.id, actor)?.from as typeof was | undefined) ?? was;
           const descriptions: string[] = [];
@@ -538,6 +575,8 @@ export function createCatalogDispatch({
           )
             descriptions.push(`moved to ${whereNow(surface, surfaces)}`);
           if (start.hidden !== now.hidden) descriptions.push(now.hidden ? "hidden" : "shown");
+          if (!isDeepStrictEqual(start.projects ?? null, now.projects))
+            descriptions.push(panelProjectsWords(now.projects, services.taskProtocol.projects()));
           said = true;
           trail(name, { surface: surface.title, description: descriptions.join("; ") }, actor, {
             target: surface.id,
@@ -582,6 +621,13 @@ export function createCatalogDispatch({
         // The captain's own click on the Cards row is not news; Firstmate's
         // pointing is, as one feed line and never a card.
         if (actor.kind === "firstmate") trail(name, { title: (result as PastCard).title }, actor);
+      } else if (name === "card-aside") {
+        // Only the first mate's move runs this line (`FIRST_MATE_TRAILS`); its
+        // line names the card that went aside, a row's automation card.
+        const { cards } = services.supervisor;
+        const place = cards.place(args[0] as string);
+        const moved = place?.place === "inside" ? place.holder : (args[0] as string);
+        trail(name, { title: cards.get(moved)?.title ?? moved }, actor);
       } else if (name === "show-task") {
         // As show-card: the first mate's pointing is one feed line.
         if (actor.kind === "firstmate") {
@@ -633,6 +679,8 @@ export function createCatalogDispatch({
         services.corrections?.cases.saved(direction.id);
       } else if (name === "crew-reasoning") {
         trail(name, { key: args[0], slot: args[1], level: args[2] }, actor);
+      } else if (name === "crew-simple-only") {
+        trail(name, { key: args[0], on: args[1] }, actor);
       } else if (name === "crew-slots-reset") {
         trail(name, { provider: args[0] }, actor);
       } else if (name === "firstmate-account") {
@@ -659,7 +707,9 @@ export function createCatalogDispatch({
         const current = after as RunbookView[];
         const book = current.find((book) => book.id === args[0]);
         const was = previous.find((book) => book.id === args[0]);
-        if (book && was)
+        // A project's runbook turned on for the first time stays off until the captain's Add it on its card.
+        const asked = args[1] === true && !book?.enabled && book?.project?.asking === true;
+        if (book && was && !asked)
           trail(
             name,
             {

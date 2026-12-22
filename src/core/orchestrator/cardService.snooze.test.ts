@@ -1,9 +1,9 @@
+import { cardPlaceWords } from "@shared/cardPlace";
 import { type Card, onStage } from "@shared/cards";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setup } from "../../../tests/helpers/cardServiceHarness";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { seedTask } from "../tasks/seedTask";
-import { stackHold, stackHoldWords } from "./stackHold";
 
 // FORK-440's approved plan: Snooze is Put aside with a return time. The
 // captain's words: "the snoozed card leaves the stack and comes back when due".
@@ -55,10 +55,10 @@ describe("snoozing a card", () => {
       snoozedUntil: Date.parse("2026-12-14T05:00:00Z"),
     });
     expect(onStage(card)).toBe(true);
-    const hold = stackHold(card, {});
-    expect(hold).toEqual({ why: "aside", until: card.snoozedUntil });
-    expect(stackHoldWords(hold as NonNullable<typeof hold>, () => "")).toBe(
-      "snoozed by the captain until 2026-12-14T05:00:00.000Z: off their stack until then; it comes back on its own, and you bring it back early only when the captain asks",
+    const place = w.cards.place(w.id);
+    expect(place).toEqual({ place: "aside", until: card.snoozedUntil });
+    expect(cardPlaceWords(place as NonNullable<typeof place>, () => "")).toBe(
+      "aside: snoozed by the captain until 2026-12-14T05:00:00.000Z, so it is off their stack until then; it comes back on its own, and you bring it back early only when the captain asks",
     );
     expect(w.make().get(w.id)).toMatchObject({ minimized: true, snoozedUntil: card.snoozedUntil });
     w.cards.dispose();
@@ -84,6 +84,8 @@ describe("snoozing a card", () => {
     expect(back.minimized).toBeUndefined();
     expect(back.snoozedUntil).toBeUndefined();
     expect(back.priority).toBeGreaterThan((w.cards.get(other) as Card).priority);
+    // The return asks what the captain saw before the snooze, yet it is no quiet revision
+    // (docs/card-threads.md "A quiet revision"): it comes back as new.
     expect(shown().currentUpdateSeen).toBe(false);
     // A restart reads the same: nothing is left snoozed.
     expect(w.make().get(w.id)).toMatchObject({ priority: back.priority });

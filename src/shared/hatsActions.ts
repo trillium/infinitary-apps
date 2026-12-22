@@ -2,8 +2,10 @@ import { z } from "zod";
 import type { ActionLine } from "./actions";
 import type { CheatsheetSettings } from "./cursorlessCheatsheet";
 import type { HatsSettings } from "./hats";
+import type { Appearance } from "./preferences";
+import { hatsLineHeightValue } from "./settingValues";
 
-/** The catalog line for the Cursorless switch and Show hats at start (docs/hats.md). */
+/** The catalog lines for the Cursorless switch, Show hats at start and the line height for hats (docs/hats.md). */
 export const hatsLines = {
   hats: {
     area: "general",
@@ -60,5 +62,19 @@ export const hatsLines = {
     readValue: (c) => ({ enabled: (c as CheatsheetSettings).enabled }),
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `Cursorless cheatsheet panel ${v.enabled ? "on" : "off"}`,
+  },
+  "hats-line-height": {
+    fields: ["hatsLineHeight"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Line height for hats (Settings, Keyboard, Cursorless), when asked: on (the default) spaces this window's lines apart while Cursorless hats show, so each hat sits above its word rather than over the line above; off keeps the window's own line spacing. It changes nothing while hats are hidden or Cursorless is off.",
+    toRequest: (v, current) => [{ ...(current as Appearance), hatsLineHeight: v.on }],
+    readValue: hatsLineHeightValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `line height for hats ${v.on ? "on" : "off"}`,
   },
 } as const satisfies Record<string, ActionLine>;

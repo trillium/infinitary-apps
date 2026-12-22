@@ -1,8 +1,9 @@
 # Fork CI and test gate fixes
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d`
+- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149`
 - Upstream change: none
+- Present in the tree: `scripts/limits-fork.ts`
 
 ## What
 
@@ -104,5 +105,7 @@ Keep `--experimental-transform-types` out of `NODE_SOURCE` in src/main/personWor
 Keep `GIT_ALLOW_BARE_ADD` in the release-notes fixture's git environment through a conflict in tests/release-notes.test.ts: without it, every case fails again on a Mac whose search path holds that guard.
 
 Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's isolatedUnit every upstream test file that calls vi.mock or vi.doMock outside it, those three included; a file the merge misses fails with the refusal's message.
+
+The fork's own rows of the limits ledger live in scripts/limits-fork.ts, so take upstream's scripts/limits.ts whole and keep only the fork's import, its two spread lines and the `CLIENT_COPY_PAGE_MAX_CHARS` row in upstream's entry for src/shared/work.ts. A new limit in a file upstream's ledger does not name goes in scripts/limits-fork.ts. The file is there because both sides' rows together pass the 1,800-line size line.
 
 Keep the latency check's run by hand in docs/testing.md and its skip reason through a conflict there, unless upstream's change gives the check a Mac runner that draws on its own graphics card.

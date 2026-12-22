@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_HATS,
+  HAT_FONT_SHARE,
   hatKeyOf,
   hatLift,
+  hatLineHeight,
   hatSize,
   hatStyleKeys,
   hatStyleMap,
@@ -104,6 +106,56 @@ describe("hat size and height", () => {
     expect(hatLift(16, 0)).toBe(0);
     expect(hatLift(16, 50)).toBe(8);
     expect(hatLift(16, -25)).toBe(-4);
+  });
+});
+
+/**
+ * Intent: the captain's ask for a line height toggle "to make it so that the hats sit outside of
+ * the text". A hat sits on the top edge of its word's text box, so the space between two lines'
+ * boxes must hold the whole hat. Fixture: 1.27, the text box of Space Grotesk, the app's own face,
+ * as the window measures it; the line heights are worked out by hand from it.
+ */
+describe("the line height for hats", () => {
+  const SPACE_GROTESK = 1.27;
+
+  it("holds a usual hat, a bigger one and a raised one", () => {
+    expect(hatLineHeight(SPACE_GROTESK, DEFAULT_HATS)).toBeCloseTo(1.82);
+    expect(hatLineHeight(SPACE_GROTESK, { sizeAdjustment: 100, verticalOffset: 0 })).toBeCloseTo(
+      2.27,
+    );
+    expect(hatLineHeight(SPACE_GROTESK, { sizeAdjustment: 0, verticalOffset: 20 })).toBeCloseTo(
+      2.02,
+    );
+  });
+
+  it("keeps a usual hat's room for a smaller or lowered hat, so lines never draw closer", () => {
+    expect(hatLineHeight(SPACE_GROTESK, { sizeAdjustment: -50, verticalOffset: 0 })).toBeCloseTo(
+      1.82,
+    );
+    expect(hatLineHeight(SPACE_GROTESK, { sizeAdjustment: 0, verticalOffset: -30 })).toBeCloseTo(
+      1.82,
+    );
+  });
+
+  it("leaves more room between two lines' text than the overlay's hat takes, at every text size", () => {
+    for (const fontPx of [11, 12.5, 14, 16, 20, 28, 44])
+      for (const [sizeAdjustment, verticalOffset] of [
+        [0, 0],
+        [300, 0],
+        [-90, 0],
+        [0, 100],
+        [50, 25],
+      ] as const) {
+        const leading =
+          (hatLineHeight(SPACE_GROTESK, { sizeAdjustment, verticalOffset }) - SPACE_GROTESK) *
+          fontPx;
+        const hat =
+          hatSize(fontPx * HAT_FONT_SHARE, sizeAdjustment) + hatLift(fontPx, verticalOffset);
+        expect(
+          leading,
+          `${fontPx}px, size ${sizeAdjustment}, height ${verticalOffset}`,
+        ).toBeGreaterThan(hat);
+      }
   });
 });
 

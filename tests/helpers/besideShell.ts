@@ -14,7 +14,7 @@ import type { StartEntry } from "../../src/main/besideRun";
 import type { PresenceWatch } from "../../src/main/presenceWatch";
 import type { OwnedRun } from "../../src/main/runCommand";
 import type { RunStatus } from "../../src/main/runStatus";
-import { Shell } from "../../src/main/shell";
+import { Shell, type ShellOptions } from "../../src/main/shell";
 import { scratchDir } from "./scratchDirs";
 import { type otherMac, ownCore, ownUpdates, stops } from "./shellStandIns";
 
@@ -183,6 +183,9 @@ export function besideShell(
     presence?: PresenceWatch;
     /** A Mac starter's direct start of an ended run (`kickRunAgent`); none by default. */
     kick?: () => Promise<KickOutcome>;
+    /** How the window's links to other kept first mates are made; real links by default. */
+    view?: ShellOptions["view"];
+    policy?: ShellOptions["policy"];
   } = {},
 ) {
   const startCore: Mock<() => Promise<Core>> = vi.fn(async () => ownCore().core);
@@ -203,6 +206,12 @@ export function besideShell(
     dock: [] as boolean[],
     startAtLogin: false,
     picked: ["/home/kai/report.pdf"],
+    /** What this program's Secrets recovery pickers choose, and each step they were asked for. */
+    recoveryPicked: {
+      archive: "/home/kai/Secrets.infinitary-recovery",
+      key: "/media/kai/USB/Secrets.infinitary-recovery-key",
+    } as { archive: string; key: string } | "cancelled" | "no-window",
+    recoverySteps: [] as ("save" | "restore")[],
     notified: [] as { title: string; body: string }[],
   };
   /** The command's starter (docs/run.md, "The window starts it"), and Stop's signals. */
@@ -246,6 +255,10 @@ export function besideShell(
         setShowInDock: (visible) => program.dock.push(visible),
       },
       chooseFiles: async () => program.picked,
+      chooseRecoveryPaths: async (step) => {
+        program.recoverySteps.push(step);
+        return program.recoveryPicked;
+      },
       installsUpdates: options.installsUpdates ?? false,
       programReplaced: () => command.programReplaced,
       ...(options.starts ? { starter } : {}),
@@ -289,6 +302,8 @@ export function besideShell(
         }
       : {}),
     ...(options.workDir ? { work: { dataDir: options.workDir } } : {}),
+    ...(options.view ? { view: options.view } : {}),
+    ...(options.policy ? { policy: options.policy } : {}),
     ...(options.presence ? { presence: () => options.presence as PresenceWatch } : {}),
     broadcast: (channel, payload) => pushes.push({ channel, payload }),
     notifications: {

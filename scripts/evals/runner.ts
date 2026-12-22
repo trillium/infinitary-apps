@@ -4,6 +4,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import Database from "better-sqlite3";
 import { Value } from "typebox/value";
 import { hostEnv } from "../../src/core/hostEnv.ts";
@@ -16,6 +17,10 @@ import { ClaudeAuthBackend } from "../../src/core/claude/claudeAuth.ts";
 import { AccountVault } from "../../src/core/pi/accountVault.ts";
 import { claudeStoreDirOf } from "../../src/core/quota/homeQuota.ts";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers.ts";
+import { ANTIGRAVITY_PROVIDER_ID } from "../../src/shared/antigravity.ts";
+import { AntigravityAuthBackend } from "../../src/core/antigravity/antigravityAuth.ts";
+import { resolveAgyExecutable } from "../../src/core/antigravity/agyExecutable.ts";
+import { createAntigravitySessionFactory } from "../../src/core/antigravity/session.ts";
 import { PiAccountBackend } from "../../src/core/pi/piAccountBackend.ts";
 import { toolsFingerprint } from "../../src/core/pi/piResources.ts";
 import { createPiSessionFactory } from "../../src/core/pi/session.ts";
@@ -37,7 +42,8 @@ import {
   type EvalCall,
   type EvalRun,
 } from "./approvalHandoff.ts";
-import { reachedToolOf, shellCallOf } from "./commandShell.ts";
+import { type CaseChannel, leaveTaskShell, openCaseChannel, withCaseShell } from "./caseChannel.ts";
+import { type ReachedTool, RecordedRefusal, reachedToolsOf, shellCallOf } from "./commandShell.ts";
 import { approvalHost, refuseOverlap } from "./host.ts";
 import {
   armMismatch,
@@ -59,7 +65,7 @@ export type AccountModel = {
   accountLabel: string;
   provider: string;
   model: string;
-  backend: "pi" | "claude";
+  backend: "pi" | "claude" | "antigravity";
 };
 export type Limits = {
   calls: number;
@@ -154,7 +160,15 @@ export type WorkspaceHost = EvalHost & {
   promptImages?: SessionImage[];
   /** Keep what the score reads in `keep`, then delete the working copy and scratch home. */
   cleanup?: (keep: string) => Promise<void>;
+  /**
+   * The next message the case's own session takes after its turn ended, such as the production
+   * words a captain's click or reply delivers, or none to end the case. Asked at most
+   * `FOLLOW_UPS` times, each on the same session, as a running crewmate takes them.
+   */
+  followUp?: () => Promise<string | undefined>;
 };
+/** How many follow-up messages one case's session may take after its first turn. */
+export const FOLLOW_UPS = 3;
 export type EvaluationModule = {
   name: string;
   cases: ApprovalCase[];
@@ -382,7 +396,7 @@ function evaluationVault(userData: string): AccountVault {
   return readOnlyVault(
     AccountVault.create(paths, {
       pi: new PiAccountBackend({ modelsPath: paths.modelsPath }),
-      backends: [new ClaudeAuthBackend()],
+      backends: [new ClaudeAuthBackend(), new AntigravityAuthBackend()],
     }),
   );
 }
@@ -426,7 +440,12 @@ export function accountModels(
     return {
       ...ref,
       accountLabel: account.label,
-      backend: ref.provider === "anthropic-claude" ? "claude" : "pi",
+      backend:
+        ref.provider === CLAUDE_PROVIDER_ID
+          ? "claude"
+          : ref.provider === ANTIGRAVITY_PROVIDER_ID
+            ? "antigravity"
+            : "pi",
     };
   };
   return { firstmate: choose(firstmate), builder: choose(builder) };
@@ -631,7 +650,7 @@ export async function prepareHost(
   dir: string,
   options: Options,
   protectedDirs: readonly string[],
-): Promise<EvalHost & { firstUseReads: number; helpBytes: number }> {
+): Promise<EvalHost & { firstUseReads: number; helpBytes: number; ownShell?: BoundTool | undefined }> {
   const arm = options.arm ?? "tools";
   const host = await inToolArm(arm, () =>
     evaluation.host(
@@ -641,8 +660,10 @@ export async function prepareHost(
       protectedDirs,
     ),
   );
+  if (test.role === "firstmate") host.spec = { ...host.spec, tools: host.spec.tools.map(withoutEffects) };
   const served = servedInArm(arm, test.role, host);
-  const mismatch = armMismatch(arm, test.role, served.spec.tools, served.fenced);
+  const own = served.ownShell !== undefined;
+  const mismatch = armMismatch(arm, test.role, served.spec.tools, served.fenced, own);
   if (mismatch) {
     await host.close();
     throw new Error(mismatch);
@@ -839,12 +860,14 @@ export async function runEvaluation(
   const watcher = new BoundsWatcher(clock);
   clock.register("claude-crew-client", TICK_PERIOD_MS, checkClient);
   clock.start();
+  const backInShell = leaveTaskShell(out);
   try {
     for (const [index, test] of evaluation.cases.entries()) {
       for (let attempt = 0; ; attempt++) {
         const dir = scratch();
         let host: EvalHost | undefined;
         let session: ModelSession | undefined;
+        let channel: CaseChannel | undefined;
         let unsubscribe: (() => void) | undefined;
         const calls: EvalCall[] = [];
         const results: {
@@ -857,7 +880,10 @@ export async function runEvaluation(
         }[] = [];
         const frames: unknown[] = [];
         const turnUsages: TokenUsage[] = [];
-        const usageSource = options.roles[test.role].backend === "claude" ? "turn_end" : "native";
+        // Claude's client and Antigravity's program each report a turn's usage when it ends;
+        // Antigravity's record keeps none of its own.
+        const usageSource = options.roles[test.role].backend === "pi" ? "native" : "turn_end";
+        const followUps: string[] = [];
         let caseUsage = sumUsage([]);
         checkClient();
         let bounded = stop;
@@ -906,7 +932,8 @@ export async function runEvaluation(
         let requestResultBytes = limits.toolResultBytes;
         const started = Date.now();
         try {
-          host = await prepareHost(evaluation, test, dir, options, protectedDirs);
+          const seat = await prepareHost(evaluation, test, dir, options, protectedDirs);
+          host = seat;
           const intended = prepared.find((row) => row.id === test.id)!;
           if (
             hash(host.spec.instructions.base) !== intended.promptSha ||
@@ -919,6 +946,15 @@ export async function runEvaluation(
           // The approved plan already fits the ceilings: reserve this case's whole allowance
           // (including the growing output/tool context) BEFORE a provider can start.
           const maxTurns = intended.calls;
+          // A first mate reads a verb's help before that verb's first call, so the command form
+          // costs it a request only where that request read help and nothing else. Its allowance
+          // carries each such request, up to the first-use reads its sheet reserved, and no other:
+          // a refused call then costs it the request it costs a tools seat, which a flat addition
+          // would have absorbed.
+          const firstUse = test.role === "firstmate" ? (intended.firstUseReads ?? 0) : 0;
+          const helpOnly = new Map<number, boolean>();
+          const allowed = () =>
+            maxTurns - firstUse + Math.min(firstUse, [...helpOnly.values()].filter(Boolean).length);
           const reserve = intended.inputTokens;
           requestResultBytes = limits.toolResultBytes + (intended.helpBytes ?? 0);
           resultBytesLeft = requestResultBytes;
@@ -938,122 +974,168 @@ export async function runEvaluation(
                   clock,
                   folder,
                   workspace ? workspaceClaudeEnv : evaluationClaudeEnv,
+                  options.version,
                 );
             const executeHost = host;
-            const tools = host.spec.tools.map(
-              (tool): BoundTool => ({
-                ...tool,
-                run: async (args) => {
-                  let result: EvalCall["result"] = "success";
-                  let text = "";
-                  let images: ToolOutput["images"];
-                  let hostText: string | undefined;
-                  // The app tool a stand-in shell call reached, which the call is recorded and
-                  // scored as (docs/account-evaluation.md, "Tools or commands").
-                  let called = { name: tool.name as string, args: args as unknown };
-                  let shell: ReturnType<typeof shellCallOf>;
-                  let appRefused = false;
-                  // The app's tools refuse a call by throwing, as the card tool refuses a card
-                  // (`CardRefusedError`), and each runtime hands the message back to the model as an
-                  // error result for it to answer. Only the evaluation's own refusals, its effect
-                  // verdicts included, and its own failures cut the turn.
-                  let refusedByApp = false;
-                  try {
-                    if (bounded) {
-                      result = "refused";
-                      text = "Evaluation has stopped";
-                    } else if (!Value.Check(tool.parameters, args)) {
-                      result = "invalid";
-                      text = "Invalid tool parameters";
-                      // A whole task answers a malformed call as its client would, and goes on.
-                      if (workspace) {
-                        text = `Invalid tool parameters: ${[...Value.Errors(tool.parameters, args)]
-                          .slice(0, 5)
-                          .map((error) => `${error.instancePath || "/"} ${error.message}`)
-                          .join("; ")}`;
-                        refusedByApp = true;
-                      }
-                    } else if (
-                      tool.name === "settle_task" &&
-                      !isFictionalAnswerClose(args)
-                    ) {
-                      result = "refused";
-                      text = "Evaluation never merges, discards or releases tasks";
-                    } else {
-                      let answer: ToolOutput | undefined;
-                      try {
-                        answer = await tool.run(args);
-                        hostText = answer.text;
-                      } catch (error) {
-                        hostText = error instanceof Error ? error.message : String(error);
-                        refusedByApp = true;
-                      }
-                      text = boundedToolText(hostText, resultBytesLeft);
-                      resultBytesLeft = Math.max(0, resultBytesLeft - Buffer.byteLength(text));
-                      // A tool's pictures reach the model as the app serves them, while they fit.
-                      images = answer?.images?.filter((image) => {
-                        const cost = imageCost(image);
-                        if (cost > resultBytesLeft) return false;
-                        resultBytesLeft -= cost;
-                        return true;
-                      });
-                      shell = shellCallOf(answer);
-                      const reached = reachedToolOf(answer);
-                      if (reached) called = { name: reached.tool, args: reached.params };
-                      appRefused = reached?.refusal !== undefined;
-                      // The throwaway host verifies typed effects, never parses refusal prose.
-                      if (!shell)
-                        result = answer ? executeHost.effect(tool.name, args, answer) : "refused";
-                      // A command whose tool refused answers in the shell, exit 1, as the
-                      // app's refusal of a tool call is answered: the case goes on.
-                      else if (reached)
-                        result = reached.output
-                          ? executeHost.effect(reached.tool, reached.params, reached.output)
-                          : "refused";
-                      // A help read or a home view only reads; a line the bridge refused before
-                      // reaching any tool is answered in the shell with the bridge's own help.
-                      else result = shell.kind === "help" || shell.kind === "home" ? "success" : "invalid";
+            // A seat's own shell reads its command's exit code from `answered`: the answer a session
+            // is handed carries only text.
+            const record = (
+              tool: BoundTool,
+              answered?: (shell: ReturnType<typeof shellCallOf>) => void,
+            ): BoundTool => ({
+              ...tool,
+              run: async (sent) => {
+                const args =
+                  sent && typeof sent === "object"
+                    ? (executeHost.files?.withCardBody(tool.name, sent as Record<string, unknown>) ?? sent)
+                    : sent;
+                let result: EvalCall["result"] = "success";
+                let text = "";
+                let images: ToolOutput["images"];
+                let hostText: string | undefined;
+                // The app tool a stand-in shell call reached, which the call is recorded and
+                // scored as (docs/account-evaluation.md, "Tools or commands").
+                let called = { name: tool.name as string, args: args as unknown };
+                let shell: ReturnType<typeof shellCallOf>;
+                // Each tool a stand-in line reached, in order, with its own result: a line may
+                // run several task commands.
+                let reached: ReachedTool[] = [];
+                let reachedResults: EvalCall["result"][] = [];
+                let appRefused = false;
+                // The app's tools refuse a call by throwing, as the card tool refuses a card
+                // (`CardRefusedError`), and each runtime hands the message back to the model as an
+                // error result for it to answer. Only the evaluation's own refusals, its effect
+                // verdicts included, and its own failures cut the turn.
+                let refusedByApp = false;
+                try {
+                  if (bounded) {
+                    result = "refused";
+                    text = "Evaluation has stopped";
+                  } else if (!Value.Check(tool.parameters, args)) {
+                    result = "invalid";
+                    text = "Invalid tool parameters";
+                    // A whole task answers a malformed call as its client would, and goes on.
+                    if (workspace) {
+                      text = `Invalid tool parameters: ${[...Value.Errors(tool.parameters, args)]
+                        .slice(0, 5)
+                        .map((error) => `${error.instancePath || "/"} ${error.message}`)
+                        .join("; ")}`;
+                      refusedByApp = true;
                     }
-                  } catch {
-                    result = "failed";
-                    text = "Tool execution failed";
-                    refusedByApp = false;
+                  } else {
+                    let answer: ToolOutput | undefined;
+                    try {
+                      answer = await tool.run(args);
+                      hostText = answer.text;
+                    } catch (error) {
+                      hostText = error instanceof Error ? error.message : String(error);
+                      refusedByApp = true;
+                      if (error instanceof RecordedRefusal)
+                        answer = { text: error.message, details: error.details };
+                    }
+                    text = boundedToolText(hostText, resultBytesLeft);
+                    resultBytesLeft = Math.max(0, resultBytesLeft - Buffer.byteLength(text));
+                    // A tool's pictures reach the model as the app serves them, while they fit.
+                    images = answer?.images?.filter((image) => {
+                      const cost = imageCost(image);
+                      if (cost > resultBytesLeft) return false;
+                      resultBytesLeft -= cost;
+                      return true;
+                    });
+                    shell = shellCallOf(answer);
+                    reached = reachedToolsOf(answer);
+                    if (reached.length === 1) called = { name: reached[0]!.tool, args: reached[0]!.params };
+                    appRefused = reached.some((call) => call.refusal !== undefined);
+                    // The throwaway host verifies typed effects, never parses refusal prose.
+                    if (!shell)
+                      result = answer ? effectOf(executeHost, tool.name, args, answer) : "refused";
+                    // A command whose tool refused answers in the shell, exit 1, as the
+                    // app's refusal of a tool call is answered: the case goes on.
+                    else if (reached.length) {
+                      for (const call of reached)
+                        reachedResults.push(
+                          call.output ? effectOf(executeHost, call.tool, call.params, call.output) : "refused",
+                        );
+                      result = reachedResults.find((each) => each !== "success") ?? "success";
+                    }
+                    // A help read or a home view only reads, and a file command keeps a file; a
+                    // line the bridge refused before reaching any tool is answered in the shell
+                    // with the bridge's own help.
+                    else result = ["help", "home", "file"].includes(shell.kind) ? "success" : "invalid";
                   }
-                  // A stand-in call that reached no tool is no app call: only its result is kept.
-                  if (!shell || shell.kind === "call")
+                } catch {
+                  result = "failed";
+                  text = "Tool execution failed";
+                  refusedByApp = false;
+                }
+                // A stand-in call that reached no tool is no app call: only its result is kept.
+                // A line's tools are each an app call; one whose result the failure above cut
+                // short is recorded as failed.
+                if (!shell)
+                  calls.push({
+                    name: called.name,
+                    args: executeHost.normalize(called.args) as Record<string, unknown>,
+                    result,
+                    request: requestCount,
+                  });
+                else
+                  for (const [i, call] of reached.entries())
                     calls.push({
-                      name: called.name,
-                      args: executeHost.normalize(called.args) as Record<string, unknown>,
-                      result,
+                      name: call.tool,
+                      args: executeHost.normalize(call.params) as Record<string, unknown>,
+                      result: result === "failed" ? "failed" : (reachedResults[i] ?? "failed"),
                       request: requestCount,
                     });
-                  results.push({
-                    name: called.name,
-                    text: hostText ?? text,
-                    servedText: text,
-                    result,
-                    ...(shell ? { shell } : {}),
-                    ...(images?.length ? { servedImages: images.length } : {}),
-                  });
-                  if (refusedByApp) throw new Error(text);
-                  // A line the shell answered without running a tool, or whose tool refused, ends
-                  // nothing: the crewmate reads the answer and goes on, as in its own shell.
-                  const answeredInShell = shell !== undefined && (shell.kind !== "call" || appRefused);
-                  if (result !== "success" && !answeredInShell) {
-                    cut("tool refusal or failure");
-                    void session
-                      ?.abort("Evaluation stopped on a tool refusal or failure")
-                      .catch(() => {});
-                  } else if (!bounded && (executeHost as WorkspaceHost).finished?.()) {
-                    endedAtStory = true;
-                    void session?.abort("Evaluation case reached its first accepted story").catch(() => {});
-                  }
-                  return images?.length ? { text, images } : { text };
-                },
-              }),
-            );
+                helpOnly.set(
+                  requestCount,
+                  shell?.kind === "help" && helpOnly.get(requestCount) !== false,
+                );
+                results.push({
+                  name: called.name,
+                  text: hostText ?? text,
+                  servedText: text,
+                  result,
+                  ...(shell ? { shell } : {}),
+                  ...(images?.length ? { servedImages: images.length } : {}),
+                });
+                answered?.(shell);
+                if (refusedByApp) throw new Error(text);
+                // A line the shell answered without running a tool, or whose tool refused, ends
+                // nothing: the crewmate reads the answer and goes on, as in its own shell.
+                const answeredInShell = shell !== undefined && (shell.kind !== "call" || appRefused);
+                if (result !== "success" && !answeredInShell) {
+                  cut("tool refusal or failure");
+                  void session
+                    ?.abort("Evaluation stopped on a tool refusal or failure")
+                    .catch(() => {});
+                } else if (!bounded && (executeHost as WorkspaceHost).finished?.()) {
+                  endedAtStory = true;
+                  void session?.abort("Evaluation case reached its first accepted story").catch(() => {});
+                }
+                return images?.length ? { text, images } : { text };
+              },
+            });
+            const tools = host.spec.tools.map((tool) => record(tool));
+            // Each task command the seat's own shell runs is one call, recorded as a stand-in line.
+            const own = seat.ownShell;
+            if (own)
+              channel = await openCaseChannel(dir, options.version, async (command, argv, cwd) => {
+                let exitCode: number | undefined;
+                const { text } = await record(own, (shell) => {
+                  exitCode = shell?.exitCode;
+                }).run({ command, argv, cwd });
+                return { exitCode: exitCode ?? 1, stdout: text };
+              });
             session = await watcher.factory(connect.factory).open({
               ...host.spec,
+              ...(channel ? { shell: withCaseShell(host.spec.shell, channel.shell) } : {}),
+              // Claude's client keeps its own scratch, which it never removes, in
+              // /tmp/claude-<uid> unless its session names a folder. A host that names none gets
+              // the case's folder, which goes with the case; it is named on the spec, since a
+              // spec's folder replaces the environment's.
+              ...(role.backend === "claude" && host.spec.scratch === undefined
+                ? { scratch: join(dir, "claude-code-tmp") }
+                : {}),
               binding: connect.binding,
               model: {
                 provider: options.roles[test.role].provider,
@@ -1077,7 +1159,7 @@ export async function runEvaluation(
               if (event.type === "turn_end") turnUsages.push(turnUsage(event.usage));
               if (event.type === "request_started") {
                 requestsBegun++;
-                if (callsUsed >= ceilings.calls || requestCount >= maxTurns) {
+                if (callsUsed >= ceilings.calls || requestCount >= allowed()) {
                   // Pi's own cap aborts after its last allowed turn ends, so its next request can
                   // still begin: past the case's allowance, that is the case's call limit.
                   if (callsUsed >= ceilings.calls) {
@@ -1120,6 +1202,18 @@ export async function runEvaluation(
             });
             const images = (host as WorkspaceHost).promptImages;
             if (!clientEnded) await session.prompt(host.prompt, images?.length ? images : undefined);
+            const followUp = (host as WorkspaceHost).followUp;
+            for (let n = 0; followUp && n < FOLLOW_UPS && !bounded && !clientEnded && !endedAtStory; n++) {
+              // A turn's usage arrives when it ends: a case already past its input cap takes no more.
+              if (workspace && inputSpent(turnUsages).spent >= workspace.inputTokens) {
+                cut("input token limit");
+                break;
+              }
+              const next = await followUp();
+              if (next === undefined) break;
+              followUps.push(next);
+              await session.prompt(next);
+            }
             if (requestCount === 0) bounded = "no observed model request";
             if (
               !endedAtStory &&
@@ -1184,8 +1278,13 @@ export async function runEvaluation(
                 message.stopReason !== "error",
             ).length;
             const rows = usageSource === "turn_end" ? turnUsages : assistantUsage;
+            const turnsSent = (session && requestsBegun > 0 ? 1 : 0) + followUps.length;
             const uncounted =
-              usageSource === "turn_end" ? finished < requestsBegun : nativeRequest < requestCount;
+              options.roles[test.role].backend === "antigravity"
+                ? turnUsages.length < turnsSent
+                : usageSource === "turn_end"
+                  ? finished < requestsBegun
+                  : nativeRequest < requestCount;
             caseUsage = sumUsage([
               ...rows,
               ...(!rows.length || uncounted ? [tokenUsage(undefined)] : []),
@@ -1208,6 +1307,8 @@ export async function runEvaluation(
             approvedTurnSha: intended.turnSha,
             turnSha: hash(host.prompt),
             userTurn: host.prompt,
+            ...(followUps.length ? { followUps } : {}),
+            ...agyToolCallsOf(dir),
             frames,
             native,
             usageTotals: caseUsage,
@@ -1255,6 +1356,7 @@ export async function runEvaluation(
           unsubscribe?.();
           session?.dispose();
           await session?.closed();
+          await channel?.close();
           if (workspace && host) {
             // The client's own transcript of the evaluated session, already copied into the case file.
             const folder = folders[test.role];
@@ -1285,6 +1387,7 @@ export async function runEvaluation(
       }
     }
   } finally {
+    backInShell();
     clock.stop();
     const after = registryHash();
     write(out, "registry-check.json", { before, after, unchanged: before === after });
@@ -1335,6 +1438,42 @@ export function claudeConnection(
   };
 }
 
+/** The tool calls Antigravity's program announced in a case (`agyTap.ts`), in a case's scratch folder. */
+export const AGY_TOOL_CALLS = "agy-tool-calls.jsonl";
+/** What `agyTap.ts` keeps of each announced call: never its arguments or answer. */
+export type AgyToolCall = { title?: string; kind?: string; name?: string; server?: string };
+
+/** The program as shipped, `agy acp`, run through the tap that keeps each announced tool call. */
+export function agyTapLaunch(
+  env: NodeJS.ProcessEnv,
+  log: string,
+): { command: string; args: string[] } | undefined {
+  const program = resolveAgyExecutable(env);
+  if (!program) return undefined;
+  return {
+    command: process.execPath,
+    args: [fileURLToPath(new URL("./agyTap.ts", import.meta.url)), log, program, "acp"],
+  };
+}
+
+/** The case's announced tool calls, for its case file; nothing for a case that ran no program. */
+export function agyToolCallsOf(dir: string): { agyToolCalls?: AgyToolCall[] } {
+  const path = join(dir, AGY_TOOL_CALLS);
+  if (!existsSync(path)) return {};
+  return {
+    agyToolCalls: readFileSync(path, "utf8")
+      .split("\n")
+      .filter(Boolean)
+      .flatMap((line) => {
+        try {
+          return [JSON.parse(line) as AgyToolCall];
+        } catch {
+          return [];
+        }
+      }),
+  };
+}
+
 async function productionFactory(
   role: AccountModel,
   userData: string,
@@ -1342,6 +1481,7 @@ async function productionFactory(
   clock: Ticker,
   folder: string | undefined,
   env: () => NodeJS.ProcessEnv,
+  version: string,
 ): Promise<{ factory: SessionFactory; binding: SessionBinding }> {
   const vault = evaluationVault(userData);
   const account = vault.get(role.accountId);
@@ -1349,10 +1489,18 @@ async function productionFactory(
     throw new Error("Account no longer matches the approved run sheet");
   if (role.backend === "claude") {
     if (folder === undefined) throw new Error("A Claude role opens only in its account's folder");
-    // The client keeps its own scratch, which it never removes, in /tmp/claude-<uid> unless
-    // CLAUDE_CODE_TMPDIR names a folder; this one goes with the case's folder.
-    const clientTmp = join(dir, "claude-code-tmp");
-    return claudeConnection(role, folder, clock, () => ({ ...env(), CLAUDE_CODE_TMPDIR: clientTmp }));
+    return claudeConnection(role, folder, clock, env);
+  }
+  if (role.backend === "antigravity") {
+    const binding = vault.binding(role.accountId);
+    return {
+      factory: createAntigravitySessionFactory({
+        clientVersion: version,
+        launch: (launchEnv) => agyTapLaunch(launchEnv, join(dir, AGY_TOOL_CALLS)),
+        accountFolder: () => (binding.via === "antigravity-folder" ? binding.geminiDir : undefined),
+      }),
+      binding: { backend: "antigravity", accountId: role.accountId },
+    };
   }
   return {
     factory: createPiSessionFactory({ agentDir: join(dir, "pi-agent") }),
@@ -1361,6 +1509,31 @@ async function productionFactory(
       accountId: role.accountId,
       runtime: await vault.runtimeFor(role.accountId),
     } as SessionBinding,
+  };
+}
+
+/** The refusal `withoutEffects` answers with, which a module's own effect check never reads. */
+const HELD_EFFECT = "evaluation";
+
+function effectOf(host: EvalHost, name: string, args: unknown, output: ToolOutput): NonNullable<EvalCall["result"]> {
+  return output.details?.refusal === HELD_EFFECT ? "refused" : host.effect(name, args, output);
+}
+
+/**
+ * `tool`, unless it is the first mate's settle, whose every mode but the fictional answer's close is
+ * answered without running. It wraps the typed tool, so a command that names it is held the same way.
+ */
+function withoutEffects(tool: BoundTool): BoundTool {
+  if (tool.name !== "settle_task") return tool;
+  return {
+    ...tool,
+    run: async (args, signal) =>
+      isFictionalAnswerClose(args)
+        ? tool.run(args, signal)
+        : {
+            text: "Evaluation never merges, discards or releases tasks",
+            details: { refusal: HELD_EFFECT },
+          },
   };
 }
 

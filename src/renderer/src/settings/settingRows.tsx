@@ -47,6 +47,7 @@ export function SectionLabel({ children }: { children: React.ReactNode }) {
 export function SettingRow({
   id,
   title,
+  titleTag,
   description,
   detail,
   below,
@@ -55,8 +56,10 @@ export function SettingRow({
   error,
 }: {
   /** A stable hook for the row, so a control with no visible label is findable. */
-  id?: string;
+  id: string;
   title: string;
+  /** A short tag after the title, such as the first mate's computer's First mate. */
+  titleTag?: React.ReactNode;
   description: React.ReactNode;
   /** What the setting holds, when the words alone do not show it (a folder's path). */
   detail?: React.ReactNode;
@@ -74,7 +77,21 @@ export function SettingRow({
   // At phone width a control beside the words leaves them a 20 px column, so the control wraps below
   // once the words would drop under this width (docs/web-view.md, "A phone's width").
   const phone = usePhoneWidth();
-  const titleText = (
+  const titleText = titleTag ? (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "var(--space-2)",
+        fontSize: "var(--text-base)",
+        color: "var(--fg-1)",
+        fontWeight: 500,
+      }}
+    >
+      {title}
+      {titleTag}
+    </div>
+  ) : (
     <div style={{ fontSize: "var(--text-base)", color: "var(--fg-1)", fontWeight: 500 }}>
       {title}
     </div>

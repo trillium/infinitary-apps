@@ -3,9 +3,8 @@ import {
   type DeviceUpdateNudgeFacts,
   deviceUpdateActions,
   deviceUpdateBody,
-  parseUpdateComputerArg,
   sourceMatchCard,
-  updateComputerArg,
+  updateComputerOf,
 } from "./deviceUpdateNudge";
 
 // FORK-182: the captain's phone presses Update it, so a computer this one updates over the
@@ -26,14 +25,6 @@ const pressed = (over?: Partial<DeviceUpdateNudgeFacts>) =>
 describe("the computer's update card, from any view", () => {
   it("runs Update it on the home for a computer updated over the connection", () => {
     expect(pressed()).toEqual({ kind: "host", op: "update-computer", arg: "m1studio1" });
-  });
-
-  it("runs Update now, which waits for no running work, once the save's limit let the update go", () => {
-    expect(pressed({ letGo: ["Fix the footer"] })).toEqual({
-      kind: "host",
-      op: "update-computer",
-      arg: "now:m1studio1",
-    });
   });
 
   it.each([
@@ -73,14 +64,9 @@ describe("the computer's update card, from any view", () => {
     });
   });
 
-  it("reads the computer and Update now back from the op's argument", () => {
-    expect(parseUpdateComputerArg(updateComputerArg("m1studio1", false))).toEqual({
-      deviceId: "m1studio1",
-      now: false,
-    });
-    expect(parseUpdateComputerArg(updateComputerArg("m1studio1", true))).toEqual({
-      deviceId: "m1studio1",
-      now: true,
-    });
+  // A card raised by a build that still offered Update now stays open across the update.
+  it("reads the computer from a card saved while Update now was offered", () => {
+    expect(updateComputerOf("m1studio1")).toBe("m1studio1");
+    expect(updateComputerOf("now:m1studio1")).toBe("m1studio1");
   });
 });

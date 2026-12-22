@@ -6,10 +6,11 @@ import { placesAs } from "@shared/deviceNames";
 import { englishOf } from "@shared/i18n/said";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import { STARTER_SLOTS } from "@shared/modelSlots";
+import { CODEX_PROVIDER_ID, GROK_PROVIDER_ID } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
 import type { ComputerForges } from "@shared/signIns";
 import { type PlacedSpec, placedTaskFolders } from "@shared/work";
-import { afterAll, afterEach, beforeAll, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, TestRunner, vi } from "vitest";
 import { DevicePairing } from "../../src/core/devices/pairing";
 import { createForgeResolver, type Forge } from "../../src/core/forge";
 import type { ComputerAccounts } from "../../src/core/helper/accounts";
@@ -24,6 +25,7 @@ import { type HelperRun, startHelper } from "../../src/core/helper/run";
 import { SessionHost } from "../../src/core/helper/sessionHost";
 import { startSignIns } from "../../src/core/helper/signIns";
 import { WorkingCopies } from "../../src/core/helper/workingCopies";
+import { PlanRefusals } from "../../src/core/image/imageService";
 import { JobManager } from "../../src/core/jobs/jobManager";
 import type { AccountVault } from "../../src/core/pi/accountVault";
 import { CREWMATE_TOOLS } from "../../src/core/pi/crewmateTaskTools";
@@ -45,11 +47,13 @@ import {
   writeAnthropicToolUse,
 } from "./anthropicDialect";
 import { claimedPort } from "./claimedPort";
+import { keepCrewGroupsOff } from "./crewGroupsOff";
 import { piStubRuntime } from "./piStubRuntime";
 import { type PlacedHome, startPlacedHome } from "./placedHome";
 import { stopPlacedWorld, stops } from "./placedWorldStops";
 import { scratchDir } from "./scratchDirs";
 import type { ContractWorld } from "./sessionContract";
+import { untilHolds } from "./traceWait";
 import { moveWorkFolder, olderWorkFolder } from "./workFolderMove";
 
 /**
@@ -95,6 +99,7 @@ let clock: () => number = Date.now;
  */
 export function placedWorldHooks(file: { now: () => number; reset: () => void }): void {
   clock = file.now;
+  keepCrewGroupsOff();
   beforeAll(startPlacedModel);
   afterAll(stopPlacedModel);
   afterEach(async () => {
@@ -121,15 +126,18 @@ export async function stopPlacedModel(): Promise<void> {
 }
 
 /**
- * Waits until `holds`, with no vitest wait, so a browser test's trace can
- * build this world in its Node process; as long as `expect.poll` waits.
+ * Waits until `holds` as long as `expect.poll` waits. In a test, `vi.waitFor`
+ * gives it the test's budget on the worker's load clock (`waitWindow.ts`), so
+ * a runner too busy to schedule the worker never ends the wait. A browser
+ * test's trace builds this world in its command process, outside any test,
+ * where `expect.poll` refuses to run: there vitest's one second counts on that
+ * process's load clock (`traceWait.ts`).
  */
-async function until(holds: () => boolean, what: string, ms = 1_000): Promise<void> {
-  const by = Date.now() + ms;
-  while (!holds()) {
-    if (Date.now() > by) throw new Error(`Timed out waiting for ${what}`);
-    await new Promise((resolve) => setTimeout(resolve, 50));
-  }
+function until(holds: () => boolean, what: string): Promise<void> {
+  if (!TestRunner.getCurrentTest()) return untilHolds(holds, what, 1_000, 50);
+  return vi.waitFor(() => {
+    if (!holds()) throw new Error(`Timed out waiting for ${what}`);
+  });
 }
 
 /** What the model does on one request: call tools, answer, or answer once a test lets it. */
@@ -255,15 +263,18 @@ export function startHome(
     | "secrets"
     | "runbooks"
     | "policyOf"
+    | "workingBranch"
     | "crewApproval"
     | "personal"
     | "build"
+    | "pictures"
   > & {
     /** A task that moves home runs its conversation here on real Pi. */
     runsHere?: boolean;
     claude?: ContractWorld;
     scheduleCopy?: Parameters<typeof startPlacedHome>[0]["scheduleCopy"];
     scheduleRequestLimit?: Parameters<typeof startPlacedHome>[0]["scheduleRequestLimit"];
+    homeLog?: (line: string) => void;
   } = {},
 ): PlacedHome {
   const home = startPlacedHome({
@@ -295,9 +306,11 @@ export function startHome(
     ...(extra.secrets ? { secrets: extra.secrets } : {}),
     ...(extra.runbooks ? { runbooks: extra.runbooks } : {}),
     ...(extra.policyOf ? { policyOf: extra.policyOf } : {}),
+    ...(extra.workingBranch ? { workingBranch: extra.workingBranch } : {}),
     ...(extra.crewApproval ? { crewApproval: extra.crewApproval } : {}),
     ...(extra.personal ? { personal: extra.personal } : {}),
     ...(extra.build ? { build: extra.build } : {}),
+    ...(extra.pictures ? { pictures: true } : {}),
     ...(extra.runsHere
       ? {
           here:
@@ -305,7 +318,10 @@ export function startHome(
             createPiSessionFactory({ agentDir: join(userData, "pi-agent") }),
         }
       : {}),
-    log: (line) => process.env.PLACED_DEBUG && process.stderr.write(`[home] ${line}\n`),
+    log: (line) => {
+      extra.homeLog?.(line);
+      if (process.env.PLACED_DEBUG) process.stderr.write(`[home] ${line}\n`);
+    },
   });
   stops.push(home.quit);
   return home;
@@ -346,6 +362,7 @@ export function signedInTo(
     // Its conversations record cut-offs through their own stand-in below.
     noteCutOff: () => {},
     recordTokenReading: () => {},
+    recordClaudeRateLimit: () => {},
     close: () => {},
   } satisfies ComputerAccounts;
   const forges = {
@@ -361,6 +378,8 @@ export function signedInTo(
     },
     signOut: () => {},
     checkHealth: async () => {},
+    // No sign-in where projects live there: its git endpoint adds none.
+    git: { gitSignIn: async () => undefined, rejected: () => {} },
     close: () => {},
   } satisfies HeldForges;
   return (start: Parameters<typeof startSignIns>[0]) =>
@@ -412,12 +431,20 @@ export async function world(
     /** The contract changes the computer's hello lists; this build's own unless a test stands in an older one. */
     changes?: readonly string[];
     tools?: readonly CrewmateTool[];
+    /** How long the computer waits after its save for its home to update it; `UPDATE_RETURN_MS` unless named. */
+    updateReturnMs?: number;
+    /** Each line the computer logs, as its own log keeps them. */
+    computerLog?: (line: string) => void;
+    /** Each line the home logs, as its own log keeps them, across its restarts. */
+    homeLog?: (line: string) => void;
     /** The home's github.com sign-in, whose integrations its crew there reaches through its task channel. */
     github?: Parameters<typeof startPlacedHome>[0]["github"];
     secrets?: Parameters<typeof startPlacedHome>[0]["secrets"];
     runbooks?: Parameters<typeof startPlacedHome>[0]["runbooks"];
     /** The administrator's policy each task's crew reads for its computer (`CrewSupervisorOptions.policyOf`). */
     policyOf?: Parameters<typeof startPlacedHome>[0]["policyOf"];
+    /** A project's working branch, where its new work starts; absent, none. */
+    workingBranch?: Parameters<typeof startPlacedHome>[0]["workingBranch"];
     /** The crew's approval where a task runs; absent, Full access. */
     crewApproval?: Parameters<typeof startPlacedHome>[0]["crewApproval"];
     /** Google's stand-in, which the home's integrations reach. */
@@ -460,6 +487,12 @@ export async function world(
      * folder, which the computer keeps as the work mode does (`PersonalCopy`).
      */
     personal?: Parameters<typeof startPlacedHome>[0]["personal"];
+    /**
+     * The crew's pictures, served by the home over the computer's own Codex and
+     * Grok accounts and made there beside the crewmate, as the work mode
+     * composes them (`startConversations`, docs/image-generation.md).
+     */
+    pictures?: boolean;
     /**
      * It runs Infinitary from its Ubuntu package, on this version, joined from
      * another computer: its run takes the package install order with this
@@ -669,6 +702,20 @@ export async function world(
             ? { accounts: { of: (binding) => binding.accountId, noteCutOff: () => {} } }
             : {}),
           ...(tools ? { tools } : {}),
+          ...(options.pictures
+            ? {
+                images: {
+                  accounts: async () =>
+                    (options.signedInTo ?? []).filter(
+                      (account) =>
+                        account.providerId === CODEX_PROVIDER_ID ||
+                        account.providerId === GROK_PROVIDER_ID,
+                    ),
+                  allowance: async () => options.allowance?.() ?? null,
+                  refusals: new PlanRefusals(),
+                },
+              }
+            : {}),
           ...(options.leftovers ? { leftovers: placedLeftovers(tasks) } : {}),
           ...(channel
             ? {
@@ -678,7 +725,13 @@ export async function world(
                 },
               }
             : {}),
-          log: (line) => process.env.PLACED_DEBUG && process.stderr.write(`[computer] ${line}\n`),
+          ...(options.updateReturnMs !== undefined
+            ? { updateReturnMs: options.updateReturnMs }
+            : {}),
+          log: (line) => {
+            options.computerLog?.(line);
+            if (process.env.PLACED_DEBUG) process.stderr.write(`[computer] ${line}\n`);
+          },
         });
         const held = host;
         // The orders the computer is still answering when it stops, such as a
@@ -955,16 +1008,25 @@ export async function commit(dir: string, message: string): Promise<string> {
 
 /**
  * A project where it lives - a bare repository on disk with one commit on
- * `main` - and the home's own clone of it, named `home`. Its forge is a plain
+ * `main` - and the home's own clone of it, named `home`. Its objects are in
+ * `format`, or this computer's default without one. Its forge is a plain
  * Git host over that origin, sending from `home` unless named another clone,
  * whose workflow evidence answers one artifact.
  */
-export async function gitProject() {
+export async function gitProject(format?: "sha256") {
   const root = scratchDir("infinitary-placed-project-");
   const origin = join(root, "origin.git");
-  await git(root, ["init", "--quiet", "--bare", "--initial-branch=main", origin]);
+  const made = [
+    "--quiet",
+    "--initial-branch=main",
+    ...(format ? [`--object-format=${format}`] : []),
+  ];
+  await git(root, ["init", ...made, "--bare", origin]);
   const seed = join(root, "seed");
-  await git(root, ["clone", "--quiet", origin, seed]);
+  // A clone of an empty repository may take this computer's default object
+  // format instead of the origin's, so the seed is made in the origin's.
+  await git(root, ["init", ...made, seed]);
+  await git(seed, ["remote", "add", "origin", origin]);
   writeFileSync(join(seed, "README.md"), "# website\n");
   const main = await commit(seed, "chore: start the website");
   await git(seed, ["push", "--quiet", "origin", "HEAD:main"]);

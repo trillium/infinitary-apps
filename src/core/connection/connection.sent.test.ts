@@ -31,7 +31,7 @@ describe("the cut for being behind", () => {
       at.events.emit("inf:event", { type: "firstmate_reply", text: pad });
     await vi.waitFor(() => expect(problems.join("\n")).toMatch(/as behind/));
     expect(problems.join("\n")).toMatch(
-      /cut view .* as behind.*written so far: inf:event \d+\.\d MiB in \d+ frames/,
+      /cut a view connection .* as behind: .*; written so far: inf:event \d+\.\d MiB in \d+ frames/,
     );
     await window.close().catch(() => {});
   });

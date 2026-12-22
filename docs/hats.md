@@ -24,6 +24,7 @@ Type at the cursor in input boxes is a row of its own (`type-at-cursor`, `inf:se
 | Hat shapes | `cursorless.hatEnablement.shapes` | none beyond the plain shape |
 | Hat size | `cursorless.hatSizeAdjustment` | 0 percent |
 | Hat height | `cursorless.hatVerticalOffset` | 0 percent |
+| Line height for hats | none: Infinitary's own, this Mac's look | on |
 
 VS Code's other Cursorless settings stay at their defaults: penalties, stability, redraw delay, word separators, theme colors and keyboard mode.
 
@@ -34,6 +35,29 @@ It hides the hats and leaves Cursorless on, so hat mode refuses while they are h
 Turning the switch on shows the hats when Show hats at start is on.
 It has a key on a Mac (⌃⌥H) and none on Linux and Windows, where command search runs it; it refuses in words while the switch is off.
 `window run` runs it, since it only changes how the window looks.
+
+## Line height for hats
+
+A hat sits on the top edge of its word's text box, the font's ascent and descent, so where lines are set closer than the text box and a hat, it covers the descenders of the line above, and on a card's tight title the letters themselves.
+Line height for hats, on by default in every home, spaces the window's lines apart while hats show, so each hat sits between its word and the line above.
+It lives in the Cursorless group but is part of this Mac's look (`hatsLineHeight` in `src/shared/preferences.ts`, `docs/saved-data-compatibility.md`), not of the hats row, so an older build or a view that does not list `hats-line-height` never meets it.
+The core keeps it in a row of its own, `hats-line-height`, written only while it is off.
+
+While Cursorless is on, hats show and the setting is on, the overlay (`src/renderer/src/hats/hatsLineHeight.ts`) measures the text box of each type face the window sets words in (`--font-ui`, `--font-text`, `--font-mono`, which a person may change, `docs/fonts.md`) before every scan, and sets `--hats-leading` on the document's root with the mark `data-hats-line-height`, whose value is that line height, so one attribute says that the lines are spaced and how far.
+The spacing has an effect of its own, apart from the scan, so entering hat mode or changing Hat size or Hat height only updates the value and never takes the spacing away between scans.
+A text box that sizes itself in pixels, the message box, a card's reply and the Crewmate tab's box (`docs/composer.md`), watches that mark and measures its draft again, so a draft keeps every line in view as the spacing turns on or off.
+Such a box refits from its watch of the mark, and a height it sets is no change the scan's watch sees, so a round that moved the lines, by changing the spacing or ending it, waits one microtask, until that watch's callback has run, and reads the draft's words where they end up.
+`hatLineHeight` in `src/shared/hats.ts` works it out as a multiple of each line's font size: the tallest text box, the hat's size at Hat size (never less than a usual hat, so lines never draw closer), the Hat height lift when it is raised, and a tenth of the font size for the whole pixels the overlay rounds the hat to.
+`hats.css` then sets every element of the window's own document to that line height, and the type tokens `--leading-body` and `--leading-tight` with it; an element whose own style fixes its line height, such as a button's or a key cap's, keeps it, so a control's size does not change.
+Hidden hats, Cursorless off or the setting off remove the mark, and the window has its own spacing again.
+A card's or a panel's frame is a page of its own, which the window's style does not reach, so the window sends the same line height with every `hats-read`, and its bridge sets it on the page's lines and the page's type tokens before it reads them; an element whose own style fixes its line height keeps it, as in the window ("Cards and panels").
+A drawing (`svg`), where no hat is drawn, keeps the page's own line height and type tokens, which the bridge reads before its sheet goes in, so words sized to fill a drawing's box stay inside it.
+Hidden hats, Cursorless off or the setting off send `hats-space` with no line height to every page, and the page has its own spacing again.
+A page sets its words in the window's own faces (`docs/fonts.md`, a frame's document carries the fonts of its birth), so the window's multiple fits them.
+
+The Settings switch sits under Show hats at start and is greyed while Cursorless is off.
+`hats.line-height`, Turn line height for hats on or off, flips it from command search or `infinitary-axi window run`, which a voice program can call (`docs/keyboard.md`, "From outside the window"); it has no default key, and refuses in words where `hats.toggle` does.
+The first mate turns it with the `hats-line-height` line of the action catalog, `{ on }`.
 
 ## What wears a hat
 
@@ -109,7 +133,8 @@ A word is acted on only while the page still reads it as it did at the read, so 
 The window shows its own hats first and the pages' when they answer, keeping the pages' last hats drawn and allocated meanwhile, so a card's hat neither blinks nor changes letter and a page that never answers costs only its own hats.
 Escape leaves hat mode at once, even while a page has not answered.
 The bridge answers `hats-acted` with `done`, `moved` (the page changed since the read), `none` (nothing to follow) or `locked` (read-only text, a read-only or disabled box, or a word outside a text box), and the window says so in words.
-Every message carries the document id and a sequence number, and the window takes an answer only for the sequence it asked.
+`hats-read` also carries the line height Line height for hats sets, or none, and `hats-space` carries only that, with no sequence number and no answer: the bridge keeps the rule in a constructed style sheet adopted by the document, so it adds no node the page or its own watch sees, and a change of it arms nothing new but says `hats-moved` once a read armed it, since the page's height changes with it.
+Every message carries the document id, each but `hats-space` a sequence number, and the window takes an answer only for the sequence it asked.
 A secret field is never read, placed or edited, and a card's page cannot learn more than it already shows.
 `docs/live-prototype-security.md`, "Hats in a card" holds the permissions.
 
@@ -148,6 +173,10 @@ Vertical ranges, a compound target that needs a cursor on each of several target
 `src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls, and which letters stay bare.
 `src/renderer/src/hats/hatsState.test.ts` holds the switch, the toggle and the key recording.
 `src/renderer/src/hats/hatActions.test.ts` holds which fields chuck, change and bring may write, and copy's write and its notice.
+`tests/browser/hats-line-height.test.tsx` draws the real window with a card whose title wraps: each hat over its second line sits below the letters of the first while the setting is on, a four-line draft written while it is off shows every line once it turns on, with a hat on each, grows again with a bigger hat and keeps a hat on each line as it turns off, and the command, hidden hats, Cursorless off and the Settings switch by keys each give the title its own spacing back.
+`tests/browser/hats-line-height-draft.test.tsx` draws the overlay and a draft box at the foot of a column with no card's or panel's page, whose answer would read the window again: as the spacing turns on, grows with a bigger hat and turns off, the hats the round draws are where a fresh read puts them, one on each line of the draft.
+`tests/browser/hats-line-height-cards.test.tsx` draws the real window with a card whose body wraps over four lines: as a fresh read of the page draws them, the hats over its later lines sit below the letters of the line above, with a bigger hat too, and the command, hidden hats and Cursorless off give the page its own spacing back; a drawing in the body keeps the page's own line height throughout.
+`src/core/core.settingsParity.forkSwitches.test.ts` reads Line height for hats on in a fresh home and turns it off and on through the first mate's `app_change`, as its Settings switch does.
 `tests/browser/hats-settings.test.tsx` draws the real window: a card's title wears a hat on every word, and Settings, Appearance puts hats on its tabs and theme tiles and none on a row's title or description.
 `tests/browser/hats-scan.test.ts` scans a real layout: a bullet with bold words and a link, a table row, a button and a preformatted block as lines, clipped and scrolled text, a covered message box and the measuring a busy window needs, counted, never timed.
 `tests/browser/frame-hats.test.ts` runs the real bridge in a sandboxed frame: line grouping, secret fields, take, follow, chuck and its refusals, and placement.
@@ -163,5 +192,6 @@ Vertical ranges, a compound target that needs a cursor on each of several target
 A window started again reads the row once more when its first mate answers (`rereadHats`, held by `hatsState.test.ts` and, through the store's return to reach, `store.reconnect.test.ts`).
 A journey's launch (`launchApp`) saves the hats row off in the launched folder before the app starts, unless the journey passes `hats: true` or already saved a row, so a journey that does not test hats keeps its pixels and hit tests and the board counts no task.
 A folder seeded at another schema is left unopened and its row is turned off through the app; a journey that starts a first mate on a folder before launching a window on it saves the row first, and a window joined to another first mate leaves that first mate's row alone.
-`tests/e2e/cursorless-hats.spec.ts` starts with Cursorless on, turns it off and on again in Settings, hides and shows hats from command search, and takes, copies, brings, follows and chucks words by their hats with real keys under the default Vim preset.
+A browser test's home keeps hats on but saves Line height for hats off before its seed and boot (`tests/helpers/browserFreshHome.ts`), so a browser test that measures a layout measures the window's own spacing; the seeds of `tests/browser/hats-line-height.test.tsx` and `tests/browser/hats-line-height-cards.test.tsx` turn it on.
+`tests/e2e/cursorless-hats.spec.ts` starts with Cursorless on, turns it off and on again in Settings, turns Line height for hats off by its switch's keys and on from command search, hides and shows hats from command search, and takes, copies, brings, follows and chucks words by their hats with real keys under the default Vim preset.
 It also scrolls the message by a line and expects each hat to stay, and, on a Mac, starts hat mode with a card's frame focused and expects the frame to hear no key.

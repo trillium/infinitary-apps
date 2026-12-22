@@ -1,6 +1,5 @@
 import type { AccountView } from "@shared/accounts";
 import type { AccountUseWhen } from "@shared/accountUseWhen";
-import type { ApprovalMode } from "@shared/approvalMode";
 import { AUTOMATIC_COMPUTER, PLACEMENT_FACTS_SINCE, type PlacementFacts } from "@shared/placement";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import type { RepoView } from "@shared/repos";
@@ -39,7 +38,6 @@ const at = (hour: number) => new Date(2026, 11, 14, hour, 0).getTime();
 const NOW = at(14);
 const OPUS = { provider: CLAUDE_PROVIDER_ID, id: "claude-opus-5-5" };
 const SONNET = { provider: CLAUDE_PROVIDER_ID, id: "claude-sonnet-5-5" };
-const GROK = { provider: "xai", id: "grok-4.7" };
 const NIGHTS: AccountUseWhen = {
   use: "rules",
   when: [{ k: "hours", from: 23, to: 7, days: "every" }],
@@ -66,50 +64,36 @@ const observation: ResourceObservation = {
   },
 };
 
-/** A seat is a Claude account serving Opus and Sonnet, or with `grok` a Grok key serving Grok. */
-type Seat = { id: string; rule?: AccountUseWhen; useOn?: string[]; grok?: true };
-
-const providerOf = (seat: Seat) => (seat.grok ? GROK.provider : CLAUDE_PROVIDER_ID);
-const modelsOf = (seat: Seat) => (seat.grok ? [GROK] : [OPUS, SONNET]);
-
-function account(seat: Seat): AccountView {
+function claude(id: string, useOn?: string[]): AccountView {
   return {
-    id: seat.id,
-    providerId: providerOf(seat),
-    kind: seat.grok ? "api_key" : "subscription_oauth",
-    label: `${seat.id}@example.com`,
+    id,
+    providerId: CLAUDE_PROVIDER_ID,
+    kind: "subscription_oauth",
+    label: `${id}@example.com`,
     enabled: true,
     connected: true,
     pinned: false,
     createdAt: 1,
-    ...(seat.grok ? {} : { claudeLogin: "own-folder" as const }),
-    ...(seat.useOn ? { useOn: seat.useOn } : {}),
+    claudeLogin: "own-folder",
+    ...(useOn ? { useOn } : {}),
   };
 }
 
+type Seat = { id: string; rule?: AccountUseWhen; useOn?: string[] };
+
 /**
  * One Automatic project's comparison: this computer with `home` seats, and,
- * when `there` is given, a Mac mini with those seats. With `onlyThere` the
- * project needs a program only the Mac mini has. `mode` is the crew's
- * approval mode on every computer, Full access when absent. With
- * `heldAfterCommit` or `modeAfterCommit` the task is first committed to a
- * computer, then that rule is saved on every home seat or that mode chosen,
- * and the committed task compared again.
+ * when `there` is given, a Mac mini with those seats, each serving Opus and
+ * Sonnet. With `onlyThere` the project needs a program only the Mac mini has.
+ * With `heldAfterCommit` the task is first committed to a computer, then that
+ * rule is saved on every home seat and the committed task compared again.
  */
 async function compare(
-  setup: {
-    home: Seat[];
-    there?: Seat[];
-    onlyThere?: boolean;
-    mode?: ApprovalMode;
-    heldAfterCommit?: AccountUseWhen;
-    modeAfterCommit?: ApprovalMode;
-  },
+  setup: { home: Seat[]; there?: Seat[]; onlyThere?: boolean; heldAfterCommit?: AccountUseWhen },
   shape: WorkShape = { kind: "fix" },
 ) {
   const db = openInMemoryDatabase();
   const settings = new SettingsStore(db);
-  let mode = setup.mode ?? "full";
   for (const seat of setup.home) if (seat.rule) settings.setAccountUseWhen(seat.id, seat.rule);
   for (const seat of setup.there ?? [])
     if (seat.rule) settings.setAccountUseWhen(`${seat.id}@mini`, seat.rule);
@@ -125,10 +109,10 @@ async function compare(
     pool: {
       list: (providerId?: string) =>
         setup.home
-          .filter((seat) => providerId === undefined || providerId === providerOf(seat))
+          .filter(() => providerId === undefined || providerId === CLAUDE_PROVIDER_ID)
           .map((seat) => ({
             id: seat.id,
-            providerId: providerOf(seat),
+            providerId: CLAUDE_PROVIDER_ID,
             label: seat.id,
             enabled: true,
           })),
@@ -145,17 +129,15 @@ async function compare(
     projectOf: () => PROJECT,
     now: () => NOW,
   });
-  const homeModels = [OPUS, SONNET, GROK].filter((model) =>
-    setup.home.some((seat) => modelsOf(seat).includes(model)),
-  );
+  const homeModels = setup.home.length ? [OPUS, SONNET] : [];
   const slots = new ModelSlots({
     settings,
     accounts: () =>
       setup.home.map((seat) => ({
         accountId: seat.id,
         accountLabel: seat.id,
-        providerId: providerOf(seat),
-        models: modelsOf(seat),
+        providerId: CLAUDE_PROVIDER_ID,
+        models: [OPUS, SONNET],
       })),
     quotaModels: () => undefined,
   });
@@ -168,14 +150,12 @@ async function compare(
         models: [
           { provider: "claude", id: OPUS.id, label: "opus", effectivePercentRemaining: 80 },
           { provider: "claude", id: SONNET.id, label: "sonnet", effectivePercentRemaining: 80 },
-          { provider: "grok", id: GROK.id, label: "grok", effectivePercentRemaining: 80 },
         ],
       }),
       latest: () => undefined,
     } as unknown as QuotaService,
     availableModels: () => homeModels,
     slots,
-    crewMode: () => mode,
     servesProject: (provider, taskId, modelId, placed) =>
       home.servesProject(provider, taskId, modelId, placed),
     servesRules: (provider, taskId, modelId, placed) =>
@@ -184,9 +164,9 @@ async function compare(
   });
   const signIns: ComputerSignIns = {
     providers: [],
-    accounts: (setup.there ?? []).map(account),
+    accounts: (setup.there ?? []).map((seat) => claude(seat.id, seat.useOn)),
     quota: { generatedAt: new Date(NOW).toISOString(), fetchedAt: NOW, providers: [] },
-    served: (setup.there ?? []).map((seat) => ({ accountId: seat.id, models: modelsOf(seat) })),
+    served: (setup.there ?? []).map((seat) => ({ accountId: seat.id, models: [OPUS, SONNET] })),
   };
   const tasks = new TaskService({ db: freshDatabase(), strict: true });
   const resource = {
@@ -220,7 +200,12 @@ async function compare(
     selectors: () =>
       computerSelectors(() => signIns, {
         now: () => NOW,
-        home,
+        // This Mac's own account facts, as every computer builds them (`ownAccountFacts`).
+        home: () => ({
+          accounts: setup.home.map((seat) => claude(seat.id, seat.useOn)),
+          quota: { generatedAt: new Date(NOW).toISOString(), fetchedAt: NOW, providers: [] },
+          served: setup.home.map((seat) => ({ accountId: seat.id, models: [OPUS, SONNET] })),
+        }),
         decisions,
         projectOf: () => PROJECT,
         useWhen,
@@ -268,7 +253,6 @@ async function compare(
     catalog: () => [
       { ...OPUS, name: "Claude Opus 5.5" },
       { ...SONNET, name: "Claude Sonnet 5.5" },
-      { ...GROK, name: "Grok 4.7" },
     ],
     now: () => Date.now(),
     running: () => false,
@@ -285,12 +269,10 @@ async function compare(
   try {
     const first = await placement.choose(task, site, task.title, shape);
     let answer = first;
-    if (setup.heldAfterCommit || setup.modeAfterCommit) {
+    if (setup.heldAfterCommit) {
       if (!first || !("computerId" in first))
         throw new Error("the first comparison chose no computer");
-      if (setup.heldAfterCommit)
-        for (const seat of setup.home) settings.setAccountUseWhen(seat.id, setup.heldAfterCommit);
-      if (setup.modeAfterCommit) mode = setup.modeAfterCommit;
+      for (const seat of setup.home) settings.setAccountUseWhen(seat.id, setup.heldAfterCommit);
       answer = await placement.choose(task, site, task.title, shape);
     }
     const notes = tasks
@@ -388,59 +370,5 @@ describe("An Automatic task no computer takes only because of a limit", () => {
     );
     expect(waitOf(answer)?.limited).toEqual({ useWhenOnly: true, useWhenUntil: at(23) });
     expect(waitOf(answer)?.held).toBeUndefined();
-  });
-});
-
-// FORK-588: the crew's approval mode outside Full access keeps every model
-// but Claude's from a crewmate (docs/managed-policy.md, "Approval modes"),
-// so a task no Claude model can take on any computer says the crew-actions
-// wait, as a This computer start says it, and this computer is not chosen
-// on its runtime default for it.
-describe("An Automatic task no computer takes only because of the crew's approval mode", () => {
-  beforeEach(() => {
-    vi.useFakeTimers({ now: new Date(NOW), toFake: ["Date"] });
-  });
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
-  it("holds this computer on the approval mode instead of choosing it with no model", async () => {
-    const { answer, notes } = await compare({ home: [{ id: "grok", grok: true }], mode: "ask" });
-    expect(notes.filter((note) => note.startsWith("Automatic chose"))).toEqual([]);
-    expect(waitOf(answer)?.limited).toEqual({ approvalOnly: "ask" });
-  });
-
-  it("waits on the approval mode of a computer that runs work whose every account is Grok's", async () => {
-    const { answer } = await compare({
-      home: [],
-      there: [
-        { id: "seat-a", grok: true },
-        { id: "seat-b", grok: true },
-      ],
-      onlyThere: true,
-      mode: "auto",
-    });
-    expect(answer && "computerId" in answer).toBe(false);
-    expect(waitOf(answer)?.limited).toEqual({ approvalOnly: "auto" });
-  });
-
-  it("says the crew-actions wait, not the named-model wait, for a named model the mode keeps out", async () => {
-    const { answer } = await compare(
-      { home: [{ id: "grok", grok: true }], mode: "ask" },
-      { kind: "fix", override_model_id: `${GROK.provider}/${GROK.id}` },
-    );
-    expect(waitOf(answer)?.limited).toEqual({ approvalOnly: "ask" });
-    expect(waitOf(answer)?.namedUnserved).toBeUndefined();
-  });
-
-  // A task committed to this computer before the mode left Full access says
-  // the crew-actions wait on its retried start, never the named-model wait.
-  it("says the crew-actions wait for a named model on this computer once the mode changes after commit", async () => {
-    const { answer } = await compare(
-      { home: [{ id: "grok", grok: true }], modeAfterCommit: "ask" },
-      { kind: "fix", override_model_id: `${GROK.provider}/${GROK.id}` },
-    );
-    expect(waitOf(answer)?.limited).toEqual({ approvalOnly: "ask" });
-    expect(waitOf(answer)?.namedUnserved).toBeUndefined();
   });
 });

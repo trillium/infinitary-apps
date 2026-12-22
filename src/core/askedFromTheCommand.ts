@@ -1,5 +1,11 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { connectorThrough, THROUGH_THE_COMMAND, type Through } from "@shared/through";
+import {
+  connectorThrough,
+  type MarkedThrough,
+  THROUGH_THE_COMMAND,
+  THROUGH_THE_VOICE,
+  type Through,
+} from "@shared/through";
 
 /**
  * Work the captain's own command, `infinitary-axi`, or a service the captain
@@ -8,6 +14,11 @@ import { connectorThrough, THROUGH_THE_COMMAND, type Through } from "@shared/thr
  * it changes is recorded as the captain's from the command or the service, so
  * the record and the first mate can tell it from a click in the window. Only
  * the command's door enters either.
+ *
+ * A call's voice answering the card in front (docs/live-voice.md,
+ * "Answering the card in front") acts as the captain's hand the same way,
+ * and what it changes is recorded as through the voice. Only the call's
+ * own press enters that.
  */
 export type Asking =
   | { kind: "command" }
@@ -18,12 +29,13 @@ export type Asking =
       holds: (kind: string) => boolean;
       /** The one project a client is limited to; absent for a service with no limit. */
       project?: string;
-    };
+    }
+  | { kind: "voice" };
 
 const asking = new AsyncLocalStorage<Asking>();
 
 /** The `through` an event the captain's command caused carries in its data. */
-export { THROUGH_THE_COMMAND };
+export { THROUGH_THE_COMMAND, THROUGH_THE_VOICE };
 
 export function asTheCommand<T>(work: () => T): T {
   return asking.run({ kind: "command" }, work);
@@ -39,8 +51,15 @@ export function asTheConnector<T>(
   return asking.run({ kind: "connector", service, holds, ...(project ? { project } : {}) }, work);
 }
 
+/** Runs `work` as a call's voice pressing for the captain. */
+export function asTheVoice<T>(work: () => T): T {
+  return asking.run({ kind: "voice" }, work);
+}
+
+/** Whether the captain's command or a connected service asks now; a call's voice is not either. */
 export function askedFromTheCommand(): boolean {
-  return asking.getStore() !== undefined;
+  const now = asking.getStore();
+  return now !== undefined && now.kind !== "voice";
 }
 
 /** The connected service asking now, when one is. */
@@ -54,12 +73,18 @@ export function connectorNow():
 }
 
 /**
- * The mark a record the captain writes now carries: `command` while a
- * request of the captain's command runs, `connector:<service>` for a
- * connected service's, else none (the window).
+ * The mark a choice, thread line or timeline entry the captain makes now
+ * carries: `command` while a request of the captain's command runs,
+ * `connector:<service>` for a connected service's, `voice` while a call's
+ * voice presses, else none (the window).
  */
-export function throughNow(): Through | undefined {
+export function throughNow(): MarkedThrough | undefined {
+  return asking.getStore()?.kind === "voice" ? THROUGH_THE_VOICE : messageThroughNow();
+}
+
+/** The mark a message carries: the command's or a service's, since one said on a call is `spoken`. */
+export function messageThroughNow(): Through | undefined {
   const now = asking.getStore();
-  if (!now) return undefined;
+  if (!now || now.kind === "voice") return undefined;
   return now.kind === "connector" ? connectorThrough(now.service) : THROUGH_THE_COMMAND;
 }

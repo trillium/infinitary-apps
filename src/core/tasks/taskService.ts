@@ -19,7 +19,8 @@ import {
   type TaskPolicyEdits,
 } from "@shared/taskPolicies";
 import type { DropEffects } from "@shared/tasks";
-import { savedTaskTitle } from "@shared/taskTitle";
+import type { TaskTime } from "@shared/taskTime";
+import { savedShortTitle, savedTaskTitle, shortTitleRefusal } from "@shared/taskTitle";
 import type { RepetitionNotice, ToolObservation } from "@shared/toolCompletion";
 import type { BriefPart, SpawnIntent } from "../orchestrator/intentBrief";
 import { isHostRaisedShape } from "../storage/changeStore";
@@ -40,6 +41,7 @@ import type {
   TaskRetentionFields,
   TaskStartPolicy,
   TaskStatus,
+  TreeCounts,
 } from "../storage/taskRecords";
 import {
   REFERENCE_SHAPE_FIELDS,
@@ -54,10 +56,14 @@ import {
   selectTasks,
   type TaskSelectionInput,
 } from "../storage/taskSelection";
+import { isLean } from "./boardRecords";
 import { compactBrief, expandBrief, reportHash } from "./briefReceipt";
 import { admitUnderParent, type ContainerLoop, reopenHeldContainers } from "./containerParents";
 import { CrewFilings, type FileFollowupInput, type FileFollowupResult } from "./crewFilings";
+import { GateAllowances } from "./gateAllowances";
+import { type KeptLoadRun, keepLoadRuns } from "./keptLoadRuns";
 import { ListedTasks } from "./listedTasks";
+import { readAheadLive } from "./liveReadAhead";
 import {
   joinWithRepositories,
   moveIntoProject,
@@ -233,6 +239,12 @@ export type UpdateTaskPatch = {
    */
   runsOn?: { ask: string | null; words: string };
   title?: string;
+  /**
+   * A new short title; empty clears it. A new title without one clears the
+   * saved one too, as it named the old title (docs/task-record.md, "A
+   * task's short title").
+   */
+  shortTitle?: string;
   goal?: string | null;
   priority?: number;
   startPolicy?: TaskStartPolicy;
@@ -244,6 +256,8 @@ export type CreateTaskInput = {
   id: string;
   kind?: TaskKind;
   title: string;
+  /** Its author's short title, already let through `shortTitleRefusal`. */
+  shortTitle?: string | null;
   prompt: string;
   goal?: string | null;
   intent?: SpawnIntent | null;
@@ -321,6 +335,8 @@ export class TaskService {
   readonly placement: TaskPlacement;
   /** The change, its validation, write asks and required actions (taskDeliveries.ts). */
   readonly delivery: TaskDeliveries;
+  /** The captain's yes that lets one stopped call run once (gateAllowances.ts). */
+  readonly gateAllowances: GateAllowances;
   /** A crewmate's turns: activity, reports, steers and replies (taskTurns.ts). */
   readonly turns: TaskTurns;
   /** Recorded sessions and specifications, import, discards and the purge (taskArchive.ts). */
@@ -343,6 +359,7 @@ export class TaskService {
     this.capture = new TaskCapture(this.writer, this);
     this.placement = new TaskPlacement(this.writer);
     this.delivery = new TaskDeliveries(this.writer, this);
+    this.gateAllowances = new GateAllowances(this.writer);
     this.turns = new TaskTurns(this.writer, this);
     this.archive = new TaskArchive(this.writer, this);
     this.closes = new RecordCloses(this.writer, this);
@@ -382,6 +399,11 @@ export class TaskService {
     new TaskRepetitionStore(this.writer.db).consume(id, event, enqueue);
   }
 
+  /** A stream's completions before `sequence` were lost on their way here (`TaskRepetitionStore.resume`). */
+  resumeObservations(id: string, stream: string, sequence: number): void {
+    new TaskRepetitionStore(this.writer.db).resume(id, stream, sequence);
+  }
+
   /** Publish derived host facts without rewriting activity or its idle clock. */
   refreshPresentation(taskIds: readonly string[]): void {
     this.writer.write(() => {
@@ -404,9 +426,17 @@ export class TaskService {
     return this.writer.store.boardSeq();
   }
 
+  /** Reads ahead, into the current projection, what a pass reads of each of these tasks (`readAheadLive`). */
+  readAhead(ids: readonly string[]): void {
+    readAheadLive(this.writer, ids);
+  }
+
   /** One synchronous projection shares task reads, never a conversation or turn's writes. */
   readProjection<T>(read: () => T, known: readonly TaskRecord[] = []): T {
-    const project = () => this.writer.store.readProjection(read, known);
+    // A lean board row reads its left-out words through `get`, so serving it
+    // as the record would read it back from itself (`boardRecords.ts`).
+    const whole = known.some(isLean) ? known.filter((record) => !isLean(record)) : known;
+    const project = () => this.writer.store.readProjection(read, whole);
     const run = () => (this.options.readFacts ? this.options.readFacts(project) : project());
     if (this.writer.projection) return run();
     this.writer.projection = {
@@ -417,6 +447,15 @@ export class TaskService {
       blocksIn: new Map(),
       activeWaiters: new Map(),
       facts: new Map(),
+      attributions: new Map(),
+      originEvents: new Map(),
+      stopLines: new Map(),
+      startGoes: new Map(),
+      raisedOn: new Map(),
+      lastReports: new Map(),
+      restarts: new Map(),
+      escalatedTo: new Map(),
+      escalatedFrom: new Map(),
     };
     try {
       return run();
@@ -561,6 +600,11 @@ export class TaskService {
     return this.writer.store.countActiveByDevice();
   }
 
+  /** Where each running crewmate turn runs: a device id, or null on this computer (`TaskRecords.workingDevices`). */
+  workingDevices(): (string | null)[] {
+    return this.writer.store.workingDevices();
+  }
+
   /** How many active independent reviews each computer holds, counted without composing task records. */
   activeReviewCountsByDevice(): Map<string, number> {
     return this.writer.store.countActiveReviewsByDevice();
@@ -676,6 +720,11 @@ export class TaskService {
     return this.writer.store.childCounts(parentIds);
   }
 
+  /** Every task under each of these parents at any depth, for a parent whose parts have parts. */
+  treeCounts(parentIds: readonly string[]): Map<string, TreeCounts> {
+    return this.writer.store.treeCounts(parentIds);
+  }
+
   timeline(id: string): TaskEvent[] {
     return this.writer.events.listFor(id);
   }
@@ -707,7 +756,16 @@ export class TaskService {
 
   /** Latest host-observed recovery fact; no session is opened by this read. */
   restartObservation(id: string): Pick<TaskEvent, "at" | "text"> | undefined {
-    return this.writer.events.latestRestartObservation(id);
+    const known = this.writer.projection?.restarts;
+    if (known?.has(id)) return known.get(id);
+    const event = this.writer.events.latestRestartObservation(id);
+    known?.set(id, event);
+    return event;
+  }
+
+  /** `TaskWriter.readAheadTaskFacts`: the roster's per-task reads for these tasks, a statement per kind. */
+  readAheadTaskFacts(ids: readonly string[]): void {
+    this.writer.readAheadTaskFacts(ids);
   }
 
   /** One timeline event by its id, whatever its task; undefined once it is gone. */
@@ -746,7 +804,11 @@ export class TaskService {
 
   /** When the task's crewmate last reported (INF-1244: its crew line says how long ago). */
   lastReportAt(id: string): number | undefined {
-    return this.writer.events.latestAt(id, "report");
+    const known = this.writer.projection?.lastReports;
+    if (known?.has(id)) return known.get(id);
+    const at = this.writer.events.latestAt(id, "report");
+    known?.set(id, at);
+    return at;
   }
 
   /** The newer of the task's last check-back report and its last steer carrying none of these cards. */
@@ -820,13 +882,23 @@ export class TaskService {
   servedBrief(receipt: TaskEvent): string {
     const reports = new Map<string, TaskEvent[]>();
     return expandBrief(receipt.text, receipt.data, (ref) => {
+      // The named event alone, by its id: a brief can name dozens of reports
+      // of a task whose whole history runs to megabytes, and the record
+      // reads its brief back on every read of the record.
+      const named = this.writer.events.get(ref.event);
+      if (
+        named?.taskId === ref.task &&
+        named.kind === "report" &&
+        reportHash(named.text) === ref.sha256
+      )
+        return named.text;
+      // Ids are local to one database: once a reload renumbers them, the
+      // task's report whose text hashes the same.
       let own = reports.get(ref.task);
       if (!own) {
         own = this.writer.events.listFor(ref.task).filter((event) => event.kind === "report");
         reports.set(ref.task, own);
       }
-      const named = own.find((event) => event.id === ref.event);
-      if (named && reportHash(named.text) === ref.sha256) return named.text;
       return own.find((event) => reportHash(event.text) === ref.sha256)?.text;
     });
   }
@@ -935,6 +1007,7 @@ export class TaskService {
         // The last guard (docs/task-record.md, "A task's title"): a title
         // past its room that reaches the row is the host's own.
         title: savedTaskTitle(input.title),
+        shortTitle: savedRoomyShortTitle(input.shortTitle),
         goal: input.goal ?? input.intent?.goal ?? null,
         intent: input.intent ?? null,
         prompt: input.prompt,
@@ -1234,6 +1307,11 @@ export class TaskService {
     this.filings.noteProgress(...args);
   }
 
+  /** One action gate verdict onto the task's timeline (`crewFilings.ts`). */
+  noteActionVerdict(...args: Parameters<CrewFilings["noteActionVerdict"]>): void {
+    this.filings.noteActionVerdict(...args);
+  }
+
   /** A follow-up the crewmate found (`crewFilings.ts`). */
   fileFollowup(input: FileFollowupInput): FileFollowupResult {
     return this.filings.fileFollowup(input);
@@ -1372,6 +1450,23 @@ export class TaskService {
     run();
   }
 
+  /**
+   * Keeps declared heavy runs that left their lines on their tasks, each
+   * once (`keptLoadRuns.ts`); answers the ids its sender may stop sending.
+   */
+  keepLoadRuns(runs: readonly { taskId: string; run: KeptLoadRun }[]): string[] {
+    return keepLoadRuns(this.writer, runs);
+  }
+
+  /**
+   * How a close reads the task's time to keep its totals (docs/task-record.md,
+   * "A finished task's time, kept"): the read its Timeline tab draws, which
+   * needs owners built after this service.
+   */
+  keepTimeAtClose(read: (record: TaskRecord) => TaskTime): void {
+    this.writer.timeAtClose = read;
+  }
+
   /** Close the record (`recordCloses.ts`). */
   close(id: string, input: CloseInput): void {
     this.closes.close(id, input);
@@ -1403,4 +1498,14 @@ export class TaskService {
     }
     return this.projects.scratch();
   }
+}
+
+/**
+ * The last guard on a short title (docs/task-record.md, "A task's short
+ * title"): its authors refuse one past its room, so one that reaches the row
+ * anyway is saved as none rather than cut.
+ */
+export function savedRoomyShortTitle(shortTitle: string | null | undefined): string | null {
+  const saved = savedShortTitle(shortTitle);
+  return saved && !shortTitleRefusal(saved) ? saved : null;
 }

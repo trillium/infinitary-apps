@@ -24,3 +24,9 @@ Upstream main bfa628bf0 has no path that records presses, ties a request to the 
 ## For the merge
 
 Keep. Upstream changes to the invoke registry, `HomeLink.send`, the connection's `answer` or `packInvokeFrames` meet this change: keep the follower, the `trail` field and the contract change gate. An upstream edit to the `inf:app:healthcheck` handler in `src/core/dispatcher.ts` lands in `src/core/dispatcher/homeSelfHandlers.ts`.
+
+`windowFacts` in src/renderer/src/app/shellCommands.ts reads `trailKept` through a getter, so only `trail.export`'s refusal touches `window.infinitary.trail`. Upstream's window tests stand in a bridge with only the parts their commands read (v0.8.20's voiceMove.test.ts and callTestKit.ts have no `trail`), and an eager read failed every one of their command checks. Keep it a getter.
+
+In tests/e2e/interaction-trail.spec.ts the export waits until the window's press has left its settle window (`trail.pressing()` reads null): after the merge of upstream's v0.8.20 the first mate's computer dropped the pressed card about 200 ms after the press, and the export came before the window wrote the press's outcome. Keep that wait through any change to the journey.
+
+The window API's trail types, `TrailPress` and `WindowTrail`, live in src/shared/interactionTrail.ts, and src/shared/windowApi.ts imports `WindowTrail` for `FirstmateApi.trail`: upstream's size check refuses a change that grows a code file past 1,800 lines, and windowApi.ts reached it after the merge of upstream's v0.8.20.

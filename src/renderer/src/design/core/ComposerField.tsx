@@ -11,6 +11,7 @@ import {
 import { HATS_LINE_HEIGHT_MARK } from "@shared/hats";
 import type React from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { revealCaretSoon } from "./composerCaret";
 import {
   type ComposerHistory,
   changedRange,
@@ -138,6 +139,8 @@ function asOwnEdit(field: HTMLTextAreaElement, kind: EditKind | "restore", edit:
     edit();
   } finally {
     ownEdit = outer;
+    // Chromium scrolls to the caret after a typed key, never after a scripted edit.
+    revealCaretSoon(field);
   }
 }
 
@@ -675,6 +678,7 @@ export function ComposerCount({ length, max }: { length: number; max: number }) 
   return (
     <span
       data-composer-count={band}
+      dir="ltr"
       aria-hidden="true"
       style={{
         flexShrink: 0,

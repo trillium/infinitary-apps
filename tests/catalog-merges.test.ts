@@ -49,6 +49,7 @@ const TEXT_SIZE = {
   fr: "Taille du texte",
   ja: "文字サイズ",
   ko: "글자 크기",
+  pl: "Rozmiar tekstu",
   "pt-BR": "Tamanho do texto",
   ru: "Размер текста",
   vi: "Cỡ chữ",
@@ -63,6 +64,7 @@ const PAUSED = {
   fr: "En pause",
   ja: "一時停止中",
   ko: "일시 중지됨",
+  pl: "Pauza",
   "pt-BR": "Pausado",
   ru: "На паузе",
   vi: "Đã tạm dừng",
@@ -70,7 +72,7 @@ const PAUSED = {
   "zh-Hant": "已暫停",
 };
 
-const git = (cwd: string, ...args: string[]) =>
+const gitIn = (cwd: string, env: NodeJS.ProcessEnv, args: string[]) =>
   execFileSync(
     "git",
     [
@@ -82,8 +84,20 @@ const git = (cwd: string, ...args: string[]) =>
       "commit.gpgsign=false",
       ...args,
     ],
-    { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+    { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
   );
+
+const ENGLISH_ONLY_DIR = ".capabilities/english-only";
+
+const git = (cwd: string, ...args: string[]) => gitIn(cwd, process.env, args);
+
+/**
+ * Finishes a stopped rebase, keeping each commit's message. GIT_EDITOR
+ * outranks core.editor, so a shell that sets GIT_EDITOR=false would fail the
+ * commit message step `rebase --continue` opens.
+ */
+const continueRebase = (cwd: string) =>
+  gitIn(cwd, { ...process.env, GIT_EDITOR: "true" }, ["rebase", "--continue"]);
 
 const node = (cwd: string, ...args: string[]) =>
   spawnSync(process.execPath, args, { cwd, encoding: "utf8" });
@@ -175,6 +189,8 @@ function project({ phoneCards = false } = {}): string {
   mkdirSync(join(root, dirname(ENGLISH_ONLY_MESSAGES)), { recursive: true });
   copyFileSync(join(REPO, ENGLISH_ONLY_MESSAGES), join(root, ENGLISH_ONLY_MESSAGES));
   cpSync(join(REPO, GLOSSARY_DIR), join(root, GLOSSARY_DIR), { recursive: true });
+  // The fork's English-only lists: with them absent the check holds every translation to every message.
+  cpSync(join(REPO, ENGLISH_ONLY_DIR), join(root, ENGLISH_ONLY_DIR), { recursive: true });
   symlinkSync(join(REPO, "node_modules"), join(root, "node_modules"));
   write(root, "package.json", '{ "type": "module" }\n');
   write(
@@ -492,7 +508,7 @@ describe("a change written before the move", () => {
     const resolved = node(root, "scripts/move-catalogs.ts", "resolve");
     expect(resolved.stderr).toBe("");
     expect(resolved.status).toBe(0);
-    git(root, "-c", "core.editor=true", "rebase", "--continue");
+    continueRebase(root);
 
     expect(node(root, "scripts/generate-messages.ts", "--check").stderr).toBe("");
     const english = JSON.parse(readCatalogs(root).en ?? "{}") as Record<string, unknown>;
@@ -536,7 +552,7 @@ describe("a change written before the move", () => {
     const resolved = node(root, "scripts/move-catalogs.ts", "resolve");
     expect(resolved.stderr).toBe("");
     expect(resolved.status).toBe(0);
-    git(root, "-c", "core.editor=true", "rebase", "--continue");
+    continueRebase(root);
 
     for (const host of PHONE_HOSTS) {
       const text = read(root, host);

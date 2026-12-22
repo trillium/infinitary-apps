@@ -8,7 +8,7 @@ import { pressWindowKey } from "./windowKeys";
 
 /**
  * FORK-440 (the captain: "snooze a card until later, get it out of the
- * stack ... and it comes back when due"): ⇧⌘S opens the time menu on the
+ * stack ... and it comes back when due"): ⌥⌘S opens the time menu on the
  * shown card, 1 picks 1 hour, a right-click on the minus opens it too, ⌥⇧⌘M on an empty stack leaves it asleep,
  * and a start after its time brings it back on top.
  * Data: two first mate cards in a private home. Signal: the stage's entries
@@ -36,7 +36,7 @@ function saved(page: Page) {
   );
 }
 
-test("⇧⌘S snoozes the shown card for an hour, and it returns on top once its time has passed", async () => {
+test("⌥⌘S snoozes the shown card for an hour, and it returns on top once its time has passed", async () => {
   test.setTimeout(180_000);
   const userDataDir = scratchDir("infinitary-snooze-");
   const db = openDatabase(userDataDir);
@@ -71,10 +71,10 @@ test("⇧⌘S snoozes the shown card for an hour, and it returns on top once its
   const first = await launchApp({ userDataDir, withMockProvider: true });
   try {
     const { app, page } = first;
-    await test.step("⇧⌘S opens the time menu and the 1 key picks 1 hour, which puts the card aside until then", async () => {
+    await test.step("⌥⌘S opens the time menu and the 1 key picks 1 hour, which puts the card aside until then", async () => {
       await showCard(page, DECISION);
       const before = Date.now();
-      await pressWindowKey(app, "s", ["meta", "shift"]);
+      await pressWindowKey(app, "s", ["meta", "alt"]);
       const menu = page.getByRole("menu", { name: "Snooze card until" });
       await expect(menu).toBeVisible();
       // Tonight is offered from 4:00 AM to 8:00 PM: three times then, two otherwise.

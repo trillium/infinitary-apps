@@ -136,7 +136,7 @@ describe("shared cards", () => {
     });
     expect(after.offerId).not.toBe(before.offerId);
     expect(f.cards.thread(id).messages).toMatchObject([
-      { who: "host", text: "revised: Run the job host remover", contributor: { taskId: "t2" } },
+      { who: "host", text: "Changed the text", contributor: { taskId: "t2" } },
     ]);
     expect(cardMutationText(result)).toContain(
       `Revised card "Run the job host remover" (${id}) as the crewmate on ${key}.`,
@@ -441,7 +441,11 @@ describe("shared cards", () => {
       cardId: id,
       text: `For the record: the remover is ${REMOVER}.`,
     });
-    expect(clarification).toMatchObject({ effect: "reply-only", clarification: true });
+    expect(clarification).toMatchObject({
+      effect: "reply-only",
+      clarification: true,
+      display: "available",
+    });
     expect(f.cards.get(id)).toBeUndefined();
     expect(f.cardStore.get(id)).toMatchObject({ title: closed.title, body: closed.body });
     expect(f.cards.thread(id).messages.at(-1)).toMatchObject({

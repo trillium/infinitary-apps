@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MAC_UNIT_FILES } from "../scripts/mac-unit-tests.ts";
-import { unitFiles } from "../scripts/unit-reach.ts";
+import { unitFiles } from "../scripts/unit-files.ts";
 import { macOnlyFiles, macOnlyGates } from "./lint/macUnitGates";
 
 /**
@@ -16,9 +16,12 @@ import { macOnlyFiles, macOnlyGates } from "./lint/macUnitGates";
 describe("Mac-only cases", () => {
   it("sit in files the Mac lane runs", () => {
     const listed = new Set<string>(MAC_UNIT_FILES);
-    const unlisted = [...macOnlyFiles(unitFiles(process.cwd())).keys()].filter(
-      (file) => !listed.has(file),
-    );
+    // Every file Vitest collects, and only files: a failed browser test leaves
+    // its picture in a git-ignored folder named like its test file
+    // (tests/browser/__screenshots__/<file>/), which a match by name alone
+    // would hand to readFileSync, failing this check with EISDIR.
+    const files = unitFiles(process.cwd());
+    const unlisted = [...macOnlyFiles(files).keys()].filter((file) => !listed.has(file));
     expect(unlisted).toEqual([]);
   });
 

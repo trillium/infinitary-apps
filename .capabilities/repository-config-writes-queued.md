@@ -1,6 +1,6 @@
 # Every app write of a repository's git config waits its turn
 
-- Status: partly superseded (compared with upstream main bbaf6e999)
+- Status: partly superseded (compared with upstream main a5f3b9c006)
 - Commits: `fa94e3477`
 - Upstream change: `d0e8c437d`
 

@@ -23,8 +23,10 @@ import {
   listsChange,
 } from "../connection/contractChanges";
 import { frameRoom } from "../connection/orderFrame";
+import { saveThereFor } from "../devices/saveThere";
 import type { OutsideDue, PlacedOutsideVisit } from "../integrations";
 import { OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
+import type { SaveThere } from "../orchestrator/crewUpdates";
 import { type AppPaths, crewmatePlacedDir, crewmateSessionsDir } from "../paths";
 import { errorText } from "../personal/errorText";
 import type { ServedPool } from "../routing/computerPool";
@@ -64,6 +66,7 @@ import {
   heldSession,
   loadPlaced,
   newDevice,
+  nextMark,
   type Placed,
   recordedOn,
 } from "./placedState";
@@ -225,6 +228,15 @@ export type PlacedSessionsOptions = {
 
 const rosterSchema = workOrders["inf:session:roster"].response;
 
+/** A roster row as the computer's answer (`Placed.said`), `asked` when it found an earlier place. */
+function saidOf(entry: PlacedRosterTask, asked: number | undefined): NonNullable<Placed["said"]> {
+  return {
+    seq: entry.seq,
+    working: working(entry),
+    ...(asked === undefined ? {} : { earlier: { asked } }),
+  };
+}
+
 /** How long a check of whether a computer answers waits for its roster (`answers`). */
 const ROSTER_ANSWER_WAIT = 10_000;
 
@@ -291,6 +303,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       copyRecordThere: (deviceId, task) => this.copyRecordThere(deviceId, task),
       heldThere: async (deviceId) =>
         (await this.readRoster(deviceId)).tasks.map((entry) => entry.task),
+      copyFolder: (deviceId, task) => this.copyFolder(deviceId, task),
     });
     this.accounts = new PlacedAccounts({
       ...options,
@@ -347,6 +360,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       release: (deviceId) => this.release(deviceId),
       settleSaid: (placed) => this.settleSaid(placed),
       reopenIfOwed: (placed) => this.reopenIfOwed(placed),
+      recount: (placed, first, wholly) => this.recount(placed, first, wholly),
     });
     this.stopContacts = options.devices.onWorkDevice((contact) => this.contact(contact));
     // A record that closes closes its conversation there; one that goes - a start that failed,
@@ -655,8 +669,9 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     builtOn?: string,
     batchBases?: readonly string[],
     freshReading?: boolean,
+    since?: string,
   ): Promise<WorkOrderResponse<"inf:working-copy:revision">> {
-    return this.copies.revision(machine, taskId, headSha, builtOn, batchBases, freshReading);
+    return this.copies.revision(machine, taskId, headSha, builtOn, batchBases, freshReading, since);
   }
 
   install(machine: string, taskId: string): Promise<DependencyInstall> {
@@ -693,13 +708,17 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     return this.copies.retireMoved(machine, taskId);
   }
 
-  forgetExecution(taskId: string): void {
+  forgetExecution(taskId: string): () => void {
     const placed = this.placed.get(taskId);
     if (placed && heldSession(placed))
       throw new Error("The task's conversation there is still held here.");
-    this.placed.delete(taskId);
-    const dir = crewmatePlacedDir(this.options.paths, taskId);
-    if (existsSync(dir)) renameSync(dir, `${dir}-before-${this.options.now()}`);
+    return () => {
+      // Out of memory first: a rename that fails leaves the place on disk, read
+      // back as maybe an earlier conversation's (`earlierPlace`).
+      this.placed.delete(taskId);
+      const dir = crewmatePlacedDir(this.options.paths, taskId);
+      if (existsSync(dir)) renameSync(dir, `${dir}-before-${this.options.now()}`);
+    };
   }
 
   workStatus(taskId: string): Promise<{ dirty: boolean; unlandedCommits: number } | null> {
@@ -716,6 +735,10 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
 
   checkedOut(taskId: string): Promise<CheckedOut | null> {
     return this.copies.checkoutThere(taskId);
+  }
+
+  adoptBranch(taskId: string, from: string, to: string, restore = false): Promise<void> {
+    return this.copies.adoptBranchThere(taskId, from, to, restore);
   }
 
   unpushed(taskId: string, pushed: string): Promise<Unpushed | undefined | null> {
@@ -753,9 +776,11 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
 
   accountOf(machine: string, taskId: string): string | undefined {
     const placed = this.placed.get(taskId);
-    const listed = this.devices.get(machine)?.roster?.tasks.get(taskId);
+    const roster = this.devices.get(machine)?.roster;
+    const listed = roster?.tasks.get(taskId);
     const accountId =
       (placed && heldSession(placed)?.servingAccount()) ??
+      (roster && placed?.deviceId === machine ? placed.letGoAccount : undefined) ??
       listed?.state?.accountId ??
       listed?.accountId;
     return accountId ? accountKey(machine, accountId) : undefined;
@@ -788,6 +813,10 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
 
   signInWait(machine: string): ReturnType<CrewMachines["signInWait"]> {
     return this.accounts.signInWait(machine);
+  }
+
+  saveThere(machine: string): SaveThere | undefined {
+    return saveThereFor(this.options.devices, machine);
   }
 
   ready(machine: string, taskId: string): boolean {
@@ -951,6 +980,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     // A save there for an update this Mac no longer follows is let go before
     // anything waiting goes to it (`PlacedHost.letGoUpdate`).
     await this.host?.letGoUpdate?.(device.id);
+    const asked = nextMark();
     const roster = await this.readRoster(device.id);
     if (this.stoppingCopies || device.contact !== contact) return;
     device.roster = {
@@ -970,6 +1000,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     // task's folder for a while, thousands of them, and composing each
     // held the main thread a third of a second at every contact (INF-3040).
     const records = recordedOn(this.options.tasks, roster.tasks);
+    const retiring: Promise<{ task: string; outcome: string }>[] = [];
     for (const entry of roster.tasks) {
       const record = records.get(entry.task);
       if (record?.deviceId !== device.id) {
@@ -986,10 +1017,17 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
         // Closed here: its conversation closes there, then its working copy
         // goes once its work is here.
         if (!entry.closed) this.close(entry.task, device.id);
-        else if (entry.workingCopy) void this.copies.retire(entry.task);
+        else if (entry.workingCopy)
+          retiring.push(
+            this.copies.retire(entry.task).then((outcome) => ({ task: entry.task, outcome })),
+          );
         continue;
       }
       const placed = this.load(entry.task, device.id);
+      const earlier = this.rosterFindsEarlier(placed, entry.seq);
+      if (earlier) this.takeCount(placed, entry.seq, entry.seq);
+      // Its row names the account that computer holds now, newer than one a let-go left here.
+      placed.letGoAccount = undefined;
       const session = heldSession(placed);
       // That computer restarted: the conversation this Mac holds opens there
       // again, and a Secrets program it started there tells nothing more.
@@ -999,7 +1037,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       } else if (session) session.adopt(entry, entry.seq >= placed.through);
       // A turn this Mac does not follow: a restart here left it running there.
       else if (entry.running) adopting.push(this.requests.live(placed).catch(() => undefined));
-      this.heard(placed, entry);
+      this.heard(placed, entry, earlier ? asked : undefined);
     }
     for (const placed of this.placed.values()) {
       const session = heldSession(placed);
@@ -1013,6 +1051,15 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
         })
         .catch(() => undefined);
     }
+    // Copies kept there are named once, as this Mac's own are at boot.
+    void Promise.all(retiring)
+      .then((results) =>
+        this.copies.listKept(
+          device.id,
+          results.filter((result) => result.outcome === "kept").map((result) => result.task),
+        ),
+      )
+      .catch(() => undefined);
     // A closed task whose working copy it no longer holds has nothing left there to bring home.
     if (roster.worktreesDir)
       for (const taskId of this.options.tasks.closedPresentOn(device.id))
@@ -1067,24 +1114,107 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     if (!deviceId || !this.options.devices.inReach(deviceId)) return false;
     const device = this.device(deviceId);
     const contact = device.contact;
+    const asked = nextMark();
     const roster = await this.readRoster(deviceId);
     if (device.contact !== contact) return false;
     const entry = roster.tasks.find((each) => each.task === taskId);
     if (!entry) return false;
     const placed = this.load(taskId, deviceId);
-    placed.said = { seq: entry.seq, working: working(entry) };
+    const earlier = this.rosterFindsEarlier(placed, entry.seq);
+    if (earlier) this.takeCount(placed, entry.seq, entry.seq);
+    placed.said = saidOf(entry, earlier ? asked : undefined);
     return this.settleSaid(placed);
   }
 
   /**
    * One roster row, the computer's own answer from its live session: a turn
    * it runs for a prompt, or a session that says it works (INF-2332).
+   * `asked` is when this Mac asked for it, given when the answer found the
+   * place an earlier conversation's.
    */
-  private heard(placed: Placed, entry: PlacedRosterTask): void {
-    placed.said = { seq: entry.seq, working: working(entry) };
+  private heard(placed: Placed, entry: PlacedRosterTask, asked?: number): void {
+    placed.said = saidOf(entry, asked);
     void this.settleSaid(placed).catch((caught: unknown) =>
       this.log(`could not end ${placed.task}'s turn here: ${errorText(caught)}`),
     );
+  }
+
+  /**
+   * A computer's count of a conversation never goes below what its home took
+   * of it (docs/helper.md, "On disk before it is sent"). A count below a
+   * place read from disk, with nothing taken since, says that place is an
+   * earlier conversation's (INF-14979). Once an event is taken, a lower count
+   * is only an answer older than that event.
+   */
+  private earlierPlace(placed: Placed, counted: number): boolean {
+    return placed.placeFrom === "disk" && counted < placed.through;
+  }
+
+  /**
+   * A roster's count says the place is an earlier conversation's
+   * (`earlierPlace`) only while no batch from that computer is here: one
+   * that is takes up the count itself, before its first event (`recount`),
+   * since the roster's count, read meanwhile, passes the events it holds,
+   * and a turn they end would be ended here as never heard.
+   */
+  private rosterFindsEarlier(placed: Placed, counted: number): boolean {
+    return placed.batches === 0 && this.earlierPlace(placed, counted);
+  }
+
+  /**
+   * The place here was an earlier conversation's: it is set aside as a move
+   * sets it aside (`forgetExecution`), and this Mac takes up that computer's
+   * count after `through`, so every later event of the conversation it holds
+   * is heard.
+   */
+  private takeCount(placed: Placed, through: number, counted: number): void {
+    const was = placed.through;
+    const dir = crewmatePlacedDir(this.options.paths, placed.task);
+    // Marked first: a quit before the place below is kept still reads it
+    // as taken up from that computer's count, so nothing it sends is skipped.
+    placed.ledger.keepCounted(true);
+    placed.ledger.setAside(`${dir}-before-${this.options.now()}`);
+    placed.through = through;
+    placed.kept = through;
+    placed.ended = through;
+    placed.placeFrom = "count";
+    // The earlier conversation's reports and open calls are not this one's.
+    placed.replays = [];
+    placed.openCalls.clear();
+    placed.endedCalls.clear();
+    placed.observationsLost = true;
+    placed.ledger.keepObservationsLost(true);
+    placed.ledger.keepPlace(through, through);
+    this.log(
+      // i18n-exempt: a line of this Mac's log, read by developers, never shown in the window
+      `${placed.task}'s place here, ${was}, was an earlier conversation's: ${this.nameOf(placed.deviceId)} has counted ${counted} of the one it holds, so this Mac takes its events after ${through}`,
+    );
+  }
+
+  /**
+   * A batch that does not follow on from the place, with no event taken
+   * since the place was read or taken up. Read from disk, a batch wholly at
+   * or below it asks that computer's count, which says whether the place is
+   * an earlier conversation's. Taken up from that computer's count, every
+   * earlier answer was the earlier place's, so whatever it sends was never
+   * taken here: the place moves to just before the batch.
+   */
+  private async recount(placed: Placed, first: number, wholly: boolean): Promise<void> {
+    if (placed.placeFrom === "disk" && wholly) {
+      this.log(
+        // i18n-exempt: a line of this Mac's log, read by developers, never shown in the window
+        `${this.nameOf(placed.deviceId)} sent ${placed.task}'s events from ${first}, all at or below the place here, ${placed.through}, with none taken since it was read`,
+      );
+      const roster = await this.readRoster(placed.deviceId);
+      const entry = roster.tasks.find((each) => each.task === placed.task);
+      if (entry && this.earlierPlace(placed, entry.seq))
+        this.takeCount(placed, first - 1, entry.seq);
+    }
+    if (placed.placeFrom !== "count" || first === placed.through + 1) return;
+    placed.through = first - 1;
+    placed.kept = Math.min(placed.kept, placed.through);
+    placed.ended = Math.min(placed.ended, placed.through);
+    placed.ledger.keepPlace(placed.kept, placed.ended);
   }
 
   /**
@@ -1103,7 +1233,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     const session = heldSession(placed);
     if (!session) return false;
     const following = session.isStreaming();
-    if (following) await session.endedThere();
+    if (following) await session.endedThere(said.earlier?.asked);
     // Nothing runs there with every event in: an open owed goes now.
     this.reopenIfOwed(placed);
     return following && !session.isStreaming();
@@ -1243,6 +1373,32 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     ).copy();
   }
 
+  /**
+   * A closed task's working copy there, retired now for a close that waits
+   * on it: a stronger-model retry waits for its predecessor's save, and the
+   * person's discard removes a copy the rule kept (`PlacedCopies.discard`),
+   * which throws while that computer cannot. Out of reach, the copy is kept
+   * until the next contact retires it.
+   */
+  async retireClosedCopy(
+    taskId: string,
+    options: { discard?: boolean } = {},
+  ): Promise<"removed" | "kept" | "none"> {
+    const record = this.options.tasks.get(taskId);
+    const deviceId = record?.deviceId;
+    if (!record || !deviceId || !TaskService.isClosed(record)) return "none";
+    if (options.discard) {
+      const discarded = await this.copies.discard(taskId);
+      this.load(taskId, deviceId).closed = true;
+      return discarded;
+    }
+    if (!this.options.devices.inReach(deviceId)) return "kept";
+    this.load(taskId, deviceId).closed = true;
+    await this.closes.closeThere(deviceId, taskId);
+    const outcome = await this.copies.retire(taskId, { noteKept: true });
+    return outcome === "waiting" ? "kept" : outcome;
+  }
+
   private closeIfClosed(taskId: string): void {
     const record = this.options.tasks.get(taskId);
     if (!record?.deviceId || !TaskService.isClosed(record)) return;
@@ -1264,9 +1420,9 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     placed.record.cancelLive();
     const closing = this.closes
       .closeThere(deviceId, taskId)
-      .then(() => {
+      .then(async () => {
         this.requests.secretUsesGone(taskId, deviceId);
-        return this.copies.retire(taskId);
+        await this.copies.retire(taskId, { noteKept: true });
       })
       .catch((caught: unknown) => {
         placed.closed = false;

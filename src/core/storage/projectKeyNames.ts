@@ -1,4 +1,9 @@
-import { type NamedProject, nameToPart, projectNameParts } from "@shared/taskKeys";
+import {
+  type NamedProject,
+  nameToPart,
+  projectNameParts,
+  storedKeyOfNamed,
+} from "@shared/taskKeys";
 import type { AppDatabase } from "./db";
 
 /**
@@ -19,4 +24,12 @@ export function projectKeyOfName(db: AppDatabase, input: string): string | undef
   if (wanted === "") return undefined;
   for (const [key, part] of projectNamePartsIn(db)) if (part.toLowerCase() === wanted) return key;
   return undefined;
+}
+
+/**
+ * The stored key a project's name and number, `lighthouse-4`, name here as `LIGH-4` does (the Task
+ * keys setting), with a hyphen, an en dash or spaces; null when none does.
+ */
+export function storedKeyNamedIn(db: AppDatabase, input: string): string | null {
+  return storedKeyOfNamed(input, projectNamePartsIn(db));
 }

@@ -1,5 +1,5 @@
 import { storageWords } from "./commandWords";
-import type { SecretsAvailability } from "./protected";
+import type { ProtectedSecrets, SecretsAvailability } from "./protected";
 
 /**
  * Where Secrets storage stands on the computer that keeps it, as a task's
@@ -27,3 +27,48 @@ export function storageOf(availability: SecretsAvailability): SecretsStorage {
 }
 
 export const OPENING_STORAGE: SecretsStorage = { state: "opening", help: storageWords("opening") };
+
+/**
+ * `work`, or `opening` once `STORAGE_OPENING_MS` has passed since the store began opening at
+ * `since` (`Date.now()`), so a command answers before its minute ends and nothing it began waits
+ * on a store that has not opened.
+ */
+export async function withinOpening<T>(work: Promise<T>, since: number): Promise<T | "opening"> {
+  // A late rejection of an abandoned wait is not the command's to report.
+  work.catch(() => undefined);
+  const left = Math.max(0, since + STORAGE_OPENING_MS - Date.now());
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<"opening">((resolve) => {
+    timer = setTimeout(() => resolve("opening"), left);
+  });
+  try {
+    return await Promise.race([work, late]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+type StoreOwner = { protected: Pick<ProtectedSecrets, "availability" | "status"> };
+
+/**
+ * Where storage stands for a task's command: the typed state and, when it is not open, the words
+ * naming what repairs it. A store that opened locked or unreadable is let go (`forget`) and read
+ * again first, so an unlock done in the system's own prompt shows without a restart.
+ */
+export async function storageNow(
+  read: () => Promise<StoreOwner | undefined | "opening">,
+  forget: () => void,
+): Promise<SecretsStorage | undefined> {
+  const first = await read().catch(() => "unreadable" as const);
+  if (first === "opening") return OPENING_STORAGE;
+  if (first === "unreadable") return storageOf("unavailable");
+  if (!first) return undefined;
+  let owner = first;
+  if (owner.protected.availability !== "available") {
+    forget();
+    const again = await read().catch(() => undefined);
+    if (again === "opening") return OPENING_STORAGE;
+    if (again) owner = again;
+  }
+  return storageOf(await owner.protected.status().catch(() => "unavailable" as const));
+}

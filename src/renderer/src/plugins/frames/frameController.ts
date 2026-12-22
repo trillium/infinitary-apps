@@ -1,5 +1,5 @@
 import { cardDataName } from "@shared/cardPictures";
-import { type CardAnswer, type CardWidth, collectedQuestions } from "@shared/cards";
+import type { CardAnswer, CardWidth } from "@shared/cards";
 import type { MoveKey } from "@shared/keyboard";
 import {
   PERSONAL_STORE_VALUE_MAX_BYTES,
@@ -33,9 +33,10 @@ import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fet
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
 import type { ReadExecutor } from "../reads/executor";
+import { byteLength, plainAnswer, questionsOf } from "./frameAnswerValues";
 import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
-import { type FrameReadRefusal, FrameSubscriptions } from "./frameSubscriptions";
+import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
 import { StoreSeen } from "./storeSeen";
 
 /**
@@ -298,6 +299,12 @@ export type FrameMountSpec = {
    */
   onUnresponsive?: () => void;
   /**
+   * Called as the mount ends, with the reads its page held live and their
+   * last values: a panel's page let go out of sight is born again when one
+   * of them would deliver something new (docs/ui-plugins.md, "A panel let go").
+   */
+  onEnd?: (reads: LiveRead[]) => void;
+  /**
    * Called once per document of a watchdog-armed mount, when it has
    * answered FRAME_WATCHDOG_MISSES of the watchdog's pings in a row: as
    * long a run of answers as the run of misses that stops a page. A mount
@@ -424,11 +431,6 @@ export function onFrameHostUpdate(listener: (controller: FrameController) => voi
 
 type Asker = { id: number; document: string | undefined; birth: number };
 
-function byteLength(value: unknown): number {
-  const text = JSON.stringify(value) ?? "";
-  return new TextEncoder().encode(text).byteLength;
-}
-
 /** Where a revealed part is, and the pictures its picture opens with when the host asked for them. */
 export type FrameRevealed = {
   top: number;
@@ -520,6 +522,11 @@ export class FrameController {
 
   get subscriptionCount(): number {
     return this.subscriptions.size;
+  }
+
+  /** The reads the page holds live now, as it asked for them, with their last values. */
+  liveReads(): LiveRead[] {
+    return this.subscriptions.liveReads();
   }
 
   /**
@@ -960,7 +967,7 @@ export class FrameController {
         };
         this.spec.form.onAnswers(reading);
         if (seq !== undefined) {
-          this.collecting.get(seq)?.({ ...reading, ...collectedQuestions(message) });
+          this.collecting.get(seq)?.({ ...reading, ...questionsOf(message) });
           this.collecting.delete(seq);
         }
         return;
@@ -1762,20 +1769,5 @@ export class FrameController {
 
   private dropSubscriptions(): void {
     this.subscriptions.drop();
-  }
-}
-
-/**
- * An action's answer as the frame may receive it: plain JSON data, or
- * nothing - a handler's other return values (a promise's own value, an
- * object of the window's) never cross into the frame.
- */
-function plainAnswer(answer: unknown): unknown {
-  if (answer === undefined) return undefined;
-  try {
-    const text = JSON.stringify(answer);
-    return text === undefined ? undefined : JSON.parse(text);
-  } catch {
-    return undefined;
   }
 }

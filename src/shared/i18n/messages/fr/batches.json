@@ -46,6 +46,7 @@
   "batchesPanelHoldMergeWay": "Retenu depuis {time} : les réglages de fusion de votre projet refusent ce mode de fusion",
   "batchesPanelHoldRefused": "Retenu depuis {time} : la fusion a été refusée ({detail})",
   "batchesPanelHoldRules": "Retenu depuis {time} : les règles de branche de votre projet refusent la fusion",
+  "batchesPanelHoldUnconfirmed": "Retenu depuis {time} : la fusion n’a pas été confirmée là où votre projet est hébergé, et la demande de tirage est toujours ouverte",
   "batchesPanelHours": "{hours} h {minutes} min",
   "batchesPanelInQueue": "dans la file de fusion",
   "batchesPanelLastDay": "Dernier jour",
@@ -62,6 +63,7 @@
   "batchesPanelMembersLabel": "Modifications de ce lot",
   "batchesPanelMerged": "fusionné",
   "batchesPanelMergedNumber": "#{number} fusionné",
+  "batchesPanelMerging": "fusion depuis {duration}",
   "batchesPanelMinutes": {
     "plural": "count",
     "one": "{count} min",
@@ -107,6 +109,12 @@
   "batchesPanelPausedFor": "en pause depuis {duration}",
   "batchesPanelPausedHeading": "Nouveaux lots en pause",
   "batchesPanelPausedLine": "Vous avez mis les nouveaux lots en pause à {time}.",
+  "batchesPanelPracticeClashes": {
+    "plural": "count",
+    "one": "{count} en conflit",
+    "many": "{count} en conflit",
+    "other": "{count} en conflit"
+  },
   "batchesPanelPracticeFits": {
     "plural": "count",
     "one": "{count} prêt",
@@ -115,12 +123,14 @@
   },
   "batchesPanelPracticeHeldNote": "Vérifié sur un instantané du lot bloqué #{number}. Les changements en attente restent hors de sa réparation.",
   "batchesPanelPracticeOnHeld": "sur instantané bloqué",
+  "batchesPanelPracticeOnTrial": "sur exécution anticipée",
   "batchesPanelPracticeRebuilding": {
     "plural": "count",
     "one": "{count} en reconstruction",
     "many": "{count} en reconstruction",
     "other": "{count} en reconstruction"
   },
+  "batchesPanelPracticeTrialNote": "Vérifié sur l’exécution anticipée du lot bloqué #{number}. Un changement en conflit là ne sera reconstruit qu’une fois cette exécution devenue la version du lot.",
   "batchesPanelPracticeUnchecked": {
     "plural": "count",
     "one": "{count} pas encore vérifié",
@@ -133,6 +143,24 @@
     "many": "{count} attendent une réparation",
     "other": "{count} attendent une réparation"
   },
+  "batchesPanelPracticeWaitsBatchCombine": {
+    "plural": "count",
+    "one": "{count} attend que #{number} soit recombiné",
+    "many": "{count} attendent que #{number} soit recombiné",
+    "other": "{count} attendent que #{number} soit recombiné"
+  },
+  "batchesPanelPracticeWaitsBatchRepair": {
+    "plural": "count",
+    "one": "{count} attend la réparation de #{number}",
+    "many": "{count} attendent la réparation de #{number}",
+    "other": "{count} attendent la réparation de #{number}"
+  },
+  "batchesPanelPracticeWaitsFor": {
+    "plural": "count",
+    "one": "{count} attend {key}",
+    "many": "{count} attendent {key}",
+    "other": "{count} attendent {key}"
+  },
   "batchesPanelRepairing": "en réparation depuis {duration}",
   "batchesPanelRerunPassed": "relance réussie",
   "batchesPanelResume": "Reprendre",
@@ -140,8 +168,16 @@
   "batchesPanelStartNow": "Démarrer maintenant",
   "batchesPanelStateChecking": "En vérification depuis {time}",
   "batchesPanelStateCombining": "Nouveau regroupement des modifications sur la branche principale la plus récente",
+  "batchesPanelStateMergeFailing": {
+    "plural": "count",
+    "one": "Vérifications réussies ; en fusion depuis {time}. La fusion a échoué une fois là où se trouve le projet ; l’app continue d’essayer ({detail})",
+    "many": "Vérifications réussies ; en fusion depuis {time}. La fusion a échoué {count} fois là où se trouve le projet ; l’app continue d’essayer ({detail})",
+    "other": "Vérifications réussies ; en fusion depuis {time}. La fusion a échoué {count} fois là où se trouve le projet ; l’app continue d’essayer ({detail})"
+  },
+  "batchesPanelStateMerging": "Vérifications réussies ; en fusion depuis {time}",
   "batchesPanelStateOpening": "Ouverture de la demande de tirage du lot",
   "batchesPanelStateQueue": "Vérifications réussies, en attente dans la file de fusion de votre projet",
+  "batchesPanelStateWaitsForWords": "Vérifications réussies ; attend depuis {time} que l’équipier de {key} réponde à tes nouveaux mots",
   "batchesPanelStop": "Arrêter",
   "batchesPanelStopAsk": "Arrêter le lot #{number} ?",
   "batchesPanelStopConfirm": "Arrêter le lot",
@@ -170,11 +206,16 @@
     "other": "{count} en attente"
   },
   "batchesPanelWaitingHeading": "en attente",
-  "batchesPanelWaitsAfter": "Attend d’abord la fusion de {key}",
+  "batchesPanelWaitsAfter": "Passe juste derrière {key}, sur lequel il est construit",
+  "batchesPanelWaitsBase": "Attend {key} avant d’être vérifié pour le prochain lot",
   "batchesPanelWaitsBatch": "Rejoint le lot après #{number}",
+  "batchesPanelWaitsBatchCombine": "Attend que #{number} soit recombiné avant d’être vérifié pour le prochain lot",
+  "batchesPanelWaitsBatchRepair": "Attend la réparation de #{number} avant d’être vérifié pour le prochain lot",
+  "batchesPanelWaitsClashesTrial": "En conflit sur l’exécution anticipée de #{number} ; sera reconstruit une fois cette exécution devenue la version du lot",
   "batchesPanelWaitsFits": "Prêt pour le prochain lot",
   "batchesPanelWaitsFitsAfter": "Prêt pour le prochain lot juste derrière {key}",
   "batchesPanelWaitsFix": "Rejoint le lot retenu comme correctif",
+  "batchesPanelWaitsForWords": "attend {key} depuis {duration}",
   "batchesPanelWaitsGap": "Rejoint le prochain lot à {time}",
   "batchesPanelWaitsNow": "Rejoint le prochain lot",
   "batchesPanelWaitsPaused": "Rejoint le prochain lot dès que vous démarrez ou reprenez les nouveaux lots",
@@ -205,5 +246,6 @@
   "batchesPanelWhoRule": "Une règle le retient là où votre projet est hébergé, par exemple une revue requise.",
   "batchesPanelWhoSentBack": "{key} a retiré les changements en échec et corrige le reste.",
   "batchesPanelWhoStalled": "Rien ne fait avancer ce lot : {key} s’est arrêté et aucune vérification ne tourne.",
+  "batchesPanelWhoUnconfirmed": "La fusion n’a pas été confirmée là où votre projet est hébergé. Rien n’a été renvoyé : Réessayer envoie une nouvelle fusion.",
   "batchesReadWords": "vos lots de modifications approuvées"
 }

@@ -66,13 +66,6 @@ extension PhoneCardPane {
             CardReader.shared.jump(toBody: line)
         }
     }
-
-    /// The reading's light while it says this choice, which it names by its place among the choices it read.
-    func light(on action: PhoneJSON) -> CardReading.Light? {
-        guard let light = CardReader.shared.light(card.id), case .choice(let at) = light.line.place,
-              footerOrder.indices.contains(at), footerOrder[at]["id"] == action["id"] else { return nil }
-        return light
-    }
 }
 
 /// What stops a reading of this card, and what starts a waiting one: a modifier of its own, so the card's long chain of

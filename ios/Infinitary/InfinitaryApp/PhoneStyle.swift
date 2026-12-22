@@ -293,12 +293,9 @@ struct PhoneChoiceFace: ViewModifier {
             .font(PhoneFont.callout)
             .foregroundStyle(Self.words(kind))
             .frame(minHeight: PhoneChoiceRow.drawnHeight)
-            .background { if kind == .primary { shape.fill(PhoneTheme.accent) } else if lit { shape.fill(PhoneTheme.accentDim) } }
+            .background { if kind == .primary || lit { shape.fill(kind == .primary ? PhoneTheme.accent : PhoneTheme.accentDim) } }
             .overlay {
-                if lit {
-                    RoundedRectangle(cornerRadius: PhoneTheme.controlRadius + 3, style: .continuous).strokeBorder(PhoneTheme.accentDim, lineWidth: 3).padding(-3)
-                    RoundedRectangle(cornerRadius: PhoneTheme.controlRadius + 4, style: .continuous).strokeBorder(PhoneTheme.lineStrong).padding(-4)
-                }
+                if lit { PhoneChoiceRing() }
                 if chosen { shape.strokeBorder(PhoneTheme.accent, lineWidth: 1.5) }
                 else if kind != .primary { shape.strokeBorder(kind == .danger ? PhoneTheme.danger : PhoneTheme.line) }
             }
@@ -344,6 +341,17 @@ private struct PhoneProgramPress: ViewModifier {
                     withAnimation(.easeOut(duration: drawn * 0.65)) { dipped = false }
                 }
             }
+    }
+}
+
+/// The ring around a choice being said aloud. A view of its own: drawn inside `PhoneChoiceStyle`, its two rings more
+/// than doubled a Debug build's stack frame for every choice's style.
+private struct PhoneChoiceRing: View {
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: PhoneTheme.controlRadius + 3, style: .continuous).strokeBorder(PhoneTheme.accentDim, lineWidth: 3).padding(-3)
+            RoundedRectangle(cornerRadius: PhoneTheme.controlRadius + 4, style: .continuous).strokeBorder(PhoneTheme.lineStrong).padding(-4)
+        }
     }
 }
 

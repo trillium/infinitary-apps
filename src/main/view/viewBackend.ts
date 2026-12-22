@@ -743,11 +743,15 @@ export class ViewBackend {
                         ? answerReachAsk(
                             args,
                             options.reachDial ?? pinnedReach,
-                            options.dialTailscale ? pinnedReachThrough(options.dialTailscale) : null,
+                            options.dialTailscale
+                              ? pinnedReachThrough(options.dialTailscale)
+                              : null,
                             options.remoteAccessSignal,
                           )
                         : WINDOW_ONLY_CHANNELS.has(asked)
-                          ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
+                          ? Promise.resolve(
+                              answerKeyReminders(options.keyReminders?.(), asked, args),
+                            )
                           : this.dispatch(asked as CoreInvokeChannel, [...args]),
             (id, answer) => this.link.invoke("inf:view:answer", [id, answer]),
           );

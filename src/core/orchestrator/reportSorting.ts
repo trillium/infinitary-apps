@@ -100,7 +100,9 @@ export class ReportSorting {
     const runs = this.noteWorkRuns(task, declared, turn.closingText === true);
     // A report declaring its version ready starts the review itself; that
     // review's brief already carries the report, so nothing is returned to it.
-    const started = await startDeclaredReview(this.core, task, declared, runs);
+    const started = declared?.readyForReview
+      ? await startDeclaredReview(this.core, task, declared, runs)
+      : false;
     const open = builder !== undefined && this.core.openReviewOf(builder.id) !== undefined;
     const hands = open && !runs && !started;
     if (

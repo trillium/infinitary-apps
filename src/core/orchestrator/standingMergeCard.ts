@@ -43,27 +43,26 @@ export function dropStanding(tasks: Tasks, taskId: string): void {
 }
 
 /**
- * Host wakes that report the checks themselves and so never cancel the call
- * they would finish; every other row for the task is a message that does.
+ * The inbox listener: any new row for the task cancels its standing call,
+ * the host's own checks notices included. A first failure's steer would
+ * otherwise leave the call to show a card on a later green rerun at the
+ * same head, which no one declared.
  */
-const KEEPS_STANDING: ReadonlySet<string> = new Set(["checks-settled"]);
-
-/** The inbox listener: a new row for the task cancels its standing call. */
 export function cancelOnMessage(tasks: Tasks, row: InboxRow): void {
-  if (row.facts?.kind !== undefined && KEEPS_STANDING.has(row.facts.kind)) return;
   dropStanding(tasks, row.recipient);
 }
 
 export type FinishDeps = {
   tasks: Tasks;
-  /** The task's merge-card walk with no new story: it repeats nothing already done. */
-  walk(taskId: string): Promise<MergeCardWalk>;
-  /** show_merge_card's last steps under the task's own showing mark, for the recorded request. */
+  /**
+   * The task's merge-card walk with no new story (it repeats nothing already
+   * done), then `accept`: it returns the request to show, or nothing to stop.
+   * The walk and the card run under the task's own showing mark. True only
+   * when the card went up.
+   */
   show(
     taskId: string,
-    walk: MergeCardWalk,
-    request: MergeCardRequest,
-    outcome: { shown: boolean },
+    accept: (walk: MergeCardWalk) => MergeCardRequest | undefined,
   ): Promise<boolean>;
 };
 
@@ -75,18 +74,22 @@ export type FinishDeps = {
 export async function finishStanding(deps: FinishDeps, taskId: string): Promise<boolean> {
   const standing = deps.tasks.get(taskId)?.delivery?.standingMerge;
   if (!standing) return false;
+  // A task moved to the backlog after its call stood is not asking for a card.
+  if (deps.tasks.get(taskId)?.backlogSince != null) {
+    dropStanding(deps.tasks, taskId);
+    return false;
+  }
   try {
-    const walk = await deps.walk(taskId);
-    const ready = walk.ready;
-    if (!ready || ready.head !== standing.head || ready.revision !== standing.revision) {
-      dropStanding(deps.tasks, taskId);
-      return false;
-    }
-    // A message that arrived while the walk ran cancelled the call.
-    if (deps.tasks.get(taskId)?.delivery?.standingMerge?.at !== standing.at) return false;
-    const outcome = { shown: false };
-    await deps.show(taskId, walk, standing.request, outcome);
-    return outcome.shown;
+    return await deps.show(taskId, (walk) => {
+      const ready = walk.ready;
+      if (!ready || ready.head !== standing.head || ready.revision !== standing.revision) {
+        dropStanding(deps.tasks, taskId);
+        return undefined;
+      }
+      // A message that arrived while the walk ran cancelled the call.
+      if (deps.tasks.get(taskId)?.delivery?.standingMerge?.at !== standing.at) return undefined;
+      return standing.request;
+    });
   } catch (caught) {
     console.warn("[crew] standing merge card not finished:", caught);
     return false;

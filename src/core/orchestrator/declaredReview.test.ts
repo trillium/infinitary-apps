@@ -61,7 +61,8 @@ describe("a report that declares its version ready for review", () => {
     const b = await builder();
     await b.report({ readyForReview: true });
     expect(b.reviews()).toHaveLength(1);
-    expect(b.lastSort()?.rule).not.toBe("careful-unreviewed");
+    // The report that started its review is sorted to no wake at all.
+    expect(b.lastSort()).toBeUndefined();
     const notes = b.h.tasks.timeline(b.taskId).map((event) => event.text);
     expect(notes.some((text) => text.includes(`of version ${HEAD.slice(0, 7)}`))).toBe(true);
   });

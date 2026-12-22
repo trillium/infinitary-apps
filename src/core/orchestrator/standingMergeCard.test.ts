@@ -43,15 +43,10 @@ function setup() {
   };
   const deps = {
     tasks,
-    walk: async () => structuredClone(walk),
-    show: async (
-      taskId: string,
-      _walk: MergeCardWalk,
-      request: MergeCardRequest,
-      outcome: { shown: boolean },
-    ) => {
+    show: async (taskId: string, accept: (walk: MergeCardWalk) => MergeCardRequest | undefined) => {
+      const request = accept(structuredClone(walk));
+      if (!request) return false;
       shown.push({ taskId, request });
-      outcome.shown = true;
       return true;
     },
   };
@@ -145,13 +140,25 @@ describe("a standing show_merge_card call", () => {
     expect(at.steers).toHaveLength(1);
   });
 
-  it("keeps the call through the host's own checks notice, which is the finish itself", () => {
+  it("drops the call at the host's own checks notice, so a green rerun at the same head shows no card", async () => {
     const at = setup();
     at.keep();
     at.inbox.enqueue("t1", {
-      facts: { kind: "checks-settled", outcome: "finished", checks: [] },
+      facts: { kind: "checks-settled", outcome: "failed", checks: [] },
     } as TypedWake);
-    expect(at.standing()).toBeDefined();
+    expect(at.standing()).toBeUndefined();
+    await at.settle();
+    expect(at.shown).toHaveLength(0);
+  });
+
+  it("shows no card and drops the call when the task went back to the backlog", async () => {
+    const at = setup();
+    at.keep();
+    at.tasks.starts.setQueued("t1", "unqueue-task", { actor: "captain" });
+    await at.settle();
+    expect(at.shown).toHaveLength(0);
+    expect(at.standing()).toBeUndefined();
+    expect(at.steers).toHaveLength(1);
   });
 
   it("leaves another task's standing call alone when a message arrives for this one", () => {

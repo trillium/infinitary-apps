@@ -174,14 +174,15 @@ export class CrewWatch {
     const { options } = this.core;
     const deps: FinishDeps = {
       tasks: options.tasks,
-      walk: (taskId) => {
-        if (!options.mergeCardSteps) throw new Error("Merge card steps are unavailable.");
-        return options.mergeCardSteps(taskId, undefined);
-      },
-      show: (taskId, walk, request, outcome) => {
+      show: (taskId, accept) => {
         const runtime = this.core.tasks.get(taskId);
-        if (!runtime) return Promise.resolve(false);
+        const steps = options.mergeCardSteps;
+        if (!runtime || !steps) return Promise.resolve(false);
         return this.core.crewmateCards.whileShowing(taskId, async () => {
+          const walk = await steps(taskId, undefined);
+          const request = accept(walk);
+          if (!request) return false;
+          const outcome = { shown: false };
           await this.core.crewmateCards.showMergeCard(runtime, walk, request, outcome);
           return outcome.shown;
         });

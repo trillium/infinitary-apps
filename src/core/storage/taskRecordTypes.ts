@@ -1018,6 +1018,14 @@ export type RunWatchReading = {
  * reads next, how many reads it has taken, and whether the early failure
  * wake for this head already went or the crewmate already read a red check.
  */
+export type CiWatch = {
+  head: string;
+  since: number;
+  nextAt: number;
+  tries: number;
+  failureSeen?: boolean;
+};
+
 /** A show_merge_card call kept to be finished when its checks pass (`TaskDelivery.standingMerge`). */
 export type StandingMergeCard = {
   /** The committed version the call walked at. */
@@ -1027,14 +1035,6 @@ export type StandingMergeCard = {
   /** The call's own card words, so the finished card is the one the call would have shown. */
   request: import("@shared/changePresentation").MergeCardRequest;
   at: number;
-};
-
-export type CiWatch = {
-  head: string;
-  since: number;
-  nextAt: number;
-  tries: number;
-  failureSeen?: boolean;
 };
 
 export type TaskRecord = {

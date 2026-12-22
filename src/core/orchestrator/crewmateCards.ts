@@ -334,8 +334,8 @@ export class CrewmateCards {
       missing: string,
       by: "checks" | "first-mate" | "crewmate",
     ) => mergeCardAnswer({ did, stop: { step, missing, by } });
-    // Checks still running are a step not yet true, whose finish wakes the
-    // crewmate. Failed checks, an empty reading, an unreadable change or a
+    // Checks still running are a step not yet true: the call stands, and the
+    // app finishes it when they pass at this version. Failed checks, an empty reading, an unreadable change or a
     // review gate are the crewmate's, with the refusal's whole guidance,
     // recorded as emit_card records it.
     const checksStop = (refused: CardRefusedError, title: string) => {

@@ -286,7 +286,7 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
     expect(answer).toContain("check_change diagnosis");
     expect(answer).toContain("Merge anyway");
     expect(answer).toContain("Supplied by: you.");
-    expect(answer).not.toContain("the app wakes you when they finish");
+    expect(answer).not.toContain("This call stands for this version");
     expect(at.tasks.get(at.taskId)?.delivery?.cardRefusal).toMatchObject({ reason: "checks" });
   });
 
@@ -298,7 +298,7 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
     const answer = await at.call({ id: "merge-meter" });
     expect(answer).toContain("check_change absentChecks");
     expect(answer).toContain("Supplied by: you.");
-    expect(answer).not.toContain("the app wakes you when they finish");
+    expect(answer).not.toContain("This call stands for this version");
   });
 
   // INF-8759 piece 2: "projects whose checks skip drafts still get the card,
@@ -348,7 +348,7 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
     );
     expect(answer).toContain("approve waits for a person to start it");
     expect(answer).toContain("Supplied by: you.");
-    expect(answer).not.toContain("the app wakes you when they finish");
+    expect(answer).not.toContain("This call stands for this version");
     expect(at.tasks.get(at.taskId)?.delivery?.cardRefusal).toMatchObject({ reason: "checks" });
   });
 

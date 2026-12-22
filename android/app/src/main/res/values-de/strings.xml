@@ -3139,6 +3139,7 @@
     <string name="panelChangeAutomationPauseAll">Alle Automatisierungen pausieren</string>
     <string name="panelChangeAutomationState">Automatisierung pausieren oder fortsetzen</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardExport">Agenten dürfen eine Karte als Seite exportieren</string>
     <string name="panelChangeCardSize">Kartengröße</string>
     <string name="panelChangeChoiceLeavesAtOnce">Nach einer Wahl sofort zur nächsten Karte</string>
     <string name="panelChangeCopyStop">Kopie auf einem anderen Computer nicht mehr führen</string>
@@ -4934,8 +4935,6 @@
     <string name="settingsAddRepositoryNew">Neues Repository</string>
     <string name="settingsAddRepositoryNext">Ein hier hinzugefügtes Repository gehört zu %2$s, und seine Aufgaben tragen das Aufgabenkürzel %1$s.</string>
     <string name="settingsAddRepositoryTitle">Ein Repository hinzufügen</string>
-    <string name="settingsAppearanceCardExport">Agenten dürfen eine Karte als Seite exportieren</string>
-    <string name="settingsAppearanceCardExportDescription">Der Erste Maat und die Crew können eine Karte als einzelne Webseite zum Senden oder Aufbewahren schreiben. Ausschalten, damit jeder Export abgelehnt wird.</string>
     <string name="settingsAppearanceCardFull">Voll</string>
     <string name="settingsAppearanceCardMaximized">Maximiert</string>
     <string name="settingsAppearanceCardSize">Standardgröße der Karten</string>
@@ -5193,6 +5192,8 @@
     <string name="settingsBuildContentsFix">· fix</string>
     <string name="settingsBuildContentsImprovement">· improvement</string>
     <string name="settingsBuildContentsTitle">What\'s in this build</string>
+    <string name="settingsCardExport">Agenten dürfen eine Karte als Seite exportieren</string>
+    <string name="settingsCardExportDescription">Der erste Offizier und die Crew können eine Karte als einzelne Webseite zum Senden oder Aufbewahren schreiben. Ausschalten, damit jeder Export abgelehnt wird.</string>
     <string name="settingsClaudePolicyAutoMode">Automatischer Modus</string>
     <string name="settingsClaudePolicyCrew">Claude-Crewmitglieder</string>
     <string name="settingsClaudePolicyCrewAuto">Sie arbeiten im automatischen Modus von Claude Code, weil die Richtlinie das Umgehen von Berechtigungen ausschaltet. Der eigene Prüfer von Claude Code prüft jede Aktion, und eine Aktion, die er für ein Ja zurückhält, wird nicht ausgeführt.</string>

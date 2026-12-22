@@ -2721,6 +2721,7 @@
 "panelChangeAutomationPauseAll" = "暫停所有自動化";
 "panelChangeAutomationState" = "暫停或恢復自動化";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardExport" = "允許代理將卡片匯出為頁面";
 "panelChangeCardSize" = "卡片大小";
 "panelChangeChoiceLeavesAtOnce" = "選擇後立即前往下一張卡片";
 "panelChangeCopyStop" = "停止在另一台電腦上保留副本";
@@ -4204,8 +4205,6 @@
 "settingsAddRepositoryNew" = "新增存放庫";
 "settingsAddRepositoryNext" = "在這裡加入的存放庫會成為 %2$@ 的一部分，它的任務使用任務編號前綴 %1$@。";
 "settingsAddRepositoryTitle" = "加入存放庫";
-"settingsAppearanceCardExport" = "允許代理將卡片匯出為頁面";
-"settingsAppearanceCardExportDescription" = "大副與船員可以把一張卡片寫成單一網頁,用於傳送或保存。關閉後所有匯出都會被拒絕。";
 "settingsAppearanceCardFull" = "全寬";
 "settingsAppearanceCardMaximized" = "最大化";
 "settingsAppearanceCardSize" = "預設卡片大小";
@@ -4447,6 +4446,8 @@
 "settingsBuildContentsFix" = "· fix";
 "settingsBuildContentsImprovement" = "· improvement";
 "settingsBuildContentsTitle" = "What's in this build";
+"settingsCardExport" = "允許代理將卡片匯出為頁面";
+"settingsCardExportDescription" = "大副與船員可以把一張卡片寫成單一網頁,用於傳送或保存。關閉後所有匯出都會被拒絕。";
 "settingsClaudePolicyAutoMode" = "自動模式";
 "settingsClaudePolicyCrew" = "Claude 船員";
 "settingsClaudePolicyCrewAuto" = "由於該政策關閉了權限繞過，它們在 Claude Code 的自動模式下工作。Claude Code 自己的審查器會檢查每個操作，被它扣下等待同意的操作不會執行。";

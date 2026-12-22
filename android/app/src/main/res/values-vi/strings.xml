@@ -3036,6 +3036,7 @@
     <string name="panelChangeAutomationPauseAll">Tạm dừng mọi tự động hóa</string>
     <string name="panelChangeAutomationState">Tạm dừng hoặc tiếp tục một tự động hóa</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardExport">Cho phép tác tử xuất một thẻ thành trang</string>
     <string name="panelChangeCardSize">Kích thước thẻ</string>
     <string name="panelChangeChoiceLeavesAtOnce">Chuyển sang thẻ tiếp theo ngay khi bạn chọn</string>
     <string name="panelChangeCopyStop">Ngừng giữ bản sao trên máy tính khác</string>
@@ -4753,8 +4754,6 @@
     <string name="settingsAddRepositoryNew">Kho lưu trữ mới</string>
     <string name="settingsAddRepositoryNext">Kho lưu trữ được thêm ở đây sẽ thuộc về %2$s, và các tác vụ của nó dùng mã tác vụ %1$s.</string>
     <string name="settingsAddRepositoryTitle">Thêm kho lưu trữ</string>
-    <string name="settingsAppearanceCardExport">Cho phép tác tử xuất một thẻ thành trang</string>
-    <string name="settingsAppearanceCardExportDescription">Phó thuyền trưởng và thủy thủ đoàn có thể ghi một thẻ thành một trang web duy nhất để gửi hoặc lưu. Tắt để mọi lần xuất đều bị từ chối.</string>
     <string name="settingsAppearanceCardFull">Đầy đủ</string>
     <string name="settingsAppearanceCardMaximized">Phóng to hết cỡ</string>
     <string name="settingsAppearanceCardSize">Kích thước thẻ mặc định</string>
@@ -5009,6 +5008,8 @@
     <string name="settingsBuildContentsFix">· fix</string>
     <string name="settingsBuildContentsImprovement">· improvement</string>
     <string name="settingsBuildContentsTitle">What\'s in this build</string>
+    <string name="settingsCardExport">Cho phép tác tử xuất một thẻ thành trang</string>
+    <string name="settingsCardExportDescription">Thuyền phó và thủy thủ đoàn có thể ghi một thẻ thành một trang web duy nhất để gửi hoặc lưu. Tắt để mọi lần xuất đều bị từ chối.</string>
     <string name="settingsClaudePolicyAutoMode">Chế độ tự động</string>
     <string name="settingsClaudePolicyCrew">Thủy thủ Claude</string>
     <string name="settingsClaudePolicyCrewAuto">Họ làm việc ở chế độ tự động của Claude Code, vì chính sách tắt chế độ bỏ qua xác nhận quyền. Trình duyệt xét riêng của Claude Code kiểm tra từng thao tác, và thao tác nào bị giữ lại để chờ đồng ý thì không chạy.</string>

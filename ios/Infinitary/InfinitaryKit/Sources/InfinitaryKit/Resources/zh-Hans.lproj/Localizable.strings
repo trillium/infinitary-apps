@@ -2721,6 +2721,7 @@
 "panelChangeAutomationPauseAll" = "暂停所有自动化";
 "panelChangeAutomationState" = "暂停或恢复自动化";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardExport" = "允许代理将卡片导出为页面";
 "panelChangeCardSize" = "卡片大小";
 "panelChangeChoiceLeavesAtOnce" = "选择后立即转到下一张卡片";
 "panelChangeCopyStop" = "停止在另一台电脑上保留副本";
@@ -4204,8 +4205,6 @@
 "settingsAddRepositoryNew" = "新建仓库";
 "settingsAddRepositoryNext" = "在这里添加的仓库会加入 %2$@，它的任务使用任务编号前缀 %1$@。";
 "settingsAddRepositoryTitle" = "添加仓库";
-"settingsAppearanceCardExport" = "允许代理将卡片导出为页面";
-"settingsAppearanceCardExportDescription" = "大副和船员可以把一张卡片写成单个网页,用于发送或保存。关闭后所有导出都会被拒绝。";
 "settingsAppearanceCardFull" = "全宽";
 "settingsAppearanceCardMaximized" = "最大化";
 "settingsAppearanceCardSize" = "默认卡片大小";
@@ -4447,6 +4446,8 @@
 "settingsBuildContentsFix" = "· fix";
 "settingsBuildContentsImprovement" = "· improvement";
 "settingsBuildContentsTitle" = "What's in this build";
+"settingsCardExport" = "允许代理将卡片导出为页面";
+"settingsCardExportDescription" = "大副和船员可以把一张卡片写成单个网页,用于发送或保存。关闭后所有导出都会被拒绝。";
 "settingsClaudePolicyAutoMode" = "自动模式";
 "settingsClaudePolicyCrew" = "Claude 船员";
 "settingsClaudePolicyCrewAuto" = "由于该策略关闭了权限绕过，它们在 Claude Code 的自动模式下工作。Claude Code 自己的审查器会检查每个操作，被它扣下等待同意的操作不会运行。";

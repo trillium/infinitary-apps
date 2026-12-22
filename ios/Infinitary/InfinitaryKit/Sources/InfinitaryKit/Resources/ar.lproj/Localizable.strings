@@ -2721,6 +2721,7 @@
 "panelChangeAutomationPauseAll" = "إيقاف كل الأتمتة مؤقتًا";
 "panelChangeAutomationState" = "إيقاف أتمتة مؤقتًا أو استئنافها";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardExport" = "السماح للوكلاء بتصدير بطاقة كصفحة";
 "panelChangeCardSize" = "حجم البطاقات";
 "panelChangeChoiceLeavesAtOnce" = "الانتقال إلى البطاقة التالية فور الاختيار";
 "panelChangeCopyStop" = "إيقاف الاحتفاظ بنسخة على حاسوب آخر";
@@ -4204,8 +4205,6 @@
 "settingsAddRepositoryNew" = "مستودع جديد";
 "settingsAddRepositoryNext" = "ينضم المستودع الذي تضيفه هنا إلى %2$@، وتأخذ مهامه رمز المهام %1$@.";
 "settingsAddRepositoryTitle" = "إضافة مستودع";
-"settingsAppearanceCardExport" = "السماح للوكلاء بتصدير بطاقة كصفحة";
-"settingsAppearanceCardExportDescription" = "يمكن للقبطان الأول والطاقم كتابة بطاقة واحدة كصفحة ويب واحدة للإرسال أو الحفظ. أوقف التشغيل لرفض كل تصدير.";
 "settingsAppearanceCardFull" = "كامل";
 "settingsAppearanceCardMaximized" = "مكبّر";
 "settingsAppearanceCardSize" = "حجم البطاقة الافتراضي";
@@ -4447,6 +4446,8 @@
 "settingsBuildContentsFix" = "· fix";
 "settingsBuildContentsImprovement" = "· improvement";
 "settingsBuildContentsTitle" = "What's in this build";
+"settingsCardExport" = "السماح للوكلاء بتصدير بطاقة كصفحة";
+"settingsCardExportDescription" = "يمكن لنائب القبطان والطاقم كتابة بطاقة واحدة كصفحة ويب واحدة للإرسال أو الحفظ. أوقف التشغيل لرفض كل تصدير.";
 "settingsClaudePolicyAutoMode" = "الوضع التلقائي";
 "settingsClaudePolicyCrew" = "أفراد الطاقم على Claude";
 "settingsClaudePolicyCrewAuto" = "يعملون في الوضع التلقائي لـ Claude Code، لأن السياسة توقف تجاوز الأذونات. يتحقق مراجع Claude Code نفسه من كل إجراء، ولا يُنفَّذ الإجراء الذي يوقفه بانتظار الموافقة.";

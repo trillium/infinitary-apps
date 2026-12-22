@@ -3242,6 +3242,7 @@
     <string name="panelChangeAutomationPauseAll">Pausar todas as automações</string>
     <string name="panelChangeAutomationState">Pausar ou retomar uma automação</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardExport">Permitir que agentes exportem um cartão como página</string>
     <string name="panelChangeCardSize">Tamanho dos cartões</string>
     <string name="panelChangeChoiceLeavesAtOnce">Ir para o próximo cartão assim que você escolher</string>
     <string name="panelChangeCopyStop">Parar de manter uma cópia em outro computador</string>
@@ -5115,8 +5116,6 @@
     <string name="settingsAddRepositoryNew">Novo repositório</string>
     <string name="settingsAddRepositoryNext">Um repositório adicionado aqui entra em %2$s, e as tarefas dele usam a chave das tarefas %1$s.</string>
     <string name="settingsAddRepositoryTitle">Adicionar um repositório</string>
-    <string name="settingsAppearanceCardExport">Permitir que agentes exportem um cartão como página</string>
-    <string name="settingsAppearanceCardExportDescription">O primeiro imediato e a tripulação podem escrever um cartão como uma única página web para enviar ou guardar. Desative para recusar toda exportação.</string>
     <string name="settingsAppearanceCardFull">Completo</string>
     <string name="settingsAppearanceCardMaximized">Maximizado</string>
     <string name="settingsAppearanceCardSize">Tamanho padrão dos cartões</string>
@@ -5377,6 +5376,8 @@
     <string name="settingsBuildContentsFix">· fix</string>
     <string name="settingsBuildContentsImprovement">· improvement</string>
     <string name="settingsBuildContentsTitle">What\'s in this build</string>
+    <string name="settingsCardExport">Permitir que agentes exportem um cartão como página</string>
+    <string name="settingsCardExportDescription">O imediato e a tripulação podem escrever um cartão como uma única página web para enviar ou guardar. Desative para recusar toda exportação.</string>
     <string name="settingsClaudePolicyAutoMode">Modo automático</string>
     <string name="settingsClaudePolicyCrew">Tripulantes no Claude</string>
     <string name="settingsClaudePolicyCrewAuto">Eles trabalham no modo automático do Claude Code, porque a política desativa o bypass de permissões. O próprio revisor do Claude Code verifica cada ação, e uma ação que ele retém à espera de um sim não é executada.</string>

@@ -3036,6 +3036,7 @@
     <string name="panelChangeAutomationPauseAll">暂停所有自动化</string>
     <string name="panelChangeAutomationState">暂停或恢复自动化</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardExport">允许代理将卡片导出为页面</string>
     <string name="panelChangeCardSize">卡片大小</string>
     <string name="panelChangeChoiceLeavesAtOnce">选择后立即转到下一张卡片</string>
     <string name="panelChangeCopyStop">停止在另一台电脑上保留副本</string>
@@ -4753,8 +4754,6 @@
     <string name="settingsAddRepositoryNew">新建仓库</string>
     <string name="settingsAddRepositoryNext">在这里添加的仓库会加入 %2$s，它的任务使用任务编号前缀 %1$s。</string>
     <string name="settingsAddRepositoryTitle">添加仓库</string>
-    <string name="settingsAppearanceCardExport">允许代理将卡片导出为页面</string>
-    <string name="settingsAppearanceCardExportDescription">大副和船员可以把一张卡片写成单个网页,用于发送或保存。关闭后所有导出都会被拒绝。</string>
     <string name="settingsAppearanceCardFull">全宽</string>
     <string name="settingsAppearanceCardMaximized">最大化</string>
     <string name="settingsAppearanceCardSize">默认卡片大小</string>
@@ -5009,6 +5008,8 @@
     <string name="settingsBuildContentsFix">· fix</string>
     <string name="settingsBuildContentsImprovement">· improvement</string>
     <string name="settingsBuildContentsTitle">What\'s in this build</string>
+    <string name="settingsCardExport">允许代理将卡片导出为页面</string>
+    <string name="settingsCardExportDescription">大副和船员可以把一张卡片写成单个网页,用于发送或保存。关闭后所有导出都会被拒绝。</string>
     <string name="settingsClaudePolicyAutoMode">自动模式</string>
     <string name="settingsClaudePolicyCrew">Claude 船员</string>
     <string name="settingsClaudePolicyCrewAuto">由于该策略关闭了权限绕过，它们在 Claude Code 的自动模式下工作。Claude Code 自己的审查器会检查每个操作，被它扣下等待同意的操作不会运行。</string>

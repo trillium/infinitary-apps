@@ -6534,6 +6534,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     notifications: true,
     runbook: true,
     "runbook-copy": true,
+    "card-export": true,
     "personal-resources": true,
     "card-press": [
       "consent",
@@ -82918,6 +82919,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What's in this build`;
   }
+  function panelChangeCardExport() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح للوكلاء بتصدير بطاقة كصفحة`;
+      case "de":
+        return `Agenten dürfen eine Karte als Seite exportieren`;
+      case "es":
+        return `Permitir que los agentes exporten una tarjeta como página`;
+      case "fr":
+        return `Laisser les agents exporter une carte en page`;
+      case "ja":
+        return `エージェントによるカードのページ書き出しを許可`;
+      case "ko":
+        return `에이전트가 카드를 페이지로 내보내도록 허용`;
+      case "pt-BR":
+        return `Permitir que agentes exportem um cartão como página`;
+      case "ru":
+        return `Разрешить агентам экспортировать карточку как страницу`;
+      case "vi":
+        return `Cho phép tác tử xuất một thẻ thành trang`;
+      case "zh-Hans":
+        return `允许代理将卡片导出为页面`;
+      case "zh-Hant":
+        return `允許代理將卡片匯出為頁面`;
+      case "en-XA":
+        return `[Ļéţ áĝéñţš éẋþöŕţ á çáŕð áš á þáĝé ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let agents export a card as a page‬`;
+    }
+    return `Let agents export a card as a page`;
+  }
   function panelChangeCardSize() {
     switch (currentLanguage()) {
       case "ar":
@@ -119262,6 +119294,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮What's in this build‬`;
     }
     return `What's in this build`;
+  }
+  function settingsCardExport() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح للوكلاء بتصدير بطاقة كصفحة`;
+      case "de":
+        return `Agenten dürfen eine Karte als Seite exportieren`;
+      case "es":
+        return `Permitir que los agentes exporten una tarjeta como página`;
+      case "fr":
+        return `Laisser les agents exporter une carte en page`;
+      case "ja":
+        return `エージェントによるカードのページ書き出しを許可`;
+      case "ko":
+        return `에이전트가 카드를 페이지로 내보내도록 허용`;
+      case "pt-BR":
+        return `Permitir que agentes exportem um cartão como página`;
+      case "ru":
+        return `Разрешить агентам экспортировать карточку как страницу`;
+      case "vi":
+        return `Cho phép tác tử xuất một thẻ thành trang`;
+      case "zh-Hans":
+        return `允许代理将卡片导出为页面`;
+      case "zh-Hant":
+        return `允許代理將卡片匯出為頁面`;
+      case "en-XA":
+        return `[Ļéţ áĝéñţš éẋþöŕţ á çáŕð áš á þáĝé ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let agents export a card as a page‬`;
+    }
+    return `Let agents export a card as a page`;
+  }
+  function settingsCardExportDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكن لنائب القبطان والطاقم كتابة بطاقة واحدة كصفحة ويب واحدة للإرسال أو الحفظ. أوقف التشغيل لرفض كل تصدير.`;
+      case "de":
+        return `Der erste Offizier und die Crew können eine Karte als einzelne Webseite zum Senden oder Aufbewahren schreiben. Ausschalten, damit jeder Export abgelehnt wird.`;
+      case "es":
+        return `El primer oficial y la tripulación pueden escribir una tarjeta como una sola página web para enviar o guardar. Desactívalo para que toda exportación se rechace.`;
+      case "fr":
+        return `Le second et l'équipage peuvent écrire une carte en une seule page web à envoyer ou à garder. Désactivez pour que tout export soit refusé.`;
+      case "ja":
+        return `一等航海士と乗組員は、1枚のカードを送信や保存用の1つのウェブページとして書き出せます。オフにするとすべての書き出しが拒否されます。`;
+      case "ko":
+        return `일등항해사와 선원들이 카드 한 장을 보내거나 보관할 수 있는 웹 페이지 하나로 저장할 수 있습니다. 끄면 모든 내보내기가 거부됩니다.`;
+      case "pt-BR":
+        return `O imediato e a tripulação podem escrever um cartão como uma única página web para enviar ou guardar. Desative para recusar toda exportação.`;
+      case "ru":
+        return `Старпом и экипаж могут записать одну карточку как единую веб-страницу, чтобы отправить или сохранить. Выключите, чтобы любой экспорт отклонялся.`;
+      case "vi":
+        return `Thuyền phó và thủy thủ đoàn có thể ghi một thẻ thành một trang web duy nhất để gửi hoặc lưu. Tắt để mọi lần xuất đều bị từ chối.`;
+      case "zh-Hans":
+        return `大副和船员可以把一张卡片写成单个网页,用于发送或保存。关闭后所有导出都会被拒绝。`;
+      case "zh-Hant":
+        return `大副與船員可以把一張卡片寫成單一網頁,用於傳送或保存。關閉後所有匯出都會被拒絕。`;
+      case "en-XA":
+        return `[Ţĥé ƒîŕšţ ɱáţé áñð ţĥé çŕéŵ çáñ ŵŕîţé öñé çáŕð áš á šîñĝļé ŵéƀ þáĝé ţö šéñð öŕ ķééþ. Ţûŕñ öƒƒ ţö ɱáķé éṽéŕý éẋþöŕţ ŕéƒûšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The first mate and the crew can write one card as a single web page to send or keep. Turn off to make every export refuse.‬`;
+    }
+    return `The first mate and the crew can write one card as a single web page to send or keep. Turn off to make every export refuse.`;
   }
   function settingsClaudePolicyAutoMode() {
     switch (currentLanguage()) {
@@ -216250,6 +216344,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeAutomationPauseAll,
     panelChangeAutomationState,
     panelChangeBuildContents,
+    panelChangeCardExport,
     panelChangeCardSize,
     panelChangeChoiceLeavesAtOnce,
     panelChangeCopyStop,
@@ -217281,6 +217376,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsBuildContentsFix,
     settingsBuildContentsImprovement,
     settingsBuildContentsTitle,
+    settingsCardExport,
+    settingsCardExportDescription,
     settingsClaudePolicyAutoMode,
     settingsClaudePolicyCrew,
     settingsClaudePolicyCrewAuto,
@@ -222428,6 +222525,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeAutomationPauseAll": [],
     "panelChangeAutomationState": [],
     "panelChangeBuildContents": [],
+    "panelChangeCardExport": [],
     "panelChangeCardSize": [],
     "panelChangeChoiceLeavesAtOnce": [],
     "panelChangeCopyStop": [],
@@ -223459,6 +223557,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsBuildContentsFix": [],
     "settingsBuildContentsImprovement": [],
     "settingsBuildContentsTitle": [],
+    "settingsCardExport": [],
+    "settingsCardExportDescription": [],
     "settingsClaudePolicyAutoMode": [],
     "settingsClaudePolicyCrew": [],
     "settingsClaudePolicyCrewAuto": [],
@@ -245588,6 +245688,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "window-size",
     "crew-model-names",
     "task-key-names",
+    "card-export",
     "ambient-music",
     "notifications",
     "cost-limit",

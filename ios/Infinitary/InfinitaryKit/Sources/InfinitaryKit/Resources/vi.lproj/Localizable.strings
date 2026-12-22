@@ -2721,6 +2721,7 @@
 "panelChangeAutomationPauseAll" = "Tạm dừng mọi tự động hóa";
 "panelChangeAutomationState" = "Tạm dừng hoặc tiếp tục một tự động hóa";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardExport" = "Cho phép tác tử xuất một thẻ thành trang";
 "panelChangeCardSize" = "Kích thước thẻ";
 "panelChangeChoiceLeavesAtOnce" = "Chuyển sang thẻ tiếp theo ngay khi bạn chọn";
 "panelChangeCopyStop" = "Ngừng giữ bản sao trên máy tính khác";
@@ -4204,8 +4205,6 @@
 "settingsAddRepositoryNew" = "Kho lưu trữ mới";
 "settingsAddRepositoryNext" = "Kho lưu trữ được thêm ở đây sẽ thuộc về %2$@, và các tác vụ của nó dùng mã tác vụ %1$@.";
 "settingsAddRepositoryTitle" = "Thêm kho lưu trữ";
-"settingsAppearanceCardExport" = "Cho phép tác tử xuất một thẻ thành trang";
-"settingsAppearanceCardExportDescription" = "Phó thuyền trưởng và thủy thủ đoàn có thể ghi một thẻ thành một trang web duy nhất để gửi hoặc lưu. Tắt để mọi lần xuất đều bị từ chối.";
 "settingsAppearanceCardFull" = "Đầy đủ";
 "settingsAppearanceCardMaximized" = "Phóng to hết cỡ";
 "settingsAppearanceCardSize" = "Kích thước thẻ mặc định";
@@ -4447,6 +4446,8 @@
 "settingsBuildContentsFix" = "· fix";
 "settingsBuildContentsImprovement" = "· improvement";
 "settingsBuildContentsTitle" = "What's in this build";
+"settingsCardExport" = "Cho phép tác tử xuất một thẻ thành trang";
+"settingsCardExportDescription" = "Thuyền phó và thủy thủ đoàn có thể ghi một thẻ thành một trang web duy nhất để gửi hoặc lưu. Tắt để mọi lần xuất đều bị từ chối.";
 "settingsClaudePolicyAutoMode" = "Chế độ tự động";
 "settingsClaudePolicyCrew" = "Thủy thủ Claude";
 "settingsClaudePolicyCrewAuto" = "Họ làm việc ở chế độ tự động của Claude Code, vì chính sách tắt chế độ bỏ qua xác nhận quyền. Trình duyệt xét riêng của Claude Code kiểm tra từng thao tác, và thao tác nào bị giữ lại để chờ đồng ý thì không chạy.";

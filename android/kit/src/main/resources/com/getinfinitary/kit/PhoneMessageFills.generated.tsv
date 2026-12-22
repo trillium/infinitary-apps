@@ -2824,6 +2824,7 @@ panelChangeAutomationEdit
 panelChangeAutomationPauseAll		
 panelChangeAutomationState		
 panelChangeBuildContents		
+panelChangeCardExport		
 panelChangeCardSize		
 panelChangeChoiceLeavesAtOnce		
 panelChangeCopyStop		
@@ -4385,8 +4386,6 @@ settingsAddRepositoryLabel	project
 settingsAddRepositoryNew		
 settingsAddRepositoryNext	key,project	
 settingsAddRepositoryTitle		
-settingsAppearanceCardExport		
-settingsAppearanceCardExportDescription		
 settingsAppearanceCardFull		
 settingsAppearanceCardMaximized		
 settingsAppearanceCardSize		
@@ -4632,6 +4631,8 @@ settingsBuildContentsFeature
 settingsBuildContentsFix		
 settingsBuildContentsImprovement		
 settingsBuildContentsTitle		
+settingsCardExport		
+settingsCardExportDescription		
 settingsClaudePolicyAutoMode		
 settingsClaudePolicyCrew		
 settingsClaudePolicyCrewAuto		

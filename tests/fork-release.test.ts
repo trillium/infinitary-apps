@@ -4,9 +4,6 @@ import { describe, expect, it } from "vitest";
 import { forkRelease } from "../scripts/fork-release.mjs";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
-// The fork's maintainer asked for a numbered release on the fork for each fork build: the release
-// is tagged with the build's own fork version at the commit it was built from.
-
 // Read from the fork's installed 0.8.20 build: its commit and the first three changes its
 // self-map.json lists.
 const COMMIT = "43febfb51d3fc6579a2b778240f5ede3d9c67f0b";

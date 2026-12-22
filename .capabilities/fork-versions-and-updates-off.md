@@ -6,13 +6,13 @@
 
 ## What
 
-A build made from the fork is named by the upstream version it stands on and its build time (builds-named-by-time.md) and fork releases are gated by a verify script; each fork build that becomes a Mac's running build gets a release on the fork tagged with that version at its commit, written from the bundle by a release script; a fork build takes no upstream updates, and as a home it sends every computer it adds or updates its own copy, never a published release's; the fork has its own electron-builder file. A rebuild script snapshots the profile, checks its config survives and puts back only lost settings. A second script installs a new build beside the running one, verifies it and switches between the two by renaming outside the app's process tree; its rollback goes back to the bundle the last switch replaced, also when that switch failed with the new build still live, and refuses when a newer switch was cut off before it recorded a result.
+A build made from the fork is named by the upstream version it stands on and its build time (builds-named-by-time.md) and fork releases are gated by a verify script; a release script writes, from a built bundle, the release on the fork that whoever switches the build in sends, tagged with that version at its commit; a fork build takes no upstream updates, and as a home it sends every computer it adds or updates its own copy, never a published release's; the fork has its own electron-builder file. A rebuild script snapshots the profile, checks its config survives and puts back only lost settings. A second script installs a new build beside the running one, verifies it and switches between the two by renaming outside the app's process tree; its rollback goes back to the bundle the last switch replaced, also when that switch failed with the new build still live, and refuses when a newer switch was cut off before it recorded a result.
 
 The switch script's test starts its stand-in agents and window as plain background processes, not through `nohup`, so it also passes inside a launchd daemon's session, where `nohup` exits 127 when launchd refuses its detach.
 
 ## Why
 
-The fork's builds must not be replaced by upstream's updater, no computer a fork home adds or updates may get upstream's build, and a fork release must be traceable to the upstream version it is built on, with each build a Mac runs listed on the fork as a numbered release naming its commit.
+The fork's builds must not be replaced by upstream's updater, no computer a fork home adds or updates may get upstream's build, and a fork release must be traceable to the upstream version it is built on, so a build switched in to run can be looked up on the fork as a numbered release naming its commit.
 
 ## Where it lives
 

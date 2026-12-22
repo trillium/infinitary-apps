@@ -2,6 +2,8 @@ import * as m from "@shared/i18n/messages.generated";
 import { TOOL_ACTIVITY_PORT } from "@shared/toolActivity";
 import { useEffect, useState } from "react";
 import { Switch } from "../design";
+import { SettingError } from "./settingRows";
+import { useSettingSave } from "./useSettingSave";
 
 /** The contract change a home lists once it keeps the tool call feed (`tool-activity.md`). */
 const TOOL_ACTIVITY_CHANGE = "tool-activity";
@@ -13,32 +15,26 @@ const TOOL_ACTIVITY_CHANGE = "tool-activity";
  * switch lists no `tool-activity` change, so the box stays away there.
  */
 export function ToolActivitySection() {
-  const [on, setOn] = useState<boolean | null>(null);
+  const [kept, setKept] = useState(false);
+  const save = useSettingSave(() => window.infinitary.settings.getToolActivity());
 
   useEffect(() => {
     let live = true;
     void window.infinitary.app
       .healthcheck()
-      .then(async (home) => {
+      .then((home) => {
         if (!live || !(home.changes ?? []).includes(TOOL_ACTIVITY_CHANGE)) return;
-        const kept = await window.infinitary.settings.getToolActivity();
-        if (live) setOn(kept);
+        setKept(true);
+        void save.refresh();
       })
       .catch(() => {});
     return () => {
       live = false;
     };
-  }, []);
+  }, [save.refresh]);
 
-  if (on === null) return null;
-
-  const turn = (next: boolean) => {
-    setOn(next);
-    void window.infinitary.settings
-      .setToolActivity(next)
-      .then(setOn)
-      .catch(() => setOn(!next));
-  };
+  if (!kept || save.value === null) return null;
+  const on = save.value;
 
   return (
     <div
@@ -50,13 +46,21 @@ export function ToolActivitySection() {
           <div className="fm-integrations-inbox-title">{m.settingsToolActivityTitle()}</div>
           <p className="fm-integrations-door-lead">{m.settingsToolActivityIntro()}</p>
         </div>
-        <Switch checked={on} aria-label={m.settingsToolActivityToggle()} onChange={turn} />
+        <Switch
+          checked={on}
+          disabled={save.saving}
+          aria-label={m.settingsToolActivityToggle()}
+          onChange={(enabled) =>
+            void save.save(() => window.infinitary.settings.setToolActivity(enabled))
+          }
+        />
       </div>
       <p className="fm-integrations-door-note" data-tool-activity-note="">
         {on
           ? m.settingsToolActivityWhere({ port: String(TOOL_ACTIVITY_PORT) })
           : m.settingsToolActivityOff()}
       </p>
+      <SettingError error={save.error} surface="tool-activity" />
     </div>
   );
 }

@@ -505,6 +505,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/core.settingsParity.test.ts` | the whole core: git at the run's own priority, the login shell, a kept job's check as a shell command | 60 s on its boot |
 | `src/core/core.settingsParity.windows.test.ts` | the whole core: a named computer's own window answers the first mate's Settings changes and reads them back | 60 s on its boot |
 | `src/core/core.intelligence.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
+| `src/core/projectStages/projectStages.core.test.ts` | the whole core: git at the run's own priority, the login shell, a restart on the same folder | 60 s on each boot |
 | `src/core/core.settingsParity.forkSwitches.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
 | `src/core/core.projects.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
 | `src/core/core.savedWork.test.ts` | the whole core booted twice over a project moved without its saved refs, and once over one due for git's cleanup, real git at the run's own priority | 120 s for a case's boots |

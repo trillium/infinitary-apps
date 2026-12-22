@@ -14,7 +14,7 @@ The captain reads a runbook's files without leaving the app.
 
 ## Where it lives
 
-src/renderer/src/settings/RunbookViewer.tsx, src/renderer/src/settings/runbookText.ts, src/renderer/src/settings/RunbooksTab.tsx (the View button), src/core/runbooks/runbooks.ts (`folderToRead`, `files`, `readFile`, `viewFiles`), src/shared/runbooks.ts, docs/runbooks.md
+src/renderer/src/settings/RunbookViewer.tsx, src/renderer/src/settings/runbookText.ts, src/renderer/src/settings/RunbooksTab.tsx (the View button), src/core/runbooks/runbooks.ts (`folderToRead`, `files`, `readFile`), src/shared/runbooks.ts, docs/runbooks.md
 
 It edits files shared with upstream: src/renderer/src/settings/RunbooksTab.tsx, src/core/runbooks/runbooks.ts (the `folderToRead` line, which also reaches upstream's `view()`) and src/shared/runbooks.ts.
 
@@ -24,4 +24,4 @@ Upstream's only runbookText is the crew session's served text (src/core/orchestr
 
 ## For the merge
 
-Keep. The viewer reads through upstream's channels, and shows View on every runbook row, guarded by the tab's canOpen. The text kinds and the size limit are owned by src/shared/runbooks.ts. The fork's viewFiles keeps its tests but has no app caller; see upstream-catch-up-fixups.md.
+Keep. The viewer reads through upstream's channels, and shows View on every runbook row, guarded by the tab's canOpen. The text kinds and the size limit are owned by src/shared/runbooks.ts.

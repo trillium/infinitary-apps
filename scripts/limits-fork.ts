@@ -104,9 +104,6 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
       "the file or the program's printout is refused and the row says it could not be read; the person keeps the reading to a few hundred bytes",
     ),
   },
-  "src/core/runbooks/runbooks.ts": {
-    RUNBOOK_FILES_MAX: physical("the viewer lists the first 200 files; open the rest from the folder"),
-  },
   "src/shared/runbooks.ts": {
     RUNBOOK_FILE_TEXT_MAX: physical("a file past 256 KB is listed without its text; open it from the folder"),
   },

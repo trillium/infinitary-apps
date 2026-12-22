@@ -229,7 +229,8 @@ A phone has no Talon file and reads nothing of this kind: the panel keeps Cursor
 
 The iPhone and iPad app draws hats over the words in frame and has hat mode from a hardware keyboard (`ios/Infinitary/InfinitaryApp/PhoneHats.swift`).
 It follows the computer's row: the phone reads `settings.hats` over the view's `inf:settings:hats:get` and the push, so the Settings switch on the phone and the computer's are one, and a computer that does not list `hats-settings`, like the sample, draws no hats on the phone.
-Settings → Keyboard on the phone holds the same Cursorless group, built from the computer's row by `keyboardPage` in `src/renderer/src/settings/phonePages.ts`, and saves through `inf:settings:hats:set`; against a computer that does not list `hats-settings` the page says to update there.
+Settings → Keyboard on the phone holds the Cursorless rows of the computer's `settings.hats` row, built from it by `keyboardPage` in `src/renderer/src/settings/phonePages.ts`, and saves through `inf:settings:hats:set`; against a computer that does not list `hats-settings` the page says to update there.
+Line height for hats and the cheatsheet are the computer window's own and are not on the phone, which draws its hats over its words as they are spaced (`phoneCard.hat` reads a card's page with its own spacing).
 
 iOS hands an app neither the words its labels draw nor where their letters sit, so the phone reads its own screen.
 `PhoneHatsScanner` takes a picture of the app's window, which leaves the hats' own window out, and reads its words on the device with Vision, with nothing sent anywhere; a letter sits where Vision's letter boxes put it when the word's box holds one for each of its characters, and is otherwise worked out from the system font's widths.

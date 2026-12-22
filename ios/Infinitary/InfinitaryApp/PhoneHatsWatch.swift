@@ -194,4 +194,19 @@ extension UIView {
         walk(self)
         return found
     }
+
+    /// Where UIKit draws a symbol or template picture, such as the top bar's gear or a tab's mark, in this view's points.
+    @MainActor func phoneHatsIconFrames() -> [CGRect] {
+        var found: [CGRect] = []
+        func walk(_ view: UIView) {
+            guard !view.isHidden, view.alpha > 0 else { return }
+            if let picture = view as? UIImageView, let image = picture.image,
+               image.isSymbolImage || image.renderingMode == .alwaysTemplate {
+                found.append(picture.convert(picture.bounds, to: self))
+            }
+            view.subviews.forEach(walk)
+        }
+        walk(self)
+        return found
+    }
 }

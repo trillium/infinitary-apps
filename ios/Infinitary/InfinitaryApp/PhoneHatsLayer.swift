@@ -176,8 +176,9 @@ private struct PhoneHatsFlow: Layout {
     }
 }
 
-/// The isolated phone gate's reading of the hats: each hat's word, letter, style and place, hat mode and the notice,
-/// which the hats journey reads from `phone-hats-probe`. Simulator builds with the gate's switch only.
+/// The isolated phone gate's reading of the hats: each hat's word, letter, style and place, the middle of each icon the
+/// reading left without hats, hat mode and the notice, which the hats journey reads from `phone-hats-probe`. Simulator
+/// builds with the gate's switch only.
 enum PhoneHatsProbe {
     static let on: Bool = {
         #if targetEnvironment(simulator)
@@ -202,17 +203,20 @@ struct PhoneHatsProbeReading: View {
 
     private var reading: String {
         struct Hat: Encodable { let word: String; let grapheme: String; let style: String; let keys: String; let x: Int; let y: Int }
+        struct Icon: Encodable { let x: Int; let y: Int }
         struct Reading: Encodable {
             let on: Bool; let showing: Bool; let mode: String?; let typed: String?; let line: String?; let notice: String?
             let lit: Bool; let placings: Int; let inCard: Int
             let hats: [Hat]
+            let icons: [Icon]
         }
         let reading = Reading(
             on: hats.row?.enabled == true, showing: hats.showing, mode: hats.taking?.action, typed: hats.taking?.typed,
             line: hats.status?.line,
             notice: hats.notice, lit: hats.lit != nil, placings: hats.placings, inCard: hats.inCard,
             hats: hats.placed.map { Hat(word: $0.hat.word, grapheme: $0.hat.grapheme, style: $0.hat.style, keys: $0.hat.keys,
-                                         x: Int($0.center.x.rounded()), y: Int($0.box.midY.rounded())) })
+                                         x: Int($0.center.x.rounded()), y: Int($0.box.midY.rounded())) },
+            icons: hats.icons.map { Icon(x: Int($0.midX.rounded()), y: Int($0.midY.rounded())) })
         return (try? String(data: JSONEncoder().encode(reading), encoding: .utf8)) ?? "{}"
     }
 }

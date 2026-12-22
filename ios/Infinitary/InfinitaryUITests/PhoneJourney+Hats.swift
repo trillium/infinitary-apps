@@ -6,13 +6,14 @@ extension PhoneJourney {
     /// again by what is in frame (docs/hats.md, "On the iPhone").
     /// Data: this part's computer keeps Cursorless on as every home starts it, with a card whose one-word choice follow
     /// presses, two screens of tasks (tests/helpers/phoneHats.ts) and the real Secrets controller's ask to keep a secret.
-    /// Completion: hats sit over the words in frame as the app opens, and none over the top bar's or the pager's icons; a
-    /// scroll keeps the hats of words still in frame and gives hats to the words it brings in, and a tab switch leaves hats
-    /// over the shown tab's words alone; Settings → Keyboard's switch turns them off and on, on the computer too; hat
-    /// mode's keys take, chuck and change a word in the message box, bring and copy a card's word into it, take a word of a
-    /// card's page and follow its button, refuse chuck and follow where they cannot act, and follow presses the card's
-    /// choice; Escape leaves hat mode; no hat sits over a secret box; Show or hide hats hides them and hat mode then says
-    /// so; Settings over Home leaves no hat over the message box's words under it; a computer without the row draws none.
+    /// Completion: hats sit over the words in frame as the app opens, and none over the top bar's or the pager's icons,
+    /// there or in the dark appearance; a scroll keeps the hats of words still in frame and gives hats to the words it
+    /// brings in, and a tab switch leaves hats over the shown tab's words alone; Settings → Keyboard's switch turns
+    /// them off and on, on the computer too; hat mode's keys take, chuck and change a word in the message box, bring
+    /// and copy a card's word into it, take a word of a card's page and follow its button, refuse chuck and follow
+    /// where they cannot act, and follow presses the card's choice; Escape leaves hat mode; no hat sits over a secret
+    /// box; Show or hide hats hides them and hat mode then says so; Settings over Home leaves no hat over the message
+    /// box's words under it; a computer without the row draws none.
     /// Platform: either device's simulator; the probe and its switch exist only in a simulator build of the gate.
     /// Resources: this part's own simulator and test home; no account, sign-in or signing material.
     func testHatsOverWhatIsInFrame() async throws {
@@ -28,12 +29,7 @@ extension PhoneJourney {
         }
         let height = app.windows.firstMatch.frame.height
         XCTAssertTrue(opened.hats.allSatisfy { (0...Int(height)).contains($0.y) }, "Every hat sits over a word in frame")
-        // Reading takes some icons for characters, the Tasks tab's list for "0-" and the pager's chevrons for "<" and ">".
-        let icons = ["phone-settings", "phone-tabs", "previous-card", "next-card"]
-            .map { app.descendants(matching: .any).matching(identifier: $0).firstMatch }.filter(\.exists).map(\.frame)
-        XCTAssertFalse(icons.isEmpty, app.debugDescription)
-        let hatted = opened.hats.filter { hat in icons.contains { $0.contains(CGPoint(x: hat.x, y: hat.y)) } }
-        XCTAssertEqual(hatted.map(\.word), [], "No icon wears a hat: \(hatsProbe.label)")
+        noIconWearsAHat(opened, "the opened app")
         picture("hats-home")
 
         try await hatsFollowFrame(height: height)
@@ -77,6 +73,7 @@ extension PhoneJourney {
         _ = try await home("display-dark", budget: displayBudget)
         app.activate()
         let dark = try waitForHats("hats placed again in the dark") { $0.placings > after.placings && !$0.hats.isEmpty }
+        noIconWearsAHat(dark, "the dark appearance")
         picture("hats-tasks-scrolled-dark")
         _ = try await home("display-light", budget: displayBudget)
         app.activate()
@@ -300,8 +297,25 @@ extension PhoneJourney {
         }
     }
 
+    /// Reading takes some icons for characters, the Tasks tab's list for "0-", the pager's chevrons for "<" and ">" and
+    /// the gear for "503" or, in the dark appearance, for a word that wore a hat, so the reading finds the top bar's icons
+    /// and no icon in frame wears a hat.
+    private func noIconWearsAHat(_ reading: HatsReading, _ what: String) {
+        let icons = ["phone-settings", "phone-tabs", "previous-card", "next-card"]
+            .map { app.descendants(matching: .any).matching(identifier: $0).firstMatch }.filter(\.exists).map(\.frame)
+        XCTAssertFalse(icons.isEmpty, app.debugDescription)
+        let hatted = reading.hats.filter { hat in icons.contains { $0.contains(CGPoint(x: hat.x, y: hat.y)) } }
+        XCTAssertEqual(hatted.map(\.word), [], "\(what): no icon wears a hat: \(hatsProbe.label)")
+        for name in ["phone-settings", "phone-tabs"] {
+            let frame = app.descendants(matching: .any).matching(identifier: name).firstMatch.frame
+            XCTAssertTrue(reading.icons.contains { frame.contains(CGPoint(x: $0.x, y: $0.y)) },
+                          "\(what): the reading finds \(name)'s icon at \(frame): \(hatsProbe.label)")
+        }
+    }
+
     private struct HatsReading: Decodable {
         struct Hat: Decodable { let word: String; let grapheme: String; let style: String; let keys: String; let x: Int; let y: Int }
+        struct Icon: Decodable { let x: Int; let y: Int }
         let on: Bool
         let showing: Bool
         let mode: String?
@@ -312,6 +326,7 @@ extension PhoneJourney {
         let placings: Int
         let inCard: Int
         let hats: [Hat]
+        let icons: [Icon]
     }
 
     private var hatsProbe: XCUIElement { app.descendants(matching: .any).matching(identifier: "phone-hats-probe").firstMatch }

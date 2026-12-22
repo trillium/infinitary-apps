@@ -189,6 +189,10 @@ extension PhoneJourney {
         try await hatAction("o", on: "twenty")
         let nothing = try waitForHats("follow refused with no button under the hat") { $0.notice != nil }
         print("Follow with no button: \(nothing.notice ?? "")")
+        // The keyboard each simulated key attaches goes again after it, so while the message box holds focus the on-screen
+        // keyboard comes up between two keys, shortens the card until its choices leave the frame, and the choice comes
+        // back under a new hat. With the box let go, the choice stays in frame from the hat read here to its last key.
+        if (input.value(forKey: "hasKeyboardFocus") as? Bool) == true { try await dismissKeyboardForProbe() }
         try await hatAction("o", on: choice)
         // The answered card leaves Home once the computer took the choice.
         XCTAssertTrue(cardHeading("The harbour chart").waitForAbsence(timeout: 20), app.debugDescription)

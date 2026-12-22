@@ -24,11 +24,12 @@ function setup(answer: Answer) {
     now: () => 1_000,
   });
   const asked: string[] = [];
+  const offered: string[][] = [];
   const tasks = {
     get: (id: string) =>
       ({
         id,
-        projectId: project.id,
+        projectId: homes.get(id) ?? project.id,
         title: "Check saved data survives an update",
         kind: "work",
       }) as never,
@@ -45,9 +46,7 @@ function setup(answer: Answer) {
         questions: Record<string, unknown>,
       ) => {
         asked.push(request.taskId ?? "");
-        expect(Object.keys((questions.link as { criteria: object }).criteria)).toContain(
-          "saved-data-survives",
-        );
+        offered.push(Object.keys((questions.link as { criteria: object }).criteria));
         return { link: answer } as never;
       },
     },
@@ -64,7 +63,7 @@ function setup(answer: Answer) {
       events: [{ kind: "moved", taskId, data: { fromProjectId: project.id, toProjectId: to } }],
     } as never;
   };
-  return { service, linker, asked, created, moved, setGoal, project };
+  return { service, linker, asked, offered, created, moved, setGoal, project };
 }
 
 describe("the stage linker", () => {
@@ -121,7 +120,7 @@ describe("the stage linker", () => {
   });
 
   it("takes a task's link along when it moves, and asks again for a gate the new project lacks", async () => {
-    const { service, linker, asked, moved, setGoal } = setup({
+    const { service, linker, asked, offered, moved, setGoal } = setup({
       outcome: "answered",
       value: "aim:alpha-1",
     });
@@ -143,6 +142,28 @@ describe("the stage linker", () => {
     linker.heard(moved("BAP-1", "proj-new"));
     await linker.idle();
     expect(asked).toEqual(["BAP-1"]);
+    expect(offered[0]).not.toContain("saved-data-survives");
     expect(service.linkOf("BAP-1")).toEqual({ aim: "alpha-1", setter: "decision" });
+  });
+
+  it("drops a gate the new project lacks and asks nothing when that project has no goal", async () => {
+    const { service, linker, asked, moved, setGoal } = setup({
+      outcome: "answered",
+      value: "aim:alpha-1",
+    });
+    await setGoal();
+    await service.change(
+      { op: "link", taskId: "BAP-1", gate: "saved-data-survives" },
+      { setter: "captain" },
+    );
+    // The personal track's own gates replace the shared ones, so the new project lacks this gate and has no goal.
+    await service.change(
+      { op: "project-track", projectId: "proj-no-goal", trackId: "personal" },
+      { setter: "firstmate" },
+    );
+    linker.heard(moved("BAP-1", "proj-no-goal"));
+    await linker.idle();
+    expect(asked).toEqual([]);
+    expect(service.linkOf("BAP-1")).toBeUndefined();
   });
 });

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "size-check-leaves-upstream-files",
+      "reason": "The fork's file-size check leaves alone each code file upstream has, so a fork change never splits an upstream file to meet the limit, while every file the fork owns keeps it; only how the project is checked changes."
+    }
+  ]
+}

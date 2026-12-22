@@ -96,6 +96,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A sent message opens the conversation](send-opens-conversation.md) | kept | none |
 | [The phone reads a card aloud in the phone's own voice](phone-read-a-card-aloud.md) | kept | none |
 | [A busy connection keeps up, and a cut send says it may have arrived](busy-link-keeps-up.md) | partly superseded | `fd5fcf102` `7485b56d6` |
+| [The size check leaves upstream's files alone and holds the fork's own](size-check-leaves-upstream-files.md) | kept | none |
 
 ## How it was checked
 

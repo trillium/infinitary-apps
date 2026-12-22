@@ -96,7 +96,7 @@ Upstream main 529cddca9 has no module-mock refusal: its tests/helpers/pureProjec
 
 Upstream main bbaf6e999 still names `journeys.yml` and `verify.yml` with `perf` as the latency check's routes, in docs/testing.md and the spec's skip reason; the doc fix can be offered upstream.
 
-Upstream main a46cd095e7 still runs the git of tests/browser-fresh-home.test.ts and tests/phone-scene-projection.test.ts below the UI, and the fresh-home file takes its stubs off before a timed-out boot ends; the fix can be offered upstream.
+Upstream main c6e78e76da still runs the git of tests/browser-fresh-home.test.ts and tests/phone-scene-projection.test.ts below the UI, and the fresh-home file takes its stubs off before a timed-out boot ends; the fix can be offered upstream.
 
 ## For the merge
 

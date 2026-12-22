@@ -309,6 +309,13 @@
     <string name="accountsCustomApiPause">Zapauzuj</string>
     <string name="accountsCustomApiPausedHint">Pauza. Wznów, aby używać tych modeli.</string>
     <string name="accountsCustomApiPrepareFailed">Twój pierwszy oficer nie zdołał przygotować tego połączenia. Spróbuj ponownie.</string>
+    <string name="accountsCustomApiPresetLines">Modele dodane z tego serwera zaczynają jako Bezpłatne i tylko do prostej pracy. Ceny są w polu Nazwa i cena; „Tylko prosta praca” widnieje w wierszu zapisanego modelu.</string>
+    <string name="accountsCustomApiPresetLlamaCpp">Serwer llama.cpp</string>
+    <string name="accountsCustomApiPresetLlamaCppPort">Serwer llama.cpp domyślnie nasłuchuje na porcie 9931. Starsze wersje i przykłady Dockera używają portu 8080: zmień adres, jeśli twój tak robi.</string>
+    <string name="accountsCustomApiPresetMlx">Serwer MLX</string>
+    <string name="accountsCustomApiPresetOllama">Ollama</string>
+    <string name="accountsCustomApiPresetSizes">Ten serwer nie podaje rozmiaru okna. Wpisz rozmiary każdego wiersza albo użyj rozmiarów, które proponuje Zapis.</string>
+    <string name="accountsCustomApiPresetsLabel">Zacznij od serwera lokalnego</string>
     <string name="accountsCustomApiPriceCacheRead">Odczyt z pamięci podręcznej</string>
     <string name="accountsCustomApiPriceCacheWrite">Zapis do pamięci podręcznej</string>
     <string name="accountsCustomApiPriceFree">Bezpłatnie</string>

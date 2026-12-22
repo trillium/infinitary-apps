@@ -14,6 +14,7 @@ import { type QuestionForm, questionForms } from "@shared/cardQuestions";
 import { parseSnoozeUntil } from "@shared/cardSnooze";
 import { ANYTHING_ELSE_ANSWER, type CardAnswer } from "@shared/cards";
 import { inLanguage } from "@shared/i18n/current";
+import { answerIn } from "@shared/lastTurn";
 import {
   NOW_GROUP_LABELS,
   type NowGroup,
@@ -1043,7 +1044,7 @@ async function say(
   for (;;) {
     last = await read<LastTurn | null>(connection, "say", "inf:conversation:last-turn");
     const remaining = deadline - Date.now();
-    if ((last?.you.trim() === text && last.reply) || remaining <= 0) break;
+    if ((last?.you.trim() === text && answerIn(last.reply)) || remaining <= 0) break;
     const changed = answerOf(
       await connection.call("say", "captain.watch", {
         ...(cursor ? { after: cursor } : {}),
@@ -1062,7 +1063,7 @@ async function say(
       title: one.title,
       from: cardFrom(one, keys),
     }));
-  const reply = last?.you.trim() === text ? last.reply : null;
+  const reply = last?.you.trim() === text ? answerIn(last.reply) : null;
   return printed(
     args,
     {

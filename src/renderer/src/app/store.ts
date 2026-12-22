@@ -943,7 +943,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     if (event.type === "firstmate_writing")
       set({ firstmateWriting: { askId: event.askId, text: event.text } });
     if (event.type === "firstmate_reply") {
-      const reply = {
+      const line = {
         text: event.text,
         ...(event.problem ? { problem: true } : {}),
         ...(event.eligibility ? { eligibility: event.eligibility } : {}),
@@ -952,6 +952,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
         ...(event.interrupted ? { interrupted: true as const } : {}),
         ...(event.waiting ? { waiting: event.waiting } : {}),
       };
+      const reply = event.cleared ? null : line;
       set((s) => ({ roundLineSeq: s.roundLineSeq + 1 }));
       set((s) => {
         const turn = s.lastTurn;
@@ -966,8 +967,8 @@ export const useShellStore = create<ShellState>()((set, get) => ({
             : {};
         return {
           lastTurn: { ...turn, reply },
-          lastTurnReplySeq: s.lastTurnReplySeq + 1,
-          firstmateWriting: null,
+          // A line coming down is no new reply, and the words being written stay.
+          ...(reply ? { lastTurnReplySeq: s.lastTurnReplySeq + 1, firstmateWriting: null } : {}),
         };
       });
     }

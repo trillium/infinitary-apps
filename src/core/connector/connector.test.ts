@@ -55,7 +55,7 @@ type Turn = {
   you: string;
   words?: string;
   askId?: string;
-  reply: { text: string; words?: string } | null;
+  reply: { text: string; words?: string; waiting?: string } | null;
 };
 let lastTurn: Turn | null;
 let takenBack: unknown[];
@@ -1131,6 +1131,27 @@ describe("talking to the first mate", () => {
     );
     expect(sent.reply).toBe("Sounds good.");
     expect(sent.message).toBe("ask-1");
+  });
+
+  /** The approved plan of the hold during a condense: a waiting line is "never as the reply". */
+  it("waits past a line saying the message waits, which is no reply", async () => {
+    const connector = await talker();
+    const { host } = (connector as unknown as { tools: { host: { dispatch: unknown } } }).tools;
+    const answer = host.dispatch as (channel: string, args: unknown[]) => Promise<unknown>;
+    host.dispatch = async (channel: string, args: unknown[]) => {
+      const out = await answer(channel, args);
+      if (channel === "inf:converse" && lastTurn)
+        lastTurn.reply = {
+          text: "Waiting while your first mate condenses.",
+          waiting: lastTurn.askId as string,
+        };
+      return out;
+    };
+    const sent = text(
+      await call(connector, "talker", "talk_to_first_mate", { words: "hello", wait_seconds: 0 }),
+    );
+    expect(sent.message).toBe("ask-1");
+    expect(sent.reply).toBe("none yet after 0 s");
   });
 
   it("does not take an earlier round with the same words for its own", async () => {

@@ -239809,6 +239809,10 @@
                                   "type": "boolean",
                                   "const": true
                                 },
+                                "cleared": {
+                                  "type": "boolean",
+                                  "const": true
+                                },
                                 "askId": {
                                   "type": "string"
                                 }
@@ -248112,6 +248116,10 @@
                 "const": true
               },
               "interrupted": {
+                "type": "boolean",
+                "const": true
+              },
+              "cleared": {
                 "type": "boolean",
                 "const": true
               },

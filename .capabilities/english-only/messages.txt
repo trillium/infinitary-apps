@@ -1123,7 +1123,7 @@ settingsUseWhenWhyToolSilent
 settingsUseWhenWhyToolUnlisted
 settingsUseWhenWhyToolUnset
 shellLastTurnRevertWaiting
-shellLastTurnSentAfterFold
+shellLastTurnWaiting
 shellLastTurnWaitingFold
 shellPanelSearchGroup
 shellPanelSearchLabel

@@ -21,6 +21,7 @@ fakeClockEachTest();
  * tool's end first, and the report of the fold after it, as its own message.
  */
 describe("messages sent while the first mate condenses", () => {
+  const OPENING = "look at the build logs";
   type Fixture = ReturnType<typeof setup>;
   const [FOLD] = PROGRESS_TOOL_NAMES;
   const WORDS = [
@@ -32,7 +33,7 @@ describe("messages sent while the first mate condenses", () => {
 
   const running = async () => {
     const f = setup();
-    await f.agent.converse("look at the build logs");
+    await f.agent.converse(OPENING);
     await drained(f.session, 1);
     return f;
   };
@@ -55,7 +56,7 @@ describe("messages sent while the first mate condenses", () => {
   const captainWords = (input: string | undefined) =>
     segments(input)
       .filter((segment) => segment.kind === "user")
-      .map((segment) => WORDS.find((word) => segment.body.includes(word)));
+      .map((segment) => [OPENING, ...WORDS].find((word) => segment.body.includes(word)));
   const contexts = (input: string | undefined) =>
     segments(input).filter((segment) => segment.kind === "context").length;
   const ask = (f: Fixture, words: string) => {
@@ -104,9 +105,7 @@ describe("messages sent while the first mate condenses", () => {
   });
 
   it("holds a queued app line with them, and starts the next turn when none runs", async () => {
-    const f = setup();
-    await f.agent.converse("look at the build logs");
-    await drained(f.session, 1);
+    const f = await running();
     await finish(f);
     condense(f);
     f.agent.notifyOp(
@@ -152,7 +151,64 @@ describe("messages sent while the first mate condenses", () => {
     await vi.advanceTimersByTimeAsync(10 * 60_000);
     f.agent.pokeInbox();
     await drained(f.session, 2);
-    expect(captainWords(f.session.prompts[1]).filter(Boolean)).toEqual(WORDS.slice(0, 2));
+    // In the order they were sent, behind the message the failed turn read.
+    expect(captainWords(f.session.prompts[1]).filter(Boolean)).toEqual([
+      OPENING,
+      ...WORDS.slice(0, 2),
+    ]);
+  });
+
+  /** The approved plan: the condense's own recovery line is always sent. */
+  it("leaves them for their own turn when this one may only deliver an earlier answer", async () => {
+    const f = setup({ silent: true });
+    await f.agent.converse(OPENING);
+    await finish(f);
+    // The turn gave no answer, so the next one only asks for it.
+    await drained(f.session, 2);
+    condense(f);
+    await send(f, WORDS.slice(0, 1));
+    await condensed(f);
+    expect(f.session.steers).toHaveLength(1);
+    expect(captainWords(f.session.steers[0])).toEqual([]);
+    expect(decodeContext(f.session.steers[0] as string)).toMatchObject({ recovery: FOLD_RECOVERY });
+    expect(lineOf(f, WORDS[0] as string)).toMatchObject({
+      text: m.shellLastTurnWaiting(),
+      waiting: ask(f, WORDS[0] as string).id,
+    });
+    await finish(f);
+    await drained(f.session, 3);
+    expect(captainWords(f.session.prompts[2])).toEqual(WORDS.slice(0, 1));
+    expect(lineOf(f, WORDS[0] as string)).toBeNull();
+  });
+
+  it("takes the waiting line down when a new message's turn reads it", async () => {
+    const f = await running();
+    await finish(f);
+    condense(f);
+    await send(f, WORDS.slice(0, 1));
+    // The condense ends and the next message arrives before the lane drains.
+    f.session.emit({ type: "tool_end", ...fold, isError: false });
+    await send(f, WORDS.slice(1, 2));
+    await drained(f.session, 2);
+    expect(captainWords(f.session.prompts[1])).toEqual(WORDS.slice(0, 2));
+    expect(lineOf(f, WORDS[0] as string)).toBeNull();
+  });
+
+  it("keeps a message waiting, and its recovery due, when the session refuses it", async () => {
+    const f = await running();
+    condense(f);
+    await send(f, WORDS.slice(0, 1));
+    vi.spyOn(f.session, "steer").mockRejectedValueOnce(new Error("The session is closing."));
+    await condensed(f);
+    expect(lineOf(f, WORDS[0] as string)).toMatchObject({
+      waiting: ask(f, WORDS[0] as string).id,
+    });
+    await finish(f);
+    await drained(f.session, 2);
+    expect(captainWords(f.session.prompts[1])).toEqual(WORDS.slice(0, 1));
+    expect(decodeContext(f.session.prompts[1] as string)).toMatchObject({
+      recovery: FOLD_RECOVERY,
+    });
   });
 
   it("takes back a waiting message that is no longer the newest, past the minute", async () => {

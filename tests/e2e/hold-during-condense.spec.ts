@@ -57,23 +57,30 @@ test("messages sent during a condense wait, then arrive together, once each and 
   ).toHaveCount(WORDS.length);
   expect(stub.requests.length, "nothing reaches the model during the condense").toBe(before);
 
-  // The second is taken back while it waits, though a newer message followed it.
-  const reverts = conversation(page).getByRole("button", {
-    name: m.shellLastTurnRevertWaiting(),
-    exact: true,
-  });
-  await reverts.nth(1).click();
-  await expect(reverts).toHaveCount(3);
-  await page.screenshot({ path: test.info().outputPath("taken-back.png") });
-
   stub.release();
-  await expect.poll(arrived, { timeout: 30_000 }).toEqual([1, 0, 1, 1]);
-  const kept = [WORDS[0], WORDS[2], WORDS[3]];
-  expect(carried(stub, WORDS)).toMatchObject({ messages: 1, order: kept, contexts: 1 });
+  await expect.poll(arrived, { timeout: 30_000 }).toEqual([1, 1, 1, 1]);
+  expect(carried(stub, WORDS)).toMatchObject({ messages: 1, order: WORDS, contexts: 1 });
   await expect(
     conversation(page).getByText(m.shellLastTurnWaitingFold(), { exact: true }),
   ).toHaveCount(0);
   await page.screenshot({ path: test.info().outputPath("after-condense.png") });
+});
+
+test("a waiting message is taken back, though newer ones followed it", async () => {
+  const { page } = launched as LaunchedApp;
+  await startCondense(page, stub);
+  for (const words of WORDS.slice(0, 3)) await type(page, words);
+  const reverts = conversation(page).getByRole("button", {
+    name: m.shellLastTurnRevertWaiting(),
+    exact: true,
+  });
+  await expect(reverts).toHaveCount(3);
+  await reverts.nth(1).click();
+  await expect(reverts).toHaveCount(2);
+  await page.screenshot({ path: test.info().outputPath("taken-back.png") });
+
+  stub.release();
+  await expect.poll(() => arrived().slice(0, 3), { timeout: 30_000 }).toEqual([1, 0, 1]);
 });
 
 test("a condense that fails releases the messages that waited on it", async () => {

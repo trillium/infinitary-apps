@@ -102,7 +102,13 @@ describe("a repository move of a task prepared to publish through a fork", () =>
 
   function seeded() {
     const { db, tasks, work } = setup();
-    seedProject(db, { id: "r-app", name: "harbor-ledger", path: "/fleet/a", key: "HBL", addedAt: 2 });
+    seedProject(db, {
+      id: "r-app",
+      name: "harbor-ledger",
+      path: "/fleet/a",
+      key: "HBL",
+      addedAt: 2,
+    });
     seedProject(db, {
       id: "r-api",
       name: "harbor-ledger-api",

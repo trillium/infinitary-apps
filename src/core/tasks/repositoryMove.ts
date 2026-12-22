@@ -1,8 +1,8 @@
 import { said, saidLine } from "@shared/i18n/said";
 import type { TaskEventActor } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
-import { moveTargetRepository, type ProjectMoveContext, refuseRemoteless } from "./projectMove";
 import { clearPublicationIdentity } from "./movedPublication";
+import { moveTargetRepository, type ProjectMoveContext, refuseRemoteless } from "./projectMove";
 import { TaskGraphRefusal } from "./taskGraph";
 import { keyOrId, withShapeKey } from "./taskWriter";
 

@@ -58,6 +58,7 @@ import { projectHandlers } from "./dispatcher/projectHandlers";
 import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
+import { typeAtCursorHandlers } from "./dispatcher/typeAtCursorHandlers";
 import { VIEWER_CHANNELS } from "./dispatcher/viewerChannels";
 import type { CoreEventSink } from "./events";
 import { SignInRequiredError, signInRefusal } from "./forge";
@@ -1220,13 +1221,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:hats", services.settings.getHats());
       return services.settings.getHats();
     },
-    "inf:settings:type-at-cursor:get": () => services.settings.getTypeAtCursor(),
-    "inf:settings:type-at-cursor:set": (on) => {
-      services.settings.setTypeAtCursor(on);
-      // The hats push is what a window re-reads the switch on, so every window learns it at once.
-      emit("inf:settings:hats", services.settings.getHats());
-      return services.settings.getTypeAtCursor();
-    },
+    ...typeAtCursorHandlers(services, emit),
     "inf:settings:cursorless-cheatsheet:get": () => services.settings.getCursorlessCheatsheet(),
     "inf:settings:cursorless-cheatsheet:set": (setting) => {
       services.settings.setCursorlessCheatsheet(setting);

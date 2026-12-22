@@ -6946,6 +6946,8 @@
 "settingsPrivateSitesLead" = "Các trang trong mạng văn phòng, gia đình hoặc VPN mà trình duyệt tác vụ được phép mở. Danh sách này áp dụng trên tất cả máy tính của bạn.";
 "settingsPrivateSitesOpen" = "Trang web";
 "settingsPrivateSitesTitle" = "Trang riêng tư";
+"settingsProjectMap" = "Project map";
+"settingsProjectMapDescription" = "Your first mate keeps each project's release stage, goal and gates, so you can see where it is going. Turning this off hides them and keeps what was recorded.";
 "settingsProjectsAccounts" = "Tài khoản";
 "settingsProjectsAccountsDescription" = "Các tài khoản có thể dùng để chạy công việc của dự án này. Đổi mục Dùng cho của từng tài khoản trong Cài đặt → Trí tuệ.";
 "settingsProjectsAccountsLine" = "Tài khoản: %1$@";

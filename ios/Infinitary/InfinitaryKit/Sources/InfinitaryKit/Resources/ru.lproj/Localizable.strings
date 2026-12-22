@@ -6946,6 +6946,8 @@
 "settingsPrivateSitesLead" = "Сайты в вашей офисной, домашней сети или в сети VPN, которые могут открывать браузеры задач. Список действует на всех ваших компьютерах.";
 "settingsPrivateSitesOpen" = "Сайт";
 "settingsPrivateSitesTitle" = "Частные сайты";
+"settingsProjectMap" = "Project map";
+"settingsProjectMapDescription" = "Your first mate keeps each project's release stage, goal and gates, so you can see where it is going. Turning this off hides them and keeps what was recorded.";
 "settingsProjectsAccounts" = "Аккаунты";
 "settingsProjectsAccountsDescription" = "Аккаунты, на которых может выполняться работа этого проекта. Изменить «Использовать в» для аккаунта можно в разделе «Настройки → Интеллект».";
 "settingsProjectsAccountsLine" = "Аккаунты: %1$@";

@@ -2034,6 +2034,8 @@
   "settingsPrivateSitesLead": "Sites on your office, home or VPN network that task browsers may open. The list applies on all your computers.",
   "settingsPrivateSitesOpen": "Site",
   "settingsPrivateSitesTitle": "Private sites",
+  "settingsProjectMap": "Project map",
+  "settingsProjectMapDescription": "Your first mate keeps each project's release stage, goal and gates, so you can see where it is going. Turning this off hides them and keeps what was recorded.",
   "settingsProjectsAccounts": "Accounts",
   "settingsProjectsAccountsDescription": "The accounts this project's work may run on. Change an account's Use on in Settings → Intelligence.",
   "settingsProjectsAccountsLine": "Accounts: {accounts}",

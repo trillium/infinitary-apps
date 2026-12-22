@@ -6946,6 +6946,8 @@
 "settingsPrivateSitesLead" = "Sites da rede do seu escritório, da sua casa ou da sua VPN que os navegadores das tarefas podem abrir. A lista vale em todos os seus computadores.";
 "settingsPrivateSitesOpen" = "Site";
 "settingsPrivateSitesTitle" = "Sites privados";
+"settingsProjectMap" = "Project map";
+"settingsProjectMapDescription" = "Your first mate keeps each project's release stage, goal and gates, so you can see where it is going. Turning this off hides them and keeps what was recorded.";
 "settingsProjectsAccounts" = "Contas";
 "settingsProjectsAccountsDescription" = "As contas em que o trabalho deste projeto pode rodar. Mude o “Usar em” de uma conta em Ajustes → Inteligência.";
 "settingsProjectsAccountsLine" = "Contas: %1$@";

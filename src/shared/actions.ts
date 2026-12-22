@@ -69,6 +69,7 @@ import { normalizePrivateSite, type PrivateSitesView } from "./privateSites";
 import { projectMoveLines } from "./projectMoveActions";
 import { projectSettingsRead } from "./projectSettingsRead";
 import { projectSetupProposalSchema } from "./projectSetup";
+import { projectStageLines } from "./projectStageActions";
 import { catalogEntry, speedOffersLine } from "./providers";
 import { reasoningWordInEnglish } from "./reasoning";
 import type { ReleaseNotesView } from "./releaseTracking";
@@ -340,6 +341,7 @@ const actionLines = {
     done: (v) => `Renamed project ${v.was as string} to ${v.name as string}`,
   },
   ...tagLines,
+  ...projectStageLines,
   // Where a project's next task starts (docs/helper.md, "Runs on"): asked,
   // like the project's other settings. A task already started finishes
   // where it started.

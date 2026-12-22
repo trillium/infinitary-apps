@@ -45,6 +45,7 @@ import type { TaskIntegrations } from "../integrations";
 import type { RecordInput } from "../knowledge/writes";
 import type { PanelCaptureResult, PanelPlaceResult } from "../personal/personalExtensions";
 import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";
+import type { ProjectGatesInput } from "../projectStages/projectGatesTool";
 import type { SecretsCatalog, UseComputer } from "../secrets/requests";
 import type { CardRefusal, CardRefusalReason } from "../storage/taskRecords";
 import type { TaskQueryInput, TaskQueryProject, TaskQueryRow } from "../tasks/taskQuery";
@@ -608,6 +609,8 @@ export type CrewmateToolDelegate = {
    * marked as data from outside (docs/agents-reach.md, "An unsafe data reader").
    */
   onWebRead?: (input: WebReadInput, signal?: AbortSignal) => Promise<string>;
+  /** The home's project map: read a project's gates, or record a result (docs/project-stages.md). */
+  onProjectGates?: (input: ProjectGatesInput, signal?: AbortSignal) => Promise<string>;
   /**
    * The app's routed web search, run on the crewmate's own computer from the
    * Web search list as it stands at the call (docs/web-search.md).

@@ -79,6 +79,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `renderer.md`: renderer hot paths and the character.
 - `crew-orbits.md`: the crew's orbital formation around the first mate.
 - `composer.md`: the composer's keys, growth, paste and recall.
+- `project-stages.md`: the shared release ladder, each project's goal and gate results, the computed stage and the Project map setting.
 - `hats.md`: the Cursorless group in Settings → Keyboard, hats over the window's words, and hat mode's keys.
 - `talon-door.md`: Talon's command client driving Cursorless in the window through the command server's files and key.
 - `keyboard.md`: keyboard commands, the catalog, scopes, the resolver, command search, key hints and a new feature's keys.

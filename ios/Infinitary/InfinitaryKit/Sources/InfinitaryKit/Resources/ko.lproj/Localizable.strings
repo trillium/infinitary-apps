@@ -6946,6 +6946,8 @@
 "settingsPrivateSitesLead" = "작업 브라우저가 열 수 있는 사무실, 집, VPN 네트워크의 사이트예요. 이 목록은 내 모든 컴퓨터에 적용돼요.";
 "settingsPrivateSitesOpen" = "사이트";
 "settingsPrivateSitesTitle" = "비공개 사이트";
+"settingsProjectMap" = "Project map";
+"settingsProjectMapDescription" = "Your first mate keeps each project's release stage, goal and gates, so you can see where it is going. Turning this off hides them and keeps what was recorded.";
 "settingsProjectsAccounts" = "계정";
 "settingsProjectsAccountsDescription" = "이 프로젝트의 작업이 실행될 수 있는 계정입니다. 계정의 사용 범위는 설정 → 지능에서 바꿉니다.";
 "settingsProjectsAccountsLine" = "계정: %1$@";

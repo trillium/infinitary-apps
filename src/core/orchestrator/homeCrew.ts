@@ -41,6 +41,7 @@ import type { PlacedSessions } from "../placed/placedSessions";
 import { captainWords } from "../policy/actionGateService";
 import { taskPolicy } from "../policy/computerPolicies";
 import type { ProgramQuestions } from "../program/programQuestions";
+import type { ProjectStagesService } from "../projectStages/service";
 import { timeZoneFact } from "../prompts/timeZone";
 import type { HomeQuota } from "../quota/homeQuota";
 import type { QuotaService } from "../quota/quotaService";
@@ -122,6 +123,7 @@ export function startHomeCrew({
   taskTime,
   cardStore,
   knowledge,
+  projectStages,
   inbox,
   router,
   auth,
@@ -201,6 +203,7 @@ export function startHomeCrew({
   taskTime: (record: TaskRecord) => TaskTime;
   cardStore: CardStore;
   knowledge: KnowledgeService;
+  projectStages: ProjectStagesService;
   inbox: InboxStore;
   router: HomeRouting["router"];
   auth: Pick<PiAuthService, "accountless">;
@@ -400,6 +403,7 @@ export function startHomeCrew({
     taskTime,
     cardStore,
     knowledge,
+    projectStages,
     inbox,
     router,
     ...auth.accountless(),

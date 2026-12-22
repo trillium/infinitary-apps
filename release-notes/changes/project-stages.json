@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "project-stages",
+      "kind": "feature",
+      "area": "projects",
+      "title": "See where each project is heading, stage by stage",
+      "body": "Your first mate now keeps one release ladder, from Alpha 1 through Beta and Pre-release to Release, with the checks each stage needs. Each project has a goal, and each check's result is kept with its evidence, so you can ask where a project stands and what is left. Project map in Settings, General, turns it off and keeps what was recorded.",
+      "noPicture": "The change is what the first mate answers when asked about a project's stage, plus one Settings switch; the map view that draws it comes in a later change.",
+      "noDocsSite": "The map view and its own page come in a later change; this one adds the first mate's answers and one Settings switch.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

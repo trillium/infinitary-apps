@@ -6257,6 +6257,8 @@
   {"said":{"m":"settingsPrivateSitesLead"},"words":"Sites on your office, home or VPN network that task browsers may open. The list applies on all your computers."},
   {"said":{"m":"settingsPrivateSitesOpen"},"words":"Site"},
   {"said":{"m":"settingsPrivateSitesTitle"},"words":"Private sites"},
+  {"said":{"m":"settingsProjectMap"},"words":"Project map"},
+  {"said":{"m":"settingsProjectMapDescription"},"words":"Your first mate keeps each project's release stage, goal and gates, so you can see where it is going. Turning this off hides them and keeps what was recorded."},
   {"said":{"m":"settingsProjectsAccounts"},"words":"Accounts"},
   {"said":{"m":"settingsProjectsAccountsDescription"},"words":"The accounts this project's work may run on. Change an account's Use on in Settings → Intelligence."},
   {"said":{"m":"settingsProjectsAccountsLine","a":{"accounts":"‹accounts›"}},"words":"Accounts: ‹accounts›"},

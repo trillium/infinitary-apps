@@ -43,6 +43,11 @@ export const PANEL_CHANGES = {
     "not-a-setting",
     "Starts or stops a run of decision model requests; nothing is set",
   ],
+  "project-stages": [
+    "not-a-setting",
+    "Changes the project map's saved goals, tracks and links; nothing a panel sets",
+  ],
+  "project-map": ["ruling", "The Project map switch is the captain's own, in Settings → Projects"],
   "project-runs-on": true,
   "device-invite": ["credential", "Makes a joining link for a new computer"],
   "private-site-allow": ["consent", "Widens what every task browser may reach"],

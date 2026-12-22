@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import * as m from "@shared/i18n/messages.generated";
+import { FIRSTMATE_FAILURE_TITLE } from "../../src/core/orchestrator/hostCards";
 import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
@@ -12,8 +13,8 @@ import { resizeWindow } from "./layout";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { regionShot, windowShot } from "./pictures";
 import { seedQuotaFixture } from "./quotaFixtures";
-import { expandDock, nowFrame, nowRow } from "./rails";
-import { minimizeForLegacyView } from "./stack";
+import { expandDock, nowRow } from "./rails";
+import { clickInBody, minimizeForLegacyView } from "./stack";
 import { setThemeViaSettings } from "./theme";
 import { pressKey } from "./windowKeys";
 
@@ -100,7 +101,6 @@ async function launchAhead(followups: readonly string[]) {
   await resizeWindow(app.app, app.page, { width: 1280, height: 900 });
   // The stand-in client cannot run the first mate's opening turn; its card
   // would cover the window.
-  const problem = "Your first mate hit a problem";
   await expect
     .poll(
       () =>
@@ -109,8 +109,8 @@ async function launchAhead(followups: readonly string[]) {
         ),
       { timeout: 60_000 },
     )
-    .toContain(problem);
-  await minimizeForLegacyView(app.page, problem);
+    .toContain(FIRSTMATE_FAILURE_TITLE);
+  await minimizeForLegacyView(app.page, FIRSTMATE_FAILURE_TITLE);
   await expandDock(app.page, "now");
   return { app, keys };
 }
@@ -147,12 +147,7 @@ test("a held follow-up says why, starts on Start, and Use it all until releases 
     await expect.poll(() => waitOf(page, "follow-1")).toContain(m.taskQueueWaitPaceHold());
     expect(await statusOf(page, "follow-0")).toBe("open");
 
-    await nowFrame(page)
-      .getByText("Backlog", { exact: false })
-      .first()
-      .click()
-      .catch(() => {});
-    await nowRow(page, keys[0]!).click();
+    await clickInBody(nowRow(page, keys[0]!));
     const start = page.getByRole("button", { name: "Start", exact: true });
     await expect(start).toBeVisible();
     if (PICTURES) await windowShot(page, `${PICTURES}-record.png`);
@@ -161,7 +156,7 @@ test("a held follow-up says why, starts on Start, and Use it all until releases 
     expect(await statusOf(page, "follow-1")).toBe("open");
 
     const row = await openPaceRow(page);
-    await expect(row).toContainText(m.settingsWeeklyPaceAhead({ used: 62, gone: 41 }));
+    await expect(row).toContainText(m.settingsWeeklyPaceAhead({ used: "62", gone: "41" }));
     await expect(row).toContainText(m.settingsWeeklyPaceWaiting({ count: 1 }));
     if (PICTURES) {
       await windowShot(page, `${PICTURES}-settings.png`);

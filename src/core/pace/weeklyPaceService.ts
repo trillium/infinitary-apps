@@ -124,9 +124,10 @@ export class WeeklyPaceService {
       const facts = this.sources.facts(deviceId);
       const reading = readingNow(facts?.quota, now);
       return (facts?.accounts ?? []).flatMap((account): PaceAccount[] => {
-        // A token command or a gateway is someone's custom API, not the captain's own plan.
-        if (account.providerId !== CLAUDE_PROVIDER_ID || account.access || account.gateway)
-          return [];
+        // A token command or a gateway is someone's custom API, not the captain's own plan;
+        // a setup token is the plan itself.
+        const customApi = account.gateway || (account.access && account.access !== "setup-token");
+        if (account.providerId !== CLAUDE_PROVIDER_ID || customApi) return [];
         if (!account.enabled || !account.connected || account.needsReauth) return [];
         const row: QuotaProviderView | undefined = reading?.providers.find(
           (p) => p.provider === "claude" && p.accountId === account.id,

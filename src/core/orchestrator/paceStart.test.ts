@@ -117,6 +117,7 @@ describe("a home where nothing is held and Settings stays closed", () => {
           },
         ] as AccountView[],
         quota: {
+          generatedAt: new Date(now).toISOString(),
           fetchedAt: now,
           providers: [
             {

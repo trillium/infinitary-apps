@@ -89,7 +89,7 @@ describe("heldForPace", () => {
     const f = setup();
     f.followup("lines", "Coil the mooring lines");
     f.tasks.updateFields("lines", { startPolicy: "on-request" }, "host");
-    f.tasks.placement.setGate("lines", { kind: "at-time", at: Date.UTC(2027, 0, 4, 9) });
+    f.tasks.placement.setGate("lines", { kind: "at-time", until: Date.UTC(2026, 0, 4, 9) });
     expect(f.held("lines")).toBe(true);
     expect(f.tasks.get("lines")).toMatchObject({ startPolicy: "when-ready" });
     expect(f.tasks.get("lines")?.gate ?? null).toBeNull();

@@ -19,6 +19,8 @@ A push runs under `refs/heads/...` and its pull request under `refs/pull/N/merge
 
 The edit is one clause on five upstream `if:` lines (`code-checks`, `reached-tests`, `browser-tests`, `reached-tests-parts`, `build`) plus a comment above the `push:` trigger. A merge of upstream that rewrites those lines must keep the clause; `tests/unit-repeats-workflow.test.ts` evaluates the jobs' conditions for a push with the variable on and fails when it is lost.
 
+With the variable on, a push skips `code-checks`, so `cancel-journeys` never cancels a branch's journeys and `hold-for-journeys` no longer waits on the push's code checks; the pull request's run holds those.
+
 A branch read before its pull request opens shows the push run's skipped jobs, which the host reads as finished and not blocking.
 
 ## Where it lives

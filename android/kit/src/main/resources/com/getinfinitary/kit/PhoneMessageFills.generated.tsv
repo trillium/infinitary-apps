@@ -2354,6 +2354,7 @@ feedFirstmateStepFiled	change
 feedFirstmateStepFiledWhy	change,why	
 feedGuidanceKeepsPlace	task	
 feedHandedToFirstmate		
+feedHeavyRunWaited	computer,minutes	
 feedLineKeptByDirection	direction	
 feedLineKeptOnCard		
 feedMerged		

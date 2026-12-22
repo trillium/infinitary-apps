@@ -2360,6 +2360,7 @@ object PhoneMessages {
     fun `feedFirstmateStepFiledWhy`(`change`: String, `why`: String): String = PhoneWords.format("feedFirstmateStepFiledWhy", listOf(`change`, `why`))
     fun `feedGuidanceKeepsPlace`(`task`: String): String = PhoneWords.format("feedGuidanceKeepsPlace", listOf(`task`))
     fun `feedHandedToFirstmate`(): String = PhoneWords.format("feedHandedToFirstmate", listOf())
+    fun `feedHeavyRunWaited`(`computer`: String, `minutes`: String): String = PhoneWords.format("feedHeavyRunWaited", listOf(`computer`, `minutes`))
     fun `feedLineKeptByDirection`(`direction`: String): String = PhoneWords.format("feedLineKeptByDirection", listOf(`direction`))
     fun `feedLineKeptOnCard`(): String = PhoneWords.format("feedLineKeptOnCard", listOf())
     fun `feedMerged`(): String = PhoneWords.format("feedMerged", listOf())

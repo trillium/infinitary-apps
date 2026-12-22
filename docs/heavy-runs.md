@@ -177,8 +177,9 @@ The wake carries the reading's tied machines with each one's task keys (`machine
 The crewmate decides whether shutting down costs more than it frees; the app stops nothing, and a working or waiting task is never asked this way.
 When a finished task's run still counts as running in a computer's line while another run waits there, the first mate hears it once for that run (`line-blocked`, `LineBlocked` in `src/core/placed/leftBehindNotices.ts`), with the same list; this reads the line facts the resource feed already carries and stops nothing.
 It tells only once that computer's own list names the run, which it does only after the task's close has finished its own cleanup there; a list that cannot be read, or a computer without the list, tells nothing.
-A fresh line reading with a run still waiting after 30 minutes queues a first-mate wake (`line-wait`).
-The home remembers the wake by computer and hold ID, including across restarts.
+A fresh line reading with a run still waiting after 30 minutes tells the home once for that run, by computer and hold ID, including across restarts.
+It queues a first-mate wake (`line-wait`) only when the first mate has something to do about it, read from typed facts alone: a task it could move to a computer with room (`movable`), or a run held for disk space (`run.diskFreeBytes`).
+Any other long wait, such as one with no computer to move to or only kept tasks, shows on its task as a timeline line (`feedHeavyRunWaited`, with `lineWait` carrying the hold ID) and starts no first mate turn; a run that stalls while it holds the line wakes its own crewmate ("A quiet run").
 It names the run's declaration, wait, place and reason, and the running holds with their task state, declarations and time since admission when known.
 When the line last compared its first waiting run for room, the wake names that run's ask beside the room the line compared it against (`lineRoom`): the sampled room less what running runs reserve, or installed memory less the margin when nothing runs, never the sampled room alone, which can show many gigabytes the line does not have.
 It also names other computers that take work, have a fresh empty line, have no reported pressure that blocks admission, and whose fresh processor and memory room fit the declaration.

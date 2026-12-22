@@ -9,7 +9,7 @@
       "picture": {
         "dark": "web-view-on-by-default-dark.webp",
         "light": "web-view-on-by-default-light.webp",
-        "alt": "Settings, General, Web view: the switch on and listening, the link for this computer, and the Page reach choice with Act as you picked"
+        "alt": "Settings, General, Web view: the switch on and listening, the link for this computer, the Page reach choice with Act as you picked, and Open with no link from your own devices on"
       },
       "noDocsSite": "No docs site page covers the web view.",
       "provenance": { "origin": "change" }

@@ -479,7 +479,13 @@ export const LEDGER: Ledger = {
         "src/core/quota/homeQuota.ts": [merges("accounts-readers", 5)],
         "src/core/quota/readerless.ts": [merges("accounts-readers", 1)],
         "src/core/routing/accountRouter.ts": [merges("accounts-shape", 3), stands("owns", SIGN_IN_THERE, 1)],
-        "src/core/routing/fableAccount.ts": [merges("accounts-shape", 1)],
+        "src/core/routing/fableAccount.ts": [
+          stands(
+            "owns",
+            "whether a login's own Fable allowance is spent belongs to its sign-in on one computer, so it reads the selector's own allowance option, which each computer's selector builds from that computer's reported reading",
+            1,
+          ),
+        ],
         "src/core/routing/homeRouting.ts": [merges("accounts-shape", 2)],
         "src/core/routing/modelNews.ts": [merges("accounts-readers", 1)],
         "src/core/routing/quotaGate.ts": [

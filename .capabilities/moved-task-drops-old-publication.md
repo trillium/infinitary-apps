@@ -1,7 +1,7 @@
 # A moved task drops its old repository's publication origin
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `2884a1d54`
 - Upstream change: none
 
 ## What

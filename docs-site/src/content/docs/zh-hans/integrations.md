@@ -33,7 +33,7 @@ source:
   "#the-infinitary-command":
     "61175b3078ca0a47"
   "#connect-a-program-as-a-service":
-    "56b9f2d0f7215d9a"
+    "8636c7949522bdf8"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":

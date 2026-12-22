@@ -1,8 +1,6 @@
-import type { ConsentKind } from "@shared/connector";
 import { z } from "zod";
 import type { Card } from "./connectorTools";
-import { ConnectorGrantRefused } from "./grants";
-import { ToolConflict, ToolRefused } from "./toolRefusals";
+import { ToolConflict } from "./toolRefusals";
 
 /**
  * The `read_cards` and `done_many` tools (docs/connector.md, "Many cards in
@@ -32,30 +30,17 @@ export type BatchDeps = {
     open: Card[],
   ) => Promise<Record<string, unknown>>;
   doneOne: (input: DoneEntry, service: string) => Promise<Record<string, unknown>>;
-  /** Keeps a press the service's grants did not cover for the captain's own click. */
-  pick: (
-    service: string,
-    pick: { card: string; action: string; label: string; kind: ConsentKind },
-  ) => void;
 };
 
 /**
- * What a program reads of an error one card's work threw, and for a card
- * redrawn or closed since, the card as it is now; undefined for an error that
- * is not the card's, which stops the call. A consent the program lacks is kept
- * for the captain's click as a single press keeps it.
+ * What a program reads of an error one card's work threw: any error, so one
+ * card's failure (a note redrawn or closed since, words on a card that is not
+ * a note) never costs the rows already made. A card redrawn or closed since
+ * carries the card as it is now.
  */
-function refusal(deps: BatchDeps, error: unknown, service: string) {
-  if (error instanceof ConnectorGrantRefused)
-    deps.pick(service, {
-      card: error.card,
-      action: error.action,
-      label: error.label,
-      kind: error.lacks[0],
-    });
-  else if (!(error instanceof ToolRefused)) return undefined;
+function refusal(error: unknown): { error: string; now?: unknown } {
   return {
-    error: (error as Error).message,
+    error: error instanceof Error ? error.message : String(error),
     ...(error instanceof ToolConflict ? { now: error.now } : {}),
   };
 }
@@ -81,8 +66,7 @@ export function readCardsTool(deps: BatchDeps) {
         try {
           rows.push(await deps.readOne({ ...input, card }, caller.service, open));
         } catch (error) {
-          const refused = refusal(deps, error, caller.service);
-          if (!refused) throw error;
+          const refused = refusal(error);
           rows.push({ id: card, error: refused.error });
         }
       }
@@ -115,8 +99,7 @@ export function doneManyTool(deps: BatchDeps) {
         try {
           rows.push(await deps.doneOne(one, caller.service));
         } catch (error) {
-          const refused = refusal(deps, error, caller.service);
-          if (!refused) throw error;
+          const refused = refusal(error);
           rows.push({ card: one.card, done: "no", ...refused });
         }
       }

@@ -72,7 +72,7 @@ A service keeps 32 chat channels; opening one more drops the one read least rece
 `read_cards` (read) takes up to 50 card ids and answers `{ cards }` in the order asked: each row is what `card` answers for that id, with `full` and `thread` applied to every card, or `{ id, error }` for an id that names no card, so one missing card never hides the rest.
 It reads the open cards once for the whole call, where `card` reads them once for each id.
 `done_many` (answer) takes up to 50 `{ card, version, words? }` and presses Got it or Done on each as `done` does, one after another.
-Each note answers on its own: `{ card, done: "yes", now }`, or `{ card, done: "no", error }`, with `now` the card as it stands when it was redrawn or closed since the program read it, and a consent the program lacks recorded for the captain's click as a single press records it.
+Each note answers on its own: `{ card, done: "yes", now }`, or `{ card, done: "no", error }`, with `now` the card as it stands when it was redrawn or closed since the program read it.
 A note that fails never stops the rest.
 Both come from the MCP usage review, where one conversation read 681 cards one call at a time and Duet pressed Done 54 times in 8 minutes.
 A program limited to one project is served neither (`CLIENT_TOOLS` is unchanged).

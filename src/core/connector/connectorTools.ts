@@ -419,7 +419,6 @@ export class ConnectorTools {
     open: (service) => this.cards(service, { listed: true }),
     readOne: (input, service, open) => this.readOne(input, service, open),
     doneOne: (input, service) => this.doneOne(input, service),
-    pick: (service, pick) => this.store.pick(service, pick),
   };
 
   private wait(ms: number): Promise<void> {

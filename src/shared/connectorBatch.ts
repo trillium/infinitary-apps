@@ -1,5 +1,5 @@
-import { z } from "zod";
+import { type ConnectorZoom, connectorZoomSchema } from "./connectorZoom";
 
-/** Whether connected programs are served read_cards and done_many (docs/connector.md, "Many cards in one call"). */
-export const connectorBatchSchema = z.strictObject({ on: z.boolean() });
-export type ConnectorBatch = z.infer<typeof connectorBatchSchema>;
+/** Whether connected programs are served read_cards and done_many (docs/connector.md, "Many cards in one call"): the same `{ on }` answer as the zoom switch's. */
+export const connectorBatchSchema = connectorZoomSchema;
+export type ConnectorBatch = ConnectorZoom;

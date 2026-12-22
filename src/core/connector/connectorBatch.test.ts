@@ -50,8 +50,14 @@ function connector(): Connector {
             answers: [],
           }
         : null;
+    if (channel === "inf:tasks:board") return { tasks: [] };
+    if (channel === "inf:cards:thread") {
+      if (args[0] === "b") throw new Error("The thread could not be read");
+      return [];
+    }
     if (channel === "inf:cards:note-done") {
       const id = args[0] as string;
+      if (id === "plain") throw new Error("This card changed before your press went");
       const gone = open.find((one) => one.id === id);
       open = open.filter((one) => one.id !== id);
       if (gone) past.set(id, gone);
@@ -119,6 +125,14 @@ describe("read_cards", () => {
     expect(asked.filter((one) => one.channel === "inf:cards:list")).toHaveLength(1);
   });
 
+  it("answers a failing thread read in that card's row and still reads the others", async () => {
+    const made = await connected();
+    const out = await call(made, "read_cards", { cards: ["a", "b", "c"], thread: true });
+    expect(out.cards.map((one) => one.id)).toEqual(["a", "b", "c"]);
+    expect(out.cards[1]).toEqual({ id: "b", error: "The thread could not be read" });
+    expect(out.cards[2]).toMatchObject({ thread: [] });
+  });
+
   it("refuses more than the cap in one call, naming it", async () => {
     const made = await connected();
     const many = Array.from({ length: BATCH_MAX + 1 }, (_, i) => `c${i}`);
@@ -153,6 +167,25 @@ describe("done_many", () => {
     expect(open.map((one) => one.id)).toEqual(["b"]);
   });
 
+  it("answers a core error on one card in its own row and still presses the notes after it", async () => {
+    open = [note("a"), note("plain"), note("c")];
+    const made = await connected();
+    const out = await call(made, "done_many", {
+      cards: [
+        { card: "a", version: "o1/l1" },
+        { card: "plain", version: "o1/l1", words: "not a note" },
+        { card: "c", version: "o1/l1" },
+      ],
+    });
+    expect(out.cards.map((one) => [one.card, one.done])).toEqual([
+      ["a", "yes"],
+      ["plain", "no"],
+      ["c", "yes"],
+    ]);
+    expect(out.cards[1]).toMatchObject({ error: "This card changed before your press went" });
+    expect(open.map((one) => one.id)).toEqual(["plain"]);
+  });
+
   it("is served only with the answer ability", async () => {
     const made = await connected(["read"]);
     expect(await toolNames(made)).toContain("read_cards");
@@ -160,6 +193,19 @@ describe("done_many", () => {
     expect(
       (await call(made, "done_many", { cards: [{ card: "a", version: "o1/l1" }] })).refused,
     ).toBe("kiosk was not allowed to answer; done_many is in that ability");
+  });
+});
+
+describe("a program limited to one project", () => {
+  it("is served neither batch tool and refused when it calls one", async () => {
+    const made = await connected();
+    made.tick("kiosk", { project: "p-acme" });
+    expect(await toolNames(made)).not.toContain("read_cards");
+    expect(await toolNames(made)).not.toContain("done_many");
+    expect((await call(made, "read_cards", { cards: ["a"] })).refused).toContain(
+      "limited to one project",
+    );
+    expect(asked).toEqual([]);
   });
 });
 

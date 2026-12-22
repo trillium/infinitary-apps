@@ -21,11 +21,11 @@ test("at a phone's width the conversation's find field has room to type, its par
 
   await typeInFind("the page");
 
-  const line = inShown("[data-card-head-line]");
-  const corner = buttonsOutside(inShown("[data-card-head]"), line);
+  const head = inShown("[data-card-head]");
+  const corner = buttonsOutside(head, inShown("[data-card-head-line]"));
   expect(
     corner.map((button) => button.name),
-    "the corner keeps Maximize and Hide",
-  ).toEqual(["Maximize card", "Hide"]);
-  expectFindHasRoom(corner, line, "on the head's line");
+    "the corner keeps the ⋯ menu, Maximize and Hide",
+  ).toEqual(["Card menu", "Maximize card", "Hide"]);
+  expectFindHasRoom(corner, head, "in the head");
 });

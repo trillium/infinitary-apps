@@ -16,8 +16,9 @@ import { useEffect, useRef, useState } from "react";
 import { useCommandKeys } from "../app/keyHints";
 import { useDrawnTaskKey } from "../app/taskKeyNames";
 import { Badge, Button, IconButton, PinGlyph, pinActionLabel } from "../design";
-import { FIND_FIELD_ROOM, useCardFindField } from "../design/cards/CardFind";
+import { useCardFindField } from "../design/cards/CardFind";
 import { CardCorner } from "../design/cards/CardSize";
+import { useFindFieldRoom } from "../design/cards/findFieldRoom";
 import { ICON_BUTTON_SIZE } from "../design/core/IconButton";
 import { useCutWords } from "../design/core/overflowTitle";
 import { TaskStatusMark } from "../design/core/TaskStatusMark";
@@ -126,6 +127,7 @@ export function RecordPaneChrome({
   const keyCut = useCutWords(taskKey ? shownKey : undefined);
   // The find field stands where the status reason and the key were while it is open.
   const findField = useCardFindField();
+  const findRoom = useFindFieldRoom();
   const unread = reading === null && failures > 0;
   const heading = (
     <>
@@ -197,12 +199,8 @@ export function RecordPaneChrome({
           </span>
           {findField && (
             <span
-              style={{
-                display: "flex",
-                alignItems: "center",
-                minWidth: 0,
-                flex: `1 1 ${FIND_FIELD_ROOM}px`,
-              }}
+              ref={findRoom.ref}
+              style={{ display: "flex", alignItems: "center", minWidth: 0, ...findRoom.style }}
             >
               {findField}
             </span>

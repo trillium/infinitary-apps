@@ -12,9 +12,9 @@ import { openWindow } from "./window";
 const WORDS = "toggle";
 
 /**
- * Opens Find in this card on the shown record's head by a press, types the
- * words and checks they have room, and that the field keeps clear of every
- * button the head keeps beside it: the pin, Maximize and Hide.
+ * Opens Find in this card on the shown record's head from its ⋯ menu, types
+ * the words and checks they have room, and that the field keeps clear of
+ * every button the head keeps beside it: the pin, the ⋯ menu, Maximize and Hide.
  */
 async function findHasRoom(head: string, corner: (string | null)[]): Promise<void> {
   await typeInFind(WORDS);
@@ -48,10 +48,14 @@ test("at a phone's width Find in the task record's and Crewmate tab's heads has 
     .not.toBeNull();
   await stageAtRest();
   const pin = inShown("[data-record-pin]").getAttribute("aria-label");
-  await findHasRoom("[data-record-chrome]", [pin, "Maximize card", "Hide"]);
+  await findHasRoom("[data-record-chrome]", [pin, "Card menu", "Maximize card", "Hide"]);
 
   useShellStore.getState().openCrewmateView(TASK_ID);
   await expect.element(page.getByRole("textbox", { name: CREWMATE_WORDS.field })).toBeVisible();
   await stageAtRest();
-  await findHasRoom("[data-task-crewmate] [data-record-chrome]", ["Maximize card", "Hide"]);
+  await findHasRoom("[data-task-crewmate] [data-record-chrome]", [
+    "Card menu",
+    "Maximize card",
+    "Hide",
+  ]);
 });

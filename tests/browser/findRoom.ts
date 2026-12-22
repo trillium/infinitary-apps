@@ -4,10 +4,11 @@
  * field, and nothing drawn over the buttons the head keeps beside it.
  */
 
+import * as m from "@shared/i18n/messages.generated";
 import { expect } from "vitest";
 import { userEvent } from "vitest/browser";
 import { intersects, within } from "./layout";
-import { inShown, SHOWN_ENTRY } from "./stack";
+import { inShown, pickFromCardMenu, SHOWN_ENTRY } from "./stack";
 
 /** A button the head keeps beside the find field, by its accessible name and box. */
 export type HeadButton = { name: string | null; box: DOMRect };
@@ -21,16 +22,16 @@ function wordsWidth(field: HTMLInputElement): number {
 }
 
 /**
- * Opens Find in this card on the shown entry by a press and types `words`
- * where the caret lands, then waits for the field's count.
+ * Opens Find in this card on the shown entry from the card's ⋯ menu and types
+ * `words` where the caret lands, then waits for the field's count.
  */
 export async function typeInFind(words: string): Promise<void> {
-  await userEvent.click(inShown("[data-card-find-button]"));
+  await pickFromCardMenu(m.uiCardFind());
   await expect
     .poll(() => document.querySelector(`${SHOWN_ENTRY} [data-card-find-field]`))
     .not.toBeNull();
   const field = inShown("[data-card-find-field]") as HTMLInputElement;
-  // The press puts the caret in the field, so the words go where a person types them.
+  // The pick puts the caret in the field, so the words go where a person types them.
   await expect.poll(() => document.activeElement).toBe(field);
   await userEvent.keyboard(words);
   expect(field.value).toBe(words);

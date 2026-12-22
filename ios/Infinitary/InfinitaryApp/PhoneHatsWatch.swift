@@ -195,7 +195,7 @@ extension UIView {
         return found
     }
 
-    /// Where UIKit draws a symbol or template picture, such as the top bar's gear or a tab's mark, in this view's points.
+    /// Where UIKit draws a symbol or template picture, such as the tab strip's marks, in this view's points.
     @MainActor func phoneHatsIconFrames() -> [CGRect] {
         var found: [CGRect] = []
         func walk(_ view: UIView) {

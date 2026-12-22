@@ -93,6 +93,10 @@ type CanvasView = { left: number; top: number; width: number; height: number; sc
 const OFFER = "phone";
 const native = (message: unknown) => window.webkit.messageHandlers.cardHost.postMessage(message);
 let frame: HTMLIFrameElement | undefined;
+// The screen's width in layout points, read while the page is empty. Once the frame is as wide as the Mac layout, iOS WebKit
+// reports that width as the document's, which made the zoom floor 1; the pinch moves innerWidth, so a rotation reads it only at rest.
+let deviceWidth = document.documentElement.clientWidth;
+window.addEventListener("resize", () => { if ((window.visualViewport?.scale ?? 1) < 1.01) deviceWidth = window.innerWidth; });
 let documentID: string | undefined;
 let input: Input;
 let linked: string[] = [];
@@ -245,7 +249,7 @@ window.addEventListener("message", (event: MessageEvent) => {
         frame.style.height = `${Math.max(48, message.height)}px`;
         // The phone zooms out to the page's whole width and in to four times it.
         const meta = window.document.querySelector('meta[name="viewport"]');
-        const whole = Math.min(1, document.documentElement.clientWidth / Math.max(1, message.width));
+        const whole = Math.min(1, deviceWidth / Math.max(1, message.width));
         meta?.setAttribute("content", `width=device-width, initial-scale=1, minimum-scale=${whole.toFixed(3)}, maximum-scale=4, user-scalable=yes`);
       }
       sendCanvasVisible();

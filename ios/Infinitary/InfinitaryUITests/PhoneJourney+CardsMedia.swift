@@ -102,19 +102,19 @@ extension PhoneJourney {
         for _ in 0..<3 { canvas.swipeUp() }
         picture("canvas-zoomed")
         _ = try await home("capture-stop")
-        // A pinch out that stops above reading size keeps its zoom at rest: the canvas never snaps back to the width it opened at.
-        // This body is narrower than the screen, so its whole width is reading size and the pinch stops short of it. The frame
-        // reports a rest after a 250 ms settle, so the width is read for 1.5 s, past it.
+        // Pinching out to the page's whole width and resting keeps that zoom: the body is laid out at the card's Mac width, about
+        // twice the screen, so its whole width is narrower than reading size, and the canvas never snaps back to the width it
+        // opened at. The frame reports a rest after a 250 ms settle, so the width is read for 1.5 s, past it.
         let canvasPicture = canvas.images["Blue harbour survey"].firstMatch
         XCTAssertTrue(canvasPicture.exists, "The canvas keeps the picture it opened at in its tree\n\(app.debugDescription)")
         let swipedWidth = canvasPicture.frame.width
-        canvas.pinch(withScale: 0.8, velocity: -1)
+        canvas.pinch(withScale: 0.4, velocity: -1)
         picture("canvas-pinched-out")
         let settleEnds = Date().addingTimeInterval(1.5)
         while Date() < settleEnds {
             let width = canvasPicture.frame.width
-            XCTAssertLessThan(width, swipedWidth * 0.99, "A pinch out zoomed the canvas out (the picture's width: opened \(readingWidth), pinched in \(zoomedInWidth), swiped \(swipedWidth), now \(width))")
-            XCTAssertGreaterThan(width, readingWidth * 1.05, "A pinch out snapped the canvas back to reading size (the picture's width: opened \(readingWidth), pinched in \(zoomedInWidth), swiped \(swipedWidth), now \(width))\n\(app.debugDescription)")
+            XCTAssertLessThan(width, readingWidth * 0.8,
+                              "The canvas could not rest zoomed out past reading size (the picture's width: opened \(readingWidth), pinched in \(zoomedInWidth), swiped \(swipedWidth), now \(width))\n\(app.debugDescription)")
             try await Task.sleep(nanoseconds: 100_000_000)
         }
         // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.

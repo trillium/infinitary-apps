@@ -7,7 +7,7 @@
 
 ## What
 
-A right-rail panel, Cursorless, with a Find field and a short list of actions, scopes and hat mode keys, and a wide card in Cursorless's own cheatsheet layout drawn in Infinitary's tokens. Open cheatsheet (header button and command, ⌃⌥/) opens the card. It lists only what the window answers, from one typed support table over every Cursorless action id, which the Talon door and the window's editor read for their refusals too, with a kind for the actions that act on the card or task under the hat. The panel waits on the Cursorless switch and a new Cheatsheet panel switch (Settings → Keyboard → Cursorless, on by default, saved as its own row `settings.cursorlessCheatsheet`). Talon's `cursorless.showCheatsheet` request runs the command, and `talon/infinitary_cursorless.py` overrides cursorless-talon's cheat sheet action in Infinitary's window so no browser tab opens.
+A right-rail panel, Cursorless, with a Find field and a short list of actions, scopes and hat mode keys, and a wide card in Cursorless's own cheatsheet layout drawn in Infinitary's tokens. Open cheatsheet (header button and command, ⌃⌥/) opens the card. It lists only what the window answers, from one typed support table over every Cursorless action id, which the Talon door and the window's editor read for their refusals too. The panel waits on the Cursorless switch and a new Cheatsheet panel switch (Settings → Keyboard → Cursorless, on by default, saved as its own row `settings.cursorlessCheatsheet`). Talon's `cursorless.showCheatsheet` request runs the command, and `talon/infinitary_cursorless.py` overrides cursorless-talon's cheat sheet action in Infinitary's window so no browser tab opens.
 
 ## Why
 

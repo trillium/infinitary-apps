@@ -152,7 +152,7 @@ export function useReadJump(cardId: string): (line: number) => void {
 }
 
 /**
- * The speaker in the card's head: Read aloud, or Stop reading while this card reads. ⌥⌘S presses the shown card's
+ * The speaker in the card's head: Read aloud, or Stop reading while this card reads. ⌥⌘R presses the shown card's
  * (`cards.read-aloud`).
  */
 export function ReadAloudButton({ cardId, onStart }: { cardId: string; onStart: () => void }) {

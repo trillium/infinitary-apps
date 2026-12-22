@@ -248,7 +248,7 @@ describe("command search's list", () => {
         refusal: null,
       },
       // INA-167's approved plan, the Mac part: reading the shown card aloud has its command and key.
-      { id: "cards.read-aloud", label: "Read the shown card aloud", keys: "⌥⌘S", refusal: null },
+      { id: "cards.read-aloud", label: "Read the shown card aloud", keys: "⌥⌘R", refusal: null },
       // INF-2261: a task card's Cards tab is a command too ("tab_order: Info, Cards, ...").
       { id: "cards.show-cards", label: "Show Cards", keys: undefined, refusal: null },
       // INF-4578's direction A: a card docked beside its browser page goes back to the card.
@@ -294,7 +294,7 @@ describe("command search's list", () => {
       ["cards.point-at", keyHint("cards.point-at", bindings)],
       ["cards.thread", "⌘\\"],
       ["cards.sound", undefined],
-      ["cards.read-aloud", "⌥⌘S"],
+      ["cards.read-aloud", "⌥⌘R"],
       ["cards.show-cards", undefined],
       ["browser.card", undefined],
       ["firstmate.reply", undefined],

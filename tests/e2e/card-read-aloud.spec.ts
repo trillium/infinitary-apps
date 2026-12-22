@@ -11,7 +11,7 @@ import { commandSearch, pressKey, pressWindowKey } from "./windowKeys";
 
 /**
  * Reading a card aloud on the Mac (docs/card-authoring.md, "Reading a card aloud"), from INA-167's approved plan and
- * its Mac part: ⌥⌘S, the `cards.read-aloud` command, reads the shown card through the main process's keys and again
+ * its Mac part: ⌥⌘R, the `cards.read-aloud` command, reads the shown card through the main process's keys and again
  * stops it; "The ability to do this should be gated behind a flag in settings", so Settings → Appearance turns Read
  * cards aloud off, which takes the speaker away, refuses the key and is kept across a restart. The speech engine is
  * stood in at the Web Speech API, so the journey speaks nothing aloud; what the strip and the reading rules do is the
@@ -52,7 +52,7 @@ async function openAppearance(page: Page): Promise<void> {
   await expect(settingsSection(page, "appearance")).toBeVisible();
 }
 
-test("⌥⌘S reads the shown card aloud and stops it, and Read cards aloud off takes it away across a restart", async () => {
+test("⌥⌘R reads the shown card aloud and stops it, and Read cards aloud off takes it away across a restart", async () => {
   const userDataDir = scratchDir("infinitary-read-aloud-");
   const db = openDatabase(userDataDir);
   new CardStore(db).upsert({
@@ -77,13 +77,13 @@ test("⌥⌘S reads the shown card aloud and stops it, and Read cards aloud off 
     await expect(shownCard(page, TITLE)).toBeVisible();
     await standInSpeech(page);
 
-    await test.step("⌥⌘S reads the shown card, and again stops it", async () => {
+    await test.step("⌥⌘R reads the shown card, and again stops it", async () => {
       await expect(speaker(page)).toHaveAttribute("aria-label", m.cardReadAloud());
-      await pressWindowKey(app, "S", ["alt", "meta"]);
+      await pressWindowKey(app, "R", ["alt", "meta"]);
       await expect.poll(() => spoken(page)).toEqual([TITLE]);
       await expect(strip(page)).toBeVisible();
       await expect(speaker(page)).toHaveAttribute("aria-label", m.cardReadAloudStop());
-      await pressWindowKey(app, "S", ["alt", "meta"]);
+      await pressWindowKey(app, "R", ["alt", "meta"]);
       await expect(strip(page)).toHaveCount(0);
       await expect(speaker(page)).toHaveAttribute("aria-label", m.cardReadAloud());
     });
@@ -103,8 +103,8 @@ test("⌥⌘S reads the shown card aloud and stops it, and Read cards aloud off 
       await leaveSettings(page);
       await expect(shownCard(page, TITLE)).toBeVisible();
       await expect(speaker(page)).toHaveCount(0);
-      // The window takes its keys in order, so once ⌘K's search shows, the refused ⌥⌘S before it has done nothing.
-      await pressWindowKey(app, "S", ["alt", "meta"]);
+      // The window takes its keys in order, so once ⌘K's search shows, the refused ⌥⌘R before it has done nothing.
+      await pressWindowKey(app, "R", ["alt", "meta"]);
       await pressWindowKey(app, "k", ["meta"]);
       await expect(commandSearch(page).row("cards.read-aloud")).toContainText(
         m.refuseReadCardsAloudIsOff(),

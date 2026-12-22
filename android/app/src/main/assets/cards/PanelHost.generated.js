@@ -299227,7 +299227,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       }
     },
     // The shown card read aloud (docs/card-authoring.md, "Reading a card aloud"): its speaker's Read aloud, or Stop
-    // reading while it reads. ⌥⌘S, as on the phone, which no other command takes where this one works.
+    // reading while it reads. ⌥⌘R, which no other command takes where this one works: Snooze card holds ⌥⌘S here, the
+    // key the phone reads on.
     "cards.read-aloud": {
       get label() {
         return commandCardsReadAloud();
@@ -299236,7 +299237,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       runs: "shell",
       repeat: false,
       risk: "view",
-      keys: [{ key: "s", meta: true, alt: true }],
+      keys: [{ key: "r", meta: true, alt: true }],
       get searchWords() {
         return searchWords(commandCardsReadAloudWords());
       }

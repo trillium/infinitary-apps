@@ -16,7 +16,7 @@ import { openSize, openWindow } from "./window";
  * its Mac part: the speaker in the card's head reads the title, the body in drawn order and the choices naming the
  * default, in the Mac's own voice and the card's language; the strip pauses, stops, steps a line and changes the
  * speed; a click on a body line jumps there ("It should allow jumping around via a tap"); it stops at the card's end,
- * and when the card is answered, leaves the front, is revised, its clip plays or Read cards aloud is turned off; ⌥⌘S
+ * and when the card is answered, leaves the front, is revised, its clip plays or Read cards aloud is turned off; ⌥⌘R
  * starts and stops it. The speech engine is stood in at the Web Speech API, the boundary the app speaks through.
  */
 
@@ -222,7 +222,7 @@ test("the Mac reads a card aloud with its strip, jumps on a click, and stops whe
   await frame.getByText("Where should it go?", { exact: true }).click();
   expect(speech.engine.said.length).toBe(afterStop);
 
-  // Section: ⌥⌘S's command reads the shown card, and again stops it.
+  // Section: ⌥⌘R's command reads the shown card, and again stops it.
   command(bridge, "cards.read-aloud");
   await expect.poll(() => speech.engine.said.length).toBe(afterStop + 1);
   expect(speech.last()).toMatchObject({ text: LINES[0], rate: 1.25 });

@@ -236,7 +236,7 @@ It works the same in a past card, in [the whole conversation](/the-first-mate/#t
 ## Reading a card aloud
 
 With **Read cards aloud** on, as it is until you turn it off in [Settings → Appearance](/settings/#read-cards-aloud), each card has a speaker button at its top.
-Press it, or ⌥⌘S (Ctrl+Alt+S on Linux and Windows), to hear the card in your computer's own voice: its title, then its body as drawn, then its choices, naming the default.
+Press it, or ⌥⌘R (Ctrl+Alt+R on Linux and Windows), to hear the card in your computer's own voice: its title, then its body as drawn, then its choices, naming the default.
 With the card's thread open, it reads each message in the thread, with who wrote it, instead of the body.
 
 - A strip under the card shows the line it is on, **Pause** or **Play**, **Stop**, the previous and the next line, and the speed: 1×, 1.25×, 1.5× or 2×.

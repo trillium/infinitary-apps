@@ -1231,14 +1231,14 @@ So the card carries the answer itself rather than a pointer to it: a builder spa
 ## Reading a card aloud
 
 The Mac window reads its shown card aloud in the computer's own voice, behind the Read cards aloud switch (INA-167's approved plan, its Mac part; the phone's part is in `docs/ios.md`, "Reading a card aloud").
-The switch is on Settings → Appearance and starts on (`readCardsAloud`, kept as described in `docs/saved-data-compatibility.md`, "Read cards aloud"); with it off a card draws no speaker, ⌥⌘S is refused, and turning it off stops a reading.
+The switch is on Settings → Appearance and starts on (`readCardsAloud`, kept as described in `docs/saved-data-compatibility.md`, "Read cards aloud"); with it off a card draws no speaker, ⌥⌘R is refused, and turning it off stops a reading.
 An author writes nothing for it: every card offers it.
 
 - **What is read** is the rule the phone runs, `src/shared/readAloud.ts`: `readBody` gives the body's lines in drawn order (a figure's label then its sentence, a table by row, a question's legend then each option, the recommended ones marked, a folded section by its name only; a drawing's own labels, controls and hidden parts never), and `lineAt` names the line a click lands in.
   `scripts/generate-frame-read.ts` bundles it into `src/shared/plugins/frameRead.generated.ts`, which the frame bridge carries inside its closure (`src/shared/plugins/frameReadScript.ts`), so a body's scripts never reach it.
   The host asks with `read` and the bridge answers `read-lines`: each line's words, whether its option is recommended, and the document's `lang`.
   The window says the title first and the choices last, in the footer's order with the default named (`cardLines`, `src/renderer/src/cards/cardReading.ts`); with the card's thread shown in place of its body, it says the title, then each message's writer and words (`threadLines`).
-- **Where it starts**: the speaker in the card's head (`ReadAloudButton`, `src/renderer/src/cards/CardReadAloud.tsx`), which reads Read aloud, or Stop reading while that card reads, and `cards.read-aloud` (⌥⌘S, `docs/keyboard.md`), which presses it.
+- **Where it starts**: the speaker in the card's head (`ReadAloudButton`, `src/renderer/src/cards/CardReadAloud.tsx`), which reads Read aloud, or Stop reading while that card reads, and `cards.read-aloud` (⌥⌘R, `docs/keyboard.md`), which presses it.
   Nothing starts a reading by itself.
 - **The strip** stands where the sound strip does, under the body (`CardReadingStrip`; the design skill's `ResponseCard.prompt.md`, "A reading strip"): Reading, the line count, Pause or Play, Stop, the previous and next line, and the speed, 1×, 1.25×, 1.5× and 2× in turn.
   Pause then Play, and a new speed, say the current line again; a line moved to while paused waits for Play; the speed stays for the next reading.
@@ -1249,7 +1249,7 @@ An author writes nothing for it: every card offers it.
 - **The voice** is the Web Speech API's (`speechSynthesis`), in the card's language, which is the body document's `lang`, the window's own, and in the engine's voice for that language, the system's default voice where it speaks it.
   It stands behind `CardSpeech` (`src/renderer/src/cards/cardReader.ts`), so another voice can take its place.
   Chromium on a Mac first lists a provisional set of voices, alphabetical with Albert as its default, and the system's own set about a second later; a line spoken before then is spoken in Albert, so the window asks for the voices as soon as a card's body has drawn, and not before: asked as the card mounted, their loading held the first card body back by about a second.
-- `tests/browser/card-read-aloud.test.tsx` holds the reading, the strip, the jumps, each stop, and INA-167's plan card read in the same lines as the phone's rule reads it; `tests/e2e/card-read-aloud.spec.ts` holds ⌥⌘S through the main process and the switch across a restart.
+- `tests/browser/card-read-aloud.test.tsx` holds the reading, the strip, the jumps, each stop, and INA-167's plan card read in the same lines as the phone's rule reads it; `tests/e2e/card-read-aloud.spec.ts` holds ⌥⌘R through the main process and the switch across a restart.
 
 ## Replying to a card
 

@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "cards",
       "title": "Have a card read aloud on your computer",
-      "body": "Each card gets a speaker button, with Read cards aloud on in Settings, Appearance unless you turn it off. It reads the card's title, its body and its choices in your computer's own voice, and a strip lets you pause, step between lines and change the speed. Click a paragraph to jump there, and press ⌥⌘S (Ctrl+Alt+S on Linux and Windows) to start or stop reading.",
+      "body": "Each card gets a speaker button, with Read cards aloud on in Settings, Appearance unless you turn it off. It reads the card's title, its body and its choices in your computer's own voice, and a strip lets you pause, step between lines and change the speed. Click a paragraph to jump there, and press ⌥⌘R (Ctrl+Alt+R on Linux and Windows) to start or stop reading.",
       "docsSite": [
         "cards-and-decisions",
         "settings"

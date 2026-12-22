@@ -154,7 +154,12 @@ describe("a session's client and the setup token", () => {
     );
     await session.prompt("go");
     const options = harness().options;
-    expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBe(TOKEN);
+    // FORK: a crew shell inherits the client's environment, so no token source may put the token there.
+    expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined();
+    expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR).toBe(
+      String(CLIENT_TOKEN_DESCRIPTOR),
+    );
+    expect(Object.values(options.env ?? {})).not.toContain(TOKEN);
     // Nothing else of an ambient credential comes with it.
     expect(options.env?.ANTHROPIC_API_KEY).toBeUndefined();
     expect(options.env?.ANTHROPIC_AUTH_TOKEN).toBeUndefined();
@@ -205,7 +210,10 @@ describe("a session's client and the setup token", () => {
 
     const withToken = await depsFor(async () => TOKEN).open(spec);
     await withToken.prompt("Which way?");
-    expect(harness().options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBe(TOKEN);
+    expect(harness().options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined();
+    expect(harness().options.env?.CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR).toBe(
+      String(CLIENT_TOKEN_DESCRIPTOR),
+    );
     withToken.dispose();
   });
 
@@ -240,7 +248,6 @@ describe("a session's client and the setup token", () => {
       executable: process.execPath,
       stderr: () => {},
       setupToken: TOKEN,
-      setupTokenHandoff: "descriptor",
     });
     expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined();
     expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR).toBe(

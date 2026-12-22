@@ -27,7 +27,7 @@ describe("which token a session uses", () => {
       fileToken: async () => TOKEN,
       clientVersion: ready,
     });
-    expect(program).toBe("from-program");
+    expect(program).toEqual({ token: "from-program" });
     const empty = await accountSessionToken({
       accountId: "acct_a",
       route: "pool",
@@ -39,6 +39,21 @@ describe("which token a session uses", () => {
     expect(empty).toBeUndefined();
   });
 
+  it("refuses a program or pool token to a client that cannot read descriptor 3", async () => {
+    for (const route of ["program", "pool"] as const) {
+      await expect(
+        accountSessionToken({
+          accountId: "acct_a",
+          route,
+          readRunToken: async () => "from-run",
+          commandSet: async () => false,
+          fileToken: async () => undefined,
+          clientVersion: async () => "2.1.336",
+        }),
+      ).rejects.toBeInstanceOf(SetupTokenClientTooOld);
+    }
+  });
+
   it("uses the file when no command is set, and none when a token command is set", async () => {
     const file = await accountSessionToken({
       accountId: "acct_a",
@@ -48,7 +63,7 @@ describe("which token a session uses", () => {
       fileToken: async () => TOKEN,
       clientVersion: ready,
     });
-    expect(file).toEqual({ token: TOKEN, handoff: "descriptor" });
+    expect(file).toEqual({ token: TOKEN });
     const command = await accountSessionToken({
       accountId: "acct_a",
       route: "none",

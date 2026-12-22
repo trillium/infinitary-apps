@@ -4,7 +4,7 @@ import XCTest
 extension PhoneJourney {
     /// docs/screens.md, and the captain: "the ability for an API to have the knowledge of what card is present as the
     /// first card on any given machine including the iPhone" and "the ability to the choices on the card displaying
-    /// animations". Data: two decisions on the test home's real core, and a program the captain allowed to see the screens,
+    /// animations". Data: two decisions, a note and a task with a card of its own on the test home's real core, and a program the captain allowed to see the screens,
     /// read cards and answer them, connected through the core's real connector (tests/helpers/phoneScreens.ts).
     /// Completion: the program reads the phone's front card with its title and buttons, and no card while Tasks shows;
     /// it brings the second card to the phone's front; the press it sends is drawn on that card's button, the others
@@ -111,7 +111,7 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "hasKeyboardFocus == true"), object: app.textFields["message-box"], timeout: 10), .completed, app.debugDescription)
     }
 
-    /// A screen registers a moment after its card shows, so a run that finds none yet is sent again; any other answer ends it.
+    /// The run is sent again until it answers ran: a pane registers a moment after its card shows, and a seeded task reaches the phone a moment after the core writes it.
     private func runRealWhenReady(_ command: String, target: String? = nil) async throws -> [String: Any] {
         var answer: [String: Any] = [:]
         for _ in 0..<10 {

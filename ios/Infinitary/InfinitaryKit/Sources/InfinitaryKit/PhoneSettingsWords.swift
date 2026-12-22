@@ -379,7 +379,7 @@ public struct PhoneRunbooksPage: Decodable, Sendable, Equatable {
     public let foot: String
 }
 
-/// Settings → Keyboard as the script answers it: the computer's Cursorless group (docs/hats.md, "On the iPhone"), or,
+/// Settings → Keyboard as the script answers it: the rows of the computer's hats row (docs/hats.md, "On the iPhone"), or,
 /// from a computer that keeps no Cursorless row, the words saying to update there.
 public struct PhoneKeyboardPage: Decodable, Sendable, Equatable {
     public struct Switch: Decodable, Sendable, Equatable {

@@ -1317,7 +1317,7 @@ Adding or removing a project, its folder and where it runs stay on the computer.
 Runbooks lists the built-in runbooks and the person's own, each with the computer's switch (`inf:settings:runbooks:set`), then one group per project whose own files bring runbooks, each row naming its repository and commit, what waits on the person, and Apply for a change the person did not merge (`inf:settings:runbooks:apply`; `docs/runbooks.md`, "From a project").
 Writing a runbook and opening its folder stay on the computer.
 
-Keyboard holds the computer's Cursorless group (`docs/hats.md`, "On the iPhone"), read with `inf:settings:hats:get` and built by `keyboardPage`: the Cursorless switch, Show hats at start, the hat colours and shapes, each a switch, and the hat size and height, each a stepper of five percent.
+Keyboard holds the rows of the computer's hats row (`docs/hats.md`, "On the iPhone"), read with `inf:settings:hats:get` and built by `keyboardPage`: the Cursorless switch, Show hats at start, the hat colours and shapes, each a switch, and the hat size and height, each a stepper of five percent.
 Each saves the computer's row through `inf:settings:hats:set`, so the computer's own Settings and every phone follow it, and its line reads whether Cursorless is on.
 A computer that does not list `hats-settings` shows the page with the words saying to update there and no rows; the sample shows no Keyboard row.
 

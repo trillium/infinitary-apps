@@ -13,7 +13,7 @@ import {
 import { scratchDir } from "./helpers/scratchDirs";
 
 // INF-3563 puts Intelligence, Automation, Usage, Projects and Runbooks in the phone's Settings, and Keyboard
-// joins them with the computer's Cursorless group (docs/hats.md, "On the iPhone"), each
+// joins them with the rows of the computer's hats row (docs/hats.md, "On the iPhone"), each
 // saying what the computer holds in the computer's own words: the phone reads the computer's answers
 // and hands them to one script built from the computer's own row rules (docs/ios.md, "Settings pages
 // in the computer's words"). This file owns that composition: the answers a paired phone may ask for,
@@ -322,7 +322,7 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     expect(review).toMatchObject({ id: PHONE_PROJECT_RUNBOOKS.review, enabled: false });
     expect(review).not.toHaveProperty("apply");
 
-    // Keyboard: the computer's Cursorless group, on from the start with VS Code's five default colours and
+    // Keyboard: the computer's hats row, on from the start with VS Code's five default colours and
     // no shape beyond the plain one (docs/hats.md, "The setting").
     const { keyboard, olderKeyboard } = pages;
     expect(keyboard.summary).toBe("Cursorless hats are on");

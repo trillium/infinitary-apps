@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "phone-catch-up-check-counts-at-catch-up",
-      "reason": "Internal: the phone's catch-up check counts the screens' changes at the moment the catch-up shows, so a live board update a loaded test computer sends right after it no longer fails the check; nothing a person sees changes."
+      "reason": "Internal: the phone's catch-up check counts the screens' changes only up to the one that first shows everything from while away, so a live board update a loaded test computer sends right after the catch-up no longer fails the check; nothing a person sees changes."
     }
   ]
 }

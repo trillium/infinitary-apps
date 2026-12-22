@@ -19,6 +19,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   followCommandServerKey,
   isCommandServerKey,
+  removeServedFolders,
   serveCommandServerRequest,
 } from "./commandServerDoor";
 import { CommandServerIo, communicationDir, initializeCommunicationDir } from "./commandServerIo";
@@ -237,10 +238,9 @@ describe("the key", () => {
 describe("the key on a window", () => {
   const press = { type: "keyDown", key: "F17", shift: true, meta: true, control: false };
 
-  function windowWith(switchOn: boolean) {
+  function windowWith(switchOn: boolean, folder = join(dir, "server")) {
     const contents = new EventEmitter();
     let hear: (enabled: boolean) => void = () => {};
-    const folder = join(dir, "server");
     return {
       folder,
       contents,
@@ -296,6 +296,29 @@ describe("the key on a window", () => {
     expect(window.press().preventDefault).not.toHaveBeenCalled();
     window.turn(true);
     await vi.waitFor(() => expect(existsSync(window.folder)).toBe(true));
+  });
+
+  // FORK-991: a quit app keeps nothing in the temp folder, where an e2e run's temp root found the folder left behind.
+  it("takes away, as the app quits, the folder a window made, and leaves one no window of it served", async () => {
+    const served = windowWith(true);
+    served.follow(async () => ({ ran: true, message: "Done" }));
+    await vi.waitFor(() => expect(existsSync(served.folder)).toBe(true));
+    writeRequest(REQUEST);
+    const other = windowWith(false, join(dir, "another-infinitary"));
+    // Another Infinitary of this user made this one and answers in it.
+    await initializeCommunicationDir(other.folder);
+    let read = false;
+    other.follow(
+      async () => ({ ran: true, message: "Done" }),
+      async () => {
+        read = true;
+        return false;
+      },
+    );
+    await vi.waitFor(() => expect(read).toBe(true));
+    removeServedFolders();
+    expect(existsSync(served.folder)).toBe(false);
+    expect(existsSync(other.folder)).toBe(true);
   });
 
   it("answers a command spoken while a slow one runs, after it, instead of dropping it", async () => {

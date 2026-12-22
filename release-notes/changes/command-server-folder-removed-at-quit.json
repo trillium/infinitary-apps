@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "command-server-folder-removed-at-quit",
+      "reason": "Internal: the app now takes away the Talon command server folder it made in the temp folder as it quits, so an end-to-end run's temp root keeps nothing of a quit app; Talon and Cursorless work as before, and a person sees no difference."
+    }
+  ]
+}

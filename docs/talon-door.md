@@ -17,6 +17,9 @@ The folder, the files and the key are the ones Pokey's command server and Andrea
 
 `src/main/commandServer/commandServerIo.ts` owns the files and `commandServerDoor.ts` the key and the order of a request: the main process reads it, asks the focused main window's page, and writes what the page answers.
 The folder is made, for this user alone (mode 0700), when a window starts with the Cursorless switch on and whenever the switch turns on, because Talon's client stops with "Communication directory not found" when it is missing, before it writes a request or presses the key.
+As the app quits, it takes away the folder its windows served, with what is in it, so a quit app leaves nothing in the temp folder.
+An app whose switch stayed off leaves the folder alone: another Infinitary of the same user, with a data folder of its own, may be answering in it.
+When two such apps both have the switch on, the first to quit takes the folder away, and the other answers Talon again once its switch is turned off and on or it starts again.
 A folder that another user, a link or the group could write in is refused: anyone who can write a request there can press the window's buttons.
 Presses are answered in turn, so a command spoken while a slow one runs waits for it and is then answered, never dropped.
 A command waits for the pages' next read and holds later reads until it ends; a `cursorless.recomputeDecorations` request only measures again and holds nothing.

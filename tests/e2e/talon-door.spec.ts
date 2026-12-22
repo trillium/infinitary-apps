@@ -733,4 +733,8 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
   } finally {
     await close();
   }
+  // FORK-991: a quit app keeps nothing in the temp folder, where an e2e run's temp root found the folder left behind.
+  await test.step("once the app has quit, its folder is gone", () => {
+    expect(existsSync(folder)).toBe(false);
+  });
 });

@@ -5077,6 +5077,7 @@ public enum PhoneMessages {
     public static func `secretsAskDropTitle`() -> String { PhoneWords.format("secretsAskDropTitle", []) }
     public static func `secretsAskDropTooLarge`() -> String { PhoneWords.format("secretsAskDropTooLarge", []) }
     public static func `secretsAskDropWaits`() -> String { PhoneWords.format("secretsAskDropWaits", []) }
+    public static func `secretsAskDropWebWhere`() -> String { PhoneWords.format("secretsAskDropWebWhere", []) }
     public static func `secretsAskDropWhich`() -> String { PhoneWords.format("secretsAskDropWhich", []) }
     public static func `secretsAskElsewhere`() -> String { PhoneWords.format("secretsAskElsewhere", []) }
     public static func `secretsAskEmpty`() -> String { PhoneWords.format("secretsAskEmpty", []) }
@@ -5117,6 +5118,9 @@ public enum PhoneMessages {
     public static func `secretsAskStillNoKeyringTitle`() -> String { PhoneWords.format("secretsAskStillNoKeyringTitle", []) }
     public static func `secretsAskStillNoStoreTitle`() -> String { PhoneWords.format("secretsAskStillNoStoreTitle", []) }
     public static func `secretsAskStillUnreadableTitle`() -> String { PhoneWords.format("secretsAskStillUnreadableTitle", []) }
+    public static func `secretsAskTemplateAsIs`() -> String { PhoneWords.format("secretsAskTemplateAsIs", []) }
+    public static func `secretsAskTemplateEmpty`() -> String { PhoneWords.format("secretsAskTemplateEmpty", []) }
+    public static func `secretsAskTemplateIntro`() -> String { PhoneWords.format("secretsAskTemplateIntro", []) }
     public static func `secretsAskTitleMany`(`count`: Int) -> String { PhoneWords.format("secretsAskTitleMany", [`count`]) }
     public static func `secretsAskTitleOne`(`name`: String) -> String { PhoneWords.format("secretsAskTitleOne", [`name`]) }
     public static func `secretsAskTitleTwo`(`first`: String, `second`: String) -> String { PhoneWords.format("secretsAskTitleTwo", [`first`, `second`]) }
@@ -5133,6 +5137,7 @@ public enum PhoneMessages {
     public static func `secretsBringReplaces`(`version`: String) -> String { PhoneWords.format("secretsBringReplaces", [`version`]) }
     public static func `secretsDeny`() -> String { PhoneWords.format("secretsDeny", []) }
     public static func `secretsDevicesNeedsWindowsHello`(`name`: String) -> String { PhoneWords.format("secretsDevicesNeedsWindowsHello", [`name`]) }
+    public static func `secretsDroppedKept`(`file`: String, `secrets`: String) -> String { PhoneWords.format("secretsDroppedKept", [`file`, `secrets`]) }
     public static func `secretsEnrollConfirmHere`() -> String { PhoneWords.format("secretsEnrollConfirmHere", []) }
     public static func `secretsEnrollConfirmOn`(`computer`: String, `home`: String) -> String { PhoneWords.format("secretsEnrollConfirmOn", [`computer`, `home`]) }
     public static func `secretsEnrollConfirmReason`(`device`: String, `home`: String) -> String { PhoneWords.format("secretsEnrollConfirmReason", [`device`, `home`]) }
@@ -7495,7 +7500,7 @@ public enum PhoneMessages {
     public static func `settingsSecretsHistoryExported`() -> String { PhoneWords.format("settingsSecretsHistoryExported", []) }
     public static func `settingsSecretsKeptDecisionModels`() -> String { PhoneWords.format("settingsSecretsKeptDecisionModels", []) }
     public static func `settingsSecretsKeptForProgram`() -> String { PhoneWords.format("settingsSecretsKeptForProgram", []) }
-    public static func `settingsSecretsKeptFromDroppedFile`() -> String { PhoneWords.format("settingsSecretsKeptFromDroppedFile", []) }
+    public static func `settingsSecretsKeptFromDroppedFile`(`file`: String) -> String { PhoneWords.format("settingsSecretsKeptFromDroppedFile", [`file`]) }
     public static func `settingsSecretsKeptLeftOver`() -> String { PhoneWords.format("settingsSecretsKeptLeftOver", []) }
     public static func `settingsSecretsKeptLiveVoice`() -> String { PhoneWords.format("settingsSecretsKeptLiveVoice", []) }
     public static func `settingsSecretsKeptSignIn`() -> String { PhoneWords.format("settingsSecretsKeptSignIn", []) }
@@ -14205,6 +14210,7 @@ extension PhoneWords {
         "secretsAskDropTitle": [],
         "secretsAskDropTooLarge": [],
         "secretsAskDropWaits": [],
+        "secretsAskDropWebWhere": [],
         "secretsAskDropWhich": [],
         "secretsAskElsewhere": [],
         "secretsAskEmpty": [],
@@ -14245,6 +14251,9 @@ extension PhoneWords {
         "secretsAskStillNoKeyringTitle": [],
         "secretsAskStillNoStoreTitle": [],
         "secretsAskStillUnreadableTitle": [],
+        "secretsAskTemplateAsIs": [],
+        "secretsAskTemplateEmpty": [],
+        "secretsAskTemplateIntro": [],
         "secretsAskTitleMany": ["count"],
         "secretsAskTitleOne": ["name"],
         "secretsAskTitleTwo": ["first", "second"],
@@ -14261,6 +14270,7 @@ extension PhoneWords {
         "secretsBringReplaces": ["version"],
         "secretsDeny": [],
         "secretsDevicesNeedsWindowsHello": ["name"],
+        "secretsDroppedKept": ["file", "secrets"],
         "secretsEnrollConfirmHere": [],
         "secretsEnrollConfirmOn": ["computer", "home"],
         "secretsEnrollConfirmReason": ["device", "home"],
@@ -16623,7 +16633,7 @@ extension PhoneWords {
         "settingsSecretsHistoryExported": [],
         "settingsSecretsKeptDecisionModels": [],
         "settingsSecretsKeptForProgram": [],
-        "settingsSecretsKeptFromDroppedFile": [],
+        "settingsSecretsKeptFromDroppedFile": ["file"],
         "settingsSecretsKeptLeftOver": [],
         "settingsSecretsKeptLiveVoice": [],
         "settingsSecretsKeptSignIn": [],

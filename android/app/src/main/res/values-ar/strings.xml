@@ -6499,6 +6499,7 @@
     <string name="secretsAskDropTitle">أو أجب بملف</string>
     <string name="secretsAskDropTooLarge">لم يأخذ Infinitary الملف: حجمه أكبر من 8 ميبيبايت.</string>
     <string name="secretsAskDropWaits">مخزن الأسرار غير مفتوح، لذا لم يقرأ Infinitary شيئًا. افتحه ثم أفلت الملف مرة أخرى.</string>
+    <string name="secretsAskDropWebWhere">للإجابة بملف، ضعه في مجلد الإسقاط على الكمبيوتر الذي يعمل عليه Infinitary، أو افتح التطبيق هناك.</string>
     <string name="secretsAskDropWhich">تعذّر على Infinitary معرفة السر الذي يخصه الملف. استخدم القالب أو أفلت ملفًا واحدًا لكل سر.</string>
     <string name="secretsAskElsewhere">لا يظهر حقل هنا؟ أجب عن هذه البطاقة في Infinitary على حاسوب نائب القبطان، أو حدِّث Infinitary على هذا الحاسوب.</string>
     <string name="secretsAskEmpty">اكتب قيمة في كل حقل قبل الحفظ.</string>
@@ -6546,6 +6547,9 @@
     <string name="secretsAskStillNoKeyringTitle">لا يزال مخزن الأسرار بلا سلسلة مفاتيح</string>
     <string name="secretsAskStillNoStoreTitle">لا يوجد مخزن للأسرار بعد</string>
     <string name="secretsAskStillUnreadableTitle">لا يزال «الأسرار» غير قادر على قراءة مفتاحه</string>
+    <string name="secretsAskTemplateAsIs">أفلت ذلك الملف كما هو، دون نسخه إلى هذا الملف.</string>
+    <string name="secretsAskTemplateEmpty">السطر الذي يبقى فارغًا يُقرأ كأنه لا شيء؛ احذفه لترك ذلك السر.</string>
+    <string name="secretsAskTemplateIntro">املأ كل قيمة، ثم أفلت هذا الملف على بطاقة الطلب أو في مجلد الإفلات الخاص بها.</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="zero">هل تضيف %1$s سر؟</item>
         <item quantity="one">هل تضيف سرًا واحدًا؟</item>
@@ -6569,6 +6573,7 @@
     <string name="secretsBringReplaces">موجود بالفعل في الأسرار، النسخة %1$s. حدِّده لاستبداله.</string>
     <string name="secretsDeny">ليس الآن</string>
     <string name="secretsDevicesNeedsWindowsHello">يحتاج %1$s إلى Windows Hello قبل أن يستطيع الموافقة. على %1$s، اضبط رقم PIN أو بصمة أو الوجه من إعدادات Windows، الحسابات، خيارات تسجيل الدخول.</string>
+    <string name="secretsDroppedKept">تم حفظ %2$s من الملف المُفلَت %1$s.</string>
     <string name="secretsEnrollConfirmHere">سيطلب منك النظام التأكيد.</string>
     <string name="secretsEnrollConfirmOn">لا يستطيع %2$s التأكد من أنك أنت، لذا أكّد هذا على %1$s، الذي يطلب تأكيده الخاص.</string>
     <string name="secretsEnrollConfirmReason">السماح لـ %1$s بالموافقة على استخدامات الأسرار على %2$s</string>
@@ -9319,7 +9324,7 @@
     <string name="settingsSecretsHistoryExported">صُدِّر السجل.</string>
     <string name="settingsSecretsKeptDecisionModels">يحتفظ Infinitary بهذا المفتاح لنموذج قرارات شغّلته ويرسله دون أن يسألك: تشغيل النموذج بمفتاحه كان موافقتك. استبدله أو أزله في الإعدادات ← الذكاء.</string>
     <string name="settingsSecretsKeptForProgram">يحتفظ Infinitary بهذا لخادم أضفته في التكاملات ويعطيه للخادم في كل مرة يبدأ فيها دون أن يسألك: إضافته مع الخادم كانت موافقتك. أزل الخادم هناك لنسيانه.</string>
-    <string name="settingsSecretsKeptFromDroppedFile">تم الحفظ من ملف مُفلَت</string>
+    <string name="settingsSecretsKeptFromDroppedFile">تم الحفظ من ملف مُفلَت: %1$s</string>
     <string name="settingsSecretsKeptLeftOver">لم يعد أي اتصال تقارير يستخدم هذه الترويسة، فلن تفقد شيئًا إن نسيتها.</string>
     <string name="settingsSecretsKeptLiveVoice">يحتفظ Infinitary بهذا المفتاح لنماذج الصوت المباشر من Gemini ويرسله دون أن يسألك: إضافته في الإعدادات ← الذكاء كانت موافقتك. استبدله أو أزله هناك.</string>
     <string name="settingsSecretsKeptSignIn">يحتفظ Infinitary بهذا لتسجيل دخول أجريته في التكاملات ويستخدمه دون أن يسألك: تسجيل الدخول كان موافقتك. سجّل الخروج هناك لإزالته.</string>

@@ -4868,6 +4868,7 @@
 "secretsAskDropTitle" = "O responde con un archivo";
 "secretsAskDropTooLarge" = "Infinitary no tomó el archivo: pesa más de 8 MiB.";
 "secretsAskDropWaits" = "El almacenamiento de secretos no está abierto, así que Infinitary no leyó nada. Ábrelo y suelta el archivo de nuevo.";
+"secretsAskDropWebWhere" = "Para responder con un archivo, suéltalo en la carpeta de entrega del equipo donde se ejecuta Infinitary, o abre la app allí.";
 "secretsAskDropWhich" = "Infinitary no pudo saber para qué secreto es el archivo. Usa la plantilla o suelta un archivo por secreto.";
 "secretsAskElsewhere" = "¿No ves ningún campo aquí? Responde esta tarjeta en Infinitary en la computadora del primer oficial, o actualiza Infinitary en esta.";
 "secretsAskEmpty" = "Escribe un valor en cada campo antes de guardar.";
@@ -4907,6 +4908,9 @@
 "secretsAskStillNoKeyringTitle" = "Tu almacén de secretos sigue sin llavero";
 "secretsAskStillNoStoreTitle" = "Sigue sin haber almacén de secretos";
 "secretsAskStillUnreadableTitle" = "Secretos sigue sin poder leer su clave";
+"secretsAskTemplateAsIs" = "Suelta ese archivo tal cual, sin copiarlo en este.";
+"secretsAskTemplateEmpty" = "Una línea que queda vacía se lee como nada; bórrala para dejar ese secreto fuera.";
+"secretsAskTemplateIntro" = "Rellena cada valor y suelta este archivo en la tarjeta de la petición o en su carpeta de entrega.";
 "secretsAskTitleOne" = "¿Añadir %1$@ a Secretos?";
 "secretsAskTitleTwo" = "¿Añadir %1$@ y %2$@ a Secretos?";
 "secretsAskUnavailable" = "Secretos no pudo guardar esto ahora. No se guardó nada; vuelve a intentar Guardar.";
@@ -4922,6 +4926,7 @@
 "secretsBringReplaces" = "Ya está en Secretos, versión %1$@. Márcalo para reemplazarlo.";
 "secretsDeny" = "Ahora no";
 "secretsDevicesNeedsWindowsHello" = "%1$@ necesita Windows Hello para poder aprobar. En %1$@, configura un PIN, una huella o el reconocimiento facial en Configuración de Windows, Cuentas, Opciones de inicio de sesión.";
+"secretsDroppedKept" = "Se guardó %2$@ del archivo soltado %1$@.";
 "secretsEnrollConfirmHere" = "El sistema te pedirá que confirmes.";
 "secretsEnrollConfirmOn" = "%2$@ no puede confirmar que eres tú, así que confírmalo en %1$@, que pide su propia confirmación.";
 "secretsEnrollConfirmReason" = "permitir que %1$@ apruebe usos de Secretos en %2$@";
@@ -7228,7 +7233,7 @@
 "settingsSecretsHistoryExported" = "Historial exportado.";
 "settingsSecretsKeptDecisionModels" = "Infinitary guarda esta clave para un modelo de decisiones que activaste y la envía sin preguntar: activar el modelo con su clave fue tu consentimiento. Reemplázala o quítala en Configuración → Inteligencia.";
 "settingsSecretsKeptForProgram" = "Infinitary guarda esto para un servidor que agregaste en Integraciones y se lo da al servidor cada vez que se inicia, sin preguntar: agregarlo con el servidor fue tu consentimiento. Quita el servidor allí para olvidarlo.";
-"settingsSecretsKeptFromDroppedFile" = "Guardado desde un archivo soltado";
+"settingsSecretsKeptFromDroppedFile" = "Guardado desde un archivo soltado: %1$@";
 "settingsSecretsKeptLeftOver" = "Ninguna conexión de informes usa ya este encabezado, así que no se pierde nada si lo olvidas.";
 "settingsSecretsKeptLiveVoice" = "Infinitary guarda esta clave para los modelos de voz en vivo de Gemini y la envía sin preguntar: agregarla en Configuración → Inteligencia fue tu consentimiento. Reemplázala o quítala allí.";
 "settingsSecretsKeptSignIn" = "Infinitary guarda esto para un inicio de sesión que hiciste en Integraciones y lo usa sin preguntar: iniciar sesión fue tu consentimiento. Cierra la sesión allí para quitarlo.";

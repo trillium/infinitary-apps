@@ -1,10 +1,16 @@
 import type { KeptSecret, WaitingSecretAsk } from "./asks";
+import { namedSecrets } from "./authority";
 import type { CustodySetup } from "./custody";
 import type { ProtectedSecrets } from "./protected";
-import { namedSecrets } from "./authority";
 import { newReference } from "./references";
 
-export type KeepTrouble = "locked" | CustodySetup | "recovery" | "unreadable" | "unavailable" | "stale";
+export type KeepTrouble =
+  | "locked"
+  | CustodySetup
+  | "recovery"
+  | "unreadable"
+  | "unavailable"
+  | "stale";
 
 /**
  * Keeps each field of an ask through the protected owner, as Save does and a

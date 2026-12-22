@@ -27,8 +27,8 @@ import {
   validSecretAsk,
   type WaitingSecretAsk,
 } from "./asks";
-import { namedSecrets } from "./authority";
 import { askTemplate } from "./askTemplate";
+import { namedSecrets } from "./authority";
 import { SECRET_ASK_WORDS } from "./commandWords";
 import type { CustodySetup } from "./custody";
 import { canonical, sha256 } from "./custody";
@@ -36,8 +36,8 @@ import { dropValues, readDropFile } from "./dropRead";
 import { fromAnotherWindow } from "./fromAWindow";
 import type { ProtectedSecrets } from "./protected";
 import { newReference } from "./references";
-import { OPENING_STORAGE, storageOf } from "./storageState";
 import { SecretDrops } from "./secretDrops";
+import { OPENING_STORAGE, storageOf } from "./storageState";
 
 /** What an ask reads of Secrets' protected owner (`SecretsSettings`' own). */
 type AskOwner = { protected: ProtectedSecrets };

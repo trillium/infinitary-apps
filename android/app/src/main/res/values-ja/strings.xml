@@ -5484,6 +5484,7 @@
     <string name="secretsAskDropTitle">またはファイルで回答</string>
     <string name="secretsAskDropTooLarge">Infinitary はこのファイルを受け取りませんでした。8 MiB を超えています。</string>
     <string name="secretsAskDropWaits">シークレットの保管場所が開いていないため、何も読み取りませんでした。開いてから、もう一度ドロップしてください。</string>
+    <string name="secretsAskDropWebWhere">ファイルで答えるには、Infinitary が動いているコンピュータの受け渡しフォルダにファイルを置くか、そこでアプリを開いてください。</string>
     <string name="secretsAskDropWhich">このファイルがどのシークレット用か分かりませんでした。テンプレートを使うか、シークレット 1 件につきファイル 1 つをドロップしてください。</string>
     <string name="secretsAskElsewhere">ここに入力欄が表示されませんか？一等航海士のコンピュータの Infinitary でこのカードに答えるか、このコンピュータの Infinitary を更新してください。</string>
     <string name="secretsAskEmpty">保存する前に、すべての欄に値を入力してください。</string>
@@ -5526,6 +5527,9 @@
     <string name="secretsAskStillNoKeyringTitle">シークレットの保管場所にまだキーリングがありません</string>
     <string name="secretsAskStillNoStoreTitle">まだシークレットの保管場所がありません</string>
     <string name="secretsAskStillUnreadableTitle">シークレットはまだ鍵を読み取れません</string>
+    <string name="secretsAskTemplateAsIs">そのファイルはこのファイルにコピーせず、そのままドロップしてください。</string>
+    <string name="secretsAskTemplateEmpty">空のままの行は何もないものとして読まれます。そのシークレットを省くには行を削除してください。</string>
+    <string name="secretsAskTemplateIntro">各値を入力してから、このファイルを依頼カードか専用のドロップフォルダにドロップしてください。</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="other">%1$s 件のシークレットを追加しますか？</item>
     </plurals>
@@ -5544,6 +5548,7 @@
     <string name="secretsBringReplaces">すでにシークレットにあります（バージョン %1$s）。置き換えるにはチェックを入れてください。</string>
     <string name="secretsDeny">今はしない</string>
     <string name="secretsDevicesNeedsWindowsHello">%1$sで承認するには Windows Hello が必要です。%1$sの Windows の設定、アカウント、サインイン オプションで、PIN、指紋、または顔認証を設定してください。</string>
+    <string name="secretsDroppedKept">ドロップされたファイル %1$s から %2$s を保存しました。</string>
     <string name="secretsEnrollConfirmHere">システムが確認を求めます。</string>
     <string name="secretsEnrollConfirmOn">%2$s ではご本人の確認ができません。%1$s で確認してください。%1$s が自身の確認を求めます。</string>
     <string name="secretsEnrollConfirmReason">%2$s のシークレットの使用を %1$s で承認できるようにする</string>
@@ -8019,7 +8024,7 @@
     <string name="settingsSecretsHistoryExported">履歴を書き出しました。</string>
     <string name="settingsSecretsKeptDecisionModels">Infinitary はオンにした判断用モデルのためにこのキーを保管し、確認せずに送信します。キーを入れてモデルをオンにしたことが同意です。置き換えや削除は 設定 → インテリジェンス で行ってください。</string>
     <string name="settingsSecretsKeptForProgram">Infinitary は連携で追加したサーバーのためにこれを保管し、サーバーが起動するたびに確認せずに渡します。サーバーと一緒に追加したことが同意です。忘れるには連携でサーバーを削除してください。</string>
-    <string name="settingsSecretsKeptFromDroppedFile">ドロップされたファイルから保存</string>
+    <string name="settingsSecretsKeptFromDroppedFile">ドロップされたファイルから保存: %1$s</string>
     <string name="settingsSecretsKeptLeftOver">このヘッダーを使うレポート接続はもうないため、削除しても失われるものはありません。</string>
     <string name="settingsSecretsKeptLiveVoice">Infinitary は Gemini のライブ音声モデルのためにこのキーを保管し、確認せずに送信します。設定 → インテリジェンス でキーを追加したことが同意です。置き換えや削除はそこで行ってください。</string>
     <string name="settingsSecretsKeptSignIn">Infinitary は連携でサインインしたときのためにこれを保管し、確認せずに使います。サインインしたことが同意です。削除するには連携でサインアウトしてください。</string>

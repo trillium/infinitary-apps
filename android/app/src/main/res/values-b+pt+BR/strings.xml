@@ -5890,6 +5890,7 @@
     <string name="secretsAskDropTitle">Ou responda com um arquivo</string>
     <string name="secretsAskDropTooLarge">O Infinitary não pegou o arquivo: ele tem mais de 8 MiB.</string>
     <string name="secretsAskDropWaits">O armazenamento de segredos não está aberto, então o Infinitary não leu nada. Abra-o e solte o arquivo de novo.</string>
+    <string name="secretsAskDropWebWhere">Para responder com um arquivo, solte-o na pasta de entrega do computador onde o Infinitary roda, ou abra o app lá.</string>
     <string name="secretsAskDropWhich">O Infinitary não soube para qual segredo o arquivo serve. Use o modelo ou solte um arquivo por segredo.</string>
     <string name="secretsAskElsewhere">Nenhum campo aparece aqui? Responda este cartão no Infinitary no computador do imediato, ou atualize o Infinitary neste.</string>
     <string name="secretsAskEmpty">Digite um valor em cada campo antes de salvar.</string>
@@ -5934,6 +5935,9 @@
     <string name="secretsAskStillNoKeyringTitle">Seu armazenamento de segredos continua sem chaveiro</string>
     <string name="secretsAskStillNoStoreTitle">Ainda sem armazenamento de segredos</string>
     <string name="secretsAskStillUnreadableTitle">Segredos ainda não consegue ler a chave</string>
+    <string name="secretsAskTemplateAsIs">Solte esse arquivo como está, sem copiá-lo para este.</string>
+    <string name="secretsAskTemplateEmpty">Uma linha que fica vazia é lida como nada; apague-a para deixar esse segredo de fora.</string>
+    <string name="secretsAskTemplateIntro">Preencha cada valor e solte este arquivo no cartão do pedido ou na pasta de entrega dele.</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="one">Adicionar %1$s segredo?</item>
         <item quantity="many">Adicionar %1$s segredos?</item>
@@ -5954,6 +5958,7 @@
     <string name="secretsBringReplaces">Já está em Segredos, versão %1$s. Marque para substituí-lo.</string>
     <string name="secretsDeny">Agora não</string>
     <string name="secretsDevicesNeedsWindowsHello">%1$s precisa do Windows Hello para poder aprovar. Em %1$s, configure um PIN, uma digital ou o reconhecimento facial em Configurações do Windows, Contas, Opções de entrada.</string>
+    <string name="secretsDroppedKept">%2$s guardado do arquivo solto %1$s.</string>
     <string name="secretsEnrollConfirmHere">O sistema vai pedir que você confirme.</string>
     <string name="secretsEnrollConfirmOn">%2$s não consegue confirmar que é você, então confirme isto em %1$s, que pede a própria confirmação.</string>
     <string name="secretsEnrollConfirmReason">deixar %1$s aprovar usos de Segredos em %2$s</string>
@@ -8539,7 +8544,7 @@
     <string name="settingsSecretsHistoryExported">Histórico exportado.</string>
     <string name="settingsSecretsKeptDecisionModels">O Infinitary guarda esta chave para um modelo de decisão que você ativou e a envia sem perguntar: ativar o modelo com a chave foi o seu consentimento. Substitua ou remova em Ajustes → Inteligência.</string>
     <string name="settingsSecretsKeptForProgram">O Infinitary guarda isto para um servidor que você adicionou em Integrações e o entrega ao servidor sempre que ele inicia, sem perguntar: adicioná-lo com o servidor foi o seu consentimento. Remova o servidor por lá para esquecê-lo.</string>
-    <string name="settingsSecretsKeptFromDroppedFile">Guardado de um arquivo solto</string>
+    <string name="settingsSecretsKeptFromDroppedFile">Guardado de um arquivo solto: %1$s</string>
     <string name="settingsSecretsKeptLeftOver">Nenhuma conexão de relatórios usa mais este cabeçalho, então nada se perde se você esquecê-lo.</string>
     <string name="settingsSecretsKeptLiveVoice">O Infinitary guarda esta chave para os modelos de voz ao vivo do Gemini e a envia sem perguntar: adicioná-la em Ajustes → Inteligência foi o seu consentimento. Substitua ou remova lá.</string>
     <string name="settingsSecretsKeptSignIn">O Infinitary guarda isto para um login que você fez em Integrações e o usa sem perguntar: fazer login foi o seu consentimento. Saia da conta por lá para removê-lo.</string>

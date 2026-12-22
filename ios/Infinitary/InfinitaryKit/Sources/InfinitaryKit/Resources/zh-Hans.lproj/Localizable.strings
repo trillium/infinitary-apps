@@ -4868,6 +4868,7 @@
 "secretsAskDropTitle" = "或用文件回答";
 "secretsAskDropTooLarge" = "Infinitary 没有接收该文件：它超过 8 MiB。";
 "secretsAskDropWaits" = "密钥存储未打开，因此 Infinitary 没有读取任何内容。请先打开，再次拖入文件。";
+"secretsAskDropWebWhere" = "要用文件作答，请把文件放进运行 Infinitary 的电脑上的投放文件夹，或在那里打开应用。";
 "secretsAskDropWhich" = "Infinitary 无法判断该文件属于哪个密钥。请使用模板，或每个密钥拖入一个文件。";
 "secretsAskElsewhere" = "这里没有输入框？请在大副所在电脑上的 Infinitary 中回答这张卡片，或在这台电脑上更新 Infinitary。";
 "secretsAskEmpty" = "保存前请在每个输入框中填写值。";
@@ -4907,6 +4908,9 @@
 "secretsAskStillNoKeyringTitle" = "你的机密存储仍然没有密钥环";
 "secretsAskStillNoStoreTitle" = "仍然没有机密存储";
 "secretsAskStillUnreadableTitle" = "机密仍无法读取它的密钥";
+"secretsAskTemplateAsIs" = "请原样投放那个文件，不要复制到此文件中。";
+"secretsAskTemplateEmpty" = "保持为空的行会被当作没有；删除该行即可不提供那个机密。";
+"secretsAskTemplateIntro" = "填好每个值，然后把此文件拖到请求卡片上或它的投放文件夹中。";
 "secretsAskTitleOne" = "将 %1$@ 添加到机密？";
 "secretsAskTitleTwo" = "将 %1$@ 和 %2$@ 添加到机密？";
 "secretsAskUnavailable" = "机密暂时无法保存它。没有保存任何内容；请再试一次保存。";
@@ -4922,6 +4926,7 @@
 "secretsBringReplaces" = "已在机密中，版本 %1$@。勾选即可替换。";
 "secretsDeny" = "暂不";
 "secretsDevicesNeedsWindowsHello" = "%1$@ 需要先设置 Windows Hello 才能批准。请在 %1$@ 的 Windows 设置、帐户、登录选项中设置 PIN、指纹或人脸。";
+"secretsDroppedKept" = "已从投放的文件 %1$@ 保存 %2$@。";
 "secretsEnrollConfirmHere" = "系统会请你确认。";
 "secretsEnrollConfirmOn" = "%2$@ 无法确认是你本人，请在 %1$@ 上确认，它会请你在那台电脑上确认。";
 "secretsEnrollConfirmReason" = "允许 %1$@ 批准 %2$@ 上机密的使用";
@@ -7228,7 +7233,7 @@
 "settingsSecretsHistoryExported" = "历史记录已导出。";
 "settingsSecretsKeptDecisionModels" = "Infinitary 为你开启的决定模型保存此密钥，并在发送时不再询问：用密钥开启该模型即表示你已同意。在设置 → 智能中替换或移除。";
 "settingsSecretsKeptForProgram" = "Infinitary 为你在集成中添加的服务器保存此项，并在服务器每次启动时直接交给它，不再询问：随服务器一起添加即表示你已同意。在那里移除该服务器即可忘记它。";
-"settingsSecretsKeptFromDroppedFile" = "来自拖入的文件";
+"settingsSecretsKeptFromDroppedFile" = "来自拖入的文件: %1$@";
 "settingsSecretsKeptLeftOver" = "已没有报告连接使用此请求头，忘记它不会丢失任何东西。";
 "settingsSecretsKeptLiveVoice" = "Infinitary 为 Gemini 实时语音模型保存此密钥，并在发送时不再询问：在设置 → 智能中添加它即表示你已同意。在那里替换或移除。";
 "settingsSecretsKeptSignIn" = "Infinitary 为你在集成中完成的登录保存此项，并在使用时不再询问：登录即表示你已同意。在那里退出登录即可移除。";

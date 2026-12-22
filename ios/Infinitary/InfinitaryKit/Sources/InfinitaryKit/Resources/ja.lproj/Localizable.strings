@@ -4868,6 +4868,7 @@
 "secretsAskDropTitle" = "またはファイルで回答";
 "secretsAskDropTooLarge" = "Infinitary はこのファイルを受け取りませんでした。8 MiB を超えています。";
 "secretsAskDropWaits" = "シークレットの保管場所が開いていないため、何も読み取りませんでした。開いてから、もう一度ドロップしてください。";
+"secretsAskDropWebWhere" = "ファイルで答えるには、Infinitary が動いているコンピュータの受け渡しフォルダにファイルを置くか、そこでアプリを開いてください。";
 "secretsAskDropWhich" = "このファイルがどのシークレット用か分かりませんでした。テンプレートを使うか、シークレット 1 件につきファイル 1 つをドロップしてください。";
 "secretsAskElsewhere" = "ここに入力欄が表示されませんか？一等航海士のコンピュータの Infinitary でこのカードに答えるか、このコンピュータの Infinitary を更新してください。";
 "secretsAskEmpty" = "保存する前に、すべての欄に値を入力してください。";
@@ -4907,6 +4908,9 @@
 "secretsAskStillNoKeyringTitle" = "シークレットの保管場所にまだキーリングがありません";
 "secretsAskStillNoStoreTitle" = "まだシークレットの保管場所がありません";
 "secretsAskStillUnreadableTitle" = "シークレットはまだ鍵を読み取れません";
+"secretsAskTemplateAsIs" = "そのファイルはこのファイルにコピーせず、そのままドロップしてください。";
+"secretsAskTemplateEmpty" = "空のままの行は何もないものとして読まれます。そのシークレットを省くには行を削除してください。";
+"secretsAskTemplateIntro" = "各値を入力してから、このファイルを依頼カードか専用のドロップフォルダにドロップしてください。";
 "secretsAskTitleOne" = "%1$@ をシークレットに追加しますか？";
 "secretsAskTitleTwo" = "%1$@ と %2$@ をシークレットに追加しますか？";
 "secretsAskUnavailable" = "シークレットは今これを保存できませんでした。何も保存されていません。もう一度「保存」を押してください。";
@@ -4922,6 +4926,7 @@
 "secretsBringReplaces" = "すでにシークレットにあります（バージョン %1$@）。置き換えるにはチェックを入れてください。";
 "secretsDeny" = "今はしない";
 "secretsDevicesNeedsWindowsHello" = "%1$@で承認するには Windows Hello が必要です。%1$@の Windows の設定、アカウント、サインイン オプションで、PIN、指紋、または顔認証を設定してください。";
+"secretsDroppedKept" = "ドロップされたファイル %1$@ から %2$@ を保存しました。";
 "secretsEnrollConfirmHere" = "システムが確認を求めます。";
 "secretsEnrollConfirmOn" = "%2$@ ではご本人の確認ができません。%1$@ で確認してください。%1$@ が自身の確認を求めます。";
 "secretsEnrollConfirmReason" = "%2$@ のシークレットの使用を %1$@ で承認できるようにする";
@@ -7228,7 +7233,7 @@
 "settingsSecretsHistoryExported" = "履歴を書き出しました。";
 "settingsSecretsKeptDecisionModels" = "Infinitary はオンにした判断用モデルのためにこのキーを保管し、確認せずに送信します。キーを入れてモデルをオンにしたことが同意です。置き換えや削除は 設定 → インテリジェンス で行ってください。";
 "settingsSecretsKeptForProgram" = "Infinitary は連携で追加したサーバーのためにこれを保管し、サーバーが起動するたびに確認せずに渡します。サーバーと一緒に追加したことが同意です。忘れるには連携でサーバーを削除してください。";
-"settingsSecretsKeptFromDroppedFile" = "ドロップされたファイルから保存";
+"settingsSecretsKeptFromDroppedFile" = "ドロップされたファイルから保存: %1$@";
 "settingsSecretsKeptLeftOver" = "このヘッダーを使うレポート接続はもうないため、削除しても失われるものはありません。";
 "settingsSecretsKeptLiveVoice" = "Infinitary は Gemini のライブ音声モデルのためにこのキーを保管し、確認せずに送信します。設定 → インテリジェンス でキーを追加したことが同意です。置き換えや削除はそこで行ってください。";
 "settingsSecretsKeptSignIn" = "Infinitary は連携でサインインしたときのためにこれを保管し、確認せずに使います。サインインしたことが同意です。削除するには連携でサインアウトしてください。";

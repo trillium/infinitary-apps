@@ -5484,6 +5484,7 @@
     <string name="secretsAskDropTitle">或以檔案回答</string>
     <string name="secretsAskDropTooLarge">Infinitary 沒有接收該檔案：它超過 8 MiB。</string>
     <string name="secretsAskDropWaits">密鑰儲存空間未開啟，因此 Infinitary 沒有讀取任何內容。請先開啟，再次拖入檔案。</string>
+    <string name="secretsAskDropWebWhere">要用檔案回答，請將檔案放進執行 Infinitary 的電腦上的投放資料夾，或在那裡開啟 App。</string>
     <string name="secretsAskDropWhich">Infinitary 無法判斷該檔案屬於哪個密鑰。請使用範本，或每個密鑰拖入一個檔案。</string>
     <string name="secretsAskElsewhere">這裡沒有輸入欄位？請在大副所在電腦上的 Infinitary 回答這張卡片，或在這台電腦上更新 Infinitary。</string>
     <string name="secretsAskEmpty">儲存前請在每個欄位中輸入值。</string>
@@ -5526,6 +5527,9 @@
     <string name="secretsAskStillNoKeyringTitle">你的機密儲存區仍然沒有金鑰圈</string>
     <string name="secretsAskStillNoStoreTitle">仍然沒有機密儲存區</string>
     <string name="secretsAskStillUnreadableTitle">機密仍無法讀取它的金鑰</string>
+    <string name="secretsAskTemplateAsIs">請原樣投放那個檔案，不要複製到此檔案中。</string>
+    <string name="secretsAskTemplateEmpty">保持為空的行會被當作沒有；刪除該行即可不提供那個機密。</string>
+    <string name="secretsAskTemplateIntro">填好每個值，然後把此檔案拖到請求卡片上或它的投放資料夾中。</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="other">新增 %1$s 個機密？</item>
     </plurals>
@@ -5544,6 +5548,7 @@
     <string name="secretsBringReplaces">已在機密中，版本 %1$s。勾選即可取代。</string>
     <string name="secretsDeny">暫時不要</string>
     <string name="secretsDevicesNeedsWindowsHello">%1$s 需要先設定 Windows Hello 才能核准。請在 %1$s 的 Windows 設定、帳戶、登入選項中設定 PIN、指紋或臉部辨識。</string>
+    <string name="secretsDroppedKept">已從投放的檔案 %1$s 儲存 %2$s。</string>
     <string name="secretsEnrollConfirmHere">系統會請你確認。</string>
     <string name="secretsEnrollConfirmOn">%2$s 無法確認是你本人，請在 %1$s 上確認，它會請你在那台電腦上確認。</string>
     <string name="secretsEnrollConfirmReason">允許 %1$s 核准 %2$s 上機密的使用</string>
@@ -8019,7 +8024,7 @@
     <string name="settingsSecretsHistoryExported">已匯出歷史紀錄。</string>
     <string name="settingsSecretsKeptDecisionModels">Infinitary 為你開啟的決定模型保存此金鑰，並在傳送時不再詢問：用金鑰開啟該模型即表示你已同意。在設定 → 智慧等級 中更換或移除。</string>
     <string name="settingsSecretsKeptForProgram">Infinitary 為你在整合中新增的伺服器保存此項，並在伺服器每次啟動時直接交給它，不再詢問：隨伺服器一起新增即表示你已同意。在那裡移除該伺服器即可忘記它。</string>
-    <string name="settingsSecretsKeptFromDroppedFile">來自拖入的檔案</string>
+    <string name="settingsSecretsKeptFromDroppedFile">來自拖入的檔案: %1$s</string>
     <string name="settingsSecretsKeptLeftOver">已沒有報告連線使用此標頭，忘記它不會遺失任何東西。</string>
     <string name="settingsSecretsKeptLiveVoice">Infinitary 為 Gemini 即時語音模型保存此金鑰，並在傳送時不再詢問：在設定 → 智慧等級 中新增它即表示你已同意。在那裡更換或移除。</string>
     <string name="settingsSecretsKeptSignIn">Infinitary 為你在整合中完成的登入保存此項，並在使用時不再詢問：登入即表示你已同意。在那裡登出即可移除。</string>

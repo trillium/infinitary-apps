@@ -6093,6 +6093,7 @@
     <string name="secretsAskDropTitle">Или ответить файлом</string>
     <string name="secretsAskDropTooLarge">Infinitary не взял файл: он больше 8 МиБ.</string>
     <string name="secretsAskDropWaits">Хранилище секретов не открыто, поэтому Infinitary ничего не прочитал. Откройте его и сбросьте файл снова.</string>
+    <string name="secretsAskDropWebWhere">Чтобы ответить файлом, поместите его в папку для файлов на компьютере, где работает Infinitary, или откройте приложение там.</string>
     <string name="secretsAskDropWhich">Infinitary не смог понять, для какого секрета этот файл. Используйте шаблон или сбрасывайте по одному файлу на секрет.</string>
     <string name="secretsAskElsewhere">Здесь нет поля? Ответьте на эту карточку в Infinitary на компьютере старпома или обновите Infinitary на этом компьютере.</string>
     <string name="secretsAskEmpty">Перед сохранением заполните каждое поле.</string>
@@ -6138,6 +6139,9 @@
     <string name="secretsAskStillNoKeyringTitle">В вашем хранилище секретов всё ещё нет связки ключей</string>
     <string name="secretsAskStillNoStoreTitle">Хранилища секретов всё ещё нет</string>
     <string name="secretsAskStillUnreadableTitle">Секреты всё ещё не могут прочитать свой ключ</string>
+    <string name="secretsAskTemplateAsIs">Передайте тот файл как есть, не копируя его в этот.</string>
+    <string name="secretsAskTemplateEmpty">Пустая строка читается как ничего; удалите её, чтобы не передавать этот секрет.</string>
+    <string name="secretsAskTemplateIntro">Заполните каждое значение, затем перетащите этот файл на карточку запроса или в её папку для файлов.</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="one">Добавить %1$s секрет?</item>
         <item quantity="few">Добавить %1$s секрета?</item>
@@ -6159,6 +6163,7 @@
     <string name="secretsBringReplaces">Уже есть в Секретах, версия %1$s. Отметьте, чтобы заменить.</string>
     <string name="secretsDeny">Не сейчас</string>
     <string name="secretsDevicesNeedsWindowsHello">%1$s сможет одобрять только после настройки Windows Hello. На %1$s настройте PIN-код, отпечаток пальца или распознавание лица в разделе Параметры Windows → Учётные записи → Варианты входа.</string>
+    <string name="secretsDroppedKept">Сохранено: %2$s из переданного файла %1$s.</string>
     <string name="secretsEnrollConfirmHere">Система попросит подтвердить.</string>
     <string name="secretsEnrollConfirmOn">%2$s не может подтвердить, что это вы, поэтому подтвердите это на %1$s: он запросит собственное подтверждение.</string>
     <string name="secretsEnrollConfirmReason">разрешить %1$s одобрять использование Секретов на компьютере %2$s</string>
@@ -8799,7 +8804,7 @@
     <string name="settingsSecretsHistoryExported">История экспортирована.</string>
     <string name="settingsSecretsKeptDecisionModels">Infinitary хранит этот ключ для включённой вами модели решений и отправляет его, не спрашивая: включив модель с её ключом, вы дали согласие. Заменить или удалить его можно в разделе Настройки → Интеллект.</string>
     <string name="settingsSecretsKeptForProgram">Infinitary хранит этот секрет для сервера, который вы добавили в Интеграциях, и передаёт его этому серверу при каждом запуске, не спрашивая: добавив его вместе с сервером, вы дали согласие. Чтобы забыть секрет, удалите там сервер.</string>
-    <string name="settingsSecretsKeptFromDroppedFile">Сохранено из сброшенного файла</string>
+    <string name="settingsSecretsKeptFromDroppedFile">Сохранено из сброшенного файла: %1$s</string>
     <string name="settingsSecretsKeptLeftOver">Этот заголовок больше не использует ни одно подключение для отчётов, поэтому, если его забыть, ничего не потеряется.</string>
     <string name="settingsSecretsKeptLiveVoice">Infinitary хранит этот ключ для моделей живого голоса Gemini и отправляет его, не спрашивая: добавив его в разделе Настройки → Интеллект, вы дали согласие. Заменить или удалить его можно там же.</string>
     <string name="settingsSecretsKeptSignIn">Infinitary хранит этот секрет для входа, который вы выполнили в Интеграциях, и использует его, не спрашивая: войдя, вы дали согласие. Чтобы удалить его, выйдите там из аккаунта.</string>

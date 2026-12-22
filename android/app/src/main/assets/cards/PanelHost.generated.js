@@ -138563,6 +138563,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `ファイルが消えたか、まだ変更中でした。コピーが終わってから、もう一度ドロップしてください。`;
       case "ko":
         return `파일이 사라졌거나 아직 바뀌는 중이었습니다. 복사가 끝난 뒤 다시 놓아 주세요.`;
+      case "pl":
+        return `Ten plik zniknął albo wciąż się zmieniał. Upuść go ponownie po zakończeniu kopiowania.`;
       case "pt-BR":
         return `O arquivo sumiu ou ainda estava mudando. Solte-o de novo quando terminar de copiar.`;
       case "ru":
@@ -138594,6 +138596,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `ファイルを選択`;
       case "ko":
         return `파일 선택`;
+      case "pl":
+        return `Wybierz plik`;
       case "pt-BR":
         return `Escolher arquivo`;
       case "ru":
@@ -138625,6 +138629,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `このカードが求めていないシークレットがファイルに含まれているため、何も受け取らず、ファイルはそのままにしました。`;
       case "ko":
         return `이 카드가 요청하지 않은 비밀이 파일에 있어 아무것도 가져가지 않고 파일을 그대로 두었습니다.`;
+      case "pl":
+        return `Ten plik wymienia sekrety, o które ta karta nie prosi, więc Infinitary niczego nie wzięło i zostawiło plik na miejscu.`;
       case "pt-BR":
         return `O arquivo cita segredos que este cartão não pede, então o Infinitary não pegou nada e deixou o arquivo onde está.`;
       case "ru":
@@ -138657,6 +138663,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${file} から入力しました。「保存」で保持されます。`;
       case "ko":
         return `${file}에서 채웠습니다. 저장하면 보관됩니다.`;
+      case "pl":
+        return `Wypełniono z pliku ${file}. Zapisz go zachowa.`;
       case "pt-BR":
         return `Preenchido de ${file}. Salvar o guarda.`;
       case "ru":
@@ -138688,6 +138696,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Infinitary はこれを受け取りませんでした。あなたの通常のファイルではありません（リンク、フォルダ、または他のユーザーのファイル）。`;
       case "ko":
         return `Infinitary가 이 항목을 가져가지 않았습니다. 본인의 일반 파일이 아닙니다(링크, 폴더 또는 다른 사용자의 파일).`;
+      case "pl":
+        return `Infinitary tego nie wzięło: to nie jest zwykły plik należący do Ciebie (łącze, folder albo plik innego użytkownika).`;
       case "pt-BR":
         return `O Infinitary não pegou isso: não é um arquivo comum seu (um link, uma pasta ou arquivo de outro usuário).`;
       case "ru":
@@ -138719,6 +138729,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Infinitary は値を保持していますが、ファイルを削除できませんでした。ご自身で削除してください。`;
       case "ko":
         return `Infinitary가 값을 보관하고 있지만 파일을 지우지 못했습니다. 직접 삭제해 주세요.`;
+      case "pl":
+        return `Infinitary ma wartość, ale nie mogło usunąć pliku. Usuń go samodzielnie.`;
       case "pt-BR":
         return `O Infinitary guarda o valor, mas não conseguiu remover o arquivo. Apague-o você mesmo.`;
       case "ru":
@@ -138750,6 +138762,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Infinitary はこのファイルを受け取りませんでした。テキストではありません。`;
       case "ko":
         return `Infinitary가 이 파일을 가져가지 않았습니다. 텍스트가 아닙니다.`;
+      case "pl":
+        return `Infinitary nie wzięło tego pliku: nie jest tekstem.`;
       case "pt-BR":
         return `O Infinitary não pegou o arquivo: ele não é texto.`;
       case "ru":
@@ -138781,6 +138795,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Infinitary はファイルを一度だけ読み取って削除し、値をクルーに見せません。`;
       case "ko":
         return `Infinitary는 파일을 한 번 읽고 지우며, 값을 승무원에게 보여 주지 않습니다.`;
+      case "pl":
+        return `Infinitary czyta plik raz, usuwa go i nigdy nie pokazuje jego wartości załodze.`;
       case "pt-BR":
         return `O Infinitary lê o arquivo uma vez, remove-o e nunca mostra o valor à tripulação.`;
       case "ru":
@@ -138812,6 +138828,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `このファイルには、このカード用の値がありませんでした。テンプレートに入力して、もう一度ドロップしてください。`;
       case "ko":
         return `이 파일에는 이 카드에 쓸 값이 없었습니다. 템플릿을 채우고 다시 놓아 주세요.`;
+      case "pl":
+        return `Ten plik nie dał żadnej wartości dla tej karty. Wypełnij szablon i upuść go ponownie.`;
       case "pt-BR":
         return `O arquivo não trouxe valor para este cartão. Preencha o modelo e solte-o de novo.`;
       case "ru":
@@ -138843,6 +138861,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `ドロップフォルダを表示`;
       case "ko":
         return `놓는 폴더 보기`;
+      case "pl":
+        return `Pokaż folder upuszczania`;
       case "pt-BR":
         return `Mostrar pasta de entrega`;
       case "ru":
@@ -138874,6 +138894,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `ここにファイルをドロップ`;
       case "ko":
         return `여기에 파일 놓기`;
+      case "pl":
+        return `Upuść plik tutaj`;
       case "pt-BR":
         return `Solte um arquivo aqui`;
       case "ru":
@@ -138905,6 +138927,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `テンプレートを保存`;
       case "ko":
         return `템플릿 저장`;
+      case "pl":
+        return `Zapisz szablon`;
       case "pt-BR":
         return `Salvar modelo`;
       case "ru":
@@ -138936,6 +138960,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `テンプレートを保存できませんでした。`;
       case "ko":
         return `템플릿을 저장하지 못했습니다.`;
+      case "pl":
+        return `Nie udało się zapisać szablonu.`;
       case "pt-BR":
         return `Não foi possível salvar o modelo.`;
       case "ru":
@@ -138968,6 +138994,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${name} をダウンロードに保存しました。`;
       case "ko":
         return `${name}을(를) 다운로드에 저장했습니다.`;
+      case "pl":
+        return `Zapisano ${name} w Pobranych.`;
       case "pt-BR":
         return `${name} salvo em Downloads.`;
       case "ru":
@@ -138999,6 +139027,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `またはファイルで回答`;
       case "ko":
         return `또는 파일로 답하기`;
+      case "pl":
+        return `Albo odpowiedz plikiem`;
       case "pt-BR":
         return `Ou responda com um arquivo`;
       case "ru":
@@ -139030,6 +139060,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Infinitary はこのファイルを受け取りませんでした。8 MiB を超えています。`;
       case "ko":
         return `Infinitary가 이 파일을 가져가지 않았습니다. 8 MiB보다 큽니다.`;
+      case "pl":
+        return `Infinitary nie wzięło tego pliku: jest większy niż 8 MiB.`;
       case "pt-BR":
         return `O Infinitary não pegou o arquivo: ele tem mais de 8 MiB.`;
       case "ru":
@@ -139061,6 +139093,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `シークレットの保管場所が開いていないため、何も読み取りませんでした。開いてから、もう一度ドロップしてください。`;
       case "ko":
         return `비밀 저장소가 열려 있지 않아 아무것도 읽지 않았습니다. 연 다음 파일을 다시 놓아 주세요.`;
+      case "pl":
+        return `Magazyn sekretów nie jest otwarty, więc Infinitary niczego nie odczytało. Otwórz go i upuść plik ponownie.`;
       case "pt-BR":
         return `O armazenamento de segredos não está aberto, então o Infinitary não leu nada. Abra-o e solte o arquivo de novo.`;
       case "ru":
@@ -139078,6 +139112,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Secrets storage is not open, so Infinitary read nothing. Open it, then drop the file again.`;
   }
+  function secretsAskDropWebWhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للإجابة بملف، ضعه في مجلد الإسقاط على الكمبيوتر الذي يعمل عليه Infinitary، أو افتح التطبيق هناك.`;
+      case "de":
+        return `Um mit einer Datei zu antworten, lege sie in den Ablageordner auf dem Computer, auf dem Infinitary läuft, oder öffne dort die App.`;
+      case "es":
+        return `Para responder con un archivo, suéltalo en la carpeta de entrega del equipo donde se ejecuta Infinitary, o abre la app allí.`;
+      case "fr":
+        return `Pour répondre avec un fichier, déposez-le dans le dossier de dépôt de l'ordinateur où Infinitary s'exécute, ou ouvrez l'app là-bas.`;
+      case "ja":
+        return `ファイルで答えるには、Infinitary が動いているコンピュータの受け渡しフォルダにファイルを置くか、そこでアプリを開いてください。`;
+      case "ko":
+        return `파일로 답하려면 Infinitary가 실행 중인 컴퓨터의 드롭 폴더에 파일을 넣거나, 그곳에서 앱을 여세요.`;
+      case "pl":
+        return `Aby odpowiedzieć plikiem, upuść go do folderu upuszczania na komputerze, na którym działa Infinitary, albo otwórz tam aplikację.`;
+      case "pt-BR":
+        return `Para responder com um arquivo, solte-o na pasta de entrega do computador onde o Infinitary roda, ou abra o app lá.`;
+      case "ru":
+        return `Чтобы ответить файлом, поместите его в папку для файлов на компьютере, где работает Infinitary, или откройте приложение там.`;
+      case "vi":
+        return `Để trả lời bằng tệp, thả tệp vào thư mục thả trên máy tính đang chạy Infinitary, hoặc mở ứng dụng ở đó.`;
+      case "zh-Hans":
+        return `要用文件作答，请把文件放进运行 Infinitary 的电脑上的投放文件夹，或在那里打开应用。`;
+      case "zh-Hant":
+        return `要用檔案回答，請將檔案放進執行 Infinitary 的電腦上的投放資料夾，或在那裡開啟 App。`;
+      case "en-XA":
+        return `[Ţö áñšŵéŕ ŵîţĥ á ƒîļé, ðŕöþ îţ îñţö ţĥé ðŕöþ ƒöļðéŕ öñ ţĥé çöɱþûţéŕ Îñƒîñîţáŕý ŕûñš öñ, öŕ öþéñ ţĥé áþþ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To answer with a file, drop it into the drop folder on the computer Infinitary runs on, or open the app there.‬`;
+    }
+    return `To answer with a file, drop it into the drop folder on the computer Infinitary runs on, or open the app there.`;
+  }
   function secretsAskDropWhich() {
     switch (currentLanguage()) {
       case "ar":
@@ -139092,6 +139159,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `このファイルがどのシークレット用か分かりませんでした。テンプレートを使うか、シークレット 1 件につきファイル 1 つをドロップしてください。`;
       case "ko":
         return `이 파일이 어느 비밀용인지 알 수 없었습니다. 템플릿을 쓰거나 비밀마다 파일 하나씩 놓아 주세요.`;
+      case "pl":
+        return `Infinitary nie mogło ustalić, dla którego sekretu jest ten plik. Użyj szablonu albo upuść jeden plik dla jednego sekretu.`;
       case "pt-BR":
         return `O Infinitary não soube para qual segredo o arquivo serve. Use o modelo ou solte um arquivo por segredo.`;
       case "ru":
@@ -139255,6 +139324,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `ファイル全体として届きます`;
       case "ko":
         return `전체 파일로 도착합니다`;
+      case "pl":
+        return `Przychodzi jako cały plik`;
       case "pt-BR":
         return `Chega como arquivo inteiro`;
       case "ru":
@@ -139287,6 +139358,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${pattern} のような名前のファイル全体として届きます`;
       case "ko":
         return `${pattern} 같은 이름의 전체 파일로 도착합니다`;
+      case "pl":
+        return `Przychodzi jako cały plik o nazwie takiej jak ${pattern}`;
       case "pt-BR":
         return `Chega como arquivo inteiro com nome como ${pattern}`;
       case "ru":
@@ -140172,6 +140245,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `必要な権限: ${scope}`;
       case "ko":
         return `필요 권한: ${scope}`;
+      case "pl":
+        return `Wymaga: ${scope}`;
       case "pt-BR":
         return `Precisa de: ${scope}`;
       case "ru":
@@ -140483,6 +140558,105 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Secrets still cannot read its key‬`;
     }
     return `Secrets still cannot read its key`;
+  }
+  function secretsAskTemplateAsIs() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أفلت ذلك الملف كما هو، دون نسخه إلى هذا الملف.`;
+      case "de":
+        return `Lege jene Datei unverändert ab, nicht in diese Datei kopiert.`;
+      case "es":
+        return `Suelta ese archivo tal cual, sin copiarlo en este.`;
+      case "fr":
+        return `Déposez ce fichier tel quel, sans le copier dans celui-ci.`;
+      case "ja":
+        return `そのファイルはこのファイルにコピーせず、そのままドロップしてください。`;
+      case "ko":
+        return `그 파일은 이 파일에 복사하지 말고 그대로 놓으세요.`;
+      case "pl":
+        return `Upuść ten plik w takiej postaci, bez kopiowania do tego.`;
+      case "pt-BR":
+        return `Solte esse arquivo como está, sem copiá-lo para este.`;
+      case "ru":
+        return `Передайте тот файл как есть, не копируя его в этот.`;
+      case "vi":
+        return `Hãy thả tệp đó nguyên trạng, không sao chép vào tệp này.`;
+      case "zh-Hans":
+        return `请原样投放那个文件，不要复制到此文件中。`;
+      case "zh-Hant":
+        return `請原樣投放那個檔案，不要複製到此檔案中。`;
+      case "en-XA":
+        return `[Ðŕöþ ţĥáţ ƒîļé áš îţ îš, ñöţ çöþîéð îñţö ţĥîš öñé. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Drop that file as it is, not copied into this one.‬`;
+    }
+    return `Drop that file as it is, not copied into this one.`;
+  }
+  function secretsAskTemplateEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السطر الذي يبقى فارغًا يُقرأ كأنه لا شيء؛ احذفه لترك ذلك السر.`;
+      case "de":
+        return `Eine leer gebliebene Zeile gilt als nichts; lösche sie, um dieses Geheimnis auszulassen.`;
+      case "es":
+        return `Una línea que queda vacía se lee como nada; bórrala para dejar ese secreto fuera.`;
+      case "fr":
+        return `Une ligne laissée vide est lue comme rien ; supprimez-la pour omettre ce secret.`;
+      case "ja":
+        return `空のままの行は何もないものとして読まれます。そのシークレットを省くには行を削除してください。`;
+      case "ko":
+        return `비어 있는 줄은 값이 없는 것으로 읽습니다. 그 비밀 정보를 빼려면 줄을 지우세요.`;
+      case "pl":
+        return `Pusta linia jest odczytywana jako nic; usuń ją, aby pominąć ten sekret.`;
+      case "pt-BR":
+        return `Uma linha que fica vazia é lida como nada; apague-a para deixar esse segredo de fora.`;
+      case "ru":
+        return `Пустая строка читается как ничего; удалите её, чтобы не передавать этот секрет.`;
+      case "vi":
+        return `Dòng để trống được đọc là không có gì; hãy xóa dòng để bỏ qua bí mật đó.`;
+      case "zh-Hans":
+        return `保持为空的行会被当作没有；删除该行即可不提供那个机密。`;
+      case "zh-Hant":
+        return `保持為空的行會被當作沒有；刪除該行即可不提供那個機密。`;
+      case "en-XA":
+        return `[Å ļîñé ţĥáţ šţáýš éɱþţý îš ŕéáð áš ñöţĥîñĝ; ðéļéţé îţ ţö ļéáṽé ţĥáţ šéçŕéţ öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A line that stays empty is read as nothing; delete it to leave that secret out.‬`;
+    }
+    return `A line that stays empty is read as nothing; delete it to leave that secret out.`;
+  }
+  function secretsAskTemplateIntro() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `املأ كل قيمة، ثم أفلت هذا الملف على بطاقة الطلب أو في مجلد الإفلات الخاص بها.`;
+      case "de":
+        return `Trage jeden Wert ein und lege diese Datei dann auf der Anfragekarte oder in ihrem Ablageordner ab.`;
+      case "es":
+        return `Rellena cada valor y suelta este archivo en la tarjeta de la petición o en su carpeta de entrega.`;
+      case "fr":
+        return `Renseignez chaque valeur, puis déposez ce fichier sur la carte de la demande ou dans son dossier de dépôt.`;
+      case "ja":
+        return `各値を入力してから、このファイルを依頼カードか専用のドロップフォルダにドロップしてください。`;
+      case "ko":
+        return `각 값을 채운 뒤 이 파일을 요청 카드나 놓는 폴더에 놓으세요.`;
+      case "pl":
+        return `Wpisz każdą wartość, potem upuść ten plik na kartę prośby albo w jej folderze upuszczania.`;
+      case "pt-BR":
+        return `Preencha cada valor e solte este arquivo no cartão do pedido ou na pasta de entrega dele.`;
+      case "ru":
+        return `Заполните каждое значение, затем перетащите этот файл на карточку запроса или в её папку для файлов.`;
+      case "vi":
+        return `Điền từng giá trị, rồi thả tệp này lên thẻ yêu cầu hoặc vào thư mục thả tệp của nó.`;
+      case "zh-Hans":
+        return `填好每个值，然后把此文件拖到请求卡片上或它的投放文件夹中。`;
+      case "zh-Hant":
+        return `填好每個值，然後把此檔案拖到請求卡片上或它的投放資料夾中。`;
+      case "en-XA":
+        return `[Ƒîļļ îñ éáçĥ ṽáļûé, ţĥéñ ðŕöþ ţĥîš ƒîļé öñ ţĥé ášķ çáŕð öŕ îñ îţš ðŕöþ ƒöļðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fill in each value, then drop this file on the ask card or in its drop folder.‬`;
+    }
+    return `Fill in each value, then drop this file on the ask card or in its drop folder.`;
   }
   function secretsAskTitleMany(input2) {
     const count = formatNumber(input2.count);
@@ -141100,6 +141274,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${name}‮ needs Windows Hello before it can approve. On ‬${name}‮, set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options.‬`;
     }
     return `${name} needs Windows Hello before it can approve. On ${name}, set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options.`;
+  }
+  function secretsDroppedKept(input2) {
+    const file = input2.file;
+    const secrets = input2.secrets;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم حفظ ${secrets} من الملف المُفلَت ${file}.`;
+      case "de":
+        return `${secrets} aus der abgelegten Datei ${file} aufbewahrt.`;
+      case "es":
+        return `Se guardó ${secrets} del archivo soltado ${file}.`;
+      case "fr":
+        return `${secrets} conservé depuis le fichier déposé ${file}.`;
+      case "ja":
+        return `ドロップされたファイル ${file} から ${secrets} を保存しました。`;
+      case "ko":
+        return `놓은 파일 ${file}에서 ${secrets}을(를) 보관했습니다.`;
+      case "pl":
+        return `Zachowano ${secrets} z upuszczonego pliku ${file}.`;
+      case "pt-BR":
+        return `${secrets} guardado do arquivo solto ${file}.`;
+      case "ru":
+        return `Сохранено: ${secrets} из переданного файла ${file}.`;
+      case "vi":
+        return `Đã lưu ${secrets} từ tệp đã thả ${file}.`;
+      case "zh-Hans":
+        return `已从投放的文件 ${file} 保存 ${secrets}。`;
+      case "zh-Hant":
+        return `已從投放的檔案 ${file} 儲存 ${secrets}。`;
+      case "en-XA":
+        return `[Ķéþţ ${secrets} ƒŕöɱ ţĥé ðŕöþþéð ƒîļé ${file}. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Kept ‬${secrets}‮ from the dropped file ‬${file}‮.‬`;
+    }
+    return `Kept ${secrets} from the dropped file ${file}.`;
   }
   function secretsEnrollConfirmHere() {
     switch (currentLanguage()) {
@@ -223841,36 +224050,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary keeps this for a server you added in Integrations and gives it to the server each time it starts, without asking: adding it with the server was your consent. Remove the server there to forget it.`;
   }
-  function settingsSecretsKeptFromDroppedFile() {
+  function settingsSecretsKeptFromDroppedFile(input2) {
+    const file = input2.file;
     switch (currentLanguage()) {
       case "ar":
-        return `تم الحفظ من ملف مُفلَت`;
+        return `تم الحفظ من ملف مُفلَت: ${file}`;
       case "de":
-        return `Aus abgelegter Datei gespeichert`;
+        return `Aus abgelegter Datei gespeichert: ${file}`;
       case "es":
-        return `Guardado desde un archivo soltado`;
+        return `Guardado desde un archivo soltado: ${file}`;
       case "fr":
-        return `Conservé depuis un fichier déposé`;
+        return `Conservé depuis un fichier déposé: ${file}`;
       case "ja":
-        return `ドロップされたファイルから保存`;
+        return `ドロップされたファイルから保存: ${file}`;
       case "ko":
-        return `놓은 파일에서 보관됨`;
+        return `놓은 파일에서 보관됨: ${file}`;
+      case "pl":
+        return `Zachowano z upuszczonego pliku: ${file}`;
       case "pt-BR":
-        return `Guardado de um arquivo solto`;
+        return `Guardado de um arquivo solto: ${file}`;
       case "ru":
-        return `Сохранено из сброшенного файла`;
+        return `Сохранено из сброшенного файла: ${file}`;
       case "vi":
-        return `Đã giữ từ một tệp được thả`;
+        return `Đã giữ từ một tệp được thả: ${file}`;
       case "zh-Hans":
-        return `来自拖入的文件`;
+        return `来自拖入的文件: ${file}`;
       case "zh-Hant":
-        return `來自拖入的檔案`;
+        return `來自拖入的檔案: ${file}`;
       case "en-XA":
-        return `[Ķéþţ ƒŕöɱ á ðŕöþþéð ƒîļé ~~~~~~~~]`;
+        return `[Ķéþţ ƒŕöɱ á ðŕöþþéð ƒîļé: ${file} ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Kept from a dropped file‬`;
+        return `‮Kept from a dropped file: ‬${file}`;
     }
-    return `Kept from a dropped file`;
+    return `Kept from a dropped file: ${file}`;
   }
   function settingsSecretsKeptLeftOver() {
     switch (currentLanguage()) {
@@ -284688,6 +284900,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAskDropTitle,
     secretsAskDropTooLarge,
     secretsAskDropWaits,
+    secretsAskDropWebWhere,
     secretsAskDropWhich,
     secretsAskElsewhere,
     secretsAskEmpty,
@@ -284728,6 +284941,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAskStillNoKeyringTitle,
     secretsAskStillNoStoreTitle,
     secretsAskStillUnreadableTitle,
+    secretsAskTemplateAsIs,
+    secretsAskTemplateEmpty,
+    secretsAskTemplateIntro,
     secretsAskTitleMany,
     secretsAskTitleOne,
     secretsAskTitleTwo,
@@ -284744,6 +284960,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsBringReplaces,
     secretsDeny,
     secretsDevicesNeedsWindowsHello,
+    secretsDroppedKept,
     secretsEnrollConfirmHere,
     secretsEnrollConfirmOn,
     secretsEnrollConfirmReason,
@@ -292376,6 +292593,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAskDropTitle": [],
     "secretsAskDropTooLarge": [],
     "secretsAskDropWaits": [],
+    "secretsAskDropWebWhere": [],
     "secretsAskDropWhich": [],
     "secretsAskElsewhere": [],
     "secretsAskEmpty": [],
@@ -292416,6 +292634,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAskStillNoKeyringTitle": [],
     "secretsAskStillNoStoreTitle": [],
     "secretsAskStillUnreadableTitle": [],
+    "secretsAskTemplateAsIs": [],
+    "secretsAskTemplateEmpty": [],
+    "secretsAskTemplateIntro": [],
     "secretsAskTitleMany": ["count"],
     "secretsAskTitleOne": ["name"],
     "secretsAskTitleTwo": ["first", "second"],
@@ -292432,6 +292653,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsBringReplaces": ["version"],
     "secretsDeny": [],
     "secretsDevicesNeedsWindowsHello": ["name"],
+    "secretsDroppedKept": ["file", "secrets"],
     "secretsEnrollConfirmHere": [],
     "secretsEnrollConfirmOn": ["computer", "home"],
     "secretsEnrollConfirmReason": ["device", "home"],
@@ -294794,7 +295016,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsHistoryExported": [],
     "settingsSecretsKeptDecisionModels": [],
     "settingsSecretsKeptForProgram": [],
-    "settingsSecretsKeptFromDroppedFile": [],
+    "settingsSecretsKeptFromDroppedFile": ["file"],
     "settingsSecretsKeptLeftOver": [],
     "settingsSecretsKeptLiveVoice": [],
     "settingsSecretsKeptSignIn": [],

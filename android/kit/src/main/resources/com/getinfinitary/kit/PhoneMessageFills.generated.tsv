@@ -5071,6 +5071,7 @@ secretsAskDropTemplateSaved	name
 secretsAskDropTitle		
 secretsAskDropTooLarge		
 secretsAskDropWaits		
+secretsAskDropWebWhere		
 secretsAskDropWhich		
 secretsAskElsewhere		
 secretsAskEmpty		
@@ -5111,6 +5112,9 @@ secretsAskStillNoKeyringHow
 secretsAskStillNoKeyringTitle		
 secretsAskStillNoStoreTitle		
 secretsAskStillUnreadableTitle		
+secretsAskTemplateAsIs		
+secretsAskTemplateEmpty		
+secretsAskTemplateIntro		
 secretsAskTitleMany	count	count
 secretsAskTitleOne	name	
 secretsAskTitleTwo	first,second	
@@ -5127,6 +5131,7 @@ secretsBringPicks
 secretsBringReplaces	version	
 secretsDeny		
 secretsDevicesNeedsWindowsHello	name	
+secretsDroppedKept	file,secrets	
 secretsEnrollConfirmHere		
 secretsEnrollConfirmOn	computer,home	
 secretsEnrollConfirmReason	device,home	
@@ -7489,7 +7494,7 @@ settingsSecretsForgottenThere	mac
 settingsSecretsHistoryExported		
 settingsSecretsKeptDecisionModels		
 settingsSecretsKeptForProgram		
-settingsSecretsKeptFromDroppedFile		
+settingsSecretsKeptFromDroppedFile	file	
 settingsSecretsKeptLeftOver		
 settingsSecretsKeptLiveVoice		
 settingsSecretsKeptSignIn		

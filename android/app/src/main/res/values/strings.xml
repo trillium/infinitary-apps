@@ -5687,6 +5687,7 @@
     <string name="secretsAskDropTitle">Or answer with a file</string>
     <string name="secretsAskDropTooLarge">Infinitary did not take that file: it is larger than 8 MiB.</string>
     <string name="secretsAskDropWaits">Secrets storage is not open, so Infinitary read nothing. Open it, then drop the file again.</string>
+    <string name="secretsAskDropWebWhere">To answer with a file, drop it into the drop folder on the computer Infinitary runs on, or open the app there.</string>
     <string name="secretsAskDropWhich">Infinitary could not tell which secret that file is for. Use the template, or drop one file for one secret.</string>
     <string name="secretsAskElsewhere">No field shows here? Answer this card in Infinitary on the first mate\'s computer, or update Infinitary on this one.</string>
     <string name="secretsAskEmpty">Type a value in every field before saving.</string>
@@ -5730,6 +5731,9 @@
     <string name="secretsAskStillNoKeyringTitle">Your secret store still has no keyring</string>
     <string name="secretsAskStillNoStoreTitle">Still no secret store</string>
     <string name="secretsAskStillUnreadableTitle">Secrets still cannot read its key</string>
+    <string name="secretsAskTemplateAsIs">Drop that file as it is, not copied into this one.</string>
+    <string name="secretsAskTemplateEmpty">A line that stays empty is read as nothing; delete it to leave that secret out.</string>
+    <string name="secretsAskTemplateIntro">Fill in each value, then drop this file on the ask card or in its drop folder.</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="one">Add %1$s secret?</item>
         <item quantity="other">Add %1$s secrets?</item>
@@ -5749,6 +5753,7 @@
     <string name="secretsBringReplaces">Already in Secrets, version %1$s. Tick to replace it.</string>
     <string name="secretsDeny">Not now</string>
     <string name="secretsDevicesNeedsWindowsHello">%1$s needs Windows Hello before it can approve. On %1$s, set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options.</string>
+    <string name="secretsDroppedKept">Kept %2$s from the dropped file %1$s.</string>
     <string name="secretsEnrollConfirmHere">The system will ask you to confirm.</string>
     <string name="secretsEnrollConfirmOn">%2$s cannot confirm it is you, so confirm this on %1$s, which asks for its own confirmation.</string>
     <string name="secretsEnrollConfirmReason">let %1$s approve Secrets uses on %2$s</string>
@@ -8279,7 +8284,7 @@
     <string name="settingsSecretsHistoryExported">History exported.</string>
     <string name="settingsSecretsKeptDecisionModels">Infinitary keeps this key for a decision model you turned on and sends it without asking: turning the model on with its key was your consent. Replace or remove it in Settings → Intelligence.</string>
     <string name="settingsSecretsKeptForProgram">Infinitary keeps this for a server you added in Integrations and gives it to the server each time it starts, without asking: adding it with the server was your consent. Remove the server there to forget it.</string>
-    <string name="settingsSecretsKeptFromDroppedFile">Kept from a dropped file</string>
+    <string name="settingsSecretsKeptFromDroppedFile">Kept from a dropped file: %1$s</string>
     <string name="settingsSecretsKeptLeftOver">No reporting connection uses this header any more, so nothing is lost if you forget it.</string>
     <string name="settingsSecretsKeptLiveVoice">Infinitary keeps this key for Gemini live voice models and sends it without asking: adding it in Settings → Intelligence was your consent. Replace or remove it there.</string>
     <string name="settingsSecretsKeptSignIn">Infinitary keeps this for a sign-in you made in Integrations and uses it without asking: signing in was your consent. Sign out there to remove it.</string>

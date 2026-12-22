@@ -35,6 +35,12 @@ export const CHANGE_RECOVERY: Partial<
     "it may already be filed",
     "Look for the follow-up with {{tool:tasks}} before filing it again.",
   ],
+  // i18n-exempt: served to the crewmate, a model
+  "inf:work:project-gates": [
+    "recording this gate result",
+    "it may already be recorded",
+    "Read the gates with {{tool:project_gates}} before recording it again.",
+  ],
   "inf:work:start-program": [
     "starting this program",
     "it may already be started",

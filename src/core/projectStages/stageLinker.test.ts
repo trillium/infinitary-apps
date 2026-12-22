@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
+import { SettingsStore } from "../storage/settingsStore";
 import { ProjectStagesService } from "./service";
 import { StageLinker } from "./stageLinker";
 import { ProjectStagesStore } from "./store";
@@ -12,12 +13,14 @@ import { ProjectStagesStore } from "./store";
 type Answer = { outcome: "answered"; value: string } | { outcome: "abstained" };
 
 function setup(answer: Answer) {
+  const homes = new Map<string, string>();
   const project = { id: "proj-barterboo", name: "barterboo-posters", archivedAt: null };
   const service = new ProjectStagesService({
-    store: new ProjectStagesStore(openInMemoryDatabase()),
-    projects: { get: () => project, list: () => [project] },
+    store: new ProjectStagesStore(new SettingsStore(openInMemoryDatabase())),
+    projects: { get: (id) => ({ ...project, id }), list: () => [project] },
     repoDirs: () => [],
-    taskProject: (taskId) => (taskId.startsWith("BAP-") ? project.id : undefined),
+    taskProject: (taskId) =>
+      homes.get(taskId) ?? (taskId.startsWith("BAP-") ? project.id : undefined),
     now: () => 1_000,
   });
   const asked: string[] = [];
@@ -55,7 +58,13 @@ function setup(answer: Answer) {
       { op: "goal", projectId: project.id, stage: "beta", words: "Open to real people" },
       { setter: "firstmate" },
     );
-  return { service, linker, asked, created, setGoal };
+  const moved = (taskId: string, to: string) => {
+    homes.set(taskId, to);
+    return {
+      events: [{ kind: "moved", taskId, data: { fromProjectId: project.id, toProjectId: to } }],
+    } as never;
+  };
+  return { service, linker, asked, created, moved, setGoal, project };
 }
 
 describe("the stage linker", () => {
@@ -109,5 +118,31 @@ describe("the stage linker", () => {
     await linker.idle();
     expect(asked).toEqual([]);
     expect(service.linkOf("BAP-1")).toEqual({ gate: "saved-data-survives", setter: "captain" });
+  });
+
+  it("takes a task's link along when it moves, and asks again for a gate the new project lacks", async () => {
+    const { service, linker, asked, moved, setGoal } = setup({
+      outcome: "answered",
+      value: "aim:alpha-1",
+    });
+    await setGoal();
+    const mine = { setter: "firstmate" as const };
+    await service.change({ op: "project-track", projectId: "proj-new", trackId: "personal" }, mine);
+    await service.change(
+      { op: "goal", projectId: "proj-new", stage: "alpha-1", words: "Mine" },
+      mine,
+    );
+    await service.change(
+      { op: "link", taskId: "BAP-1", gate: "saved-data-survives" },
+      { setter: "captain" },
+    );
+    await service.change({ op: "link", taskId: "BAP-2", aim: "beta" }, { setter: "captain" });
+    linker.heard(moved("BAP-2", "proj-new"));
+    expect(service.linkOf("BAP-2")).toEqual({ aim: "beta", setter: "captain" });
+    expect(asked).toEqual([]);
+    linker.heard(moved("BAP-1", "proj-new"));
+    await linker.idle();
+    expect(asked).toEqual(["BAP-1"]);
+    expect(service.linkOf("BAP-1")).toEqual({ aim: "alpha-1", setter: "decision" });
   });
 });

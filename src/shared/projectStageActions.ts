@@ -14,6 +14,53 @@ import {
  * result is not here: a crewmate records it with its own command, and the
  * first mate never judges a gate.
  */
+/** An Activity title for one change, naming what changed. */
+// i18n-exempt: an operation's saved title, written in English like every catalog line's done
+function projectMapDone(v: Record<string, unknown>): string {
+  const name = (key: string) => String(v[key]);
+  switch (v.op) {
+    case "stage":
+      // i18n-exempt: a saved Activity title, English like every catalog line's done
+      return `Project map: changed the stage ${name("stage")}`;
+    case "gate":
+      // i18n-exempt: a saved Activity title, English like every catalog line's done
+      return `Project map: ${v.replaced ? "rewrote" : "added"} the shared gate ${name("gate")}`;
+    case "remove-gate":
+      // i18n-exempt: a saved Activity title, English like every catalog line's done
+      return `Project map: removed the shared gate ${name("gate")}`;
+    case "track":
+      // i18n-exempt: a saved Activity title, English like every catalog line's done
+      return `Project map: ${v.replaced ? "rewrote" : "added"} the track ${name("track")}`;
+    case "remove-track":
+      // i18n-exempt: a saved Activity title, English like every catalog line's done
+      return `Project map: removed the track ${name("track")}`;
+    case "goal":
+      // i18n-exempt: a saved Activity title, English like every catalog line's done
+      return `Project map: ${name("project")} now heads for ${name("stage")}`;
+    case "clear-goal":
+      // i18n-exempt: a saved Activity title, English like every catalog line's done
+      return `Project map: cleared the goal of ${name("project")}`;
+    case "project-track":
+      // i18n-exempt: a saved Activity title, English like every catalog line's done
+      return `Project map: ${name("project")} is on ${v.track ? `the track ${name("track")}` : "no track"}`;
+    case "project-gate":
+      // i18n-exempt: a saved Activity title, English like every catalog line's done
+      return `Project map: added the gate ${name("gate")} to ${name("project")}`;
+    case "remove-project-gate":
+      // i18n-exempt: a saved Activity title, English like every catalog line's done
+      return `Project map: removed the gate ${name("gate")} from ${name("project")}`;
+    case "link":
+      // i18n-exempt: a saved Activity title, English like every catalog line's done
+      return `Project map: linked ${name("task")} to ${v.gate ? name("gate") : `the stage ${name("aim")}`}`;
+    case "unlink":
+      // i18n-exempt: a saved Activity title, English like every catalog line's done
+      return `Project map: unlinked ${name("task")}`;
+    default:
+      // i18n-exempt: a saved Activity title, English like every catalog line's done
+      return "Project map: changed";
+  }
+}
+
 export const projectStageLines = {
   "project-stages": {
     area: "projects",
@@ -22,7 +69,7 @@ export const projectStageLines = {
     current: "inf:project-stages:get",
     value: projectStagesChangeSchema,
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Change the project map when asked. Its current value lists the shared ladder (five stages, each gate with how it is checked), the tracks, and each project's stage, goal, track and gate results. stage: rename a stage or its one line; gate: add or rewrite a shared gate (id, name, how, stage); remove-gate: gateId; track: add or rewrite a track (id, name, last stage, optional own gates); remove-track: trackId; goal: projectId, the stage it heads for and the captain's words for what it should become; clear-goal; project-track: a project's track or null; project-gate and remove-project-gate: a gate of one project's own; link: taskId with one gate id or one aim stage; unlink: taskId. The stage a project is in is worked out from recorded results: never say a gate passes yourself; a read-only crew task checks gates and records results.",
+    line: "Change the project map when asked. Its current value lists the shared ladder (five stages, each gate with how it is checked), the tracks, and for each project its name, stage, goal, track, own gate ids, task links and every gate it must pass with its newest result (status, evidence, commit, date, checking task), so say which gates are left from it. A track's own gates replace all the shared ones for projects on it. stage: rename a stage or its one line; gate: add or rewrite a shared gate (id, name, how, stage); remove-gate: gateId; track: add or rewrite a track (id, name, last stage, optional own gates); remove-track: trackId; goal: projectId, the stage it heads for and the captain's words for what it should become; clear-goal; project-track: a project's track or null; project-gate and remove-project-gate: a gate of one project's own; link: taskId with one gate id or one aim stage; unlink: taskId. The stage a project is in is worked out from recorded results: never say a gate passes yourself; a read-only crew task checks gates and records results.",
     toRequest: (v) => [v],
     readValue: (c) => {
       const read = c as ProjectStagesRead;
@@ -33,18 +80,29 @@ export const projectStageLines = {
         tracks: read.tracks,
         projects: read.projects.map((p) => ({
           projectId: p.projectId,
+          name: p.name,
           stage: p.stage,
           next: p.next,
           goal: p.goal,
           track: p.track?.id ?? null,
           passing: p.passing,
-          of: p.gates.length,
+          ownGates: p.ownGates,
+          links: p.links,
+          // Every gate the project must pass, with its newest result, so the first mate can say what is left.
+          gateResults: p.gates.map((g) => ({
+            gate: g.gate.id,
+            stage: g.gate.stage,
+            status: g.latest?.status ?? "unchecked",
+            evidence: g.latest?.evidence ?? null,
+            commit: g.latest?.commit ?? null,
+            at: g.latest?.at ?? null,
+            task: g.latest?.task ?? null,
+          })),
         })),
       };
     },
     trailOf: (_args, result) => (result as ProjectStagesChangeResult).done,
-    // i18n-exempt: an operation's saved title, written in English like every catalog line's done
-    done: (v) => `Project map: ${String(v.op)}${v.project ? ` for ${String(v.project)}` : ""}`,
+    done: (v) => projectMapDone(v),
   },
   "project-map": {
     area: "projects",

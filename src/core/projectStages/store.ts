@@ -4,6 +4,7 @@ import {
   type Ladder,
   ladderSchema,
   type ProjectStages,
+  ProjectStagesRefusal,
   projectStagesSchema,
   type TaskLink,
   type Track,
@@ -11,56 +12,58 @@ import {
   trackSchema,
 } from "@shared/projectStages";
 import { z } from "zod";
-import type { AppDatabase } from "../storage/db";
+import type { SettingsStore } from "../storage/settingsStore";
 
 /**
  * The saved facts of the project map (docs/project-stages.md): the shared
  * ladder, the tracks, and each project's goal, own gates, gate results and
- * task links. They live as rows of the `settings` table under one prefix, so
- * a build that does not know them leaves them alone, and this class is their
- * one writer. A row that fails its schema reads as absent, never as a crash.
+ * task links. They are rows of the settings table under one prefix, written
+ * through `SettingsStore.prefixed`, so a build that does not know them leaves
+ * them alone. A row that fails its schema reads as absent, and is never
+ * written over: a write that would not read back, or that would replace a
+ * row this build cannot read, is refused in words.
  */
 
-const PREFIX = "project-stages:";
-const OFF = `${PREFIX}off`;
-const LADDER = `${PREFIX}ladder`;
-const TRACKS = `${PREFIX}tracks`;
-const projectKey = (projectId: string) => `${PREFIX}p:${projectId}`;
-const linksKey = (projectId: string) => `${PREFIX}l:${projectId}`;
+const OFF = "off";
+const LADDER = "ladder";
+const TRACKS = "tracks";
+const projectKey = (projectId: string) => `p:${projectId}`;
+const linksKey = (projectId: string) => `l:${projectId}`;
 
 const linksSchema = z.record(z.string(), taskLinkSchema);
+const tracksSchema = z.array(trackSchema).max(40);
+
+type Rows = ReturnType<SettingsStore["prefixed"]>;
 
 export class ProjectStagesStore {
-  constructor(private readonly db: AppDatabase) {}
+  private readonly rows: Rows;
+
+  constructor(settings: SettingsStore) {
+    this.rows = settings.prefixed("project-stages:");
+  }
 
   private read<T>(key: string, schema: z.ZodType<T>): T | undefined {
-    const row = this.db
-      // i18n-exempt: SQL, never shown to a person
-      .prepare("SELECT value FROM settings WHERE key = ?")
-      .get(key) as { value: string } | undefined;
-    if (!row) return undefined;
-    try {
-      const parsed = schema.safeParse(JSON.parse(row.value));
-      if (parsed.success) return parsed.data;
-      console.warn(`[project-stages] ${key} is not readable and is ignored`);
-    } catch {
-      console.warn(`[project-stages] ${key} is not readable and is ignored`);
-    }
+    const parsed = schema.safeParse(this.rows.get(key));
+    if (parsed.success) return parsed.data;
+    if (this.rows.has(key)) console.warn(`[project-stages] ${key} is not readable and is ignored`);
     return undefined;
   }
 
-  private write(key: string, value: unknown): void {
-    this.db
-      .prepare(
-        // i18n-exempt: SQL, never shown to a person
-        "INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
-      )
-      .run(key, JSON.stringify(value));
-  }
-
-  private remove(key: string): void {
-    // i18n-exempt: SQL, never shown to a person
-    this.db.prepare("DELETE FROM settings WHERE key = ?").run(key);
+  private write<T>(key: string, value: T, schema: z.ZodType<T>, what: string): void {
+    const checked = schema.safeParse(value);
+    if (!checked.success) {
+      const issue = checked.error.issues[0];
+      throw new ProjectStagesRefusal(
+        // i18n-exempt: a refusal served to the first mate and the crew
+        `Not saved: ${what} would not read back (${issue?.path.join(".") || "value"}: ${issue?.message}). Nothing changed.`,
+      );
+    }
+    if (this.rows.has(key) && !schema.safeParse(this.rows.get(key)).success)
+      throw new ProjectStagesRefusal(
+        // i18n-exempt: a refusal served to the first mate and the crew
+        `Not saved: the kept ${what} cannot be read by this build, and saving would replace it. Nothing changed.`,
+      );
+    this.rows.set(key, checked.data);
   }
 
   /** The Project map setting: on unless a row says off, so every home starts on. */
@@ -69,8 +72,8 @@ export class ProjectStagesStore {
   }
 
   setOn(on: boolean): void {
-    if (on) this.remove(OFF);
-    else this.write(OFF, true);
+    if (on) this.rows.remove(OFF);
+    else this.rows.set(OFF, true);
   }
 
   ladder(): Ladder {
@@ -78,15 +81,15 @@ export class ProjectStagesStore {
   }
 
   setLadder(ladder: Ladder): void {
-    this.write(LADDER, ladder);
+    this.write(LADDER, ladder, ladderSchema, "ladder");
   }
 
   tracks(): Track[] {
-    return this.read(TRACKS, z.array(trackSchema).max(40)) ?? DEFAULT_TRACKS;
+    return this.read(TRACKS, tracksSchema) ?? DEFAULT_TRACKS;
   }
 
   setTracks(tracks: Track[]): void {
-    this.write(TRACKS, tracks);
+    this.write(TRACKS, tracks, tracksSchema, "tracks");
   }
 
   project(projectId: string): ProjectStages {
@@ -94,16 +97,17 @@ export class ProjectStagesStore {
   }
 
   setProject(projectId: string, value: ProjectStages): void {
-    this.write(projectKey(projectId), value);
+    // i18n-exempt: names the row in a refusal served to the first mate and the crew
+    this.write(projectKey(projectId), value, projectStagesSchema, "project map");
   }
 
   /** Every project that has saved anything, by id. */
   projectIds(): string[] {
-    const rows = this.db
-      // i18n-exempt: SQL, never shown to a person
-      .prepare("SELECT key FROM settings WHERE key LIKE ?")
-      .all(`${projectKey("")}%`) as { key: string }[];
-    return rows.map((row) => row.key.slice(projectKey("").length));
+    const head = projectKey("");
+    return this.rows
+      .keys()
+      .filter((key) => key.startsWith(head))
+      .map((key) => key.slice(head.length));
   }
 
   links(projectId: string): Record<string, TaskLink> {
@@ -111,7 +115,8 @@ export class ProjectStagesStore {
   }
 
   setLinks(projectId: string, links: Record<string, TaskLink>): void {
-    if (Object.keys(links).length === 0) this.remove(linksKey(projectId));
-    else this.write(linksKey(projectId), links);
+    if (Object.keys(links).length === 0) this.rows.remove(linksKey(projectId));
+    // i18n-exempt: names the row in a refusal served to the first mate and the crew
+    else this.write(linksKey(projectId), links, linksSchema, "task links");
   }
 }

@@ -695,7 +695,7 @@ export function GeneralTab() {
         )}
         <CrewActionsRow />
         <CrewFinishesDeclaredRow />
-        {!remote && <ProjectMapRow />}
+        {(!remote || thisMac.projectMap === true) && <ProjectMapRow />}
         <HooksRow />
         {!remote && <DictationRow />}
         {!remote && <YourPanelsRow />}

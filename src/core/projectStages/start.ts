@@ -1,5 +1,5 @@
 import type { DecisionModels } from "../decisions/decisionModel";
-import type { AppDatabase } from "../storage/db";
+import type { SettingsStore } from "../storage/settingsStore";
 import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import { ProjectStagesService } from "./service";
@@ -11,14 +11,14 @@ import { ProjectStagesStore } from "./store";
  * every surface asks, and the linker that fills a new task's gate.
  */
 export function startProjectStages(input: {
-  db: AppDatabase;
+  settings: SettingsStore;
   tasks: TaskService;
   models: DecisionModels;
   repos: Pick<RepoRegistry, "get">;
   now: () => number;
 }): { service: ProjectStagesService; linker: StageLinker; stop: () => void } {
   const service = new ProjectStagesService({
-    store: new ProjectStagesStore(input.db),
+    store: new ProjectStagesStore(input.settings),
     projects: input.tasks.projects,
     repoDirs: (projectId) =>
       input.tasks.projects.repositoriesOf(projectId).flatMap((repo) => {

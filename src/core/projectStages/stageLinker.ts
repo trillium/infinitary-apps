@@ -1,6 +1,7 @@
 import type { DecisionQuestion } from "@shared/decisions";
 import { type Gate, STAGE_IDS, type StageId } from "@shared/projectStages";
 import type { DecisionModels } from "../decisions/decisionModel";
+import { tagState } from "../decisions/tagQuestion";
 import type { TaskService } from "../tasks/taskService";
 import type { TaskChange } from "../tasks/taskWriter";
 import type { ProjectStagesService } from "./service";
@@ -58,9 +59,20 @@ export class StageLinker {
 
   constructor(private readonly options: StageLinkerOptions) {}
 
-  /** A committed task change: each task filed in it may be asked about. */
+  /** A committed task change: each task filed in it may be asked about, and each task moved takes its link along. */
   heard(change: TaskChange): void {
-    for (const event of change.events) if (event.kind === "created") this.enqueue(event.taskId);
+    for (const event of change.events) {
+      if (event.kind === "created") this.enqueue(event.taskId);
+      const from = event.data?.fromProjectId;
+      const to = event.data?.toProjectId;
+      if (event.kind === "moved" && typeof from === "string" && typeof to === "string") {
+        try {
+          if (this.options.service.taskMoved(event.taskId, from, to)) this.enqueue(event.taskId);
+        } catch (error) {
+          console.warn("[project-stages] a link did not follow its task", error);
+        }
+      }
+    }
   }
 
   private enqueue(taskId: string): void {
@@ -83,19 +95,17 @@ export class StageLinker {
     if (this.stopped || !service.on() || !models.allowsUse("tags")) return;
     const task = tasks.get(taskId);
     if (!task || task.kind === "operation") return;
-    const view = (await service.read(task.projectId)).projects[0];
-    if (!view?.goal || service.linkOf(taskId)) return;
-    const gates = view.gates.map((reading) => reading.gate);
-    const reach = view.track?.last ?? "release";
-    const aims = STAGE_IDS.slice(0, STAGE_IDS.indexOf(reach) + 1);
-    const state = {
-      facts: { title: task.title, goal: this.options.goalOf(task) },
-      adapterText: `[task]\ntitle: ${task.title}\ngoal: ${this.options.goalOf(task)}`,
-    };
+    const facts = service.linkingFacts(task.projectId);
+    if (!facts || service.linkOf(taskId)) return;
+    const aims = STAGE_IDS.slice(0, STAGE_IDS.indexOf(facts.last) + 1);
+    const state = tagState({
+      title: task.title,
+      goal: this.options.goalOf(task),
+    });
     const answers = await models.decide(
       { purpose: "task-stage-link", use: "tags", taskId },
       state,
-      { link: linkQuestion(gates, aims) },
+      { link: linkQuestion(facts.gates, aims) },
       new AbortController().signal,
     );
     const answer = answers.link;

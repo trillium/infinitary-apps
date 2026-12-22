@@ -105,7 +105,7 @@ describe("the project map in the whole core", () => {
       stage: "beta",
       words: "Open to anyone in Los Angeles",
     });
-    expect(done.lines).toEqual(["Project map: goal for barterboo-posters"]);
+    expect(done.lines).toEqual(["Project map: barterboo-posters now heads for beta"]);
     const map = await line("project-stages");
     expect(map.projects.find((p: { projectId: string }) => p.projectId === projectId).goal).toEqual(
       {
@@ -120,7 +120,36 @@ describe("the project map in the whole core", () => {
       words: "x",
     });
     expect(refused.lines).toEqual([]);
-    expect(refused.text).not.toMatch(/^\{/);
+    expect(refused.text).toMatch(/gamma/);
+  });
+
+  it("tells the first mate each gate's newest result, so it can say what is left", async () => {
+    const mine = (await line("project-stages")).projects.find(
+      (p: { projectId: string }) => p.projectId === projectId,
+    );
+    expect(mine.name).toBe("barterboo-posters");
+    expect(mine.gateResults).toHaveLength(17);
+    expect(mine.gateResults[0]).toEqual({
+      gate: "runs-from-a-fresh-copy",
+      stage: "alpha-1",
+      status: "unchecked",
+      evidence: null,
+      commit: null,
+      at: null,
+      task: null,
+    });
+  });
+
+  it("does not let the first mate record a result", async () => {
+    const refused = await asked("project-stages", {
+      op: "result",
+      projectId,
+      gateId: "runs-from-a-fresh-copy",
+      status: "passes",
+      evidence: "I say so",
+      commit: "abcdef1",
+    });
+    expect(refused.lines).toEqual([]);
   });
 
   it("turns off and on through the first mate, and keeps the goal while off", async () => {
@@ -134,6 +163,7 @@ describe("the project map in the whole core", () => {
       words: "x",
     });
     expect(refused.lines).toEqual([]);
+    expect(refused.text).toMatch(/off in Settings/);
     const on = await asked("project-map", { on: true });
     expect(on.lines).toEqual(["Project map on"]);
     const map = await line("project-stages");

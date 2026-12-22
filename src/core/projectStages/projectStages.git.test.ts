@@ -5,6 +5,8 @@ import { ProjectStagesRefusal, projectStagesChangeSchema } from "@shared/project
 import { beforeAll, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { openInMemoryDatabase } from "../storage/db";
+import { SettingsStore } from "../storage/settingsStore";
+import { projectGatesHook } from "./crewHook";
 import { ProjectStagesService } from "./service";
 import { ProjectStagesStore } from "./store";
 
@@ -21,16 +23,20 @@ describe("the project map's service", () => {
   let first: string;
   let now = 1_000;
   const db = openInMemoryDatabase();
-  const store = new ProjectStagesStore(db);
-  const project = { id: "proj-barterboo", name: "barterboo-posters", archivedAt: null };
+  const store = new ProjectStagesStore(new SettingsStore(db));
+  const project = { id: "proj-barterboo", key: "BAP", name: "barterboo-posters", archivedAt: null };
+  const other = { id: "proj-other", key: "OTH", name: "other-site", archivedAt: null };
   const service = new ProjectStagesService({
     store,
-    projects: { get: (id) => (id === project.id ? project : undefined), list: () => [project] },
+    projects: {
+      get: (id) => [project, other].find((p) => p.id === id),
+      list: () => [project, other],
+    },
     repoDirs: (id) => (id === project.id ? [repo] : []),
     taskProject: (taskId) => (taskId.startsWith("BAP-") ? project.id : undefined),
     now: () => now,
   });
-  const asked = { setter: "firstmate" as const, task: "BAP-9" };
+  const asked = { setter: "firstmate" as const };
   const result = (
     gateId: string,
     status: "passes" | "partly" | "fails" | "unchecked",
@@ -44,6 +50,7 @@ describe("the project map's service", () => {
         status,
         evidence: "walked it on the live site",
         commit,
+        task: "BAP-9",
       },
       asked,
     );
@@ -63,9 +70,8 @@ describe("the project map's service", () => {
     const read = await service.read();
     expect(read.on).toBe(true);
     expect(read.ladder.gates).toHaveLength(17);
-    expect(read.projects).toMatchObject([
-      { projectId: project.id, stage: null, next: "alpha-1", passing: 0 },
-    ]);
+    expect(read.projects.map((p) => p.name)).toEqual(["barterboo-posters", "other-site"]);
+    expect(read.projects[0]).toMatchObject({ stage: null, next: "alpha-1", passing: 0 });
   });
 
   it("records results as history and works the stage out of the latest of each gate", async () => {
@@ -98,6 +104,35 @@ describe("the project map's service", () => {
     expect(view?.gates.find((g) => g.gate.id === "saved-data-survives")?.latest).toBeNull();
   });
 
+  it("counts from origin's branch when it is ahead of the local one", async () => {
+    const origin = scratchDir("project-stages-origin-");
+    git(origin, "init", "-q", "--bare", "-b", "main");
+    git(repo, "remote", "add", "origin", origin);
+    git(repo, "push", "-q", "origin", "main");
+    const clone = scratchDir("project-stages-clone-");
+    git(clone, "clone", "-q", origin, ".");
+    git(clone, "config", "user.email", "a@example.com");
+    git(clone, "config", "user.name", "A");
+    for (const name of ["d", "e", "f"]) {
+      writeFileSync(join(clone, `${name}.txt`), name);
+      git(clone, "add", ".");
+      git(clone, "commit", "-q", "-m", name);
+    }
+    git(clone, "push", "-q", "origin", "main");
+    git(repo, "fetch", "-q", "origin");
+    const view = (await service.read(project.id)).projects[0];
+    expect(
+      view?.gates.find((g) => g.gate.id === "runs-from-a-fresh-copy")?.latest?.commitsSince,
+    ).toBe(5);
+  });
+
+  it("reads no commit counts for the whole map, only for one project", async () => {
+    const all = (await service.read()).projects.find((p) => p.projectId === project.id);
+    expect(
+      all?.gates.find((g) => g.gate.id === "runs-from-a-fresh-copy")?.latest?.commitsSince,
+    ).toBeNull();
+  });
+
   it("refuses a commit the project does not hold, a gate it lacks and an unknown project in words", async () => {
     await expect(result("saved-data-survives", "passes", "b".repeat(40))).rejects.toThrow(
       /holds the commit/,
@@ -127,6 +162,13 @@ describe("the project map's service", () => {
       stage: "beta",
       words: "Open to anyone in Los Angeles",
     });
+    await expect(
+      service.change({ op: "project-track", projectId: project.id, trackId: "personal" }, asked),
+    ).rejects.toThrow(/heads for beta/);
+    await service.change(
+      { op: "goal", projectId: project.id, stage: "alpha-1", words: "Works for me" },
+      asked,
+    );
     await service.change(
       { op: "project-track", projectId: project.id, trackId: "personal" },
       asked,
@@ -141,6 +183,39 @@ describe("the project map's service", () => {
       "personal-checks-run-on-every-change",
     ]);
     await service.change({ op: "project-track", projectId: project.id, trackId: null }, asked);
+  });
+
+  it("defines, rewrites and removes tracks and the shared ladder by asking, and refuses a track that strands a goal", async () => {
+    const sprint = { id: "sprint", name: "Sprint demo", last: "alpha-2" as const, gates: [] };
+    await service.change({ op: "track", track: sprint }, asked);
+    expect((await service.read()).tracks.map((t) => t.id)).toEqual([
+      "production",
+      "personal",
+      "sprint",
+    ]);
+    await service.change({ op: "project-track", projectId: other.id, trackId: "sprint" }, asked);
+    await expect(service.change({ op: "remove-track", trackId: "sprint" }, asked)).rejects.toThrow(
+      /Move them/,
+    );
+    await service.change(
+      { op: "goal", projectId: other.id, stage: "alpha-2", words: "Show it" },
+      asked,
+    );
+    await expect(
+      service.change({ op: "track", track: { ...sprint, last: "alpha-1" } }, asked),
+    ).rejects.toThrow(/before the goal of other-site/);
+    await service.change({ op: "clear-goal", projectId: other.id }, asked);
+    await service.change({ op: "project-track", projectId: other.id, trackId: null }, asked);
+    await service.change({ op: "remove-track", trackId: "sprint" }, asked);
+    await service.change({ op: "stage", stage: "beta", name: "Public beta" }, asked);
+    expect((await service.read()).ladder.stages.find((st) => st.id === "beta")?.name).toBe(
+      "Public beta",
+    );
+    const gate = { id: "extra", name: "Extra", how: "Looked at.", stage: "beta" as const };
+    await service.change({ op: "gate", gate }, asked);
+    expect(service.gatesFor(project.id).map((g) => g.id)).toContain("extra");
+    await service.change({ op: "remove-gate", gateId: "extra" }, asked);
+    expect(service.gatesFor(project.id).map((g) => g.id)).not.toContain("extra");
   });
 
   it("adds a project's own gate and refuses a shared gate's id", async () => {
@@ -158,6 +233,83 @@ describe("the project map's service", () => {
         asked,
       ),
     ).rejects.toThrow(/shared gate/);
+    await service.change(
+      { op: "remove-project-gate", projectId: project.id, gateId: "card-data-off-servers" },
+      asked,
+    );
+    expect(service.gatesFor(project.id).map((g) => g.id)).not.toContain("card-data-off-servers");
+  });
+
+  it("refuses a 61st own gate in words and keeps the map it had", async () => {
+    for (let n = 0; n < 60; n++)
+      await service.change(
+        {
+          op: "project-gate",
+          projectId: other.id,
+          gate: { id: `own-${n}`, name: `Own ${n}`, how: "Looked at.", stage: "alpha-1" },
+        },
+        asked,
+      );
+    await expect(
+      service.change(
+        {
+          op: "project-gate",
+          projectId: other.id,
+          gate: { id: "own-60", name: "Own 60", how: "Looked at.", stage: "alpha-1" },
+        },
+        asked,
+      ),
+    ).rejects.toThrow(/Not saved: project map would not read back/);
+    expect(store.project(other.id).gates).toHaveLength(60);
+  });
+
+  it("never writes over a kept row this build cannot read", async () => {
+    db.prepare(
+      "INSERT OR REPLACE INTO settings (key, value) VALUES ('project-stages:p:proj-other', '{\"gates\":\"x\"}')",
+    ).run();
+    await expect(
+      service.change({ op: "goal", projectId: other.id, stage: "alpha-1", words: "x" }, asked),
+    ).rejects.toThrow(/cannot be read by this build/);
+    expect(
+      (
+        db
+          .prepare("SELECT value FROM settings WHERE key = 'project-stages:p:proj-other'")
+          .get() as { value: string }
+      ).value,
+    ).toBe('{"gates":"x"}');
+    db.prepare("DELETE FROM settings WHERE key = 'project-stages:p:proj-other'").run();
+  });
+
+  it("records through a crewmate's own call, refusing what would not read back before it is saved", async () => {
+    const record = projectGatesHook(
+      { service, projects: { list: () => [project, other] } },
+      { key: "BAP-12", projectId: project.id },
+    );
+    const base = { action: "record" as const, gate: "security-basics", status: "passes" as const };
+    expect(await record({ ...base, evidence: "x".repeat(301), commit: first })).toMatch(
+      /^Not recorded: .*evidence.*at most 300 characters \(you sent 301\)/,
+    );
+    expect(await record({ ...base, evidence: "walked it", commit: "HEAD" })).toMatch(
+      /^Not recorded: .*commit/,
+    );
+    expect(await record({ action: "record", gate: "security-basics" })).toMatch(
+      /^Not recorded: .*status/,
+    );
+    expect(
+      await record({ ...base, project: "no-such", evidence: "walked it", commit: first }),
+    ).toMatch(/There is no project no-such/);
+    expect(await record({ ...base, evidence: "walked it", commit: first.slice(0, 10) })).toBe(
+      "Recorded: barterboo-posters, Security basics: passes.",
+    );
+    const kept = (await service.read(project.id)).projects[0]?.gates.find(
+      (g) => g.gate.id === "security-basics",
+    );
+    expect(kept?.latest).toMatchObject({ task: "BAP-12", commit: first });
+    service.setOn(false);
+    expect(await record({ ...base, evidence: "walked it", commit: first })).toMatch(
+      /off in Settings/,
+    );
+    service.setOn(true);
   });
 
   it("links a task to one gate or one stage, and a decision never overwrites the captain's link", async () => {
@@ -180,6 +332,8 @@ describe("the project map's service", () => {
     await expect(
       service.change({ op: "link", taskId: "BAP-2", gate: "nope" }, asked),
     ).rejects.toThrow(/no gate nope/);
+    await service.change({ op: "unlink", taskId: "BAP-1" }, asked);
+    expect(service.linkOf("BAP-1")).toBeUndefined();
   });
 
   it("keeps the saved data when the setting is turned off, and changes nothing while it is off", async () => {
@@ -187,7 +341,7 @@ describe("the project map's service", () => {
     expect((await service.read()).projects).toEqual([]);
     await expect(result("saved-data-survives", "passes")).rejects.toThrow(/off in Settings/);
     service.setOn(true);
-    expect((await service.read(project.id)).projects[0]?.passing).toBe(3);
+    expect((await service.read(project.id)).projects[0]?.passing).toBe(4);
   });
 
   it("reads the shipped ladder when a saved row is unreadable", async () => {

@@ -5,6 +5,7 @@ import {
   type Ladder,
   latestResult,
   nextStage,
+  type ProjectResultChange,
   type ProjectStages,
   type ProjectStagesChange,
   type ProjectStagesChangeResult,
@@ -18,7 +19,7 @@ import {
   type TaskLink,
   type Track,
 } from "@shared/projectStages";
-import { defaultBranchName, resolveCommit } from "../workspace/changeReading";
+import { resolveCommit, reviewDiffBase } from "../workspace/changeReading";
 import { countCommits } from "../workspace/unmergedWork";
 import type { ProjectStagesStore } from "./store";
 
@@ -40,12 +41,10 @@ export type ProjectStagesDeps = {
   /** A task's project, or nothing for a task this home does not hold. */
   taskProject: (taskId: string) => string | undefined;
   now: () => number;
-  /** The map or a link changed, for the decision filler and readers to catch up. */
-  changed?: () => void;
 };
 
-/** Who asks a change: a link carries its setter, a result its checking task. */
-export type StagesAsker = { setter: "captain" | "firstmate" | "decision"; task?: string };
+/** Who asks a change: a link carries its setter. */
+export type StagesAsker = { setter: "captain" | "firstmate" | "decision" };
 
 export class ProjectStagesService {
   constructor(private readonly deps: ProjectStagesDeps) {}
@@ -56,7 +55,6 @@ export class ProjectStagesService {
 
   setOn(on: boolean): void {
     this.deps.store.setOn(on);
-    this.deps.changed?.();
   }
 
   private trackOf(project: ProjectStages): Track | undefined {
@@ -69,10 +67,47 @@ export class ProjectStagesService {
     return gatesOf(this.deps.store.ladder(), this.trackOf(project), project);
   }
 
-  /** The links of one project's tasks. */
+  /** What the linker asks about: the gates and last stage of a project that has a goal, read with no git run. */
+  linkingFacts(projectId: string): { gates: Gate[]; last: StageId } | undefined {
+    const saved = this.deps.store.project(projectId);
+    if (!saved.goal) return undefined;
+    const track = this.trackOf(saved);
+    return {
+      gates: gatesOf(this.deps.store.ladder(), track, saved),
+      last: track?.last ?? "release",
+    };
+  }
+
+  /** One task's link, by the project the task is in now. */
   linkOf(taskId: string): TaskLink | undefined {
     const projectId = this.deps.taskProject(taskId);
     return projectId ? this.deps.store.links(projectId)[taskId] : undefined;
+  }
+
+  /**
+   * A task moved between projects, as its tags do (`moveIntoProject`): its link
+   * follows it, an aim whole and a gate only where the new project has it.
+   * When the old project is gone and the new one has no map, the old map goes
+   * with its tasks. Answers true when the link was dropped for a gate the new
+   * project lacks, so the decision model may be asked again.
+   */
+  taskMoved(taskId: string, fromProjectId: string, toProjectId: string): boolean {
+    const { store } = this.deps;
+    if (fromProjectId === toProjectId) return false;
+    const old = this.deps.projects.get(fromProjectId);
+    if (!old || old.archivedAt !== null) {
+      const kept = store.project(fromProjectId);
+      const target = store.project(toProjectId);
+      const bare = !target.goal && !target.track && target.gates.length === 0;
+      if (bare && Object.keys(kept.results).length + kept.gates.length > 0)
+        store.setProject(toProjectId, kept);
+    }
+    const { [taskId]: link, ...left } = store.links(fromProjectId);
+    if (!link) return false;
+    store.setLinks(fromProjectId, left);
+    if (link.gate && !this.gatesFor(toProjectId).some((g) => g.id === link.gate)) return true;
+    store.setLinks(toProjectId, { ...store.links(toProjectId), [taskId]: link });
+    return false;
   }
 
   async read(projectId?: string): Promise<ProjectStagesRead> {
@@ -81,15 +116,20 @@ export class ProjectStagesService {
     if (!base.on) return { ...base, projects: [] };
     const known = this.deps.projects.list().filter((p) => p.archivedAt === null);
     const wanted = projectId ? known.filter((p) => p.id === projectId) : known;
-    const projects = await Promise.all(wanted.map((p) => this.view(p.id)));
+    // Commits since cost two git runs a commit, so only a read of one named project counts them.
+    const projects = await Promise.all(wanted.map((p) => this.view(p, projectId !== undefined)));
     return { ...base, projects };
   }
 
-  private async view(projectId: string): Promise<ProjectStagesView> {
+  private async view(
+    project: { id: string; name: string },
+    counting: boolean,
+  ): Promise<ProjectStagesView> {
+    const projectId = project.id;
     const saved = this.deps.store.project(projectId);
     const track = this.trackOf(saved);
     const gates = gatesOf(this.deps.store.ladder(), track, saved);
-    const since = await this.commitsSince(projectId, saved);
+    const since = counting ? await this.commitsSince(projectId, saved) : () => null;
     const stage = stageOf(gates, saved);
     const readings: GateReading[] = gates.map((gate) => {
       const latest = latestResult(saved, gate.id);
@@ -101,45 +141,49 @@ export class ProjectStagesService {
     });
     return {
       projectId,
+      name: project.name,
       goal: saved.goal ?? null,
       track: track ?? null,
       stage,
       next: nextStage(stage, track?.last ?? "release"),
       gates: readings,
       passing: readings.filter((r) => r.latest?.status === "passes").length,
+      ownGates: saved.gates.map((g) => g.id),
+      links: this.deps.store.links(projectId),
     };
   }
 
-  /** How many commits the main line moved past a commit; null when the folder cannot say. */
+  /**
+   * How many commits the main line moved past a commit, measured from where
+   * the project's work goes in (origin's branch when it has one) in the
+   * repository that holds the commit; null when no folder can say.
+   */
   private async commitsSince(
     projectId: string,
     saved: ProjectStages,
   ): Promise<(commit: string) => number | null> {
-    const commits = new Set<string>();
-    for (const list of Object.values(saved.results)) {
-      const last = list.at(-1);
-      if (last) commits.add(last.commit);
-    }
     const counts = new Map<string, number | null>();
-    const dir = this.deps.repoDirs(projectId)[0];
-    if (dir && commits.size > 0) {
-      try {
-        const main = await resolveCommit(dir, `refs/heads/${await defaultBranchName(dir)}`);
-        if (main)
-          for (const commit of commits)
-            counts.set(
-              commit,
-              (await resolveCommit(dir, commit)) ? await countCommits(dir, [main], [commit]) : null,
-            );
-      } catch {
-        // A folder git cannot read says nothing about movement; the result still shows.
+    const dirs = this.deps.repoDirs(projectId);
+    for (const list of Object.values(saved.results)) {
+      const commit = list.at(-1)?.commit;
+      if (!commit || counts.has(commit)) continue;
+      counts.set(commit, null);
+      for (const dir of dirs) {
+        try {
+          if (!(await resolveCommit(dir, commit))) continue;
+          const main = await resolveCommit(dir, await reviewDiffBase(dir));
+          if (main) counts.set(commit, await countCommits(dir, [main], [commit]));
+          break;
+        } catch {
+          // A folder git cannot read says nothing about movement; the result still shows.
+        }
       }
     }
     return (commit) => counts.get(commit) ?? null;
   }
 
   async change(
-    change: ProjectStagesChange,
+    change: ProjectStagesChange | ProjectResultChange,
     asker: StagesAsker,
   ): Promise<ProjectStagesChangeResult> {
     if (!this.deps.store.on())
@@ -147,9 +191,7 @@ export class ProjectStagesService {
         // i18n-exempt: a refusal served to the first mate and the crew
         "Project map is off in Settings, so stages, goals and gate results are not changed. Turn it on first.",
       );
-    const done = await this.apply(change, asker);
-    this.deps.changed?.();
-    return { done };
+    return { done: await this.apply(change, asker) };
   }
 
   private requireProject(projectId: string) {
@@ -175,7 +217,7 @@ export class ProjectStagesService {
   }
 
   private async apply(
-    change: ProjectStagesChange,
+    change: ProjectStagesChange | ProjectResultChange,
     asker: StagesAsker,
   ): Promise<Record<string, unknown>> {
     const { store } = this.deps;
@@ -208,6 +250,7 @@ export class ProjectStagesService {
       }
       case "track": {
         const tracks = store.tracks();
+        this.refuseGoalsBeyond(change.track.id, change.track);
         const replaced = tracks.some((t) => t.id === change.track.id);
         store.setTracks([...tracks.filter((t) => t.id !== change.track.id), change.track]);
         return { op: change.op, track: change.track.name, replaced };
@@ -268,6 +311,15 @@ export class ProjectStagesService {
             );
         }
         const { track: _was, ...rest } = saved;
+        const target = change.trackId
+          ? store.tracks().find((t) => t.id === change.trackId)
+          : undefined;
+        const last = target?.last ?? "release";
+        if (saved.goal && STAGE_IDS.indexOf(saved.goal.stage) > STAGE_IDS.indexOf(last))
+          throw new ProjectStagesRefusal(
+            // i18n-exempt: a refusal served to the first mate
+            `${project.name} heads for ${saved.goal.stage}, past where ${target?.name ?? "the shared ladder"} ends (${last}). Change its goal first.`,
+          );
         store.setProject(project.id, change.trackId ? { ...rest, track: change.trackId } : rest);
         return { op: change.op, project: project.name, track: change.trackId };
       }
@@ -350,13 +402,33 @@ export class ProjectStagesService {
             evidence: change.evidence,
             commit,
             at: this.deps.now(),
-            ...((change.task ?? asker.task) ? { task: (change.task ?? asker.task) as string } : {}),
+            ...(change.task ? { task: change.task } : {}),
           },
         ].slice(-RESULTS_KEPT);
         store.setProject(project.id, { ...saved, results: { ...saved.results, [gate.id]: next } });
         return { op: change.op, project: project.name, gate: gate.name, status: change.status };
       }
     }
+  }
+
+  /** Refuses a track whose last stage lies before the goal of a project that uses it. */
+  private refuseGoalsBeyond(trackId: string, track: Track): void {
+    const { store } = this.deps;
+    const past = store
+      .projectIds()
+      .map((id) => ({ id, saved: store.project(id) }))
+      .filter(
+        ({ saved }) =>
+          saved.track === trackId &&
+          saved.goal &&
+          STAGE_IDS.indexOf(saved.goal.stage) > STAGE_IDS.indexOf(track.last),
+      )
+      .map(({ id, saved }) => `${this.deps.projects.get(id)?.name ?? id} (${saved.goal?.stage})`);
+    if (past.length > 0)
+      throw new ProjectStagesRefusal(
+        // i18n-exempt: a refusal served to the first mate
+        `${track.name} would end at ${track.last}, before the goal of ${past.join(", ")}. Change those goals first.`,
+      );
   }
 
   /** The full commit a result names, read from the project's own repository. */
@@ -373,7 +445,7 @@ export class ProjectStagesService {
     }
     throw new ProjectStagesRefusal(
       // i18n-exempt: a refusal served to the crew
-      `No repository of this project holds the commit ${commit}. Name the commit the check ran on.`,
+      `No repository of this project on the first mate's computer holds the commit ${commit}. Push the branch that holds it, then record again, or name a commit that is there.`,
     );
   }
 }

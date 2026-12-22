@@ -468,6 +468,28 @@ export class SettingsStore {
       .run(key, JSON.stringify(value));
   }
 
+  /**
+   * The rows under one prefix, for a fork feature that keeps its own facts in
+   * the settings table (the project map, docs/project-stages.md), so this
+   * class stays the table's one writer. A row is present or absent apart from
+   * whether it parses: `has` says it exists, `get` its JSON or undefined.
+   */
+  prefixed(prefix: string) {
+    return {
+      has: (key: string) => this.has(prefix + key),
+      get: (key: string) => this.get(prefix + key),
+      set: (key: string, value: unknown) => this.set(prefix + key, value),
+      remove: (key: string) => this.remove(prefix + key),
+      keys: () =>
+        (
+          this.db
+            // i18n-exempt: SQL
+            .prepare("SELECT key FROM settings WHERE key >= ? AND key < ?")
+            .all(prefix, `${prefix}\u{10ffff}`) as { key: string }[]
+        ).map((row) => row.key.slice(prefix.length)),
+    };
+  }
+
   private remove(key: string): void {
     this.projection?.delete(key);
     this.db.prepare("DELETE FROM settings WHERE key = ?").run(key);

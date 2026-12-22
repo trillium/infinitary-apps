@@ -43,6 +43,7 @@ import { seedProject } from "../workspace/seedProject";
 import { coveredNextStep, mergeHold } from "./mergeAuthorization";
 import type { MergeCardWalk } from "./mergeCardSteps";
 import { heldLine } from "./settleCardFacts";
+import { finishStanding } from "./standingMergeCard";
 import { renderWake } from "./wakes";
 
 fakeCrewTimersEachTest();
@@ -268,6 +269,67 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
     at.setChecks("green");
     await at.call({ id: "merge-meter" });
     expect(at.tasks.get(at.taskId)?.delivery?.standingMerge).toBeUndefined();
+  });
+
+  // With autonomy on the card merges the change, so the app's finish may show a card
+  // only for the task's own recorded call, at the version and story it recorded.
+  describe("the app finishing a standing call, autonomy on", () => {
+    const finish = async (
+      at: Awaited<ReturnType<typeof ready>>,
+      walk: MergeCardWalk | undefined,
+    ) => {
+      vi.spyOn(at.supervisor.facts, "taskAutonomy").mockReturnValue(true);
+      at.setChecks("green");
+      if (walk) at.mergeCardSteps.mockResolvedValue(walk);
+      const shows = () => at.cards().filter((entry) => entry.title === "The meter reads true");
+      const before = shows().length;
+      const shown = await finishStanding(
+        {
+          tasks: at.tasks,
+          show: async (taskId, accept) => {
+            const runtime = at.supervisor.tasks.get(taskId);
+            if (!runtime) return false;
+            const steps = await at.mergeCardSteps();
+            const request = accept(steps);
+            if (!request) return false;
+            const outcome = { shown: false };
+            await at.supervisor.crewmateCards.showMergeCard(runtime, steps, request, outcome);
+            return outcome.shown;
+          },
+        },
+        at.taskId,
+      );
+      return { shown, cards: shows().length - before };
+    };
+
+    it("shows the card for the crewmate's own recorded call at its version", async () => {
+      const at = await ready("pending");
+      await at.call({ id: "merge-meter" });
+      // Autonomy merges the card it shows, so only the finish's own answer is read.
+      expect((await finish(at, undefined)).shown).toBe(true);
+    });
+
+    it("shows no card when the crewmate never made the call", async () => {
+      const at = await ready("green");
+      expect(await finish(at, undefined)).toEqual({ shown: false, cards: 0 });
+    });
+
+    it("shows no card at another commit than the call's", async () => {
+      const at = await ready("pending");
+      await at.call({ id: "merge-meter" });
+      const moved = {
+        did: [],
+        ready: { revision: 1, title: "The meter reads true", head: "9".repeat(40) },
+      };
+      expect(await finish(at, moved)).toEqual({ shown: false, cards: 0 });
+    });
+
+    it("shows no card after the story changed", async () => {
+      const at = await ready("pending");
+      await at.call({ id: "merge-meter" });
+      const moved = { did: [], ready: { revision: 2, title: "The meter reads true", head: HEAD } };
+      expect(await finish(at, moved)).toEqual({ shown: false, cards: 0 });
+    });
   });
 
   // The fork's crew-finishes-declared switch, off: today's wake, with no call kept for the app.

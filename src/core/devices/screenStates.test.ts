@@ -295,7 +295,7 @@ describe("the first mate reads each head's build and state", () => {
 
   it("reads the build and changes the window on the first mate's own computer said, which a command-started first mate's window may differ in", async () => {
     const home = firstMate({}, false, {
-      local: { version: "0.8.21", build: { source: true, commit: OLD }, changes: ["window-asks"] },
+      local: { version: null, build: { source: true, commit: OLD }, changes: ["window-asks"] },
     });
     home.screens.shown(connection(), undefined, {
       screen: "window-here",
@@ -304,7 +304,7 @@ describe("the first mate reads each head's build and state", () => {
     });
     const row = (await home.read()).screens.find((one) => one.screen === "window-here");
     expect(row).toMatchObject({
-      build: { said: true, app: "0.8.21", commit: OLD, origin: "source", sameAsHome: false },
+      build: { said: true, commit: OLD, origin: "source", sameAsHome: false },
       asks: false,
     });
     const named = await home.read({ screen: "window-here" });
@@ -380,7 +380,7 @@ describe("the first mate reads each head's build and state", () => {
         asks: true,
       });
     const beside = firstMate({}, false, {
-      local: { version: "0.8.21", build: { commit: OLD }, changes: ["window-asks"] },
+      local: { version: null, build: { commit: OLD }, changes: ["window-asks"] },
     });
     beside.screens.shown({ ...connection(), webPage: true }, undefined, {
       screen: "page-1",
@@ -389,7 +389,7 @@ describe("the first mate reads each head's build and state", () => {
     });
     expect((await beside.read()).screens.find((one) => one.screen === "page-1")).toMatchObject({
       kind: "web page",
-      build: { said: true, app: "0.8.21", commit: OLD, sameAsHome: false },
+      build: { said: true, commit: OLD, sameAsHome: false },
       asks: false,
     });
   });

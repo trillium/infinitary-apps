@@ -74,9 +74,12 @@ function rowBuild(
   const { app, build } = said;
   if (app === null && !build) return { said: false };
   const contract = home.app ?? "";
+  // A hello with a commit but no version (a window beside a command-started first mate) stands no home version in as its contract: only the commit says whether it is the home's build.
   const same =
-    app === null && !build?.commit
-      ? undefined
+    app === null
+      ? build?.commit && home.commit
+        ? build.commit === home.commit
+        : undefined
       : compareBuilds(
           { contract, app: home.app ?? undefined, build: homeIdentity(home) },
           { contract: app ?? contract, app: app ?? undefined, build },

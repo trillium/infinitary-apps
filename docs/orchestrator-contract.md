@@ -318,9 +318,10 @@ Each input the first mate is served opens with one context, and a context carrie
   The recovery stays on each input until one carrying it is read, and its steer is never redelivered as the captain's words.
   `src/core/orchestrator/openWork.ts` reads the owners' saved records and changes nothing.
 - **The short reload.**
-  While Settings → General's Short reload after a condense is on, a complete context, after a fold and in a new conversation, replaces its long sections by an index (`src/core/orchestrator/foldIndex.ts`, FORK-1158): `crew` becomes `crew_index`, the running tasks as key, status and a title cut at 60 characters and the other started tasks as keys by status; `open_cards` becomes `open_cards_index`, each card's id, title and whose turn; `repos` and `project_scopes` become one name and project key each; and `open_asks` becomes `open_asks_index`, every message of the captain's that is unanswered or whose work has not started first with 80 characters of its words, and the rest as a count.
-  Directions, computers, schedules, `firstmate_tasks` and quota stay whole.
-  `delivery` and `recovery` then say the rows are short, that a row is read whole by key with `tasks` or by id with `open_work`, and that no full `open_work` read is needed.
+  While Settings → General's Short reload after a condense is on, a complete context, after a fold and in a new conversation, replaces its long sections by an index (`src/core/orchestrator/foldIndex.ts`, FORK-1158): `crew` becomes `crew_index`, the running tasks as key, status and a title cut at 60 characters and the other started tasks as `key=task_id` by status, since a later `removed` names task ids; `open_cards` becomes `open_cards_index`, each card's id, title and whose turn; and `open_asks` becomes `open_asks_index`, every message of the captain's that is unanswered or whose work has not started first with 80 characters of its words, and the rest as a count.
+  A title is cut before it is marked as a reader's words, so its marks stay whole.
+  `repos`, `project_scopes`, directions, computers, schedules, `firstmate_tasks` and quota stay whole, since no read returns a repository's delivery, autonomy or a scope's words.
+  `delivery` and `recovery` then say the rows are short, that a task is read whole by key with `tasks` and a card or message by id with `open_work`, and that no full `open_work` read is needed.
   The saved view still records every full row as held, so a later context sends a row that changed whole and nothing else.
   The switch is on in every home and saved as its own row only while off; with it off the context is the full text.
 - **The first mate on Claude writes its own fold summary.**

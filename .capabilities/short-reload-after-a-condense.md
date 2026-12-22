@@ -7,7 +7,7 @@
 
 ## What
 
-After a condense, and in a new conversation, the first mate's complete context carries an index of the crew, open cards, repositories, project scopes and open messages instead of every row. Directions, computers, schedules, tasks assigned to the first mate and quota stay whole. A Settings switch, Short reload after a condense, is on by default and saved only while off.
+After a condense, and in a new conversation, the first mate's complete context carries an index of the crew, open cards and open messages instead of every row. Repositories, project scopes, directions, computers, schedules, tasks assigned to the first mate and quota stay whole. A Settings switch, Short reload after a condense, is on by default and saved only while off.
 
 ## Why
 

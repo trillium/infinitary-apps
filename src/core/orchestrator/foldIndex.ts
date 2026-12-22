@@ -1,10 +1,11 @@
 import type { Card } from "@shared/cards";
 import { cutText } from "@shared/textCut";
-import { seatWords } from "../axi/appToolWords";
+import { seatTool, seatWords } from "../axi/appToolWords";
 import { TaskService } from "../tasks/taskService";
 import type { AskEnding } from "./askEnding";
 import type { FirstmateAgentOptions } from "./firstmateAgentOptions";
 import { asksInTurn, IN_TURN } from "./openWork";
+import { servedTaskTitle } from "./readerData";
 
 /**
  * The short reload (FORK-1158, fix 1): a complete context after a condense or
@@ -12,17 +13,22 @@ import { asksInTurn, IN_TURN } from "./openWork";
  * their rows. The saved view still records every row as held
  * (`ContextDelivery.render` is untouched), so a later input sends a changed
  * row whole and only that row. Fork-owned: upstream's `forTurn` calls
- * `foldIndexPayload` once and nothing else of it lives there.
+ * `shortReloadPayload` once and nothing else of it lives there.
  */
 
-/** `DELIVERY_COMPLETE` for a context whose long sections are indexes. */
-export const DELIVERY_COMPLETE_INDEX =
-  "complete: every saved section as it stands now, with the crew, open cards, repositories, project scopes and open messages as short indexes; a section not listed is empty. Index rows are short: read one whole by its key with tasks or by its id with open_work. A later context with delivery changes carries only what changed since the last context you read, and a changed row arrives whole: a section or row not listed there is unchanged; changed rows replace the earlier row with the same id; removed names ids no longer current; removed_sections names sections now empty.";
+/** `DELIVERY_COMPLETE` for a context whose crew, open cards and open messages are indexes. */
+export function deliveryCompleteIndex(): string {
+  // i18n-exempt: served only to the first mate's model
+  return `complete: every saved section as it stands now, with the crew, open cards and open messages as short indexes; a section not listed is empty. Index rows are short: read a task whole by its key with ${seatTool("tasks")}, a card or message whole by its id with ${seatTool("open_work")}. A later context with delivery changes carries only what changed since the last context you read, and a changed row arrives whole: a section or row not listed there is unchanged; changed rows replace the earlier row with the same id; removed names ids no longer current; removed_sections names sections now empty.`;
+}
 
 /** `FOLD_RECOVERY` for the same index: nothing needs a full open_work read. */
-export const FOLD_RECOVERY_INDEX =
+export function foldRecoveryIndex(): string {
   // i18n-exempt: served only to the first mate's model
-  "Your conversation was just folded into a summary, so this context is complete again, with the crew, open cards and the captain's open messages as short indexes. The unanswered and not-started messages are listed first with their words. Read a row whole by its key with tasks or open_work, only for the rows you act on; no full open_work read is needed. Carry on from these, not from the summary alone. Reading reopens nothing and grants no permission.";
+  return seatWords(
+    `Your conversation was just folded into a summary, so this context is complete again, with the crew, open cards and the captain's open messages as short indexes. The unanswered and not-started messages are listed first with their words. Read a row whole by its key with ${seatTool("tasks")} or ${seatTool("open_work")}, only for the rows you act on; no full open_work read is needed. Carry on from these, not from the summary alone. Reading reopens nothing and grants no permission.`,
+  );
+}
 
 /** A running task's title is cut here; the whole row is one read by key. */
 export const FOLD_TITLE_CHARS = 60;
@@ -30,14 +36,7 @@ export const FOLD_TITLE_CHARS = 60;
 export const FOLD_ASK_WORDS = 80;
 
 /** The sections the index replaces; every other section stays whole. */
-const REPLACED = [
-  "crew",
-  "open_cards",
-  "repos",
-  "project_scopes",
-  "open_asks",
-  "open_asks_note",
-] as const;
+const REPLACED = ["crew", "open_cards", "open_asks", "open_asks_note"] as const;
 
 export type FoldAsk = {
   id: string;
@@ -62,6 +61,12 @@ function cut(text: string, chars: number): string {
   return line.length <= chars ? line : `${cutText(line, chars).trimEnd()}…`;
 }
 
+/** A title already cut and then marked as its reader wrote it, as the full rows serve it. */
+export type FoldTitles = {
+  task(taskId: string): string | undefined;
+  card(cardId: string): string | undefined;
+};
+
 /**
  * Replaces the long sections of a complete context payload by their index.
  * `asks` is every open message of the captain, not only the few the full
@@ -70,6 +75,7 @@ function cut(text: string, chars: number): string {
 export function foldIndexPayload(
   payload: Record<string, unknown>,
   asks: readonly FoldAsk[],
+  titles: FoldTitles,
 ): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const [name, value] of Object.entries(payload)) {
@@ -80,16 +86,24 @@ export function foldIndexPayload(
     const running: Row[] = [];
     const others: Record<string, string[]> = {};
     for (const row of crew) {
-      const key = String(row.key ?? row.task_id ?? "");
+      const id = String(row.task_id ?? "");
+      const key = String(row.key ?? id);
       const status = String(row.status ?? "");
       if (status === "running") {
-        running.push({ key, status, title: cut(String(row.title ?? ""), FOLD_TITLE_CHARS) });
+        running.push({
+          key,
+          task_id: id,
+          status,
+          title: titles.task(id) ?? cut(String(row.title ?? ""), FOLD_TITLE_CHARS),
+        });
       } else {
-        others[status] = [...(others[status] ?? []), key];
+        // The id beside the key: a later `removed` names a closed task by id.
+        others[status] = [...(others[status] ?? []), key === id ? id : `${key}=${id}`];
       }
     }
     out.crew_index = {
-      note: "Started tasks as the app holds them now. Running tasks are rows; the others are keys by status. Each row is short: read one whole by key with tasks. Not repeated until a row changes; a changed row then arrives whole.",
+      // i18n-exempt: served only to the first mate's model
+      note: `Started tasks as the app holds them now. Running tasks are rows; the others are key=task_id by status, and a later removed names task ids. Read one whole by key with ${seatTool("tasks")}. A changed row then arrives whole.`,
       running,
       ...(Object.keys(others).length > 0
         ? {
@@ -104,32 +118,12 @@ export function foldIndexPayload(
   if (cards.length > 0) {
     out.open_cards_index = {
       // i18n-exempt: served only to the first mate's model
-      note: "Open cards, one short row each: card id, title, whose turn. Read one whole by id with open_work card. A changed row then arrives whole.",
+      note: `Open cards, one short row each: card id, title, whose turn. Read one whole by id with ${seatTool("open_work")} card. A changed row then arrives whole.`,
       cards: cards.map((row) => ({
         card_id: row.card_id,
-        title: cardTitle(String(row.line ?? "")),
+        title: titles.card(String(row.card_id)) ?? "",
         // i18n-exempt: served only to the first mate's model
         waits_on: row.waits_on ?? "no answer owed",
-      })),
-    };
-  }
-  const repos = rowsOf(payload.repos);
-  if (repos.length > 0) {
-    out.repos_index = {
-      // i18n-exempt: served only to the first mate's model
-      note: "Repositories, one name and project key each. Read a repository's setup, delivery and path with tasks or its repo_id when a message needs them.",
-      repos: repos.map((row) => ({ name: row.name, repo_id: row.repo_id, project: row.project })),
-    };
-  }
-  const scopes = (payload.project_scopes as { projects?: Row[] } | undefined)?.projects;
-  if (scopes && scopes.length > 0) {
-    out.project_scopes_index = {
-      // i18n-exempt: served only to the first mate's model
-      note: "Project scopes: one name and project key each, to choose where new work goes. A scope's words are read whole when a project changes.",
-      projects: scopes.map((row) => ({
-        name: row.name,
-        project: row.project,
-        repo_id: row.repo_id,
       })),
     };
   }
@@ -138,18 +132,12 @@ export function foldIndexPayload(
     const rest = asks.length - first.length;
     out.open_asks_index = {
       // i18n-exempt: served only to the first mate's model
-      note: "The captain's messages not yet ended. Unanswered and not-started ones come first, with 80 characters of their words; the rest are only a count. open_work with index reads every row, and open_work ask reads one whole.",
+      note: `The captain's messages not yet ended. Unanswered and not-started ones come first, with 80 characters of their words; the rest are only a count. ${seatTool("open_work")} with index reads every row, and ${seatTool("open_work")} ask reads one whole.`,
       first: first.map((ask) => ({ ask_id: ask.id, state: ask.state, words: ask.words })),
       ...(rest > 0 ? { others: rest } : {}),
     };
   }
   return out;
-}
-
-/** The title inside a card's context line (`openCardContextLine`), reader-data marks kept. */
-function cardTitle(line: string): string {
-  const quoted = /^open card \S+ \([^)]*\) "(.*?)"(?::|\s\[actions:|$)/s.exec(line);
-  return cut(quoted?.[1] ?? line, FOLD_TITLE_CHARS * 2);
 }
 
 type AskHost = {
@@ -221,8 +209,10 @@ export function foldAsks(host: AskHost, stage: readonly Card[]): FoldAsk[] {
 
 /**
  * What `FirstmateContext.forTurn` calls for a complete context: the payload
- * unchanged while the switch is off, else its index. The asks are read in the
- * same projection as the sections they sit beside.
+ * unchanged while the switch is off or the asks cannot be read (as
+ * `openAskRows` serves none then, the full payload is the safe one), else its
+ * index. Titles are cut before they are marked, so a reader's mark never
+ * breaks.
  */
 export function shortReloadPayload(
   options: Pick<FirstmateAgentOptions, "settings" | "supervisor" | "tasks">,
@@ -230,16 +220,44 @@ export function shortReloadPayload(
   recovering: boolean,
 ): Record<string, unknown> {
   if (options.settings.getShortReload?.().enabled === false) return payload;
-  const asks = options.tasks.readProjection(() =>
-    foldAsks(
-      { ending: options.supervisor.askEnding, tasks: options.tasks },
-      options.supervisor.cards.taskSnapshot(),
-    ),
-  );
-  // `delivery` and `recovery` sit before the payload in the block, so these override them in place.
-  return {
-    delivery: DELIVERY_COMPLETE_INDEX,
-    ...(recovering ? { recovery: seatWords(FOLD_RECOVERY_INDEX) } : {}),
-    ...foldIndexPayload(payload, asks),
-  };
+  try {
+    const stage = options.supervisor.cards.taskSnapshot();
+    const cardsById = new Map(stage.map((card) => [card.id, card]));
+    const titles: FoldTitles = {
+      task: (id) => {
+        const record = options.tasks.get(id);
+        return record
+          ? servedTaskTitle(
+              { id, title: cut(record.title, FOLD_TITLE_CHARS) },
+              options.tasks.graph,
+              "line",
+            )
+          : undefined;
+      },
+      card: (id) => {
+        const card = cardsById.get(id);
+        return card
+          ? options.supervisor.cards.threads.servedCardLine(
+              card,
+              cut(card.title, FOLD_TITLE_CHARS * 2),
+            )
+          : undefined;
+      },
+    };
+    const asks = options.tasks.readProjection(() =>
+      foldAsks({ ending: options.supervisor.askEnding, tasks: options.tasks }, stage),
+    );
+    // `delivery` and `recovery` sit before the payload in the block, so these override them in place.
+    return {
+      delivery: deliveryCompleteIndex(),
+      ...(recovering ? { recovery: foldRecoveryIndex() } : {}),
+      ...foldIndexPayload(payload, asks, titles),
+    };
+  } catch (caught) {
+    console.warn(
+      "[firstmate] the short reload could not be built; serving the full state:",
+      caught,
+    );
+    return payload;
+  }
 }

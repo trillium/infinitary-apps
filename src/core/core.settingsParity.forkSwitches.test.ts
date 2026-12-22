@@ -107,7 +107,7 @@ describe("the fork's on-by-default switches, turned by the first mate through th
   // a crewmate declared.
   it("reads the app finishing declared requests on, and turns it off and on as its Settings switch does", async () => {
     const line = async () =>
-      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
         (each: { action: string }) => each.action === "crew-finishes-declared",
       ).current;
     const was = await appearance();

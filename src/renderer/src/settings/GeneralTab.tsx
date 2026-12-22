@@ -22,6 +22,7 @@ import { BuildContentsRow } from "./BuildContentsRow";
 import { CardLinksSection } from "./CardLinksSection";
 import { ClaudePolicySection } from "./ClaudePolicySection";
 import { CrewActionsRow } from "./CrewActionsRow";
+import { CrewFinishesDeclaredRow } from "./CrewFinishesDeclaredRow";
 import { purgedTasksText, YOUR_PANELS_WORDS } from "./generalWords";
 import { HomeUpdateRow } from "./HomeUpdateRow";
 import { HooksRow } from "./HooksRow";
@@ -731,6 +732,7 @@ export function GeneralTab() {
       {/* Open card links, under Sharing (docs/card-links.md, "Open links"). */}
       <CardLinksSection />
       <LocalSeatSection />
+      <CrewFinishesDeclaredRow />
       <div style={{ marginTop: SECTION_GAP, display: "grid", gap: ROW_GAP }}>
         {/* On a computer that controls another, the first mate's computer's update
             leads, and this computer only follows its version (INF-14651's plan). */}

@@ -172,8 +172,6 @@ export function AppearanceTab() {
   const setCrewLabels = useShellStore((s) => s.setCrewLabels);
   const choiceLeavesAtOnce = useShellStore((s) => s.choiceLeavesAtOnce);
   const setChoiceLeavesAtOnce = useShellStore((s) => s.setChoiceLeavesAtOnce);
-  const crewFinishesDeclared = useShellStore((s) => s.crewFinishesDeclared);
-  const setCrewFinishesDeclared = useShellStore((s) => s.setCrewFinishesDeclared);
   const sendOpensConversation = useShellStore((s) => s.sendOpensConversation);
   const setSendOpensConversation = useShellStore((s) => s.setSendOpensConversation);
   const crewGrouping = useShellStore((s) => s.crewGrouping);
@@ -371,19 +369,6 @@ export function AppearanceTab() {
               checked={choiceLeavesAtOnce}
               aria-label={m.settingsAppearanceChoiceLeavesAtOnce()}
               onChange={setChoiceLeavesAtOnce}
-            />
-          }
-        />
-        <SettingRow
-          id="crew-finishes-declared"
-          error={errorFor("crewFinishesDeclared")}
-          title={m.settingsAppearanceCrewFinishesDeclared()}
-          description={m.settingsAppearanceCrewFinishesDeclaredDescription()}
-          control={
-            <Switch
-              checked={crewFinishesDeclared}
-              aria-label={m.settingsAppearanceCrewFinishesDeclared()}
-              onChange={setCrewFinishesDeclared}
             />
           }
         />

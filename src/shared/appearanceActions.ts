@@ -159,7 +159,7 @@ export const appearanceLines = {
   },
   "crew-finishes-declared": {
     fields: ["crewFinishesDeclared"],
-    area: "appearance",
+    area: "general",
     tier: "asked",
     change: "inf:settings:appearance:set",
     current: "inf:settings:appearance:get",

@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "crewmates",
       "title": "A merge card and a review start as soon as the crewmate has asked for them",
-      "body": "When a crewmate asks for its merge card while checks are still running, the card now appears by itself once they pass, with no extra round trip. When a careful change's crewmate says its work is ready, its review starts at once instead of waiting for the first mate to start it. A new Appearance switch, on by default, turns both off.",
+      "body": "When a crewmate asks for its merge card while checks are still running, the card now appears by itself once they pass, with no extra round trip. When a careful change's crewmate says its work is ready, its review starts at once instead of waiting for the first mate to start it. A new General switch, on by default, turns both off.",
       "noPicture": "This changes when a merge card appears and when a review starts, not how any view looks.",
       "docsSite": ["settings"],
       "provenance": { "origin": "change" }

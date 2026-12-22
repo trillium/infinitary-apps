@@ -331,11 +331,6 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   {
     section: "appearance",
-    item: "crew-finishes-declared",
-    title: m.settingsAppearanceCrewFinishesDeclared,
-  },
-  {
-    section: "appearance",
     item: "send-opens-conversation",
     title: m.settingsAppearanceSendOpensConversation,
   },
@@ -348,6 +343,11 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "build-contents",
     title: m.settingsBuildContentsTitle,
     drawnOn: "contents",
+  },
+  {
+    section: "general",
+    item: "crew-finishes-declared",
+    title: m.settingsAppearanceCrewFinishesDeclared,
   },
   // A computer that controls the home draws it too, but only once that home's build has the switch.
   {

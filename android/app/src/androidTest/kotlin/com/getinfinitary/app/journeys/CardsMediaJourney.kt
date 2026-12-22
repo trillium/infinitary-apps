@@ -35,8 +35,8 @@ import kotlin.math.min
  * again and a swipe down while fitted closes it; a proof log opens in the log reader with its text drawn; the body's
  * Play plays a recording to its end and Play again plays it once more; a clip plays in the strip under the body only on
  * its Listen press, holds on Pause and pauses when the app leaves; the speaker reads the card aloud in a strip that steps
- * with a stand-in speech clock, jumps to a tapped body line, goes back and forward, pauses, changes speed and stops, a
- * clip and a reading taking the sound in turn, Ctrl+Alt+S starting and stopping it and Read cards aloud turned off
+ * with a stand-in speech clock, jumps to a tapped body line, goes back and forward, pauses, changes speed, pauses when
+ * the app leaves and stops, a clip and a reading taking the sound in turn, Ctrl+Alt+S starting and stopping it and Read cards aloud turned off
  * ending it and taking the speaker away; a reply turns the card over to its thread on the back, where the first mate's
  * answer joins it, a thread message and the message box's reply each read aloud from their own speaker, and an answer
  * that lands while the face shows neither moves nor turns the card;
@@ -201,7 +201,8 @@ class CardsMediaJourney : Journey() {
     /**
      * The iPhone's `verifyCardReading` ("Reading a card aloud", docs/android.md): the speaker reads the shown card in a
      * strip with its line count, which steps with the stand-in clock, jumps to a tapped body line, goes back and forward,
-     * pauses, changes speed and stops; a clip and a reading take the sound in turn, one stopping the other.
+     * pauses, changes speed, pauses when the app leaves and stops; a clip and a reading take the sound in turn, one
+     * stopping the other.
      */
     private fun readTheCardAloud() {
         assertFalse("Nothing reads before the press\n${dump()}", exists(reading()))
@@ -237,6 +238,12 @@ class CardsMediaJourney : Journey() {
         readingToggleReads(PAUSE, "Play goes on")
         eventually("The speech clock ends the line and the reading moves on by itself", READ_START_MS) { readingCount().startsWith("Line 3 of ") }
         picture("card-reading")
+        // Leaving the app pauses the reading, as it pauses a clip, and it waits paused on the card when the app comes back.
+        device.pressHome()
+        waitForStop()
+        bringBack()
+        reveal("the reading strip after coming back", reading())
+        readingToggleReads(PLAY, "Leaving the app paused the reading")
         // A sound clip takes the sound back and stops the reading.
         reveal("the clip's Listen button", By.text(LISTEN), By.desc(LISTEN)).click()
         reveal("the sound strip's toggle", soundToggle(), timeout = PLAYER_MS)

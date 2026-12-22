@@ -335,7 +335,8 @@ class PhoneSpeech(context: Context) : CardSpeech {
 
     /**
      * The best installed voice on the phone for the card's language, then the phone's; the engine's own pick with none.
-     * False when the voice it ends on needs the network, which would send the card's words off the phone.
+     * False when the voice it ends on needs the network, which would send the card's words off the phone, or when the
+     * engine names no voice, whose network use it cannot tell.
      */
     private fun voice(engine: TextToSpeech, language: String?): Boolean {
         val key = language.orEmpty()
@@ -346,7 +347,7 @@ class PhoneSpeech(context: Context) : CardSpeech {
             local.firstOrNull { it.name == id }.also { picked[key] = it }
         }
         if (voice != null) engine.voice = voice else engine.language = Locale.getDefault()
-        return runCatching { engine.voice?.isNetworkConnectionRequired != true }.getOrDefault(false)
+        return runCatching { engine.voice?.isNetworkConnectionRequired == false }.getOrDefault(false)
     }
 
     /** A line longer than the engine takes at once, cut at spaces into pieces it takes, said one after another. */

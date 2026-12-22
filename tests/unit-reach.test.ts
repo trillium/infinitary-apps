@@ -480,6 +480,12 @@ describe("local direct unit reach", () => {
       "src/core/tasks/taskLinkWrites.ts",
       "src/core/orchestrator/starts.queued.test.ts",
     ],
+    // It drives a run's claims through `LoadLine.forTask`, reaching the claim owner only through the line.
+    [
+      "src/core/placed/loadLine.ts",
+      "src/core/placed/loadClaims.ts",
+      "src/core/placed/loadLineWsl.test.ts",
+    ],
     // The supervisor split keeps the restart recovery test, which drives it through the placed home.
     [
       "src/core/orchestrator/crewSupervisor.ts",
@@ -1435,6 +1441,27 @@ describe("local direct unit reach", () => {
     expect(selectLinuxReach(reads, root).run).toEqual(
       expect.arrayContaining(constantReads.map(([reader]) => reader)),
     );
+  });
+
+  // INF-16142's fix 3: the intake replay seat copies the intake scripts by name, and
+  // 8ff792c6d9 made owed-items.mjs import outside.mjs, which the seat left out, while its
+  // branch check never selected the replay test. The changed lists are that commit's own
+  // intake script, and the seat's deepest module: draft-check.mjs imports triage-mark.mjs,
+  // which imports intake-labels.mjs.
+  it.each([
+    ["scripts/intake/owed-items.mjs"],
+    ["scripts/intake-labels.mjs"],
+    ["scripts/intake/removed-by-this-change.mjs"],
+  ])("selects the intake replay test for %s, a module the replay seat copies", (changed) => {
+    expect(directUnitReach([changed], ["tests/intake-replay-set.test.ts"], root)).toEqual([
+      "tests/intake-replay-set.test.ts",
+    ]);
+  });
+
+  it("leaves the intake replay test for a script outside the replay seat", () => {
+    expect(
+      directUnitReach(["scripts/release-notes.ts"], ["tests/intake-replay-set.test.ts"], root),
+    ).toEqual([]);
   });
 
   it("leaves edited tests to their three rounds rather than adding a fourth", () => {

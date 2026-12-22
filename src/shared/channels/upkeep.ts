@@ -17,6 +17,8 @@ import {
 } from "../update";
 import { type ChannelDeclaration, okSchema } from "./common";
 
+const homeLoginSchema = z.strictObject({ startAtLogin: z.boolean(), platform: z.string() });
+
 /** Decisions and their keys, the app's own updates, release notes, presence and retention. */
 export const upkeepChannels = {
   // Decision models (S7b, design section 5.3). Four channels, and the
@@ -212,6 +214,20 @@ export const upkeepChannels = {
     surface: "host",
     request: z.tuple([]),
     response: buildContentsSchema.nullable(),
+  },
+  "inf:home-login:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: homeLoginSchema,
+  },
+  "inf:home-login:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: homeLoginSchema,
   },
   "inf:presence:get": {
     effect: "read",

@@ -138,6 +138,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "The captain's own line in a task's Crewmate tab; conversation, not an app setting",
   ],
+  "inf:task:switch-effort": [
+    "consent",
+    "The captain's own Change now or Keep on a task record; the first mate names an effort with update_task",
+  ],
   "inf:auth:prompt-reply": ["credential", "Sign-in interaction"],
   "inf:accounts:custom:connect": ["credential", "Sign-in preparation"],
   "inf:accounts:custom:prepare": ["credential", "Sign-in preparation"],
@@ -626,6 +630,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "inf:devices:show-first-mate": [
     "window",
     `Which first mate the window on this ${COMPUTER.one} shows; the first mate's tools do not reach that window`,
+  ],
+  "inf:devices:confirm-move": [
+    "credential",
+    "The approving computer signs for one move of Secrets only after its own fresh confirmation",
   ],
   "inf:devices:reach-at": [
     "window",

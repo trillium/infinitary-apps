@@ -215,7 +215,7 @@ import type {
 } from "./repos";
 import type { ResetAnswer, ResetScope } from "./reset";
 import type { ComputerResourcesView } from "./resources";
-import type { RunbookFiles, RunbookView } from "./runbooks";
+import type { RunbookView } from "./runbooks";
 import type { KeptOutsideData, OutsideDataDeleted } from "./savedOutsideData";
 import type { SavedResetResult, UseSavedResetOptions } from "./savedResets";
 import type { ScreenShow, ScreenShown } from "./screens";
@@ -469,6 +469,15 @@ export type FirstmateApi = {
     ) => Promise<{ ok: true; text: string } | { ok: false; text: string }>;
     /** What the record's model menu lists: each level's app pick and placed models, with why one cannot take it. */
     switchOptions: (taskId: string) => Promise<SwitchOptions>;
+    /**
+     * The record's footer for a change of effort waiting for a running turn
+     * to end: "now" for Change now, which ends that turn and carries the work
+     * on at the new effort, or null for Keep.
+     */
+    switchEffort: (
+      taskId: string,
+      to: "now" | null,
+    ) => Promise<{ ok: true; text: string } | { ok: false; text: string }>;
   };
   automation: {
     list: () => Promise<AutomationList>;
@@ -1133,8 +1142,13 @@ export type FirstmateApi = {
     getCursorlessCheatsheet: () => Promise<CheatsheetSettings>;
     setCursorlessCheatsheet: (setting: CheatsheetSettings) => Promise<CheatsheetSettings>;
     getRunbooks: () => Promise<RunbookView[]>;
-    /** A runbook's files for the viewer, read-only (docs/runbooks.md, "Viewing a runbook"). */
-    readRunbook: (id: string) => Promise<RunbookFiles>;
+    /** A runbook's file names, read-only (docs/runbooks.md, "Viewing a runbook"). */
+    runbookFiles: (id?: string) => Promise<string[]>;
+    readRunbook: (
+      id: string | undefined,
+      file: string,
+      offset: number,
+    ) => Promise<InvokeResponse<"inf:runbooks:read">>;
     openRunbooksFolder: () => Promise<{ ok: true }>;
     viewRunbook: (id: string) => Promise<{ ok: true }>;
     setRunbook: (id: string, enabled: boolean) => Promise<RunbookView[]>;
@@ -1347,6 +1361,8 @@ export type FirstmateApi = {
   };
   presence: {
     get: () => Promise<PresenceSettings>;
+    homeLogin: () => Promise<InvokeResponse<"inf:home-login:get">>;
+    setHomeLogin: (enabled: boolean) => Promise<InvokeResponse<"inf:home-login:set">>;
     set: (settings: PresenceSettings) => Promise<PresenceSettings>;
   };
   retention: {

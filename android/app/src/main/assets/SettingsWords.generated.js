@@ -26164,6 +26164,8 @@ ${events}` : prompt;
        * change), so Settings → General offers that row (docs/reset.md).
        */
       homeResets: literal(true).optional(),
+      /** Login, panel recovery and runbook files on the first mate's computer. */
+      homeSettings: literal(true).optional(),
       /**
        * The first mate's computer holds the switch Your words act like your
        * clicks (`inf:settings:words-act:*`, the `words-act-switch` contract
@@ -26281,6 +26283,8 @@ ${events}` : prompt;
        * waits for an update there (docs/view.md, "A first mate on an older version").
        */
       devicesNeedUpdateThere: literal(true).optional(),
+      /** The home lists `move-from-a-view`: this window can offer the move, copy and keep-one controls. */
+      moveFromView: literal(true).optional(),
       /**
        * This computer dials the first mate at addresses it keeps, rather than
        * only through that computer's own SSH, so while it is out of reach
@@ -27108,7 +27112,11 @@ ${events}` : prompt;
      * (`leftBehindSchema`), so the computer's list says when it is cleared.
      */
     keptInFile: literal(true).optional(),
-    /** The keeps a merged or answered close left running, which the home records (`KeptJobs`). */
+    /**
+     * The keeps a close left running, which the home records (`KeptJobs`):
+     * a merged or answered close's, or a still-open task's, as after a move
+     * off that computer.
+     */
     kept: array(taskKeepSchema.omit({ cwd: true, at: true })).optional(),
     /** How each keep's remove went at a discard, cancel or failure close, after the stops. */
     removed: array(stopOutcomeSchema).optional(),
@@ -27122,7 +27130,8 @@ ${events}` : prompt;
       startedAt: number().int().nonnegative().optional(),
       /**
        * What the close does with the task's keeps (`kept-jobs.md`): a merged or
-       * answered close keeps them running, any other runs their removes.
+       * answered close, or one of a task still open, as after a move off that
+       * computer, keeps them running; any other runs their removes.
        * Absent, as from a home without the change, they are removed.
        */
       keeps: _enum(["keep", "remove"]).optional()

@@ -63,7 +63,6 @@ export function plainSettingsChannels(
   const personalOff = () => services.policy?.current().effective.disablePersonalResources === true;
   return {
     "inf:settings:runbooks:get": () => services.runbooks.list(),
-    "inf:settings:runbooks:files": (id: string) => services.runbooks.files(id),
     "inf:settings:runbooks:copy": (id: string, copyId: string, name: string) =>
       services.runbooks.copy(id, copyId, name),
     "inf:settings:runbooks:set": (id: string, enabled: boolean) =>

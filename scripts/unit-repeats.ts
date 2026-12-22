@@ -4,7 +4,15 @@ import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { changedPaths, PROBE_FILES } from "./affected-probes.ts";
-import { ownHoldPayload, passHold, takeHeavyRunPlace, thisRun, unitRepeatsNeeds } from "./heavy-run-place.ts";
+import {
+  mayAskLine,
+  oneRunMostMib,
+  ownHoldPayload,
+  passHold,
+  takeHeavyRunPlace,
+  thisRun,
+  unitRepeatsNeeds,
+} from "./heavy-run-place.ts";
 import { MAC_UNIT_FILES } from "./mac-unit-tests.ts";
 import { prRuns } from "./pr-paths.ts";
 import { workingTree } from "./rebase-recheck.ts";
@@ -18,6 +26,7 @@ import {
 import { unitFiles, VITEST_FILE } from "./unit-files.ts";
 import { directUnitReach } from "./unit-reach.ts";
 import { PNPM_LOCKFILE } from "./unit-reach-links.ts";
+import { windowsOnlyTests } from "./windows-paths.ts";
 import {
   narrowToPass,
   type RecordedPass,
@@ -45,6 +54,8 @@ import {
  *     version's selection has that part, as its `run` output)
  *   node scripts/unit-repeats.ts --reach [--base <ref>] --later-parts   (the code checks job: the parts past
  *     REACH_PARTS_AT_ONCE, as the job matrix that runs them)
+ *   node scripts/unit-repeats.ts --reach [--base <ref>] --windows   (the journeys list job: the selected files
+ *     windows.yml's tests job runs, as its `tests` output, for the branch check's Windows job)
  *
  * The existing changed-path reader owns selection. Fresh rounds stop at the
  * first failure or interruption, without retries. An unreadable base fails.
@@ -97,7 +108,13 @@ export function selectLocalUnits(
  */
 export const REACH_PROJECTS = ["pure", "unit", "unit-isolated", "integration", "browser"];
 
-export type LinuxReach = { run: string[]; elsewhere: { file: string; where: string }[] };
+/**
+ * `windows` holds the selected files windows.yml's tests job runs (scripts/windows-paths.ts windowsOnlyTests). They
+ * stay in `run` too, for any case they hold that runs anywhere, but their Windows cases skip on Linux, so the branch
+ * check also runs them through that job on Windows: bf9c0f3b05 broke readPolicy.registry.integration.test.ts, whose
+ * branch check passed with every Windows case skipped, and held a batch (INF-16142's fix 3).
+ */
+export type LinuxReach = { run: string[]; elsewhere: { file: string; where: string }[]; windows: string[] };
 
 export function selectLinuxReach(
   changed: readonly string[],
@@ -110,10 +127,12 @@ export function selectLinuxReach(
   // This list leaves out a rename's old path, which that step reads too, so
   // at worst a browser file runs in both steps, and never in neither.
   const browserStep = prRuns(changed).browser;
-  const reach: LinuxReach = { run: [], elsewhere: [] };
+  const reach: LinuxReach = { run: [], elsewhere: [], windows: [] };
+  const windowsOnly = new Set(windowsOnlyTests(root));
   const edited = new Set(selectRepeats(changed, (file) => existsSync(join(root, file))).repeat);
   const readers = directUnitReach(changed, unitFiles(root), root, lockfilePatch);
   for (const file of [...new Set([...edited, ...readers])].toSorted()) {
+    if (windowsOnly.has(file)) reach.windows.push(file);
     // Linux runs every file, a Mac-listed one's portable cases included
     // (scripts/mac-unit-tests.ts), so an edited one runs here too: #1420's
     // edited tests/run-temp-root.test.ts is Mac-listed and failed on Linux.
@@ -450,10 +469,14 @@ export function runLocalUnits(
   return runRepetitions(selection.repeat, shard, run, report, workers);
 }
 
-/** The one place every local round of `runLocalUnits` runs in, sized to its widest round. */
-export function localRunNeeds(selection: LocalSelection, workers?: number): ReturnType<typeof unitRepeatsNeeds> {
+/** The one place every local round of `runLocalUnits` runs in, sized to its widest round, within `mostMib`. */
+export function localRunNeeds(
+  selection: LocalSelection,
+  workers?: number,
+  mostMib?: number,
+): ReturnType<typeof unitRepeatsNeeds> {
   const gates = selection.once.filter((file) => SELECTOR_GATES.includes(file)).length;
-  return unitRepeatsNeeds(Math.max(selection.repeat.length, gates, selection.once.length - gates), workers);
+  return unitRepeatsNeeds(Math.max(selection.repeat.length, gates, selection.once.length - gates), workers, mostMib);
 }
 
 /**
@@ -578,7 +601,16 @@ async function main(): Promise<void> {
       )
     : "";
   if (args.includes("--reach")) {
-    const { run, elsewhere } = selectLinuxReach(changed, ROOT, lockfilePatch);
+    const { run, elsewhere, windows } = selectLinuxReach(changed, ROOT, lockfilePatch);
+    if (args.includes("--windows")) {
+      console.log(
+        windows.length > 0
+          ? `The change reaches ${windows.length} Windows-only test file${windows.length === 1 ? "" : "s"}, which run on Windows beside this check: ${windows.join(" ")}`
+          : "The change reaches no Windows-only test file.",
+      );
+      if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `tests=${windows.join(" ")}\n`);
+      return;
+    }
     const timings = reachTimings();
     const parts = reachParts(run, timings);
     const seconds = (files: readonly string[]) =>
@@ -627,6 +659,12 @@ async function main(): Promise<void> {
         "Test files this round leaves to another run:",
         ...elsewhere.map(({ file, where }) => `- \`${file}\` (${where})`),
       );
+    if (windows.length > 0)
+      lines.push(
+        "",
+        "Windows-only test files, whose Windows cases skip here and run in the branch check's Windows job:",
+        ...windows.map((file) => `- \`${file}\``),
+      );
     if (parts.length > 1)
       lines.push(
         "",
@@ -674,7 +712,11 @@ async function main(): Promise<void> {
   const requestedWorkers = workers !== undefined ? Number(workers) : undefined;
   if (requestedWorkers !== undefined && (!Number.isInteger(requestedWorkers) || requestedWorkers < 1))
     throw new Error(`Invalid worker count: ${workers}`);
-  const sized = localRunNeeds(selection, requestedWorkers);
+  const sized = localRunNeeds(selection, requestedWorkers, oneRunMostMib());
+  if (sized.measuredMib !== undefined && !ownHoldPayload() && mayAskLine())
+    report([
+      `This computer's load line gives one run at most ${sized.needs.memoryMib} MiB, so this run asks that, below the ${sized.measuredMib} MiB a round this wide asks where it fits; it may use more than it declares.`,
+    ]);
   const place = await takeHeavyRunPlace("unit-repeats", { needs: sized.needs, rerun: thisRun() });
   try {
     const effectiveWorkers = place.needs || place.hold ? String(sized.workers) : workers;

@@ -165,6 +165,8 @@ export const thisMacSchema = z.discriminatedUnion("role", [
      * change), so Settings → General offers that row (docs/reset.md).
      */
     homeResets: z.literal(true).optional(),
+    /** Login, panel recovery and runbook files on the first mate's computer. */
+    homeSettings: z.literal(true).optional(),
     /**
      * The first mate's computer holds the switch Your words act like your
      * clicks (`inf:settings:words-act:*`, the `words-act-switch` contract
@@ -282,6 +284,8 @@ export const thisMacSchema = z.discriminatedUnion("role", [
      * waits for an update there (docs/view.md, "A first mate on an older version").
      */
     devicesNeedUpdateThere: z.literal(true).optional(),
+    /** The home lists `move-from-a-view`: this window can offer the move, copy and keep-one controls. */
+    moveFromView: z.literal(true).optional(),
     /**
      * This computer dials the first mate at addresses it keeps, rather than
      * only through that computer's own SSH, so while it is out of reach

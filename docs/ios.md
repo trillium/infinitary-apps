@@ -102,8 +102,8 @@ A test cannot change the simulator's own network, so with `INFINITARY_TEST_NETWO
 
 ### Joining by its address
 
-**Join by its address** opens one field for the account and the computer, such as `kun@studio`, and an optional port, 22 when empty (INF-1183).
-Under them the sheet lists the computers on this network with Remote Login on (INF-1312): `NearbyComputers` browses `_ssh._tcp` while the sheet is typing and the app is in front, as the Mac's own By its address list does (`src/shared/nearbyMacs.ts`), and stops when the sheet closes, a join starts or the app leaves the front.
+**Join by its address** opens one field for the account and the computer, such as `you@desktop`, and an optional port, 22 when empty (INF-1183).
+Under them the sheet lists the computers on this network that accept SSH sign-ins (INF-1312): `NearbyComputers` browses `_ssh._tcp` while the sheet is typing and the app is in front, as the Mac's own By its address list does (`src/shared/nearbyMacs.ts`), and stops when the sheet closes, a join starts or the app leaves the front.
 A row names the computer and the host it resolved to; with a Your account field filled above the list, a tap fills the whole address and the port, and Continue signs in as a typed address does.
 An announcement says where to try, never who to trust: the first sign-in still asks for the fingerprint.
 When iOS has not let the app use the local network the list says to allow Local Network in Settings, and when it cannot look it says an address can still be typed.
@@ -271,6 +271,8 @@ It slides out as the card travels, keeping 14 points under the card and its notc
 A throw alone never presses a `danger` choice, an `onMac` choice, a Secrets approval, save or bring, or a default with a required question unanswered: on the main side the card moves 30% as far as the finger, shows its reason in a dashed 48-point pill in the tab strip's place, the tabs fading under it, and returns (stepping to an unanswered required question), and on the other side opens the menu.
 A deciding let-go flies the card off from its first frame at the finger's speed on the row's release spring and frame driver, reading the card's answers in flight; a reading that fails glides the card back and its pane says why.
 A thrown choice or menu pick waits 4 seconds in `PhoneSwipeHold` with an Undo capsule (`arrow.uturn.backward`, choice label and draining ring, Command-Z) in the count's place; the next throw, a button tap, opening the menu, leaving the front or turning the switch off flushes it at once, and Undo, a changed or closed card, or losing reach drops it unsent and returns the card.
+The host's Discard beside Merge is an exception: picking its menu row opens the same inline question as tapping its button instead of holding a choice for Undo.
+Cancel takes focus; Enter never confirms, and only a separate Discard press sends the choice.
 Undo flies the card back in from the side it was thrown to; a held card dropped because it changed, closed or lost reach comes back the same way once no finger or flight holds the deck, and the count's place says for 4 seconds that it was not sent and why.
 A card whose choice went to be sent stays out of the deck (`PhoneSwipeHold.leaving`) until the stack drops it or its send settles, so it never shows again for a frame; a refusal brings it back with the session's notice.
 A tapped button in deck mode sends the card off the same way before removing it: main choice toward the main side, non-danger no toward the other side, and any other choice or corner put-aside downward.
@@ -494,7 +496,7 @@ The sample shows Report too, and its Send sends nothing and says so.
 
 The phone shares a card as the Mac does (`docs/card-links.md`, "Sharing from the app"); the computer builds, seals and sends the copy, and the phone only names the card and the author's choices.
 While the computer's welcome lists `card-links` and sharing is not turned off, every card, open or past, carries the card menu (`card-menu`, labeled Card menu) before Report's flag; the menu asks the computer whether the card can be shared now and offers Share… (`card-share`) and, with a link open, Copy link (`card-copy-link`), or one line saying why not.
-The Share sheet (`PhoneShareSheet`, `share-sheet`) follows the Mac's panel section by section: the finished page drawn by the card host's `phoneCard.preview` in a web view of its own (`share-preview`), words to hide from a selection on that page or a field, the private details found, pictures left out, the name people see, what stays on the computer, how long the link lasts and the allowance; every choice asks the computer for the preview again, and nothing leaves until Create link or Update link.
+The Share sheet (`PhoneShareSheet`, `share-sheet`) follows the Mac's panel section by section: the finished page drawn by the card host's `phoneCard.preview` in a web view of its own (`share-preview`), words to hide from a selection on that page or a field, the private details found, pictures left out, the name people see, what stays on the computer, how long the link lasts, with the lengths past the allowance held off in its menu and naming the day they open, and the allowance; every choice asks the computer for the preview again, and nothing leaves until Create link or Update link.
 Create link hands the link to the system's share sheet, a popover from Create link on an iPad.
 While the welcome lists `card-link-input`, a shared card's count (`card-link-input`, "1 vote · 1 note") opens From the link (`PhoneLinkInputSheet`, `link-input-sheet`): every vote with who cast it, every note with its place, Use in my reply (`link-input-use`) and Remove (`link-input-remove`), then what sits on an earlier version.
 Use in my reply puts the quoted note after what is typed in the card's own reply field, or in the message box on a past card or one with no field; nothing is sent.
@@ -591,6 +593,7 @@ Nothing moves while a field holds focus or while the Pencil writes on one: a wai
 An iPad on its side moves the box to the top of the stage column beside the sidebar the same way; a window with a fold and a maximized card keep the box where it was, and an iPhone, which never sees a Pencil, never changes.
 The placement is held only while the app runs, never saved or sent to the computer.
 Settings is this phone's own sheet, `PhoneSettingsSheet`, which shows one of two sides at a time under a switch at its top (INF-14041, the captain's approved plan): **First mate**, the computer's settings, and **This phone** (**This iPad** on a tablet), this device's own.
+The switch, like every segmented choice on the phone (the tab strip, the wide layout's sidebar, the Conversation's Show and the pills on Settings' pages), is Apple's segmented control drawn through UIKit (`PhoneSegmentedControl`), never SwiftUI's segmented Picker, which reports a press a moment after the finger lifts: a redraw anywhere in the window in that moment, such as a computer's cards arriving behind Settings, makes the Picker report the choice already shown, and the press is lost (INF-15275, INF-16280).
 First mate opens first: the computer's row (`PhoneComputerPage`, "Several computers"), then Projects, Intelligence, Runbooks, Usage, Automation and Integrations, the desktop's names in the desktop's order.
 This phone holds Notifications, Appearance, Secrets approvals and About.
 The left and right arrows move between the sides, mirrored in a right-to-left language, and put the ring on the side's first row.
@@ -1094,7 +1097,7 @@ The phone shows a notification for each new card and each answered reply while I
 The computer seals each one for this phone alone and posts it to Infinitary's relay, which wakes the phone through Apple; the computer's half, the shapes and what the relay receives are `docs/phone-push.md`.
 `PhonePushes` (`InfinitaryKit/Sources/InfinitaryKit/PhonePush.swift`) holds the phone's half, and `PhoneAppDelegate` (`InfinitaryApp/PhonePushApp.swift`) hands it what iOS gives the app.
 
-Once after joining a computer whose welcome lists `phone-push`, the phone asks in one sentence whether to get a notification for each card, saying the computer seals each one for this device and the relay cannot read it.
+Once after joining a computer whose welcome lists `phone-push`, the phone asks whether to get a notification for each card, saying the computer sends this device one for each new card and reply, that they are end-to-end encrypted so only this device can read them, and that Infinitary Labs and Apple can tell one arrived but never what it says.
 Turn on goes on to iOS's own question; Not now is kept, so the phone does not ask again, and Settings → This phone → Notifications offers Turn on later.
 That row says whether notifications are on, or off in the device's own Settings with Change in Settings opening Infinitary's page there; a computer without the change is named for an update, as the Google row does.
 

@@ -160,7 +160,8 @@ Any other change shows under the runbook with each changed file, **Before** and 
 ## From another computer
 
 On a computer that controls your first mate from elsewhere, the switches change the runbooks where your first mate lives.
-**View** shows the runbook from that computer, while **Show in folder** and **Open folder** work only there, and the folder row names it.
+**View** shows the runbook's files from that computer in this window, read-only, and **Open folder** lists that computer's folder the same way.
+**Show in folder** works only on the computer itself, and the folder row names the computer.
 See [Your other computers](/your-other-computers/).
 
 ## Use the keyboard

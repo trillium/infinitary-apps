@@ -500,6 +500,17 @@ batchesControlStopUnconfirmed	label
 batchesControlStopUnread	label	
 batchesPanelAfter	number	
 batchesPanelBatchTitle	count,number	count
+batchesPanelChangeClashesTrial	number	
+batchesPanelChangeFits		
+batchesPanelChangeFix		
+batchesPanelChangeRebuilding		
+batchesPanelChangeRebuildingAhead	key	
+batchesPanelChangeUnchecked		
+batchesPanelChangeWaitsBatchCombine	number	
+batchesPanelChangeWaitsBatchRepair	number	
+batchesPanelChangeWaitsFor	key	
+batchesPanelChangeWaitsRepair		
+batchesPanelChangeWaitsRepairAhead	key	
 batchesPanelChecking	duration	
 batchesPanelCheckingFix	key	
 batchesPanelCheckingFixFor	duration	
@@ -508,11 +519,16 @@ batchesPanelChecksUnread
 batchesPanelClosed		
 batchesPanelClosedNumber	number	
 batchesPanelColumnBatch		
+batchesPanelColumnChange		
 batchesPanelColumnChanges		
 batchesPanelColumnEnded		
 batchesPanelColumnFormed		
 batchesPanelColumnHeld		
+batchesPanelColumnJoins		
+batchesPanelColumnNext		
+batchesPanelColumnState		
 batchesPanelColumnTook		
+batchesPanelColumnWhy		
 batchesPanelCombining		
 batchesPanelCountFailed	count	
 batchesPanelCountPassed	count	
@@ -532,6 +548,13 @@ batchesPanelHoldRules	time
 batchesPanelHoldUnconfirmed	time	
 batchesPanelHours	hours,minutes	
 batchesPanelInQueue		
+batchesPanelJoinsAfterBatch	number	
+batchesPanelJoinsBehind	key	
+batchesPanelJoinsChecked		
+batchesPanelJoinsHeld		
+batchesPanelJoinsNext		
+batchesPanelJoinsPaused		
+batchesPanelJoinsRebuilt		
 batchesPanelLastDay		
 batchesPanelLeftOut		
 batchesPanelLeftOutAhead	key,reason	
@@ -985,6 +1008,8 @@ cardLinkRefused
 cardLinkRefusedDismiss		
 cardLinkVoteCount	count	count
 cardLinkVotesFromLink	count	count
+cardMergeDiscard		
+cardMergeDiscardConfirm		
 cardModelAndEffort	level,model	
 cardModelCreditsMove	model	
 cardModelCreditsOthers		
@@ -1739,6 +1764,17 @@ crewmateClosed
 crewmateCompacted		
 crewmateCut	count	count
 crewmateEarlier	count	count
+crewmateEffortAskedCaptain	to	
+crewmateEffortAskedFirstmate	to	
+crewmateEffortChangedCaptain	from,to	
+crewmateEffortChangedFirstmate	from,to	
+crewmateEffortChangedToCaptain	to	
+crewmateEffortChangedToFirstmate	to	
+crewmateEffortKeptCaptain	running,to	
+crewmateEffortKeptCurrentCaptain	to	
+crewmateEffortKeptCurrentFirstmate	to	
+crewmateEffortKeptFirstmate	running,to	
+crewmateEffortReopenFailed	message	
 crewmateEmpty		
 crewmateFailed		
 crewmateField		
@@ -1761,6 +1797,20 @@ crewmateMoreLines	count	count
 crewmateMoveCancelAsked	from,to	
 crewmateMoveCancelConfirmed	computer	
 crewmateMoveCancelled	from,to	
+crewmateMoveNoAnswer	computer,error	
+crewmateMoveNoAnswerWaiting	computer,error	
+crewmateMoveNotStarted	from,reason,to	
+crewmateMoveRefusedBranchCheckedOut	branch	
+crewmateMoveRefusedBranchHoldsMore	branch	
+crewmateMoveRefusedBranchOtherTask	branch	
+crewmateMoveRefusedBranchTaken	branch,computer	
+crewmateMoveRefusedClosed		
+crewmateMoveRefusedFolder		
+crewmateMoveRefusedNoAccount	computer,model	
+crewmateMoveRefusedNoRepository	computer	
+crewmateMoveRefusedOtherOrigin		
+crewmateMoveRefusedSpace	free,need	
+crewmateMoveRefusedUnreachable		
 crewmateMoveReviewAsksFirstmate		
 crewmateMoveReviewReadsValidation		
 crewmateMoveSourceConfirms	computer	
@@ -2335,6 +2385,7 @@ feedDeliveryLocal
 feedDeliveryPull		
 feedDirectionRetiredAtClose	text	
 feedDiscarded		
+feedDiscardedSaved		
 feedDiskFilling	computer	
 feedDiskLow	computer	
 feedDiskWriterPaused	program	
@@ -3867,6 +3918,7 @@ phoneNoticeOpenHint
 phoneNoticeReply		
 phonePairLinkSpent		
 phonePairRefused		
+phonePairUpdateComputer		
 phonePairUpdateMac		
 phonePanelFileMismatch		
 phonePanelFileWaiting	computer	
@@ -3882,7 +3934,7 @@ phonePromptLocalNetwork
 phonePromptMicrophone		
 phonePromptPhotosAdd		
 phonePushAskLine	computer,device	
-phonePushAskLineGoogle	computer,device	
+phonePushAskLineGoogle	computer	
 phonePushAskTitle		
 phonePushCardReady		
 phonePushChannel		
@@ -4696,6 +4748,12 @@ recordDeliveryPullRequest
 recordDropCancel		
 recordDropReviewStale		
 recordDropTask		
+recordEffortKeep	running	
+recordEffortKeepCurrent		
+recordEffortNow		
+recordEffortRunning	to	
+recordEffortWaiting	running,to	
+recordEffortWaitingUnknown	to	
 recordFactBranch		
 recordFactCare		
 recordFactComputerChoice		
@@ -4814,6 +4872,7 @@ recordReplied	title,words
 recordRepliedNoWords	title	
 recordRepliedNoWordsUntitled		
 recordRepliedUntitled	words	
+recordRestoreDiscarded		
 recordReviewCarried	head,key	
 recordReviewCarriedProof	head,key	
 recordReviewPassedIn	key	
@@ -5780,6 +5839,7 @@ settingsDevicesAbilityFixedRunsFirstMate
 settingsDevicesAbilityFixedSameComputer		
 settingsDevicesAbilityFixedSettling		
 settingsDevicesAbilityKeepOn		
+settingsDevicesAbilityMoveTo	device	
 settingsDevicesAbilityRun		
 settingsDevicesAbilityRunHereLine		
 settingsDevicesAbilityRunLine		
@@ -5788,6 +5848,7 @@ settingsDevicesAbilityRuns
 settingsDevicesAbilityRunsHereLine		
 settingsDevicesAbilityRunsLine		
 settingsDevicesAbilityRunsNamed	device	
+settingsDevicesAbilityRunsOn	device	
 settingsDevicesAbilityTurnOff		
 settingsDevicesAbilityUnreadable		
 settingsDevicesAbilityWork		
@@ -5922,6 +5983,7 @@ settingsDevicesMatchNamed	device
 settingsDevicesMoveCancel		
 settingsDevicesMoveChecking	device	
 settingsDevicesMoveCouldNot	device	
+settingsDevicesMoveFrom	device	
 settingsDevicesMoveHereNamed	device	
 settingsDevicesMoveKeepWaiting		
 settingsDevicesMoveLeavesBoth		
@@ -5937,16 +5999,23 @@ settingsDevicesMoveQuestion	device
 settingsDevicesMoveSay	device	
 settingsDevicesMoveSecretsGoApprovers	device	
 settingsDevicesMoveSecretsGoApproversHere	device	
+settingsDevicesMoveSecretsGoApproversHereView	device	
+settingsDevicesMoveSecretsGoApproversView	device	
 settingsDevicesMoveSecretsGoOwn	device	
+settingsDevicesMoveSecretsGoOwnView	device	
+settingsDevicesMoveSecretsNoApprover	device	
+settingsDevicesMoveSecretsNotSigned		
 settingsDevicesMoveSecretsRefused		
 settingsDevicesMoveSecretsStayClosed		
 settingsDevicesMoveSecretsStayNoConfirm	device	
 settingsDevicesMoveSecretsStayNoLock	device	
 settingsDevicesMoveSecretsStayOlder	device	
+settingsDevicesMoveStartAgainOn	device	
 settingsDevicesMoveStartAtLogin	device	
 settingsDevicesMoveStartHere		
 settingsDevicesMoveStartHereConfirm		
 settingsDevicesMoveStartHereSure	device	
+settingsDevicesMoveStartOn	device	
 settingsDevicesMoveStartedSecretsStay	device	
 settingsDevicesMoveSwitchesOn	device	
 settingsDevicesMoveTo	device	
@@ -6324,6 +6393,9 @@ settingsHomeFollowerRestarting	version
 settingsHomeFollowerSame		
 settingsHomeFollowerWaiting	version	
 settingsHomeFollowerWaitingHere	version	
+settingsHomeLogin	computer	
+settingsHomeLoginLinux		
+settingsHomeLoginMac		
 settingsHomeUpdateCheckFailed	name	
 settingsHomeUpdateChecksLater	name	
 settingsHomeUpdateConfirmFollowers	count,names	count
@@ -6491,6 +6563,7 @@ settingsIntegrationsThroughCli
 settingsIntegrationsTitle		
 settingsIntegrationsUnreachable		
 settingsIntegrationsUseOnUnread		
+settingsKeepHomeBoth	home,other	
 settingsKeepHomeFailed		
 settingsKeepHomeHere		
 settingsKeepHomeLabel		
@@ -7335,8 +7408,12 @@ settingsRunbooksExampleAdd
 settingsRunbooksExampleCopy	name	
 settingsRunbooksExampleShort		
 settingsRunbooksExampleSkill		
+settingsRunbooksFileFailed		
 settingsRunbooksFileNotShown		
 settingsRunbooksFiles		
+settingsRunbooksFilesClose		
+settingsRunbooksFilesEmpty		
+settingsRunbooksFilesOn	computer	
 settingsRunbooksFolder		
 settingsRunbooksFolderHere		
 settingsRunbooksFolderRemote	computer	

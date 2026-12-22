@@ -19,7 +19,7 @@ source:
   "#a-runbook-from-a-project":
     "ce40ee6e52aa7420"
   "#from-another-computer":
-    "0458bf5268790ec1"
+    "3634fca3ac8b0d97"
   "#use-the-keyboard":
     "5a468dbc69944e02"
 title: Quy trình
@@ -183,7 +183,7 @@ Mọi thay đổi khác hiện dưới quy trình cùng từng tệp đã thay �
 ## Từ một máy tính khác {#from-another-computer}
 
 Trên một máy tính điều khiển thuyền phó từ nơi khác, các công tắc thay đổi quy trình ở nơi thuyền phó của bạn sống.
-**Xem** hiển thị quy trình từ máy tính đó, còn **Hiện trong thư mục** và **Mở thư mục** chỉ hoạt động ở đó, và hàng thư mục nêu tên máy tính ấy.
+**Xem** và **Mở thư mục** liệt kê các tệp trên máy tính đó để bạn có thể đọc trong cửa sổ này mà không thay đổi chúng.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
 ## Dùng bàn phím {#use-the-keyboard}

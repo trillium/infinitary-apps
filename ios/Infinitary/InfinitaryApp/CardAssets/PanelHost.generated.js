@@ -37689,6 +37689,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} votes from the link`;
     }
   }
+  function cardMergeDiscard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تجاهل`;
+      case "de":
+        return `Verwerfen`;
+      case "es":
+        return `Descartar`;
+      case "fr":
+        return `Abandonner`;
+      case "ja":
+        return `破棄`;
+      case "ko":
+        return `폐기`;
+      case "pl":
+        return `Odrzuć`;
+      case "pt-BR":
+        return `Descartar`;
+      case "ru":
+        return `Отбросить`;
+      case "vi":
+        return `Hủy bỏ`;
+      case "zh-Hans":
+        return `丢弃`;
+      case "zh-Hant":
+        return `捨棄`;
+      case "en-XA":
+        return `[Ðîšçáŕð ~~~]`;
+      case "ar-XB":
+        return `‮Discard‬`;
+    }
+    return `Discard`;
+  }
+  function cardMergeDiscardConfirm() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ستنتهي المهمة من دون دمج، لكن عملك سيبقى محفوظًا.`;
+      case "de":
+        return `Die Aufgabe endet ohne Zusammenführen, aber deine Arbeit bleibt gespeichert.`;
+      case "es":
+        return `La tarea termina sin fusionar los cambios, pero tu trabajo queda guardado.`;
+      case "fr":
+        return `La tâche se termine sans fusion, mais votre travail reste enregistré.`;
+      case "ja":
+        return `マージせずにタスクを終了しますが、作業内容は保存されます。`;
+      case "ko":
+        return `병합하지 않고 작업을 종료하지만 작업 내용은 저장됩니다.`;
+      case "pl":
+        return `Zadanie zakończy się bez scalania, ale Twoja praca pozostanie zapisana.`;
+      case "pt-BR":
+        return `A tarefa termina sem mesclar as alterações, mas seu trabalho fica salvo.`;
+      case "ru":
+        return `Задача завершится без слияния, но ваша работа сохранится.`;
+      case "vi":
+        return `Tác vụ kết thúc mà không gộp, nhưng công việc của bạn vẫn được lưu.`;
+      case "zh-Hans":
+        return `任务将结束，不会合并，但工作成果会保留。`;
+      case "zh-Hant":
+        return `任務將結束，不會合併，但工作成果會保留。`;
+      case "en-XA":
+        return `[Ţĥîš éñðš ţĥé ţášķ ŵîţĥöûţ ɱéŕĝîñĝ, ƀûţ ķééþš ýöûŕ ŵöŕķ šáṽéð. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This ends the task without merging, but keeps your work saved.‬`;
+    }
+    return `This ends the task without merging, but keeps your work saved.`;
+  }
   function cardModelAndEffort(input2) {
     const level = input2.level;
     const model = input2.model;
@@ -64442,6 +64508,384 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} earlier lines are not shown.`;
     }
   }
+  function crewmateEffortAskedCaptain(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلبتَ الاستدلال ${to} عند انتهاء دوره`;
+      case "de":
+        return `du hast Denkaufwand ${to} gewünscht, sobald sein Durchgang endet`;
+      case "es":
+        return `pediste razonamiento ${to} cuando termine su turno`;
+      case "fr":
+        return `vous avez demandé un raisonnement ${to} à la fin de son tour`;
+      case "ja":
+        return `あなたがターン終了後に推論を ${to} に変えるよう頼みました`;
+      case "ko":
+        return `내가 차례가 끝나면 추론을 ${to}(으)로 바꾸도록 요청했어요`;
+      case "pl":
+        return `na twoją prośbę rozumowanie zmieni się na ${to}, gdy skończy się jego tura`;
+      case "pt-BR":
+        return `você pediu raciocínio ${to} quando o turno dele terminar`;
+      case "ru":
+        return `вы попросили рассуждения ${to}, когда закончится его ход`;
+      case "vi":
+        return `bạn đã yêu cầu suy luận ${to} khi lượt của nó kết thúc`;
+      case "zh-Hans":
+        return `你要求在它这一轮结束后把推理改为 ${to}`;
+      case "zh-Hant":
+        return `你要求在它這一輪結束後把推理改為 ${to}`;
+      case "en-XA":
+        return `[ýöû ášķéð ƒöŕ ${to} ŕéášöñîñĝ ŵĥéñ îţš ţûŕñ éñðš ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you asked for ‬${to}‮ reasoning when its turn ends‬`;
+    }
+    return `you asked for ${to} reasoning when its turn ends`;
+  }
+  function crewmateEffortAskedFirstmate(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب نائب القبطان الاستدلال ${to} عند انتهاء دوره`;
+      case "de":
+        return `dein erster Offizier hat Denkaufwand ${to} gewünscht, sobald sein Durchgang endet`;
+      case "es":
+        return `tu primer oficial pidió razonamiento ${to} cuando termine su turno`;
+      case "fr":
+        return `votre second a demandé un raisonnement ${to} à la fin de son tour`;
+      case "ja":
+        return `一等航海士がターン終了後に推論を ${to} に変えるよう頼みました`;
+      case "ko":
+        return `일등항해사가 차례가 끝나면 추론을 ${to}(으)로 바꾸도록 요청했어요`;
+      case "pl":
+        return `na prośbę twojego pierwszego oficera rozumowanie zmieni się na ${to}, gdy skończy się jego tura`;
+      case "pt-BR":
+        return `seu imediato pediu raciocínio ${to} quando o turno dele terminar`;
+      case "ru":
+        return `ваш старпом попросил рассуждения ${to}, когда закончится его ход`;
+      case "vi":
+        return `thuyền phó của bạn đã yêu cầu suy luận ${to} khi lượt của nó kết thúc`;
+      case "zh-Hans":
+        return `你的大副要求在它这一轮结束后把推理改为 ${to}`;
+      case "zh-Hant":
+        return `你的大副要求在它這一輪結束後把推理改為 ${to}`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé ášķéð ƒöŕ ${to} ŕéášöñîñĝ ŵĥéñ îţš ţûŕñ éñðš ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate asked for ‬${to}‮ reasoning when its turn ends‬`;
+    }
+    return `your first mate asked for ${to} reasoning when its turn ends`;
+  }
+  function crewmateEffortChangedCaptain(input2) {
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّرتَ استدلاله من ${from} إلى ${to}`;
+      case "de":
+        return `du hast den Denkaufwand von ${from} zu ${to} geändert`;
+      case "es":
+        return `cambiaste su razonamiento de ${from} a ${to}`;
+      case "fr":
+        return `vous avez fait passer son raisonnement de ${from} à ${to}`;
+      case "ja":
+        return `あなたが推論を ${from} から ${to} に変えました`;
+      case "ko":
+        return `내가 추론을 ${from}에서 ${to}(으)로 바꿨어요`;
+      case "pl":
+        return `rozumowanie zmienione przez ciebie z ${from} na ${to}`;
+      case "pt-BR":
+        return `você mudou o raciocínio dele de ${from} para ${to}`;
+      case "ru":
+        return `вы сменили его рассуждения с ${from} на ${to}`;
+      case "vi":
+        return `bạn đã đổi suy luận của nó từ ${from} sang ${to}`;
+      case "zh-Hans":
+        return `你把它的推理从 ${from} 改为 ${to}`;
+      case "zh-Hant":
+        return `你把它的推理從 ${from} 改為 ${to}`;
+      case "en-XA":
+        return `[ýöû çĥáñĝéð îţš ŕéášöñîñĝ ƒŕöɱ ${from} ţö ${to} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you changed its reasoning from ‬${from}‮ to ‬${to}`;
+    }
+    return `you changed its reasoning from ${from} to ${to}`;
+  }
+  function crewmateEffortChangedFirstmate(input2) {
+    const from = input2.from;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّر نائب القبطان استدلاله من ${from} إلى ${to}`;
+      case "de":
+        return `dein erster Offizier hat den Denkaufwand von ${from} zu ${to} geändert`;
+      case "es":
+        return `tu primer oficial cambió su razonamiento de ${from} a ${to}`;
+      case "fr":
+        return `votre second a fait passer son raisonnement de ${from} à ${to}`;
+      case "ja":
+        return `一等航海士が推論を ${from} から ${to} に変えました`;
+      case "ko":
+        return `일등항해사가 추론을 ${from}에서 ${to}(으)로 바꿨어요`;
+      case "pl":
+        return `rozumowanie zmienione przez twojego pierwszego oficera z ${from} na ${to}`;
+      case "pt-BR":
+        return `seu imediato mudou o raciocínio dele de ${from} para ${to}`;
+      case "ru":
+        return `ваш старпом сменил его рассуждения с ${from} на ${to}`;
+      case "vi":
+        return `thuyền phó của bạn đã đổi suy luận của nó từ ${from} sang ${to}`;
+      case "zh-Hans":
+        return `你的大副把它的推理从 ${from} 改为 ${to}`;
+      case "zh-Hant":
+        return `你的大副把它的推理從 ${from} 改為 ${to}`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé çĥáñĝéð îţš ŕéášöñîñĝ ƒŕöɱ ${from} ţö ${to} ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate changed its reasoning from ‬${from}‮ to ‬${to}`;
+    }
+    return `your first mate changed its reasoning from ${from} to ${to}`;
+  }
+  function crewmateEffortChangedToCaptain(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّرتَ استدلاله إلى ${to}`;
+      case "de":
+        return `du hast den Denkaufwand zu ${to} geändert`;
+      case "es":
+        return `cambiaste su razonamiento a ${to}`;
+      case "fr":
+        return `vous avez fait passer son raisonnement à ${to}`;
+      case "ja":
+        return `あなたが推論を ${to} に変えました`;
+      case "ko":
+        return `내가 추론을 ${to}(으)로 바꿨어요`;
+      case "pl":
+        return `rozumowanie zmienione przez ciebie na ${to}`;
+      case "pt-BR":
+        return `você mudou o raciocínio dele para ${to}`;
+      case "ru":
+        return `вы сменили его рассуждения на ${to}`;
+      case "vi":
+        return `bạn đã đổi suy luận của nó sang ${to}`;
+      case "zh-Hans":
+        return `你把它的推理改为 ${to}`;
+      case "zh-Hant":
+        return `你把它的推理改為 ${to}`;
+      case "en-XA":
+        return `[ýöû çĥáñĝéð îţš ŕéášöñîñĝ ţö ${to} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you changed its reasoning to ‬${to}`;
+    }
+    return `you changed its reasoning to ${to}`;
+  }
+  function crewmateEffortChangedToFirstmate(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّر نائب القبطان استدلاله إلى ${to}`;
+      case "de":
+        return `dein erster Offizier hat den Denkaufwand zu ${to} geändert`;
+      case "es":
+        return `tu primer oficial cambió su razonamiento a ${to}`;
+      case "fr":
+        return `votre second a fait passer son raisonnement à ${to}`;
+      case "ja":
+        return `一等航海士が推論を ${to} に変えました`;
+      case "ko":
+        return `일등항해사가 추론을 ${to}(으)로 바꿨어요`;
+      case "pl":
+        return `rozumowanie zmienione przez twojego pierwszego oficera na ${to}`;
+      case "pt-BR":
+        return `seu imediato mudou o raciocínio dele para ${to}`;
+      case "ru":
+        return `ваш старпом сменил его рассуждения на ${to}`;
+      case "vi":
+        return `thuyền phó của bạn đã đổi suy luận của nó sang ${to}`;
+      case "zh-Hans":
+        return `你的大副把它的推理改为 ${to}`;
+      case "zh-Hant":
+        return `你的大副把它的推理改為 ${to}`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé çĥáñĝéð îţš ŕéášöñîñĝ ţö ${to} ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate changed its reasoning to ‬${to}`;
+    }
+    return `your first mate changed its reasoning to ${to}`;
+  }
+  function crewmateEffortKeptCaptain(input2) {
+    const running = input2.running;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبقيتَ على الاستدلال ${running}؛ انتهى التغيير إلى ${to}`;
+      case "de":
+        return `du hast Denkaufwand ${running} behalten; der Wechsel zu ${to} ist beendet`;
+      case "es":
+        return `mantuviste el razonamiento ${running}; el cambio a ${to} terminó`;
+      case "fr":
+        return `vous avez gardé le raisonnement ${running} ; le passage à ${to} a pris fin`;
+      case "ja":
+        return `あなたが推論を ${running} のままにしました。${to} への変更は終わりました`;
+      case "ko":
+        return `내가 ${running} 추론을 유지했어요. ${to}(으)로의 변경은 끝났어요`;
+      case "pl":
+        return `rozumowanie ${running} zostawione przez ciebie; zmiana na ${to} zakończona`;
+      case "pt-BR":
+        return `você manteve o raciocínio ${running}; a mudança para ${to} terminou`;
+      case "ru":
+        return `вы оставили рассуждения ${running}; смена на ${to} отменена`;
+      case "vi":
+        return `bạn đã giữ suy luận ${running}; việc đổi sang ${to} đã kết thúc`;
+      case "zh-Hans":
+        return `你保留了 ${running} 推理；改为 ${to} 的更改已结束`;
+      case "zh-Hant":
+        return `你保留了 ${running} 推理；改為 ${to} 的變更已結束`;
+      case "en-XA":
+        return `[ýöû ķéþţ ${running} ŕéášöñîñĝ; ţĥé çĥáñĝé ţö ${to} éñðéð ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you kept ‬${running}‮ reasoning; the change to ‬${to}‮ ended‬`;
+    }
+    return `you kept ${running} reasoning; the change to ${to} ended`;
+  }
+  function crewmateEffortKeptCurrentCaptain(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبقيتَ على استدلاله الحالي؛ انتهى التغيير إلى ${to}`;
+      case "de":
+        return `du hast den aktuellen Denkaufwand behalten; der Wechsel zu ${to} ist beendet`;
+      case "es":
+        return `mantuviste su razonamiento actual; el cambio a ${to} terminó`;
+      case "fr":
+        return `vous avez gardé son raisonnement actuel ; le passage à ${to} a pris fin`;
+      case "ja":
+        return `あなたが今の推論のままにしました。${to} への変更は終わりました`;
+      case "ko":
+        return `내가 현재 추론을 유지했어요. ${to}(으)로의 변경은 끝났어요`;
+      case "pl":
+        return `obecne rozumowanie zostawione przez ciebie; zmiana na ${to} zakończona`;
+      case "pt-BR":
+        return `você manteve o raciocínio atual dele; a mudança para ${to} terminou`;
+      case "ru":
+        return `вы оставили текущие рассуждения; смена на ${to} отменена`;
+      case "vi":
+        return `bạn đã giữ suy luận hiện tại của nó; việc đổi sang ${to} đã kết thúc`;
+      case "zh-Hans":
+        return `你保留了它当前的推理；改为 ${to} 的更改已结束`;
+      case "zh-Hant":
+        return `你保留了它目前的推理；改為 ${to} 的變更已結束`;
+      case "en-XA":
+        return `[ýöû ķéþţ îţš çûŕŕéñţ ŕéášöñîñĝ; ţĥé çĥáñĝé ţö ${to} éñðéð ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you kept its current reasoning; the change to ‬${to}‮ ended‬`;
+    }
+    return `you kept its current reasoning; the change to ${to} ended`;
+  }
+  function crewmateEffortKeptCurrentFirstmate(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبقى نائب القبطان على استدلاله الحالي؛ انتهى التغيير إلى ${to}`;
+      case "de":
+        return `dein erster Offizier hat den aktuellen Denkaufwand behalten; der Wechsel zu ${to} ist beendet`;
+      case "es":
+        return `tu primer oficial mantuvo su razonamiento actual; el cambio a ${to} terminó`;
+      case "fr":
+        return `votre second a gardé son raisonnement actuel ; le passage à ${to} a pris fin`;
+      case "ja":
+        return `一等航海士が今の推論のままにしました。${to} への変更は終わりました`;
+      case "ko":
+        return `일등항해사가 현재 추론을 유지했어요. ${to}(으)로의 변경은 끝났어요`;
+      case "pl":
+        return `obecne rozumowanie zostawione przez twojego pierwszego oficera; zmiana na ${to} zakończona`;
+      case "pt-BR":
+        return `seu imediato manteve o raciocínio atual dele; a mudança para ${to} terminou`;
+      case "ru":
+        return `ваш старпом оставил текущие рассуждения; смена на ${to} отменена`;
+      case "vi":
+        return `thuyền phó của bạn đã giữ suy luận hiện tại của nó; việc đổi sang ${to} đã kết thúc`;
+      case "zh-Hans":
+        return `你的大副保留了它当前的推理；改为 ${to} 的更改已结束`;
+      case "zh-Hant":
+        return `你的大副保留了它目前的推理；改為 ${to} 的變更已結束`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé ķéþţ îţš çûŕŕéñţ ŕéášöñîñĝ; ţĥé çĥáñĝé ţö ${to} éñðéð ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate kept its current reasoning; the change to ‬${to}‮ ended‬`;
+    }
+    return `your first mate kept its current reasoning; the change to ${to} ended`;
+  }
+  function crewmateEffortKeptFirstmate(input2) {
+    const running = input2.running;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أبقى نائب القبطان على الاستدلال ${running}؛ انتهى التغيير إلى ${to}`;
+      case "de":
+        return `dein erster Offizier hat Denkaufwand ${running} behalten; der Wechsel zu ${to} ist beendet`;
+      case "es":
+        return `tu primer oficial mantuvo el razonamiento ${running}; el cambio a ${to} terminó`;
+      case "fr":
+        return `votre second a gardé le raisonnement ${running} ; le passage à ${to} a pris fin`;
+      case "ja":
+        return `一等航海士が推論を ${running} のままにしました。${to} への変更は終わりました`;
+      case "ko":
+        return `일등항해사가 ${running} 추론을 유지했어요. ${to}(으)로의 변경은 끝났어요`;
+      case "pl":
+        return `rozumowanie ${running} zostawione przez twojego pierwszego oficera; zmiana na ${to} zakończona`;
+      case "pt-BR":
+        return `seu imediato manteve o raciocínio ${running}; a mudança para ${to} terminou`;
+      case "ru":
+        return `ваш старпом оставил рассуждения ${running}; смена на ${to} отменена`;
+      case "vi":
+        return `thuyền phó của bạn đã giữ suy luận ${running}; việc đổi sang ${to} đã kết thúc`;
+      case "zh-Hans":
+        return `你的大副保留了 ${running} 推理；改为 ${to} 的更改已结束`;
+      case "zh-Hant":
+        return `你的大副保留了 ${running} 推理；改為 ${to} 的變更已結束`;
+      case "en-XA":
+        return `[ýöûŕ ƒîŕšţ ɱáţé ķéþţ ${running} ŕéášöñîñĝ; ţĥé çĥáñĝé ţö ${to} éñðéð ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮your first mate kept ‬${running}‮ reasoning; the change to ‬${to}‮ ended‬`;
+    }
+    return `your first mate kept ${running} reasoning; the change to ${to} ended`;
+  }
+  function crewmateEffortReopenFailed(input2) {
+    const message = input2.message;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على تغيير الاستدلال إعادة فتحها: ${message}`;
+      case "de":
+        return `die Änderung des Denkaufwands konnte es nicht wieder öffnen: ${message}`;
+      case "es":
+        return `el cambio de razonamiento no pudo reabrirla: ${message}`;
+      case "fr":
+        return `le changement de raisonnement n’a pas pu la rouvrir : ${message}`;
+      case "ja":
+        return `推論の変更で再び開けませんでした: ${message}`;
+      case "ko":
+        return `추론 변경으로 다시 열지 못했어요: ${message}`;
+      case "pl":
+        return `zmiana rozumowania nie mogła go ponownie otworzyć: ${message}`;
+      case "pt-BR":
+        return `a mudança de raciocínio não conseguiu reabri-la: ${message}`;
+      case "ru":
+        return `смена рассуждений не смогла снова открыть её: ${message}`;
+      case "vi":
+        return `việc đổi mức suy luận không mở lại được: ${message}`;
+      case "zh-Hans":
+        return `推理的更改未能重新打开它：${message}`;
+      case "zh-Hant":
+        return `推理的變更未能重新開啟它：${message}`;
+      case "en-XA":
+        return `[îţš çĥáñĝé öƒ ŕéášöñîñĝ çöûļð ñöţ ŕéöþéñ îţ: ${message} ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its change of reasoning could not reopen it: ‬${message}`;
+    }
+    return `its change of reasoning could not reopen it: ${message}`;
+  }
   function crewmateEmpty() {
     switch (currentLanguage()) {
       case "ar":
@@ -65281,6 +65725,485 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Its move to ‬${to}‮ was cancelled; it stays on ‬${from}`;
     }
     return `Its move to ${to} was cancelled; it stays on ${from}`;
+  }
+  function crewmateMoveNoAnswer(input2) {
+    const computer = input2.computer;
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُجب ${computer} عمّا إذا كان يستطيع استلام المهمة (${error2}). اطلب مرة أخرى عندما يُجيب.`;
+      case "de":
+        return `${computer} hat nicht beantwortet, ob es die Aufgabe übernehmen kann (${error2}). Frag erneut, sobald es antwortet.`;
+      case "es":
+        return `${computer} no respondió si puede recibir la tarea (${error2}). Vuelve a pedirlo cuando responda.`;
+      case "fr":
+        return `${computer} n’a pas répondu s’il peut prendre la tâche (${error2}). Redemande quand il répond.`;
+      case "ja":
+        return `${computer} はタスクを受け取れるかどうか応答しませんでした（${error2}）。応答したらもう一度依頼してください。`;
+      case "ko":
+        return `${computer}이(가) 작업을 받을 수 있는지 응답하지 않았어요(${error2}). 응답하면 다시 요청하세요.`;
+      case "pl":
+        return `Komputer ${computer} nie odpowiedział, czy może przyjąć zadanie (${error2}). Poproś ponownie, gdy odpowie.`;
+      case "pt-BR":
+        return `${computer} não respondeu se pode receber a tarefa (${error2}). Peça de novo quando responder.`;
+      case "ru":
+        return `Компьютер ${computer} не ответил, может ли он принять задачу (${error2}). Попросите снова, когда он ответит.`;
+      case "vi":
+        return `${computer} chưa trả lời liệu có nhận được tác vụ không (${error2}). Hãy yêu cầu lại khi máy trả lời.`;
+      case "zh-Hans":
+        return `${computer} 没有回答能否接收这个任务（${error2}）。等它回答后再请求一次。`;
+      case "zh-Hant":
+        return `${computer} 沒有回答能否接收這個任務（${error2}）。等它回答後再請求一次。`;
+      case "en-XA":
+        return `[${computer} ðîð ñöţ áñšŵéŕ ŵĥéţĥéŕ îţ çáñ ţáķé ţĥé ţášķ (${error2}). Åšķ áĝáîñ öñçé îţ áñšŵéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ did not answer whether it can take the task (‬${error2}‮). Ask again once it answers.‬`;
+    }
+    return `${computer} did not answer whether it can take the task (${error2}). Ask again once it answers.`;
+  }
+  function crewmateMoveNoAnswerWaiting(input2) {
+    const computer = input2.computer;
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُجب ${computer} عمّا إذا كان يستطيع استلام المهمة (${error2}). ينتظر النقل ويسأل مرة أخرى.`;
+      case "de":
+        return `${computer} hat nicht beantwortet, ob es die Aufgabe übernehmen kann (${error2}). Der Umzug wartet und fragt erneut.`;
+      case "es":
+        return `${computer} no respondió si puede recibir la tarea (${error2}). La mudanza espera y vuelve a preguntar.`;
+      case "fr":
+        return `${computer} n’a pas répondu s’il peut prendre la tâche (${error2}). Le déplacement attend et redemande.`;
+      case "ja":
+        return `${computer} はタスクを受け取れるかどうか応答しませんでした（${error2}）。移動は待機して、もう一度確認します。`;
+      case "ko":
+        return `${computer}이(가) 작업을 받을 수 있는지 응답하지 않았어요(${error2}). 이동은 기다렸다가 다시 확인해요.`;
+      case "pl":
+        return `Komputer ${computer} nie odpowiedział, czy może przyjąć zadanie (${error2}). Przeniesienie czeka i zapyta ponownie.`;
+      case "pt-BR":
+        return `${computer} não respondeu se pode receber a tarefa (${error2}). A mudança espera e pergunta de novo.`;
+      case "ru":
+        return `Компьютер ${computer} не ответил, может ли он принять задачу (${error2}). Перенос ждёт и спросит снова.`;
+      case "vi":
+        return `${computer} chưa trả lời liệu có nhận được tác vụ không (${error2}). Việc chuyển sẽ chờ và hỏi lại.`;
+      case "zh-Hans":
+        return `${computer} 没有回答能否接收这个任务（${error2}）。移动会等待并再次询问。`;
+      case "zh-Hant":
+        return `${computer} 沒有回答能否接收這個任務（${error2}）。移動會等待並再次詢問。`;
+      case "en-XA":
+        return `[${computer} ðîð ñöţ áñšŵéŕ ŵĥéţĥéŕ îţ çáñ ţáķé ţĥé ţášķ (${error2}). Ţĥé ɱöṽé ŵáîţš áñð ášķš áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ did not answer whether it can take the task (‬${error2}‮). The move waits and asks again.‬`;
+    }
+    return `${computer} did not answer whether it can take the task (${error2}). The move waits and asks again.`;
+  }
+  function crewmateMoveNotStarted(input2) {
+    const from = input2.from;
+    const reason = input2.reason;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يبدأ نقلها إلى ${to}: ${reason} وتبقى على ${from}.`;
+      case "de":
+        return `Ihr Umzug auf ${to} hat nicht begonnen: ${reason} Sie bleibt auf ${from}.`;
+      case "es":
+        return `Su mudanza a ${to} no empezó: ${reason} Se queda en ${from}.`;
+      case "fr":
+        return `Son déplacement vers ${to} n’a pas commencé : ${reason} Elle reste sur ${from}.`;
+      case "ja":
+        return `${to} への移動は始まりませんでした: ${reason} ${from} に残ります。`;
+      case "ko":
+        return `${to}(으)로의 이동이 시작되지 않았어요: ${reason} ${from}에 남아요.`;
+      case "pl":
+        return `Jego przeniesienie na komputer ${to} się nie zaczęło: ${reason} Zostaje na komputerze ${from}.`;
+      case "pt-BR":
+        return `A mudança para ${to} não começou: ${reason} Ela fica em ${from}.`;
+      case "ru":
+        return `Перенос задачи на компьютер ${to} не начался: ${reason} Она остаётся на компьютере ${from}.`;
+      case "vi":
+        return `Việc chuyển sang ${to} chưa bắt đầu: ${reason} Tác vụ ở lại trên ${from}.`;
+      case "zh-Hans":
+        return `它到 ${to} 的移动没有开始：${reason} 它留在 ${from}。`;
+      case "zh-Hant":
+        return `它到 ${to} 的移動沒有開始：${reason} 它留在 ${from}。`;
+      case "en-XA":
+        return `[Îţš ɱöṽé ţö ${to} ðîð ñöţ šţáŕţ: ${reason} Îţ šţáýš öñ ${from}. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its move to ‬${to}‮ did not start: ‬${reason}‮ It stays on ‬${from}‮.‬`;
+    }
+    return `Its move to ${to} did not start: ${reason} It stays on ${from}.`;
+  }
+  function crewmateMoveRefusedBranchCheckedOut(input2) {
+    const branch = input2.branch;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفرع ${branch} مسحوب في نسخة عمل أخرى حيث تنتقل هذه المهمة، لذلك تركه النقل كما كان. تنتقل المهمة إلى هناك حين لا تسحبه أي نسخة عمل هناك.`;
+      case "de":
+        return `Der Branch ${branch} ist dort, wohin diese Aufgabe umzieht, in einer anderen Arbeitskopie ausgecheckt, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald keine Arbeitskopie dort ihn mehr ausgecheckt hat.`;
+      case "es":
+        return `La rama ${branch} está activa en otra copia de trabajo donde se muda esta tarea, así que la mudanza la dejó como estaba. La tarea se muda allí cuando ninguna copia de trabajo allí la tenga activa.`;
+      case "fr":
+        return `La branche ${branch} est extraite dans une autre copie de travail là où cette tâche se déplace, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès qu’aucune copie de travail là-bas ne l’a extraite.`;
+      case "ja":
+        return `ブランチ ${branch} は移動先で別の作業コピーにチェックアウトされているため、移動はそのままにしました。移動先のどの作業コピーもチェックアウトしていない状態になったら、タスクはそこへ移動します。`;
+      case "ko":
+        return `${branch} 분기가 이 작업이 옮겨 갈 곳의 다른 작업 사본에 체크아웃되어 있어서 이동은 그대로 두었어요. 그곳의 어떤 작업 사본도 체크아웃하지 않으면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Gałąź ${branch} jest pobrana w innej kopii roboczej tam, dokąd przenosi się to zadanie, więc przeniesienie zostawiło ją bez zmian. Zadanie przeniesie się tam, gdy żadna kopia robocza tam jej nie pobierze.`;
+      case "pt-BR":
+        return `O branch ${branch} está em uso em outra cópia de trabalho para onde esta tarefa vai, então a mudança o deixou como estava. A tarefa vai para lá quando nenhuma cópia de trabalho lá estiver usando esse branch.`;
+      case "ru":
+        return `Ветка ${branch} уже выбрана в другой рабочей копии там, куда переносится задача, поэтому перенос оставил её как есть. Задача перенесётся туда, когда ни одна рабочая копия там её не выберет.`;
+      case "vi":
+        return `Nhánh ${branch} đang được checkout trong một bản sao làm việc khác ở nơi tác vụ chuyển đến, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi không còn bản sao làm việc nào ở đó checkout nhánh này.`;
+      case "zh-Hans":
+        return `分支 ${branch} 在这个任务要移到的地方已被另一个工作副本检出，所以移动保持原样。等那里没有工作副本检出它后，任务就会移过去。`;
+      case "zh-Hant":
+        return `分支 ${branch} 在這個任務要移到的地方已被另一個工作副本簽出，所以移動保持原樣。等那裡沒有工作副本簽出它後，任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥé ƀŕáñçĥ ${branch} îš çĥéçķéð öûţ îñ áñöţĥéŕ ŵöŕķîñĝ çöþý ŵĥéŕé ţĥîš ţášķ ɱöṽéš, šö ţĥé ɱöṽé ļéƒţ îţ áš îţ ŵáš. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ñö ŵöŕķîñĝ çöþý ţĥéŕé ĥáš îţ çĥéçķéð öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The branch ‬${branch}‮ is checked out in another working copy where this task moves, so the move left it as it was. The task moves there once no working copy there has it checked out.‬`;
+    }
+    return `The branch ${branch} is checked out in another working copy where this task moves, so the move left it as it was. The task moves there once no working copy there has it checked out.`;
+  }
+  function crewmateMoveRefusedBranchHoldsMore(input2) {
+    const branch = input2.branch;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفرع ${branch} حيث تنتقل هذه المهمة يحوي إيداعات ليست لدى هذه المهمة، لذلك تركه النقل كما كان. تنتقل المهمة إلى هناك حين يزول هذا الفرع أو لا يحوي إلا إيداعات لدى المهمة.`;
+      case "de":
+        return `Der Branch ${branch} dort, wohin diese Aufgabe umzieht, enthält Commits, die diese Aufgabe nicht hat, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald dieser Branch weg ist oder nur Commits enthält, die die Aufgabe hat.`;
+      case "es":
+        return `La rama ${branch} donde se muda esta tarea tiene confirmaciones que esta tarea no tiene, así que la mudanza la dejó como estaba. La tarea se muda allí cuando esa rama ya no exista o solo tenga confirmaciones que la tarea tiene.`;
+      case "fr":
+        return `La branche ${branch} là où cette tâche se déplace contient des commits que cette tâche n’a pas, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès que cette branche a disparu ou ne contient que des commits de la tâche.`;
+      case "ja":
+        return `移動先のブランチ ${branch} にはこのタスクにないコミットがあるため、移動はそのままにしました。そのブランチがなくなるか、タスクにあるコミットだけになったら、タスクはそこへ移動します。`;
+      case "ko":
+        return `이 작업이 옮겨 갈 곳의 ${branch} 분기에 이 작업에 없는 커밋이 있어서 이동은 그대로 두었어요. 그 분기가 없어지거나 작업에 있는 커밋만 담으면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Gałąź ${branch} tam, dokąd przenosi się to zadanie, zawiera commity, których to zadanie nie ma, więc przeniesienie zostawiło ją bez zmian. Zadanie przeniesie się tam, gdy tej gałęzi nie będzie lub będzie zawierać tylko commity zadania.`;
+      case "pt-BR":
+        return `O branch ${branch} para onde esta tarefa vai tem commits que esta tarefa não tem, então a mudança o deixou como estava. A tarefa vai para lá quando esse branch sumir ou tiver só commits que a tarefa tem.`;
+      case "ru":
+        return `В ветке ${branch} там, куда переносится задача, есть коммиты, которых у задачи нет, поэтому перенос оставил её как есть. Задача перенесётся туда, когда этой ветки не будет или в ней останутся только коммиты задачи.`;
+      case "vi":
+        return `Nhánh ${branch} ở nơi tác vụ chuyển đến có commit mà tác vụ này không có, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi nhánh đó không còn hoặc chỉ chứa commit mà tác vụ có.`;
+      case "zh-Hans":
+        return `这个任务要移到的地方的分支 ${branch} 含有这个任务没有的提交，所以移动保持原样。等这个分支不在了，或只含任务已有的提交后，任务就会移过去。`;
+      case "zh-Hant":
+        return `這個任務要移到的地方的分支 ${branch} 含有這個任務沒有的提交，所以移動保持原樣。等這個分支不在了，或只含任務已有的提交後，任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥé ƀŕáñçĥ ${branch} ŵĥéŕé ţĥîš ţášķ ɱöṽéš ĥöļðš çöɱɱîţš ţĥîš ţášķ ðöéš ñöţ ĥáṽé, šö ţĥé ɱöṽé ļéƒţ îţ áš îţ ŵáš. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ţĥáţ ƀŕáñçĥ îš ĝöñé öŕ ĥöļðš öñļý çöɱɱîţš ţĥé ţášķ ĥáš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The branch ‬${branch}‮ where this task moves holds commits this task does not have, so the move left it as it was. The task moves there once that branch is gone or holds only commits the task has.‬`;
+    }
+    return `The branch ${branch} where this task moves holds commits this task does not have, so the move left it as it was. The task moves there once that branch is gone or holds only commits the task has.`;
+  }
+  function crewmateMoveRefusedBranchOtherTask(input2) {
+    const branch = input2.branch;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفرع ${branch} حيث تنتقل هذه المهمة يخص مهمة أخرى، لذلك تركه النقل كما كان. تنتقل المهمة إلى هناك حين يزول هذا الفرع.`;
+      case "de":
+        return `Der Branch ${branch} dort, wohin diese Aufgabe umzieht, gehört zu einer anderen Aufgabe, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald dieser Branch weg ist.`;
+      case "es":
+        return `La rama ${branch} donde se muda esta tarea pertenece a otra tarea, así que la mudanza la dejó como estaba. La tarea se muda allí cuando esa rama ya no exista.`;
+      case "fr":
+        return `La branche ${branch} là où cette tâche se déplace appartient à une autre tâche, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès que cette branche a disparu.`;
+      case "ja":
+        return `移動先のブランチ ${branch} は別のタスクのものなので、移動はそのままにしました。そのブランチがなくなったら、タスクはそこへ移動します。`;
+      case "ko":
+        return `이 작업이 옮겨 갈 곳의 ${branch} 분기는 다른 작업의 것이어서 이동은 그대로 두었어요. 그 분기가 없어지면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Gałąź ${branch} tam, dokąd przenosi się to zadanie, należy do innego zadania, więc przeniesienie zostawiło ją bez zmian. Zadanie przeniesie się tam, gdy tej gałęzi nie będzie.`;
+      case "pt-BR":
+        return `O branch ${branch} para onde esta tarefa vai pertence a outra tarefa, então a mudança o deixou como estava. A tarefa vai para lá quando esse branch sumir.`;
+      case "ru":
+        return `Ветка ${branch} там, куда переносится задача, принадлежит другой задаче, поэтому перенос оставил её как есть. Задача перенесётся туда, когда этой ветки не будет.`;
+      case "vi":
+        return `Nhánh ${branch} ở nơi tác vụ chuyển đến thuộc về một tác vụ khác, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi nhánh đó không còn.`;
+      case "zh-Hans":
+        return `这个任务要移到的地方的分支 ${branch} 属于另一个任务，所以移动保持原样。等这个分支不在了，任务就会移过去。`;
+      case "zh-Hant":
+        return `這個任務要移到的地方的分支 ${branch} 屬於另一個任務，所以移動保持原樣。等這個分支不在了，任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥé ƀŕáñçĥ ${branch} ŵĥéŕé ţĥîš ţášķ ɱöṽéš ƀéļöñĝš ţö áñöţĥéŕ ţášķ, šö ţĥé ɱöṽé ļéƒţ îţ áš îţ ŵáš. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ţĥáţ ƀŕáñçĥ îš ĝöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The branch ‬${branch}‮ where this task moves belongs to another task, so the move left it as it was. The task moves there once that branch is gone.‬`;
+    }
+    return `The branch ${branch} where this task moves belongs to another task, so the move left it as it was. The task moves there once that branch is gone.`;
+  }
+  function crewmateMoveRefusedBranchTaken(input2) {
+    const branch = input2.branch;
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الفرع ${branch} مستخدم في هذا المشروع على ${computer}، لذلك تركه النقل كما كان. تنتقل المهمة إلى هناك حين يزول هذا الفرع أو يصبح لهذه المهمة.`;
+      case "de":
+        return `Der Branch ${branch} ist in diesem Projekt auf ${computer} vergeben, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald dieser Branch weg ist oder dieser Aufgabe gehört.`;
+      case "es":
+        return `La rama ${branch} está ocupada en este proyecto en ${computer}, así que la mudanza la dejó como estaba. La tarea se muda allí cuando esa rama ya no exista o sea de esta tarea.`;
+      case "fr":
+        return `La branche ${branch} est prise dans ce projet sur ${computer}, donc le déplacement l’a laissée telle quelle. La tâche s’y déplace dès que cette branche a disparu ou appartient à cette tâche.`;
+      case "ja":
+        return `ブランチ ${branch} は ${computer} のこのプロジェクトで使われているため、移動はそのままにしました。そのブランチがなくなるか、このタスクのものになったら、タスクはそこへ移動します。`;
+      case "ko":
+        return `${branch} 분기는 ${computer}의 이 프로젝트에서 이미 쓰이고 있어서 이동은 그대로 두었어요. 그 분기가 없어지거나 이 작업의 것이 되면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Gałąź ${branch} jest zajęta w tym projekcie na komputerze ${computer}, więc przeniesienie zostawiło ją bez zmian. Zadanie przeniesie się tam, gdy tej gałęzi nie będzie lub będzie należeć do tego zadania.`;
+      case "pt-BR":
+        return `O branch ${branch} está em uso neste projeto em ${computer}, então a mudança o deixou como estava. A tarefa vai para lá quando esse branch sumir ou for desta tarefa.`;
+      case "ru":
+        return `Ветка ${branch} занята в этом проекте на компьютере ${computer}, поэтому перенос оставил её как есть. Задача перенесётся туда, когда этой ветки не будет или она станет веткой этой задачи.`;
+      case "vi":
+        return `Nhánh ${branch} đã được dùng trong dự án này trên ${computer}, nên việc chuyển để nguyên nhánh đó. Tác vụ chuyển đến đó khi nhánh đó không còn hoặc thuộc về tác vụ này.`;
+      case "zh-Hans":
+        return `分支 ${branch} 在 ${computer} 上的这个项目里已被占用，所以移动保持原样。等这个分支不在了或属于这个任务后，任务就会移过去。`;
+      case "zh-Hant":
+        return `分支 ${branch} 在 ${computer} 上的這個專案裡已被占用，所以移動保持原樣。等這個分支不在了或屬於這個任務後，任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥé ƀŕáñçĥ ${branch} îš ţáķéñ îñ ţĥîš þŕöĵéçţ öñ ${computer}, šö ţĥé ɱöṽé ļéƒţ îţ áš îţ ŵáš. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ţĥáţ ƀŕáñçĥ îš ĝöñé öŕ îš ţĥîš ţášķ'š. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The branch ‬${branch}‮ is taken in this project on ‬${computer}‮, so the move left it as it was. The task moves there once that branch is gone or is this task's.‬`;
+    }
+    return `The branch ${branch} is taken in this project on ${computer}, so the move left it as it was. The task moves there once that branch is gone or is this task's.`;
+  }
+  function crewmateMoveRefusedClosed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلقت المحادثة السابقة لهذه المهمة حيث تنتقل ولم تُحذف بعد، لذلك لا تستلم عملًا منقولًا. تنتقل المهمة إلى هناك حين تُحذف تلك المحادثة.`;
+      case "de":
+        return `Die frühere Unterhaltung dieser Aufgabe dort, wohin sie umzieht, wurde geschlossen und ist noch nicht entfernt, deshalb nimmt sie keine umgezogene Arbeit an. Die Aufgabe zieht dorthin um, sobald diese Unterhaltung entfernt ist.`;
+      case "es":
+        return `La conversación anterior de esta tarea donde se muda se cerró y aún no se ha eliminado, así que no recibe trabajo mudado. La tarea se muda allí cuando esa conversación se elimine.`;
+      case "fr":
+        return `L’ancienne conversation de cette tâche là où elle se déplace a été fermée et n’est pas encore supprimée, donc elle ne prend aucun travail déplacé. La tâche s’y déplace dès que cette conversation est supprimée.`;
+      case "ja":
+        return `移動先にあるこのタスクの以前の会話は閉じられていて、まだ削除されていないため、移動した作業を受け取りません。その会話が削除されたら、タスクはそこへ移動します。`;
+      case "ko":
+        return `옮겨 갈 곳에 있는 이 작업의 이전 대화가 닫혔지만 아직 지워지지 않아서 옮겨 온 작업을 받지 않아요. 그 대화가 지워지면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Wcześniejsza rozmowa tego zadania tam, dokąd się przenosi, została zamknięta i nie jest jeszcze usunięta, więc nie przyjmuje przeniesionej pracy. Zadanie przeniesie się tam, gdy ta rozmowa zostanie usunięta.`;
+      case "pt-BR":
+        return `A conversa anterior desta tarefa no destino foi encerrada e ainda não foi removida, então não recebe trabalho movido. A tarefa vai para lá quando essa conversa for removida.`;
+      case "ru":
+        return `Прежний разговор этой задачи там, куда она переносится, закрыт и ещё не удалён, поэтому он не принимает перенесённую работу. Задача перенесётся туда, когда этот разговор будет удалён.`;
+      case "vi":
+        return `Cuộc trò chuyện trước đây của tác vụ ở nơi nó chuyển đến đã đóng và chưa được xóa, nên không nhận công việc chuyển đến. Tác vụ chuyển đến đó khi cuộc trò chuyện đó được xóa.`;
+      case "zh-Hans":
+        return `这个任务在要移到的地方的上一个对话已关闭但尚未移除，所以不接收移来的工作。等那个对话移除后，任务就会移过去。`;
+      case "zh-Hant":
+        return `這個任務在要移到的地方的上一個對話已關閉但尚未移除，所以不接收移來的工作。等那個對話移除後，任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥîš ţášķ'š éáŕļîéŕ çöñṽéŕšáţîöñ ŵĥéŕé îţ ɱöṽéš ŵáš çļöšéð áñð îš ñöţ ŕéɱöṽéð ýéţ, šö îţ ţáķéš ñö ɱöṽéð ŵöŕķ. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ţĥáţ çöñṽéŕšáţîöñ îš ŕéɱöṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This task's earlier conversation where it moves was closed and is not removed yet, so it takes no moved work. The task moves there once that conversation is removed.‬`;
+    }
+    return `This task's earlier conversation where it moves was closed and is not removed yet, so it takes no moved work. The task moves there once that conversation is removed.`;
+  }
+  function crewmateMoveRefusedFolder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المجلد الذي تذهب إليه نسخة عمل هذه المهمة يحوي عملًا آخر، لذلك تركه النقل كما كان. تنتقل المهمة إلى هناك حين يزول هذا المجلد.`;
+      case "de":
+        return `Der Ordner, in den die Arbeitskopie dieser Aufgabe kommt, enthält andere Arbeit, deshalb hat der Umzug ihn so gelassen, wie er war. Die Aufgabe zieht dorthin um, sobald dieser Ordner weg ist.`;
+      case "es":
+        return `La carpeta donde va la copia de trabajo de esta tarea tiene otro trabajo, así que la mudanza la dejó como estaba. La tarea se muda allí cuando esa carpeta ya no exista.`;
+      case "fr":
+        return `Le dossier où va la copie de travail de cette tâche contient un autre travail, donc le déplacement l’a laissé tel quel. La tâche s’y déplace dès que ce dossier a disparu.`;
+      case "ja":
+        return `このタスクの作業コピーを置くフォルダーに別の作業があるため、移動はそのままにしました。そのフォルダーがなくなったら、タスクはそこへ移動します。`;
+      case "ko":
+        return `이 작업의 작업 사본이 들어갈 폴더에 다른 작업이 있어서 이동은 그대로 두었어요. 그 폴더가 없어지면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Folder, do którego trafia kopia robocza tego zadania, zawiera inną pracę, więc przeniesienie zostawiło go bez zmian. Zadanie przeniesie się tam, gdy tego folderu nie będzie.`;
+      case "pt-BR":
+        return `A pasta onde fica a cópia de trabalho desta tarefa tem outro trabalho, então a mudança a deixou como estava. A tarefa vai para lá quando essa pasta sumir.`;
+      case "ru":
+        return `В папке, куда идёт рабочая копия задачи, лежит другая работа, поэтому перенос оставил её как есть. Задача перенесётся туда, когда этой папки не будет.`;
+      case "vi":
+        return `Thư mục chứa bản sao làm việc của tác vụ này có công việc khác, nên việc chuyển để nguyên thư mục đó. Tác vụ chuyển đến đó khi thư mục đó không còn.`;
+      case "zh-Hans":
+        return `这个任务的工作副本要放的文件夹里有其他工作，所以移动保持原样。等这个文件夹不在了，任务就会移过去。`;
+      case "zh-Hant":
+        return `這個任務的工作副本要放的資料夾裡有其他工作，所以移動保持原樣。等這個資料夾不在了，任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥé ƒöļðéŕ ŵĥéŕé ţĥîš ţášķ'š ŵöŕķîñĝ çöþý ĝöéš ĥöļðš öţĥéŕ ŵöŕķ, šö ţĥé ɱöṽé ļéƒţ îţ áš îţ ŵáš. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ţĥáţ ƒöļðéŕ îš ĝöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The folder where this task's working copy goes holds other work, so the move left it as it was. The task moves there once that folder is gone.‬`;
+    }
+    return `The folder where this task's working copy goes holds other work, so the move left it as it was. The task moves there once that folder is gone.`;
+  }
+  function crewmateMoveRefusedNoAccount(input2) {
+    const computer = input2.computer;
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد على ${computer} حساب مسجّل الدخول يقدّم ${model} وبقيت له حصة. تنتقل المهمة إلى هناك حين يتوفر حساب كهذا.`;
+      case "de":
+        return `${computer} hat kein angemeldetes Konto, das ${model} mit verbleibendem Kontingent bereitstellt. Die Aufgabe zieht dorthin um, sobald eines das tut.`;
+      case "es":
+        return `${computer} no tiene ninguna cuenta con sesión iniciada que ofrezca ${model} con asignación disponible. La tarea se muda allí cuando alguna la tenga.`;
+      case "fr":
+        return `${computer} n’a aucun compte connecté qui fournit ${model} avec de l’allocation restante. La tâche s’y déplace dès qu’un compte le fait.`;
+      case "ja":
+        return `${computer} には、利用枠が残っていて ${model} を提供するサインイン済みのアカウントがありません。そのようなアカウントができたら、タスクはそこへ移動します。`;
+      case "ko":
+        return `${computer}에는 사용 한도가 남아 있고 ${model}을(를) 제공하는 로그인된 계정이 없어요. 그런 계정이 생기면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Komputer ${computer} nie ma zalogowanego konta, które udostępnia model ${model} z pozostałym limitem. Zadanie przeniesie się tam, gdy jakieś konto to zapewni.`;
+      case "pt-BR":
+        return `${computer} não tem nenhuma conta conectada que ofereça ${model} com franquia restante. A tarefa vai para lá quando alguma tiver.`;
+      case "ru":
+        return `На компьютере ${computer} нет вошедшей учётной записи, которая даёт ${model} и у которой остался лимит. Задача перенесётся туда, когда такая появится.`;
+      case "vi":
+        return `${computer} không có tài khoản đã đăng nhập nào cung cấp ${model} mà còn hạn mức. Tác vụ chuyển đến đó khi có một tài khoản như vậy.`;
+      case "zh-Hans":
+        return `${computer} 上没有已登录、提供 ${model} 且还有额度的账户。等有这样的账户后，任务就会移过去。`;
+      case "zh-Hant":
+        return `${computer} 上沒有已登入、提供 ${model} 且還有額度的帳號。等有這樣的帳號後，任務就會移過去。`;
+      case "en-XA":
+        return `[${computer} ĥáš ñö šîĝñéð-îñ áççöûñţ ţĥáţ šéŕṽéš ${model} ŵîţĥ áļļöŵáñçé ļéƒţ. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé öñé ðöéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ has no signed-in account that serves ‬${model}‮ with allowance left. The task moves there once one does.‬`;
+    }
+    return `${computer} has no signed-in account that serves ${model} with allowance left. The task moves there once one does.`;
+  }
+  function crewmateMoveRefusedNoRepository(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد على ${computer} مستودع لعمل هذه المهمة، لذلك تعذّر نقلها.`;
+      case "de":
+        return `${computer} hat kein Repository für die Arbeit dieser Aufgabe, deshalb konnte sie nicht umziehen.`;
+      case "es":
+        return `${computer} no tiene ningún repositorio para el trabajo de esta tarea, así que no pudo mudarse.`;
+      case "fr":
+        return `${computer} n’a aucun dépôt pour le travail de cette tâche, donc elle n’a pas pu se déplacer.`;
+      case "ja":
+        return `${computer} にはこのタスクの作業用のリポジトリがないため、移動できませんでした。`;
+      case "ko":
+        return `${computer}에는 이 작업을 위한 저장소가 없어서 옮길 수 없었어요.`;
+      case "pl":
+        return `Komputer ${computer} nie ma repozytorium dla pracy tego zadania, więc nie mogło się przenieść.`;
+      case "pt-BR":
+        return `${computer} não tem repositório para o trabalho desta tarefa, então ela não pôde mudar.`;
+      case "ru":
+        return `На компьютере ${computer} нет репозитория для работы этой задачи, поэтому её не удалось перенести.`;
+      case "vi":
+        return `${computer} không có kho lưu trữ cho công việc của tác vụ này, nên không thể chuyển.`;
+      case "zh-Hans":
+        return `${computer} 上没有这个任务工作所用的仓库，所以无法移动。`;
+      case "zh-Hant":
+        return `${computer} 上沒有這個任務工作所用的存放庫，所以無法移動。`;
+      case "en-XA":
+        return `[${computer} ĥáš ñö ŕéþöšîţöŕý ƒöŕ ţĥîš ţášķ'š ŵöŕķ, šö îţ çöûļð ñöţ ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${computer}‮ has no repository for this task's work, so it could not move.‬`;
+    }
+    return `${computer} has no repository for this task's work, so it could not move.`;
+  }
+  function crewmateMoveRefusedOtherOrigin() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتفظ الحاسوب الذي تنتقل إليه باستنساخ للمشروع من عنوان آخر. تنتقل المهمة إلى هناك حين يُحذف هذا الاستنساخ.`;
+      case "de":
+        return `Der Computer, auf den sie umzieht, hat einen Klon des Projekts von einer anderen Adresse. Die Aufgabe zieht dorthin um, sobald dieser Klon entfernt ist.`;
+      case "es":
+        return `El ordenador al que se muda tiene un clon del proyecto desde otra dirección. La tarea se muda allí cuando ese clon se elimine.`;
+      case "fr":
+        return `L’ordinateur vers lequel elle se déplace garde un clone du projet venant d’une autre adresse. La tâche s’y déplace dès que ce clone est supprimé.`;
+      case "ja":
+        return `移動先のコンピューターには、別のアドレスから取得したプロジェクトのクローンがあります。そのクローンが削除されたら、タスクはそこへ移動します。`;
+      case "ko":
+        return `옮겨 갈 컴퓨터에 다른 주소에서 가져온 프로젝트 복제본이 있어요. 그 복제본이 지워지면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Komputer, na który się przenosi, ma klon projektu z innego adresu. Zadanie przeniesie się tam, gdy ten klon zostanie usunięty.`;
+      case "pt-BR":
+        return `O computador de destino tem um clone do projeto vindo de outro endereço. A tarefa vai para lá quando esse clone for removido.`;
+      case "ru":
+        return `На компьютере, куда переносится задача, есть клон проекта с другого адреса. Задача перенесётся туда, когда этот клон будет удалён.`;
+      case "vi":
+        return `Máy tính mà tác vụ chuyển đến giữ một bản clone của dự án từ địa chỉ khác. Tác vụ chuyển đến đó khi bản clone đó được xóa.`;
+      case "zh-Hans":
+        return `要移到的电脑保存着一个来自其他地址的项目克隆。等那个克隆移除后，任务就会移过去。`;
+      case "zh-Hant":
+        return `要移到的電腦保存著一個來自其他位址的專案複製。等那個複製移除後，任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥé çöɱþûţéŕ îţ ɱöṽéš ţö ķééþš á çļöñé öƒ ţĥé þŕöĵéçţ ƒŕöɱ áñöţĥéŕ áððŕéšš. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ţĥáţ çļöñé îš ŕéɱöṽéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The computer it moves to keeps a clone of the project from another address. The task moves there once that clone is removed.‬`;
+    }
+    return `The computer it moves to keeps a clone of the project from another address. The task moves there once that clone is removed.`;
+  }
+  function crewmateMoveRefusedSpace(input2) {
+    const free = input2.free;
+    const need = input2.need;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لدى الحاسوب الذي تنتقل إليه ${free} فارغة حيث تذهب نسخة عمل المهمة، ويحتاج عمل المهمة إلى نحو ${need}. تنتقل المهمة إلى هناك حين تتوفر هذه المساحة.`;
+      case "de":
+        return `Der Computer, auf den sie umzieht, hat ${free} frei, wo die Arbeitskopie der Aufgabe hinkommt, und die Arbeit der Aufgabe braucht etwa ${need}. Die Aufgabe zieht dorthin um, sobald so viel frei ist.`;
+      case "es":
+        return `El ordenador al que se muda tiene ${free} libres donde va la copia de trabajo de la tarea, y el trabajo de la tarea necesita unos ${need}. La tarea se muda allí cuando haya ese espacio libre.`;
+      case "fr":
+        return `L’ordinateur vers lequel elle se déplace a ${free} libres là où va la copie de travail de la tâche, et le travail de la tâche demande environ ${need}. La tâche s’y déplace dès que cet espace est libre.`;
+      case "ja":
+        return `移動先のコンピューターでは、タスクの作業コピーを置く場所の空きが ${free} で、タスクの作業には約 ${need} 必要です。それだけ空いたら、タスクはそこへ移動します。`;
+      case "ko":
+        return `옮겨 갈 컴퓨터에는 작업 사본이 들어갈 곳에 ${free}가 비어 있고, 작업에는 약 ${need}가 필요해요. 그만큼 비면 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Komputer, na który się przenosi, ma ${free} wolnego miejsca tam, gdzie trafia kopia robocza zadania, a praca zadania potrzebuje około ${need}. Zadanie przeniesie się tam, gdy tyle miejsca będzie wolne.`;
+      case "pt-BR":
+        return `O computador de destino tem ${free} livres onde fica a cópia de trabalho da tarefa, e o trabalho da tarefa precisa de cerca de ${need}. A tarefa vai para lá quando houver esse espaço livre.`;
+      case "ru":
+        return `На компьютере, куда переносится задача, свободно ${free} там, где будет рабочая копия, а работе задачи нужно около ${need}. Задача перенесётся туда, когда столько освободится.`;
+      case "vi":
+        return `Máy tính mà tác vụ chuyển đến còn trống ${free} ở nơi đặt bản sao làm việc, và công việc của tác vụ cần khoảng ${need}. Tác vụ chuyển đến đó khi trống được chừng ấy.`;
+      case "zh-Hans":
+        return `要移到的电脑在放任务工作副本的地方还有 ${free} 可用空间，而任务的工作大约需要 ${need}。等空出这么多空间后，任务就会移过去。`;
+      case "zh-Hant":
+        return `要移到的電腦在放任務工作副本的地方還有 ${free} 可用空間，而任務的工作大約需要 ${need}。等空出這麼多空間後，任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥé çöɱþûţéŕ îţ ɱöṽéš ţö ĥáš ${free} ƒŕéé ŵĥéŕé ţĥé ţášķ'š ŵöŕķîñĝ çöþý ĝöéš, áñð ţĥé ţášķ'š ŵöŕķ ñééðš áƀöûţ ${need}. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ţĥáţ ɱûçĥ îš ƒŕéé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The computer it moves to has ‬${free}‮ free where the task's working copy goes, and the task's work needs about ‬${need}‮. The task moves there once that much is free.‬`;
+    }
+    return `The computer it moves to has ${free} free where the task's working copy goes, and the task's work needs about ${need}. The task moves there once that much is free.`;
+  }
+  function crewmateMoveRefusedUnreachable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على الحاسوب الذي تنتقل إليه الوصول إلى المشروع حيث يوجد، لذلك تعذّر عليه إنشاء نسخة عمل المهمة. تنتقل المهمة إلى هناك حين يستطيع ذلك الحاسوب جلب المشروع، كأن يسجّل الدخول حيث يوجد المشروع.`;
+      case "de":
+        return `Der Computer, auf den sie umzieht, konnte das Projekt dort, wo es liegt, nicht erreichen und deshalb die Arbeitskopie der Aufgabe nicht anlegen. Die Aufgabe zieht dorthin um, sobald dieser Computer das Projekt abrufen kann, etwa sobald er dort angemeldet ist, wo das Projekt liegt.`;
+      case "es":
+        return `El ordenador al que se muda no pudo llegar al proyecto donde está alojado, así que no pudo crear la copia de trabajo de la tarea. La tarea se muda allí cuando ese ordenador pueda obtener el proyecto, por ejemplo cuando haya iniciado sesión donde está alojado.`;
+      case "fr":
+        return `L’ordinateur vers lequel elle se déplace n’a pas pu joindre le projet là où il est hébergé, donc il n’a pas pu créer la copie de travail de la tâche. La tâche s’y déplace dès que cet ordinateur peut récupérer le projet, par exemple une fois connecté là où le projet est hébergé.`;
+      case "ja":
+        return `移動先のコンピューターはプロジェクトの置き場所に接続できなかったため、タスクの作業コピーを作れませんでした。そのコンピューターがプロジェクトを取得できるようになったら（たとえばプロジェクトの置き場所にサインインしたら）、タスクはそこへ移動します。`;
+      case "ko":
+        return `옮겨 갈 컴퓨터가 프로젝트가 있는 곳에 연결하지 못해서 작업 사본을 만들 수 없었어요. 그 컴퓨터가 프로젝트를 가져올 수 있게 되면(예를 들어 프로젝트가 있는 곳에 로그인하면) 작업이 그곳으로 옮겨 가요.`;
+      case "pl":
+        return `Komputer, na który się przenosi, nie mógł połączyć się z miejscem, w którym jest projekt, więc nie mógł utworzyć kopii roboczej zadania. Zadanie przeniesie się tam, gdy ten komputer będzie mógł pobrać projekt, na przykład gdy zaloguje się tam, gdzie jest projekt.`;
+      case "pt-BR":
+        return `O computador de destino não conseguiu alcançar o projeto onde ele fica, então não conseguiu criar a cópia de trabalho da tarefa. A tarefa vai para lá quando esse computador conseguir buscar o projeto, por exemplo depois de entrar na conta onde o projeto fica.`;
+      case "ru":
+        return `Компьютер, куда переносится задача, не смог связаться с местом, где лежит проект, поэтому не смог создать рабочую копию задачи. Задача перенесётся туда, когда этот компьютер сможет получить проект, например после входа туда, где лежит проект.`;
+      case "vi":
+        return `Máy tính mà tác vụ chuyển đến không kết nối được tới nơi lưu dự án, nên không thể tạo bản sao làm việc của tác vụ. Tác vụ chuyển đến đó khi máy tính đó lấy được dự án, chẳng hạn khi đã đăng nhập ở nơi lưu dự án.`;
+      case "zh-Hans":
+        return `要移到的电脑无法连到项目所在的地方，所以无法创建任务的工作副本。等那台电脑能获取项目后（例如在项目所在的地方登录后），任务就会移过去。`;
+      case "zh-Hant":
+        return `要移到的電腦無法連到專案所在的地方，所以無法建立任務的工作副本。等那台電腦能取得專案後（例如在專案所在的地方登入後），任務就會移過去。`;
+      case "en-XA":
+        return `[Ţĥé çöɱþûţéŕ îţ ɱöṽéš ţö çöûļð ñöţ ŕéáçĥ ţĥé þŕöĵéçţ ŵĥéŕé îţ ļîṽéš, šö îţ çöûļð ñöţ ɱáķé ţĥé ţášķ'š ŵöŕķîñĝ çöþý. Ţĥé ţášķ ɱöṽéš ţĥéŕé öñçé ţĥáţ çöɱþûţéŕ çáñ ƒéţçĥ ţĥé þŕöĵéçţ, šûçĥ áš öñçé îţ îš šîĝñéð îñ ŵĥéŕé ţĥé þŕöĵéçţ ļîṽéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The computer it moves to could not reach the project where it lives, so it could not make the task's working copy. The task moves there once that computer can fetch the project, such as once it is signed in where the project lives.‬`;
+    }
+    return `The computer it moves to could not reach the project where it lives, so it could not make the task's working copy. The task moves there once that computer can fetch the project, such as once it is signed in where the project lives.`;
   }
   function crewmateMoveReviewAsksFirstmate() {
     switch (currentLanguage()) {
@@ -84698,6 +85621,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Discarded‬`;
     }
     return `Discarded`;
+  }
+  function feedDiscardedSaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم التجاهل. حُفظ العمل. اختر «بدء من جديد» في سجل المهمة لاستعادته.`;
+      case "de":
+        return `Verworfen. Arbeit gespeichert. Wähle im Aufgabenprotokoll „Erneut starten“, um sie wiederherzustellen.`;
+      case "es":
+        return `Descartada. Trabajo guardado. Elige «Volver a iniciar» en la ficha de la tarea para recuperarlo.`;
+      case "fr":
+        return `Abandonnée. Travail enregistré. Choisissez « Redémarrer » dans la fiche de la tâche pour le récupérer.`;
+      case "ja":
+        return `破棄。作業は保存されています。タスクの記録で「もう一度開始」を選ぶと復元できます。`;
+      case "ko":
+        return `폐기함. 작업이 저장되었습니다. 작업 기록에서 ‘다시 시작’을 선택하면 복원됩니다.`;
+      case "pl":
+        return `Odrzucone. Praca została zapisana. Wybierz „Uruchom ponownie” w karcie zadania, aby ją przywrócić.`;
+      case "pt-BR":
+        return `Descartada. Trabalho salvo. Escolha “Iniciar de novo” no registro da tarefa para recuperá-lo.`;
+      case "ru":
+        return `Отброшена. Работа сохранена. Чтобы восстановить её, выберите «Запустить снова» в журнале задачи.`;
+      case "vi":
+        return `Đã hủy bỏ. Đã lưu công việc. Chọn “Bắt đầu lại” trong hồ sơ tác vụ để khôi phục.`;
+      case "zh-Hans":
+        return `已丢弃。工作已保存。在任务记录中选择“重新开始”即可恢复。`;
+      case "zh-Hant":
+        return `已捨棄。工作已儲存。在任務記錄中選擇「重新開始」即可還原。`;
+      case "en-XA":
+        return `[Ðîšçáŕðéð. Ŵöŕķ šáṽéð. Çĥööšé Šţáŕţ áĝáîñ öñ ţĥé ţášķ ŕéçöŕð ţö ŕéšţöŕé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Discarded. Work saved. Choose Start again on the task record to restore it.‬`;
+    }
+    return `Discarded. Work saved. Choose Start again on the task record to restore it.`;
   }
   function feedDiskFilling(input2) {
     const computer = input2.computer;
@@ -124987,6 +125943,209 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Drop task`;
   }
+  function recordEffortKeep(input2) {
+    const running = input2.running;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإبقاء على ${running}`;
+      case "de":
+        return `${running} behalten`;
+      case "es":
+        return `Mantener ${running}`;
+      case "fr":
+        return `Garder ${running}`;
+      case "ja":
+        return `${running} のままにする`;
+      case "ko":
+        return `${running} 유지`;
+      case "pl":
+        return `Zostaw ${running}`;
+      case "pt-BR":
+        return `Manter ${running}`;
+      case "ru":
+        return `Оставить ${running}`;
+      case "vi":
+        return `Giữ ${running}`;
+      case "zh-Hans":
+        return `保留 ${running}`;
+      case "zh-Hant":
+        return `保留 ${running}`;
+      case "en-XA":
+        return `[Ķééþ ${running} ~~]`;
+      case "ar-XB":
+        return `‮Keep ‬${running}`;
+    }
+    return `Keep ${running}`;
+  }
+  function recordEffortKeepCurrent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإبقاء على الاستدلال الحالي`;
+      case "de":
+        return `Aktuellen Denkaufwand behalten`;
+      case "es":
+        return `Mantener el razonamiento actual`;
+      case "fr":
+        return `Garder le raisonnement actuel`;
+      case "ja":
+        return `今の推論のままにする`;
+      case "ko":
+        return `현재 추론 유지`;
+      case "pl":
+        return `Zostaw obecne rozumowanie`;
+      case "pt-BR":
+        return `Manter o raciocínio atual`;
+      case "ru":
+        return `Оставить текущие рассуждения`;
+      case "vi":
+        return `Giữ suy luận hiện tại`;
+      case "zh-Hans":
+        return `保留当前推理`;
+      case "zh-Hant":
+        return `保留目前的推理`;
+      case "en-XA":
+        return `[Ķééþ çûŕŕéñţ ŕéášöñîñĝ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep current reasoning‬`;
+    }
+    return `Keep current reasoning`;
+  }
+  function recordEffortNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التغيير الآن`;
+      case "de":
+        return `Jetzt ändern`;
+      case "es":
+        return `Cambiar ahora`;
+      case "fr":
+        return `Changer maintenant`;
+      case "ja":
+        return `今すぐ変える`;
+      case "ko":
+        return `지금 바꾸기`;
+      case "pl":
+        return `Zmień teraz`;
+      case "pt-BR":
+        return `Mudar agora`;
+      case "ru":
+        return `Сменить сейчас`;
+      case "vi":
+        return `Đổi ngay`;
+      case "zh-Hans":
+        return `立即更改`;
+      case "zh-Hant":
+        return `立即更改`;
+      case "en-XA":
+        return `[Çĥáñĝé ñöŵ ~~~~]`;
+      case "ar-XB":
+        return `‮Change now‬`;
+    }
+    return `Change now`;
+  }
+  function recordEffortRunning(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتغيّر الاستدلال إلى ${to} الآن. يواصل من حيث توقف الدور الأخير.`;
+      case "de":
+        return `Denkaufwand wechselt jetzt zu ${to}. Es macht dort weiter, wo der letzte Durchgang aufgehört hat.`;
+      case "es":
+        return `Cambiando el razonamiento a ${to}. Retoma donde se detuvo el último turno.`;
+      case "fr":
+        return `Passage du raisonnement à ${to}. Il reprend là où le dernier tour s'est arrêté.`;
+      case "ja":
+        return `推論を ${to} に変えています。前のターンが止まったところから続けます。`;
+      case "ko":
+        return `추론을 ${to}(으)로 바꾸는 중입니다. 지난 차례가 멈춘 곳부터 이어갑니다.`;
+      case "pl":
+        return `Trwa zmiana rozumowania na ${to}. Praca będzie kontynuowana od miejsca, w którym zatrzymała się ostatnia tura.`;
+      case "pt-BR":
+        return `Mudando o raciocínio para ${to}. Continua de onde o último turno parou.`;
+      case "ru":
+        return `Рассуждения меняются на ${to}. Работа продолжится с того места, где остановился последний ход.`;
+      case "vi":
+        return `Đang đổi suy luận sang ${to}. Nó tiếp tục từ chỗ lượt trước dừng lại.`;
+      case "zh-Hans":
+        return `正在把推理改为 ${to}。它会从上一轮停下的地方继续。`;
+      case "zh-Hant":
+        return `正在把推理改為 ${to}。它會從上一輪停下的地方繼續。`;
+      case "en-XA":
+        return `[Çĥáñĝîñĝ ŕéášöñîñĝ ţö ${to} ñöŵ. Îţ þîçķš ûþ ŵĥéŕé ţĥé ļášţ ţûŕñ šţöþþéð. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Changing reasoning to ‬${to}‮ now. It picks up where the last turn stopped.‬`;
+    }
+    return `Changing reasoning to ${to} now. It picks up where the last turn stopped.`;
+  }
+  function recordEffortWaiting(input2) {
+    const running = input2.running;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سيتغيّر الاستدلال إلى ${to} عند انتهاء هذا الدور. يعمل على ${running} حتى ذلك الحين.`;
+      case "de":
+        return `Denkaufwand wechselt zu ${to}, sobald dieser Durchgang endet. Bis dahin arbeitet es mit ${running}.`;
+      case "es":
+        return `El razonamiento cambiará a ${to} cuando termine este turno. Hasta entonces trabaja en ${running}.`;
+      case "fr":
+        return `Le raisonnement passe à ${to} à la fin de ce tour. D'ici là, il travaille en ${running}.`;
+      case "ja":
+        return `このターンが終わったら推論を ${to} に変えます。それまでは ${running} で作業します。`;
+      case "ko":
+        return `이 차례가 끝나면 추론을 ${to}(으)로 바꿉니다. 그때까지 ${running}(으)로 작업합니다.`;
+      case "pl":
+        return `Zmiana rozumowania na ${to} nastąpi po zakończeniu tej tury. Do tego czasu działa na poziomie ${running}.`;
+      case "pt-BR":
+        return `O raciocínio vai mudar para ${to} quando este turno terminar. Até lá, trabalha em ${running}.`;
+      case "ru":
+        return `Рассуждения сменятся на ${to}, когда закончится этот ход. До тех пор работает на уровне ${running}.`;
+      case "vi":
+        return `Sẽ đổi suy luận sang ${to} khi lượt này kết thúc. Đến lúc đó vẫn làm việc ở mức ${running}.`;
+      case "zh-Hans":
+        return `这一轮结束后把推理改为 ${to}。在此之前按 ${running} 工作。`;
+      case "zh-Hant":
+        return `這一輪結束後把推理改為 ${to}。在此之前按 ${running} 工作。`;
+      case "en-XA":
+        return `[Çĥáñĝîñĝ ŕéášöñîñĝ ţö ${to} ŵĥéñ ţĥîš ţûŕñ éñðš. Îţ ŵöŕķš áţ ${running} ûñţîļ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Changing reasoning to ‬${to}‮ when this turn ends. It works at ‬${running}‮ until then.‬`;
+    }
+    return `Changing reasoning to ${to} when this turn ends. It works at ${running} until then.`;
+  }
+  function recordEffortWaitingUnknown(input2) {
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سيتغيّر الاستدلال إلى ${to} عند انتهاء هذا الدور.`;
+      case "de":
+        return `Denkaufwand wechselt zu ${to}, sobald dieser Durchgang endet.`;
+      case "es":
+        return `El razonamiento cambiará a ${to} cuando termine este turno.`;
+      case "fr":
+        return `Le raisonnement passe à ${to} à la fin de ce tour.`;
+      case "ja":
+        return `このターンが終わったら推論を ${to} に変えます。`;
+      case "ko":
+        return `이 차례가 끝나면 추론을 ${to}(으)로 바꿉니다.`;
+      case "pl":
+        return `Zmiana rozumowania na ${to} nastąpi po zakończeniu tej tury.`;
+      case "pt-BR":
+        return `O raciocínio vai mudar para ${to} quando este turno terminar.`;
+      case "ru":
+        return `Рассуждения сменятся на ${to}, когда закончится этот ход.`;
+      case "vi":
+        return `Sẽ đổi suy luận sang ${to} khi lượt này kết thúc.`;
+      case "zh-Hans":
+        return `这一轮结束后把推理改为 ${to}。`;
+      case "zh-Hant":
+        return `這一輪結束後把推理改為 ${to}。`;
+      case "en-XA":
+        return `[Çĥáñĝîñĝ ŕéášöñîñĝ ţö ${to} ŵĥéñ ţĥîš ţûŕñ éñðš. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Changing reasoning to ‬${to}‮ when this turn ends.‬`;
+    }
+    return `Changing reasoning to ${to} when this turn ends.`;
+  }
   function recordFactBranch() {
     switch (currentLanguage()) {
       case "ar":
@@ -130097,6 +131256,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮You replied under a card: ‬${words2}`;
     }
     return `You replied under a card: ${words2}`;
+  }
+  function recordRestoreDiscarded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حُفظ عملك. اختر «بدء من جديد» لاستعادته.`;
+      case "de":
+        return `Deine Arbeit ist gespeichert. Mit „Erneut starten“ stellst du sie wieder her.`;
+      case "es":
+        return `Tu trabajo está guardado. Elige «Volver a iniciar» para recuperarlo.`;
+      case "fr":
+        return `Votre travail est enregistré. Choisissez « Redémarrer » pour le récupérer.`;
+      case "ja":
+        return `作業は保存されています。「もう一度開始」を選ぶと復元できます。`;
+      case "ko":
+        return `작업이 저장되었습니다. ‘다시 시작’을 선택하면 복원됩니다.`;
+      case "pl":
+        return `Twoja praca została zapisana. Wybierz „Uruchom ponownie”, aby ją przywrócić.`;
+      case "pt-BR":
+        return `Seu trabalho está salvo. Escolha “Iniciar de novo” para recuperá-lo.`;
+      case "ru":
+        return `Работа сохранена. Чтобы восстановить её, выберите «Запустить снова».`;
+      case "vi":
+        return `Công việc đã được lưu. Chọn “Bắt đầu lại” để khôi phục.`;
+      case "zh-Hans":
+        return `工作已保存。选择“重新开始”即可恢复。`;
+      case "zh-Hant":
+        return `工作已儲存。選擇「重新開始」即可還原。`;
+      case "en-XA":
+        return `[Ýöûŕ ŵöŕķ îš šáṽéð. Çĥööšé Šţáŕţ áĝáîñ ţö ŕéšţöŕé îţ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your work is saved. Choose Start again to restore it.‬`;
+    }
+    return `Your work is saved. Choose Start again to restore it.`;
   }
   function recordReviewCarried(input2) {
     const head2 = input2.head;
@@ -148154,35 +149346,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAutomationKeptDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `مهام مجدولة أعدّها فرد الطاقم بطلبك وتستمر في العمل بعد إغلاق مهمتها. تعمل على حاسوبها حتى عندما يكون Infinitary مغلقًا.`;
+        return `مهام مجدولة أعدّها فرد الطاقم بطلبك وتستمر في العمل بعد إغلاق مهمتها أو نقلها إلى حاسوب آخر. تعمل على حاسوبها حتى عندما يكون Infinitary مغلقًا.`;
       case "de":
-        return `Jobs, die ein Crewmitglied auf deinen Wunsch eingerichtet hat und die nach dem Ende ihrer Aufgabe weiterlaufen. Sie laufen auf ihrem Computer, auch wenn Infinitary geschlossen ist.`;
+        return `Jobs, die ein Crewmitglied auf deinen Wunsch eingerichtet hat und die weiterlaufen, wenn ihre Aufgabe endet oder auf einen anderen Computer wechselt. Sie laufen auf ihrem Computer, auch wenn Infinitary geschlossen ist.`;
       case "es":
-        return `Trabajos que un tripulante configuró a petición tuya y que siguen en marcha después de cerrarse su tarea. Se ejecutan en su computadora aunque Infinitary esté cerrado.`;
+        return `Trabajos que un tripulante configuró a petición tuya y que siguen en marcha después de que su tarea se cierre o pase a otra computadora. Se ejecutan en su computadora aunque Infinitary esté cerrado.`;
       case "fr":
-        return `Des programmes qu’un équipier a mis en place à votre demande et qui continuent de tourner après la clôture de leur tâche. Ils tournent sur leur ordinateur, même quand Infinitary est fermé.`;
+        return `Des programmes qu’un équipier a mis en place à votre demande et qui continuent de tourner après la clôture de leur tâche ou son passage sur un autre ordinateur. Ils tournent sur leur ordinateur, même quand Infinitary est fermé.`;
       case "ja":
-        return `あなたの依頼で乗組員が設定し、タスクが閉じたあとも動き続けるジョブです。Infinitary を閉じていても、そのコンピューター上で動きます。`;
+        return `あなたの依頼で乗組員が設定し、タスクが閉じたあとや別のコンピューターへ移ったあとも動き続けるジョブです。Infinitary を閉じていても、そのコンピューター上で動きます。`;
       case "ko":
-        return `요청에 따라 선원이 설정했고, 작업이 닫힌 뒤에도 계속 실행되는 백그라운드 작업이에요. Infinitary가 닫혀 있어도 해당 컴퓨터에서 실행돼요.`;
+        return `요청에 따라 선원이 설정했고, 작업이 닫히거나 다른 컴퓨터로 옮겨진 뒤에도 계속 실행되는 백그라운드 작업이에요. Infinitary가 닫혀 있어도 해당 컴퓨터에서 실행돼요.`;
       case "pl":
-        return `Procesy, które członek załogi skonfigurował na twoją prośbę i które działają dalej po zamknięciu jego zadania. Działają na swoim komputerze, nawet gdy aplikacja Infinitary jest zamknięta.`;
+        return `Procesy, które członek załogi skonfigurował na twoją prośbę i które działają dalej po zamknięciu jego zadania lub przeniesieniu tego zadania na inny komputer. Działają na swoim komputerze, nawet gdy aplikacja Infinitary jest zamknięta.`;
       case "pt-BR":
-        return `Rotinas que um tripulante configurou a seu pedido e que continuam rodando depois que a tarefa delas foi fechada. Elas rodam no computador delas mesmo com o Infinitary fechado.`;
+        return `Rotinas que um tripulante configurou a seu pedido e que continuam rodando depois que a tarefa delas foi fechada ou foi para outro computador. Elas rodam no computador delas mesmo com o Infinitary fechado.`;
       case "ru":
-        return `Задания, которые член экипажа настроил по вашей просьбе и которые продолжают работать после закрытия его задачи. Они работают на своём компьютере, даже когда приложение Infinitary закрыто.`;
+        return `Задания, которые член экипажа настроил по вашей просьбе и которые продолжают работать после закрытия его задачи или её переноса на другой компьютер. Они работают на своём компьютере, даже когда приложение Infinitary закрыто.`;
       case "vi":
-        return `Các công việc mà thủy thủ đã thiết lập theo yêu cầu của bạn và vẫn tiếp tục chạy sau khi tác vụ đóng lại. Chúng chạy trên máy tính đó ngay cả khi Infinitary đã đóng.`;
+        return `Các công việc mà thủy thủ đã thiết lập theo yêu cầu của bạn và vẫn tiếp tục chạy sau khi tác vụ đóng lại hoặc chuyển sang máy tính khác. Chúng chạy trên máy tính đó ngay cả khi Infinitary đã đóng.`;
       case "zh-Hans":
-        return `船员按你的要求设置、在任务关闭后仍继续运行的作业。即使 Infinitary 已关闭，它们也会在各自的电脑上运行。`;
+        return `船员按你的要求设置、在任务关闭或移到另一台电脑后仍继续运行的作业。即使 Infinitary 已关闭，它们也会在各自的电脑上运行。`;
       case "zh-Hant":
-        return `船員依你的要求設定、在任務關閉後仍繼續執行的工作。即使 Infinitary 已關閉，它們也會在各自的電腦上執行。`;
+        return `船員依你的要求設定、在任務關閉或移到另一台電腦後仍繼續執行的工作。即使 Infinitary 已關閉，它們也會在各自的電腦上執行。`;
       case "en-XA":
-        return `[Ĵöƀš á çŕéŵɱáţé šéţ ûþ áţ ýöûŕ ášķ ţĥáţ ķééþ ŕûññîñĝ áƒţéŕ ţĥéîŕ ţášķ çļöšéð. Ţĥéý ŕûñ öñ ţĥéîŕ çöɱþûţéŕ éṽéñ ŵĥîļé Îñƒîñîţáŕý îš çļöšéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ĵöƀš á çŕéŵɱáţé šéţ ûþ áţ ýöûŕ ášķ ţĥáţ ķééþ ŕûññîñĝ áƒţéŕ ţĥéîŕ ţášķ çļöšéð öŕ ɱöṽéð ţö áñöţĥéŕ çöɱþûţéŕ. Ţĥéý ŕûñ öñ ţĥéîŕ çöɱþûţéŕ éṽéñ ŵĥîļé Îñƒîñîţáŕý îš çļöšéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Jobs a crewmate set up at your ask that keep running after their task closed. They run on their computer even while Infinitary is closed.‬`;
+        return `‮Jobs a crewmate set up at your ask that keep running after their task closed or moved to another computer. They run on their computer even while Infinitary is closed.‬`;
     }
-    return `Jobs a crewmate set up at your ask that keep running after their task closed. They run on their computer even while Infinitary is closed.`;
+    return `Jobs a crewmate set up at your ask that keep running after their task closed or moved to another computer. They run on their computer even while Infinitary is closed.`;
   }
   function settingsAutomationKeptForget(input2) {
     const computer = input2.computer;
@@ -163603,6 +164795,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Keep it on`;
   }
+  function settingsDevicesAbilityMoveTo(input2) {
+    const device = input2.device;
+    switch (currentLanguage()) {
+      case "ar":
+        return `فعّله لنقل نائب القبطان إلى ${device}. حاسوب واحد فقط يشغّله.`;
+      case "de":
+        return `Schalte ein, um deinen ersten Offizier auf ${device} umzuziehen. Nur ein Computer führt ihn aus.`;
+      case "es":
+        return `Actívalo para mudar tu primer oficial a ${device}. Solo una computadora lo ejecuta.`;
+      case "fr":
+        return `Activez pour déplacer votre second sur ${device}. Un seul ordinateur le fait tourner.`;
+      case "ja":
+        return `オンにすると一等航海士を ${device} へ移します。一等航海士を実行するコンピューターは1台だけです。`;
+      case "ko":
+        return `켜면 일등항해사를 ${device}(으)로 옮겨요. 일등항해사는 한 컴퓨터에서만 실행돼요.`;
+      case "pl":
+        return `Włącz, aby przenieść twojego pierwszego oficera na komputer ${device}. Działa tylko na jednym komputerze.`;
+      case "pt-BR":
+        return `Ative para mudar seu imediato para ${device}. Só um computador o executa.`;
+      case "ru":
+        return `Включите, чтобы перенести старпома на ${device}. Запускать его может только один компьютер.`;
+      case "vi":
+        return `Bật để chuyển thuyền phó của bạn sang ${device}. Chỉ một máy tính chạy thuyền phó.`;
+      case "zh-Hans":
+        return `打开即可把你的大副搬到 ${device}。只有一台电脑运行它。`;
+      case "zh-Hant":
+        return `開啟即可把你的大副搬到 ${device}。只有一台電腦執行它。`;
+      case "en-XA":
+        return `[Ţûŕñ öñ ţö ɱöṽé ýöûŕ ƒîŕšţ ɱáţé ţö ${device}. Öñļý öñé çöɱþûţéŕ ŕûñš îţ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn on to move your first mate to ‬${device}‮. Only one computer runs it.‬`;
+    }
+    return `Turn on to move your first mate to ${device}. Only one computer runs it.`;
+  }
   function settingsDevicesAbilityRun() {
     switch (currentLanguage()) {
       case "ar":
@@ -163868,6 +165094,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${device}‮ runs your first mate‬`;
     }
     return `${device} runs your first mate`;
+  }
+  function settingsDevicesAbilityRunsOn(input2) {
+    const device = input2.device;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل نائب القبطان على ${device}. حاسوب واحد فقط يشغّله.`;
+      case "de":
+        return `Dein erster Offizier läuft auf ${device}. Nur ein Computer führt ihn aus.`;
+      case "es":
+        return `Tu primer oficial se ejecuta en ${device}. Solo una computadora lo ejecuta.`;
+      case "fr":
+        return `Votre second tourne sur ${device}. Un seul ordinateur le fait tourner.`;
+      case "ja":
+        return `一等航海士は ${device} で動いています。一等航海士を実行するコンピューターは1台だけです。`;
+      case "ko":
+        return `일등항해사가 ${device}에서 실행돼요. 일등항해사는 한 컴퓨터에서만 실행돼요.`;
+      case "pl":
+        return `Twój pierwszy oficer działa na komputerze ${device}. Działa tylko na jednym komputerze.`;
+      case "pt-BR":
+        return `Seu imediato roda em ${device}. Só um computador o executa.`;
+      case "ru":
+        return `Ваш старпом работает на ${device}. Запускать его может только один компьютер.`;
+      case "vi":
+        return `Thuyền phó của bạn chạy trên ${device}. Chỉ một máy tính chạy thuyền phó.`;
+      case "zh-Hans":
+        return `你的大副在 ${device} 上运行。只有一台电脑运行它。`;
+      case "zh-Hant":
+        return `你的大副在 ${device} 上執行。只有一台電腦執行它。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ŕûñš öñ ${device}. Öñļý öñé çöɱþûţéŕ ŕûñš îţ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate runs on ‬${device}‮. Only one computer runs it.‬`;
+    }
+    return `Your first mate runs on ${device}. Only one computer runs it.`;
   }
   function settingsDevicesAbilityTurnOff() {
     switch (currentLanguage()) {
@@ -168516,6 +169776,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Could not check ${device}. Try again in a moment.`;
   }
+  function settingsDevicesMoveFrom(input2) {
+    const device = input2.device;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل نائب القبطان على ${device}. إلى أي حاسوب تنقله أولًا؟`;
+      case "de":
+        return `Dein erster Offizier läuft auf ${device}. Auf welchen Computer soll er zuerst umziehen?`;
+      case "es":
+        return `Tu primer oficial se ejecuta en ${device}. ¿A qué computadora mudarlo primero?`;
+      case "fr":
+        return `Votre second tourne sur ${device}. Vers quel ordinateur le déplacer d’abord ?`;
+      case "ja":
+        return `一等航海士は ${device} で動いています。まずどのコンピューターへ移しますか？`;
+      case "ko":
+        return `일등항해사가 ${device}에서 실행돼요. 먼저 어느 컴퓨터로 옮길까요?`;
+      case "pl":
+        return `Twój pierwszy oficer działa na komputerze ${device}. Na który komputer najpierw go przenieść?`;
+      case "pt-BR":
+        return `Seu imediato roda em ${device}. Para qual computador mudá-lo primeiro?`;
+      case "ru":
+        return `Ваш старпом работает на ${device}. На какой компьютер сначала его перенести?`;
+      case "vi":
+        return `Thuyền phó của bạn chạy trên ${device}. Chuyển thuyền phó sang máy tính nào trước?`;
+      case "zh-Hans":
+        return `你的大副在 ${device} 上运行。要先把它搬到哪台电脑？`;
+      case "zh-Hant":
+        return `你的大副在 ${device} 上執行。要先把它搬到哪台電腦？`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ŕûñš öñ ${device}. Ŵĥîçĥ çöɱþûţéŕ šĥöûļð îţ ɱöṽé ţö ƒîŕšţ? ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate runs on ‬${device}‮. Which computer should it move to first?‬`;
+    }
+    return `Your first mate runs on ${device}. Which computer should it move to first?`;
+  }
   function settingsDevicesMoveHereNamed(input2) {
     const device = input2.device;
     switch (currentLanguage()) {
@@ -169018,6 +170312,74 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your Secrets go along, sealed with ${device}'s own lock, once you confirm on this computer at Move now. Your approving devices go along, and this computer becomes one. Saved choices start empty there.`;
   }
+  function settingsDevicesMoveSecretsGoApproversHereView(input2) {
+    const device = input2.device;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتقل أسرارك أيضًا، مختومة بقفل ${device} الخاص، بعد أن تؤكد هنا عند «النقل الآن». تنتقل الأجهزة التي توافق، ويصبح هذا الحاسوب واحدًا منها. تبدأ القرارات المحفوظة فارغة هناك.`;
+      case "de":
+        return `Deine Geheimnisse ziehen mit, versiegelt mit dem eigenen Schloss von ${device}, sobald du hier bei „Jetzt umziehen“ bestätigst. Deine freigebenden Geräte ziehen mit, und dieser Computer wird eines davon. Gespeicherte Entscheidungen beginnen dort leer.`;
+      case "es":
+        return `Tus Secretos se mudan también, sellados con el propio candado de ${device}, cuando confirmes aquí al pulsar Mudar ahora. Tus dispositivos que aprueban se mudan, y esta computadora pasa a ser uno de ellos. Las decisiones guardadas empiezan vacías allí.`;
+      case "fr":
+        return `Vos Secrets suivent, scellés avec le verrou propre à ${device}, une fois que vous confirmez ici avec Déplacer maintenant. Vos appareils d’approbation suivent, et cet ordinateur en devient un. Les choix enregistrés repartent de zéro là-bas.`;
+      case "ja":
+        return `「今すぐ移す」でここで確認すると、シークレットも ${device} 自身の鍵で封をして一緒に移ります。承認するデバイスも一緒に移り、このコンピューターもその一つになります。保存された判断は、そこでは空から始まります。`;
+      case "ko":
+        return `지금 옮기기에서 여기서 확인하면 비밀 정보도 ${device} 자체 잠금으로 봉인되어 함께 옮겨져요. 승인 기기도 함께 옮겨지고, 이 컴퓨터도 승인 기기가 돼요. 저장된 선택은 그곳에서 비어 있는 상태로 시작해요.`;
+      case "pl":
+        return `Twoje Sekrety przeniosą się razem z nim, zapieczętowane własnym zamkiem komputera ${device}, gdy potwierdzisz to tutaj po kliknięciu „Przenieś teraz”. Przeniosą się też twoje urządzenia zatwierdzające, a ten komputer stanie się jednym z nich. Zapisane wybory zaczną tam od zera.`;
+      case "pt-BR":
+        return `Seus Segredos vão junto, selados com o próprio cadeado de ${device}, assim que você confirmar aqui em Mudar agora. Seus dispositivos que aprovam vão junto, e este computador passa a ser um deles. Escolhas salvas começam vazias lá.`;
+      case "ru":
+        return `Ваши Секреты переедут вместе с ним, запечатанные собственным замком компьютера ${device}, когда вы подтвердите это здесь кнопкой «Перенести сейчас». Устройства, которые одобряют использование секретов, тоже переедут, и этот компьютер станет одним из них. Сохранённых решений там поначалу не будет.`;
+      case "vi":
+        return `Bí mật của bạn sẽ chuyển theo, được niêm phong bằng khóa riêng của ${device}, ngay khi bạn xác nhận tại đây ở bước Chuyển ngay. Các thiết bị duyệt của bạn cũng chuyển theo, và máy tính này trở thành một trong số đó. Các lựa chọn đã lưu sẽ bắt đầu trống ở đó.`;
+      case "zh-Hans":
+        return `你在这里点“立即搬移”并确认后，你的机密也会一起搬过去，用 ${device} 自己的锁密封。你的批准设备也会一起搬过去，这台电脑也会成为其中之一。已保存的决定在那里从空开始。`;
+      case "zh-Hant":
+        return `你在這裡按「立即搬移」並確認後，你的機密也會一起搬過去，用 ${device} 自己的鎖密封。你的核准裝置也會一起搬過去，這台電腦也會成為其中之一。已儲存的決定在那裡從空開始。`;
+      case "en-XA":
+        return `[Ýöûŕ Šéçŕéţš ĝö áļöñĝ, šéáļéð ŵîţĥ ${device}'š öŵñ ļöçķ, öñçé ýöû çöñƒîŕɱ ĥéŕé áţ Ṁöṽé ñöŵ. Ýöûŕ áþþŕöṽîñĝ ðéṽîçéš ĝö áļöñĝ, áñð ţĥîš çöɱþûţéŕ ƀéçöɱéš öñé. Šáṽéð çĥöîçéš šţáŕţ éɱþţý ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your Secrets go along, sealed with ‬${device}‮'s own lock, once you confirm here at Move now. Your approving devices go along, and this computer becomes one. Saved choices start empty there.‬`;
+    }
+    return `Your Secrets go along, sealed with ${device}'s own lock, once you confirm here at Move now. Your approving devices go along, and this computer becomes one. Saved choices start empty there.`;
+  }
+  function settingsDevicesMoveSecretsGoApproversView(input2) {
+    const device = input2.device;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتقل أسرارك أيضًا، مختومة بقفل ${device} الخاص، بعد أن تؤكد هنا عند «النقل الآن». تنتقل الأجهزة التي توافق أيضًا. تبدأ القرارات المحفوظة فارغة هناك.`;
+      case "de":
+        return `Deine Geheimnisse ziehen mit, versiegelt mit dem eigenen Schloss von ${device}, sobald du hier bei „Jetzt umziehen“ bestätigst. Deine freigebenden Geräte ziehen auch mit. Gespeicherte Entscheidungen beginnen dort leer.`;
+      case "es":
+        return `Tus Secretos se mudan también, sellados con el propio candado de ${device}, cuando confirmes aquí al pulsar Mudar ahora. Tus dispositivos que aprueban también se mudan. Las decisiones guardadas empiezan vacías allí.`;
+      case "fr":
+        return `Vos Secrets suivent, scellés avec le verrou propre à ${device}, une fois que vous confirmez ici avec Déplacer maintenant. Vos appareils d’approbation suivent aussi. Les choix enregistrés repartent de zéro là-bas.`;
+      case "ja":
+        return `「今すぐ移す」でここで確認すると、シークレットも ${device} 自身の鍵で封をして一緒に移ります。承認するデバイスも一緒に移ります。保存された判断は、そこでは空から始まります。`;
+      case "ko":
+        return `지금 옮기기에서 여기서 확인하면 비밀 정보도 ${device} 자체 잠금으로 봉인되어 함께 옮겨져요. 승인 기기도 함께 옮겨져요. 저장된 선택은 그곳에서 비어 있는 상태로 시작해요.`;
+      case "pl":
+        return `Twoje Sekrety przeniosą się razem z nim, zapieczętowane własnym zamkiem komputera ${device}, gdy potwierdzisz to tutaj po kliknięciu „Przenieś teraz”. Przeniosą się też twoje urządzenia zatwierdzające. Zapisane wybory zaczną tam od zera.`;
+      case "pt-BR":
+        return `Seus Segredos vão junto, selados com o próprio cadeado de ${device}, assim que você confirmar aqui em Mudar agora. Seus dispositivos que aprovam também vão junto. Escolhas salvas começam vazias lá.`;
+      case "ru":
+        return `Ваши Секреты переедут вместе с ним, запечатанные собственным замком компьютера ${device}, когда вы подтвердите это здесь кнопкой «Перенести сейчас». Устройства, которые одобряют использование секретов, тоже переедут. Сохранённых решений там поначалу не будет.`;
+      case "vi":
+        return `Bí mật của bạn sẽ chuyển theo, được niêm phong bằng khóa riêng của ${device}, ngay khi bạn xác nhận tại đây ở bước Chuyển ngay. Các thiết bị duyệt của bạn cũng chuyển theo. Các lựa chọn đã lưu sẽ bắt đầu trống ở đó.`;
+      case "zh-Hans":
+        return `你在这里点“立即搬移”并确认后，你的机密也会一起搬过去，用 ${device} 自己的锁密封。你的批准设备也会一起搬过去。已保存的决定在那里从空开始。`;
+      case "zh-Hant":
+        return `你在這裡按「立即搬移」並確認後，你的機密也會一起搬過去，用 ${device} 自己的鎖密封。你的核准裝置也會一起搬過去。已儲存的決定在那裡從空開始。`;
+      case "en-XA":
+        return `[Ýöûŕ Šéçŕéţš ĝö áļöñĝ, šéáļéð ŵîţĥ ${device}'š öŵñ ļöçķ, öñçé ýöû çöñƒîŕɱ ĥéŕé áţ Ṁöṽé ñöŵ. Ýöûŕ áþþŕöṽîñĝ ðéṽîçéš ĝö áļöñĝ ţöö. Šáṽéð çĥöîçéš šţáŕţ éɱþţý ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your Secrets go along, sealed with ‬${device}‮'s own lock, once you confirm here at Move now. Your approving devices go along too. Saved choices start empty there.‬`;
+    }
+    return `Your Secrets go along, sealed with ${device}'s own lock, once you confirm here at Move now. Your approving devices go along too. Saved choices start empty there.`;
+  }
   function settingsDevicesMoveSecretsGoOwn(input2) {
     const device = input2.device;
     switch (currentLanguage()) {
@@ -169051,6 +170413,107 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your Secrets go along, sealed with ‬${device}‮'s own lock, once you confirm on this computer at Move now. ‬${device}‮ keeps Secrets of its own, so your first mate there asks which to use.‬`;
     }
     return `Your Secrets go along, sealed with ${device}'s own lock, once you confirm on this computer at Move now. ${device} keeps Secrets of its own, so your first mate there asks which to use.`;
+  }
+  function settingsDevicesMoveSecretsGoOwnView(input2) {
+    const device = input2.device;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنتقل أسرارك أيضًا، مختومة بقفل ${device} الخاص، بعد أن تؤكد هنا عند «النقل الآن». لدى ${device} أسرار خاصة به، لذا يسألك نائب القبطان هناك أيها يستخدم.`;
+      case "de":
+        return `Deine Geheimnisse ziehen mit, versiegelt mit dem eigenen Schloss von ${device}, sobald du hier bei „Jetzt umziehen“ bestätigst. ${device} hat eigene Geheimnisse, also fragt dein erster Offizier dort, welche er verwenden soll.`;
+      case "es":
+        return `Tus Secretos se mudan también, sellados con el propio candado de ${device}, cuando confirmes aquí al pulsar Mudar ahora. ${device} tiene Secretos propios, así que tu primer oficial allí te pregunta cuáles usar.`;
+      case "fr":
+        return `Vos Secrets suivent, scellés avec le verrou propre à ${device}, une fois que vous confirmez ici avec Déplacer maintenant. ${device} a ses propres Secrets, donc votre second vous demande là-bas lesquels utiliser.`;
+      case "ja":
+        return `「今すぐ移す」でここで確認すると、シークレットも ${device} 自身の鍵で封をして一緒に移ります。${device} には独自のシークレットがあるため、そこで一等航海士がどちらを使うか尋ねます。`;
+      case "ko":
+        return `지금 옮기기에서 여기서 확인하면 비밀 정보도 ${device} 자체 잠금으로 봉인되어 함께 옮겨져요. ${device}에는 자체 비밀 정보가 있어서 그곳의 일등항해사가 어느 것을 쓸지 물어봐요.`;
+      case "pl":
+        return `Twoje Sekrety przeniosą się razem z nim, zapieczętowane własnym zamkiem komputera ${device}, gdy potwierdzisz to tutaj po kliknięciu „Przenieś teraz”. Komputer ${device} ma też własne Sekrety, więc twój pierwszy oficer będzie tam pytać, których użyć.`;
+      case "pt-BR":
+        return `Seus Segredos vão junto, selados com o próprio cadeado de ${device}, assim que você confirmar aqui em Mudar agora. ${device} tem Segredos próprios, então seu imediato lá pergunta quais usar.`;
+      case "ru":
+        return `Ваши Секреты переедут вместе с ним, запечатанные собственным замком компьютера ${device}, когда вы подтвердите это здесь кнопкой «Перенести сейчас». На компьютере ${device} есть свои Секреты, поэтому старпом там спросит, какие использовать.`;
+      case "vi":
+        return `Bí mật của bạn sẽ chuyển theo, được niêm phong bằng khóa riêng của ${device}, ngay khi bạn xác nhận tại đây ở bước Chuyển ngay. ${device} có sẵn Bí mật riêng, nên thuyền phó ở đó sẽ hỏi nên dùng bộ nào.`;
+      case "zh-Hans":
+        return `你在这里点“立即搬移”并确认后，你的机密也会一起搬过去，用 ${device} 自己的锁密封。${device} 有它自己的机密，所以那里的大副会问你用哪一套。`;
+      case "zh-Hant":
+        return `你在這裡按「立即搬移」並確認後，你的機密也會一起搬過去，用 ${device} 自己的鎖密封。${device} 有它自己的機密，所以那裡的大副會問你要用哪一套。`;
+      case "en-XA":
+        return `[Ýöûŕ Šéçŕéţš ĝö áļöñĝ, šéáļéð ŵîţĥ ${device}'š öŵñ ļöçķ, öñçé ýöû çöñƒîŕɱ ĥéŕé áţ Ṁöṽé ñöŵ. ${device} ķééþš Šéçŕéţš öƒ îţš öŵñ, šö ýöûŕ ƒîŕšţ ɱáţé ţĥéŕé ášķš ŵĥîçĥ ţö ûšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your Secrets go along, sealed with ‬${device}‮'s own lock, once you confirm here at Move now. ‬${device}‮ keeps Secrets of its own, so your first mate there asks which to use.‬`;
+    }
+    return `Your Secrets go along, sealed with ${device}'s own lock, once you confirm here at Move now. ${device} keeps Secrets of its own, so your first mate there asks which to use.`;
+  }
+  function settingsDevicesMoveSecretsNoApprover(input2) {
+    const device = input2.device;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن لهذه النافذة الموافقة على النقل. تبقى أسرارك على هذا الحاسوب. أضفها مجددًا على ${device} بعد النقل.`;
+      case "de":
+        return `Dieses Fenster kann die Übertragung nicht freigeben. Deine Geheimnisse bleiben auf diesem Computer. Füge sie nach dem Umzug auf ${device} erneut hinzu.`;
+      case "es":
+        return `Esta ventana no puede aprobar la transferencia. Tus Secretos se quedan en esta computadora. Vuelve a agregarlos en ${device} después de la mudanza.`;
+      case "fr":
+        return `Cette fenêtre ne peut pas approuver le transfert. Vos Secrets restent sur cet ordinateur. Ajoutez-les à nouveau sur ${device} après le déplacement.`;
+      case "ja":
+        return `このウィンドウでは転送を承認できません。シークレットはこのコンピューターに残ります。移動後に ${device} でもう一度追加してください。`;
+      case "ko":
+        return `이 창에서는 전송을 승인할 수 없어요. 비밀 정보는 이 컴퓨터에 남아요. 옮긴 뒤 ${device}에 다시 추가하세요.`;
+      case "pl":
+        return `W tym oknie nie można zatwierdzić przeniesienia. Twoje Sekrety zostają na tym komputerze. Po przeniesieniu dodaj je ponownie na komputerze ${device}.`;
+      case "pt-BR":
+        return `Esta janela não pode aprovar a transferência. Seus Segredos ficam neste computador. Adicione-os de novo em ${device} após a mudança.`;
+      case "ru":
+        return `В этом окне нельзя одобрить перенос. Ваши Секреты останутся на этом компьютере. После переноса добавьте их заново на компьютере ${device}.`;
+      case "vi":
+        return `Cửa sổ này không thể duyệt việc chuyển. Bí mật của bạn ở lại trên máy tính này. Hãy thêm lại trên ${device} sau khi chuyển.`;
+      case "zh-Hans":
+        return `这个窗口无法批准转移。你的机密留在这台电脑上。搬移后，请在 ${device} 上重新添加。`;
+      case "zh-Hant":
+        return `這個視窗無法核准移轉。你的機密留在這台電腦上。搬移後，請在 ${device} 上重新加入。`;
+      case "en-XA":
+        return `[Ţĥîš ŵîñðöŵ çáññöţ áþþŕöṽé á ţŕáñšƒéŕ. Ýöûŕ Šéçŕéţš šţáý öñ ţĥîš çöɱþûţéŕ. Åðð ţĥéɱ áĝáîñ öñ ${device} áƒţéŕ ţĥé ɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This window cannot approve a transfer. Your Secrets stay on this computer. Add them again on ‬${device}‮ after the move.‬`;
+    }
+    return `This window cannot approve a transfer. Your Secrets stay on this computer. Add them again on ${device} after the move.`;
+  }
+  function settingsDevicesMoveSecretsNotSigned() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يتأكّد نقل الأسرار. يبقى نائب القبطان على هذا الحاسوب. اضغط «النقل الآن» للمحاولة مجددًا.`;
+      case "de":
+        return `Die Übertragung der Geheimnisse wurde nicht bestätigt. Dein erster Offizier bleibt auf diesem Computer. Drücke „Jetzt umziehen“, um es erneut zu versuchen.`;
+      case "es":
+        return `No se confirmó la transferencia de Secretos. Tu primer oficial se queda en esta computadora. Pulsa Mudar ahora para volver a intentarlo.`;
+      case "fr":
+        return `Vous n’avez pas confirmé le transfert des Secrets. Votre second reste sur cet ordinateur. Appuyez sur Déplacer maintenant pour réessayer.`;
+      case "ja":
+        return `シークレットの転送を確認できませんでした。一等航海士はこのコンピューターに残ります。「今すぐ移す」を押してやり直してください。`;
+      case "ko":
+        return `비밀 정보 전송을 확인하지 않았어요. 일등항해사는 이 컴퓨터에 남아요. 지금 옮기기를 눌러 다시 시도하세요.`;
+      case "pl":
+        return `Nie potwierdzono przeniesienia Sekretów. Twój pierwszy oficer zostaje na tym komputerze. Kliknij „Przenieś teraz”, aby spróbować ponownie.`;
+      case "pt-BR":
+        return `A transferência de Segredos não foi confirmada. Seu imediato fica neste computador. Pressione Mudar agora para tentar de novo.`;
+      case "ru":
+        return `Перенос Секретов не подтверждён. Ваш старпом остаётся на этом компьютере. Нажмите «Перенести сейчас», чтобы повторить попытку.`;
+      case "vi":
+        return `Việc chuyển Bí mật chưa được xác nhận. Thuyền phó của bạn ở lại trên máy tính này. Nhấn Chuyển ngay để thử lại.`;
+      case "zh-Hans":
+        return `未确认转移机密。你的大副留在这台电脑上。点“立即搬移”重试。`;
+      case "zh-Hant":
+        return `未確認移轉機密。你的大副留在這台電腦上。按「立即搬移」重試。`;
+      case "en-XA":
+        return `[Ţĥé ţŕáñšƒéŕ öƒ Šéçŕéţš ŵáš ñöţ çöñƒîŕɱéð. Ýöûŕ ƒîŕšţ ɱáţé šţáýš öñ ţĥîš çöɱþûţéŕ. Þŕéšš Ṁöṽé ñöŵ ţö ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The transfer of Secrets was not confirmed. Your first mate stays on this computer. Press Move now to try again.‬`;
+    }
+    return `The transfer of Secrets was not confirmed. Your first mate stays on this computer. Press Move now to try again.`;
   }
   function settingsDevicesMoveSecretsRefused() {
     switch (currentLanguage()) {
@@ -169220,6 +170683,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your Secrets stay on this computer: ${device} runs an older Infinitary that cannot take them. Update it there before the move, or add them again on ${device} afterwards.`;
   }
+  function settingsDevicesMoveStartAgainOn(input2) {
+    const device = input2.device;
+    switch (currentLanguage()) {
+      case "ar":
+        return `شغّل نائب القبطان على ${device} مجددًا`;
+      case "de":
+        return `Meinen ersten Offizier wieder auf ${device} starten`;
+      case "es":
+        return `Volver a iniciar mi primer oficial en ${device}`;
+      case "fr":
+        return `Relancer mon second sur ${device}`;
+      case "ja":
+        return `一等航海士を ${device} でもう一度起動`;
+      case "ko":
+        return `일등항해사를 ${device}에서 다시 시작`;
+      case "pl":
+        return `Uruchom mojego pierwszego oficera ponownie na komputerze ${device}`;
+      case "pt-BR":
+        return `Iniciar meu imediato de novo em ${device}`;
+      case "ru":
+        return `Снова запустить старпома на ${device}`;
+      case "vi":
+        return `Khởi chạy lại thuyền phó của tôi trên ${device}`;
+      case "zh-Hans":
+        return `在 ${device} 上重新启动我的大副`;
+      case "zh-Hant":
+        return `在 ${device} 上重新啟動我的大副`;
+      case "en-XA":
+        return `[Šţáŕţ ɱý ƒîŕšţ ɱáţé öñ ${device} áĝáîñ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Start my first mate on ‬${device}‮ again‬`;
+    }
+    return `Start my first mate on ${device} again`;
+  }
   function settingsDevicesMoveStartAtLogin(input2) {
     const device = input2.device;
     switch (currentLanguage()) {
@@ -169353,6 +170850,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮If ‬${device}‮ comes back, it may run your first mate too. Your devices stay with this computer and refuse ‬${device}‮.‬`;
     }
     return `If ${device} comes back, it may run your first mate too. Your devices stay with this computer and refuse ${device}.`;
+  }
+  function settingsDevicesMoveStartOn(input2) {
+    const device = input2.device;
+    switch (currentLanguage()) {
+      case "ar":
+        return `شغّله على ${device}`;
+      case "de":
+        return `Auf ${device} starten`;
+      case "es":
+        return `Iniciarlo en ${device}`;
+      case "fr":
+        return `Le lancer sur ${device}`;
+      case "ja":
+        return `${device} で起動`;
+      case "ko":
+        return `${device}에서 시작`;
+      case "pl":
+        return `Uruchom na komputerze ${device}`;
+      case "pt-BR":
+        return `Iniciar em ${device}`;
+      case "ru":
+        return `Запустить на ${device}`;
+      case "vi":
+        return `Khởi chạy trên ${device}`;
+      case "zh-Hans":
+        return `在 ${device} 上启动`;
+      case "zh-Hant":
+        return `在 ${device} 上啟動`;
+      case "en-XA":
+        return `[Šţáŕţ îţ öñ ${device} ~~~~]`;
+      case "ar-XB":
+        return `‮Start it on ‬${device}`;
+    }
+    return `Start it on ${device}`;
   }
   function settingsDevicesMoveStartedSecretsStay(input2) {
     const device = input2.device;
@@ -182966,6 +184497,106 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Has ${version2} and restarts on it once you leave it.`;
   }
+  function settingsHomeLogin(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابدأ نائب القبطان عند تسجيل الدخول إلى ${computer}.`;
+      case "de":
+        return `Deinen ersten Offizier starten, wenn du dich an ${computer} anmeldest.`;
+      case "es":
+        return `Iniciar a tu primer oficial cuando inicies sesión en ${computer}.`;
+      case "fr":
+        return `Démarrer votre second quand vous vous connectez à ${computer}.`;
+      case "ja":
+        return `${computer} にサインインすると一等航海士が起動します。`;
+      case "ko":
+        return `${computer}에 로그인할 때 일등항해사를 시작해요.`;
+      case "pl":
+        return `Uruchamiaj pierwszego oficera przy logowaniu na komputerze ${computer}.`;
+      case "pt-BR":
+        return `Iniciar seu imediato quando você fizer login em ${computer}.`;
+      case "ru":
+        return `Запускать старпома при входе в систему на компьютере ${computer}.`;
+      case "vi":
+        return `Khởi chạy thuyền phó khi bạn đăng nhập vào ${computer}.`;
+      case "zh-Hans":
+        return `登录 ${computer} 时启动你的大副。`;
+      case "zh-Hant":
+        return `登入 ${computer} 時啟動你的大副。`;
+      case "en-XA":
+        return `[Šţáŕţ ýöûŕ ƒîŕšţ ɱáţé ŵĥéñ ýöû šîĝñ îñ ţö ${computer}. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Start your first mate when you sign in to ‬${computer}‮.‬`;
+    }
+    return `Start your first mate when you sign in to ${computer}.`;
+  }
+  function settingsHomeLoginLinux() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للبدء قبل تسجيل دخول أي شخص، فعّل linger لحساب Linux ذاك.`;
+      case "de":
+        return `Für den Start vor der ersten Anmeldung aktiviere Linger für dieses Linux-Konto.`;
+      case "es":
+        return `Para que se inicie antes de que alguien inicie sesión, activa linger para esa cuenta de Linux.`;
+      case "fr":
+        return `Pour qu’il démarre avant toute connexion, activez linger pour ce compte Linux.`;
+      case "ja":
+        return `誰もサインインする前に起動するには、その Linux アカウントで linger を有効にしてください。`;
+      case "ko":
+        return `로그인하기 전에 시작하려면 해당 Linux 계정에서 linger를 켜세요.`;
+      case "pl":
+        return `Aby uruchamiał się przed zalogowaniem kogokolwiek, włącz linger dla tego konta w systemie Linux.`;
+      case "pt-BR":
+        return `Para iniciar antes que alguém faça login, ative o linger nessa conta do Linux.`;
+      case "ru":
+        return `Для запуска до входа в систему включите linger для этой учётной записи Linux.`;
+      case "vi":
+        return `Để chạy trước khi có người đăng nhập, hãy bật linger cho tài khoản Linux đó.`;
+      case "zh-Hans":
+        return `若要在有人登录前启动，请为该 Linux 账户启用 linger。`;
+      case "zh-Hant":
+        return `若要在有人登入前啟動，請為該 Linux 帳號啟用 linger。`;
+      case "en-XA":
+        return `[Ţö šţáŕţ ƀéƒöŕé áñýöñé šîĝñš îñ, éñáƀļé ļîñĝéŕ ƒöŕ ţĥáţ Ļîñûẋ áççöûñţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To start before anyone signs in, enable linger for that Linux account.‬`;
+    }
+    return `To start before anyone signs in, enable linger for that Linux account.`;
+  }
+  function settingsHomeLoginMac() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للبدء بعد إعادة التشغيل من دون وجود أحد، فعّل تسجيل الدخول التلقائي على جهاز Mac ذاك.`;
+      case "de":
+        return `Damit er nach einem Neustart ohne dich startet, aktiviere auf dem Mac die automatische Anmeldung.`;
+      case "es":
+        return `Para que se inicie tras un reinicio sin que haya nadie, activa el inicio de sesión automático en ese Mac.`;
+      case "fr":
+        return `Pour qu’il démarre après un redémarrage sans personne sur place, activez l’ouverture de session automatique sur ce Mac.`;
+      case "ja":
+        return `再起動後に無人で起動するには、その Mac で自動ログインを有効にしてください。`;
+      case "ko":
+        return `재시동 후 아무도 없어도 시작하려면 해당 Mac에서 자동 로그인을 켜세요.`;
+      case "pl":
+        return `Aby uruchamiał się bez twojej obecności po ponownym uruchomieniu Maca, włącz na nim automatyczne logowanie.`;
+      case "pt-BR":
+        return `Para iniciar após uma reinicialização sem ninguém por perto, ative o login automático nesse Mac.`;
+      case "ru":
+        return `Чтобы старпом запускался после перезагрузки без вашего участия, включите автоматический вход на этом Mac.`;
+      case "vi":
+        return `Để tự chạy sau khi máy khởi động lại mà không có ai ở đó, hãy bật đăng nhập tự động trên máy Mac đó.`;
+      case "zh-Hans":
+        return `若要在这台 Mac 重新启动后无人操作时也能启动大副，请在该 Mac 上开启自动登录。`;
+      case "zh-Hant":
+        return `若要在這台 Mac 重新啟動後無人操作時也能啟動大副，請在該 Mac 上開啟自動登入。`;
+      case "en-XA":
+        return `[Ţö šţáŕţ áƒţéŕ á ŕéšţáŕţ ŵîţĥöûţ áñýöñé ţĥéŕé, ţûŕñ öñ áûţöɱáţîç ļöĝîñ öñ ţĥáţ Ṁáç. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To start after a restart without anyone there, turn on automatic login on that Mac.‬`;
+    }
+    return `To start after a restart without anyone there, turn on automatic login on that Mac.`;
+  }
   function settingsHomeUpdateCheckFailed(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -189315,6 +190946,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Couldn't be read. Choose again‬`;
     }
     return `Couldn't be read. Choose again`;
+  }
+  function settingsKeepHomeBoth(input2) {
+    const home = input2.home;
+    const other = input2.other;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يقول كل من ${home} و${other} إنه يشغّل نائب القبطان بالرقم نفسه.`;
+      case "de":
+        return `${home} und ${other} melden beide, dass dein erster Offizier dort mit derselben Nummer läuft.`;
+      case "es":
+        return `Tanto ${home} como ${other} dicen que ejecutan a tu primer oficial con el mismo número.`;
+      case "fr":
+        return `${home} et ${other} indiquent tous deux qu’ils font tourner votre second avec le même numéro.`;
+      case "ja":
+        return `${home} と ${other} が、同じ番号の一等航海士を実行していると伝えています。`;
+      case "ko":
+        return `${home} 및 ${other} 모두 같은 번호의 일등항해사를 실행한다고 알려 왔어요.`;
+      case "pl":
+        return `Komputery ${home} i ${other} zgłaszają, że działa na nich twój pierwszy oficer z tym samym numerem.`;
+      case "pt-BR":
+        return `Tanto ${home} quanto ${other} dizem que executam seu imediato com o mesmo número.`;
+      case "ru":
+        return `И ${home}, и ${other} сообщают, что у них работает ваш старпом с одним и тем же номером.`;
+      case "vi":
+        return `Cả ${home} và ${other} đều báo đang chạy thuyền phó của bạn với cùng một số.`;
+      case "zh-Hans":
+        return `${home} 和 ${other} 都说自己在运行你的大副，编号相同。`;
+      case "zh-Hant":
+        return `${home} 和 ${other} 都說自己在執行你的大副，編號相同。`;
+      case "en-XA":
+        return `[${home} áñð ${other} ƀöţĥ šáý ţĥéý ŕûñ ýöûŕ ƒîŕšţ ɱáţé ŵîţĥ ţĥé šáɱé ñûɱƀéŕ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${home}‮ and ‬${other}‮ both say they run your first mate with the same number.‬`;
+    }
+    return `${home} and ${other} both say they run your first mate with the same number.`;
   }
   function settingsKeepHomeFailed() {
     switch (currentLanguage()) {
@@ -218785,6 +220451,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Give every crewmate a skill for writing release notes in plain words.`;
   }
+  function settingsRunbooksFileFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة هذا الملف. افتح المجلد من جديد وحاول مرة أخرى.`;
+      case "de":
+        return `Die Datei ließ sich nicht lesen. Öffne den Ordner erneut und versuche es noch einmal.`;
+      case "es":
+        return `No se pudo leer este archivo. Vuelve a abrir la carpeta e inténtalo de nuevo.`;
+      case "fr":
+        return `Impossible de lire ce fichier. Rouvrez le dossier et réessayez.`;
+      case "ja":
+        return `ファイルを読み取れませんでした。フォルダを開き直して、もう一度お試しください。`;
+      case "ko":
+        return `파일을 읽을 수 없어요. 폴더를 다시 열고 시도해 보세요.`;
+      case "pl":
+        return `Nie można odczytać tego pliku. Otwórz folder ponownie i spróbuj jeszcze raz.`;
+      case "pt-BR":
+        return `Não foi possível ler este arquivo. Abra a pasta novamente e tente de novo.`;
+      case "ru":
+        return `Не удалось прочитать файл. Заново откройте папку и повторите попытку.`;
+      case "vi":
+        return `Không đọc được tệp này. Hãy mở lại thư mục rồi thử lại.`;
+      case "zh-Hans":
+        return `无法读取此文件。请重新打开文件夹后再试。`;
+      case "zh-Hant":
+        return `無法讀取此檔案。請重新開啟資料夾後再試。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ŕéáð ţĥîš ƒîļé. Öþéñ ţĥé ƒöļðéŕ áĝáîñ áñð ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not read this file. Open the folder again and try again.‬`;
+    }
+    return `Could not read this file. Open the folder again and try again.`;
+  }
   function settingsRunbooksFileNotShown() {
     switch (currentLanguage()) {
       case "ar":
@@ -218846,6 +220545,106 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Files in this runbook‬`;
     }
     return `Files in this runbook`;
+  }
+  function settingsRunbooksFilesClose() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إغلاق الملفات`;
+      case "de":
+        return `Dateien schließen`;
+      case "es":
+        return `Cerrar archivos`;
+      case "fr":
+        return `Fermer les fichiers`;
+      case "ja":
+        return `ファイルを閉じる`;
+      case "ko":
+        return `파일 닫기`;
+      case "pl":
+        return `Zamknij pliki`;
+      case "pt-BR":
+        return `Fechar arquivos`;
+      case "ru":
+        return `Закрыть файлы`;
+      case "vi":
+        return `Đóng tệp`;
+      case "zh-Hans":
+        return `关闭文件`;
+      case "zh-Hant":
+        return `關閉檔案`;
+      case "en-XA":
+        return `[Çļöšé ƒîļéš ~~~~]`;
+      case "ar-XB":
+        return `‮Close files‬`;
+    }
+    return `Close files`;
+  }
+  function settingsRunbooksFilesEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا المجلد فارغ.`;
+      case "de":
+        return `Dieser Ordner ist leer.`;
+      case "es":
+        return `Esta carpeta está vacía.`;
+      case "fr":
+        return `Ce dossier est vide.`;
+      case "ja":
+        return `このフォルダは空です。`;
+      case "ko":
+        return `폴더가 비어 있어요.`;
+      case "pl":
+        return `Ten folder jest pusty.`;
+      case "pt-BR":
+        return `Esta pasta está vazia.`;
+      case "ru":
+        return `Папка пуста.`;
+      case "vi":
+        return `Thư mục này trống.`;
+      case "zh-Hans":
+        return `此文件夹为空。`;
+      case "zh-Hant":
+        return `此資料夾是空的。`;
+      case "en-XA":
+        return `[Ţĥîš ƒöļðéŕ îš éɱþţý. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮This folder is empty.‬`;
+    }
+    return `This folder is empty.`;
+  }
+  function settingsRunbooksFilesOn(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملفات على ${computer} · للقراءة فقط`;
+      case "de":
+        return `Dateien auf ${computer} · Nur lesen`;
+      case "es":
+        return `Archivos en ${computer} · Solo lectura`;
+      case "fr":
+        return `Fichiers sur ${computer} · Lecture seule`;
+      case "ja":
+        return `${computer} のファイル · 読み取り専用`;
+      case "ko":
+        return `${computer}의 파일 · 읽기 전용`;
+      case "pl":
+        return `Pliki na komputerze ${computer} · Tylko do odczytu`;
+      case "pt-BR":
+        return `Arquivos em ${computer} · Somente leitura`;
+      case "ru":
+        return `Файлы на компьютере ${computer} · Только чтение`;
+      case "vi":
+        return `Tệp trên ${computer} · Chỉ đọc`;
+      case "zh-Hans":
+        return `${computer} 上的文件 · 只读`;
+      case "zh-Hant":
+        return `${computer} 上的檔案 · 唯讀`;
+      case "en-XA":
+        return `[Ƒîļéš öñ ${computer} · Ŕéáð öñļý ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Files on ‬${computer}‮ · Read only‬`;
+    }
+    return `Files on ${computer} · Read only`;
   }
   function settingsRunbooksFolder() {
     switch (currentLanguage()) {
@@ -281144,6 +282943,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardLinkRefusedDismiss,
     cardLinkVoteCount,
     cardLinkVotesFromLink,
+    cardMergeDiscard,
+    cardMergeDiscardConfirm,
     cardModelAndEffort,
     cardModelCreditsMove,
     cardModelCreditsOthers,
@@ -281898,6 +283699,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateCompacted,
     crewmateCut,
     crewmateEarlier,
+    crewmateEffortAskedCaptain,
+    crewmateEffortAskedFirstmate,
+    crewmateEffortChangedCaptain,
+    crewmateEffortChangedFirstmate,
+    crewmateEffortChangedToCaptain,
+    crewmateEffortChangedToFirstmate,
+    crewmateEffortKeptCaptain,
+    crewmateEffortKeptCurrentCaptain,
+    crewmateEffortKeptCurrentFirstmate,
+    crewmateEffortKeptFirstmate,
+    crewmateEffortReopenFailed,
     crewmateEmpty,
     crewmateFailed,
     crewmateField,
@@ -281920,6 +283732,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateMoveCancelAsked,
     crewmateMoveCancelConfirmed,
     crewmateMoveCancelled,
+    crewmateMoveNoAnswer,
+    crewmateMoveNoAnswerWaiting,
+    crewmateMoveNotStarted,
+    crewmateMoveRefusedBranchCheckedOut,
+    crewmateMoveRefusedBranchHoldsMore,
+    crewmateMoveRefusedBranchOtherTask,
+    crewmateMoveRefusedBranchTaken,
+    crewmateMoveRefusedClosed,
+    crewmateMoveRefusedFolder,
+    crewmateMoveRefusedNoAccount,
+    crewmateMoveRefusedNoRepository,
+    crewmateMoveRefusedOtherOrigin,
+    crewmateMoveRefusedSpace,
+    crewmateMoveRefusedUnreachable,
     crewmateMoveReviewAsksFirstmate,
     crewmateMoveReviewReadsValidation,
     crewmateMoveSourceConfirms,
@@ -282470,6 +284296,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedDeliveryPull,
     feedDirectionRetiredAtClose,
     feedDiscarded,
+    feedDiscardedSaved,
     feedDiskFilling,
     feedDiskLow,
     feedDiskWriterPaused,
@@ -283580,6 +285407,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordDropCancel,
     recordDropReviewStale,
     recordDropTask,
+    recordEffortKeep,
+    recordEffortKeepCurrent,
+    recordEffortNow,
+    recordEffortRunning,
+    recordEffortWaiting,
+    recordEffortWaitingUnknown,
     recordFactBranch,
     recordFactCare,
     recordFactComputerChoice,
@@ -283698,6 +285531,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordRepliedNoWords,
     recordRepliedNoWordsUntitled,
     recordRepliedUntitled,
+    recordRestoreDiscarded,
     recordReviewCarried,
     recordReviewCarriedProof,
     recordReviewPassedIn,
@@ -284664,6 +286498,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesAbilityFixedSameComputer,
     settingsDevicesAbilityFixedSettling,
     settingsDevicesAbilityKeepOn,
+    settingsDevicesAbilityMoveTo,
     settingsDevicesAbilityRun,
     settingsDevicesAbilityRunHereLine,
     settingsDevicesAbilityRunLine,
@@ -284672,6 +286507,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesAbilityRunsHereLine,
     settingsDevicesAbilityRunsLine,
     settingsDevicesAbilityRunsNamed,
+    settingsDevicesAbilityRunsOn,
     settingsDevicesAbilityTurnOff,
     settingsDevicesAbilityUnreadable,
     settingsDevicesAbilityWork,
@@ -284806,6 +286642,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesMoveCancel,
     settingsDevicesMoveChecking,
     settingsDevicesMoveCouldNot,
+    settingsDevicesMoveFrom,
     settingsDevicesMoveHereNamed,
     settingsDevicesMoveKeepWaiting,
     settingsDevicesMoveLeavesBoth,
@@ -284821,16 +286658,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesMoveSay,
     settingsDevicesMoveSecretsGoApprovers,
     settingsDevicesMoveSecretsGoApproversHere,
+    settingsDevicesMoveSecretsGoApproversHereView,
+    settingsDevicesMoveSecretsGoApproversView,
     settingsDevicesMoveSecretsGoOwn,
+    settingsDevicesMoveSecretsGoOwnView,
+    settingsDevicesMoveSecretsNoApprover,
+    settingsDevicesMoveSecretsNotSigned,
     settingsDevicesMoveSecretsRefused,
     settingsDevicesMoveSecretsStayClosed,
     settingsDevicesMoveSecretsStayNoConfirm,
     settingsDevicesMoveSecretsStayNoLock,
     settingsDevicesMoveSecretsStayOlder,
+    settingsDevicesMoveStartAgainOn,
     settingsDevicesMoveStartAtLogin,
     settingsDevicesMoveStartHere,
     settingsDevicesMoveStartHereConfirm,
     settingsDevicesMoveStartHereSure,
+    settingsDevicesMoveStartOn,
     settingsDevicesMoveStartedSecretsStay,
     settingsDevicesMoveSwitchesOn,
     settingsDevicesMoveTo,
@@ -285208,6 +287052,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsHomeFollowerSame,
     settingsHomeFollowerWaiting,
     settingsHomeFollowerWaitingHere,
+    settingsHomeLogin,
+    settingsHomeLoginLinux,
+    settingsHomeLoginMac,
     settingsHomeUpdateCheckFailed,
     settingsHomeUpdateChecksLater,
     settingsHomeUpdateConfirmFollowers,
@@ -285375,6 +287222,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsTitle,
     settingsIntegrationsUnreachable,
     settingsIntegrationsUseOnUnread,
+    settingsKeepHomeBoth,
     settingsKeepHomeFailed,
     settingsKeepHomeHere,
     settingsKeepHomeLabel,
@@ -286219,8 +288067,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsRunbooksExampleCopy,
     settingsRunbooksExampleShort,
     settingsRunbooksExampleSkill,
+    settingsRunbooksFileFailed,
     settingsRunbooksFileNotShown,
     settingsRunbooksFiles,
+    settingsRunbooksFilesClose,
+    settingsRunbooksFilesEmpty,
+    settingsRunbooksFilesOn,
     settingsRunbooksFolder,
     settingsRunbooksFolderHere,
     settingsRunbooksFolderRemote,
@@ -288805,6 +290657,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardLinkRefusedDismiss": [],
     "cardLinkVoteCount": ["count"],
     "cardLinkVotesFromLink": ["count"],
+    "cardMergeDiscard": [],
+    "cardMergeDiscardConfirm": [],
     "cardModelAndEffort": ["level", "model"],
     "cardModelCreditsMove": ["model"],
     "cardModelCreditsOthers": [],
@@ -289559,6 +291413,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateCompacted": [],
     "crewmateCut": ["count"],
     "crewmateEarlier": ["count"],
+    "crewmateEffortAskedCaptain": ["to"],
+    "crewmateEffortAskedFirstmate": ["to"],
+    "crewmateEffortChangedCaptain": ["from", "to"],
+    "crewmateEffortChangedFirstmate": ["from", "to"],
+    "crewmateEffortChangedToCaptain": ["to"],
+    "crewmateEffortChangedToFirstmate": ["to"],
+    "crewmateEffortKeptCaptain": ["running", "to"],
+    "crewmateEffortKeptCurrentCaptain": ["to"],
+    "crewmateEffortKeptCurrentFirstmate": ["to"],
+    "crewmateEffortKeptFirstmate": ["running", "to"],
+    "crewmateEffortReopenFailed": ["message"],
     "crewmateEmpty": [],
     "crewmateFailed": [],
     "crewmateField": [],
@@ -289581,6 +291446,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateMoveCancelAsked": ["from", "to"],
     "crewmateMoveCancelConfirmed": ["computer"],
     "crewmateMoveCancelled": ["from", "to"],
+    "crewmateMoveNoAnswer": ["computer", "error"],
+    "crewmateMoveNoAnswerWaiting": ["computer", "error"],
+    "crewmateMoveNotStarted": ["from", "reason", "to"],
+    "crewmateMoveRefusedBranchCheckedOut": ["branch"],
+    "crewmateMoveRefusedBranchHoldsMore": ["branch"],
+    "crewmateMoveRefusedBranchOtherTask": ["branch"],
+    "crewmateMoveRefusedBranchTaken": ["branch", "computer"],
+    "crewmateMoveRefusedClosed": [],
+    "crewmateMoveRefusedFolder": [],
+    "crewmateMoveRefusedNoAccount": ["computer", "model"],
+    "crewmateMoveRefusedNoRepository": ["computer"],
+    "crewmateMoveRefusedOtherOrigin": [],
+    "crewmateMoveRefusedSpace": ["free", "need"],
+    "crewmateMoveRefusedUnreachable": [],
     "crewmateMoveReviewAsksFirstmate": [],
     "crewmateMoveReviewReadsValidation": [],
     "crewmateMoveSourceConfirms": ["computer"],
@@ -290131,6 +292010,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedDeliveryPull": [],
     "feedDirectionRetiredAtClose": ["text"],
     "feedDiscarded": [],
+    "feedDiscardedSaved": [],
     "feedDiskFilling": ["computer"],
     "feedDiskLow": ["computer"],
     "feedDiskWriterPaused": ["program"],
@@ -291241,6 +293121,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordDropCancel": [],
     "recordDropReviewStale": [],
     "recordDropTask": [],
+    "recordEffortKeep": ["running"],
+    "recordEffortKeepCurrent": [],
+    "recordEffortNow": [],
+    "recordEffortRunning": ["to"],
+    "recordEffortWaiting": ["running", "to"],
+    "recordEffortWaitingUnknown": ["to"],
     "recordFactBranch": [],
     "recordFactCare": [],
     "recordFactComputerChoice": [],
@@ -291359,6 +293245,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordRepliedNoWords": ["title"],
     "recordRepliedNoWordsUntitled": [],
     "recordRepliedUntitled": ["words"],
+    "recordRestoreDiscarded": [],
     "recordReviewCarried": ["head", "key"],
     "recordReviewCarriedProof": ["head", "key"],
     "recordReviewPassedIn": ["key"],
@@ -292325,6 +294212,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesAbilityFixedSameComputer": [],
     "settingsDevicesAbilityFixedSettling": [],
     "settingsDevicesAbilityKeepOn": [],
+    "settingsDevicesAbilityMoveTo": ["device"],
     "settingsDevicesAbilityRun": [],
     "settingsDevicesAbilityRunHereLine": [],
     "settingsDevicesAbilityRunLine": [],
@@ -292333,6 +294221,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesAbilityRunsHereLine": [],
     "settingsDevicesAbilityRunsLine": [],
     "settingsDevicesAbilityRunsNamed": ["device"],
+    "settingsDevicesAbilityRunsOn": ["device"],
     "settingsDevicesAbilityTurnOff": [],
     "settingsDevicesAbilityUnreadable": [],
     "settingsDevicesAbilityWork": [],
@@ -292467,6 +294356,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesMoveCancel": [],
     "settingsDevicesMoveChecking": ["device"],
     "settingsDevicesMoveCouldNot": ["device"],
+    "settingsDevicesMoveFrom": ["device"],
     "settingsDevicesMoveHereNamed": ["device"],
     "settingsDevicesMoveKeepWaiting": [],
     "settingsDevicesMoveLeavesBoth": [],
@@ -292482,16 +294372,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesMoveSay": ["device"],
     "settingsDevicesMoveSecretsGoApprovers": ["device"],
     "settingsDevicesMoveSecretsGoApproversHere": ["device"],
+    "settingsDevicesMoveSecretsGoApproversHereView": ["device"],
+    "settingsDevicesMoveSecretsGoApproversView": ["device"],
     "settingsDevicesMoveSecretsGoOwn": ["device"],
+    "settingsDevicesMoveSecretsGoOwnView": ["device"],
+    "settingsDevicesMoveSecretsNoApprover": ["device"],
+    "settingsDevicesMoveSecretsNotSigned": [],
     "settingsDevicesMoveSecretsRefused": [],
     "settingsDevicesMoveSecretsStayClosed": [],
     "settingsDevicesMoveSecretsStayNoConfirm": ["device"],
     "settingsDevicesMoveSecretsStayNoLock": ["device"],
     "settingsDevicesMoveSecretsStayOlder": ["device"],
+    "settingsDevicesMoveStartAgainOn": ["device"],
     "settingsDevicesMoveStartAtLogin": ["device"],
     "settingsDevicesMoveStartHere": [],
     "settingsDevicesMoveStartHereConfirm": [],
     "settingsDevicesMoveStartHereSure": ["device"],
+    "settingsDevicesMoveStartOn": ["device"],
     "settingsDevicesMoveStartedSecretsStay": ["device"],
     "settingsDevicesMoveSwitchesOn": ["device"],
     "settingsDevicesMoveTo": ["device"],
@@ -292869,6 +294766,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsHomeFollowerSame": [],
     "settingsHomeFollowerWaiting": ["version"],
     "settingsHomeFollowerWaitingHere": ["version"],
+    "settingsHomeLogin": ["computer"],
+    "settingsHomeLoginLinux": [],
+    "settingsHomeLoginMac": [],
     "settingsHomeUpdateCheckFailed": ["name"],
     "settingsHomeUpdateChecksLater": ["name"],
     "settingsHomeUpdateConfirmFollowers": ["count", "names"],
@@ -293036,6 +294936,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsTitle": [],
     "settingsIntegrationsUnreachable": [],
     "settingsIntegrationsUseOnUnread": [],
+    "settingsKeepHomeBoth": ["home", "other"],
     "settingsKeepHomeFailed": [],
     "settingsKeepHomeHere": [],
     "settingsKeepHomeLabel": [],
@@ -293880,8 +295781,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsRunbooksExampleCopy": ["name"],
     "settingsRunbooksExampleShort": [],
     "settingsRunbooksExampleSkill": [],
+    "settingsRunbooksFileFailed": [],
     "settingsRunbooksFileNotShown": [],
     "settingsRunbooksFiles": [],
+    "settingsRunbooksFilesClose": [],
+    "settingsRunbooksFilesEmpty": [],
+    "settingsRunbooksFilesOn": ["computer"],
     "settingsRunbooksFolder": [],
     "settingsRunbooksFolderHere": [],
     "settingsRunbooksFolderRemote": ["computer"],
@@ -299245,6 +301150,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * card it words; no agent declares it, and a body's script cannot press it.
      */
     care: rigorSchema.optional(),
+    /** Only the host marks its merge card’s Discard for inline confirmation. */
+    confirmDiscard: literal(true).optional(),
     /**
      * The soft hold the captain's click passes at the card's version before
      * its merge runs (INF-1137 friction 6, docs/delivery-rigor.md "Its
@@ -306952,6 +308859,8 @@ ${FRAME_KEYBOARD_SCRIPT}
        * change), so Settings → General offers that row (docs/reset.md).
        */
       homeResets: literal(true).optional(),
+      /** Login, panel recovery and runbook files on the first mate's computer. */
+      homeSettings: literal(true).optional(),
       /**
        * The first mate's computer holds the switch Your words act like your
        * clicks (`inf:settings:words-act:*`, the `words-act-switch` contract
@@ -307069,6 +308978,8 @@ ${FRAME_KEYBOARD_SCRIPT}
        * waits for an update there (docs/view.md, "A first mate on an older version").
        */
       devicesNeedUpdateThere: literal(true).optional(),
+      /** The home lists `move-from-a-view`: this window can offer the move, copy and keep-one controls. */
+      moveFromView: literal(true).optional(),
       /**
        * This computer dials the first mate at addresses it keeps, rather than
        * only through that computer's own SSH, so while it is out of reach
@@ -309312,7 +311223,11 @@ ${FRAME_KEYBOARD_SCRIPT}
      * (`leftBehindSchema`), so the computer's list says when it is cleared.
      */
     keptInFile: literal(true).optional(),
-    /** The keeps a merged or answered close left running, which the home records (`KeptJobs`). */
+    /**
+     * The keeps a close left running, which the home records (`KeptJobs`):
+     * a merged or answered close's, or a still-open task's, as after a move
+     * off that computer.
+     */
     kept: array(taskKeepSchema.omit({ cwd: true, at: true })).optional(),
     /** How each keep's remove went at a discard, cancel or failure close, after the stops. */
     removed: array(stopOutcomeSchema).optional(),
@@ -309326,7 +311241,8 @@ ${FRAME_KEYBOARD_SCRIPT}
       startedAt: number().int().nonnegative().optional(),
       /**
        * What the close does with the task's keeps (`kept-jobs.md`): a merged or
-       * answered close keeps them running, any other runs their removes.
+       * answered close, or one of a task still open, as after a move off that
+       * computer, keeps them running; any other runs their removes.
        * Absent, as from a home without the change, they are removed.
        */
       keeps: _enum(["keep", "remove"]).optional()
@@ -313709,6 +315625,19 @@ ${FRAME_KEYBOARD_SCRIPT}
     running: string(),
     state: _enum(["waiting", "switching"])
   });
+  const effortSwitchSchema = object({
+    at: number(),
+    by: _enum(["captain", "firstmate"]),
+    running: reasoningSchema.shape.level.optional(),
+    before: reasoningChoiceSchema.optional(),
+    /** Asked while a reopen opened the conversation, after that open read the record. */
+    opening: literal(true).optional()
+  });
+  const effortSwitchViewSchema = object({
+    to: reasoningSchema.shape.level,
+    running: reasoningSchema.shape.level.optional(),
+    state: _enum(["waiting", "switching"])
+  });
   const switchMissSchema = _enum([
     "provider",
     "unserved",
@@ -313909,6 +315838,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     hours_watch: hoursWatchSchema.optional(),
     /** A switch to another model waiting for its crewmate's turn to end, written only by the host (`modelSwitchSchema`). */
     model_switch: modelSwitchSchema.optional(),
+    /** A change of effort waiting for its crewmate's turn to end, written only by the host (`effortSwitchSchema`). */
+    effort_switch: effortSwitchSchema.optional(),
     /** A cancelled move the computer it waited on has not confirmed yet, written only by the host (`moveCancelSchema`). */
     move_cancel: moveCancelSchema.optional(),
     /** The commit this Mac last brought home of its branch on a computer that runs work, written only by the host (`homeCopySchema`). */
@@ -316003,6 +317934,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      * "The model menu"): it runs on a model, and where it runs is in reach.
      */
     modelSwitchable: literal(true).optional(),
+    /**
+     * A change of started work's reasoning effort that waits for its
+     * crewmate's turn to end or reopens the conversation now
+     * (docs/task-record.md, "Changing a started task's effort"). Absent
+     * otherwise, and on an older home.
+     */
+    effortSwitch: effortSwitchViewSchema.optional(),
     kind: taskKindSchema,
     title: string(),
     /**

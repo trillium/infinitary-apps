@@ -7,6 +7,32 @@ import { ROW_GAP, SETTINGS_QUIET_TEXT } from "./settingRows";
 
 const MONO = { fontFamily: "var(--font-mono)", fontSize: "var(--text-sm)" } as const;
 
+/** The files the viewer draws as text; a picture or any other file is listed without its text. */
+const TEXT_FILES = new Set([".md", ".txt", ".json", ".html", ".css", ".svg"]);
+const TEXT_MAX = 256 * 1024;
+
+/**
+ * One file's text through the runbook read, in pieces until its size is reached, or null for
+ * a file the viewer leaves out (not a text kind, or past the size it draws).
+ */
+async function readText(id: string, path: string): Promise<string | null> {
+  const dot = path.lastIndexOf(".");
+  if (dot < 0 || !TEXT_FILES.has(path.slice(dot).toLowerCase())) return null;
+  const pieces: Uint8Array<ArrayBuffer>[] = [];
+  let offset = 0;
+  let size = 0;
+  do {
+    const next = await window.infinitary.settings.readRunbook(id, path, offset);
+    if (offset === 0 && next.size > TEXT_MAX) return null;
+    const bytes = Uint8Array.from(atob(next.data), (c) => c.charCodeAt(0));
+    if (bytes.length === 0 && offset < next.size) throw new Error("The runbook file is short.");
+    pieces.push(bytes);
+    offset += bytes.length;
+    size = next.size;
+  } while (offset < size);
+  return new Blob(pieces).text();
+}
+
 function HeadingTag({
   level,
   style,
@@ -107,10 +133,12 @@ function Markdown({ text }: { text: string }) {
  */
 export function RunbookViewer({
   id,
+  name,
   onBack,
   onShowInFolder,
 }: {
   id: string;
+  name: string;
   onBack: () => void;
   /** Absent where this computer cannot open the runbook's folder. */
   onShowInFolder?: () => void;
@@ -124,19 +152,19 @@ export function RunbookViewer({
     setBook(null);
     setFailed(false);
     window.infinitary.settings
-      .readRunbook(id)
-      .then((read) => {
+      .runbookFiles(id)
+      .then(async (paths) => {
+        const files: RunbookFiles["files"] = [];
+        for (const path of paths) files.push({ path, text: await readText(id, path) });
         if (!current) return;
-        setBook(read);
-        setChosen(
-          read.files.find((file) => file.text !== null)?.path ?? read.files[0]?.path ?? null,
-        );
+        setBook({ id, name, files });
+        setChosen(files.find((file) => file.text !== null)?.path ?? files[0]?.path ?? null);
       })
       .catch(() => current && setFailed(true));
     return () => {
       current = false;
     };
-  }, [id]);
+  }, [id, name]);
   useEffect(() => {
     back.current?.focus();
   }, []);

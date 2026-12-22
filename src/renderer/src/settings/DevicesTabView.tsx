@@ -16,7 +16,7 @@ import "../accounts/connectChips.css";
 import { useShellStore } from "../app/store";
 import { thisDesktop } from "../design/core/desktop";
 import { useHereAs } from "../devices/useFirstMatePlace";
-import { isView } from "../devices/viewWords";
+import { changesOff, isView } from "../devices/viewWords";
 import { DeviceAbilities, type FirstMateSwitches, HOME_ABILITIES } from "./DeviceAbilities";
 import { RenameQuestion, THIS_ROW } from "./DeviceRename";
 import { AddressChange, CarryQuestion, DeviceRow, RemoveQuestion } from "./DeviceRow";
@@ -92,7 +92,9 @@ export function DevicesTabView(
     .filter((device) => device.updating && !given.updating.includes(device.id))
     .map((device) => device.id);
   const here = useHereAs();
-  const fromAView = useShellStore((s) => isView(s.thisMac));
+  const thisMac = useShellStore((s) => s.thisMac);
+  const fromAView = isView(thisMac);
+  const canMove = !fromAView || (thisMac.moveFromView === true && !changesOff(thisMac));
   const props: typeof given = {
     ...given,
     ...(followed.length > 0 ? { updating: [...given.updating, ...followed] } : {}),
@@ -106,7 +108,7 @@ export function DevicesTabView(
   const { addresses, busy, problem } = props;
   const devices = props.devices;
   const firewall = homeFirewallOf(addresses);
-  const homeMove = useHomeMove(devices);
+  const homeMove = useHomeMove(devices, canMove);
   const reveal = usePanelReveal(props);
   const standbyViews = useStandbyViews();
   const standbys = new Map(standbyViews.standbys.map((view) => [view.deviceId, view]));
@@ -136,8 +138,8 @@ export function DevicesTabView(
     props.removing,
     carryRow,
     changing,
-    standbyAsking,
-    homeMove.asking,
+    canMove ? standbyAsking : null,
+    canMove ? homeMove.asking : null,
     renaming,
   ].find((id) => id === THIS_ROW || devices.some((device) => device.id === id));
   const selected = devices.find((device) => device.id === (question ?? props.selection));
@@ -192,13 +194,11 @@ export function DevicesTabView(
       }
       open(id);
     };
-  // Can run and Runs your first mate (docs/devices.md, "What a computer can do"):
-  // only this computer's own window moves the first mate or names a copy.
   const moveTo = (deviceId: string, leave: MoveLeave) =>
     ask((id: string | null) => homeMove.ask(id, leave))(deviceId);
   const firstMateOf = (device: DeviceView): FirstMateSwitches | undefined => {
     // A work service whose work could not join the first mate beside it is on that same computer.
-    if (fromAView || device.joinFailed) return undefined;
+    if (!canMove || device.joinFailed) return undefined;
     const standby = standbys.get(device.id);
     const fixed = standby ? undefined : runFixedFor(device);
     return {
@@ -237,7 +237,9 @@ export function DevicesTabView(
           </div>
         )}
         {problem && <SettingError error={here(problem)} surface="devices" />}
-        {standbyViews.twoHomes && <KeepHomeQuestion other={standbyViews.twoHomes} localOnly />}
+        {canMove && standbyViews.twoHomes && (
+          <KeepHomeQuestion other={standbyViews.twoHomes} localOnly />
+        )}
         <div className="fm-devices-box" data-devices-list="">
           {ownRow}
           {devices.map((device) => (
@@ -263,7 +265,7 @@ export function DevicesTabView(
       </div>
     );
 
-  const homeFirstMate: FirstMateSwitches | undefined = fromAView
+  const homeFirstMate: FirstMateSwitches | undefined = !canMove
     ? undefined
     : {
         run: { on: true },
@@ -280,7 +282,7 @@ export function DevicesTabView(
           <SettingError error={here(problem)} surface="devices" />
         </div>
       )}
-      {!fromAView && standbyViews.twoHomes && <KeepHomeQuestion other={standbyViews.twoHomes} />}
+      {canMove && standbyViews.twoHomes && <KeepHomeQuestion other={standbyViews.twoHomes} />}
       <SectionLabel>{m.settingsDevicesLabel()}</SectionLabel>
       {props.remoteAllows && <RemoteAllowsNotice allows={props.remoteAllows} />}
       <div className="fm-devices-say" data-devices-intro="">
@@ -439,14 +441,14 @@ export function DevicesTabView(
                         )}
                       </div>
                     )}
-                  {standbyAsking === device.id && (
+                  {canMove && standbyAsking === device.id && (
                     <StandbyQuestion
                       device={device}
                       view={standbys.get(device.id)}
                       onClose={() => setStandbyAsking(null)}
                     />
                   )}
-                  {homeMove.asking === device.id && (
+                  {canMove && homeMove.asking === device.id && (
                     <HomeMoveQuestion
                       device={device}
                       leave={homeMove.leave}

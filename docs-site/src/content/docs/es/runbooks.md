@@ -19,7 +19,7 @@ source:
   "#a-runbook-from-a-project":
     "ce40ee6e52aa7420"
   "#from-another-computer":
-    "0458bf5268790ec1"
+    "3634fca3ac8b0d97"
   "#use-the-keyboard":
     "5a468dbc69944e02"
 title: Manuales
@@ -183,7 +183,7 @@ Cualquier otro cambio aparece bajo el manual con cada archivo cambiado, **Antes*
 ## Desde otra computadora {#from-another-computer}
 
 En una computadora que controla a tu primer oficial desde otro lugar, los interruptores cambian los manuales donde vive tu primer oficial.
-**Ver** muestra el manual desde esa computadora, mientras que **Mostrar en la carpeta** y **Abrir carpeta** solo funcionan allí, y la fila de la carpeta la nombra.
+**Ver** y **Abrir carpeta** muestran los archivos de esa computadora para que puedas leerlos en esta ventana sin modificarlos.
 Consulta [Tus otras computadoras](/es/your-other-computers/).
 
 ## Usar el teclado {#use-the-keyboard}

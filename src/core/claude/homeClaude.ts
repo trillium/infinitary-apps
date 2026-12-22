@@ -18,6 +18,8 @@ export function startHomeClaude(deps: {
   tokenDir?: string;
   /** A test's stand-in for the client probe. Production omits it. */
   available?: () => boolean;
+  /** A test's stand-in for the client's version, which a program or pool token's health reads. */
+  client?: ClaudeAuthBackendOptions["client"];
   /** A test's stand-in for the settings reader. Production omits it. */
   access?: ClaudeAuthBackendOptions["access"];
 }): ClaudeAuthBackend {
@@ -37,5 +39,6 @@ export function startHomeClaude(deps: {
     ...(deps.tokenDir ? { setupTokenDir: deps.tokenDir } : {}),
     ...(deps.available ? { available: deps.available } : {}),
     ...(deps.access ? { access: deps.access } : {}),
+    ...(deps.client ? { client: deps.client } : {}),
   });
 }

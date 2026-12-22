@@ -40,7 +40,7 @@ export class ClaudeClientExit {
   }
 }
 
-/** The descriptor a setup-token file is written to. The client reads `CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`. */
+/** The descriptor a setup token (file, program or pool) is written to. The client reads `CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`. */
 export const CLIENT_TOKEN_DESCRIPTOR = 3;
 
 /** How a coding client is named when the system holds or stops it (`asTaskProgram`). */

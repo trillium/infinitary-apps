@@ -590,6 +590,23 @@ describe("ClaudeAuthBackend", () => {
     expect(isNonTerminalFailureReason(health.reason)).toBe(true);
   });
 
+  it("reads a program or pool token's account as needing an update on a client below the descriptor floor", async () => {
+    const store = accountDir("token-client-old");
+    const at = (version: string) =>
+      new ClaudeAuthBackend({
+        run: unspawnableClient,
+        client: async () => ({ state: "ready", executable: "/x/claude", version }),
+        setupToken: async () => "sk-ant-oat01-fixture-not-a-real-token-0123456789",
+        configDir: () => store,
+      });
+    expect(await at("2.1.336").health(accountRef(store))).toMatchObject({
+      state: "degraded",
+      reason: "client_outdated",
+      access: "setup-token",
+    });
+    expect((await at("2.1.337").health(accountRef(store))).state).toBe("healthy");
+  });
+
   it("stamps its health with the store's login and the client's version, for a cut-off to be read against", async () => {
     const store = accountDir("stamped");
     let written = "file:1";

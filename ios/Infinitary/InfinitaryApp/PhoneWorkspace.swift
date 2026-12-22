@@ -323,8 +323,10 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     }
     /// The message box, and the call's row in it, is out of sight, so the chip stands for the call.
     /// On an iPhone on its side a card's keyboard leaves no room for the chip, so it waits for the keyboard to close.
+    /// FORK-734, the captain's choice "chip": the card's scroll takes the message box away with the bars (`barsAway`).
     private var callCovered: Bool {
         shown != .home || maximized || pages.homeWaits || (messageContext.composerAside && !phoneOnItsSide(verticalSize))
+            || messageContext.barsAway
     }
     private var offersPanelToggle: Bool {
         shown == .home && openDuo && messageContext.cardShown && !messageContext.keyboardUp && !maximized

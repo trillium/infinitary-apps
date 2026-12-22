@@ -200,8 +200,8 @@ extension PhoneCardPane {
                                     if pending != nil && pending == action["id"].text { ProgressView().controlSize(.mini).accessibilityLabel(PhoneMessages.phoneCommonSending()) }
                                 }
                             }
-                            .modifier(PhoneChoiceLight(kind: replyTyping ? .muted : footerKind(action), chosen: chosenID == action["id"], armed: lit, programPress: pressed,
-                                                       card: card, choice: action))
+                            .phoneChoiceLight(replyTyping ? .muted : footerKind(action), chosen: chosenID == action["id"], armed: lit, programPress: pressed,
+                                              card: card, choice: action)
                             .disabled(off)
                             // Hat mode's follow presses the choice under a hat as a tap would (docs/hats.md, "On the iPhone").
                             .phoneHatFollows(when: !off) { if programPress == nil && !endsTypingInstead() { choose(action) } }

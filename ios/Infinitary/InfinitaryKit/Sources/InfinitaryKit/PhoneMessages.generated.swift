@@ -441,6 +441,7 @@ public enum PhoneMessages {
     public static func `accountsSetupTokenClient`() -> String { PhoneWords.format("accountsSetupTokenClient", []) }
     public static func `accountsSetupTokenMissing`() -> String { PhoneWords.format("accountsSetupTokenMissing", []) }
     public static func `accountsSetupTokenRow`() -> String { PhoneWords.format("accountsSetupTokenRow", []) }
+    public static func `accountsSetupTokenWindows`() -> String { PhoneWords.format("accountsSetupTokenWindows", []) }
     public static func `accountsSignInNoAnswer`(`name`: String) -> String { PhoneWords.format("accountsSignInNoAnswer", [`name`]) }
     public static func `accountsTokenLogin`(`login`: String) -> String { PhoneWords.format("accountsTokenLogin", [`login`]) }
     public static func `accountsTokenLoginAccount`() -> String { PhoneWords.format("accountsTokenLoginAccount", []) }
@@ -9649,6 +9650,7 @@ extension PhoneWords {
         "accountsSetupTokenClient": [],
         "accountsSetupTokenMissing": [],
         "accountsSetupTokenRow": [],
+        "accountsSetupTokenWindows": [],
         "accountsSignInNoAnswer": ["name"],
         "accountsTokenLogin": ["login"],
         "accountsTokenLoginAccount": [],

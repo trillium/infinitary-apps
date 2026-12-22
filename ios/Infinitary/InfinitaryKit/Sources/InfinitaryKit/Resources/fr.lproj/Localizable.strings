@@ -428,6 +428,7 @@
 "accountsSetupTokenClient" = "Ce client Claude est trop ancien pour lire un fichier de jeton de configuration. Claude Code 2.1.337 ou plus récent le lit.";
 "accountsSetupTokenMissing" = "Le fichier du jeton de configuration est absent.";
 "accountsSetupTokenRow" = "Jeton de configuration";
+"accountsSetupTokenWindows" = "A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.";
 "accountsSignInNoAnswer" = "%1$@ n’a pas répondu en moins d’une minute, sa connexion n’a donc jamais commencé. Réessayez.";
 "accountsTokenLogin" = "Se connecte en tant que %1$@";
 "accountsTokenLoginAccount" = "Compte Claude";

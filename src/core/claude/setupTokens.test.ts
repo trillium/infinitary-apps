@@ -52,7 +52,7 @@ describe("which token a session uses", () => {
         clientVersion: ready,
         platform: "win32",
       }),
-    ).rejects.toBeInstanceOf(SetupTokenClientTooOld);
+    ).rejects.toThrow(/not used with Claude Code on Windows/);
   });
 
   it("refuses a program or pool token to a client that cannot read descriptor 3", async () => {

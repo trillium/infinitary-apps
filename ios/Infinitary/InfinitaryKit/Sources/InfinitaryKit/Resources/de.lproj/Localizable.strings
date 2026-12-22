@@ -428,6 +428,7 @@
 "accountsSetupTokenClient" = "Dieser Claude-Client ist zu alt, um eine Setup-Token-Datei zu lesen. Claude Code 2.1.337 oder neuer liest sie.";
 "accountsSetupTokenMissing" = "Die Setup-Token-Datei fehlt.";
 "accountsSetupTokenRow" = "Setup-Token";
+"accountsSetupTokenWindows" = "A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.";
 "accountsSignInNoAnswer" = "%1$@ hat nicht innerhalb einer Minute geantwortet, daher hat die Anmeldung nie begonnen. Versuch es noch einmal.";
 "accountsTokenLogin" = "Meldet sich an als %1$@";
 "accountsTokenLoginAccount" = "Claude-Konto";

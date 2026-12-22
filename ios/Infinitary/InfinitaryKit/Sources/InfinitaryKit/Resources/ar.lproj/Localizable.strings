@@ -428,6 +428,7 @@
 "accountsSetupTokenClient" = "عميل Claude هذا قديم جداً لقراءة ملف رمز الإعداد. يقرأه Claude Code 2.1.337 أو أحدث.";
 "accountsSetupTokenMissing" = "ملف رمز الإعداد مفقود.";
 "accountsSetupTokenRow" = "رمز الإعداد";
+"accountsSetupTokenWindows" = "A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.";
 "accountsSignInNoAnswer" = "لم يستجب %1$@ خلال دقيقة، لذا لم يبدأ تسجيل الدخول. حاول مرة أخرى.";
 "accountsTokenLogin" = "يسجّل الدخول باسم %1$@";
 "accountsTokenLoginAccount" = "حساب Claude";

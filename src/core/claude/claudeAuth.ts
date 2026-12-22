@@ -62,6 +62,7 @@ import {
   readAccountSetupToken,
   readSetupTokenMarker,
   SetupTokenMissing,
+  setupTokenRefusalText,
 } from "./setupTokens";
 
 /**
@@ -1010,7 +1011,7 @@ export class ClaudeAuthBackend implements AccountBackend {
       ? {
           state: tokenClientTooOld ? "degraded" : "healthy",
           ...(tokenClientTooOld
-            ? { reason: "client_outdated" as const, detail: m.accountsSetupTokenClient() }
+            ? { reason: "client_outdated" as const, detail: setupTokenRefusalText() }
             : {}),
           authType: "api_key",
           access: access.source,
@@ -1057,7 +1058,7 @@ export class ClaudeAuthBackend implements AccountBackend {
         reason: "client_outdated",
         authType: "api_key",
         access: "setup-token",
-        detail: m.accountsSetupTokenClient(),
+        detail: setupTokenRefusalText(),
         stamp,
       };
     }

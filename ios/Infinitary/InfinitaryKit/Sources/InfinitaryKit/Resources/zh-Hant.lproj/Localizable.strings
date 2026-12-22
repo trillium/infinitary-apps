@@ -428,6 +428,7 @@
 "accountsSetupTokenClient" = "此 Claude 客戶端過舊，無法讀取設定權杖檔案。Claude Code 2.1.337 或更新版本可以讀取。";
 "accountsSetupTokenMissing" = "設定權杖檔案缺失。";
 "accountsSetupTokenRow" = "設定權杖";
+"accountsSetupTokenWindows" = "A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.";
 "accountsSignInNoAnswer" = "%1$@ 在一分鐘內沒有回應，因此登入沒有開始。請再試一次。";
 "accountsTokenLogin" = "以 %1$@ 登入";
 "accountsTokenLoginAccount" = "Claude 帳號";

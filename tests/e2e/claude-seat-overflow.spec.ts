@@ -63,7 +63,7 @@ test("Claude answers after a context refusal without asking the captain to Retry
 });
 
 /** FORK-1159: hello must answer after the client's autocompact thrash stop, which the captain saw as "the conversation grew too long for the model - try again".
- * Fixture: real boxed Claude client with the app's own summary point, dummy subscription, isolated HOME/userData and loopback provider.
+ * Fixture: real boxed Claude client, a loopback provider that reports each first mate request past the client's summary point, dummy subscription and isolated HOME/userData.
  * Completion: an answer card arrives without the problem card or Retry, Activity says the app tries again on its own, then the next hello answers too.
  * Prerequisites: Electron and the SDK's client on macOS/Linux; no shared resources or real sign-in.
  */

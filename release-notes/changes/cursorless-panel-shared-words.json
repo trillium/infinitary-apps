@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "cursorless-panel-shared-words",
-      "reason": "The Cursorless panel reuses the cheatsheet card's words and one hat-key filter instead of its own copies; the panel's search hint now reads Find, and nothing else a person sees changes."
+      "reason": "The Cursorless panel reuses the cheatsheet card's words and one hat-key filter instead of its own copies; a person sees three small wording changes in the panel: its search hint reads Find, the Find field's spoken label reads Find a spoken form on the page, and the no-match line reads Nothing on this page matches."
     }
   ]
 }

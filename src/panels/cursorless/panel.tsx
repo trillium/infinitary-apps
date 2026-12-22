@@ -28,7 +28,7 @@ export default function CursorlessPanel({ cards, rail }: PanelProps) {
 
   useEffect(() => {
     // The panel stands whenever its gate is open, so it always has something to show.
-    rail?.show(true, m.cursorlessPanelCardNoMatch());
+    rail?.show(true);
     rail?.summarize([
       { text: m.cursorlessPanelCount({ count: data.working.any + data.working.box }) },
     ]);

@@ -1,4 +1,4 @@
-import type { CheatsheetData, CheatsheetItem, CheatsheetSection } from "./data";
+import type { CheatsheetData, CheatsheetItem, CheatsheetSection, HatModeKey } from "./data";
 
 /** Splits a spoken form into plain words and `<capture>` parts, which the page draws muted. */
 export function spokenParts(form: string): { text: string; capture: boolean }[] {
@@ -30,10 +30,7 @@ export function filterSections(sections: CheatsheetSection[], query: string): Ch
 }
 
 /** Hat mode's keys whose keys or action hold the query, in the page's order. */
-export function matchingKeys(
-  keys: CheatsheetData["hatModeKeys"],
-  query: string,
-): CheatsheetData["hatModeKeys"] {
+export function matchingKeys(keys: HatModeKey[], query: string): HatModeKey[] {
   const needle = query.trim().toLowerCase();
   return keys.filter(
     (key) => !needle || `${key.keys} ${key.action}`.toLowerCase().includes(needle),

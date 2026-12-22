@@ -1321,6 +1321,7 @@ struct PhoneCardPane: View {
 
     /// Scrolls the face most of a screen, as the Mac's scroll keys do; false when it is already at that end.
     func scrollByVoice(_ way: Int) -> Bool {
+        host.releasePlace()
         let at = voiceScroll
         let to = min(max(at.offset + CGFloat(way) * at.room * 0.8, at.top), at.end)
         guard abs(to - at.offset) >= 1 else { return false }

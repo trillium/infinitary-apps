@@ -136,10 +136,18 @@ const servedFolders = new Set<string>();
  * it, as the app quits (docs/talon-door.md), so a quit app leaves nothing in
  * the temp folder. A folder no window served stays, since another Infinitary
  * of this user, with a data folder of its own, may answer in it. Synchronous,
- * because a `will-quit` listener cannot hold the quit for a promise.
+ * because a `will-quit` listener cannot hold the quit for a promise; a folder
+ * it cannot take away is logged, never thrown, so the quit's later listeners
+ * still run.
  */
 export function removeServedFolders(): void {
-  for (const dir of servedFolders) rmSync(dir, { recursive: true, force: true });
+  for (const dir of servedFolders) {
+    try {
+      rmSync(dir, { recursive: true, force: true });
+    } catch (error) {
+      console.warn("command server", error instanceof Error ? error.message : error);
+    }
+  }
   servedFolders.clear();
 }
 

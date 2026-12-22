@@ -151,8 +151,11 @@ extension PhoneJourney {
         let chipShows = chip.waitForPresence(timeout: 10)
         picture("call-bars-away")
         XCTAssertTrue(chipShows, "No chip stands for the call while the bars are away: \(app.debugDescription)")
-        XCTAssertTrue(app.staticTexts["call-time"].exists, "The chip counts the call's time")
-        XCTAssertTrue(app.buttons["call-end"].isHittable && callMute.isHittable, "The chip ends and mutes the call")
+        // The message box's row carries the same time, Mute and End, so these look inside the chip, after the picture's
+        // pause, and fail if the chip's arrival brought the bars back.
+        XCTAssertTrue(receded.exists && chip.exists, "The chip's arrival brought the bars back: \(app.debugDescription)")
+        XCTAssertTrue(chip.staticTexts["call-time"].exists, "The chip counts the call's time")
+        XCTAssertTrue(chip.buttons["call-end"].isHittable && chip.switches["call-mute"].isHittable, "The chip ends and mutes the call")
         dragPhoneCard(scroll, by: 60, in: app)
         XCTAssertTrue(receded.waitForAbsence(timeout: 10), "A drag back up left the bars away: \(app.debugDescription)")
         XCTAssertTrue(chip.waitForAbsence(timeout: 10), "Home's own row stands for the call again")

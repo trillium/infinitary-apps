@@ -414,6 +414,15 @@ function claudeAccount(id: string, extra: Partial<AccountView>): AccountView {
   };
 }
 
+/** One computer with a Claude account signed in as each login. */
+const TWO_LOGINS = {
+  accounts: [
+    claudeAccount("acct_plans", { identity: PLANS }),
+    claudeAccount("acct_builds", { identity: BUILDS }),
+  ],
+  quota: null,
+};
+
 function signedIn(id: string, login: string): ComputerSignIns {
   return {
     providers: [],
@@ -478,21 +487,17 @@ describe("the weekly swap at the home", () => {
     let now = NOW;
     const fable = createFableAccount({
       settings,
-      home: {
-        list: () => [{ id: "acct_plans", providerId: CLAUDE, label: "Personal", enabled: true }],
-        signedInAs: () => PLANS,
-        readings: () => [claudeReading("acct_plans", { weekly: 30, fable: 70 })],
-      },
-      computers: () => [
+      facts: () => [
         {
-          signIns: {
-            providers: [],
-            accounts: [
-              claudeAccount("acct_mini", { identity: "Builds@Example.com" }),
-              claudeAccount("acct_mini_plans", { identity: PLANS }),
-            ],
-            quota: snapshotOf([claudeReading("acct_mini", { weekly: 20, fable: 10 })]),
-          },
+          accounts: [claudeAccount("acct_plans", { label: "Personal", identity: PLANS })],
+          quota: snapshotOf([claudeReading("acct_plans", { weekly: 30, fable: 70 })]),
+        },
+        {
+          accounts: [
+            claudeAccount("acct_mini", { identity: "Builds@Example.com" }),
+            claudeAccount("acct_mini_plans", { identity: PLANS }),
+          ],
+          quota: snapshotOf([claudeReading("acct_mini", { weekly: 20, fable: 10 })]),
         },
       ],
       now: () => now,
@@ -530,20 +535,17 @@ describe("the weekly swap at the home", () => {
     let reads = 0;
     const fable = createFableAccount({
       settings,
-      home: {
-        list: () => {
-          reads += 1;
-          return listed.map((account) => ({
-            id: account.id,
-            providerId: CLAUDE,
-            label: account.login,
-            enabled: true,
-          }));
-        },
-        signedInAs: (accountId) => ACCOUNTS.find((account) => account.id === accountId)?.login,
-        readings: () => [],
+      facts: () => {
+        reads += 1;
+        return [
+          {
+            accounts: listed.map((account) =>
+              claudeAccount(account.id, { identity: account.login }),
+            ),
+            quota: null,
+          },
+        ];
       },
-      computers: () => [],
       now: () => NOW,
       note: () => {},
     });
@@ -562,15 +564,7 @@ describe("the weekly swap at the home", () => {
     const settings = new SettingsStore(openInMemoryDatabase());
     const fable = createFableAccount({
       settings,
-      home: {
-        list: () => [
-          { id: "acct_plans", providerId: CLAUDE, label: PLANS, enabled: true },
-          { id: "acct_builds", providerId: CLAUDE, label: BUILDS, enabled: true },
-        ],
-        signedInAs: (accountId) => (accountId === "acct_plans" ? PLANS : BUILDS),
-        readings: () => [],
-      },
-      computers: () => [],
+      facts: () => [TWO_LOGINS],
       now: () => NOW,
       note: () => {},
     });
@@ -593,15 +587,7 @@ describe("the first mate's fable-account action", () => {
     const settings = new SettingsStore(openInMemoryDatabase());
     const fable = createFableAccount({
       settings,
-      home: {
-        list: () => [
-          { id: "acct_plans", providerId: CLAUDE, label: PLANS, enabled: true },
-          { id: "acct_builds", providerId: CLAUDE, label: BUILDS, enabled: true },
-        ],
-        signedInAs: (accountId) => (accountId === "acct_plans" ? PLANS : BUILDS),
-        readings: () => [],
-      },
-      computers: () => [],
+      facts: () => [TWO_LOGINS],
       now: () => NOW,
       note: () => {},
     });

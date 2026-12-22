@@ -25,12 +25,7 @@ import type { SettingsStore } from "../storage/settingsStore";
 import type { AccountSelector, AccountSelectorOptions } from "./accountRouter";
 import { accountUseWhenSource } from "./accountUseWhenSource";
 import { computerBoardModels, computerServedSpeed } from "./computerPool";
-import {
-  createFableAccount,
-  type FableAccount,
-  registerFableSwap,
-  vaultLogins,
-} from "./fableAccount";
+import { createFableAccount, type FableAccount, registerFableSwap } from "./fableAccount";
 import { vaultHeldModels } from "./heldModels";
 import { ModelRules } from "./modelRules";
 import { ModelSlots } from "./modelSlots";
@@ -267,19 +262,6 @@ export function startHomeRouting(options: {
     options.tasks,
     options.accountOf,
   );
-  const logins = vaultLogins(vault);
-  const fable = createFableAccount({
-    settings,
-    home: {
-      list: () => vault.list(),
-      signedInAs: logins.signedInAs,
-      readings: () => quota.latest()?.providers ?? [],
-    },
-    computers: () => computerSignIns.view?.() ?? [],
-    now: ticker.now,
-    note: (fact) => options.fableNote?.(fact),
-  });
-  registerFableSwap({ ticker, period: TICK_PERIOD_MS, fable });
   const recommendation = new RecommendationTool({
     setting: () => settings.recommendationTool(),
     now: ticker.now,
@@ -291,6 +273,13 @@ export function startHomeRouting(options: {
     vault,
     allowance: () => quota.latest() ?? null,
   });
+  const fable = createFableAccount({
+    settings,
+    facts: () => [homeFacts, ...(computerSignIns.view?.() ?? []).map((there) => there.signIns)],
+    now: ticker.now,
+    note: (fact) => options.fableNote?.(fact),
+  });
+  registerFableSwap({ ticker, period: TICK_PERIOD_MS, fable });
   const selectors = new AccountSelectors({
     home: () => homeFacts,
     said: (deviceId) => computerSignIns.lastSaid?.(deviceId) ?? null,

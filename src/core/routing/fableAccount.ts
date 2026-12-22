@@ -16,8 +16,7 @@ import {
 import { type Said, said } from "@shared/i18n/said";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import type { QuotaProviderView, QuotaSnapshotView } from "@shared/quota";
-import type { ComputerSignIns } from "@shared/signIns";
-import type { AccountVault } from "../pi/accountVault";
+import type { AccountFacts } from "../computers/accountFacts";
 import { allowanceRowProviderOf } from "../quota/catalog";
 import type { DecisionStore } from "../storage/decisionStore";
 
@@ -107,59 +106,21 @@ export function fableSpentOn(
   return row !== undefined && fableWindowSpent(row.windows, options.now?.() ?? Date.now());
 }
 
-/** What the Fable account reads of the home's own accounts and allowance. */
-export type FableHome = {
-  list(): { id: string; providerId: string; label: string; enabled: boolean }[];
-  signedInAs(accountId: string): string | undefined;
-  readings(): readonly QuotaProviderView[];
-};
-
 /**
- * The home's own accounts' logins and held models (`AccountLogins`): the
- * email its client named or its setup token's login, else its label.
+ * Each computer's account facts, the home's own among them, as the rules
+ * read them (`AccountFacts`, docs/helper.md, "A new feature").
  */
-export function vaultLogins(
-  vault: Pick<AccountVault, "get" | "identitySync" | "setupTokens" | "modelHolds">,
-): AccountLogins {
-  return {
-    signedInAs: (accountId) => {
-      const account = vault.get(accountId);
-      if (!account) return undefined;
-      return loginKey({
-        identity: vault.identitySync(accountId),
-        tokenLogin: vault.setupTokens.rowFacts(accountId).tokenLogin?.login,
-        label: account.label,
-      });
-    },
-    heldModelIds: (accountId) => vault.modelHolds.standing(accountId).map((hold) => hold.model),
-  };
-}
-
-/** Each computer that runs work, as it last said its sign-ins. */
-export type FableComputers = () => readonly { signIns?: ComputerSignIns | null | undefined }[];
+export type FableFacts = () => readonly (AccountFacts | null | undefined)[];
 
 const CLAUDE_QUOTA = allowanceRowProviderOf(CLAUDE_PROVIDER_ID);
 
-/** Every Claude account that is on, here and on each computer, with its login and reading. */
+/** Every Claude account that is on, on every computer, with its login and reading. */
 function claudeAccounts(
-  home: FableHome,
-  computers: FableComputers,
+  facts: FableFacts,
 ): { login: string; reading?: QuotaProviderView | undefined }[] {
-  const here = home
-    .list()
-    .filter((account) => account.enabled && account.providerId === CLAUDE_PROVIDER_ID)
-    .flatMap((account) => {
-      const login = home.signedInAs(account.id);
-      if (!login) return [];
-      const reading = home
-        .readings()
-        .find((row) => row.accountId === account.id && row.provider === CLAUDE_QUOTA);
-      return [{ login, reading }];
-    });
-  const there = computers().flatMap((computer) => {
-    const signIns = computer.signIns;
-    if (!signIns) return [];
-    return signIns.accounts
+  return facts().flatMap((there) => {
+    if (!there) return [];
+    return there.accounts
       .filter((account) => account.enabled && account.providerId === CLAUDE_PROVIDER_ID)
       .flatMap((account) => {
         const login = loginKey({
@@ -168,13 +129,12 @@ function claudeAccounts(
           label: account.label,
         });
         if (!login) return [];
-        const reading = signIns.quota?.providers.find(
+        const reading = there.quota?.providers.find(
           (row) => row.accountId === account.id && row.provider === CLAUDE_QUOTA,
         );
         return [{ login, reading }];
       });
   });
-  return [...here, ...there];
 }
 
 export type FableAccount = {
@@ -200,13 +160,12 @@ export function createFableAccount(options: {
     fableAccount(): FableAccountSetting;
     setFableAccount(setting: FableAccountSetting): void;
   };
-  home: FableHome;
-  computers: FableComputers;
+  facts: FableFacts;
   now: () => number;
   /** A feed line, as the app's own words. */
   note: (fact: Said) => void;
 }): FableAccount {
-  const accounts = () => claudeAccounts(options.home, options.computers);
+  const accounts = () => claudeAccounts(options.facts);
   const logins = () => [...new Set(accounts().map((account) => account.login))].sort();
   /** The most Fable left any account signed in as `login` reads, or undefined with no Fable window. */
   const fableLeft = (login: string) => {

@@ -4,6 +4,7 @@ import { basename, isAbsolute, join } from "node:path";
 import { ACCOUNT_LABEL_MAX } from "@shared/accounts";
 import * as m from "@shared/i18n/messages.generated";
 import { contractChange } from "../connection/contractChanges";
+import { hostPlatform } from "../platform";
 import { checkClaudeClient, compareVersions } from "./claudeCli";
 import { OWN_FOLDER_PREFIX } from "./claudeTranscript";
 
@@ -43,8 +44,21 @@ export class SetupTokenClientTooOld extends Error {
   }
 }
 
-export function clientReadsTokenDescriptor(version: string | undefined): boolean {
-  return version !== undefined && compareVersions(version, DESCRIPTOR_CLIENT_FLOOR) >= 0;
+/**
+ * Windows is refused too: the real client there, started as the session
+ * starts it, never received the token from descriptor 3 (a hosted Windows
+ * runner's request log stayed empty on 2.1.x while Linux's showed it), so a
+ * token there would start a client signed out.
+ */
+export function clientReadsTokenDescriptor(
+  version: string | undefined,
+  platform: NodeJS.Platform = hostPlatform(),
+): boolean {
+  return (
+    platform !== "win32" &&
+    version !== undefined &&
+    compareVersions(version, DESCRIPTOR_CLIENT_FLOOR) >= 0
+  );
 }
 
 /** The installed client's version, or none when it is missing or did not say. */
@@ -145,10 +159,12 @@ export async function accountSessionToken(input: {
   fileToken: (accountId: string) => Promise<string | undefined>;
   /** Absent, the installed client is read. A test names the version it stands in for. */
   clientVersion?: () => Promise<string | undefined>;
+  /** Absent, this computer's. A test names the one it stands in for. */
+  platform?: NodeJS.Platform;
 }): Promise<HandedToken | undefined> {
   const hand = async (token: string): Promise<HandedToken> => {
     const version = await (input.clientVersion ?? installedClientVersion)();
-    if (!clientReadsTokenDescriptor(version)) throw new SetupTokenClientTooOld();
+    if (!clientReadsTokenDescriptor(version, input.platform)) throw new SetupTokenClientTooOld();
     return { token };
   };
   if (input.route === "program" || input.route === "pool") {

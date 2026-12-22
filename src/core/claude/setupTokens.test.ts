@@ -26,6 +26,7 @@ describe("which token a session uses", () => {
       commandSet: async () => true,
       fileToken: async () => TOKEN,
       clientVersion: ready,
+      platform: "darwin",
     });
     expect(program).toEqual({ token: "from-program" });
     const empty = await accountSessionToken({
@@ -35,8 +36,23 @@ describe("which token a session uses", () => {
       commandSet: async () => false,
       fileToken: async () => TOKEN,
       clientVersion: ready,
+      platform: "darwin",
     });
     expect(empty).toBeUndefined();
+  });
+
+  it("refuses a token on Windows, where the client never received it on descriptor 3", async () => {
+    await expect(
+      accountSessionToken({
+        accountId: "acct_a",
+        route: "pool",
+        readRunToken: async () => "from-run",
+        commandSet: async () => false,
+        fileToken: async () => undefined,
+        clientVersion: ready,
+        platform: "win32",
+      }),
+    ).rejects.toBeInstanceOf(SetupTokenClientTooOld);
   });
 
   it("refuses a program or pool token to a client that cannot read descriptor 3", async () => {
@@ -62,6 +78,7 @@ describe("which token a session uses", () => {
       commandSet: async () => false,
       fileToken: async () => TOKEN,
       clientVersion: ready,
+      platform: "darwin",
     });
     expect(file).toEqual({ token: TOKEN });
     const command = await accountSessionToken({
@@ -86,6 +103,7 @@ describe("which token a session uses", () => {
           throw new SetupTokenMissing();
         },
         clientVersion: ready,
+        platform: "darwin",
       }),
     ).rejects.toBeInstanceOf(SetupTokenMissing);
   });

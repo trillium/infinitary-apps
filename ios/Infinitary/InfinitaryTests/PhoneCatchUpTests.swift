@@ -48,8 +48,8 @@ import XCTest
             withObservationTracking { _ = session.board } onChange: { [weak self] in
                 MainActor.assumeIsolated {
                     guard let self else { return }
-                    taskIDsReplaced.append(Set(session.board?.tasks.map(\.id) ?? []))
-                    boards += 1; watchBoard()
+                    self.taskIDsReplaced.append(Set(self.session.board?.tasks.map(\.id) ?? []))
+                    self.boards += 1; self.watchBoard()
                 }
             }
         }
@@ -57,8 +57,8 @@ import XCTest
             withObservationTracking { _ = session.cards } onChange: { [weak self] in
                 MainActor.assumeIsolated {
                     guard let self else { return }
-                    cardIDsReplaced.append(Set(session.cards.map(\.id)))
-                    cards += 1; watchCards()
+                    self.cardIDsReplaced.append(Set(self.session.cards.map(\.id)))
+                    self.cards += 1; self.watchCards()
                 }
             }
         }

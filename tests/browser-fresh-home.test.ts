@@ -8,7 +8,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import { resolveClaudeExecutable } from "../src/core/claude/claudeCli";
 import { defaultClaudeConfigDir } from "../src/core/claude/claudeQuota";
 import { CHROMIUM_TEMP, commandChromiumOptions } from "./helpers/browserChromiumTemp";
-import { readHome } from "./helpers/browserFreshHome";
+import { readHome as bootHome } from "./helpers/browserFreshHome";
 import type { FreshHomeAnswers } from "./helpers/browserProvided";
 import { scratchDir } from "./helpers/scratchDirs";
 
@@ -40,9 +40,12 @@ afterEach(async () => {
   vi.unstubAllEnvs();
 });
 
-/** `readHome`, its boot kept for `afterEach` to wait on. */
-function bootHome(...args: Parameters<typeof readHome>): ReturnType<typeof readHome> {
-  const reading = readHome(...args);
+/**
+ * The helper's `readHome`, its boot kept for `afterEach` to wait on, so every
+ * test here that boots is waited for.
+ */
+function readHome(...args: Parameters<typeof bootHome>): ReturnType<typeof bootHome> {
+  const reading = bootHome(...args);
   boot = reading.catch(() => undefined);
   return reading;
 }
@@ -70,7 +73,7 @@ test("the fresh home on a computer with Claude Code reads as one without, and ne
   // Without the home's own Claude Code location, the core finds this one.
   expect(resolveClaudeExecutable()).toBeDefined();
 
-  const answers = await bootHome();
+  const answers = await readHome();
 
   expect(claudeRow(answers)).toMatchObject({
     authTypes: [],
@@ -87,7 +90,7 @@ test("a seeded home's core finds no Claude Code or Claude login of this computer
   const testClient = process.env.INFINITARY_CLAUDE_CLI;
   const seen: { client?: string; claudeDir?: string; homeExisted?: boolean } = {};
 
-  const answers = await bootHome(() => {
+  const answers = await readHome(() => {
     seen.client = resolveClaudeExecutable();
     seen.claudeDir = defaultClaudeConfigDir();
     seen.homeExisted = existsSync(dirname(seen.claudeDir));

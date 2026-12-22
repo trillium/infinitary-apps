@@ -72,7 +72,7 @@ src/main/personWord.integration.test.ts (`NODE_SOURCE`), tests/helpers/sourceImp
 
 tests/release-notes.test.ts (`Fixture.git`'s environment), release-notes/changes/release-notes-test-bare-add-guard.json
 
-tests/browser-fresh-home.test.ts (`bootHome` and its `afterEach`), tests/phone-scene-projection.test.ts, docs/test-cohorts.md ("Budgets"), release-notes/changes/boot-tests-busy-mac.json
+tests/browser-fresh-home.test.ts (its own `readHome` and `afterEach`), tests/phone-scene-projection.test.ts, docs/test-cohorts.md ("Budgets"), release-notes/changes/boot-tests-busy-mac.json
 
 ## Checked against upstream
 
@@ -118,4 +118,4 @@ The fork's own rows of the limits ledger live in scripts/limits-fork.ts, so take
 
 Keep the latency check's run by hand in docs/testing.md and its skip reason through a conflict there, unless upstream's change gives the check a Mac runner that draws on its own graphics card.
 
-Keep the `vi.mock` of `utilityQos` in tests/browser-fresh-home.test.ts and tests/phone-scene-projection.test.ts, and the fresh-home `afterEach` that waits for `boot` before `vi.unstubAllEnvs()`, through a conflict there. Upstream's f1ce1b8766 adds a third fresh-home test that calls `readHome`; at the merge it calls `bootHome`, so a timeout there leaves no boot running into the next test.
+Keep the `vi.mock` of `utilityQos` in tests/browser-fresh-home.test.ts and tests/phone-scene-projection.test.ts, and the fresh-home `afterEach` that waits for `boot` before `vi.unstubAllEnvs()`, through a conflict there. Keep the helper's `readHome` imported under another name, so every test's `readHome` call, the Chromium test upstream's f1ce1b8766 added included, reaches the file's own `readHome`, whose boot the `afterEach` waits for.

@@ -212,6 +212,29 @@ test("a word of an earlier read is taken while it still reads as it did, and ref
   );
 });
 
+/** Intent (FORK-61 review): the page keeps a read for the span after a newer one replaced it, not after it was made, so a read that stood a quiet minute still serves the phrase that names it. */
+test("a read that stood a quiet minute is kept for 30 seconds after a newer read replaced it", async () => {
+  const host = await mounted(`<p>Alpha beta</p>`, "");
+  const first = await read(host, 1);
+  const at = first.findIndex((line) => line.text === "Alpha beta");
+  const take = () => act(host, 1, { act: "take", line: at, from: 0, to: 5, word: "Alpha" });
+  const clock = (ms: number) =>
+    inFrame(() => {
+      const real = Date.now.bind(Date);
+      (window as unknown as { __realNow?: () => number }).__realNow ??= real;
+      const base = (window as unknown as { __realNow: () => number }).__realNow();
+      Date.now = () => base + ms;
+    }, null);
+  await clock(60_000);
+  await read(host, 2);
+  await clock(80_000);
+  await read(host, 3);
+  expect(await take()).toBe("done");
+  await clock(100_000);
+  await read(host, 4);
+  expect(await take()).toBe("moved");
+});
+
 test("a text box with a secret value is never read, however it is marked", async () => {
   const host = await mounted();
   const lines = await read(host, 1);

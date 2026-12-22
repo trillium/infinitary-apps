@@ -229946,9 +229946,9 @@ ${FRAME_TAG_SCRIPT}
     rs: "rust"
   };
   const FRAME_HATS_SCRIPT = `
-  var hatsRound = { seq: 0, at: 0, lines: [] };
+  var hatsRound = { seq: 0, lines: [] };
   var hatsPast = [];
-  // The window keeps a phrase's placement for 30 s while it re-reads the frame on every change beside it, so the reads it may name are kept as long; the count only bounds memory.
+  // The window keeps the placement that was current 30 s ago beside newer ones, so a read is kept for 30 s after a newer read replaced it, however long it stood before; the count only bounds memory.
   var HATS_PAST_MS = 30000, HATS_PAST_MAX = 256;
   var hatsIds = new WeakMap();
   var hatsNextId = 1;
@@ -230206,8 +230206,9 @@ ${FRAME_TAG_SCRIPT}
     });
     mirrors.forEach(function (mirror) { mirror.remove(); });
     var now = Date.now();
-    hatsPast = hatsPast.concat(hatsRound).filter(function (past) { return now - past.at < HATS_PAST_MS; }).slice(-HATS_PAST_MAX);
-    hatsRound = { seq: data.seq, at: now, lines: flat };
+    hatsRound.until = now;
+    hatsPast = hatsPast.concat(hatsRound).filter(function (past) { return now - past.until < HATS_PAST_MS; }).slice(-HATS_PAST_MAX);
+    hatsRound = { seq: data.seq, lines: flat };
     post({ type: "hats-lines", document: documentId, seq: data.seq, lines: lines, values: values });
   }
   // The rectangles of characters AT to TO of a line, which the window draws a flash or highlight over; none when no end was asked for.
@@ -233010,7 +233011,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-e1SqK9tErTk1KUMPHMtUsSh33R3h/BG351hzuAmIGG8=";
+  const FRAME_BRIDGE_SHA256 = "sha256-sVYDSLWJwhtc1r8d3HXqDTgVKo7makpw4GHnriU1wpg=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";

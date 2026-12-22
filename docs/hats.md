@@ -107,7 +107,7 @@ The window shows its own hats first and the pages' when they answer, keeping the
 Escape leaves hat mode at once, even while a page has not answered.
 The bridge answers `hats-acted` with `done`, `moved` (the page changed since the read), `none` (nothing to follow) or `locked` (read-only text, a read-only or disabled box, or a word outside a text box), and the window says so in words.
 Every message carries the document id and a sequence number, and the window takes an answer only for the sequence it asked.
-The page keeps its reads of the last 30 seconds, the span the window keeps a phrase's placement, so a spoken phrase that names hats drawn when it began still acts on that read's words while each still reads as it did, and refuses once it changed.
+The page keeps each read for 30 seconds after a newer read replaced it, the span the window keeps a phrase's placement beside newer ones, so a spoken phrase that names hats drawn when it began still acts on that read's words while each still reads as it did, and refuses once it changed.
 A secret field is never read, placed or edited, and a card's page cannot learn more than it already shows.
 `docs/live-prototype-security.md`, "Hats in a card" holds the permissions.
 

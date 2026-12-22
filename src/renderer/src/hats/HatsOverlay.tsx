@@ -151,6 +151,8 @@ export function HatsOverlay() {
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: a change of spacing moves every word, so the hats are scanned again at once.
   useEffect(() => {
+    // Before the hidden case returns: spoken commands run on the same engine while hats are hidden.
+    configureEngine(engine);
     if (!active) {
       forgetHats();
       pagesRef.current = { lines: [], hats: [] };
@@ -169,7 +171,6 @@ export function HatsOverlay() {
           ? { x: focused.left + focused.width / 2, y: focused.top + focused.height / 2 }
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
       const scan = scanHatLines();
-      configureEngine(engine);
       try {
         return placeAllHats(
           [...scan.lines, ...framed].sort(

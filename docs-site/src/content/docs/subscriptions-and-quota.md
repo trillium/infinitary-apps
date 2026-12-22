@@ -71,7 +71,7 @@ It names the account that serves Fable and when Fable moves next; **Serves Fable
 At first, Infinitary gives Fable to the account with the most Fable allowance left.
 Once that account's own Fable allowance runs out, it serves other models too, and Fable work waits for that allowance to come back rather than using another account's.
 A line in your feed says when Infinitary first gives Fable to an account and each week when Fable moves to another one.
-Accounts signed in to the same Claude login on two computers count as one, and your first mate's own conversation stays on the account you picked for it.
+Accounts signed in to the same Claude login on two computers count as one. The row never moves your first mate's own conversation, so a first mate on Fable spends Fable on whichever account it uses.
 Turn the row off and every Claude account serves every model again.
 
 ## Your Google AI plan through Antigravity

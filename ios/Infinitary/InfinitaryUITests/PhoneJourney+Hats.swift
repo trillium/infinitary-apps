@@ -10,9 +10,9 @@ extension PhoneJourney {
     /// gives hats to the words it brings in, and a tab switch leaves hats over the shown tab's words alone; Settings →
     /// Keyboard's switch turns them off and on, on the computer too; hat mode's keys take, chuck and change a word in the
     /// message box, bring and copy a card's word into it, take a word of a card's page and follow its button, refuse
-    /// chuck and follow where they cannot act, and follow presses the card's choice; no hat sits over a secret box; Show or
-    /// hide hats hides them and hat mode then says so; Settings over Home leaves no hat over the message box's words under
-    /// it; a computer without the row draws none.
+    /// chuck and follow where they cannot act, and follow presses the card's choice; Escape leaves hat mode; no hat sits
+    /// over a secret box; Show or hide hats hides them and hat mode then says so; Settings over Home leaves no hat over the
+    /// message box's words under it; a computer without the row draws none.
     /// Platform: either device's simulator; the probe and its switch exist only in a simulator build of the gate.
     /// Resources: this part's own simulator and test home; no account, sign-in or signing material.
     func testHatsOverWhatIsInFrame() async throws {
@@ -99,7 +99,7 @@ extension PhoneJourney {
     }
 
     /// Hat mode in the message box: take selects the word, so typing replaces it; chuck takes the word and its space;
-    /// change clears the word and leaves the caret there.
+    /// change clears the word and leaves the caret there; Escape leaves hat mode and types nothing.
     private func hatsEditTheMessageBox() async throws {
         let input = app.textFields["message-box"]
         XCTAssertTrue(input.waitForPresence(timeout: 10), app.debugDescription)
@@ -121,6 +121,13 @@ extension PhoneJourney {
         // Typing brings the on-screen keyboard up, and a frame that moves wears no hats until a reading of it places them.
         _ = try waitForHats("hats over the edited message box") { Set($0.hats.map(\.word)).isSuperset(of: ["tie", "line"]) }
         picture("hats-message-box")
+        // Nothing here names a hat, hides the hats or turns Cursorless off, so only Escape can end hat mode, with the caret
+        // in the message box.
+        try await pressPhoneKey("h", modifiers: [.control, .command], in: app)
+        _ = try waitForHats("hat mode") { $0.mode == "take" }
+        app.typeKey(XCUIKeyboardKey.escape.rawValue, modifierFlags: [])
+        _ = try waitForHats("hat mode left on Escape") { $0.mode == nil }
+        XCTAssertEqual(input.value as? String, "tie the line", "Escape typed nothing into the message box")
     }
 
     /// A card's words: they wear hats on Home and none on Tasks, chuck refuses on words no message box holds, bring writes one into the message box at its caret,

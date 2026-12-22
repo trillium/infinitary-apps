@@ -40,7 +40,6 @@ import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fet
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
 import type { ReadExecutor } from "../reads/executor";
-import { FrameFindAsk, type FramePage } from "./frameFindAsk";
 import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { FrameReadAloud } from "./frameReadAloud";
@@ -524,14 +523,22 @@ export class FrameController {
     offerId: string;
     resolve: (box: FrameRevealed | undefined) => void;
   };
+  private findSeq = 0;
+  private findMarks = 0;
   private readonly hats = new FrameHatsAsk();
-  /** Where find's and reading's messages go: the born document, or nowhere before and after it. */
-  private readonly page: FramePage = {
-    post: (message: HostMessage) => this.port.post(message),
-    document: () => (this.disposed || !this.ready ? undefined : this.documentId),
+  private finding?: {
+    seq: number;
+    read?: (text: string | undefined) => void;
+    mark?: (box: { top: number; height: number } | undefined) => void;
+    markId?: number;
   };
-  private readonly find = new FrameFindAsk(this.page, FRAME_COLLECT_TIMEOUT_MS);
-  private readonly reading = new FrameReadAloud(this.page, FRAME_COLLECT_TIMEOUT_MS);
+  private readonly reading = new FrameReadAloud(
+    {
+      post: (message) => this.port.post(message),
+      document: () => (this.disposed || !this.ready ? undefined : this.documentId),
+    },
+    FRAME_COLLECT_TIMEOUT_MS,
+  );
   private collectSeq = 0;
   private questionSeq = 0;
   private questioning?: { seq: number; resolve: (where: FrameQuestioned | undefined) => void };
@@ -845,10 +852,10 @@ export class FrameController {
         );
         return;
       }
-      case "find-text":
-      case "found":
-        this.find.answer(message);
+      case "find-text": {
+        if (this.finding?.seq === message.seq) this.finding.read?.(message.text);
         return;
+      }
       case "hats-lines":
       case "hats-placed":
       case "hats-acted": {
@@ -865,6 +872,15 @@ export class FrameController {
       case "read-jump":
         this.reading.answer(message, this.spec.onReadJump);
         return;
+      case "found": {
+        if (this.finding?.seq === message.seq && this.finding.markId === message.mark)
+          this.finding.mark?.(
+            message.top !== undefined && message.height !== undefined
+              ? { top: message.top, height: message.height }
+              : undefined,
+          );
+        return;
+      }
       case "questioned": {
         if (message.document !== this.documentId) return;
         const where: FrameQuestioned =
@@ -1094,9 +1110,27 @@ export class FrameController {
     });
   }
 
-  /** The words the document shows, for finding in the shown card (`FrameFindAsk.read`). */
+  /**
+   * The words the document shows, in reading order, for finding in the
+   * shown card (docs/keyboard.md, "Finding in the shown card"); undefined
+   * when the document is not born or does not answer. Each read starts a new
+   * finding: the marks that follow name the words of this read.
+   */
   findRead(): Promise<{ seq: number; text: string } | undefined> {
-    return this.find.read();
+    if (this.disposed || !this.ready || !this.documentId) return Promise.resolve(undefined);
+    this.finding?.read?.(undefined);
+    this.finding?.mark?.(undefined);
+    const seq = ++this.findSeq;
+    return new Promise((resolve) => {
+      const timer = globalThis.setTimeout(() => finish(undefined), FRAME_COLLECT_TIMEOUT_MS);
+      const finish = (text: string | undefined) => {
+        globalThis.clearTimeout(timer);
+        if (this.finding?.seq === seq) this.finding = { seq };
+        resolve(text === undefined ? undefined : { seq, text });
+      };
+      this.finding = { seq, read: finish };
+      this.port.post({ fm: V, type: "find-read", document: this.documentId!, seq });
+    });
   }
 
   /**
@@ -1112,13 +1146,40 @@ export class FrameController {
     this.reading.set(on);
   }
 
-  /** Draws the matches of the read numbered `seq` (`FrameFindAsk.mark`). */
+  /**
+   * Draws the matches of the read numbered `seq` - offsets into its words -
+   * with `current` lit and its folded section open, and answers with the
+   * current match's box in the document. No spans clears every match.
+   */
   findMark(
     seq: number,
     spans: [number, number][],
     current: number,
   ): Promise<{ top: number; height: number } | undefined> {
-    return this.find.mark(seq, spans, current);
+    if (this.disposed || !this.ready || !this.documentId) return Promise.resolve(undefined);
+    if (spans.length > 0 && this.finding?.seq !== seq) return Promise.resolve(undefined);
+    this.finding?.mark?.(undefined);
+    const mark = spans.length > 0 ? seq : ++this.findSeq;
+    return new Promise((resolve) => {
+      const timer = globalThis.setTimeout(() => finish(undefined), FRAME_COLLECT_TIMEOUT_MS);
+      const finish = (box: { top: number; height: number } | undefined) => {
+        globalThis.clearTimeout(timer);
+        if (this.finding?.seq === mark && this.finding.mark === finish)
+          this.finding = { seq: mark };
+        resolve(box);
+      };
+      const markId = ++this.findMarks;
+      this.finding = { seq: mark, mark: finish, markId };
+      this.port.post({
+        fm: V,
+        type: "find-mark",
+        document: this.documentId!,
+        seq: mark,
+        mark: markId,
+        spans,
+        current,
+      });
+    });
   }
 
   /** Where this frame's hat messages go: nowhere until its document is born, and never after it is gone. */

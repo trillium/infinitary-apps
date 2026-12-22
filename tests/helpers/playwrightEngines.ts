@@ -68,8 +68,4 @@ export async function installEngines(engines: readonly BrowserType[]): Promise<v
       `Playwright could not install ${names.join(" and ")}: ${said}. Install ${names.length > 1 ? "them" : "it"} with \`pnpm exec playwright ${args.join(" ")}\`.`,
     );
   }
-  // Only a download says this, so a run's log names the computer that lacked an engine.
-  for (const line of run.stdout.split("\n")) {
-    if (line.includes(" downloaded to ")) console.log(`[playwright] ${line.trim()}`);
-  }
 }

@@ -236,7 +236,7 @@ A disconnected account, a row with no key saved, is seeded in the vault's own la
 The `browser` project draws in Chromium alone.
 A card's drawing that must hold in WebKit too, such as the tall step diagram, is an integration file that launches both engines from Playwright's library over the real frame document and frame stylesheet (`tests/tall-diagram-frames.test.ts`); the `browser-chromium` action installs WebKit beside Chromium for it when a job passes `webkit: "true"`, which the jobs that run integration files do.
 What Enter does on a client's answer page, which its holder opens in any browser, is held in both engines the same way (`tests/client-answer-enter.test.ts`).
-On a computer whose Playwright cache lacks either engine, the tall step diagram's file installs it there before any launch, with the project's own Playwright and without the install's cleanup of other copies' browsers (`installEngines`, `tests/helpers/playwrightEngines.ts`), and logs a line for each download; where both are installed, as in CI, that step downloads nothing and takes about a second.
+On a computer whose Playwright cache lacks either engine, the tall step diagram's file installs it there before any launch, with the project's own Playwright and without the install's cleanup of other copies' browsers (`installEngines`, `tests/helpers/playwrightEngines.ts`); where both are installed, as in CI, that step downloads nothing and takes about a second.
 The client answer page's file needs them installed by hand: `pnpm exec playwright install --only-shell chromium webkit`.
 
 ## The required typecheck

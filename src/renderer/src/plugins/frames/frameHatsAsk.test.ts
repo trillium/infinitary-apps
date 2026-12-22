@@ -57,10 +57,12 @@ describe("a frame's hat asks", () => {
       if (type === "hats-read")
         asks.answer({ type: "hats-lines", seq, lines: [], values: [] } as never);
     };
-    const read = await asks.read(send, { left: 0, top: 0, right: 10, bottom: 10 });
+    const read = await asks.read(send, { left: 0, top: 0, right: 10, bottom: 10 }, null);
     expect(read).toEqual({ seq: 1, lines: [], values: [] });
     expect(sent.map((message) => message.type)).toEqual(["hats-read"]);
-    expect(await asks.read(undefined, { left: 0, top: 0, right: 1, bottom: 1 })).toBeUndefined();
+    expect(
+      await asks.read(undefined, { left: 0, top: 0, right: 1, bottom: 1 }, null),
+    ).toBeUndefined();
     expect(await asks.insert(undefined, "word")).toBeUndefined();
   });
 

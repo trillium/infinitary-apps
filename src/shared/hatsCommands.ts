@@ -20,6 +20,26 @@ export const HATS_TOGGLE = {
   keys: [{ key: "h", ctrl: true, alt: true }],
 } as const satisfies KeyboardCommand;
 
+/**
+ * The window's line height for hats (docs/hats.md, "Line height for hats").
+ * No default key: it is a setting a person turns rarely, so it is chosen by
+ * name in command search or by `window run` from a voice program, or given a
+ * key in Settings → Keyboard.
+ */
+export const HATS_LINE_HEIGHT = {
+  get label() {
+    return m.commandHatsLineHeight();
+  },
+  get searchWords() {
+    return searchWords(m.commandHatsLineHeightWords());
+  },
+  scope: "window",
+  runs: "shell",
+  repeat: false,
+  risk: "view",
+  keys: [],
+} as const satisfies KeyboardCommand;
+
 /** Hat mode: the next keys name a hat. Its writing actions edit the message box, so `window run` refuses it. */
 export const HATS_TAKE = {
   get label() {

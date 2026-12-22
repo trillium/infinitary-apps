@@ -74,6 +74,13 @@ export type IntegrationsServiceOptions = {
     holds: (taskId: string, what: string) => void;
   };
   /**
+   * Whether a task's crewmate runs on a model whose provider may use prompts
+   * to train it (`trainsOnPrompts`), read at each call: such a task reaches
+   * no integration, called, asked ahead, sent from a kept ask or looked at by
+   * its hold's rule (`Withheld`). Absent, no task runs on one.
+   */
+  training?: (taskId: string) => boolean;
+  /**
    * The captain's delete of words from outside (`SavedOutsideData.deleteNow`),
    * which a removed connection whose kind keeps them for days starts: what
    * agents read through it may not outlive the connection (docs/integrations.md,

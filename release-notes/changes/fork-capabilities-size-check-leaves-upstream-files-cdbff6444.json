@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-size-check-leaves-upstream-files-cdbff6444",
+      "reason": "Names a landed commit in the fork's .capabilities/size-check-leaves-upstream-files.md; it changes no code a person runs."
+    }
+  ]
+}

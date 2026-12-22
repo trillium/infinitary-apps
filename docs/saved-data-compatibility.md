@@ -516,6 +516,12 @@ A build's name is no saved format: profiles are told apart by their migration an
 A message sent from the main message box opening the conversation (`docs/composer.md`, "The conversation") is the `send-opens-conversation` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and opens nothing.
 The appearance it hands a view carries `sendOpensConversation` only for a view whose hello lists the `send-opens-conversation` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## Line height for hats
+
+Spacing the window's lines apart while Cursorless hats show (`docs/hats.md`, "Line height for hats") is the `hats-line-height` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps its own spacing.
+It is part of the look rather than the `hats` row, whose strict schema an older build would refuse whole if it met a new field.
+The appearance it hands a view carries `hatsLineHeight` only for a view whose hello lists the `hats-line-height` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
 ## Task keys
 
 Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.
@@ -1134,6 +1140,8 @@ The format revision stays at 1 and no database migration runs, so the build that
 ## OpenCode's free models
 
 Turning on OpenCode's free models writes an ordinary account row whose provider id is `opencode-free-models`, plus `offered.json` in that account's folder (`docs/opencode-client.md`).
+`offered.json` keeps the models that do not train on prompts under `models` and those that do under `training`, so an earlier build, which reads only `models`, never offers a model that trains to any project.
+This build reads both fields, and a file with no `training` as no such model.
 No secret is stored, and the registry stays version 1.
 A task's OpenCode settings and database live in that task's own `opencode/` folder and are not part of the account row.
 A model held on a spent free limit adds an optional `freeLimit` to the row's model hold and to the failed turn's `cutOff`.

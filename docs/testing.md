@@ -150,6 +150,7 @@ A test's answers start from the fresh home, `freshHome()` (`tests/browser/freshH
 Once per run, `tests/helpers/browserFreshHome.ts` boots a real core in Node on a throwaway data folder, offline, and reads every core read that takes no arguments, plus the few reads with arguments that `ASKED` names with the request the window sends.
 Every boot, the fresh home's and a seeded home's, also gets a throwaway home folder and a Claude Code path that does not exist, as a journey's launch gets its own home and Claude client.
 So its core finds no Claude Code and no Claude login of the computer it runs on: the Claude chip says to install Claude Code on a developer's Mac as in CI, and no boot runs the computer's own (`tests/browser-fresh-home.test.ts`).
+Every boot also saves Line height for hats off before its seed, since hats show in a fresh home and the setting would space every line a test measures (`docs/hats.md`); the seed of the test about it, `tests/helpers/browserHomes/hats-line-height.ts`, turns it on.
 The desktop shell's own answers come from the shell's code where it runs in a page (the installed keys) and are written beside it otherwise, each still read against the contract.
 A test replaces only the answers its story changes, such as a home whose person connected a subscription.
 After those reads the same core plays the short stories a test replays, each a list of the core's own pushes and the boards between them: `crewStory` sends one crewmate out and cancels it, for the crew ring's files (`tests/browser/crewOrbit.ts`).
@@ -265,6 +266,11 @@ The list only shrinks: the check refuses an entry whose file is back at or under
 A file that grows past the ceiling is split along its owners in the change that grows it; a new entry is a move its pull request explains.
 A code file is one with a code extension (TypeScript, JavaScript, Swift, C, shell or CSS), less generated files (`.generated.` in the name), vendored code, fixtures and the design skill's built bundle; data, lockfiles and pictures are not code.
 `node scripts/file-sizes.ts --list` prints every code file over the ceiling with its lines.
+
+In this fork, the ceiling, the warning line, the headroom and the split tasks below leave alone each code file upstream has, and only `--list` reads them (the captain's rule: "never split or restructure an upstream file to meet the file-size limit").
+A fork change that pushes an upstream file over a line passes, and still keeps its own lines in that file few, with the bulk in a file of the fork's own.
+Every other code file is the fork's own and keeps every limit, a new one from its first change.
+`.capabilities/upstream-code-files.txt` lists upstream's code files at the upstream commit the fork carries (`.capabilities/upstream-sync.md`), and each upstream merge rewrites it with `node scripts/refresh-upstream-files.ts <upstream commit>` (`scripts/upstream-files.ts`).
 
 ### The size check's warning line
 

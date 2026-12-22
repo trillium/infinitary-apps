@@ -6485,6 +6485,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panels-switch": ["consent", "The panels switch is the captain's consent to run panels at all"],
     dictation: true,
     hats: true,
+    "cursorless-cheatsheet": [
+      "ruling",
+      "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless"
+    ],
+    "hats-line-height": true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,
@@ -19443,33 +19448,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const model = input2.model;
     switch (currentLanguage()) {
       case "ar":
-        return `يشغّل Infinitary ‏OpenCode على النماذج المجانية التي لا تُستخدم للتدريب فقط، و${model} ليس منها.`;
+        return `يشغّل Infinitary ‏OpenCode على النماذج المجانية التي راجع شروطها فقط، و${model} ليس منها.`;
       case "de":
-        return `Infinitary führt OpenCode nur auf kostenlosen Modellen aus, die nicht zum Training verwendet werden, und ${model} gehört nicht dazu.`;
+        return `Infinitary führt OpenCode nur auf kostenlosen Modellen aus, deren Bedingungen es geprüft hat, und ${model} gehört nicht dazu.`;
       case "es":
-        return `Infinitary ejecuta OpenCode solo en modelos gratuitos que no se usan para entrenar, y ${model} no es uno de ellos.`;
+        return `Infinitary ejecuta OpenCode solo en modelos gratuitos cuyas condiciones ha revisado, y ${model} no es uno de ellos.`;
       case "fr":
-        return `Infinitary n’exécute OpenCode que sur des modèles gratuits qui ne servent pas à l’entraînement, et ${model} n’en fait pas partie.`;
+        return `Infinitary n’exécute OpenCode que sur des modèles gratuits dont il a vérifié les conditions, et ${model} n’en fait pas partie.`;
       case "ja":
-        return `Infinitary は学習に使われない無料モデルだけで OpenCode を実行します。${model} はその対象ではありません。`;
+        return `Infinitary は利用条件を確認済みの無料モデルだけで OpenCode を実行します。${model} はその対象ではありません。`;
       case "ko":
-        return `Infinitary는 학습에 쓰이지 않는 무료 모델에서만 OpenCode를 실행해요. ${model}은 그중 하나가 아니에요.`;
+        return `Infinitary는 이용 약관을 확인한 무료 모델에서만 OpenCode를 실행해요. ${model}은 그중 하나가 아니에요.`;
       case "pt-BR":
-        return `O Infinitary executa o OpenCode apenas em modelos gratuitos que não são usados para treinamento, e ${model} não é um deles.`;
+        return `O Infinitary executa o OpenCode apenas em modelos gratuitos cujos termos ele verificou, e ${model} não é um deles.`;
       case "ru":
-        return `Infinitary запускает OpenCode только на бесплатных моделях, которые не используются для обучения, и ${model} к ним не относится.`;
+        return `Infinitary запускает OpenCode только на бесплатных моделях, условия которых он проверил, и ${model} к ним не относится.`;
       case "vi":
-        return `Infinitary chỉ chạy OpenCode trên các mô hình miễn phí không được dùng để huấn luyện, và ${model} không thuộc nhóm đó.`;
+        return `Infinitary chỉ chạy OpenCode trên các mô hình miễn phí mà nó đã kiểm tra điều khoản, và ${model} không thuộc nhóm đó.`;
       case "zh-Hans":
-        return `Infinitary 只在不用于训练的免费模型上运行 OpenCode，而 ${model} 不是其中之一。`;
+        return `Infinitary 只在已核对条款的免费模型上运行 OpenCode，而 ${model} 不是其中之一。`;
       case "zh-Hant":
-        return `Infinitary 只在不用於訓練的免費模型上執行 OpenCode，而 ${model} 不是其中之一。`;
+        return `Infinitary 只在已核對條款的免費模型上執行 OpenCode，而 ${model} 不是其中之一。`;
       case "en-XA":
-        return `[Îñƒîñîţáŕý ŕûñš ÖþéñÇöðé öñ ƒŕéé ɱöðéļš ţĥáţ áŕé ñöţ ûšéð ƒöŕ ţŕáîñîñĝ, áñð ${model} îš ñöţ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Îñƒîñîţáŕý ŕûñš ÖþéñÇöðé öñļý öñ ţĥé ƒŕéé ɱöðéļš ŵĥöšé ţéŕɱš îţ ĥáš çĥéçķéð, áñð ${model} îš ñöţ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Infinitary runs OpenCode on free models that are not used for training, and ‬${model}‮ is not one.‬`;
+        return `‮Infinitary runs OpenCode only on the free models whose terms it has checked, and ‬${model}‮ is not one.‬`;
     }
-    return `Infinitary runs OpenCode on free models that are not used for training, and ${model} is not one.`;
+    return `Infinitary runs OpenCode only on the free models whose terms it has checked, and ${model} is not one.`;
   }
   function accountsOpenCodeNotOn(input2) {
     const here = input2.here;
@@ -44539,6 +44544,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Go to the main message`;
   }
+  function commandHatsLineHeight() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţûŕñ ļîñé ĥéîĝĥţ ƒöŕ ĥáţš öñ öŕ öƒƒ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn line height for hats on or off‬`;
+    }
+    return `Turn line height for hats on or off`;
+  }
+  function commandHatsLineHeightWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[çûŕšöŕļéšš, ĥáţš, ļîñé, ĥéîĝĥţ, šþáçîñĝ, ļéáðîñĝ, ŕööɱ, öñ, öƒƒ ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮cursorless, hats, line, height, spacing, leading, room, on, off‬`;
+    }
+    return `cursorless, hats, line, height, spacing, leading, room, on, off`;
+  }
   function commandHatsTake() {
     switch (currentLanguage()) {
       case "ar":
@@ -46306,6 +46329,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮batch, stop, close, cancel‬`;
     }
     return `batch, stop, close, cancel`;
+  }
+  function commandPanelCursorlessOpen() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öþéñ çĥéáţšĥééţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Open cheatsheet‬`;
+    }
+    return `Open cheatsheet`;
+  }
+  function commandPanelCursorlessOpenWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[çĥéáţšĥééţ, çĥéáţ, šĥééţ, çûŕšöŕļéšš, ŕéƒéŕéñçé, ĥéļþ, šþöķéñ ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮cheatsheet, cheat, sheet, cursorless, reference, help, spoken‬`;
+    }
+    return `cheatsheet, cheat, sheet, cursorless, reference, help, spoken`;
   }
   function commandPanelKnowledgeOpen() {
     switch (currentLanguage()) {
@@ -49705,6 +49746,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       default:
         return `${count} lines`;
     }
+  }
+  function composerMaybeSent() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ɱéššáĝé ɱáý ĥáṽé áŕŕîṽéð. Çĥéçķ ţĥé çöñṽéŕšáţîöñ ƀéƒöŕé šéñðîñĝ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That message may have arrived. Check the conversation before sending it again.‬`;
+    }
+    return `That message may have arrived. Check the conversation before sending it again.`;
   }
   function composerPictureTooBig(input2) {
     const max = input2.max;
@@ -83475,6 +83525,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Cursorless hats settings‬`;
     }
     return `Cursorless hats settings`;
+  }
+  function panelChangeHatsLineHeight() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîñé ĥéîĝĥţ ƒöŕ ĥáţš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Line height for hats‬`;
+    }
+    return `Line height for hats`;
   }
   function panelChangeHomeMoveCancel() {
     switch (currentLanguage()) {
@@ -146075,6 +146134,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cursorless`;
   }
+  function settingsKeyboardCursorlessCheatsheet() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥéáţšĥééţ þáñéļ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Cheatsheet panel‬`;
+    }
+    return `Cheatsheet panel`;
+  }
+  function settingsKeyboardCursorlessCheatsheetDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ á þáñéļ ţĥáţ ļîšţš ŵĥáţ Çûŕšöŕļéšš ðöéš îñ ţĥîš ŵîñðöŵ: îţš šþöķéñ ƒöŕɱš, šçöþéš áñð ĥáţ ɱöðé ķéýš, ŵîţĥ á ƒûļļ þáĝé ţĥáţ öþéñš áš á çáŕð. Îţ šĥöŵš öñļý ŵĥîļé Çûŕšöŕļéšš îš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.‬`;
+    }
+    return `Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.`;
+  }
   function settingsKeyboardCursorlessColors() {
     switch (currentLanguage()) {
       case "ar":
@@ -146231,6 +146308,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮How far the hats rise above their letters, in percent of the text size.‬`;
     }
     return `How far the hats rise above their letters, in percent of the text size.`;
+  }
+  function settingsKeyboardCursorlessLineHeight() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîñé ĥéîĝĥţ ƒöŕ ĥáţš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Line height for hats‬`;
+    }
+    return `Line height for hats`;
+  }
+  function settingsKeyboardCursorlessLineHeightDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥîļé ĥáţš šĥöŵ, šþáçé ļîñéš áþáŕţ šö éáçĥ ĥáţ šîţš áƀöṽé îţš ŵöŕð, ñöţ öṽéŕ ţĥé ļîñé áƀöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮While hats show, space lines apart so each hat sits above its word, not over the line above.‬`;
+    }
+    return `While hats show, space lines apart so each hat sits above its word, not over the line above.`;
   }
   function settingsKeyboardCursorlessShapes() {
     switch (currentLanguage()) {
@@ -209500,6 +209595,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Update Infinitary on ${mac} before opening a site over http here.`;
   }
+  function viewCheatsheetUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš Çûŕšöŕļéšš çĥéáţšĥééţ šŵîţçĥ ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its Cursorless cheatsheet switch from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to read and change its Cursorless cheatsheet switch from here.`;
+  }
   function viewControlOnAgain(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -214893,6 +214998,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandFocusCardReply,
     commandFocusCardReplyWords,
     commandFocusMainMessage,
+    commandHatsLineHeight,
+    commandHatsLineHeightWords,
     commandHatsTake,
     commandHatsTakeWords,
     commandHatsToggle,
@@ -214950,6 +215057,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandPanelBatchesPanelStartNowWords,
     commandPanelBatchesPanelStop,
     commandPanelBatchesPanelStopWords,
+    commandPanelCursorlessOpen,
+    commandPanelCursorlessOpenWords,
     commandPanelKnowledgeOpen,
     commandPanelKnowledgeOpenWords,
     commandPanelNowBoard,
@@ -215057,6 +215166,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     composerHintReplaces,
     composerHintSendsAsNew,
     composerLines,
+    composerMaybeSent,
     composerPictureTooBig,
     composerPicturesBudget,
     composerReplacesLast,
@@ -216083,6 +216193,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeFirstmateModel,
     panelChangeFont,
     panelChangeHats,
+    panelChangeHatsLineHeight,
     panelChangeHomeMoveCancel,
     panelChangeHomeOnly,
     panelChangeInboxLink,
@@ -217916,11 +218027,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardClashMovesKeeps,
     settingsKeyboardClashMovesNoKey,
     settingsKeyboardCursorless,
+    settingsKeyboardCursorlessCheatsheet,
+    settingsKeyboardCursorlessCheatsheetDescription,
     settingsKeyboardCursorlessColors,
     settingsKeyboardCursorlessColorsDescription,
     settingsKeyboardCursorlessDescription,
     settingsKeyboardCursorlessHeight,
     settingsKeyboardCursorlessHeightDescription,
+    settingsKeyboardCursorlessLineHeight,
+    settingsKeyboardCursorlessLineHeightDescription,
     settingsKeyboardCursorlessShapes,
     settingsKeyboardCursorlessShapesDescription,
     settingsKeyboardCursorlessShowOnStart,
@@ -219834,6 +219949,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     updateWindowsShutdownTimeout,
     viewBrowserAddressUpdateThere,
     viewBrowserHttpUpdateThere,
+    viewCheatsheetUpdateThere,
     viewControlOnAgain,
     viewDevicesAddAbilitiesUpdateThere,
     viewFromHomeOnly,
@@ -221061,6 +221177,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandFocusCardReply": [],
     "commandFocusCardReplyWords": [],
     "commandFocusMainMessage": [],
+    "commandHatsLineHeight": [],
+    "commandHatsLineHeightWords": [],
     "commandHatsTake": [],
     "commandHatsTakeWords": [],
     "commandHatsToggle": [],
@@ -221118,6 +221236,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandPanelBatchesPanelStartNowWords": [],
     "commandPanelBatchesPanelStop": [],
     "commandPanelBatchesPanelStopWords": [],
+    "commandPanelCursorlessOpen": [],
+    "commandPanelCursorlessOpenWords": [],
     "commandPanelKnowledgeOpen": [],
     "commandPanelKnowledgeOpenWords": [],
     "commandPanelNowBoard": [],
@@ -221225,6 +221345,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "composerHintReplaces": [],
     "composerHintSendsAsNew": [],
     "composerLines": ["count"],
+    "composerMaybeSent": [],
     "composerPictureTooBig": ["max"],
     "composerPicturesBudget": ["max"],
     "composerReplacesLast": [],
@@ -222251,6 +222372,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeFirstmateModel": [],
     "panelChangeFont": [],
     "panelChangeHats": [],
+    "panelChangeHatsLineHeight": [],
     "panelChangeHomeMoveCancel": [],
     "panelChangeHomeOnly": ["setting"],
     "panelChangeInboxLink": [],
@@ -224084,11 +224206,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardClashMovesKeeps": ["clash", "command"],
     "settingsKeyboardClashMovesNoKey": ["clash", "command"],
     "settingsKeyboardCursorless": [],
+    "settingsKeyboardCursorlessCheatsheet": [],
+    "settingsKeyboardCursorlessCheatsheetDescription": [],
     "settingsKeyboardCursorlessColors": [],
     "settingsKeyboardCursorlessColorsDescription": [],
     "settingsKeyboardCursorlessDescription": ["take", "toggle"],
     "settingsKeyboardCursorlessHeight": [],
     "settingsKeyboardCursorlessHeightDescription": [],
+    "settingsKeyboardCursorlessLineHeight": [],
+    "settingsKeyboardCursorlessLineHeightDescription": [],
     "settingsKeyboardCursorlessShapes": [],
     "settingsKeyboardCursorlessShapesDescription": [],
     "settingsKeyboardCursorlessShowOnStart": [],
@@ -226002,6 +226128,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "updateWindowsShutdownTimeout": [],
     "viewBrowserAddressUpdateThere": ["mac"],
     "viewBrowserHttpUpdateThere": ["mac"],
+    "viewCheatsheetUpdateThere": ["mac"],
     "viewControlOnAgain": ["name"],
     "viewDevicesAddAbilitiesUpdateThere": ["mac"],
     "viewFromHomeOnly": ["mac"],
@@ -226152,6 +226279,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     repeat: false,
     risk: "view",
     keys: [{ key: "h", ctrl: true, alt: true }]
+  };
+  const HATS_LINE_HEIGHT = {
+    get label() {
+      return commandHatsLineHeight();
+    },
+    get searchWords() {
+      return searchWords(commandHatsLineHeightWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: []
   };
   const HATS_TAKE = {
     get label() {
@@ -226821,6 +226961,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     },
     "hats.toggle": HATS_TOGGLE,
     "hats.take": HATS_TAKE,
+    "hats.line-height": HATS_LINE_HEIGHT,
     // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
     "cards.cursor": {
       get label() {
@@ -228742,6 +228883,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return new TextEncoder().encode(JSON.stringify(questions)).byteLength;
   }
   const cardQuestionsGapSchema = _enum(["no-fresh-reading", "too-large", "invalid"]);
+  function collectedQuestions(message) {
+    if (message.questions === void 0) {
+      return message.questionsGap ? { questionsGap: message.questionsGap } : {};
+    }
+    const questions = cardQuestionsSchema.safeParse(message.questions);
+    if (!questions.success) return { questionsGap: "invalid" };
+    if (cardQuestionsBytes(questions.data) > CARD_QUESTIONS_MAX_BYTES) {
+      return { questionsGap: "too-large" };
+    }
+    return { questions: questions.data };
+  }
   const cardPressInputSchema = strictObject({
     kind: _enum(["pointer", "key", "command-search"]),
     pointer: _enum(["mouse", "pen", "touch"]).optional(),
@@ -232597,6 +232749,7 @@ ${FRAME_TAG_SCRIPT}
   var HATS_FIELD_TYPES = /^(text|search|url|tel)$/;
   var HATS_SECRET = /(password|one-time-code|cc-number|cc-csc)/;
   var hatsHost = null, hatsShadow = null, hatsArmed = false, hatsTimer = 0;
+  var hatsSheet = null, hatsLeading = null, hatsOwn = null;
   var HATS_FOLLOW = "a[href], button, [role=button], [role=link], [role=tab], summary, label, [data-inf-action], [data-inf-draft]";
   var HATS_LANGUAGES = ${JSON.stringify(CODE_LANGUAGE_ALIASES)};
   function hatsIdOf(thing) {
@@ -232752,8 +232905,48 @@ ${FRAME_TAG_SCRIPT}
   document.addEventListener("load", hatsTellMoved, true);
   var hatsWatch = new MutationObserver(hatsTellMoved);
   hatsWatch.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true });
+  // Line height for hats (docs/hats.md): every line of the page takes the
+  // window's spacing, a multiple of its own font size, as the window's own
+  // lines do (hats.css), and the type tokens with it; an inline style still
+  // wins. A drawing keeps the page's own spacing, read before the sheet goes
+  // in: no hat is drawn in one (HATS_REJECT), and text sized to fill a box of
+  // its own would grow out of it. The rule lives in a constructed sheet, so it
+  // adds no node the page or its watchers see, and the page's own values reach
+  // it through its rules, never its text. The page's height changes with it,
+  // which moves words without a mutation, so it tells the window as a scroll
+  // does. The biggest hat with the highest lift asks about 4.5, so 10 bounds
+  // only a wrong value.
+  function hatsSpace(leading) {
+    var next = typeof leading === "number" && Number.isFinite(leading) && leading >= 1 && leading <= 10 ? leading : null;
+    if (next === hatsLeading || typeof CSSStyleSheet !== "function" || !document.adoptedStyleSheets) return;
+    if (hatsLeading === null) hatsOwn = hatsOwnSpacing();
+    hatsLeading = next;
+    if (!hatsSheet) hatsSheet = new CSSStyleSheet();
+    var others = Array.prototype.filter.call(document.adoptedStyleSheets, function (sheet) { return sheet !== hatsSheet; });
+    if (next === null) document.adoptedStyleSheets = others;
+    else {
+      hatsSheet.replaceSync(":root { --leading-body: " + next + "; --leading-tight: " + next + "; } :root body :not(#inf-hats-line-height):not(svg, svg *) { line-height: " + next + "; } :where(svg:not(svg *)) {}");
+      for (var name in hatsOwn) hatsSheet.cssRules[2].style.setProperty(name, hatsOwn[name]);
+      document.adoptedStyleSheets = others.concat([hatsSheet]);
+    }
+    hatsTellMoved();
+  }
+  // The body's line height as a multiple of its font size, as a drawing inherits it.
+  function hatsOwnSpacing() {
+    var root = getComputedStyle(document.documentElement);
+    var body = document.body ? getComputedStyle(document.body) : null;
+    var size = body ? parseFloat(body.fontSize) : NaN;
+    var height = body ? parseFloat(body.lineHeight) : NaN;
+    return {
+      "--leading-body": root.getPropertyValue("--leading-body").trim() || "initial",
+      "--leading-tight": root.getPropertyValue("--leading-tight").trim() || "initial",
+      "line-height": size > 0 && height > 0 ? String(height / size) : "normal",
+    };
+  }
   function hatsRead(data) {
     hatsArmed = true;
+    // The lines are spaced before they are read, so a hat is placed where it is drawn.
+    hatsSpace(data.leading);
     var view = data.view;
     if (!view || ![view.left, view.top, view.right, view.bottom].every(Number.isFinite)) return;
     var seenMemo = new Map(), inlineMemo = new Map(), clipMemo = new Map(), viewMemo = new Map(), unitRuns = new Map(), runs = [], run = null;
@@ -235274,6 +235467,9 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
     } else if (data.type === "find-mark") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1 || !Number.isSafeInteger(data.mark) || data.mark < 1) return;
       markFind(data);
+    } else if (data.type === "hats-space") {
+      if (data.document !== documentId) return;
+      hatsSpace(data.leading);
     } else if (data.type === "hats-read" || data.type === "hats-place" || data.type === "hats-act") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
       if (data.type === "hats-read") hatsRead(data);
@@ -235652,7 +235848,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-sVYDSLWJwhtc1r8d3HXqDTgVKo7makpw4GHnriU1wpg=";
+  const FRAME_BRIDGE_SHA256 = "sha256-cpd1Mpe833tvHL3y0xM9/b24KJELDauasJHNxe85HrI=";
   const APP_FRAME_SCHEME = "app-frame";
   const FILE_VIEW_KEYS = [
     "Escape",
@@ -235722,6 +235918,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   const BUILTIN_FRAME_PANELS = [
     "activity",
     "automation",
+    "cursorless",
     "knowledge",
     "now",
     "batches-panel"
@@ -236010,11 +236207,19 @@ ${FRAME_KEYBOARD_SCRIPT}
         send();
       });
     }
-    /** The lines of words the page shows inside `view`, with the number the next place and act name this read by. */
-    async read(send, view) {
+    /**
+     * The lines of words the page shows inside `view`, with the number the next
+     * place and act name this read by; the page first sets `leading`, Line
+     * height for hats' spacing or null for its own (docs/hats.md).
+     */
+    async read(send, view, leading) {
       if (!send) return void 0;
       const seq = this.next();
-      const answer = await this.ask(seq, "hats-lines", () => send({ type: "hats-read", seq, view }));
+      const answer = await this.ask(
+        seq,
+        "hats-lines",
+        () => send({ type: "hats-read", seq, view, leading })
+      );
       if (answer) this.lastRead = seq;
       return answer ? { seq, lines: answer.lines, values: answer.values } : void 0;
     }
@@ -245455,7 +245660,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     "cost-limit",
     "summary-point",
     "personal-resources",
-    "panels-switch"
+    "panels-switch",
+    "hats"
   ];
   const panelSettingNameSchema = _enum(PANEL_SETTING_NAMES);
   const panelSettingNamesSchema = array(panelSettingNameSchema).min(1).max(PANEL_SETTING_NAMES.length);
@@ -246168,7 +246374,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       args: strictObject({ names: panelSettingNamesSchema }),
       toRequest: (args) => [args.names],
       invalidate: {
-        pushes: ["inf:shell:preferences"],
+        pushes: ["inf:shell:preferences", "inf:settings:hats"],
         events: (event) => event.type === "personalized",
         sameValue: (current, next) => JSON.stringify(current) === JSON.stringify(next)
       },
@@ -246624,17 +246830,6 @@ ${FRAME_KEYBOARD_SCRIPT}
     const text = JSON.stringify(value) ?? "";
     return new TextEncoder().encode(text).byteLength;
   }
-  function questionsOf(message) {
-    if (message.questions === void 0) {
-      return message.questionsGap ? { questionsGap: message.questionsGap } : {};
-    }
-    const questions = cardQuestionsSchema.safeParse(message.questions);
-    if (!questions.success) return { questionsGap: "invalid" };
-    if (cardQuestionsBytes(questions.data) > CARD_QUESTIONS_MAX_BYTES) {
-      return { questionsGap: "too-large" };
-    }
-    return { questions: questions.data };
-  }
   class FrameController {
     constructor(spec, theme, deps, port) {
       this.deps = deps;
@@ -247069,7 +247264,7 @@ ${FRAME_KEYBOARD_SCRIPT}
           };
           this.spec.form.onAnswers(reading);
           if (seq !== void 0) {
-            this.collecting.get(seq)?.({ ...reading, ...questionsOf(message) });
+            this.collecting.get(seq)?.({ ...reading, ...collectedQuestions(message) });
             this.collecting.delete(seq);
           }
           return;
@@ -247194,9 +247389,13 @@ ${FRAME_KEYBOARD_SCRIPT}
       const document2 = this.documentId;
       return (message) => this.port.post({ fm: V, document: document2, ...message });
     }
-    /** The lines of words the page shows inside `view`, the part of the frame that shows (docs/hats.md, "Cards and panels"). */
-    hatsRead(view) {
-      return this.hats.read(this.hatsSend(), view);
+    /** The lines of words the page shows inside `view`, the part of the frame that shows, spaced by `leading` first (docs/hats.md, "Cards and panels"). */
+    hatsRead(view, leading) {
+      return this.hats.read(this.hatsSend(), view, leading);
+    }
+    /** Sets Line height for hats' spacing on the page's lines, or its own spacing with null, with no read (docs/hats.md). */
+    hatsSpace(leading) {
+      this.hatsSend()?.({ type: "hats-space", leading });
     }
     /** Where the hats of a read sit: each `[line, offset]` of that read, in order, null where it cannot be measured. */
     hatsPlace(seq, at) {

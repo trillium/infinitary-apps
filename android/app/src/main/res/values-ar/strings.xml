@@ -428,7 +428,7 @@
     <string name="accountsOpenCodeMissing">OpenCode غير مثبّت على %1$s. ثبّت OpenCode 2.5.1 أو أحدث لتشغيل النماذج المجانية التي لا تُستخدم للتدريب.</string>
     <string name="accountsOpenCodeNoModel">لم يقدّم OpenCode أيًا من النماذج المجانية التي يشغّلها Infinitary.</string>
     <string name="accountsOpenCodeNoReader">لا يستطيع OpenCode تشغيل فرد الطاقم الذي يقرأ بيانات خارجية، لأن أدواته لا يمكن حصرها في القراءة.</string>
-    <string name="accountsOpenCodeNotAllowed">يشغّل Infinitary ‏OpenCode على النماذج المجانية التي لا تُستخدم للتدريب فقط، و%1$s ليس منها.</string>
+    <string name="accountsOpenCodeNotAllowed">يشغّل Infinitary ‏OpenCode على النماذج المجانية التي راجع شروطها فقط، و%1$s ليس منها.</string>
     <string name="accountsOpenCodeNotOn">نماذج OpenCode المجانية غير مفعّلة على %1$s.</string>
     <string name="accountsOpenCodeOtherModel">نقل OpenCode هذه الجولة إلى %1$s، وهو نموذج لا يشغّله Infinitary، فتوقفت الجولة.</string>
     <string name="accountsOpenCodeStopped">توقف OpenCode.</string>
@@ -1642,6 +1642,8 @@
     <string name="commandFocusCardReply">الانتقال إلى رد البطاقة</string>
     <string name="commandFocusCardReplyWords">إضافة, تعليق, رد</string>
     <string name="commandFocusMainMessage">الانتقال إلى الرسالة الرئيسية</string>
+    <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
+    <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
     <string name="commandHatsTake">اختيار كلمة بقبعتها</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">إظهار القبعات أو إخفاؤها</string>
@@ -1699,6 +1701,8 @@
     <string name="commandPanelBatchesPanelStartNowWords">دفعة, ابدأ, الآن, مبكرًا, تكوين</string>
     <string name="commandPanelBatchesPanelStop">أوقف الدفعة المفتوحة</string>
     <string name="commandPanelBatchesPanelStopWords">دفعة, إيقاف, إغلاق, إلغاء</string>
+    <string name="commandPanelCursorlessOpen">Open cheatsheet</string>
+    <string name="commandPanelCursorlessOpenWords">cheatsheet, cheat, sheet, cursorless, reference, help, spoken</string>
     <string name="commandPanelKnowledgeOpen">فتح المعرفة</string>
     <string name="commandPanelKnowledgeOpenWords">مفاهيم, نتائج, المخطط, ما تعلّمه, الأدلة, توجيهات, ملاحظات</string>
     <string name="commandPanelNowBoard">فتح لوح المهام</string>
@@ -1813,6 +1817,7 @@
         <item quantity="many">%1$s سطرًا</item>
         <item quantity="other">%1$s سطر</item>
     </plurals>
+    <string name="composerMaybeSent">That message may have arrived. Check the conversation before sending it again.</string>
     <string name="composerPictureTooBig">هذه الصورة كبيرة جدًا، لذا لم تُضف. يمكن أن يصل حجم كل صورة إلى %1$s ميغابايت.</string>
     <string name="composerPicturesBudget">تحمل الرسالة حتى %1$s ميغابايت من الصور معًا.</string>
     <string name="composerReplacesLast">تحل محل آخر رسالة لك</string>
@@ -1946,6 +1951,33 @@
     <string name="crewmateWaitsForUpdate">لم يعد %2$s في أي مستوى في الإعدادات، ويحتاج %1$s إلى تحديث قبل أن تنتقل هذه المهمة إلى نموذج آخر هناك، لذا تنتظر حتى ذلك الحين</string>
     <string name="crewmateWaitsForUpdateByRule">قاعدة «الاستخدام عندما» لـ%2$s لا تسمح به الآن، ويحتاج %1$s إلى تحديث قبل أن تنتقل هذه المهمة إلى نموذج آخر هناك، لذا تنتظر حتى ذلك الحين</string>
     <string name="crewmateWorking">جارٍ العمل…</string>
+    <string name="cursorlessPanelCardBoxActions">Actions in a message box</string>
+    <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
+    <string name="cursorlessPanelCardColors">Colors</string>
+    <string name="cursorlessPanelCardFind">Find</string>
+    <string name="cursorlessPanelCardFindLabel">Find a spoken form on the page</string>
+    <string name="cursorlessPanelCardHatKeys">Hat mode keys</string>
+    <string name="cursorlessPanelCardHatKeysStart">Start hat mode with %1$s on a Mac, or from command search anywhere. The keys under it follow ⌃.</string>
+    <string name="cursorlessPanelCardLegend">Legend</string>
+    <string name="cursorlessPanelCardLegendDestination">A destination: to, before or after</string>
+    <string name="cursorlessPanelCardLegendTarget">A word by its hat, or a scope around it</string>
+    <string name="cursorlessPanelCardMeaning">Meaning</string>
+    <string name="cursorlessPanelCardNoMatch">Nothing on this page matches.</string>
+    <string name="cursorlessPanelCardNote1">Append, indent, fold, rename, hover and git have no meaning on this window, so it refuses them by name.</string>
+    <string name="cursorlessPanelCardNote2">Scout all and snip make are refused here.</string>
+    <string name="cursorlessPanelCardNote3">Code scopes such as function and class find nothing, since this window holds no syntax trees.</string>
+    <string name="cursorlessPanelCardNote4">The window has one selection, so a command that would add another is refused.</string>
+    <string name="cursorlessPanelCardNote5">These are Cursorless\'s own words; a Talon file of your own may speak some of them differently.</string>
+    <string name="cursorlessPanelCardNotes">Notes</string>
+    <string name="cursorlessPanelCardShapes">Shapes</string>
+    <string name="cursorlessPanelCardSpokenForm">Spoken form</string>
+    <string name="cursorlessPanelCardSubtitle">What Cursorless does in Infinitary\'s window</string>
+    <string name="cursorlessPanelCardTitle">Cursorless cheatsheet</string>
+    <plurals name="cursorlessPanelCount">
+        <item quantity="one">%1$s action</item>
+        <item quantity="other">%1$s actions</item>
+    </plurals>
+    <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
     <string name="devicesAbilityCardControlOff">يتوقف Infinitary المفتوح هناك عن عرض نائب القبطان. ويواصل أخذ العمل.</string>
     <string name="devicesAbilityCardControlOffTitle">هل تمنع %1$s من التحكم في نائب القبطان؟</string>
     <string name="devicesAbilityCardControlOn">يعرض Infinitary المفتوح هناك نائب القبطان وبطاقاته مجددًا، دون رابط جديد.</string>
@@ -3534,6 +3566,7 @@
     <string name="panelChangeFirstmateModel">نموذج نائب القبطان</string>
     <string name="panelChangeFont">الخطوط</string>
     <string name="panelChangeHats">إعدادات قبعات Cursorless</string>
+    <string name="panelChangeHatsLineHeight">Line height for hats</string>
     <string name="panelChangeHomeMoveCancel">إلغاء نقل السجل</string>
     <string name="panelChangeHomeOnly">%1$s يبقى على الحاسوب الذي يعمل عليه نائب القبطان. غيّره في نافذة Infinitary هناك. لم يتغير شيء.</string>
     <string name="panelChangeInboxLink">ربط صندوق وارد</string>
@@ -6817,11 +6850,15 @@
     <string name="settingsKeyboardClashMovesKeeps">%1$s. الحفظ ينقله إلى هنا، ويحتفظ «%2$s» بمفاتيحه الأخرى.</string>
     <string name="settingsKeyboardClashMovesNoKey">%1$s. الحفظ ينقله إلى هنا، ولن يبقى لـ «%2$s» أي مفتاح.</string>
     <string name="settingsKeyboardCursorless">Cursorless</string>
+    <string name="settingsKeyboardCursorlessCheatsheet">Cheatsheet panel</string>
+    <string name="settingsKeyboardCursorlessCheatsheetDescription">Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.</string>
     <string name="settingsKeyboardCursorlessColors">ألوان القبعات</string>
     <string name="settingsKeyboardCursorlessColorsDescription">الألوان التي يمكن أن تكون للقبعة. ألوان أقل تعني قبعات أقل في الشاشة الواحدة.</string>
     <string name="settingsKeyboardCursorlessDescription">يضع قبعة ملونة فوق كلمات النافذة ويسمّي الكلمة بقبعتها. أوامرها هي %2$s و%1$s.</string>
     <string name="settingsKeyboardCursorlessHeight">ارتفاع القبعة</string>
     <string name="settingsKeyboardCursorlessHeightDescription">مقدار ارتفاع القبعات فوق حروفها، بالنسبة المئوية من حجم النص.</string>
+    <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
+    <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
     <string name="settingsKeyboardCursorlessShapes">أشكال القبعات</string>
     <string name="settingsKeyboardCursorlessShapesDescription">يضيف كل شكل قبعة أخرى لكل لون. الشكل العادي مفعّل دائمًا.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">إظهار القبعات عند البدء</string>
@@ -9036,6 +9073,7 @@
     <string name="updateWindowsShutdownTimeout">استغرق Infinitary أكثر من خمس دقائق ليُغلق، لذا توقّف التحديث ولم يُثبَّت شيء.</string>
     <string name="viewBrowserAddressUpdateThere">حدّث Infinitary على %1$s قبل كتابة عنوان هنا.</string>
     <string name="viewBrowserHttpUpdateThere">حدّث Infinitary على %1$s قبل فتح موقع عبر http هنا.</string>
+    <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">يمكن لهذا الحاسوب التحكم في نائب القبطان على %1$s مجددًا.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">حدّث Infinitary على %1$s قبل اختيار ما يمكن للحاسوب فعله عند إضافته.</string>
     <string name="viewFromHomeOnly">هذا موجود في الإعدادات على %1$s فقط. اختره من هذه البطاقة هناك.</string>

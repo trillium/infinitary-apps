@@ -398,7 +398,7 @@
     <string name="accountsOpenCodeMissing">%1$s に OpenCode がインストールされていません。学習に使われない無料モデルを実行するには、OpenCode 2.5.1 以降をインストールしてください。</string>
     <string name="accountsOpenCodeNoModel">OpenCode は、Infinitary が実行する無料モデルを一つも提供しませんでした。</string>
     <string name="accountsOpenCodeNoReader">OpenCode のツールは読み取りだけに制限できないため、外部データを読む乗組員を実行できません。</string>
-    <string name="accountsOpenCodeNotAllowed">Infinitary は学習に使われない無料モデルだけで OpenCode を実行します。%1$s はその対象ではありません。</string>
+    <string name="accountsOpenCodeNotAllowed">Infinitary は利用条件を確認済みの無料モデルだけで OpenCode を実行します。%1$s はその対象ではありません。</string>
     <string name="accountsOpenCodeNotOn">%1$s では OpenCode の無料モデルがオンになっていません。</string>
     <string name="accountsOpenCodeOtherModel">OpenCode はこのターンを %1$s に移しました。Infinitary はそれを実行しないため、ターンを停止しました。</string>
     <string name="accountsOpenCodeStopped">OpenCode が停止しました。</string>
@@ -1352,6 +1352,8 @@
     <string name="commandFocusCardReply">カードの返信欄へ移動</string>
     <string name="commandFocusCardReplyWords">追記, コメント, 返信</string>
     <string name="commandFocusMainMessage">メインのメッセージ欄へ移動</string>
+    <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
+    <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
     <string name="commandHatsTake">帽子で単語を選ぶ</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">帽子を表示または非表示</string>
@@ -1409,6 +1411,8 @@
     <string name="commandPanelBatchesPanelStartNowWords">一括, 開始, 今すぐ, 早め, 作成</string>
     <string name="commandPanelBatchesPanelStop">開いている一括プルリクエストを停止</string>
     <string name="commandPanelBatchesPanelStopWords">一括, 停止, 閉じる, 取り消し</string>
+    <string name="commandPanelCursorlessOpen">Open cheatsheet</string>
+    <string name="commandPanelCursorlessOpenWords">cheatsheet, cheat, sheet, cursorless, reference, help, spoken</string>
     <string name="commandPanelKnowledgeOpen">ナレッジを開く</string>
     <string name="commandPanelKnowledgeOpenWords">概念, 知見, グラフ, 学んだこと, 根拠, 方針, ノート</string>
     <string name="commandPanelNowBoard">タスクボードを開く</string>
@@ -1518,6 +1522,7 @@
     <plurals name="composerLines">
         <item quantity="other">%1$s行</item>
     </plurals>
+    <string name="composerMaybeSent">That message may have arrived. Check the conversation before sending it again.</string>
     <string name="composerPictureTooBig">この画像は大きすぎるため、追加されませんでした。画像は 1 枚 %1$s MB までです。</string>
     <string name="composerPicturesBudget">1 件のメッセージに付けられる画像は合計 %1$s MB までです。</string>
     <string name="composerReplacesLast">最後のメッセージを置き換えます</string>
@@ -1631,6 +1636,33 @@
     <string name="crewmateWaitsForUpdate">%2$s は設定のどのレベルにもなくなりました。%1$s を更新するまで、このタスクはそこで別のモデルに移れないため、それまで待ちます</string>
     <string name="crewmateWaitsForUpdateByRule">%2$s は使用条件のルールで今は使えません。%1$s を更新するまで、このタスクはそこで別のモデルに移れないため、それまで待ちます</string>
     <string name="crewmateWorking">作業中…</string>
+    <string name="cursorlessPanelCardBoxActions">Actions in a message box</string>
+    <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
+    <string name="cursorlessPanelCardColors">Colors</string>
+    <string name="cursorlessPanelCardFind">Find</string>
+    <string name="cursorlessPanelCardFindLabel">Find a spoken form on the page</string>
+    <string name="cursorlessPanelCardHatKeys">Hat mode keys</string>
+    <string name="cursorlessPanelCardHatKeysStart">Start hat mode with %1$s on a Mac, or from command search anywhere. The keys under it follow ⌃.</string>
+    <string name="cursorlessPanelCardLegend">Legend</string>
+    <string name="cursorlessPanelCardLegendDestination">A destination: to, before or after</string>
+    <string name="cursorlessPanelCardLegendTarget">A word by its hat, or a scope around it</string>
+    <string name="cursorlessPanelCardMeaning">Meaning</string>
+    <string name="cursorlessPanelCardNoMatch">Nothing on this page matches.</string>
+    <string name="cursorlessPanelCardNote1">Append, indent, fold, rename, hover and git have no meaning on this window, so it refuses them by name.</string>
+    <string name="cursorlessPanelCardNote2">Scout all and snip make are refused here.</string>
+    <string name="cursorlessPanelCardNote3">Code scopes such as function and class find nothing, since this window holds no syntax trees.</string>
+    <string name="cursorlessPanelCardNote4">The window has one selection, so a command that would add another is refused.</string>
+    <string name="cursorlessPanelCardNote5">These are Cursorless\'s own words; a Talon file of your own may speak some of them differently.</string>
+    <string name="cursorlessPanelCardNotes">Notes</string>
+    <string name="cursorlessPanelCardShapes">Shapes</string>
+    <string name="cursorlessPanelCardSpokenForm">Spoken form</string>
+    <string name="cursorlessPanelCardSubtitle">What Cursorless does in Infinitary\'s window</string>
+    <string name="cursorlessPanelCardTitle">Cursorless cheatsheet</string>
+    <plurals name="cursorlessPanelCount">
+        <item quantity="one">%1$s action</item>
+        <item quantity="other">%1$s actions</item>
+    </plurals>
+    <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
     <string name="devicesAbilityCardControlOff">そこで開いた Infinitary に一等航海士が表示されなくなります。作業は引き続き引き受けます。</string>
     <string name="devicesAbilityCardControlOffTitle">%1$s から一等航海士を操作できないようにしますか？</string>
     <string name="devicesAbilityCardControlOn">そこで開いた Infinitary に、新しいリンクなしで一等航海士とそのカードが再び表示されます。</string>
@@ -3019,6 +3051,7 @@
     <string name="panelChangeFirstmateModel">一等航海士のモデル</string>
     <string name="panelChangeFont">フォント</string>
     <string name="panelChangeHats">Cursorless の帽子の設定</string>
+    <string name="panelChangeHatsLineHeight">Line height for hats</string>
     <string name="panelChangeHomeMoveCancel">記録の移動を取り消す</string>
     <string name="panelChangeHomeOnly">%1$sは一等航海士が動いているコンピュータのものです。そのコンピュータのInfinitaryのウインドウで変更してください。何も変更されていません。</string>
     <string name="panelChangeInboxLink">受信トレイをリンク</string>
@@ -5822,11 +5855,15 @@
     <string name="settingsKeyboardClashMovesKeeps">%1$s。保存するとこちらに移り、「%2$s」はほかのキーをそのまま使います。</string>
     <string name="settingsKeyboardClashMovesNoKey">%1$s。保存するとこちらに移り、「%2$s」にはキーがなくなります。</string>
     <string name="settingsKeyboardCursorless">Cursorless</string>
+    <string name="settingsKeyboardCursorlessCheatsheet">Cheatsheet panel</string>
+    <string name="settingsKeyboardCursorlessCheatsheetDescription">Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.</string>
     <string name="settingsKeyboardCursorlessColors">帽子の色</string>
     <string name="settingsKeyboardCursorlessColorsDescription">帽子に使える色です。色が少ないと、1画面の帽子も少なくなります。</string>
     <string name="settingsKeyboardCursorlessDescription">ウィンドウの単語に色付きの帽子を付け、帽子で単語を指定できるようにします。コマンドは %2$s と %1$s です。</string>
     <string name="settingsKeyboardCursorlessHeight">帽子の高さ</string>
     <string name="settingsKeyboardCursorlessHeightDescription">帽子が文字の上にどれだけ浮くか、文字サイズに対するパーセントです。</string>
+    <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
+    <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
     <string name="settingsKeyboardCursorlessShapes">帽子の形</string>
     <string name="settingsKeyboardCursorlessShapesDescription">形を足すと、色ごとに帽子が増えます。シンプルな形は常にオンです。</string>
     <string name="settingsKeyboardCursorlessShowOnStart">起動時に帽子を表示</string>
@@ -7826,6 +7863,7 @@
     <string name="updateWindowsShutdownTimeout">Infinitary の終了に5分以上かかったため、アップデートを中止し、何もインストールしませんでした。</string>
     <string name="viewBrowserAddressUpdateThere">ここにアドレスを入力するには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewBrowserHttpUpdateThere">ここで http のサイトを開くには、%1$s の Infinitary をアップデートしてください。</string>
+    <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">このコンピューターから %1$s の一等航海士をまた操作できます。</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">コンピューターを追加するときにできることを選ぶには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewFromHomeOnly">これは %1$s の設定にしかありません。そちらでこのカードから選んでください。</string>

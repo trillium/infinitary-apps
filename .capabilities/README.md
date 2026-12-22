@@ -38,6 +38,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A read-only log page for the first mate](first-mate-log-page.md) | kept | none |
 | [Fork versions and builds that take no upstream updates](fork-versions-and-updates-off.md) | kept | none |
 | [Set up a Mac over ssh with one script](setup-mac-over-ssh.md) | kept | none |
+| [A moved task drops its old repository's publication origin](moved-task-drops-old-publication.md) | kept | none |
 | [Read a runbook's files in the app](runbook-viewer.md) | kept | none |
 | [Task keys written with the project's name](descriptive-task-keys.md) | kept | none |
 | [Client copy export and Glimmervoid diagram layout](client-copy-and-diagram-layout.md) | kept | none |
@@ -78,6 +79,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Agents gather chosen cards onto one page](agents-gather-cards-one-page.md) | kept | none |
 | [Command search focuses a project by typing its name](project-search-focus.md) | kept | none |
 | [A card body laid out as a pannable canvas in the card frame](card-body-canvas.md) | kept | none |
+| [Ambient music journey reads presence from events, not the Mac's state](ambient-music-presence-events.md) | kept | none |
 | [The card list groups its rows by project, and a web view page keeps its own project pick](card-list-project-groups.md) | kept | none |
 | [The local door answers every action over HTTP](axi-http-commands.md) | kept | none |
 | [A push to main names its landed commits in this ledger](landed-commit-naming.md) | kept | none |
@@ -88,11 +90,14 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A Mac nobody is logged in to copies files and runs task commands](helpers-before-electron-is-ready.md) | kept | none |
 | [A choice moves to the next card at once and comes back when refused](choice-leaves-at-once.md) | kept | none |
 | [Cursorless hats over the window's words, on by default with a switch](cursorless-hats.md) | kept | none |
+| [A Cursorless panel and card list what the window's spoken commands do](cursorless-cheatsheet.md) | kept | none |
 | [One loop for the computers' readings, and a limit on what waits for a web view page](one-readings-loop.md) | kept | none |
 | [Talon's command client drives Cursorless in the window](talon-door.md) | kept | none |
 | [Every app write of a repository's git config waits its turn](repository-config-writes-queued.md) | partly superseded | `d0e8c437d` |
 | [A sent message opens the conversation](send-opens-conversation.md) | kept | none |
 | [The phone reads a card aloud in the phone's own voice](phone-read-a-card-aloud.md) | kept | none |
+| [The size check leaves upstream's files alone and holds the fork's own](size-check-leaves-upstream-files.md) | kept | none |
+| [A test that a kept merge approval held back by a working crewmate merges after the next merge](kept-approval-after-busy-turn.md) | kept | none |
 
 ## How it was checked
 

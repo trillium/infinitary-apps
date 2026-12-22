@@ -7,14 +7,17 @@ import {
 } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
+import { useShellStore } from "../app/store";
 import { Switch } from "../design";
+import { saveCheatsheet, useCheatsheet } from "../hats/cheatsheetState";
 import { saveHats, useHats } from "../hats/hatsState";
 import { ROW_GAP, SettingRow } from "./settingRows";
 
 /**
  * Settings → Keyboard's Cursorless group (docs/hats.md): a switch, on by
- * default, and under it the rows of VS Code's own Cursorless settings. While
- * the switch is off no hat is measured or drawn.
+ * default, and under it the rows of VS Code's own Cursorless settings and the
+ * window's line height for hats, which is this Mac's look rather than the
+ * hats' settings. While the switch is off no hat is measured or drawn.
  */
 
 const COLOR_WORDS: Record<HatColor, () => string> = {
@@ -146,7 +149,15 @@ function PercentRow({
 
 export function CursorlessRows() {
   const { settings, read, refused } = useHats();
+  const cheatsheet = useCheatsheet();
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [cheatsheetError, setCheatsheetError] = useState<string | null>(null);
+  const writeCheatsheet = (enabled: boolean) => {
+    setCheatsheetError(null);
+    void saveCheatsheet({ enabled }).catch((error: unknown) =>
+      setCheatsheetError(error instanceof Error ? error.message : String(error)),
+    );
+  };
   const write = (next: HatsSettings) => {
     setSaveError(null);
     void saveHats(next).catch((error: unknown) =>
@@ -154,6 +165,11 @@ export function CursorlessRows() {
     );
   };
   const off = !read || !settings.enabled;
+  const lineHeight = useShellStore((s) => s.hatsLineHeight);
+  const setLineHeight = useShellStore((s) => s.setHatsLineHeight);
+  const lineHeightError = useShellStore((s) =>
+    s.appearanceError?.choice === "hatsLineHeight" ? s.appearanceError.message : null,
+  );
   return (
     <div data-cursorless-settings="" style={{ marginBottom: ROW_GAP }}>
       <SettingRow
@@ -174,6 +190,20 @@ export function CursorlessRows() {
         }
       />
       <SettingRow
+        id="cursorless-cheatsheet"
+        error={cheatsheetError ?? cheatsheet.refused}
+        title={m.settingsKeyboardCursorlessCheatsheet()}
+        description={m.settingsKeyboardCursorlessCheatsheetDescription()}
+        control={
+          <Switch
+            aria-label={m.settingsKeyboardCursorlessCheatsheet()}
+            checked={cheatsheet.read && cheatsheet.settings.enabled}
+            disabled={!cheatsheet.read}
+            onChange={writeCheatsheet}
+          />
+        }
+      />
+      <SettingRow
         id="cursorless-show-on-start"
         title={m.settingsKeyboardCursorlessShowOnStart()}
         description={m.settingsKeyboardCursorlessShowOnStartDescription()}
@@ -183,6 +213,20 @@ export function CursorlessRows() {
             checked={settings.showOnStart}
             disabled={off}
             onChange={(showOnStart) => write({ ...settings, showOnStart })}
+          />
+        }
+      />
+      <SettingRow
+        id="cursorless-line-height"
+        error={lineHeightError}
+        title={m.settingsKeyboardCursorlessLineHeight()}
+        description={m.settingsKeyboardCursorlessLineHeightDescription()}
+        control={
+          <Switch
+            aria-label={m.settingsKeyboardCursorlessLineHeight()}
+            checked={lineHeight}
+            disabled={off}
+            onChange={setLineHeight}
           />
         }
       />

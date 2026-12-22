@@ -1,7 +1,7 @@
 # Fork CI and test gate fixes
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d`
+- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149`
 - Upstream change: none
 
 ## What
@@ -15,6 +15,8 @@ Linux journey jobs install Playwright's headless Chromium, and the Mac-only gate
 Under a Node that bundles OpenSSL 4 or newer, the test workers start with `--openssl-config` naming `tests/helpers/certificateRequest.cnf`, so a TLS server lists OpenSSL 3.5's client-certificate signature algorithms and a Mac's own curl can join the tests' home. Node 24, which CI runs, gets no argument.
 
 The person-word integration test starts its stand-in copies with Node's default type stripping and no `--experimental-transform-types`, so they run under Node 24 and Node 26 alike.
+
+The release-notes test's fixture sets `GIT_ALLOW_BARE_ADD=1` on the git commands it runs in its scratch repository, so its `git add -A` passes a git guard on the search path that refuses a bare whole-tree add without that variable.
 
 The phone journeys' checks that something never comes, panels-files' cancelled Show and homes' notification question asked once, hold their 3 seconds on the wall clock and read every half second (`staysAway` in PhoneWaits.swift).
 The rest part's check that a tap on Got it while the reply types leaves the note in place holds its 2 seconds the same way (`phoneStaysUnsatisfied` on the button's absence).
@@ -43,6 +45,8 @@ Node 26 bundles OpenSSL 4, whose TLS server lists 33 client-certificate signatur
 
 Node 26 refuses `--experimental-transform-types` and exits before running anything, so under a Vitest started by Node 26 every stand-in copy in `personWord.integration.test.ts` ended at once: 10 of its 13 cases failed on a Mac, six reading `unshown` and four waiting for a start that never came, while Node 24 passed them. The source the copy loads needs only type stripping.
 
+The release-notes fixture runs git with only `PATH`, `HOME` and its own git settings, so the app's git launcher, finding no `INFINITARY_GIT_DIR`, steps aside to the next git on the search path; on a Mac where that is a guard refusing a bare `git add -A` unless `GIT_ALLOW_BARE_ADD` is set, all 46 cases failed at `Fixture.commit`. Staging only the files a case writes would not do: `pin` commits the files the CLI's `manifest --write` wrote.
+
 ## Where it lives
 
 .github/workflows/source-journeys.yml, scripts/unit-reach.ts, tests/mac-unit-gates.test.ts
@@ -61,6 +65,8 @@ docs/testing.md ("The latency check"), tests/e2e/latency.check.spec.ts (its skip
 
 src/main/personWord.integration.test.ts (`NODE_SOURCE`), tests/helpers/sourceImports.preload.mjs, release-notes/changes/person-word-test-node-26.json
 
+tests/release-notes.test.ts (`Fixture.git`'s environment), release-notes/changes/release-notes-test-bare-add-guard.json
+
 ## Checked against upstream
 
 Upstream's source-journeys.yml shares 1 of 7 added lines and unit-reach.ts none; both files changed heavily upstream (7d0baf1fa, 9a9ad14e5).
@@ -77,6 +83,8 @@ Upstream main cffdf54592 has no `execArgv` or OpenSSL configuration in its vites
 
 Upstream main 9a0b34be08 still starts the person-word stand-in copies with `--experimental-transform-types` (src/main/personWord.integration.test.ts, from feat(devices) d579176a72), so that file fails the same way under Node 26; the fix can be offered upstream.
 
+Upstream main 012f7b43ac runs the release-notes fixture's git with the same stripped environment and no `GIT_ALLOW_BARE_ADD` (tests/release-notes.test.ts, `Fixture.git`), so it fails the same way under such a guard; the fix can be offered upstream.
+
 Upstream main 529cddca9 has no module-mock refusal: its tests/helpers/pureProject.ts leaves vi.mock alone, and its shared unit project still runs files that call vi.mock, among them three the fork does not have yet: src/core/orchestrator/firstmateAgent.actionAuthority.test.ts, src/core/orchestrator/turnAuthority.bounded.test.ts and tests/note-place-eval.test.ts.
 
 Upstream main bbaf6e999 still names `journeys.yml` and `verify.yml` with `perf` as the latency check's routes, in docs/testing.md and the spec's skip reason; the doc fix can be offered upstream.
@@ -92,6 +100,8 @@ Keep the newest-registration readiness logic and the deferring-rules hold (`rece
 Keep `execArgv: certificateRequest` in vitest.config.ts and tests/helpers/certificateRequest.cnf through a conflict there: without them, a test that fetches a Mac's curl under Node 26 fails again.
 
 Keep `--experimental-transform-types` out of `NODE_SOURCE` in src/main/personWord.integration.test.ts through a conflict there: with it, that file fails again under Node 26.
+
+Keep `GIT_ALLOW_BARE_ADD` in the release-notes fixture's git environment through a conflict in tests/release-notes.test.ts: without it, every case fails again on a Mac whose search path holds that guard.
 
 Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's isolatedUnit every upstream test file that calls vi.mock or vi.doMock outside it, those three included; a file the merge misses fails with the refusal's message.
 

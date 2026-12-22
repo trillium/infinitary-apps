@@ -398,7 +398,7 @@
     <string name="accountsOpenCodeMissing">%1$s 上未安装 OpenCode。请安装 OpenCode 2.5.1 或更高版本，以运行不用于训练的免费模型。</string>
     <string name="accountsOpenCodeNoModel">OpenCode 没有提供 Infinitary 会运行的任何免费模型。</string>
     <string name="accountsOpenCodeNoReader">OpenCode 无法运行读取外部数据的船员，因为它的工具不能限制为只读。</string>
-    <string name="accountsOpenCodeNotAllowed">Infinitary 只在不用于训练的免费模型上运行 OpenCode，而 %1$s 不是其中之一。</string>
+    <string name="accountsOpenCodeNotAllowed">Infinitary 只在已核对条款的免费模型上运行 OpenCode，而 %1$s 不是其中之一。</string>
     <string name="accountsOpenCodeNotOn">%1$s 上尚未开启 OpenCode 免费模型。</string>
     <string name="accountsOpenCodeOtherModel">OpenCode 把这一轮改到了 %1$s。Infinitary 不运行该模型，因此停止了这一轮。</string>
     <string name="accountsOpenCodeStopped">OpenCode 已停止。</string>
@@ -1352,6 +1352,8 @@
     <string name="commandFocusCardReply">前往卡片的回复框</string>
     <string name="commandFocusCardReplyWords">补充, 评论, 回复</string>
     <string name="commandFocusMainMessage">前往主消息框</string>
+    <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
+    <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
     <string name="commandHatsTake">通过帽子选取单词</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">显示或隐藏帽子</string>
@@ -1409,6 +1411,8 @@
     <string name="commandPanelBatchesPanelStartNowWords">批量, 开始, 立即, 提前, 组成</string>
     <string name="commandPanelBatchesPanelStop">停止开着的这批</string>
     <string name="commandPanelBatchesPanelStopWords">批量, 停止, 关闭, 取消</string>
+    <string name="commandPanelCursorlessOpen">Open cheatsheet</string>
+    <string name="commandPanelCursorlessOpenWords">cheatsheet, cheat, sheet, cursorless, reference, help, spoken</string>
     <string name="commandPanelKnowledgeOpen">打开知识</string>
     <string name="commandPanelKnowledgeOpenWords">概念, 发现, 图谱, 学到, 证据, 指引, 笔记</string>
     <string name="commandPanelNowBoard">打开任务看板</string>
@@ -1518,6 +1522,7 @@
     <plurals name="composerLines">
         <item quantity="other">%1$s 行</item>
     </plurals>
+    <string name="composerMaybeSent">That message may have arrived. Check the conversation before sending it again.</string>
     <string name="composerPictureTooBig">该图片太大，未添加。每张图片最大 %1$s MB。</string>
     <string name="composerPicturesBudget">一条消息的图片合计最多 %1$s MB。</string>
     <string name="composerReplacesLast">替换你的上一条消息</string>
@@ -1631,6 +1636,33 @@
     <string name="crewmateWaitsForUpdate">%2$s 已不在设置中的任何级别里，而 %1$s 需要更新后这个任务才能在那里改用其他模型，所以它会等到那时</string>
     <string name="crewmateWaitsForUpdateByRule">%2$s 的“使用时机”规则现在不允许使用它，而 %1$s 需要更新后这个任务才能在那里改用其他模型，所以它会等到那时</string>
     <string name="crewmateWorking">处理中…</string>
+    <string name="cursorlessPanelCardBoxActions">Actions in a message box</string>
+    <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
+    <string name="cursorlessPanelCardColors">Colors</string>
+    <string name="cursorlessPanelCardFind">Find</string>
+    <string name="cursorlessPanelCardFindLabel">Find a spoken form on the page</string>
+    <string name="cursorlessPanelCardHatKeys">Hat mode keys</string>
+    <string name="cursorlessPanelCardHatKeysStart">Start hat mode with %1$s on a Mac, or from command search anywhere. The keys under it follow ⌃.</string>
+    <string name="cursorlessPanelCardLegend">Legend</string>
+    <string name="cursorlessPanelCardLegendDestination">A destination: to, before or after</string>
+    <string name="cursorlessPanelCardLegendTarget">A word by its hat, or a scope around it</string>
+    <string name="cursorlessPanelCardMeaning">Meaning</string>
+    <string name="cursorlessPanelCardNoMatch">Nothing on this page matches.</string>
+    <string name="cursorlessPanelCardNote1">Append, indent, fold, rename, hover and git have no meaning on this window, so it refuses them by name.</string>
+    <string name="cursorlessPanelCardNote2">Scout all and snip make are refused here.</string>
+    <string name="cursorlessPanelCardNote3">Code scopes such as function and class find nothing, since this window holds no syntax trees.</string>
+    <string name="cursorlessPanelCardNote4">The window has one selection, so a command that would add another is refused.</string>
+    <string name="cursorlessPanelCardNote5">These are Cursorless\'s own words; a Talon file of your own may speak some of them differently.</string>
+    <string name="cursorlessPanelCardNotes">Notes</string>
+    <string name="cursorlessPanelCardShapes">Shapes</string>
+    <string name="cursorlessPanelCardSpokenForm">Spoken form</string>
+    <string name="cursorlessPanelCardSubtitle">What Cursorless does in Infinitary\'s window</string>
+    <string name="cursorlessPanelCardTitle">Cursorless cheatsheet</string>
+    <plurals name="cursorlessPanelCount">
+        <item quantity="one">%1$s action</item>
+        <item quantity="other">%1$s actions</item>
+    </plurals>
+    <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
     <string name="devicesAbilityCardControlOff">在那里打开的 Infinitary 不再显示你的大副。它仍会接工作。</string>
     <string name="devicesAbilityCardControlOffTitle">不再允许 %1$s 控制你的大副？</string>
     <string name="devicesAbilityCardControlOn">在那里打开的 Infinitary 会重新显示你的大副和它的卡片，无需新链接。</string>
@@ -3019,6 +3051,7 @@
     <string name="panelChangeFirstmateModel">大副的模型</string>
     <string name="panelChangeFont">字体</string>
     <string name="panelChangeHats">Cursorless 帽子设置</string>
+    <string name="panelChangeHatsLineHeight">Line height for hats</string>
     <string name="panelChangeHomeMoveCancel">取消记录的迁移</string>
     <string name="panelChangeHomeOnly">%1$s属于运行大副的那台电脑。请在那台电脑的 Infinitary 窗口中更改。没有任何更改。</string>
     <string name="panelChangeInboxLink">关联收件箱</string>
@@ -5822,11 +5855,15 @@
     <string name="settingsKeyboardClashMovesKeeps">%1$s。保存后它会移到这里，“%2$s”会保留它的其他按键。</string>
     <string name="settingsKeyboardClashMovesNoKey">%1$s。保存后它会移到这里，“%2$s”将没有按键。</string>
     <string name="settingsKeyboardCursorless">Cursorless</string>
+    <string name="settingsKeyboardCursorlessCheatsheet">Cheatsheet panel</string>
+    <string name="settingsKeyboardCursorlessCheatsheetDescription">Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.</string>
     <string name="settingsKeyboardCursorlessColors">帽子颜色</string>
     <string name="settingsKeyboardCursorlessColorsDescription">帽子可以使用的颜色。颜色越少，一屏上的帽子越少。</string>
     <string name="settingsKeyboardCursorlessDescription">在窗口显示的单词上戴一顶彩色帽子，并通过帽子称呼单词。相关命令是 %2$s 和 %1$s。</string>
     <string name="settingsKeyboardCursorlessHeight">帽子高度</string>
     <string name="settingsKeyboardCursorlessHeightDescription">帽子高出字母多少，以文字大小的百分比计。</string>
+    <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
+    <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
     <string name="settingsKeyboardCursorlessShapes">帽子形状</string>
     <string name="settingsKeyboardCursorlessShapesDescription">每种形状为每种颜色多增加一顶帽子。普通形状始终开启。</string>
     <string name="settingsKeyboardCursorlessShowOnStart">启动时显示帽子</string>
@@ -7826,6 +7863,7 @@
     <string name="updateWindowsShutdownTimeout">Infinitary 关闭用了超过五分钟，因此更新已停止，未安装任何内容。</string>
     <string name="viewBrowserAddressUpdateThere">请先更新 %1$s 上的 Infinitary，才能在这里输入地址。</string>
     <string name="viewBrowserHttpUpdateThere">请先更新 %1$s 上的 Infinitary，才能在这里通过 http 打开网站。</string>
+    <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">这台电脑又可以控制 %1$s 上的大副了。</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">请先更新 %1$s 上的 Infinitary，才能在添加电脑时选择它能做什么。</string>
     <string name="viewFromHomeOnly">这只在 %1$s 的设置里。请在那里的这张卡片上选择。</string>

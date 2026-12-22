@@ -1233,6 +1233,8 @@ commandFocusCardBody
 commandFocusCardReply		
 commandFocusCardReplyWords		
 commandFocusMainMessage		
+commandHatsLineHeight		
+commandHatsLineHeightWords		
 commandHatsTake		
 commandHatsTakeWords		
 commandHatsToggle		
@@ -1290,6 +1292,8 @@ commandPanelBatchesPanelStartNow
 commandPanelBatchesPanelStartNowWords		
 commandPanelBatchesPanelStop		
 commandPanelBatchesPanelStopWords		
+commandPanelCursorlessOpen		
+commandPanelCursorlessOpenWords		
 commandPanelKnowledgeOpen		
 commandPanelKnowledgeOpenWords		
 commandPanelNowBoard		
@@ -1397,6 +1401,7 @@ composerHintFeedback	command
 composerHintReplaces		
 composerHintSendsAsNew		
 composerLines	count	count
+composerMaybeSent		
 composerPictureTooBig	max	
 composerPicturesBudget	max	
 composerReplacesLast		
@@ -1502,6 +1507,30 @@ crewmateWaitsForModelByRule	left
 crewmateWaitsForUpdate	computer,left	
 crewmateWaitsForUpdateByRule	computer,left	
 crewmateWorking		
+cursorlessPanelCardBoxActions		
+cursorlessPanelCardBoxOnly		
+cursorlessPanelCardColors		
+cursorlessPanelCardFind		
+cursorlessPanelCardFindLabel		
+cursorlessPanelCardHatKeys		
+cursorlessPanelCardHatKeysStart	key	
+cursorlessPanelCardLegend		
+cursorlessPanelCardLegendDestination		
+cursorlessPanelCardLegendTarget		
+cursorlessPanelCardMeaning		
+cursorlessPanelCardNoMatch		
+cursorlessPanelCardNote1		
+cursorlessPanelCardNote2		
+cursorlessPanelCardNote3		
+cursorlessPanelCardNote4		
+cursorlessPanelCardNote5		
+cursorlessPanelCardNotes		
+cursorlessPanelCardShapes		
+cursorlessPanelCardSpokenForm		
+cursorlessPanelCardSubtitle		
+cursorlessPanelCardTitle		
+cursorlessPanelCount	count	count
+cursorlessPanelOpenRow	form	
 devicesAbilityCardControlOff		
 devicesAbilityCardControlOffTitle	device	
 devicesAbilityCardControlOn		
@@ -2810,6 +2839,7 @@ panelChangeFirstmateAccount
 panelChangeFirstmateModel		
 panelChangeFont		
 panelChangeHats		
+panelChangeHatsLineHeight		
 panelChangeHomeMoveCancel		
 panelChangeHomeOnly	setting	
 panelChangeInboxLink		
@@ -5418,11 +5448,15 @@ settingsKeyboardChanged
 settingsKeyboardClashMovesKeeps	clash,command	
 settingsKeyboardClashMovesNoKey	clash,command	
 settingsKeyboardCursorless		
+settingsKeyboardCursorlessCheatsheet		
+settingsKeyboardCursorlessCheatsheetDescription		
 settingsKeyboardCursorlessColors		
 settingsKeyboardCursorlessColorsDescription		
 settingsKeyboardCursorlessDescription	take,toggle	
 settingsKeyboardCursorlessHeight		
 settingsKeyboardCursorlessHeightDescription		
+settingsKeyboardCursorlessLineHeight		
+settingsKeyboardCursorlessLineHeightDescription		
 settingsKeyboardCursorlessShapes		
 settingsKeyboardCursorlessShapesDescription		
 settingsKeyboardCursorlessShowOnStart		
@@ -7336,6 +7370,7 @@ updateWindowsNoCopy	page
 updateWindowsShutdownTimeout		
 viewBrowserAddressUpdateThere	mac	
 viewBrowserHttpUpdateThere	mac	
+viewCheatsheetUpdateThere	mac	
 viewControlOnAgain	name	
 viewDevicesAddAbilitiesUpdateThere	mac	
 viewFromHomeOnly	mac	

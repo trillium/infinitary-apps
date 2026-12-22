@@ -38,6 +38,7 @@ import {
   type TeamQueueLeftovers,
 } from "../../forge";
 import { waysUnderRules } from "../../mergeWays";
+import { githubProjectLicense } from "../../openProjects";
 import { GitHubAttachments, githubStoryDestination } from "./attachments";
 import { GitHubChecks } from "./checkReads";
 import { CODEOWNERS_PATHS, codeOwnersFor, parseCodeOwners } from "./codeOwners";
@@ -311,6 +312,11 @@ export class GitHubForge implements Forge {
       format: this.kind,
       ...(this.location.source ? { media: "card-only" as const } : {}),
     };
+  }
+
+  /** The project the work lands in, which for a contribution from an owned fork is the upstream project, not the fork. */
+  async projectLicense() {
+    return githubProjectLicense(await this.request("GET", this.repoPath()));
   }
 
   /**

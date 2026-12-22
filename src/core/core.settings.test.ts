@@ -194,6 +194,7 @@ describe("the core, driven with no Electron in the process", () => {
       "panels-switch": {
         enabled: (await core.dispatch("inf:shell:preferences", [])).panels.enabled,
       },
+      hats: { enabled: true, colors: ["blue", "green", "red", "pink", "yellow"], shapes: [] },
     });
     await core.dispatch("inf:settings:notifications:set", [notifications]);
     await core.dispatch("inf:settings:personal-resources:set", [resources]);

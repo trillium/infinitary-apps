@@ -1,4 +1,19 @@
 /* Cursorless hats (docs/hats.md): one overlay over the window, never in the way of a click. */
+
+/* Line height for hats (docs/hats.md): while the overlay marks the root, every
+   line of the window's own text takes the line height it measured, so a hat
+   sits between its word and the line above. The tokens carry it to the styles
+   that read them, inline ones included. The second rule reaches a component's
+   own number: the id in its :not() gives it an id's weight, so it outranks
+   every class rule in the app's stylesheets, while an inline style still wins,
+   as the fixed one-line geometry of a button or a key cap is. */
+:root[data-hats-line-height] {
+  --leading-body: var(--hats-leading);
+  --leading-tight: var(--hats-leading);
+}
+:root[data-hats-line-height] body :not(#hats-line-height) {
+  line-height: var(--hats-leading);
+}
 .hats-overlay {
   position: fixed;
   inset: 0;

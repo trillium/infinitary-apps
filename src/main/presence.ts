@@ -15,15 +15,29 @@ import { watchWindowsDisplay } from "./windowsDisplay";
  * seen report reads idle time only where `watched` is true.
  */
 let watch: PresenceWatch | null = null;
-let readsSystem = true;
+/**
+ * `events` reads none of this computer's state when it starts and hears no
+ * screen, screen-saver or session change, but it still hears the lock and
+ * unlock events, so a lock or unlock during the run changes presence.
+ */
+type Reading = "none" | "events" | "system";
+let reading: Reading = "system";
 
 /**
  * Called once before any window opens. An isolated run reads no presence, so
  * every journey sees cards marked seen as on a computer that cannot tell;
- * `INFINITARY_PRESENCE=system` reads this computer's own there anyway.
+ * `INFINITARY_PRESENCE=system` reads this computer's own there anyway, and
+ * `INFINITARY_PRESENCE=events` reads no state at start and hears only the lock
+ * and unlock events (see `Reading`).
  */
 export function choosePresenceReading(isolated: boolean): void {
-  readsSystem = !isolated || settingFrom(process.env, "PRESENCE") === "system";
+  const chosen = settingFrom(process.env, "PRESENCE");
+  reading = !isolated ? "system" : chosen === "system" || chosen === "events" ? chosen : "none";
+}
+
+/** Whether this run reads the computer's own presence, not only the lock and unlock events. */
+export function readsComputerPresence(): boolean {
+  return reading === "system";
 }
 
 /**
@@ -44,13 +58,14 @@ export function presenceWatch(): PresenceWatch {
   if (watch) return watch;
   const platform = hostPlatform();
   const started = new PresenceWatch(
-    readsSystem && (platform === "darwin" || platform === "win32"),
-    () => powerMonitor.getSystemIdleTime(),
+    reading !== "none" && (platform === "darwin" || platform === "win32"),
+    () => (readsComputerPresence() ? powerMonitor.getSystemIdleTime() : 0),
   );
   watch = started;
   if (!started.watched) return started;
   powerMonitor.on("lock-screen", () => started.set("locked", true));
   powerMonitor.on("unlock-screen", () => started.set("locked", false));
+  if (!readsComputerPresence()) return started;
   // The events tell only a change: an app that starts on a locked screen
   // reads the lock once here, or it would count someone as present until
   // the next lock. On a Mac Electron's idle state reads such a lock as
@@ -104,7 +119,7 @@ export function followPresence(win: BrowserWindow): void {
       win.webContents.send("inf:window:presence", presence);
   });
   const stopDisplay =
-    watched.watched && hostPlatform() === "win32"
+    readsComputerPresence() && watched.watched && hostPlatform() === "win32"
       ? watchWindowsDisplay(win, (off) => watched.set("screen-off", off))
       : null;
   win.once("closed", () => {

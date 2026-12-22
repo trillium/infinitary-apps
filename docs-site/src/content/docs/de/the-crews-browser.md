@@ -15,7 +15,7 @@ source:
   "#when-a-page-needs-you":
     "00899ce5117f2c30"
   "#signed-in-sites":
-    "9238972fb5a402e0"
+    "53d1b7482d1cbba2"
   "#private-sites":
     "bd4710d2c0eb5f8b"
   "#purchases-and-bookings-are-yours":
@@ -159,6 +159,7 @@ Wenn du **Steuerung zurückgeben** drückst, fragt dich eine Zeile über der Sei
 - **Ohne Nachfrage nutzen** steht vorn und ist für eine neue Website ausgewählt.
   Eine spätere Aufgabe öffnet die Website angemeldet, ohne Karte, und ihre Aktivität nennt es jedes Mal.
   Eine Zahlung oder eine endgültige Übermittlung deckt das nie ab.
+  Eine Aufgabe auf einem Modell, das deine Nachrichten nutzen darf, um es zu verbessern, etwa Big Pickle, tut das nie und fragt stattdessen auf ihrer Karte.
 - Bei **Jedes Mal fragen** fragt eine spätere Aufgabe, die die Website braucht, auf ihrer Karte, die neben **Selbst anmelden** zusätzlich **Meine Anmeldung bei example.com nutzen** zeigt.
   Ein Klick lässt den Browser dieser Aufgabe die Website angemeldet nutzen, und du tippst nichts.
 

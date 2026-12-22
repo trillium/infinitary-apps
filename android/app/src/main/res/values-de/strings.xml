@@ -404,7 +404,7 @@
     <string name="accountsOpenCodeMissing">OpenCode ist auf %1$s nicht installiert. Installiere OpenCode 2.5.1 oder neuer, um kostenlose Modelle zu nutzen, die nicht zum Training verwendet werden.</string>
     <string name="accountsOpenCodeNoModel">OpenCode hat keines der kostenlosen Modelle angeboten, die Infinitary ausführt.</string>
     <string name="accountsOpenCodeNoReader">OpenCode kann kein Crewmitglied ausführen, das Daten von außen liest, weil sich seine Werkzeuge nicht auf das Lesen beschränken lassen.</string>
-    <string name="accountsOpenCodeNotAllowed">Infinitary führt OpenCode nur auf kostenlosen Modellen aus, die nicht zum Training verwendet werden, und %1$s gehört nicht dazu.</string>
+    <string name="accountsOpenCodeNotAllowed">Infinitary führt OpenCode nur auf kostenlosen Modellen aus, deren Bedingungen es geprüft hat, und %1$s gehört nicht dazu.</string>
     <string name="accountsOpenCodeNotOn">Die kostenlosen OpenCode-Modelle sind auf %1$s nicht eingeschaltet.</string>
     <string name="accountsOpenCodeOtherModel">OpenCode hat diesen Zug auf %1$s verschoben, das Infinitary nicht ausführt, deshalb wurde der Zug gestoppt.</string>
     <string name="accountsOpenCodeStopped">OpenCode wurde beendet.</string>
@@ -1410,6 +1410,8 @@
     <string name="commandFocusCardReply">Zur Antwort der Karte gehen</string>
     <string name="commandFocusCardReplyWords">ergänzen, hinzufügen, Kommentar, kommentieren</string>
     <string name="commandFocusMainMessage">Zur Hauptnachricht gehen</string>
+    <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
+    <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
     <string name="commandHatsTake">Wort über seinen Hut nehmen</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">Hüte zeigen oder verbergen</string>
@@ -1467,6 +1469,8 @@
     <string name="commandPanelBatchesPanelStartNowWords">Bündel, starten, jetzt, früh, bilden</string>
     <string name="commandPanelBatchesPanelStop">Offenes Bündel stoppen</string>
     <string name="commandPanelBatchesPanelStopWords">Bündel, stoppen, schließen, abbrechen</string>
+    <string name="commandPanelCursorlessOpen">Open cheatsheet</string>
+    <string name="commandPanelCursorlessOpenWords">cheatsheet, cheat, sheet, cursorless, reference, help, spoken</string>
     <string name="commandPanelKnowledgeOpen">Wissen öffnen</string>
     <string name="commandPanelKnowledgeOpenWords">Begriffe, Erkenntnisse, Graph, gelernt, Belege, Vorgaben, Notizen</string>
     <string name="commandPanelNowBoard">Aufgabenboard öffnen</string>
@@ -1577,6 +1581,7 @@
         <item quantity="one">%1$s Zeile</item>
         <item quantity="other">%1$s Zeilen</item>
     </plurals>
+    <string name="composerMaybeSent">That message may have arrived. Check the conversation before sending it again.</string>
     <string name="composerPictureTooBig">Dieses Bild ist zu groß und wurde nicht hinzugefügt. Ein Bild darf höchstens %1$s MB groß sein.</string>
     <string name="composerPicturesBudget">Eine Nachricht nimmt Bilder bis zu %1$s MB zusammen auf.</string>
     <string name="composerReplacesLast">Ersetzt deine letzte Nachricht</string>
@@ -1694,6 +1699,33 @@
     <string name="crewmateWaitsForUpdate">%2$s ist in den Einstellungen auf keiner Stufe mehr, und %1$s braucht ein Update, bevor diese Aufgabe dort zu einem anderen Modell wechseln kann, deshalb wartet sie bis dahin</string>
     <string name="crewmateWaitsForUpdateByRule">Die Regel „Verwenden wenn“ von %2$s erlaubt es jetzt nicht, und %1$s braucht ein Update, bevor diese Aufgabe dort zu einem anderen Modell wechseln kann, deshalb wartet sie bis dahin</string>
     <string name="crewmateWorking">Arbeitet …</string>
+    <string name="cursorlessPanelCardBoxActions">Actions in a message box</string>
+    <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
+    <string name="cursorlessPanelCardColors">Colors</string>
+    <string name="cursorlessPanelCardFind">Find</string>
+    <string name="cursorlessPanelCardFindLabel">Find a spoken form on the page</string>
+    <string name="cursorlessPanelCardHatKeys">Hat mode keys</string>
+    <string name="cursorlessPanelCardHatKeysStart">Start hat mode with %1$s on a Mac, or from command search anywhere. The keys under it follow ⌃.</string>
+    <string name="cursorlessPanelCardLegend">Legend</string>
+    <string name="cursorlessPanelCardLegendDestination">A destination: to, before or after</string>
+    <string name="cursorlessPanelCardLegendTarget">A word by its hat, or a scope around it</string>
+    <string name="cursorlessPanelCardMeaning">Meaning</string>
+    <string name="cursorlessPanelCardNoMatch">Nothing on this page matches.</string>
+    <string name="cursorlessPanelCardNote1">Append, indent, fold, rename, hover and git have no meaning on this window, so it refuses them by name.</string>
+    <string name="cursorlessPanelCardNote2">Scout all and snip make are refused here.</string>
+    <string name="cursorlessPanelCardNote3">Code scopes such as function and class find nothing, since this window holds no syntax trees.</string>
+    <string name="cursorlessPanelCardNote4">The window has one selection, so a command that would add another is refused.</string>
+    <string name="cursorlessPanelCardNote5">These are Cursorless\'s own words; a Talon file of your own may speak some of them differently.</string>
+    <string name="cursorlessPanelCardNotes">Notes</string>
+    <string name="cursorlessPanelCardShapes">Shapes</string>
+    <string name="cursorlessPanelCardSpokenForm">Spoken form</string>
+    <string name="cursorlessPanelCardSubtitle">What Cursorless does in Infinitary\'s window</string>
+    <string name="cursorlessPanelCardTitle">Cursorless cheatsheet</string>
+    <plurals name="cursorlessPanelCount">
+        <item quantity="one">%1$s action</item>
+        <item quantity="other">%1$s actions</item>
+    </plurals>
+    <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
     <string name="devicesAbilityCardControlOff">Dort geöffnetes Infinitary zeigt deinen ersten Offizier nicht mehr. Es übernimmt weiter Arbeit.</string>
     <string name="devicesAbilityCardControlOffTitle">Soll %1$s deinen ersten Offizier nicht mehr steuern?</string>
     <string name="devicesAbilityCardControlOn">Dort geöffnetes Infinitary zeigt deinen ersten Offizier und seine Karten wieder, ohne neuen Link.</string>
@@ -3122,6 +3154,7 @@
     <string name="panelChangeFirstmateModel">Modell des Ersten Offiziers</string>
     <string name="panelChangeFont">Schriften</string>
     <string name="panelChangeHats">Einstellungen der Cursorless-Hüte</string>
+    <string name="panelChangeHatsLineHeight">Line height for hats</string>
     <string name="panelChangeHomeMoveCancel">Umzug der Aufzeichnung abbrechen</string>
     <string name="panelChangeHomeOnly">%1$s gehört zu dem Computer, auf dem dein erster Offizier läuft. Ändere es dort im Fenster von Infinitary. Nichts wurde geändert.</string>
     <string name="panelChangeInboxLink">Postfach verknüpfen</string>
@@ -6021,11 +6054,15 @@
     <string name="settingsKeyboardClashMovesKeeps">%1$s. Beim Speichern wandert sie hierher, und „%2$s“ behält seine anderen Tasten.</string>
     <string name="settingsKeyboardClashMovesNoKey">%1$s. Beim Speichern wandert sie hierher, und „%2$s“ hat dann keine Taste mehr.</string>
     <string name="settingsKeyboardCursorless">Cursorless</string>
+    <string name="settingsKeyboardCursorlessCheatsheet">Cheatsheet panel</string>
+    <string name="settingsKeyboardCursorlessCheatsheetDescription">Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.</string>
     <string name="settingsKeyboardCursorlessColors">Hutfarben</string>
     <string name="settingsKeyboardCursorlessColorsDescription">Die Farben, die ein Hut haben darf. Weniger Farben bedeuten weniger Hüte auf einem Bildschirm.</string>
     <string name="settingsKeyboardCursorlessDescription">Setzt einen farbigen Hut über die Wörter im Fenster, damit du ein Wort über seinen Hut nennen kannst. Seine Befehle sind %2$s und %1$s.</string>
     <string name="settingsKeyboardCursorlessHeight">Huthöhe</string>
     <string name="settingsKeyboardCursorlessHeightDescription">Wie weit die Hüte über ihren Buchstaben schweben, in Prozent der Textgröße.</string>
+    <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
+    <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
     <string name="settingsKeyboardCursorlessShapes">Hutformen</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Jede Form fügt pro Farbe einen weiteren Hut hinzu. Die schlichte Form ist immer an.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Hüte beim Start zeigen</string>
@@ -8068,6 +8105,7 @@
     <string name="updateWindowsShutdownTimeout">Infinitary brauchte mehr als fünf Minuten zum Beenden, daher wurde das Update abgebrochen und nichts installiert.</string>
     <string name="viewBrowserAddressUpdateThere">Aktualisiere Infinitary auf %1$s, bevor du hier eine Adresse eingibst.</string>
     <string name="viewBrowserHttpUpdateThere">Aktualisiere Infinitary auf %1$s, bevor du hier eine Seite über http öffnest.</string>
+    <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">Dieser Computer kann deinen ersten Offizier auf %1$s wieder steuern.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Aktualisiere Infinitary auf %1$s, bevor du beim Hinzufügen eines Computers auswählst, was er kann.</string>
     <string name="viewFromHomeOnly">Das gibt es nur in den Einstellungen auf %1$s. Wähle es dort auf dieser Karte.</string>

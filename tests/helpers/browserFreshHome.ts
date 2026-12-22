@@ -15,6 +15,8 @@ import { DEFAULT_USAGE_QUERY, USAGE_TASK_PAGE } from "@shared/usage";
 import type { TestProject } from "vitest/node";
 import { absentKeychain } from "../../src/core/host";
 import { type Core, startCore } from "../../src/core/index";
+import { openDatabase } from "../../src/core/storage/db";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import type { CrewStory, FreshHomeAnswers, StoryPush } from "./browserProvided";
 
@@ -85,6 +87,23 @@ function bootEnv(userHome: string): Record<string, string> {
   };
 }
 
+/**
+ * Line height for hats ships on, and while hats show, as they do in a fresh
+ * home, it spaces every line of the window apart (docs/hats.md), so a test
+ * that measures a layout would measure one taller than the window's own.
+ * Each home saves it off before its seed and its boot, as a journey's launch
+ * saves the hats row off (tests/e2e/hatsOff.ts); a seed about it turns it on.
+ */
+function saveHatsLineHeightOff(home: string): void {
+  const db = openDatabase(home);
+  try {
+    const settings = new SettingsStore(db);
+    settings.setAppearance({ ...settings.getAppearance(), hatsLineHeight: false });
+  } finally {
+    db.close();
+  }
+}
+
 /** The boot under way; one core boots at a time, as it sets the environment it reads. */
 let booting: Promise<unknown> = Promise.resolve();
 
@@ -149,6 +168,7 @@ async function bootAndRead<T>(
       join(home, "resources/self-source/resources/runbooks"),
       { recursive: true },
     );
+    saveHatsLineHeightOff(home);
     await seed?.(home);
     const core = await startCore({
       app: {

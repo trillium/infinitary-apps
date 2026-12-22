@@ -10,6 +10,7 @@ A review's preferred model (`review_model`, the reviewer question's pick from th
 The first mate’s own model is chosen separately in Settings → Intelligence.
 `TaskPlacement.routeTask` uses the same capability, allowance and premium rules on every start and records the result in the task’s model explanation.
 There is no global switch for model choice or requested recovery moves.
+A model whose provider trains on prompts is left out, named or ranked, unless the task's project is public and MIT-licensed and its conversation holds no words from outside (`OutsideReads.holds`; `docs/opencode-client.md`, "Models that train on prompts").
 
 ### Which model reviews
 

@@ -12,6 +12,8 @@ import {
 } from "@shared/surfaces";
 import { useShellStore } from "../../app/store";
 import { isView } from "../../devices/viewWords";
+import { cheatsheetView, onCheatsheetChange } from "../../hats/cheatsheetState";
+import { hatsView, onHatsChange } from "../../hats/hatsState";
 import {
   FramedPanelBody,
   type FramedPanelContent,
@@ -382,6 +384,21 @@ export function startGatedPanels(host: PluginHost): () => void {
     },
   );
 
+  // The Cursorless cheatsheet while the Cursorless switch and the Cheatsheet
+  // panel switch are both on (docs/hats.md, "The cheatsheet"). A row not yet
+  // read counts as off, so the panel waits for both saved answers.
+  // i18n-exempt: a developer-only name for the gate, as the neighbouring gates carry
+  const cheatsheetGate = gateHolder(host, "cursorless-cheatsheet", "Cursorless cheatsheet");
+  const setCheatsheetGate = () => {
+    if (stopped) return;
+    const hats = hatsView();
+    const sheet = cheatsheetView();
+    cheatsheetGate.set(hats.read && sheet.read && hats.settings.enabled && sheet.settings.enabled);
+  };
+  const offHats = onHatsChange(setCheatsheetGate);
+  const offSheet = onCheatsheetChange(setCheatsheetGate);
+  setCheatsheetGate();
+
   // A built-in runbook's panels while it is on (docs/runbooks.md, "Panels"):
   // asked at start, after every change to which runbooks are on, on each
   // home-window resync or link return, and each time a view's first mate
@@ -437,9 +454,12 @@ export function startGatedPanels(host: PluginHost): () => void {
     offReach();
     offRules();
     offKept();
+    offHats();
+    offSheet();
     offRunbooks();
     knowledgeGate.stop();
     automationGate.stop();
+    cheatsheetGate.stop();
     for (const holder of runbookGates.values()) holder.stop();
   };
 }

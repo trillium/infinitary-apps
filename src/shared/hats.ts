@@ -274,6 +274,38 @@ export function resolveHatKeys<Hat extends NamedHat>(
   return found ? { kind: "hat", hat: found } : { kind: "none" };
 }
 
+/** The mark the overlay puts on the window's root while it spaces the lines for hats, holding the line height it spaces them to (docs/hats.md, "Line height for hats"). */
+export const HATS_LINE_HEIGHT_MARK = "data-hats-line-height";
+
+/** A hat's size before the size row: this share of its word's font size. */
+export const HAT_FONT_SHARE = 0.45;
+
+/**
+ * The space, in ems, left between a hat and the text of the line above. The
+ * overlay rounds a hat's size and its lift to whole pixels, together up to a
+ * pixel more than the ems ask, and a pixel is 0.09 em of the window's smallest
+ * text (`--text-xs`, 11 px).
+ */
+const HAT_LINE_GAP = 0.1;
+
+/**
+ * The line height, as a multiple of the font size, that leaves room for a hat
+ * above each line (docs/hats.md, "Line height for hats"). `contentShare` is
+ * the height of the text's own box in ems, the font's ascent and descent; a
+ * hat sits on that box's top edge, its size and lift above it, so the lines'
+ * leading must hold the whole hat for it to clear the box of the line above.
+ * A hat shrunk by the size row keeps the room of a hat at its usual size, so
+ * the window's lines never draw closer than their own spacing.
+ */
+export function hatLineHeight(
+  contentShare: number,
+  settings: Pick<HatsSettings, "sizeAdjustment" | "verticalOffset">,
+): number {
+  const size = (HAT_FONT_SHARE * Math.max(100, 100 + settings.sizeAdjustment)) / 100;
+  const lift = Math.max(0, settings.verticalOffset) / 100;
+  return contentShare + size + lift + HAT_LINE_GAP;
+}
+
 /** A hat's drawn size in pixels for a word of this font size, as the size row asks. */
 export function hatSize(fontSizePx: number, sizeAdjustment: number): number {
   return Math.max(2, Math.round((fontSizePx * (100 + sizeAdjustment)) / 100));

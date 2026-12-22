@@ -123,7 +123,7 @@
     {
       "name": "opencode",
       "path": "src/core/opencode",
-      "about": "Crewmates on OpenCode's no-training free models through the installed program",
+      "about": "Crewmates on OpenCode's free models through the installed program",
       "group": "Models and accounts"
     },
     {
@@ -576,6 +576,11 @@
     },
     {
       "from": "browser",
+      "to": "opencode",
+      "why": "reads which free models train on prompts, whose tasks use no signed-in site without the captain's click"
+    },
+    {
+      "from": "browser",
       "to": "placed",
       "why": "drives browsers on a computer that runs work and hands the task channel its shell groups"
     },
@@ -888,6 +893,11 @@
       "from": "integrations",
       "to": "claude",
       "why": "finds Claude transcripts"
+    },
+    {
+      "from": "integrations",
+      "to": "opencode",
+      "why": "reads which free models train on prompts, whose tasks reach no integration"
     },
     {
       "from": "integrations",
@@ -1358,6 +1368,16 @@
       "from": "routing",
       "to": "storage",
       "why": "keeps routing decisions"
+    },
+    {
+      "from": "routing",
+      "to": "opencode",
+      "why": "reads which free models train on prompts"
+    },
+    {
+      "from": "routing",
+      "to": "forge",
+      "why": "asks whether a task's project is public and MIT-licensed"
     },
     {
       "from": "runbooks",
@@ -2257,7 +2277,7 @@
     {
       "from": "helper",
       "to": "opencode",
-      "why": "opens crewmate sessions on the program installed on that computer"
+      "why": "opens crewmate sessions on the program installed on that computer, offers an older home none of the models that train on prompts, and keeps their tasks' browsers off signed-in sites used without asking"
     },
     {
       "from": "accounts",

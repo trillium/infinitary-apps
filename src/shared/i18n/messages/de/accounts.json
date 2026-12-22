@@ -407,7 +407,7 @@
   "accountsOpenCodeMissing": "OpenCode ist auf {here} nicht installiert. Installiere OpenCode 2.5.1 oder neuer, um kostenlose Modelle zu nutzen, die nicht zum Training verwendet werden.",
   "accountsOpenCodeNoModel": "OpenCode hat keines der kostenlosen Modelle angeboten, die Infinitary ausführt.",
   "accountsOpenCodeNoReader": "OpenCode kann kein Crewmitglied ausführen, das Daten von außen liest, weil sich seine Werkzeuge nicht auf das Lesen beschränken lassen.",
-  "accountsOpenCodeNotAllowed": "Infinitary führt OpenCode nur auf kostenlosen Modellen aus, die nicht zum Training verwendet werden, und {model} gehört nicht dazu.",
+  "accountsOpenCodeNotAllowed": "Infinitary führt OpenCode nur auf kostenlosen Modellen aus, deren Bedingungen es geprüft hat, und {model} gehört nicht dazu.",
   "accountsOpenCodeNotOn": "Die kostenlosen OpenCode-Modelle sind auf {here} nicht eingeschaltet.",
   "accountsOpenCodeOtherModel": "OpenCode hat diesen Zug auf {model} verschoben, das Infinitary nicht ausführt, deshalb wurde der Zug gestoppt.",
   "accountsOpenCodeStopped": "OpenCode wurde beendet.",

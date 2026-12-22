@@ -334,13 +334,21 @@ However fast the link, the window never passes half of the 32 MiB `behind` limit
 A piece is a quarter of the window, never smaller than `pieceBytes`.
 The heartbeat's own ping is a mark too, and any pong counts as an answer for the heartbeat.
 
-Frames wait in the order they were sent, with one exception, so a click's answer does not wait behind long reads queued before it.
-The sender says what each frame is (`FrameAbout`): a numbered push, a `live` frame, or a `result`.
+Frames wait in the order they were sent, except as the next paragraphs say, so a click's answer does not wait behind long reads or queued pushes before it.
+The sender says what each frame is (`FrameAbout`): a numbered push, a `live` frame, a `result` or a `change-result`.
 A push, a live frame or a result of at most one piece goes ahead of the results longer than one piece at the end of the queue that have not begun; a long result lets at most its own length go ahead of it, so a stream of pushes never keeps it waiting for good.
 A frame already begun ends whole before anything else, frames that go ahead keep their order among themselves, so pushes keep their numbered order, and nothing goes ahead of a frame sent with nothing said of it, such as a welcome or an order.
 A newer whole list (`WHOLE_LISTS`: a card list, or a whole board) replaces each older push it covers that is still waiting and has not begun, as a replay does ("Catching up"): that push goes in its own place as the empty push on `inf:replaced` under its own number, so the device's numbering stays whole.
 Results already come in whatever order the answers finish ("Requests"), and a view takes a push that lands before an older read's answer as newer than it (`src/renderer/src/plugins/reads/executor.ts`; `readCardsAgain`; Settings' device list and allowance snapshot; the phone's `supersede`).
 Waiting for the device to answer for what was sent (`Outbox.whenAnswered`, which the phone's catch-up log times) waits for the frame last in line when it is asked, however frames go ahead of it later, and a frame a newer whole list replaced is answered for as its empty push.
+
+The answer to a request that changes something (`effect: "change"`, sent as `change-result`) also goes ahead of every push, live frame and read's answer that has not begun, since it is what a person waits on to hear their act was taken.
+It never passes an earlier short change's answer, a frame sent with nothing said of it or a frame already begun, and it passes a long answer by no more than that answer's own length.
+The answer to a change of the cards (`inf:cards:*`) is the exception: it goes as a read's answer does, behind queued pushes, since its arrival releases the window's pending card state and an older list must not land after it.
+A read's answer stays behind the pushes queued before it, since a push that landed after it would read as newer than it.
+
+The outbox counts what it wrote to each device by kind of frame as each piece goes out (`Outbox.sent`, a `SentTally`): each push under its channel, and `result`, `live`, `order` or `other` for the rest.
+A cut for being behind says in its problem line what was waiting and what was written so far, largest kinds first, so the cause of a backlog is named instead of inferred.
 
 So a device on a slow link answers every piece while a long catch-up arrives, instead of only once all of it has, and is not cut while it is still receiving.
 Before the outbox, the home's ping waited behind everything it was sending: at 1 KB/s a catch-up over about 30 to 60 KB was cut 60 seconds in and started over.
@@ -365,6 +373,16 @@ Only one order waits in the outbox, so what waits never passes one order and the
 An order may still be larger than half the limit, up to a whole frame: the personal set travels whole in one order (`docs/personal-resources.md`), about 42 MiB of text for a set of 31 MiB.
 So `behind` counts the order waiting in the outbox (`Outbox.waitingOrder`) for at most the half the window leaves it; the home holds that order whole either way, and an answer or push sent behind it is counted in full.
 A computer that stops reading is cut by the heartbeat.
+
+### The card list as what changed
+
+Any change to any card pushes the whole `inf:cards` list, which on a long record is over 2 MB.
+A view whose hello lists `card-deltas` is sent that list once per connection, whole: its first card push, or the newest whole list of a replay.
+Every card push after it goes as `inf:cards:delta` under the push's own number: `after`, the number of the card push it follows, `order`, every card id in the list's order, and `changed`, each card that is new or differs from the one before, compared as the JSON text the view would be sent (`CardsWritten`, `src/core/connection/cardDeltas.ts`).
+The window's link (`HomeLink`) turns each delta back into the whole `inf:cards` list before anything reads it (`CardsHeld`), so no reader of the card list changes.
+A delta that does not follow the push the link holds, or names a card it lacks, drops the connection, which starts again from a whole list, so a hole is mended and never shown.
+A phone and a window from before the change are sent the whole list as before; a computer that runs work is sent no card pushes.
+A whole list the outbox sends replaces the card pushes still waiting, deltas included (`WHOLE_LISTS`), but a delta replaces nothing: each follows the one before it.
 
 ## Where a device dials
 
@@ -408,7 +426,7 @@ The names are open strings: a client ignores one it does not know, and a newer h
 - `src/core/connection/localDoor.test.ts`, "the local door": its folder and files, its key admitting the captain with no device row and two clients at once, its refusals, no pairing on it, an earlier key refused, no pushes kept while nothing is paired, and its clients kept while devices' listeners restart.
 - `src/core/connection/journal.test.ts` and `addresses.test.ts`: the numbering and the listening rule on their own.
 - `src/core/connection/livePushes.test.ts`, "keeps streamed reply pieces and tool events out of the numbering" and "sends the computers' readings outside the numbering, and none to a phone": a returning device replays past a stream that outgrew the journal, a current view reads the stream and the readings live, a view from before the change under the newest number, and a phone none of it.
-- `src/core/connection/outbox.test.ts`: the outbox's pieces, window and marks on their own, the parts it sends a device that reads them, the order frames are written in and the whole lists a newer one replaces, the window over a simulated link, with answers now and then late, after its round trip grows and after a quiet stretch, waiting for the device to answer when frames go ahead or a whole list is replaced, and a check over every sequence of up to four sends, answers, waits and closes that pushes arrive in their numbered order, no frame's pieces are split, and a wait hears the device's answer only once every frame sent before it was read whole and answered for, and before the close; `frameParts.test.ts`: parts joined back into frames, and parts past their length refused; `connection.pacing.test.ts`, "pacing and liveness": a device receiving a long push through a slow link kept on one connection, one that stops reading still cut, and a long push sent in parts to a current device or an older one that lists `frame-parts`, and a short read's answer ahead of a long one that has not begun.
+- `src/core/connection/outbox.test.ts`: the outbox's pieces, window and marks on their own, the parts it sends a device that reads them, the order frames are written in and the whole lists a newer one replaces, the window over a simulated link, with answers now and then late, after its round trip grows and after a quiet stretch, waiting for the device to answer when frames go ahead or a whole list is replaced, and a check over every sequence of up to four sends, answers, waits and closes that pushes arrive in their numbered order, no frame's pieces are split, and a wait hears the device's answer only once every frame sent before it was read whole and answered for, and before the close; `frameParts.test.ts`: parts joined back into frames, and parts past their length refused; `connection.pacing.test.ts`, "pacing and liveness": a device receiving a long push through a slow link kept on one connection, one that stops reading still cut, and a long push sent in parts to a current device or an older one that lists `frame-parts`, a short read's answer ahead of a long one that has not begun, and a card change's answer behind queued card pushes while another change's answer goes ahead of them.
 - `tests/browser/devices-tab-read-overtaken.test.tsx` and `tests/browser/allowance-read-overtaken.test.tsx`: Settings' device list and allowance snapshot keep a push that overtook their read.
 - `src/core/core.connection.test.ts`, "the connection serves the core to paired devices": the real core, two devices, a dropped one caught up exactly, and every no-argument read a view may ask parsed against its own schema after the wire.
 - `src/core/core.contract.test.ts`, "a client that knows only the published contract": `scripts/contract-client.ts`, which reads only `docs/contract.json`, answers a card and reads the feed over the connection, and the version rule's window from both sides (`docs/contract.md`).

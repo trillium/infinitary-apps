@@ -327,6 +327,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/orchestrator/settleOwners.keptMergeReview.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default |
 | `src/core/orchestrator/settleOwners.reviewDraft.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default (Mac slowest case 1.0 s) |
 | `src/core/orchestrator/settleOwners.keptMergeReviewedRepair.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default (Mac whole file 1.5 s of tests) |
+| `src/core/orchestrator/settleOwners.keptMergeBusyTurn.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default (Mac slowest case 1.0 s) |
 | `src/core/orchestrator/starts.automatic.test.ts` | real git for a task Automatic places, at the run's own priority | 5 s default (Mac slowest case 0.6 s) |
 | `src/core/orchestrator/automaticSignInWait.integration.test.ts` | real git reading a stand-in HTTPS host that refuses an anonymous read, at the run's own priority, with Automatic's read limits on the worker's clock (`requestDeadlinesOnLoadClock`); one case holds that clock while the host answers past the read's 5 s limit | 30 s (Mac fastest per case 5.7 s on the held case, which waits out the host's 5.5 s answer; 0.6 s elsewhere) |
 | `src/core/orchestrator/starts.lost.test.ts` | real git in a scratch project for a task placed on a stand-in computer that runs work, at the run's own priority | 5 s default (Mac slowest case 0.4 s) |
@@ -392,6 +393,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/core.wordsAuthority.test.ts` | the whole core: a booted core and the first mate's app tools driven on cited words | 60 s on its boot |
 | `src/core/core.cardPress.test.ts` | the whole core: a card's button pressed on cited words, its version, readback and evidence | 60 s on its boot |
 | `src/core/core.settingsParity.test.ts` | the whole core: git at the run's own priority, the login shell, a kept job's check as a shell command | 60 s on its boot |
+| `src/core/core.settingsParity.forkSwitches.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
 | `src/core/core.projects.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
 | `src/core/core.projectAccountChoices.integration.test.ts` | real project setup and account storage, with disposable local Git repositories | 60 s, including boot |
 | `src/core/core.capture.test.ts` | the whole core, real git, the e2e mock provider's Firstmate and crewmate sessions | 120 s on its boot and on each captain turn |

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import batchesManifest from "../../../resources/runbooks/batches/panel/manifest.json" with {
   type: "json",
 };
-import { appPanelChangeGrant } from "./appPanelsServed";
+import { appPanelChangeGrant, appPanelGates } from "./appPanelsServed";
 
 // Intent: the approved plan's "the Batches panel and the first mate both call" one catalog line,
 // with the panel's manifest granting `project-batch-control` and `project-batch-answer`. An app
@@ -12,6 +12,7 @@ describe("an app panel's change grant", () => {
   const gates = (batchesOn: boolean) => ({
     knowledge: false,
     automation: false,
+    "cursorless-cheatsheet": false,
     ...runbookGatesOf([{ id: "batches", source: "builtin", enabled: batchesOn }]),
   });
 
@@ -24,5 +25,27 @@ describe("an app panel's change grant", () => {
     expect(appPanelChangeGrant(gates(true), "batches-panel", "theme")).toBeNull();
     expect(appPanelChangeGrant(gates(false), "batches-panel", "project-batch-control")).toBeNull();
     expect(appPanelChangeGrant(gates(true), "look", "project-batch-control")).toBeNull();
+  });
+});
+
+// Intent (FORK-907 part cheatsheet-panel): the Cursorless panel is open only while the Cursorless
+// switch and the Cheatsheet panel switch are both on, in every home.
+describe("the Cursorless cheatsheet gate", () => {
+  const open = (hats: boolean, cheatsheet: boolean) =>
+    appPanelGates({
+      scheduler: { rules: () => [] },
+      keptJobs: { list: () => [] },
+      runbooks: { list: () => [] },
+      settings: {
+        getHats: () => ({ enabled: hats }),
+        getCursorlessCheatsheet: () => ({ enabled: cheatsheet }),
+      },
+    })["cursorless-cheatsheet"];
+
+  it("opens on both switches and shuts on either one off", () => {
+    expect(open(true, true)).toBe(true);
+    expect(open(true, false)).toBe(false);
+    expect(open(false, true)).toBe(false);
+    expect(open(false, false)).toBe(false);
   });
 });

@@ -853,6 +853,7 @@ const CONTRACT_DEPENDENCIES: ReadonlyArray<{
       "src/core/core.settings.test.ts",
       "src/core/core.settings.trail.test.ts",
       "src/core/core.settingsParity.test.ts",
+      "src/core/core.settingsParity.forkSwitches.test.ts",
       "src/core/core.wordsAuthority.test.ts",
       "src/core/core.cardPress.test.ts",
       "src/core/core.wiring.test.ts",

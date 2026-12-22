@@ -133,6 +133,7 @@ const COMPUTER_SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
 /** The Cursorless hats row a window reads and saves (`hats-settings.md`). */
 const HATS_SETTINGS = contractChange("hats-settings");
+const CURSORLESS_CHEATSHEET_SWITCH = contractChange("cursorless-cheatsheet-switch");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
 const SECRET_APPROVER_FROM_CONTROLLER = contractChange("secret-approver-from-controller");
@@ -216,6 +217,7 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:secrets:changed",
   // The Cursorless row, whole, after every write there, so this Mac's window draws hats by the first mate's switch.
   "inf:settings:hats",
+  "inf:settings:cursorless-cheatsheet",
   // The captain's panels, drawn here from the first mate's own files.
   "inf:plugins:personal",
   "inf:plugins:db",
@@ -226,6 +228,11 @@ const HATS_CHANNELS: ReadonlySet<string> = new Set([
   "inf:settings:hats:get",
   "inf:settings:hats:set",
 ]);
+
+// The Cheatsheet panel switch beside the hats row (`cursorless-cheatsheet-switch.md`).
+const CHEATSHEET_CHANNELS: ReadonlySet<string> = new Set(
+  ["get", "set"].map((verb) => `inf:settings:cursorless-cheatsheet:${verb}`),
+);
 
 /** A panel being built shows only in a window on the first mate's own computer. */
 function withoutDrafts(payload: unknown): unknown {
@@ -978,6 +985,11 @@ export class ViewBackend {
     // A home without the change has no hats row to read or save, so nothing is sent.
     if (HATS_CHANNELS.has(channel) && !listsChange(this.link.state().homeChanges, HATS_SETTINGS))
       throw new Error(m.viewHatsUpdateThere({ mac: this.homeName() }));
+    if (
+      CHEATSHEET_CHANNELS.has(channel) &&
+      !listsChange(this.link.state().homeChanges, CURSORLESS_CHEATSHEET_SWITCH)
+    )
+      throw new Error(m.viewCheatsheetUpdateThere({ mac: this.homeName() }));
     // A home without the change keeps no trail to read (docs/interaction-trail.md).
     if (
       channel === "inf:trail:records" &&

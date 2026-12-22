@@ -127,6 +127,8 @@ export type SessionHostOptions = {
         secretsCatalog?: SecretsCatalog;
         secrets?: SecretsCommand;
         stops?: boolean;
+        /** Whether its crewmate runs on a model that trains on prompts now (`TaskBrowsersOptions.training`). */
+        trains?: () => boolean;
       },
     ) => { browser?: CrewmateBrowser; shell: TaskShell };
     grantAppTools?: (task: string, appTools: readonly BoundTool[]) => TaskShell;

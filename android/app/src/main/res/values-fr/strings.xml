@@ -410,7 +410,7 @@
     <string name="accountsOpenCodeMissing">OpenCode n’est pas installé sur %1$s. Installez OpenCode 2.5.1 ou plus récent pour exécuter des modèles gratuits qui ne servent pas à l’entraînement.</string>
     <string name="accountsOpenCodeNoModel">OpenCode n’a proposé aucun des modèles gratuits qu’Infinitary exécute.</string>
     <string name="accountsOpenCodeNoReader">OpenCode ne peut pas exécuter un équipier qui lit des données extérieures, car ses outils ne peuvent pas être limités à la lecture.</string>
-    <string name="accountsOpenCodeNotAllowed">Infinitary n’exécute OpenCode que sur des modèles gratuits qui ne servent pas à l’entraînement, et %1$s n’en fait pas partie.</string>
+    <string name="accountsOpenCodeNotAllowed">Infinitary n’exécute OpenCode que sur des modèles gratuits dont il a vérifié les conditions, et %1$s n’en fait pas partie.</string>
     <string name="accountsOpenCodeNotOn">Les modèles gratuits d’OpenCode ne sont pas activés sur %1$s.</string>
     <string name="accountsOpenCodeOtherModel">OpenCode a déplacé ce tour vers %1$s, qu’Infinitary n’exécute pas, donc le tour s’est arrêté.</string>
     <string name="accountsOpenCodeStopped">OpenCode s’est arrêté.</string>
@@ -1468,6 +1468,8 @@
     <string name="commandFocusCardReply">Aller à la réponse de la carte</string>
     <string name="commandFocusCardReplyWords">ajouter, commentaire, remarque</string>
     <string name="commandFocusMainMessage">Aller au message principal</string>
+    <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
+    <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
     <string name="commandHatsTake">Prendre un mot par son chapeau</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">Afficher ou masquer les chapeaux</string>
@@ -1525,6 +1527,8 @@
     <string name="commandPanelBatchesPanelStartNowWords">lot, démarrer, maintenant, tôt, former</string>
     <string name="commandPanelBatchesPanelStop">Arrêter le lot ouvert</string>
     <string name="commandPanelBatchesPanelStopWords">lot, arrêter, fermer, annuler</string>
+    <string name="commandPanelCursorlessOpen">Open cheatsheet</string>
+    <string name="commandPanelCursorlessOpenWords">cheatsheet, cheat, sheet, cursorless, reference, help, spoken</string>
     <string name="commandPanelKnowledgeOpen">Ouvrir Connaissances</string>
     <string name="commandPanelKnowledgeOpenWords">concepts, constats, graphe, appris, éléments, consignes, notes</string>
     <string name="commandPanelNowBoard">Ouvrir le tableau des tâches</string>
@@ -1636,6 +1640,7 @@
         <item quantity="many">%1$s lignes</item>
         <item quantity="other">%1$s lignes</item>
     </plurals>
+    <string name="composerMaybeSent">That message may have arrived. Check the conversation before sending it again.</string>
     <string name="composerPictureTooBig">Cette image est trop volumineuse, elle n’a donc pas été ajoutée. Chaque image peut faire jusqu’à %1$s Mo.</string>
     <string name="composerPicturesBudget">Un message porte jusqu’à %1$s Mo d’images au total.</string>
     <string name="composerReplacesLast">Remplace votre dernier message</string>
@@ -1757,6 +1762,33 @@
     <string name="crewmateWaitsForUpdate">%2$s n’est plus dans aucun niveau des Réglages, et %1$s doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là</string>
     <string name="crewmateWaitsForUpdateByRule">La règle « Utiliser quand » de %2$s ne l’autorise pas maintenant, et %1$s doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là</string>
     <string name="crewmateWorking">En cours…</string>
+    <string name="cursorlessPanelCardBoxActions">Actions in a message box</string>
+    <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
+    <string name="cursorlessPanelCardColors">Colors</string>
+    <string name="cursorlessPanelCardFind">Find</string>
+    <string name="cursorlessPanelCardFindLabel">Find a spoken form on the page</string>
+    <string name="cursorlessPanelCardHatKeys">Hat mode keys</string>
+    <string name="cursorlessPanelCardHatKeysStart">Start hat mode with %1$s on a Mac, or from command search anywhere. The keys under it follow ⌃.</string>
+    <string name="cursorlessPanelCardLegend">Legend</string>
+    <string name="cursorlessPanelCardLegendDestination">A destination: to, before or after</string>
+    <string name="cursorlessPanelCardLegendTarget">A word by its hat, or a scope around it</string>
+    <string name="cursorlessPanelCardMeaning">Meaning</string>
+    <string name="cursorlessPanelCardNoMatch">Nothing on this page matches.</string>
+    <string name="cursorlessPanelCardNote1">Append, indent, fold, rename, hover and git have no meaning on this window, so it refuses them by name.</string>
+    <string name="cursorlessPanelCardNote2">Scout all and snip make are refused here.</string>
+    <string name="cursorlessPanelCardNote3">Code scopes such as function and class find nothing, since this window holds no syntax trees.</string>
+    <string name="cursorlessPanelCardNote4">The window has one selection, so a command that would add another is refused.</string>
+    <string name="cursorlessPanelCardNote5">These are Cursorless\'s own words; a Talon file of your own may speak some of them differently.</string>
+    <string name="cursorlessPanelCardNotes">Notes</string>
+    <string name="cursorlessPanelCardShapes">Shapes</string>
+    <string name="cursorlessPanelCardSpokenForm">Spoken form</string>
+    <string name="cursorlessPanelCardSubtitle">What Cursorless does in Infinitary\'s window</string>
+    <string name="cursorlessPanelCardTitle">Cursorless cheatsheet</string>
+    <plurals name="cursorlessPanelCount">
+        <item quantity="one">%1$s action</item>
+        <item quantity="other">%1$s actions</item>
+    </plurals>
+    <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
     <string name="devicesAbilityCardControlOff">Infinitary ouvert là-bas n\'affiche plus votre second. Il continue à prendre du travail.</string>
     <string name="devicesAbilityCardControlOffTitle">Empêcher %1$s de contrôler votre second ?</string>
     <string name="devicesAbilityCardControlOn">Infinitary ouvert là-bas affiche de nouveau votre second et ses cartes, sans nouveau lien.</string>
@@ -3225,6 +3257,7 @@
     <string name="panelChangeFirstmateModel">Le modèle du second</string>
     <string name="panelChangeFont">Polices</string>
     <string name="panelChangeHats">Réglages des chapeaux Cursorless</string>
+    <string name="panelChangeHatsLineHeight">Line height for hats</string>
     <string name="panelChangeHomeMoveCancel">Annuler un déplacement du registre</string>
     <string name="panelChangeHomeOnly">%1$s reste sur l’ordinateur où tourne votre second. Modifiez-le dans la fenêtre d’Infinitary sur cet ordinateur. Rien n’a été modifié.</string>
     <string name="panelChangeInboxLink">Lier une boîte de réception</string>
@@ -6220,11 +6253,15 @@
     <string name="settingsKeyboardClashMovesKeeps">%1$s. L’enregistrement le déplace ici, et « %2$s » garde ses autres raccourcis.</string>
     <string name="settingsKeyboardClashMovesNoKey">%1$s. L’enregistrement le déplace ici, et « %2$s » n’aura plus de raccourci.</string>
     <string name="settingsKeyboardCursorless">Cursorless</string>
+    <string name="settingsKeyboardCursorlessCheatsheet">Cheatsheet panel</string>
+    <string name="settingsKeyboardCursorlessCheatsheetDescription">Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.</string>
     <string name="settingsKeyboardCursorlessColors">Couleurs des chapeaux</string>
     <string name="settingsKeyboardCursorlessColorsDescription">Les couleurs qu’un chapeau peut avoir. Moins de couleurs, c’est moins de chapeaux à l’écran.</string>
     <string name="settingsKeyboardCursorlessDescription">Pose un chapeau coloré sur les mots que la fenêtre affiche et désigne un mot par son chapeau. Ses commandes sont %2$s et %1$s.</string>
     <string name="settingsKeyboardCursorlessHeight">Hauteur des chapeaux</string>
     <string name="settingsKeyboardCursorlessHeightDescription">De combien les chapeaux s’élèvent au-dessus de leurs lettres, en pourcentage de la taille du texte.</string>
+    <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
+    <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
     <string name="settingsKeyboardCursorlessShapes">Formes des chapeaux</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Chaque forme ajoute un chapeau par couleur. La forme simple est toujours active.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Afficher les chapeaux au démarrage</string>
@@ -8310,6 +8347,7 @@
     <string name="updateWindowsShutdownTimeout">Infinitary a mis plus de cinq minutes à se fermer ; la mise à jour s’est donc arrêtée et rien n’a été installé.</string>
     <string name="viewBrowserAddressUpdateThere">Mettez Infinitary à jour sur %1$s avant de saisir une adresse ici.</string>
     <string name="viewBrowserHttpUpdateThere">Mettez Infinitary à jour sur %1$s avant d’ouvrir un site en http ici.</string>
+    <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">Cet ordinateur peut de nouveau contrôler votre second sur %1$s.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Mettez Infinitary à jour sur %1$s avant de choisir ce qu’un ordinateur peut faire quand vous l’ajoutez.</string>
     <string name="viewFromHomeOnly">Ceci ne se trouve que dans les Réglages de %1$s. Choisissez-le là-bas sur cette carte.</string>

@@ -180,6 +180,11 @@ function subscribe(listener: () => void): () => void {
   };
 }
 
+/** Calls `listener` after each change to the row or hat mode; returns the stop function. */
+export function onHatsChange(listener: () => void): () => void {
+  return subscribe(listener);
+}
+
 export function useHats(): HatsView {
   return useSyncExternalStore(subscribe, hatsView, hatsView);
 }

@@ -19,6 +19,7 @@ import {
 import type { CredentialHealth, RenewalOutcome } from "../accounts/credentialHealth";
 import { hostEnv } from "../hostEnv";
 import { resolveOpencodeExecutable } from "./opencodeExecutable";
+import { trainsOnPrompts } from "./opencodeModels";
 import { checkOpenCodeProgram } from "./opencodeProgramCheck";
 import type { OpenCodeProgram } from "./opencodeSession";
 
@@ -65,9 +66,14 @@ export class OpenCodeAuthBackend implements AccountBackend {
       env: this.deps.env ?? hostEnv,
       ...(this.deps.clientVersion ? { clientVersion: this.deps.clientVersion } : {}),
     });
+    // A build from before the project gate reads only `models` and runs
+    // what it lists anywhere, so a model that trains goes in `training`,
+    // which that build never reads, even on a data folder both open.
+    const models = checked.allowed.filter((model) => !trainsOnPrompts(opencodeModel(model)));
+    const training = checked.allowed.filter((model) => trainsOnPrompts(opencodeModel(model)));
     writeFileSync(
       join(request.dir, OPENCODE_OFFERED_FILE),
-      `${JSON.stringify({ version: checked.version, models: checked.allowed }, null, 2)}\n`,
+      `${JSON.stringify({ version: checked.version, models, training }, null, 2)}\n`,
       { mode: 0o600 },
     );
   }
@@ -109,13 +115,14 @@ export class OpenCodeAuthBackend implements AccountBackend {
   }
 }
 
+/** The models turning it on found, those that train on prompts included. */
 export function readOffered(dir: string): { id: string; name: string }[] | undefined {
   try {
     const parsed = JSON.parse(readFileSync(join(dir, OPENCODE_OFFERED_FILE), "utf8")) as unknown;
     if (!parsed || typeof parsed !== "object" || !("models" in parsed)) return undefined;
-    const models = (parsed as { models: unknown }).models;
+    const { models, training } = parsed as { models: unknown; training?: unknown };
     if (!Array.isArray(models)) return undefined;
-    const rows = models.flatMap((row) => {
+    const rows = [...models, ...(Array.isArray(training) ? training : [])].flatMap((row) => {
       if (!row || typeof row !== "object" || !("id" in row)) return [];
       const id = (row as { id: unknown }).id;
       const name = (row as { name?: unknown }).name;
@@ -125,4 +132,8 @@ export function readOffered(dir: string): { id: string; name: string }[] | undef
   } catch {
     return undefined;
   }
+}
+
+function opencodeModel(model: { id: string }): { provider: string; id: string } {
+  return { provider: OPENCODE_FREE_PROVIDER_ID, id: model.id };
 }

@@ -11,7 +11,7 @@ source:
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
   "#opencodes-free-models":
-    "dc916cb924607432"
+    "2d30ec283b7d775d"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -152,8 +152,12 @@ La asignación de la cuenta activa se lee cada cinco minutos mientras tu tripula
 Los modelos gratuitos de OpenCode no necesitan inicio de sesión.
 Infinitary ejecuta el programa OpenCode que instalaste, versión 2.5.1 o posterior, y no lo incluye ni lo descarga.
 En **Agregar cuenta**, elige **OpenCode free models**.
-Tus tripulantes pueden entonces trabajar con los modelos gratuitos cuyos proveedores no entrenan con tus mensajes.
-Esos modelos empiezan en Simple.
+Tus tripulantes pueden entonces trabajar con los modelos gratuitos de OpenCode, que empiezan en Simple.
+En cualquier proyecto usan los modelos gratuitos cuyos proveedores no entrenan con tus mensajes.
+Big Pickle, Flint 1.1 Free e Iceman Free pueden usar tus mensajes para mejorar sus modelos, así que solo toman trabajo en un proyecto público que GitHub o GitLab registra con licencia MIT.
+Nunca acceden a tus integraciones, como Gmail, y solo usan un sitio en el que el navegador de la tripulación mantiene la sesión iniciada cuando lo permites con un clic.
+El trabajo que ya leyó de tu cuenta de Google a través de la integración de Google de Infinitary, de notas de Infinitary Inbox o de un servidor MCP en una dirección web nunca pasa a ellos.
+Para mantenerlos también fuera de ese trabajo, sácalos de Simple en el tablero **Modelos**.
 Tu primer oficial no se sienta en ellos.
 Sin OpenCode instalado, el chip aparece en gris y el enlace junto a él abre [la página de instalación de OpenCode](https://opencode.ai/download).
 Una computadora que hace trabajo puede usar el programa OpenCode instalado allí, después de actualizar ambas computadoras.

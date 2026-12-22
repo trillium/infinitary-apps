@@ -855,18 +855,6 @@ export async function startApp(
       });
       app.once("will-quit", () => policy.stop());
       // This app as a view of another first mate is a window on another computer.
-      const homeCopyOption = () => {
-        const homeCopy = homeCopyFor({
-          env: process.env,
-          packaged: app.isPackaged,
-          updatesOff: host.app.updatesOff === true,
-          platform: hostPlatform(),
-          executable: process.execPath,
-          dataDir,
-          quit: () => app.quit(),
-        });
-        return homeCopy ? { homeCopy } : {};
-      };
       const remoteAccessDisabled = () =>
         !remoteAllowed(policy.current().effective, "computer-windows");
       if (move) {
@@ -1391,7 +1379,20 @@ export async function startApp(
         }),
         // A fork build follows its home from the home's own copy; never beside a run,
         // whose bundle the run itself is started from (AGENTS.md, scripts/app-switch.sh).
-        ...(!besideRun ? homeCopyOption() : {}),
+        ...(() => {
+          const homeCopy = besideRun
+            ? undefined
+            : homeCopyFor({
+                env: process.env,
+                packaged: app.isPackaged,
+                updatesOff: host.app.updatesOff === true,
+                platform: hostPlatform(),
+                executable: process.execPath,
+                dataDir,
+                quit: () => app.quit(),
+              });
+          return homeCopy ? { homeCopy } : {};
+        })(),
       });
       if (besideRun && starter)
         void moveLoginToCommand(starter, host.presence, commandStart ?? Promise.resolve(true));

@@ -201,4 +201,13 @@ describe("a fork build following its home's own copy", () => {
     });
     expect(r.fetch).toHaveBeenCalledTimes(1);
   });
+
+  it("keeps the unpacked copy for the swap when quitting unfollows the view", async () => {
+    const r = route();
+    await r.checker.follow?.(HOME_VERSION);
+    await r.checker.installFollowed?.(HOME_VERSION, () => true);
+    // Quitting disposes the view, which unfollows, before the detached swap runs.
+    r.checker.unfollow?.();
+    expect(existsSync(r.swaps[0]?.staged as string)).toBe(true);
+  });
 });

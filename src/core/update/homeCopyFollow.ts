@@ -79,6 +79,9 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
   const root = join(options.dataDir, FOLDER);
   let followed: { version: string; staged: string } | undefined;
   let busy = false;
+  // The version whose swap has started: quitting disposes the view, which unfollows, and the
+  // detached swap still needs that version's unpacked copy.
+  let swapping: string | undefined;
   let fetching: AbortController | undefined;
 
   const follow = async (version: string): Promise<AppFollowResult> => {
@@ -189,6 +192,7 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
         // Written before the app quits, so a swap that did not take is known when it opens again.
         mkdirSync(join(root, TRIED), { recursive: true });
         writeFileSync(join(root, TRIED, safe(version)), "");
+        swapping = version;
         options.swap({ bundle, staged: wanted.staged, previous });
       } catch {
         options.saving.release();
@@ -208,7 +212,7 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
     unfollow: () => {
       fetching?.abort();
       followed = undefined;
-      if (!busy) clearCopies(root);
+      if (!busy) clearCopies(root, swapping && safe(swapping));
       base.unfollow?.();
     },
   };

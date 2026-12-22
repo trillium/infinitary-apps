@@ -5926,6 +5926,8 @@ settingsDecisionsAnswerEventMatch
 settingsDecisionsAnswerEventUnrelated		
 settingsDecisionsAnswerJobInside		
 settingsDecisionsAnswerJobOutside		
+settingsDecisionsAnswerNoteFinished		
+settingsDecisionsAnswerNoteUnfinished		
 settingsDecisionsAnswerOpeningSays		
 settingsDecisionsAnswerOpeningUnsaid		
 settingsDecisionsAnswerOpeningUnsure		

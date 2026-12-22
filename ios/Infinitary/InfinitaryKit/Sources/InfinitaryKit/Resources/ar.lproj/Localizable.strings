@@ -5707,6 +5707,8 @@
 "settingsDecisionsAnswerEventUnrelated" = "لا علاقة له بوضوح";
 "settingsDecisionsAnswerJobInside" = "ضمن العمل المسموح به";
 "settingsDecisionsAnswerJobOutside" = "خارج العمل المسموح به";
+"settingsDecisionsAnswerNoteFinished" = "nothing left to do";
+"settingsDecisionsAnswerNoteUnfinished" = "work still to do";
 "settingsDecisionsAnswerOpeningSays" = "البداية تقول ما تعنيه";
 "settingsDecisionsAnswerOpeningUnsaid" = "البداية لا تقول ما تعنيه";
 "settingsDecisionsAnswerOpeningUnsure" = "البداية: تعذّر الحكم";

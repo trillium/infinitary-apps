@@ -5932,6 +5932,8 @@ public enum PhoneMessages {
     public static func `settingsDecisionsAnswerEventUnrelated`() -> String { PhoneWords.format("settingsDecisionsAnswerEventUnrelated", []) }
     public static func `settingsDecisionsAnswerJobInside`() -> String { PhoneWords.format("settingsDecisionsAnswerJobInside", []) }
     public static func `settingsDecisionsAnswerJobOutside`() -> String { PhoneWords.format("settingsDecisionsAnswerJobOutside", []) }
+    public static func `settingsDecisionsAnswerNoteFinished`() -> String { PhoneWords.format("settingsDecisionsAnswerNoteFinished", []) }
+    public static func `settingsDecisionsAnswerNoteUnfinished`() -> String { PhoneWords.format("settingsDecisionsAnswerNoteUnfinished", []) }
     public static func `settingsDecisionsAnswerOpeningSays`() -> String { PhoneWords.format("settingsDecisionsAnswerOpeningSays", []) }
     public static func `settingsDecisionsAnswerOpeningUnsaid`() -> String { PhoneWords.format("settingsDecisionsAnswerOpeningUnsaid", []) }
     public static func `settingsDecisionsAnswerOpeningUnsure`() -> String { PhoneWords.format("settingsDecisionsAnswerOpeningUnsure", []) }
@@ -15345,6 +15347,8 @@ extension PhoneWords {
         "settingsDecisionsAnswerEventUnrelated": [],
         "settingsDecisionsAnswerJobInside": [],
         "settingsDecisionsAnswerJobOutside": [],
+        "settingsDecisionsAnswerNoteFinished": [],
+        "settingsDecisionsAnswerNoteUnfinished": [],
         "settingsDecisionsAnswerOpeningSays": [],
         "settingsDecisionsAnswerOpeningUnsaid": [],
         "settingsDecisionsAnswerOpeningUnsure": [],

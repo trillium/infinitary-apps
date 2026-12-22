@@ -5932,6 +5932,8 @@ object PhoneMessages {
     fun `settingsDecisionsAnswerEventUnrelated`(): String = PhoneWords.format("settingsDecisionsAnswerEventUnrelated", listOf())
     fun `settingsDecisionsAnswerJobInside`(): String = PhoneWords.format("settingsDecisionsAnswerJobInside", listOf())
     fun `settingsDecisionsAnswerJobOutside`(): String = PhoneWords.format("settingsDecisionsAnswerJobOutside", listOf())
+    fun `settingsDecisionsAnswerNoteFinished`(): String = PhoneWords.format("settingsDecisionsAnswerNoteFinished", listOf())
+    fun `settingsDecisionsAnswerNoteUnfinished`(): String = PhoneWords.format("settingsDecisionsAnswerNoteUnfinished", listOf())
     fun `settingsDecisionsAnswerOpeningSays`(): String = PhoneWords.format("settingsDecisionsAnswerOpeningSays", listOf())
     fun `settingsDecisionsAnswerOpeningUnsaid`(): String = PhoneWords.format("settingsDecisionsAnswerOpeningUnsaid", listOf())
     fun `settingsDecisionsAnswerOpeningUnsure`(): String = PhoneWords.format("settingsDecisionsAnswerOpeningUnsure", listOf())

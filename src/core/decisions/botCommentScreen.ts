@@ -44,6 +44,7 @@ export type BotComment = {
 
 const LIMIT = 10_000;
 const TAIL = 2_500;
+// i18n-exempt: marks the cut in text served to the decision model
 const MIDDLE = "\n[... middle left out ...]\n";
 
 /**

@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main a5f3b9c006)
 - Commits: none yet
 - Upstream change: none
-- Present in the tree: `.github/workflows/ci.yml` `tests/unit-repeats-workflow.test.ts` `release-notes/changes/ci-pull-request-only.json`
+- Present in the tree: `.github/workflows/ci.yml` `tests/unit-repeats-workflow.test.ts` `scripts/checks-mode.ts` `docs/testing.md` `release-notes/changes/ci-pull-request-only.json`
 
 ## What
 
@@ -21,8 +21,10 @@ The edit is one clause on five upstream `if:` lines (`code-checks`, `reached-tes
 
 With the variable on, a push skips `code-checks`, so `cancel-journeys` never cancels a branch's journeys and `hold-for-journeys` no longer waits on the push's code checks; the pull request's run holds those.
 
+Two more fork lines no test guards: the `PULL_REQUEST_CHECKS` string in `scripts/checks-mode.ts`, which names "Pull request · Code checks (Linux)" beside the push's check, and the two lines in `docs/testing.md`'s "What a task branch requests" that begin "With `CI_PULL_REQUEST_ONLY` on", one after the `cancel-journeys` sentence and one after the `hold-for-journeys` sentence. A merge of upstream that takes its version of either file must put them back.
+
 A branch read before its pull request opens shows the push run's skipped jobs, which the host reads as finished and not blocking.
 
 ## Where it lives
 
-.github/workflows/ci.yml, docs/testing.md ("A pushed branch")
+.github/workflows/ci.yml, scripts/checks-mode.ts (`PULL_REQUEST_CHECKS`), docs/testing.md ("A pushed branch" and "What a task branch requests")

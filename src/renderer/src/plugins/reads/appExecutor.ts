@@ -1,6 +1,6 @@
+import type { SpokenFormsAnswer } from "@shared/cursorlessWords";
 import { computerPresenceOf } from "@shared/devices";
 import type { FeedLine } from "@shared/feed";
-import type { SpokenFormsAnswer } from "@shared/cursorlessWords";
 import { currentLanguage } from "@shared/i18n/current";
 import { wordedLine } from "@shared/i18n/said";
 import { wordedActivity, wordedCardEndings } from "@shared/i18n/wordedActivity";

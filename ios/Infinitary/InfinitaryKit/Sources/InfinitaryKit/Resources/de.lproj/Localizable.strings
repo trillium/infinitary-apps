@@ -1176,6 +1176,8 @@
 "commandFocusCardReply" = "Zur Antwort der Karte gehen";
 "commandFocusCardReplyWords" = "ergänzen, hinzufügen, Kommentar, kommentieren";
 "commandFocusMainMessage" = "Zur Hauptnachricht gehen";
+"commandHatsLineHeight" = "Turn line height for hats on or off";
+"commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
 "commandHatsTake" = "Wort über seinen Hut nehmen";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "Hüte zeigen oder verbergen";
@@ -2740,6 +2742,7 @@
 "panelChangeFirstmateModel" = "Modell des Ersten Offiziers";
 "panelChangeFont" = "Schriften";
 "panelChangeHats" = "Einstellungen der Cursorless-Hüte";
+"panelChangeHatsLineHeight" = "Line height for hats";
 "panelChangeHomeMoveCancel" = "Umzug der Aufzeichnung abbrechen";
 "panelChangeHomeOnly" = "%1$@ gehört zu dem Computer, auf dem dein erster Offizier läuft. Ändere es dort im Fenster von Infinitary. Nichts wurde geändert.";
 "panelChangeInboxLink" = "Postfach verknüpfen";
@@ -5258,6 +5261,8 @@
 "settingsKeyboardCursorlessDescription" = "Setzt einen farbigen Hut über die Wörter im Fenster, damit du ein Wort über seinen Hut nennen kannst. Seine Befehle sind %2$@ und %1$@.";
 "settingsKeyboardCursorlessHeight" = "Huthöhe";
 "settingsKeyboardCursorlessHeightDescription" = "Wie weit die Hüte über ihren Buchstaben schweben, in Prozent der Textgröße.";
+"settingsKeyboardCursorlessLineHeight" = "Line height for hats";
+"settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
 "settingsKeyboardCursorlessShapes" = "Hutformen";
 "settingsKeyboardCursorlessShapesDescription" = "Jede Form fügt pro Farbe einen weiteren Hut hinzu. Die schlichte Form ist immer an.";
 "settingsKeyboardCursorlessShowOnStart" = "Hüte beim Start zeigen";

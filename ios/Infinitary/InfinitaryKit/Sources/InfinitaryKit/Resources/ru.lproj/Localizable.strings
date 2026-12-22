@@ -1176,6 +1176,8 @@
 "commandFocusCardReply" = "Перейти к ответу в карточке";
 "commandFocusCardReplyWords" = "что добавить, комментарий";
 "commandFocusMainMessage" = "Перейти к главному сообщению";
+"commandHatsLineHeight" = "Turn line height for hats on or off";
+"commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
 "commandHatsTake" = "Взять слово по его шляпе";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "Показать или скрыть шляпы";
@@ -2740,6 +2742,7 @@
 "panelChangeFirstmateModel" = "Модель старпома";
 "panelChangeFont" = "Шрифты";
 "panelChangeHats" = "Настройки шляп Cursorless";
+"panelChangeHatsLineHeight" = "Line height for hats";
 "panelChangeHomeMoveCancel" = "Отменить перенос журнала";
 "panelChangeHomeOnly" = "%1$@ относится к компьютеру, на котором работает ваш старпом. Измените это в окне Infinitary на нём. Ничего не изменено.";
 "panelChangeInboxLink" = "Создать ссылку на команду Infinitary";
@@ -5258,6 +5261,8 @@
 "settingsKeyboardCursorlessDescription" = "Ставит цветную шляпу над словами в окне и называет слово по его шляпе. Его команды: %2$@ и %1$@.";
 "settingsKeyboardCursorlessHeight" = "Высота шляп";
 "settingsKeyboardCursorlessHeightDescription" = "Насколько шляпы приподняты над буквами, в процентах от размера текста.";
+"settingsKeyboardCursorlessLineHeight" = "Line height for hats";
+"settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
 "settingsKeyboardCursorlessShapes" = "Формы шляп";
 "settingsKeyboardCursorlessShapesDescription" = "Каждая форма добавляет ещё одну шляпу на цвет. Простая форма включена всегда.";
 "settingsKeyboardCursorlessShowOnStart" = "Показывать шляпы при запуске";

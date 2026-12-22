@@ -1352,6 +1352,8 @@
     <string name="commandFocusCardReply">前往卡片的回复框</string>
     <string name="commandFocusCardReplyWords">补充, 评论, 回复</string>
     <string name="commandFocusMainMessage">前往主消息框</string>
+    <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
+    <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
     <string name="commandHatsTake">通过帽子选取单词</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">显示或隐藏帽子</string>
@@ -3055,6 +3057,7 @@
     <string name="panelChangeFirstmateModel">大副的模型</string>
     <string name="panelChangeFont">字体</string>
     <string name="panelChangeHats">Cursorless 帽子设置</string>
+    <string name="panelChangeHatsLineHeight">Line height for hats</string>
     <string name="panelChangeHomeMoveCancel">取消记录的迁移</string>
     <string name="panelChangeHomeOnly">%1$s属于运行大副的那台电脑。请在那台电脑的 Infinitary 窗口中更改。没有任何更改。</string>
     <string name="panelChangeInboxLink">关联收件箱</string>
@@ -5865,6 +5868,8 @@
     <string name="settingsKeyboardCursorlessDescription">在窗口显示的单词上戴一顶彩色帽子，并通过帽子称呼单词。相关命令是 %2$s 和 %1$s。</string>
     <string name="settingsKeyboardCursorlessHeight">帽子高度</string>
     <string name="settingsKeyboardCursorlessHeightDescription">帽子高出字母多少，以文字大小的百分比计。</string>
+    <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
+    <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
     <string name="settingsKeyboardCursorlessShapes">帽子形状</string>
     <string name="settingsKeyboardCursorlessShapesDescription">每种形状为每种颜色多增加一顶帽子。普通形状始终开启。</string>
     <string name="settingsKeyboardCursorlessShowOnStart">启动时显示帽子</string>

@@ -109,6 +109,7 @@ export const PANEL_CHANGES = {
     "ruling",
     "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless",
   ],
+  "hats-line-height": true,
   "firstmate-model": true,
   "firstmate-account": true,
   "crew-slots": true,

@@ -1176,6 +1176,8 @@
 "commandFocusCardReply" = "카드 답장으로 이동";
 "commandFocusCardReplyWords" = "추가할 말, 댓글, 답장";
 "commandFocusMainMessage" = "메인 메시지 칸으로 이동";
+"commandHatsLineHeight" = "Turn line height for hats on or off";
+"commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
 "commandHatsTake" = "모자로 단어 선택";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "모자 표시 또는 숨기기";
@@ -2740,6 +2742,7 @@
 "panelChangeFirstmateModel" = "일등항해사의 모델";
 "panelChangeFont" = "글꼴";
 "panelChangeHats" = "Cursorless 모자 설정";
+"panelChangeHatsLineHeight" = "Line height for hats";
 "panelChangeHomeMoveCancel" = "기록 이동 취소";
 "panelChangeHomeOnly" = "%1$@은(는) 일등항해사가 실행되는 컴퓨터에 속해요. 그 컴퓨터의 Infinitary 창에서 바꿔 주세요. 아무것도 바뀌지 않았어요.";
 "panelChangeInboxLink" = "받은편지함 연결";
@@ -5258,6 +5261,8 @@
 "settingsKeyboardCursorlessDescription" = "창에 보이는 단어 위에 색깔 모자를 씌워 모자로 단어를 부를 수 있게 합니다. 명령은 %2$@과 %1$@입니다.";
 "settingsKeyboardCursorlessHeight" = "모자 높이";
 "settingsKeyboardCursorlessHeightDescription" = "모자가 글자 위로 얼마나 떠오르는지 글자 크기의 퍼센트로 정합니다.";
+"settingsKeyboardCursorlessLineHeight" = "Line height for hats";
+"settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
 "settingsKeyboardCursorlessShapes" = "모자 모양";
 "settingsKeyboardCursorlessShapesDescription" = "모양을 더하면 색마다 모자가 늘어납니다. 기본 모양은 항상 켜져 있습니다.";
 "settingsKeyboardCursorlessShowOnStart" = "시작할 때 모자 표시";

@@ -1642,6 +1642,8 @@
     <string name="commandFocusCardReply">الانتقال إلى رد البطاقة</string>
     <string name="commandFocusCardReplyWords">إضافة, تعليق, رد</string>
     <string name="commandFocusMainMessage">الانتقال إلى الرسالة الرئيسية</string>
+    <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
+    <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
     <string name="commandHatsTake">اختيار كلمة بقبعتها</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">إظهار القبعات أو إخفاؤها</string>
@@ -3570,6 +3572,7 @@
     <string name="panelChangeFirstmateModel">نموذج نائب القبطان</string>
     <string name="panelChangeFont">الخطوط</string>
     <string name="panelChangeHats">إعدادات قبعات Cursorless</string>
+    <string name="panelChangeHatsLineHeight">Line height for hats</string>
     <string name="panelChangeHomeMoveCancel">إلغاء نقل السجل</string>
     <string name="panelChangeHomeOnly">%1$s يبقى على الحاسوب الذي يعمل عليه نائب القبطان. غيّره في نافذة Infinitary هناك. لم يتغير شيء.</string>
     <string name="panelChangeInboxLink">ربط صندوق وارد</string>
@@ -6860,6 +6863,8 @@
     <string name="settingsKeyboardCursorlessDescription">يضع قبعة ملونة فوق كلمات النافذة ويسمّي الكلمة بقبعتها. أوامرها هي %2$s و%1$s.</string>
     <string name="settingsKeyboardCursorlessHeight">ارتفاع القبعة</string>
     <string name="settingsKeyboardCursorlessHeightDescription">مقدار ارتفاع القبعات فوق حروفها، بالنسبة المئوية من حجم النص.</string>
+    <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
+    <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
     <string name="settingsKeyboardCursorlessShapes">أشكال القبعات</string>
     <string name="settingsKeyboardCursorlessShapesDescription">يضيف كل شكل قبعة أخرى لكل لون. الشكل العادي مفعّل دائمًا.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">إظهار القبعات عند البدء</string>

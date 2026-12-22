@@ -1233,6 +1233,8 @@ commandFocusCardBody
 commandFocusCardReply		
 commandFocusCardReplyWords		
 commandFocusMainMessage		
+commandHatsLineHeight		
+commandHatsLineHeightWords		
 commandHatsTake		
 commandHatsTakeWords		
 commandHatsToggle		
@@ -2843,6 +2845,7 @@ panelChangeFirstmateAccount
 panelChangeFirstmateModel		
 panelChangeFont		
 panelChangeHats		
+panelChangeHatsLineHeight		
 panelChangeHomeMoveCancel		
 panelChangeHomeOnly	setting	
 panelChangeInboxLink		
@@ -5458,6 +5461,8 @@ settingsKeyboardCursorlessColorsDescription
 settingsKeyboardCursorlessDescription	take,toggle	
 settingsKeyboardCursorlessHeight		
 settingsKeyboardCursorlessHeightDescription		
+settingsKeyboardCursorlessLineHeight		
+settingsKeyboardCursorlessLineHeightDescription		
 settingsKeyboardCursorlessShapes		
 settingsKeyboardCursorlessShapesDescription		
 settingsKeyboardCursorlessShowOnStart		

@@ -1410,6 +1410,8 @@
     <string name="commandFocusCardReply">Go to the card\'s reply</string>
     <string name="commandFocusCardReplyWords">anything to add, comment</string>
     <string name="commandFocusMainMessage">Go to the main message</string>
+    <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
+    <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
     <string name="commandHatsTake">Take a word by its hat</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">Show or hide hats</string>
@@ -3158,6 +3160,7 @@
     <string name="panelChangeFirstmateModel">The first mate\'s model</string>
     <string name="panelChangeFont">Fonts</string>
     <string name="panelChangeHats">Cursorless hats settings</string>
+    <string name="panelChangeHatsLineHeight">Line height for hats</string>
     <string name="panelChangeHomeMoveCancel">Cancel a move of the record</string>
     <string name="panelChangeHomeOnly">%1$s stays with the computer your first mate runs on. Change it in Infinitary\'s window there. Nothing was changed.</string>
     <string name="panelChangeInboxLink">Link an inbox</string>
@@ -6064,6 +6067,8 @@
     <string name="settingsKeyboardCursorlessDescription">Put a colored hat over the words the window shows, and name a word by its hat. Its commands are %2$s and %1$s.</string>
     <string name="settingsKeyboardCursorlessHeight">Hat height</string>
     <string name="settingsKeyboardCursorlessHeightDescription">How far the hats rise above their letters, in percent of the text size.</string>
+    <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
+    <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
     <string name="settingsKeyboardCursorlessShapes">Hat shapes</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Each shape adds another hat per color. The plain shape is always on.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Show hats at start</string>

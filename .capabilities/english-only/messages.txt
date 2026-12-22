@@ -77,6 +77,8 @@ commandCrewGroupingToggle
 commandCrewGroupingToggleWords
 commandDevicesUpdateNow
 commandDevicesUpdateNowWords
+commandHatsLineHeight
+commandHatsLineHeightWords
 commandPanelCursorlessOpen
 commandPanelCursorlessOpenWords
 commandPanelsGoTo
@@ -159,6 +161,7 @@ nowPanelRowSnoozedUntil
 panelChangeAccountUseWhen
 panelChangeBuildContents
 panelChangeCrewSimpleOnly
+panelChangeHatsLineHeight
 panelChangeModelUseWhen
 panelChangeTaskKeyNames
 phoneModelSharedListHeld
@@ -325,6 +328,8 @@ settingsIntegrationsCommandCrew
 settingsIntegrationsCommandCrewNote
 settingsKeyboardCursorlessCheatsheet
 settingsKeyboardCursorlessCheatsheetDescription
+settingsKeyboardCursorlessLineHeight
+settingsKeyboardCursorlessLineHeightDescription
 settingsLevelsCrewActionsHint
 settingsLevelsCrewActionsLeftOut
 settingsLevelsSimpleOnly

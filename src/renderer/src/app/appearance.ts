@@ -81,6 +81,11 @@ export type AppearanceSlice = {
    * (docs/composer.md, "The conversation").
    */
   sendOpensConversation: boolean;
+  /**
+   * Whether the window spaces its lines apart while Cursorless hats show
+   * (docs/hats.md, "Line height for hats").
+   */
+  hatsLineHeight: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /**
@@ -135,6 +140,7 @@ export type AppearanceSlice = {
   setChoiceLeavesAtOnce: (on: boolean) => void;
   setBuildContents: (on: boolean) => void;
   setSendOpensConversation: (on: boolean) => void;
+  setHatsLineHeight: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
@@ -171,6 +177,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     choiceLeavesAtOnce: appearance.choiceLeavesAtOnce ?? true,
     buildContents: appearance.buildContents ?? true,
     sendOpensConversation: appearance.sendOpensConversation ?? true,
+    hatsLineHeight: appearance.hatsLineHeight ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
@@ -268,6 +275,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         choiceLeavesAtOnce: s.choiceLeavesAtOnce,
         buildContents: s.buildContents,
         sendOpensConversation: s.sendOpensConversation,
+        hatsLineHeight: s.hatsLineHeight,
         taskKeyNames: s.taskKeyNames,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
@@ -303,6 +311,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     choiceLeavesAtOnce: true,
     buildContents: true,
     sendOpensConversation: true,
+    hatsLineHeight: true,
     taskKeyNames: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
@@ -414,6 +423,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setSendOpensConversation: (sendOpensConversation) => {
       set({ sendOpensConversation });
       saveAppearance("sendOpensConversation", { sendOpensConversation });
+    },
+    setHatsLineHeight: (hatsLineHeight) => {
+      set({ hatsLineHeight });
+      saveAppearance("hatsLineHeight", { hatsLineHeight });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

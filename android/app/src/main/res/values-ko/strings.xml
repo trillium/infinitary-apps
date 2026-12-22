@@ -1352,6 +1352,8 @@
     <string name="commandFocusCardReply">카드 답장으로 이동</string>
     <string name="commandFocusCardReplyWords">추가할 말, 댓글, 답장</string>
     <string name="commandFocusMainMessage">메인 메시지 칸으로 이동</string>
+    <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
+    <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
     <string name="commandHatsTake">모자로 단어 선택</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">모자 표시 또는 숨기기</string>
@@ -3055,6 +3057,7 @@
     <string name="panelChangeFirstmateModel">일등항해사의 모델</string>
     <string name="panelChangeFont">글꼴</string>
     <string name="panelChangeHats">Cursorless 모자 설정</string>
+    <string name="panelChangeHatsLineHeight">Line height for hats</string>
     <string name="panelChangeHomeMoveCancel">기록 이동 취소</string>
     <string name="panelChangeHomeOnly">%1$s은(는) 일등항해사가 실행되는 컴퓨터에 속해요. 그 컴퓨터의 Infinitary 창에서 바꿔 주세요. 아무것도 바뀌지 않았어요.</string>
     <string name="panelChangeInboxLink">받은편지함 연결</string>
@@ -5865,6 +5868,8 @@
     <string name="settingsKeyboardCursorlessDescription">창에 보이는 단어 위에 색깔 모자를 씌워 모자로 단어를 부를 수 있게 합니다. 명령은 %2$s과 %1$s입니다.</string>
     <string name="settingsKeyboardCursorlessHeight">모자 높이</string>
     <string name="settingsKeyboardCursorlessHeightDescription">모자가 글자 위로 얼마나 떠오르는지 글자 크기의 퍼센트로 정합니다.</string>
+    <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
+    <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
     <string name="settingsKeyboardCursorlessShapes">모자 모양</string>
     <string name="settingsKeyboardCursorlessShapesDescription">모양을 더하면 색마다 모자가 늘어납니다. 기본 모양은 항상 켜져 있습니다.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">시작할 때 모자 표시</string>

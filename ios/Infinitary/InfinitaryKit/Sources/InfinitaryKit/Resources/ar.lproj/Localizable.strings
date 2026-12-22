@@ -1176,6 +1176,8 @@
 "commandFocusCardReply" = "الانتقال إلى رد البطاقة";
 "commandFocusCardReplyWords" = "إضافة, تعليق, رد";
 "commandFocusMainMessage" = "الانتقال إلى الرسالة الرئيسية";
+"commandHatsLineHeight" = "Turn line height for hats on or off";
+"commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
 "commandHatsTake" = "اختيار كلمة بقبعتها";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "إظهار القبعات أو إخفاؤها";
@@ -2740,6 +2742,7 @@
 "panelChangeFirstmateModel" = "نموذج نائب القبطان";
 "panelChangeFont" = "الخطوط";
 "panelChangeHats" = "إعدادات قبعات Cursorless";
+"panelChangeHatsLineHeight" = "Line height for hats";
 "panelChangeHomeMoveCancel" = "إلغاء نقل السجل";
 "panelChangeHomeOnly" = "%1$@ يبقى على الحاسوب الذي يعمل عليه نائب القبطان. غيّره في نافذة Infinitary هناك. لم يتغير شيء.";
 "panelChangeInboxLink" = "ربط صندوق وارد";
@@ -5258,6 +5261,8 @@
 "settingsKeyboardCursorlessDescription" = "يضع قبعة ملونة فوق كلمات النافذة ويسمّي الكلمة بقبعتها. أوامرها هي %2$@ و%1$@.";
 "settingsKeyboardCursorlessHeight" = "ارتفاع القبعة";
 "settingsKeyboardCursorlessHeightDescription" = "مقدار ارتفاع القبعات فوق حروفها، بالنسبة المئوية من حجم النص.";
+"settingsKeyboardCursorlessLineHeight" = "Line height for hats";
+"settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
 "settingsKeyboardCursorlessShapes" = "أشكال القبعات";
 "settingsKeyboardCursorlessShapesDescription" = "يضيف كل شكل قبعة أخرى لكل لون. الشكل العادي مفعّل دائمًا.";
 "settingsKeyboardCursorlessShowOnStart" = "إظهار القبعات عند البدء";

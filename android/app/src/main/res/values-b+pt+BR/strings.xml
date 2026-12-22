@@ -1468,6 +1468,8 @@
     <string name="commandFocusCardReply">Ir para a resposta do cartão</string>
     <string name="commandFocusCardReplyWords">algo a acrescentar, comentário, comentar</string>
     <string name="commandFocusMainMessage">Ir para a mensagem principal</string>
+    <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
+    <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
     <string name="commandHatsTake">Pegar uma palavra pelo chapéu</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">Mostrar ou ocultar chapéus</string>
@@ -3261,6 +3263,7 @@
     <string name="panelChangeFirstmateModel">O modelo do imediato</string>
     <string name="panelChangeFont">Fontes</string>
     <string name="panelChangeHats">Configurações dos chapéus do Cursorless</string>
+    <string name="panelChangeHatsLineHeight">Line height for hats</string>
     <string name="panelChangeHomeMoveCancel">Cancelar uma mudança do registro</string>
     <string name="panelChangeHomeOnly">%1$s fica no computador onde seu imediato roda. Altere na janela do Infinitary nesse computador. Nada foi alterado.</string>
     <string name="panelChangeInboxLink">Vincular uma caixa de entrada</string>
@@ -6263,6 +6266,8 @@
     <string name="settingsKeyboardCursorlessDescription">Coloca um chapéu colorido sobre as palavras que a janela mostra e nomeia uma palavra pelo chapéu. Seus comandos são %2$s e %1$s.</string>
     <string name="settingsKeyboardCursorlessHeight">Altura do chapéu</string>
     <string name="settingsKeyboardCursorlessHeightDescription">Quanto os chapéus sobem acima das letras, em porcentagem do tamanho do texto.</string>
+    <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
+    <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
     <string name="settingsKeyboardCursorlessShapes">Formas dos chapéus</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Cada forma acrescenta outro chapéu por cor. A forma simples fica sempre ligada.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Mostrar chapéus ao iniciar</string>

@@ -51,10 +51,13 @@ export async function bundleSigning(bundle: string): Promise<BundleSigning> {
  * Info.plist holds only the numeric core. A bundle with no self-map is read
  * from its Info.plist.
  */
+// i18n-exempt: a path inside the bundle, never shown
+const SELF_MAP = join("Resources", "self-map.json");
+
 export async function bundleVersion(bundle: string): Promise<string> {
   try {
     const map = JSON.parse(
-      await readFile(join(bundle, "Contents", "Resources", "self-map.json"), "utf8"),
+      await readFile(join(bundle, "Contents", SELF_MAP), "utf8"),
     ) as { version?: unknown };
     if (typeof map.version === "string" && map.version) return map.version;
   } catch {

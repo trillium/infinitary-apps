@@ -275280,6 +275280,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary could not start replacing this app, so nothing changed.`;
   }
+  function updateHomeCopyNotSwapped(input2) {
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý šţáŕţéð ŕéþļáçîñĝ ţĥîš áþþ ŵîţĥ ṽéŕšîöñ ${version2}, ƀûţ ţĥîš áþþ îš šţîļļ ţĥé öļðéŕ öñé, šö îţ šţöþþéð ţŕýîñĝ. Îñšţáļļ ţĥáţ ṽéŕšîöñ ƀý ĥáñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary started replacing this app with version ‬${version2}‮, but this app is still the older one, so it stopped trying. Install that version by hand.‬`;
+    }
+    return `Infinitary started replacing this app with version ${version2}, but this app is still the older one, so it stopped trying. Install that version by hand.`;
+  }
   function updateHomeCopyNotWhole() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -275313,11 +275323,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const theirs = input2.theirs;
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Ţĥé çöþý ƒŕöɱ ţĥé öţĥéŕ çöɱþûţéŕ îš šîĝñéð ƀý ${theirs}, áñð ţĥîš áþþ ƀý ${mine}, šö ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé çöþý ƒŕöɱ ţĥé öţĥéŕ çöɱþûţéŕ îš šîĝñéð ŵîţĥ á ðîƒƒéŕéñţ çéŕţîƒîçáţé ţĥáñ ţĥîš áþþ (${theirs} áĝáîñšţ ${mine}), šö ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The copy from the other computer is signed by ‬${theirs}‮, and this app by ‬${mine}‮, so nothing was installed.‬`;
+        return `‮The copy from the other computer is signed with a different certificate than this app (‬${theirs}‮ against ‬${mine}‮), so nothing was installed.‬`;
     }
-    return `The copy from the other computer is signed by ${theirs}, and this app by ${mine}, so nothing was installed.`;
+    return `The copy from the other computer is signed with a different certificate than this app (${theirs} against ${mine}), so nothing was installed.`;
   }
   function updateHomeCopyOtherVersion(input2) {
     const found = input2.found;
@@ -289375,6 +289385,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     updateDownloadUnreachable,
     updateHomeCopyNoIdentity,
     updateHomeCopyNoStart,
+    updateHomeCopyNotSwapped,
     updateHomeCopyNotWhole,
     updateHomeCopyNotWritable,
     updateHomeCopyOlderHome,
@@ -297197,6 +297208,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "updateDownloadUnreachable": [],
     "updateHomeCopyNoIdentity": [],
     "updateHomeCopyNoStart": [],
+    "updateHomeCopyNotSwapped": ["version"],
     "updateHomeCopyNotWhole": [],
     "updateHomeCopyNotWritable": ["folder"],
     "updateHomeCopyOlderHome": [],

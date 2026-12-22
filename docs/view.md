@@ -627,7 +627,10 @@ It refuses the copy unless `codesign --verify --deep --strict` passes, its desig
 A refusal answers `failed` with the app's own words and `final`, which `AppFollowsHome` tells the home at once, never after the tries it makes again for a cut copy; a copy ad-hoc signed or from an unsigned home is refused the same way.
 `installFollowed` then asks the steps every follow asks: the crew's work is saved, `stillWanted` is asked again (`holdsUnsentWords` and a window in front hold it as before), and the app tells the home it is `restarting`.
 It never copies onto the running bundle: a detached shell waits for this app's process to end, renames the running bundle to `followed-copy/previous/<version>-<time>.app`, renames the unpacked one into its place and opens it, and puts the old one back and opens it should the second rename fail (`startSwap`).
-The replaced bundles are never deleted. A copy that is refused, cut off or no longer wanted is removed. A marker per version is written before the app quits: when the app opens again still older than that version, the swap did not take, and the follow answers `failed` with `final` instead of fetching the copy again. A swap that waits a minute for the app to quit opens it again and stops.
+The replaced bundles are never deleted.
+A copy that is refused, cut off or no longer wanted is removed.
+A marker per version is written before the app quits: when the app opens again still older than that version, the swap did not take, and the follow answers `failed` with `final` instead of fetching the copy again.
+A swap that waits a minute for the app to quit opens it again and stops.
 An app whose bundle or folder does not let it be renamed answers `cannot` with `installation`.
 There is no route beside a run, whose own bundle the run starts from (`scripts/app-switch.sh` alone replaces that).
 The setting is on by default and is switched off by `INFINITARY_FOLLOW_HOME_COPY=off` or a file named `follow-home-copy-off` in the app's data folder; off, the app follows as an app with updates off always did.

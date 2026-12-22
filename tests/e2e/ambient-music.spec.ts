@@ -75,6 +75,10 @@ test("the sound button shows while off and turns the music on and off with Setti
     await pressKey(appearance(page), "Escape");
     await focusOn(settings(page), { focusVisible: true });
     await pressKey(settings(page), "Shift+Tab");
+    // The Zen button sits between the sound button and Settings (docs/renderer.md, "Zen mode").
+    const zen = page.getByRole("button", { name: m.shellTopBarZen(), exact: true });
+    await expect(zen).toBeFocused();
+    await pressKey(zen, "Shift+Tab");
     await expect(sound(page)).toBeFocused();
     await pressKey(sound(page), "Enter");
     await expect.poll(() => player(page)).toBe("off");

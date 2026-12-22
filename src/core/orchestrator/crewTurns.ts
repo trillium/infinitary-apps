@@ -42,7 +42,6 @@ import { updatePauseLine } from "./crewUpdates";
 import { HeldWords } from "./heldWords";
 import { JOB_BOUND_MS } from "./idleLadder";
 import { type BriefPart, briefText } from "./intentBrief";
-import { checkBackAsk, checkBackAskOnce } from "./jobWakes";
 import { outageFailedWake } from "./outageWakes";
 import { PlanCritiques } from "./planCritiques";
 import {
@@ -1344,8 +1343,6 @@ export class CrewTurns {
     } else if (report) {
       this.sorting.sortReport(task, report, { filed, withdrawn, relayed, closingText }, declared);
     }
-    if (!turnError && !options.interrupted && !paused && !quiet)
-      this.askForCheckBack(task, declared);
     this.afterTurn(task, recoverContext);
   }
 
@@ -1419,31 +1416,6 @@ export class CrewTurns {
   /** A crew hold's Resume (`CrewRenewals.resumeRefused`). */
   resumeRefused(accountKey: string): Promise<void> {
     return this.renewals.resumeRefused(accountKey);
-  }
-
-  /**
-   * A turn ended with a background job still running and no check-back
-   * named (INF-1244): the crewmate is asked once, per job, when it will
-   * look at the job again, so a job that stalls silently is read within
-   * the time it names rather than at the job's bound. A turn that hands
-   * the task to the captain or ends it asks nothing.
-   */
-  private askForCheckBack(task: TaskRuntime, declared: ReportDeclaration | undefined): void {
-    if (declared?.checkBack || declared?.wait || declared?.finished) return;
-    if (this.core.bypassesSupervision(task.id)) return;
-    const running =
-      this.core.options.hasRunningJobs?.(task.id) === true ||
-      this.core.starts.clientJobStart(task.id) !== undefined;
-    const job = running ? this.core.starts.oldestJob(task.id) : undefined;
-    if (!job || this.core.options.inbox.woken(task.id, checkBackAskOnce(job))) return;
-    const ask = checkBackAsk(
-      { ...job, command: capWithOverflow(job.command, "check-back-command") },
-      this.core.now(),
-      JOB_BOUND_MS,
-    );
-    void this.core.steer.steerInternal(task.id, ask, SUPERVISOR_STEER).catch((caught: unknown) => {
-      console.warn("[crew] the check-back ask was not delivered:", caught);
-    });
   }
 
   recordSort(...args: Parameters<ReportSorting["recordSort"]>): void {

@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { DiskPause, DiskReceipt } from "@shared/diskResources";
-import { DISK_ORDER, resourceOrders } from "@shared/resources";
+import { DISK_ORDER, type ComputerResourcesView, resourceOrders } from "@shared/resources";
 import { expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
@@ -11,6 +11,8 @@ import { seedTask } from "../tasks/seedTask";
 import { taskFeedLine } from "../tasks/taskFeed";
 import { TaskService } from "../tasks/taskService";
 import { attachComputerNotices } from "./computerNotices";
+import { LoadLine } from "./loadLine";
+import { processesFromPs } from "./processResources";
 import { ComputerResources } from "./computerResources";
 import { DiskPauses } from "./diskPauses";
 import type { DiskComputerSample } from "./diskWarning";
@@ -213,5 +215,125 @@ it("acknowledges exactly the recorded subset across bounded mixed-sample orders"
     } finally {
       db.close();
     }
+  }
+});
+
+// The task's goal: a heavy run that waited in line with no move to offer shows on its task and
+// starts no first mate turn, and a restart does not show it again.
+it("shows a long wait with nothing to move on its task once, across a restart, and wakes no first mate turn", async () => {
+  const GIB = 1024 ** 3;
+  const { db, tasks, inbox } = home();
+  const folder = mkdtempSync(join(tmpdir(), "line-wait-note-"));
+  let now = Date.parse("2026-12-14T09:40:00Z");
+  const rows =
+    processesFromPs(`  118 1 118 1:17.87 45040 Tue Oct 27 11:03:36 2026
+  119 1 119 0:01.46 6320 Tue Oct 27 11:03:36 2026`) ?? [];
+  const line = new LoadLine({
+    stateFile: join(folder, "holds.json"),
+    now: () => now,
+    wallClock: () => now,
+    processes: async () => rows,
+    groupExists: () => true,
+  });
+  const reading = {
+    status: "fresh" as const,
+    ageMs: 0,
+    memoryUsedBytes: 8 * GIB,
+    observation: {
+      epoch,
+      sequence: 1,
+      status: "sampled" as const,
+      sampleMs: 2000,
+      cpu: { logicalCpus: 14, idleFraction: 0.8 },
+      memory: {
+        totalBytes: 24 * GIB,
+        freeBytes: 16 * GIB,
+        availableBytes: 16 * GIB,
+        memoryPressure: "normal" as const,
+      },
+    },
+  };
+  const attach = () => {
+    let full!: (view: ComputerResourcesView) => void;
+    const resources = new ComputerResources({
+      local: {
+        read: async () => ({ status: "unknown", reason: "unavailable", epoch, sequence: 1 }),
+      },
+      work: {
+        ask: async () => undefined,
+        inReach: () => false,
+        version: () => undefined,
+        onWorkDevice: () => () => {},
+      },
+    });
+    attachComputerNotices(
+      {
+        computerResources: resources,
+        computerResourceFeed: { snapshot: () => ({ computers: [] }) },
+        attachPressure: (observe) => {
+          full = observe;
+        },
+      },
+      {
+        tasks,
+        inbox,
+        here: { list: nothingLeftBehind },
+        moves: noMoveRead,
+        work: { ask: async () => undefined, inReach: () => false, takesCurrentWork: () => false },
+        notify: (wake) => inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, "scheduled"),
+        steer: () => undefined,
+        broadcast: () => {},
+      },
+    );
+    return { resources, observe: full };
+  };
+  try {
+    seedTask(tasks, {
+      id: "479823ee",
+      title: "Run the suite",
+      status: "queued",
+      startPolicy: "on-request",
+    });
+    seedTask(tasks, {
+      id: "c0ffee01",
+      title: "Hold the line",
+      status: "queued",
+      startPolicy: "on-request",
+    });
+    await line.forTask("c0ffee01").claim({ pid: 118, demand: { cpu: 4, memoryBytes: 8 * GIB } });
+    line.observe(reading.observation, rows, now);
+    await line.forTask("479823ee").claim({ pid: 119, demand: { cpu: 8, memoryBytes: 8 * GIB } });
+    now += 30 * 60_000;
+    const view: ComputerResourcesView = {
+      computers: [
+        {
+          computerId: null,
+          label: "This computer",
+          reading,
+          load: { status: "fresh", runs: line.snapshot().runs },
+        },
+      ],
+    };
+    const first = attach();
+    first.observe(view);
+    first.observe(view);
+    const shown = () =>
+      tasks.timeline("479823ee").filter((entry) => entry.data?.lineWait !== undefined);
+    expect(shown().map((entry) => entry.text)).toEqual([
+      "Waited 30 minutes in the heavy-run line on This computer",
+    ]);
+    expect(
+      inbox.pending(FIRSTMATE_RECIPIENT).filter(({ facts }) => facts?.kind === "line-wait"),
+    ).toEqual([]);
+    first.resources.dispose();
+
+    const restarted = attach();
+    restarted.observe(view);
+    expect(shown()).toHaveLength(1);
+    restarted.resources.dispose();
+  } finally {
+    line.dispose();
+    db.close();
+    rmSync(folder, { recursive: true, force: true });
   }
 });

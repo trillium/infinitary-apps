@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "quiet-job-and-line-waits",
+      "reason": "The app no longer wakes a model only to ask how long a running job needs, and a heavy run's long wait with nothing to move shows as a line on its task instead of a first mate turn; what a person sees is unchanged apart from that one timeline line, and the saving is in model use."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "short-reload-after-a-condense",
+      "kind": "improvement",
+      "area": "firstmate",
+      "title": "Your first mate reloads a short index after its conversation is condensed",
+      "body": "After a long conversation with your first mate is condensed, and in a new one, it now gets a short index of your running tasks, open cards, repositories and open messages instead of every row. Messages you sent that nobody answered, or whose work has not started, come first with their words, so they stay in front of it. It reads one row whole when it needs it, and a row that changes later arrives whole. A new Settings switch, Short reload after a condense, is on by default; turn it off to send the full state again.",
+      "noPicture": "What changes is how much your first mate reads after a condense; its one Settings row looks like the switches beside it.",
+      "noDocsSite": "The docs site has no page on what the first mate reads after a condense; this change adds one switch to Settings without changing a described view.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

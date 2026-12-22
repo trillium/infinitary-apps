@@ -9561,6 +9561,8 @@
     <string name="settingsSharingTerms">الشروط</string>
     <string name="settingsSharingUpdateCheck">أيًّا كان إعداد التشخيص، يُخبر التحقق من وجود تحديثات Infinitary Labs أيضًا بما إذا كان Infinitary على هذا الحاسوب قد تحقّق اليوم وهذا الشهر، لكي تُحصي عدد الحواسيب التي تستخدم التطبيق. ولا يحمل أي معرّف.</string>
     <string name="settingsSharingWhatWouldLeave">ما الذي سيخرج من %1$s</string>
+    <string name="settingsShortReload">Short reload after a condense</string>
+    <string name="settingsShortReloadDescription">After a long conversation is condensed, and in a new one, your first mate gets a short index of your tasks, cards and messages instead of every row. It reads a row whole when it needs one. Turn it off to send the full state again.</string>
     <string name="settingsSoundAmbientMusic">موسيقى هادئة</string>
     <string name="settingsSoundAmbientMusicDescription">موسيقى هادئة تُولَّد إجرائيًا على حاسوبك أثناء تشغيلها، فلا تتكرر أبدًا. تتبع الطاقم وترن نغمة عندما ينتظرك شيء.</string>
     <string name="settingsSoundHeading">الصوت</string>

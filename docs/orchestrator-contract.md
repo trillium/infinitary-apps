@@ -317,6 +317,12 @@ Each input the first mate is served opens with one context, and a context carrie
   A fold after the turn's last request steers nothing, since a steer would start a model request of its own; the next input carries the recovery.
   The recovery stays on each input until one carrying it is read, and its steer is never redelivered as the captain's words.
   `src/core/orchestrator/openWork.ts` reads the owners' saved records and changes nothing.
+- **The short reload.**
+  While Settings → General's Short reload after a condense is on, a complete context, after a fold and in a new conversation, replaces its long sections by an index (`src/core/orchestrator/foldIndex.ts`, FORK-1158): `crew` becomes `crew_index`, the running tasks as key, status and a title cut at 60 characters and the other started tasks as keys by status; `open_cards` becomes `open_cards_index`, each card's id, title and whose turn; `repos` and `project_scopes` become one name and project key each; and `open_asks` becomes `open_asks_index`, every message of the captain's that is unanswered or whose work has not started first with 80 characters of its words, and the rest as a count.
+  Directions, computers, schedules, `firstmate_tasks` and quota stay whole.
+  `delivery` and `recovery` then say the rows are short, that a row is read whole by key with `tasks` or by id with `open_work`, and that no full `open_work` read is needed.
+  The saved view still records every full row as held, so a later context sends a row that changed whole and nothing else.
+  The switch is on in every home and saved as its own row only while off; with it off the context is the full text.
 - **The first mate on Claude writes its own fold summary.**
   Its fold keeps what the complete context, the open-work read and the task record cannot give back: the captain's live asks quoted whole, its promises and waiting steps, its work in flight and the captain's rulings, in up to 6,000 tokens (`FIRSTMATE_SUMMARY_INSTRUCTIONS`; `docs/claude-client.md`, "The first mate's summary").
 - **A crewmate's fold sends it back to its record.**

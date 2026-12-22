@@ -2628,6 +2628,8 @@
   "settingsSharingTerms": "The terms",
   "settingsSharingUpdateCheck": "Whatever Diagnostics says, the update check also tells Infinitary Labs whether Infinitary on this computer already checked today and this month, so it can count how many computers use the app. It carries no ID.",
   "settingsSharingWhatWouldLeave": "What would leave {place}",
+  "settingsShortReload": "Short reload after a condense",
+  "settingsShortReloadDescription": "After a long conversation is condensed, and in a new one, your first mate gets a short index of your tasks, cards and messages instead of every row. It reads a row whole when it needs one. Turn it off to send the full state again.",
   "settingsSoundAmbientMusic": "Ambient music",
   "settingsSoundAmbientMusicDescription": "Calm music, procedurally generated on your computer as it plays, so it never loops. It follows the crew and chimes when something waits for you.",
   "settingsSoundHeading": "Sound",

@@ -8261,6 +8261,8 @@
     <string name="settingsSharingTerms">Điều khoản</string>
     <string name="settingsSharingUpdateCheck">Dù Chẩn đoán đang bật hay tắt, lần kiểm tra cập nhật vẫn cho Infinitary Labs biết Infinitary trên máy tính này đã kiểm tra trong hôm nay và trong tháng này hay chưa, để đếm số lượng máy tính đang dùng ứng dụng. Lần kiểm tra này không kèm mã nào.</string>
     <string name="settingsSharingWhatWouldLeave">Những gì sẽ rời khỏi %1$s</string>
+    <string name="settingsShortReload">Short reload after a condense</string>
+    <string name="settingsShortReloadDescription">After a long conversation is condensed, and in a new one, your first mate gets a short index of your tasks, cards and messages instead of every row. It reads a row whole when it needs one. Turn it off to send the full state again.</string>
     <string name="settingsSoundAmbientMusic">Nhạc nền</string>
     <string name="settingsSoundAmbientMusicDescription">Nhạc dịu nhẹ, được tạo trực tiếp theo thuật toán trên máy tính của bạn khi phát nên không bao giờ lặp lại. Nhạc đi theo nhịp thủy thủ đoàn và ngân chuông khi có việc chờ bạn.</string>
     <string name="settingsSoundHeading">Âm thanh</string>

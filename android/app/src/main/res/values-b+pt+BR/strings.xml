@@ -8781,6 +8781,8 @@
     <string name="settingsSharingTerms">Os termos</string>
     <string name="settingsSharingUpdateCheck">Seja qual for o Diagnóstico, a verificação de atualizações também informa à Infinitary Labs se o Infinitary neste computador já verificou hoje e neste mês, para contar quantos computadores usam o app. Ela não leva nenhum ID.</string>
     <string name="settingsSharingWhatWouldLeave">O que sairia de %1$s</string>
+    <string name="settingsShortReload">Short reload after a condense</string>
+    <string name="settingsShortReloadDescription">After a long conversation is condensed, and in a new one, your first mate gets a short index of your tasks, cards and messages instead of every row. It reads a row whole when it needs one. Turn it off to send the full state again.</string>
     <string name="settingsSoundAmbientMusic">Música ambiente</string>
     <string name="settingsSoundAmbientMusicDescription">Música tranquila, gerada proceduralmente no seu computador enquanto toca, então nunca se repete. A música acompanha a tripulação e toca um sino quando algo espera por você.</string>
     <string name="settingsSoundHeading">Som</string>

@@ -8261,6 +8261,8 @@
     <string name="settingsSharingTerms">規約</string>
     <string name="settingsSharingUpdateCheck">診断の設定にかかわらず、アップデートの確認では、このコンピューターの Infinitary が今日と今月すでに確認したかどうかも Infinitary Labs に伝わります。Infinitary を使っているコンピューターの台数を数えるためで、ID は含まれません。</string>
     <string name="settingsSharingWhatWouldLeave">%1$s から送られる内容</string>
+    <string name="settingsShortReload">Short reload after a condense</string>
+    <string name="settingsShortReloadDescription">After a long conversation is condensed, and in a new one, your first mate gets a short index of your tasks, cards and messages instead of every row. It reads a row whole when it needs one. Turn it off to send the full state again.</string>
     <string name="settingsSoundAmbientMusic">アンビエント音楽</string>
     <string name="settingsSoundAmbientMusicDescription">あなたのコンピューターで再生しながらプロシージャル生成する穏やかな音楽なので、ループしません。乗組員の動きに合わせて変わり、あなたを待つものがあるとチャイムが鳴ります。</string>
     <string name="settingsSoundHeading">サウンド</string>

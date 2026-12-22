@@ -131,6 +131,7 @@ import {
   UNKNOWN_RELEASE_TRACKING,
 } from "@shared/releaseTracking";
 import { DEFAULT_SHARING, type Sharing, sharingSchema } from "@shared/sharing";
+import { type ShortReloadSettings, shortReloadSettingsSchema } from "@shared/shortReload";
 import { DEFAULT_SUMMARY_POINT, type SummaryPoint, summaryPointSchema } from "@shared/summaryPoint";
 import { tagCheckReachSchema } from "@shared/tagCheck";
 import {
@@ -1197,6 +1198,7 @@ export class SettingsStore {
     this.set("cursorlessEngine", setting);
   }
 
+<<<<<<< HEAD
   /** Settings → Keyboard → Line enders; a row this build cannot read is the shipped words, on. */
   getLineEnders(): LineEnderSettings {
     const parsed = lineEnderSettingsSchema.safeParse(this.get("lineEnders"));
@@ -1205,6 +1207,18 @@ export class SettingsStore {
 
   setLineEnders(setting: LineEnderSettings): void {
     this.set("lineEnders", setting);
+=======
+  /** The short reload switch: on unless its row exists, which a build that cannot read it ignores. */
+  getShortReload(): ShortReloadSettings {
+    const parsed = shortReloadSettingsSchema.safeParse(this.get("shortReload"));
+    return parsed.success ? parsed.data : { enabled: true };
+  }
+
+  /** Turning it on removes the row, so only an off switch is a saved row. */
+  setShortReload(setting: ShortReloadSettings): void {
+    if (setting.enabled) this.remove("shortReload");
+    else this.set("shortReload", setting);
+>>>>>>> 5340c46d2d (feat(firstmate): reload a short index after a condense)
   }
 
   getRunbookStates(): Record<string, boolean> {

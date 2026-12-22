@@ -23,6 +23,7 @@ import { CardLinksSection } from "./CardLinksSection";
 import { ClaudePolicySection } from "./ClaudePolicySection";
 import { CrewActionsRow } from "./CrewActionsRow";
 import { CrewFinishesDeclaredRow } from "./CrewFinishesDeclaredRow";
+import { ShortReloadRow } from "./ShortReloadRow";
 import { purgedTasksText, YOUR_PANELS_WORDS } from "./generalWords";
 import { HomeUpdateRow } from "./HomeUpdateRow";
 import { HooksRow } from "./HooksRow";
@@ -694,6 +695,7 @@ export function GeneralTab() {
         )}
         <CrewActionsRow />
         <CrewFinishesDeclaredRow />
+        <ShortReloadRow />
         <HooksRow />
         {!remote && <DictationRow />}
         {!remote && <YourPanelsRow />}

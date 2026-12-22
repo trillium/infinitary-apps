@@ -7470,6 +7470,8 @@
 "settingsSharingTerms" = "Les conditions";
 "settingsSharingUpdateCheck" = "Quel que soit le réglage de Diagnostics, la recherche de mises à jour indique aussi à Infinitary Labs si Infinitary sur cet ordinateur a déjà vérifié aujourd’hui et ce mois-ci, pour compter combien d’ordinateurs utilisent l’application. Elle ne contient aucun identifiant.";
 "settingsSharingWhatWouldLeave" = "Ce qui quitterait %1$@";
+"settingsShortReload" = "Short reload after a condense";
+"settingsShortReloadDescription" = "After a long conversation is condensed, and in a new one, your first mate gets a short index of your tasks, cards and messages instead of every row. It reads a row whole when it needs one. Turn it off to send the full state again.";
 "settingsSoundAmbientMusic" = "Musique d’ambiance";
 "settingsSoundAmbientMusicDescription" = "Une musique apaisante, générée de façon procédurale sur votre ordinateur au fil de l’écoute, si bien qu’elle ne tourne jamais en boucle. La musique suit l’équipage et sonne un carillon quand quelque chose vous attend.";
 "settingsSoundHeading" = "Son";

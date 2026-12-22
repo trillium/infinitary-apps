@@ -9041,6 +9041,8 @@
     <string name="settingsSharingTerms">Условия</string>
     <string name="settingsSharingUpdateCheck">Независимо от «Диагностики», проверка обновлений также сообщает Infinitary Labs, проверяло ли приложение Infinitary на этом компьютере обновления сегодня и в этом месяце, чтобы считать, сколько компьютеров им пользуются. Идентификатора она не передаёт.</string>
     <string name="settingsSharingWhatWouldLeave">Что покинет %1$s</string>
+    <string name="settingsShortReload">Short reload after a condense</string>
+    <string name="settingsShortReloadDescription">After a long conversation is condensed, and in a new one, your first mate gets a short index of your tasks, cards and messages instead of every row. It reads a row whole when it needs one. Turn it off to send the full state again.</string>
     <string name="settingsSoundAmbientMusic">Фоновая музыка</string>
     <string name="settingsSoundAmbientMusicDescription">Спокойная музыка, которую ваш компьютер создаёт прямо во время звучания, поэтому она никогда не повторяется по кругу. Она следует за работой экипажа и подаёт сигнал, когда что-то ждёт вас.</string>
     <string name="settingsSoundHeading">Звук</string>

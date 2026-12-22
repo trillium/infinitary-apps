@@ -7737,6 +7737,8 @@ object PhoneMessages {
     fun `settingsSharingTerms`(): String = PhoneWords.format("settingsSharingTerms", listOf())
     fun `settingsSharingUpdateCheck`(): String = PhoneWords.format("settingsSharingUpdateCheck", listOf())
     fun `settingsSharingWhatWouldLeave`(`place`: String): String = PhoneWords.format("settingsSharingWhatWouldLeave", listOf(`place`))
+    fun `settingsShortReload`(): String = PhoneWords.format("settingsShortReload", listOf())
+    fun `settingsShortReloadDescription`(): String = PhoneWords.format("settingsShortReloadDescription", listOf())
     fun `settingsSoundAmbientMusic`(): String = PhoneWords.format("settingsSoundAmbientMusic", listOf())
     fun `settingsSoundAmbientMusicDescription`(): String = PhoneWords.format("settingsSoundAmbientMusicDescription", listOf())
     fun `settingsSoundHeading`(): String = PhoneWords.format("settingsSoundHeading", listOf())

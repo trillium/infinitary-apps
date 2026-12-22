@@ -49,6 +49,7 @@ import {
   sharingPreviewSchema,
   sharingViewSchema,
 } from "../sharing";
+import { shortReloadSettingsSchema } from "../shortReload";
 import { settingsShowSchema } from "../showActions";
 import { summaryPointSchema, summaryPointViewSchema } from "../summaryPoint";
 import { tagCheckChangeSchema, tagCheckReadSchema, tagCheckViewSchema } from "../tagCheck";
@@ -412,12 +413,18 @@ export const settingsChannels = {
     request: z.tuple([cursorlessEngineSchema]),
     response: cursorlessEngineSchema,
   },
+<<<<<<< HEAD
   // Settings → Keyboard → Line enders (docs/composer.md, "Line enders"): a row of its own.
   "inf:settings:line-enders:get": {
+=======
+  // The short reload switch (docs/orchestrator-contract.md, "The short reload"): a row only while off.
+  "inf:settings:short-reload:get": {
+>>>>>>> 5340c46d2d (feat(firstmate): reload a short index after a condense)
     effect: "read",
     surface: "core",
     reach: "views",
     request: z.tuple([]),
+<<<<<<< HEAD
     response: lineEnderSettingsSchema,
   },
   "inf:settings:line-enders:set": {
@@ -426,6 +433,16 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([lineEnderSettingsSchema]),
     response: lineEnderSettingsSchema,
+=======
+    response: shortReloadSettingsSchema,
+  },
+  "inf:settings:short-reload:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([shortReloadSettingsSchema]),
+    response: shortReloadSettingsSchema,
+>>>>>>> 5340c46d2d (feat(firstmate): reload a short index after a condense)
   },
   "inf:settings:runbooks:get": {
     effect: "read",

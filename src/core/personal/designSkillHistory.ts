@@ -4,7 +4,7 @@ import { DESIGN_SKILL_ID, WORKSPACE_SKILLS_DIR } from "./workspaceSkills";
 
 /**
  * The app's own design skill stays out of the history of a personal
- * workspace the app creates (docs/personal-panels.md, "Step 3").
+ * workspace the app creates (docs/personal-panels.md, "The skills").
  *
  * The copy is some two hundred files and 6.5 MB that every seed makes match
  * the running app's, so its history says nothing the app's version does

@@ -8,7 +8,7 @@
 
 A personal workspace the app creates names its copy of the app's design skill in its own `.git/info/exclude`. The seed's first commit, its later heals and every turn's commit leave those files out, and `git status` stays clean; the copy stays on disk, made to match the running app at each start. A workspace an earlier build created keeps tracking the copy and commits its heals as before.
 
-An earlier build that opens a workspace this one created logs that it could not commit a heal of the copy, because `git add` refuses an excluded path; the files on disk are still restored.
+An earlier build that opens a workspace this one created, with a design skill that differs from its own, fails its whole heal's commit: its `git add` stages the other paths and then exits on the excluded folder, so the managed files it healed stay staged and ride that build's next turn commit; the files on disk are still restored.
 
 ## Why
 

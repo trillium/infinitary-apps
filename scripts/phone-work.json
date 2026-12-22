@@ -303,12 +303,12 @@
   },
   "talk-tasks": {
     "iphone": {
-      "reads": 579,
-      "launches": 3
+      "reads": 880,
+      "launches": 4
     },
     "ipad": {
-      "reads": 570,
-      "launches": 3
+      "reads": 855,
+      "launches": 4
     }
   },
   "project-filter": {

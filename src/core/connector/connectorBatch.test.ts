@@ -3,8 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { ConnectorAbility } from "@shared/connector";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { BATCH_MAX } from "./batchTools";
 import { Connector } from "./connector";
-import { BATCH_MAX } from "./connectorTools";
 
 /**
  * brain-qbz1z (MCP usage review): one claude.ai conversation read 681 cards

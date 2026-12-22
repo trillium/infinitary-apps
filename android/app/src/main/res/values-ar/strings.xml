@@ -7154,6 +7154,8 @@
     <string name="settingsConnectorAnswerNote">كل من لديه الرابط يرى بطاقات هذا المشروع المفتوحة ويمكنه الضغط على أزرارها. الرابط الجديد ينهي القديم.</string>
     <string name="settingsConnectorAnswerPage">صفحة الإجابات</string>
     <string name="settingsConnectorAsks">اسألني على بطاقة عندما يضغط هذا البرنامج زرًا غير مسموح له</string>
+    <string name="settingsConnectorBatch">Let programs read and finish many cards at once</string>
+    <string name="settingsConnectorBatchNote">A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.</string>
     <string name="settingsConnectorCardAllow">سماح</string>
     <string name="settingsConnectorCardFrom">تظهر تغييراته بعبارة من %1$s. تعرضه التكاملات في الإعدادات مع إيقاف مؤقت وإزالة.</string>
     <string name="settingsConnectorCardIntro">طلب برنامج على هذا الكمبيوتر اسمه %1$s الاتصال عبر أمر MCP. كل بند أدناه مسموح فقط ما دام محددًا.</string>

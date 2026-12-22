@@ -36,6 +36,7 @@ import { asTheConnector } from "../askedFromTheCommand";
 import { plainWords } from "../axi/cardWords";
 import type { ScreenPictureTaken } from "../devices/screenPictures";
 import type { Screens } from "../devices/screens";
+import { type BatchDeps, type DoneEntry, doneManyTool, readCardsTool } from "./batchTools";
 import type { CardHolds, Hold } from "./cardGate";
 import { cardFilterShown, cardsDescription, searchedCards } from "./cardSearchTool";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
@@ -53,6 +54,7 @@ import {
 } from "./screensTool";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { type TalkHints, talkAndWait } from "./talkTool";
+import { ToolConflict, ToolRefused } from "./toolRefusals";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
 
@@ -94,22 +96,7 @@ export type ConnectorHost = {
   home?: () => { name: string; ownName?: string };
 };
 
-export class ToolRefused extends Error {}
-
-/**
- * A press that named a card version the card has since left: nothing was
- * pressed, and `now` is the card as it stands, so the program can choose
- * again without another read.
- */
-export class ToolConflict extends ToolRefused {
-  constructor(
-    message: string,
-    readonly read: string,
-    readonly now: Record<string, unknown>,
-  ) {
-    super(message);
-  }
-}
+export { ToolConflict, ToolRefused };
 
 export type Card = {
   id: string;
@@ -150,13 +137,8 @@ type TaskRow = Pick<
 
 const WORDS_CUT = 1200;
 const ROWS = 40;
-/** The most cards one read_cards or done_many call takes; a longer list is refused with this number. */
-export const BATCH_MAX = 50;
 /** What `inf:tasks:keys` takes: words it refuses, such as ones longer than a key, name no task. */
 const KEYS_REQUEST = taskChannels["inf:tasks:keys"].request;
-
-/** What a program that finds the batch tools off uses in their place. */
-const CARD_ONE_AT_A_TIME = "use card and done, one card at a time,";
 
 const noTask = (key: string) => `No task ${key}; tasks searches every task by its key or words`;
 
@@ -216,7 +198,6 @@ type Tool = {
    */
   offered?: (allowed: Allowed) => z.ZodType;
   run: (input: never, caller: Caller) => Promise<unknown>;
-  /** Served only while the captain's switch for it is on (`ConnectorStore.batchOn`). */
   switch?: "batch";
 } & (
   | { ability: ConnectorAbility }
@@ -232,14 +213,6 @@ export function served(tool: Tool, allowed: Pick<Allowed, "abilities" | "grants"
 }
 
 type Caller = { service: string; channelsSeen?: string[] };
-
-type DoneInput = {
-  card: string;
-  version: string;
-  words?: string;
-  files?: { name: string; text: string }[];
-  images?: { mimeType: string; data: string; name?: string }[];
-};
 
 /**
  * What a past card shows a client, from an allow-list: its words, buttons,
@@ -442,6 +415,13 @@ export class ConnectorTools {
     this.tools = this.build();
   }
 
+  private readonly batchDeps: BatchDeps = {
+    open: (service) => this.cards(service, { listed: true }),
+    readOne: (input, service, open) => this.readOne(input, service, open),
+    doneOne: (input, service) => this.doneOne(input, service),
+    pick: (service, pick) => this.store.pick(service, pick),
+  };
+
   private wait(ms: number): Promise<void> {
     return this.host.wait ? this.host.wait(ms) : new Promise((resolve) => setTimeout(resolve, ms));
   }
@@ -581,19 +561,16 @@ export class ConnectorTools {
     return open;
   }
 
-  /**
-   * One card as the card tool answers it. `open` is the open cards already
-   * read, so a batch reads them once.
-   */
+  /** One card as `card` answers it; a batch passes the open cards it already read. */
   private async readOne(
     input: { card: string; full?: boolean; thread?: boolean },
     service: string,
     open?: Card[],
   ): Promise<Record<string, unknown>> {
     const client = this.projectOf(service) !== undefined;
-    const found = open
-      ? open.find((one) => one.id === input.card)
-      : await this.openById(input.card, service);
+    const found = (open ?? (await this.cards(service, { listed: true }))).find(
+      (one) => one.id === input.card,
+    );
     if (!found) {
       const past = await this.pastOf(input.card, service);
       if (!past) throw new ToolRefused(`No card ${input.card}`);
@@ -613,8 +590,7 @@ export class ConnectorTools {
     };
   }
 
-  /** Got it or Done on one note, as the done tool presses it. */
-  private async doneOne(input: DoneInput, service: string): Promise<Record<string, unknown>> {
+  private async doneOne(input: DoneEntry, service: string): Promise<Record<string, unknown>> {
     const open = await this.cardAt(input.card, input.version, service);
     const answers = input.words
       ? [{ name: "anything_else", values: [], changed: true, written: input.words }]
@@ -1176,31 +1152,7 @@ export class ConnectorTools {
         run: (input: { card: string; full?: boolean; thread?: boolean }, caller) =>
           this.readOne(input, caller.service),
       }),
-      t({
-        name: "read_cards",
-        ability: "read",
-        switch: "batch",
-        description: `Several cards in one call, each as card reads it: its words, buttons, questions and version. Use it instead of card in a loop. Takes up to ${BATCH_MAX} ids; full and thread apply to every card. Answers { cards } in the order asked, one row each: the card as card answers it, or { id, error } for one that does not exist, so one missing card never hides the rest.`,
-        input: z.strictObject({
-          cards: z.array(text(128)).min(1).max(BATCH_MAX),
-          full: z.boolean().optional(),
-          thread: z.boolean().optional(),
-        }),
-        run: async (input: { cards: string[]; full?: boolean; thread?: boolean }, caller) => {
-          // One read of the open cards serves every id, where card reads the list once for each.
-          const open = await this.cards(caller.service, { listed: true });
-          const rows: Record<string, unknown>[] = [];
-          for (const id of input.cards) {
-            try {
-              rows.push(await this.readOne({ ...input, card: id }, caller.service, open));
-            } catch (error) {
-              if (!(error instanceof ToolRefused)) throw error;
-              rows.push({ id, error: error.message });
-            }
-          }
-          return { cards: rows };
-        },
-      }),
+      t(readCardsTool(this.batchDeps)),
       t({
         name: "card_media",
         ability: "read",
@@ -1330,51 +1282,9 @@ export class ConnectorTools {
           files: files.optional(),
           images: images.optional(),
         }),
-        run: (input: DoneInput, caller) => this.doneOne(input, caller.service),
+        run: (input: DoneEntry, caller) => this.doneOne(input, caller.service),
       }),
-      t({
-        name: "done_many",
-        ability: "answer",
-        switch: "batch",
-        description: `Got it or Done on several notes in one call, each as done presses it. Use it instead of done in a loop. Takes up to ${BATCH_MAX} entries of { card, version, words? } with the version card gave. The notes are pressed one after another and each answers on its own: { card, done: "yes", now }, or { card, done: "no", error } with now, the card as it stands, when it was redrawn or closed since you read it. A note that fails never stops the rest.`,
-        input: z.strictObject({
-          cards: z
-            .array(
-              z.strictObject({
-                card: text(128),
-                version: text(256),
-                words: z.string().max(20_000).optional(),
-              }),
-            )
-            .min(1)
-            .max(BATCH_MAX),
-        }),
-        run: async (input: { cards: DoneInput[] }, caller) => {
-          const rows: Record<string, unknown>[] = [];
-          for (const one of input.cards) {
-            try {
-              rows.push(await this.doneOne(one, caller.service));
-            } catch (error) {
-              if (error instanceof ConnectorGrantRefused)
-                // The same record the single press leaves for the captain's click, kept per note.
-                this.store.pick(caller.service, {
-                  card: error.card,
-                  action: error.action,
-                  label: error.label,
-                  kind: error.lacks[0],
-                });
-              else if (!(error instanceof ToolRefused)) throw error;
-              rows.push({
-                card: one.card,
-                done: "no",
-                error: (error as Error).message,
-                ...(error instanceof ToolConflict ? { now: error.now } : {}),
-              });
-            }
-          }
-          return { cards: rows };
-        },
-      }),
+      t(doneManyTool(this.batchDeps)),
       t({
         name: "close_card",
         ability: "answer",
@@ -1804,7 +1714,6 @@ export class ConnectorTools {
     }));
   }
 
-  /** Whether the captain's switch for a tool is on; a tool with no switch is always on. */
   offered(tool: Tool): boolean {
     return tool.switch !== "batch" || this.store.batchOn();
   }
@@ -1827,7 +1736,7 @@ export class ConnectorTools {
     if (found.paused) throw new ToolRefused(`${service} is paused in Settings, Integrations`);
     if (!this.offered(tool))
       throw new ToolRefused(
-        `${name} is switched off in Settings, Integrations, Connected services; ${CARD_ONE_AT_A_TIME} instead`,
+        `${name} is switched off in Settings, Integrations, Connected services; use card and done, one card at a time, instead`,
       );
     if (!served(tool, found))
       throw new ToolRefused(

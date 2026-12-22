@@ -1609,6 +1609,23 @@ export function inTurnOpenAsks(served: string): string[] {
     // A complete context lists every open message, or none by leaving the section out.
     if (/^delivery: "?complete/m.test(text) || /^removed_sections.*\bopen_asks\b/m.test(text))
       rows.clear();
+    // The short reload's index (foldIndex.ts) lists the unanswered and in-turn
+    // messages newest first, with no sent time: a row's place stands for its age.
+    const indexAt = text.search(/^open_asks_index:/m);
+    if (indexAt >= 0) {
+      let place = 0;
+      for (const line of text.slice(indexAt).split("\n").slice(1)) {
+        if (!/^\s/.test(line)) break;
+        const row = line.match(/^\s+"?([0-9a-f]{8})"?,("[^"]*"|[^,]*),/);
+        if (row?.[1]) {
+          place += 1;
+          rows.set(row[1], {
+            sent: String(1_000_000 - place),
+            inTurn: row[2]?.includes(IN_TURN) ?? false,
+          });
+        }
+      }
+    }
     const at = text.search(/^open_asks[[:]/m);
     if (at < 0) continue;
     const rest = text.slice(at).split("\n").slice(1);

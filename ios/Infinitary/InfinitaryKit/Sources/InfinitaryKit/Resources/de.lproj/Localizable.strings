@@ -5565,6 +5565,8 @@
 "settingsDecisionsAnswerEventUnrelated" = "eindeutig unpassend";
 "settingsDecisionsAnswerJobInside" = "gehört zum erlaubten Auftrag";
 "settingsDecisionsAnswerJobOutside" = "außerhalb des erlaubten Auftrags";
+"settingsDecisionsAnswerNoteFinished" = "nothing left to do";
+"settingsDecisionsAnswerNoteUnfinished" = "work still to do";
 "settingsDecisionsAnswerOpeningSays" = "Anfang sagt, was es bedeutet";
 "settingsDecisionsAnswerOpeningUnsaid" = "Anfang sagt nicht, was es bedeutet";
 "settingsDecisionsAnswerOpeningUnsure" = "Anfang: keine klare Antwort";

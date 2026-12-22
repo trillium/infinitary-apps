@@ -7308,6 +7308,8 @@
     <string name="settingsDecisionsAnswerEventUnrelated">لا علاقة له بوضوح</string>
     <string name="settingsDecisionsAnswerJobInside">ضمن العمل المسموح به</string>
     <string name="settingsDecisionsAnswerJobOutside">خارج العمل المسموح به</string>
+    <string name="settingsDecisionsAnswerNoteFinished">nothing left to do</string>
+    <string name="settingsDecisionsAnswerNoteUnfinished">work still to do</string>
     <string name="settingsDecisionsAnswerOpeningSays">البداية تقول ما تعنيه</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">البداية لا تقول ما تعنيه</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">البداية: تعذّر الحكم</string>

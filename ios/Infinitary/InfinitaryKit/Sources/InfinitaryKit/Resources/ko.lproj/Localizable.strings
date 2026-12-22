@@ -5565,6 +5565,8 @@
 "settingsDecisionsAnswerEventUnrelated" = "분명히 관련 없음";
 "settingsDecisionsAnswerJobInside" = "허용한 일에 속함";
 "settingsDecisionsAnswerJobOutside" = "허용한 일에 속하지 않음";
+"settingsDecisionsAnswerNoteFinished" = "nothing left to do";
+"settingsDecisionsAnswerNoteUnfinished" = "work still to do";
 "settingsDecisionsAnswerOpeningSays" = "첫머리가 의미를 말함";
 "settingsDecisionsAnswerOpeningUnsaid" = "첫머리가 의미를 말하지 않음";
 "settingsDecisionsAnswerOpeningUnsure" = "첫머리: 판단할 수 없음";

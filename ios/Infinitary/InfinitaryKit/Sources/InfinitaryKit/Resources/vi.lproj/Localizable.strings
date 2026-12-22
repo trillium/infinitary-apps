@@ -5565,6 +5565,8 @@
 "settingsDecisionsAnswerEventUnrelated" = "rõ ràng không liên quan";
 "settingsDecisionsAnswerJobInside" = "thuộc công việc đã cho phép";
 "settingsDecisionsAnswerJobOutside" = "ngoài công việc đã cho phép";
+"settingsDecisionsAnswerNoteFinished" = "nothing left to do";
+"settingsDecisionsAnswerNoteUnfinished" = "work still to do";
 "settingsDecisionsAnswerOpeningSays" = "phần mở đầu nói rõ ý nghĩa";
 "settingsDecisionsAnswerOpeningUnsaid" = "phần mở đầu chưa nói rõ ý nghĩa";
 "settingsDecisionsAnswerOpeningUnsure" = "phần mở đầu: không xác định được";

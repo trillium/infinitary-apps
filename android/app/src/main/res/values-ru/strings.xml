@@ -6876,6 +6876,8 @@
     <string name="settingsDecisionsAnswerEventUnrelated">явно не относится</string>
     <string name="settingsDecisionsAnswerJobInside">в рамках разрешённого задания</string>
     <string name="settingsDecisionsAnswerJobOutside">вне разрешённого задания</string>
+    <string name="settingsDecisionsAnswerNoteFinished">nothing left to do</string>
+    <string name="settingsDecisionsAnswerNoteUnfinished">work still to do</string>
     <string name="settingsDecisionsAnswerOpeningSays">начало говорит, что это значит</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">начало не говорит, что это значит</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">начало: не удалось определить</string>

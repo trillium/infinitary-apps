@@ -6228,6 +6228,8 @@
     <string name="settingsDecisionsAnswerEventUnrelated">明顯無關</string>
     <string name="settingsDecisionsAnswerJobInside">屬於已允許的工作</string>
     <string name="settingsDecisionsAnswerJobOutside">不屬於已允許的工作</string>
+    <string name="settingsDecisionsAnswerNoteFinished">nothing left to do</string>
+    <string name="settingsDecisionsAnswerNoteUnfinished">work still to do</string>
     <string name="settingsDecisionsAnswerOpeningSays">開頭說明了對你的意義</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">開頭沒說明對你的意義</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">開頭：無法判斷</string>

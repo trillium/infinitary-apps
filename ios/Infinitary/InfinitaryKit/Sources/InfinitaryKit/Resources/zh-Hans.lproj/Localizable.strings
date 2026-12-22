@@ -5565,6 +5565,8 @@
 "settingsDecisionsAnswerEventUnrelated" = "明显无关";
 "settingsDecisionsAnswerJobInside" = "属于已允许的工作";
 "settingsDecisionsAnswerJobOutside" = "不属于已允许的工作";
+"settingsDecisionsAnswerNoteFinished" = "nothing left to do";
+"settingsDecisionsAnswerNoteUnfinished" = "work still to do";
 "settingsDecisionsAnswerOpeningSays" = "开头说明了对你的意义";
 "settingsDecisionsAnswerOpeningUnsaid" = "开头没说明对你的意义";
 "settingsDecisionsAnswerOpeningUnsure" = "开头：无法判断";

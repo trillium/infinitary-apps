@@ -6444,6 +6444,8 @@
     <string name="settingsDecisionsAnswerEventUnrelated">plainly unrelated</string>
     <string name="settingsDecisionsAnswerJobInside">inside the allowed job</string>
     <string name="settingsDecisionsAnswerJobOutside">outside the allowed job</string>
+    <string name="settingsDecisionsAnswerNoteFinished">nothing left to do</string>
+    <string name="settingsDecisionsAnswerNoteUnfinished">work still to do</string>
     <string name="settingsDecisionsAnswerOpeningSays">opening says what it means</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">opening doesn\'t say what it means</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">opening: can\'t tell</string>

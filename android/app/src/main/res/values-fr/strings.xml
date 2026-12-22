@@ -6660,6 +6660,8 @@
     <string name="settingsDecisionsAnswerEventUnrelated">clairement sans rapport</string>
     <string name="settingsDecisionsAnswerJobInside">dans le travail autorisé</string>
     <string name="settingsDecisionsAnswerJobOutside">hors du travail autorisé</string>
+    <string name="settingsDecisionsAnswerNoteFinished">nothing left to do</string>
+    <string name="settingsDecisionsAnswerNoteUnfinished">work still to do</string>
     <string name="settingsDecisionsAnswerOpeningSays">le début dit ce qu’elle signifie</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">le début ne dit pas ce qu’elle signifie</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">début : impossible à dire</string>

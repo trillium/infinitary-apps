@@ -6228,6 +6228,8 @@
     <string name="settingsDecisionsAnswerEventUnrelated">rõ ràng không liên quan</string>
     <string name="settingsDecisionsAnswerJobInside">thuộc công việc đã cho phép</string>
     <string name="settingsDecisionsAnswerJobOutside">ngoài công việc đã cho phép</string>
+    <string name="settingsDecisionsAnswerNoteFinished">nothing left to do</string>
+    <string name="settingsDecisionsAnswerNoteUnfinished">work still to do</string>
     <string name="settingsDecisionsAnswerOpeningSays">phần mở đầu nói rõ ý nghĩa</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">phần mở đầu chưa nói rõ ý nghĩa</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">phần mở đầu: không xác định được</string>

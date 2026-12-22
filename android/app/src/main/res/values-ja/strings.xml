@@ -6228,6 +6228,8 @@
     <string name="settingsDecisionsAnswerEventUnrelated">明らかに無関係</string>
     <string name="settingsDecisionsAnswerJobInside">許可した作業に含まれる</string>
     <string name="settingsDecisionsAnswerJobOutside">許可した作業に含まれない</string>
+    <string name="settingsDecisionsAnswerNoteFinished">nothing left to do</string>
+    <string name="settingsDecisionsAnswerNoteUnfinished">work still to do</string>
     <string name="settingsDecisionsAnswerOpeningSays">冒頭で意味を伝えている</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">冒頭で意味を伝えていない</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">冒頭：判断できず</string>

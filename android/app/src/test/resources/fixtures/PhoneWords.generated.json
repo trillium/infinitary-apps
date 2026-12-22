@@ -4770,6 +4770,8 @@
   {"said":{"m":"settingsDecisionsAnswerEventUnrelated"},"words":"plainly unrelated"},
   {"said":{"m":"settingsDecisionsAnswerJobInside"},"words":"inside the allowed job"},
   {"said":{"m":"settingsDecisionsAnswerJobOutside"},"words":"outside the allowed job"},
+  {"said":{"m":"settingsDecisionsAnswerNoteFinished"},"words":"nothing left to do"},
+  {"said":{"m":"settingsDecisionsAnswerNoteUnfinished"},"words":"work still to do"},
   {"said":{"m":"settingsDecisionsAnswerOpeningSays"},"words":"opening says what it means"},
   {"said":{"m":"settingsDecisionsAnswerOpeningUnsaid"},"words":"opening doesn't say what it means"},
   {"said":{"m":"settingsDecisionsAnswerOpeningUnsure"},"words":"opening: can't tell"},

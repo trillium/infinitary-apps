@@ -161103,6 +161103,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `outside the allowed job`;
   }
+  function settingsDecisionsAnswerNoteFinished() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ñöţĥîñĝ ļéƒţ ţö ðö ~~~~~~]`;
+      case "ar-XB":
+        return `‮nothing left to do‬`;
+    }
+    return `nothing left to do`;
+  }
+  function settingsDecisionsAnswerNoteUnfinished() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ŵöŕķ šţîļļ ţö ðö ~~~~~~]`;
+      case "ar-XB":
+        return `‮work still to do‬`;
+    }
+    return `work still to do`;
+  }
   function settingsDecisionsAnswerOpeningSays() {
     switch (currentLanguage()) {
       case "ar":
@@ -285256,6 +285274,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionsAnswerEventUnrelated,
     settingsDecisionsAnswerJobInside,
     settingsDecisionsAnswerJobOutside,
+    settingsDecisionsAnswerNoteFinished,
+    settingsDecisionsAnswerNoteUnfinished,
     settingsDecisionsAnswerOpeningSays,
     settingsDecisionsAnswerOpeningUnsaid,
     settingsDecisionsAnswerOpeningUnsure,
@@ -293010,6 +293030,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionsAnswerEventUnrelated": [],
     "settingsDecisionsAnswerJobInside": [],
     "settingsDecisionsAnswerJobOutside": [],
+    "settingsDecisionsAnswerNoteFinished": [],
+    "settingsDecisionsAnswerNoteUnfinished": [],
     "settingsDecisionsAnswerOpeningSays": [],
     "settingsDecisionsAnswerOpeningUnsaid": [],
     "settingsDecisionsAnswerOpeningUnsure": [],

@@ -5565,6 +5565,8 @@
 "settingsDecisionsAnswerEventUnrelated" = "claramente sin relación";
 "settingsDecisionsAnswerJobInside" = "dentro del trabajo permitido";
 "settingsDecisionsAnswerJobOutside" = "fuera del trabajo permitido";
+"settingsDecisionsAnswerNoteFinished" = "nothing left to do";
+"settingsDecisionsAnswerNoteUnfinished" = "work still to do";
 "settingsDecisionsAnswerOpeningSays" = "el comienzo dice lo que significa";
 "settingsDecisionsAnswerOpeningUnsaid" = "el comienzo no dice lo que significa";
 "settingsDecisionsAnswerOpeningUnsure" = "comienzo: no se puede saber";

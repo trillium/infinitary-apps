@@ -6444,6 +6444,8 @@
     <string name="settingsDecisionsAnswerEventUnrelated">eindeutig unpassend</string>
     <string name="settingsDecisionsAnswerJobInside">gehört zum erlaubten Auftrag</string>
     <string name="settingsDecisionsAnswerJobOutside">außerhalb des erlaubten Auftrags</string>
+    <string name="settingsDecisionsAnswerNoteFinished">nothing left to do</string>
+    <string name="settingsDecisionsAnswerNoteUnfinished">work still to do</string>
     <string name="settingsDecisionsAnswerOpeningSays">Anfang sagt, was es bedeutet</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">Anfang sagt nicht, was es bedeutet</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">Anfang: keine klare Antwort</string>

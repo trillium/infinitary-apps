@@ -6228,6 +6228,8 @@
     <string name="settingsDecisionsAnswerEventUnrelated">분명히 관련 없음</string>
     <string name="settingsDecisionsAnswerJobInside">허용한 일에 속함</string>
     <string name="settingsDecisionsAnswerJobOutside">허용한 일에 속하지 않음</string>
+    <string name="settingsDecisionsAnswerNoteFinished">nothing left to do</string>
+    <string name="settingsDecisionsAnswerNoteUnfinished">work still to do</string>
     <string name="settingsDecisionsAnswerOpeningSays">첫머리가 의미를 말함</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">첫머리가 의미를 말하지 않음</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">첫머리: 판단할 수 없음</string>

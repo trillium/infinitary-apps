@@ -6868,6 +6868,8 @@
     <string name="settingsDecisionsAnswerEventUnrelated">wyraźnie bez związku</string>
     <string name="settingsDecisionsAnswerJobInside">w ramach dozwolonej pracy</string>
     <string name="settingsDecisionsAnswerJobOutside">poza dozwoloną pracą</string>
+    <string name="settingsDecisionsAnswerNoteFinished">nothing left to do</string>
+    <string name="settingsDecisionsAnswerNoteUnfinished">work still to do</string>
     <string name="settingsDecisionsAnswerOpeningSays">początek mówi, o co chodzi</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">początek nie mówi, o co chodzi</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">początek: nie da się ocenić</string>

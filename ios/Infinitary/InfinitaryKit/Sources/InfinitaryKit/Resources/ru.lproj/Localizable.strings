@@ -5565,6 +5565,8 @@
 "settingsDecisionsAnswerEventUnrelated" = "явно не относится";
 "settingsDecisionsAnswerJobInside" = "в рамках разрешённого задания";
 "settingsDecisionsAnswerJobOutside" = "вне разрешённого задания";
+"settingsDecisionsAnswerNoteFinished" = "nothing left to do";
+"settingsDecisionsAnswerNoteUnfinished" = "work still to do";
 "settingsDecisionsAnswerOpeningSays" = "начало говорит, что это значит";
 "settingsDecisionsAnswerOpeningUnsaid" = "начало не говорит, что это значит";
 "settingsDecisionsAnswerOpeningUnsure" = "начало: не удалось определить";

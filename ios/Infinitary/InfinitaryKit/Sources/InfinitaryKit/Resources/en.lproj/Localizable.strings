@@ -5565,6 +5565,8 @@
 "settingsDecisionsAnswerEventUnrelated" = "plainly unrelated";
 "settingsDecisionsAnswerJobInside" = "inside the allowed job";
 "settingsDecisionsAnswerJobOutside" = "outside the allowed job";
+"settingsDecisionsAnswerNoteFinished" = "nothing left to do";
+"settingsDecisionsAnswerNoteUnfinished" = "work still to do";
 "settingsDecisionsAnswerOpeningSays" = "opening says what it means";
 "settingsDecisionsAnswerOpeningUnsaid" = "opening doesn't say what it means";
 "settingsDecisionsAnswerOpeningUnsure" = "opening: can't tell";

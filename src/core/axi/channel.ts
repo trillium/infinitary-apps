@@ -61,6 +61,7 @@ import {
 import type { SecretsStorage, SecretsStorageState } from "../secrets/storageState";
 import type { BoundTool } from "../session/tools";
 import type { TaskStopsAnswer, TaskStopsCommand } from "../tasks/taskStops";
+import { watchCommand } from "../toolActivity/toolActivity";
 import { answerAppToolOp } from "./appToolCalls";
 import type { AppToolAnswer, BridgeToolSpec } from "./appToolCommands";
 import { appToolCommandSpec, isAppToolCommand } from "./appToolRegistry";
@@ -539,6 +540,7 @@ export class AxiChannel {
     request: IncomingMessage,
     response: ServerResponse,
     tools: TaskTools | { refused: string; help?: string },
+    asker = "you",
   ): Promise<void> {
     const answer = (outcome: Outcome): void => {
       response.writeHead(200, { "content-type": "text/plain; charset=utf-8" });
@@ -570,23 +572,27 @@ export class AxiChannel {
       });
       return;
     }
+    const command = {
+      tool,
+      argv: form.getAll("arg"),
+      bin: form.get("bin") || tool,
+      cwd: form.get("cwd") ?? "",
+      door: true,
+    };
     answer(
-      await this.run(
-        {
-          taskId: "person:captain",
-          keyFile: "",
-          digest: "",
-          tools,
-          appToolWords: "tools",
-          parked: new Map(),
-        },
-        {
-          tool,
-          argv: form.getAll("arg"),
-          bin: form.get("bin") || tool,
-          cwd: form.get("cwd") ?? "",
-          door: true,
-        },
+      // A connected program's call relayed by `mcp-call` shows as its tool call (connector.ts).
+      await watchCommand(asker, { ...command, quiet: command.argv[0] === "mcp-call" }, () =>
+        this.run(
+          {
+            taskId: "person:captain",
+            keyFile: "",
+            digest: "",
+            tools,
+            appToolWords: "tools",
+            parked: new Map(),
+          },
+          command,
+        ),
       ),
     );
   }
@@ -711,15 +717,21 @@ export class AxiChannel {
       );
       return;
     }
+    const command = {
+      tool,
+      argv: form.getAll("arg"),
+      bin: form.get("bin") || tool,
+      cwd: form.get("cwd") ?? "",
+      deadline,
+      ...(appSpecs ? { toolSpecs: appSpecs } : {}),
+    };
     answer(
-      await this.run(grant, {
-        tool,
-        argv: form.getAll("arg"),
-        bin: form.get("bin") || tool,
-        cwd: form.get("cwd") ?? "",
-        deadline,
-        ...(appSpecs ? { toolSpecs: appSpecs } : {}),
-      }),
+      // The load wrapper's own claims and receipts are not a command anyone typed.
+      await watchCommand(
+        { task: grant.taskId },
+        { ...command, quiet: tool === LOAD_COMMAND && loadOperation(command.argv) },
+        () => this.run(grant, command),
+      ),
     );
   }
 

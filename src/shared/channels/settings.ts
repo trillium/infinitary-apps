@@ -687,4 +687,19 @@ export const settingsChannels = {
     request: z.tuple([z.boolean()]),
     response: z.boolean(),
   },
+  // Whether tool calls and commands show on the live feed a sidecar display reads (docs/tool-activity.md).
+  "inf:settings:tool-activity:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:settings:tool-activity:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
 } as const satisfies Record<string, ChannelDeclaration>;

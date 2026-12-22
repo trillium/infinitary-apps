@@ -474,6 +474,16 @@ On a phone, press **Open the log** on the card your first mate puts up; the same
 That browser keeps a link of its own, listed under **Log links**, which replaces the one that computer or phone had.
 The device is on your tailnet, and the web view is turned on.
 
+## Tool calls on a display
+
+**Tool calls on a display**, in the same list, puts each tool call your first mate, your crew and connected programs make, and each Infinitary command, on a live page with what ran and what came back.
+Open `http://<computer>:47625/live` in a browser, where `<computer>` is the name of the computer your first mate runs on, or show that address on a Sidecar display panel.
+This computer and your own devices on your tailnet can open it; other devices and other sites' pages cannot.
+The newest call shows large, and pressing another in the list of recent calls below it shows that one.
+Keys, tokens and passwords in a call are hidden, but your own words, paths and what came back are shown.
+It is on by default; turn the switch off and nothing is kept and the page stops answering.
+Calls a crewmate makes while it works on another of your computers do not show yet.
+
 ## Private sites
 
 The **Private sites** box lists sites on your office, home or VPN network that task browsers may open.

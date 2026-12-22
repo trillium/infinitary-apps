@@ -1,0 +1,63 @@
+# Tool calls on a display
+
+The first mate's computer serves a live page of every tool call and Infinitary command it runs, with what ran and what came back, for a display beside the person's screen, such as a Sidecar panel.
+It is a fork feature (`.capabilities/tool-activity.md`), on by default, with one switch in Settings → Integrations, Tool calls on a display.
+
+## What is recorded
+
+`src/core/toolActivity/toolActivity.ts` keeps the feed: the newest 200 calls in memory, never on disk, each with its kind, its tool or program, the line that ran, who called it, ok or error, how long it took, its arguments and what came back.
+Each call is recorded once, when it ends, by the one seam it passes through:
+
+- The first mate's tools, wrapped where its seat builds them (`firstmateAgent.ts`); the caller is the id `firstmate`.
+- A crewmate's tools on this computer, wrapped in `servedCrewmateSpec` (`crewSession.ts`) after the app tools a command answers are split away, so a bridged tool shows once, as its command; the caller is the task's key.
+- A connected program's tool call through `infinitary-axi mcp` (`connector.ts`); the caller is the program's name.
+- An `infinitary-axi` command, the crew's in `AxiChannel.handle` and the person's own at the command door in `AxiChannel.person` (`channel.ts`), and a `POST /command` request (`httpCommands.ts`); the caller is the task's key, or the id `crew` for the crew's programs at the door or `you` for the person.
+  The page words each caller id from the catalog and shows a key or a program's name as it is.
+
+A person's `mcp-call` is quiet at the door, since the connector records the tool call it relays, and so is the load wrapper's own traffic (`claim`, `receipt`, `peak`, `own`), which the run it wraps already shows.
+A model program's own tools, such as a crewmate's shell, file and search tools, are not Infinitary's and are not recorded; an Infinitary command run in that shell is.
+A crewmate placed on another computer runs its tools there, so its calls are not on this page yet; its commands that reach this computer's door are.
+
+## What a call keeps
+
+Arguments are redacted with `redactDeep` and what came back and the line that ran with `redactObserveText` (`src/core/observe/redact.ts`), so a key, token or password in them shows as a mark.
+Arguments keep at most 2,000 characters and what came back at most 4,000; the event says how many more there were.
+A tool's pictures are counted, never kept.
+Recording never throws: a fault in the feed leaves the call's answer as it was.
+
+## The setting
+
+`SettingsStore` keeps `tool-activity`, read as on unless it is `false`.
+The core reads it at start (`startToolActivity`, `src/core/index.ts`), and `inf:settings:tool-activity:set` turns it at once.
+Off forgets every kept call, starts the count again from 1, and closes the page's listener; on opens it again at the same port.
+The first mate turns it on the captain's ask with the `tool-activity` catalog line (`src/shared/toolActivityActions.ts`); a panel never does.
+A window-only computer never starts the core, so it records nothing and listens nowhere.
+
+## The page
+
+`src/main/toolActivity/feedServer.ts` listens in the app's main process on port 47625 (`TOOL_ACTIVITY_PORT`, `src/shared/toolActivity.ts`), on loopback and on each Tailscale address of this computer, looking again every minute for one that came up later.
+It answers GET and HEAD only:
+
+- `/live`: the page (`livePage.ts`), self-contained in the app's look, with its words from the catalog; the newest call large, and the 40 most recent as a list where a press shows that call large instead.
+- `/live/recent?limit=&since=`: `{ newest, kept, events }`, the events newer than `since`.
+- `/live/config`: `{ name, kept, newest }`.
+- `/live/events`: a server-sent event stream, `hello` with the newest number, then every kept call and each new one; at most 50 at once.
+
+The page follows the stream where it can and otherwise reads `/live/recent` every 2 seconds, which is how a Sidecar web view half reads it, since that half removes `EventSource`.
+When the feed's newest number is lower than the page's, the switch was turned off and on, and the page starts over.
+
+## Who reads it
+
+The listener admits loopback, and a tailnet device only when the web view's owner check names it the captain's own and untagged (`keylessAdmitted`, `src/main/webView/webView.ts`).
+It refuses a `Host` that is not this computer's (DNS rebinding), an `Origin` other than the page's own, and any method but GET and HEAD.
+It sets no CORS header, caches nothing, and sends a content security policy that lets the page reach only its own address.
+
+## Showing it on Sidecar
+
+A Sidecar server fetches a web page through its proxy, whose allow list must name `http://<first mate's computer>:47625`.
+An app whose source is `http://<first mate's computer>:47625/live` then shows it; the page fits a narrow pane and polls.
+
+## In a journey
+
+`tests/e2e/launch.ts` sets `INFINITARY_TOOL_ACTIVITY_PORT=0` and `INFINITARY_TOOL_ACTIVITY_TAILNET=0`, so each journey's app listens on loopback alone at a port the system picks and never on the computer's tailnet.
+A spec that reads the page passes its own claimed port in `env`.

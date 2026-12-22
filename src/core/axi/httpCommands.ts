@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { writeJson } from "../connection/commandAdmission";
+import { recordHttpCommand } from "../toolActivity/toolActivity";
 import { CaptainInvalid, type TaskTools } from "./channel";
 
 /**
@@ -115,6 +116,7 @@ export async function answerHttpCommand(
   request: IncomingMessage,
   response: ServerResponse,
   tools: TaskTools | Refused,
+  caller = "you",
 ): Promise<void> {
   if ("refused" in tools) {
     request.resume();
@@ -161,17 +163,21 @@ export async function answerHttpCommand(
       "VALIDATION_ERROR",
       invoke.id === undefined ? {} : { id: invoke.id },
     );
+  const started = Date.now();
+  const shown = { caller, channel: invoke.channel, args: invoke.args, started };
   try {
     const answer = await captain["captain.request"]({
       channel: invoke.channel,
       args: invoke.args,
     });
+    recordHttpCommand({ ...shown, ok: true, returned: answer.value });
     writeJson(response, 200, {
       ...(invoke.id === undefined ? {} : { id: invoke.id }),
       ok: true,
       value: answer.value,
     });
   } catch (error) {
+    recordHttpCommand({ ...shown, ok: false, returned: error });
     threw(response, error, invoke.id);
   }
 }

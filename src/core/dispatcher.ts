@@ -105,6 +105,7 @@ import { DeviceTailscaleHub } from "./tailscale/deviceTailscale";
 import { ProjectKeyRefusal } from "./tasks/projectKey";
 import { recentFeed } from "./tasks/taskFeed";
 import { taskRowChannels } from "./tasks/taskRowChannels";
+import { setToolActivity } from "./toolActivity/toolActivity";
 import { dispatcherHomeUpdates } from "./update/homeUpdateWiring";
 import { createUpdateHold } from "./update/updateHold";
 import { homeViewWindows, type ViewWindows } from "./viewWindows";
@@ -1210,6 +1211,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:settings:words-act:set": (enabled) => {
       services.settings.setWordsActLikeClicks(enabled);
       return services.settings.getWordsActLikeClicks();
+    },
+    "inf:settings:tool-activity:get": () => services.settings.getToolActivity(),
+    "inf:settings:tool-activity:set": (enabled) => {
+      services.settings.setToolActivity(enabled);
+      setToolActivity(enabled);
+      return services.settings.getToolActivity();
     },
     "inf:settings:notifications:get": () => services.settings.getNotificationsEnabled(),
 

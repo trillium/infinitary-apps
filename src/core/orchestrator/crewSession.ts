@@ -49,6 +49,7 @@ import {
   type ThinkingLevel,
 } from "../session/session";
 import { type BoundTool, bindTools, type CrewmateToolDelegate } from "../session/tools";
+import { watchTools } from "../toolActivity/toolActivity";
 import { approvalOwner, type MergeIssuer, mergeApprover } from "./mergeIssuerWords";
 import { type RestartStanding, restartStandingWords } from "./restartStanding";
 
@@ -544,7 +545,9 @@ function servedCrewmateSpec(
       : held
         ? [held]
         : [];
-  const tools = split ? [...split.kept, ...carried] : answered;
+  // Each call shows on the live feed under the task's key (docs/tool-activity.md);
+  // a bridged command shows there as the command its shell ran.
+  const tools = watchTools(split ? [...split.kept, ...carried] : answered, { task: spec.taskId });
   const commandsNote = split
     ? appCommandsNote(
         split.commands,

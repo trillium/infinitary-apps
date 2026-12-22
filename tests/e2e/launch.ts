@@ -646,6 +646,10 @@ export function hermeticEnv(input: {
     // the journeys expect (docs/i18n.md, "The language choice").
     INFINITARY_LANGUAGE: "en",
     INFINITARY_CONNECTION_LOOPBACK_PORT: loopbackPort,
+    // The tool-call feed listens on loopback alone, at a port the system picks,
+    // unless the spec names its own (docs/tool-activity.md, "In a journey").
+    INFINITARY_TOOL_ACTIVITY_PORT: "0",
+    INFINITARY_TOOL_ACTIVITY_TAILNET: "0",
   };
 }
 

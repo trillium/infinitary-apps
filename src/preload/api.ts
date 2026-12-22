@@ -738,6 +738,11 @@ export function createApi(
         readableRequest("inf:settings:words-act:set", () =>
           invoke("inf:settings:words-act:set", enabled),
         ),
+      getToolActivity: () => invoke("inf:settings:tool-activity:get"),
+      setToolActivity: (enabled) =>
+        readableRequest("inf:settings:tool-activity:set", () =>
+          invoke("inf:settings:tool-activity:set", enabled),
+        ),
       getNotifications: () => invoke("inf:settings:notifications:get"),
       setNotifications: (enabled) =>
         readableRequest("inf:settings:notifications:set", () =>

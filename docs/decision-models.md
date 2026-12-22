@@ -200,7 +200,7 @@ Settings words each row from the catalog in the window's language (`DecisionsGro
 Each entry has a kind:
 
 - `always-on`: Infinitary needs it to work; its switch shows on and locked (task classification).
-- `default-on`: on until the person turns it off (reply checks, which Settings names Propose standing direction, the computer question, the awake question, the reviewer question, the saved-reset question, the merge question, the action review and, in this fork, the bot comment screen).
+- `default-on`: on until the person turns it off (reply checks, which Settings names Propose standing direction, the computer question, the awake question, the reviewer question, the saved-reset question, the merge question, the action review and, in this fork, the bot comment screen and the note digest).
 - `needs-ok`: off until the person agrees to its own disclosure in the consent dialog, once (the event screen, the reader check and requests inside a job, below).
 
 The person's switches are their own settings row, `decision-uses`, holding only the uses they switched.
@@ -271,6 +271,8 @@ The listed uses are:
   It keeps readings for the run as the app does and reports `directionWordings`, the distinct direction wordings read, beside `readingCalls`, the reading requests it sent, which kept readings hold to three per wording.
 - `action-review`, Review crew actions: under Automatic review, each crewmate command, web request and edit outside its working copy is asked `allow` or a block, reading the call, the task's goal, the captain's own words, the crewmate's newest work and the organization's review rules; anything but `allow` within 20 seconds stops the call (`docs/action-gate.md`, "The reviewer").
   It is on by default because it asks only in the mode the person or their administrator chose for this review; turned off, every call it would read is stopped.
+- `note-digest`, Daily note digest: each morning, every crewmate note from the day before that asks nothing and has no other card open about its task is asked, one request per note, whether it leaves anything still to do, reading its title and whole words, and answers `finished`, `unfinished` or `unclear`; the `finished` notes go into one note and are read, which closes their tasks (`docs/card-threads.md`, "The morning digest").
+  It is on by default because it reads only what crewmates already showed the person, on the person's own models or a decision model they approved, and off it is the feature's only switch: nothing is read and no digest goes up.
 
 A program's `ask()` is not a use: it asks for JSON in a shape it chooses, which a decision model cannot be relied on to give, so `ProgramQuestions` asks the person's own models apart from this list (`docs/programs.md`).
 

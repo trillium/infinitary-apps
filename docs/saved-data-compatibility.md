@@ -1490,3 +1490,10 @@ A task the first mate set to merge by itself at its start keeps the direction it
 Both are optional fields in JSON the tables already hold, so no migration adds them, and a task saved before them merges as its setting says with no direction named.
 An older build does not read either, so it still merges the task by its setting, shows no direction on its merge lines and holds nothing for that direction.
 The format revision therefore stays at 1.
+
+## The morning digest's day
+
+The morning digest keeps the local midnight of the day it last ran, in epoch milliseconds, in the `note-digest-day` settings row (`docs/card-threads.md`, "The morning digest"); this build reads a missing or unreadable row as no day yet.
+Its switch is a `note-digest` entry in the `decision-uses` row, whose keys are any use id, so an older build keeps it as written and lists no row for it.
+The digest note is an ordinary first mate note with its question record, and each note it reads is an ordinary resolution recorded as the app's press, which an older build reads as any other.
+It adds no table and no migration, so the format revision stays at 1.

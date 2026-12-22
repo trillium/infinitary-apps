@@ -52,6 +52,7 @@ export const DECISION_USE_IDS = [
   "inside-job",
   "action-review",
   "merge",
+  "note-digest",
 ] as const;
 export type DecisionUseId = (typeof DECISION_USE_IDS)[number];
 
@@ -215,6 +216,17 @@ export const DECISION_USES: readonly DecisionUse[] = [
     // It is asked on the picked answerer like every use, so a Jev or
     // OpenRouter answerer reviews only once its current screen, which names
     // task details, replies, conversation and code, was approved.
+    approval: DECISION_APPROVAL_VERSION,
+  },
+  {
+    id: "note-digest",
+    // The window shows the catalog's words in the person's language (DecisionsGroup).
+    name: englishOf(said("settingsDecisionUseNoteDigestName")),
+    reads: englishOf(said("settingsDecisionUseNoteDigestReads")),
+    // The feature's one switch, on as the fork ships each feature asked for:
+    // off, no note is read and no digest goes up (docs/card-threads.md,
+    // "The morning digest").
+    kind: "default-on",
     approval: DECISION_APPROVAL_VERSION,
   },
 ];

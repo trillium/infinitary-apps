@@ -1244,6 +1244,12 @@
     <string name="cardNoteCommentLabel">Comentar esta parte</string>
     <string name="cardNoteCopied">Copiado</string>
     <string name="cardNoteCopy">Copiar</string>
+    <plurals name="cardNoteDigestOpening">
+        <item quantity="one">One note from yesterday asked you nothing. Its words are here, and its task closes.</item>
+        <item quantity="other">%1$s notes from yesterday asked you nothing. Their words are here, and their tasks close.</item>
+    </plurals>
+    <string name="cardNoteDigestTitle">Notes from yesterday</string>
+    <string name="cardNoteDigestWords">What each note said</string>
     <string name="cardNoteDiscardHint">Cancelar descarta seu comentário. Pôr na fila o mantém.</string>
     <string name="cardNoteEdit">Editar</string>
     <string name="cardNoteEditUnavailable">A edição não está disponível nesta visualização</string>
@@ -6621,6 +6627,8 @@
     <string name="settingsDecisionUseKindReads">Cada tarefa nova roda em um modelo adequado ao trabalho, então tarefas simples gastam menos da franquia do seu plano. Para isso, lê o título e o objetivo da tarefa, suas palavras, o projeto dela e o trabalho relacionado.</string>
     <string name="settingsDecisionUseMergeName">Mesclar conforme suas diretrizes</string>
     <string name="settingsDecisionUseMergeReads">Ao solicitar uma mesclagem, o modelo compara o cartão, os nomes dos arquivos alterados e as contagens de linhas, a origem da tarefa, a revisão e suas palavras com suas diretrizes permanentes. O diff não é enviado.</string>
+    <string name="settingsDecisionUseNoteDigestName">Daily note digest</string>
+    <string name="settingsDecisionUseNoteDigestReads">Each morning, the notes from the day before that ask you nothing go into one note, one line each, and their tasks close. A note that names work still to do, or whose task has another card open, stays out. It reads each such note\'s title and words.</string>
     <string name="settingsDecisionUseReplyChecksName">Propor diretrizes permanentes</string>
     <string name="settingsDecisionUseReplyChecksReads">Quando você diz ao seu imediato como gosta que as coisas sejam feitas, ele se oferece para guardar isso como uma diretriz permanente do projeto, para você não precisar repetir. Para isso, lê suas novas respostas, a conversa em volta delas e o cartão que você respondeu.</string>
     <string name="settingsDecisionUseReviewerName">Escolher um modelo para as revisões</string>

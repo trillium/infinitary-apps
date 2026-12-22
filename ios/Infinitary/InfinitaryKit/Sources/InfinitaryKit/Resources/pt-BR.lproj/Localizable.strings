@@ -956,6 +956,8 @@
 "cardNoteCommentLabel" = "Comentar esta parte";
 "cardNoteCopied" = "Copiado";
 "cardNoteCopy" = "Copiar";
+"cardNoteDigestTitle" = "Notes from yesterday";
+"cardNoteDigestWords" = "What each note said";
 "cardNoteDiscardHint" = "Cancelar descarta seu comentário. Pôr na fila o mantém.";
 "cardNoteEdit" = "Editar";
 "cardNoteEditUnavailable" = "A edição não está disponível nesta visualização";
@@ -5530,6 +5532,8 @@
 "settingsDecisionUseKindReads" = "Cada tarefa nova roda em um modelo adequado ao trabalho, então tarefas simples gastam menos da franquia do seu plano. Para isso, lê o título e o objetivo da tarefa, suas palavras, o projeto dela e o trabalho relacionado.";
 "settingsDecisionUseMergeName" = "Mesclar conforme suas diretrizes";
 "settingsDecisionUseMergeReads" = "Ao solicitar uma mesclagem, o modelo compara o cartão, os nomes dos arquivos alterados e as contagens de linhas, a origem da tarefa, a revisão e suas palavras com suas diretrizes permanentes. O diff não é enviado.";
+"settingsDecisionUseNoteDigestName" = "Daily note digest";
+"settingsDecisionUseNoteDigestReads" = "Each morning, the notes from the day before that ask you nothing go into one note, one line each, and their tasks close. A note that names work still to do, or whose task has another card open, stays out. It reads each such note's title and words.";
 "settingsDecisionUseReplyChecksName" = "Propor diretrizes permanentes";
 "settingsDecisionUseReplyChecksReads" = "Quando você diz ao seu imediato como gosta que as coisas sejam feitas, ele se oferece para guardar isso como uma diretriz permanente do projeto, para você não precisar repetir. Para isso, lê suas novas respostas, a conversa em volta delas e o cartão que você respondeu.";
 "settingsDecisionUseReviewerName" = "Escolher um modelo para as revisões";

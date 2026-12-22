@@ -1244,6 +1244,12 @@
     <string name="cardNoteCommentLabel">Commentaire sur cette partie</string>
     <string name="cardNoteCopied">Copié</string>
     <string name="cardNoteCopy">Copier</string>
+    <plurals name="cardNoteDigestOpening">
+        <item quantity="one">One note from yesterday asked you nothing. Its words are here, and its task closes.</item>
+        <item quantity="other">%1$s notes from yesterday asked you nothing. Their words are here, and their tasks close.</item>
+    </plurals>
+    <string name="cardNoteDigestTitle">Notes from yesterday</string>
+    <string name="cardNoteDigestWords">What each note said</string>
     <string name="cardNoteDiscardHint">Annuler supprime votre commentaire. Garder le conserve.</string>
     <string name="cardNoteEdit">Modifier</string>
     <string name="cardNoteEditUnavailable">La modification n’est pas disponible dans cette vue</string>
@@ -6621,6 +6627,8 @@
     <string name="settingsDecisionUseKindReads">Chaque nouvelle tâche s’exécute sur un modèle adapté au travail, pour que les tâches simples consomment moins de l’allocation de votre forfait. Pour cela, elle lit le titre et l’objectif de la tâche, vos mots, son projet et le travail lié.</string>
     <string name="settingsDecisionUseMergeName">Fusionner selon vos directives</string>
     <string name="settingsDecisionUseMergeReads">À la demande de fusion, le modèle compare la carte, les noms des fichiers modifiés et les nombres de lignes, l’origine de la tâche, la revue et vos mots avec vos directives permanentes. Il ne reçoit aucun diff.</string>
+    <string name="settingsDecisionUseNoteDigestName">Daily note digest</string>
+    <string name="settingsDecisionUseNoteDigestReads">Each morning, the notes from the day before that ask you nothing go into one note, one line each, and their tasks close. A note that names work still to do, or whose task has another card open, stays out. It reads each such note\'s title and words.</string>
     <string name="settingsDecisionUseReplyChecksName">Proposer des consignes permanentes</string>
     <string name="settingsDecisionUseReplyChecksReads">Quand vous dites à votre second comment vous aimez que les choses soient faites, il propose de le garder comme consigne permanente du projet, pour que vous n’ayez pas à le répéter. Pour cela, il lit vos nouvelles réponses, la conversation autour et la carte à laquelle vous avez répondu.</string>
     <string name="settingsDecisionUseReviewerName">Choisir un modèle pour les revues</string>

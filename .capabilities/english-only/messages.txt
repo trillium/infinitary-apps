@@ -45,6 +45,9 @@ automationPacedOff
 automationPacedOn
 cardClaudeOwnFolderUseToken
 cardClaudeOwnFolderUseTokenFrom
+cardNoteDigestOpening
+cardNoteDigestTitle
+cardNoteDigestWords
 cardPageEnd
 cardPageNoteClosedMark
 cardPageNoteLead
@@ -466,6 +469,8 @@ settingsConnectorZoom
 settingsConnectorZoomNote
 settingsDecisionUseBotCommentsName
 settingsDecisionUseBotCommentsReads
+settingsDecisionUseNoteDigestName
+settingsDecisionUseNoteDigestReads
 settingsDecisionsAnswerBotNothing
 settingsDecisionsAnswerBotWork
 settingsDecisionsLastAnswer

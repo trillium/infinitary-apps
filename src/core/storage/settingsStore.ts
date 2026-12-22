@@ -1519,6 +1519,19 @@ export class SettingsStore {
     this.set("tag-auto-since", at);
   }
 
+  /**
+   * The start of the local day whose morning digest last ran (docs/card-threads.md,
+   * "The morning digest"): a morning runs once. Absent until the first one.
+   */
+  getNoteDigestDay(): number | null {
+    const parsed = z.number().finite().safeParse(this.get("note-digest-day"));
+    return parsed.success ? parsed.data : null;
+  }
+
+  setNoteDigestDay(dayStart: number): void {
+    this.set("note-digest-day", dayStart);
+  }
+
   /** Whether the captain's words run the acts their click runs: default on. */
   getWordsActLikeClicks(): boolean {
     return this.get("words-act-like-clicks") !== false;

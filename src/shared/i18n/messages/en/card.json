@@ -430,6 +430,13 @@
   "cardNoteCommentLabel": "Comment on this part",
   "cardNoteCopied": "Copied",
   "cardNoteCopy": "Copy",
+  "cardNoteDigestOpening": {
+    "plural": "count",
+    "one": "One note from yesterday asked you nothing. Its words are here, and its task closes.",
+    "other": "{count} notes from yesterday asked you nothing. Their words are here, and their tasks close."
+  },
+  "cardNoteDigestTitle": "Notes from yesterday",
+  "cardNoteDigestWords": "What each note said",
   "cardNoteDiscardHint": "Cancel discards your comment. Queue keeps it.",
   "cardNoteEdit": "Edit",
   "cardNoteEditUnavailable": "Editing is unavailable in this view",

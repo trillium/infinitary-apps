@@ -1415,6 +1415,12 @@
     <string name="cardNoteCommentLabel">تعليق على هذا الجزء</string>
     <string name="cardNoteCopied">نُسخ</string>
     <string name="cardNoteCopy">نسخ</string>
+    <plurals name="cardNoteDigestOpening">
+        <item quantity="one">One note from yesterday asked you nothing. Its words are here, and its task closes.</item>
+        <item quantity="other">%1$s notes from yesterday asked you nothing. Their words are here, and their tasks close.</item>
+    </plurals>
+    <string name="cardNoteDigestTitle">Notes from yesterday</string>
+    <string name="cardNoteDigestWords">What each note said</string>
     <string name="cardNoteDiscardHint">الإلغاء يتجاهل تعليقك. الإضافة إلى القائمة تحفظه.</string>
     <string name="cardNoteEdit">تعديل</string>
     <string name="cardNoteEditUnavailable">التعديل غير متاح في هذه الواجهة</string>
@@ -7269,6 +7275,8 @@
     <string name="settingsDecisionUseKindReads">تعمل كل مهمة جديدة على نموذج يناسب العمل، فتستهلك المهام السهلة قدرًا أقل من رصيد باقتك. ويقرأ لذلك عنوان المهمة وهدفها وكلماتك ومشروعها والأعمال المرتبطة بها.</string>
     <string name="settingsDecisionUseMergeName">الدمج وفق توجيهاتك</string>
     <string name="settingsDecisionUseMergeReads">عند طلب الدمج، يقارن نموذج القرار البطاقة وأسماء الملفات المعدّلة وأعداد الأسطر ومصدر المهمة والمراجعة وكلماتك بتوجيهاتك الدائمة. لا يُرسل محتوى الفروق.</string>
+    <string name="settingsDecisionUseNoteDigestName">Daily note digest</string>
+    <string name="settingsDecisionUseNoteDigestReads">Each morning, the notes from the day before that ask you nothing go into one note, one line each, and their tasks close. A note that names work still to do, or whose task has another card open, stays out. It reads each such note\'s title and words.</string>
     <string name="settingsDecisionUseReplyChecksName">اقتراح توجيه دائم</string>
     <string name="settingsDecisionUseReplyChecksReads">حين تخبر نائب القبطان كيف تحب أن تُنجز الأمور، يعرض أن يحتفظ بذلك توجيهًا دائمًا للمشروع، فلا تحتاج إلى قوله مرة أخرى. ويقرأ لذلك ردودك الجديدة والمحادثة حولها والبطاقة التي أجبت عنها.</string>
     <string name="settingsDecisionUseReviewerName">اختيار نموذج للمراجعات</string>

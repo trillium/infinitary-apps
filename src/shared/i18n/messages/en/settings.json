@@ -527,6 +527,8 @@
   "settingsDecisionUseKindReads": "Each new task runs on a model that fits the work, so easy tasks spend less of your plan's allowance. It reads the task's title, goal and your words, its project and related work.",
   "settingsDecisionUseMergeName": "Merge under your directions",
   "settingsDecisionUseMergeReads": "At a merge request, compare the card, changed file names and counts, task origin, review and your words with your standing directions. No diff is sent.",
+  "settingsDecisionUseNoteDigestName": "Daily note digest",
+  "settingsDecisionUseNoteDigestReads": "Each morning, the notes from the day before that ask you nothing go into one note, one line each, and their tasks close. A note that names work still to do, or whose task has another card open, stays out. It reads each such note's title and words.",
   "settingsDecisionUseReplyChecksName": "Propose standing direction",
   "settingsDecisionUseReplyChecksReads": "When you tell your first mate how you like things done, it offers to keep that as a standing direction for the project, so you don't have to say it again. It reads your new replies, the conversation around them and the card you answered.",
   "settingsDecisionUseReviewerName": "Choose a model for reviews",

@@ -816,6 +816,10 @@ const USE_WORDS: Record<
     name: m.settingsDecisionUseActionReviewName,
     reads: m.settingsDecisionUseActionReviewReads,
   },
+  "note-digest": {
+    name: m.settingsDecisionUseNoteDigestName,
+    reads: m.settingsDecisionUseNoteDigestReads,
+  },
 };
 
 function wordsOf(id: string) {

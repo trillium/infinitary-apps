@@ -1301,6 +1301,12 @@
     <string name="cardNoteCommentLabel">Комментарий к этой части</string>
     <string name="cardNoteCopied">Скопировано</string>
     <string name="cardNoteCopy">Скопировать</string>
+    <plurals name="cardNoteDigestOpening">
+        <item quantity="one">One note from yesterday asked you nothing. Its words are here, and its task closes.</item>
+        <item quantity="other">%1$s notes from yesterday asked you nothing. Their words are here, and their tasks close.</item>
+    </plurals>
+    <string name="cardNoteDigestTitle">Notes from yesterday</string>
+    <string name="cardNoteDigestWords">What each note said</string>
     <string name="cardNoteDiscardHint">«Отменить» отбрасывает ваш комментарий. «В очередь» сохраняет его.</string>
     <string name="cardNoteEdit">Изменить</string>
     <string name="cardNoteEditUnavailable">В этом виде редактирование недоступно</string>
@@ -6837,6 +6843,8 @@
     <string name="settingsDecisionUseKindReads">Каждая новая задача выполняется на модели, подходящей для этой работы, поэтому простые задачи расходуют меньше лимита вашего тарифа. Читает название и цель задачи, ваши слова, её проект и связанную работу.</string>
     <string name="settingsDecisionUseMergeName">Слияние по вашим указаниям</string>
     <string name="settingsDecisionUseMergeReads">При запросе слияния модель сопоставляет карточку, имена изменённых файлов и число строк, источник задачи, результат проверки и ваши слова с постоянными указаниями. Текст изменений не отправляется.</string>
+    <string name="settingsDecisionUseNoteDigestName">Daily note digest</string>
+    <string name="settingsDecisionUseNoteDigestReads">Each morning, the notes from the day before that ask you nothing go into one note, one line each, and their tasks close. A note that names work still to do, or whose task has another card open, stays out. It reads each such note\'s title and words.</string>
     <string name="settingsDecisionUseReplyChecksName">Предлагать постоянное указание</string>
     <string name="settingsDecisionUseReplyChecksReads">Когда вы говорите старпому, как вам нравится, чтобы всё делалось, он предлагает сохранить это как постоянное указание для проекта, чтобы вам не пришлось повторять. Читает ваши новые ответы, разговор вокруг них и карточку, на которую вы ответили.</string>
     <string name="settingsDecisionUseReviewerName">Выбирать модель для ревью</string>

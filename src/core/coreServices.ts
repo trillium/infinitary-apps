@@ -41,6 +41,7 @@ import type { HomeSource } from "./connection/connection";
 import type { Connector } from "./connector/connector";
 import type { DecisionModels } from "./decisions/decisionModel";
 import type { EventScreenOffer } from "./decisions/eventScreenOffer";
+import type { startNoteDigest } from "./decisions/noteDigest";
 import type { startCorrections } from "./decisions/startCorrections";
 import type { startTaskTagger } from "./decisions/taskTagger";
 import type { HomeAnnouncement } from "./devices/announce";
@@ -206,6 +207,8 @@ export type CoreServices = {
   corrections?: ReturnType<typeof startCorrections>;
   /** Automatic tagging and Check existing tasks (docs/task-tags.md). */
   tagging?: ReturnType<typeof startTaskTagger>;
+  /** The morning digest of notes that ask nothing (docs/card-threads.md, "The morning digest"). */
+  noteDigest?: ReturnType<typeof startNoteDigest>;
   supervisor: CrewSupervisor;
   /** The one task writer (task-system P0/P1); the record every surface reads. */
   tasks: TaskService;

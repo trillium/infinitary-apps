@@ -1299,6 +1299,12 @@
     <string name="cardNoteCommentLabel">Skomentuj tę część</string>
     <string name="cardNoteCopied">Skopiowano</string>
     <string name="cardNoteCopy">Kopiuj</string>
+    <plurals name="cardNoteDigestOpening">
+        <item quantity="one">One note from yesterday asked you nothing. Its words are here, and its task closes.</item>
+        <item quantity="other">%1$s notes from yesterday asked you nothing. Their words are here, and their tasks close.</item>
+    </plurals>
+    <string name="cardNoteDigestTitle">Notes from yesterday</string>
+    <string name="cardNoteDigestWords">What each note said</string>
     <string name="cardNoteDiscardHint">„Anuluj” odrzuca twój komentarz. „Do kolejki” go zachowuje.</string>
     <string name="cardNoteEdit">Edytuj</string>
     <string name="cardNoteEditUnavailable">Edycja jest niedostępna w tym widoku</string>
@@ -6829,6 +6835,8 @@
     <string name="settingsDecisionUseKindReads">Każde nowe zadanie działa na modelu dopasowanym do pracy, więc łatwe zadania zużywają mniej limitu twojego planu. Odczytuje tytuł i cel zadania, twoje słowa, jego projekt i powiązaną pracę.</string>
     <string name="settingsDecisionUseMergeName">Scalanie według twoich wytycznych</string>
     <string name="settingsDecisionUseMergeReads">Gdy pojawia się prośba o scalenie, porównuje kartę, nazwy zmienionych plików i liczby zmienionych wierszy, pochodzenie zadania, recenzję i twoje słowa z twoimi stałymi wytycznymi. Treść zmian nie jest wysyłana.</string>
+    <string name="settingsDecisionUseNoteDigestName">Daily note digest</string>
+    <string name="settingsDecisionUseNoteDigestReads">Each morning, the notes from the day before that ask you nothing go into one note, one line each, and their tasks close. A note that names work still to do, or whose task has another card open, stays out. It reads each such note\'s title and words.</string>
     <string name="settingsDecisionUseReplyChecksName">Proponowanie stałych wytycznych</string>
     <string name="settingsDecisionUseReplyChecksReads">Gdy mówisz pierwszemu oficerowi, jak lubisz, żeby coś było robione, proponuje zachowanie tego jako stałej wytycznej dla projektu, żeby nie trzeba było tego powtarzać. Odczytuje twoje nowe odpowiedzi, rozmowę wokół nich i kartę, na którą odpowiadasz.</string>
     <string name="settingsDecisionUseReviewerName">Wybór modelu do recenzji</string>

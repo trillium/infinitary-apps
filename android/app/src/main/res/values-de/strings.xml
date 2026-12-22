@@ -1187,6 +1187,12 @@
     <string name="cardNoteCommentLabel">Diesen Teil kommentieren</string>
     <string name="cardNoteCopied">Kopiert</string>
     <string name="cardNoteCopy">Kopieren</string>
+    <plurals name="cardNoteDigestOpening">
+        <item quantity="one">One note from yesterday asked you nothing. Its words are here, and its task closes.</item>
+        <item quantity="other">%1$s notes from yesterday asked you nothing. Their words are here, and their tasks close.</item>
+    </plurals>
+    <string name="cardNoteDigestTitle">Notes from yesterday</string>
+    <string name="cardNoteDigestWords">What each note said</string>
     <string name="cardNoteDiscardHint">Abbrechen verwirft deinen Kommentar. Vormerken behält ihn.</string>
     <string name="cardNoteEdit">Bearbeiten</string>
     <string name="cardNoteEditUnavailable">Bearbeiten ist in dieser Ansicht nicht möglich</string>
@@ -6405,6 +6411,8 @@
     <string name="settingsDecisionUseKindReads">Jede neue Aufgabe läuft auf einem Modell, das zur Arbeit passt, damit einfache Aufgaben weniger vom Kontingent deines Tarifs verbrauchen. Gelesen werden Titel und Ziel der Aufgabe, deine Worte, ihr Projekt und verwandte Arbeit.</string>
     <string name="settingsDecisionUseMergeName">Nach deinen Anweisungen zusammenführen</string>
     <string name="settingsDecisionUseMergeReads">Bei einer Zusammenführung vergleicht das Modell Karte, geänderte Dateinamen und Zeilenzahlen, Aufgabenursprung, Prüfung und deine Worte mit deinen dauerhaften Anweisungen. Es erhält keinen Diff.</string>
+    <string name="settingsDecisionUseNoteDigestName">Daily note digest</string>
+    <string name="settingsDecisionUseNoteDigestReads">Each morning, the notes from the day before that ask you nothing go into one note, one line each, and their tasks close. A note that names work still to do, or whose task has another card open, stays out. It reads each such note\'s title and words.</string>
     <string name="settingsDecisionUseReplyChecksName">Dauerhafte Vorgaben vorschlagen</string>
     <string name="settingsDecisionUseReplyChecksReads">Wenn du deinem ersten Offizier sagst, wie du Dinge gern erledigt hast, bietet er an, das als dauerhafte Vorgabe für das Projekt zu behalten, damit du es nicht noch einmal sagen musst. Gelesen werden deine neuen Antworten, die Unterhaltung darum herum und die Karte, auf die du geantwortet hast.</string>
     <string name="settingsDecisionUseReviewerName">Ein Modell für Reviews wählen</string>

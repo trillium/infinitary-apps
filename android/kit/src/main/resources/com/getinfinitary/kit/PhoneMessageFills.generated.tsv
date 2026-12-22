@@ -1012,6 +1012,9 @@ cardNoteCancel
 cardNoteCommentLabel		
 cardNoteCopied		
 cardNoteCopy		
+cardNoteDigestOpening	count	count
+cardNoteDigestTitle		
+cardNoteDigestWords		
 cardNoteDiscardHint		
 cardNoteEdit		
 cardNoteEditUnavailable		
@@ -5747,6 +5750,8 @@ settingsDecisionUseKindName
 settingsDecisionUseKindReads		
 settingsDecisionUseMergeName		
 settingsDecisionUseMergeReads		
+settingsDecisionUseNoteDigestName		
+settingsDecisionUseNoteDigestReads		
 settingsDecisionUseReplyChecksName		
 settingsDecisionUseReplyChecksReads		
 settingsDecisionUseReviewerName		

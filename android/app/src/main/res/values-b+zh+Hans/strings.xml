@@ -1130,6 +1130,12 @@
     <string name="cardNoteCommentLabel">对这个部分的评论</string>
     <string name="cardNoteCopied">已复制</string>
     <string name="cardNoteCopy">拷贝</string>
+    <plurals name="cardNoteDigestOpening">
+        <item quantity="one">One note from yesterday asked you nothing. Its words are here, and its task closes.</item>
+        <item quantity="other">%1$s notes from yesterday asked you nothing. Their words are here, and their tasks close.</item>
+    </plurals>
+    <string name="cardNoteDigestTitle">Notes from yesterday</string>
+    <string name="cardNoteDigestWords">What each note said</string>
     <string name="cardNoteDiscardHint">取消会丢弃你的评论。加入队列会保留它。</string>
     <string name="cardNoteEdit">编辑</string>
     <string name="cardNoteEditUnavailable">此视图无法编辑</string>
@@ -6189,6 +6195,8 @@
     <string name="settingsDecisionUseKindReads">每个新任务都会用适合这项工作的模型来运行，简单的任务因此更省你的套餐额度。它会读取任务的标题、目标和你的原话，以及所属项目和相关工作。</string>
     <string name="settingsDecisionUseMergeName">按你的指示合并</string>
     <string name="settingsDecisionUseMergeReads">请求合并时，决策模型会将卡片、变更文件名和行数、任务来源、审查结果及你的原话与长期指示进行对照。不会发送差异内容。</string>
+    <string name="settingsDecisionUseNoteDigestName">Daily note digest</string>
+    <string name="settingsDecisionUseNoteDigestReads">Each morning, the notes from the day before that ask you nothing go into one note, one line each, and their tasks close. A note that names work still to do, or whose task has another card open, stays out. It reads each such note\'s title and words.</string>
     <string name="settingsDecisionUseReplyChecksName">提议长期指引</string>
     <string name="settingsDecisionUseReplyChecksReads">当你告诉大副你希望事情怎么做时，它会提议把这一点保留为项目的长期指引，这样你就不必再说一遍。它会读取你的新回复、回复前后的对话以及你回复的卡片。</string>
     <string name="settingsDecisionUseReviewerName">为审查选择模型</string>

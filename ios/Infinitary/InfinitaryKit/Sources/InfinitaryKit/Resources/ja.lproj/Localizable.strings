@@ -5470,9 +5470,9 @@
 "settingsConnectorAbilityRun" = "タスクを開始、停止、キュー登録する";
 "settingsConnectorAbilityScreens" = "各画面に表示中のカードを確認し、ウインドウの画像を撮り、カードを前面に出し、ウインドウを拡大・縮小する";
 "settingsConnectorAbilityTalk" = "ファーストメイトやクルーと話す";
-"settingsConnectorAdmins" = "プログラムがほかのプログラムを許可できるようにする";
-"settingsConnectorAdminsNote" = "ほかのプログラムの許可と拒否にチェックが付いたプログラムは、ほかのプログラムを許可し、それぞれにできることを決められます。オフの間は、それができるのはあなただけで、そのチェックは効果がありません。";
-"settingsConnectorAdminsTickOff" = "「%1$@」がオフの間は効果がありません";
+"settingsConnectorAdmins" = "Let programs allow other programs";
+"settingsConnectorAdminsNote" = "A program ticked to allow or refuse others can then let them in and set what each may do. While this is off, only you can, and that tick has no effect.";
+"settingsConnectorAdminsTickOff" = "No effect while “%1$@” is off";
 "settingsConnectorAnswerBase" = "このコンピューターに届く公開アドレス（ある場合）";
 "settingsConnectorAnswerCopied" = "リンクをコピーしました";
 "settingsConnectorAnswerCopy" = "リンクをコピー";

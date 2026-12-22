@@ -5470,9 +5470,9 @@
 "settingsConnectorAbilityRun" = "Aufgaben starten, stoppen und einreihen";
 "settingsConnectorAbilityScreens" = "Sehen, welche Karte jeder Bildschirm zeigt, Bilder deiner Fenster aufnehmen, eine Karte nach vorn holen und ein Fenster vergrößern oder verkleinern";
 "settingsConnectorAbilityTalk" = "Mit deinem ersten Offizier und deiner Crew sprechen";
-"settingsConnectorAdmins" = "Programme andere Programme erlauben lassen";
-"settingsConnectorAdminsNote" = "Ein Programm, das zum Erlauben oder Ablehnen anderer angehakt ist, kann sie dann zulassen und festlegen, was jedes darf. Solange das aus ist, kannst nur du das, und dieses Häkchen hat keine Wirkung.";
-"settingsConnectorAdminsTickOff" = "Keine Wirkung, solange „%1$@“ aus ist";
+"settingsConnectorAdmins" = "Let programs allow other programs";
+"settingsConnectorAdminsNote" = "A program ticked to allow or refuse others can then let them in and set what each may do. While this is off, only you can, and that tick has no effect.";
+"settingsConnectorAdminsTickOff" = "No effect while “%1$@” is off";
 "settingsConnectorAnswerBase" = "Öffentliche Adresse, die diesen Computer erreicht, falls vorhanden";
 "settingsConnectorAnswerCopied" = "Link kopiert";
 "settingsConnectorAnswerCopy" = "Link kopieren";

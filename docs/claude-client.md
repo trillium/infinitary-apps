@@ -594,7 +594,7 @@ A run can sign a Claude account in from a setup token, the long-lived token `cla
 The person names the program that prints it in the run's settings file (`claudeSetupTokenCommand`, `docs/run.md`, "A settings file"), such as their Keychain's reader, so the token never sits in a file of ours, in the environment of the app or in a log.
 `src/core/claude/claudeSetupToken.ts` runs that program (a list with no shell, `hostEnv()` for its environment, ten seconds to answer, 8 KiB of output at most) and keeps what it printed for thirty seconds, since health is asked for often; a program that fails, times out or prints anything but one token reads as no token.
 
-The token reaches a client one way: `CLAUDE_CODE_OAUTH_TOKEN` in the environment of the client a session starts (`claudeSessionOptions`, the session deps' `setupToken`, read as each rolling or one-shot client starts).
+The token reaches a client one way: written to descriptor 3 of the client a session starts, named by `CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR` (never `CLAUDE_CODE_OAUTH_TOKEN`, which every program a crew shell starts would inherit) (`claudeSessionOptions`, the session deps' `setupToken`, read as each rolling or one-shot client starts).
 `claudeEnvFor` still removes that variable from every client's environment, so an ambient token never serves a login the person did not connect here; this is the one way back in, per client, and the session that asked for it gets it and nothing else.
 A line the client writes to its stderr has the token taken out before it is logged (`redactSetupToken`).
 Claude Code's own precedence applies in the client: a token command (`apiKeyHelper`) outranks the token, and the backend reads them in the same order.
@@ -627,7 +627,7 @@ A run names a pool or `claudeSetupTokenCommand`, not both, and a pool is read th
   A source that is down leaves the last reading in use and then unmetered, so a turn is never held for a reading.
 - **The pick is kept for thirty seconds**, like a program's answer, so the account's identity and the launch see one token.
   Nothing keeps a turn on an account across picks: a turn that lands on another account starts its prompt cache over.
-- **Nothing here logs**, and the token goes to the client only as `CLAUDE_CODE_OAUTH_TOKEN` in its environment, as above.
+- **Nothing here logs**, and the token goes to the client only on descriptor 3, as above.
 
 `src/core/claude/claudeTokenPool.test.ts` holds the pick, the passed-over files, the hand-off to the client and the row.
 
@@ -658,10 +658,9 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   The home uses the same rule.
   It does not pick one file for every account.
   A token the person's terminal sets (`CLAUDE_CODE_OAUTH_TOKEN`) is never used: `claudeEnvFor` strips it, so a Dock launch never lands on a stale login by default.
-  A file token is written to descriptor 3 (`CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`) when the installed client is Claude Code 2.1.337 or newer, the version confirmed to read that descriptor.
+  A file, program or pool token is written to descriptor 3 (`CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`) when the installed client is Claude Code 2.1.337 or newer, the version confirmed to read that descriptor.
   An older client, or one whose version cannot be read, is refused the file rather than started with no token.
   The token is never put in the environment.
-  A program or pool token stays on `CLAUDE_CODE_OAUTH_TOKEN`.
   Each token account runs in an empty Claude Code folder beside the terminal's, so a login stored there does not win over the file.
   No idle client starts for it, and nothing renews it.
   With no reader, each turn's `rate_limit_event` is that account's reading, and nothing asks Anthropic for it.

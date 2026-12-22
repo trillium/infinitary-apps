@@ -115,13 +115,10 @@ export function readAccountSetupToken(tokenDir: string, file: string): string {
   return text;
 }
 
-export type HandedToken = { token: string; handoff: "env" | "descriptor" };
+export type HandedToken = { token: string };
 
-/**
- * What a session was given. A string is the run's program or pool, which
- * stays on the environment. A descriptor hand is this account's token file.
- */
-export type SetupTokenHand = string | { token: string; handoff: "descriptor" };
+/** What a session was given; every token, whatever its source, goes on descriptor 3. */
+export type SetupTokenHand = string | { token: string };
 
 /** Reads the session's token. A missing file refuses; any other failure is no token. */
 export async function readHandedToken(
@@ -132,7 +129,7 @@ export async function readHandedToken(
   try {
     const value = await read(accountId);
     if (!value) return undefined;
-    if (typeof value === "string") return { token: value, handoff: "env" };
+    if (typeof value === "string") return { token: value };
     return value;
   } catch (error) {
     if (error instanceof SetupTokenMissing || error instanceof SetupTokenClientTooOld) throw error;
@@ -154,11 +151,16 @@ export async function accountSessionToken(input: {
   /** Absent, the installed client is read. A test names the version it stands in for. */
   clientVersion?: () => Promise<string | undefined>;
 }): Promise<SetupTokenHand | undefined> {
-  if (input.route === "program" || input.route === "pool") return input.readRunToken();
+  const hand = async (token: string): Promise<SetupTokenHand> => {
+    const version = await (input.clientVersion ?? installedClientVersion)();
+    if (!clientReadsTokenDescriptor(version)) throw new SetupTokenClientTooOld();
+    return { token };
+  };
+  if (input.route === "program" || input.route === "pool") {
+    const run = await input.readRunToken();
+    return run ? hand(run) : undefined;
+  }
   if (await input.commandSet()) return undefined;
   const file = await input.fileToken(input.accountId);
-  if (!file) return undefined;
-  const version = await (input.clientVersion ?? installedClientVersion)();
-  if (!clientReadsTokenDescriptor(version)) throw new SetupTokenClientTooOld();
-  return { token: file, handoff: "descriptor" };
+  return file ? hand(file) : undefined;
 }

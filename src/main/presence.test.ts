@@ -22,12 +22,15 @@ const monitor = vi.hoisted(() => ({
 }));
 const ioreg = vi.hoisted(() => ({
   answer: null as ((error: Error | null, out: string) => void) | null,
+  calls: 0,
 }));
+const subscribed = vi.hoisted(() => [] as string[]);
 vi.mock("electron", async () => {
   const { EventEmitter } = await import("node:events");
   const emitter = new EventEmitter();
   monitor.emitter = emitter;
   const subscribe = (name: string, heard: () => void) => {
+    subscribed.push(name);
     monitor.notices.set(name, heard);
     return monitor.notices.size;
   };
@@ -44,6 +47,7 @@ vi.mock("electron", async () => {
 });
 vi.mock("node:child_process", () => ({
   execFile: (_file: string, _args: string[], _options: unknown, done: typeof ioreg.answer) => {
+    ioreg.calls += 1;
     ioreg.answer = done;
   },
 }));
@@ -65,9 +69,23 @@ async function startedWith(listing: string) {
   return watch;
 }
 
+/** A fresh isolated run's presence, with `INFINITARY_PRESENCE` set to `setting` (or unset). */
+async function startedIsolated(setting: string | undefined) {
+  vi.resetModules();
+  ioreg.calls = 0;
+  subscribed.length = 0;
+  vi.spyOn(process, "getuid").mockReturnValue(501);
+  if (setting === undefined) delete process.env.INFINITARY_PRESENCE;
+  else process.env.INFINITARY_PRESENCE = setting;
+  const { choosePresenceReading, presenceWatch } = await import("./presence");
+  choosePresenceReading(true);
+  return presenceWatch();
+}
+
 afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
+  delete process.env.INFINITARY_PRESENCE;
 });
 
 /** macOS posting one of the notifications the app subscribed to. */
@@ -101,6 +119,21 @@ it("ends a screen saver whose stop never came at the unlock", async () => {
   expect(watch.presence()).toEqual({ away: false, watched: true });
 });
 
+it("under events, reads no state at start and hears only the lock and unlock, not the screen or session", async () => {
+  // The ambient music journey locks the screen itself; a Mac locked when the
+  // journey starts must not count as away, or the journey fails there.
+  const watch = await startedIsolated("events");
+  expect(watch.presence()).toEqual({ away: false, watched: true });
+  expect(ioreg.calls).toBe(0);
+  expect(subscribed).toEqual([]);
+  monitor.emitter?.emit("user-did-resign-active");
+  expect(watch.presence()).toEqual({ away: false, watched: true });
+  monitor.emitter?.emit("lock-screen");
+  expect(watch.presence()).toEqual({ away: true, watched: true });
+  monitor.emitter?.emit("unlock-screen");
+  expect(watch.presence()).toEqual({ away: false, watched: true });
+});
+
 it("ends a sleeping screen whose wake never came at the next touch, read from the system's idle time", async () => {
   vi.useFakeTimers();
   const watch = await startedWith(consoleUsers(session(501, false)));
@@ -114,4 +147,11 @@ it("ends a sleeping screen whose wake never came at the next touch, read from th
   monitor.idleSeconds = 0;
   await vi.advanceTimersByTimeAsync(2_000);
   expect(watch.presence()).toEqual({ away: false, watched: true });
+});
+
+it("an isolated run that asks for no presence reads none and listens to nothing", async () => {
+  const watch = await startedIsolated(undefined);
+  expect(watch.presence()).toEqual({ away: false, watched: false });
+  expect(ioreg.calls).toBe(0);
+  expect(subscribed).toEqual([]);
 });

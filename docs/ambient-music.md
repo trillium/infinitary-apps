@@ -142,7 +142,7 @@ Comparing two readings needs no clock of the app's own, which counts a sleep the
 An unlock ends both too, since someone just used the lit screen.
 A touch unlocks nothing and brings no other session back, so the lock and another person's session end only at their own events, and a wake from sleep alone ends nothing, since a Mac also wakes with its screens off to check for mail and updates.
 The same reasons, with the time since the keyboard or mouse was last touched (`inf:window:idle`), decide when a card counts as seen (`docs/card-authoring.md`, "Seen"); the music never reads that time, so it plays on while someone reads without touching anything.
-An isolated run reads no presence, as Linux reads none, so a journey's music and seen marks behave as on a computer that cannot tell; `INFINITARY_PRESENCE=system` reads the computer's own there.
+An isolated run reads no presence, as Linux reads none, so a journey's music and seen marks behave as on a computer that cannot tell; `INFINITARY_PRESENCE=system` reads the computer's own there, and `INFINITARY_PRESENCE=events` reads no state at start and hears only the lock and unlock events, not the screen, screen saver or another session, so a journey that locks the screen is not failed by a lock already in place.
 
 | Computer | What the app hears |
 | --- | --- |

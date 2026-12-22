@@ -38,6 +38,8 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { printErrors } from "./github-errors.ts";
+// In this fork every reading but --list leaves out the code files upstream has, and holds the fork's own to the limit.
+import { forkOwnedSizes } from "./upstream-files.ts";
 
 /** The captain's bar: a code file longer than this is too long. */
 export const SIZE_CEILING = 2000;
@@ -213,7 +215,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const base = process.argv[process.argv.indexOf("--base") + 1];
     if (!process.argv.includes("--base") || !base) throw new Error("--headroom needs --base <commit>");
     const { before, after } = changeSizes(root, base);
-    const refusals = sizeHeadroom(before, after);
+    const refusals = sizeHeadroom(before, forkOwnedSizes(root, after));
     if (refusals.length) {
       printErrors(refusals, { title: "Size headroom" });
       process.exitCode = 1;
@@ -222,15 +224,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const [path, lines] of Object.entries(treeSizes()).filter(([, lines]) => lines > SIZE_CEILING).sort(([, a], [, b]) => b - a))
       console.log(`${String(lines).padStart(7)}  ${path}`);
   } else if (process.argv.includes("--splits")) {
-    for (const path of sizeSplits(treeSizes(), OVER_CEILING)) console.log(path);
+    for (const path of sizeSplits(forkOwnedSizes(root, treeSizes()), OVER_CEILING)) console.log(path);
   } else if (process.argv.includes("--warn")) {
-    const warnings = sizeWarnings(treeSizes(), OVER_CEILING);
+    const warnings = sizeWarnings(forkOwnedSizes(root, treeSizes()), OVER_CEILING);
     if (warnings.length) {
       printErrors(warnings, { title: "Size warning line" });
       process.exitCode = 1;
     }
   } else {
-    const problems = sizeProblems(treeSizes(), OVER_CEILING);
+    const problems = sizeProblems(forkOwnedSizes(root, treeSizes(), OVER_CEILING), OVER_CEILING);
     if (problems.length) {
       printErrors(problems, { title: "Size check" });
       process.exitCode = 1;

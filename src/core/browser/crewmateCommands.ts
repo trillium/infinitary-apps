@@ -509,6 +509,8 @@ export class CrewmateCommands {
         );
       }
       this.core.stopped.delete(taskId);
+      // A fresh browser takes the sites its last one could use: the same rule applies to them.
+      await this.core.grants.holdTrained(taskId, browser);
       fresh = why
         ? browser.saved.size > 0
           ? // i18n-exempt: the crewmate's tool answer, served only to a model
@@ -776,6 +778,40 @@ export class CrewmateCommands {
     browser.freshLook = undefined;
     // The captain's line says what the crewmate is doing as it starts.
     this.core.options.onChange?.(taskId);
+    try {
+      return await this.bounded(taskId, browser, what, run);
+    } finally {
+      if (this.core.browsers.get(taskId) === browser) this.core.options.onChange?.(taskId);
+    }
+  }
+
+  /**
+   * Before a command reads anything of the browser, a task on a model that
+   * trains gives back the sites it may no longer use there
+   * (`SavedSignInGrants.holdTrained`), within the command's bound: words when
+   * that does not finish or leaves the browser in the kept profile, and then
+   * the command does not run, so nothing is read from a page still signed in.
+   */
+  async giveBack(taskId: string): Promise<BrowserAnswer | undefined> {
+    const browser = this.core.browsers.get(taskId);
+    if (!browser) return undefined;
+    // i18n-exempt: the crewmate's tool answer, served only to a model
+    return this.bounded(taskId, browser, "leave the kept profile", async () =>
+      (await this.core.grants.holdTrained(taskId, browser))
+        ? undefined
+        : refused(
+            "The browser could not reopen its page out of the kept profile, where the captain's sign-ins this task may not use on its model stay, so the command did not run. Run it again to try once more.",
+          ),
+    );
+  }
+
+  /** `run` within a command's bound, or words for a stuck page or a failed effect. */
+  private async bounded<T>(
+    taskId: string,
+    browser: Browser,
+    what: string,
+    run: () => Promise<T>,
+  ): Promise<T | BrowserAnswer> {
     let cancel: (() => void) | undefined;
     const bound = new Promise<never>((_, reject) => {
       cancel = this.core.timer(TASK_BROWSER_COMMAND_MS, () => reject(new BoundExceeded()));
@@ -796,7 +832,6 @@ export class CrewmateCommands {
       return refused(`The browser could not ${what}: ${clip(message)}.`);
     } finally {
       cancel?.();
-      if (this.core.browsers.get(taskId) === browser) this.core.options.onChange?.(taskId);
     }
   }
 

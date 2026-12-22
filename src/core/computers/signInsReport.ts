@@ -34,6 +34,8 @@ export type SignInsSource = {
   rows?: (views: AccountView[]) => AccountView[];
   /** An older home must not receive offers from a provider whose contract it cannot read. */
   servedProvider?: (providerId: string) => boolean;
+  /** Whether its home may be told this served model; absent, every one. */
+  servedModel?: (model: { provider: string; id: string }) => boolean;
   /** An account's own list at its last read; the report keeps a Codex or Grok account's, which the home's rail narrows by. */
   accountList?: (accountId: string) => readonly string[] | undefined;
   speedCapabilities?: (accountId: string, id: string) => readonly CrewSpeed[] | undefined;
@@ -64,21 +66,23 @@ export async function signInsReport(source: SignInsSource): Promise<ComputerSign
         ...accountListOf(source, row.accountId, row.providerId),
         models: servedForHome(
           row.providerId,
-          row.models.map((model) => {
-            if (model.provider === "anthropic-claude")
-              return { ...model, reasoningCapabilities: claudeReasoningCapabilities(model.id) };
-            const speeds =
-              model.provider === "openai-codex"
-                ? source.speedCapabilities?.(row.accountId, model.id)
+          row.models
+            .filter((model) => source.servedModel?.(model) ?? true)
+            .map((model) => {
+              if (model.provider === "anthropic-claude")
+                return { ...model, reasoningCapabilities: claudeReasoningCapabilities(model.id) };
+              const speeds =
+                model.provider === "openai-codex"
+                  ? source.speedCapabilities?.(row.accountId, model.id)
+                  : undefined;
+              const speedsUntil = speeds
+                ? source.speedExpiresAt?.(row.accountId, model.id)
                 : undefined;
-            const speedsUntil = speeds
-              ? source.speedExpiresAt?.(row.accountId, model.id)
-              : undefined;
-            return {
-              ...model,
-              ...(speeds && speedsUntil ? { speeds: [...speeds], speedsUntil } : {}),
-            };
-          }),
+              return {
+                ...model,
+                ...(speeds && speedsUntil ? { speeds: [...speeds], speedsUntil } : {}),
+              };
+            }),
         ),
       })),
   };

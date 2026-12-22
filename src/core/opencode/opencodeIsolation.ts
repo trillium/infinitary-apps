@@ -76,9 +76,9 @@ export function opencodeLaunchEnv(
  * program used.
  *
  * `subagent`, `classify`, `generate_image` and `generate_video` take any
- * model by name, so work sent through one would leave the no-training list
- * before anything here saw it. `question` asks a person the program does not
- * have; a crewmate asks on a card.
+ * model by name, so work sent through one would leave the listed models, and
+ * routing's project gate, before anything here saw it. `question` asks a
+ * person the program does not have; a crewmate asks on a card.
  *
  * `skill` and `execute` are denied because OpenCode 2.5.1's built-in `report`
  * skill shadows the app's `report` tool, and with code mode off the app's

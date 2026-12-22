@@ -398,7 +398,7 @@
     <string name="accountsOpenCodeMissing">OpenCode chưa được cài trên %1$s. Hãy cài OpenCode 2.5.1 trở lên để chạy các mô hình miễn phí không được dùng để huấn luyện.</string>
     <string name="accountsOpenCodeNoModel">OpenCode không cung cấp mô hình miễn phí nào mà Infinitary chạy.</string>
     <string name="accountsOpenCodeNoReader">OpenCode không thể chạy một thủy thủ đọc dữ liệu bên ngoài, vì công cụ của nó không thể giới hạn ở việc đọc.</string>
-    <string name="accountsOpenCodeNotAllowed">Infinitary chỉ chạy OpenCode trên các mô hình miễn phí không được dùng để huấn luyện, và %1$s không thuộc nhóm đó.</string>
+    <string name="accountsOpenCodeNotAllowed">Infinitary chỉ chạy OpenCode trên các mô hình miễn phí mà nó đã kiểm tra điều khoản, và %1$s không thuộc nhóm đó.</string>
     <string name="accountsOpenCodeNotOn">Các mô hình miễn phí của OpenCode chưa được bật trên %1$s.</string>
     <string name="accountsOpenCodeOtherModel">OpenCode đã chuyển lượt này sang %1$s, mô hình Infinitary không chạy, nên lượt đã dừng.</string>
     <string name="accountsOpenCodeStopped">OpenCode đã dừng.</string>

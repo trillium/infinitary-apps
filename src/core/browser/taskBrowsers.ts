@@ -49,7 +49,7 @@ import {
 } from "./browserRecord";
 import { CaptainInput } from "./captainInput";
 import { type ConnectionGuardHandle, startConnectionGuard } from "./connectionGuard";
-import { CrewmateCommands, refused } from "./crewmateCommands";
+import { type BrowserAnswer, CrewmateCommands, refused } from "./crewmateCommands";
 import { checkOpenable, decidePageRequest, originKey, pageBlock } from "./destinations";
 import { PageDiagnostics } from "./diagnostics";
 import { captainEngineRefusal } from "./engineRefusal";
@@ -594,6 +594,10 @@ export class TaskBrowsers {
   forTask(taskId: string): CrewmateBrowser {
     const commands = this.commands;
     const policy = () => (this.disabled() ? browserPolicyRefusal() : undefined);
+    // Before a command reads anything of the browser, even its pages' titles, a task
+    // on a model that trains gives back the sites it may no longer use there.
+    const reach = async (command: () => Promise<BrowserAnswer>): Promise<BrowserAnswer> =>
+      (await commands.giveBack(taskId)) ?? command();
     return {
       navigate: async ({ start: asked, ...input }) => {
         if (this.disabled()) return browserPolicyRefusal();
@@ -610,7 +614,8 @@ export class TaskBrowsers {
           .run(taskId, async () => {
             if (cancelled()) return browserPolicyRefusal();
             const answer =
-              this.control.held(taskId) ?? (await commands.navigate(taskId, input, cancelled));
+              this.control.held(taskId) ??
+              (await reach(() => commands.navigate(taskId, input, cancelled)));
             if (cancelled()) return browserPolicyRefusal();
             const open = this.browsers.has(taskId);
             return startAfterOpen(taskId, answer, before, open, this.options.starts);
@@ -620,17 +625,20 @@ export class TaskBrowsers {
       inspect: (input) =>
         this.queues.run(
           taskId,
-          async () => policy() ?? this.control.held(taskId) ?? commands.inspect(taskId, input),
+          async () =>
+            policy() ?? this.control.held(taskId) ?? reach(() => commands.inspect(taskId, input)),
         ),
       act: (input) =>
         this.queues.run(
           taskId,
-          async () => policy() ?? this.control.held(taskId) ?? this.actions.act(taskId, input),
+          async () =>
+            policy() ?? this.control.held(taskId) ?? reach(() => this.actions.act(taskId, input)),
         ),
       capture: (input) =>
         this.queues.run(
           taskId,
-          async () => policy() ?? this.control.held(taskId) ?? commands.capture(taskId, input),
+          async () =>
+            policy() ?? this.control.held(taskId) ?? reach(() => commands.capture(taskId, input)),
         ),
       // A crewmate whose request still waits may withdraw it, keeping the browser, or stop it.
       close: (input) =>
@@ -639,12 +647,14 @@ export class TaskBrowsers {
           async () =>
             policy() ??
             this.control.held(taskId, { waiting: false }) ??
-            (input?.withdraw ? this.control.withdraw(taskId) : commands.close(taskId, input?.page)),
+            (input?.withdraw
+              ? this.control.withdraw(taskId)
+              : reach(() => commands.close(taskId, input?.page))),
         ),
       pages: () =>
         this.queues.run(
           taskId,
-          async () => policy() ?? this.control.held(taskId) ?? commands.pages(taskId),
+          async () => policy() ?? this.control.held(taskId) ?? reach(() => commands.pages(taskId)),
         ),
     };
   }

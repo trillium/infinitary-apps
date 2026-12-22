@@ -162,6 +162,8 @@ export class ComputerBrowsers {
   private closed = false;
   private readonly unsubscribePolicy: (() => void) | undefined;
   private readonly unsubscribeShell: (() => void) | undefined;
+  /** Each granted task's reading of whether its crewmate runs on a model that trains on prompts. */
+  private readonly training = new Map<string, () => boolean>();
   readonly browsers: TaskBrowsers;
 
   private constructor(
@@ -178,6 +180,7 @@ export class ComputerBrowsers {
       },
       disabled,
       installedOnly: (task) => this.installedOnly(task),
+      training: (task) => this.training.get(task)?.() === true,
       evidenceDir: options.evidenceDir,
       ...(options.workingCopy ? { workingCopy: options.workingCopy } : {}),
       ...(options.lookup ? { lookup: options.lookup } : {}),
@@ -375,8 +378,12 @@ export class ComputerBrowsers {
       stops?: boolean;
       /** Whether its crewmate may keep a job past the close: false for another user on the home's own computer. */
       keeps?: boolean | undefined;
+      /** Whether its crewmate runs on a model that trains on prompts now (`TaskBrowsersOptions.training`). */
+      trains?: () => boolean;
     },
   ): { browser?: CrewmateBrowser; shell: TaskShell } {
+    if (tools.trains) this.training.set(task, tools.trains);
+    else this.training.delete(task);
     const browser =
       this.keepsBrowserEngine() && tools.browser ? this.browsers.forTask(task) : undefined;
     const shell = this.channel.grant(task, {
@@ -413,6 +420,7 @@ export class ComputerBrowsers {
 
   /** The task's conversation closed for good here: its browser goes, and its command answers nothing more. */
   close(task: string): void {
+    this.training.delete(task);
     this.unwatch(task);
     this.browsers.closeTask(task);
     this.channel.revoke(task);

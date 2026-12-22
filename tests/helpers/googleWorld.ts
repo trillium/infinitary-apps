@@ -58,6 +58,8 @@ export type GoogleWorld = {
   firstmateAsks: IntegrationAsk[];
   /** Tasks the host runs as unsafe data readers (docs/agents-reach.md, "An unsafe data reader"). */
   readers: Set<string>;
+  /** Tasks whose crewmate runs on a model that trains on prompts (`IntegrationsServiceOptions.training`). */
+  training: Set<string>;
   /** A panel's held asks, as the host keeps them for its approval card. */
   panelAsks: IntegrationAsk[];
 };
@@ -126,6 +128,7 @@ export async function googleWorld(
   // The first mate's asks the host would put on its own row and card.
   const firstmateAsks: IntegrationAsk[] = [];
   const readers = new Set<string>();
+  const training = new Set<string>();
   const panelAsks: IntegrationAsk[] = [];
   const binding = googleIntegration({
     root: dir,
@@ -173,6 +176,7 @@ export async function googleWorld(
     ],
     store: new IntegrationSettingsStore(dir),
     readers: { is: (taskId) => readers.has(taskId), holds: () => undefined },
+    training: (taskId) => training.has(taskId),
     asks: {
       keep: (taskId, ask) => tasks.delivery.keepWriteAsk(taskId, ask),
       keepForFirstmate: (ask) => {
@@ -224,6 +228,7 @@ export async function googleWorld(
     seat,
     firstmateAsks,
     readers,
+    training,
     panelAsks,
   };
 }

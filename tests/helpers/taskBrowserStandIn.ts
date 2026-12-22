@@ -353,6 +353,10 @@ export function harness(
     refuseOpen?: () => boolean;
     /** Whether the organization's policy keeps the browser in an installed Chrome or Edge. */
     installedOnly?: TaskBrowsersOptions["installedOnly"];
+    /** Whether a task's crewmate runs on a model that trains on prompts; none does when absent. */
+    training?: TaskBrowsersOptions["training"];
+    /** Set while a page the host opens never finishes a load, as a site that stops answering. */
+    stalls?: () => boolean;
     /** Why no installed browser opens, as the host refuses an open that may use only one; one opens when absent. */
     installedRefusal?: HostEngineRefused;
     /** Where stopped pages are kept across a restart; none when absent. */
@@ -401,6 +405,7 @@ export function harness(
       if (options.refuseOpen?.()) throw new Error("no browser could start");
       if (input.installedOnly && options.installedRefusal) throw options.installedRefusal;
       const page = input.kept ? new FakePage(input, kept.cookies, kept.store) : new FakePage(input);
+      if (options.stalls?.()) page.pendingLoad = new Promise(() => undefined);
       pages.push(page);
       return page;
     },
@@ -440,6 +445,7 @@ export function harness(
     ...(options.serve ? { serve: options.serve } : {}),
     ...(options.privateSites ? { privateSites: options.privateSites } : {}),
     ...(options.installedOnly ? { installedOnly: options.installedOnly } : {}),
+    ...(options.training ? { training: options.training } : {}),
     ...(options.audit ? { audit: options.audit } : {}),
     ...(options.auditing ? { auditing: options.auditing } : {}),
     guard: async (guardOptions) => {

@@ -378,7 +378,7 @@
 "accountsOpenCodeMissing" = "%1$@에 OpenCode가 설치되어 있지 않아요. 학습에 쓰이지 않는 무료 모델을 실행하려면 OpenCode 2.5.1 이상을 설치하세요.";
 "accountsOpenCodeNoModel" = "OpenCode가 Infinitary가 실행하는 무료 모델을 하나도 제공하지 않았어요.";
 "accountsOpenCodeNoReader" = "OpenCode의 도구는 읽기로만 제한할 수 없어서, 외부 데이터를 읽는 선원을 실행할 수 없어요.";
-"accountsOpenCodeNotAllowed" = "Infinitary는 학습에 쓰이지 않는 무료 모델에서만 OpenCode를 실행해요. %1$@은 그중 하나가 아니에요.";
+"accountsOpenCodeNotAllowed" = "Infinitary는 이용 약관을 확인한 무료 모델에서만 OpenCode를 실행해요. %1$@은 그중 하나가 아니에요.";
 "accountsOpenCodeNotOn" = "%1$@에서 OpenCode 무료 모델이 켜져 있지 않아요.";
 "accountsOpenCodeOtherModel" = "OpenCode가 이 차례를 %1$@(으)로 옮겼어요. Infinitary는 그 모델을 실행하지 않아서 차례를 멈췄어요.";
 "accountsOpenCodeStopped" = "OpenCode가 멈췄어요.";

@@ -2,9 +2,9 @@ import { HERE } from "./deviceNames.ts";
 import * as m from "./i18n/messages.generated.ts";
 
 /**
- * OpenCode's no-training free models, run through the person's installed
- * OpenCode (docs/opencode-client.md). The provider id accounts are stored
- * under. There is no sign-in and no secret.
+ * OpenCode's free models, run through the person's installed OpenCode
+ * (docs/opencode-client.md). The provider id accounts are stored under.
+ * There is no sign-in and no secret.
  */
 
 /** The provider id of OpenCode's free models on the installed program. */

@@ -142,6 +142,12 @@ export type Browser = {
    * stays while the browser runs, in either profile.
    */
   saved: Map<string, string>;
+  /**
+   * The entries in `saved` the captain's own click gave it, by id: on its
+   * request card or at Return control. While its crewmate runs on a model
+   * that trains on prompts it uses only these (`SavedSignInGrants.holdTrained`).
+   */
+  byCaptain?: Set<string>;
   /** Its pages run in the computer's kept profile; absent while in its own empty context. */
   kept?: true;
   /**

@@ -15,7 +15,7 @@ source:
   "#when-a-page-needs-you":
     "00899ce5117f2c30"
   "#signed-in-sites":
-    "9238972fb5a402e0"
+    "53d1b7482d1cbba2"
   "#private-sites":
     "bd4710d2c0eb5f8b"
   "#purchases-and-bookings-are-yours":
@@ -159,6 +159,7 @@ Cuando presionas **Devolver el control**, una pregunta sobre la página te pide 
 - **Usarla sin preguntar** va primero y está elegida para un sitio nuevo.
   Una tarea posterior abre el sitio con la sesión iniciada, sin tarjeta, y su Actividad lo dice cada vez.
   Nunca cubre un pago ni un envío final.
+  Una tarea en un modelo que puede usar tus mensajes para mejorarlo, como Big Pickle, nunca lo hace y pregunta en su tarjeta.
 - Con **Preguntarme cada vez**, una tarea posterior que necesita el sitio pregunta en su tarjeta, que agrega **Usar mi sesión de example.com** al lado de **Iniciar sesión yo**.
   Un clic permite que el navegador de esa tarea use el sitio, con la sesión iniciada, y no escribes nada.
 

@@ -28,7 +28,11 @@ import { signInsReport } from "../computers/signInsReport";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import type { HostKeychain } from "../host";
 import { hostEnv } from "../hostEnv";
-import { OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
+import { trainsOnPrompts } from "../opencode/opencodeModels";
+import {
+  OPENCODE_FREE_MODELS_CHANGE,
+  OPENCODE_OPEN_SOURCE_MODELS_CHANGE,
+} from "../opencode/placedContract";
 import type { AuthInteractionBridge } from "../pi/piAuth";
 import {
   type ComputerAccounts,
@@ -149,6 +153,7 @@ export class SignInHost {
     const changes = this.options.homeChanges?.();
     const showsAntigravity = listsChange(changes, ANTIGRAVITY_ON_COMPUTERS);
     const showsOpenCode = listsChange(changes, OPENCODE_FREE_MODELS_CHANGE);
+    const showsTraining = listsChange(changes, OPENCODE_OPEN_SOURCE_MODELS_CHANGE);
     const canRead = (providerId: string) =>
       (showsAntigravity || providerId !== ANTIGRAVITY_PROVIDER_ID) &&
       (showsOpenCode || providerId !== OPENCODE_FREE_PROVIDER_ID);
@@ -165,6 +170,7 @@ export class SignInHost {
           : quota;
       },
       servedProvider: canRead,
+      servedModel: (model) => showsTraining || !trainsOnPrompts(model),
     }).then((report) => (canAddToken ? { ...report, canAddToken: true } : report));
   }
 

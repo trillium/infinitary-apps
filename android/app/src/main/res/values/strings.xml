@@ -404,7 +404,7 @@
     <string name="accountsOpenCodeMissing">OpenCode isn\'t installed on %1$s. Install OpenCode 2.5.1 or later to run free models that are not used for training.</string>
     <string name="accountsOpenCodeNoModel">OpenCode offered none of the free models Infinitary runs.</string>
     <string name="accountsOpenCodeNoReader">OpenCode cannot run a crewmate that reads outside data, because its tools cannot be limited to reading.</string>
-    <string name="accountsOpenCodeNotAllowed">Infinitary runs OpenCode on free models that are not used for training, and %1$s is not one.</string>
+    <string name="accountsOpenCodeNotAllowed">Infinitary runs OpenCode only on the free models whose terms it has checked, and %1$s is not one.</string>
     <string name="accountsOpenCodeNotOn">OpenCode free models are not turned on on %1$s.</string>
     <string name="accountsOpenCodeOtherModel">OpenCode moved this turn to %1$s, which Infinitary does not run, so the turn stopped.</string>
     <string name="accountsOpenCodeStopped">OpenCode stopped.</string>

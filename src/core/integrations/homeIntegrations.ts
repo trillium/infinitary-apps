@@ -6,6 +6,7 @@ import type { CoreEventSink } from "../events";
 import type { ForgeSignIns } from "../forge";
 import type { HostCapabilities } from "../host";
 import { hostEnv } from "../hostEnv";
+import { recordedModelTrains } from "../opencode/opencodeModels";
 import { isAllowedOpenExternalUrl } from "../openExternal";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { GithubGatewayService } from "../orchestrator/githubGateway";
@@ -233,6 +234,7 @@ export function startHomeIntegrations(options: {
       is: (taskId) => tasks.get(taskId)?.shape?.unsafe_data_reader === true,
       holds: (taskId, what) => tasks.delivery.markReaderHolds(taskId, what),
     },
+    training: (taskId) => recordedModelTrains(tasks.get(taskId)?.model),
     deleteOutside: () => options.deleteOutside(),
     // A decision model may place a call inside a job the captain allowed (INF-7339 piece 6).
     jobs: {

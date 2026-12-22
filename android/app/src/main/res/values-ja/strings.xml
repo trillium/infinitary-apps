@@ -398,7 +398,7 @@
     <string name="accountsOpenCodeMissing">%1$s に OpenCode がインストールされていません。学習に使われない無料モデルを実行するには、OpenCode 2.5.1 以降をインストールしてください。</string>
     <string name="accountsOpenCodeNoModel">OpenCode は、Infinitary が実行する無料モデルを一つも提供しませんでした。</string>
     <string name="accountsOpenCodeNoReader">OpenCode のツールは読み取りだけに制限できないため、外部データを読む乗組員を実行できません。</string>
-    <string name="accountsOpenCodeNotAllowed">Infinitary は学習に使われない無料モデルだけで OpenCode を実行します。%1$s はその対象ではありません。</string>
+    <string name="accountsOpenCodeNotAllowed">Infinitary は利用条件を確認済みの無料モデルだけで OpenCode を実行します。%1$s はその対象ではありません。</string>
     <string name="accountsOpenCodeNotOn">%1$s では OpenCode の無料モデルがオンになっていません。</string>
     <string name="accountsOpenCodeOtherModel">OpenCode はこのターンを %1$s に移しました。Infinitary はそれを実行しないため、ターンを停止しました。</string>
     <string name="accountsOpenCodeStopped">OpenCode が停止しました。</string>

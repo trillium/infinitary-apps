@@ -44,4 +44,4 @@ In tests/e2e/web-view.spec.ts's first journey, keep the restart step waiting for
 
 Upstream's page bundle fence (`scripts/page-bundle-fence.ts`, in v0.8.20) refuses a page build that holds the message contract, which the web view's bridge, `src/renderer/src/webView/webBridge.ts`, checks answers against in a browser; electron.vite.config.ts passes that bridge as `browserOnly`, so the fence still refuses any other import path to the contract. Keep that argument and the walk that honours it through any change upstream makes to the fence.
 
-The `web-view-keyless` row has its place in `src/shared/settingsPlaces.ts` (General); keep it through any merge that moves the row.
+The `web-view-reach` and `web-view-keyless` rows have their places in `src/shared/settingsPlaces.ts` (General); keep them through any merge that moves the rows.

@@ -5,6 +5,13 @@ import { CONNECTOR_EVERY_BUTTON } from "@shared/connector";
 import { HOME_MOVE_REACH_DEVICES_CHANGE } from "@shared/homeMove";
 import { SCREEN_PICTURES } from "@shared/screens";
 
+const NOT_LISTED: ReadonlySet<string> = new Set([
+  WINDOW_ASKS,
+  HOME_MOVE_REACH_DEVICES_CHANGE,
+  SCREEN_PICTURES,
+  CONNECTOR_EVERY_BUTTON,
+]);
+
 /**
  * The contract changes Listen's hello lists: every one Infinitary's window
  * lists but the ones a first mate picks this computer's one asked window by
@@ -13,13 +20,6 @@ import { SCREEN_PICTURES } from "@shared/screens";
  * an ask goes to the newest connection listing them, and Listen answers none,
  * so however late Listen connects, the main window is still the one asked.
  */
-const NOT_LISTED: ReadonlySet<string> = new Set([
-  WINDOW_ASKS,
-  HOME_MOVE_REACH_DEVICES_CHANGE,
-  SCREEN_PICTURES,
-  CONNECTOR_EVERY_BUTTON,
-]);
-
 export const LISTEN_CHANGES: readonly string[] = CONTRACT_CHANGES.names.filter(
   (name) => !NOT_LISTED.has(name),
 );

@@ -3524,6 +3524,7 @@ panelChangeBuildContents
 panelChangeCardBack		
 panelChangeCardSize		
 panelChangeChoiceLeavesAtOnce		
+panelChangeComputerLinks		
 panelChangeCopyStop		
 panelChangeCostLimit		
 panelChangeCrewFinishesDeclared		
@@ -5355,6 +5356,8 @@ settingsAppearanceCardUsual
 settingsAppearanceCardWide		
 settingsAppearanceChoiceLeavesAtOnce		
 settingsAppearanceChoiceLeavesAtOnceDescription		
+settingsAppearanceComputerLinks		
+settingsAppearanceComputerLinksDescription		
 settingsAppearanceCrewFinishesDeclared		
 settingsAppearanceCrewFinishesDeclaredDescription		
 settingsAppearanceCrewGroupedByComputer		

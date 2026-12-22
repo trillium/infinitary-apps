@@ -824,6 +824,7 @@ export class SettingsStore {
       ...(this.get("hats-line-height") === false ? { hatsLineHeight: false } : {}),
       ...(this.get("cursorless-card-cursor") === false ? { cursorlessCardCursor: false } : {}),
       ...(this.get("fast-path-presses") === false ? { fastPathPresses: false } : {}),
+      ...(this.get("computer-links") === false ? { computerLinks: false } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(ambient.success
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
@@ -866,9 +867,10 @@ export class SettingsStore {
    * used `card-back`, the list of what a build
    * adds `build-contents`, the app finishing what a crewmate declared
    * `crew-finishes-declared`, a sent message opening the conversation
-   * `send-opens-conversation` and the line height for Cursorless hats
+   * `send-opens-conversation`, the line height for Cursorless hats
    * `hats-line-height`, the card cursor under Cursorless
-   * `cursorless-card-cursor`, and task keys as project names are
+   * `cursorless-card-cursor`, computers' short names as links in cards
+   * `computer-links`, and task keys as project names are
    * `task-key-names`, kept only while on. A look saved paused, by this
    * build's read of the old `ambient-paused` row or by an older view, is
    * saved off and the row removed (`foldAmbientPause`). The person's own
@@ -916,6 +918,7 @@ export class SettingsStore {
       hatsLineHeight,
       cursorlessCardCursor,
       fastPathPresses,
+      computerLinks,
       taskKeyNames,
       usageWrapped,
       usageWrappedOpened,
@@ -971,6 +974,8 @@ export class SettingsStore {
     else this.remove("cursorless-card-cursor");
     if (fastPathPresses === false) this.set("fast-path-presses", false);
     else this.remove("fast-path-presses");
+    if (computerLinks === false) this.set("computer-links", false);
+    else this.remove("computer-links");
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
     if (colorTheme === undefined) this.remove("color-theme");

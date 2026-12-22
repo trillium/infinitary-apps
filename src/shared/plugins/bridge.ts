@@ -1099,6 +1099,12 @@ export type HostMessage =
       /** Whether keys are drawn with their project's name part (the Task keys setting). */
       named?: true;
     }
+  /**
+   * The short names of the person's own computers (`computerLinkNames`,
+   * src/shared/linkify.ts): a card body's bridge links each one's name and
+   * port written as words, such as `macbook:8300`.
+   */
+  | { fm: typeof FRAME_BRIDGE_VERSION; type: "computers"; names: string[] }
   /** The linked key a rest elsewhere in the window lights (INF-237), or null: the bridge marks `data-inf-lit` on each split key with it (`[data-inf-key]`) and on each lone link an author wrote to it. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "lit"; key: string | null }
   /** The knowledge entries the body names that the window reads, with each reference's words. */

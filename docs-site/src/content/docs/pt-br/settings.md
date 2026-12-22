@@ -7,7 +7,7 @@ source:
   "#general":
     "0b527c3fb40bd1dd"
   "#appearance":
-    "0c4162f994912117"
+    "79aaf6bb6821ef84"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -136,6 +136,9 @@ Com **Seus painéis** desativado, a lista aparece abaixo do interruptor em **Aju
 - **Abrir a conversa ao enviar uma mensagem** vem ativado.
   Uma mensagem que você envia pela caixa de mensagem abre a conversa com o seu imediato, e um cartão que a resposta traz aparece na frente dela.
   Ao desativar, suas duas últimas mensagens e as respostas aparecem só acima da caixa de mensagem.
+- **Link your computers' addresses in cards** vem ativado.
+  Um dos seus computadores escrito em um cartão pelo nome e uma porta, como `macbook:8300`, abre essa página no seu navegador quando você clica nele.
+  Ao desativar, esses nomes ficam como texto comum.
 
 ### Fontes {#fonts}
 

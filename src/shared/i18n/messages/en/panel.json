@@ -21,6 +21,7 @@
   "panelChangeCardBack": "Go back to the last card you used",
   "panelChangeCardSize": "Card size",
   "panelChangeChoiceLeavesAtOnce": "Move to the next card as soon as you choose",
+  "panelChangeComputerLinks": "Link your computers' addresses in cards",
   "panelChangeCopyStop": "Stop keeping a copy on another computer",
   "panelChangeCostLimit": "When a task asks before it spends more",
   "panelChangeCrewFinishesDeclared": "Let the app finish what a crewmate declared",

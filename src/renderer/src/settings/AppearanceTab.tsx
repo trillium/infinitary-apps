@@ -178,6 +178,8 @@ export function AppearanceTab() {
   const fastPathPresses = useShellStore((s) => s.fastPathPresses);
   const setSendOpensConversation = useShellStore((s) => s.setSendOpensConversation);
   const setFastPathPresses = useShellStore((s) => s.setFastPathPresses);
+  const computerLinks = useShellStore((s) => s.computerLinks);
+  const setComputerLinks = useShellStore((s) => s.setComputerLinks);
   const crewGrouping = useShellStore((s) => s.crewGrouping);
   const setCrewGrouping = useShellStore((s) => s.setCrewGrouping);
   const groupingShown = useCrewGroupingShown();
@@ -412,6 +414,19 @@ export function AppearanceTab() {
               checked={fastPathPresses}
               aria-label={m.settingsAppearanceFastPathPresses()}
               onChange={setFastPathPresses}
+            />
+          }
+        />
+        <SettingRow
+          id="computer-links"
+          error={errorFor("computerLinks")}
+          title={m.settingsAppearanceComputerLinks()}
+          description={m.settingsAppearanceComputerLinksDescription()}
+          control={
+            <Switch
+              checked={computerLinks}
+              aria-label={m.settingsAppearanceComputerLinks()}
+              onChange={setComputerLinks}
             />
           }
         />

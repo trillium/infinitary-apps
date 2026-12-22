@@ -33,7 +33,7 @@ source:
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
-    "385e226415cbfc72"
+    "c1030bc6fb595076"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
   "#sharing-a-card":
@@ -276,6 +276,9 @@ Esc 会回到你来自的那一列；只有两列时，在对话中按 Esc 会�
 卡片中的网址在你点按、轻点或在其上按 Enter 时，会在你的默认浏览器中打开。
 船员以普通文字写出的网址也一样，例如某个步骤里让你打开登录页面的网址，在电脑上和 iPhone 或 iPad 上都能打开。
 这适用于以 https:// 开头的网址，以及指向你自己电脑的 http:// 网址。
+在电脑上，以简称加端口写出的你的某台电脑，例如 `macbook:8300`，也会作为 http:// 网址打开。
+不属于你的电脑的名称仍是普通文字，在 iPhone 或 iPad 上这些名称都保持为文字。
+在[设置](/zh-hans/settings/#appearance)中关闭**Link your computers' addresses in cards**，这些链接就会关闭。
 较长的网址会在卡片内换行。
 应用打不开的网址会保持为文字，无论在卡片里还是在讨论里，所以它不会看起来像一个点了却什么也不做的链接。
 卡片讨论中的网址，无论在你的回复里还是船员的回复里，也以同样的方式打开。

@@ -3396,6 +3396,7 @@
 "panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "카드 크기";
 "panelChangeChoiceLeavesAtOnce" = "선택하면 바로 다음 카드로 이동";
+"panelChangeComputerLinks" = "Link your computers' addresses in cards";
 "panelChangeCopyStop" = "다른 컴퓨터의 사본 보관 중지";
 "panelChangeCostLimit" = "작업이 더 쓰기 전에 묻는 시점";
 "panelChangeCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
@@ -5142,6 +5143,8 @@
 "settingsAppearanceCardWide" = "넓게";
 "settingsAppearanceChoiceLeavesAtOnce" = "선택하면 바로 다음 카드로 이동";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "카드에서 선택지를 누르면 보내는 동안 다음 카드가 나타나요. 실패한 선택은 이유와 함께 돌아와요.";
+"settingsAppearanceComputerLinks" = "Link your computers' addresses in cards";
+"settingsAppearanceComputerLinksDescription" = "One of your computers written in a card by its name and a port, such as macbook:8300, opens that page in your browser when you click it.";
 "settingsAppearanceCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
 "settingsAppearanceCrewFinishesDeclaredDescription" = "When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.";
 "settingsAppearanceCrewGroupedByComputer" = "선원 애니메이션을 컴퓨터별로 묶었어요";

@@ -315,6 +315,14 @@ export const appearanceSchema = z.strictObject({
    */
   fastPathPresses: z.boolean().optional(),
   /**
+   * Whether one of the person's computers written by its short name and a
+   * port in a card's words, `macbook:8300`, is a link to that computer
+   * (docs/card-authoring.md, "Style"). Missing means on, on a
+   * fresh install and an older one. The core keeps it in a row of its own,
+   * written only while off, so an older build never meets it.
+   */
+  computerLinks: z.boolean().optional(),
+  /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means
    * off, on a fresh install and an older one. The core keeps it in a row of

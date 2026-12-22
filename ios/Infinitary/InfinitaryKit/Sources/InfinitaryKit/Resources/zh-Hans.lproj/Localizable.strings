@@ -3396,6 +3396,7 @@
 "panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "卡片大小";
 "panelChangeChoiceLeavesAtOnce" = "选择后立即转到下一张卡片";
+"panelChangeComputerLinks" = "Link your computers' addresses in cards";
 "panelChangeCopyStop" = "停止在另一台电脑上保留副本";
 "panelChangeCostLimit" = "任务何时在多花之前询问";
 "panelChangeCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
@@ -5142,6 +5143,8 @@
 "settingsAppearanceCardWide" = "宽";
 "settingsAppearanceChoiceLeavesAtOnce" = "选择后立即转到下一张卡片";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "在卡片上按下一个选项后，下一张卡片会在发送期间出现。失败的选择会带着原因回来。";
+"settingsAppearanceComputerLinks" = "Link your computers' addresses in cards";
+"settingsAppearanceComputerLinksDescription" = "One of your computers written in a card by its name and a port, such as macbook:8300, opens that page in your browser when you click it.";
 "settingsAppearanceCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
 "settingsAppearanceCrewFinishesDeclaredDescription" = "When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.";
 "settingsAppearanceCrewGroupedByComputer" = "船员动画已按电脑分组";

@@ -100,6 +100,11 @@ export type AppearanceSlice = {
    * visual mode or cursor (docs/hats.md, "Cursorless on the card cursor").
    */
   cursorlessCardCursor: boolean;
+  /**
+   * Whether one of the person's computers written by its short name and a
+   * port in a card's words is a link (docs/card-authoring.md, "Style").
+   */
+  computerLinks: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /**
@@ -159,6 +164,7 @@ export type AppearanceSlice = {
   setFastPathPresses: (on: boolean) => void;
   setHatsLineHeight: (on: boolean) => void;
   setCursorlessCardCursor: (on: boolean) => void;
+  setComputerLinks: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
@@ -200,6 +206,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     fastPathPresses: appearance.fastPathPresses ?? true,
     hatsLineHeight: appearance.hatsLineHeight ?? true,
     cursorlessCardCursor: appearance.cursorlessCardCursor ?? true,
+    computerLinks: appearance.computerLinks ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
@@ -303,6 +310,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         fastPathPresses: s.fastPathPresses,
         hatsLineHeight: s.hatsLineHeight,
         cursorlessCardCursor: s.cursorlessCardCursor,
+        computerLinks: s.computerLinks,
         taskKeyNames: s.taskKeyNames,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
@@ -343,6 +351,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     fastPathPresses: true,
     hatsLineHeight: true,
     cursorlessCardCursor: true,
+    computerLinks: true,
     taskKeyNames: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
@@ -475,6 +484,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setCursorlessCardCursor: (cursorlessCardCursor) => {
       set({ cursorlessCardCursor });
       saveAppearance("cursorlessCardCursor", { cursorlessCardCursor });
+    },
+    setComputerLinks: (computerLinks) => {
+      set({ computerLinks });
+      saveAppearance("computerLinks", { computerLinks });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

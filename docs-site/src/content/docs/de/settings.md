@@ -7,7 +7,7 @@ source:
   "#general":
     "0b527c3fb40bd1dd"
   "#appearance":
-    "0c4162f994912117"
+    "79aaf6bb6821ef84"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -136,6 +136,9 @@ Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in *
 - **Unterhaltung öffnen, wenn du eine Nachricht sendest** ist standardmäßig an.
   Eine Nachricht, die du im Nachrichtenfeld sendest, öffnet die Unterhaltung mit deinem ersten Offizier, und eine Karte, die die Antwort mitbringt, erscheint davor.
   Ausgeschaltet stehen deine letzten zwei Nachrichten und die Antworten nur über dem Nachrichtenfeld.
+- **Link your computers' addresses in cards** ist standardmäßig an.
+  Einer deiner Computer, der in einer Karte mit seinem Namen und einem Port geschrieben ist, etwa `macbook:8300`, öffnet diese Seite in deinem Browser, wenn du ihn anklickst.
+  Ausgeschaltet bleiben diese Namen einfacher Text.
 
 ### Schriften {#fonts}
 

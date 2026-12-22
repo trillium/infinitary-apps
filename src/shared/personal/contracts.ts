@@ -1299,6 +1299,7 @@ export type PanelChangeSetting =
   | "card-back"
   | "card-size"
   | "choice-leaves-at-once"
+  | "computer-links"
   | "copy-stop"
   | "cost-limit"
   | "crew-finishes-declared"

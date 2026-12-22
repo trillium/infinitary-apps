@@ -23,6 +23,8 @@ The release-notes test's fixture sets `GIT_ALLOW_BARE_ADD=1` on the git commands
 
 The fresh-home and phone-scene tests run the git their homes' boots chain at the test run's own priority (`tests/helpers/unclampedQos.ts`), and the fresh-home file waits for a boot that outlived its test before it takes its environment stubs off, so the next test starts with the HOME and Claude client it found.
 
+A test's scratch folder takes the start count an app left beside it (`<folder>.start-attempts`) when the run removes the folder.
+
 The phone journeys' checks that something never comes, panels-files' cancelled Show and homes' notification question asked once, hold their 3 seconds on the wall clock and read every half second (`staysAway` in PhoneWaits.swift).
 The rest part's check that a tap on Got it while the reply types leaves the note in place holds its 2 seconds the same way (`phoneStaysUnsatisfied` on the button's absence).
 
@@ -85,6 +87,8 @@ The fork's dealt phone jobs ran with 34 and 46 minutes and a job that waited beh
 
 On a Mac whose Playwright cache held no `webkit-2336`, since only CI installs it, both WebKit groups of `tall-diagram-frames.test.ts` failed at launch on untouched main 7c2e9e2857, and the close after them then threw on a browser that never started. Where the cache also lacked Chromium's headless shell, at 43febfb51d, all four groups failed, and the failed WebKit launches left two temporary profiles that the run's end refused. `pnpm test:repeats` selects the file as a direct reader of many changes, so its first round failed before an edited file's rounds ran. Installing on first use keeps every case running, as the demo recorder installs Playwright's FFmpeg, where skipping a missing engine would weaken the test. Playwright's install also deletes each cached browser that no Playwright copy it has seen install still uses, which can be one another working copy launches, so the test's install skips that.
 
+A window start counts itself beside its data folder and clears the count once it gets through, so an app a failed journey stopped earlier left the file, and the run's leak check failed the job a second time: at least 14 Linux journey jobs on six branches between 15 and 22 December 2026.
+
 ## Where it lives
 
 .github/actions/browser-chromium/action.yml
@@ -125,6 +129,8 @@ tests/fixtures/installed-updates/readVersion.ts, tests/installed-update-fixtures
 
 tests/helpers/playwrightEngines.ts (installEngines), tests/tall-diagram-frames.test.ts, docs/testing.md ("The browser layer"), docs/test-cohorts.md ("Budgets"), release-notes/changes/tall-diagram-test-installs-engines.json
 
+tests/helpers/scratchDirs.ts (`removeAll`), src/main/reset/startAttempts.test.ts, docs/testing.md ("Test temp directories"), release-notes/changes/journeys-remove-start-count.json
+
 ## Checked against upstream
 
 Upstream's source-journeys.yml shares 1 of 7 added lines and unit-reach.ts none; both files changed heavily upstream (7d0baf1fa, 9a9ad14e5).
@@ -144,6 +150,8 @@ Upstream main 9a0b34be08 still starts the person-word stand-in copies with `--ex
 Upstream main 012f7b43ac runs the release-notes fixture's git with the same stripped environment and no `GIT_ALLOW_BARE_ADD` (tests/release-notes.test.ts, `Fixture.git`), so it fails the same way under such a guard; the fix can be offered upstream.
 
 Upstream main a66274774b runs the same `git add --all` in `workingTree` with no `GIT_ALLOW_BARE_ADD` (scripts/rebase-recheck.ts), so its `check:changed` and `test:repeats` stop the same way behind such a guard; the fix can be offered upstream.
+
+Upstream release v0.8.20 (205dcebba) has the same start count and the same scratch cleanup without this removal; the fix can be offered upstream.
 
 Upstream main 529cddca9 has no module-mock refusal: its tests/helpers/pureProject.ts leaves vi.mock alone, and its shared unit project still runs files that call vi.mock, among them three the fork does not have yet: src/core/orchestrator/firstmateAgent.actionAuthority.test.ts, src/core/orchestrator/turnAuthority.bounded.test.ts and tests/note-place-eval.test.ts.
 
@@ -174,6 +182,8 @@ Keep `--experimental-transform-types` out of `NODE_SOURCE` in src/main/personWor
 Keep `GIT_ALLOW_BARE_ADD` in the release-notes fixture's git environment through a conflict in tests/release-notes.test.ts: without it, every case fails again on a Mac whose search path holds that guard.
 
 Keep `GIT_ALLOW_BARE_ADD` on `workingTree`'s `git add --all` through a conflict in scripts/rebase-recheck.ts: without it, `check:changed` and `test:repeats` stop again behind that guard. Keep it in the rebase-recheck fixture's git environment through a conflict in tests/rebase-recheck.test.ts: without it, every case there fails behind that guard.
+
+Keep the start count's removal in `removeAll` (tests/helpers/scratchDirs.ts) through a conflict there: without it, a journey stopped early fails the leak check too.
 
 Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's isolatedUnit every upstream test file that calls vi.mock or vi.doMock outside it, those three included; a file the merge misses fails with the refusal's message.
 

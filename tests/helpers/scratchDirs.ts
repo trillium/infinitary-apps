@@ -1,6 +1,7 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { startAttemptsPath } from "../../src/main/reset/startAttempts.ts";
 import { recordScratchFolder } from "./runScratchFolders.ts";
 
 /**
@@ -38,6 +39,10 @@ function removeAll(dirs: Set<string>): void {
   for (const dir of dirs) {
     try {
       rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
+      // A launch's data folder takes the note its start keeps beside it: only
+      // a start that gets through clears the note, so an app stopped before
+      // then leaves it for the leak report to fail the run by a second time.
+      rmSync(startAttemptsPath(dir), { force: true });
     } catch {
       // Left for the run's leak report to name.
     }

@@ -31,6 +31,9 @@ concurrency:
 jobs:
   refresh:
     name: ${{ github.event_name == 'workflow_dispatch' && 'Manual request' || 'Daily' }} · Measured test times
+    # The fork lands no merge batches, so there is never a passed one to read:
+    # its daily run would fail every day. A run by hand still looks.
+    if: ${{ github.repository != 'trillium/infinitary-apps' || github.event_name == 'workflow_dispatch' }}
     runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').light || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 10
     permissions:

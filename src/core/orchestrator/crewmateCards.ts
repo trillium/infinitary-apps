@@ -327,13 +327,22 @@ export class CrewmateCards {
     if (walk.stop || !walk.ready) return mergeCardAnswer(walk);
     const { did } = walk;
     const ready = walk.ready;
-    const standOn = () =>
-      keepStanding(this.options.tasks, task.id, ready, request, this.options.now?.() ?? Date.now());
+    const finishes = this.options.crewFinishesDeclared?.() !== false;
+    const standOn = () => {
+      if (finishes)
+        keepStanding(
+          this.options.tasks,
+          task.id,
+          ready,
+          request,
+          this.options.now?.() ?? Date.now(),
+        );
+    };
     const stop = (
       step: "checks" | "waits" | "card",
       missing: string,
       by: "checks" | "first-mate" | "crewmate",
-    ) => mergeCardAnswer({ did, stop: { step, missing, by } });
+    ) => mergeCardAnswer({ did, stop: { step, missing, by } }, undefined, finishes);
     // Checks still running are a step not yet true: the call stands, and the
     // app finishes it when they pass at this version. Failed checks, an empty reading, an unreadable change or a
     // review gate are the crewmate's, with the refusal's whole guidance,

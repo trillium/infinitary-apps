@@ -139,6 +139,12 @@ It is on by default, and your words can turn it off.
   A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.
   Turned off, your last two messages and the replies show only above the message box.
 
+### Let the app finish what a crewmate declared
+
+**Let the app finish what a crewmate declared** is on by default.
+When a crewmate asks for its merge card while checks are still running, the app shows that card itself once they pass at the same version, and a careful builder that says its work is ready has its review started for it.
+Turned off, your first mate and the crewmate are woken as before and ask for the card and the review themselves.
+
 ### Fonts
 
 Infinitary has three fonts you can choose:

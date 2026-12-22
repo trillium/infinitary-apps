@@ -57,7 +57,7 @@ const PUSHED = "732a709e5b1c48d2a9f03e6c7d1b84a2f5e90c13";
 async function ready(
   checks: "green" | "pending" | "red" = "green",
   onGitHub = false,
-  extras: Pick<SetupExtras, "mergeDecision" | "copiesOf"> = {},
+  extras: Pick<SetupExtras, "mergeDecision" | "copiesOf" | "crewFinishesDeclared"> = {},
 ) {
   const crewmate = fakeCrewmate();
   let story: ChangePresentation | undefined;
@@ -267,6 +267,15 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
     });
     at.setChecks("green");
     await at.call({ id: "merge-meter" });
+    expect(at.tasks.get(at.taskId)?.delivery?.standingMerge).toBeUndefined();
+  });
+
+  // The fork's crew-finishes-declared switch, off: today's wake, with no call kept for the app.
+  it("keeps no call and says the checks wake the crewmate when the switch is off", async () => {
+    const at = await ready("pending", false, { crewFinishesDeclared: () => false });
+    const answer = await at.call({ id: "merge-meter" });
+    expect(answer).toContain("the app wakes you when they finish");
+    expect(answer).not.toContain("This call stands for this version");
     expect(at.tasks.get(at.taskId)?.delivery?.standingMerge).toBeUndefined();
   });
 

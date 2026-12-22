@@ -3740,6 +3740,7 @@
     <string name="panelChangeChoiceLeavesAtOnce">選んだらすぐ次のカードへ進む</string>
     <string name="panelChangeCopyStop">別のコンピュータでのコピー保持をやめる</string>
     <string name="panelChangeCostLimit">タスクが追加の支出前に確認するタイミング</string>
+    <string name="panelChangeCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
     <string name="panelChangeCrewGrouping">乗組員のアニメーションのまとめ方</string>
     <string name="panelChangeCrewLabels">乗組員のラベルの表示内容</string>
     <string name="panelChangeCrewModelNames">乗組員のラベルを表示</string>
@@ -5727,6 +5728,8 @@
     <string name="settingsAppearanceCardWide">ワイド</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">選んだらすぐ次のカードへ進む</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">カードで選択肢を押すと、送信中に次のカードが表示されます。失敗した選択は理由とともに戻ります。</string>
+    <string name="settingsAppearanceCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
+    <string name="settingsAppearanceCrewFinishesDeclaredDescription">When a crewmate\'s merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">乗組員のアニメーションをコンピューターごとにまとめました</string>
     <string name="settingsAppearanceCrewGroupedByProject">乗組員のアニメーションをプロジェクトごとにまとめました</string>
     <string name="settingsAppearanceCrewGrouping">乗組員のアニメーションのまとめ方</string>

@@ -331,6 +331,11 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   {
     section: "appearance",
+    item: "crew-finishes-declared",
+    title: m.settingsAppearanceCrewFinishesDeclared,
+  },
+  {
+    section: "appearance",
     item: "send-opens-conversation",
     title: m.settingsAppearanceSendOpensConversation,
   },

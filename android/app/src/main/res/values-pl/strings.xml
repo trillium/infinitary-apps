@@ -4122,6 +4122,7 @@
     <string name="panelChangeChoiceLeavesAtOnce">Move to the next card as soon as you choose</string>
     <string name="panelChangeCopyStop">Zakończenie przechowywania kopii na innym komputerze</string>
     <string name="panelChangeCostLimit">Kiedy zadanie pyta, zanim wyda więcej</string>
+    <string name="panelChangeCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
     <string name="panelChangeCrewGrouping">Jak animacja załogi grupuje załogę</string>
     <string name="panelChangeCrewLabels">Co pokazują podpisy załogi</string>
     <string name="panelChangeCrewModelNames">Pokazywanie podpisów załogi</string>
@@ -6358,6 +6359,8 @@
     <string name="settingsAppearanceCardWide">Szeroka</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">Move to the next card as soon as you choose</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">After you press a choice on a card, the next card comes up while it is sent. A choice that fails comes back with the reason.</string>
+    <string name="settingsAppearanceCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
+    <string name="settingsAppearanceCrewFinishesDeclaredDescription">When a crewmate\'s merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Animacja załogi pogrupowana według komputerów</string>
     <string name="settingsAppearanceCrewGroupedByProject">Animacja załogi pogrupowana według projektów</string>
     <string name="settingsAppearanceCrewGrouping">Grupuj animację załogi</string>

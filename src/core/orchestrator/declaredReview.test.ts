@@ -12,6 +12,7 @@ import {
   fakeCrewmate,
   fakeCrewTimersEachTest,
   intentOf,
+  type SetupExtras,
   setup,
   tick,
 } from "../../../tests/helpers/crewHarness";
@@ -25,9 +26,12 @@ const REPORT =
   "Intent: the meter test passes. What changed: the test awaits the flush. Verified: pnpm test. Risk: low. Not done: nothing. The fix is committed.";
 const HEAD = "9c2e4b1a7d3f5e6c8b0a1d2e3f4a5b6c7d8e9f01";
 
-async function builder(rigor: "reviewed" | "standard" = "reviewed") {
+async function builder(
+  rigor: "reviewed" | "standard" = "reviewed",
+  extras: Pick<SetupExtras, "crewFinishesDeclared"> = {},
+) {
   const crewmate = fakeCrewmate();
-  const h = setup(crewmate);
+  const h = setup(crewmate, extras);
   seedProject(h.db, {
     id: "meterlab",
     name: "Meterlab",
@@ -92,6 +96,14 @@ describe("a report that declares its version ready for review", () => {
     const b = await builder();
     await b.report({ readyForReview: true, ...extra });
     expect(b.reviews()).toHaveLength(0);
+  });
+
+  // The fork's crew-finishes-declared switch, off: the report is sorted as before.
+  it("starts no review and wakes the first mate as before when the switch is off", async () => {
+    const b = await builder("reviewed", { crewFinishesDeclared: () => false });
+    await b.report({ readyForReview: true });
+    expect(b.reviews()).toHaveLength(0);
+    expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed", verdict: "captain" });
   });
 
   it("starts no review for work that is not Careful", async () => {

@@ -349,6 +349,7 @@ export function startHomeCrew({
       programQuestions.answerJson(caller, instruction, text, signal),
     crewSpeed: (model) => slots.speed(model),
     modelName: (model) => slots.nameOf(model),
+    crewFinishesDeclared: () => settings.getAppearance().crewFinishesDeclared !== false,
     personalResourcesEnabled: () => settings.getPersonalResourcesEnabled(),
     policyOf: (taskId) => taskPolicy(later.port(), tasks.get(taskId)?.deviceId ?? null),
     computerPolicyOf: (taskId) =>

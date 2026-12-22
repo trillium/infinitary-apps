@@ -18,6 +18,7 @@ import {
 import {
   buildContentsValue,
   choiceLeavesAtOnceValue,
+  crewFinishesDeclaredValue,
   crewGroupingValue,
   crewLabelsValue,
   crewModelNamesValue,
@@ -155,6 +156,20 @@ export const appearanceLines = {
     readValue: choiceLeavesAtOnceValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `choices ${v.on ? "move to the next card at once" : "wait on their card"}`,
+  },
+  "crew-finishes-declared": {
+    fields: ["crewFinishesDeclared"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Let the app finish what a crewmate declared, when asked: on (the default) shows a crewmate's own show_merge_card card itself when the checks it stopped on pass at the same version, story and words, and starts the independent review a Careful builder's report declared ready, so you are woken only for what else the report names; off wakes you and the crewmate as before, with no card shown and no review started by the app.",
+    toRequest: (v, current) => [{ ...(current as Appearance), crewFinishesDeclared: v.on }],
+    readValue: crewFinishesDeclaredValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `the app ${v.on ? "finishes" : "leaves"} what a crewmate declared`,
   },
   "build-contents": {
     fields: ["buildContents"],

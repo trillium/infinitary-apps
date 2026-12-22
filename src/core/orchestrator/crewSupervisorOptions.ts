@@ -466,6 +466,12 @@ export type CrewSupervisorOptions = {
    * fails loudly rather than running somewhere else.
    */
   bind: (accountId: string | undefined, providerId?: string) => Promise<SessionBinding>;
+  /**
+   * Whether the app finishes what a crewmate declared: a show_merge_card call
+   * left standing on running checks, and a report's ready_for_review
+   * (`crew-finishes-declared`). Absent means on.
+   */
+  crewFinishesDeclared?: () => boolean;
   /** The home's opt-in; a computer that runs work reads the home's set it keeps. */
   personalResourcesEnabled?: () => boolean;
   /**

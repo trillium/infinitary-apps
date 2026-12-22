@@ -3483,6 +3483,7 @@ public enum PhoneMessages {
     public static func `panelChangeChoiceLeavesAtOnce`() -> String { PhoneWords.format("panelChangeChoiceLeavesAtOnce", []) }
     public static func `panelChangeCopyStop`() -> String { PhoneWords.format("panelChangeCopyStop", []) }
     public static func `panelChangeCostLimit`() -> String { PhoneWords.format("panelChangeCostLimit", []) }
+    public static func `panelChangeCrewFinishesDeclared`() -> String { PhoneWords.format("panelChangeCrewFinishesDeclared", []) }
     public static func `panelChangeCrewGrouping`() -> String { PhoneWords.format("panelChangeCrewGrouping", []) }
     public static func `panelChangeCrewLabels`() -> String { PhoneWords.format("panelChangeCrewLabels", []) }
     public static func `panelChangeCrewModelNames`() -> String { PhoneWords.format("panelChangeCrewModelNames", []) }
@@ -5300,6 +5301,8 @@ public enum PhoneMessages {
     public static func `settingsAppearanceCardWide`() -> String { PhoneWords.format("settingsAppearanceCardWide", []) }
     public static func `settingsAppearanceChoiceLeavesAtOnce`() -> String { PhoneWords.format("settingsAppearanceChoiceLeavesAtOnce", []) }
     public static func `settingsAppearanceChoiceLeavesAtOnceDescription`() -> String { PhoneWords.format("settingsAppearanceChoiceLeavesAtOnceDescription", []) }
+    public static func `settingsAppearanceCrewFinishesDeclared`() -> String { PhoneWords.format("settingsAppearanceCrewFinishesDeclared", []) }
+    public static func `settingsAppearanceCrewFinishesDeclaredDescription`() -> String { PhoneWords.format("settingsAppearanceCrewFinishesDeclaredDescription", []) }
     public static func `settingsAppearanceCrewGroupedByComputer`() -> String { PhoneWords.format("settingsAppearanceCrewGroupedByComputer", []) }
     public static func `settingsAppearanceCrewGroupedByProject`() -> String { PhoneWords.format("settingsAppearanceCrewGroupedByProject", []) }
     public static func `settingsAppearanceCrewGrouping`() -> String { PhoneWords.format("settingsAppearanceCrewGrouping", []) }
@@ -12672,6 +12675,7 @@ extension PhoneWords {
         "panelChangeChoiceLeavesAtOnce": [],
         "panelChangeCopyStop": [],
         "panelChangeCostLimit": [],
+        "panelChangeCrewFinishesDeclared": [],
         "panelChangeCrewGrouping": [],
         "panelChangeCrewLabels": [],
         "panelChangeCrewModelNames": [],
@@ -14489,6 +14493,8 @@ extension PhoneWords {
         "settingsAppearanceCardWide": [],
         "settingsAppearanceChoiceLeavesAtOnce": [],
         "settingsAppearanceChoiceLeavesAtOnceDescription": [],
+        "settingsAppearanceCrewFinishesDeclared": [],
+        "settingsAppearanceCrewFinishesDeclaredDescription": [],
         "settingsAppearanceCrewGroupedByComputer": [],
         "settingsAppearanceCrewGroupedByProject": [],
         "settingsAppearanceCrewGrouping": [],

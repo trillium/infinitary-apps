@@ -3349,6 +3349,7 @@
 "panelChangeChoiceLeavesAtOnce" = "選擇後立即前往下一張卡片";
 "panelChangeCopyStop" = "停止在另一台電腦上保留副本";
 "panelChangeCostLimit" = "任務何時在多花之前詢問";
+"panelChangeCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
 "panelChangeCrewGrouping" = "船員動畫如何分組船員";
 "panelChangeCrewLabels" = "船員標籤顯示的內容";
 "panelChangeCrewModelNames" = "顯示船員標籤";
@@ -5081,6 +5082,8 @@
 "settingsAppearanceCardWide" = "寬";
 "settingsAppearanceChoiceLeavesAtOnce" = "選擇後立即前往下一張卡片";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "在卡片上按下一個選項後，下一張卡片會在傳送期間出現。失敗的選擇會帶著原因回來。";
+"settingsAppearanceCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
+"settingsAppearanceCrewFinishesDeclaredDescription" = "When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.";
 "settingsAppearanceCrewGroupedByComputer" = "船員動畫已按電腦分組";
 "settingsAppearanceCrewGroupedByProject" = "船員動畫已按專案分組";
 "settingsAppearanceCrewGrouping" = "分組船員動畫";

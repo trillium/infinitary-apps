@@ -189,7 +189,12 @@ export class CrewWatch {
       },
     };
     return {
-      finish: (taskId: string) => finishStanding(deps, taskId),
+      finish: (taskId: string) => {
+        if (options.crewFinishesDeclared?.() !== false) return finishStanding(deps, taskId);
+        // Switched off after the call stood: nothing is shown, and the crewmate is woken as before.
+        dropStanding(options.tasks, taskId);
+        return Promise.resolve(false);
+      },
       drop: (taskId: string) => dropStanding(options.tasks, taskId),
     };
   }

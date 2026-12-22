@@ -3349,6 +3349,7 @@
 "panelChangeChoiceLeavesAtOnce" = "Move to the next card as soon as you choose";
 "panelChangeCopyStop" = "Zakończenie przechowywania kopii na innym komputerze";
 "panelChangeCostLimit" = "Kiedy zadanie pyta, zanim wyda więcej";
+"panelChangeCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
 "panelChangeCrewGrouping" = "Jak animacja załogi grupuje załogę";
 "panelChangeCrewLabels" = "Co pokazują podpisy załogi";
 "panelChangeCrewModelNames" = "Pokazywanie podpisów załogi";
@@ -5081,6 +5082,8 @@
 "settingsAppearanceCardWide" = "Szeroka";
 "settingsAppearanceChoiceLeavesAtOnce" = "Move to the next card as soon as you choose";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "After you press a choice on a card, the next card comes up while it is sent. A choice that fails comes back with the reason.";
+"settingsAppearanceCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
+"settingsAppearanceCrewFinishesDeclaredDescription" = "When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.";
 "settingsAppearanceCrewGroupedByComputer" = "Animacja załogi pogrupowana według komputerów";
 "settingsAppearanceCrewGroupedByProject" = "Animacja załogi pogrupowana według projektów";
 "settingsAppearanceCrewGrouping" = "Grupuj animację załogi";

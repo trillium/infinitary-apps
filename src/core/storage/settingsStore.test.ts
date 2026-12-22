@@ -221,6 +221,26 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().choiceLeavesAtOnce).toBeUndefined();
   });
 
+  // The captain's SCR-1799 ask under the fork's rule that a feature asked for ships on in every
+  // instance: the app finishes what a crewmate declared unless turned off, and the off is kept in
+  // its own row an older build never meets.
+  it("keeps the app's finishing of declared requests off only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().crewFinishesDeclared).toBeUndefined();
+    settings.setAppearance({ theme: "dark", crewFinishesDeclared: false });
+    expect(readRow("crew-finishes-declared")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "crewFinishesDeclared",
+    );
+    expect(new SettingsStore(db).getAppearance().crewFinishesDeclared).toBe(false);
+    settings.setAppearance({ theme: "light", crewFinishesDeclared: true });
+    expect(readRow("crew-finishes-declared")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().crewFinishesDeclared).toBeUndefined();
+  });
+
   // The ask for a plain-words list of what landed in each build, under the fork's rule that a
   // feature asked for ships on in every instance: the list shows unless turned off, and the off is
   // kept in its own row an older build never meets.

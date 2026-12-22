@@ -392,6 +392,7 @@ The host never infers a stop from a wait on the captain and keeps no round count
    The record is written only by the crewmate's own call, and the finish runs only from it, so where autonomy is on, the card that merges the change comes only from a call the builder declared at that exact version, story and `asks_first`.
    A failed check, a new commit, a changed story revision or any new message for the task cancels it, and the crewmate is woken exactly as it was; a later call of its own replaces the record, and a shown card clears it.
    The call's answer says the call stands, so the builder ends its turn and does not call again for those checks.
+   A fork setting, Appearance's "Let the app finish what a crewmate declared" (`crew-finishes-declared`, on by default), gates this and the review a builder declares ready: off, no call is kept, no card is shown by the app, no review is started by it, and the answer and the wakes read as they did before.
 
 2. **A review is started** - by the first mate's `spawn_crewmate` with `review_of` naming the builder and the user's original words (no new tool, the count stays 24), or by the app itself when the captain presses Review carefully on a merge card ("Raising care from a merge card").
    A review is an operation on a change at a version (INF-1875): any crewmate work with commits on its branch can be reviewed on request, at any care, before or after its pull request; the care names are metadata the record carries, and what each asks for is runbook guidance.

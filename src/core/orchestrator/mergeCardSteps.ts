@@ -60,7 +60,7 @@ export type MergeCardWalk = {
   ready?: { revision: number; title: string; head: string; selectedRequest?: number };
 };
 
-function supplierWords(supplier: MergeCardSupplier): string {
+function supplierWords(supplier: MergeCardSupplier, standing: boolean): string {
   switch (supplier) {
     case "crewmate":
       return "you";
@@ -71,6 +71,9 @@ function supplierWords(supplier: MergeCardSupplier): string {
     case "captain":
       return "the captain: report it as a blocker";
     case "checks":
+      // i18n-exempt: served to the crewmate in show_merge_card's answer
+      if (!standing)
+        return `the checks: end your turn; the app wakes you when they finish, then call ${appTool("show_merge_card")} again`;
       // i18n-exempt: served to the crewmate in show_merge_card's answer
       return `the checks: end your turn. This call stands for this version, story and asks_first: the app shows the merge card itself when the checks pass, and wakes you as before, to call ${appTool("show_merge_card")} again, if a check fails, you commit again, the story changes or a new message arrives`;
     case "app":
@@ -85,12 +88,17 @@ export const MERGE_CARD_WORDS = {
     `Confirmed the story on the pushed branch ${branch}, the change itself: this project merges approved changes together, so the change opens no pull request of its own, and its story is published on its batch's pull request once the change is approved.`,
 } as const;
 
-export function mergeCardAnswer(walk: Pick<MergeCardWalk, "did" | "stop">, shown?: string): string {
+export function mergeCardAnswer(
+  walk: Pick<MergeCardWalk, "did" | "stop">,
+  shown?: string,
+  /** False when the setting that lets the app finish a standing call is off. */
+  standing = true,
+): string {
   const did = walk.did.length ? `Did: ${walk.did.join(" ")}` : "Nothing new was needed before it.";
   if (shown !== undefined) return `${did} ${shown}`;
   const stop = walk.stop;
   if (!stop) return did;
-  return `${did} Missing (${stop.step}): ${stop.missing} Supplied by: ${supplierWords(stop.by)}. Called again, ${appTool("show_merge_card")} repeats nothing already done.`;
+  return `${did} Missing (${stop.step}): ${stop.missing} Supplied by: ${supplierWords(stop.by, standing)}. Called again, ${appTool("show_merge_card")} repeats nothing already done.`;
 }
 
 function wordsOf(caught: unknown): string {

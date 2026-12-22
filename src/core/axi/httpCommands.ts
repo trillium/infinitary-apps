@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { writeJson } from "../connection/commandAdmission";
-import { recordHttpCommand } from "../toolActivity/toolActivity";
+import { PERSON_CALLER, recordHttpCommand } from "../toolActivity/toolActivity";
 import { CaptainInvalid, type TaskTools } from "./channel";
 
 /**
@@ -116,7 +116,7 @@ export async function answerHttpCommand(
   request: IncomingMessage,
   response: ServerResponse,
   tools: TaskTools | Refused,
-  caller = "you",
+  caller = PERSON_CALLER,
 ): Promise<void> {
   if ("refused" in tools) {
     request.resume();

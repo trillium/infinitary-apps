@@ -61,7 +61,7 @@ import {
 import type { SecretsStorage, SecretsStorageState } from "../secrets/storageState";
 import type { BoundTool } from "../session/tools";
 import type { TaskStopsAnswer, TaskStopsCommand } from "../tasks/taskStops";
-import { watchCommand } from "../toolActivity/toolActivity";
+import { PERSON_CALLER, watchCommand } from "../toolActivity/toolActivity";
 import { answerAppToolOp } from "./appToolCalls";
 import type { AppToolAnswer, BridgeToolSpec } from "./appToolCommands";
 import { appToolCommandSpec, isAppToolCommand } from "./appToolRegistry";
@@ -540,7 +540,7 @@ export class AxiChannel {
     request: IncomingMessage,
     response: ServerResponse,
     tools: TaskTools | { refused: string; help?: string },
-    asker = "you",
+    caller = PERSON_CALLER,
   ): Promise<void> {
     const answer = (outcome: Outcome): void => {
       response.writeHead(200, { "content-type": "text/plain; charset=utf-8" });
@@ -581,7 +581,7 @@ export class AxiChannel {
     };
     answer(
       // A connected program's call relayed by `mcp-call` shows as its tool call (connector.ts).
-      await watchCommand(asker, { ...command, quiet: command.argv[0] === "mcp-call" }, () =>
+      await watchCommand(caller, { ...command, quiet: command.argv[0] === "mcp-call" }, () =>
         this.run(
           {
             taskId: "person:captain",

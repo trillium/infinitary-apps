@@ -1538,10 +1538,9 @@ test("a phrase that began before any hats were drawn is refused in words", async
 });
 
 /**
- * Intent (FORK-860 part 1): with the cursor in an input box other than a
- * message box, "bring" and "paste" come back to Talon as a fallback that types
- * there (also on the task browser's page), nothing is written to any other
- * box, a password box never takes typed words, and the setting turns it off.
+ * Intent (FORK-860 part 1): a password box never takes typed words and writes
+ * no other box, and the setting turns the fallback off, a card's frame and the
+ * task browser's page included. The fallback itself is the "each other focus" test.
  */
 function bringHat(hat: { style: string; grapheme: string } | undefined) {
   return {
@@ -1555,21 +1554,6 @@ function bringHat(hat: { style: string; grapheme: string } | undefined) {
     },
   };
 }
-
-const TYPE_BETA = { action: "insert", modifiers: [], text: "beta" };
-
-test("bring with the cursor in a card's find box hands the word to Talon and writes no other box", async () => {
-  mount(
-    `<textarea id="msg" data-composer-field style="width:300px">hello</textarea><p>alpha beta gamma</p><input id="find" style="width:200px">`,
-  );
-  const beta = drawHats().find((hat) => hat.word === "beta");
-  const find = document.getElementById("find") as HTMLInputElement;
-  find.focus();
-  const answer = await runCommandServerRequest("cursorless.command", [bringHat(beta)], noCommands);
-  expect(answer.value).toEqual({ fallback: TYPE_BETA });
-  expect((document.getElementById("msg") as HTMLTextAreaElement).value).toBe("hello");
-  expect(find.value).toBe("");
-});
 
 test("bring with the cursor in a password box writes nothing, in the box or in a message box nearby", async () => {
   mount(
@@ -1624,32 +1608,3 @@ test.each([
     expect((document.getElementById("msg") as HTMLTextAreaElement).value).toBe("hello");
   },
 );
-
-test("bring with the task browser's page held hands the word to Talon", async () => {
-  mount(
-    `<p>alpha beta gamma</p><div id="page" tabindex="0" data-browser-page data-browser-input="captain">page</div>`,
-  );
-  const beta = drawHats().find((hat) => hat.word === "beta");
-  (document.getElementById("page") as HTMLElement).focus();
-  const answer = await runCommandServerRequest("cursorless.command", [bringHat(beta)], noCommands);
-  expect(answer.value).toEqual({ fallback: TYPE_BETA });
-});
-
-test("paste with the cursor in a card's find box has Talon paste there", async () => {
-  mount(`<p>alpha beta</p><input id="find" style="width:200px">`);
-  drawHats();
-  (document.getElementById("find") as HTMLInputElement).focus();
-  const answer = await runCommandServerRequest(
-    "cursorless.command",
-    [
-      {
-        version: 7,
-        spokenForm: "paste",
-        usePrePhraseSnapshot: false,
-        action: { name: "pasteFromClipboard", destination: { type: "implicit" } },
-      },
-    ],
-    noCommands,
-  );
-  expect(answer.value).toEqual({ fallback: { action: "pasteFromClipboard", modifiers: [] } });
-});

@@ -10,10 +10,10 @@ import {
   type TextDocumentChangeEvent,
   type TextEditor,
 } from "../cursorless/lib-common/index";
-import { beyondTheEngine } from "./focusedElementType";
 import { type CardBoxes, cardRectsNow } from "./frameActs";
 import {
   BoxEditor,
+  focusIsOther,
   NOT_IN_WINDOW,
   noteBoxOpened,
   returnCursorToStart,
@@ -73,7 +73,7 @@ export class WindowIde extends FakeIDE {
     if (own) return own;
     // Focus where the window makes no editor (a find box, a password box, a frame, the
     // browser page) writes nothing and takes no other box's place: the empty editor refuses in words.
-    if (beyondTheEngine(focused)) {
+    if (focusIsOther(focused)) {
       this.noEditor ??= new WindowEditor([], [], 0);
       return this.noEditor;
     }

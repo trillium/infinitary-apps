@@ -62,7 +62,7 @@ describe("the focus the engine is told", () => {
     expect(ask(element)).toBe("other");
   });
 
-  it("hands the task browser's page to Talon only while the person holds it", () => {
+  it("hands focus inside the task browser's page to Talon and not focus outside it", () => {
     expect(ask(new FakePage(true))).toBe("other");
     expect(ask(new FakePage(false))).toBe("textEditor");
   });

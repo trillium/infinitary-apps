@@ -2,16 +2,6 @@ import type { FocusedElementType } from "../cursorless/lib-common/index";
 import { focusIsOther } from "./windowEditor";
 
 /**
- * Focus where the engine has no editor: `focusIsOther`'s places, plus a password
- * box, which the engine never edits either. `WindowIde.activeTextEditor`
- * answers an editor that refuses there, whatever the setting says, so no other
- * box is written meanwhile.
- */
-export function beyondTheEngine(focused: Element | null): boolean {
-  return focusIsOther(focused);
-}
-
-/**
  * What the Cursorless engine is told the focus is, as VS Code's command server
  * tells it from its key bindings. `textEditor` is a place the engine edits
  * itself, or one with no box to type in. `other` is a place it does not edit

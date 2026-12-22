@@ -100,13 +100,15 @@ Talon's cursorless-talon already types that fallback where the cursor is.
 The window does not type it, and neither Talon nor the engine is changed.
 
 `getFocusedElementType` in `engineHost.ts` reports the focus when the request runs.
-The page with no text box focused, a message box (`data-composer-field`, which an Annotate note box also carries), and a focused checkbox, radio, button or file input are `textEditor`, so the engine edits them.
-A text entry that is not a message box, including a time or datetime-local field, a card's or panel's frame, and a task browser's page (`data-browser-page`) are `other`, so the engine returns the fallback.
+The page with no text box focused, a message box (`data-composer-field`, which an Annotate note box also carries), a password box, and a focused checkbox, radio, button or file input are `textEditor`, so the engine edits them, and a password box, which it never edits, is handed to no one to type in.
+A text entry that is not a message box or a password box, including a time or datetime-local field, a card's or panel's frame, and any focus inside a task browser's page (`data-browser-page`) are `other`, so the engine returns the fallback.
 A frame that is not in a card or a panel stays with the page.
+Settings → Keyboard's "Type at the cursor in input boxes" turns the fallback off: the window then reports no focus, and the first mate changes it through the `hats-type-at-cursor` line.
+The switch is its own row (`type-at-cursor`, read with `inf:settings:type-at-cursor:get`), written only while off and never a key of the hats row, so an older build reads the hats row as before.
 
 The commands that fall back are bring, change this, paste, chuck this, take line, wrap and call.
 A command that names the cursor another way, such as bring after this, is refused in words: "Naming the cursor that way has no meaning on Infinitary's window".
-While focus is other, no other box is the active editor, so that refusal is never a write into the nearest message box.
+While focus is other, and for a password box, the active editor is an empty one that refuses edits in words (`WindowIde.activeTextEditor`) whatever the setting says, so no command is ever a write into the nearest message box.
 
 Scout (`findInDocument`) opens find in the shown card with the target's words.
 Scout all (`findInWorkspace`) stays refused by name.
@@ -127,18 +129,7 @@ The captain's answer for this feature is that every button may be pressed this w
 ## Tests
 
 `src/main/commandServer/commandServerDoor.test.ts` holds the files: the 3-second age, the one-line response, the lock and the key.
-`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, following and taking a link, a button and an address with no dot by "link", a written-out address in a link, in plain words and in a message box, bring and paste with the cursor in a find box, a password box and the task browser's page, bring with the setting off in a find box, a card's frame and the task browser's page, "take file" over two paragraphs in either drawing order, "take block" on the page and in a message box, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, highlights that outlive a change of text, each focus kind and the fallback it answers, a cursor named another way refused without a write into the nearest box, and scout opening find while scout all is refused by name.
+`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, following and taking a link, a button and an address with no dot by "link", a written-out address in a link, in plain words and in a message box, bring with the cursor in a password box, bring with the setting off in a find box, a card's frame and the task browser's page, "take file" over two paragraphs in either drawing order, "take block" on the page and in a message box, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, highlights that outlive a change of text, each focus kind and the fallback it answers, a cursor named another way refused without a write into the nearest box, and scout opening find while scout all is refused by name.
 `tests/browser/cursorless-door-cards.test.ts` runs a card page's words through a stand-in page: take, follow, crown, caret, chuck and change, several chucks of one box last first, a read-only caret refused, a scroll keeping focus, a change giving the cursor back, the rectangles of a flash following the frame, and a change at two words refused before the page receives an edit.
 `tests/browser/cursorless-cheatsheet.test.ts` runs every action of the support table through the engine.
 `tests/e2e/talon-door.spec.ts` starts the app, finds the folder already made, then writes requests and presses the key: a take, a command that opens the message box, a line, a refused edit, a follow on a button of the window and on a card's Approve and Merge buttons, "follow link" and "take link" on a link that shows a name and one to an address with no dot, "take block" across that link, "take file" from a button of the page, "follow link" on a card's two-word button, a phrase over the real signal file after words were typed, the toggles, a real window command, command search, that opens a box from the message, and a bring with the cursor in a card's find field whose fallback is read from `response.json`.
-
-## Typing at the cursor in an input box
-
-VS Code's command server tells the engine where focus is (`textEditor`, `terminal` or `other`), and when it is not a text editor, a command whose target or destination is the cursor, such as "bring cap" or "paste", comes back as a fallback that cursorless-talon types with Talon's own edit actions.
-The window answers the same (`src/renderer/src/hats/focusedElementType.ts`): the page and the message boxes are `textEditor`, and any other input or note box, any frame and the task browser's page while the person holds it are `other`, so a word is typed where the cursor is.
-A password box is `textEditor` and is no editor of the engine's, so no word is handed to Talon to type there.
-In a box the engine does not edit, a password box, a focused card frame or the task browser's page included and whatever the setting says, the window's active editor is an empty one that refuses edits in words (`WindowIde.activeTextEditor`), so no other box, such as a message box nearby, is written meanwhile.
-Settings → Keyboard's "Type at the cursor in input boxes" turns it off, and the window then reports no focus, as before; the first mate changes it through the `hats-type-at-cursor` line.
-The switch is its own row (`type-at-cursor`, read with `inf:settings:type-at-cursor:get`), written only while off and never a key of the hats row, so an older build reads the hats row as before.
-"Scout" (`findInDocument`) opens the card find on the shown card with the hat's words, and is refused in words where no card is shown.
-A box with no hats, such as a card's find box, takes only these fallbacks; naming a hat in an empty box is not built.

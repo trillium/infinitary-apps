@@ -325,6 +325,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/CardReader.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardRead.swift",
     "ios/Infinitary/InfinitaryApp/PhoneReadLight.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneReadHighlightRow.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/CardReading.swift",
     // The catalog file both hosts read the catalog and the page's language from, loaded before either.
     "ios/Infinitary/CardRuntime/cardCatalog.ts",

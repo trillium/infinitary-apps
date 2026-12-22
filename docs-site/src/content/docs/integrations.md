@@ -441,6 +441,9 @@ It can also make everything in Infinitary's window on one of your computers larg
 It names the computer, and asks for 80, 90, 100, 110, 125 or 150%, or one step larger or smaller.
 **Let programs zoom your windows**, in **Connected services**, stops every program from doing that; it is on until you turn it off.
 An iPhone or iPad keeps its own Text Size, so no program zooms it.
+A program allowed to read your cards can also ask for the first mate's status in one call: whether it is working, its model, how large its conversation is now, how often it was compacted and its last error.
+It reads only what Settings, Observe shows, so it never needs to open Infinitary's database or logs through a shell.
+**Let programs read the first mate's status**, in **Connected services**, stops every program from asking; it is on until you turn it off.
 When a program presses a choice on a card a screen shows, that button is drawn pressed there before the card leaves, and the card's other buttons wait.
 A program allowed to see your screens and read your cards can also take a picture of one window as it looks right now, on this computer or on a Mac that controls your first mate from elsewhere.
 The program looks at the picture itself, or sends it with its words to your first mate or to a task's crewmate.

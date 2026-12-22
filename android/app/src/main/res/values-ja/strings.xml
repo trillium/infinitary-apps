@@ -6037,6 +6037,8 @@
     <string name="settingsConnectorRefused">許可されていません</string>
     <string name="settingsConnectorRemove">削除</string>
     <string name="settingsConnectorResume">再開</string>
+    <string name="settingsConnectorStatus">Let programs read the first mate\'s status</string>
+    <string name="settingsConnectorStatusNote">A connected program that may read your cards can ask the first mate\'s state, model, context size and last error in one call, without opening Infinitary\'s database or logs.</string>
     <string name="settingsConnectorTitle">接続済みのサービス</string>
     <string name="settingsConnectorWaiting">カードでのあなたの返答を待っています</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>

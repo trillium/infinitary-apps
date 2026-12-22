@@ -458,6 +458,8 @@
   "settingsConnectorRefused": "Not allowed",
   "settingsConnectorRemove": "Remove",
   "settingsConnectorResume": "Resume",
+  "settingsConnectorStatus": "Let programs read the first mate's status",
+  "settingsConnectorStatusNote": "A connected program that may read your cards can ask the first mate's state, model, context size and last error in one call, without opening Infinitary's database or logs.",
   "settingsConnectorTitle": "Connected services",
   "settingsConnectorWaiting": "Waiting for your answer on its card",
   "settingsConnectorZoom": "Let programs zoom your windows",

@@ -2216,7 +2216,6 @@
     <string name="crewmateWaitsForUpdate">Modelu %2$s nie ma już na żadnym poziomie w Ustawieniach, a komputer %1$s wymaga aktualizacji, zanim to zadanie będzie mogło przejść tam na inny model, więc czeka ono do tego czasu</string>
     <string name="crewmateWaitsForUpdateByRule">%2$s\'s Use when rule does not allow it now, and %1$s needs an update before this task can move to another model there, so it waits until then</string>
     <string name="crewmateWorking">Pracuje…</string>
-    <string name="cursorlessPanelActionsHeading">Actions</string>
     <string name="cursorlessPanelCardBoxActions">Actions in a message box</string>
     <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
     <string name="cursorlessPanelCardColors">Colors</string>
@@ -2243,12 +2242,7 @@
         <item quantity="one">%1$s action</item>
         <item quantity="other">%1$s actions</item>
     </plurals>
-    <string name="cursorlessPanelFind">Find a spoken form</string>
-    <string name="cursorlessPanelFindLabel">Find a spoken form in the Cursorless cheatsheet</string>
-    <string name="cursorlessPanelHatKeysHeading">Hat mode keys</string>
-    <string name="cursorlessPanelNothing">Nothing matches</string>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
-    <string name="cursorlessPanelScopesHeading">Scopes</string>
     <string name="devicesAbilityCardControlOff">Infinitary otwarte na tym urządzeniu przestanie pokazywać twojego pierwszego oficera. Nadal będzie przyjmować pracę.</string>
     <string name="devicesAbilityCardControlOffTitle">Odebrać urządzeniu %1$s sterowanie twoim pierwszym oficerem?</string>
     <string name="devicesAbilityCardControlOn">Infinitary otwarte na tym urządzeniu znów pokaże twojego pierwszego oficera i jego karty, bez nowego linku.</string>
@@ -6683,6 +6677,8 @@
     <string name="settingsConnectorRefused">Not allowed</string>
     <string name="settingsConnectorRemove">Remove</string>
     <string name="settingsConnectorResume">Resume</string>
+    <string name="settingsConnectorStatus">Let programs read the first mate\'s status</string>
+    <string name="settingsConnectorStatusNote">A connected program that may read your cards can ask the first mate\'s state, model, context size and last error in one call, without opening Infinitary\'s database or logs.</string>
     <string name="settingsConnectorTitle">Connected services</string>
     <string name="settingsConnectorWaiting">Waiting for your answer on its card</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>

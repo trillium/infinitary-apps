@@ -20,6 +20,7 @@ import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { useEffect, useState } from "react";
 import { copyText } from "../clipboard";
 import { Button } from "../design";
+import { ConnectorStatusRow } from "./ConnectorStatusRow";
 import { ConnectorZoomRow } from "./ConnectorZoomRow";
 
 /** The line under a service's name; null when the ticks say it all. */
@@ -154,6 +155,7 @@ export function ConnectorsSectionView({
       <div className="fm-integrations-inbox-title">{m.settingsConnectorTitle()}</div>
       <p className="fm-integrations-door-lead">{m.settingsConnectorIntro()}</p>
       <ConnectorZoomRow changed={services} />
+      <ConnectorStatusRow changed={services} />
       {services.map((service) => (
         <div key={service.name} className="fm-integrations-door" data-connector={service.name}>
           <div className="fm-integrations-door-line">

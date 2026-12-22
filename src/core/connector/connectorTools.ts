@@ -51,13 +51,14 @@ import {
   screensAnswer,
   screensArguments,
 } from "./screensTool";
+import { statusTool } from "./statusTool";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { type TalkHints, talkAndWait } from "./talkTool";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
 
 /**
- * The 29 tools a connected service calls (docs/connector.md, "The tools").
+ * The 30 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
  * (`ConnectorHost.dispatch`), marked From the service. 27 are each in one of
  * seven abilities the captain ticked on the connect card, and two are an
@@ -1554,6 +1555,7 @@ export class ConnectorTools {
         },
       }),
       t(zoomTool(this.host, () => this.store.zoomOn())),
+      t(statusTool(this.host, () => this.store.statusOn())),
       t({
         name: "screenshot",
         ability: "screens",

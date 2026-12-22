@@ -5378,6 +5378,8 @@
 "settingsConnectorRefused" = "Não permitido";
 "settingsConnectorRemove" = "Remover";
 "settingsConnectorResume" = "Retomar";
+"settingsConnectorStatus" = "Let programs read the first mate's status";
+"settingsConnectorStatusNote" = "A connected program that may read your cards can ask the first mate's state, model, context size and last error in one call, without opening Infinitary's database or logs.";
 "settingsConnectorTitle" = "Serviços conectados";
 "settingsConnectorWaiting" = "Esperando sua resposta no cartão";
 "settingsConnectorZoom" = "Let programs zoom your windows";

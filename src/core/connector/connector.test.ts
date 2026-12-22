@@ -199,7 +199,7 @@ describe("connecting a service", () => {
       { name: "grants", values: [], changed: true },
     ]);
     const listed = JSON.parse(await connector.handle("chatbot", rpc(2, "tools/list")));
-    expect(listed.result.tools).toHaveLength(27);
+    expect(listed.result.tools).toHaveLength(28);
   });
 
   it("leaves a service the captain answered Not now unconnected", async () => {

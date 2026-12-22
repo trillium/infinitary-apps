@@ -5378,6 +5378,8 @@
 "settingsConnectorRefused" = "허용되지 않음";
 "settingsConnectorRemove" = "제거";
 "settingsConnectorResume" = "다시 시작";
+"settingsConnectorStatus" = "Let programs read the first mate's status";
+"settingsConnectorStatusNote" = "A connected program that may read your cards can ask the first mate's state, model, context size and last error in one call, without opening Infinitary's database or logs.";
 "settingsConnectorTitle" = "연결된 서비스";
 "settingsConnectorWaiting" = "카드에서 답을 기다리는 중";
 "settingsConnectorZoom" = "Let programs zoom your windows";

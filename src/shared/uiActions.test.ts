@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import contract from "../../docs/contract.json";
 import { COMMAND_IDS } from "./keyboard";
-import { CATALOG_UI_ACTIONS, UI_ACTIONS, uiActionOf } from "./uiActions";
+import { UI_ACTIONS, uiActionOf } from "./uiActions";
+import { CATALOG_UI_ACTIONS } from "./uiActionsCatalog";
 import { NOT_AN_ACTION } from "./uiActionsNot";
 
 /** Intent: the captain's Dec 17 words, "each action has the ability to be tied to a command", and the check that refuses a new action without an id. */
@@ -44,6 +45,8 @@ describe("every action has a command id", () => {
       else expect(action.id.startsWith("action."), action.id).toBe(true);
     }
     expect(uiActionOf("action.task.pin")?.run).toBe("task:pin");
-    expect(uiActionOf("action.device-invite")?.run).toBe("input");
+    expect(CATALOG_UI_ACTIONS.find((action) => action.id === "action.device-invite")?.run).toBe(
+      "input",
+    );
   });
 });

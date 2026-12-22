@@ -1,4 +1,3 @@
-import { ACTIONS, type ActionName } from "./actions";
 import type { TaskLifecycleOp } from "./cardEffects";
 
 /**
@@ -167,19 +166,7 @@ export const UI_ACTIONS: readonly UiAction[] = ROWS.map(([id, channels, run]) =>
 
 const BY_ID = new Map(UI_ACTIONS.map((action) => [action.id, action]));
 
-/** A catalog line is an action that needs a value or a choice, so it is refused in words until it can run. */
-export const CATALOG_UI_ACTIONS: readonly UiAction[] = (Object.keys(ACTIONS) as ActionName[]).map(
-  (name) => ({
-    id: `action.${name}`,
-    channels: [ACTIONS[name].change, ...(ACTIONS[name].channels ?? [])].flatMap((channel) =>
-      channel ? [channel] : [],
-    ),
-    run: "input",
-  }),
-);
-
-const CATALOG_BY_ID = new Map(CATALOG_UI_ACTIONS.map((action) => [action.id, action]));
-
+/** The row of an id; a catalog line's id is `uiActionsCatalog.ts`'s, which a page cannot import because the catalog pulls in the message contract (docs/architecture.md, the page bundle fence). */
 export function uiActionOf(id: string): UiAction | undefined {
-  return BY_ID.get(id) ?? CATALOG_BY_ID.get(id);
+  return BY_ID.get(id);
 }

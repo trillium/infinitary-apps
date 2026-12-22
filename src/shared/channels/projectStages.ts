@@ -10,7 +10,7 @@ import type { ChannelDeclaration } from "./common";
 /** The project map's requests (docs/project-stages.md). */
 export const projectStagesChannels = {
   // Each active project's stage, goal, track and gate results, the shared
-  // ladder and the tracks; one project when named. Empty while Project map is off.
+  // ladder and the tracks; one project when named. No projects while Project map is off.
   "inf:project-stages:get": {
     effect: "read",
     surface: "core",

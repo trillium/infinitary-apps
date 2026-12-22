@@ -123,33 +123,53 @@ describe("the project map in the whole core", () => {
     expect(refused.text).toMatch(/gamma/);
   });
 
-  it("tells the first mate each gate's newest result, so it can say what is left", async () => {
+  it("defines, assigns and removes a track by asking, and refuses one that strands the goal", async () => {
+    const defined = await asked("project-stages", {
+      op: "track",
+      track: {
+        id: "staging",
+        name: "Staging tool",
+        last: "alpha-2",
+        gates: [
+          {
+            id: "staging-runs",
+            name: "Staging runs",
+            how: "Start it from a clean checkout and open its first page.",
+            stage: "alpha-1",
+          },
+        ],
+      },
+    });
+    expect(defined.lines).toEqual(["Project map: added the track Staging tool"]);
+    const stranded = await asked("project-stages", {
+      op: "project-track",
+      projectId,
+      trackId: "staging",
+    });
+    expect(stranded.lines).toEqual([]);
+    expect(stranded.text).toMatch(/barterboo-posters/);
+    const removed = await asked("project-stages", { op: "remove-track", trackId: "staging" });
+    expect(removed.lines).toEqual(["Project map: removed the track Staging tool"]);
+    const tracks = (await line("project-stages")).tracks.map((t: { id: string }) => t.id);
+    expect(tracks).toEqual(["production", "personal"]);
+  });
+
+  it("keeps the first mate's current value short and answers one project's gates on a named read", async () => {
     const mine = (await line("project-stages")).projects.find(
       (p: { projectId: string }) => p.projectId === projectId,
     );
     expect(mine.name).toBe("barterboo-posters");
-    expect(mine.gateResults).toHaveLength(17);
-    expect(mine.gateResults[0]).toEqual({
-      gate: "runs-from-a-fresh-copy",
-      stage: "alpha-1",
-      status: "unchecked",
-      evidence: null,
-      commit: null,
-      at: null,
-      task: null,
+    expect(mine.gateCount).toBe(17);
+    expect(mine.gateResults).toBeUndefined();
+    const named = JSON.parse(
+      (await tool("app_state").run({ read: "project.map", args: { project: projectId } })).text,
+    ).value;
+    expect(named.projects).toHaveLength(1);
+    expect(named.projects[0].gates).toHaveLength(17);
+    expect(named.projects[0].gates[0]).toMatchObject({
+      gate: { id: "runs-from-a-fresh-copy", stage: "alpha-1" },
+      latest: null,
     });
-  });
-
-  it("does not let the first mate record a result", async () => {
-    const refused = await asked("project-stages", {
-      op: "result",
-      projectId,
-      gateId: "runs-from-a-fresh-copy",
-      status: "passes",
-      evidence: "I say so",
-      commit: "abcdef1",
-    });
-    expect(refused.lines).toEqual([]);
   });
 
   it("turns off and on through the first mate, and keeps the goal while off", async () => {

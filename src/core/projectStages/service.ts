@@ -40,6 +40,8 @@ export type ProjectStagesDeps = {
   repoDirs: (projectId: string) => string[];
   /** A task's project, or nothing for a task this home does not hold. */
   taskProject: (taskId: string) => string | undefined;
+  /** A task's key, which a person can match to a task; the id when unknown. */
+  taskKey?: (taskId: string) => string | undefined;
   now: () => number;
 };
 
@@ -78,6 +80,10 @@ export class ProjectStagesService {
     };
   }
 
+  private taskName(taskId: string): string {
+    return this.deps.taskKey?.(taskId) ?? taskId;
+  }
+
   /** One task's link, by the project the task is in now. */
   linkOf(taskId: string): TaskLink | undefined {
     const projectId = this.deps.taskProject(taskId);
@@ -87,27 +93,35 @@ export class ProjectStagesService {
   /**
    * A task moved between projects, as its tags do (`moveIntoProject`): its link
    * follows it, an aim whole and a gate only where the new project has it.
-   * When the old project is gone and the new one has no map, the old map goes
-   * with its tasks. Answers true when the link was dropped for a gate the new
+   * Answers true when the link was dropped for a gate the new
    * project lacks, so the decision model may be asked again.
    */
   taskMoved(taskId: string, fromProjectId: string, toProjectId: string): boolean {
     const { store } = this.deps;
     if (fromProjectId === toProjectId) return false;
-    const old = this.deps.projects.get(fromProjectId);
-    if (!old || old.archivedAt !== null) {
-      const kept = store.project(fromProjectId);
-      const target = store.project(toProjectId);
-      const bare = !target.goal && !target.track && target.gates.length === 0;
-      if (bare && Object.keys(kept.results).length + kept.gates.length > 0)
-        store.setProject(toProjectId, kept);
-    }
     const { [taskId]: link, ...left } = store.links(fromProjectId);
     if (!link) return false;
     store.setLinks(fromProjectId, left);
     if (link.gate && !this.gatesFor(toProjectId).some((g) => g.id === link.gate)) return true;
     store.setLinks(toProjectId, { ...store.links(toProjectId), [taskId]: link });
     return false;
+  }
+
+  /**
+   * Repositories joined one project into another: the emptied project's map
+   * goes with them, but only onto a project whose row holds nothing, so a
+   * receiving project's own results are never replaced.
+   */
+  carryMap(fromProjectId: string, toProjectId: string): void {
+    const { store } = this.deps;
+    if (
+      fromProjectId === toProjectId ||
+      !store.hasProject(fromProjectId) ||
+      store.hasProject(toProjectId)
+    )
+      return;
+    store.setProject(toProjectId, store.project(fromProjectId));
+    store.removeProject(fromProjectId);
   }
 
   async read(projectId?: string): Promise<ProjectStagesRead> {
@@ -376,8 +390,13 @@ export class ProjectStagesService {
         });
         return {
           op: change.op,
-          task: change.taskId,
-          ...(change.gate ? { gate: change.gate } : { aim: change.aim }),
+          task: this.taskName(change.taskId),
+          ...(change.gate
+            ? {
+                gate:
+                  this.gatesFor(projectId).find((g) => g.id === change.gate)?.name ?? change.gate,
+              }
+            : { aim: change.aim }),
         };
       }
       case "unlink": {
@@ -387,7 +406,7 @@ export class ProjectStagesService {
           throw new ProjectStagesRefusal(`There is no task ${change.taskId}.`);
         const { [change.taskId]: _gone, ...rest } = store.links(projectId);
         store.setLinks(projectId, rest);
-        return { op: change.op, task: change.taskId };
+        return { op: change.op, task: this.taskName(change.taskId) };
       }
       case "result": {
         const project = this.requireProject(change.projectId);

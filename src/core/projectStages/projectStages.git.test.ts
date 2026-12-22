@@ -1,7 +1,12 @@
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ProjectStagesRefusal, projectStagesChangeSchema } from "@shared/projectStages";
+import { projectStageLines } from "@shared/projectStageActions";
+import {
+  ProjectStagesRefusal,
+  projectResultChangeSchema,
+  projectStagesChangeSchema,
+} from "@shared/projectStages";
 import { beforeAll, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { openInMemoryDatabase } from "../storage/db";
@@ -141,16 +146,21 @@ describe("the project map's service", () => {
     await expect(
       service.change({ op: "goal", projectId: "nope", stage: "beta", words: "x" }, asked),
     ).rejects.toBeInstanceOf(ProjectStagesRefusal);
-    expect(() =>
-      projectStagesChangeSchema.parse({
-        op: "result",
-        projectId: "p",
-        gateId: "g",
-        status: "passes",
-        evidence: "x".repeat(301),
-        commit: first,
-      }),
-    ).toThrow();
+    const valid = {
+      op: "result" as const,
+      projectId: project.id,
+      gateId: "saved-data-survives",
+      status: "passes" as const,
+      evidence: "x".repeat(300),
+      commit: first,
+    };
+    expect(projectResultChangeSchema.safeParse(valid).success).toBe(true);
+    expect(
+      projectResultChangeSchema.safeParse({ ...valid, evidence: "x".repeat(301) }).success,
+    ).toBe(false);
+    // Only a crewmate's command records a pass: the channel's and the first mate's line refuse an otherwise valid one.
+    expect(projectStagesChangeSchema.safeParse(valid).success).toBe(false);
+    expect(projectStageLines["project-stages"].value.safeParse(valid).success).toBe(false);
   });
 
   it("keeps a goal, and refuses one past the track's last stage", async () => {
@@ -278,6 +288,54 @@ describe("the project map's service", () => {
       ).value,
     ).toBe('{"gates":"x"}');
     db.prepare("DELETE FROM settings WHERE key = 'project-stages:p:proj-other'").run();
+  });
+
+  it("names the task by its key and the gate by its name in a link's Activity answer", async () => {
+    const named = new ProjectStagesService({
+      store,
+      projects: { get: () => project, list: () => [project] },
+      repoDirs: () => [],
+      taskProject: () => project.id,
+      taskKey: () => "BAP-4",
+      now: () => now,
+    });
+    const linked = await named.change(
+      { op: "link", taskId: "6b1bf15e", gate: "security-basics" },
+      asked,
+    );
+    expect(linked.done).toEqual({ op: "link", task: "BAP-4", gate: "Security basics" });
+    expect((await named.change({ op: "unlink", taskId: "6b1bf15e" }, asked)).done).toEqual({
+      op: "unlink",
+      task: "BAP-4",
+    });
+  });
+
+  it("never deletes links it cannot read when the last one is removed", async () => {
+    db.prepare(
+      "INSERT OR REPLACE INTO settings (key, value) VALUES ('project-stages:l:proj-other', '{\"BAP-1\":7}')",
+    ).run();
+    expect(() => store.setLinks(other.id, {})).toThrow(/cannot be read by this build/);
+    expect(
+      db.prepare("SELECT 1 AS found FROM settings WHERE key = 'project-stages:l:proj-other'").get(),
+    ).toEqual({ found: 1 });
+    db.prepare("DELETE FROM settings WHERE key = 'project-stages:l:proj-other'").run();
+  });
+
+  it("carries an emptied project's map onto a project that holds nothing, never over one that does", async () => {
+    const from = "proj-emptied";
+    const into = "proj-joined";
+    store.setProject(from, {
+      ...store.project(from),
+      goal: { stage: "beta", words: "Open to anyone" },
+    });
+    service.carryMap(from, into);
+    expect(store.project(into).goal?.stage).toBe("beta");
+    expect(store.hasProject(from)).toBe(false);
+
+    store.setProject(from, { ...store.project(from), goal: { stage: "alpha-2", words: "Mine" } });
+    service.carryMap(from, into);
+    expect(store.project(into).goal?.stage).toBe("beta");
+    expect(store.project(from).goal?.stage).toBe("alpha-2");
   });
 
   it("records through a crewmate's own call, refusing what would not read back before it is saved", async () => {

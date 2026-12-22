@@ -49,6 +49,25 @@ export class ProjectStagesStore {
     return undefined;
   }
 
+  /** Whether a row exists, readable or not. */
+  hasProject(projectId: string): boolean {
+    return this.rows.has(projectKey(projectId));
+  }
+
+  removeProject(projectId: string): void {
+    // i18n-exempt: names the row in a refusal served to the first mate and the crew
+    this.refuseOverUnreadable(projectKey(projectId), projectStagesSchema, "project map");
+    this.rows.remove(projectKey(projectId));
+  }
+
+  private refuseOverUnreadable<T>(key: string, schema: z.ZodType<T>, what: string): void {
+    if (this.rows.has(key) && !schema.safeParse(this.rows.get(key)).success)
+      throw new ProjectStagesRefusal(
+        // i18n-exempt: a refusal served to the first mate and the crew
+        `Not saved: the kept ${what} cannot be read by this build, and saving would replace it. Nothing changed.`,
+      );
+  }
+
   private write<T>(key: string, value: T, schema: z.ZodType<T>, what: string): void {
     const checked = schema.safeParse(value);
     if (!checked.success) {
@@ -58,11 +77,7 @@ export class ProjectStagesStore {
         `Not saved: ${what} would not read back (${issue?.path.join(".") || "value"}: ${issue?.message}). Nothing changed.`,
       );
     }
-    if (this.rows.has(key) && !schema.safeParse(this.rows.get(key)).success)
-      throw new ProjectStagesRefusal(
-        // i18n-exempt: a refusal served to the first mate and the crew
-        `Not saved: the kept ${what} cannot be read by this build, and saving would replace it. Nothing changed.`,
-      );
+    this.refuseOverUnreadable(key, schema, what);
     this.rows.set(key, checked.data);
   }
 
@@ -115,8 +130,11 @@ export class ProjectStagesStore {
   }
 
   setLinks(projectId: string, links: Record<string, TaskLink>): void {
-    if (Object.keys(links).length === 0) this.rows.remove(linksKey(projectId));
-    // i18n-exempt: names the row in a refusal served to the first mate and the crew
-    else this.write(linksKey(projectId), links, linksSchema, "task links");
+    if (Object.keys(links).length === 0) {
+      // i18n-exempt: names the row in a refusal served to the first mate and the crew
+      this.refuseOverUnreadable(linksKey(projectId), linksSchema, "task links");
+      this.rows.remove(linksKey(projectId));
+      // i18n-exempt: names the row in a refusal served to the first mate and the crew
+    } else this.write(linksKey(projectId), links, linksSchema, "task links");
   }
 }

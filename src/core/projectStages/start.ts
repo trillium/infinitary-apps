@@ -26,6 +26,7 @@ export function startProjectStages(input: {
         return path ? [path] : [];
       }),
     taskProject: (taskId) => input.tasks.get(taskId)?.projectId,
+    taskKey: (taskId) => input.tasks.get(taskId)?.key,
     now: input.now,
   });
   const linker = new StageLinker({

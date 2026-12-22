@@ -117,6 +117,7 @@ const ownStyleArgs = z.strictObject({ name: z.string().min(1).max(40) });
 const runbookArgs = z.strictObject({ runbook: z.string().min(1).max(160) });
 const guideArgs = z.strictObject({ name: z.string().min(1).max(160) });
 const ruleArgs = z.strictObject({ id: z.string().min(1).max(200) });
+const projectMapArgs = z.strictObject({ project: z.string().min(1).max(64) });
 const taskArgs = z.strictObject({ id: z.string().min(1).max(64) });
 const offeredArgs = z.strictObject({ text: z.string().min(1).max(80).optional() });
 /** A provider can offer hundreds of models by name; past this the answer asks for words. */
@@ -316,6 +317,13 @@ export const APP_READS = {
       };
     },
   },
+  // i18n-exempt: served to the first mate, a model
+  "project.map": overChannel(
+    "One project's release map: each gate it must pass with its newest result, evidence, commit and commits since, its task links and the shared ladder, by its project id.",
+    "inf:project-stages:get",
+    projectMapArgs,
+    (args: { project: string }) => [args.project],
+  ),
   "devices.copies": overChannel(
     "Where each computer's copy of the record stands, and another first mate answering with this one's number.",
     "inf:standby:list",

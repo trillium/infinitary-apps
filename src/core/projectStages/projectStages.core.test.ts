@@ -233,6 +233,24 @@ describe("the project map in the whole core", () => {
             task: "BAP-3",
           },
         ],
+        "main-journey-works": [
+          {
+            status: "passes",
+            evidence: "Walked it.",
+            commit: "a".repeat(40),
+            at: 2_000,
+            task: "BAP-3",
+          },
+        ],
+        "checks-run-on-every-change": [
+          {
+            status: "passes",
+            evidence: "Green on main.",
+            commit: "a".repeat(40),
+            at: 3_000,
+            task: "BAP-3",
+          },
+        ],
       },
     });
     core.services.settings
@@ -253,10 +271,10 @@ describe("the project map in the whole core", () => {
       (p: { projectId: string }) => p.projectId === projectId,
     );
     expect(mine).toMatchObject({
-      passing: 1,
+      passing: 3,
       gateCount: 18,
-      stage: null,
-      next: "alpha-1",
+      stage: "alpha-1",
+      next: "alpha-2",
       track: "production",
       ownGates: ["city-pilot"],
     });

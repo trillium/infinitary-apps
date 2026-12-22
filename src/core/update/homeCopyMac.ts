@@ -45,15 +45,15 @@ export async function bundleSigning(bundle: string): Promise<BundleSigning> {
   return { whole: verify.code === 0, identity: identityOf(details.text) };
 }
 
+// i18n-exempt: a path inside the bundle, never shown
+const SELF_MAP = join("Resources", "self-map.json");
+
 /**
  * The bundle's full version: a fork or release build's `self-map.json` names
  * it (`0.8.20+20261221.2350`), as `scripts/app-switch.sh` reads it, while its
  * Info.plist holds only the numeric core. A bundle with no self-map is read
  * from its Info.plist.
  */
-// i18n-exempt: a path inside the bundle, never shown
-const SELF_MAP = join("Resources", "self-map.json");
-
 export async function bundleVersion(bundle: string): Promise<string> {
   try {
     const map = JSON.parse(await readFile(join(bundle, "Contents", SELF_MAP), "utf8")) as {

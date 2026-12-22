@@ -25,10 +25,15 @@ export const STATUS_WORDS = {
     "The first mate's record is not readable here: Observe is unavailable in this build.",
 };
 
-const ERROR_TEXT_LIMIT = 600;
+// i18n-exempt: a value the connected program reads, never shown to a person
+const SESSION_NONE = "no session yet";
+// i18n-exempt: a value the connected program reads, never shown to a person
+const SINCE_LATER = "later turns went on";
+// i18n-exempt: a value the connected program reads, never shown to a person
+const SINCE_NEWEST = "newest thing the first mate did";
 
 export type FirstMateStatus = {
-  state: "working" | "idle" | "no session yet";
+  state: "working" | "idle" | typeof SESSION_NONE;
   model: string | null;
   context_tokens: number | null;
   compactions: number;
@@ -36,7 +41,7 @@ export type FirstMateStatus = {
   last_error: {
     at: string | null;
     text: string;
-    since: "later turns went on" | "newest thing the first mate did";
+    since: typeof SINCE_LATER | typeof SINCE_NEWEST;
   } | null;
 };
 
@@ -59,11 +64,7 @@ export function statusOf(detail: ObserveSessionDetail): FirstMateStatus {
   const failed = errorAt < 0 ? undefined : turns[errorAt];
   return {
     state:
-      detail.status === "streaming"
-        ? "working"
-        : detail.status === "none"
-          ? "no session yet"
-          : "idle",
+      detail.status === "streaming" ? "working" : detail.status === "none" ? SESSION_NONE : "idle",
     model: detail.model,
     context_tokens: contextTokens(turns),
     compactions: compactions.length,
@@ -71,10 +72,10 @@ export function statusOf(detail: ObserveSessionDetail): FirstMateStatus {
     last_error: failed
       ? {
           at: iso(failed.at),
-          text: failed.text.slice(0, ERROR_TEXT_LIMIT),
+          text: failed.text,
           since: turns.slice(errorAt + 1).some((turn) => turn.kind === "assistant")
-            ? "later turns went on"
-            : "newest thing the first mate did",
+            ? SINCE_LATER
+            : SINCE_NEWEST,
         }
       : null,
   };

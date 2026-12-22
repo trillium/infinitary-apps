@@ -6,6 +6,7 @@ get-help.md#show-what-a-press-did
 integrations.md#ask-for-the-log
 integrations.md#connect-a-program-as-a-service
 integrations.md#log-links
+integrations.md#read-the-first-mates-status
 iphone-and-ipad.md#read-a-card-aloud
 settings.md#whats-in-this-build
 settings.md#your-words-act-like-your-clicks

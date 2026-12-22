@@ -3,6 +3,7 @@ import type { ScreenPicture } from "@shared/channels/ownWindow";
 import { SCREEN_PICTURE_LONGEST } from "@shared/screens";
 import { type NativeImage, nativeImage, type WebContents } from "electron";
 import { drawnPicture } from "../host/panelCapture";
+import { CaptureDeadline } from "../host/panelCaptureWait";
 import { WINDOW_PICTURE_WORDS } from "./windowScreens";
 
 /** JPEG's quality, out of 100, for a window too detailed for its PNG to ride a message. */
@@ -61,7 +62,8 @@ async function drawnWithin(contents: WebContents): Promise<Buffer> {
     }, DRAW_WAIT_MS);
   });
   try {
-    return await Promise.race([drawnPicture(contents), late]);
+    // The panel's longer deadline never ends first, so the refusal names a window, not a panel.
+    return await Promise.race([drawnPicture(contents, new CaptureDeadline()), late]);
   } finally {
     clearTimeout(timer);
   }

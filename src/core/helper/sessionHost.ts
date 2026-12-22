@@ -2,20 +2,18 @@ import { randomUUID } from "node:crypto";
 import { rm } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { UseOnLeftOut } from "@shared/accountUseOn";
-import { type CrewApproval, FULL_ACCESS } from "@shared/approvalMode";
-import { hearsClientJobEnds } from "@shared/contractFeatures";
+import type { CrewApproval } from "@shared/approvalMode";
 import { crewSpeedSchema } from "@shared/crewSpeed";
 import { HOME } from "@shared/deviceNames";
+import type { HookRun } from "@shared/hooks";
 import * as m from "@shared/i18n/messages.generated";
 import { invokeContract, type WorkInvokeChannel } from "@shared/ipc";
-import { ROUTED_SEARCH } from "@shared/webSearch";
+import { NO_POLICY } from "@shared/managedPolicy";
 import {
   isWorkOrderChannel,
   type PlacedEvent,
-  type PlacedEventRecord,
   type PlacedSpec,
   type PlacedState,
-  placedEventsAnswerSchema,
   requestRepeatsSafely,
   type WorkOrderChannel,
   type WorkOrderRequest,
@@ -29,15 +27,12 @@ import {
   placedSecretUseAnswerSchema,
 } from "@shared/workSecrets";
 import { WORK_RELEASE_ORDER, WORK_SAVE_ORDER } from "@shared/workUpdate";
-import {
-  ANTIGRAVITY_ON_COMPUTERS,
-  checkAntigravitySave,
-  eventsForHome,
-} from "../antigravity/placedContract";
+import { ANTIGRAVITY_ON_COMPUTERS, checkAntigravitySave } from "../antigravity/placedContract";
 import { isBridgedAppTool } from "../axi/appToolRegistry";
 import { appToolWordsFor, splitAppCommands } from "../axi/appToolSwitch";
 import { withAppToolWords } from "../axi/appToolWords";
-import { clientCopyAskedOfHome } from "../clientCopy/export";
+import { heldCommandTool } from "../axi/crewCommandTool";
+import { clientCopyGranted } from "../clientCopy/export";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { revisionFor } from "../connection/projectFileCompatibility";
 import {
@@ -45,7 +40,7 @@ import {
   HomeRefusalError,
   WorkRequestAbortedError,
 } from "../devices/homeLink";
-import { hostEnv } from "../hostEnv";
+import { hostEnv, withTaskGitKey } from "../hostEnv";
 import {
   ClaudeFiles,
   conversationFiles,
@@ -56,14 +51,16 @@ import {
 } from "../integrations";
 import type { JobExit } from "../jobs/jobManager";
 import { trainsOnPrompts } from "../opencode/opencodeModels";
-import { checkOpenCodeSave, OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
+import { checkOpenCodeSave, homeTakesOpenCode } from "../opencode/placedContract";
 import {
+  crewmateBuild,
   crewmateContractStamp,
   crewmateResume,
   crewmateResumeToken,
 } from "../orchestrator/crewSession";
 import { crewmateToolsFor } from "../pi/crewmateTaskTools";
-import { sourceContext } from "../selfSource/resolve";
+import { sessionPolicy } from "../policy/sessionPolicy";
+import { sourceContext, sourceIdentity } from "../selfSource/resolve";
 import { serveAnswerFiles } from "../session/answerFiles";
 import { SESSION_COMPACTION } from "../session/compaction";
 import {
@@ -75,7 +72,7 @@ import {
   keepsClient,
   type Told,
 } from "../session/conversationRules";
-import { followCompletions } from "../session/followCompletions";
+import { type Following, followCompletions } from "../session/followCompletions";
 import { OpenReads } from "../session/openReads";
 import type { PersonalVersion } from "../session/personalSet";
 import {
@@ -93,15 +90,17 @@ import { bindTools, OutcomeUnknownError } from "../session/tools";
 import { changeRecoveryCheck, sameNames } from "../session/workRecovery";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
 import { withCommitName } from "../workspace/commitName";
-import { conversationWebSearch } from "./besideWebSearch";
+import { conversationHostedTools } from "./besideHosted";
+import { homeActionGate, homeCrewHooks } from "./homeActionGate";
+import { jobEndForHome } from "./jobEndForHome";
 import { heldAccountLeavesOut, LEFT_OUT_HERE } from "./ownAccounts";
 import { keepOrdered } from "./personalCopy";
-import type { PlacedTaskState } from "./placedTasks";
 import { SecretUsesThere } from "./secretUses";
 import type { SessionHostOptions } from "./sessionHostOptions";
+import { messageOf, type OutboxTask, SessionHostOutbox } from "./sessionHostOutbox";
 import { recordName, rewriteSessionRecords } from "./sessionRecordFiles";
+import { refuseSessionOpen, refuseSessionPrompt } from "./sessionRefusals";
 import {
-  clientCopyCommand,
   filesCommand,
   integrationsCommand,
   secretsCommand,
@@ -152,16 +151,28 @@ export type { SessionHostOptions } from "./sessionHostOptions";
 /** The crewmate tools a conversation here serves by asking its home: those declared in `WORK_TOOL_REQUESTS`. */
 const FORWARDED_TOOLS = new Set<string>(Object.keys(APP_TOOL_REQUESTS));
 const JOINED_CREW_PROMPT = contractChange("joined-crew-prompt");
+/** The home answers what a bare task command shows (`task-command-facts.md`). */
+const TASK_COMMAND_FACTS = contractChange("task-command-facts");
+/**
+ * How long a bare task command waits for the home's facts before it shows
+ * its verbs alone: well inside the 60-second process bound and any shell's
+ * cap, which would otherwise park the command and answer it busy.
+ */
+const TASK_COMMAND_FACTS_MS = 5_000;
 /** A home that draws an ask's how-to (`secret-ask-how.md`). */
 const SECRET_ASK_HOW = contractChange("secret-ask-how");
 /** A home that answers a status read of an ask (`secret-ask-status.md`). */
 const SECRET_ASK_STATUS = contractChange("secret-ask-status");
+/** A home that hands a bring's kept keys to its program here (`secret-bring-uses-elsewhere.md`). */
+const SECRET_BRING_USES_ELSEWHERE = contractChange("secret-bring-uses-elsewhere");
+/** A home that reads how many files a Secrets run left to be removed (`secret-run-files.md`). */
+const SECRET_RUN_FILES = contractChange("secret-run-files");
+/** A home that meets the earlier keys of a program run in place (`secret-first-run-in-place.md`). */
+const SECRET_FIRST_RUN_IN_PLACE = contractChange("secret-first-run-in-place");
+/** A home that reads a failed Secrets run's typed reason (`secret-use-failure.md`). */
+const SECRET_USE_FAILURE = contractChange("secret-use-failure");
 
-type Flush = { seq: number; resolve: () => void; reject: (error: Error) => void };
-
-type Held = {
-  readonly task: string;
-  state: PlacedTaskState;
+type Held = OutboxTask & {
   session: ModelSession | null;
   /** Reopening the home’s side can enable the policy without interrupting this conversation. */
   speed: boolean;
@@ -173,6 +184,8 @@ type Held = {
   compaction?: SessionCompaction | undefined;
   /** The crew's approval mode and review rules the home sent with the open (`crew-approval.md`). */
   approval?: CrewApproval | undefined;
+  /** The task's turned-on hooks: its open's, then the newest a prompt carried (`personal-hooks.md`). */
+  hooks?: HookRun[] | undefined;
   backend: SessionBackend | null;
   /** The version of the home's personal set the open conversation read, when it read one. */
   personal?: PersonalVersion | undefined;
@@ -199,29 +212,19 @@ type Held = {
   /** The renewal a conversation let go of for the home to open again carries into that open (`holdReopen`). */
   heldRenewal?: SessionRenewal;
   opening: Promise<void> | null;
-  unsubscribe: (() => Promise<void>) | null;
+  following: Following | null;
   readonly orders: Map<string, unknown>;
-  /** Every event after the home's `kept`, in order. */
-  outbox: PlacedEventRecord[];
-  /** Events not yet asked of the outbox's writer. */
-  unwritten: PlacedEventRecord[];
-  /** The newest event number on disk here: only events up to it are sent (`PlacedTasks.keepEvents`). */
-  synced: number;
-  /** The newest number the home said it has. */
-  through: number;
-  sending: boolean;
-  /** The home refused this task's events; nothing more is sent until it is in reach again. */
-  refused: boolean;
-  flushes: Flush[];
   /** Orders run one at a time per task. */
   chain: Promise<unknown>;
   /** Settles once the prompt's turn running here has ended and its end is written. */
   turnOver: Promise<void> | undefined;
+  /** Writes the end of a turn waiting for its completions now (`endAfterCompletions`). */
+  endPending?: () => void;
+  /** A stop is ending its running turn as interrupted (`interruptAfterCompletions`). */
+  interrupting?: true;
   settledPrompt?: { orderId: string; unread: boolean };
   /** The working copy's orders being done now, by id: one asked again waits for the same. */
   copying: Map<string, Promise<unknown>>;
-  /** Its folder was removed (`inf:session:remove`): nothing of it is written again. */
-  removed: boolean;
   /** The tool names, instructions and commands this conversation was opened with. */
   opened:
     | {
@@ -254,6 +257,8 @@ class NothingOpened extends Error {
 
 export class SessionHost {
   private readonly held = new Map<string, Held>();
+  private readonly workingListeners = new Set<(working: boolean) => void>();
+  private workingNow = false;
   /** Each task's Secrets uses here, kept across its grants so an intent answers its first use. */
   private readonly secretUses = new Map<string, SecretUsesThere>();
   private readonly now: () => number;
@@ -266,7 +271,7 @@ export class SessionHost {
   private readonly updates: UpdateSaves<Held>;
   /** What a working copy's order asks of this host (`workingCopyOrder`). */
   private readonly copyHost: WorkingCopyHost<Held>;
-  private writeTimer: NodeJS.Immediate | undefined;
+  private readonly outbox: SessionHostOutbox;
   private readonly stopHearingOutboxes: () => void;
   /** Every job's end this computer's tasks wait on, and each open Claude client's background tasks. */
   private readonly jobEnds: JobEnds;
@@ -274,12 +279,22 @@ export class SessionHost {
   constructor(private readonly options: SessionHostOptions) {
     this.now = options.now ?? Date.now;
     this.log = options.log ?? ((line) => console.warn(`[session-host] ${line}`));
+    this.outbox = new SessionHostOutbox(options, {
+      held: () => this.held.values(),
+      now: () => this.now(),
+      log: (line) => this.log(line),
+      stopped: () => this.stopped,
+      live: () => this.live,
+      updateHolding: () => this.updates.holding,
+      homeTakesAntigravity: () => this.homeTakesAntigravity(),
+      homeTakesOpenCode: () => homeTakesOpenCode(this.options.homeChanges?.()),
+    });
     this.stopHearingOutboxes = options.tasks.listenToOutboxes({
       synced: (task, through) => {
         const held = this.held.get(task);
         if (!held || through <= held.synced) return;
         held.synced = through;
-        this.pump(held);
+        this.outbox.pump(held);
       },
       failed: (task, message) =>
         // i18n-exempt: a line in this computer's own log, read in English like its others
@@ -295,8 +310,11 @@ export class SessionHost {
       held: this.held,
       stopped: () => this.stopped,
       busy: (held) => conversationBusy(this.facts(held)),
-      writeOut: (held) => this.writeOut(held),
-      flushed: (held) => this.flushed(held),
+      writeOut: (held) => this.outbox.writeOut(held),
+      flushed: (held) => {
+        held.endPending?.();
+        return this.outbox.flushed(held);
+      },
       log: (line) => this.log(line),
       updateReturnMs: options.updateReturnMs,
     });
@@ -314,13 +332,13 @@ export class SessionHost {
       // The quit cut the turn its home's update was stopping: the save's.
       if (held.state.updateStop === "stopping") {
         held.state = { ...held.state, updateStop: "stopped" };
-        this.writeOut(held);
+        this.outbox.writeOut(held);
       }
       if (held.state.running) {
         this.interruptNumberedTurn(held, options.lastRunEndedUnexpectedly);
-        this.writeOut(held);
+        this.outbox.writeOut(held);
       }
-      this.interruptContinuation(held);
+      this.interruptContinuation(held, options.lastRunEndedUnexpectedly);
     }
     // No conversation is open yet, so no job of this run is: each row is a
     // job the last run's end cut off, or an end the home had not answered.
@@ -348,7 +366,7 @@ export class SessionHost {
     for (const held of this.held.values()) {
       held.refused = false;
       held.through = Math.min(held.through, held.state.kept);
-      this.pump(held);
+      this.outbox.pump(held);
     }
   }
 
@@ -359,6 +377,7 @@ export class SessionHost {
 
   jobsChanged(): void {
     if (this.stopped) return;
+    this.tellWorking();
     for (const held of this.held.values()) this.recordJobs(held);
   }
 
@@ -390,21 +409,17 @@ export class SessionHost {
   /**
    * Tells the home a job's end, the one its crewmate waits for, under the
    * job's own call id, which the home keeps once (`JobEnds`). A closed or
-   * removed conversation has nobody waiting. A home known to be older hears
-   * a client's end without why (`CLIENT_JOB_ENDS_SINCE`), as an exit by
-   * signal.
+   * removed conversation has nobody waiting. The end is worded for what
+   * the home's contract reads (`jobEndForHome`).
    */
   private tellJobEnd(end: JobExit): Told | Promise<Told> {
     const held = this.held.get(end.ownerId);
     if (!held || held.removed || held.state.closed) return "refused";
-    const home = this.options.homeVersion?.() ?? null;
-    const { interrupted, ownerId: _owner, ...exit } = end;
-    const older = interrupted === "client" && home !== null && !hearsClientJobEnds(home);
     // A job's end is its own request: it carries no tool's cancellation,
     // so a tool that started the job cannot withdraw the end.
     return this.call(held, "inf:work:job-exit", {
       callId: `job:${end.jobId}`,
-      exit: { ...exit, ...(interrupted && !older ? { interrupted } : {}) },
+      exit: jobEndForHome(end, this.options.homeVersion?.() ?? null, this.options.homeChanges?.()),
     }).then(
       (): Told => "kept",
       (error: unknown): Told => {
@@ -431,6 +446,11 @@ export class SessionHost {
       for (const flush of held.flushes.splice(0)) flush.reject(new HomeLinkStoppedError(false));
   }
 
+  /** The first mate arriving here takes this computer's work over (`UpdateSaves.saveForHandOver`). */
+  saveForHandOver(limitMs: number): Promise<void> {
+    return this.updates.saveForHandOver(limitMs);
+  }
+
   /**
    * This computer stops: every conversation lets go, a running turn ends
    * as `interrupted`, and what is not on disk is written.
@@ -439,23 +459,18 @@ export class SessionHost {
     if (this.closed) return;
     this.closed = true;
     this.stopping();
-    if (this.writeTimer) clearImmediate(this.writeTimer);
-    this.writeTimer = undefined;
+    this.outbox.clearWriteTimer();
     this.updates.close();
     const sessions: ModelSession[] = [];
     for (const held of this.held.values()) {
-      if (held.state.running) {
-        this.interruptNumberedTurn(held);
-      }
+      await this.interruptAfterCompletions(held);
       this.interruptContinuation(held);
-      await held.unsubscribe?.();
-      held.unsubscribe = null;
       // The client's background tasks end with it: their rows say this stop
       // killed them, for the next start to tell.
       this.jobEnds.clientStopping(held.task);
       if (held.session) sessions.push(held.session);
       held.session = null;
-      this.writeOut(held);
+      this.outbox.writeOut(held);
     }
     for (const session of sessions) session.dispose();
     await Promise.all(sessions.map((session) => session.closed().catch(() => undefined)));
@@ -471,7 +486,8 @@ export class SessionHost {
     if (channel === "inf:session:roster") return this.roster() as WorkOrderResponse<C>;
     if (channel === WORK_SAVE_ORDER) {
       if (!this.homeTakesAntigravity()) checkAntigravitySave(this.held.values());
-      if (!this.homeTakesOpenCode()) checkOpenCodeSave(this.held.values());
+      if (!homeTakesOpenCode(this.options.homeChanges?.())) checkOpenCodeSave(this.held.values());
+      for (const held of this.held.values()) held.endPending?.();
       return this.updates.saveForUpdate() as Promise<WorkOrderResponse<C>>;
     }
     if (channel === WORK_RELEASE_ORDER)
@@ -490,7 +506,9 @@ export class SessionHost {
     if (channel === "inf:session:copy") {
       const [copy] = request as WorkOrderRequest<"inf:session:copy">;
       if (copy.refresh) await this.held.get(copy.task)?.session?.recordPath({ refresh: true });
-      return this.options.tasks.copy(copy.task, copy.from) as WorkOrderResponse<C>;
+      return this.options.tasks.copy(copy.task, copy.from, {
+        withoutStaged: copy.withoutStaged === true,
+      }) as WorkOrderResponse<C>;
     }
     if (channel === "inf:session:source-file") {
       const [piece] = request as WorkOrderRequest<"inf:session:source-file">;
@@ -505,6 +523,7 @@ export class SessionHost {
     const held = this.hold(fields.task);
     // A new order is news from the home: what it refused before goes again.
     held.refused = false;
+    held.endPending?.();
     const run = held.chain.then(async () => {
       try {
         return await this.act(held, channel, request);
@@ -524,7 +543,7 @@ export class SessionHost {
    */
   private async eventsBeforeAnswer(held: Held): Promise<void> {
     if (held.removed) return;
-    this.writeEvents(held);
+    this.outbox.writeEvents(held);
     await this.options.tasks.outboxWritten(held.task);
   }
 
@@ -562,6 +581,9 @@ export class SessionHost {
         // Every prompt carries the approval as it is now; none means Full
         // access with no review rules, as from a home before the change.
         held.approval = prompt.approval;
+        refuseSessionPrompt(held.backend, this.options.policy?.(), this.options.homeChanges?.());
+        // Likewise its hooks: none is Hooks off, or a home before the change.
+        held.hooks = prompt.hooks;
         const leftOut = await heldAccountLeavesOut(this.options.accounts, held);
         answer = this.prompt(held, prompt.orderId, prompt.text, prompt.images, leftOut);
         break;
@@ -574,7 +596,10 @@ export class SessionHost {
         // crewmate carries on by itself takes them too (INF-2603).
         if (!held.state.running && !session.isStreaming()) answer = { delivered: false };
         else {
-          await session.steer(steer.text, steer.images, steer.orderId);
+          // The app's own input goes ahead of the steers still queued
+          // (`steer-first.md`), where this session can put it there.
+          if (steer.first && session.steerFirst) await session.steerFirst(steer.text, steer.images);
+          else await session.steer(steer.text, steer.images, steer.orderId);
           answer = { delivered: true };
         }
         break;
@@ -676,14 +701,15 @@ export class SessionHost {
     return listsChange(this.options.homeChanges?.(), ANTIGRAVITY_ON_COMPUTERS);
   }
 
-  private homeTakesOpenCode(): boolean {
-    return listsChange(this.options.homeChanges?.(), OPENCODE_FREE_MODELS_CHANGE);
-  }
-
   private roster(): WorkOrderResponse<"inf:session:roster"> {
     const open = [...this.held.values()].filter((held) => held.session).map((held) => held.task);
     const copies = this.options.copies;
-    const tasks = new Set([...this.options.tasks.list(), ...open, ...(copies?.list() ?? [])]);
+    const tasks = new Set([
+      ...this.options.tasks.list(),
+      ...open,
+      ...(copies?.list() ?? []),
+      ...(copies?.leftovers() ?? []),
+    ]);
     const personal = this.options.personal?.held();
     return {
       tasksDir: this.options.tasks.tasksDir,
@@ -697,7 +723,7 @@ export class SessionHost {
         const state =
           held.session &&
           (held.backend !== "antigravity" || this.homeTakesAntigravity()) &&
-          (held.backend !== "opencode" || this.homeTakesOpenCode())
+          (held.backend !== "opencode" || homeTakesOpenCode(this.options.homeChanges?.()))
             ? this.stateOf(held)
             : undefined;
         const account = held.account ?? held.state.account;
@@ -711,7 +737,7 @@ export class SessionHost {
           seq: held.state.seq,
           ...(state ? { state } : {}),
           ...(account ? { accountId: account } : {}),
-          ...(copies ? { workingCopy: copies.has(task) } : {}),
+          ...(copies ? { workingCopy: copies.has(task) || copies.leftover(task) } : {}),
         };
       }),
     };
@@ -743,18 +769,20 @@ export class SessionHost {
       if (reattach) return undefined;
       throw new Error(m.commandHomeUpdate());
     }
-    if (
-      (spec.binding.backend === "opencode" || held.backend === "opencode") &&
-      !this.homeTakesOpenCode()
-    ) {
+    const opencode = [spec.binding.backend, held.backend].includes("opencode");
+    if (opencode && !homeTakesOpenCode(this.options.homeChanges?.())) {
       if (reattach) return undefined;
       throw new Error(m.commandHomeUpdate());
     }
-    const sourceFacts = sourceContext(await this.options.source?.(), spec.homeSource);
+    const localSource = await this.options.source?.();
+    const sourceFacts = sourceContext(localSource, spec.homeSource);
+    // This computer's build and the home's, which wrote the instructions (`crewmateBuild`).
+    const build = crewmateBuild(localSource && sourceIdentity(localSource), spec.homeSource);
     if (this.stopped) throw new Error("This computer is stopping.");
     held.speed = spec.speed === true;
     held.compaction = spec.compaction;
     held.approval = spec.approval;
+    held.hooks = spec.hooks;
     if (held.opening) await held.opening;
     held.project = spec.binding.project;
     const excluded = await heldAccountLeavesOut(this.options.accounts, held);
@@ -788,6 +816,11 @@ export class SessionHost {
     let lingering = false;
     let state: PlacedState | undefined;
     const opening = (async () => {
+      // This computer's own policy, as it is at the open and at each turn, holds what the home
+      // sent, the strictest winning (docs/managed-policy.md, "On every computer").
+      const ownPolicy = () => this.options.policy?.() ?? NO_POLICY;
+      const own = ownPolicy();
+      refuseSessionOpen(spec, held.approval, own, this.options.homeChanges?.());
       const binding = await this.options.bind(spec.binding, spec.model);
       const factory = this.options.factories[binding.backend];
       if (!factory) throw new Error(`This computer holds no ${binding.backend} conversations.`);
@@ -802,13 +835,12 @@ export class SessionHost {
       // This computer's own policy adds to what the home read for the task:
       // with personal resources off here, neither the kept copy nor this
       // user's own home folder is read (docs/managed-policy.md).
-      const own = this.options.policy?.();
       const personalResources =
         spec.personalResources === undefined
           ? undefined
-          : spec.personalResources && !own?.disablePersonalResources;
-      const noClaudePluginSkills = spec.noClaudePluginSkills || own?.disableClaudePluginSkills;
-      const noRepositorySkills = spec.noRepositorySkills || own?.disableRepositorySkills;
+          : spec.personalResources && !own.disablePersonalResources;
+      const noClaudePluginSkills = spec.noClaudePluginSkills || own.disableClaudePluginSkills;
+      const noRepositorySkills = spec.noRepositorySkills || own.disableRepositorySkills;
       const personal = personalResources
         ? this.options.personal?.forHome(this.options.homeChanges?.() ?? null)
         : undefined;
@@ -822,14 +854,17 @@ export class SessionHost {
       // Its own browser, here beside its shell, when the home says it has
       // one, and its integrations and the files on the captain's other
       // computers, asked of the home, when it says it reaches them.
+      // An unsafe data reader has no shell, so none of the commands that ride
+      // it are granted (docs/agents-reach.md, "An unsafe data reader").
       const granted =
-        spec.browser ||
-        spec.integrations ||
-        spec.load ||
-        spec.files ||
-        spec.clientCopy ||
-        spec.secrets ||
-        spec.stops
+        !spec.fenced &&
+        (spec.browser ||
+          spec.integrations ||
+          spec.load ||
+          spec.files ||
+          spec.clientCopy ||
+          spec.secrets ||
+          spec.stops)
           ? this.options.commands?.grant(held.task, {
               browser: spec.browser === true,
               // Read at each open of a site, so a move to another model counts at once.
@@ -843,9 +878,7 @@ export class SessionHost {
                 ? { integrations: integrationsCommand(this.asks(held), this.options.homeChanges) }
                 : {}),
               ...(spec.files ? { files: filesCommand(this.asks(held)) } : {}),
-              ...(spec.clientCopy
-                ? { clientCopy: clientCopyAskedOfHome(clientCopyCommand(this.asks(held))) }
-                : {}),
+              ...(spec.clientCopy ? { clientCopy: clientCopyGranted(this.asks(held)) } : {}),
               ...(spec.secrets ? { secretsCatalog: secretsCommand(this.asks(held)) } : {}),
               // Its uses, decided by the home and run here (docs/secrets.md, "On a computer that runs work").
               ...(spec.secrets && spec.secretUses && this.options.secretRunsDir
@@ -856,20 +889,20 @@ export class SessionHost {
       // Served commands, the home's prompt names them, and so do the tools'
       // descriptions their help reads and the grant its command processes
       // render in (docs/axi-commands.md, "The switch").
+      // With no task channel to carry them, or for an unsafe data reader, which
+      // has no shell, the home asks for a command tool over them instead
+      // (docs/axi-commands.md, "With no task channel").
+      const commandTool = spec.appCommandTool === true;
       const commands =
-        spec.appCommands === true && this.options.commands?.grantAppTools !== undefined;
+        commandTool ||
+        (spec.appCommands === true &&
+          !spec.fenced &&
+          this.options.commands?.grantAppTools !== undefined);
       const words = appToolWordsFor(commands);
-      const search = conversationWebSearch({
-        here: this.options.webSearch,
-        sessions: this.options.factories,
-        bind: (asked, model) => this.options.bind(asked, model),
+      const hosted = conversationHostedTools(this.options, spec, {
         ask: (channel, args) => this.call(held, channel, { callId: randomUUID(), ...args }),
         log: (line) => this.log(line),
-        taskId: held.task,
-        binding,
-        model: spec.model,
-        project: spec.binding.project,
-        providerSearch: spec.providerSearch,
+        ...{ taskId: held.task, binding, cwd: folders.work, taskFolder: folders.root },
       });
       // An answer too long to read whole is saved here, beside its shell.
       const bound = serveAnswerFiles(
@@ -878,36 +911,67 @@ export class SessionHost {
             (
               this.options.tools ??
               crewmateToolsFor(words).filter(
-                (tool) =>
-                  FORWARDED_TOOLS.has(tool.name) ||
-                  (search.onWebSearch !== undefined && tool.name === ROUTED_SEARCH.tool),
+                (tool) => FORWARDED_TOOLS.has(tool.name) || hosted.runsHere(tool.name),
               )
             ).filter((tool) => spec.tools.includes(tool.name)),
             {
               ...toolCallbacks(this.asks(held), folders, this.options),
               ...(granted?.browser ? { browser: granted.browser } : {}),
-              ...(search.onWebSearch ? { onWebSearch: search.onWebSearch } : {}),
+              ...hosted.callbacks,
             },
           ),
         ),
         folders.temp,
       );
       const split = commands ? splitAppCommands(bound) : undefined;
-      const tools = split ? split.kept : bound;
+      const appHome = listsChange(this.options.homeChanges?.(), TASK_COMMAND_FACTS)
+        ? (command: string) => this.taskCommandFacts(held, command)
+        : undefined;
+      // A reader's answers reach it whole, since its fence refuses the temporary
+      // folder, and its bare command shows no task state, as a reader on tools reads none.
+      const heldTool =
+        split && commandTool
+          ? heldCommandTool(
+              {
+                tools: split.commands,
+                files: !spec.fenced,
+                shell: !spec.fenced,
+                ...(appHome && !spec.fenced ? { home: appHome } : {}),
+              },
+              folders.work,
+            )
+          : undefined;
+      const carried = !heldTool
+        ? []
+        : spec.fenced
+          ? [heldTool]
+          : serveAnswerFiles([heldTool], folders.temp);
+      const tools = split ? [...split.kept, ...carried] : bound;
       // Grant the forwarded bound app tools to this computer's AxiChannel so
-      // the bridged task commands work here too (panel tools stay home-only).
-      const bridged = split ? split.commands : bound.filter((tool) => isBridgedAppTool(tool.name));
+      // the bridged task commands work here too (panel tools stay home-only);
+      // commands its command tool runs are granted to no shell.
+      const bridged =
+        spec.fenced || commandTool
+          ? []
+          : split
+            ? split.commands
+            : bound.filter((tool) => isBridgedAppTool(tool.name));
       const appShell =
         bridged.length > 0
           ? withAppToolWords(words, () =>
-              this.options.commands?.grantAppTools?.(held.task, bridged),
+              this.options.commands?.grantAppTools?.(held.task, bridged, appHome),
             )
           : undefined;
-      const baseShell = appShell ?? granted?.shell;
+      // Its git reaches a code host only through this computer's endpoint,
+      // with this task's own key (docs/forge.md, "Crew git through the app").
+      const baseShell = spec.fenced
+        ? (appShell ?? granted?.shell)
+        : withTaskGitKey(appShell ?? granted?.shell, held.task);
       const sessionSpec: SessionSpec = {
         machine: LOCAL_MACHINE_ID,
         owner: held.task,
         cwd: folders.work,
+        scratch: folders.temp,
         binding,
         ...(spec.model ? { model: spec.model } : {}),
         speed: {
@@ -942,25 +1006,37 @@ export class SessionHost {
         ...(noClaudePluginSkills ? { noClaudePluginSkills: true as const } : {}),
         ...(noRepositorySkills ? { noRepositorySkills: true as const } : {}),
         builtins: "coding",
+        // The fence this computer's own factories build, as the home's (`fenced-reader.md`).
+        ...(spec.fenced ? { fenced: true as const } : {}),
         tools,
-        ...(search.providerSearch !== undefined ? { providerSearch: search.providerSearch } : {}),
+        ...(hosted.providerSearch !== undefined ? { providerSearch: hosted.providerSearch } : {}),
         ...(commitName
           ? { shell: withCommitName(baseShell, commitName) }
           : baseShell
             ? { shell: baseShell }
             : {}),
+        ...(spec.load && granted ? { load: true } : {}),
         shape: {
           turns: "rolling",
           record: {
             dir: folders.sessions,
             ...(resume ? { resume } : {}),
             // Stamped here, on the tools this computer serves.
-            stamp: crewmateContractStamp(instructions, tools),
+            stamp: crewmateContractStamp(instructions, tools, build),
           },
         },
         bounds: { request: { retries: spec.retries ?? CREWMATE_RETRIES } },
         compaction: () => held.compaction ?? SESSION_COMPACTION,
-        approval: () => held.approval ?? FULL_ACCESS,
+        approval: () => sessionPolicy({ approval: held.approval }, ownPolicy()).approval,
+        ...homeCrewHooks(
+          this.options.homeChanges?.(),
+          held,
+          this.options.personal?.root(),
+          ownPolicy,
+        ),
+        ...homeActionGate(this.options.homeChanges?.(), (channel, fields, signal) =>
+          this.call(held, channel, fields, signal),
+        ),
       };
       let session: ModelSession;
       try {
@@ -992,12 +1068,13 @@ export class SessionHost {
         held.backend = binding.backend;
         held.account = this.options.accounts?.of(binding);
         held.state = { ...held.state, account: held.account };
-        this.writeOut(held);
+        this.outbox.writeOut(held);
         held.renewal = session.takeRenewal() ?? held.heldRenewal;
         held.heldRenewal = undefined;
-        held.unsubscribe = await followCompletions(
+        held.following = await followCompletions(
           session,
           (event) => {
+            if (event.type !== "tool_observation") held.endPending?.();
             // Work was admitted on this home's major, which includes folds:
             // its crewmate's directions go again.
             if (event.type === "context_compacted") {
@@ -1012,7 +1089,7 @@ export class SessionHost {
             if (event.type === "turn_failed") {
               if (held.state.running) {
                 held.state = { ...held.state, running: { ...held.state.running, failure: event } };
-                this.writeOut(held);
+                this.outbox.writeOut(held);
               }
               if (event.cutOff && held.account)
                 this.options.accounts?.noteCutOff(held.account, event.cutOff);
@@ -1023,6 +1100,7 @@ export class SessionHost {
               // A client that ended (`count` unknown) took what it ran with it.
               if (event.count === undefined) this.jobEnds.clientEnded(held.task);
               else if (!held.state.closed) this.jobEnds.clientNamed(held.task, event.tasks);
+              this.tellWorking();
               return;
             }
             this.record(held, event);
@@ -1123,8 +1201,8 @@ export class SessionHost {
     const token = held.session ? crewmateResumeToken(held.session.resume()) : undefined;
     const claude = this.options.claudeConfigDirs?.();
     const files = conversationFiles(
-      { dir: folders.sessions, ...(token ? { token } : {}), cwd: folders.work },
-      claude ? new ClaudeFiles(claude, true) : undefined,
+      { dir: folders.sessions, ...(token ? { token } : {}) },
+      claude ? await ClaudeFiles.list(claude) : undefined,
     );
     const due: DueFile[] = [];
     const kept = keptWrites();
@@ -1186,8 +1264,8 @@ export class SessionHost {
   }
 
   private async releaseConversation(held: Held): Promise<void> {
-    await held.unsubscribe?.();
-    held.unsubscribe = null;
+    await held.following?.();
+    held.following = null;
     // A carried-on turn the home was told of ends with the session, after
     // this stopped listening: the home hears that end from here.
     this.interruptContinuation(held);
@@ -1198,6 +1276,7 @@ export class SessionHost {
     held.backend = null;
     if (!session) return;
     this.jobEnds.clientEnded(held.task);
+    this.tellWorking();
     session.dispose();
     await session.closed().catch(() => undefined);
     held.releasePersonal?.();
@@ -1220,7 +1299,7 @@ export class SessionHost {
       running: { turn, orderId },
     };
     this.record(held, { type: "turn_started", turn, orderId });
-    this.writeOut(held);
+    this.outbox.writeOut(held);
     // Kept before the turn starts: asked again after a quit here, it is
     // answered and never started twice; that turn ended `interrupted`.
     this.remember(held, orderId, { turn });
@@ -1238,17 +1317,48 @@ export class SessionHost {
         : session.prompt(text, images, orderId);
     held.turnOver = prompting.then(
       (read) =>
-        this.ended(held, turn, "done", undefined, undefined, read === "unread" || undefined),
+        this.endAfterCompletions(held, () =>
+          this.ended(held, turn, "done", undefined, undefined, read === "unread" || undefined),
+        ),
       (error: unknown) =>
-        this.ended(
-          held,
-          turn,
-          "failed",
-          messageOf(error),
-          error instanceof StoppedBeforeStartError || undefined,
+        this.endAfterCompletions(held, () =>
+          this.ended(
+            held,
+            turn,
+            "failed",
+            messageOf(error),
+            error instanceof StoppedBeforeStartError || undefined,
+          ),
         ),
     );
     return { turn };
+  }
+
+  /**
+   * A turn's end goes after the completions its turn wrote, which the
+   * follower hands on only once its database thread keeps them
+   * (`Following.caughtUp`), so the home hears them first and an update's
+   * save reads the end as the turn's last event. It also goes before
+   * anything else of the task: an order, an event or a flush for the home
+   * writes it at once, and a stop here after the follower's last pass, so
+   * nothing overtakes it.
+   */
+  private endAfterCompletions(held: Held, end: () => void): Promise<void> {
+    if (held.interrupting) return Promise.resolve();
+    const following = held.following;
+    if (!following) {
+      end();
+      return Promise.resolve();
+    }
+    let ended = false;
+    const pending = () => {
+      if (ended) return;
+      ended = true;
+      if (held.endPending === pending) held.endPending = undefined;
+      end();
+    };
+    held.endPending = pending;
+    return following.caughtUp().then(pending);
   }
 
   private ended(
@@ -1282,7 +1392,28 @@ export class SessionHost {
       undelivered,
       state: this.stateOf(held),
     });
-    this.writeOut(held);
+    this.outbox.writeOut(held);
+  }
+
+  /**
+   * What a bare task command shows of its task, read from the home's record
+   * (`task-command-facts.md`); with the home out of reach, the command shows
+   * its command and verbs alone.
+   */
+  private async taskCommandFacts(held: Held, command: string): Promise<Record<string, unknown>> {
+    try {
+      const answer = (await this.call(
+        held,
+        "inf:work:task-command-facts",
+        { callId: randomUUID(), command },
+        AbortSignal.timeout(TASK_COMMAND_FACTS_MS),
+      )) as { facts: Record<string, unknown> };
+      return answer.facts;
+    } catch (error) {
+      // i18n-exempt: a line in this computer's own log, read in English like its others
+      this.log(`task command facts could not be read: ${messageOf(error)}`);
+      return {};
+    }
   }
 
   /** Its home asked something (`UpdateSaves.homeAsked`). */
@@ -1290,7 +1421,26 @@ export class SessionHost {
     this.updates.homeAsked();
   }
 
+  /**
+   * A stop ends the running turn as interrupted after the completions it
+   * wrote: the follower's last pass hands them on first, settling an end
+   * already waiting for them, and a prompt that settles meanwhile leaves its
+   * turn to this end (`endAfterCompletions`).
+   */
+  private async interruptAfterCompletions(held: Held): Promise<void> {
+    const following = held.following;
+    held.following = null;
+    held.interrupting = true;
+    try {
+      await following?.();
+    } finally {
+      held.interrupting = undefined;
+    }
+    this.interruptNumberedTurn(held);
+  }
+
   private interruptNumberedTurn(held: Held, unexpected?: true): void {
+    held.endPending?.();
     const running = held.state.running;
     if (!running) return;
     held.state = { ...held.state, running: undefined };
@@ -1308,16 +1458,15 @@ export class SessionHost {
   private async closeTask(held: Held): Promise<void> {
     if (held.state.closed) return;
     if (held.opening) await held.opening.catch(() => undefined);
-    this.interruptNumberedTurn(held);
+    await this.interruptAfterCompletions(held);
     held.state = { ...held.state, closed: true };
-    this.writeOut(held);
-    await held.unsubscribe?.();
-    held.unsubscribe = null;
+    this.outbox.writeOut(held);
     const session = held.session;
     held.session = null;
     this.options.killJobs?.(held.task);
     // Its client's background tasks end with it, and nobody waits on them.
     this.jobEnds.clientClosed(held.task);
+    this.tellWorking();
     // Its browser goes with it, copying a saved sign-in back as any stop
     // does, and its commands answer nothing more.
     this.options.commands?.close(held.task);
@@ -1360,6 +1509,7 @@ export class SessionHost {
     await tasks.forgetOutbox(held.task);
     tasks.remove(held.task);
     this.held.delete(held.task);
+    this.tellWorking();
   }
 
   private conversation(held: Held): ModelSession {
@@ -1401,6 +1551,17 @@ export class SessionHost {
       new SecretUsesThere({
         runsDir,
         environment: () => hostEnv(),
+        ...(this.options.commandFolders ? { commandFolders: this.options.commandFolders } : {}),
+        takesFilesRemoved: () =>
+          listsChange(this.options.homeChanges?.() ?? null, SECRET_RUN_FILES),
+        takesCheckedAgain: () =>
+          listsChange(this.options.homeChanges?.() ?? null, SECRET_FIRST_RUN_IN_PLACE),
+        takesFailure: () => listsChange(this.options.homeChanges?.() ?? null, SECRET_USE_FAILURE),
+        kept: {
+          read: () => this.options.tasks.secretReceipts(held.task),
+          write: (receipts) => this.options.tasks.keepSecretReceipts(held.task, receipts),
+        },
+        log: (line) => this.log(line),
         home: {
           list: () => catalog.list(),
           storage: async () => catalog.storage?.(),
@@ -1434,6 +1595,7 @@ export class SessionHost {
               await this.call(held, "inf:work:secret-bring", { callId: randomUUID(), input }),
             )
         : undefined,
+      listsChange(this.options.homeChanges?.() ?? null, SECRET_BRING_USES_ELSEWHERE),
     );
     return uses;
   }
@@ -1513,7 +1675,7 @@ export class SessionHost {
     if (!signal)
       return this.withDeadline(channel, (deadline) => this.call(held, channel, fields, deadline));
     signal.throwIfAborted();
-    await this.flushed(held, signal);
+    await this.outbox.flushed(held, signal);
     signal.throwIfAborted();
     try {
       return await this.options.ask(channel, [{ task: held.task, ...fields }], signal);
@@ -1535,6 +1697,11 @@ export class SessionHost {
     const state = tasks.state(task);
     const outbox = tasks.outbox(task, state.kept);
     const seq = Math.max(state.seq, outbox.at(-1)?.seq ?? 0, state.kept);
+    // A closed conversation with nothing left past its `kept` has no event
+    // that can still go: an earlier run let its refused ones go without
+    // moving `kept` (`letGoOfEvents`), and a save waiting on them would never
+    // answer (INF-11578).
+    const kept = state.closed && outbox.length === 0 ? seq : state.kept;
     // Older folders have the boundaries in their outbox but no state flag yet.
     const continuing = outbox.reduce(
       (active, { event }) =>
@@ -1547,7 +1714,7 @@ export class SessionHost {
     );
     const held: Held = {
       task,
-      state: { ...state, seq, continuing: continuing ? true : undefined },
+      state: { ...state, seq, kept, continuing: continuing ? true : undefined },
       session: null,
       speed: false,
       backend: null,
@@ -1559,12 +1726,12 @@ export class SessionHost {
       account: undefined,
       renewal: undefined,
       opening: null,
-      unsubscribe: null,
+      following: null,
       orders: tasks.orders(task),
       outbox,
       unwritten: [],
       synced: seq,
-      through: state.kept,
+      through: kept,
       sending: false,
       refused: false,
       flushes: [],
@@ -1579,181 +1746,61 @@ export class SessionHost {
     return held;
   }
 
+  private record(held: Held, event: SessionEvent | PlacedEvent): void {
+    if (event.type !== "tool_observation") held.endPending?.();
+    this.outbox.record(held, event);
+    // Every turn's start and end is recorded, a crewmate's own continuation
+    // included, so this is where staying awake hears them.
+    if (
+      event.type === "turn_started" ||
+      event.type === "turn_ended" ||
+      event.type === "continuation_started" ||
+      event.type === "continuation_ended"
+    )
+      this.tellWorking();
+  }
+
+  /**
+   * Hears whether any work runs here, at once and as it changes: a turn, a
+   * crewmate's own continuation, or a background run it left going after
+   * either. This computer's hold follows it (docs/helper.md, "Staying awake
+   * while it works").
+   */
+  onWorking(listener: (working: boolean) => void): () => void {
+    this.workingListeners.add(listener);
+    listener(this.workingNow);
+    return () => {
+      this.workingListeners.delete(listener);
+    };
+  }
+
+  private tellWorking(): void {
+    const working = [...this.held.values()].some(
+      (each) =>
+        each.state.running !== undefined ||
+        each.state.continuing === true ||
+        (this.options.runningJobCount?.(each.task) ?? 0) > 0 ||
+        this.jobEnds.clientTasks(each.task).size > 0,
+    );
+    if (working === this.workingNow) return;
+    this.workingNow = working;
+    for (const listener of this.workingListeners) listener(working);
+  }
+
   /**
    * This computer owns the terminal boundary when its client cannot send
    * one: at a start after a quit or crash, at its own stop, and when it lets
    * the session go. A home on this contract also reads the roster's live
    * answer and ends such a turn itself; an older home reads only this end.
    */
-  private interruptContinuation(held: Held): void {
+  private interruptContinuation(held: Held, unexpected?: true): void {
     if (held.state.closed || !held.state.continuing) return;
     this.record(held, {
       type: "continuation_ended",
       interrupted: true,
+      ...(unexpected ? { unexpected } : {}),
       // Older homes can still read a plain error when they ignore the new marker.
       error: "Work stopped before the turn finished.",
     });
   }
-
-  /** One thing the conversation did, numbered, kept until the home keeps it, and sent. */
-  private record(held: Held, event: SessionEvent | PlacedEvent): void {
-    const seq = held.state.seq + 1;
-    held.state = {
-      ...held.state,
-      seq,
-      ...(event.type === "continuation_started" ? { continuing: true as const } : {}),
-      ...(event.type === "continuation_ended" ? { continuing: undefined } : {}),
-      // A turn starts here, from the home's prompt or by itself, while no
-      // save holds: what an update's save did is over (`markStop`).
-      ...((event.type === "turn_started" || event.type === "continuation_started") &&
-      !this.updates.holding
-        ? { updateStop: undefined }
-        : {}),
-    };
-    const record: PlacedEventRecord = { seq, at: this.now(), event: event as PlacedEvent };
-    held.outbox.push(record);
-    held.unwritten.push(record);
-    // Keep the boundary even if the home acknowledges and trims its outbox entry.
-    if (event.type === "continuation_started" || event.type === "continuation_ended")
-      this.writeOut(held);
-    // A burst of words is one write.
-    if (!this.writeTimer)
-      this.writeTimer = setImmediate(() => {
-        this.writeTimer = undefined;
-        for (const each of this.held.values()) this.writeEvents(each);
-      });
-    this.pump(held);
-  }
-
-  private writeEvents(held: Held): void {
-    if (held.unwritten.length === 0 || held.removed) return;
-    const records = held.unwritten;
-    held.unwritten = [];
-    try {
-      this.options.tasks.keepEvents(held.task, records);
-    } catch (error) {
-      // Asked again with the next ones: a later event is never on disk before these.
-      held.unwritten = [...records, ...held.unwritten];
-      this.log(`could not keep ${held.task}'s events: ${messageOf(error)}`);
-    }
-  }
-
-  /** The events and the state, asked of the outbox's writer in that order (`PlacedTasks.saveState`). */
-  private writeOut(held: Held): void {
-    if (held.removed) return;
-    this.writeEvents(held);
-    try {
-      this.options.tasks.saveState(held.task, held.state);
-    } catch (error) {
-      this.log(`could not keep ${held.task}'s state: ${messageOf(error)}`);
-    }
-  }
-
-  /** Sends the next events the home does not have, one request at a time. */
-  private pump(held: Held): void {
-    if (held.sending || held.refused || held.removed || this.stopped || !this.live) return;
-    // On disk before it is sent: what the home has not kept survives a quit,
-    // and a start after a power loss never numbers an event the home holds.
-    const batch = eventsForHome(held, this.homeTakesAntigravity(), this.homeTakesOpenCode());
-    if (batch.length === 0) {
-      this.settleFlushes(held);
-      return;
-    }
-    held.sending = true;
-    this.options
-      .ask("inf:work:events", [{ task: held.task, events: batch }])
-      .then(
-        (raw) => {
-          // Stopping first: the run that starts next from this folder may
-          // already have gone on, so this answer writes nothing over it; that
-          // run sends again what the home had not kept, and the home skips
-          // what it has (INF-151).
-          if (held.removed || this.stopped) return;
-          const answer = placedEventsAnswerSchema.parse(raw);
-          held.through = Math.min(answer.through, held.state.seq);
-          const kept = Math.min(answer.kept, held.state.seq);
-          if (kept > held.state.kept) {
-            held.state = { ...held.state, kept };
-            held.outbox = held.outbox.filter((record) => record.seq > kept);
-            // Each event the state numbers is asked of the writer before it.
-            this.writeEvents(held);
-            try {
-              this.options.tasks.trim(held.task, kept);
-              this.options.tasks.saveState(held.task, held.state);
-            } catch (error) {
-              this.log(`could not forget ${held.task}'s kept events: ${messageOf(error)}`);
-            }
-          }
-        },
-        (error: unknown) => {
-          if (this.stopped) return;
-          held.refused = true;
-          this.log(`the home refused ${held.task}'s events: ${messageOf(error)}`);
-          if (held.state.closed) this.letGoOfEvents(held);
-        },
-      )
-      .finally(() => {
-        held.sending = false;
-        this.settleFlushes(held);
-        this.pump(held);
-      });
-  }
-
-  /**
-   * The home refused the events of a conversation it closed here for good,
-   * and it takes no event of a task it closed: they go, from memory and from
-   * the outbox, so no welcome or later start sends them again (INF-2080).
-   * A refusal of an open conversation's events may pass, so those wait.
-   */
-  private letGoOfEvents(held: Held): void {
-    if (held.removed) return;
-    held.outbox = [];
-    held.unwritten = [];
-    try {
-      // After every event already asked of the writer, and nothing newer is.
-      this.options.tasks.trim(held.task, held.state.seq, false);
-    } catch (error) {
-      this.log(`could not let go of ${held.task}'s refused events: ${messageOf(error)}`);
-    }
-  }
-
-  /** Resolves once the home has every event written before now, or refused them. */
-  private flushed(held: Held, signal?: AbortSignal): Promise<void> {
-    const seq = held.state.seq;
-    if (held.through >= seq || held.refused) return Promise.resolve();
-    if (this.stopped) return Promise.reject(new HomeLinkStoppedError(false));
-    return new Promise((resolve, reject) => {
-      const abort = () => {
-        held.flushes = held.flushes.filter((entry) => entry !== flush);
-        reject(signal?.reason);
-      };
-      const flush = {
-        seq,
-        resolve: () => {
-          signal?.removeEventListener("abort", abort);
-          resolve();
-        },
-        reject: (error: Error) => {
-          signal?.removeEventListener("abort", abort);
-          reject(error);
-        },
-      };
-      signal?.addEventListener("abort", abort, { once: true });
-      held.flushes.push(flush);
-      this.pump(held);
-    });
-  }
-
-  private settleFlushes(held: Held): void {
-    const waiting = held.flushes;
-    held.flushes = [];
-    for (const flush of waiting) {
-      if (held.refused || held.through >= flush.seq) flush.resolve();
-      else held.flushes.push(flush);
-    }
-  }
-}
-
-function messageOf(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
 }

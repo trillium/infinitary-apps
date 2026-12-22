@@ -25,20 +25,10 @@ const KIND_WORDS: Record<string, (() => string) | undefined> = {
  * no row.
  */
 export function BuildContentsRow() {
-  const [contents, setContents] = useState<BuildContents | null>(null);
+  const contents = useBuildContents();
   const shown = useShellStore((s) => s.buildContents);
   const show = useShellStore((s) => s.setBuildContents);
   const failed = useShellStore((s) => s.appearanceError);
-  useEffect(() => {
-    let open = true;
-    void window.infinitary.releaseNotes.buildContents().then(
-      (read) => open && setContents(read),
-      () => {},
-    );
-    return () => {
-      open = false;
-    };
-  }, []);
   if (!contents?.length) return null;
   return (
     <SettingRow
@@ -53,6 +43,22 @@ export function BuildContentsRow() {
       controlOnTitle
     />
   );
+}
+
+/** What this computer's build adds, once read from its bundle; null until then and where it carries none. */
+export function useBuildContents(): BuildContents | null {
+  const [contents, setContents] = useState<BuildContents | null>(null);
+  useEffect(() => {
+    let open = true;
+    void window.infinitary.releaseNotes.buildContents().then(
+      (read) => open && setContents(read),
+      () => {},
+    );
+    return () => {
+      open = false;
+    };
+  }, []);
+  return contents;
 }
 
 function ContentsList({ contents }: { contents: BuildContents }) {

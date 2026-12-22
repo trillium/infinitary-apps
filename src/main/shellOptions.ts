@@ -50,9 +50,18 @@ export type ViewMode = { kind: "view"; id: string; view: ViewBackend };
  * another program (docs/run.md, "The window opened beside it"): a view of
  * it over its local door, with no core here (`BesideWindow`).
  */
-export type BesideMode = { kind: "beside"; beside: BesideWindow };
+export type BesideMode = {
+  kind: "beside";
+  beside: BesideWindow;
+  /**
+   * Another kept first mate the window shows while the command's first mate
+   * keeps running, as `HomeMode.shown` (docs/view.md, "Several first mates").
+   */
+  shown: { id: string; view: ViewBackend } | null;
+};
 
 export type ShellOptions = {
+  policy?: import("@core/policy/managedPolicy").ManagedPolicyOwner;
   joined: JoinedHome;
   /** This computer's key reminder, once the window's profile has one (`./keyReminders.ts`). */
   keyReminders?: () => WindowKeyReminders | null;
@@ -165,7 +174,7 @@ export type ShellOptions = {
   /** This computer's own system confirmation (`ViewBackendOptions.ownAuthentication`). */
   ownAuthentication?: ViewBackendOptions["ownAuthentication"];
   /** How a view hears its home's announcement (`ViewBackendOptions.find`). */
-  findHome?: () => Promise<readonly string[]>;
+  findHome?: (signal?: AbortSignal) => Promise<readonly string[]>;
   now?: () => number;
   /** Opens a view; tests stand in their own link. */
   view?: Pick<ViewBackendOptions, "link">;

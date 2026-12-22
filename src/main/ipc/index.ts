@@ -3,6 +3,7 @@ import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { importChosenFile, inspectPath } from "@core/attachments";
 import type { BrowserViewer } from "@core/browser/browserViews";
+import { CONTRACT_CHANGES } from "@core/connection/contractChanges";
 import { setUpHere, setUpStandIns } from "@core/devices/setUpHere";
 import {
   saveAllIntoDownloads,
@@ -40,6 +41,7 @@ import {
 } from "electron";
 import { copyInWindow, showBrowserMenu } from "../browserMenu";
 import { ownBuildContents } from "../buildContents";
+import { callsHere } from "../callsHere";
 import type { CardOverlayHost } from "../cardOverlayWindow";
 import type { FileViews } from "../frames/fileViews";
 import type { FrameMountRegistry } from "../frames/frameMounts";
@@ -51,6 +53,7 @@ import {
   sendQuestionKey,
 } from "../keyboard";
 import type { KeyReminderStore } from "../keyReminders";
+import type { WorkLocalYes } from "../localYesWork";
 import { noticedCard, takeNotifiedCard } from "../notifiedCard";
 import { presenceWatch } from "../presence";
 import type { ResetAsk } from "../reset/inApp";
@@ -134,6 +137,8 @@ export type IpcOptions = {
   voice: { place: () => Promise<RecognizerPlace>; helper: RecognizerClient };
   /** Reset Infinitary, once the person confirmed it in Settings (./reset/running.ts). */
   reset: (ask?: ResetAsk) => Promise<ResetAnswer>;
+  /** The yes of the work this computer runs for another first mate (docs/managed-policy.md, "A yes on this computer"). */
+  workLocalYes: WorkLocalYes;
 };
 
 export function registerIpc(options: IpcOptions): void {
@@ -149,6 +154,7 @@ export function registerIpc(options: IpcOptions): void {
     fileViews,
     voice,
     reset,
+    workLocalYes,
   } = options;
 
   // The protocol proper: one adapter over the dispatcher, with no
@@ -169,11 +175,20 @@ export function registerIpc(options: IpcOptions): void {
     };
     sender.once("destroyed", gone);
     sender.on("did-navigate", gone);
+    // A page that died is gone as well, even one the app never loads again
+    // (../rendererRecovery.ts): it watches no browser and holds no call.
+    sender.on("render-process-gone", gone);
     const viewer: BrowserViewer = {
       show: (frame) => {
         if (!sender.isDestroyed()) sender.send("inf:browser:frame", frame);
       },
+      hear: (live) => {
+        callsHere.heard(live);
+        if (!sender.isDestroyed()) sender.send("inf:call:live", live);
+      },
       onGone: (listener) => listeners.push(listener),
+      // A window of this program is built with every change its first mate has.
+      changes: CONTRACT_CHANGES.names,
       picture: () => windowPicture(sender),
     };
     viewers.set(sender, viewer);
@@ -240,6 +255,14 @@ export function registerIpc(options: IpcOptions): void {
     );
   }
 
+  handleInvoke("inf:local-yes:work-get", rendererSource, () => workLocalYes.get());
+  handleInvoke("inf:local-yes:work-answer", rendererSource, (_event, ask, answer) =>
+    workLocalYes.answer(ask, answer),
+  );
+  handleInvoke("inf:local-yes:work-end", rendererSource, (_event, device) =>
+    workLocalYes.end(device),
+  );
+
   // What this app is on its Mac, joining another with a pasted link, and
   // leaving it (docs/view.md).
   handleInvoke("inf:devices:this-mac", rendererSource, () => shell.thisMac());
@@ -257,11 +280,11 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:devices:join-held", rendererSource, (_event, choice) => shell.joinHeld(choice));
   // The first mates this computer keeps, each with its link's reach (docs/view.md, "Several first mates").
   handleInvoke("inf:devices:first-mates", rendererSource, () => shell.readFirstMates());
-  handleInvoke("inf:devices:show-first-mate", rendererSource, async (_event, id) => ({
-    shown: await shell.show(id),
-  }));
-  handleInvoke("inf:devices:leave", rendererSource, async () => {
-    await shell.leave();
+  handleInvoke("inf:devices:show-first-mate", rendererSource, (_event, id) =>
+    shell.showFirstMate(id),
+  );
+  handleInvoke("inf:devices:leave", rendererSource, async (_event, id) => {
+    await shell.leave(id);
     return { ok: true as const };
   });
   handleInvoke("inf:devices:take-over", rendererSource, (_event, firstMate) =>

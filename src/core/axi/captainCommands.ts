@@ -2,15 +2,18 @@ import { randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
+import {
+  CARD_PLACE_NAMES,
+  type CardPlace,
+  type CardPlaceName,
+  type CardPlaces,
+  cardPlaceLabel,
+  cardPlaceWords,
+} from "@shared/cardPlace";
+import { type QuestionForm, questionForms } from "@shared/cardQuestions";
 import { parseSnoozeUntil } from "@shared/cardSnooze";
 import { ANYTHING_ELSE_ANSWER, type CardAnswer, type TaskLifecycleOp } from "@shared/cards";
-import {
-  ALLOWED_NAMES,
-  type AllowedName,
-  CONNECTOR_ABILITIES,
-  CONSENT_KINDS,
-  type ConnectorServiceView,
-} from "@shared/connector";
+import { CONNECTOR_ABILITIES, CONSENT_KINDS } from "@shared/connector";
 import { inLanguage } from "@shared/i18n/current";
 import {
   NOW_GROUP_LABELS,
@@ -21,20 +24,25 @@ import {
   workingLightOf,
   workingRestOf,
 } from "@shared/nowPanel";
+import type { QuotaProviderView, QuotaSnapshotView, QuotaWindowView } from "@shared/quota";
+import { classifyProviderWindows } from "@shared/quotaSignals";
 import { dropReviewKeys } from "@shared/recordDrop";
 import { foldForSearch } from "@shared/searchText";
-import type { DropEffects } from "@shared/tasks";
+import { closedPastWeek, type DropEffects } from "@shared/tasks";
 import { cutText } from "@shared/textCut";
-import { WINDOW_RUN_WORDS, type WindowCommands, type WindowRunResult } from "@shared/windowRun";
 import { encode } from "@toon-format/toon";
 import { AxiError } from "axi-sdk-js";
 import { INBOX_COMMAND, INFINITARY_COMMAND } from "../integrations/commandWords";
-import { plainWords, type Question, questionFormsOf, questionsOf } from "./cardWords";
+import { plainWords, questionsOf } from "./cardWords";
 import type { AxiArguments, AxiCommand, TaskAxiCli } from "./cli";
 
 export { plainWords, questionsOf };
 
 import type { CaptainOp, CaptainOpInput, CaptainReply, InboxOp, InboxOpInput } from "./protocol";
+import { SKILL_TEXT } from "./skillText";
+import { PROGRAM_USAGE, WINDOW_USAGE, windowProgramCommands } from "./windowProgramCommands";
+
+export { SKILL_TEXT };
 
 /**
  * `infinitary-axi`, Infinitary from your terminal (docs/axi-commands.md,
@@ -171,6 +179,8 @@ type CardRow = {
   replies?: number;
   offerId?: string;
   lifecycleId?: string;
+  /** Put aside, or saved to arrive aside while it waits off the stack. */
+  minimized?: boolean;
 };
 
 /**
@@ -203,6 +213,7 @@ type TaskRow = Parameters<typeof nowGroupOf>[0] & {
   goal: string | null;
   status: string;
   activity: string | null;
+  closedAt?: number | null;
   outcomeSummary?: string;
   blockedBy?: string[];
 };
@@ -232,9 +243,41 @@ async function taskIdOf(connection: CaptainConnection, key: string): Promise<str
 type Lane = "waiting" | "working" | "queued" | "backlog" | "done";
 const LANES: readonly Lane[] = ["waiting", "working", "queued", "backlog", "done"];
 
-function laneOf(task: TaskRow): Lane | null {
+/**
+ * A board row's lane, `at` being when the board was read: work closed before
+ * the week, such as a plan the board holds as the parent of open parts, is
+ * not done this week (`closedPastWeek`).
+ */
+function laneOf(task: TaskRow, at?: number): Lane | null {
   const group: NowGroup | null = nowGroupOf(task);
-  return group === "landed" ? "done" : group;
+  if (group !== "landed") return group;
+  return at !== undefined &&
+    closedPastWeek({ status: task.status, closedAt: task.closedAt ?? null }, at)
+    ? null
+    : "done";
+}
+
+/**
+ * The views' stack in its order, each automation card followed by the rows
+ * it draws, which the stack leaves out (docs/card-threads.md, "Where a card
+ * is"), each with its place.
+ */
+function withRows(
+  stack: CardRow[],
+  rows: CardRow[],
+  places: Map<string, CardPlace>,
+): { card: CardRow; place: CardPlace | undefined }[] {
+  const under = (holder: string) =>
+    rows.filter((row) => {
+      const place = places.get(row.id);
+      return place?.place === "inside" && place.holder === holder;
+    });
+  const listed = stack.flatMap((card) => [card, ...under(card.id)]);
+  const seen = new Set(listed.map((card) => card.id));
+  return [...listed, ...rows.filter((row) => !seen.has(row.id))].map((card) => ({
+    card,
+    place: places.get(card.id),
+  }));
 }
 
 function cardKind(card: CardRow): string {
@@ -254,14 +297,39 @@ function keysOf(board: Board): Map<string, string> {
   return new Map(board.tasks.map((task) => [task.id, task.key]));
 }
 
-type Window = { label: string; percentRemaining?: number; pace?: string; resetText?: string };
-type Snapshot = {
-  providers: { label: string; status: string; measuredAt?: number; windows: Window[] }[];
-} | null;
+type Snapshot = Pick<QuotaSnapshotView, "providers"> | null;
+
+/**
+ * The window an allowance row reads: of the windows that bound the whole
+ * account, the one with the least left, and once the plan is spent, the spent
+ * one that resets last, when the account answers again (as `limitingResetOf`
+ * reads it). A window that bounds nothing, such as Claude's extra usage, never
+ * stands for the plan: Claude's windows arrive sorted by id, so extra usage
+ * would otherwise come first. A provider with no account-wide window reads its
+ * narrower ones the same way.
+ */
+function planWindowOf(provider: QuotaProviderView): QuotaWindowView | undefined {
+  const { bounding, scoped } = classifyProviderWindows(provider.provider, provider.windows);
+  const plan = bounding.length > 0 ? bounding : [...scoped.values()].flat();
+  let pick: QuotaWindowView | undefined;
+  for (const window of plan) {
+    const left = window.percentRemaining;
+    if (left === undefined) continue;
+    const least = pick?.percentRemaining;
+    if (
+      least === undefined ||
+      left < least ||
+      (left <= 0 && least <= 0 && (window.resetsAtMs ?? 0) > (pick?.resetsAtMs ?? 0))
+    ) {
+      pick = window;
+    }
+  }
+  return pick ?? plan[0];
+}
 
 function allowanceRows(snapshot: Snapshot): Record<string, unknown>[] {
   return (snapshot?.providers ?? []).map((provider) => {
-    const window = provider.windows[0];
+    const window = planWindowOf(provider);
     return {
       provider: provider.label,
       left:
@@ -290,13 +358,15 @@ function one(args: AxiArguments, what: string, usage: string): string {
   return value;
 }
 
+const forkCommands = windowProgramCommands({ invalid, read, listed, printed, verbOf, one });
+
 const CARD_USAGE =
-  "card [list | show <id> | thread <id> | act <id> <action> [--version <v>] [--until 1h|tonight|tomorrow|<time>] [--answer name=value]... | reply <id> <words> [--answer name=value]... | close <id>] [--limit <n>] [--fields a,b] [--full] [--json]";
+  "card [list [--place on_stack|inside|aside|waiting|ended] | show <id> | thread <id> | act <id> <action> [--version <v>] [--until 1h|tonight|tomorrow|<time>] [--answer name=value]... | reply <id> <words> [--answer name=value]... | close <id> | aside <id> | forward <id> | forward --all] [--limit <n>] [--fields a,b] [--full] [--json]";
 
 function answersOf(args: AxiArguments, open: CardRow): CardAnswer[] {
   const raw = args.flags["--answer"];
   const given = Array.isArray(raw) ? raw : [];
-  const questions = questionFormsOf(open.body);
+  const questions = questionForms(open.body);
   const names = new Set([...questions.map((question) => question.name), ANYTHING_ELSE_ANSWER]);
   const answers = new Map<string, string[]>();
   for (const pair of given) {
@@ -330,8 +400,9 @@ function answersOf(args: AxiArguments, open: CardRow): CardAnswer[] {
  * before anything is sent; a question with a Something else row still takes
  * words of the captain's own.
  */
-function checkboxAnswer(card: string, question: Question, values: string[]): CardAnswer {
-  const { name, options } = question;
+function checkboxAnswer(card: string, question: QuestionForm, values: string[]): CardAnswer {
+  const name = question.name;
+  const options = question.options.map((option) => option.value);
   const ticks = [...new Set(values.filter((value) => value !== ""))];
   const help = [`Boxes: ${options.join(", ")}; ${name}= leaves them unticked`];
   if (ticks.length > 0 && values.includes(""))
@@ -352,34 +423,22 @@ function effectWords(effect: { target?: string } | undefined): Record<string, un
 }
 
 async function card(args: AxiArguments, connection: CaptainConnection): Promise<string> {
-  const verb = verbOf(args, ["list", "show", "thread", "act", "reply", "close"], "card");
+  const verb = verbOf(
+    args,
+    ["list", "show", "thread", "act", "reply", "close", "aside", "forward"],
+    "card",
+  );
   const cards = await read<CardRow[]>(connection, "card", "inf:cards:list");
   const keys = keysOf(await boardOf(connection, "card"));
+  if (args.flags["--all"] === true && verb !== "forward")
+    // i18n-exempt: the command answers in English, as its usage line does
+    invalid("--all goes with card forward only", [`Usage: ${C} ${CARD_USAGE}`]);
+  if (verb === "aside" || verb === "forward")
+    return cardMove(verb, args, connection, (taskId) => keys.get(taskId) ?? taskId);
   if (verb === "act" || verb === "reply" || verb === "close")
     return cardChange(verb, args, connection, cards);
-  if (verb === "list") {
-    const rows = cards.map((one) => ({
-      id: one.id,
-      kind: cardKind(one),
-      title: one.title,
-      from: cardFrom(one, keys),
-      age: one.createdAt ? new Date(one.createdAt).toISOString() : "",
-    }));
-    return printed(
-      args,
-      listed(
-        "cards",
-        rows,
-        ["id", "kind", "title", "from"],
-        args,
-        "0 open cards; nothing waits on you",
-      ),
-      rows.length > 0 ? [`${C} card show <id>`] : [],
-    );
-  }
-  const id = one(args, "card id", CARD_USAGE);
-  const open = cards.find((shown) => shown.id === id);
   if (verb === "thread") {
+    const id = one(args, "card id", CARD_USAGE);
     const thread = await read<{ messages: { who: string; text: string; at: number }[] }>(
       connection,
       "card",
@@ -395,6 +454,42 @@ async function card(args: AxiArguments, connection: CaptainConnection): Promise<
       `${C} card show ${id}`,
     ]);
   }
+  const placed = await read<CardPlaces>(connection, "card", "inf:cards:places");
+  const places = new Map(placed.places.map((entry) => [entry.id, entry.place]));
+  const key = (taskId: string) => keys.get(taskId) ?? taskId;
+  if (verb === "list") {
+    const asked = args.flags["--place"];
+    if (asked !== undefined && !CARD_PLACE_NAMES.includes(asked as CardPlaceName))
+      // i18n-exempt: the command answers in English, as its usage line does
+      invalid(`No place ${asked}`, [`Places: ${CARD_PLACE_NAMES.join(", ")}`]);
+    const rows = withRows(cards, placed.rows as CardRow[], places)
+      .filter(({ place }) => asked === undefined || place?.place === asked)
+      .map(({ card: one, place }) => ({
+        id: one.id,
+        kind: cardKind(one),
+        title: one.title,
+        from: cardFrom(one, keys),
+        place: place ? cardPlaceLabel(place) : "",
+        age: one.createdAt ? new Date(one.createdAt).toISOString() : "",
+      }));
+    return printed(
+      args,
+      listed(
+        "cards",
+        rows,
+        ["id", "title", "from", "place"],
+        args,
+        // i18n-exempt: the command answers in English, as its usage line does
+        asked === undefined ? "0 open cards; nothing waits on you" : `0 cards ${asked}`,
+      ),
+      rows.length > 0 ? [`${C} card show <id>`] : [],
+    );
+  }
+  const id = one(args, "card id", CARD_USAGE);
+  const open =
+    cards.find((shown) => shown.id === id) ??
+    (placed.rows as CardRow[]).find((row) => row.id === id);
+  const place = places.get(id);
   const full = args.flags["--full"] === true;
   const shown: (CardRow & { ending?: { how: string } }) | null =
     open ??
@@ -420,6 +515,7 @@ async function card(args: AxiArguments, connection: CaptainConnection): Promise<
       kind: cardKind(shown),
       title: shown.title,
       from: cardFrom(shown, keys),
+      ...(place ? { place: cardPlaceWords(place, key) } : {}),
       ...(open ? {} : { closed: shown.ending?.how ?? "yes" }),
       body: cut.text,
       ...(cut.chars ? { body_chars: cut.chars } : {}),
@@ -479,7 +575,7 @@ async function task(args: AxiArguments, connection: CaptainConnection): Promise<
     if (typeof projectKey === "string" && !project)
       throw new AxiError(`No project ${projectKey}`, "REFUSED", [`${C} project list`]);
     const rows = board.tasks
-      .map((one) => ({ task: one, lane: laneOf(one) }))
+      .map((one) => ({ task: one, lane: laneOf(one, board.at) }))
       .filter(
         (row) =>
           row.lane !== null &&
@@ -506,11 +602,15 @@ async function task(args: AxiArguments, connection: CaptainConnection): Promise<
     const needle = foldForSearch(query);
     const board = await boardOf(connection, "task");
     const onBoard = board.tasks.filter((one) =>
-      [one.key, one.title, one.goal ?? ""].some((field) => foldForSearch(field).includes(needle)),
+      [one.key, one.title].some((field) => foldForSearch(field).includes(needle)),
     );
-    const older = await read<TaskRow[]>(connection, "task", "inf:tasks:search", [query]);
+    // Board rows carry a null goal (`board-rows-slim`): the home matches their goals.
+    const found = await read<TaskRow[]>(connection, "task", "inf:tasks:search", [
+      query,
+      { board: true },
+    ]);
     const seen = new Set(onBoard.map((one) => one.id));
-    const rows = [...onBoard, ...older.filter((one) => !seen.has(one.id))].map((one) => ({
+    const rows = [...onBoard, ...found.filter((one) => !seen.has(one.id))].map((one) => ({
       key: one.key,
       title: one.title,
       status: one.status,
@@ -584,7 +684,109 @@ async function task(args: AxiArguments, connection: CaptainConnection): Promise<
   );
 }
 
+/**
+ * Put a card aside or bring it forward (docs/card-threads.md, "Moving a
+ * card"), through the requests the window's minus and its show send, so
+ * the command moves a card exactly as the captain's own press does, then
+ * reads where it stands. A row moves the automation card that draws it.
+ */
+async function cardMove(
+  verb: "aside" | "forward",
+  args: AxiArguments,
+  connection: CaptainConnection,
+  key: (taskId: string) => string,
+): Promise<string> {
+  const placesNow = async () =>
+    new Map(
+      (await read<CardPlaces>(connection, "card", "inf:cards:places")).places.map((entry) => [
+        entry.id,
+        entry.place,
+      ]),
+    );
+  const before = await placesNow();
+  if (args.flags["--all"] === true) {
+    // i18n-exempt: the command answers in English, as its usage line does
+    if (args.positional.length > 1) invalid("card forward --all takes no card id");
+    const aside = [...before].flatMap(([id, place]) => (place.place === "aside" ? [id] : []));
+    for (const id of aside) await read(connection, "card", "inf:cards:minimize", [id, false]);
+    const after = await placesNow();
+    const rows = aside.map((id) => {
+      const place = after.get(id);
+      // i18n-exempt: the command answers in English, as its usage line does
+      return { id, place: place ? cardPlaceLabel(place) : "closed" };
+    });
+    // i18n-exempt: the command answers in English, as its usage line does
+    return printed(args, listed("brought", rows, ["id", "place"], args, "0 cards put aside"), [
+      `${C} card list`,
+    ]);
+  }
+  // i18n-exempt: the command answers in English, as its usage line does
+  const id = one(args, "card id", CARD_USAGE);
+  const was = before.get(id);
+  // i18n-exempt: the command answers in English, as its usage line does
+  if (!was) throw new AxiError(`No open card ${id}`, "REFUSED", [`${C} card list`]);
+  const own = (place: CardPlace) => (place.place === "inside" ? place.holderPlace : place);
+  const holder = was.place === "inside" ? was.holder : id;
+  if (verb === "aside" && own(was).place === "aside")
+    return printed(args, { card: id, aside: "already", place: cardPlaceWords(was, key) }, [
+      // i18n-exempt: the command answers in English, as its usage line does
+      `${C} card forward ${id}`,
+    ]);
+  await read(
+    connection,
+    "card",
+    verb === "aside" ? "inf:cards:minimize" : "inf:cards:show",
+    verb === "aside" ? [id, true] : [id],
+  );
+  const now = (await placesNow()).get(id) ?? was;
+  // A card waiting off the stack, or ended, stays where it is. One waiting
+  // for its author's answer arrives on the stack, since that answer clears a
+  // put aside (docs/card-threads.md, "Moving a card"); one waiting for a
+  // merge or a close-out arrives as the move saved it, read from the stack
+  // the window draws.
+  const waits = own(now);
+  const stays = waits.place === "waiting" || now.place === "ended";
+  const arrives =
+    waits.place !== "waiting"
+      ? undefined
+      : waits.wait.for === "answer" ||
+          !(await read<CardRow[]>(connection, "card", "inf:cards:list")).find(
+            (row) => row.id === holder,
+          )?.minimized
+        ? "on_stack"
+        : "aside";
+  return printed(
+    args,
+    {
+      card: id,
+      // i18n-exempt: the command answers in English, as its usage line does
+      moved: stays ? "nothing" : holder,
+      place: cardPlaceWords(now, key),
+      ...(arrives ? { arrives } : {}),
+    },
+    // i18n-exempt: the command answers in English, as its usage line does
+    [verb === "aside" ? `${C} card forward ${id}` : `${C} card list`],
+  );
+}
+
 type Thread = { messages: { who: string; text: string; at: number }[] };
+
+/**
+ * A row an automation card draws is answered on that card, never alone
+ * (docs/automation.md, "A run's card"), so a change naming the row is
+ * refused with the card that draws it.
+ */
+async function refuseRow(connection: CaptainConnection, id: string, verb: string): Promise<void> {
+  const placed = await read<CardPlaces>(connection, "card", "inf:cards:places");
+  const place = placed.places.find((entry) => entry.id === id)?.place;
+  if (place?.place !== "inside") return;
+  // i18n-exempt: the command answers in English, as its usage line does
+  throw new AxiError(
+    `Card ${id} is a row of the automation card ${place.holder}, which answers it; card ${verb} on the row is refused`,
+    "REFUSED",
+    [`${C} card show ${place.holder}`],
+  );
+}
 
 /** The button id the app itself answers on every card; `emit_card` refuses an author's button of this id. */
 const SNOOZE_BUTTON = "snooze";
@@ -625,6 +827,7 @@ async function cardChange(
   const id = args.positional[1];
   if (!id) invalid(`card ${verb} takes a card id`, [`Usage: ${C} ${CARD_USAGE}`]);
   const open = cards.find((shown) => shown.id === id);
+  if (!open) await refuseRow(connection, id, verb);
   if (verb === "close") {
     if (args.positional.length > 2) invalid("card close takes one card id");
     if (!open) {
@@ -909,79 +1112,6 @@ async function allowance(args: AxiArguments, connection: CaptainConnection): Pro
   );
 }
 
-const WINDOW_USAGE =
-  "window [commands | run <id> [--target <card id | task key | panel id>] [--on <screen>] [--front]] [--on <screen>] [--json]";
-
-/**
- * A screen's window, moved by name: `commands` lists what `run` takes, `run`
- * does one as pressing its key or choosing it in command search would, and
- * says "ran" or the screen's own words for why not (docs/axi-commands.md,
- * "Infinitary from your terminal"). `--on` names the screen: here (this
- * computer's), a computer's name, iphone, phone:<name> or browser. A caller's
- * mistake, an id or target no screen has, exits 2; a screen that is not
- * open, or its refusal, exits 1.
- */
-async function windowRun(args: AxiArguments, connection: CaptainConnection): Promise<string> {
-  const verb = verbOf(args, ["commands", "run"], "window");
-  const onFlag = args.flags["--on"];
-  const on = typeof onFlag === "string" ? onFlag : undefined;
-  if (verb === "commands") {
-    // i18n-exempt: a terminal command's answer, never shown in the window
-    if (args.positional.length > 1) invalid("window commands takes no words");
-    // i18n-exempt: a terminal command's answer, never shown in the window
-    if (args.flags["--front"] === true) invalid("--front belongs to window run");
-    // i18n-exempt: a terminal command's answer, never shown in the window
-    if (args.flags["--target"] !== undefined) invalid("--target belongs to window run");
-    const { commands, unknownScreen } = await read<WindowCommands>(
-      connection,
-      "window",
-      "inf:window:commands",
-      on ? [on] : [],
-    );
-    if (unknownScreen !== undefined) invalid(unknownScreen);
-    return printed(
-      args,
-      listed(
-        "commands",
-        commands.map((row) => ({
-          id: row.id,
-          label: row.label,
-          panel: row.panel ?? "",
-          keys: (row.keys ?? []).join(" "),
-          takes: row.takes ?? "",
-          now: row.refusal ?? "ready",
-        })),
-        ["id", "label", "panel", "keys", "takes", "now"],
-        args,
-        // i18n-exempt: a terminal command's answer, never shown in the window
-        "0 window commands",
-        { whole: true },
-      ),
-      // i18n-exempt: a terminal command's answer, never shown in the window
-      [`Run one with: ${C} window run <id>`],
-    );
-  }
-  // i18n-exempt: a terminal command's answer, never shown in the window
-  const id = one(args, "command id", WINDOW_USAGE);
-  const targetFlag = args.flags["--target"];
-  const target = typeof targetFlag === "string" ? targetFlag : undefined;
-  // Words are sent only when a caller names them: an older home refuses the extra ones.
-  const asked: unknown[] =
-    target !== undefined
-      ? [id, args.flags["--front"] === true, on ?? "here", target]
-      : on !== undefined
-        ? [id, args.flags["--front"] === true, on]
-        : args.flags["--front"] === true
-          ? [id, true]
-          : [id];
-  const result = await read<WindowRunResult>(connection, "window", "inf:window:run", asked);
-  if (!result.ran) {
-    if (result.why === "unknown") invalid(result.message);
-    throw new AxiError(result.message, "REFUSED");
-  }
-  return printed(args, { window: id, result: WINDOW_RUN_WORDS.ran }, []);
-}
-
 type Project = {
   id: string;
   key: string;
@@ -1032,70 +1162,6 @@ async function project(args: AxiArguments, connection: CaptainConnection): Promi
   const found = projects.find((candidate) => candidate.key.toLowerCase() === key.toLowerCase());
   if (!found) throw new AxiError(`No project ${key}`, "REFUSED", [`${C} project list`]);
   return printed(args, rowOf(found), [`${C} task list --project ${found.key}`]);
-}
-
-const PROGRAM_USAGE =
-  "program [list | show <name> | allow <name> [<ability or consent>]... | clear <name> <ability or consent>...] [--json]";
-
-/** The programs connected through `mcp`, and what each may do (docs/connector.md, "An admin program"). */
-async function program(args: AxiArguments, connection: CaptainConnection): Promise<string> {
-  const verb = verbOf(args, ["list", "show", "allow", "clear"], "program");
-  const rowOf = (one: ConnectorServiceView) => ({
-    name: one.name,
-    state: one.paused ? "paused" : one.state,
-    abilities: one.abilities.join(", "),
-    consents: one.grants.join(", "),
-    ...(one.project ? { project: one.project } : {}),
-    last_used: one.lastUsedAt === undefined ? "" : new Date(one.lastUsedAt).toISOString(),
-  });
-  const programsIn = (view: { connectors?: ConnectorServiceView[] }) =>
-    (view.connectors ?? []).map(rowOf);
-  if (verb === "list") {
-    const rows = programsIn(await read(connection, "program", "inf:integrations:list"));
-    // i18n-exempt: the command answers in English, as its usage line does
-    return printed(
-      args,
-      listed(
-        "programs",
-        rows,
-        ["name", "state", "abilities", "consents"],
-        args,
-        "0 programs have connected",
-      ),
-      [`${C} program allow <name> <ability or consent>`],
-    );
-  }
-  const [name, ...names] = args.positional.slice(1);
-  // i18n-exempt: the command answers in English, as its usage line does
-  if (!name) invalid(`${verb} takes a program's name`, [`Usage: ${C} ${PROGRAM_USAGE}`]);
-  const rowIn = (view: { connectors?: ConnectorServiceView[] }) => {
-    const found = programsIn(view).find((one) => one.name === name);
-    // i18n-exempt: the command answers in English, as its usage line does
-    if (!found) throw new AxiError(`No program ${name}`, "REFUSED", [`${C} program list`]);
-    // i18n-exempt: the command answers in English, as its usage line does
-    return printed(args, found, [
-      verb === "clear"
-        ? `${C} program allow ${name} <ability or consent>`
-        : `${C} program clear ${name} <ability or consent>`,
-    ]);
-  };
-  if (verb === "show") return rowIn(await read(connection, "program", "inf:integrations:list"));
-  const unknown = names.filter((one) => !(ALLOWED_NAMES as readonly string[]).includes(one));
-  if (unknown.length > 0 || (verb === "clear" && names.length === 0))
-    // i18n-exempt: the command answers in English, as its usage line does
-    invalid(
-      unknown.length > 0
-        ? `No ability or consent is called ${unknown.join(" or ")}, so nothing changed`
-        : "clear takes the abilities and consents to take away",
-      [`Abilities: ${CONNECTOR_ABILITIES.join(", ")}`, `Consents: ${CONSENT_KINDS.join(", ")}`],
-    );
-  const chosen = [...new Set(names)] as AllowedName[];
-  return rowIn(
-    await read(connection, "program", "inf:connector:allowed", [
-      name,
-      verb === "allow" ? { add: chosen, remove: [] } : { add: [], remove: chosen },
-    ]),
-  );
 }
 
 type Rule = { id: string; name: string; state: string; when?: string; nextFire?: number | null };
@@ -1358,14 +1424,6 @@ async function api(
   }
 }
 
-/** The skill `setup` writes: a pointer at the command, nothing more (the captain's pick). */
-export const SKILL_TEXT = `---
-name: ${C}
-description: Use Infinitary from the terminal as the person - what waits on them, their cards, tasks, crew, allowance, projects, automation and knowledge; their words to their first mate, a card's buttons and a task's own buttons; and notes. Use when asked about Infinitary, its tasks or its cards.
----
-Run \`${C}\` first: it shows what waits on the person and the next commands. \`${C} --help\` lists every command, and \`${C} <command> --help\` explains one.
-`;
-
 const SETUP_USAGE = "setup [skill] [--check] [--dir <skills folder>]";
 
 async function setup(
@@ -1443,10 +1501,17 @@ async function receipts(args: AxiArguments, connection: CaptainConnection): Prom
   ]);
 }
 
+/** A card's place as card list labels it, or nothing for a card the read did not place. */
+function placeLabel(placed: CardPlaces, id: string): string {
+  const place = placed.places.find((entry) => entry.id === id)?.place;
+  return place ? cardPlaceLabel(place) : "";
+}
+
 /** The bare command: what waits on you, then the next commands. */
 async function home(connection: CaptainConnection): Promise<Record<string, unknown>> {
-  const [cards, board, crew, snapshot] = await Promise.all([
+  const [cards, placed, board, crew, snapshot] = await Promise.all([
     read<CardRow[]>(connection, "home", "inf:cards:list"),
+    read<CardPlaces>(connection, "home", "inf:cards:places"),
     boardOf(connection, "home"),
     read<{ working: number; idle: number; queued: number }>(connection, "home", "inf:crew:counts"),
     read<Snapshot>(connection, "home", "inf:quota:snapshot"),
@@ -1454,7 +1519,7 @@ async function home(connection: CaptainConnection): Promise<Record<string, unkno
   const keys = keysOf(board);
   const lanes = new Map<Lane, TaskRow[]>(LANES.map((lane) => [lane, []]));
   for (const one of board.tasks) {
-    const lane = laneOf(one);
+    const lane = laneOf(one, board.at);
     if (lane) lanes.get(lane)?.push(one);
   }
   const count = (lane: Lane) => lanes.get(lane)?.length ?? 0;
@@ -1476,9 +1541,9 @@ async function home(connection: CaptainConnection): Promise<Record<string, unkno
         ? "0 open cards; nothing waits on you"
         : cards.slice(0, 10).map((one) => ({
             id: one.id,
-            kind: cardKind(one),
             title: one.title,
             from: cardFrom(one, keys),
+            place: placeLabel(placed, one.id),
           })),
     tasks: `${count("waiting")} ${NOW_GROUP_LABELS.waiting} · ${moving.length} working · ${idle.length} idle${rests} · ${count("queued")} queued · ${count("backlog")} in the backlog · ${count("done")} done this week`,
     working:
@@ -1502,12 +1567,14 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
     card: {
       usage: CARD_USAGE,
       description:
-        "Your open cards: list them, show one as plain words with its buttons and questions, or read its thread; press a button with act (the app's own snooze button puts a card aside until --until 1h, tonight, tomorrow or a time; bare is 1 hour), naming the version card show printed with --version and answering its questions with --answer name=value (repeat it to tick several boxes, and give name= to leave a checkbox question unticked), reply in its thread, or close it. A change is recorded as yours from this command.",
+        "Your open cards, and ended ones your stack still shows: list them with where each is (on your stack, inside an automation card, put aside, waiting or ended; --place picks one), show one as plain words with its place, buttons and questions, or read its thread; press a button with act (the app's own snooze button puts a card aside until --until 1h, tonight, tomorrow or a time; bare is 1 hour), naming the version card show printed with --version and answering its questions with --answer name=value (repeat it to tick several boxes, and give name= to leave a checkbox question unticked), reply in its thread, or close it; put it aside, or bring it forward to the front of your stack (--all brings every put-aside card back). A move on a row moves its automation card. A change is recorded as yours from this command.",
       flags: {
         ...LIST_FLAGS,
         ...SHOW_FLAGS,
         "--answer": "values",
         "--version": "value",
+        "--place": "value",
+        "--all": "switch",
         "--until": "value",
       },
       run: card,
@@ -1551,7 +1618,7 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
       description:
         "A screen's window, moved by name as pressing a key or choosing in command search moves it: commands lists every command with its keys, what it takes and why one cannot run now, and run <id> does one and answers ran or the screen's words for why not (--front first brings to the front the window of the computer it runs on, or for browser the window serving the page). --on names the screen: here (the default), a computer's name, iphone, phone:<name> or browser. --target gives a go-to command its place: a card id (cards.go-to), a task key (tasks.go-to) or a panel id (panels.go-to). An unknown id or target exits 2.",
       flags: { ...LIST_FLAGS, "--front": "switch", "--on": "value", "--target": "value" },
-      run: windowRun,
+      run: forkCommands.windowRun,
     },
     project: {
       usage: "project [list | show <key>] [--json]",
@@ -1576,7 +1643,7 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
       // i18n-exempt: a terminal command's help, never shown in the window
       description: `The programs connected through ${C} mcp, what each may do and the consents it presses: list them, show one, allow one more abilities or consents by name, or clear some. allow also lets in a program that has not connected yet or that you answered Not now, with every ability unless you name some. The consent connector makes a program an admin, which lets others in and sets what they may do itself. What you change holds on the program's next call. It is kept in connector/connector.json in Infinitary's data folder, where the app also reads an edit made while it runs. Abilities: ${CONNECTOR_ABILITIES.join(", ")}. Consents: ${CONSENT_KINDS.join(", ")}.`,
       flags: { ...LIST_FLAGS },
-      run: program,
+      run: forkCommands.program,
     },
     watch: {
       usage: WATCH_USAGE,

@@ -85,3 +85,5 @@ v0.8.18 adds `cardFormKey` to src/shared/cardQuestions.ts at the place where the
 A host operation upstream adds to `HOST_OPS` needs a place in `HOST_OP_PLACE`, which the types ask for: name the narrowest consent that fits, and `app` only when none does.
 
 Where upstream changes what `actOnCard` in src/renderer/src/app/cardActions.ts does with a press's effect, make the same change in `openEffect`, which the captain's click and a program's press share.
+
+The connector's Settings requests (`inf:connector:*`) are answered in src/core/dispatcher/connectorHandlers.ts, which dispatcher.ts spreads in one line, and the `program` command lives in src/core/axi/windowProgramCommands.ts, built from captainCommands.ts's own helpers: upstream's size check (`node scripts/file-sizes.ts --headroom`) refuses a change that grows a code file past 1,800 lines, and both upstream files reached it after the merge of upstream's v0.8.20. Add a new connector request or verb there, never back in upstream's files.

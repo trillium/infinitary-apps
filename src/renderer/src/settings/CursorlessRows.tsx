@@ -96,7 +96,7 @@ function Checks<K extends string>({
 }
 
 function PercentRow({
-  id,
+  name,
   title,
   description,
   value,
@@ -105,7 +105,7 @@ function PercentRow({
   disabled,
   onSave,
 }: {
-  id: string;
+  name: "size" | "height";
   title: string;
   description: string;
   value: number;
@@ -122,7 +122,7 @@ function PercentRow({
   };
   return (
     <SettingRow
-      id={id}
+      id={`cursorless-${name}`}
       title={title}
       description={description}
       control={
@@ -246,7 +246,7 @@ export function CursorlessRows() {
         }
       />
       <PercentRow
-        id="cursorless-size"
+        name="size"
         title={m.settingsKeyboardCursorlessSize()}
         description={m.settingsKeyboardCursorlessSizeDescription()}
         value={settings.sizeAdjustment}
@@ -256,7 +256,7 @@ export function CursorlessRows() {
         onSave={(sizeAdjustment) => write({ ...settings, sizeAdjustment })}
       />
       <PercentRow
-        id="cursorless-height"
+        name="height"
         title={m.settingsKeyboardCursorlessHeight()}
         description={m.settingsKeyboardCursorlessHeightDescription()}
         value={settings.verticalOffset}

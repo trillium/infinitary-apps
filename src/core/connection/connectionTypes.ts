@@ -11,11 +11,20 @@ import type { FarBuild } from "../devices/farBuilds";
 import type { CoreDispatch } from "../dispatcher";
 import type { CoreEventBus } from "../events";
 import type { HomeTrail } from "../interactionTrail/homeTrail";
+import type { LoopbackEnds } from "../placed/loopbackCaller";
+import type { LocalYes } from "../policy/localYes";
+import type { ManagedPolicyOwner } from "../policy/managedPolicy";
 import type { PhoneCatchUp } from "./catchUpLog";
 import type { LiveToViewArgs } from "./heldAsks";
 import type { HomeSource } from "./homeSource";
 import type { JournalLimits } from "./journal";
 import type { LocalDoorRun } from "./localDoor";
+
+/**
+ * Who a client the local door admitted is (docs/connection.md, "The local
+ * door"): no device on the list, never told to pairing, always a view.
+ */
+export const LOCAL_CLIENT = "local";
 
 /**
  * A device the pairing seam vouches for (docs/devices.md): a `mac` both
@@ -183,6 +192,12 @@ export type ConnectionOptions = {
   dispatch: CoreDispatch;
   events: CoreEventBus;
   devices: PairedDevices;
+  policy?: Pick<ManagedPolicyOwner, "current" | "subscribe">;
+  /**
+   * This home's own app version, which its welcome tells a computer that runs
+   * work (`local-yes`), so an update it asks there names both versions.
+   */
+  appVersion?: string;
   /**
    * The private addresses of this Mac to listen on beside loopback, or
    * where to read them each time listening is reconciled. One address is
@@ -224,6 +239,14 @@ export type ConnectionOptions = {
    */
   heartbeatMs?: number;
   /**
+   * Runs the heartbeat's `beat` every `ms` until the answer is called: an
+   * unref'd interval on the wall clock by default. A test whose devices run in
+   * the home's own process times it on the time that process ran
+   * (`tests/helpers/runningBeat.ts`), since a stall of the process holds its
+   * devices too and is no silence of theirs.
+   */
+  beatEvery?: (beat: () => void, ms: number) => () => void;
+  /**
    * How long the home waits, once a removed device answered for its
    * `unpaired` frame (`removal-notice`), for the device to close the
    * connection itself before the home closes it. Defaults to one second.
@@ -242,7 +265,10 @@ export type ConnectionOptions = {
    * zero keeps it to one piece.
    */
   aheadTrips?: number;
-  /** A device with more than this waiting to be sent is cut, and catches up when it returns. */
+  /**
+   * A device with more than this waiting to be sent, answers to its own
+   * requests left out, is cut, and catches up when it returns.
+   */
   maxBufferedBytes?: number;
   /** Where the connection says it could not listen. */
   onProblem?: (text: string) => void;
@@ -270,6 +296,21 @@ export type ConnectionOptions = {
    * path is 404 as any other.
    */
   command?: (request: IncomingMessage, response: ServerResponse) => void;
+  /**
+   * The yes at this computer (docs/managed-policy.md, "A yes on this
+   * computer"): a paired window or phone controls this first mate only
+   * while it holds one, and asks for it when it connects without.
+   */
+  localYes?: Pick<LocalYes, "gate" | "holds" | "subscribe">;
+  /** A paired device's name as this computer shows it, which an ask names. */
+  deviceName?: (deviceId: string) => string | undefined;
+  /**
+   * Whether the program at the other end of a local door's connection is
+   * the crew's (`loopbackCaller`): words that refuse it, or undefined for
+   * the person's own. Asked before each of `PERSON_HERE_CHANNELS`; absent,
+   * nothing is refused.
+   */
+  crewAtDoor?: (ends: LoopbackEnds) => Promise<string | undefined>;
   /**
    * This Mac's own name, which the welcome tells a device (a view says the
    * Mac it controls by it). Read at each welcome; absent, the welcome names
@@ -313,6 +354,8 @@ export type HomeConnection = {
   runningVersions(): RunningDeviceVersion[];
   /** Whether a reachable window can send changes and lists this feature in its hello. */
   viewSupports?(device: string, change: string): boolean;
+  /** Whether a connected phone that can send changes lists this feature in its hello. */
+  phoneSupports?(device: string, change: string): boolean;
   /** Where it listens now, as address:port; empty while nothing is paired. The local door is not among them. */
   listening(): string[];
   /** Where the local door listens now, as `127.0.0.1:port`, or null while it is not open. */

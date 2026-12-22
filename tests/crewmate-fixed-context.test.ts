@@ -5,12 +5,14 @@ import { describe, expect, it } from "vitest";
 import { appToolAxi, type BridgeToolSpec, type JsonSchema } from "../src/core/axi/appToolCommands";
 import {
   APP_TOOL_COMMANDS,
+  type AppToolVerbDef,
   appCommandForTool,
   CARD_AXI_COMMAND,
   CHANGE_AXI_COMMAND,
   FORGE_AXI_COMMAND,
   TASK_AXI_COMMAND,
 } from "../src/core/axi/appToolRegistry";
+import { ruleSentence } from "../src/core/axi/appToolSwitch";
 import { runTaskAxiCli } from "../src/core/axi/cli";
 import { claudeToolServer } from "../src/core/claude/claudeTaskTools";
 import { renderRigorSection } from "../src/core/orchestrator/intentBrief";
@@ -24,6 +26,8 @@ import {
   type CrewmateComputers,
   type CrewmateLanguage,
   type CrewmateProcedureFacts,
+  crewmateComputersNote,
+  crewmateTimeZoneNote,
 } from "../src/core/pi/piResources";
 import { piToolsOf } from "../src/core/pi/toolSpec";
 import { CLAUDE_TOOL_DESCRIPTION_CAP } from "../src/core/prompts/cardContract";
@@ -35,6 +39,7 @@ import {
 import { bindTools } from "../src/core/session/tools";
 import {
   appToolCommandLines,
+  CREWMATE_COMMANDS,
   NON_BRIDGED_CREWMATE_TOOLS,
   renderCommandHelp,
   servedCommandHelp,
@@ -114,6 +119,7 @@ const TASK_SOURCE: SelfSourceFacts = {
   availability: "available",
 };
 
+/** Its prompt, then what its first turn carries beside the brief: the computers paragraph and the time zone. */
 function promptFor(
   runtime: CrewmateBackend | undefined,
   kind: CrewmateProcedureFacts | undefined,
@@ -122,7 +128,6 @@ function promptFor(
     runtime,
     TASK_EVIDENCE_DIR,
     TASK_CARD_BODIES_DIR,
-    TASK_TIME_ZONE,
     true,
     kind,
     TASK_TEMP_DIR,
@@ -133,7 +138,7 @@ function promptFor(
     "use",
     true,
     TASK_LANGUAGE,
-  )}\n${sourceContext(TASK_SOURCE, sourceIdentity(TASK_SOURCE))}`;
+  )}\n${sourceContext(TASK_SOURCE, sourceIdentity(TASK_SOURCE))}\n\n${crewmateComputersNote(TASK_COMPUTERS)}\n\n${crewmateTimeZoneNote(TASK_TIME_ZONE)}`;
 }
 
 type Schema = { description?: string; properties?: Record<string, Schema> };
@@ -168,11 +173,13 @@ type Home = "prompt" | { command: string; verb: string; flag?: string };
 
 type DecodedVerbHelp = {
   description?: string;
-  flags?: Record<string, { description?: string }>;
+  required?: { flag: string; description?: string }[];
+  optional?: { flag: string; description?: string }[];
 };
 
 const verbHelpCache = new Map<string, DecodedVerbHelp>();
 
+/** A verb's whole help (`--help --full`), the home that carries every word of its tool's text. */
 async function loadVerbHelp(command: string, verb: string): Promise<DecodedVerbHelp> {
   const key = `${command}:${verb}`;
   const cached = verbHelpCache.get(key);
@@ -192,7 +199,7 @@ async function loadVerbHelp(command: string, verb: string): Promise<DecodedVerbH
       appToolAxi(command, specs, "0.0.0-test", async () => {
         throw new Error("command help must not connect to the task channel");
       }),
-      [verb, "--help"],
+      [verb, "--help", "--full"],
       {
         write: (chunk) => {
           stdout += chunk;
@@ -201,7 +208,7 @@ async function loadVerbHelp(command: string, verb: string): Promise<DecodedVerbH
     );
     const exitCode = Number(process.exitCode ?? 0);
     if (exitCode !== 0) {
-      throw new Error(`${command} ${verb} --help exited with code ${exitCode}`);
+      throw new Error(`${command} ${verb} --help --full exited with code ${exitCode}`);
     }
   } finally {
     process.exitCode = savedExitCode;
@@ -228,9 +235,14 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
     says: "Do no unrelated work on the side.",
   },
   {
-    rule: "a stronger model is the first mate's to arrange, never the crewmate's own switch",
+    rule: "another model for the same work is the first mate's to arrange, and the card stays up through the switch",
     home: "prompt",
-    says: "For merging, discarding, a stronger model or unrelated work, close your card and report the captain's words verbatim with needs_firstmate, naming the card's id; the first mate acts.",
+    says: "When their words ask to continue this same work on another model, named or described, report them verbatim with needs_firstmate, naming the card's id, and leave the card up: a model switch keeps the task's cards and the captain's unsent picks.",
+  },
+  {
+    rule: "a fresh try after a rejected result is the first mate's to arrange, never the crewmate's own switch",
+    home: "prompt",
+    says: "For merging, discarding, a fresh try after they reject the result or unrelated work, close your card and report the captain's words verbatim with needs_firstmate, naming the card's id; the first mate acts.",
   },
   {
     rule: "a blocker names the decision or access only the captain can give",
@@ -266,7 +278,12 @@ async function textOf(
 ): Promise<string> {
   if (home === "prompt") return promptFor(runtime, kind);
   const decoded = await loadVerbHelp(home.command, home.verb);
-  if (home.flag) return decoded.flags?.[home.flag]?.description ?? "";
+  if (home.flag)
+    return (
+      [...(decoded.required ?? []), ...(decoded.optional ?? [])].find(
+        (row) => row.flag === home.flag,
+      )?.description ?? ""
+    );
   return decoded.description ?? "";
 }
 
@@ -277,6 +294,14 @@ async function textOf(
  * served words it names, waits for the captain's approval.
  */
 const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: string }[] = [
+  // INF-14952 part C: "moving a task should not break continuity of anything. it should be
+  // almost not perceivable by the user".
+  {
+    intent: "what reaches the captain",
+    rule: "a move to another computer never reaches the captain from a crewmate",
+    home: "prompt",
+    says: "A move of this task to another computer is the app's own step: never mention it on a card, in a thread, or in a report's text or summary, which the captain reads as your outcome, and never ask anyone to clear or cancel it.",
+  },
   {
     intent: "consent",
     rule: "a check uses a named sign-in only through what holds it",
@@ -339,6 +364,18 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
   },
   {
     intent: "tests",
+    rule: "a newly added test has no failing baseline on main (INF-12216 part 3)",
+    home: { command: CHANGE_AXI_COMMAND, verb: "check", flag: "--diagnosis" },
+    says: "For baseline-blocked, show the same failure on untouched main and name its separate owner; for a test, show that same test failing there. A test your change adds has no baseline: own-regression.",
+  },
+  {
+    intent: "tests",
+    rule: "a deferred test without an owner is not filed as a main-line failure",
+    home: { command: TASK_AXI_COMMAND, verb: "followup" },
+    says: "Also file deferred coverage when a test your change adds needs unbuilt work and no task owns it; this is not a main-line test failure.",
+  },
+  {
+    intent: "tests",
     rule: "a failing test is diagnosed before its expectation changes",
     home: "prompt",
     says: "A failing test is a bug report first: diagnose the cause before touching its expectation.",
@@ -379,6 +416,24 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
     home: { command: CARD_AXI_COMMAND, verb: "emit" },
     says: "settle discard drops the worktree unmerged; confirm true only when the body already says there are unmerged commits or uncommitted edits",
   },
+  {
+    intent: "what reaches the captain",
+    rule: "a merge card declares only the captain's own part as a step",
+    home: { command: CARD_AXI_COMMAND, verb: "emit", flag: "--required-actions" },
+    says: "Declare only the captain's own part, such as a device in hand, a payment or a click only they can make, and ask for consent, not manual work, when consent is all you lack.",
+  },
+  {
+    intent: "what reaches the captain",
+    rule: "browser work's sign-in rides with that task's hand-over, never a declared step",
+    home: { command: CARD_AXI_COMMAND, verb: "emit", flag: "--required-actions" },
+    says: "that task's browser asks for the sign-in it needs, so the sign-in is never declared.",
+  },
+  {
+    intent: "what reaches the captain",
+    rule: "work another task does goes undeclared only when it is crew work; a shared captain step is still declared",
+    home: { command: CARD_AXI_COMMAND, verb: "emit", flag: "--required-actions" },
+    says: "For crew work an open task already does, name that task's key in your report instead of declaring it or listing it in afterMerge; a captain step another task also needs is still declared, with that step's sharedId.",
+  },
 ];
 
 describe("the crewmate's fixed context (INF-416 piece J)", () => {
@@ -398,14 +453,36 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
 
   it("counts the bridged command lines and stays under budget in command mode (INF-9584 part 4)", () => {
     const lines = appToolCommandLines();
-    expect(lines).toHaveLength(APP_TOOL_COMMANDS.length);
+    expect(lines).toHaveLength(CREWMATE_COMMANDS.length);
     const block = lines.join("\n");
-    for (const def of APP_TOOL_COMMANDS) {
+    for (const def of CREWMATE_COMMANDS) {
       expect(block).toContain(def.command);
     }
     const lineTokens = Math.ceil(block.length / 4);
     expect(lineTokens).toBeGreaterThan(0);
-    expect(lineTokens).toBeLessThan(600);
+    // A verb marked described-whole carries its tool's description under its template, which
+    // INF-13348's approved plan adds to the prompt (progress, 504 characters); the templates and
+    // command lines keep their own 720. INF-13677's approved plan, part
+    // `commands-words-less-output`, makes each placeholder its field's short rule, about 110
+    // tokens across all templates, and the captain raised the cap from 600 to keep it, since its
+    // screening round measured lower output and cost with the longer templates. INF-9709's
+    // approved plan, part `command-templates`, shows the flags sessions looked up after a help read
+    // and puts emit's two action rules under its template; the rules are the tool's own text,
+    // counted with the described descriptions, and the captain raised the templates' cap from 720
+    // to 900, since its screening round measured help reads per trial falling from 0.33 to 0.19 on
+    // Claude and from 0.52 to 0.40 on Codex with no case passing less often.
+    const verbs = CREWMATE_COMMANDS.flatMap((def) => def.verbs as readonly AppToolVerbDef[]);
+    const toolOf = (verb: AppToolVerbDef) => CREWMATE_TOOLS.find((tool) => tool.name === verb.tool);
+    const described = verbs
+      .filter((verb) => verb.describedWhole)
+      .map((verb) => toolOf(verb)?.description ?? "");
+    const rules = verbs.flatMap((verb) => {
+      const tool = toolOf(verb);
+      return tool ? (verb.rulesUnder ?? []).flatMap((rule) => ruleSentence(tool, rule) ?? []) : [];
+    });
+    const describedTokens = Math.ceil([...described, ...rules].join("\n    ").length / 4);
+    expect(rules).toHaveLength(2);
+    expect(lineTokens).toBeLessThan(900 + describedTokens);
 
     const rows = RUNTIMES.flatMap((runtime) =>
       KINDS.map((kind) => {
@@ -629,6 +706,20 @@ describe("the crewmate's protected sentences (INF-6559 part 4)", () => {
       }
     }
   });
+
+  // INF-12216 part 3: only branch-delivery prompts carry the repair and handoff procedure.
+  it.each(["direct-pr", "queue-pr"] as const)(
+    "protects the new-test handoff for %s",
+    (delivery) => {
+      const prompt = promptFor("pi", { delivery, rigor: "standard" });
+      expect(prompt).toContain(
+        "Make it pass for the work you owe. If it tests work outside your change that is not built yet, take it out of your change and hand the test to the task that builds that work.",
+      );
+      expect(prompt).toContain(
+        "Name its key in your report; if none owns it, use file_followup for the deferred coverage. Record what you left out in the story's Not done. For a test that was there before, follow the project's rules on removal.",
+      );
+    },
+  );
 
   it("keeps a sentence for each intent it protects", () => {
     expect(intentsWithoutSentence(PROTECTED)).toEqual([]);

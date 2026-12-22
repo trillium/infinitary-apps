@@ -22,6 +22,7 @@ it("checks off a step that names a build by its date and time once the computer 
       whyOnlyYou: "Updating that PC needs its password, which the crew does not have.",
       instructions: ["Open Infinitary there and choose Update."],
       criterion: "The shop PC runs the new build.",
+      prerequisites: [],
       completion: {
         kind: "device-version",
         deviceId: "shop-pc",

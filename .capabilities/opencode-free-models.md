@@ -23,3 +23,5 @@ Upstream has no OpenCode free-models backend, no `opencode` session backend and 
 ## For the merge
 
 Keep. No saved-data migration: an ordinary account row, a `training` field in `offered.json` that earlier builds ignore, and two named contract changes. See docs/saved-data-compatibility.md, "OpenCode's free models". When upstream's `Forge` or `Router` changes, carry `projectLicense` and the `openProjects` and `outsideRead` options across; when its `IntegrationsService` changes, carry the `training` option and `Withheld`; when its `TaskBrowsers` or `ComputerBrowsers` change, carry their `training` option, the grant's `trains`, and `SavedSignInGrants.holdTrained` with the `byCaptain` marks it reads.
+
+Whether the first mate's computer takes OpenCode is `homeTakesOpenCode` in src/core/opencode/placedContract.ts, which src/core/helper/sessionHost.ts calls: upstream's size check refuses a change that grows a code file past 1,800 lines, and sessionHost.ts reached it after the merge of upstream's v0.8.20.

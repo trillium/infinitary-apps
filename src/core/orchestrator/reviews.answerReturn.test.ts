@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import type { LiveValidation, ValidationScenario } from "@shared/liveValidation";
 import { describe, expect, it, vi } from "vitest";
 import {
   fakeCrewmate,
@@ -8,12 +9,14 @@ import {
   reviewTurn,
   setup,
   tick,
+  typedReview,
 } from "../../../tests/helpers/crewHarness";
 import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
 import { standingApproval } from "../../../tests/helpers/settleHarness";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { CLOSE_CARD_TOOL, EMIT_CARD_TOOL } from "../pi/cardTool";
 import { bindTool } from "../session/tools";
+import { decideValidation, recordValidation } from "../tasks/liveValidation";
 import type { CrewmateSpec } from "./crewSession";
 import { REVIEW_HANDOFF_NEXT, REVIEW_NEW_HEAD_NEXT } from "./reportWakes";
 
@@ -55,7 +58,15 @@ const HAND_OVER =
   "F1 needs the other repair steered, which only the first mate can do; nothing to commit here.";
 const AGAIN = "Still waiting on the code pass before the live proof; nothing new to commit.";
 
-type Event = "call" | "ask" | "closing" | "checkBack" | "reverdict";
+type Event =
+  | "call"
+  | "ask"
+  | "closing"
+  | "checkBack"
+  | "checkBackAsk"
+  | "newFinding"
+  | "sameFinding";
+type Verdict = Extract<Event, "newFinding" | "sameFinding">;
 
 /** A Careful builder whose open review returned F1 at its committed head. */
 async function reviewedBuilder(options: { card?: boolean; ask?: boolean } = {}) {
@@ -116,25 +127,32 @@ async function reviewedBuilder(options: { card?: boolean; ask?: boolean } = {}) 
   // A fix handoff starts the builder's turn; a later report needs a turn of its own.
   let inTurn = true;
   /** One builder report of the given kind, ending its turn. */
-  const builderReports = async (kind: Exclude<Event, "reverdict">, text: string) => {
+  const builderReports = async (kind: Exclude<Event, Verdict>, text: string) => {
     if (!inTurn) await builderTurn();
     inTurn = false;
     if (kind === "call") await specs[0]?.onReport?.(text);
     if (kind === "ask") await specs[0]?.onReport?.(text, undefined, { needsFirstmate: text });
-    if (kind === "checkBack")
+    if (kind === "checkBack" || kind === "checkBackAsk")
       await specs[0]?.onReport?.(text, undefined, {
         checkBack: { minutes: 20, waitingFor: "the other repair's checks" },
+        ...(kind === "checkBackAsk" ? { needsFirstmate: text } : {}),
       });
     await reportTurn(builder, taskId, text);
     await tick();
   };
-  const reverdict = async () => {
-    await reviewTurn({ tasks, specs }, reviewer, 1, reviewId, "F1 still stands.", {
+  /** The reviewer's findings verdict on a returned answer, starting the builder's fix turn when one goes. */
+  const reverdict = async (findings: (typeof F1 | typeof ASK)[]) => {
+    await reviewTurn({ tasks, specs }, reviewer, 1, reviewId, "The answer leaves a finding.", {
       code: "findings",
-      findings: [F1],
+      findings,
     });
-    inTurn = true;
+    if (findings.some((finding) => finding.action === "auto-fix")) inTurn = true;
   };
+  /** The reviewer's typed review of the same findings, as its report tool takes it. */
+  const recordReview = (findings: (typeof F1 | typeof ASK)[]) =>
+    (specs[1] as CrewmateSpec).onReport?.("The answer leaves a finding.", undefined, {
+      validation: typedReview(tasks, reviewId, { code: "findings", findings }),
+    });
   return {
     ...env,
     repo,
@@ -147,6 +165,7 @@ async function reviewedBuilder(options: { card?: boolean; ask?: boolean } = {}) 
     fixes: () => handoffs(builder, "Auto-fix findings"),
     builderReports,
     reverdict,
+    recordReview,
     job,
     /** The builder's completion card, which puts the merge to the captain. */
     showMergeCard: async () => {
@@ -329,6 +348,43 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
     }
   });
 
+  // #2120: the captain's answer on the reviewer's own card is new to the
+  // review, so a finding already sent at this version may go again as the
+  // fix the captain chose.
+  it("sends a finding already sent at this version again once the captain answered the reviewer's card", async () => {
+    const env = await reviewedBuilder({ card: true });
+    try {
+      const card = env.cardStore.listOpen().find((entry) => entry.taskId === env.reviewId);
+      env.supervisor.cardActions.act(card?.id ?? "", "builder");
+      await tick();
+      await env.builderReports("call", "The captain chose this change; nothing new committed yet.");
+      expect(env.rereads()).toHaveLength(1);
+      const fixes = env.fixes().length;
+      await env.reverdict([F1]);
+      expect(env.fixes()).toHaveLength(fixes + 1);
+      expect(env.fixes().at(-1)).toContain("F1 warning");
+    } finally {
+      env.repo.dispose();
+    }
+  });
+
+  // A Review finding card the captain decides by a reply is settled by its
+  // reviewer, so the reply is the captain's answer to that card.
+  it("sends a finding already sent at this version again once the captain replied under the reviewer's card", async () => {
+    const env = await reviewedBuilder({ card: true });
+    try {
+      const card = env.cardStore.listOpen().find((entry) => entry.taskId === env.reviewId);
+      env.supervisor.cardActions.replyToCard(card?.id ?? "", "Make the change here after all.");
+      await tick();
+      const fixes = env.fixes().length;
+      await env.reverdict([F1]);
+      expect(env.fixes()).toHaveLength(fixes + 1);
+      expect(env.fixes().at(-1)).toContain("F1 warning");
+    } finally {
+      env.repo.dispose();
+    }
+  });
+
   // Rule: after a review returns findings, every builder report made with
   // nothing changed - except a check-back or closing words while its work
   // still moves - is followed by a reviewer turn or by a first-mate wake
@@ -337,51 +393,91 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
   // captain's (the verdict holds an ask-user finding, the reviewer's card
   // or the builder's merge card is up, the captain's merge click came after
   // the verdict, or the builder closed), when none does: the five example
-  // cases above own that exception. Bounded: every sequence of up to three
-  // events over a report call, a needs_firstmate report, closing words and
-  // the reviewer's new findings verdict (only while it reads a returned
-  // answer), each from a fresh review at an unchanged version.
-  const EVENTS: Event[] = ["call", "ask", "closing", "reverdict"];
-  const sequences = (length: number): Event[][] =>
+  // cases above own that exception. And (#2120) at one version, with no
+  // answer of the captain's since, each auto-fix finding id goes to the
+  // builder at most once: a verdict with a new finding id sends its fix,
+  // while one keeping the newest sent id as auto-fix is refused and records
+  // nothing, and its ask-user record then returns nothing until the captain
+  // answers. Bounded: every sequence of up to three events over a report
+  // call, a needs_firstmate report, closing words and the reviewer's
+  // verdict with a new finding or every finding sent so far (only while it
+  // reads a returned answer), and of four over a call and both verdicts,
+  // each from a fresh review at an unchanged version.
+  const EVENTS: Event[] = ["call", "ask", "closing", "newFinding", "sameFinding"];
+  // Four events over a report call and both verdicts reach the same finding
+  // after a new one, so a refusal that reads only the last verdict fails.
+  const FOUR: Event[] = ["call", "newFinding", "sameFinding"];
+  const sequences = (length: number, events = EVENTS): Event[][] =>
     length === 0
       ? [[]]
-      : sequences(length - 1).flatMap((rest) => EVENTS.map((event) => [...rest, event]));
-  const cases = [1, 2, 3]
-    .flatMap((length) => sequences(length))
-    // A reverdict needs the reviewer reading a returned answer: the first
-    // report after each verdict is the one returned.
+      : sequences(length - 1, events).flatMap((rest) => events.map((event) => [...rest, event]));
+  const cases = [...[1, 2, 3].flatMap((length) => sequences(length)), ...sequences(4, FOUR)]
+    // A verdict needs the reviewer reading a returned answer: the first
+    // report after each verdict is the one returned, and none is once the
+    // same finding went to the captain.
     .filter((sequence) => {
       let returned = false;
+      let captain = false;
       for (const event of sequence) {
-        if (event === "reverdict") {
-          if (!returned) return false;
+        if (event === "newFinding" || event === "sameFinding") {
+          if (!returned || captain) return false;
           returned = false;
+          captain = event === "sameFinding";
         } else returned = true;
       }
       return true;
     });
 
-  it(`follows every unchanged report with a reviewer turn or a wake saying none (${cases.length} sequences)`, async () => {
+  it(`follows every unchanged report with a reviewer turn or a wake saying none, and sends each finding once (${cases.length} sequences)`, async () => {
     for (const sequence of cases) {
       const env = await reviewedBuilder();
       try {
         // Whether a report since the last findings verdict already went back.
         let spent = false;
+        // Whether the last verdict put the repeated finding to the captain.
+        let captain = false;
+        // Every auto-fix finding the builder got at this version.
+        const sent = [F1];
         for (const [step, event] of sequence.entries()) {
           const label = `${sequence.join(",")} @${step}`;
-          if (event === "reverdict") {
+          if (event === "newFinding") {
             const fixes = env.fixes().length;
-            await env.reverdict();
+            const fresh = { ...F1, id: `N${step}`, text: `A new finding at step ${step}.` };
+            sent.push(fresh);
+            await env.reverdict([fresh]);
             expect(env.fixes(), label).toHaveLength(fixes + 1);
+            expect(env.fixes().at(-1), label).toContain(`N${step} warning`);
             spent = false;
+            continue;
+          }
+          if (event === "sameFinding") {
+            const fixes = env.fixes().length;
+            const verdicts = env.tasks.get(env.taskId)?.delivery?.liveValidation?.reviews.length;
+            const ids = sent.map((finding) => finding.id);
+            await expect(env.recordReview(sent), label).rejects.toThrow(
+              `${ids.length === 1 ? "Finding" : "Findings"} ${ids.join(", ")} already went to the builder as auto-fix`,
+            );
+            expect(env.tasks.get(env.taskId)?.delivery?.liveValidation?.reviews.length, label).toBe(
+              verdicts,
+            );
+            await env.reverdict(
+              sent.map((finding) => ({ ...finding, action: "ask-user" as const })),
+            );
+            expect(env.fixes(), label).toHaveLength(fixes);
+            captain = true;
             continue;
           }
           const rereads = env.rereads().length;
           const ops = env.ops.length;
-          const text = `${event} ${step}: no new commit for F1.`;
+          const text = `${event} ${step}: no new commit for ${sent.at(-1)?.id}.`;
           await env.builderReports(event, text);
           const woke = env.ops.slice(ops);
-          if (!spent) {
+          if (captain) {
+            expect(env.rereads(), label).toHaveLength(rereads);
+            expect(woke, label).toContainEqual(
+              expect.stringContaining(REVIEW_NEW_HEAD_NEXT.captain),
+            );
+          } else if (!spent) {
             expect(env.rereads(), label).toHaveLength(rereads + 1);
             expect(env.rereads().at(-1), label).toContain(text);
             spent = true;
@@ -395,5 +491,271 @@ describe("a builder's no-commit answer to its review's findings (INF-9867)", () 
         env.repo.dispose();
       }
     }
-  }, 85_000);
+  }, 200_000);
+});
+
+// INF-11907 (INF-11899's approved plan, part a-review-when-ready): on Dec 10
+// a rebuild's reviewer was handed 6 versions while all 17 of the builder's
+// reports named a check-back, and 27 of its 42 rounds read no new code. The
+// served fix rule says a report naming a check-back returns to no reviewer,
+// and an effect's lifecycle records give the reviewer nothing new to read.
+describe("a builder's report while its work still runs returns nothing to its reviewer", () => {
+  /** A new commit on the builder's branch, as its working copy reads it. */
+  async function commit(env: Awaited<ReturnType<typeof reviewedBuilder>>, message: string) {
+    execFileSync("git", [
+      "-C",
+      env.repo.dir,
+      "-c",
+      "user.name=Test",
+      "-c",
+      "user.email=test@localhost",
+      "commit",
+      "--allow-empty",
+      "-m",
+      message,
+    ]);
+    const head = execFileSync("git", ["-C", env.repo.dir, "rev-parse", "HEAD"], {
+      encoding: "utf8",
+    }).trim();
+    vi.mocked(env.workspace.branchHead).mockResolvedValue(head);
+    return head;
+  }
+
+  it("returns no check-back report at a new head, and the next report without one returns the newest head once", async () => {
+    const env = await reviewedBuilder();
+    try {
+      await commit(env, "fix: hand F1 over");
+      await env.builderReports("checkBack", "F1 is fixed; its tests still run.");
+      expect(env.rereads()).toHaveLength(0);
+      const newest = await commit(env, "test: cover the hand-over");
+      await env.builderReports("checkBack", "Covered F1; the tests still run.");
+      expect(env.rereads()).toHaveLength(0);
+
+      await env.builderReports("call", "F1 is fixed and covered at the newest head.");
+      expect(env.rereads()).toHaveLength(1);
+      expect(env.rereads()[0]).toContain(`at ${newest}`);
+      await reportTurn(env.reviewer, env.reviewId, "Read the builder's report.");
+      await env.builderReports("call", "The tests passed; nothing new to commit.");
+      expect(env.rereads()).toHaveLength(1);
+    } finally {
+      env.repo.dispose();
+    }
+  });
+
+  // A held-back report that still wakes the first mate (needs_firstmate
+  // beside its check-back) must not invite a steer of the reviewer: a first
+  // mate steer records no once name, so the version would be read twice.
+  it("tells the first mate a check-back report at a new head is held back, not to steer the reviewer", async () => {
+    const env = await reviewedBuilder();
+    try {
+      await commit(env, "fix: hand F1 over");
+      const ops = env.ops.length;
+      const text = "F1 is fixed; please steer the other repair while my tests run.";
+      await env.builderReports("checkBackAsk", text);
+      expect(env.rereads()).toHaveLength(0);
+      const woke = env.ops.slice(ops).filter((line) => line.includes(text));
+      // The mid-turn relay (`answerReturn`) and the turn's end (`sortReport`).
+      expect(woke).toEqual([
+        expect.stringContaining("Its crewmate's turn goes on after this report"),
+        expect.not.stringContaining("Its crewmate's turn goes on after this report"),
+      ]);
+      for (const line of woke) {
+        expect(line).toContain(REVIEW_NEW_HEAD_NEXT.held);
+        expect(line).not.toContain(REVIEW_NEW_HEAD_NEXT.none);
+      }
+    } finally {
+      env.repo.dispose();
+    }
+  });
+
+  // Rule: after a findings verdict, each version of the builder's goes to
+  // the reviewer at most once, never on a report naming a check-back or a
+  // turn's closing words while its work still moves, and the first report
+  // without either after a new commit hands that commit over; at the
+  // verdict's own version one answer goes, once per verdict. Bounded: every
+  // sequence of up to three events over a new commit, a check-back report,
+  // closing words while a job runs and a plain report, from a fresh
+  // findings verdict.
+  type Step = "commit" | "checkBack" | "closing" | "call";
+  const STEPS: Step[] = ["commit", "checkBack", "closing", "call"];
+  const orders = (length: number): Step[][] =>
+    length === 0
+      ? [[]]
+      : orders(length - 1).flatMap((rest) => STEPS.map((step) => [...rest, step]));
+  const runs = [1, 2, 3].flatMap((length) => orders(length));
+
+  it(`hands each version to the reviewer once and never while its work still runs (${runs.length} sequences)`, async () => {
+    for (const sequence of runs) {
+      const env = await reviewedBuilder();
+      try {
+        let head = env.head;
+        const returned = new Set<string>();
+        for (const [index, step] of sequence.entries()) {
+          const label = `${sequence.join(",")} @${index}`;
+          if (step === "commit") {
+            head = await commit(env, `fix: step ${index}`);
+            continue;
+          }
+          const before = env.rereads().length;
+          const ops = env.ops.length;
+          const text = `${step} ${index}: where F1 stands.`;
+          env.job.running = step === "closing";
+          await env.builderReports(step, text);
+          env.job.running = false;
+          const handed = step === "call" && !returned.has(head);
+          if (handed) {
+            returned.add(head);
+            expect(env.rereads(), label).toHaveLength(before + 1);
+            expect(env.rereads().at(-1), label).toContain(`at ${head}: ${text}`);
+            // The reviewer's turn ends before the next report comes.
+            await reportTurn(env.reviewer, env.reviewId, "Read the builder's report.");
+          } else {
+            expect(env.rereads(), label).toHaveLength(before);
+            // A second report at the verdict's version is its answer spent;
+            // at a version handed over since, the reviewer already has it.
+            if (step === "call")
+              expect(env.ops.slice(ops), label).toContainEqual(
+                expect.stringContaining(
+                  REVIEW_NEW_HEAD_NEXT[head === env.head ? "spent" : "again"],
+                ),
+              );
+          }
+        }
+      } finally {
+        env.repo.dispose();
+      }
+    }
+  }, 240_000);
+
+  // The scenario the effect proves, and one persistent effect it needs.
+  const SCENARIO: ValidationScenario = {
+    id: "held-batch-repair",
+    source: "Repair the held batch",
+    importance: "required",
+    action: "Push the repair set to a temporary branch and read its checks.",
+    expected: "The batch's checks pass with the repair set.",
+    adverse: "A fix left out of the set fails the batch again.",
+    environment: "The project's own checks on a temporary branch.",
+    signal: "Every check on the temporary branch passed.",
+    boundary: "The project's CI",
+  };
+  const effect = (head: string) => ({
+    kind: "effect" as const,
+    id: "temporary-branch",
+    head,
+    scenario: SCENARIO.id,
+    action: "Push the repair set to a temporary branch",
+    destination: "The project's temporary branch",
+    audience: "Project collaborators",
+    visibility: "others" as const,
+    persistent: true,
+    purpose: "Run the batch's checks with the repair set",
+    lastingEffects: "One short-lived branch",
+    cleanup: "Delete the branch after its checks",
+    access: "Project branch write",
+    preChange: false,
+    prerequisitePublication: false,
+  });
+
+  it("returns a new effect request and the captain's yes, and none of the effect's started and succeeded records", async () => {
+    const env = await reviewedBuilder();
+    try {
+      const { tasks, taskId, head } = env;
+      const ctx = { head, deviceId: null, at: Date.now() };
+      // Each record goes through the recorder that keeps the builder's
+      // validation, on top of what the builder's record holds now.
+      const record = (next: (state: LiveValidation | undefined) => LiveValidation) =>
+        seedDelivery(tasks, taskId, {
+          liveValidation: next(tasks.get(taskId)?.delivery?.liveValidation),
+        });
+      // The reviewer's turn on a returned report ends before the next one comes.
+      const read = () => reportTurn(env.reviewer, env.reviewId, "Read the builder's report.");
+      // The answer once per verdict goes first, so each later return is the state's own.
+      await env.builderReports("call", AGAIN);
+      expect(env.rereads()).toHaveLength(1);
+      await read();
+
+      record((state) => {
+        const planned = recordValidation(
+          state,
+          {
+            kind: "plan",
+            previousRevision: state?.scenarioRevision ?? 0,
+            reason: "The repair set is proved on the project's checks.",
+            scenarios: [SCENARIO],
+          },
+          ctx,
+        );
+        return recordValidation(planned, { kind: "request", request: effect(head) }, ctx);
+      });
+      await env.builderReports("call", "Asked to push the repair set to a temporary branch.");
+      expect(env.rereads()).toHaveLength(2);
+      await read();
+
+      // Another reader clears the exact effect, and the captain says yes on its card.
+      record((state) => {
+        const cleared = recordValidation(
+          state,
+          {
+            kind: "review",
+            head,
+            revision: 0,
+            code: "clear",
+            coverage: "complete",
+            coverageReason: "The scenario covers the repair set.",
+            effects: [effect(head).id],
+            omitted: [],
+            verdict: "inconclusive",
+            reason: "The effect is the one the scenario needs.",
+          },
+          {
+            ...ctx,
+            reviewer: "another-reader",
+            assignment: {
+              head,
+              revision: 0,
+              scenarioRevision: state?.scenarioRevision ?? 0,
+              effects: [effect(head).id],
+            },
+          },
+        );
+        const asked = recordValidation(
+          cleared,
+          { kind: "decision", request: effect(head).id, card: "ask", action: "allow" },
+          { ...ctx, decision: { offer: "shown-offer" } },
+        );
+        return decideValidation(asked, {
+          card: "ask",
+          offer: "shown-offer",
+          action: "allow",
+          label: "Allow the temporary branch",
+          head,
+          at: ctx.at,
+        });
+      });
+      await env.builderReports("call", "The captain allowed the temporary branch.");
+      expect(env.rereads()).toHaveLength(3);
+      await read();
+
+      for (const state of ["started", "succeeded"] as const) {
+        record((current) =>
+          recordValidation(
+            current,
+            {
+              kind: "effect-state",
+              request: effect(head).id,
+              state,
+              evidence: `The temporary branch push ${state}.`,
+            },
+            ctx,
+          ),
+        );
+        await env.builderReports("call", `The temporary branch push ${state}.`);
+        expect(env.rereads(), state).toHaveLength(3);
+      }
+      expect(tasks.get(taskId)?.delivery?.liveValidation?.permissions[0]?.state).toBe("succeeded");
+    } finally {
+      env.repo.dispose();
+    }
+  });
 });

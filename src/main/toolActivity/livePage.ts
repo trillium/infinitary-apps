@@ -87,8 +87,8 @@ const PAGE_SCRIPT = `
     chip.dataset.outcome = event.outcome;
     line.append(make("span", "ta-name", event.tool), make("span", "ta-chip", who(event.caller)), chip);
     const meta = make("div", "ta-meta", clock(event.at) + " · " + took(event.durationMs) + (event.pictures > 0 ? " · " + event.pictures + " " + W.pictures : ""));
-    const ran = event.kind === "command" ? event.ran : event.ran + (event.args ? "\\n" + pretty(event.args) : "");
-    now.append(line, meta, block(W.ran, ran, event.kind === "command" ? 0 : event.argsOmitted), block(W.returned, event.returned ? pretty(event.returned) : W.nothing, event.returnedOmitted));
+    const ran = event.ran + (event.args ? "\\n" + pretty(event.args) : "");
+    now.append(line, meta, block(W.ran, ran, event.argsOmitted), block(W.returned, event.returned ? pretty(event.returned) : W.nothing, event.returnedOmitted));
   }
   function drawList(current) {
     list.replaceChildren();

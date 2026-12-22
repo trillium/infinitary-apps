@@ -7,7 +7,7 @@ import type { SettingsStore } from "../storage/settingsStore";
  * The tool-call feed (docs/tool-activity.md): one event for each Infinitary
  * tool call and each command the app runs on this computer, with what ran and
  * what came back, kept in memory for the live page a sidecar display shows.
- * The same shape as beads-bridge's live feed, so one display can show both.
+ * It serves the same routes as beads-bridge's live feed; its events are its own.
  */
 
 /** How many events the feed keeps; the oldest goes first. */
@@ -26,15 +26,21 @@ export type ToolActivityEvent = {
   kind: "tool" | "command";
   /** The tool's name, or the command's program as it was run. */
   tool: string;
-  /** What ran, as one line: the command line as typed, or the tool with its argument names. */
+  /**
+   * What ran, as one line: the command line as typed, or the tool with its
+   * argument names; secrets redacted, cut to `ARGS_SHOWN`.
+   */
   ran: string;
   /** Who called it: a caller id (`firstmate`, `you`, `crew`), a task's key, or a connected program's name. */
   caller: string;
   outcome: "ok" | "error";
   durationMs: number;
-  /** The arguments as JSON, secrets redacted, cut to `ARGS_SHOWN`. */
+  /**
+   * The arguments as JSON, secrets redacted, cut to `ARGS_SHOWN`; empty for a
+   * command typed in a shell, whose arguments are its `ran`.
+   */
   args: string;
-  /** How many characters of the arguments were cut. */
+  /** How many characters of the arguments were cut, from `args` and from `ran`. */
   argsOmitted: number;
   /** What came back, or the error's words, secrets redacted, cut to `RETURNED_SHOWN`. */
   returned: string;
@@ -180,18 +186,20 @@ export function recordToolActivity(call: {
     const at = Date.now();
     const args = cut(asJson(redactDeep(call.args)), ARGS_SHOWN);
     const returned = cut(redactObserveText(call.returned), RETURNED_SHOWN);
+    // A command's line carries its arguments, inline JSON included, up to the channel's whole request.
+    const ran = cut(redactObserveText(call.ran), ARGS_SHOWN);
     seq += 1;
     const event: ToolActivityEvent = {
       seq,
       at,
       kind: call.kind,
       tool: call.tool,
-      ran: redactObserveText(call.ran),
+      ran: ran.text,
       caller: callerName(call.caller),
       outcome: call.ok ? "ok" : "error",
       durationMs: Math.max(0, at - call.started),
       args: args.text,
-      argsOmitted: args.omitted,
+      argsOmitted: args.omitted + ran.omitted,
       returned: returned.text,
       returnedOmitted: returned.omitted,
       pictures: call.pictures ?? 0,
@@ -325,7 +333,6 @@ export async function watchCommand(
       caller,
       started,
       ok: outcome.exitCode === 0,
-      args: command.argv,
       returned:
         outcome.exitCode === 0
           ? outcome.stdout

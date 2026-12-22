@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { PicturedAnswer } from "../connector/screenshotTool";
 import type { BoundTool } from "../session/tools";
 import {
+  ARGS_SHOWN,
   FIRST_MATE_CALLER,
   newestToolActivity,
   PERSON_CALLER,
@@ -158,6 +159,21 @@ describe("a command on the feed", () => {
         returned: "FORK-1031 running Show every tool call\n",
       },
     ]);
+  });
+
+  // docs/tool-activity.md, "What a call keeps": a command's line is its arguments, so it keeps as many.
+  it("keeps at most ARGS_SHOWN characters of a command line and says how many it cut", async () => {
+    const body = "<p>Built the feed and its page.</p>".repeat(100);
+    await watchCommand(
+      { task: "467cd2e9" },
+      { bin: "infinitary-card-axi", argv: ["emit", "--body", body] },
+      async () => ({ exitCode: 0, stdout: "card-1\n" }),
+    );
+    const typed = `infinitary-card-axi emit --body '${body}'`;
+    const [event] = recentToolActivity();
+    expect(event?.ran).toBe(typed.slice(0, ARGS_SHOWN));
+    expect(event?.argsOmitted).toBe(typed.length - ARGS_SHOWN);
+    expect(event?.args).toBe("");
   });
 
   it("shows a failed command with its exit status", async () => {

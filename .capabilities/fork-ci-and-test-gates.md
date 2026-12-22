@@ -19,6 +19,8 @@ The person-word integration test starts its stand-in copies with Node's default 
 
 The release-notes test's fixture sets `GIT_ALLOW_BARE_ADD=1` on the git commands it runs in its scratch repository, so its `git add -A` passes a git guard on the search path that refuses a bare whole-tree add without that variable.
 
+A test's scratch folder takes the start count an app left beside it (`<folder>.start-attempts`) when the run removes the folder.
+
 The phone journeys' checks that something never comes, panels-files' cancelled Show and homes' notification question asked once, hold their 3 seconds on the wall clock and read every half second (`staysAway` in PhoneWaits.swift).
 The rest part's check that a tap on Got it while the reply types leaves the note in place holds its 2 seconds the same way (`phoneStaysUnsatisfied` on the button's absence).
 
@@ -48,6 +50,8 @@ Node 26 refuses `--experimental-transform-types` and exits before running anythi
 
 The release-notes fixture runs git with only `PATH`, `HOME` and its own git settings, so the app's git launcher, finding no `INFINITARY_GIT_DIR`, steps aside to the next git on the search path; on a Mac where that is a guard refusing a bare `git add -A` unless `GIT_ALLOW_BARE_ADD` is set, all 46 cases failed at `Fixture.commit`. Staging only the files a case writes would not do: `pin` commits the files the CLI's `manifest --write` wrote.
 
+A window start counts itself beside its data folder and clears the count once it gets through, so an app a failed journey stopped earlier left the file, and the run's leak check failed the job a second time: at least 14 Linux journey jobs on six branches between 15 and 22 December 2026.
+
 ## Where it lives
 
 .github/workflows/source-journeys.yml, scripts/unit-reach.ts, tests/mac-unit-gates.test.ts
@@ -68,6 +72,8 @@ src/main/personWord.integration.test.ts (`NODE_SOURCE`), tests/helpers/sourceImp
 
 tests/release-notes.test.ts (`Fixture.git`'s environment), release-notes/changes/release-notes-test-bare-add-guard.json
 
+tests/helpers/scratchDirs.ts (`removeAll`), src/main/reset/startAttempts.test.ts, docs/testing.md ("Test temp directories"), release-notes/changes/journeys-remove-start-count.json
+
 ## Checked against upstream
 
 Upstream's source-journeys.yml shares 1 of 7 added lines and unit-reach.ts none; both files changed heavily upstream (7d0baf1fa, 9a9ad14e5).
@@ -86,6 +92,8 @@ Upstream main 9a0b34be08 still starts the person-word stand-in copies with `--ex
 
 Upstream main 012f7b43ac runs the release-notes fixture's git with the same stripped environment and no `GIT_ALLOW_BARE_ADD` (tests/release-notes.test.ts, `Fixture.git`), so it fails the same way under such a guard; the fix can be offered upstream.
 
+Upstream release v0.8.20 (205dcebba) has the same start count and the same scratch cleanup without this removal; the fix can be offered upstream.
+
 Upstream main 529cddca9 has no module-mock refusal: its tests/helpers/pureProject.ts leaves vi.mock alone, and its shared unit project still runs files that call vi.mock, among them three the fork does not have yet: src/core/orchestrator/firstmateAgent.actionAuthority.test.ts, src/core/orchestrator/turnAuthority.bounded.test.ts and tests/note-place-eval.test.ts.
 
 Upstream main bbaf6e999 still names `journeys.yml` and `verify.yml` with `perf` as the latency check's routes, in docs/testing.md and the spec's skip reason; the doc fix can be offered upstream.
@@ -103,6 +111,8 @@ Keep `execArgv: certificateRequest` in vitest.config.ts and tests/helpers/certif
 Keep `--experimental-transform-types` out of `NODE_SOURCE` in src/main/personWord.integration.test.ts through a conflict there: with it, that file fails again under Node 26.
 
 Keep `GIT_ALLOW_BARE_ADD` in the release-notes fixture's git environment through a conflict in tests/release-notes.test.ts: without it, every case fails again on a Mac whose search path holds that guard.
+
+Keep the start count's removal in `removeAll` (tests/helpers/scratchDirs.ts) through a conflict there: without it, a journey stopped early fails the leak check too.
 
 Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's isolatedUnit every upstream test file that calls vi.mock or vi.doMock outside it, those three included; a file the merge misses fails with the refusal's message.
 

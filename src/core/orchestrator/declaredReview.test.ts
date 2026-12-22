@@ -98,6 +98,20 @@ describe("a report that declares its version ready for review", () => {
     expect(b.reviews()).toHaveLength(0);
   });
 
+  it("starts no review while a decision card of the task is open, and wakes the first mate as before", async () => {
+    const b = await builder();
+    const { ladder } = b.h.supervisor as unknown as {
+      ladder: { witnesses(taskId: string, now: number): object };
+    };
+    const real = ladder.witnesses.bind(ladder);
+    vi.spyOn(ladder, "witnesses").mockImplementation((taskId, now) => ({
+      ...real(taskId, now),
+      decisionCardOpen: true,
+    }));
+    await b.report({ readyForReview: true });
+    expect(b.reviews()).toHaveLength(0);
+  });
+
   // The fork's crew-finishes-declared switch, off: the report is sorted as before.
   it("starts no review and wakes the first mate as before when the switch is off", async () => {
     const b = await builder("reviewed", { crewFinishesDeclared: () => false });

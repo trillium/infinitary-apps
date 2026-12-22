@@ -256,6 +256,26 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
     expect(at.tasks.get(at.taskId)?.delivery?.cardRefusal).toBeUndefined();
   });
 
+  it("keeps the call that stopped on running checks for its version and words, and lets a shown card clear it", async () => {
+    const at = await ready("pending");
+    const answer = await at.call({ id: "merge-meter", asksFirst: "Say before merging" });
+    expect(answer).toContain("the app shows the merge card itself when the checks pass");
+    expect(at.tasks.get(at.taskId)?.delivery?.standingMerge).toMatchObject({
+      head: HEAD,
+      revision: 1,
+      request: { id: "merge-meter", asksFirst: "Say before merging" },
+    });
+    at.setChecks("green");
+    await at.call({ id: "merge-meter" });
+    expect(at.tasks.get(at.taskId)?.delivery?.standingMerge).toBeUndefined();
+  });
+
+  it("keeps no standing call when the checks failed", async () => {
+    const at = await ready("red");
+    await at.call({ id: "merge-meter" });
+    expect(at.tasks.get(at.taskId)?.delivery?.standingMerge).toBeUndefined();
+  });
+
   // INF-3824's review: only registered checks still running wake the
   // crewmate; failed checks and an empty reading are the crewmate's, with
   // the card refusal's whole guidance, recorded as emit_card records it.

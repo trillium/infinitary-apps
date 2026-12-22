@@ -7,6 +7,7 @@ import { routineRepairReviewDeferred } from "./carefulRepair";
 import { ciFactOf } from "./ciFact";
 import type { CrewCore } from "./crewCore";
 import type { RelayWoken, TaskRuntime } from "./crewRuntime";
+import { startDeclaredReview } from "./declaredReview";
 import { type IdleRule, type ReportSortRule, sortReport, workStillRuns } from "./reportSort";
 import { type ReviewReturn, wakeBuiltOn } from "./reportWakes";
 import { earlierPassOf } from "./reviewCarry";
@@ -97,8 +98,21 @@ export class ReportSorting {
     // reviewer read 6 versions while every builder report named a
     // check-back, and 27 of its 42 rounds read no new code.
     const runs = this.noteWorkRuns(task, declared, turn.closingText === true);
+    // A report declaring its version ready starts the review itself; that
+    // review's brief already carries the report, so nothing is returned to it.
+    const started = await startDeclaredReview(this.core, task, declared, runs);
     const open = builder !== undefined && this.core.openReviewOf(builder.id) !== undefined;
-    const hands = open && !runs;
+    const hands = open && !runs && !started;
+    if (
+      started &&
+      !declared?.needsFirstmate &&
+      !declared?.responses?.length &&
+      !declared?.files?.length &&
+      !declared?.result &&
+      turn.filed.length === 0 &&
+      turn.withdrawn.length === 0
+    )
+      return;
     if (builder && open && !hands) {
       const held = this.core.reviews.answerReturn(builder, false);
       if (held === "held" || held === "backlog") returned = held;

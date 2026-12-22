@@ -419,6 +419,12 @@ export function reportToolFor(mode?: AppToolWordsMode) {
             "Relay captain-approved builds by reply, merges, discards, stronger models or unrelated work (exact words/spec), or unrunnable checks/other-computer work (computer, need, destination). Wakes the first mate even with a card or wait; authorizes nothing. Requested answers use responses, not progress or news.",
         }),
       ),
+      ready_for_review: Type.Optional(
+        Type.Boolean({
+          description:
+            "True when your committed version is ready for its independent review and you name no stop, wait, check_back or open question: the app starts the review as the captain's Review carefully does, and the first mate is not woken for it. Without it the first mate is woken as before.",
+        }),
+      ),
       captain_words_from: Type.Optional(
         Type.String({
           description:
@@ -512,6 +518,7 @@ export function reportToolFor(mode?: AppToolWordsMode) {
               ...(params.needs_firstmate !== undefined
                 ? { needsFirstmate: params.needs_firstmate }
                 : {}),
+              ...(params.ready_for_review ? { readyForReview: true as const } : {}),
               ...(params.captain_words_from !== undefined
                 ? { captainWordsFrom: params.captain_words_from }
                 : {}),

@@ -18,8 +18,9 @@ export type CommittedVersion = { head: string; at: number };
  * Careful work committed with no review open (INF-7116 fix 3): the task's
  * rigor is Careful, its branch held commits of its own at the version its
  * last report read, no passed review covers that version and no review of
- * the task is open. The host starts no Careful review by itself, so only
- * the first mate can start one; this is the typed fact that wakes it. A
+ * the task is open. The host starts a review itself only for a report
+ * declaring `ready_for_review` (`declaredReview.ts`); for any other the first
+ * mate starts it, and this is the typed fact that wakes it. A
  * review task reads a change and owes no review of its own.
  *
  * A review started or a verdict recorded since that read judges a later

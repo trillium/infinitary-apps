@@ -71,7 +71,8 @@ function supplierWords(supplier: MergeCardSupplier): string {
     case "captain":
       return "the captain: report it as a blocker";
     case "checks":
-      return `the checks: end your turn; the app wakes you when they finish, then call ${appTool("show_merge_card")} again`;
+      // i18n-exempt: served to the crewmate in show_merge_card's answer
+      return `the checks: end your turn. This call stands for this version, story and asks_first: the app shows the merge card itself when the checks pass, and wakes you as before, to call ${appTool("show_merge_card")} again, if a check fails, you commit again, the story changes or a new message arrives`;
     case "app":
       return "the app could not finish its own step; do what its words say, or report them as a blocker";
   }

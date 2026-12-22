@@ -173,6 +173,12 @@ export type CheckWatcherHost = {
    */
   runKept?(taskId: string): void;
   /**
+   * The task's standing show_merge_card call (`standingMergeCard.ts`): with
+   * every check passed the app finishes it in place of the crewmate's wake;
+   * any other outcome drops it and the wake goes as before. Absent = none.
+   */
+  standing?: { finish(taskId: string): Promise<boolean>; drop(taskId: string): void };
+  /**
    * The task's change is its own pushed branch with no pull request, in a
    * project that merges in batches of its own (INF-6241): the watch reads it
    * after a turn, when a run watch starts and while its merge card waits on
@@ -500,15 +506,7 @@ export class CheckWatcher {
     // to merge or repair (INF-4161): the notice stays as it is, and the
     // crewmate's check_change reads the merge.
     if (!kept || record?.delivery?.ci === "merged") return facts;
-    const passed =
-      (facts.outcome === "finished" || facts.outcome === "observed") &&
-      (facts.checks ?? []).every(
-        (check) =>
-          check.state !== "pending" &&
-          check.manual !== true &&
-          !isRedCheckState(check.state as Parameters<typeof isRedCheckState>[0]),
-      );
-    if (passed) return undefined;
+    if (settledPassed(facts)) return undefined;
     const red = (facts.checks ?? []).filter((check) =>
       isRedCheckState(check.state as Parameters<typeof isRedCheckState>[0]),
     );
@@ -537,10 +535,34 @@ export class CheckWatcher {
     const facts =
       given.facts?.kind === "checks-settled" ? this.withApproval(taskId, given.facts) : given.facts;
     if (!facts) {
+      this.host.standing?.drop(taskId);
       this.forwardedObservation(taskId, id);
       this.host.runKept?.(taskId);
       return;
     }
+    const standing = this.host.standing;
+    if (standing && facts.kind === "checks-settled") {
+      if (!settledPassed(facts)) standing.drop(taskId);
+      else {
+        void standing
+          .finish(taskId)
+          .catch(() => false)
+          .then((finished) => {
+            if (finished) this.forwardedObservation(taskId, id);
+            else this.deliverObservation(taskId, given, facts, id);
+          });
+        return;
+      }
+    }
+    this.deliverObservation(taskId, given, facts, id);
+  }
+
+  private deliverObservation(
+    taskId: string,
+    given: TypedWake,
+    facts: WakeFacts,
+    id: string | undefined,
+  ): void {
     const wake = { ...given, facts };
     const current = this.host.tasks.get(taskId)?.delivery?.ciObservation;
     if (id && current?.id === id && wake.once && current.notice !== wake.once)
@@ -752,6 +774,19 @@ export class CheckWatcher {
   private watchOf(taskId: string): CiWatch | undefined {
     return this.host.tasks.get(taskId)?.delivery?.ciWatch;
   }
+}
+
+/** Every check of a settled reading passed: none pending, waiting on a person or red. */
+function settledPassed(facts: SettledWakeFacts): boolean {
+  return (
+    (facts.outcome === "finished" || facts.outcome === "observed") &&
+    (facts.checks ?? []).every(
+      (check) =>
+        check.state !== "pending" &&
+        check.manual !== true &&
+        !isRedCheckState(check.state as Parameters<typeof isRedCheckState>[0]),
+    )
+  );
 }
 
 /** A check the reading saw running or queued, not one waiting for a person to start it. */

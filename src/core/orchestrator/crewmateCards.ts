@@ -94,6 +94,7 @@ import type { MergeBehind } from "./settleCardFacts";
 import type { SettleOwners } from "./settleOwners";
 import { contributionStatusLine, pendingMergeLine } from "./settleWords";
 import { seenBefore, sinceSeenNotice, sinceSeenSection } from "./sinceSeen";
+import { dropStanding, keepStanding } from "./standingMergeCard";
 import { stepsMomentUnsaidWake } from "./startWakes";
 import {
   refuseValidationBinding,
@@ -318,9 +319,16 @@ export class CrewmateCards {
     task: TaskRuntime,
     walk: MergeCardWalk,
     request: MergeCardRequest,
+    /** Set when the card went up: how the app's own finish of a standing call learns it. */
+    outcome?: { shown: boolean },
   ): Promise<string> {
+    // A new call replaces any standing one; it is kept again only if this call stops on running checks.
+    dropStanding(this.options.tasks, task.id);
     if (walk.stop || !walk.ready) return mergeCardAnswer(walk);
     const { did } = walk;
+    const ready = walk.ready;
+    const standOn = () =>
+      keepStanding(this.options.tasks, task.id, ready, request, this.options.now?.() ?? Date.now());
     const stop = (
       step: "checks" | "waits" | "card",
       missing: string,
@@ -331,7 +339,10 @@ export class CrewmateCards {
     // review gate are the crewmate's, with the refusal's whole guidance,
     // recorded as emit_card records it.
     const checksStop = (refused: CardRefusedError, title: string) => {
-      if (refused.running) return stop("checks", refused.why, "checks");
+      if (refused.running) {
+        standOn();
+        return stop("checks", refused.why, "checks");
+      }
       this.recordCardRefusal(task, { title, ...cardRefusalOf(refused) });
       return stop("checks", refused.message, "crewmate");
     };
@@ -395,8 +406,10 @@ export class CrewmateCards {
       if (waiting) {
         try {
           const reading = await pendingCiGate(this.checksDeps, task.id, id, mergeOf([merge]));
-          if (reading === "running")
+          if (reading === "running") {
+            standOn();
             return stop("checks", "The pull request's checks are still running.", "checks");
+          }
         } catch (caught) {
           if (caught instanceof CardRefusedError && caught.reason === "checks")
             return checksStop(caught, walk.ready.title);
@@ -419,6 +432,7 @@ export class CrewmateCards {
         ...(request.sinceSeen?.trim() ? { sinceSeen: request.sinceSeen.trim() } : {}),
       });
       const said = ownCardShown(shown);
+      if (outcome) outcome.shown = true;
       return mergeCardAnswer(
         walk,
         `Showed the merge card from story revision ${walk.ready.revision}${said ? ` (${said})` : ""}.`,

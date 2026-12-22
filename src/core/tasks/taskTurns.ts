@@ -56,6 +56,13 @@ export type ReportDeclaration = {
   wait?: { reason: string; cardId?: string };
   finished?: boolean;
   needsFirstmate?: string;
+  /**
+   * The builder declares its committed version ready for the independent
+   * review (`ready_for_review`): the app starts it the way Review carefully
+   * does, unless the report names a stop, a wait, a check-back or other work
+   * (`orchestrator/declaredReview.ts`).
+   */
+  readyForReview?: true;
   /** The whole words of each ask whose delivered copy here was cut, kept on the report's event. */
   whole?: WholeAsks;
   /**

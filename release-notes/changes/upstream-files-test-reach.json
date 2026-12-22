@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "upstream-files-test-reach",
+      "reason": "Names another upstream file in the fork's size-check test so the unit-reach test passes again; it changes only a test."
+    }
+  ]
+}

@@ -36,3 +36,5 @@ Upstream main a46cd095e's scripts/file-sizes.ts has no exemption and no list of 
 The next merge conflicts in scripts/file-sizes.ts's main block, where upstream changed the same four calls to `treeSizes(root)`: keep upstream's call inside the fork's `forkOwnedSizes(root, ...)`, with `OVER_CEILING` as the third argument for the ceiling reading only, and keep the `forkOwnedSizes` import and its comment.
 
 The merge helper rewrites the list against the merge's upstream side; the merge then records the same commit in upstream-sync.md, and `tests/upstream-files.test.ts` fails until both name it.
+
+Keep `tests/upstream-files.test.ts`'s second upstream example off `src/core/services.ts`: each path the test names makes it a literal-path reader of that path, and upstream's `tests/unit-reach.test.ts` expects every reader of services.ts to be reached from the owners split out of it.

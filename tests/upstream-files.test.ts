@@ -27,7 +27,10 @@ import {
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const list = readUpstreamFiles(ROOT);
 const UPSTREAM = "scripts/file-sizes.ts";
-const UPSTREAM_TOO = "src/core/services.ts";
+// Each path named here makes this file a literal-path reader of it (scripts/unit-reach.ts), and
+// tests/unit-reach.test.ts expects every reader of src/core/services.ts to be reached from the
+// owners split out of it, so the second upstream file is one whose readers no reach case gathers.
+const UPSTREAM_TOO = "src/renderer/src/plugins/frames/frameController.ts";
 const FORK = "scripts/upstream-files.ts";
 const FORK_TOO = "scripts/english-only.ts";
 const ADDED = "scripts/size-check-new-fork-file.ts";

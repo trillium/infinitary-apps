@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "cursorless-panel-shared-words",
+      "reason": "The Cursorless panel reuses the cheatsheet card's words and one hat-key filter instead of its own copies; the panel's search hint now reads Find, and nothing else a person sees changes."
+    }
+  ]
+}

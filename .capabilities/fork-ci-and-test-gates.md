@@ -44,6 +44,8 @@ main.yml's `alpha` job runs only in the `infinitary-labs` owner (`github.reposit
 
 The tall step diagram test installs Chromium's headless shell and WebKit into Playwright's cache before launching them, where they are missing, with the project's own Playwright and without its cleanup of other copies' browsers, and closes only a browser it launched.
 
+The phone's catch-up check counts the board and card changes when the catch-up shows, at the call that hands the panels its replay, and checks that the one change already shows every board update and card from while away (`PhoneCatchUpTests`).
+
 ## Why
 
 The fork's CI failed on these without them.
@@ -56,6 +58,8 @@ The rest part's 2-second check passed the same way, by running out a load-clock 
 In phone run 48783585962 backboardd logged the app's new deferring rules, routing keyboard focus to the recreated context, 0.67 seconds before that context registered, so a wait begun in between still answered from the former context.
 
 A module mock in the shared projects applied or leaked depending on which file its worker ran first: `shellHome.windowRuns.test.ts` beside `shell.localWindow.test.ts` failed in both orders on the fork's main, and 29 other shared files mocked modules too.
+
+On a loaded phone runner a board update the computer sent for the away cards after `away-traffic` answered reached the phone live right after the catch-up, before the check's 25 ms poll saw it, so the check counted two board changes (phone run 49344695598, on the iPhone and the iPad). A Mac copy of the check against a test home whose event loop was busy 30 ms of every 40 counted two in 6 of 10 rounds the old way and one in all 10 at the catch-up.
 
 The latency check's doc named a `journeys.yml` request with `perf` on as a way to grade it, but that request's Mac job runs on GitHub's `macos-15`: on untouched main 4df0843cc, run 50460322156's trace read a three-core VirtualMac2,1 with its graphics disabled and `--disable-gpu`, and the check missed five of its bar's measures there, among them 15 stalls of 50 ms or more against under one, a key's round trip p95 257 ms against 17, core cost max 65 ms against 5, so anyone sent to that request got a run they could not pass. The fork has no Mac runner that draws on its own graphics card, and lowering the bar would weaken the check.
 
@@ -100,6 +104,8 @@ vitest.config.ts (isolatedUnit, the pure project's exclude), tests/helpers/pureP
 tests/helpers/certificateRequest.cnf, vitest.config.ts (`certificateRequest` and `execArgv`), docs/test-cohorts.md, release-notes/changes/test-workers-certificate-request-list.json
 
 docs/testing.md ("The latency check"), tests/e2e/latency.check.spec.ts (its skip reason), release-notes/changes/latency-check-graded-by-hand.json
+
+ios/Infinitary/InfinitaryTests/PhoneCatchUpTests.swift, docs/ios.md, release-notes/changes/phone-catch-up-check-counts-at-catch-up.json
 
 src/main/personWord.integration.test.ts (`NODE_SOURCE`), tests/helpers/sourceImports.preload.mjs, release-notes/changes/person-word-test-node-26.json
 

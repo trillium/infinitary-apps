@@ -15,7 +15,7 @@ A reviewed fix for a live freeze sat unmerged for days with no quick way onto th
 
 ## Where it lives
 
-scripts/app-hotfix.sh, docs/rebuild.md ("The hotfix lane"), tests/app-hotfix.test.ts, AGENTS.md (one pointer line).
+scripts/app-hotfix.sh, docs/rebuild.md ("The hotfix lane"), tests/app-hotfix.test.ts, AGENTS.md (one pointer line, shared with scripts/app-switch.sh and kept to one sentence so the file stays under its 1,200-word line).
 
 ## Checked against upstream
 

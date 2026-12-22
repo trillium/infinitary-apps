@@ -22,6 +22,7 @@ import { useOverflowTitle } from "../design/core/overflowTitle";
 import { useWholeWords } from "../design/core/wholeWords";
 import { SpokenMark } from "../design/voice/CallControls";
 import { useConversationReads } from "./conversationVisit";
+import { changesOff } from "../devices/viewWords";
 import { useCommandKeys } from "./keyHints";
 import {
   fadeKey,
@@ -175,11 +176,13 @@ const REVERT_GLYPH = (
  * label and any key drawn on rest or focus. Its press is its own, never the
  * round's, so it opens no conversation.
  */
-function RevertControl({ onRevert }: { onRevert: () => void }) {
-  const keys = useCommandKeys("message.take-back");
+function RevertControl({ onRevert, older }: { onRevert: () => void; older: boolean }) {
+  // The take-back key names the newest message only.
+  const newestKeys = useCommandKeys("message.take-back");
+  const keys: Partial<typeof newestKeys> = older ? {} : newestKeys;
   return (
     <IconButton
-      label={m.shellLastTurnRevert()}
+      label={older ? m.shellLastTurnRevertWaiting() : m.shellLastTurnRevert()}
       keys={keys.keys}
       aria-keyshortcuts={keys["aria-keyshortcuts"]}
       size={20}
@@ -630,7 +633,9 @@ export function LastTurnRound({
             {...(act && opens ? { opens } : {})}
           />
         ) : null}
-        {onRevert && !act && !older && !leaving ? <RevertControl onRevert={onRevert} /> : null}
+        {onRevert && !act && (!older || round.reply?.waiting) && !leaving ? (
+          <RevertControl onRevert={onRevert} older={Boolean(older)} />
+        ) : null}
         {round.takenBack ? (
           <span className="reverted" data-last-turn-reverted="">
             {m.shellLastTurnReverted()}
@@ -835,6 +840,7 @@ export function LastTurn() {
   const busy = useShellStore((s) => s.firstmateBusy);
   const view = useShellStore((s) => s.view);
   const takeBackLast = useShellStore((s) => s.takeBackLast);
+  const takeBack = useShellStore((s) => s.takeBack);
   const thisMac = useShellStore((s) => s.thisMac);
   const focus = conversationFocus(useProjectFocus());
   const cardUp = useCardUp();
@@ -1021,13 +1027,26 @@ export function LastTurn() {
           <StripRoundView shown={outgoing} busy={false} leaving />
         </div>
       )}
-      {rounds.map((shown) =>
-        shown.older && hidden && !spokenNow(shown.strip) ? null : (
+      {rounds.map((shown) => {
+        if (shown.older && hidden && !spokenNow(shown.strip)) return null;
+        const { strip } = shown;
+        // A message waiting on a condense keeps its revert, however old it is.
+        const waiting =
+          strip.kind === "message" && !strip.round.takenBack && !changesOff(thisMac)
+            ? strip.round.reply?.waiting
+            : undefined;
+        const revert =
+          revertAsk && "round" in strip && strip.round?.askId === revertAsk
+            ? () => void takeBackLast()
+            : waiting
+              ? () => void takeBack(waiting)
+              : undefined;
+        return (
           <div
-            key={shown.strip.key}
-            data-round={shown.strip.key}
+            key={strip.key}
+            data-round={strip.key}
             // A row that stood here already, as a turn's card answer did, does not rise again.
-            data-kept={tops.current.has(shown.strip.key) ? "" : undefined}
+            data-kept={tops.current.has(strip.key) ? "" : undefined}
             className="slot"
           >
             <StripRoundView
@@ -1036,13 +1055,11 @@ export function LastTurn() {
               fading={shown.older && fading && !spokenNow(shown.strip)}
               dissolving={turnsLeaving && shown.strip.kind === "turn" && shown.strip.round === null}
               announce={!shown.older && spoken.current === announcement}
-              {...(revertAsk && "round" in shown.strip && shown.strip.round?.askId === revertAsk
-                ? { onRevert: () => void takeBackLast() }
-                : {})}
+              {...(revert ? { onRevert: revert } : {})}
             />
           </div>
-        ),
-      )}
+        );
+      })}
     </div>
   );
 }

@@ -155,6 +155,8 @@ export type ComposerSlice = {
   interruptFirstmate: () => Promise<void>;
   /** Puts a message an interrupt set aside back to the first mate. */
   tryAgain: (askId: string) => Promise<void>;
+  /** Takes back the message `askId`; the core refuses one it may no longer take. */
+  takeBack: (askId: string) => Promise<void>;
   /**
    * Puts words at the head of the Firstmate input and focuses it right after
    * them, for the captain to finish; what was already typed stays after them,
@@ -422,15 +424,17 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
       return true;
     },
     takeBackLast: async () => {
-      const s = get();
-      const newest = revertible(s.lastTurn, Date.now());
-      if (!newest || changesOff(s.thisMac)) return;
-      const result = await window.infinitary.conversation.takeBack(newest.askId).catch(() => null);
+      const newest = revertible(get().lastTurn, Date.now());
+      if (newest) await get().takeBack(newest.askId);
+    },
+    takeBack: async (askId) => {
+      if (changesOff(get().thisMac)) return;
+      const result = await window.infinitary.conversation.takeBack(askId).catch(() => null);
       // A refusal for a message already taken back still draws it so.
       if (!result || (result.outcome === "refused" && result.reason !== "taken-back")) return;
       set((now) => ({
-        lastTurn: markedTakenBack(now.lastTurn, newest.askId),
-        ...(now.replacing === newest.askId ? { replacing: null } : {}),
+        lastTurn: markedTakenBack(now.lastTurn, askId),
+        ...(now.replacing === askId ? { replacing: null } : {}),
       }));
     },
     interruptFirstmate: async () => {

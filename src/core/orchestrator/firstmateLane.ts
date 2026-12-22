@@ -11,6 +11,7 @@ import type { FirstmateContext } from "./firstmateContext";
 import type { FirstmatePictures } from "./firstmatePictures";
 import type { FirstmateSeat } from "./firstmateSeat";
 import type { FirstmateTurn } from "./firstmateTurn";
+import type { FoldHold } from "./foldHold";
 import {
   laneDue,
   mayWait,
@@ -72,6 +73,7 @@ export type FirstmateLaneHost = {
   delivery: AnswerDeliveryCheck;
   takeBacks: TakeBacks;
   pictures: FirstmatePictures;
+  hold: FoldHold;
   announceLimitCut(): void;
   /** The captain stopped the conversation opening for these rows: its messages wait for Try again. */
   openingStopped(rows: readonly number[]): void;
@@ -188,8 +190,9 @@ export class FirstmateLane {
    * `createdAt` and the clock, so a stranded row from a past session (long
    * aged) drains at once and a replay's frozen clock coalesces identically.
    */
+  // A condense holds the lane: what waits goes in together when it ends.
   async drainInbox(): Promise<void> {
-    if (this.host.disposed() || this.host.running()) return;
+    if (this.host.disposed() || this.host.running() || this.host.hold.holding) return;
     const now = this.host.now();
     const rows = this.host.options.inbox.pending(FIRSTMATE_RECIPIENT, now, { limit: -1 });
     if (rows.length === 0) return;
@@ -244,6 +247,7 @@ export class FirstmateLane {
     const admitted = await this.host.seat.admitTurn(session);
     if (!admitted) stopped();
     if (this.host.disposed() || !admitted || admitted.isStreaming() || this.host.running()) return;
+    if (this.host.hold.holding) return;
     this.host.seat.serveInstructionsAt(admitted);
     this.host.announceLimitCut();
     // Admission, the instructions served or a cut turn may have queued a
@@ -340,6 +344,11 @@ export class FirstmateLane {
     this.serveSources(batch);
     this.host.delivery.adopt(batch);
     this.host.takeBacks.serving(batch);
+    this.host.hold.sent(
+      batch.flatMap((row) =>
+        row.facts?.kind === "captain-turn" && row.facts.askId ? [row.facts.askId] : [],
+      ),
+    );
     this.host.turn.aboutCardId = aboutCardId;
     this.host.turn.servedPlace = captainPlace;
     void this.host.runTurn(

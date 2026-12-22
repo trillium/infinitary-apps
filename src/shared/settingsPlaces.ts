@@ -496,6 +496,12 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsCommunityX,
     words: m.settingsPlaceWordsCommunityX,
   },
+  {
+    section: "general",
+    item: "hold-during-condense",
+    title: m.settingsGeneralHoldDuringCondense,
+    drawnOn: "home",
+  },
 ];
 
 /** The place a section and row name, if the list holds it. */

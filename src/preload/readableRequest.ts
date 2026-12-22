@@ -317,6 +317,10 @@ export const REQUEST_COPY = {
     fallback: "Could not save the type at the cursor setting. Please try again.",
     prefix: "Could not save the type at the cursor setting: ",
   },
+  "inf:settings:hold-during-condense:set": {
+    fallback: "Could not save the condense hold setting. Please try again.",
+    prefix: "Could not save the condense hold setting: ",
+  },
   "inf:settings:notifications:set": {
     fallback: "Could not save notifications. Please try again.",
     prefix: "Could not save notifications: ",

@@ -280,6 +280,7 @@ Each input the first mate is served opens with one context, and a context carrie
   Two inputs built before either was read are applied in the order they were read.
 - **A new conversation starts complete.**
   A fold of the conversation, a restart and a new session each reset the view, so the next context is complete again.
+  Only that one is complete: an input built after it went out, while the same turn runs, carries only what changed since it, since a session reads its inputs in the order they went, and once the turn ends with it unread the next input is complete again.
   An input sent before the reset and read after that complete context still counts, in read order, so a stale fact it puts back goes again in the next input.
 - **The saved sections.**
   `project_scopes`, `repos` (by repo id), `crew` (by task id), `computers`, `computer_versions`, `backlog`, `firstmate_tasks` (by task id), `open_cards` (by card id), `open_asks_note`, `open_asks` (by ask id), `introduction`, `schedules` (by id), `recent_fleet_outcomes`, `directions`, `saved_knowledge`, `surfaces`, `integrations`, `models_by_intelligence_bucket`, `quota`, `captain_time_zone`, `captain_language` and `self_source`.

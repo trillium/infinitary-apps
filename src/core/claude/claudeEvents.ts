@@ -258,6 +258,18 @@ export function fmEventsFromClaudeMessage(
 export const STOPPED_EARLY_TEXT = "The turn stopped before it finished.";
 
 /**
+ * The `terminal_reason`s Claude Code's own loop classes as the context limit:
+ * a prompt the API refused as too long, the client's blocking limit, and its
+ * autocompact thrash stop (`rapid_refill_breaker`, three summaries in a row
+ * that refilled within three turns), which reaches no prompt the API refused.
+ */
+const CONTEXT_LIMIT_REASONS: ReadonlySet<string> = new Set([
+  "prompt_too_long",
+  "blocking_limit",
+  "rapid_refill_breaker",
+]);
+
+/**
  * Classify a result with the turn's typed signals, then clear them for the
  * next turn. The words are the session's own: an API error's result text,
  * else the `errors` an `error_*` result lists.
@@ -299,7 +311,12 @@ function turnFailure(
   if (outcome.kind === "cut-off") return { error, cutOff: outcome.cutOff };
   if (outcome.loginMissing) return { error, loginMissing: true };
   if (message.api_error_status === 429) return { error, limitRefused: true };
-  if (message.terminal_reason === "prompt_too_long") return { error, contextOverflow: true };
+  if (
+    typeof message.terminal_reason === "string" &&
+    CONTEXT_LIMIT_REASONS.has(message.terminal_reason)
+  ) {
+    return { error, contextOverflow: true };
+  }
   if (outputCapped) return { error, outputCapped: true };
   return refused ? { error, refused } : { error };
 }

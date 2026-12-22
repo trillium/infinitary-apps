@@ -176,6 +176,29 @@ describe("a computer signed out of one of its own subscriptions", () => {
   });
 });
 
+// FORK-1159: the first mate's Activity line for the model's context limit
+// asked the captain to try again, which the app already does; a limit the
+// session typed reads so even in words no rule names (Gemini's here).
+describe("the first mate's turn that reached the context limit", () => {
+  it("says the app tries again on its own, from the session's typed mark too", () => {
+    const line = {
+      kind: "danger",
+      text: "First mate · problem: the conversation grew too long for the model - the app tries again on its own",
+    };
+    expect(
+      english(
+        feedLineFrom({
+          type: "turn_failed",
+          taskId: FIRSTMATE_SESSION_ID,
+          error:
+            "The input token count (1196265) exceeds the maximum number of tokens allowed (1048575)",
+          contextOverflow: true,
+        }),
+      ),
+    ).toEqual(line);
+  });
+});
+
 // Intent: Activity is read again exactly when an event writes or rewrites
 // one of its lines, or withdraws a run's line (docs/orchestrator-contract.md,
 // "Settled runs"). `changesFeed` answers that without wording a line, so the

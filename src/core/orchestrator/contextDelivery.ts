@@ -12,7 +12,10 @@ import { createHash } from "node:crypto";
  * steer or a failed turn sends its changes again. Each read applies its
  * own changes in read order, which is how the model read them; a fold,
  * a new session or anything else that leaves the view uncertain resets it,
- * and the next input is complete again.
+ * and the next input is complete again. Only one: an input built after
+ * that complete one went out, while the same turn runs, carries only what
+ * changed since it, since a session reads its inputs in the order they
+ * went (FORK-1089: two complete copies in one request after a summary).
  */
 
 /** One section of a context: rows by a stable id, or one value. */
@@ -34,7 +37,14 @@ type Change =
   | { kind: "rows"; set: Map<string, string>; removed: string[] }
   | { kind: "whole"; set?: string; removed?: true };
 
-type Offer = { complete: boolean; view: View; changes: Map<string, Change>; onRead?: () => void };
+type Offer = {
+  complete: boolean;
+  view: View;
+  changes: Map<string, Change>;
+  /** The reset it was built after: its view is the model's once read, unless another reset came. */
+  generation: number;
+  onRead?: () => void;
+};
 
 /** The newest offers kept for a read witness; older inputs were never read. */
 const OFFERS_KEPT = 32;
@@ -48,11 +58,18 @@ export const DELIVERY_CHANGES = "changes";
 export class ContextDelivery {
   /** The model's view, undefined when the next input must be complete. */
   private view: View | undefined;
+  /**
+   * While no view is witnessed: the view the inputs sent since the last
+   * reset give the model once read, the first of them complete. An input
+   * built meanwhile is rendered against it, so it carries only its changes.
+   */
+  private sent: View | undefined;
+  private generation = 0;
   private offers = new Map<string, Offer>();
   private expected = new Map<string, Offer[]>();
 
   get completeNext(): boolean {
-    return this.view === undefined;
+    return (this.view ?? this.sent) === undefined;
   }
 
   /**
@@ -62,19 +79,32 @@ export class ContextDelivery {
    */
   reset(): void {
     this.view = undefined;
+    this.sent = undefined;
+    this.generation += 1;
   }
 
   /**
-   * The sections to serve: every one when the view is unknown, else the
-   * changes. Pure until `offer` names the body it went out in.
+   * The turn that sent the inputs ended: one it did not read may never be
+   * read (a held steer is taken back, a failed turn's words go again), so
+   * an input built from now on rests only on a witnessed read.
+   */
+  turnEnded(): void {
+    this.sent = undefined;
+  }
+
+  /**
+   * The sections to serve: every one when the view is unknown and no
+   * complete input is out unread, else the changes since the view, or since
+   * that input. Pure until `offer` names the body it went out in.
    */
   render(sections: Record<string, ContextSection>): {
     payload: Record<string, unknown>;
     complete: boolean;
     offer: Omit<Offer, "onRead">;
   } {
-    const complete = this.view === undefined;
-    const before = this.view ?? new Map();
+    const base = this.view ?? this.sent;
+    const complete = base === undefined;
+    const before = base ?? new Map();
     const payload: Record<string, unknown> = {};
     const removedSections: string[] = [];
     const view: View = new Map();
@@ -137,7 +167,11 @@ export class ContextDelivery {
       }
     }
     if (removedSections.length > 0) payload.removed_sections = removedSections;
-    return { payload, complete, offer: { complete, view, changes } };
+    return {
+      payload,
+      complete,
+      offer: { complete, view, changes, generation: this.generation },
+    };
   }
 
   /** The built context's body went out (or may): remember it for its read. */
@@ -155,6 +189,11 @@ export class ContextDelivery {
   expect(framedText: string): void {
     const carried = [...this.offers].filter(([body]) => framedText.includes(body));
     if (carried.length === 0) return;
+    for (const [, offer] of carried) {
+      if (this.view !== undefined || offer.generation !== this.generation) continue;
+      // A changes-only input extends a complete one still unread, never starts a chain.
+      if (offer.complete || this.sent !== undefined) this.sent = offer.view;
+    }
     const sha = sha256(framedText);
     this.expected.set(sha, [...(this.expected.get(sha) ?? []), ...carried.map(([, o]) => o)]);
     while (this.expected.size > OFFERS_KEPT) {

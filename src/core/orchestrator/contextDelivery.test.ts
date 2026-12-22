@@ -126,6 +126,68 @@ describe("ContextDelivery", () => {
     expect(serve(delivery, sections)).toEqual({ crew: [{ task_id: "t1", status: "running" }] });
   });
 
+  // FORK-1089: after a summary the fold's complete context went out, then a
+  // captain message built before it was read went out complete too, and the
+  // next request held two copies of every section.
+  it("carries only what changed in an input built after a reset's complete one went out unread", () => {
+    const delivery = new ContextDelivery();
+    serve(delivery, { crew: crew([{ task_id: "t1", status: "running" }]) });
+    delivery.reset();
+    const fold = delivery.render({
+      crew: crew([
+        { task_id: "t1", status: "running" },
+        { task_id: "t2", status: "idle" },
+      ]),
+    });
+    const foldBody = JSON.stringify(fold.payload);
+    delivery.offer(foldBody, fold.offer);
+    delivery.expect(`[fold]\n${foldBody}`);
+    expect(delivery.completeNext).toBe(false);
+    const captain = delivery.render({
+      crew: crew([
+        { task_id: "t1", status: "idle" },
+        { task_id: "t2", status: "idle" },
+      ]),
+    });
+    expect(captain.complete).toBe(false);
+    expect(captain.payload).toEqual({ crew: { changed: [{ task_id: "t1", status: "idle" }] } });
+    const captainBody = JSON.stringify(captain.payload);
+    delivery.offer(captainBody, captain.offer);
+    delivery.expect(`[captain]\n${captainBody}`);
+    delivery.read(sha(`[fold]\n${foldBody}`));
+    delivery.read(sha(`[captain]\n${captainBody}`));
+    expect(
+      serve(delivery, {
+        crew: crew([
+          { task_id: "t1", status: "idle" },
+          { task_id: "t2", status: "idle" },
+        ]),
+      }),
+    ).toEqual({});
+  });
+
+  it("serves everything again once the turn that sent the unread complete input ended", () => {
+    const delivery = new ContextDelivery();
+    const sections = { crew: crew([{ task_id: "t1", status: "running" }]) };
+    serve(delivery, sections);
+    delivery.reset();
+    serve(delivery, sections, false);
+    delivery.turnEnded();
+    expect(delivery.completeNext).toBe(true);
+    expect(serve(delivery, sections)).toEqual({ crew: [{ task_id: "t1", status: "running" }] });
+  });
+
+  it("serves everything after a reset when the only input sent since was built before it", () => {
+    const delivery = new ContextDelivery();
+    serve(delivery, { crew: crew([{ task_id: "t1", status: "running" }]) });
+    const stale = delivery.render({ crew: crew([{ task_id: "t1", status: "idle" }]) });
+    const staleBody = JSON.stringify(stale.payload);
+    delivery.offer(staleBody, stale.offer);
+    delivery.reset();
+    delivery.expect(staleBody);
+    expect(delivery.completeNext).toBe(true);
+  });
+
   it("calls an input's read hook only once its read is witnessed", () => {
     const delivery = new ContextDelivery();
     const rendered = delivery.render({ quota: { kind: "whole", value: "62%" } });

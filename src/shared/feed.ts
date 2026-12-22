@@ -319,7 +319,15 @@ export function feedLineFrom(event: FmEvent): Omit<FeedLine, "at"> | null {
     case "turn_failed":
       // The raw error stays on the Firstmate's failure card and in Observe;
       // the feed says what it means (the vocabulary's error row).
-      return line("danger", said("feedFirstMateProblem", { problem: plainProblem(event.error) }));
+      return line(
+        "danger",
+        said("feedFirstMateProblem", {
+          problem: plainProblem(
+            event.error,
+            event.contextOverflow ? { contextOverflow: true } : undefined,
+          ),
+        }),
+      );
     default: {
       // Adding a listed type without its author, or an author without its type, fails typecheck.
       const unhandled: never = event;

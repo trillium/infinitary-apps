@@ -11,10 +11,12 @@ import {
   type StubRequest,
   writeAnthropicError,
   writeAnthropicText,
+  writeAnthropicToolUse,
 } from "../../../tests/helpers/anthropicDialect";
 import { claudeSeatBox, seatBoxesFlushed } from "../../../tests/helpers/claudeSeatHarness";
 import { firstmateTools } from "../../../tests/helpers/firstmateTools";
 import { buildFirstmateSystemPrompt } from "../pi/piResources";
+import { SESSION_COMPACTION_TOKENS } from "../session/compaction";
 import type { SessionEvent } from "../session/session";
 import { resolveClaudeExecutable } from "./claudeCli";
 import { resetStoreLeasesForTest } from "./claudeStoreLease";
@@ -210,3 +212,45 @@ it.each([
     expect(api.log.at(-1)?.tokens).toBeLessThan(ceiling);
   },
 );
+
+/**
+ * FORK-1089: the first mate's turn that summarized three times in under two
+ * minutes, each summary followed by a request back at the summary point,
+ * ended in Claude Code's refill breaker ("Autocompact is thrashing"). The
+ * stub answers every first mate request with a tool call, as that turn
+ * worked through its actions, and reports the request at the app's summary
+ * point the way the real context filled it; the client's own breaker ends
+ * the turn, and its typed terminal reason reads as the context limit.
+ */
+it("FORK-1089: the client's autocompact thrash stop reads as the context limit", async () => {
+  api = await startOverflowApi((request, res) => {
+    beginAnthropicStream(res, SESSION_COMPACTION_TOKENS + 5_000, request.n);
+    writeAnthropicToolUse(res, 0, {
+      id: `toolu_${request.n}`,
+      name: "mcp__infinitary__crew_status",
+      args: {},
+    });
+    finishAnthropicStream(res, "tool_use", 7);
+  });
+  const b = claudeSeatBox(api, resolveClaudeExecutable() ?? sdkBundledClaudeClient());
+  const session = await b.factory({
+    cwd: b.cwd,
+    sessionsDir: join(b.home, "firstmate", "sessions"),
+    binding: { backend: "claude", accountId: "acct_claude" },
+    model: { provider: "anthropic-claude", id: "claude-opus-5-5" },
+    tools: await firstmateTools(),
+    instructions: { text: "Answer in one line.", sha: "sha-instructions" },
+    requestTimeoutMs: 0,
+    turnTimeoutMs: 0,
+  });
+  const events: SessionEvent[] = [];
+  session.subscribe((event) => events.push(event));
+  await session.prompt("Set the fleet review schedule and start it now.");
+  expect(api.log.filter((row) => row.kind === "compact").length).toBeGreaterThanOrEqual(3);
+  const failures = events.filter((e) => e.type === "turn_failed");
+  expect(failures).toHaveLength(1);
+  expect(failures[0]).toMatchObject({
+    error: expect.stringContaining("Autocompact is thrashing"),
+    contextOverflow: true,
+  });
+});

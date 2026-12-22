@@ -937,12 +937,13 @@ it("keeps in-flight/pending work isolated across Pause, checked replacement, can
     account.id,
     "custom-auth.json",
   );
-  const working = readFileSync(authPath, "utf8");
   const arrived = api.hold("work");
   const active = runtime.completeSimple(model, {
     messages: [{ role: "user", content: "Synthetic admitted work", timestamp: Date.now() }],
   });
   await arrived;
+  // The first turn records that the address does not answer as Ollama; the refusal below must leave that file as it is.
+  const working = readFileSync(authPath, "utf8");
   world.vault.setEnabled(account.id, false);
   const replacement = world.vault.customPrepare({
     ...input(api.baseUrl),

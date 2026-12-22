@@ -100,6 +100,7 @@ import { skippedAnswersFor } from "./cardAnswerSkipped";
 import { noteWordsUnheard, pressInputFor } from "./cardPressInput";
 import { crewmateFilesUnheard, crewmateLineTooLong } from "./crewmateTabFiles";
 import { crewTranscriptArgsFor } from "./crewTranscriptHeld";
+import { hatsChangeMissing } from "./hatsGate";
 import { homeCardReads } from "./homeCardReads";
 import { signInRequestForHome } from "./legacySignInChannels";
 import { MacApprover } from "./macApprover";
@@ -131,10 +132,6 @@ const CUSTOM_ALLOWANCE_READER = contractChange("custom-allowance-reader");
 const COMPUTER_SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
 /** Settings -> Secrets from a view (`secrets-from-a-view.md`). */
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
-/** The Cursorless hats row a window reads and saves (`hats-settings.md`). */
-const HATS_SETTINGS = contractChange("hats-settings");
-/** The switch for typing at the cursor in an input box, a row of its own (`hats-type-at-cursor.md`). */
-const HATS_TYPE_AT_CURSOR = contractChange("hats-type-at-cursor");
 const CURSORLESS_CHEATSHEET_SWITCH = contractChange("cursorless-cheatsheet-switch");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
@@ -225,14 +222,6 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:plugins:db",
 ]);
 
-/** The requests of the Cursorless hats row. */
-const HATS_CHANNELS: ReadonlySet<string> = new Set([
-  "inf:settings:hats:get",
-  "inf:settings:hats:set",
-]);
-
-/** The requests of the type-at-cursor switch (`hats-type-at-cursor.md`). */
-const TYPE_AT_CURSOR = ["inf:settings:type-at-cursor:get", "inf:settings:type-at-cursor:set"];
 // The Cheatsheet panel switch beside the hats row (`cursorless-cheatsheet-switch.md`).
 const CHEATSHEET_CHANNELS: ReadonlySet<string> = new Set(
   ["get", "set"].map((verb) => `inf:settings:cursorless-cheatsheet:${verb}`),
@@ -986,14 +975,7 @@ export class ViewBackend {
     }
     if (!isViewInvokeChannel(channel))
       throw new Error(`${channel} is answered only on ${HOME.the}.`);
-    // A home without the change has no hats row to read or save, so nothing is sent.
-    if (HATS_CHANNELS.has(channel) && !listsChange(this.link.state().homeChanges, HATS_SETTINGS))
-      throw new Error(m.viewHatsUpdateThere({ mac: this.homeName() }));
-    // A home without the change has no switch to read or save, so nothing is sent.
-    if (
-      TYPE_AT_CURSOR.includes(channel) &&
-      !listsChange(this.link.state().homeChanges, HATS_TYPE_AT_CURSOR)
-    )
+    if (hatsChangeMissing(channel, this.link.state().homeChanges))
       throw new Error(m.viewHatsUpdateThere({ mac: this.homeName() }));
     if (
       CHEATSHEET_CHANNELS.has(channel) &&

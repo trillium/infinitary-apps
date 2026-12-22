@@ -44,6 +44,8 @@ main.yml's `alpha` job runs only in the `infinitary-labs` owner (`github.reposit
 
 The tall step diagram test installs Chromium's headless shell and WebKit into Playwright's cache before launching them, where they are missing, with the project's own Playwright and without its cleanup of other copies' browsers, and closes only a browser it launched.
 
+`test-times.yml`'s daily run skips its job on the fork; a run started by hand still looks for a passed merge batch.
+
 ## Why
 
 The fork's CI failed on these without them.
@@ -56,6 +58,8 @@ The rest part's 2-second check passed the same way, by running out a load-clock 
 In phone run 48783585962 backboardd logged the app's new deferring rules, routing keyboard focus to the recreated context, 0.67 seconds before that context registered, so a wait begun in between still answered from the former context.
 
 A module mock in the shared projects applied or leaked depending on which file its worker ran first: `shellHome.windowRuns.test.ts` beside `shell.localWindow.test.ts` failed in both orders on the fork's main, and 29 other shared files mocked modules too.
+
+The daily refresh of the measured test times reads the newest passed merge batch, and the fork lands none, so all 15 of its daily runs there failed.
 
 The latency check's doc named a `journeys.yml` request with `perf` on as a way to grade it, but that request's Mac job runs on GitHub's `macos-15`: on untouched main 4df0843cc, run 50460322156's trace read a three-core VirtualMac2,1 with its graphics disabled and `--disable-gpu`, and the check missed five of its bar's measures there, among them 15 stalls of 50 ms or more against under one, a key's round trip p95 257 ms against 17, core cost max 65 ms against 5, so anyone sent to that request got a run they could not pass. The fork has no Mac runner that draws on its own graphics card, and lowering the bar would weaken the check.
 
@@ -102,6 +106,8 @@ tests/helpers/certificateRequest.cnf, vitest.config.ts (`certificateRequest` and
 docs/testing.md ("The latency check"), tests/e2e/latency.check.spec.ts (its skip reason), release-notes/changes/latency-check-graded-by-hand.json
 
 src/main/personWord.integration.test.ts (`NODE_SOURCE`), tests/helpers/sourceImports.preload.mjs, release-notes/changes/person-word-test-node-26.json
+
+.github/workflows/test-times.yml (the `refresh` job's `if`), tests/ci-job-names.test.ts, docs/test-cohorts.md, release-notes/changes/fork-test-times-daily-skip.json
 
 tests/release-notes.test.ts (`Fixture.git`'s environment), release-notes/changes/release-notes-test-bare-add-guard.json
 
@@ -170,6 +176,8 @@ Keep `GIT_ALLOW_BARE_ADD` in the release-notes fixture's git environment through
 Keep `GIT_ALLOW_BARE_ADD` on `workingTree`'s `git add --all` through a conflict in scripts/rebase-recheck.ts: without it, `check:changed` and `test:repeats` stop again behind that guard. Keep it in the rebase-recheck fixture's git environment through a conflict in tests/rebase-recheck.test.ts: without it, every case there fails behind that guard.
 
 Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's isolatedUnit every upstream test file that calls vi.mock or vi.doMock outside it, those three included; a file the merge misses fails with the refusal's message.
+
+Keep the `if` on test-times.yml's `refresh` job through a conflict there: without it, the daily run fails on the fork every day.
 
 The fork's own rows of the limits ledger live in scripts/limits-fork.ts, so take upstream's scripts/limits.ts whole and keep only the fork's import, its two spread lines and the `CLIENT_COPY_PAGE_MAX_CHARS` row in upstream's entry for src/shared/work.ts. A new limit in a file upstream's ledger does not name goes in scripts/limits-fork.ts. The file is there because both sides' rows together pass the 1,800-line size line.
 

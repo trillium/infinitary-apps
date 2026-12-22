@@ -32,6 +32,7 @@ accountsOpenCodeUnconfirmed
 accountsSetupTokenClient
 accountsSetupTokenMissing
 accountsSetupTokenRow
+accountsSetupTokenWindows
 accountsTokenLogin
 accountsTokenLoginAccount
 accountsTokenLoginTurn

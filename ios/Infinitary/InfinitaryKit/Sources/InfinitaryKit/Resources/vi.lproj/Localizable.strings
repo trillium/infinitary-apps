@@ -416,6 +416,7 @@
 "accountsSetupTokenClient" = "Máy khách Claude này quá cũ để đọc tệp mã thiết lập. Claude Code 2.1.337 trở lên đọc được.";
 "accountsSetupTokenMissing" = "Thiếu tệp mã thiết lập.";
 "accountsSetupTokenRow" = "Mã thiết lập";
+"accountsSetupTokenWindows" = "A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.";
 "accountsSignInNoAnswer" = "%1$@ không phản hồi trong một phút, nên việc đăng nhập chưa bắt đầu. Hãy thử lại.";
 "accountsTokenLogin" = "Đăng nhập là %1$@";
 "accountsTokenLoginAccount" = "Tài khoản Claude";

@@ -443,6 +443,7 @@
     <string name="accountsSetupTokenClient">Máy khách Claude này quá cũ để đọc tệp mã thiết lập. Claude Code 2.1.337 trở lên đọc được.</string>
     <string name="accountsSetupTokenMissing">Thiếu tệp mã thiết lập.</string>
     <string name="accountsSetupTokenRow">Mã thiết lập</string>
+    <string name="accountsSetupTokenWindows">A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.</string>
     <string name="accountsSignInNoAnswer">%1$s không phản hồi trong một phút, nên việc đăng nhập chưa bắt đầu. Hãy thử lại.</string>
     <string name="accountsTokenLogin">Đăng nhập là %1$s</string>
     <string name="accountsTokenLoginAccount">Tài khoản Claude</string>

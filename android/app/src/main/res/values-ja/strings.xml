@@ -443,6 +443,7 @@
     <string name="accountsSetupTokenClient">この Claude クライアントは古く、セットアップトークンのファイルを読めません。Claude Code 2.1.337 以降が読みます。</string>
     <string name="accountsSetupTokenMissing">セットアップトークンのファイルがありません。</string>
     <string name="accountsSetupTokenRow">セットアップトークン</string>
+    <string name="accountsSetupTokenWindows">A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.</string>
     <string name="accountsSignInNoAnswer">%1$s が 1 分以内に応答しなかったため、サインインは始まりませんでした。もう一度お試しください。</string>
     <string name="accountsTokenLogin">%1$s としてサインインします</string>
     <string name="accountsTokenLoginAccount">Claude アカウント</string>

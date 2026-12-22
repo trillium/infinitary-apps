@@ -459,6 +459,7 @@
     <string name="accountsSetupTokenClient">Este cliente de Claude es demasiado antiguo para leer un archivo de token de configuración. Claude Code 2.1.337 o posterior lo lee.</string>
     <string name="accountsSetupTokenMissing">Falta el archivo del token de configuración.</string>
     <string name="accountsSetupTokenRow">Token de configuración</string>
+    <string name="accountsSetupTokenWindows">A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.</string>
     <string name="accountsSignInNoAnswer">%1$s no respondió en un minuto, así que su inicio de sesión no llegó a empezar. Vuelve a intentarlo.</string>
     <string name="accountsTokenLogin">Inicia sesión como %1$s</string>
     <string name="accountsTokenLoginAccount">Cuenta de Claude</string>

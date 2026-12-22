@@ -416,6 +416,7 @@
 "accountsSetupTokenClient" = "이 Claude 클라이언트는 오래되어 설정 토큰 파일을 읽지 못합니다. Claude Code 2.1.337 이상이 읽습니다.";
 "accountsSetupTokenMissing" = "설정 토큰 파일이 없습니다.";
 "accountsSetupTokenRow" = "설정 토큰";
+"accountsSetupTokenWindows" = "A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.";
 "accountsSignInNoAnswer" = "%1$@이(가) 1분 안에 응답하지 않아 로그인이 시작되지 않았어요. 다시 시도해 주세요.";
 "accountsTokenLogin" = "%1$@(으)로 로그인합니다";
 "accountsTokenLoginAccount" = "Claude 계정";

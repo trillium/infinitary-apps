@@ -448,6 +448,7 @@
   {"said":{"m":"accountsSetupTokenClient"},"words":"This Claude client is too old to read a setup-token file. Claude Code 2.1.337 or newer reads it."},
   {"said":{"m":"accountsSetupTokenMissing"},"words":"The setup token file is missing."},
   {"said":{"m":"accountsSetupTokenRow"},"words":"Setup token"},
+  {"said":{"m":"accountsSetupTokenWindows"},"words":"A setup token is not used with Claude Code on Windows yet, because the client there does not receive it."},
   {"said":{"m":"accountsSignInNoAnswer","a":{"name":"‹name›"}},"words":"‹name› didn't answer within a minute, so its sign-in never started. Try again."},
   {"said":{"m":"accountsTokenLogin","a":{"login":"‹login›"}},"words":"Signs in as ‹login›"},
   {"said":{"m":"accountsTokenLoginAccount"},"words":"Claude account"},

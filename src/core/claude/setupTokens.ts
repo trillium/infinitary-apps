@@ -36,10 +36,15 @@ export class SetupTokenMissing extends Error {
  */
 export const DESCRIPTOR_CLIENT_FLOOR = "2.1.337";
 
+/** The sentence a refused token shows: Windows is refused whatever its client's version, so updating cannot help there. */
+export function setupTokenRefusalText(platform: NodeJS.Platform = hostPlatform()): string {
+  return platform === "win32" ? m.accountsSetupTokenWindows() : m.accountsSetupTokenClient();
+}
+
 /** A setup token, from a file, program or pool, is refused when this client cannot be shown to read descriptor 3. */
 export class SetupTokenClientTooOld extends Error {
-  constructor() {
-    super(m.accountsSetupTokenClient());
+  constructor(platform: NodeJS.Platform = hostPlatform()) {
+    super(setupTokenRefusalText(platform));
     this.name = "SetupTokenClientTooOld";
   }
 }
@@ -164,7 +169,8 @@ export async function accountSessionToken(input: {
 }): Promise<HandedToken | undefined> {
   const hand = async (token: string): Promise<HandedToken> => {
     const version = await (input.clientVersion ?? installedClientVersion)();
-    if (!clientReadsTokenDescriptor(version, input.platform)) throw new SetupTokenClientTooOld();
+    if (!clientReadsTokenDescriptor(version, input.platform))
+      throw new SetupTokenClientTooOld(input.platform);
     return { token };
   };
   if (input.route === "program" || input.route === "pool") {

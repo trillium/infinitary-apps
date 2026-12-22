@@ -423,6 +423,7 @@ accountsSavedResetUsedChecking	account
 accountsSetupTokenClient		
 accountsSetupTokenMissing		
 accountsSetupTokenRow		
+accountsSetupTokenWindows		
 accountsSignInNoAnswer	name	
 accountsTokenLogin	login	
 accountsTokenLoginAccount		

@@ -3932,6 +3932,8 @@
 "phoneRecordParts" = "部分";
 "phoneRecordPartsClosed" = "已關閉 %1$@/%2$@";
 "phoneRecordPartsProgress" = "已關閉 %1$@ 個，仍有 %2$@ 個未關閉。";
+"phoneRecordPinSetting" = "Show a pin on each task";
+"phoneRecordPinSettingScope" = "The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$@ only.";
 "phoneRecordPlanCount" = "%1$@/%2$@";
 "phoneRecordPlanSkipped" = "已略過";
 "phoneRecordProgress" = "進度";

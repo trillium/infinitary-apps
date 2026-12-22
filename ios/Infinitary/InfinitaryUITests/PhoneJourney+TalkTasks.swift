@@ -254,8 +254,11 @@ extension PhoneJourney {
         picture("tasks-backlog")
         let seeded = try await rowMoves()
         try await failedStartRecord(seeded)
+        let done = try XCTUnwrap(seeded["done"] as? String)
+        try await turnRecordPinOff(on: "phone-work")
         pinRow("phone-work")
-        pinDoneRow(try XCTUnwrap(seeded["done"] as? String))
+        pinDoneRow(done)
+        try await pinFromRecord(work: "phone-work", done: done)
         // INF-589 item 9: search waits above the list until it is pulled down, and Find a task opens it by key, as on the Mac.
         let search = app.textFields["task-search"]
         XCTAssertFalse(search.exists)

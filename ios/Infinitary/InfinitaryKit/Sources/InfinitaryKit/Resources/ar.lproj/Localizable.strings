@@ -3932,6 +3932,8 @@
 "phoneRecordParts" = "الأجزاء";
 "phoneRecordPartsClosed" = "أُغلق %1$@ من %2$@";
 "phoneRecordPartsProgress" = "أُغلق %1$@، ولا يزال %2$@ مفتوحًا.";
+"phoneRecordPinSetting" = "Show a pin on each task";
+"phoneRecordPinSettingScope" = "The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$@ only.";
 "phoneRecordPlanCount" = "%1$@ من %2$@";
 "phoneRecordPlanSkipped" = "متخطّى";
 "phoneRecordProgress" = "التقدّم";

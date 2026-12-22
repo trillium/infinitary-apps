@@ -577,6 +577,7 @@ struct PhoneSettingsSheet: View {
             if appearance.foldSeen { foldSplit(appearance) }
             if appearance.pencilSeen { pencilTop(appearance) }
             readCardsAloudRow
+            PhoneRecordPinRow(device: label)
             if groupingShown { crewGrouping(appearance) }
         }
     }

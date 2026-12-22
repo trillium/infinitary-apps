@@ -3932,6 +3932,8 @@
 "phoneRecordParts" = "부분";
 "phoneRecordPartsClosed" = "%2$@개 중 %1$@개 닫힘";
 "phoneRecordPartsProgress" = "%1$@개 닫힘, %2$@개 아직 열림.";
+"phoneRecordPinSetting" = "Show a pin on each task";
+"phoneRecordPinSettingScope" = "The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$@ only.";
 "phoneRecordPlanCount" = "%2$@개 중 %1$@개";
 "phoneRecordPlanSkipped" = "건너뜀";
 "phoneRecordProgress" = "진행";

@@ -3932,6 +3932,8 @@
 "phoneRecordParts" = "パート";
 "phoneRecordPartsClosed" = "%2$@件中%1$@件終了";
 "phoneRecordPartsProgress" = "%1$@件が終了、%2$@件がまだ進行中です。";
+"phoneRecordPinSetting" = "Show a pin on each task";
+"phoneRecordPinSettingScope" = "The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$@ only.";
 "phoneRecordPlanCount" = "%1$@/%2$@";
 "phoneRecordPlanSkipped" = "スキップ";
 "phoneRecordProgress" = "進捗";

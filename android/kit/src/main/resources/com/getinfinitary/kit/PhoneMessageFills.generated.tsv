@@ -4078,6 +4078,8 @@ phoneRecordParts
 phoneRecordPartsClosed	closed,total	
 phoneRecordPartsDo	count	count
 phoneRecordPartsProgress	closed,open	
+phoneRecordPinSetting		
+phoneRecordPinSettingScope	device	
 phoneRecordPlanCount	done,total	
 phoneRecordPlanSkipped		
 phoneRecordProgress		

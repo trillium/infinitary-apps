@@ -4377,6 +4377,8 @@
         <item quantity="other">부분 %1$s개가 작업을 해요</item>
     </plurals>
     <string name="phoneRecordPartsProgress">%1$s개 닫힘, %2$s개 아직 열림.</string>
+    <string name="phoneRecordPinSetting">Show a pin on each task</string>
+    <string name="phoneRecordPinSettingScope">The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$s only.</string>
     <string name="phoneRecordPlanCount">%2$s개 중 %1$s개</string>
     <string name="phoneRecordPlanSkipped">건너뜀</string>
     <string name="phoneRecordProgress">진행</string>

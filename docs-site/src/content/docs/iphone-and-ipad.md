@@ -183,6 +183,15 @@ Reading stops when you press Stop, reach the end, answer or close the card, open
 A call, unplugged headphones, locking the phone or leaving Infinitary pauses it.
 Reading never marks a card as seen.
 
+## Pin a task from its record
+
+Open a task in **Tasks** and tap the pin at the top right of its record. The task moves under **Pinned**, at the top of **Tasks**, on your phone and on your computer.
+Tap the filled pin to unpin it.
+
+You can also touch and hold a task in **Tasks** and choose **Pin** or **Unpin**.
+
+To hide the pin on records, turn off **Show a pin on each task** under **Appearance** in the phone's Settings.
+
 ## Shortcuts and Siri
 
 Infinitary adds four actions to the Shortcuts app, which you can also run from Siri or Spotlight.

@@ -3932,6 +3932,8 @@
 "phoneRecordParts" = "Части";
 "phoneRecordPartsClosed" = "Закрыто: %1$@ из %2$@";
 "phoneRecordPartsProgress" = "Закрыто: %1$@, ещё открыто: %2$@.";
+"phoneRecordPinSetting" = "Show a pin on each task";
+"phoneRecordPinSettingScope" = "The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$@ only.";
 "phoneRecordPlanCount" = "%1$@ из %2$@";
 "phoneRecordPlanSkipped" = "пропущено";
 "phoneRecordProgress" = "Ход работы";

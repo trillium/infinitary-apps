@@ -5107,6 +5107,8 @@
         <item quantity="other">يؤدي العمل %1$s جزء تابع لها</item>
     </plurals>
     <string name="phoneRecordPartsProgress">أُغلق %1$s، ولا يزال %2$s مفتوحًا.</string>
+    <string name="phoneRecordPinSetting">Show a pin on each task</string>
+    <string name="phoneRecordPinSettingScope">The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$s only.</string>
     <string name="phoneRecordPlanCount">%1$s من %2$s</string>
     <string name="phoneRecordPlanSkipped">متخطّى</string>
     <string name="phoneRecordProgress">التقدّم</string>

@@ -68,7 +68,7 @@ The computer's row carries the computer glyph, its name as the title and one lin
 Notifications says On or Off, and Secrets approvals On, Off, Confirm on Mac mini, or Set up approvals again.
 A row opens its page in the same sheet, on iPad as on iPhone, never a sidebar.
 The computer's page holds its computers, then a callout line of what this phone can do there and that the conversation stays there, then Infinitary on the computer with its update, then Tailscale in this app.
-About shows Infinitary and the version, Privacy policy and, on iOS, Infinitary on the App Store; Appearance shows Theme, Text size, Language, Swipe to decide (off by default, saved on this device only), Group crew animation (three pills, By computer, By project and No grouping, saved on this device only), and, on a device that folds, Split at the fold; Secrets approvals shows the existing Approves secret uses switch when the computer offers it.
+About shows Infinitary and the version, Privacy policy and, on iOS, Infinitary on the App Store; Appearance shows Theme, Text size, Language, Swipe to decide (off by default, saved on this device only), Group crew animation (three pills, By computer, By project and No grouping, saved on this device only), Show a pin on each task (on by default, saved on this device only), and, on a device that folds, Split at the fold; Secrets approvals shows the existing Approves secret uses switch when the computer offers it.
 Sections with nothing to show stay off the list, so the sample shows no Notifications and no Tailscale.
 Back returns one page, to the side the page sits on, with Command-[ from the keyboard, and Done closes from any page.
 The list starts focused on the computer's row; up and down move between rows and bring the one they reach into view, left and right (mirrored in a right-to-left language) move between the sides, and Return or Space opens one; native controls retain their keyboard focus treatment.
@@ -268,6 +268,7 @@ A task opens its record in the same column: goal, captain’s words, progress, o
 Its Tags row sits under Project once the task's project has tags or it carries one: the names comma-separated in `text`, or No tags in `muted`, with no way to edit them.
 The timeline's events sit on a hairline rail in caption size, with each time right-aligned.
 The record's heading is the task's own title, with its key in mono at the start of the line below; the bar above it carries no key.
+The status row above the title ends with the Mac record's pin, outlined in `muted` until the task is pinned and filled in `text` after, its glyph on the title's trailing edge; its touch target reaches past the row and adds no height to it.
 Start and Continue follow the Mac’s own allowed moves; Steer sends to that crewmate, and Interrupt stops only its current turn.
 The actions sit at the record's foot like a card's footer: Start or Continue last with the accent fill, Interrupt outlined beside it, and above them a capsule message box whose arrow is Steer.
 A closed task remains readable without a message box or actions.

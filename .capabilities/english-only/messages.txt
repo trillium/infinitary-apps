@@ -282,6 +282,8 @@ phoneReadSettingHint
 phoneReadSpeed
 phoneReadStop
 phoneReadWord
+phoneRecordPinSetting
+phoneRecordPinSettingScope
 phoneSettingsDevices
 phoneSettingsGeneral
 phoneSettingsNotificationsViaStore

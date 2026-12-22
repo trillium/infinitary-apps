@@ -605,7 +605,7 @@ On iOS 26 the sheet's top bar draws two matching circles, as Apple's own sheets 
 Each row has its name, one current-state line and a chevron, with no icon save the computer's glyph on its own row, and opens its page inside the same sheet on iPhone and iPad alike.
 The computer's row says its reach and, while the phone keeps other computers, how many (`phoneSettingsMoreComputers`); Notifications says On or Off, and Secrets approvals On, Off, Confirm on the computer or Set up approvals again.
 The computer's page holds, under its computers, what this phone can do there and that the conversation stays on the computer, then Infinitary on the computer with its update, then Tailscale in this app.
-Appearance holds Theme, Text size, Language, Swipe to decide, Group crew animation, Read cards aloud ("Reading a card aloud" below) and, on a device that folds, Split at the fold, each this device's own; Integrations holds Google on the computer it controls (below); Secrets approvals holds the existing Approves secret uses switch while the computer offers it.
+Appearance holds Theme, Text size, Language, Swipe to decide, Group crew animation, Read cards aloud ("Reading a card aloud" below), Show a pin on each task ("The pin on a task's record" below) and, on a device that folds, Split at the fold, each this device's own; Integrations holds Google on the computer it controls (below); Secrets approvals holds the existing Approves secret uses switch while the computer offers it.
 Projects, Intelligence, Runbooks, Usage and Automation are the computer's own pages ("Settings pages in the computer's words", below).
 Back goes one page back, from a page under a section to that section and from a section to the list on that section's side, Command-[ presses Back, Done closes from any page, and Command-Comma opens the list.
 The sheet keeps its own Command-Comma, since the bar's behind it does not answer while the sheet shows.
@@ -974,7 +974,7 @@ One press starts the task with no ask, as on the Mac, and the row shows Starting
 A tap on a row held open closes its Start instead of opening the task.
 `PhoneRowMoves` in the shared package ports these rules, their words come from their Mac owners through the generated `PhoneRowMoveWords`, and `PhoneRowMovesTests` replays the Mac board's and the Mac row's own readings, recorded by `scripts/generate-phone-scene.ts`, and fails when the Mac's row shows a kind of control the long press does not know.
 The task record follows the Mac's record card (INF-2928 piece 2, the captain's direction A) and opens as a sheet, as before, except on a foldable's pages, where it opens in the Tasks panel's place.
-Its top row is the Mac's status pill, with the Tasks list's mark and word, then the pill's reason in its tone, the priority mark of an urgent, high or low open or active task, and the key; the title sits under it.
+Its top row is the Mac's status pill, with the Tasks list's mark and word, then the pill's reason in its tone, the priority mark of an urgent, high or low open or active task, the key, and at the row's end the pin ("The pin on a task's record" below); the title sits under it.
 While a start is in flight the record says Starting with no wait line under it, as the Mac's host leaves the start wait out.
 Its tabs are the Mac's: Info, Timeline, Cards and Files with their counts, Activity and Crewmate, each shown only when the Mac shows it; a task with only Info shows none.
 Info follows the Mac's order: what needs attention, where a failed or interrupted task's newest problem names the computer where it says this computer, as a window on another computer does (`docs/i18n.md`, "On the phone"), a charted filing's Why, how a closed task closed, then Part of, Waits on, Holds up and Parts, each key opening that task's record in the same sheet, or in the panel's place on a foldable's pages.
@@ -1229,6 +1229,19 @@ While a person has it off there is no speaker button, no ⌥⌘S, no speaker but
 - **The voice** is `AVSpeechSynthesizer` under the playback category in spoken-audio mode, on the queue a sound clip shares (`CardSound.Output.queue`), in the best installed voice for the card's language (`CardVoice.best`); there is no voice row in Settings, and more voices come from iOS under Settings, Accessibility, Spoken Content, Voices, which the docs site page says.
   It stands behind `CardSpeech`, so another voice can take its place; `INFINITARY_TEST_SPEECH_CLOCK=<seconds>` swaps in `ClockSpeech`, a stand-in whose line takes that long at speed 1, for the journeys.
 - A real phone is the only place the sound is heard; `TestFlight` builds carry it.
+
+## The pin on a task's record
+
+A task's record ends its top row with the Mac record's pin (`RecordPaneChrome`): outlined in `muted` on a task that is not pinned, filled in `text` on one that is, on every record whatever the task's state (`PhoneRecordPin`).
+A press sends the Mac's own `inf:task:pin`, so the task lists under Pinned on the phone and on every computer's window, and Pin and Unpin in a Tasks row's long press stay as they are.
+The glyph turns at the tap and keeps what was asked until the record has read itself again after the computer's answer, so it never flips back in between.
+A refusal turns it back and says why on the record's own line, and while the phone cannot change anything the pin is dim.
+Its touch target is 44 points and reaches past the row, so the row stays as tall as its pill and the title keeps its place.
+VoiceOver hears Pin or Unpin with the task's key, the words the long press uses.
+
+Show a pin on each task, on the Appearance page of Settings, is this device's own switch (`@AppStorage("phone-record-pin")`, `PhoneRecordPin.shownKey`): it starts on, and off takes the pin off the record and leaves the long press alone.
+Tab reaches the switch and Return or Space turns it.
+`talk-tasks` drives both the pin and its switch, a refusal among them.
 
 ## Google in Settings
 
@@ -2048,6 +2061,7 @@ Native hero pictures use the same crop in both themes from the simulator's full-
 `talk-compose` chooses a project-owned picture from the disposable photo library, types a message, pastes a copied screenshot from the box's menu (INF-10513), opens a waiting photo by a tap at its own page, closes it with the photo kept, removes one from the viewer and one by its cross, opens one on the iPad by Tab and Return and closes it by Escape (`verifyWaitingPhotos`), and checks the real Mac’s captain actor, both pictures' bytes and last turn.
 `talk-tasks` pulls the task search down, closes it, opens it again by Find a task's key, then searches and starts an on-request task, checks that the real Mac ran it, and interrupts its turn.
 Before that it pins the harbour task from its long press, checks that it lists under Pinned above every group and takes the `tasks-pinned` picture, then unpins it back under its state (INF-3127).
+Those long presses run with Show a pin on each task off, which the part turns off first and checks across a relaunch; it then turns the switch on and pins and unpins both tasks from their records (`pinFromRecord`).
 It also presses the Start in the harbour task's long press, which sends the Mac's start with no ask, and pins and unpins a Done task from its long press, which keeps Open record.
 The fixture then gives that real task’s saved workspace and session the Interrupted state used by recovery; the phone continues it and sends a steer that the held mock-provider turn actually reads.
 That steer carries a photo, which first opens by a tap and by Tab, Return and Escape inside the record's sheet; `cards-carried` does the same for a card's field, then types in the message box while the card's photo is still ringed (`openPhoneWaitingPhotoByKeys`).

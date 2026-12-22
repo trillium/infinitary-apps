@@ -116,7 +116,7 @@ struct PhoneTaskRecord: View {
 
     // MARK: The top (RecordPaneChrome)
 
-    /// The pill with the Tasks list's own mark and word, the reason beside it in its tone, then the key; the title under them.
+    /// The pill with the Tasks list's own mark and word, the reason beside it in its tone, then the key and the pin; the title under them.
     @ViewBuilder private func head(now: Double) -> some View {
         let status = PhoneRecord.status(task, now: now)
         let tone = PhoneRecord.pillTone(task)
@@ -138,6 +138,11 @@ struct PhoneTaskRecord: View {
                 if let priority = PhoneTaskList.priority(task) { PhoneTaskPriorityMark(level: priority) }
                 Text(task.key).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted).lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("task-record-key")
+                PhoneRecordPin(task: task, session: session) { refusal in
+                    problem = refusal
+                    if refusal == nil { sent += 1 }
+                    await refresh(crewmate: false)
+                }
             }
             Text(task.title).font(PhoneFont.title).fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader).accessibilityIdentifier("task-record-title")

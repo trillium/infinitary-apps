@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
 import { seedProject } from "../workspace/seedProject";
+import type { ChangeEvidenceUpdate } from "./taskDeliveries";
 import { TaskService } from "./taskService";
 
 /**
@@ -87,5 +88,76 @@ describe("a repository move of a part that combines others", () => {
       "Refused: HBL-3 combines HBL-1's work and stays in the harbor-ledger repository, so HBL-1 cannot move to the harbor-ledger-api repository.",
     );
     expect(["schema", "ledger", "both"].map((id) => tasks.get(id))).toEqual(before);
+  });
+});
+
+describe("a repository move of a task prepared to publish through a fork", () => {
+  const prepared = {
+    publicationOrigin: "https://github.com/someone/harbor-ledger.git",
+    publicationPushOrigin: "git@github.com:someone/harbor-ledger.git",
+    contribution: {
+      upstream: {
+        id: 1,
+        fullName: "acme/harbor-ledger",
+        origin: "https://github.com/acme/harbor-ledger.git",
+      },
+      fork: {
+        id: 2,
+        fullName: "someone/harbor-ledger",
+        origin: "https://github.com/someone/harbor-ledger.git",
+      },
+      destination: "fork",
+    },
+    contributionState: { number: 7, state: "open" },
+  } satisfies ChangeEvidenceUpdate;
+
+  function seeded() {
+    const { db, tasks, work } = setup();
+    seedProject(db, {
+      id: "r-app",
+      name: "harbor-ledger",
+      path: "/fleet/a",
+      key: "HBL",
+      addedAt: 2,
+    });
+    seedProject(db, {
+      id: "r-api",
+      name: "harbor-ledger-api",
+      path: "/fleet/b",
+      project: "proj-r-app",
+      addedAt: 3,
+    });
+    seedProject(db, { id: "r-other", name: "other", path: "/fleet/c", key: "OTH", addedAt: 4 });
+    work("mover", { repoId: "r-app" });
+    tasks.delivery.recordChangeEvidence("mover", prepared);
+    return { tasks };
+  }
+
+  it("drops the old repository's publication identity when open work moves", () => {
+    const { tasks } = seeded();
+    tasks.moveWithinProject("mover", "harbor-ledger-api", "firstmate");
+    const delivery = tasks.get("mover")?.delivery;
+    expect(tasks.get("mover")?.repoId).toBe("r-api");
+    expect(delivery?.publicationOrigin).toBeUndefined();
+    expect(delivery?.publicationPushOrigin).toBeUndefined();
+    expect(delivery?.contribution).toBeUndefined();
+    expect(delivery?.contributionState).toBeUndefined();
+  });
+
+  it("drops it when started work restarts in the other repository", () => {
+    const { tasks } = seeded();
+    tasks.restartInRepository("mover", { id: "r-api", name: "harbor-ledger-api" }, "firstmate");
+    const delivery = tasks.get("mover")?.delivery;
+    expect(delivery?.publicationOrigin).toBeUndefined();
+    expect(delivery?.contribution).toBeUndefined();
+  });
+
+  it("drops it when open work moves to another project's repository", () => {
+    const { tasks } = seeded();
+    tasks.moveToProject("mover", "proj-r-other", "firstmate");
+    const moved = tasks.get("mover");
+    expect(moved?.repoId).toBe("r-other");
+    expect(moved?.delivery?.publicationOrigin).toBeUndefined();
+    expect(moved?.delivery?.contribution).toBeUndefined();
   });
 });

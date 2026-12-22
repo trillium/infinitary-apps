@@ -110,6 +110,7 @@ describe("a report that declares its version ready for review", () => {
     }));
     await b.report({ readyForReview: true });
     expect(b.reviews()).toHaveLength(0);
+    expect(b.lastSort()).toMatchObject({ rule: "careful-unreviewed" });
   });
 
   // The fork's crew-finishes-declared switch, off: the report is sorted as before.

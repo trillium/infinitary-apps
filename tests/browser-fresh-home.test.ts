@@ -21,9 +21,31 @@ import { scratchDir } from "./helpers/scratchDirs";
  * stand-in on the search path that leaves a mark when anything runs it.
  */
 
-afterEach(() => {
+// Each boot chains the product's git as it seeds the personal workspace, and
+// this file is not about the utility-QoS clamp, so that git runs at this run's
+// own priority (tests/helpers/unclampedQos.ts): clamped, a busy Mac starves it
+// past the 5 s limit.
+vi.mock("../src/core/utilityQos", async (importOriginal) =>
+  (await import("./helpers/unclampedQos")).unclampedQos(importOriginal),
+);
+
+/** The boot a test started, which keeps running when the test's limit runs out first. */
+let boot: Promise<unknown> = Promise.resolve();
+
+afterEach(async () => {
+  // A boot sets HOME and the Claude client while it runs and puts back what it
+  // found only as it ends, the stubs among them, so the next test waits for it
+  // and the stubs come off after.
+  await boot;
   vi.unstubAllEnvs();
 });
+
+/** `readHome`, its boot kept for `afterEach` to wait on. */
+function bootHome(...args: Parameters<typeof readHome>): ReturnType<typeof readHome> {
+  const reading = readHome(...args);
+  boot = reading.catch(() => undefined);
+  return reading;
+}
 
 /** A Claude Code on this computer's search path; `ran` exists once anything has run it. */
 function installedClaudeCode(): { ran: string } {
@@ -48,7 +70,7 @@ test("the fresh home on a computer with Claude Code reads as one without, and ne
   // Without the home's own Claude Code location, the core finds this one.
   expect(resolveClaudeExecutable()).toBeDefined();
 
-  const answers = await readHome();
+  const answers = await bootHome();
 
   expect(claudeRow(answers)).toMatchObject({
     authTypes: [],
@@ -65,7 +87,7 @@ test("a seeded home's core finds no Claude Code or Claude login of this computer
   const testClient = process.env.INFINITARY_CLAUDE_CLI;
   const seen: { client?: string; claudeDir?: string; homeExisted?: boolean } = {};
 
-  const answers = await readHome(() => {
+  const answers = await bootHome(() => {
     seen.client = resolveClaudeExecutable();
     seen.claudeDir = defaultClaudeConfigDir();
     seen.homeExisted = existsSync(dirname(seen.claudeDir));

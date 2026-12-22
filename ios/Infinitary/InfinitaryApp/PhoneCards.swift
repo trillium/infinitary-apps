@@ -1621,9 +1621,9 @@ struct PhoneCardPane: View {
             .keyboardShortcut(onThisSide ? KeyboardShortcut("m", modifiers: [.command, .shift]) : nil)
             .accessibilityHint(rest(card.isPast ? PhoneCardWords.panelLeaveRest : (card.value["corner"]["restWords"].text ?? PhoneCardWords.putAsideRest)))
             .accessibilityIdentifier(side == .face ? "put-aside-card" : "thread-put-aside")
-            .disabled(host.changing || (!card.isPast && !session.canChange))
             // A hold opens the time menu; a tap still puts the card aside. Everything below comes after the identifier
             // so it names the minus alone: a hidden shortcut button or the dialog under it must not answer to it too.
+            // `.disabled` stays last so the hold, the shortcut and the dialog are off while a change on the card is sending.
             .highPriorityGesture(canSnooze ? LongPressGesture(minimumDuration: PhoneSnooze.holdSeconds).onEnded { _ in snoozeOpen = true } : nil)
             .background {
                 if canSnooze && onThisSide {
@@ -1638,6 +1638,7 @@ struct PhoneCardPane: View {
                     Button(snoozeTitle(choice)) { snooze(choice) }.accessibilityIdentifier("snooze-\(choice.rawValue)")
                 }
             }
+            .disabled(host.changing || (!card.isPast && !session.canChange))
     }
 
     /// Report, before the size control on both sides, on a card the first mate or a crewmate wrote, past ones too; the

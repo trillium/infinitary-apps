@@ -16474,7 +16474,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이 서버에서 추가한 모델은 무료와 간단한 작업만으로 시작합니다. 가격은 이름과 가격에서, 간단한 작업만은 저장된 모델의 줄에서 바꿀 수 있습니다.`;
       case "pl":
-        return `Modele dodane z tego serwera zaczynają jako Bezpłatne i tylko do prostej pracy. Ceny są w polu Nazwa i cena; „Tylko prosta praca” widnieje w wierszu zapisanego modelu.`;
+        return `Modele dodane z tego serwera zaczynają jako Bezpłatne i tylko do prostej pracy. Ceny są w polu Nazwa i cena; przełącznik Simple work only widnieje w wierszu zapisanego modelu.`;
       case "pt-BR":
         return `Os modelos que você adiciona deste servidor começam como Grátis e Somente trabalho simples. Os preços ficam em Nome e preço; Somente trabalho simples fica na linha do modelo salvo.`;
       case "ru":

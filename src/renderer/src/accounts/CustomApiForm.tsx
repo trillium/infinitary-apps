@@ -7,6 +7,7 @@ import {
   type CustomListedModel,
   type CustomNetworkMode,
   customDefaultCacheRetention,
+  customExactProfile,
   customNetworkLabel,
 } from "@shared/customApi";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
@@ -62,7 +63,6 @@ import {
   homeCheckedFirst,
   homeChecks,
 } from "./customDefinedLines";
-import { addressKey, aroundPart, hostOf, PART_MARK, withExactProfile } from "./customFormHelpers";
 import { checkForSave } from "./customSaveChecks";
 import { asPrepared, RemoveFailing, useSavePlan } from "./customSavePlan";
 import { FormInput } from "./FormInput";
@@ -70,6 +70,17 @@ import { useHomeSimpleOnly } from "./useHomeSimpleOnly";
 
 export type { FormModel } from "./CustomApiFormModels";
 
+/** A line nobody chose a profile for takes its exact catalog match, or none. */
+function withExactProfile(
+  row: FormModel,
+  protocol: CustomApiView["protocol"],
+  profiles: readonly CustomCapabilityProfile[],
+): FormModel {
+  if (row.profileChosen) return row;
+  const pick = customExactProfile(profiles, protocol, row.id);
+  if (pick === row.reasoningProfile) return row;
+  return { ...row, reasoningProfile: pick, cacheRetention: customDefaultCacheRetention(protocol) };
+}
 type Field =
   | "name"
   | "address"
@@ -86,6 +97,23 @@ type Errors = Partial<Record<Field, string>>;
 type Approvals = { http?: string; storage?: string; certificates?: string; exception?: string };
 
 const sizesUnknown = () => placeCustomApiFailure("limits", { address: "", stage: "check" }).text;
+/** The address as typed, the key an approval is remembered under. */
+const addressKey = (value: string) => value.trim().replace(/\/+$/, "");
+/** The host an address names, as the exception's words call it. */
+const hostOf = (value: string) => {
+  try {
+    return new URL(value).host;
+  } catch {
+    return value;
+  }
+};
+/** Marks where a part drawn in its own type sits in a sentence, so the sentence stays one message. */
+const PART_MARK = "\u0000";
+const aroundPart = (text: string): [string, string] => {
+  const [before = "", after = ""] = text.split(PART_MARK);
+  return [before, after];
+};
+
 /**
  * Add and Edit, in one dialog at every entry point. Save reads the address's
  * network, reaches the server, fills blank sizes from its model list, tests

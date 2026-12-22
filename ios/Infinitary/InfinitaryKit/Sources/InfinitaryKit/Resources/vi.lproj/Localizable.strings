@@ -3387,6 +3387,7 @@
 "panelChangeInboxLink" = "Liên kết hộp thư đến";
 "panelChangeIntegrationCheck" = "Kiểm tra một tích hợp";
 "panelChangeIntegrationSettings" = "Cài đặt của một tích hợp";
+"panelChangeKeepPromisedSteps" = "Keep promised steps open";
 "panelChangeKeptJobCheck" = "Kiểm tra một công việc đã lưu";
 "panelChangeLanguage" = "Ngôn ngữ";
 "panelChangeModelPins" = "Mô hình mà từng loại tác vụ sử dụng";
@@ -5120,6 +5121,8 @@
 "settingsAppearanceHeading" = "Giao diện";
 "settingsAppearanceKeepMaximized" = "Giữ thẻ ở trạng thái phóng to";
 "settingsAppearanceKeepMaximizedDescription" = "Sau khi bạn phóng to một thẻ, mọi thẻ đều giữ nguyên trạng thái phóng to cho đến khi bạn thu nhỏ lại một thẻ.";
+"settingsAppearanceKeepPromisedSteps" = "Keep promised steps open";
+"settingsAppearanceKeepPromisedStepsDescription" = "When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.";
 "settingsAppearanceNewOpensCards" = "Mở thẻ mới từ số thẻ mới";
 "settingsAppearanceNewOpensCardsDescription" = "Bên dưới cuộc trò chuyện và danh sách thẻ, nhấn “3 mới” cạnh “66 thẻ” sẽ mở thẻ mới đầu tiên, rồi thẻ tiếp theo.";
 "settingsAppearanceOwnLook" = "Chỉ đặt trên %2$@. %1$@ giữ cài đặt riêng.";

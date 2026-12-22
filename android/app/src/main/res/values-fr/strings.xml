@@ -4034,6 +4034,7 @@
     <string name="panelChangeInboxLink">Lier une boîte de réception</string>
     <string name="panelChangeIntegrationCheck">Vérifier une intégration</string>
     <string name="panelChangeIntegrationSettings">Les réglages d’une intégration</string>
+    <string name="panelChangeKeepPromisedSteps">Keep promised steps open</string>
     <string name="panelChangeKeptJobCheck">Vérifier une tâche conservée</string>
     <string name="panelChangeLanguage">Langue</string>
     <string name="panelChangeModelPins">Le modèle de chaque type de tâche</string>
@@ -6192,6 +6193,8 @@
     <string name="settingsAppearanceHeading">Apparence</string>
     <string name="settingsAppearanceKeepMaximized">Garder les cartes agrandies</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Après avoir agrandi une carte, toutes les cartes restent agrandies jusqu’à ce que vous en restauriez une.</string>
+    <string name="settingsAppearanceKeepPromisedSteps">Keep promised steps open</string>
+    <string name="settingsAppearanceKeepPromisedStepsDescription">When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.</string>
     <string name="settingsAppearanceNewOpensCards">Ouvrir les nouvelles cartes depuis leur nombre</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Sous la conversation et la liste des cartes, appuyer sur « 3 nouvelles » à côté de « 66 cartes » ouvre la première nouvelle carte, puis la suivante.</string>
     <string name="settingsAppearanceOwnLook">Réglé sur %2$s seulement. %1$s garde le sien.</string>

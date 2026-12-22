@@ -3778,6 +3778,7 @@
     <string name="panelChangeInboxLink">关联收件箱</string>
     <string name="panelChangeIntegrationCheck">检查集成</string>
     <string name="panelChangeIntegrationSettings">集成的设置</string>
+    <string name="panelChangeKeepPromisedSteps">Keep promised steps open</string>
     <string name="panelChangeKeptJobCheck">检查保留的作业</string>
     <string name="panelChangeLanguage">语言</string>
     <string name="panelChangeModelPins">每类任务使用的模型</string>
@@ -5766,6 +5767,8 @@
     <string name="settingsAppearanceHeading">外观</string>
     <string name="settingsAppearanceKeepMaximized">保持卡片最大化</string>
     <string name="settingsAppearanceKeepMaximizedDescription">最大化一张卡片后，所有卡片都会保持最大化，直到你还原其中一张。</string>
+    <string name="settingsAppearanceKeepPromisedSteps">Keep promised steps open</string>
+    <string name="settingsAppearanceKeepPromisedStepsDescription">When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.</string>
     <string name="settingsAppearanceNewOpensCards">从新卡片数打开新卡片</string>
     <string name="settingsAppearanceNewOpensCardsDescription">在对话和卡片列表下方，按“66 张卡片”旁的“3 张新卡片”会打开第一张新卡片，再按一次打开下一张。</string>
     <string name="settingsAppearanceOwnLook">仅在 %2$s 上设置。%1$s 保留自己的设置。</string>

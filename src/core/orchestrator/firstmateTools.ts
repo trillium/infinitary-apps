@@ -7,6 +7,7 @@ import { type CardMutation, TURN_IMAGES_MAX, type TurnImage } from "@shared/card
 import { deviceUpdateCardOfOffer } from "@shared/deviceUpdateNudge";
 import type { HostReplyEmote } from "@shared/emotes";
 import { cardWordsMark, saidMark } from "@shared/i18n/said";
+import type { OwedStep } from "@shared/owedStep";
 import { shortTaskTitle } from "@shared/taskTitle";
 import { WORDS_SWITCH_ACTIONS, type WordsPassed } from "@shared/wordsAuthority";
 import { loadImages } from "../attachments";
@@ -86,6 +87,7 @@ import { premiumCanServe } from "./firstmateModelPick";
 import { type FirstmateTaskToolsHost, firstmateTaskTools } from "./firstmateTaskTools";
 import { keepInLine, type LineKeepDirection } from "./lineKeep";
 import { readOpenWork } from "./openWork";
+import { fileOwedSteps, owesRefusal, workStarted } from "./owedSteps";
 import { servedTaskTitle } from "./readerData";
 import { startedReply } from "./replyLine";
 import { writeStartedLine } from "./startedFromCard";
@@ -593,6 +595,46 @@ export function buildFirstmateTools(
       );
     }
   };
+  // Promised steps stay open (docs/task-capture.md): the typed `owes` list is
+  // filed once per card place, and a note that leaves it out for a message
+  // with no work started is refused once.
+  const keepsPromisedSteps = (): boolean =>
+    host.options.settings.getAppearance().keepPromisedSteps !== false;
+  const refusedOwes = new Set<string>();
+  const fileOwed = (
+    owes: readonly OwedStep[] | undefined,
+    cardId: string,
+    recordId: string | undefined,
+  ): void => {
+    const ask = host.asks.current();
+    if (!owes?.length || !ask || !keepsPromisedSteps()) return;
+    const filed = fileOwedSteps(host.options.tasks, {
+      ask: ask.id,
+      cardId,
+      ...(recordId ? { recordId } : {}),
+      owes,
+      attach: (taskId) => host.asks.attach(taskId, "emit_card", true),
+    });
+    if (filed.length) void supervisor.watch.sweepGates(Date.now());
+  };
+  const owesLint = (card: EmittedCard): string | undefined => {
+    if (card.owes !== undefined || card.actions.length > 0 || !keepsPromisedSteps()) return;
+    const ending = supervisor.askEnding;
+    const unstarted = host.asks.credited(host.turn.read).filter((askId) => {
+      const ask = host.options.tasks.capture.getAsk(askId);
+      const thread = ask && ending.thread(askId);
+      return (
+        thread &&
+        ask.answeredAt === null &&
+        !ask.typedUnder &&
+        !refusedOwes.has(askId) &&
+        !workStarted(host.options.tasks, ending.ownWork(thread))
+      );
+    });
+    if (!unstarted.length) return;
+    for (const askId of unstarted) refusedOwes.add(askId);
+    return owesRefusal(unstarted);
+  };
   const emitCard = createEmitCardTool(
     (card) => {
       // A write on someone else's card is a contribution
@@ -611,7 +653,8 @@ export function buildFirstmateTools(
       );
       host.decisions.noteCard(cardId);
       // Attach first (P1): the card lands on its task, or files one.
-      recordCardFiling(host, card, cardId);
+      const recordId = recordCardFiling(host, card, cardId);
+      fileOwed(card.owes, cardId, recordId);
       supervisor.declareStandaloneRequiredActions(card, cardId);
       // A write that left the card as it was and added a line is the first
       // mate's words in the card's thread, never a card shown again, so it is
@@ -689,7 +732,7 @@ export function buildFirstmateTools(
         refusal === steerNotAnswerRefusal(crewCard.taskId, crewCard, typed)
           ? { id: crewCard.id }
           : undefined;
-      return refusal;
+      return refusal ?? owesLint(card);
     },
     {
       role: "firstmate",
@@ -721,6 +764,7 @@ export function buildFirstmateTools(
         }
         const mutation = supervisor.cards.replyAs({ actor: "firstmate" }, { ...reply, cardId });
         noteTyped(mutation, others);
+        fileOwed(reply.owes, cardId, host.options.tasks.capture.taskForCard(cardId)?.id);
         return mutation;
       },
     },
@@ -1271,13 +1315,14 @@ export function buildFirstmateTools(
  * a filing line carrying the tasks this emit named (`cardRelated`), so a
  * revision replaces the card's list while the record's links only grow.
  */
-function recordCardFiling(host: FirstmateToolHost, card: EmittedCard, cardId: string): void {
+function recordCardFiling(host: FirstmateToolHost, card: EmittedCard, cardId: string): string {
   const refs = card.relatedTaskIds ?? [];
   const named = [
     ...new Set(refs.flatMap((ref) => host.options.tasks.resolve(ref)?.id ?? [])),
   ].filter((id) => id !== card.taskId);
   const recordId = fileCard(host, card, cardId, named);
   linkRelated(host, recordId, refs);
+  return recordId;
 }
 
 function fileCard(

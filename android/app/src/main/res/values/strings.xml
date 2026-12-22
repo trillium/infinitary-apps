@@ -3906,6 +3906,7 @@
     <string name="panelChangeInboxLink">Link an inbox</string>
     <string name="panelChangeIntegrationCheck">Check an integration</string>
     <string name="panelChangeIntegrationSettings">An integration\'s settings</string>
+    <string name="panelChangeKeepPromisedSteps">Keep promised steps open</string>
     <string name="panelChangeKeptJobCheck">Check a kept job</string>
     <string name="panelChangeLanguage">Language</string>
     <string name="panelChangeModelPins">Which model each kind of task uses</string>
@@ -5979,6 +5980,8 @@
     <string name="settingsAppearanceHeading">Appearance</string>
     <string name="settingsAppearanceKeepMaximized">Keep cards maximized</string>
     <string name="settingsAppearanceKeepMaximizedDescription">After you maximize a card, every card stays maximized until you restore one.</string>
+    <string name="settingsAppearanceKeepPromisedSteps">Keep promised steps open</string>
+    <string name="settingsAppearanceKeepPromisedStepsDescription">When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.</string>
     <string name="settingsAppearanceNewOpensCards">Open new cards from the new count</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.</string>
     <string name="settingsAppearanceOwnLook">Set on %2$s only. %1$s keeps its own.</string>

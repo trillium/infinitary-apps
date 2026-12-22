@@ -3387,6 +3387,7 @@
 "panelChangeInboxLink" = "Lier une boîte de réception";
 "panelChangeIntegrationCheck" = "Vérifier une intégration";
 "panelChangeIntegrationSettings" = "Les réglages d’une intégration";
+"panelChangeKeepPromisedSteps" = "Keep promised steps open";
 "panelChangeKeptJobCheck" = "Vérifier une tâche conservée";
 "panelChangeLanguage" = "Langue";
 "panelChangeModelPins" = "Le modèle de chaque type de tâche";
@@ -5120,6 +5121,8 @@
 "settingsAppearanceHeading" = "Apparence";
 "settingsAppearanceKeepMaximized" = "Garder les cartes agrandies";
 "settingsAppearanceKeepMaximizedDescription" = "Après avoir agrandi une carte, toutes les cartes restent agrandies jusqu’à ce que vous en restauriez une.";
+"settingsAppearanceKeepPromisedSteps" = "Keep promised steps open";
+"settingsAppearanceKeepPromisedStepsDescription" = "When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.";
 "settingsAppearanceNewOpensCards" = "Ouvrir les nouvelles cartes depuis leur nombre";
 "settingsAppearanceNewOpensCardsDescription" = "Sous la conversation et la liste des cartes, appuyer sur « 3 nouvelles » à côté de « 66 cartes » ouvre la première nouvelle carte, puis la suivante.";
 "settingsAppearanceOwnLook" = "Réglé sur %2$@ seulement. %1$@ garde le sien.";

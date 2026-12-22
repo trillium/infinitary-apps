@@ -307,6 +307,13 @@ export const appearanceSchema = z.strictObject({
    * written only while off, so an older build never meets it.
    */
   cursorlessCardCursor: z.boolean().optional(),
+   * Whether the first mate's note or thread reply to a captain message files
+   * each step it promises as a task assigned to itself (`docs/task-capture.md`,
+   * "Promised steps stay open"). Missing means on, on a fresh install and an
+   * older one. The core keeps it in a row of its own, written only while off,
+   * so an older build never meets it.
+   */
+  keepPromisedSteps: z.boolean().optional(),
   /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means

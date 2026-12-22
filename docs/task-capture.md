@@ -16,6 +16,21 @@ The ask attaches to the answer's own record, which is headed first mate and name
 Only a decision whose buttons act on a task, and a review relay, carry `task_id`.
 An answer given while the first mate handles a crewmate's report saves that report as its record's origin, and the message that report's work covers ends on it as it would on a card about that work.
 
+## Promised steps stay open
+
+A first mate's note or thread reply to a captain message often promises more work ("I will rebuild the card and tell you").
+Promised words alone do not survive a condense, so the note lists each step it still owes in a typed field, `owes: [{title, goal}]` on `emit_card` (FORK-1158, part promised-steps; fork-only, `.capabilities/promised-steps-stay-open.md`).
+`src/core/orchestrator/owedSteps.ts` files each step once, reusing the path of `src/core/tasks/firstmateSteps.ts`:
+
+- A task assigned to the first mate (`WorkShape.doer` firstmate), `when-ready` with nothing to wait for, so the ready sweep hands it over and wakes the first mate. It is attached to the message through `attachAsk`, related to the card's record, and listed in the first mate's context `firstmate_tasks` with `promised_for_message` after any condense.
+- The task's id comes from the card and the step's place in its list, and its delivery record carries `owedStep` with the message, the card and the place. A revision of the same note, or a restart, finds the task and files nothing again; a closed step is never filed again.
+- It closes only with evidence (`settle_task` done) or a drop with a reason (`update_task`), as a merge's first-mate step does.
+- An empty `owes` files nothing and says nothing is owed. The host never reads the note's words.
+- A note, not a decision card, for a captain message with no work started that leaves `owes` out is refused once per message; the refusal says to pass the steps or an empty list. A message counts as having work started when a task for it has started, closed done, or was handed to the first mate.
+- Settings, Appearance, Keep promised steps open, on by default (the `keep-promised-steps` row, written only while off, so no migration adds it), turns the filing and the refusal off together; the first mate turns it as the switch does.
+
+The `owedStep` mark is a new key in a task's change evidence, which an older build reads as an unknown key and keeps (`docs/saved-data-compatibility.md`, "Promised steps").
+
 ## Mechanics
 
 1. `inf:converse` opens a `captain_asks` row before the first mate turn runs (`TaskService.capture.openAsk`, policy in `src/core/orchestrator/askCapture.ts`).

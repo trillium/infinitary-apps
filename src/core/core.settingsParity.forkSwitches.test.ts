@@ -211,6 +211,23 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     const on = await asked("cursorless-card-cursor", { on: true });
     expect(await appearance()).toEqual(was);
     expect(on.lines).toEqual(["Cursorless uses the card cursor on"]);
+  // FORK-1158's part promised-steps, the captain's "keep promised next steps as open items": the
+  // first mate reads Keep promised steps open on in a fresh home and turns it off and on as its
+  // Settings switch does.
+  it("reads keep promised steps open on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "keep-promised-steps",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("keep-promised-steps", { on: false });
+    expect(await appearance()).toEqual({ ...was, keepPromisedSteps: false });
+    expect(off.lines).toEqual(["promised steps not filed"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("keep-promised-steps", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["promised steps kept open"]);
   });
 
   // The captain's line enders ask: the words that auto submit are a setting, on by default

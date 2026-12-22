@@ -3387,6 +3387,7 @@
 "panelChangeInboxLink" = "Połączenie skrzynki odbiorczej";
 "panelChangeIntegrationCheck" = "Sprawdzenie integracji";
 "panelChangeIntegrationSettings" = "Ustawienia integracji";
+"panelChangeKeepPromisedSteps" = "Keep promised steps open";
 "panelChangeKeptJobCheck" = "Sprawdzenie zachowanego procesu";
 "panelChangeLanguage" = "Język";
 "panelChangeModelPins" = "Którego modelu używa każdy rodzaj zadania";
@@ -5120,6 +5121,8 @@
 "settingsAppearanceHeading" = "Wygląd";
 "settingsAppearanceKeepMaximized" = "Utrzymuj karty zmaksymalizowane";
 "settingsAppearanceKeepMaximizedDescription" = "Po zmaksymalizowaniu karty każda karta pozostaje zmaksymalizowana, dopóki którejś nie przywrócisz.";
+"settingsAppearanceKeepPromisedSteps" = "Keep promised steps open";
+"settingsAppearanceKeepPromisedStepsDescription" = "When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.";
 "settingsAppearanceNewOpensCards" = "Open new cards from the new count";
 "settingsAppearanceNewOpensCardsDescription" = "Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.";
 "settingsAppearanceOwnLook" = "Ustawione tylko dla jednego komputera: %2$@. Komputer %1$@ zachowuje własny wygląd.";

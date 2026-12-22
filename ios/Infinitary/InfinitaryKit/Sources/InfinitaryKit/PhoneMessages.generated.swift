@@ -3521,6 +3521,7 @@ public enum PhoneMessages {
     public static func `panelChangeInboxLink`() -> String { PhoneWords.format("panelChangeInboxLink", []) }
     public static func `panelChangeIntegrationCheck`() -> String { PhoneWords.format("panelChangeIntegrationCheck", []) }
     public static func `panelChangeIntegrationSettings`() -> String { PhoneWords.format("panelChangeIntegrationSettings", []) }
+    public static func `panelChangeKeepPromisedSteps`() -> String { PhoneWords.format("panelChangeKeepPromisedSteps", []) }
     public static func `panelChangeKeptJobCheck`() -> String { PhoneWords.format("panelChangeKeptJobCheck", []) }
     public static func `panelChangeLanguage`() -> String { PhoneWords.format("panelChangeLanguage", []) }
     public static func `panelChangeModelPins`() -> String { PhoneWords.format("panelChangeModelPins", []) }
@@ -5339,6 +5340,8 @@ public enum PhoneMessages {
     public static func `settingsAppearanceHeading`() -> String { PhoneWords.format("settingsAppearanceHeading", []) }
     public static func `settingsAppearanceKeepMaximized`() -> String { PhoneWords.format("settingsAppearanceKeepMaximized", []) }
     public static func `settingsAppearanceKeepMaximizedDescription`() -> String { PhoneWords.format("settingsAppearanceKeepMaximizedDescription", []) }
+    public static func `settingsAppearanceKeepPromisedSteps`() -> String { PhoneWords.format("settingsAppearanceKeepPromisedSteps", []) }
+    public static func `settingsAppearanceKeepPromisedStepsDescription`() -> String { PhoneWords.format("settingsAppearanceKeepPromisedStepsDescription", []) }
     public static func `settingsAppearanceNewOpensCards`() -> String { PhoneWords.format("settingsAppearanceNewOpensCards", []) }
     public static func `settingsAppearanceNewOpensCardsDescription`() -> String { PhoneWords.format("settingsAppearanceNewOpensCardsDescription", []) }
     public static func `settingsAppearanceOwnLook`(`computer`: String, `place`: String) -> String { PhoneWords.format("settingsAppearanceOwnLook", [`computer`, `place`]) }
@@ -12769,6 +12772,7 @@ extension PhoneWords {
         "panelChangeInboxLink": [],
         "panelChangeIntegrationCheck": [],
         "panelChangeIntegrationSettings": [],
+        "panelChangeKeepPromisedSteps": [],
         "panelChangeKeptJobCheck": [],
         "panelChangeLanguage": [],
         "panelChangeModelPins": [],
@@ -14587,6 +14591,8 @@ extension PhoneWords {
         "settingsAppearanceHeading": [],
         "settingsAppearanceKeepMaximized": [],
         "settingsAppearanceKeepMaximizedDescription": [],
+        "settingsAppearanceKeepPromisedSteps": [],
+        "settingsAppearanceKeepPromisedStepsDescription": [],
         "settingsAppearanceNewOpensCards": [],
         "settingsAppearanceNewOpensCardsDescription": [],
         "settingsAppearanceOwnLook": ["computer", "place"],

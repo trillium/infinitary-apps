@@ -4162,6 +4162,7 @@
     <string name="panelChangeInboxLink">Создать ссылку на команду Infinitary</string>
     <string name="panelChangeIntegrationCheck">Проверить интеграцию</string>
     <string name="panelChangeIntegrationSettings">Настройки интеграции</string>
+    <string name="panelChangeKeepPromisedSteps">Keep promised steps open</string>
     <string name="panelChangeKeptJobCheck">Проверить оставленное задание</string>
     <string name="panelChangeLanguage">Язык</string>
     <string name="panelChangeModelPins">Какую модель использует каждый вид задач</string>
@@ -6405,6 +6406,8 @@
     <string name="settingsAppearanceHeading">Оформление</string>
     <string name="settingsAppearanceKeepMaximized">Оставлять карточки развёрнутыми</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Если развернуть карточку, все карточки остаются развёрнутыми, пока вы не вернёте одной из них прежний размер.</string>
+    <string name="settingsAppearanceKeepPromisedSteps">Keep promised steps open</string>
+    <string name="settingsAppearanceKeepPromisedStepsDescription">When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.</string>
     <string name="settingsAppearanceNewOpensCards">Открывать новые карточки по их числу</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Под разговором и списком карточек нажатие на «3 новые» рядом с «66 карточек» открывает первую новую карточку, затем следующую.</string>
     <string name="settingsAppearanceOwnLook">Задано только для одного компьютера: %2$s. У компьютера %1$s своё оформление.</string>

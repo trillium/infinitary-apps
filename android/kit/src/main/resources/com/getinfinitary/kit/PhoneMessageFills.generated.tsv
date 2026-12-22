@@ -3515,6 +3515,7 @@ panelChangeHomeOnly	setting
 panelChangeInboxLink		
 panelChangeIntegrationCheck		
 panelChangeIntegrationSettings		
+panelChangeKeepPromisedSteps		
 panelChangeKeptJobCheck		
 panelChangeLanguage		
 panelChangeModelPins		
@@ -5333,6 +5334,8 @@ settingsAppearanceCrewNotGrouped
 settingsAppearanceHeading		
 settingsAppearanceKeepMaximized		
 settingsAppearanceKeepMaximizedDescription		
+settingsAppearanceKeepPromisedSteps		
+settingsAppearanceKeepPromisedStepsDescription		
 settingsAppearanceNewOpensCards		
 settingsAppearanceNewOpensCardsDescription		
 settingsAppearanceOwnLook	computer,place	

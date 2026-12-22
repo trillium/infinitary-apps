@@ -4034,6 +4034,7 @@
     <string name="panelChangeInboxLink">Vincular uma caixa de entrada</string>
     <string name="panelChangeIntegrationCheck">Verificar uma integração</string>
     <string name="panelChangeIntegrationSettings">As configurações de uma integração</string>
+    <string name="panelChangeKeepPromisedSteps">Keep promised steps open</string>
     <string name="panelChangeKeptJobCheck">Verificar um trabalho mantido</string>
     <string name="panelChangeLanguage">Idioma</string>
     <string name="panelChangeModelPins">Qual modelo cada tipo de tarefa usa</string>
@@ -6192,6 +6193,8 @@
     <string name="settingsAppearanceHeading">Aparência</string>
     <string name="settingsAppearanceKeepMaximized">Manter os cartões maximizados</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Depois que você maximiza um cartão, todos ficam maximizados até você restaurar um.</string>
+    <string name="settingsAppearanceKeepPromisedSteps">Keep promised steps open</string>
+    <string name="settingsAppearanceKeepPromisedStepsDescription">When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.</string>
     <string name="settingsAppearanceNewOpensCards">Abrir os cartões novos pelo número de novos</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Abaixo da conversa e da lista de cartões, pressionar “3 novos” ao lado de “66 cartões” abre o primeiro cartão novo e depois o próximo.</string>
     <string name="settingsAppearanceOwnLook">Definido só em %2$s. %1$s mantém o próprio.</string>

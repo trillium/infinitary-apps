@@ -3387,6 +3387,7 @@
 "panelChangeInboxLink" = "Создать ссылку на команду Infinitary";
 "panelChangeIntegrationCheck" = "Проверить интеграцию";
 "panelChangeIntegrationSettings" = "Настройки интеграции";
+"panelChangeKeepPromisedSteps" = "Keep promised steps open";
 "panelChangeKeptJobCheck" = "Проверить оставленное задание";
 "panelChangeLanguage" = "Язык";
 "panelChangeModelPins" = "Какую модель использует каждый вид задач";
@@ -5120,6 +5121,8 @@
 "settingsAppearanceHeading" = "Оформление";
 "settingsAppearanceKeepMaximized" = "Оставлять карточки развёрнутыми";
 "settingsAppearanceKeepMaximizedDescription" = "Если развернуть карточку, все карточки остаются развёрнутыми, пока вы не вернёте одной из них прежний размер.";
+"settingsAppearanceKeepPromisedSteps" = "Keep promised steps open";
+"settingsAppearanceKeepPromisedStepsDescription" = "When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.";
 "settingsAppearanceNewOpensCards" = "Открывать новые карточки по их числу";
 "settingsAppearanceNewOpensCardsDescription" = "Под разговором и списком карточек нажатие на «3 новые» рядом с «66 карточек» открывает первую новую карточку, затем следующую.";
 "settingsAppearanceOwnLook" = "Задано только для одного компьютера: %2$@. У компьютера %1$@ своё оформление.";

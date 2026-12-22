@@ -20,6 +20,7 @@ import { thisDesktop } from "../design/core/desktop";
 import { isView } from "../devices/viewWords";
 import { FontRows } from "./FontRows";
 import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
+import { PromisedStepsRow } from "./PromisedStepsRow";
 import { ROW_GAP, SECTION_GAP, SectionLabel, SettingRow } from "./settingRows";
 import { ThemeTiles } from "./ThemeTiles";
 
@@ -400,6 +401,7 @@ export function AppearanceTab() {
             />
           }
         />
+        <PromisedStepsRow />
         {groupingShown && (
           <SettingRow
             id="crew-grouping"

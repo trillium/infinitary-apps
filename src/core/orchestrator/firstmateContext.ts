@@ -1293,6 +1293,9 @@ export class FirstmateContext {
                 ? "handed to you at the next sweep"
                 : `unstarted: ${seatTool("update_task")} start_now or the captain's Start hands it to you`,
           ...(waits.length ? { blocked_by: waits } : {}),
+          ...(record.delivery?.owedStep
+            ? { promised_for_message: record.delivery.owedStep.ask }
+            : {}),
           ...(step
             ? {
                 after_merge_of: origin ? origin.key || origin.id : step.origin,

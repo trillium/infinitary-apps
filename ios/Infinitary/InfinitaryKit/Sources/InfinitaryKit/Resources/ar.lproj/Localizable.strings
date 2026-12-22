@@ -3387,6 +3387,7 @@
 "panelChangeInboxLink" = "ربط صندوق وارد";
 "panelChangeIntegrationCheck" = "فحص تكامل";
 "panelChangeIntegrationSettings" = "إعدادات تكامل";
+"panelChangeKeepPromisedSteps" = "Keep promised steps open";
 "panelChangeKeptJobCheck" = "فحص مهمة محفوظة";
 "panelChangeLanguage" = "اللغة";
 "panelChangeModelPins" = "النموذج لكل نوع من المهام";
@@ -5120,6 +5121,8 @@
 "settingsAppearanceHeading" = "المظهر";
 "settingsAppearanceKeepMaximized" = "إبقاء البطاقات مكبّرة";
 "settingsAppearanceKeepMaximizedDescription" = "بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.";
+"settingsAppearanceKeepPromisedSteps" = "Keep promised steps open";
+"settingsAppearanceKeepPromisedStepsDescription" = "When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.";
 "settingsAppearanceNewOpensCards" = "فتح البطاقات الجديدة من عددها";
 "settingsAppearanceNewOpensCardsDescription" = "أسفل المحادثة وقائمة البطاقات، يفتح الضغط على «3 جديدة» بجانب «66 بطاقة» أول بطاقة جديدة، ثم التالية.";
 "settingsAppearanceOwnLook" = "مضبوط على %2$@ فقط. يحتفظ %1$@ بإعداده الخاص.";

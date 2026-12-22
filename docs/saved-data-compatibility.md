@@ -638,6 +638,11 @@ The appearance it hands a view carries `hatsLineHeight` only for a view whose he
 Whether a Cursorless take or pre or post on a card body's words starts the card's visual mode or cursor (`docs/hats.md`, "Cursorless on the card cursor") is the `cursorless-card-cursor` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build never meets it.
 It is part of the look rather than the `hats` row, whose strict schema an older build would refuse whole if it met a new field.
 The appearance it hands a view carries `cursorlessCardCursor` only for a view whose hello lists the `cursorless-card-cursor` change (`unreadLook`).
+## Promised steps
+
+Keeping the first mate's promised steps as open tasks (`docs/task-capture.md`, "Promised steps stay open") is the `keep-promised-steps` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and files nothing.
+A step it filed is an ordinary task row whose change evidence carries `owedStep` (the message, the card and the step's place); a field a build does not know is evidence, so an older build opens the record, lists the task as assigned to the first mate and drops nothing.
+The appearance it hands a view carries `keepPromisedSteps` only for a view whose hello lists the `keep-promised-steps` change (`unreadLook`).
 
 ## Line enders
 

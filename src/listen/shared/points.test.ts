@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { cardWords } from "@shared/cardWords";
 import { describe, expect, it } from "vitest";
 import { modelText, outlinePoints } from "./points";
 
@@ -23,18 +24,11 @@ describe("outlinePoints", () => {
 });
 
 describe("modelText", () => {
-  it("gives the model the card's outline, its figures and question by name, the folded details last and the buttons", () => {
+  it("gives the model the title, the card's own words and the buttons last", () => {
     const text = modelText(PLAN, ["Save and defer", "Abandon", "Start the next step"]);
     const lines = text.split("\n");
     expect(lines[0]).toBe(`Title: ${PLAN.title}`);
-    expect(lines).toContain("## Six pieces, and what each one needs first");
-    expect(lines).toContain(
-      '[Question: When does your Mac show "+ A phone" with its code to scan?]',
-    );
-    expect(lines.filter((line) => line.startsWith("[Figure: "))).toHaveLength(3);
-    const folded = lines.indexOf("Folded details:");
-    expect(folded).toBeGreaterThan(lines.findLastIndex((line) => line.startsWith("## ")));
-    expect(lines[folded + 1]).toMatch(/^Evidence and exact names: The rule:/);
+    expect(text).toContain(cardWords(PLAN.body));
     expect(lines.at(-1)).toBe(
       "Buttons (the app reads these itself): Save and defer; Abandon; Start the next step",
     );

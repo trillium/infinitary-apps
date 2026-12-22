@@ -1,5 +1,5 @@
 import { HEADING_TAGS } from "@shared/cardHeadings";
-import { hasHook } from "@shared/codeNames";
+import { cardWords } from "@shared/cardWords";
 import { DomUtils, parseDocument } from "htmlparser2";
 import { type AnyNode, type Element, isElement } from "./dom";
 
@@ -18,10 +18,20 @@ const POINT_WORDS = 40;
 /** The most characters of a card the model reads. */
 export const MODEL_TEXT_MAX = 12_000;
 
-const SKIPPED = new Set(["script", "style", "template", "svg", "noscript"]);
+// Folds, figures and questions are no points (see outlinePoints), so their words are not read as text.
+const SKIPPED = new Set([
+  "script",
+  "style",
+  "template",
+  "svg",
+  "noscript",
+  "details",
+  "figure",
+  "fieldset",
+]);
 const BLOCKS = new Set(["p", "li", "dd", "blockquote"]);
 
-type Block = { kind: "heading" | "text" | "figure" | "question" | "folded"; words: string };
+type Block = { kind: "heading" | "text"; words: string };
 
 const words = (node: AnyNode) => DomUtils.textContent(node).replace(/\s+/g, " ").trim();
 
@@ -34,39 +44,6 @@ function blocksOf(body: string): Block[] {
       const node = child as Element;
       const name = node.name.toLowerCase();
       if (SKIPPED.has(name) || node.attribs.hidden !== undefined) continue;
-      if (name === "details") {
-        // The summary names what the fold holds, so it leads its words as a label.
-        const children = node.children as AnyNode[];
-        const summary = children.find(
-          (one) => isElement(one) && one.name.toLowerCase() === "summary",
-        );
-        const label = summary ? words(summary) : "";
-        const rest = children
-          .filter((one) => one !== summary)
-          .map(words)
-          .filter((one) => one !== "")
-          .join(" ");
-        const said = label && rest ? `${label}: ${rest}` : label || rest;
-        if (said) blocks.push({ kind: "folded", words: said });
-        continue;
-      }
-      if (name === "figure") {
-        const caption = DomUtils.findOne(
-          (one) => one.name.toLowerCase() === "figcaption",
-          node.children as AnyNode[],
-        );
-        const said = caption ? words(caption) : (node.attribs["aria-label"] ?? "").trim();
-        if (said && !hasHook(node.attribs, "wording")) blocks.push({ kind: "figure", words: said });
-        continue;
-      }
-      if (name === "fieldset") {
-        const legend = DomUtils.findOne(
-          (one) => one.name.toLowerCase() === "legend",
-          node.children as AnyNode[],
-        );
-        if (legend) blocks.push({ kind: "question", words: words(legend) });
-        continue;
-      }
       if (HEADING_TAGS.has(name)) {
         const said = words(node);
         if (said) blocks.push({ kind: "heading", words: said });
@@ -131,26 +108,14 @@ export function outlinePoints(body: string): string[] {
 
 /**
  * The card in plain words for the model that condenses it: its title, then
- * each block marked with what it is, the folded details last, and the
- * buttons named so the model knows the choice without reading it out.
+ * the card's own words (`cardWords`, the same reading the task record keeps),
+ * and the buttons named so the model knows the choice without reading it out.
  */
 export function modelText(card: { title: string; body: string }, buttons: string[]): string {
-  const blocks = blocksOf(card.body);
-  const open = blocks.filter((block) => block.kind !== "folded");
-  const folded = blocks.filter((block) => block.kind === "folded");
-  const line = (block: Block) =>
-    block.kind === "heading"
-      ? `\n## ${block.words}`
-      : block.kind === "figure"
-        ? `[Figure: ${block.words}]`
-        : block.kind === "question"
-          ? `[Question: ${block.words}]`
-          : block.words;
   const text = [
     `Title: ${card.title}`,
     "",
-    ...open.map(line),
-    ...(folded.length ? ["", "Folded details:", ...folded.map((block) => block.words)] : []),
+    cardWords(card.body),
     ...(buttons.length ? ["", `Buttons (the app reads these itself): ${buttons.join("; ")}`] : []),
   ].join("\n");
   return text.length <= MODEL_TEXT_MAX ? text : `${text.slice(0, MODEL_TEXT_MAX)}…`;

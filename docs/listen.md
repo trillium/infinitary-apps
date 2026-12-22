@@ -45,7 +45,7 @@ The points come from the Claude client on the same computer, which condenses the
 The client runs headless with a small fast model, no tools, no saved session and nothing but the card's words on its input.
 It reads none of the person's own Claude settings, hooks or memory, as the app's own Claude sessions read none (`--setting-sources=` with no source, and `CLAUDE_SESSION_ENV`).
 One card is condensed at a time, and the card shown now goes next: a card paged past before its turn is condensed when it is shown again, so paging through cards starts no client per card.
-The words it reads are the card's title, its sections in order, its figures' captions, its questions and what it folds, with its buttons named so it leaves them out (`modelText`).
+The words it reads are the card's title and the card's own words, the reading the task record keeps (`cardWords`), with its buttons named so it leaves them out (`modelText`).
 A card is condensed once: Listen keeps its points in `summaries.json` in its own folder, keyed by the card's title, body and language, and keeps the newest 300 cards.
 A folder Listen cannot write keeps the points for that run only, and the card is still spoken.
 A card whose words change is condensed again.
@@ -69,7 +69,7 @@ After a press, Listen says what it sent and moves to the next card; a refusal, o
 
 These words work at any time: repeat (the question or choices again), summary (the whole card from its title), choices, next, back, stop, down and up; skip passes an optional question.
 Escape stops speaking, Page Down and Page Up move to the next and the previous card, and the Down and Up arrows scroll the figures.
-The words Listen hears are in the catalog (`src/shared/i18n/messages/*/listen.json`), in every catalog language.
+The words Listen hears are in the catalog (`src/shared/i18n/messages/en/listen.json`), in English only: every other language shows them in English (`.capabilities/english-only/messages.txt`, `docs/i18n.md`, "Translating").
 
 ## Running it
 

@@ -41,10 +41,10 @@ describe("heardOf", () => {
     });
   });
 
-  it("reads a pick said in Japanese with its counter, and Arabic's own digits", () => {
-    setCurrentLanguage("ja");
-    expect(heardOf("2番", CHOICES, catalogWords())).toEqual({ kind: "picks", picks: [1] });
-    setCurrentLanguage("ar");
+  it("reads a pick said with a counter written against its digit, and Arabic's own digits", () => {
+    // Listen's words are English only (docs/i18n.md), so the counter 番 of a Japanese pick is given here.
+    const counted = { ...catalogWords(), filler: ["番"] };
+    expect(heardOf("2番", CHOICES, counted)).toEqual({ kind: "picks", picks: [1] });
     expect(heardOf("٣", CHOICES, catalogWords())).toEqual({ kind: "picks", picks: [2] });
   });
 });

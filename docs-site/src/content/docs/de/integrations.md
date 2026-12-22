@@ -468,7 +468,7 @@ Jedes Programm hat in den Einstellungen unter Integrationen einen Schalter, **Mi
 Jedes Programm hat außerdem einen Schalter **Alles erlauben**. Ist er an, gilt jede Fähigkeit und Zustimmung als erlaubt, auch später hinzugekommene Arten, und die einzelnen Haken erscheinen als abgedeckt; ist er aus, gelten Ihre eigenen Haken wieder, so wie Sie sie gelassen haben. Jede Änderung, die Sie oder ein Admin-Programm an einer Fähigkeit, einer Zustimmung oder dem Schalter vornehmen, hinterlässt eine Zeile in der Aktivität mit dem Namen des Programms und dem, was sich geändert hat.
 Für jede Art von Schaltfläche gibt es eine, vom Zusammenführen bis zu einer Freigabe für Geheimnisse, sodass ein Programm mit allen Häkchen die Schaltflächen drückt, die du drückst.
 **Andere Programme erlauben oder ablehnen und festlegen, was jedes darf** macht ein Programm zum Admin: Es lässt andere Programme ohne Karte zu, legt fest, was jedes darf, und kann ein weiteres zum Admin machen.
-**Programme andere Programme erlauben lassen** über den verbundenen Diensten schaltet das für alle Admins auf einmal aus.
+**Let programs allow other programs** über den verbundenen Diensten schaltet das für alle Admins auf einmal aus.
 Es ist an, bis du es ausschaltest; solange es aus ist, lässt nur du Programme zu und legst fest, was jedes darf, ein Admin behält sein Häkchen ohne Wirkung, und du kannst dieses Häkchen keinem weiteren Programm geben.
 Ein Programm, bei dem du **Nicht jetzt** gewählt oder das du auf ein Projekt beschränkt hast, bleibt, wie du es gelassen hast.
 Eine Freigabe für Geheimnisse, die ein Programm erlaubt, verlangt weiterhin die Systembestätigung auf deinem Computer.

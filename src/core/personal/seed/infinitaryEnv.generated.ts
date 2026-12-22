@@ -1554,6 +1554,7 @@ declare module "@infinitary/contracts" {
     | "crew-slots-reset"
     | "model-use-when"
     | "crew-speed"
+    | "cursorless-engine"
     | "custom-connection-file"
     | "decision-model"
     | "decision-use-off"

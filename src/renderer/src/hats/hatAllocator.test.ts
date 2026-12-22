@@ -1,7 +1,12 @@
-import { DEFAULT_HATS } from "@shared/hats";
-import { describe, expect, it } from "vitest";
+import {
+  type CursorlessEngineSettings,
+  DEFAULT_CURSORLESS_ENGINE,
+  type HatStabilityName,
+} from "@shared/cursorlessEngine";
+import { DEFAULT_HATS, type HatsSettings } from "@shared/hats";
+import { afterEach, describe, expect, it } from "vitest";
 import type { TokenHat } from "../cursorless/lib-common/index";
-import { allocateOver, editorsOver, forgetHats } from "./hatAllocator";
+import { allocateOver, configureEngine, editorsOver, forgetHats } from "./hatAllocator";
 import type { HatLine } from "./hatTargets";
 
 /** Read-only lines as the scan makes them; `owner` stands for the box the line's slots belong to. */
@@ -212,5 +217,75 @@ describe("hats written down from Cursorless's documented rules", () => {
     }
     const editors = editorsOver(lines, { x: 0, y: 20 });
     expect(editors.nearest).toBe(editors.page);
+  });
+});
+
+/**
+ * Intent: word separators and hat stability are settings, so hats can match VS Code (the captain's answer on the
+ * Cursorless hats card, Dec 17). Each expected hat is written down from VS Code's own words for the two settings
+ * (`cursorless.wordSeparators`, `cursorless.experimental.hatStability`): a separator keeps an identifier one word,
+ * greedy "always put[s] the best hats near the cursor", balanced moves a hat "only to avoid having colored shapes near
+ * the cursor", and stable "only to ensure that the tokens near the cursor have a hat at all".
+ */
+describe("Settings' word separators and hat stability", () => {
+  afterEach(() => configureEngine(DEFAULT_CURSORLESS_ENGINE));
+
+  function engine(change: Partial<CursorlessEngineSettings>): void {
+    configureEngine({ ...DEFAULT_CURSORLESS_ENGINE, ...change });
+  }
+
+  /** The words that wear a hat over `text`. */
+  function hatWords(text: string): string[] {
+    return allocate([text])
+      .map((hat) => hat.slice(0, hat.indexOf(": ")))
+      .sort();
+  }
+
+  it("splits a hyphenated identifier at VS Code's default, and keeps it one word under one hat once - is a separator", () => {
+    expect(hatWords("alpha-beta")).toEqual(["-", "alpha", "beta"]);
+    engine({ wordSeparators: ["_", "-"] });
+    expect(hatWords("alpha-beta")).toEqual(["alpha-beta"]);
+  });
+
+  it("splits a snake_case identifier once _ is no longer a separator", () => {
+    expect(hatWords("gamma_delta")).toEqual(["gamma_delta"]);
+    engine({ wordSeparators: ["-"] });
+    expect(hatWords("gamma_delta")).toEqual(["_", "delta", "gamma"]);
+  });
+
+  /**
+   * The hat style of the last of `count` one-letter lines, after the cursor moves to it from the first:
+   * the first placement gives it the worst hat, and the second asks whether to move a better one to it.
+   */
+  function lastHatAfterMove(
+    stability: HatStabilityName,
+    count: number,
+    settings: HatsSettings = DEFAULT_HATS,
+  ): string {
+    engine({ hatStability: stability });
+    forgetHats();
+    const owners = Array.from({ length: count }, () => ({}));
+    const lines = owners.map(() => "a");
+    const first = allocateOver(linesOf(lines, owners), settings, { x: 0, y: 0 });
+    const moved = allocateOver(linesOf(lines, owners), settings, { x: 0, y: (count - 1) * 20 });
+    const last = (hats: readonly TokenHat[]) =>
+      hats.find((hat) => hat.token.range.start.line === count - 1)?.hatStyle;
+    expect(last(first), "the last line's first hat").not.toBe("default");
+    return last(moved) ?? "none";
+  }
+
+  it("moves the gray hat to the word the cursor moves to when greedy, and leaves a colored dot where it is when balanced or stable", () => {
+    // Three one-letter lines, with the cursor on the first: gray, blue, then green over the last.
+    expect(lastHatAfterMove("greedy", 3)).toBe("default");
+    expect(lastHatAfterMove("balanced", 3)).toBe("green");
+    expect(lastHatAfterMove("stable", 3)).toBe("green");
+  });
+
+  it("moves a colored shape off the word the cursor moves to when balanced, and leaves it there when stable", () => {
+    // Eight one-letter lines with the fox on: six plain hats, then two foxes, the last over the last line.
+    const fox = { ...DEFAULT_HATS, shapes: { ...DEFAULT_HATS.shapes, fox: true } };
+    const plain = ["default", "blue", "green", "red", "pink", "yellow"];
+    expect(plain).toContain(lastHatAfterMove("balanced", 8, fox));
+    expect(lastHatAfterMove("stable", 8, fox)).toBe("blue-fox");
   });
 });

@@ -21,8 +21,9 @@ import type { RecordedKey } from "@shared/ipc";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { onHatsMoved } from "../plugins/frames/frameHatsAsk";
+import { useCursorlessEngine } from "./cursorlessEngineState";
 import { runHatAction } from "./hatActions";
-import { forgetHats, type PlacedHat, placeAllHats } from "./hatAllocator";
+import { configureEngine, forgetHats, type PlacedHat, placeAllHats } from "./hatAllocator";
 import {
   hasFramePages,
   pageIsLive,
@@ -103,6 +104,7 @@ function isOwn(record: MutationRecord): boolean {
  */
 export function HatsOverlay() {
   const view = useHats();
+  const engine = useCursorlessEngine().settings;
   const active = hatsActive(view);
   const spaced = useShellStore((s) => s.hatsLineHeight);
   const [hats, setHatsState] = useState<PlacedHat[]>([]);
@@ -167,6 +169,7 @@ export function HatsOverlay() {
           ? { x: focused.left + focused.width / 2, y: focused.top + focused.height / 2 }
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
       const scan = scanHatLines();
+      configureEngine(engine);
       try {
         return placeAllHats(
           [...scan.lines, ...framed].sort(
@@ -313,7 +316,7 @@ export function HatsOverlay() {
       document.removeEventListener("animationend", soon, true);
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [active, view.settings, isTaking, setHats, spaced]);
+  }, [active, view.settings, engine, isTaking, setHats, spaced]);
 
   useEffect(() => {
     if (!isTaking) return;

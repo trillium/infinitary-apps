@@ -6630,12 +6630,22 @@ public enum PhoneMessages {
     public static func `settingsKeyboardCursorlessHeightDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessHeightDescription", []) }
     public static func `settingsKeyboardCursorlessLineHeight`() -> String { PhoneWords.format("settingsKeyboardCursorlessLineHeight", []) }
     public static func `settingsKeyboardCursorlessLineHeightDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessLineHeightDescription", []) }
+    public static func `settingsKeyboardCursorlessSeparators`() -> String { PhoneWords.format("settingsKeyboardCursorlessSeparators", []) }
+    public static func `settingsKeyboardCursorlessSeparatorsDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessSeparatorsDescription", []) }
     public static func `settingsKeyboardCursorlessShapes`() -> String { PhoneWords.format("settingsKeyboardCursorlessShapes", []) }
     public static func `settingsKeyboardCursorlessShapesDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessShapesDescription", []) }
     public static func `settingsKeyboardCursorlessShowOnStart`() -> String { PhoneWords.format("settingsKeyboardCursorlessShowOnStart", []) }
     public static func `settingsKeyboardCursorlessShowOnStartDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessShowOnStartDescription", []) }
     public static func `settingsKeyboardCursorlessSize`() -> String { PhoneWords.format("settingsKeyboardCursorlessSize", []) }
     public static func `settingsKeyboardCursorlessSizeDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessSizeDescription", []) }
+    public static func `settingsKeyboardCursorlessStability`() -> String { PhoneWords.format("settingsKeyboardCursorlessStability", []) }
+    public static func `settingsKeyboardCursorlessStabilityBalanced`() -> String { PhoneWords.format("settingsKeyboardCursorlessStabilityBalanced", []) }
+    public static func `settingsKeyboardCursorlessStabilityBalancedMeaning`() -> String { PhoneWords.format("settingsKeyboardCursorlessStabilityBalancedMeaning", []) }
+    public static func `settingsKeyboardCursorlessStabilityDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessStabilityDescription", []) }
+    public static func `settingsKeyboardCursorlessStabilityGreedy`() -> String { PhoneWords.format("settingsKeyboardCursorlessStabilityGreedy", []) }
+    public static func `settingsKeyboardCursorlessStabilityGreedyMeaning`() -> String { PhoneWords.format("settingsKeyboardCursorlessStabilityGreedyMeaning", []) }
+    public static func `settingsKeyboardCursorlessStabilityStable`() -> String { PhoneWords.format("settingsKeyboardCursorlessStabilityStable", []) }
+    public static func `settingsKeyboardCursorlessStabilityStableMeaning`() -> String { PhoneWords.format("settingsKeyboardCursorlessStabilityStableMeaning", []) }
     public static func `settingsKeyboardFree`() -> String { PhoneWords.format("settingsKeyboardFree", []) }
     public static func `settingsKeyboardHeading`() -> String { PhoneWords.format("settingsKeyboardHeading", []) }
     public static func `settingsKeyboardJobChangesInputSource`(`key`: String) -> String { PhoneWords.format("settingsKeyboardJobChangesInputSource", [`key`]) }
@@ -9056,6 +9066,7 @@ public enum PhoneMessages {
     public static func `viewBrowserHttpUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewBrowserHttpUpdateThere", [`mac`]) }
     public static func `viewCheatsheetUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewCheatsheetUpdateThere", [`mac`]) }
     public static func `viewControlOnAgain`(`name`: String) -> String { PhoneWords.format("viewControlOnAgain", [`name`]) }
+    public static func `viewCursorlessEngineUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewCursorlessEngineUpdateThere", [`mac`]) }
     public static func `viewDevicesAddAbilitiesUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewDevicesAddAbilitiesUpdateThere", [`mac`]) }
     public static func `viewFromHomeOnly`(`mac`: String) -> String { PhoneWords.format("viewFromHomeOnly", [`mac`]) }
     public static func `viewFromHomeOnlyThere`() -> String { PhoneWords.format("viewFromHomeOnlyThere", []) }
@@ -15822,12 +15833,22 @@ extension PhoneWords {
         "settingsKeyboardCursorlessHeightDescription": [],
         "settingsKeyboardCursorlessLineHeight": [],
         "settingsKeyboardCursorlessLineHeightDescription": [],
+        "settingsKeyboardCursorlessSeparators": [],
+        "settingsKeyboardCursorlessSeparatorsDescription": [],
         "settingsKeyboardCursorlessShapes": [],
         "settingsKeyboardCursorlessShapesDescription": [],
         "settingsKeyboardCursorlessShowOnStart": [],
         "settingsKeyboardCursorlessShowOnStartDescription": [],
         "settingsKeyboardCursorlessSize": [],
         "settingsKeyboardCursorlessSizeDescription": [],
+        "settingsKeyboardCursorlessStability": [],
+        "settingsKeyboardCursorlessStabilityBalanced": [],
+        "settingsKeyboardCursorlessStabilityBalancedMeaning": [],
+        "settingsKeyboardCursorlessStabilityDescription": [],
+        "settingsKeyboardCursorlessStabilityGreedy": [],
+        "settingsKeyboardCursorlessStabilityGreedyMeaning": [],
+        "settingsKeyboardCursorlessStabilityStable": [],
+        "settingsKeyboardCursorlessStabilityStableMeaning": [],
         "settingsKeyboardFree": [],
         "settingsKeyboardHeading": [],
         "settingsKeyboardJobChangesInputSource": ["key"],
@@ -18248,6 +18269,7 @@ extension PhoneWords {
         "viewBrowserHttpUpdateThere": ["mac"],
         "viewCheatsheetUpdateThere": ["mac"],
         "viewControlOnAgain": ["name"],
+        "viewCursorlessEngineUpdateThere": ["mac"],
         "viewDevicesAddAbilitiesUpdateThere": ["mac"],
         "viewFromHomeOnly": ["mac"],
         "viewFromHomeOnlyThere": [],

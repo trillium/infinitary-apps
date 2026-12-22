@@ -6624,12 +6624,22 @@ settingsKeyboardCursorlessHeight
 settingsKeyboardCursorlessHeightDescription		
 settingsKeyboardCursorlessLineHeight		
 settingsKeyboardCursorlessLineHeightDescription		
+settingsKeyboardCursorlessSeparators		
+settingsKeyboardCursorlessSeparatorsDescription		
 settingsKeyboardCursorlessShapes		
 settingsKeyboardCursorlessShapesDescription		
 settingsKeyboardCursorlessShowOnStart		
 settingsKeyboardCursorlessShowOnStartDescription		
 settingsKeyboardCursorlessSize		
 settingsKeyboardCursorlessSizeDescription		
+settingsKeyboardCursorlessStability		
+settingsKeyboardCursorlessStabilityBalanced		
+settingsKeyboardCursorlessStabilityBalancedMeaning		
+settingsKeyboardCursorlessStabilityDescription		
+settingsKeyboardCursorlessStabilityGreedy		
+settingsKeyboardCursorlessStabilityGreedyMeaning		
+settingsKeyboardCursorlessStabilityStable		
+settingsKeyboardCursorlessStabilityStableMeaning		
 settingsKeyboardFree		
 settingsKeyboardHeading		
 settingsKeyboardJobChangesInputSource	key	
@@ -9050,6 +9060,7 @@ viewBrowserAddressUpdateThere	mac
 viewBrowserHttpUpdateThere	mac	
 viewCheatsheetUpdateThere	mac	
 viewControlOnAgain	name	
+viewCursorlessEngineUpdateThere	mac	
 viewDevicesAddAbilitiesUpdateThere	mac	
 viewFromHomeOnly	mac	
 viewFromHomeOnlyThere		

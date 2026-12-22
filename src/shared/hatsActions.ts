@@ -1,11 +1,16 @@
 import { z } from "zod";
 import type { ActionLine } from "./actions";
 import type { CheatsheetSettings } from "./cursorlessCheatsheet";
+import {
+  type CursorlessEngineSettings,
+  cursorlessEngineSchema,
+  HAT_STABILITIES,
+} from "./cursorlessEngine";
 import type { HatsSettings } from "./hats";
 import type { Appearance } from "./preferences";
 import { cursorlessCardCursorValue, hatsLineHeightValue } from "./settingValues";
 
-/** The catalog lines for the Cursorless switch, Show hats at start, the line height for hats and Cursorless using the card cursor (docs/hats.md). */
+/** The catalog lines for the Cursorless switch, Show hats at start, the line height for hats, Cursorless using the card cursor, and word separators and hat stability (docs/hats.md). */
 export const hatsLines = {
   hats: {
     area: "general",
@@ -74,5 +79,45 @@ export const hatsLines = {
     readValue: cursorlessCardCursorValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `Cursorless uses the card cursor ${v.on ? "on" : "off"}`,
+  },
+  "cursorless-engine": {
+    area: "general",
+    tier: "asked",
+    change: "inf:settings:cursorless-engine:set",
+    current: "inf:settings:cursorless-engine:get",
+    value: z
+      .strictObject({
+        wordSeparators: cursorlessEngineSchema.shape.wordSeparators.optional(),
+        hatStability: z.enum(HAT_STABILITIES).optional(),
+      })
+      .refine((v) => v.wordSeparators !== undefined || v.hatStability !== undefined, {
+        // i18n-exempt: served to the first mate, a model, never shown
+        message: "cursorless-engine needs wordSeparators or hatStability",
+      }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Set Cursorless's word separators (Settings, Keyboard, Cursorless; single characters such as _ and -, which join words into one identifier under one hat) or its hat stability (greedy, balanced or stable), as VS Code's cursorless.wordSeparators and cursorless.experimental.hatStability.",
+    toRequest: (v, c) => [
+      {
+        ...(c as CursorlessEngineSettings),
+        ...(v.wordSeparators === undefined ? {} : { wordSeparators: v.wordSeparators as string[] }),
+        ...(v.hatStability === undefined
+          ? {}
+          : { hatStability: v.hatStability as CursorlessEngineSettings["hatStability"] }),
+      },
+    ],
+    readValue: (c) => ({
+      wordSeparators: (c as CursorlessEngineSettings).wordSeparators,
+      hatStability: (c as CursorlessEngineSettings).hatStability,
+    }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) =>
+      [
+        v.wordSeparators === undefined
+          ? null
+          : `Cursorless word separators ${(v.wordSeparators as string[]).join(" ") || "none"}`,
+        v.hatStability === undefined ? null : `hat stability ${String(v.hatStability)}`,
+      ]
+        .filter(Boolean)
+        .join(", "),
   },
 } as const satisfies Record<string, ActionLine>;

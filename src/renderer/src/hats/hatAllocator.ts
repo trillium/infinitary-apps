@@ -1,3 +1,4 @@
+import type { CursorlessEngineSettings, HatStabilityName } from "@shared/cursorlessEngine";
 import { type HatsSettings, hatStyleMap } from "@shared/hats";
 import {
   HatStability,
@@ -45,6 +46,34 @@ export type FramedHat = { hat: TokenHat; line: HatLine };
 /** The IDE the allocator and the engine share (`windowIde.ts`). */
 export const windowIde = new WindowIde();
 const splitter = new TokenGraphemeSplitter(windowIde, new DisabledTalonSpokenForms());
+
+const STABILITIES: Record<HatStabilityName, HatStability> = {
+  greedy: HatStability.greedy,
+  balanced: HatStability.balanced,
+  stable: HatStability.stable,
+};
+
+/**
+ * Gives the engine Settings' word separators and hat stability as its own
+ * configuration, which its tokenizer and `allocateOver` read, so a spoken
+ * command finds the same words the hats sit on. A value already set is left
+ * alone: each change tells the engine's configuration listeners.
+ */
+export function configureEngine(settings: CursorlessEngineSettings): void {
+  const configuration = windowIde.configuration;
+  const separators = configuration.getOwnConfiguration("wordSeparators");
+  if (
+    separators.length !== settings.wordSeparators.length ||
+    separators.some((separator, index) => separator !== settings.wordSeparators[index])
+  ) {
+    configuration.mockConfiguration("wordSeparators", [...settings.wordSeparators]);
+  }
+  const experimental = configuration.getOwnConfiguration("experimental");
+  const hatStability = STABILITIES[settings.hatStability];
+  if (experimental.hatStability !== hatStability) {
+    configuration.mockConfiguration("experimental", { ...experimental, hatStability });
+  }
+}
 
 /** The previous allocation, which the engine keeps hats stable against. */
 let previous: readonly TokenHat[] = [];
@@ -469,7 +498,7 @@ export function allocateOver(
     enabledHatStyles: hatStyleMap(settings),
     forceTokenHats: undefined,
     oldTokenHats: movedByEdit(previous, editors.boxes),
-    hatStability: HatStability.balanced,
+    hatStability: windowIde.configuration.getOwnConfiguration("experimental.hatStability"),
     activeTextEditor: editors.nearest,
     visibleTextEditors: visible,
     sharedRanking: editors.sharedRanking,

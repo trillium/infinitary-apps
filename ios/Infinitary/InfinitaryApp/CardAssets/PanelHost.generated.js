@@ -6503,6 +6503,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     ],
     "hats-line-height": true,
     "cursorless-card-cursor": true,
+    "cursorless-engine": true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,
@@ -191666,6 +191667,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `While hats show, space lines apart so each hat sits above its word, not over the line above.`;
   }
+  function settingsKeyboardCursorlessSeparators() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵöŕð šéþáŕáţöŕš ~~~~~]`;
+      case "ar-XB":
+        return `‮Word separators‬`;
+    }
+    return `Word separators`;
+  }
+  function settingsKeyboardCursorlessSeparatorsDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥáŕáçţéŕš ţĥáţ ĵöîñ ŵöŕðš îñţö öñé îðéñţîƒîéŕ, áš _ ðöéš îñ ĥéļļö_ŵöŕļð, šö ţĥé ŵĥöļé îðéñţîƒîéŕ ŵéáŕš öñé ĥáţ. Ţýþé éáçĥ çĥáŕáçţéŕ, ŵîţĥ öŕ ŵîţĥöûţ šþáçéš ƀéţŵééñ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.‬`;
+    }
+    return `Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.`;
+  }
   function settingsKeyboardCursorlessShapes() {
     switch (currentLanguage()) {
       case "ar":
@@ -191851,6 +191870,78 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮How much larger or smaller than normal the hats draw, in percent.‬`;
     }
     return `How much larger or smaller than normal the hats draw, in percent.`;
+  }
+  function settingsKeyboardCursorlessStability() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥáţ šţáƀîļîţý ~~~~~]`;
+      case "ar-XB":
+        return `‮Hat stability‬`;
+    }
+    return `Hat stability`;
+  }
+  function settingsKeyboardCursorlessStabilityBalanced() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ɓáļáñçéð ~~~]`;
+      case "ar-XB":
+        return `‮Balanced‬`;
+    }
+    return `Balanced`;
+  }
+  function settingsKeyboardCursorlessStabilityBalancedMeaning() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥáţš ɱöṽé öñļý ţö ķééþ á çöļöŕéð šĥáþé, šûçĥ áš á ƀļûé ƒöẋ, öƒƒ ţĥé ŵöŕðš ñéáŕ ţĥé çûŕšöŕ. Öţĥéŕŵîšé ţĥéý šţáý ŵĥéŕé ţĥéý áŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hats move only to keep a colored shape, such as a blue fox, off the words near the cursor. Otherwise they stay where they are.‬`;
+    }
+    return `Hats move only to keep a colored shape, such as a blue fox, off the words near the cursor. Otherwise they stay where they are.`;
+  }
+  function settingsKeyboardCursorlessStabilityDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥöŵ ŕéáðîļý ĥáţš ɱöṽé áš ýöû šçŕöļļ, ţýþé áñð ɱöṽé ţĥé çûŕšöŕ, ţö ķééþ ţĥé ƀéšţ ĥáţš ñéáŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How readily hats move as you scroll, type and move the cursor, to keep the best hats near it.‬`;
+    }
+    return `How readily hats move as you scroll, type and move the cursor, to keep the best hats near it.`;
+  }
+  function settingsKeyboardCursorlessStabilityGreedy() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĝŕééðý ~~]`;
+      case "ar-XB":
+        return `‮Greedy‬`;
+    }
+    return `Greedy`;
+  }
+  function settingsKeyboardCursorlessStabilityGreedyMeaning() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé ƀéšţ ĥáţš áļŵáýš ĝö ţö ţĥé ŵöŕðš ñéáŕéšţ ţĥé çûŕšöŕ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The best hats always go to the words nearest the cursor.‬`;
+    }
+    return `The best hats always go to the words nearest the cursor.`;
+  }
+  function settingsKeyboardCursorlessStabilityStable() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šţáƀļé ~~]`;
+      case "ar-XB":
+        return `‮Stable‬`;
+    }
+    return `Stable`;
+  }
+  function settingsKeyboardCursorlessStabilityStableMeaning() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥáţš ɱöṽé öñļý šö ţĥé ŵöŕðš ñéáŕ ţĥé çûŕšöŕ ĥáṽé öñé áţ áļļ. Ŵîţĥ ñö šĥáþéš öñ, ţĥîš îš ţĥé šáɱé áš Ɓáļáñçéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hats move only so the words near the cursor have one at all. With no shapes on, this is the same as Balanced.‬`;
+    }
+    return `Hats move only so the words near the cursor have one at all. With no shapes on, this is the same as Balanced.`;
   }
   function settingsKeyboardFree() {
     switch (currentLanguage()) {
@@ -276734,6 +276825,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This computer can control your first mate on ${name} again.`;
   }
+  function viewCursorlessEngineUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš Çûŕšöŕļéšš ŵöŕð šéþáŕáţöŕš áñð ĥáţ šţáƀîļîţý ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its Cursorless word separators and hat stability from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to read and change its Cursorless word separators and hat stability from here.`;
+  }
   function viewDevicesAddAbilitiesUpdateThere(input2) {
     const mac = input2.mac;
     switch (currentLanguage()) {
@@ -286526,12 +286627,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardCursorlessHeightDescription,
     settingsKeyboardCursorlessLineHeight,
     settingsKeyboardCursorlessLineHeightDescription,
+    settingsKeyboardCursorlessSeparators,
+    settingsKeyboardCursorlessSeparatorsDescription,
     settingsKeyboardCursorlessShapes,
     settingsKeyboardCursorlessShapesDescription,
     settingsKeyboardCursorlessShowOnStart,
     settingsKeyboardCursorlessShowOnStartDescription,
     settingsKeyboardCursorlessSize,
     settingsKeyboardCursorlessSizeDescription,
+    settingsKeyboardCursorlessStability,
+    settingsKeyboardCursorlessStabilityBalanced,
+    settingsKeyboardCursorlessStabilityBalancedMeaning,
+    settingsKeyboardCursorlessStabilityDescription,
+    settingsKeyboardCursorlessStabilityGreedy,
+    settingsKeyboardCursorlessStabilityGreedyMeaning,
+    settingsKeyboardCursorlessStabilityStable,
+    settingsKeyboardCursorlessStabilityStableMeaning,
     settingsKeyboardFree,
     settingsKeyboardHeading,
     settingsKeyboardJobChangesInputSource,
@@ -288952,6 +289063,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewBrowserHttpUpdateThere,
     viewCheatsheetUpdateThere,
     viewControlOnAgain,
+    viewCursorlessEngineUpdateThere,
     viewDevicesAddAbilitiesUpdateThere,
     viewFromHomeOnly,
     viewFromHomeOnlyThere,
@@ -294278,12 +294390,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardCursorlessHeightDescription": [],
     "settingsKeyboardCursorlessLineHeight": [],
     "settingsKeyboardCursorlessLineHeightDescription": [],
+    "settingsKeyboardCursorlessSeparators": [],
+    "settingsKeyboardCursorlessSeparatorsDescription": [],
     "settingsKeyboardCursorlessShapes": [],
     "settingsKeyboardCursorlessShapesDescription": [],
     "settingsKeyboardCursorlessShowOnStart": [],
     "settingsKeyboardCursorlessShowOnStartDescription": [],
     "settingsKeyboardCursorlessSize": [],
     "settingsKeyboardCursorlessSizeDescription": [],
+    "settingsKeyboardCursorlessStability": [],
+    "settingsKeyboardCursorlessStabilityBalanced": [],
+    "settingsKeyboardCursorlessStabilityBalancedMeaning": [],
+    "settingsKeyboardCursorlessStabilityDescription": [],
+    "settingsKeyboardCursorlessStabilityGreedy": [],
+    "settingsKeyboardCursorlessStabilityGreedyMeaning": [],
+    "settingsKeyboardCursorlessStabilityStable": [],
+    "settingsKeyboardCursorlessStabilityStableMeaning": [],
     "settingsKeyboardFree": [],
     "settingsKeyboardHeading": [],
     "settingsKeyboardJobChangesInputSource": ["key"],
@@ -296704,6 +296826,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewBrowserHttpUpdateThere": ["mac"],
     "viewCheatsheetUpdateThere": ["mac"],
     "viewControlOnAgain": ["name"],
+    "viewCursorlessEngineUpdateThere": ["mac"],
     "viewDevicesAddAbilitiesUpdateThere": ["mac"],
     "viewFromHomeOnly": ["mac"],
     "viewFromHomeOnlyThere": [],

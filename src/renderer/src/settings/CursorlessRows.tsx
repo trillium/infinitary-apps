@@ -1,4 +1,11 @@
 import {
+  type CursorlessEngineSettings,
+  HAT_STABILITIES,
+  type HatStabilityName,
+  separatorsFrom,
+  separatorsText,
+} from "@shared/cursorlessEngine";
+import {
   HAT_COLORS,
   HAT_SHAPES,
   type HatColor,
@@ -10,8 +17,10 @@ import { useState } from "react";
 import { useShellStore } from "../app/store";
 import { Switch } from "../design";
 import { saveCheatsheet, useCheatsheet } from "../hats/cheatsheetState";
+import { saveCursorlessEngine, useCursorlessEngine } from "../hats/cursorlessEngineState";
 import { saveHats, useHats } from "../hats/hatsState";
-import { ROW_GAP, SettingRow } from "./settingRows";
+import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
+import { ROW_GAP, SETTINGS_QUIET_TEXT, SettingRow } from "./settingRows";
 
 /**
  * Settings → Keyboard's Cursorless group (docs/hats.md): a switch, on by
@@ -43,6 +52,21 @@ const SHAPE_WORDS: Record<Exclude<HatShape, "default">, () => string> = {
   ex: m.hatsShapeEx,
   crosshairs: m.hatsShapeCrosshairs,
   eye: m.hatsShapeEye,
+};
+
+const STABILITY_WORDS: Record<HatStabilityName, { name: () => string; meaning: () => string }> = {
+  greedy: {
+    name: m.settingsKeyboardCursorlessStabilityGreedy,
+    meaning: m.settingsKeyboardCursorlessStabilityGreedyMeaning,
+  },
+  balanced: {
+    name: m.settingsKeyboardCursorlessStabilityBalanced,
+    meaning: m.settingsKeyboardCursorlessStabilityBalancedMeaning,
+  },
+  stable: {
+    name: m.settingsKeyboardCursorlessStabilityStable,
+    meaning: m.settingsKeyboardCursorlessStabilityStableMeaning,
+  },
 };
 
 function Checks<K extends string>({
@@ -147,6 +171,100 @@ function PercentRow({
   );
 }
 
+/**
+ * The word separators as one line of characters, read a character at a time
+ * when the field loses focus or takes Enter, so `_-` and `_ -` save the same.
+ */
+function SeparatorsRow({
+  value,
+  disabled,
+  error,
+  onSave,
+}: {
+  value: readonly string[];
+  disabled: boolean;
+  error: string | null;
+  onSave: (wordSeparators: string[]) => void;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const commit = () => {
+    if (draft === null) return;
+    setDraft(null);
+    const next = separatorsFrom(draft);
+    if (next.join("") !== value.join("")) onSave(next);
+  };
+  const title = m.settingsKeyboardCursorlessSeparators();
+  return (
+    <SettingRow
+      id="cursorless-separators"
+      error={error}
+      title={title}
+      description={m.settingsKeyboardCursorlessSeparatorsDescription()}
+      control={
+        <input
+          type="text"
+          spellCheck={false}
+          autoComplete="off"
+          style={{ width: "calc(var(--space-6) * 3)", fontFamily: "var(--font-mono)" }}
+          aria-label={title}
+          disabled={disabled}
+          value={draft ?? separatorsText(value)}
+          onChange={(event) => setDraft(event.target.value)}
+          onBlur={commit}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") commit();
+          }}
+        />
+      }
+    />
+  );
+}
+
+function StabilityRow({
+  value,
+  disabled,
+  onSave,
+}: {
+  value: HatStabilityName;
+  disabled: boolean;
+  onSave: (hatStability: HatStabilityName) => void;
+}) {
+  const title = m.settingsKeyboardCursorlessStability();
+  return (
+    <SettingRow
+      id="cursorless-stability"
+      title={title}
+      description={m.settingsKeyboardCursorlessStabilityDescription()}
+      detail={
+        <div
+          data-cursorless-stability-meaning=""
+          style={{ fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT }}
+        >
+          {STABILITY_WORDS[value].meaning()}
+        </div>
+      }
+      control={
+        <select
+          aria-label={title}
+          value={value}
+          disabled={disabled}
+          onChange={(event) => {
+            const picked = HAT_STABILITIES.find((name) => name === event.target.value);
+            if (picked && picked !== value) onSave(picked);
+          }}
+          style={FIRSTMATE_SELECT_STYLE}
+        >
+          {HAT_STABILITIES.map((name) => (
+            <option key={name} value={name}>
+              {STABILITY_WORDS[name].name()}
+            </option>
+          ))}
+        </select>
+      }
+    />
+  );
+}
+
 export function CursorlessRows() {
   const { settings, read, refused } = useHats();
   const cheatsheet = useCheatsheet();
@@ -164,6 +282,14 @@ export function CursorlessRows() {
       setSaveError(error instanceof Error ? error.message : String(error)),
     );
   };
+  const engine = useCursorlessEngine();
+  const [engineError, setEngineError] = useState<string | null>(null);
+  const writeEngine = (next: CursorlessEngineSettings) => {
+    setEngineError(null);
+    void saveCursorlessEngine(next).catch((error: unknown) =>
+      setEngineError(error instanceof Error ? error.message : String(error)),
+    );
+  };
   const off = !read || !settings.enabled;
   const lineHeight = useShellStore((s) => s.hatsLineHeight);
   const setLineHeight = useShellStore((s) => s.setHatsLineHeight);
@@ -175,6 +301,7 @@ export function CursorlessRows() {
   const cardCursorError = useShellStore((s) =>
     s.appearanceError?.choice === "cursorlessCardCursor" ? s.appearanceError.message : null,
   );
+  const engineOff = off || !engine.read;
   return (
     <div data-cursorless-settings="" style={{ marginBottom: ROW_GAP }}>
       <SettingRow
@@ -304,6 +431,17 @@ export function CursorlessRows() {
         max={100}
         disabled={off}
         onSave={(verticalOffset) => write({ ...settings, verticalOffset })}
+      />
+      <SeparatorsRow
+        value={engine.settings.wordSeparators}
+        disabled={engineOff}
+        error={engineError ?? engine.refused}
+        onSave={(wordSeparators) => writeEngine({ ...engine.settings, wordSeparators })}
+      />
+      <StabilityRow
+        value={engine.settings.hatStability}
+        disabled={engineOff}
+        onSave={(hatStability) => writeEngine({ ...engine.settings, hatStability })}
       />
     </div>
   );

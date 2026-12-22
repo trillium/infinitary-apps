@@ -437,14 +437,18 @@ fun CardReadingStrip(
                 style = PhoneFonts.caption, color = palette.secondary, maxLines = 1, modifier = Modifier.testTag("card-reading-count"),
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically) {
-            val paused = phase == CardReading.Phase.Paused
-            ReadingControl(if (paused) PhoneIcons.play else PhoneIcons.pause,
-                if (paused) PhoneMessages.`uiPictureViewerPlay`() else PhoneMessages.`uiPictureViewerPause`(), "card-reading-toggle", true, onToggle)
-            ReadingControl(PhoneIcons.square, PhoneMessages.`phoneReadStop`(), "card-reading-stop", true, onStop)
-            ReadingControl(PhoneIcons.skipBack, PhoneMessages.`phoneReadPrevious`(), "card-reading-back", index > 0, onBack)
-            ReadingControl(PhoneIcons.skipForward, PhoneMessages.`phoneReadNext`(), "card-reading-forward", index + 1 < count, onForward)
-            Spacer(Modifier.weight(1f))
+        // The speed is measured before the weighted controls, so a narrow card (a 320dp phone, or large text) narrows the
+        // gap before it rather than cutting its rate to "1.25". The 48dp targets touch, 48dp apart, as the iPhone's 36pt
+        // buttons with their 12pt gap are.
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f, fill = false), verticalAlignment = Alignment.CenterVertically) {
+                val paused = phase == CardReading.Phase.Paused
+                ReadingControl(if (paused) PhoneIcons.play else PhoneIcons.pause,
+                    if (paused) PhoneMessages.`uiPictureViewerPlay`() else PhoneMessages.`uiPictureViewerPause`(), "card-reading-toggle", true, onToggle)
+                ReadingControl(PhoneIcons.square, PhoneMessages.`phoneReadStop`(), "card-reading-stop", true, onStop)
+                ReadingControl(PhoneIcons.skipBack, PhoneMessages.`phoneReadPrevious`(), "card-reading-back", index > 0, onBack)
+                ReadingControl(PhoneIcons.skipForward, PhoneMessages.`phoneReadNext`(), "card-reading-forward", index + 1 < count, onForward)
+            }
             val rate = rate(speed)
             val label = PhoneMessages.`phoneReadSpeed`(`rate` = rate)
             Box(

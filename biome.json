@@ -589,6 +589,7 @@
         "!src/core/personal/personalExtensionsKeptFiles.test.ts",
         "!src/core/personal/sequencesSkill.test.ts",
         "!src/core/personal/workspace.test.ts",
+        "!src/core/personal/designSkillHistory.test.ts",
         "!src/core/pi/personalizeTool.test.ts",
         "!src/core/plugins/pluginInstaller.test.ts",
         "!src/core/sql/forkChildProcess.integration.test.ts",

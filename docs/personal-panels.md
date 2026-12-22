@@ -67,6 +67,10 @@ The workspace's `infinitary-env.d.ts` types such an import as a string.
 `resources/personal-workspace/skills/` holds the authoring skills.
 `src/core/personal/workspaceSkills.ts` seeds them into the workspace's `.claude/skills/` together with **the app's own design skill**, copied whole from the self-source tree - the crewmate personalizing the app follows the same rules as the crewmate building it.
 It is called from Step 2's `seedPersonalWorkspace`, so a heal rides the same commit as the managed files.
+The design skill's copy is the exception in a workspace the app creates: the seed names it in the workspace's own `.git/info/exclude`, so the seed and a turn's commit never stage it and `git status` stays clean (`src/core/personal/designSkillHistory.ts`).
+Each seed makes the copy match the running app's, so its history would say nothing the app's version does not, and staging its two hundred files was most of a fresh home's personal-workspace step on a busy disk.
+A workspace an earlier build created keeps tracking the copy and commits its heals as before, since an exclude never applies to a tracked file.
+An earlier build that opens a workspace this one created logs that it could not commit a heal of the copy, because `git add` refuses an excluded path; the files on disk are still restored.
 
 | Skill | What it teaches |
 |---|---|

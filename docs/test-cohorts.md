@@ -425,6 +425,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/test-workload.test.ts` | node | 5 s default |
 | `src/core/jobs/jobManager.test.ts` | bash jobs, the login shell | 5 s default |
 | `src/core/personal/workspace.test.ts` | real git, at the run's own priority | 5 s default |
+| `src/core/personal/designSkillHistory.test.ts` | real git over a copy of the real design skill, at the run's own priority | 5 s default (Mac slowest case 0.54 s) |
 | `tests/local-codesign.test.ts` | node, a stub `security` | 5 s default |
 | `tests/app-switch.test.ts` | bash, plutil, a stand-in app compiled with the C compiler and a stand-in launchctl, on a scratch home | 60 s (Mac slowest 4 s) |
 | `tests/fleet-upgrade.test.ts` | bash, plutil and real git worktrees, with a stand-in ssh, tailscale, build command and app-switch, on scratch homes | 60 s (Mac slowest 4.3 s) |

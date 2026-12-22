@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "design-skill-out-of-workspace-history",
+      "reason": "Internal performance work: a personal workspace the app creates keeps its copy of the app's design skill on disk but out of its git history, so a fresh home's first start stages about fifteen small files instead of some two hundred. Every panel, skill and view works as before; only the first start's wait on the disk drops."
+    }
+  ]
+}

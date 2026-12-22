@@ -3,6 +3,7 @@ import { dirname, join } from "node:path";
 import type { NamingRule } from "@shared/runbooks";
 import { APP_GIT_IDENTITY, git } from "../workspace/git";
 import { composedName } from "../workspace/naming";
+import { keepDesignSkillOutOfHistory, pathsToCommit } from "./designSkillHistory";
 import { PERSONAL_AGENTS_MD } from "./seed/agentsMd";
 import { INFINITARY_ENV_DTS } from "./seed/infinitaryEnv.generated";
 import { PERSONAL_TSCONFIG_JSON } from "./seed/tsconfigJson";
@@ -26,7 +27,8 @@ import { seedWorkspaceSkills } from "./workspaceSkills";
  * hand, the app-owned skill TREES under `.claude/skills/`
  * (./workspaceSkills.ts, Step 3): same rule, same commit, only whole
  * directories instead of single files, because the design skill is 136
- * files and some of them are fonts. Never
+ * files and some of them are fonts. A workspace the app creates keeps the
+ * design skill out of its history (./designSkillHistory.ts). Never
  * fatal: a workspace the app cannot write (a read-only volume) logs and
  * boots without personal panels rather than without an app.
  */
@@ -81,6 +83,7 @@ export async function seedPersonalWorkspace(options: SeedOptions): Promise<SeedR
   let created = false;
   if (!(await isRepoRoot(dir))) {
     await git(dir, ["init", "-b", "main"]);
+    await keepDesignSkillOutOfHistory(dir);
     created = true;
   }
   const healed: string[] = [];
@@ -117,7 +120,7 @@ export async function seedPersonalWorkspace(options: SeedOptions): Promise<SeedR
       log(`personal workspace: no source for skills ${skills.missing.join(", ")}`);
     }
   }
-  const written = [...healed, ...retired];
+  const written = await pathsToCommit(dir, [...healed, ...retired]);
   if (written.length === 0) return { created, healed };
   const commit = () =>
     commitHeal(dir, written, {

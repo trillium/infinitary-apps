@@ -2265,7 +2265,7 @@ Evidence: `teamQueueLeft.test.ts`, `githubForge.test.ts` and `gitlabForge.test.t
 
 ## The check watch
 
-The host reads a change's checks for the crewmate while they run, with plain forge calls and no model turn of the crewmate's own; the one decision-model question the bot comment screen asks per bot comment is the only model call (`src/core/orchestrator/checkWatch.ts`).
+The host reads a change's checks for the crewmate while they run, with plain forge calls and no model turn (`src/core/orchestrator/checkWatch.ts`).
 It wakes the crewmate once when the first check fails and others are still running, and once more when the checks finish.
 Before it, a crewmate re-read `check_change` until its checks settled - up to 40 full-context model turns on one task.
 The design follows the firstmate repo's PR poll: a watcher that is not a model, bound to the change and its head, never doubled.
@@ -2332,7 +2332,7 @@ The design follows the firstmate repo's PR poll: a watcher that is not a model, 
 
 ## Comments on a pull request
 
-While an enabled runbook asks for the `pull-request-comments` wake (`docs/runbooks.md`, "Built-ins"; Pull request comments starts off), the host reads new comments on a followed pull request and wakes its crewmate, with plain forge calls and no model turn (`src/core/orchestrator/pullComments.ts`).
+While an enabled runbook asks for the `pull-request-comments` wake (`docs/runbooks.md`, "Built-ins"; Pull request comments starts off), the host reads new comments on a followed pull request and wakes its crewmate, with plain forge calls and no model turn of the crewmate's own; the only model call is the one question the bot comment screen asks per bot comment (`src/core/orchestrator/pullComments.ts`).
 
 - **Which pull requests**: each live task's current change, when its crewmate's conversation was served guidance that asks for the wake, read on the quiet refresh (`CheckWatcher`'s `readComments`, after the merge read): its own pull request, or one it was pointed at with `check_change` `pull` (`currentChange`).
   The host records which wakes that guidance asks for when the conversation opens, and when a policy notice adds guidance (`servedWakes`, `Runbooks.crew`), so a crewmate whose conversation opened while the runbook was off is never woken about guidance it does not hold.

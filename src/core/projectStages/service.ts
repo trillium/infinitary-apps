@@ -426,14 +426,14 @@ export class ProjectStagesService {
     }
   }
 
-  /** Refuses a track whose last stage lies before the goal of a project that uses it. */
-  /** Projects that can still be changed: a removed or joined project holds no track and no goal in the way. */
+  /** Projects that can still be changed; a removed or joined project is left out because nothing about it can be changed, though its saved row may hold a track and a goal. */
   private activeProjectIds(): string[] {
     return this.deps.store
       .projectIds()
       .filter((id) => this.deps.projects.get(id)?.archivedAt === null);
   }
 
+  /** Refuses a track whose last stage lies before the goal of a project that uses it. */
   private refuseGoalsBeyond(trackId: string, track: Track): void {
     const { store } = this.deps;
     const past = this.activeProjectIds()

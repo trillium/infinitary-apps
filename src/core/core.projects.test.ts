@@ -1602,17 +1602,30 @@ describe("the core, driven with no Electron in the process", () => {
         at: 1_000,
       };
       const [fromA, fromB, fromC] = [idOf(a.id), idOf(b.id), idOf(c.id)];
+      const task = core.services.tasks.create({
+        id: "map-link-task",
+        title: "Check the sign-in",
+        prompt: "p",
+        repoId: a.id,
+      });
       rows.set(`p:${fromA}`, { goal, gates: [], results: {} });
-      rows.set(`p:${fromC}`, {
-        gates: [],
+      rows.set(`l:${fromA}`, { [task.id]: { aim: "beta", setter: "captain" } });
+      // The project they join holds results and no goal: a guard that looks at the goal alone would replace them.
+      rows.set(`p:${fromB}`, { gates: [], results: { "runs-from-a-fresh-copy": [result] } });
+      await core.dispatch("inf:repos:move", [[a.id], "MPB"]);
+      expect(rows.get(`p:${fromB}`)).toMatchObject({
         results: { "runs-from-a-fresh-copy": [result] },
       });
-      await core.dispatch("inf:repos:move", [[a.id], "MPB"]);
-      expect(rows.get(`p:${fromB}`)).toMatchObject({ goal });
-      expect(rows.has(`p:${fromA}`)).toBe(false);
+      expect(rows.get(`p:${fromB}`)).not.toHaveProperty("goal");
+      expect(rows.get(`l:${fromB}`)).toEqual({ [task.id]: { aim: "beta", setter: "captain" } });
+      expect(rows.has(`l:${fromA}`)).toBe(false);
+
+      // A project that holds nothing takes the map along.
+      rows.set(`p:${fromC}`, { goal, gates: [], results: {} });
+      rows.remove(`p:${fromB}`);
       await core.dispatch("inf:repos:move", [[c.id], "MPB"]);
       expect(rows.get(`p:${fromB}`)).toMatchObject({ goal });
-      expect(rows.has(`p:${fromC}`)).toBe(true);
+      expect(rows.has(`p:${fromC}`)).toBe(false);
     } finally {
       for (const id of made) if (core.services.repos.get(id)) core.services.repos.unregister(id);
     }

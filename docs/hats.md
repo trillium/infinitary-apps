@@ -250,7 +250,8 @@ The keyboard's will-change notice takes the hats away before the frame moves and
 Take, point and copy select the word when it is in a text field and otherwise light its box for a moment, saying the text cannot be selected (`hatsPhoneOnlyLit`); copy writes the clipboard.
 Over a card body's own words, take selects the word in the card's page through the page's hats bridge (`phoneCard.hat` in `ios/Infinitary/CardRuntime/cardHost.ts`), which finds the word the phone read where its hat sits, and the body then holds focus, so ⌘C copies it.
 Chuck, change and bring write only in a message box marked with `.phoneHatMessageBox()`: the composer, a card's reply and a task's steer box.
-Follow presses a control marked with `.phoneHatFollows(when:)`, which a card's choices and its Done carry, and each segment of the tab strip and the sidebar's picker (`.phoneHatFollowsSegments`); over a card body's own words the page's bridge presses the link or button around the word, as a press would, and follow refuses in words where neither is under the hat.
+Follow presses a control marked with `.phoneHatFollows(when:)`, which a card's choices and its Done carry, and each segment of the tab strip and the sidebar's picker (`.phoneHatFollowsSegments`) whose name shows, as the iPad's sidebar shows its tabs' names; the iPhone's tab strip draws icons, which wear no hat, so ⌘1 to ⌘4 switch its tabs instead.
+Over a card body's own words the page's bridge presses the link or button around the word, as a press would, and follow refuses in words where neither is under the hat.
 Only the top screen's boxes and buttons are under a hat (`PhoneHatsBoxes.topScreen`): a sheet such as Settings leaves the screen under it in the window, so its message box and its controls take no action while the sheet is over them.
 Without a hardware keyboard hats still show, and nothing on screen starts hat mode.
 

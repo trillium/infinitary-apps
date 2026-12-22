@@ -151,6 +151,12 @@
       "group": "Models and accounts"
     },
     {
+      "name": "pace",
+      "path": "src/core/pace",
+      "about": "Reads whether the person's Claude logins are ahead of pace for the week",
+      "group": "Models and accounts"
+    },
+    {
       "name": "workspace",
       "path": "src/core/workspace",
       "about": "Projects, working copies and git",
@@ -2787,6 +2793,31 @@
       "from": "helper",
       "to": "routing",
       "why": "chooses accounts for its conversations"
+    },
+    {
+      "from": "routing",
+      "to": "pace",
+      "why": "builds weekly pace over every computer's accounts"
+    },
+    {
+      "from": "orchestrator",
+      "to": "pace",
+      "why": "holds follow-ups while use is ahead of pace"
+    },
+    {
+      "from": "pace",
+      "to": "computers",
+      "why": "reads each computer's account facts and readings"
+    },
+    {
+      "from": "pace",
+      "to": "placed",
+      "why": "names each computer's account"
+    },
+    {
+      "from": "pace",
+      "to": "shared",
+      "why": "reads the pace rules"
     },
     {
       "from": "helper",

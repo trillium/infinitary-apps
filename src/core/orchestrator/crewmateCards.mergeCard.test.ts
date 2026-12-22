@@ -43,7 +43,7 @@ import { seedProject } from "../workspace/seedProject";
 import { coveredNextStep, mergeHold } from "./mergeAuthorization";
 import type { MergeCardWalk } from "./mergeCardSteps";
 import { heldLine } from "./settleCardFacts";
-import { finishStanding } from "./standingMergeCard";
+import { keepStanding } from "./standingMergeCard";
 import { renderWake } from "./wakes";
 
 fakeCrewTimersEachTest();
@@ -283,30 +283,7 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
       if (walk) at.mergeCardSteps.mockResolvedValue(walk);
       const shows = () => at.cards().filter((entry) => entry.title === "The meter reads true");
       const before = shows().length;
-      const shown = await finishStanding(
-        {
-          tasks: at.tasks,
-          show: async (taskId, accept) => {
-            const runtime = (
-              at.supervisor as unknown as {
-                tasks: {
-                  get(
-                    id: string,
-                  ): Parameters<typeof at.supervisor.crewmateCards.showMergeCard>[0] | undefined;
-                };
-              }
-            ).tasks.get(taskId);
-            if (!runtime) return false;
-            const steps = await at.mergeCardSteps();
-            const request = accept(steps);
-            if (!request) return false;
-            const outcome = { shown: false };
-            await at.supervisor.crewmateCards.showMergeCard(runtime, steps, request, outcome);
-            return outcome.shown;
-          },
-        },
-        at.taskId,
-      );
+      const shown = await at.supervisor.watch.standingCalls().finish(at.taskId);
       return { shown, cards: shows().length - before };
     };
 
@@ -315,6 +292,19 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
       await at.call({ id: "merge-meter" });
       // Autonomy merges the card it shows, so only the finish's own answer is read.
       expect((await finish(at, undefined)).shown).toBe(true);
+    });
+
+    it("shows no card for a recorded call when the switch is off", async () => {
+      const at = await ready("pending", false, { crewFinishesDeclared: () => false });
+      seedDelivery(at.tasks, at.taskId, {});
+      keepStanding(
+        at.tasks,
+        at.taskId,
+        { head: HEAD, revision: 1, title: "The meter reads true" },
+        { id: "merge-meter" },
+        0,
+      );
+      expect(await finish(at, undefined)).toEqual({ shown: false, cards: 0 });
     });
 
     it("shows no card when the crewmate never made the call", async () => {

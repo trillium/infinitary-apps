@@ -170,7 +170,7 @@ export class CrewWatch {
   }
 
   /** The task's standing show_merge_card call, finished by the app once its checks pass. */
-  private standingCalls() {
+  standingCalls() {
     const { options } = this.core;
     const deps: FinishDeps = {
       tasks: options.tasks,

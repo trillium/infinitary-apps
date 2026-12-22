@@ -177,10 +177,28 @@ describe("ContextDelivery", () => {
     expect(serve(delivery, sections)).toEqual({ crew: [{ task_id: "t1", status: "running" }] });
   });
 
+  it("serves everything after a changes-only input built on an unread complete one goes out once its turn ended", () => {
+    const delivery = new ContextDelivery();
+    serve(delivery, { crew: crew([{ task_id: "t1", status: "running" }]) });
+    delivery.reset();
+    serve(delivery, { crew: crew([{ task_id: "t1", status: "running" }]) }, false);
+    const late = delivery.render({ crew: crew([{ task_id: "t1", status: "idle" }]) });
+    expect(late.complete).toBe(false);
+    const lateBody = JSON.stringify(late.payload);
+    delivery.offer(lateBody, late.offer);
+    delivery.turnEnded();
+    delivery.expect(lateBody);
+    expect(delivery.completeNext).toBe(true);
+  });
+
+  // A complete input built before a second reset may be bound for the
+  // session that reset replaced, so it is no base for the next input.
   it("serves everything after a reset when the only input sent since was built before it", () => {
     const delivery = new ContextDelivery();
     serve(delivery, { crew: crew([{ task_id: "t1", status: "running" }]) });
+    delivery.reset();
     const stale = delivery.render({ crew: crew([{ task_id: "t1", status: "idle" }]) });
+    expect(stale.complete).toBe(true);
     const staleBody = JSON.stringify(stale.payload);
     delivery.offer(staleBody, stale.offer);
     delivery.reset();

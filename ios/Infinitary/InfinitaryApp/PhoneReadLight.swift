@@ -119,6 +119,14 @@ struct PhoneChoiceLight: ViewModifier {
     }
 }
 
+extension View {
+    /// `PhoneChoiceLight` for a choice of the card's row. The row calls this, not `.modifier(_:)`: with that call in place
+    /// of the row's `.buttonStyle(_:)`, a Debug build's frame for each choice stayed above main's.
+    func phoneChoiceLight(_ kind: PhoneChoiceStyle.Kind, chosen: Bool, programPress: Bool, card: PhoneCard, choice: PhoneJSON) -> some View {
+        modifier(PhoneChoiceLight(kind: kind, chosen: chosen, programPress: programPress, card: card, choice: choice))
+    }
+}
+
 /// What a scroller with a resting place of its own, such as a thread's foot, does before a reading moves it, and whether
 /// it was resting there. Equal for one scroller, so handing it down redraws nothing.
 struct PhoneReadMoves: Equatable {

@@ -46,6 +46,8 @@ for (const file of PROBE_FILES) {
 // Module mocks, process-state writers and cold-cache fixture guards retain isolation.
 // The shared projects refuse a module mock, naming this list (tests/helpers/pureProject.ts).
 const isolatedUnit = [
+  // Mocks the frame focus module, which a shared worker may already hold.
+  "src/renderer/src/hats/hatActions.frame.test.ts",
   // Sets Node's process-wide TLS key exchange default.
   "src/main/hybridKeyExchange.test.ts",
   "src/core/selfSource/resolveAsync.test.ts",

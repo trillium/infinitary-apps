@@ -113,6 +113,7 @@ import { answerSource } from "./homeSource";
 import {
   DEFAULT_JOURNAL_LIMITS,
   EventJournal,
+  type JournalEntry,
   type ReplayEntry,
   replacedFrame,
   replayBytes,
@@ -145,6 +146,7 @@ const SECRETS_PAGE: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>(
 /** The name on the local door's own certificate. */
 const LOCAL_DOOR_NAME = "Infinitary local door";
 
+import { CARD_DELTAS_CHANGE, CARDS_CHANNEL, CARDS_DELTA_CHANNEL, CardsWritten } from "./cardDeltas";
 import { resultText } from "./heldAnswers";
 import { type FrameAbout, Outbox } from "./outbox";
 import { holdStaged, readRequest } from "./stagedText";
@@ -504,6 +506,43 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       }
       client.out.send(frame, undefined, about);
     };
+    /**
+     * A card list push as what changed since the one last written to this view, when its hello
+     * lists `card-deltas` and a whole list went before; otherwise the push as it is, which for a
+     * card list becomes the base the next delta follows.
+     */
+    const cardsAsDelta = (
+      client: Client,
+      entry: JournalEntry,
+      text: string,
+    ): { text: string; channel: string } => {
+      const written = client.cardsWritten;
+      if (!written || entry.channel !== CARDS_CHANNEL) return { text, channel: entry.channel };
+      const frame = JSON.parse(text) as { payload?: unknown };
+      const list = Array.isArray(frame.payload) ? frame.payload : undefined;
+      if (!list) return { text, channel: entry.channel };
+      const delta = written.delta(entry.seq, list);
+      if (!delta) {
+        written.whole(entry.seq, list);
+        return { text, channel: entry.channel };
+      }
+      return {
+        text: JSON.stringify({
+          t: "push",
+          seq: entry.seq,
+          channel: channelIn(CARDS_DELTA_CHANNEL, client.spelling),
+          payload: delta,
+        }),
+        channel: CARDS_DELTA_CHANNEL,
+      };
+    };
+    /** A card list push of a replay, written whole, which is the base the next delta follows. */
+    const cardsAsWhole = (client: Client, entry: JournalEntry, text: string): string => {
+      if (!client.cardsWritten || entry.channel !== CARDS_CHANNEL) return text;
+      const list = (JSON.parse(text) as { payload?: unknown }).payload;
+      if (Array.isArray(list)) client.cardsWritten.whole(entry.seq, list);
+      return text;
+    };
     /** A frame of a phone's catch-up, counted toward it; then, once all is written, its answer. */
     const sendCatchUp = (client: Client, frame: string, about?: FrameAbout) => {
       client.catchUp?.sent(frame);
@@ -571,9 +610,10 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         const read = WHOLE_LIST_READS[channel];
         if (read) reloadWeights.set(read, Buffer.byteLength(entry.frame));
         for (const client of clients)
-          if (client.welcomed && client.role === "view")
-            send(
+          if (client.welcomed && client.role === "view") {
+            const pushed = cardsAsDelta(
               client,
+              entry,
               cardPushFor(
                 entry,
                 client.spelling,
@@ -582,8 +622,13 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
                 client.actionReads,
                 client.unreadLook,
               ),
-              { seq: entry.seq, channel, spelling: client.spelling },
             );
+            send(client, pushed.text, {
+              seq: entry.seq,
+              channel: pushed.channel,
+              spelling: client.spelling,
+            });
+          }
       } catch (error) {
         onProblem(`could not send ${channel}: ${(error as Error).message}`);
         journal = new EventJournal(options.journal ?? DEFAULT_JOURNAL_LIMITS);
@@ -731,6 +776,9 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       client.readings = unnumberedFor(hello, COMPUTER_READINGS_LIVE);
       client.drafts = listsChange(hello.changes, CARD_DRAFTS_CHANGE) ? "live" : "none";
       client.screens = listsChange(hello.changes, SCREENS_CHANGE) ? "live" : "none";
+      // Only a window turns a delta back into the whole list (`HomeLink`); a phone is sent the list whole.
+      if (!isPhoneSystem(hello.system) && listsChange(hello.changes, CARD_DELTAS_CHANGE))
+        client.cardsWritten = new CardsWritten();
       // From the welcome on, a long frame goes as parts to a device that reads them.
       client.out.parts = readsFrameParts(hello.protocolVersion, hello.changes);
       // A view changes things across majors its floor allows; work only on this home's own.
@@ -813,13 +861,17 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           client,
           replaced
             ? replacedFrame(entry.seq, channelIn(REPLACED_PUSH_CHANNEL, client.spelling))
-            : cardPushFor(
+            : cardsAsWhole(
+                client,
                 entry,
-                client.spelling,
-                client.cardReads,
-                client.sharedCards,
-                client.actionReads,
-                client.unreadLook,
+                cardPushFor(
+                  entry,
+                  client.spelling,
+                  client.cardReads,
+                  client.sharedCards,
+                  client.actionReads,
+                  client.unreadLook,
+                ),
               ),
           { seq: entry.seq, channel: replaced ? REPLACED_PUSH_CHANNEL : entry.channel, spelling },
         );
@@ -875,7 +927,14 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           reloadWeights.set(frame.channel, wholeBytes);
         if (outcome.ok && frame.channel === "inf:tasks:board" && asksLightBoard(frame.args))
           lightBoardWeight = wholeBytes;
-        send(client, text, "result");
+        // The answer to a change is what a person waits on, so it goes ahead of queued pushes. A change to
+        // the cards is the exception: its answer releases the window's pending card state, so it must
+        // arrive after the card pushes queued before it, or an older list would draw the card again.
+        const changes =
+          !frame.channel.startsWith("inf:cards:") &&
+          (invokeContract as Record<string, { effect: string } | undefined>)[frame.channel]
+            ?.effect === "change";
+        send(client, text, changes ? "change-result" : "result");
         if (client.catchUp?.answered(frame.channel, text)) settleCatchUp(client);
       };
       if (refused) return reply({ ok: false, error: refused });
@@ -1413,6 +1472,11 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
   function cut(client: Client, code: number, reason: string) {
     if (client.closing) return;
     client.closing = true;
+    // i18n-exempt: a log line for the developer, never shown to a person
+    if (code === CONNECTION_CLOSE.behind)
+      onProblem(
+        `cut ${client.role ?? "a device"} ${client.device.id} as behind, with ${client.out.waiting} B waiting and ${client.ws.bufferedAmount} B in the socket; written so far: ${client.out.sent.top(5)}`,
+      );
     const notice = controlOff.noticeFor(code, listsChange(client.changes, REMOVAL_NOTICE_CHANGE));
     if (notice && client.welcomed && client.ws.readyState === WebSocket.OPEN) {
       // A phone's socket loses a close that arrives while its own send is

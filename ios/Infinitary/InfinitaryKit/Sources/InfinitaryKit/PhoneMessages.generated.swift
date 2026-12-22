@@ -1296,6 +1296,8 @@ public enum PhoneMessages {
     public static func `commandPanelBatchesPanelStartNowWords`() -> String { PhoneWords.format("commandPanelBatchesPanelStartNowWords", []) }
     public static func `commandPanelBatchesPanelStop`() -> String { PhoneWords.format("commandPanelBatchesPanelStop", []) }
     public static func `commandPanelBatchesPanelStopWords`() -> String { PhoneWords.format("commandPanelBatchesPanelStopWords", []) }
+    public static func `commandPanelCursorlessOpen`() -> String { PhoneWords.format("commandPanelCursorlessOpen", []) }
+    public static func `commandPanelCursorlessOpenWords`() -> String { PhoneWords.format("commandPanelCursorlessOpenWords", []) }
     public static func `commandPanelKnowledgeOpen`() -> String { PhoneWords.format("commandPanelKnowledgeOpen", []) }
     public static func `commandPanelKnowledgeOpenWords`() -> String { PhoneWords.format("commandPanelKnowledgeOpenWords", []) }
     public static func `commandPanelNowBoard`() -> String { PhoneWords.format("commandPanelNowBoard", []) }
@@ -1403,6 +1405,7 @@ public enum PhoneMessages {
     public static func `composerHintReplaces`() -> String { PhoneWords.format("composerHintReplaces", []) }
     public static func `composerHintSendsAsNew`() -> String { PhoneWords.format("composerHintSendsAsNew", []) }
     public static func `composerLines`(`count`: Int) -> String { PhoneWords.format("composerLines", [`count`]) }
+    public static func `composerMaybeSent`() -> String { PhoneWords.format("composerMaybeSent", []) }
     public static func `composerPictureTooBig`(`max`: String) -> String { PhoneWords.format("composerPictureTooBig", [`max`]) }
     public static func `composerPicturesBudget`(`max`: String) -> String { PhoneWords.format("composerPicturesBudget", [`max`]) }
     public static func `composerReplacesLast`() -> String { PhoneWords.format("composerReplacesLast", []) }
@@ -1508,6 +1511,36 @@ public enum PhoneMessages {
     public static func `crewmateWaitsForUpdate`(`computer`: String, `left`: String) -> String { PhoneWords.format("crewmateWaitsForUpdate", [`computer`, `left`]) }
     public static func `crewmateWaitsForUpdateByRule`(`computer`: String, `left`: String) -> String { PhoneWords.format("crewmateWaitsForUpdateByRule", [`computer`, `left`]) }
     public static func `crewmateWorking`() -> String { PhoneWords.format("crewmateWorking", []) }
+    public static func `cursorlessPanelActionsHeading`() -> String { PhoneWords.format("cursorlessPanelActionsHeading", []) }
+    public static func `cursorlessPanelCardBoxActions`() -> String { PhoneWords.format("cursorlessPanelCardBoxActions", []) }
+    public static func `cursorlessPanelCardBoxOnly`() -> String { PhoneWords.format("cursorlessPanelCardBoxOnly", []) }
+    public static func `cursorlessPanelCardColors`() -> String { PhoneWords.format("cursorlessPanelCardColors", []) }
+    public static func `cursorlessPanelCardFind`() -> String { PhoneWords.format("cursorlessPanelCardFind", []) }
+    public static func `cursorlessPanelCardFindLabel`() -> String { PhoneWords.format("cursorlessPanelCardFindLabel", []) }
+    public static func `cursorlessPanelCardHatKeys`() -> String { PhoneWords.format("cursorlessPanelCardHatKeys", []) }
+    public static func `cursorlessPanelCardHatKeysStart`(`key`: String) -> String { PhoneWords.format("cursorlessPanelCardHatKeysStart", [`key`]) }
+    public static func `cursorlessPanelCardLegend`() -> String { PhoneWords.format("cursorlessPanelCardLegend", []) }
+    public static func `cursorlessPanelCardLegendDestination`() -> String { PhoneWords.format("cursorlessPanelCardLegendDestination", []) }
+    public static func `cursorlessPanelCardLegendTarget`() -> String { PhoneWords.format("cursorlessPanelCardLegendTarget", []) }
+    public static func `cursorlessPanelCardMeaning`() -> String { PhoneWords.format("cursorlessPanelCardMeaning", []) }
+    public static func `cursorlessPanelCardNoMatch`() -> String { PhoneWords.format("cursorlessPanelCardNoMatch", []) }
+    public static func `cursorlessPanelCardNote1`() -> String { PhoneWords.format("cursorlessPanelCardNote1", []) }
+    public static func `cursorlessPanelCardNote2`() -> String { PhoneWords.format("cursorlessPanelCardNote2", []) }
+    public static func `cursorlessPanelCardNote3`() -> String { PhoneWords.format("cursorlessPanelCardNote3", []) }
+    public static func `cursorlessPanelCardNote4`() -> String { PhoneWords.format("cursorlessPanelCardNote4", []) }
+    public static func `cursorlessPanelCardNote5`() -> String { PhoneWords.format("cursorlessPanelCardNote5", []) }
+    public static func `cursorlessPanelCardNotes`() -> String { PhoneWords.format("cursorlessPanelCardNotes", []) }
+    public static func `cursorlessPanelCardShapes`() -> String { PhoneWords.format("cursorlessPanelCardShapes", []) }
+    public static func `cursorlessPanelCardSpokenForm`() -> String { PhoneWords.format("cursorlessPanelCardSpokenForm", []) }
+    public static func `cursorlessPanelCardSubtitle`() -> String { PhoneWords.format("cursorlessPanelCardSubtitle", []) }
+    public static func `cursorlessPanelCardTitle`() -> String { PhoneWords.format("cursorlessPanelCardTitle", []) }
+    public static func `cursorlessPanelCount`(`count`: Int) -> String { PhoneWords.format("cursorlessPanelCount", [`count`]) }
+    public static func `cursorlessPanelFind`() -> String { PhoneWords.format("cursorlessPanelFind", []) }
+    public static func `cursorlessPanelFindLabel`() -> String { PhoneWords.format("cursorlessPanelFindLabel", []) }
+    public static func `cursorlessPanelHatKeysHeading`() -> String { PhoneWords.format("cursorlessPanelHatKeysHeading", []) }
+    public static func `cursorlessPanelNothing`() -> String { PhoneWords.format("cursorlessPanelNothing", []) }
+    public static func `cursorlessPanelOpenRow`(`form`: String) -> String { PhoneWords.format("cursorlessPanelOpenRow", [`form`]) }
+    public static func `cursorlessPanelScopesHeading`() -> String { PhoneWords.format("cursorlessPanelScopesHeading", []) }
     public static func `devicesAbilityCardControlOff`() -> String { PhoneWords.format("devicesAbilityCardControlOff", []) }
     public static func `devicesAbilityCardControlOffTitle`(`device`: String) -> String { PhoneWords.format("devicesAbilityCardControlOffTitle", [`device`]) }
     public static func `devicesAbilityCardControlOn`() -> String { PhoneWords.format("devicesAbilityCardControlOn", []) }
@@ -3231,6 +3264,21 @@ public enum PhoneMessages {
     public static func `phoneReachReaching`() -> String { PhoneWords.format("phoneReachReaching", []) }
     public static func `phoneReachReadingAgain`() -> String { PhoneWords.format("phoneReachReadingAgain", []) }
     public static func `phoneReachSince`(`time`: String) -> String { PhoneWords.format("phoneReachSince", [`time`]) }
+    public static func `phoneReadAloud`() -> String { PhoneWords.format("phoneReadAloud", []) }
+    public static func `phoneReadChoices`() -> String { PhoneWords.format("phoneReadChoices", []) }
+    public static func `phoneReadDefault`(`label`: String) -> String { PhoneWords.format("phoneReadDefault", [`label`]) }
+    public static func `phoneReadLines`(`count`: String, `current`: String) -> String { PhoneWords.format("phoneReadLines", [`count`, `current`]) }
+    public static func `phoneReadNext`() -> String { PhoneWords.format("phoneReadNext", []) }
+    public static func `phoneReadNone`() -> String { PhoneWords.format("phoneReadNone", []) }
+    public static func `phoneReadOff`() -> String { PhoneWords.format("phoneReadOff", []) }
+    public static func `phoneReadPrevious`() -> String { PhoneWords.format("phoneReadPrevious", []) }
+    public static func `phoneReadRecommended`() -> String { PhoneWords.format("phoneReadRecommended", []) }
+    public static func `phoneReadSays`(`who`: String) -> String { PhoneWords.format("phoneReadSays", [`who`]) }
+    public static func `phoneReadSetting`() -> String { PhoneWords.format("phoneReadSetting", []) }
+    public static func `phoneReadSettingHint`() -> String { PhoneWords.format("phoneReadSettingHint", []) }
+    public static func `phoneReadSpeed`(`rate`: String) -> String { PhoneWords.format("phoneReadSpeed", [`rate`]) }
+    public static func `phoneReadStop`() -> String { PhoneWords.format("phoneReadStop", []) }
+    public static func `phoneReadWord`() -> String { PhoneWords.format("phoneReadWord", []) }
     public static func `phoneRecordAttentionBlockedGuidance`() -> String { PhoneWords.format("phoneRecordAttentionBlockedGuidance", []) }
     public static func `phoneRecordAttentionDependencyDropped`() -> String { PhoneWords.format("phoneRecordAttentionDependencyDropped", []) }
     public static func `phoneRecordAttentionDependencyDroppedGuidance`() -> String { PhoneWords.format("phoneRecordAttentionDependencyDroppedGuidance", []) }
@@ -3543,7 +3591,10 @@ public enum PhoneMessages {
     public static func `phoneShortcutPhraseMessage`(`app`: String) -> String { PhoneWords.format("phoneShortcutPhraseMessage", [`app`]) }
     public static func `phoneShortcutPhraseMyCard`(`app`: String) -> String { PhoneWords.format("phoneShortcutPhraseMyCard", [`app`]) }
     public static func `phoneShortcutPhraseOpen`(`app`: String) -> String { PhoneWords.format("phoneShortcutPhraseOpen", [`app`]) }
+    public static func `phoneShortcutPhraseRead`(`app`: String) -> String { PhoneWords.format("phoneShortcutPhraseRead", [`app`]) }
     public static func `phoneShortcutPhraseWaiting`(`app`: String) -> String { PhoneWords.format("phoneShortcutPhraseWaiting", [`app`]) }
+    public static func `phoneShortcutReadDescription`() -> String { PhoneWords.format("phoneShortcutReadDescription", []) }
+    public static func `phoneShortcutReadTitle`() -> String { PhoneWords.format("phoneShortcutReadTitle", []) }
     public static func `phoneShortcutSent`(`computer`: String) -> String { PhoneWords.format("phoneShortcutSent", [`computer`]) }
     public static func `phoneShortcutUnconfirmed`(`computer`: String) -> String { PhoneWords.format("phoneShortcutUnconfirmed", [`computer`]) }
     public static func `phoneShortcutWaiting`(`computer`: String, `count`: Int) -> String { PhoneWords.format("phoneShortcutWaiting", [`computer`, `count`]) }
@@ -5323,6 +5374,8 @@ public enum PhoneMessages {
     public static func `settingsGeneralWebViewCopied`() -> String { PhoneWords.format("settingsGeneralWebViewCopied", []) }
     public static func `settingsGeneralWebViewCopy`() -> String { PhoneWords.format("settingsGeneralWebViewCopy", []) }
     public static func `settingsGeneralWebViewDescription`() -> String { PhoneWords.format("settingsGeneralWebViewDescription", []) }
+    public static func `settingsGeneralWebViewKeyless`() -> String { PhoneWords.format("settingsGeneralWebViewKeyless", []) }
+    public static func `settingsGeneralWebViewKeylessDescription`() -> String { PhoneWords.format("settingsGeneralWebViewKeylessDescription", []) }
     public static func `settingsGeneralWebViewLaunch`() -> String { PhoneWords.format("settingsGeneralWebViewLaunch", []) }
     public static func `settingsGeneralWebViewLinkFor`(`address`: String) -> String { PhoneWords.format("settingsGeneralWebViewLinkFor", [`address`]) }
     public static func `settingsGeneralWebViewLinksNote`() -> String { PhoneWords.format("settingsGeneralWebViewLinksNote", []) }
@@ -5404,6 +5457,8 @@ public enum PhoneMessages {
     public static func `settingsKeyboardClashMovesKeeps`(`clash`: String, `command`: String) -> String { PhoneWords.format("settingsKeyboardClashMovesKeeps", [`clash`, `command`]) }
     public static func `settingsKeyboardClashMovesNoKey`(`clash`: String, `command`: String) -> String { PhoneWords.format("settingsKeyboardClashMovesNoKey", [`clash`, `command`]) }
     public static func `settingsKeyboardCursorless`() -> String { PhoneWords.format("settingsKeyboardCursorless", []) }
+    public static func `settingsKeyboardCursorlessCheatsheet`() -> String { PhoneWords.format("settingsKeyboardCursorlessCheatsheet", []) }
+    public static func `settingsKeyboardCursorlessCheatsheetDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessCheatsheetDescription", []) }
     public static func `settingsKeyboardCursorlessColors`() -> String { PhoneWords.format("settingsKeyboardCursorlessColors", []) }
     public static func `settingsKeyboardCursorlessColorsDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessColorsDescription", []) }
     public static func `settingsKeyboardCursorlessDescription`(`take`: String, `toggle`: String) -> String { PhoneWords.format("settingsKeyboardCursorlessDescription", [`take`, `toggle`]) }
@@ -7324,6 +7379,7 @@ public enum PhoneMessages {
     public static func `updateWindowsShutdownTimeout`() -> String { PhoneWords.format("updateWindowsShutdownTimeout", []) }
     public static func `viewBrowserAddressUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewBrowserAddressUpdateThere", [`mac`]) }
     public static func `viewBrowserHttpUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewBrowserHttpUpdateThere", [`mac`]) }
+    public static func `viewCheatsheetUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewCheatsheetUpdateThere", [`mac`]) }
     public static func `viewControlOnAgain`(`name`: String) -> String { PhoneWords.format("viewControlOnAgain", [`name`]) }
     public static func `viewDevicesAddAbilitiesUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewDevicesAddAbilitiesUpdateThere", [`mac`]) }
     public static func `viewFromHomeOnly`(`mac`: String) -> String { PhoneWords.format("viewFromHomeOnly", [`mac`]) }
@@ -8755,6 +8811,8 @@ extension PhoneWords {
         "commandPanelBatchesPanelStartNowWords": [],
         "commandPanelBatchesPanelStop": [],
         "commandPanelBatchesPanelStopWords": [],
+        "commandPanelCursorlessOpen": [],
+        "commandPanelCursorlessOpenWords": [],
         "commandPanelKnowledgeOpen": [],
         "commandPanelKnowledgeOpenWords": [],
         "commandPanelNowBoard": [],
@@ -8862,6 +8920,7 @@ extension PhoneWords {
         "composerHintReplaces": [],
         "composerHintSendsAsNew": [],
         "composerLines": ["count"],
+        "composerMaybeSent": [],
         "composerPictureTooBig": ["max"],
         "composerPicturesBudget": ["max"],
         "composerReplacesLast": [],
@@ -8967,6 +9026,36 @@ extension PhoneWords {
         "crewmateWaitsForUpdate": ["computer", "left"],
         "crewmateWaitsForUpdateByRule": ["computer", "left"],
         "crewmateWorking": [],
+        "cursorlessPanelActionsHeading": [],
+        "cursorlessPanelCardBoxActions": [],
+        "cursorlessPanelCardBoxOnly": [],
+        "cursorlessPanelCardColors": [],
+        "cursorlessPanelCardFind": [],
+        "cursorlessPanelCardFindLabel": [],
+        "cursorlessPanelCardHatKeys": [],
+        "cursorlessPanelCardHatKeysStart": ["key"],
+        "cursorlessPanelCardLegend": [],
+        "cursorlessPanelCardLegendDestination": [],
+        "cursorlessPanelCardLegendTarget": [],
+        "cursorlessPanelCardMeaning": [],
+        "cursorlessPanelCardNoMatch": [],
+        "cursorlessPanelCardNote1": [],
+        "cursorlessPanelCardNote2": [],
+        "cursorlessPanelCardNote3": [],
+        "cursorlessPanelCardNote4": [],
+        "cursorlessPanelCardNote5": [],
+        "cursorlessPanelCardNotes": [],
+        "cursorlessPanelCardShapes": [],
+        "cursorlessPanelCardSpokenForm": [],
+        "cursorlessPanelCardSubtitle": [],
+        "cursorlessPanelCardTitle": [],
+        "cursorlessPanelCount": ["count"],
+        "cursorlessPanelFind": [],
+        "cursorlessPanelFindLabel": [],
+        "cursorlessPanelHatKeysHeading": [],
+        "cursorlessPanelNothing": [],
+        "cursorlessPanelOpenRow": ["form"],
+        "cursorlessPanelScopesHeading": [],
         "devicesAbilityCardControlOff": [],
         "devicesAbilityCardControlOffTitle": ["device"],
         "devicesAbilityCardControlOn": [],
@@ -10690,6 +10779,21 @@ extension PhoneWords {
         "phoneReachReaching": [],
         "phoneReachReadingAgain": [],
         "phoneReachSince": ["time"],
+        "phoneReadAloud": [],
+        "phoneReadChoices": [],
+        "phoneReadDefault": ["label"],
+        "phoneReadLines": ["count", "current"],
+        "phoneReadNext": [],
+        "phoneReadNone": [],
+        "phoneReadOff": [],
+        "phoneReadPrevious": [],
+        "phoneReadRecommended": [],
+        "phoneReadSays": ["who"],
+        "phoneReadSetting": [],
+        "phoneReadSettingHint": [],
+        "phoneReadSpeed": ["rate"],
+        "phoneReadStop": [],
+        "phoneReadWord": [],
         "phoneRecordAttentionBlockedGuidance": [],
         "phoneRecordAttentionDependencyDropped": [],
         "phoneRecordAttentionDependencyDroppedGuidance": [],
@@ -11002,7 +11106,10 @@ extension PhoneWords {
         "phoneShortcutPhraseMessage": ["app"],
         "phoneShortcutPhraseMyCard": ["app"],
         "phoneShortcutPhraseOpen": ["app"],
+        "phoneShortcutPhraseRead": ["app"],
         "phoneShortcutPhraseWaiting": ["app"],
+        "phoneShortcutReadDescription": [],
+        "phoneShortcutReadTitle": [],
         "phoneShortcutSent": ["computer"],
         "phoneShortcutUnconfirmed": ["computer"],
         "phoneShortcutWaiting": ["computer", "count"],
@@ -12782,6 +12889,8 @@ extension PhoneWords {
         "settingsGeneralWebViewCopied": [],
         "settingsGeneralWebViewCopy": [],
         "settingsGeneralWebViewDescription": [],
+        "settingsGeneralWebViewKeyless": [],
+        "settingsGeneralWebViewKeylessDescription": [],
         "settingsGeneralWebViewLaunch": [],
         "settingsGeneralWebViewLinkFor": ["address"],
         "settingsGeneralWebViewLinksNote": [],
@@ -12863,6 +12972,8 @@ extension PhoneWords {
         "settingsKeyboardClashMovesKeeps": ["clash", "command"],
         "settingsKeyboardClashMovesNoKey": ["clash", "command"],
         "settingsKeyboardCursorless": [],
+        "settingsKeyboardCursorlessCheatsheet": [],
+        "settingsKeyboardCursorlessCheatsheetDescription": [],
         "settingsKeyboardCursorlessColors": [],
         "settingsKeyboardCursorlessColorsDescription": [],
         "settingsKeyboardCursorlessDescription": ["take", "toggle"],
@@ -14783,6 +14894,7 @@ extension PhoneWords {
         "updateWindowsShutdownTimeout": [],
         "viewBrowserAddressUpdateThere": ["mac"],
         "viewBrowserHttpUpdateThere": ["mac"],
+        "viewCheatsheetUpdateThere": ["mac"],
         "viewControlOnAgain": ["name"],
         "viewDevicesAddAbilitiesUpdateThere": ["mac"],
         "viewFromHomeOnly": ["mac"],
@@ -14984,6 +15096,7 @@ extension PhoneWords {
         "crewmateEarlier": "count",
         "crewmateMoreLines": "count",
         "crewmatePicturesMissing": "count",
+        "cursorlessPanelCount": "count",
         "devicesCarryStayed": "count",
         "devicesHomeLeftNothing": "count",
         "devicesHomeLeftRunning": "count",

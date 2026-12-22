@@ -1227,6 +1227,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:hats", services.settings.getHats());
       return services.settings.getTypeAtCursor();
     },
+    "inf:settings:cursorless-cheatsheet:get": () => services.settings.getCursorlessCheatsheet(),
+    "inf:settings:cursorless-cheatsheet:set": (setting) => {
+      services.settings.setCursorlessCheatsheet(setting);
+      emit("inf:settings:cursorless-cheatsheet", services.settings.getCursorlessCheatsheet());
+      return services.settings.getCursorlessCheatsheet();
+    },
     ...plainSettingsChannels(services),
     "inf:settings:words-act:get": () => services.settings.getWordsActLikeClicks(),
     "inf:settings:words-act:set": (enabled) => {

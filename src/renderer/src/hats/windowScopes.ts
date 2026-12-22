@@ -70,21 +70,33 @@ abstract class PageElementScopeHandler extends BaseScopeHandler {
   private pageScopes(editor: WindowEditor): TargetScope[] {
     const { document } = editor;
     const known = new Map<Element, Element>();
-    const holders = Array.from({ length: document.lineCount }, (_, line) => {
-      const element = editor.lineElement(line);
-      return element ? this.holderOf(element, known) : null;
-    });
+    // A line holds one piece per element its words sit in, so a link inside a paragraph is a run of its own.
+    const pieces: { line: number; at: number; end: number; holder: Element | null }[] = [];
+    for (let line = 0; line < document.lineCount; line++)
+      for (const piece of editor.linePieces(line)) {
+        const holder = this.holderOf(piece.element, known);
+        pieces.push({ line, at: piece.at, end: piece.at + piece.length, holder });
+      }
+    // Cursorless's own scope stays wherever no control or block holds its words, as a written-out address beside a link does.
+    const heldBy = (domain: Range) =>
+      pieces.some(
+        (piece) =>
+          piece.holder &&
+          new Range(piece.line, piece.at, piece.line, piece.end).intersection(domain) !== undefined,
+      );
     const scopes: TargetScope[] = [];
-    for (let first = 0; first < holders.length; first++) {
-      const holder = holders[first];
+    for (let first = 0; first < pieces.length; first++) {
+      const holder = pieces[first]?.holder;
       if (!holder) continue;
       let last = first;
-      while (holders[last + 1] === holder) last += 1;
-      const head = document.lineAt(first).text;
-      const tail = document.lineAt(last).text;
+      while (pieces[last + 1]?.holder === holder) last += 1;
+      const head = pieces[first] as (typeof pieces)[number];
+      const tail = pieces[last] as (typeof pieces)[number];
+      const headText = document.lineAt(head.line).text.slice(head.at, head.end);
+      const tailText = document.lineAt(tail.line).text.slice(tail.at, tail.end);
       const range = new Range(
-        new Position(first, head.length - head.trimStart().length),
-        new Position(last, tail.trimEnd().length),
+        new Position(head.line, head.at + headText.length - headText.trimStart().length),
+        new Position(tail.line, tail.at + tailText.trimEnd().length),
       );
       scopes.push({
         editor,
@@ -94,7 +106,7 @@ abstract class PageElementScopeHandler extends BaseScopeHandler {
       first = last;
     }
     for (const scope of this.own.generateScopes(editor, document.range.start, "forward"))
-      if (!holders[scope.domain.start.line]) scopes.push(scope);
+      if (!heldBy(scope.domain)) scopes.push(scope);
     return scopes.sort((a, b) => a.domain.start.compareTo(b.domain.start));
   }
 }

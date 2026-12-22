@@ -132,6 +132,20 @@ export function WebViewSection() {
           )
         }
       />
+      <SettingRow
+        id="web-view-keyless"
+        error={save.error}
+        title={m.settingsGeneralWebViewKeyless()}
+        description={m.settingsGeneralWebViewKeylessDescription()}
+        control={
+          <Switch
+            aria-label={m.settingsGeneralWebViewKeyless()}
+            checked={state.keyless}
+            disabled={save.saving}
+            onChange={(on) => void save.save(() => window.infinitary.webView.setKeyless(on))}
+          />
+        }
+      />
     </div>
   );
 }

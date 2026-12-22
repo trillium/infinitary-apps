@@ -445,6 +445,7 @@ describe("ipc contract", () => {
       "inf:voice:recognizer",
       "inf:voice:transcribe",
       "inf:voice:warm-up",
+      "inf:webview:keyless:set",
       "inf:webview:set",
       "inf:webview:state",
       // The window's own menu for a right click on a task's page (docs/task-browser.md, "Copy").
@@ -803,6 +804,8 @@ describe("ipc contract", () => {
       "inf:settings:crew-grouping:get",
       "inf:settings:crew-grouping:set",
       "inf:settings:current",
+      "inf:settings:cursorless-cheatsheet:get",
+      "inf:settings:cursorless-cheatsheet:set",
       "inf:settings:decisions",
       "inf:settings:decisions:set",
       "inf:settings:firstmate-account:get",

@@ -1290,6 +1290,8 @@ commandPanelBatchesPanelStartNow
 commandPanelBatchesPanelStartNowWords		
 commandPanelBatchesPanelStop		
 commandPanelBatchesPanelStopWords		
+commandPanelCursorlessOpen		
+commandPanelCursorlessOpenWords		
 commandPanelKnowledgeOpen		
 commandPanelKnowledgeOpenWords		
 commandPanelNowBoard		
@@ -1397,6 +1399,7 @@ composerHintFeedback	command
 composerHintReplaces		
 composerHintSendsAsNew		
 composerLines	count	count
+composerMaybeSent		
 composerPictureTooBig	max	
 composerPicturesBudget	max	
 composerReplacesLast		
@@ -1502,6 +1505,36 @@ crewmateWaitsForModelByRule	left
 crewmateWaitsForUpdate	computer,left	
 crewmateWaitsForUpdateByRule	computer,left	
 crewmateWorking		
+cursorlessPanelActionsHeading		
+cursorlessPanelCardBoxActions		
+cursorlessPanelCardBoxOnly		
+cursorlessPanelCardColors		
+cursorlessPanelCardFind		
+cursorlessPanelCardFindLabel		
+cursorlessPanelCardHatKeys		
+cursorlessPanelCardHatKeysStart	key	
+cursorlessPanelCardLegend		
+cursorlessPanelCardLegendDestination		
+cursorlessPanelCardLegendTarget		
+cursorlessPanelCardMeaning		
+cursorlessPanelCardNoMatch		
+cursorlessPanelCardNote1		
+cursorlessPanelCardNote2		
+cursorlessPanelCardNote3		
+cursorlessPanelCardNote4		
+cursorlessPanelCardNote5		
+cursorlessPanelCardNotes		
+cursorlessPanelCardShapes		
+cursorlessPanelCardSpokenForm		
+cursorlessPanelCardSubtitle		
+cursorlessPanelCardTitle		
+cursorlessPanelCount	count	count
+cursorlessPanelFind		
+cursorlessPanelFindLabel		
+cursorlessPanelHatKeysHeading		
+cursorlessPanelNothing		
+cursorlessPanelOpenRow	form	
+cursorlessPanelScopesHeading		
 devicesAbilityCardControlOff		
 devicesAbilityCardControlOffTitle	device	
 devicesAbilityCardControlOn		
@@ -3225,6 +3258,21 @@ phoneReachOutOfReach
 phoneReachReaching		
 phoneReachReadingAgain		
 phoneReachSince	time	
+phoneReadAloud		
+phoneReadChoices		
+phoneReadDefault	label	
+phoneReadLines	count,current	
+phoneReadNext		
+phoneReadNone		
+phoneReadOff		
+phoneReadPrevious		
+phoneReadRecommended		
+phoneReadSays	who	
+phoneReadSetting		
+phoneReadSettingHint		
+phoneReadSpeed	rate	
+phoneReadStop		
+phoneReadWord		
 phoneRecordAttentionBlockedGuidance		
 phoneRecordAttentionDependencyDropped		
 phoneRecordAttentionDependencyDroppedGuidance		
@@ -3537,7 +3585,10 @@ phoneShortcutPhraseCheck	app
 phoneShortcutPhraseMessage	app	
 phoneShortcutPhraseMyCard	app	
 phoneShortcutPhraseOpen	app	
+phoneShortcutPhraseRead	app	
 phoneShortcutPhraseWaiting	app	
+phoneShortcutReadDescription		
+phoneShortcutReadTitle		
 phoneShortcutSent	computer	
 phoneShortcutUnconfirmed	computer	
 phoneShortcutWaiting	computer,count	count
@@ -5317,6 +5368,8 @@ settingsGeneralWebViewCode
 settingsGeneralWebViewCopied		
 settingsGeneralWebViewCopy		
 settingsGeneralWebViewDescription		
+settingsGeneralWebViewKeyless		
+settingsGeneralWebViewKeylessDescription		
 settingsGeneralWebViewLaunch		
 settingsGeneralWebViewLinkFor	address	
 settingsGeneralWebViewLinksNote		
@@ -5398,6 +5451,8 @@ settingsKeyboardChanged
 settingsKeyboardClashMovesKeeps	clash,command	
 settingsKeyboardClashMovesNoKey	clash,command	
 settingsKeyboardCursorless		
+settingsKeyboardCursorlessCheatsheet		
+settingsKeyboardCursorlessCheatsheetDescription		
 settingsKeyboardCursorlessColors		
 settingsKeyboardCursorlessColorsDescription		
 settingsKeyboardCursorlessDescription	take,toggle	
@@ -7318,6 +7373,7 @@ updateWindowsNoCopy	page
 updateWindowsShutdownTimeout		
 viewBrowserAddressUpdateThere	mac	
 viewBrowserHttpUpdateThere	mac	
+viewCheatsheetUpdateThere	mac	
 viewControlOnAgain	name	
 viewDevicesAddAbilitiesUpdateThere	mac	
 viewFromHomeOnly	mac	

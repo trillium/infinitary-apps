@@ -1,0 +1,546 @@
+import {
+  FRAME_BRIDGE_VERSION,
+  FRAME_HATS_LINE_MAX,
+  FRAME_HATS_LINES_MAX,
+  frameMessageSchema,
+} from "@shared/plugins/bridge";
+import { frameCsp } from "@shared/plugins/containment";
+import { buildFrameDocument } from "@shared/plugins/frameDocument";
+import { expect, test } from "vitest";
+import { commands } from "vitest/browser";
+
+/**
+ * Intent: FORK-25's plan, part 2, and the captain's Dec 17 answers: a card's
+ * page hands the window its lines for hats through the bridge's `hats-read`,
+ * where a line is a paragraph, a bullet or a table row across the bold words
+ * and links inside it, and the window can select, follow and edit a word by
+ * its line. A text box with a secret value is never read. The page here is
+ * the real bridge in a sandboxed frame, played by a host that posts what the
+ * window posts.
+ */
+
+const FRAME = "frame-hats-card";
+
+const BODY = `
+  <h3>Release notes</h3>
+  <ul><li id="bullet">Ship the <b>hat engine</b> with a <a id="docs" href="https://example.com/docs">docs page</a> today</li></ul>
+  <p>Plain paragraph here</p>
+  <table><tr id="row"><td>Alpha</td><td>Beta</td><td>Gamma</td></tr></table>
+  <button id="go" type="button">Press go</button>
+  <pre id="code">first line
+second line</pre>
+  <textarea id="note" rows="2" cols="30">remove this word</textarea>
+  <input id="secret" type="password" value="hunter two">
+  <input id="code-box" type="text" autocomplete="one-time-code" value="123 456">`;
+
+const SCRIPT = `window.clicks = 0;
+document.getElementById("docs").addEventListener("click", function (event) { event.preventDefault(); window.clicks += 1; });
+window.inputs = 0;
+document.getElementById("note").addEventListener("input", function () { window.inputs += 1; });`;
+
+type Line = {
+  owner: number;
+  base: number;
+  text: string;
+  from: number;
+  to: number;
+  top: number;
+  left: number;
+  field: 0 | 1 | 2;
+};
+type Heard = { type: string; [key: string]: unknown };
+
+async function scriptHash(script: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(script));
+  return `sha256-${btoa(String.fromCharCode(...new Uint8Array(digest)))}`;
+}
+
+const inFrame = <T, A>(read: (argument: A) => T, argument: A) =>
+  commands.evaluateInFrame(FRAME, read.toString(), argument) as Promise<Awaited<T>>;
+
+type Host = { heard: Heard[]; post: (message: object) => void; document: () => string };
+
+async function mounted(html = BODY, script = SCRIPT): Promise<Host> {
+  const heard: Heard[] = [];
+  let documentId = "";
+  const frame = document.createElement("iframe");
+  frame.name = FRAME;
+  frame.setAttribute("sandbox", "allow-scripts");
+  frame.style.cssText = "width:420px;height:700px;border:0";
+  const post = (message: object) =>
+    frame.contentWindow?.postMessage({ fm: FRAME_BRIDGE_VERSION, ...message }, "*");
+  addEventListener("message", (event) => {
+    if (event.source !== frame.contentWindow) return;
+    const data = event.data as Heard;
+    heard.push(data);
+    if (data.type === "ready") {
+      documentId = String(data.document);
+      post({ type: "keys", pictures: true, escape: false });
+      post({ type: "initialize", document: data.document });
+    }
+  });
+  frame.srcdoc = buildFrameDocument({
+    csp: frameCsp([await scriptHash(script)]),
+    theme: "dark",
+    style: "body{font:16px monospace;margin:8px}",
+    html,
+    script,
+  });
+  document.body.replaceChildren(frame);
+  await expect.poll(() => documentId).not.toBe("");
+  return { heard, post, document: () => documentId };
+}
+
+const view = { left: 0, top: 0, right: 420, bottom: 700 };
+
+async function read(host: Host, seq: number): Promise<Line[]> {
+  host.post({ type: "hats-read", document: host.document(), seq, view });
+  await expect
+    .poll(() => host.heard.some((m) => m.type === "hats-lines" && m.seq === seq))
+    .toBe(true);
+  return (host.heard.find((m) => m.type === "hats-lines" && m.seq === seq)?.lines ?? []) as Line[];
+}
+
+async function act(
+  host: Host,
+  seq: number,
+  message: {
+    act: string;
+    line: number;
+    from: number;
+    to: number;
+    word: string;
+    text?: string;
+    block?: string;
+  },
+): Promise<unknown> {
+  host.heard.length = 0;
+  host.post({ type: "hats-act", document: host.document(), seq, ...message });
+  await expect.poll(() => host.heard.some((m) => m.type === "hats-acted")).toBe(true);
+  return host.heard.find((m) => m.type === "hats-acted")?.result;
+}
+
+test("a bullet with a bold word and a link is one line, a table row is one line, and a button stands alone", async () => {
+  const host = await mounted();
+  const lines = await read(host, 1);
+  const texts = lines.map((line) => line.text);
+  expect(texts).toContain("Ship the hat engine with a docs page today");
+  expect(texts).toContain("Alpha Beta Gamma");
+  expect(texts).toContain("Press go");
+  expect(texts).toContain("Plain paragraph here");
+  expect(texts).not.toContain("hat engine");
+  expect(texts).not.toContain("Alpha");
+});
+
+test("preformatted text is cut at its newlines and a text box's lines carry its value", async () => {
+  const host = await mounted();
+  const lines = await read(host, 1);
+  const code = lines.filter((line) => line.text.endsWith(" line"));
+  expect(code.map((line) => [line.text, line.base])).toEqual([
+    ["first line", 0],
+    ["second line", 11],
+  ]);
+  expect(code[0]?.owner).toBe(code[1]?.owner);
+  const note = lines.find((line) => line.text === "remove this word");
+  expect(note?.field).toBe(1);
+  const values = host.heard.find((m) => m.type === "hats-lines")?.values as [number, string][];
+  expect(values.some(([, value]) => value === "remove this word")).toBe(true);
+});
+
+test("a text box with a secret value is never read, however it is marked", async () => {
+  const host = await mounted();
+  const lines = await read(host, 1);
+  expect(JSON.stringify(host.heard)).not.toContain("hunter");
+  expect(JSON.stringify(host.heard)).not.toContain("123 456");
+  expect(lines.some((line) => line.field !== 0 && line.text.includes("hunter"))).toBe(false);
+});
+
+test("a word is taken by selecting it, across the bold word's boundary", async () => {
+  const host = await mounted();
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text.startsWith("Ship the"));
+  const text = lines[at]?.text ?? "";
+  const from = text.indexOf("engine with");
+  expect(
+    await act(host, 1, { act: "take", line: at, from, to: from + 11, word: "engine with" }),
+  ).toBe("done");
+  expect(await inFrame(() => String(window.getSelection()), null)).toBe("engine with");
+});
+
+/** Intent (the captain's answer on the review of FORK-57): a Talon scroll to a card's word scrolls the card's own page to it. */
+test("scroll brings a word of the page to the top of the page's view, and a changed word refuses", async () => {
+  const host = await mounted(
+    `<div style="height:600px">space</div><p>Far away words</p><div style="height:3000px">more</div>`,
+    "",
+  );
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text === "Far away words");
+  expect(at).toBeGreaterThanOrEqual(0);
+  expect(await inFrame(() => window.scrollY, null)).toBe(0);
+  expect(
+    await act(host, 1, { act: "scroll", line: at, from: 0, to: 3, word: "Far", block: "start" }),
+  ).toBe("done");
+  expect(await inFrame(() => window.scrollY, null)).toBeGreaterThan(400);
+  expect(await act(host, 1, { act: "scroll", line: at, from: 0, to: 3, word: "Nah" })).toBe(
+    "moved",
+  );
+});
+
+test("follow clicks the link around a word, and a word with no control says so", async () => {
+  const host = await mounted();
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text.startsWith("Ship the"));
+  const text = lines[at]?.text ?? "";
+  const docs = text.indexOf("docs");
+  expect(
+    await act(host, 1, { act: "follow", line: at, from: docs, to: docs + 4, word: "docs" }),
+  ).toBe("done");
+  expect(await inFrame(() => (window as unknown as { clicks: number }).clicks, null)).toBe(1);
+  expect(await act(host, 1, { act: "follow", line: at, from: 0, to: 4, word: "Ship" })).toBe(
+    "none",
+  );
+});
+
+test("chucking a word of a text box edits the box and the page hears an input; a changed word is refused", async () => {
+  const host = await mounted();
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text === "remove this word");
+  expect(
+    await act(host, 1, { act: "edit", line: at, from: 7, to: 12, word: "this", text: "" }),
+  ).toBe("done");
+  expect(
+    await inFrame(() => (document.getElementById("note") as HTMLTextAreaElement).value, null),
+  ).toBe("remove word");
+  expect(
+    await inFrame(() => (window as unknown as { inputs: number }).inputs, null),
+  ).toBeGreaterThan(0);
+  // The same hat again: the box no longer holds the word where it was.
+  expect(
+    await act(host, 1, { act: "edit", line: at, from: 7, to: 12, word: "this", text: "" }),
+  ).toBe("moved");
+});
+
+/** Intent (the review of FORK-57, build-now: pre, post and bring in a card's text box): a place between two characters takes a caret or an insertion, checked against the characters beside it. */
+test("a caret and an insertion go between two characters of a text box, and changed characters beside them refuse", async () => {
+  const host = await mounted();
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text === "remove this word");
+  expect(await act(host, 1, { act: "caret", line: at, from: 6, to: 6, word: "e " })).toBe("done");
+  expect(
+    await inFrame(() => {
+      const box = document.getElementById("note") as HTMLTextAreaElement;
+      return [box.selectionStart, box.selectionEnd];
+    }, null),
+  ).toEqual([6, 6]);
+  expect(await act(host, 1, { act: "caret", line: at, from: 6, to: 6, word: "xx" })).toBe("moved");
+  expect(
+    await act(host, 1, { act: "edit", line: at, from: 6, to: 6, word: "e ", text: " all" }),
+  ).toBe("done");
+  expect(
+    await inFrame(() => (document.getElementById("note") as HTMLTextAreaElement).value, null),
+  ).toBe("remove all this word");
+  // Read-only words have no caret.
+  const plain = lines.findIndex((line) => line.text === "Plain paragraph here");
+  expect(await act(host, 1, { act: "caret", line: plain, from: 5, to: 5, word: "n " })).toBe(
+    "moved",
+  );
+});
+
+/** Intent (the review of FORK-57, build-now: flash and highlight): the page measures the rectangles of a range of its own words. */
+test("a place that names an end answers the rectangles of its characters", async () => {
+  const host = await mounted();
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text === "Plain paragraph here");
+  host.heard.length = 0;
+  host.post({
+    type: "hats-place",
+    document: host.document(),
+    seq: 1,
+    at: [
+      [at, 0, 5],
+      [at, 0],
+    ],
+  });
+  await expect.poll(() => host.heard.some((m) => m.type === "hats-placed")).toBe(true);
+  const boxes = host.heard.find((m) => m.type === "hats-placed")?.boxes as number[][][];
+  const line = lines[at] as Line;
+  // Five characters of 16px monospace, about 9.6px each.
+  expect(boxes[0]?.length).toBe(1);
+  expect(boxes[0]?.[0]?.[0]).toBeCloseTo(line.left, 0);
+  expect(boxes[0]?.[0]?.[2]).toBeGreaterThan(40);
+  expect(boxes[0]?.[0]?.[2]).toBeLessThan(55);
+  expect(boxes[1]).toEqual([]);
+});
+
+test("read-only text cannot be edited, and an act for a read the page did not make is refused", async () => {
+  const host = await mounted();
+  const lines = await read(host, 3);
+  const at = lines.findIndex((line) => line.text === "Plain paragraph here");
+  expect(
+    await act(host, 3, { act: "edit", line: at, from: 0, to: 6, word: "Plain", text: "" }),
+  ).toBe("locked");
+  expect(await act(host, 2, { act: "take", line: at, from: 0, to: 5, word: "Plain" })).toBe(
+    "moved",
+  );
+});
+
+test("each hat's place is the middle of its character, and a line scrolled out of the view is not read", async () => {
+  const host = await mounted();
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text === "Plain paragraph here");
+  host.heard.length = 0;
+  host.post({
+    type: "hats-place",
+    document: host.document(),
+    seq: 1,
+    at: [
+      [at, 0],
+      [at, 999],
+    ],
+  });
+  await expect.poll(() => host.heard.some((m) => m.type === "hats-placed")).toBe(true);
+  const points = host.heard.find((m) => m.type === "hats-placed")?.points as (
+    | [number, number]
+    | null
+  )[];
+  const line = lines[at] as Line;
+  // The first character's middle is half a character of 16px monospace past the line's left edge.
+  expect(points[0]?.[0]).toBeGreaterThan(line.left + 3);
+  expect(points[0]?.[0]).toBeLessThan(line.left + 12);
+  expect(points[1]).toBeNull();
+  host.heard.length = 0;
+  host.post({
+    type: "hats-read",
+    document: host.document(),
+    seq: 2,
+    view: { left: 0, top: 0, right: 420, bottom: 30 },
+  });
+  await expect.poll(() => host.heard.some((m) => m.type === "hats-lines")).toBe(true);
+  const reply = host.heard.find((m) => m.type === "hats-lines");
+  const top = ((reply?.lines ?? []) as Line[]).map((l) => l.text);
+  expect(top).toEqual(["Release notes"]);
+});
+
+const dropped = (lines: Line[], text: string) => lines.find((line) => line.text.trim() === text);
+
+test("a button or chip inside a paragraph or row splits it into runs that each keep their own identity", async () => {
+  const host = await mounted(
+    `<p>Press <button type="button">Go</button> now</p>
+     <table><tr><td>One</td><td><button type="button">chip</button></td><td>Two</td></tr></table>`,
+    "",
+  );
+  const lines = await read(host, 1);
+  const press = dropped(lines, "Press");
+  const now = dropped(lines, "now");
+  const one = dropped(lines, "One");
+  const two = dropped(lines, "Two");
+  expect(press && now && one && two).toBeTruthy();
+  expect([press?.owner, press?.base]).not.toEqual([now?.owner, now?.base]);
+  expect([one?.owner, one?.base]).not.toEqual([two?.owner, two?.base]);
+});
+
+test("a line break is a space between two words, and an email box is neither read nor placed", async () => {
+  const host = await mounted(
+    `<p>one<br>two</p><input type="email" value="mail box here"><input type="text" value="plain box">`,
+    "",
+  );
+  const lines = await read(host, 1);
+  expect(lines.map((line) => line.text)).toContain("one two");
+  expect(lines.map((line) => line.text)).not.toContain("mail box here");
+  expect(lines.map((line) => line.text)).toContain("plain box");
+});
+
+test("each piece of a row is clipped by its own cell, so a hidden first cell does not hide the rest", async () => {
+  const host = await mounted(
+    `<table style="table-layout:fixed;width:400px"><tr><td style="width:20px;overflow:hidden;white-space:nowrap">VeryLongHiddenCellText</td><td>Visible words</td></tr></table>`,
+    "",
+  );
+  const lines = await read(host, 1);
+  const row = lines.find((line) => line.text.includes("Visible words"));
+  expect(row).toBeTruthy();
+  expect(row?.text.slice(row.from, row.to)).toContain("Visible words");
+});
+
+test("a long page read at its end still gives the words that show", async () => {
+  const rows = Array.from({ length: 3000 }, (_, at) => `<p>row ${at}</p>`).join("");
+  const host = await mounted(rows, "");
+  await inFrame(() => window.scrollTo(0, 1_000_000), null);
+  const lines = await read(host, 1);
+  expect(lines.some((line) => line.text === "row 2999")).toBe(true);
+  expect(lines.some((line) => line.text === "row 0")).toBe(false);
+});
+
+test("a text node rewritten in place makes its hat's word moved", async () => {
+  const host = await mounted(`<p id="plain">Plain paragraph here</p>`, "");
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text === "Plain paragraph here");
+  await inFrame(() => {
+    (document.getElementById("plain")?.firstChild as Text).data = "Other paragraph here";
+  }, null);
+  expect(await act(host, 1, { act: "take", line: at, from: 0, to: 5, word: "Plain" })).toBe(
+    "moved",
+  );
+});
+
+test("the page says when it scrolled or changed after a read, and its own measuring says nothing", async () => {
+  const host = await mounted(`<p id="plain">Plain</p><textarea id="box">some words</textarea>`, "");
+  await read(host, 1);
+  // Reading a page with a text box lays out a measuring copy; that is no change of the page.
+  await new Promise((done) => setTimeout(done, 500));
+  expect(host.heard.some((m) => m.type === "hats-moved")).toBe(false);
+  await inFrame(() => {
+    (document.getElementById("plain") as HTMLElement).textContent = "Changed";
+  }, null);
+  await expect.poll(() => host.heard.some((m) => m.type === "hats-moved")).toBe(true);
+});
+
+test("an edit goes into the box the hat names even when another box holds focus, and a bring goes into the focused box only", async () => {
+  const host = await mounted(
+    `<textarea id="a">remove this word</textarea><textarea id="b">other box</textarea><input id="s" type="password" value="hunter">`,
+    "",
+  );
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text === "remove this word");
+  await inFrame(() => (document.getElementById("b") as HTMLTextAreaElement).focus(), null);
+  expect(
+    await act(host, 1, { act: "edit", line: at, from: 7, to: 12, word: "this", text: "" }),
+  ).toBe("done");
+  const values = () =>
+    inFrame(
+      () => [
+        (document.getElementById("a") as HTMLTextAreaElement).value,
+        (document.getElementById("b") as HTMLTextAreaElement).value,
+      ],
+      null,
+    );
+  expect(await values()).toEqual(["remove word", "other box"]);
+  await inFrame(() => {
+    const box = document.getElementById("b") as HTMLTextAreaElement;
+    (window as unknown as { inputs: number }).inputs = 0;
+    box.addEventListener("input", () => {
+      (window as unknown as { inputs: number }).inputs += 1;
+    });
+    box.focus();
+    box.setSelectionRange(5, 5);
+  }, null);
+  expect(await act(host, 2, { act: "insert", line: 0, from: 0, to: 0, word: "X", text: "X" })).toBe(
+    "done",
+  );
+  expect((await values())[1]).toBe("otherX box");
+  expect(await inFrame(() => (window as unknown as { inputs: number }).inputs, null)).toBe(1);
+  await inFrame(() => (document.getElementById("s") as HTMLInputElement).focus(), null);
+  expect(await act(host, 3, { act: "insert", line: 0, from: 0, to: 0, word: "X", text: "X" })).toBe(
+    "none",
+  );
+  expect(await inFrame(() => (document.getElementById("s") as HTMLInputElement).value, null)).toBe(
+    "hunter",
+  );
+});
+
+test("white space between two inline elements keeps their words apart, and a preformatted line made of spans keeps its newline", async () => {
+  const host = await mounted(
+    `<p><b>Ship</b> <a href="#x">docs</a></p><pre><span>first</span>\n<span>second</span></pre>`,
+    "",
+  );
+  const lines = await read(host, 1);
+  expect(lines.map((line) => line.text)).toEqual(["Ship docs", "first", "second"]);
+});
+
+test("white space between blocks opens no run of its own, so the text after it keeps the first run's identity", async () => {
+  const host = await mounted(`<div>one</div> <div>two</div>tail`, "");
+  const lines = await read(host, 1);
+  const tail = lines.find((line) => line.text.startsWith("tail"));
+  expect(tail?.base).toBe(0);
+});
+
+test("bare words inside a closed details are not read", async () => {
+  const host = await mounted(
+    `<details style="font:16px monospace"><summary>Summary</summary>plain words</details>`,
+    "",
+  );
+  expect((await read(host, 1)).map((line) => line.text)).toEqual(["Summary"]);
+});
+
+test("a link scrolled out of a showing paragraph leaves the line's text whole", async () => {
+  const host = await mounted(
+    `<p style="margin:0;font:16px/20px monospace;width:160px"><a href="#x">first link</a> and then the rest of the paragraph goes on</p><div style="height:3000px"></div>`,
+    "",
+  );
+  const whole = (await read(host, 1)).map((line) => line.text);
+  await inFrame(() => window.scrollTo(0, 40), null);
+  const scrolled = (await read(host, 2)).map((line) => line.text);
+  expect(scrolled).toEqual(whole);
+  expect(whole.join(" ")).toContain("first link and then");
+});
+
+test("a frame that reports more lines than the limit sends the limit, in a message the window's schema takes", async () => {
+  const cells = Array.from(
+    { length: FRAME_HATS_LINES_MAX + 200 },
+    () => `<span style="display:inline-block;width:8px;height:4px;overflow:hidden">x</span>`,
+  ).join("");
+  const host = await mounted(`<div style="font-size:4px;line-height:4px">${cells}</div>`, "");
+  const lines = await read(host, 1);
+  expect(lines).toHaveLength(FRAME_HATS_LINES_MAX);
+  expect(
+    frameMessageSchema.safeParse(host.heard.find((m) => m.type === "hats-lines")).success,
+  ).toBe(true);
+});
+
+test("a line longer than the limit keeps its first characters", async () => {
+  const host = await mounted(`<p>${"word ".repeat(FRAME_HATS_LINE_MAX)}</p>`, "");
+  const lines = await read(host, 1);
+  expect(lines.map((line) => line.text.length)).toEqual([FRAME_HATS_LINE_MAX]);
+  expect(
+    frameMessageSchema.safeParse(host.heard.find((m) => m.type === "hats-lines")).success,
+  ).toBe(true);
+});
+
+test("words inside a closed details are not read, and the summary is", async () => {
+  const host = await mounted(
+    `<details><summary>Summary</summary><p>hidden words</p></details>`,
+    "",
+  );
+  const texts = (await read(host, 1)).map((line) => line.text);
+  expect(texts).toContain("Summary");
+  expect(texts).not.toContain("hidden words");
+});
+
+test("each read arms one move message: the next scroll or change sends it, and a second change sends nothing until the next read", async () => {
+  const host = await mounted(`<div style="height:3000px"><p id="plain">Plain</p></div>`, "");
+  const moved = () => host.heard.filter((m) => m.type === "hats-moved").length;
+  await read(host, 1);
+  await inFrame(() => window.scrollTo(0, 200), null);
+  await expect.poll(moved).toBe(1);
+  await inFrame(() => {
+    (document.getElementById("plain") as HTMLElement).textContent = "Changed";
+  }, null);
+  await new Promise((done) => setTimeout(done, 500));
+  expect(moved()).toBe(1);
+  await read(host, 2);
+  await inFrame(() => {
+    (document.getElementById("plain") as HTMLElement).textContent = "Changed again";
+  }, null);
+  await expect.poll(moved).toBe(2);
+});
+
+test("typing in a text box after a read sends one move message, though no node changed", async () => {
+  const host = await mounted(`<input id="box" type="text" value="first">`, "");
+  const moved = () => host.heard.filter((m) => m.type === "hats-moved").length;
+  await read(host, 1);
+  await inFrame(() => {
+    const box = document.getElementById("box") as HTMLInputElement;
+    box.value = "first second";
+    box.dispatchEvent(new Event("input", { bubbles: true }));
+  }, null);
+  await expect.poll(moved).toBe(1);
+});
+
+test("a picture that finishes loading after a read sends one move message", async () => {
+  const host = await mounted(`<p>Words</p><img id="pic" alt="" width="10" height="10">`, "");
+  const moved = () => host.heard.filter((m) => m.type === "hats-moved").length;
+  await read(host, 1);
+  await inFrame(() => {
+    (document.getElementById("pic") as HTMLElement).dispatchEvent(new Event("load"));
+  }, null);
+  await expect.poll(moved).toBe(1);
+});

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "conversation-journeys-on-main",
+      "reason": "Journeys that send a message close the conversation it brings up before reading the stage behind it; only how the project is checked changes."
+    }
+  ]
+}

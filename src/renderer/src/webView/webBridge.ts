@@ -71,11 +71,13 @@ const tabStorage = {
   },
 };
 
-function openSocket(token: string): Promise<WebSocket> {
+/** A page with no link and no kept token says hello with no token: the Mac lets in a device its check admits. */
+function openSocket(token: string | null): Promise<WebSocket> {
   const scheme = location.protocol === "https:" ? "wss:" : "ws:";
   return new Promise((resolve, reject) => {
     const socket = new WebSocket(`${scheme}//${location.host}${WEB_VIEW_SOCKET_PATH}`);
-    socket.onopen = () => socket.send(JSON.stringify({ kind: "hello", token }));
+    socket.onopen = () =>
+      socket.send(JSON.stringify(token === null ? { kind: "hello" } : { kind: "hello", token }));
     socket.onmessage = (message) => {
       try {
         const frame = webViewReplyFrame.parse(JSON.parse(String(message.data)));
@@ -91,7 +93,7 @@ function openSocket(token: string): Promise<WebSocket> {
 }
 
 /** The first connection, tried again for a few seconds: the computer may still be starting. */
-async function firstSocket(token: string): Promise<WebSocket> {
+async function openWithRetries(token: string | null): Promise<WebSocket> {
   for (let attempt = 0; ; attempt++) {
     try {
       return await openSocket(token);
@@ -99,6 +101,22 @@ async function firstSocket(token: string): Promise<WebSocket> {
       if (refusedToken(caught) || attempt >= 7) throw caught;
       await new Promise((resolve) => setTimeout(resolve, 1000));
     }
+  }
+}
+
+/**
+ * The first connection. A key the Mac refuses is tried once more with no key:
+ * a device its check admits needs none, and a kept key may be an earlier run's.
+ * Returns the token the connection used.
+ */
+async function firstSocket(
+  token: string | null,
+): Promise<{ socket: WebSocket; usedToken: string | null }> {
+  try {
+    return { socket: await openWithRetries(token), usedToken: token };
+  } catch (caught) {
+    if (token === null || !refusedToken(caught)) throw caught;
+    return { socket: await openWithRetries(null), usedToken: null };
   }
 }
 
@@ -121,8 +139,14 @@ export function openInThisBrowser(url: unknown): { ok: true } | { ok: false; ref
   return { ok: true };
 }
 
-export async function connectWebBridge(token: string, log?: ClientLog): Promise<BridgeIpc> {
-  const socket = await firstSocket(token);
+export async function connectWebBridge(
+  givenToken: string | null,
+  log?: ClientLog,
+): Promise<BridgeIpc & { usedToken: string | null }> {
+  const first = await firstSocket(givenToken);
+  const socket = first.socket;
+  // The token this page's connections use: none when the Mac let the page in without one.
+  const token = first.usedToken;
   const listeners = new Map<string, Set<Handler>>();
   const pending = new Map<
     number,
@@ -160,8 +184,9 @@ export async function connectWebBridge(token: string, log?: ClientLog): Promise<
   };
 
   // The page holds state from the old connection, and pushes were missed
-  // while it was away, so a connection that returns reloads the page, which
-  // connects again with the token its tab kept.
+  // while it was away, so a connection that returns reloads the page. A
+  // refused token reloads too: the reload's first connection tries no key
+  // once, or shows the no-link words when the page had none.
   async function comeBack(): Promise<void> {
     for (;;) {
       await new Promise((resolve) => setTimeout(resolve, RETRY_MS));
@@ -171,7 +196,10 @@ export async function connectWebBridge(token: string, log?: ClientLog): Promise<
         location.reload();
         return;
       } catch (caught) {
-        if (refusedToken(caught)) return;
+        if (refusedToken(caught)) {
+          location.reload();
+          return;
+        }
       }
     }
   }
@@ -193,6 +221,7 @@ export async function connectWebBridge(token: string, log?: ClientLog): Promise<
       socket.send(JSON.stringify({ kind: "log", page, entries }));
   });
   return {
+    usedToken: token,
     invoke: (channel, ...args) =>
       new Promise((resolve, reject) => {
         if (channel === "inf:app:open-external") {
@@ -222,24 +251,26 @@ export async function connectWebBridge(token: string, log?: ClientLog): Promise<
 /**
  * Gives the page its `window.infinitary` when Electron's preload did not. A
  * link's token wins over the one the tab kept, since a new link follows a new
- * run. On a page with neither it says so and stops.
+ * run. On a page with neither it connects once with no key, which the Mac
+ * admits only from a device its check lets in, and says the no-link words when refused.
  */
 export async function installWebBridge(): Promise<boolean> {
   const linked = tokenFromAddress(location.hash);
   const kept = linked ? null : tabStorage.read();
+  // With neither a link nor a kept token the page connects once with no key.
   const token = linked ?? kept;
   const root = document.getElementById("root");
-  if (!token) {
-    if (root) root.textContent = WEB_VIEW_NO_LINK_WORDS;
-    return false;
-  }
   // Before the socket opens, so an error while the page starts is held and sent.
-  const log = startClientLog(token);
+  const log = startClientLog(token ?? "");
   try {
     const ipc = await connectWebBridge(token, log);
-    tabStorage.keep(token);
-    // Kept in the tab, the token leaves the address bar and history.
-    history.replaceState(null, "", location.pathname);
+    // A kept token the Mac refused and a keyless connection then admitted is stale: forget it.
+    if (ipc.usedToken) tabStorage.keep(ipc.usedToken);
+    else tabStorage.forget();
+    if (token) {
+      // Kept in the tab, the token leaves the address bar and history.
+      history.replaceState(null, "", location.pathname);
+    }
     const api: FirstmateApi = createApi(ipc, {
       pathForFile: () => {
         throw new Error("A browser does not know a file's place on the computer.");
@@ -255,7 +286,12 @@ export async function installWebBridge(): Promise<boolean> {
     if (kept && refusedToken(caught)) tabStorage.forget();
     if (root)
       // i18n-exempt: shown before the window's own code, and so its catalog, has loaded; a browser page with no link or no connection
-      root.textContent = caught instanceof Error ? caught.message : "The connection failed.";
+      root.textContent =
+        token === null && refusedToken(caught)
+          ? WEB_VIEW_NO_LINK_WORDS
+          : caught instanceof Error
+            ? caught.message
+            : "The connection failed.";
     return false;
   }
 }

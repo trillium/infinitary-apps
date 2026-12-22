@@ -131,6 +131,8 @@ export const PHONE_APP_INTENT_MESSAGES: readonly string[] = [
   "phoneShortcutOpenCard",
   "phoneShortcutOpenDescription",
   "phoneShortcutOpenTitle",
+  "phoneShortcutReadDescription",
+  "phoneShortcutReadTitle",
 ];
 /**
  * The phrases Siri and Spotlight offer for the Shortcuts actions, each with one `{app}` blank for the app's name. iOS
@@ -142,6 +144,7 @@ export const PHONE_SHORTCUT_PHRASES: readonly string[] = [
   "phoneShortcutPhraseMessage",
   "phoneShortcutPhraseMyCard",
   "phoneShortcutPhraseOpen",
+  "phoneShortcutPhraseRead",
   "phoneShortcutPhraseWaiting",
 ];
 export const PHONE_SHORTCUTS_SWIFT = "ios/Infinitary/InfinitaryApp/PhoneShortcuts.swift";
@@ -155,6 +158,7 @@ const phoneAppStrings = (tag: string, table: string) => `ios/Infinitary/Infinita
 export const APP_PANEL_PREFIXES: Readonly<Record<string, string>> = {
   activity: "activityPanel",
   automation: "automationPanel",
+  cursorless: "cursorlessPanel",
   knowledge: "knowledgePanel",
   now: "nowPanel",
   "batches-panel": "batchesPanel",

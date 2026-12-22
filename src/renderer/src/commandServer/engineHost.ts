@@ -1,4 +1,4 @@
-import type { CommandServerApi, Hats } from "../cursorless/lib-common/index";
+import type { CommandServerApi, FocusedElementType, Hats } from "../cursorless/lib-common/index";
 import type { CursorlessEngine } from "../cursorless/lib-engine/api/CursorlessEngineApi";
 import type { HatTokenMapImpl } from "../cursorless/lib-engine/core/HatTokenMapImpl";
 import { createCursorlessEngine } from "../cursorless/lib-engine/cursorlessEngine";

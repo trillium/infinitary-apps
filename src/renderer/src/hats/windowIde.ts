@@ -1,4 +1,4 @@
-import { setCardFindWords } from "../cards/cardFind";
+import { openCardFind, setCardFindWords } from "../cards/cardFind";
 import { copyText } from "../clipboard";
 import {
   type EditableTextEditor,
@@ -11,6 +11,7 @@ import {
   type TextEditor,
 } from "../cursorless/lib-common/index";
 import { beyondTheEngine } from "./focusedElementType";
+import { type CardBoxes, cardRectsNow } from "./frameActs";
 import {
   BoxEditor,
   NOT_IN_WINDOW,
@@ -111,7 +112,11 @@ export class WindowIde extends FakeIDE {
   }
 
   async flashRanges(descriptors: FlashDescriptor[]): Promise<void> {
-    for (const { editor, range, style } of descriptors) flash(rectsOf(editor, range), style);
+    for (const { editor, range, style } of descriptors)
+      flash(
+        [...rectsOf(editor, range), ...(await cardBoxesOf(editor, range)).flatMap(cardRectsNow)],
+        style,
+      );
   }
 
   async setHighlightRanges(
@@ -122,25 +127,31 @@ export class WindowIde extends FakeIDE {
     if (ranges.length === 0) clearHighlight(id ?? "", editor.id);
     else {
       const said = editor instanceof BoxEditor ? editor.document.text : null;
+      // A card's page measures its own words once; each draw places them by the frame's position then, and drops them once the page reads again.
+      const inCards = (await Promise.all(ranges.map((range) => cardBoxesOf(editor, range)))).flat();
       highlight(id ?? "", editor.id, () =>
         // Words the text no longer holds where the range named them are not highlighted.
         editor instanceof BoxEditor && editor.document.text !== said
           ? []
-          : ranges.flatMap((range) => rectsOf(editor, range)),
+          : [
+              ...ranges.flatMap((range) => rectsOf(editor, range)),
+              ...inCards.flatMap(cardRectsNow),
+            ],
       );
     }
   }
 
-  /**
-   * "Scout air": the card find field opens on the shown card with the words.
-   * Where no card is shown the window command refuses, and its words reach the person.
-   */
-  async findInDocument(query: string): Promise<void> {
-    await this.executeCommand("cards.find");
+  /** Cursorless's custom actions: the id is a window command's, which runs as command search runs it. */
+  findInDocument(query: string): Promise<void> {
+    openCardFind(false);
     setCardFindWords(query);
+    return Promise.resolve();
   }
 
-  /** Cursorless's custom actions: the id is a window command's, which runs as command search runs it. */
+  findInWorkspace(): Promise<void> {
+    return Promise.reject(new Error(NOT_IN_WINDOW("scout all")));
+  }
+
   async executeCommand<T>(command: string): Promise<T | undefined> {
     const before = document.activeElement;
     const answer = await this.runner?.(command);
@@ -155,6 +166,10 @@ export class WindowIde extends FakeIDE {
     else returnCursorToStart();
     return undefined;
   }
+}
+
+async function cardBoxesOf(editor: TextEditor, range: GeneralizedRange): Promise<CardBoxes[]> {
+  return editor instanceof WindowEditor ? editor.cardBoxesOf(range) : [];
 }
 
 function rectsOf(editor: TextEditor, range: GeneralizedRange): DOMRect[] {

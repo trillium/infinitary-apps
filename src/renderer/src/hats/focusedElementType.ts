@@ -1,35 +1,14 @@
 import type { FocusedElementType } from "../cursorless/lib-common/index";
-import { isMessageBox, isTextBox } from "./windowEditor";
-
-/** Input types that hold no typed text, so a word has nowhere to go. */
-const NO_TEXT = new Set([
-  "button",
-  "checkbox",
-  "color",
-  "file",
-  "hidden",
-  "image",
-  "radio",
-  "range",
-  "reset",
-  "submit",
-]);
-
-/** The task browser's page while the person holds it: it forwards keys to a page the engine cannot read. */
-const BROWSER_PAGE = '[data-browser-input="captain"]';
+import { focusIsOther } from "./windowEditor";
 
 /**
- * Whether focus is where the engine has no editor: a text box it does not
- * edit, a frame or the task browser's page. `WindowIde.activeTextEditor`
+ * Focus where the engine has no editor: `focusIsOther`'s places, plus a password
+ * box, which the engine never edits either. `WindowIde.activeTextEditor`
  * answers an editor that refuses there, whatever the setting says, so no other
  * box is written meanwhile.
  */
 export function beyondTheEngine(focused: Element | null): boolean {
-  return (
-    focused instanceof HTMLIFrameElement ||
-    isTextBox(focused) ||
-    focused?.closest?.(BROWSER_PAGE) != null
-  );
+  return focusIsOther(focused);
 }
 
 /**
@@ -49,12 +28,6 @@ export function focusedElementType(
   typeAtCursor: boolean,
 ): FocusedElementType | undefined {
   if (!typeAtCursor) return undefined;
-  if (focused instanceof HTMLIFrameElement) return "other";
-  if (focused instanceof HTMLTextAreaElement) return isMessageBox(focused) ? "textEditor" : "other";
-  if (focused instanceof HTMLInputElement) {
-    if (focused.type === "password" || NO_TEXT.has(focused.type)) return "textEditor";
-    return "other";
-  }
-  if (focused?.closest?.(BROWSER_PAGE)) return "other";
-  return "textEditor";
+  if (focused instanceof HTMLInputElement && focused.type === "password") return "textEditor";
+  return focusIsOther(focused) ? "other" : "textEditor";
 }

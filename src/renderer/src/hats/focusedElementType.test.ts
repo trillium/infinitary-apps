@@ -3,9 +3,16 @@ import { focusedElementType } from "./focusedElementType";
 
 /** Intent: FORK-860 part 1: in an input box other than a message box, "bring" and the like hand back to Talon to type, behind a setting that ships on; a secret box never takes typed words. */
 
-class FakeBox {
+class FakeElement {
+  closest(_selector: string): unknown {
+    return null;
+  }
+}
+class FakeBox extends FakeElement {
   type = "text";
-  constructor(private readonly attributes: string[] = []) {}
+  constructor(private readonly attributes: string[] = []) {
+    super();
+  }
   hasAttribute(name: string) {
     return this.attributes.includes(name);
   }
@@ -17,11 +24,17 @@ class FakeInput extends FakeBox {
     this.type = type;
   }
 }
-class FakeFrame {}
-class FakePage {
-  constructor(private readonly held: boolean) {}
+class FakeFrame extends FakeElement {
   closest(selector: string) {
-    return this.held && selector.includes("data-browser-input") ? this : null;
+    return selector.includes("data-card-body") ? this : null;
+  }
+}
+class FakePage extends FakeElement {
+  constructor(private readonly held: boolean) {
+    super();
+  }
+  closest(selector: string) {
+    return this.held && selector.includes("data-browser-page") ? this : null;
   }
 }
 
@@ -30,6 +43,7 @@ describe("the focus the engine is told", () => {
     vi.stubGlobal("HTMLTextAreaElement", FakeTextArea);
     vi.stubGlobal("HTMLInputElement", FakeInput);
     vi.stubGlobal("HTMLIFrameElement", FakeFrame);
+    vi.stubGlobal("Element", FakeElement);
   });
   afterEach(() => vi.unstubAllGlobals());
 

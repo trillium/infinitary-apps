@@ -13,6 +13,7 @@
     "one": "{count} line",
     "other": "{count} lines"
   },
+  "composerMaybeSent": "That message may have arrived. Check the conversation before sending it again.",
   "composerPictureTooBig": "That picture is too large, so it was not added. Each picture can be up to {max} MB.",
   "composerPicturesBudget": "A message takes up to {max} MB of pictures together.",
   "composerReplacesLast": "Replaces your last message",

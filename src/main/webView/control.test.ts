@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -6,10 +6,13 @@ import { createWebViewControl } from "./control";
 import { TailnetName } from "./tailnetName";
 import type { WebView } from "./webView";
 
-function fakeWeb(setting: string): WebView & { closed: boolean; setting: string } {
+function fakeWeb(
+  setting: string,
+): WebView & { closed: boolean; setting: string; droppedKeyless?: number } {
   const web = {
     setting,
     closed: false,
+    droppedKeyless: undefined as number | undefined,
     addresses: ["127.0.0.1:47624", "100.101.102.103:47624"],
     links: ["http://127.0.0.1:47624/#token=a", "http://100.101.102.103:47624/#token=a"],
     phoneLink: "http://100.101.102.103:47624/#token=a",
@@ -17,6 +20,9 @@ function fakeWeb(setting: string): WebView & { closed: boolean; setting: string 
     reach: "watch" as const,
     clientLogs: () => [],
     activePage: () => undefined,
+    dropKeyless() {
+      web.droppedKeyless = (web.droppedKeyless ?? 0) + 1;
+    },
     async close() {
       web.closed = true;
     },
@@ -64,7 +70,7 @@ describe("the web view's switch", () => {
     expect(state).toMatchObject({ on: true, saved: true, problem: null });
     expect(state.links).toHaveLength(2);
     expect(state.phoneLink).toMatch(/^http:\/\/100\./);
-    expect(JSON.parse(readFileSync(file, "utf8"))).toEqual({ on: true });
+    expect(JSON.parse(readFileSync(file, "utf8"))).toEqual({ on: true, keyless: true });
   });
 
   it("turns off while the app runs, closing the run, and saves the choice", async () => {
@@ -73,7 +79,7 @@ describe("the web view's switch", () => {
     const state = await control.set(false);
     expect(started[0]?.closed).toBe(true);
     expect(state).toMatchObject({ on: false, saved: false, links: [] });
-    expect(JSON.parse(readFileSync(file, "utf8"))).toEqual({ on: false });
+    expect(JSON.parse(readFileSync(file, "utf8"))).toEqual({ on: false, keyless: true });
   });
 
   it("makes new links on each start", async () => {
@@ -144,12 +150,113 @@ describe("the web view's switch", () => {
     await control.set(true);
     await control.close();
     expect(started[0]?.closed).toBe(true);
-    expect(JSON.parse(readFileSync(file, "utf8"))).toEqual({ on: true });
+    expect(JSON.parse(readFileSync(file, "utf8"))).toEqual({ on: true, keyless: true });
   });
 
   it("treats a file it cannot read as off", async () => {
     const { control, file } = make();
     writeFileSync(file, "not json");
     expect(control.state().saved).toBe(false);
+  });
+});
+
+// Source: the captain's ask for a Settings switch on keyless tailnet devices, on by default; off, a keyless device is refused.
+describe("the keyless switch under the web view", () => {
+  it("starts on, and reads the saved choice at each ask once it is turned off", async () => {
+    const file = join(scratchDir("web-view-control-"), "web-view.json");
+    let keylessNow: (() => boolean) | undefined;
+    const control = createWebViewControl({
+      file,
+      launchSetting: undefined,
+      tailnetName: tailnetName(),
+      start: async (setting, keyless) => {
+        keylessNow = keyless;
+        return fakeWeb(setting);
+      },
+    });
+    expect(control.state()).toMatchObject({ keyless: true });
+    await control.set(true);
+    expect(keylessNow?.()).toBe(true);
+    const state = await control.setKeyless(false);
+    expect(state).toMatchObject({ on: true, keyless: false });
+    expect(keylessNow?.()).toBe(false);
+    expect(JSON.parse(readFileSync(file, "utf8"))).toEqual({ on: true, keyless: false });
+  });
+
+  it("keeps the running web view and its links when it is turned off, since only the check changes", async () => {
+    const file = join(scratchDir("web-view-control-"), "web-view.json");
+    const started: ReturnType<typeof fakeWeb>[] = [];
+    const control = createWebViewControl({
+      file,
+      launchSetting: undefined,
+      tailnetName: tailnetName(),
+      start: async (setting) => {
+        const web = fakeWeb(setting);
+        started.push(web);
+        return web;
+      },
+    });
+    await control.set(true);
+    const before = control.state().links;
+    await control.setKeyless(false);
+    expect(started).toHaveLength(1);
+    expect(started[0]?.closed).toBe(false);
+    expect(control.state().links).toEqual(before);
+  });
+
+  it("drops the pages let in with no key at once when it is turned off", async () => {
+    const file = join(scratchDir("web-view-control-"), "web-view.json");
+    const started: ReturnType<typeof fakeWeb>[] = [];
+    const control = createWebViewControl({
+      file,
+      launchSetting: undefined,
+      tailnetName: tailnetName(),
+      start: async (setting) => {
+        const web = fakeWeb(setting);
+        started.push(web);
+        return web;
+      },
+    });
+    await control.set(true);
+    await control.setKeyless(true);
+    expect(started[0]?.droppedKeyless).toBeUndefined();
+    await control.setKeyless(false);
+    expect(started[0]?.droppedKeyless).toBe(1);
+  });
+
+  it("reads a file that cannot be read as off, keyless devices too", async () => {
+    const file = join(scratchDir("web-view-control-"), "web-view.json");
+    mkdirSync(file);
+    const control = createWebViewControl({
+      file,
+      launchSetting: undefined,
+      tailnetName: tailnetName(),
+      start: async (setting) => fakeWeb(setting),
+    });
+    expect(control.state()).toMatchObject({ on: false, keyless: false });
+  });
+
+  it("reads a file that cannot be parsed as off, keyless devices too", async () => {
+    const file = join(scratchDir("web-view-control-"), "web-view.json");
+    writeFileSync(file, "{ not json");
+    const control = createWebViewControl({
+      file,
+      launchSetting: undefined,
+      tailnetName: tailnetName(),
+      start: async (setting) => fakeWeb(setting),
+    });
+    expect(control.state()).toMatchObject({ on: false, keyless: false });
+  });
+
+  it("reads a file from before the switch as on", async () => {
+    const file = join(scratchDir("web-view-control-"), "web-view.json");
+    writeFileSync(file, JSON.stringify({ on: false }));
+    const control = createWebViewControl({
+      file,
+      launchSetting: undefined,
+      tailnetName: tailnetName(),
+      start: async (setting) => fakeWeb(setting),
+    });
+    expect(control.state()).toMatchObject({ keyless: true });
   });
 });

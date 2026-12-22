@@ -1,6 +1,8 @@
 import { CURSORLESS_OFF_WORDS, type WindowRunResult } from "@shared/windowRun";
 import type { TokenHat } from "../cursorless/lib-common/index";
 import { UNKNOWN } from "../cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
+import { cheatsheetView } from "../hats/cheatsheetState";
+import { refusalOf } from "../hats/cursorlessSupport";
 import {
   editorsOver,
   hatsCarriedToNow,
@@ -10,12 +12,14 @@ import {
   textsOf,
   windowIde,
 } from "../hats/hatAllocator";
-import { hatsActive, hatsView, rescanHats, toggleHats } from "../hats/hatsState";
+import { hatsActive, hatsView, releaseRescan, rescanHats, toggleHats } from "../hats/hatsState";
 import { scanHatLines } from "../hats/hatTargets";
 import {
   actionNameOf,
   BoxEditor,
   beginCommand,
+  CURSOR_NAMED_ANOTHER_WAY,
+  cursorNamedAnotherWay,
   editsOfCommand,
   endCommand,
 } from "../hats/windowEditor";
@@ -30,7 +34,11 @@ const WORDS = {
   unknown: (id: string) => `Infinitary does not answer ${id}`,
   done: "Done",
   noHats: "Infinitary had drawn no hats when you began speaking; say it again",
+  cheatsheetOff: "The Cursorless cheatsheet is off in Settings, Keyboard",
 };
+
+/** The window command the cheatsheet panel's one command runs (`src/panels/cursorless/manifest.json`). */
+export const CHEATSHEET_COMMAND = "panel:cursorless/open";
 
 /**
  * The commands of Talon's command client that Infinitary answers
@@ -41,6 +49,7 @@ export const COMMAND_SERVER_COMMANDS = [
   "cursorless.command",
   "cursorless.toggleDecorations",
   "cursorless.recomputeDecorations",
+  "cursorless.showCheatsheet",
 ] as const;
 
 /** What the running request brings from outside the page. */
@@ -137,7 +146,7 @@ async function placeNow(wantsPhraseStart: boolean, signal: string | null): Promi
   setPrePhraseVersion(versionSeen);
   if (hatsActive(view)) {
     // Hat mode freezes the hats a person is reading, so a spoken command names those.
-    if (view.taking === null) rescanHats();
+    if (view.taking === null) await rescanHats();
     const placement = latestPlacement();
     if (placement) {
       windowIde.setEditors(placement.editors);
@@ -177,12 +186,25 @@ export async function runCommandServerRequest(
       toggleHats(typeof show === "boolean" ? show : undefined);
       return { ran: true, message: WORDS.done };
     }
+    case "cursorless.showCheatsheet": {
+      // Talon's "cursorless cheat sheet" asks the window to draw the page itself, so no browser tab opens.
+      if (!cheatsheetView().settings.enabled) return { ran: false, message: WORDS.cheatsheetOff };
+      const answer = await runWindowCommand(CHEATSHEET_COMMAND);
+      return answer.ran ? { ran: true, message: WORDS.done } : answer;
+    }
     case "cursorless.recomputeDecorations":
-      rescanHats();
+      void rescanHats(false);
       return { ran: true, message: WORDS.done };
     case "cursorless.command": {
-      beginCommand(actionNameOf(args[0]));
+      const action = actionNameOf(args[0]);
+      // An action the support table says the window has no answer to is refused by name, before any text is read.
+      const refused = refusalOf(action);
+      if (refused) return { ran: false, message: refused };
+      beginCommand(action);
       try {
+        if (cursorNamedAnotherWay(args[0])) {
+          throw new Error(CURSOR_NAMED_ANOTHER_WAY);
+        }
         await placeNow(asksForPhraseStart(args), context.prePhrase);
         const engine = await cursorlessEngine();
         const value = await engine.commandApi.runCommandSafe(...args);
@@ -198,6 +220,7 @@ export async function runCommandServerRequest(
         };
       } finally {
         endCommand();
+        releaseRescan();
         carryPastCommand();
         windowIde.setClipboard("");
       }

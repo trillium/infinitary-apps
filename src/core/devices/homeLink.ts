@@ -17,6 +17,7 @@ import {
   homeFrameSchema,
   invokeArgs,
   listedChanges,
+  MID_REQUEST_REFUSAL,
   OWN_ABILITIES_LIVE,
   type OwnAbilities,
   ownAbilitiesSchema,
@@ -43,6 +44,7 @@ import {
 } from "@shared/standby";
 import type { SystemPackageKind } from "@shared/workUpdate";
 import type { WebSocket } from "ws";
+import { CARDS_CHANNEL, CARDS_DELTA_CHANNEL, CardsHeld } from "../connection/cardDeltas";
 import {
   CONTRACT_CHANGES,
   changeLists,
@@ -321,7 +323,7 @@ export type HomeLinkOptions = {
   now?: () => number;
   /** Waits between attempts while the home is out of reach; the last repeats. */
   retryMs?: readonly number[];
-  /** How often the device pings the home; a ping unanswered by the next one drops it. */
+  /** How often the device pings the home; a link that sent nothing at all since the last ping is dropped. */
   pingMs?: number;
   /** How long the WebSocket upgrade and welcome may take after the pinned TLS dial. */
   welcomeTimeoutMs?: number;
@@ -660,6 +662,8 @@ export class HomeLink {
       let holed = false;
       // A long frame comes as parts when this hello listed `frame-parts`.
       const parts = new FramePartsReader();
+      // The card list this connection was sent, which a delta changes (`card-deltas`).
+      const cardsHeld = new CardsHeld();
       let heartbeat: NodeJS.Timeout | undefined;
       const timer = setTimeout(() => {
         if (!welcomed) socket.terminate();
@@ -698,15 +702,16 @@ export class HomeLink {
           }),
         );
       });
+      // Any data from the home proves the link is alive. A busy link can hold a pong behind a
+      // long queue of pushes, so waiting for the pong alone cut links that were carrying data.
       const heard = () => {
+        answered = true;
         this.lastHeard = this.now();
       };
-      socket.on("pong", () => {
-        answered = true;
-        heard();
-      });
+      socket.on("pong", heard);
       socket.on("ping", heard);
       socket.on("message", (raw: unknown, isBinary: boolean) => {
+        heard();
         if (isBinary || holed) return;
         let text: string | undefined;
         try {
@@ -715,13 +720,9 @@ export class HomeLink {
           socket.terminate();
           return;
         }
-        if (text === undefined) {
-          heard();
-          return;
-        }
+        if (text === undefined) return;
         const frame = parseFrame(text);
         if (!frame) return;
-        heard();
         if (!welcomed) {
           if (frame.t !== "welcome") return;
           // A home left behind by a move: never this device's home again.
@@ -762,15 +763,25 @@ export class HomeLink {
             socket.terminate();
             return;
           }
+          let channel = ownChannel(frame.channel);
+          let payload = frame.payload;
+          if (channel === CARDS_DELTA_CHANNEL) {
+            // What changed in the card list, made whole again here so no reader hears of deltas.
+            const whole = cardsHeld.apply(frame.seq, payload);
+            if (!whole) {
+              // Reconnecting starts from a whole list, which a delta that follows nothing held cannot be.
+              socket.terminate();
+              return;
+            }
+            channel = CARDS_CHANNEL;
+            payload = whole;
+          } else if (channel === CARDS_CHANNEL) cardsHeld.whole(frame.seq, payload);
+          // After a refused delta, which drops the link above, the replay starts from before it.
           if (this.cursor) this.cursor = { epoch: this.cursor.epoch, seq: frame.seq };
           // A replayed push a later whole list replaced moves the cursor and carries nothing.
-          if (ownChannel(frame.channel) !== REPLACED_PUSH_CHANNEL) {
+          if (channel !== REPLACED_PUSH_CHANNEL) {
             try {
-              this.options.onPush(
-                ownChannel(frame.channel),
-                frame.payload,
-                frame.seq <= this.welcomedAt,
-              );
+              this.options.onPush(channel, payload, frame.seq <= this.welcomedAt);
             } catch {
               // One listener's failure is not the connection's.
             }
@@ -1271,7 +1282,9 @@ export class HomeLink {
     this.pending.clear();
     for (const entry of pending)
       entry.reject(
-        new HomeOutOfReachError(`The connection to the other ${COMPUTER.one} went mid-request.`),
+        new HomeOutOfReachError(
+          `The connection to the other ${COMPUTER.one} ${MID_REQUEST_REFUSAL}.`,
+        ),
       );
   }
 

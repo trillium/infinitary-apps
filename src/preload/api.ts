@@ -332,6 +332,7 @@ export function createApi(
     webView: {
       state: () => invoke("inf:webview:state"),
       set: (on) => invoke("inf:webview:set", on),
+      setKeyless: (on) => invoke("inf:webview:keyless:set", on),
     },
     cardOverlay: {
       settings: () => invoke("inf:overlay:settings"),
@@ -646,6 +647,16 @@ export function createApi(
       setTypeAtCursor: (on) =>
         readableRequest("inf:settings:type-at-cursor:set", () =>
           invoke("inf:settings:type-at-cursor:set", on),
+        ),
+      onCursorlessCheatsheet: (listener) =>
+        subscribe("inf:settings:cursorless-cheatsheet", listener),
+      getCursorlessCheatsheet: () =>
+        readableRequest("inf:settings:cursorless-cheatsheet:get", () =>
+          invoke("inf:settings:cursorless-cheatsheet:get"),
+        ),
+      setCursorlessCheatsheet: (setting) =>
+        readableRequest("inf:settings:cursorless-cheatsheet:set", () =>
+          invoke("inf:settings:cursorless-cheatsheet:set", setting),
         ),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),
       readRunbook: (id) => invoke("inf:settings:runbooks:files", id),

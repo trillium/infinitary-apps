@@ -26,8 +26,10 @@ source:
     "06967864c42e18e7"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
+  "#read-a-card-aloud":
+    "2ce2a60cbf4c19ef"
   "#shortcuts-and-siri":
-    "87b7285fd69ba52f"
+    "433e58fd1774c87e"
   "#settings-on-the-phone":
     "7ff5290fa5aced0a"
   "#when-your-computer-is-out-of-reach":
@@ -180,9 +182,24 @@ Tiện ích cập nhật trong khi Infinitary đang mở trên điện thoại; 
 Tên thẻ và tác vụ hiển thị khi điện thoại của bạn đang mở khóa.
 Khi bạn rời khỏi hoặc quên máy tính đang hiển thị, tiện ích được xóa trống và nhắc bạn mở Infinitary.
 
+## Đọc to một thẻ {#read-a-card-aloud}
+
+**Đọc to thẻ** được bật sẵn để bạn nghe một thẻ thay vì đọc nó. Hãy tắt trong Cài đặt của điện thoại nếu bạn không muốn.
+Khi công tắc tắt, không có gì trong số này xuất hiện.
+
+- Một nút loa trên mỗi thẻ, hoặc `⌥⌘S` với bàn phím, đọc thẻ bằng giọng của chính điện thoại bạn: tiêu đề, rồi nội dung như được hiển thị, rồi các lựa chọn, kèm tên lựa chọn mặc định.
+- Một thanh dưới thẻ hiển thị dòng đang đọc, Tạm dừng hoặc Phát, Dừng, dòng trước và dòng sau, và tốc độ. Khi đang đọc, chạm vào một đoạn trong nội dung để nhảy tới đó.
+- Chạm vào nút loa bên cạnh một câu trả lời của thuyền phó hoặc một tin nhắn trong cuộc trò chuyện của thẻ để chỉ nghe riêng mục đó. Dừng sẽ kết thúc việc đọc.
+- Nói với Siri "Đọc thẻ Infinitary của tôi" để đọc thẻ đang chờ đầu tiên. Điện thoại sẽ yêu cầu bạn mở khóa trước.
+
+Bạn có thể thêm giọng đọc trong iOS tại Cài đặt > Trợ năng > Nội dung được đọc > Giọng nói.
+Việc đọc dừng lại khi bạn nhấn Dừng, đọc đến cuối, trả lời hoặc đóng thẻ, mở thẻ khác, phát một đoạn âm thanh, hoặc thẻ được sửa lại.
+Một cuộc gọi, tai nghe bị rút ra, khóa điện thoại hoặc rời khỏi Infinitary sẽ tạm dừng việc đọc.
+Việc đọc không bao giờ đánh dấu một thẻ là đã xem.
+
 ## Phím tắt và Siri {#shortcuts-and-siri}
 
-Infinitary thêm ba hành động vào ứng dụng Phím tắt, bạn cũng có thể chạy chúng từ Siri hoặc Spotlight.
+Infinitary thêm bốn hành động vào ứng dụng Phím tắt, bạn cũng có thể chạy chúng từ Siri hoặc Spotlight.
 
 - **Nhắn cho thuyền phó của bạn** gửi một tin nhắn tới thuyền phó trên máy tính mà điện thoại đang hiển thị, không cần mở Infinitary.
   Nó chỉ báo đã gửi khi máy tính của bạn đã nhận tin nhắn; nếu máy tính ở ngoài tầm với trong 15 giây, nó báo rằng chưa có gì được gửi và không thử lại.
@@ -190,6 +207,7 @@ Infinitary thêm ba hành động vào ứng dụng Phím tắt, bạn cũng có
   Nếu máy tính của bạn ở ngoài tầm với, nó trả lời bằng những gì Infinitary thấy gần nhất và thời điểm thấy.
   Trong một phím tắt, nó chuyển các con số và các thẻ đang chờ cho hành động tiếp theo.
 - **Mở thẻ đang chờ** mở Infinitary ở thẻ đầu tiên đang chờ, hoặc ở thẻ bạn chọn.
+- **Đọc thẻ của tôi** mở thẻ đang chờ đầu tiên và đọc to thẻ đó. Hành động này dùng được khi **Đọc to thẻ** chưa bị tắt trong Cài đặt của điện thoại.
 
 Khi điện thoại đang khóa, mỗi hành động sẽ yêu cầu Face ID hoặc mật mã của bạn trước.
 Không hành động nào trả lời thẻ hay thay đổi công việc của bạn.

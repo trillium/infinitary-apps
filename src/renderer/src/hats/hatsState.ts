@@ -90,14 +90,31 @@ export function hatsActive(view: HatsView = current): boolean {
 }
 
 /** Measures the hats now; the overlay registers it while hats show, so a spoken command names the words as they are. */
-let rescan: (() => void) | null = null;
+let rescan: ((hold: boolean) => Promise<void>) | null = null;
+let releaseRescans: (() => void) | null = null;
 
-export function followRescan(measure: (() => void) | null): void {
+export function followRescan(
+  measure: ((hold: boolean) => Promise<void>) | null,
+  release: (() => void) | null,
+): void {
   rescan = measure;
+  releaseRescans = release;
 }
 
-export function rescanHats(): void {
-  rescan?.();
+/**
+ * Starts one round of reading and resolves when that round, the one that
+ * follows this call, has landed or its pages are late, so a command's hats and
+ * the pages' reads agree. Further rounds wait for `releaseRescans`, so changes
+ * that keep coming never keep a command waiting. A call that does not `hold`
+ * only measures again and leaves later rounds running.
+ */
+export function rescanHats(hold = true): Promise<void> {
+  return rescan?.(hold) ?? Promise.resolve();
+}
+
+/** Lets the rounds a command held back run, once the command has ended. */
+export function releaseRescan(): void {
+  releaseRescans?.();
 }
 
 /** The text box that had focus when hat mode began: where `bring` writes. */
@@ -107,11 +124,19 @@ export function hatReturnField(): HTMLTextAreaElement | HTMLInputElement | null 
   return returnTo;
 }
 
+/** The card or panel frame that had focus when hat mode began: where `bring` writes when the person was in one of its text boxes. */
+let returnFrame: HTMLIFrameElement | null = null;
+
+export function hatReturnFrame(): HTMLIFrameElement | null {
+  return returnFrame;
+}
+
 export function startTaking(): void {
   if (!hatsActive()) return;
   const focused = document.activeElement;
   returnTo =
     focused instanceof HTMLTextAreaElement || focused instanceof HTMLInputElement ? focused : null;
+  returnFrame = focused?.localName === "iframe" ? (focused as HTMLIFrameElement) : null;
   publish({ ...current, taking: { action: "take", typed: "" } });
 }
 
@@ -181,6 +206,11 @@ function subscribe(listener: () => void): () => void {
   return () => {
     listeners.delete(listener);
   };
+}
+
+/** Calls `listener` after each change to the row or hat mode; returns the stop function. */
+export function onHatsChange(listener: () => void): () => void {
+  return subscribe(listener);
 }
 
 export function useHats(): HatsView {

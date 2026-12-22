@@ -13,6 +13,7 @@ import { knowledgeChannels } from "./channels/knowledge";
 import { modelChannels } from "./channels/models";
 import { ownWindowChannels, ownWindowPushes } from "./channels/ownWindow";
 import { panelChannels } from "./channels/panels";
+import { projectStagesChannels } from "./channels/projectStages";
 import { secretsChannels } from "./channels/secrets";
 import { settingsChannels } from "./channels/settings";
 import {
@@ -158,6 +159,7 @@ type InvokeContract = typeof healthcheckChannels &
   typeof activityChannels &
   typeof panelChannels &
   typeof ownWindowChannels &
+  typeof projectStagesChannels &
   typeof workChannels;
 
 export const invokeContract: InvokeContract = {
@@ -177,6 +179,7 @@ export const invokeContract: InvokeContract = {
   ...activityChannels,
   ...panelChannels,
   ...ownWindowChannels,
+  ...projectStagesChannels,
   ...workChannels,
 } as const satisfies Record<string, ChannelDeclaration>;
 

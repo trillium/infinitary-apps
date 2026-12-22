@@ -10,6 +10,7 @@ import type { WorkTool } from "@shared/workTools";
 import { Type } from "typebox";
 import { type AppToolWordsMode, appTool, appToolWordsMode } from "../axi/appToolWords";
 import { KNOWLEDGE_TOOL, RECORD_KNOWLEDGE_TOOL } from "../knowledge/knowledgeTools";
+import { PROJECT_GATES_TOOL } from "../projectStages/projectGatesTool";
 import { ORDINARY_NOTE_READ_ACK } from "../prompts/cardContract";
 import {
   type CrewmateTool,
@@ -728,6 +729,7 @@ function buildCrewmateTools(mode: AppToolWordsMode) {
     TASKS_QUERY_TOOL,
     KNOWLEDGE_TOOL,
     RECORD_KNOWLEDGE_TOOL,
+    PROJECT_GATES_TOOL,
     LINT_PANEL_TOOL,
     placePanelToolFor(mode),
     capturePanelToolFor(mode),
@@ -766,6 +768,7 @@ export const HOME_ONLY_TOOLS = {
   lint_panel: "the personal workspace and its live panel are the home's own",
   place_panel: "the personal workspace and its live panel are the home's own",
   capture_panel: "the personal workspace and its live panel are the home's own",
+  project_gates: "the project map is kept in the home's own saved settings",
 } as const satisfies Partial<Record<CrewmateToolName, string>>;
 
 /**

@@ -651,6 +651,8 @@ settingsLogPageTabHost
 settingsLogPageTiming
 settingsLogPageTitle
 settingsLogPageUnreadable
+settingsProjectMap
+settingsProjectMapDescription
 settingsProjectsFolderPickerWebView
 settingsRecToolAddressLabel
 settingsRecToolCommandHint

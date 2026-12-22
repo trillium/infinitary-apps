@@ -43,6 +43,7 @@ import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";
 import type { AutomaticPlacement } from "../placed/automaticPlacement";
 import type { CrewMachines } from "../placed/crewMachines";
 import type { RuleHold } from "../routing/accountRouter";
+import type { ProjectStagesService } from "../projectStages/service";
 import type { KindClassifier } from "../routing/kindClassifier";
 import type { Router } from "../routing/router";
 import type { Runbooks } from "../runbooks/runbooks";
@@ -565,6 +566,8 @@ export type CrewSupervisorOptions = {
    * Optional only for isolated callers that provide no Knowledge service.
    */
   knowledge?: KnowledgeService;
+  /** The project map a crewmate's `project_gates` reads and writes (docs/project-stages.md). */
+  projectStages?: ProjectStagesService;
   /** The durable inbox: one lane per task, plus the firstmate lane. */
   inbox: InboxStore;
   /** Optional routing (D-7/D-18); absent defers to the runtime default. */

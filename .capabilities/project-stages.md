@@ -1,0 +1,29 @@
+# Project stages
+
+- Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
+- Commits: none yet
+- Upstream change: none
+- Present in the tree: `src/shared/projectStages.ts` `src/shared/projectStageActions.ts` `src/shared/channels/projectStages.ts` `src/core/projectStages/` `src/core/dispatcher/projectStagesHandlers.ts` `src/renderer/src/settings/ProjectMapRow.tsx` `docs/project-stages.md` `src/shared/contract-changes/project-stages.md`
+
+## What
+
+One shared release ladder of five stages and seventeen gates, a goal and track for each project, gate results kept as history, and a stage computed from them.
+The first mate reads and changes it through the `project-stages` and `project-map` catalog lines, and a crewmate records a gate result with the `gates` command.
+A Project map switch in Settings, General, is on by default.
+
+## Why
+
+The captain could not see where a project was heading or which quality steps stood between it and each release stage.
+
+## Where it lives
+
+src/core/projectStages (store, service, task linker, crew tool), src/shared/projectStages.ts, src/shared/projectStageActions.ts, the `inf:project-stages` and `inf:settings:project-map` channels, src/renderer/src/settings/ProjectMapRow.tsx, docs/project-stages.md, and the catalog words, English only (`.capabilities/english-only/messages.txt`).
+
+## Checked against upstream
+
+Upstream main 260ee2de9 and v0.8.18 keep no release stages, gates or goals.
+
+## For the merge
+
+Keep. Small hooks sit in upstream's services.ts, dispatcher.ts, actions.ts, ipc.ts, crewToolHooks.ts, crewmateTaskTools.ts, appToolRegistry.ts and GeneralTab.tsx; keep each when upstream edits those files.
+Regenerate `docs/contract.json` and the phone files after the merge.

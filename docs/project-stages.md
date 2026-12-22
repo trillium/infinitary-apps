@@ -1,0 +1,49 @@
+# Project stages
+
+The project map keeps one release ladder, a goal for each project and the results of each gate, so the captain can see where a project is and where it heads.
+The first mate reads and changes all of it; a person asks, and settings and files stay out of it.
+
+## The ladder
+
+Five stages, in order: Alpha 1 "Works for you", Alpha 2 "Safe for a few testers", Beta "Open to real people", Pre-release "Ready to announce" and Release "Out and kept healthy".
+Seventeen gates are spread over them: three, three, five, four and two.
+A gate is a name and how it is checked, written once and shared by every project (`DEFAULT_LADDER` in `src/shared/projectStages.ts`).
+Asking the first mate to rewrite the ladder changes it for every project.
+
+## Tracks
+
+A track is a named list of stages a project may reach, for example `production`, up to Release, and `personal`, which ends at Alpha 1 and carries its own gates.
+The first mate adds, changes and removes tracks on the captain's ask; a track in use cannot be removed.
+A project's goal names the stage it heads for, within its track, and keeps the captain's own words.
+
+## Gates and results
+
+A project may add gates of its own: a name, a stage and how it is checked.
+A result is `passes`, `partly`, `fails` or `unchecked`, with one line of evidence, the commit checked, the date and the task that checked it.
+Results are kept as history for each project and gate, the newest 25.
+A crew command records one: `infinitary-task-axi gates`, which reads a project's gates and records a result (tool `project_gates`, served on the first mate's own computer only).
+The host never judges a gate; only a task that ran the check records what it saw.
+
+## The stage
+
+A project's stage is computed, never typed: the highest stage whose gates, and every earlier stage's gates, all have `passes` as their newest result (`stageOf`).
+A project with no gate has none.
+Each reading shows how many commits the main line moved since the commit a result checked.
+
+## Tasks
+
+A task serves one gate or names the stage it aims at.
+The first mate sets it on the captain's ask; for a project with a goal, the decision model fills it when the task is filed, as it does tags (`src/core/projectStages/stageLinker.ts`).
+A link the captain or first mate set is never overwritten by the decision model.
+
+## The setting
+
+Project map, in Settings, General, is on by default for the whole home.
+Off, the requests answer empty and the first mate's catalog line refuses changes in words; what was recorded stays kept.
+The first mate reads and changes the setting through the `project-map` catalog line, and any window controlling the home asks the first mate to do so.
+
+## Where it is kept
+
+Rows of the `settings` table with the prefix `project-stages:` hold the switch, the ladder, the tracks and each project's goal, gates, results and task links.
+No migration adds them, and an older build ignores them; a row that cannot be read is treated as absent.
+`src/core/projectStages/store.ts` is their one writer.

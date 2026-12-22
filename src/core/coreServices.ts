@@ -98,6 +98,7 @@ import type { ManagedPolicyOwner } from "./policy/managedPolicy";
 import type { ShellPreferencesService } from "./preferences/shellPreferences";
 import type { AppDataWatch } from "./privacy/appDataWatch";
 import type { ProjectFileRules } from "./projectFiles/projectFileRules";
+import type { startProjectStages } from "./projectStages/start";
 import type { QuotaService } from "./quota/quotaService";
 import type { ModelSlots } from "./routing/modelSlots";
 import type { Runbooks } from "./runbooks/runbooks";
@@ -209,6 +210,8 @@ export type CoreServices = {
   tagging?: ReturnType<typeof startTaskTagger>;
   /** The stale card check (docs/stale-cards.md). */
   staleCards?: ReturnType<typeof startStaleCards>;
+  /** The project map: stages, goals, gate results and task links (docs/project-stages.md). */
+  projectStages?: ReturnType<typeof startProjectStages>;
   supervisor: CrewSupervisor;
   /** The one task writer (task-system P0/P1); the record every surface reads. */
   tasks: TaskService;

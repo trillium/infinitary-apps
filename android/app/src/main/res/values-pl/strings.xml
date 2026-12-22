@@ -6764,7 +6764,7 @@
     <string name="settingsConnectorAbilityNotes">Drop notes in the inbox</string>
     <string name="settingsConnectorAbilityRead">Read your cards, tasks and conversation</string>
     <string name="settingsConnectorAbilityRun">Start, stop and queue tasks</string>
-    <string name="settingsConnectorAbilityScreens">See which card each screen shows, take pictures of your windows, bring a card to the front and zoom a window</string>
+    <string name="settingsConnectorAbilityScreens">See and guide the card each screen shows, take pictures of your windows, and zoom a window</string>
     <string name="settingsConnectorAbilityTalk">Talk to your first mate and your crew</string>
     <string name="settingsConnectorAnswerBase">Public address that reaches this computer, if you have one</string>
     <string name="settingsConnectorAnswerCopied">Link copied</string>
@@ -6824,6 +6824,8 @@
     <string name="settingsConnectorRefused">Not allowed</string>
     <string name="settingsConnectorRemove">Remove</string>
     <string name="settingsConnectorResume">Resume</string>
+    <string name="settingsConnectorScreens">Let programs see and guide your screens</string>
+    <string name="settingsConnectorScreensNote">A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none can this way, but one ticked to run Infinitary\'s commands on your screens still runs those, such as going to a card or maximizing it.</string>
     <string name="settingsConnectorTitle">Connected services</string>
     <string name="settingsConnectorWaiting">Waiting for your answer on its card</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>

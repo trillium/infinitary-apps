@@ -158874,6 +158874,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `While your crew works on a computer, it stays awake while plugged in, unless your standing directions say otherwise. It reads your standing directions, the local time, and whether that computer is plugged in or on battery.`;
   }
+  function settingsDecisionUseBotCommentsName() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šçŕééñ ƀöţ çöɱɱéñţš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Screen bot comments‬`;
+    }
+    return `Screen bot comments`;
+  }
+  function settingsDecisionUseBotCommentsReads() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ɓéƒöŕé ýöûŕ çŕéŵɱáţé îš ţöļð áƀöûţ ñéŵ çöɱɱéñţš öñ á þûļļ ŕéǫûéšţ, á çöɱɱéñţ ƀý á ƀöţ, šûçĥ áš á šķîþþéð-ŕéṽîéŵ ñöţîçé öŕ á šûççéššƒûļ ðéþļöý, ţĥáţ þļáîñļý ñééðš ñöţĥîñĝ îš ļéƒţ öûţ öƒ ţĥé ñöţîçé. Îţ ŕéáðš ţĥé ƀöţ'š ñáɱé, ŵĥéŕé ţĥé çöɱɱéñţ îš áñð îţš ŵöŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Before your crewmate is told about new comments on a pull request, a comment by a bot, such as a skipped-review notice or a successful deploy, that plainly needs nothing is left out of the notice. It reads the bot's name, where the comment is and its words.‬`;
+    }
+    return `Before your crewmate is told about new comments on a pull request, a comment by a bot, such as a skipped-review notice or a successful deploy, that plainly needs nothing is left out of the notice. It reads the bot's name, where the comment is and its words.`;
+  }
   function settingsDecisionUseCardReaderChoice() {
     switch (currentLanguage()) {
       case "ar":
@@ -160259,6 +160277,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮as usual‬`;
     }
     return `as usual`;
+  }
+  function settingsDecisionsAnswerBotNothing() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[þļáîñļý ñééðš ñöţĥîñĝ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮plainly needs nothing‬`;
+    }
+    return `plainly needs nothing`;
+  }
+  function settingsDecisionsAnswerBotWork() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ɱáý ñééð á ļööķ ~~~~~]`;
+      case "ar-XB":
+        return `‮may need a look‬`;
+    }
+    return `may need a look`;
   }
   function settingsDecisionsAnswerComputerKeep() {
     switch (currentLanguage()) {
@@ -284525,6 +284561,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionUseActionReviewReads,
     settingsDecisionUseAwakeName,
     settingsDecisionUseAwakeReads,
+    settingsDecisionUseBotCommentsName,
+    settingsDecisionUseBotCommentsReads,
     settingsDecisionUseCardReaderChoice,
     settingsDecisionUseCardReaderCost,
     settingsDecisionUseCardReaderName,
@@ -284567,6 +284605,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionsAnswerAwakeSleep,
     settingsDecisionsAnswerAwakeTimed,
     settingsDecisionsAnswerAwakeUsual,
+    settingsDecisionsAnswerBotNothing,
+    settingsDecisionsAnswerBotWork,
     settingsDecisionsAnswerComputerKeep,
     settingsDecisionsAnswerComputerNamed,
     settingsDecisionsAnswerComputerOther,
@@ -292186,6 +292226,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionUseActionReviewReads": [],
     "settingsDecisionUseAwakeName": [],
     "settingsDecisionUseAwakeReads": [],
+    "settingsDecisionUseBotCommentsName": [],
+    "settingsDecisionUseBotCommentsReads": [],
     "settingsDecisionUseCardReaderChoice": [],
     "settingsDecisionUseCardReaderCost": [],
     "settingsDecisionUseCardReaderName": [],
@@ -292228,6 +292270,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionsAnswerAwakeSleep": [],
     "settingsDecisionsAnswerAwakeTimed": [],
     "settingsDecisionsAnswerAwakeUsual": [],
+    "settingsDecisionsAnswerBotNothing": [],
+    "settingsDecisionsAnswerBotWork": [],
     "settingsDecisionsAnswerComputerKeep": [],
     "settingsDecisionsAnswerComputerNamed": [],
     "settingsDecisionsAnswerComputerOther": [],

@@ -13,6 +13,7 @@ import type { DecisionUseId } from "@shared/decisionUses";
  * `unclear`, a failed call, a use that is off and a comment whose words
  * could not be read all wake the crewmate as before.
  */
+// i18n-exempt: served to the decision model, which is always asked in English
 export const BOT_COMMENT_QUESTION: DecisionQuestion = {
   type: "choice",
   version: "bot1",

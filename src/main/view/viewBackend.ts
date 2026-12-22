@@ -40,7 +40,7 @@ import {
   holdsPrivateNetwork,
   tailscaleReport,
 } from "@core/tailscale/privateNetwork";
-import { type SentDoorCall, sendDoorCalls } from "@core/toolActivity/sendHome";
+import { sendDoorCall } from "@core/toolActivity/sendHome";
 import { AppFollowsHome } from "@core/update/appFollowsHome";
 import type { UpdateChecker } from "@core/update/updateChecker";
 import {
@@ -81,6 +81,7 @@ import type { SecretBringInput } from "@shared/secretBring";
 import { SECRET_COPY_WORDS, type SecretsView, secretActionSchema } from "@shared/secrets";
 import { HOME_GOODBYE_LIVE } from "@shared/standby";
 import type { TailscaleStatus } from "@shared/tailscale";
+import type { SentToolCall } from "@shared/toolActivity";
 import {
   answerKeyReminders,
   answerLocalTailscale,
@@ -896,9 +897,9 @@ export class ViewBackend {
     return this.commands.on;
   }
 
-  /** Sends what this computer's own door ran to that first mate's tool-call feed (docs/tool-activity.md). */
-  sendToolActivity(calls: SentDoorCall[]): Promise<void> {
-    return sendDoorCalls(this.link, calls);
+  /** Sends a command this computer's own door ran to that first mate's tool-call feed (docs/tool-activity.md). */
+  sendToolActivity(call: SentToolCall): Promise<void> {
+    return sendDoorCall(this.link, call);
   }
 
   thisMac(): ThisMac {

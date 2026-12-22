@@ -392,7 +392,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:tool-activity:ran": [
     "window",
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
-    "The commands a computer whose window controls this first mate ran there, for its tool-call feed; nothing is set",
+    "A command a computer whose window controls this first mate ran there for the person, for its tool-call feed; asked only by that computer's program, never a page, a phone or a command, and nothing is set",
   ],
   "inf:window:front": [
     "window",

@@ -52,13 +52,14 @@ A crewmate placed on another computer runs its tools and commands there, and a c
 A computer whose app keeps no feed hands each call, redacted and cut there as here, to a sender (`sendToolActivity`) that `src/core/toolActivity/sendHome.ts` installs:
 
 - A computer that runs work wraps a placed crewmate's tools where its `SessionHost` builds them, and its task channel's `AxiChannel.handle` records the crewmate's commands, both under the task; `startConversations` sends them with the work request `inf:work:tool-activity`.
-- A window that controls this first mate sends what its door ran, the person's or the crew's programs', with `inf:tool-activity:ran` over the shown view's link (`ViewBackend.sendToolActivity`), from the door `Shell.syncDoor` opens until it closes.
+- A window that controls this first mate sends what its door ran for the person, with `inf:tool-activity:ran` over the view's link (`ViewBackend.sendToolActivity`), from the door `Shell.syncDoor` opens until it closes, which is before every switch away from that view; the door refuses the crew's programs before they run, so it sends none of theirs.
+  Only that window's own program asks `inf:tool-activity:ran`: neither door's command nor a page reaches it (`PROGRAM_ONLY_CHANNELS`, `src/shared/ipc.ts`).
 
-A sender sends one request at a time for each task, or for the door, with up to 50 calls in the order they ended, and keeps at most 200 waiting.
-A request is said once, while this computer is in reach: one that fails is dropped with its calls, which never show.
+Each call goes in a request of its own, one at a time for each task or for the door, in the order the calls ended (`KeyedTurns`).
+A request is said once, while this computer is in reach: one that fails is dropped with its call, which never shows.
 Both senders wait for this computer to list `tool-activity-elsewhere` and send nothing to an older one.
 The other computers have no switch of their own: this computer keeps a sent call only while its switch is on, and drops it otherwise (`keepSentToolActivity`).
-It keeps a placed task's call under the task's key and the door's under `you` or `crew`, each with the sending computer's name, and redacts the words again, so a sender's older patterns never decide alone what the page shows.
+It keeps a placed task's call under the task's key and the door's under `you`, each with the sending computer's name, and redacts the words again, so a sender's older patterns never decide alone what the page shows.
 A placed task's call is kept before the task's closed check, so a call that ended as the task closed still shows.
 The page shows the computer's name beside the caller, in the large view and in the call's row; its time is that computer's clock, and the list is in the order calls arrived.
 A computer whose own first mate runs keeps its own feed and sends nothing.

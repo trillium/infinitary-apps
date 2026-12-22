@@ -977,10 +977,7 @@ export class Shell {
     )
       .then((door) => {
         // Its commands show on that first mate's tool-call feed (docs/tool-activity.md).
-        if (this.mode?.kind === "view")
-          this.door = sendingDoorCalls(door, () =>
-            this.mode?.kind === "view" ? this.mode.view : undefined,
-          );
+        if (this.mode?.kind === "view") this.door = sendingDoorCalls(door, this.mode.view);
         else door.close();
       })
       .catch((error: unknown) =>

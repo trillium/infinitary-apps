@@ -19,13 +19,7 @@ import { ANSWER_HIDDEN, hiddenCommandWords, hiddenRequest } from "./credentialRe
 
 /** How many events the feed keeps; the oldest goes first. */
 export const TOOL_ACTIVITY_KEPT = 200;
-export {
-  ARGS_SHOWN,
-  CREW_CALLER,
-  FIRST_MATE_CALLER,
-  PERSON_CALLER,
-  RETURNED_SHOWN,
-} from "@shared/toolActivity";
+export { ARGS_SHOWN, RETURNED_SHOWN } from "@shared/toolActivity";
 
 export type ToolActivityEvent = {
   /** Counts up from 1 since the feed last turned on, so a reader asks only for what is newer. */
@@ -60,6 +54,14 @@ export type ToolActivityEvent = {
   /** The computer the call ran on, for a call another computer sent; absent for this computer's own. */
   computer?: string;
 };
+
+/**
+ * The caller ids of calls no task makes: the first mate's, the person's own at
+ * the command door, and the crew's programs there. The page words each one.
+ */
+export const FIRST_MATE_CALLER = "firstmate";
+export const PERSON_CALLER = "you";
+export const CREW_CALLER = "crew";
 
 /** Who called: a fixed name, or a task whose key is read when the call ends. */
 export type ToolCaller = string | { task: string };
@@ -248,30 +250,25 @@ export function recordToolActivity(call: {
 }
 
 /**
- * Keeps calls another computer sent while the setting is on: a crewmate's
+ * Keeps a call another computer sent while the setting is on: a crewmate's
  * placed there, or the person's at a window that controls this first mate,
- * each under its caller and that computer's name. What came is redacted
- * again here, so a sender's older patterns never decide alone what the page
- * shows.
+ * under its caller and that computer's name. What came is redacted again
+ * here, so a sender's older patterns never decide alone what the page shows.
  */
 export function keepSentToolActivity(
-  calls: readonly (SentToolCall & { caller: string })[],
+  call: SentToolCall,
+  caller: string,
   computer: string | undefined,
 ): void {
   if (!enabled) return;
-  for (const call of calls) {
-    try {
-      keep({
-        ...call,
-        ran: redactObserveText(call.ran),
-        args: redactObserveText(call.args),
-        returned: redactObserveText(call.returned),
-        ...(computer ? { computer } : {}),
-      });
-    } catch {
-      // One call's fault never drops the others.
-    }
-  }
+  keep({
+    ...call,
+    caller,
+    ran: redactObserveText(call.ran),
+    args: redactObserveText(call.args),
+    returned: redactObserveText(call.returned),
+    ...(computer ? { computer } : {}),
+  });
 }
 
 /** A tool call written as one line: its name and the names of the arguments it was given. */

@@ -75,11 +75,8 @@ export class PlacedRequests {
     if (record?.deviceId !== deviceId) throw new Error(NO_PLACED_TASK);
     // Before the closed check: a call that ended as its task closed still shows (docs/tool-activity.md).
     if (channel === "inf:work:tool-activity") {
-      const { calls } = request as InvokeRequest<"inf:work:tool-activity">[0];
-      keepSentToolActivity(
-        calls.map((call) => ({ ...call, caller: record.key })),
-        this.reach.nameOf(deviceId),
-      );
+      const { call } = request as InvokeRequest<"inf:work:tool-activity">[0];
+      keepSentToolActivity(call, record.key, this.reach.nameOf(deviceId));
       return { ok: true } as InvokeResponse<C>;
     }
     // A browser that stops as its task closes copies a saved sign-in back

@@ -2,7 +2,7 @@ import { execFile } from "node:child_process";
 import { join } from "node:path";
 import { chromium, expect, type Page, test } from "@playwright/test";
 import { INBOX_WORDS } from "@shared/integrations";
-import { PERSON_CALLER } from "@shared/toolActivity";
+import { PERSON_CALLER } from "../../src/core/toolActivity/toolActivity";
 import { COMPUTER } from "../../src/shared/deviceNames";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";

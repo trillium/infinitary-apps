@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SENT_CALLS_MAX, sentToolCallSchema } from "./toolActivity";
+import { sentToolCallSchema } from "./toolActivity";
 import { placedTaskIdSchema } from "./workIdentity";
 
 /**
@@ -9,18 +9,13 @@ import { placedTaskIdSchema } from "./workIdentity";
  */
 export const toolActivityWorkRequests = {
   /**
-   * A task's tool calls and commands that ended there, oldest first, for the
-   * home's feed (`tool-activity-elsewhere.md`): said once while the home is
-   * in reach and never again, and kept only while the home's switch is on.
+   * One of a task's tool calls or commands that ended there, for the home's
+   * feed (`tool-activity-elsewhere.md`): said once while the home is in reach
+   * and never again, and kept only while the home's switch is on.
    */
   "inf:work:tool-activity": {
     effect: "change",
-    request: z.tuple([
-      z.object({
-        task: placedTaskIdSchema,
-        calls: z.array(sentToolCallSchema).min(1).max(SENT_CALLS_MAX),
-      }),
-    ]),
+    request: z.tuple([z.object({ task: placedTaskIdSchema, call: sentToolCallSchema })]),
     response: z.object({ ok: z.literal(true) }),
   },
 } as const;

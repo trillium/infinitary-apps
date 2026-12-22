@@ -105,7 +105,7 @@ import { DeviceTailscaleHub } from "./tailscale/deviceTailscale";
 import { ProjectKeyRefusal } from "./tasks/projectKey";
 import { recentFeed } from "./tasks/taskFeed";
 import { taskRowChannels } from "./tasks/taskRowChannels";
-import { keepSentToolActivity, setToolActivity } from "./toolActivity/toolActivity";
+import { keepSentToolActivity, PERSON_CALLER, setToolActivity } from "./toolActivity/toolActivity";
 import { dispatcherHomeUpdates } from "./update/homeUpdateWiring";
 import { createUpdateHold } from "./update/updateHold";
 import { homeViewWindows, type ViewWindows } from "./viewWindows";
@@ -935,9 +935,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return { ok: true as const };
     },
     "inf:command:op": (op, input) => services.commandRelay.run(op, input),
-    "inf:tool-activity:ran": ({ calls }) => {
+    "inf:tool-activity:ran": ({ call }) => {
       const view = askingView();
-      keepSentToolActivity(calls, services.devices.list().find((one) => one.id === view)?.name);
+      const computer = services.devices.list().find((one) => one.id === view)?.name;
+      keepSentToolActivity(call, PERSON_CALLER, computer);
       return { ok: true as const };
     },
     ...windowRunChannels(viewWindows, {

@@ -1,13 +1,14 @@
+import type { SentToolCall } from "@shared/toolActivity";
 import { workRequests } from "@shared/work";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { commandReaches, relayReaches } from "../axi/commandDoor";
 import { PlacedRequests } from "../placed/placedRequests";
 import type { BoundTool } from "../session/tools";
 import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import {
-  type SentDoorCall,
-  sendDoorCalls,
+  sendDoorCall,
   sendDoorCallsHome,
   sendTaskCallsHome,
   TOOL_ACTIVITY_ELSEWHERE,
@@ -75,6 +76,7 @@ describe("a computer that runs work", () => {
     );
 
     // One request at a time: the command waits for the tool call's answer.
+    await settled();
     expect(home.told).toHaveLength(1);
     home.answers[0]?.resolve();
     await settled();
@@ -85,25 +87,21 @@ describe("a computer that runs work", () => {
       return workRequests["inf:work:tool-activity"].request.parse(args)[0];
     });
     expect(sent.map((request) => request.task)).toEqual(["t-placed", "t-placed"]);
-    expect(sent[0]?.calls).toMatchObject([
-      {
-        kind: "tool",
-        tool: "report",
-        ran: "report(text)",
-        outcome: "ok",
-        args: '{"text":"Rotated the deploy key [redacted token]."}',
-        returned: "Reported.",
-      },
-    ]);
-    expect(sent[1]?.calls).toMatchObject([
-      {
-        kind: "command",
-        tool: "infinitary-stops-axi",
-        ran: "infinitary-stops-axi",
-        outcome: "ok",
-        returned: "No stops are registered for this task.\n",
-      },
-    ]);
+    expect(sent[0]?.call).toMatchObject({
+      kind: "tool",
+      tool: "report",
+      ran: "report(text)",
+      outcome: "ok",
+      args: '{"text":"Rotated the deploy key [redacted token]."}',
+      returned: "Reported.",
+    });
+    expect(sent[1]?.call).toMatchObject({
+      kind: "command",
+      tool: "infinitary-stops-axi",
+      ran: "infinitary-stops-axi",
+      outcome: "ok",
+      returned: "No stops are registered for this task.\n",
+    });
     expect(JSON.stringify(home.told)).not.toContain(TOKEN);
   });
 
@@ -126,22 +124,23 @@ describe("a computer that runs work", () => {
       { task: "t-placed" },
     );
     await progress.run({ text: "Read the brief" });
+    await settled();
     home.answers[0]?.reject(new Error("The home is out of reach."));
     await settled();
     await progress.run({ text: "Wrote the tests" });
     expect(home.told).toHaveLength(2);
     const second = workRequests["inf:work:tool-activity"].request.parse(home.told[1]?.args)[0];
-    // Said once: the first call is not sent again with the second.
-    expect(second.calls.map((call) => call.args)).toEqual(['{"text":"Wrote the tests"}']);
+    // Said once: the first call is not sent again.
+    expect(second.call.args).toBe('{"text":"Wrote the tests"}');
   });
 });
 
 describe("a computer whose window controls the first mate", () => {
   it("sends the person's command from its door, and leaves a task's call to the task's sender", async () => {
-    const sent: SentDoorCall[][] = [];
+    const sent: SentToolCall[] = [];
     stops.push(
-      sendDoorCallsHome(async (calls) => {
-        sent.push(calls);
+      sendDoorCallsHome(async (call) => {
+        sent.push(call);
       }),
     );
     await watchCommand(
@@ -155,15 +154,12 @@ describe("a computer whose window controls the first mate", () => {
     await report.run({ text: "Listed this task's stops." });
     await settled();
     expect(sent).toHaveLength(1);
-    expect(sent[0]).toMatchObject([
-      {
-        caller: PERSON_CALLER,
-        kind: "command",
-        tool: "infinitary-axi",
-        ran: "infinitary-axi task search 'deploy key [redacted token]'",
-        returned: "No tasks match.\n",
-      },
-    ]);
+    expect(sent[0]).toMatchObject({
+      kind: "command",
+      tool: "infinitary-axi",
+      ran: "infinitary-axi task search 'deploy key [redacted token]'",
+      returned: "No tasks match.\n",
+    });
   });
 
   it("sends over the window's link only while the first mate lists the change", async () => {
@@ -175,8 +171,7 @@ describe("a computer whose window controls the first mate", () => {
         return { ok: true };
       },
     });
-    const call: SentDoorCall = {
-      caller: PERSON_CALLER,
+    const call: SentToolCall = {
       at: 1_797_938_759_472,
       kind: "command",
       tool: "infinitary-axi",
@@ -189,10 +184,16 @@ describe("a computer whose window controls the first mate", () => {
       returnedOmitted: 0,
       pictures: 0,
     };
-    await sendDoorCalls(link(["command-relay"]) as never, [call]);
+    await sendDoorCall(link(["command-relay"]) as never, call);
     expect(invoked).toEqual([]);
-    await sendDoorCalls(link(["command-relay", TOOL_ACTIVITY_ELSEWHERE]) as never, [call]);
-    expect(invoked).toEqual([{ channel: "inf:tool-activity:ran", args: [{ calls: [call] }] }]);
+    await sendDoorCall(link(["command-relay", TOOL_ACTIVITY_ELSEWHERE]) as never, call);
+    expect(invoked).toEqual([{ channel: "inf:tool-activity:ran", args: [{ call }] }]);
+  });
+
+  // The window's own program alone sends it: a page or a command never writes a call into the feed.
+  it("leaves the request to the window's program, never the command at either door", () => {
+    expect(commandReaches("inf:tool-activity:ran")).toBe(false);
+    expect(relayReaches("inf:tool-activity:ran")).toBe(false);
   });
 });
 
@@ -234,7 +235,7 @@ describe("the home", () => {
     setToolActivity(true);
     const { answerer, key } = requests();
     await expect(
-      answerer.answer("dev-mini", "inf:work:tool-activity", { task: "t-placed", calls: [typed] }),
+      answerer.answer("dev-mini", "inf:work:tool-activity", { task: "t-placed", call: typed }),
     ).resolves.toEqual({ ok: true });
     expect(recentToolActivity()).toMatchObject([
       {
@@ -251,21 +252,18 @@ describe("the home", () => {
     setToolActivity(true);
     const { tasks, answerer } = requests();
     await expect(
-      answerer.answer("dev-studio", "inf:work:tool-activity", { task: "t-placed", calls: [typed] }),
+      answerer.answer("dev-studio", "inf:work:tool-activity", { task: "t-placed", call: typed }),
     ).rejects.toThrow();
     tasks.close("t-placed", { status: "dropped", reason: "cancelled", actor: "captain" });
-    await answerer.answer("dev-mini", "inf:work:tool-activity", {
-      task: "t-placed",
-      calls: [typed],
-    });
+    await answerer.answer("dev-mini", "inf:work:tool-activity", { task: "t-placed", call: typed });
     expect(recentToolActivity().map((event) => event.computer)).toEqual(["Mac mini"]);
   });
 
   it("keeps nothing another computer sends while the switch is off", () => {
-    keepSentToolActivity([{ ...typed, caller: PERSON_CALLER }], "Window Mac");
+    keepSentToolActivity(typed, PERSON_CALLER, "Window Mac");
     setToolActivity(true);
     expect(recentToolActivity()).toEqual([]);
-    keepSentToolActivity([{ ...typed, caller: PERSON_CALLER }], "Window Mac");
+    keepSentToolActivity(typed, PERSON_CALLER, "Window Mac");
     expect(recentToolActivity()).toMatchObject([{ caller: PERSON_CALLER, computer: "Window Mac" }]);
   });
 });

@@ -19,7 +19,10 @@ import { createRequire } from "node:module";
 import {
   assertSatisfiesRequirement,
   ensureLocalSigningIdentity,
+  identityIsPresent,
   readDesignatedRequirement,
+  run,
+  securityBin,
   withLocalKeychainOnSearchList,
 } from "./local-codesign.mjs";
 
@@ -36,10 +39,11 @@ function resolveOsxSign() {
   return appBuilderLib("@electron/osx-sign");
 }
 
-export async function sign(configuration) {
-  const identity = ensureLocalSigningIdentity({
-    log: (message) => console.log(`  • ${message}`),
-  });
+/**
+ * Sign `configuration.app` inside-out with the identity `name` held by
+ * `keychain`. Shared by the local certificate and the fork's Apple-team one.
+ */
+export async function signWithIdentity(configuration, { name, keychain }) {
   const { signAsync } = resolveOsxSign();
   const inheritedOptionsForFile = configuration.optionsForFile;
 
@@ -49,10 +53,10 @@ export async function sign(configuration) {
   await withLocalKeychainOnSearchList(() =>
     signAsync({
       ...configuration,
-      identity: identity.name,
-      keychain: identity.paths.keychain,
-      // The certificate is untrusted on purpose; validating it would fail for
-      // the same reason electron-builder cannot discover it.
+      identity: name,
+      keychain,
+      // The local certificate is untrusted on purpose; validating it would
+      // fail for the same reason electron-builder cannot discover it.
       identityValidation: false,
       optionsForFile: (filePath) => ({
         ...(inheritedOptionsForFile ? inheritedOptionsForFile(filePath) : {}),
@@ -63,6 +67,18 @@ export async function sign(configuration) {
       }),
     }),
   );
+}
+
+/** True when `keychain` lists an identity called `name` (untrusted ones included, so never `-v`). */
+export function identityIsInKeychain(keychain, name) {
+  return identityIsPresent(run(securityBin(), ["find-identity", keychain]), name);
+}
+
+export async function sign(configuration) {
+  const identity = ensureLocalSigningIdentity({
+    log: (message) => console.log(`  • ${message}`),
+  });
+  await signWithIdentity(configuration, { name: identity.name, keychain: identity.paths.keychain });
 
   assertSatisfiesRequirement(configuration.app, identity.requirement);
   console.log(`  • local designated requirement: ${readDesignatedRequirement(configuration.app)}`);

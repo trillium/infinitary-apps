@@ -1,0 +1,25 @@
+# Fork builds are signed with the owner's Apple team certificate
+
+- Status: kept (compared with upstream main a5f3b9c006 and release v0.8.20 205dcebba)
+- Commits: the commit that adds scripts/team-codesign.mjs
+- Upstream change: none
+
+## What
+
+`electron-builder.fork.yml` signs with `scripts/sign-fork-mac.mjs`. Once `scripts/team-codesign.mjs install` has put an Apple-issued certificate of the fork owner's team in the dedicated signing keychain, a fork build is signed with it, so macOS files Keychain grants under `teamid:<team>`. Before that the hook signs with the local certificate as before. `verify-local-codesign.mjs --packaged` expects the team's requirement and `TeamIdentifier` once the certificate is installed.
+
+## Why
+
+A launcher signed by the local certificate is filed under its cdhash, which changed with Xcode 27.2, so Secrets on the fork's home Mac read as locked until someone approved the Keychain at that Mac.
+
+## Where it lives
+
+scripts/team-codesign.mjs, scripts/sign-fork-mac.mjs, scripts/sign-local-mac.mjs (signWithIdentity), scripts/local-codesign.mjs (four exports), scripts/verify-local-codesign.mjs, electron-builder.fork.yml, docs/local-code-signing.md, tests/team-codesign.test.ts, tests/fixtures/local-codesign/codesign.sh
+
+## Checked against upstream
+
+Upstream's release signing uses its own Developer ID team and no fork-owned team; it has no `team-codesign.mjs` or fork hook.
+
+## For the merge
+
+Keep. Through a conflict in sign-local-mac.mjs, keep upstream's body and re-export `signWithIdentity` as the fork's hook calls it.

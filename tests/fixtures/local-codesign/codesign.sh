@@ -69,6 +69,12 @@ if has --sign "$@"; then
   exit 0
 fi
 
+if has --verbose=2 "$@"; then
+  [ -n "$INFINITARY_FAKE_TEAM_ID" ] && printf 'TeamIdentifier=%s\n' "$INFINITARY_FAKE_TEAM_ID" >&2
+  [ -z "$INFINITARY_FAKE_TEAM_ID" ] && printf 'TeamIdentifier=not set\n' >&2
+  exit 0
+fi
+
 if has --verbose=4 "$@"; then
   printf 'Identifier=com.getinfinitary.infinitary.dev\nAuthority=Infinitary Local Dev\nCDHash=abc\n' >&2
   exit 0

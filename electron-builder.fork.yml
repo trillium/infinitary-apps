@@ -26,5 +26,8 @@ extraMetadata:
   infinitaryBuildFlavor: release
   infinitaryUpdates: "off"
 mac:
+  # Signs with the owner's Apple-team certificate once one is installed
+  # (scripts/team-codesign.mjs), the local certificate before.
+  sign: ./scripts/sign-fork-mac.mjs
   extendInfo:
     CFBundleDisplayName: Infinitary

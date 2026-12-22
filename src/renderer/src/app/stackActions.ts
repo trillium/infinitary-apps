@@ -813,7 +813,9 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         // forward and a past card returns to the thread's card.
         const there = s.cards.find((card) => card.id === cardId);
         if (there?.minimized && !changesOff(s.thisMac)) {
-          restoreCard(get, set, cardId, () => get().openCardFromConversation(cardId, keyboard, back));
+          restoreCard(get, set, cardId, () =>
+            get().openCardFromConversation(cardId, keyboard, back),
+          );
           return;
         }
         if (there && get().focusCard(cardId, pressesSoFar(), keyboard)) return;

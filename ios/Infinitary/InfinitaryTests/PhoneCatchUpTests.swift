@@ -87,16 +87,24 @@ import XCTest
         let shown = Shown(session)
         // INF-6817 piece 2: the panels' pages hear what they missed too, every update in order, handed over once the
         // replay is read rather than one call an update.
+        // The session shows the catch-up and hands the panels its replay in one step, so the screens' changes are counted
+        // at that call: a board update the computer sends after the replay is a live change of its own, and a loaded
+        // computer can send one for the away cards after `away-traffic` has answered.
         var panelCalls: [[PhonePanelPush]] = []
-        session.onPanelPush = { panelCalls.append($0) }
-        session.start()
-        try await until("the board and cards from while away") {
-            let ids = Set(session.board?.tasks.map(\.id) ?? [])
-            let shownCards = Set(session.cards.map(\.id))
-            return added.allSatisfy(ids.contains) && cards.allSatisfy(shownCards.contains)
+        var atCatchUp: (boards: Int, cards: Int, taskIDs: Set<String>, cardIDs: Set<String>)?
+        session.onPanelPush = { pushes in
+            if panelCalls.isEmpty {
+                atCatchUp = (shown.boards, shown.cards, Set(session.board?.tasks.map(\.id) ?? []), Set(session.cards.map(\.id)))
+            }
+            panelCalls.append(pushes)
         }
-        XCTAssertEqual(shown.boards, 1, "The catch-up of six board updates changed the shown board once")
-        XCTAssertEqual(shown.cards, 1, "The catch-up of two card lists changed the shown cards once")
+        session.start()
+        try await until("the catch-up") { atCatchUp != nil }
+        let caughtUp = try XCTUnwrap(atCatchUp)
+        XCTAssertEqual(caughtUp.boards, 1, "The catch-up of six board updates changed the shown board once")
+        XCTAssertEqual(caughtUp.cards, 1, "The catch-up of two card lists changed the shown cards once")
+        XCTAssertEqual(Set(added).subtracting(caughtUp.taskIDs), [], "The one board change showed every board update from while away")
+        XCTAssertEqual(Set(cards).subtracting(caughtUp.cardIDs), [], "The one card change showed both cards from while away")
         let replayed = try XCTUnwrap(panelCalls.first, "The panels heard the catch-up")
         let boardUpdates = replayed.filter { $0.channel == "inf:tasks:delta" }
             .flatMap { $0.payload["upserts"].list.compactMap { $0["id"].text } }

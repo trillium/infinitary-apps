@@ -10,7 +10,6 @@ import {
   type UseWhenVerdict,
   type WorkKind,
 } from "@shared/accountUseWhen";
-import { fableAllows, fableWindowSpent, isFableModel } from "@shared/fableAccount";
 import { CLAUDE_PROVIDER_ID, isOneActiveProvider } from "@shared/providers";
 import type { QuotaProviderView, QuotaSnapshotView } from "@shared/quota";
 import { compareRunOutRoom } from "@shared/quotaSignals";
@@ -23,6 +22,7 @@ import {
 } from "../quota/catalog";
 import type { DecisionStore } from "../storage/decisionStore";
 import { type AccountCandidate, isExhausted, selectAccount } from "./accountPolicy";
+import { type AccountLogins, fableAllowsOn, fableAllowsTaskOn, fableSpentOn } from "./fableAccount";
 import type { PlacedWorkData, PlacedWorkScores } from "./placedWork";
 import type { RecommendationTool } from "./recommendationTool";
 
@@ -71,14 +71,6 @@ export type AccountPool = {
    * reading still shows room.
    */
   heldSpent?(accountId: string): boolean;
-};
-
-/** What the Fable account rule reads of one computer's accounts (docs/use-when.md, "The Fable account"). */
-export type AccountLogins = {
-  /** The login the account is signed in as, comparable across computers (`loginKey`); undefined when unknown. */
-  signedInAs(accountId: string): string | undefined;
-  /** The models a spent allowance holds on the account now, by id (`ModelHoldBook.standing`). */
-  heldModelIds(accountId: string): readonly string[];
 };
 
 /**
@@ -565,26 +557,12 @@ export class AccountSelector {
     return this.ruleVerdict(accountId, this.whoFor(taskId, true)).ok;
   }
 
-  /**
-   * Whether the Fable account rule lets the account go on serving the
-   * model the task's newest routing named (`fableAllows`), so a running
-   * conversation lets go at its next turn once the Fable login moves.
-   */
+  /** Whether the Fable account rule lets the account go on serving the task's routed model (`fableAllowsTaskOn`). */
   fableAllowsTask(accountId: string, taskId: string): boolean {
-    const latest = this.options.decisions.latestRouting(taskId);
-    if (!latest?.provider || !latest.model) return true;
-    return this.fableAllows(accountId, latest.provider, latest.model);
+    return fableAllowsTaskOn(this.options, accountId, taskId);
   }
 
-  /**
-   * Whether the Fable account rule lets the account serve `model` of
-   * `piProviderId` (docs/use-when.md, "The Fable account"): while a login
-   * holds Fable, a Claude model of Fable runs only on accounts signed in as
-   * it, and every other Claude model only on the others, or on it too once
-   * its own Fable allowance is spent. Any other provider, a pick that names
-   * no model, and the first mate's own work, which is the captain's pick,
-   * are never read.
-   */
+  /** Whether the Fable account rule lets the account serve `model` of `piProviderId` (`fableAllowsOn`). */
   fableAllows(
     accountId: string,
     piProviderId: string,
@@ -592,28 +570,7 @@ export class AccountSelector {
     who: Who = { kind: "crew" },
     readings?: readonly QuotaProviderView[],
   ): boolean {
-    if (model === undefined || piProviderId !== CLAUDE_PROVIDER_ID || who.kind === "firstmate")
-      return true;
-    const holder = this.options.fable?.();
-    if (!holder) return true;
-    const login = this.options.logins?.signedInAs(accountId);
-    // Only the holder's own Fable allowance is read, and only for a model that is not Fable.
-    const spent = login === holder && !isFableModel(model) && this.fableSpent(accountId, readings);
-    return fableAllows(holder, login, model, spent);
-  }
-
-  /**
-   * Whether the account's own Fable allowance is spent: a spent allowance
-   * holds a Fable model on it, or its reading's own Fable window is spent
-   * with its reset still ahead.
-   */
-  private fableSpent(accountId: string, readings?: readonly QuotaProviderView[]): boolean {
-    if (this.options.logins?.heldModelIds(accountId).some(isFableModel)) return true;
-    const quotaId = allowanceRowProviderOf(CLAUDE_PROVIDER_ID);
-    const row = (readings ?? this.options.quota.latest()?.providers)?.find(
-      (reading) => reading.accountId === accountId && reading.provider === quotaId,
-    );
-    return row !== undefined && fableWindowSpent(row.windows, this.options.now?.() ?? Date.now());
+    return fableAllowsOn(this.options, accountId, piProviderId, model, who.kind, readings);
   }
 
   /**
@@ -647,7 +604,7 @@ export class AccountSelector {
             .filter((row) => row.accountId === account.id)
             .map((row) => [row.provider, spentScopes(row, now)]),
           this.options.logins?.signedInAs(account.id) ?? null,
-          account.providerId === CLAUDE_PROVIDER_ID ? this.fableSpent(account.id) : null,
+          account.providerId === CLAUDE_PROVIDER_ID ? fableSpentOn(this.options, account.id) : null,
         ]),
       this.options.accountModels?.() ?? null,
       this.options.fable?.() ?? null,

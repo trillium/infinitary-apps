@@ -32,7 +32,7 @@ import { isBridgedAppTool } from "../axi/appToolRegistry";
 import { appToolWordsFor, splitAppCommands } from "../axi/appToolSwitch";
 import { withAppToolWords } from "../axi/appToolWords";
 import { heldCommandTool } from "../axi/crewCommandTool";
-import { clientCopyAskedOfHome } from "../clientCopy/export";
+import { clientCopyGranted } from "../clientCopy/export";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { revisionFor } from "../connection/projectFileCompatibility";
 import {
@@ -50,7 +50,7 @@ import {
   keptWrites,
 } from "../integrations";
 import type { JobExit } from "../jobs/jobManager";
-import { checkOpenCodeSave, OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
+import { checkOpenCodeSave, homeTakesOpenCode } from "../opencode/placedContract";
 import {
   crewmateBuild,
   crewmateContractStamp,
@@ -100,7 +100,6 @@ import { messageOf, type OutboxTask, SessionHostOutbox } from "./sessionHostOutb
 import { recordName, rewriteSessionRecords } from "./sessionRecordFiles";
 import { refuseSessionOpen, refuseSessionPrompt } from "./sessionRefusals";
 import {
-  clientCopyCommand,
   filesCommand,
   integrationsCommand,
   secretsCommand,
@@ -287,7 +286,7 @@ export class SessionHost {
       live: () => this.live,
       updateHolding: () => this.updates.holding,
       homeTakesAntigravity: () => this.homeTakesAntigravity(),
-      homeTakesOpenCode: () => this.homeTakesOpenCode(),
+      homeTakesOpenCode: () => homeTakesOpenCode(this.options.homeChanges?.()),
     });
     this.stopHearingOutboxes = options.tasks.listenToOutboxes({
       synced: (task, through) => {
@@ -486,7 +485,7 @@ export class SessionHost {
     if (channel === "inf:session:roster") return this.roster() as WorkOrderResponse<C>;
     if (channel === WORK_SAVE_ORDER) {
       if (!this.homeTakesAntigravity()) checkAntigravitySave(this.held.values());
-      if (!this.homeTakesOpenCode()) checkOpenCodeSave(this.held.values());
+      if (!homeTakesOpenCode(this.options.homeChanges?.())) checkOpenCodeSave(this.held.values());
       for (const held of this.held.values()) held.endPending?.();
       return this.updates.saveForUpdate() as Promise<WorkOrderResponse<C>>;
     }
@@ -701,10 +700,6 @@ export class SessionHost {
     return listsChange(this.options.homeChanges?.(), ANTIGRAVITY_ON_COMPUTERS);
   }
 
-  private homeTakesOpenCode(): boolean {
-    return listsChange(this.options.homeChanges?.(), OPENCODE_FREE_MODELS_CHANGE);
-  }
-
   private roster(): WorkOrderResponse<"inf:session:roster"> {
     const open = [...this.held.values()].filter((held) => held.session).map((held) => held.task);
     const copies = this.options.copies;
@@ -727,7 +722,7 @@ export class SessionHost {
         const state =
           held.session &&
           (held.backend !== "antigravity" || this.homeTakesAntigravity()) &&
-          (held.backend !== "opencode" || this.homeTakesOpenCode())
+          (held.backend !== "opencode" || homeTakesOpenCode(this.options.homeChanges?.()))
             ? this.stateOf(held)
             : undefined;
         const account = held.account ?? held.state.account;
@@ -773,10 +768,8 @@ export class SessionHost {
       if (reattach) return undefined;
       throw new Error(m.commandHomeUpdate());
     }
-    if (
-      (spec.binding.backend === "opencode" || held.backend === "opencode") &&
-      !this.homeTakesOpenCode()
-    ) {
+    const opencode = [spec.binding.backend, held.backend].includes("opencode");
+    if (opencode && !homeTakesOpenCode(this.options.homeChanges?.())) {
       if (reattach) return undefined;
       throw new Error(m.commandHomeUpdate());
     }
@@ -879,9 +872,7 @@ export class SessionHost {
                 ? { integrations: integrationsCommand(this.asks(held), this.options.homeChanges) }
                 : {}),
               ...(spec.files ? { files: filesCommand(this.asks(held)) } : {}),
-              ...(spec.clientCopy
-                ? { clientCopy: clientCopyAskedOfHome(clientCopyCommand(this.asks(held))) }
-                : {}),
+              ...(spec.clientCopy ? { clientCopy: clientCopyGranted(this.asks(held)) } : {}),
               ...(spec.secrets ? { secretsCatalog: secretsCommand(this.asks(held)) } : {}),
               // Its uses, decided by the home and run here (docs/secrets.md, "On a computer that runs work").
               ...(spec.secrets && spec.secretUses && this.options.secretRunsDir

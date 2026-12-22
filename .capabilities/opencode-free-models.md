@@ -23,3 +23,5 @@ Upstream has no OpenCode free-models backend and no `opencode` session backend. 
 ## For the merge
 
 Keep. No saved-data migration: an ordinary account row and a named contract change. See docs/saved-data-compatibility.md, "OpenCode's free models".
+
+Whether the first mate's computer takes OpenCode is `homeTakesOpenCode` in src/core/opencode/placedContract.ts, which src/core/helper/sessionHost.ts calls: upstream's size check refuses a change that grows a code file past 1,800 lines, and sessionHost.ts reached it after the merge of upstream's v0.8.20.

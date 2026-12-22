@@ -47,3 +47,5 @@ f0b45730f clashes twice in src/core/connection/cardCompatibility.ts: keep the fo
 202e491df clashes in none of window run's own lines. Apart from generated files, its clashes are in the update and devices code, with their tests, docs and words; phone-presses-update-it.md says how to resolve the ones that meet that change. It also leaves src/core/core.settingsParity.test.ts asking `window run` for `updates.now`, which is then no command: ask for another command that changes state, such as `updates.later`.
 
 Upstream's home-only ledger, scripts/home-only-ledger.ts (in v0.8.20), counts each core request only the first mate's own window may ask. `inf:window:run` and `inf:window:commands` are the fork's and sit there as `tool`: the command door and a connected program ask them, never a captain control in Settings. Keep both rows when upstream edits the ledger, and remove them only if the window commands open to every controlling window.
+
+The `window` command's code lives in src/core/axi/windowProgramCommands.ts with the connector's `program` command (axi-connector.md); captainCommands.ts keeps the command's entry, which runs it.

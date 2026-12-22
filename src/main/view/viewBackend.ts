@@ -237,11 +237,9 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
 ]);
 
 /** The requests of the Cursorless hats row. */
-const HATS_CHANNELS: ReadonlySet<string> = new Set([
-  "inf:settings:hats:get",
-  "inf:settings:hats:set",
-]);
-
+const HATS_CHANNELS: ReadonlySet<string> = new Set(
+  ["get", "set"].map((verb) => `inf:settings:hats:${verb}`),
+);
 // The Cheatsheet panel switch beside the hats row (`cursorless-cheatsheet-switch.md`).
 const CHEATSHEET_CHANNELS: ReadonlySet<string> = new Set(
   ["get", "set"].map((verb) => `inf:settings:cursorless-cheatsheet:${verb}`),

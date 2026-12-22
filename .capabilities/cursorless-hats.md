@@ -28,3 +28,5 @@ Keep. Upstream v0.8.18 asks every Settings row for a place, so the six Cursorles
 Hats also sit over the words inside a card's frame through the frame bridge's `hats-*` messages, a hat's line is a paragraph, bullet or table row, and chuck and change work in Annotate's note box and in a card's text boxes, never in a secret box; Talon commands act on a card's words the same way through the page's bridge, including caret placement and flash.
 
 Upstream's message box scrolls its caret into view after an edit of its own (src/renderer/src/design/core/composerCaret.ts), so the stand-in field in src/renderer/src/hats/hatActions.test.ts has an `ownerDocument`.
+
+`HATS_CHANNELS` in src/main/view/viewBackend.ts is built from its two verbs, as the cheatsheet's channels beside it are, to keep that upstream file at 1,800 lines after the merge of upstream's v0.8.20.

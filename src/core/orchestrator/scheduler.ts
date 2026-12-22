@@ -28,7 +28,7 @@ import { localTimeZone } from "./calendar";
 import { fileRuleRefusal } from "./fileRules";
 import { HEARTBEAT_LINE, HEARTBEAT_MINUTES, type HeartbeatBeat } from "./heartbeat";
 import { checkNotesPage } from "./notesChecks";
-import { PACE_RUNS_READ, PACED_RULE_REFUSAL, pacedChange, pacedWords } from "./quietPace";
+import { pacedChangeOf, pacedOnSave, pacedWords } from "./quietPace";
 import {
   letsUnderUseOn,
   looksAt,
@@ -295,11 +295,7 @@ export type RuleChanges = {
    * undefined keeps them. They change no revision: a run waiting keeps going.
    */
   standingStarts?: AutomationStandingStarts;
-  /**
-   * Whether the rule paces itself (docs/automation.md, "A paced rule"),
-   * only for an every-N-minutes rule; undefined keeps what it had. It
-   * changes no revision: a run waiting keeps going.
-   */
+  /** Whether an every-N-minutes rule paces itself (`pacedOnSave`); it changes no revision. */
   paced?: boolean;
 };
 
@@ -998,15 +994,9 @@ export class Scheduler {
     this.retire();
   }
 
-  /**
-   * A paced rule's interval once one of its runs settled (docs/automation.md,
-   * "A paced rule"; `pacedChange`): saved as an edited interval, with one
-   * Activity line; an interval already right changes nothing.
-   */
+  /** A paced rule's new interval once one of its runs settled (`pacedChange`). */
   pace(id: string, now = this.now()): ScheduleRecord | undefined {
-    const record = this.options.store.get(id);
-    const runs = record?.paced ? this.options.store.runs(id, PACE_RUNS_READ) : [];
-    const change = record && pacedChange(record, runs, now, label(record));
+    const change = pacedChangeOf(this.options.store, id, now, label);
     if (!change) return undefined;
     this.recall(id, "edited");
     this.options.store.save(change.next);
@@ -1217,11 +1207,7 @@ export class Scheduler {
       this.checkEvent(spec, project);
     const prompt = (changes.prompt ?? record.prompt).trim();
     validate(spec, prompt, now);
-    // Pacing follows an every-N-minutes rule saved in the app; a rule moved
-    // off that schedule stops pacing.
-    const paced =
-      spec.kind === "every" && !record.source && (changes.paced ?? record.paced === true);
-    if (changes.paced === true && !paced) throw new Error(PACED_RULE_REFUSAL);
+    const { paced, repaced } = pacedOnSave(spec, record, changes.paced);
     const name = changes.name === undefined ? record.name : changes.name.trim() || undefined;
     const projectId =
       changes.projectId === undefined ? record.projectId : changes.projectId || undefined;
@@ -1272,9 +1258,7 @@ export class Scheduler {
     };
     const recalled = edited ? this.recall(id, "edited") : 0;
     this.options.store.save(next);
-    const repaced = paced !== (record.paced === true);
     if (repaced) this.options.store.setPaced(id, paced);
-    // A save that only turns pacing on or off says that alone.
     this.announce(
       repaced && !edited && state === record.state
         ? pacedWords(label(next), paced)

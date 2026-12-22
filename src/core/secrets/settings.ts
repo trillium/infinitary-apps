@@ -110,12 +110,7 @@ import {
 } from "./requests";
 import { SecretsRecovery } from "./settingsRecovery";
 import { identitiesOf, savedIdentities, withUse } from "./settingsUseView";
-import {
-  OPENING_STORAGE,
-  type SecretsStorage,
-  STORAGE_OPENING_MS,
-  storageOf,
-} from "./storageState";
+import { type SecretsStorage, storageNow, withinOpening } from "./storageState";
 import { cardGroupOf, UseCards } from "./useCards";
 
 /** Why a use card leaves when its last row stopped waiting, as a window reads it. */
@@ -468,70 +463,34 @@ export class SecretsSettings {
     }
   }
 
-  /**
-   * The owner as `ready` gives it, or `opening` once the store has taken
-   * `STORAGE_OPENING_MS` to open, so a command answers before its minute
-   * ends and nothing it began waits on a store that has not opened.
-   */
-  async readyWithin(initialize = false): Promise<Owner | undefined | "opening"> {
+  /** The owner as `ready` gives it, or `opening` once an opening runs long (`withinOpening`). */
+  readyWithin(initialize = false): Promise<Owner | undefined | "opening"> {
     const work = this.ready(initialize);
-    // A late rejection of an abandoned wait is not the command's to report.
-    work.catch(() => undefined);
-    if (!this.opening) return work;
-    const left = Math.max(0, this.openingSince + STORAGE_OPENING_MS - Date.now());
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const late = new Promise<"opening">((resolve) => {
-      timer = setTimeout(() => resolve("opening"), left);
-    });
-    try {
-      return await Promise.race([work, late]);
-    } finally {
-      clearTimeout(timer);
-    }
+    return this.opening ? withinOpening(work, this.openingSince) : work;
   }
 
-  /**
-   * As `readyWithin`, after letting go of an owner that opened without its
-   * key, so a store unlocked since reads as open: a bring's press and start
-   * use it.
-   */
+  /** As `readyWithin`, after letting go of an owner that opened without its key: a bring uses it. */
   readyFresh(initialize = false): Promise<Owner | undefined | "opening"> {
     if (this.owner && this.owner.protected.availability !== "available") this.owner = undefined;
     return this.readyWithin(initialize);
   }
 
-  /**
-   * Unlock through the system's own prompt, as Settings' Unlock does, and let
-   * go of an owner that opened without its key so the next read opens it
-   * again; whether it unlocked. A bring's card presses it.
-   */
+  /** Unlock through the system's prompt, as Settings' Unlock does, letting go of a locked owner. */
   async unlockStorage(): Promise<boolean> {
     const unlocked = this.options.unlock ? await this.options.unlock() : true;
     if (this.owner && this.owner.protected.availability !== "available") this.owner = undefined;
     return unlocked;
   }
 
-  /**
-   * Where storage stands for a task's command: the typed state and, when it
-   * is not open, the words naming what repairs it. A store that opened
-   * locked or unreadable is opened again first, so an unlock done in the
-   * system's own prompt shows without a restart; none where Secrets is not
-   * offered.
-   */
+  /** Where storage stands for a task's command (`storageNow`); none where Secrets is not offered. */
   async storage(): Promise<SecretsStorage | undefined> {
     if (!this.options.open) return undefined;
-    const first = await this.readyWithin().catch(() => "unreadable" as const);
-    if (first === "opening") return OPENING_STORAGE;
-    if (first === "unreadable") return storageOf("unavailable");
-    if (!first) return undefined;
-    let owner = first;
-    if (owner.protected.availability !== "available") {
-      this.owner = undefined;
-      const again = await this.readyWithin().catch(() => undefined);
-      if (again === "opening") return OPENING_STORAGE;
-      if (again) owner = again;
-    }
-    return storageOf(await owner.protected.status().catch(() => "unavailable" as const));
+    return storageNow(
+      () => this.readyWithin(),
+      () => {
+        this.owner = undefined;
+      },
+    );
   }
 
   private receiptChanged(receipt: UseReceipt): void {

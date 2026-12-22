@@ -2,6 +2,7 @@ import { z } from "zod";
 import { HERE } from "./deviceNames.ts";
 import { formatList, formatNumber } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
+import { unreadableAskWords } from "./secretAskUnreadable.ts";
 import { secretUseFailureSchema } from "./secretUseFailure.ts";
 
 export const secretRefSchema = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/);
@@ -1763,17 +1764,7 @@ export const SECRET_ASK_CARD_WORDS = {
           how: m.secretsAskNoStoreHow(),
           button: m.secretsAskCheckAgain(),
         },
-  /**
-   * The warning and button while the store cannot read its key (the system
-   * secret store failed, or no keyring answers): the card offers no Save,
-   * and Check again reads it once more after the repair. `still` after a
-   * press that left it unreadable.
-   */
-  unreadable: (still: boolean) => ({
-    title: still ? m.secretsAskStillUnreadableTitle() : m.secretsAskUnreadableTitle(),
-    how: m.secretsAskUnreadableHow(),
-    button: m.secretsAskCheckAgain(),
-  }),
+  unreadable: unreadableAskWords,
   /**
    * The card's notice in place of Unlock or Set up keyring where the first
    * mate's computer has no screen for the store's prompt.

@@ -1,7 +1,6 @@
 import { type HoldOverride, type OverridableHold, overridePasses } from "@shared/holds";
 import type { CommittedPlacement } from "@shared/placement";
 import type { WorkShape } from "@shared/routingPolicy";
-import { storedKeyOfNamed } from "@shared/taskKeys";
 import type { SpawnIntent } from "../orchestrator/intentBrief";
 import type {
   PartCounts,
@@ -23,7 +22,7 @@ import { ChangeStore } from "./changeStore";
 import type { AppDatabase } from "./db";
 import { indexedBy } from "./indexReadiness";
 import { KeptTaskRecords } from "./keptTaskRecords";
-import { projectNamePartsIn } from "./projectKeyNames";
+import { storedKeyNamedIn } from "./projectKeyNames";
 import { prepared } from "./statements";
 import {
   deliverySaveMoves,
@@ -961,14 +960,12 @@ export class TaskStore {
 
   /**
    * A card's walk resolves every reference saved by key here, on each snapshot
-   * (INF-4464). A stored key (any case) always wins; failing that, a
-   * project's name and the number, `lighthouse-4`, name the same task as
-   * `LIGH-4` does (the Task keys setting), with a hyphen, an en dash or spaces.
+   * (INF-4464): a stored key wins, then a project's name and number (`storedKeyNamedIn`).
    */
   byKey(key: string): TaskRecord | undefined {
     const exact = this.byStoredKey(key);
     if (exact) return exact;
-    const stored = storedKeyOfNamed(key, projectNamePartsIn(this.db));
+    const stored = storedKeyNamedIn(this.db, key);
     return stored === null ? undefined : this.byStoredKey(stored);
   }
 
@@ -1105,12 +1102,10 @@ export class TaskStore {
    * on (`blocks`, `replaced-by`), its basis and the attempt it retries
    * (`retry-of`, read only on a task with a shape, as its record reads
    * them) and the attempts its `escalated` rows name. A reference names a
-   * task by id or, failing that, by stored key, as `get` then an exact key read
+   * task by id or, failing that, by stored key, as `get` then `byStoredKey`
    * resolve it: trimmed of what JavaScript's `trim` takes and upper-cased for
-   * the key. A reference is recorded as the resolved task's key or id
-   * (`keyOrId`), or as its id where a new task's shape names it by id, never
-   * as a project's name written before a number, which this statement does
-   * not read.
+   * the key. A reference is recorded as a key or id (`keyOrId`), never as a
+   * project's name before a number, which this statement does not read.
    */
   heldByLiveWork(): Set<string> {
     const named = (ref: string) =>

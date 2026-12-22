@@ -55,6 +55,7 @@ import {
   catalogLines,
   createCatalogDispatch,
 } from "./dispatcher/catalogDispatch";
+import { connectorHandlers } from "./dispatcher/connectorHandlers";
 import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
 import { homeSelfHandlers } from "./dispatcher/homeSelfHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
@@ -1374,26 +1375,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     ...homeMoveHandlers(options.homeMove, () => refusalUnless(policyNow(), ["work-computers"])),
     ...standbyHandlers(options.standbys, () => refusalUnless(policyNow(), ["work-computers"])),
     ...integrationHandlers(services, options.signInReturns, say),
-    "inf:connector:pause": (name, paused) => {
-      services.connector.pause(name, paused);
-      return services.integrations.changed();
-    },
-    "inf:connector:allowed": (name, tick) => {
-      services.connector.tick(name, tick);
-      return services.integrations.changed();
-    },
-    "inf:connector:remove": (name) => {
-      services.connector.remove(name);
-      return services.integrations.changed();
-    },
-    "inf:connector:zoom:get": () => ({ on: services.connector.store.zoomOn() }),
-    "inf:connector:zoom:set": (on) => {
-      services.connector.store.setZoomOn(on);
-      return { on: services.connector.store.zoomOn() };
-    },
-    "inf:connector:answer-link": async (name, how, base) => ({
-      address: await services.connector.answers.link(name, how, base),
-    }),
+    ...connectorHandlers(services),
 
     "inf:log-links:list": () => services.logs.links.view(host.webViewPage?.() ?? null),
     "inf:log-links:change": (change) =>

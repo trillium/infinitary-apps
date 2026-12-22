@@ -1,6 +1,11 @@
 import * as m from "@shared/i18n/messages.generated";
 import { type Said, said, saidLine } from "@shared/i18n/said";
-import type { RecordedRun, ScheduleRecord } from "../storage/scheduleStore";
+import type {
+  RecordedRun,
+  ScheduleRecord,
+  ScheduleSpec,
+  ScheduleStore,
+} from "../storage/scheduleStore";
 import { computeNextFire } from "./scheduleTimes";
 
 /**
@@ -71,7 +76,25 @@ export function pacedMinutes(streak: number): number {
 export const PACED_RULE_REFUSAL =
   "Only an automation that runs every N minutes, saved in the app, paces itself: give it an every-N-minutes spec, or leave paced out.";
 
-/** The Activity line a save that turns pacing on or off leaves, naming the rule by its label. */
+/**
+ * Whether a saved rule paces itself, `asked` undefined keeping what it had, and whether that
+ * differs from before: pacing follows an every-N-minutes rule saved in the app, so a rule moved
+ * off that schedule stops pacing, and asking to pace any other rule is refused.
+ */
+export function pacedOnSave(
+  spec: ScheduleSpec,
+  record: Pick<ScheduleRecord, "paced" | "source">,
+  asked: boolean | undefined,
+): { paced: boolean; repaced: boolean } {
+  const paced = spec.kind === "every" && !record.source && (asked ?? record.paced === true);
+  if (asked === true && !paced) throw new Error(PACED_RULE_REFUSAL);
+  return { paced, repaced: paced !== (record.paced === true) };
+}
+
+/**
+ * The Activity line a save that turns pacing on or off leaves, naming the rule by its label: a
+ * save that changes only that says it alone.
+ */
 export function pacedWords(rule: string, on: boolean): string {
   return on ? m.automationPacedOn({ rule }) : m.automationPacedOff({ rule });
 }
@@ -108,4 +131,16 @@ export function pacedChange(
         : said("automationPaceChanged", { count: streak, ...minutes, rule }),
     ),
   };
+}
+
+/** `pacedChange` for the rule saved as `id`, reading as many of its runs as a streak needs. */
+export function pacedChangeOf(
+  store: Pick<ScheduleStore, "get" | "runs">,
+  id: string,
+  now: number,
+  labelOf: (record: ScheduleRecord) => string,
+): PaceChange | undefined {
+  const record = store.get(id);
+  const runs = record?.paced ? store.runs(id, PACE_RUNS_READ) : [];
+  return record && pacedChange(record, runs, now, labelOf(record));
 }

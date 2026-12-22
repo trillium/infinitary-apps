@@ -365,6 +365,32 @@ describe("answering an ask with a dropped file", () => {
     expect(await readdir(folder)).toEqual([]);
   });
 
+  it("reads a file dropped while the key could not be read once Check again finds storage open", async () => {
+    const f = fixture();
+    await f.settings.put({
+      ref: "webhook",
+      label: "Webhook secret",
+      value: "whsec_invented",
+      expectedVersion: 0,
+      expectedRevision: null,
+      environment: "",
+    });
+    f.custody.state = "unavailable";
+    await f.settings.askToKeep("task-a", {
+      id: "cred",
+      reason: "Charge cards",
+      secrets: [SECRETS[0] as (typeof SECRETS)[0]],
+    });
+    const folder = await folderOf(f.dropRoot);
+    await writeFile(join(folder, "creds.env"), `STRIPE_KEY=${TOKEN}\n`);
+    await new Promise((done) => setTimeout(done, 800));
+    expect(await readdir(folder)).toEqual(["creds.env"]);
+    f.custody.state = "open";
+    await f.press(SECRET_ASK_CARD_WORDS.unreadable(false).button);
+    await wait(() => f.keepOf().fields.some((field) => field.filled));
+    expect(await readdir(folder)).toEqual([]);
+  });
+
   it("scans the folder once when an ask opens and reads a file left there while the app was closed", async () => {
     const f = fixture();
     const folder = join(

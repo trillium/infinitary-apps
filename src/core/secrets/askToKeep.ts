@@ -28,14 +28,12 @@ import {
   type WaitingSecretAsk,
 } from "./asks";
 import { askTemplate } from "./askTemplate";
-import { namedSecrets } from "./authority";
 import { SECRET_ASK_WORDS } from "./commandWords";
 import type { CustodySetup } from "./custody";
 import { canonical, sha256 } from "./custody";
 import { dropValues, readDropFile } from "./dropRead";
 import { fromAnotherWindow } from "./fromAWindow";
 import type { ProtectedSecrets } from "./protected";
-import { newReference } from "./references";
 import { SecretDrops } from "./secretDrops";
 import { OPENING_STORAGE, storageOf } from "./storageState";
 
@@ -376,8 +374,8 @@ export class SecretAsks {
             : await standing(await this.host.ready().catch(() => undefined));
           const current = this.asks.get(ask.key);
           if (!current) return;
-          // Files that waited for storage to open are read now.
-          if (unlocked) void this.drops?.rescan(ask.key);
+          // Files that waited for storage to open are read now, whichever press opened it.
+          if (!now) void this.drops?.rescan(ask.key);
           // The same reading after the press is said as still so; a new one as itself.
           const still =
             now === "locked" && locked
@@ -426,10 +424,6 @@ export class SecretAsks {
       notice = words[trouble as "recovery" | "unavailable" | "stale"];
     if (noScreen) notice = words.noScreen(this.host.options.homeName?.() ?? HOME.The);
     else if (this.dropNotes.has(ask.key)) notice = this.dropNotes.get(ask.key);
-    if (this.drops && !setup) {
-      await this.drops.open(ask.key).catch(() => undefined);
-      if (this.raises.get(ask.key) !== raise || !this.asks.get(ask.key)) return;
-    }
     const taskTitle = ask.task ? (this.host.options.taskTitle?.(ask.task) ?? null) : null;
     // Whoever asked answers a reply under the card, and its head names them:
     // a crewmate's ask heads with its task, the first mate's with the first mate.
@@ -480,6 +474,11 @@ export class SecretAsks {
           : []),
       ],
     });
+    // After the card, so a restart's raises never wait on the folder; an ask that ended meanwhile leaves none behind.
+    if (this.drops && !setup) {
+      await this.drops.open(ask.key).catch(() => undefined);
+      if (!this.asks.get(ask.key)) void this.drops.close(ask.key);
+    }
   }
 
   /** The ask ended: its passes stop working, its card goes, and its asker hears once. */

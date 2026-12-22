@@ -8,8 +8,6 @@ source:
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
     "2d0a0e30b49fc07e"
-  "#answer-a-crewmates-ask-with-a-file":
-    "f8bb221b0db9e04b"
   "#copy-a-value":
     "1cc54d3483dc7550"
   "#allow-a-use":
@@ -94,14 +92,6 @@ Tipp oder füg jeden Wert in das verborgene Feld ein, das Infinitary auf der Kar
 Das Crewmitglied bekommt den Namen des Geheimnisses, nie seinen Wert, und jede Nutzung fragt trotzdem bei dir nach.
 
 Gib ein Geheimnis nur in ein Feld ein, das Infinitary zeichnet, nie in das Antwortfeld einer Karte oder in dein Nachrichtenfeld.
-
-### Die Anfrage eines Crewmitglieds mit einer Datei beantworten {#answer-a-crewmates-ask-with-a-file}
-
-Statt einen Wert einzutippen, kannst du dieselbe Karte mit einer Zugangsdaten-Datei beantworten.
-Die Karte hat dann einen Ablagebereich, **Datei wählen** und, auf dem Computer, auf dem dein Erster Maat lebt, **Ablageordner zeigen**.
-**Vorlage sichern** gibt dir eine Datei mit dem Namen jedes Geheimnisses und dem, was es dürfen muss, ohne Werte, zum Ausfüllen.
-Lege deine Zugangsdaten-Datei auf der Karte oder im Ordner ab: Infinitary liest sie, entfernt sie und füllt die Karte, und du wählst **Geheimnis speichern**, um sie zu behalten.
-Das Crewmitglied liest weder die Datei noch den Ordner.
 
 ## Einen Wert kopieren {#copy-a-value}
 

@@ -17,6 +17,8 @@ import { partialName } from "./dropRead";
  */
 export class SecretDrops {
   private readonly watchers = new Map<string, FSWatcher>();
+  /** One opening per ask: two overlapping opens would each make a watcher, and the first would never close. */
+  private readonly opening = new Map<string, Promise<string>>();
   private excluded = false;
   /**
    * Files already handed over, by name with size and time, so one landing seen
@@ -35,9 +37,18 @@ export class SecretDrops {
   }
 
   /** Makes the folder and starts watching it; scans what is already there once. */
-  async open(ask: string): Promise<string> {
+  open(ask: string): Promise<string> {
+    if (this.watchers.has(ask)) return Promise.resolve(this.folder(ask));
+    let opening = this.opening.get(ask);
+    if (!opening) {
+      opening = this.makeOpen(ask).finally(() => this.opening.delete(ask));
+      this.opening.set(ask, opening);
+    }
+    return opening;
+  }
+
+  private async makeOpen(ask: string): Promise<string> {
     const dir = this.folder(ask);
-    if (this.watchers.has(ask)) return dir;
     await mkdir(this.root, { recursive: true, mode: 0o700 });
     await chmod(this.root, 0o700);
     await mkdir(dir, { recursive: true, mode: 0o700 });

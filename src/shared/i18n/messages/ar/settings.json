@@ -2678,7 +2678,6 @@
   "settingsSecretsHistoryExported": "صُدِّر السجل.",
   "settingsSecretsKeptDecisionModels": "يحتفظ Infinitary بهذا المفتاح لنموذج قرارات شغّلته ويرسله دون أن يسألك: تشغيل النموذج بمفتاحه كان موافقتك. استبدله أو أزله في الإعدادات ← الذكاء.",
   "settingsSecretsKeptForProgram": "يحتفظ Infinitary بهذا لخادم أضفته في التكاملات ويعطيه للخادم في كل مرة يبدأ فيها دون أن يسألك: إضافته مع الخادم كانت موافقتك. أزل الخادم هناك لنسيانه.",
-  "settingsSecretsKeptFromDroppedFile": "تم الحفظ من ملف مُفلَت: {file}",
   "settingsSecretsKeptLeftOver": "لم يعد أي اتصال تقارير يستخدم هذه الترويسة، فلن تفقد شيئًا إن نسيتها.",
   "settingsSecretsKeptLiveVoice": "يحتفظ Infinitary بهذا المفتاح لنماذج الصوت المباشر من Gemini ويرسله دون أن يسألك: إضافته في الإعدادات ← الذكاء كانت موافقتك. استبدله أو أزله هناك.",
   "settingsSecretsKeptSignIn": "يحتفظ Infinitary بهذا لتسجيل دخول أجريته في التكاملات ويستخدمه دون أن يسألك: تسجيل الدخول كان موافقتك. سجّل الخروج هناك لإزالته.",

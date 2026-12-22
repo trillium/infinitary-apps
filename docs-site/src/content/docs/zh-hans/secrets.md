@@ -8,8 +8,6 @@ source:
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
     "2d0a0e30b49fc07e"
-  "#answer-a-crewmates-ask-with-a-file":
-    "f8bb221b0db9e04b"
   "#copy-a-value":
     "1cc54d3483dc7550"
   "#allow-a-use":
@@ -94,14 +92,6 @@ description: 保存船员需要的密码和密钥，在卡片上逐次允许每�
 船员拿到的是机密的名称，绝不是它的值，而且每次使用仍会询问你。
 
 只在 Infinitary 绘制的字段中输入机密，绝不要输入到卡片的回复字段或你的消息框中。
-
-### 用文件回答船员的请求 {#answer-a-crewmates-ask-with-a-file}
-
-你可以不输入值，而是用凭据文件回答同一张卡片。
-此时卡片上有投放区域、**选择文件**，在大副所在的电脑上还有**显示投放文件夹**。
-**保存模板**会给你一个文件，其中有每个机密的名称和它需要的权限，没有任何值，供你填写。
-把凭据文件拖到卡片上或放进该文件夹：Infinitary 会读取、删除它并填好卡片，然后你选择**保存机密**来保存。
-船员不会读取该文件或文件夹。
 
 ## 复制一个值 {#copy-a-value}
 

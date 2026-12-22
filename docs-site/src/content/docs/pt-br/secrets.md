@@ -8,8 +8,6 @@ source:
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
     "2d0a0e30b49fc07e"
-  "#answer-a-crewmates-ask-with-a-file":
-    "f8bb221b0db9e04b"
   "#copy-a-value":
     "1cc54d3483dc7550"
   "#allow-a-use":
@@ -94,14 +92,6 @@ Digite ou cole cada valor no campo oculto que o Infinitary desenha no cartão e 
 O tripulante recebe o nome do segredo, nunca o valor, e cada uso continua pedindo sua permissão.
 
 Digite um segredo só em um campo que o Infinitary desenha, nunca no campo de resposta de um cartão nem na sua caixa de mensagem.
-
-### Responder ao pedido de um tripulante com um arquivo {#answer-a-crewmates-ask-with-a-file}
-
-Em vez de digitar um valor, você pode responder ao mesmo cartão com um arquivo de credenciais.
-O cartão então tem uma área de entrega, **Escolher arquivo** e, no computador onde mora seu primeiro oficial, **Mostrar pasta de entrega**.
-**Salvar modelo** dá a você um arquivo com o nome de cada segredo e o que ele precisa poder fazer, sem valores, para preencher.
-Solte seu arquivo de credenciais no cartão ou na pasta: o Infinitary o lê, o remove e preenche o cartão, e você escolhe **Salvar segredo** para guardá-lo.
-O tripulante nunca lê o arquivo nem a pasta.
 
 ## Copiar um valor {#copy-a-value}
 

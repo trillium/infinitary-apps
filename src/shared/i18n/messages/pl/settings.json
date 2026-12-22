@@ -2363,7 +2363,6 @@
   "settingsSecretsHistoryExported": "Historię wyeksportowano.",
   "settingsSecretsKeptDecisionModels": "Infinitary przechowuje ten klucz dla włączonego przez ciebie modelu decyzji i wysyła go bez pytania: włączenie modelu z jego kluczem było twoją zgodą. Zastąp go lub usuń w sekcji Ustawienia → Inteligencja.",
   "settingsSecretsKeptForProgram": "Infinitary przechowuje to dla serwera dodanego przez ciebie w Integracjach i przekazuje serwerowi przy każdym jego uruchomieniu, bez pytania: dodanie tego razem z serwerem było twoją zgodą. Usuń tam serwer, aby to zapomnieć.",
-  "settingsSecretsKeptFromDroppedFile": "Zachowano z upuszczonego pliku: {file}",
   "settingsSecretsKeptLeftOver": "Żadne połączenie raportowania nie używa już tego nagłówka, więc nic nie stracisz, jeśli go zapomnisz.",
   "settingsSecretsKeptLiveVoice": "Infinitary przechowuje ten klucz dla modeli głosu na żywo Gemini i wysyła go bez pytania: dodanie go w sekcji Ustawienia → Inteligencja było twoją zgodą. Zastąp go lub usuń tam.",
   "settingsSecretsKeptSignIn": "Infinitary przechowuje to dla logowania wykonanego przez ciebie w Integracjach i używa tego bez pytania: zalogowanie się było twoją zgodą. Wyloguj się tam, aby to usunąć.",

@@ -6388,6 +6388,8 @@ settingsGeneralDictationRight
 settingsGeneralFirstMateModel		
 settingsGeneralFirstMateModelAccount		
 settingsGeneralHeading		
+settingsGeneralHoldDuringCondense		
+settingsGeneralHoldDuringCondenseDescription		
 settingsGeneralKeptFiles		
 settingsGeneralKeptFiles30Days		
 settingsGeneralKeptFiles90Days		
@@ -8634,8 +8636,11 @@ shellKeyReminderNotTyping
 shellLastTurnFromCommand	command	
 shellLastTurnPictureOnly		
 shellLastTurnRevert		
+shellLastTurnRevertWaiting		
 shellLastTurnReverted		
 shellLastTurnRevertedUnread		
+shellLastTurnSentAfterFold		
+shellLastTurnWaitingFold		
 shellLastTurnWorking		
 shellMainMessageConnectFirst		
 shellMainMessagePickingKey		

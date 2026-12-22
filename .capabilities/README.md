@@ -29,6 +29,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The captain's typed words run the Settings acts their click runs](your-words-act-like-clicks.md) | kept | none |
 | [The captain's typed words run the Settings buttons that were their click alone](words-run-settings-buttons.md) | kept | none |
 | [The captain's typed words press a card's button](your-words-press-card-buttons.md) | kept | none |
+| [Messages wait while the first mate condenses](hold-messages-during-a-condense.md) | kept | none |
 | [infinitary-axi served as an MCP connector](axi-connector.md) | kept | none |
 | [A connected program reads and moves the cards each screen shows](connector-screens.md) | kept | none |
 | [A connected program zooms Infinitary's window on a computer it names](connector-zoom.md) | kept | none |

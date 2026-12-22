@@ -6850,6 +6850,8 @@
     <string name="settingsGeneralFirstMateModel">일등항해사 모델</string>
     <string name="settingsGeneralFirstMateModelAccount">일등항해사 모델과 계정</string>
     <string name="settingsGeneralHeading">일반</string>
+    <string name="settingsGeneralHoldDuringCondense">Hold messages during a condense</string>
+    <string name="settingsGeneralHoldDuringCondenseDescription">Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.</string>
     <string name="settingsGeneralKeptFiles">끝난 작업의 작업 파일 보관</string>
     <string name="settingsGeneralKeptFiles30Days">30일</string>
     <string name="settingsGeneralKeptFiles90Days">90일</string>
@@ -9204,8 +9206,11 @@
     <string name="shellLastTurnFromCommand">%1$s에서</string>
     <string name="shellLastTurnPictureOnly">사진</string>
     <string name="shellLastTurnRevert">마지막 메시지 되돌리기</string>
+    <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">되돌림</string>
     <string name="shellLastTurnRevertedUnread">일등항해사가 읽기 전에 되돌렸어요</string>
+    <string name="shellLastTurnSentAfterFold">Sent to your first mate.</string>
+    <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">처리 중…</string>
     <string name="shellMainMessageConnectFirst">먼저 구독을 연결하세요</string>
     <string name="shellMainMessagePickingKey">설정에서 받아쓰기 키를 기다리는 중이에요</string>

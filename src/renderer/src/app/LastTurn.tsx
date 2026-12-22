@@ -19,6 +19,7 @@ import { IconButton, useRestLabel } from "../design";
 import { useOverflowTitle } from "../design/core/overflowTitle";
 import { useWholeWords } from "../design/core/wholeWords";
 import { SpokenMark } from "../design/voice/CallControls";
+import { changesOff } from "../devices/viewWords";
 import { useCommandKeys } from "./keyHints";
 import {
   fadeKey,
@@ -141,11 +142,13 @@ const REVERT_GLYPH = (
  * label and any key drawn on rest or focus. Its press is its own, never the
  * round's, so it opens no conversation.
  */
-function RevertControl({ onRevert }: { onRevert: () => void }) {
-  const keys = useCommandKeys("message.take-back");
+function RevertControl({ onRevert, older }: { onRevert: () => void; older: boolean }) {
+  // The take-back key names the newest message only.
+  const newestKeys = useCommandKeys("message.take-back");
+  const keys: Partial<typeof newestKeys> = older ? {} : newestKeys;
   return (
     <IconButton
-      label={m.shellLastTurnRevert()}
+      label={older ? m.shellLastTurnRevertWaiting() : m.shellLastTurnRevert()}
       keys={keys.keys}
       aria-keyshortcuts={keys["aria-keyshortcuts"]}
       size={20}
@@ -548,7 +551,9 @@ export function LastTurnRound({
             {...(act && opens ? { opens } : {})}
           />
         ) : null}
-        {onRevert && !act && !older && !leaving ? <RevertControl onRevert={onRevert} /> : null}
+        {onRevert && !act && (!older || round.reply?.waiting) && !leaving ? (
+          <RevertControl onRevert={onRevert} older={Boolean(older)} />
+        ) : null}
         {round.takenBack ? (
           <span className="reverted" data-last-turn-reverted="">
             {m.shellLastTurnReverted()}
@@ -685,6 +690,7 @@ export function LastTurn() {
   const busy = useShellStore((s) => s.firstmateBusy);
   const view = useShellStore((s) => s.view);
   const takeBackLast = useShellStore((s) => s.takeBackLast);
+  const takeBack = useShellStore((s) => s.takeBack);
   const thisMac = useShellStore((s) => s.thisMac);
   const focus = conversationFocus(useProjectFocus());
   const cardUp = useCardUp();
@@ -844,23 +850,32 @@ export function LastTurn() {
           <StripRoundView shown={outgoing} busy={false} leaving />
         </div>
       )}
-      {rounds.map((shown) =>
-        shown.older && hidden ? null : (
-          <div key={shown.strip.key} data-round={shown.strip.key} className="slot">
+      {rounds.map((shown) => {
+        if (shown.older && hidden) return null;
+        const { strip } = shown;
+        // A message waiting on a condense keeps its revert, however old it is.
+        const waiting =
+          strip.kind === "message" && !strip.round.takenBack && !changesOff(thisMac)
+            ? strip.round.reply?.waiting
+            : undefined;
+        const revert =
+          revertAsk && strip.kind === "message" && strip.round.askId === revertAsk
+            ? () => void takeBackLast()
+            : waiting
+              ? () => void takeBack(waiting)
+              : undefined;
+        return (
+          <div key={strip.key} data-round={strip.key} className="slot">
             <StripRoundView
               shown={shown}
-              busy={busy && shown.strip.key === newestKey}
+              busy={busy && strip.key === newestKey}
               fading={shown.older && fading}
               announce={!shown.older && spoken.current === announcement}
-              {...(revertAsk &&
-              shown.strip.kind === "message" &&
-              shown.strip.round.askId === revertAsk
-                ? { onRevert: () => void takeBackLast() }
-                : {})}
+              {...(revert ? { onRevert: revert } : {})}
             />
           </div>
-        ),
-      )}
+        );
+      })}
     </div>
   );
 }

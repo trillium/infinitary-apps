@@ -6161,6 +6161,8 @@
 "settingsGeneralFirstMateModel" = "大副模型";
 "settingsGeneralFirstMateModelAccount" = "大副模型和账户";
 "settingsGeneralHeading" = "通用";
+"settingsGeneralHoldDuringCondense" = "Hold messages during a condense";
+"settingsGeneralHoldDuringCondenseDescription" = "Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.";
 "settingsGeneralKeptFiles" = "保留已关闭任务的工作文件";
 "settingsGeneralKeptFiles30Days" = "30 天";
 "settingsGeneralKeptFiles90Days" = "90 天";
@@ -8353,8 +8355,11 @@
 "shellLastTurnFromCommand" = "来自 %1$@";
 "shellLastTurnPictureOnly" = "一张图片";
 "shellLastTurnRevert" = "撤回你的上一条消息";
+"shellLastTurnRevertWaiting" = "Revert";
 "shellLastTurnReverted" = "已撤回";
 "shellLastTurnRevertedUnread" = "在你的大副读到之前已撤回";
+"shellLastTurnSentAfterFold" = "Sent to your first mate.";
+"shellLastTurnWaitingFold" = "Waiting while your first mate condenses.";
 "shellLastTurnWorking" = "处理中…";
 "shellMainMessageConnectFirst" = "请先连接一个订阅";
 "shellMainMessagePickingKey" = "设置正在等待听写按键";

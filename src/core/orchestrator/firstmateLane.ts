@@ -12,6 +12,7 @@ import type { FirstmateContext } from "./firstmateContext";
 import type { FirstmatePictures } from "./firstmatePictures";
 import type { FirstmateSeat } from "./firstmateSeat";
 import type { FirstmateTurn } from "./firstmateTurn";
+import type { FoldHold } from "./foldHold";
 import {
   FIRSTMATE_CAPTAIN_THINKING_LEVEL,
   FIRSTMATE_OPERATIONAL_THINKING_LEVEL,
@@ -65,6 +66,7 @@ export type FirstmateLaneHost = {
   delivery: AnswerDeliveryCheck;
   takeBacks: TakeBacks;
   pictures: FirstmatePictures;
+  hold: FoldHold;
   announceLimitCut(): void;
   runTurn(
     session: ModelSession,
@@ -131,7 +133,8 @@ export class FirstmateLane {
   }
 
   private async drainInWords(): Promise<void> {
-    if (this.host.disposed() || this.host.running()) return;
+    // A condense holds the lane: what waits goes in together when it ends.
+    if (this.host.disposed() || this.host.running() || this.host.hold.holding) return;
     const now = this.host.now();
     const rows = this.host.options.inbox.pending(FIRSTMATE_RECIPIENT, now, { limit: 20 });
     const oldest = rows[0];
@@ -172,6 +175,7 @@ export class FirstmateLane {
     // Paused (no account can serve): rows stay queued for a later drain.
     const admitted = await this.host.seat.admitTurn(session);
     if (this.host.disposed() || !admitted || admitted.isStreaming() || this.host.running()) return;
+    if (this.host.hold.holding) return;
     this.host.seat.serveInstructionsAt(admitted);
     this.host.announceLimitCut();
     // Admission, the instructions served or a cut turn may have queued a
@@ -271,6 +275,11 @@ export class FirstmateLane {
     this.serveSources(batch);
     this.host.delivery.adopt(batch);
     this.host.takeBacks.serving(batch);
+    this.host.hold.sent(
+      batch.flatMap((row) =>
+        row.facts?.kind === "captain-turn" && row.facts.askId ? [row.facts.askId] : [],
+      ),
+    );
     this.host.turn.aboutCardId = aboutCardId;
     this.host.turn.servedPlace = captainPlace;
     void this.host.runTurn(

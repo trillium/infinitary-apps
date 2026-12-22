@@ -197,6 +197,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "line-enders": { unreadable: "later" },
   "cursorless-card-cursor": { unreadable: "later" },
   "cursorless-engine": { unreadable: "later" },
+  "hold-during-condense": { unreadable: "later" },
   "ambient-own-style": { unreadable: "own" },
   "own-theme": { unreadable: "own" },
   "firstmate-model": { unreadable: "unchecked" },

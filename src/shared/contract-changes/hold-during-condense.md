@@ -1,0 +1,2 @@
+Adds the requests `inf:settings:hold-during-condense:get` and `inf:settings:hold-during-condense:set`, the switch for whether messages wait while the first mate condenses; a window that controls another first mate asks them of that first mate, and shows the row only when the home lists this change.
+A reply line may carry `waiting`, the id of a message that waits, which a view may take back however old it is.

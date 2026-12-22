@@ -1224,6 +1224,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       setToolActivity(enabled);
       return services.settings.getToolActivity();
     },
+    "inf:settings:hold-during-condense:get": () => services.settings.getHoldDuringCondense(),
+    "inf:settings:hold-during-condense:set": (enabled) => {
+      services.settings.setHoldDuringCondense(enabled);
+      return services.settings.getHoldDuringCondense();
+    },
     "inf:settings:notifications:get": () => services.settings.getNotificationsEnabled(),
 
     "inf:settings:notifications:set": (enabled) => {

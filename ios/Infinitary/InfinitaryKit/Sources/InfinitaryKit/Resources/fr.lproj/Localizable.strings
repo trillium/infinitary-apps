@@ -6161,6 +6161,8 @@
 "settingsGeneralFirstMateModel" = "Modèle du second";
 "settingsGeneralFirstMateModelAccount" = "Modèle et compte du second";
 "settingsGeneralHeading" = "Général";
+"settingsGeneralHoldDuringCondense" = "Hold messages during a condense";
+"settingsGeneralHoldDuringCondenseDescription" = "Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.";
 "settingsGeneralKeptFiles" = "Garder les fichiers de travail d’une tâche close";
 "settingsGeneralKeptFiles30Days" = "30 jours";
 "settingsGeneralKeptFiles90Days" = "90 jours";
@@ -8353,8 +8355,11 @@
 "shellLastTurnFromCommand" = "Depuis %1$@";
 "shellLastTurnPictureOnly" = "Une image";
 "shellLastTurnRevert" = "Annuler votre dernier message";
+"shellLastTurnRevertWaiting" = "Revert";
 "shellLastTurnReverted" = "Annulé";
 "shellLastTurnRevertedUnread" = "Annulé avant que votre second ne le lise";
+"shellLastTurnSentAfterFold" = "Sent to your first mate.";
+"shellLastTurnWaitingFold" = "Waiting while your first mate condenses.";
 "shellLastTurnWorking" = "En cours…";
 "shellMainMessageConnectFirst" = "Connectez d’abord un abonnement";
 "shellMainMessagePickingKey" = "Les Réglages attendent une touche de dictée";

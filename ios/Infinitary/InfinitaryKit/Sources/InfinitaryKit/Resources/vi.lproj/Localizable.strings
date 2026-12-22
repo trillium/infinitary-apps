@@ -6161,6 +6161,8 @@
 "settingsGeneralFirstMateModel" = "Mô hình của thuyền phó";
 "settingsGeneralFirstMateModelAccount" = "Mô hình và tài khoản của thuyền phó";
 "settingsGeneralHeading" = "Chung";
+"settingsGeneralHoldDuringCondense" = "Hold messages during a condense";
+"settingsGeneralHoldDuringCondenseDescription" = "Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.";
 "settingsGeneralKeptFiles" = "Giữ tệp làm việc của tác vụ đã đóng";
 "settingsGeneralKeptFiles30Days" = "30 ngày";
 "settingsGeneralKeptFiles90Days" = "90 ngày";
@@ -8353,8 +8355,11 @@
 "shellLastTurnFromCommand" = "Từ %1$@";
 "shellLastTurnPictureOnly" = "Một ảnh";
 "shellLastTurnRevert" = "Hoàn tác tin nhắn gần nhất của bạn";
+"shellLastTurnRevertWaiting" = "Revert";
 "shellLastTurnReverted" = "Đã hoàn tác";
 "shellLastTurnRevertedUnread" = "Đã hoàn tác trước khi thuyền phó của bạn đọc";
+"shellLastTurnSentAfterFold" = "Sent to your first mate.";
+"shellLastTurnWaitingFold" = "Waiting while your first mate condenses.";
 "shellLastTurnWorking" = "Đang làm…";
 "shellMainMessageConnectFirst" = "Hãy kết nối gói đăng ký trước";
 "shellMainMessagePickingKey" = "Cài đặt đang chờ phím nhập giọng nói";

@@ -24,10 +24,12 @@ import { useCardReadingPlace } from "../cards/cardReadingPlace";
 import { SentRows } from "../cards/SentRows";
 import { ResponseCard } from "../design/cards/ResponseCard";
 import { Badge, type BadgeTone } from "../design/core/Badge";
+import { Button } from "../design/core/Button";
 import { GroupedPills } from "../design/core/GroupedPills";
 import { useWindowedRows } from "../design/core/windowedRows";
 import { focusWithRing } from "../design/focus";
 import { SpokenMark } from "../design/voice/CallControls";
+import { changesOff } from "../devices/viewWords";
 import { answerCame } from "./answerCard";
 import {
   type ConversationLoaded,
@@ -193,6 +195,7 @@ function You({
   replaces,
   sent,
   files,
+  waiting,
 }: {
   words: string;
   through?: Through;
@@ -205,7 +208,11 @@ function You({
   /** What it sent beside the words, drawn under them. */
   sent?: SentPictures | undefined;
   files?: readonly SentFile[] | undefined;
+  /** Its id while it waits on a condense: it can be taken back from here. */
+  waiting?: string | undefined;
 }) {
+  const takeBack = useShellStore((s) => s.takeBack);
+  const mayChange = useShellStore((s) => !changesOff(s.thisMac));
   const rows = Boolean(sent || files?.length);
   return (
     <>
@@ -219,6 +226,11 @@ function You({
           <span className="conversation-through" data-conversation-reverted="">
             {m.shellLastTurnReverted()}
           </span>
+        )}
+        {waiting && !takenBack && mayChange && (
+          <Button variant="ghost" size="sm" onClick={() => void takeBack(waiting)}>
+            {m.shellLastTurnRevertWaiting()}
+          </Button>
         )}
         <div
           className="conversation-bubble"
@@ -314,6 +326,7 @@ function RoundView({
           replaces={round.replaces}
           sent={round.sent}
           files={round.files}
+          waiting={reply?.waiting}
         />
         {reply ? (
           <Mate
@@ -351,6 +364,7 @@ function RoundView({
         spoken={round.spoken === true}
         sent={round.sent}
         files={round.files}
+        waiting={reply?.waiting}
       />
       {answer ? (
         <Mate words={answer.text} who={answer.who} />
@@ -545,6 +559,7 @@ export function ConversationCard({
   const turn = useShellStore((s) => s.lastTurn);
   const seq = useShellStore((s) => s.lastTurnSeq);
   const replySeq = useShellStore((s) => s.lastTurnReplySeq);
+  const roundLineSeq = useShellStore((s) => s.roundLineSeq);
   const busy = useShellStore((s) => s.firstmateBusy);
   const cards = useShellStore((s) => s.cards);
   const [view, setView] = useState<ConversationView>(entry.view ?? "everything");
@@ -683,7 +698,7 @@ export function ConversationCard({
     return () => {
       live = false;
     };
-  }, [seq, replySeq, busy, cards, focus]);
+  }, [seq, replySeq, roundLineSeq, busy, cards, focus]);
 
   // A home that cannot answer the read keeps the strip's rounds current.
   useEffect(() => {

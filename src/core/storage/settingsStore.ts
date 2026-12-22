@@ -1586,6 +1586,16 @@ export class SettingsStore {
     this.set("tool-activity", enabled);
   }
 
+  /** Whether messages wait while the first mate condenses: default on. */
+  getHoldDuringCondense(): boolean {
+    return this.get("hold-during-condense") !== false;
+  }
+
+  setHoldDuringCondense(enabled: boolean): void {
+    if (enabled) this.remove("hold-during-condense");
+    else this.set("hold-during-condense", false);
+  }
+
   /** Notifications when the window is not front (P2): default on. */
   getNotificationsEnabled(): boolean {
     return this.get("notifications") !== false;

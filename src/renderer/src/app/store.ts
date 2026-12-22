@@ -113,6 +113,8 @@ type ShellCore = {
   lastTurnSeq: number;
   /** Replies this window saw, so a repeated line still starts a fresh fade. */
   lastTurnReplySeq: number;
+  /** Counts every reply line, the older rounds' too, so the conversation reads them again. */
+  roundLineSeq: number;
   /**
    * The Firstmate's words so far beside the message `askId` names, while the
    * turn that read it runs (`firstmate_writing`); the reply line replaces
@@ -467,6 +469,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   lastTurn: null,
   lastTurnSeq: 0,
   lastTurnReplySeq: 0,
+  roundLineSeq: 0,
   firstmateWriting: null,
   stripPage: null,
   initialized: false,
@@ -880,7 +883,9 @@ export const useShellStore = create<ShellState>()((set, get) => ({
         ...(event.eligibility ? { eligibility: event.eligibility } : {}),
         ...(event.words ? { words: event.words } : {}),
         ...(event.withdrawn ? { withdrawn: true as const } : {}),
+        ...(event.waiting ? { waiting: event.waiting } : {}),
       };
+      set((s) => ({ roundLineSeq: s.roundLineSeq + 1 }));
       set((s) => {
         const turn = s.lastTurn;
         if (!turn) return {};

@@ -6161,6 +6161,8 @@
 "settingsGeneralFirstMateModel" = "Model pierwszego oficera";
 "settingsGeneralFirstMateModelAccount" = "Model i konto pierwszego oficera";
 "settingsGeneralHeading" = "Ogólne";
+"settingsGeneralHoldDuringCondense" = "Hold messages during a condense";
+"settingsGeneralHoldDuringCondenseDescription" = "Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.";
 "settingsGeneralKeptFiles" = "Zachowuj pliki robocze zamkniętego zadania";
 "settingsGeneralKeptFiles30Days" = "30 dni";
 "settingsGeneralKeptFiles90Days" = "90 dni";
@@ -8353,8 +8355,11 @@
 "shellLastTurnFromCommand" = "Z polecenia %1$@";
 "shellLastTurnPictureOnly" = "Obraz";
 "shellLastTurnRevert" = "Cofnij swoją ostatnią wiadomość";
+"shellLastTurnRevertWaiting" = "Revert";
 "shellLastTurnReverted" = "Cofnięto";
 "shellLastTurnRevertedUnread" = "Cofnięto, zanim twój pierwszy oficer ją przeczytał";
+"shellLastTurnSentAfterFold" = "Sent to your first mate.";
+"shellLastTurnWaitingFold" = "Waiting while your first mate condenses.";
 "shellLastTurnWorking" = "Pracuje…";
 "shellMainMessageConnectFirst" = "Najpierw połącz subskrypcję";
 "shellMainMessagePickingKey" = "Ustawienia czekają na klawisz dyktowania";

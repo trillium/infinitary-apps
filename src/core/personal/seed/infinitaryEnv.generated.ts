@@ -1653,6 +1653,7 @@ declare module "@infinitary/contracts" {
     | "hats"
     | "hats-line-height"
     | "cursorless-card-cursor"
+    | "hold-during-condense"
     | "home-move-cancel"
     | "inbox-link"
     | "integration-check"

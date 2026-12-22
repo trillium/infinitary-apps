@@ -36,6 +36,12 @@ export const lastTurnReplySchema = z.object({
    */
   withdrawn: z.literal(true).optional(),
   /**
+   * The id of the message while it waits for a condense to end, which may
+   * then be taken back however old it is (docs/inbox.md, "Held during a
+   * condense"). Any round that keeps this line names its message by it.
+   */
+  waiting: z.string().optional(),
+  /**
    * The Firstmate's closing words as it wrote them, line breaks kept, when
    * they differ from the one-line `text`: the conversation shows them
    * (docs/composer.md "The conversation"). Absent, it shows `text`.

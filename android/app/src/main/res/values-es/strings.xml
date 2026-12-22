@@ -7302,6 +7302,8 @@
     <string name="settingsGeneralFirstMateModel">Modelo del primer oficial</string>
     <string name="settingsGeneralFirstMateModelAccount">Modelo y cuenta del primer oficial</string>
     <string name="settingsGeneralHeading">General</string>
+    <string name="settingsGeneralHoldDuringCondense">Hold messages during a condense</string>
+    <string name="settingsGeneralHoldDuringCondenseDescription">Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.</string>
     <string name="settingsGeneralKeptFiles">Conservar los archivos de trabajo de una tarea cerrada</string>
     <string name="settingsGeneralKeptFiles30Days">30 días</string>
     <string name="settingsGeneralKeptFiles90Days">90 días</string>
@@ -9764,8 +9766,11 @@
     <string name="shellLastTurnFromCommand">Desde %1$s</string>
     <string name="shellLastTurnPictureOnly">Una imagen</string>
     <string name="shellLastTurnRevert">Revertir tu último mensaje</string>
+    <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">Revertido</string>
     <string name="shellLastTurnRevertedUnread">Revertido antes de que tu primer oficial lo leyera</string>
+    <string name="shellLastTurnSentAfterFold">Sent to your first mate.</string>
+    <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">Trabajando…</string>
     <string name="shellMainMessageConnectFirst">Primero conecta una suscripción</string>
     <string name="shellMainMessagePickingKey">Configuración está esperando una tecla de dictado</string>

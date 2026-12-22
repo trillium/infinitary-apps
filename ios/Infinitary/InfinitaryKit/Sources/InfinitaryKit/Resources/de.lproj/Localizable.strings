@@ -6161,6 +6161,8 @@
 "settingsGeneralFirstMateModel" = "Modell des ersten Offiziers";
 "settingsGeneralFirstMateModelAccount" = "Modell und Konto des ersten Offiziers";
 "settingsGeneralHeading" = "Allgemein";
+"settingsGeneralHoldDuringCondense" = "Hold messages during a condense";
+"settingsGeneralHoldDuringCondenseDescription" = "Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.";
 "settingsGeneralKeptFiles" = "Arbeitsdateien abgeschlossener Aufgaben behalten";
 "settingsGeneralKeptFiles30Days" = "30 Tage";
 "settingsGeneralKeptFiles90Days" = "90 Tage";
@@ -8353,8 +8355,11 @@
 "shellLastTurnFromCommand" = "Von %1$@";
 "shellLastTurnPictureOnly" = "Ein Bild";
 "shellLastTurnRevert" = "Deine letzte Nachricht zurücknehmen";
+"shellLastTurnRevertWaiting" = "Revert";
 "shellLastTurnReverted" = "Zurückgenommen";
 "shellLastTurnRevertedUnread" = "Zurückgenommen, bevor dein erster Offizier sie gelesen hat";
+"shellLastTurnSentAfterFold" = "Sent to your first mate.";
+"shellLastTurnWaitingFold" = "Waiting while your first mate condenses.";
 "shellLastTurnWorking" = "Arbeitet …";
 "shellMainMessageConnectFirst" = "Verbinde zuerst ein Abo";
 "shellMainMessagePickingKey" = "Die Einstellungen warten auf eine Diktiertaste";

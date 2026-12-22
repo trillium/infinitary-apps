@@ -6161,6 +6161,8 @@
 "settingsGeneralFirstMateModel" = "일등항해사 모델";
 "settingsGeneralFirstMateModelAccount" = "일등항해사 모델과 계정";
 "settingsGeneralHeading" = "일반";
+"settingsGeneralHoldDuringCondense" = "Hold messages during a condense";
+"settingsGeneralHoldDuringCondenseDescription" = "Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.";
 "settingsGeneralKeptFiles" = "끝난 작업의 작업 파일 보관";
 "settingsGeneralKeptFiles30Days" = "30일";
 "settingsGeneralKeptFiles90Days" = "90일";
@@ -8355,8 +8357,11 @@
 "shellLastTurnFromCommand" = "%1$@에서";
 "shellLastTurnPictureOnly" = "사진";
 "shellLastTurnRevert" = "마지막 메시지 되돌리기";
+"shellLastTurnRevertWaiting" = "Revert";
 "shellLastTurnReverted" = "되돌림";
 "shellLastTurnRevertedUnread" = "일등항해사가 읽기 전에 되돌렸어요";
+"shellLastTurnSentAfterFold" = "Sent to your first mate.";
+"shellLastTurnWaitingFold" = "Waiting while your first mate condenses.";
 "shellLastTurnWorking" = "처리 중…";
 "shellMainMessageConnectFirst" = "먼저 구독을 연결하세요";
 "shellMainMessagePickingKey" = "설정에서 받아쓰기 키를 기다리는 중이에요";

@@ -6850,6 +6850,8 @@
     <string name="settingsGeneralFirstMateModel">一等航海士のモデル</string>
     <string name="settingsGeneralFirstMateModelAccount">一等航海士のモデルとアカウント</string>
     <string name="settingsGeneralHeading">一般</string>
+    <string name="settingsGeneralHoldDuringCondense">Hold messages during a condense</string>
+    <string name="settingsGeneralHoldDuringCondenseDescription">Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.</string>
     <string name="settingsGeneralKeptFiles">終了したタスクの作業ファイルを残す期間</string>
     <string name="settingsGeneralKeptFiles30Days">30日</string>
     <string name="settingsGeneralKeptFiles90Days">90日</string>
@@ -9204,8 +9206,11 @@
     <string name="shellLastTurnFromCommand">%1$s から</string>
     <string name="shellLastTurnPictureOnly">画像</string>
     <string name="shellLastTurnRevert">最後のメッセージを取り消す</string>
+    <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">取り消し済み</string>
     <string name="shellLastTurnRevertedUnread">一等航海士が読む前に取り消しました</string>
+    <string name="shellLastTurnSentAfterFold">Sent to your first mate.</string>
+    <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">作業中…</string>
     <string name="shellMainMessageConnectFirst">先にサブスクリプションを接続してください</string>
     <string name="shellMainMessagePickingKey">設定が音声入力のキーを待っています</string>

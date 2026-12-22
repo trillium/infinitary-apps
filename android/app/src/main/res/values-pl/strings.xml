@@ -7520,6 +7520,8 @@
     <string name="settingsGeneralFirstMateModel">Model pierwszego oficera</string>
     <string name="settingsGeneralFirstMateModelAccount">Model i konto pierwszego oficera</string>
     <string name="settingsGeneralHeading">Ogólne</string>
+    <string name="settingsGeneralHoldDuringCondense">Hold messages during a condense</string>
+    <string name="settingsGeneralHoldDuringCondenseDescription">Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.</string>
     <string name="settingsGeneralKeptFiles">Zachowuj pliki robocze zamkniętego zadania</string>
     <string name="settingsGeneralKeptFiles30Days">30 dni</string>
     <string name="settingsGeneralKeptFiles90Days">90 dni</string>
@@ -10032,8 +10034,11 @@
     <string name="shellLastTurnFromCommand">Z polecenia %1$s</string>
     <string name="shellLastTurnPictureOnly">Obraz</string>
     <string name="shellLastTurnRevert">Cofnij swoją ostatnią wiadomość</string>
+    <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">Cofnięto</string>
     <string name="shellLastTurnRevertedUnread">Cofnięto, zanim twój pierwszy oficer ją przeczytał</string>
+    <string name="shellLastTurnSentAfterFold">Sent to your first mate.</string>
+    <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">Pracuje…</string>
     <string name="shellMainMessageConnectFirst">Najpierw połącz subskrypcję</string>
     <string name="shellMainMessagePickingKey">Ustawienia czekają na klawisz dyktowania</string>

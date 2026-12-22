@@ -541,6 +541,8 @@ settingsDevicesTokenTitle
 settingsDevicesTokenUnavailable
 settingsDevicesTokenUpdate
 settingsForgeCommitIdentitySummary
+settingsGeneralHoldDuringCondense
+settingsGeneralHoldDuringCondenseDescription
 settingsGeneralWebView
 settingsGeneralWebViewBeside
 settingsGeneralWebViewCode
@@ -778,6 +780,9 @@ settingsUseWhenWhyTitle
 settingsUseWhenWhyToolSilent
 settingsUseWhenWhyToolUnlisted
 settingsUseWhenWhyToolUnset
+shellLastTurnRevertWaiting
+shellLastTurnSentAfterFold
+shellLastTurnWaitingFold
 shellPanelSearchGroup
 shellPanelSearchLabel
 shellTaskSearchGroup

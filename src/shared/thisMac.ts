@@ -172,6 +172,12 @@ export const thisMacSchema = z.discriminatedUnion("role", [
      */
     wordsActs: z.literal(true).optional(),
     /**
+     * The first mate's computer holds the switch Hold messages during a
+     * condense (the `hold-during-condense` contract change), so Settings →
+     * General offers that row on this Mac too.
+     */
+    holdsDuringCondense: z.literal(true).optional(),
+    /**
      * The first mate takes a whole set of pictures in one message (the
      * `message-picture-sets` contract change), so a message from this Mac may
      * carry more than four (docs/composer.md, "Paste and limits").

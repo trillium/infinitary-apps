@@ -6161,6 +6161,8 @@
 "settingsGeneralFirstMateModel" = "Модель старпома";
 "settingsGeneralFirstMateModelAccount" = "Модель и аккаунт старпома";
 "settingsGeneralHeading" = "Основные";
+"settingsGeneralHoldDuringCondense" = "Hold messages during a condense";
+"settingsGeneralHoldDuringCondenseDescription" = "Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.";
 "settingsGeneralKeptFiles" = "Хранить рабочие файлы закрытой задачи";
 "settingsGeneralKeptFiles30Days" = "30 дней";
 "settingsGeneralKeptFiles90Days" = "90 дней";
@@ -8353,8 +8355,11 @@
 "shellLastTurnFromCommand" = "Через %1$@";
 "shellLastTurnPictureOnly" = "Изображение";
 "shellLastTurnRevert" = "Отменить ваше последнее сообщение";
+"shellLastTurnRevertWaiting" = "Revert";
 "shellLastTurnReverted" = "Отменено";
 "shellLastTurnRevertedUnread" = "Отменено до того, как старпом его прочитал";
+"shellLastTurnSentAfterFold" = "Sent to your first mate.";
+"shellLastTurnWaitingFold" = "Waiting while your first mate condenses.";
 "shellLastTurnWorking" = "Работает…";
 "shellMainMessageConnectFirst" = "Сначала подключите подписку";
 "shellMainMessagePickingKey" = "Настройки ждут выбора клавиши диктовки";

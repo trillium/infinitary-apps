@@ -19,14 +19,16 @@ describe("simulators the phone gate starts at once", () => {
   });
 
   it("never starts more than the Mac holds, whatever the cap", () => {
-    expect(phoneSimulatorPlaces({ INFINITARY_PHONE_SIMULATORS: "4" }, m1studio1Holds)).toBe(m1studio1Holds);
+    expect(phoneSimulatorPlaces({ INFINITARY_PHONE_SIMULATORS: "4" }, m1studio1Holds)).toBe(
+      m1studio1Holds,
+    );
   });
 
   it("refuses a cap that is not a whole number of at least one, naming the variable", () => {
     for (const asked of ["0", "two", "2.5", "-1", " 2"]) {
-      expect(() => phoneSimulatorPlaces({ INFINITARY_PHONE_SIMULATORS: asked }, ultraHolds)).toThrow(
-        `INFINITARY_PHONE_SIMULATORS must be a whole number of at least 1, not "${asked}"`,
-      );
+      expect(() =>
+        phoneSimulatorPlaces({ INFINITARY_PHONE_SIMULATORS: asked }, ultraHolds),
+      ).toThrow(`INFINITARY_PHONE_SIMULATORS must be a whole number of at least 1, not "${asked}"`);
     }
   });
 });

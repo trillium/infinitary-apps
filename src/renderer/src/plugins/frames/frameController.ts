@@ -1,5 +1,12 @@
 import { cardDataName } from "@shared/cardPictures";
-import type { CardAnswer, CardWidth } from "@shared/cards";
+import {
+  CARD_QUESTIONS_MAX_BYTES,
+  type CardAnswer,
+  type CardQuestionsGap,
+  type CardWidth,
+  cardQuestionsBytes,
+  cardQuestionsSchema,
+} from "@shared/cards";
 import type { MoveKey } from "@shared/keyboard";
 import {
   PERSONAL_STORE_VALUE_MAX_BYTES,
@@ -19,7 +26,6 @@ import {
   type FrameEntryRef,
   type FrameError,
   type FrameLog,
-  type FrameMessage,
   type FramePicture,
   type FrameQuestioned,
   type FrameRequest,
@@ -33,7 +39,6 @@ import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fet
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
 import type { ReadExecutor } from "../reads/executor";
-import { byteLength, plainAnswer, questionsOf } from "./frameAnswerValues";
 import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
@@ -430,6 +435,31 @@ export function onFrameHostUpdate(listener: (controller: FrameController) => voi
 }
 
 type Asker = { id: number; document: string | undefined; birth: number };
+
+function byteLength(value: unknown): number {
+  const text = JSON.stringify(value) ?? "";
+  return new TextEncoder().encode(text).byteLength;
+}
+
+/**
+ * A collect's question definitions, validated on their own and under their
+ * bound (docs/card-evidence.md): definitions the host cannot read become the
+ * reason there are none, never a lost reading.
+ */
+function questionsOf(message: {
+  questions?: unknown;
+  questionsGap?: CardQuestionsGap | undefined;
+}): Pick<FrameAnswers, "questions" | "questionsGap"> {
+  if (message.questions === undefined) {
+    return message.questionsGap ? { questionsGap: message.questionsGap } : {};
+  }
+  const questions = cardQuestionsSchema.safeParse(message.questions);
+  if (!questions.success) return { questionsGap: "invalid" };
+  if (cardQuestionsBytes(questions.data) > CARD_QUESTIONS_MAX_BYTES) {
+    return { questionsGap: "too-large" };
+  }
+  return { questions: questions.data };
+}
 
 /** Where a revealed part is, and the pictures its picture opens with when the host asked for them. */
 export type FrameRevealed = {
@@ -1769,5 +1799,20 @@ export class FrameController {
 
   private dropSubscriptions(): void {
     this.subscriptions.drop();
+  }
+}
+
+/**
+ * An action's answer as the frame may receive it: plain JSON data, or
+ * nothing - a handler's other return values (a promise's own value, an
+ * object of the window's) never cross into the frame.
+ */
+function plainAnswer(answer: unknown): unknown {
+  if (answer === undefined) return undefined;
+  try {
+    const text = JSON.stringify(answer);
+    return text === undefined ? undefined : JSON.parse(text);
+  } catch {
+    return undefined;
   }
 }

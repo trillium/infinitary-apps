@@ -1004,7 +1004,8 @@ export class ClaudeAuthBackend implements AccountBackend {
     const fromFile = access ? undefined : this.setupTokenHealth(account, version);
     // A program or pool token is refused below the descriptor floor at open
     // (`accountSessionToken`), so the row says so rather than reading healthy.
-    const tokenClientTooOld = access?.source === "setup-token" && !clientReadsTokenDescriptor(version);
+    const tokenClientTooOld =
+      access?.source === "setup-token" && !clientReadsTokenDescriptor(version);
     const health: CredentialHealth = access
       ? {
           state: tokenClientTooOld ? "degraded" : "healthy",

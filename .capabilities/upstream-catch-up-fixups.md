@@ -2,7 +2,7 @@
 
 - Status: partly superseded (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
 - Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562`
-- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be`
+- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `9598296b0`
 - Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts`
 - Present in the tree: `src/core/placed/homePlacedCrew.ts` `src/core/tasks/taskCardClicks.ts` `src/core/pi/roomCutTurn.ts`
 
@@ -17,12 +17,15 @@ It takes upstream's 7062dd69e ahead of that merge too: in Google Chrome 159, a t
 
 It takes upstream's 0819078be ahead of that merge as well: the journey that signs a computer in to its subscriptions asks the app again when a busy main process loses the answer to its link recorder to a garbage collection. The fork wraps that journey file's file-picker stand-in in the same retry, which upstream's copy does not.
 
+It takes upstream's 9598296b0 ahead of that merge as well: the load command's name lives in its own module, src/shared/loadCommand.ts, which load.ts re-exports, so the journey config no longer compiles the message catalog through scripts/heavy-run-place.ts.
+
 ## Why
 
 Each was needed to bring upstream into the fork and keep its checks green.
 GitHub's answer to that journey's made-up Enterprise sign-in changed from 401 to 422, so its row never offered Sign in, and the failure stopped the journeys after it.
 Chrome 158 refused that frame's second ask by itself; Chrome 159 shows a new question that takes the page's input, and the engine's own test of it failed on the fork's main.
 The lost answer failed the sign-in journey, and with it the checks of changes that never touched it.
+A cold listing of the journey config compiled the 2 MB message catalog, so the first journey discovery case in tests/heavy-run-place.test.ts took 18 to 36 seconds on the fork's main against its 25-second limit, and timed out on two pull request checks.
 
 ## Where it lives
 
@@ -33,6 +36,8 @@ tests/e2e/copilotAllowance.ts, tests/e2e/copilot-sign-in.spec.ts, tests/e2e/quot
 src/main/host/chrome/chromePage.ts (`RETURN_POLICY`, `underPolicy`), src/main/host/chrome/chromeEngine.integration.test.ts, docs/task-browser.md ("A move to another app"), release-notes/changes/chrome-app-frame-page-keeps-input.json
 
 tests/e2e/device-sign-ins.spec.ts (`recordOpens`, `opened`, the `showOpenDialog` stand-in), release-notes/changes/device-sign-ins-lost-open-record.json
+
+src/shared/loadCommand.ts, src/shared/load.ts, scripts/heavy-run-place.ts, playwright.config.ts, release-notes/changes/journey-config-without-catalog.json
 
 ## Checked against upstream
 
@@ -51,4 +56,6 @@ The merge of upstream 7fdd090c2 took a5f147b70 as its base, because a80307f93 is
 
 c8823ea9c also keeps five merged files under the 1,800-line warning line. It moves upstream's `roomCutTurn` and `ROOM_CUT_TEXT` from src/core/pi/session.ts into src/core/pi/roomCutTurn.ts (session.ts re-exports them), changes `connectorCardGate` in src/core/connector/cardGate.ts to take the task and its deliveries and read its own facts, and reflows upstream's comments in accountVault.ts, dispatcher.ts, cardActions.ts and migrations.ts. Behavior is unchanged. At the next upstream merge, take upstream's version of those comment and session lines, and drop roomCutTurn.ts if upstream splits session.ts itself.
 
-Take upstream's version of the lines 9194a0b66, 7062dd69e and 0819078be change: the fork's copies add nothing to them. Once the fork carries c19ac7460, drop the retry around the `showOpenDialog` stand-in, which upstream's copy lacks.
+9598296b0 is in upstream main a46cd095e and release v0.8.18 3941e74d6; the fork takes its files as they are, and its load.ts and heavy-run-place.ts keep their own lines around the moved name.
+
+Take upstream's version of the lines 9194a0b66, 7062dd69e, 0819078be and 9598296b0 change: the fork's copies add nothing to them. Once the fork carries c19ac7460, drop the retry around the `showOpenDialog` stand-in, which upstream's copy lacks.

@@ -65,7 +65,7 @@ export const computerLoadReadingSchema = loadSnapshotSchema.extend({
 });
 export type ComputerLoadReading = z.infer<typeof computerLoadReadingSchema>;
 
-export const LOAD_COMMAND = "infinitary-load-axi";
+export { LOAD_COMMAND } from "./loadCommand.ts";
 export const LOAD_ORDER = "inf:computer:load";
 /**
  * The authenticated home carries only overrides already recorded on its tasks,

@@ -17,7 +17,7 @@ function pair() {
   const started: string[] = [];
   const control = createWebViewControl({
     file: join(dataDir, "web-view.json"),
-    launchSetting: undefined,
+    launchWord: undefined,
     defaultOn: true,
     tailnetName: new TailnetName({
       nameOf: async () => "desk.tail1234.ts.net",

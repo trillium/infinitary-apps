@@ -12,7 +12,7 @@ import {
 } from "@shared/webViewSetting";
 import type { TailnetName } from "./tailnetName";
 import type { WebView } from "./webView";
-import { WEB_VIEW_TAILNET_WORD } from "./webView";
+import { WEB_VIEW_TAILNET_WORD, webViewAsked } from "./webView";
 
 /** What Settings drives: this process's own web view, or the command's a window beside it shows. */
 export type WebViewSwitch = {
@@ -53,10 +53,12 @@ export type WebViewControl = Omit<WebViewSwitch, "state"> & {
 export type WebViewControlOptions = {
   /** The file holding the saved choice. */
   file: string;
-  /** The run's own `INFINITARY_WEB_VIEW` setting, when it asked, else undefined. */
-  launchSetting: string | undefined;
-  /** The run's own `INFINITARY_WEB_VIEW` said off: nothing starts at launch, whatever is saved. */
-  launchOff?: boolean;
+  /**
+   * The run's own `INFINITARY_WEB_VIEW` word, as set, else undefined: one that
+   * asks starts the web view at launch with it, and an off word (`0`, `false`,
+   * `off`, `no`) starts nothing at launch, whatever is saved.
+   */
+  launchWord: string | undefined;
   /** The run's own `INFINITARY_WEB_VIEW_REACH`, when it set one. */
   launchReach?: WebViewReachChoice;
   /** This process runs an installed home's own first mate, so nothing saved reads as on and full. */
@@ -90,9 +92,12 @@ export function readSavedWebView(file: string): SavedWebView {
   }
 }
 
-/** What a home reads when a person has saved nothing: the default's reach. */
-export function defaultReach(defaultOn: boolean): WebViewReachChoice {
-  return defaultOn ? "full" : "watch";
+/** A saved choice as a home reads it: where a person saved nothing, its default's switch and reach. */
+export function savedChoice(
+  saved: SavedWebView,
+  defaultOn: boolean,
+): { on: boolean; reach: WebViewReachChoice } {
+  return { on: saved.on ?? defaultOn, reach: saved.reach ?? (defaultOn ? "full" : "watch") };
 }
 
 function reason(caught: unknown): string {
@@ -101,9 +106,11 @@ function reason(caught: unknown): string {
 
 export function createWebViewControl(options: WebViewControlOptions): WebViewControl {
   const log = options.log ?? (() => {});
+  const launchSetting = webViewAsked(options.launchWord) ? options.launchWord : undefined;
+  const launchOff = launchSetting === undefined && (options.launchWord?.trim() ?? "") !== "";
   let saved = readSavedWebView(options.file);
-  const savedOn = () => saved.on ?? options.defaultOn;
-  const savedReach = () => saved.reach ?? defaultReach(options.defaultOn);
+  const savedOn = () => savedChoice(saved, options.defaultOn).on;
+  const savedReach = () => savedChoice(saved, options.defaultOn).reach;
   // What the next start uses: the run's own word wins until the person picks one.
   let reachNow: WebViewReachChoice = options.launchReach ?? savedReach();
   let running: WebView | null = null;
@@ -116,7 +123,7 @@ export function createWebViewControl(options: WebViewControlOptions): WebViewCon
       ? {
           on: true,
           saved: savedOn(),
-          fromLaunch: options.launchSetting !== undefined,
+          fromLaunch: launchSetting !== undefined,
           reach: running.reach,
           savedReach: savedReach(),
           beside: false,
@@ -129,7 +136,7 @@ export function createWebViewControl(options: WebViewControlOptions): WebViewCon
       : {
           ...WEB_VIEW_OFF,
           saved: savedOn(),
-          fromLaunch: options.launchSetting !== undefined,
+          fromLaunch: launchSetting !== undefined,
           reach: reachNow,
           savedReach: savedReach(),
           problem,
@@ -152,7 +159,7 @@ export function createWebViewControl(options: WebViewControlOptions): WebViewCon
     if (running) return;
     try {
       running = await options.start(
-        options.launchSetting ?? WEB_VIEW_TAILNET_WORD,
+        launchSetting ?? WEB_VIEW_TAILNET_WORD,
         reachNow,
         () => saved.keyless,
       );
@@ -187,8 +194,8 @@ export function createWebViewControl(options: WebViewControlOptions): WebViewCon
     },
     open: () =>
       later(async () => {
-        if (options.launchOff) return;
-        if (options.launchSetting === undefined && !savedOn()) return;
+        if (launchOff) return;
+        if (launchSetting === undefined && !savedOn()) return;
         await begin();
       }),
     set: (on) =>

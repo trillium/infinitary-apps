@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import type { InvokeResponse } from "@shared/ipc";
 import type { WebViewReachChoice, WebViewState } from "@shared/webViewSetting";
-import { defaultReach, readSavedWebView, type WebViewSwitch } from "./control";
+import { readSavedWebView, savedChoice, type WebViewSwitch } from "./control";
 
 /**
  * How a window beside a command shows and sets that command's web view
@@ -23,20 +23,21 @@ export function besideWebViewControl(options: { dataDir: string; ask: Ask }): We
 
   /** What the section shows while no command answers: not listening, and what a saved choice would do. */
   const notListening = (): WebViewState => {
-    const saved = readSavedWebView(savedFile);
-    const reach = saved.reach ?? defaultReach(true);
+    // The command beside this window runs the home's own first mate, which serves by default.
+    const kept = readSavedWebView(savedFile);
+    const saved = savedChoice(kept, true);
     return {
       on: false,
-      saved: saved.on ?? true,
+      saved: saved.on,
       fromLaunch: false,
-      reach,
-      savedReach: reach,
+      reach: saved.reach,
+      savedReach: saved.reach,
       beside: true,
       addresses: [],
       links: [],
       phoneLink: null,
       problem: null,
-      keyless: saved.keyless,
+      keyless: kept.keyless,
     };
   };
 

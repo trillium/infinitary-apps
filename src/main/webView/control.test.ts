@@ -40,7 +40,7 @@ const tailnetName = () =>
   });
 
 function make(
-  launchSetting?: string,
+  launchWord?: string,
   fail?: string,
   more: Partial<Parameters<typeof createWebViewControl>[0]> = {},
   file = join(scratchDir("web-view-control-"), "web-view.json"),
@@ -48,7 +48,7 @@ function make(
   const started: ReturnType<typeof fakeWeb>[] = [];
   const control = createWebViewControl({
     file,
-    launchSetting,
+    launchWord,
     tailnetName: tailnetName(),
     defaultOn: false,
     start: async (setting, reach) => {
@@ -196,9 +196,19 @@ describe("the web view's switch", () => {
     });
 
     it("lets INFINITARY_WEB_VIEW and its reach win at launch", async () => {
-      const off = make(undefined, undefined, { defaultOn: true, launchOff: true });
-      await off.control.open();
-      expect(off.started).toHaveLength(0);
+      for (const word of ["0", "false", " OFF ", "no"]) {
+        const off = make(word, undefined, { defaultOn: true });
+        await off.control.open();
+        expect(off.started, word).toHaveLength(0);
+        expect(off.control.state(), word).toMatchObject({
+          on: false,
+          saved: true,
+          fromLaunch: false,
+        });
+      }
+      const blank = make("  ", undefined, { defaultOn: true });
+      await blank.control.open();
+      expect(blank.started.map((web) => web.setting)).toEqual(["tailnet"]);
       const asked = make("1", undefined, { defaultOn: true, launchReach: "watch" });
       await asked.control.open();
       expect(asked.started.map((web) => [web.setting, web.reach])).toEqual([["1", "watch"]]);
@@ -226,7 +236,7 @@ describe("the keyless switch under the web view", () => {
     let keylessNow: (() => boolean) | undefined;
     const control = createWebViewControl({
       file,
-      launchSetting: undefined,
+      launchWord: undefined,
       defaultOn: false,
       tailnetName: tailnetName(),
       start: async (setting, _reach, keyless) => {
@@ -248,7 +258,7 @@ describe("the keyless switch under the web view", () => {
     const started: ReturnType<typeof fakeWeb>[] = [];
     const control = createWebViewControl({
       file,
-      launchSetting: undefined,
+      launchWord: undefined,
       defaultOn: false,
       tailnetName: tailnetName(),
       start: async (setting) => {
@@ -270,7 +280,7 @@ describe("the keyless switch under the web view", () => {
     const started: ReturnType<typeof fakeWeb>[] = [];
     const control = createWebViewControl({
       file,
-      launchSetting: undefined,
+      launchWord: undefined,
       defaultOn: false,
       tailnetName: tailnetName(),
       start: async (setting) => {
@@ -291,7 +301,7 @@ describe("the keyless switch under the web view", () => {
     mkdirSync(file);
     const control = createWebViewControl({
       file,
-      launchSetting: undefined,
+      launchWord: undefined,
       defaultOn: false,
       tailnetName: tailnetName(),
       start: async (setting) => fakeWeb(setting),
@@ -304,7 +314,7 @@ describe("the keyless switch under the web view", () => {
     writeFileSync(file, "{ not json");
     const control = createWebViewControl({
       file,
-      launchSetting: undefined,
+      launchWord: undefined,
       defaultOn: false,
       tailnetName: tailnetName(),
       start: async (setting) => fakeWeb(setting),
@@ -317,7 +327,7 @@ describe("the keyless switch under the web view", () => {
     writeFileSync(file, JSON.stringify({ on: false }));
     const control = createWebViewControl({
       file,
-      launchSetting: undefined,
+      launchWord: undefined,
       defaultOn: false,
       tailnetName: tailnetName(),
       start: async (setting) => fakeWeb(setting),

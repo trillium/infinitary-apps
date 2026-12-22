@@ -24,7 +24,6 @@ import {
   type WebView,
   type WebViewLocalAnswer,
   type WebViewLogPage,
-  webViewAsked,
   webViewReach,
 } from "./webView";
 
@@ -135,12 +134,10 @@ async function begin(
 export function webViewControlFor(
   options: WebViewHostOptions & { defaultOn: boolean },
 ): WebViewControl {
-  const asked = settingFrom(process.env, "WEB_VIEW");
   const reachWord = settingFrom(process.env, "WEB_VIEW_REACH");
   const control = createWebViewControl({
     file: join(options.dataDir, "web-view.json"),
-    launchSetting: webViewAsked(asked) ? asked : undefined,
-    launchOff: asked !== undefined && asked.trim() !== "" && !webViewAsked(asked),
+    launchWord: settingFrom(process.env, "WEB_VIEW"),
     ...(reachWord?.trim() ? { launchReach: webViewReach(reachWord) } : {}),
     defaultOn: options.defaultOn,
     start: (setting, reach, keyless) => begin(options, setting, reach, keyless),

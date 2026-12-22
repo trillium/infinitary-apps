@@ -16670,6 +16670,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Ollama には、Infinitary が ${model} 用に用意するモデルがすでにありますが、設定が異なります。Infinitary は変更しませんでした。Ollama で削除するか、別のモデルを選んでください。`;
       case "ko":
         return `Ollama에는 Infinitary가 ${model}용으로 준비할 모델이 이미 있지만 설정이 달라요. Infinitary는 그대로 두었어요. Ollama에서 삭제하거나 다른 모델을 고르세요.`;
+      case "pl":
+        return `Ollama ma już model, który Infinitary skonfigurowałoby dla ${model}, ale ustawiony inaczej. Infinitary zostawiło go bez zmian; usuń go w Ollama albo wybierz inny model.`;
       case "pt-BR":
         return `O Ollama já tem um modelo que o Infinitary prepararia para ${model}, mas configurado de outro jeito. O Infinitary o deixou como estava; remova-o no Ollama ou escolha outro modelo.`;
       case "ru":
@@ -16702,6 +16704,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Ollama が ${model} について、Infinitary が設定するのに十分な情報を返していません。モデルをもう一度取得するか、別のモデルを選んでください。`;
       case "ko":
         return `Ollama가 ${model}에 대해 Infinitary가 설정할 만큼의 정보를 알려주지 않아요. 모델을 다시 받거나 다른 모델을 고르세요.`;
+      case "pl":
+        return `Ollama nie podaje o ${model} dość informacji, aby Infinitary mogło go skonfigurować. Pobierz model ponownie albo wybierz inny.`;
       case "pt-BR":
         return `O Ollama não informa o suficiente sobre ${model} para o Infinitary configurá-lo. Baixe o modelo de novo ou escolha outro.`;
       case "ru":
@@ -16734,6 +16738,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${model} は 65,536 トークンのウィンドウでは Ollama のグラフィックスメモリに収まりません。ほかのモデルを閉じるか、より小さいモデルを選んでから、もう一度保存してください。`;
       case "ko":
         return `${model}은(는) 65,536토큰 창으로는 Ollama의 그래픽 메모리에 들어가지 않아요. 다른 모델을 닫거나 더 작은 모델을 고른 다음 다시 저장하세요.`;
+      case "pl":
+        return `${model} nie mieści się w pamięci graficznej Ollama przy oknie 65 536 tokenów. Zamknij inne modele albo wybierz mniejszy, a potem zapisz ponownie.`;
       case "pt-BR":
         return `${model} não cabe na memória gráfica do Ollama com uma janela de 65.536 tokens. Feche outros modelos ou escolha um menor e salve de novo.`;
       case "ru":
@@ -16765,6 +16771,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `この Ollama は 0.34.2 より古いバージョンです。長すぎるプロンプトを切り詰めずにエラーにするため、Infinitary は 0.34.2 以降を必要とします。Ollama を更新してから、もう一度保存してください。`;
       case "ko":
         return `이 Ollama는 0.34.2보다 오래된 버전이에요. 너무 긴 프롬프트가 잘리지 않고 실패하도록 Infinitary에 0.34.2 이상이 필요해요. Ollama를 업데이트한 다음 다시 저장하세요.`;
+      case "pl":
+        return `Ta wersja Ollama jest starsza niż 0.34.2, której Infinitary potrzebuje, aby zbyt długi prompt kończył się błędem, a nie był ucinany. Zaktualizuj Ollama, a potem zapisz ponownie.`;
       case "pt-BR":
         return `Este Ollama é anterior à versão 0.34.2, que o Infinitary exige para que um prompt longo demais falhe em vez de ser cortado. Atualize o Ollama e salve de novo.`;
       case "ru":
@@ -16797,6 +16805,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${model} は、Infinitary が Ollama で必要とする 65,536 トークンのウィンドウに対応していません。コンテキストウィンドウがより大きいモデルを選んでください。`;
       case "ko":
         return `${model}은(는) Infinitary가 Ollama에서 필요로 하는 65,536토큰 창을 담을 수 없어요. 컨텍스트 창이 더 큰 모델을 고르세요.`;
+      case "pl":
+        return `${model} nie mieści okna 65 536 tokenów, którego Infinitary potrzebuje w Ollama. Wybierz model z większym oknem kontekstu.`;
       case "pt-BR":
         return `${model} não comporta uma janela de 65.536 tokens, de que o Infinitary precisa no Ollama. Escolha um modelo com janela de contexto maior.`;
       case "ru":

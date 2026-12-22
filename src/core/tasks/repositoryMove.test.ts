@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
 import { seedProject } from "../workspace/seedProject";
+import type { ChangeEvidenceUpdate } from "./taskDeliveries";
 import { TaskService } from "./taskService";
 
 /**
@@ -94,9 +95,21 @@ describe("a repository move of a task prepared to publish through a fork", () =>
   const prepared = {
     publicationOrigin: "https://github.com/someone/harbor-ledger.git",
     publicationPushOrigin: "git@github.com:someone/harbor-ledger.git",
-    contribution: { destination: "fork" },
-    contributionState: "ready",
-  } as never;
+    contribution: {
+      upstream: {
+        id: 1,
+        fullName: "acme/harbor-ledger",
+        origin: "https://github.com/acme/harbor-ledger.git",
+      },
+      fork: {
+        id: 2,
+        fullName: "someone/harbor-ledger",
+        origin: "https://github.com/someone/harbor-ledger.git",
+      },
+      destination: "fork",
+    },
+    contributionState: { number: 7, state: "open" },
+  } satisfies ChangeEvidenceUpdate;
 
   function seeded() {
     const { db, tasks, work } = setup();

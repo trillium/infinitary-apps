@@ -1,6 +1,6 @@
 # Zen mode takes this computer's window to the whole screen
 
-- Status: kept (compared with upstream 7fdd090c2, the commit the fork carries; upstream has no such mode)
+- Status: kept (compared with upstream v0.8.20 205dcebba, the commit the fork carries; upstream has no such mode)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
 
@@ -18,7 +18,7 @@ src/main/windowZen.ts (`followWindowZen`), src/main/mainWindow.ts, src/main/appM
 
 ## Checked against upstream
 
-Upstream 7fdd090c2 has no full-screen mode of its own; its View menu's Toggle Full Screen is Electron's role and changes nothing in the window.
+Upstream v0.8.20 205dcebba has no full-screen mode of its own; its View menu's Toggle Full Screen is Electron's role and changes nothing in the window.
 
 ## For the merge
 

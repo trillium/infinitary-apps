@@ -250,10 +250,6 @@ html[data-rails-folded]:not([data-rails-folded-for-settings])
     padding var(--dur-med) var(--ease-out),
     visibility 0s linear var(--dur-med);
 }
-/* Only what a rail draws takes the pointer: its panels, the create-your-own-
-   panel slot and More. The rest of its column, such as the space above
-   collapsed headers at its foot, is the stage, where the crew under it are
-   read and pressed as anywhere else (docs/crew-orbits.md). */
 /* Zen mode (docs/renderer.md, "Zen mode"): the top bar steps out of the window and
    returns over it while the pointer rests on the top edge (`data-zen-bar`,
    app/zenMode.ts). The side panels fold through `data-rails-folded`. Out of
@@ -284,6 +280,10 @@ html[data-zen][data-zen-bar] [data-topbar] {
   background: var(--bg-2);
   border-bottom: 1px solid var(--line-1);
 }
+/* Only what a rail draws takes the pointer: its panels, the create-your-own-
+   panel slot and More. The rest of its column, such as the space above
+   collapsed headers at its foot, is the stage, where the crew under it are
+   read and pressed as anywhere else (docs/crew-orbits.md). */
 [data-rail] {
   flex: 0 0 auto;
   box-sizing: border-box;

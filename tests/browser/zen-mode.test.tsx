@@ -96,8 +96,9 @@ test("the button enters Zen, the top bar returns after a 300 ms rest on the top 
   await expect.poll(() => saved.zenOffered).toBe(false);
   expect(saved.zen).toBe(false);
   await expect.poll(() => root.hasAttribute("data-zen")).toBe(false);
-  expect(root.hasAttribute("data-rails-folded")).toBe(false);
+  // Settings folds the rails itself while it is open, so the Zen fold shows only once it closes.
   await userEvent.keyboard("{Escape}");
+  await expect.poll(() => root.hasAttribute("data-rails-folded")).toBe(false);
   await expect.poll(() => bar()?.querySelector("[data-topbar-actions]") !== null).toBe(true);
   expect(zenButton()).toBeNull();
 });

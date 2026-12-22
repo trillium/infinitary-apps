@@ -45,6 +45,7 @@ A recorded `reply`, or a recorded revision's reply, is from before a line named 
 A recorded `steer_crewmate` without `response_mode` replays as `guidance-only`: the archived model was never asked to submit a correlated response, so a new default expectation would manufacture missing-answer wakes the recording cannot answer.
 An explicitly recorded response mode passes through unchanged; the replay never guesses a response from an ordinary recorded report.
 A recorded `emit_card` note is from before INF-2714, when a note named its task with `task_id` or asserted `standalone`: the engine drops `standalone` and moves a note's `task_id` into `related` (`recordedAttribution`), unless the note relayed a review, so the note files as the first mate's own answer and links to the task it was about.
+A recorded note also predates `owes`, which the host asks a note for once when its captain message has no work started, so a recorded note plays with `owes: []`, nothing owed, and the replay files and refuses nothing for it (`recordedAttribution`).
 Duplicate pairs still pair such an answer with the task it restates: a first mate card with no task counts on its record's one `related` task (`pairedOn`).
 
 Task rows that existed before the recording starts are seeded through the one writer.

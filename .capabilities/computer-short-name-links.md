@@ -1,6 +1,6 @@
 # Cards link the person's computers by their short names, on by default with a switch
 
-- Status: kept (compared with upstream main 7fdd090c2, the commit the fork carries)
+- Status: kept (compared with upstream release v0.8.20 205dcebba, the commit the fork carries)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
 - Present in the tree: `src/renderer/src/cards/computerNames.ts` `src/renderer/src/webView/pageComputers.ts` `src/shared/contract-changes/computer-links.md`
@@ -19,8 +19,8 @@ src/shared/linkify.ts (`COMPUTER_ADDRESS_IN_TEXT`, `computerLinkNames`, `address
 
 ## Checked against upstream
 
-Upstream 7fdd090c2's `isSafeCardHref` opens plain http only to loopback and `.localhost` names, and its bridge links only scheme-anchored addresses, so a short name with a port stays words there.
+Upstream v0.8.20 205dcebba's `isSafeCardHref` and its bridge's `opens` open plain http only to loopback and `.localhost` names, and its bridge links only scheme-anchored addresses, so a short name with a port stays words there. That release also caps the address a link may carry (issue #699): `FRAME_LINK_HREF_MAX` for a card body, through the bridge's `ADDRESS_MAX`, and `OPEN_EXTERNAL_HREF_MAX` for a thread, through `splitCardBodyUrls`'s `max` argument.
 
 ## For the merge
 
-Keep. No saved-data migration: the switch is its own `computer-links` row, written only while off, and a named contract change. Through a conflict in src/shared/plugins/frameScript.ts or frameLinkScript.ts, keep the `computers` branch of the message handler and its `unlinkAddresses` call, then re-pin `FRAME_BRIDGE_SHA256` and regenerate the phone card hosts (`node scripts/generate-phone-cards.ts`).
+Keep. No saved-data migration: the switch is its own `computer-links` row, written only while off, and a named contract change. Through a conflict in src/shared/plugins/frameScript.ts or frameLinkScript.ts, keep the `computers` branch of the message handler and its `unlinkAddresses` call, then re-pin `FRAME_BRIDGE_SHA256` and regenerate the phone card hosts (`node scripts/generate-phone-cards.ts`). Keep upstream's length cap ahead of the computer names: `opens` checks `ADDRESS_MAX` before its `computer` branch, and `splitCardBodyUrls(body, max, computers)` keeps upstream's `max` as its second argument and holds the address a press opens, `http://` and the words for a short name, to it.

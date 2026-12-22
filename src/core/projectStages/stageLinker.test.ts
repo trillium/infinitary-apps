@@ -68,7 +68,7 @@ function setup(answer: Answer) {
 
 describe("the stage linker", () => {
   it("links a new task to the gate the model names", async () => {
-    const { service, linker, created, setGoal } = setup({
+    const { service, linker, created, setGoal, offered } = setup({
       outcome: "answered",
       value: "saved-data-survives",
     });
@@ -76,6 +76,7 @@ describe("the stage linker", () => {
     linker.heard(created("BAP-1"));
     await linker.idle();
     expect(service.linkOf("BAP-1")).toEqual({ gate: "saved-data-survives", setter: "decision" });
+    expect(offered[0]).toContain("saved-data-survives");
   });
 
   it("links an aim stage, and links nothing when the model abstains or says none", async () => {

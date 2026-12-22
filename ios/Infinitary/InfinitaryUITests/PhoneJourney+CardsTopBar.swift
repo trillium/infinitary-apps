@@ -209,6 +209,7 @@ extension PhoneJourney {
         // The fork's rule puts the feature behind More room for cards, which ships on: turned off, reading the long card
         // down keeps every bar where it stood.
         tapOnPhone(app.buttons["phone-settings"])
+        showThisPhoneSide()
         let appearanceRow = app.buttons["phone-settings-appearance"]
         XCTAssertTrue(appearanceRow.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(appearanceRow)

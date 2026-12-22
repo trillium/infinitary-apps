@@ -40,8 +40,9 @@ export type UiAction = { id: string; channels: readonly string[]; run: UiActionR
  * - a setting or act of the app action catalog (`src/shared/actions.ts`)
  *   takes `action.<catalog id>`, derived in `uiActionOf`, never written here;
  * - a window command keeps its own id;
- * - the card, task and chat acts the catalog does not hold are the rows
- *   below, one id per act, named `action.<area>.<verb>`.
+ * - every other act (card, task, chat, navigation, and the settings and
+ *   device acts the catalog does not hold) is a row below, one id per act,
+ *   named `action.<area>.<verb>`.
  * `uiActions.test.ts` refuses a contract channel that has none of these and
  * is not in `NOT_AN_ACTION`, so a new action comes with its id.
  */
@@ -106,6 +107,41 @@ const ROWS: readonly (readonly [string, readonly string[], UiActionRun])[] = [
   ["action.chat.show-everything", [], "control"],
   ["action.chat.attach-file", [], "input"],
   ["action.chat.talk", ["inf:voice:status"], "input"],
+  ["action.app.reset", ["inf:app:reset-prepare"], "input"],
+  ["action.update.hold", ["inf:update:hold"], "input"],
+  ["action.project.suggest-tags", ["inf:projects:suggest-tags"], "input"],
+  ["action.runbook.folder", ["inf:runbooks:folder"], "input"],
+  ["action.settings.keys", ["inf:settings:keys:set"], "input"],
+  ["action.secret.entry", ["inf:secrets:entry"], "input"],
+  ["action.secret.enroll", ["inf:secrets:enroll"], "input"],
+  ["action.secret.decide", ["inf:secrets:decide"], "input"],
+  ["action.secret.keep", ["inf:secrets:keep"], "input"],
+  ["action.secret.bring", ["inf:secrets:bring"], "input"],
+  ["action.device.add", ["inf:devices:add"], "input"],
+  ["action.device.home-at", ["inf:devices:home-at"], "input"],
+  ["action.device.push", ["inf:devices:push"], "input"],
+  ["action.device.fold", ["inf:devices:fold"], "input"],
+  ["action.device.sign-in", ["inf:devices:sign-in"], "input"],
+  ["action.device.sign-out", ["inf:devices:sign-out"], "input"],
+  ["action.device.forge-sign-in", ["inf:devices:forge-sign-in"], "input"],
+  ["action.device.forge-sign-out", ["inf:devices:forge-sign-out"], "input"],
+  ["action.account.custom-connect", ["inf:accounts:custom:connect"], "input"],
+  ["action.integration.sign-in-again", ["inf:integrations:sign-in-again"], "input"],
+  ["action.settings.local-orchestrator", ["inf:settings:local-orchestrator:set"], "input"],
+  ["action.home.reset", ["inf:home-reset:start"], "input"],
+  ["action.browser.remove-sign-in", ["inf:browser:sign-ins:remove"], "input"],
+  ["action.browser.remove-all-sign-ins", ["inf:browser:sign-ins:remove-all"], "input"],
+  ["action.settings.own-list-remove", ["inf:settings:own-list:remove"], "input"],
+  ["action.settings.own-list-join", ["inf:settings:own-list:join"], "input"],
+  ["action.settings.web-search-add", ["inf:settings:web-search:add"], "input"],
+  ["action.settings.usage-connection-save", ["inf:settings:usage-connection:save"], "input"],
+  ["action.settings.claude-token-mint", ["inf:settings:claude-tokens:mint"], "input"],
+  ["action.plugin.update", ["inf:plugins:update"], "input"],
+  ["action.plugin.settings", ["inf:plugins:settings:change"], "input"],
+  ["action.settings.leave", [], "control"],
+  ["action.settings.open-section", [], "input"],
+  ["action.nav.fold-panel", [], "input"],
+  ["action.nav.window-control", [], "input"],
 ];
 
 export const UI_ACTIONS: readonly UiAction[] = ROWS.map(([id, channels, run]) => ({

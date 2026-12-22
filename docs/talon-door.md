@@ -125,7 +125,8 @@ Where Annotate cannot reach, which is every word outside a card's body, such as 
 
 Cursorless sends a custom word as `executeCommand` with a command id and its target.
 The id is a window command of the catalog or a panel's, run on the card or task under the hat after that card is shown, or an action's id.
-Every action a person takes has an id: a setting or act of the app action catalog (`src/shared/actions.ts`) takes `action.<catalog id>` (`action.device-invite`), a window command keeps its own id, and the card, task and chat acts the catalog does not hold are the rows of `src/shared/uiActions.ts`, one id per act, named `action.<area>.<verb>`.
+Every action a person takes has an id: a setting or act of the app action catalog (`src/shared/actions.ts`) takes `action.<catalog id>` (`action.device-invite`), a window command keeps its own id, and every other act a person presses (card, task, chat, navigation, and the settings and device acts the catalog does not hold) is a row of `src/shared/uiActions.ts`, one id per act, named `action.<area>.<verb>`.
+Only the crew's own calls, plumbing, and steps a press starts inside a sign-in, a setup or a dialog have none.
 A task action (`action.task.start`, `.queue`, `.drop`, `.pin`, `.interrupt` and the like) runs on the task a recorded task key in the hat's words names (a key-shaped word like UTF-8 that names no task does not count), otherwise the card's task, through the same calls the record's buttons make.
 An action that needs words, a choice or a file a spoken id does not carry (a reply, a catalog line's value, an attachment) has its id so a word can be tied to it, and is refused in words until it can run; a control the page draws where it is (a link, a settings exit) is refused in words that point at its own hat.
 The card's page and the section under the hat run from their id.

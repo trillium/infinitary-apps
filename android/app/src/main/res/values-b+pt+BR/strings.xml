@@ -2151,7 +2151,7 @@
     <string name="cursorlessPanelCardNoMatch">Nothing on this page matches.</string>
     <string name="cursorlessPanelCardNote1">Append, indent, fold, rename, hover and git have no meaning on this window, so it refuses them by name.</string>
     <string name="cursorlessPanelCardNote2">Scout all and snip make are refused here.</string>
-    <string name="cursorlessPanelCardNote3">Code scopes such as function and class find nothing, since this window holds no syntax trees.</string>
+    <string name="cursorlessPanelCardNote3">Code scopes such as function and class work only on a block of code or a crewmate\'s edit in a language the app parses, find nothing on other words and are not listed on this page.</string>
     <string name="cursorlessPanelCardNote4">The window has one selection, so a command that would add another is refused.</string>
     <string name="cursorlessPanelCardNote5">These are Cursorless\'s own words; a Talon file of your own may speak some of them differently.</string>
     <string name="cursorlessPanelCardNotes">Notes</string>

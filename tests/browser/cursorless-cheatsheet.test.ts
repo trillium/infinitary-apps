@@ -152,7 +152,7 @@ describe("the words the page lists besides actions", () => {
     expect(answer.ran, answer.message).toBe(true);
   });
 
-  test("a scope of code finds nothing, so the page does not list it", async () => {
+  test("a scope of code finds nothing in a message box, so the page does not list it", async () => {
     const answer = await run({
       type: "primitive",
       modifiers: [{ type: "containingScope", scopeType: { type: "functionName" } }],

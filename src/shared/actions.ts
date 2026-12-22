@@ -16,6 +16,7 @@ import { cardMoveLines } from "./cardMoveActions";
 import { cardPressLines } from "./cardPressActions";
 import { type AppCostLimitView, costLimitSchema, formatUsd } from "./costLimit";
 import { crewActionsLines } from "./crewActionsActions";
+import { shortReloadLines } from "./shortReloadActions";
 import { crewSimpleOnlyLines } from "./crewSimpleOnlyActions";
 import { crewSpeedSchema, SPEED_NAMES } from "./crewSpeed";
 import { type DecisionsView, decisionAnswererSchema, decisionModelDone } from "./decisions";
@@ -1498,6 +1499,7 @@ const actionLines = {
   ...cardMoveLines,
   ...summaryPointLines,
   ...crewActionsLines,
+  ...shortReloadLines,
   ...crewSimpleOnlyLines,
   ...keptFilesLines,
   ...settingsActs,

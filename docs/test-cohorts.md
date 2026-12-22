@@ -543,6 +543,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/jobs/jobManager.test.ts` | bash jobs, the login shell | 5 s default |
 | `src/core/personal/workspace.test.ts` | real git, at the run's own priority | 5 s default |
 | `tests/local-codesign.test.ts` | node, a stub `security` | 5 s default |
+| `tests/team-codesign.test.ts` | node, the Mac's own openssl, a stub `security` and `codesign` | 5 s default |
 | `tests/app-switch.test.ts` | bash, plutil, a stand-in app compiled with the C compiler and a stand-in launchctl, on a scratch home | 60 s (Mac slowest 4 s) |
 | `tests/fleet-upgrade.test.ts` | bash, plutil and real git worktrees, with a stand-in ssh, tailscale, build command and app-switch, on scratch homes | 60 s (Mac slowest 4.3 s) |
 | `tests/app-hotfix.test.ts` | bash, git, plutil, the real `app-switch.sh install` and `saved-data-facts.mjs` on a scratch repository and home, with a stand-in build | 60 s |

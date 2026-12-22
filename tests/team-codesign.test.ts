@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -45,9 +45,20 @@ function material() {
   chmodSync(fakeSecurity, 0o755);
   chmodSync(fakeCodesign, 0o755);
   openssl([
-    "req", "-x509", "-newkey", "rsa:2048", "-sha256", "-nodes", "-days", "1",
-    "-subj", "/CN=Infinitary Local Dev",
-    "-keyout", join(dir, "k.pem"), "-out", join(dir, "local-codesign.cert.pem"),
+    "req",
+    "-x509",
+    "-newkey",
+    "rsa:2048",
+    "-sha256",
+    "-nodes",
+    "-days",
+    "1",
+    "-subj",
+    "/CN=Infinitary Local Dev",
+    "-keyout",
+    join(dir, "k.pem"),
+    "-out",
+    join(dir, "local-codesign.cert.pem"),
   ]);
   writeFileSync(join(dir, "secret"), "test-secret\n", { mode: 0o600 });
   writeFileSync(join(dir, "local-codesign.p12"), "bundle");
@@ -71,33 +82,94 @@ function material() {
       env: { ...env, ...extra },
     });
   const lines = (file: string) =>
-    existsSync(file) ? readFileSync(file, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l) as string[]) : [];
-  return { dir, env, node, securityCalls: () => lines(securityLog), codesignCalls: () => lines(codesignLog) };
+    existsSync(file)
+      ? readFileSync(file, "utf8")
+          .trim()
+          .split("\n")
+          .filter(Boolean)
+          .map((l) => JSON.parse(l) as string[])
+      : [];
+  return {
+    dir,
+    env,
+    node,
+    securityCalls: () => lines(securityLog),
+    codesignCalls: () => lines(codesignLog),
+  };
 }
 
 /** The SHA-1 `security find-identity` prints for a certificate file. */
 function sha1Of(cer: string) {
-  const out = execFileSync("/usr/bin/openssl", ["x509", "-inform", "DER", "-in", cer, "-noout", "-fingerprint", "-sha1"], { encoding: "utf8" });
+  const out = execFileSync(
+    "/usr/bin/openssl",
+    ["x509", "-inform", "DER", "-in", cer, "-noout", "-fingerprint", "-sha1"],
+    { encoding: "utf8" },
+  );
   return (/=([0-9A-F:]+)/.exec(out)?.[1] ?? "").replaceAll(":", "");
 }
 
 /** A certificate for the pending key with the subject Apple gives a development certificate of `unit`, issued by a CA called `issuer`. */
-function issue(dir: string, unit: string, issuer = "Apple Worldwide Developer Relations Certification Authority", tag = unit) {
+function issue(
+  dir: string,
+  unit: string,
+  issuer = "Apple Worldwide Developer Relations Certification Authority",
+  tag = unit,
+) {
   const caKey = join(dir, `ca-${tag}.key`);
   const caCert = join(dir, `ca-${tag}.pem`);
-  openssl(["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1", "-subj", `/CN=${issuer}`, "-keyout", caKey, "-out", caCert]);
+  openssl([
+    "req",
+    "-x509",
+    "-newkey",
+    "rsa:2048",
+    "-nodes",
+    "-days",
+    "1",
+    "-subj",
+    `/CN=${issuer}`,
+    "-keyout",
+    caKey,
+    "-out",
+    caCert,
+  ]);
   // Apple issues from the request's public key under its own subject, so rebuild the request with the wanted one.
   const csr = join(dir, `request-${tag}.csr`);
-  openssl(["req", "-new", "-key", join(dir, "team-codesign.key.pem"), "-subj", `/OU=${unit}/CN=Apple Development: Test (ABCDE12345)`, "-out", csr]);
+  openssl([
+    "req",
+    "-new",
+    "-key",
+    join(dir, "team-codesign.key.pem"),
+    "-subj",
+    `/OU=${unit}/CN=Apple Development: Test (ABCDE12345)`,
+    "-out",
+    csr,
+  ]);
   const out = join(dir, `issued-${tag}.cer`);
-  openssl(["x509", "-req", "-in", csr, "-CA", caCert, "-CAkey", caKey, "-CAcreateserial", "-days", "1", "-outform", "DER", "-out", out]);
+  openssl([
+    "x509",
+    "-req",
+    "-in",
+    csr,
+    "-CA",
+    caCert,
+    "-CAkey",
+    caKey,
+    "-CAcreateserial",
+    "-days",
+    "1",
+    "-outform",
+    "DER",
+    "-out",
+    out,
+  ]);
   return out;
 }
 
 type Material = ReturnType<typeof material>;
 const requestedKey = (m: Material) => m.node(teamScript, ["request"]);
 /** Installs `cer` the way a Mac whose keychain holds it with a full chain answers. */
-const install = (m: Material, cer: string) => m.node(teamScript, ["install", cer], { INFINITARY_FAKE_TEAM_SHA1: sha1Of(cer) });
+const install = (m: Material, cer: string) =>
+  m.node(teamScript, ["install", cer], { INFINITARY_FAKE_TEAM_SHA1: sha1Of(cer) });
 
 describe.skipIf(!onMacOS)("installing the team certificate", () => {
   it("makes a request, then puts the certificate and its key only in the dedicated keychain", () => {
@@ -112,18 +184,31 @@ describe.skipIf(!onMacOS)("installing the team certificate", () => {
     expect(installed.status).toBe(0);
 
     const identity = JSON.parse(readFileSync(join(m.dir, "team-identity.json"), "utf8"));
-    expect(identity).toMatchObject({ name: "Apple Development: Test (ABCDE12345)", teamId: TEAM, sha1: sha1Of(cer).toLowerCase() });
-    expect(existsSync(join(m.dir, "team-codesign.key.pem")), "the raw key is gone once it is in the bundle").toBe(false);
+    expect(identity).toMatchObject({
+      name: "Apple Development: Test (ABCDE12345)",
+      teamId: TEAM,
+      sha1: sha1Of(cer).toLowerCase(),
+    });
+    expect(
+      existsSync(join(m.dir, "team-codesign.key.pem")),
+      "the raw key is gone once it is in the bundle",
+    ).toBe(false);
 
     const calls = m.securityCalls();
     const keychain = join(m.dir, "infinitary-local.keychain-db");
-    const imported = calls.find((c) => c[0] === "import" && c.includes(join(m.dir, "team-codesign.p12")));
+    const imported = calls.find(
+      (c) => c[0] === "import" && c.includes(join(m.dir, "team-codesign.p12")),
+    );
     expect(imported, "the team bundle is imported").toBeDefined();
     expect(imported).toContain(keychain);
     expect(imported).toContain("/usr/bin/codesign");
     expect(calls.some((c) => c[0] === "set-key-partition-list" && c.includes(keychain))).toBe(true);
-    const keyOps = calls.filter((c) => ["import", "set-key-partition-list", "unlock-keychain", "find-identity"].includes(c[0] ?? ""));
-    expect(keyOps.flat(), "no key operation reaches the login keychain").not.toContain(LOGIN_KEYCHAIN);
+    const keyOps = calls.filter((c) =>
+      ["import", "set-key-partition-list", "unlock-keychain", "find-identity"].includes(c[0] ?? ""),
+    );
+    expect(keyOps.flat(), "no key operation reaches the login keychain").not.toContain(
+      LOGIN_KEYCHAIN,
+    );
     expect(calls.flat(), "no call asks for a password dialog").not.toContain("-u");
   });
 
@@ -187,8 +272,12 @@ describe.skipIf(!onMacOS)("the fork's sign hook", () => {
   const runHook = (m: Material, extra: NodeJS.ProcessEnv = {}) =>
     spawnSync(
       process.execPath,
-      ["--input-type=module", "-e", `import { sign } from ${JSON.stringify(forkHook)};
-        try { await sign({ app: "/Applications/Fake.app" }); console.log("signed"); } catch (e) { console.log("refused: " + e.message); }`],
+      [
+        "--input-type=module",
+        "-e",
+        `import { sign } from ${JSON.stringify(forkHook)};
+        try { await sign({ app: "/Applications/Fake.app" }); console.log("signed"); } catch (e) { console.log("refused: " + e.message); }`,
+      ],
       { cwd: repoRoot, encoding: "utf8", env: { ...m.env, ...extra } },
     );
 
@@ -213,8 +302,13 @@ describe.skipIf(!onMacOS)("the fork's sign hook", () => {
     rmSync(join(m.dir, "team-codesign.p12"));
 
     const result = runHook(m, { INFINITARY_FAKE_TEAM_SHA1: "" });
-    expect(result.stdout).toContain("refused: the signing keychain lost Apple Development: Test (ABCDE12345)");
-    expect(m.codesignCalls().some((c) => c.includes("--sign")), "nothing was signed with another certificate").toBe(false);
+    expect(result.stdout).toContain(
+      "refused: the signing keychain lost Apple Development: Test (ABCDE12345)",
+    );
+    expect(
+      m.codesignCalls().some((c) => c.includes("--sign")),
+      "nothing was signed with another certificate",
+    ).toBe(false);
   });
 
   it("rejects a bundle signed by another team", () => {
@@ -226,11 +320,17 @@ describe.skipIf(!onMacOS)("the fork's sign hook", () => {
 
     const result = spawnSync(
       process.execPath,
-      ["--input-type=module", "-e", `import { assertSignedByTeam } from ${JSON.stringify(teamScript)};
-        try { assertSignedByTeam("/Applications/Fake.app", ${JSON.stringify(identity.teamId)}); console.log("accepted"); } catch (e) { console.log("refused: " + e.message); }`],
+      [
+        "--input-type=module",
+        "-e",
+        `import { assertSignedByTeam } from ${JSON.stringify(teamScript)};
+        try { assertSignedByTeam("/Applications/Fake.app", ${JSON.stringify(identity.teamId)}); console.log("accepted"); } catch (e) { console.log("refused: " + e.message); }`,
+      ],
       { cwd: repoRoot, encoding: "utf8", env: { ...m.env, INFINITARY_FAKE_TEAM_ID: "Y44V95NP6K" } },
     );
-    expect(result.stdout).toContain(`refused: /Applications/Fake.app is signed with team Y44V95NP6K, not ${TEAM}`);
+    expect(result.stdout).toContain(
+      `refused: /Applications/Fake.app is signed with team Y44V95NP6K, not ${TEAM}`,
+    );
   });
 });
 
@@ -239,7 +339,10 @@ describe.skipIf(!onMacOS)("verifying a packaged fork app", () => {
   const localRequirement = 'identifier "x" and certificate leaf = H"abc"';
   const teamInstalled = (m: Material) => {
     writeFileSync(join(m.dir, "designated-requirement.txt"), `${localRequirement}\n`);
-    writeFileSync(join(m.dir, "team-identity.json"), JSON.stringify({ name: "Apple Development: Test (ABCDE12345)", sha1: "ab", teamId: TEAM }));
+    writeFileSync(
+      join(m.dir, "team-identity.json"),
+      JSON.stringify({ name: "Apple Development: Test (ABCDE12345)", sha1: "ab", teamId: TEAM }),
+    );
   };
 
   it("expects the team requirement and the team identifier once the certificate is installed", () => {
@@ -248,14 +351,20 @@ describe.skipIf(!onMacOS)("verifying a packaged fork app", () => {
     // The bundle does not carry the local identity, so only the team can pass it.
     const failLocal = { INFINITARY_FAKE_VERIFY_FAIL_WHEN: "certificate leaf = H" };
 
-    const signedByTeam = m.node(verifyScript, ["--packaged", app], { ...failLocal, INFINITARY_FAKE_TEAM_ID: TEAM });
+    const signedByTeam = m.node(verifyScript, ["--packaged", app], {
+      ...failLocal,
+      INFINITARY_FAKE_TEAM_ID: TEAM,
+    });
     expect(signedByTeam.status).toBe(0);
     const verified = m.codesignCalls().find((c) => c.includes("--verify"));
     expect(verified?.join(" ")).toContain(
       `=identifier "com.getinfinitary.infinitary.dev" and anchor apple generic and certificate leaf[subject.OU] = "${TEAM}"`,
     );
 
-    const signedByAnotherTeam = m.node(verifyScript, ["--packaged", app], { ...failLocal, INFINITARY_FAKE_TEAM_ID: "Y44V95NP6K" });
+    const signedByAnotherTeam = m.node(verifyScript, ["--packaged", app], {
+      ...failLocal,
+      INFINITARY_FAKE_TEAM_ID: "Y44V95NP6K",
+    });
     expect(signedByAnotherTeam.status).toBe(1);
     expect(signedByAnotherTeam.stdout).toContain(`FAIL ${app}`);
   });
@@ -264,7 +373,9 @@ describe.skipIf(!onMacOS)("verifying a packaged fork app", () => {
     const m = material();
     teamInstalled(m);
     // The bundle fails the team requirement (the local certificate is no Apple one) and meets the local one.
-    const result = m.node(verifyScript, ["--packaged", app], { INFINITARY_FAKE_VERIFY_FAIL_WHEN: "anchor apple generic" });
+    const result = m.node(verifyScript, ["--packaged", app], {
+      INFINITARY_FAKE_VERIFY_FAIL_WHEN: "anchor apple generic",
+    });
     expect(result.status).toBe(0);
     expect(result.stdout).toContain(`ok   ${app}`);
   });
@@ -274,6 +385,11 @@ describe.skipIf(!onMacOS)("verifying a packaged fork app", () => {
     writeFileSync(join(m.dir, "designated-requirement.txt"), `${localRequirement}\n`);
     const result = m.node(verifyScript, ["--packaged", app]);
     expect(result.status).toBe(0);
-    expect(m.codesignCalls().find((c) => c.includes("--verify"))?.join(" ")).toContain(`=${localRequirement}`);
+    expect(
+      m
+        .codesignCalls()
+        .find((c) => c.includes("--verify"))
+        ?.join(" "),
+    ).toContain(`=${localRequirement}`);
   });
 });

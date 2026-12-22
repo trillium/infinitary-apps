@@ -206,7 +206,7 @@ class CardsMediaJourney : Journey() {
      */
     private fun readTheCardAloud() {
         assertFalse("Nothing reads before the press\n${dump()}", exists(reading()))
-        val speaker = reveal("the card's speaker", By.res("read-aloud-card"))
+        val speaker = cardSpeaker()
         assertEquals(READ_ALOUD, speaker.contentDescription)
         speaker.click()
         val count = reveal("the reading's line count", By.res("card-reading-count"), timeout = READ_START_MS)
@@ -248,8 +248,9 @@ class CardsMediaJourney : Journey() {
         reveal("the clip's Listen button", By.text(LISTEN), By.desc(LISTEN)).click()
         reveal("the sound strip's toggle", soundToggle(), timeout = PLAYER_MS)
         assertTrue("A clip stops the reading\n${dump()}", waitForGone(reading()))
+        speakerReads(READ_ALOUD, "A clip stops the reading")
         // Stop ends a reading and leaves the card as it was.
-        reveal("the card's speaker", By.res("read-aloud-card")).click()
+        cardSpeaker().click()
         reveal("the reading's line count", By.res("card-reading-count"), timeout = READ_START_MS)
         readingControl("card-reading-stop").click()
         assertTrue("Stop ends the reading\n${dump()}", waitForGone(reading()))
@@ -259,9 +260,10 @@ class CardsMediaJourney : Journey() {
         reveal("the reading Ctrl+Alt+S started", By.res("card-reading-count"), timeout = READ_START_MS)
         readKey()
         assertTrue("Ctrl+Alt+S pressed again stops it\n${dump()}", waitForGone(reading()))
+        speakerReads(READ_ALOUD, "Ctrl+Alt+S pressed again stops it")
         // Read cards aloud turned off, as Settings' switch does (PhoneSettingsScreensTest presses it), stops a reading
         // and takes the speaker away; on again brings the speaker back.
-        reveal("the card's speaker", By.res("read-aloud-card")).click()
+        cardSpeaker().click()
         reveal("the reading's line count", By.res("card-reading-count"), timeout = READ_START_MS)
         instrumentation.runOnMainSync { CardReader.enable(false) }
         assertTrue("Turning Read cards aloud off stops the reading\n${dump()}", waitForGone(reading()))
@@ -280,13 +282,28 @@ class CardsMediaJourney : Journey() {
 
     private fun readingCount(): String = readingControl("card-reading-count").text
 
+    /** A tap on a body line can leave the strip below the column's edge, so the toggle is scrolled to before it is read. */
     private fun readingToggleReads(word: String, why: String) {
-        eventually("$why: the reading's toggle never read $word") { device.findObject(By.res("card-reading-toggle"))?.contentDescription == word }
+        eventually("$why: the reading's toggle never read $word") { revealOrNull(listOf(By.res("card-reading-toggle")))?.contentDescription == word }
     }
 
     private fun speakerReads(word: String, why: String) {
-        eventually("$why: the speaker never read $word") { device.findObject(By.res("read-aloud-card"))?.contentDescription == word }
+        eventually("$why: the speaker never read $word") { shownSpeaker()?.contentDescription == word }
     }
+
+    private fun cardSpeaker(): UiObject2 = eventually("Never showed in the card's bar: the card's speaker") { shownSpeaker() }
+
+    /**
+     * The shown card's speaker. It sits in the card's bar, above the scrolling column `reveal` looks in, so it is found by
+     * that column's width instead, which also leaves out a speaker on the next card's bar.
+     */
+    private fun shownSpeaker(): UiObject2? = runCatching {
+        val column = shownColumn()?.visibleBounds ?: return@runCatching null
+        device.findObjects(By.res("read-aloud-card")).firstOrNull { node ->
+            val bounds = node.visibleBounds
+            !bounds.isEmpty && bounds.centerX() in column.left until column.right
+        }
+    }.getOrNull()
 
     /**
      * The iPhone's thread steps: a first mate message in the thread reads from its own speaker in the strip, and the
@@ -294,8 +311,9 @@ class CardsMediaJourney : Journey() {
      */
     private fun readFromTheThread() {
         reveal("a thread message's speaker", By.res("read-aloud-message")).click()
-        reveal("the thread message's reading strip", reading(), timeout = READ_START_MS)
-        readingControl("card-reading-stop").click()
+        // The back's strip sits in its foot, under the thread's own scroll that `reveal` looks in, and stays on screen.
+        requireVisible(reading(), "the thread message's reading strip", timeout = READ_START_MS)
+        requireVisible(By.res("card-reading-stop"), "the thread message strip's Stop").click()
         assertTrue("Stop ends a message's reading\n${dump()}", waitForGone(reading()))
         requireVisible(By.res("read-aloud-reply"), "the message box reply's speaker").click()
         requireVisible(reading(), "the reply's reading strip", timeout = READ_START_MS)
@@ -365,7 +383,7 @@ class CardsMediaJourney : Journey() {
         home("hold-card-action")
         requireVisible(chartColumn, "the chart card on the stage")
         // A reading stops with the card's answer.
-        reveal("the card's speaker", By.res("read-aloud-card")).click()
+        cardSpeaker().click()
         reveal("the reading's line count", By.res("card-reading-count"), timeout = READ_START_MS)
         reveal("the body's choice", By.text(BODY_CHOICE)).click()
         home("card-action-held")

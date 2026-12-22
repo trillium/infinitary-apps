@@ -124,7 +124,13 @@ export class FoldHold {
     for (const askId of captainAsks(rows)) {
       if (!this.waiting(askId)) continue;
       this.host.tasks.capture.setAskReply(askId, null);
-      this.host.broadcastEvent({ type: "firstmate_reply", text: "", cleared: true, askId });
+      // A window too old to know `cleared` draws the text.
+      this.host.broadcastEvent({
+        type: "firstmate_reply",
+        text: saved(m.shellLastTurnWorking),
+        cleared: true,
+        askId,
+      });
     }
   }
 

@@ -1036,12 +1036,9 @@ export class FirstmateAgent {
       newest?.steer.place,
     );
     session.setThinkingLevel(this.captainThinking);
-    this.hold.sent(served.rows);
     void this.steerRows(session, servedTurn(context, served.rows), held, served.images).then(
       (taken) => {
         if (taken) return this.hold.sent(served.rows);
-        // The block that held the recovery never arrived: the next one has it.
-        this.context.noteFold();
         this.hold.stillWaiting(served.rows);
       },
     );

@@ -6,13 +6,13 @@ extension PhoneJourney {
     /// again by what is in frame (docs/hats.md, "On the iPhone").
     /// Data: this part's computer keeps Cursorless on as every home starts it, with a card whose one-word choice follow
     /// presses, two screens of tasks (tests/helpers/phoneHats.ts) and the real Secrets controller's ask to keep a secret.
-    /// Completion: hats sit over the words in frame as the app opens; a scroll keeps the hats of words still in frame and
-    /// gives hats to the words it brings in, and a tab switch leaves hats over the shown tab's words alone; Settings →
-    /// Keyboard's switch turns them off and on, on the computer too; hat mode's keys take, chuck and change a word in the
-    /// message box, bring and copy a card's word into it, take a word of a card's page and follow its button, refuse
-    /// chuck and follow where they cannot act, and follow presses the card's choice; Escape leaves hat mode; no hat sits
-    /// over a secret box; Show or hide hats hides them and hat mode then says so; Settings over Home leaves no hat over the
-    /// message box's words under it; a computer without the row draws none.
+    /// Completion: hats sit over the words in frame as the app opens, and none over the top bar's or the pager's icons; a
+    /// scroll keeps the hats of words still in frame and gives hats to the words it brings in, and a tab switch leaves hats
+    /// over the shown tab's words alone; Settings → Keyboard's switch turns them off and on, on the computer too; hat
+    /// mode's keys take, chuck and change a word in the message box, bring and copy a card's word into it, take a word of a
+    /// card's page and follow its button, refuse chuck and follow where they cannot act, and follow presses the card's
+    /// choice; Escape leaves hat mode; no hat sits over a secret box; Show or hide hats hides them and hat mode then says
+    /// so; Settings over Home leaves no hat over the message box's words under it; a computer without the row draws none.
     /// Platform: either device's simulator; the probe and its switch exist only in a simulator build of the gate.
     /// Resources: this part's own simulator and test home; no account, sign-in or signing material.
     func testHatsOverWhatIsInFrame() async throws {
@@ -24,6 +24,12 @@ extension PhoneJourney {
         let opened = try waitForHats("hats over the opened app") { $0.on && $0.showing && !$0.hats.isEmpty }
         let height = app.windows.firstMatch.frame.height
         XCTAssertTrue(opened.hats.allSatisfy { (0...Int(height)).contains($0.y) }, "Every hat sits over a word in frame")
+        // Reading takes some icons for characters, the Tasks tab's list for "0-" and the pager's chevrons for "<" and ">".
+        let icons = ["phone-settings", "phone-tabs", "previous-card", "next-card"]
+            .map { app.descendants(matching: .any).matching(identifier: $0).firstMatch }.filter(\.exists).map(\.frame)
+        XCTAssertFalse(icons.isEmpty, app.debugDescription)
+        let hatted = opened.hats.filter { hat in icons.contains { $0.contains(CGPoint(x: hat.x, y: hat.y)) } }
+        XCTAssertEqual(hatted.map(\.word), [], "No icon wears a hat: \(hatsProbe.label)")
         picture("hats-home")
 
         try await hatsFollowFrame(height: height)

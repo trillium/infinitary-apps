@@ -71,7 +71,7 @@ The logins are every Claude account that is on, on this Mac and on each computer
 The rule holds while it is on, two logins or more are signed in and the saved login is among them (`fableHolder`); otherwise every account serves every model it lists.
 
 While it holds, a pick for a Fable model (a model whose id has the word `fable`, `isFableModel`) takes only the accounts signed in as the holder, and a pick for any other Claude model takes only the others (`fableAllows`).
-Once the holder's own Fable allowance is spent, a Fable-scoped window at 0% with its reset still ahead or a standing model hold on a Fable model (`AccountSelector.fableSpent`), the holder serves the other models too.
+Once the holder's own Fable allowance is spent, a Fable-scoped window at 0% with its reset still ahead or a standing model hold on a Fable model (`fableSpentOn` in `src/core/routing/fableAccount.ts`), the holder serves the other models too.
 Fable itself stays on the holder while it is spent, so a Fable task waits for the holder's reset rather than spending another login's Fable allowance.
 The first mate's own work, a pick that names no model (a decision model's pick) and every other provider are never narrowed.
 A switch card offers each waiting task only an account the rule lets serve the model its newest routing named (`AccountSelector.roomElsewhere` with the task), so its click never moves work a turn would let go again.

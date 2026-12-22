@@ -6736,6 +6736,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
+    "connector-admins": [
+      "consent",
+      "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
+    ],
     "allowance-reader-check": [
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"

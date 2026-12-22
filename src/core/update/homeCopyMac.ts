@@ -32,6 +32,7 @@ export function identityOf(report: string): string | null {
     .map((line) => line.slice("Authority=".length));
   if (authorities.length === 0) return null;
   const team = lines.find((line) => line.startsWith("TeamIdentifier="));
+  // i18n-exempt: an identity compared as text, never shown
   const named = team && team !== "TeamIdentifier=not set" ? [`team ${team.slice(15)}`] : [];
   return [...authorities, ...named].join(" > ");
 }
@@ -95,6 +96,7 @@ export function unpackInto(folder: string): {
  * does not quit in a minute is left as it is, and a rename that fails puts
  * the old one back and opens it. Nothing is deleted.
  */
+// i18n-exempt: a shell script, never shown
 const SWAP = `
 pid="$1"; bundle="$2"; staged="$3"; previous="$4"; opener="$5"
 waited=0

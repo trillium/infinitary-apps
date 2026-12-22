@@ -71,6 +71,7 @@ function standIn(
     writeFileSync(join(bundle, "identity"), identity);
   };
   const read = (bundle: string, name: string) => readFileSync(join(bundle, name), "utf8");
+  // i18n-exempt: a stand-in signing identity compared as text, never shown
   write(own, settingFrom(env, "UPDATE_CURRENT_VERSION") ?? "0.0.1", "Stand-in identity");
   return {
     bundle: own,
@@ -79,6 +80,7 @@ function standIn(
       write(
         join(into, "Infinitary.app"),
         settingFrom(env, "HOME_COPY_STAND_IN_VERSION") ?? "0.0.0",
+        // i18n-exempt: a stand-in signing identity compared as text, never shown
         settingFrom(env, "HOME_COPY_STAND_IN_IDENTITY") ?? "Stand-in identity",
       );
     },

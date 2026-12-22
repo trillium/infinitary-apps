@@ -1,7 +1,7 @@
 # The size check leaves upstream's files alone and holds the fork's own
 
 - Status: kept (compared with upstream main a46cd095e)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `cdbff6444`
 - Upstream change: none
 - Present in the tree: `scripts/upstream-files.ts` `scripts/refresh-upstream-files.ts` `.capabilities/upstream-code-files.txt` `tests/upstream-files.test.ts` `release-notes/changes/size-check-leaves-upstream-files.json`
 

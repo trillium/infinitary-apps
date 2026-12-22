@@ -30,6 +30,8 @@ import UIKit
     private(set) var placings = 0
     /// Takes and follows a card's page has not answered yet, so a test can wait for the page to act.
     private(set) var inCard = 0
+    /// The icons the placed reading left without hats, in window points, so a test can see which icons it found.
+    private(set) var icons: [CGRect] = []
 
     var active: Bool { row?.enabled == true && showing }
 
@@ -163,8 +165,9 @@ import UIKit
         let seen = PhoneHatsThumb(window)
         lastThumb = seen
         let size = window.bounds.size, startMoves = moves
+        let icons = window.phoneHatsIconFrames()
         Task { [weak self] in
-            let reading = await PhoneHatsScanner.read(image, size: size)
+            let reading = await PhoneHatsScanner.read(image, size: size, icons: icons)
             guard let self else { return }
             self.scanning = false
             // A frame that moved while it was read, such as a list still gliding, would put each hat beside its word,
@@ -175,6 +178,7 @@ import UIKit
                     self.placed = []
                 }
                 else {
+                    self.icons = icons
                     self.place(reading, engine: engine, row: row, in: window)
                     self.release()
                 }

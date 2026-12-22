@@ -36,7 +36,7 @@ enum PhoneHatsScanner {
 
     /// Reads the words in the picture, off the main thread. Accurate recognition without language correction keeps
     /// each word as drawn, names and numbers included; the fast level misreads them.
-    static func read(_ image: CGImage, size: CGSize) async -> PhoneHatsReading {
+    static func read(_ image: CGImage, size: CGSize, icons: [CGRect]) async -> PhoneHatsReading {
         // The picture is made once and only read from here on.
         nonisolated(unsafe) let image = image
         return await withCheckedContinuation { done in
@@ -49,7 +49,7 @@ enum PhoneHatsScanner {
                 letters.reportCharacterBoxes = true
                 try? VNImageRequestHandler(cgImage: image, options: [:]).perform([request, letters])
                 let boxes = (letters.results ?? []).flatMap { $0.characterBoxes ?? [] }.map { window($0.boundingBox, size) }
-                let lines = (request.results ?? []).compactMap { line(of: $0, letters: boxes, in: size) }
+                let lines = (request.results ?? []).compactMap { line(of: $0, letters: boxes, icons: icons, in: size) }
                 done.resume(returning: PhoneHatsReading(lines: lines.sorted { ($0.frame.minY, $0.frame.minX) < ($1.frame.minY, $1.frame.minX) }, size: size))
             }
         }
@@ -66,11 +66,12 @@ enum PhoneHatsScanner {
     /// place across the word is worked out from the system font's widths, which miss on a monospaced word or a
     /// ligature by up to half a letter.
     /// Reading takes some icons for characters, such as the Tasks tab's list for "0-", a chevron for "<" or the gear for
-    /// "203", and the letter boxes find nothing in them. A word with no letter that no letter box falls in is such an
-    /// icon, so it is left out of the line as spaces, which keeps each character's place, and gets no hat; a line of
-    /// nothing else gives none. A word with a letter stays, since the letter boxes miss some words, such as white words
-    /// on a coloured button.
-    private static func line(of observation: VNRecognizedTextObservation, letters: [CGRect],
+    /// "203". A word read over one of `icons`, the symbol and template pictures UIKit draws, is such an icon whatever
+    /// reading made of it; so is a word with no letter that no letter box falls in, as an icon SwiftUI draws in the
+    /// window's content is. Either is left out of the line as spaces, which keeps each character's place, and gets no
+    /// hat; a line of nothing else gives none. Any other word with a letter stays, since the letter boxes miss some
+    /// words, such as white words on a coloured button.
+    private static func line(of observation: VNRecognizedTextObservation, letters: [CGRect], icons: [CGRect],
                              in size: CGSize) -> PhoneHatsReading.Line? {
         guard let candidate = observation.topCandidates(1).first else { return nil }
         let read = candidate.string
@@ -89,7 +90,8 @@ enum PhoneHatsScanner {
             let box = (try? candidate.boundingBox(for: index..<end)).map { toWindow($0.boundingBox) } ?? frame
             let first = read.utf16.distance(from: read.utf16.startIndex, to: index.samePosition(in: read.utf16) ?? read.utf16.startIndex)
             let found = letters.filter { box.contains(CGPoint(x: $0.midX, y: $0.midY)) }.sorted { $0.minX < $1.minX }
-            if found.isEmpty, !word.contains(where: \.isLetter) {
+            if icons.contains(where: { $0.contains(CGPoint(x: box.midX, y: box.midY)) })
+                || found.isEmpty && !word.contains(where: \.isLetter) {
                 shown.replaceSubrange(first..<(first + word.utf16.count), with: repeatElement(UInt16(0x20), count: word.utf16.count))
                 index = end
                 continue

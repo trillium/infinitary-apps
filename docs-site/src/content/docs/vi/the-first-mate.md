@@ -150,7 +150,7 @@ Nhấn vào các dòng phía trên ô tin nhắn, **Cuộc trò chuyện** trong
 
 Cuộc trò chuyện đọc như một cuộc chat, cũ nhất ở trên cùng, với một dòng cho mỗi ngày:
 
-- tin nhắn của bạn, và toàn bộ câu trả lời của thuyền phó;
+- tin nhắn của bạn, và toàn bộ câu trả lời của thuyền phó, kèm một ô nhỏ dưới câu trả lời cho mỗi thẻ mà câu trả lời đó đã hiển thị, thay đổi hoặc trả lời;
 - mỗi thẻ bạn đã chọn, dưới dạng một ô nhỏ kèm nút bạn đã nhấn;
 - mỗi dòng bạn đã gõ dưới một thẻ, kèm câu trả lời đầu tiên của người viết thẻ.
 

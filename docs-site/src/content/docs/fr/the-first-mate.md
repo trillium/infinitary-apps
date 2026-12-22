@@ -150,7 +150,7 @@ Appuyer sur les lignes au-dessus de la zone de message, **Conversation** dans le
 
 Elle se lit comme une discussion, le plus ancien en haut, avec une ligne pour chaque jour :
 
-- vos messages, et les réponses entières de votre second ;
+- vos messages, et les réponses entières de votre second, avec une vignette sous une réponse pour chaque carte que cette réponse a montrée, modifiée ou à laquelle elle a répondu ;
 - chaque carte sur laquelle vous avez choisi, en petite vignette avec le bouton sur lequel vous avez appuyé ;
 - chaque ligne que vous avez tapée sous une carte, avec la première réponse de son auteur.
 

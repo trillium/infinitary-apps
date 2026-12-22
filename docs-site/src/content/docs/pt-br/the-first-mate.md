@@ -150,7 +150,7 @@ Pressionar as linhas acima da caixa de mensagem, **Conversa** no seletor à esqu
 
 Ela se lê como um chat, com o mais antigo no alto e uma linha para cada dia:
 
-- suas mensagens e as respostas inteiras do seu imediato;
+- suas mensagens e as respostas inteiras do seu imediato, com uma miniatura sob uma resposta para cada cartão que essa resposta mostrou, alterou ou respondeu;
 - cada cartão em que você escolheu, como uma miniatura com o botão que você pressionou;
 - cada linha que você digitou embaixo de um cartão, com a primeira resposta do autor.
 

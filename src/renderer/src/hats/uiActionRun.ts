@@ -125,6 +125,12 @@ const CARD_COMMANDS = new Set([
   "task.move-computer",
   "task.close-done",
   "task.edit-tags",
+  "browser.control",
+  "browser.page",
+  "browser.address",
+  "browser.card",
+  "focus.card-reply",
+  "focus.card-body",
 ]);
 
 /** Shows another task's own view: its record, its crewmate's work or its browser. */

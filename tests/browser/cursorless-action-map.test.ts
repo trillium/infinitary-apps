@@ -1,4 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
+import { projectFocus } from "../../src/renderer/src/app/projectFocus";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, onTestFinished, test, vi } from "vitest";
@@ -358,13 +359,30 @@ test("the part 4 actions run their Infinitary actions on the card the hat sits o
     await editor.revealDefinition(word);
     await editor.showDebugHover(word);
     await editor.quickFix(word);
+    await editor.openLink(word, { openAside: true });
   });
   expect(seen).toEqual([
     "cards.point-at@card-9",
     "cards.show-info@card-9",
     "cards.show-crewmate@card-9",
     "focus.card-actions@card-9",
+    "cards.show-browser@card-9",
   ]);
+});
+
+test("type deaf on a card-page line naming a task shows that task's project only", async () => {
+  seedBoard([{ id: "task-12", key: "SCR-12" }]);
+  const picked = vi.spyOn(projectFocus, "pick").mockImplementation(() => {});
+  onTestFinished(() => picked.mockRestore());
+  await withCard(
+    "card-9",
+    async (editor) => {
+      editor.goLive();
+      await editor.revealTypeDefinition(new Range(new Position(2, 0), new Position(2, 6)));
+    },
+    ["Card words here", "SCR-12 failed"],
+  );
+  expect(picked).toHaveBeenCalledWith("project-1");
 });
 
 /** What the engine does for a spoken command id: selects the target, then asks the IDE to run the id. */
@@ -515,6 +533,12 @@ test("a card command on a hat outside every card is refused, and a task view ope
     "cards.next-question",
     "cards.previous-question",
     "cards.unanswered-question",
+    "browser.control",
+    "browser.page",
+    "browser.address",
+    "browser.card",
+    "focus.card-reply",
+    "focus.card-body",
   ])
     await expect(runCommandOn(id, target, run)).rejects.toThrow(m.hatsAnswerNoCard());
   expect(ran).toEqual(["cards.next"]);

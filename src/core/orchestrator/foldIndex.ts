@@ -21,6 +21,7 @@ export const DELIVERY_COMPLETE_INDEX =
 
 /** `FOLD_RECOVERY` for the same index: nothing needs a full open_work read. */
 export const FOLD_RECOVERY_INDEX =
+  // i18n-exempt: served only to the first mate's model
   "Your conversation was just folded into a summary, so this context is complete again, with the crew, open cards and the captain's open messages as short indexes. The unanswered and not-started messages are listed first with their words. Read a row whole by its key with tasks or open_work, only for the rows you act on; no full open_work read is needed. Carry on from these, not from the summary alone. Reading reopens nothing and grants no permission.";
 
 /** A running task's title is cut here; the whole row is one read by key. */
@@ -102,10 +103,12 @@ export function foldIndexPayload(
   const cards = rowsOf(payload.open_cards);
   if (cards.length > 0) {
     out.open_cards_index = {
+      // i18n-exempt: served only to the first mate's model
       note: "Open cards, one short row each: card id, title, whose turn. Read one whole by id with open_work card. A changed row then arrives whole.",
       cards: cards.map((row) => ({
         card_id: row.card_id,
         title: cardTitle(String(row.line ?? "")),
+        // i18n-exempt: served only to the first mate's model
         waits_on: row.waits_on ?? "no answer owed",
       })),
     };
@@ -113,6 +116,7 @@ export function foldIndexPayload(
   const repos = rowsOf(payload.repos);
   if (repos.length > 0) {
     out.repos_index = {
+      // i18n-exempt: served only to the first mate's model
       note: "Repositories, one name and project key each. Read a repository's setup, delivery and path with tasks or its repo_id when a message needs them.",
       repos: repos.map((row) => ({ name: row.name, repo_id: row.repo_id, project: row.project })),
     };
@@ -120,6 +124,7 @@ export function foldIndexPayload(
   const scopes = (payload.project_scopes as { projects?: Row[] } | undefined)?.projects;
   if (scopes && scopes.length > 0) {
     out.project_scopes_index = {
+      // i18n-exempt: served only to the first mate's model
       note: "Project scopes: one name and project key each, to choose where new work goes. A scope's words are read whole when a project changes.",
       projects: scopes.map((row) => ({
         name: row.name,
@@ -132,6 +137,7 @@ export function foldIndexPayload(
     const first = asks.filter((ask) => ask.urgent);
     const rest = asks.length - first.length;
     out.open_asks_index = {
+      // i18n-exempt: served only to the first mate's model
       note: "The captain's messages not yet ended. Unanswered and not-started ones come first, with 80 characters of their words; the rest are only a count. open_work with index reads every row, and open_work ask reads one whole.",
       first: first.map((ask) => ({ ask_id: ask.id, state: ask.state, words: ask.words })),
       ...(rest > 0 ? { others: rest } : {}),
@@ -178,14 +184,18 @@ export function foldAsks(host: AskHost, stage: readonly Card[]): FoldAsk[] {
         id: thread.ask.id,
         urgent: unanswered || notStarted,
         state: notStarted
-          ? "not started: its work has not started"
+          ? // i18n-exempt: served only to the first mate's model
+            "not started: its work has not started"
           : state.kind === "working"
             ? "working"
             : state.kind === "waiting"
-              ? `waiting on the captain: card ${state.cardId}`
+              ? // i18n-exempt: served only to the first mate's model
+                `waiting on the captain: card ${state.cardId}`
               : state.kind === "accepted"
-                ? "answer accepted"
-                : "no answer yet",
+                ? // i18n-exempt: served only to the first mate's model
+                  "answer accepted"
+                : // i18n-exempt: served only to the first mate's model
+                  "no answer yet",
         words: cut(thread.ask.text, FOLD_ASK_WORDS),
       },
     });
@@ -197,6 +207,7 @@ export function foldAsks(host: AskHost, stage: readonly Card[]): FoldAsk[] {
       ask: {
         id: record.id,
         urgent: true,
+        // i18n-exempt: served only to the first mate's model
         state: `unanswered: the app's notice ${record.noticeCardId} is up`,
         words: cut(record.text, FOLD_ASK_WORDS),
       },

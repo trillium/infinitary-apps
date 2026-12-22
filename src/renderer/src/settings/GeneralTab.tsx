@@ -33,6 +33,7 @@ import { OffPanelList } from "./OffPanelList";
 import { OrganizationSection } from "./OrganizationSection";
 import { ResetRow } from "./ResetRow";
 import { SharingSection } from "./SharingSection";
+import { ShortReloadRow } from "./ShortReloadRow";
 import { ROW_GAP, SECTION_GAP, SectionLabel, SettingRow } from "./settingRows";
 import { HomeChannelRow, UpdateChannelRow } from "./UpdateChannelRow";
 import { useSettingSave } from "./useSettingSave";

@@ -105,7 +105,7 @@ function bigRecord() {
       reason: "The captain said so.",
       heard: { from: "turn" },
     });
-  const context = f.agent["context"] as FirstmateContext;
+  const context = (f.agent as unknown as { context: FirstmateContext }).context;
   return { f, context };
 }
 

@@ -228344,6 +228344,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What would leave ${place}`;
   }
+  function settingsShortReload() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŕţ ŕéļöáð áƒţéŕ á çöñðéñšé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Short reload after a condense‬`;
+    }
+    return `Short reload after a condense`;
+  }
+  function settingsShortReloadDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åƒţéŕ á ļöñĝ çöñṽéŕšáţîöñ îš çöñðéñšéð, áñð îñ á ñéŵ öñé, ýöûŕ ƒîŕšţ ɱáţé ĝéţš á šĥöŕţ îñðéẋ öƒ ýöûŕ ţášķš, çáŕðš áñð ɱéššáĝéš îñšţéáð öƒ éṽéŕý ŕöŵ. Îţ ŕéáðš á ŕöŵ ŵĥöļé ŵĥéñ îţ ñééðš öñé. Ţûŕñ îţ öƒƒ ţö šéñð ţĥé ƒûļļ šţáţé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮After a long conversation is condensed, and in a new one, your first mate gets a short index of your tasks, cards and messages instead of every row. It reads a row whole when it needs one. Turn it off to send the full state again.‬`;
+    }
+    return `After a long conversation is condensed, and in a new one, your first mate gets a short index of your tasks, cards and messages instead of every row. It reads a row whole when it needs one. Turn it off to send the full state again.`;
+  }
   function settingsSoundAmbientMusic() {
     switch (currentLanguage()) {
       case "ar":
@@ -288719,6 +288737,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSharingTerms,
     settingsSharingUpdateCheck,
     settingsSharingWhatWouldLeave,
+    settingsShortReload,
+    settingsShortReloadDescription,
     settingsSoundAmbientMusic,
     settingsSoundAmbientMusicDescription,
     settingsSoundHeading,
@@ -296564,6 +296584,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSharingTerms": [],
     "settingsSharingUpdateCheck": [],
     "settingsSharingWhatWouldLeave": ["place"],
+    "settingsShortReload": [],
+    "settingsShortReloadDescription": [],
     "settingsSoundAmbientMusic": [],
     "settingsSoundAmbientMusicDescription": [],
     "settingsSoundHeading": [],

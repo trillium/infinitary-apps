@@ -10,6 +10,8 @@ source:
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
     "a07c13bd659ada50"
+  "#opencodes-free-models":
+    "2d30ec283b7d775d"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -22,6 +24,8 @@ source:
     "90a694ffbd954c35"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#use-when-on-a-model":
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -145,6 +149,21 @@ A cota é lida a cada cinco minutos enquanto sua tripulação trabalha nela, e q
 O Google dá a cada grupo de modelos uma franquia semanal própria, então a linha mostra um medidor para os modelos Gemini e outro para os modelos Claude e GPT.
 Quando um grupo se esgota, só os tripulantes nos modelos desse grupo pausam até a renovação, e o outro grupo continua trabalhando.
 
+## Os modelos gratuitos do OpenCode {#opencodes-free-models}
+
+Os modelos gratuitos do OpenCode não precisam de login.
+O Infinitary executa o programa OpenCode que você instalou, versão 2.5.1 ou posterior, e não o inclui nem o baixa.
+Em **Adicionar conta**, escolha **OpenCode free models**.
+Seus tripulantes podem então trabalhar nos modelos gratuitos do OpenCode, que começam em Simples.
+Em qualquer projeto, eles usam os modelos gratuitos cujos provedores não treinam com suas mensagens.
+Big Pickle, Flint 1.1 Free e Iceman Free podem usar suas mensagens para melhorar seus modelos, então só pegam trabalho de um projeto público que o GitHub ou o GitLab lista com licença MIT.
+Eles nunca acessam suas integrações, como o Gmail, e só usam um site em que o navegador da tripulação mantém o login quando você permite com um clique.
+Um trabalho que já leu da sua conta Google pela integração Google do Infinitary, de notas do Infinitary Inbox ou de um servidor MCP em um endereço web nunca passa para eles.
+Para mantê-los fora desse trabalho também, tire-os de Simples no quadro **Modelos**.
+Seu imediato não se senta neles.
+Sem o OpenCode instalado, o chip fica cinza e o link ao lado abre [a página de instalação do OpenCode](https://opencode.ai/download).
+Um computador que executa trabalho pode usar o programa OpenCode instalado lá, depois que os dois computadores forem atualizados.
+
 ## Ver a franquia do seu plano {#read-your-plans-allowance}
 
 <img class="picture-dark" src="/pictures/subscriptions-dark.webp" alt="Ajustes, seção Inteligência: duas contas em Assinaturas de IA, Codex e Claude, cada uma com um medidor da sessão e um medidor semanal, e uma redefinição salva na conta do Codex, depois os botões Adicionar conta, a linha Arquivo de conexões e Modelo do imediato." width="1048" height="524" />
@@ -261,6 +280,19 @@ O trabalho da tripulação e os resumos das conversas dela usam essa escolha; se
 
 Cada resposta do Grok informa a velocidade com que foi atendida, e o painel do modelo mostra qual velocidade o Grok atendeu por último no último dia.
 Quando a velocidade escolhida não está disponível, a tarefa usa **Standard** no mesmo modelo e conta e explica o motivo na Atividade dela.
+
+## Usar quando em um modelo {#use-when-on-a-model}
+
+Cada modelo em **Modelos** tem uma linha **Usar quando** no seu painel, que abre a partir do seu botão.
+Ela define quando o roteamento pode colocar trabalho nesse modelo: **Horas e dias**, **Agentes ao mesmo tempo** e **Ninguém por perto**.
+**Agentes ao mesmo tempo** conta cada tripulante e cada revisão que trabalha nesse modelo, em todas as contas dele e em todos os computadores.
+O roteamento pula um modelo cuja regra não vale, como pula um modelo que não pode usar, e o próximo modelo daquele nível, ou o próximo nível, fica com o trabalho.
+A etiqueta do modelo diz o que o segura, como **espera até 23:00** ou **cheia · 3 de 3**, e **Por que este modelo** nomeia a regra.
+O **Por que este modelo** do registro de uma tarefa também lista cada modelo que uma regra pulou.
+Uma tarefa que já roda em um modelo passa para outro na próxima vez dela quando as **Horas e dias** ou o **Ninguém aqui** desse modelo deixam de valer; um **Agentes ao mesmo tempo** cheio nunca move uma tarefa em andamento.
+Um modelo que você nomeia para uma tarefa, ou define como **Tentar primeiro**, ainda roda, seja qual for a regra dele.
+Quando não sobra nenhum modelo, a tarefa espera e diz até quando.
+A parte de uma franquia a reservar continua na conta, em **Usar quando** na linha dela.
 
 ## Quando uma franquia acaba {#when-an-allowance-runs-out}
 

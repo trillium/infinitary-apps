@@ -13,6 +13,7 @@ import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { FirstmateAgentOptions } from "../orchestrator/firstmateAgent";
 import type { AppPaths } from "../paths";
 import type { TrackingStore } from "../releaseTracking";
+import type { TaskRecord } from "../storage/taskRecordTypes";
 import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { Forge, ForgeLocation } from "./forge";
@@ -27,6 +28,7 @@ import {
   isSignInForgeFailure,
   remoteProjectsText,
 } from "./index";
+import { OpenProjects } from "./openProjects";
 import { BitbucketForge } from "./providers/bitbucket/bitbucketForge";
 import { readBitbucketOpenChanges } from "./providers/bitbucket/changes";
 import { bitbucketApiBaseFor } from "./providers/bitbucket/client";
@@ -59,6 +61,14 @@ export type HomeForges = {
   forgeFor: ReturnType<typeof createForgeResolver>;
   /** A host's own GitHub or GitLab, with no project: what the gateway reads and writes as the account. */
   accountForge: (host?: string) => Forge;
+  /**
+   * Which tasks' projects are public and MIT-licensed where they live, read
+   * from each project's forge (`Forge.projectLicense`), for routing.
+   */
+  openProjects: (
+    tasks: { get(id: string): Pick<TaskRecord, "repoId" | "worktreeDir"> | undefined },
+    now: () => number,
+  ) => OpenProjects;
   /**
    * What the first mate's own tools ask of where projects live (PR 1.2):
    * locate_project's listing, and the refusal a clone gets from a host
@@ -302,6 +312,19 @@ export function startHomeForges(options: {
   return {
     signIns: forgeSignIns,
     forgeFor,
+    openProjects: (tasks, now) =>
+      new OpenProjects({
+        now,
+        projectOf: (taskId) => {
+          const task = tasks.get(taskId);
+          const repo = task?.repoId ? repos.get(task.repoId) : undefined;
+          if (!task || !repo) return undefined;
+          return {
+            key: repo.id,
+            read: async () => forgeFor(repo, task.worktreeDir || undefined).projectLicense?.(),
+          };
+        },
+      }),
     accountForge: (forgeHost = GITHUB_COM) => {
       const kind =
         changeRequestHostAt(forgeHost)?.kind ??

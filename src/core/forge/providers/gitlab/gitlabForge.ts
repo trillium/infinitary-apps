@@ -24,6 +24,7 @@ import {
   type WhichChange,
   whichOf,
 } from "../../forge";
+import { gitlabProjectLicense } from "../../openProjects";
 import { gitLabReleaseUpload, nextGitLabPagePath, parseGitLabApiRequest } from "./api";
 import { GitLabAttachments, gitlabStoryDestination } from "./attachments";
 import { GITLAB_READ_MAX_BYTES, GitLabClient, type GitLabOptions } from "./client";
@@ -249,6 +250,11 @@ export class GitLabForge implements Forge {
       format: this.kind,
       ...(this.location.source ? { media: "card-only" as const } : {}),
     };
+  }
+
+  /** The project the work lands in, which for a contribution from an owned fork is the upstream project, not the fork. */
+  async projectLicense() {
+    return gitlabProjectLicense(await this.read(`${this.projectPath()}?license=true`));
   }
 
   listProjects(): Promise<ForgeProject[]> {

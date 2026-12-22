@@ -438,7 +438,7 @@
   "accountsOpenCodeMissing": "OpenCode غير مثبّت على {here}. ثبّت OpenCode 2.5.1 أو أحدث لتشغيل النماذج المجانية التي لا تُستخدم للتدريب.",
   "accountsOpenCodeNoModel": "لم يقدّم OpenCode أيًا من النماذج المجانية التي يشغّلها Infinitary.",
   "accountsOpenCodeNoReader": "لا يستطيع OpenCode تشغيل فرد الطاقم الذي يقرأ بيانات خارجية، لأن أدواته لا يمكن حصرها في القراءة.",
-  "accountsOpenCodeNotAllowed": "يشغّل Infinitary ‏OpenCode على النماذج المجانية التي لا تُستخدم للتدريب فقط، و{model} ليس منها.",
+  "accountsOpenCodeNotAllowed": "يشغّل Infinitary ‏OpenCode على النماذج المجانية التي راجع شروطها فقط، و{model} ليس منها.",
   "accountsOpenCodeNotOn": "نماذج OpenCode المجانية غير مفعّلة على {here}.",
   "accountsOpenCodeOtherModel": "نقل OpenCode هذه الجولة إلى {model}، وهو نموذج لا يشغّله Infinitary، فتوقفت الجولة.",
   "accountsOpenCodeStopped": "توقف OpenCode.",

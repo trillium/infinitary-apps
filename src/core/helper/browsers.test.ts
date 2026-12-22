@@ -11,6 +11,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { FakePage, flush } from "../../../tests/helpers/taskBrowserStandIn";
 import { keptPagesIn } from "../browser/keptPages";
 import type { BrowserSlotFree, PageUnanswered } from "../browser/taskBrowsers";
+import { WebSignIns } from "../browser/webSignIns";
 import { PlacedBrowsers } from "../placed/placedBrowsers";
 import { ComputerBrowsers } from "./browsers";
 
@@ -624,5 +625,56 @@ describe("a work computer's browser under its own and its home's browser rules (
     await there.computer.answer("inf:task-browser:policy", [{ disabled: false }]);
     await flush();
     expect(there.computer.browsers.fact("t1")).toMatchObject({ state: "open", httpLocked: true });
+  });
+});
+
+// The captain's answer on the review of OpenCode's free models that train on
+// prompts: "We should be using them for development only, not reading my email".
+describe('a task on a model that trains, on a computer that runs work (docs/task-browser.md, "Signed-in sites")', () => {
+  it("keeps its browser out of a site kept with Use it without asking while its conversation runs such a model", async () => {
+    const dir = scratchDir("infinitary-computer-browsers-");
+    const folders = scratchDir("infinitary-computer-tasks-");
+    const signInsDir = join(dir, "web-sign-ins");
+    new WebSignIns(signInsDir).record("mail.example.com", { automatic: true });
+    const pages: FakePage[] = [];
+    const computer = await ComputerBrowsers.open({
+      host: {
+        open: async (input) => {
+          const page = new FakePage(input);
+          pages.push(page);
+          return page;
+        },
+      },
+      spawner: {
+        spawn: () => {
+          throw new Error("No command runs on this computer here.");
+        },
+      },
+      binDir: join(dir, "bin"),
+      version: "9.9.9-test",
+      keysDir: join(dir, "task-channel"),
+      evidenceDir: (task) => join(folders, task, "evidence"),
+      taskFolder: (task) => join(folders, task),
+      heldTasks: () => ["t1"],
+      tell: async () => ({ sites: [] }),
+      ask: async () => undefined,
+      signInsDir,
+      log: () => {},
+    });
+    opened.push(computer);
+    let trains = true;
+    const { browser } = computer.grant("t1", { browser: true, trains: () => trains });
+    if (!browser) throw new Error("this computer gave the task no browser");
+
+    await browser.navigate({ url: "https://mail.example.com/inbox" });
+    expect(pages.at(-1)?.opened.kept).toBeUndefined();
+    // Its conversation here now runs a model that does not train.
+    trains = false;
+    await browser.navigate({ url: "https://mail.example.com/inbox" });
+    expect(pages.at(-1)?.opened.kept).toBe(true);
+    // Back on a model that trains, the site the rule gave goes at its next command.
+    trains = true;
+    await browser.navigate({ url: "https://mail.example.com/inbox" });
+    expect(pages.at(-1)?.opened.kept).toBeUndefined();
   });
 });

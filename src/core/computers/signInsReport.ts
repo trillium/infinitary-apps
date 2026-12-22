@@ -39,6 +39,8 @@ export type SignInsSource = {
   rows?: (views: AccountView[]) => AccountView[];
   /** An older home must not receive offers from a provider whose contract it cannot read. */
   servedProvider?: (providerId: string) => boolean;
+  /** Whether its home may be told this served model; absent, every one. */
+  servedModel?: (model: { provider: string; id: string }) => boolean;
   /** An account's own list at its last read; the report keeps a Codex or Grok account's, which the home's rail narrows by. */
   accountList?: (accountId: string) => readonly string[] | undefined;
   speedCapabilities?: (accountId: string, id: string) => readonly CrewSpeed[] | undefined;
@@ -94,27 +96,29 @@ export async function signInsReport(source: SignInsSource): Promise<ComputerSign
           ...(source.listRead ? { read: source.listRead(row.accountId, providerId) } : {}),
           models: servedForHome(
             providerId,
-            row.models.map((model) => {
-              if (model.provider === "anthropic-claude")
-                return { ...model, reasoningCapabilities: claudeReasoningCapabilities(model.id) };
-              const offer = speedOfferFor(model.provider);
-              const speeds =
-                offer?.availability === "list"
-                  ? source.speedCapabilities?.(row.accountId, model.id)
+            row.models
+              .filter((model) => source.servedModel?.(model) ?? true)
+              .map((model) => {
+                if (model.provider === "anthropic-claude")
+                  return { ...model, reasoningCapabilities: claudeReasoningCapabilities(model.id) };
+                const offer = speedOfferFor(model.provider);
+                const speeds =
+                  offer?.availability === "list"
+                    ? source.speedCapabilities?.(row.accountId, model.id)
+                    : undefined;
+                const speedsUntil = speeds
+                  ? source.speedExpiresAt?.(row.accountId, model.id)
                   : undefined;
-              const speedsUntil = speeds
-                ? source.speedExpiresAt?.(row.accountId, model.id)
-                : undefined;
-              const served =
-                offer?.availability === "replies"
-                  ? source.servedSpeed?.(row.accountId, model.id)
-                  : undefined;
-              return {
-                ...model,
-                ...(speeds && speedsUntil ? { speeds: [...speeds], speedsUntil } : {}),
-                ...(served ? { servedSpeed: served.speed, servedSpeedAt: served.at } : {}),
-              };
-            }),
+                const served =
+                  offer?.availability === "replies"
+                    ? source.servedSpeed?.(row.accountId, model.id)
+                    : undefined;
+                return {
+                  ...model,
+                  ...(speeds && speedsUntil ? { speeds: [...speeds], speedsUntil } : {}),
+                  ...(served ? { servedSpeed: served.speed, servedSpeedAt: served.at } : {}),
+                };
+              }),
           ),
         },
       ];

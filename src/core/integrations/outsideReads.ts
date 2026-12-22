@@ -81,6 +81,17 @@ export class OutsideReads {
     return this.state.files[reader] ?? [];
   }
 
+  /**
+   * Whether a conversation still holds words from outside a pass has not
+   * replaced, or a file from outside: such a task never routes to a model
+   * that trains on prompts (docs/integrations.md, "Models that train on prompts").
+   */
+  holds(reader: string): boolean {
+    return (
+      (this.state.hours[reader]?.length ?? 0) > 0 || (this.state.files[reader]?.length ?? 0) > 0
+    );
+  }
+
   /** These files are gone from the task's hand-over folder. */
   removed(reader: string, files: readonly string[]): void {
     const kept = this.state.files[reader];

@@ -10,6 +10,8 @@ source:
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
     "a07c13bd659ada50"
+  "#opencodes-free-models":
+    "2d30ec283b7d775d"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -22,6 +24,8 @@ source:
     "90a694ffbd954c35"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#use-when-on-a-model":
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -145,6 +149,21 @@ Antigravity 的 Orchestrator 模型不包含在内，因为它们的规划模型
 Google 为每组模型分别设定每周额度，因此该行会为 Gemini 模型显示一个用量表，为 Claude 和 GPT 模型显示另一个。
 当一组额度用完时，只有使用该组模型的船员会暂停，直到它重置，另一组则继续工作。
 
+## OpenCode 的免费模型 {#opencodes-free-models}
+
+OpenCode 的免费模型不需要登录。
+Infinitary 运行你安装的 OpenCode 程序，版本 2.5.1 或更高，并且不附带也不下载该程序。
+在 **添加账户** 下选择 **OpenCode free models**。
+你的船员随后可以在 OpenCode 的免费模型上工作，这些模型从简单开始。
+在任何项目上，他们使用提供方不用你的消息训练的免费模型。
+Big Pickle、Flint 1.1 Free 和 Iceman Free 可能用你的消息改进它们的模型，所以它们只接 GitHub 或 GitLab 标为 MIT 许可的公开项目的工作。
+它们从不接触你的集成，例如 Gmail；船员的浏览器保持登录的网站，也只有在你点击允许时才会使用。
+已经通过 Infinitary 的 Google 集成读取过你的 Google 账号，或读取过 Infinitary Inbox 笔记或某个网址上的 MCP 服务器内容的工作，也不会转给它们。
+如果连这类工作也不想让它们接，在 **模型** 看板上把它们移出简单。
+你的大副不坐在它们上面。
+没有安装 OpenCode 时，芯片是灰色的，旁边的链接会打开 [OpenCode 的安装页面](https://opencode.ai/download)。
+一台运行工作的电脑可以在两台电脑都更新之后，使用安装在那里的 OpenCode 程序。
+
 ## 查看你的套餐额度 {#read-your-plans-allowance}
 
 <img class="picture-dark" src="/pictures/subscriptions-dark.webp" alt="设置中的“智能”部分：AI 订阅中的两个账户 Codex 和 Claude，每个都有一个会话用量表和一个每周用量表，Codex 账户上还有 1 次已保存的重置；下方是“添加账户”按钮、“连接文件”一行和“大副模型”。" width="1048" height="524" />
@@ -261,6 +280,19 @@ Codex 和 Grok 模型可以让船员以更高的花费更快地工作。
 
 Grok 的每条回复都会说明处理时用的速度，模型面板会显示过去一天里 Grok 最近一次处理的速度。
 所选速度不可用时，任务会在同一模型和账号上使用 **Standard**，并在活动中说明原因。
+
+## 模型的使用时机 {#use-when-on-a-model}
+
+**模型**中的每个模型，其面板里都有一行**使用时机**，从它的按钮打开。
+它决定何时可以把工作分配给这个模型：**时段和日期**、**同时运行的智能体**和**无人在场**。
+**同时运行的智能体**统计在这个模型上工作的每位船员和每次审查，涵盖它的所有账户和每台电脑。
+规则不成立的模型会被跳过，就像跳过无法使用的模型一样，同一级的下一个模型或下一级接手工作。
+模型的标签说明是什么拦住了它，例如**等到晚上 11 点**或**已满 · 3/3**，**为什么选这个模型**会指出对应的规则。
+任务自身记录里的**为什么选这个模型**也会列出被规则跳过的每个模型。
+已在某个模型上运行的任务，一旦该模型的**时段和日期**或**没人在时**不再成立，会在下一轮改用别的模型；**同时运行的代理数**已满时，不会移走正在运行的任务。
+你为任务指定的模型，或设为**优先尝试**的模型，无论规则怎么说都会运行。
+没有模型可用时，任务会等待，并说明等到什么时候。
+要留出的额度比例仍在账户上，在它那一行的**使用时机**里。
 
 ## 额度用完时 {#when-an-allowance-runs-out}
 

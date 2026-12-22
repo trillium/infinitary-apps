@@ -409,7 +409,7 @@
   {"said":{"m":"accountsOpenCodeMissing","a":{"here":"‹here›"}},"words":"OpenCode isn't installed on ‹here›. Install OpenCode 2.5.1 or later to run free models that are not used for training."},
   {"said":{"m":"accountsOpenCodeNoModel"},"words":"OpenCode offered none of the free models Infinitary runs."},
   {"said":{"m":"accountsOpenCodeNoReader"},"words":"OpenCode cannot run a crewmate that reads outside data, because its tools cannot be limited to reading."},
-  {"said":{"m":"accountsOpenCodeNotAllowed","a":{"model":"‹model›"}},"words":"Infinitary runs OpenCode on free models that are not used for training, and ‹model› is not one."},
+  {"said":{"m":"accountsOpenCodeNotAllowed","a":{"model":"‹model›"}},"words":"Infinitary runs OpenCode only on the free models whose terms it has checked, and ‹model› is not one."},
   {"said":{"m":"accountsOpenCodeNotOn","a":{"here":"‹here›"}},"words":"OpenCode free models are not turned on on ‹here›."},
   {"said":{"m":"accountsOpenCodeOtherModel","a":{"model":"‹model›"}},"words":"OpenCode moved this turn to ‹model›, which Infinitary does not run, so the turn stopped."},
   {"said":{"m":"accountsOpenCodeStopped"},"words":"OpenCode stopped."},

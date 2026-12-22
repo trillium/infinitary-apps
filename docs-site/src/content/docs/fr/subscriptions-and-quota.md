@@ -10,6 +10,8 @@ source:
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
     "a07c13bd659ada50"
+  "#opencodes-free-models":
+    "2d30ec283b7d775d"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -22,6 +24,8 @@ source:
     "90a694ffbd954c35"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#use-when-on-a-model":
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -145,6 +149,21 @@ Son quota est lu toutes les cinq minutes pendant que votre équipage travaille d
 Google donne à chaque groupe de modèles sa propre allocation hebdomadaire, donc la ligne affiche une jauge pour les modèles Gemini et une pour les modèles Claude et GPT.
 Quand un groupe est épuisé, seuls les équipiers sur les modèles de ce groupe se mettent en pause jusqu’à sa réinitialisation, et l’autre groupe continue de travailler.
 
+## Les modèles gratuits d’OpenCode {#opencodes-free-models}
+
+Les modèles gratuits d’OpenCode n’ont pas besoin de connexion.
+Infinitary lance le programme OpenCode que vous avez installé, version 2.5.1 ou ultérieure, et il n’en livre ni n’en télécharge aucun.
+Sous **Ajouter un compte**, choisissez **OpenCode free models**.
+Vos équipiers peuvent alors travailler sur les modèles gratuits d’OpenCode, qui commencent à Simple.
+Sur tout projet, ils utilisent les modèles gratuits dont les fournisseurs n’entraînent pas leurs modèles avec vos messages.
+Big Pickle, Flint 1.1 Free et Iceman Free peuvent utiliser vos messages pour améliorer leurs modèles, ils ne prennent donc que le travail d’un projet public que GitHub ou GitLab indique sous licence MIT.
+Ils n’atteignent jamais vos intégrations, comme Gmail, et n’utilisent un site où le navigateur de l’équipage reste connecté que si vous l’autorisez d’un clic.
+Un travail qui a déjà lu votre compte Google par l’intégration Google d’Infinitary, des notes d’Infinitary Inbox ou un serveur MCP à une adresse web ne passe jamais sur eux.
+Pour les tenir aussi à l’écart de ce travail, retirez-les de Simple sur le tableau **Modèles**.
+Votre second ne s’y assoit pas.
+Sans OpenCode installé, la puce est grisée et le lien à côté ouvre [la page d’installation d’OpenCode](https://opencode.ai/download).
+Un ordinateur qui exécute le travail peut utiliser le programme OpenCode installé là, une fois les deux ordinateurs mis à jour.
+
 ## Lire l’allocation de votre forfait {#read-your-plans-allowance}
 
 <img class="picture-dark" src="/pictures/subscriptions-dark.webp" alt="Réglages, section Intelligence : deux comptes dans Abonnements d’IA, Codex et Claude, chacun avec une jauge de session et une jauge hebdomadaire, et une réinitialisation enregistrée sur le compte Codex, puis les boutons Ajouter un compte, la ligne Fichier de connexions et Modèle du second." width="1048" height="524" />
@@ -261,6 +280,19 @@ Le travail de l’équipage et les résumés de ses conversations suivent ce cho
 
 Chaque réponse de Grok indique la vitesse à laquelle elle a été servie, et le panneau du modèle indique la vitesse que Grok a servie en dernier au cours de la dernière journée.
 Quand la vitesse choisie n’est pas disponible, la tâche utilise **Standard** sur le même modèle et le même compte, et en explique la raison dans son Activité.
+
+## Utiliser quand, sur un modèle {#use-when-on-a-model}
+
+Chaque modèle de **Modèles** a une ligne **Utiliser quand** dans son panneau, qui s'ouvre depuis son bouton.
+Elle fixe quand le routage peut confier du travail à ce modèle : **Heures et jours**, **Agents à la fois** et **Personne ici**.
+**Agents à la fois** compte chaque équipier et chaque revue qui travaillent sur ce modèle, sur tous ses comptes et sur chaque ordinateur.
+Le routage écarte un modèle dont la règle ne tient pas, comme il écarte un modèle qu'il ne peut pas utiliser, et le modèle suivant du même niveau, ou le niveau suivant, prend le travail.
+L'étiquette du modèle dit ce qui le retient, par exemple **attend 23:00** ou **plein · 3 sur 3**, et **Pourquoi ce modèle** nomme la règle.
+Le **Pourquoi ce modèle** du dossier d'une tâche énumère aussi chaque modèle qu'une règle a écarté.
+Une tâche déjà en cours sur un modèle passe à un autre à son prochain tour dès que les **Heures et jours** ou **Personne ici** de ce modèle ne tiennent plus ; un **Agents en même temps** plein ne déplace jamais une tâche en cours.
+Un modèle que tu nommes pour une tâche, ou que tu règles sur **Essayer en priorité**, tourne quand même, quoi que dise sa règle.
+Quand il ne reste aucun modèle, la tâche attend et dit jusqu'à quand.
+Une part d'allocation à garder reste sur le compte, sous **Utiliser quand** dans sa ligne.
 
 ## Quand une allocation est épuisée {#when-an-allowance-runs-out}
 

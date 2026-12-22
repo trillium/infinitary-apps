@@ -10,6 +10,8 @@ source:
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
     "a07c13bd659ada50"
+  "#opencodes-free-models":
+    "2d30ec283b7d775d"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -22,6 +24,8 @@ source:
     "90a694ffbd954c35"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#use-when-on-a-model":
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -145,6 +149,21 @@ Hạn mức của nó được đọc mỗi năm phút khi đội của bạn l�
 Google cho mỗi nhóm mô hình một hạn mức hằng tuần riêng, nên hàng hiển thị một đồng hồ cho các mô hình Gemini và một đồng hồ cho các mô hình Claude và GPT.
 Khi một nhóm hết hạn mức, chỉ những thủy thủ đang dùng mô hình của nhóm đó tạm dừng cho đến khi hạn mức được đặt lại, còn nhóm kia vẫn tiếp tục làm việc.
 
+## Các mô hình miễn phí của OpenCode {#opencodes-free-models}
+
+Các mô hình miễn phí của OpenCode không cần đăng nhập.
+Infinitary chạy chương trình OpenCode bạn đã cài, phiên bản 2.5.1 trở lên, và không kèm theo cũng không tải chương trình đó.
+Trong **Thêm tài khoản**, chọn **OpenCode free models**.
+Thủy thủ có thể làm việc trên các mô hình miễn phí của OpenCode, bắt đầu ở Đơn giản.
+Ở mọi dự án, họ dùng các mô hình miễn phí mà nhà cung cấp không dùng lời nhắn của bạn để huấn luyện.
+Big Pickle, Flint 1.1 Free và Iceman Free có thể dùng lời nhắn của bạn để cải thiện mô hình của họ, nên chúng chỉ nhận công việc trên một dự án công khai mà GitHub hoặc GitLab ghi là giấy phép MIT.
+Chúng không bao giờ chạm tới các tích hợp của bạn, như Gmail, và chỉ dùng một trang mà trình duyệt của thủy thủ đoàn giữ đăng nhập khi bạn bấm cho phép.
+Công việc đã đọc từ tài khoản Google của bạn qua tích hợp Google của Infinitary, ghi chú Infinitary Inbox hoặc một máy chủ MCP ở một địa chỉ web không bao giờ chuyển sang chúng.
+Để giữ chúng khỏi cả công việc đó, hãy bỏ chúng khỏi Đơn giản trên bảng **Mô hình**.
+Thuyền phó không ngồi trên chúng.
+Khi chưa cài OpenCode, chip bị làm mờ và liên kết bên cạnh mở [trang cài đặt của OpenCode](https://opencode.ai/download).
+Máy tính chạy công việc có thể dùng chương trình OpenCode được cài ở đó, sau khi cả hai máy được cập nhật.
+
 ## Xem hạn mức gói của bạn {#read-your-plans-allowance}
 
 <img class="picture-dark" src="/pictures/subscriptions-dark.webp" alt="Cài đặt, mục Trí tuệ: hai tài khoản trong Gói đăng ký AI, Codex và Claude, mỗi tài khoản có một đồng hồ theo phiên và một đồng hồ theo tuần, cùng một lượt đặt lại đã lưu trên tài khoản Codex, tiếp theo là các nút Thêm tài khoản, hàng Tệp kết nối và Mô hình của thuyền phó." width="1048" height="524" />
@@ -261,6 +280,19 @@ Công việc của thủy thủ đoàn và phần tóm tắt cuộc trò chuyệ
 
 Mỗi câu trả lời của Grok cho biết tốc độ đã phục vụ, và bảng của mô hình cho biết tốc độ Grok phục vụ gần nhất trong một ngày qua.
 Khi tốc độ đã chọn không có sẵn, nhiệm vụ dùng **Standard** trên cùng mô hình và tài khoản, và giải thích lý do trong Hoạt động của nó.
+
+## Dùng khi cho một mô hình {#use-when-on-a-model}
+
+Mỗi mô hình trong **Mô hình** có một dòng **Dùng khi** trong bảng của nó, mở ra từ nút của nó.
+Dòng này đặt lúc nào định tuyến được giao việc cho mô hình đó: **Giờ và ngày**, **Tác tử cùng lúc** và **Không có ai ở đây**.
+**Tác tử cùng lúc** đếm mọi thủy thủ và lượt rà soát đang làm việc trên mô hình đó, trên mọi tài khoản của nó và trên mọi máy tính.
+Định tuyến bỏ qua mô hình có quy tắc không thỏa, như bỏ qua một mô hình nó không dùng được, và mô hình kế tiếp ở cấp đó, hoặc cấp kế tiếp, nhận việc.
+Nhãn của mô hình cho biết điều gì đang giữ nó, như **chờ đến 23:00** hoặc **đầy · 3/3**, và **Vì sao chọn mô hình này** nêu tên quy tắc.
+**Vì sao chọn mô hình này** trong hồ sơ của chính tác vụ cũng liệt kê từng mô hình mà một quy tắc đã bỏ qua.
+Một tác vụ đang chạy trên một mô hình sẽ chuyển sang mô hình khác ở lượt kế tiếp khi **Giờ và ngày** hoặc **Không có ai ở đây** của mô hình đó không còn thỏa; **Số tác nhân cùng lúc** đã đầy không bao giờ chuyển một tác vụ đang chạy.
+Mô hình bạn nêu tên cho một tác vụ, hoặc đặt ở **Thử trước**, vẫn chạy dù quy tắc của nó nói gì.
+Khi không còn mô hình nào, tác vụ chờ và nói chờ đến lúc nào.
+Phần hạn mức cần giữ lại vẫn nằm ở tài khoản, trong **Dùng khi** ở dòng của nó.
 
 ## Khi một hạn mức hết {#when-an-allowance-runs-out}
 

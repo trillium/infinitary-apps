@@ -1359,6 +1359,8 @@ The format revision stays at 1 and no database migration runs, so the build that
 ## OpenCode's free models
 
 Turning on OpenCode's free models writes an ordinary account row whose provider id is `opencode-free-models`, plus `offered.json` in that account's folder (`docs/opencode-client.md`).
+`offered.json` keeps the models that do not train on prompts under `models` and those that do under `training`, so an earlier build, which reads only `models`, never offers a model that trains to any project.
+This build reads both fields, and a file with no `training` as no such model.
 No secret is stored, and the registry stays version 1.
 A task's OpenCode settings and database live in that task's own `opencode/` folder and are not part of the account row.
 A model held on a spent free limit adds an optional `freeLimit` to the row's model hold and to the failed turn's `cutOff`.

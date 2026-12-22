@@ -10,6 +10,8 @@ source:
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
     "a07c13bd659ada50"
+  "#opencodes-free-models":
+    "2d30ec283b7d775d"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -22,6 +24,8 @@ source:
     "90a694ffbd954c35"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#use-when-on-a-model":
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -145,6 +149,21 @@ Antigravity 的 Orchestrator 模型不包含在內，因為它們的規劃模型
 Google 為每組模型分別設定每週額度，因此該列會為 Gemini 模型顯示一個量表，為 Claude 和 GPT 模型顯示另一個。
 當一組額度用完時，只有使用該組模型的船員會暫停，直到它重設，另一組則繼續工作。
 
+## OpenCode 的免費模型 {#opencodes-free-models}
+
+OpenCode 的免費模型不需要登入。
+Infinitary 執行你安裝的 OpenCode 程式，版本 2.5.1 或更高，並且不附帶也不下載該程式。
+在 **新增帳號** 下選擇 **OpenCode free models**。
+你的船員隨後可以在 OpenCode 的免費模型上工作，這些模型從簡單開始。
+在任何專案上，他們使用提供方不用你的訊息訓練的免費模型。
+Big Pickle、Flint 1.1 Free 和 Iceman Free 可能用你的訊息改進它們的模型，所以它們只接 GitHub 或 GitLab 標為 MIT 授權的公開專案的工作。
+它們從不接觸你的整合，例如 Gmail；船員的瀏覽器保持登入的網站，也只有在你點擊允許時才會使用。
+已經透過 Infinitary 的 Google 整合讀取過你的 Google 帳號，或讀取過 Infinitary Inbox 筆記或某個網址上的 MCP 伺服器內容的工作，也不會轉給它們。
+如果連這類工作也不想讓它們接，在 **模型** 看板上把它們移出簡單。
+你的大副不坐在它們上面。
+沒有安裝 OpenCode 時，芯片是灰色的，旁邊的連結會開啟 [OpenCode 的安裝頁面](https://opencode.ai/download)。
+一台執行工作的電腦可以在兩台電腦都更新之後，使用安裝在那裡的 OpenCode 程式。
+
 ## 查看方案額度 {#read-your-plans-allowance}
 
 <img class="picture-dark" src="/pictures/subscriptions-dark.webp" alt="設定的智慧等級部分：AI 訂閱方案裡的兩個帳號 Codex 和 Claude，各有一個對話量表和一個每週量表，Codex 帳號上還有 1 次已儲存的重設；下方是新增帳號的按鈕、連線檔案那一列和大副的模型。" width="1048" height="524" />
@@ -261,6 +280,19 @@ Codex 和 Grok 模型可以讓船員以較高的花費更快地工作。
 
 Grok 的每則回覆都會說明處理時使用的速度，模型面板會顯示過去一天內 Grok 最近一次處理的速度。
 所選速度無法使用時，任務會在同一模型和帳號上使用 **Standard**，並在活動中說明原因。
+
+## 模型的使用時機 {#use-when-on-a-model}
+
+**模型**中的每個模型，其面板裡都有一行**使用時機**，從它的按鈕開啟。
+它決定何時可以把工作分配給這個模型：**時段與日期**、**同時執行的代理**和**無人在場**。
+**同時執行的代理**統計在這個模型上工作的每位船員和每次審查，涵蓋它的所有帳號和每台電腦。
+規則不成立的模型會被略過，就像略過無法使用的模型一樣，同一級的下一個模型或下一級接手工作。
+模型的標籤說明是什麼擋住了它，例如**等到晚上 11 點**或**已滿 · 3/3**，**為什麼選這個模型**會指出對應的規則。
+任務本身紀錄裡的**為什麼選這個模型**也會列出被規則略過的每個模型。
+已在某個模型上執行的任務，一旦該模型的**時段和日期**或**沒人在時**不再成立，會在下一輪改用別的模型；**同時執行的代理數**已滿時，不會移走正在執行的任務。
+你為任務指定的模型，或設為**優先嘗試**的模型，無論規則怎麼說都會執行。
+沒有模型可用時，任務會等待，並說明等到什麼時候。
+要留下的額度比例仍在帳號上，在它那一行的**使用時機**裡。
 
 ## 額度用完時 {#when-an-allowance-runs-out}
 

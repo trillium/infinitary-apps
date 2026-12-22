@@ -15,7 +15,7 @@ source:
   "#when-a-page-needs-you":
     "00899ce5117f2c30"
   "#signed-in-sites":
-    "bdf09ef89570d32c"
+    "2c2e30ffc7571e2f"
   "#private-sites":
     "bd4710d2c0eb5f8b"
   "#purchases-and-bookings-are-yours":
@@ -161,6 +161,7 @@ Quand vous appuyez sur **Rendre le contrôle**, une question au-dessus de la pag
 - **L’utiliser sans demander** vient en premier et est choisi pour un nouveau site.
   Une tâche suivante ouvre le site connecté, sans carte, et son Activité le signale à chaque fois.
   Cela ne couvre jamais un paiement ni un envoi final.
+  Une tâche sur un modèle qui peut utiliser vos messages pour s’améliorer, comme Big Pickle, ne le fait jamais et demande plutôt sur sa carte.
 - Avec **Me demander à chaque fois**, une tâche suivante qui a besoin du site le demande sur sa carte, qui ajoute **Utiliser ma connexion à example.com** à côté de **Me connecter moi-même**.
   Un clic permet au navigateur de cette tâche d’utiliser le site, connecté, sans que vous ne tapiez rien.
 

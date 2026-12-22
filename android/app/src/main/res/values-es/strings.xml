@@ -418,7 +418,7 @@
     <string name="accountsOpenCodeMissing">OpenCode no está instalado en %1$s. Instala OpenCode 2.5.1 o posterior para usar modelos gratuitos que no se usan para entrenar.</string>
     <string name="accountsOpenCodeNoModel">OpenCode no ofreció ninguno de los modelos gratuitos que Infinitary ejecuta.</string>
     <string name="accountsOpenCodeNoReader">OpenCode no puede ejecutar un tripulante que lee datos externos, porque sus herramientas no se pueden limitar a la lectura.</string>
-    <string name="accountsOpenCodeNotAllowed">Infinitary ejecuta OpenCode solo en modelos gratuitos que no se usan para entrenar, y %1$s no es uno de ellos.</string>
+    <string name="accountsOpenCodeNotAllowed">Infinitary ejecuta OpenCode solo en modelos gratuitos cuyas condiciones ha revisado, y %1$s no es uno de ellos.</string>
     <string name="accountsOpenCodeNotOn">Los modelos gratuitos de OpenCode no están activados en %1$s.</string>
     <string name="accountsOpenCodeOtherModel">OpenCode movió este turno a %1$s, que Infinitary no ejecuta, así que el turno se detuvo.</string>
     <string name="accountsOpenCodeStopped">OpenCode se detuvo.</string>

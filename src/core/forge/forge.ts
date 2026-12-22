@@ -7,6 +7,7 @@ import type { PresentationDestination } from "@shared/presentationDestination";
 import type { ForgeApi } from "./api";
 import type { ForgeAttachments } from "./attachments";
 import type { ForgeContributions } from "./contributions";
+import type { ProjectLicense } from "./openProjects";
 import type { ForgeWorkflows } from "./workflows";
 
 /**
@@ -543,6 +544,12 @@ export interface Forge {
   readonly api?: ForgeApi;
   /** Saved-story identity, also on hosts without native media or a description. */
   storyDestination?(): Promise<PresentationDestination>;
+  /**
+   * Who may read the project and the license its host detected, undefined
+   * when its answer says neither; absent where the host keeps no license
+   * (Bitbucket, a plain Git host).
+   */
+  projectLicense?(): Promise<ProjectLicense | undefined>;
   /** The person's projects on this host, newest first. */
   listProjects(): Promise<ForgeProject[]>;
   /** Every project the sign-in lists, and whether that was all; absent where the host pages none. */

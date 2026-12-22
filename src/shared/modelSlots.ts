@@ -214,14 +214,18 @@ export const STARTER_SLOTS: StarterMap = {
     "gpt-6-luna": ["low"],
     "claude-haiku-5-5": ["low"],
   },
-  // OpenCode's no-training free models start at Simple. No allowance
-  // reading ranks them behind measured paid models (docs/opencode-client.md).
+  // OpenCode's free models start at Simple. No allowance reading ranks them
+  // behind measured paid models; the ones that train on prompts take only
+  // work on a public MIT project (docs/opencode-client.md).
   "opencode-free-models": {
     "deepseek-v4.1-flash-free": ["low"],
     "hy4-flash-free": ["low"],
     "mimo-v2.6-flash-free": ["low"],
     "subq-savant-1.4-free": ["low"],
     "muse-ember-1.1-free": ["low"],
+    "big-pickle": ["low"],
+    "flint-v1.1-free": ["low"],
+    "iceman-free": ["low"],
   },
 };
 
@@ -262,6 +266,9 @@ export const TRACKED_FAMILIES: Readonly<
       "mimo-v2.6-flash-free",
       "subq-savant-1.4-free",
       "muse-ember-1.1-free",
+      "big-pickle",
+      "flint-v1.1-free",
+      "iceman-free",
     ],
   },
   // OpenRouter lists 388 ids from 47 vendors. Its own `~…-latest` aliases

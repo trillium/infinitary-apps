@@ -106,6 +106,7 @@ import {
 } from "./serviceTypes";
 import type { IntegrationSettings } from "./store";
 import { ConnectionUseOnGate, USE_ON_ROSTER_WORDS } from "./useOn";
+import { Withheld } from "./withheld";
 
 /**
  * The integrations' one writer and one door for every caller
@@ -176,6 +177,7 @@ export class IntegrationsService {
         again: () => Promise<void>;
       }
     | undefined;
+  private readonly withheld: Withheld;
   private readonly yeses: IntegrationYeses;
   private readonly names: IntegrationConnectionNames;
   /** Use on (docs/integrations.md, "Use on"), read before any rule or yes. */
@@ -185,6 +187,7 @@ export class IntegrationsService {
   private readonly consent: CallConsent;
 
   constructor(private readonly options: IntegrationsServiceOptions) {
+    this.withheld = new Withheld(options.training);
     this.yeses = new IntegrationYeses(options.store, options.asks, options.now ?? Date.now);
     this.keeps = new IntegrationPlaceKeeps(options.store, options.now ?? Date.now);
     this.consent = new CallConsent(this.yeses, options);
@@ -612,6 +615,8 @@ export class IntegrationsService {
     // Before any rule, yes or start of the place: no yes lets work outside Use on reach it.
     const outside = this.useOn.refused(caller, row);
     if (outside) return outside;
+    const withheld = this.withheld.from(caller);
+    if (withheld) return { text: withheld(this.viewOf(row).name), refused: "refused" };
     if (row.settings.paused)
       return {
         text: `${this.viewOf(row).name} is paused. The captain resumes it in Settings → Integrations.`,
@@ -833,6 +838,8 @@ export class IntegrationsService {
       spec,
     );
     if (blocked) return done({ kind: "refused", why: blocked });
+    const withheld = this.withheld.from(caller);
+    if (withheld) return done({ kind: "refused", why: withheld(view.name) });
     // A row asked ahead keeps its task yes, for the scope its input still names, and runs nothing.
     if (ask.ahead) {
       if (caller.kind !== "task" || scopeOf(spec, parsed.data).key !== ask.scope?.key)
@@ -1126,13 +1133,23 @@ Do not repeat this call; read ${name} to check what happened first.`
     return this.places();
   }
 
-  /** What one task's crewmate reaches: every integration, under that task's rules. */
+  /**
+   * What one task's crewmate reaches: every integration, under that task's
+   * rules. On a model that trains on prompts it is refused every call
+   * (`Withheld`), and neither its list nor a show names the account a
+   * connection signed in as, which is the captain's own.
+   */
   forTask(taskId: string): TaskIntegrations {
     const caller: IntegrationCaller = { kind: "task", taskId };
+    const unnamed = <T extends Record<string, unknown>>(entry: T): Omit<T, "account"> | T => {
+      if (!this.withheld.trains(taskId)) return entry;
+      const { account: _account, ...rest } = entry;
+      return rest;
+    };
     return {
       // Use on leaves out of the list every connection this task's project may not use.
-      list: async () => this.roster((row) => !this.useOn.refused(caller, row)),
-      show: async (name) => this.show(name, caller),
+      list: async () => this.roster((row) => !this.useOn.refused(caller, row)).map(unnamed),
+      show: async (name) => unnamed(this.show(name, caller)),
       call: (name, action, input, _signal, reason) =>
         this.call({ kind: "task", taskId }, name, action, input, reason),
       ahead: (rows) => this.ahead(taskId, rows),
@@ -1493,6 +1510,8 @@ Do not repeat this call; read ${name} to check what happened first.`
     const fields = row.connection.events?.find((spec) => spec.name === event)?.filters ?? [];
     if (Object.keys(filter ?? {}).some((key) => !fields.some((field) => field.name === key)))
       throw new IntegrationRefusal("This event does not declare that filter.");
+    const withheld = this.withheld.from(reader);
+    if (withheld) throw new IntegrationRefusal(withheld(view.name));
     const look = await row.binding.look(row.connection.id, event, cursor, filter);
     const label = row.connection.fence ?? row.binding.fence;
     if (!label) return look;

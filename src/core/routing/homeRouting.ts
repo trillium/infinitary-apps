@@ -8,6 +8,7 @@ import { claudeReasoningCapabilities } from "../claude/reasoning";
 import { AccountSelectors, SelectionMarks, withheldModelsOf } from "../computers/accountChoice";
 import { ownAccountFacts } from "../computers/accountFacts";
 import type { DeviceSignIns } from "../devices/deviceSignIns";
+import type { OpenProjects } from "../forge/openProjects";
 import type { ServedModels } from "../models/servedModels";
 import type { ServedStartersReader } from "../models/servedStarters";
 import type { Ticker } from "../orchestrator/ticker";
@@ -91,6 +92,10 @@ export function startHomeRouting(options: {
   onSpentAt?: (piProviders: string[], deviceId?: string) => void;
   /** A committed crew decision chose an account that keeps going on credits (`RoutePreview.creditsAt`). */
   onCreditsAt?: (piProviders: string[], deviceId?: string) => void;
+  /** Which tasks' projects are public and MIT-licensed (`Router` option `openProjects`). */
+  openProjects?: OpenProjects;
+  /** Which tasks' conversations hold words from outside (`Router` option `outsideRead`). */
+  outsideRead?: (taskId: string) => boolean;
 }): HomeRouting {
   const { servedStarters, settings, vault, served, auth, quota, placedWork, ledger, ticker } =
     options;
@@ -299,6 +304,8 @@ export function startHomeRouting(options: {
       accounts.crewAccount(provider, model, evaluation, taskId),
     ...(options.onSpentAt ? { onSpentAt: options.onSpentAt } : {}),
     ...(options.onCreditsAt ? { onCreditsAt: options.onCreditsAt } : {}),
+    ...(options.openProjects ? { openProjects: options.openProjects } : {}),
+    ...(options.outsideRead ? { outsideRead: options.outsideRead } : {}),
   });
   const ruleStates = () => {
     const states: UseWhenStates = {};

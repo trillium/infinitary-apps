@@ -10,6 +10,8 @@ source:
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
     "a07c13bd659ada50"
+  "#opencodes-free-models":
+    "2d30ec283b7d775d"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -22,6 +24,8 @@ source:
     "90a694ffbd954c35"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#use-when-on-a-model":
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -145,6 +149,21 @@ Su cuota se lee cada cinco minutos mientras tu tripulación trabaja con ella, y 
 Google da a cada grupo de modelos su propia asignación semanal, así que la fila muestra un medidor para los modelos Gemini y otro para los modelos Claude y GPT.
 Cuando un grupo se agota, solo se pausan los tripulantes que usan los modelos de ese grupo hasta que se renueva, y el otro grupo sigue trabajando.
 
+## Los modelos gratuitos de OpenCode {#opencodes-free-models}
+
+Los modelos gratuitos de OpenCode no necesitan inicio de sesión.
+Infinitary ejecuta el programa OpenCode que instalaste, versión 2.5.1 o posterior, y no lo incluye ni lo descarga.
+En **Agregar cuenta**, elige **OpenCode free models**.
+Tus tripulantes pueden entonces trabajar con los modelos gratuitos de OpenCode, que empiezan en Simple.
+En cualquier proyecto usan los modelos gratuitos cuyos proveedores no entrenan con tus mensajes.
+Big Pickle, Flint 1.1 Free e Iceman Free pueden usar tus mensajes para mejorar sus modelos, así que solo toman trabajo en un proyecto público que GitHub o GitLab registra con licencia MIT.
+Nunca acceden a tus integraciones, como Gmail, y solo usan un sitio en el que el navegador de la tripulación mantiene la sesión iniciada cuando lo permites con un clic.
+El trabajo que ya leyó de tu cuenta de Google a través de la integración de Google de Infinitary, de notas de Infinitary Inbox o de un servidor MCP en una dirección web nunca pasa a ellos.
+Para mantenerlos también fuera de ese trabajo, sácalos de Simple en el tablero **Modelos**.
+Tu primer oficial no se sienta en ellos.
+Sin OpenCode instalado, el chip aparece en gris y el enlace junto a él abre [la página de instalación de OpenCode](https://opencode.ai/download).
+Una computadora que hace trabajo puede usar el programa OpenCode instalado allí, después de actualizar ambas computadoras.
+
 ## Leer la asignación de tu plan {#read-your-plans-allowance}
 
 <img class="picture-dark" src="/pictures/subscriptions-dark.webp" alt="Configuración, sección Inteligencia: dos cuentas en Suscripciones de IA, Codex y Claude, cada una con un medidor de la sesión y un medidor semanal, y un restablecimiento guardado en la cuenta de Codex, luego los botones Add account, la fila del archivo de conexiones y el modelo del primer oficial." width="1048" height="524" />
@@ -261,6 +280,19 @@ El trabajo de la tripulación y los resúmenes de sus conversaciones usan esa el
 
 Cada respuesta de Grok indica la velocidad con la que se sirvió, y el panel del modelo dice qué velocidad sirvió Grok por última vez en el último día.
 Si la velocidad elegida no está disponible, la tarea usa **Standard** en el mismo modelo y cuenta, y explica el motivo en su Actividad.
+
+## Usar cuando en un modelo {#use-when-on-a-model}
+
+Cada modelo de **Modelos** tiene una línea **Usar cuando** en su panel, que se abre desde su botón.
+Define cuándo el enrutamiento puede asignar trabajo a ese modelo: **Horas y días**, **Agentes a la vez** y **Nadie presente**.
+**Agentes a la vez** cuenta cada tripulante y cada revisión que trabaja en ese modelo, en todas sus cuentas y en todos los ordenadores.
+El enrutamiento omite un modelo cuya regla no se cumple, como omite un modelo que no puede usar, y el siguiente modelo de ese nivel, o el siguiente nivel, se queda el trabajo.
+La etiqueta del modelo dice qué lo retiene, por ejemplo **espera hasta las 23:00** o **lleno · 3 de 3**, y **Por qué este modelo** nombra la regla.
+El **Por qué este modelo** del registro de una tarea también enumera cada modelo que una regla omitió.
+Una tarea que ya se ejecuta en un modelo pasa a otro en su siguiente turno cuando dejan de cumplirse las **Horas y días** o **Nadie aquí** de ese modelo; un **Agentes a la vez** lleno nunca mueve una tarea en marcha.
+Un modelo que nombras para una tarea, o que pones en **Probar primero**, se ejecuta igualmente, diga lo que diga su regla.
+Si no queda ningún modelo, la tarea espera y dice hasta cuándo.
+La parte de una asignación que quieres reservar sigue en la cuenta, bajo **Usar cuando** en su fila.
 
 ## Cuando se agota una asignación {#when-an-allowance-runs-out}
 

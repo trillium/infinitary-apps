@@ -136,6 +136,7 @@ When you press **Return control**, a question above the page asks what later tas
 - **Use it without asking** leads and is picked for a new site.
   A later task opens the site signed in, with no card, and its Activity says so each time.
   It never covers a payment or a final submission.
+  A task on a model that may use your messages to improve it, such as Big Pickle, never does this and asks on its card instead.
 - **Ask me each time** has a later task that needs the site ask on its card, which adds **Use my example.com sign-in** beside **Sign in myself**.
   One click lets that task's browser use the site, signed in, and you type nothing.
 

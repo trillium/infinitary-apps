@@ -390,6 +390,10 @@ export function harness(
     installedOnly?: TaskBrowsersOptions["installedOnly"];
     /** The organization's rules for the browser (docs/task-browser.md, "An organization's rules"); none when absent. */
     rules?: TaskBrowsersOptions["rules"];
+    /** Whether a task's crewmate runs on a model that trains on prompts; none does when absent. */
+    training?: TaskBrowsersOptions["training"];
+    /** Set while a page the host opens never finishes a load, as a site that stops answering. */
+    stalls?: () => boolean;
     /** Why no installed browser opens, as the host refuses an open that may use only one; one opens when absent. */
     installedRefusal?: HostEngineRefused;
     /** Which engine the host says draws each browser's first page; none when absent. */
@@ -442,6 +446,7 @@ export function harness(
       if (input.installedOnly && options.installedRefusal) throw options.installedRefusal;
       const page = input.kept ? new FakePage(input, kept.cookies, kept.store) : new FakePage(input);
       if (options.engine) page.engine = options.engine;
+      if (options.stalls?.()) page.pendingLoad = new Promise(() => undefined);
       pages.push(page);
       return page;
     },
@@ -483,6 +488,7 @@ export function harness(
     ...(options.privateSites ? { privateSites: options.privateSites } : {}),
     ...(options.installedOnly ? { installedOnly: options.installedOnly } : {}),
     ...(options.rules ? { rules: options.rules } : {}),
+    ...(options.training ? { training: options.training } : {}),
     ...(options.audit ? { audit: options.audit } : {}),
     ...(options.auditing ? { auditing: options.auditing } : {}),
     guard: async (guardOptions) => {

@@ -10,6 +10,8 @@ source:
     "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
     "a07c13bd659ada50"
+  "#opencodes-free-models":
+    "2d30ec283b7d775d"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -22,6 +24,8 @@ source:
     "90a694ffbd954c35"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#use-when-on-a-model":
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -145,6 +149,21 @@ Sein Kontingent wird alle fünf Minuten gelesen, solange deine Crew damit arbeit
 Google gibt jeder Gruppe von Modellen ein eigenes Wochenkontingent, deshalb zeigt die Zeile eine Anzeige für die Gemini-Modelle und eine für die Claude- und GPT-Modelle.
 Ist eine Gruppe aufgebraucht, pausieren nur die Crewmitglieder auf den Modellen dieser Gruppe, bis ihr Kontingent zurückgesetzt wird, und die andere Gruppe arbeitet weiter.
 
+## Die kostenlosen Modelle von OpenCode {#opencodes-free-models}
+
+Die kostenlosen Modelle von OpenCode brauchen keine Anmeldung.
+Infinitary führt das OpenCode-Programm aus, das du installiert hast, Version 2.5.1 oder neuer, und liefert keines aus und lädt keines herunter.
+Unter **Konto hinzufügen** wählst du **OpenCode free models**.
+Deine Crewmitglieder können dann mit den kostenlosen Modellen von OpenCode arbeiten, die bei Einfach starten.
+In jedem Projekt nutzen sie die kostenlosen Modelle, deren Anbieter deine Nachrichten nicht zum Trainieren nutzen.
+Big Pickle, Flint 1.1 Free und Iceman Free dürfen deine Nachrichten nutzen, um ihre Modelle zu verbessern, deshalb übernehmen sie nur Arbeit an einem öffentlichen Projekt, das GitHub oder GitLab als MIT-lizenziert führt.
+Sie erreichen nie deine Integrationen, etwa Gmail, und nutzen eine Website, bei der der Browser der Crew angemeldet bleibt, nur, wenn du es per Klick erlaubst.
+Arbeit, die schon über die Google-Integration von Infinitary aus deinem Google-Konto, aus Notizen von Infinitary Inbox oder von einem MCP-Server unter einer Webadresse gelesen hat, wechselt nie zu ihnen.
+Um sie auch von dieser Arbeit fernzuhalten, nimm sie auf der **Modelltafel** aus Einfach heraus.
+Dein erster Offizier sitzt nicht auf ihnen.
+Ohne installiertes OpenCode ist der Chip ausgegraut, und der Link daneben öffnet [OpenCodes Installationsseite](https://opencode.ai/download).
+Ein Computer, der Arbeit ausführt, kann das dort installierte OpenCode-Programm nutzen, nachdem beide Computer aktualisiert sind.
+
 ## Das Kontingent deines Tarifs ablesen {#read-your-plans-allowance}
 
 <img class="picture-dark" src="/pictures/subscriptions-dark.webp" alt="Einstellungen, Bereich Intelligenz: zwei Konten in KI-Abos, Codex und Claude, jedes mit einer Sitzungsanzeige und einer Wochenanzeige, und ein gespeicherter Reset beim Codex-Konto, darunter die Schaltflächen „Konto hinzufügen“, die Zeile Verbindungsdatei und Modell des ersten Offiziers." width="1048" height="524" />
@@ -261,6 +280,19 @@ Crew-Arbeit und ihre Gesprächszusammenfassungen nutzen die Wahl; dein erster Of
 
 Jede Antwort von Grok nennt das Tempo, mit dem sie bearbeitet wurde, und das Feld des Modells zeigt, welches Tempo Grok am letzten Tag zuletzt geliefert hat.
 Ist das gewählte Tempo nicht verfügbar, nutzt die Aufgabe **Standard** auf demselben Modell und Konto und erklärt den Grund in ihrer Aktivität.
+
+## Verwenden wenn bei einem Modell {#use-when-on-a-model}
+
+Jedes Modell in **Modelle** hat in seinem Fenster, das sich von seiner Schaltfläche aus öffnet, eine Zeile **Verwenden wenn**.
+Sie legt fest, wann das Routing Arbeit auf diesem Modell ablegen darf: **Zeiten und Tage**, **Agenten gleichzeitig** und **Niemand da**.
+**Agenten gleichzeitig** zählt jedes Crewmitglied und jedes Review, das auf diesem Modell arbeitet, über alle seine Konten und auf jedem Computer.
+Das Routing übergeht ein Modell, dessen Regel nicht gilt, wie es ein Modell übergeht, das es nicht nutzen kann; das nächste Modell derselben Stufe oder die nächste Stufe übernimmt die Arbeit.
+Das Etikett des Modells sagt, was es hält, etwa **wartet bis 23:00** oder **voll · 3 von 3**, und **Warum dieses Modell** nennt die Regel.
+Auch **Warum dieses Modell** im Eintrag einer Aufgabe nennt jedes Modell, das eine Regel übergangen hat.
+Eine Aufgabe, die schon auf einem Modell läuft, wechselt bei ihrem nächsten Zug zu einem anderen, sobald dessen **Zeiten und Tage** oder **Niemand da** nicht mehr gelten; ein volles **Agenten gleichzeitig** versetzt eine laufende Aufgabe nie.
+Ein Modell, das du für eine Aufgabe nennst oder auf **Zuerst versuchen** stellst, läuft trotzdem, was auch seine Regel sagt.
+Bleibt kein Modell übrig, wartet die Aufgabe und sagt, bis wann.
+Ein Anteil einer Zuteilung, den du zurückhalten willst, bleibt am Konto, unter **Verwenden wenn** in seiner Zeile.
 
 ## Wenn ein Kontingent aufgebraucht ist {#when-an-allowance-runs-out}
 

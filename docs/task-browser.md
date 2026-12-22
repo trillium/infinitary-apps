@@ -861,6 +861,11 @@ A browser using a signed-in site keeps what "A signed-in page" keeps: a picture 
 **Use it without asking.**
 A site whose rule is `Use it without asking` needs no card: the crewmate's own open of that site reopens its browser in the kept profile, signed in, its next answer says the captain's rule allowed it, and the task's timeline gets `used your sign-in at <site>, as your rule for it allows`.
 It never stands in for a help or payment review card.
+A task whose crewmate runs on a model whose provider may use prompts to train it never uses a site by this rule, on this computer or one that runs work ([OpenCode](opencode-client.md#models-that-train-on-prompts)): its own open stays out of the kept profile, and only the captain's click on its request card gives it the site.
+Its browser keeps only the sites the captain's click gave it, on a request card or at Return control (`Browser.byCaptain`): before each of its crewmate's commands reads anything of the browser, its list of pages included, and as a fresh browser starts, a site it got by the rule while the task ran on another model, or carried over from an earlier browser, goes, and a kept page no site left allows reopens out of the kept profile, signed out (`SavedSignInGrants.holdTrained`), within the command's own bound.
+Where the browser is decides, not which sites went: while it is still in the kept profile on a page no site the captain's click gave allows, because that reopen could not open its page or still opens, each command tries it again or waits for the one under way and, until the browser has left, answers in words and does not run, as it does when the reopen runs past the bound (`CrewmateCommands.giveBack`).
+Once the task runs on another model, the rule may give it the site again.
+The fact is read at each command (`TaskBrowsersOptions.training`): on the home, the model the task's record names (`recordedModelTrains`); on a computer that runs work, the model its conversation there runs (`ComputerBrowsers.grant`'s `trains`).
 The rule lasts across restarts and applies to tasks across every project on that computer.
 Changing it to `Ask me each time` stops later uses and leaves a browser already using the site signed in; Remove signs it out.
 

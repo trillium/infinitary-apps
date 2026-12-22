@@ -216,6 +216,11 @@ A new kind of host is a new row and a new entry in each of those records, never 
 Every kind the app signs in to is one of those rows (`SIGN_IN_HOSTS`), which also names the account its key page belongs to and the scopes its key form names where that page cannot tick them (Bitbucket's).
 Some shared code still tests whether a kind is GitHub for a GitHub-only behavior, such as a story's attachment forms, merging past branch rules, the gateway's sent comments and workflow dispatches, and a placed copy's sign-in words; a new kind reads those as not GitHub until that fact moves into the table or a record.
 
+### A project's license
+
+`projectLicense()` reads whether the project the work lands in is public and which license its host lists, for the models that train on prompts (`docs/opencode-client.md`, "Models that train on prompts").
+GitHub and GitLab answer it; Bitbucket and plain Git have no such read, so their projects never count as open.
+
 ## The app's own sign-in (PR 1.2)
 
 The owner's verdicts: an OAuth App with the device flow; ignore any GitHub sign-in already on the Mac; and nothing ever makes a host look required.

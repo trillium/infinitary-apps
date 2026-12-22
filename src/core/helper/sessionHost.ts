@@ -50,6 +50,7 @@ import {
   keptWrites,
 } from "../integrations";
 import type { JobExit } from "../jobs/jobManager";
+import { trainsOnPrompts } from "../opencode/opencodeModels";
 import { checkOpenCodeSave, homeTakesOpenCode } from "../opencode/placedContract";
 import {
   crewmateBuild,
@@ -866,6 +867,11 @@ export class SessionHost {
           spec.stops)
           ? this.options.commands?.grant(held.task, {
               browser: spec.browser === true,
+              // Read at each open of a site, so a move to another model counts at once.
+              trains: () => {
+                const model = held.session?.modelRef() ?? held.spec?.model;
+                return model !== undefined && trainsOnPrompts(model);
+              },
               ...(spec.load ? { load: true } : {}),
               ...(spec.stops ? { stops: true, keeps: spec.keeps } : {}),
               ...(spec.integrations

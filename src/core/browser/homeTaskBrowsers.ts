@@ -8,6 +8,7 @@ import { AxiChannel } from "../axi/channel";
 import type { DevicePairing } from "../devices/pairing";
 import type { HostCapabilities } from "../host";
 import type { JobManager } from "../jobs/jobManager";
+import { recordedModelTrains } from "../opencode/opencodeModels";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import { type AppPaths, crewmateEvidenceDir } from "../paths";
 import {
@@ -117,6 +118,7 @@ export function createHomeBrowserStores(options: HomeBrowserOptions): HomeBrowse
     starts: new PageStarts({ folderOf: (taskId) => join(paths.crewmatesDir, taskId) }),
     // The signed-in sites this Mac keeps (docs/task-browser.md, "Signed-in sites").
     signIns: webSignIns,
+    training: (taskId) => recordedModelTrains(tasks.get(taskId)?.model),
     privateSites: () => privateSites.list(),
   });
   const placedBrowsers = new PlacedBrowsers({

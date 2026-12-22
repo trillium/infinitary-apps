@@ -16,6 +16,7 @@ import {
 } from "@shared/quota";
 import { CREW_NEAR_FLOOR_PERCENT } from "@shared/quotaSignals";
 import type { RuleId, WorkShape } from "@shared/routingPolicy";
+import { trainsOnPrompts } from "../opencode/opencodeModels";
 import type { QuotaService } from "../quota/quotaService";
 import type { DecisionStore, RoutingCandidateFact, SelectionFacts } from "../storage/decisionStore";
 import type { SettingsStore } from "../storage/settingsStore";
@@ -315,6 +316,23 @@ export class Router {
        * pick that follows read one answer (`AccountSelector.askConditioned`).
        */
       askTools?: (taskId?: string, deviceId?: string) => Promise<void>;
+      /**
+       * Whether a task's project is public and MIT-licensed, asked of its
+       * host before routing reads it (`OpenProjects`): a model whose
+       * provider trains on prompts (`trainsOnPrompts`) takes only such a
+       * task's work.
+       */
+      openProjects?: {
+        ask(taskId?: string): Promise<void>;
+        open(taskId?: string): boolean;
+        state(): unknown;
+      };
+      /**
+       * Whether a task's conversation holds words or a file from outside
+       * (`OutsideReads.holds`): such a task never routes to a model that
+       * trains on prompts, whatever its project. Absent, no task holds any.
+       */
+      outsideRead?: (taskId: string) => boolean;
     },
   ) {}
 
@@ -325,6 +343,9 @@ export class Router {
     askingFor: string | undefined = options.taskId,
   ): Promise<PreparedRouteOptions> {
     await this.options.askTools?.(askingFor, options.pool?.deviceId);
+    // Only a pool holding a model that trains on prompts needs the host's answer.
+    if ((options.pool?.available ?? this.options.availableModels()).some(trainsOnPrompts))
+      await this.options.openProjects?.ask(askingFor);
     const rows = options.pool
       ? (options.pool.readings ?? [])
       : (this.options.quota.latest()?.providers ?? []);
@@ -485,6 +506,16 @@ export class Router {
         ? (model: { provider: string; id: string }) => asked(model) && forTask(model)
         : (asked ?? forTask);
     const reader = shape.unsafe_data_reader === true;
+    const taskId = options.taskId;
+    const trainingMayTake =
+      this.options.openProjects?.open(taskId) === true &&
+      (taskId === undefined || this.options.outsideRead?.(taskId) !== true);
+    // What the work's data allows: an unsafe data reader only on a provider
+    // that fences it, a model that trains on prompts only on an open project
+    // whose task has read nothing from outside.
+    const dataAllows = (model: { provider: string; id: string }) =>
+      (!reader || providerFencesReaders(servedProviderOf(model.provider))) &&
+      (trainingMayTake || !trainsOnPrompts(model));
     const tier = tierFor(shape);
     const modelId = tier.pin;
     // A model the task names or a Settings pin names still runs whatever its own rule says.
@@ -511,9 +542,7 @@ export class Router {
     const keptBeyondRules = <T extends { provider: string; id: string }>(models: T[]): T[] =>
       models.filter(
         (model) =>
-          (!without || model.provider !== without) &&
-          (!only || only(model)) &&
-          (!reader || providerFencesReaders(servedProviderOf(model.provider))),
+          (!without || model.provider !== without) && (!only || only(model)) && dataAllows(model),
       );
     const kept = <T extends { provider: string; id: string }>(models: T[]): T[] =>
       keptBeyondRules(models).filter((model) => !modelRuled(model));
@@ -557,12 +586,7 @@ export class Router {
     const leftOut = options.pool
       ? keptBeyondRules(options.pool.leftOut ?? [])
       : forTask
-        ? pooled.filter(
-            (model) =>
-              !forTask(model) &&
-              (!asked || asked(model)) &&
-              (!reader || providerFencesReaders(servedProviderOf(model.provider))),
-          )
+        ? pooled.filter((model) => !forTask(model) && (!asked || asked(model)) && dataAllows(model))
         : [];
     // The levels are read from the whole pool, so a model `only` passes over
     // never lets the starter map stand in; `only` then narrows what they hold.
@@ -998,8 +1022,8 @@ export class Router {
    * What routing reads here of Settings and the models, for a wait to compare
    * (`TaskMoves.waitsForModel`): the pins and levels, the slot record - a
    * model only another computer serves included - what each level holds
-   * here, the models this Mac's accounts serve, and which models' allowance
-   * is spent.
+   * here, the models this Mac's accounts serve, which models' allowance is
+   * spent, and which projects read open.
    */
   routingState(): string {
     const available = this.options.availableModels();
@@ -1025,6 +1049,7 @@ export class Router {
             this.options.modelRules?.stopsRunning(model),
           ])
         : null,
+      this.options.openProjects?.state() ?? null,
     ]);
   }
 

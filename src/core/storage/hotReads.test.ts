@@ -1,5 +1,5 @@
 import type Database from "better-sqlite3";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { statementsDuring } from "../../../tests/helpers/statementRuns";
 import { automationRulesOf } from "../automationViews";

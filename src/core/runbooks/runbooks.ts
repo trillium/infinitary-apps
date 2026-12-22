@@ -503,7 +503,7 @@ export class Runbooks {
    * never written: a picture, a file past `RUNBOOK_FILE_TEXT_MAX` and anything past
    * `RUNBOOK_FILES_MAX` come without text. A folder that cannot be read is not here.
    */
-  files(id: string): RunbookFiles {
+  viewFiles(id: string): RunbookFiles {
     const entry = this.entries.find(({ manifest }) => manifest.id === id);
     if (!entry) throw new Error("This runbook is not available.");
     const files: RunbookFiles["files"] = [];

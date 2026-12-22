@@ -86,6 +86,9 @@ if [ "$INFINITARY_FAKE_KEYCHAIN_PASSWORDS" = "1" ]; then
 fi
 if [ "$1" = "find-identity" ]; then
   printf '  1) "Infinitary Local Dev"\n'
+  # INFINITARY_FAKE_TEAM_SHA1 names a team identity the keychain holds, valid
+  # for code signing too (`-v`), as for a certificate with a full chain.
+  [ -n "$INFINITARY_FAKE_TEAM_SHA1" ] && printf '  2) %s "Apple Development: Test (ABCDE12345)"\n' "$INFINITARY_FAKE_TEAM_SHA1"
   exit 0
 fi
 [ "$INFINITARY_FAKE_SECURITY_MODE" = "routine" ] && exit 99

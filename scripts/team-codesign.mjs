@@ -20,6 +20,7 @@
 //   node scripts/team-codesign.mjs status
 
 import { spawnSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import {
   chmodSync,
   existsSync,
@@ -50,6 +51,10 @@ export function teamCodesignPaths(dir = localCodesignDir()) {
     request: join(dir, "team-codesign.csr"),
     certificate: join(dir, "team-codesign.cert.pem"),
     bundle: join(dir, "team-codesign.p12"),
+    // The bundle's own secret, apart from the signing keychain's: the keychain
+    // may be rebuilt or regenerated, which replaces its secret, and the team
+    // bundle must stay openable to be imported again.
+    secret: join(dir, "team-codesign.secret"),
     identity: join(dir, "team-identity.json"),
   };
 }
@@ -100,13 +105,15 @@ function toPem(certificatePath) {
 
 const openssl = (args, input) => run(opensslBin(), args, input);
 
-/** Make the key and the signing request Apple issues a certificate for. Returns the request's path. */
+/**
+ * Make the key and the signing request Apple issues a certificate for, or
+ * return the pending one. Allowed beside an installed certificate: a renewal
+ * asks for a new one, and the installed identity keeps signing until `install`
+ * replaces it.
+ */
 export function createRequest({ log = () => {} } = {}) {
   const paths = teamCodesignPaths();
   mkdirSync(paths.dir, { recursive: true, mode: 0o700 });
-  if (existsSync(paths.bundle)) {
-    throw new Error("a team certificate is already installed; remove team-identity.json to start over");
-  }
   if (!existsSync(paths.key) || !existsSync(paths.request)) {
     openssl([
       "req", "-new", "-newkey", "rsa:2048", "-nodes", "-keyout", paths.key,
@@ -155,27 +162,75 @@ export function installCertificate(certificatePath, { log = () => {}, teamId = F
   // The signing keychain and its stored secret already exist after this call;
   // it opens that file and nothing else.
   const local = ensureLocalSigningIdentity({ log });
-  const secretFile = local.paths.secret;
-  const secret = readFileSync(secretFile, "utf8").trim();
+  const teamSecret = teamBundleSecret(paths);
   writeFileSync(paths.certificate, pem, { mode: 0o600 });
   openssl([
     "pkcs12", "-export", "-inkey", paths.key, "-in", paths.certificate, "-name", name,
-    "-out", paths.bundle, "-passout", `file:${secretFile}`,
+    "-out", paths.bundle, "-passout", `file:${paths.secret}`,
   ]);
   chmodSync(paths.bundle, 0o600);
-  run(securityBin(), [
-    "import", paths.bundle, "-k", local.paths.keychain, "-f", "pkcs12", "-P", secret,
-    "-T", "/usr/bin/codesign",
-  ]);
-  // Without a partition list codesign raises a GUI "allow access" prompt.
-  run(securityBin(), [
-    "set-key-partition-list", "-S", "apple-tool:,apple:,codesign:", "-s", "-k", secret,
-    local.paths.keychain,
-  ]);
+  importBundle(paths, local.paths, teamSecret);
+  // codesign needs a chain up to Apple's root; a certificate whose Apple
+  // intermediate is missing imports cleanly and fails at the first build.
+  if (!identityIsValidForSigning(local.paths.keychain, sha1)) {
+    throw new Error(
+      `${name} is not valid for code signing in ${local.paths.keychain}: ` +
+        "Apple's intermediate certificate (Worldwide Developer Relations) may be missing on this Mac",
+    );
+  }
   writeFileSync(paths.identity, `${JSON.stringify({ name, sha1, teamId }, null, 2)}\n`);
   rmSync(paths.key, { force: true });
   log(`installed ${name} (team ${teamId}) in ${local.paths.keychain}`);
   return { name, sha1, teamId };
+}
+
+function teamBundleSecret(paths) {
+  if (!existsSync(paths.secret)) {
+    writeFileSync(paths.secret, `${randomBytes(32).toString("base64url")}\n`, { mode: 0o600 });
+  }
+  return readFileSync(paths.secret, "utf8").trim();
+}
+
+/** Put the bundle's identity in the signing keychain, non-prompting for codesign. */
+function importBundle(paths, localPaths, teamSecret) {
+  const keychainSecret = readFileSync(localPaths.secret, "utf8").trim();
+  run(securityBin(), [
+    "import", paths.bundle, "-k", localPaths.keychain, "-f", "pkcs12", "-P", teamSecret,
+    "-T", "/usr/bin/codesign",
+  ]);
+  // Without a partition list codesign raises a GUI "allow access" prompt.
+  run(securityBin(), [
+    "set-key-partition-list", "-S", "apple-tool:,apple:,codesign:", "-s", "-k", keychainSecret,
+    localPaths.keychain,
+  ]);
+}
+
+/** True when `sha1` is listed by `find-identity -v -p codesigning`, which hides identities with no valid chain. */
+function identityIsValidForSigning(keychain, sha1) {
+  return run(securityBin(), ["find-identity", "-v", "-p", "codesigning", keychain])
+    .toUpperCase()
+    .includes(sha1.toUpperCase());
+}
+
+/**
+ * Make sure the installed team identity is in the signing keychain, importing
+ * its bundle again when a rebuilt or regenerated keychain lost it. Throws only
+ * when the bundle is gone too, which needs a new certificate.
+ */
+export function ensureTeamIdentityInKeychain(identity, localPaths, { log = () => {} } = {}) {
+  const listed = run(securityBin(), ["find-identity", localPaths.keychain]);
+  if (listed.toUpperCase().includes(identity.sha1.toUpperCase())) {
+    return;
+  }
+  const paths = teamCodesignPaths(localPaths.dir);
+  if (!existsSync(paths.bundle) || !existsSync(paths.secret)) {
+    throw new Error(
+      `the signing keychain lost ${identity.name} and its bundle is gone: ` +
+        "run `team-codesign.mjs request` and have Apple issue a new certificate",
+    );
+  }
+  importBundle(paths, localPaths, readFileSync(paths.secret, "utf8").trim());
+  log(`imported ${identity.name} into ${localPaths.keychain} again from its bundle`);
 }
 
 /** The `TeamIdentifier` codesign recorded in `target`'s signature, or null. */

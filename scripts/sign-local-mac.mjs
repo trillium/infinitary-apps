@@ -19,10 +19,7 @@ import { createRequire } from "node:module";
 import {
   assertSatisfiesRequirement,
   ensureLocalSigningIdentity,
-  identityIsPresent,
   readDesignatedRequirement,
-  run,
-  securityBin,
   withLocalKeychainOnSearchList,
 } from "./local-codesign.mjs";
 
@@ -67,11 +64,6 @@ export async function signWithIdentity(configuration, { name, keychain }) {
       }),
     }),
   );
-}
-
-/** True when `keychain` lists an identity called `name` (untrusted ones included, so never `-v`). */
-export function identityIsInKeychain(keychain, name) {
-  return identityIsPresent(run(securityBin(), ["find-identity", keychain]), name);
 }
 
 export async function sign(configuration) {

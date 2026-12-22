@@ -1729,7 +1729,6 @@
 "crewmateWaitsForUpdate" = "Modelu %2$@ nie ma już na żadnym poziomie w Ustawieniach, a komputer %1$@ wymaga aktualizacji, zanim to zadanie będzie mogło przejść tam na inny model, więc czeka ono do tego czasu";
 "crewmateWaitsForUpdateByRule" = "%2$@'s Use when rule does not allow it now, and %1$@ needs an update before this task can move to another model there, so it waits until then";
 "crewmateWorking" = "Pracuje…";
-"cursorlessPanelActionsHeading" = "Actions";
 "cursorlessPanelCardBoxActions" = "Actions in a message box";
 "cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
 "cursorlessPanelCardColors" = "Colors";
@@ -1752,12 +1751,7 @@
 "cursorlessPanelCardSpokenForm" = "Spoken form";
 "cursorlessPanelCardSubtitle" = "What Cursorless does in Infinitary's window";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
-"cursorlessPanelFind" = "Find a spoken form";
-"cursorlessPanelFindLabel" = "Find a spoken form in the Cursorless cheatsheet";
-"cursorlessPanelHatKeysHeading" = "Hat mode keys";
-"cursorlessPanelNothing" = "Nothing matches";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
-"cursorlessPanelScopesHeading" = "Scopes";
 "devicesAbilityCardControlOff" = "Infinitary otwarte na tym urządzeniu przestanie pokazywać twojego pierwszego oficera. Nadal będzie przyjmować pracę.";
 "devicesAbilityCardControlOffTitle" = "Odebrać urządzeniu %1$@ sterowanie twoim pierwszym oficerem?";
 "devicesAbilityCardControlOn" = "Infinitary otwarte na tym urządzeniu znów pokaże twojego pierwszego oficera i jego karty, bez nowego linku.";

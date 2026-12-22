@@ -16,7 +16,7 @@ The maintainer asked to queue new messages while the conversation is full. Each 
 
 src/core/orchestrator/foldHold.ts, src/shared/holdDuringCondenseActions.ts, src/shared/contract-changes/hold-during-condense.md, docs/inbox.md ("Held during a condense"), tests/e2e/hold-during-condense.spec.ts
 
-It edits files shared with upstream: src/core/orchestrator/firstmateAgent.ts (`heldForFold`, `carryHeld`, `steerRows`), firstmateSessionEvents.ts, firstmateLane.ts, takeBack.ts (`TakeBackHost.waiting`), src/shared/lastTurn.ts and events.ts (`waiting`), src/core/storage/settingsStore.ts, src/core/dispatcher.ts, src/preload/api.ts, src/renderer/src/app/ConversationCard.tsx, LastTurn.tsx, composer.ts, store.ts, takeBack.ts and src/renderer/src/settings/GeneralTab.tsx.
+It edits files shared with upstream: src/core/orchestrator/firstmateAgent.ts (`heldForFold`, `carryHeld`, `steerRows`), firstmateSessionEvents.ts, firstmateLane.ts, takeBack.ts (`TakeBackHost.waiting`), src/shared/lastTurn.ts and events.ts (`waiting`, `cleared`, `answerIn`), the readers that wait past a waiting line (src/core/call/calls.ts, src/core/connector/connectorTools.ts and talkTool.ts, src/core/axi/captainCommands.ts, src/renderer/src/app/answerCard.ts), src/core/storage/askStore.ts, src/core/storage/settingsStore.ts, src/core/dispatcher.ts, src/preload/api.ts, src/renderer/src/app/ConversationCard.tsx, LastTurn.tsx, composer.ts, store.ts, takeBack.ts and src/renderer/src/settings/GeneralTab.tsx.
 
 ## Checked against upstream
 

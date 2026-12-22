@@ -9209,7 +9209,7 @@
     <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">Đã hoàn tác</string>
     <string name="shellLastTurnRevertedUnread">Đã hoàn tác trước khi thuyền phó của bạn đọc</string>
-    <string name="shellLastTurnSentAfterFold">Sent to your first mate.</string>
+    <string name="shellLastTurnWaiting">Waiting for your first mate.</string>
     <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">Đang làm…</string>
     <string name="shellMainMessageConnectFirst">Hãy kết nối gói đăng ký trước</string>

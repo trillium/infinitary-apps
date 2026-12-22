@@ -4,7 +4,7 @@ import {
   sentFilesOf,
   wordsWithFiles,
 } from "@shared/attachments";
-import { type LastTurn, type LastTurnReply, lastTurnReplySchema } from "@shared/lastTurn";
+import { answerIn, type LastTurn, type LastTurnReply, lastTurnReplySchema } from "@shared/lastTurn";
 import { type Through, throughOf } from "@shared/through";
 import {
   type AskDelivery,
@@ -294,7 +294,7 @@ export class AskStore {
       WHERE rowid < (SELECT rowid FROM captain_asks WHERE id = ?) ORDER BY rowid DESC`)
       .iterate(id) as Iterable<{ captain_text: string | null; reply: string | null }>;
     for (const row of rows) {
-      const reply = replyOf(row.reply);
+      const reply = answerIn(replyOf(row.reply));
       yield { text: row.captain_text ?? undefined, reply: reply?.words ?? reply?.text };
     }
   }
@@ -527,10 +527,10 @@ export class AskStore {
   }
 
   /** The Firstmate's reply line beside the message (docs/composer.md "The last turn"). */
-  setReply(id: string, reply: LastTurnReply): void {
+  setReply(id: string, reply: LastTurnReply | null): void {
     this.db
       .prepare("UPDATE captain_asks SET reply = ? WHERE id = ?")
-      .run(JSON.stringify(reply), id);
+      .run(reply && JSON.stringify(reply), id);
   }
 
   latestId(): string | undefined {

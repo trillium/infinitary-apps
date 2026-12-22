@@ -8358,7 +8358,7 @@
 "shellLastTurnRevertWaiting" = "Revert";
 "shellLastTurnReverted" = "取り消し済み";
 "shellLastTurnRevertedUnread" = "一等航海士が読む前に取り消しました";
-"shellLastTurnSentAfterFold" = "Sent to your first mate.";
+"shellLastTurnWaiting" = "Waiting for your first mate.";
 "shellLastTurnWaitingFold" = "Waiting while your first mate condenses.";
 "shellLastTurnWorking" = "作業中…";
 "shellMainMessageConnectFirst" = "先にサブスクリプションを接続してください";

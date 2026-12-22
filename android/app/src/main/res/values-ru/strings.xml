@@ -10049,7 +10049,7 @@
     <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">Отменено</string>
     <string name="shellLastTurnRevertedUnread">Отменено до того, как старпом его прочитал</string>
-    <string name="shellLastTurnSentAfterFold">Sent to your first mate.</string>
+    <string name="shellLastTurnWaiting">Waiting for your first mate.</string>
     <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">Работает…</string>
     <string name="shellMainMessageConnectFirst">Сначала подключите подписку</string>

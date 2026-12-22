@@ -8645,7 +8645,7 @@ object PhoneMessages {
     fun `shellLastTurnRevertWaiting`(): String = PhoneWords.format("shellLastTurnRevertWaiting", listOf())
     fun `shellLastTurnReverted`(): String = PhoneWords.format("shellLastTurnReverted", listOf())
     fun `shellLastTurnRevertedUnread`(): String = PhoneWords.format("shellLastTurnRevertedUnread", listOf())
-    fun `shellLastTurnSentAfterFold`(): String = PhoneWords.format("shellLastTurnSentAfterFold", listOf())
+    fun `shellLastTurnWaiting`(): String = PhoneWords.format("shellLastTurnWaiting", listOf())
     fun `shellLastTurnWaitingFold`(): String = PhoneWords.format("shellLastTurnWaitingFold", listOf())
     fun `shellLastTurnWorking`(): String = PhoneWords.format("shellLastTurnWorking", listOf())
     fun `shellMainMessageConnectFirst`(): String = PhoneWords.format("shellMainMessageConnectFirst", listOf())

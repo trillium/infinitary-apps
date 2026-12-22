@@ -8645,7 +8645,7 @@ public enum PhoneMessages {
     public static func `shellLastTurnRevertWaiting`() -> String { PhoneWords.format("shellLastTurnRevertWaiting", []) }
     public static func `shellLastTurnReverted`() -> String { PhoneWords.format("shellLastTurnReverted", []) }
     public static func `shellLastTurnRevertedUnread`() -> String { PhoneWords.format("shellLastTurnRevertedUnread", []) }
-    public static func `shellLastTurnSentAfterFold`() -> String { PhoneWords.format("shellLastTurnSentAfterFold", []) }
+    public static func `shellLastTurnWaiting`() -> String { PhoneWords.format("shellLastTurnWaiting", []) }
     public static func `shellLastTurnWaitingFold`() -> String { PhoneWords.format("shellLastTurnWaitingFold", []) }
     public static func `shellLastTurnWorking`() -> String { PhoneWords.format("shellLastTurnWorking", []) }
     public static func `shellMainMessageConnectFirst`() -> String { PhoneWords.format("shellMainMessageConnectFirst", []) }
@@ -17945,7 +17945,7 @@ extension PhoneWords {
         "shellLastTurnRevertWaiting": [],
         "shellLastTurnReverted": [],
         "shellLastTurnRevertedUnread": [],
-        "shellLastTurnSentAfterFold": [],
+        "shellLastTurnWaiting": [],
         "shellLastTurnWaitingFold": [],
         "shellLastTurnWorking": [],
         "shellMainMessageConnectFirst": [],

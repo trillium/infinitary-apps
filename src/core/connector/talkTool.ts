@@ -2,6 +2,7 @@
  * Words to the first mate and the wait for its reply (docs/connector.md,
  * "The tools"), shared by `talk_to_first_mate` and `screenshot` with words.
  */
+import { answerIn, type LastTurnReply } from "@shared/lastTurn";
 
 export type TalkHints = {
   card?: string;
@@ -15,7 +16,7 @@ type Turn = {
   you: string;
   words?: string;
   askId?: string;
-  reply: { text: string; words?: string; problem?: boolean } | null;
+  reply: LastTurnReply | null;
 } | null;
 
 type Shown = { id: string; offerId?: string; author?: string };
@@ -53,10 +54,10 @@ export async function talkAndWait<C extends Shown>(
   let last: Turn = null;
   for (;;) {
     last = await lastTurn();
-    if ((mine(last) && last?.reply) || reach.now() >= deadline) break;
+    if ((mine(last) && answerIn(last?.reply)) || reach.now() >= deadline) break;
     await new Promise((resolve) => setTimeout(resolve, 500));
   }
-  const reply = mine(last) ? (last?.reply ?? null) : null;
+  const reply = mine(last) ? answerIn(last?.reply) : null;
   const messageId = mine(last) ? last?.askId : undefined;
   const shown = (await reach.cards()).filter(
     (one) => one.author === "firstmate" && before.get(one.id) !== one.offerId,

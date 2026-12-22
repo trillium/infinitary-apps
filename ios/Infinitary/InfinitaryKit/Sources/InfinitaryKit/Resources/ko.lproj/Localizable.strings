@@ -8360,7 +8360,7 @@
 "shellLastTurnRevertWaiting" = "Revert";
 "shellLastTurnReverted" = "되돌림";
 "shellLastTurnRevertedUnread" = "일등항해사가 읽기 전에 되돌렸어요";
-"shellLastTurnSentAfterFold" = "Sent to your first mate.";
+"shellLastTurnWaiting" = "Waiting for your first mate.";
 "shellLastTurnWaitingFold" = "Waiting while your first mate condenses.";
 "shellLastTurnWorking" = "처리 중…";
 "shellMainMessageConnectFirst" = "먼저 구독을 연결하세요";

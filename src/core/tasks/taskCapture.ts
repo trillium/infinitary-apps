@@ -685,7 +685,7 @@ export class TaskCapture {
   }
 
   /** The Firstmate's reply line beside a message, kept for the next launch. */
-  setAskReply(askId: string, reply: LastTurnReply): void {
+  setAskReply(askId: string, reply: LastTurnReply | null): void {
     this.writer.write(() => this.writer.asks.setReply(askId, reply))();
   }
 

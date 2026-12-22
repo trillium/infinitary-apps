@@ -9489,7 +9489,7 @@
     <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">Zurückgenommen</string>
     <string name="shellLastTurnRevertedUnread">Zurückgenommen, bevor dein erster Offizier sie gelesen hat</string>
-    <string name="shellLastTurnSentAfterFold">Sent to your first mate.</string>
+    <string name="shellLastTurnWaiting">Waiting for your first mate.</string>
     <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">Arbeitet …</string>
     <string name="shellMainMessageConnectFirst">Verbinde zuerst ein Abo</string>

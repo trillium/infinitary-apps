@@ -99,7 +99,7 @@
   "shellLastTurnRevertWaiting": "Revert",
   "shellLastTurnReverted": "Reverted",
   "shellLastTurnRevertedUnread": "Reverted before your first mate read it",
-  "shellLastTurnSentAfterFold": "Sent to your first mate.",
+  "shellLastTurnWaiting": "Waiting for your first mate.",
   "shellLastTurnWaitingFold": "Waiting while your first mate condenses.",
   "shellLastTurnWorking": "Working…",
   "shellMainMessageConnectFirst": "Connect a subscription first",

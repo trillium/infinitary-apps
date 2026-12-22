@@ -8358,7 +8358,7 @@
 "shellLastTurnRevertWaiting" = "Revert";
 "shellLastTurnReverted" = "Отменено";
 "shellLastTurnRevertedUnread" = "Отменено до того, как старпом его прочитал";
-"shellLastTurnSentAfterFold" = "Sent to your first mate.";
+"shellLastTurnWaiting" = "Waiting for your first mate.";
 "shellLastTurnWaitingFold" = "Waiting while your first mate condenses.";
 "shellLastTurnWorking" = "Работает…";
 "shellMainMessageConnectFirst" = "Сначала подключите подписку";

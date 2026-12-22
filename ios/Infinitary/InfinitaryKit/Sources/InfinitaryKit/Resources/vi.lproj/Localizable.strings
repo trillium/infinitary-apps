@@ -8358,7 +8358,7 @@
 "shellLastTurnRevertWaiting" = "Revert";
 "shellLastTurnReverted" = "Đã hoàn tác";
 "shellLastTurnRevertedUnread" = "Đã hoàn tác trước khi thuyền phó của bạn đọc";
-"shellLastTurnSentAfterFold" = "Sent to your first mate.";
+"shellLastTurnWaiting" = "Waiting for your first mate.";
 "shellLastTurnWaitingFold" = "Waiting while your first mate condenses.";
 "shellLastTurnWorking" = "Đang làm…";
 "shellMainMessageConnectFirst" = "Hãy kết nối gói đăng ký trước";

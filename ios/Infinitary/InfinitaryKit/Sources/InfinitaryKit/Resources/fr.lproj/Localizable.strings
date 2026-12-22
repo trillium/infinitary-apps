@@ -8358,7 +8358,7 @@
 "shellLastTurnRevertWaiting" = "Revert";
 "shellLastTurnReverted" = "Annulé";
 "shellLastTurnRevertedUnread" = "Annulé avant que votre second ne le lise";
-"shellLastTurnSentAfterFold" = "Sent to your first mate.";
+"shellLastTurnWaiting" = "Waiting for your first mate.";
 "shellLastTurnWaitingFold" = "Waiting while your first mate condenses.";
 "shellLastTurnWorking" = "En cours…";
 "shellMainMessageConnectFirst" = "Connectez d’abord un abonnement";

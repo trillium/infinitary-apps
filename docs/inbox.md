@@ -416,11 +416,14 @@ From the condense's start to its end (the progress tool `compact_context`, on ev
 The condense's own recovery line is not held.
 
 - A waiting message's reply line says it waits and carries `waiting`, the message's id.
+  It is a status and never the reply: a call, a connected program waiting for one and `say --wait` wait past it (`answerIn`, `src/shared/lastTurn.ts`).
+  It comes down when the session takes the message.
   A view draws a take back beside it, however old the message is and though newer ones followed it (`docs/task-capture.md`, "Taking back a message").
 - When the condense ends and a turn is running, the waiting messages are steered into it as one input, in order, under one context block; after a successful condense that block is the recovery too, so no separate recovery line follows.
+  A turn that may only deliver an earlier answer takes none of them: the recovery line goes in alone, and they wait for a turn of their own.
   With no turn running they start the next one, together.
 - A condense that fails releases them the same way, without the recovery.
-  A turn that fails while condensing parks them with its other messages for the retry.
+  A turn that fails while condensing queues them behind the words they followed, due no sooner than those, so the retry reads everything in order.
 - The rows are ordinary pending captain turns, so a restart in the middle of a condense serves them on the next boot.
 
 `FoldHold` (`src/core/orchestrator/foldHold.ts`) holds the rule.

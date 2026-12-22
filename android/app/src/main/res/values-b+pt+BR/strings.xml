@@ -9769,7 +9769,7 @@
     <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">Revertida</string>
     <string name="shellLastTurnRevertedUnread">Revertida antes que seu imediato a lesse</string>
-    <string name="shellLastTurnSentAfterFold">Sent to your first mate.</string>
+    <string name="shellLastTurnWaiting">Waiting for your first mate.</string>
     <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">Trabalhando…</string>
     <string name="shellMainMessageConnectFirst">Conecte uma assinatura primeiro</string>

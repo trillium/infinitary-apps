@@ -8358,7 +8358,7 @@
 "shellLastTurnRevertWaiting" = "Revert";
 "shellLastTurnReverted" = "Zurückgenommen";
 "shellLastTurnRevertedUnread" = "Zurückgenommen, bevor dein erster Offizier sie gelesen hat";
-"shellLastTurnSentAfterFold" = "Sent to your first mate.";
+"shellLastTurnWaiting" = "Waiting for your first mate.";
 "shellLastTurnWaitingFold" = "Waiting while your first mate condenses.";
 "shellLastTurnWorking" = "Arbeitet …";
 "shellMainMessageConnectFirst" = "Verbinde zuerst ein Abo";

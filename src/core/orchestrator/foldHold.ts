@@ -18,8 +18,11 @@ export type FoldHoldHost = {
   running(): boolean;
   /** The next context block carries the fold's recovery, complete. */
   noteFold(): void;
-  /** Steers the waiting messages into the running turn, as one input. */
-  carry(session: ModelSession, rows: InboxRow[]): void;
+  /**
+   * Steers the waiting messages into the running turn, as one input. Answers
+   * false when the turn may take none, and they stay on the lane.
+   */
+  carry(session: ModelSession, rows: InboxRow[]): boolean;
   drain(): void;
 };
 
@@ -52,9 +55,14 @@ export class FoldHold {
     this.recovered = false;
   }
 
-  /** The turn failed or broke: what waits goes with its retry. */
-  drop(): void {
+  /**
+   * The turn failed or broke while condensing. Answers the messages that
+   * waited on it, which the caller queues behind the words they followed.
+   */
+  drop(): InboxRow[] {
+    if (this.folding === undefined) return [];
     this.folding = undefined;
+    return this.waitingRows();
   }
 
   end(failed: boolean): void {
@@ -62,15 +70,18 @@ export class FoldHold {
     this.folding = undefined;
     const rows = this.waitingRows();
     if (rows.length === 0) return;
-    if (!failed) {
-      // The one context block the messages go in with is the recovery too.
-      this.host.noteFold();
-      this.recovered = true;
-    }
+    // The one context block the messages go in with is the recovery too.
+    if (!failed) this.host.noteFold();
     const session = this.host.session();
-    if (this.host.running() && session) this.host.carry(session, rows);
+    if (this.host.running() && session) {
+      const steered = this.host.carry(session, rows);
+      this.recovered = !failed && steered;
+      if (!steered) this.stillWaiting(rows);
+      return;
+    }
+    this.recovered = !failed;
     // After the backend's own report of the fold, which arrives in this tick.
-    else setImmediate(() => this.host.drain());
+    setImmediate(() => this.host.drain());
   }
 
   /** Whether the waiting messages already carried this fold's recovery. Answers once. */
@@ -96,11 +107,24 @@ export class FoldHold {
     );
   }
 
-  /** A turn was handed these messages: the ones that waited say so no longer. */
-  sent(askIds: readonly string[]): void {
-    for (const askId of askIds) {
+  /** The condense is over and these still wait, so their lines stop naming it. */
+  stillWaiting(rows: readonly InboxRow[]): void {
+    for (const askId of captainAsks(rows)) {
       if (!this.waiting(askId)) continue;
-      this.line(askId, { text: saved(m.shellLastTurnSentAfterFold), eligibility: "completed" });
+      this.line(askId, {
+        text: saved(m.shellLastTurnWaiting),
+        eligibility: "queued",
+        waiting: askId,
+      });
+    }
+  }
+
+  /** A turn was handed these rows: a message among them that waited says so no longer. */
+  sent(rows: readonly InboxRow[]): void {
+    for (const askId of captainAsks(rows)) {
+      if (!this.waiting(askId)) continue;
+      this.host.tasks.capture.setAskReply(askId, null);
+      this.host.broadcastEvent({ type: "firstmate_reply", text: "", cleared: true, askId });
     }
   }
 
@@ -120,6 +144,11 @@ export class FoldHold {
     this.host.broadcastEvent({ type: "firstmate_reply", ...reply, askId });
   }
 }
+
+const captainAsks = (rows: readonly InboxRow[]) =>
+  rows.flatMap((row) =>
+    row.facts?.kind === "captain-turn" && row.facts.askId ? [row.facts.askId] : [],
+  );
 
 /** Saved English, as every line kept beside a message is (docs/i18n.md, "Saved facts"). */
 const saved = (words: () => string) => inLanguage(SOURCE_LANGUAGE, words);

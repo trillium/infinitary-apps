@@ -9209,7 +9209,7 @@
     <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">되돌림</string>
     <string name="shellLastTurnRevertedUnread">일등항해사가 읽기 전에 되돌렸어요</string>
-    <string name="shellLastTurnSentAfterFold">Sent to your first mate.</string>
+    <string name="shellLastTurnWaiting">Waiting for your first mate.</string>
     <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">처리 중…</string>
     <string name="shellMainMessageConnectFirst">먼저 구독을 연결하세요</string>

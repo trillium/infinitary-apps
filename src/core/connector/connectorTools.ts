@@ -912,9 +912,11 @@ export class ConnectorTools {
       summary?: string;
       withdrawn?: boolean;
       problem?: boolean;
+      waiting?: string;
+      cleared?: boolean;
     };
     const kind: ChatTagKind | undefined =
-      event?.type === "firstmate_reply" && !event.withdrawn
+      event?.type === "firstmate_reply" && !event.withdrawn && !event.waiting && !event.cleared
         ? "F"
         : event?.type === "task_report"
           ? "T"

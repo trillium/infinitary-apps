@@ -9769,7 +9769,7 @@
     <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">Annulé</string>
     <string name="shellLastTurnRevertedUnread">Annulé avant que votre second ne le lise</string>
-    <string name="shellLastTurnSentAfterFold">Sent to your first mate.</string>
+    <string name="shellLastTurnWaiting">Waiting for your first mate.</string>
     <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">En cours…</string>
     <string name="shellMainMessageConnectFirst">Connectez d’abord un abonnement</string>

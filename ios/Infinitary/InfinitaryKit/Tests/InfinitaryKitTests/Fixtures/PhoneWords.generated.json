@@ -7805,7 +7805,7 @@
   {"said":{"m":"shellLastTurnRevertWaiting"},"words":"Revert"},
   {"said":{"m":"shellLastTurnReverted"},"words":"Reverted"},
   {"said":{"m":"shellLastTurnRevertedUnread"},"words":"Reverted before your first mate read it"},
-  {"said":{"m":"shellLastTurnSentAfterFold"},"words":"Sent to your first mate."},
+  {"said":{"m":"shellLastTurnWaiting"},"words":"Waiting for your first mate."},
   {"said":{"m":"shellLastTurnWaitingFold"},"words":"Waiting while your first mate condenses."},
   {"said":{"m":"shellLastTurnWorking"},"words":"Working…"},
   {"said":{"m":"shellMainMessageConnectFirst"},"words":"Connect a subscription first"},

@@ -10609,7 +10609,7 @@
     <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">تم التراجع</string>
     <string name="shellLastTurnRevertedUnread">تم التراجع قبل أن يقرأها نائب القبطان</string>
-    <string name="shellLastTurnSentAfterFold">Sent to your first mate.</string>
+    <string name="shellLastTurnWaiting">Waiting for your first mate.</string>
     <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">جارٍ العمل…</string>
     <string name="shellMainMessageConnectFirst">اربط اشتراكًا أولًا</string>

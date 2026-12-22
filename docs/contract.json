@@ -184640,6 +184640,10 @@
                                 "waiting": {
                                   "type": "string"
                                 },
+                                "cleared": {
+                                  "type": "boolean",
+                                  "const": true
+                                },
                                 "askId": {
                                   "type": "string"
                                 }
@@ -192048,6 +192052,10 @@
               },
               "waiting": {
                 "type": "string"
+              },
+              "cleared": {
+                "type": "boolean",
+                "const": true
               },
               "askId": {
                 "type": "string"

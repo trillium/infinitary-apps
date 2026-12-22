@@ -275,11 +275,7 @@ export class FirstmateLane {
     this.serveSources(batch);
     this.host.delivery.adopt(batch);
     this.host.takeBacks.serving(batch);
-    this.host.hold.sent(
-      batch.flatMap((row) =>
-        row.facts?.kind === "captain-turn" && row.facts.askId ? [row.facts.askId] : [],
-      ),
-    );
+    this.host.hold.sent(batch);
     this.host.turn.aboutCardId = aboutCardId;
     this.host.turn.servedPlace = captainPlace;
     void this.host.runTurn(

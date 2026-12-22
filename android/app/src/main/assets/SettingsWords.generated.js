@@ -29231,6 +29231,7 @@ ${events}` : prompt;
      * The id of the message while it waits for a condense to end, which may
      * then be taken back however old it is (docs/inbox.md, "Held during a
      * condense"). Any round that keeps this line names its message by it.
+     * Such a line is a status, never an answer (`answerIn`).
      */
     waiting: string().optional(),
     /**
@@ -30119,6 +30120,8 @@ ${events}` : prompt;
       withdrawn: literal(true).optional(),
       /** The id of a message while it waits for a condense to end (src/shared/lastTurn.ts). */
       waiting: string().optional(),
+      /** The waiting line comes down: the message went in and nothing answers it yet. */
+      cleared: literal(true).optional(),
       /**
        * The message the line stands beside: the newest, or one the captain
        * took back, whose undo the turn did or no turn read (docs/task-capture.md,

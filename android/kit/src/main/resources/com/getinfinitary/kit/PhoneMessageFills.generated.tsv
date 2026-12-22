@@ -8639,7 +8639,7 @@ shellLastTurnRevert
 shellLastTurnRevertWaiting		
 shellLastTurnReverted		
 shellLastTurnRevertedUnread		
-shellLastTurnSentAfterFold		
+shellLastTurnWaiting		
 shellLastTurnWaitingFold		
 shellLastTurnWorking		
 shellMainMessageConnectFirst		

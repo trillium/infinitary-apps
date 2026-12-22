@@ -9209,7 +9209,7 @@
     <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">取り消し済み</string>
     <string name="shellLastTurnRevertedUnread">一等航海士が読む前に取り消しました</string>
-    <string name="shellLastTurnSentAfterFold">Sent to your first mate.</string>
+    <string name="shellLastTurnWaiting">Waiting for your first mate.</string>
     <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">作業中…</string>
     <string name="shellMainMessageConnectFirst">先にサブスクリプションを接続してください</string>

@@ -652,7 +652,14 @@ export class Calls {
   private heard(call: Call, event: FmEvent): void {
     if (call.ended) return;
     if (event.type === "user_turn" && event.askId) call.bridge.opened(event.askId);
-    else if (event.type === "firstmate_reply" && event.askId && !event.withdrawn) {
+    else if (
+      event.type === "firstmate_reply" &&
+      event.askId &&
+      !event.withdrawn &&
+      // A waiting line, or its removal, answers nothing.
+      !event.waiting &&
+      !event.cleared
+    ) {
       // An answered request is no longer under way, so nothing said after its
       // answer finishes it: real voices flagged a new request as finishing an
       // answered one, which would take that one back and undo what it did.

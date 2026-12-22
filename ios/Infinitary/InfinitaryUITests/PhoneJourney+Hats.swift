@@ -122,10 +122,10 @@ extension PhoneJourney {
         _ = try waitForHats("hats over the edited message box") { Set($0.hats.map(\.word)).isSuperset(of: ["tie", "line"]) }
         picture("hats-message-box")
         // Nothing here names a hat, hides the hats or turns Cursorless off, so only Escape can end hat mode, with the caret
-        // in the message box.
+        // in the message box. Escape goes through the test home, since XCTest's typist sends no event for it.
         try await pressPhoneKey("h", modifiers: [.control, .command], in: app)
         _ = try waitForHats("hat mode") { $0.mode == "take" }
-        app.typeKey(XCUIKeyboardKey.escape.rawValue, modifierFlags: [])
+        try await pressKeyThroughHome("escape")
         _ = try waitForHats("hat mode left on Escape") { $0.mode == nil }
         XCTAssertEqual(input.value as? String, "tie the line", "Escape typed nothing into the message box")
     }

@@ -329,7 +329,7 @@ A request docked beside a task's browser page draws no corner, and Point at sits
 A card with a secret's masked fields has no field under them until its thread opens, and Point at with it.
 
 **The card menu.**
-A card a person can find in or share carries a ⋯ menu after Point at and before Maximize, so the head holds four buttons at most and Point at stays in view: a 28 px `RowMenu` kebab labelled `Card menu`.
+A card a person can find in or share carries a ⋯ menu after Point at and before Read aloud and Maximize, so Point at stays in view and the head holds four buttons at most, five while Read cards aloud is on: a 28 px `RowMenu` kebab labelled `Card menu`.
 Its rows carry their installed key hints: `Find in this card` first (default ⌘F) wherever the stage lends finding, then the card's own rows.
 A card a person could share adds them only as the menu opens: `Reading…` dim while it asks, then `Share…` (default ⇧⌘S), which opens the Share panel (`SharePanel.prompt.md`), and `Copy link` when the card has an open link.
 While the share service takes no links it holds one dim line, `Sharing links is closed for now`, in place of Share; a held view, a card the app raised and a card whose button signs in, pays, opens a secret or grants a consent hold no Share, and their menu holds Find alone (`docs/card-links.md`, "Which cards offer Share").

@@ -1,6 +1,6 @@
 # Keep Fable on one Claude account and swap it each week
 
-- Status: kept (compared with upstream main b358959f8)
+- Status: kept (compared with upstream main b358959f8 and release v0.8.20 205dcebba)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
 - Present in the tree: `src/shared/fableAccount.ts` `src/core/routing/fableAccount.ts` `src/shared/contract-changes/fable-account.md`
@@ -15,11 +15,11 @@ The captain plans on Fable and builds on other models with two Claude subscripti
 
 ## Where it lives
 
-src/shared/fableAccount.ts (setting, rule, weekly step), src/core/routing/fableAccount.ts (logins across computers `AccountLogins`, the home's own logins `vaultLogins`, the account pick's rule `fableAllowsOn`, `fableAllowsTaskOn` and `fableSpentOn`, the clock step and the change), src/core/routing (accountRouter.ts one-line `fableAllows` and `fableAllowsTask`, `servesRules`, `fableHolds`, `roomElsewhere`, `candidatesFor`, `crewAccount`; computerPool.ts `PoolChoice.servesModel`; router.ts `useWhenCause` fable and `RoutingPool.fableRuled`; homeRouting.ts), src/core/computers/accountChoice.ts (`ReportedAccounts.logins`, `limitsThere`), src/core/accounts/claudeAccountCards.ts (`switchOffer` per waiting task), src/shared/placement.ts (`placeFableAccountWait`), src/core/storage/settingsStore.ts (`fableAccount`), src/shared/channels/signIns.ts (`inf:accounts:fable`, `inf:accounts:fable:read`), src/shared/accountUseWhenActions.ts (`fable-account`), src/renderer/src/settings/FableAccountRow.tsx, docs/use-when.md ("The Fable account")
+src/shared/fableAccount.ts (setting, rule, weekly step), src/core/routing/fableAccount.ts (logins across computers `AccountLogins`, every computer's Claude accounts from its account facts, the home's first, `FableFacts`, the account pick's rule `fableAllowsOn`, `fableAllowsTaskOn` and `fableSpentOn`, the clock step and the change), src/core/routing (accountRouter.ts one-line `fableAllows` and `fableAllowsTask`, `servesRules`, `fableHolds`, `roomElsewhere`, `candidatesFor`, `crewAccount`; computerPool.ts `PoolChoice.servesModel`; router.ts `useWhenCause` fable and `RoutingPool.fableRuled`; homeRouting.ts), src/core/computers/accountChoice.ts (`ReportedAccounts.logins`, `limitsThere`), src/core/accounts/claudeAccountCards.ts (`switchOffer` per waiting task), src/shared/placement.ts (`placeFableAccountWait`), src/core/storage/settingsStore.ts (`fableAccount`), src/shared/channels/signIns.ts (`inf:accounts:fable`, `inf:accounts:fable:read`), src/shared/accountUseWhenActions.ts (`fable-account`), src/renderer/src/settings/FableAccountRow.tsx, docs/use-when.md ("The Fable account")
 
 ## Checked against upstream
 
-Upstream main b358959f8 names Fable in routing only as a model (model slots, held readings and placement tests); its account pick (src/core/routing/accountRouter.ts) has no rule that keeps a model on one login, and it has no `fable-account` setting.
+Upstream main b358959f8 and release v0.8.20 205dcebba name Fable in routing only as a model (model slots, held readings and placement tests); their account pick (src/core/routing/accountRouter.ts, which v0.8.20 builds from each computer's account facts) has no rule that keeps a model on one login, and neither has a `fable-account` setting.
 
 ## For the merge
 

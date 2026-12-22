@@ -1,9 +1,16 @@
 {
-  "entries": [],
-  "exclusions": [
+  "entries": [
     {
       "id": "claude-setup-token-descriptor-only",
-      "reason": "A program or pool Claude setup token now reaches the client on descriptor 3 like an account's token file, so crew shells never inherit CLAUDE_CODE_OAUTH_TOKEN; no screen changes."
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A Claude setup token no longer reaches the programs a crewmate runs",
+      "body": "A setup token from a program or a pool now reaches Claude Code the way an account's token file does, and a crewmate's shell commands start without it in their environment. Before, any program a crewmate ran could read the token. A setup token now needs Claude Code 2.1.337 or newer: on an older client its account reads as needing an update and its sessions are refused with the reason.",
+      "noPicture": "No new screen: the account row shows its existing update-needed state for an older client.",
+      "provenance": {
+        "origin": "change"
+      }
     }
-  ]
+  ],
+  "exclusions": []
 }

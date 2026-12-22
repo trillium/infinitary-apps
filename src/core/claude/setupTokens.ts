@@ -35,7 +35,7 @@ export class SetupTokenMissing extends Error {
  */
 export const DESCRIPTOR_CLIENT_FLOOR = "2.1.337";
 
-/** A file token is refused when this client cannot be shown to read descriptor 3. */
+/** A setup token, from a file, program or pool, is refused when this client cannot be shown to read descriptor 3. */
 export class SetupTokenClientTooOld extends Error {
   constructor() {
     super(m.accountsSetupTokenClient());
@@ -115,22 +115,18 @@ export function readAccountSetupToken(tokenDir: string, file: string): string {
   return text;
 }
 
+/** What a session was given; every token, whatever its source, goes on descriptor 3. */
 export type HandedToken = { token: string };
 
-/** What a session was given; every token, whatever its source, goes on descriptor 3. */
-export type SetupTokenHand = string | { token: string };
 
 /** Reads the session's token. A missing file refuses; any other failure is no token. */
 export async function readHandedToken(
-  read: ((accountId: string) => Promise<SetupTokenHand | undefined>) | undefined,
+  read: ((accountId: string) => Promise<HandedToken | undefined>) | undefined,
   accountId: string,
 ): Promise<HandedToken | undefined> {
   if (!read) return undefined;
   try {
-    const value = await read(accountId);
-    if (!value) return undefined;
-    if (typeof value === "string") return { token: value };
-    return value;
+    return await read(accountId);
   } catch (error) {
     if (error instanceof SetupTokenMissing || error instanceof SetupTokenClientTooOld) throw error;
     return undefined;
@@ -150,8 +146,8 @@ export async function accountSessionToken(input: {
   fileToken: (accountId: string) => Promise<string | undefined>;
   /** Absent, the installed client is read. A test names the version it stands in for. */
   clientVersion?: () => Promise<string | undefined>;
-}): Promise<SetupTokenHand | undefined> {
-  const hand = async (token: string): Promise<SetupTokenHand> => {
+}): Promise<HandedToken | undefined> {
+  const hand = async (token: string): Promise<HandedToken> => {
     const version = await (input.clientVersion ?? installedClientVersion)();
     if (!clientReadsTokenDescriptor(version)) throw new SetupTokenClientTooOld();
     return { token };

@@ -111,7 +111,22 @@ export class ProjectStagesStore {
     return this.read(projectKey(projectId), projectStagesSchema) ?? projectStagesSchema.parse({});
   }
 
+  /** The saved map, or nothing when the row is absent or this build cannot read it. */
+  readableProject(projectId: string): ProjectStages | undefined {
+    return this.read(projectKey(projectId), projectStagesSchema);
+  }
+
+  /** A map holding nothing is not kept, so a project that cleared everything reads as one with no row. */
   setProject(projectId: string, value: ProjectStages): void {
+    if (
+      !value.goal &&
+      !value.track &&
+      value.gates.length === 0 &&
+      Object.keys(value.results).length === 0
+    ) {
+      this.removeProject(projectId);
+      return;
+    }
     // i18n-exempt: names the row in a refusal served to the first mate and the crew
     this.write(projectKey(projectId), value, projectStagesSchema, "project map");
   }

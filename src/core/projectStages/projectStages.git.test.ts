@@ -31,10 +31,11 @@ describe("the project map's service", () => {
   const store = new ProjectStagesStore(new SettingsStore(db));
   const project = { id: "proj-barterboo", key: "BAP", name: "barterboo-posters", archivedAt: null };
   const other = { id: "proj-other", key: "OTH", name: "other-site", archivedAt: null };
+  const gone = { id: "proj-gone", key: "GON", name: "removed-site", archivedAt: 5 };
   const service = new ProjectStagesService({
     store,
     projects: {
-      get: (id) => [project, other].find((p) => p.id === id),
+      get: (id) => [project, other, gone].find((p) => p.id === id),
       list: () => [project, other],
     },
     repoDirs: (id) => (id === project.id ? [repo] : []),
@@ -336,6 +337,50 @@ describe("the project map's service", () => {
     service.carryMap(from, into);
     expect(store.project(into).goal?.stage).toBe("beta");
     expect(store.project(from).goal?.stage).toBe("alpha-2");
+  });
+
+  it("keeps no row for a map that holds nothing, so a join into a project whose goal was cleared carries", async () => {
+    const into = "proj-cleared";
+    await service.change({ op: "goal", projectId: other.id, stage: "alpha-1", words: "x" }, asked);
+    await service.change({ op: "clear-goal", projectId: other.id }, asked);
+    expect(store.hasProject(other.id)).toBe(false);
+    store.setProject("proj-from", { gates: [], results: {}, goal: { stage: "beta", words: "y" } });
+    service.carryMap("proj-from", other.id);
+    expect(store.project(other.id).goal?.stage).toBe("beta");
+    expect(store.hasProject("proj-from")).toBe(false);
+    service.carryMap(other.id, into);
+    store.setProject(other.id, { gates: [], results: {} });
+    expect(store.hasProject(other.id)).toBe(false);
+  });
+
+  it("leaves an emptied project's map it cannot read where it is, and lets the move finish", async () => {
+    db.prepare(
+      'INSERT OR REPLACE INTO settings (key, value) VALUES (\'project-stages:p:proj-newer\', \'{"gates":[],"results":{},"fromANewerBuild":1}\')',
+    ).run();
+    expect(() => service.carryMap("proj-newer", "proj-receiving")).not.toThrow();
+    expect(store.hasProject("proj-receiving")).toBe(false);
+    expect(store.hasProject("proj-newer")).toBe(true);
+    db.prepare("DELETE FROM settings WHERE key = 'project-stages:p:proj-newer'").run();
+  });
+
+  it("removes and shortens a track whose only user was removed", async () => {
+    await service.change(
+      { op: "track", track: { id: "pilot", name: "Pilot tool", last: "beta" } },
+      asked,
+    );
+    store.setProject(gone.id, {
+      gates: [],
+      results: {},
+      track: "pilot",
+      goal: { stage: "beta", words: "z" },
+    });
+    await service.change(
+      { op: "track", track: { id: "pilot", name: "Pilot tool", last: "alpha-2" } },
+      asked,
+    );
+    await service.change({ op: "remove-track", trackId: "pilot" }, asked);
+    expect(store.tracks().some((t) => t.id === "pilot")).toBe(false);
+    store.removeProject(gone.id);
   });
 
   it("records through a crewmate's own call, refusing what would not read back before it is saved", async () => {

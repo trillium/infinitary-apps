@@ -172,6 +172,69 @@ describe("the project map in the whole core", () => {
     });
   });
 
+  it("assigns, rewrites and changes the ladder by asking, one Activity line each", async () => {
+    const assigned = await asked("project-stages", {
+      op: "project-track",
+      projectId,
+      trackId: "production",
+    });
+    expect(assigned.lines).toEqual(["Project map: barterboo-posters is on the track production"]);
+    const rewritten = await asked("project-stages", {
+      op: "track",
+      track: { id: "personal", name: "Personal tool", last: "alpha-1" },
+    });
+    expect(rewritten.lines).toEqual(["Project map: rewrote the track Personal tool"]);
+    const stage = await asked("project-stages", {
+      op: "stage",
+      stage: "beta",
+      line: "Open to real people in your city",
+    });
+    expect(stage.lines).toEqual(["Project map: changed the stage beta"]);
+    const gate = await asked("project-stages", {
+      op: "gate",
+      gate: {
+        id: "city-pilot",
+        name: "City pilot",
+        how: "Ask ten people in the city to use it for a week.",
+        stage: "beta",
+      },
+    });
+    expect(gate.lines).toEqual(["Project map: added the shared gate City pilot"]);
+    const removed = await asked("project-stages", { op: "remove-gate", gateId: "city-pilot" });
+    expect(removed.lines).toEqual(["Project map: removed the shared gate City pilot"]);
+  });
+
+  it("tells the first mate a recorded result on the named read", async () => {
+    core.services.settings.prefixed("project-stages:").set(`p:${projectId}`, {
+      goal: { stage: "beta", words: "Open to anyone in Los Angeles" },
+      track: "production",
+      gates: [],
+      results: {
+        "runs-from-a-fresh-copy": [
+          {
+            status: "passes",
+            evidence: "Cloned it fresh and ran the start command.",
+            commit: "a".repeat(40),
+            at: 1_000,
+            task: "BAP-3",
+          },
+        ],
+      },
+    });
+    const named = JSON.parse(
+      (await tool("app_state").run({ read: "project.map", args: { project: projectId } })).text,
+    ).value;
+    expect(named.projects[0].gates[0].latest).toMatchObject({
+      status: "passes",
+      evidence: "Cloned it fresh and ran the start command.",
+      task: "BAP-3",
+    });
+    const mine = (await line("project-stages")).projects.find(
+      (p: { projectId: string }) => p.projectId === projectId,
+    );
+    expect(mine.passing).toBe(1);
+  });
+
   it("turns off and on through the first mate, and keeps the goal while off", async () => {
     const off = await asked("project-map", { on: false });
     expect(off.lines).toEqual(["Project map off"]);

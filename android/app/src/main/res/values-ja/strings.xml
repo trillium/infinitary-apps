@@ -1093,6 +1093,7 @@
     <string name="cardLeaveHide">隠す</string>
     <string name="cardLeaveHidePanelRest">隠す · ビューは引き続き使えます</string>
     <string name="cardLeaveHideRest">隠す · タスクは続行します</string>
+    <string name="cardLinkGone">そのカードはもうありません。</string>
     <string name="cardLinkInputEmpty">リンクからはまだ何も届いていません。</string>
     <string name="cardLinkInputLead">リンクを持つ人が書いたものです。名前は本人が入力したもので、確認されていません。</string>
     <string name="cardLinkInputOpen">リンクから: %1$s</string>

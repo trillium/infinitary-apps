@@ -1201,6 +1201,7 @@
     <string name="cardLeaveHide">Ocultar</string>
     <string name="cardLeaveHidePanelRest">Ocultar · la vista sigue disponible</string>
     <string name="cardLeaveHideRest">Ocultar · la tarea sigue</string>
+    <string name="cardLinkGone">Esa tarjeta ya no está.</string>
     <string name="cardLinkInputEmpty">Todavía no ha llegado nada desde el enlace.</string>
     <string name="cardLinkInputLead">Esto lo escribieron personas con el enlace. Los nombres son los que escribieron y nadie los comprobó.</string>
     <string name="cardLinkInputOpen">Desde el enlace: %1$s</string>

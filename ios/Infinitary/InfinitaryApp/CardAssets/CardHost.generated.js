@@ -36808,6 +36808,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Hide · the task goes on`;
   }
+  function cardLinkGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد هذه البطاقة موجودة.`;
+      case "de":
+        return `Diese Karte gibt es nicht mehr.`;
+      case "es":
+        return `Esa tarjeta ya no está.`;
+      case "fr":
+        return `Cette carte n’existe plus.`;
+      case "ja":
+        return `そのカードはもうありません。`;
+      case "ko":
+        return `그 카드는 더 이상 없어요.`;
+      case "pt-BR":
+        return `Esse cartão não existe mais.`;
+      case "ru":
+        return `Этой карточки больше нет.`;
+      case "vi":
+        return `Thẻ đó không còn nữa.`;
+      case "zh-Hans":
+        return `该卡片已不存在。`;
+      case "zh-Hant":
+        return `該卡片已不存在。`;
+      case "en-XA":
+        return `[Ţĥáţ çáŕð îš ñö ļöñĝéŕ ĥéŕé. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That card is no longer here.‬`;
+    }
+    return `That card is no longer here.`;
+  }
   function cardLinkInputEmpty() {
     switch (currentLanguage()) {
       case "ar":
@@ -282775,6 +282806,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardLeaveHide,
     cardLeaveHidePanelRest,
     cardLeaveHideRest,
+    cardLinkGone,
     cardLinkInputEmpty,
     cardLinkInputLead,
     cardLinkInputOpen,
@@ -290620,6 +290652,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardLeaveHide": [],
     "cardLeaveHidePanelRest": [],
     "cardLeaveHideRest": [],
+    "cardLinkGone": [],
     "cardLinkInputEmpty": [],
     "cardLinkInputLead": [],
     "cardLinkInputOpen": ["counts"],

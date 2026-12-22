@@ -928,6 +928,7 @@
 "cardLeaveHide" = "Скрыть";
 "cardLeaveHidePanelRest" = "Скрыть · вид остаётся доступен";
 "cardLeaveHideRest" = "Скрыть · задача продолжается";
+"cardLinkGone" = "Этой карточки больше нет.";
 "cardLinkInputEmpty" = "По ссылке пока ничего не пришло.";
 "cardLinkInputLead" = "Это написали люди со ссылкой. Имена — то, что они ввели сами, их никто не проверял.";
 "cardLinkInputOpen" = "Пришло по ссылке: %1$@";

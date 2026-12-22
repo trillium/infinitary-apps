@@ -10,7 +10,6 @@ import {
 } from "@shared/cardLeave";
 import type { CardPlace, CardPlaces } from "@shared/cardPlace";
 import { type SnoozeRequest, snoozeTime } from "@shared/cardSnooze";
-import type { NamedCard } from "@shared/cardRefs";
 import type { CardRevisionLinks } from "@shared/cards";
 import {
   type Card,

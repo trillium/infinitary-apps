@@ -922,6 +922,7 @@
   {"said":{"m":"cardLeaveHide"},"words":"Hide"},
   {"said":{"m":"cardLeaveHidePanelRest"},"words":"Hide · the view stays available"},
   {"said":{"m":"cardLeaveHideRest"},"words":"Hide · the task goes on"},
+  {"said":{"m":"cardLinkGone"},"words":"That card is no longer here."},
   {"said":{"m":"cardLinkInputEmpty"},"words":"Nothing has come in from the link yet."},
   {"said":{"m":"cardLinkInputLead"},"words":"People with the link wrote these. Names are what they typed, and nobody checked them."},
   {"said":{"m":"cardLinkInputOpen","a":{"counts":"‹counts›"}},"words":"From the link: ‹counts›"},

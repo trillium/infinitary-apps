@@ -1147,6 +1147,7 @@
     <string name="cardLeaveHide">Hide</string>
     <string name="cardLeaveHidePanelRest">Hide · the view stays available</string>
     <string name="cardLeaveHideRest">Hide · the task goes on</string>
+    <string name="cardLinkGone">That card is no longer here.</string>
     <string name="cardLinkInputEmpty">Nothing has come in from the link yet.</string>
     <string name="cardLinkInputLead">People with the link wrote these. Names are what they typed, and nobody checked them.</string>
     <string name="cardLinkInputOpen">From the link: %1$s</string>

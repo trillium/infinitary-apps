@@ -46744,6 +46744,57 @@
         ]
       }
     },
+    "inf:cards:named": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "minItems": 1,
+            "maxItems": 64,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "title": {
+              "type": "string"
+            },
+            "place": {
+              "type": "string",
+              "enum": [
+                "stage",
+                "aside",
+                "ended"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "place"
+          ]
+        }
+      }
+    },
     "inf:cards:search": {
       "effect": "read",
       "reach": "views",

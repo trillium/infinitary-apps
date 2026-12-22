@@ -1255,6 +1255,7 @@
     <string name="cardLeaveHide">Скрыть</string>
     <string name="cardLeaveHidePanelRest">Скрыть · вид остаётся доступен</string>
     <string name="cardLeaveHideRest">Скрыть · задача продолжается</string>
+    <string name="cardLinkGone">Этой карточки больше нет.</string>
     <string name="cardLinkInputEmpty">По ссылке пока ничего не пришло.</string>
     <string name="cardLinkInputLead">Это написали люди со ссылкой. Имена — то, что они ввели сами, их никто не проверял.</string>
     <string name="cardLinkInputOpen">Пришло по ссылке: %1$s</string>

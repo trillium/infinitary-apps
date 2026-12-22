@@ -423,6 +423,7 @@
   "cardLeaveHide": "Ukryj",
   "cardLeaveHidePanelRest": "Ukryj · widok pozostaje dostępny",
   "cardLeaveHideRest": "Ukryj · zadanie trwa dalej",
+  "cardLinkGone": "Tej karty już tu nie ma.",
   "cardLinkInputEmpty": "Z linku nic jeszcze nie przyszło.",
   "cardLinkInputLead": "To napisały osoby z linkiem. Imiona są takie, jakie wpisały, i nikt ich nie sprawdzał.",
   "cardLinkInputOpen": "Z linku: {counts}",

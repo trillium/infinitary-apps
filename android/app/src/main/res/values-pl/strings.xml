@@ -1253,6 +1253,7 @@
     <string name="cardLeaveHide">Ukryj</string>
     <string name="cardLeaveHidePanelRest">Ukryj · widok pozostaje dostępny</string>
     <string name="cardLeaveHideRest">Ukryj · zadanie trwa dalej</string>
+    <string name="cardLinkGone">Tej karty już tu nie ma.</string>
     <string name="cardLinkInputEmpty">Z linku nic jeszcze nie przyszło.</string>
     <string name="cardLinkInputLead">To napisały osoby z linkiem. Imiona są takie, jakie wpisały, i nikt ich nie sprawdzał.</string>
     <string name="cardLinkInputOpen">Z linku: %1$s</string>

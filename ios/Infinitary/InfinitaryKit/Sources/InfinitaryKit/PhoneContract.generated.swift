@@ -66,6 +66,7 @@ public enum PhoneContract {
     public static let connectionPort = 47623
     public static let homeAddedAddresses = "home-added-addresses"
     public static let planStepsInBody = "plan-steps-in-body"
+    public static let cardIdLinks = "card-id-links"
     public static let outputReport = "output-report"
     public static let cardLinks = "card-links"
     public static let cardLinkInput = "card-link-input"
@@ -117,6 +118,7 @@ public enum PhoneCardRequest: String, Sendable {
     case `seenUpdate` = "inf:cards:seen-update"
     case `thread` = "inf:cards:thread"
     case `past` = "inf:cards:past"
+    case `named` = "inf:cards:named"
     case `reply` = "inf:cards:reply"
     case `picture` = "inf:cards:picture"
     case `typeface` = "inf:cards:typeface"
@@ -512,6 +514,12 @@ public enum PhoneAddressRule {
     public static let loopbackHosts = ["localhost","127.0.0.1","::1","[::1]"]
     public static let localhostSuffix = ".localhost"
     public static let openMax = 4096
+}
+
+public enum PhoneCardIdRule {
+    public static let pattern = "(?<![A-Za-z0-9_-])card-[a-z0-9]+(?:-[a-z0-9]+)*(?![A-Za-z0-9_-])"
+    public static let maxChars = 128
+    public static let perRead = 64
 }
 
 public enum PhoneTaskKeyRule {

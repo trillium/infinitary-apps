@@ -1,6 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import { comesFromOpenCode, type PendingEvents, pending } from "../antigravity/placedContract";
-import { contractChange } from "../connection/contractChanges";
+import { contractChange, listsChange } from "../connection/contractChanges";
 
 /**
  * Work computers offer OpenCode's free models and answer its conversation
@@ -8,6 +8,11 @@ import { contractChange } from "../connection/contractChanges";
  * the `opencode` backend member.
  */
 export const OPENCODE_FREE_MODELS_CHANGE = contractChange("opencode-free-models");
+
+/** Whether the first mate's computer lists `OPENCODE_FREE_MODELS_CHANGE` among its changes. */
+export function homeTakesOpenCode(changes: readonly string[] | null | undefined): boolean {
+  return listsChange(changes, OPENCODE_FREE_MODELS_CHANGE);
+}
 
 /**
  * A work computer offers the free models that train on prompts

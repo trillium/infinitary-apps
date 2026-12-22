@@ -103,6 +103,12 @@ import { createClaudeSessionFactory } from "./session";
  *    unseen.
  */
 
+/** The value a step read, failing the test at once when it is missing. */
+function present<T>(value: T | null | undefined): T {
+  if (value === null || value === undefined) throw new Error("a value this test reads is missing");
+  return value;
+}
+
 /**
  * A Claude crewmate's tools as its preset binds them, with every optional
  * callback present, so the census sees them all.
@@ -541,15 +547,18 @@ const EMIT_CARD_NESTED_CARRIERS: Record<string, string> = {
   "required_actions[].title": "target, title (imperative)",
   "required_actions[].consequence": "consequence, instructions (list)",
   "required_actions[].instructions": "consequence, instructions (list)",
-  "required_actions[].criterion": "criterion, prerequisites (task IDs)",
-  "required_actions[].prerequisites": "criterion, prerequisites (task IDs)",
+  "required_actions[].criterion": "criterion, prerequisites (task keys",
+  "required_actions[].prerequisites": "criterion, prerequisites (task keys",
   "required_actions[].completion":
-    "completion (manual with label, or device-version with deviceId and minVersion)",
+    "completion (manual with label, device-version with deviceId and minVersion, or terminal)",
   "required_actions[].completion<manual>.label": "manual with label",
   "required_actions[].completion<device-version>.deviceId":
     "device-version with deviceId and minVersion",
   "required_actions[].completion<device-version>.minVersion":
     "device-version with deviceId and minVersion",
+  "validation_request.request": "to that task's recorded gap requests by id",
+  "validation_request.action": "binds an ordinary approval action",
+  "validation_request.gaps": "the rest of one version in gaps",
   "actions[].id": "id (stable, kebab-case)",
   "actions[].label": "label (sentence case)",
   "actions[].default": "marks exactly one default, the step you would take",
@@ -586,6 +595,10 @@ const EMIT_CARD_NESTED_CARRIERS: Record<string, string> = {
     "sign_in naming the host whose sign-in the projects section starts, exactly as a not-signed-in refusal's way names it",
   "actions[].effect<open>.folder":
     "folder true with target projects makes a Choose folder button, adding the folder the captain picks as a project",
+  "actions[].effect<open>.section":
+    "section and item with target settings open one Settings row with its control ringed",
+  "actions[].effect<open>.item":
+    "section and item with target settings open one Settings row with its control ringed",
 };
 
 describe("what the Claude client serves the Firstmate equals the source (contract v4.13)", () => {
@@ -876,19 +889,19 @@ describe("the accepted plan through the real Claude client", () => {
         expect(text).toBe(served.at(-1));
         if (captured) expect(readPagedTaskQuery(served)).toEqual(captured);
         else {
-          const native = readSession(session.recordPath()!)
+          const native = readSession(present(session.recordPath()))
             .entries.filter((entry) => entry.type === "message")
             .map((entry) => entry.message as { role?: string; content?: unknown });
           const reads = served.map((item) => ({ text: item, servedText: item }));
           expect(scorePlanRead(test, reads, native)).toEqual([]);
           expect(
-            scorePlanRead(test, [{ ...reads[0]!, servedText: "truncated" }], native),
+            scorePlanRead(test, [{ ...present(reads[0]), servedText: "truncated" }], native),
           ).not.toEqual([]);
           expect(scorePlanRead(test, reads, [])).not.toEqual([]);
           // INF-8684 fix 3: the report and offer must be read whole, as words or markup;
           // an offer whose words the overview keeps (INF-8711) needs no further read.
           const spec = ["outcome", "reports", "card", "card_words"];
-          const named = parseTasksQueryText(served[0]!).omitted.map(({ field }) => field);
+          const named = parseTasksQueryText(present(served[0])).omitted.map(({ field }) => field);
           if (named.some((field) => field === "outcome" || field === "card_words")) {
             const withoutSpec = reads.filter(
               ({ text }) => !spec.includes(parseTasksFieldPage(text)?.field ?? ""),

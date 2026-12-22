@@ -601,7 +601,10 @@ describe("the device's side of the connection", () => {
     const air = follow(await at.join(), { pingMs: 60 });
     air.link.start();
     await air.until(() => air.link.state().contact === "in-reach");
-    air.sockets.at(-1)?.removeAllListeners("pong");
+    // Any byte read counts as heard, a pong's too, so the device's pings go nowhere and nothing
+    // answers them; the home's own heartbeat is far slower than this wait.
+    const socket = air.sockets.at(-1);
+    if (socket) socket.ping = () => {};
     await air.until(() => air.drops.length === 1);
   });
 
@@ -975,6 +978,30 @@ describe("the device's side of the connection", () => {
     air.link.start();
     await air.until(() => air.link.state().contact === "lost");
     expect(air.link.state().heardAt).toBeNull();
+  });
+
+  // Review of INF-12012 (F4): whether the package's updater needs no password
+  // asks sudo, so it is read once a connection is open, never before each dial.
+  it("reads whether its package updates itself once the connection opens, never while the home is out of reach", async () => {
+    const at = await home();
+    const grant = await at.joinWork();
+    await at.quit();
+    const reads = vi.fn(async () => true);
+    const air = follow(grant, { systemPackage: () => true, updatesItself: reads });
+    air.link.start();
+    await air.until(() => air.link.state().contact === "lost");
+    expect(reads).not.toHaveBeenCalled();
+    air.link.close();
+
+    const back = await home();
+    const again = await back.joinWork();
+    const near = follow(again, { systemPackage: () => true, updatesItself: reads });
+    near.link.start();
+    await near.until(() => near.link.state().contact === "in-reach");
+    expect(reads).toHaveBeenCalledTimes(1);
+    const hello = near.wire.sent.find((frame) => frame.t === "hello");
+    expect(hello).toBeDefined();
+    expect(hello?.systemPackage).toBeUndefined();
   });
 
   // Main's check failed on two uncaught "WebSocket was closed before the

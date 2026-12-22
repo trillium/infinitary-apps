@@ -5,7 +5,9 @@ import type React from "react";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { fixedKeys } from "../core/fixedKeys";
 import { IconButton } from "../core/IconButton";
-import { CardFindButton } from "./CardFind";
+import type { RowMenuItem } from "../core/MenuPanel";
+import { useCardFindRows } from "./CardFind";
+import { CardMenu } from "./CardMenu";
 
 /**
  * The shown card's size, lent by the stage to the card it shows (design
@@ -52,6 +54,12 @@ export type CardSize = {
   "aria-keyshortcuts"?: string | undefined;
   /** The command it runs, while that has a key, for the key reminder (`useCommandKeys`). */
   "data-key-command"?: AnyCommandId | undefined;
+  /**
+   * The card's ⋯ menu where the card adds rows of its own: Share, on a card that can be shared (docs/card-links.md,
+   * "The Share panel"). It draws the whole `CardMenu` with `before`, Find in this card where the stage lends it,
+   * first. Absent on every other entry, whose corner draws the menu with Find alone, or none.
+   */
+  menu?: (before: RowMenuItem[]) => React.ReactNode;
 };
 
 export const CardSizeContext = createContext<CardSize | null>(null);
@@ -140,9 +148,9 @@ function useOptionHeld(): [boolean, (event: { altKey: boolean }) => void] {
 
 /**
  * The only card corner: Point at on a card whose field shows (`lead`), the
- * magnifying glass where the stage lends finding, maximize, then a minus that
- * never ends work. With ⌥ held the minus puts every card aside, and its label
- * says so (INF-4002).
+ * card's ⋯ menu where it holds Find in this card or a row of the card's own,
+ * maximize, then a minus that never ends work. With ⌥ held the minus puts
+ * every card aside, and its label says so (INF-4002).
  */
 export function CardCorner({
   buttonRef,
@@ -150,7 +158,7 @@ export function CardCorner({
   style,
 }: {
   buttonRef?: React.Ref<HTMLButtonElement> | undefined;
-  /** What comes first, before find: the card's Point at (INF-9039). */
+  /** What comes first, before the menu: the card's Point at (INF-9039). */
   lead?: React.ReactNode;
   style?: React.CSSProperties;
 }) {
@@ -159,6 +167,10 @@ export function CardCorner({
   const [optionHeld, readOption] = useOptionHeld();
   const all = optionHeld ? size?.minimizeAll : undefined;
   const leave = all ?? size?.minimize;
+  const findRows = useCardFindRows();
+  const menu = size?.menu
+    ? size.menu(findRows)
+    : findRows.length > 0 && <CardMenu items={findRows} />;
   const snooze = size?.snooze;
   // A hold of the minus opens the menu where a right-click is not at hand,
   // as on touch; the click that ends a hold that opened it is swallowed.
@@ -186,7 +198,7 @@ export function CardCorner({
       }}
     >
       {lead}
-      <CardFindButton />
+      {menu}
       <CardSizeToggle />
       <IconButton
         ref={buttonRef}

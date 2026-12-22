@@ -92,6 +92,9 @@ test("a press on a Mac that controls the first mate is kept on both computers un
     await showCard(page, CARD_TITLE);
     await shownCard(page, CARD_TITLE).getByRole("button", { name: "South Basin" }).click();
     await expect.poll(() => shownIds(pro.page)).not.toContain(CARD);
+    // The window writes a press's outcome once the press's settle window has closed
+    // (`TRAIL_SETTLE_MS`), and the first mate's computer can answer the press sooner.
+    await expect.poll(() => page.evaluate(() => window.infinitary.trail.pressing())).toBeNull();
 
     await runFromSearch(app, page, "trail.export");
     let said: string[] = [];

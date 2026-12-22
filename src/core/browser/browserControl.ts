@@ -16,7 +16,8 @@ import {
   siteOf,
 } from "./browserRecord";
 import { browserCommand } from "./commandWords";
-import { type BrowserAnswer, refused } from "./crewmateCommands";
+import { type BrowserAnswer, heldRefusal, refused } from "./crewmateCommands";
+import { googleRefusalPageWords, onGoogleRefusal } from "./googleRefusal";
 import { askedAppWords, blockedPageWords } from "./pageNotices";
 import { signInSite } from "./webSignIns";
 
@@ -177,6 +178,8 @@ export class BrowserControl {
       return { ok: true };
     }
     const shownSite = options.site ?? signInSite(siteOf(addressOf(browser, browser.current)));
+    // Cancelled before the page settles, which waits on a page a dialog holds.
+    this.core.dialogs.end(browser);
     return this.core.serial(taskId, async () => {
       if (this.core.browsers.get(taskId) !== browser || browser.control !== "captain") {
         return { ok: false, text: "This browser stopped before control went back." };
@@ -209,10 +212,14 @@ export class BrowserControl {
       // A page left on an address the browser refuses, such as a sign-in's
       // return to a program on this computer, says why in the first look.
       const block = this.core.pageBlockOf(browser);
+      const google = onGoogleRefusal(
+        addressOf(browser, browser.current),
+        browser.pages[0]?.page.engine,
+      );
       browser.request = undefined;
       browser.returns += 1;
       this.handBack(taskId, browser, {
-        notice: `${RETURNED_NOTICE}${askedApp ? `\n${askedAppWords(askedApp)}` : ""}${block ? `\n${blockedPageWords(block, heldHttp)}` : ""}${moved ? `\n${moved}` : ""}`,
+        notice: `${RETURNED_NOTICE}${askedApp ? `\n${askedAppWords(askedApp)}` : ""}${block ? `\n${blockedPageWords(block, heldHttp)}` : ""}${google ? `\n${googleRefusalPageWords()}` : ""}${moved ? `\n${moved}` : ""}`,
         note: "you returned control of its browser",
         returned: {
           site: siteOf(addressOf(browser, browser.current)),
@@ -230,12 +237,14 @@ export class BrowserControl {
     if (control === undefined || control === "crewmate") return undefined;
     if (control === "waiting") {
       if (options?.waiting === false) return undefined;
-      return refused(
+      return heldRefusal(
         `You asked the captain to take over this task's browser, so it is paused: your browser commands refuse until the captain takes control and returns it, and then you are woken once to take a fresh look. Do other work that does not need the browser, or end your turn. ${browserCommand("withdraw")} takes the request back and keeps the browser as it is; ${browserCommand("stop")} takes it back and stops the browser.`,
+        "waiting",
       );
     }
-    return refused(
+    return heldRefusal(
       "The captain has control of this task's browser: you cannot see or use the page until the captain returns it, and then you are woken once to take a fresh look. Do other work that does not need the browser, or end your turn.",
+      "captain",
     );
   }
 

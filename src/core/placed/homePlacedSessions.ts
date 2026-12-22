@@ -1,7 +1,7 @@
 import { deviceRunsWork } from "@shared/devices";
 import { runsForAnotherFirstmate } from "@shared/sshConnection";
 import { branchWorkGoesInto } from "@shared/workingBranch";
-import { ANTIGRAVITY_CREW_PROFILE } from "../antigravity/antigravitySession";
+import { ANTIGRAVITY_CONTROL_PROFILE } from "../antigravity/antigravitySession";
 import type { HomeDevices } from "../devices/homeDevices";
 import { OPENCODE_CONTROL_PROFILE } from "../opencode/opencodeSession";
 import { reachedByCaptainKey } from "../orchestrator/computerFacts";
@@ -69,7 +69,7 @@ export function startHomePlacedSessions({
     browsers,
     profiles: {
       pi: sessionFactories.pi.controlProfile,
-      ...(sessionFactories.antigravity ? { antigravity: ANTIGRAVITY_CREW_PROFILE } : {}),
+      ...(sessionFactories.antigravity ? { antigravity: ANTIGRAVITY_CONTROL_PROFILE } : {}),
       ...(sessionFactories.opencode ? { opencode: OPENCODE_CONTROL_PROFILE } : {}),
       ...(sessionFactories.claude ? { claude: sessionFactories.claude.controlProfile } : {}),
     },

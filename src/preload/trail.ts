@@ -5,11 +5,12 @@ import {
   TRAIL_STACK_MAX,
   type TrailCall,
   type TrailNote,
+  type TrailPress,
   type TrailTarget,
   type TrailWindowState,
   trailOutcomeOf,
+  type WindowTrail,
 } from "@shared/interactionTrail";
-import type { TrailPress, WindowTrail } from "@shared/windowApi";
 
 /** The page's trail but its export, which the window API sends itself. */
 export type PageTrail = Omit<WindowTrail, "export">;

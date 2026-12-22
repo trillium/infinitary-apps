@@ -2,6 +2,7 @@ import { lstatSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, extname, isAbsolute, join, relative, resolve } from "node:path";
 import { CLIENT_COPY_AUTHORS } from "@shared/clientCopy";
 import { CLIENT_COPY_PAGE_MAX_CHARS } from "@shared/work";
+import { clientCopyCommand, type TaskAsks } from "../helper/toolCallbacks";
 import { type AppPaths, crewmateCardPicturesDir } from "../paths";
 import type { CardStore } from "../storage/cardStore";
 import type { ProjectRecord } from "../storage/projectStore";
@@ -190,4 +191,9 @@ export function clientCopyAskedOfHome(home: ClientCopyPageOfHome): TaskClientCop
       return { data: { file: written, tasks: made.tasks ?? 0 } };
     },
   };
+}
+
+/** A placed task's client copy command: the page asked of the home, the file written here. */
+export function clientCopyGranted(asks: TaskAsks): TaskClientCopy {
+  return clientCopyAskedOfHome(clientCopyCommand(asks));
 }

@@ -122,6 +122,7 @@ const IN_PERSON_OPS: Record<string, string> = {
   "restart-fseventsd": "an administrator's password",
   "restart-fseventsd-automatic": "an administrator's password",
   "turn-off-fseventsd-automatic": "an administrator's password",
+  "run-terminal-step": "a terminal on a computer the step names",
 };
 
 /** What `card` marks on the button, read as the same service the press is made as. */

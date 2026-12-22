@@ -36,6 +36,7 @@ import { ClaudeTokenFolderSection } from "./ClaudeTokenFolderSection";
 import { CostLimitRow } from "./CostLimitRow";
 import { ComputerAccountGroups } from "./DeviceSignIns";
 import { FIRSTMATE_SELECT_STYLE, FirstmateModelRow, SettingRow } from "./GeneralTab";
+import { ImageGenerationSection } from "./ImageGenerationSection";
 import { ModelsSection } from "./ModelsSection";
 import { checkModels, offersModelCheck, useModelChecks } from "./modelChecks";
 import { PolicyLockedLine, PolicyLockedValue, useManagedPolicy } from "./policyLock";
@@ -81,17 +82,20 @@ export { LABEL_STYLE };
 /**
  * Intelligence tab board below the account list: Firstmate's own model (and
  * its account, beside it in the same row), then the
- * models disclosure, then the Web search list.
+ * models disclosure, then the Web search list, then the Image generation
+ * list when a Codex plan here or on a computer that runs work may make pictures.
  */
 export function IntelligenceBoard({
   firstmateModel,
   models,
   webSearch,
+  imageGeneration,
   additionalSettings,
 }: {
   firstmateModel: React.ReactNode;
   models: React.ReactNode;
   webSearch?: React.ReactNode;
+  imageGeneration?: React.ReactNode;
   additionalSettings?: React.ReactNode;
 }) {
   return (
@@ -107,6 +111,8 @@ export function IntelligenceBoard({
       <div data-intelligence-block="firstmate-model">{firstmateModel}</div>
       {models ? <div data-intelligence-block="models">{models}</div> : null}
       {webSearch ? <div data-intelligence-block="web-search">{webSearch}</div> : null}
+      {/* The list draws its own block, hidden while no Codex plan may make pictures. */}
+      {imageGeneration}
       {additionalSettings ? (
         <div
           data-intelligence-block="additional-settings"
@@ -218,6 +224,17 @@ function webSearchAccountsKey(accounts: readonly AccountView[]): string {
   return accounts
     .map((account) => `${account.providerId}:${account.id}:${account.enabled ? 1 : 0}`)
     .join(",");
+}
+
+/** The Image generation list's reason to read again: an account, its switch or its plan changed. */
+function imageAccountsKey(
+  accounts: readonly AccountView[],
+  snapshot: QuotaSnapshotView | null,
+): string {
+  const plans = (snapshot?.providers ?? []).map(
+    (row) => `${row.accountId ?? ""}:${row.plan ?? ""}`,
+  );
+  return `${webSearchAccountsKey(accounts)};${plans.join(",")}`;
 }
 
 export function SubscriptionsTab() {
@@ -865,6 +882,9 @@ export function SubscriptionsTab() {
             ) : null
           }
           webSearch={<WebSearchSection accountsKey={webSearchAccountsKey(accounts)} />}
+          imageGeneration={
+            <ImageGenerationSection accountsKey={imageAccountsKey(accounts, snapshot)} />
+          }
           additionalSettings={
             <>
               <ClaudeTokenFolderSection />

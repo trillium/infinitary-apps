@@ -219,6 +219,9 @@ export function follow(
      * answers true for never reaches the link, every part of a long one included.
      */
     lose?: (frame: Record<string, unknown>) => boolean;
+    /** Runs from a system package, and whether its own updater runs with no password. */
+    systemPackage?: () => boolean;
+    updatesItself?: () => Promise<boolean>;
     /** A frame the link reads in place of the one the home wrote, as a corrupted one would be. */
     rewrite?: (frame: Record<string, unknown>) => Record<string, unknown>;
   } = {},
@@ -314,6 +317,8 @@ export function follow(
     ...(options.onMoved ? { onMoved: options.onMoved } : {}),
     ...(options.heardTakeOver ? { heardTakeOver: options.heardTakeOver } : {}),
     ...(options.onTakeOver ? { onTakeOver: options.onTakeOver } : {}),
+    ...(options.systemPackage ? { systemPackage: options.systemPackage } : {}),
+    ...(options.updatesItself ? { updatesItself: options.updatesItself } : {}),
     retryMs: options.retryMs ?? [20],
     pingMs: options.pingMs ?? 60_000,
   });

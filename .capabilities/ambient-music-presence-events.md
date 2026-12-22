@@ -24,3 +24,5 @@ Only the presence module was compared with upstream main 7c2e9e285, which has no
 ## For the merge
 
 Keep. Keep the `events` mode in `src/main/presence.ts` when upstream's presence code changes.
+
+Upstream's v0.8.20 counts an unlock as a touch (`started.touched()` in the `unlock-screen` handler, INF-13038) and adds its screen saver and sleeping screen tests to src/main/presence.test.ts. The merge keeps upstream's handler, with the `events` mode's return right after it, and both sides' tests; the test mock's `subscribe` records each subscribed name in `subscribed` and in `monitor.notices`.

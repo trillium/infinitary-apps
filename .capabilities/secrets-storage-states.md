@@ -24,3 +24,5 @@ Upstream main 260ee2de9 and v0.8.18 have no `storageState.ts`, `key-unreadable` 
 ## For the merge
 
 Keep. Through a conflict in bring.ts, secretUses.ts or workSecrets.ts with 9e9bfe8b4, keep upstream's kept-key bring on a computer that runs work and add the optional `storage` and `storageHelp` to its answer beside it.
+
+`withinOpening` and `storageNow` in src/core/secrets/storageState.ts hold the opening wait and the storage read, and the unreadable warning's words are in src/shared/secretAskUnreadable.ts: upstream's size check (`node scripts/file-sizes.ts --headroom`) refuses a change that grows a code file past 1,800 lines, and src/core/secrets/settings.ts and src/shared/secrets.ts reached it after the merge of upstream's v0.8.20. The two upstream files keep a call to each.

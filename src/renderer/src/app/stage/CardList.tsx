@@ -1,4 +1,4 @@
-import { CARD_LEAVE } from "@shared/cardLeave";
+import { CARD_LEAVE, wordedNoteDone } from "@shared/cardLeave";
 import { type Card, cardPresentation, firstmateOwnCard } from "@shared/cards";
 import { formatDate, formatNumber, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
@@ -69,18 +69,14 @@ const HEAD_HEIGHT = 48;
 const ROW_HEIGHT = 44;
 /** The put-aside fold's own line, "N put aside". */
 const FOLD_HEIGHT = 36;
-/**
- * The most the opened put-aside rows take: half the room the head and the
- * fold's line leave (the 4 px are the surface's top and bottom borders and
- * the hairlines under the head and over the fold), so the waiting rows always
- * keep the other half, and a short list of either takes only what it needs.
- */
-const ASIDE_ROOM = `calc((${CARD_MAX_HEIGHT} - ${HEAD_HEIGHT + FOLD_HEIGHT + 4}px) / 2)`;
 /** Two 28 px buttons and their gap: the time and the quick actions share it, so nothing moves. */
 const QUICK_WIDTH = 28 * 2 + 4;
+/** Open, the cards put aside scroll past this many rows, so the waiting rows above keep room. */
+const ASIDE_ROWS_SHOWN = 4;
 
 /** The note's own acknowledgement, when it is the only thing the card asks. */
-const doneOf = (card: Card) => (card.actions.length === 0 ? card.noteDone : undefined);
+const doneOf = (card: Card) =>
+  card.actions.length === 0 && card.noteDone ? wordedNoteDone(card.noteDone) : undefined;
 
 /** When a card arrived: the time today, the date before. */
 function arrived(at: number, now = Date.now()): string {
@@ -134,7 +130,7 @@ export function rowMark(working: boolean, unread: boolean): RowMark {
   return "none";
 }
 
-function WorkingDot({ id }: { id: string }) {
+function WorkingDot({ id, twoLines }: { id: string; twoLines: boolean }) {
   const label = m.uiCardListWorking();
   const rest = useRestLabel(label, { fact: true });
   return (
@@ -143,6 +139,7 @@ function WorkingDot({ id }: { id: string }) {
       data-list-row-dot="working"
       {...rest}
       style={{
+        ...dotCell(twoLines),
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
@@ -273,7 +270,8 @@ export function CardList({
           width,
           maxWidth: "100%",
           "--card-list-key": listKeyWidth(
-            [...entries, ...aside].map((entry) => ({
+            // A folded put-aside card draws no row, so it widens nothing: only an open fold's rows count.
+            [...entries, ...(asideOpen ? aside : [])].map((entry) => ({
               ...entry,
               // A row draws its task's key, which a card names by task rather than by key.
               taskKey: isHeldEntry(entry) ? heldHeading(entry).key : cardTaskOf(entry)?.key,
@@ -284,16 +282,18 @@ export function CardList({
       }
     >
       <div
+        data-card-list-surface=""
         style={{
-          // The stack centres the list in the card's envelope with the pager
-          // under it (`CardStack`): a list taller than the envelope would run
-          // its foot under the pager and its head under the top bar. The head
-          // and the fold's line keep their height; the rows under each give
-          // way and scroll.
-          display: "flex",
-          flexDirection: "column",
+          display: "grid",
+          gridTemplateColumns: LIST_COLUMNS,
+          // The head, the waiting rows, and the fold: only the rows give way.
+          gridTemplateRows: "auto minmax(0, 1fr) auto",
+          columnGap: "var(--space-3)",
           boxSizing: "border-box",
-          maxHeight: CARD_MAX_HEIGHT,
+          // The whole surface, its fold included, keeps within the room the
+          // stage gives a card, so on a short window it never reaches over
+          // the pager under it.
+          maxHeight: `min(60vh, 528px, ${CARD_MAX_HEIGHT})`,
           background: "var(--acrylic-bg)",
           border: "1px solid var(--acrylic-border)",
           borderRadius: "var(--radius-l)",
@@ -301,7 +301,9 @@ export function CardList({
           overflow: "hidden",
         }}
       >
-        <CardListHead minimizeAllKeys={minimizeAllKeys} onPutAllAside={onPutAllAside} />
+        <div style={SPAN_ALL}>
+          <CardListHead minimizeAllKeys={minimizeAllKeys} onPutAllAside={onPutAllAside} />
+        </div>
         <div
           ref={listRef}
           role="listbox"
@@ -315,7 +317,8 @@ export function CardList({
           data-card-list-rows=""
           // Its focus ring and its foot's corners are `cardList.css`'s.
           style={{
-            maxHeight: `calc(min(60vh, 528px) - ${HEAD_HEIGHT}px)`,
+            ...ROWS_OF_COLUMNS,
+            minHeight: 0,
             overflowY: "auto",
             outline: "none",
             padding: "var(--space-1) 0",
@@ -341,7 +344,7 @@ export function CardList({
         {aside.length > 0 && (
           <div
             data-card-list-aside=""
-            style={{ flexShrink: 0, borderTop: "1px solid var(--line-1)" }}
+            style={{ ...ROWS_OF_COLUMNS, borderTop: "1px solid var(--line-1)" }}
           >
             <button
               type="button"
@@ -351,6 +354,7 @@ export function CardList({
               // `cardList.css`'s: an inline reset would outrank the window's
               // focus rule.
               style={{
+                ...SPAN_ALL,
                 boxSizing: "border-box",
                 display: "flex",
                 alignItems: "center",
@@ -383,7 +387,14 @@ export function CardList({
             {asideOpen && (
               <div
                 data-card-list-aside-rows=""
-                style={{ maxHeight: ASIDE_ROOM, overflowY: "auto" }}
+                // Only the rows scroll. A date that spills a few pixels past a narrowed box
+                // under a classic vertical bar (Linux) must not draw a sideways bar that takes height.
+                style={{
+                  ...ROWS_OF_COLUMNS,
+                  maxHeight: ASIDE_ROWS_SHOWN * ROW_HEIGHT,
+                  overflowX: "hidden",
+                  overflowY: "auto",
+                }}
               >
                 {aside.map((card) => (
                   <AsideRow
@@ -465,9 +476,6 @@ function RowKey({ facts }: { facts: Pick<RowFacts, "key" | "projects"> }) {
   );
 }
 
-/** The most characters a drawn key takes in a one-line row; a longer one is cut with an ellipsis. */
-const KEY_NAME_MAX = 24;
-
 /**
  * The slot at the head of a row's key cell holding the priority mark of the
  * task it is about (design skill TaskPriorityMark). Every row draws the slot
@@ -480,8 +488,20 @@ function RowPriority({ facts }: { facts: Pick<RowFacts, "about"> }) {
   );
 }
 
-/** The key column's width when every key is a task's: `INF-9854` and First mate fit it. */
+/** The key column's least width: `INF-9854` and First mate fit it, so a usual list's titles stay put. */
 const KEY_WIDTH = 72;
+
+/**
+ * The most characters a drawn task key takes in a one-line row, its project's
+ * name included; a longer one is cut with an ellipsis and widens the key
+ * column no further (design skill, TaskKey, "Long names"). A first mate
+ * row's projects and First mate are never cut.
+ */
+const KEY_NAME_MAX = 24;
+
+/** A one-line row's key cell, capped for a task's key (`KEY_NAME_MAX`). */
+const keyCell = (facts: Pick<RowFacts, "key" | "projects">): React.CSSProperties | undefined =>
+  facts.projects ? undefined : { maxWidth: `calc(${KEY_NAME_MAX}ch + var(--card-list-mark, 0px))` };
 
 /** The words a first mate card's row puts before First mate, as its head does (#311). */
 function projectsLead(projects: readonly string[]): string {
@@ -492,12 +512,17 @@ function projectsLead(projects: readonly string[]): string {
   );
 }
 
+/** The kind chip's column fits the widest chip, so every row's key and title line up. */
+const CHIP_WIDTH = 104;
+
 /**
  * The key column's width for these cards: wide enough for the longest first
  * mate row's projects and First mate, so First mate is never cut off, and
  * shared by every row, so their titles still line up. The width lands in the
  * row's grid, so `ch` is measured in the row's UI font, wider than the key's
  * small mono: that extra room is what keeps a wide CJK word for First mate whole.
+ * A fixed track, not a max-content one: a narrow column would shrink a max-content
+ * key and cut it.
  */
 export function listKeyWidth(
   cards: readonly { projects?: Card["projects"]; taskKey?: string | undefined }[],
@@ -525,16 +550,50 @@ export function listKeyWidth(
   return longest === 0 ? `${KEY_WIDTH}px` : `max(${KEY_WIDTH}px, ${longest}ch)`;
 }
 
-/** The kind chip's column fits the widest chip, so every row's key and title line up. */
-const CHIP_WIDTH = 104;
+/**
+ * The surface's columns, which every row takes as a subgrid: the key column
+ * is as wide as the widest key of the rows drawn, measured in whatever font
+ * and script draws it, so a first mate row's projects and First mate stay
+ * whole and every title starts in line. A folded card put aside draws no row,
+ * so it widens nothing. With the 12 px gap after it, the first track is a
+ * row's 16 px start; the last, after its gap, is its 12 px end. A subgrid
+ * row takes no padding of its own: Chromium adds it to the fixed edge
+ * tracks' items, which then overlap their neighbours.
+ */
+const LIST_COLUMNS = [
+  "calc(var(--space-4) - var(--space-3))",
+  "6px",
+  `${CHIP_WIDTH}px`,
+  `calc(var(--card-list-key, ${KEY_WIDTH}px) + var(--card-list-mark, 0px))`,
+  "minmax(0, 1fr)",
+  `${QUICK_WIDTH}px`,
+  "0px",
+].join(" ");
+
+const SPAN_ALL: React.CSSProperties = { gridColumn: "1 / -1" };
+
+/** A box of rows that takes the surface's columns and passes them on to its rows. */
+const ROWS_OF_COLUMNS: React.CSSProperties = {
+  ...SPAN_ALL,
+  display: "grid",
+  gridTemplateColumns: "subgrid",
+  alignContent: "start",
+};
+
+/**
+ * The dot's cell: the second track of a row that takes the surface's columns (after the 4 px start),
+ * or the first of a two-line row, which has no start track of its own.
+ */
+const dotCell = (twoLines: boolean): React.CSSProperties => ({
+  gridColumnStart: twoLines ? 1 : 2,
+});
 
 const rowGrid: React.CSSProperties = {
-  display: "grid",
-  gridTemplateColumns: `6px ${CHIP_WIDTH}px calc(var(--card-list-key, ${KEY_WIDTH}px) + var(--card-list-mark, 0px)) minmax(0, 1fr) ${QUICK_WIDTH}px`,
+  ...ROWS_OF_COLUMNS,
+  // A row's one track fills its height, so its cells center in the row, not at its top.
+  alignContent: "stretch",
   alignItems: "center",
-  columnGap: "var(--space-3)",
   height: ROW_HEIGHT,
-  padding: "0 var(--space-3) 0 var(--space-4)",
   cursor: "pointer",
   transition: "background-color var(--dur-fast) var(--ease-out)",
 };
@@ -649,17 +708,23 @@ function ListGroupRows({
 }) {
   return (
     // biome-ignore lint/a11y/useSemanticElements: a listbox's group of options, not a form's
-    <div role="group" aria-label={name} data-card-list-group={group.projectId ?? ""}>
+    <div
+      role="group"
+      aria-label={name}
+      data-card-list-group={group.projectId ?? ""}
+      // The group takes the surface's columns as a subgrid, so its rows and heading share them.
+      style={ROWS_OF_COLUMNS}
+    >
       <div
         aria-hidden="true"
         data-card-list-group-head=""
         style={{
+          // The heading starts on the kind chips' column, the rows' first column after the dot.
+          gridColumn: "3 / -1",
           display: "flex",
           alignItems: "baseline",
           gap: "var(--space-2)",
-          // The row's start padding, its dot and the gap after it, so the
-          // heading starts where the rows' kind chips do.
-          padding: `${first ? "var(--space-2)" : "var(--space-4)"} var(--space-3) var(--space-1) calc(var(--space-4) + 6px + var(--space-3))`,
+          padding: `${first ? "var(--space-2)" : "var(--space-4)"} var(--space-3) var(--space-1) 0`,
           fontSize: "var(--text-xs)",
           color: "var(--fg-3)",
         }}
@@ -740,12 +805,13 @@ function ListRow({
       style={twoLines ? twoLineRowGrid : rowGrid}
     >
       {mark === "working" ? (
-        <WorkingDot id={workingId} />
+        <WorkingDot id={workingId} twoLines={twoLines} />
       ) : (
         <span
           aria-hidden="true"
           data-list-row-dot={mark === "unread" ? "unread" : undefined}
           style={{
+            ...dotCell(twoLines),
             width: 6,
             height: 6,
             borderRadius: "50%",
@@ -767,6 +833,7 @@ function ListRow({
           fontFamily: "var(--font-mono)",
           fontSize: "var(--text-xs)",
           color: "var(--fg-3)",
+          ...(twoLines ? undefined : keyCell(facts)),
         }}
       >
         <RowPriority facts={facts} />
@@ -885,7 +952,11 @@ export function AsideRow({
         ...(twoLines ? twoLineRowGrid : rowGrid),
       }}
     >
-      {working ? <WorkingDot id={workingId} /> : <span />}
+      {working ? (
+        <WorkingDot id={workingId} twoLines={twoLines} />
+      ) : (
+        <span style={dotCell(twoLines)} />
+      )}
       <span style={{ display: "inline-flex" }}>
         <Badge tone={row.chip.tone} dot>
           {row.chip.label}
@@ -898,6 +969,7 @@ export function AsideRow({
           fontFamily: "var(--font-mono)",
           fontSize: "var(--text-xs)",
           color: "var(--fg-3)",
+          ...(twoLines ? undefined : keyCell(row)),
         }}
       >
         <RowPriority facts={row} />

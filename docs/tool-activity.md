@@ -55,8 +55,10 @@ It sets no CORS header, caches nothing, and sends a content security policy that
 
 ## Showing it on Sidecar
 
-A Sidecar server fetches a web page through its proxy, whose allow list must name `http://<first mate's computer>:47625`.
-An app whose source is `http://<first mate's computer>:47625/live` then shows it; the page fits a narrow pane and polls.
+A Sidecar server reads the page through its proxy, whose allow list must name `http://<tailscale name>:47625`, the first mate's computer's Tailscale name; a home network's own name for that computer can point at an address the listener does not use.
+Sidecar shows a web page as one half of a split app, whose web view answers the page's reads of `/live/recent`: `sidecar apps add <name> '/apps/split.html?l=<other half>&r=<percent-encoded http://<tailscale name>:47625/live>' --needs js`.
+An app whose source is only the proxy's address draws "Not reached", since the page's reads then go to Sidecar's own address.
+The page fits a narrow pane and polls.
 
 ## In a journey
 

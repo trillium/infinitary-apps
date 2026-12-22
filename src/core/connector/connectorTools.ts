@@ -364,9 +364,7 @@ const CONSENT_GLOSS: Record<ConsentKind, string> = {
 
 /** Who lets a program do more, said where a refusal or a description names what it lacks. */
 const whoAllows = (admins: boolean) =>
-  admins
-    ? "only the captain, or a program the captain made an admin, can allow it"
-    : "only the captain can allow it";
+  `only the captain${admins ? ", or a program the captain made an admin," : ""} can allow it`;
 
 /** Why a connect card's buttons are held back from every program, said beside what else is. */
 const connectCardsHeld = () =>
@@ -1153,9 +1151,7 @@ export class ConnectorTools {
         ability: "read",
         description: (allowed) =>
           allowed.abilities.includes("answer")
-            ? `One card: its words, buttons, questions and version. Read it before choose, which needs its version, a button's id and the questions' names and options. A button marked needs_grant takes consents this program lacks, which choose ${allowed.asks === false ? "would refuse until the captain ticks them for it in Settings, Integrations" : "refuses and asks the captain about on a card, so press again once they allow it"}; one marked window_only needs the person at a computer.${
-                allowed.admins ? "" : ` ${connectCardsHeld()}`
-              }`
+            ? `One card: its words, buttons, questions and version. Read it before choose, which needs its version, a button's id and the questions' names and options. A button marked needs_grant takes consents this program lacks, which choose ${allowed.asks === false ? "would refuse until the captain ticks them for it in Settings, Integrations" : "refuses and asks the captain about on a card, so press again once they allow it"}; one marked window_only needs the person at a computer.${allowed.admins ? "" : ` ${connectCardsHeld()}`}`
             : `One card: its words, buttons, questions and version. ${notAnswering(allowed.admins)}${
                 allowed.abilities.includes("talk")
                   ? " Of the talk tools, reply writes in a card's thread and talk_to_first_mate tells the first mate; neither presses a button."
@@ -1772,9 +1768,7 @@ export class ConnectorTools {
     if (!served(tool, allowed))
       throw new ToolRefused(
         "consent" in tool
-          ? allowed.admins
-            ? `${service} holds no ${tool.consent} grant, so it is not an admin and ${name} is not served to it`
-            : `${adminsOffWords()}, so no program is an admin now and ${name} is served to none; only the captain turns it on`
+          ? `${allowed.admins ? `${service} holds no ${tool.consent} grant, so it is not an admin` : `${adminsOffWords()}, so ${service} is no admin now`} and ${name} is not served to it`
           : `${service} was not allowed to ${tool.ability}; ${name} is in that ability`,
       );
     if (found.project !== undefined && !(CLIENT_TOOLS as readonly string[]).includes(name))
@@ -1788,10 +1782,8 @@ export class ConnectorTools {
       );
     this.store.used(service);
     // Read at each ask, so a tick or the switch changed while a call waits holds for its press.
-    const holds = (kind: string) => {
-      const now = this.allowedOf(service);
-      return !now.limited && now.grants.includes(kind as never);
-    };
+    const holds = (kind: string) =>
+      !this.allowedOf(service).limited && this.allowedOf(service).grants.includes(kind as never);
     try {
       return await asTheConnector(
         service,

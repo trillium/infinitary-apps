@@ -56,7 +56,7 @@ import XCTest
     // MARK: The viewer
 
     /// Double-taps the middle of `part` through the viewer's own handler, then looks for the part at the picture's own size:
-    /// `left` across, and in the middle down the screen, since the page is taller than the picture at every zoom.
+    /// `left` across, and down the screen in the middle, or short of it where the page stops scrolling first.
     private func doubleTap(_ part: CGRect, left: (CGSize) -> CGFloat) async throws {
         let (window, viewer) = try await shown()
         defer { close(window) }
@@ -71,7 +71,12 @@ import XCTest
             .first { $0.numberOfTapsRequired == 2 && $0.delegate is WKNavigationDelegate }, "The viewer hears a double-tap")
         let tap = Tap(at: CGPoint(x: place.x + part.width * fitted / 2, y: place.y + part.height * fitted / 2), on: viewer)
         (twice.delegate as? NSObject)?.perform(NSSelectorFromString("doubleTapped:"), with: tap)
-        try await expect(part, drawnAt: 1, CGPoint(x: left(room), y: room.height / 2 - part.height / 2), viewer, window)
+        // Fitted, the page is as tall as the viewer, so enlarged it scrolls only by what it grew. An iPad 834 points wide
+        // grows this picture 1.08 times, too little to bring a part near its top or bottom to the middle.
+        let page = room.height / fitted
+        let top = (page - Self.size.height) / 2 + part.minY
+        let scrolled = min(max(top + part.height / 2 - room.height / 2, 0), page - room.height)
+        try await expect(part, drawnAt: 1, CGPoint(x: left(room), y: top - scrolled), viewer, window)
     }
 
     /// The scale that fits the picture into the viewer, never past its own pixels, and where its first corner then stands.

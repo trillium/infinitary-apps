@@ -1580,4 +1580,41 @@ describe("the core, driven with no Electron in the process", () => {
     expect(snapshot?.providers[0]?.provider).toBe("codex");
     expect(await core.dispatch("inf:quota:snapshot", [])).not.toBeNull();
   });
+
+  // FORK-1149: a project's release map goes with its repositories when a move
+  // empties it, and never replaces the map of the project they join.
+  it("carries an emptied project's release map into the project it joins, and never over one that has results", async () => {
+    const setup = async (name: string, key: string) =>
+      (await core.dispatch("inf:repos:setup", [{ kind: "init", name, key }])).repo;
+    const rows = core.services.settings.prefixed("project-stages:");
+    const idOf = (repoId: string) => core.services.repos.projectOf(repoId)?.id ?? "";
+    const made: string[] = [];
+    try {
+      const a = await setup("map-a", "MPA");
+      const b = await setup("map-b", "MPB");
+      const c = await setup("map-c", "MPC");
+      made.push(a.id, b.id, c.id);
+      const goal = { stage: "beta", words: "Open to real people" };
+      const result = {
+        status: "passes",
+        evidence: "Cloned it fresh and ran it.",
+        commit: "a".repeat(40),
+        at: 1_000,
+      };
+      const [fromA, fromB, fromC] = [idOf(a.id), idOf(b.id), idOf(c.id)];
+      rows.set(`p:${fromA}`, { goal, gates: [], results: {} });
+      rows.set(`p:${fromC}`, {
+        gates: [],
+        results: { "runs-from-a-fresh-copy": [result] },
+      });
+      await core.dispatch("inf:repos:move", [[a.id], "MPB"]);
+      expect(rows.get(`p:${fromB}`)).toMatchObject({ goal });
+      expect(rows.has(`p:${fromA}`)).toBe(false);
+      await core.dispatch("inf:repos:move", [[c.id], "MPB"]);
+      expect(rows.get(`p:${fromB}`)).toMatchObject({ goal });
+      expect(rows.has(`p:${fromC}`)).toBe(true);
+    } finally {
+      for (const id of made) if (core.services.repos.get(id)) core.services.repos.unregister(id);
+    }
+  });
 });

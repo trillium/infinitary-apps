@@ -114,13 +114,10 @@ export class ProjectStagesService {
    */
   carryMap(fromProjectId: string, toProjectId: string): void {
     const { store } = this.deps;
-    if (
-      fromProjectId === toProjectId ||
-      !store.hasProject(fromProjectId) ||
-      store.hasProject(toProjectId)
-    )
-      return;
-    store.setProject(toProjectId, store.project(fromProjectId));
+    const kept = store.readableProject(fromProjectId);
+    // A row this build cannot read stays where it is, so the move finishes.
+    if (fromProjectId === toProjectId || !kept || store.hasProject(toProjectId)) return;
+    store.setProject(toProjectId, kept);
     store.removeProject(fromProjectId);
   }
 
@@ -275,8 +272,7 @@ export class ProjectStagesService {
         if (!track)
           // i18n-exempt: a refusal served to the first mate
           throw new ProjectStagesRefusal(`There is no track ${change.trackId}.`);
-        const using = store
-          .projectIds()
+        const using = this.activeProjectIds()
           .filter((id) => store.project(id).track === track.id)
           .map((id) => this.deps.projects.get(id)?.name ?? id);
         if (using.length > 0)
@@ -431,10 +427,16 @@ export class ProjectStagesService {
   }
 
   /** Refuses a track whose last stage lies before the goal of a project that uses it. */
+  /** Projects that can still be changed: a removed or joined project holds no track and no goal in the way. */
+  private activeProjectIds(): string[] {
+    return this.deps.store
+      .projectIds()
+      .filter((id) => this.deps.projects.get(id)?.archivedAt === null);
+  }
+
   private refuseGoalsBeyond(trackId: string, track: Track): void {
     const { store } = this.deps;
-    const past = store
-      .projectIds()
+    const past = this.activeProjectIds()
       .map((id) => ({ id, saved: store.project(id) }))
       .filter(
         ({ saved }) =>

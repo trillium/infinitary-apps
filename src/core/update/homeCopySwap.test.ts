@@ -1,8 +1,8 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { startSwap } from "./homeCopyMac";
 
 // FORK-159's part view-follows-home: the app is replaced only once it has quit, by renaming,
@@ -10,7 +10,7 @@ import { startSwap } from "./homeCopyMac";
 
 /** A folder holding the running bundle, the staged one and a stand-in `open` that records what it opened. */
 function folder() {
-  const dir = mkdtempSync(join(tmpdir(), "home-copy-swap-"));
+  const dir = scratchDir("home-copy-swap-");
   const bundle = join(dir, "Applications", "Infinitary.app");
   const staged = join(dir, "data", "staged", "Infinitary.app");
   const previous = join(dir, "data", "previous", "Infinitary-old.app");

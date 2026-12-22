@@ -1,9 +1,9 @@
-import { mkdirSync, mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import type { UpdateStatus } from "@shared/update";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type BundleSigning, followHomeCopy, type HomeCopyOptions } from "./homeCopyFollow";
 import { cannotFollow, type UpdateChecker } from "./updateChecker";
 import { createUpdateSaving } from "./updateWork";
@@ -32,7 +32,7 @@ function route(
     writable?: boolean;
   } = {},
 ) {
-  const dir = mkdtempSync(join(tmpdir(), "home-copy-follow-"));
+  const dir = scratchDir("home-copy-follow-");
   const bundle = join(dir, "Applications", "Infinitary.app");
   mkdirSync(bundle, { recursive: true });
   const staged = options.staged ?? { identity: MINE };

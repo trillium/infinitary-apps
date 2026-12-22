@@ -12,6 +12,7 @@ import {
 } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import { waitCap } from "./helpers/loadClock.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // Intent (FORK-765, part hotfix-build): scripts/app-hotfix.sh builds the running bundle's own commit
@@ -20,7 +21,12 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 // stops and says the captain must be asked. It runs here on a scratch repository, a stand-in
 // build and the real app-switch.sh install, under a scratch home.
 
-vi.setConfig({ testTimeout: 60_000 });
+const BUDGET_MS = 60_000;
+vi.setConfig({ testTimeout: BUDGET_MS });
+// spawnSync holds the event loop, so the test's own limit cannot end a script that hangs: the
+// script carries the wall cap the test's budget gets (docs/test-cohorts.md, "Budgets"), not a
+// wall-clock limit of its own, which would end a script a busy Mac is only holding.
+const SCRIPT_MS = waitCap(BUDGET_MS);
 
 const script = resolve("scripts/app-hotfix.sh");
 const realSwitch = resolve("scripts/app-switch.sh");
@@ -189,7 +195,7 @@ function hotfix(
         PATH: `${join(w.root, "clock")}:${process.env.PATH}`,
         ...env,
       },
-      timeout: 45_000,
+      timeout: SCRIPT_MS,
       killSignal: "SIGKILL",
     },
   );
@@ -309,7 +315,7 @@ describe.runIf(onMac)("scripts/app-hotfix.sh", () => {
       {
         encoding: "utf8",
         env: { ...GIT_ENV, HOME: w.root, PATH: `${bin}:${process.env.PATH}` },
-        timeout: 45_000,
+        timeout: SCRIPT_MS,
         killSignal: "SIGKILL",
       },
     );

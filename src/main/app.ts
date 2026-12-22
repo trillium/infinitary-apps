@@ -64,7 +64,7 @@ import { PROTOCOL_VERSION } from "@shared/ipc";
 import { macVersionArgument, majorVersion, platformArgument } from "@shared/platform";
 import { FRAME_FOCUS_BLINK_FEATURE } from "@shared/plugins/containment";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
-import { remoteAllowed } from "@shared/remoteAccess";
+import { NETWORK_KINDS, remoteAllowed, someRemoteAllowed } from "@shared/remoteAccess";
 import { app, BrowserWindow, dialog, Menu, nativeTheme, powerMonitor, session } from "electron";
 import { hostDesktop, hostPlatform, hostSystemVersion } from "../core/platform";
 import { relaunchInstalledCopy } from "./appImageRestart";
@@ -1510,14 +1510,16 @@ export async function startApp(
       // The web view serves by default from the one process that runs an installed home's own
       // first mate, on the account's own data folder (docs/web-view.md, "Turning it on"). A window
       // beside a command serves nothing: it shows and sets the command's. A development run, an
-      // isolated home, a view of another computer and a computer that only runs work stay off
-      // unless asked.
+      // isolated home, a view of another computer, a computer that only runs work and a home whose
+      // organization leaves no network kind open stay off unless asked.
+      const networkOpen = someRemoteAllowed(policy.current().effective, NETWORK_KINDS);
       const switchKind = webViewSwitchKind({
         packaged: app.isPackaged,
         isolated: Boolean(isolatedUserDataDir),
         ownDataFolder: userDataChoice.kind === "flavor",
         runsFirstMate: Boolean(shell.core()),
         besideRun,
+        networkOpen,
       });
       const served =
         switchKind === "beside"
@@ -1531,7 +1533,7 @@ export async function startApp(
               defaultOn: switchKind === "default",
             });
       serving.current = served;
-      const webView: WebViewSwitch = served ?? webViewBesideCommand(shell, dataDir);
+      const webView: WebViewSwitch = served ?? webViewBesideCommand(shell, dataDir, networkOpen);
       // The yes of the work this computer runs for another first mate, read and answered here.
       const workLocalYes = new WorkLocalYes({
         workDir: work.place.dataDir,

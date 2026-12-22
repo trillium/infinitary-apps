@@ -43,6 +43,7 @@ function pair() {
   const handlers = webViewHandlers({ webView: control });
   const window = besideWebViewControl({
     dataDir,
+    defaultOn: true,
     ask: {
       state: async () => handlers["inf:run-web-view:state"](),
       set: async (on) => handlers["inf:run-web-view:set"](on),
@@ -104,6 +105,7 @@ describe("a window beside a command", () => {
     const dataDir = scratchDir("web-view-beside-");
     const window = besideWebViewControl({
       dataDir,
+      defaultOn: true,
       ask: {
         state: async () => {
           throw new Error("out of reach");
@@ -128,6 +130,24 @@ describe("a window beside a command", () => {
       keyless: true,
     });
     await expect(window.set(true)).rejects.toThrow("out of reach");
+  });
+
+  it("reads nothing saved as off and watching while no command answers, where the command serves only when asked", async () => {
+    const outOfReach = async () => {
+      throw new Error("out of reach");
+    };
+    const window = besideWebViewControl({
+      dataDir: scratchDir("web-view-beside-"),
+      defaultOn: false,
+      ask: { state: outOfReach, set: outOfReach, setReach: outOfReach, setKeyless: outOfReach },
+    });
+    expect(await window.state()).toMatchObject({
+      ...WEB_VIEW_OFF,
+      saved: false,
+      reach: "watch",
+      savedReach: "watch",
+      beside: true,
+    });
   });
 });
 

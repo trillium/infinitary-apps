@@ -18,14 +18,18 @@ type Ask = {
   setKeyless: (on: boolean) => Promise<InvokeResponse<"inf:run-web-view:keyless">>;
 };
 
-export function besideWebViewControl(options: { dataDir: string; ask: Ask }): WebViewSwitch {
+export function besideWebViewControl(options: {
+  dataDir: string;
+  ask: Ask;
+  /** Whether the command beside this window serves by default (`webViewSwitchKind`). */
+  defaultOn: boolean;
+}): WebViewSwitch {
   const savedFile = join(options.dataDir, "web-view.json");
 
   /** What the section shows while no command answers: not listening, and what a saved choice would do. */
   const notListening = (): WebViewState => {
-    // The command beside this window runs the home's own first mate, which serves by default.
     const kept = readSavedWebView(savedFile);
-    const saved = savedChoice(kept, true);
+    const saved = savedChoice(kept, options.defaultOn);
     return {
       on: false,
       saved: saved.on,

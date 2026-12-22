@@ -9,6 +9,7 @@ On by default in the one process that runs an installed home's own first mate on
 With nothing saved it listens on `tailnet` and a page acts as the person (`full`), so an install, a restart, a crash or Start it here never leaves it off.
 A person's Off in Settings is saved and stays off across starts.
 Every other process serves nothing unless asked: `pnpm dev` and other runs from source, an isolated or test home, a window that views another computer's home, a computer that only runs work, and a window beside a command (below), so no journey listens on the port unasked.
+A home whose organization's managed policy leaves no network kind open at launch listens on loopback alone (`docs/managed-policy.md`, "Remote access by kind"), so its web view also serves only when asked, and a window beside its command reads nothing saved as off.
 It then starts when the Settings switch is on or the run sets `INFINITARY_WEB_VIEW`:
 
 - Settings → General → Web view starts and stops it while the app keeps running ("The setting").

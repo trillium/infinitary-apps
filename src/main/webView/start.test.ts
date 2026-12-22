@@ -7,6 +7,7 @@ const installed = {
   ownDataFolder: true,
   runsFirstMate: true,
   besideRun: false,
+  networkOpen: true,
 };
 
 describe("which web view switch a process has", () => {
@@ -28,5 +29,17 @@ describe("which web view switch a process has", () => {
 
   it("stays off unless asked for a view of another computer", () => {
     expect(webViewSwitchKind({ ...installed, runsFirstMate: false })).toBe("ordinary");
+  });
+
+  it("stays off unless asked where the organization's policy leaves no network kind open", () => {
+    expect(webViewSwitchKind({ ...installed, networkOpen: false })).toBe("ordinary");
+    expect(
+      webViewSwitchKind({
+        ...installed,
+        networkOpen: false,
+        runsFirstMate: false,
+        besideRun: true,
+      }),
+    ).toBe("beside");
   });
 });

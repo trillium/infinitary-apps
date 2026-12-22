@@ -147,10 +147,19 @@ export function webViewControlFor(
   return control;
 }
 
-/** The switch of a window beside a command: the command's web view, asked over the local door, never one of its own. */
-export function webViewBesideCommand(shell: Shell, dataDir: string): WebViewSwitch {
+/**
+ * The switch of a window beside a command: the command's web view, asked over the
+ * local door, never one of its own. `defaultOn` is whether that command serves by
+ * default, read from the same facts as its own `webViewSwitchKind`.
+ */
+export function webViewBesideCommand(
+  shell: Shell,
+  dataDir: string,
+  defaultOn: boolean,
+): WebViewSwitch {
   return besideWebViewControl({
     dataDir,
+    defaultOn,
     ask: {
       state: () => shell.dispatch("inf:run-web-view:state", []),
       set: (on) => shell.dispatch("inf:run-web-view:set", [on]),
@@ -173,8 +182,14 @@ export function webViewSwitchKind(facts: {
   ownDataFolder: boolean;
   runsFirstMate: boolean;
   besideRun: boolean;
+  /**
+   * Whether the organization's managed policy leaves some network kind open, read
+   * at launch. With none open the home listens on loopback alone
+   * (docs/managed-policy.md, "Remote access by kind"), so it serves only when asked.
+   */
+  networkOpen: boolean;
 }): "default" | "beside" | "ordinary" {
   if (!facts.packaged || facts.isolated || !facts.ownDataFolder) return "ordinary";
-  if (facts.runsFirstMate) return "default";
+  if (facts.runsFirstMate) return facts.networkOpen ? "default" : "ordinary";
   return facts.besideRun ? "beside" : "ordinary";
 }

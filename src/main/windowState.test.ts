@@ -7,6 +7,7 @@ import { scratchDir } from "../../tests/helpers/scratchDirs";
 import {
   reportedError,
   type StateSources,
+  webPageErrors,
   windowStateRuns,
   windowTrailErrors,
 } from "./windowState";
@@ -180,5 +181,24 @@ describe("a web page's errors", () => {
       "/Users/me",
     )({ kind: "state", screen: "browser" });
     expect(asked).toEqual(["a1b2c3d4e5f6"]);
+  });
+});
+
+describe("the error lines kept from web pages", () => {
+  const line = (page: string, level: string, text: string) => ({
+    at: 1_797_000_000_000,
+    page,
+    level,
+    text,
+  });
+
+  it("keeps only the asked page's error lines", () => {
+    const kept = [
+      line("aaaa", "error", "mine"),
+      line("bbbb", "error", "another page's"),
+      line("aaaa", "warn", "not an error"),
+    ];
+    expect(webPageErrors(kept, "aaaa")).toEqual([{ at: 1_797_000_000_000, message: "mine" }]);
+    expect(webPageErrors(kept, undefined)).toEqual([]);
   });
 });

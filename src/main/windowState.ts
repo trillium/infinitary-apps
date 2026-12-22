@@ -90,6 +90,16 @@ export function windowStateRuns(
   };
 }
 
+/** The error lines the web view kept from one page alone, by the page's own log id; another page's lines and lines that are not errors are left out. */
+export function webPageErrors(
+  lines: readonly { at: number; page: string; level: string; text: string }[],
+  logPage: string | undefined,
+): KeptError[] {
+  return lines
+    .filter((line) => line.level === "error" && line.page === logPage)
+    .map((line) => ({ at: line.at, message: line.text }));
+}
+
 /** The errors the window raised since `since`, from the interaction trail's file: the window's side only, oldest first. */
 export function windowTrailErrors(path: string, since: number): KeptError[] {
   const errors: KeptError[] = [];

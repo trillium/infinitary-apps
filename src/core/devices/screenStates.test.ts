@@ -361,4 +361,45 @@ describe("the first mate reads each head's build and state", () => {
     expect((await pageHome({ screen: "browser" })).asked?.state?.screen).toBe("page-1");
     expect(args).toEqual([["browser"], ["browser"]]);
   });
+
+  it("reads a home-process window's empty hello and its web page as the home's build, and a beside page by its own hello", async () => {
+    const same = firstMate({}, false, { local: { version: null, changes: [] } });
+    same.screens.shown(connection(), undefined, {
+      screen: "window-here",
+      card: null,
+      visible: true,
+    });
+    same.screens.shown({ ...connection(), webPage: true }, undefined, {
+      screen: "page-1",
+      card: null,
+      visible: true,
+    });
+    for (const row of (await same.read()).screens.filter((one) => one.on === "Office Mac mini"))
+      expect(row, row.screen).toMatchObject({
+        build: { said: true, sameAsHome: true },
+        asks: true,
+      });
+    const beside = firstMate({}, false, {
+      local: { version: "0.8.21", build: { commit: OLD }, changes: ["window-asks"] },
+    });
+    beside.screens.shown({ ...connection(), webPage: true }, undefined, {
+      screen: "page-1",
+      card: null,
+      visible: true,
+    });
+    expect((await beside.read()).screens.find((one) => one.screen === "page-1")).toMatchObject({
+      kind: "web page",
+      build: { said: true, app: "0.8.21", commit: OLD, sameAsHome: false },
+      asks: false,
+    });
+  });
+
+  it("says no window is open, not to update, for a current app that reports no screen", async () => {
+    const home = firstMate({ "dev-old": { changes: ["window-asks", "screen-state"] } });
+    const row = (await home.read({ screen: "Old iMac" })).screens.find(
+      (one) => one.on === "Old iMac",
+    );
+    expect(row).toMatchObject({ asks: true, note: expect.stringContaining("no window open") });
+    expect(row?.note).not.toContain("Update");
+  });
 });

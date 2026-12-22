@@ -8,7 +8,7 @@ import { app } from "electron";
 import { ownBuildIdentity } from "./buildIdentity";
 import { controlWindow } from "./windowControls";
 import { WindowRuns } from "./windowRuns";
-import { windowStateRuns, windowTrailErrors } from "./windowState";
+import { webPageErrors, windowStateRuns, windowTrailErrors } from "./windowState";
 import { openMainWindows } from "./windows";
 
 /** The main window an ask goes to: the focused one, else the first. */
@@ -92,11 +92,7 @@ export const windowRunsWithState = windowStateRuns(
       return { width, height, fullScreen: win.isFullScreen() };
     },
     errors: (page, logPage) =>
-      page === "browser"
-        ? webLogs()
-            .filter((line) => line.level === "error" && line.page === logPage)
-            .map((line) => ({ at: line.at, message: line.text }))
-        : windowErrors(),
+      page === "browser" ? webPageErrors(webLogs(), logPage) : windowErrors(),
   },
   homedir(),
 );

@@ -106,8 +106,9 @@ export function screenStates(deps: ScreenStateDeps) {
       device === undefined
         ? undefined
         : deps.running().find((one) => one.deviceId === device && one.role === "view");
-    // The window in the home's own process says nothing apart; one beside a command-started first mate is its own build.
-    const local = device === undefined && !view.web ? deps.localHello() : undefined;
+    // Only a window or page beside a command-started first mate carries its own build in its hello (`BesideWindow`); one in the home's own process says none, and reads as the home's.
+    const hello0 = device === undefined ? deps.localHello() : undefined;
+    const local = hello0 && (hello0.version !== null || hello0.build) ? hello0 : undefined;
     const card = view.card;
     const title = card === null ? undefined : deps.cardTitle(card);
     return {
@@ -196,7 +197,7 @@ export function screenStates(deps: ScreenStateDeps) {
     });
     const [only, ...others] = there;
     if (!only) {
-      // A computer or phone that is connected but has reported no screen, as an app from before the screens record does.
+      // A computer or phone that is connected but reports no screen: an app from before the screens record, or a current app with no window open.
       const unsaid = bare.screens.filter(
         (row) => row.screen === undefined && row.on === target.device.name,
       );
@@ -255,7 +256,9 @@ export function screenStates(deps: ScreenStateDeps) {
             ? SCREEN_STATE_WORDS.notReached(unsaid.on)
             : unsaid.kind === "phone"
               ? SCREEN_STATE_WORDS.phone(unsaid.on)
-              : SCREEN_STATE_WORDS.older(unsaid.on);
+              : unsaid.asks
+                ? SCREEN_STATE_WORDS.noWindow(unsaid.on)
+                : SCREEN_STATE_WORDS.older(unsaid.on);
         return bare;
       }
       const { view } = head;

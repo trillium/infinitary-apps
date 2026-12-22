@@ -194,6 +194,8 @@ export const SCREEN_STATE_WORDS = {
     `Infinitary on ${on} answered in a way this computer does not read; its row is what the home holds.`,
   notReached: (on: string) =>
     `Infinitary on ${on} is not connected now; its row is what the home last held.`,
+  noWindow: (on: string) =>
+    `Infinitary on ${on} is connected but has no window open to ask; its row is what the home holds.`,
   otherPage: (asked: string, answered: string) =>
     `${asked} was asked, and ${answered}, another page of the same app, answered; the app asks the one in front.`,
 } as const;

@@ -76,8 +76,8 @@ extension PhoneJourney {
         let turned = NSPredicate(format: "label == %@ AND selected == %@", "\(pinning ? "Unpin" : "Pin") \(key)", NSNumber(value: pinning))
         XCTAssertEqual(waitForPhonePredicate(turned, object: recordPin, timeout: 10), .completed, "The pin turns at the tap: \(recordPin.label)")
         _ = try await home("release-card-action")
-        let sent = try XCTUnwrap(try await home("talk-state", method: "GET")["writes"] as? [[String: Any]])
-        let last = try XCTUnwrap(sent.last { $0["channel"] as? String == "inf:task:pin" }?["args"] as? [Any])
+        let sent = try await home("talk-state", method: "GET")["writes"] as? [[String: Any]]
+        let last = try XCTUnwrap(sent?.last { $0["channel"] as? String == "inf:task:pin" }?["args"] as? [Any])
         XCTAssertEqual(last.first as? String, id)
         XCTAssertEqual(last.last as? Bool, pinning)
         XCTAssertEqual(waitForPhonePredicate(turned, object: recordPin, timeout: 10), .completed, "The pin keeps what the computer took: \(recordPin.label)")

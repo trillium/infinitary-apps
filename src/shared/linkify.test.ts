@@ -296,6 +296,7 @@ describe("computerLinkNames", () => {
         { name: "desk-1", remoteLogin: "ssh://sam@build-box:2222", system: "linux" },
         { name: "lab", remoteLogin: "sam@lab.local" },
         { name: "Sam's iPhone", ownName: "iphone", system: "ios" },
+        { name: "pixel", ownName: "pixel-8", system: "android" },
         { name: "Office PC", system: "windows" },
         { name: "1234" },
         { name: "localhost" },

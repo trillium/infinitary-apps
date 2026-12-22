@@ -302938,6 +302938,57 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }),
     unavailableSchema$1
   ]);
+  const HERE = {
+    this: "this computer"
+  };
+  const HERE_IN = {
+    en: [HERE.this],
+    de: ["diesem Computer", "dieser Computer", "diesen Computer", ["dieses Computers", "von {name}"]],
+    es: ["esta computadora", "este ordenador", "este equipo"],
+    fr: ["cet ordinateur"],
+    ja: ["このコンピューター", "このコンピュータ"],
+    ko: ["이 컴퓨터"],
+    "pt-BR": [
+      "este computador",
+      "esse computador",
+      ["neste computador", "em {name}"],
+      ["nesse computador", "em {name}"],
+      ["deste computador", "de {name}"],
+      ["desse computador", "de {name}"]
+    ],
+    ru: [
+      "этот компьютер",
+      "этом компьютере",
+      "этого компьютера",
+      "этому компьютеру",
+      "этим компьютером"
+    ],
+    vi: ["máy tính này"],
+    "zh-Hans": ["这台电脑", "此电脑"],
+    "zh-Hant": ["這台電腦", "此電腦"],
+    ar: ["هذا الحاسوب", "هذا الكمبيوتر"],
+    pl: [
+      ["ten komputer", "komputer {name}"],
+      ["tego komputera", "komputera {name}"],
+      ["temu komputerowi", "komputerowi {name}"],
+      ["tym komputerze", "komputerze {name}"],
+      ["tym komputerem", "komputerem {name}"]
+    ]
+  };
+  const capitalized = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+  const HERE_FORMS = new Map(
+    Object.values(HERE_IN).flat().flatMap((form) => {
+      const [said, around] = typeof form === "string" ? [form, "{name}"] : form;
+      return [
+        [said, around],
+        [capitalized(said), capitalized(around)]
+      ];
+    }).sort(([a], [b]) => b.length - a.length)
+  );
+  new RegExp(
+    [...HERE_FORMS.keys()].map((form) => form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
+    "g"
+  );
   const FRAME_LINK_HREF_MAX = 2048;
   const URL_IN_TEXT = "https?:\\/\\/[^\\s<>\"'`\\u3000-\\u303f\\uff01-\\uff0f\\uff1a-\\uff20\\uff3b-\\uff40\\uff5b-\\uff65]+";
   const COMPUTER_ADDRESS_IN_TEXT = "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?:[0-9]{1,5}(?![0-9a-z_-])(?:[/?#][^\\s<>\"'`\\u3000-\\u303f\\uff01-\\uff0f\\uff1a-\\uff20\\uff3b-\\uff40\\uff5b-\\uff65]*)?";
@@ -309138,57 +309189,6 @@ ${FRAME_KEYBOARD_SCRIPT}
     object({ ok: literal(true) }),
     object({ ok: literal(false), text: string() })
   ]);
-  const HERE = {
-    this: "this computer"
-  };
-  const HERE_IN = {
-    en: [HERE.this],
-    de: ["diesem Computer", "dieser Computer", "diesen Computer", ["dieses Computers", "von {name}"]],
-    es: ["esta computadora", "este ordenador", "este equipo"],
-    fr: ["cet ordinateur"],
-    ja: ["このコンピューター", "このコンピュータ"],
-    ko: ["이 컴퓨터"],
-    "pt-BR": [
-      "este computador",
-      "esse computador",
-      ["neste computador", "em {name}"],
-      ["nesse computador", "em {name}"],
-      ["deste computador", "de {name}"],
-      ["desse computador", "de {name}"]
-    ],
-    ru: [
-      "этот компьютер",
-      "этом компьютере",
-      "этого компьютера",
-      "этому компьютеру",
-      "этим компьютером"
-    ],
-    vi: ["máy tính này"],
-    "zh-Hans": ["这台电脑", "此电脑"],
-    "zh-Hant": ["這台電腦", "此電腦"],
-    ar: ["هذا الحاسوب", "هذا الكمبيوتر"],
-    pl: [
-      ["ten komputer", "komputer {name}"],
-      ["tego komputera", "komputera {name}"],
-      ["temu komputerowi", "komputerowi {name}"],
-      ["tym komputerze", "komputerze {name}"],
-      ["tym komputerem", "komputerem {name}"]
-    ]
-  };
-  const capitalized = (text) => text.charAt(0).toUpperCase() + text.slice(1);
-  const HERE_FORMS = new Map(
-    Object.values(HERE_IN).flat().flatMap((form) => {
-      const [said, around] = typeof form === "string" ? [form, "{name}"] : form;
-      return [
-        [said, around],
-        [capitalized(said), capitalized(around)]
-      ];
-    }).sort(([a], [b]) => b.length - a.length)
-  );
-  new RegExp(
-    [...HERE_FORMS.keys()].map((form) => form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
-    "g"
-  );
   const appFollowStepSchema = _enum(["getting", "waiting", "restarting", "cannot", "failed"]);
   const appFollowReasonSchema = _enum([
     "package-manager",

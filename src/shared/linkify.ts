@@ -1,3 +1,5 @@
+import { isPhoneSystem } from "./deviceNames";
+
 /**
  * What counts as an address in a card's words, and which addresses a card
  * may open. A plain-text body and a thread message on the computer are split here
@@ -168,7 +170,7 @@ export function computerLinkNames(
     names.add(name);
   };
   for (const device of devices) {
-    if (device.system === "ios") continue;
+    if (isPhoneSystem(device.system)) continue;
     keep(device.name);
     keep(device.ownName);
     keep(addressHost(device.remoteLogin));

@@ -91447,6 +91447,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Take`;
   }
+  function hatsAnswerActionNotRun(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${id2} çáññöţ ŕûñ ƒŕöɱ á šþöķéñ çöɱɱáñð: îţ ñééðš ŵöŕðš, á çĥöîçé öŕ á ƒîļé, öŕ îţ îš ñöţ á çöɱɱáñð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${id2}‮ cannot run from a spoken command: it needs words, a choice or a file, or it is not a command‬`;
+    }
+    return `${id2} cannot run from a spoken command: it needs words, a choice or a file, or it is not a command`;
+  }
   function hatsAnswerAnnotateNoBox() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -282925,6 +282935,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsActionFollow,
     hatsActionPoint,
     hatsActionTake,
+    hatsAnswerActionNotRun,
     hatsAnswerAnnotateNoBox,
     hatsAnswerAnnotateUnreachable,
     hatsAnswerCardPage,
@@ -290615,6 +290626,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsActionFollow": [],
     "hatsActionPoint": [],
     "hatsActionTake": [],
+    "hatsAnswerActionNotRun": ["id"],
     "hatsAnswerAnnotateNoBox": [],
     "hatsAnswerAnnotateUnreachable": [],
     "hatsAnswerCardPage": [],

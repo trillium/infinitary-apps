@@ -2530,6 +2530,7 @@ object PhoneMessages {
     fun `hatsActionFollow`(): String = PhoneWords.format("hatsActionFollow", listOf())
     fun `hatsActionPoint`(): String = PhoneWords.format("hatsActionPoint", listOf())
     fun `hatsActionTake`(): String = PhoneWords.format("hatsActionTake", listOf())
+    fun `hatsAnswerActionNotRun`(`id`: String): String = PhoneWords.format("hatsAnswerActionNotRun", listOf(`id`))
     fun `hatsAnswerAnnotateNoBox`(): String = PhoneWords.format("hatsAnswerAnnotateNoBox", listOf())
     fun `hatsAnswerAnnotateUnreachable`(): String = PhoneWords.format("hatsAnswerAnnotateUnreachable", listOf())
     fun `hatsAnswerCardPage`(): String = PhoneWords.format("hatsAnswerCardPage", listOf())

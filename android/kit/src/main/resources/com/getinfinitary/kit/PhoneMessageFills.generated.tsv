@@ -2524,6 +2524,7 @@ hatsActionCopy
 hatsActionFollow		
 hatsActionPoint		
 hatsActionTake		
+hatsAnswerActionNotRun	id	
 hatsAnswerAnnotateNoBox		
 hatsAnswerAnnotateUnreachable		
 hatsAnswerCardPage		

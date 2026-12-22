@@ -2530,6 +2530,7 @@ public enum PhoneMessages {
     public static func `hatsActionFollow`() -> String { PhoneWords.format("hatsActionFollow", []) }
     public static func `hatsActionPoint`() -> String { PhoneWords.format("hatsActionPoint", []) }
     public static func `hatsActionTake`() -> String { PhoneWords.format("hatsActionTake", []) }
+    public static func `hatsAnswerActionNotRun`(`id`: String) -> String { PhoneWords.format("hatsAnswerActionNotRun", [`id`]) }
     public static func `hatsAnswerAnnotateNoBox`() -> String { PhoneWords.format("hatsAnswerAnnotateNoBox", []) }
     public static func `hatsAnswerAnnotateUnreachable`() -> String { PhoneWords.format("hatsAnswerAnnotateUnreachable", []) }
     public static func `hatsAnswerCardPage`() -> String { PhoneWords.format("hatsAnswerCardPage", []) }
@@ -11660,6 +11661,7 @@ extension PhoneWords {
         "hatsActionFollow": [],
         "hatsActionPoint": [],
         "hatsActionTake": [],
+        "hatsAnswerActionNotRun": ["id"],
         "hatsAnswerAnnotateNoBox": [],
         "hatsAnswerAnnotateUnreachable": [],
         "hatsAnswerCardPage": [],

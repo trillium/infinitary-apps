@@ -2430,6 +2430,7 @@
 "hatsActionFollow" = "跟隨";
 "hatsActionPoint" = "指向";
 "hatsActionTake" = "選取";
+"hatsAnswerActionNotRun" = "%1$@ cannot run from a spoken command: it needs words, a choice or a file, or it is not a command";
 "hatsAnswerAnnotateNoBox" = "Annotate did not open a note box for those words in time; say it again";
 "hatsAnswerAnnotateUnreachable" = "Annotate reaches the words in a card's body, and that text is not in one";
 "hatsAnswerCardPage" = "That selection runs over more than one line of a card's own page, which a Talon command cannot select";

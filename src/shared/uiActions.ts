@@ -37,7 +37,7 @@ export type UiAction = { id: string; channels: readonly string[]; run: UiActionR
  * Every action a person takes in the window has a command id a word can be
  * tied to, and an id is stable, never renamed or reused:
  * - a setting or act of the app action catalog (`src/shared/actions.ts`)
- *   takes `action.<catalog id>`, derived in `uiActionOf`, never written here;
+ *   takes `action.<catalog id>`, derived in `uiActionsCatalog.ts`, never written here;
  * - a window command keeps its own id;
  * - every other act (card, task, chat, navigation, and the settings and
  *   device acts the catalog does not hold) is a row below, one id per act,

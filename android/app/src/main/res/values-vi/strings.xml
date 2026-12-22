@@ -2719,6 +2719,7 @@
     <string name="hatsActionFollow">Theo</string>
     <string name="hatsActionPoint">Trỏ tới</string>
     <string name="hatsActionTake">Lấy</string>
+    <string name="hatsAnswerActionNotRun">%1$s cannot run from a spoken command: it needs words, a choice or a file, or it is not a command</string>
     <string name="hatsAnswerAnnotateNoBox">Annotate did not open a note box for those words in time; say it again</string>
     <string name="hatsAnswerAnnotateUnreachable">Annotate reaches the words in a card\'s body, and that text is not in one</string>
     <string name="hatsAnswerCardPage">That selection runs over more than one line of a card\'s own page, which a Talon command cannot select</string>

@@ -155,7 +155,7 @@ export async function runCommandOn(
 ): Promise<void> {
   const action = uiActionOf(id);
   // The catalog's lines (`action.<catalog id>`) all need a value or a choice, and the window cannot import the catalog to tell one from a typo.
-  if (!action && id.startsWith("action.")) throw new Error(m.hatsAnswerNeedsInput({ id }));
+  if (!action && id.startsWith("action.")) throw new Error(m.hatsAnswerActionNotRun({ id }));
   if (!action || action.run === "window") {
     if (TASK_VIEW_COMMANDS.has(id)) {
       // A hat on another task's key or row opens that task's own view, never the shown card's.

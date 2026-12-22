@@ -108,7 +108,7 @@ describe("countedLogins", () => {
       { ...row("a", { use: "say", when: [] }, 90), measuredAt: 1 },
       { ...row("a", undefined, 10), measuredAt: 2 },
     ];
-    expect(countedLogins(rows)).toEqual([{ login: "a", week: week(10) }]);
+    expect(countedLogins(rows)).toEqual([{ login: "a", week: week(10), measuredAt: 2 }]);
   });
 
   it("leaves out a login that any computer rations by a share", () => {

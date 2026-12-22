@@ -4,7 +4,7 @@ import { openDatabase } from "../storage/db";
 import { seedTask, type TaskSeed } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import type { CrewCore } from "./crewCore";
-import { heldForPace, paceMayHold } from "./paceHold";
+import { heldForPace, paceMayHold, paceWaiting } from "./paceHold";
 
 /**
  * Intent: the approved pacing plan's card: a follow-up a crewmate files waits;
@@ -71,6 +71,46 @@ describe("heldForPace", () => {
     f.tasks.capture.openAsk({ id: "ask", text: "Do the mooring lines too." });
     f.tasks.capture.attachAsk("ask", "lines", "tool:update_task");
     expect(paceMayHold(f.tasks, f.tasks.get("lines")!)).toBe(false);
+  });
+
+  // A follow-up the captain queued is their work, so what it waits on goes first.
+  it("never holds a follow-up that the captain's own queued follow-up waits on", () => {
+    const f = setup();
+    f.followup("lines", "Coil the mooring lines");
+    f.followup("locker", "Clear the forward locker");
+    f.tasks.graph.insertLink("lines", "locker", "blocks", "host", 1);
+    expect(paceMayHold(f.tasks, f.tasks.get("lines")!)).toBe(true);
+    f.held("locker", true);
+    expect(f.held("lines")).toBe(false);
+  });
+
+  // The plan card: it waits, its tile says why, and you can press Start on it.
+  it("spends a start time that has passed, so the wait is pace's alone", () => {
+    const f = setup();
+    f.followup("lines", "Coil the mooring lines");
+    f.tasks.updateFields("lines", { startPolicy: "on-request" }, "host");
+    f.tasks.placement.setGate("lines", { kind: "at-time", at: Date.UTC(2027, 0, 4, 9) });
+    expect(f.held("lines")).toBe(true);
+    expect(f.tasks.get("lines")).toMatchObject({ startPolicy: "when-ready" });
+    expect(f.tasks.get("lines")?.gate ?? null).toBeNull();
+  });
+
+  it("never holds a follow-up made a part of asked work", () => {
+    const f = setup();
+    f.queued({ id: "refit" });
+    f.followup("lines", "Coil the mooring lines");
+    f.tasks.setParent("lines", "refit", "firstmate");
+    expect(f.held("lines")).toBe(false);
+  });
+
+  it("counts as waiting only the held tasks that pace alone keeps from starting", () => {
+    const f = setup();
+    f.followup("lines", "Coil the mooring lines");
+    f.followup("locker", "Clear the forward locker");
+    f.held("lines");
+    f.held("locker");
+    f.tasks.updateFields("locker", { startPolicy: "on-request" }, "host");
+    expect(paceWaiting(f.tasks)).toBe(1);
   });
 
   it("never holds a follow-up that asked work waits on, directly or through another", () => {

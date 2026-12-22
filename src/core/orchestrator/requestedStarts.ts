@@ -124,11 +124,6 @@ export class RequestedStarts {
     // The first mate's own start does not pass weekly pace: the task takes its
     // go now and the ready sweep starts it once pace lets it.
     if (heldForPace(this.core, record, asCaptain || options.captainAsked === true)) {
-      if (record.gate)
-        // i18n-exempt: a task timeline line, written in the project's own language
-        this.core.options.tasks.placement.setGate(record.id, null, "started on request");
-      if (record.startPolicy !== "when-ready")
-        this.core.options.tasks.updateFields(record.id, { startPolicy: "when-ready" }, "host");
       this.core.options.tasks.starts.recordGo(
         record.id,
         "firstmate",

@@ -1083,7 +1083,8 @@ export class HostOps {
     // Queuing is the captain's go: the sweep that starts it asks no one again.
     if (move === "queue") {
       this.core.options.tasks.starts.recordGo(taskId, "captain", QUEUED_GO_LINE, false);
-      this.core.options.tasks.placement.setWeeklyPace(taskId, { passed: true });
+      if (this.core.options.tasks.crewFilingOrigin(taskId))
+        this.core.options.tasks.placement.setWeeklyPace(taskId, { passed: true });
     }
     const savedPlan = move === "start" ? this.unfiledPlanOf(record) : undefined;
     const id = this.core.hooks().notifyOp(

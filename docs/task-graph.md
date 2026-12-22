@@ -49,6 +49,7 @@ The successor inherits the predecessor's parent only while that parent is still 
 ## The ready query
 
 `TaskStore.listReady()` is the sweep's dispatch list: open work, no gate, `start_policy = when-ready`, no `blocks` edge from a task that is not `done`; priority first, then age; `TaskGraph.listReady` adds the work an approval starts ("A part that starts at approval").
+A crew-filed follow-up it lists can still wait while Claude use runs ahead of the week ([Weekly pace](weekly-pace.md)).
 Whether a task's waits are clear is one rule, `TaskGraph.waitsClear`, which the ready query keeps its rows by and a step's card reads too (`docs/required-actions.md`, "A step's waits"): no gate holds it beyond the one it rests on (`TaskGraph.gateHolds`), every task it waits on closed done, and for tag-moment work a matching tag holds their merged work ("A side-effect task").
 A new kind of wait goes in that rule, so it holds a step's card as it holds a start; what a clear task then does stays each caller's, and a step only shows its card.
 `CrewWatch.sweepGates` runs it on the shared 60 s tick, after any close (`closeTask` sweeps), after any graph change (`graphChanged`), on quota refresh, and once at boot.
@@ -76,6 +77,7 @@ The task record's facts row names a priority other than normal, Urgent, High or 
 A task's first start reaches placement only on a go, so the captain's standing directions reach work the ready sweep starts as they reach the captain's Start (`awaitsGo` and `heldForGo`, `src/core/orchestrator/readyGo.ts`).
 The go is on the task's timeline under ref `start-go`, so a start that later waits for room, a sign-in or a quota reset, or a quit, never asks again (`TaskStarts.hadGo`): a claim's starting line, since a claim follows only a go; a folded line naming who asked, when a start someone asked for ends short of its claim, waiting for its computer, a sign-in, setup or an update (`keepAskedGo`); the captain's drag to Queued, a folded line whose go waits for the task's waits to end (`TaskStarts.recordGo`); and the start as is's Activity note.
 A start someone asked for is its go: the captain's Start, the captain's drag to Queued, and the first mate's `start_now` or spawn.
+A follow-up weekly pace holds takes the first mate's go and waits, and the sweep starts it once pace lets it ([Weekly pace](weekly-pace.md)).
 The ready sweep's first start is not: when-ready filings, the first mate's own among them, `start_plan` parts, work a merge or an approval unblocked and a set start time all wait for the first mate (`HostOps.askFirstmateForGo`).
 The `create_task` answer for when-ready work nothing waits on says it shows Starting until the first mate gives it the go on the `ready-start` wake that follows (`HostOps.readyStartAsks`).
 The task shows Starting and the first mate gets one `ready-start` wake (`docs/inbox.md`); it applies the standing directions that bear on the task with `update_task`, then `start_now`, which records its go and starts it.

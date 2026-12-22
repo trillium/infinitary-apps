@@ -771,6 +771,11 @@ The optional `schedule_runs_waiting` index on `(schedule_id, id)`, over the runs
 They let the minute tick, each rule's due check and the end of each first mate turn seek their runs (`ScheduleStore.waiting`, `runByInbox`) instead of reading every kept run, whose prompt sits before the delivery columns in each row.
 An older build opens the same database, reads the table as before and keeps the indexes up to date on its own writes.
 
+## Weekly pace
+
+The `weekly-pace` and `weekly-pace-record` settings rows and a work shape's optional `weekly_pace` are added without a migration version ([Weekly pace](weekly-pace.md)).
+An older build reads none of them and holds nothing, so it starts a task that was waiting for pace by its own rules.
+
 ## Retired task fields
 
 A work shape's `knowledge_access` and `issue` and the delivery facts' `landedAt` are retired: `knowledge_access` has granted nothing since every crewmate's knowledge became equal (INF-1288 piece 3), nothing read `landedAt`, and `issue`, the outside issue a reader's Build row filed the task for, gave way to the issue's waiting task (INF-6845 piece 3; `docs/agents-reach.md`, "A reader's offer rows").

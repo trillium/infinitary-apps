@@ -1194,6 +1194,9 @@ export class CrewWatch {
       await this.core.moves.driveComputerMoves();
     // Its own single flight: a slow answer holds no other sweep's work.
     void this.core.hoursEnd?.sweep();
+    // A read keeps when pacing begins and the hourly use, which nothing else
+    // does while no follow-up starts and Settings is closed.
+    this.core.options.pace?.read();
     this.core.watchDeclaredSteps();
     for (const record of this.core.options.tasks.listOpen()) {
       const action = record.delivery?.captainAction;

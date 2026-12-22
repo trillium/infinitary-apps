@@ -67,8 +67,9 @@ export const paceRecordSchema = z.strictObject({
   begins: z.number().optional(),
   samples: z.array(useSampleSchema),
   /**
-   * The newest pace read from current readings. Readings live in memory, so
-   * this stands in after a restart until it is as old as a stale reading.
+   * The newest pace read from current readings, `at` the oldest of them was
+   * measured. Readings live in memory, so this stands in after a restart, or
+   * while one login has none, until it is as old as a stale reading.
    */
   last: z
     .strictObject({
@@ -111,7 +112,7 @@ export type PaceAccount = {
   measuredAt?: number;
 };
 
-export type PaceLogin = { login: string; week?: QuotaWindowView };
+export type PaceLogin = { login: string; week?: QuotaWindowView; measuredAt?: number };
 
 /**
  * The logins pacing counts. A login counts only when no row of it rations it
@@ -129,7 +130,9 @@ export function countedLogins(accounts: readonly PaceAccount[]): PaceLogin[] {
     const newest = rows
       .filter((row) => row.week)
       .sort((a, b) => (b.measuredAt ?? 0) - (a.measuredAt ?? 0))[0];
-    return [{ login, ...(newest?.week ? { week: newest.week } : {}) }];
+    if (!newest?.week) return [{ login }];
+    const { week, measuredAt } = newest;
+    return [{ login, week, ...(measuredAt !== undefined ? { measuredAt } : {}) }];
   });
 }
 

@@ -71,11 +71,18 @@ const GAUGE_PROJECT = "gaugelab";
 /** Minute passes to drive after the turns: each runs every check the minute pass holds. */
 const MINUTE_PASSES = 5;
 
+/**
+ * Sends a message and closes the conversation it brings up, which folds the
+ * side panels Activity's lines stand in. Every message closes its own, so none
+ * is sent with a conversation already up: `leaveConversation` would take that
+ * one for the message's own, and the message's own would come up after it.
+ */
 async function say(page: Page, text: string): Promise<void> {
   const input = promptInput(page);
   await input.click();
   await input.fill(text);
   await input.press("Enter");
+  await leaveConversation(page);
 }
 
 /** What the journey was doing, by when it began each part. */
@@ -236,9 +243,6 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     const started = "Measure how the open messages are going";
     step("while a crewmate started and opened");
     await say(page, `${SPAWN_PROMPT_MARKER} ${started}`);
-    // The messages brought the conversation up, which folds the rails;
-    // closed, Activity shows the start and the report.
-    await leaveConversation(page);
     const startedKey = await taskKey(page, started);
     await expect(startedLine(page, startedKey).first()).toBeVisible({ timeout: 30_000 });
     await expect(reportLine(page, startedKey).first()).toBeVisible({ timeout: 30_000 });
@@ -252,7 +256,6 @@ test("the main thread never spends 250 ms of its own processor time at once on a
       `while ${FREEZE_BURST_TITLES.length} crewmates started together and the window accepted typing`,
     );
     await say(page, FREEZE_BURST_WORDS);
-    await leaveConversation(page);
     const draft = "How are the session audits coming along";
     // One board read per try finds all nine tasks (INF-3453): nine reads at
     // once, each a copy of the whole record's board, were the burst's own
@@ -304,7 +307,6 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     // every task and held the main thread 491 ms.
     const gauge = `${GAUGE_PROJECT} ${FREEZE_MERGE_MARKER}`;
     await say(page, `${SPAWN_PROMPT_MARKER} ${gauge}`);
-    await leaveConversation(page);
     const gaugeKey = await taskKey(page, gauge);
     // The burst's own cards stack ahead of the merge card, so the walk
     // pages to it once it has joined the stack.

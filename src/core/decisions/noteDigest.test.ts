@@ -34,6 +34,7 @@ function answer(reply: Reply): DecisionAnswer {
 const opened: AppDatabase[] = [];
 const started: CardService[] = [];
 afterEach(() => {
+  vi.restoreAllMocks();
   for (const cards of started.splice(0)) cards.dispose();
   for (const db of opened.splice(0)) db.close();
 });
@@ -46,6 +47,7 @@ function stack(script: (title: string) => Reply = () => "finished") {
   const settings = new SettingsStore(db);
   const clock = { now: MORNING };
   const closed = vi.fn(() => false);
+  const responded = vi.fn();
   const service = (close: () => boolean) =>
     new CardService({
       now: () => clock.now,
@@ -53,7 +55,7 @@ function stack(script: (title: string) => Reply = () => "finished") {
       cardStore: store,
       syncCaptainGate: () => {},
       closeAnsweredTask: close,
-      captainResponded: () => {},
+      captainResponded: responded,
       settleFacts: () => undefined,
       followupNotice: () => undefined,
       broadcastCrewCounts: () => {},
@@ -85,7 +87,6 @@ function stack(script: (title: string) => Reply = () => "finished") {
         },
       },
       crew: {
-        working: () => false,
         read: (cardId) => {
           read.push(cardId);
           const shown = cards.shown(cardId);
@@ -150,6 +151,7 @@ function stack(script: (title: string) => Reply = () => "finished") {
     settings,
     clock,
     closed,
+    responded,
     asked,
     read,
     task,
@@ -218,6 +220,11 @@ describe("the morning digest", () => {
       undefined,
     );
     expect(s.store.past(releaseNote)?.ending).toMatchObject({ how: "chose", by: "host" });
+    // Each read acknowledges the note as the captain's press would.
+    expect(s.responded.mock.calls.map(([shown, how]) => [shown.id, how])).toEqual([
+      [answerNote, "close"],
+      [releaseNote, "close"],
+    ]);
     expect(s.live()).toEqual(expect.arrayContaining([docsNote, digest?.id]));
     expect(s.live()).not.toContain(answerNote);
     expect(s.live()).not.toContain(releaseNote);
@@ -253,6 +260,32 @@ describe("the morning digest", () => {
     expect(app.digests()).toEqual([]);
     expect(s.read).toEqual([]);
     expect(s.live()).toEqual(expect.arrayContaining(["card-repeat-plan", note]));
+  });
+
+  it("leaves out, unasked, a note whose task waits in the backlog or has a turn starting or running", async () => {
+    const s = stack();
+    s.task("parked", "Measure the install", "idle");
+    expect(s.tasks.starts.setQueued("parked", "unqueue-task", { actor: "captain" })).toEqual({
+      ok: true,
+      changed: true,
+    });
+    s.task("starting", "Measure the build", "idle");
+    s.tasks.turns.setActivity("starting", "starting");
+    s.task("running", "Measure the tests", "idle");
+    s.tasks.turns.setActivity("running", "running");
+    const notes = [
+      s.card("parked", "note", { title: "The install takes a minute" }),
+      s.card("starting", "note", { title: "The build takes four minutes" }),
+      s.card("running", "note", { title: "The tests take two minutes" }),
+    ];
+
+    const app = s.start();
+    await app.digest.tick();
+
+    expect(s.asked).toEqual([]);
+    expect(app.digests()).toEqual([]);
+    expect(s.read).toEqual([]);
+    expect(s.live()).toEqual(expect.arrayContaining(notes));
   });
 
   it("asks only about yesterday's notes, and nothing before the morning's hour", async () => {
@@ -316,6 +349,33 @@ describe("the morning digest", () => {
     await app.digest.tick();
     expect(s.asked).toHaveLength(2);
     expect(app.digests()).toHaveLength(1);
+  });
+
+  it("asks a morning whose digest could not be written again an hour later, not each minute", async () => {
+    const s = stack();
+    s.task("release", "Word the release notes plainly", "completed");
+    const note = s.card("release", "merged", { title: "The release notes read in plain words" });
+
+    const app = s.start();
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(app.cards, "addRecordedFirstmateNote").mockImplementationOnce(() => {
+      throw new Error("SQLITE_FULL: database or disk is full");
+    });
+    await app.digest.tick();
+    expect(s.asked).toHaveLength(1);
+    expect(app.digests()).toEqual([]);
+    expect(s.read).toEqual([]);
+    expect(s.settings.getNoteDigestDay()).toBeNull();
+
+    s.clock.now += 60_000;
+    await app.digest.tick();
+    expect(s.asked).toHaveLength(1);
+
+    s.clock.now += NOTE_DIGEST_RETRY_MS;
+    await app.digest.tick();
+    expect(s.asked).toHaveLength(2);
+    expect(app.digests()).toHaveLength(1);
+    expect(s.read).toEqual([note]);
   });
 
   it("with its use off, asks, posts and reads nothing", async () => {

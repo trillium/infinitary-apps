@@ -1623,11 +1623,6 @@ export class CrewSupervisor {
       this.cardActions.tellCardClosed(card);
   }
 
-  /** Whether the task's crewmate is in a turn now. */
-  turnRunning(taskId: string): boolean {
-    return this.tasks.get(taskId)?.turn.running === true;
-  }
-
   /**
    * The quit: every crewmate is let go of, a running turn cut, and nothing
    * more starts. The returned promise waits, at most `QUIT_SETTLE_MS`, for

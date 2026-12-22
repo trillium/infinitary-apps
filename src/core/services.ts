@@ -1285,10 +1285,7 @@ export async function createServices(
   const noteDigest = startNoteDigest({
     ...decisionUses,
     cards: supervisor.cards,
-    crew: {
-      working: (taskId) => supervisor.turnRunning(taskId),
-      read: (cardId) => supervisor.readForDigest(cardId),
-    },
+    crew: { read: (cardId) => supervisor.readForDigest(cardId) },
     ...(standIns.noteDigestHour !== undefined ? { hour: standIns.noteDigestHour } : {}),
   });
   // The first mate's allowance line names every computer's accounts; the port is built after it.

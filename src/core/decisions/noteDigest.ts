@@ -1,9 +1,8 @@
 import { escapeHtml } from "@shared/cardBodyMarkup";
-import { type DomNode, ELEMENT_TYPES, isHiddenDrawing, NON_COPY } from "@shared/cardHeadings";
 import { type Card, cardPresentation } from "@shared/cards";
 import type { DecisionQuestion, DecisionState } from "@shared/decisions";
 import { cardWordsMark, englishOf, said, saidMark } from "@shared/i18n/said";
-import { ElementType, parseDocument } from "htmlparser2";
+import { plainWords } from "../axi/cardWords";
 import { cardEmitter } from "../orchestrator/cardIds";
 import type { CardService } from "../orchestrator/cardService";
 import { asksAbout } from "../orchestrator/reviewCard";
@@ -91,64 +90,6 @@ export function digestWindow(now: number, hour: number): DigestWindow | undefine
   return { day, from: localMidnight(now, -1), to: day };
 }
 
-const BLOCKS = new Set([
-  "br",
-  "p",
-  "div",
-  "li",
-  "ul",
-  "ol",
-  "h1",
-  "h2",
-  "h3",
-  "h4",
-  "h5",
-  "h6",
-  "summary",
-  "details",
-  "figcaption",
-  "figure",
-  "blockquote",
-  "pre",
-  "section",
-  "tr",
-  "table",
-  "legend",
-  "fieldset",
-]);
-
-/**
- * A note's whole words as plain text, one line per block, folded sections
- * included: the digest keeps all of what the note said, unlike a reader of
- * its open text (`openText`).
- */
-export function noteWords(html: string): string {
-  const parts: string[] = [];
-  const walk = (nodes: readonly DomNode[]): void => {
-    for (const node of nodes) {
-      if (node.type === ElementType.Text) {
-        parts.push(node.data ?? "");
-        continue;
-      }
-      if (!ELEMENT_TYPES.has(node.type)) continue;
-      const name = node.name?.toLowerCase() ?? "";
-      if (
-        NON_COPY.has(name) ||
-        isHiddenDrawing(node as DomNode & { attribs?: Record<string, string> })
-      )
-        continue;
-      walk(node.children ?? []);
-      if (BLOCKS.has(name)) parts.push("\n");
-    }
-  };
-  walk(parseDocument(html, { decodeEntities: true }).children as DomNode[]);
-  return parts
-    .join("")
-    .replace(/[^\S\n]+/g, " ")
-    .replace(/ ?\n\s*/g, "\n")
-    .trim();
-}
-
 /** The head and the tail of long words, with the middle left out. */
 function headAndTail(text: string, limit: number): string {
   if (text.length <= limit) return text;
@@ -161,7 +102,7 @@ export function noteDigestState(note: Pick<DigestNote, "title" | "body">): Decis
   return {
     facts: {
       note_title: clip(note.title, LIMITS.title),
-      note_text: headAndTail(noteWords(note.body), NOTE_WORDS_LIMIT),
+      note_text: headAndTail(plainWords(note.body), NOTE_WORDS_LIMIT),
     },
   };
 }
@@ -173,7 +114,7 @@ export function digestBody(notes: readonly DigestNote[]): string {
   const words = notes.map((note) =>
     [
       `<p><strong>${line(note)}</strong></p>`,
-      ...noteWords(note.body)
+      ...plainWords(note.body)
         .split("\n")
         .filter((text) => text.trim().length > 0)
         .map((text) => `<p>${escapeHtml(text)}</p>`),
@@ -204,8 +145,6 @@ export type NoteDigestOptions = {
   models: Pick<DecisionModels, "decide" | "allowsUse">;
   settings: Pick<SettingsStore, "getNoteDigestDay" | "setNoteDigestDay">;
   crew: {
-    /** Whether the task's crewmate is in a turn now: its work is under way. */
-    working(taskId: string): boolean;
     /** Read the note as its own button does, as the app's press. */
     read(cardId: string): unknown;
   };
@@ -236,6 +175,8 @@ export class NoteDigest {
       return Promise.resolve();
     this.running = this.pass(window)
       .catch((error: unknown) => {
+        // Its questions may already have been asked: wait as a failed morning does.
+        this.retryAt = this.options.now() + NOTE_DIGEST_RETRY_MS;
         console.warn("[note-digest] a morning pass failed", error);
       })
       .finally(() => {
@@ -336,7 +277,10 @@ export class NoteDigest {
     if (!record || record.delivery?.captainAction) return undefined;
     if (
       !TaskService.isClosed(record) &&
-      (record.status !== "active" || this.options.crew.working(taskId))
+      (record.status !== "active" ||
+        record.backlogSince != null ||
+        record.activity === "running" ||
+        record.activity === "starting")
     )
       return undefined;
     if (this.options.cards.answerOwed(card.id)) return undefined;

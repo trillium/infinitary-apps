@@ -8449,7 +8449,7 @@
     <string name="settingsTakeOverSay">这台电脑可以运行你的大副，并保留着大副记录的副本，时间为 %2$s。%1$s 无法联系时，它可以接手。</string>
     <string name="settingsTakeOverSlept">%1$s 说它要进入睡眠，现在无法联系。</string>
     <string name="settingsTakeOverTaking">正在接手...</string>
-    <string name="settingsToolActivityIntro">Each tool call your first mate, your crew and connected programs make, and each Infinitary command, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.</string>
+    <string name="settingsToolActivityIntro">Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.</string>
     <string name="settingsToolActivityOff">Off, nothing is kept and the page does not answer.</string>
     <string name="settingsToolActivityPageConnecting">Connecting</string>
     <string name="settingsToolActivityPageCrew">crew</string>

@@ -7643,7 +7643,7 @@
 "settingsTakeOverSay" = "Máy tính này có thể chạy thuyền phó của bạn và giữ một bản sao hồ sơ của thuyền phó, từ %2$@. Máy có thể tiếp quản trong khi %1$@ đang ngoài tầm với.";
 "settingsTakeOverSlept" = "%1$@ báo sắp ngủ và đang ngoài tầm với.";
 "settingsTakeOverTaking" = "Đang tiếp quản...";
-"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each Infinitary command, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
+"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
 "settingsToolActivityOff" = "Off, nothing is kept and the page does not answer.";
 "settingsToolActivityPageConnecting" = "Connecting";
 "settingsToolActivityPageCrew" = "crew";

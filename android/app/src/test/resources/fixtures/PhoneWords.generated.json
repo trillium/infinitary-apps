@@ -7038,7 +7038,7 @@
   {"said":{"m":"settingsTakeOverSay","a":{"name":"‹name›","when":"‹when›"}},"words":"This computer can run your first mate and keeps a copy of its record, from ‹when›. It can take over while ‹name› is out of reach."},
   {"said":{"m":"settingsTakeOverSlept","a":{"name":"‹name›"}},"words":"‹name› said it was going to sleep, and is out of reach."},
   {"said":{"m":"settingsTakeOverTaking"},"words":"Taking over..."},
-  {"said":{"m":"settingsToolActivityIntro"},"words":"Each tool call your first mate, your crew and connected programs make, and each Infinitary command, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden."},
+  {"said":{"m":"settingsToolActivityIntro"},"words":"Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden."},
   {"said":{"m":"settingsToolActivityOff"},"words":"Off, nothing is kept and the page does not answer."},
   {"said":{"m":"settingsToolActivityPageConnecting"},"words":"Connecting"},
   {"said":{"m":"settingsToolActivityPageCrew"},"words":"crew"},

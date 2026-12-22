@@ -7643,7 +7643,7 @@
 "settingsTakeOverSay" = "Dieser Computer kann deinen ersten Offizier ausführen und behält eine Kopie seines Protokolls, Stand %2$@. Er kann übernehmen, solange %1$@ außer Reichweite ist.";
 "settingsTakeOverSlept" = "%1$@ hat gesagt, dass er in den Ruhezustand geht, und ist außer Reichweite.";
 "settingsTakeOverTaking" = "Wird übernommen...";
-"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each Infinitary command, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
+"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
 "settingsToolActivityOff" = "Off, nothing is kept and the page does not answer.";
 "settingsToolActivityPageConnecting" = "Connecting";
 "settingsToolActivityPageCrew" = "crew";

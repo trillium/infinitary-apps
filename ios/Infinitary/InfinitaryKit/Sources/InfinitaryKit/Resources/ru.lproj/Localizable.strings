@@ -7643,7 +7643,7 @@
 "settingsTakeOverSay" = "Этот компьютер может запускать вашего старпома и хранит копию его журнала, сделанную %2$@. Он может принять роль, пока компьютер %1$@ вне досягаемости.";
 "settingsTakeOverSlept" = "Компьютер %1$@ сообщил, что уходит в сон, и теперь вне досягаемости.";
 "settingsTakeOverTaking" = "Принятие роли…";
-"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each Infinitary command, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
+"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
 "settingsToolActivityOff" = "Off, nothing is kept and the page does not answer.";
 "settingsToolActivityPageConnecting" = "Connecting";
 "settingsToolActivityPageCrew" = "crew";

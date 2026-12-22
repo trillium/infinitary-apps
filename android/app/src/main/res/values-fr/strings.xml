@@ -8979,7 +8979,7 @@
     <string name="settingsTakeOverSay">Cet ordinateur peut faire tourner votre second et garde une copie de sa fiche, datée de %2$s. Il peut prendre le relais tant que %1$s est hors de portée.</string>
     <string name="settingsTakeOverSlept">%1$s a annoncé sa mise en veille et est hors de portée.</string>
     <string name="settingsTakeOverTaking">Prise du relais...</string>
-    <string name="settingsToolActivityIntro">Each tool call your first mate, your crew and connected programs make, and each Infinitary command, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.</string>
+    <string name="settingsToolActivityIntro">Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.</string>
     <string name="settingsToolActivityOff">Off, nothing is kept and the page does not answer.</string>
     <string name="settingsToolActivityPageConnecting">Connecting</string>
     <string name="settingsToolActivityPageCrew">crew</string>

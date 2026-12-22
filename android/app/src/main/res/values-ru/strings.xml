@@ -9244,7 +9244,7 @@
     <string name="settingsTakeOverSay">Этот компьютер может запускать вашего старпома и хранит копию его журнала, сделанную %2$s. Он может принять роль, пока компьютер %1$s вне досягаемости.</string>
     <string name="settingsTakeOverSlept">Компьютер %1$s сообщил, что уходит в сон, и теперь вне досягаемости.</string>
     <string name="settingsTakeOverTaking">Принятие роли…</string>
-    <string name="settingsToolActivityIntro">Each tool call your first mate, your crew and connected programs make, and each Infinitary command, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.</string>
+    <string name="settingsToolActivityIntro">Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.</string>
     <string name="settingsToolActivityOff">Off, nothing is kept and the page does not answer.</string>
     <string name="settingsToolActivityPageConnecting">Connecting</string>
     <string name="settingsToolActivityPageCrew">crew</string>

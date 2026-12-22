@@ -7643,7 +7643,7 @@
 "settingsTakeOverSay" = "這台電腦可以執行你的大副，並保留著大副紀錄的副本，時間為 %2$@。%1$@ 連絡不上時，它可以接手。";
 "settingsTakeOverSlept" = "%1$@ 說它要進入睡眠，現在連絡不上。";
 "settingsTakeOverTaking" = "正在接手...";
-"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each Infinitary command, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
+"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
 "settingsToolActivityOff" = "Off, nothing is kept and the page does not answer.";
 "settingsToolActivityPageConnecting" = "Connecting";
 "settingsToolActivityPageCrew" = "crew";

@@ -7643,7 +7643,7 @@
 "settingsTakeOverSay" = "Este computador pode executar seu imediato e mantém uma cópia do registro dele, de %2$@. Ele pode assumir enquanto %1$@ estiver fora de alcance.";
 "settingsTakeOverSlept" = "%1$@ avisou que ia entrar em repouso e está fora de alcance.";
 "settingsTakeOverTaking" = "Assumindo...";
-"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each Infinitary command, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
+"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
 "settingsToolActivityOff" = "Off, nothing is kept and the page does not answer.";
 "settingsToolActivityPageConnecting" = "Connecting";
 "settingsToolActivityPageCrew" = "crew";

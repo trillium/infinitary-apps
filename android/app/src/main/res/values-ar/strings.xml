@@ -9774,7 +9774,7 @@
     <string name="settingsTakeOverSay">يمكن لهذا الحاسوب تشغيل نائب القبطان، ويحتفظ بنسخة من سجله تعود إلى %2$s. ويمكنه التولي ما دام %1$s خارج المتناول.</string>
     <string name="settingsTakeOverSlept">قال %1$s إنه سيدخل في وضع السكون، وهو خارج المتناول.</string>
     <string name="settingsTakeOverTaking">جارٍ التولي...</string>
-    <string name="settingsToolActivityIntro">Each tool call your first mate, your crew and connected programs make, and each Infinitary command, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.</string>
+    <string name="settingsToolActivityIntro">Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.</string>
     <string name="settingsToolActivityOff">Off, nothing is kept and the page does not answer.</string>
     <string name="settingsToolActivityPageConnecting">Connecting</string>
     <string name="settingsToolActivityPageCrew">crew</string>

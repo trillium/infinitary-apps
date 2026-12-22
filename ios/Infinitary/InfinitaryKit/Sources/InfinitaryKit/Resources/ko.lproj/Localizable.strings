@@ -7645,7 +7645,7 @@
 "settingsTakeOverSay" = "이 컴퓨터는 일등항해사를 실행할 수 있고 일등항해사 기록의 사본(%2$@ 기준)이 있어요. %1$@에 연락이 닿지 않는 동안 이어받을 수 있어요.";
 "settingsTakeOverSlept" = "%1$@이 잠자기에 들어간다고 알린 뒤 연락이 닿지 않아요.";
 "settingsTakeOverTaking" = "이어받는 중...";
-"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each Infinitary command, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
+"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
 "settingsToolActivityOff" = "Off, nothing is kept and the page does not answer.";
 "settingsToolActivityPageConnecting" = "Connecting";
 "settingsToolActivityPageCrew" = "crew";

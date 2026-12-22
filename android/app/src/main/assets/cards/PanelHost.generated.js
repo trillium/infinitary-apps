@@ -236151,11 +236151,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsToolActivityIntro() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Éáçĥ ţööļ çáļļ ýöûŕ ƒîŕšţ ɱáţé, ýöûŕ çŕéŵ áñð çöññéçţéð þŕöĝŕáɱš ɱáķé, áñð éáçĥ Îñƒîñîţáŕý çöɱɱáñð, šĥöŵš öñ á ļîṽé þáĝé ŵîţĥ ŵĥáţ ŕáñ áñð ŵĥáţ çáɱé ƀáçķ, ƒöŕ á šîðéçáŕ ðîšþļáý. Ţĥîš çöɱþûţéŕ áñð ýöûŕ öŵñ ðéṽîçéš öñ ýöûŕ ţáîļñéţ çáñ öþéñ îţ, áñð šéçŕéţš îñ îţ áŕé ĥîððéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éáçĥ ţööļ çáļļ ýöûŕ ƒîŕšţ ɱáţé, ýöûŕ çŕéŵ áñð çöññéçţéð þŕöĝŕáɱš ɱáķé, áñð éáçĥ çöɱɱáñð ŕûñ ţĥŕöûĝĥ Îñƒîñîţáŕý, šĥöŵš öñ á ļîṽé þáĝé ŵîţĥ ŵĥáţ ŕáñ áñð ŵĥáţ çáɱé ƀáçķ, ƒöŕ á šîðéçáŕ ðîšþļáý. Ţĥîš çöɱþûţéŕ áñð ýöûŕ öŵñ ðéṽîçéš öñ ýöûŕ ţáîļñéţ çáñ öþéñ îţ, áñð šéçŕéţš îñ îţ áŕé ĥîððéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Each tool call your first mate, your crew and connected programs make, and each Infinitary command, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.‬`;
+        return `‮Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.‬`;
     }
-    return `Each tool call your first mate, your crew and connected programs make, and each Infinitary command, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.`;
+    return `Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.`;
   }
   function settingsToolActivityOff() {
     switch (currentLanguage()) {

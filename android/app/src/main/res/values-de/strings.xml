@@ -8714,7 +8714,7 @@
     <string name="settingsTakeOverSay">Dieser Computer kann deinen ersten Offizier ausführen und behält eine Kopie seines Protokolls, Stand %2$s. Er kann übernehmen, solange %1$s außer Reichweite ist.</string>
     <string name="settingsTakeOverSlept">%1$s hat gesagt, dass er in den Ruhezustand geht, und ist außer Reichweite.</string>
     <string name="settingsTakeOverTaking">Wird übernommen...</string>
-    <string name="settingsToolActivityIntro">Each tool call your first mate, your crew and connected programs make, and each Infinitary command, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.</string>
+    <string name="settingsToolActivityIntro">Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.</string>
     <string name="settingsToolActivityOff">Off, nothing is kept and the page does not answer.</string>
     <string name="settingsToolActivityPageConnecting">Connecting</string>
     <string name="settingsToolActivityPageCrew">crew</string>

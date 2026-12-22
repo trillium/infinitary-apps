@@ -103,7 +103,6 @@ crewModelNames
 crewmateRoutedByRule
 crewmateWaitsForModelByRule
 crewmateWaitsForUpdateByRule
-cursorlessPanelActionsHeading
 cursorlessPanelCardBoxActions
 cursorlessPanelCardBoxOnly
 cursorlessPanelCardColors
@@ -127,12 +126,7 @@ cursorlessPanelCardSpokenForm
 cursorlessPanelCardSubtitle
 cursorlessPanelCardTitle
 cursorlessPanelCount
-cursorlessPanelFind
-cursorlessPanelFindLabel
-cursorlessPanelHatKeysHeading
-cursorlessPanelNothing
 cursorlessPanelOpenRow
-cursorlessPanelScopesHeading
 devicesFirstMatesLineOwn
 devicesRemoteLineControlling
 devicesRemoteLineLive

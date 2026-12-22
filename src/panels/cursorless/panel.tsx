@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CHEATSHEET_DATA } from "./data.generated";
 import * as m from "./messages.generated";
 import styles from "./panel.css";
-import { filterSections, sectionItems } from "./words";
+import { filterSections, matchingKeys } from "./words";
 
 /**
  * The Cursorless panel (docs/hats.md, "The cheatsheet"): a right-rail panel
@@ -18,6 +18,9 @@ import { filterSections, sectionItems } from "./words";
 /** How many rows each short list shows before the full page takes over. */
 const SHORT = 6;
 
+/** The sections of the data the short lists show; their names are the page's own. */
+const SHORT_SECTIONS = ["actions", "scopes"];
+
 const data = CHEATSHEET_DATA;
 
 export default function CursorlessPanel({ cards, rail }: PanelProps) {
@@ -25,39 +28,21 @@ export default function CursorlessPanel({ cards, rail }: PanelProps) {
 
   useEffect(() => {
     // The panel stands whenever its gate is open, so it always has something to show.
-    rail?.show(true, m.cursorlessPanelNothing());
+    rail?.show(true, m.cursorlessPanelCardNoMatch());
     rail?.summarize([
       { text: m.cursorlessPanelCount({ count: data.working.any + data.working.box }) },
     ]);
   }, [rail]);
 
-  const sections = useMemo(() => {
-    const kept = filterSections(
-      [
-        {
-          id: "actions",
-          name: m.cursorlessPanelActionsHeading(),
-          items: sectionItems(data, "actions"),
-        },
-        {
-          id: "scopes",
-          name: m.cursorlessPanelScopesHeading(),
-          items: sectionItems(data, "scopes"),
-        },
-      ],
-      query,
-    );
-    return kept;
-  }, [query]);
-  const keys = useMemo(
+  const sections = useMemo(
     () =>
-      data.hatModeKeys.filter(
-        (key) =>
-          !query.trim() ||
-          `${key.keys} ${key.action}`.toLowerCase().includes(query.trim().toLowerCase()),
+      filterSections(
+        data.sections.filter((section) => SHORT_SECTIONS.includes(section.id)),
+        query,
       ),
     [query],
   );
+  const keys = useMemo(() => matchingKeys(data.hatModeKeys, query), [query]);
 
   const open = () => {
     void cards
@@ -79,8 +64,8 @@ export default function CursorlessPanel({ cards, rail }: PanelProps) {
         type="search"
         className="fm-cursorless-panel-find"
         value={query}
-        placeholder={m.cursorlessPanelFind()}
-        aria-label={m.cursorlessPanelFindLabel()}
+        placeholder={m.cursorlessPanelCardFind()}
+        aria-label={m.cursorlessPanelCardFindLabel()}
         onChange={(event) => setQuery(event.target.value)}
       />
       {sections.map((section) => (
@@ -104,7 +89,7 @@ export default function CursorlessPanel({ cards, rail }: PanelProps) {
       ))}
       {keys.length > 0 && (
         <section>
-          <h3 className="fm-cursorless-panel-heading">{m.cursorlessPanelHatKeysHeading()}</h3>
+          <h3 className="fm-cursorless-panel-heading">{m.cursorlessPanelCardHatKeys()}</h3>
           <ul className="fm-cursorless-panel-list">
             {keys.map((key) => (
               <li key={key.action}>
@@ -115,7 +100,7 @@ export default function CursorlessPanel({ cards, rail }: PanelProps) {
         </section>
       )}
       {sections.length === 0 && keys.length === 0 && (
-        <p className="fm-cursorless-panel-said">{m.cursorlessPanelNothing()}</p>
+        <p className="fm-cursorless-panel-said">{m.cursorlessPanelCardNoMatch()}</p>
       )}
     </div>
   );

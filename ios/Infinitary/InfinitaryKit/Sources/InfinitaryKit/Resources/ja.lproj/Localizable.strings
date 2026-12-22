@@ -1443,7 +1443,6 @@
 "crewmateWaitsForUpdate" = "%2$@ は設定のどのレベルにもなくなりました。%1$@ を更新するまで、このタスクはそこで別のモデルに移れないため、それまで待ちます";
 "crewmateWaitsForUpdateByRule" = "%2$@ は使用条件のルールで今は使えません。%1$@ を更新するまで、このタスクはそこで別のモデルに移れないため、それまで待ちます";
 "crewmateWorking" = "作業中…";
-"cursorlessPanelActionsHeading" = "Actions";
 "cursorlessPanelCardBoxActions" = "Actions in a message box";
 "cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
 "cursorlessPanelCardColors" = "Colors";
@@ -1466,12 +1465,7 @@
 "cursorlessPanelCardSpokenForm" = "Spoken form";
 "cursorlessPanelCardSubtitle" = "What Cursorless does in Infinitary's window";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
-"cursorlessPanelFind" = "Find a spoken form";
-"cursorlessPanelFindLabel" = "Find a spoken form in the Cursorless cheatsheet";
-"cursorlessPanelHatKeysHeading" = "Hat mode keys";
-"cursorlessPanelNothing" = "Nothing matches";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
-"cursorlessPanelScopesHeading" = "Scopes";
 "devicesAbilityCardControlOff" = "そこで開いた Infinitary に一等航海士が表示されなくなります。作業は引き続き引き受けます。";
 "devicesAbilityCardControlOffTitle" = "%1$@ から一等航海士を操作できないようにしますか？";
 "devicesAbilityCardControlOn" = "そこで開いた Infinitary に、新しいリンクなしで一等航海士とそのカードが再び表示されます。";

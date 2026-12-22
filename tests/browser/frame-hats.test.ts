@@ -218,13 +218,11 @@ test("a read that stood a quiet minute is kept for 30 seconds after a newer read
   const first = await read(host, 1);
   const at = first.findIndex((line) => line.text === "Alpha beta");
   const take = () => act(host, 1, { act: "take", line: at, from: 0, to: 5, word: "Alpha" });
+  const start = Date.now();
   const clock = (ms: number) =>
-    inFrame(() => {
-      const real = Date.now.bind(Date);
-      (window as unknown as { __realNow?: () => number }).__realNow ??= real;
-      const base = (window as unknown as { __realNow: () => number }).__realNow();
-      Date.now = () => base + ms;
-    }, null);
+    inFrame((at) => {
+      Date.now = () => at;
+    }, start + ms);
   await clock(60_000);
   await read(host, 2);
   await clock(80_000);

@@ -1,3 +1,4 @@
+import { ANSWER_DONE_ACTION_ID } from "@shared/cardLeave";
 import type { Card } from "@shared/cards";
 import type { DecisionAnswer, DecisionQuestion } from "@shared/decisions";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -215,7 +216,7 @@ describe("the morning digest", () => {
     expect(s.read).toEqual([answerNote, releaseNote]);
     expect(s.closed).toHaveBeenCalledWith(
       expect.objectContaining({ id: answerNote }),
-      "answer-done",
+      { how: "answer-done", action: ANSWER_DONE_ACTION_ID },
       "host",
       undefined,
     );

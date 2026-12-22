@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "welcome-crew-row-wraps",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "The welcome screen shows every crew-only chip and install link whole",
+      "body": "On the welcome screen, the crew-only chips for Antigravity and OpenCode free models were held to one line. In a small window that line was wider than the screen's middle, so the row lost chips at both edges, crew only broke over two lines and Install Antigravity CLI was cut off. The crew-only chips now wrap with the rest of the row at every window size: crew only stays with the first crew chip, and each install link stays on one line beside its chip. Settings → Intelligence's Add account row wraps the same way.",
+      "picture": {
+        "dark": "welcome-crew-row-wraps-dark.webp",
+        "light": "welcome-crew-row-wraps-light.webp",
+        "alt": "The welcome screen in the smallest window: the Add account chips wrap over four lines, with crew only, Antigravity and Install Antigravity CLI on one line and OpenCode free models with Install OpenCode on the next"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

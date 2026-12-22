@@ -726,7 +726,8 @@ export class AxiChannel {
       ...(appSpecs ? { toolSpecs: appSpecs } : {}),
     };
     answer(
-      // The load wrapper's own claims and receipts are not a command anyone typed.
+      // The load wrapper's requests only hold a place: its program runs in the shell, never
+      // through here, so a load run does not show (docs/tool-activity.md).
       await watchCommand(
         { task: grant.taskId },
         { ...command, quiet: tool === LOAD_COMMAND && loadOperation(command.argv) },

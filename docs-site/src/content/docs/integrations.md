@@ -482,7 +482,7 @@ This computer and your own devices on your tailnet can open it; other devices an
 The newest call shows large, and pressing another in the list of recent calls below it shows that one.
 Keys, tokens and passwords in a call are hidden, but your own words, paths and what came back are shown.
 It is on by default; turn the switch off and nothing is kept and the page stops answering.
-Calls a crewmate makes while it works on another of your computers, and commands you run on a computer that only controls your first mate, do not show yet.
+Calls a crewmate makes while it works on another of your computers, commands you run on a computer that only controls your first mate, and programs run under `infinitary-load-axi run` do not show.
 
 ## Private sites
 

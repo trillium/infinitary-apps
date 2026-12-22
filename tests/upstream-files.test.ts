@@ -27,7 +27,8 @@ import {
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const list = readUpstreamFiles(ROOT);
 const UPSTREAM = "scripts/file-sizes.ts";
-const UPSTREAM_TOO = "src/core/services.ts";
+// Not services.ts: a test naming it joins the boot tests that upstream pins (tests/unit-reach.test.ts).
+const UPSTREAM_TOO = "src/core/orchestrator/cardService.ts";
 const FORK = "scripts/upstream-files.ts";
 const FORK_TOO = "scripts/english-only.ts";
 const ADDED = "scripts/size-check-new-fork-file.ts";

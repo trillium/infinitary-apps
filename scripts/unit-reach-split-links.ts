@@ -148,6 +148,7 @@ export const SPLIT_OWNER_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/tasks/keptTaskRecords.test.ts",
       "src/core/tasks/liveReadAhead.property.test.ts",
       "src/core/tasks/recordConcerns.test.ts",
+      "src/core/tasks/repositoryMove.test.ts",
       "src/core/tasks/roomRetry.test.ts",
       "src/core/tasks/stepWaits.test.ts",
       "src/core/tasks/taskGraph.tagMoment.test.ts",

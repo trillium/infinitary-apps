@@ -733,14 +733,17 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
         };
       };
       for (const [name, edge, start] of [
-        ["crown", "top", 100],
-        ["center", "middle", 100],
-        ["bottom", "bottom", 320],
+        ["crown", "top", 0.5],
+        ["center", "middle", 0.25],
+        ["bottom", "bottom", 0.5],
       ] as const) {
-        // Each command starts with the word in sight and away from where it goes.
+        // Each command starts with the word in sight and away from where it goes. Where the word's
+        // line falls follows Line height for hats and the system's fonts, so the start is measured:
+        // the word's middle at that share of the card body's height.
+        const from = await where();
         await cardScroller(page).evaluate(
-          (el, top) => el.scrollTo({ top, behavior: "instant" }),
-          start,
+          (el, by) => el.scrollBy({ top: by, behavior: "instant" }),
+          from.middle - (from.sight.top + from.sight.height * start),
         );
         await hatsDrawnAgain();
         const hat = await hatOver(page, "jury", frame);

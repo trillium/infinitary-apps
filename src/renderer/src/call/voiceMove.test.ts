@@ -36,6 +36,8 @@ beforeEach(() => {
   show = vi.fn(async () => ({}));
   vi.stubGlobal("window", {
     infinitary: {
+      // A window that keeps no interaction trail, as the bridge gives every window (docs/interaction-trail.md).
+      trail: { kept: false },
       cards: {
         minimize,
         show,

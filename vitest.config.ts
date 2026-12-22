@@ -370,6 +370,7 @@ const isolatedUnit = [
   "src/core/personal/personalExtensions.lostEvent.test.ts",
   "src/core/placed/diskVolumes.test.ts",
   "src/main/ownDisplay.test.ts",
+  "tests/note-place-eval.test.ts",
 ];
 
 // The in-memory cohorts share one group, so one count: a worker per core but

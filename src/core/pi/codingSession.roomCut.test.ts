@@ -158,6 +158,15 @@ async function promptOnce(
   };
 }
 
+/**
+ * How much shorter the first update of a run of 10,000-token updates is. Those runs end where a
+ * message must still fit the window's measure while its reply is trimmed, a band of about 2,800
+ * tokens; the first mate's whole tool set (`firstmateTools`) now holds about 1,000 tokens more
+ * (gather_cards and the app actions the captain's words run), so the first update gives them back
+ * and every later request lands where the runs were laid out to.
+ */
+const FIRST_UPDATE_SHORT = 1_000;
+
 const failures = (events: readonly SessionEvent[]) =>
   events.filter((event) => event.type === "turn_failed");
 const closings = (events: readonly SessionEvent[]) =>
@@ -182,7 +191,7 @@ it("ends a nearly full seat's turn as the context limit when its reply is cut fo
     sent.requests.some(
       (request) => !request.summary && (request.maxOutputTokens ?? 0) < FIRSTMATE_MAX_OUTPUT_TOKENS,
     );
-  let sent = await promptOnce(seat, rows(10_000));
+  let sent = await promptOnce(seat, rows(10_000 - FIRST_UPDATE_SHORT));
   for (let turn = 0; turn < 60 && !trimmed(sent); turn++)
     sent = await promptOnce(seat, rows(10_000));
   const { events, requests } = sent;
@@ -408,7 +417,7 @@ it("answers the message when its request bound cuts the summary written before i
     const fromEvent = seat.events.length;
     const fromRequest = service?.requests.length ?? 0;
     const prompt = seat.session.prompt(
-      `[fm-op] context (not the user)\n${rows(10_000)}\nturn ${turn}`,
+      `[fm-op] context (not the user)\n${rows(turn === 0 ? 10_000 - FIRST_UPDATE_SHORT : 10_000)}\nturn ${turn}`,
     );
     let settled = false;
     void prompt.finally(() => {

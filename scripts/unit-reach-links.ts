@@ -568,9 +568,11 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     readers: ["src/core/core.projects.test.ts"],
   },
   // The thread migrations read cardThreadRows through cardStore and
-  // tests/helpers/cardServiceHarness.ts (three hops).
+  // tests/helpers/cardServiceHarness.ts (three hops), and cardStore itself
+  // through that harness, which more tests than TWO_HOP_IMPORTER_CAP import.
   {
-    owns: (path) => path === "src/core/storage/cardThreadRows.ts",
+    owns: (path) =>
+      path === "src/core/storage/cardThreadRows.ts" || path === "src/core/storage/cardStore.ts",
     readers: ["src/core/storage/cardThreadMigrations.test.ts"],
   },
   // CardStore is a hub over TWO_HOP_IMPORTER_CAP, so its thread and evidence

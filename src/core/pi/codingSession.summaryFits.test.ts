@@ -150,6 +150,13 @@ const summarizedFirst = (sent: Sent) => sent.requests[0]?.summary === true;
 
 /** A day of operational updates, 10,000 tokens each, as the reporter's conversation filled. */
 const STEP = 10_000;
+/**
+ * How much shorter the first update is where the next message must still fit the window's
+ * measure, which leaves a few hundred tokens: the first mate's whole tool set (`firstmateTools`)
+ * now holds about 1,000 tokens more (gather_cards and the app actions the captain's words run), so
+ * the first update gives them back and every later request lands where the updates were laid out to.
+ */
+const FIRST_STEP_SHORT = 1_000;
 
 for (const [point, who] of [
   [500_000, "seat"],
@@ -224,7 +231,7 @@ it("ends the conversation at the next message, with nothing sent, once the summa
     "seat",
     500_000,
   );
-  const prompts: Sent[] = [];
+  const prompts: Sent[] = await grow(fm, 1, STEP - FIRST_STEP_SHORT);
   while (!prompts.some(summarizedFirst) && prompts.length < 60)
     prompts.push(...(await grow(fm, 1, STEP)));
   // That message was answered, and Pi's retry of its summary was never sent.

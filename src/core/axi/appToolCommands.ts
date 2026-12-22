@@ -155,6 +155,32 @@ function takesPlainText(schema: JsonSchema): boolean {
   return (unionMembers(schema) ?? []).some((member) => member.type === "string");
 }
 
+/** Whether a value read as JSON is of a type one of a union's members takes. */
+function fitsAMember(value: unknown, schema: JsonSchema): boolean {
+  return (unionMembers(schema) ?? []).some((member) => {
+    if (Object.hasOwn(member, "const")) return member.const === value;
+    if (Array.isArray(member.enum)) return member.enum.includes(value);
+    switch (member.type) {
+      case "string":
+        return typeof value === "string";
+      case "integer":
+        return Number.isInteger(value);
+      case "number":
+        return typeof value === "number";
+      case "boolean":
+        return typeof value === "boolean";
+      case "null":
+        return value === null;
+      case "array":
+        return Array.isArray(value);
+      case "object":
+        return isRecord(value);
+      default:
+        return true;
+    }
+  });
+}
+
 function literalText(value: unknown): string {
   return typeof value === "string" ? value : JSON.stringify(value);
 }
@@ -935,6 +961,9 @@ export function parseAppToolParams(
         if (!takesPlainText(field.schema)) invalid(`Invalid JSON for ${field.flag}`, help);
         parsed = jsonText;
       }
+      // Text that reads as JSON of a type the field does not take, such as `false` for an
+      // integer-or-text field, stays the text it was written as.
+      if (takesPlainText(field.schema) && !fitsAMember(parsed, field.schema)) parsed = jsonText;
       params[field.name] = parsed;
     } else if (hasFile && field.fileFlag) {
       const path = String(args.flags[field.fileFlag]);

@@ -2,7 +2,8 @@ import type { ActionName, HandoverOffer } from "@shared/actions";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { CoreInvokeChannel } from "@shared/ipc";
 import type { LogLinksView } from "@shared/logLinks";
-import { runComingSoonProviders } from "@shared/providers";
+import { UNMANAGED } from "@shared/managedPolicy";
+import { runComingSoonProviders, setComingSoonProviders } from "@shared/providers";
 import type { WordsPassed } from "@shared/wordsAuthority";
 import { describe, expect, it } from "vitest";
 import type { CoreDispatch } from "../dispatcher";
@@ -34,6 +35,8 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
       args,
       actorWords: (actor as { words?: WordsPassed } | undefined)?.words,
     });
+    // A computer's own acts read the home's policy first (`handoverOffer`): no policy here.
+    if (channel === "inf:policy:get") return UNMANAGED;
     if (channel === "inf:integrations:list")
       return { integrations: [{ id: "github", secrets: [{ name: "token" }] }, { id: "slack" }] };
     if (channel === "inf:log-links:list")
@@ -243,13 +246,18 @@ describe("app_change on the captain's words", () => {
       from: "turn",
     });
     expect(unknownAccount).toContain("is not one of the captain's accounts");
+    // The build turns no provider off, so the off state names the one it turns off.
+    setComingSoonProviders([ANTIGRAVITY_PROVIDER_ID]);
     runComingSoonProviders(false);
     const comingSoon = await run({
       action: "account-sign-in",
       value: { provider: ANTIGRAVITY_PROVIDER_ID },
       evidence: "sign in to Antigravity",
       from: "turn",
-    }).finally(() => runComingSoonProviders(true));
+    }).finally(() => {
+      runComingSoonProviders(true);
+      setComingSoonProviders([]);
+    });
     expect(comingSoon).toContain("not a provider the app offers");
     expect(arrived).toHaveLength(1);
   });

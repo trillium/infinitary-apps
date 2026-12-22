@@ -176,6 +176,8 @@ export function stubCallStage(): void {
   });
   const page = Object.assign(new EventTarget(), {
     infinitary: {
+      // A window that keeps no interaction trail, as the bridge gives every window (docs/interaction-trail.md).
+      trail: { kept: false },
       keyboard: { onTaken: () => () => {} },
       voice: {
         onCall: (listener: (live: CallLive) => void) => {

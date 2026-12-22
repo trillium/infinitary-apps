@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "claude-setup-token-descriptor-only",
+      "reason": "A program or pool Claude setup token now reaches the client on descriptor 3 like an account's token file, so crew shells never inherit CLAUDE_CODE_OAUTH_TOKEN; no screen changes."
+    }
+  ]
+}

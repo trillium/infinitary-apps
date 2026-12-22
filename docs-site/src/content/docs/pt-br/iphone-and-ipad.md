@@ -35,7 +35,7 @@ source:
   "#shortcuts-and-siri":
     "433e58fd1774c87e"
   "#settings-on-the-phone":
-    "554e13f8183ecd46"
+    "ff2edcb36129747d"
   "#when-your-computer-is-out-of-reach":
     "1d0d31fff0d1c4de"
   "#tailscale-in-this-app":
@@ -243,7 +243,7 @@ Nenhuma ação responde a um cartão ou muda seu trabalho.
 ## Ajustes no celular {#settings-on-the-phone}
 
 Os Ajustes do celular têm dois lados, escolhidos no topo.
-**Imediato** reúne os ajustes do seu computador: a linha dele, depois **Projetos**, **Inteligência**, **Manuais**, **Uso**, **Automação** e **Integrações**, com as mesmas palavras do seu computador.
+**Imediato** reúne os ajustes do seu computador: a linha dele, depois **Teclado**, **Projetos**, **Inteligência**, **Manuais**, **Uso**, **Automação** e **Integrações**, com as mesmas palavras do seu computador.
 A página do seu computador também diz o que este celular pode fazer lá, mostra o Infinitary naquele computador e traz **Tailscale neste app**.
 **Este celular** (**Este iPad** em um iPad) reúne os do próprio aparelho: **Notificações**, **Aparência**, **Aprovações de Segredos** e **Sobre**, com a versão do app e nossa política de privacidade.
 Depois que seu telefone entra em um computador, as palavras do próprio telefone chamam esse computador pelo nome, como em "Studio Mac mini está fora de alcance", em vez de dizer "seu computador".

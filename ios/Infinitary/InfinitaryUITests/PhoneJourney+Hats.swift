@@ -20,8 +20,12 @@ extension PhoneJourney {
         try await launchJoined()
         XCTAssertTrue(hatsProbe.waitForPresence(timeout: 10), app.debugDescription)
 
-        // Hats on start: the row is on and Show hats at start too, so the words in frame wear hats at once.
-        let opened = try waitForHats("hats over the opened app") { $0.on && $0.showing && !$0.hats.isEmpty }
+        // Hats on start: the row is on and Show hats at start too, so the words in frame wear hats at once. The card's page
+        // draws its body after the first reading and moves the card's choice down, so the picture waits for the hats
+        // placed over the body's words (tests/helpers/phoneHome.ts), which sit over the choice where it now is.
+        let opened = try waitForHats("hats over the opened app and its card's body") { reading in
+            reading.on && reading.showing && reading.hats.contains { $0.word == "disposable" }
+        }
         let height = app.windows.firstMatch.frame.height
         XCTAssertTrue(opened.hats.allSatisfy { (0...Int(height)).contains($0.y) }, "Every hat sits over a word in frame")
         // Reading takes some icons for characters, the Tasks tab's list for "0-" and the pager's chevrons for "<" and ">".

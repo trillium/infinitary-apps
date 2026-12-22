@@ -60,7 +60,7 @@ import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
 /**
  * The 30 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
- * (`ConnectorHost.dispatch`), marked From the service. 27 are each in one of
+ * (`ConnectorHost.dispatch`), marked From the service. 28 are each in one of
  * seven abilities the captain ticked on the connect card, and two are an
  * admin's, served on the `connector` consent alone.
  */

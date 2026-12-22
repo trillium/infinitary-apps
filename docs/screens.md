@@ -65,7 +65,7 @@ The first mate's own computer changes its own Size; another computer that contro
 A window not connected, or from before window asks, changes nothing and the tool says so in the window asks' words.
 A phone or tablet is refused, since its words follow its own Text Size with no zoom of Infinitary's (`docs/ios.md`, "Text size"), and so is a computer that only runs work, an unknown name and one name that fits two computers; the refusals of a computer that only runs work and of an unknown name list the computers that show a window.
 
-Settings, Integrations, Connected services shows Let programs zoom your windows (`ConnectorZoomRow.tsx`), on until the person turns it off; while it is off, every `zoom` call is refused in words naming it and nothing is read or asked.
+Settings, Integrations, Connected services shows Let programs zoom your windows (`ConnectorSwitchRow.tsx`), on until the person turns it off; while it is off, every `zoom` call is refused in words naming it and nothing is read or asked.
 `window_run` of the size keys' commands, `size.larger`, `size.smaller` and `size.reset` (`WINDOW_SIZE_COMMANDS`, `src/shared/windowRun.ts`), is refused in the same words while it is off, so the switch stops every program's zoom.
 The switch is the home's: `inf:connector:zoom:get` and `inf:connector:zoom:set` read and set it, and `ConnectorStore` keeps it in `connector/connector.json` as `zoomOff: true` only while it is off, so an older build that drops the field leaves it on (`docs/saved-data-compatibility.md`, "A connected program's zoom switch").
 Words typed to the first mate can turn it (`connector-zoom` in `wordsSettingsActions.ts`), but never words that came through a connected program (`WORDS_ABOUT_PROGRAMS`), and a panel cannot.

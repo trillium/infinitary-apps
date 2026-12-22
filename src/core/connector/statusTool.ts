@@ -1,4 +1,4 @@
-import type { ObserveSessionDetail, ObserveTurn } from "@shared/observe";
+import { FIRSTMATE_SESSION_ID, type ObserveSessionDetail, type ObserveTurn } from "@shared/observe";
 import { z } from "zod";
 import { OBSERVE_DISABLED_MESSAGE } from "../observe/gate";
 import type { ConnectorHost } from "./connectorTools";
@@ -73,7 +73,9 @@ export function statusOf(detail: ObserveSessionDetail): FirstMateStatus {
       ? {
           at: iso(failed.at),
           text: failed.text,
-          since: turns.slice(errorAt + 1).some((turn) => turn.kind === "assistant")
+          since: turns
+            .slice(errorAt + 1)
+            .some((turn) => turn.kind === "assistant" || turn.kind === "tool")
             ? SINCE_LATER
             : SINCE_NEWEST,
         }
@@ -92,7 +94,9 @@ export function statusTool(host: Pick<ConnectorHost, "dispatch">, on: () => bool
       if (!on()) throw new Error(STATUS_WORDS.off);
       let detail: ObserveSessionDetail;
       try {
-        detail = (await host.dispatch("inf:observe:detail", ["firstmate"])) as ObserveSessionDetail;
+        detail = (await host.dispatch("inf:observe:detail", [
+          FIRSTMATE_SESSION_ID,
+        ])) as ObserveSessionDetail;
       } catch (error) {
         // Only the build's own refusal is Observe being off; any other failure is told as it is.
         if (error instanceof Error && error.message === OBSERVE_DISABLED_MESSAGE)

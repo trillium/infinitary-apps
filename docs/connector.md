@@ -72,7 +72,7 @@ A service keeps 32 chat channels; opening one more drops the one read least rece
 `context_tokens` is the input, cache read and cache write counts of the newest model request in the first mate's record, which is how large its conversation is now; a field the record does not hold answers null.
 `last_error` is the newest error in the record with its time and whether later turns went on, so a program can tell a past failure from the one the first mate is in now.
 The tool is read-only: it dispatches only `inf:observe:detail` of the first mate, so it shows what Settings, Observe shows, with the same redaction, and in a build with Observe off it says so in words.
-Settings, Integrations, Connected services shows Let programs read the first mate's status (`ConnectorStatusRow.tsx`), on until the person turns it off; while it is off every call is refused in words naming it and nothing is read.
+Settings, Integrations, Connected services shows Let programs read the first mate's status (`ConnectorSwitchRow.tsx`), on until the person turns it off; while it is off every call is refused in words naming it and nothing is read.
 `inf:connector:status:get` and `inf:connector:status:set` read and set it, `ConnectorStore` keeps it in `connector/connector.json` as `statusOff: true` only while it is off (`docs/saved-data-compatibility.md`, "A connected program's status switch"), words typed to the first mate can turn it (`connector-status`) but never words that came through a connected program, and a panel cannot.
 A home from before the switch refuses both requests, and the row stays hidden there (`src/shared/contract-changes/connector-status.md`).
 

@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main 7fdd090c2)
 - Commits: `8d9d5f073`
 - Upstream change: none
-- Present in the tree: `src/core/connector/zoomTool.ts` `src/renderer/src/settings/ConnectorZoomRow.tsx` `src/shared/connectorZoom.ts` `docs/screens.md`
+- Present in the tree: `src/core/connector/zoomTool.ts` `src/renderer/src/settings/ConnectorSwitchRow.tsx` `src/shared/connectorSwitch.ts` `docs/screens.md`
 
 ## What
 
@@ -15,7 +15,7 @@ The captain asked to tell an agent that the text needs to be bigger, and have th
 
 ## Where it lives
 
-src/core/connector/zoomTool.ts, src/core/connector/connectorTools.ts, src/shared/windowRun.ts (`WINDOW_SIZE_COMMANDS`), src/core/connector/store.ts, src/core/connector/homeConnector.ts, src/core/axi/commandDoor.ts (`bindConnector`), src/shared/preferences.ts (`steppedSize`), src/shared/channels/signIns.ts (`inf:connector:zoom:get` and `:set`), src/shared/contract-changes/connector-zoom.md, src/renderer/src/settings/ConnectorZoomRow.tsx, src/shared/wordsSettingsActions.ts (`connector-zoom`), src/core/connector/connectorZoom.test.ts, src/core/connector/homeConnector.test.ts, tests/e2e/connector-zoom.spec.ts, docs/screens.md ("Zoom"), docs/connector.md, docs/saved-data-compatibility.md ("A connected program's zoom switch")
+src/core/connector/zoomTool.ts, src/core/connector/connectorTools.ts, src/shared/windowRun.ts (`WINDOW_SIZE_COMMANDS`), src/core/connector/store.ts, src/core/connector/homeConnector.ts, src/core/axi/commandDoor.ts (`bindConnector`), src/shared/preferences.ts (`steppedSize`), src/shared/channels/signIns.ts (`inf:connector:zoom:get` and `:set`), src/shared/contract-changes/connector-zoom.md, src/renderer/src/settings/ConnectorSwitchRow.tsx, src/shared/wordsSettingsActions.ts (`connector-zoom`), src/core/connector/connectorZoom.test.ts, src/core/connector/homeConnector.test.ts, tests/e2e/connector-zoom.spec.ts, docs/screens.md ("Zoom"), docs/connector.md, docs/saved-data-compatibility.md ("A connected program's zoom switch")
 
 ## Checked against upstream
 

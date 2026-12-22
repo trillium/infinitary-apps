@@ -1,9 +1,9 @@
 # A connected program reads the first mate's status in one call
 
 - Status: kept (compared with upstream main a5f3b9c006)
-- Commits: this change, named in the entry once it lands
+- Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
-- Present in the tree: `src/core/connector/statusTool.ts` `src/renderer/src/settings/ConnectorStatusRow.tsx` `src/shared/connectorStatus.ts` `docs/connector.md`
+- Present in the tree: `src/core/connector/statusTool.ts` `src/renderer/src/settings/ConnectorSwitchRow.tsx` `src/shared/connectorSwitch.ts` `docs/connector.md`
 
 ## What
 
@@ -11,11 +11,11 @@ A connected service with the read ability gets a `first_mate_status` tool: no ar
 
 ## Why
 
-The MCP usage review found Claude Duet opening the first mate's database and logs through a shell 52 times in a week, and a claude.ai agent grepping logs for 19 s to learn why a reply failed (brain-cvle2). The captain asked for it to be built.
+Connected programs were opening the first mate's database and logs through a shell to learn its state and why a reply failed. One read-only call answers that, behind a switch that is on by default.
 
 ## Where it lives
 
-src/core/connector/statusTool.ts, src/core/connector/connectorTools.ts, src/core/connector/store.ts, src/core/dispatcher/connectorHandlers.ts, src/shared/connectorStatus.ts, src/shared/channels/signIns.ts (`inf:connector:status:get` and `:set`), src/shared/contract-changes/connector-status.md, src/renderer/src/settings/ConnectorStatusRow.tsx, src/shared/wordsSettingsActions.ts (`connector-status`), src/core/connector/connectorStatus.test.ts, docs/connector.md ("The first mate's status"), docs/saved-data-compatibility.md ("A connected program's status switch")
+src/core/connector/statusTool.ts, src/core/connector/connectorTools.ts, src/core/connector/store.ts, src/core/dispatcher/connectorHandlers.ts, src/shared/connectorSwitch.ts, src/shared/channels/signIns.ts (`inf:connector:status:get` and `:set`), src/shared/contract-changes/connector-status.md, src/renderer/src/settings/ConnectorSwitchRow.tsx, src/shared/wordsSettingsActions.ts (`connector-status`), src/core/connector/connectorStatus.test.ts, docs/connector.md ("The first mate's status"), docs/saved-data-compatibility.md ("A connected program's status switch")
 
 ## Checked against upstream
 

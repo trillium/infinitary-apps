@@ -72,7 +72,7 @@ src/main/personWord.integration.test.ts (`NODE_SOURCE`), tests/helpers/sourceImp
 
 tests/release-notes.test.ts (`Fixture.git`'s environment), release-notes/changes/release-notes-test-bare-add-guard.json
 
-scripts/phone-simulator-cap.ts, scripts/test-phone.ts (the `simulators` default), tests/phone-simulator-cap.test.ts, docs/ios.md, release-notes/changes/phone-simulator-cap-from-runner.json
+scripts/phone-simulator-cap.ts, scripts/test-phone.ts (the `simulators` default), scripts/affected-phone.ts (INPUTS), tests/phone-simulator-cap.test.ts, docs/ios.md, release-notes/changes/phone-simulator-cap-from-runner.json
 
 ## Checked against upstream
 

@@ -211,6 +211,22 @@ A crewmate runs inside the app being replaced, so the script refuses its plain `
 Every task's declared heavy runs are load runs in the running bundle, so that job is refused while any of them runs unless `--wait-idle` gives them long enough to end; a switch within `--min-gap` of the last one, or inside the hold unless `--wait-hold` leaves the wait to the job, is refused at once, before any job starts.
 Replacing the running app on a Mac still follows the captain's direction for that Mac; this script is the only procedure it permits.
 
+## A fork build's release
+
+Each fork build that becomes a Mac's running build has a release on the fork's own GitHub repository, so its number can be looked up there.
+The release number is the build's full version (docs/alpha.md, "Fork versions"): the tag is `v` and that version (`v0.8.20+20261221.2350`), at the commit the bundle's `self-map.json` names, and the notes list what the build adds to upstream.
+
+```
+node scripts/fork-release.mjs <bundle.app>
+```
+
+prints the body of GitHub's create-release request, read from the bundle itself; send it to the fork's `POST /repos/{owner}/{repo}/releases`, for example by piping it to `gh api repos/{owner}/{repo}/releases --input -`.
+It reads the version from the packaged `package.json`, as the app does, and refuses a bundle that is not a fork build by the release gate's rules (`scripts/verify-fork-release.mjs`), printing each reason and no request.
+The crewmate whose switch made the build a Mac's running build sends it once `result.json` reads switched.
+Every Mac that builds one version builds it from the same commit ("Upgrading the whole fleet"), so a version gets one release, and GitHub refuses a second request for a tag that exists.
+GitHub also refuses a commit the fork's repository does not hold, such as a hotfix commit that was never pushed: push it first.
+The release carries no download, since a fork build is signed by the Mac that builds it.
+
 ## The hotfix lane
 
 A reviewed fix for a live outage reaches the affected Mac in about 45 minutes by building the running bundle's own commit plus the fix, not fork main.

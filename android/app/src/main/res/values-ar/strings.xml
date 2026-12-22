@@ -4389,6 +4389,7 @@
     <string name="panelChangeCrewSlotsReset">إعادة ضبط نماذج الطاقم</string>
     <string name="panelChangeCrewSpeed">سرعة الطاقم</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators and hat stability</string>
     <string name="panelChangeCustomConnectionFile">ملف الاتصالات</string>
     <string name="panelChangeDecisionModel">نموذج القرارات</string>
     <string name="panelChangeDecisionUseOff">إيقاف أحد استخدامات نموذج القرارات</string>

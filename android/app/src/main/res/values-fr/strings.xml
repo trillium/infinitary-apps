@@ -4005,6 +4005,7 @@
     <string name="panelChangeCrewSlotsReset">Réinitialiser les modèles de l’équipage</string>
     <string name="panelChangeCrewSpeed">La vitesse de l’équipage</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators and hat stability</string>
     <string name="panelChangeCustomConnectionFile">Le fichier de connexions</string>
     <string name="panelChangeDecisionModel">Le modèle de décision</string>
     <string name="panelChangeDecisionUseOff">Désactiver un usage du modèle de décision</string>

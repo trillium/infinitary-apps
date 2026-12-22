@@ -3358,6 +3358,7 @@
 "panelChangeCrewSlotsReset" = "إعادة ضبط نماذج الطاقم";
 "panelChangeCrewSpeed" = "سرعة الطاقم";
 "panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
+"panelChangeCursorlessEngine" = "Cursorless word separators and hat stability";
 "panelChangeCustomConnectionFile" = "ملف الاتصالات";
 "panelChangeDecisionModel" = "نموذج القرارات";
 "panelChangeDecisionUseOff" = "إيقاف أحد استخدامات نموذج القرارات";

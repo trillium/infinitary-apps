@@ -3749,6 +3749,7 @@
     <string name="panelChangeCrewSlotsReset">Đặt lại các mô hình của thủy thủ đoàn</string>
     <string name="panelChangeCrewSpeed">Tốc độ của thủy thủ đoàn</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators and hat stability</string>
     <string name="panelChangeCustomConnectionFile">Tệp kết nối</string>
     <string name="panelChangeDecisionModel">Mô hình quyết định</string>
     <string name="panelChangeDecisionUseOff">Tắt một công dụng của mô hình quyết định</string>

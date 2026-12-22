@@ -3358,6 +3358,7 @@
 "panelChangeCrewSlotsReset" = "重置船员的模型";
 "panelChangeCrewSpeed" = "船员的速度";
 "panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
+"panelChangeCursorlessEngine" = "Cursorless word separators and hat stability";
 "panelChangeCustomConnectionFile" = "连接文件";
 "panelChangeDecisionModel" = "决策模型";
 "panelChangeDecisionUseOff" = "关闭决策模型的一项用途";

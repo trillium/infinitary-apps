@@ -258,6 +258,7 @@ panelChangeBuildContents
 panelChangeChoiceLeavesAtOnce
 panelChangeCrewSimpleOnly
 panelChangeCursorlessCardCursor
+panelChangeCursorlessEngine
 panelChangeHats
 panelChangeHatsLineHeight
 panelChangeModelUseWhen

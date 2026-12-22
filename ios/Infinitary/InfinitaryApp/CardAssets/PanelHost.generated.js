@@ -109954,6 +109954,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cursorless uses the card cursor`;
   }
+  function panelChangeCursorlessEngine() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ŵöŕð šéþáŕáţöŕš áñð ĥáţ šţáƀîļîţý ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless word separators and hat stability‬`;
+    }
+    return `Cursorless word separators and hat stability`;
+  }
   function panelChangeCustomConnectionFile() {
     switch (currentLanguage()) {
       case "ar":
@@ -284353,6 +284362,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeCrewSlotsReset,
     panelChangeCrewSpeed,
     panelChangeCursorlessCardCursor,
+    panelChangeCursorlessEngine,
     panelChangeCustomConnectionFile,
     panelChangeDecisionModel,
     panelChangeDecisionUseOff,
@@ -292116,6 +292126,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeCrewSlotsReset": [],
     "panelChangeCrewSpeed": [],
     "panelChangeCursorlessCardCursor": [],
+    "panelChangeCursorlessEngine": [],
     "panelChangeCustomConnectionFile": [],
     "panelChangeDecisionModel": [],
     "panelChangeDecisionUseOff": [],

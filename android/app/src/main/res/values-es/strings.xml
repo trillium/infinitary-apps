@@ -4005,6 +4005,7 @@
     <string name="panelChangeCrewSlotsReset">Restablecer los modelos de la tripulación</string>
     <string name="panelChangeCrewSpeed">La velocidad de la tripulación</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators and hat stability</string>
     <string name="panelChangeCustomConnectionFile">El archivo de conexiones</string>
     <string name="panelChangeDecisionModel">El modelo de decisiones</string>
     <string name="panelChangeDecisionUseOff">Desactivar un uso del modelo de decisiones</string>

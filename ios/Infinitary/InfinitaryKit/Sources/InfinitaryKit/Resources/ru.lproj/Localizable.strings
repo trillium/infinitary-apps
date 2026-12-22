@@ -3358,6 +3358,7 @@
 "panelChangeCrewSlotsReset" = "Сбросить модели экипажа";
 "panelChangeCrewSpeed" = "Скорость экипажа";
 "panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
+"panelChangeCursorlessEngine" = "Cursorless word separators and hat stability";
 "panelChangeCustomConnectionFile" = "Файл подключений";
 "panelChangeDecisionModel" = "Модель решений";
 "panelChangeDecisionUseOff" = "Выключить одно из применений модели решений";

@@ -3358,6 +3358,7 @@
 "panelChangeCrewSlotsReset" = "크루 모델 초기화";
 "panelChangeCrewSpeed" = "크루의 속도";
 "panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
+"panelChangeCursorlessEngine" = "Cursorless word separators and hat stability";
 "panelChangeCustomConnectionFile" = "연결 파일";
 "panelChangeDecisionModel" = "판단 모델";
 "panelChangeDecisionUseOff" = "판단 모델의 용도 하나 끄기";

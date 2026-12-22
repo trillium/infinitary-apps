@@ -3358,6 +3358,7 @@
 "panelChangeCrewSlotsReset" = "クルーのモデルをリセット";
 "panelChangeCrewSpeed" = "クルーの速度";
 "panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
+"panelChangeCursorlessEngine" = "Cursorless word separators and hat stability";
 "panelChangeCustomConnectionFile" = "接続ファイル";
 "panelChangeDecisionModel" = "判断モデル";
 "panelChangeDecisionUseOff" = "判断モデルの用途を一つオフにする";

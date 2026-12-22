@@ -3358,6 +3358,7 @@
 "panelChangeCrewSlotsReset" = "Đặt lại các mô hình của thủy thủ đoàn";
 "panelChangeCrewSpeed" = "Tốc độ của thủy thủ đoàn";
 "panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
+"panelChangeCursorlessEngine" = "Cursorless word separators and hat stability";
 "panelChangeCustomConnectionFile" = "Tệp kết nối";
 "panelChangeDecisionModel" = "Mô hình quyết định";
 "panelChangeDecisionUseOff" = "Tắt một công dụng của mô hình quyết định";

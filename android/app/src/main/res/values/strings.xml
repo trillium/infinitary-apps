@@ -3877,6 +3877,7 @@
     <string name="panelChangeCrewSlotsReset">Reset the crew\'s models</string>
     <string name="panelChangeCrewSpeed">The crew\'s speed</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators and hat stability</string>
     <string name="panelChangeCustomConnectionFile">The connection file</string>
     <string name="panelChangeDecisionModel">The decision model</string>
     <string name="panelChangeDecisionUseOff">Turn off one use of the decision model</string>

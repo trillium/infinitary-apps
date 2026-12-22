@@ -3749,6 +3749,7 @@
     <string name="panelChangeCrewSlotsReset">크루 모델 초기화</string>
     <string name="panelChangeCrewSpeed">크루의 속도</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators and hat stability</string>
     <string name="panelChangeCustomConnectionFile">연결 파일</string>
     <string name="panelChangeDecisionModel">판단 모델</string>
     <string name="panelChangeDecisionUseOff">판단 모델의 용도 하나 끄기</string>

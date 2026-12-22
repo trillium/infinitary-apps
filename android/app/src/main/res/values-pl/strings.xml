@@ -4131,6 +4131,7 @@
     <string name="panelChangeCrewSlotsReset">Zresetowanie modeli załogi</string>
     <string name="panelChangeCrewSpeed">Szybkość załogi</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators and hat stability</string>
     <string name="panelChangeCustomConnectionFile">Plik połączeń</string>
     <string name="panelChangeDecisionModel">Model decyzji</string>
     <string name="panelChangeDecisionUseOff">Wyłączenie jednego zastosowania modelu decyzji</string>

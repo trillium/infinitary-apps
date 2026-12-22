@@ -4133,6 +4133,7 @@
     <string name="panelChangeCrewSlotsReset">Сбросить модели экипажа</string>
     <string name="panelChangeCrewSpeed">Скорость экипажа</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators and hat stability</string>
     <string name="panelChangeCustomConnectionFile">Файл подключений</string>
     <string name="panelChangeDecisionModel">Модель решений</string>
     <string name="panelChangeDecisionUseOff">Выключить одно из применений модели решений</string>

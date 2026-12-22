@@ -3358,6 +3358,7 @@
 "panelChangeCrewSlotsReset" = "Réinitialiser les modèles de l’équipage";
 "panelChangeCrewSpeed" = "La vitesse de l’équipage";
 "panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
+"panelChangeCursorlessEngine" = "Cursorless word separators and hat stability";
 "panelChangeCustomConnectionFile" = "Le fichier de connexions";
 "panelChangeDecisionModel" = "Le modèle de décision";
 "panelChangeDecisionUseOff" = "Désactiver un usage du modèle de décision";

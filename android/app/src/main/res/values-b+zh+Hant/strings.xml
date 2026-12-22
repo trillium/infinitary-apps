@@ -3749,6 +3749,7 @@
     <string name="panelChangeCrewSlotsReset">重設船員的模型</string>
     <string name="panelChangeCrewSpeed">船員的速度</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators and hat stability</string>
     <string name="panelChangeCustomConnectionFile">連線檔案</string>
     <string name="panelChangeDecisionModel">決策模型</string>
     <string name="panelChangeDecisionUseOff">關閉決策模型的一項用途</string>

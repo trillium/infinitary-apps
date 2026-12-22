@@ -6,8 +6,9 @@
 // Secrets and the Claude credential under `teamid:<team>` instead of the
 // launcher's cdhash. Without one it signs with the local certificate as
 // before, so a Mac that has not installed the certificate still builds.
-// Once installed there is no fallback: a missing identity fails the build
-// rather than quietly signing with a certificate that gets re-asked.
+// Once installed there is no fallback: an identity missing from the keychain
+// is imported again from its bundle, and the build fails when the bundle is
+// gone too, rather than quietly signing with a certificate that gets re-asked.
 
 import { LOCAL_SIGNING_IDENTIFIER, ensureLocalSigningIdentity, readDesignatedRequirement } from "./local-codesign.mjs";
 import {

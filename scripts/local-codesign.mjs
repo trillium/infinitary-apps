@@ -535,7 +535,7 @@ export function withLocalKeychainOnSearchList(sign, { log = () => {} } = {}) {
   return result;
 }
 
-export function unlockKeychain(paths) {
+function unlockKeychain(paths) {
   const secret = readFileSync(paths.secret, "utf8").trim();
   // Never `-u`. On this Mac that flag means "prompt for the password via GUI".
   const args = ["unlock-keychain", "-p", secret, paths.keychain];

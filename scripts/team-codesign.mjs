@@ -129,7 +129,7 @@ export function createRequest({ log = () => {} } = {}) {
  * Put Apple's certificate in the dedicated signing keychain with the key made
  * by `createRequest`, refusing one that is not the team's, not Apple's, or not
  * for that key. The key is kept only in the keychain and the PKCS#12 bundle
- * under the keychain's own secret.
+ * under the bundle's own secret.
  */
 export function installCertificate(certificatePath, { log = () => {}, teamId = FORK_TEAM_ID } = {}) {
   const paths = teamCodesignPaths();
@@ -159,8 +159,8 @@ export function installCertificate(certificatePath, { log = () => {}, teamId = F
     .replaceAll(":", "")
     .toLowerCase();
 
-  // The signing keychain and its stored secret already exist after this call;
-  // it opens that file and nothing else.
+  // Makes sure the signing keychain exists and opens with its stored secret;
+  // the import below goes into that one file.
   const local = ensureLocalSigningIdentity({ log });
   const teamSecret = teamBundleSecret(paths);
   writeFileSync(paths.certificate, pem, { mode: 0o600 });
@@ -169,13 +169,18 @@ export function installCertificate(certificatePath, { log = () => {}, teamId = F
     "-out", paths.bundle, "-passout", `file:${paths.secret}`,
   ]);
   chmodSync(paths.bundle, 0o600);
-  importBundle(paths, local.paths, teamSecret);
+  // A retry after a refused chain check finds the identity already there, and
+  // `security import` refuses an item it holds.
+  if (!identityIsListed(local.paths.keychain, sha1)) {
+    importBundle(paths, local.paths, teamSecret);
+  }
   // codesign needs a chain up to Apple's root; a certificate whose Apple
   // intermediate is missing imports cleanly and fails at the first build.
   if (!identityIsValidForSigning(local.paths.keychain, sha1)) {
     throw new Error(
-      `${name} is not valid for code signing in ${local.paths.keychain}: ` +
-        "Apple's intermediate certificate (Worldwide Developer Relations) may be missing on this Mac",
+      `${name} is not valid for code signing in ${local.paths.keychain}: Apple's intermediate ` +
+        "certificate may be missing on this Mac (Worldwide Developer Relations for a development " +
+        "certificate, Developer ID Certification Authority for a Developer ID one). Install it, then run install again.",
     );
   }
   writeFileSync(paths.identity, `${JSON.stringify({ name, sha1, teamId }, null, 2)}\n`);
@@ -205,6 +210,11 @@ function importBundle(paths, localPaths, teamSecret) {
   ]);
 }
 
+/** True when the keychain holds an identity with this SHA-1, valid or not. */
+function identityIsListed(keychain, sha1) {
+  return run(securityBin(), ["find-identity", keychain]).toUpperCase().includes(sha1.toUpperCase());
+}
+
 /** True when `sha1` is listed by `find-identity -v -p codesigning`, which hides identities with no valid chain. */
 function identityIsValidForSigning(keychain, sha1) {
   return run(securityBin(), ["find-identity", "-v", "-p", "codesigning", keychain])
@@ -218,8 +228,7 @@ function identityIsValidForSigning(keychain, sha1) {
  * when the bundle is gone too, which needs a new certificate.
  */
 export function ensureTeamIdentityInKeychain(identity, localPaths, { log = () => {} } = {}) {
-  const listed = run(securityBin(), ["find-identity", localPaths.keychain]);
-  if (listed.toUpperCase().includes(identity.sha1.toUpperCase())) {
+  if (identityIsListed(localPaths.keychain, identity.sha1)) {
     return;
   }
   const paths = teamCodesignPaths(localPaths.dir);

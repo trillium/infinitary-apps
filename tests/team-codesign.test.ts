@@ -1,5 +1,14 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -251,7 +260,7 @@ describe.skipIf(!onMacOS)("installing the team certificate", () => {
     expect(existsSync(join(m.dir, "team-identity.json"))).toBe(false);
   });
 
-  it("takes a renewal beside the installed certificate and signs by the new hash", () => {
+  it("takes a renewal beside the installed certificate and records the new hash", () => {
     const m = material();
     requestedKey(m);
     const first = issue(m.dir, TEAM, undefined, "first");
@@ -267,19 +276,72 @@ describe.skipIf(!onMacOS)("installing the team certificate", () => {
   });
 });
 
+describe.skipIf(!onMacOS)("retrying an install", () => {
+  it("does not import the identity a second time after a refused chain check", () => {
+    const m = material();
+    requestedKey(m);
+    const cer = issue(m.dir, TEAM);
+    expect(m.node(teamScript, ["install", cer]).status, "the chain check refuses").not.toBe(0);
+    // The refused attempt left the identity in the keychain; the Mac now has the intermediate.
+    const retry = m.node(teamScript, ["install", cer], {
+      INFINITARY_FAKE_TEAM_SHA1: sha1Of(cer),
+      INFINITARY_FAKE_TEAM_IMPORTED: "1",
+    });
+    expect(retry.status, retry.stderr).toBe(0);
+    expect(m.securityCalls().filter((c) => c[0] === "import")).toHaveLength(1);
+    expect(existsSync(join(m.dir, "team-identity.json"))).toBe(true);
+  });
+});
+
 describe.skipIf(!onMacOS)("the fork's sign hook", () => {
   /** Runs the hook's `sign` on a bundle path and prints how it ended, so a test reads the rejection. */
-  const runHook = (m: Material, extra: NodeJS.ProcessEnv = {}) =>
+  const runHook = (m: Material, extra: NodeJS.ProcessEnv = {}, app = "/Applications/Fake.app") =>
     spawnSync(
       process.execPath,
       [
         "--input-type=module",
         "-e",
         `import { sign } from ${JSON.stringify(forkHook)};
-        try { await sign({ app: "/Applications/Fake.app" }); console.log("signed"); } catch (e) { console.log("refused: " + e.message); }`,
+        try { await sign({ app: ${JSON.stringify(app)}, platform: "darwin" }); console.log("signed"); } catch (e) { console.log("refused: " + e.message); }`,
       ],
       { cwd: repoRoot, encoding: "utf8", env: { ...m.env, ...extra } },
     );
+
+  it("signs with the installed certificate's hash, the renewed one after a renewal", () => {
+    const m = material();
+    requestedKey(m);
+    const first = issue(m.dir, TEAM, undefined, "first");
+    expect(install(m, first).status).toBe(0);
+    requestedKey(m);
+    const second = issue(m.dir, TEAM, undefined, "second");
+    expect(install(m, second).status).toBe(0);
+
+    // osx-sign runs the `codesign` on PATH, so the stand-in goes first there.
+    const bin = join(m.dir, "bin");
+    mkdirSync(bin);
+    symlinkSync(fakeCodesign, join(bin, "codesign"));
+    const app = join(m.dir, "Fake.app");
+    mkdirSync(join(app, "Contents", "MacOS"), { recursive: true });
+    writeFileSync(join(app, "Contents", "Info.plist"), "<plist></plist>");
+    writeFileSync(join(app, "Contents", "MacOS", "Fake"), "#!/bin/sh\n", { mode: 0o755 });
+
+    const result = runHook(
+      m,
+      {
+        PATH: `${bin}:${process.env.PATH}`,
+        INFINITARY_FAKE_TEAM_SHA1: sha1Of(second),
+        INFINITARY_FAKE_TEAM_IMPORTED: "1",
+        INFINITARY_FAKE_TEAM_ID: TEAM,
+      },
+      app,
+    );
+    expect(result.stdout, result.stderr).toContain("signed");
+    const signed = m.codesignCalls().filter((c) => c.includes("--sign"));
+    expect(signed.length).toBeGreaterThan(0);
+    for (const call of signed) {
+      expect(call[call.indexOf("--sign") + 1]).toBe(sha1Of(second).toLowerCase());
+    }
+  });
 
   it("re-imports the team bundle when the keychain lost the identity", () => {
     const m = material();
@@ -300,15 +362,16 @@ describe.skipIf(!onMacOS)("the fork's sign hook", () => {
     requestedKey(m);
     expect(install(m, issue(m.dir, TEAM)).status).toBe(0);
     rmSync(join(m.dir, "team-codesign.p12"));
+    const importsBefore = m.securityCalls().filter((c) => c[0] === "import").length;
 
     const result = runHook(m, { INFINITARY_FAKE_TEAM_SHA1: "" });
     expect(result.stdout).toContain(
       "refused: the signing keychain lost Apple Development: Test (ABCDE12345)",
     );
     expect(
-      m.codesignCalls().some((c) => c.includes("--sign")),
-      "nothing was signed with another certificate",
-    ).toBe(false);
+      m.securityCalls().filter((c) => c[0] === "import").length,
+      "nothing was imported to sign with",
+    ).toBe(importsBefore);
   });
 
   it("rejects a bundle signed by another team", () => {

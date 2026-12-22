@@ -69,7 +69,7 @@ A service keeps 32 chat channels; opening one more drops the one read least rece
 
 ## Many cards in one call
 
-`read_cards` (read) takes up to 50 card ids and answers `{ cards }` in the order asked: each row is what `card` answers for that id, with `full` and `thread` applied to every card, or `{ id, error }` for an id that names no card, so one missing card never hides the rest.
+`read_cards` (read) takes up to 50 card ids and answers `{ cards }` in the order asked: each row is what `card` answers for that id, with `full` and `thread` applied to every card, or `{ id, error }` for a card that cannot be read, such as an id that names no card, so one failing card never hides the rest.
 It reads the open cards once for the whole call, where `card` reads them once for each id.
 `done_many` (answer) takes up to 50 `{ card, version, words? }` and presses Got it or Done on each as `done` does, one after another.
 Each note answers on its own: `{ card, done: "yes", now }`, or `{ card, done: "no", error }`, with `now` the card as it stands when it was redrawn or closed since the program read it.

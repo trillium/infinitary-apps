@@ -482,6 +482,8 @@ Ele também pode deixar tudo na janela do Infinitary em um dos seus computadores
 Ele nomeia o computador e pede 80, 90, 100, 110, 125 ou 150%, ou um passo maior ou menor.
 **Let programs zoom your windows**, em **Serviços conectados**, impede qualquer programa de fazer isso; fica ligado até você desligar.
 Um iPhone ou iPad mantém o próprio Tamanho do Texto, então nenhum programa o muda.
+Um programa com permissão para ler seus cartões pode ler até 50 deles em uma única requisição, e um programa com permissão para responder pode tocar em Entendi ou Concluído em até 50 notas em uma única requisição, sem precisar de uma requisição por cartão.
+**Let programs read and finish many cards at once**, em **Serviços conectados**, impede as duas coisas; fica ligado até você desligar.
 Quando um programa pressiona uma escolha em um cartão que uma tela mostra, esse botão aparece pressionado ali antes de o cartão sair, e os outros botões do cartão esperam.
 Um programa com permissão para ver suas telas e ler seus cartões também pode tirar uma imagem de uma janela exatamente como ela aparece agora, neste computador ou em uma janela vinculada de um Mac.
 O programa olha a imagem ele mesmo ou a envia com as palavras dele para o seu imediato ou para o tripulante de uma tarefa.

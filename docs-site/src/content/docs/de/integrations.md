@@ -482,6 +482,8 @@ Es kann außerdem alles im Fenster von Infinitary auf einem deiner Computer grö
 Es nennt den Computer und verlangt 80, 90, 100, 110, 125 oder 150 % oder eine Stufe größer oder kleiner.
 **Let programs zoom your windows** unter **Verbundene Dienste** hält jedes Programm davon ab; es ist an, bis du es ausschaltest.
 Ein iPhone oder iPad behält seine eigene Textgröße, daher ändert kein Programm sie.
+Ein Programm, das deine Karten lesen darf, kann bis zu 50 davon in einer Anfrage lesen, und ein Programm, das antworten darf, kann bei bis zu 50 Notizen in einer Anfrage „Verstanden“ oder „Fertig“ drücken, braucht also keine Anfrage pro Karte.
+**Let programs read and finish many cards at once** unter **Verbundene Dienste** stoppt beides; es ist an, bis du es ausschaltest.
 Drückt ein Programm eine Auswahl auf einer Karte, die ein Bildschirm zeigt, erscheint dieser Knopf dort gedrückt, bevor die Karte geht, und die anderen Knöpfe der Karte warten.
 Ein Programm, das deine Bildschirme sehen und deine Karten lesen darf, kann außerdem ein Bild eines Fensters aufnehmen, genau so, wie es gerade aussieht, auf diesem Computer oder in einem verknüpften Mac-Fenster.
 Das Programm sieht sich das Bild selbst an oder schickt es mit seinen Worten an deinen ersten Offizier oder an das Crewmitglied einer Aufgabe.

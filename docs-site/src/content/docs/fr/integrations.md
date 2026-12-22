@@ -482,6 +482,8 @@ Il peut aussi agrandir ou réduire tout ce que montre la fenêtre d'Infinitary s
 Il nomme l'ordinateur et demande 80, 90, 100, 110, 125 ou 150 %, ou un cran plus grand ou plus petit.
 **Let programs zoom your windows**, dans **Services connectés**, empêche tout programme de le faire ; il est activé jusqu'à ce que tu le désactives.
 Un iPhone ou un iPad garde sa propre Taille du texte, donc aucun programme n'en change la taille.
+Un programme autorisé à lire tes cartes peut en lire jusqu'à 50 en une seule requête, et un programme autorisé à répondre peut appuyer sur Compris ou Terminé sur jusqu'à 50 notes en une seule requête, sans requête par carte.
+**Let programs read and finish many cards at once**, dans **Services connectés**, arrête les deux ; il est activé jusqu'à ce que tu le désactives.
 Quand un programme presse un choix sur une carte qu'un écran affiche, ce bouton y apparaît pressé avant que la carte parte, et les autres boutons de la carte attendent.
 Un programme autorisé à voir tes écrans et à lire tes cartes peut aussi prendre une image d'une fenêtre telle qu'elle apparaît à cet instant, sur cet ordinateur ou dans une fenêtre Mac liée.
 Le programme regarde l'image lui-même, ou l'envoie avec ses mots à ton second ou à l'équipier d'une tâche.

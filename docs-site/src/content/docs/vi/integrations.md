@@ -482,6 +482,8 @@ Nó cũng có thể làm mọi thứ trong cửa sổ Infinitary trên một tro
 Nó nêu tên máy tính và yêu cầu 80, 90, 100, 110, 125 hoặc 150%, hoặc to hơn hay nhỏ hơn một bậc.
 **Let programs zoom your windows**, trong **Dịch vụ đã kết nối**, ngăn mọi chương trình làm điều đó; nó bật cho đến khi bạn tắt.
 iPhone hoặc iPad giữ Cỡ chữ riêng của nó, nên không chương trình nào thay đổi được.
+Một chương trình được phép đọc thẻ của bạn có thể đọc tối đa 50 thẻ trong một yêu cầu, và một chương trình được phép trả lời có thể bấm Đã hiểu hoặc Xong trên tối đa 50 ghi chú trong một yêu cầu, nên không cần một yêu cầu cho mỗi thẻ.
+**Let programs read and finish many cards at once**, trong **Dịch vụ đã kết nối**, ngăn cả hai; nó bật cho đến khi bạn tắt.
 Khi một chương trình bấm một lựa chọn trên thẻ mà một màn hình đang hiện, nút đó hiện như đã được bấm ở đó trước khi thẻ rời đi, và các nút khác của thẻ chờ.
 Một chương trình được phép xem các màn hình và đọc các thẻ của bạn cũng có thể chụp ảnh một cửa sổ đúng như nó đang hiện lúc này, trên máy tính này hoặc trong một cửa sổ Mac đã liên kết.
 Chương trình tự xem ảnh đó, hoặc gửi ảnh kèm lời của nó cho thuyền phó của bạn hay cho thủy thủ của một tác vụ.

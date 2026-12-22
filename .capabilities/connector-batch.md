@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main a5f3b9c006)
 - Commits: this change, named after it lands
 - Upstream change: none
-- Present in the tree: `src/core/connector/connectorBatch.test.ts` `src/renderer/src/settings/ConnectorBatchRow.tsx` `src/shared/connectorBatch.ts` `docs/connector.md`
+- Present in the tree: `src/core/connector/connectorBatch.test.ts` `src/core/connector/batchTools.ts` `src/renderer/src/settings/ConnectorBatchRow.tsx` `src/renderer/src/settings/ConnectorSwitchRow.tsx` `src/shared/connectorBatch.ts` `docs/connector.md`
 
 ## What
 
@@ -15,7 +15,7 @@ The captain asked for them after the MCP usage review found one conversation rea
 
 ## Where it lives
 
-src/core/connector/connectorTools.ts (`read_cards`, `done_many`, `readOne`, `doneOne`, `offered`), src/core/connector/connector.ts (`tools/list`), src/core/connector/store.ts (`batchOn`, `setBatchOn`), src/core/dispatcher/connectorHandlers.ts, src/shared/channels/signIns.ts (`inf:connector:batch:get` and `:set`), src/shared/contract-changes/connector-batch.md, src/shared/wordsSettingsActions.ts (`connector-batch`), src/renderer/src/settings/ConnectorBatchRow.tsx, docs/connector.md, docs/saved-data-compatibility.md
+src/core/connector/batchTools.ts (`read_cards`, `done_many`), src/core/connector/toolRefusals.ts (`ToolRefused` and `ToolConflict`, moved out of connectorTools.ts), src/core/connector/connectorTools.ts (`readOne`, `doneOne`, `offered`), src/core/connector/connector.ts (`tools/list`), src/core/connector/store.ts (`batchOn`, `setBatchOn`), src/core/dispatcher/connectorHandlers.ts, src/shared/channels/signIns.ts (`inf:connector:batch:get` and `:set`), src/shared/contract-changes/connector-batch.md, src/shared/wordsSettingsActions.ts (`connector-batch`), src/renderer/src/settings/ConnectorBatchRow.tsx, src/renderer/src/settings/ConnectorSwitchRow.tsx (the row both this and the zoom switch draw), docs/connector.md, docs/saved-data-compatibility.md
 
 ## Checked against upstream
 
@@ -23,4 +23,4 @@ Upstream has no connector, so it has no card tools to batch.
 
 ## For the merge
 
-Keep. It rides on the connector entry (axi-connector.md). `card` and `done` keep their own `run` through `readOne` and `doneOne`; carry any upstream change to either there.
+Keep. It rides on the connector entry (axi-connector.md). `card` and `done` keep their own `run` through `readOne` and `doneOne`; carry any upstream change to either there. `ConnectorZoomRow.tsx` is now a wrapper over `ConnectorSwitchRow.tsx`, so carry any upstream change to the zoom row there.

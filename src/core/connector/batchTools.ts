@@ -50,7 +50,7 @@ export function readCardsTool(deps: BatchDeps) {
     name: "read_cards",
     ability: "read" as const,
     switch: "batch" as const,
-    description: `Several cards in one call, each as card reads it: its words, buttons, questions and version. Use it instead of card in a loop. Takes up to ${BATCH_MAX} ids; full and thread apply to every card. Answers { cards } in the order asked, one row each: the card as card answers it, or { id, error } for one that does not exist, so one missing card never hides the rest.`,
+    description: `Several cards in one call, each as card reads it: its words, buttons, questions and version. Use it instead of card in a loop. Takes up to ${BATCH_MAX} ids; full and thread apply to every card. Answers { cards } in the order asked, one row each: the card as card answers it, or { id, error } for one that cannot be read, such as an id that names no card, so one failing card never hides the rest.`,
     input: z.strictObject({
       cards: z.array(id).min(1).max(BATCH_MAX),
       full: z.boolean().optional(),

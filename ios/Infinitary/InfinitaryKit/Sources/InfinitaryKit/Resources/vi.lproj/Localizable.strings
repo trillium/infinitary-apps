@@ -1415,6 +1415,8 @@
 "commandFocusCardReply" = "Đi tới phần trả lời của thẻ";
 "commandFocusCardReplyWords" = "thêm ý kiến, bình luận";
 "commandFocusMainMessage" = "Đi tới tin nhắn chính";
+"commandHatsLineHeight" = "Turn line height for hats on or off";
+"commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
 "commandHatsTake" = "Lấy một từ bằng mũ của nó";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "Hiện hoặc ẩn mũ";
@@ -3316,6 +3318,7 @@
 "panelChangeFirstmateModel" = "Mô hình của thuyền phó";
 "panelChangeFont" = "Phông chữ";
 "panelChangeHats" = "Cài đặt mũ Cursorless";
+"panelChangeHatsLineHeight" = "Line height for hats";
 "panelChangeHomeMoveCancel" = "Hủy việc chuyển hồ sơ";
 "panelChangeHomeOnly" = "%1$@ thuộc về máy tính nơi thuyền phó của bạn chạy. Hãy thay đổi trong cửa sổ Infinitary trên máy đó. Không có gì thay đổi.";
 "panelChangeInboxLink" = "Liên kết hộp thư đến";
@@ -6293,6 +6296,8 @@
 "settingsKeyboardCursorlessDescription" = "Đặt một chiếc mũ màu lên các từ cửa sổ hiện và gọi một từ bằng mũ của nó. Các lệnh của nó là %2$@ và %1$@.";
 "settingsKeyboardCursorlessHeight" = "Độ cao mũ";
 "settingsKeyboardCursorlessHeightDescription" = "Mũ nâng lên trên chữ bao xa, tính theo phần trăm cỡ chữ.";
+"settingsKeyboardCursorlessLineHeight" = "Line height for hats";
+"settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
 "settingsKeyboardCursorlessShapes" = "Hình dạng mũ";
 "settingsKeyboardCursorlessShapesDescription" = "Mỗi hình dạng thêm một mũ cho mỗi màu. Hình dạng trơn luôn bật.";
 "settingsKeyboardCursorlessShowOnStart" = "Hiện mũ khi bắt đầu";

@@ -1566,6 +1566,7 @@ declare module "@infinitary/contracts" {
     | "firstmate-model"
     | "font"
     | "hats"
+    | "hats-line-height"
     | "home-move-cancel"
     | "inbox-link"
     | "integration-check"

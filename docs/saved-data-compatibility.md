@@ -606,6 +606,12 @@ A build's name is no saved format: profiles are told apart by their migration an
 A message sent from the main message box opening the conversation (`docs/composer.md`, "The conversation") is the `send-opens-conversation` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and opens nothing.
 The appearance it hands a view carries `sendOpensConversation` only for a view whose hello lists the `send-opens-conversation` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## Line height for hats
+
+Spacing the window's lines apart while Cursorless hats show (`docs/hats.md`, "Line height for hats") is the `hats-line-height` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps its own spacing.
+It is part of the look rather than the `hats` row, whose strict schema an older build would refuse whole if it met a new field.
+The appearance it hands a view carries `hatsLineHeight` only for a view whose hello lists the `hats-line-height` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
 ## Task keys
 
 Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.

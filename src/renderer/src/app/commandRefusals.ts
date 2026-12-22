@@ -490,6 +490,7 @@ const REFUSALS: Readonly<
     findRefusal(s) === null ? null : (facts.panelCommand?.(FIND_A_TASK, s.recording) ?? null),
   // Settings → Keyboard's Cursorless group (docs/hats.md).
   "hats.toggle": () => hatsRefusal(),
+  "hats.line-height": () => hatsRefusal(),
   "hats.take": (s) => {
     if (s.recording) return m.refuseARecordingIsRunning();
     const view = hatsView();

@@ -1415,6 +1415,8 @@
 "commandFocusCardReply" = "前往卡片的回覆";
 "commandFocusCardReplyWords" = "補充, 留言, 意見";
 "commandFocusMainMessage" = "前往主要訊息";
+"commandHatsLineHeight" = "Turn line height for hats on or off";
+"commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
 "commandHatsTake" = "透過帽子選取單字";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "顯示或隱藏帽子";
@@ -3316,6 +3318,7 @@
 "panelChangeFirstmateModel" = "大副的模型";
 "panelChangeFont" = "字體";
 "panelChangeHats" = "Cursorless 帽子設定";
+"panelChangeHatsLineHeight" = "Line height for hats";
 "panelChangeHomeMoveCancel" = "取消記錄的遷移";
 "panelChangeHomeOnly" = "%1$@屬於執行大副的那台電腦。請在那台電腦的 Infinitary 視窗中變更。沒有任何更改。";
 "panelChangeInboxLink" = "連結收件匣";
@@ -6293,6 +6296,8 @@
 "settingsKeyboardCursorlessDescription" = "在視窗顯示的單字上戴一頂彩色帽子，並透過帽子稱呼單字。相關命令是 %2$@ 和 %1$@。";
 "settingsKeyboardCursorlessHeight" = "帽子高度";
 "settingsKeyboardCursorlessHeightDescription" = "帽子高出字母多少，以文字大小的百分比計。";
+"settingsKeyboardCursorlessLineHeight" = "Line height for hats";
+"settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
 "settingsKeyboardCursorlessShapes" = "帽子形狀";
 "settingsKeyboardCursorlessShapesDescription" = "每種形狀為每種顏色多增加一頂帽子。一般形狀永遠開啟。";
 "settingsKeyboardCursorlessShowOnStart" = "啟動時顯示帽子";

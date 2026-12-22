@@ -905,3 +905,16 @@ describe("the hats commands while the hats row is not read", () => {
     expect(commandRefusal("hats.toggle", HOME, CLEAR)).toBeNull();
   });
 });
+
+/** Intent: FORK-910, the captain's line height for hats reached by keys and voice: its command answers while Cursorless is on, and says why while it is off. */
+describe("the line height for hats command", () => {
+  afterEach(() => resetHats());
+
+  it("refuses in words while Cursorless is off, and runs while it is on", () => {
+    resetHats();
+    applyHats({ ...DEFAULT_HATS, enabled: false });
+    expect(commandRefusal("hats.line-height", HOME, CLEAR)).toBe(m.refuseCursorlessIsOff());
+    applyHats({ ...DEFAULT_HATS, enabled: true });
+    expect(commandRefusal("hats.line-height", HOME, CLEAR)).toBeNull();
+  });
+});

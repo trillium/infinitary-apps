@@ -1415,6 +1415,8 @@
 "commandFocusCardReply" = "Aller à la réponse de la carte";
 "commandFocusCardReplyWords" = "ajouter, commentaire, remarque";
 "commandFocusMainMessage" = "Aller au message principal";
+"commandHatsLineHeight" = "Turn line height for hats on or off";
+"commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
 "commandHatsTake" = "Prendre un mot par son chapeau";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "Afficher ou masquer les chapeaux";
@@ -3316,6 +3318,7 @@
 "panelChangeFirstmateModel" = "Le modèle du second";
 "panelChangeFont" = "Polices";
 "panelChangeHats" = "Réglages des chapeaux Cursorless";
+"panelChangeHatsLineHeight" = "Line height for hats";
 "panelChangeHomeMoveCancel" = "Annuler un déplacement du registre";
 "panelChangeHomeOnly" = "%1$@ reste sur l’ordinateur où tourne votre second. Modifiez-le dans la fenêtre d’Infinitary sur cet ordinateur. Rien n’a été modifié.";
 "panelChangeInboxLink" = "Lier une boîte de réception";
@@ -6293,6 +6296,8 @@
 "settingsKeyboardCursorlessDescription" = "Pose un chapeau coloré sur les mots que la fenêtre affiche et désigne un mot par son chapeau. Ses commandes sont %2$@ et %1$@.";
 "settingsKeyboardCursorlessHeight" = "Hauteur des chapeaux";
 "settingsKeyboardCursorlessHeightDescription" = "De combien les chapeaux s’élèvent au-dessus de leurs lettres, en pourcentage de la taille du texte.";
+"settingsKeyboardCursorlessLineHeight" = "Line height for hats";
+"settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
 "settingsKeyboardCursorlessShapes" = "Formes des chapeaux";
 "settingsKeyboardCursorlessShapesDescription" = "Chaque forme ajoute un chapeau par couleur. La forme simple est toujours active.";
 "settingsKeyboardCursorlessShowOnStart" = "Afficher les chapeaux au démarrage";

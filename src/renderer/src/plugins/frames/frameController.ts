@@ -1127,9 +1127,17 @@ export class FrameController {
     return (message) => this.port.post({ fm: V, document, ...message } as HostMessage);
   }
 
-  /** The lines of words the page shows inside `view`, the part of the frame that shows (docs/hats.md, "Cards and panels"). */
-  hatsRead(view: { left: number; top: number; right: number; bottom: number }) {
-    return this.hats.read(this.hatsSend(), view);
+  /** The lines of words the page shows inside `view`, the part of the frame that shows, spaced by `leading` first (docs/hats.md, "Cards and panels"). */
+  hatsRead(
+    view: { left: number; top: number; right: number; bottom: number },
+    leading: number | null,
+  ) {
+    return this.hats.read(this.hatsSend(), view, leading);
+  }
+
+  /** Sets Line height for hats' spacing on the page's lines, or its own spacing with null, with no read (docs/hats.md). */
+  hatsSpace(leading: number | null): void {
+    this.hatsSend()?.({ type: "hats-space", leading });
   }
 
   /** Where the hats of a read sit: each `[line, offset]` of that read, in order, null where it cannot be measured. */

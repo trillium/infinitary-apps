@@ -122,6 +122,22 @@ describe("a crew grouping sent to a view or phone that may not know No grouping"
   });
 });
 
+// The line height for Cursorless hats joins the look; an older Mac's view reads the look strictly,
+// so a view whose hello does not list `hats-line-height` is sent the look without it.
+describe("a look sent to a view that may not know the line height for hats", () => {
+  const older = { protocolVersion: "16.0.0", system: "macos", changes: ["side-by-side-views"] };
+  const newer = { ...older, changes: ["side-by-side-views", "hats-line-height"] };
+  const look = { theme: "dark", size: 100, hatsLineHeight: false };
+
+  it("leaves the field out for an older view and keeps it for a view that lists the change", () => {
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(older))).toEqual({
+      theme: "dark",
+      size: 100,
+    });
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(newer))).toEqual(look);
+  });
+});
+
 it("answers and pushes an android phone as ios to a connected view that does not list android-system", async () => {
   const pixel: DeviceView = {
     id: "pixel",

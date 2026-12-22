@@ -1722,6 +1722,8 @@
     <string name="commandFocusCardReply">Zur Antwort der Karte gehen</string>
     <string name="commandFocusCardReplyWords">ergänzen, hinzufügen, Kommentar, kommentieren</string>
     <string name="commandFocusMainMessage">Zur Hauptnachricht gehen</string>
+    <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
+    <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
     <string name="commandHatsTake">Wort über seinen Hut nehmen</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">Hüte zeigen oder verbergen</string>
@@ -3835,6 +3837,7 @@
     <string name="panelChangeFirstmateModel">Modell des Ersten Offiziers</string>
     <string name="panelChangeFont">Schriften</string>
     <string name="panelChangeHats">Einstellungen der Cursorless-Hüte</string>
+    <string name="panelChangeHatsLineHeight">Line height for hats</string>
     <string name="panelChangeHomeMoveCancel">Umzug der Aufzeichnung abbrechen</string>
     <string name="panelChangeHomeOnly">%1$s gehört zu dem Computer, auf dem dein erster Offizier läuft. Ändere es dort im Fenster von Infinitary. Nichts wurde geändert.</string>
     <string name="panelChangeInboxLink">Postfach verknüpfen</string>
@@ -7268,6 +7271,8 @@
     <string name="settingsKeyboardCursorlessDescription">Setzt einen farbigen Hut über die Wörter im Fenster, damit du ein Wort über seinen Hut nennen kannst. Seine Befehle sind %2$s und %1$s.</string>
     <string name="settingsKeyboardCursorlessHeight">Huthöhe</string>
     <string name="settingsKeyboardCursorlessHeightDescription">Wie weit die Hüte über ihren Buchstaben schweben, in Prozent der Textgröße.</string>
+    <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
+    <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
     <string name="settingsKeyboardCursorlessShapes">Hutformen</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Jede Form fügt pro Farbe einen weiteren Hut hinzu. Die schlichte Form ist immer an.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Hüte beim Start zeigen</string>

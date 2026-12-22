@@ -1415,6 +1415,8 @@
 "commandFocusCardReply" = "Ir para a resposta do cartão";
 "commandFocusCardReplyWords" = "algo a acrescentar, comentário, comentar";
 "commandFocusMainMessage" = "Ir para a mensagem principal";
+"commandHatsLineHeight" = "Turn line height for hats on or off";
+"commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
 "commandHatsTake" = "Pegar uma palavra pelo chapéu";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "Mostrar ou ocultar chapéus";
@@ -3316,6 +3318,7 @@
 "panelChangeFirstmateModel" = "O modelo do imediato";
 "panelChangeFont" = "Fontes";
 "panelChangeHats" = "Configurações dos chapéus do Cursorless";
+"panelChangeHatsLineHeight" = "Line height for hats";
 "panelChangeHomeMoveCancel" = "Cancelar uma mudança do registro";
 "panelChangeHomeOnly" = "%1$@ fica no computador onde seu imediato roda. Altere na janela do Infinitary nesse computador. Nada foi alterado.";
 "panelChangeInboxLink" = "Vincular uma caixa de entrada";
@@ -6293,6 +6296,8 @@
 "settingsKeyboardCursorlessDescription" = "Coloca um chapéu colorido sobre as palavras que a janela mostra e nomeia uma palavra pelo chapéu. Seus comandos são %2$@ e %1$@.";
 "settingsKeyboardCursorlessHeight" = "Altura do chapéu";
 "settingsKeyboardCursorlessHeightDescription" = "Quanto os chapéus sobem acima das letras, em porcentagem do tamanho do texto.";
+"settingsKeyboardCursorlessLineHeight" = "Line height for hats";
+"settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
 "settingsKeyboardCursorlessShapes" = "Formas dos chapéus";
 "settingsKeyboardCursorlessShapesDescription" = "Cada forma acrescenta outro chapéu por cor. A forma simples fica sempre ligada.";
 "settingsKeyboardCursorlessShowOnStart" = "Mostrar chapéus ao iniciar";

@@ -657,6 +657,9 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
     } else if (data.type === "find-mark") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1 || !Number.isSafeInteger(data.mark) || data.mark < 1) return;
       markFind(data);
+    } else if (data.type === "hats-space") {
+      if (data.document !== documentId) return;
+      hatsSpace(data.leading);
     } else if (data.type === "hats-read" || data.type === "hats-place" || data.type === "hats-act") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
       if (data.type === "hats-read") hatsRead(data);
@@ -1059,4 +1062,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-SlJftUPDDH6F6zXoA6oEd/W2N6Mw4HwcjQNor3p+hq8=";
+export const FRAME_BRIDGE_SHA256 = "sha256-VLUpOdOiLc+Ui/cANf1RLKXhtT+2AZ0YOWmQm1MC4rI=";

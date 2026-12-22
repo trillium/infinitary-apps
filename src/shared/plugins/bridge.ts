@@ -875,6 +875,9 @@ export type HostMessage =
   /**
    * Hand out the lines the page shows inside `view`, the part of the frame
    * that shows in the window (its own pixels), for hats (`hats-lines`).
+   * `leading` is Line height for hats' spacing (docs/hats.md), a multiple of
+   * each line's font size the page sets on its own lines before it reads
+   * them, or null for the page's own spacing.
    */
   | {
       fm: typeof FRAME_BRIDGE_VERSION;
@@ -882,6 +885,18 @@ export type HostMessage =
       document: string;
       seq: number;
       view: { left: number; top: number; right: number; bottom: number };
+      leading: number | null;
+    }
+  /**
+   * Set Line height for hats' spacing on the page's lines, or give the page
+   * its own spacing back with null, when no read follows: hats hidden or
+   * Cursorless off. It has no answer.
+   */
+  | {
+      fm: typeof FRAME_BRIDGE_VERSION;
+      type: "hats-space";
+      document: string;
+      leading: number | null;
     }
   /**
    * Where the hats sit: for the read of the same number, each hat's line (its

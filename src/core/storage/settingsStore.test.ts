@@ -263,6 +263,27 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().sendOpensConversation).toBeUndefined();
   });
 
+  // The captain's ask for a line height toggle so Cursorless hats sit outside the text, under the
+  // standing rule that the fork ships each feature on in every instance: the line height reads on
+  // in a home that never chose, and its off is kept in a row of its own an older build never meets.
+  it("keeps the line height for hats off only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().hatsLineHeight).toBeUndefined();
+    settings.setAppearance({ theme: "dark", hatsLineHeight: false });
+    expect(readRow("hats-line-height")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "hatsLineHeight",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().hatsLineHeight).toBe(false);
+    settings.setAppearance({ theme: "light", hatsLineHeight: true });
+    expect(readRow("hats-line-height")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().hatsLineHeight).toBeUndefined();
+  });
+
   // FORK-89's approved plan: Task keys is off by default, and its on is kept
   // in its own row, which an older build's stricter look never meets.
   it("keeps task keys drawn with project names only in their own row, and reads off without one", () => {

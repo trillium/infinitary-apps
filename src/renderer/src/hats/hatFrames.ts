@@ -50,25 +50,37 @@ export function pageIsLive(line: HatLine): boolean {
   );
 }
 
-/** The lines of every frame that shows, in the window's own pixels. */
-export async function readFrameLines(): Promise<HatLine[]> {
+/**
+ * The lines of every frame that shows, in the window's own pixels, each page
+ * spaced by `leading` first: Line height for hats' spacing, or null for the
+ * page's own (docs/hats.md).
+ */
+export async function readFrameLines(leading: number | null): Promise<HatLine[]> {
   const frames = framesWithBridge();
-  const reads = await Promise.all(frames.map((frame) => readOne(frame)));
+  const reads = await Promise.all(frames.map((frame) => readOne(frame, leading)));
   return reads.flat();
 }
 
-async function readOne(frame: HTMLIFrameElement): Promise<HatLine[]> {
+/** Gives every page its own spacing back when no read follows: hats hidden or Cursorless off. */
+export function unspaceFramePages(): void {
+  for (const frame of framesWithBridge()) controllerOf(frame)?.hatsSpace(null);
+}
+
+async function readOne(frame: HTMLIFrameElement, leading: number | null): Promise<HatLine[]> {
   const controller = controllerOf(frame);
   const shown = shownBox(frame);
   const rect = frame.getBoundingClientRect();
   const scale = scaleOf(frame, rect);
   if (!controller || !shown || scale <= 0) return [];
-  const read = await controller.hatsRead({
-    left: (shown.left - rect.left) / scale,
-    top: (shown.top - rect.top) / scale,
-    right: (shown.right - rect.left) / scale,
-    bottom: (shown.bottom - rect.top) / scale,
-  });
+  const read = await controller.hatsRead(
+    {
+      left: (shown.left - rect.left) / scale,
+      top: (shown.top - rect.top) / scale,
+      right: (shown.right - rect.left) / scale,
+      bottom: (shown.bottom - rect.top) / scale,
+    },
+    leading,
+  );
   if (!read) return [];
   const values = new Map(read.values);
   const lines: HatLine[] = [];

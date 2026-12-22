@@ -40,6 +40,11 @@ class Fixture {
         GIT_AUTHOR_EMAIL: "t@localhost",
         GIT_COMMITTER_NAME: "t",
         GIT_COMMITTER_EMAIL: "t@localhost",
+        // Some machines put a git guard on PATH that refuses a bare
+        // `git add -A` unless this is set. `commit` needs the bare add, since
+        // `pin` commits the files the CLI wrote, and the only tree it stages
+        // is this scratch repository.
+        GIT_ALLOW_BARE_ADD: "1",
       },
     }).trim();
   }

@@ -123132,6 +123132,9 @@
           "sendOpensConversation": {
             "type": "boolean"
           },
+          "hatsLineHeight": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
           },
@@ -136007,6 +136010,9 @@
               "sendOpensConversation": {
                 "type": "boolean"
               },
+              "hatsLineHeight": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
               },
@@ -138018,6 +138024,9 @@
             "type": "boolean"
           },
           "sendOpensConversation": {
+            "type": "boolean"
+          },
+          "hatsLineHeight": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -140688,6 +140697,9 @@
                 "type": "boolean"
               },
               "sendOpensConversation": {
+                "type": "boolean"
+              },
+              "hatsLineHeight": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -164212,6 +164224,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-line-height",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -164930,6 +164943,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-line-height",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -165867,6 +165881,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-line-height",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -199925,6 +199940,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-line-height",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -200643,6 +200659,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-line-height",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -201440,6 +201457,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-line-height",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -202003,6 +202021,9 @@
                 "type": "boolean"
               },
               "sendOpensConversation": {
+                "type": "boolean"
+              },
+              "hatsLineHeight": {
                 "type": "boolean"
               },
               "taskKeyNames": {

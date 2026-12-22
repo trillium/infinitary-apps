@@ -38,7 +38,6 @@ export const webViewStateSchema = z.object({
 export type WebViewState = z.infer<typeof webViewStateSchema>;
 
 /**
-/**
  * What the switch saves (`web-view.json`): a person's on or off and reach pick,
  * and whether your own tailnet devices open the page with no link. An on or
  * reach not saved is absent, and a home reads it as its default

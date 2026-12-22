@@ -2843,6 +2843,7 @@ panelChangeFirstmateAccount
 panelChangeFirstmateModel		
 panelChangeFont		
 panelChangeHats		
+panelChangeHatsTypeAtCursor		
 panelChangeHomeMoveCancel		
 panelChangeHomeOnly	setting	
 panelChangeInboxLink		

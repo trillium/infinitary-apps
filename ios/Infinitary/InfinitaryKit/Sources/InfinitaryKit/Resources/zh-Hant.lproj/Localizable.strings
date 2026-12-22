@@ -2740,6 +2740,7 @@
 "panelChangeFirstmateModel" = "大副的模型";
 "panelChangeFont" = "字體";
 "panelChangeHats" = "Cursorless 帽子設定";
+"panelChangeHatsTypeAtCursor" = "Typing at the cursor in input boxes";
 "panelChangeHomeMoveCancel" = "取消記錄的遷移";
 "panelChangeHomeOnly" = "%1$@屬於執行大副的那台電腦。請在那台電腦的 Infinitary 視窗中變更。沒有任何更改。";
 "panelChangeInboxLink" = "連結收件匣";

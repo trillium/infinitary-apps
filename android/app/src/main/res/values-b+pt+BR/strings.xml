@@ -3261,6 +3261,7 @@
     <string name="panelChangeFirstmateModel">O modelo do imediato</string>
     <string name="panelChangeFont">Fontes</string>
     <string name="panelChangeHats">Configurações dos chapéus do Cursorless</string>
+    <string name="panelChangeHatsTypeAtCursor">Typing at the cursor in input boxes</string>
     <string name="panelChangeHomeMoveCancel">Cancelar uma mudança do registro</string>
     <string name="panelChangeHomeOnly">%1$s fica no computador onde seu imediato roda. Altere na janela do Infinitary nesse computador. Nada foi alterado.</string>
     <string name="panelChangeInboxLink">Vincular uma caixa de entrada</string>

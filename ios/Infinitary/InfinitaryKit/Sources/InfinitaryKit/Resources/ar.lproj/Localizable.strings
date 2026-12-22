@@ -2740,6 +2740,7 @@
 "panelChangeFirstmateModel" = "نموذج نائب القبطان";
 "panelChangeFont" = "الخطوط";
 "panelChangeHats" = "إعدادات قبعات Cursorless";
+"panelChangeHatsTypeAtCursor" = "Typing at the cursor in input boxes";
 "panelChangeHomeMoveCancel" = "إلغاء نقل السجل";
 "panelChangeHomeOnly" = "%1$@ يبقى على الحاسوب الذي يعمل عليه نائب القبطان. غيّره في نافذة Infinitary هناك. لم يتغير شيء.";
 "panelChangeInboxLink" = "ربط صندوق وارد";

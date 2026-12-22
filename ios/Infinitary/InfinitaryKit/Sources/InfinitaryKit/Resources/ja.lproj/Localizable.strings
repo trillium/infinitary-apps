@@ -2740,6 +2740,7 @@
 "panelChangeFirstmateModel" = "一等航海士のモデル";
 "panelChangeFont" = "フォント";
 "panelChangeHats" = "Cursorless の帽子の設定";
+"panelChangeHatsTypeAtCursor" = "Typing at the cursor in input boxes";
 "panelChangeHomeMoveCancel" = "記録の移動を取り消す";
 "panelChangeHomeOnly" = "%1$@は一等航海士が動いているコンピュータのものです。そのコンピュータのInfinitaryのウインドウで変更してください。何も変更されていません。";
 "panelChangeInboxLink" = "受信トレイをリンク";

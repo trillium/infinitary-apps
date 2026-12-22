@@ -159,6 +159,7 @@ nowPanelRowSnoozedUntil
 panelChangeAccountUseWhen
 panelChangeBuildContents
 panelChangeCrewSimpleOnly
+panelChangeHatsTypeAtCursor
 panelChangeModelUseWhen
 panelChangeTaskKeyNames
 phoneModelSharedListHeld

@@ -56,7 +56,7 @@ const PI_FAILED = jsonl([
   },
 ]);
 
-/** The same ending in the Claude seat's dialect: a request of 117 tokens, an API error line. */
+/** One assistant line in the Claude seat's dialect, with the usage counts of its request. */
 const claudeLine = (
   uuid: string,
   messageId: string,

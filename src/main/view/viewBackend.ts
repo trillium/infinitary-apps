@@ -48,6 +48,7 @@ import {
   APP_UPDATE_LIVE,
   appUpdateAskSchema,
 } from "@shared/appFollow";
+import type { BuildIdentity } from "@shared/buildIdentity";
 import type { CommandRelayAnswer, CommandRelayOp } from "@shared/commandRelay";
 import {
   type FoldedInto16,
@@ -341,6 +342,8 @@ export type ViewBackendOptions = {
    * computer (docs/devices.md, "Each copy's version"); unsaid when absent.
    */
   appVersion?: string;
+  /** The build this app runs, which its hello tells the other computer (`screen-state.md`). */
+  build?: BuildIdentity;
   /**
    * The addresses heard announcing Infinitary on the local network, the
    * default dial's last way to that Mac (docs/devices.md, "Finding the home
@@ -611,6 +614,7 @@ export class ViewBackend {
       // A Mac that also runs this home's work says this connection controls it.
       as: "view",
       ...(options.appVersion ? { appVersion: options.appVersion } : {}),
+      ...(options.build ? { build: options.build } : {}),
       dial:
         options.dial ??
         ((grant, reached, signal) =>

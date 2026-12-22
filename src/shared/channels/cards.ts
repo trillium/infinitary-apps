@@ -50,6 +50,7 @@ import {
 import { pastedFilesSchema } from "../composer";
 import { FILE_VIEW_ID, fileViewAnswerSchema } from "../fileViewer";
 import { messageFilesSchema, messagePicturesSchema } from "../pictureSets";
+import { screenStateRequestSchema, screenStatesSchema } from "../screenState";
 import { screenShownSchema } from "../screens";
 import { taskBrowserHandleSchema } from "../taskBrowser";
 import { type ChannelDeclaration, okSchema } from "./common";
@@ -185,6 +186,17 @@ export const cardChannels = {
     reach: "views",
     request: z.tuple([screenShownSchema]),
     response: okSchema,
+  },
+  // What each head runs and shows, for the first mate to debug with
+  // (`screen-state.md`; docs/screens.md, "Reading a head's state"): bare, every
+  // head's row from what the home holds; with a screen, that head asked for its
+  // own live state.
+  "inf:screens:state": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([screenStateRequestSchema.optional()]),
+    response: screenStatesSchema,
   },
   // A card picture's bytes by its file name (docs/view.md): how a view shows
   // the home's own copy of a picture a card names, which its frame asks of

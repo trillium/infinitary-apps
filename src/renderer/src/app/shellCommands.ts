@@ -79,6 +79,7 @@ import { noteNativeFocusPress, pressesSoFar } from "./presses";
 import { type CommandVia, pressForCommand } from "./pressInput";
 import { projectFocus } from "./projectFocus";
 import { enterCard, moveToRegion, moveToRegionToward } from "./regions";
+import { readPageState } from "./screenState";
 import {
   centerView,
   isHeldEntry,
@@ -1126,6 +1127,8 @@ function buttonOf(command: string, stopped: string | null): WindowRunAnswer {
  * while a message field has the caret.
  */
 export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswer> {
+  // The first mate's state read: what only this page knows of what it shows (docs/screens.md, "Reading a head's state").
+  if (ask.kind === "state") return readPageState();
   // What a connected program's press opens, done as the captain's own click does it.
   if (ask.kind === "open") {
     if (ask.effect) await useShellStore.getState().openEffect(ask.effect);

@@ -1036,6 +1036,7 @@ export class Shell {
       updates: this.options.updates,
       ...(this.options.keyReminders ? { keyReminders: this.options.keyReminders } : {}),
       ...(this.options.windowRuns ? { windowRuns: this.options.windowRuns } : {}),
+      ...(this.options.build ? { build: this.options.build } : {}),
       ...(this.options.openPage ? { openPage: this.options.openPage } : {}),
       relaunch: (how) => {
         if (this.mode?.kind === "beside") this.options.relaunch(how);
@@ -1163,6 +1164,7 @@ export class Shell {
         : {}),
       name: this.options.deviceName,
       ...(this.options.appVersion ? { appVersion: this.options.appVersion } : {}),
+      ...(this.options.build ? { build: this.options.build } : {}),
       ...(this.options.findHome ? { find: this.options.findHome } : {}),
       ...(this.options.view?.link ? { link: this.options.view.link } : {}),
       ...(this.options.privateNetwork ? { privateNetwork: this.options.privateNetwork } : {}),

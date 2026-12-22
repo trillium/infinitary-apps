@@ -117,6 +117,7 @@ const ownStyleArgs = z.strictObject({ name: z.string().min(1).max(40) });
 const runbookArgs = z.strictObject({ runbook: z.string().min(1).max(160) });
 const guideArgs = z.strictObject({ name: z.string().min(1).max(160) });
 const ruleArgs = z.strictObject({ id: z.string().min(1).max(200) });
+const screenArgs = z.strictObject({ screen: z.string().min(1).max(80).optional() });
 const taskArgs = z.strictObject({ id: z.string().min(1).max(64) });
 const offeredArgs = z.strictObject({ text: z.string().min(1).max(80).optional() });
 /** A provider can offer hundreds of models by name; past this the answer asks for words. */
@@ -316,6 +317,13 @@ export const APP_READS = {
       };
     },
   },
+  screens: overChannel(
+    // i18n-exempt: served to the first mate, a model, never shown
+    "Each head Infinitary shows on, now: the computer or phone, its kind (window, web page, phone), live or out of reach, its app version and commit, whether it is this computer's build, the card it shows in front and whether it is on view. With screen (a screen id from the bare read, or a computer or phone name), that head is also asked for its own state: size, theme, what it shows, its link to this first mate and its last errors; never card bodies or words typed.",
+    "inf:screens:state",
+    screenArgs,
+    (args: { screen?: string }) => (args.screen === undefined ? [] : [{ screen: args.screen }]),
+  ),
   "devices.copies": overChannel(
     "Where each computer's copy of the record stands, and another first mate answering with this one's number.",
     "inf:standby:list",

@@ -853,6 +853,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       client.speaks = hello.protocolVersion;
       client.spelling = spellingFor(readSpellings(hello.spellings), speaks);
       client.appVersion = hello.appVersion;
+      client.build = hello.build;
+      client.welcomedAt = helloAt;
       client.changes = hello.changes;
       client.unreadLook = unreadLook(hello);
       client.cardReads = {
@@ -1098,6 +1100,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         speaks: "",
         spelling: FIRST_SPELLING,
         appVersion: undefined,
+        build: undefined,
+        welcomedAt: undefined,
         changes: undefined,
         unreadLook: unreadLook({ protocolVersion: "" }),
         cardReads: {
@@ -1617,13 +1621,37 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       for (const client of run?.clients ?? []) {
         if (!client.welcomed || client.closing || client.nameOnly || !client.role || client.local)
           continue;
-        versions.set(JSON.stringify([client.device.id, client.role, client.appVersion ?? null]), {
-          deviceId: client.device.id,
-          role: client.role,
-          version: client.appVersion ?? null,
-        });
+        versions.set(
+          JSON.stringify([
+            client.device.id,
+            client.role,
+            client.appVersion ?? null,
+            client.build ?? null,
+          ]),
+          {
+            deviceId: client.device.id,
+            role: client.role,
+            version: client.appVersion ?? null,
+            ...(client.build ? { build: client.build } : {}),
+          },
+        );
       }
       return [...versions.values()];
+    },
+    viewWelcomedAt: (deviceId) => {
+      const times = [...(run?.clients ?? [])]
+        .filter(
+          (client) =>
+            client.welcomed &&
+            !client.closing &&
+            !client.nameOnly &&
+            client.role === "view" &&
+            !client.local &&
+            client.device.id === deviceId &&
+            client.welcomedAt !== undefined,
+        )
+        .map((client) => client.welcomedAt as number);
+      return times.length ? Math.min(...times) : undefined;
     },
     framing: (deviceId, channel) => {
       const client = workClient(deviceId, false);

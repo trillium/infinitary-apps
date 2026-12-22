@@ -55,6 +55,21 @@ With `words` (and the `talk` ability), the same picture goes with them to the fi
 With `to` as well, a task's key, the words and the picture go to that task's crewmate as `steer_task` sends words instead, and a refused steer is said beside the picture.
 A phone takes no picture yet, and a window whose hello lacks the contract change `screen-pictures` is from before it: the first mate refuses either at once in words that name the computer, with no ask sent, and says so when a window asked sends nothing within 10 seconds (`PICTURE_WAIT_MS`).
 
+## Reading a head's state
+
+The first mate's `app_state` read `screens` answers what each head runs and shows, so it can debug the exact head the captain has in front of them (`inf:screens:state`, `src/core/devices/screenStates.ts`).
+A head is one desktop window, one page the web view serves, or one phone app; a row's `kind` says which.
+A bare read answers at once from what the home holds: first the home's own build (its version, commit, and whether it is a release or a run from source), then one row for each head with its computer or phone, whether it is live or out of reach and since when it has been, the app version and commit its hello said, whether that is the home's build (`compareBuilds`), the card it draws in front by id and title, whether it is on view, when it last said what it shows, and whether it can be asked for more.
+A window's hello carries its `build` as a work computer's does (`ViewBackend` and `LocalWindow` pass HomeLink's `build`), and a hello that said none reads as not said; a paired computer or phone with no live connection is listed out of reach.
+A read that names `screen`, a screen id from the bare read or the words a window run names a screen by (`resolveScreen`), also asks that head for its own state with the window ask `inf:window:screen-state`, waiting 10 seconds (`SCREEN_STATE_WAIT_MS`), behind the contract change `screen-state`.
+The window's page answers what only it knows (`readPageState`, `src/renderer/src/app/screenState.ts`): its size, whether it is focused or hidden, its theme, the interaction trail's window state, the kind and id of the entry in front, the task record and tab open, whether the conversation shows, the side panels and sheet open, and how its link to the first mate stands.
+The app around the page adds its build (version, commit, release or source, the uncommitted files of a source run, the commit the page's own code was built from, Electron and the system), the window's frame, and the last 20 errors since the app started: the trail's error records, or for a web page the page's client log's error lines, cut and redacted with `redactLogText`, with the home folder written as `~` (`windowStateRuns`, `src/main/windowState.ts`).
+It answers ids and kinds only: never a card's body, words typed, or a secret.
+The task is the task's id, not its key.
+A head whose hello lists no `screen-state` is never asked, and a phone answers none yet; each gets its bare row and the reason in `note`.
+A head that sends nothing in time, answers in a way the home does not read, or whose connection dropped gets its row and the reason too.
+A computer's window is asked, not one window among several of the same app: when another page answers, the read says which.
+
 ## Zoom
 
 The `zoom` tool, in the same `screens` ability, reads or sets the zoom of Infinitary's window on one computer, so the captain can tell a program the words are too small to read (`src/core/connector/zoomTool.ts`).

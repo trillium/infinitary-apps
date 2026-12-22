@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "screens-state-read",
+      "reason": "The first mate gains a read of each head's build and state to debug with; no screen of the app changes."
+    }
+  ]
+}

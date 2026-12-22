@@ -23,6 +23,7 @@ export const WINDOW_CHANNELS = [
   "inf:window:commands",
   "inf:window:open",
   "inf:window:picture",
+  "inf:window:screen-state",
   "inf:devices:local-tailscale:get",
   "inf:devices:local-tailscale:set",
   "inf:devices:local-tailscale:logout",

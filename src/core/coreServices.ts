@@ -154,6 +154,13 @@ export type CoreServices = {
   captainPlaces: CaptainPlaces;
   /** Which card each window and phone shows in front, which a program the captain allowed reads (docs/screens.md). */
   screens: Screens;
+  /** The build this first mate runs, read when asked (`screens` read, docs/screens.md). */
+  homeBuild: () => {
+    computer: string;
+    app: string | null;
+    commit: string | null;
+    mutable: boolean;
+  };
   /** Whether someone is at a computer that shows this first mate, which holds a phone's pushes (docs/phone-push.md). */
   someoneHere: SomeoneHere;
   auth: PiAuthService;

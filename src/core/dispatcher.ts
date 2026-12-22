@@ -24,6 +24,7 @@ import { type AuthPromptView, providerServesRole } from "@shared/providers";
 import { releaseNoteToShow } from "@shared/releaseTracking";
 import type { RemoteLoginRefusedAnswer } from "@shared/remoteLogin";
 import { opensPullRequest, repoRemovalRefusal } from "@shared/repos";
+import { SCREEN_STATE } from "@shared/screenState";
 import { resolveTakingWork } from "@shared/workComputer";
 import { WORK_SETUP_ONLY } from "@shared/workSetup";
 import {
@@ -43,6 +44,7 @@ import type { CoreServices } from "./coreServices";
 import { setDeviceAbility } from "./devices/abilityChanges";
 import { isCaptainInput } from "./devices/captainPlaces";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
+import { screenStates } from "./devices/screenStates";
 import { screenOnly } from "./devices/screens";
 import { accountHandlers, viewsWithUseWhen } from "./dispatcher/accountHandlers";
 import { createActionTrail } from "./dispatcher/actionTrail";
@@ -936,6 +938,21 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     ...windowRunChannels(viewWindows, {
       devices: () => services.devices.list(),
       ownName: () => services.ownComputerName,
+    }),
+    ...screenStates({
+      screens: services.screens,
+      viewWindows,
+      devices: () => services.devices.list(),
+      ownName: () => services.ownComputerName,
+      running: () => services.workDevices.runningVersions(),
+      welcomedAt: (deviceId) => services.workDevices.viewWelcomedAt(deviceId),
+      supports: (deviceId, phone) =>
+        phone
+          ? services.workDevices.phoneSupports(deviceId, contractChange(SCREEN_STATE))
+          : services.workDevices.viewSupports(deviceId, contractChange(SCREEN_STATE)),
+      home: services.homeBuild,
+      cardTitle: (cardId) =>
+        services.supervisor.cards.snapshot().find((shown) => shown.id === cardId)?.title,
     }),
     "inf:own-window:focused": () => {
       services.quota.onWindowFocus();

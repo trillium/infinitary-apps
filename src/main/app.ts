@@ -77,6 +77,7 @@ import {
   START_HERE_ARG,
   startedHere,
 } from "./besideRun";
+import { ownBuildIdentity } from "./buildIdentity";
 import { callsHere } from "./callsHere";
 import { type CardOverlayHost, cardOverlayAbsence, startCardOverlay } from "./cardOverlayWindow";
 import { disableChromiumFeatures } from "./chromiumFeatures";
@@ -146,7 +147,7 @@ import { installCsp } from "./security/baseline";
 import { configurePermissions } from "./security/permissions";
 import { defaultRendererSourceOptions } from "./security/rendererSource";
 import { Shell } from "./shell";
-import { windowRuns } from "./shellWindowRuns";
+import { windowRuns, windowRunsWithState } from "./shellWindowRuns";
 import { ownStartEntry } from "./startAtBootContext";
 import { showTrayIcon } from "./trayIcon";
 import {
@@ -1087,7 +1088,7 @@ export async function startApp(
       let coreCode: typeof import("./coreCode") | undefined;
       const shell: Shell = new Shell({
         keyReminders: () => keyReminders,
-        windowRuns: (ask) => windowRuns.ask(ask),
+        windowRuns: windowRunsWithState,
         windowDoor: async (relay, commandOn) => {
           const paths = appPathsFor(dataDir);
           const channel = await AxiChannel.open({
@@ -1304,6 +1305,7 @@ export async function startApp(
         appVersion:
           (!app.isPackaged && settingFrom(process.env, "UPDATE_CURRENT_VERSION")?.trim()) ||
           app.getVersion(),
+        build: ownBuildIdentity(),
         restartWindows: startWindowsOver,
         relaunch: (how) => {
           // Start it here is asked for one start: no later one carries it on.

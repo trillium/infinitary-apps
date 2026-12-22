@@ -42255,6 +42255,486 @@
         ]
       }
     },
+    "inf:screens:state": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "screen": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "home": {
+            "type": "object",
+            "properties": {
+              "computer": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "app": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "commit": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{40,64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "release",
+                  "source"
+                ]
+              }
+            },
+            "required": [
+              "computer",
+              "app",
+              "commit",
+              "origin"
+            ]
+          },
+          "screens": {
+            "maxItems": 64,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "screen": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "on": {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "window",
+                    "web page",
+                    "phone"
+                  ]
+                },
+                "reach": {
+                  "type": "string",
+                  "enum": [
+                    "live",
+                    "out of reach"
+                  ]
+                },
+                "since": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "build": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "said": {
+                          "type": "boolean",
+                          "const": false
+                        }
+                      },
+                      "required": [
+                        "said"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "said": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "app": {
+                          "type": "string",
+                          "maxLength": 64
+                        },
+                        "commit": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{40,64}$"
+                        },
+                        "origin": {
+                          "type": "string",
+                          "enum": [
+                            "release",
+                            "source"
+                          ]
+                        },
+                        "sameAsHome": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "said"
+                      ]
+                    }
+                  ]
+                },
+                "card": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "title": {
+                          "type": "string",
+                          "maxLength": 200
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "onView": {
+                  "type": "boolean"
+                },
+                "lastReport": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean"
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 400
+                }
+              },
+              "required": [
+                "on",
+                "kind",
+                "reach",
+                "build",
+                "card",
+                "onView",
+                "asks"
+              ]
+            }
+          },
+          "asked": {
+            "type": "object",
+            "properties": {
+              "screen": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "state": {
+                "type": "object",
+                "properties": {
+                  "screen": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "build": {
+                    "type": "object",
+                    "properties": {
+                      "app": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "commit": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{40,64}$"
+                      },
+                      "origin": {
+                        "type": "string",
+                        "enum": [
+                          "release",
+                          "source"
+                        ]
+                      },
+                      "uncommitted": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "page": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{40,64}$"
+                      },
+                      "electron": {
+                        "type": "string",
+                        "maxLength": 32
+                      },
+                      "system": {
+                        "type": "string",
+                        "maxLength": 80
+                      }
+                    },
+                    "required": [
+                      "app",
+                      "origin"
+                    ]
+                  },
+                  "window": {
+                    "type": "object",
+                    "properties": {
+                      "width": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "height": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "appWidth": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "appHeight": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "focused": {
+                        "type": "boolean"
+                      },
+                      "hidden": {
+                        "type": "boolean"
+                      },
+                      "fullScreen": {
+                        "type": "boolean"
+                      },
+                      "theme": {
+                        "type": "string",
+                        "enum": [
+                          "light",
+                          "dark"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "appWidth",
+                      "appHeight",
+                      "focused",
+                      "hidden",
+                      "theme"
+                    ]
+                  },
+                  "showing": {
+                    "type": "object",
+                    "properties": {
+                      "window": {
+                        "type": "object",
+                        "properties": {
+                          "view": {
+                            "type": "string",
+                            "pattern": "^[\\w.:\\-/@]{1,128}$"
+                          },
+                          "settings": {
+                            "type": "string",
+                            "pattern": "^[\\w.:\\-/@]{1,128}$"
+                          },
+                          "center": {
+                            "type": "string",
+                            "pattern": "^[\\w.:\\-/@]{1,128}$"
+                          },
+                          "shown": {
+                            "type": "string",
+                            "pattern": "^[\\w.:\\-/@]{1,128}$"
+                          },
+                          "cards": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "listOpen": {
+                            "type": "boolean"
+                          },
+                          "target": {
+                            "type": "string",
+                            "enum": [
+                              "in-window",
+                              "not-in-window"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "view",
+                          "cards",
+                          "listOpen"
+                        ]
+                      },
+                      "entry": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "pattern": "^[\\w.:\\-/@]{1,128}$"
+                          },
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[\\w.:\\-/@]{1,128}$"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id"
+                        ]
+                      },
+                      "task": {
+                        "type": "string",
+                        "pattern": "^[\\w.:\\-/@]{1,128}$"
+                      },
+                      "tab": {
+                        "type": "string",
+                        "pattern": "^[\\w.:\\-/@]{1,128}$"
+                      },
+                      "conversation": {
+                        "type": "boolean"
+                      },
+                      "panels": {
+                        "maxItems": 16,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[\\w.:\\-/@]{1,128}$"
+                        }
+                      },
+                      "sheet": {
+                        "type": "string",
+                        "pattern": "^[\\w.:\\-/@]{1,128}$"
+                      }
+                    },
+                    "required": [
+                      "window",
+                      "conversation",
+                      "panels"
+                    ]
+                  },
+                  "link": {
+                    "type": "object",
+                    "properties": {
+                      "state": {
+                        "type": "string",
+                        "enum": [
+                          "live",
+                          "catching-up",
+                          "out-of-reach"
+                        ]
+                      },
+                      "lastHeard": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "welcomes": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "replaying": {
+                        "type": "boolean"
+                      },
+                      "tooFarApart": {
+                        "type": "boolean"
+                      },
+                      "homeVersion": {
+                        "type": "string",
+                        "maxLength": 64
+                      }
+                    },
+                    "required": [
+                      "state",
+                      "welcomes",
+                      "replaying",
+                      "tooFarApart"
+                    ]
+                  },
+                  "errors": {
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "at": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "message": {
+                          "type": "string",
+                          "maxLength": 500
+                        },
+                        "stack": {
+                          "type": "string",
+                          "maxLength": 1000
+                        }
+                      },
+                      "required": [
+                        "at",
+                        "message"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "screen",
+                  "build",
+                  "window",
+                  "showing",
+                  "link",
+                  "errors"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "home",
+          "screens"
+        ]
+      }
+    },
     "inf:cards:picture": {
       "effect": "read",
       "reach": "views",

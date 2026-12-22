@@ -1,4 +1,5 @@
 import type { Server as NetServer } from "node:net";
+import type { BuildIdentity } from "@shared/buildIdentity";
 import type { Spelling } from "@shared/codeNames";
 import type { ContractAccess } from "@shared/contractFeatures";
 import type { DeviceRole, DeviceSystem } from "@shared/devices";
@@ -32,6 +33,10 @@ export type Client = {
   spelling: Spelling;
   /** The version of Firstmate its hello said it runs, when it said one. */
   appVersion: string | undefined;
+  /** The build its hello said, when it said one (`screen-state.md`). */
+  build: BuildIdentity | undefined;
+  /** When its hello was welcomed, in milliseconds since the epoch. */
+  welcomedAt: number | undefined;
   /** The contract changes its hello listed, when it listed any. */
   changes: readonly string[] | undefined;
   /** The look's later choices it does not read (`unreadLook`): every one, until its hello. */

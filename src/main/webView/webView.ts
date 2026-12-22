@@ -858,6 +858,7 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     const viewer: BrowserViewer = {
       show: (frame) => client.push("inf:browser:frame", frame),
       onGone: (listener) => gone.push(listener),
+      webPage: true,
     };
     // i18n-exempt: a close reason on the wire, read by the page's code
     const hello = setTimeout(() => ws.close(4401, "No hello."), HELLO_MS);

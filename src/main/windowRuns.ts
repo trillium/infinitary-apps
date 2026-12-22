@@ -21,11 +21,18 @@ function watchersMayRun(id: string): boolean {
 }
 
 /** The window asks the shell page answers: a command's run, the list of them, and what a program's press opens. */
-export type PageAsk = "inf:window:run" | "inf:window:commands" | "inf:window:open";
+export type PageAsk =
+  | "inf:window:run"
+  | "inf:window:commands"
+  | "inf:window:open"
+  | "inf:window:screen-state";
 
 export function isPageAsk(asked: string): asked is PageAsk {
   return (
-    asked === "inf:window:run" || asked === "inf:window:commands" || asked === "inf:window:open"
+    asked === "inf:window:run" ||
+    asked === "inf:window:commands" ||
+    asked === "inf:window:open" ||
+    asked === "inf:window:screen-state"
   );
 }
 
@@ -43,6 +50,7 @@ export function askOf(asked: PageAsk, args: readonly unknown[]): WindowRunAsk {
   const screen =
     args[asked === "inf:window:run" ? 2 : 0] === "browser" ? ({ screen: "browser" } as const) : {};
   if (asked === "inf:window:commands") return { kind: "list", ...screen };
+  if (asked === "inf:window:screen-state") return { kind: "state", ...screen };
   return {
     kind: "run",
     command: String(args[0]),
@@ -88,7 +96,9 @@ export class WindowRuns {
   ) {}
 
   ask = (ask: WindowRunAsk): Promise<WindowRunAnswer> => {
-    const onBrowser = (ask.kind === "run" || ask.kind === "list") && ask.screen === "browser";
+    const onBrowser =
+      (ask.kind === "run" || ask.kind === "list" || ask.kind === "state") &&
+      ask.screen === "browser";
     const browser = onBrowser ? this.options.browser?.() : undefined;
     // The core reads these words as a closed screen and answers in its own (`notReached`).
     if (onBrowser && !browser) return Promise.reject(new Error(WINDOW_RUN_WORDS.noBrowser));

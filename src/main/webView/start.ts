@@ -12,7 +12,7 @@ import type { CardOverlayHost } from "../cardOverlayWindow";
 import { onPush } from "../ipc";
 import type { KeyReminderStore } from "../keyReminders";
 import type { Shell } from "../shell";
-import { serveBrowserRuns, windowRuns } from "../shellWindowRuns";
+import { serveBrowserLogs, serveBrowserRuns, windowRuns } from "../shellWindowRuns";
 import { ownRunFlavor } from "../workContext";
 import { createWebViewControl, type WebViewControl } from "./control";
 import { TailnetName } from "./tailnetName";
@@ -119,6 +119,7 @@ async function begin(
     log: (line) => console.info(`[infinitary] ${line}`),
   });
   serveBrowserRuns(() => web.activePage());
+  serveBrowserLogs(() => web.clientLogs());
   return web;
 }
 

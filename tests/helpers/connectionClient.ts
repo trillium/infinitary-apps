@@ -96,6 +96,8 @@ export async function connectClient(
     protocolVersion?: string;
     /** The version of Firstmate the hello says it runs; unsaid by default. */
     appVersion?: string;
+    /** The build the hello says it runs (`screen-state.md`); unsaid by default. */
+    build?: { commit?: string; source?: true };
     /** A join's one dial, only to hear the home's name (docs/helper.md, "Joining"). */
     nameOnly?: boolean;
     /** What this connection of a Mac does: its window's `view`, or its `work`. */
@@ -230,6 +232,7 @@ export async function connectClient(
         protocolVersion: options.protocolVersion ?? PROTOCOL_VERSION,
         ...(options.changes ? { changes: [], ...changeLists(options.changes) } : {}),
         ...(options.appVersion ? { appVersion: options.appVersion } : {}),
+        ...(options.build ? { build: options.build } : {}),
         ...(options.nameOnly ? { nameOnly: true } : {}),
         ...(options.as ? { as: options.as } : {}),
         ...(options.viewFloor !== undefined ? { viewFloor: options.viewFloor } : {}),

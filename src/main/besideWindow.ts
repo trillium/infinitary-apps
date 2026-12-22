@@ -7,6 +7,7 @@ import type { KickOutcome } from "@core/helper/runAgent";
 import type { HostNotifications, HostPanelCapture, HostPresence } from "@core/host";
 import { AskedInstall } from "@core/update/homeUpdate";
 import type { UpdateChecker } from "@core/update/updateChecker";
+import type { BuildIdentity } from "@shared/buildIdentity";
 import type { CommandNotice } from "@shared/commandNotice";
 import { dictationSettingsSchema } from "@shared/dictation";
 import { replayedPointing } from "@shared/events";
@@ -164,6 +165,8 @@ export type BesideWindowOptions = {
   keyReminders?: () => WindowKeyReminders | null;
   /** A window command asked from outside the window (`./windowRuns.ts`). */
   windowRuns?: (ask: WindowRunAsk) => Promise<WindowRunAnswer>;
+  /** The build this app runs, which its window's hello tells the first mate (`screen-state.md`). */
+  build?: BuildIdentity;
   openPage?: (url: string) => Promise<void>;
   /** Starts the app again; `startHere` as this computer's own first mate, whatever start entry is in place. */
   relaunch: (how?: { startHere?: boolean; letGoJob?: boolean }) => void;
@@ -337,6 +340,7 @@ export class BesideWindow {
       door: beside.door,
       ...(options.keyReminders ? { keyReminders: options.keyReminders } : {}),
       ...(options.windowRuns ? { windowRuns: options.windowRuns } : {}),
+      ...(options.build ? { build: options.build } : {}),
       broadcast: (channel, payload, replayed) => this.heard(channel, payload, replayed),
       onReload: () => {
         this.notices.startOver();

@@ -41,6 +41,7 @@ export type WorkDeviceLink = Pick<HomeConnection, "ask" | "onWorkDevice" | "onVi
       | "onListening"
       | "onAppSent"
       | "runningVersions"
+      | "viewWelcomedAt"
       | "hold"
       | "moved"
       | "goodbye"
@@ -251,6 +252,10 @@ export class WorkDevices {
     one?: boolean,
   ): boolean {
     return this.link?.liveToView?.(deviceId, channel, payload, change, one) ?? false;
+  }
+
+  viewWelcomedAt(deviceId: string): number | undefined {
+    return this.link?.viewWelcomedAt?.(deviceId);
   }
 
   viewSupports(device: string, change: string): boolean {

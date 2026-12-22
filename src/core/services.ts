@@ -1623,6 +1623,10 @@ export async function createServices(
     cardDrafts,
     captainPlaces,
     screens,
+    homeBuild: () => {
+      const { computer, version, commit, mutable } = readSelfSourceIdentity(sourceLocation);
+      return { computer, app: version, commit, mutable };
+    },
     timeline,
     auth,
     vault,

@@ -450,6 +450,19 @@ describe("the home's connection", () => {
       );
   });
 
+  it("keeps the build a window's hello names and when its connection was welcomed (FORK-1160)", async () => {
+    const at = await home();
+    const grant = await at.join("view", "Laptop");
+    const commit = "0123456789abcdef0123456789abcdef01234567";
+    const before = Date.now();
+    await connectClient(grant, { appVersion: "0.8.20", build: { commit } });
+    expect(at.connection.runningVersions()).toEqual([
+      { deviceId: grant.deviceId, role: "view", version: "0.8.20", build: { commit } },
+    ]);
+    expect(at.connection.viewWelcomedAt?.(grant.deviceId)).toBeGreaterThanOrEqual(before);
+    expect(at.connection.viewWelcomedAt?.("another-device")).toBeUndefined();
+  });
+
   it("keeps what a device says it is in its hello beside its kind", async () => {
     const at = await home();
     const grant = await at.join("view", "Pocket");

@@ -347,11 +347,19 @@ export type ConnectionOptions = {
   trail?: HomeTrail;
 };
 
-export type RunningDeviceVersion = { deviceId: string; role: DeviceRole; version: string | null };
+export type RunningDeviceVersion = {
+  deviceId: string;
+  role: DeviceRole;
+  version: string | null;
+  /** The build its hello said (`screen-state.md`); absent from an app too old to say it. */
+  build?: BuildIdentity;
+};
 
 export type HomeConnection = {
   /** Live hello facts, including views and incompatible work computers; never a cached installation. */
   runningVersions(): RunningDeviceVersion[];
+  /** When this device's oldest live window connection was welcomed, in milliseconds since the epoch; undefined with none. */
+  viewWelcomedAt?(deviceId: string): number | undefined;
   /** Whether a reachable window can send changes and lists this feature in its hello. */
   viewSupports?(device: string, change: string): boolean;
   /** Whether a connected phone that can send changes lists this feature in its hello. */

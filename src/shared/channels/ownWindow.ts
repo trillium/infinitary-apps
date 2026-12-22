@@ -14,6 +14,7 @@ import {
   ownWindowAskedSchema,
   updateAskedSchema,
 } from "../ownWindow";
+import { screenStateSchema } from "../screenState";
 import { screenIdSchema } from "../screens";
 import { updateInstallOptionsSchema, updateLetGoSchema, updateWorkSchema } from "../update";
 import { windowCommandsSchema, windowRunResultSchema, windowScreenSchema } from "../windowRun";
@@ -145,6 +146,20 @@ export const ownWindowChannels = {
     surface: "host",
     request: z.tuple([screenIdSchema]),
     response: screenPictureSchema,
+  },
+  /**
+   * This app's own state, which the first mate reads to debug what a head
+   * runs and shows (docs/screens.md, "Reading a head's state"): its build,
+   * window, what it shows, its link and its last errors, never a card's
+   * words. `browser` names the web view's page the app serves, as
+   * `inf:window:commands` does. Only the core asks it, by `inf:view:ask`, of
+   * a window whose hello lists `screen-state`.
+   */
+  "inf:window:screen-state": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([windowScreenSchema.optional()]),
+    response: screenStateSchema,
   },
   /** The window came to the front: a stale reading of the plan's allowance is read again. */
   "inf:own-window:focused": {

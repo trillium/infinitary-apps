@@ -9,6 +9,7 @@ import { frameLibPlugin } from "./scripts/frame-lib";
 import { writeCompiledMessages } from "./scripts/generate-messages";
 import { minifyMainPlugin } from "./scripts/minify-main";
 import { pageBundleFencePlugin } from "./scripts/page-bundle-fence";
+import { rendererCommit } from "./scripts/renderer-commit";
 import { contractChangeFiles } from "./src/core/connection/contractChanges";
 import { contractRevisionFiles } from "./src/core/prompts/contractVersion";
 import { PRODUCTION_CSP } from "./src/shared/csp";
@@ -153,6 +154,8 @@ export default defineConfig({
   },
   renderer: {
     root: resolve(__dirname, "src/renderer"),
+    // The commit this bundle is built from, which the page reports as its own (src/renderer/src/app/screenState.ts).
+    define: { __INF_RENDERER_COMMIT__: JSON.stringify(rendererCommit(__dirname)) },
     // Pinned dev port so firstmate-3000 doesn't collide with other
     // electron-vite apps (5173, 5273, 5373, 5473). strictPort fails loudly
     // instead of silently loading the wrong app's renderer.

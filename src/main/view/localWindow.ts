@@ -7,6 +7,7 @@ import {
   type HomeLinkOptions,
   type HomeLinkState,
 } from "@core/devices/homeLink";
+import type { BuildIdentity } from "@shared/buildIdentity";
 import type { DeviceGrant } from "@shared/devices";
 import type { CoreInvokeChannel, InvokeResponse, PushChannel } from "@shared/ipc";
 import { answerKeyReminders, answerWindowAsk, type WindowKeyReminders } from "@shared/windowAnswer";
@@ -64,6 +65,8 @@ export type LocalWindowOptions = {
    * program's press on a card of this one opens nothing.
    */
   showsAnother?: () => boolean;
+  /** The build this app runs, said in the hello (`screen-state.md`). */
+  build?: BuildIdentity;
   /** Opens the link; tests stand in their own. */
   link?: (options: HomeLinkOptions) => Link;
 };
@@ -121,6 +124,7 @@ export class LocalWindow {
     const open = options.link ?? ((linkOptions) => new HomeLink(linkOptions));
     this.link = open({
       grant: DOOR_GRANT,
+      ...(options.build ? { build: options.build } : {}),
       // The door's address and key are read again at each dial.
       dial: () => dialLocalDoor(options.door),
       // On one computer a drop is only a restart of the connection: dial again soon.

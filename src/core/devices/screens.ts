@@ -15,6 +15,8 @@ export type ScreenView = {
   ownName?: string;
   /** A desktop window, or the phone and iPad app. */
   kind: "window" | "phone";
+  /** A page in a browser the web view serves, which `kind` still calls a window. */
+  web?: true;
   /** The open card it draws in front; null when it draws none. */
   card: string | null;
   /** Whether the screen itself is on view: a window in front and not hidden, a phone app in the foreground. */
@@ -132,6 +134,7 @@ export class Screens {
         on,
         ...(ownName !== undefined && ownName !== on ? { ownName } : {}),
         kind: device && isPhone(device) ? "phone" : "window",
+        ...(entry.viewer.webPage ? { web: true as const } : {}),
         card: entry.shown.card,
         visible: entry.shown.visible,
         since: entry.at,

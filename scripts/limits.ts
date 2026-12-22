@@ -1080,6 +1080,10 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the kept checkout is retired; the next new copy of that project checks it out again",
     ),
   },
+  "src/main/windowState.ts": {
+    MESSAGE_MAX: physical("an error's message is clipped with an ellipsis; the rest is not kept"),
+    STACK_MAX: physical("an error's stack is clipped with an ellipsis; the rest is not kept"),
+  },
   "src/main/frames/fileViews.ts": {
     MAX_VIEWS: physical(
       "the oldest open view is forgotten; the window shows one viewer at a time, and View opens a file again",

@@ -8,6 +8,7 @@ import type { HostNotifications } from "@core/host";
 import type { Core } from "@core/index";
 import type { ClientTailscaleDialer } from "@core/tailscale/clientDialer";
 import type { UpdateChecker } from "@core/update/updateChecker";
+import type { BuildIdentity } from "@shared/buildIdentity";
 import type { CommandRelayAnswer, CommandRelayOp } from "@shared/commandRelay";
 import type { PushChannel } from "@shared/ipc";
 import type { KeySystem } from "@shared/platform";
@@ -149,6 +150,8 @@ export type ShellOptions = {
    * tells the computer it controls (docs/devices.md, "Each copy's version").
    */
   appVersion?: string;
+  /** The build this app runs, which its window's hello tells the computer it controls (`screen-state.md`). */
+  build?: BuildIdentity;
   /** What every window shows changed whole: each starts over. */
   restartWindows: () => void;
   /**

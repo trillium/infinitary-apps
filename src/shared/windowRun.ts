@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { shellEffectSchema } from "./cards";
 import { type CommandId, commandEntry, isPanelCommandId, type PanelCommand } from "./keyboard";
+import { pageStateSchema, screenStateSchema } from "./screenState";
 
 /**
  * A window command run or listed from outside the window, by `infinitary-axi
@@ -23,6 +24,8 @@ export const windowRunAskSchema = z.discriminatedUnion("kind", [
     dry: z.boolean().optional(),
   }),
   z.strictObject({ kind: z.literal("list"), screen: z.literal("browser").optional() }),
+  /** What the page itself knows of the head, for the first mate's state read (`screen-state.md`). */
+  z.strictObject({ kind: z.literal("state"), screen: z.literal("browser").optional() }),
   /** Do what a connected program's press opens, or with no effect say whether the window is there to. */
   z.strictObject({ kind: z.literal("open"), effect: shellEffectSchema.optional() }),
   /** A request of Talon's command client, read from the command server's folder (docs/talon-door.md). */
@@ -151,7 +154,12 @@ export const windowCommandsSchema = z.strictObject({
 export type WindowCommands = z.infer<typeof windowCommandsSchema>;
 
 /** The page's answer to one ask: a run's result, or the list. */
-export const windowRunAnswerSchema = z.union([windowRunResultSchema, windowCommandsSchema]);
+export const windowRunAnswerSchema = z.union([
+  windowRunResultSchema,
+  windowCommandsSchema,
+  pageStateSchema,
+  screenStateSchema,
+]);
 export type WindowRunAnswer = z.infer<typeof windowRunAnswerSchema>;
 
 /** How long the main process waits for the shell page to answer one ask. */

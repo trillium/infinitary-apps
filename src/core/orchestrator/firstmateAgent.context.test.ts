@@ -696,6 +696,87 @@ describe("INF-1712: a context carries what changed, and a fold reads open work b
     expect(next).not.toHaveProperty("repos");
   });
 
+  // FORK-1208: a complete context the session refused never reaches the
+  // model, so the next input built on it would carry only changes against
+  // nothing the model read.
+  it("steers the captain's message whole after the session refuses the fold's recovery", async () => {
+    const fixture = setup({
+      seedTasks: [{ id: "t1", title: "Steady the meter", status: "running" }],
+    });
+    const { agent, session } = fixture;
+    await fixture.repos.setup({ kind: "adopt", path: process.cwd() });
+    await turn(fixture, "hello");
+    await agent.converse("keep going");
+    const refused: string[] = [];
+    session.steerFirst = async (text: string) => {
+      refused.push(text);
+      throw new Error("The session has ended.");
+    };
+    session.emit({ type: "context_compacted", turn: "goes-on" });
+    await tick();
+    expect(decodeContext(refused[0] as string).delivery).toBe(DELIVERY_COMPLETE);
+    await agent.converse("and one more thing");
+    await tick();
+    const captain = decodeContext(session.steers.at(-1) as string);
+    expect(captain.delivery).toBe(DELIVERY_COMPLETE);
+    expect(captain).toHaveProperty("repos");
+    expect(captain.crew.map((row) => row.task_id)).toEqual(["t1"]);
+  });
+
+  // FORK-1208: the same for the captain's own steer when it is the input after a fold.
+  it("steers the captain's next message whole after the session refuses one that carried the complete context", async () => {
+    const fixture = setup({
+      seedTasks: [{ id: "t1", title: "Steady the meter", status: "running" }],
+    });
+    const { agent, session } = fixture;
+    await fixture.repos.setup({ kind: "adopt", path: process.cwd() });
+    await turn(fixture, "hello");
+    await agent.converse("keep going");
+    // A fold after the turn's last request steers nothing; the next input is complete.
+    session.emit({ type: "context_compacted" });
+    await tick();
+    const steer = session.steer;
+    const refused: string[] = [];
+    session.steer = async (text: string) => {
+      refused.push(text);
+      throw new Error("The session has ended.");
+    };
+    await agent.converse("first thought");
+    await tick();
+    expect(decodeContext(refused[0] as string).delivery).toBe(DELIVERY_COMPLETE);
+    session.steer = steer;
+    await agent.converse("second thought");
+    await tick();
+    const captain = decodeContext(session.steers.at(-1) as string);
+    expect(captain.delivery).toBe(DELIVERY_COMPLETE);
+    expect(captain).toHaveProperty("repos");
+  });
+
+  // FORK-1208: Claude Code runs a turn of its own after a background command
+  // finishes (a continuation); a captain's message steered into it that the
+  // client never read goes back when it ends, and no first mate turn closes.
+  it("serves the next input whole after a continuation ends with the captain's message after a fold unread", async () => {
+    const fixture = setup({
+      seedTasks: [{ id: "t1", title: "Steady the meter", status: "running" }],
+    });
+    const { agent, session } = fixture;
+    await fixture.repos.setup({ kind: "adopt", path: process.cwd() });
+    await turn(fixture, "hello");
+    const idle = session.isStreaming;
+    session.isStreaming = () => true;
+    session.emit({ type: "continuation_started" });
+    session.emit({ type: "context_compacted", turn: "goes-on" });
+    session.holdSteers();
+    await agent.converse("while it works");
+    await tick();
+    expect(decodeContext(session.steers.at(-1) as string).delivery).toBe(DELIVERY_COMPLETE);
+    session.isStreaming = idle;
+    session.emit({ type: "continuation_ended" });
+    const next = await turn(fixture, "anything new?");
+    expect(next.delivery).toBe(DELIVERY_COMPLETE);
+    expect(next).toHaveProperty("repos");
+  });
+
   // A fold after the turn's last request, its input read, is the turn's
   // end: a steer then would start a model request of its own (the 48k
   // custom model journey), so the recovery waits for the next input.

@@ -76,7 +76,7 @@ test("the box that holds focus ranks first, so its words keep their hats when mo
 
   // Ten more words, as a panel's lines answer after the window's own: eight hats are left for them.
   mount(
-    `<div style="position:fixed;left:940px;top:60px;font:16px monospace">${"<p style=\"margin:0\">ab</p>".repeat(10)}</div>`,
+    `<div style="position:fixed;left:940px;top:60px;font:16px monospace">${'<p style="margin:0">ab</p>'.repeat(10)}</div>`,
   );
   expect(boxHats(placeFromFocus(), box)).toEqual({ 0: "blue b", 1: "default a", 2: "default b" });
 });

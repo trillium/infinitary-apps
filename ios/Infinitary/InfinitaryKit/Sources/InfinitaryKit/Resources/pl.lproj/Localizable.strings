@@ -1729,7 +1729,6 @@
 "crewmateWaitsForUpdate" = "Modelu %2$@ nie ma już na żadnym poziomie w Ustawieniach, a komputer %1$@ wymaga aktualizacji, zanim to zadanie będzie mogło przejść tam na inny model, więc czeka ono do tego czasu";
 "crewmateWaitsForUpdateByRule" = "%2$@'s Use when rule does not allow it now, and %1$@ needs an update before this task can move to another model there, so it waits until then";
 "crewmateWorking" = "Pracuje…";
-"cursorlessPanelActionsHeading" = "Actions";
 "cursorlessPanelCardBoxActions" = "Actions in a message box";
 "cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
 "cursorlessPanelCardColors" = "Colors";
@@ -1752,12 +1751,7 @@
 "cursorlessPanelCardSpokenForm" = "Spoken form";
 "cursorlessPanelCardSubtitle" = "What Cursorless does in Infinitary's window";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
-"cursorlessPanelFind" = "Find a spoken form";
-"cursorlessPanelFindLabel" = "Find a spoken form in the Cursorless cheatsheet";
-"cursorlessPanelHatKeysHeading" = "Hat mode keys";
-"cursorlessPanelNothing" = "Nothing matches";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
-"cursorlessPanelScopesHeading" = "Scopes";
 "devicesAbilityCardControlOff" = "Infinitary otwarte na tym urządzeniu przestanie pokazywać twojego pierwszego oficera. Nadal będzie przyjmować pracę.";
 "devicesAbilityCardControlOffTitle" = "Odebrać urządzeniu %1$@ sterowanie twoim pierwszym oficerem?";
 "devicesAbilityCardControlOn" = "Infinitary otwarte na tym urządzeniu znów pokaże twojego pierwszego oficera i jego karty, bez nowego linku.";
@@ -5430,6 +5424,8 @@
 "settingsDecisionUseActionReviewReads" = "W trybie „Automatyczna recenzja” każde polecenie, żądanie sieciowe lub edycja poza kopią roboczą, które członek załogi zamierza wykonać, są sprawdzane przed wykonaniem, a ryzykowne działanie jest zatrzymywane. Odczytuje działanie, cel zadania, twoje słowa, ostatnią pracę członka załogi i reguły recenzji twojej organizacji.";
 "settingsDecisionUseAwakeName" = "Nie usypiaj komputera, gdy pracuje";
 "settingsDecisionUseAwakeReads" = "Gdy twoja załoga pracuje na komputerze, nie usypia on, jeśli jest podłączony do zasilania, chyba że twoje stałe wytyczne mówią inaczej. Odczytuje twoje stałe wytyczne, czas lokalny i to, czy komputer jest podłączony do zasilania, czy działa na baterii.";
+"settingsDecisionUseBotCommentsName" = "Screen bot comments";
+"settingsDecisionUseBotCommentsReads" = "Before your crewmate is told about new comments on a pull request, a comment by a bot, such as a skipped-review notice or a successful deploy, that plainly needs nothing is left out of the notice. It reads the bot's name, where the comment is and its words.";
 "settingsDecisionUseCardReaderChoice" = "Członek załogi widzi, które sprawdzenia nie wypadły pomyślnie, i decyduje, czy napisać kartę od nowa; karta nigdy nie jest wstrzymywana. Możesz to wyłączyć w każdej chwili.";
 "settingsDecisionUseCardReaderCost" = "Dwa krótkie pytania na kartę. Gdy odpowiadają twoje własne modele, zajmuje to za każdym razem kilka sekund i zużywa odrobinę limitu twojego planu.";
 "settingsDecisionUseCardReaderName" = "Sprawdzanie czytelności kart";
@@ -5472,6 +5468,8 @@
 "settingsDecisionsAnswerAwakeSleep" = "pozwól uśpić";
 "settingsDecisionsAnswerAwakeTimed" = "zależy od pory";
 "settingsDecisionsAnswerAwakeUsual" = "jak zwykle";
+"settingsDecisionsAnswerBotNothing" = "plainly needs nothing";
+"settingsDecisionsAnswerBotWork" = "may need a look";
 "settingsDecisionsAnswerComputerKeep" = "zostaw je tam, gdy jest zajęty";
 "settingsDecisionsAnswerComputerNamed" = "wskazany komputer";
 "settingsDecisionsAnswerComputerOther" = "inny komputer, gdy jest zajęty";

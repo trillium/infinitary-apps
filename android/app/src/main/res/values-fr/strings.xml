@@ -6515,6 +6515,8 @@
     <string name="settingsDecisionUseActionReviewReads">En Revue automatique, chaque commande, requête web ou modification hors de la copie de travail qu’un équipier s’apprête à faire est vérifiée avant de s’exécuter, et une action risquée est arrêtée. Elle lit l’action, l’objectif de la tâche, vos mots, le travail récent de l’équipier et les règles de revue de votre organisation.</string>
     <string name="settingsDecisionUseAwakeName">Garder un ordinateur éveillé pendant qu’il travaille</string>
     <string name="settingsDecisionUseAwakeReads">Pendant que votre équipage travaille sur un ordinateur, celui-ci reste éveillé tant qu’il est branché, sauf si vos consignes permanentes disent autre chose. Pour cela, il lit vos consignes permanentes, l’heure locale et si cet ordinateur est branché ou sur batterie.</string>
+    <string name="settingsDecisionUseBotCommentsName">Screen bot comments</string>
+    <string name="settingsDecisionUseBotCommentsReads">Before your crewmate is told about new comments on a pull request, a comment by a bot, such as a skipped-review notice or a successful deploy, that plainly needs nothing is left out of the notice. It reads the bot\'s name, where the comment is and its words.</string>
     <string name="settingsDecisionUseCardReaderChoice">L’équipier voit quelles lectures n’ont pas réussi et décide s’il réécrit la carte ; une carte n’est jamais retenue. Désactivez-le à tout moment.</string>
     <string name="settingsDecisionUseCardReaderCost">Deux courtes questions par carte. Si vos propres modèles répondent, cela prend chaque fois quelques secondes et un peu de l’allocation de votre forfait.</string>
     <string name="settingsDecisionUseCardReaderName">Vérification de lecture des cartes</string>
@@ -6557,6 +6559,8 @@
     <string name="settingsDecisionsAnswerAwakeSleep">le laisser se mettre en veille</string>
     <string name="settingsDecisionsAnswerAwakeTimed">dépend de l’heure</string>
     <string name="settingsDecisionsAnswerAwakeUsual">comme d’habitude</string>
+    <string name="settingsDecisionsAnswerBotNothing">plainly needs nothing</string>
+    <string name="settingsDecisionsAnswerBotWork">may need a look</string>
     <string name="settingsDecisionsAnswerComputerKeep">y rester s’il est occupé</string>
     <string name="settingsDecisionsAnswerComputerNamed">un ordinateur précis</string>
     <string name="settingsDecisionsAnswerComputerOther">un autre ordinateur s’il est occupé</string>

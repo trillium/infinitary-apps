@@ -2345,6 +2345,10 @@ While an enabled runbook asks for the `pull-request-comments` wake (`docs/runboo
   The forge is handed `seen` too, so a comment already read asks for no account or permission again, and a reading with nothing new costs the comment list alone.
   The first reading of a pull request reads every comment already on it.
   For a crewmate told of the wake, a pull request's last-changed time alone no longer sends the contribution-updated wake; a state change still does, and an untold crewmate still hears every activity.
+- **Bot comments**: while the `bot-comments` decision use is on (`docs/decision-models.md`, "The uses"), each new comment by a bot is asked about before the wake, one question each, and a comment answered `nothing`, such as a skipped-review notice, is left out of the wake and still counted in the cursor's `seen`, so it never wakes later.
+  `work`, `unclear`, a failed call, a use that is off and a comment whose words the forge reader did not give all wake the crewmate as before; so does a bot comment beside a person's.
+  Check news is its own wake and still arrives.
+  Only a bot's words are carried from the reader to the screen (`words`, `readPullComments`), never into the wake's facts, and only GitHub's reader gives them.
 - **Whose comments**: the crewmate's own replies are left out by id, since they share the captain's sign-in: the gateway keeps the id of each comment, line comment or review a crewmate's `github_write` sent, on whichever project it went to (`sentComments`), and a line comment inside such a review is left out by its review.
   The kept ids are read after GitHub answers the reading, so a reply sent during it is the crewmate's own too.
   The app's story comment and its comments that carry a batch's stories, by the story marker in them, and a review with no words are left out too.

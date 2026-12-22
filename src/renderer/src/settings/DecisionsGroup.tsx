@@ -784,6 +784,10 @@ const USE_WORDS: Record<
       m.settingsDecisionUseEventScreenCost(),
     ],
   },
+  "bot-comments": {
+    name: m.settingsDecisionUseBotCommentsName,
+    reads: m.settingsDecisionUseBotCommentsReads,
+  },
   "card-reader": {
     name: m.settingsDecisionUseCardReaderName,
     reads: m.settingsDecisionUseCardReaderReads,

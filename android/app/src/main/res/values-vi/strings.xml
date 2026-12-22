@@ -6083,6 +6083,8 @@
     <string name="settingsDecisionUseActionReviewReads">Khi bật Rà soát tự động, mỗi lệnh, yêu cầu web hay chỉnh sửa ngoài bản làm việc mà một thủy thủ sắp thực hiện đều được kiểm tra trước khi chạy, và thao tác rủi ro sẽ bị chặn. Nó đọc thao tác, mục tiêu của tác vụ, lời của bạn, công việc gần đây của thủy thủ và quy tắc rà soát của tổ chức bạn.</string>
     <string name="settingsDecisionUseAwakeName">Giữ máy tính thức khi đang làm việc</string>
     <string name="settingsDecisionUseAwakeReads">Khi thủy thủ đoàn làm việc trên một máy tính, máy sẽ được giữ thức nếu đang cắm sạc, trừ khi các chỉ dẫn của bạn nói khác. Nó đọc các chỉ dẫn của bạn, giờ địa phương và việc máy tính đó đang cắm sạc hay chạy pin.</string>
+    <string name="settingsDecisionUseBotCommentsName">Screen bot comments</string>
+    <string name="settingsDecisionUseBotCommentsReads">Before your crewmate is told about new comments on a pull request, a comment by a bot, such as a skipped-review notice or a successful deploy, that plainly needs nothing is left out of the notice. It reads the bot\'s name, where the comment is and its words.</string>
     <string name="settingsDecisionUseCardReaderChoice">Thủy thủ sẽ thấy những mục đọc nào chưa đạt và quyết định có viết lại thẻ hay không; thẻ không bao giờ bị giữ lại. Bạn có thể tắt bất cứ lúc nào.</string>
     <string name="settingsDecisionUseCardReaderCost">Hai câu hỏi ngắn cho mỗi thẻ. Khi dùng chính mô hình của bạn để trả lời, mỗi lần tốn vài giây và một ít hạn mức gói của bạn.</string>
     <string name="settingsDecisionUseCardReaderName">Kiểm tra độ rõ ràng trên thẻ</string>
@@ -6125,6 +6127,8 @@
     <string name="settingsDecisionsAnswerAwakeSleep">để máy ngủ</string>
     <string name="settingsDecisionsAnswerAwakeTimed">tùy theo giờ</string>
     <string name="settingsDecisionsAnswerAwakeUsual">như thường lệ</string>
+    <string name="settingsDecisionsAnswerBotNothing">plainly needs nothing</string>
+    <string name="settingsDecisionsAnswerBotWork">may need a look</string>
     <string name="settingsDecisionsAnswerComputerKeep">giữ ở đó khi máy bận</string>
     <string name="settingsDecisionsAnswerComputerNamed">một máy tính cụ thể</string>
     <string name="settingsDecisionsAnswerComputerOther">dùng máy khác khi máy bận</string>

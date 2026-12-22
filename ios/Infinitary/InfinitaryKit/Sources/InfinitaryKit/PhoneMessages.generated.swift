@@ -5647,6 +5647,8 @@ public enum PhoneMessages {
     public static func `settingsDecisionUseActionReviewReads`() -> String { PhoneWords.format("settingsDecisionUseActionReviewReads", []) }
     public static func `settingsDecisionUseAwakeName`() -> String { PhoneWords.format("settingsDecisionUseAwakeName", []) }
     public static func `settingsDecisionUseAwakeReads`() -> String { PhoneWords.format("settingsDecisionUseAwakeReads", []) }
+    public static func `settingsDecisionUseBotCommentsName`() -> String { PhoneWords.format("settingsDecisionUseBotCommentsName", []) }
+    public static func `settingsDecisionUseBotCommentsReads`() -> String { PhoneWords.format("settingsDecisionUseBotCommentsReads", []) }
     public static func `settingsDecisionUseCardReaderChoice`() -> String { PhoneWords.format("settingsDecisionUseCardReaderChoice", []) }
     public static func `settingsDecisionUseCardReaderCost`() -> String { PhoneWords.format("settingsDecisionUseCardReaderCost", []) }
     public static func `settingsDecisionUseCardReaderName`() -> String { PhoneWords.format("settingsDecisionUseCardReaderName", []) }
@@ -5689,6 +5691,8 @@ public enum PhoneMessages {
     public static func `settingsDecisionsAnswerAwakeSleep`() -> String { PhoneWords.format("settingsDecisionsAnswerAwakeSleep", []) }
     public static func `settingsDecisionsAnswerAwakeTimed`() -> String { PhoneWords.format("settingsDecisionsAnswerAwakeTimed", []) }
     public static func `settingsDecisionsAnswerAwakeUsual`() -> String { PhoneWords.format("settingsDecisionsAnswerAwakeUsual", []) }
+    public static func `settingsDecisionsAnswerBotNothing`() -> String { PhoneWords.format("settingsDecisionsAnswerBotNothing", []) }
+    public static func `settingsDecisionsAnswerBotWork`() -> String { PhoneWords.format("settingsDecisionsAnswerBotWork", []) }
     public static func `settingsDecisionsAnswerComputerKeep`() -> String { PhoneWords.format("settingsDecisionsAnswerComputerKeep", []) }
     public static func `settingsDecisionsAnswerComputerNamed`() -> String { PhoneWords.format("settingsDecisionsAnswerComputerNamed", []) }
     public static func `settingsDecisionsAnswerComputerOther`() -> String { PhoneWords.format("settingsDecisionsAnswerComputerOther", []) }
@@ -14748,6 +14752,8 @@ extension PhoneWords {
         "settingsDecisionUseActionReviewReads": [],
         "settingsDecisionUseAwakeName": [],
         "settingsDecisionUseAwakeReads": [],
+        "settingsDecisionUseBotCommentsName": [],
+        "settingsDecisionUseBotCommentsReads": [],
         "settingsDecisionUseCardReaderChoice": [],
         "settingsDecisionUseCardReaderCost": [],
         "settingsDecisionUseCardReaderName": [],
@@ -14790,6 +14796,8 @@ extension PhoneWords {
         "settingsDecisionsAnswerAwakeSleep": [],
         "settingsDecisionsAnswerAwakeTimed": [],
         "settingsDecisionsAnswerAwakeUsual": [],
+        "settingsDecisionsAnswerBotNothing": [],
+        "settingsDecisionsAnswerBotWork": [],
         "settingsDecisionsAnswerComputerKeep": [],
         "settingsDecisionsAnswerComputerNamed": [],
         "settingsDecisionsAnswerComputerOther": [],

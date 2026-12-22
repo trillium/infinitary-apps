@@ -5424,6 +5424,8 @@
 "settingsDecisionUseActionReviewReads" = "Na Revisão automática, cada comando, requisição web ou edição fora da cópia de trabalho que um tripulante vai fazer é verificado antes de rodar, e um arriscado é interrompido. Lê a ação, o objetivo da tarefa, suas palavras, o trabalho recente do tripulante e as regras de revisão da sua organização.";
 "settingsDecisionUseAwakeName" = "Manter um computador acordado enquanto trabalha";
 "settingsDecisionUseAwakeReads" = "Enquanto sua tripulação trabalha em um computador, ele fica acordado se estiver na tomada, a menos que suas diretrizes permanentes digam outra coisa. Para isso, lê suas diretrizes permanentes, o horário local e se esse computador está na tomada ou na bateria.";
+"settingsDecisionUseBotCommentsName" = "Screen bot comments";
+"settingsDecisionUseBotCommentsReads" = "Before your crewmate is told about new comments on a pull request, a comment by a bot, such as a skipped-review notice or a successful deploy, that plainly needs nothing is left out of the notice. It reads the bot's name, where the comment is and its words.";
 "settingsDecisionUseCardReaderChoice" = "O tripulante vê quais leituras não passaram e decide se reescreve o cartão; um cartão nunca é retido. Desative quando quiser.";
 "settingsDecisionUseCardReaderCost" = "Duas perguntas curtas por cartão. Com seus próprios modelos respondendo, isso leva alguns segundos e um pouco da franquia do seu plano a cada vez.";
 "settingsDecisionUseCardReaderName" = "Verificação de leitura nos cartões";
@@ -5466,6 +5468,8 @@
 "settingsDecisionsAnswerAwakeSleep" = "deixá-lo dormir";
 "settingsDecisionsAnswerAwakeTimed" = "depende do horário";
 "settingsDecisionsAnswerAwakeUsual" = "como sempre";
+"settingsDecisionsAnswerBotNothing" = "plainly needs nothing";
+"settingsDecisionsAnswerBotWork" = "may need a look";
 "settingsDecisionsAnswerComputerKeep" = "ficar nele se estiver ocupado";
 "settingsDecisionsAnswerComputerNamed" = "um computador específico";
 "settingsDecisionsAnswerComputerOther" = "outro computador se estiver ocupado";

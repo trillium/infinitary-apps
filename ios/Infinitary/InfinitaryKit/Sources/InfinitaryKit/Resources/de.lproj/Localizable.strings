@@ -5424,6 +5424,8 @@
 "settingsDecisionUseActionReviewReads" = "Beim Automatischen Review wird jeder Befehl, jede Webanfrage und jede Änderung außerhalb der Arbeitskopie eines Crewmitglieds geprüft, bevor sie läuft, und eine riskante wird gestoppt. Gelesen werden die Aktion, das Ziel der Aufgabe, deine Worte, die letzte Arbeit des Crewmitglieds und die Review-Regeln deiner Organisation.";
 "settingsDecisionUseAwakeName" = "Einen Computer wach halten, während er arbeitet";
 "settingsDecisionUseAwakeReads" = "Während deine Crew auf einem Computer arbeitet, bleibt er am Netzteil wach, sofern deine dauerhaften Vorgaben nichts anderes sagen. Gelesen werden deine dauerhaften Vorgaben, die Ortszeit und ob der Computer am Netzteil oder im Akkubetrieb läuft.";
+"settingsDecisionUseBotCommentsName" = "Screen bot comments";
+"settingsDecisionUseBotCommentsReads" = "Before your crewmate is told about new comments on a pull request, a comment by a bot, such as a skipped-review notice or a successful deploy, that plainly needs nothing is left out of the notice. It reads the bot's name, where the comment is and its words.";
 "settingsDecisionUseCardReaderChoice" = "Das Crewmitglied sieht, welche Prüfungen nicht bestanden haben, und entscheidet, ob es die Karte umschreibt; eine Karte wird nie zurückgehalten. Schalte das jederzeit aus.";
 "settingsDecisionUseCardReaderCost" = "Zwei kurze Fragen pro Karte. Wenn deine eigenen Modelle antworten, dauert das jedes Mal ein paar Sekunden und kostet etwas vom Kontingent deines Tarifs.";
 "settingsDecisionUseCardReaderName" = "Leseprüfung für Karten";
@@ -5466,6 +5468,8 @@
 "settingsDecisionsAnswerAwakeSleep" = "schlafen lassen";
 "settingsDecisionsAnswerAwakeTimed" = "hängt von der Uhrzeit ab";
 "settingsDecisionsAnswerAwakeUsual" = "wie üblich";
+"settingsDecisionsAnswerBotNothing" = "plainly needs nothing";
+"settingsDecisionsAnswerBotWork" = "may need a look";
 "settingsDecisionsAnswerComputerKeep" = "dort bleiben, wenn er ausgelastet ist";
 "settingsDecisionsAnswerComputerNamed" = "ein bestimmter Computer";
 "settingsDecisionsAnswerComputerOther" = "ein anderer Computer, wenn er ausgelastet ist";

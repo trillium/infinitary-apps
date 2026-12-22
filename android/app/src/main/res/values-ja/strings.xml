@@ -6083,6 +6083,8 @@
     <string name="settingsDecisionUseActionReviewReads">自動レビューでは、乗組員が実行しようとするコマンド、ウェブリクエスト、作業コピー外の編集を実行前に一つずつ確かめ、危険なものを止めます。その操作、タスクの目標、あなたの言葉、乗組員の最近の作業、組織のレビュールールを読み取ります。</string>
     <string name="settingsDecisionUseAwakeName">作業中はコンピューターをスリープさせない</string>
     <string name="settingsDecisionUseAwakeReads">乗組員がコンピューターで作業している間、電源につながっていればスリープさせません。方針で別の指示があればそれに従います。あなたの方針、現地の時刻、そのコンピューターが電源につながっているかバッテリーで動いているかを読み取ります。</string>
+    <string name="settingsDecisionUseBotCommentsName">Screen bot comments</string>
+    <string name="settingsDecisionUseBotCommentsReads">Before your crewmate is told about new comments on a pull request, a comment by a bot, such as a skipped-review notice or a successful deploy, that plainly needs nothing is left out of the notice. It reads the bot\'s name, where the comment is and its words.</string>
     <string name="settingsDecisionUseCardReaderChoice">乗組員はどの確認が通らなかったかを見て、カードを書き直すかどうかを決めます。カードが止められることはありません。いつでもオフにできます。</string>
     <string name="settingsDecisionUseCardReaderCost">カードごとに短い質問を2つ行います。あなた自身のモデルが答える場合、毎回数秒とプランの利用枠を少し使います。</string>
     <string name="settingsDecisionUseCardReaderName">カードの読みやすさの確認</string>
@@ -6125,6 +6127,8 @@
     <string name="settingsDecisionsAnswerAwakeSleep">スリープを許す</string>
     <string name="settingsDecisionsAnswerAwakeTimed">時刻による</string>
     <string name="settingsDecisionsAnswerAwakeUsual">いつもどおり</string>
+    <string name="settingsDecisionsAnswerBotNothing">plainly needs nothing</string>
+    <string name="settingsDecisionsAnswerBotWork">may need a look</string>
     <string name="settingsDecisionsAnswerComputerKeep">忙しくてもそのまま</string>
     <string name="settingsDecisionsAnswerComputerNamed">指定のコンピューター</string>
     <string name="settingsDecisionsAnswerComputerOther">忙しければ別のコンピューター</string>

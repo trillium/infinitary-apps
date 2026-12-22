@@ -141,14 +141,22 @@ export async function readPullComments(
     author: row.user?.login ?? "",
     relation: relationOf(row.user, row.author_association, viewer, roles),
   });
+  // Only a bot's words are carried on, for the bot comment screen (`words`).
+  const words = (row: CommentJson, relation: string) =>
+    relation === "bot" ? { words: row.body ?? "" } : {};
   const story = (row: CommentJson) =>
     (row.body ?? "").includes(STORY_MARKER) ? { story: true as const } : {};
   return [
-    ...comments.map((row) => ({ ...author(row), kind: "comment" as const, ...story(row) })),
+    ...comments.map((row) => {
+      const who = author(row);
+      return { ...who, kind: "comment" as const, ...story(row), ...words(row, who.relation) };
+    }),
     ...lines.map((row) => {
       const line = row.line ?? row.original_line;
+      const who = author(row);
       return {
-        ...author(row),
+        ...who,
+        ...words(row, who.relation),
         kind: "line" as const,
         ...(row.path ? { path: row.path } : {}),
         ...(typeof line === "number" ? { line } : {}),
@@ -160,6 +168,7 @@ export async function readPullComments(
     }),
     ...sent.map((row) => ({
       ...author(row),
+      ...words(row, author(row).relation),
       kind: "review" as const,
       ...(!(row.body ?? "").trim() ? { empty: true as const } : {}),
     })),

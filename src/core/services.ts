@@ -28,6 +28,7 @@ import { startHomeComputerPort } from "./computers/homeComputerPort";
 import { startHomeConnector } from "./connector/homeConnector";
 import type { CoreServices } from "./coreServices";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
+import { botCommentScreen } from "./decisions/botCommentScreen";
 import { startHomeQuestions } from "./decisions/homeQuestions";
 import { startCorrections } from "./decisions/startCorrections";
 import { startTaskTagger } from "./decisions/taskTagger";
@@ -703,6 +704,7 @@ export async function createServices(
     inbox,
     broadcastEvent,
     beforeAct,
+    screenBotComments: (comments) => botCommentScreen(decisions)(comments),
     boardRows: () => taskProtocol.board().tasks,
     later: {
       supervisor: () => supervisor,

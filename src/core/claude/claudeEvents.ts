@@ -263,7 +263,7 @@ export const STOPPED_EARLY_TEXT = "The turn stopped before it finished.";
  * autocompact thrash stop (`rapid_refill_breaker`, three summaries in a row
  * that refilled within three turns), which reaches no prompt the API refused.
  */
-const CONTEXT_LIMIT_REASONS: ReadonlySet<string> = new Set([
+const CONTEXT_OVERFLOW_REASONS: ReadonlySet<string> = new Set([
   "prompt_too_long",
   "blocking_limit",
   "rapid_refill_breaker",
@@ -313,7 +313,7 @@ function turnFailure(
   if (message.api_error_status === 429) return { error, limitRefused: true };
   if (
     typeof message.terminal_reason === "string" &&
-    CONTEXT_LIMIT_REASONS.has(message.terminal_reason)
+    CONTEXT_OVERFLOW_REASONS.has(message.terminal_reason)
   ) {
     return { error, contextOverflow: true };
   }

@@ -11,7 +11,7 @@ An integration test plays five steps on the real crew supervisor and settle code
 
 ## Why
 
-A model check of the settle lock found a sequence in which the held-back approval never runs again. The model's callers were a simplified copy, so it was unknown whether the app's real callers pick the approval up. They do: the end of every crewmate turn runs the task's kept approvals again (`CrewTurns.afterTurn`), and an approval that meets another settle holding the task asks to run again when that settle ends (`KeptMerge.runMergeAuthorization`). No app code changes; the test keeps that behavior from regressing.
+A model check of the settle lock found a sequence in which the held-back approval never runs again. The model's callers were a simplified copy, so it was unknown whether the app's real callers pick the approval up. They do: the end of every crewmate turn runs the task's kept approvals again (`CrewTurns.afterTurn`). No app code changes; the test keeps that rerun from regressing. It does not guard the retry an approval asks for when it meets another settle holding the task (`KeptMerge.runMergeAuthorization`): in this sequence that retry runs while the crewmate still works and does nothing, and the test passes without it.
 
 ## Where it lives
 
@@ -23,4 +23,4 @@ Upstream main 7fdd090c2 has no test of this sequence. Its `settleLocks.ts` and `
 
 ## For the merge
 
-Keep. If upstream changes when a kept approval runs again, run this test and update it to the new callers.
+Keep. If upstream changes what runs a task's kept approvals when a crewmate's turn ends, run this test and update it to the new caller. A change to the retry after another settle is not checked by this test.

@@ -74,10 +74,9 @@ describe("a kept merge approval that held back while its crewmate worked", () =>
       prUrl: "https://github.com/o/r/pull/7",
     });
 
-    // Each merge request a host takes, in order, and the most out at once.
+    // Each merge request as it leaves for its host and as its answer comes
+    // back, in order: one answered before the next leaves is one at a time.
     const order: string[] = [];
-    let out = 0;
-    let mostOut = 0;
     const yOut = deferred<void>();
     const yAnswers = deferred<void>();
     for (const [name, forge] of [
@@ -85,8 +84,6 @@ describe("a kept merge approval that held back while its crewmate worked", () =>
       ["Y", y],
     ] as const) {
       forge.beforeLeaving = async () => {
-        out += 1;
-        mostOut = Math.max(mostOut, out);
         order.push(`${name} out`);
         if (name === "Y") {
           yOut.resolve();
@@ -98,7 +95,6 @@ describe("a kept merge approval that held back while its crewmate worked", () =>
         try {
           return await putIn(...args);
         } finally {
-          out -= 1;
           order.push(`${name} answered`);
         }
       };
@@ -164,6 +160,5 @@ describe("a kept merge approval that held back while its crewmate worked", () =>
     h.crewmate.finishPrompt();
     await vi.waitFor(() => expect(x.merges).toEqual([APPROVED]));
     expect(order).toEqual(["Y out", "Y answered", "X out", "X answered"]);
-    expect(mostOut).toBe(1);
   });
 });

@@ -1,3 +1,4 @@
+import * as m from "@shared/i18n/messages.generated";
 import type { ActionType } from "../cursorless/lib-common/index";
 
 /**
@@ -5,7 +6,7 @@ import type { ActionType } from "../cursorless/lib-common/index";
  * cheatsheet"): one row for every action id, which three readers share so they
  * cannot drift apart. The window refuses an action whose row says `none` by
  * name before the engine runs (`refusalOf`, used by `runCommandServerRequest`
- * and by `WindowEditor`'s own refusals), the Cheatsheet panel lists the rows
+ * and by `WindowEditor` for the actions it refuses by name), the Cheatsheet panel lists the rows
  * that work (`scripts/generate-cursorless-cheatsheet.ts`), and the browser test
  * `tests/browser/cursorless-cheatsheet.test.ts` runs each row against the
  * engine and expects its answer.
@@ -17,15 +18,13 @@ import type { ActionType } from "../cursorless/lib-common/index";
  */
 export type ActionSupport =
   | { where: "any" | "box" | "card"; label: string; means?: string }
-  | { where: "none"; label: string; words?: string };
+  | { where: "none"; label: string; words?: () => string };
 
-/** Why Cursorless cannot do an action on the window's text, in words Talon prints. */
-// i18n-exempt: the answer of a Talon command, read where Talon prints it
-export const NOT_IN_WINDOW = (what: string) => `${what} has no meaning on Infinitary's window`;
-// i18n-exempt: the answer of a Talon command, read where Talon prints it
-export const ONE_SELECTION_WORDS = "The window has one selection, so a command cannot add another";
+/** Why Cursorless cannot do an action on the window's text, in words the hat status line shows and Talon prints. */
+export const NOT_IN_WINDOW = (what: string) => m.hatsAnswerNotInWindow({ what });
+export const ONE_SELECTION_WORDS = () => m.hatsAnswerOneSelection();
 
-const none = (label: string, words?: string): ActionSupport => ({
+const none = (label: string, words?: () => string): ActionSupport => ({
   where: "none",
   label,
   ...(words ? { words } : {}),
@@ -67,7 +66,7 @@ export const ACTION_SUPPORT: Readonly<Record<ActionType, ActionSupport>> = {
   flashTargets: any("Flash"),
   foldRegion: card("Fold", "Close its section or thread"),
   followLink: any("Follow", "Press link or button"),
-  followLinkAside: card("Follow split", "Press link or button"),
+  followLinkAside: card("Follow split", "Show its task's Browser tab beside the card"),
   gitAccept: none("Git accept"),
   gitRevert: none("Git revert"),
   gitStage: none("Git stage"),
@@ -85,7 +84,7 @@ export const ACTION_SUPPORT: Readonly<Record<ActionType, ActionSupport>> = {
   remove: box("Chuck"),
   rename: none("Rename"),
   revealDefinition: card("Define", "Open its task"),
-  revealTypeDefinition: card("Define type", "Open its task"),
+  revealTypeDefinition: card("Define type", "Show only its project's tasks"),
   reverseTargets: box("Reverse"),
   scrollToBottom: any("Bottom"),
   scrollToCenter: any("Center"),
@@ -127,7 +126,7 @@ export function refusalOf(action: string | null): string | null {
   if (action === null) return null;
   const row = (ACTION_SUPPORT as Readonly<Record<string, ActionSupport | undefined>>)[action];
   if (!row || row.where !== "none") return null;
-  return row.words ?? NOT_IN_WINDOW(row.label);
+  return row.words?.() ?? NOT_IN_WINDOW(row.label);
 }
 
 /**

@@ -91012,6 +91012,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `That selection runs over more than one line of a card's own page, which a Talon command cannot select`;
   }
+  function hatsAnswerCheatsheetOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé Çûŕšöŕļéšš çĥéáţšĥééţ îš öƒƒ îñ Šéţţîñĝš, Ķéýƀöáŕð ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The Cursorless cheatsheet is off in Settings, Keyboard‬`;
+    }
+    return `The Cursorless cheatsheet is off in Settings, Keyboard`;
+  }
   function hatsAnswerControl(input2) {
     const id2 = input2.id;
     switch (currentLanguage()) {
@@ -91965,15 +91974,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `wing`;
   }
-  function hatsWhatBreakpoint() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Ɓŕéáķ þöîñţ ~~~~]`;
-      case "ar-XB":
-        return `‮Break point‬`;
-    }
-    return `Break point`;
-  }
   function hatsWhatCopy() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -92001,60 +92001,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `That editor`;
   }
-  function hatsWhatExtract() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Éẋţŕáçţ ~~~]`;
-      case "ar-XB":
-        return `‮Extract‬`;
-    }
-    return `Extract`;
-  }
-  function hatsWhatGitAccept() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Ĝîţ áççéþţ ~~~~]`;
-      case "ar-XB":
-        return `‮Git accept‬`;
-    }
-    return `Git accept`;
-  }
-  function hatsWhatGitRevert() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Ĝîţ ŕéṽéŕţ ~~~~]`;
-      case "ar-XB":
-        return `‮Git revert‬`;
-    }
-    return `Git revert`;
-  }
-  function hatsWhatGitStage() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Ĝîţ šţáĝé ~~~]`;
-      case "ar-XB":
-        return `‮Git stage‬`;
-    }
-    return `Git stage`;
-  }
-  function hatsWhatGitUnstage() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Ĝîţ ûñšţáĝé ~~~~]`;
-      case "ar-XB":
-        return `‮Git unstage‬`;
-    }
-    return `Git unstage`;
-  }
-  function hatsWhatIndent() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Îñðéñţ ~~]`;
-      case "ar-XB":
-        return `‮Indent‬`;
-    }
-    return `Indent`;
-  }
   function hatsWhatInsertLine() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -92073,15 +92019,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Notebook cells`;
   }
-  function hatsWhatOutdent() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Öûţðéñţ ~~~]`;
-      case "ar-XB":
-        return `‮Outdent‬`;
-    }
-    return `Outdent`;
-  }
   function hatsWhatPaste() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -92090,15 +92027,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Pasting through the editor‬`;
     }
     return `Pasting through the editor`;
-  }
-  function hatsWhatRename() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Ŕéñáɱé ~~]`;
-      case "ar-XB":
-        return `‮Rename‬`;
-    }
-    return `Rename`;
   }
   function hatsWordMoved() {
     switch (currentLanguage()) {
@@ -282538,6 +282466,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsAnswerAnnotateNoBox,
     hatsAnswerAnnotateUnreachable,
     hatsAnswerCardPage,
+    hatsAnswerCheatsheetOff,
     hatsAnswerControl,
     hatsAnswerFindEmpty,
     hatsAnswerMoved,
@@ -282582,21 +282511,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsShapeHole,
     hatsShapePlay,
     hatsShapeWing,
-    hatsWhatBreakpoint,
     hatsWhatCopy,
     hatsWhatCursor,
     hatsWhatEditor,
-    hatsWhatExtract,
-    hatsWhatGitAccept,
-    hatsWhatGitRevert,
-    hatsWhatGitStage,
-    hatsWhatGitUnstage,
-    hatsWhatIndent,
     hatsWhatInsertLine,
     hatsWhatNotebook,
-    hatsWhatOutdent,
     hatsWhatPaste,
-    hatsWhatRename,
     hatsWordMoved,
     integrationsAheadAllow,
     integrationsAheadExact,
@@ -290236,6 +290156,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsAnswerAnnotateNoBox": [],
     "hatsAnswerAnnotateUnreachable": [],
     "hatsAnswerCardPage": [],
+    "hatsAnswerCheatsheetOff": [],
     "hatsAnswerControl": ["id"],
     "hatsAnswerFindEmpty": [],
     "hatsAnswerMoved": [],
@@ -290280,21 +290201,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsShapeHole": [],
     "hatsShapePlay": [],
     "hatsShapeWing": [],
-    "hatsWhatBreakpoint": [],
     "hatsWhatCopy": [],
     "hatsWhatCursor": [],
     "hatsWhatEditor": [],
-    "hatsWhatExtract": [],
-    "hatsWhatGitAccept": [],
-    "hatsWhatGitRevert": [],
-    "hatsWhatGitStage": [],
-    "hatsWhatGitUnstage": [],
-    "hatsWhatIndent": [],
     "hatsWhatInsertLine": [],
     "hatsWhatNotebook": [],
-    "hatsWhatOutdent": [],
     "hatsWhatPaste": [],
-    "hatsWhatRename": [],
     "hatsWordMoved": [],
     "integrationsAheadAllow": [],
     "integrationsAheadExact": ["path"],

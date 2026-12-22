@@ -37,8 +37,6 @@ import { cursorlessEngine, nameHats, setPrePhraseVersion } from "./engineHost";
 
 // i18n-exempt: Talon's own word for a command that ran
 const DONE = "Done";
-// i18n-exempt: the answer of a Talon command, read where Talon prints it
-const CHEATSHEET_OFF = "The Cursorless cheatsheet is off in Settings, Keyboard";
 
 /** The window command the cheatsheet panel's one command runs (`src/panels/cursorless/manifest.json`). */
 export const CHEATSHEET_COMMAND = "panel:cursorless/open";
@@ -206,7 +204,8 @@ async function answerRequest(
     }
     case "cursorless.showCheatsheet": {
       // Talon's "cursorless cheat sheet" asks the window to draw the page itself, so no browser tab opens.
-      if (!cheatsheetView().settings.enabled) return { ran: false, message: CHEATSHEET_OFF };
+      if (!cheatsheetView().settings.enabled)
+        return { ran: false, message: m.hatsAnswerCheatsheetOff() };
       const answer = await runWindowCommand(CHEATSHEET_COMMAND);
       return answer.ran ? { ran: true, message: DONE } : answer;
     }

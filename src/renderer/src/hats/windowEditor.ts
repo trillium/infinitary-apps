@@ -24,6 +24,7 @@ import {
 } from "../cursorless/lib-engine/snippets/vendor/vscodeSnippet/snippetParser";
 import { editMessageBox } from "../design/core/ComposerField";
 import { giveFocusBack } from "../plugins/frames/frameFocus";
+import { NOT_IN_WINDOW, ONE_SELECTION_WORDS, refusalOf } from "./cursorlessSupport";
 import { pressControlAround } from "./doorPress";
 import { actOnCardLine, type CardBoxes, measureCardLine } from "./frameActs";
 import {
@@ -45,8 +46,7 @@ import {
   pointIn,
 } from "./hatTargets";
 
-/** Why Cursorless cannot do an action on the window's text, in words the hat status line shows and Talon prints. */
-export const NOT_IN_WINDOW = (what: string) => m.hatsAnswerNotInWindow({ what });
+export { NOT_IN_WINDOW, ONE_SELECTION_WORDS } from "./cursorlessSupport";
 export const CURSOR_NAMED_ANOTHER_WAY = () => NOT_IN_WINDOW(m.hatsWhatCursor());
 export const NOTHING_TO_FOLLOW = () => m.hatsAnswerNothingToFollow();
 export const NOT_AVAILABLE = () => m.hatsAnswerNotAvailable();
@@ -54,7 +54,6 @@ export const READ_ONLY_WORDS = () => m.hatsAnswerReadOnly();
 export const MOVED_WORDS = () => m.hatsAnswerMoved();
 export const CARD_PAGE_WORDS = () => m.hatsAnswerCardPage();
 export const NO_CARET_WORDS = () => m.hatsAnswerNoCaret();
-export const ONE_SELECTION_WORDS = () => m.hatsAnswerOneSelection();
 
 /** The card frames a Talon edit of the running command changed, which a focusing selection then returns focus to (the page restores the caret). */
 const cardsEdited = new Set<HTMLIFrameElement>();
@@ -548,18 +547,23 @@ abstract class WindowEditorBase implements EditableTextEditor {
 
   editNewNotebookCellAbove = this.unsupported(() => m.hatsWhatNotebook());
   editNewNotebookCellBelow = this.unsupported(() => m.hatsWhatNotebook());
-  toggleBreakpoint = this.unsupported(() => m.hatsWhatBreakpoint());
-  indentLine = this.unsupported(() => m.hatsWhatIndent());
-  outdentLine = this.unsupported(() => m.hatsWhatOutdent());
+  toggleBreakpoint = this.refuses("toggleLineBreakpoint");
+  indentLine = this.refuses("indentLine");
+  outdentLine = this.refuses("outdentLine");
   insertLineAfter = this.unsupported(() => m.hatsWhatInsertLine());
-  rename = this.unsupported(() => m.hatsWhatRename());
-  extractVariable = this.unsupported(() => m.hatsWhatExtract());
-  gitAccept = this.unsupported(() => m.hatsWhatGitAccept());
-  gitRevert = this.unsupported(() => m.hatsWhatGitRevert());
-  gitStageFile = this.unsupported(() => m.hatsWhatGitStage());
-  gitUnstageFile = this.unsupported(() => m.hatsWhatGitUnstage());
-  gitStageRange = this.unsupported(() => m.hatsWhatGitStage());
-  gitUnstageRange = this.unsupported(() => m.hatsWhatGitUnstage());
+  rename = this.refuses("rename");
+  extractVariable = this.refuses("extractVariable");
+  gitAccept = this.refuses("gitAccept");
+  gitRevert = this.refuses("gitRevert");
+  gitStageFile = this.refuses("gitStage");
+  gitUnstageFile = this.refuses("gitUnstage");
+  gitStageRange = this.refuses("gitStage");
+  gitUnstageRange = this.refuses("gitUnstage");
+
+  /** The words of a refusal are the support table's, which the door reads first (`cursorlessSupport.ts`). */
+  private refuses(action: string): () => Promise<void> {
+    return () => Promise.reject(new Error(refusalOf(action) ?? NOT_IN_WINDOW(action)));
+  }
 
   private unsupported(what: () => string): () => Promise<void> {
     return () => Promise.reject(new Error(NOT_IN_WINDOW(what())));

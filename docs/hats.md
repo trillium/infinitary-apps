@@ -163,9 +163,9 @@ The card reads; it never writes.
 The page's rows come from one place:
 
 - `src/renderer/src/cursorless/lib-common/cheatsheet/` is Cursorless's `getCheatsheetInfo` at the pinned commit, with the spoken forms and meanings Cursorless itself shows.
-- `src/renderer/src/hats/cursorlessSupport.ts` holds one typed support table over every Cursorless action id: it works on any word, works where text can be edited (a message box, and a card's text box except for snippets), or is not here, with its reason.
-  The Talon door refuses a not-here action by that reason before reading any text, and `WindowEditor`'s refusals read the same table.
-  Scout all and snip make are refused with Infinitary's own words.
+- `src/renderer/src/hats/cursorlessSupport.ts` holds one typed support table over every Cursorless action id: it works on any word, works on the card or task a hat sits in (Annotate, a window command; it says in words when the hat sits in no card), works where text can be edited (a message box, and a card's text box except for snippets), or is not here, with its reason.
+  The Talon door refuses a not-here action by that reason before reading any text, and `WindowEditor` reads the same table for the refusals of the actions the engine reaches it through (indent, dedent, break point, rename, extract and git).
+  Scout all finds the words in the Tasks panel; snip make is refused with Infinitary's own words.
   The same file lists the scopes, modifiers, paired delimiters and marks that work.
 - `scripts/generate-cursorless-cheatsheet.ts` writes `src/panels/cursorless/data.generated.ts` from both; `pnpm check` runs it with `--check`, and `src/renderer/src/hats/cheatsheetBuild.test.ts` fails when the file is stale.
 
@@ -191,7 +191,7 @@ Vertical ranges, a compound target that needs a cursor on each of several target
 `tests/browser/card-hats-note-box.test.tsx` chucks a word in Annotate's note box.
 `tests/e2e/cursorless-frame-hats.spec.ts` takes and chucks words by their hats inside a card, brings a word of the card and of the window into the card's text box, finds none over a password box, and, in a fill panel, shows hats over the first rows, moves them with a scroll inside the panel and takes a word there.
 `tests/e2e/hats-view.spec.ts` joins a second app to a first mate as its window: one run reads and saves the first mate's Cursorless row, the other withholds `hats-settings` and expects the update-there words and no hats.
-`tests/browser/cursorless-cheatsheet.test.ts` runs every action of the support table through the engine in a real page (a working row must run, any other row must be refused in the table's words), the listed scopes, modifiers, paired delimiters and marks, and Talon's `cursorless.showCheatsheet`.
+`tests/browser/cursorless-cheatsheet.test.ts` runs every action of the support table through the engine in a real page (a row marked any or box must run, a row marked none must be refused in the table's words, and a card row must say in its own words what it needs on a page with no card), the listed scopes, modifiers, paired delimiters and marks, and Talon's `cursorless.showCheatsheet`.
 `tests/e2e/cursorless-cheatsheet.spec.ts` opens the card by ⌃⌥/ (a Mac's key), by command search and by the door request.
 A window started again reads the row once more when its first mate answers (`rereadHats`, held by `hatsState.test.ts` and, through the store's return to reach, `store.reconnect.test.ts`).
 A journey's launch (`launchApp`) saves the hats row off in the launched folder before the app starts, unless the journey passes `hats: true` or already saved a row, so a journey that does not test hats keeps its pixels and hit tests and the board counts no task.

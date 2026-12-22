@@ -2527,6 +2527,7 @@ hatsActionTake
 hatsAnswerAnnotateNoBox		
 hatsAnswerAnnotateUnreachable		
 hatsAnswerCardPage		
+hatsAnswerCheatsheetOff		
 hatsAnswerControl	id	
 hatsAnswerFindEmpty		
 hatsAnswerMoved		
@@ -2571,21 +2572,12 @@ hatsShapeFrame
 hatsShapeHole		
 hatsShapePlay		
 hatsShapeWing		
-hatsWhatBreakpoint		
 hatsWhatCopy		
 hatsWhatCursor		
 hatsWhatEditor		
-hatsWhatExtract		
-hatsWhatGitAccept		
-hatsWhatGitRevert		
-hatsWhatGitStage		
-hatsWhatGitUnstage		
-hatsWhatIndent		
 hatsWhatInsertLine		
 hatsWhatNotebook		
-hatsWhatOutdent		
 hatsWhatPaste		
-hatsWhatRename		
 hatsWordMoved		
 integrationsAheadAllow		
 integrationsAheadExact	path	

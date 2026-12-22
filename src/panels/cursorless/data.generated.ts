@@ -154,7 +154,7 @@ export const CHEATSHEET_DATA: CheatsheetData = {
           "variations": [
             {
               "spokenForm": "type deaf <target>",
-              "description": "Open its task"
+              "description": "Show only its project's tasks"
             }
           ]
         },
@@ -214,7 +214,7 @@ export const CHEATSHEET_DATA: CheatsheetData = {
           "variations": [
             {
               "spokenForm": "follow split <target>",
-              "description": "Press link or button"
+              "description": "Show its task's Browser tab beside the card"
             }
           ]
         },

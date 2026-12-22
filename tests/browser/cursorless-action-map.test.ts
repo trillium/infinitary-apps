@@ -500,7 +500,22 @@ test("a card command on a hat outside every card is refused, and a task view ope
   await runCommandOn("cards.next", target, run);
   expect(ran).toEqual(["cards.next"]);
   // A command on one card, such as Find in this card, is refused outside every card and runs nowhere.
-  for (const id of ["cards.find", "cards.select-words", "cards.next-tab"])
+  for (const id of [
+    "cards.find",
+    "cards.select-words",
+    "cards.next-tab",
+    "cards.share",
+    "cards.link-input",
+    "cards.show-timeline",
+    "task.switch-model",
+    "task.move-computer",
+    "task.close-done",
+    "task.edit-tags",
+    "cards.show-cards",
+    "cards.next-question",
+    "cards.previous-question",
+    "cards.unanswered-question",
+  ])
     await expect(runCommandOn(id, target, run)).rejects.toThrow(m.hatsAnswerNoCard());
   expect(ran).toEqual(["cards.next"]);
 });
@@ -637,7 +652,7 @@ test("a refusal of the door is left for the status line in the words Talon is to
     [command({ name: "rename", target: hatOn("beta") })],
     runner,
   );
-  const words = m.hatsAnswerNotInWindow({ what: m.hatsWhatRename() });
+  const words = m.hatsAnswerNotInWindow({ what: "Rename" });
   expect(answer).toMatchObject({ ran: false, message: words });
   expect(hatNoticeWords()).toBe(words);
 });

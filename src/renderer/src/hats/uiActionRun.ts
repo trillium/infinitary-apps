@@ -1,7 +1,7 @@
 import { taskLifecycleOpSchema } from "@shared/cardEffects";
 import * as m from "@shared/i18n/messages.generated";
 import { uiActionOf } from "@shared/uiActions";
-import { goToPlace, taskNamed } from "../app/goTo";
+import { goToPlace } from "../app/goTo";
 import { shownEntry } from "../app/stack";
 import { useShellStore } from "../app/store";
 import { taskKeyIndex } from "../cards/taskLinks";
@@ -79,8 +79,9 @@ const TASK_VIEW_COMMANDS = new Set([
 ]);
 
 /**
- * Window commands that act on one card, which a hat outside every card cannot
- * name. The commands of the card list (next, previous, go to, minimize all) name no card and run anywhere.
+ * Window commands that act on the shown card or on its task, which a hat
+ * outside every card cannot name. The commands that move through the card
+ * list (next, previous, go to, minimize all) name no card and run anywhere.
  */
 const CARD_COMMANDS = new Set([
   "cards.find",
@@ -113,6 +114,17 @@ const CARD_COMMANDS = new Set([
   "cards.show-crewmate",
   "cards.show-browser",
   "focus.card-actions",
+  "cards.share",
+  "cards.link-input",
+  "cards.show-timeline",
+  "cards.show-cards",
+  "cards.next-question",
+  "cards.previous-question",
+  "cards.unanswered-question",
+  "task.switch-model",
+  "task.move-computer",
+  "task.close-done",
+  "task.edit-tags",
 ]);
 
 /** Shows another task's own view: its record, its crewmate's work or its browser. */

@@ -2533,6 +2533,7 @@ public enum PhoneMessages {
     public static func `hatsAnswerAnnotateNoBox`() -> String { PhoneWords.format("hatsAnswerAnnotateNoBox", []) }
     public static func `hatsAnswerAnnotateUnreachable`() -> String { PhoneWords.format("hatsAnswerAnnotateUnreachable", []) }
     public static func `hatsAnswerCardPage`() -> String { PhoneWords.format("hatsAnswerCardPage", []) }
+    public static func `hatsAnswerCheatsheetOff`() -> String { PhoneWords.format("hatsAnswerCheatsheetOff", []) }
     public static func `hatsAnswerControl`(`id`: String) -> String { PhoneWords.format("hatsAnswerControl", [`id`]) }
     public static func `hatsAnswerFindEmpty`() -> String { PhoneWords.format("hatsAnswerFindEmpty", []) }
     public static func `hatsAnswerMoved`() -> String { PhoneWords.format("hatsAnswerMoved", []) }
@@ -2577,21 +2578,12 @@ public enum PhoneMessages {
     public static func `hatsShapeHole`() -> String { PhoneWords.format("hatsShapeHole", []) }
     public static func `hatsShapePlay`() -> String { PhoneWords.format("hatsShapePlay", []) }
     public static func `hatsShapeWing`() -> String { PhoneWords.format("hatsShapeWing", []) }
-    public static func `hatsWhatBreakpoint`() -> String { PhoneWords.format("hatsWhatBreakpoint", []) }
     public static func `hatsWhatCopy`() -> String { PhoneWords.format("hatsWhatCopy", []) }
     public static func `hatsWhatCursor`() -> String { PhoneWords.format("hatsWhatCursor", []) }
     public static func `hatsWhatEditor`() -> String { PhoneWords.format("hatsWhatEditor", []) }
-    public static func `hatsWhatExtract`() -> String { PhoneWords.format("hatsWhatExtract", []) }
-    public static func `hatsWhatGitAccept`() -> String { PhoneWords.format("hatsWhatGitAccept", []) }
-    public static func `hatsWhatGitRevert`() -> String { PhoneWords.format("hatsWhatGitRevert", []) }
-    public static func `hatsWhatGitStage`() -> String { PhoneWords.format("hatsWhatGitStage", []) }
-    public static func `hatsWhatGitUnstage`() -> String { PhoneWords.format("hatsWhatGitUnstage", []) }
-    public static func `hatsWhatIndent`() -> String { PhoneWords.format("hatsWhatIndent", []) }
     public static func `hatsWhatInsertLine`() -> String { PhoneWords.format("hatsWhatInsertLine", []) }
     public static func `hatsWhatNotebook`() -> String { PhoneWords.format("hatsWhatNotebook", []) }
-    public static func `hatsWhatOutdent`() -> String { PhoneWords.format("hatsWhatOutdent", []) }
     public static func `hatsWhatPaste`() -> String { PhoneWords.format("hatsWhatPaste", []) }
-    public static func `hatsWhatRename`() -> String { PhoneWords.format("hatsWhatRename", []) }
     public static func `hatsWordMoved`() -> String { PhoneWords.format("hatsWordMoved", []) }
     public static func `integrationsAheadAllow`() -> String { PhoneWords.format("integrationsAheadAllow", []) }
     public static func `integrationsAheadExact`(`path`: String) -> String { PhoneWords.format("integrationsAheadExact", [`path`]) }
@@ -11671,6 +11663,7 @@ extension PhoneWords {
         "hatsAnswerAnnotateNoBox": [],
         "hatsAnswerAnnotateUnreachable": [],
         "hatsAnswerCardPage": [],
+        "hatsAnswerCheatsheetOff": [],
         "hatsAnswerControl": ["id"],
         "hatsAnswerFindEmpty": [],
         "hatsAnswerMoved": [],
@@ -11715,21 +11708,12 @@ extension PhoneWords {
         "hatsShapeHole": [],
         "hatsShapePlay": [],
         "hatsShapeWing": [],
-        "hatsWhatBreakpoint": [],
         "hatsWhatCopy": [],
         "hatsWhatCursor": [],
         "hatsWhatEditor": [],
-        "hatsWhatExtract": [],
-        "hatsWhatGitAccept": [],
-        "hatsWhatGitRevert": [],
-        "hatsWhatGitStage": [],
-        "hatsWhatGitUnstage": [],
-        "hatsWhatIndent": [],
         "hatsWhatInsertLine": [],
         "hatsWhatNotebook": [],
-        "hatsWhatOutdent": [],
         "hatsWhatPaste": [],
-        "hatsWhatRename": [],
         "hatsWordMoved": [],
         "integrationsAheadAllow": [],
         "integrationsAheadExact": ["path"],

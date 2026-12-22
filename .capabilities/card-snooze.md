@@ -15,7 +15,7 @@ Put aside keeps a card off the stack until the captain brings it back by hand; a
 
 ## Where it lives
 
-src/shared/cardSnooze.ts, src/core/orchestrator (cardService, cardEmit, cardRelease, stackHold, integrationAsks), src/core/storage (cardMigrations `addCardSnooze`, cardStore, migrations, db, and pluginKindMigration.ts, where this commit moved `addPluginKind` out of migrations.ts), src/core/notifications.ts, src/core/axi/captainCommands.ts, src/core/connection/cardCompatibility.ts, src/main/view/homeCardReads.ts, src/panels/now (the Tasks rows), src/renderer/src/app (stage/SnoozeMenu, stage/CardList, cardActions, shellCommands, commandRefusals, cardSearchRows, snoozeWords), src/renderer/src/design/cards/CardSize.tsx, docs/card-threads.md ("Snooze"), docs/keyboard.md, docs/saved-data-compatibility.md ("Snoozed cards"), docs/axi-commands.md, the docs site's cards-and-decisions and keyboard pages, and tests/e2e/card-snooze.spec.ts
+src/shared/cardSnooze.ts, src/core/orchestrator (cardService, cardEmit, cardRelease, cardPlace, integrationAsks), src/shared/cardPlace.ts (the aside place's `until`), src/core/storage (cardMigrations `addCardSnooze`, cardStore, migrations, db), src/core/notifications.ts, src/core/axi/captainCommands.ts, src/core/connection/cardCompatibility.ts, src/main/view/homeCardReads.ts, src/panels/now (the Tasks rows), src/renderer/src/app (stage/SnoozeMenu, stage/CardList, cardActions, shellCommands, commandRefusals, cardSearchRows, snoozeWords), src/renderer/src/design/cards/CardSize.tsx, docs/card-threads.md ("Snooze"), docs/keyboard.md, docs/saved-data-compatibility.md ("Snoozed cards"), docs/axi-commands.md, the docs site's cards-and-decisions and keyboard pages, and tests/e2e/card-snooze.spec.ts
 
 ## Checked against upstream
 

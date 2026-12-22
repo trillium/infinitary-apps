@@ -2,7 +2,7 @@ import type { StripPage } from "@shared/conversation";
 import type { DeviceArrival } from "@shared/deviceArrival";
 import type { ThisMac } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
-import type { FirstMatesView } from "@shared/firstMates";
+import type { FirstMatesView, ShowFirstMateRefusal } from "@shared/firstMates";
 import type { CrewWord, FirstRunView } from "@shared/firstRun";
 import type { LastRound, LastTurn } from "@shared/lastTurn";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
@@ -17,7 +17,7 @@ import {
 } from "../character/crew/crewSignal";
 import { requestCharacterEmote } from "../character/emoteSignal";
 import { stageNow } from "../character/stageClock";
-import { changesOff, changesOffWords, isView } from "../devices/viewWords";
+import { changesOff, changesOffWords, isView, linkCameBack } from "../devices/viewWords";
 import { rereadHats } from "../hats/hatsState";
 import {
   beginPointing,
@@ -25,8 +25,9 @@ import {
   settingsPlaceState,
 } from "../plugins/point/settingsPlace";
 import { appReadExecutor, readBoardWithoutClosed } from "../plugins/reads/appExecutor";
-import { resyncReads } from "../plugins/reads/resync";
+import { resyncReads, retryFailedReads } from "../plugins/reads/resync";
 import type { AccountArrival } from "../settings/accountArrival";
+import { readSecretsOffer } from "../settings/secretsTabOf";
 import { detectVoiceSupport } from "../voice/voiceInput";
 import { recognizerPlace } from "../voice/whisperClient";
 import { followAnswerCards } from "./answerCard";
@@ -56,6 +57,9 @@ import { type VoiceSlice, voiceSlice } from "./voice";
  * working crewmate heats only its own glyph in the orbit).
  */
 export type ShellView = "home" | "settings";
+
+/** What command search lists alone: open cards (Go to a card) or Settings' rows (Find a setting). */
+export type CommandSearchOnly = "cards" | "settings" | null;
 
 /** The window's own state: where it is, what it read from the core, and its boot. */
 type ShellCore = {
@@ -120,6 +124,12 @@ type ShellCore = {
   initialized: boolean;
   /** Boot cards are present without an entrance; later shown surfaces may reveal. */
   cardsSnapshotLoaded: boolean;
+  /**
+   * The window's last read of the cards failed, so `cardsSnapshotLoaded`
+   * waits on a read nothing else would ask: the next return to reach asks it
+   * again (applyThisMac), as sightings wait on a loaded stack (useSeenReport).
+   */
+  cardsReadFailed: boolean;
   bootCardId: string | null;
   /**
    * Settings section to select when opening Settings (the restore card
@@ -140,6 +150,12 @@ type ShellCore = {
    * once by that section.
    */
   settingsItem: { section: string; item: string } | null;
+  /**
+   * The row Settings lands on (`src/shared/settingsPlaces.ts`): scrolled into
+   * view, its control ringed and the row marked. Set beside `settingsItem`, so
+   * a section that reads its own item keeps it; consumed once by the screen.
+   */
+  settingsLanding: { section: string; item: string } | null;
   /**
    * A card asking for a model account's sign-in: Settings -> Intelligence
    * lands on that account's row, or its provider's Add account chip, in the
@@ -224,17 +240,36 @@ type ShellCore = {
    */
   firstMateTakeOver: string | null;
   /**
-   * Whether Settings -> Secrets is offered here (`inf:secrets:shown`,
-   * docs/secrets.md): a build without protected storage has no tab and its
-   * command is not listed. False until read, and on a Mac that controls another.
+   * The first mate a switch to it was just refused for, with why, which its
+   * item in the switcher and its row in Settings -> Devices say until the
+   * next switch or the menu closes (`showFirstMate`).
+   */
+  firstMateRefused: { id: string; refused: ShowFirstMateRefusal } | null;
+  /**
+   * Whether the first mate's computer keeps protected storage
+   * (`inf:secrets:shown`, docs/secrets.md): without it, Settings -> Secrets
+   * holds only Signed-in sites (`secretsSitesOnly`) or is not offered, and
+   * Move from another tool is not listed. False until read; on a Mac that
+   * controls another, the first mate's computer answers it.
    */
   secretsShown: boolean;
+  /**
+   * Whether Settings -> Secrets is offered for Signed-in sites alone: no
+   * protected storage, but task browsers kept (`readSecretsOffer`,
+   * `secretsTabOf`). False until read.
+   */
+  secretsSitesOnly: boolean;
   /**
    * Whether no crewmate's use that needs a new approval can be allowed here (`secretsCrewOff`,
    * docs/secrets.md, "On a computer that cannot confirm you"), as
    * `inf:secrets:shown` answers it: Move from another tool's command is off.
    */
   secretsCrewOff: boolean;
+  /**
+   * Whether calls with the first mate are offered here (`inf:call:shown`,
+   * docs/live-voice.md, "Where calls are offered"). False until read.
+   */
+  callsShown: boolean;
   /**
    * Reads the stage again from the Mac this one controls, after a gap it
    * could not replay (that Mac restarted, or this one was away too long),
@@ -255,12 +290,21 @@ type ShellCore = {
   setView: (view: ShellView) => void;
   /** Command search is open over the window (docs/keyboard.md). */
   commandSearchOpen: boolean;
-  commandSearchCardsOnly: boolean;
+  /** Open on open cards or Settings' rows alone, or on every row (null). */
+  commandSearchOnly: CommandSearchOnly;
+  /** The words its field starts with when it opens. */
+  commandSearchWords: string;
   /** Command search lists the tasks or the panels to go to, as Go to a task or a panel opens it. */
   commandSearchPicks: "task" | "panel" | null;
-  setCommandSearchOpen: (open: boolean, cardsOnly?: boolean, picks?: "task" | "panel") => void;
+  setCommandSearchOpen: (
+    open: boolean,
+    only?: CommandSearchOnly,
+    words?: string,
+    picks?: "task" | "panel",
+  ) => void;
   clearSettingsSection: () => void;
   clearSettingsItem: () => void;
+  clearSettingsLanding: () => void;
   clearAccountArrival: () => void;
   clearPendingUseSavedReset: () => void;
   clearPendingMintToken: () => void;
@@ -298,16 +342,27 @@ function readDevicesShown(): void {
 }
 
 /**
- * Whether Settings -> Secrets is offered, and whether the crew's part is off
- * (`inf:secrets:shown`), at start and on each Secrets change; unanswered, the
- * last known stays.
+ * Whether Settings -> Secrets is offered and what for, and whether the crew's
+ * part is off (`readSecretsOffer`), at start and on each Secrets change;
+ * unanswered, the last known stays.
  */
 function readSecretsShown(): void {
-  void window.infinitary.secrets
-    .shown()
-    .then(({ shown, crewOff }) =>
-      useShellStore.setState({ secretsShown: shown, secretsCrewOff: crewOff ?? false }),
+  void readSecretsOffer()
+    .then(({ shown, crewOff, sitesOnly }) =>
+      useShellStore.setState({
+        secretsShown: shown,
+        secretsCrewOff: crewOff,
+        secretsSitesOnly: sitesOnly,
+      }),
     )
+    .catch(() => {});
+}
+
+/** Whether calls are offered (`inf:call:shown`); unanswered, the last known stays. */
+function readCallsShown(): void {
+  void window.infinitary.voice
+    .callShown()
+    .then(({ shown }) => useShellStore.setState({ callsShown: shown }))
     .catch(() => {});
 }
 
@@ -327,10 +382,30 @@ function readBrowserPolicy(): void {
     .catch(() => {});
 }
 
+/**
+ * Reads the cards and sets what `loaded` gives once they are applied, and
+ * resolves to whether they were read. A read that fails is remembered (`cardsReadFailed`) rather than only swallowed, as
+ * `cardsSnapshotLoaded` would otherwise stay false until the next catch-up.
+ */
+function loadCards(
+  get: ShellGet,
+  set: (partial: Partial<ShellState>) => void,
+  loaded: () => Partial<ShellState>,
+): Promise<boolean> {
+  return readCardsAgain(get, () => set({ ...loaded(), cardsReadFailed: false })).then(
+    () => true,
+    () => {
+      set({ cardsReadFailed: true });
+      return false;
+    },
+  );
+}
+
 function readOnceAgain(): void {
   void readReleaseNotes();
   readDevicesShown();
   readSecretsShown();
+  readCallsShown();
   readBrowserPolicy();
   rereadHats();
 }
@@ -389,10 +464,12 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   stripPage: null,
   initialized: false,
   cardsSnapshotLoaded: false,
+  cardsReadFailed: false,
   bootCardId: null,
   settingsSection: null,
   settingsPage: false,
   settingsItem: null,
+  settingsLanding: null,
   accountArrival: null,
   pendingUseSavedReset: null,
   pendingMintToken: null,
@@ -409,7 +486,10 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   firstMates: null,
   firstMatesOpen: false,
   firstMateTakeOver: null,
+  firstMateRefused: null,
   secretsShown: false,
+  secretsSitesOnly: false,
+  callsShown: false,
   secretsCrewOff: false,
   applyThisMac: (thisMac) => {
     const before = get().thisMac;
@@ -452,24 +532,29 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     )
       void get().resync();
     // The link came back, here or to the Mac this one controls: what the
-    // window asked once is asked again, as a refused read is never retried.
-    if (
-      (thisMac.role === "home" &&
-        before?.role === "home" &&
-        (thisMac.linkBack ?? 0) > (before.linkBack ?? 0)) ||
-      (isView(thisMac) &&
-        thisMac.contact === "in-reach" &&
-        !(isView(before) && before.contact === "in-reach"))
-    ) {
+    // window asked once, and each read it follows whose last run failed, is
+    // asked again, as nothing else retries a refused read.
+    // A view's return within the link's grace, or one the welcome replayed,
+    // keeps `contact` in reach and says itself only by `linkBack`, which
+    // linkCameBack counts too.
+    const linkBack = linkCameBack(before, thisMac);
+    if (linkBack) {
       readOnceAgain();
+      retryFailedReads();
+      // Only a whole board read seats the crew already out: the board's
+      // subscription moves crew already on the stage, and a task's change
+      // seats only its own crewmate. A window whose boot read was refused
+      // while the link was down would otherwise keep a near-empty stage
+      // until a counted catch-up.
+      void readBoard();
       set((s) => ({ linkReturns: s.linkReturns + 1 }));
     }
+    if (linkBack && get().cardsReadFailed)
+      void loadCards(get, set, () => ({ cardsSnapshotLoaded: true }));
   },
   resync: async () => {
     set({ cardsSnapshotLoaded: false });
-    const reads: Promise<unknown>[] = [
-      readCardsAgain(get, () => set({ cardsSnapshotLoaded: true })).catch(() => {}),
-    ];
+    const reads: Promise<unknown>[] = [loadCards(get, set, () => ({ cardsSnapshotLoaded: true }))];
     for (const cardId of Object.keys(get().threads))
       reads.push(
         window.infinitary.cards
@@ -512,6 +597,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     readDevicesShown();
     // Asked once too: a build keeps protected storage or not for as long as it runs.
     readSecretsShown();
+    readCallsShown();
     window.infinitary.policy?.onChange(setBrowserPolicy);
     readBrowserPolicy();
     window.infinitary.cards.onCards((cards) => get().applyCards(cards));
@@ -534,10 +620,11 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     window.infinitary.events.on((event) => get().applyEvent(event));
     // Unanswered (a Mac this one controls is out of reach): the stage stays
     // as it is, and reads again when that Mac is back (resync).
-    void readCardsAgain(get, () =>
-      set({ cardsSnapshotLoaded: true, bootCardId: shownEntry(get())?.id ?? null }),
-    )
-      .then(() => openNotifiedCard(get))
+    void loadCards(get, set, () => ({
+      cardsSnapshotLoaded: true,
+      bootCardId: shownEntry(get())?.id ?? null,
+    }))
+      .then((read) => (read ? openNotifiedCard(get) : undefined))
       .catch(() => {});
     // The crew orbit's roster at boot (a side channel, never shell state).
     void readBoard();
@@ -670,16 +757,19 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   setView: (view) => set({ view, settingsPage: false }),
   setSettingsPage: (settingsPage) => set({ settingsPage }),
   commandSearchOpen: false,
-  commandSearchCardsOnly: false,
+  commandSearchOnly: null,
+  commandSearchWords: "",
   commandSearchPicks: null,
-  setCommandSearchOpen: (commandSearchOpen, cardsOnly, picks) =>
+  setCommandSearchOpen: (commandSearchOpen, only, words, picks) =>
     set({
       commandSearchOpen,
-      ...(cardsOnly === undefined ? {} : { commandSearchCardsOnly: cardsOnly }),
+      ...(only === undefined ? {} : { commandSearchOnly: only }),
+      ...(words === undefined ? {} : { commandSearchWords: words }),
       ...(commandSearchOpen ? { commandSearchPicks: picks ?? null } : {}),
     }),
   clearSettingsSection: () => set({ settingsSection: null }),
   clearSettingsItem: () => set({ settingsItem: null }),
+  clearSettingsLanding: () => set({ settingsLanding: null }),
   clearAccountArrival: () => set({ accountArrival: null }),
   clearPendingUseSavedReset: () => set({ pendingUseSavedReset: null }),
   clearPendingMintToken: () => set({ pendingMintToken: null }),
@@ -756,6 +846,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
           you: event.text,
           reply: null,
           ...(event.through ? { through: event.through } : {}),
+          ...(event.spoken ? { spoken: true as const } : {}),
           ...(event.askId !== undefined ? { askId: event.askId } : {}),
           ...(event.sentAt !== undefined ? { sentAt: event.sentAt } : {}),
           ...(event.files && event.words !== undefined
@@ -766,6 +857,10 @@ export const useShellStore = create<ShellState>()((set, get) => ({
         lastTurnSeq: s.lastTurnSeq + 1,
         firstmateWriting: null,
       }));
+      // A call's request may finish and replace the newest message, which
+      // then no longer shows (docs/live-voice.md, "The bridge"); the
+      // receipt does not say so, and the core's read does.
+      if (event.spoken) void get().loadLastTurn();
     }
     if (event.type === "firstmate_writing")
       set({ firstmateWriting: { askId: event.askId, text: event.text } });

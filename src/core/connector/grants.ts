@@ -8,6 +8,7 @@ import {
   type HOST_OPS,
 } from "@shared/hostOps";
 import { SERVED_LOCALE } from "@shared/i18n/format";
+import { TERMINAL_STEP_OP } from "@shared/terminalStep";
 
 /**
  * Which consents a card's button asks for (docs/connector.md, "Consents"):
@@ -77,6 +78,8 @@ const HOST_OP_PLACE: Record<
   [FSEVENTSD_RESTART_OP]: "password",
   [FSEVENTSD_AUTO_RESTART_OP]: "password",
   [FSEVENTSD_AUTO_OFF_OP]: "password",
+  // It opens a Terminal window on the captain's screen; the step runs only for their own click there (`checkTerminalStep`).
+  [TERMINAL_STEP_OP]: "app",
   "restore-account": "account",
   "use-setup-token": "account",
   "mint-setup-token": "account",

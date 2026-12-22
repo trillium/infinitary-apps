@@ -1,4 +1,5 @@
 import type { ScreenPicture } from "@shared/channels/ownWindow";
+import type { CallLive } from "@shared/liveVoice";
 import type { TaskBrowserFrame, TaskBrowserSize } from "@shared/taskBrowser";
 import type { BrowserFrameSink } from "./taskBrowsers";
 
@@ -14,6 +15,11 @@ export type BrowserViewer = {
    * connection drops. A viewer that watches again afterwards is heard again.
    */
   onGone(listener: () => void): void;
+  /**
+   * A call this viewer started says its state and speech here alone
+   * (docs/live-voice.md); a viewer that cannot hear one starts no call.
+   */
+  hear?(live: CallLive): void;
   /** The contract changes its connection's hello listed, for a viewer on one. */
   readonly changes?: readonly string[];
   /**
@@ -22,6 +28,8 @@ export type BrowserViewer = {
    * connection or a page in a browser.
    */
   picture?(): Promise<ScreenPicture>;
+  /** A phone, by its kept pairing record, for a viewer on a connection. */
+  readonly phone?: boolean;
 };
 
 /** The browsers a viewer watches: this computer's and those of tasks on other computers. */

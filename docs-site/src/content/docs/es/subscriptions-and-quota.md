@@ -7,9 +7,9 @@ source:
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
-    "4d8701f23ec98b6f"
+    "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
-    "9a7984d01b26bcd3"
+    "a07c13bd659ada50"
   "#opencodes-free-models":
     "dc916cb924607432"
   "#read-your-plans-allowance":
@@ -17,11 +17,13 @@ source:
   "#claude-code-access-through-a-hub":
     "d07234a332419e52"
   "#amazon-bedrock-through-your-organization":
-    "7018e53e6dc805ec"
+    "8464fa1f5f52c2cd"
   "#choose-which-account-does-what":
-    "a4168ec300b1fa59"
+    "818e73e000158067"
   "#new-models":
-    "b1f2cf4c64080fe7"
+    "90a694ffbd954c35"
+  "#crew-speed":
+    "5ecb43eed8fed359"
   "#use-when-on-a-model":
     "5109803289724709"
   "#when-an-allowance-runs-out":
@@ -41,17 +43,19 @@ source:
   "#a-custom-apis-allowance":
     "cb66cde74bd78cbc"
   "#a-spending-budget":
-    "36b179f2be217c30"
+    "1394d738e506ba7f"
   "#connections-from-a-file":
-    "db93c0184ee2b71b"
+    "a9227c279d801e6a"
   "#on-your-other-computers":
-    "4687a2d45ad0cb59"
+    "f3ad5a719e688fde"
   "#usage":
     "b5ee4ecde9b11381"
   "#web-search":
     "10c7499e6c2c21a0"
+  "#image-generation":
+    "64ceed9b489525de"
   "#long-conversations":
-    "929a6d93f00adcc5"
+    "f756a03c1df3f4c5"
 title: Suscripciones y asignación
 description: Cómo agregar tus suscripciones de IA, leer cuánto queda de la asignación de tu plan y qué hace tu tripulación cuando se agota.
 ---
@@ -95,7 +99,7 @@ Cuando tu primer oficial ofrece en una tarjeta mover el trabajo de Claude en esp
 
 ## Más de una suscripción de Claude {#more-than-one-claude-subscription}
 
-En esta computadora, agrega una cuenta de Claude por cada suscripción de Claude que tengas: cada una inicia sesión en una carpeta propia, como se explica arriba, así tu tripulación puede usarlas a la vez.
+En la computadora donde vive tu primer oficial, agrega una cuenta de Claude por cada suscripción de Claude que tengas: cada una inicia sesión en una carpeta propia, como se explica arriba, así tu tripulación puede usarlas a la vez.
 
 Una computadora que hace trabajo para ti guarda sus cuentas de Claude de la misma manera.
 Bajo esa computadora en **Configuración → Inteligencia**, pulsa **Claude** en **Agregar cuenta**, abre el enlace, inicia sesión en Claude en tu navegador y pega en el cuadro el código que muestra Claude: va a esa computadora una sola vez.
@@ -117,35 +121,33 @@ Los términos de Anthropic no permiten compartir un inicio de sesión, y los lí
 
 ## Tu plan de Google AI con Antigravity {#your-google-ai-plan-through-antigravity}
 
-Infinitary ha desactivado Antigravity por ahora; volverá pronto.
-Hasta entonces, el chip **Antigravity** en **Agregar cuenta** y en la primera pantalla aparece atenuado con **próximamente**, y nada se ejecuta con tu plan de Google AI.
-Si conectaste Antigravity, una tarjeta te pide conectar otra suscripción, y su botón **Abrir Configuración** abre **Inteligencia** en Configuración.
-Tu primer oficial y tu tripulación pasan a tus otras suscripciones; una tarea que se ejecutaba en Antigravity no puede seguir donde se quedó, así que el primer oficial inicia un tripulante nuevo para ella.
-Tu inicio de sesión de Antigravity queda guardado, así que cuando Antigravity vuelva funcionará como lo dejaste.
-El resto de esta sección describe Antigravity tal como funciona cuando está activado.
+Antigravity solo ejecuta a tus tripulantes, nunca a tu primer oficial.
+Infinitary ejecuta Antigravity CLI tal como lo distribuye Google y entrega a cada tripulante una tarea completa, el uso que permiten los términos de Google y [la respuesta de Google en el gestor de incidencias de Antigravity CLI](https://github.com/google-antigravity/antigravity-cli/issues/2065).
+Su chip está con las suscripciones marcadas **solo tripulación**, y tu primer oficial funciona con otra suscripción.
+Si tu primer oficial usaba un modelo de Antigravity, Infinitary lo pasa la próxima vez que se inicia a la elección automática entre tus otras suscripciones, y una tarjeta nombra el modelo nuevo; si no hay otra suscripción conectada, la primera pantalla te pide conectar una.
 
-Si Antigravity CLI (`agy`) de Google está instalado en tu computadora, **Agregar cuenta** también ofrece **Antigravity**, para que tus tripulantes trabajen con los modelos Gemini de tu plan de Google AI.
+Si Antigravity CLI (`agy`) de Google está instalado en tu computadora, **Agregar cuenta** también ofrece **Antigravity**, para que tus tripulantes trabajen con los modelos de tu plan de Google AI, incluidos los modelos Claude.
 Infinitary ejecuta Antigravity CLI, que Google instala aparte de su app y su IDE de Antigravity.
 Sin él, el chip **Antigravity** aparece atenuado con **primero instala Antigravity CLI**, y el enlace **Instalar Antigravity CLI** a su lado abre [la página de instalación de Google](https://antigravity.google/docs/getting-started/?tab=cli).
 En una Mac con la app o el IDE de Antigravity pero sin Antigravity CLI, el chip lo indica al posarte sobre él.
 
 Un ordenador de trabajo emparejado también puede usar su propia instalación de Antigravity y su propio inicio de sesión de Google.
 Actualiza ambos ordenadores y elige **Antigravity** en las opciones para añadir una cuenta de ese ordenador.
-Abre el enlace de Google en el ordenador principal y pega el código en Ajustes para iniciar sesión con esa cuenta en su propia carpeta en el ordenador de trabajo.
-Para cambiar la cuenta de Google de la computadora de trabajo, elige **Iniciar sesión con otra cuenta de Google** en el menú de su cuenta; inicia sesión en la carpeta propia de esa cuenta y deja igual el Antigravity de la terminal de esa computadora.
-Tu primer oficial también puede usarlo: elige un modelo Gemini en **Modelo del primer oficial**.
-Mientras funciona con Antigravity, tu primer oficial no lee Gmail, Calendar ni otro contenido de Google por sí mismo, porque Antigravity guarda su propia copia de la conversación, a la que **Eliminar el contenido de Google** no llega; tus tripulantes sí lo siguen leyendo.
-Antes de iniciar sesión, Infinitary muestra lo que dicen los términos de Google: permiten que otra app ejecute Antigravity sin cambios, y si Google decide que un uso incumple sus términos, puede suspender tu acceso a Antigravity, y puedes apelar.
-El propio inicio de sesión de Google de Antigravity conecta cada cuenta en su propia carpeta dentro de Infinitary, separada del inicio de sesión de Antigravity de tu terminal, así que Infinitary nunca ve tu contraseña ni tus tokens.
-Puedes conectar más de una cuenta de Antigravity —cada una debe ser tu propio plan de Google AI— y cada fila muestra el nivel del plan y el nombre que le des, nunca tu dirección de Google.
-Solo una cuenta de Antigravity está activa a la vez en cada computadora, e Infinitary nunca rota entre cuentas por sí solo.
-Cuando una computadora tiene dos o más, **Inteligencia** en Configuración las muestra como un solo grupo marcado **una a la vez**, con un punto encendido junto a la cuenta en uso y **no activa** en las demás.
-Para cambiar, pulsa el punto de otra cuenta o elige **Hacer activa** en su menú y confirma, o haz clic en la tarjeta de cambio cuando se agote la cuenta activa.
-Las cuentas de Antigravity existentes siguen usando el inicio de sesión de tu terminal hasta que inicies sesión una vez más en la tarjeta que muestra Infinitary.
-Infinitary le pregunta a Antigravity qué modelos de Gemini ofrece tu plan activo al iniciarse, cada pocas horas y cuando abres **Inteligencia** en Configuración, sin enviar ningún mensaje, así que un modelo que Google añade a tu plan activo aparece por sí solo; las demás filas de Antigravity se comprueban cuando eliges **Buscar nuevos modelos** en su menú.
-Los modelos Orchestrator de Antigravity se omiten porque solo funcionan dentro de Antigravity.
-Para usar otra cuenta de Google en una fila existente, elige **Iniciar sesión con otra cuenta de Google** en el menú de la cuenta; inicia sesión en la carpeta propia de esa fila y deja intacto el Antigravity de tu terminal.
-La asignación de la cuenta activa se lee cada cinco minutos mientras tu tripulación o tu primer oficial trabajan con ella; las demás cuentas de Antigravity solo se leen cuando abres **Inteligencia** o pulsas **Actualizar**, y una vez cuando se agota la cuenta activa para que la tarjeta de cambio pueda ofrecer una con margen.
+Antes de iniciar sesión, Infinitary muestra lo que dicen los términos de Google: permiten que otra app ejecute Antigravity sin cambios, solo tus tripulantes funcionan con él, y si Google decide que un uso incumple sus términos, puede suspender tu acceso a Antigravity, y puedes apelar.
+Cuando el trabajo de un tripulante vuelve con el rechazo de un proveedor, como esa suspensión, tu primer oficial mueve la tarea a otro proveedor y retiene esa cuenta, así que no empieza ahí trabajo nuevo de la tripulación y el que ya está en ella espera; una tarjeta cita las palabras del proveedor, y **Reanudar ahí el trabajo de la tripulación** en ella termina la retención. La cuenta en la que funciona tu propio primer oficial nunca se retiene así.
+Infinitary usa la cuenta de Google con la que Antigravity CLI ha iniciado sesión en cada ordenador y no guarda ningún inicio de sesión propio, así que nunca ve tu contraseña ni tus tokens.
+Si Antigravity CLI aún no ha iniciado sesión, **Iniciar sesión con Google** inicia su propio inicio de sesión: abre el enlace de Google y pega el código en Ajustes, en el ordenador principal si es un ordenador de trabajo.
+Cada ordenador conecta una cuenta de Antigravity, que debe ser tu propio plan de Google AI, y su fila muestra el nivel de tu plan y el nombre que le pongas, nunca tu dirección de Google.
+Para usar otra cuenta de Google, inicia sesión en Antigravity CLI con esa cuenta en el ordenador; Infinitary la sigue.
+Detén antes cualquier trabajo de Antigravity en esa computadora, porque un Antigravity CLI en marcha puede volver a escribir la cuenta anterior.
+Si habías conectado más de una cuenta de Antigravity en un ordenador, Infinitary conserva la activa, quita las demás, borra los inicios de sesión de Antigravity que había guardado y una tarjeta lo indica.
+Infinitary pregunta a Antigravity qué modelos ofrece tu plan justo después de que inicias sesión, al iniciarse, cada pocas horas y cuando abres **Inteligencia** en Ajustes, sin enviar ningún mensaje, así que un modelo que Google añada a tu plan aparece por sí solo.
+Los modelos Orchestrator de Antigravity se omiten porque la propia configuración de Antigravity elige su planificador, su ejecutor y sus niveles de razonamiento, e Infinitary no puede elegirlos ni mostrarlos.
+Los modelos de Claude que ofrece tu plan empiezan en **Sin usar** dentro de **Modelos**, así que tu tripulación gasta la asignación de Claude de tu plan solo cuando tú mismo colocas uno en un nivel.
+En el tablero **Modelos**, el menú de razonamiento de cada modelo de Antigravity muestra los niveles que Antigravity ofrece para ese modelo, incluidos **Muy alto** y **Máximo**, y un modelo que no ofrece ninguno muestra **El del modelo**.
+Su cuota se lee cada cinco minutos mientras tu tripulación trabaja con ella, y cuando abres **Inteligencia** o pulsas **Actualizar**.
+Google da a cada grupo de modelos su propia asignación semanal, así que la fila muestra un medidor para los modelos Gemini y otro para los modelos Claude y GPT.
+Cuando un grupo se agota, solo se pausan los tripulantes que usan los modelos de ese grupo hasta que se renueva, y el otro grupo sigue trabajando.
 
 ## Los modelos gratuitos de OpenCode {#opencodes-free-models}
 
@@ -208,7 +210,7 @@ Cuando el comando falla o imprime otra cosa, la fila conserva su última lectura
 ## Amazon Bedrock a través de tu organización {#amazon-bedrock-through-your-organization}
 
 Cuando agregas Amazon Bedrock, Infinitary pregunta adónde deben ir sus solicitudes: **Directo a AWS** o **La dirección de mi organización**.
-Escribe la dirección de tu organización, e Infinitary muestra su host y la red en la que está: esta computadora, la red de tu organización o el internet público.
+Escribe la dirección de tu organización, e Infinitary muestra su host y la red en la que está: la computadora donde vive tu primer oficial, la red de tu organización o el internet público.
 Pulsa **Enviar solicitudes allí** para aprobarla.
 Las solicitudes van entonces solo a esa dirección, solo mientras su nombre siga apuntando a esa red, y solo cuando tu computadora confía en su certificado.
 Las solicitudes de Amazon Bedrock, incluidas las que van directo a AWS, ya no pasan por un proxy configurado en el entorno de tu computadora.
@@ -232,6 +234,7 @@ Sus ajustes van primero, cada uno con un interruptor que muestra si está activa
   La etiqueta de la fila dice qué retiene la cuenta ahora, como **espera hasta las 23:00** o **lleno · 3 de 3**, y la fila indica cuántos agentes trabajan en ella.
   El interruptor **Preferir para el trabajo de la tripulación** vale hasta que lo desactives, **Preferir para el trabajo de la tripulación durante una hora** vale una hora, y **Volver a las reglas** termina cualquiera de los dos.
   **Por qué esta cuenta** en el menú dice qué regla saltó la cuenta.
+  Busca por el nombre o la clave de un proyecto, o usa **Elegir todos los mostrados**.
 - **Desconectar** quita la cuenta de Infinitary.
 
 La fila **Herramienta de recomendación**, en Ajustes bajo la lista de cuentas, nombra un programa o una dirección tuyos que ordena las cuentas de un proveedor antes de que Infinitary elija una: **Ninguna herramienta**, **Una dirección** o **Un comando**.
@@ -243,7 +246,7 @@ Infinitary pregunta como mucho una vez cada 30 segundos por proveedor.
 Una dirección http simple solo se usa tras **Permitir una dirección http simple**, y un comando se ejecuta como tú desde la ruta que indiques, sin shell.
 En Windows la ruta del comando debe ser un programa (un archivo .exe), porque un archivo .cmd o .bat no puede iniciarse sin shell.
 
-El trabajo de un proyecto usa solo cuentas en **Todos los proyectos** o que lo incluyen, en este ordenador y en tus otros ordenadores.
+El trabajo de un proyecto usa solo cuentas en **Todos los proyectos** o que lo incluyen, en la computadora donde vive tu primer oficial y en tus otras computadoras.
 El trabajo que no pertenece a ningún proyecto, como la conversación de tu primer oficial, usa solo cuentas en **Todos los proyectos**, y tu primer oficial se queda en la cuenta que eliges para él.
 Cuando ninguna cuenta puede ejecutar un proyecto, su trabajo espera, y una línea en tu feed indica qué proyecto y dónde permitir una cuenta.
 
@@ -258,6 +261,21 @@ Una revisión no envía ningún prompt, así que no gasta nada de tu asignación
 Las conexiones de Amazon Bedrock y de API personalizada no se revisan así.
 Para comprobar una cuenta al momento, abre su menú **⋯** y elige **Buscar modelos nuevos**.
 No usa asignación, y la fila dice después **Comprobado ahora mismo** o por qué no se pudo comprobar.
+En una cuenta de Codex o Grok, la fila también da la fecha de la lista de modelos que Infinitary puede usar.
+En una cuenta de Codex, dice la versión de Codex con la que preguntó Infinitary, cualquier modelo que tu cuenta ofrece y que Infinitary aún no puede usar, y cualquiera que nunca funciona con una cuenta de ChatGPT, como GPT-5.5.
+
+## Velocidad de la tripulación {#crew-speed}
+
+Los modelos de Codex y Grok pueden hacer que tu tripulación trabaje más rápido a un costo mayor.
+En **Modelos**, elige un modelo de Codex o Grok y luego su **Velocidad de la tripulación**: **Standard**, la predeterminada, o una velocidad mayor.
+También puedes pedirle a tu primer oficial que cambie la velocidad de una sola tarea.
+El trabajo de la tripulación y los resúmenes de sus conversaciones usan esa elección; tu primer oficial y Decisiones siguen en **Standard**.
+
+- **Codex** ofrece **Fast** y **Ultrafast**. Fast usa 2,5× la asignación de tu plan o 2× los créditos comprados, y Ultrafast 8× o 6×.
+- **Grok** ofrece **Fast**, que pide a Grok servicio prioritario en el mismo modelo. Grok lo cobra al doble de su tarifa por token, y con una suscripción de Grok puede usar unas 6 veces los créditos semanales de **Standard** en Grok 4.5 a 4.7, y el doble en otros modelos.
+
+Cada respuesta de Grok indica la velocidad con la que se sirvió, y el panel del modelo dice qué velocidad sirvió Grok por última vez en el último día.
+Si la velocidad elegida no está disponible, la tarea usa **Standard** en el mismo modelo y cuenta, y explica el motivo en su Actividad.
 
 ## Usar cuando en un modelo {#use-when-on-a-model}
 
@@ -371,7 +389,7 @@ Sin lector, la asignación de la conexión sigue siendo desconocida.
 
 OpenRouter, Amazon Bedrock y una API personalizada sin lector de asignación pueden tener en su lugar un presupuesto de gasto: una cantidad en dólares estadounidenses por día, semana o mes.
 Configúralo desde el menú de la cuenta con **Presupuesto de gasto**, desde el botón **Presupuesto** o **Editar** de una API personalizada, o con **Configurar un presupuesto de gasto** en la búsqueda de comandos.
-Un día empieza a medianoche, una semana el lunes y un mes el día 1, en la hora de esta computadora.
+Un día empieza a medianoche, una semana el lunes y un mes el día 1, en la hora de la computadora donde vive tu primer oficial.
 Infinitary cuenta lo que la cuenta gastó en ese periodo a partir del precio de cada modelo, en cualquiera de tus computadoras, y tu tripulación pondera la cuenta como pondera la asignación de una suscripción.
 Mientras el gasto va por detrás de un ritmo parejo hasta el final del periodo, la tripulación usa más la cuenta; cuando va por delante, la tripulación usa antes otras cuentas.
 Cuando el presupuesto se agota, la cuenta se pausa hasta que empieza el siguiente día, semana o mes.
@@ -388,7 +406,7 @@ En la fila **Archivo de conexiones**, debajo de **Suscripciones de IA**, presion
 Infinitary solo lee el archivo: nunca lo cambia, y nunca usa una clave escrita en él.
 
 Cada conexión que define el archivo aparece marcada como **De tu archivo** y **Aún sin aprobar**.
-Presiona **Aprobar**, escribe la clave propia de esta computadora y cualquier tamaño de modelo que el archivo omita, y luego **Guardar**, que comprueba cada modelo.
+Presiona **Aprobar**, escribe la clave que usa la computadora donde vive tu primer oficial y cualquier tamaño de modelo que el archivo omita, y luego **Guardar**, que comprueba cada modelo.
 
 Después de eso, Infinitary sigue el archivo.
 Un nombre o un precio nuevo se aplica enseguida, y un límite que cambia hace que ese modelo se compruebe de nuevo.
@@ -399,8 +417,8 @@ Una conexión que sale del archivo queda en pausa, nunca se elimina.
 ### En tus otras computadoras {#on-your-other-computers}
 
 Cuando otra computadora hace trabajo para ti, la fila de una conexión personalizada ofrece **Usar**, con el nombre de esa computadora.
-Escribes la clave propia de esa computadora, que guarda ella misma la clave; esta computadora no guarda ninguna copia.
-Con esa clave comprueba el primer modelo que esta computadora ya comprobó y después reutiliza las comprobaciones de esta computadora para los demás modelos que nombra su propia lista de modelos; cualquier otro modelo lo comprueba ella misma.
+Escribes la clave propia de esa computadora, que guarda ella misma la clave; la computadora donde vive tu primer oficial no guarda ninguna copia.
+Con esa clave comprueba el primer modelo que ya comprobó la computadora de tu primer oficial y después reutiliza sus comprobaciones para los demás modelos que nombra su propia lista de modelos; cualquier otro modelo lo comprueba ella misma.
 Los cambios posteriores en la conexión la siguen hasta ahí.
 Consulta [Tus otras computadoras](/es/your-other-computers/).
 
@@ -454,6 +472,23 @@ El servicio aparece entonces en la lista después de tus planes y antes de Exa F
 Si el servicio rechaza tu clave, su fila lo dice: quita el servicio y vuelve a agregarlo con una clave que funcione.
 Para quitar un servicio, elige **Quitar** en su fila y luego **Quitar servicio**; Infinitary olvida su clave.
 
+## Generación de imágenes {#image-generation}
+
+En **Inteligencia**, después de **Búsqueda web**, **Generación de imágenes** enumera con qué puede crear imágenes tu tripulación, cada uno con un interruptor.
+
+- **Codex** crea imágenes con el modelo de imágenes de OpenAI a través de tu plan de Codex y cuenta para su asignación; la indicación del tripulante y las imágenes que nombra van a OpenAI. Aparece mientras haya una suscripción de Codex con un plan de pago conectada, en la computadora donde vive tu primer oficial o en una que ejecuta tu trabajo.
+- **Grok** crea imágenes con Grok Imagine de xAI a través de tu suscripción de Grok y cuenta para su asignación; la indicación del tripulante y las imágenes que nombra van a xAI. Aparece mientras haya una suscripción de Grok conectada, en la computadora donde vive tu primer oficial o en una que ejecuta tu trabajo; una clave de API de Grok nunca crea imágenes.
+
+Cada uno empieza activado.
+Un tripulante crea una imagen cuando su trabajo necesita una, como un icono, un sprite o una ilustración, y la guarda como un PNG o JPEG nuevo en su copia de trabajo o en la carpeta de su tarea, nunca encima de un archivo.
+Mira cada imagen antes de usarla.
+Tu tripulación prueba primero con Codex y luego con Grok. Grok solo crea imágenes JPEG sin fondo transparente, así que un PNG o una imagen transparente sale solo de Codex.
+Un tripulante que trabaja en otra de tus computadoras crea sus imágenes allí, con las suscripciones conectadas en esa computadora.
+Los planes Free de Codex no crean imágenes, y cuando se agota la asignación de un plan tu tripulación no crea más con él, salvo que **Seguir con créditos** esté activado para esa cuenta.
+Tu tripulación crea imágenes con Grok solo mientras el medidor de Grok muestre créditos compartidos disponibles.
+Desactiva un interruptor y tu tripulación no crea imágenes con él.
+Tab llega a cada interruptor y Espacio lo activa o desactiva.
+
 ## Conversaciones largas {#long-conversations}
 
 Cuando una conversación se alarga, tu primer oficial y tu tripulación la resumen y siguen a partir del resumen, para que cada mensaje cueste menos y siga cabiendo en el modelo.
@@ -463,6 +498,7 @@ En **Inteligencia**, **Resumir conversaciones largas a los** fija dónde ocurre.
 - **150.000 tokens**, **200.000 tokens**, **300.000 tokens** o **500.000 tokens** resume en ese número, o en el límite propio del modelo si es menor.
 - **El límite de cada modelo** resume solo cerca del límite propio de cada modelo, que puede ser un millón de tokens.
 
+Cerca del límite propio de un modelo, una conversación resume un poco antes de su punto, mientras el resumen todavía tiene espacio para escribirse.
 Un número más bajo cuesta menos; uno más alto conserva completa una parte mayor de la conversación.
 Cuando el número que eliges deja que un modelo pase de un punto en el que sus solicitudes cuestan más, la fila nombra ese modelo y ese punto.
 Una conversación ya abierta sigue un cambio en su siguiente mensaje, también en tus otras computadoras; una conversación con Claude lo sigue cuando vuelve a empezar.

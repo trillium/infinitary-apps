@@ -1,6 +1,6 @@
 # A task a Use when, Use on or Crew actions limit holds waits and says why
 
-- Status: partly superseded (compared with upstream main 736d425cd and release v0.8.18 3941e74d6)
+- Status: partly superseded (compared with upstream release v0.8.20 205dcebba; its Crew actions part is dropped)
 - Commits: `263613ee9` `cc1a1cf61` `fdd9c1d8a`
 - Upstream change: `64f3a0a2e`
 - Present in the tree: `src/core/placed/automaticPlacement.limits.test.ts` `src/core/routing/router.levels.test.ts`
@@ -24,3 +24,5 @@ Upstream main 736d425cd and v0.8.18 have no `useWhenOnly`, `withPool`, `limitsTh
 ## For the merge
 
 Keep the Use when and Use on waits; drop the Crew actions part with 64f3a0a2e: remove `approvalOnly` from `LimitHold`, `routeLimit` and `limitHold`, the approval-mode cases in automaticPlacement.limits.test.ts and placementEngine.test.ts, and `crewMode` and the `approvalOnly` assertion in router.levels.test.ts, rewriting its pinned-model case that relies on the approval mode keeping a model out; take upstream's managed-policy.md sentence. In router.ts's `inputFor`, keep `bucket`, `pickable`, `noneLeft` and the new `useOnOnly` and `useWhenOnly`, and drop the approval block. In starts.ts, say the limit's wait first and use d9a501e5c's `waitForPlacement(taskId, ignoreAsk, wait)`; use `MODEL_WAIT` where the reconcile returns a limit; check room in `limitHold` with b8b7e9c9e's `waitRejections`. In accountChoice.ts and placedAccounts.ts, keep both sides' imports and put `limitsThere` beside upstream's `heldBySignIn`. In helper.md, keep the two `limitHold` sentences beside upstream's saved-wait and `waitRejections` sentences.
+
+The merge of v0.8.20 made that drop: `approvalOnly`, `crewMode` and the Crew actions wait are gone, the router keeps the Use when and Use on holds, and the waits use upstream's `MODEL_WAIT`. Nothing more of this entry is due to drop.

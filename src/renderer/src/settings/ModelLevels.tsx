@@ -11,7 +11,6 @@ import { createPortal } from "react-dom";
 import { Button, IconButton, Input, SlotBadge, Switch, useRestLabel } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { fixedKeys } from "../design/core/fixedKeys";
-import { approvalModeWords } from "./crewActionsWords";
 import {
   alwaysUseBanner,
   chipDisplayParts,
@@ -51,8 +50,8 @@ const SLOT_HINT: Record<Slot, () => string> = {
 };
 
 /**
- * What an empty level's work does instead. Premium is the one that never
- * falls lower on its own: an ask for it waits until a premium model can
+ * What an empty level's work does instead. On demand is the one that never
+ * falls lower on its own: an ask for it waits until an on demand model can
  * serve it or the captain starts it lower (docs/architecture.md §6, "Degradation").
  */
 const EMPTY_HINT: Record<Slot, () => string> = {
@@ -159,14 +158,23 @@ function PillRemove({
   return <button type="button" {...props} aria-description={words} {...rest} />;
 }
 
-/**
- * What a pill says on rest: why the crew leaves its model out under Crew
- * actions (docs/managed-policy.md, "Approval modes"), else a new model's note.
- */
+/** What a pill says on rest: a new model's note. */
 function pillNote(model: SlotModelView): string | undefined {
-  if (model.crewActions)
-    return m.settingsLevelsCrewActionsLeftOut({ mode: approvalModeWords(model.crewActions) });
   return model.isNew ? newModelNote(model) : undefined;
+}
+
+/**
+ * The name on a model's pill, on the board `inside` sits in: the one in
+ * `level`'s lane while the model is still there, else its first pill, top
+ * to bottom. A model always has one, in a level or in Not in use.
+ */
+function pillName(inside: Element, key: string, level: LevelTarget | null): HTMLElement | null {
+  const board = inside.closest("[data-models-board]");
+  const name = `[data-model-row="${CSS.escape(key)}"] > .fm-models-chip-name`;
+  return (
+    (level && board?.querySelector<HTMLElement>(`[data-slot-group="${level}"] ${name}`)) ||
+    (board?.querySelector<HTMLElement>(name) ?? null)
+  );
 }
 
 function levelAt(x: number, y: number): LevelTarget | null {
@@ -224,8 +232,10 @@ export function ModelLevels({
   const selected = models.find((model) => offeringKey(model) === selectedKey);
   // A model chosen with the keyboard opens its levels with focus in them,
   // the keyboard's way to do what a drag does; Escape there goes back to the
-  // pill it came from (docs/keyboard.md, "Lists and Settings").
-  const opener = useRef<HTMLElement | null>(null);
+  // model's pill (docs/keyboard.md, "Lists and Settings"). The lane is kept,
+  // not the element: a level change that takes the model out of that lane
+  // draws its pill anew in another, and the old element is gone.
+  const openedFrom = useRef<LevelTarget | null>(null);
   const focusPanel = useRef(false);
   useEffect(() => {
     if (!focusPanel.current || !selectedKey) return;
@@ -239,8 +249,6 @@ export function ModelLevels({
   const dragged = drag ? models.find((model) => offeringKey(model) === drag.key) : undefined;
   const inLevel = (slot: Slot) => models.filter((model) => model.slots.includes(slot));
   const notInUse = models.filter((model) => model.slots.length === 0);
-  // The mode the board marks its left-out models under, the same on every row it marks.
-  const crewMode = models.find((model) => model.crewActions)?.crewActions;
 
   const apply = (model: SlotModelView, plan: DropPlan) => {
     const key = offeringKey(model);
@@ -377,7 +385,6 @@ export function ModelLevels({
         data-selected={selectedKey === key ? "" : undefined}
         data-pinned={pinned ? "" : undefined}
         data-picked={drag?.key === key && drag.from === level ? "" : undefined}
-        data-crew-actions={model.crewActions}
       >
         <PillName
           className="fm-models-chip-name"
@@ -394,7 +401,7 @@ export function ModelLevels({
             if (suppressClick.current) return;
             const opening = selectedKey !== key;
             // A click the keyboard made (Enter or Space) has no pointer detail.
-            opener.current = event.currentTarget;
+            openedFrom.current = level;
             focusPanel.current = opening && event.detail === 0;
             setSelectedKey(opening ? key : null);
           }}
@@ -596,7 +603,7 @@ export function ModelLevels({
           // Escape closes the levels alone, not Settings around them.
           event.stopPropagation();
           setSelectedKey(null);
-          if (opener.current?.isConnected) opener.current.focus();
+          pillName(event.currentTarget, key, openedFrom.current)?.focus();
         }}
       >
         <div className="fm-models-panel-head">
@@ -753,11 +760,6 @@ export function ModelLevels({
           <span className="fm-models-hint" id={BOARD_HINT_ID}>
             {m.settingsLevelsBoardHint({ key: thisDesktop().mac ? "⌥" : "Alt" })}
           </span>
-          {crewMode ? (
-            <span className="fm-models-hint" data-crew-actions-hint={crewMode}>
-              {m.settingsLevelsCrewActionsHint({ mode: approvalModeWords(crewMode) })}
-            </span>
-          ) : null}
           {SLOTS.map(lane)}
           <div
             className="fm-models-lane"

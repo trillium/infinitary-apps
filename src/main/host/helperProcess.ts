@@ -4,6 +4,7 @@ import type { HostChildProcess } from "@core/host";
 import { hostEnv } from "@core/hostEnv";
 import { app, utilityProcess } from "electron";
 import { leadingSwitches, workChildEntry, workChildWords } from "../workCommand";
+import { stopsWithoutWaiting } from "./stopWithoutWaiting";
 
 /**
  * Starts one of the main process's helpers - a built entry beside the main
@@ -26,7 +27,7 @@ export function startHelperProcess(entryPath: string, serviceName: string): Host
 }
 
 function utilityHelper(entryPath: string, serviceName: string): HostChildProcess {
-  const child = utilityProcess.fork(entryPath, [], { serviceName, stdio: "ignore" });
+  const child = stopsWithoutWaiting(utilityProcess.fork(entryPath, [], { serviceName, stdio: "ignore" }));
   let exited = false;
   const exitListeners: ((code: number | null) => void)[] = [];
   child.once("exit", (code) => {

@@ -360,14 +360,10 @@ function updateComputerAsOpen(action: unknown, reads: ActionReads): unknown {
   const effect = effectOf(action) as { kind?: unknown; op?: unknown; arg?: unknown };
   if (effect.kind !== "host" || effect.op !== "update-computer" || typeof effect.arg !== "string")
     return action;
-  const { deviceId, now } = parseUpdateComputerArg(effect.arg);
+  const { deviceId } = parseUpdateComputerArg(effect.arg);
   return {
     ...(action as Record<string, unknown>),
-    effect: {
-      kind: "open",
-      target: "devices",
-      ...(now ? { updateNow: deviceId } : { update: deviceId }),
-    },
+    effect: { kind: "open", target: "devices", update: deviceId },
   };
 }
 

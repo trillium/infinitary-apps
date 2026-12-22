@@ -18,4 +18,10 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
   "inf:window:someone-here",
   // A window or a phone, named by its connection, says which card it shows in front.
   "inf:screens:shown",
+  // A call is the window's that started it: its voice and state go back there alone.
+  "inf:call:start",
+  "inf:call:audio",
+  "inf:call:card",
+  "inf:call:moved",
+  "inf:call:end",
 ]);

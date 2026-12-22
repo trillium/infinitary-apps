@@ -115,6 +115,10 @@ export function WaysSection({
             switchLabel: m.settingsDevicesTailscaleSwitchOnPlace({ place: herePlace }),
             offSummary: m.settingsDevicesTailscaleOffPlace({ place: herePlace }),
             needsLoginSummary: m.settingsDevicesTailscaleNeedsLoginPlace({ place: herePlace }),
+            waitingSummary: m.settingsDevicesTailscaleSignInWaitingPlace({ place: herePlace }),
+            unreachableSummary: m.settingsDevicesTailscaleSignInUnreachablePlace({
+              place: herePlace,
+            }),
           }
         : {})}
     />
@@ -223,6 +227,8 @@ export function TailscaleWayRow({
   switchLabel,
   offSummary,
   needsLoginSummary,
+  waitingSummary,
+  unreachableSummary,
   unavailableSummary,
   standing,
 }: {
@@ -234,7 +240,12 @@ export function TailscaleWayRow({
   title?: string;
   switchLabel?: string;
   offSummary?: string;
+  /** Sign-in waits on Tailscale's page, whose link it holds. */
   needsLoginSummary?: string;
+  /** Sign-in waits for Tailscale's page, with no link and no error yet. */
+  waitingSummary?: string;
+  /** Sign-in waits with no link because Tailscale's sign-in service was not reached. */
+  unreachableSummary?: string;
   unavailableSummary?: string;
   /**
    * Where it stands on Tailscale beyond its own switch (docs/devices.md, "Who
@@ -244,6 +255,16 @@ export function TailscaleWayRow({
   standing?: { text: string; warn: boolean } | undefined;
 }) {
   const running = tailscale.enabled && tailscale.state === "running";
+  // With no sign-in link, Tailscale's last sign-in error says why none came
+  // (docs/devices.md, "Built-in Tailscale"); a link is the way on either way.
+  const signIn =
+    tailscale.enabled && tailscale.state === "needs-login"
+      ? tailscale.authUrl
+        ? "link"
+        : tailscale.error
+          ? "unreachable"
+          : "waiting"
+      : null;
   const detailParts: string[] = [];
   if (running) {
     if (tailscale.dnsName) detailParts.push(tailscale.dnsName);
@@ -279,8 +300,12 @@ export function TailscaleWayRow({
     : (offSummary ?? m.settingsDevicesTailscaleOff());
   if (tailscale.enabled) {
     if (tailscale.state === "starting") summary = m.settingsDevicesTailscaleStarting();
-    else if (tailscale.state === "needs-login")
+    else if (signIn === "link")
       summary = needsLoginSummary ?? m.settingsDevicesTailscaleNeedsLogin();
+    else if (signIn === "unreachable")
+      summary = unreachableSummary ?? m.settingsDevicesTailscaleSignInUnreachable();
+    else if (signIn === "waiting")
+      summary = waitingSummary ?? m.settingsDevicesTailscaleSignInWaiting();
     else if (tailscale.state === "running") summary = metaParts.join(" · ");
     else if (tailscale.state === "error") {
       summary = tailscale.available ? m.settingsDevicesTailscaleError() : unavailableText;
@@ -293,6 +318,7 @@ export function TailscaleWayRow({
       data-device-way="tailscale"
       data-on={running ? "yes" : "no"}
       data-tailscale-state={tailscale.state}
+      data-tailscale-sign-in-state={signIn ?? undefined}
     >
       <span
         className="fm-devices-dot"
@@ -323,7 +349,7 @@ export function TailscaleWayRow({
             {standing.text}
           </span>
         )}
-        {tailscale.state === "needs-login" && tailscale.authUrl && onOpenExternal && (
+        {signIn === "link" && onOpenExternal && (
           <span className="fm-devices-tailscale-actions" data-tailscale-sign-in="">
             <Button
               size="sm"
@@ -333,6 +359,20 @@ export function TailscaleWayRow({
               }}
             >
               {m.settingsDevicesTailscaleSignIn()}
+            </Button>
+          </span>
+        )}
+        {signIn === "unreachable" && (
+          <details className="fm-devices-tailscale-said" data-tailscale-login-error="">
+            <summary>{m.settingsDevicesTailscaleSaid()}</summary>
+            <span className="fm-devices-tailscale-said-words">{tailscale.error}</span>
+          </details>
+        )}
+        {signIn === "unreachable" && onToggle && (
+          <span className="fm-devices-tailscale-actions" data-tailscale-try-again="">
+            {/* Turning it on again restarts the helper, which tries Tailscale's sign-in service at once. */}
+            <Button size="sm" variant="secondary" disabled={busy} onClick={() => onToggle(true)}>
+              {m.settingsDevicesTryAgain()}
             </Button>
           </span>
         )}

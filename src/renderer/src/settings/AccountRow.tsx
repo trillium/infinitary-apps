@@ -278,6 +278,7 @@ export function AccountRow({
   place,
   seat,
   onArmSwitch,
+  oneAccount = false,
 }: {
   account: AccountView;
   providerName: string;
@@ -307,6 +308,11 @@ export function AccountRow({
    */
   onSignInAnother?: () => void;
   /**
+   * Its provider keeps one account on its program's own sign-in
+   * (`ProviderView.oneAccount`): the row offers no Make active.
+   */
+  oneAccount?: boolean;
+  /**
    * Reads this account's allowance again, asking macOS when it must. Absent
    * for an account on a computer that runs work, which never asks there:
    * the row says why and offers no Retry.
@@ -322,7 +328,7 @@ export function AccountRow({
   onCheckModels?: () => void;
   /** How this account's last Check for new models stands, told under the row. */
   modelCheck?: ModelCheckLine;
-  /** Its Use on item and checklist (docs/subscriptions-tab.md, "Use on"); absent where the row offers none. */
+  /** Its Use on item and projects picker (docs/subscriptions-tab.md, "Use on"); absent where the row offers none. */
   useOn?: UseOnOffer;
   onAnswerUseOn?: () => void;
   /** Its Use when line, tag and editor (docs/use-when.md, "In Settings"); absent where the row offers none. */
@@ -427,7 +433,7 @@ export function AccountRow({
   );
   const items: RowMenuItem[] = accountMenu(
     [
-      own.prefer,
+      oneAccount ? null : own.prefer,
       ...(useWhen && onPrefer && !account.pinned && !isOneActiveProvider(account.providerId)
         ? [
             {
@@ -712,9 +718,18 @@ export function AccountRow({
           data-outcome={modelCheck.state === "running" ? "running" : modelCheck.outcome}
           role="status"
         >
-          {modelCheck.state === "running"
-            ? m.settingsSubscriptionsModelCheckRunning()
-            : modelCheck.text}
+          {modelCheck.state === "running" ? (
+            m.settingsSubscriptionsModelCheckRunning()
+          ) : (
+            <>
+              {here(modelCheck.text)}
+              {modelCheck.details?.map((detail) => (
+                <div key={detail} className="fm-subs-model-check-detail">
+                  {detail}
+                </div>
+              ))}
+            </>
+          )}
         </div>
       )}
       {useWhen && (

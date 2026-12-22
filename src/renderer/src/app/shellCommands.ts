@@ -25,6 +25,7 @@ import {
   windowTargetOf,
 } from "@shared/windowRun";
 import { openStyleList } from "../ambient/styleList";
+import { callOn, endCall, startCall, toggleMute, useCallStore } from "../call/callController";
 import { openCardFind, stepCardFind, useCardFind } from "../cards/cardFind";
 import { cardTaskOf } from "../cards/cardTask";
 import {
@@ -36,6 +37,8 @@ import {
 } from "../cards/cardVisual";
 import { CARD_BUTTONS } from "../cards/footerLift";
 import { askQuestionStep } from "../cards/questionEvent";
+import { SHOWN_CARD_SHARE, shareShownCard } from "../cards/share/CardShareMenu";
+import { SHOWN_CARD_LINK_INPUT, showShownCardLinkInput } from "../cards/share/LinkInputPanel";
 import {
   isRecordView,
   shownTaskTabs,
@@ -58,19 +61,20 @@ import { boardOnScreen } from "../plugins/reads/appExecutor";
 import { offersReader, openReaderSheet } from "../settings/AllowanceReaderSheet";
 import { budgetSheetField, offersBudget, openBudgetSheet } from "../settings/BudgetSheet";
 import { startFirstmateMove } from "../settings/firstmateMove";
-import { HOME_UPDATE_ROW } from "../settings/HomeUpdateRow";
+import { HOME_UPDATE_CHECK, HOME_UPDATE_ROW } from "../settings/HomeUpdateRow";
+import { homeNoticeParts } from "../settings/homeUpdateWords";
 import { checkModels, offersModelCheck } from "../settings/modelChecks";
 import { startSecretsMove } from "../settings/secretsMove";
-import { signInsInSecrets } from "../settings/WebsiteSignInsSection";
 import { askWrapped } from "../settings/wrappedAsk";
 import { cardReadyForCommands, cardStage } from "./cardStage";
 import { windowCommandLabels } from "./commandLabels";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
 import { commandOffered, commandRows } from "./commandRows";
-import { mainMessageRefusal } from "./composer";
+import { callRefusal, mainMessageRefusal } from "./composer";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
 import { goToPlace, noPlaceWords, placeExists, taskNamed } from "./goTo";
+import { checkHomeUpdate, homeLeads, useHomeUpdateState } from "./homeUpdateState";
 import { noteNativeFocusPress, pressesSoFar } from "./presses";
 import { type CommandVia, pressForCommand } from "./pressInput";
 import { projectFocus } from "./projectFocus";
@@ -86,12 +90,10 @@ import {
 } from "./stack";
 import { focusedColumn } from "./stage/columnFocus";
 import { columnBeside } from "./stage/viewColumns";
-import { type ShellState, useShellStore } from "./store";
+import { type CommandSearchOnly, type ShellState, useShellStore } from "./store";
 import {
   checkForUpdates,
   checksUpdates,
-  installOfferedUpdate,
-  letGoUpdate,
   savingForUpdate,
   setUpdateNoticeOpen,
   updateLater,
@@ -212,6 +214,9 @@ const browserControlButton = (entryId: string) =>
 /** The shown task record's Move to a computer, while its task may move. */
 const moveComputerButton = (entryId: string) =>
   shownPart(entryId, "[data-record-move-open]:enabled");
+
+/** The shown record's Model value, a button where its model menu may switch the task. */
+const modelMenuButton = (entryId: string) => shownPart(entryId, "[data-record-model-menu]");
 
 const closeDoneButton = (entryId: string) => shownPart(entryId, "[data-record-close-done]:enabled");
 
@@ -396,11 +401,21 @@ function searchField(): HTMLElement | null {
   return field && available(field) ? field : null;
 }
 
-export function openCommandSearch(cardsOnly = false, picks?: "task" | "panel"): void {
+/**
+ * Opens command search: on every row, or on open cards or Settings' rows
+ * alone (`only`), its field starting with `words`, such as those typed into
+ * Settings' own search field; or on the tasks or the panels to go to
+ * (`picks`), as Go to a task or a panel opens it.
+ */
+export function openCommandSearch(
+  only: CommandSearchOnly = null,
+  words = "",
+  picks?: "task" | "panel",
+): void {
   const s = useShellStore.getState();
   if (s.commandSearchOpen) return;
   searchOpener = document.activeElement;
-  s.setCommandSearchOpen(true, cardsOnly, picks);
+  s.setCommandSearchOpen(true, only, words, picks);
   // Every opening puts the caret in the field, also one that arrives before
   // the window has drawn the last closing, which leaves the field drawn.
   const open = () => useShellStore.getState().commandSearchOpen;
@@ -493,9 +508,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "project-focus.open": () => projectFocus.askOpen(),
   "project-focus.clear": () => projectFocus.pick(null),
   "first-mates.open": () => useShellStore.setState({ firstMatesOpen: true }),
-  "cards.go-to": () => openCommandSearch(true),
-  "tasks.go-to": () => openCommandSearch(false, "task"),
-  "panels.go-to": () => openCommandSearch(false, "panel"),
+  "cards.go-to": () => openCommandSearch("cards"),
+  "settings.find": () => openCommandSearch("settings"),
+  "tasks.go-to": () => openCommandSearch(null, "", "task"),
+  "panels.go-to": () => openCommandSearch(null, "", "panel"),
   "cards.previous": () => onShownCard((stage) => stage.page(-1), true),
   "cards.next": () => onShownCard((stage) => stage.page(1), true),
   "cards.next-new": () => onShownCard((stage) => stage.showNew(), true),
@@ -527,6 +543,8 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.decline": (via) =>
     toShownPart(declineButton, (button) => pressForCommand(button, "cards.decline", via)),
   "cards.maximize": () => onShownCard((stage) => stage.toggleSize()),
+  "cards.share": () => shareShownCard(),
+  "cards.link-input": () => showShownCardLinkInput(),
   "cards.find": () => openCardFind(false),
   "cards.find-next": () => stepCardFind(1),
   "cards.find-previous": () => stepCardFind(-1),
@@ -569,6 +587,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.thread-new": () => toShownPart(threadJumpButton, (button) => button.click()),
   "cards.sound": () => toShownPart(soundToggle, (button) => button.click()),
   "cards.show-info": () => toTab("cards.show-info"),
+  "cards.show-timeline": () => toTab("cards.show-timeline"),
   "cards.show-cards": () => toTab("cards.show-cards"),
   "cards.show-files": () => toTab("cards.show-files"),
   "cards.show-activity": () => toTab("cards.show-activity"),
@@ -585,6 +604,8 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "browser.card": () => toShownPart(browserCardBack, (button) => button.click()),
   // The click itself: the picker opens with focus on its first computer.
   "task.move-computer": () => toShownPart(moveComputerButton, (button) => button.click()),
+  // The click itself: the menu opens with focus on the level the task runs at.
+  "task.switch-model": () => toShownPart(modelMenuButton, (button) => button.click()),
   // The click itself: the one confirm opens with focus on Cancel.
   "task.close-done": () => toShownPart(closeDoneButton, (button) => button.click()),
   // The click itself: the menu opens with focus on its first tag.
@@ -600,13 +621,14 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "updates.later": () => {
     void updateLater();
   },
-  // The update panel's Update now: the update goes with no wait for running work.
-  "updates.now": () => {
-    setUpdateNoticeOpen(true);
-    void installOfferedUpdate({ now: true });
-  },
   // Settings → General, with focus on Check for updates, which it presses.
+  // On a window that controls another, the first mate's computer's release source is the one read.
   "updates.check": () => {
+    if (homeLeads(useShellStore.getState().thisMac)) {
+      openSettingsAt("general", HOME_UPDATE_CHECK);
+      void checkHomeUpdate();
+      return;
+    }
     openSettingsAt("general", UPDATE_CHECK);
     void checkForUpdates();
   },
@@ -620,6 +642,11 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     shell.focusMainMessage();
     shell.beginDraft(FEEDBACK_DRAFT);
   },
+  "call.toggle": () => {
+    if (callOn(useCallStore.getState())) endCall();
+    else callFirstMate();
+  },
+  "call.mute": () => toggleMute(),
   // The main process says where the file went, or why it could not write
   // it, in a box of its own, so a refusal needs nothing more here.
   "trail.export": () => void window.infinitary.trail.export().catch(() => {}),
@@ -704,22 +731,6 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
       () => {},
     );
   },
-  // Settings → Devices with the first let-go computer chosen and focus on its
-  // Update now: the person's own press updates that one computer with no wait.
-  "devices.update-now": () => {
-    void window.infinitary.devices.list().then(
-      (devices) => {
-        const letGo = devices.find((device) => device.updateLetGo);
-        if (!letGo) {
-          useShellStore.setState({ view: "settings", settingsSection: "devices" });
-          return;
-        }
-        useShellStore.setState({ settingsItem: { section: "devices", item: letGo.id } });
-        openSettingsAt("devices", `[data-device-update-now="${CSS.escape(letGo.id)}"]`);
-      },
-      () => useShellStore.setState({ view: "settings", settingsSection: "devices" }),
-    );
-  },
   // Settings → Devices, where each Mac this Mac stopped trying over its own
   // SSH is tried once more and says how it went.
   "devices.try-again": () => {
@@ -731,10 +742,9 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     s.setAmbientMusic(!s.ambientMusic);
   },
   "ambient.style": () => openStyleList(),
-  "crew-grouping.toggle": () => {
-    const s = useShellStore.getState();
-    s.setCrewGrouping(s.crewGrouping === "project" ? "computer" : "project");
-  },
+  "crew-grouping.computer": () => useShellStore.getState().setCrewGrouping("computer"),
+  "crew-grouping.project": () => useShellStore.getState().setCrewGrouping("project"),
+  "crew-grouping.none": () => useShellStore.getState().setCrewGrouping("none"),
   // The other unit, saved by the core, seen in Usage.
   "usage.unit": () => {
     const s = useShellStore.getState();
@@ -777,20 +787,15 @@ function openSettingsAt(
 }
 
 /**
- * A task browser's Manage: Website sign-ins in view, in Secrets where this
- * window offers that tab and in General otherwise (`signInsInSecrets`).
- * Focus rests on the section itself, so Tab goes on to its first row.
+ * A task browser's Manage: Signed-in sites in view, last in Settings ->
+ * Secrets, their one place on every window (`secretsTabOf`). Focus rests on
+ * the section itself, so Tab goes on to its first row.
  */
 export function openSavedSignIns(): void {
-  const { secretsShown, thisMac } = useShellStore.getState();
-  openSettingsAt(
-    signInsInSecrets(secretsShown, thisMac) ? "secrets" : "general",
-    "[data-website-sign-ins]",
-    (found) => {
-      found.scrollIntoView({ block: "start" });
-      found.focus({ preventScroll: true });
-    },
-  );
+  openSettingsAt("secrets", "[data-website-sign-ins]", (found) => {
+    found.scrollIntoView({ block: "start" });
+    found.focus({ preventScroll: true });
+  });
 }
 
 /** The Version row's Check for updates (UpdateCheck.tsx). */
@@ -819,6 +824,28 @@ export function openWebSearchServices(): void {
   openSettingsAt("subscriptions", "[data-web-search-remove], [data-web-search-add]");
 }
 
+/** Settings → Intelligence at the Decisions row's menu, where a decision model's key is replaced or removed. */
+export function openDecisionModels(): void {
+  openSettingsAt("subscriptions", '[data-decision-row="answerer"] button');
+}
+
+/** Settings' Live voice group, its actions menu in focus (docs/live-voice.md). */
+export function openLiveVoiceModels(): void {
+  openSettingsAt("subscriptions", "[data-live-voice-row] button");
+}
+
+/**
+ * Every way to call the first mate ends here, so none starts a call beside a
+ * recording, whose own key the call would take. With no live voice model
+ * picked yet, Settings opens where one is picked.
+ */
+export function callFirstMate(): void {
+  if (callRefusal(useShellStore.getState()) !== null) return;
+  void startCall().then((refused) => {
+    if (refused === "no-model") openLiveVoiceModels();
+  });
+}
+
 /** The tab's first control: a row's disclosure, or an add chip with nothing connected. */
 const INTEGRATIONS_FIRST = "[data-integration-toggle], [data-integration-add]";
 
@@ -831,6 +858,7 @@ function windowFacts(s: ShellState): WindowFacts {
   return {
     cardArriving: entryId !== undefined && !cardReadyForCommands(s, entryId),
     dialogOpen: modalOpen(),
+    onCall: callOn(useCallStore.getState()),
     viewerPointAt: viewerPointAt() !== null,
     viewerOpen: document.querySelector("[data-picture-viewer], [data-file-viewer]") !== null,
     trailKept: window.infinitary.trail.kept,
@@ -844,6 +872,8 @@ function windowFacts(s: ShellState): WindowFacts {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && answerDoneButton(id) !== null;
     })(),
+    shareReady: document.querySelector(SHOWN_CARD_SHARE) !== null,
+    linkInputReady: document.querySelector(SHOWN_CARD_LINK_INPUT) !== null,
     declineReady: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && declineButton(id) !== null;
@@ -880,6 +910,10 @@ function windowFacts(s: ShellState): WindowFacts {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && moveComputerButton(id) !== null;
     })(),
+    taskSwitchModel: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && modelMenuButton(id) !== null;
+    })(),
     taskCloseDone: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && closeDoneButton(id) !== null;
@@ -888,11 +922,24 @@ function windowFacts(s: ShellState): WindowFacts {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && (editTagsButton(id) !== null || shownTaskTaggable());
     })(),
-    updateAvailable: useUpdateState.getState().status?.updateAvailable ?? false,
-    checksUpdates: checksUpdates(useUpdateState.getState().status),
-    updatesOff: useUpdateState.getState().status?.off === true,
+    ...(() => {
+      const thisMac = useShellStore.getState().thisMac;
+      // A window that controls another acts on the first mate's computer's update.
+      if (!homeLeads(thisMac))
+        return {
+          updateAvailable: useUpdateState.getState().status?.updateAvailable ?? false,
+          checksUpdates: checksUpdates(useUpdateState.getState().status),
+          updatesOff: useUpdateState.getState().status?.off === true,
+        };
+      const inReach = thisMac.contact === "in-reach";
+      const notice = homeNoticeParts(useHomeUpdateState.getState().update, inReach);
+      return {
+        updateAvailable: notice.home || notice.here !== null,
+        checksUpdates: inReach,
+        ...(inReach ? {} : { updateAway: thisMac.name }),
+      };
+    })(),
     savingForUpdate: savingForUpdate(useUpdateState.getState().status),
-    letGoUpdate: letGoUpdate(useUpdateState.getState().status),
     computers: {
       page: crewOrbit().page,
       pages: crewOrbit().pages,

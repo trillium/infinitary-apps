@@ -20,12 +20,20 @@ export const batchChangeSchema = z.object({
   head: z.string(),
   /** The kept approval that put this version in line, not a later approval at the same head. */
   approval: z.string().optional(),
-  /** The change's checked title: its commit's subject in a batch. */
+  /** The change's presentation title. */
   title: z.string(),
-  /** The commit's body: the story's What changed and any breaking footer. */
+  /** Absent for a change whose commit carries its presentation title. */
+  squashSubject: z.string().optional(),
+  /** The commit body, distinct from the pull request description. */
   body: z.string(),
   /** When it was approved (epoch ms): the line's order. */
   at: z.number(),
+  /**
+   * When this version last joined the line (epoch ms), which can be long after `at`: a version
+   * repaired under a kept approval joins only once its checks pass. Absent on entries saved
+   * before it was kept, whose time is unknown.
+   */
+  admitted: z.number().optional(),
   /** Its own pull request, where it has one; closed with a link once the batch merges. */
   number: z.number().int().positive().optional(),
   /**
@@ -142,6 +150,13 @@ export const batchHoldSchema = z.object({
   checks: z.array(z.string()),
   /** The host's own words for a merge it refused. */
   detail: z.string().optional(),
+  /**
+   * The host never said how the merge sent at `head` ended, and its pull request is still
+   * open there (`BATCH_WORDS.unconfirmed`): neither merged nor refused, so the Batches panel
+   * and Settings say the merge was not confirmed. Absent on every other hold, and on one
+   * kept before it was recorded, which reads as refused.
+   */
+  unconfirmed: z.literal(true).optional(),
   /**
    * The checks of the held version that were cancelled, skipped or still
    * unfinished when last read: none of them ran to an end on its changes.
@@ -324,8 +339,37 @@ export const openBatchSchema = z.object({
   generated: z.string().optional(),
   /** Legacy read-only field mapped into `BatchRecord.repairSet.fixes[].trial` on read. */
   trial: batchTrialSchema.optional(),
+  /**
+   * Its members whose crewmates had not yet answered the captain's newer words when the batch
+   * was ready to merge at this version, each since the first pass that found it so (docs/forge.md,
+   * "Words to a change's crewmate"): nothing is sent while one stands, and one still standing
+   * `WORDS_WAIT_MS` later leaves the batch. A combine starts without it.
+   */
+  waits: z.array(z.object({ taskId: z.string(), since: z.number() })).optional(),
+  /**
+   * Its checks passed at `head` with nothing holding it, since `since` (docs/forge.md, "A batch
+   * whose checks passed"): the panel says merging, not checking. `tries` counts the merges the
+   * host failed with a passing error since then, each tried again at the next pass, and `said`
+   * is the host's words for the last. A reading that is pending or failed again, or a fresh
+   * hold, ends it; a mark at another version is stale (`mergingAt`).
+   */
+  merging: z
+    .object({
+      head: z.string(),
+      since: z.number(),
+      tries: z.number().int().positive().optional(),
+      said: z.string().optional(),
+    })
+    .optional(),
 });
 export type OpenBatch = z.infer<typeof openBatchSchema>;
+
+/**
+ * How long a batch ready to merge waits for a member's crewmate to answer the captain's newer
+ * words before that member leaves it: the captain's answer on the plan that kept such a change
+ * in its batch, "Wait up to 30 minutes for the answer, then leave that change out".
+ */
+export const WORDS_WAIT_MS = 30 * 60 * 1000;
 
 /**
  * The merge an open batch waits on while its host still reads it as running
@@ -341,6 +385,16 @@ export function mergeWait(
   if (!open || open.hold || sent?.result || sent?.pending === undefined || sent.head !== open.head)
     return undefined;
   return { head: sent.head, pending: sent.pending };
+}
+
+/**
+ * Since when the open batch's checks have passed at the version it holds now, with nothing
+ * holding it, and how its merges went since (`OpenBatch.merging`); undefined otherwise.
+ */
+export function mergingAt(open: OpenBatch | undefined): OpenBatch["merging"] {
+  const merging = open?.merging;
+  if (!open || open.hold || !merging || merging.head !== open.head) return undefined;
+  return merging;
 }
 
 /** A member of a merged batch: its own commit on the default branch, where it could be read. */
@@ -867,6 +921,15 @@ export type BatchStatus = {
  */
 export const BATCH_CHECK = "infinitary/queue";
 
+/**
+ * Whether a check carries the batch check's name: the app's own one, or one
+ * with a bracketed suffix that the team queue an earlier Infinitary shipped
+ * left on the host. Neither is one of the change's own checks.
+ */
+export function isBatchCheckName(name: string): boolean {
+  return name === BATCH_CHECK || name.startsWith(`${BATCH_CHECK} [`);
+}
+
 /** What an approved change's batch check says while it waits in line. */
 export const BATCH_WAITING_WORDS = "Waiting for the batch check";
 
@@ -922,6 +985,10 @@ export const BATCH_STATUS_WORDS = {
   refused: (reason: string) => `Could not be carried in the held batch: ${reason}`,
   sentBack: (reason: string) => `Sent back from its batch: ${reason}`,
   merged: "Merged with its batch",
+  /** Its batch passed and waits for a member whose crewmate owes an answer to the captain's words. */
+  // i18n-exempt: a batch check's status words are served to models, which read English.
+  waitsFor: (task: string) =>
+    `In a batch whose checks passed; it waits for ${task}, whose crewmate has not yet answered the captain's newer words`,
 } as const;
 
 /**
@@ -1019,9 +1086,9 @@ export function creditTrailer(credit: BatchCredit | undefined, everyone = false)
  * footer.
  */
 export function withCredit(words: string, trailer: string): string {
-  const trimmed = words.trim();
-  if (!trailer) return trimmed;
-  return trimmed ? `${trimmed}\n\n${trailer}` : trailer;
+  if (!trailer || !words) return words || trailer;
+  const separator = words.endsWith("\n\n") ? "" : words.endsWith("\n") ? "\n" : "\n\n";
+  return `${words}${separator}${trailer}`;
 }
 
 /**
@@ -1106,6 +1173,11 @@ export const batchesViewSchema = z.object({
       paused: z.number().nullable().optional(),
       /** Waiting-line practice ran against a verified snapshot of the currently held batch. */
       practiceOnHeld: z.boolean().optional(),
+      /**
+       * Waiting-line practice ran against the early run's commit of the stale held batch ahead,
+       * which tells no rebuild until that commit is the batch's version.
+       */
+      practiceOnTrial: z.boolean().optional(),
       line: z.array(
         batchTaskSchema.extend({
           at: z.number(),
@@ -1117,6 +1189,18 @@ export const batchesViewSchema = z.object({
           practice: z.enum(["fits", "rebuilding", "waiting-repair"]).optional(),
           /** Key of the change ahead it clashed with or waits on in practice, when known. */
           practiceAheadKey: z.string().nullable().optional(),
+          /**
+           * Key of the unmerged change it is built on, or that its rebuilt version carries, that
+           * practice skipped it for, with no `practice` result of its own.
+           */
+          practiceWaitsKey: z.string().optional(),
+          /** It clashes on the early run's commit (`practiceOnTrial`), with no `practice` result of its own. */
+          practiceClashes: z.boolean().optional(),
+          /**
+           * Practice has no reading for it because the open batch ahead is stale with no early run
+           * to count on: it waits for that batch's repair, or for it to combine again.
+           */
+          practiceWaitsBatch: z.boolean().optional(),
         }),
       ),
       open: z
@@ -1133,6 +1217,8 @@ export const batchesViewSchema = z.object({
               at: z.number(),
               checks: z.array(z.string()),
               detail: z.string().nullable(),
+              /** The host did not confirm its merge (`BatchHold.unconfirmed`); absent otherwise, and from an older home. */
+              unconfirmed: z.literal(true).optional(),
             })
             .nullable(),
           /** In the host's own merge queue at its version. */
@@ -1141,6 +1227,23 @@ export const batchesViewSchema = z.object({
           stale: z.boolean(),
           /** The declared fixes for its hold, by key. */
           fixKeys: z.array(z.string()),
+          /**
+           * The members it waits for, ready to merge, whose crewmates have not yet answered the
+           * captain's newer words (`OpenBatch.waits`); absent with none, and from an older home.
+           */
+          waits: z.array(batchTaskSchema.extend({ since: z.number() })).optional(),
+          /**
+           * Its checks passed at its version with nothing holding it (`mergingAt`): since when,
+           * how many merges the host failed since, and the host's words for the last. Absent
+           * while its checks run or it is held, and from an older home.
+           */
+          merging: z
+            .object({
+              since: z.number(),
+              tries: z.number().int().nonnegative(),
+              said: z.string().nullable(),
+            })
+            .optional(),
           /** Its checks as last read at its version; null before the first reading. */
           checks: batchChecksReadingSchema.nullable(),
           /**

@@ -67,6 +67,13 @@ describe("the card for an app that cannot follow this computer's version by itse
     ]);
   });
 
+  // The captain's rule: the home updates first on a click, and the other computers then catch up.
+  it("raises no card when the app waits for this computer's own update first", () => {
+    const h = home();
+    h.nudge.appsChanged([macBook({ version: "0.8.4", step: "cannot", reason: "home-first" })]);
+    expect(h.raised.size).toBe(0);
+  });
+
   it("offers Devices, where Update app tries again, once following did not go through", () => {
     const h = home();
     h.nudge.appsChanged([
@@ -115,12 +122,7 @@ describe("matching a computer to this computer's source", () => {
     },
   });
 
-  function sourceHome(
-    allowed: boolean,
-    device: DeviceView = mini,
-    refusal?: string,
-    letGo?: string[],
-  ) {
+  function sourceHome(allowed: boolean, device: DeviceView = mini, refusal?: string) {
     const raised = new Map<string, { title: string; body: string; actions: unknown[] }>();
     const chosen = new Map<string, string>();
     const updates: string[] = [];
@@ -133,11 +135,6 @@ describe("matching a computer to this computer's source", () => {
       update: async (deviceId) => {
         updates.push(deviceId);
         if (refusal) throw new Error(refusal);
-        // A match the save's limit let go replaces nothing: the build stays, and its row says why.
-        if (letGo) {
-          listed = { ...device, updateLetGo: { tasks: letGo } };
-          return listed;
-        }
         const { otherVersion: _matched, ...matched } = device;
         listed = matched;
         return listed;
@@ -175,15 +172,6 @@ describe("matching a computer to this computer's source", () => {
     h.raised.clear();
     h.chosen.set(deviceUpdateCardId("mac-mini"), `not-now@source:${COMMIT}`);
     h.nudge.refresh("mac-mini");
-    expect(h.raised.size).toBe(0);
-  });
-
-  it("keeps a card the captain already answered down when a match by itself is let go", async () => {
-    const h = sourceHome(true, mini, undefined, ["Fix the footer"]);
-    h.chosen.set(deviceUpdateCardId("mac-mini"), `update@source:${COMMIT}`);
-    h.nudge.refresh("mac-mini");
-    await new Promise((resolve) => setImmediate(resolve));
-    expect(h.updates).toEqual(["mac-mini"]);
     expect(h.raised.size).toBe(0);
   });
 
@@ -226,26 +214,6 @@ describe("matching a computer to this computer's source", () => {
       expect.objectContaining({ id: `not-now@source:${COMMIT}` }),
     ]);
   });
-
-  // INF-7992's approved plan: an update by itself its save let go gets the card offering Update now.
-  it("offers Update now, which waits for nothing, once the save's limit let an allowed match go", async () => {
-    const h = sourceHome(true, mini, undefined, ["Fix the footer"]);
-    h.nudge.refresh("mac-mini");
-    await new Promise((resolve) => setImmediate(resolve));
-    expect(h.updates).toEqual(["mac-mini"]);
-    const card = h.raised.get(deviceUpdateCardId("mac-mini"));
-    expect(card?.body).toContain(
-      m.devicesUpdateLetGoRow({ tasks: "Fix the footer", minutes: "30" }),
-    );
-    expect(card?.actions).toEqual([
-      expect.objectContaining({
-        id: `update@source:${COMMIT}`,
-        label: "Update now",
-        effect: { kind: "host", op: "update-computer", arg: "now:mac-mini" },
-      }),
-      expect.objectContaining({ id: `not-now@source:${COMMIT}` }),
-    ]);
-  });
 });
 
 // FORK-182: the captain's click on a computer's update card, from any view, runs the update the
@@ -263,11 +231,7 @@ describe("the update a click on the computer's card runs", () => {
   const gap = "0.8.4>0.8.3";
 
   function clickHome(
-    update: (options?: {
-      now?: true;
-      packageFallback?: true;
-      connection?: true;
-    }) => Promise<unknown>,
+    update: (options?: { packageFallback?: true; connection?: true }) => Promise<unknown>,
     device: DeviceView = mini,
   ) {
     const raised = new Map<string, { body: string; actions: { effect?: unknown }[] }>();
@@ -281,7 +245,7 @@ describe("the update a click on the computer's card runs", () => {
       allowSource: (deviceId) => allowed.push(deviceId),
       update: (async (
         _deviceId: string,
-        options?: { now?: true; packageFallback?: true; connection?: true },
+        options?: { packageFallback?: true; connection?: true },
       ) => {
         calls.push(options);
         return update(options);
@@ -304,18 +268,18 @@ describe("the update a click on the computer's card runs", () => {
   }
   const tick = () => new Promise((resolve) => setImmediate(resolve));
 
-  it("updates the computer, Update now with no wait, and leaves its card down", async () => {
+  it("updates the computer and leaves its card down", async () => {
     const h = clickHome(async () => mini);
-    expect(h.nudge.clicked("mac-mini", true)).toBe(true);
+    expect(h.nudge.clicked("mac-mini")).toBe(true);
     await tick();
-    expect(h.calls).toEqual([{ packageFallback: true, connection: true, now: true }]);
+    expect(h.calls).toEqual([{ packageFallback: true, connection: true }]);
     expect(h.raised.size).toBe(0);
   });
 
   it("starts nothing while the computer is already being updated", async () => {
     const h = clickHome(() => new Promise(() => {}));
-    expect(h.nudge.clicked("mac-mini", false)).toBe(true);
-    expect(h.nudge.clicked("mac-mini", false)).toBe(false);
+    expect(h.nudge.clicked("mac-mini")).toBe(true);
+    expect(h.nudge.clicked("mac-mini")).toBe(false);
     expect(h.calls).toHaveLength(1);
   });
 
@@ -323,7 +287,7 @@ describe("the update a click on the computer's card runs", () => {
     const h = clickHome(async () => {
       throw new Error("The connection to that computer went mid-request.");
     });
-    h.nudge.clicked("mac-mini", false);
+    h.nudge.clicked("mac-mini");
     await tick();
     const card = h.raised.get(deviceUpdateCardId("mac-mini"));
     expect(card?.body).toContain("The connection to that computer went mid-request.");
@@ -336,7 +300,7 @@ describe("the update a click on the computer's card runs", () => {
 
   it("raises the card again in the form that opens Devices when the update asks for a password", async () => {
     const h = clickHome(async () => ({ asks: "password", address: "me@mini.local" }));
-    h.nudge.clicked("mac-mini", false);
+    h.nudge.clicked("mac-mini");
     await tick();
     expect(h.calls).toEqual([{ packageFallback: true, connection: true }]);
     const card = h.raised.get(deviceUpdateCardId("mac-mini"));
@@ -348,26 +312,13 @@ describe("the update a click on the computer's card runs", () => {
     });
   });
 
-  it("raises the card again with Update now when the click's save was let go", async () => {
-    const letGo = { ...mini, updateLetGo: { tasks: ["Fix the footer"] } } as DeviceView;
-    const h = clickHome(async () => ({ restarts: false }), letGo);
-    h.nudge.clicked("mac-mini", false);
-    await tick();
-    const card = h.raised.get(deviceUpdateCardId("mac-mini"));
-    expect(card?.actions[0]?.effect).toEqual({
-      kind: "host",
-      op: "update-computer",
-      arg: "now:mac-mini",
-    });
-  });
-
   it("takes a match's click as the yes to run this computer's source", async () => {
     const source = {
       ...mini,
       otherVersion: { ...mini.otherVersion, source: { commit: "c".repeat(40) } },
     } as DeviceView;
     const h = clickHome(async () => mini, source);
-    h.nudge.clicked("mac-mini", false);
+    h.nudge.clicked("mac-mini");
     await tick();
     expect(h.allowed).toEqual(["mac-mini"]);
   });

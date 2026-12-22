@@ -1,10 +1,10 @@
 # Upstream catch-up and its fix-ups
 
 - Status: partly superseded (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562`
+- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` none yet (named once it lands on the fork's main)
 - Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be`
-- Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts`
-- Present in the tree: `src/core/placed/homePlacedCrew.ts` `src/core/tasks/taskCardClicks.ts` `src/core/pi/roomCutTurn.ts`
+- Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts` `src/core/pi/roomCutTurn.ts`
+- Present in the tree: `src/core/placed/homePlacedCrew.ts` `src/core/tasks/taskCardClicks.ts` `src/core/pi/failedTurns.ts`
 
 ## What
 
@@ -52,3 +52,5 @@ The merge of upstream 7fdd090c2 took a5f147b70 as its base, because a80307f93 is
 c8823ea9c also keeps five merged files under the 1,800-line warning line. It moves upstream's `roomCutTurn` and `ROOM_CUT_TEXT` from src/core/pi/session.ts into src/core/pi/roomCutTurn.ts (session.ts re-exports them), changes `connectorCardGate` in src/core/connector/cardGate.ts to take the task and its deliveries and read its own facts, and reflows upstream's comments in accountVault.ts, dispatcher.ts, cardActions.ts and migrations.ts. Behavior is unchanged. At the next upstream merge, take upstream's version of those comment and session lines, and drop roomCutTurn.ts if upstream splits session.ts itself.
 
 Take upstream's version of the lines 9194a0b66, 7062dd69e and 0819078be change: the fork's copies add nothing to them. Once the fork carries c19ac7460, drop the retry around the `showOpenDialog` stand-in, which upstream's copy lacks.
+
+The merge of upstream release v0.8.20 (205dcebba) took 7fdd090c2 as its base the same way, and the merge helper settled its generated files, catalogs and translated pages. Upstream split src/core/pi/session.ts itself, into failedTurns.ts (`cutShortTurn` in place of `roomCutTurn`), so the fork's roomCutTurn.ts is gone. Upstream's comment wording in accountVault.ts, dispatcher.ts and cardActions.ts is taken. The fork now carries c19ac7460, so the retry around the `showOpenDialog` stand-in is dropped, and the lines 9194a0b66, 7062dd69e and 0819078be change are upstream's. Upstream does not carry the card-diagram sentence yet, so the piResources.test.ts assertion stays.

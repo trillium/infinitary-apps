@@ -1,13 +1,15 @@
 import type { WindowControl, WindowState } from "@shared/channels/shell";
 import * as m from "@shared/i18n/messages.generated";
+import { MAC_WINDOW_BUTTONS_CLEARANCE, TOP_BAR_HEIGHT } from "@shared/macWindowButtons";
 import type React from "react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AmbientSoundControl } from "../ambient/AmbientSoundControl";
 import { IconButton } from "../design";
 import { thisDesktop, WINDOW_CONTROLS, WINDOW_CONTROLS_CLEARANCE } from "../design/core/desktop";
 import { usePhoneWidth } from "../design/core/device";
 import { fixedKeys } from "../design/core/fixedKeys";
 import { FirstMateLine } from "../devices/FirstMateSwitcher";
+import { CoveredCall } from "./CoveredCall";
 import { useCommandKeys } from "./keyHints";
 import { type BarRoom, ProjectFocusControl } from "./ProjectFocusControl";
 import { ReducedMotionIndicator } from "./ReducedMotionIndicator";
@@ -69,8 +71,62 @@ export type TopBarProps = {
   backButtonRef?: React.Ref<HTMLButtonElement>;
 };
 
-/** The bar's height, px: a maximized card keeps clear of it (`stage/CardLayer.tsx`). */
-export const TOP_BAR_HEIGHT = 52;
+/** The room kept between the bar's left part and the centred project pill, px: `--space-3`. */
+const PILL_CLEARANCE = 12;
+
+/**
+ * How wide the bar's left part may grow, px, so its words stop short of the
+ * centred project pill rather than running under it: the pill floats over
+ * the bar, out of its flow, so nothing else keeps them apart. Null while no
+ * pill shows; while the pill's row is open the left part keeps the room it
+ * had, since the row places itself from that part's edge.
+ */
+function useRoomBeforePill(
+  bar: React.RefObject<HTMLDivElement | null>,
+  start: React.RefObject<HTMLDivElement | null>,
+): number | null {
+  const [room, setRoom] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    const barNode = bar.current;
+    const startNode = start.current;
+    if (!barNode || !startNode || typeof ResizeObserver !== "function") return;
+    let pill: Element | null = null;
+    const measure = () => {
+      const closed = barNode.querySelector('[data-project-focus="closed"]');
+      if (closed !== pill) {
+        if (pill) sizes.unobserve(pill);
+        pill = closed;
+        if (pill) sizes.observe(pill);
+      }
+      if (!pill) {
+        if (!barNode.querySelector("[data-project-focus]")) setRoom(null);
+        return;
+      }
+      const pillBox = pill.getBoundingClientRect();
+      const startBox = startNode.getBoundingClientRect();
+      const fromStart =
+        getComputedStyle(barNode).direction === "rtl"
+          ? startBox.right - pillBox.right
+          : pillBox.left - startBox.left;
+      setRoom(Math.max(0, Math.floor(fromStart - PILL_CLEARANCE)));
+    };
+    const sizes = new ResizeObserver(measure);
+    sizes.observe(barNode);
+    // The pill comes and goes with the projects, and opens into its row.
+    const changes = new MutationObserver(measure);
+    changes.observe(barNode, {
+      childList: true,
+      subtree: true,
+      attributeFilter: ["data-project-focus"],
+    });
+    measure();
+    return () => {
+      sizes.disconnect();
+      changes.disconnect();
+    };
+  }, [bar, start]);
+  return room;
+}
 
 /**
  * The window's own buttons where the app draws them (design skill readme,
@@ -148,10 +204,11 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
   // they take the right (design skill readme, "Linux desktop conventions").
   const appControls = thisDesktop().windowControls === "app";
   // A browser draws no traffic lights to clear, and a phone has no width to spare for their room.
-  const startInset = usePhoneWidth() ? 16 : 80;
+  const startInset = usePhoneWidth() ? 16 : MAC_WINDOW_BUTTONS_CLEARANCE;
   const barRef = useRef<HTMLDivElement>(null);
   const startRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const startRoom = useRoomBeforePill(barRef, startRef);
   // The room the project row may open into: between what the bar holds at
   // its start and its buttons, which right to left are at its left, or the
   // whole bar inside its padding, which clears the window's own buttons.
@@ -184,8 +241,8 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          // Leave room for the macOS traffic lights under hiddenInset, or for
-          // the window's own buttons where the app draws them.
+          // Leave room for a Mac's window buttons, which sit on the bar's line,
+          // or for the window's own buttons where the app draws them.
           padding: appControls
             ? `0 ${WINDOW_CONTROLS_CLEARANCE}px 0 16px`
             : `0 16px 0 ${startInset}px`,
@@ -195,8 +252,14 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
     >
       <div
         ref={startRef}
-        style={{ display: "flex", alignItems: "center", gap: 10 }}
-        data-topbar-start
+        data-topbar-start=""
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+          minWidth: 0,
+          maxWidth: startRoom ?? undefined,
+        }}
       >
         {view === "settings" && (
           <IconButton
@@ -230,6 +293,8 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
         <WrappedDoor style={noDrag} hidden={view === "settings"} />
         <UpdateIndicator />
         {view !== "settings" && <ReducedMotionIndicator />}
+        {/* The call, while this view covers its row in the message box (docs/live-voice.md, "The look"). */}
+        <CoveredCall style={noDrag} covered={view === "settings"} />
         {view !== "settings" && <AmbientSoundControl />}
         {view !== "settings" && (
           <IconButton

@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setup } from "../../../tests/helpers/cardServiceHarness";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { seedTask } from "../tasks/seedTask";
-import { stackHold, stackHoldWords } from "./stackHold";
+import { cardPlaceWords } from "@shared/cardPlace";
+import { ownPlace } from "./cardPlace";
 
 // FORK-440's approved plan: Snooze is Put aside with a return time. The
 // captain's words: "the snoozed card leaves the stack and comes back when due".
@@ -55,10 +56,10 @@ describe("snoozing a card", () => {
       snoozedUntil: Date.parse("2026-12-14T05:00:00Z"),
     });
     expect(onStage(card)).toBe(true);
-    const hold = stackHold(card, {});
-    expect(hold).toEqual({ why: "aside", until: card.snoozedUntil });
-    expect(stackHoldWords(hold as NonNullable<typeof hold>, () => "")).toBe(
-      "snoozed by the captain until 2026-12-14T05:00:00.000Z: off their stack until then; it comes back on its own, and you bring it back early only when the captain asks",
+    const place = ownPlace(card, {});
+    expect(place).toEqual({ place: "aside", until: card.snoozedUntil });
+    expect(cardPlaceWords(place, () => "")).toBe(
+      "aside: snoozed by the captain until 2026-12-14T05:00:00.000Z, so it is off their stack until then; it comes back on its own, and you bring it back early only when the captain asks",
     );
     expect(w.make().get(w.id)).toMatchObject({ minimized: true, snoozedUntil: card.snoozedUntil });
     w.cards.dispose();

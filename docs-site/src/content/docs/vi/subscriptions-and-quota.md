@@ -7,9 +7,9 @@ source:
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
-    "4d8701f23ec98b6f"
+    "038426480d37ea99"
   "#your-google-ai-plan-through-antigravity":
-    "9a7984d01b26bcd3"
+    "a07c13bd659ada50"
   "#opencodes-free-models":
     "dc916cb924607432"
   "#read-your-plans-allowance":
@@ -17,11 +17,13 @@ source:
   "#claude-code-access-through-a-hub":
     "d07234a332419e52"
   "#amazon-bedrock-through-your-organization":
-    "7018e53e6dc805ec"
+    "8464fa1f5f52c2cd"
   "#choose-which-account-does-what":
-    "a4168ec300b1fa59"
+    "818e73e000158067"
   "#new-models":
-    "b1f2cf4c64080fe7"
+    "90a694ffbd954c35"
+  "#crew-speed":
+    "5ecb43eed8fed359"
   "#use-when-on-a-model":
     "5109803289724709"
   "#when-an-allowance-runs-out":
@@ -41,17 +43,19 @@ source:
   "#a-custom-apis-allowance":
     "cb66cde74bd78cbc"
   "#a-spending-budget":
-    "36b179f2be217c30"
+    "1394d738e506ba7f"
   "#connections-from-a-file":
-    "db93c0184ee2b71b"
+    "a9227c279d801e6a"
   "#on-your-other-computers":
-    "4687a2d45ad0cb59"
+    "f3ad5a719e688fde"
   "#usage":
     "b5ee4ecde9b11381"
   "#web-search":
     "10c7499e6c2c21a0"
+  "#image-generation":
+    "64ceed9b489525de"
   "#long-conversations":
-    "929a6d93f00adcc5"
+    "f756a03c1df3f4c5"
 title: Gói đăng ký và hạn mức
 description: Cách thêm các gói đăng ký AI của bạn, xem hạn mức gói của bạn còn lại bao nhiêu, và thủy thủ đoàn làm gì khi hết hạn mức.
 ---
@@ -95,7 +99,7 @@ Khi thuyền phó của bạn đề nghị trên một thẻ chuyển công vi�
 
 ## Nhiều hơn một gói đăng ký Claude {#more-than-one-claude-subscription}
 
-Trên máy tính này, hãy thêm một tài khoản Claude cho mỗi gói đăng ký Claude bạn có: mỗi tài khoản đăng nhập vào một thư mục riêng, như ở trên, để thủy thủ đoàn có thể dùng chúng song song.
+Trên máy tính nơi thuyền phó của bạn sống, hãy thêm một tài khoản Claude cho mỗi gói đăng ký Claude bạn có: mỗi tài khoản đăng nhập vào một thư mục riêng, như ở trên, để thủy thủ đoàn có thể dùng chúng song song.
 
 Một máy tính chạy công việc cho bạn cũng giữ các tài khoản Claude của nó theo cách tương tự.
 Dưới máy tính đó trong **Cài đặt → Trí tuệ**, nhấn **Claude** dưới **Thêm tài khoản**, mở liên kết, đăng nhập Claude trong trình duyệt của bạn, rồi dán mã Claude hiển thị vào ô: mã được gửi đến máy tính đó một lần.
@@ -117,35 +121,33 @@ Mỗi tài khoản Claude phải là gói đăng ký của chính bạn.
 
 ## Gói Google AI của bạn qua Antigravity {#your-google-ai-plan-through-antigravity}
 
-Infinitary đã tạm tắt Antigravity; Antigravity sẽ sớm quay lại.
-Cho đến lúc đó, nút **Antigravity** trong **Thêm tài khoản** và trên màn hình đầu tiên sẽ mờ đi với **sắp có**, và không có gì chạy trên gói Google AI của bạn.
-Nếu bạn đã kết nối Antigravity, một thẻ sẽ đề nghị bạn kết nối một gói đăng ký khác, và nút **Mở Cài đặt** trên thẻ mở **Trí tuệ** trong Cài đặt.
-Thuyền phó và thủy thủ đoàn của bạn chuyển sang các gói đăng ký khác; một tác vụ đang chạy trên Antigravity không thể tiếp tục từ chỗ đã dừng, nên thuyền phó bắt đầu một thủy thủ mới cho tác vụ đó.
-Đăng nhập Antigravity của bạn vẫn được lưu, nên khi Antigravity quay lại, nó hoạt động như lúc bạn để lại.
-Phần còn lại của mục này mô tả Antigravity khi được bật.
+Antigravity chỉ chạy các thủy thủ của bạn, không bao giờ chạy thuyền phó.
+Infinitary chạy Antigravity CLI đúng như Google phát hành và giao cho mỗi thủy thủ trọn một tác vụ, đúng cách dùng mà điều khoản của Google và [câu trả lời của Google trên trình theo dõi vấn đề của Antigravity CLI](https://github.com/google-antigravity/antigravity-cli/issues/2065) cho phép.
+Nút của nó nằm cùng các gói đăng ký được đánh dấu **chỉ dành cho thủy thủ đoàn**, và thuyền phó của bạn chạy trên một gói đăng ký khác.
+Nếu thuyền phó đang dùng một mô hình Antigravity, Infinitary chuyển nó sang lựa chọn tự động trong các gói đăng ký khác của bạn ở lần khởi động tiếp theo, và một thẻ nêu tên mô hình mới; nếu chưa kết nối gói đăng ký nào khác, màn hình đầu tiên sẽ đề nghị bạn kết nối một gói.
 
-Nếu Antigravity CLI (`agy`) của Google đã được cài trên máy tính của bạn, **Thêm tài khoản** cũng có **Antigravity**, để các thủy thủ có thể làm việc trên các mô hình Gemini trong gói Google AI của bạn.
+Nếu Antigravity CLI (`agy`) của Google đã được cài trên máy tính của bạn, **Thêm tài khoản** cũng có **Antigravity**, để các thủy thủ có thể làm việc trên các mô hình trong gói Google AI của bạn, kể cả các mô hình Claude.
 Infinitary chạy Antigravity CLI, thứ Google cài riêng với ứng dụng và IDE Antigravity.
 Nếu chưa có, nút **Antigravity** sẽ mờ đi với **hãy cài đặt Antigravity CLI trước**, và liên kết **Cài đặt Antigravity CLI** bên cạnh mở [trang cài đặt của Google](https://antigravity.google/docs/getting-started/?tab=cli).
 Trên máy Mac có ứng dụng hoặc IDE Antigravity nhưng chưa có Antigravity CLI, nút sẽ nói rõ điều đó khi bạn dừng con trỏ trên nó.
 
 Một máy tính đã ghép nối chạy công việc cũng có thể dùng bản cài Antigravity và đăng nhập Google của chính nó.
 Chọn **Antigravity** dưới các nút **Thêm tài khoản** của máy tính đó sau khi cập nhật cả hai máy tính.
-Mở liên kết Google trên máy tính chính và dán mã trở lại trong Cài đặt để đăng nhập tài khoản đó vào thư mục riêng của nó trên máy tính làm việc.
-Để đổi tài khoản Google của máy tính làm việc, hãy chọn **Đăng nhập bằng tài khoản Google khác** trong menu của tài khoản đó ở đó; thao tác này đăng nhập vào thư mục riêng của tài khoản đó và giữ nguyên Antigravity trong terminal của máy tính đó.
-Thuyền phó của bạn cũng có thể chạy trên đó: chọn một mô hình Gemini dưới **Mô hình của thuyền phó**.
-Trong lúc chạy trên Antigravity, thuyền phó không tự đọc Gmail, Lịch hay nội dung Google khác, vì Antigravity giữ bản sao cuộc trò chuyện của riêng nó, mà **Xóa nội dung Google** không thể chạm tới; các thủy thủ vẫn đọc nội dung đó.
-Trước khi bạn đăng nhập, Infinitary cho thấy điều khoản của Google nói gì: điều khoản cho phép một ứng dụng khác chạy Antigravity mà không sửa đổi, và nếu Google cho rằng một cách sử dụng vi phạm điều khoản, Google có thể tạm ngưng quyền truy cập Antigravity của bạn, và bạn có thể khiếu nại.
-Đăng nhập Google của chính Antigravity đăng nhập mỗi tài khoản vào thư mục riêng bên trong Infinitary, tách biệt với đăng nhập Antigravity mà terminal của bạn sử dụng, nên Infinitary không bao giờ thấy mật khẩu hay token của bạn.
-Bạn có thể kết nối nhiều tài khoản Antigravity (mỗi tài khoản phải là gói Google AI của chính bạn), và mỗi hàng hiển thị hạng gói của bạn cùng tên bạn đặt cho tài khoản đó, không bao giờ hiển thị địa chỉ Google của bạn.
-Trên mỗi máy tính, mỗi lúc chỉ có một tài khoản Antigravity đang dùng, và Infinitary không bao giờ tự xoay vòng giữa các tài khoản.
-Khi một máy tính có từ hai tài khoản trở lên, **Trí tuệ** trong Cài đặt vẽ chúng thành một nhóm ghi **mỗi lần một**, với một chấm sáng cạnh tài khoản đang dùng và **không dùng** ở các tài khoản còn lại.
-Để chuyển, nhấn vào chấm của một tài khoản khác hoặc chọn **Đặt làm đang dùng** trong menu của nó rồi xác nhận, hoặc nhấn vào thẻ chuyển tài khoản khi tài khoản đang dùng hết hạn mức.
-Các tài khoản Antigravity hiện có vẫn dùng đăng nhập của terminal cho đến khi bạn đăng nhập lại một lần trên thẻ Infinitary đưa ra.
-Infinitary hỏi Antigravity xem gói đang dùng của bạn có những mô hình Gemini nào khi khởi động, vài giờ một lần và khi bạn mở **Trí tuệ** trong Cài đặt, mà không gửi tin nhắn nào, nên một mô hình Google thêm vào gói đang dùng của bạn sẽ tự xuất hiện; các hàng Antigravity khác kiểm tra khi bạn chọn **Kiểm tra mô hình mới** trong menu của chúng.
-Các mô hình Orchestrator của Antigravity không được đưa vào vì chúng chỉ hoạt động bên trong Antigravity.
-Để dùng một tài khoản Google khác trên một hàng hiện có, chọn **Đăng nhập bằng tài khoản Google khác** trong menu của tài khoản; tài khoản đó đăng nhập vào thư mục riêng của hàng đó và không động đến Antigravity trong terminal của bạn.
-Hạn mức của tài khoản đang dùng được đọc mỗi năm phút trong lúc thủy thủ đoàn hoặc thuyền phó làm việc trên đó; các tài khoản Antigravity khác chỉ được đọc khi bạn mở **Trí tuệ** hoặc nhấn **Làm mới**, và một lần khi tài khoản đang dùng hết hạn mức để thẻ chuyển tài khoản có thể nêu tên một tài khoản còn hạn mức.
+Trước khi bạn đăng nhập, Infinitary cho thấy điều khoản của Google nói gì: điều khoản cho phép một ứng dụng khác chạy Antigravity mà không sửa đổi, chỉ các thủy thủ của bạn chạy trên đó, và nếu Google cho rằng một cách sử dụng vi phạm điều khoản, Google có thể tạm ngưng quyền truy cập Antigravity của bạn, và bạn có thể khiếu nại.
+Khi công việc của một thủy thủ quay về kèm lời từ chối của nhà cung cấp, như việc tạm ngưng đó, thuyền phó của bạn chuyển tác vụ sang nhà cung cấp khác và giữ tài khoản đó, nên không có công việc mới nào của thủy thủ đoàn bắt đầu ở đó và công việc đang có trên đó sẽ chờ; một thẻ trích lời nhà cung cấp, và **Tiếp tục công việc của thủy thủ đoàn ở đó** trên thẻ đó kết thúc việc giữ lại. Tài khoản mà chính thuyền phó của bạn đang chạy trên đó không bao giờ bị giữ theo cách này.
+Infinitary dùng tài khoản Google mà Antigravity CLI đang đăng nhập trên mỗi máy tính và không lưu đăng nhập riêng nào, nên không bao giờ thấy mật khẩu hay mã thông báo của bạn.
+Nếu Antigravity CLI chưa đăng nhập, **Đăng nhập bằng Google** sẽ bắt đầu đăng nhập riêng của nó: mở liên kết Google và dán mã vào Cài đặt, trên máy chính nếu đó là máy tính chạy công việc.
+Mỗi máy tính kết nối một tài khoản Antigravity, tài khoản này phải là gói Google AI của chính bạn, và hàng của nó hiển thị cấp gói và tên bạn đặt, không bao giờ hiển thị địa chỉ Google của bạn.
+Để dùng một tài khoản Google khác, hãy đăng nhập Antigravity CLI bằng tài khoản đó trên máy tính; Infinitary sẽ theo nó.
+Hãy dừng mọi công việc trên Antigravity ở máy tính đó trước, vì Antigravity CLI đang chạy có thể ghi lại tài khoản cũ.
+Nếu bạn đã kết nối nhiều hơn một tài khoản Antigravity trên một máy tính, Infinitary giữ tài khoản đang hoạt động, gỡ các tài khoản khác, xóa các đăng nhập Antigravity mà nó từng lưu và một thẻ sẽ báo điều đó.
+Infinitary hỏi Antigravity xem gói của bạn cung cấp những mô hình nào ngay sau khi bạn đăng nhập, khi khởi động, vài giờ một lần và khi bạn mở **Trí tuệ** trong Cài đặt, mà không gửi tin nhắn nào, nên mô hình Google thêm vào gói của bạn sẽ tự xuất hiện.
+Các mô hình Orchestrator của Antigravity không được đưa vào, vì chính cài đặt của Antigravity chọn mô hình lập kế hoạch, mô hình thực thi và mức suy luận của chúng, còn Infinitary không thể chọn cũng không thể hiển thị những thứ đó.
+Các mô hình Claude trong gói của bạn bắt đầu ở **Không dùng** trong **Mô hình**, nên thủy thủ đoàn chỉ dùng hạn mức Claude trong gói của bạn sau khi bạn tự xếp một mô hình vào một mức.
+Trên bảng **Mô hình**, menu suy luận của mỗi mô hình Antigravity liệt kê các mức Antigravity cung cấp cho mô hình đó, gồm cả **Rất cao** và **Tối đa**, còn mô hình không cung cấp mức nào hiển thị **Mặc định của mô hình**.
+Hạn mức của nó được đọc mỗi năm phút khi đội của bạn làm việc trên đó, và khi bạn mở **Trí tuệ** hoặc nhấn **Làm mới**.
+Google cho mỗi nhóm mô hình một hạn mức hằng tuần riêng, nên hàng hiển thị một đồng hồ cho các mô hình Gemini và một đồng hồ cho các mô hình Claude và GPT.
+Khi một nhóm hết hạn mức, chỉ những thủy thủ đang dùng mô hình của nhóm đó tạm dừng cho đến khi hạn mức được đặt lại, còn nhóm kia vẫn tiếp tục làm việc.
 
 ## Các mô hình miễn phí của OpenCode {#opencodes-free-models}
 
@@ -208,7 +210,7 @@ Khi lệnh thất bại hoặc in ra bất cứ thứ gì khác, hàng giữ l�
 ## Amazon Bedrock qua tổ chức của bạn {#amazon-bedrock-through-your-organization}
 
 Khi bạn thêm Amazon Bedrock, Infinitary hỏi các yêu cầu của nó nên đi đâu: **Trực tiếp đến AWS** hay **Địa chỉ của tổ chức tôi**.
-Gõ địa chỉ của tổ chức bạn, và Infinitary hiển thị máy chủ của địa chỉ đó và mạng mà nó thuộc về: máy tính này, mạng của tổ chức bạn hay internet công cộng.
+Gõ địa chỉ của tổ chức bạn, và Infinitary hiển thị máy chủ của địa chỉ đó và mạng mà nó thuộc về: máy tính nơi thuyền phó của bạn sống, mạng của tổ chức bạn hay internet công cộng.
 Nhấn **Gửi yêu cầu đến đó** để chấp thuận.
 Sau đó các yêu cầu chỉ đi đến địa chỉ đó, chỉ khi tên của nó vẫn trỏ đến mạng đó, và chỉ khi chứng chỉ của nó là chứng chỉ máy tính của bạn tin cậy.
 Các yêu cầu Amazon Bedrock, kể cả những yêu cầu gửi trực tiếp đến AWS, không còn đi qua proxy được đặt trong môi trường máy tính của bạn.
@@ -232,6 +234,7 @@ Các cài đặt của tài khoản nằm đầu tiên, mỗi cài đặt có m�
   Nhãn của hàng cho biết điều gì đang giữ tài khoản, như **chờ đến 23:00** hoặc **đầy · 3/3**, và hàng cho biết có bao nhiêu tác tử đang làm việc trên đó.
   Công tắc **Ưu tiên cho công việc thủy thủ đoàn** giữ cho đến khi bạn tắt nó, **Ưu tiên cho công việc thủy thủ đoàn trong một giờ** giữ trong một giờ, và **Chuyển lại theo quy tắc** kết thúc cả hai.
   **Vì sao tài khoản này** trong menu cho biết quy tắc nào đã bỏ qua tài khoản.
+  Tìm theo tên hoặc mã của dự án, hoặc dùng **Chọn tất cả đang hiện**.
 - **Ngắt kết nối** gỡ tài khoản khỏi Infinitary.
 
 Hàng **Công cụ đề xuất**, trong phần cài đặt dưới danh sách tài khoản, nêu một chương trình hoặc địa chỉ của riêng bạn để xếp hạng các tài khoản của một nhà cung cấp trước khi Infinitary chọn một tài khoản: **Không có công cụ**, **Một địa chỉ** hoặc **Một lệnh**.
@@ -243,7 +246,7 @@ Infinitary hỏi tối đa một lần mỗi 30 giây cho mỗi nhà cung cấp.
 Địa chỉ http thường chỉ được dùng sau khi bật **Cho phép địa chỉ http thường**, và một lệnh chạy với tư cách bạn từ đường dẫn bạn đưa ra, không có shell.
 Trên Windows, đường dẫn của lệnh phải là một chương trình (tệp .exe), vì tệp .cmd hoặc .bat không thể khởi chạy khi không có shell.
 
-Công việc của một dự án chỉ dùng những tài khoản được đặt **Tất cả dự án** hoặc có liệt kê dự án đó, trên máy tính này và trên các máy tính khác của bạn.
+Công việc của một dự án chỉ dùng những tài khoản được đặt **Tất cả dự án** hoặc có liệt kê dự án đó, trên máy tính nơi thuyền phó của bạn sống và trên các máy tính khác của bạn.
 Công việc không gắn với dự án nào, chẳng hạn cuộc trò chuyện của chính thuyền phó, chỉ dùng những tài khoản được đặt **Tất cả dự án**, và thuyền phó ở lại trên tài khoản bạn chọn cho nó.
 Khi không tài khoản nào được phép chạy một dự án, công việc của dự án đó sẽ chờ, và một dòng trong Hoạt động cho biết dự án nào và nơi để cho phép một tài khoản.
 
@@ -258,6 +261,21 @@ Một lần kiểm tra không gửi yêu cầu nào, nên không dùng chút h�
 Amazon Bedrock và các kết nối API tùy chỉnh không được kiểm tra theo cách này.
 Để kiểm tra một tài khoản ngay lập tức, mở menu **⋯** của tài khoản và chọn **Kiểm tra mô hình mới**.
 Việc này không dùng hạn mức, và sau đó hàng sẽ ghi **Vừa kiểm tra xong** hoặc lý do lần kiểm tra không chạy được.
+Với tài khoản Codex hoặc Grok, hàng còn cho biết ngày của danh sách mô hình Infinitary có thể chạy.
+Với tài khoản Codex, hàng cho biết phiên bản Codex mà Infinitary đã dùng để hỏi, mọi mô hình tài khoản của bạn cung cấp mà Infinitary chưa chạy được, và mọi mô hình không bao giờ chạy được với tài khoản ChatGPT, chẳng hạn GPT-5.5.
+
+## Tốc độ thủy thủ đoàn {#crew-speed}
+
+Các mô hình Codex và Grok có thể giúp thủy thủ đoàn làm việc nhanh hơn với chi phí cao hơn.
+Trong **Mô hình**, chọn một mô hình Codex hoặc Grok, rồi chọn **Tốc độ thủy thủ đoàn** của nó: **Standard**, mặc định, hoặc một tốc độ nhanh hơn.
+Bạn cũng có thể nhờ thuyền phó đổi tốc độ cho một nhiệm vụ.
+Công việc của thủy thủ đoàn và phần tóm tắt cuộc trò chuyện của họ dùng lựa chọn này; thuyền phó và Quyết định vẫn dùng **Standard**.
+
+- **Codex** có **Fast** và **Ultrafast**. Fast dùng gấp 2,5 lần hạn mức của gói hoặc gấp 2 lần tín dụng đã mua, còn Ultrafast gấp 8 hoặc 6 lần.
+- **Grok** có **Fast**, yêu cầu Grok phục vụ ưu tiên trên cùng mô hình. Grok tính gấp đôi giá mỗi token, và với gói đăng ký Grok, nó có thể dùng khoảng gấp 6 lần tín dụng hằng tuần của **Standard** trên Grok 4.5 đến 4.7, và gấp 2 lần trên các mô hình khác.
+
+Mỗi câu trả lời của Grok cho biết tốc độ đã phục vụ, và bảng của mô hình cho biết tốc độ Grok phục vụ gần nhất trong một ngày qua.
+Khi tốc độ đã chọn không có sẵn, nhiệm vụ dùng **Standard** trên cùng mô hình và tài khoản, và giải thích lý do trong Hoạt động của nó.
 
 ## Dùng khi cho một mô hình {#use-when-on-a-model}
 
@@ -371,7 +389,7 @@ Không có trình đọc, hạn mức của kết nối vẫn chưa biết.
 
 OpenRouter, Amazon Bedrock và một API tùy chỉnh không có trình đọc hạn mức có thể dùng ngân sách chi tiêu thay thế: một số tiền bằng đô la Mỹ mỗi ngày, mỗi tuần hoặc mỗi tháng.
 Đặt ngân sách từ menu của tài khoản bằng **Ngân sách chi tiêu**, từ nút **Ngân sách** hoặc **Sửa** của một API tùy chỉnh, hoặc bằng **Đặt ngân sách chi tiêu** trong tìm kiếm lệnh.
-Một ngày bắt đầu lúc nửa đêm, một tuần vào thứ Hai và một tháng vào ngày 1, theo giờ của máy tính này.
+Một ngày bắt đầu lúc nửa đêm, một tuần vào thứ Hai và một tháng vào ngày 1, theo giờ của máy tính nơi thuyền phó của bạn sống.
 Infinitary tính số tiền tài khoản đã tiêu trong khoảng thời gian đó từ giá của từng mô hình, trên bất kỳ máy tính nào của bạn, và thủy thủ đoàn cân nhắc tài khoản đó giống như cân nhắc hạn mức của một gói đăng ký.
 Khi mức chi tiêu còn chậm hơn nhịp đều đến cuối kỳ, thủy thủ đoàn dùng tài khoản đó nhiều hơn; khi đã vượt nhịp, thủy thủ đoàn dùng các tài khoản khác trước.
 Khi ngân sách đã tiêu hết, tài khoản tạm dừng cho đến khi ngày, tuần hoặc tháng tiếp theo bắt đầu.
@@ -388,7 +406,7 @@ Trên hàng **Tệp kết nối** dưới **Gói đăng ký AI**, nhấn **Chọ
 Infinitary chỉ đọc tệp: không bao giờ thay đổi tệp, và không bao giờ dùng khóa được ghi trong tệp.
 
 Mỗi kết nối mà tệp định nghĩa xuất hiện với dấu **Từ tệp của bạn** và **Chưa được chấp thuận**.
-Nhấn **Chấp thuận**, gõ khóa riêng của máy tính này và mọi kích thước mô hình mà tệp bỏ trống, rồi nhấn **Lưu**, thao tác này kiểm tra từng mô hình.
+Nhấn **Chấp thuận**, gõ khóa mà máy tính nơi thuyền phó của bạn sống dùng và mọi kích thước mô hình mà tệp bỏ trống, rồi nhấn **Lưu**, thao tác này kiểm tra từng mô hình.
 
 Sau đó Infinitary theo dõi tệp.
 Một tên hoặc giá mới được áp dụng ngay, và một giới hạn thay đổi sẽ khiến mô hình đó được kiểm tra lại.
@@ -399,8 +417,8 @@ Một kết nối bị xóa khỏi tệp sẽ được tạm dừng, không bao 
 ### Trên các máy tính khác của bạn {#on-your-other-computers}
 
 Khi một máy tính khác chạy công việc cho bạn, hàng của một kết nối tùy chỉnh có nút **Dùng**, kèm tên máy tính đó.
-Bạn gõ khóa riêng của máy tính đó, và máy tính đó tự giữ khóa; máy tính này không giữ bản sao nào.
-Với khóa đó, máy tính kia kiểm tra mô hình đầu tiên mà máy tính này đã kiểm tra, rồi dùng lại các lần kiểm tra của máy tính này cho những mô hình khác có trong danh sách mô hình của chính nó; mọi mô hình khác nó tự kiểm tra.
+Bạn gõ khóa riêng của máy tính đó, và máy tính đó tự giữ khóa; máy tính nơi thuyền phó của bạn sống không giữ bản sao nào.
+Với khóa đó, máy tính kia kiểm tra mô hình đầu tiên mà máy tính của thuyền phó đã kiểm tra, rồi dùng lại các lần kiểm tra đó cho những mô hình khác có trong danh sách mô hình của chính nó; mọi mô hình khác nó tự kiểm tra.
 Những thay đổi sau này của kết nối cũng được áp dụng ở đó.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
@@ -454,6 +472,23 @@ Dịch vụ khi đó hiện trong danh sách sau các gói của bạn và trư�
 Nếu dịch vụ từ chối khóa của bạn, hàng của nó sẽ báo: gỡ bỏ dịch vụ, rồi thêm lại với một khóa dùng được.
 Để gỡ bỏ một dịch vụ, chọn **Gỡ bỏ** trên hàng của nó, rồi **Gỡ bỏ dịch vụ**; Infinitary quên khóa của nó.
 
+## Tạo hình ảnh {#image-generation}
+
+Dưới **Trí tuệ**, sau **Tìm kiếm trên web**, **Tạo hình ảnh** liệt kê những gì thủy thủ đoàn của bạn có thể dùng để tạo hình ảnh, mỗi mục có một công tắc.
+
+- **Codex** tạo hình ảnh bằng mô hình hình ảnh của OpenAI qua gói Codex của bạn và tính vào hạn mức của gói; câu lệnh của thủy thủ và các hình ảnh nó chỉ định được gửi tới OpenAI. Mục này hiện khi có một gói đăng ký Codex trả phí được kết nối, trên máy tính nơi thuyền phó của bạn sống hoặc trên một máy tính chạy công việc của bạn.
+- **Grok** tạo hình ảnh bằng Grok Imagine của xAI qua gói đăng ký Grok của bạn và tính vào hạn mức của gói; câu lệnh của thủy thủ và các hình ảnh nó chỉ định được gửi tới xAI. Mục này hiện khi có một gói đăng ký Grok được kết nối, trên máy tính nơi thuyền phó của bạn sống hoặc trên một máy tính chạy công việc của bạn; một khóa API Grok không bao giờ tạo hình ảnh.
+
+Ban đầu mỗi mục đều được bật.
+Thủy thủ tạo một hình ảnh khi công việc cần, chẳng hạn một biểu tượng, một sprite hay một hình minh họa, và lưu nó thành một tệp PNG hoặc JPEG mới trong bản sao làm việc hoặc thư mục tác vụ, không bao giờ ghi đè lên một tệp.
+Nó xem từng hình ảnh trước khi dùng.
+Thủy thủ đoàn thử Codex trước, rồi đến Grok. Grok chỉ tạo hình ảnh JPEG không có nền trong suốt, nên một tệp PNG hay một hình ảnh trong suốt chỉ đến từ Codex.
+Thủy thủ làm việc trên một máy tính khác của bạn tạo hình ảnh ở đó, bằng các gói đăng ký được kết nối trên máy tính đó.
+Gói Codex Free không tạo hình ảnh, và khi hạn mức của một gói đã dùng hết, thủy thủ đoàn không tạo thêm bằng gói đó trừ khi **Tiếp tục dùng tín dụng** được bật cho tài khoản đó.
+Thủy thủ đoàn chỉ tạo hình ảnh bằng Grok khi đồng hồ Grok còn hiển thị tín dụng dùng chung.
+Tắt một công tắc thì thủy thủ đoàn không tạo hình ảnh bằng mục đó nữa.
+Tab tới từng công tắc, và Space bật hoặc tắt nó.
+
 ## Cuộc trò chuyện dài {#long-conversations}
 
 Khi một cuộc trò chuyện trở nên dài, thuyền phó và thủy thủ đoàn tóm tắt nó và tiếp tục từ bản tóm tắt, để mỗi tin nhắn tốn ít chi phí hơn mà vẫn vừa với mô hình.
@@ -463,6 +498,7 @@ Dưới **Trí tuệ**, **Tóm tắt cuộc trò chuyện dài ở mốc** đặ
 - **150.000 token**, **200.000 token**, **300.000 token** hoặc **500.000 token** tóm tắt ở con số đó, hoặc ở giới hạn riêng của mô hình khi giới hạn đó nhỏ hơn.
 - **Giới hạn của từng mô hình** chỉ tóm tắt khi gần chạm giới hạn riêng của từng mô hình, có thể lên tới một triệu token.
 
+Khi gần chạm giới hạn riêng của mô hình, cuộc trò chuyện tóm tắt sớm hơn mốc của nó một chút, trong lúc bản tóm tắt vẫn còn chỗ để viết.
 Con số thấp hơn tốn ít chi phí hơn; con số cao hơn giữ được nhiều phần của cuộc trò chuyện ở dạng đầy đủ hơn.
 Khi con số bạn chọn để một mô hình chạy quá một ngưỡng mà ở đó yêu cầu của nó tốn nhiều chi phí hơn, hàng sẽ nêu tên mô hình đó và ngưỡng đó.
 Một cuộc trò chuyện đang mở sẽ áp dụng thay đổi ở tin nhắn tiếp theo, kể cả trên các máy tính khác của bạn; một cuộc trò chuyện với Claude áp dụng thay đổi khi nó bắt đầu lần tới.

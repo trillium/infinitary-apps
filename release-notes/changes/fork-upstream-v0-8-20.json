@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-upstream-v0-8-20",
+      "reason": "Brings upstream release 0.8.20 into this fork, whose own notes cover its changes. The fork's own changes here rebuild its features on upstream's reshaped code, drop the pieces upstream now does itself (the Crew actions wait, Update now's let-go handling) and add Polish plural forms to the fork's message check; each fork feature's note covers what a person sees."
+    }
+  ]
+}

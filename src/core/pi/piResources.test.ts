@@ -45,16 +45,10 @@ describe("continuation instructions served at the seven moments", () => {
     expect(buildCrewmateSystemPrompt()).toContain("data-inf-diagram");
     expect(FIRSTMATE_GUIDES.figures).toContain("data-inf-diagram");
     expect(
-      buildCrewmateSystemPrompt(
-        undefined,
-        undefined,
-        undefined,
-        undefined,
-        undefined,
-        undefined,
-        undefined,
-        { workers: [], diagrams: false },
-      ),
+      buildCrewmateSystemPrompt(undefined, undefined, undefined, undefined, undefined, undefined, {
+        workers: [],
+        diagrams: false,
+      }),
     ).not.toContain("data-inf-diagram");
   });
 
@@ -844,9 +838,15 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // INF-9666's answer puts a tradeoff table inside its question's fieldset, after its options.
   // FORK-115 adds the sentence that steps also draw top to bottom on narrow cards.
   // INF-9858 (the captain's yes) opens a card finishing or resuming an ask on a later turn with that ask and when they made it.
+  // INF-11387's approved plan (part any-card-wording) shows reworded guidance in the old and new wording figure the app marks.
+  // INF-13270's approved plan (the captain's "Approve and build") names any loss beside a change's gain, and has a card recommending for or against a change
+  // say how serious the problem is and what people would notice, lose or risk.
+  // INF-14374's approved plan (part served-names) names a computer by its own name on cards, replies and reports.
+  // INF-11791's approved plan (enforce: guidance) shows each option in the open, keeping <select> for a long list of like names.
+  // INF-11793's approved plan (part block-copy) puts text the captain takes out whole in one block marked data-inf-copy.
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   expect(hash(CARD_AUTHORING)).toBe(
-    "9b086b2c1aee9f238e13dc2f6da8262af897a999be799c80653e149df29d5a73",
+    "9f36e5033d0607410456c1f894cc9179f2f8d1d66630332758297468f6b32e19",
   );
   // INF-416 piece H drops HANDOFF's restatement of reading the saved plan by key; the core still says it.
   // INF-976 widens the first mate's check before a start to filing, read off the built-on work.
@@ -885,5 +885,15 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // draws the careful review tick only on change parts, and files a partless plan's read-only piece with its answer kind.
   // INF-10718 finding 1 (the captain's "Start a task now to build it") lets a plan's step carry when, as a part does.
   // INF-10718 finding 2 (the captain's "Start a task now to build it") drops an account from a plan's examples of a step only the captain can give.
-  expect(hash(HANDOFF)).toBe("0898c3b0976c2148215a3542e54d52dc5451370b63a67374578330686e6d85e5");
+  // INF-11399's approved plan, part one-task-per-note, has the first mate give a note only to the task its place names, or ask.
+  // INF-11057 finding 2 (the captain's start) lets a plan's step name its outside event in waits_for, as a part does.
+  // INF-11646's approved plan (the captain's pick: marked settled by your reply) has an author mark settles on a thread reply that decides its card's question.
+  // INF-12051 finding 1 (the captain's "Start a task now to build it") has the first mate say a read giving first_tag_unread could not read the tags, never that the work has not shipped.
+  // INF-12051 finding 2 (the captain's start) lets a plan's part or step name the tag wait, moment tag.
+  // INF-13270's approved plan (the captain's "Approve and build") widens the How this fits check to any card recommending that a change be started, filed or skipped,
+  // and has one that undoes no earlier choice say so beside its recommendation.
+  // INF-14081's approved plan, part step-moment, has a plan step waiting on a part's merge alone say at_merge true,
+  // and a side-effect task name waits_for for an outside event, following a standing direction that says which.
+  // The approved conditional handoff adds the owner, merge prerequisite and verdict rules to the plans guide.
+  expect(hash(HANDOFF)).toBe("a3aab7b8bb18aeb10348546c7c300b35b3ee4d14f2801b1c182354d99ad4653e");
 });

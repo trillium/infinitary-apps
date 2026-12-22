@@ -45,3 +45,24 @@ export function throughOf(raw: unknown): Through | undefined {
 export function throughName(through: Through): string {
   return through === THROUGH_THE_COMMAND ? CAPTAIN_COMMAND : through.slice(CONNECTOR_PREFIX.length);
 }
+
+/**
+ * A choice, a press or a thread line a call's voice made on the card in
+ * front for the captain (docs/live-voice.md, "Answering the card in
+ * front"): the voice did what the captain's hand would, with no first mate
+ * turn between. A message is never marked so; one said on a call is
+ * `spoken` instead.
+ */
+export const THROUGH_THE_VOICE = "voice" as const;
+
+/**
+ * What a choice, a thread line or a timeline entry may be marked with: the
+ * command, a connected service (`connector:<service>`) or a call's voice.
+ */
+export const markedThroughSchema = z.union([throughSchema, z.literal(THROUGH_THE_VOICE)]) as z.ZodType<MarkedThrough>;
+export type MarkedThrough = Through | typeof THROUGH_THE_VOICE;
+
+/** A saved mark as it reads back: one the app knows, else none. */
+export function markedThroughOf(value: unknown): MarkedThrough | undefined {
+  return value === THROUGH_THE_VOICE ? value : throughOf(value);
+}

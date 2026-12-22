@@ -4,6 +4,7 @@ import {
   CORE_INVOKE_CHANNELS,
   type CoreInvokeChannel,
   invokeContract,
+  PERSON_HERE_CHANNELS,
   PROGRAM_ONLY_CHANNELS,
 } from "@shared/ipc";
 import { cutText } from "@shared/textCut";
@@ -142,6 +143,8 @@ export function commandReaches(channel: CoreInvokeChannel): boolean {
     !VIEWER_CHANNELS.has(channel) &&
     // Only the window's own program asks these, such as a link it holds.
     !PROGRAM_ONLY_CHANNELS.has(channel) &&
+    // Only the person at this computer answers its yes, never a program.
+    !PERSON_HERE_CHANNELS.has(channel) &&
     // No request through the command turns Let the crew run it on: that is a click in Settings.
     channel !== "inf:integrations:command-crew:set"
   );

@@ -28,14 +28,6 @@ describe("the computer's update card, from any view", () => {
     expect(pressed()).toEqual({ kind: "host", op: "update-computer", arg: "m1studio1" });
   });
 
-  it("runs Update now, which waits for no running work, once the save's limit let the update go", () => {
-    expect(pressed({ letGo: ["Fix the footer"] })).toEqual({
-      kind: "host",
-      op: "update-computer",
-      arg: "now:m1studio1",
-    });
-  });
-
   it.each([
     ["Remote Login", { remoteLogin: "me@mini.local" }],
     ["its Linux package", { system: "linux" as const, systemPackage: true as const }],
@@ -73,14 +65,9 @@ describe("the computer's update card, from any view", () => {
     });
   });
 
-  it("reads the computer and Update now back from the op's argument", () => {
-    expect(parseUpdateComputerArg(updateComputerArg("m1studio1", false))).toEqual({
+  it("reads the computer back from the op's argument", () => {
+    expect(parseUpdateComputerArg(updateComputerArg("m1studio1"))).toEqual({
       deviceId: "m1studio1",
-      now: false,
-    });
-    expect(parseUpdateComputerArg(updateComputerArg("m1studio1", true))).toEqual({
-      deviceId: "m1studio1",
-      now: true,
     });
   });
 });

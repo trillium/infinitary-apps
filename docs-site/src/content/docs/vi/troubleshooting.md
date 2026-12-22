@@ -5,13 +5,13 @@ source:
   "#a-subscription-needs-you-to-sign-in-again":
     "f42f9260cfecf48f"
   "#your-plans-allowance-ran-out":
-    "a6055740cf71959b"
+    "80737f491e714212"
   "#your-first-mate-is-not-answering":
     "5387c94a2c8542df"
   "#a-crewmate-is-waiting":
     "cc82fce1890bbc60"
   "#the-checks-failed-on-a-pull-request":
-    "d463089ee3437801"
+    "573940ba47c96c3d"
   "#another-computer-is-out-of-reach":
     "d9438a4e80f53599"
   "#a-computer-is-listed-twice":
@@ -19,9 +19,9 @@ source:
   "#the-window-stops-answering":
     "a961dd55a956a04f"
   "#infinitary-could-not-start":
-    "4fe5c8eebae5340b"
+    "82b30c6b83923d17"
   "#reset-from-a-terminal":
-    "86d79a4f756d1371"
+    "196f96bf9df428dd"
   "#macos-asks-about-other-apps-data":
     "200e1559573a7d1b"
   "#claude-code-is-missing":
@@ -56,7 +56,7 @@ Công việc sẽ tự tiếp tục khi hạn mức được đặt lại.
 - Nhấn **Kiểm tra lại hạn mức** nếu bạn đã thay đổi gì đó ở phía nhà cung cấp.
 - Nếu lần kiểm tra lại không thấy gì thay đổi, thẻ cũng đề nghị thử lại nhà cung cấp của bạn, chẳng hạn **Thử lại Claude**: lời nhắn của bạn được gửi một lần, và nếu hạn mức vẫn đã dùng hết, thuyền phó sẽ tạm dừng lại.
 - Nhấn **Chuyển sang** một nhà cung cấp khác, khi thẻ đề nghị.
-- Nhờ thuyền phó của bạn chuyển công việc sang một mô hình khác.
+- Nhờ thuyền phó của bạn chuyển công việc sang một mô hình khác, hoặc tự [đổi mô hình của tác vụ](/vi/tasks-and-crewmates/#switch-a-tasks-model).
 
 Cài đặt → **Trí tuệ** cho biết hạn mức của từng gói còn lại bao nhiêu, và khi nào được đặt lại.
 Với Claude và Codex, **Tiếp tục dùng tín dụng** cho phép một tài khoản tiếp tục bằng tín dụng đã thiết lập với nhà cung cấp của bạn.
@@ -89,7 +89,7 @@ Khi các kiểm tra thất bại, thủy thủ đã tạo pull request sẽ sử
 Khi đó một thẻ gộp đề nghị **Gộp sau khi sửa các sự cố**.
 Nếu bạn nhấn nút đó, lệnh gộp của bạn được giữ lại: “Lệnh gộp của bạn đang chờ bản sửa: các kiểm tra đã thất bại.”
 Lệnh gộp chạy khi các kiểm tra của bản sửa đạt, hoặc thủy thủ sẽ hỏi lại bạn trên một thẻ mới nếu bản sửa đã thay đổi công việc.
-Trên một tác vụ tự động gộp, một bản sửa đã thay đổi công việc sẽ được gộp khi các kiểm tra của nó đạt, mà không hỏi lại bạn.
+Trên một tác vụ tự động gộp, hoặc khi một chỉ dẫn thường trực của bạn áp dụng cho bản sửa, một bản sửa đã thay đổi công việc sẽ được gộp khi các kiểm tra của nó đạt, mà không hỏi lại bạn.
 
 ## Một máy tính khác ngoài tầm với {#another-computer-is-out-of-reach}
 
@@ -134,7 +134,7 @@ Màn hình cho biết “Ứng dụng đã dừng hai lần trước khi khởi 
 - **Thử lại** khởi chạy Infinitary thêm một lần.
 - **Đặt lại Infinitary** bắt đầu lại như vừa cài đặt.
   Ứng dụng hỏi trước, kèm **Giữ lại mọi thứ** để quay lại, rồi máy tính của bạn xác nhận đó là bạn.
-  Thao tác này xóa mọi thứ Infinitary giữ trên máy tính này, trong khi các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit.
+  Thao tác này xóa mọi thứ Infinitary giữ trên máy tính bạn đang dùng, trong khi các dự án trong thư mục riêng của bạn vẫn giữ nguyên mọi tệp và commit.
 - **Thoát** đóng màn hình, và màn hình sẽ hiện lại vào lần tới Infinitary khởi chạy.
 
 Các màn hình Infinitary hiển thị khi không thể mở công việc đã lưu của bạn cũng đề nghị **Đặt lại Infinitary**.
@@ -150,7 +150,7 @@ infinitary reset
 
 Trên Mac, hãy gõ `/Applications/Infinitary.app/Contents/MacOS/Infinitary` thay cho `infinitary`, và với AppImage, hãy gõ đường dẫn của tệp.
 Máy tính của bạn xác nhận đó là bạn, và lệnh trả lời “Đã đặt lại Infinitary. Ứng dụng sẽ mở ở màn hình chào mừng vào lần tới.”
-Trong khi Infinitary đang mở trên máy tính này, hoặc khi bạn không xác nhận, lệnh sẽ cho biết chưa có gì bị đặt lại.
+Trong khi Infinitary đang mở trên máy tính đó, hoặc khi bạn không xác nhận, lệnh sẽ cho biết chưa có gì bị đặt lại.
 
 ## macOS hỏi về dữ liệu của ứng dụng khác {#macos-asks-about-other-apps-data}
 

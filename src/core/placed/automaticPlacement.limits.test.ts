@@ -1,6 +1,5 @@
 import type { AccountView } from "@shared/accounts";
 import type { AccountUseWhen } from "@shared/accountUseWhen";
-import type { ApprovalMode } from "@shared/approvalMode";
 import { AUTOMATIC_COMPUTER, PLACEMENT_FACTS_SINCE, type PlacementFacts } from "@shared/placement";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import type { RepoView } from "@shared/repos";
@@ -90,26 +89,21 @@ function account(seat: Seat): AccountView {
 /**
  * One Automatic project's comparison: this computer with `home` seats, and,
  * when `there` is given, a Mac mini with those seats. With `onlyThere` the
- * project needs a program only the Mac mini has. `mode` is the crew's
- * approval mode on every computer, Full access when absent. With
- * `heldAfterCommit` or `modeAfterCommit` the task is first committed to a
- * computer, then that rule is saved on every home seat or that mode chosen,
- * and the committed task compared again.
+ * project needs a program only the Mac mini has. With `heldAfterCommit` the
+ * task is first committed to a computer, then that rule is saved on every
+ * home seat and the committed task compared again.
  */
 async function compare(
   setup: {
     home: Seat[];
     there?: Seat[];
     onlyThere?: boolean;
-    mode?: ApprovalMode;
     heldAfterCommit?: AccountUseWhen;
-    modeAfterCommit?: ApprovalMode;
   },
   shape: WorkShape = { kind: "fix" },
 ) {
   const db = openInMemoryDatabase();
   const settings = new SettingsStore(db);
-  let mode = setup.mode ?? "full";
   for (const seat of setup.home) if (seat.rule) settings.setAccountUseWhen(seat.id, seat.rule);
   for (const seat of setup.there ?? [])
     if (seat.rule) settings.setAccountUseWhen(`${seat.id}@mini`, seat.rule);
@@ -175,7 +169,6 @@ async function compare(
     } as unknown as QuotaService,
     availableModels: () => homeModels,
     slots,
-    crewMode: () => mode,
     servesProject: (provider, taskId, modelId, placed) =>
       home.servesProject(provider, taskId, modelId, placed),
     servesRules: (provider, taskId, modelId, placed) =>
@@ -220,7 +213,11 @@ async function compare(
     selectors: () =>
       computerSelectors(() => signIns, {
         now: () => NOW,
-        home,
+        home: () => ({
+          accounts: setup.home.map(account),
+          quota: null,
+          served: setup.home.map((seat) => ({ accountId: seat.id, models: modelsOf(seat) })),
+        }),
         decisions,
         projectOf: () => PROJECT,
         useWhen,
@@ -285,12 +282,10 @@ async function compare(
   try {
     const first = await placement.choose(task, site, task.title, shape);
     let answer = first;
-    if (setup.heldAfterCommit || setup.modeAfterCommit) {
+    if (setup.heldAfterCommit) {
       if (!first || !("computerId" in first))
         throw new Error("the first comparison chose no computer");
-      if (setup.heldAfterCommit)
-        for (const seat of setup.home) settings.setAccountUseWhen(seat.id, setup.heldAfterCommit);
-      if (setup.modeAfterCommit) mode = setup.modeAfterCommit;
+      for (const seat of setup.home) settings.setAccountUseWhen(seat.id, setup.heldAfterCommit);
       answer = await placement.choose(task, site, task.title, shape);
     }
     const notes = tasks
@@ -388,59 +383,5 @@ describe("An Automatic task no computer takes only because of a limit", () => {
     );
     expect(waitOf(answer)?.limited).toEqual({ useWhenOnly: true, useWhenUntil: at(23) });
     expect(waitOf(answer)?.held).toBeUndefined();
-  });
-});
-
-// FORK-588: the crew's approval mode outside Full access keeps every model
-// but Claude's from a crewmate (docs/managed-policy.md, "Approval modes"),
-// so a task no Claude model can take on any computer says the crew-actions
-// wait, as a This computer start says it, and this computer is not chosen
-// on its runtime default for it.
-describe("An Automatic task no computer takes only because of the crew's approval mode", () => {
-  beforeEach(() => {
-    vi.useFakeTimers({ now: new Date(NOW), toFake: ["Date"] });
-  });
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
-  it("holds this computer on the approval mode instead of choosing it with no model", async () => {
-    const { answer, notes } = await compare({ home: [{ id: "grok", grok: true }], mode: "ask" });
-    expect(notes.filter((note) => note.startsWith("Automatic chose"))).toEqual([]);
-    expect(waitOf(answer)?.limited).toEqual({ approvalOnly: "ask" });
-  });
-
-  it("waits on the approval mode of a computer that runs work whose every account is Grok's", async () => {
-    const { answer } = await compare({
-      home: [],
-      there: [
-        { id: "seat-a", grok: true },
-        { id: "seat-b", grok: true },
-      ],
-      onlyThere: true,
-      mode: "auto",
-    });
-    expect(answer && "computerId" in answer).toBe(false);
-    expect(waitOf(answer)?.limited).toEqual({ approvalOnly: "auto" });
-  });
-
-  it("says the crew-actions wait, not the named-model wait, for a named model the mode keeps out", async () => {
-    const { answer } = await compare(
-      { home: [{ id: "grok", grok: true }], mode: "ask" },
-      { kind: "fix", override_model_id: `${GROK.provider}/${GROK.id}` },
-    );
-    expect(waitOf(answer)?.limited).toEqual({ approvalOnly: "ask" });
-    expect(waitOf(answer)?.namedUnserved).toBeUndefined();
-  });
-
-  // A task committed to this computer before the mode left Full access says
-  // the crew-actions wait on its retried start, never the named-model wait.
-  it("says the crew-actions wait for a named model on this computer once the mode changes after commit", async () => {
-    const { answer } = await compare(
-      { home: [{ id: "grok", grok: true }], modeAfterCommit: "ask" },
-      { kind: "fix", override_model_id: `${GROK.provider}/${GROK.id}` },
-    );
-    expect(waitOf(answer)?.limited).toEqual({ approvalOnly: "ask" });
-    expect(waitOf(answer)?.namedUnserved).toBeUndefined();
   });
 });

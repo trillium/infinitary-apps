@@ -2,7 +2,7 @@ import type { TaskLifecycleOp } from "@shared/cards";
 import { TASK_CARD_VIA } from "@shared/provenance";
 import { DROP_BEFORE_START } from "@shared/recordDrop";
 import { QUEUE_POLICY } from "@shared/taskQueue";
-import { type Through, throughOf } from "@shared/through";
+import { type MarkedThrough, markedThroughOf, type Through, throughOf } from "@shared/through";
 import type { TaskEvent, TaskEventStore } from "../storage/taskEventStore";
 import { START_AGAIN_KEY } from "./taskGraph";
 
@@ -16,8 +16,11 @@ export type TaskCardClick = {
   /** A lifecycle button, or the record's Close as done (INF-3169's plan, piece 3). */
   op: TaskLifecycleOp | "close-done";
   panel?: string;
-  /** The click came from the captain's own command, `infinitary-axi` (INF-3898 piece 2). */
-  through?: Through;
+  /**
+   * The click came from the captain's own command, `infinitary-axi`, a call's
+   * voice, or a service the captain connected (INF-3898 piece 2).
+   */
+  through?: MarkedThrough | Through;
 };
 
 /**
@@ -70,7 +73,7 @@ export function taskCardClicksSince(events: TaskEventStore, since: number): Task
     .flatMap((event): TaskCardClick[] => {
       const op = taskCardOp(event);
       const panel = typeof event.data?.panel === "string" ? event.data.panel : undefined;
-      const through = throughOf(event.data?.through);
+      const through = markedThroughOf(event.data?.through) ?? throughOf(event.data?.through);
       return op
         ? [
             {

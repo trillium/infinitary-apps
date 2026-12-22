@@ -90,9 +90,16 @@ test("scout is refused in Find's words with no card shown, leaves no Find for th
   await stageAtRest();
   expect(findField()).toBeNull();
 
-  // Section: on the card, scout opens Find with the hat's word.
+  // Section: on the card, scout opens Find with the hat's word, focused and
+  // selected as ⌘F leaves its words (docs/keyboard.md, "Finding in the shown card").
   const opened = await ask(scout("beta"));
   expect(opened).toMatchObject({ ran: true, message: "Done" });
   await expect.poll(() => findField()?.value).toBe("beta");
+  await expect
+    .poll(() => {
+      const field = findField();
+      return [document.activeElement === field, field?.selectionStart, field?.selectionEnd];
+    })
+    .toEqual([true, 0, "beta".length]);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

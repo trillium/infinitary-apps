@@ -1,4 +1,4 @@
-import { setCardFindWords } from "../cards/cardFind";
+import { openCardFind, setCardFindWords } from "../cards/cardFind";
 import { copyText } from "../clipboard";
 import {
   type EditableTextEditor,
@@ -148,6 +148,9 @@ export class WindowIde extends FakeIDE {
     const answer = await this.runner?.("cards.find");
     if (!answer?.ran) throw new Error(answer?.message || NOT_IN_WINDOW("scout"));
     setCardFindWords(query);
+    // Find's field drew and selected its old words before the runner answered;
+    // opening it again, already open, selects these as ⌘F leaves its words.
+    openCardFind(false);
   }
 
   findInWorkspace(): Promise<void> {

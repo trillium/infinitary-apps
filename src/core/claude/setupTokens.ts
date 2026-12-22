@@ -118,7 +118,6 @@ export function readAccountSetupToken(tokenDir: string, file: string): string {
 /** What a session was given; every token, whatever its source, goes on descriptor 3. */
 export type HandedToken = { token: string };
 
-
 /** Reads the session's token. A missing file refuses; any other failure is no token. */
 export async function readHandedToken(
   read: ((accountId: string) => Promise<HandedToken | undefined>) | undefined,

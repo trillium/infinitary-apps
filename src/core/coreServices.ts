@@ -41,6 +41,7 @@ import type { HomeSource } from "./connection/connection";
 import type { Connector } from "./connector/connector";
 import type { DecisionModels } from "./decisions/decisionModel";
 import type { EventScreenOffer } from "./decisions/eventScreenOffer";
+import type { startNoteDigest } from "./decisions/noteDigest";
 import type { startCorrections } from "./decisions/startCorrections";
 import type { startStaleCards } from "./decisions/startStaleCards";
 import type { startTaskTagger } from "./decisions/taskTagger";
@@ -212,6 +213,8 @@ export type CoreServices = {
   staleCards?: ReturnType<typeof startStaleCards>;
   /** The project map: stages, goals, gate results and task links (docs/project-stages.md). */
   projectStages?: ReturnType<typeof startProjectStages>;
+  /** The morning digest of notes that ask nothing (docs/card-threads.md, "The morning digest"). */
+  noteDigest?: ReturnType<typeof startNoteDigest>;
   supervisor: CrewSupervisor;
   /** The one task writer (task-system P0/P1); the record every surface reads. */
   tasks: TaskService;

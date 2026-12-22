@@ -32,6 +32,7 @@ import type { CoreServices } from "./coreServices";
 import { botCommentScreen } from "./decisions/botCommentScreen";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
 import { startHomeQuestions } from "./decisions/homeQuestions";
+import { startNoteDigest } from "./decisions/noteDigest";
 import { startCorrections } from "./decisions/startCorrections";
 import { startStaleCards } from "./decisions/startStaleCards";
 import { startTaskTagger } from "./decisions/taskTagger";
@@ -1312,6 +1313,15 @@ export async function createServices(
     drafts: cardDrafts,
     ticker,
   });
+  const noteDigest = startNoteDigest({
+    ...decisionUses,
+    cards: supervisor.cards,
+    crew: {
+      working: (taskId) => supervisor.turnRunning(taskId),
+      read: (cardId) => supervisor.readForDigest(cardId),
+    },
+    ...(standIns.noteDigestHour !== undefined ? { hour: standIns.noteDigestHour } : {}),
+  });
   // The first mate's allowance line names every computer's accounts; the port is built after it.
   const firstmate = startHomeFirstmate({
     connectorHolds: (service, kind) => connector.holds(service, kind),
@@ -1700,6 +1710,7 @@ export async function createServices(
     tagging,
     staleCards,
     projectStages,
+    noteDigest,
     stopLivenessSweep: () => {
       awake.stop();
       stopPolicyPush();

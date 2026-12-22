@@ -48,6 +48,9 @@ cardClaudeOwnFolderTryingToken
 cardClaudeOwnFolderUseToken
 cardClaudeOwnFolderUseTokenFrom
 cardConsentMovesFastPath
+cardNoteDigestOpening
+cardNoteDigestTitle
+cardNoteDigestWords
 cardPageEnd
 cardPageNoteClosedMark
 cardPageNoteLead
@@ -591,6 +594,8 @@ settingsDecisionUseBotCommentsName
 settingsDecisionUseBotCommentsReads
 settingsDecisionUseStaleCardsName
 settingsDecisionUseStaleCardsReads
+settingsDecisionUseNoteDigestName
+settingsDecisionUseNoteDigestReads
 settingsDecisionsAnswerBotNothing
 settingsDecisionsAnswerBotWork
 settingsDecisionsAnswerStaleCurrent

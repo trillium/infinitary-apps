@@ -12,6 +12,7 @@ import type { OpenProjects } from "../forge/openProjects";
 import type { ServedModels } from "../models/servedModels";
 import type { ServedStartersReader } from "../models/servedStarters";
 import type { Ticker } from "../orchestrator/ticker";
+import { WeeklyPaceService } from "../pace/weeklyPaceService";
 import type { AccountVault } from "../pi/accountVault";
 import { createModelCapabilityLookup } from "../pi/modelCapability";
 import type { PiAuthService } from "../pi/piAuth";
@@ -61,6 +62,8 @@ export type HomeRouting = {
    * once they exist: what each last said.
    */
   attachComputerSignIns: (signIns: Pick<DeviceSignIns, "view" | "lastSaid">) => void;
+  /** Weekly pace (docs/weekly-pace.md), read over every computer's Claude accounts. */
+  pace: WeeklyPaceService;
   /** What the window's Use when read answers: each account's state on this Mac and every computer, by account key, and how the tool's last answer for each provider went. */
   useWhenRead: () => { state: UseWhenStates; toolOutcomes: RecommendationOutcomes };
 };
@@ -281,6 +284,12 @@ export function startHomeRouting(options: {
     ...(options.readFacts ? { readFacts: options.readFacts } : {}),
   });
   const accounts = selectors.at(null);
+  const pace = new WeeklyPaceService({
+    facts: (deviceId) => selectors.facts(deviceId),
+    computers: () => (computerSignIns.view?.() ?? []).map((device) => device.deviceId),
+    settings,
+    now: ticker.now,
+  });
   const router = new Router({
     quota,
     placedWork,
@@ -328,6 +337,7 @@ export function startHomeRouting(options: {
     accounts,
     selectors,
     router,
+    pace,
     useWhenRead: () => ({ state: ruleStates(), toolOutcomes: recommendation.outcomes() }),
     attachComputerSignIns: (signIns) => {
       computerSignIns.view = () => signIns.view();

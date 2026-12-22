@@ -8880,6 +8880,25 @@
     <string name="settingsWebsiteSignInsSavedYesterday">đăng nhập hôm qua</string>
     <string name="settingsWebsiteSignInsStorage">Chúng nằm trong hồ sơ trình duyệt của máy tính đó, không nằm trong kho lưu trữ được bảo vệ.</string>
     <string name="settingsWebsiteSignInsUnreachable">Hiện không thể hỏi %1$s về danh sách trang của máy.</string>
+    <plurals name="settingsWeeklyPaceAccounts">
+        <item quantity="one">Counts %1$s account.</item>
+        <item quantity="other">Counts %1$s accounts.</item>
+    </plurals>
+    <string name="settingsWeeklyPaceAhead">Ahead of pace: %2$s%% used, %1$s%% of the week gone.</string>
+    <string name="settingsWeeklyPaceDescription">While your Claude accounts are ahead of an even line through the week, follow-ups your crew filed wait to start.</string>
+    <string name="settingsWeeklyPaceExpiring">Allowance would otherwise go unused, so follow-ups start.</string>
+    <string name="settingsWeeklyPaceNoReading">No current reading, so nothing waits.</string>
+    <string name="settingsWeeklyPaceNotAhead">Not ahead of pace: %2$s%% used, %1$s%% of the week gone.</string>
+    <string name="settingsWeeklyPaceNotStarted">Pacing begins %1$s.</string>
+    <string name="settingsWeeklyPaceTitle">Weekly pace</string>
+    <string name="settingsWeeklyPaceUseAllClear">Clear</string>
+    <string name="settingsWeeklyPaceUseAllLabel">Use it all until</string>
+    <string name="settingsWeeklyPaceUseAllSet">Set</string>
+    <string name="settingsWeeklyPaceUsingAll">Nothing waits until %1$s.</string>
+    <plurals name="settingsWeeklyPaceWaiting">
+        <item quantity="one">%1$s follow-up waits.</item>
+        <item quantity="other">%1$s follow-ups wait.</item>
+    </plurals>
     <string name="settleApprovalChanges">yêu cầu chỉnh sửa</string>
     <string name="settleApprovalChangesBy">%1$s yêu cầu chỉnh sửa</string>
     <string name="settleApprovalDraftAsks">nhấn sẽ mời %1$s, sau đó gộp ngay khi họ phê duyệt</string>
@@ -9302,6 +9321,7 @@
     <string name="taskQueueWaitEvent">Đang chờ %1$s</string>
     <string name="taskQueueWaitFilingUnread">Thuyền phó của bạn chưa xem qua</string>
     <string name="taskQueueWaitFilingYours">Đang chờ bạn nhấn Bắt đầu</string>
+    <string name="taskQueueWaitPaceHold">Follow-up waits while Claude is ahead of pace</string>
     <string name="taskQueueWaitPlanParts">Đang chờ các phần của kế hoạch được đưa vào kho chờ</string>
     <string name="taskQueueWaitSince">%2$s · từ %1$s</string>
     <string name="taskQueueWaitSinceUnrecorded">%1$s · chưa ghi nhận thời điểm bắt đầu chờ</string>

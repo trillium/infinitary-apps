@@ -3885,6 +3885,38 @@
       <string>同時%1$ldエージェントの上限に達しています</string>
     </dict>
   </dict>
+  <key>settingsWeeklyPaceAccounts</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Counts %1$ld account.</string>
+      <key>other</key>
+      <string>Counts %1$ld accounts.</string>
+    </dict>
+  </dict>
+  <key>settingsWeeklyPaceWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld follow-up waits.</string>
+      <key>other</key>
+      <string>%1$ld follow-ups wait.</string>
+    </dict>
+  </dict>
   <key>shareNotesCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

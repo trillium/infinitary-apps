@@ -257,6 +257,14 @@ export const workShapeSchema = z.object({
    * Not the could-not-start notice. Absent once the task is no longer waiting.
    */
   placement_wait: placementWaitSchema.optional(),
+  /**
+   * Weekly pace (docs/weekly-pace.md): `since` while work nobody asked for
+   * waits to start; `passed` once the captain asked for this task to start,
+   * after which pace never holds it.
+   */
+  weekly_pace: z
+    .object({ since: z.number().optional(), passed: z.boolean().optional() })
+    .optional(),
   /** Start-wait source timestamps, never a cached readiness decision. */
   start_wait_since: z
     .object({
@@ -624,6 +632,7 @@ export const HOST_KEPT_SHAPE_FIELDS = [
   "program_part",
   "built_on",
   "review_model",
+  "weekly_pace",
 ] as const satisfies readonly (keyof WorkShape)[];
 
 /** Derived at every read and never stored. */

@@ -280,6 +280,8 @@ export type SetupExtras = {
   automaticReadsHours?: () => boolean;
   reasoningChoice?: import("@core/routing/router").Router["reasoningChoice"];
   accounts?: AccountAttachment;
+  /** Weekly pace (docs/weekly-pace.md); absent, nothing holds. */
+  pace?: import("@core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["pace"];
   routedModel?: { provider: string; id: string };
   routeResult?: import("@core/routing/router").RouteResult;
   /**
@@ -720,6 +722,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
         }
       : {}),
     ...(extras.accounts ? { accounts: extras.accounts } : {}),
+    ...(extras.pace ? { pace: extras.pace } : {}),
     ...(extras.prepareContribution ? { prepareContribution: extras.prepareContribution } : {}),
     ...(extras.integrations ? { integrations: extras.integrations } : {}),
     ...(extras.accountlessServes ? { accountlessServes: extras.accountlessServes } : {}),

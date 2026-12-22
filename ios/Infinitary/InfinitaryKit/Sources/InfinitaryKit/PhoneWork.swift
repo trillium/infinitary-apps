@@ -77,7 +77,12 @@ public struct PhoneTask: Decodable, Identifiable, Sendable {
     /// Absent while a start attempt stands, as the host leaves it out then (`taskProtocol.ts`); the start intent's fold
     /// clears it the same way.
     public internal(set) var queueWait: QueueWait?
-    public struct QueueWait: Decodable, Sendable { public let line: String; public let since: Double? }
+    public struct QueueWait: Decodable, Sendable {
+        public let line: String
+        public let since: Double?
+        /// Weekly pace holds the start, so Start is offered (the Mac's `recordBarOf`).
+        public var paced = false
+    }
     public internal(set) var startAttempt: StartAttempt?
     public let requiredAction: RequiredAction?
     public internal(set) var activity: String?
@@ -703,7 +708,8 @@ extension PhoneTask.QueueWait {
         let wait = try decoder.container(keyedBy: Keys.self)
         let since = try wait.decodeIfPresent(Double.self, forKey: .since)
         let fact = try? wait.decodeIfPresent(PhoneSaid.self, forKey: .said)
-        self.init(line: Self.worded(try wait.decode(String.self, forKey: .line), said: fact ?? nil, since: since), since: since)
+        self.init(line: Self.worded(try wait.decode(String.self, forKey: .line), said: fact ?? nil, since: since), since: since,
+                  paced: (fact ?? nil)?.m == "taskQueueWaitPaceHold")
     }
 
     static func worded(_ line: String, said: PhoneSaid?, since: Double?) -> String {

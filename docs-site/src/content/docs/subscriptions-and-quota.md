@@ -237,6 +237,19 @@ A model you name for a task, or set to **Try first**, still runs whatever its ru
 When no model is left, the task waits and says until when.
 A share of an allowance to keep stays on the account, under **Use when** on its row.
 
+## Weekly pace
+
+**Weekly pace**, under **Settings → Intelligence → Subscriptions**, keeps Claude work running through the whole week.
+While your Claude accounts have together used more of their week than has gone, a follow-up your crew filed waits to start, and its task says why and offers **Start**.
+It starts by itself once use is back under that line, or in the last 48 hours of the week when allowance would otherwise go unused.
+
+Work you ask for never waits, and neither does anything you press **Start** on, work already running, reviews, Urgent tasks or a follow-up that other work needs.
+Accounts you use **Only when I say**, or keep a share or hours back on, are not counted.
+
+The switch is on by default.
+**Use it all until** a time you choose lifts the wait until then, and you can ask your first mate to set either one.
+Pacing begins at your first weekly reset after installing, and not before December 28, 2026.
+
 ## When an allowance runs out
 
 Your crew moves on by itself.

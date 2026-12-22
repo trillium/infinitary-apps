@@ -8326,6 +8326,19 @@ public enum PhoneMessages {
     public static func `settingsWebsiteSignInsSavedYesterday`() -> String { PhoneWords.format("settingsWebsiteSignInsSavedYesterday", []) }
     public static func `settingsWebsiteSignInsStorage`() -> String { PhoneWords.format("settingsWebsiteSignInsStorage", []) }
     public static func `settingsWebsiteSignInsUnreachable`(`computer`: String) -> String { PhoneWords.format("settingsWebsiteSignInsUnreachable", [`computer`]) }
+    public static func `settingsWeeklyPaceAccounts`(`count`: Int) -> String { PhoneWords.format("settingsWeeklyPaceAccounts", [`count`]) }
+    public static func `settingsWeeklyPaceAhead`(`gone`: String, `used`: String) -> String { PhoneWords.format("settingsWeeklyPaceAhead", [`gone`, `used`]) }
+    public static func `settingsWeeklyPaceDescription`() -> String { PhoneWords.format("settingsWeeklyPaceDescription", []) }
+    public static func `settingsWeeklyPaceExpiring`() -> String { PhoneWords.format("settingsWeeklyPaceExpiring", []) }
+    public static func `settingsWeeklyPaceNoReading`() -> String { PhoneWords.format("settingsWeeklyPaceNoReading", []) }
+    public static func `settingsWeeklyPaceNotAhead`(`gone`: String, `used`: String) -> String { PhoneWords.format("settingsWeeklyPaceNotAhead", [`gone`, `used`]) }
+    public static func `settingsWeeklyPaceNotStarted`(`when`: String) -> String { PhoneWords.format("settingsWeeklyPaceNotStarted", [`when`]) }
+    public static func `settingsWeeklyPaceTitle`() -> String { PhoneWords.format("settingsWeeklyPaceTitle", []) }
+    public static func `settingsWeeklyPaceUseAllClear`() -> String { PhoneWords.format("settingsWeeklyPaceUseAllClear", []) }
+    public static func `settingsWeeklyPaceUseAllLabel`() -> String { PhoneWords.format("settingsWeeklyPaceUseAllLabel", []) }
+    public static func `settingsWeeklyPaceUseAllSet`() -> String { PhoneWords.format("settingsWeeklyPaceUseAllSet", []) }
+    public static func `settingsWeeklyPaceUsingAll`(`when`: String) -> String { PhoneWords.format("settingsWeeklyPaceUsingAll", [`when`]) }
+    public static func `settingsWeeklyPaceWaiting`(`count`: Int) -> String { PhoneWords.format("settingsWeeklyPaceWaiting", [`count`]) }
     public static func `settleApprovalChanges`() -> String { PhoneWords.format("settleApprovalChanges", []) }
     public static func `settleApprovalChangesBy`(`who`: String) -> String { PhoneWords.format("settleApprovalChangesBy", [`who`]) }
     public static func `settleApprovalDraftAsks`(`who`: String) -> String { PhoneWords.format("settleApprovalDraftAsks", [`who`]) }
@@ -8732,6 +8745,7 @@ public enum PhoneMessages {
     public static func `taskQueueWaitEvent`(`event`: String) -> String { PhoneWords.format("taskQueueWaitEvent", [`event`]) }
     public static func `taskQueueWaitFilingUnread`() -> String { PhoneWords.format("taskQueueWaitFilingUnread", []) }
     public static func `taskQueueWaitFilingYours`() -> String { PhoneWords.format("taskQueueWaitFilingYours", []) }
+    public static func `taskQueueWaitPaceHold`() -> String { PhoneWords.format("taskQueueWaitPaceHold", []) }
     public static func `taskQueueWaitPlanParts`() -> String { PhoneWords.format("taskQueueWaitPlanParts", []) }
     public static func `taskQueueWaitSince`(`since`: String, `wait`: String) -> String { PhoneWords.format("taskQueueWaitSince", [`since`, `wait`]) }
     public static func `taskQueueWaitSinceUnrecorded`(`wait`: String) -> String { PhoneWords.format("taskQueueWaitSinceUnrecorded", [`wait`]) }
@@ -17526,6 +17540,19 @@ extension PhoneWords {
         "settingsWebsiteSignInsSavedYesterday": [],
         "settingsWebsiteSignInsStorage": [],
         "settingsWebsiteSignInsUnreachable": ["computer"],
+        "settingsWeeklyPaceAccounts": ["count"],
+        "settingsWeeklyPaceAhead": ["gone", "used"],
+        "settingsWeeklyPaceDescription": [],
+        "settingsWeeklyPaceExpiring": [],
+        "settingsWeeklyPaceNoReading": [],
+        "settingsWeeklyPaceNotAhead": ["gone", "used"],
+        "settingsWeeklyPaceNotStarted": ["when"],
+        "settingsWeeklyPaceTitle": [],
+        "settingsWeeklyPaceUseAllClear": [],
+        "settingsWeeklyPaceUseAllLabel": [],
+        "settingsWeeklyPaceUseAllSet": [],
+        "settingsWeeklyPaceUsingAll": ["when"],
+        "settingsWeeklyPaceWaiting": ["count"],
         "settleApprovalChanges": [],
         "settleApprovalChangesBy": ["who"],
         "settleApprovalDraftAsks": ["who"],
@@ -17932,6 +17959,7 @@ extension PhoneWords {
         "taskQueueWaitEvent": ["event"],
         "taskQueueWaitFilingUnread": [],
         "taskQueueWaitFilingYours": [],
+        "taskQueueWaitPaceHold": [],
         "taskQueueWaitPlanParts": [],
         "taskQueueWaitSince": ["since", "wait"],
         "taskQueueWaitSinceUnrecorded": ["wait"],
@@ -18680,6 +18708,8 @@ extension PhoneWords {
         "settingsUsageWrappedRoomOrbit": "count",
         "settingsUseWhenSumAgents": "count",
         "settingsUseWhenWhyAgents": "max",
+        "settingsWeeklyPaceAccounts": "count",
+        "settingsWeeklyPaceWaiting": "count",
         "shareNotesCount": "count",
         "shareNotesTab": "count",
         "shareVotesClosed": "count",

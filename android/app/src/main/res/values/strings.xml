@@ -9155,6 +9155,25 @@
     <string name="settingsWebsiteSignInsSavedYesterday">signed in yesterday</string>
     <string name="settingsWebsiteSignInsStorage">They stay in that computer\'s browser profile, not in protected storage.</string>
     <string name="settingsWebsiteSignInsUnreachable">%1$s could not be asked for its sites right now.</string>
+    <plurals name="settingsWeeklyPaceAccounts">
+        <item quantity="one">Counts %1$s account.</item>
+        <item quantity="other">Counts %1$s accounts.</item>
+    </plurals>
+    <string name="settingsWeeklyPaceAhead">Ahead of pace: %2$s%% used, %1$s%% of the week gone.</string>
+    <string name="settingsWeeklyPaceDescription">While your Claude accounts are ahead of an even line through the week, follow-ups your crew filed wait to start.</string>
+    <string name="settingsWeeklyPaceExpiring">Allowance would otherwise go unused, so follow-ups start.</string>
+    <string name="settingsWeeklyPaceNoReading">No current reading, so nothing waits.</string>
+    <string name="settingsWeeklyPaceNotAhead">Not ahead of pace: %2$s%% used, %1$s%% of the week gone.</string>
+    <string name="settingsWeeklyPaceNotStarted">Pacing begins %1$s.</string>
+    <string name="settingsWeeklyPaceTitle">Weekly pace</string>
+    <string name="settingsWeeklyPaceUseAllClear">Clear</string>
+    <string name="settingsWeeklyPaceUseAllLabel">Use it all until</string>
+    <string name="settingsWeeklyPaceUseAllSet">Set</string>
+    <string name="settingsWeeklyPaceUsingAll">Nothing waits until %1$s.</string>
+    <plurals name="settingsWeeklyPaceWaiting">
+        <item quantity="one">%1$s follow-up waits.</item>
+        <item quantity="other">%1$s follow-ups wait.</item>
+    </plurals>
     <string name="settleApprovalChanges">changes requested</string>
     <string name="settleApprovalChangesBy">changes requested by %1$s</string>
     <string name="settleApprovalDraftAsks">your click asks %1$s, then merges once they approve</string>
@@ -9585,6 +9604,7 @@
     <string name="taskQueueWaitEvent">Waiting for %1$s</string>
     <string name="taskQueueWaitFilingUnread">Your first mate has not looked at it yet</string>
     <string name="taskQueueWaitFilingYours">Waits for your Start</string>
+    <string name="taskQueueWaitPaceHold">Follow-up waits while Claude is ahead of pace</string>
     <string name="taskQueueWaitPlanParts">Waiting for the plan\'s parts to be filed</string>
     <string name="taskQueueWaitSince">%2$s · since %1$s</string>
     <string name="taskQueueWaitSinceUnrecorded">%1$s · start of wait not recorded</string>

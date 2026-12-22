@@ -47,6 +47,7 @@ import { PERSONAL_RESOURCES_WORDS } from "./subscriptionsWords";
 import { UsageConnectionRow } from "./UsageConnectionRow";
 import { useSettingSave } from "./useSettingSave";
 import { WebSearchSection } from "./WebSearchSection";
+import { WeeklyPaceRow } from "./WeeklyPaceRow";
 import "./subscriptions.css";
 import { AccountSpendContext } from "../accounts/AccountSpend";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
@@ -888,6 +889,7 @@ export function SubscriptionsTab() {
           additionalSettings={
             <>
               <ClaudeTokenFolderSection />
+              <WeeklyPaceRow />
               <RecommendationToolRow />
               <CostLimitRow />
               <UsageConnectionRow />

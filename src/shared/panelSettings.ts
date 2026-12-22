@@ -134,6 +134,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "home-move-look-for-space": { unreadable: "act" },
   "web-search-set": { unreadable: "act" },
   "command-crew-set": { unreadable: "act" },
+  "weekly-pace-set": { unreadable: "act" },
   "recommendation-tool-set": { unreadable: "act" },
   "browser-ask-answer": { unreadable: "act" },
   "browser-sign-ins-automatic": { unreadable: "act" },

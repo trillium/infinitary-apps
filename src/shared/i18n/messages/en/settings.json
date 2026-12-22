@@ -3328,5 +3328,26 @@
   "settingsWebsiteSignInsSavedToday": "signed in today",
   "settingsWebsiteSignInsSavedYesterday": "signed in yesterday",
   "settingsWebsiteSignInsStorage": "They stay in that computer's browser profile, not in protected storage.",
-  "settingsWebsiteSignInsUnreachable": "{computer} could not be asked for its sites right now."
+  "settingsWebsiteSignInsUnreachable": "{computer} could not be asked for its sites right now.",
+  "settingsWeeklyPaceAccounts": {
+    "plural": "count",
+    "one": "Counts {count} account.",
+    "other": "Counts {count} accounts."
+  },
+  "settingsWeeklyPaceAhead": "Ahead of pace: {used}% used, {gone}% of the week gone.",
+  "settingsWeeklyPaceDescription": "While your Claude accounts are ahead of an even line through the week, follow-ups your crew filed wait to start.",
+  "settingsWeeklyPaceExpiring": "Allowance would otherwise go unused, so follow-ups start.",
+  "settingsWeeklyPaceNoReading": "No current reading, so nothing waits.",
+  "settingsWeeklyPaceNotAhead": "Not ahead of pace: {used}% used, {gone}% of the week gone.",
+  "settingsWeeklyPaceNotStarted": "Pacing begins {when}.",
+  "settingsWeeklyPaceTitle": "Weekly pace",
+  "settingsWeeklyPaceUseAllClear": "Clear",
+  "settingsWeeklyPaceUseAllLabel": "Use it all until",
+  "settingsWeeklyPaceUseAllSet": "Set",
+  "settingsWeeklyPaceUsingAll": "Nothing waits until {when}.",
+  "settingsWeeklyPaceWaiting": {
+    "plural": "count",
+    "one": "{count} follow-up waits.",
+    "other": "{count} follow-ups wait."
+  }
 }

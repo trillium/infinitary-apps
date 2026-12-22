@@ -3,9 +3,11 @@ import { TASK_CARD_VIA } from "@shared/provenance";
 import { assignedToFirstmate } from "@shared/routingPolicy";
 import type { BacklogStart } from "@shared/taskQueue";
 import type { TaskRecord } from "../storage/taskRecords";
+import { REQUESTED_GO_LINES } from "../tasks/taskStarts";
 import { isBuildRowShape } from "./buildRows";
 import type { CrewCore } from "./crewCore";
 import { handToFirstmate } from "./firstmateHandoff";
+import { heldForPace } from "./paceHold";
 import { servedTaskTitle, withReaderDataReminder } from "./readerData";
 import type { StartSettle } from "./startSettle";
 import type { CrewStarts } from "./starts";
@@ -119,6 +121,23 @@ export class RequestedStarts {
     const asCaptain = audience === "captain" || (pending !== undefined && !pending.ready);
     // A refused or deferred start above changes nothing (INF-7712 part 1).
     if (asCaptain || options.captainAsked) this.captainStarts.add(record.id);
+    // The first mate's own start does not pass weekly pace: the task takes its
+    // go now and the ready sweep starts it once pace lets it.
+    if (heldForPace(this.core, record, asCaptain || options.captainAsked === true)) {
+      if (record.gate)
+        this.core.options.tasks.placement.setGate(record.id, null, "started on request");
+      if (record.startPolicy !== "when-ready")
+        this.core.options.tasks.updateFields(record.id, { startPolicy: "when-ready" }, "host");
+      this.core.options.tasks.starts.recordGo(
+        record.id,
+        "firstmate",
+        REQUESTED_GO_LINES.firstmate,
+        false,
+      );
+      if (this.core.options.tasks.starts.startAttemptOf(record.id))
+        this.core.options.tasks.starts.clearStartAttempt(record.id);
+      return `${handle} waits: Claude use is ahead of pace for the week, so follow-ups your captain did not ask for wait. It starts by itself; only your captain's words start it sooner.`;
+    }
     // Publish before classification and routing, so both surfaces leave
     // Backlog while that work is still going. A known refusal above never
     // publishes. startOnRequest may already hold `starting`; this is the

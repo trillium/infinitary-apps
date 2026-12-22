@@ -73,7 +73,7 @@ public enum PhoneRecord {
         // Start picks started work up from the backlog whatever it waits on: its crewmate goes on waiting.
         let backlog = task.status == "active" && task.backlogSince != nil
         let blocked = !backlog && (!task.blockedBy.isEmpty || task.flags?.blocked == true)
-        let startable = backlog || (task.status == "open" && !parent && (task.startPolicy == "on-request" || blocked))
+        let startable = backlog || (task.status == "open" && !parent && (task.startPolicy == "on-request" || blocked || task.queueWait?.paced == true))
         let next: Next? = mark == "waiting"
             ? (task.waitingCardId != nil || (task.requiredAction != nil && task.requiredAction?.state != "blocked") ? .showCard : nil)
             : mark == "starting" ? .starting

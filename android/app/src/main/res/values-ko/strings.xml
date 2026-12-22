@@ -8880,6 +8880,25 @@
     <string name="settingsWebsiteSignInsSavedYesterday">어제 로그인함</string>
     <string name="settingsWebsiteSignInsStorage">이 로그인은 보호된 저장소가 아니라 그 컴퓨터의 브라우저 프로필에 보관됩니다.</string>
     <string name="settingsWebsiteSignInsUnreachable">지금은 %1$s에 사이트 목록을 물어볼 수 없었어요.</string>
+    <plurals name="settingsWeeklyPaceAccounts">
+        <item quantity="one">Counts %1$s account.</item>
+        <item quantity="other">Counts %1$s accounts.</item>
+    </plurals>
+    <string name="settingsWeeklyPaceAhead">Ahead of pace: %2$s%% used, %1$s%% of the week gone.</string>
+    <string name="settingsWeeklyPaceDescription">While your Claude accounts are ahead of an even line through the week, follow-ups your crew filed wait to start.</string>
+    <string name="settingsWeeklyPaceExpiring">Allowance would otherwise go unused, so follow-ups start.</string>
+    <string name="settingsWeeklyPaceNoReading">No current reading, so nothing waits.</string>
+    <string name="settingsWeeklyPaceNotAhead">Not ahead of pace: %2$s%% used, %1$s%% of the week gone.</string>
+    <string name="settingsWeeklyPaceNotStarted">Pacing begins %1$s.</string>
+    <string name="settingsWeeklyPaceTitle">Weekly pace</string>
+    <string name="settingsWeeklyPaceUseAllClear">Clear</string>
+    <string name="settingsWeeklyPaceUseAllLabel">Use it all until</string>
+    <string name="settingsWeeklyPaceUseAllSet">Set</string>
+    <string name="settingsWeeklyPaceUsingAll">Nothing waits until %1$s.</string>
+    <plurals name="settingsWeeklyPaceWaiting">
+        <item quantity="one">%1$s follow-up waits.</item>
+        <item quantity="other">%1$s follow-ups wait.</item>
+    </plurals>
     <string name="settleApprovalChanges">변경 요청됨</string>
     <string name="settleApprovalChangesBy">%1$s님이 변경 요청</string>
     <string name="settleApprovalDraftAsks">클릭하면 %1$s님에게 검토를 요청하고 승인되면 병합해요</string>
@@ -9302,6 +9321,7 @@
     <string name="taskQueueWaitEvent">%1$s 대기 중</string>
     <string name="taskQueueWaitFilingUnread">일등항해사가 아직 살펴보지 않았어요</string>
     <string name="taskQueueWaitFilingYours">시작을 누르기를 기다려요</string>
+    <string name="taskQueueWaitPaceHold">Follow-up waits while Claude is ahead of pace</string>
     <string name="taskQueueWaitPlanParts">계획의 부분 생성 대기 중</string>
     <string name="taskQueueWaitSince">%2$s · %1$s부터</string>
     <string name="taskQueueWaitSinceUnrecorded">%1$s · 대기 시작 시각이 기록되지 않음</string>

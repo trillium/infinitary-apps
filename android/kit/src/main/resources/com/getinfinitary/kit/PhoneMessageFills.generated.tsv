@@ -8320,6 +8320,19 @@ settingsWebsiteSignInsSavedToday
 settingsWebsiteSignInsSavedYesterday		
 settingsWebsiteSignInsStorage		
 settingsWebsiteSignInsUnreachable	computer	
+settingsWeeklyPaceAccounts	count	count
+settingsWeeklyPaceAhead	gone,used	
+settingsWeeklyPaceDescription		
+settingsWeeklyPaceExpiring		
+settingsWeeklyPaceNoReading		
+settingsWeeklyPaceNotAhead	gone,used	
+settingsWeeklyPaceNotStarted	when	
+settingsWeeklyPaceTitle		
+settingsWeeklyPaceUseAllClear		
+settingsWeeklyPaceUseAllLabel		
+settingsWeeklyPaceUseAllSet		
+settingsWeeklyPaceUsingAll	when	
+settingsWeeklyPaceWaiting	count	count
 settleApprovalChanges		
 settleApprovalChangesBy	who	
 settleApprovalDraftAsks	who	
@@ -8726,6 +8739,7 @@ taskQueueWaitCouldNotStartRetriesAlso	reason,wait
 taskQueueWaitEvent	event	
 taskQueueWaitFilingUnread		
 taskQueueWaitFilingYours		
+taskQueueWaitPaceHold		
 taskQueueWaitPlanParts		
 taskQueueWaitSince	since,wait	
 taskQueueWaitSinceUnrecorded	wait	

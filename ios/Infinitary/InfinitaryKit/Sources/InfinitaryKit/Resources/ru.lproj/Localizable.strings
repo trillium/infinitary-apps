@@ -8044,6 +8044,17 @@
 "settingsWebsiteSignInsSavedYesterday" = "вход выполнен вчера";
 "settingsWebsiteSignInsStorage" = "Они хранятся в профиле браузера этого компьютера, а не в защищённом хранилище.";
 "settingsWebsiteSignInsUnreachable" = "Сейчас не удалось запросить список сайтов у компьютера %1$@.";
+"settingsWeeklyPaceAhead" = "Ahead of pace: %2$@%% used, %1$@%% of the week gone.";
+"settingsWeeklyPaceDescription" = "While your Claude accounts are ahead of an even line through the week, follow-ups your crew filed wait to start.";
+"settingsWeeklyPaceExpiring" = "Allowance would otherwise go unused, so follow-ups start.";
+"settingsWeeklyPaceNoReading" = "No current reading, so nothing waits.";
+"settingsWeeklyPaceNotAhead" = "Not ahead of pace: %2$@%% used, %1$@%% of the week gone.";
+"settingsWeeklyPaceNotStarted" = "Pacing begins %1$@.";
+"settingsWeeklyPaceTitle" = "Weekly pace";
+"settingsWeeklyPaceUseAllClear" = "Clear";
+"settingsWeeklyPaceUseAllLabel" = "Use it all until";
+"settingsWeeklyPaceUseAllSet" = "Set";
+"settingsWeeklyPaceUsingAll" = "Nothing waits until %1$@.";
 "settleApprovalChanges" = "запрошены изменения";
 "settleApprovalChangesBy" = "изменения запросил %1$@";
 "settleApprovalDraftAsks" = "ваше нажатие запросит одобрение (%1$@), а слияние выполнится после одобрения";
@@ -8442,6 +8453,7 @@
 "taskQueueWaitEvent" = "Ждёт события: %1$@";
 "taskQueueWaitFilingUnread" = "Старпом ещё не посмотрел её";
 "taskQueueWaitFilingYours" = "Ждёт, пока вы нажмёте «Запустить»";
+"taskQueueWaitPaceHold" = "Follow-up waits while Claude is ahead of pace";
 "taskQueueWaitPlanParts" = "Ждёт, пока будут созданы части плана";
 "taskQueueWaitSince" = "%2$@ · с %1$@";
 "taskQueueWaitSinceUnrecorded" = "%1$@ · начало ожидания не записано";

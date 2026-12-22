@@ -236,7 +236,12 @@ data class PhoneTask(
     /** `time` as the Timeline tab draws it, or null when there is none the phone can read. */
     val timeRead: PhoneTaskTime? get() = PhoneTaskTime.read(time)
 
-    data class QueueWait(val line: String, val since: Double?) {
+    data class QueueWait(
+        val line: String,
+        val since: Double?,
+        /** Weekly pace holds the start, so Start is offered (the Mac's `recordBarOf`). */
+        val paced: Boolean = false,
+    ) {
         companion object {
             /**
              * A wait the Mac saved with its fact reads in the phone's language, with when it began (the Mac's
@@ -246,7 +251,7 @@ data class PhoneTask(
                 val f = PhoneFields.of(value)
                 val since = f.doubleOr("since")
                 val fact = runCatching { f.objOr("said", PhoneSaid::read) }.getOrNull()
-                return QueueWait(worded(f.string("line"), fact, since), since)
+                return QueueWait(worded(f.string("line"), fact, since), since, fact?.m == "taskQueueWaitPaceHold")
             }
 
             internal fun worded(line: String, said: PhoneSaid?, since: Double?): String {

@@ -275,6 +275,7 @@ import type {
 } from "./usageConnection";
 import type { MicAccess, RecognizerPlace, VoiceDownloadProgress, VoiceStatus } from "./voice";
 import type { SearchService, WebSearchAdded, WebSearchRow, WebSearchView } from "./webSearch";
+import type { WeeklyPaceChange, WeeklyPaceView } from "./weeklyPace";
 import type { WindowRunAnswer, WindowRunAsked } from "./windowRun";
 
 /** The one frozen API surface the preload exposes as `window.infinitary`. */
@@ -1509,6 +1510,10 @@ export type FirstmateApi = {
       recommendationTool?: RecommendationToolSetting;
       toolOutcomes?: RecommendationOutcomes;
     }>;
+    /** Weekly pace as it reads now (docs/weekly-pace.md). */
+    weeklyPace: () => Promise<WeeklyPaceView>;
+    /** Saves Weekly pace's switch or Use it all until. */
+    setWeeklyPace: (change: WeeklyPaceChange) => Promise<{ ok: true }>;
     /** Saves the Recommendation tool: none, an address or a command (docs/use-when.md, "Asking my tool"). */
     setRecommendationTool: (setting: RecommendationToolSetting) => Promise<{ ok: true }>;
     /** Keep going on credits once the allowance is spent (docs/quota.md), on or off. */

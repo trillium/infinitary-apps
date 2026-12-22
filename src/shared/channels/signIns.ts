@@ -67,6 +67,7 @@ import { recommendationOutcomesSchema, recommendationToolSchema } from "../recom
 import { savedResetResultSchema, useSavedResetOptionsSchema } from "../savedResets";
 import { setupTokenMintSchema, signInIdSchema } from "../signIns";
 import { spentStartChoiceSchema, spentStartsViewSchema } from "../spentStartAnswer";
+import { weeklyPaceChangeSchema, weeklyPaceViewSchema } from "../weeklyPace";
 import { type ChannelDeclaration, okSchema } from "./common";
 
 /** Sign-ins: subscriptions and their accounts, custom API connections, where projects live, and integrations. */
@@ -421,6 +422,21 @@ export const signInChannels = {
     reach: "views",
     request: z.tuple([recommendationToolSchema]),
     response: z.strictObject({ ok: z.literal(true) }),
+  },
+  // Weekly pace (docs/weekly-pace.md): its switch and Use it all until, and what it reads now.
+  "inf:accounts:pace": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([weeklyPaceChangeSchema]),
+    response: z.strictObject({ ok: z.literal(true) }),
+  },
+  "inf:accounts:pace:read": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: weeklyPaceViewSchema,
   },
   // Every account's Use when rule by account key, and when each preference ends.
   "inf:accounts:use-when:read": {

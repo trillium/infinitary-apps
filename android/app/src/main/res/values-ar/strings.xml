@@ -10255,6 +10255,25 @@
     <string name="settingsWebsiteSignInsSavedYesterday">سُجّل الدخول أمس</string>
     <string name="settingsWebsiteSignInsStorage">تبقى في ملف متصفح ذلك الحاسوب، لا في التخزين المحمي.</string>
     <string name="settingsWebsiteSignInsUnreachable">تعذّر سؤال %1$s عن مواقعه الآن.</string>
+    <plurals name="settingsWeeklyPaceAccounts">
+        <item quantity="one">Counts %1$s account.</item>
+        <item quantity="other">Counts %1$s accounts.</item>
+    </plurals>
+    <string name="settingsWeeklyPaceAhead">Ahead of pace: %2$s%% used, %1$s%% of the week gone.</string>
+    <string name="settingsWeeklyPaceDescription">While your Claude accounts are ahead of an even line through the week, follow-ups your crew filed wait to start.</string>
+    <string name="settingsWeeklyPaceExpiring">Allowance would otherwise go unused, so follow-ups start.</string>
+    <string name="settingsWeeklyPaceNoReading">No current reading, so nothing waits.</string>
+    <string name="settingsWeeklyPaceNotAhead">Not ahead of pace: %2$s%% used, %1$s%% of the week gone.</string>
+    <string name="settingsWeeklyPaceNotStarted">Pacing begins %1$s.</string>
+    <string name="settingsWeeklyPaceTitle">Weekly pace</string>
+    <string name="settingsWeeklyPaceUseAllClear">Clear</string>
+    <string name="settingsWeeklyPaceUseAllLabel">Use it all until</string>
+    <string name="settingsWeeklyPaceUseAllSet">Set</string>
+    <string name="settingsWeeklyPaceUsingAll">Nothing waits until %1$s.</string>
+    <plurals name="settingsWeeklyPaceWaiting">
+        <item quantity="one">%1$s follow-up waits.</item>
+        <item quantity="other">%1$s follow-ups wait.</item>
+    </plurals>
     <string name="settleApprovalChanges">طُلبت تغييرات</string>
     <string name="settleApprovalChangesBy">طلب %1$s تغييرات</string>
     <string name="settleApprovalDraftAsks">نقرتك تطلب المراجعة من %1$s، ثم تدمج بعد موافقتهم</string>
@@ -10717,6 +10736,7 @@
     <string name="taskQueueWaitEvent">بانتظار %1$s</string>
     <string name="taskQueueWaitFilingUnread">لم يطّلع عليها نائب القبطان بعد</string>
     <string name="taskQueueWaitFilingYours">تنتظر أن تضغط على بدء</string>
+    <string name="taskQueueWaitPaceHold">Follow-up waits while Claude is ahead of pace</string>
     <string name="taskQueueWaitPlanParts">بانتظار إنشاء أجزاء الخطة</string>
     <string name="taskQueueWaitSince">%2$s · منذ %1$s</string>
     <string name="taskQueueWaitSinceUnrecorded">%1$s · لم يُسجَّل بدء الانتظار</string>

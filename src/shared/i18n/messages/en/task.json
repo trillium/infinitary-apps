@@ -92,6 +92,7 @@
   "taskQueueWaitEvent": "Waiting for {event}",
   "taskQueueWaitFilingUnread": "Your first mate has not looked at it yet",
   "taskQueueWaitFilingYours": "Waits for your Start",
+  "taskQueueWaitPaceHold": "Follow-up waits while Claude is ahead of pace",
   "taskQueueWaitPlanParts": "Waiting for the plan's parts to be filed",
   "taskQueueWaitSince": "{wait} · since {since}",
   "taskQueueWaitSinceUnrecorded": "{wait} · start of wait not recorded",

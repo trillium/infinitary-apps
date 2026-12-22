@@ -22,7 +22,7 @@ import { type ComputerMoveView, isUnstartedWork, type TaskView } from "./tasks";
  *   request, held or not - and on started work back in the backlog
  *   (INF-2062), with no parts (`blocked`, and disabled, while
  *   something it waits on is still open; blocked work offers it whatever its
- *   policy), `continue` on Interrupted work, except a turn held after the app stopped
+ *   policy), and on a start weekly pace holds, `continue` on Interrupted work, except a turn held after the app stopped
  *   under it twice, `show-card` while a decision
  *   card waits (`end_while_waiting`: the end slot stays), else null -
  *   nothing needs the captain. Work that starts by itself, queued or held
@@ -49,7 +49,14 @@ export type RecordBar = {
 export type RecordBarInput = TaskStatusInput &
   Pick<
     TaskView,
-    "kind" | "startedAt" | "children" | "blockedBy" | "replacedBy" | "startAttempt" | "startNotice"
+    | "kind"
+    | "startedAt"
+    | "children"
+    | "blockedBy"
+    | "replacedBy"
+    | "startAttempt"
+    | "startNotice"
+    | "queueWait"
   >;
 
 /** The next slot's words, in the process's language. */
@@ -109,7 +116,10 @@ export function recordBarOf(task: RecordBarInput): RecordBar | null {
     (task.status === "open" &&
       !parent &&
       task.firstmate !== "handed" &&
-      (task.startPolicy === "on-request" || blocked));
+      // A start weekly pace holds is one the captain may press past (docs/weekly-pace.md).
+      (task.startPolicy === "on-request" ||
+        blocked ||
+        task.queueWait?.said?.m === "taskQueueWaitPaceHold"));
   const next: RecordBarNext | null =
     mark === "waiting"
       ? task.waitingCardId || (task.requiredAction && task.requiredAction.state !== "blocked")

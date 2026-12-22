@@ -340,6 +340,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsAppearanceSendOpensConversation,
   },
   { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
+  { section: "subscriptions", item: "weekly-pace", title: m.settingsWeeklyPaceTitle },
   { section: "subscriptions", item: "recommendation-tool", title: m.settingsRecToolTitle },
   { section: "general", item: "web-view", title: m.settingsGeneralWebView },
   { section: "general", item: "web-view-keyless", title: m.settingsGeneralWebViewKeyless },

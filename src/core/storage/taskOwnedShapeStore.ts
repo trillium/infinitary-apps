@@ -42,6 +42,7 @@ export const PLACEMENT_FIELDS = [
   "side_effect",
   "side_effect_moment",
   "side_effect_tag",
+  "weekly_pace",
 ] as const satisfies readonly (keyof WorkShape)[];
 export const ROUTING_FIELDS = [
   "intelligence",

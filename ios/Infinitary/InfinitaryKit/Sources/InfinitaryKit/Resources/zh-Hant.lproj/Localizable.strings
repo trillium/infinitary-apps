@@ -8044,6 +8044,17 @@
 "settingsWebsiteSignInsSavedYesterday" = "昨天登入";
 "settingsWebsiteSignInsStorage" = "它們保存在那台電腦的瀏覽器設定檔中，不在受保護的儲存空間中。";
 "settingsWebsiteSignInsUnreachable" = "目前無法向 %1$@ 詢問它的網站。";
+"settingsWeeklyPaceAhead" = "Ahead of pace: %2$@%% used, %1$@%% of the week gone.";
+"settingsWeeklyPaceDescription" = "While your Claude accounts are ahead of an even line through the week, follow-ups your crew filed wait to start.";
+"settingsWeeklyPaceExpiring" = "Allowance would otherwise go unused, so follow-ups start.";
+"settingsWeeklyPaceNoReading" = "No current reading, so nothing waits.";
+"settingsWeeklyPaceNotAhead" = "Not ahead of pace: %2$@%% used, %1$@%% of the week gone.";
+"settingsWeeklyPaceNotStarted" = "Pacing begins %1$@.";
+"settingsWeeklyPaceTitle" = "Weekly pace";
+"settingsWeeklyPaceUseAllClear" = "Clear";
+"settingsWeeklyPaceUseAllLabel" = "Use it all until";
+"settingsWeeklyPaceUseAllSet" = "Set";
+"settingsWeeklyPaceUsingAll" = "Nothing waits until %1$@.";
 "settleApprovalChanges" = "已要求修改";
 "settleApprovalChangesBy" = "%1$@ 要求修改";
 "settleApprovalDraftAsks" = "你的點擊會請 %1$@ 審查，他們核准後合併";
@@ -8442,6 +8453,7 @@
 "taskQueueWaitEvent" = "正在等待 %1$@";
 "taskQueueWaitFilingUnread" = "你的大副還沒看過";
 "taskQueueWaitFilingYours" = "等待你按下開始";
+"taskQueueWaitPaceHold" = "Follow-up waits while Claude is ahead of pace";
 "taskQueueWaitPlanParts" = "正在等待建立計畫的各個部分";
 "taskQueueWaitSince" = "%2$@ · 自 %1$@ 起";
 "taskQueueWaitSinceUnrecorded" = "%1$@ · 未記錄等待開始時間";

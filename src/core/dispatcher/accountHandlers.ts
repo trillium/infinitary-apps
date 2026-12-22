@@ -17,6 +17,8 @@ type AccountHandlers = {
     | "inf:accounts:use-when"
     | "inf:accounts:use-when:read"
     | "inf:accounts:recommendation-tool"
+    | "inf:accounts:pace"
+    | "inf:accounts:pace:read"
     | "inf:accounts:allowance-reader"
     | "inf:accounts:allowance-reader-check"
     | "inf:accounts:budget"
@@ -123,6 +125,23 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
         state,
         recommendationTool: services.settings.recommendationTool(),
         toolOutcomes,
+      };
+    },
+    "inf:accounts:pace": (change) => {
+      services.pace.change(change);
+      // Held work starts at once when the change lets it.
+      void services.supervisor.watch.sweepGates(Date.now());
+      return { ok: true as const };
+    },
+    "inf:accounts:pace:read": () => {
+      const { setting, pooled, ...read } = services.pace.read();
+      return {
+        ...read,
+        ...setting,
+        ...(pooled ? { usedPercent: pooled.usedPercent, gonePercent: pooled.gonePercent } : {}),
+        waiting: services.tasks
+          .listOpen()
+          .filter((task) => task.shape?.weekly_pace?.since !== undefined).length,
       };
     },
     "inf:accounts:recommendation-tool": (setting) => {

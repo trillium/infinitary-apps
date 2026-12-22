@@ -557,6 +557,28 @@ export class TaskPlacement {
     run();
   }
 
+  /** Weekly pace's saved wait and the captain's pass past it (`shape.weekly_pace`). */
+  setWeeklyPace(id: string, change: { waiting?: boolean; passed?: true }): void {
+    const run = this.writer.write(() => {
+      const record = this.writer.store.get(id);
+      if (!record) return;
+      const shape = record.shape ?? { kind: "unclear" as const };
+      const current = shape.weekly_pace;
+      const passed = change.passed ?? current?.passed;
+      const waiting = !passed && (change.waiting ?? current?.since !== undefined);
+      if (waiting === (current?.since !== undefined) && passed === current?.passed) return;
+      const next = {
+        ...(waiting ? { since: current?.since ?? this.writer.now() } : {}),
+        ...(passed ? { passed: true } : {}),
+      };
+      this.writer.patch(id, {
+        shape: withShapeKey(shape, "weekly_pace", Object.keys(next).length ? next : undefined),
+        updatedAt: this.writer.now(),
+      });
+    });
+    run();
+  }
+
   /**
    * The approved version of an earlier part this task's working copy starts
    * on (`shape.built_on`, docs/task-graph.md, "A part that starts at

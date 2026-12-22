@@ -517,6 +517,15 @@ export const wordsSettingsLines = {
     says: (value) =>
       `This makes ${describeTool(argAt(value, 0))} the recommendation tool, which receives each account recommendation request.`,
   }),
+  "weekly-pace-set": wordsLine("inf:accounts:pace", {
+    area: "intelligence",
+    current: "inf:accounts:pace:read",
+    line: "Turn Weekly pace on or off, or set Use it all until, as Settings → Intelligence does. While it is on and Claude use is ahead of the week, follow-ups nobody asked for wait to start. args is [{on?: boolean, useAllUntil?: ISO 8601 time with its offset, or null to clear it}].",
+    readValue: (current) => current as Record<string, unknown>,
+    did: (args) =>
+      // i18n-exempt: an Activity line, written in the project's own language
+      `changed Weekly pace: ${JSON.stringify(args[0])}`,
+  }),
   "command-crew-set": wordsLine("inf:integrations:command-crew:set", {
     area: "integrations",
     current: "inf:integrations:command-crew:get",

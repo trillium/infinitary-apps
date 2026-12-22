@@ -8046,6 +8046,17 @@
 "settingsWebsiteSignInsSavedYesterday" = "어제 로그인함";
 "settingsWebsiteSignInsStorage" = "이 로그인은 보호된 저장소가 아니라 그 컴퓨터의 브라우저 프로필에 보관됩니다.";
 "settingsWebsiteSignInsUnreachable" = "지금은 %1$@에 사이트 목록을 물어볼 수 없었어요.";
+"settingsWeeklyPaceAhead" = "Ahead of pace: %2$@%% used, %1$@%% of the week gone.";
+"settingsWeeklyPaceDescription" = "While your Claude accounts are ahead of an even line through the week, follow-ups your crew filed wait to start.";
+"settingsWeeklyPaceExpiring" = "Allowance would otherwise go unused, so follow-ups start.";
+"settingsWeeklyPaceNoReading" = "No current reading, so nothing waits.";
+"settingsWeeklyPaceNotAhead" = "Not ahead of pace: %2$@%% used, %1$@%% of the week gone.";
+"settingsWeeklyPaceNotStarted" = "Pacing begins %1$@.";
+"settingsWeeklyPaceTitle" = "Weekly pace";
+"settingsWeeklyPaceUseAllClear" = "Clear";
+"settingsWeeklyPaceUseAllLabel" = "Use it all until";
+"settingsWeeklyPaceUseAllSet" = "Set";
+"settingsWeeklyPaceUsingAll" = "Nothing waits until %1$@.";
 "settleApprovalChanges" = "변경 요청됨";
 "settleApprovalChangesBy" = "%1$@님이 변경 요청";
 "settleApprovalDraftAsks" = "클릭하면 %1$@님에게 검토를 요청하고 승인되면 병합해요";
@@ -8444,6 +8455,7 @@
 "taskQueueWaitEvent" = "%1$@ 대기 중";
 "taskQueueWaitFilingUnread" = "일등항해사가 아직 살펴보지 않았어요";
 "taskQueueWaitFilingYours" = "시작을 누르기를 기다려요";
+"taskQueueWaitPaceHold" = "Follow-up waits while Claude is ahead of pace";
 "taskQueueWaitPlanParts" = "계획의 부분 생성 대기 중";
 "taskQueueWaitSince" = "%2$@ · %1$@부터";
 "taskQueueWaitSinceUnrecorded" = "%1$@ · 대기 시작 시각이 기록되지 않음";

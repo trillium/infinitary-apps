@@ -8044,6 +8044,17 @@
 "settingsWebsiteSignInsSavedYesterday" = "signed in yesterday";
 "settingsWebsiteSignInsStorage" = "They stay in that computer's browser profile, not in protected storage.";
 "settingsWebsiteSignInsUnreachable" = "%1$@ could not be asked for its sites right now.";
+"settingsWeeklyPaceAhead" = "Ahead of pace: %2$@%% used, %1$@%% of the week gone.";
+"settingsWeeklyPaceDescription" = "While your Claude accounts are ahead of an even line through the week, follow-ups your crew filed wait to start.";
+"settingsWeeklyPaceExpiring" = "Allowance would otherwise go unused, so follow-ups start.";
+"settingsWeeklyPaceNoReading" = "No current reading, so nothing waits.";
+"settingsWeeklyPaceNotAhead" = "Not ahead of pace: %2$@%% used, %1$@%% of the week gone.";
+"settingsWeeklyPaceNotStarted" = "Pacing begins %1$@.";
+"settingsWeeklyPaceTitle" = "Weekly pace";
+"settingsWeeklyPaceUseAllClear" = "Clear";
+"settingsWeeklyPaceUseAllLabel" = "Use it all until";
+"settingsWeeklyPaceUseAllSet" = "Set";
+"settingsWeeklyPaceUsingAll" = "Nothing waits until %1$@.";
 "settleApprovalChanges" = "changes requested";
 "settleApprovalChangesBy" = "changes requested by %1$@";
 "settleApprovalDraftAsks" = "your click asks %1$@, then merges once they approve";
@@ -8442,6 +8453,7 @@
 "taskQueueWaitEvent" = "Waiting for %1$@";
 "taskQueueWaitFilingUnread" = "Your first mate has not looked at it yet";
 "taskQueueWaitFilingYours" = "Waits for your Start";
+"taskQueueWaitPaceHold" = "Follow-up waits while Claude is ahead of pace";
 "taskQueueWaitPlanParts" = "Waiting for the plan's parts to be filed";
 "taskQueueWaitSince" = "%2$@ · since %1$@";
 "taskQueueWaitSinceUnrecorded" = "%1$@ · start of wait not recorded";

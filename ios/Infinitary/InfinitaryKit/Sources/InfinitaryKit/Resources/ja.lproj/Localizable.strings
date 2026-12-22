@@ -8044,6 +8044,17 @@
 "settingsWebsiteSignInsSavedYesterday" = "昨日サインイン";
 "settingsWebsiteSignInsStorage" = "これらはそのコンピューターのブラウザプロファイルに保管され、保護された保存場所には入りません。";
 "settingsWebsiteSignInsUnreachable" = "現在 %1$@ にサイトを問い合わせられませんでした。";
+"settingsWeeklyPaceAhead" = "Ahead of pace: %2$@%% used, %1$@%% of the week gone.";
+"settingsWeeklyPaceDescription" = "While your Claude accounts are ahead of an even line through the week, follow-ups your crew filed wait to start.";
+"settingsWeeklyPaceExpiring" = "Allowance would otherwise go unused, so follow-ups start.";
+"settingsWeeklyPaceNoReading" = "No current reading, so nothing waits.";
+"settingsWeeklyPaceNotAhead" = "Not ahead of pace: %2$@%% used, %1$@%% of the week gone.";
+"settingsWeeklyPaceNotStarted" = "Pacing begins %1$@.";
+"settingsWeeklyPaceTitle" = "Weekly pace";
+"settingsWeeklyPaceUseAllClear" = "Clear";
+"settingsWeeklyPaceUseAllLabel" = "Use it all until";
+"settingsWeeklyPaceUseAllSet" = "Set";
+"settingsWeeklyPaceUsingAll" = "Nothing waits until %1$@.";
 "settleApprovalChanges" = "変更が要求されています";
 "settleApprovalChangesBy" = "%1$@ が変更を要求";
 "settleApprovalDraftAsks" = "クリックで %1$@ にレビューを依頼し、承認されたらマージします";
@@ -8442,6 +8453,7 @@
 "taskQueueWaitEvent" = "%1$@ を待っています";
 "taskQueueWaitFilingUnread" = "一等航海士はまだ確認していません";
 "taskQueueWaitFilingYours" = "あなたが開始を押すのを待っています";
+"taskQueueWaitPaceHold" = "Follow-up waits while Claude is ahead of pace";
 "taskQueueWaitPlanParts" = "計画のパートの作成待ち";
 "taskQueueWaitSince" = "%2$@ · %1$@ から";
 "taskQueueWaitSinceUnrecorded" = "%1$@ · 待機開始時刻は記録されていません";

@@ -8044,6 +8044,17 @@
 "settingsWebsiteSignInsSavedYesterday" = "connecté hier";
 "settingsWebsiteSignInsStorage" = "Ils restent dans le profil de navigateur de cet ordinateur, et non dans le stockage protégé.";
 "settingsWebsiteSignInsUnreachable" = "Impossible de demander ses sites à %1$@ pour l’instant.";
+"settingsWeeklyPaceAhead" = "Ahead of pace: %2$@%% used, %1$@%% of the week gone.";
+"settingsWeeklyPaceDescription" = "While your Claude accounts are ahead of an even line through the week, follow-ups your crew filed wait to start.";
+"settingsWeeklyPaceExpiring" = "Allowance would otherwise go unused, so follow-ups start.";
+"settingsWeeklyPaceNoReading" = "No current reading, so nothing waits.";
+"settingsWeeklyPaceNotAhead" = "Not ahead of pace: %2$@%% used, %1$@%% of the week gone.";
+"settingsWeeklyPaceNotStarted" = "Pacing begins %1$@.";
+"settingsWeeklyPaceTitle" = "Weekly pace";
+"settingsWeeklyPaceUseAllClear" = "Clear";
+"settingsWeeklyPaceUseAllLabel" = "Use it all until";
+"settingsWeeklyPaceUseAllSet" = "Set";
+"settingsWeeklyPaceUsingAll" = "Nothing waits until %1$@.";
 "settleApprovalChanges" = "modifications demandées";
 "settleApprovalChangesBy" = "modifications demandées par %1$@";
 "settleApprovalDraftAsks" = "votre clic demande une revue à %1$@, puis fusionne une fois qu’ils approuvent";
@@ -8442,6 +8453,7 @@
 "taskQueueWaitEvent" = "Attend %1$@";
 "taskQueueWaitFilingUnread" = "Votre second ne l’a pas encore examinée";
 "taskQueueWaitFilingYours" = "Attend que vous appuyiez sur Démarrer";
+"taskQueueWaitPaceHold" = "Follow-up waits while Claude is ahead of pace";
 "taskQueueWaitPlanParts" = "Attend la création des parties du plan";
 "taskQueueWaitSince" = "%2$@ · depuis %1$@";
 "taskQueueWaitSinceUnrecorded" = "%1$@ · début de l’attente non enregistré";

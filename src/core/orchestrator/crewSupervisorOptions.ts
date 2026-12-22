@@ -592,6 +592,8 @@ export type CrewSupervisorOptions = {
   classifier?: KindClassifier;
   /** Optional account selection (broker phase 4); absent = base runtime. */
   accounts?: AccountAttachment;
+  /** Weekly pace (docs/weekly-pace.md): while it holds, follow-ups nobody asked for wait to start. */
+  pace?: Pick<import("../pace/weeklyPaceService").WeeklyPaceService, "read">;
   /**
    * A typed cut-off a crewmate's turn observed, recorded on its account
    * (`AccountVault.noteCutOff`): the fact every reader of serveability sees.

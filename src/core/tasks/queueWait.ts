@@ -264,6 +264,15 @@ export function queueWaitOf(
   }
   if (record.startPolicy === "on-request" || awaitsGo)
     return dated("Waiting for the first mate’s go", since);
+  const paced = record.shape?.weekly_pace?.since;
+  if (paced !== undefined) {
+    const at = Math.max(since, paced);
+    return {
+      line: m.taskQueueWaitSince({ wait: m.taskQueueWaitPaceHold(), since: sinceWords(at) }),
+      said: saidPart("taskQueueWaitPaceHold"),
+      since: at,
+    };
+  }
   const placement = record.shape?.placement_wait;
   if (placement) {
     const at = placement.since === undefined ? undefined : Math.max(since, placement.since);

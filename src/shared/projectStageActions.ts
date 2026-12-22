@@ -69,7 +69,7 @@ export const projectStageLines = {
     current: "inf:project-stages:get",
     value: projectStagesChangeSchema,
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Change the project map when asked. Its current value lists the shared ladder (five stages, each gate with how it is checked), the tracks, and for each project its name, stage, goal, track, own gate ids, task links and every gate it must pass with its newest result (status, evidence, commit, date, checking task), so say which gates are left from it. A track's own gates replace all the shared ones for projects on it. stage: rename a stage or its one line; gate: add or rewrite a shared gate (id, name, how, stage); remove-gate: gateId; track: add or rewrite a track (id, name, last stage, optional own gates); remove-track: trackId; goal: projectId, the stage it heads for and the captain's words for what it should become; clear-goal; project-track: a project's track or null; project-gate and remove-project-gate: a gate of one project's own; link: taskId with one gate id or one aim stage; unlink: taskId. The stage a project is in is worked out from recorded results: never say a gate passes yourself; a read-only crew task checks gates and records results.",
+    line: "Change the project map when asked. Its current value lists the shared ladder (five stages, each gate with how it is checked), the tracks, and for each project its name, stage, next stage, goal, track, how many gates pass and are due, and its own gate ids. For one project's gate results (status, evidence, commit, commits since, date, checking task) and task links, read project.map with that project's id with app_state, and say which gates are left from it. A track's own gates replace all the shared ones for projects on it. stage: rename a stage or its one line; gate: add or rewrite a shared gate (id, name, how, stage); remove-gate: gateId; track: add or rewrite a track (id, name, last stage, optional own gates); remove-track: trackId; goal: projectId, the stage it heads for and the captain's words for what it should become; clear-goal; project-track: a project's track or null; project-gate and remove-project-gate: a gate of one project's own; link: taskId with one gate id or one aim stage; unlink: taskId. The stage a project is in is worked out from recorded results: never say a gate passes yourself; a read-only crew task checks gates and records results.",
     toRequest: (v) => [v],
     readValue: (c) => {
       const read = c as ProjectStagesRead;
@@ -86,18 +86,8 @@ export const projectStageLines = {
           goal: p.goal,
           track: p.track?.id ?? null,
           passing: p.passing,
+          gateCount: p.gates.length,
           ownGates: p.ownGates,
-          links: p.links,
-          // Every gate the project must pass, with its newest result, so the first mate can say what is left.
-          gateResults: p.gates.map((g) => ({
-            gate: g.gate.id,
-            stage: g.gate.stage,
-            status: g.latest?.status ?? "unchecked",
-            evidence: g.latest?.evidence ?? null,
-            commit: g.latest?.commit ?? null,
-            at: g.latest?.at ?? null,
-            task: g.latest?.task ?? null,
-          })),
         })),
       };
     },

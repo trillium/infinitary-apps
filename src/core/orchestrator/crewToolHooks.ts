@@ -598,7 +598,7 @@ export class CrewToolHooks {
     };
   }
 
-  /** The home's project map; a computer that runs work is not served the tool (`HOME_ONLY_TOOLS`), so no machine check is needed (docs/project-stages.md). */
+  /** The home's project map; a task on another computer reaches it as the work request `inf:work:project-gates`, so no machine check is needed here (docs/project-stages.md). */
   private projectGatesHooks(task: TaskRuntime): Pick<CrewmateSpec, "onProjectGates"> {
     const { projectStages, tasks } = this.core.options;
     const record = tasks.get(task.id);

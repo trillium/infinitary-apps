@@ -9,12 +9,14 @@ Five stages, in order: Alpha 1 "Works for you", Alpha 2 "Safe for a few testers"
 Seventeen gates are spread over them: three, three, five, four and two.
 A gate is a name and how it is checked, written once and shared by every project (`DEFAULT_LADDER` in `src/shared/projectStages.ts`).
 Asking the first mate to rewrite the ladder changes it for every project.
-The first mate reads each gate's newest result with its evidence, so it can say what is left; it never records a result itself.
+The first mate's current value lists each project's stage, goal, track and gate counts; the named read `project.map` gives one project's gates with their newest results, evidence and commits since, and its task links, so it can say what is left.
+The first mate never records a result itself.
 
 ## Tracks
 
 A track is a named list of stages a project may reach, for example `production`, up to Release, and `personal`, which ends at Alpha 1 and carries its own gates.
 The first mate adds, changes and removes tracks on the captain's ask; a track in use cannot be removed.
+A track's own gates replace all the shared ones for the projects on it, and a project's own gates are added to its list.
 A project's goal names the stage it heads for, within its track, and keeps the captain's own words.
 
 ## Gates and results
@@ -38,11 +40,12 @@ The first mate sets it on the captain's ask; for a project with a goal, the deci
 A link the captain or first mate set is never overwritten by the decision model.
 The decision model is asked under the Tag tasks automatically switch, as tags are.
 A task that moves to another project takes its link along, an aim whole and a gate only where the new project has it; otherwise the decision model is asked again.
+When repositories join another project and empty theirs, its map goes with them, but only onto a project that has none.
 
 ## The setting
 
 Project map, in Settings, General, is on by default for the whole home.
-Off, the requests answer empty and the first mate's catalog line refuses changes in words; what was recorded stays kept.
+Off, the read answers no projects (the ladder and tracks still answer) and the first mate's catalog line refuses changes in words; what was recorded stays kept.
 The first mate reads and changes the setting through the `project-map` catalog line, and a window on another computer that controls the home shows the row when the home lists the `project-stages` contract change.
 
 ## Where it is kept

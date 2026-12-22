@@ -172,9 +172,9 @@ export const DECISION_USES: readonly DecisionUse[] = [
     name: englishOf(said("settingsDecisionUseTagsName")),
     reads: englishOf(said("settingsDecisionUseTagsReads")),
     // On like task classification's facts, which it reads under the same
-    // The project map's task links ask under this switch too (docs/project-stages.md, "Tasks").
     // limits: one request per new task, and none while no project has tags
-    // (docs/task-tags.md, "Automatic tagging").
+    // (docs/task-tags.md, "Automatic tagging"). The project map's task links
+    // ask under this switch too, for a project with a goal (docs/project-stages.md, "Tasks").
     kind: "default-on",
     approval: DECISION_APPROVAL_VERSION,
   },

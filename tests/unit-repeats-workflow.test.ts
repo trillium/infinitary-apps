@@ -17,7 +17,8 @@ const selected = (
     .filter(
       ([, job]) =>
         job.if === undefined ||
-        workflowValue(job.if, { github: { event_name: event }, inputs: { sweep }, needs, vars }) === true,
+        workflowValue(job.if, { github: { event_name: event }, inputs: { sweep }, needs, vars }) ===
+          true,
     )
     .map(([name]) => name)
     .sort();

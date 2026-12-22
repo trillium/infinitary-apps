@@ -61,7 +61,7 @@ A merge batch's confirm installs Playwright's Chromium when one of those journey
 
 The phone gate starts no more simulators at once than `INFINITARY_PHONE_SIMULATORS` names, when the Mac's phone runner sets it in its own environment; unset or empty, it starts as many as the Mac holds, as upstream does, and the cap never raises that number. A value that is not a whole number of at least 1 stops the gate with a message naming the variable.
 
-The phone's catch-up check counts the board and card changes when the catch-up shows, at the call that hands the panels its replay, and checks that the one change already shows every board update and card from while away (`PhoneCatchUpTests`).
+The phone's catch-up check counts the board and card changes only up to the change that first shows every board update and card from while away, so a live update after the catch-up is not counted with it (`PhoneCatchUpTests`).
 
 ## Why
 
@@ -210,7 +210,7 @@ Upstream main 8bc38014de has no `src/core/axi/connectorLauncher.test.ts`, which 
 Upstream main 89478f18fb still starts whichever `pnpm` is on the search path in tests/helpers/npmRegistryStandIn.ts, the same file as v0.8.20's, so the three tests fail the same way on a computer whose pnpm is not the pinned one; the fix can be offered upstream.
 The same commit still asks for `@electron/asar` from `electron-builder` in both installed-update files, so that test fails the same way in a working copy installed before its lockfile moved the package; the fix can be offered upstream.
 
-Upstream main a46cd095e still counts the catch-up's board and card changes at the end of the poll in ios/Infinitary/InfinitaryTests/PhoneCatchUpTests.swift, and its ReadOnlySession.showHeld still hands the panels the replay last, after refold. Upstream issue infinitary-labs/infinitary-apps#2489 reports it with this fix; drop this piece when upstream's check counts at the catch-up.
+Upstream main c6e78e76da still counts the catch-up's board and card changes at the end of the poll in ios/Infinitary/InfinitaryTests/PhoneCatchUpTests.swift. Upstream issue infinitary-labs/infinitary-apps#2489 reports it. The count it proposes, at the call that hands the panels the replay, reads no board change when the catch-up's board waits on a board read (`boardAwaitsRead` in ReadOnlySession.showHeld, INF-14775), so the fork counts up to the first change that shows everything from while away instead. Drop this piece when upstream's check stops counting a live update after the catch-up.
 
 Upstream v0.8.24 holds `a43ef1026e3`, so tests/e2e/globalSetup.ts and tests/helpers/browserChromiumTemp.ts are upstream's whole; the fork keeps only `chromiumLaunchOptions` in its own eight journeys.
 

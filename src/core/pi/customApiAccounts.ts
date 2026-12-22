@@ -67,8 +67,8 @@ import {
 } from "./customApiTransport";
 import { setCustomCacheRetention, setCustomCompaction } from "./customCompaction";
 import { createModelRuntime } from "./modelRuntime";
-import { OPENAI_API_URL, type OpenAiVoice, openOpenAiVoiceSocket } from "./openAiVoiceSocket";
 import { OLLAMA_TARGET_CONTEXT, type OllamaProfile } from "./ollamaProfile";
+import { OPENAI_API_URL, type OpenAiVoice, openOpenAiVoiceSocket } from "./openAiVoiceSocket";
 
 // This owner alone may read/write a custom key or secret header. Pi receives only an in-memory
 // availability marker; the literal credential never goes through its config

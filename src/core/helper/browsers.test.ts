@@ -658,6 +658,8 @@ describe('a task on a model that trains, on a computer that runs work (docs/task
       heldTasks: () => ["t1"],
       tell: async () => ({ sites: [] }),
       ask: async () => undefined,
+      // An older home: it has no browser keys, so this computer's own policy alone holds.
+      homeChanges: () => [],
       signInsDir,
       log: () => {},
     });

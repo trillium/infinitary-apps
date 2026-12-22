@@ -66,7 +66,7 @@ export type HomeForges = {
    * from each project's forge (`Forge.projectLicense`), for routing.
    */
   openProjects: (
-    tasks: { get(id: string): Pick<TaskRecord, "repoId" | "worktreeDir"> | undefined },
+    tasks: { get(id: string): Pick<TaskRecord, "repoId"> | undefined },
     now: () => number,
   ) => OpenProjects;
   /**
@@ -321,7 +321,7 @@ export function startHomeForges(options: {
           if (!task || !repo) return undefined;
           return {
             key: repo.id,
-            read: async () => forgeFor(repo, task.worktreeDir || undefined).projectLicense?.(),
+            read: async () => forgeFor(repo).projectLicense?.(),
           };
         },
       }),

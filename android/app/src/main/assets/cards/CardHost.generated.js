@@ -21314,6 +21314,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Setup token`;
   }
+  function accountsSetupTokenWindows() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å šéţûþ ţöķéñ îš ñöţ ûšéð ŵîţĥ Çļáûðé Çöðé öñ Ŵîñðöŵš ýéţ, ƀéçáûšé ţĥé çļîéñţ ţĥéŕé ðöéš ñöţ ŕéçéîṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.‬`;
+    }
+    return `A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.`;
+  }
   function accountsSignInNoAnswer(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -280293,6 +280302,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsSetupTokenClient,
     accountsSetupTokenMissing,
     accountsSetupTokenRow,
+    accountsSetupTokenWindows,
     accountsSignInNoAnswer,
     accountsTokenLogin,
     accountsTokenLoginAccount,
@@ -287955,6 +287965,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsSetupTokenClient": [],
     "accountsSetupTokenMissing": [],
     "accountsSetupTokenRow": [],
+    "accountsSetupTokenWindows": [],
     "accountsSignInNoAnswer": ["name"],
     "accountsTokenLogin": ["login"],
     "accountsTokenLoginAccount": [],

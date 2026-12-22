@@ -75,8 +75,10 @@ async function runClient(token: string): Promise<string> {
   child.stdout.on("data", (chunk: string) => {
     output += chunk;
   });
-  child.stderr.setEncoding("utf8");
-  child.stderr.on("data", (chunk: string) => {
+  // The spawn's declared type omits stderr, which the real child has.
+  const stderr = (child as { stderr?: NodeJS.ReadableStream }).stderr;
+  stderr?.setEncoding?.("utf8");
+  stderr?.on("data", (chunk: string) => {
     clientErrors += chunk;
   });
   const timer = setTimeout(() => child.kill("SIGKILL"), 25_000);

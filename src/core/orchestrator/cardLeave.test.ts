@@ -207,9 +207,9 @@ it("a note's Got it reads it and its past card says the captain pressed Got it",
   }
 });
 
-// Intent: the note digest's constraint (scratch-1799): Done on a note must never
-// retire an unanswered plan card. Done closes its task, and a closing task's
-// cards come down, so while another card asks about the task its note reads Got it.
+// Intent: Done on a note never retires an unanswered plan card. Done closes its
+// task, and a closing task's cards come down, so while another card with choices
+// asks about the task its note reads Got it.
 it("an answer note reads Got it while its task's plan card waits, and Done once it is answered", () => {
   const db = openInMemoryDatabase();
   const tasks = new TaskService({ db, strict: true });

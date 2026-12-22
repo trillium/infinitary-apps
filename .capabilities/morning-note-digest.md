@@ -14,7 +14,7 @@ Notes that ask nothing piled up on the stack one by one, each needing its own pr
 
 ## Where it lives
 
-src/core/decisions/noteDigest.ts (the fork's own file), one wiring block in services.ts with its field in coreServices.ts and its stop in index.ts, `readForDigest` and `turnRunning` in crewSupervisor.ts, the `host` press and the Done guard in cardService.ts (`pressNote`, `readNote`, `finishAnswer`, `answerNoteForTask`), the `note-digest-day` row in settingsStore.ts, the `note-digest` entry in src/shared/decisionUses.ts and DecisionsGroup.tsx, `noteDigestHour` in standIns.ts, docs/card-threads.md ("The morning digest"), docs/decision-models.md ("The uses"), docs/saved-data-compatibility.md ("The morning digest's day") and the docs site's cards-and-decisions page
+src/core/decisions/noteDigest.ts (the fork's own file), one wiring block in services.ts with its field in coreServices.ts and its stop in index.ts, `readForDigest` in crewSupervisor.ts, the `host` press and the Done guard in cardService.ts (`pressNote`, `readNote`, `finishAnswer`, `answerNoteForTask`), the `note-digest-day` row in settingsStore.ts, the `note-digest` entry in src/shared/decisionUses.ts and DecisionsGroup.tsx, `noteDigestHour` in standIns.ts, docs/card-threads.md ("The morning digest"), docs/decision-models.md ("The uses"), docs/saved-data-compatibility.md ("The morning digest's day") and the docs site's cards-and-decisions page
 
 ## Checked against upstream
 

@@ -86,6 +86,11 @@ export async function finishStanding(deps: FinishDeps, taskId: string): Promise<
         dropStanding(deps.tasks, taskId);
         return undefined;
       }
+      // A backlog move leaves the record in place, so the walk's own wait is checked again.
+      if (deps.tasks.get(taskId)?.backlogSince != null) {
+        dropStanding(deps.tasks, taskId);
+        return undefined;
+      }
       // A message that arrived while the walk ran cancelled the call.
       if (deps.tasks.get(taskId)?.delivery?.standingMerge?.at !== standing.at) return undefined;
       return standing.request;

@@ -400,7 +400,7 @@ export function carefulUnreviewedText(
   // i18n-exempt: served to the first mate in a report wake, stays English
   return unstarted
     ? ` It is Careful work ${work} and no review of the task is reading it: ${unstartedReviewWords(unstarted)}.`
-    : ` It is Careful work ${work} and no review of the task is open; the report did not declare its version ready for review, so start its review with review_of at that version.`;
+    : ` It is Careful work ${work} and no review of the task is open; no review was started for this report, so start its review with review_of at that version.`;
 }
 
 function repairWithoutRoutineReviewText(head: string): string {

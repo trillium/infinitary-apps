@@ -41,9 +41,11 @@ function setup() {
     did: [],
     ready: { revision: 2, title: "The meter reads true", head: HEAD },
   };
+  let during = () => {};
   const deps = {
     tasks,
     show: async (taskId: string, accept: (walk: MergeCardWalk) => MergeCardRequest | undefined) => {
+      during();
       const request = accept(structuredClone(walk));
       if (!request) return false;
       shown.push({ taskId, request });
@@ -86,6 +88,9 @@ function setup() {
       reading = finished(state);
       await watcher.poll(now + 5 * 60_000);
       await new Promise((resolve) => setTimeout(resolve, 0));
+    },
+    duringWalk: (change: () => void) => {
+      during = change;
     },
     moveStory: (next: MergeCardWalk) => {
       walk = next;
@@ -159,6 +164,15 @@ describe("a standing show_merge_card call", () => {
     expect(at.shown).toHaveLength(0);
     expect(at.standing()).toBeUndefined();
     expect(at.steers).toHaveLength(1);
+  });
+
+  it("shows no card when the task went back to the backlog while the walk read the forge", async () => {
+    const at = setup();
+    at.keep();
+    at.duringWalk(() => at.tasks.starts.setQueued("t1", "unqueue-task", { actor: "captain" }));
+    await at.settle();
+    expect(at.shown).toHaveLength(0);
+    expect(at.standing()).toBeUndefined();
   });
 
   it("leaves another task's standing call alone when a message arrives for this one", () => {

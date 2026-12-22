@@ -335,6 +335,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       await showCard(page, "Ready to merge");
       // Wait for the card page's first read: a command names hats as they are after it.
       await hatOver(page, "Merge", cardBodyElement(page, "Ready to merge"));
+      await hatsDrawnAgain();
       const scouted = await hatOver(
         page,
         "Merge",
@@ -407,6 +408,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
         await showCard(page, title);
         // Wait for the card page's first read: a command names hats as they are after it.
         await hatOver(page, bodyWord, cardBodyElement(page, title));
+        await hatsDrawnAgain();
         const hat = await hatOver(
           page,
           label,
@@ -604,6 +606,9 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
         };
       };
       const body = cardBody(page, "Name the export");
+      // Wait for the card page's first read: a command names hats as they are after it.
+      await onWord("release");
+      await hatsDrawnAgain();
       let answer = await ask("cursorless.command", [
         {
           version: 7,

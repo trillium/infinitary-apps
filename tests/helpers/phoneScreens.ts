@@ -1,5 +1,6 @@
 import { bindConnector } from "@core/axi/commandDoor";
 import type { Core } from "@core/index";
+import { seedTask } from "@core/tasks/seedTask";
 import { clearPhoneCards } from "./phoneCrewCards";
 
 /** The program the part connects, as a kiosk would through `infinitary-axi mcp`. */
@@ -85,6 +86,46 @@ export function phoneScreensControls(core: Core) {
       ]);
       await clearPhoneCards(core);
       return raise(PHONE_SCREENS_FIRST);
+    },
+    /** A note, which leaves Home by its own Done and has no Decline. */
+    note() {
+      const card = {
+        id: "phone-screens-note",
+        title: "The tide gauge was read",
+        body: "<p>The gauge read 2.1 metres.</p>",
+        actions: [],
+      };
+      const cardId = core.services.supervisor.addFirstmateCard(card);
+      core.services.supervisor.cards.flushBroadcast();
+      return { cardId, title: card.title };
+    },
+    /** A task with a card of its own, so its record has tabs, and its key for the go-to command. */
+    async task() {
+      await clearPhoneCards(core);
+      const task = seedTask(core.services.tasks, {
+        id: "phone-screens-task",
+        title: "Survey the east quay",
+        status: "idle",
+      });
+      const cards = core.services.supervisor.cards;
+      cards.emitCrewmateCard(
+        task.id,
+        {
+          id: "phone-screens-quay",
+          title: "Which quay first?",
+          body: "<p>The east quay or the west quay.</p>",
+          actions: [
+            { id: "east", label: "East quay", default: true },
+            { id: "west", label: "West quay" },
+          ],
+        },
+        task.title,
+        "Opus 5.5",
+        "on Mac mini",
+      );
+      cards.closeOut({ kind: "crewmate", taskId: task.id }, "idle");
+      cards.flushBroadcast();
+      return { key: core.services.tasks.get(task.id)?.key, title: task.title };
     },
     /** Puts up the second card behind the one the phone shows. */
     second() {

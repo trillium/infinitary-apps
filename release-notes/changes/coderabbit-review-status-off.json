@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "coderabbit-review-status-off",
-      "reason": "Internal CI setting: turns off CodeRabbit's review status messages on the fork's pull requests; it changes no code a person runs."
+      "reason": "Internal CI setting: a review-status config file for CodeRabbit on the fork's pull requests; it changes no code a person runs."
     }
   ]
 }

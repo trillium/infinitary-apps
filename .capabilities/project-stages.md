@@ -17,7 +17,7 @@ The captain could not see where a project was heading or which quality steps sto
 
 ## Where it lives
 
-src/core/projectStages (store, service, task linker, crew tool), src/shared/projectStages.ts, src/shared/projectStageActions.ts, the `inf:project-stages` and `inf:settings:project-map` channels, src/renderer/src/settings/ProjectMapRow.tsx, docs/project-stages.md, small hooks in `src/core/storage/settingsStore.ts` (`prefixed`), `src/shared/workTools.ts`, `src/core/helper/toolCallbacks.ts`, `src/shared/thisMac.ts` and `src/main/view/viewBackend.ts`, and the catalog words, English only (`.capabilities/english-only/messages.txt`).
+src/core/projectStages (store, service, task linker, crew tool), src/shared/projectStages.ts, src/shared/projectStageActions.ts, the `inf:project-stages` and `inf:settings:project-map` channels, src/renderer/src/settings/ProjectMapRow.tsx, docs/project-stages.md, small hooks in `src/core/storage/settingsStore.ts` (`prefixed`), `src/shared/workTools.ts`, `src/core/helper/toolCallbacks.ts`, `src/shared/thisMac.ts`, `src/main/view/viewBackend.ts`, `src/core/dispatcher/repositoryMove.ts` (`carryMap`) and `src/core/pi/appReads.ts` (`project.map`), and the catalog words, English only (`.capabilities/english-only/messages.txt`).
 
 ## Checked against upstream
 
@@ -25,5 +25,5 @@ Upstream main 260ee2de9 and v0.8.18 keep no release stages, gates or goals.
 
 ## For the merge
 
-Keep. Small hooks sit in upstream's services.ts, dispatcher.ts, actions.ts, ipc.ts, crewToolHooks.ts, crewmateTaskTools.ts, appToolRegistry.ts and GeneralTab.tsx; keep each when upstream edits those files.
+Keep. Small hooks sit in upstream's services.ts, dispatcher.ts, actions.ts, ipc.ts, crewToolHooks.ts, crewmateTaskTools.ts, appToolRegistry.ts, GeneralTab.tsx, repositoryMove.ts (the `carryMap` call) and appReads.ts (the `project.map` read); keep each when upstream edits those files.
 Regenerate `docs/contract.json` and the phone files after the merge.

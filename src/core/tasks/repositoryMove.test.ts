@@ -89,3 +89,48 @@ describe("a repository move of a part that combines others", () => {
     expect(["schema", "ledger", "both"].map((id) => tasks.get(id))).toEqual(before);
   });
 });
+
+describe("a repository move of a task prepared to publish through a fork", () => {
+  // CAO-14: a moved task kept the old repository's publication origin and
+  // contribution route, so its pull request was read in, and pushed to, the old fork.
+  const prepared = {
+    publicationOrigin: "https://github.com/someone/harbor-ledger.git",
+    publicationPushOrigin: "git@github.com:someone/harbor-ledger.git",
+    contribution: { destination: "fork" },
+    contributionState: "ready",
+  } as never;
+
+  function seeded() {
+    const { db, tasks, work } = setup();
+    seedProject(db, { id: "r-app", name: "harbor-ledger", path: "/fleet/a", key: "HBL", addedAt: 2 });
+    seedProject(db, {
+      id: "r-api",
+      name: "harbor-ledger-api",
+      path: "/fleet/b",
+      project: "proj-r-app",
+      addedAt: 3,
+    });
+    work("mover", { repoId: "r-app" });
+    tasks.delivery.recordChangeEvidence("mover", prepared);
+    return { tasks };
+  }
+
+  it("drops the old repository's publication identity when open work moves", () => {
+    const { tasks } = seeded();
+    tasks.moveWithinProject("mover", "harbor-ledger-api", "firstmate");
+    const delivery = tasks.get("mover")?.delivery;
+    expect(tasks.get("mover")?.repoId).toBe("r-api");
+    expect(delivery?.publicationOrigin).toBeUndefined();
+    expect(delivery?.publicationPushOrigin).toBeUndefined();
+    expect(delivery?.contribution).toBeUndefined();
+    expect(delivery?.contributionState).toBeUndefined();
+  });
+
+  it("drops it when started work restarts in the other repository", () => {
+    const { tasks } = seeded();
+    tasks.restartInRepository("mover", { id: "r-api", name: "harbor-ledger-api" }, "firstmate");
+    const delivery = tasks.get("mover")?.delivery;
+    expect(delivery?.publicationOrigin).toBeUndefined();
+    expect(delivery?.contribution).toBeUndefined();
+  });
+});

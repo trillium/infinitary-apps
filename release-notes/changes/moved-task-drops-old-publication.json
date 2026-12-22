@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "moved-task-drops-old-publication",
+      "reason": "A task moved to another repository of its project now drops the old repository's saved publication origin and contribution route; it is an internal bookkeeping fix a person does not see."
+    }
+  ]
+}

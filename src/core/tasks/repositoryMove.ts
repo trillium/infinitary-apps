@@ -2,6 +2,7 @@ import { said, saidLine } from "@shared/i18n/said";
 import type { TaskEventActor } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { moveTargetRepository, type ProjectMoveContext, refuseRemoteless } from "./projectMove";
+import { clearPublicationIdentity } from "./movedPublication";
 import { TaskGraphRefusal } from "./taskGraph";
 import { keyOrId, withShapeKey } from "./taskWriter";
 
@@ -82,6 +83,7 @@ export function moveWithinProject(
   for (const { row, repoId: to } of moves) {
     if (to === row.repoId) continue;
     writer.patch(row.id, { repoId: to, updatedAt: at });
+    clearPublicationIdentity(writer, row);
     const line = saidLine(
       said("feedRepositoryMoved", {
         repository: repositoryName(context, row.projectId, to) ?? target.name,
@@ -213,6 +215,7 @@ export function restartInRepository(
     shape: withShapeKey(record.shape, "home_copy", undefined),
     updatedAt: at,
   });
+  clearPublicationIdentity(writer, record);
   const line = saidLine(said("feedRepositoryRestarted", { repository: target.name }));
   writer.addEvent({
     taskId: record.id,

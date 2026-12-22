@@ -1,6 +1,4 @@
 {
-  "shareAddNote": "Добавить пометку",
-  "shareAddNoteOnWords": "Добавить пометку",
   "shareAddYourName": "Добавить своё имя",
   "shareAuthorNote": "{name} (поделился этой карточкой)",
   "shareCancel": "Отменить",
@@ -39,7 +37,6 @@
   "shareNameLabel": "Ваше имя",
   "shareNamePlaceholder": "Ваше имя (необязательно)",
   "shareNameUnchecked": "{name} (имя не проверено)",
-  "shareNoNotes": "Пометок пока нет. Выделите слова в карточке или укажите на её часть, чтобы оставить пометку.",
   "shareNotSent": "Не получилось отправить. Повторите попытку через минуту.",
   "shareNoteLabel": "Ваша пометка",
   "shareNotePlaceholder": "Ваша пометка. Её увидят все, у кого есть ссылка.",
@@ -67,7 +64,6 @@
   "sharePicture": "Изображение",
   "sharePlaceIn": "Место в: {excerpt}",
   "sharePointAt": "Указать",
-  "sharePointing": "Указание: выберите часть",
   "sharePost": "Опубликовать",
   "shareQuestionsFull": "Эта карточка не принимает голоса по новым вопросам.",
   "shareReasonCopyright": "Копирует чужую работу",

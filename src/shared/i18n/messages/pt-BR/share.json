@@ -1,6 +1,4 @@
 {
-  "shareAddNote": "Adicionar uma nota",
-  "shareAddNoteOnWords": "Adicionar uma nota",
   "shareAddYourName": "Adicione seu nome",
   "shareAuthorNote": "{name} (compartilhou este cartão)",
   "shareCancel": "Cancelar",
@@ -39,7 +37,6 @@
   "shareNameLabel": "Seu nome",
   "shareNamePlaceholder": "Seu nome (opcional)",
   "shareNameUnchecked": "{name} (nome não verificado)",
-  "shareNoNotes": "Ainda não há notas. Selecione palavras no cartão ou aponte para uma parte para deixar uma.",
   "shareNotSent": "Não deu certo. Tente de novo em um minuto.",
   "shareNoteLabel": "Sua nota",
   "shareNotePlaceholder": "Sua nota. Todos com o link podem vê-la.",
@@ -65,7 +62,6 @@
   "sharePicture": "Imagem",
   "sharePlaceIn": "Um lugar em: {excerpt}",
   "sharePointAt": "Apontar para",
-  "sharePointing": "Apontando: escolha uma parte",
   "sharePost": "Publicar",
   "shareQuestionsFull": "Este cartão não aceita votos em mais perguntas.",
   "shareReasonCopyright": "Copia o trabalho de outra pessoa",

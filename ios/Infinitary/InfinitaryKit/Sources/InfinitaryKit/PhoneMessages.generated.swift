@@ -3691,7 +3691,6 @@ public enum PhoneMessages {
     public static func `phoneCardsChoosePhotos`() -> String { PhoneWords.format("phoneCardsChoosePhotos", []) }
     public static func `phoneCardsChosen`() -> String { PhoneWords.format("phoneCardsChosen", []) }
     public static func `phoneCardsDoThisOn`(`computer`: String) -> String { PhoneWords.format("phoneCardsDoThisOn", [`computer`]) }
-    public static func `phoneCardsKindEnded`() -> String { PhoneWords.format("phoneCardsKindEnded", []) }
     public static func `phoneCardsPagerPast`() -> String { PhoneWords.format("phoneCardsPagerPast", []) }
     public static func `phoneCardsPagerPosition`(`position`: String, `total`: String) -> String { PhoneWords.format("phoneCardsPagerPosition", [`position`, `total`]) }
     public static func `phoneCardsPhotoNotAdded`() -> String { PhoneWords.format("phoneCardsPhotoNotAdded", []) }
@@ -5005,8 +5004,6 @@ public enum PhoneMessages {
     public static func `secretsApprovalAllowed`() -> String { PhoneWords.format("secretsApprovalAllowed", []) }
     public static func `secretsApprovalAlways`() -> String { PhoneWords.format("secretsApprovalAlways", []) }
     public static func `secretsApprovalAlwaysCap`() -> String { PhoneWords.format("secretsApprovalAlwaysCap", []) }
-    public static func `secretsApprovalAlwaysOn`(`computer`: String) -> String { PhoneWords.format("secretsApprovalAlwaysOn", [`computer`]) }
-    public static func `secretsApprovalAlwaysProject`() -> String { PhoneWords.format("secretsApprovalAlwaysProject", []) }
     public static func `secretsApprovalAskedApp`() -> String { PhoneWords.format("secretsApprovalAskedApp", []) }
     public static func `secretsApprovalCannotConfirm`() -> String { PhoneWords.format("secretsApprovalCannotConfirm", []) }
     public static func `secretsApprovalCannotConfirmNoPassword`() -> String { PhoneWords.format("secretsApprovalCannotConfirmNoPassword", []) }
@@ -8220,8 +8217,6 @@ public enum PhoneMessages {
     public static func `settingsWebSearchUseResult`() -> String { PhoneWords.format("settingsWebSearchUseResult", []) }
     public static func `settingsWebsiteSignInsAutomaticFailed`(`place`: String) -> String { PhoneWords.format("settingsWebsiteSignInsAutomaticFailed", [`place`]) }
     public static func `settingsWebsiteSignInsEmpty`() -> String { PhoneWords.format("settingsWebsiteSignInsEmpty", []) }
-    public static func `settingsWebsiteSignInsHeading`() -> String { PhoneWords.format("settingsWebsiteSignInsHeading", []) }
-    public static func `settingsWebsiteSignInsLead`() -> String { PhoneWords.format("settingsWebsiteSignInsLead", []) }
     public static func `settingsWebsiteSignInsOn`(`computer`: String) -> String { PhoneWords.format("settingsWebsiteSignInsOn", [`computer`]) }
     public static func `settingsWebsiteSignInsRemove`() -> String { PhoneWords.format("settingsWebsiteSignInsRemove", []) }
     public static func `settingsWebsiteSignInsRemoveAll`() -> String { PhoneWords.format("settingsWebsiteSignInsRemoveAll", []) }
@@ -8269,8 +8264,6 @@ public enum PhoneMessages {
     public static func `settleMergingChange`(`change`: String) -> String { PhoneWords.format("settleMergingChange", [`change`]) }
     public static func `settleMergingChangeAfterTurn`(`change`: String) -> String { PhoneWords.format("settleMergingChangeAfterTurn", [`change`]) }
     public static func `settleProjectAddressChanged`() -> String { PhoneWords.format("settleProjectAddressChanged", []) }
-    public static func `shareAddNote`() -> String { PhoneWords.format("shareAddNote", []) }
-    public static func `shareAddNoteOnWords`() -> String { PhoneWords.format("shareAddNoteOnWords", []) }
     public static func `shareAddYourName`() -> String { PhoneWords.format("shareAddYourName", []) }
     public static func `shareAuthorNote`(`name`: String) -> String { PhoneWords.format("shareAuthorNote", [`name`]) }
     public static func `shareCancel`() -> String { PhoneWords.format("shareCancel", []) }
@@ -8309,7 +8302,6 @@ public enum PhoneMessages {
     public static func `shareNameLabel`() -> String { PhoneWords.format("shareNameLabel", []) }
     public static func `shareNamePlaceholder`() -> String { PhoneWords.format("shareNamePlaceholder", []) }
     public static func `shareNameUnchecked`(`name`: String) -> String { PhoneWords.format("shareNameUnchecked", [`name`]) }
-    public static func `shareNoNotes`() -> String { PhoneWords.format("shareNoNotes", []) }
     public static func `shareNotSent`() -> String { PhoneWords.format("shareNotSent", []) }
     public static func `shareNoteLabel`() -> String { PhoneWords.format("shareNoteLabel", []) }
     public static func `shareNotePlaceholder`() -> String { PhoneWords.format("shareNotePlaceholder", []) }
@@ -8325,7 +8317,6 @@ public enum PhoneMessages {
     public static func `sharePicture`() -> String { PhoneWords.format("sharePicture", []) }
     public static func `sharePlaceIn`(`excerpt`: String) -> String { PhoneWords.format("sharePlaceIn", [`excerpt`]) }
     public static func `sharePointAt`() -> String { PhoneWords.format("sharePointAt", []) }
-    public static func `sharePointing`() -> String { PhoneWords.format("sharePointing", []) }
     public static func `sharePost`() -> String { PhoneWords.format("sharePost", []) }
     public static func `shareQuestionsFull`() -> String { PhoneWords.format("shareQuestionsFull", []) }
     public static func `shareReasonCopyright`() -> String { PhoneWords.format("shareReasonCopyright", []) }
@@ -12802,7 +12793,6 @@ extension PhoneWords {
         "phoneCardsChoosePhotos": [],
         "phoneCardsChosen": [],
         "phoneCardsDoThisOn": ["computer"],
-        "phoneCardsKindEnded": [],
         "phoneCardsPagerPast": [],
         "phoneCardsPagerPosition": ["position", "total"],
         "phoneCardsPhotoNotAdded": [],
@@ -14116,8 +14106,6 @@ extension PhoneWords {
         "secretsApprovalAllowed": [],
         "secretsApprovalAlways": [],
         "secretsApprovalAlwaysCap": [],
-        "secretsApprovalAlwaysOn": ["computer"],
-        "secretsApprovalAlwaysProject": [],
         "secretsApprovalAskedApp": [],
         "secretsApprovalCannotConfirm": [],
         "secretsApprovalCannotConfirmNoPassword": [],
@@ -17331,8 +17319,6 @@ extension PhoneWords {
         "settingsWebSearchUseResult": [],
         "settingsWebsiteSignInsAutomaticFailed": ["place"],
         "settingsWebsiteSignInsEmpty": [],
-        "settingsWebsiteSignInsHeading": [],
-        "settingsWebsiteSignInsLead": [],
         "settingsWebsiteSignInsOn": ["computer"],
         "settingsWebsiteSignInsRemove": [],
         "settingsWebsiteSignInsRemoveAll": [],
@@ -17380,8 +17366,6 @@ extension PhoneWords {
         "settleMergingChange": ["change"],
         "settleMergingChangeAfterTurn": ["change"],
         "settleProjectAddressChanged": [],
-        "shareAddNote": [],
-        "shareAddNoteOnWords": [],
         "shareAddYourName": [],
         "shareAuthorNote": ["name"],
         "shareCancel": [],
@@ -17420,7 +17404,6 @@ extension PhoneWords {
         "shareNameLabel": [],
         "shareNamePlaceholder": [],
         "shareNameUnchecked": ["name"],
-        "shareNoNotes": [],
         "shareNotSent": [],
         "shareNoteLabel": [],
         "shareNotePlaceholder": [],
@@ -17436,7 +17419,6 @@ extension PhoneWords {
         "sharePicture": [],
         "sharePlaceIn": ["excerpt"],
         "sharePointAt": [],
-        "sharePointing": [],
         "sharePost": [],
         "shareQuestionsFull": [],
         "shareReasonCopyright": [],

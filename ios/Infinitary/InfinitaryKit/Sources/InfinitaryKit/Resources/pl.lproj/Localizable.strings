@@ -3553,7 +3553,6 @@
 "phoneCardsChoosePhotos" = "Wybierz zdjęcia";
 "phoneCardsChosen" = "Wybrano";
 "phoneCardsDoThisOn" = "Zrób to na komputerze %1$@.";
-"phoneCardsKindEnded" = "Zakończona";
 "phoneCardsPagerPast" = "Wcześniejsza karta";
 "phoneCardsPagerPosition" = "%1$@ z %2$@";
 "phoneCardsPhotoNotAdded" = "Nie udało się dodać tego zdjęcia. Wybierz inne.";
@@ -4799,8 +4798,6 @@
 "secretsApprovalAllowed" = "Zezwolono. Sekrety tego uruchomienia mają teraz ustawienie „Zawsze dozwolone”.";
 "secretsApprovalAlways" = "Dowolny program, dowolne zadanie, dowolny z twoich komputerów, dopóki nie wyłączysz tego w Ustawieniach";
 "secretsApprovalAlwaysCap" = "„Zawsze zezwalaj” pasuje do klucza z limitem wydatków.";
-"secretsApprovalAlwaysOn" = "To dokładne uruchomienie na komputerze %1$@, z dowolnego zadania, do czasu usunięcia w Ustawieniach";
-"secretsApprovalAlwaysProject" = "To dokładne uruchomienie w tym projekcie, na dowolnym z twoich komputerów, z dowolnego zadania, do czasu usunięcia w Ustawieniach";
 "secretsApprovalAskedApp" = "Prosi o to samo Infinitary, a nie zadanie.";
 "secretsApprovalCannotConfirm" = "Ten komputer nie może potwierdzić, że to ty, więc nie oferuje przycisku „Zezwól”, a żaden telefon, Mac ani komputer z Windows nie zatwierdza użyć sekretów. W Linuksie to potwierdzanie instaluje pakiet .deb lub .rpm; AppImage tego nie potrafi.";
 "secretsApprovalCannotConfirmNoPassword" = "Ten komputer nie może potwierdzić, że to ty, więc nie oferuje przycisku „Zezwól”, a żaden telefon, Mac ani komputer z Windows nie zatwierdza użyć sekretów. Twoje konto Windows nie ma hasła: ustaw je w Ustawieniach systemu Windows, w sekcji Konta, Opcje logowania.";
@@ -7938,8 +7935,6 @@
 "settingsWebSearchUseResult" = "Znalezione strony, dla członka załogi, który o nie prosił";
 "settingsWebsiteSignInsAutomaticFailed" = "%1$@: nie udało się teraz zmienić tego uprawnienia.";
 "settingsWebsiteSignInsEmpty" = "Jeszcze żadnych. Strona jest dodawana, gdy zalogujesz się na niej w przeglądarce zadania i oddasz sterowanie.";
-"settingsWebsiteSignInsHeading" = "Logowania na stronach";
-"settingsWebsiteSignInsLead" = "Strony, na których zalogowano się w przeglądarce zadania. Każdy komputer przechowuje własne logowania we własnym profilu przeglądarki. Przy każdej stronie późniejsze zadania używają logowania bez pytania albo pytają cię za każdym razem.";
 "settingsWebsiteSignInsOn" = "Na komputerze %1$@";
 "settingsWebsiteSignInsRemove" = "Usuń";
 "settingsWebsiteSignInsRemoveAll" = "Usuń wszystkie";
@@ -7987,8 +7982,6 @@
 "settleMergingChange" = "Scalanie: %1$@";
 "settleMergingChangeAfterTurn" = "Scalenie (%1$@) nastąpi, gdy członek załogi skończy to, co teraz robi";
 "settleProjectAddressChanged" = "Adres projektu się zmienił. Pokaż nową kartę scalenia.";
-"shareAddNote" = "Dodaj uwagę";
-"shareAddNoteOnWords" = "Dodaj uwagę";
 "shareAddYourName" = "Dodaj swoje imię";
 "shareAuthorNote" = "%1$@ (udostępnia tę kartę)";
 "shareCancel" = "Anuluj";
@@ -8027,7 +8020,6 @@
 "shareNameLabel" = "Twoje imię";
 "shareNamePlaceholder" = "Twoje imię (opcjonalnie)";
 "shareNameUnchecked" = "%1$@ (imię niesprawdzone)";
-"shareNoNotes" = "Nie ma jeszcze uwag. Zaznacz słowa w karcie albo wskaż jej część, aby dodać uwagę.";
 "shareNotSent" = "Nie udało się wysłać. Spróbuj ponownie za minutę.";
 "shareNoteLabel" = "Twoja uwaga";
 "shareNotePlaceholder" = "Twoja uwaga. Widzi ją każdy, kto ma link.";
@@ -8041,7 +8033,6 @@
 "sharePicture" = "Obraz";
 "sharePlaceIn" = "Miejsce w: %1$@";
 "sharePointAt" = "Wskaż";
-"sharePointing" = "Wskazywanie: wybierz część";
 "sharePost" = "Opublikuj";
 "shareQuestionsFull" = "Ta karta nie przyjmuje głosów w kolejnych pytaniach.";
 "shareReasonCopyright" = "Kopiuje czyjąś pracę";

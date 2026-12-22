@@ -216,7 +216,6 @@ panelChangeModelUseWhen
 panelChangeNewOpensCards
 panelChangeSendOpensConversation
 panelChangeTaskKeyNames
-phoneCardsKindEnded
 phoneModelSharedListHeld
 phoneReadAloud
 phoneReadChoices
@@ -263,8 +262,6 @@ refuseOnlyAnOpenCardCanBeSnoozed
 refuseProjectFocusedNow
 refuseTonightIsOfferedUntil8
 refuseUpdatesAreOffInThisBuild
-secretsApprovalAlwaysOn
-secretsApprovalAlwaysProject
 secretsAskStillUnreadableTitle
 secretsAskUnreadableHow
 secretsAskUnreadableTitle
@@ -604,12 +601,6 @@ settingsUseWhenWhyTitle
 settingsUseWhenWhyToolSilent
 settingsUseWhenWhyToolUnlisted
 settingsUseWhenWhyToolUnset
-settingsWebsiteSignInsHeading
-settingsWebsiteSignInsLead
-shareAddNote
-shareAddNoteOnWords
-shareNoNotes
-sharePointing
 shellPanelSearchGroup
 shellPanelSearchLabel
 shellTaskSearchGroup

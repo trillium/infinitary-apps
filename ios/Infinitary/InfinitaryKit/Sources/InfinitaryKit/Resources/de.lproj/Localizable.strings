@@ -3553,7 +3553,6 @@
 "phoneCardsChoosePhotos" = "Fotos auswählen";
 "phoneCardsChosen" = "Gewählt";
 "phoneCardsDoThisOn" = "Erledige das auf %1$@.";
-"phoneCardsKindEnded" = "Beendet";
 "phoneCardsPagerPast" = "Frühere Karte";
 "phoneCardsPagerPosition" = "%1$@ von %2$@";
 "phoneCardsPhotoNotAdded" = "Dieses Foto konnte nicht hinzugefügt werden. Wähl ein anderes.";
@@ -4799,8 +4798,6 @@
 "secretsApprovalAllowed" = "Erlaubt. Die Geheimnisse dieses Laufs sind jetzt „Immer erlaubt“.";
 "secretsApprovalAlways" = "Jedes Programm, jede Aufgabe, jeder deiner Computer, bis du es in den Einstellungen ausschaltest";
 "secretsApprovalAlwaysCap" = "„Immer erlauben“ passt zu einem Schlüssel mit Ausgabenlimit.";
-"secretsApprovalAlwaysOn" = "Genau dieser Lauf auf %1$@, aus jeder Aufgabe, bis du ihn in den Einstellungen entfernst";
-"secretsApprovalAlwaysProject" = "Genau dieser Lauf in diesem Projekt, auf jedem deiner Computer, aus jeder Aufgabe, bis du ihn in den Einstellungen entfernst";
 "secretsApprovalAskedApp" = "Von Infinitary selbst erbeten, nicht von einer Aufgabe.";
 "secretsApprovalCannotConfirm" = "Dieser Computer kann nicht bestätigen, dass du es bist, darum bietet er kein Erlauben an, und kein Telefon, Mac oder Windows-PC gibt Geheimnisse frei. Unter Linux installiert das .deb- oder .rpm-Paket diese Bestätigung; ein AppImage kann das nicht.";
 "secretsApprovalCannotConfirmNoPassword" = "Dieser Computer kann nicht bestätigen, dass du es bist, darum bietet er kein Erlauben an, und kein Telefon, Mac oder Windows-PC gibt Geheimnisse frei. Dein Windows-Konto hat kein Passwort: Lege eines unter Windows-Einstellungen, Konten, Anmeldeoptionen fest.";
@@ -7938,8 +7935,6 @@
 "settingsWebSearchUseResult" = "Die gefundenen Seiten, für das Crewmitglied, das gefragt hat";
 "settingsWebsiteSignInsAutomaticFailed" = "%1$@ konnte diese Berechtigung gerade nicht ändern.";
 "settingsWebsiteSignInsEmpty" = "Noch keine. Eine Website kommt hinzu, wenn du dich im Browser einer Aufgabe bei ihr anmeldest und die Kontrolle zurückgibst.";
-"settingsWebsiteSignInsHeading" = "Website-Anmeldungen";
-"settingsWebsiteSignInsLead" = "Websites, bei denen du dich im Browser einer Aufgabe angemeldet hast. Jeder Computer behält seine eigenen in seinem eigenen Browserprofil. Für jede Website nutzen spätere Aufgaben sie ohne Nachfrage oder fragen dich jedes Mal.";
 "settingsWebsiteSignInsOn" = "Auf %1$@";
 "settingsWebsiteSignInsRemove" = "Entfernen";
 "settingsWebsiteSignInsRemoveAll" = "Alle entfernen";
@@ -7987,8 +7982,6 @@
 "settleMergingChange" = "%1$@ wird zusammengeführt";
 "settleMergingChangeAfterTurn" = "%1$@ wird zusammengeführt, sobald sein Crewmitglied mit seiner aktuellen Arbeit fertig ist";
 "settleProjectAddressChanged" = "Die Projektadresse hat sich geändert. Zeige eine neue Merge-Karte an.";
-"shareAddNote" = "Notiz hinzufügen";
-"shareAddNoteOnWords" = "Notiz hinzufügen";
 "shareAddYourName" = "Deinen Namen hinzufügen";
 "shareAuthorNote" = "%1$@ (hat diese Karte geteilt)";
 "shareCancel" = "Abbrechen";
@@ -8027,7 +8020,6 @@
 "shareNameLabel" = "Dein Name";
 "shareNamePlaceholder" = "Dein Name (optional)";
 "shareNameUnchecked" = "%1$@ (Name nicht geprüft)";
-"shareNoNotes" = "Noch keine Notizen. Markiere Wörter in der Karte oder zeig auf einen Teil, um eine zu hinterlassen.";
 "shareNotSent" = "Das hat nicht geklappt. Versuch es in einer Minute noch einmal.";
 "shareNoteLabel" = "Deine Notiz";
 "shareNotePlaceholder" = "Deine Notiz. Alle mit dem Link sehen sie.";
@@ -8041,7 +8033,6 @@
 "sharePicture" = "Bild";
 "sharePlaceIn" = "Eine Stelle in: %1$@";
 "sharePointAt" = "Zeigen auf";
-"sharePointing" = "Zeigen: Wähl einen Teil";
 "sharePost" = "Senden";
 "shareQuestionsFull" = "Diese Karte nimmt zu weiteren Fragen keine Stimmen an.";
 "shareReasonCopyright" = "Sie kopiert die Arbeit anderer";

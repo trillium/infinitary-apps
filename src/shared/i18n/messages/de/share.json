@@ -1,6 +1,4 @@
 {
-  "shareAddNote": "Notiz hinzufügen",
-  "shareAddNoteOnWords": "Notiz hinzufügen",
   "shareAddYourName": "Deinen Namen hinzufügen",
   "shareAuthorNote": "{name} (hat diese Karte geteilt)",
   "shareCancel": "Abbrechen",
@@ -39,7 +37,6 @@
   "shareNameLabel": "Dein Name",
   "shareNamePlaceholder": "Dein Name (optional)",
   "shareNameUnchecked": "{name} (Name nicht geprüft)",
-  "shareNoNotes": "Noch keine Notizen. Markiere Wörter in der Karte oder zeig auf einen Teil, um eine zu hinterlassen.",
   "shareNotSent": "Das hat nicht geklappt. Versuch es in einer Minute noch einmal.",
   "shareNoteLabel": "Deine Notiz",
   "shareNotePlaceholder": "Deine Notiz. Alle mit dem Link sehen sie.",
@@ -63,7 +60,6 @@
   "sharePicture": "Bild",
   "sharePlaceIn": "Eine Stelle in: {excerpt}",
   "sharePointAt": "Zeigen auf",
-  "sharePointing": "Zeigen: Wähl einen Teil",
   "sharePost": "Senden",
   "shareQuestionsFull": "Diese Karte nimmt zu weiteren Fragen keine Stimmen an.",
   "shareReasonCopyright": "Sie kopiert die Arbeit anderer",

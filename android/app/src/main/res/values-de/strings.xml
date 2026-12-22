@@ -4088,7 +4088,6 @@
     <string name="phoneCardsChoosePhotos">Fotos auswählen</string>
     <string name="phoneCardsChosen">Gewählt</string>
     <string name="phoneCardsDoThisOn">Erledige das auf %1$s.</string>
-    <string name="phoneCardsKindEnded">Beendet</string>
     <string name="phoneCardsPagerPast">Frühere Karte</string>
     <string name="phoneCardsPagerPosition">%1$s von %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Dieses Foto konnte nicht hinzugefügt werden. Wähl ein anderes.</string>
@@ -5606,8 +5605,6 @@
     <string name="secretsApprovalAllowed">Erlaubt. Die Geheimnisse dieses Laufs sind jetzt „Immer erlaubt“.</string>
     <string name="secretsApprovalAlways">Jedes Programm, jede Aufgabe, jeder deiner Computer, bis du es in den Einstellungen ausschaltest</string>
     <string name="secretsApprovalAlwaysCap">„Immer erlauben“ passt zu einem Schlüssel mit Ausgabenlimit.</string>
-    <string name="secretsApprovalAlwaysOn">Genau dieser Lauf auf %1$s, aus jeder Aufgabe, bis du ihn in den Einstellungen entfernst</string>
-    <string name="secretsApprovalAlwaysProject">Genau dieser Lauf in diesem Projekt, auf jedem deiner Computer, aus jeder Aufgabe, bis du ihn in den Einstellungen entfernst</string>
     <string name="secretsApprovalAskedApp">Von Infinitary selbst erbeten, nicht von einer Aufgabe.</string>
     <string name="secretsApprovalCannotConfirm">Dieser Computer kann nicht bestätigen, dass du es bist, darum bietet er kein Erlauben an, und kein Telefon, Mac oder Windows-PC gibt Geheimnisse frei. Unter Linux installiert das .deb- oder .rpm-Paket diese Bestätigung; ein AppImage kann das nicht.</string>
     <string name="secretsApprovalCannotConfirmNoPassword">Dieser Computer kann nicht bestätigen, dass du es bist, darum bietet er kein Erlauben an, und kein Telefon, Mac oder Windows-PC gibt Geheimnisse frei. Dein Windows-Konto hat kein Passwort: Lege eines unter Windows-Einstellungen, Konten, Anmeldeoptionen fest.</string>
@@ -9049,8 +9046,6 @@
     <string name="settingsWebSearchUseResult">Die gefundenen Seiten, für das Crewmitglied, das gefragt hat</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s konnte diese Berechtigung gerade nicht ändern.</string>
     <string name="settingsWebsiteSignInsEmpty">Noch keine. Eine Website kommt hinzu, wenn du dich im Browser einer Aufgabe bei ihr anmeldest und die Kontrolle zurückgibst.</string>
-    <string name="settingsWebsiteSignInsHeading">Website-Anmeldungen</string>
-    <string name="settingsWebsiteSignInsLead">Websites, bei denen du dich im Browser einer Aufgabe angemeldet hast. Jeder Computer behält seine eigenen in seinem eigenen Browserprofil. Für jede Website nutzen spätere Aufgaben sie ohne Nachfrage oder fragen dich jedes Mal.</string>
     <string name="settingsWebsiteSignInsOn">Auf %1$s</string>
     <string name="settingsWebsiteSignInsRemove">Entfernen</string>
     <string name="settingsWebsiteSignInsRemoveAll">Alle entfernen</string>
@@ -9098,8 +9093,6 @@
     <string name="settleMergingChange">%1$s wird zusammengeführt</string>
     <string name="settleMergingChangeAfterTurn">%1$s wird zusammengeführt, sobald sein Crewmitglied mit seiner aktuellen Arbeit fertig ist</string>
     <string name="settleProjectAddressChanged">Die Projektadresse hat sich geändert. Zeige eine neue Merge-Karte an.</string>
-    <string name="shareAddNote">Notiz hinzufügen</string>
-    <string name="shareAddNoteOnWords">Notiz hinzufügen</string>
     <string name="shareAddYourName">Deinen Namen hinzufügen</string>
     <string name="shareAuthorNote">%1$s (hat diese Karte geteilt)</string>
     <string name="shareCancel">Abbrechen</string>
@@ -9138,7 +9131,6 @@
     <string name="shareNameLabel">Dein Name</string>
     <string name="shareNamePlaceholder">Dein Name (optional)</string>
     <string name="shareNameUnchecked">%1$s (Name nicht geprüft)</string>
-    <string name="shareNoNotes">Noch keine Notizen. Markiere Wörter in der Karte oder zeig auf einen Teil, um eine zu hinterlassen.</string>
     <string name="shareNotSent">Das hat nicht geklappt. Versuch es in einer Minute noch einmal.</string>
     <string name="shareNoteLabel">Deine Notiz</string>
     <string name="shareNotePlaceholder">Deine Notiz. Alle mit dem Link sehen sie.</string>
@@ -9160,7 +9152,6 @@
     <string name="sharePicture">Bild</string>
     <string name="sharePlaceIn">Eine Stelle in: %1$s</string>
     <string name="sharePointAt">Zeigen auf</string>
-    <string name="sharePointing">Zeigen: Wähl einen Teil</string>
     <string name="sharePost">Senden</string>
     <string name="shareQuestionsFull">Diese Karte nimmt zu weiteren Fragen keine Stimmen an.</string>
     <string name="shareReasonCopyright">Sie kopiert die Arbeit anderer</string>

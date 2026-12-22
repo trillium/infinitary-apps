@@ -3685,7 +3685,6 @@ phoneCardsChooseFallback
 phoneCardsChoosePhotos		
 phoneCardsChosen		
 phoneCardsDoThisOn	computer	
-phoneCardsKindEnded		
 phoneCardsPagerPast		
 phoneCardsPagerPosition	position,total	
 phoneCardsPhotoNotAdded		
@@ -4999,8 +4998,6 @@ secretsAllowTask
 secretsApprovalAllowed		
 secretsApprovalAlways		
 secretsApprovalAlwaysCap		
-secretsApprovalAlwaysOn	computer	
-secretsApprovalAlwaysProject		
 secretsApprovalAskedApp		
 secretsApprovalCannotConfirm		
 secretsApprovalCannotConfirmNoPassword		
@@ -8214,8 +8211,6 @@ settingsWebSearchUseReason	service
 settingsWebSearchUseResult		
 settingsWebsiteSignInsAutomaticFailed	place	
 settingsWebsiteSignInsEmpty		
-settingsWebsiteSignInsHeading		
-settingsWebsiteSignInsLead		
 settingsWebsiteSignInsOn	computer	
 settingsWebsiteSignInsRemove		
 settingsWebsiteSignInsRemoveAll		
@@ -8263,8 +8258,6 @@ settleMergingAfterTurn
 settleMergingChange	change	
 settleMergingChangeAfterTurn	change	
 settleProjectAddressChanged		
-shareAddNote		
-shareAddNoteOnWords		
 shareAddYourName		
 shareAuthorNote	name	
 shareCancel		
@@ -8303,7 +8296,6 @@ shareMadeWith
 shareNameLabel		
 shareNamePlaceholder		
 shareNameUnchecked	name	
-shareNoNotes		
 shareNotSent		
 shareNoteLabel		
 shareNotePlaceholder		
@@ -8319,7 +8311,6 @@ sharePausedSaid
 sharePicture		
 sharePlaceIn	excerpt	
 sharePointAt		
-sharePointing		
 sharePost		
 shareQuestionsFull		
 shareReasonCopyright		

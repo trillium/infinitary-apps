@@ -3307,8 +3307,6 @@
   "settingsWebSearchUseResult": "The pages found, for the crewmate that asked",
   "settingsWebsiteSignInsAutomaticFailed": "{place} could not change that permission right now.",
   "settingsWebsiteSignInsEmpty": "None yet. A site is added when you sign in to it in a task's browser and return control.",
-  "settingsWebsiteSignInsHeading": "Website sign-ins",
-  "settingsWebsiteSignInsLead": "Sites you signed in to in a task's browser. Each computer keeps its own in its own browser profile. For each site, later tasks use it without asking or ask you each time.",
   "settingsWebsiteSignInsOn": "On {computer}",
   "settingsWebsiteSignInsRemove": "Remove",
   "settingsWebsiteSignInsRemoveAll": "Remove all",

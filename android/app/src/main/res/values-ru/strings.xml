@@ -4352,7 +4352,6 @@
     <string name="phoneCardsChoosePhotos">Выбрать фото</string>
     <string name="phoneCardsChosen">Выбрано</string>
     <string name="phoneCardsDoThisOn">Сделайте это на компьютере %1$s.</string>
-    <string name="phoneCardsKindEnded">Завершена</string>
     <string name="phoneCardsPagerPast">Прошлая карточка</string>
     <string name="phoneCardsPagerPosition">%1$s из %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Не удалось добавить это фото. Выберите другое.</string>
@@ -6006,8 +6005,6 @@
     <string name="secretsApprovalAllowed">Разрешено. Секретам этого запуска задано «Всегда разрешено».</string>
     <string name="secretsApprovalAlways">Любая программа, любая задача, любой из ваших компьютеров, пока вы не отключите это в Настройках</string>
     <string name="secretsApprovalAlwaysCap">«Разрешать всегда» подходит для ключа с лимитом расходов.</string>
-    <string name="secretsApprovalAlwaysOn">Именно этот запуск на компьютере %1$s из любой задачи, пока вы не удалите разрешение в Настройках</string>
-    <string name="secretsApprovalAlwaysProject">Именно этот запуск в этом проекте, на любом из ваших компьютеров, из любой задачи, пока вы не удалите разрешение в Настройках</string>
     <string name="secretsApprovalAskedApp">Запрос от самого Infinitary, а не от задачи.</string>
     <string name="secretsApprovalCannotConfirm">Этот компьютер не может подтвердить, что это вы, поэтому кнопки «Разрешить» здесь нет, и ни один телефон, Mac или ПК с Windows не одобряет использование секретов. В Linux такое подтверждение устанавливает пакет .deb или .rpm; AppImage этого не умеет.</string>
     <string name="secretsApprovalCannotConfirmNoPassword">Этот компьютер не может подтвердить, что это вы, поэтому кнопки «Разрешить» здесь нет, и ни один телефон, Mac или ПК с Windows не одобряет использование секретов. У вашей учётной записи Windows нет пароля: задайте его в разделе Параметры Windows → Учётные записи → Варианты входа.</string>
@@ -9599,8 +9596,6 @@
     <string name="settingsWebSearchUseResult">Найденные страницы, для члена экипажа, который спросил</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s сейчас не может изменить это разрешение.</string>
     <string name="settingsWebsiteSignInsEmpty">Пока нет. Сайт появится здесь, когда вы войдёте на него в браузере задачи и вернёте управление.</string>
-    <string name="settingsWebsiteSignInsHeading">Входы на сайты</string>
-    <string name="settingsWebsiteSignInsLead">Сайты, на которые вы вошли в браузере задачи. Каждый компьютер хранит свои входы в собственном профиле браузера. Для каждого сайта следующие задачи либо используют вход, не спрашивая, либо каждый раз спрашивают вас.</string>
     <string name="settingsWebsiteSignInsOn">На компьютере %1$s</string>
     <string name="settingsWebsiteSignInsRemove">Удалить</string>
     <string name="settingsWebsiteSignInsRemoveAll">Удалить все</string>
@@ -9648,8 +9643,6 @@
     <string name="settleMergingChange">Идёт слияние %1$s</string>
     <string name="settleMergingChangeAfterTurn">Слияние %1$s выполнится, когда член экипажа закончит текущую работу</string>
     <string name="settleProjectAddressChanged">Адрес проекта изменился. Покажите новую карточку слияния.</string>
-    <string name="shareAddNote">Добавить пометку</string>
-    <string name="shareAddNoteOnWords">Добавить пометку</string>
     <string name="shareAddYourName">Добавить своё имя</string>
     <string name="shareAuthorNote">%1$s (поделился этой карточкой)</string>
     <string name="shareCancel">Отменить</string>
@@ -9688,7 +9681,6 @@
     <string name="shareNameLabel">Ваше имя</string>
     <string name="shareNamePlaceholder">Ваше имя (необязательно)</string>
     <string name="shareNameUnchecked">%1$s (имя не проверено)</string>
-    <string name="shareNoNotes">Пометок пока нет. Выделите слова в карточке или укажите на её часть, чтобы оставить пометку.</string>
     <string name="shareNotSent">Не получилось отправить. Повторите попытку через минуту.</string>
     <string name="shareNoteLabel">Ваша пометка</string>
     <string name="shareNotePlaceholder">Ваша пометка. Её увидят все, у кого есть ссылка.</string>
@@ -9714,7 +9706,6 @@
     <string name="sharePicture">Изображение</string>
     <string name="sharePlaceIn">Место в: %1$s</string>
     <string name="sharePointAt">Указать</string>
-    <string name="sharePointing">Указание: выберите часть</string>
     <string name="sharePost">Опубликовать</string>
     <string name="shareQuestionsFull">Эта карточка не принимает голоса по новым вопросам.</string>
     <string name="shareReasonCopyright">Копирует чужую работу</string>

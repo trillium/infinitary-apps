@@ -3353,8 +3353,6 @@
   "settingsWebSearchUseResult": "As páginas encontradas, para o tripulante que pediu",
   "settingsWebsiteSignInsAutomaticFailed": "{place} não conseguiu alterar essa permissão agora.",
   "settingsWebsiteSignInsEmpty": "Nenhum ainda. Um site é adicionado quando você faz login nele no navegador de uma tarefa e devolve o controle.",
-  "settingsWebsiteSignInsHeading": "Logins em sites",
-  "settingsWebsiteSignInsLead": "Sites em que você fez login no navegador de uma tarefa. Cada computador guarda os seus no próprio perfil de navegador. Para cada site, as próximas tarefas o usam sem perguntar ou perguntam a você toda vez.",
   "settingsWebsiteSignInsOn": "Em {computer}",
   "settingsWebsiteSignInsRemove": "Remover",
   "settingsWebsiteSignInsRemoveAll": "Remover tudo",

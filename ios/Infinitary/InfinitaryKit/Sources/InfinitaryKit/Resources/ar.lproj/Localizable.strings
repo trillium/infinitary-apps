@@ -3553,7 +3553,6 @@
 "phoneCardsChoosePhotos" = "اختيار صور";
 "phoneCardsChosen" = "مُختار";
 "phoneCardsDoThisOn" = "نفّذ هذا على %1$@.";
-"phoneCardsKindEnded" = "انتهت";
 "phoneCardsPagerPast" = "بطاقة سابقة";
 "phoneCardsPagerPosition" = "%1$@ من %2$@";
 "phoneCardsPhotoNotAdded" = "تعذّرت إضافة هذه الصورة. اختر صورة أخرى.";
@@ -4799,8 +4798,6 @@
 "secretsApprovalAllowed" = "تم السماح. صارت أسرار هذا التشغيل الآن «مسموح دائمًا».";
 "secretsApprovalAlways" = "أي برنامج، وأي مهمة، وأي حاسوب من حواسيبك، حتى توقفه من الإعدادات";
 "secretsApprovalAlwaysCap" = "يناسب «السماح دائمًا» مفتاحًا له حد للإنفاق.";
-"secretsApprovalAlwaysOn" = "هذا التشغيل نفسه على %1$@، من أي مهمة، حتى تزيله من الإعدادات";
-"secretsApprovalAlwaysProject" = "هذا التشغيل نفسه في هذا المشروع، على أي من حواسيبك، من أي مهمة، حتى تزيله من الإعدادات";
 "secretsApprovalAskedApp" = "طلبه Infinitary نفسه، لا مهمة.";
 "secretsApprovalCannotConfirm" = "لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا لا يعرض السماح، ولا يوجد هاتف أو Mac أو حاسوب Windows يوافق على استخدام الأسرار. على Linux، تثبّت حزمة ‎.deb أو ‎.rpm هذا التأكيد، ولا تستطيع AppImage ذلك.";
 "secretsApprovalCannotConfirmNoPassword" = "لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا لا يعرض السماح، ولا يوجد هاتف أو Mac أو حاسوب Windows يوافق على استخدام الأسرار. ليس لحسابك في Windows كلمة مرور: عيّن واحدة من إعدادات Windows، الحسابات، خيارات تسجيل الدخول.";
@@ -7938,8 +7935,6 @@
 "settingsWebSearchUseResult" = "الصفحات التي وُجدت، لفرد الطاقم الذي سأل";
 "settingsWebsiteSignInsAutomaticFailed" = "تعذّر على %1$@ تغيير هذا الإذن الآن.";
 "settingsWebsiteSignInsEmpty" = "لا شيء بعد. يُضاف موقع حين تسجّل الدخول إليه في متصفح مهمة وتعيد التحكم.";
-"settingsWebsiteSignInsHeading" = "تسجيلات الدخول إلى المواقع";
-"settingsWebsiteSignInsLead" = "المواقع التي سجّلت الدخول إليها في متصفح مهمة. يحتفظ كل حاسوب بمواقعه في ملف المتصفح الخاص به. لكل موقع، تستخدمه المهام اللاحقة دون أن تسألك، أو تسألك في كل مرة.";
 "settingsWebsiteSignInsOn" = "على %1$@";
 "settingsWebsiteSignInsRemove" = "إزالة";
 "settingsWebsiteSignInsRemoveAll" = "إزالة الكل";
@@ -7987,8 +7982,6 @@
 "settleMergingChange" = "جارٍ دمج %1$@";
 "settleMergingChangeAfterTurn" = "سيُدمج %1$@ بعد أن ينهي فرد الطاقم ما يفعله";
 "settleProjectAddressChanged" = "تغيّر عنوان المشروع. اعرض بطاقة دمج جديدة.";
-"shareAddNote" = "إضافة ملاحظة";
-"shareAddNoteOnWords" = "إضافة ملاحظة";
 "shareAddYourName" = "إضافة اسمك";
 "shareAuthorNote" = "%1$@ (شارك هذه البطاقة)";
 "shareCancel" = "إلغاء";
@@ -8027,7 +8020,6 @@
 "shareNameLabel" = "اسمك";
 "shareNamePlaceholder" = "اسمك (اختياري)";
 "shareNameUnchecked" = "%1$@ (لم يُتحقق من الاسم)";
-"shareNoNotes" = "لا ملاحظات بعد. حدد كلمات في البطاقة أو أشر إلى جزء منها لترك ملاحظة.";
 "shareNotSent" = "لم يُرسَل ذلك. أعد المحاولة بعد دقيقة.";
 "shareNoteLabel" = "ملاحظتك";
 "shareNotePlaceholder" = "ملاحظتك. يراها كل من لديه الرابط.";
@@ -8041,7 +8033,6 @@
 "sharePicture" = "صورة";
 "sharePlaceIn" = "موضع في: %1$@";
 "sharePointAt" = "الإشارة إلى";
-"sharePointing" = "الإشارة: اختر جزءًا";
 "sharePost" = "نشر";
 "shareQuestionsFull" = "لا تقبل هذه البطاقة أصواتًا على أسئلة أخرى.";
 "shareReasonCopyright" = "تنسخ عمل شخص آخر";

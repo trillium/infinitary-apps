@@ -3219,8 +3219,6 @@
   "settingsWebSearchUseResult": "찾은 페이지, 요청한 선원에게",
   "settingsWebsiteSignInsAutomaticFailed": "{place}에서 지금 그 권한을 바꿀 수 없었어요.",
   "settingsWebsiteSignInsEmpty": "아직 없어요. 작업의 브라우저에서 사이트에 로그인하고 제어를 돌려주면 추가돼요.",
-  "settingsWebsiteSignInsHeading": "웹사이트 로그인",
-  "settingsWebsiteSignInsLead": "작업의 브라우저에서 로그인한 사이트예요. 컴퓨터마다 자체 브라우저 프로필에 따로 보관해요. 사이트마다 이후 작업이 묻지 않고 사용할지, 매번 물어볼지 정하세요.",
   "settingsWebsiteSignInsOn": "{computer}",
   "settingsWebsiteSignInsRemove": "제거",
   "settingsWebsiteSignInsRemoveAll": "모두 제거",

@@ -3553,7 +3553,6 @@
 "phoneCardsChoosePhotos" = "Chọn ảnh";
 "phoneCardsChosen" = "Đã chọn";
 "phoneCardsDoThisOn" = "Thực hiện việc này trên %1$@.";
-"phoneCardsKindEnded" = "Đã kết thúc";
 "phoneCardsPagerPast" = "Thẻ trước đây";
 "phoneCardsPagerPosition" = "%1$@ / %2$@";
 "phoneCardsPhotoNotAdded" = "Không thể thêm ảnh này. Hãy chọn ảnh khác.";
@@ -4799,8 +4798,6 @@
 "secretsApprovalAllowed" = "Đã cho phép. Các bí mật của lần chạy này giờ là “Luôn cho phép”.";
 "secretsApprovalAlways" = "Mọi chương trình, mọi tác vụ, mọi máy tính của bạn, cho đến khi bạn tắt nó trong Cài đặt";
 "secretsApprovalAlwaysCap" = "“Luôn cho phép” hợp với khóa có hạn mức chi tiêu.";
-"secretsApprovalAlwaysOn" = "Lần chạy chính xác này trên %1$@, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt";
-"secretsApprovalAlwaysProject" = "Lần chạy chính xác này trong dự án này, trên bất kỳ máy tính nào của bạn, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt";
 "secretsApprovalAskedApp" = "Do chính Infinitary yêu cầu, không phải từ một tác vụ.";
 "secretsApprovalCannotConfirm" = "Máy tính này không thể xác nhận đó là bạn nên không hiện nút Cho phép, và cũng không có điện thoại, máy Mac hay máy tính Windows nào duyệt việc dùng bí mật. Trên Linux, gói .deb hoặc .rpm sẽ cài đặt phần xác nhận này; tệp AppImage thì không thể.";
 "secretsApprovalCannotConfirmNoPassword" = "Máy tính này không thể xác nhận đó là bạn nên không hiện nút Cho phép, và cũng không có điện thoại, máy Mac hay máy tính Windows nào duyệt việc dùng bí mật. Tài khoản Windows của bạn không có mật khẩu: hãy đặt mật khẩu trong Cài đặt Windows, Tài khoản, Tùy chọn đăng nhập.";
@@ -7938,8 +7935,6 @@
 "settingsWebSearchUseResult" = "Các trang tìm được, cho thủy thủ đã hỏi";
 "settingsWebsiteSignInsAutomaticFailed" = "%1$@ hiện không thể thay đổi quyền đó.";
 "settingsWebsiteSignInsEmpty" = "Chưa có trang nào. Một trang sẽ được thêm khi bạn đăng nhập vào trang đó trong trình duyệt của tác vụ rồi trả lại quyền điều khiển.";
-"settingsWebsiteSignInsHeading" = "Đăng nhập trang web";
-"settingsWebsiteSignInsLead" = "Các trang bạn đã đăng nhập trong trình duyệt của tác vụ. Mỗi máy tính lưu riêng trong hồ sơ trình duyệt của mình. Với từng trang, các tác vụ sau có thể dùng mà không hỏi hoặc hỏi bạn mỗi lần.";
 "settingsWebsiteSignInsOn" = "Trên %1$@";
 "settingsWebsiteSignInsRemove" = "Gỡ bỏ";
 "settingsWebsiteSignInsRemoveAll" = "Gỡ bỏ tất cả";
@@ -7987,8 +7982,6 @@
 "settleMergingChange" = "Đang gộp %1$@";
 "settleMergingChangeAfterTurn" = "Sẽ gộp %1$@ ngay khi thủy thủ hoàn tất việc đang làm";
 "settleProjectAddressChanged" = "Địa chỉ dự án đã thay đổi. Hãy hiển thị một thẻ gộp mới.";
-"shareAddNote" = "Thêm ghi chú";
-"shareAddNoteOnWords" = "Thêm ghi chú";
 "shareAddYourName" = "Thêm tên của bạn";
 "shareAuthorNote" = "%1$@ (người chia sẻ thẻ này)";
 "shareCancel" = "Hủy";
@@ -8027,7 +8020,6 @@
 "shareNameLabel" = "Tên của bạn";
 "shareNamePlaceholder" = "Tên của bạn (không bắt buộc)";
 "shareNameUnchecked" = "%1$@ (tên chưa được kiểm tra)";
-"shareNoNotes" = "Chưa có ghi chú. Chọn chữ trong thẻ hoặc chỉ vào một phần để để lại ghi chú.";
 "shareNotSent" = "Chưa gửi được. Hãy thử lại sau một phút.";
 "shareNoteLabel" = "Ghi chú của bạn";
 "shareNotePlaceholder" = "Ghi chú của bạn. Mọi người có liên kết đều thấy.";
@@ -8041,7 +8033,6 @@
 "sharePicture" = "Ảnh";
 "sharePlaceIn" = "Một vị trí trong: %1$@";
 "sharePointAt" = "Chỉ vào";
-"sharePointing" = "Đang chỉ: chọn một phần";
 "sharePost" = "Đăng";
 "shareQuestionsFull" = "Thẻ này không nhận phiếu cho thêm câu hỏi nào.";
 "shareReasonCopyright" = "Sao chép tác phẩm của người khác";

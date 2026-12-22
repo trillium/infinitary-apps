@@ -4220,7 +4220,6 @@
     <string name="phoneCardsChoosePhotos">Choisir des photos</string>
     <string name="phoneCardsChosen">Choisi</string>
     <string name="phoneCardsDoThisOn">Faites-le sur %1$s.</string>
-    <string name="phoneCardsKindEnded">Terminée</string>
     <string name="phoneCardsPagerPast">Carte passée</string>
     <string name="phoneCardsPagerPosition">%1$s sur %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Impossible d’ajouter cette photo. Choisissez-en une autre.</string>
@@ -5806,8 +5805,6 @@
     <string name="secretsApprovalAllowed">Autorisé. Les secrets de cette exécution sont désormais réglés sur « Toujours autorisée ».</string>
     <string name="secretsApprovalAlways">N’importe quel programme, n’importe quelle tâche, n’importe lequel de vos ordinateurs, jusqu’à ce que vous le désactiviez dans les Réglages</string>
     <string name="secretsApprovalAlwaysCap">« Toujours autoriser » convient à une clé avec un plafond de dépenses.</string>
-    <string name="secretsApprovalAlwaysOn">Cette exécution exacte sur %1$s, depuis n’importe quelle tâche, jusqu’à ce que vous la retiriez dans les Réglages</string>
-    <string name="secretsApprovalAlwaysProject">Cette exécution exacte dans ce projet, sur n’importe lequel de vos ordinateurs, depuis n’importe quelle tâche, jusqu’à ce que vous la retiriez dans les Réglages</string>
     <string name="secretsApprovalAskedApp">Demandé par Infinitary lui-même, pas par une tâche.</string>
     <string name="secretsApprovalCannotConfirm">Cet ordinateur ne peut pas confirmer que c’est vous : il ne propose donc aucune autorisation, et aucun téléphone, Mac ni PC Windows n’approuve l’utilisation des secrets. Sous Linux, le paquet .deb ou .rpm installe cette confirmation ; une AppImage ne le peut pas.</string>
     <string name="secretsApprovalCannotConfirmNoPassword">Cet ordinateur ne peut pas confirmer que c’est vous : il ne propose donc aucune autorisation, et aucun téléphone, Mac ni PC Windows n’approuve l’utilisation des secrets. Votre compte Windows n’a pas de mot de passe : définissez-en un dans Paramètres Windows, Comptes, Options de connexion.</string>
@@ -9324,8 +9321,6 @@
     <string name="settingsWebSearchUseResult">Les pages trouvées, pour l’équipier qui a demandé</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s n’a pas pu modifier cette autorisation pour l’instant.</string>
     <string name="settingsWebsiteSignInsEmpty">Aucun pour l’instant. Un site s’ajoute quand vous vous y connectez dans le navigateur d’une tâche et rendez le contrôle.</string>
-    <string name="settingsWebsiteSignInsHeading">Connexions aux sites web</string>
-    <string name="settingsWebsiteSignInsLead">Les sites auxquels vous vous êtes connecté dans le navigateur d’une tâche. Chaque ordinateur garde les siens dans son propre profil de navigateur. Pour chaque site, les tâches suivantes l’utilisent sans demander ou vous demandent à chaque fois.</string>
     <string name="settingsWebsiteSignInsOn">Sur %1$s</string>
     <string name="settingsWebsiteSignInsRemove">Retirer</string>
     <string name="settingsWebsiteSignInsRemoveAll">Tout retirer</string>
@@ -9373,8 +9368,6 @@
     <string name="settleMergingChange">Fusion de %1$s</string>
     <string name="settleMergingChangeAfterTurn">Fusion de %1$s dès que son équipier aura fini ce qu’il fait</string>
     <string name="settleProjectAddressChanged">L’adresse du projet a changé. Affichez une nouvelle carte de fusion.</string>
-    <string name="shareAddNote">Ajouter une note</string>
-    <string name="shareAddNoteOnWords">Ajouter une note</string>
     <string name="shareAddYourName">Ajouter votre nom</string>
     <string name="shareAuthorNote">%1$s (a partagé cette carte)</string>
     <string name="shareCancel">Annuler</string>
@@ -9413,7 +9406,6 @@
     <string name="shareNameLabel">Votre nom</string>
     <string name="shareNamePlaceholder">Votre nom (facultatif)</string>
     <string name="shareNameUnchecked">%1$s (nom non vérifié)</string>
-    <string name="shareNoNotes">Aucune note pour l’instant. Sélectionnez des mots dans la carte ou désignez une partie pour en laisser une.</string>
     <string name="shareNotSent">L’envoi n’a pas abouti. Réessayez dans une minute.</string>
     <string name="shareNoteLabel">Votre note</string>
     <string name="shareNotePlaceholder">Votre note. Toute personne qui a le lien la voit.</string>
@@ -9437,7 +9429,6 @@
     <string name="sharePicture">Image</string>
     <string name="sharePlaceIn">Un endroit dans : %1$s</string>
     <string name="sharePointAt">Désigner</string>
-    <string name="sharePointing">Désignation : choisissez une partie</string>
     <string name="sharePost">Publier</string>
     <string name="shareQuestionsFull">Cette carte n’accepte pas de votes sur d’autres questions.</string>
     <string name="shareReasonCopyright">Elle copie le travail de quelqu’un</string>

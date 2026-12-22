@@ -3353,8 +3353,6 @@
   "settingsWebSearchUseResult": "Les pages trouvées, pour l’équipier qui a demandé",
   "settingsWebsiteSignInsAutomaticFailed": "{place} n’a pas pu modifier cette autorisation pour l’instant.",
   "settingsWebsiteSignInsEmpty": "Aucun pour l’instant. Un site s’ajoute quand vous vous y connectez dans le navigateur d’une tâche et rendez le contrôle.",
-  "settingsWebsiteSignInsHeading": "Connexions aux sites web",
-  "settingsWebsiteSignInsLead": "Les sites auxquels vous vous êtes connecté dans le navigateur d’une tâche. Chaque ordinateur garde les siens dans son propre profil de navigateur. Pour chaque site, les tâches suivantes l’utilisent sans demander ou vous demandent à chaque fois.",
   "settingsWebsiteSignInsOn": "Sur {computer}",
   "settingsWebsiteSignInsRemove": "Retirer",
   "settingsWebsiteSignInsRemoveAll": "Tout retirer",

@@ -3956,7 +3956,6 @@
     <string name="phoneCardsChoosePhotos">选择照片</string>
     <string name="phoneCardsChosen">已选择</string>
     <string name="phoneCardsDoThisOn">请在 %1$s 上操作。</string>
-    <string name="phoneCardsKindEnded">已结束</string>
     <string name="phoneCardsPagerPast">过去的卡片</string>
     <string name="phoneCardsPagerPosition">第 %1$s 张，共 %2$s 张</string>
     <string name="phoneCardsPhotoNotAdded">无法添加这张照片。请换一张。</string>
@@ -5406,8 +5405,6 @@
     <string name="secretsApprovalAllowed">已允许。这次运行的机密现在为“始终允许”。</string>
     <string name="secretsApprovalAlways">任何程序、任何任务、你的任何电脑，直到你在设置中关闭</string>
     <string name="secretsApprovalAlwaysCap">“始终允许”适合设有支出上限的密钥。</string>
-    <string name="secretsApprovalAlwaysOn">%1$s 上完全相同的这次运行，来自任何任务，直到在设置中移除</string>
-    <string name="secretsApprovalAlwaysProject">此项目中完全相同的这次运行，在你的任何一台电脑上，来自任何任务，直到在设置中移除</string>
     <string name="secretsApprovalAskedApp">由 Infinitary 自己提出，而不是某个任务。</string>
     <string name="secretsApprovalCannotConfirm">这台电脑无法确认是你本人，因此不提供允许，也没有手机、Mac 或 Windows 电脑批准机密使用。在 Linux 上，.deb 或 .rpm 安装包会安装这项确认；AppImage 无法安装。</string>
     <string name="secretsApprovalCannotConfirmNoPassword">这台电脑无法确认是你本人，因此不提供允许，也没有手机、Mac 或 Windows 电脑批准机密使用。你的 Windows 帐户没有密码：请在 Windows 设置、帐户、登录选项中设置一个。</string>
@@ -8774,8 +8771,6 @@
     <string name="settingsWebSearchUseResult">找到的网页，交给提问的船员</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s 暂时无法更改这项权限。</string>
     <string name="settingsWebsiteSignInsEmpty">还没有。在任务浏览器中登录一个网站并交还控制权后，它就会出现在这里。</string>
-    <string name="settingsWebsiteSignInsHeading">网站登录</string>
-    <string name="settingsWebsiteSignInsLead">你在任务浏览器中登录过的网站。每台电脑都在自己的浏览器配置文件中保留各自的登录。可以为每个网站选择以后的任务直接使用，还是每次都先问你。</string>
     <string name="settingsWebsiteSignInsOn">%1$s 上</string>
     <string name="settingsWebsiteSignInsRemove">移除</string>
     <string name="settingsWebsiteSignInsRemoveAll">全部移除</string>
@@ -8823,8 +8818,6 @@
     <string name="settleMergingChange">正在合并 %1$s</string>
     <string name="settleMergingChangeAfterTurn">等它的船员做完手头的事，就合并 %1$s</string>
     <string name="settleProjectAddressChanged">项目地址已更改。请显示一张新的合并卡片。</string>
-    <string name="shareAddNote">添加批注</string>
-    <string name="shareAddNoteOnWords">添加批注</string>
     <string name="shareAddYourName">添加你的名字</string>
     <string name="shareAuthorNote">%1$s（分享了这张卡片）</string>
     <string name="shareCancel">取消</string>
@@ -8863,7 +8856,6 @@
     <string name="shareNameLabel">你的名字</string>
     <string name="shareNamePlaceholder">你的名字（可选）</string>
     <string name="shareNameUnchecked">%1$s（名字未经核实）</string>
-    <string name="shareNoNotes">还没有批注。选中卡片中的文字或指向某个部分，即可留下批注。</string>
     <string name="shareNotSent">没有发送成功。请一分钟后再试。</string>
     <string name="shareNoteLabel">你的批注</string>
     <string name="shareNotePlaceholder">你的批注。所有拥有链接的人都能看到。</string>
@@ -8883,7 +8875,6 @@
     <string name="sharePicture">图片</string>
     <string name="sharePlaceIn">所在位置：%1$s</string>
     <string name="sharePointAt">指向</string>
-    <string name="sharePointing">指向中：选择一个部分</string>
     <string name="sharePost">发布</string>
     <string name="shareQuestionsFull">这张卡片不再接受更多问题的投票。</string>
     <string name="shareReasonCopyright">抄袭他人的作品</string>

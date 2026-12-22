@@ -4616,7 +4616,6 @@
     <string name="phoneCardsChoosePhotos">اختيار صور</string>
     <string name="phoneCardsChosen">مُختار</string>
     <string name="phoneCardsDoThisOn">نفّذ هذا على %1$s.</string>
-    <string name="phoneCardsKindEnded">انتهت</string>
     <string name="phoneCardsPagerPast">بطاقة سابقة</string>
     <string name="phoneCardsPagerPosition">%1$s من %2$s</string>
     <string name="phoneCardsPhotoNotAdded">تعذّرت إضافة هذه الصورة. اختر صورة أخرى.</string>
@@ -6406,8 +6405,6 @@
     <string name="secretsApprovalAllowed">تم السماح. صارت أسرار هذا التشغيل الآن «مسموح دائمًا».</string>
     <string name="secretsApprovalAlways">أي برنامج، وأي مهمة، وأي حاسوب من حواسيبك، حتى توقفه من الإعدادات</string>
     <string name="secretsApprovalAlwaysCap">يناسب «السماح دائمًا» مفتاحًا له حد للإنفاق.</string>
-    <string name="secretsApprovalAlwaysOn">هذا التشغيل نفسه على %1$s، من أي مهمة، حتى تزيله من الإعدادات</string>
-    <string name="secretsApprovalAlwaysProject">هذا التشغيل نفسه في هذا المشروع، على أي من حواسيبك، من أي مهمة، حتى تزيله من الإعدادات</string>
     <string name="secretsApprovalAskedApp">طلبه Infinitary نفسه، لا مهمة.</string>
     <string name="secretsApprovalCannotConfirm">لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا لا يعرض السماح، ولا يوجد هاتف أو Mac أو حاسوب Windows يوافق على استخدام الأسرار. على Linux، تثبّت حزمة ‎.deb أو ‎.rpm هذا التأكيد، ولا تستطيع AppImage ذلك.</string>
     <string name="secretsApprovalCannotConfirmNoPassword">لا يستطيع هذا الحاسوب التأكد من أنك أنت، لذا لا يعرض السماح، ولا يوجد هاتف أو Mac أو حاسوب Windows يوافق على استخدام الأسرار. ليس لحسابك في Windows كلمة مرور: عيّن واحدة من إعدادات Windows، الحسابات، خيارات تسجيل الدخول.</string>
@@ -10149,8 +10146,6 @@
     <string name="settingsWebSearchUseResult">الصفحات التي وُجدت، لفرد الطاقم الذي سأل</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">تعذّر على %1$s تغيير هذا الإذن الآن.</string>
     <string name="settingsWebsiteSignInsEmpty">لا شيء بعد. يُضاف موقع حين تسجّل الدخول إليه في متصفح مهمة وتعيد التحكم.</string>
-    <string name="settingsWebsiteSignInsHeading">تسجيلات الدخول إلى المواقع</string>
-    <string name="settingsWebsiteSignInsLead">المواقع التي سجّلت الدخول إليها في متصفح مهمة. يحتفظ كل حاسوب بمواقعه في ملف المتصفح الخاص به. لكل موقع، تستخدمه المهام اللاحقة دون أن تسألك، أو تسألك في كل مرة.</string>
     <string name="settingsWebsiteSignInsOn">على %1$s</string>
     <string name="settingsWebsiteSignInsRemove">إزالة</string>
     <string name="settingsWebsiteSignInsRemoveAll">إزالة الكل</string>
@@ -10198,8 +10193,6 @@
     <string name="settleMergingChange">جارٍ دمج %1$s</string>
     <string name="settleMergingChangeAfterTurn">سيُدمج %1$s بعد أن ينهي فرد الطاقم ما يفعله</string>
     <string name="settleProjectAddressChanged">تغيّر عنوان المشروع. اعرض بطاقة دمج جديدة.</string>
-    <string name="shareAddNote">إضافة ملاحظة</string>
-    <string name="shareAddNoteOnWords">إضافة ملاحظة</string>
     <string name="shareAddYourName">إضافة اسمك</string>
     <string name="shareAuthorNote">%1$s (شارك هذه البطاقة)</string>
     <string name="shareCancel">إلغاء</string>
@@ -10238,7 +10231,6 @@
     <string name="shareNameLabel">اسمك</string>
     <string name="shareNamePlaceholder">اسمك (اختياري)</string>
     <string name="shareNameUnchecked">%1$s (لم يُتحقق من الاسم)</string>
-    <string name="shareNoNotes">لا ملاحظات بعد. حدد كلمات في البطاقة أو أشر إلى جزء منها لترك ملاحظة.</string>
     <string name="shareNotSent">لم يُرسَل ذلك. أعد المحاولة بعد دقيقة.</string>
     <string name="shareNoteLabel">ملاحظتك</string>
     <string name="shareNotePlaceholder">ملاحظتك. يراها كل من لديه الرابط.</string>
@@ -10268,7 +10260,6 @@
     <string name="sharePicture">صورة</string>
     <string name="sharePlaceIn">موضع في: %1$s</string>
     <string name="sharePointAt">الإشارة إلى</string>
-    <string name="sharePointing">الإشارة: اختر جزءًا</string>
     <string name="sharePost">نشر</string>
     <string name="shareQuestionsFull">لا تقبل هذه البطاقة أصواتًا على أسئلة أخرى.</string>
     <string name="shareReasonCopyright">تنسخ عمل شخص آخر</string>

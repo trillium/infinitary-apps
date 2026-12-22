@@ -3545,8 +3545,6 @@
   "settingsWebSearchUseResult": "الصفحات التي وُجدت، لفرد الطاقم الذي سأل",
   "settingsWebsiteSignInsAutomaticFailed": "تعذّر على {place} تغيير هذا الإذن الآن.",
   "settingsWebsiteSignInsEmpty": "لا شيء بعد. يُضاف موقع حين تسجّل الدخول إليه في متصفح مهمة وتعيد التحكم.",
-  "settingsWebsiteSignInsHeading": "تسجيلات الدخول إلى المواقع",
-  "settingsWebsiteSignInsLead": "المواقع التي سجّلت الدخول إليها في متصفح مهمة. يحتفظ كل حاسوب بمواقعه في ملف المتصفح الخاص به. لكل موقع، تستخدمه المهام اللاحقة دون أن تسألك، أو تسألك في كل مرة.",
   "settingsWebsiteSignInsOn": "على {computer}",
   "settingsWebsiteSignInsRemove": "إزالة",
   "settingsWebsiteSignInsRemoveAll": "إزالة الكل",

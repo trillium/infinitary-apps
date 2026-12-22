@@ -3553,7 +3553,6 @@
 "phoneCardsChoosePhotos" = "사진 선택";
 "phoneCardsChosen" = "선택됨";
 "phoneCardsDoThisOn" = "%1$@에서 하세요.";
-"phoneCardsKindEnded" = "끝남";
 "phoneCardsPagerPast" = "지난 카드";
 "phoneCardsPagerPosition" = "%1$@/%2$@";
 "phoneCardsPhotoNotAdded" = "이 사진을 추가할 수 없어요. 다른 사진을 고르세요.";
@@ -4799,8 +4798,6 @@
 "secretsApprovalAllowed" = "허용했어요. 이 실행의 비밀 정보가 이제 “항상 허용”이에요.";
 "secretsApprovalAlways" = "어떤 프로그램이든, 어느 작업이든, 내 어느 컴퓨터든, 설정에서 끌 때까지";
 "secretsApprovalAlwaysCap" = "“항상 허용”은 지출 한도가 있는 키에 알맞아요.";
-"secretsApprovalAlwaysOn" = "%1$@에서의 이 실행 그대로, 어느 작업에서든, 설정에서 제거할 때까지";
-"secretsApprovalAlwaysProject" = "이 프로젝트에서의 이 실행 그대로, 내 어느 컴퓨터에서든, 어느 작업에서든, 설정에서 제거할 때까지";
 "secretsApprovalAskedApp" = "작업이 아니라 Infinitary가 직접 요청했어요.";
 "secretsApprovalCannotConfirm" = "이 컴퓨터는 본인인지 확인할 수 없어서 허용을 제공하지 않고, 비밀 정보 사용을 승인하는 휴대폰, Mac 또는 Windows PC도 없어요. Linux에서는 .deb 또는 .rpm 패키지가 이 확인을 설치해요. AppImage는 설치할 수 없어요.";
 "secretsApprovalCannotConfirmNoPassword" = "이 컴퓨터는 본인인지 확인할 수 없어서 허용을 제공하지 않고, 비밀 정보 사용을 승인하는 휴대폰, Mac 또는 Windows PC도 없어요. Windows 계정에 비밀번호가 없어요. Windows 설정, 계정, 로그인 옵션에서 설정하세요.";
@@ -7940,8 +7937,6 @@
 "settingsWebSearchUseResult" = "찾은 페이지, 요청한 선원에게";
 "settingsWebsiteSignInsAutomaticFailed" = "%1$@에서 지금 그 권한을 바꿀 수 없었어요.";
 "settingsWebsiteSignInsEmpty" = "아직 없어요. 작업의 브라우저에서 사이트에 로그인하고 제어를 돌려주면 추가돼요.";
-"settingsWebsiteSignInsHeading" = "웹사이트 로그인";
-"settingsWebsiteSignInsLead" = "작업의 브라우저에서 로그인한 사이트예요. 컴퓨터마다 자체 브라우저 프로필에 따로 보관해요. 사이트마다 이후 작업이 묻지 않고 사용할지, 매번 물어볼지 정하세요.";
 "settingsWebsiteSignInsOn" = "%1$@";
 "settingsWebsiteSignInsRemove" = "제거";
 "settingsWebsiteSignInsRemoveAll" = "모두 제거";
@@ -7989,8 +7984,6 @@
 "settleMergingChange" = "%1$@ 병합 중";
 "settleMergingChangeAfterTurn" = "선원이 하던 일을 마치면 %1$@을(를) 병합해요";
 "settleProjectAddressChanged" = "프로젝트 주소가 변경되었습니다. 새 병합 카드를 표시하세요.";
-"shareAddNote" = "메모 추가";
-"shareAddNoteOnWords" = "메모 추가";
 "shareAddYourName" = "이름 추가";
 "shareAuthorNote" = "%1$@ (이 카드를 공유한 사람)";
 "shareCancel" = "취소";
@@ -8029,7 +8022,6 @@
 "shareNameLabel" = "이름";
 "shareNamePlaceholder" = "이름(선택 사항)";
 "shareNameUnchecked" = "%1$@ (이름 확인 안 됨)";
-"shareNoNotes" = "아직 메모가 없어요. 카드에서 단어를 선택하거나 한 부분을 가리켜 메모를 남기세요.";
 "shareNotSent" = "보내지 못했어요. 1분 후 다시 시도하세요.";
 "shareNoteLabel" = "메모";
 "shareNotePlaceholder" = "메모를 입력하세요. 링크가 있는 모든 사람이 볼 수 있어요.";
@@ -8043,7 +8035,6 @@
 "sharePicture" = "이미지";
 "sharePlaceIn" = "위치: %1$@";
 "sharePointAt" = "가리키기";
-"sharePointing" = "가리키는 중: 부분을 선택하세요";
 "sharePost" = "게시";
 "shareQuestionsFull" = "이 카드는 더 이상의 질문에 대한 투표를 받지 않아요.";
 "shareReasonCopyright" = "다른 사람의 저작물을 복제함";

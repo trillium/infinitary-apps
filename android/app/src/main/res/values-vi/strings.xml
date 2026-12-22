@@ -3956,7 +3956,6 @@
     <string name="phoneCardsChoosePhotos">Chọn ảnh</string>
     <string name="phoneCardsChosen">Đã chọn</string>
     <string name="phoneCardsDoThisOn">Thực hiện việc này trên %1$s.</string>
-    <string name="phoneCardsKindEnded">Đã kết thúc</string>
     <string name="phoneCardsPagerPast">Thẻ trước đây</string>
     <string name="phoneCardsPagerPosition">%1$s / %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Không thể thêm ảnh này. Hãy chọn ảnh khác.</string>
@@ -5406,8 +5405,6 @@
     <string name="secretsApprovalAllowed">Đã cho phép. Các bí mật của lần chạy này giờ là “Luôn cho phép”.</string>
     <string name="secretsApprovalAlways">Mọi chương trình, mọi tác vụ, mọi máy tính của bạn, cho đến khi bạn tắt nó trong Cài đặt</string>
     <string name="secretsApprovalAlwaysCap">“Luôn cho phép” hợp với khóa có hạn mức chi tiêu.</string>
-    <string name="secretsApprovalAlwaysOn">Lần chạy chính xác này trên %1$s, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt</string>
-    <string name="secretsApprovalAlwaysProject">Lần chạy chính xác này trong dự án này, trên bất kỳ máy tính nào của bạn, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt</string>
     <string name="secretsApprovalAskedApp">Do chính Infinitary yêu cầu, không phải từ một tác vụ.</string>
     <string name="secretsApprovalCannotConfirm">Máy tính này không thể xác nhận đó là bạn nên không hiện nút Cho phép, và cũng không có điện thoại, máy Mac hay máy tính Windows nào duyệt việc dùng bí mật. Trên Linux, gói .deb hoặc .rpm sẽ cài đặt phần xác nhận này; tệp AppImage thì không thể.</string>
     <string name="secretsApprovalCannotConfirmNoPassword">Máy tính này không thể xác nhận đó là bạn nên không hiện nút Cho phép, và cũng không có điện thoại, máy Mac hay máy tính Windows nào duyệt việc dùng bí mật. Tài khoản Windows của bạn không có mật khẩu: hãy đặt mật khẩu trong Cài đặt Windows, Tài khoản, Tùy chọn đăng nhập.</string>
@@ -8774,8 +8771,6 @@
     <string name="settingsWebSearchUseResult">Các trang tìm được, cho thủy thủ đã hỏi</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s hiện không thể thay đổi quyền đó.</string>
     <string name="settingsWebsiteSignInsEmpty">Chưa có trang nào. Một trang sẽ được thêm khi bạn đăng nhập vào trang đó trong trình duyệt của tác vụ rồi trả lại quyền điều khiển.</string>
-    <string name="settingsWebsiteSignInsHeading">Đăng nhập trang web</string>
-    <string name="settingsWebsiteSignInsLead">Các trang bạn đã đăng nhập trong trình duyệt của tác vụ. Mỗi máy tính lưu riêng trong hồ sơ trình duyệt của mình. Với từng trang, các tác vụ sau có thể dùng mà không hỏi hoặc hỏi bạn mỗi lần.</string>
     <string name="settingsWebsiteSignInsOn">Trên %1$s</string>
     <string name="settingsWebsiteSignInsRemove">Gỡ bỏ</string>
     <string name="settingsWebsiteSignInsRemoveAll">Gỡ bỏ tất cả</string>
@@ -8823,8 +8818,6 @@
     <string name="settleMergingChange">Đang gộp %1$s</string>
     <string name="settleMergingChangeAfterTurn">Sẽ gộp %1$s ngay khi thủy thủ hoàn tất việc đang làm</string>
     <string name="settleProjectAddressChanged">Địa chỉ dự án đã thay đổi. Hãy hiển thị một thẻ gộp mới.</string>
-    <string name="shareAddNote">Thêm ghi chú</string>
-    <string name="shareAddNoteOnWords">Thêm ghi chú</string>
     <string name="shareAddYourName">Thêm tên của bạn</string>
     <string name="shareAuthorNote">%1$s (người chia sẻ thẻ này)</string>
     <string name="shareCancel">Hủy</string>
@@ -8863,7 +8856,6 @@
     <string name="shareNameLabel">Tên của bạn</string>
     <string name="shareNamePlaceholder">Tên của bạn (không bắt buộc)</string>
     <string name="shareNameUnchecked">%1$s (tên chưa được kiểm tra)</string>
-    <string name="shareNoNotes">Chưa có ghi chú. Chọn chữ trong thẻ hoặc chỉ vào một phần để để lại ghi chú.</string>
     <string name="shareNotSent">Chưa gửi được. Hãy thử lại sau một phút.</string>
     <string name="shareNoteLabel">Ghi chú của bạn</string>
     <string name="shareNotePlaceholder">Ghi chú của bạn. Mọi người có liên kết đều thấy.</string>
@@ -8883,7 +8875,6 @@
     <string name="sharePicture">Ảnh</string>
     <string name="sharePlaceIn">Một vị trí trong: %1$s</string>
     <string name="sharePointAt">Chỉ vào</string>
-    <string name="sharePointing">Đang chỉ: chọn một phần</string>
     <string name="sharePost">Đăng</string>
     <string name="shareQuestionsFull">Thẻ này không nhận phiếu cho thêm câu hỏi nào.</string>
     <string name="shareReasonCopyright">Sao chép tác phẩm của người khác</string>

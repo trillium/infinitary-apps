@@ -1,6 +1,4 @@
 {
-  "shareAddNote": "Dodaj uwagę",
-  "shareAddNoteOnWords": "Dodaj uwagę",
   "shareAddYourName": "Dodaj swoje imię",
   "shareAuthorNote": "{name} (udostępnia tę kartę)",
   "shareCancel": "Anuluj",
@@ -39,7 +37,6 @@
   "shareNameLabel": "Twoje imię",
   "shareNamePlaceholder": "Twoje imię (opcjonalnie)",
   "shareNameUnchecked": "{name} (imię niesprawdzone)",
-  "shareNoNotes": "Nie ma jeszcze uwag. Zaznacz słowa w karcie albo wskaż jej część, aby dodać uwagę.",
   "shareNotSent": "Nie udało się wysłać. Spróbuj ponownie za minutę.",
   "shareNoteLabel": "Twoja uwaga",
   "shareNotePlaceholder": "Twoja uwaga. Widzi ją każdy, kto ma link.",
@@ -67,7 +64,6 @@
   "sharePicture": "Obraz",
   "sharePlaceIn": "Miejsce w: {excerpt}",
   "sharePointAt": "Wskaż",
-  "sharePointing": "Wskazywanie: wybierz część",
   "sharePost": "Opublikuj",
   "shareQuestionsFull": "Ta karta nie przyjmuje głosów w kolejnych pytaniach.",
   "shareReasonCopyright": "Kopiuje czyjąś pracę",

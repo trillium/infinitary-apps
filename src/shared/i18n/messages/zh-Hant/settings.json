@@ -3225,8 +3225,6 @@
   "settingsWebSearchUseResult": "找到的網頁，交給提問的船員",
   "settingsWebsiteSignInsAutomaticFailed": "{place} 目前無法變更這項權限。",
   "settingsWebsiteSignInsEmpty": "還沒有。在任務的瀏覽器中登入一個網站並交還控制權後，它就會出現在這裡。",
-  "settingsWebsiteSignInsHeading": "網站登入",
-  "settingsWebsiteSignInsLead": "你在任務的瀏覽器中登入過的網站。每台電腦都在自己的瀏覽器設定檔中保留各自的登入。可以為每個網站選擇之後的任務直接使用，還是每次都先問你。",
   "settingsWebsiteSignInsOn": "{computer} 上",
   "settingsWebsiteSignInsRemove": "移除",
   "settingsWebsiteSignInsRemoveAll": "全部移除",

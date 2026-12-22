@@ -4220,7 +4220,6 @@
     <string name="phoneCardsChoosePhotos">Elegir fotos</string>
     <string name="phoneCardsChosen">Elegida</string>
     <string name="phoneCardsDoThisOn">Haz esto en %1$s.</string>
-    <string name="phoneCardsKindEnded">Terminada</string>
     <string name="phoneCardsPagerPast">Tarjeta anterior</string>
     <string name="phoneCardsPagerPosition">%1$s de %2$s</string>
     <string name="phoneCardsPhotoNotAdded">No se pudo agregar esta foto. Elige otra.</string>
@@ -5806,8 +5805,6 @@
     <string name="secretsApprovalAllowed">Permitido. Los secretos de esta ejecución ahora están en «Siempre permitida».</string>
     <string name="secretsApprovalAlways">Cualquier programa, cualquier tarea, cualquiera de tus computadoras, hasta que lo desactives en Configuración</string>
     <string name="secretsApprovalAlwaysCap">«Permitir siempre» conviene a una clave con límite de gasto.</string>
-    <string name="secretsApprovalAlwaysOn">Esta ejecución exacta en %1$s, desde cualquier tarea, hasta que la quites en Configuración</string>
-    <string name="secretsApprovalAlwaysProject">Esta ejecución exacta en este proyecto, en cualquiera de tus computadoras, desde cualquier tarea, hasta que la quites en Configuración</string>
     <string name="secretsApprovalAskedApp">Lo pidió el propio Infinitary, no una tarea.</string>
     <string name="secretsApprovalCannotConfirm">Este ordenador no puede confirmar que eres tú, así que no ofrece Permitir, y ningún teléfono, Mac ni PC con Windows aprueba usos de secretos. En Linux, el paquete .deb o .rpm instala esa confirmación; una AppImage no puede.</string>
     <string name="secretsApprovalCannotConfirmNoPassword">Esta computadora no puede confirmar que eres tú, así que no ofrece Permitir, y ningún teléfono, Mac ni PC con Windows aprueba usos de secretos. Tu cuenta de Windows no tiene contraseña: pon una en Configuración de Windows, Cuentas, Opciones de inicio de sesión.</string>
@@ -9324,8 +9321,6 @@
     <string name="settingsWebSearchUseResult">Las páginas encontradas, para el tripulante que preguntó</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s no pudo cambiar ese permiso en este momento.</string>
     <string name="settingsWebsiteSignInsEmpty">Todavía no hay ninguno. Un sitio se agrega cuando inicias sesión en él en el navegador de una tarea y devuelves el control.</string>
-    <string name="settingsWebsiteSignInsHeading">Inicios de sesión en sitios web</string>
-    <string name="settingsWebsiteSignInsLead">Sitios en los que iniciaste sesión en el navegador de una tarea. Cada computadora guarda los suyos en su propio perfil de navegador. Para cada sitio, las tareas posteriores lo usan sin preguntar o te preguntan cada vez.</string>
     <string name="settingsWebsiteSignInsOn">En %1$s</string>
     <string name="settingsWebsiteSignInsRemove">Quitar</string>
     <string name="settingsWebsiteSignInsRemoveAll">Quitar todo</string>
@@ -9373,8 +9368,6 @@
     <string name="settleMergingChange">Fusionando %1$s</string>
     <string name="settleMergingChangeAfterTurn">Fusionando %1$s cuando su tripulante termine lo que está haciendo</string>
     <string name="settleProjectAddressChanged">La dirección del proyecto cambió. Muestra una nueva tarjeta de fusión.</string>
-    <string name="shareAddNote">Añadir una nota</string>
-    <string name="shareAddNoteOnWords">Añadir una nota</string>
     <string name="shareAddYourName">Añade tu nombre</string>
     <string name="shareAuthorNote">%1$s (compartió esta tarjeta)</string>
     <string name="shareCancel">Cancelar</string>
@@ -9413,7 +9406,6 @@
     <string name="shareNameLabel">Tu nombre</string>
     <string name="shareNamePlaceholder">Tu nombre (opcional)</string>
     <string name="shareNameUnchecked">%1$s (nombre sin comprobar)</string>
-    <string name="shareNoNotes">Aún no hay notas. Selecciona palabras de la tarjeta o señala una parte para dejar una.</string>
     <string name="shareNotSent">No se pudo enviar. Vuelve a intentarlo en un minuto.</string>
     <string name="shareNoteLabel">Tu nota</string>
     <string name="shareNotePlaceholder">Tu nota. La ve cualquiera que tenga el enlace.</string>
@@ -9437,7 +9429,6 @@
     <string name="sharePicture">Imagen</string>
     <string name="sharePlaceIn">Un lugar en: %1$s</string>
     <string name="sharePointAt">Señalar</string>
-    <string name="sharePointing">Señalando: elige una parte</string>
     <string name="sharePost">Publicar</string>
     <string name="shareQuestionsFull">Esta tarjeta no admite votos en más preguntas.</string>
     <string name="shareReasonCopyright">Copia el trabajo de otra persona</string>

@@ -3083,8 +3083,6 @@
   "settingsWebSearchUseResult": "Znalezione strony, dla członka załogi, który o nie prosił",
   "settingsWebsiteSignInsAutomaticFailed": "{place}: nie udało się teraz zmienić tego uprawnienia.",
   "settingsWebsiteSignInsEmpty": "Jeszcze żadnych. Strona jest dodawana, gdy zalogujesz się na niej w przeglądarce zadania i oddasz sterowanie.",
-  "settingsWebsiteSignInsHeading": "Logowania na stronach",
-  "settingsWebsiteSignInsLead": "Strony, na których zalogowano się w przeglądarce zadania. Każdy komputer przechowuje własne logowania we własnym profilu przeglądarki. Przy każdej stronie późniejsze zadania używają logowania bez pytania albo pytają cię za każdym razem.",
   "settingsWebsiteSignInsOn": "Na komputerze {computer}",
   "settingsWebsiteSignInsRemove": "Usuń",
   "settingsWebsiteSignInsRemoveAll": "Usuń wszystkie",

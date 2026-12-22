@@ -259,6 +259,9 @@ function migrate(db: AppDatabase, throughVersion?: number, deferQueryIndexes = f
     });
     run();
   });
+  // The fork's 0.8.18-line builds recorded other migrations at card snooze's place, so a full
+  // open makes sure of its column (docs/saved-data-compatibility.md, "Snoozed cards").
+  if (through === DATABASE_VERSION) addCardSnooze(db);
   if (through === DATABASE_VERSION) {
     if (deferQueryIndexes && !fresh) markDeferredQueryIndexes(db);
     else createQueryIndexes(db);

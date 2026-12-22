@@ -3956,7 +3956,6 @@
     <string name="phoneCardsChoosePhotos">写真を選択</string>
     <string name="phoneCardsChosen">選択済み</string>
     <string name="phoneCardsDoThisOn">%1$s で操作してください。</string>
-    <string name="phoneCardsKindEnded">終了</string>
     <string name="phoneCardsPagerPast">過去のカード</string>
     <string name="phoneCardsPagerPosition">%1$s/%2$s</string>
     <string name="phoneCardsPhotoNotAdded">この写真を追加できませんでした。別の写真を選んでください。</string>
@@ -5406,8 +5405,6 @@
     <string name="secretsApprovalAllowed">許可しました。この実行のシークレットは「常に許可」になりました。</string>
     <string name="secretsApprovalAlways">どのプログラムでも、どのタスクでも、どのコンピューターでも、設定でオフにするまで</string>
     <string name="secretsApprovalAlwaysCap">「常に許可」は支出上限のあるキーに向いています。</string>
-    <string name="secretsApprovalAlwaysOn">%1$s でのこの実行そのもの。どのタスクからでも、設定で削除するまで</string>
-    <string name="secretsApprovalAlwaysProject">このプロジェクトでのこの実行そのもの。あなたのどのコンピューターでも、どのタスクからでも、設定で削除するまで</string>
     <string name="secretsApprovalAskedApp">タスクではなく、Infinitary 自身が頼んでいます。</string>
     <string name="secretsApprovalCannotConfirm">このコンピュータではご本人の確認ができないため、許可は表示されません。また、シークレットの使用を承認する電話、Mac、Windows PC もありません。Linuxでは、.debまたは.rpmパッケージがこの確認を入れます。AppImageでは入れられません。</string>
     <string name="secretsApprovalCannotConfirmNoPassword">このコンピューターではご本人の確認ができないため、許可は表示されません。また、シークレットの使用を承認するスマートフォン、Mac、Windows PCもありません。お使いの Windows アカウントにはパスワードがありません。Windows の設定、アカウント、サインイン オプションで設定してください。</string>
@@ -8774,8 +8771,6 @@
     <string name="settingsWebSearchUseResult">見つかったページ、尋ねた乗組員向け</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s は現在その権限を変更できませんでした。</string>
     <string name="settingsWebsiteSignInsEmpty">まだありません。タスクのブラウザでサイトにサインインして操作を戻すと追加されます。</string>
-    <string name="settingsWebsiteSignInsHeading">Web サイトのサインイン</string>
-    <string name="settingsWebsiteSignInsLead">タスクのブラウザでサインインしたサイトです。各コンピューターは自分のブラウザプロファイルにそれぞれ保持します。サイトごとに、以降のタスクが確認なしで使うか、毎回あなたに確認するかを選べます。</string>
     <string name="settingsWebsiteSignInsOn">%1$s</string>
     <string name="settingsWebsiteSignInsRemove">削除</string>
     <string name="settingsWebsiteSignInsRemoveAll">すべて削除</string>
@@ -8823,8 +8818,6 @@
     <string name="settleMergingChange">%1$s をマージ中</string>
     <string name="settleMergingChangeAfterTurn">担当の乗組員が今の作業を終えたら %1$s をマージします</string>
     <string name="settleProjectAddressChanged">プロジェクトのアドレスが変更されました。新しいマージカードを表示してください。</string>
-    <string name="shareAddNote">メモを追加</string>
-    <string name="shareAddNoteOnWords">メモを追加</string>
     <string name="shareAddYourName">名前を追加</string>
     <string name="shareAuthorNote">%1$s（このカードを共有した人）</string>
     <string name="shareCancel">キャンセル</string>
@@ -8863,7 +8856,6 @@
     <string name="shareNameLabel">名前</string>
     <string name="shareNamePlaceholder">名前（任意）</string>
     <string name="shareNameUnchecked">%1$s（名前は未確認）</string>
-    <string name="shareNoNotes">メモはまだありません。カード内の語句を選ぶか、部分を指し示してメモを残してください。</string>
     <string name="shareNotSent">送信できませんでした。1分後にもう一度お試しください。</string>
     <string name="shareNoteLabel">メモ</string>
     <string name="shareNotePlaceholder">メモ。リンクを知っている全員に表示されます。</string>
@@ -8883,7 +8875,6 @@
     <string name="sharePicture">画像</string>
     <string name="sharePlaceIn">次の中の位置：%1$s</string>
     <string name="sharePointAt">指し示す</string>
-    <string name="sharePointing">指し示し中：部分を選んでください</string>
     <string name="sharePost">投稿</string>
     <string name="shareQuestionsFull">このカードでは、これ以上の質問への投票は受け付けていません。</string>
     <string name="shareReasonCopyright">他人の作品をコピーしている</string>

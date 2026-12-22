@@ -3225,8 +3225,6 @@
   "settingsWebSearchUseResult": "見つかったページ、尋ねた乗組員向け",
   "settingsWebsiteSignInsAutomaticFailed": "{place} は現在その権限を変更できませんでした。",
   "settingsWebsiteSignInsEmpty": "まだありません。タスクのブラウザでサイトにサインインして操作を戻すと追加されます。",
-  "settingsWebsiteSignInsHeading": "Web サイトのサインイン",
-  "settingsWebsiteSignInsLead": "タスクのブラウザでサインインしたサイトです。各コンピューターは自分のブラウザプロファイルにそれぞれ保持します。サイトごとに、以降のタスクが確認なしで使うか、毎回あなたに確認するかを選べます。",
   "settingsWebsiteSignInsOn": "{computer}",
   "settingsWebsiteSignInsRemove": "削除",
   "settingsWebsiteSignInsRemoveAll": "すべて削除",

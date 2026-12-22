@@ -135852,73 +135852,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Always allow suits a key with a spending cap.`;
   }
-  function secretsApprovalAlwaysOn(input2) {
-    const computer = input2.computer;
-    switch (currentLanguage()) {
-      case "ar":
-        return `هذا التشغيل نفسه على ${computer}، من أي مهمة، حتى تزيله من الإعدادات`;
-      case "de":
-        return `Genau dieser Lauf auf ${computer}, aus jeder Aufgabe, bis du ihn in den Einstellungen entfernst`;
-      case "es":
-        return `Esta ejecución exacta en ${computer}, desde cualquier tarea, hasta que la quites en Configuración`;
-      case "fr":
-        return `Cette exécution exacte sur ${computer}, depuis n’importe quelle tâche, jusqu’à ce que vous la retiriez dans les Réglages`;
-      case "ja":
-        return `${computer} でのこの実行そのもの。どのタスクからでも、設定で削除するまで`;
-      case "ko":
-        return `${computer}에서의 이 실행 그대로, 어느 작업에서든, 설정에서 제거할 때까지`;
-      case "pl":
-        return `To dokładne uruchomienie na komputerze ${computer}, z dowolnego zadania, do czasu usunięcia w Ustawieniach`;
-      case "pt-BR":
-        return `Esta execução exata em ${computer}, de qualquer tarefa, até você remover nos Ajustes`;
-      case "ru":
-        return `Именно этот запуск на компьютере ${computer} из любой задачи, пока вы не удалите разрешение в Настройках`;
-      case "vi":
-        return `Lần chạy chính xác này trên ${computer}, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt`;
-      case "zh-Hans":
-        return `${computer} 上完全相同的这次运行，来自任何任务，直到在设置中移除`;
-      case "zh-Hant":
-        return `${computer} 上完全相同的這次執行，來自任何任務，直到在設定中移除`;
-      case "en-XA":
-        return `[Ţĥîš éẋáçţ ŕûñ öñ ${computer}, ƒŕöɱ áñý ţášķ, ûñţîļ ŕéɱöṽéð îñ Šéţţîñĝš ~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮This exact run on ‬${computer}‮, from any task, until removed in Settings‬`;
-    }
-    return `This exact run on ${computer}, from any task, until removed in Settings`;
-  }
-  function secretsApprovalAlwaysProject() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `هذا التشغيل نفسه في هذا المشروع، على أي من حواسيبك، من أي مهمة، حتى تزيله من الإعدادات`;
-      case "de":
-        return `Genau dieser Lauf in diesem Projekt, auf jedem deiner Computer, aus jeder Aufgabe, bis du ihn in den Einstellungen entfernst`;
-      case "es":
-        return `Esta ejecución exacta en este proyecto, en cualquiera de tus computadoras, desde cualquier tarea, hasta que la quites en Configuración`;
-      case "fr":
-        return `Cette exécution exacte dans ce projet, sur n’importe lequel de vos ordinateurs, depuis n’importe quelle tâche, jusqu’à ce que vous la retiriez dans les Réglages`;
-      case "ja":
-        return `このプロジェクトでのこの実行そのもの。あなたのどのコンピューターでも、どのタスクからでも、設定で削除するまで`;
-      case "ko":
-        return `이 프로젝트에서의 이 실행 그대로, 내 어느 컴퓨터에서든, 어느 작업에서든, 설정에서 제거할 때까지`;
-      case "pl":
-        return `To dokładne uruchomienie w tym projekcie, na dowolnym z twoich komputerów, z dowolnego zadania, do czasu usunięcia w Ustawieniach`;
-      case "pt-BR":
-        return `Esta execução exata neste projeto, em qualquer um dos seus computadores, de qualquer tarefa, até você remover nos Ajustes`;
-      case "ru":
-        return `Именно этот запуск в этом проекте, на любом из ваших компьютеров, из любой задачи, пока вы не удалите разрешение в Настройках`;
-      case "vi":
-        return `Lần chạy chính xác này trong dự án này, trên bất kỳ máy tính nào của bạn, từ bất kỳ tác vụ nào, cho đến khi gỡ bỏ trong Cài đặt`;
-      case "zh-Hans":
-        return `此项目中完全相同的这次运行，在你的任何一台电脑上，来自任何任务，直到在设置中移除`;
-      case "zh-Hant":
-        return `此專案中完全相同的這次執行，在你的任何一台電腦上，來自任何任務，直到在設定中移除`;
-      case "en-XA":
-        return `[Ţĥîš éẋáçţ ŕûñ îñ ţĥîš þŕöĵéçţ, öñ áñý öƒ ýöûŕ çöɱþûţéŕš, ƒŕöɱ áñý ţášķ, ûñţîļ ŕéɱöṽéð îñ Šéţţîñĝš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮This exact run in this project, on any of your computers, from any task, until removed in Settings‬`;
-    }
-    return `This exact run in this project, on any of your computers, from any task, until removed in Settings`;
-  }
   function secretsApprovalAskedApp() {
     switch (currentLanguage()) {
       case "ar":
@@ -248668,72 +248601,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `None yet. A site is added when you sign in to it in a task's browser and return control.`;
   }
-  function settingsWebsiteSignInsHeading() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تسجيلات الدخول إلى المواقع`;
-      case "de":
-        return `Website-Anmeldungen`;
-      case "es":
-        return `Inicios de sesión en sitios web`;
-      case "fr":
-        return `Connexions aux sites web`;
-      case "ja":
-        return `Web サイトのサインイン`;
-      case "ko":
-        return `웹사이트 로그인`;
-      case "pl":
-        return `Logowania na stronach`;
-      case "pt-BR":
-        return `Logins em sites`;
-      case "ru":
-        return `Входы на сайты`;
-      case "vi":
-        return `Đăng nhập trang web`;
-      case "zh-Hans":
-        return `网站登录`;
-      case "zh-Hant":
-        return `網站登入`;
-      case "en-XA":
-        return `[Ŵéƀšîţé šîĝñ-îñš ~~~~~~]`;
-      case "ar-XB":
-        return `‮Website sign-ins‬`;
-    }
-    return `Website sign-ins`;
-  }
-  function settingsWebsiteSignInsLead() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `المواقع التي سجّلت الدخول إليها في متصفح مهمة. يحتفظ كل حاسوب بمواقعه في ملف المتصفح الخاص به. لكل موقع، تستخدمه المهام اللاحقة دون أن تسألك، أو تسألك في كل مرة.`;
-      case "de":
-        return `Websites, bei denen du dich im Browser einer Aufgabe angemeldet hast. Jeder Computer behält seine eigenen in seinem eigenen Browserprofil. Für jede Website nutzen spätere Aufgaben sie ohne Nachfrage oder fragen dich jedes Mal.`;
-      case "es":
-        return `Sitios en los que iniciaste sesión en el navegador de una tarea. Cada computadora guarda los suyos en su propio perfil de navegador. Para cada sitio, las tareas posteriores lo usan sin preguntar o te preguntan cada vez.`;
-      case "fr":
-        return `Les sites auxquels vous vous êtes connecté dans le navigateur d’une tâche. Chaque ordinateur garde les siens dans son propre profil de navigateur. Pour chaque site, les tâches suivantes l’utilisent sans demander ou vous demandent à chaque fois.`;
-      case "ja":
-        return `タスクのブラウザでサインインしたサイトです。各コンピューターは自分のブラウザプロファイルにそれぞれ保持します。サイトごとに、以降のタスクが確認なしで使うか、毎回あなたに確認するかを選べます。`;
-      case "ko":
-        return `작업의 브라우저에서 로그인한 사이트예요. 컴퓨터마다 자체 브라우저 프로필에 따로 보관해요. 사이트마다 이후 작업이 묻지 않고 사용할지, 매번 물어볼지 정하세요.`;
-      case "pl":
-        return `Strony, na których zalogowano się w przeglądarce zadania. Każdy komputer przechowuje własne logowania we własnym profilu przeglądarki. Przy każdej stronie późniejsze zadania używają logowania bez pytania albo pytają cię za każdym razem.`;
-      case "pt-BR":
-        return `Sites em que você fez login no navegador de uma tarefa. Cada computador guarda os seus no próprio perfil de navegador. Para cada site, as próximas tarefas o usam sem perguntar ou perguntam a você toda vez.`;
-      case "ru":
-        return `Сайты, на которые вы вошли в браузере задачи. Каждый компьютер хранит свои входы в собственном профиле браузера. Для каждого сайта следующие задачи либо используют вход, не спрашивая, либо каждый раз спрашивают вас.`;
-      case "vi":
-        return `Các trang bạn đã đăng nhập trong trình duyệt của tác vụ. Mỗi máy tính lưu riêng trong hồ sơ trình duyệt của mình. Với từng trang, các tác vụ sau có thể dùng mà không hỏi hoặc hỏi bạn mỗi lần.`;
-      case "zh-Hans":
-        return `你在任务浏览器中登录过的网站。每台电脑都在自己的浏览器配置文件中保留各自的登录。可以为每个网站选择以后的任务直接使用，还是每次都先问你。`;
-      case "zh-Hant":
-        return `你在任務的瀏覽器中登入過的網站。每台電腦都在自己的瀏覽器設定檔中保留各自的登入。可以為每個網站選擇之後的任務直接使用，還是每次都先問你。`;
-      case "en-XA":
-        return `[Šîţéš ýöû šîĝñéð îñ ţö îñ á ţášķ'š ƀŕöŵšéŕ. Éáçĥ çöɱþûţéŕ ķééþš îţš öŵñ îñ îţš öŵñ ƀŕöŵšéŕ þŕöƒîļé. Ƒöŕ éáçĥ šîţé, ļáţéŕ ţášķš ûšé îţ ŵîţĥöûţ ášķîñĝ öŕ ášķ ýöû éáçĥ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Sites you signed in to in a task's browser. Each computer keeps its own in its own browser profile. For each site, later tasks use it without asking or ask you each time.‬`;
-    }
-    return `Sites you signed in to in a task's browser. Each computer keeps its own in its own browser profile. For each site, later tasks use it without asking or ask you each time.`;
-  }
   function settingsWebsiteSignInsOn(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
@@ -250313,72 +250180,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The project address changed. Show a new merge card.`;
   }
-  function shareAddNote() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إضافة ملاحظة`;
-      case "de":
-        return `Notiz hinzufügen`;
-      case "es":
-        return `Añadir una nota`;
-      case "fr":
-        return `Ajouter une note`;
-      case "ja":
-        return `メモを追加`;
-      case "ko":
-        return `메모 추가`;
-      case "pl":
-        return `Dodaj uwagę`;
-      case "pt-BR":
-        return `Adicionar uma nota`;
-      case "ru":
-        return `Добавить пометку`;
-      case "vi":
-        return `Thêm ghi chú`;
-      case "zh-Hans":
-        return `添加批注`;
-      case "zh-Hant":
-        return `新增筆記`;
-      case "en-XA":
-        return `[Åðð á ñöţé ~~~~]`;
-      case "ar-XB":
-        return `‮Add a note‬`;
-    }
-    return `Add a note`;
-  }
-  function shareAddNoteOnWords() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إضافة ملاحظة`;
-      case "de":
-        return `Notiz hinzufügen`;
-      case "es":
-        return `Añadir una nota`;
-      case "fr":
-        return `Ajouter une note`;
-      case "ja":
-        return `メモを追加`;
-      case "ko":
-        return `메모 추가`;
-      case "pl":
-        return `Dodaj uwagę`;
-      case "pt-BR":
-        return `Adicionar uma nota`;
-      case "ru":
-        return `Добавить пометку`;
-      case "vi":
-        return `Thêm ghi chú`;
-      case "zh-Hans":
-        return `添加批注`;
-      case "zh-Hant":
-        return `新增筆記`;
-      case "en-XA":
-        return `[Åðð á ñöţé ~~~~]`;
-      case "ar-XB":
-        return `‮Add a note‬`;
-    }
-    return `Add a note`;
-  }
   function shareAddYourName() {
     switch (currentLanguage()) {
       case "ar":
@@ -251643,39 +251444,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${name} (name not checked)`;
   }
-  function shareNoNotes() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لا ملاحظات بعد. حدد كلمات في البطاقة أو أشر إلى جزء منها لترك ملاحظة.`;
-      case "de":
-        return `Noch keine Notizen. Markiere Wörter in der Karte oder zeig auf einen Teil, um eine zu hinterlassen.`;
-      case "es":
-        return `Aún no hay notas. Selecciona palabras de la tarjeta o señala una parte para dejar una.`;
-      case "fr":
-        return `Aucune note pour l’instant. Sélectionnez des mots dans la carte ou désignez une partie pour en laisser une.`;
-      case "ja":
-        return `メモはまだありません。カード内の語句を選ぶか、部分を指し示してメモを残してください。`;
-      case "ko":
-        return `아직 메모가 없어요. 카드에서 단어를 선택하거나 한 부분을 가리켜 메모를 남기세요.`;
-      case "pl":
-        return `Nie ma jeszcze uwag. Zaznacz słowa w karcie albo wskaż jej część, aby dodać uwagę.`;
-      case "pt-BR":
-        return `Ainda não há notas. Selecione palavras no cartão ou aponte para uma parte para deixar uma.`;
-      case "ru":
-        return `Пометок пока нет. Выделите слова в карточке или укажите на её часть, чтобы оставить пометку.`;
-      case "vi":
-        return `Chưa có ghi chú. Chọn chữ trong thẻ hoặc chỉ vào một phần để để lại ghi chú.`;
-      case "zh-Hans":
-        return `还没有批注。选中卡片中的文字或指向某个部分，即可留下批注。`;
-      case "zh-Hant":
-        return `還沒有筆記。選取卡片中的文字或指向某個部分，就能留下筆記。`;
-      case "en-XA":
-        return `[Ñö ñöţéš ýéţ. Šéļéçţ ŵöŕðš îñ ţĥé çáŕð öŕ þöîñţ áţ á þáŕţ ţö ļéáṽé öñé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮No notes yet. Select words in the card or point at a part to leave one.‬`;
-    }
-    return `No notes yet. Select words in the card or point at a part to leave one.`;
-  }
   function shareNotSent() {
     switch (currentLanguage()) {
       case "ar":
@@ -252348,39 +252116,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Point at‬`;
     }
     return `Point at`;
-  }
-  function sharePointing() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الإشارة: اختر جزءًا`;
-      case "de":
-        return `Zeigen: Wähl einen Teil`;
-      case "es":
-        return `Señalando: elige una parte`;
-      case "fr":
-        return `Désignation : choisissez une partie`;
-      case "ja":
-        return `指し示し中：部分を選んでください`;
-      case "ko":
-        return `가리키는 중: 부분을 선택하세요`;
-      case "pl":
-        return `Wskazywanie: wybierz część`;
-      case "pt-BR":
-        return `Apontando: escolha uma parte`;
-      case "ru":
-        return `Указание: выберите часть`;
-      case "vi":
-        return `Đang chỉ: chọn một phần`;
-      case "zh-Hans":
-        return `指向中：选择一个部分`;
-      case "zh-Hant":
-        return `指向中：選擇一個部分`;
-      case "en-XA":
-        return `[Þöîñţîñĝ: þîçķ á þáŕţ ~~~~~~~]`;
-      case "ar-XB":
-        return `‮Pointing: pick a part‬`;
-    }
-    return `Pointing: pick a part`;
   }
   function sharePost() {
     switch (currentLanguage()) {
@@ -283634,8 +283369,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsApprovalAllowed,
     secretsApprovalAlways,
     secretsApprovalAlwaysCap,
-    secretsApprovalAlwaysOn,
-    secretsApprovalAlwaysProject,
     secretsApprovalAskedApp,
     secretsApprovalCannotConfirm,
     secretsApprovalCannotConfirmNoPassword,
@@ -286849,8 +286582,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsWebSearchUseResult,
     settingsWebsiteSignInsAutomaticFailed,
     settingsWebsiteSignInsEmpty,
-    settingsWebsiteSignInsHeading,
-    settingsWebsiteSignInsLead,
     settingsWebsiteSignInsOn,
     settingsWebsiteSignInsRemove,
     settingsWebsiteSignInsRemoveAll,
@@ -286898,8 +286629,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settleMergingChange,
     settleMergingChangeAfterTurn,
     settleProjectAddressChanged,
-    shareAddNote,
-    shareAddNoteOnWords,
     shareAddYourName,
     shareAuthorNote,
     shareCancel,
@@ -286938,7 +286667,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shareNameLabel,
     shareNamePlaceholder,
     shareNameUnchecked,
-    shareNoNotes,
     shareNotSent,
     shareNoteLabel,
     shareNotePlaceholder,
@@ -286954,7 +286682,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     sharePicture,
     sharePlaceIn,
     sharePointAt,
-    sharePointing,
     sharePost,
     shareQuestionsFull,
     shareReasonCopyright,
@@ -291298,8 +291025,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsApprovalAllowed": [],
     "secretsApprovalAlways": [],
     "secretsApprovalAlwaysCap": [],
-    "secretsApprovalAlwaysOn": ["computer"],
-    "secretsApprovalAlwaysProject": [],
     "secretsApprovalAskedApp": [],
     "secretsApprovalCannotConfirm": [],
     "secretsApprovalCannotConfirmNoPassword": [],
@@ -294513,8 +294238,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsWebSearchUseResult": [],
     "settingsWebsiteSignInsAutomaticFailed": ["place"],
     "settingsWebsiteSignInsEmpty": [],
-    "settingsWebsiteSignInsHeading": [],
-    "settingsWebsiteSignInsLead": [],
     "settingsWebsiteSignInsOn": ["computer"],
     "settingsWebsiteSignInsRemove": [],
     "settingsWebsiteSignInsRemoveAll": [],
@@ -294562,8 +294285,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settleMergingChange": ["change"],
     "settleMergingChangeAfterTurn": ["change"],
     "settleProjectAddressChanged": [],
-    "shareAddNote": [],
-    "shareAddNoteOnWords": [],
     "shareAddYourName": [],
     "shareAuthorNote": ["name"],
     "shareCancel": [],
@@ -294602,7 +294323,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shareNameLabel": [],
     "shareNamePlaceholder": [],
     "shareNameUnchecked": ["name"],
-    "shareNoNotes": [],
     "shareNotSent": [],
     "shareNoteLabel": [],
     "shareNotePlaceholder": [],
@@ -294618,7 +294338,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "sharePicture": [],
     "sharePlaceIn": ["excerpt"],
     "sharePointAt": [],
-    "sharePointing": [],
     "sharePost": [],
     "shareQuestionsFull": [],
     "shareReasonCopyright": [],

@@ -4350,7 +4350,6 @@
     <string name="phoneCardsChoosePhotos">Wybierz zdjęcia</string>
     <string name="phoneCardsChosen">Wybrano</string>
     <string name="phoneCardsDoThisOn">Zrób to na komputerze %1$s.</string>
-    <string name="phoneCardsKindEnded">Zakończona</string>
     <string name="phoneCardsPagerPast">Wcześniejsza karta</string>
     <string name="phoneCardsPagerPosition">%1$s z %2$s</string>
     <string name="phoneCardsPhotoNotAdded">Nie udało się dodać tego zdjęcia. Wybierz inne.</string>
@@ -5998,8 +5997,6 @@
     <string name="secretsApprovalAllowed">Zezwolono. Sekrety tego uruchomienia mają teraz ustawienie „Zawsze dozwolone”.</string>
     <string name="secretsApprovalAlways">Dowolny program, dowolne zadanie, dowolny z twoich komputerów, dopóki nie wyłączysz tego w Ustawieniach</string>
     <string name="secretsApprovalAlwaysCap">„Zawsze zezwalaj” pasuje do klucza z limitem wydatków.</string>
-    <string name="secretsApprovalAlwaysOn">To dokładne uruchomienie na komputerze %1$s, z dowolnego zadania, do czasu usunięcia w Ustawieniach</string>
-    <string name="secretsApprovalAlwaysProject">To dokładne uruchomienie w tym projekcie, na dowolnym z twoich komputerów, z dowolnego zadania, do czasu usunięcia w Ustawieniach</string>
     <string name="secretsApprovalAskedApp">Prosi o to samo Infinitary, a nie zadanie.</string>
     <string name="secretsApprovalCannotConfirm">Ten komputer nie może potwierdzić, że to ty, więc nie oferuje przycisku „Zezwól”, a żaden telefon, Mac ani komputer z Windows nie zatwierdza użyć sekretów. W Linuksie to potwierdzanie instaluje pakiet .deb lub .rpm; AppImage tego nie potrafi.</string>
     <string name="secretsApprovalCannotConfirmNoPassword">Ten komputer nie może potwierdzić, że to ty, więc nie oferuje przycisku „Zezwól”, a żaden telefon, Mac ani komputer z Windows nie zatwierdza użyć sekretów. Twoje konto Windows nie ma hasła: ustaw je w Ustawieniach systemu Windows, w sekcji Konta, Opcje logowania.</string>
@@ -9587,8 +9584,6 @@
     <string name="settingsWebSearchUseResult">Znalezione strony, dla członka załogi, który o nie prosił</string>
     <string name="settingsWebsiteSignInsAutomaticFailed">%1$s: nie udało się teraz zmienić tego uprawnienia.</string>
     <string name="settingsWebsiteSignInsEmpty">Jeszcze żadnych. Strona jest dodawana, gdy zalogujesz się na niej w przeglądarce zadania i oddasz sterowanie.</string>
-    <string name="settingsWebsiteSignInsHeading">Logowania na stronach</string>
-    <string name="settingsWebsiteSignInsLead">Strony, na których zalogowano się w przeglądarce zadania. Każdy komputer przechowuje własne logowania we własnym profilu przeglądarki. Przy każdej stronie późniejsze zadania używają logowania bez pytania albo pytają cię za każdym razem.</string>
     <string name="settingsWebsiteSignInsOn">Na komputerze %1$s</string>
     <string name="settingsWebsiteSignInsRemove">Usuń</string>
     <string name="settingsWebsiteSignInsRemoveAll">Usuń wszystkie</string>
@@ -9636,8 +9631,6 @@
     <string name="settleMergingChange">Scalanie: %1$s</string>
     <string name="settleMergingChangeAfterTurn">Scalenie (%1$s) nastąpi, gdy członek załogi skończy to, co teraz robi</string>
     <string name="settleProjectAddressChanged">Adres projektu się zmienił. Pokaż nową kartę scalenia.</string>
-    <string name="shareAddNote">Dodaj uwagę</string>
-    <string name="shareAddNoteOnWords">Dodaj uwagę</string>
     <string name="shareAddYourName">Dodaj swoje imię</string>
     <string name="shareAuthorNote">%1$s (udostępnia tę kartę)</string>
     <string name="shareCancel">Anuluj</string>
@@ -9676,7 +9669,6 @@
     <string name="shareNameLabel">Twoje imię</string>
     <string name="shareNamePlaceholder">Twoje imię (opcjonalnie)</string>
     <string name="shareNameUnchecked">%1$s (imię niesprawdzone)</string>
-    <string name="shareNoNotes">Nie ma jeszcze uwag. Zaznacz słowa w karcie albo wskaż jej część, aby dodać uwagę.</string>
     <string name="shareNotSent">Nie udało się wysłać. Spróbuj ponownie za minutę.</string>
     <string name="shareNoteLabel">Twoja uwaga</string>
     <string name="shareNotePlaceholder">Twoja uwaga. Widzi ją każdy, kto ma link.</string>
@@ -9702,7 +9694,6 @@
     <string name="sharePicture">Obraz</string>
     <string name="sharePlaceIn">Miejsce w: %1$s</string>
     <string name="sharePointAt">Wskaż</string>
-    <string name="sharePointing">Wskazywanie: wybierz część</string>
     <string name="sharePost">Opublikuj</string>
     <string name="shareQuestionsFull">Ta karta nie przyjmuje głosów w kolejnych pytaniach.</string>
     <string name="shareReasonCopyright">Kopiuje czyjąś pracę</string>

@@ -3553,7 +3553,6 @@
 "phoneCardsChoosePhotos" = "Выбрать фото";
 "phoneCardsChosen" = "Выбрано";
 "phoneCardsDoThisOn" = "Сделайте это на компьютере %1$@.";
-"phoneCardsKindEnded" = "Завершена";
 "phoneCardsPagerPast" = "Прошлая карточка";
 "phoneCardsPagerPosition" = "%1$@ из %2$@";
 "phoneCardsPhotoNotAdded" = "Не удалось добавить это фото. Выберите другое.";
@@ -4799,8 +4798,6 @@
 "secretsApprovalAllowed" = "Разрешено. Секретам этого запуска задано «Всегда разрешено».";
 "secretsApprovalAlways" = "Любая программа, любая задача, любой из ваших компьютеров, пока вы не отключите это в Настройках";
 "secretsApprovalAlwaysCap" = "«Разрешать всегда» подходит для ключа с лимитом расходов.";
-"secretsApprovalAlwaysOn" = "Именно этот запуск на компьютере %1$@ из любой задачи, пока вы не удалите разрешение в Настройках";
-"secretsApprovalAlwaysProject" = "Именно этот запуск в этом проекте, на любом из ваших компьютеров, из любой задачи, пока вы не удалите разрешение в Настройках";
 "secretsApprovalAskedApp" = "Запрос от самого Infinitary, а не от задачи.";
 "secretsApprovalCannotConfirm" = "Этот компьютер не может подтвердить, что это вы, поэтому кнопки «Разрешить» здесь нет, и ни один телефон, Mac или ПК с Windows не одобряет использование секретов. В Linux такое подтверждение устанавливает пакет .deb или .rpm; AppImage этого не умеет.";
 "secretsApprovalCannotConfirmNoPassword" = "Этот компьютер не может подтвердить, что это вы, поэтому кнопки «Разрешить» здесь нет, и ни один телефон, Mac или ПК с Windows не одобряет использование секретов. У вашей учётной записи Windows нет пароля: задайте его в разделе Параметры Windows → Учётные записи → Варианты входа.";
@@ -7938,8 +7935,6 @@
 "settingsWebSearchUseResult" = "Найденные страницы, для члена экипажа, который спросил";
 "settingsWebsiteSignInsAutomaticFailed" = "%1$@ сейчас не может изменить это разрешение.";
 "settingsWebsiteSignInsEmpty" = "Пока нет. Сайт появится здесь, когда вы войдёте на него в браузере задачи и вернёте управление.";
-"settingsWebsiteSignInsHeading" = "Входы на сайты";
-"settingsWebsiteSignInsLead" = "Сайты, на которые вы вошли в браузере задачи. Каждый компьютер хранит свои входы в собственном профиле браузера. Для каждого сайта следующие задачи либо используют вход, не спрашивая, либо каждый раз спрашивают вас.";
 "settingsWebsiteSignInsOn" = "На компьютере %1$@";
 "settingsWebsiteSignInsRemove" = "Удалить";
 "settingsWebsiteSignInsRemoveAll" = "Удалить все";
@@ -7987,8 +7982,6 @@
 "settleMergingChange" = "Идёт слияние %1$@";
 "settleMergingChangeAfterTurn" = "Слияние %1$@ выполнится, когда член экипажа закончит текущую работу";
 "settleProjectAddressChanged" = "Адрес проекта изменился. Покажите новую карточку слияния.";
-"shareAddNote" = "Добавить пометку";
-"shareAddNoteOnWords" = "Добавить пометку";
 "shareAddYourName" = "Добавить своё имя";
 "shareAuthorNote" = "%1$@ (поделился этой карточкой)";
 "shareCancel" = "Отменить";
@@ -8027,7 +8020,6 @@
 "shareNameLabel" = "Ваше имя";
 "shareNamePlaceholder" = "Ваше имя (необязательно)";
 "shareNameUnchecked" = "%1$@ (имя не проверено)";
-"shareNoNotes" = "Пометок пока нет. Выделите слова в карточке или укажите на её часть, чтобы оставить пометку.";
 "shareNotSent" = "Не получилось отправить. Повторите попытку через минуту.";
 "shareNoteLabel" = "Ваша пометка";
 "shareNotePlaceholder" = "Ваша пометка. Её увидят все, у кого есть ссылка.";
@@ -8041,7 +8033,6 @@
 "sharePicture" = "Изображение";
 "sharePlaceIn" = "Место в: %1$@";
 "sharePointAt" = "Указать";
-"sharePointing" = "Указание: выберите часть";
 "sharePost" = "Опубликовать";
 "shareQuestionsFull" = "Эта карточка не принимает голоса по новым вопросам.";
 "shareReasonCopyright" = "Копирует чужую работу";

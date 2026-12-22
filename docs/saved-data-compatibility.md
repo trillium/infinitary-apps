@@ -21,6 +21,8 @@ The migration history guard refuses a build that predates the new column before 
 
 `cards.snoozed_until` stores the epoch milliseconds a put-aside card returns; it is null on every existing card and is read only beside `minimized`.
 `CardStore` is its one writer, and no published view reads it.
+The fork's 0.8.18-line builds recorded migrations at different places around it: one from before Snooze recorded the quiet look and task time totals where the column's migration now sits, so the migration list skips it there.
+Every full open therefore adds the column when it is missing, after the list has run (`migrate` in `src/core/storage/db.ts`).
 A build from before the column refuses the data folder once a build with Snooze has run on it (the migration history guard below), and rolling back means switching to the older build before that run or restoring the copy kept before it.
 
 ## Before services start

@@ -3553,7 +3553,6 @@
 "phoneCardsChoosePhotos" = "選擇照片";
 "phoneCardsChosen" = "已選擇";
 "phoneCardsDoThisOn" = "請在 %1$@ 上進行。";
-"phoneCardsKindEnded" = "已結束";
 "phoneCardsPagerPast" = "過去的卡片";
 "phoneCardsPagerPosition" = "%1$@/%2$@";
 "phoneCardsPhotoNotAdded" = "無法加入這張照片。請選擇另一張。";
@@ -4799,8 +4798,6 @@
 "secretsApprovalAllowed" = "已允許。這次執行的機密現在為「一律允許」。";
 "secretsApprovalAlways" = "任何程式、任何任務、你的任何電腦，直到你在設定中關閉";
 "secretsApprovalAlwaysCap" = "「一律允許」適合設有支出上限的金鑰。";
-"secretsApprovalAlwaysOn" = "%1$@ 上完全相同的這次執行，來自任何任務，直到在設定中移除";
-"secretsApprovalAlwaysProject" = "此專案中完全相同的這次執行，在你的任何一台電腦上，來自任何任務，直到在設定中移除";
 "secretsApprovalAskedApp" = "由 Infinitary 自己提出，不是某項任務。";
 "secretsApprovalCannotConfirm" = "這台電腦無法確認是你本人，因此不提供允許，也沒有手機、Mac 或 Windows 電腦核准使用機密。在 Linux 上，.deb 或 .rpm 安裝套件會安裝這項確認；AppImage 無法安裝。";
 "secretsApprovalCannotConfirmNoPassword" = "這台電腦無法確認是你本人，因此不提供允許，也沒有手機、Mac 或 Windows 電腦核准使用機密。你的 Windows 帳戶沒有密碼：請在 Windows 設定、帳戶、登入選項中設定一個。";
@@ -7938,8 +7935,6 @@
 "settingsWebSearchUseResult" = "找到的網頁，交給提問的船員";
 "settingsWebsiteSignInsAutomaticFailed" = "%1$@ 目前無法變更這項權限。";
 "settingsWebsiteSignInsEmpty" = "還沒有。在任務的瀏覽器中登入一個網站並交還控制權後，它就會出現在這裡。";
-"settingsWebsiteSignInsHeading" = "網站登入";
-"settingsWebsiteSignInsLead" = "你在任務的瀏覽器中登入過的網站。每台電腦都在自己的瀏覽器設定檔中保留各自的登入。可以為每個網站選擇之後的任務直接使用，還是每次都先問你。";
 "settingsWebsiteSignInsOn" = "%1$@ 上";
 "settingsWebsiteSignInsRemove" = "移除";
 "settingsWebsiteSignInsRemoveAll" = "全部移除";
@@ -7987,8 +7982,6 @@
 "settleMergingChange" = "正在合併 %1$@";
 "settleMergingChangeAfterTurn" = "等負責的船員做完手邊的事，就合併 %1$@";
 "settleProjectAddressChanged" = "專案位址已變更。請顯示一張新的合併卡片。";
-"shareAddNote" = "新增筆記";
-"shareAddNoteOnWords" = "新增筆記";
 "shareAddYourName" = "加上你的名字";
 "shareAuthorNote" = "%1$@（分享了這張卡片）";
 "shareCancel" = "取消";
@@ -8027,7 +8020,6 @@
 "shareNameLabel" = "你的名字";
 "shareNamePlaceholder" = "你的名字（選填）";
 "shareNameUnchecked" = "%1$@（名字未經查證）";
-"shareNoNotes" = "還沒有筆記。選取卡片中的文字或指向某個部分，就能留下筆記。";
 "shareNotSent" = "沒有送出成功。請一分鐘後再試。";
 "shareNoteLabel" = "你的筆記";
 "shareNotePlaceholder" = "你的筆記。所有擁有連結的人都看得到。";
@@ -8041,7 +8033,6 @@
 "sharePicture" = "圖片";
 "sharePlaceIn" = "所在位置：%1$@";
 "sharePointAt" = "指向";
-"sharePointing" = "指向中：選擇一個部分";
 "sharePost" = "發布";
 "shareQuestionsFull" = "這張卡片不再接受更多問題的投票。";
 "shareReasonCopyright" = "抄襲他人的作品";

@@ -289,6 +289,16 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   { section: "keyboard", item: "cursorless-colors", title: m.settingsKeyboardCursorlessColors },
   { section: "keyboard", item: "cursorless-shapes", title: m.settingsKeyboardCursorlessShapes },
+  {
+    section: "keyboard",
+    item: "cursorless-separators",
+    title: m.settingsKeyboardCursorlessSeparators,
+  },
+  {
+    section: "keyboard",
+    item: "cursorless-stability",
+    title: m.settingsKeyboardCursorlessStability,
+  },
   // Drawn only where this computer supports the cards overlay, which Keyboard reads.
   {
     section: "keyboard",

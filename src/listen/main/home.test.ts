@@ -90,6 +90,28 @@ describe("ListenHome.act", () => {
     expect(asked).toEqual([]);
   });
 
+  it("presses a consent button after its spoken yes, as the first mate does on the captain's words", async () => {
+    // The captain's ruling on FORK-1013's review: Listen may press consent buttons.
+    const card = {
+      ...BASE,
+      id: "card-cost",
+      title: "A run needs your yes to spend",
+      body: "<p>The next run costs about two dollars.</p>",
+      actions: [
+        {
+          id: "allow",
+          label: "Allow the cost",
+          default: true,
+          effect: { kind: "host", op: "allow-cost" },
+        },
+        { id: "later", label: "Not now" },
+      ],
+    } as Card;
+    const { asked, listen } = home([card]);
+    await listen.act({ cardId: card.id, version: {}, buttonId: "allow", answers: [] });
+    expect(asked).toEqual(["inf:cards:act"]);
+  });
+
   it("holds the suggested button while a required question has no answer", async () => {
     const card = {
       ...BASE,

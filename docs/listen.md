@@ -64,7 +64,8 @@ A number, an ordinal or the words of one offered label picks that option or choi
 A card's questions come first, one at a time, each with its options by number; an optional one can be skipped, which keeps the card's own answer.
 A button that needs a question answered first says so and asks it.
 Every press waits for a spoken yes, except a note's Got it, which is sent at once.
-A button only the main window presses, one that opens a screen or page of the window, goes with what is typed in its fields or sets what a service may do, is named as such and never pressed.
+A button only the main window presses, one that opens a screen or page of the window or goes with what is typed in its fields, is named as such and never pressed.
+A button that grants a consent, such as allowing a cost, is pressed after the same spoken yes, as the first mate presses it on the captain's typed words.
 After a press, Listen says what it sent and moves to the next card; a refusal, or an error such as the first mate out of reach, is said with its reason, and the choices are offered again.
 
 These words work at any time: repeat (the question or choices again), summary (the whole card from its title), choices, next, back, stop, down and up; skip passes an optional question.

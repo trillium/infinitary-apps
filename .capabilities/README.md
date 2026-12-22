@@ -48,6 +48,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Ask on each change as a fork project's Target project](ask-on-each-change-target.md) | kept | none |
 | [A task browser's loopback connections held in a relay process](browser-loopback-relay.md) | kept | none |
 | [Crewmates stop a server by ending only the program listening on its port](crew-port-stop-listener-only.md) | kept | none |
+| [Ollama, llama.cpp and MLX presets in the Custom API form](local-server-presets.md) | kept | none |
 | [First mate tool fixes: card-less answer and flat review_of](first-mate-tool-refusals.md) | kept | none |
 | [Fork CI and test gate fixes](fork-ci-and-test-gates.md) | kept | none |
 | [The phone app built as the fork's own alpha beside the App Store app](phone-alpha-variant.md) | kept | none |

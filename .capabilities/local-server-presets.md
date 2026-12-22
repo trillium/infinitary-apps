@@ -1,0 +1,25 @@
+# Ollama, llama.cpp and MLX presets in the Custom API form
+
+- Status: kept (compared with upstream main a5f3b9c006)
+- Commits: none yet (named once it lands on the fork's main)
+- Upstream change: none
+
+## What
+
+The Add a custom API form offers Ollama, llama.cpp server and MLX server buttons. A button fills the name, the server's usual address, Chat Completions and no key, then lists the server's models. Each model added starts Free and kept to Simple work only, and a llama.cpp server's window is read from its /props.
+
+## Why
+
+A local model should take one press to connect, and a small local model should not be handed hard work.
+
+## Where it lives
+
+src/renderer/src/accounts/CustomPresets.tsx, customApiPresets.ts, CustomApiForm.tsx (a small hook), src/core/pi/customApiCheck.ts, customApiAccounts.ts, src/core/routing/remoteSimpleOnly.ts, docs/custom-api.md
+
+## Checked against upstream
+
+Upstream's form has no presets and no per-model Simple work only fact on a custom line.
+
+## For the merge
+
+Keep. CustomApiForm.tsx is an upstream file; the fork's change there is the preset row, one effect and the line fields.

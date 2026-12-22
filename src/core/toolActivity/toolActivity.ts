@@ -1,3 +1,9 @@
+import {
+  ARGS_SHOWN,
+  RETURNED_SHOWN,
+  type SentToolCall,
+  TOOL_NAME_SHOWN,
+} from "@shared/toolActivity";
 import { PicturedAnswer } from "../connector/screenshotTool";
 import { redactDeep, redactObserveText } from "../observe/redact";
 import type { BoundTool, ToolOutput } from "../session/tools";
@@ -13,10 +19,13 @@ import { ANSWER_HIDDEN, hiddenCommandWords, hiddenRequest } from "./credentialRe
 
 /** How many events the feed keeps; the oldest goes first. */
 export const TOOL_ACTIVITY_KEPT = 200;
-/** The most characters of a call's arguments an event keeps. */
-export const ARGS_SHOWN = 2_000;
-/** The most characters of what a call returned an event keeps. */
-export const RETURNED_SHOWN = 4_000;
+export {
+  ARGS_SHOWN,
+  CREW_CALLER,
+  FIRST_MATE_CALLER,
+  PERSON_CALLER,
+  RETURNED_SHOWN,
+} from "@shared/toolActivity";
 
 export type ToolActivityEvent = {
   /** Counts up from 1 since the feed last turned on, so a reader asks only for what is newer. */
@@ -48,25 +57,26 @@ export type ToolActivityEvent = {
   returnedOmitted: number;
   /** How many pictures came back beside the words. */
   pictures: number;
+  /** The computer the call ran on, for a call another computer sent; absent for this computer's own. */
+  computer?: string;
 };
-
-/**
- * The caller ids of calls no task makes: the first mate's, the person's own at
- * the command door, and the crew's programs there. The page words each one.
- */
-export const FIRST_MATE_CALLER = "firstmate";
-export const PERSON_CALLER = "you";
-export const CREW_CALLER = "crew";
 
 /** Who called: a fixed name, or a task whose key is read when the call ends. */
 export type ToolCaller = string | { task: string };
 
 type Listener = (event: ToolActivityEvent) => void;
 
+/**
+ * Sends one call this computer ran to the home that keeps the feed, on a
+ * computer whose app keeps no feed of its own: true when it took the call.
+ */
+export type ToolActivitySender = (caller: ToolCaller, call: SentToolCall) => boolean;
+
 let enabled = false;
 let seq = 0;
 let kept: ToolActivityEvent[] = [];
 const listeners = new Set<Listener>();
+const senders = new Set<ToolActivitySender>();
 const switches = new Set<(on: boolean) => void>();
 let keyOf: (taskId: string) => string | undefined = () => undefined;
 
@@ -107,6 +117,16 @@ export function onToolActivitySwitch(heard: (on: boolean) => void): () => void {
 export function onToolActivity(heard: Listener): () => void {
   listeners.add(heard);
   return () => listeners.delete(heard);
+}
+
+/**
+ * Hands each call this computer runs to `send` while it keeps no feed of its
+ * own (docs/tool-activity.md, "Calls on other computers"); returns its stop.
+ * A call no sender takes is not shown anywhere.
+ */
+export function sendToolActivity(send: ToolActivitySender): () => void {
+  senders.add(send);
+  return () => senders.delete(send);
 }
 
 /** The newest event's number, 0 while none is kept. */
@@ -167,9 +187,24 @@ function errorWords(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
+function keep(event: Omit<ToolActivityEvent, "seq">): void {
+  seq += 1;
+  const numbered: ToolActivityEvent = { seq, ...event };
+  kept.push(numbered);
+  if (kept.length > TOOL_ACTIVITY_KEPT) kept = kept.slice(kept.length - TOOL_ACTIVITY_KEPT);
+  for (const heard of listeners) {
+    try {
+      heard(numbered);
+    } catch {
+      // One reader's fault never stops the others.
+    }
+  }
+}
+
 /**
- * Records one finished call. Never throws, and never changes what the call
- * answered: a fault here is the feed's alone.
+ * Records one finished call: kept here while the setting is on, or handed to
+ * a sender on a computer whose home keeps the feed. Never throws, and never
+ * changes what the call answered: a fault here is the feed's alone.
  */
 export function recordToolActivity(call: {
   kind: ToolActivityEvent["kind"];
@@ -182,21 +217,18 @@ export function recordToolActivity(call: {
   returned: string;
   pictures?: number;
 }): void {
-  if (!enabled) return;
+  if (!enabled && senders.size === 0) return;
   try {
     const at = Date.now();
     const args = cut(asJson(redactDeep(call.args)), ARGS_SHOWN);
     const returned = cut(redactObserveText(call.returned), RETURNED_SHOWN);
     // A command's line carries its arguments, inline JSON included, up to the channel's whole request.
     const ran = cut(redactObserveText(call.ran), ARGS_SHOWN);
-    seq += 1;
-    const event: ToolActivityEvent = {
-      seq,
+    const shaped: SentToolCall = {
       at,
       kind: call.kind,
-      tool: call.tool,
+      tool: call.tool.slice(0, TOOL_NAME_SHOWN),
       ran: ran.text,
-      caller: callerName(call.caller),
       outcome: call.ok ? "ok" : "error",
       durationMs: Math.max(0, at - call.started),
       args: args.text,
@@ -205,17 +237,40 @@ export function recordToolActivity(call: {
       returnedOmitted: returned.omitted,
       pictures: call.pictures ?? 0,
     };
-    kept.push(event);
-    if (kept.length > TOOL_ACTIVITY_KEPT) kept = kept.slice(kept.length - TOOL_ACTIVITY_KEPT);
-    for (const heard of listeners) {
-      try {
-        heard(event);
-      } catch {
-        // One reader's fault never stops the others.
-      }
+    if (enabled) {
+      keep({ ...shaped, caller: callerName(call.caller) });
+      return;
     }
+    for (const send of senders) if (send(call.caller, shaped)) return;
   } catch {
     // The feed shows calls; it never fails one.
+  }
+}
+
+/**
+ * Keeps calls another computer sent while the setting is on: a crewmate's
+ * placed there, or the person's at a window that controls this first mate,
+ * each under its caller and that computer's name. What came is redacted
+ * again here, so a sender's older patterns never decide alone what the page
+ * shows.
+ */
+export function keepSentToolActivity(
+  calls: readonly (SentToolCall & { caller: string })[],
+  computer: string | undefined,
+): void {
+  if (!enabled) return;
+  for (const call of calls) {
+    try {
+      keep({
+        ...call,
+        ran: redactObserveText(call.ran),
+        args: redactObserveText(call.args),
+        returned: redactObserveText(call.returned),
+        ...(computer ? { computer } : {}),
+      });
+    } catch {
+      // One call's fault never drops the others.
+    }
   }
 }
 

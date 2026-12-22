@@ -40,6 +40,7 @@ import {
   holdsPrivateNetwork,
   tailscaleReport,
 } from "@core/tailscale/privateNetwork";
+import { type SentDoorCall, sendDoorCalls } from "@core/toolActivity/sendHome";
 import { AppFollowsHome } from "@core/update/appFollowsHome";
 import type { UpdateChecker } from "@core/update/updateChecker";
 import {
@@ -893,6 +894,11 @@ export class ViewBackend {
   /** Whether the command's switch there was last heard on; null before it was heard. */
   commandOn(): boolean | null {
     return this.commands.on;
+  }
+
+  /** Sends what this computer's own door ran to that first mate's tool-call feed (docs/tool-activity.md). */
+  sendToolActivity(calls: SentDoorCall[]): Promise<void> {
+    return sendDoorCalls(this.link, calls);
   }
 
   thisMac(): ThisMac {

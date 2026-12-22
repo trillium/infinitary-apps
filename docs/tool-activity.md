@@ -17,7 +17,7 @@ Each call is recorded once, when it ends, by the one seam it passes through:
 A person's `mcp-call` is quiet at the door, since the connector records the tool call it relays.
 The load wrapper's own requests (`claim`, `receipt`, `peak`, `own`) are quiet too: `infinitary-load-axi run -- <program>` runs its program in the shell, never through the channel (`resources/axi-bin/infinitary-load-run`), so a load run does not show at all.
 A model program's own tools, such as a crewmate's shell, file and search tools, are not Infinitary's and are not recorded; an Infinitary command run in that shell is.
-A crewmate placed on another computer runs its tools and its commands there, and a computer whose window controls this first mate runs the person's commands at its own door (`windowDoor.ts`), asking this computer only for their answers, so neither shows on this page yet.
+Calls that run on another computer reach this feed from there ("Calls on other computers").
 
 ## What a call keeps
 
@@ -44,7 +44,24 @@ Recording never throws: a fault in the feed leaves the call's answer as it was.
 The core reads it at start (`startToolActivity`, `src/core/index.ts`), and `inf:settings:tool-activity:set` turns it at once.
 Off forgets every kept call, starts the count again from 1, and closes the page's listener; on opens it again at the same port.
 The first mate turns it on the captain's ask with the `tool-activity` catalog line (`src/shared/toolActivityActions.ts`); a panel never does.
-A window-only computer never starts the core, so it records nothing and listens nowhere.
+A window-only computer never starts the core, so it keeps nothing and listens nowhere; it sends its door's commands to the first mate its window shows.
+
+## Calls on other computers
+
+A crewmate placed on another computer runs its tools and commands there, and a computer whose window controls this first mate runs the person's commands at its own door (`windowDoor.ts`); each sends what it ran to this first mate's feed.
+A computer whose app keeps no feed hands each call, redacted and cut there as here, to a sender (`sendToolActivity`) that `src/core/toolActivity/sendHome.ts` installs:
+
+- A computer that runs work wraps a placed crewmate's tools where its `SessionHost` builds them, and its task channel's `AxiChannel.handle` records the crewmate's commands, both under the task; `startConversations` sends them with the work request `inf:work:tool-activity`.
+- A window that controls this first mate sends what its door ran, the person's or the crew's programs', with `inf:tool-activity:ran` over the shown view's link (`ViewBackend.sendToolActivity`), from the door `Shell.syncDoor` opens until it closes.
+
+A sender sends one request at a time for each task, or for the door, with up to 50 calls in the order they ended, and keeps at most 200 waiting.
+A request is said once, while this computer is in reach: one that fails is dropped with its calls, which never show.
+Both senders wait for this computer to list `tool-activity-elsewhere` and send nothing to an older one.
+The other computers have no switch of their own: this computer keeps a sent call only while its switch is on, and drops it otherwise (`keepSentToolActivity`).
+It keeps a placed task's call under the task's key and the door's under `you` or `crew`, each with the sending computer's name, and redacts the words again, so a sender's older patterns never decide alone what the page shows.
+A placed task's call is kept before the task's closed check, so a call that ended as the task closed still shows.
+The page shows the computer's name beside the caller, in the large view and in the call's row; its time is that computer's clock, and the list is in the order calls arrived.
+A computer whose own first mate runs keeps its own feed and sends nothing.
 
 ## The page
 

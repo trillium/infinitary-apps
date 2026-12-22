@@ -5,6 +5,7 @@ import type { PlacedEventRecord } from "@shared/work";
 import { errorText } from "../personal/errorText";
 import type { SecretUsesElsewhere } from "../session/tools";
 import { TaskService } from "../tasks/taskService";
+import { keepSentToolActivity } from "../toolActivity/toolActivity";
 import type { PlacedHost } from "./crewMachines";
 import { answerCall, type CallbackReach, NotHeldHere, replayReport } from "./placedCallbacks";
 import { reportOf } from "./placedLedger";
@@ -72,6 +73,15 @@ export class PlacedRequests {
     const asked = request as { task: string; callId?: string };
     const record = this.options.tasks.get(asked.task);
     if (record?.deviceId !== deviceId) throw new Error(NO_PLACED_TASK);
+    // Before the closed check: a call that ended as its task closed still shows (docs/tool-activity.md).
+    if (channel === "inf:work:tool-activity") {
+      const { calls } = request as InvokeRequest<"inf:work:tool-activity">[0];
+      keepSentToolActivity(
+        calls.map((call) => ({ ...call, caller: record.key })),
+        this.reach.nameOf(deviceId),
+      );
+      return { ok: true } as InvokeResponse<C>;
+    }
     // A browser that stops as its task closes copies a saved sign-in back
     // after the close (docs/task-browser.md, "On another computer").
     const copyBack =

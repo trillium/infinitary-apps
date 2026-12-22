@@ -10,7 +10,8 @@ import * as m from "@shared/i18n/messages.generated";
  * large marked, any of which a press draws large instead; it follows the
  * feed through `/live/events`, or by reading `/live/recent` every two seconds
  * where a page has no EventSource. Its reads name root paths, which a web
- * view that runs the copied page answers against the page's own address.
+ * view that runs the copied page answers against the page's own address. A
+ * call another computer sent names that computer beside its caller.
  */
 
 /** How often a page with no event stream reads the feed, in milliseconds. */
@@ -85,7 +86,9 @@ const PAGE_SCRIPT = `
     const line = make("div", "ta-line");
     const chip = make("span", "ta-chip", event.outcome === "ok" ? W.ok : W.error);
     chip.dataset.outcome = event.outcome;
-    line.append(make("span", "ta-name", event.tool), make("span", "ta-chip", who(event.caller)), chip);
+    line.append(make("span", "ta-name", event.tool), make("span", "ta-chip", who(event.caller)));
+    if (event.computer) line.append(make("span", "ta-chip", event.computer));
+    line.append(chip);
     const meta = make("div", "ta-meta", clock(event.at) + " · " + took(event.durationMs) + (event.pictures > 0 ? " · " + event.pictures + " " + W.pictures : ""));
     const ran = event.ran + (event.args ? "\\n" + pretty(event.args) : "");
     now.append(line, meta, block(W.ran, ran, event.argsOmitted), block(W.returned, event.returned ? pretty(event.returned) : W.nothing, event.returnedOmitted));
@@ -100,7 +103,7 @@ const PAGE_SCRIPT = `
       row.type = "button";
       row.dataset.outcome = event.outcome;
       row.setAttribute("aria-current", String(event.seq === current));
-      row.append(make("span", "ta-meta", clock(event.at)), make("span", "ta-row-tool", event.tool), make("span", "ta-row-said", who(event.caller) + " · " + firstLine(event.returned)), make("span", "ta-meta", took(event.durationMs)));
+      row.append(make("span", "ta-meta", clock(event.at)), make("span", "ta-row-tool", event.tool), make("span", "ta-row-said", who(event.caller) + (event.computer ? " · " + event.computer : "") + " · " + firstLine(event.returned)), make("span", "ta-meta", took(event.durationMs)));
       row.addEventListener("click", () => { chosen = event.seq; draw(); });
       item.append(row);
       list.append(item);

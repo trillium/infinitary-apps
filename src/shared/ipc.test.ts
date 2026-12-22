@@ -940,6 +940,8 @@ describe("ipc contract", () => {
       "inf:tasks:keys",
       "inf:tasks:opened",
       "inf:tasks:search",
+      // A window's door sends what it ran to that first mate's tool-call feed (docs/tool-activity.md).
+      "inf:tool-activity:ran",
       // A view's export reads the first mate's interaction trail (docs/interaction-trail.md).
       "inf:trail:records",
       "inf:usage:reporting",
@@ -1028,6 +1030,7 @@ describe("ipc contract", () => {
       "inf:work:tailscale",
       "inf:work:task-command-facts",
       "inf:work:tasks",
+      "inf:work:tool-activity",
       "inf:work:typeface",
       "inf:work:use-integration",
       "inf:work:web-read",

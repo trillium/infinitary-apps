@@ -200,7 +200,7 @@ export const IPHONE_PARTS_WITHOUT_ANDROID: readonly { part: string; why: string 
   },
   {
     part: "cards-snooze",
-    why: "the Android app does not snooze a card yet; Phase 2 builds the time menu on a hold of the minus and its check (docs/android.md)",
+    why: "the Android app does not snooze a card yet; FORK-1183 builds the time menu on a hold of the minus and its check",
   },
 ];
 

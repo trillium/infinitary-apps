@@ -883,7 +883,7 @@ Once a production move is live in Play, `GOOGLE_PLAY_PAGE` in `src/shared/sitePa
 The ledger is empty.
 Every part in `PHONE_PARTS` names its Android counterpart through `ANDROID_PARTS`'s `iphone` field; `weak-link` uses a kit test instead of driving a screen.
 A new iPhone part adds its Android check in the same change.
-`IPHONE_PARTS_WITHOUT_ANDROID` in `scripts/android-test-plan.ts` lists the two iPhone parts with no Android check: `screens`, because a screen is a desktop window or an iPhone or iPad app (`docs/screens.md`), and `cards-snooze`, because the Android app does not snooze a card yet and Phase 2 builds the time menu on a hold of the minus with its check; a new exclusion needs its reason there and a line here.
+`IPHONE_PARTS_WITHOUT_ANDROID` in `scripts/android-test-plan.ts` lists the two iPhone parts with no Android check: `screens`, because a screen is a desktop window or an iPhone or iPad app (`docs/screens.md`), and `cards-snooze`, because the Android app does not snooze a card yet and FORK-1183 builds the time menu on a hold of the minus with its check; a new exclusion needs its reason there and a line here.
 The parity test refuses a phase-only row or a missing counterpart.
 
 The native phrase check compares generated catalog IDs used by production Swift and Kotlin and native metadata, not the full catalog bundled by both.

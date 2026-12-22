@@ -1,6 +1,15 @@
 {
   "ios": [
     {
+      "reason": "Tracked shared behavior (FORK-1183): the Android app does not snooze a card yet, and its task builds the time menu and Snoozed until rows.",
+      "phrases": [
+        "nowPanelRowSnoozedUntil",
+        "refuseOnlyAnOpenCardCanBeSnoozed",
+        "refuseTonightIsOfferedUntil8",
+        "uiCardSnoozedUntil"
+      ]
+    },
+    {
       "reason": "Apple’s Local Network permission and iOS system permission prompts; Android has its own system prompts.",
       "phrases": [
         "phoneAddressLookingNotAllowed",

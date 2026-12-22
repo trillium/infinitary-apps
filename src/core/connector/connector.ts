@@ -175,7 +175,11 @@ export class Connector {
     return this.options.admins?.on() ?? true;
   }
 
-  /** The captain's switch in Settings. A connect card still waiting is revised, so it offers the admin tick only while it counts. */
+  /**
+   * The captain's switch in Settings. A connect card still waiting is revised, so it offers the
+   * admin tick only while it counts; turned off, a press card asking for `connector` comes down,
+   * since no click gives it then.
+   */
   turnAdmins(on: boolean): void {
     this.options.admins?.turn(on);
     for (const name of this.store.names()) {
@@ -183,6 +187,10 @@ export class Connector {
       if (found?.card !== undefined)
         this.options.reviseCard(found.card, this.cardBody(name, found.asked));
     }
+    if (on) return;
+    // i18n-exempt: the reason is kept on the record for the crew, in English
+    for (const name of this.store.endPressAsks("connector"))
+      this.options.withdrawCard(`${PRESS_CARD_PREFIX}${name}`, "admin programs were turned off");
   }
 
   /** The consents the captain can give now: every one, but `connector` only while admins are on. */

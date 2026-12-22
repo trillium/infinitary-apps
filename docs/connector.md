@@ -278,6 +278,7 @@ While it is off, the `connector` consent counts for no program:
 
 Each refusal a program or a terminal reads names the switch (`adminsOffWords` in `grants.ts`).
 Turning it revises each connect card still waiting where it is, so one put aside or snoozed stays so (`docs/card-threads.md`, "Snooze").
+Turning it off also takes down a press card raised earlier for a press that needs `connector`, and ends that ask (`ConnectorStore.endPressAsks`), since nothing could give it; the program's next press while the switch is on asks again.
 A program that holds the consent keeps it without effect, and the captain can still clear it; an edit of the file that adds it is kept the same way.
 What admins gave other programs before stays, and the captain's own ticks, command and connect cards work as before.
 Turned on again, it counts on each program's next call, with no new tick, and the two tools appear once the program lists its tools again.

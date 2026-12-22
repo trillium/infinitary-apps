@@ -40,6 +40,13 @@ function pageId(): string {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+let ownPage: string | undefined;
+
+/** This load's page id as the host's kept log lines name it; undefined outside the web view. */
+export function ownLogPage(): string | undefined {
+  return ownPage;
+}
+
 export type ClientLog = {
   page: string;
   /** Starts sending: everything held so far, then each new line. */
@@ -61,6 +68,7 @@ export function startClientLog(
   const con = options.console ?? console;
   const now = options.now ?? Date.now;
   const page = pageId();
+  ownPage = page;
   const held: WebViewLogEntry[] = [];
   let seq = 0;
   let sender: ((page: string, entries: WebViewLogEntry[]) => void) | null = null;

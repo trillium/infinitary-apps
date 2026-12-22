@@ -91,7 +91,7 @@ test("the first mate's state read answers this window's build and its own state"
   expect(named.exitCode, named.stdout).toBe(0);
   const state = JSON.parse(named.stdout).value.asked.state as {
     screen: string;
-    build: { app: string };
+    build: { app: string; page?: string };
     window: { appWidth: number; theme: string };
     showing: { conversation: boolean };
     link: { state: string };
@@ -99,6 +99,8 @@ test("the first mate's state read answers this window's build and its own state"
   };
   expect(state.screen).toBe(own?.screen);
   expect(state.build.app).not.toBe("");
+  // The page's own commit is stamped into the built bundle, which a page loaded before an update would differ from.
+  expect(state.build.page).toMatch(/^[a-f0-9]{40,64}$/);
   expect(state.window.appWidth).toBeGreaterThan(0);
   expect(["light", "dark"]).toContain(state.window.theme);
   expect(state.link.state).toBe("live");

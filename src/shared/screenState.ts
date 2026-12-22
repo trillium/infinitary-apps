@@ -91,6 +91,8 @@ export const pageStateSchema = z.strictObject({
   /** The screen the page is, so a read can tell which of an app's windows answered. */
   screen: screenIdSchema,
   page: commitSchema.optional(),
+  /** For a web page: its id in the web view's kept log lines, which keeps another page's errors out of its answer. */
+  logPage: z.string().max(36).optional(),
   window: stateWindowSchema,
   showing: stateShowingSchema,
   link: stateLinkSchema,

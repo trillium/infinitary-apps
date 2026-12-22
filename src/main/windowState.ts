@@ -1,3 +1,4 @@
+import { readTrail } from "@core/interactionTrail/trailLog";
 import type { BuildIdentity } from "@shared/buildIdentity";
 import { clip } from "@shared/interactionTrail";
 import {
@@ -23,7 +24,7 @@ export type StateSources = {
   /** The window that answered, as the system draws it; none while no window is open. */
   frame: () => { width: number; height: number; fullScreen: boolean } | undefined;
   /** The errors since the app started, oldest first: the window's trail, or for the web view's page its client log. */
-  errors: (page: "window" | "browser") => KeptError[];
+  errors: (page: "window" | "browser", logPage?: string) => KeptError[];
 };
 
 const MESSAGE_MAX = 500;
@@ -82,9 +83,18 @@ export function windowStateRuns(
       showing: page.showing,
       link: page.link,
       errors: sources
-        .errors(onPage ? "browser" : "window")
+        .errors(onPage ? "browser" : "window", page.logPage)
         .slice(-SCREEN_STATE_ERRORS)
         .map((error) => reportedError(error, home)),
     } satisfies ScreenState;
   };
+}
+
+/** The errors the window raised since `since`, from the interaction trail's file: the window's side only, oldest first. */
+export function windowTrailErrors(path: string, since: number): KeptError[] {
+  const errors: KeptError[] = [];
+  for (const record of readTrail(path, since))
+    if (record.kind === "error" && record.side === "window")
+      errors.push({ at: record.at, message: record.message, stack: record.stack });
+  return errors;
 }

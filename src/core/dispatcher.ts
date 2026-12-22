@@ -945,6 +945,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       devices: () => services.devices.list(),
       ownName: () => services.ownComputerName,
       running: () => services.workDevices.runningVersions(),
+      localHello: () => services.workDevices.localView(),
       welcomedAt: (deviceId) => services.workDevices.viewWelcomedAt(deviceId),
       supports: (deviceId, phone) =>
         phone

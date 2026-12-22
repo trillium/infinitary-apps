@@ -42,6 +42,7 @@ export type WorkDeviceLink = Pick<HomeConnection, "ask" | "onWorkDevice" | "onVi
       | "onAppSent"
       | "runningVersions"
       | "viewWelcomedAt"
+      | "localView"
       | "hold"
       | "moved"
       | "goodbye"
@@ -252,6 +253,10 @@ export class WorkDevices {
     one?: boolean,
   ): boolean {
     return this.link?.liveToView?.(deviceId, channel, payload, change, one) ?? false;
+  }
+
+  localView() {
+    return this.link?.localView?.();
   }
 
   viewWelcomedAt(deviceId: string): number | undefined {

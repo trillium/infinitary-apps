@@ -1653,6 +1653,18 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         .map((client) => client.welcomedAt as number);
       return times.length ? Math.min(...times) : undefined;
     },
+    localView: () => {
+      const client = [...(run?.clients ?? [])].find(
+        (one) => one.welcomed && !one.closing && one.local && one.role === "view",
+      );
+      return client
+        ? {
+            version: client.appVersion ?? null,
+            ...(client.build ? { build: client.build } : {}),
+            changes: client.changes ?? [],
+          }
+        : undefined;
+    },
     framing: (deviceId, channel) => {
       const client = workClient(deviceId, false);
       return client ? { id: nextAsk, spelled: channelIn(channel, client.spelling) } : undefined;

@@ -360,6 +360,13 @@ export type HomeConnection = {
   runningVersions(): RunningDeviceVersion[];
   /** When this device's oldest live window connection was welcomed, in milliseconds since the epoch; undefined with none. */
   viewWelcomedAt?(deviceId: string): number | undefined;
+  /**
+   * What the window on this computer, which connects through the local door, said in its hello: a window
+   * beside a first mate a command started is its own process and may run another build; undefined with none.
+   */
+  localView?():
+    | { version: string | null; build?: BuildIdentity; changes: readonly string[] }
+    | undefined;
   /** Whether a reachable window can send changes and lists this feature in its hello. */
   viewSupports?(device: string, change: string): boolean;
   /** Whether a connected phone that can send changes lists this feature in its hello. */

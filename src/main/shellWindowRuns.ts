@@ -2,14 +2,13 @@ import { execFile } from "node:child_process";
 import { homedir } from "node:os";
 import { hostEnv } from "@core/hostEnv";
 import { trailSystemOf } from "@core/interactionTrail/env";
-import { readTrail } from "@core/interactionTrail/trailLog";
 import { appPathsFor } from "@core/paths";
 import { hostPlatform } from "@core/platform";
 import { app } from "electron";
 import { ownBuildIdentity } from "./buildIdentity";
 import { controlWindow } from "./windowControls";
 import { WindowRuns } from "./windowRuns";
-import { type KeptError, windowStateRuns } from "./windowState";
+import { windowStateRuns, windowTrailErrors } from "./windowState";
 import { openMainWindows } from "./windows";
 
 /** The main window an ask goes to: the focused one, else the first. */
@@ -40,7 +39,7 @@ export const windowRuns = new WindowRuns({
   },
 });
 
-type WebLogs = () => { at: number; level: string; text: string }[];
+type WebLogs = () => { at: number; page: string; level: string; text: string }[];
 let webLogs: WebLogs = () => [];
 
 /** Names where the web view's page lines are read from (`webView/start.ts`), for a state read of its page. */
@@ -66,14 +65,8 @@ function uncommittedFiles(): Promise<number | undefined> {
   });
 }
 
-function windowErrors(): KeptError[] {
-  const path = appPathsFor(app.getPath("userData")).trailLogPath;
-  const errors: KeptError[] = [];
-  for (const record of readTrail(path, STARTED_AT))
-    if (record.kind === "error" && record.side === "window")
-      errors.push({ at: record.at, message: record.message, stack: record.stack });
-  return errors;
-}
+const windowErrors = () =>
+  windowTrailErrors(appPathsFor(app.getPath("userData")).trailLogPath, STARTED_AT);
 
 /**
  * Every window ask the shell page answers, and the state ask the app
@@ -98,10 +91,10 @@ export const windowRunsWithState = windowStateRuns(
       const { width, height } = win.getBounds();
       return { width, height, fullScreen: win.isFullScreen() };
     },
-    errors: (page) =>
+    errors: (page, logPage) =>
       page === "browser"
         ? webLogs()
-            .filter((line) => line.level === "error")
+            .filter((line) => line.level === "error" && line.page === logPage)
             .map((line) => ({ at: line.at, message: line.text }))
         : windowErrors(),
   },

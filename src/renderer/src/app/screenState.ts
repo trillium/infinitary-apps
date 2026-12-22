@@ -1,5 +1,7 @@
 import type { PageState } from "@shared/screenState";
 import type { ThisMac } from "@shared/thisMac";
+import { taskKeyIndex } from "../cards/taskLinks";
+import { ownLogPage } from "../webView/clientLog";
 import { windowState } from "./interactionTrail";
 import { screenIdOfWindow } from "./screenReport";
 import { centerView, type StackEntry, shownEntry } from "./stack";
@@ -67,18 +69,23 @@ function openSheet(doc: Document): string | undefined {
 export async function readPageState(doc: Document = document): Promise<PageState> {
   const state = useShellStore.getState();
   const entry = shownEntry(state);
-  const task = entry?.recordTaskId ?? entry?.browserTaskId ?? entry?.crewmateTaskId;
+  const taskId = entry?.recordTaskId ?? entry?.browserTaskId ?? entry?.crewmateTaskId;
+  // The key is what the first mate and the captain name a task by; the id stands in until the board is read.
+  const task = taskId === undefined ? undefined : (taskKeyIndex.byId(taskId)?.key ?? taskId);
   const homeVersion = await window.infinitary.app
     .healthcheck()
     .then((info) => info.version)
     .catch(() => undefined);
-  const stamped = globalThis.__INF_RENDERER_COMMIT__;
+  // A bare identifier: the build's define replaces only that spelling, never a property of globalThis.
+  const stamped =
+    typeof __INF_RENDERER_COMMIT__ === "undefined" ? undefined : __INF_RENDERER_COMMIT__;
   const shown = entry ? hookOf(entry.id) : undefined;
   const kind = entry ? hookOf(entryKind(entry)) : undefined;
   const tab = entry?.recordTaskId !== undefined ? (entry.recordView ?? "info") : undefined;
   const sheet = openSheet(doc);
   return {
     screen: screenIdOfWindow(),
+    ...(ownLogPage() ? { logPage: ownLogPage() as string } : {}),
     ...(stamped && /^[a-f0-9]{40,64}$/.test(stamped) ? { page: stamped } : {}),
     window: {
       appWidth: Math.round(window.innerWidth),

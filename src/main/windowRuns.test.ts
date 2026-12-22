@@ -105,6 +105,24 @@ describe("window commands asked of a browser page", () => {
     expect(browser.sent).toHaveLength(1);
   });
 
+  // FORK-1160: the first mate reads "any head", and a web view page is one.
+  it("sends a state ask for the browser to the browser page, and a plain one to the window's own page", async () => {
+    const { own, sent } = page();
+    const browser = page();
+    const runs = new WindowRuns({
+      page: () => own,
+      browser: () => ({ page: browser.own, reach: "watch" }),
+      wait: () => {},
+    });
+    const asked = runs.ask({ kind: "state", screen: "browser" });
+    expect(sent).toEqual([]);
+    expect(browser.sent[0]?.payload.ask).toEqual({ kind: "state", screen: "browser" });
+    runs.answered(browser.sent[0]?.payload.id ?? "", { ran: false, message: "later" });
+    await asked;
+    void runs.ask({ kind: "state" });
+    expect(sent[0]?.payload.ask).toEqual({ kind: "state" });
+  });
+
   // The review of the commands work: the window's refusal for a browser with no page must be one
   // the core reads as a closed screen, so `window run --on browser` answers why instead of failing.
   it("says Infinitary is not open on a browser when no page is connected, through the core", async () => {

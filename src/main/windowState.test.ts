@@ -1,6 +1,15 @@
+import { join } from "node:path";
+import { TrailLog } from "@core/interactionTrail/trailLog";
+import type { TrailRecord } from "@shared/interactionTrail";
 import type { PageState } from "@shared/screenState";
 import { describe, expect, it } from "vitest";
-import { reportedError, type StateSources, windowStateRuns } from "./windowState";
+import { scratchDir } from "../../tests/helpers/scratchDirs";
+import {
+  reportedError,
+  type StateSources,
+  windowStateRuns,
+  windowTrailErrors,
+} from "./windowState";
 
 /**
  * FORK-1160: "get the application state of any head that is being run, get
@@ -126,5 +135,50 @@ describe("an error as a head reports it", () => {
     expect(reportedError({ at: 1, message: "ENOENT /Users/me/a" }, "/Users/me").message).toBe(
       "ENOENT ~/a",
     );
+  });
+});
+
+describe("the window's errors read from the trail file", () => {
+  const env = {
+    app: "0.8.20",
+    build: COMMIT,
+    os: "darwin 26.1 arm64",
+    controlled: { app: "0.8.20", contract: "10.1.0", platform: "darwin" },
+  } as const;
+  const error = (at: number, side: "window" | "app", message: string): TrailRecord => ({
+    kind: "error",
+    at,
+    message,
+    stack: `Error: ${message}\n at run`,
+    side,
+    env,
+  });
+
+  it("keeps the window's own errors since the app started, never the app's or an older run's", () => {
+    const path = join(scratchDir("infinitary-window-errors-"), "logs", "trail.jsonl");
+    const log = new TrailLog(path);
+    log.write(error(1_000, "window", "from an earlier run"));
+    log.write(error(2_000, "window", "card list failed"));
+    log.write(error(2_500, "app", "core failed"));
+    expect(windowTrailErrors(path, 2_000)).toEqual([
+      { at: 2_000, message: "card list failed", stack: "Error: card list failed\n at run" },
+    ]);
+  });
+});
+
+describe("a web page's errors", () => {
+  it("are asked for by the page's own log id", async () => {
+    const asked: (string | undefined)[] = [];
+    await windowStateRuns(
+      answering({ ...PAGE, screen: "page-1", logPage: "a1b2c3d4e5f6" }),
+      sources({
+        errors: (_page, logPage) => {
+          asked.push(logPage);
+          return [];
+        },
+      }),
+      "/Users/me",
+    )({ kind: "state", screen: "browser" });
+    expect(asked).toEqual(["a1b2c3d4e5f6"]);
   });
 });

@@ -1,9 +1,15 @@
 {
-  "entries": [],
-  "exclusions": [
+  "entries": [
     {
       "id": "screens-state-read",
-      "reason": "The first mate gains a read of each head's build and state to debug with; no screen of the app changes."
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "Your first mate can read what each window and phone runs and shows",
+      "body": "Ask your first mate which build a window, web page or phone is running, whether it matches this computer's build, and what it shows now. Name one and it also reports that window's size, theme, link to this computer and its last errors, never the words on your cards or anything you typed. It makes debugging the exact copy of Infinitary in front of you easier.",
+      "noPicture": "Nothing new is drawn: your first mate gives the answer in its reply.",
+      "noDocsSite": "No docs-site page describes the first mate's reads; docs/screens.md holds them for the fork.",
+      "provenance": { "origin": "change" }
     }
-  ]
+  ],
+  "exclusions": []
 }

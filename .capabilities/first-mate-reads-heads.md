@@ -16,7 +16,7 @@ The captain asked for the first mate to be able to get the application state of 
 
 src/core/devices/screenStates.ts, src/core/devices/screens.ts, src/core/pi/appReads.ts, src/core/dispatcher.ts, src/core/connection/connection.ts, src/shared/screenState.ts, src/shared/channels/ownWindow.ts, src/shared/channels/cards.ts, src/shared/windowAsks.ts, src/shared/windowRun.ts, src/shared/contract-changes/screen-state.md, src/main/windowState.ts, src/main/shellWindowRuns.ts, src/main/windowRuns.ts, src/main/view/viewBackend.ts, src/main/view/localWindow.ts, src/renderer/src/app/screenState.ts, scripts/renderer-commit.ts, tests/e2e/screens-state.spec.ts, docs/screens.md, docs/view.md
 
-It edits files shared with upstream: src/core/connection/connection.ts, src/core/dispatcher.ts, src/core/pi/appReads.ts, src/main/windowRuns.ts, src/shared/windowAsks.ts, src/shared/windowRun.ts, electron.vite.config.ts.
+It edits files shared with upstream: electron.vite.config.ts, scripts/limits.ts, src/core/browser/browserViews.ts, src/core/connection/connection.ts, src/core/connection/connection.work.test.ts, src/core/connection/connectionState.ts, src/core/connection/connectionTypes.ts, src/core/coreServices.ts, src/core/dispatcher.ts, src/core/pi/appReads.ts, src/core/placed/workDevices.ts, src/core/services.ts, src/main/app.ts, src/main/besideWindow.ts, src/main/shell.ts, src/main/shellOptions.ts, src/main/view/localWindow.ts, src/main/view/viewBackend.ts, src/renderer/src/app/shellCommands.ts, src/renderer/src/env.d.ts, src/shared/channels/cards.ts, src/shared/channels/ownWindow.ts, src/shared/windowAsks.ts, tests/helpers/connectionClient.ts.
 
 ## Checked against upstream
 

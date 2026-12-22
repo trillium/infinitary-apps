@@ -49,7 +49,17 @@ const STATE = (screen: string): ScreenState => ({
 
 type Window = { changes: string[]; answer?: (ask: WindowAsk) => unknown };
 
-function firstMate(windows: Record<string, Window>, expire = false) {
+function firstMate(
+  windows: Record<string, Window>,
+  expire = false,
+  options: {
+    local?: {
+      version: string | null;
+      build?: { commit?: string; source?: true };
+      changes: string[];
+    };
+  } = {},
+) {
   const screens = new Screens({
     devices: () => [MACBOOK, OLDBOOK, GONE, IPHONE],
     homeName: () => "Office Mac mini",
@@ -100,6 +110,7 @@ function firstMate(windows: Record<string, Window>, expire = false) {
       },
       { deviceId: "dev-iphone", role: "view", version: "1.0.3" },
     ],
+    localHello: () => options.local,
     welcomedAt: (id) => (id === "dev-macbook" ? 1_796_999_000_000 : undefined),
     supports: (deviceId) => windows[deviceId]?.changes.includes("screen-state") ?? false,
     home: () => HOME,
@@ -280,5 +291,74 @@ describe("the first mate reads each head's build and state", () => {
       visible: false,
     });
     await expect(home.read({ screen: "MacBook Pro" })).rejects.toThrow(/More than one head/);
+  });
+
+  it("reads the build and changes the window on the first mate's own computer said, which a command-started first mate's window may differ in", async () => {
+    const home = firstMate({}, false, {
+      local: { version: "0.8.21", build: { source: true, commit: OLD }, changes: ["window-asks"] },
+    });
+    home.screens.shown(connection(), undefined, {
+      screen: "window-here",
+      card: null,
+      visible: true,
+    });
+    const row = (await home.read()).screens.find((one) => one.screen === "window-here");
+    expect(row).toMatchObject({
+      build: { said: true, app: "0.8.21", commit: OLD, origin: "source", sameAsHome: false },
+      asks: false,
+    });
+    const named = await home.read({ screen: "window-here" });
+    expect(home.asked).toEqual([]);
+    expect(named.screens.find((one) => one.screen === "window-here")?.note).toContain(
+      "Update it there",
+    );
+  });
+
+  it("gives the bare row and the older-app note for a computer that is connected but reported no screen", async () => {
+    const home = firstMate({});
+    const read = await home.read({ screen: "Old iMac" });
+    expect(home.asked).toEqual([]);
+    expect(read.screens.find((row) => row.on === "Old iMac")).toMatchObject({
+      reach: "live",
+      note: expect.stringContaining("Update it there"),
+    });
+    const gone = await home.read({ screen: "Studio Mac" });
+    expect(gone.screens.find((row) => row.on === "Studio Mac")?.note).toContain("is not connected");
+  });
+
+  it("asks a web view page through its serving app with the browser argument, by its screen id or as browser", async () => {
+    const home = firstMate({});
+    const args: unknown[][] = [];
+    const viewWindows = new ViewWindows({
+      liveToView: (deviceId, _channel, payload) => {
+        const ask = payload as WindowAsk;
+        args.push([...ask.args]);
+        queueMicrotask(() =>
+          viewWindows.answered(ask.id, { ok: true, result: STATE("page-1") }, { kind: "captain" }),
+        );
+        return deviceId === "local";
+      },
+      wait: () => {},
+    });
+    const pageHome = screenStates({
+      screens: home.screens,
+      viewWindows,
+      devices: () => [],
+      ownName: () => "Office Mac mini",
+      running: () => [],
+      localHello: () => undefined,
+      welcomedAt: () => undefined,
+      supports: () => false,
+      home: () => HOME,
+      cardTitle: () => undefined,
+    })["inf:screens:state"];
+    home.screens.shown({ ...connection(), webPage: true }, undefined, {
+      screen: "page-1",
+      card: null,
+      visible: true,
+    });
+    expect((await pageHome({ screen: "page-1" })).asked?.state?.screen).toBe("page-1");
+    expect((await pageHome({ screen: "browser" })).asked?.state?.screen).toBe("page-1");
+    expect(args).toEqual([["browser"], ["browser"]]);
   });
 });

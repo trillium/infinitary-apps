@@ -40,6 +40,10 @@ export type ScreenStateDeps = {
   running: () => readonly RunningDeviceVersion[];
   /** When a computer's window connection was welcomed. */
   welcomedAt: (deviceId: string) => number | undefined;
+  /** The hello of the window on the first mate's own computer; undefined when none is connected. */
+  localHello: () =>
+    | { version: string | null; build?: BuildIdentity; changes: readonly string[] }
+    | undefined;
   /** Whether the hello of this computer's window, or this phone's app, lists `screen-state`. */
   supports: (deviceId: string, phone: boolean) => boolean;
   home: () => HomeBuild;
@@ -102,6 +106,8 @@ export function screenStates(deps: ScreenStateDeps) {
       device === undefined
         ? undefined
         : deps.running().find((one) => one.deviceId === device && one.role === "view");
+    // The window in the home's own process says nothing apart; one beside a command-started first mate is its own build.
+    const local = device === undefined && !view.web ? deps.localHello() : undefined;
     const card = view.card;
     const title = card === null ? undefined : deps.cardTitle(card);
     return {
@@ -113,12 +119,17 @@ export function screenStates(deps: ScreenStateDeps) {
       since: (device === undefined ? undefined : deps.welcomedAt(device)) ?? view.since,
       build:
         device === undefined
-          ? rowBuild(home, "home")
+          ? local
+            ? rowBuild(home, { app: local.version, build: local.build })
+            : rowBuild(home, "home")
           : rowBuild(home, { app: hello?.version ?? null, build: hello?.build }),
       card: card === null ? null : { id: card, ...(title !== undefined ? { title } : {}) },
       onView: view.visible,
       lastReport: view.since,
-      asks: device === undefined ? true : deps.supports(device, phone),
+      asks:
+        device === undefined
+          ? !local || local.changes.includes(SCREEN_STATE_CHANGE)
+          : deps.supports(device, phone),
     };
   };
 
@@ -163,10 +174,13 @@ export function screenStates(deps: ScreenStateDeps) {
   };
 
   /** The one head `word` names: a screen id, or the words a window run names a screen by. */
-  const headOf = (word: string): ScreenView => {
+  const headOf = (
+    word: string,
+    bare: ScreenStates,
+  ): { view: ScreenView } | { unsaid: ScreenRow } => {
     const views = deps.screens.list();
     const byId = views.find((view) => view.screen === word);
-    if (byId) return byId;
+    if (byId) return { view: byId };
     let target: ReturnType<typeof resolveScreen>;
     try {
       target = resolveScreen(word, deps.devices(), deps.ownName());
@@ -181,9 +195,17 @@ export function screenStates(deps: ScreenStateDeps) {
       return device === target.device.deviceId;
     });
     const [only, ...others] = there;
-    if (!only) throw new Error(SCREEN_STATE_WORDS.notUp(word));
+    if (!only) {
+      // A computer or phone that is connected but has reported no screen, as an app from before the screens record does.
+      const unsaid = bare.screens.filter(
+        (row) => row.screen === undefined && row.on === target.device.name,
+      );
+      const [row] = unsaid;
+      if (row && unsaid.length === 1) return { unsaid: row };
+      throw new Error(SCREEN_STATE_WORDS.notUp(word));
+    }
     if (others.length > 0) throw new Error(SCREEN_STATE_WORDS.several(word));
-    return only;
+    return { view: only };
   };
 
   const ask = async (view: ScreenView, row: ScreenRow): Promise<ScreenStates["asked"]> => {
@@ -225,7 +247,18 @@ export function screenStates(deps: ScreenStateDeps) {
     "inf:screens:state": async (request?: ScreenStateRequest): Promise<ScreenStates> => {
       const bare = read();
       if (request?.screen === undefined) return bare;
-      const view = headOf(request.screen);
+      const head = headOf(request.screen, bare);
+      if ("unsaid" in head) {
+        const { unsaid } = head;
+        unsaid.note =
+          unsaid.reach === "out of reach"
+            ? SCREEN_STATE_WORDS.notReached(unsaid.on)
+            : unsaid.kind === "phone"
+              ? SCREEN_STATE_WORDS.phone(unsaid.on)
+              : SCREEN_STATE_WORDS.older(unsaid.on);
+        return bare;
+      }
+      const { view } = head;
       const row = bare.screens.find((one) => one.screen === view.screen);
       if (!row) throw new Error(SCREEN_STATE_WORDS.notUp(request.screen));
       const asked = await ask(view, row);

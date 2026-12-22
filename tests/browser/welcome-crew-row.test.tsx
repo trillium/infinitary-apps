@@ -14,7 +14,7 @@ import { UI_SIZES } from "@shared/preferences";
 import type { ProviderUnavailable, ProviderView } from "@shared/providers";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { chooseAtWelcome, shown } from "./devicesTab";
 import { freshHome } from "./freshHome";
@@ -30,11 +30,14 @@ import { openSize, openWindow } from "./window";
  * welcome band. Held to one line, the group made the row wider than the
  * band, which cut the row at both edges. On a narrower page, a larger Size's
  * or a phone's, a link the line cannot hold beside its chip takes the next
- * line alone, right under it.
+ * line alone, right under it. Settings, Intelligence's Add account row draws
+ * the same group, where each link also stays beside its chip.
  */
 
 const WIDEST_WINDOW = 1920;
 const STEP = 32;
+/** Settings' row is narrower than the band, so a link can part from its chip at more widths. */
+const SETTINGS_STEP = 16;
 
 /** What each crew provider's chip says on a computer without its program, in the core's own words. */
 const MISSING: Record<string, ProviderUnavailable> = {
@@ -160,7 +163,24 @@ function cutOnceScrolled(): string[] {
   });
 }
 
-test("the crew-only row keeps each install link whole beside its chip at every window width", async () => {
+/** The install links in Settings' Add account row that do not sit beside their own chip. */
+function apartInSettings(): string[] {
+  const at = `${innerWidth}px`;
+  const row = document.querySelector('[data-connect-chips="foot"]');
+  if (!row) return [`${at}: no Add account row`];
+  return Object.keys(MISSING).flatMap((id) => {
+    const chip = row.querySelector(`[data-connect-provider="${id}"]`);
+    const link = row.querySelector(`[data-connect-install="${id}"]`);
+    if (!chip || !link) return [`${at}: ${id} has no chip or no install link`];
+    const chipBox = box(chip);
+    const linkBox = box(link);
+    return onLineOf(linkBox, chipBox) && linkBox.x >= chipBox.x + chipBox.width
+      ? []
+      : [`${at}: "${link.textContent}" is not beside its chip`];
+  });
+}
+
+test("the crew-only row keeps each install link whole beside its chip at every window width, at first launch and in Settings", async () => {
   const home = freshHome();
   const read = home["inf:auth:providers"];
   if (!Array.isArray(read)) throw new Error("The home answers no providers");
@@ -202,5 +222,15 @@ test("the crew-only row keeps each install link whole beside its chip at every w
   // Section: an iPhone's browser, where the web view draws the window's page.
   await page.viewport(390, 844);
   await expect.poll(() => faults(true)).toEqual([]);
+
+  // Section: Settings, Intelligence's Add account row at every window width.
+  await page.viewport(SMALLEST_WINDOW.width, 900);
+  await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
+  await userEvent.click(page.getByRole("tab", { name: "Intelligence", exact: true }));
+  await shown('[data-connect-chips="foot"]');
+  for (let width = SMALLEST_WINDOW.width; width <= WIDEST_WINDOW; width += SETTINGS_STEP) {
+    await page.viewport(width, 900);
+    await expect.poll(() => apartInSettings()).toEqual([]);
+  }
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

@@ -404,15 +404,24 @@ describe("the project map's service", () => {
     expect(await record({ ...base, evidence: "walked it", commit: first.slice(0, 10) })).toBe(
       "Recorded: barterboo-posters, Security basics: passes.",
     );
-    const kept = (await service.read(project.id)).projects[0]?.gates.find(
-      (g) => g.gate.id === "security-basics",
-    );
+    const gateOf = async () =>
+      (await service.read(project.id)).projects[0]?.gates.find(
+        (g) => g.gate.id === "security-basics",
+      );
+    const kept = await gateOf();
     expect(kept?.latest).toMatchObject({ task: "BAP-12", commit: first });
+    // Every refused call above left the history at the one result.
+    expect(kept?.history).toBe(1);
     service.setOn(false);
     expect(await record({ ...base, evidence: "walked it", commit: first })).toMatch(
       /off in Settings/,
     );
+    expect(await record({ action: "read" })).toMatch(/off in Settings/);
     service.setOn(true);
+    expect((await gateOf())?.history).toBe(1);
+    const read = await record({ action: "read" });
+    expect(read).toMatch(/^barterboo-posters: stage /);
+    expect(read).toMatch(/security-basics: Security basics\..*Latest: passes at .*: walked it$/m);
   });
 
   it("links a task to one gate or one stage, and a decision never overwrites the captain's link", async () => {

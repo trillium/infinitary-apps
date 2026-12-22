@@ -148,6 +148,13 @@ describe("the project map in the whole core", () => {
     });
     expect(stranded.lines).toEqual([]);
     expect(stranded.text).toMatch(/barterboo-posters/);
+    const undefinedTrack = await asked("project-stages", {
+      op: "project-track",
+      projectId,
+      trackId: "nowhere",
+    });
+    expect(undefinedTrack.lines).toEqual([]);
+    expect(undefinedTrack.text).toMatch(/There is no track nowhere\. Tracks: .*production/);
     const removed = await asked("project-stages", { op: "remove-track", trackId: "staging" });
     expect(removed.lines).toEqual(["Project map: removed the track Staging tool"]);
     const tracks = (await line("project-stages")).tracks.map((t: { id: string }) => t.id);
@@ -208,7 +215,14 @@ describe("the project map in the whole core", () => {
     core.services.settings.prefixed("project-stages:").set(`p:${projectId}`, {
       goal: { stage: "beta", words: "Open to anyone in Los Angeles" },
       track: "production",
-      gates: [],
+      gates: [
+        {
+          id: "city-pilot",
+          name: "City pilot",
+          how: "Ask ten people in the city to use it for a week.",
+          stage: "beta",
+        },
+      ],
       results: {
         "runs-from-a-fresh-copy": [
           {
@@ -221,9 +235,15 @@ describe("the project map in the whole core", () => {
         ],
       },
     });
+    core.services.settings
+      .prefixed("project-stages:")
+      .set(`l:${projectId}`, { "BAP-3": { gate: "runs-from-a-fresh-copy", setter: "captain" } });
     const named = JSON.parse(
       (await tool("app_state").run({ read: "project.map", args: { project: projectId } })).text,
     ).value;
+    expect(named.projects[0].links).toEqual({
+      "BAP-3": { gate: "runs-from-a-fresh-copy", setter: "captain" },
+    });
     expect(named.projects[0].gates[0].latest).toMatchObject({
       status: "passes",
       evidence: "Cloned it fresh and ran the start command.",
@@ -232,7 +252,14 @@ describe("the project map in the whole core", () => {
     const mine = (await line("project-stages")).projects.find(
       (p: { projectId: string }) => p.projectId === projectId,
     );
-    expect(mine.passing).toBe(1);
+    expect(mine).toMatchObject({
+      passing: 1,
+      gateCount: 18,
+      stage: null,
+      next: "alpha-1",
+      track: "production",
+      ownGates: ["city-pilot"],
+    });
   });
 
   it("turns off and on through the first mate, and keeps the goal while off", async () => {

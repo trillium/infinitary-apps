@@ -9663,6 +9663,13 @@
     <string name="updateDownloadRefused">下載未能開始（伺服器回應 %1$s）。請稍後再試。</string>
     <string name="updateDownloadStopped">下載在完成前中斷。請再試一次。</string>
     <string name="updateDownloadUnreachable">Infinitary 無法連線到下載位址。請檢查網路連線後再試一次。</string>
+    <string name="updateHomeCopyNoIdentity">This app or the copy from the other computer has no signing identity to compare, so nothing was installed.</string>
+    <string name="updateHomeCopyNoStart">Infinitary could not start replacing this app, so nothing changed.</string>
+    <string name="updateHomeCopyNotWhole">The copy from the other computer did not arrive whole, so nothing was installed.</string>
+    <string name="updateHomeCopyNotWritable">Infinitary cannot replace this app in %1$s. Move it to a folder you own, or install the other computer\'s build by hand.</string>
+    <string name="updateHomeCopyOlderHome">The other computer\'s Infinitary is too old to send its copy to this app, so update it there first.</string>
+    <string name="updateHomeCopyOtherIdentity">The copy from the other computer is signed by %2$s, and this app by %1$s, so nothing was installed.</string>
+    <string name="updateHomeCopyOtherVersion">The copy from the other computer is version %1$s, not %2$s, so nothing was installed.</string>
     <string name="updateInstallerNoStart">安裝程式無法啟動，因此未安裝任何內容。</string>
     <string name="updateLinuxInstallerNeeds">系統的安裝程式已停止，所以沒有任何變更。它無法安裝此版本需要的以下項目：%1$s。</string>
     <string name="updateMacNotStaged">更新已下載，但無法準備好取代這份副本，所以沒有任何變化。請再試一次，或從發行頁面下載磁碟映像檔。</string>

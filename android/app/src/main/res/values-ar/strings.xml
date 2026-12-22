@@ -11123,6 +11123,13 @@
     <string name="updateDownloadRefused">لم يبدأ التنزيل (أجاب الخادم بـ %1$s). حاول مرة أخرى لاحقًا.</string>
     <string name="updateDownloadStopped">توقّف التنزيل قبل أن يكتمل. حاول مرة أخرى.</string>
     <string name="updateDownloadUnreachable">تعذّر على Infinitary الوصول إلى التنزيل. تحقّق من اتصالك وحاول مرة أخرى.</string>
+    <string name="updateHomeCopyNoIdentity">This app or the copy from the other computer has no signing identity to compare, so nothing was installed.</string>
+    <string name="updateHomeCopyNoStart">Infinitary could not start replacing this app, so nothing changed.</string>
+    <string name="updateHomeCopyNotWhole">The copy from the other computer did not arrive whole, so nothing was installed.</string>
+    <string name="updateHomeCopyNotWritable">Infinitary cannot replace this app in %1$s. Move it to a folder you own, or install the other computer\'s build by hand.</string>
+    <string name="updateHomeCopyOlderHome">The other computer\'s Infinitary is too old to send its copy to this app, so update it there first.</string>
+    <string name="updateHomeCopyOtherIdentity">The copy from the other computer is signed by %2$s, and this app by %1$s, so nothing was installed.</string>
+    <string name="updateHomeCopyOtherVersion">The copy from the other computer is version %1$s, not %2$s, so nothing was installed.</string>
     <string name="updateInstallerNoStart">تعذّر بدء المثبّت، لذا لم يُثبَّت شيء.</string>
     <string name="updateLinuxInstallerNeeds">توقف مثبّت النظام، فلم يتغير شيء. لم يتمكن من تثبيت ما يحتاجه هذا الإصدار: %1$s.</string>
     <string name="updateMacNotStaged">نُزّل التحديث، لكن تعذّر تجهيزه ليحلّ محلّ هذه النسخة، لذا لم يتغير شيء. حاول مرة أخرى، أو نزّل صورة القرص من صفحة الإصدارات.</string>

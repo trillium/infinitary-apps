@@ -9075,6 +9075,13 @@ public enum PhoneMessages {
     public static func `updateDownloadRefused`(`status`: String) -> String { PhoneWords.format("updateDownloadRefused", [`status`]) }
     public static func `updateDownloadStopped`() -> String { PhoneWords.format("updateDownloadStopped", []) }
     public static func `updateDownloadUnreachable`() -> String { PhoneWords.format("updateDownloadUnreachable", []) }
+    public static func `updateHomeCopyNoIdentity`() -> String { PhoneWords.format("updateHomeCopyNoIdentity", []) }
+    public static func `updateHomeCopyNoStart`() -> String { PhoneWords.format("updateHomeCopyNoStart", []) }
+    public static func `updateHomeCopyNotWhole`() -> String { PhoneWords.format("updateHomeCopyNotWhole", []) }
+    public static func `updateHomeCopyNotWritable`(`folder`: String) -> String { PhoneWords.format("updateHomeCopyNotWritable", [`folder`]) }
+    public static func `updateHomeCopyOlderHome`() -> String { PhoneWords.format("updateHomeCopyOlderHome", []) }
+    public static func `updateHomeCopyOtherIdentity`(`mine`: String, `theirs`: String) -> String { PhoneWords.format("updateHomeCopyOtherIdentity", [`mine`, `theirs`]) }
+    public static func `updateHomeCopyOtherVersion`(`found`: String, `wanted`: String) -> String { PhoneWords.format("updateHomeCopyOtherVersion", [`found`, `wanted`]) }
     public static func `updateInstallerNoStart`() -> String { PhoneWords.format("updateInstallerNoStart", []) }
     public static func `updateLinuxInstallerNeeds`(`needs`: String) -> String { PhoneWords.format("updateLinuxInstallerNeeds", [`needs`]) }
     public static func `updateMacNotStaged`() -> String { PhoneWords.format("updateMacNotStaged", []) }
@@ -18337,6 +18344,13 @@ extension PhoneWords {
         "updateDownloadRefused": ["status"],
         "updateDownloadStopped": [],
         "updateDownloadUnreachable": [],
+        "updateHomeCopyNoIdentity": [],
+        "updateHomeCopyNoStart": [],
+        "updateHomeCopyNotWhole": [],
+        "updateHomeCopyNotWritable": ["folder"],
+        "updateHomeCopyOlderHome": [],
+        "updateHomeCopyOtherIdentity": ["mine", "theirs"],
+        "updateHomeCopyOtherVersion": ["found", "wanted"],
         "updateInstallerNoStart": [],
         "updateLinuxInstallerNeeds": ["needs"],
         "updateMacNotStaged": [],

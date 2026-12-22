@@ -98,6 +98,7 @@ import {
   startAtLoginFor,
 } from "./host/electronHost";
 import { createElectronKeychainFile } from "./host/electronKeychain";
+import { homeCopyFor } from "./host/homeCopyFor";
 import {
   approverCustodyForMoves,
   nativeApproverForView,
@@ -1347,6 +1348,31 @@ export async function startApp(
         ...(findHome ? { findHome } : {}),
         // A view runs no core, and still tells this Mac when its own app has an update.
         // Its update channel is kept in the data folder, beside a run too.
+        ...(() => {
+          const homeCopy = homeCopyFor({
+            env: process.env,
+            packaged: app.isPackaged,
+            updatesOff: host.app.updatesOff === true,
+            platform: hostPlatform(),
+            executable: process.execPath,
+            dataDir,
+            quit: () => app.quit(),
+          });
+          return homeCopy
+            ? {
+                homeCopy: {
+                  ...homeCopy,
+                  ...(besideRun
+                    ? {
+                        work: crewWorkHeldThere((step) =>
+                          shell.dispatch("inf:update:hold", [step]),
+                        ),
+                      }
+                    : {}),
+                },
+              }
+            : {};
+        })(),
         updates: createInstalledUpdateChecker({
           app: { ...host.app, userDataDir: dataDir },
           ...(host.macUpdates ? { macDriver: host.macUpdates } : {}),

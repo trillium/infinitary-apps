@@ -20,6 +20,7 @@ import {
   type DeviceInviteRequest,
   type DeviceSystem,
   type DeviceView,
+  deviceControls,
   deviceLabel,
   deviceRunsWork,
   isPhone,
@@ -1104,6 +1105,7 @@ export class DevicePairing implements PairedDevices {
         ? this.entries.find((candidate) => candidate.keyPin === devicePin)
         : undefined;
       if (!entry || this.unreadable) return "unknown";
+      if (request.data.view) return deviceControls(entry.kind) ? null : "kind";
       return deviceRunsWork(entry.kind) ? null : "kind";
     }
     const link = this.links.get(hash(request.data.code));

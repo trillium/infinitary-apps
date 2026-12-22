@@ -1079,6 +1079,10 @@
             "type": "string",
             "const": "deb"
           },
+          "view": {
+            "type": "boolean",
+            "const": true
+          },
           "check": {
             "type": "boolean",
             "const": true

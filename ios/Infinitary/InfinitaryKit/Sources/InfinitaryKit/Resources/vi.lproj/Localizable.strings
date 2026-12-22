@@ -8776,6 +8776,13 @@
 "updateDownloadRefused" = "Bản tải xuống không bắt đầu (máy chủ trả lời %1$@). Hãy thử lại sau.";
 "updateDownloadStopped" = "Bản tải xuống đã dừng trước khi hoàn tất. Hãy thử lại.";
 "updateDownloadUnreachable" = "Infinitary không thể liên lạc với bản tải xuống. Hãy kiểm tra kết nối của bạn rồi thử lại.";
+"updateHomeCopyNoIdentity" = "This app or the copy from the other computer has no signing identity to compare, so nothing was installed.";
+"updateHomeCopyNoStart" = "Infinitary could not start replacing this app, so nothing changed.";
+"updateHomeCopyNotWhole" = "The copy from the other computer did not arrive whole, so nothing was installed.";
+"updateHomeCopyNotWritable" = "Infinitary cannot replace this app in %1$@. Move it to a folder you own, or install the other computer's build by hand.";
+"updateHomeCopyOlderHome" = "The other computer's Infinitary is too old to send its copy to this app, so update it there first.";
+"updateHomeCopyOtherIdentity" = "The copy from the other computer is signed by %2$@, and this app by %1$@, so nothing was installed.";
+"updateHomeCopyOtherVersion" = "The copy from the other computer is version %1$@, not %2$@, so nothing was installed.";
 "updateInstallerNoStart" = "Trình cài đặt không thể khởi chạy, nên chưa có gì được cài đặt.";
 "updateLinuxInstallerNeeds" = "Trình cài đặt của hệ thống đã dừng nên không có gì thay đổi. Nó không cài được những gì phiên bản này cần: %1$@.";
 "updateMacNotStaged" = "Bản cập nhật đã tải xuống nhưng không thể chuẩn bị để thay thế bản sao này, nên không có gì thay đổi. Hãy thử lại, hoặc tải ảnh đĩa từ trang phát hành.";

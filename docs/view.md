@@ -618,6 +618,20 @@ The press holds for that catching up and the version it got while that waits, so
 The app follows any home that answers its version (`homeAnswersUpdate`), and tells its steps only to a home that lists the change or speaks a later major: a home from before is followed with no step on its row, and an app from before neither follows nor answers the frame.
 A development or end-to-end run stands in its installed version with `INFINITARY_UPDATE_CURRENT_VERSION`, which its connection's hello says too, its update with `INFINITARY_MAC_UPDATE_STAND_IN`, and downloads that stop partway before one finishes with `INFINITARY_MAC_UPDATE_STAND_IN_FAILS`, how many (`tests/e2e/app-follows-home.spec.ts`).
 
+### A fork build follows the home's own copy
+
+A fork build's updates are off and the release feed never holds a fork version, so such an app on a Mac follows its home from the home's own copy instead (`followHomeCopy`, `src/core/update/homeCopyFollow.ts`; the fork's `.capabilities/view-follows-fork-home.md`).
+`follow` fetches the home's bundle at `/firstmate` as a view (`view: true`, the `app-fetch-as-view` contract change; a home without it makes the app say `installation`, since it cannot ask), the same archive a work computer takes (`packApp`, `answerApp`), and unpacks it under `followed-copy/<version>` in this app's data folder.
+The home sends it to a computer on its list that controls it, proven by the key its connection shows.
+It refuses the copy unless `codesign --verify --deep --strict` passes, its `Authority=` chain and team name the same signing identity as this running copy, and its `CFBundleShortVersionString` is the version the home said (`bundleSigning`, `bundleVersion`, `src/core/update/homeCopyMac.ts`).
+A refusal answers `failed` with the app's own words and `final`, which `AppFollowsHome` tells the home at once, never after the tries it makes again for a cut copy; a copy ad-hoc signed or from an unsigned home is refused the same way.
+`installFollowed` then asks the steps every follow asks: the crew's work is saved, `stillWanted` is asked again (`holdsUnsentWords` and a window in front hold it as before), and the app tells the home it is `restarting`.
+It never copies onto the running bundle: a detached shell waits for this app's process to end, renames the running bundle to `followed-copy/previous/<version>-<time>.app`, renames the unpacked one into its place and opens it, and puts the old one back and opens it should the second rename fail (`startSwap`).
+Nothing is deleted.
+An app whose folder does not let a bundle be renamed in it answers `cannot` with `installation`.
+A development or end-to-end run stands the copy, its signature and the replacing in with `INFINITARY_HOME_COPY_STAND_IN` (`homeCopyFor`, `src/main/host/homeCopyFor.ts`), which `tests/e2e/app-follows-home.spec.ts` uses.
+A Mac that already runs an upstream-numbered copy cannot follow a fork home this way: its updates are on, so it asks the release feed, which holds no fork version; it takes the home's build by hand once.
+
 ## Notifications
 
 A view posts the other Mac's card-worthy moments to this Mac's Notification Center as that Mac posts them to its own.

@@ -23,6 +23,7 @@ let base = "";
 let executable: string | undefined;
 let version: string | undefined;
 const seen: string[] = [];
+let clientErrors = "";
 
 beforeAll(async () => {
   executable = resolveClaudeExecutable();
@@ -51,6 +52,17 @@ async function runClient(token: string): Promise<string> {
     args: ["-p", "hi"],
     env: {
       PATH: process.env.PATH,
+      // Windows programs open no socket without these.
+      ...(process.platform === "win32"
+        ? {
+            SystemRoot: process.env.SystemRoot,
+            USERPROFILE: home,
+            APPDATA: `${home}\\AppData`,
+            LOCALAPPDATA: `${home}\\AppData\\Local`,
+            TEMP: process.env.TEMP,
+            TMP: process.env.TMP,
+          }
+        : {}),
       HOME: home,
       CLAUDE_CONFIG_DIR: `${home}/c`,
       ANTHROPIC_BASE_URL: base,
@@ -62,6 +74,10 @@ async function runClient(token: string): Promise<string> {
   child.stdout.setEncoding("utf8");
   child.stdout.on("data", (chunk: string) => {
     output += chunk;
+  });
+  child.stderr.setEncoding("utf8");
+  child.stderr.on("data", (chunk: string) => {
+    clientErrors += chunk;
   });
   const timer = setTimeout(() => child.kill("SIGKILL"), 25_000);
   await new Promise<void>((resolve) => child.on("exit", () => resolve()));
@@ -77,8 +93,9 @@ describe("the installed client and a setup token on descriptor 3", () => {
         0,
       );
       seen.length = 0;
+      clientErrors = "";
       await runClient(TOKEN);
-      expect(seen).toContain(`Bearer ${TOKEN}`);
+      expect(seen, `client stderr: ${clientErrors.slice(0, 2000)}`).toContain(`Bearer ${TOKEN}`);
     },
   );
 

@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
 - Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149`
 - Upstream change: none
-- Present in the tree: `scripts/limits-fork.ts`
+- Present in the tree: `scripts/limits-fork.ts`, `scripts/phone-simulator-cap.ts`
 
 ## What
 
@@ -27,6 +27,8 @@ It also reads backboardd's deferring rules for the app: a registration read befo
 
 Every unit test file that mocks a module runs in `unit-isolated`, and the shared `pure` and `unit` projects refuse `vi.mock` and `vi.doMock`, naming the isolated list.
 
+The phone gate starts no more simulators at once than `INFINITARY_PHONE_SIMULATORS` names, when the Mac's phone runner sets it in its own environment; unset, it starts as many as the Mac holds, as upstream does, and the cap never raises that number.
+
 ## Why
 
 The fork's CI failed on these without them.
@@ -48,6 +50,8 @@ Node 26 refuses `--experimental-transform-types` and exits before running anythi
 
 The release-notes fixture runs git with only `PATH`, `HOME` and its own git settings, so the app's git launcher, finding no `INFINITARY_GIT_DIR`, steps aside to the next git on the search path; on a Mac where that is a guard refusing a bare `git add -A` unless `GIT_ALLOW_BARE_ADD` is set, all 46 cases failed at `Fixture.commit`. Staging only the files a case writes would not do: `pin` commits the files the CLI's `manifest --write` wrote.
 
+The fork's phone checks moved to a phone runner on a 20-core, 64 GiB Mac that also runs crew work, because the 32 GiB Mac they ran on also holds three 8 GB Linux VMs and two voice services: there a check with one iPhone simulator missed its 10-minute wallpaper prewarm (run 51059616845), and one whose prewarm finished after 9.5 minutes ran into the 30-minute limit (run 51043473343). On the 20-core Mac the gate's own reading starts five simulators, which would fill it; its runner sets the cap to 2.
+
 ## Where it lives
 
 .github/workflows/source-journeys.yml, scripts/unit-reach.ts, tests/mac-unit-gates.test.ts
@@ -67,6 +71,8 @@ docs/testing.md ("The latency check"), tests/e2e/latency.check.spec.ts (its skip
 src/main/personWord.integration.test.ts (`NODE_SOURCE`), tests/helpers/sourceImports.preload.mjs, release-notes/changes/person-word-test-node-26.json
 
 tests/release-notes.test.ts (`Fixture.git`'s environment), release-notes/changes/release-notes-test-bare-add-guard.json
+
+scripts/phone-simulator-cap.ts, scripts/test-phone.ts (the `simulators` default), tests/phone-simulator-cap.test.ts, docs/ios.md, release-notes/changes/phone-simulator-cap-from-runner.json
 
 ## Checked against upstream
 
@@ -90,6 +96,8 @@ Upstream main 529cddca9 has no module-mock refusal: its tests/helpers/pureProjec
 
 Upstream main bbaf6e999 still names `journeys.yml` and `verify.yml` with `perf` as the latency check's routes, in docs/testing.md and the spec's skip reason; the doc fix can be offered upstream.
 
+Upstream release v0.8.20 205dcebba1 starts `phoneLanes`' number of simulators with no cap (scripts/test-phone.ts, the `simulators` default) and its phone.yml passes no `--simulators`; its phone checks run on compute Mac VMs that run nothing else, so the cap is fork-only.
+
 ## For the merge
 
 Re-check at the merge: upstream's CI regrouping may already cover Chromium.
@@ -109,3 +117,5 @@ Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's
 The fork's own rows of the limits ledger live in scripts/limits-fork.ts, so take upstream's scripts/limits.ts whole and keep only the fork's import, its two spread lines and the `CLIENT_COPY_PAGE_MAX_CHARS` row in upstream's entry for src/shared/work.ts. A new limit in a file upstream's ledger does not name goes in scripts/limits-fork.ts. The file is there because both sides' rows together pass the 1,800-line size line.
 
 Keep the latency check's run by hand in docs/testing.md and its skip reason through a conflict there, unless upstream's change gives the check a Mac runner that draws on its own graphics card.
+
+Keep the `simulators` default in scripts/test-phone.ts calling `phoneSimulatorPlaces` around upstream's `phoneLanes` reading, and its import, through a conflict there: without it, the phone runner's cap is ignored and the 20-core Mac starts five simulators.

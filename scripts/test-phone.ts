@@ -29,6 +29,7 @@ import { phoneBuildArguments, readPhoneBuildIdentity, useSharedPhoneBuild } from
 import { checkPhoneBundleLoads } from "./phone-bundle-loads.ts";
 import { endPhoneHang, PHONE_COMMAND_BUDGET_MS, PHONE_WRAP_UP_BUDGET_MS, PhoneDeadlinePassed, phoneCommandBudget, phoneCommandName, phonePartBudget, withinPhoneDeadline } from "./phone-deadlines.ts";
 import { startPhoneGuestObserver } from "./phone-guest-observer.ts";
+import { phoneSimulatorPlaces } from "./phone-simulator-cap.ts";
 import { buildPhoneFaceId, PHONE_BOOT_BUDGET_MS, PHONE_FACE_ID_BUDGET_MS, PHONE_PREWARM_BUDGET_MS, phoneFaceIdStarted, phonePrewarmFinished, phoneSharedCacheFolder, phoneSimulator, phoneSimulatorBooted, phoneSimulatorInEnglish, phoneXcode, removeEmptyPhoneSharedCache } from "./phone-simulator.ts";
 import { devicePartNames, PHONE_APP, PHONE_STORE_TEST, devicePhotos, endPhoneGate, firstPhoneLanes, macTestFilter, partHinge, PHONE_DEVICES, PHONE_PARTS, partOnMac, partPlanEdits, partPlanPath, type PhoneWork, phoneWork, phoneWorkPast, runSideBySide, type PhoneDevice, type PhoneJob, type PhonePassEnd, phonePassName, phoneCasesEnded, phoneSelectedCases, phoneSelectionRunsJourney, phoneTestSelection, phoneTestsStarted, phoneAnimationWaits, phoneExecutionArguments, phoneLanePlan, phoneLanes, phonePasses, phoneStopsEarly, PHONE_PART_TIMES, partTimes, runDeviceLanes } from "./phone-test-plan.ts";
 
@@ -75,8 +76,9 @@ const { values } = parseArgs({ options: {
   // Local repeats stop at their first failed part; CI chooses fail-fast or full discovery explicitly.
   "stop-early": { type: "boolean", default: phoneStopsEarly(process.env) },
   // INF-4241 piece 3: how many simulated devices run at once, as many as this Mac's processors and memory hold
-  // (`phoneLanes`); the devices share them, and a device with several shares its parts among them.
-  simulators: { type: "string", default: String(phoneLanes({ processors: availableParallelism(), memoryBytes: totalmem() })) },
+  // (`phoneLanes`), or fewer when the Mac's runner sets a cap (`phoneSimulatorPlaces`); the devices share them, and a
+  // device with several shares its parts among them.
+  simulators: { type: "string", default: String(phoneSimulatorPlaces(process.env, phoneLanes({ processors: availableParallelism(), memoryBytes: totalmem() }))) },
   // One part on one device: its test plan from the gate's build, and the simulator the gate started for it.
   xctestrun: { type: "string" },
   simulator: { type: "string" },

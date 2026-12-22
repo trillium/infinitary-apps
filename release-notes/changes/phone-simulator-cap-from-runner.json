@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-simulator-cap-from-runner",
+      "reason": "Repo rule: the phone check reads a cap on how many simulators it starts at once from its runner's environment; this changes only how the project is checked, not the app."
+    }
+  ]
+}

@@ -1,11 +1,13 @@
 import { type ExecFileException, execFile } from "node:child_process";
 import { createRequire } from "node:module";
 import type { BrowserType } from "@playwright/test";
+import { scratchDir } from "./scratchDirs";
 
 /**
  * Five times a first download's 24 s on a Mac, Chromium's headless shell and
- * WebKit together (docs/test-cohorts.md, "Budgets"). It runs on the wall
- * clock: a download waits on the network, not on the computer's load.
+ * WebKit together (docs/test-cohorts.md, "Budgets"). The installer stops by
+ * it on the wall clock, which always comes before its hook's limit on the
+ * load clock, so the installer never outlives its hook.
  */
 const DOWNLOAD_LIMIT = 120_000;
 
@@ -35,10 +37,16 @@ export async function installEngines(engines: readonly BrowserType[]): Promise<v
       process.execPath,
       [cli, ...args],
       {
-        // An install otherwise also deletes each cached browser that no
-        // Playwright copy it has seen install uses, which can be one another
-        // working copy on this computer launches.
-        env: { ...process.env, PLAYWRIGHT_SKIP_BROWSER_GC: "1" },
+        env: {
+          ...process.env,
+          // An install otherwise also deletes each cached browser that no
+          // Playwright copy it has seen install uses, which can be one another
+          // working copy on this computer launches.
+          PLAYWRIGHT_SKIP_BROWSER_GC: "1",
+          // A stopped installer never reaches its own removal of its download
+          // folder, so it downloads into one the file's cleanup removes.
+          TMPDIR: scratchDir("playwright-install-"),
+        },
         timeout: DOWNLOAD_LIMIT,
         maxBuffer: 16 * 1024 * 1024,
       },

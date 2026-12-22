@@ -1,7 +1,7 @@
 import type { DeviceView } from "@shared/devices";
 import type { Appearance } from "@shared/preferences";
 import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { commands, page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
 import { answerStack, bodyDrawn, inCardBody, SHOWN_ENTRY } from "./stack";
@@ -50,6 +50,41 @@ const bodyLinks = () =>
       href: link.getAttribute("href"),
     })),
   );
+
+/**
+ * Where a person presses the first letter of `words` in the shown card's
+ * answer: the element drawing them, a link or plain words, and the spot
+ * inside it.
+ */
+function answerWords(words: string): { element: HTMLElement; position: { x: number; y: number } } {
+  const answer = document.querySelector(`${SHOWN_ENTRY} [data-thread-message="firstmate"]`);
+  const walk = answer && document.createTreeWalker(answer, NodeFilter.SHOW_TEXT);
+  for (let node = walk?.nextNode(); node; node = walk?.nextNode()) {
+    const at = node.textContent?.indexOf(words) ?? -1;
+    const element = node.parentElement;
+    if (at < 0 || !element) continue;
+    const range = document.createRange();
+    range.setStart(node, at);
+    range.setEnd(node, at + 1);
+    const letter = range.getBoundingClientRect();
+    const box = element.getBoundingClientRect();
+    return {
+      element,
+      position: { x: letter.left + 1 - box.left, y: letter.top + letter.height / 2 - box.top },
+    };
+  }
+  throw new Error(`The answer holds no ${words}`);
+}
+const pressBody = (words: string) => commands.clickWordsInFrame(`${TITLE} body`, "body", words);
+const pressAnswer = async (words: string) => {
+  const { element, position } = answerWords(words);
+  await userEvent.click(element, { position });
+  return element.tagName;
+};
+// One more trip into the frame gives a message a press posted time to reach the window.
+const frameSettled = () =>
+  inCardBody(TITLE, () => new Promise((done) => requestAnimationFrame(done)));
+
 const switchRow = () => document.querySelector<HTMLElement>('[data-setting="computer-links"]');
 const switchControl = () => switchRow()?.querySelector<HTMLElement>('[role="switch"]') ?? null;
 
@@ -94,11 +129,18 @@ test("Settings, Appearance turns computer links off and on, on a card already op
   await expect.poll(answerLinks).toEqual([]);
   expect(shown('[data-thread-message="firstmate"]')[0]?.textContent).toContain(ANSWER);
 
-  // Section: turned on with the card open, the address links again, and off again it goes back to words.
+  // Section: turned on with the card open, the address links again, and a press on each opens it.
   const { useShellStore } = await import("../../src/renderer/src/app/store");
   useShellStore.getState().setComputerLinks(true);
   await expect.poll(bodyLinks).toEqual([LAYOUTS, GUIDE]);
   await expect.poll(answerLinks).toEqual([CANVAS]);
+  await pressBody(LAYOUTS.words);
+  expect(await pressAnswer(CANVAS.words)).toBe("A");
+  await expect
+    .poll(() => bridge.requests("inf:app:open-external"))
+    .toEqual([[LAYOUTS.href], [CANVAS.href]]);
+
+  // Section: off again, the addresses go back to words, and a press on those words opens nothing.
   useShellStore.getState().setComputerLinks(false);
   await expect.poll(bodyLinks).toEqual([GUIDE]);
   await expect.poll(answerLinks).toEqual([]);
@@ -109,6 +151,9 @@ test("Settings, Appearance turns computer links off and on, on a card already op
       ),
     ),
   ).toBe(true);
-  expect(bridge.requests("inf:app:open-external")).toEqual([]);
+  await pressBody(LAYOUTS.words);
+  expect(await pressAnswer(CANVAS.words)).not.toBe("A");
+  await frameSettled();
+  expect(bridge.requests("inf:app:open-external")).toEqual([[LAYOUTS.href], [CANVAS.href]]);
   await expect.poll(() => saved.computerLinks).toBe(false);
 });

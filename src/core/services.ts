@@ -415,7 +415,7 @@ export async function createServices(
   let awakeBackgroundMoved: () => void = () => {};
   // Every event broadcast passes one seam (eventSeam.ts).
   const eventSeam = createEventSeam({ tasks, activity, sharing, crewLive, emit });
-  const { broadcastEvent, noteSaid } = eventSeam;
+  const broadcastEvent = eventSeam.broadcastEvent;
   const modelLabel = (model: string) => slots.nameOf(parseOfferingKey(model));
   // The record's Activity, timeline and transcripts read what each crewmate did from its kept sessions.
   const crewRecords = startHomeCrewRecords({ paths, vault, tasks, cards: cardStore, modelLabel });
@@ -541,7 +541,7 @@ export async function createServices(
     // A resume or pick on a computer that runs work narrows its last report once per run of reads.
     readFacts: (read) => tasks.readProjection(read),
     ticker,
-    fableNote: noteSaid,
+    fableNote: (fact) => broadcastEvent({ type: "firstmate_note", ...saidLine(fact) }),
   });
   const { availableModels, slots, routableModels, router } = homeRouting;
   piBackend.custom.keep = (p, ids) =>

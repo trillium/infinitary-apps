@@ -1,6 +1,5 @@
 import type { FmEvent } from "@shared/events";
 import { feedLineFrom, feedRunOf } from "@shared/feed";
-import { type Said, saidLine } from "@shared/i18n/said";
 import type { CoreEventSink } from "./events";
 import { crewMilestoneFor, type SharingService } from "./sharing/sharingService";
 import type { ActivityStore } from "./storage/activityStore";
@@ -18,8 +17,6 @@ import type { TaskService } from "./tasks/taskService";
  */
 export type EventSeam = {
   broadcastEvent: (event: FmEvent) => void;
-  /** A feed line in the app's own words, as a first mate note through `broadcastEvent`. */
-  noteSaid: (fact: Said) => void;
   /**
    * The captain's settled run whose line is Activity's newest, by id, or
    * null when the newest line is any other (docs/orchestrator-contract.md,
@@ -100,7 +97,6 @@ export function createEventSeam(options: {
   };
   return {
     broadcastEvent,
-    noteSaid: (fact) => broadcastEvent({ type: "firstmate_note", ...saidLine(fact) }),
     activityRun: () => runLine?.id ?? null,
     attachPresentation: (hear) => {
       hearPresentation = hear;

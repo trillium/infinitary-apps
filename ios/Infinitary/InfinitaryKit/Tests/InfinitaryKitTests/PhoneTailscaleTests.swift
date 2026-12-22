@@ -411,14 +411,14 @@ final class PhoneTailscaleTests: XCTestCase {
         let serverPin = try XCTUnwrap(PhoneIdentity.pin(of: serverIdentity.certificate))
         let stub = try await LocalPinnedWebSocketStub.start(identity: serverIdentity.identity, holdsAnswers: true)
         defer { stub.stop() }
-        var answers = stub.answers.makeAsyncIterator()
         let queue = DispatchQueue.global(qos: .userInitiated)
         // Microseconds from the close to the answer: below zero the close comes first, above zero the answer does.
         for offset in stride(from: -200, through: 200, by: 4) {
             let transport = PinnedTransport(pin: serverPin, phone: phone, purpose: .connection)
             _ = try transport.socket(at: "127.0.0.1:\(stub.port)")
-            let asked = await answers.next()
-            let answer = try XCTUnwrap(asked, "The upgrade request must reach the stub")
+            var held: (@Sendable () -> Void)?
+            let asked = await waitUntil(timeout: Self.closeEnds) { held = stub.takeAnswer(); return held != nil }
+            guard asked, let answer = held else { return XCTFail("The upgrade request must reach the stub") }
             if offset < 0 {
                 transport.close()
                 queue.asyncAfter(deadline: .now() + .microseconds(-offset)) { answer() }
@@ -426,9 +426,10 @@ final class PhoneTailscaleTests: XCTestCase {
                 answer()
                 queue.asyncAfter(deadline: .now() + .microseconds(offset)) { transport.close() }
             }
-            let ended = await waitUntil(timeout: Self.closeEnds) { stub.openConnections() == 0 }
+            // The round must end on the upgrade's own settling, so its wait stays under the grace that would end it.
+            let ended = await waitUntil(timeout: PinnedTransport.closeGrace / 2) { stub.openConnections() == 0 }
             guard ended else {
-                return XCTFail("A close \(offset) µs from its upgrade answer left the connection open")
+                return XCTFail("A close \(offset) µs from its upgrade answer left the connection open after the upgrade settled")
             }
         }
     }
@@ -477,13 +478,13 @@ private enum LocalPinnedWebSocketStub {
     struct Handle: Sendable {
         let port: UInt16
         let openConnections: @Sendable () -> Int
-        /// With `holdsAnswers`, each upgrade request's 101 answer, sent when called.
-        let answers: AsyncStream<@Sendable () -> Void>
+        /// With `holdsAnswers`, the oldest upgrade request's 101 answer not yet taken, sent when called.
+        let takeAnswer: @Sendable () -> (@Sendable () -> Void)?
         let stop: @Sendable () -> Void
     }
 
     static func start(identity: SecIdentity, holdsAnswers: Bool = false) async throws -> Handle {
-        let (answers, held) = AsyncStream<@Sendable () -> Void>.makeStream()
+        let held = OSAllocatedUnfairLock<[@Sendable () -> Void]>(initialState: [])
         let tls = NWProtocolTLS.Options()
         sec_protocol_options_set_min_tls_protocol_version(tls.securityProtocolOptions, .TLSv13)
         if let secId = sec_identity_create(identity) {
@@ -540,7 +541,7 @@ private enum LocalPinnedWebSocketStub {
                     if isComplete {
                         markClosed(); conn.cancel()
                     } else if holdsAnswers {
-                        held.yield(finish)
+                        held.withLock { $0.append(finish) }
                     } else {
                         finish()
                     }
@@ -548,8 +549,8 @@ private enum LocalPinnedWebSocketStub {
             }
             listener.start(queue: queue)
         }
-        return Handle(port: port, openConnections: { openCount.withLock { $0 } }, answers: answers,
-                      stop: { listener.cancel(); held.finish() })
+        return Handle(port: port, openConnections: { openCount.withLock { $0 } },
+                      takeAnswer: { held.withLock { $0.isEmpty ? nil : $0.removeFirst() } }, stop: { listener.cancel() })
     }
 
     private static func drainUntilClose(_ conn: NWConnection, markClosed: @escaping @Sendable () -> Void) {

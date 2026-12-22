@@ -16,7 +16,12 @@ extension PhoneJourney {
         app.terminate(); try await launchPhoneApp(app)
         reach("Live", timeout: 20)
         tab("Tasks", repeatDiscarded: false)
+        // A launch brings the groups back folded.
+        let backlog = app.buttons["group-backlog"]
+        XCTAssertTrue(backlog.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(backlog)
         openRecord(id)
+        waitForSteadyTarget(app.staticTexts["task-record-title"])
         XCTAssertFalse(recordPin.exists, "With its switch off the record shows no pin, a launch later too")
         picture("task-record-pin-off")
         closeRecord()
@@ -95,7 +100,6 @@ extension PhoneJourney {
 
     private func openRecord(_ id: String) {
         let row = app.buttons["task-\(id)"]
-        if !row.waitForPresence(timeout: 5) { tapOnPhone(app.buttons["group-backlog"]) }
         XCTAssertTrue(row.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(row)
         XCTAssertTrue(app.staticTexts["task-record-key"].waitForPresence(timeout: 10), app.debugDescription)
@@ -117,6 +121,7 @@ extension PhoneJourney {
         XCTAssertEqual(toggle.value as? String, on ? "0" : "1", "The switch reads the choice kept on this device")
         tapOnPhone(toggle)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == %@", on ? "1" : "0"), object: toggle, timeout: 10), .completed)
+        waitForSteadyTarget(toggle)
         picture(on ? "record-pin-settings-on" : "record-pin-settings-off")
         closeComputerDetails()
     }

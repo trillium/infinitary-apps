@@ -632,6 +632,8 @@ A connection whose server answers as Ollama therefore runs on Ollama's native AP
   The proof carries `ollama: true` and its fingerprint binds it, so a line checked on `/v1` before this change is checked again.
   A catalog profile's reasoning levels do not apply: native chat keeps the model's own thinking default, and Find when checking is not run.
   A background `recheck` of a saved Ollama connection prepares the alias again before it checks.
+- **Request fields:** a model's `samplingParams` go into the native request's `options` (Ollama takes the same names), beneath the window and output limit the connection sets.
+  `samplingParamsByThinkingLevel` and `maxTokensField` do not apply on native chat: it sends no level and has its own output field.
 - **A turn** prepares its model's alias once for as long as the connection's transport lives (an earlier Save's alias is reused, so it is a few reads), then sends native chat with `truncate: false` and `shift: false` on every request.
   An oversized prompt is refused by the server's tokenizer and arrives as the context overflow a rolling session compacts and retries on; it is never shortened.
   Ollama's own refusal (HTTP 400, "the prompt is longer than the context length currently available to the model") is recognized as that overflow on native chat (`ollamaPromptTooLong`), since Pi's overflow patterns do not know those words; the developer-only local first mate's stream words it for Pi the same way.

@@ -200,7 +200,18 @@ export async function readCustomApiWithOllama(
         refused ??= error;
       },
     }),
-  )(model, withoutPictures(input), { maxTokens: output, signal, timeoutMs: PI_TIMEOUT_MS });
+  )(model, withoutPictures(input), {
+    maxTokens: output,
+    signal,
+    timeoutMs: PI_TIMEOUT_MS,
+    // Pi merges samplingParams into a Chat Completions body itself; native chat takes the same names under `options`, where the window and output limit stay last.
+    onPayload: (payload) => {
+      const sampling = (model as { samplingParams?: Record<string, unknown> }).samplingParams;
+      if (!sampling) return undefined;
+      const body = payload as { options: Record<string, unknown> };
+      return { ...body, options: { ...sampling, ...body.options } };
+    },
+  });
   const events: AssistantMessageEvent[] = [];
   for await (const event of stream) events.push(event);
   const message = await stream.result();

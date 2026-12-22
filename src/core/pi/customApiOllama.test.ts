@@ -260,6 +260,35 @@ it("prepares the 64K alias on Save, takes the line's sizes from it, and sends ev
   expect(api.requests.some((request) => request.path === "/v1/chat/completions")).toBe(false);
 });
 
+// main's per-model request fields: Ollama's /v1 honored a stated temperature or seed, so native chat must too.
+it("sends a model's stated sampling fields as native options, beneath the window it sets", async () => {
+  const api = await ollama();
+  const world = vault();
+  const base = connect(api.baseUrl);
+  const connected = await world.vault.customConnect({
+    ...base,
+    models: [
+      {
+        id: MODEL,
+        context: 0,
+        output: 0,
+        requestFields: { samplingParams: { temperature: 0.2, seed: 7, num_ctx: 1024 } },
+      },
+    ],
+  });
+  await world.vault.customCheck(connected.view?.draftId ?? "", MODEL);
+  const account = await world.vault.customSave(connected.view?.draftId ?? "", false);
+  const runtime = await world.vault.runtimeFor(account.id);
+  const model = runtime.getModel(account.providerId, MODEL);
+  if (!model) throw new Error("Checked model is missing");
+  api.at("/api/chat").length = 0;
+  await runtime.completeSimple(model, {
+    messages: [{ role: "user", content: "Say hello.", timestamp: Date.now() }],
+  });
+  const chat = api.at("/api/chat").find((request) => (request.body.messages as []).length > 0);
+  expect(chat?.body.options).toMatchObject({ temperature: 0.2, seed: 7, num_ctx: 65_536 });
+});
+
 it("fails a prompt the server will not hold, visibly, instead of cutting it", async () => {
   const api = await ollama();
   const world = vault();

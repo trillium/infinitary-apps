@@ -1,0 +1,12 @@
+name: tmp-lnx-fork-runner-probe
+on:
+  push:
+    branches: [tmp/check-lnx-fork-runner]
+jobs:
+  probe:
+    strategy:
+      matrix:
+        n: [1, 2, 3, 4]
+    runs-on: [self-hosted, fork-linux]
+    steps:
+      - run: echo "runner=$RUNNER_NAME host=$(hostname) n=${{ matrix.n }} start=$(date -u +%T)"; sleep 45; echo "end=$(date -u +%T)"

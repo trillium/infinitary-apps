@@ -6,9 +6,17 @@
       "area": "settings",
       "title": "A connected program reads or finishes many cards in one request",
       "body": "A program you connected through infinitary-axi mcp can now read up to 50 cards, or press Got it or Done on up to 50 notes, in one request instead of one request for each card. Let programs read and finish many cards at once, in Settings, Integrations, Connected services, stops both; it is on until you turn it off.",
-      "noPicture": "The switch is one more row in the Connected services list, which the row above it already shows; the fork's journeys cannot be run on this computer to take a pair.",
-      "docsSite": ["integrations"],
-      "provenance": { "origin": "change" }
+      "picture": {
+        "dark": "connector-batch-dark.webp",
+        "light": "connector-batch-light.webp",
+        "alt": "Settings, Integrations, Connected services with the new Let programs read and finish many cards at once switch turned on beneath the zoom switch, above a connected program's row"
+      },
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
     }
   ],
   "exclusions": []

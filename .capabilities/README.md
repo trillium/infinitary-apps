@@ -95,6 +95,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Every app write of a repository's git config waits its turn](repository-config-writes-queued.md) | partly superseded | `d0e8c437d` |
 | [A sent message opens the conversation](send-opens-conversation.md) | kept | none |
 | [The phone reads a card aloud in the phone's own voice](phone-read-a-card-aloud.md) | kept | none |
+| [The size check leaves upstream's files alone and holds the fork's own](size-check-leaves-upstream-files.md) | kept | none |
 
 ## How it was checked
 

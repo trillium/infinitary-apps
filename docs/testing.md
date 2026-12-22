@@ -266,6 +266,11 @@ A file that grows past the ceiling is split along its owners in the change that 
 A code file is one with a code extension (TypeScript, JavaScript, Swift, C, shell or CSS), less generated files (`.generated.` in the name), vendored code, fixtures and the design skill's built bundle; data, lockfiles and pictures are not code.
 `node scripts/file-sizes.ts --list` prints every code file over the ceiling with its lines.
 
+In this fork, the ceiling, the warning line, the headroom and the split tasks below leave alone each code file upstream has, and only `--list` reads them (the captain's rule: "never split or restructure an upstream file to meet the file-size limit").
+A fork change that pushes an upstream file over a line passes, and still keeps its own lines in that file few, with the bulk in a file of the fork's own.
+Every other code file is the fork's own and keeps every limit, a new one from its first change.
+`.capabilities/upstream-code-files.txt` lists upstream's code files at the upstream commit the fork carries (`.capabilities/upstream-sync.md`), and each upstream merge rewrites it with `node scripts/refresh-upstream-files.ts <upstream commit>` (`scripts/upstream-files.ts`).
+
 ### The size check's warning line
 
 The ceiling holds a merge only once a file has passed it, so a file growing hundreds of lines a week is split under pressure in the change that tips it over.

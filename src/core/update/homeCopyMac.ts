@@ -56,9 +56,9 @@ const SELF_MAP = join("Resources", "self-map.json");
 
 export async function bundleVersion(bundle: string): Promise<string> {
   try {
-    const map = JSON.parse(
-      await readFile(join(bundle, "Contents", SELF_MAP), "utf8"),
-    ) as { version?: unknown };
+    const map = JSON.parse(await readFile(join(bundle, "Contents", SELF_MAP), "utf8")) as {
+      version?: unknown;
+    };
     if (typeof map.version === "string" && map.version) return map.version;
   } catch {
     // No self-map: the Info.plist is what there is.

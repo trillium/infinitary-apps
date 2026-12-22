@@ -13,7 +13,7 @@ No install signs.
 An install often runs with nobody there: pnpm installs on its own before a `pnpm run` or `pnpm exec` whose packages are out of date (its `verifyDepsBeforeRun` default), so bringing a branch up to date with a new version is enough to start one, and the app installs every working copy it makes for a crewmate.
 Signing can unlock the signing keychain, rebuild it, or regenerate the certificate, and none of that may happen without the captain’s consent.
 So run from any install stage (`preinstall`, `install`, `postinstall`, `prepare`, as `npm_lifecycle_event` names it), `scripts/prepare-local-codesign.mjs` only checks the dev Electron: it reads `designated-requirement.txt`, runs `codesign --verify`, and never calls `security`, signs, or writes the material.
-Signing waits for a command the captain runs or explicitly consents to for validation: `pnpm dev`, `pnpm codesign:local`, `pnpm package:mac`, or a packaging run that names `electron-builder.fork.yml`, which runs the same sign hook.
+Signing waits for a command the captain runs or explicitly consents to for validation: `pnpm dev`, `pnpm codesign:local`, `pnpm package:mac`, or a packaging run that names `electron-builder.fork.yml`, which runs the fork's own sign hook (`scripts/sign-fork-mac.mjs`, below).
 
 ## In a crewmate's working copy
 
@@ -28,7 +28,7 @@ A scratch `HOME` does not move macOS's keychain search list.
 - **Real signing asks first.**
   `pnpm dev` and `pnpm codesign:local` can unlock, rebuild or regenerate the signing keychain and put it on the user search list.
   `pnpm package:mac` signs with the same material, after electron-builder lists the identities in the user's keychains.
-  A packaging run with `electron-builder.fork.yml` (`docs/alpha.md`, "A build that takes no updates") signs with that same material through the same hook, so it asks first too.
+  A packaging run with `electron-builder.fork.yml` (`docs/alpha.md`, "A build that takes no updates") signs with that same material through the fork's hook, so it asks first too.
   The exception is `scripts/app-hotfix.sh` (`docs/rebuild.md`, "The hotfix lane"): the script makes no check of its own, so whoever runs it does so only on a Mac where the captain's standing direction covers fork builds and installs, and asks first on any other.
   In a working copy, launch the app through the hermetic launcher instead (`docs/testing.md`, "Capturing pictures of a change").
   Prefer reproducing signing behavior under a scratch `INFINITARY_LOCAL_CODESIGN_DIR`, with the stand-in `security` and `codesign` from `tests/fixtures/local-codesign/` named by `INFINITARY_SECURITY_BIN` and `INFINITARY_CODESIGN_BIN`, as `tests/local-codesign.test.ts` does.
@@ -53,18 +53,22 @@ The certificate lives in the same dedicated signing keychain as the local one, n
 ```
 node scripts/team-codesign.mjs request             # makes the key and team-codesign.csr in the signing folder
 # the team's owner has Apple issue a certificate (Apple Development or Developer ID) for that request
-node scripts/team-codesign.mjs install <cert.cer>  # refuses another team, a non-Apple issuer, or another key
+node scripts/team-codesign.mjs install <cert.cer>  # refuses another team, a non-Apple issuer, another key, or a chain this Mac cannot build
 node scripts/team-codesign.mjs status
 ```
 
-`install` puts the certificate and its key in the dedicated keychain, makes it non-prompting for codesign, writes `team-identity.json` and deletes the raw key; the PKCS#12 bundle under the keychain's secret is the only copy kept.
-Once installed the hook has no fallback: a keychain without the identity fails the build rather than quietly signing with the local certificate.
-The packaged check (`verify-local-codesign.mjs --packaged`, which `scripts/app-switch.sh` runs) then expects `identifier "<dev id>" and anchor apple generic and certificate leaf[subject.OU] = "<team>"` and a `TeamIdentifier` of the team.
-That requirement names the team and no certificate, so a yearly renewal keeps it.
+`install` puts the certificate and its key in the dedicated keychain, makes it non-prompting for codesign, writes `team-identity.json` and deletes the raw key.
+The PKCS#12 bundle, under its own secret (`team-codesign.secret`), is the only copy kept; a rebuilt or regenerated signing keychain gets the team identity back from it at the next fork build.
+The hook signs by the certificate's SHA-1, so a renewal is `request` (allowed beside an installed certificate), Apple's new certificate, `install`; the old identity keeps signing until `install` replaces it.
+Once installed the hook has no fallback: when the identity and its bundle are both gone the build fails rather than quietly signing with the local certificate, and `request` starts a new certificate.
+
+The packaged check (`verify-local-codesign.mjs --packaged`, which `scripts/app-switch.sh` runs) accepts a bundle signed by the team, `identifier "<dev id>" and anchor apple generic and certificate leaf[subject.OU] = "<team>"` with that team's `TeamIdentifier`, or by this Mac's local certificate, so rolling back to the locally signed build a first team build replaced still installs.
+The team requirement names the team and no certificate, so a yearly renewal keeps it.
 The dev run's Electron stays on the local certificate.
 
-An item made for the old launcher keeps its `cdhash:` entry until a dialog that takes the keychain password, or `security set-generic-password-partition-list -S "teamid:<team>"` run in the person's own terminal, adds the team's entry once.
+An item made for the old launcher keeps its `cdhash:` entry until the person approves the Keychain's own dialog at that Mac once, with the Mac's login password, after the first team-signed build runs; the dialog adds the team's entry and trusts the new launcher.
 After that no build or Xcode update asks again.
+No script here edits an item's access list.
 
 ## The problem this solves
 
@@ -145,7 +149,7 @@ The load-bearing details:
 | --- | --- | --- |
 | `pnpm dev` | `scripts/prepare-local-codesign.mjs`, from `predev` and `pnpm codesign:local` | only when the dev Electron does not already satisfy `designated-requirement.txt`. That check is `codesign --verify` and does not call `security` against the signing keychain. From `postinstall` the script runs that check alone and never signs |
 | `pnpm package:mac` | `scripts/sign-local-mac.mjs`, wired as electron-builder's `mac.sign` hook | after the universal merge and after the fuse flip, which is the only correct point. The hook passes `keychain` so osx-sign signs with `--keychain`, inside the same search-list window |
-| `electron-builder --config electron-builder.fork.yml` | the same `scripts/sign-local-mac.mjs` hook, inherited through `electron-builder.dev.yml` | the same window as `pnpm package:mac`; the fork build is one such packaging run |
+| `electron-builder --config electron-builder.fork.yml` | `scripts/sign-fork-mac.mjs`: the Apple-team certificate once installed ("A fork signed by an Apple team"), this Mac's local certificate before | the same window as `pnpm package:mac`; the fork build is one such packaging run |
 
 The dev run's `Electron.app` is signed top-level only, with `--identifier` set to the dev appId; the nested helpers keep the ad-hoc signatures they arrive with.
 Keychain work now runs in a utility helper: the ordinary Claude item uses Apple's already-trusted reader, while an explicit native-fallback grant belongs to the helper's identity rather than the main executable's old grant.

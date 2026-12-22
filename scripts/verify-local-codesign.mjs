@@ -2,7 +2,8 @@
 // The reproducible macOS check behind docs/local-code-signing.md: print the
 // code identity and designated requirement of every local form, and fail if
 // any of them is ad-hoc or signed by something other than this machine's
-// local certificate. It reads designated-requirement.txt and does not call
+// local certificate or, once team-codesign.mjs installed one, its Apple
+// team's (a packaged app only). It reads designated-requirement.txt and does not call
 // `security`: verification does not use the private key.
 //
 // Run it before and after `rm -rf node_modules && pnpm install && pnpm
@@ -110,7 +111,7 @@ function main(argv) {
       : identity.requirement;
   console.log(`expected designated requirement: ${identity.requirement}`);
   if (team !== null) {
-    console.log(`expected for a packaged app (team ${team.teamId}): ${expectedFor("")}`);
+    console.log(`or, for a packaged app signed by team ${team.teamId}: ${expectedFor("")}`);
   }
   console.log();
   let failed = 0;
@@ -118,10 +119,13 @@ function main(argv) {
     const { identifier, cdhash, authority } = describe(target);
     const expected = expectedFor(target);
     // A team requirement alone is not the grant's key: macOS files it under
-    // the signature's TeamIdentifier, so that must match too.
+    // the signature's TeamIdentifier, so that must match too. A bundle signed
+    // by this Mac's local certificate stays acceptable beside the team's, so
+    // a switch back to the build the first team build replaced still installs.
     const ok =
-      satisfiesRequirement(target, expected) &&
-      (expected === identity.requirement || teamIdentifierOf(target) === team.teamId);
+      (satisfiesRequirement(target, expected) &&
+        (expected === identity.requirement || teamIdentifierOf(target) === team.teamId)) ||
+      satisfiesRequirement(target, identity.requirement);
     if (!ok) {
       failed += 1;
     }
@@ -134,7 +138,7 @@ function main(argv) {
 
   if (failed > 0) {
     console.error(
-      `[infinitary] ${failed} target(s) do not carry the local code identity. ` +
+      `[infinitary] ${failed} target(s) carry neither this Mac's local code identity nor its Apple team's. ` +
         "Run `pnpm codesign:local` (dev run) or `pnpm package:mac` (local package).",
     );
   }

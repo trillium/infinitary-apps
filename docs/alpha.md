@@ -234,10 +234,10 @@ A switch the person can flip back in the app would let a later click install fro
 `electron-builder.dev.yml`, the config `pnpm package:mac` builds with, stamps it through `extraMetadata`, so a fork build takes none by default.
 Any other config can stamp it with `-c.extraMetadata.infinitaryUpdates=off`; the release `electron-builder.yml` never does.
 `electron-builder.fork.yml` is the fork's own local build.
-It extends the dev overlay for its local signing, so the bundle keeps the dev bundle id (`com.getinfinitary.infinitary.dev`) under the release flavor.
+It extends the dev overlay and signs with the fork's own hook (`docs/local-code-signing.md`, "A fork signed by an Apple team"), so the bundle keeps the dev bundle id (`com.getinfinitary.infinitary.dev`) under the release flavor.
 Its data folder is the release `infinitary` one.
 Its preferences, caches and saved window state sit under the dev id, while Reset clears the release id's files and leaves those alone.
-Its macOS identity is therefore the same as Infinitary Dev.app's.
+Its macOS identity is the same as Infinitary Dev.app's until an Apple-team certificate is installed, and the team's after.
 The build passes the fork's version on the command line, as the file's header shows, and needs the Go toolchain and this Mac's signing material.
 
 - **Nothing is read, downloaded or installed.**

@@ -14,7 +14,7 @@ A launcher signed by the local certificate is filed under its cdhash, which chan
 
 ## Where it lives
 
-scripts/team-codesign.mjs, scripts/sign-fork-mac.mjs, scripts/sign-local-mac.mjs (signWithIdentity), scripts/local-codesign.mjs (four exports), scripts/verify-local-codesign.mjs, electron-builder.fork.yml, docs/local-code-signing.md, tests/team-codesign.test.ts, tests/fixtures/local-codesign/codesign.sh
+scripts/team-codesign.mjs, scripts/sign-fork-mac.mjs, scripts/sign-local-mac.mjs (signWithIdentity), scripts/local-codesign.mjs (four exports), scripts/mac-unit-tests.ts, scripts/verify-local-codesign.mjs, electron-builder.fork.yml, docs/local-code-signing.md, tests/team-codesign.test.ts, tests/fixtures/local-codesign/codesign.sh
 
 ## Checked against upstream
 
@@ -22,4 +22,4 @@ Upstream's release signing uses its own Developer ID team and no fork-owned team
 
 ## For the merge
 
-Keep. Through a conflict in sign-local-mac.mjs, keep upstream's body and re-export `signWithIdentity` as the fork's hook calls it.
+Keep. Through a conflict in sign-local-mac.mjs, keep upstream's body and `signWithIdentity` as the fork's hook calls it; in local-codesign.mjs keep the exports of `run`, `securityBin`, `opensslBin` and `unlockKeychain`; in verify-local-codesign.mjs keep the team requirement beside the local one. Everything else is in files the fork owns.

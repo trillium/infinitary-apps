@@ -12,27 +12,26 @@
 import { LOCAL_SIGNING_IDENTIFIER, ensureLocalSigningIdentity, readDesignatedRequirement } from "./local-codesign.mjs";
 import {
   assertSignedByTeam,
+  ensureTeamIdentityInKeychain,
   readTeamIdentity,
   teamDesignatedRequirement,
 } from "./team-codesign.mjs";
-import { identityIsInKeychain, signWithIdentity, sign as signLocal } from "./sign-local-mac.mjs";
+import { signWithIdentity, sign as signLocal } from "./sign-local-mac.mjs";
 
 export async function sign(configuration) {
+  const log = (message) => console.log(`  • ${message}`);
   const team = readTeamIdentity();
   if (team === null) {
-    console.log("  • no Apple-team certificate installed; signing with the local certificate");
+    log("no Apple-team certificate installed; signing with the local certificate");
     return signLocal(configuration);
   }
-  const local = ensureLocalSigningIdentity({ log: (message) => console.log(`  • ${message}`) });
-  if (!identityIsInKeychain(local.paths.keychain, team.name)) {
-    throw new Error(
-      `the signing keychain does not hold ${team.name}; run scripts/team-codesign.mjs install again`,
-    );
-  }
-  await signWithIdentity(configuration, { name: team.name, keychain: local.paths.keychain });
+  const local = ensureLocalSigningIdentity({ log });
+  ensureTeamIdentityInKeychain(team, local.paths, { log });
+  // By hash: a renewed certificate of the same name may sit beside the old one.
+  await signWithIdentity(configuration, { name: team.sha1, keychain: local.paths.keychain });
   assertSignedByTeam(configuration.app, team.teamId);
-  console.log(`  • team designated requirement: ${readDesignatedRequirement(configuration.app)}`);
-  console.log(`  • expected: ${teamDesignatedRequirement(LOCAL_SIGNING_IDENTIFIER, team.teamId)}`);
+  log(`team designated requirement: ${readDesignatedRequirement(configuration.app)}`);
+  log(`expected: ${teamDesignatedRequirement(LOCAL_SIGNING_IDENTIFIER, team.teamId)}`);
 }
 
 export default sign;

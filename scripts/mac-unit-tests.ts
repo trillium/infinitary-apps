@@ -69,6 +69,8 @@ export const MAC_UNIT_FILES = [
   "tests/starve-check.test.ts",
   // Signing stand-ins, bundle tools and real Homebrew (where installed).
   "tests/local-codesign.test.ts",
+  // The fork's Apple-team signing scripts against the same stand-ins, with the Mac's own openssl and codesign.
+  "tests/team-codesign.test.ts",
   // plutil, a compiled stand-in app and process control for the side-by-side switch.
   "tests/app-switch.test.ts",
   // plutil, git worktrees and bash as the target of the ssh fleet upgrade, on scratch homes.

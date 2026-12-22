@@ -287,7 +287,15 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
         {
           tasks: at.tasks,
           show: async (taskId, accept) => {
-            const runtime = at.supervisor.tasks.get(taskId);
+            const runtime = (
+              at.supervisor as unknown as {
+                tasks: {
+                  get(
+                    id: string,
+                  ): Parameters<typeof at.supervisor.crewmateCards.showMergeCard>[0] | undefined;
+                };
+              }
+            ).tasks.get(taskId);
             if (!runtime) return false;
             const steps = await at.mergeCardSteps();
             const request = accept(steps);

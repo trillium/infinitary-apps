@@ -110,6 +110,10 @@ describe("every action of Cursorless's grammar", () => {
     if (row.where === "none") {
       expect(answer.ran).toBe(false);
       expect(answer.message).toBe(refusalOf(name));
+    } else if (row.where === "card") {
+      // A card row acts on the card under the hat; this page holds none, so it runs or says in its own words why it cannot.
+      expect(answer.ran || answer.message.length > 0, name).toBe(true);
+      expect(answer.message, name).not.toBe(refusalOf(name));
     } else {
       expect(answer.message, `${name} on ${row.where}`).not.toBe(refusalOf(name));
       expect(answer.ran, `${name}: ${answer.message}`).toBe(true);

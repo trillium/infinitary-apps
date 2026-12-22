@@ -11,11 +11,12 @@ import type { ActionType } from "../cursorless/lib-common/index";
  * engine and expects its answer.
  *
  * - `any`: works on any text a hat names, the page's read-only words included, except that pre and post refuse on a card's read-only words (no cursor can sit there).
+ * - `card`: acts on the card or task a hat sits in (Annotate, a window command), so it works on a card's words and says in words when the hat sits in no card.
  * - `box`: edits, so it works in a message box (`data-composer-field`) and, except snippets, in a card's text box.
  * - `none`: refused by name, with the row's words.
  */
 export type ActionSupport =
-  | { where: "any" | "box"; label: string; means?: string }
+  | { where: "any" | "box" | "card"; label: string; means?: string }
   | { where: "none"; label: string; words?: string };
 
 /** Why Cursorless cannot do an action on the window's text, in words Talon prints. */
@@ -31,6 +32,11 @@ const none = (label: string, words?: string): ActionSupport => ({
 });
 const any = (label: string, means?: string): ActionSupport => ({
   where: "any",
+  label,
+  ...(means ? { means } : {}),
+});
+const card = (label: string, means?: string): ActionSupport => ({
+  where: "card",
   label,
   ...(means ? { means } : {}),
 });
@@ -59,9 +65,9 @@ export const ACTION_SUPPORT: Readonly<Record<ActionType, ActionSupport>> = {
   findInDocument: any("Scout"),
   findInWorkspace: any("Scout all", "Find the words in the Tasks panel"),
   flashTargets: any("Flash"),
-  foldRegion: any("Fold", "Close its section or thread"),
+  foldRegion: card("Fold", "Close its section or thread"),
   followLink: any("Follow", "Press link or button"),
-  followLinkAside: any("Follow split", "Press link or button"),
+  followLinkAside: card("Follow split", "Press link or button"),
   gitAccept: none("Git accept"),
   gitRevert: none("Git revert"),
   gitStage: none("Git stage"),
@@ -78,8 +84,8 @@ export const ACTION_SUPPORT: Readonly<Record<ActionType, ActionSupport>> = {
   randomizeTargets: box("Shuffle"),
   remove: box("Chuck"),
   rename: none("Rename"),
-  revealDefinition: any("Define", "Open its task"),
-  revealTypeDefinition: any("Define type", "Open its task"),
+  revealDefinition: card("Define", "Open its task"),
+  revealTypeDefinition: card("Define type", "Open its task"),
   reverseTargets: box("Reverse"),
   scrollToBottom: any("Bottom"),
   scrollToCenter: any("Center"),
@@ -87,14 +93,14 @@ export const ACTION_SUPPORT: Readonly<Record<ActionType, ActionSupport>> = {
   setSelection: any("Take"),
   setSelectionAfter: any("Post"),
   setSelectionBefore: any("Pre"),
-  showDebugHover: any("Inspect", "Show the crewmate's work behind it"),
-  showHover: any("Hover", "Show its label or full words"),
-  showQuickFix: any("Quick fix", "Open the card's actions"),
-  showReferences: any("References", "Point at its part in your next reply"),
+  showDebugHover: card("Inspect", "Show the crewmate's work behind it"),
+  showHover: card("Hover", "Show its label or full words"),
+  showQuickFix: card("Quick fix", "Open the card's actions"),
+  showReferences: card("References", "Point at its part in your next reply"),
   sortTargets: box("Sort"),
   toggleLineBreakpoint: none("Break point"),
-  toggleLineComment: any("Comment", "Annotate it"),
-  unfoldRegion: any("Unfold", "Open its section or thread"),
+  toggleLineComment: card("Comment", "Annotate it"),
+  unfoldRegion: card("Unfold", "Open its section or thread"),
   "private.getTargets": any("Get targets"),
   "private.setKeyboardTarget": any("Keyboard target"),
   "private.showParseTree": none("Parse tree"),

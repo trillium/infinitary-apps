@@ -37,6 +37,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A client's private answer page](connector-answer-page.md) | kept | none |
 | [A read-only log page for the first mate](first-mate-log-page.md) | kept | none |
 | [Fork versions and builds that take no upstream updates](fork-versions-and-updates-off.md) | kept | none |
+| [Fork builds are signed with the owner's Apple team certificate](fork-signs-with-apple-team.md) | kept | none |
 | [Set up a Mac over ssh with one script](setup-mac-over-ssh.md) | kept | none |
 | [A moved task drops its old repository's publication origin](moved-task-drops-old-publication.md) | kept | none |
 | [Read a runbook's files in the app](runbook-viewer.md) | kept | none |

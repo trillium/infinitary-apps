@@ -28,7 +28,9 @@ import {
   readDesignatedRequirement,
   readStoredRequirement,
   satisfiesRequirement,
+  LOCAL_SIGNING_IDENTIFIER,
 } from "./local-codesign.mjs";
+import { readTeamIdentity, teamDesignatedRequirement, teamIdentifierOf } from "./team-codesign.mjs";
 import { resolveDevElectronApp } from "./prepare-local-codesign.mjs";
 
 /** Every `*.app` electron-builder may have written under `dist/`. */
@@ -98,11 +100,28 @@ function main(argv) {
     return 1;
   }
 
-  console.log(`expected designated requirement: ${identity.requirement}\n`);
+  // A packaged app is signed by the Apple team once its certificate is
+  // installed (scripts/team-codesign.mjs); the dev Electron never is.
+  const team = readTeamIdentity();
+  const devApp = packagedOnly ? null : resolveDevElectronApp();
+  const expectedFor = (target) =>
+    team !== null && target !== devApp
+      ? teamDesignatedRequirement(LOCAL_SIGNING_IDENTIFIER, team.teamId)
+      : identity.requirement;
+  console.log(`expected designated requirement: ${identity.requirement}`);
+  if (team !== null) {
+    console.log(`expected for a packaged app (team ${team.teamId}): ${expectedFor("")}`);
+  }
+  console.log();
   let failed = 0;
   for (const target of targets) {
     const { identifier, cdhash, authority } = describe(target);
-    const ok = satisfiesRequirement(target, identity.requirement);
+    const expected = expectedFor(target);
+    // A team requirement alone is not the grant's key: macOS files it under
+    // the signature's TeamIdentifier, so that must match too.
+    const ok =
+      satisfiesRequirement(target, expected) &&
+      (expected === identity.requirement || teamIdentifierOf(target) === team.teamId);
     if (!ok) {
       failed += 1;
     }

@@ -41,6 +41,31 @@ A scratch `HOME` does not move macOS's keychain search list.
   Such a package is for reading its metadata (`Info.plist`, the archive's `package.json`) and is never launched: its fuses are flipped, and Apple Silicon kills a fuse-flipped binary that is not re-signed.
   A signed release package comes from the release workflow's dry run (`docs/alpha.md`, "The signed channel workflow").
 
+## A fork signed by an Apple team
+
+The local certificate is not Apple's, so macOS files a Keychain item's allowed callers under `cdhash:<hash of the launcher>`.
+That hash moves when the compiler does, and every Secrets key and Claude credential made for the old one then refuses the new launcher without asking (securityd logs `ACL partition mismatch`, and Secrets reads as locked).
+Code signed with a certificate Apple issued is filed under `teamid:<team>` instead, which no build or toolchain update moves.
+
+A fork build (`electron-builder.fork.yml`, hook `scripts/sign-fork-mac.mjs`) therefore signs with an Apple-issued certificate of its owner's team (`FORK_TEAM_ID` in `scripts/team-codesign.mjs`) once one is installed, and with the local certificate before.
+The certificate lives in the same dedicated signing keychain as the local one, never the login keychain: the script reads nothing from the login keychain and prompts on none.
+
+```
+node scripts/team-codesign.mjs request             # makes the key and team-codesign.csr in the signing folder
+# the team's owner has Apple issue a certificate (Apple Development or Developer ID) for that request
+node scripts/team-codesign.mjs install <cert.cer>  # refuses another team, a non-Apple issuer, or another key
+node scripts/team-codesign.mjs status
+```
+
+`install` puts the certificate and its key in the dedicated keychain, makes it non-prompting for codesign, writes `team-identity.json` and deletes the raw key; the PKCS#12 bundle under the keychain's secret is the only copy kept.
+Once installed the hook has no fallback: a keychain without the identity fails the build rather than quietly signing with the local certificate.
+The packaged check (`verify-local-codesign.mjs --packaged`, which `scripts/app-switch.sh` runs) then expects `identifier "<dev id>" and anchor apple generic and certificate leaf[subject.OU] = "<team>"` and a `TeamIdentifier` of the team.
+That requirement names the team and no certificate, so a yearly renewal keeps it.
+The dev run's Electron stays on the local certificate.
+
+An item made for the old launcher keeps its `cdhash:` entry until a dialog that takes the keychain password, or `security set-generic-password-partition-list -S "teamid:<team>"` run in the person's own terminal, adds the team's entry once.
+After that no build or Xcode update asks again.
+
 ## The problem this solves
 
 macOS pins a Keychain "Always Allow" grant to the requesting binary's **designated requirement** - a sentence about *which code* is allowed, embedded in the code signature.

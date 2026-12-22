@@ -28,6 +28,8 @@ Upstream main 7fdd090c2 and release v0.8.17 keep every one of these channels in 
 
 Upstream main a5f3b9c006 added 14 more such channels. Five are lines here: `hooks-change`, `home-update-check`, `home-update-channel`, `update-password-free-off` and `image-generation-set`. Two are claimed by the lines whose tools already do them: `inf:settings:runbooks:remove` by `panel-remove` and `inf:task:switch-model` by `task-actions`. The other seven stay outside, as listed under What.
 
+Upstream main c6e78e76da also adds `inf:task:switch-effort` as an exception, beside `inf:task:switch-model`. The merge claims it on the `task-actions` words line in `src/shared/actions.ts`, as it claims `inf:task:switch-model`, and drops the exception, so `src/shared/wordsSettingsActions.test.ts` has no stay entry for it.
+
 ## For the merge
 
 Keep. A channel upstream adds to `ACTION_EXCEPTIONS` as consent or destructive takes a line in `wordsSettingsActions.ts` here, or a named ground in the list that stays (`wordsSettingsActions.test.ts`).

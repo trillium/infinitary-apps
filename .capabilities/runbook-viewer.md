@@ -2,7 +2,7 @@
 
 - Status: kept (compared with upstream main c6e78e76da and release v0.8.20 205dcebba)
 - Commits: `c3cdf42ee` `0c569d240`
-- Upstream change: `a46cd095e7`
+- Upstream change: `a46cd095e`
 
 ## What
 
@@ -14,11 +14,13 @@ The captain reads a runbook's files without leaving the app.
 
 ## Where it lives
 
-src/renderer/src/settings/RunbookViewer.tsx, src/renderer/src/settings/runbookText.ts, docs/runbooks.md
+src/renderer/src/settings/RunbookViewer.tsx, src/renderer/src/settings/runbookText.ts, src/renderer/src/settings/RunbooksTab.tsx (the View button), src/core/runbooks/runbooks.ts (`folderToRead`, `files`, `readFile`, `viewFiles`), src/shared/runbooks.ts, docs/runbooks.md
+
+It edits files shared with upstream: src/renderer/src/settings/RunbooksTab.tsx, src/core/runbooks/runbooks.ts (the `folderToRead` line, which also reaches upstream's `view()`) and src/shared/runbooks.ts.
 
 ## Checked against upstream
 
-Upstream's only runbookText is the crew session's served text (src/core/orchestrator/crewSession.ts), not a viewer. Upstream a46cd095e7 adds the runbook file channels (`inf:runbooks:files`, `inf:runbooks:read`) and RunbookFiles, and the viewer reads through them.
+Upstream's only runbookText is the crew session's served text (src/core/orchestrator/crewSession.ts), not a viewer. Upstream a46cd095e adds the runbook file channels (`inf:runbooks:files`, `inf:runbooks:read`) and RunbookFiles, and the viewer reads through them.
 
 ## For the merge
 

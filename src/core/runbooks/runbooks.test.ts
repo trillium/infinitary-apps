@@ -166,6 +166,32 @@ describe("runbooks over existing prompt and skill doors", () => {
     expect(files["notes.txt"]).toBeNull();
     expect(files["picture.png"]).toBeNull();
   });
+
+  // The fork's View on personal and installed rows sends their id as a built-in read (src/preload/api.ts),
+  // so files and readFile must find a personal runbook by its id; upstream's this.bundled lookup refuses it.
+  it("lists and reads a personal runbook's files by its id, as the viewer's rows ask", async () => {
+    const { settings } = fixture();
+    const personal = join(scratchDir("inf-viewer-id-runbook-"), "runbooks");
+    const books = new Runbooks(root, settings, () => [], personal);
+    books.personalFolder();
+    const dir = join(personal, "mine");
+    cpSync(join(root, "delivery"), dir, { recursive: true });
+    const path = join(dir, "runbook.json");
+    writeFileSync(
+      path,
+      JSON.stringify({
+        ...JSON.parse(readFileSync(path, "utf8")),
+        id: "mine",
+        author: "You",
+        version: "1.0.0",
+      }),
+    );
+    expect(await books.files("mine")).toEqual(expect.arrayContaining(["crew.md", "runbook.json"]));
+    const piece = await books.readFile("mine", "crew.md", 0);
+    expect(Buffer.from(piece.data, "base64").toString("utf8")).toBe(
+      readFileSync(join(dir, "crew.md"), "utf8"),
+    );
+  });
   it("lists an unreadable personal folder with a reason, then serves its repaired real guidance", () => {
     const { settings } = fixture();
     const personal = join(scratchDir("inf-new-runbook-"), "runbooks");

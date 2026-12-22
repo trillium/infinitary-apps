@@ -1,3 +1,4 @@
+import { ACTIONS, type ActionName } from "./actions";
 import type { TaskLifecycleOp } from "./cardEffects";
 
 /**
@@ -35,10 +36,14 @@ export type UiAction = { id: string; channels: readonly string[]; run: UiActionR
 
 /**
  * Every action a person takes in the window has a command id a word can be
- * tied to. An action with a window command keeps that command's id; the rest
- * take `action.<area>.<verb>`. An id is stable, never renamed or reused.
- * `uiActions.test.ts` refuses a contract channel that is neither here nor in
- * `NOT_AN_ACTION`, so a new action comes with its id.
+ * tied to, and an id is stable, never renamed or reused:
+ * - a setting or act of the app action catalog (`src/shared/actions.ts`)
+ *   takes `action.<catalog id>`, derived in `uiActionOf`, never written here;
+ * - a window command keeps its own id;
+ * - the card, task and chat acts the catalog does not hold are the rows
+ *   below, one id per act, named `action.<area>.<verb>`.
+ * `uiActions.test.ts` refuses a contract channel that has none of these and
+ * is not in `NOT_AN_ACTION`, so a new action comes with its id.
  */
 const ROWS: readonly (readonly [string, readonly string[], UiActionRun])[] = [
   ["cards.choice-1", ["inf:cards:act"], "window"],
@@ -101,251 +106,6 @@ const ROWS: readonly (readonly [string, readonly string[], UiActionRun])[] = [
   ["action.chat.show-everything", [], "control"],
   ["action.chat.attach-file", [], "input"],
   ["action.chat.talk", ["inf:voice:status"], "input"],
-  ["action.nav.fold-panel", [], "input"],
-  ["action.nav.window-control", [], "input"],
-  ["action.settings.leave", [], "control"],
-  ["action.settings.open-section", [], "input"],
-  ["action.settings.appearance", ["inf:settings:appearance:set"], "input"],
-  ["action.settings.firstmate-model", ["inf:settings:firstmate-model:set"], "input"],
-  ["action.settings.firstmate-account", ["inf:settings:firstmate-account:set"], "input"],
-  ["action.settings.notifications", ["inf:settings:notifications:set"], "input"],
-  ["action.settings.dictation", ["inf:settings:dictation:set"], "input"],
-  ["action.settings.presence", ["inf:presence:set"], "input"],
-  ["action.settings.crew-actions", ["inf:settings:crew-actions:set"], "input"],
-  ["action.settings.cost-limit", ["inf:settings:cost-limit:set"], "input"],
-  ["action.settings.panels", ["inf:settings:panels:set"], "input"],
-  ["action.settings.layout", ["inf:settings:layout:set"], "input"],
-  ["action.settings.update-channel", ["inf:update:channel"], "input"],
-  ["action.settings.hats", ["inf:settings:hats:set"], "input"],
-  ["action.settings.keys", ["inf:settings:keys:set"], "input"],
-  ["action.settings.sharing", ["inf:settings:sharing:set"], "input"],
-  ["action.account.add", ["inf:accounts:add"], "input"],
-  ["action.account.set-enabled", ["inf:accounts:set-enabled"], "input"],
-  ["action.account.remove", ["inf:accounts:remove"], "input"],
-  ["action.model.slots", ["inf:models:slots:set"], "input"],
-  ["action.model.speed", ["inf:models:speed:set"], "input"],
-  ["action.model.reasoning", ["inf:models:reasoning:set"], "input"],
-  ["action.decisions.use", ["inf:decisions:use:set"], "input"],
-  ["action.project.add", ["inf:repos:setup"], "input"],
-  ["action.project.configure", ["inf:repos:configure"], "input"],
-  ["action.project.rename", ["inf:projects:rename"], "input"],
-  ["action.project.tags", ["inf:projects:tags"], "input"],
-  ["action.project.remove", ["inf:repos:remove"], "input"],
-  ["action.runbook.set", ["inf:settings:runbooks:set"], "input"],
-  ["action.automation.save", ["inf:automation:save"], "input"],
-  ["action.automation.state", ["inf:automation:state"], "input"],
-  ["action.automation.delete", ["inf:automation:delete"], "input"],
-  ["action.integration.sign-in", ["inf:integrations:sign-in"], "input"],
-  ["action.integration.rule", ["inf:integrations:rule"], "input"],
-  ["action.integration.remove", ["inf:integrations:remove"], "input"],
-  ["action.secret.entry", ["inf:secrets:entry"], "input"],
-  ["action.device.invite", ["inf:devices:invite"], "input"],
-  ["action.device.set-ability", ["inf:devices:set-ability"], "input"],
-  ["action.device.remove", ["inf:devices:remove"], "input"],
-  ["action.app.reset", ["inf:app:reset-prepare"], "input"],
-  ["action.account.pin", ["inf:accounts:pin"], "input"],
-  ["action.account.rename", ["inf:accounts:rename"], "input"],
-  ["action.account.sign-in", ["inf:accounts:sign-in", "inf:auth:cancel"], "input"],
-  [
-    "action.account.use",
-    [
-      "inf:accounts:use-on",
-      "inf:accounts:use-when",
-      "inf:accounts:use-saved-reset",
-      "inf:accounts:use-saved-resets",
-      "inf:accounts:keep-going",
-      "inf:models:use-when",
-    ],
-    "input",
-  ],
-  [
-    "action.account.custom",
-    ["inf:accounts:custom:connect", "inf:accounts:custom:save", "inf:accounts:custom:cancel"],
-    "input",
-  ],
-  [
-    "action.browser.private-sites",
-    ["inf:browser:private-sites:add", "inf:browser:private-sites:remove"],
-    "input",
-  ],
-  [
-    "action.browser.sign-ins",
-    [
-      "inf:browser:sign-ins:remove",
-      "inf:browser:sign-ins:remove-all",
-      "inf:browser:sign-ins:automatic",
-    ],
-    "input",
-  ],
-  [
-    "action.connector.manage",
-    ["inf:connector:pause", "inf:connector:remove", "inf:connector:zoom:set"],
-    "input",
-  ],
-  [
-    "action.decisions.key",
-    ["inf:decisions:key:set", "inf:decisions:key:remove", "inf:settings:decisions:set"],
-    "input",
-  ],
-  ["action.device.rename", ["inf:devices:rename"], "input"],
-  [
-    "action.device.power",
-    [
-      "inf:devices:restart",
-      "inf:devices:stop",
-      "inf:devices:update-app",
-      "inf:devices:update-later",
-    ],
-    "input",
-  ],
-  [
-    "action.device.sign-in",
-    [
-      "inf:devices:sign-in",
-      "inf:devices:sign-out",
-      "inf:devices:forge-sign-in",
-      "inf:devices:forge-sign-in-browser",
-      "inf:devices:forge-sign-in-cli",
-      "inf:devices:forge-sign-in-key",
-      "inf:devices:forge-sign-out",
-    ],
-    "input",
-  ],
-  [
-    "action.device.network",
-    [
-      "inf:devices:tailscale:logout",
-      "inf:devices:tailscale:set",
-      "inf:devices:address:set",
-      "inf:devices:add",
-      "inf:devices:home-at",
-      "inf:devices:runs-on",
-      "inf:devices:keep",
-      "inf:devices:carry-on",
-      "inf:devices:fold",
-      "inf:devices:push",
-    ],
-    "input",
-  ],
-  [
-    "action.forge.sign-in",
-    [
-      "inf:forges:sign-in",
-      "inf:forges:sign-in-browser",
-      "inf:forges:sign-in-cli",
-      "inf:forges:sign-in-key",
-      "inf:forges:sign-out",
-    ],
-    "input",
-  ],
-  [
-    "action.home.move",
-    [
-      "inf:home-move:start",
-      "inf:home-move:start-here",
-      "inf:home-reset:start",
-      "inf:home-update:later",
-    ],
-    "input",
-  ],
-  [
-    "action.integration.manage",
-    [
-      "inf:integrations:add",
-      "inf:integrations:check",
-      "inf:integrations:configure",
-      "inf:integrations:forget-place",
-      "inf:integrations:sign-in-again",
-      "inf:integrations:command-crew:set",
-      "inf:integrations:secret",
-    ],
-    "input",
-  ],
-  ["action.knowledge.direction", ["inf:knowledge:direction:set"], "input"],
-  ["action.model.simple-only", ["inf:models:simple-only:set", "inf:models:slots:reset"], "input"],
-  [
-    "action.plugin.manage",
-    [
-      "inf:plugins:remove",
-      "inf:plugins:update",
-      "inf:plugins:retry",
-      "inf:plugins:ask-again",
-      "inf:plugins:settings:change",
-    ],
-    "input",
-  ],
-  ["action.project.suggest-tags", ["inf:projects:suggest-tags"], "input"],
-  [
-    "action.project.folder",
-    [
-      "inf:repos:move",
-      "inf:repos:folder:set",
-      "inf:repos:apply-file-settings",
-      "inf:repos:batch-control",
-    ],
-    "input",
-  ],
-  [
-    "action.retention.purge",
-    [
-      "inf:retention:purge",
-      "inf:retention:delete-outside",
-      "inf:retention:kept-files:remove",
-      "inf:retention:kept-files:set",
-    ],
-    "input",
-  ],
-  ["action.runbook.folder", ["inf:runbooks:folder", "inf:settings:runbooks:copy"], "input"],
-  [
-    "action.secret.manage",
-    [
-      "inf:secrets:enroll",
-      "inf:secrets:keep",
-      "inf:secrets:decide",
-      "inf:secrets:bring",
-      "inf:secrets:action",
-    ],
-    "input",
-  ],
-  [
-    "action.settings.claude-tokens",
-    ["inf:settings:claude-tokens:mint", "inf:settings:claude-tokens:change"],
-    "input",
-  ],
-  [
-    "action.settings.firstmate",
-    [
-      "inf:settings:local-orchestrator:set",
-      "inf:settings:summary-point:set",
-      "inf:settings:words-act:set",
-      "inf:settings:personal-resources:set",
-    ],
-    "input",
-  ],
-  ["action.settings.routing", ["inf:settings:routing:set"], "input"],
-  [
-    "action.settings.own-list",
-    ["inf:settings:own-list:join", "inf:settings:own-list:remove", "inf:settings:own-list:set"],
-    "input",
-  ],
-  [
-    "action.settings.usage-connection",
-    ["inf:settings:usage-connection:save", "inf:settings:usage-connection:remove"],
-    "input",
-  ],
-  [
-    "action.settings.web-search",
-    [
-      "inf:settings:web-search:add",
-      "inf:settings:web-search:remove",
-      "inf:settings:web-search:set",
-    ],
-    "input",
-  ],
-  ["action.task.discard", ["inf:task:abort", "inf:task:delete"], "input"],
-  ["action.update.hold", ["inf:update:hold", "inf:update:open-release"], "input"],
-  ["action.automation.kept", ["inf:automation:kept-forget", "inf:automation:kept-remove"], "input"],
-  ["action.voice.model", ["inf:voice:ensure-model"], "input"],
 ];
 
 export const UI_ACTIONS: readonly UiAction[] = ROWS.map(([id, channels, run]) => ({
@@ -356,6 +116,19 @@ export const UI_ACTIONS: readonly UiAction[] = ROWS.map(([id, channels, run]) =>
 
 const BY_ID = new Map(UI_ACTIONS.map((action) => [action.id, action]));
 
+/** A catalog line is an action that needs a value or a choice, so it is refused in words until it can run. */
+export const CATALOG_UI_ACTIONS: readonly UiAction[] = (Object.keys(ACTIONS) as ActionName[]).map(
+  (name) => ({
+    id: `action.${name}`,
+    channels: [ACTIONS[name].change, ...(ACTIONS[name].channels ?? [])].flatMap((channel) =>
+      channel ? [channel] : [],
+    ),
+    run: "input",
+  }),
+);
+
+const CATALOG_BY_ID = new Map(CATALOG_UI_ACTIONS.map((action) => [action.id, action]));
+
 export function uiActionOf(id: string): UiAction | undefined {
-  return BY_ID.get(id);
+  return BY_ID.get(id) ?? CATALOG_BY_ID.get(id);
 }

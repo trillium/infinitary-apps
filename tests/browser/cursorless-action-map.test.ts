@@ -532,6 +532,9 @@ test("a command id runs on the task under the hat, and an id that needs input is
     runCommandOn("action.card.send-reply", target, async () => ({ ran: true, message: "" })),
   ).rejects.toThrow(m.hatsAnswerNeedsInput({ id: "action.card.send-reply" }));
   await expect(
+    runCommandOn("action.device-invite", target, async () => ({ ran: true, message: "" })),
+  ).rejects.toThrow(m.hatsAnswerNeedsInput({ id: "action.device-invite" }));
+  await expect(
     runCommandOn("action.card.open-link", target, async () => ({ ran: true, message: "" })),
   ).rejects.toThrow(m.hatsAnswerControl({ id: "action.card.open-link" }));
   await expect(

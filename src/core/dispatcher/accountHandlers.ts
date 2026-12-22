@@ -4,6 +4,7 @@ import { isOneActiveProvider } from "@shared/providers";
 import { clientSetup } from "../accounts/clientSetup";
 import { activateOneActiveAndMoveTasks } from "../accounts/oneActiveSwitch";
 import type { CoreServices } from "../coreServices";
+import { paceWaiting } from "../orchestrator/paceHold";
 import { accountKeyOn, accountOnKey } from "../placed/placedAccounts";
 
 type AccountHandlers = {
@@ -149,9 +150,7 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
         ...read,
         ...setting,
         ...(pooled ? { usedPercent: pooled.usedPercent, gonePercent: pooled.gonePercent } : {}),
-        waiting: services.tasks
-          .listOpen()
-          .filter((task) => task.shape?.weekly_pace?.since !== undefined).length,
+        waiting: paceWaiting(services.tasks),
       };
     },
     "inf:accounts:recommendation-tool": (setting) => {

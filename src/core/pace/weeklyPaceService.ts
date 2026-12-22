@@ -19,7 +19,7 @@ import type { SettingsStore } from "../storage/settingsStore";
 
 /** How often a use reading is kept for the 48-hour rate. */
 const SAMPLE_EVERY_MS = 3_600_000;
-/** How often the newest pace is saved while it says the same. */
+/** How much newer a reading must be to save a pace that says the same. */
 const KEEP_EVERY_MS = 300_000;
 
 export type WeeklyPaceRead = {
@@ -66,9 +66,10 @@ export class WeeklyPaceService {
     const current = pooledPace(logins, now);
     const kept =
       record.last && now - record.last.at <= READING_STALE_AFTER_MS ? record.last : undefined;
+    const measured = Math.min(...logins.map((login) => login.measuredAt ?? now));
     const last =
-      current && (!kept || current.ahead !== kept.ahead || now - kept.at >= KEEP_EVERY_MS)
-        ? { ...current, at: now }
+      current && (!kept || current.ahead !== kept.ahead || measured - kept.at >= KEEP_EVERY_MS)
+        ? { ...current, at: measured }
         : record.last;
     if (sample || begins !== record.begins || last !== record.last)
       this.sources.settings.setPaceRecord({

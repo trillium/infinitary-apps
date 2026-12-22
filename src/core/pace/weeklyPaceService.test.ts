@@ -23,6 +23,8 @@ function world() {
       connected: true,
       ...more,
     }) as AccountView;
+  // Half the week is gone.
+  let resetsIn = 3.5 * DAY;
   const row = (accountId: string, percentRemaining: number) => ({
     provider: "claude",
     label: "Claude",
@@ -34,8 +36,7 @@ function world() {
         id: "seven_day",
         label: "weekly",
         percentRemaining,
-        // Half the week is gone.
-        resetsAtMs: NOW + 3.5 * DAY,
+        resetsAtMs: NOW + resetsIn,
         windowSeconds: 604_800,
       },
     ],
@@ -63,7 +64,10 @@ function world() {
       providers: [row("own", own), row("token", own), row("company", 90)],
     } as QuotaSnapshotView;
   };
-  return { state, read, measure };
+  const resetIn = (ms: number) => {
+    resetsIn = ms;
+  };
+  return { settings, state, read, measure, resetIn };
 }
 
 describe("WeeklyPaceService", () => {
@@ -72,6 +76,59 @@ describe("WeeklyPaceService", () => {
     const f = world();
     f.measure(20);
     expect(f.read()).toMatchObject({ logins: 2, pooled: { usedPercent: 80 }, holding: true });
+  });
+
+  // Intent: the approved plan card, use falls back to the even line and the
+  // waiting follow-ups start by themselves.
+  it("stops holding once use is back under the line", () => {
+    const f = world();
+    f.measure(20);
+    expect(f.read().holding).toBe(true);
+    f.state.now = NOW + 60_000;
+    f.measure(60);
+    expect(f.read().holding).toBe(false);
+  });
+
+  // Intent: the approved plan, it begins at the first weekly reset after
+  // install.
+  it("holds nothing before pacing begins", () => {
+    const f = world();
+    f.settings.setPaceRecord({ begins: NOW + DAY, samples: [] });
+    f.measure(20);
+    expect(f.read()).toMatchObject({ pooled: { ahead: true }, holding: false });
+    f.state.now = NOW + DAY;
+    f.measure(20);
+    expect(f.read().holding).toBe(true);
+  });
+
+  // Intent: the approved plan, in the last 48 hours before the reset held work
+  // starts when the other work's rate would leave allowance unused.
+  it("lets held work go near a reset when what is left would go unused", () => {
+    const f = world();
+    f.resetIn(DAY);
+    f.measure(10);
+    expect(f.read()).toMatchObject({ expiring: false, holding: true });
+    // Nothing else used any of it for two days.
+    f.settings.setPaceRecord({
+      begins: NOW - DAY,
+      samples: [
+        { at: NOW - 47 * 3_600_000, used: { own: 90, token: 90 } },
+        { at: NOW - 60_000, used: { own: 90, token: 90 } },
+      ],
+    });
+    expect(f.read()).toMatchObject({ pooled: { ahead: true }, expiring: true, holding: false });
+  });
+
+  // Intent: the approved plan card, "If a reading is missing or old, nothing is
+  // held": old counts from when the allowance was measured.
+  it("lets go once the measurement itself is old, however recently it was read", () => {
+    const f = world();
+    f.measure(20);
+    f.state.now = NOW + 20 * 60_000;
+    expect(f.read().holding).toBe(true);
+    f.state.reading = null;
+    f.state.now = NOW + READING_STALE_AFTER_MS + 60_000;
+    expect(f.read().holding).toBe(false);
   });
 
   // Intent: the approved plan card, a waiting follow-up waits until use falls

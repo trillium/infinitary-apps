@@ -551,6 +551,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/decisions/jev/jevClient.ts": {
     JEV_MAX_OPTIONS: outside("the question answers its abstention, reason too-many-options recorded"),
   },
+  "src/core/decisions/noteDigest.ts": {
+    NOTE_WORDS_LIMIT: physical(
+      "the question reads the note's head and tail with ... between; the digest keeps its whole words, and a note read as unclear stays open",
+    ),
+  },
   "src/core/devices/dial.ts": {
     ANSWER_MAX_BYTES: physical("pairing fails in words: the home's answer is too long"),
   },

@@ -29,7 +29,7 @@ Hats also sit over the words inside a card's frame through the frame bridge's `h
 
 Upstream's message box scrolls its caret into view after an edit of its own (src/renderer/src/design/core/composerCaret.ts), so the stand-in field in src/renderer/src/hats/hatActions.test.ts has an `ownerDocument`.
 
-`HATS_CHANNELS` in src/main/view/viewBackend.ts is built from its two verbs, as the cheatsheet's channels beside it are, to keep that upstream file at 1,800 lines after the merge of upstream's v0.8.20.
+The refusals of the Cursorless settings requests live in src/main/view/hatsRequests.ts, which src/main/view/viewBackend.ts calls, so that upstream file stays under 1,800 lines after the merge of upstream's v0.8.20.
 
 A take, pre or post on the read-only words of the shown card's body starts the card's own visual mode or cursor, behind Settings → Keyboard → Cursorless uses the card cursor (on by default, English-only words, the `cursorless-card-cursor` row): `src/renderer/src/hats/cardTake.ts`, `armCardTake` in `src/renderer/src/cards/cardVisual.ts` and `hatsMark` in `src/shared/plugins/frameHatsScript.ts`. Upstream's `cardVisual.ts` carries the one hook, `armCardTake`; keep it at the merge, and repin the bridge hash and regenerate the phone hosts. `hatsMark` calls the private names of upstream's `frameVisualScript.ts` (`visualWords`, `visualIndex`, `visualHas`, `cursorDraw`, `visualDraw`, `visual`, `annotation`, `paintAnnotations`), which an upstream rename breaks only at run time, so check them at each merge.
 

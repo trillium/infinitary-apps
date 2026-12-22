@@ -50,6 +50,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -447,8 +448,11 @@ fun CardReadingStrip(
             val rate = rate(speed)
             val label = PhoneMessages.`phoneReadSpeed`(`rate` = rate)
             Box(
-                Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).clickable(role = Role.Button, onClick = onSpeed)
-                    .semantics { contentDescription = label }.testTag("card-reading-speed"),
+                Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).testTag("card-reading-speed").clickable(role = Role.Button, onClick = onSpeed)
+                    // A pressable node with a description and a child of its own hands the description to a stand-in child,
+                    // away from its tag, as the stack's new-cards button found: cleared here, inside the press, the tag, the
+                    // press and the words stay on one node, which a test finds and a screen reader reads once.
+                    .clearAndSetSemantics { contentDescription = label },
                 contentAlignment = Alignment.Center,
             ) { Text(rate, style = PhoneFonts.mono, color = palette.text, maxLines = 1) }
         }

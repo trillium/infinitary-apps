@@ -16,12 +16,7 @@
 import type { MergeReview } from "@shared/mergeReview";
 import { describe, expect, it, vi } from "vitest";
 import { fakeCrewTimersEachTest, tick } from "../../../tests/helpers/crewHarness";
-import {
-  APPROVED,
-  approved,
-  KeptForge,
-  repairTurn,
-} from "../../../tests/helpers/crewHarnessGit";
+import { APPROVED, approved, KeptForge, repairTurn } from "../../../tests/helpers/crewHarnessGit";
 import { deferred } from "../../../tests/helpers/deferred";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 

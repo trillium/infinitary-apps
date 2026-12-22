@@ -16,7 +16,6 @@ import {
 import { claudeSeatBox, seatBoxesFlushed } from "../../../tests/helpers/claudeSeatHarness";
 import { firstmateTools } from "../../../tests/helpers/firstmateTools";
 import { buildFirstmateSystemPrompt } from "../pi/piResources";
-import { SESSION_COMPACTION_TOKENS } from "../session/compaction";
 import type { SessionEvent } from "../session/session";
 import { resolveClaudeExecutable } from "./claudeCli";
 import { resetStoreLeasesForTest } from "./claudeStoreLease";
@@ -214,17 +213,30 @@ it.each([
 );
 
 /**
+ * Haiku 4.5's 200,000-token window, which every client gives it whatever
+ * address it talks to, less the first mate's 8,192-token answer room: the
+ * client summarizes from 178,808 tokens and, from 188,808, refuses to send
+ * ("Prompt is too long", `blocking_limit`) before any summary. A model with
+ * a larger window gets it only from some clients against this stub (Claude
+ * Code 2.1.234, the SDK's, gives Opus 5.5 200,000 tokens here and 2.1.355
+ * gives it the app's 321,192), so this case would summarize on one and
+ * never on the other.
+ */
+const THRASH_TOKENS = 184_000;
+
+/**
  * FORK-1089: the first mate's turn that summarized three times in under two
  * minutes, each summary followed by a request back at the summary point,
  * ended in Claude Code's refill breaker ("Autocompact is thrashing"). The
  * stub answers every first mate request with a tool call, as that turn
- * worked through its actions, and reports the request at the app's summary
- * point the way the real context filled it; the client's own breaker ends
- * the turn, and its typed terminal reason reads as the context limit.
+ * worked through its actions, and reports each request past the client's
+ * summary point the way the real context filled it; the client's own
+ * breaker ends the turn, and its typed terminal reason reads as the context
+ * limit.
  */
 it("FORK-1089: the client's autocompact thrash stop reads as the context limit", async () => {
   api = await startOverflowApi((request, res) => {
-    beginAnthropicStream(res, SESSION_COMPACTION_TOKENS + 5_000, request.n);
+    beginAnthropicStream(res, THRASH_TOKENS, request.n);
     writeAnthropicToolUse(res, 0, {
       id: `toolu_${request.n}`,
       name: "mcp__infinitary__crew_status",
@@ -237,7 +249,7 @@ it("FORK-1089: the client's autocompact thrash stop reads as the context limit",
     cwd: b.cwd,
     sessionsDir: join(b.home, "firstmate", "sessions"),
     binding: { backend: "claude", accountId: "acct_claude" },
-    model: { provider: "anthropic-claude", id: "claude-opus-5-5" },
+    model: { provider: "anthropic-claude", id: "claude-haiku-4-5" },
     tools: await firstmateTools(),
     instructions: { text: "Answer in one line.", sha: "sha-instructions" },
     requestTimeoutMs: 0,

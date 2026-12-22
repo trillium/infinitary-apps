@@ -49,8 +49,9 @@ export function workflowValue(
 ): unknown {
   // A job's `needs` holds only the jobs a scenario gives: an expression that
   // reads another job's outputs, such as verify.yml's lanes from its request
-  // job, reads them unset rather than failing to parse.
-  contexts = { needs: {}, ...contexts };
+  // job, reads them unset rather than failing to parse; `vars` reads every
+  // repository variable unset the same way.
+  contexts = { needs: {}, vars: {}, ...contexts };
   const expression = value.trim().replace(/^\$\{\{\s*([\s\S]*?)\s*\}\}$/, "$1");
   const functions = Object.entries(status).map(([name, result]) => ({
     name,

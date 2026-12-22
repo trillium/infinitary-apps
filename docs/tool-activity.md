@@ -16,7 +16,7 @@ Each call is recorded once, when it ends, by the one seam it passes through:
 
 A person's `mcp-call` is quiet at the door, since the connector records the tool call it relays, and so is the load wrapper's own traffic (`claim`, `receipt`, `peak`, `own`), which the run it wraps already shows.
 A model program's own tools, such as a crewmate's shell, file and search tools, are not Infinitary's and are not recorded; an Infinitary command run in that shell is.
-A crewmate placed on another computer runs its tools there, so its calls are not on this page yet; its commands that reach this computer's door are.
+A crewmate placed on another computer runs its tools and its commands there, and a computer whose window controls this first mate runs the person's commands at its own door (`windowDoor.ts`), asking this computer only for their answers, so neither shows on this page yet.
 
 ## What a call keeps
 

@@ -16,7 +16,7 @@ A fork's change may belong in the fork or upstream, and the captain decides each
 
 src/core/orchestrator (starts.ts, hostOps.ts, firstmateContext.ts), src/core/pi/taskTools.ts, docs/forge.md, and the whole-word footer wrap on a card's buttons: src/renderer/src/app/stage/StackedCard.tsx and src/renderer/src/cards/wholeWordGroups.ts (the fork's own file, which holds the wrap's word groups)
 
-It edits files shared with upstream: src/renderer/src/app/stage/StackedCard.tsx.
+It edits files shared with upstream: src/core/homeProjects.ts, src/core/services.ts, src/core/storage/taskRecordTypes.ts, src/core/workspace/projectContributions.ts, src/core/orchestrator/starts.ts, src/core/orchestrator/hostOps.ts, src/core/orchestrator/hostCardStack.ts, src/core/orchestrator/firstmateContext.ts, src/core/orchestrator/firstmateTaskTools.ts, src/core/pi/taskTools.ts, src/renderer/src/app/stage/StackedCard.tsx, src/renderer/src/settings/ProjectPage.tsx and src/shared/contributions.ts.
 
 ## Checked against upstream
 

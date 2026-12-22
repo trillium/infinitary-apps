@@ -545,8 +545,9 @@ function servedCrewmateSpec(
       : held
         ? [held]
         : [];
-  // Each call shows on the live feed under the task's key (docs/tool-activity.md);
-  // a bridged command shows there as the command its shell ran.
+  // Each call shows on the live feed under the task's key (docs/tool-activity.md).
+  // A bridged command shows there once, as the line it ran: recorded by the task
+  // channel, or as the held command tool's call, whose tools sit outside this wrap.
   const tools = watchTools(split ? [...split.kept, ...carried] : answered, { task: spec.taskId });
   const commandsNote = split
     ? appCommandsNote(

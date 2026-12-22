@@ -97,6 +97,7 @@ extension PhoneJourney {
         picture("canvas-opened")
         _ = try await home("capture-picture-start")
         canvas.pinch(withScale: 1.6, velocity: 1)
+        let zoomedInWidth = canvas.images["Blue harbour survey"].firstMatch.frame.width
         // The swipes pan the zoomed picture and move the view before the pinch out, which then rests at the whole width.
         for _ in 0..<3 { canvas.swipeUp() }
         picture("canvas-zoomed")
@@ -106,12 +107,13 @@ extension PhoneJourney {
         // the width is read for 1.5 s, past it, and never returns to the width it had when the canvas opened.
         let canvasPicture = canvas.images["Blue harbour survey"].firstMatch
         XCTAssertTrue(canvasPicture.exists, "The canvas keeps the picture it opened at in its tree\n\(app.debugDescription)")
+        let swipedWidth = canvasPicture.frame.width
         canvas.pinch(withScale: 0.4, velocity: -1)
         picture("canvas-pinched-out")
         let settleEnds = Date().addingTimeInterval(1.5)
         while Date() < settleEnds {
             XCTAssertLessThan(canvasPicture.frame.width, readingWidth * 0.8,
-                              "A pinch out snapped the canvas back to reading size\n\(app.debugDescription)")
+                              "A pinch out snapped the canvas back to reading size (the picture's width: opened \(readingWidth), pinched in \(zoomedInWidth), swiped \(swipedWidth))\n\(app.debugDescription)")
             try await Task.sleep(nanoseconds: 100_000_000)
         }
         // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.

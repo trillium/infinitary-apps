@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
 - Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a`
 - Upstream change: none
-- Present in the tree: `scripts/limits-fork.ts`
+- Present in the tree: `scripts/limits-fork.ts` `tests/helpers/playwrightEngines.ts`
 
 ## What
 
@@ -39,6 +39,8 @@ The installed-update fixtures reach `@electron/asar` through `app-builder-lib`, 
 
 The phone check's dealt jobs are stopped at 94 minutes, and job 1 of a check of several at 106, where they were 34 and 46: the 60 added is the wait behind another project's make check, whose step is stopped at 60 minutes. An undealt job keeps 345.
 
+The tall step diagram test installs Chromium's headless shell and WebKit into Playwright's cache before launching them, where they are missing, with the project's own Playwright and without its cleanup of other copies' browsers, and closes only a browser it launched.
+
 ## Why
 
 The fork's CI failed on these without them.
@@ -72,6 +74,8 @@ pnpm 11.1.2 drops the lifted `@electron/asar` link when it installs the 0.8.20 l
 
 The fork's dealt phone jobs ran with 34 and 46 minutes and a job that waited behind another project's 60-minute make check had nothing left for its own checks.
 
+On a Mac whose Playwright cache held no `webkit-2336`, since only CI installs it, both WebKit groups of `tall-diagram-frames.test.ts` failed at launch on untouched main 7c2e9e2857, and the close after them then threw on a browser that never started. Where the cache also lacked Chromium's headless shell, at 43febfb51d, all four groups failed, and the failed WebKit launches left two temporary profiles that the run's end refused. `pnpm test:repeats` selects the file as a direct reader of many changes, so its first round failed before an edited file's rounds ran. Installing on first use keeps every case running, as the demo recorder installs Playwright's FFmpeg, where skipping a missing engine would weaken the test. Playwright's install also deletes each cached browser that no Playwright copy it has seen install still uses, which can be one another working copy launches, so the test's install skips that.
+
 ## Where it lives
 
 .github/actions/browser-chromium/action.yml
@@ -103,6 +107,8 @@ tests/helpers/pinnedPnpm.ts, tests/helpers/npmRegistryStandIn.ts (`pnpmInstall`)
 tests/fixtures/installed-updates/readVersion.ts, tests/installed-update-fixtures.test.ts (`asarPath`), release-notes/changes/installed-update-asar-lookup.json
 
 .github/workflows/phone.yml (native-phone's `timeout-minutes`), tests/phone-ci.test.ts, tests/phone-release-dealing.test.ts, release-notes/changes/phone-job-limit-shared-mac-wait.json
+
+tests/helpers/playwrightEngines.ts (installEngines), tests/tall-diagram-frames.test.ts, docs/testing.md ("The browser layer"), docs/test-cohorts.md ("Budgets"), release-notes/changes/tall-diagram-test-installs-engines.json
 
 ## Checked against upstream
 

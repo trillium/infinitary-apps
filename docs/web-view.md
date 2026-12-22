@@ -253,7 +253,7 @@ A sign-in that sends the person to a provider's page works from a phone's browse
 - `src/shared/webView.ts`: the frames, and the redaction of a logged line.
 - `src/renderer/src/webView/clientLog.ts`: what the page reports.
 - `src/renderer/src/entry.ts` is the page's first script: with Electron's preload present it loads the app as before; in a browser `webView/webBridge.ts` builds `window.infinitary` with the preload's own `createApi` over the socket, so every answer and push is validated against the contract by the same code, and marks the page as a web view's (`webView/webViewPage.ts`).
-  A page whose connection returns after a drop reloads, since it missed pushes, and connects again with the token its tab kept; one whose kept token is refused when it tries again, as after Infinitary started again, reloads too, so an open tab shows the refused words by itself.
+  A page whose connection returns after a drop reloads, since it missed pushes, and connects again with the token its tab kept; one whose kept token is refused when it tries again, as after Infinitary started again, reloads too, and that load goes on as a refused kept token does ("Who gets in", "The token").
 
 ## Not done
 

@@ -97,10 +97,25 @@ final class PhoneReadMark: UIView {
     }
 }
 
-extension View {
-    /// A choice being said, whole: its button is lit by `PhoneChoiceStyle`.
-    func phoneReadPlace(_ light: CardReading.Light?) -> some View {
-        background { if let light { PhoneReadMarker(light: light).accessibilityHidden(true) } }
+/// A choice's style, and its light while a reading says it: the whole button is lit by `PhoneChoiceStyle`, and its marker
+/// tells `PhoneReadFollow` where it stands. The light is read here, not in the card's choice row: read there, the light
+/// and its marker grew a Debug build's stack frame for each choice by about a kilobyte.
+struct PhoneChoiceLight: ViewModifier {
+    let kind: PhoneChoiceStyle.Kind
+    let chosen: Bool
+    let programPress: Bool
+    let card: PhoneCard
+    let choice: PhoneJSON
+
+    func body(content: Content) -> some View {
+        // A light names a choice by its place among the choices in the order the reading said them.
+        let light = CardReader.shared.light(card.id).flatMap { light -> CardReading.Light? in
+            guard case .choice(let at) = light.line.place else { return nil }
+            let order = PhoneSwipeDecision.footerOrder(of: card)
+            return order.indices.contains(at) && order[at]["id"] == choice["id"] ? light : nil
+        }
+        return content.buttonStyle(PhoneChoiceStyle(kind, chosen: chosen, programPress: programPress, lit: light != nil))
+            .background { if let light { PhoneReadMarker(light: light).accessibilityHidden(true) } }
     }
 }
 

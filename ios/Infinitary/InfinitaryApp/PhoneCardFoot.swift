@@ -116,9 +116,8 @@ extension PhoneCardPane {
                                 if pending != nil && pending == action["id"].text { ProgressView().controlSize(.mini).accessibilityLabel(PhoneMessages.phoneCommonSending()) }
                             }
                         }
-                        .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : footerKind(action), chosen: chosenID == action["id"],
-                                                      programPress: pressed, lit: light(on: action) != nil))
-                        .phoneReadPlace(light(on: action))
+                        .modifier(PhoneChoiceLight(kind: replyTyping ? .muted : footerKind(action), chosen: chosenID == action["id"], programPress: pressed,
+                                                   card: card, choice: action))
                         .disabled(card.isPast || host.changing || !session.canChange || !host.revealed || carry.holds || bringsNothing(action)
                                   || (programPress != nil && !pressed))
                         .accessibilityValue(chosenID == action["id"] ? PhoneMessages.phoneCardsChosen() : "")

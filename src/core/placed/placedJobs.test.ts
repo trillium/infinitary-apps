@@ -83,6 +83,7 @@ describe("a task that runs on a computer that runs work", () => {
   describe("words about a Pi crewmate's background job there (INF-1536)", () => {
     async function endTurnWithJob(at: Awaited<ReturnType<typeof world>>, taskId: string) {
       const answered = "I pick up its result when it ends.";
+      const noted = "Still running; nothing new.";
       model([
         {
           tools: [
@@ -93,12 +94,22 @@ describe("a task that runs on a computer that runs work", () => {
           ],
         },
         { text: answered },
+        { text: noted },
       ]);
       const requests = api.requests.length;
       await at.start(taskId);
       await expect.poll(() => at.home().tasks.get(taskId)?.outcome).toBe(answered);
-      // The turn ended with its job running and the host asked it nothing: only its two requests.
-      expect(api.requests.length - requests).toBe(2);
+      // A host ask for a check-back would queue on the task's lane right after the turn, ahead of
+      // this steer, and take the scripted "noted" answer: the steer's own turn answers it instead.
+      await at.home().supervisor.steer.steerCrewmate(taskId, "Anything new on the job?");
+      await expect.poll(() => at.home().tasks.get(taskId)?.outcome).toBe(noted);
+      const asked = api.requests
+        .slice(requests)
+        .filter((request) =>
+          JSON.stringify(request.body.messages).includes("Report again with check_back"),
+        );
+      expect(asked).toEqual([]);
+      expect(api.requests.length - requests).toBe(3);
     }
 
     it("names the job's command in the crew line and the job bound's wake, and asks no check-back", async () => {

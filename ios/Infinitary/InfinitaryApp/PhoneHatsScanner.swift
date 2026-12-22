@@ -65,24 +65,35 @@ enum PhoneHatsScanner {
     /// Vision finds apart from reading put it, when the word's box holds one for each of its characters. Otherwise its
     /// place across the word is worked out from the system font's widths, which miss on a monospaced word or a
     /// ligature by up to half a letter.
+    /// Reading takes some icons for characters, such as the Tasks tab's list for "0-", a chevron for "<" or the gear for
+    /// "203", and the letter boxes find nothing in them. A word with no letter that no letter box falls in is such an
+    /// icon, so it is left out of the line as spaces, which keeps each character's place, and gets no hat; a line of
+    /// nothing else gives none. A word with a letter stays, since the letter boxes miss some words, such as white words
+    /// on a coloured button.
     private static func line(of observation: VNRecognizedTextObservation, letters: [CGRect],
                              in size: CGSize) -> PhoneHatsReading.Line? {
         guard let candidate = observation.topCandidates(1).first else { return nil }
-        let text = candidate.string
-        let units = text.utf16.count
+        let read = candidate.string
+        let units = read.utf16.count
         guard units > 0 else { return nil }
         let toWindow = { (box: CGRect) in window(box, size) }
         let frame = toWindow(observation.boundingBox)
         var centers = [CGFloat](repeating: frame.midX, count: units)
         var boxes = [CGRect](repeating: frame, count: units)
-        var index = text.startIndex
-        while index < text.endIndex {
-            guard !text[index].isWhitespace else { index = text.index(after: index); continue }
-            let end = text[index...].firstIndex(where: \.isWhitespace) ?? text.endIndex
-            let word = String(text[index..<end])
+        var shown = Array(read.utf16)
+        var index = read.startIndex
+        while index < read.endIndex {
+            guard !read[index].isWhitespace else { index = read.index(after: index); continue }
+            let end = read[index...].firstIndex(where: \.isWhitespace) ?? read.endIndex
+            let word = String(read[index..<end])
             let box = (try? candidate.boundingBox(for: index..<end)).map { toWindow($0.boundingBox) } ?? frame
-            let first = text.utf16.distance(from: text.utf16.startIndex, to: index.samePosition(in: text.utf16) ?? text.utf16.startIndex)
+            let first = read.utf16.distance(from: read.utf16.startIndex, to: index.samePosition(in: read.utf16) ?? read.utf16.startIndex)
             let found = letters.filter { box.contains(CGPoint(x: $0.midX, y: $0.midY)) }.sorted { $0.minX < $1.minX }
+            if found.isEmpty, !word.contains(where: \.isLetter) {
+                shown.replaceSubrange(first..<(first + word.utf16.count), with: repeatElement(UInt16(0x20), count: word.utf16.count))
+                index = end
+                continue
+            }
             if found.count == word.count {
                 var offset = first
                 for (character, letter) in zip(word, found) {
@@ -106,6 +117,8 @@ enum PhoneHatsScanner {
             }
             index = end
         }
+        let text = String(decoding: shown, as: UTF16.self)
+        guard text.contains(where: { !$0.isWhitespace }) else { return nil }
         return PhoneHatsReading.Line(text: text, frame: frame, centers: centers, boxes: even(boxes, letters: letters, in: frame))
     }
 
@@ -118,9 +131,13 @@ enum PhoneHatsScanner {
         guard inside.count >= 3 else { return boxes }
         let bottoms = inside.map(\.maxY).sorted()
         let baseline = bottoms[bottoms.count / 2]
-        // The tallest letters stand a capital high; the highest few are left out, being a joined pair or a mark.
+        // The tallest letter stands a capital high, so a hat clears the one capital of a word like "Done", which stands
+        // about 1.4 times its small letters. A letter standing far above the line's usual height is a joined pair or a
+        // mark and is left out.
         let heights = inside.map { baseline - $0.minY }.sorted()
-        let capital = heights[Int(Double(heights.count - 1) * 0.85)]
+        let usual = heights[Int(Double(heights.count - 1) * 0.85)]
+        let tallest = heights[heights.count - 1]
+        let capital = tallest <= usual * 1.6 ? tallest : usual
         guard capital > 0 else { return boxes }
         return boxes.map { CGRect(x: $0.minX, y: baseline - capital, width: $0.width, height: capital / 0.7) }
     }

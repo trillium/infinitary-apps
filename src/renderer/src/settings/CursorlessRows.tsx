@@ -51,7 +51,7 @@ const HAT_WRITES_WORDS: Record<HatWrites, () => string> = {
 };
 
 function ChoiceRow<K extends string>({
-  id,
+  name,
   title,
   description,
   keys,
@@ -60,7 +60,7 @@ function ChoiceRow<K extends string>({
   disabled,
   onSave,
 }: {
-  id: string;
+  name: string;
   title: string;
   description: string;
   keys: readonly K[];
@@ -71,7 +71,7 @@ function ChoiceRow<K extends string>({
 }) {
   return (
     <SettingRow
-      id={id}
+      id={`cursorless-${name}`}
       title={title}
       description={description}
       control={
@@ -451,7 +451,7 @@ export function CursorlessRows() {
         onSave={(sizeAdjustment) => write({ ...settings, sizeAdjustment })}
       />
       <ChoiceRow
-        id="cursorless-no-hint-box"
+        name="no-hint-box"
         title={m.settingsKeyboardCursorlessNoHintBox()}
         description={m.settingsKeyboardCursorlessNoHintBoxDescription()}
         keys={NO_HINT_BOX_ANSWERS}
@@ -461,7 +461,7 @@ export function CursorlessRows() {
         onSave={(noHintBox) => write({ ...settings, noHintBox })}
       />
       <ChoiceRow
-        id="cursorless-hat-writes"
+        name="hat-writes"
         title={m.settingsKeyboardCursorlessHatWrites()}
         description={m.settingsKeyboardCursorlessHatWritesDescription()}
         keys={HAT_WRITES_ANSWERS}

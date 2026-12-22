@@ -91,8 +91,6 @@ describe("a repository move of a part that combines others", () => {
 });
 
 describe("a repository move of a task prepared to publish through a fork", () => {
-  // CAO-14: a moved task kept the old repository's publication origin and
-  // contribution route, so its pull request was read in, and pushed to, the old fork.
   const prepared = {
     publicationOrigin: "https://github.com/someone/harbor-ledger.git",
     publicationPushOrigin: "git@github.com:someone/harbor-ledger.git",
@@ -116,6 +114,7 @@ describe("a repository move of a task prepared to publish through a fork", () =>
       project: "proj-r-app",
       addedAt: 3,
     });
+    seedProject(db, { id: "r-other", name: "other", path: "/fleet/c", key: "OTH", addedAt: 4 });
     work("mover", { repoId: "r-app" });
     tasks.delivery.recordChangeEvidence("mover", prepared);
     return { tasks };
@@ -138,5 +137,14 @@ describe("a repository move of a task prepared to publish through a fork", () =>
     const delivery = tasks.get("mover")?.delivery;
     expect(delivery?.publicationOrigin).toBeUndefined();
     expect(delivery?.contribution).toBeUndefined();
+  });
+
+  it("drops it when open work moves to another project's repository", () => {
+    const { tasks } = seeded();
+    tasks.moveToProject("mover", "proj-r-other", "firstmate");
+    const moved = tasks.get("mover");
+    expect(moved?.repoId).toBe("r-other");
+    expect(moved?.delivery?.publicationOrigin).toBeUndefined();
+    expect(moved?.delivery?.contribution).toBeUndefined();
   });
 });

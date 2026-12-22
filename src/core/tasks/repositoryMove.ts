@@ -178,7 +178,9 @@ export function refuseRepositoryMove(
  * working copy, conversation or
  * computer, so its next start makes a working copy in `target` and opens a
  * new conversation from the same brief. Its key, record, the captain's
- * words and consents, its waits and its parts stay as they are.
+ * words and consents, its waits and its parts stay as they are, except the
+ * old repository's saved publication origin and contribution route
+ * (`clearPublicationIdentity`), which its next change reads again from `target`.
  */
 export function restartInRepository(
   context: Pick<ProjectMoveContext, "writer">,

@@ -1,9 +1,14 @@
 {
-  "entries": [],
-  "exclusions": [
+  "entries": [
     {
       "id": "moved-task-drops-old-publication",
-      "reason": "A task moved to another repository of its project now drops the old repository's saved publication origin and contribution route; it is an internal bookkeeping fix a person does not see."
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task moved to another repository now publishes there",
+      "body": "A task moved to another repository kept the old repository's fork as its publication target, so its merge card looked in the old fork and said its branch was not pushed, and a later push could go back there. A move now drops that saved target, and the task publishes to the repository it moved to.",
+      "noPicture": "No screen changes: the merge card reads the repository the task moved to.",
+      "provenance": { "origin": "change" }
     }
-  ]
+  ],
+  "exclusions": []
 }

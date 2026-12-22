@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { cardWords } from "@shared/cardWords";
 import { describe, expect, it } from "vitest";
 import { modelText, outlinePoints } from "./points";
 
@@ -28,7 +27,9 @@ describe("modelText", () => {
     const text = modelText(PLAN, ["Save and defer", "Abandon", "Start the next step"]);
     const lines = text.split("\n");
     expect(lines[0]).toBe(`Title: ${PLAN.title}`);
-    expect(text).toContain(cardWords(PLAN.body));
+    // The question's words and the fold's heading are read as the card's own words.
+    expect(text).toContain('When does your Mac show "+ A phone" with its code to scan?');
+    expect(text).toContain("Evidence and exact names");
     expect(lines.at(-1)).toBe(
       "Buttons (the app reads these itself): Save and defer; Abandon; Start the next step",
     );

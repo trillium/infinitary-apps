@@ -67,6 +67,29 @@ describe("ListenHome.act", () => {
     expect(asked).toEqual([]);
   });
 
+  it("refuses a button whose work happens in a page the window opens, and asks the first mate nothing", async () => {
+    const card = {
+      ...BASE,
+      id: "card-restore",
+      title: "Your Claude account needs restoring",
+      body: "<p>The saved account can be restored from Subscriptions.</p>",
+      actions: [
+        {
+          id: "restore",
+          label: "Restore account",
+          default: true,
+          effect: { kind: "host", op: "restore-account" },
+        },
+        { id: "later", label: "Not now" },
+      ],
+    } as Card;
+    const { asked, listen } = home([card]);
+    expect(
+      await listen.act({ cardId: card.id, version: {}, buttonId: "restore", answers: [] }),
+    ).toEqual({ refusal: m.listenSaysWindowOnly({ label: "Restore account" }) });
+    expect(asked).toEqual([]);
+  });
+
   it("holds the suggested button while a required question has no answer", async () => {
     const card = {
       ...BASE,

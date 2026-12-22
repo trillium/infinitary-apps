@@ -1,4 +1,4 @@
-import { windowOnlyReason } from "@core/connector/grants";
+import { needsWindow, windowOnlyReason } from "@core/connector/grants";
 import { askedOf } from "@core/connector/windowAnswers";
 import { NOTE_GOT_IT_LABEL } from "@shared/cardLeave";
 import { type Card, onStage } from "@shared/cards";
@@ -86,7 +86,10 @@ export function listenCardOf(card: Card): ListenCard {
       label: action.label,
       isDefault: action.default === true,
       // Listen has no screens or browser to open, so an open button stays the window's too.
-      windowOnly: windowOnlyReason(action) !== undefined || action.effect?.kind === "open",
+      windowOnly:
+        windowOnlyReason(action) !== undefined ||
+        needsWindow(action) ||
+        action.effect?.kind === "open",
     })),
     ...(note
       ? {

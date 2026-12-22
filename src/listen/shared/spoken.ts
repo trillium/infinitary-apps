@@ -23,7 +23,7 @@ export const COMMANDS = [
 ] as const;
 export type Command = (typeof COMMANDS)[number];
 
-/** The words each command answers to, and the words for numbers, in the language Listen speaks. */
+/** The words each command answers to, and the words for numbers, in English: every language reads Listen's words in English (docs/i18n.md). */
 export type SpokenWords = {
   commands: Readonly<Record<Command, readonly string[]>>;
   /** "one" to "ten", in order. */
@@ -40,7 +40,7 @@ export type Heard =
   | { kind: "picks"; picks: number[] }
   | { kind: "unheard" };
 
-/** The words Listen hears in the language it speaks now, from the catalog. */
+/** The words Listen hears, from the catalog, which holds them in English only. */
 export function catalogWords(): SpokenWords {
   return {
     commands: {

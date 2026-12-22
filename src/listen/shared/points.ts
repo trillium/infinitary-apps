@@ -4,9 +4,9 @@ import { DomUtils, parseDocument } from "htmlparser2";
 import { type AnyNode, type Element, isElement } from "./dom";
 
 /**
- * What a card says, read from its own outline, for the two ways Infinitary
- * Listen speaks a card (docs/listen.md, "What it says"): the words a model
- * condenses, and the points spoken when no model answers. A card leads with
+ * What a card says, for the two ways Infinitary Listen speaks a card
+ * (docs/listen.md, "What it says"): the card's own words a model condenses
+ * (`cardWords`), and the points read from its outline when no model answers. A card leads with
  * its answer and gives each part a heading (docs/card-authoring.md), so its
  * lead sentence and the first sentence under each heading are its points.
  */

@@ -1,5 +1,4 @@
-import { currentLanguage, setCurrentLanguage } from "@shared/i18n/current";
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { catalogWords, heardOf } from "./spoken";
 
 // The captain answers Infinitary Listen by voice, through their own
@@ -8,12 +7,6 @@ import { catalogWords, heardOf } from "./spoken";
 // done by audio." The choices are INF-16's accepted-plan card's buttons.
 
 const CHOICES = ["Save and defer", "Abandon", "Start the next step"];
-const english = currentLanguage();
-
-afterEach(() => {
-  setCurrentLanguage(english);
-});
-
 describe("heardOf", () => {
   it("reads a pick by digit, number word, ordinal or the choice's own words, as dictation types them", () => {
     const words = catalogWords();

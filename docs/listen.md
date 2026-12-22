@@ -9,7 +9,7 @@ The main window is unchanged and still shows every card whole.
 
 Listen is its own Electron app in `src/listen/`, built by `electron.vite.listen.config.ts` into `out/listen/`.
 It reaches the first mate through the local door (`docs/connection.md`, "The local door"), with the same `LocalWindow` link Infinitary's own window uses, so it acts as the captain's own window.
-Its hello lists every contract change the window lists but `window-asks` and `home-move-reach-devices` (`LISTEN_CHANGES`, `src/listen/main/link.ts`).
+Its hello lists every contract change the window lists but `window-asks`, `home-move-reach-devices`, `screen-pictures` and `connector-every-button` (`LISTEN_CHANGES`, `src/listen/main/link.ts`).
 The first mate sends an ask meant for this computer's window to the newest connection listing those (`docs/view.md`, "What the first mate asks of a window"), and Listen answers none, so the main window is still the one asked however late Listen connects.
 It therefore runs on the computer where the first mate lives, and reaches no other computer's first mate.
 It reads the window's card stack (`inf:cards:list` and the `inf:cards` push), each card's pictures (`inf:cards:picture`) and the captain's look (`inf:settings:appearance:get` and the `inf:shell:preferences` push).
@@ -64,7 +64,7 @@ A number, an ordinal or the words of one offered label picks that option or choi
 A card's questions come first, one at a time, each with its options by number; an optional one can be skipped, which keeps the card's own answer.
 A button that needs a question answered first says so and asks it.
 Every press waits for a spoken yes, except a note's Got it, which is sent at once.
-A button only the main window presses, one that opens a screen of the window or sets what a service may do, is named as such and never pressed.
+A button only the main window presses, one that opens a screen or page of the window, goes with what is typed in its fields or sets what a service may do, is named as such and never pressed.
 After a press, Listen says what it sent and moves to the next card; a refusal, or an error such as the first mate out of reach, is said with its reason, and the choices are offered again.
 
 These words work at any time: repeat (the question or choices again), summary (the whole card from its title), choices, next, back, stop, down and up; skip passes an optional question.

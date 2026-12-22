@@ -97,6 +97,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A sent message opens the conversation](send-opens-conversation.md) | kept | none |
 | [The phone reads a card aloud in the phone's own voice](phone-read-a-card-aloud.md) | kept | none |
 | [The size check leaves upstream's files alone and holds the fork's own](size-check-leaves-upstream-files.md) | kept | none |
+| [A test that a kept merge approval held back by a working crewmate merges after the next merge](kept-approval-after-busy-turn.md) | kept | none |
 
 ## How it was checked
 

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "kept-approval-after-busy-turn",
+      "reason": "Adds a test that a kept merge approval held back while its crewmate worked merges after the next merge; it changes only tests and no app behavior."
+    }
+  ]
+}

@@ -56,8 +56,7 @@ export class PullComments {
     );
     if (!read) return;
     const fresh = await this.withoutQuietBots(read.fresh);
-    if (fresh.length > 0)
-      this.wake(taskId, numberLabel(forge, number), number, fresh.map(factOf));
+    if (fresh.length > 0) this.wake(taskId, numberLabel(forge, number), number, fresh.map(factOf));
     this.options.tasks.delivery.recordChangeEvidence(taskId, { commentCursor: read.cursor });
   }
 

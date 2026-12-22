@@ -1,9 +1,42 @@
+import { isDrawingSource } from "@shared/cardPictures";
+import type { FramePicture } from "@shared/plugins/bridge";
 import { type CardView, type CardViewAsk, scrollPlace } from "@shared/screens";
 import { type RefObject, useEffect, useLayoutEffect, useRef } from "react";
 import { holdReadingAnchor } from "../../cards/cardMaximize";
 import { numberedPictures } from "../../cards/numberedPictures";
 import { cardViewMoved, lendShownCardView, openOver, type ShownCardView } from "../shownCardView";
-import type { CardViewers } from "./cardViewers";
+
+/** How the card layer opens a numbered picture of the shown card for a program, and closes what is open over it. */
+export type ShownViewers = {
+  openPictures: (
+    set: { index: number; pictures: FramePicture[]; cardId: string; asked: number },
+    opener: HTMLElement | null,
+  ) => void;
+  close: () => void;
+};
+
+/**
+ * What the card layer has open over the shown card, as its screen says it:
+ * a part full screen, a log, a recording, or the picture or diagram at `at`
+ * in the viewer's set.
+ */
+export function openOverCard(
+  viewing: { pictures: FramePicture[]; log?: unknown; demo?: unknown } | null,
+  expanding: object | null,
+  at: number,
+): CardView["open"] {
+  if (expanding) return { kind: "part" };
+  if (!viewing) return null;
+  if (viewing.log) return { kind: "log" };
+  if (viewing.demo) return { kind: "recording" };
+  const picture = viewing.pictures[at];
+  return {
+    kind: picture && isDrawingSource(picture.src) ? "diagram" : "picture",
+    ...(picture?.number !== undefined && picture.count !== undefined
+      ? { number: picture.number, of: picture.count }
+      : {}),
+  };
+}
 
 /** How long the card's scroll and size must rest before its place is said, in milliseconds: one scroll is one word. */
 const REST_MS = 250;
@@ -20,6 +53,7 @@ export function useShownCardView({
   shell,
   cardId,
   maximized,
+  open,
   viewers,
   hold,
   resize,
@@ -28,14 +62,17 @@ export function useShownCardView({
   /** The card drawn at rest on the stage; undefined until it is, and while another view rests there. */
   cardId: string | undefined;
   maximized: boolean;
-  viewers: Pick<CardViewers, "open" | "openPictures" | "close">;
+  /** What the card layer has open over the card (`openOverCard`). */
+  open: CardView["open"];
+  /** Set by the card layer at each drawing; read when an ask comes. */
+  viewers: RefObject<ShownViewers | null>;
   /** Lets go of the reading place held since the last change of size or ask (`holdReadingAnchor`). */
   hold: RefObject<(() => void) | null>;
   /** Maximizes or restores the card, ending at `place` (0 to 1) when one is given. */
   resize: (maximized: boolean, place: number | undefined) => void;
 }): void {
-  const latest = useRef(viewers);
-  latest.current = viewers;
+  const latestOpen = useRef(open);
+  latestOpen.current = open;
   const asked = useRef(0);
   const body = () => shell.current?.querySelector<HTMLElement>(SHOWN_BODY) ?? null;
 
@@ -47,7 +84,7 @@ export function useShownCardView({
       scroll: scroller
         ? scrollPlace(scroller.scrollTop, scroller.scrollHeight - scroller.clientHeight)
         : null,
-      open: viewers.open ?? (kept ? { kind: kept.kind } : null),
+      open: open ?? (kept ? { kind: kept.kind } : null),
     };
   };
   const view = (ask: CardViewAsk) => {
@@ -55,7 +92,7 @@ export function useShownCardView({
     if (!cardId) return;
     if (ask.picture === null) {
       openOver()?.close();
-      viewers.close();
+      viewers.current?.close();
     }
     if (ask.maximized !== undefined && ask.maximized !== maximized)
       resize(ask.maximized, ask.scroll);
@@ -70,8 +107,8 @@ export function useShownCardView({
     void numberedPictures(cardId, ask.picture).then((set) => {
       if (!set || asked.current !== turn || lent.current?.cardId !== cardId) return;
       openOver()?.close();
-      if (latest.current.open?.kind === "part") latest.current.close();
-      latest.current.openPictures({ ...set, cardId, asked: turn }, opener);
+      if (latestOpen.current?.kind === "part") viewers.current?.close();
+      viewers.current?.openPictures({ ...set, cardId, asked: turn }, opener);
     });
   };
 
@@ -79,7 +116,6 @@ export function useShownCardView({
   lent.current = cardId ? { cardId, read, view } : null;
   useLayoutEffect(() => lendShownCardView(() => lent.current), []);
 
-  const { open } = viewers;
   // biome-ignore lint/correctness/useExhaustiveDependencies: each names a change of the view to say
   useEffect(cardViewMoved, [cardId, maximized, open?.kind, open?.number, open?.of]);
 

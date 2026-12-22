@@ -1,8 +1,11 @@
 import { cardCornerOf } from "@shared/cardLeave";
 import { cardShareable } from "@shared/cardLinks";
+import { placeKey } from "@shared/cardNotes";
+import { isDrawingSource, withDrawingFaces } from "@shared/cardPictures";
 import { type Card, cardTakesReplies } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { TOP_BAR_HEIGHT } from "@shared/macWindowButtons";
+import type { FramePicture } from "@shared/plugins/bridge";
 import type { DefaultCardSize } from "@shared/preferences";
 import {
   type CSSProperties,
@@ -13,7 +16,9 @@ import {
   useRef,
   useState,
 } from "react";
+import type { PictureMark } from "../../cards/annotationBridge";
 import { CardFindField } from "../../cards/CardFindField";
+import { CardPictureViewer } from "../../cards/CardPictureViewer";
 import { closeCardFind, openCardFind, useCardFind, useCardFindStage } from "../../cards/cardFind";
 import { CARD_DRAG_MIN, CARD_SIZES, cardPlacement, shownCardSize } from "../../cards/cardGeometry";
 import {
@@ -25,7 +30,10 @@ import {
 } from "../../cards/cardMaximize";
 import { useCardPresentation } from "../../cards/cardPresentation";
 import { useCardVisualStage } from "../../cards/cardVisual";
+import { ExpandedPart } from "../../cards/ExpandedPart";
 import { usePastCard } from "../../cards/PastCard";
+import type { ExpandRequest } from "../../cards/PrototypeBody";
+import { setDemoSounding, stopAnyCardSound } from "../../cards/playingSound";
 import { scrollCardBody } from "../../cards/SurfaceReveal";
 import { CardShareMenu } from "../../cards/share/CardShareMenu";
 import { useCardSharingOff } from "../../cards/share/cardLinksView";
@@ -58,6 +66,9 @@ import type { CardFind } from "../../design/cards/CardFind";
 import { CardMenu } from "../../design/cards/CardMenu";
 import { type CardSize, CardSizeContext } from "../../design/cards/CardSize";
 import type { CardViewSwitch } from "../../design/cards/CardStack";
+import { cardFace } from "../../design/cards/drawingFaces";
+import { LogReader, type ViewerLog } from "../../design/cards/LogReader";
+import type { ViewerDemo } from "../../design/cards/PictureViewer";
 import { CARD_MAX_HEIGHT } from "../../design/cards/ResponseCard";
 import { focusWithRing } from "../../design/focus";
 import { isCardOverlayPage } from "../../overlay/overlayPage";
@@ -65,7 +76,7 @@ import {
   FRAME_WATCHDOG_INTERVAL_MS,
   FRAME_WATCHDOG_MISSES,
 } from "../../plugins/frames/frameController";
-import { takeFocusFromFrame } from "../../plugins/frames/frameFocus";
+import { giveFocusBack, takeFocusFromFrame } from "../../plugins/frames/frameFocus";
 import { ConversationCard } from "../ConversationCard";
 import { noteRowOpened } from "../cardBack";
 import { type CardStage, lendCardStage, notifyCardStage } from "../cardStage";
@@ -100,7 +111,6 @@ import { useAtRest } from "./atRest";
 import { CardEdges, FocusEdge, FoldedRailTabs } from "./CardEdges";
 import { CardList } from "./CardList";
 import { listOrder, steppedRow } from "./cardListGroups";
-import { useCardViewers } from "./cardViewers";
 import { COLUMN_ATTRIBUTE, lastColumn } from "./columnFocus";
 import { drawStageSlots, type Frozen, heldCorner, type Lent, leavingBox } from "./drawStageSlots";
 import {
@@ -117,7 +127,7 @@ import { entryCrewmateWorking, entryWorking } from "./entryWorking";
 import { SnoozeMenu, useSnoozeOpener } from "./SnoozeMenu";
 import type { StackedCardProps } from "./StackedCard";
 import { useColumnBand, useColumnFocusRequest } from "./useColumnFocus";
-import { useShownCardView } from "./useShownCardView";
+import { openOverCard, type ShownViewers, useShownCardView } from "./useShownCardView";
 import {
   CARD_COLUMN,
   CONVERSATION_COLUMN,
@@ -256,6 +266,14 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // while Keep cards maximized is on: every entry comes forward maximized.
   const opensMaximized = defaultCardSize === "maximized" || (keepCardsMaximized && cardsMaximized);
   const dragCard = useShellStore((s) => s.dragCard);
+  // The picture viewer (card pictures, phase 3) belongs to the card that
+  // opened it: renderer-only, and gone with that card from the stage.
+  const [viewer, setViewer] = useState<OpenPictures | null>(null);
+  // A part of the shown card's body full screen (docs/card-authoring.md, "A part full screen").
+  const [expanded, setExpanded] = useState<OpenPart | null>(null);
+  // The picture the viewer shows now, and the open part's state, for this window's screen to say.
+  const [at, setAt] = useState(0);
+  const partState = useRef<string | null>(null);
 
   const records = useShellStore((s) => s.records);
   const closeRecord = useShellStore((s) => s.closeRecord);
@@ -999,6 +1017,15 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     useShellStore.setState({ cardFocusTarget: null });
   }, [cardFocusTarget, cardFocusRequest, stage.revealed, cardId]);
 
+  const viewing = viewer !== null && viewer.cardId === cardId ? viewer : null;
+  useEffect(() => {
+    if (viewer && viewer.cardId !== cardId) setViewer(null);
+  }, [viewer, cardId]);
+  const expanding = expanded !== null && expanded.cardId === cardId ? expanded : null;
+  useEffect(() => {
+    if (expanded && expanded.cardId !== cardId) setExpanded(null);
+  }, [expanded, cardId]);
+
   // The arrows and the close, lent to the window's card commands (../cardStage).
   const lentStage = useRef<CardStage | null>(null);
   useLayoutEffect(() => lendCardStage(() => lentStage.current), []);
@@ -1173,27 +1200,17 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       useShellStore.setState({ cardColumnShift: cardShift });
   }, [cardShift]);
 
-  // A held record or past card reads its title rather than carrying it on the stack entry.
-  const shownTitle = (recordTitle?: string) =>
-    card?.recordTaskId
-      ? (recordTitle ?? m.shellCardTaskRecord())
-      : pastRead?.state === "ready"
-        ? pastRead.card.title
-        : card?.title;
-  const { openPart, openPictures, viewers, ...opened } = useCardViewers(
-    card && cardId,
-    theme,
-    shownTitle,
-  );
   // Lent from the body's first drawing: before it there is no picture to open and no height to say a place in. A later
   // drawing at another width keeps it lent, so an ask that sizes the card still reaches its place and picture.
   const drewHere = shownKey !== undefined && drawn.current.has(shownKey);
+  const shownViewers = useRef<ShownViewers | null>(null);
   useShownCardView({
     shell: shellRef,
     cardId:
       drewHere && stage.revealed && !listing && card && !isHeldEntry(card) ? cardId : undefined,
     maximized,
-    viewers: { ...opened, openPictures },
+    open: openOverCard(viewing, expanding, at),
+    viewers: shownViewers,
     hold: placeHold,
     resize: (to, place) => {
       if (to !== maximized) toggleSize(false, { place });
@@ -1219,6 +1236,68 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       ? actOnCard(cardId, actionId, source, value, collect, mounted, input)
       : Promise.resolve();
 
+  // A held record or past card reads its title rather than carrying it on the stack entry.
+  const shownTitle = (recordTitle?: string) =>
+    card?.recordTaskId
+      ? (recordTitle ?? m.shellCardTaskRecord())
+      : pastRead?.state === "ready"
+        ? pastRead.card.title
+        : card?.title;
+  const openPart = (open: ExpandRequest, opener: HTMLIFrameElement | null) => {
+    if (!card || !cardId) return;
+    partState.current = open.state;
+    setExpanded({ cardId, title: shownTitle() ?? "", ...open, opener });
+  };
+  const openPictures = (
+    {
+      cardId: noteCardId,
+      ...set
+    }: {
+      index: number;
+      pictures: FramePicture[];
+      demo?: ViewerDemo;
+      log?: ViewerLog;
+      cardId?: string | undefined;
+      mark?: PictureMark | undefined;
+      asked?: number;
+    },
+    opener: HTMLElement | null,
+    recordTitle?: string,
+  ) => {
+    const title = shownTitle(recordTitle);
+    if (!card || !cardId) return;
+    setAt(set.index);
+    // A program's next picture replaces the one open, and focus still returns where the first found it.
+    if (set.asked !== undefined && viewing) opener = viewing.opener;
+    if (!set.pictures.some((picture) => isDrawingSource(picture.src))) {
+      setViewer({ cardId, title: title ?? "", ...set, noteCardId, opener });
+      return;
+    }
+    // A diagram takes the card's typefaces inside it before it opens (INF-3107).
+    void Promise.all(
+      set.pictures.map(async (picture) => ({
+        ...picture,
+        src: await withDrawingFaces(picture.src, cardFace),
+      })),
+    ).then((pictures) =>
+      setViewer({ cardId, title: title ?? "", ...set, pictures, noteCardId, opener }),
+    );
+  };
+  // A program's ask closes what is open as the person's close does; the part hands back its state as it is now.
+  shownViewers.current = {
+    openPictures,
+    close: () => {
+      if (viewing) {
+        setViewer(null);
+        giveFocusBack(viewing.opener);
+      }
+      if (expanding) {
+        setExpanded(null);
+        expanding.handBack(partState.current ?? expanding.state);
+        giveFocusBack(expanding.opener);
+      }
+    },
+  };
   // Paging remembers which way the arrow went, for the slide (../../cards/stageMoves),
   // and the page number slides the same way, going round included (INF-4541).
   const page = (dir: 1 | -1) => {
@@ -1633,7 +1712,76 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           </CardSizeContext.Provider>
         </div>
       )}
-      {viewers}
+      {viewing?.log && (
+        <LogReader
+          title={viewing.title}
+          log={viewing.log}
+          onClose={() => {
+            setViewer(null);
+            giveFocusBack(viewing.opener);
+          }}
+        />
+      )}
+      {expanding && (
+        <ExpandedPart
+          title={expanding.title}
+          body={expanding.body}
+          index={expanding.index}
+          state={expanding.state}
+          theme={theme}
+          onState={(state) => {
+            partState.current = state;
+          }}
+          onClose={(state) => {
+            setExpanded(null);
+            // The part in the card goes where the copy was, and focus back to it.
+            expanding.handBack(state);
+            giveFocusBack(expanding.opener);
+          }}
+        />
+      )}
+      {viewing && !viewing.log && (
+        <CardPictureViewer
+          // A note's mark opens the viewer again at its own picture, and so does a program's next ask.
+          key={`${viewing.mark ? `${viewing.index}-${placeKey(viewing.mark.note.place)}` : "pictures"}-${viewing.asked ?? 0}`}
+          title={viewing.title}
+          pictures={viewing.pictures}
+          index={viewing.index}
+          onIndex={setAt}
+          demo={viewing.demo}
+          noteCardId={viewing.noteCardId}
+          lit={viewing.mark}
+          onSound={stopAnyCardSound}
+          onSounding={setDemoSounding}
+          onClose={() => {
+            setViewer(null);
+            giveFocusBack(viewing.opener);
+          }}
+        />
+      )}
     </>
   );
 }
+
+/** A part open full screen: the card it came from, the part's request, and the frame to return focus to. */
+type OpenPart = ExpandRequest & { cardId: string; title: string; opener: HTMLIFrameElement | null };
+
+/** An open picture viewer: the card it came from, its set, and the frame to return focus to. */
+type OpenPictures = {
+  cardId: string;
+  title: string;
+  index: number;
+  pictures: FramePicture[];
+  /** A demo the viewer plays over its poster, the set's one picture. */
+  demo?: ViewerDemo;
+  /** A proof log, read in the log reader instead of the viewer; the set has no pictures. */
+  log?: ViewerLog;
+  /** The card whose body the pictures are in, where a place marked in one joins its notes. */
+  noteCardId?: string | undefined;
+  /** The note whose mark the viewer opened at. */
+  mark?: PictureMark | undefined;
+  /** Which of a program's asks opened it, so another picture replaces the one open. */
+  asked?: number;
+  /** Where focus returns when the viewer closes: the body frame, a record's Files thumbnail, or what had focus when a program opened it. */
+  opener: HTMLElement | null;
+};

@@ -37,8 +37,8 @@ export function paceStatusWords(view: WeeklyPaceView, now: number): string[] {
   if (view.usedPercent === undefined || view.gonePercent === undefined)
     return [m.settingsWeeklyPaceNoReading()];
   const numbers = {
-    used: Math.round(view.usedPercent),
-    gone: Math.round(view.gonePercent),
+    used: String(Math.round(view.usedPercent)),
+    gone: String(Math.round(view.gonePercent)),
   };
   return [
     aheadOfPace(view.usedPercent, view.gonePercent)

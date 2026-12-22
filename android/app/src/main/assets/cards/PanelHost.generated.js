@@ -6809,7 +6809,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "device-custom-connection-cancel": [
       "credential",
       "A step of a sign-in the captain started; never a panel's"
-    ]
+    ],
+    "weekly-pace-set": ["consent", "Lifting the wait spends allowance weekly pace keeps for later"]
   };
   const PANEL_CHANGE_NAMES = Object.keys(PANEL_CHANGES).filter((name) => PANEL_CHANGES[name] === true);
   const SQL_VIEWS = [
@@ -250692,6 +250693,161 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${computer} could not be asked for its sites right now.`;
   }
+  function settingsWeeklyPaceAccounts(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Çöûñţš ${count} áççöûñţ. ~~~~~~]`;
+          default:
+            return `[Çöûñţš ${count} áççöûñţš. ~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Counts ‬${count}‮ account.‬`;
+          default:
+            return `‮Counts ‬${count}‮ accounts.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Counts ${count} account.`;
+      default:
+        return `Counts ${count} accounts.`;
+    }
+  }
+  function settingsWeeklyPaceAhead(input2) {
+    const gone = input2.gone;
+    const used = input2.used;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åĥéáð öƒ þáçé: ${used}% ûšéð, ${gone}% öƒ ţĥé ŵééķ ĝöñé. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ahead of pace: ‬${used}‮% used, ‬${gone}‮% of the week gone.‬`;
+    }
+    return `Ahead of pace: ${used}% used, ${gone}% of the week gone.`;
+  }
+  function settingsWeeklyPaceDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥîļé ýöûŕ Çļáûðé áççöûñţš áŕé áĥéáð öƒ áñ éṽéñ ļîñé ţĥŕöûĝĥ ţĥé ŵééķ, ƒöļļöŵ-ûþš ýöûŕ çŕéŵ ƒîļéð ŵáîţ ţö šţáŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮While your Claude accounts are ahead of an even line through the week, follow-ups your crew filed wait to start.‬`;
+    }
+    return `While your Claude accounts are ahead of an even line through the week, follow-ups your crew filed wait to start.`;
+  }
+  function settingsWeeklyPaceExpiring() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åļļöŵáñçé ŵöûļð öţĥéŕŵîšé ĝö ûñûšéð, šö ƒöļļöŵ-ûþš šţáŕţ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Allowance would otherwise go unused, so follow-ups start.‬`;
+    }
+    return `Allowance would otherwise go unused, so follow-ups start.`;
+  }
+  function settingsWeeklyPaceNoReading() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñö çûŕŕéñţ ŕéáðîñĝ, šö ñöţĥîñĝ ŵáîţš. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No current reading, so nothing waits.‬`;
+    }
+    return `No current reading, so nothing waits.`;
+  }
+  function settingsWeeklyPaceNotAhead(input2) {
+    const gone = input2.gone;
+    const used = input2.used;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñöţ áĥéáð öƒ þáçé: ${used}% ûšéð, ${gone}% öƒ ţĥé ŵééķ ĝöñé. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not ahead of pace: ‬${used}‮% used, ‬${gone}‮% of the week gone.‬`;
+    }
+    return `Not ahead of pace: ${used}% used, ${gone}% of the week gone.`;
+  }
+  function settingsWeeklyPaceNotStarted(input2) {
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Þáçîñĝ ƀéĝîñš ${when}. ~~~~~]`;
+      case "ar-XB":
+        return `‮Pacing begins ‬${when}‮.‬`;
+    }
+    return `Pacing begins ${when}.`;
+  }
+  function settingsWeeklyPaceTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵééķļý þáçé ~~~~]`;
+      case "ar-XB":
+        return `‮Weekly pace‬`;
+    }
+    return `Weekly pace`;
+  }
+  function settingsWeeklyPaceUseAllClear() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çļéáŕ ~~]`;
+      case "ar-XB":
+        return `‮Clear‬`;
+    }
+    return `Clear`;
+  }
+  function settingsWeeklyPaceUseAllLabel() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ûšé îţ áļļ ûñţîļ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Use it all until‬`;
+    }
+    return `Use it all until`;
+  }
+  function settingsWeeklyPaceUseAllSet() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šéţ ~]`;
+      case "ar-XB":
+        return `‮Set‬`;
+    }
+    return `Set`;
+  }
+  function settingsWeeklyPaceUsingAll(input2) {
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñöţĥîñĝ ŵáîţš ûñţîļ ${when}. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing waits until ‬${when}‮.‬`;
+    }
+    return `Nothing waits until ${when}.`;
+  }
+  function settingsWeeklyPaceWaiting(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ƒöļļöŵ-ûþ ŵáîţš. ~~~~~~]`;
+          default:
+            return `[${count} ƒöļļöŵ-ûþš ŵáîţ. ~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ follow-up waits.‬`;
+          default:
+            return `${count}‮ follow-ups wait.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} follow-up waits.`;
+      default:
+        return `${count} follow-ups wait.`;
+    }
+  }
   function settleApprovalChanges() {
     switch (currentLanguage()) {
       case "ar":
@@ -264909,6 +265065,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Waits for your Start‬`;
     }
     return `Waits for your Start`;
+  }
+  function taskQueueWaitPaceHold() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒöļļöŵ-ûþ ŵáîţš ŵĥîļé Çļáûðé îš áĥéáð öƒ þáçé ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Follow-up waits while Claude is ahead of pace‬`;
+    }
+    return `Follow-up waits while Claude is ahead of pace`;
   }
   function taskQueueWaitPlanParts() {
     switch (currentLanguage()) {
@@ -288419,6 +288584,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsWebsiteSignInsSavedYesterday,
     settingsWebsiteSignInsStorage,
     settingsWebsiteSignInsUnreachable,
+    settingsWeeklyPaceAccounts,
+    settingsWeeklyPaceAhead,
+    settingsWeeklyPaceDescription,
+    settingsWeeklyPaceExpiring,
+    settingsWeeklyPaceNoReading,
+    settingsWeeklyPaceNotAhead,
+    settingsWeeklyPaceNotStarted,
+    settingsWeeklyPaceTitle,
+    settingsWeeklyPaceUseAllClear,
+    settingsWeeklyPaceUseAllLabel,
+    settingsWeeklyPaceUseAllSet,
+    settingsWeeklyPaceUsingAll,
+    settingsWeeklyPaceWaiting,
     settleApprovalChanges,
     settleApprovalChangesBy,
     settleApprovalDraftAsks,
@@ -288825,6 +289003,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskQueueWaitEvent,
     taskQueueWaitFilingUnread,
     taskQueueWaitFilingYours,
+    taskQueueWaitPaceHold,
     taskQueueWaitPlanParts,
     taskQueueWaitSince,
     taskQueueWaitSinceUnrecorded,
@@ -296179,6 +296358,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsWebsiteSignInsSavedYesterday": [],
     "settingsWebsiteSignInsStorage": [],
     "settingsWebsiteSignInsUnreachable": ["computer"],
+    "settingsWeeklyPaceAccounts": ["count"],
+    "settingsWeeklyPaceAhead": ["gone", "used"],
+    "settingsWeeklyPaceDescription": [],
+    "settingsWeeklyPaceExpiring": [],
+    "settingsWeeklyPaceNoReading": [],
+    "settingsWeeklyPaceNotAhead": ["gone", "used"],
+    "settingsWeeklyPaceNotStarted": ["when"],
+    "settingsWeeklyPaceTitle": [],
+    "settingsWeeklyPaceUseAllClear": [],
+    "settingsWeeklyPaceUseAllLabel": [],
+    "settingsWeeklyPaceUseAllSet": [],
+    "settingsWeeklyPaceUsingAll": ["when"],
+    "settingsWeeklyPaceWaiting": ["count"],
     "settleApprovalChanges": [],
     "settleApprovalChangesBy": ["who"],
     "settleApprovalDraftAsks": ["who"],
@@ -296585,6 +296777,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskQueueWaitEvent": ["event"],
     "taskQueueWaitFilingUnread": [],
     "taskQueueWaitFilingYours": [],
+    "taskQueueWaitPaceHold": [],
     "taskQueueWaitPlanParts": [],
     "taskQueueWaitSince": ["since", "wait"],
     "taskQueueWaitSinceUnrecorded": ["wait"],
@@ -315407,6 +315600,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      * Not the could-not-start notice. Absent once the task is no longer waiting.
      */
     placement_wait: placementWaitSchema.optional(),
+    /**
+     * Weekly pace (docs/weekly-pace.md): `since` while work nobody asked for
+     * waits to start; `passed` once the captain asked for this task to start,
+     * after which pace never holds it.
+     */
+    weekly_pace: object({ since: number().optional(), passed: boolean().optional() }).optional(),
     /** Start-wait source timestamps, never a cached readiness decision. */
     start_wait_since: object({
       policy: number().optional(),
@@ -321012,7 +321211,8 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
     const parent = task.status === "open" && task.children.total > 0;
     const backlog = task.status === "active" && task.backlogSince !== void 0;
     const blocked = !backlog && (task.blockedBy.length > 0 || task.flags.blocked);
-    const startable = backlog || task.status === "open" && !parent && task.firstmate !== "handed" && (task.startPolicy === "on-request" || blocked);
+    const startable = backlog || task.status === "open" && !parent && task.firstmate !== "handed" && // A start weekly pace holds is one the captain may press past (docs/weekly-pace.md).
+    (task.startPolicy === "on-request" || blocked || task.queueWait?.said?.m === "taskQueueWaitPaceHold");
     const next = mark === "waiting" ? task.waitingCardId || task.requiredAction && task.requiredAction.state !== "blocked" ? "show-card" : null : mark === "starting" ? "starting" : !work ? null : startable ? task.startNotice ? "try-again" : "start" : (
       // A held turn crashed the app twice: Continue would replay it, and the
       // first mate chooses the way on (docs/inbox.md, "A turn the app stops under twice").

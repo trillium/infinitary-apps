@@ -42,7 +42,11 @@ function world() {
   });
   const state = { now: NOW, reading: null as QuotaSnapshotView | null };
   const facts = (): AccountFacts => ({
-    accounts: [account("own"), account("company", { access: "settings" })],
+    accounts: [
+      account("own"),
+      account("token", { access: "setup-token" }),
+      account("company", { access: "claude-settings" }),
+    ],
     quota: state.reading,
     served: [],
   });
@@ -56,7 +60,7 @@ function world() {
   const measure = (own: number) => {
     state.reading = {
       fetchedAt: state.now,
-      providers: [row("own", own), row("company", 90)],
+      providers: [row("own", own), row("token", own), row("company", 90)],
     } as QuotaSnapshotView;
   };
   return { state, read, measure };
@@ -64,10 +68,10 @@ function world() {
 
 describe("WeeklyPaceService", () => {
   // Intent: the approved plan, "never ... a custom API".
-  it("counts the captain's own plan and leaves a token command's account out", () => {
+  it("counts the captain's own sign-in and setup token, not a token command's account", () => {
     const f = world();
     f.measure(20);
-    expect(f.read()).toMatchObject({ logins: 1, pooled: { usedPercent: 80 }, holding: true });
+    expect(f.read()).toMatchObject({ logins: 2, pooled: { usedPercent: 80 }, holding: true });
   });
 
   // Intent: the approved plan card, a waiting follow-up waits until use falls

@@ -125,6 +125,7 @@ export class RequestedStarts {
     // go now and the ready sweep starts it once pace lets it.
     if (heldForPace(this.core, record, asCaptain || options.captainAsked === true)) {
       if (record.gate)
+        // i18n-exempt: a task timeline line, written in the project's own language
         this.core.options.tasks.placement.setGate(record.id, null, "started on request");
       if (record.startPolicy !== "when-ready")
         this.core.options.tasks.updateFields(record.id, { startPolicy: "when-ready" }, "host");
@@ -136,7 +137,8 @@ export class RequestedStarts {
       );
       if (this.core.options.tasks.starts.startAttemptOf(record.id))
         this.core.options.tasks.starts.clearStartAttempt(record.id);
-      return `${handle} waits: Claude use is ahead of pace for the week, so follow-ups your captain did not ask for wait. It starts by itself; only your captain's words start it sooner.`;
+      // i18n-exempt: a tool answer the model reads
+      return `${handle} waits: Claude use is ahead of pace this week, so follow-ups your captain did not ask for wait. It starts by itself; only your captain's words start it sooner.`;
     }
     // Publish before classification and routing, so both surfaces leave
     // Backlog while that work is still going. A known refusal above never

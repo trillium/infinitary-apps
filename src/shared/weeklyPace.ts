@@ -17,8 +17,6 @@ const DEADBAND = 1;
 export const EXPIRING_WINDOW_MS = 48 * HOUR_MS;
 /** How much more than the other work's likely use must be left to count as expiring. */
 const EXPIRING_MARGIN = 1.1;
-/** A rate read over less than this is noise; the week's own average stands in. */
-const RATE_MIN_SPAN_MS = 12 * HOUR_MS;
 export const USE_SAMPLES_KEPT_MS = 72 * HOUR_MS;
 /** Pacing never begins before this: 2026-12-28 00:00 in the US Pacific time zone. */
 export const PACING_NOT_BEFORE_MS = Date.UTC(2026, 11, 28, 8);
@@ -175,21 +173,21 @@ export function sampleOfUse(logins: readonly PaceLogin[], at: number): UseSample
 }
 
 /**
- * Points (percent of one login's week) used per hour over the samples' last
- * 48 hours. A fall is a reset, not use, so only rises count.
+ * Points (percent of one login's week) used per hour over the last 48 hours.
+ * The hours the samples do not cover count at `weekRate`, so a short record
+ * cannot swing the answer. A fall is a reset, not use, so only rises count.
  */
-function sampledRate(samples: readonly UseSample[], now: number): number | undefined {
+function recentRate(samples: readonly UseSample[], now: number, weekRate: number): number {
   const recent = samples.filter((s) => now - s.at <= EXPIRING_WINDOW_MS);
-  const first = recent[0];
-  const last = recent.at(-1);
-  if (!first || !last || last.at - first.at < RATE_MIN_SPAN_MS) return undefined;
   let points = 0;
   for (let i = 1; i < recent.length; i++)
     for (const [login, used] of Object.entries(recent[i]!.used)) {
       const before = recent[i - 1]!.used[login];
       if (before !== undefined && used > before) points += used - before;
     }
-  return points / ((last.at - first.at) / HOUR_MS);
+  const covered = recent.length ? recent.at(-1)!.at - recent[0]!.at : 0;
+  const uncovered = EXPIRING_WINDOW_MS - covered;
+  return (points + weekRate * (uncovered / HOUR_MS)) / (EXPIRING_WINDOW_MS / HOUR_MS);
 }
 
 /**
@@ -215,7 +213,7 @@ export function allowanceExpiring(
     longest = Math.max(longest, toReset);
   }
   if (longest === 0) return false;
-  const rate = sampledRate(samples, now) ?? weekRate;
+  const rate = recentRate(samples, now, weekRate);
   return left > rate * (longest / HOUR_MS) * EXPIRING_MARGIN;
 }
 

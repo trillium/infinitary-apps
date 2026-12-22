@@ -424,6 +424,7 @@ export const PANEL_CHANGES = {
     "credential",
     "A step of a sign-in the captain started; never a panel's",
   ],
+  "weekly-pace-set": ["consent", "Lifting the wait spends allowance weekly pace keeps for later"],
 } as const satisfies { [N in ActionName]: true | ActionException };
 
 /** Every catalog line a panel may be granted, in the catalog's own spelling. */

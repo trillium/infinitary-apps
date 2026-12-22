@@ -19,6 +19,7 @@ Pace holds starts while all of these are true:
 A login is a Claude plan sign-in, counted once across every computer.
 It counts when the account is on and signed in, and its Use when rule (`docs/use-when.md`) never rations it: By the rules, with no condition but a cap on agents or "crew only".
 A login with a share, hours or away rule anywhere, or one that is only when the captain says on every computer, does not count.
+A setup token is the plan's own sign-in and counts.
 A token command or a gateway is a custom API, and never counts.
 
 ## What waits

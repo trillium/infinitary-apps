@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "weekly-pace",
+      "kind": "feature",
+      "area": "subscriptions",
+      "title": "Claude lasts the week: follow-ups wait when use runs ahead",
+      "body": "While your Claude accounts have used more of their week than has gone, a follow-up your crew filed now waits to start, says why on its task, and starts by itself once use is back under the line. Work you ask for, anything you press Start on and Urgent tasks never wait. The Weekly pace row in Settings has a switch, on by default, and Use it all until a time you choose. Pacing begins at your first weekly reset after installing, and not before December 28, 2026.",
+      "picture": {
+        "dark": "weekly-pace-dark.webp",
+        "light": "weekly-pace-light.webp",
+        "alt": "The Weekly pace row in Settings, showing how much of the week is used and gone, how many follow-ups wait and the Use it all until control"
+      },
+      "docsSite": ["subscriptions-and-quota"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

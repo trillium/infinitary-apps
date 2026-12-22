@@ -178,6 +178,9 @@ export function forkApi({ invoke, subscribe, trail, files }: ForkApiDeps): ForkW
             : invoke("inf:accounts:use-when", accountId, rule),
         ),
       useWhen: () => invoke("inf:accounts:use-when:read"),
+      weeklyPace: () => invoke("inf:accounts:pace:read"),
+      setWeeklyPace: (change) =>
+        readableRequest("inf:accounts:pace", () => invoke("inf:accounts:pace", change)),
       setRecommendationTool: (setting) =>
         readableRequest("inf:accounts:recommendation-tool", () =>
           invoke("inf:accounts:recommendation-tool", setting),

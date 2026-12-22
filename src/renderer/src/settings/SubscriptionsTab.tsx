@@ -53,6 +53,7 @@ import { UsageConnectionRow } from "./UsageConnectionRow";
 import { useSettingSave } from "./useSettingSave";
 import { VideoGenerationSection } from "./VideoGenerationSection";
 import { WebSearchSection } from "./WebSearchSection";
+import { WeeklyPaceRow } from "./WeeklyPaceRow";
 import "./subscriptions.css";
 import { AccountSpendContext } from "../accounts/AccountSpend";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
@@ -963,6 +964,7 @@ export function SubscriptionsTab() {
           additionalSettings={
             <>
               <ClaudeTokenFolderSection />
+              <WeeklyPaceRow />
               <RecommendationToolRow />
               <EarlyResetRow />
               <ForkIntelligenceRows />

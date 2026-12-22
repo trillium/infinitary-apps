@@ -40,6 +40,7 @@ import type { RunbookFiles } from "./runbooks";
 import type { ScreenShow, ScreenShown } from "./screens";
 import type { SecretKeepFile, SecretKeepFileInput } from "./secrets";
 import type { ConnectorUsage } from "./usageNow";
+import type { WeeklyPaceChange, WeeklyPaceView } from "./weeklyPace";
 import type { WindowRunAnswer, WindowRunAsked } from "./windowRun";
 
 /**
@@ -191,6 +192,10 @@ export type ForkWindowApi = {
       recommendationTool?: RecommendationToolSetting;
       toolOutcomes?: RecommendationOutcomes;
     }>;
+    /** Weekly pace as it reads now (docs/weekly-pace.md). */
+    weeklyPace: () => Promise<WeeklyPaceView>;
+    /** Saves Weekly pace's switch or Use it all until. */
+    setWeeklyPace: (change: WeeklyPaceChange) => Promise<{ ok: true }>;
     /** Saves the Recommendation tool: none, an address or a command (docs/use-when.md, "Asking my tool"). */
     setRecommendationTool: (setting: RecommendationToolSetting) => Promise<{ ok: true }>;
     /** The account model rules, each Claude account's and the feature's switch (docs/fork_account-models.md). */

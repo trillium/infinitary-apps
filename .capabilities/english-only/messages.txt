@@ -1112,6 +1112,19 @@ settingsUseWhenWhyTitle
 settingsUseWhenWhyToolSilent
 settingsUseWhenWhyToolUnlisted
 settingsUseWhenWhyToolUnset
+settingsWeeklyPaceAccounts
+settingsWeeklyPaceAhead
+settingsWeeklyPaceDescription
+settingsWeeklyPaceExpiring
+settingsWeeklyPaceNoReading
+settingsWeeklyPaceNotAhead
+settingsWeeklyPaceNotStarted
+settingsWeeklyPaceTitle
+settingsWeeklyPaceUseAllClear
+settingsWeeklyPaceUseAllLabel
+settingsWeeklyPaceUseAllSet
+settingsWeeklyPaceUsingAll
+settingsWeeklyPaceWaiting
 shellPanelSearchGroup
 shellPanelSearchLabel
 shellTaskSearchGroup
@@ -1119,6 +1132,7 @@ shellTaskSearchLabel
 shellTopBarZen
 taskFastPathOff
 taskFastPathOn
+taskQueueWaitPaceHold
 uiCardListNoProject
 uiCardSnoozedUntil
 uiSnoozeHour

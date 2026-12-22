@@ -327,6 +327,8 @@ export type SetupExtras = {
   /** The level a session opens at for an asked one; absent, the stand-in router cannot say. */
   servedReasoning?: import("@core/routing/router").Router["servedReasoning"];
   accounts?: AccountAttachment;
+  /** Weekly pace (docs/weekly-pace.md); absent, nothing holds. */
+  pace?: import("@core/orchestrator/crewSupervisorOptions").CrewSupervisorOptions["pace"];
   routedModel?: { provider: string; id: string };
   routeResult?: import("@core/routing/router").RouteResult;
   /**
@@ -797,6 +799,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
         }
       : {}),
     ...(extras.accounts ? { accounts: extras.accounts } : {}),
+    ...(extras.pace ? { pace: extras.pace } : {}),
     ...(extras.prepareContribution ? { prepareContribution: extras.prepareContribution } : {}),
     ...(extras.integrations ? { integrations: extras.integrations } : {}),
     ...(extras.accountlessServes ? { accountlessServes: extras.accountlessServes } : {}),

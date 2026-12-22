@@ -1013,6 +1013,7 @@ async function buildServices(
     router,
     auth,
     selectors: homeRouting.selectors,
+    pace: homeRouting.pace,
     recordReader,
     noteCutOff,
     agentSql,
@@ -1674,6 +1675,7 @@ async function buildServices(
     auth,
     vault,
     useWhenRead: () => homeRouting.useWhenRead(),
+    pace: homeRouting.pace,
     setKeepGoingOnCredits: credits.setKeepGoingOnCredits,
     setBudget: (accountId, budget) => homeQuota.setBudget(accountId, budget),
     moveBeforeDisconnect: (key) =>

@@ -92,7 +92,7 @@ object PhoneRecord {
         // Start picks started work up from the backlog whatever it waits on: its crewmate goes on waiting.
         val backlog = task.status == "active" && task.backlogSince != null
         val blocked = !backlog && (task.blockedBy.isNotEmpty() || task.flags?.blocked == true)
-        val startable = backlog || (task.status == "open" && !parent && (task.startPolicy == "on-request" || blocked))
+        val startable = backlog || (task.status == "open" && !parent && (task.startPolicy == "on-request" || blocked || task.queueWait?.paced == true))
         val next = when {
             mark == "waiting" ->
                 if (task.waitingCardId != null || (task.requiredAction != null && task.requiredAction.state != "blocked")) Next.showCard else null

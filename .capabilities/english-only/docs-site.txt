@@ -38,4 +38,5 @@ subscriptions-and-quota.md#keeping-a-model-to-simple-work
 subscriptions-and-quota.md#opencodes-free-models
 subscriptions-and-quota.md#start-from-a-local-server
 subscriptions-and-quota.md#use-when-on-a-model
+subscriptions-and-quota.md#weekly-pace
 troubleshooting.md#claude-code-will-not-run

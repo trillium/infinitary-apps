@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { askFirstmate, conversation, conversationReplies, mateBubble } from "./lastTurn";
+import {
+  askFirstmate,
+  conversation,
+  conversationReplies,
+  leaveConversation,
+  mateBubble,
+} from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
@@ -44,6 +50,8 @@ test("a card id the computer keeps is a link in the conversation and opens its c
   await noteDone(page).click();
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toHaveCount(0);
   await askFirstmate(page, CARD_ID_ASK);
+  // A main-box send opens the Conversation, which hides the strip the bubble sits on.
+  await leaveConversation(page);
   await mateBubble(page).click();
   const reply = conversationReplies(page).last();
   await expect(conversation(page)).toBeVisible();

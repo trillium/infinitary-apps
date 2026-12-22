@@ -572,7 +572,10 @@ export const LEDGER: Ledger = {
         "src/core/sharing/homeSharing.ts": [stands("owns", OWN_POLICY, 1)],
         "src/core/tailscale/homeTailscale.ts": [stands("owns", OWN_POLICY, 1)],
         "src/core/usageReport/homeUsageReport.ts": [stands("owns", OWN_POLICY, 2)],
-        "src/main/app.ts": [stands("owns", OWN_POLICY, 1)],
+        "src/main/app.ts": [
+          stands("owns", OWN_POLICY, 1),
+          stands("owns", "the web view listens on this computer's own interfaces, so this computer's own policy decides whether it serves by default", 1),
+        ],
         "src/main/shellHomeNetwork.ts": [stands("owns", OWN_POLICY, 1)],
       },
     },

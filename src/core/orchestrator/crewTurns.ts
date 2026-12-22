@@ -34,7 +34,7 @@ import { handedDirections, servesDirections } from "./crewDirections";
 import { isStandingNotice } from "./crewFacts";
 import { handedFold } from "./crewFolds";
 import { CONTEXT_CONTINUE_TEXT, CrewRenewals } from "./crewRenewals";
-import { inTaskWords, SUPERVISOR_STEER, type TaskRuntime } from "./crewRuntime";
+import { inTaskWords, type TaskRuntime } from "./crewRuntime";
 import { CrewServing } from "./crewServing";
 import type { PersonalLiveDelegate } from "./crewSupervisorOptions";
 import { isSignInFailure } from "./crewTurnSignIn";

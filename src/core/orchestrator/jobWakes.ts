@@ -247,9 +247,8 @@ function stopWords(jobId: string | undefined): string {
 }
 
 /**
- * The check-back ask's once-name: one ask per job (INF-1244). It and its
- * builder outlive the ask: the host no longer queues it, but saved rows and
- * journey stand-ins that carry it still build it.
+ * The check-back ask's once-name: one ask per job (INF-1244). The host
+ * queues no such ask; only tests build it, to stand in for a saved row.
  */
 export function checkBackAskOnce(job: { jobId: string; startedAt: number }): string {
   return `check-back-ask:${job.jobId}:${job.startedAt}`;

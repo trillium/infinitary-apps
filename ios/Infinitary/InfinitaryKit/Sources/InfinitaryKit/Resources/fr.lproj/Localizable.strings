@@ -1445,7 +1445,6 @@
 "crewmateWaitsForUpdate" = "%2$@ n’est plus dans aucun niveau des Réglages, et %1$@ doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là";
 "crewmateWaitsForUpdateByRule" = "La règle « Utiliser quand » de %2$@ ne l’autorise pas maintenant, et %1$@ doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là";
 "crewmateWorking" = "En cours…";
-"cursorlessPanelActionsHeading" = "Actions";
 "cursorlessPanelCardBoxActions" = "Actions in a message box";
 "cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
 "cursorlessPanelCardColors" = "Colors";
@@ -1468,12 +1467,7 @@
 "cursorlessPanelCardSpokenForm" = "Spoken form";
 "cursorlessPanelCardSubtitle" = "What Cursorless does in Infinitary's window";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
-"cursorlessPanelFind" = "Find a spoken form";
-"cursorlessPanelFindLabel" = "Find a spoken form in the Cursorless cheatsheet";
-"cursorlessPanelHatKeysHeading" = "Hat mode keys";
-"cursorlessPanelNothing" = "Nothing matches";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
-"cursorlessPanelScopesHeading" = "Scopes";
 "devicesAbilityCardControlOff" = "Infinitary ouvert là-bas n'affiche plus votre second. Il continue à prendre du travail.";
 "devicesAbilityCardControlOffTitle" = "Empêcher %1$@ de contrôler votre second ?";
 "devicesAbilityCardControlOn" = "Infinitary ouvert là-bas affiche de nouveau votre second et ses cartes, sans nouveau lien.";

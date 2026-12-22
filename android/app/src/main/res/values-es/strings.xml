@@ -1762,7 +1762,6 @@
     <string name="crewmateWaitsForUpdate">%2$s ya no está en ningún nivel de Configuración y %1$s necesita una actualización antes de que esta tarea pueda pasar a otro modelo allí, así que espera hasta entonces</string>
     <string name="crewmateWaitsForUpdateByRule">La regla «Usar cuando» de %2$s no lo permite ahora y %1$s necesita una actualización antes de que esta tarea pueda pasar a otro modelo allí, así que espera hasta entonces</string>
     <string name="crewmateWorking">Trabajando…</string>
-    <string name="cursorlessPanelActionsHeading">Actions</string>
     <string name="cursorlessPanelCardBoxActions">Actions in a message box</string>
     <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
     <string name="cursorlessPanelCardColors">Colors</string>
@@ -1789,12 +1788,7 @@
         <item quantity="one">%1$s action</item>
         <item quantity="other">%1$s actions</item>
     </plurals>
-    <string name="cursorlessPanelFind">Find a spoken form</string>
-    <string name="cursorlessPanelFindLabel">Find a spoken form in the Cursorless cheatsheet</string>
-    <string name="cursorlessPanelHatKeysHeading">Hat mode keys</string>
-    <string name="cursorlessPanelNothing">Nothing matches</string>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
-    <string name="cursorlessPanelScopesHeading">Scopes</string>
     <string name="devicesAbilityCardControlOff">Infinitary abierto allí deja de mostrar a tu primer oficial. Sigue aceptando trabajo.</string>
     <string name="devicesAbilityCardControlOffTitle">¿Dejar que %1$s deje de controlar a tu primer oficial?</string>
     <string name="devicesAbilityCardControlOn">Infinitary abierto allí vuelve a mostrar a tu primer oficial y sus tarjetas, sin un enlace nuevo.</string>

@@ -1,4 +1,4 @@
-import type { CheatsheetData, CheatsheetItem, CheatsheetSection } from "./data";
+import type { CheatsheetData, CheatsheetItem, CheatsheetSection, HatModeKey } from "./data";
 
 /** Splits a spoken form into plain words and `<capture>` parts, which the page draws muted. */
 export function spokenParts(form: string): { text: string; capture: boolean }[] {
@@ -29,9 +29,12 @@ export function filterSections(sections: CheatsheetSection[], query: string): Ch
     .filter((section) => section.items.length > 0);
 }
 
-/** The items of one section of the data, by its id; none when Cursorless has no such section. */
-export function sectionItems(data: CheatsheetData, id: string): CheatsheetItem[] {
-  return data.sections.find((section) => section.id === id)?.items ?? [];
+/** Hat mode's keys whose keys or action hold the query, in the page's order. */
+export function matchingKeys(keys: HatModeKey[], query: string): HatModeKey[] {
+  const needle = query.trim().toLowerCase();
+  return keys.filter(
+    (key) => !needle || `${key.keys} ${key.action}`.toLowerCase().includes(needle),
+  );
 }
 
 /** Colors and shapes keep only those the hats read names as on; `null` (unread) keeps all. */

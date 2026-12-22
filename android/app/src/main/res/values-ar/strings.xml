@@ -1951,7 +1951,6 @@
     <string name="crewmateWaitsForUpdate">لم يعد %2$s في أي مستوى في الإعدادات، ويحتاج %1$s إلى تحديث قبل أن تنتقل هذه المهمة إلى نموذج آخر هناك، لذا تنتظر حتى ذلك الحين</string>
     <string name="crewmateWaitsForUpdateByRule">قاعدة «الاستخدام عندما» لـ%2$s لا تسمح به الآن، ويحتاج %1$s إلى تحديث قبل أن تنتقل هذه المهمة إلى نموذج آخر هناك، لذا تنتظر حتى ذلك الحين</string>
     <string name="crewmateWorking">جارٍ العمل…</string>
-    <string name="cursorlessPanelActionsHeading">Actions</string>
     <string name="cursorlessPanelCardBoxActions">Actions in a message box</string>
     <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
     <string name="cursorlessPanelCardColors">Colors</string>
@@ -1978,12 +1977,7 @@
         <item quantity="one">%1$s action</item>
         <item quantity="other">%1$s actions</item>
     </plurals>
-    <string name="cursorlessPanelFind">Find a spoken form</string>
-    <string name="cursorlessPanelFindLabel">Find a spoken form in the Cursorless cheatsheet</string>
-    <string name="cursorlessPanelHatKeysHeading">Hat mode keys</string>
-    <string name="cursorlessPanelNothing">Nothing matches</string>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
-    <string name="cursorlessPanelScopesHeading">Scopes</string>
     <string name="devicesAbilityCardControlOff">يتوقف Infinitary المفتوح هناك عن عرض نائب القبطان. ويواصل أخذ العمل.</string>
     <string name="devicesAbilityCardControlOffTitle">هل تمنع %1$s من التحكم في نائب القبطان؟</string>
     <string name="devicesAbilityCardControlOn">يعرض Infinitary المفتوح هناك نائب القبطان وبطاقاته مجددًا، دون رابط جديد.</string>

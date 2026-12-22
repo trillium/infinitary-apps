@@ -1445,7 +1445,6 @@
 "crewmateWaitsForUpdate" = "لم يعد %2$@ في أي مستوى في الإعدادات، ويحتاج %1$@ إلى تحديث قبل أن تنتقل هذه المهمة إلى نموذج آخر هناك، لذا تنتظر حتى ذلك الحين";
 "crewmateWaitsForUpdateByRule" = "قاعدة «الاستخدام عندما» لـ%2$@ لا تسمح به الآن، ويحتاج %1$@ إلى تحديث قبل أن تنتقل هذه المهمة إلى نموذج آخر هناك، لذا تنتظر حتى ذلك الحين";
 "crewmateWorking" = "جارٍ العمل…";
-"cursorlessPanelActionsHeading" = "Actions";
 "cursorlessPanelCardBoxActions" = "Actions in a message box";
 "cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
 "cursorlessPanelCardColors" = "Colors";
@@ -1468,12 +1467,7 @@
 "cursorlessPanelCardSpokenForm" = "Spoken form";
 "cursorlessPanelCardSubtitle" = "What Cursorless does in Infinitary's window";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
-"cursorlessPanelFind" = "Find a spoken form";
-"cursorlessPanelFindLabel" = "Find a spoken form in the Cursorless cheatsheet";
-"cursorlessPanelHatKeysHeading" = "Hat mode keys";
-"cursorlessPanelNothing" = "Nothing matches";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
-"cursorlessPanelScopesHeading" = "Scopes";
 "devicesAbilityCardControlOff" = "يتوقف Infinitary المفتوح هناك عن عرض نائب القبطان. ويواصل أخذ العمل.";
 "devicesAbilityCardControlOffTitle" = "هل تمنع %1$@ من التحكم في نائب القبطان؟";
 "devicesAbilityCardControlOn" = "يعرض Infinitary المفتوح هناك نائب القبطان وبطاقاته مجددًا، دون رابط جديد.";

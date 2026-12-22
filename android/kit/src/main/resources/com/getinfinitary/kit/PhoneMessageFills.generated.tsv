@@ -1507,7 +1507,6 @@ crewmateWaitsForModelByRule	left
 crewmateWaitsForUpdate	computer,left	
 crewmateWaitsForUpdateByRule	computer,left	
 crewmateWorking		
-cursorlessPanelActionsHeading		
 cursorlessPanelCardBoxActions		
 cursorlessPanelCardBoxOnly		
 cursorlessPanelCardColors		
@@ -1531,12 +1530,7 @@ cursorlessPanelCardSpokenForm
 cursorlessPanelCardSubtitle		
 cursorlessPanelCardTitle		
 cursorlessPanelCount	count	count
-cursorlessPanelFind		
-cursorlessPanelFindLabel		
-cursorlessPanelHatKeysHeading		
-cursorlessPanelNothing		
 cursorlessPanelOpenRow	form	
-cursorlessPanelScopesHeading		
 devicesAbilityCardControlOff		
 devicesAbilityCardControlOffTitle	device	
 devicesAbilityCardControlOn		

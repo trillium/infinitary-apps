@@ -1762,7 +1762,6 @@
     <string name="crewmateWaitsForUpdate">%2$s não está mais em nenhum nível dos Ajustes e %1$s precisa de uma atualização antes que esta tarefa possa passar para outro modelo lá, então ela espera até lá</string>
     <string name="crewmateWaitsForUpdateByRule">A regra “Usar quando” de %2$s não o permite agora e %1$s precisa de uma atualização antes que esta tarefa possa passar para outro modelo lá, então ela espera até lá</string>
     <string name="crewmateWorking">Trabalhando…</string>
-    <string name="cursorlessPanelActionsHeading">Actions</string>
     <string name="cursorlessPanelCardBoxActions">Actions in a message box</string>
     <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
     <string name="cursorlessPanelCardColors">Colors</string>
@@ -1789,12 +1788,7 @@
         <item quantity="one">%1$s action</item>
         <item quantity="other">%1$s actions</item>
     </plurals>
-    <string name="cursorlessPanelFind">Find a spoken form</string>
-    <string name="cursorlessPanelFindLabel">Find a spoken form in the Cursorless cheatsheet</string>
-    <string name="cursorlessPanelHatKeysHeading">Hat mode keys</string>
-    <string name="cursorlessPanelNothing">Nothing matches</string>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
-    <string name="cursorlessPanelScopesHeading">Scopes</string>
     <string name="devicesAbilityCardControlOff">O Infinitary aberto lá deixa de mostrar seu imediato. Ele continua aceitando trabalho.</string>
     <string name="devicesAbilityCardControlOffTitle">Impedir que %1$s controle seu imediato?</string>
     <string name="devicesAbilityCardControlOn">O Infinitary aberto lá volta a mostrar seu imediato e os cartões dele, sem um novo link.</string>

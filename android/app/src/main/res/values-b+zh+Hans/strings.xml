@@ -1636,7 +1636,6 @@
     <string name="crewmateWaitsForUpdate">%2$s 已不在设置中的任何级别里，而 %1$s 需要更新后这个任务才能在那里改用其他模型，所以它会等到那时</string>
     <string name="crewmateWaitsForUpdateByRule">%2$s 的“使用时机”规则现在不允许使用它，而 %1$s 需要更新后这个任务才能在那里改用其他模型，所以它会等到那时</string>
     <string name="crewmateWorking">处理中…</string>
-    <string name="cursorlessPanelActionsHeading">Actions</string>
     <string name="cursorlessPanelCardBoxActions">Actions in a message box</string>
     <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
     <string name="cursorlessPanelCardColors">Colors</string>
@@ -1663,12 +1662,7 @@
         <item quantity="one">%1$s action</item>
         <item quantity="other">%1$s actions</item>
     </plurals>
-    <string name="cursorlessPanelFind">Find a spoken form</string>
-    <string name="cursorlessPanelFindLabel">Find a spoken form in the Cursorless cheatsheet</string>
-    <string name="cursorlessPanelHatKeysHeading">Hat mode keys</string>
-    <string name="cursorlessPanelNothing">Nothing matches</string>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
-    <string name="cursorlessPanelScopesHeading">Scopes</string>
     <string name="devicesAbilityCardControlOff">在那里打开的 Infinitary 不再显示你的大副。它仍会接工作。</string>
     <string name="devicesAbilityCardControlOffTitle">不再允许 %1$s 控制你的大副？</string>
     <string name="devicesAbilityCardControlOn">在那里打开的 Infinitary 会重新显示你的大副和它的卡片，无需新链接。</string>

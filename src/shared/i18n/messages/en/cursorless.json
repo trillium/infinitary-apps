@@ -1,5 +1,4 @@
 {
-  "cursorlessPanelActionsHeading": "Actions",
   "cursorlessPanelCardBoxActions": "Actions in a message box",
   "cursorlessPanelCardBoxOnly": "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.",
   "cursorlessPanelCardColors": "Colors",
@@ -27,10 +26,5 @@
     "one": "{count} action",
     "other": "{count} actions"
   },
-  "cursorlessPanelFind": "Find a spoken form",
-  "cursorlessPanelFindLabel": "Find a spoken form in the Cursorless cheatsheet",
-  "cursorlessPanelHatKeysHeading": "Hat mode keys",
-  "cursorlessPanelNothing": "Nothing matches",
-  "cursorlessPanelOpenRow": "{form}: open the full page",
-  "cursorlessPanelScopesHeading": "Scopes"
+  "cursorlessPanelOpenRow": "{form}: open the full page"
 }

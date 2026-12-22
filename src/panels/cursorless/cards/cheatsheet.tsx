@@ -4,7 +4,7 @@ import type { CheatsheetItem, CheatsheetSection } from "../data";
 import { CHEATSHEET_DATA } from "../data.generated";
 import * as m from "../messages.generated";
 import styles from "../panel.css";
-import { filterSections, itemMatches, onlyOn, spokenParts } from "../words";
+import { filterSections, itemMatches, matchingKeys, onlyOn, spokenParts } from "../words";
 
 /**
  * The Cursorless cheatsheet (docs/hats.md, "The cheatsheet"): the panel's one
@@ -103,11 +103,7 @@ export default function CursorlessCheatsheet({ card, reads }: PanelProps) {
     () => onlyOn(data.shapes, hats?.shapes ?? null).filter((item) => itemMatches(item, query)),
     [hats, query],
   );
-  const keys = data.hatModeKeys.filter(
-    (key) =>
-      !query.trim() ||
-      `${key.keys} ${key.action}`.toLowerCase().includes(query.trim().toLowerCase()),
-  );
+  const keys = useMemo(() => matchingKeys(data.hatModeKeys, query), [query]);
   const nothing =
     sections.length === 0 &&
     box.length === 0 &&

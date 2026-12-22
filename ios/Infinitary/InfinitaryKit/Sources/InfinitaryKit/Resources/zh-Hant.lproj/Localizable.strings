@@ -1445,7 +1445,6 @@
 "crewmateWaitsForUpdate" = "%2$@ 已不在設定中的任何等級裡，而 %1$@ 需要更新後這個任務才能在那裡改用其他模型，所以它會等到那時";
 "crewmateWaitsForUpdateByRule" = "%2$@ 的「使用時機」規則現在不允許使用它，而 %1$@ 需要更新後這個任務才能在那裡改用其他模型，所以它會等到那時";
 "crewmateWorking" = "處理中…";
-"cursorlessPanelActionsHeading" = "Actions";
 "cursorlessPanelCardBoxActions" = "Actions in a message box";
 "cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
 "cursorlessPanelCardColors" = "Colors";
@@ -1468,12 +1467,7 @@
 "cursorlessPanelCardSpokenForm" = "Spoken form";
 "cursorlessPanelCardSubtitle" = "What Cursorless does in Infinitary's window";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
-"cursorlessPanelFind" = "Find a spoken form";
-"cursorlessPanelFindLabel" = "Find a spoken form in the Cursorless cheatsheet";
-"cursorlessPanelHatKeysHeading" = "Hat mode keys";
-"cursorlessPanelNothing" = "Nothing matches";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
-"cursorlessPanelScopesHeading" = "Scopes";
 "devicesAbilityCardControlOff" = "在那裡開啟的 Infinitary 不再顯示你的大副。它仍會接工作。";
 "devicesAbilityCardControlOffTitle" = "不再允許 %1$@ 控制你的大副？";
 "devicesAbilityCardControlOn" = "在那裡開啟的 Infinitary 會重新顯示你的大副和它的卡片，不需要新連結。";

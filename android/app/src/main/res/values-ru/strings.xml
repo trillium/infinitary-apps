@@ -1825,7 +1825,6 @@
     <string name="crewmateWaitsForUpdate">Модели %2$s больше нет ни на одном уровне в Настройках, а компьютеру %1$s нужно обновление, прежде чем эта задача сможет перейти там на другую модель, поэтому она ждёт до тех пор</string>
     <string name="crewmateWaitsForUpdateByRule">Правило «Использовать когда» модели %2$s сейчас её не разрешает, а компьютеру %1$s нужно обновление, прежде чем эта задача сможет перейти там на другую модель, поэтому она ждёт до тех пор</string>
     <string name="crewmateWorking">Работает…</string>
-    <string name="cursorlessPanelActionsHeading">Actions</string>
     <string name="cursorlessPanelCardBoxActions">Actions in a message box</string>
     <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
     <string name="cursorlessPanelCardColors">Colors</string>
@@ -1852,12 +1851,7 @@
         <item quantity="one">%1$s action</item>
         <item quantity="other">%1$s actions</item>
     </plurals>
-    <string name="cursorlessPanelFind">Find a spoken form</string>
-    <string name="cursorlessPanelFindLabel">Find a spoken form in the Cursorless cheatsheet</string>
-    <string name="cursorlessPanelHatKeysHeading">Hat mode keys</string>
-    <string name="cursorlessPanelNothing">Nothing matches</string>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
-    <string name="cursorlessPanelScopesHeading">Scopes</string>
     <string name="devicesAbilityCardControlOff">Infinitary, открытый там, перестанет показывать вашего старпома. Задачи он по-прежнему берёт.</string>
     <string name="devicesAbilityCardControlOffTitle">Запретить компьютеру %1$s управлять вашим старпомом?</string>
     <string name="devicesAbilityCardControlOn">Infinitary, открытый там, снова покажет вашего старпома и его карточки, без новой ссылки.</string>

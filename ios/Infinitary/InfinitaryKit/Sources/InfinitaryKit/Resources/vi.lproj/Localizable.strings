@@ -1445,7 +1445,6 @@
 "crewmateWaitsForUpdate" = "%2$@ không còn nằm ở mức nào trong Cài đặt nữa, và %1$@ cần cập nhật trước khi tác vụ này có thể chuyển sang mô hình khác ở đó, nên nó đang chờ đến lúc đó";
 "crewmateWaitsForUpdateByRule" = "Quy tắc “Dùng khi” của %2$@ hiện không cho phép dùng nó, và %1$@ cần cập nhật trước khi tác vụ này có thể chuyển sang mô hình khác ở đó, nên nó đang chờ đến lúc đó";
 "crewmateWorking" = "Đang làm việc…";
-"cursorlessPanelActionsHeading" = "Actions";
 "cursorlessPanelCardBoxActions" = "Actions in a message box";
 "cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
 "cursorlessPanelCardColors" = "Colors";
@@ -1468,12 +1467,7 @@
 "cursorlessPanelCardSpokenForm" = "Spoken form";
 "cursorlessPanelCardSubtitle" = "What Cursorless does in Infinitary's window";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
-"cursorlessPanelFind" = "Find a spoken form";
-"cursorlessPanelFindLabel" = "Find a spoken form in the Cursorless cheatsheet";
-"cursorlessPanelHatKeysHeading" = "Hat mode keys";
-"cursorlessPanelNothing" = "Nothing matches";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
-"cursorlessPanelScopesHeading" = "Scopes";
 "devicesAbilityCardControlOff" = "Infinitary mở ở đó không còn hiện thuyền phó. Máy đó vẫn nhận công việc.";
 "devicesAbilityCardControlOffTitle" = "Ngừng cho %1$@ điều khiển thuyền phó của bạn?";
 "devicesAbilityCardControlOn" = "Infinitary mở ở đó lại hiện thuyền phó và các thẻ của nó, không cần liên kết mới.";

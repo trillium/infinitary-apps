@@ -1445,7 +1445,6 @@
 "crewmateWaitsForUpdate" = "Модели %2$@ больше нет ни на одном уровне в Настройках, а компьютеру %1$@ нужно обновление, прежде чем эта задача сможет перейти там на другую модель, поэтому она ждёт до тех пор";
 "crewmateWaitsForUpdateByRule" = "Правило «Использовать когда» модели %2$@ сейчас её не разрешает, а компьютеру %1$@ нужно обновление, прежде чем эта задача сможет перейти там на другую модель, поэтому она ждёт до тех пор";
 "crewmateWorking" = "Работает…";
-"cursorlessPanelActionsHeading" = "Actions";
 "cursorlessPanelCardBoxActions" = "Actions in a message box";
 "cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
 "cursorlessPanelCardColors" = "Colors";
@@ -1468,12 +1467,7 @@
 "cursorlessPanelCardSpokenForm" = "Spoken form";
 "cursorlessPanelCardSubtitle" = "What Cursorless does in Infinitary's window";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
-"cursorlessPanelFind" = "Find a spoken form";
-"cursorlessPanelFindLabel" = "Find a spoken form in the Cursorless cheatsheet";
-"cursorlessPanelHatKeysHeading" = "Hat mode keys";
-"cursorlessPanelNothing" = "Nothing matches";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
-"cursorlessPanelScopesHeading" = "Scopes";
 "devicesAbilityCardControlOff" = "Infinitary, открытый там, перестанет показывать вашего старпома. Задачи он по-прежнему берёт.";
 "devicesAbilityCardControlOffTitle" = "Запретить компьютеру %1$@ управлять вашим старпомом?";
 "devicesAbilityCardControlOn" = "Infinitary, открытый там, снова покажет вашего старпома и его карточки, без новой ссылки.";

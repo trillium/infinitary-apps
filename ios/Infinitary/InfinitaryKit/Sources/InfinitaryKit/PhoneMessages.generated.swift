@@ -1513,7 +1513,6 @@ public enum PhoneMessages {
     public static func `crewmateWaitsForUpdate`(`computer`: String, `left`: String) -> String { PhoneWords.format("crewmateWaitsForUpdate", [`computer`, `left`]) }
     public static func `crewmateWaitsForUpdateByRule`(`computer`: String, `left`: String) -> String { PhoneWords.format("crewmateWaitsForUpdateByRule", [`computer`, `left`]) }
     public static func `crewmateWorking`() -> String { PhoneWords.format("crewmateWorking", []) }
-    public static func `cursorlessPanelActionsHeading`() -> String { PhoneWords.format("cursorlessPanelActionsHeading", []) }
     public static func `cursorlessPanelCardBoxActions`() -> String { PhoneWords.format("cursorlessPanelCardBoxActions", []) }
     public static func `cursorlessPanelCardBoxOnly`() -> String { PhoneWords.format("cursorlessPanelCardBoxOnly", []) }
     public static func `cursorlessPanelCardColors`() -> String { PhoneWords.format("cursorlessPanelCardColors", []) }
@@ -1537,12 +1536,7 @@ public enum PhoneMessages {
     public static func `cursorlessPanelCardSubtitle`() -> String { PhoneWords.format("cursorlessPanelCardSubtitle", []) }
     public static func `cursorlessPanelCardTitle`() -> String { PhoneWords.format("cursorlessPanelCardTitle", []) }
     public static func `cursorlessPanelCount`(`count`: Int) -> String { PhoneWords.format("cursorlessPanelCount", [`count`]) }
-    public static func `cursorlessPanelFind`() -> String { PhoneWords.format("cursorlessPanelFind", []) }
-    public static func `cursorlessPanelFindLabel`() -> String { PhoneWords.format("cursorlessPanelFindLabel", []) }
-    public static func `cursorlessPanelHatKeysHeading`() -> String { PhoneWords.format("cursorlessPanelHatKeysHeading", []) }
-    public static func `cursorlessPanelNothing`() -> String { PhoneWords.format("cursorlessPanelNothing", []) }
     public static func `cursorlessPanelOpenRow`(`form`: String) -> String { PhoneWords.format("cursorlessPanelOpenRow", [`form`]) }
-    public static func `cursorlessPanelScopesHeading`() -> String { PhoneWords.format("cursorlessPanelScopesHeading", []) }
     public static func `devicesAbilityCardControlOff`() -> String { PhoneWords.format("devicesAbilityCardControlOff", []) }
     public static func `devicesAbilityCardControlOffTitle`(`device`: String) -> String { PhoneWords.format("devicesAbilityCardControlOffTitle", [`device`]) }
     public static func `devicesAbilityCardControlOn`() -> String { PhoneWords.format("devicesAbilityCardControlOn", []) }
@@ -9031,7 +9025,6 @@ extension PhoneWords {
         "crewmateWaitsForUpdate": ["computer", "left"],
         "crewmateWaitsForUpdateByRule": ["computer", "left"],
         "crewmateWorking": [],
-        "cursorlessPanelActionsHeading": [],
         "cursorlessPanelCardBoxActions": [],
         "cursorlessPanelCardBoxOnly": [],
         "cursorlessPanelCardColors": [],
@@ -9055,12 +9048,7 @@ extension PhoneWords {
         "cursorlessPanelCardSubtitle": [],
         "cursorlessPanelCardTitle": [],
         "cursorlessPanelCount": ["count"],
-        "cursorlessPanelFind": [],
-        "cursorlessPanelFindLabel": [],
-        "cursorlessPanelHatKeysHeading": [],
-        "cursorlessPanelNothing": [],
         "cursorlessPanelOpenRow": ["form"],
-        "cursorlessPanelScopesHeading": [],
         "devicesAbilityCardControlOff": [],
         "devicesAbilityCardControlOffTitle": ["device"],
         "devicesAbilityCardControlOn": [],

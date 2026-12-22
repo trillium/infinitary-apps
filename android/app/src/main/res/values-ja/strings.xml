@@ -1636,7 +1636,6 @@
     <string name="crewmateWaitsForUpdate">%2$s は設定のどのレベルにもなくなりました。%1$s を更新するまで、このタスクはそこで別のモデルに移れないため、それまで待ちます</string>
     <string name="crewmateWaitsForUpdateByRule">%2$s は使用条件のルールで今は使えません。%1$s を更新するまで、このタスクはそこで別のモデルに移れないため、それまで待ちます</string>
     <string name="crewmateWorking">作業中…</string>
-    <string name="cursorlessPanelActionsHeading">Actions</string>
     <string name="cursorlessPanelCardBoxActions">Actions in a message box</string>
     <string name="cursorlessPanelCardBoxOnly">Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card\'s text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.</string>
     <string name="cursorlessPanelCardColors">Colors</string>
@@ -1663,12 +1662,7 @@
         <item quantity="one">%1$s action</item>
         <item quantity="other">%1$s actions</item>
     </plurals>
-    <string name="cursorlessPanelFind">Find a spoken form</string>
-    <string name="cursorlessPanelFindLabel">Find a spoken form in the Cursorless cheatsheet</string>
-    <string name="cursorlessPanelHatKeysHeading">Hat mode keys</string>
-    <string name="cursorlessPanelNothing">Nothing matches</string>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
-    <string name="cursorlessPanelScopesHeading">Scopes</string>
     <string name="devicesAbilityCardControlOff">そこで開いた Infinitary に一等航海士が表示されなくなります。作業は引き続き引き受けます。</string>
     <string name="devicesAbilityCardControlOffTitle">%1$s から一等航海士を操作できないようにしますか？</string>
     <string name="devicesAbilityCardControlOn">そこで開いた Infinitary に、新しいリンクなしで一等航海士とそのカードが再び表示されます。</string>

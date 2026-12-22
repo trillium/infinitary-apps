@@ -1,8 +1,8 @@
 import * as m from "@shared/i18n/messages.generated";
-import { projectFocus } from "../../src/renderer/src/app/projectFocus";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, onTestFinished, test, vi } from "vitest";
+import { projectFocus } from "../../src/renderer/src/app/projectFocus";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { useAnnotationBridge } from "../../src/renderer/src/cards/annotationBridge";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";

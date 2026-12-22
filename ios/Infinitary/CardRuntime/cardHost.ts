@@ -529,7 +529,9 @@ window.phoneCard = {
   async hat(ask) {
     if (!documentID || !frame || input.expanded || (ask.act !== "take" && ask.act !== "follow") || typeof ask.word !== "string" || !ask.word) return "moved";
     const box = frame.getBoundingClientRect(), x = ask.x - box.left, y = ask.y - box.top;
-    const read = await hats.read(hatsSend, { left: 0, top: y - 48, right: box.width, bottom: y + 48 });
+    // null keeps the page's own spacing: Line height for hats is the computer window's preference, and the phone's hat
+    // sits over a word as the page already drew it, so respacing here would move the word away from it.
+    const read = await hats.read(hatsSend, { left: 0, top: y - 48, right: box.width, bottom: y + 48 }, null);
     if (!read) return "moved";
     const places: [number, number, number][] = [];
     read.lines.forEach((line, index) => {

@@ -326931,7 +326931,7 @@ svg { ${pinned} }
     async hat(ask) {
       if (!documentID || !frame || input.expanded || ask.act !== "take" && ask.act !== "follow" || typeof ask.word !== "string" || !ask.word) return "moved";
       const box = frame.getBoundingClientRect(), x = ask.x - box.left, y = ask.y - box.top;
-      const read = await hats.read(hatsSend, { left: 0, top: y - 48, right: box.width, bottom: y + 48 });
+      const read = await hats.read(hatsSend, { left: 0, top: y - 48, right: box.width, bottom: y + 48 }, null);
       if (!read) return "moved";
       const places = [];
       read.lines.forEach((line22, index) => {

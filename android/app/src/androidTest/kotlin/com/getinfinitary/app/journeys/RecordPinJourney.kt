@@ -39,14 +39,21 @@ abstract class RecordPinJourney : TalkJourney() {
         picture("tasks-pinned-from-record")
         openRecord(work)
         pressRecordPin(work)
+        // The pin drops a press until the record has read the computer's answer, and it looks the same before and after, so
+        // the refused press starts from a record opened once the computer's own list shows the change.
+        closeRecord()
+        requireThat(waitForGone(PINNED), "Pinned stayed after Unpin")
+        openRecord(work)
+        val key = wordsIn(requireVisible(By.res("task-record-key"), "the record's key"))
+        requirePin(pinned = false, key, "Opened again after Unpin")
         home("refuse-next-change", body = """{"channel":"inf:task:pin","words":"$PIN_REFUSAL"}""")
-        val label = pinWords()
         tap(PIN)
-        fact("A refusal says why at the record's foot") { requireWords(By.res("task-problem"), PIN_REFUSAL, "Why the pin was refused") }
-        fact("A refused pin reads as the computer holds the task") { requireSoon("The pin reads \"${pinWords()}\", not \"$label\"") { pinWords() == label } }
+        // Not a fact: a refusal this press never met would refuse the next pin instead.
+        requireWords(By.res("task-problem"), PIN_REFUSAL, "Why the pin was refused")
+        fact("A refused pin reads as the computer holds the task") { requirePin(pinned = false, key, "Refused") }
         picture("task-record-pin-refused")
         closeRecord()
-        requireThat(waitForGone(PINNED), "Pinned stayed after Unpin and a refusal")
+        requireThat(waitForGone(PINNED), "Pinned came back after a refusal")
 
         openRecord(done)
         pressRecordPin(done)

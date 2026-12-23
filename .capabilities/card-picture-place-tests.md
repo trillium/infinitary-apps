@@ -19,7 +19,7 @@ ios/Infinitary/InfinitaryTests/CardPicturePlaceTests.swift and its five names in
 
 ## Checked against upstream
 
-Upstream main c6b49504a tests this viewer in two places. `CardDiagramZoomTests` checks that a zoomed-out diagram is drawn sharp and that a touch during the zoom back reaches it. The card media journey (`PhoneJourney+CardsMedia.swift`) opens and pinches a picture, and checks that a double-tap enlarges a diagram and fits it again. Neither checks where a part of the picture lands. The viewer's file, `CardMediaView.swift`, matches the fork's.
+Upstream main c6b49504a opens this viewer in several tests. `CardDiagramZoomTests` checks that a zoomed-out diagram is drawn sharp and that a touch during the zoom back reaches it. The card media journey (`PhoneJourney+CardsMedia.swift`) opens and pinches a picture, and checks that a double-tap enlarges a diagram and fits it again. The sent pictures journey (`PhoneJourney+SentRows.swift`) checks that the right picture is drawn, by its shape, and that a double-tap enlarges it. The task files, message box and swipe journeys check that a picture or a diagram opens. None checks where a part of the picture lands. The viewer's file, `CardMediaView.swift`, matches the fork's.
 
 ## For the merge
 

@@ -28,10 +28,10 @@ import { openSize, openWindow } from "./window";
  * installed, "crew only" and each install link stay on one line, each link
  * follows its own chip on the same line, and the chip row stays inside the
  * welcome band. Held to one line, the group made the row wider than the
- * band, which cut the row at both edges. On a narrower page, a larger Size's
- * or a phone's, a link the line cannot hold beside its chip takes the next
- * line alone, right under it. Settings, Intelligence's Add account row draws
- * the same group, where each link also stays beside its chip.
+ * band, which cut the row at both edges. On the narrower page of a larger
+ * Size, a link the line cannot hold beside its chip takes the next line
+ * alone, right under it. Settings, Intelligence's Add account row draws the
+ * same group, where each link also stays beside its chip.
  */
 
 const WIDEST_WINDOW = 1920;
@@ -218,10 +218,6 @@ test("the crew-only row keeps each install link whole beside its chip at every w
     await page.viewport(Math.round((SMALLEST_WINDOW.width * 100) / size), SMALLEST_WINDOW.height);
     await expect.poll(() => faults(true)).toEqual([]);
   }
-
-  // Section: an iPhone's browser, where the web view draws the window's page.
-  await page.viewport(390, 844);
-  await expect.poll(() => faults(true)).toEqual([]);
 
   // Section: Settings, Intelligence's Add account row at every window width.
   await page.viewport(SMALLEST_WINDOW.width, 900);

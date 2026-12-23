@@ -12,7 +12,9 @@
 #   rehearsal: [--app-switch <script>] [--build <cmd>] [--verify-release <cmd>]
 #
 # In order it:
-#   0. prints how the last switch ended when it was not "switched" (the switch outlives this script);
+#   0. prints how the last switch ended when it was not "switched" (the switch outlives this script); after one that
+#      answered, deletes the side-folder builds older than the one it replaced, keeping that backup, anything
+#      newer and any bundle a kept fix names (the one place in the scripts that deletes a bundle);
 #   1. reads the running bundle's source commit and version from Contents/Resources/self-map.json;
 #   2. fetches the branch (default origin main) and compares: when the running commit already
 #      holds fork main, it prints one line saying so and exits 0, building and touching nothing;
@@ -86,6 +88,33 @@ LIVE_COMMIT="$(map_get "$LIVE" commit)"
 LIVE_VERSION="$(map_get "$LIVE" version)"
 [[ "$LIVE_COMMIT" =~ ^[0-9a-f]{40}$ ]] || fail "$LIVE names no source commit in Resources/self-map.json, so it cannot be compared with $REMOTE/$BRANCH" 1
 
+# An orderable key for a build name: X.Y.Z+YYYYMMDD.HHMM, with the older X.Y.Z-fork.N names before every stamped build.
+version_key() {
+  local v="$1" core stamp
+  [[ "$v" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)(\+([0-9]{8})\.([0-9]{4}))? ]] || { echo "unknown"; return; }
+  stamp="${BASH_REMATCH[5]:-00000000}${BASH_REMATCH[6]:-0000}"
+  printf '%05d%05d%05d%s' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}" "$stamp"
+}
+
+# After a switch that answered, the side folder keeps the build it replaced (the backup) and anything newer; every
+# older nightly build goes, since each is about 1.2 GB and one more arrives each night main moves. A bundle a kept
+# fix names (its commit is one the fix list holds) stays, so does anything whose version cannot be read.
+prune_side_folder() { # prune_side_folder <replaced bundle name>
+  local backup="$SIDE_DIR/$1" b key limit commit fixes="$APP_DIR/.switch/fixes"
+  [[ -d "$backup" ]] || return 0
+  limit="$(version_key "$(map_get "$backup" version)")"
+  [[ "$limit" != unknown ]] || return 0
+  for b in "$SIDE_DIR"/Infinitary-*.app; do
+    [[ -d "$b" && "$b" != "$backup" ]] || continue
+    key="$(version_key "$(map_get "$b" version)")"
+    [[ "$key" != unknown && "$key" < "$limit" ]] || continue
+    commit="$(map_get "$b" commit)"
+    if [[ -n "$commit" && -f "$fixes" ]] && grep -q -- "$commit" "$fixes"; then continue; fi
+    say "removing $b, older than the backup $(basename "$backup")"
+    rm -rf -- "$b"
+  done
+}
+
 # The switch runs detached and this script is gone before it ends, so the next run reports how it ended:
 # without this a rolled-back or failed switch would go unseen and main's bundle would be tried again each night.
 last_out="$("$APP_SWITCH" status "${SWITCH_OPTS[@]}" 2>/dev/null || true)"
@@ -93,6 +122,10 @@ last_state="$(printf '%s\n' "$last_out" | sed -n 's/.*"state": *"\([a-z-]*\)".*/
 if [[ -n "$last_state" && "$last_state" != "switched" ]]; then
   say "the last switch ended $last_state:"
   printf '%s\n' "$last_out"
+fi
+if [[ "$last_state" == "switched" ]]; then
+  replaced="$(printf '%s\n' "$last_out" | sed -n 's/.*"replacedBundle": *"\(.*\)".*/\1/p' | head -1)"
+  [[ -z "$replaced" ]] || prune_side_folder "$(basename "$replaced")"
 fi
 
 # A failed fetch must never read as "current": a home that cannot see main would then never update.

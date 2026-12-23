@@ -71,7 +71,7 @@ So an empty dev profile after a rebuild is the folders being separate, which the
 `scripts/rebuild.sh` installs into `/Applications` for a person and refuses while the app is open.
 A Mac that runs a fork build from `~/Library/Application Support/infinitary/work/app` (the run agent and the work agent launched from `Infinitary.app` there) never replaces it that way: a `mv` or `ditto` onto a running bundle crashes the run agent at its next helper launch, because Electron aborts when a utility process starts from a path that moved, and leaves a partial bundle (FORK-168).
 `scripts/app-switch.sh` keeps two builds side by side instead, v1 the running one and v2 the new one, one running at a time on the same data folder, and switches by renaming.
-Both bundles always stay: no command here deletes a bundle, a snapshot or a log, and removing an old one waits for the captain's word.
+Both bundles always stay: `app-switch.sh` never deletes a bundle, a snapshot or a log, and removing an old one waits for the captain's word, which the nightly home install has (below).
 The kept bundles live in a side folder, `app-side` beside the app folder, never in the app folder: the run agent deletes every other `.app` beside the recorded copy each time it starts (`retireStrays` in `src/core/helper/background.ts`), and a bundle kept there would be gone at the next start.
 
 ```
@@ -331,13 +331,14 @@ In order, it:
 
 The replace, the backup and the rollback are the switch's own ("Switch"): the running bundle is never copied onto, `Infinitary.app` and the old bundle swap names, the old one stays in the side folder as the backup, the run agent's plist is never written (so its environment keys stay, and the script prints their names, never their values), the agents restart on the new build, and the old bundle goes back when the new one does not answer within the answer timeout (120 seconds by default).
 The switch runs as its own one-shot launchd job and stops the app that started the script, so the script returns once the job starts; read the outcome on a later turn with `app-switch.sh status`.
+After a switch that answered, each run deletes the side-folder builds older than the one that switch replaced, as the captain chose on the review of this script: the backup, every newer build and any bundle whose commit a kept fix names stay, since each build is about 1.2 GB and one arrives each night main moves.
 The script never writes into the data folder, and it names a change to the saved data before anything installs.
 The build is heavy: run it under `infinitary-load-axi run`.
 
 ### The job
 
 The first mate sets the recurring job on the home, after the nightly upstream merge.
-It follows the captain's window answer on FORK-159's card, run at 2:00 AM when the hold covers that time, and the captain's answer on the hotfix lane's card (6:30 AM, when the hold ends), so the build starts at 2:00 AM and the switch, which `--wait-hold` leaves to the one-shot job, starts at 6:30 AM, outside the hold:
+It follows the captain's window answer on FORK-159's card, run at 2:00 AM when the hold covers that time, and the captain's answer on the hotfix lane's card (6:30 AM, when the hold ends), so the build starts at 2:00 AM and the switch, which `--wait-hold` leaves to the one-shot job, starts at 6:30 AM, outside the hold.
 
 The script itself stays quiet when the home already runs fork main, so the job needs no check of its own first.
 Each run starts by printing how the last switch ended when it was not `switched`, which the job reports: the switch outlives the script, and a rolled-back build of main's commit would otherwise be tried again every night unseen.

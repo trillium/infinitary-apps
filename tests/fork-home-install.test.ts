@@ -313,6 +313,57 @@ describe.runIf(onMac)("scripts/fork-home-install.sh", () => {
     expect(readdirSync(w.side)).toEqual([]);
   });
 
+  it("after a switch that answered, deletes the side builds older than the backup and keeps the backup, newer builds and a bundle a kept fix names", () => {
+    const w = world();
+    const keptFix = "f".repeat(40);
+    const side = (name: string, version: string, commit = w.base) =>
+      makeBundle(join(w.side, name), version, commit);
+    side("Infinitary-0.8.18-fork.5.app", "0.8.18-fork.5");
+    side("Infinitary-0.8.18+20261218.0200.app", "0.8.18+20261218.0200");
+    side("Infinitary-0.8.18+20261219.0200.app", "0.8.18+20261219.0200", keptFix);
+    side("Infinitary-0.8.18+20261220.0200.app", "0.8.18+20261220.0200");
+    side("Infinitary-0.8.19+20261201.0200.app", "0.8.19+20261201.0200");
+    mkdirSync(join(w.apps, ".switch"), { recursive: true });
+    writeFileSync(join(w.apps, ".switch/fixes"), `freeze: ${keptFix}\n`);
+    const run = join(w.apps, ".switch/20261221-020000-1");
+    mkdirSync(run, { recursive: true });
+    writeFileSync(
+      join(run, "result.json"),
+      JSON.stringify({
+        state: "switched",
+        replacedBundle: join(w.side, "Infinitary-0.8.18+20261220.0200.app"),
+      }),
+    );
+    symlinkSync(run, join(w.apps, ".switch/last"));
+
+    const r = install(w);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(readdirSync(w.side).sort()).toEqual([
+      "Infinitary-0.8.18+20261219.0200.app",
+      "Infinitary-0.8.18+20261220.0200.app",
+      "Infinitary-0.8.19+20261201.0200.app",
+    ]);
+    expect(r.stdout).toContain("removing");
+  });
+
+  it("deletes nothing when the last switch did not end switched", () => {
+    const w = world();
+    makeBundle(join(w.side, "Infinitary-0.8.18+20261218.0200.app"), "0.8.18+20261218.0200", w.base);
+    makeBundle(join(w.side, "Infinitary-0.8.18+20261220.0200.app"), "0.8.18+20261220.0200", w.base);
+    const run = join(w.apps, ".switch/20261221-020000-1");
+    mkdirSync(run, { recursive: true });
+    writeFileSync(
+      join(run, "result.json"),
+      JSON.stringify({
+        state: "rolled-back",
+        replacedBundle: join(w.side, "Infinitary-0.8.18+20261220.0200.app"),
+      }),
+    );
+    symlinkSync(run, join(w.apps, ".switch/last"));
+    expect(install(w).status).toBe(0);
+    expect(readdirSync(w.side)).toHaveLength(2);
+  });
+
   it("prints how the last switch ended when it was not switched, even when the home runs main", () => {
     const w = world();
     const run = join(w.apps, ".switch/20261221-020000-1");

@@ -496,6 +496,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setCursorlessCardCursor: (cursorlessCardCursor) => {
       set({ cursorlessCardCursor });
       saveAppearance("cursorlessCardCursor", { cursorlessCardCursor });
+    },
     // Off leaves Zen in the same save, so the window never keeps a mode it has no way out of.
     setZenOffered: (zenOffered) => {
       set(zenOffered ? { zenOffered } : { zenOffered, zen: false });

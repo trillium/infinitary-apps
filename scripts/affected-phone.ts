@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { PHONE_MESSAGES_PATH } from "./generate-messages.ts";
 import { PART_OWNERS, phoneFileOwners } from "./phone-part-owners.ts";
+import { withoutGeneratedPhoneFiles } from "./fork-phone-scope.ts";
 import {
   dealPhonePasses, devicePartNames, PHONE_DEVICES, PHONE_JOURNEY, PHONE_PART_TIMES, PHONE_PARTS, type PhoneDealtJob, type PhoneDevice,
   type PhoneJob, type PhonePassTimes, partDevices, partIdentifier, partTimes, PHONE_STORE_TEST, phonePasses, phoneToolEntry,
@@ -1295,6 +1296,8 @@ function main(): void {
       console.error(`Phone last pass ${values.since} could not be read; comparing the whole change with ${base.base}.`);
     }
   }
+  // The fork's phone scope (scripts/fork-phone-scope.ts): generated phone files, proved current by pnpm check, select no part.
+  paths = withoutGeneratedPhoneFiles(paths);
   // The test files the comparison counts, so a narrowed comparison reads no other test file's edits.
   const macTests = PHONE_PARTS.flatMap((part) => "mac" in part && part.mac ? [suiteFile(part)!] : []);
   const testSpec = since ? since.files.filter((path) => path.startsWith(UI_TESTS) || hostedTest(path)) : [UI_TESTS, APP_TESTS, ...macTests];

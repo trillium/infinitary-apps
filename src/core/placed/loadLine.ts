@@ -1755,7 +1755,7 @@ export class LoadLine {
   }
 
   private fail(error: unknown, store: "read" | "save"): void {
-    // The first cause stays and is logged once; later passes only see the line's own refusal.
+    // The first cause stays and is logged once; later passes repeat that failure or meet the line's own refusal.
     if (this.failure) return;
     this.failure = error;
     this.failed = store;

@@ -179,6 +179,12 @@ describe("the fork's phone scope", () => {
     expect(out).toContain("\nrun=true\n");
   }, 120_000);
 
+  it("the phone chooser still counts a generator's own script", () => {
+    const { dir, base } = scratchRepo({ "scripts/generate-phone-cards.ts": append("// fixture edit") });
+    const out = chooser(dir, "affected-phone.ts", ["--base", base, "--head", "HEAD"]);
+    expect(out).toContain("\nrun=true\n");
+  }, 120_000);
+
   it("the phone chooser still selects parts for a hand-written phone file in the same change", () => {
     const { dir, base } = scratchRepo({
       "ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift": append("// fixture edit"),

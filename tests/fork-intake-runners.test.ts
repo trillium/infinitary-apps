@@ -165,10 +165,8 @@ describe("the fork's intake kind", () => {
           ).toEqual(job.at(github, without));
   });
 
-  // The bug: the fork ledger entry checked out in full on the fork's runner
-  // right after a journeys request's non-cone sparse checkout, and found no
-  // .capabilities. That runner reuses one working copy, and actions/checkout
-  // leaves an earlier non-cone job's patterns on for a full checkout.
+  // The fork's runner reuses one working copy, and a full checkout there after
+  // a non-cone sparse one keeps that job's patterns and lacks most of the tree.
   it("checks out only named paths, without cone mode, in every job the fork's runner can take", () => {
     expect(forkQueues).toBeDefined();
     const vars = { LINUX_QUEUES: forkQueues ?? "{}" };

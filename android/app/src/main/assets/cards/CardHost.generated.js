@@ -109388,6 +109388,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `When a task asks before it spends more`;
   }
+  function panelChangeCrewFinishesDeclared() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéţ ţĥé áþþ ƒîñîšĥ ŵĥáţ á çŕéŵɱáţé ðéçļáŕéð ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let the app finish what a crewmate declared‬`;
+    }
+    return `Let the app finish what a crewmate declared`;
+  }
   function panelChangeCrewGrouping() {
     switch (currentLanguage()) {
       case "ar":
@@ -145350,6 +145359,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮After you press a choice on a card, the next card comes up while it is sent. A choice that fails comes back with the reason.‬`;
     }
     return `After you press a choice on a card, the next card comes up while it is sent. A choice that fails comes back with the reason.`;
+  }
+  function settingsAppearanceCrewFinishesDeclared() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéţ ţĥé áþþ ƒîñîšĥ ŵĥáţ á çŕéŵɱáţé ðéçļáŕéð ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let the app finish what a crewmate declared‬`;
+    }
+    return `Let the app finish what a crewmate declared`;
+  }
+  function settingsAppearanceCrewFinishesDeclaredDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéñ á çŕéŵɱáţé'š ɱéŕĝé çáŕð çáļļ šţöþþéð öñ ŕûññîñĝ çĥéçķš, ţĥé áþþ šĥöŵš ţĥáţ çáŕð îţšéļƒ öñçé ţĥéý þášš áţ ţĥé šáɱé ṽéŕšîöñ, áñð šţáŕţš ţĥé ŕéṽîéŵ á ƀûîļðéŕ ðéçļáŕéð ŕéáðý. Ţûŕñéð öƒƒ, ýöûŕ ƒîŕšţ ɱáţé áñð ţĥé çŕéŵɱáţé áŕé ŵöķéñ áš ƀéƒöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.‬`;
+    }
+    return `When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.`;
   }
   function settingsAppearanceCrewGroupedByComputer() {
     switch (currentLanguage()) {
@@ -283954,6 +283981,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeChoiceLeavesAtOnce,
     panelChangeCopyStop,
     panelChangeCostLimit,
+    panelChangeCrewFinishesDeclared,
     panelChangeCrewGrouping,
     panelChangeCrewLabels,
     panelChangeCrewModelNames,
@@ -284908,6 +284936,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCardWide,
     settingsAppearanceChoiceLeavesAtOnce,
     settingsAppearanceChoiceLeavesAtOnceDescription,
+    settingsAppearanceCrewFinishesDeclared,
+    settingsAppearanceCrewFinishesDeclaredDescription,
     settingsAppearanceCrewGroupedByComputer,
     settingsAppearanceCrewGroupedByProject,
     settingsAppearanceCrewGrouping,
@@ -291711,6 +291741,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeChoiceLeavesAtOnce": [],
     "panelChangeCopyStop": [],
     "panelChangeCostLimit": [],
+    "panelChangeCrewFinishesDeclared": [],
     "panelChangeCrewGrouping": [],
     "panelChangeCrewLabels": [],
     "panelChangeCrewModelNames": [],
@@ -292665,6 +292696,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCardWide": [],
     "settingsAppearanceChoiceLeavesAtOnce": [],
     "settingsAppearanceChoiceLeavesAtOnceDescription": [],
+    "settingsAppearanceCrewFinishesDeclared": [],
+    "settingsAppearanceCrewFinishesDeclaredDescription": [],
     "settingsAppearanceCrewGroupedByComputer": [],
     "settingsAppearanceCrewGroupedByProject": [],
     "settingsAppearanceCrewGrouping": [],
@@ -307118,6 +307151,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "new-opens-cards": true,
     "choice-leaves-at-once": true,
     "build-contents": true,
+    "crew-finishes-declared": true,
     "send-opens-conversation": true,
     "task-key-names": true,
     "ambient-music": true,

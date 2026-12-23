@@ -1220,6 +1220,7 @@ export type PanelChangeSetting =
   | "choice-leaves-at-once"
   | "copy-stop"
   | "cost-limit"
+  | "crew-finishes-declared"
   | "crew-grouping"
   | "crew-labels"
   | "crew-model-names"

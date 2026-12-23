@@ -3482,6 +3482,7 @@ panelChangeCardSize
 panelChangeChoiceLeavesAtOnce		
 panelChangeCopyStop		
 panelChangeCostLimit		
+panelChangeCrewFinishesDeclared		
 panelChangeCrewGrouping		
 panelChangeCrewLabels		
 panelChangeCrewModelNames		
@@ -5300,6 +5301,8 @@ settingsAppearanceCardUsual
 settingsAppearanceCardWide		
 settingsAppearanceChoiceLeavesAtOnce		
 settingsAppearanceChoiceLeavesAtOnceDescription		
+settingsAppearanceCrewFinishesDeclared		
+settingsAppearanceCrewFinishesDeclaredDescription		
 settingsAppearanceCrewGroupedByComputer		
 settingsAppearanceCrewGroupedByProject		
 settingsAppearanceCrewGrouping		

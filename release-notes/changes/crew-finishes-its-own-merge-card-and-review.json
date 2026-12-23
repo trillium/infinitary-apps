@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "crew-finishes-its-own-merge-card-and-review",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "A merge card and a review start as soon as the crewmate has asked for them",
+      "body": "When a crewmate asks for its merge card while checks are still running, the card now appears by itself once they pass, with no extra round trip. When a careful change's crewmate says its work is ready, its review starts at once instead of waiting for the first mate to start it. A new General switch, on by default, turns both off.",
+      "picture": {
+        "dark": "crew-finishes-its-own-merge-card-and-review-dark.webp",
+        "light": "crew-finishes-its-own-merge-card-and-review-light.webp",
+        "alt": "The General section of Settings. Between Crew actions, set to Full access, and Hooks, a row titled Let the app finish what a crewmate declared explains that the app shows a merge card itself once checks pass, with a switch that is on."
+      },
+      "docsSite": [
+        "settings"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

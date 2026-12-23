@@ -93,6 +93,7 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "new-opens-cards": "window",
   "choice-leaves-at-once": "window",
   "build-contents": "window",
+  "crew-finishes-declared": "window",
   "send-opens-conversation": "window",
   "task-key-names": "window",
   "hats-line-height": "window",

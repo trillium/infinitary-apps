@@ -102,6 +102,25 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(on.lines).toEqual(["choices move to the next card at once"]);
   });
 
+  // The captain's SCR-1799 ask behind the fork's rule that a feature asked for ships behind a
+  // setting on by default: the first mate reads and turns the switch for the app finishing what
+  // a crewmate declared.
+  it("reads the app finishing declared requests on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
+        (each: { action: string }) => each.action === "crew-finishes-declared",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("crew-finishes-declared", { on: false });
+    expect(await appearance()).toEqual({ ...was, crewFinishesDeclared: false });
+    expect(off.lines).toEqual(["the app leaves what a crewmate declared"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("crew-finishes-declared", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["the app finishes what a crewmate declared"]);
+  });
+
   // The ask for a plain-words list of what landed in each build, behind the fork's rule that a
   // feature asked for ships behind a setting on by default: the first mate reads and turns the
   // list's switch.

@@ -180,6 +180,7 @@ export const PANEL_CHANGES = {
   "new-opens-cards": true,
   "choice-leaves-at-once": true,
   "build-contents": true,
+  "crew-finishes-declared": true,
   "send-opens-conversation": true,
   "task-key-names": true,
   "ambient-music": true,

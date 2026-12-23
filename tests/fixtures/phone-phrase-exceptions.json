@@ -138,6 +138,10 @@
         "secretsAskFilePattern",
         "secretsAskScope"
       ]
+    },
+    {
+      "reason": "Cursorless hats ship on iPhone and iPad only: the hat-mode key commands and the Settings, Keyboard page that holds the hats rows have no Android counterpart, since the Android app draws no hats.",
+      "phrases": ["commandHatsTake", "commandHatsToggle", "panelSettingsKeyboard"]
     }
   ],
   "android": [

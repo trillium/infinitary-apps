@@ -1516,6 +1516,7 @@
     <string name="cardStaleFactNewerCard">its author showed a newer card on the same task at %1$s</string>
     <string name="cardStaleFactTaskClosed">its task closed at %1$s</string>
     <string name="cardStaleFactWrote">you wrote about the same work at %1$s</string>
+    <string name="cardStaleFactWroteTask">you wrote about %1$s at %2$s</string>
     <string name="cardStaleMarkLine">This card may no longer apply: %1$s. Its buttons still work; read it with that in mind.</string>
     <string name="cardStallCrashHeld">The app stopped unexpectedly twice during its turn, so there is no Nudge: your first mate chooses whether to steer it, restart it or move it.</string>
     <string name="cardStallPullRequest">Its pull request is %1$s.</string>

@@ -143,7 +143,9 @@ export function startStaleCards(options: {
         const wrote = [...words]
           .filter(([id, at]) => at > since && sameWork(card, project, messageOf(id).taskId))
           .sort((a, b) => b[1] - a[1])[0];
-        return wrote ? { at: wrote[1], detail: staleDetail(messageOf(wrote[0]).text) } : undefined;
+        if (!wrote) return undefined;
+        const { taskId, text } = messageOf(wrote[0]);
+        return { at: wrote[1], task: taskOf(taskId)?.key, detail: staleDetail(text) };
       },
     };
   };

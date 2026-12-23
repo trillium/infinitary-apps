@@ -99,7 +99,7 @@ describe("the check at home", () => {
     await h.started.check.run();
     expect(h.asked).toHaveLength(1);
     expect(String(h.asked[0]?.facts_that_moved)).toContain(
-      "the captain wrote a message about the same task or project",
+      "the captain wrote a message about scratch-1",
     );
     expect(h.woken).toEqual([h.id]);
   });
@@ -199,7 +199,7 @@ describe("the check at home", () => {
     h.cards.closeOut({ kind: "crewmate", taskId: "dotfiles-204" }, "idle");
     await h.started.check.run();
     expect(String(h.asked[0]?.facts_that_moved)).toContain(
-      'the captain wrote a message about the same task or project at 1970-01-01T00:01:01.000Z: "Leave mini0 in"',
+      'the captain wrote a message about scratch-1 at 1970-01-01T00:01:01.000Z: "Leave mini0 in"',
     );
   });
 

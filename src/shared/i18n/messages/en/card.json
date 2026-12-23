@@ -775,6 +775,7 @@
   "cardStaleFactNewerCard": "its author showed a newer card on the same task at {time}",
   "cardStaleFactTaskClosed": "its task closed at {time}",
   "cardStaleFactWrote": "you wrote about the same work at {time}",
+  "cardStaleFactWroteTask": "you wrote about {task} at {time}",
   "cardStaleMarkLine": "This card may no longer apply: {fact}. Its buttons still work; read it with that in mind.",
   "cardStallCrashHeld": "The app stopped unexpectedly twice during its turn, so there is no Nudge: your first mate chooses whether to steer it, restart it or move it.",
   "cardStallPullRequest": "Its pull request is {pullRequest}.",

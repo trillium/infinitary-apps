@@ -1221,6 +1221,7 @@
 "cardStaleFactNewerCard" = "its author showed a newer card on the same task at %1$@";
 "cardStaleFactTaskClosed" = "its task closed at %1$@";
 "cardStaleFactWrote" = "you wrote about the same work at %1$@";
+"cardStaleFactWroteTask" = "you wrote about %1$@ at %2$@";
 "cardStaleMarkLine" = "This card may no longer apply: %1$@. Its buttons still work; read it with that in mind.";
 "cardStallCrashHeld" = "应用在它的回合中意外停止了两次，所以没有“催促”：由你的大副决定是引导它、重新开始还是移走它。";
 "cardStallPullRequest" = "它的拉取请求是 %1$@。";

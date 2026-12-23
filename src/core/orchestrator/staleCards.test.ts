@@ -73,9 +73,10 @@ describe("a card the stale check ends", () => {
   it("lifts the task's gate and records the withdrawal", () => {
     const f = fixture();
     expect(f.cards.snapshot().some((entry) => entry.taskId === "dotfiles-204")).toBe(true);
+    // The fixture's own emit already synced this task's gate, so only a sync after the end counts.
+    const before = f.gates.length;
     f.cards.stale.end(f.cards.stale.get(f.id) as Card, WROTE);
-    // The gate is synced for the task, and no open card of it is left to hold it.
-    expect(f.gates.at(-1)).toBe("dotfiles-204");
+    expect(f.gates.slice(before)).toContain("dotfiles-204");
     expect(f.cards.snapshot().some((entry) => entry.taskId === "dotfiles-204")).toBe(false);
     expect(f.cardStore.chosenAction(f.id)).toBe("no-longer-applies");
   });

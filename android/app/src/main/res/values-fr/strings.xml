@@ -1589,6 +1589,7 @@
     <string name="cardStaleFactNewerCard">its author showed a newer card on the same task at %1$s</string>
     <string name="cardStaleFactTaskClosed">its task closed at %1$s</string>
     <string name="cardStaleFactWrote">you wrote about the same work at %1$s</string>
+    <string name="cardStaleFactWroteTask">you wrote about %1$s at %2$s</string>
     <string name="cardStaleMarkLine">This card may no longer apply: %1$s. Its buttons still work; read it with that in mind.</string>
     <string name="cardStallCrashHeld">L\'app s\'est arrêtée de façon inattendue deux fois pendant son tour, donc il n\'y a pas de Relancer : votre second choisit de la guider, de la redémarrer ou de la déplacer.</string>
     <string name="cardStallPullRequest">Sa demande de tirage est %1$s.</string>

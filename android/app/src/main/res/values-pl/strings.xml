@@ -1660,6 +1660,7 @@
     <string name="cardStaleFactNewerCard">its author showed a newer card on the same task at %1$s</string>
     <string name="cardStaleFactTaskClosed">its task closed at %1$s</string>
     <string name="cardStaleFactWrote">you wrote about the same work at %1$s</string>
+    <string name="cardStaleFactWroteTask">you wrote about %1$s at %2$s</string>
     <string name="cardStaleMarkLine">This card may no longer apply: %1$s. Its buttons still work; read it with that in mind.</string>
     <string name="cardStallCrashHeld">Aplikacja dwukrotnie nieoczekiwanie zatrzymała się w trakcie jego tury, więc nie ma przycisku „Ponaglij”: twój pierwszy oficer zdecyduje, czy nim pokierować, uruchomić go ponownie, czy przenieść.</string>
     <string name="cardStallPullRequest">Jego pull request to %1$s.</string>

@@ -1221,6 +1221,7 @@
 "cardStaleFactNewerCard" = "its author showed a newer card on the same task at %1$@";
 "cardStaleFactTaskClosed" = "its task closed at %1$@";
 "cardStaleFactWrote" = "you wrote about the same work at %1$@";
+"cardStaleFactWroteTask" = "you wrote about %1$@ at %2$@";
 "cardStaleMarkLine" = "This card may no longer apply: %1$@. Its buttons still work; read it with that in mind.";
 "cardStallCrashHeld" = "The app stopped unexpectedly twice during its turn, so there is no Nudge: your first mate chooses whether to steer it, restart it or move it.";
 "cardStallPullRequest" = "Its pull request is %1$@.";

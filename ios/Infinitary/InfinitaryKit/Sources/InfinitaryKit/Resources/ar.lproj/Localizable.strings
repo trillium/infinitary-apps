@@ -1221,6 +1221,7 @@
 "cardStaleFactNewerCard" = "its author showed a newer card on the same task at %1$@";
 "cardStaleFactTaskClosed" = "its task closed at %1$@";
 "cardStaleFactWrote" = "you wrote about the same work at %1$@";
+"cardStaleFactWroteTask" = "you wrote about %1$@ at %2$@";
 "cardStaleMarkLine" = "This card may no longer apply: %1$@. Its buttons still work; read it with that in mind.";
 "cardStallCrashHeld" = "توقّف التطبيق فجأة مرتين أثناء دورها، لذا لا يوجد زر التنبيه: يختار نائب القبطان هل يوجّهها أو يعيد تشغيلها أو ينقلها.";
 "cardStallPullRequest" = "طلب السحب الخاص بها هو %1$@.";

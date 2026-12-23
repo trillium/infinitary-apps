@@ -20,7 +20,7 @@ export type StaleFact = {
   kind: StaleFactKind;
   /** Epoch ms the fact happened: for `day-passed`, the card's last revision. */
   at: number;
-  /** The task a `named-*` or `captain-chose` fact is about, as its key. */
+  /** The task a `named-*`, `captain-chose` or `captain-wrote` fact is about, as its key. */
   task?: string;
   /** What moved, clipped, for the model alone: the captain's words, or the other card's title and the button chosen. */
   detail?: string;
@@ -49,7 +49,9 @@ export function staleFactPart(fact: StaleFact): SaidPart {
     case "captain-chose":
       return saidPart("cardStaleFactChose", { task: fact.task ?? "", time });
     case "captain-wrote":
-      return saidPart("cardStaleFactWrote", { time });
+      return fact.task
+        ? saidPart("cardStaleFactWroteTask", { task: fact.task, time })
+        : saidPart("cardStaleFactWrote", { time });
     case "named-closed":
       return saidPart("cardStaleFactNamedClosed", { task: fact.task ?? "", time });
     case "named-started":
@@ -128,7 +130,9 @@ function staleFactServedBare(fact: StaleFact): string {
       return `the captain chose a button on another card of ${task} at ${at}`;
     case "captain-wrote":
       // i18n-exempt: served to a model, never shown to a person
-      return `the captain wrote a message about the same task or project at ${at}`;
+      return fact.task
+        ? `the captain wrote a message about ${task} at ${at}`
+        : `the captain wrote a message about the same task or project at ${at}`;
     case "named-closed":
       // i18n-exempt: served to a model, never shown to a person
       return `${task}, which the card names, closed at ${at}`;

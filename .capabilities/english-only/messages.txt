@@ -61,6 +61,7 @@ cardStaleFactNamedStarted
 cardStaleFactNewerCard
 cardStaleFactTaskClosed
 cardStaleFactWrote
+cardStaleFactWroteTask
 cardStaleMarkLine
 cardThreadRemoveNamed
 cardThreadRemovePicture

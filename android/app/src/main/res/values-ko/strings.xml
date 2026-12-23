@@ -1443,6 +1443,7 @@
     <string name="cardStaleFactNewerCard">its author showed a newer card on the same task at %1$s</string>
     <string name="cardStaleFactTaskClosed">its task closed at %1$s</string>
     <string name="cardStaleFactWrote">you wrote about the same work at %1$s</string>
+    <string name="cardStaleFactWroteTask">you wrote about %1$s at %2$s</string>
     <string name="cardStaleMarkLine">This card may no longer apply: %1$s. Its buttons still work; read it with that in mind.</string>
     <string name="cardStallCrashHeld">이 작업의 턴 중에 앱이 예기치 않게 두 번 멈춰서 재촉하기가 없어요. 방향을 잡을지, 다시 시작할지, 옮길지는 일등항해사가 정해요.</string>
     <string name="cardStallPullRequest">이 작업의 끌어오기 요청은 %1$s에서 볼 수 있어요.</string>

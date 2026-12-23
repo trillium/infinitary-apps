@@ -1589,6 +1589,7 @@
     <string name="cardStaleFactNewerCard">its author showed a newer card on the same task at %1$s</string>
     <string name="cardStaleFactTaskClosed">its task closed at %1$s</string>
     <string name="cardStaleFactWrote">you wrote about the same work at %1$s</string>
+    <string name="cardStaleFactWroteTask">you wrote about %1$s at %2$s</string>
     <string name="cardStaleMarkLine">This card may no longer apply: %1$s. Its buttons still work; read it with that in mind.</string>
     <string name="cardStallCrashHeld">O app parou de forma inesperada duas vezes durante a vez dela, então não há Cutucar: seu imediato escolhe se a orienta, reinicia ou move.</string>
     <string name="cardStallPullRequest">A solicitação de pull dela é %1$s.</string>

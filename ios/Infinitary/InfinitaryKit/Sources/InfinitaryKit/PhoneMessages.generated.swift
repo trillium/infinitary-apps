@@ -1299,6 +1299,7 @@ public enum PhoneMessages {
     public static func `cardStaleFactNewerCard`(`time`: String) -> String { PhoneWords.format("cardStaleFactNewerCard", [`time`]) }
     public static func `cardStaleFactTaskClosed`(`time`: String) -> String { PhoneWords.format("cardStaleFactTaskClosed", [`time`]) }
     public static func `cardStaleFactWrote`(`time`: String) -> String { PhoneWords.format("cardStaleFactWrote", [`time`]) }
+    public static func `cardStaleFactWroteTask`(`task`: String, `time`: String) -> String { PhoneWords.format("cardStaleFactWroteTask", [`task`, `time`]) }
     public static func `cardStaleMarkLine`(`fact`: String) -> String { PhoneWords.format("cardStaleMarkLine", [`fact`]) }
     public static func `cardStallCrashHeld`() -> String { PhoneWords.format("cardStallCrashHeld", []) }
     public static func `cardStallPullRequest`(`pullRequest`: String) -> String { PhoneWords.format("cardStallPullRequest", [`pullRequest`]) }
@@ -10504,6 +10505,7 @@ extension PhoneWords {
         "cardStaleFactNewerCard": ["time"],
         "cardStaleFactTaskClosed": ["time"],
         "cardStaleFactWrote": ["time"],
+        "cardStaleFactWroteTask": ["task", "time"],
         "cardStaleMarkLine": ["fact"],
         "cardStallCrashHeld": [],
         "cardStallPullRequest": ["pullRequest"],

@@ -48727,6 +48727,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `you wrote about the same work at ${time2}`;
   }
+  function cardStaleFactWroteTask(input2) {
+    const task = input2.task;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ýöû ŵŕöţé áƀöûţ ${task} áţ ${time2} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮you wrote about ‬${task}‮ at ‬${time2}`;
+    }
+    return `you wrote about ${task} at ${time2}`;
+  }
   function cardStaleMarkLine(input2) {
     const fact = input2.fact;
     switch (currentLanguage()) {
@@ -282136,6 +282147,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardStaleFactNewerCard,
     cardStaleFactTaskClosed,
     cardStaleFactWrote,
+    cardStaleFactWroteTask,
     cardStaleMarkLine,
     cardStallCrashHeld,
     cardStallPullRequest,
@@ -289901,6 +289913,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardStaleFactNewerCard": ["time"],
     "cardStaleFactTaskClosed": ["time"],
     "cardStaleFactWrote": ["time"],
+    "cardStaleFactWroteTask": ["task", "time"],
     "cardStaleMarkLine": ["fact"],
     "cardStallCrashHeld": [],
     "cardStallPullRequest": ["pullRequest"],

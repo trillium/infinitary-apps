@@ -1299,6 +1299,7 @@ object PhoneMessages {
     fun `cardStaleFactNewerCard`(`time`: String): String = PhoneWords.format("cardStaleFactNewerCard", listOf(`time`))
     fun `cardStaleFactTaskClosed`(`time`: String): String = PhoneWords.format("cardStaleFactTaskClosed", listOf(`time`))
     fun `cardStaleFactWrote`(`time`: String): String = PhoneWords.format("cardStaleFactWrote", listOf(`time`))
+    fun `cardStaleFactWroteTask`(`task`: String, `time`: String): String = PhoneWords.format("cardStaleFactWroteTask", listOf(`task`, `time`))
     fun `cardStaleMarkLine`(`fact`: String): String = PhoneWords.format("cardStaleMarkLine", listOf(`fact`))
     fun `cardStallCrashHeld`(): String = PhoneWords.format("cardStallCrashHeld", listOf())
     fun `cardStallPullRequest`(`pullRequest`: String): String = PhoneWords.format("cardStallPullRequest", listOf(`pullRequest`))

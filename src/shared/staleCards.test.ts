@@ -27,6 +27,10 @@ describe("the stale card's words", () => {
       ],
       [{ kind: "captain-wrote", at: AT_111 }, "you wrote about the same work at 1:11 AM"],
       [
+        { kind: "captain-wrote", at: AT_111, task: "dotfiles-234" },
+        "you wrote about dotfiles-234 at 1:11 AM",
+      ],
+      [
         { kind: "named-closed", at: AT_218, task: "dotfiles-234" },
         "dotfiles-234, which it names, closed at 2:18 AM",
       ],

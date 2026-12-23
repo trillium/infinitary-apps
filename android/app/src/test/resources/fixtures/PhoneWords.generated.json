@@ -1291,6 +1291,7 @@
   {"said":{"m":"cardStaleFactNewerCard","a":{"time":"‹time›"}},"words":"its author showed a newer card on the same task at ‹time›"},
   {"said":{"m":"cardStaleFactTaskClosed","a":{"time":"‹time›"}},"words":"its task closed at ‹time›"},
   {"said":{"m":"cardStaleFactWrote","a":{"time":"‹time›"}},"words":"you wrote about the same work at ‹time›"},
+  {"said":{"m":"cardStaleFactWroteTask","a":{"task":"‹task›","time":"‹time›"}},"words":"you wrote about ‹task› at ‹time›"},
   {"said":{"m":"cardStaleMarkLine","a":{"fact":"‹fact›"}},"words":"This card may no longer apply: ‹fact›. Its buttons still work; read it with that in mind."},
   {"said":{"m":"cardStallCrashHeld"},"words":"The app stopped unexpectedly twice during its turn, so there is no Nudge: your first mate chooses whether to steer it, restart it or move it."},
   {"said":{"m":"cardStallPullRequest","a":{"pullRequest":"‹pullRequest›"}},"words":"Its pull request is ‹pullRequest›."},

@@ -1297,6 +1297,7 @@ export type PanelChangeSetting =
   | "ambient-away"
   | "ambient-music"
   | "ambient-own-style"
+  | "anon-mode"
   | "automation-edit"
   | "automation-pause-all"
   | "automation-state"

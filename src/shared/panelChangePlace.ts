@@ -112,6 +112,7 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "computer-links": "window",
   "zen-mode-offered": "window",
   "zen-mode": "window",
+  "anon-mode": "window",
 };
 
 export function panelChangePlace(action: string): PanelChangePlace {

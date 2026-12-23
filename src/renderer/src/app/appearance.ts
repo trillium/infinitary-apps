@@ -136,6 +136,8 @@ export type AppearanceSlice = {
   zen: boolean;
   /** Whether a maximized card that reads as prose lays out in two columns (docs/renderer.md, "Two columns on maximized cards"). */
   magazineColumns: boolean;
+  /** Whether the window shows names and addresses by stand-ins (docs/anon-mode.md). */
+  anonMode: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /** How this window draws a card's tradeoff tables (docs/card-authoring.md, "The tradeoff chart"). */
@@ -205,6 +207,7 @@ export type AppearanceSlice = {
   setZenOffered: (on: boolean) => void;
   setZen: (on: boolean) => void;
   setMagazineColumns: (on: boolean) => void;
+  setAnonMode: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setTradeoffChart: (chart: TradeoffChart) => void;
   setAmbientMusic: (on: boolean) => void;
@@ -258,6 +261,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
       ? (appearance.zenOffered ?? true) && s.zen
       : (appearance.zenOffered ?? true) && (appearance.zen ?? false),
     magazineColumns: appearance.magazineColumns ?? true,
+    anonMode: appearance.anonMode ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     tradeoffChart: appearance.tradeoffChart ?? DEFAULT_TRADEOFF_CHART,
     ambientMusic: appearance.ambientMusic ?? false,
@@ -370,6 +374,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         zenOffered: s.zenOffered,
         ...(s.zen && !isWebViewPage() ? { zen: true } : {}),
         magazineColumns: s.magazineColumns,
+        anonMode: s.anonMode,
         taskKeyNames: s.taskKeyNames,
         tradeoffChart: s.tradeoffChart,
         ambientMusic: s.ambientMusic,
@@ -419,6 +424,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     zenOffered: true,
     zen: false,
     magazineColumns: true,
+    anonMode: true,
     taskKeyNames: false,
     tradeoffChart: DEFAULT_TRADEOFF_CHART,
     ambientMusic: false,
@@ -596,6 +602,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setMagazineColumns: (magazineColumns) => {
       set({ magazineColumns });
       saveAppearance("magazineColumns", { magazineColumns });
+    },
+    setAnonMode: (anonMode) => {
+      set({ anonMode });
+      saveAppearance("anonMode", { anonMode });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

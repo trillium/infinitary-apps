@@ -12,7 +12,8 @@
  * The button's word is drawn by the stylesheet from its `data-inf-word`
  * (`::before`), never as its text, so the block's `innerText` - the text the
  * captain sees, every line, blank line and indent, without a hidden part -
- * holds no Copy. The words come from the document's own `<html>`
+ * holds no Copy; in anon mode it is read with each masked text as written
+ * (`anonPlainText`, ./frameAnonScript.ts). The words come from the document's own `<html>`
  * (`FRAME_COPY_WORD_ATTRIBUTE` in ./bridge.ts, written by
  * ./frameDocument.ts), in the frame's language; the bridge carries no words
  * of its own.
@@ -58,7 +59,7 @@ export const FRAME_COPY_SCRIPT = `  var copying = { text: null, wrote: false };
     var button = event.currentTarget;
     var block = button.parentElement;
     if (!block || !block.matches(COPY_BLOCK)) return;
-    var text = block.innerText;
+    var text = anonPlainText(block);
     copying.text = text;
     copying.wrote = false;
     var done = false;

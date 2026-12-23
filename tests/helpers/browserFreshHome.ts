@@ -115,6 +115,20 @@ function saveDailyLockOff(home: string): void {
   }
 }
 
+/**
+ * Anon mode ships on and draws seeded account names as stand-ins, so each
+ * home saves it off as a journey's launch does (tests/e2e/anonOff.ts); a
+ * seed about it turns it on.
+ */
+function saveAnonModeOff(home: string): void {
+  const db = openDatabase(home);
+  try {
+    new SettingsStore(db).setAnonMode(false);
+  } finally {
+    db.close();
+  }
+}
+
 /** The boot under way; one core boots at a time, as it sets the environment it reads. */
 let booting: Promise<unknown> = Promise.resolve();
 
@@ -186,6 +200,7 @@ async function bootAndRead<T>(
     // page, asks main whether it runs, and its rail room narrows every layout a
     // test measures.
     seedCheatsheetOff(home);
+    saveAnonModeOff(home);
     await seed?.(home);
     const core = await startCore({
       app: {

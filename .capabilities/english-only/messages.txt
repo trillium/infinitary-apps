@@ -111,6 +111,8 @@ clientCopyStepCurrent
 clientCopyStepDone
 clientCopyStepNext
 clientCopyStepSkipped
+commandAnonToggle
+commandAnonToggleWords
 commandCardsBack
 commandCardsBackWords
 commandCardsReadAloud
@@ -455,6 +457,8 @@ secretsAskTemplateIntro
 secretsAskUnreadableHow
 secretsAskUnreadableTitle
 secretsDroppedKept
+settingsAppearanceAnonMode
+settingsAppearanceAnonModeDescription
 settingsAppearanceCardBack
 settingsAppearanceCardBackDescription
 settingsAppearanceChoiceLeavesAtOnce

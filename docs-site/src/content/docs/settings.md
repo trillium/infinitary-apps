@@ -184,6 +184,14 @@ Press **Option+Command+Z** (**Ctrl+Alt+Z** on Linux and Windows), the Zen button
 A window left in Zen mode opens in it again, and on Linux and Windows leaving full screen the system's way leaves Zen mode too.
 Turned off in **Appearance**, the button, the key and the words go, and the window leaves Zen mode.
 
+### Anon mode
+
+**Anon mode** shows account names, sign-in email addresses and people's names as stand-ins, such as **Account 1** and •••, so you can share a screenshot of the window, a card or a panel.
+A Claude account shows by the same number everywhere, an email address no account has shows as •••@•••, and the user name in a folder path shows as •••.
+What you type and send stays as written, and **Copy** on a card copies the real words.
+It is on by default; turn it off in Settings, from command search, or by asking your first mate.
+The iPhone, iPad and Android apps, system notifications and pictures still show names.
+
 ### Fonts
 
 Infinitary has three fonts you can choose:

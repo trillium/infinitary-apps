@@ -865,6 +865,7 @@ export class SettingsStore {
       ...(this.get("zen-mode-offered") === false ? { zenOffered: false } : {}),
       ...(this.get("zen-mode") === true ? { zen: true } : {}),
       ...(this.get("magazine-columns") === false ? { magazineColumns: false } : {}),
+      ...(this.get("anon-mode") === false ? { anonMode: false } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(this.get("tradeoff-chart") === "radar" ? { tradeoffChart: "radar" as const } : {}),
       ...(ambient.success
@@ -911,7 +912,7 @@ export class SettingsStore {
    * `crew-finishes-declared`, the screen steps tag and command
    * `screen-steps`, a sent message opening the conversation
    * `send-opens-conversation` and the line height for Cursorless hats
-   * `hats-line-height`, the card cursor under Cursorless
+   * `hats-line-height`, anon mode `anon-mode`, the card cursor under Cursorless
    * `cursorless-card-cursor`, the window title naming the view
    * `window-title-names-view`, Next tab following the view
    * `next-tab-follows-view`, computers' short names as links in cards
@@ -974,6 +975,7 @@ export class SettingsStore {
       zenOffered,
       zen,
       magazineColumns,
+      anonMode,
       taskKeyNames,
       tradeoffChart,
       usageWrapped,
@@ -1047,6 +1049,7 @@ export class SettingsStore {
     else this.remove("zen-mode");
     if (magazineColumns === false) this.set("magazine-columns", false);
     else this.remove("magazine-columns");
+    this.setAnonMode(anonMode !== false);
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
     if (tradeoffChart === "radar") this.set("tradeoff-chart", "radar");
@@ -1243,6 +1246,16 @@ export class SettingsStore {
 
   setDictation(setting: DictationSettings): void {
     this.set("dictation", setting);
+  }
+
+  /**
+   * The `anon-mode` row alone, saved only while off, which a look writes
+   * through `setAppearance`; a journey's launch saves it off before the app
+   * starts (tests/e2e/anonOff.ts) without writing the rest of the look.
+   */
+  setAnonMode(on: boolean): void {
+    if (on) this.remove("anon-mode");
+    else this.set("anon-mode", false);
   }
 
   /**

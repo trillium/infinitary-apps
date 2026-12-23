@@ -39,6 +39,7 @@ import {
 import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fetch";
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
+import { type AnonSend, FrameAnon } from "../../anon/frameAnon";
 import type { ReadExecutor } from "../reads/executor";
 import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
@@ -133,6 +134,8 @@ export type FrameMountSpec = {
   onDrawn?: (height: number, width: number, held: boolean) => void;
   /** A new document of the mount was born (its bridge posted `ready`). */
   onBorn?: () => void;
+  /** Whether the frame stays unseen while anon mode writes its first answer in the page (`FrameAnon`). */
+  onAnonWaiting?: (waiting: boolean) => void;
   onInteraction?: () => void;
   onLiveChange?: () => void;
   onLink?: (href: string) => void;
@@ -550,6 +553,7 @@ export class FrameController {
   private findSeq = 0;
   private findMarks = 0;
   private readonly hats = new FrameHatsAsk();
+  private readonly anon = new FrameAnon((waiting) => this.spec.onAnonWaiting?.(waiting));
   private finding?: {
     seq: number;
     read?: (text: string | undefined) => void;
@@ -776,6 +780,7 @@ export class FrameController {
         // A page born after the window last read has no hats until the window reads again.
         notifyHatsMoved();
         this.port.post(this.themeMessage());
+        this.anon.born(this.anonSend());
         if (this.spec.state !== undefined) {
           this.port.post({ fm: V, type: "state", state: this.spec.state });
         }
@@ -901,6 +906,12 @@ export class FrameController {
         this.hats.answer(message);
         return;
       }
+      case "anon-text":
+        this.anon.answer(message);
+        return;
+      case "anon-marked":
+        this.anon.marked();
+        return;
       case "hats-moved": {
         if (message.document === this.documentId) notifyHatsMoved();
         return;
@@ -1226,6 +1237,13 @@ export class FrameController {
     return (message) => this.port.post({ fm: V, document, ...message } as HostMessage);
   }
 
+  /** Where this frame's anon messages go, as `hatsSend`'s hat messages do. */
+  private anonSend(): AnonSend | undefined {
+    if (this.disposed || !this.ready || !this.documentId) return undefined;
+    const document = this.documentId;
+    return (message) => this.port.post({ fm: V, document, ...message } as HostMessage);
+  }
+
   /** The lines of words the page shows inside `view`, the part of the frame that shows, spaced by `leading` first (docs/hats.md, "Cards and panels"). */
   hatsRead(
     view: { left: number; top: number; right: number; bottom: number },
@@ -1442,6 +1460,7 @@ export class FrameController {
     for (const resolve of this.collecting.values()) resolve(undefined);
     this.collecting.clear();
     this.hats.clear();
+    this.anon.clear();
     for (const heard of this.hearing.values()) heard();
     this.disarmWatchdog();
     this.dropSubscriptions();
@@ -1525,6 +1544,7 @@ export class FrameController {
     this.ready = false;
     this.dropSubscriptions();
     this.armWatchdog();
+    this.anon.expect();
   }
 
   private retireDocument(): void {

@@ -686,6 +686,10 @@ The appearance it hands a view carries `computerLinks` only for a view whose hel
 
 Offering Zen mode (`docs/renderer.md`, "Zen mode") is the `zen-mode-offered` settings row, written only while it is off, and whether this computer's window is in Zen is the `zen-mode` row, written only while it is on and dropped while the switch is off, so a profile with nothing chosen needs no migration and an older build ignores both rows and shows the usual window.
 The appearance it hands a view carries `zenOffered` and `zen` only for a view whose hello lists the `zen-mode` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+## Anon mode
+
+Drawing account names, addresses and people's names as stand-ins (`docs/anon-mode.md`) is the `anon-mode` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and draws names as written.
+The appearance it hands a view carries `anonMode` only for a view whose hello lists the `anon-mode` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
 ## Task keys
 

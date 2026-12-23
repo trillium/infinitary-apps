@@ -6,7 +6,7 @@ import type { ForgeReadiness } from "../forge";
 import { REQUEST_QUIET_MS } from "../session/requestLimit";
 import { openInMemoryDatabase } from "../storage/db";
 import { InboxStore } from "../storage/inboxStore";
-import type { MergeWait, TaskDelivery as TaskDeliverySeed } from "../storage/taskRecords";
+import type { MergeWait } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import {
@@ -868,7 +868,9 @@ describe("armWatch", () => {
 describe("watches after a spent allowance", () => {
   const IDS = ["t1", "t2", "t3", "t4", "t5", "t6"];
 
-  async function firstReadsAfterReset(delivery: (start: number) => TaskDeliverySeed) {
+  async function firstReadsAfterReset(
+    delivery: (start: number) => Parameters<typeof seedDelivery>[2],
+  ) {
     let now = 1_000_000;
     const start = now;
     const resetAt = start + minutes(20);

@@ -110,10 +110,10 @@ A door removes the folder only while its `key` is still this door's own, so a fi
 
 - **The switch is the first mate's.**
   The command's switch in Settings, Integrations, applies as at the first mate's door: the window follows it from the first mate's integrations list and its push, and refuses every verb while it is off or not yet heard, with no trip to ask.
-- **`window` verbs stay here.**
-  `window run` and `window commands` for this computer, `--on here` or `--on browser` or no `--on`, are answered by this window's own main process (`WindowRuns`), with no trip to the first mate.
-- **Every other verb goes to the first mate.**
-  It rides the window's existing connection as the captain at this computer, over `inf:command:op` (`src/shared/commandRelay.ts`, `src/shared/contract-changes/command-relay.md`), a `views` request the first mate runs through its own command door (`CommandRelay`, `CommandDoor.relay`): `api` and the cards, tasks and `watch` verbs, `mcp-call`, `note` and `--on` another computer or a phone.
+- **Window runs for this computer stay here.**
+  Every `inf:window:run` and `inf:window:commands` request for this computer, `--on here` or `--on browser` or no `--on`, is answered by this window's own main process (`WindowRuns`), with no trip to the first mate: `window run` and `window commands`, and the window run `card open --newest` sends. The door tells them by the request and its screen, never by the verb.
+- **Every other request goes to the first mate.**
+  It rides the window's existing connection as the captain at this computer, over `inf:command:op` (`src/shared/commandRelay.ts`, `src/shared/contract-changes/command-relay.md`), a `views` request the first mate runs through its own command door (`CommandRelay`, `CommandDoor.relay`): `api` and the cards, tasks and `watch` verbs, `card open --newest`'s reads of the cards included, `mcp-call`, `note` and `--on` another computer or a phone.
   The first mate answers a relayed `api` ask only for channels a view may ask, plus the two window ones, and records it as `through: "command"`, so its reach and refusals match the window's.
   A first mate that does not list `command-relay` among its changes is older than the window, which then says so and sends nothing.
 - **The crew is refused.**

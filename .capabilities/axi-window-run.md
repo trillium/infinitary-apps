@@ -14,7 +14,7 @@
 
 A connected program reaches the same two as `window_commands` and `window_run`, under their own ability, `commands` (Run Infinitary's commands on your screens). Pressing a card's button that way also needs the `answer` ability, and the button's consents are checked as `choose` checks them. A program the crew started is refused `window run`, even while Let the crew run it is on (crew-runs-infinitary-axi.md).
 
-On a computer whose window controls another first mate, the window's own door (`<data folder>/local-door`) answers `window run` for this computer from the window itself, with no trip to that first mate, and relays every other verb, `mcp-call` included, to the first mate over the window's connection as the captain at this computer; it refuses the crew's programs always (Let the crew run it is the first mate's door's switch) and obeys the first mate's command switch.
+On a computer whose window controls another first mate, the window's own door (`<data folder>/local-door`) answers every window run for this computer from the window itself, `card open --newest`'s included (card-open-newest.md), with no trip to that first mate, and relays every other request, `mcp-call` and `card open --newest`'s reads of the cards included, to the first mate over the window's connection as the captain at this computer; it refuses the crew's programs always (Let the crew run it is the first mate's door's switch) and obeys the first mate's command switch.
 
 The captain's door keeps a spare command process once a `window` command has answered, so the captain's next command skips a process start.
 

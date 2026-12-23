@@ -185,11 +185,10 @@ describe("infinitary-axi window", () => {
 });
 
 /**
- * `infinitary-axi card open --newest`, the captain's one command to open the
- * card created last ("do we have a command to open the most recently created
- * card on Infinitary? If I were to be doing this from the MacBook, for
- * example?"), and the created time `card list` prints beside each card. The
- * rows are host notes as the core lists them, and the places as it reads them.
+ * `infinitary-axi card open --newest`, one command that opens the card created
+ * last in a screen's window, and the created time `card list` prints beside
+ * each card. The rows are host notes as the core lists them, and the places as
+ * it reads them.
  */
 describe("infinitary-axi card open --newest", () => {
   const BOARD = { at: Date.parse("2026-12-23T09:30:00.000Z"), projects: [], tasks: [] };

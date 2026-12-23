@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { stripVTControlCharacters } from "node:util";
 import { RUNS_DIR, runName } from "../tests/e2e/runEvidence.ts";
 import { MAC_ONLY_TAG } from "../tests/e2e/tags.ts";
-import { heldPlaywright } from "./held-playwright.ts";
+import { heldPnpm } from "./held-pnpm.ts";
 
 /**
  * The run-alone pass (docs/testing.md, "Each test owns its prerequisites"):
@@ -184,7 +184,7 @@ function listLater(files: string[]): AloneTest[] {
   if (files.length === 0) return [];
   const listed = spawnSync(
     // --no-deps: a teardown lane ignores the file filter (tests/e2e/lanes.ts).
-    ...heldPlaywright(["exec", "playwright", "test", "--list", "--no-deps", "--reporter=json", ...files]),
+    ...heldPnpm(["exec", "playwright", "test", "--list", "--no-deps", "--reporter=json", ...files]),
     { cwd: REPO_ROOT, env: childEnv(), encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
   );
   if (listed.status !== 0) {
@@ -256,7 +256,7 @@ function runAlone(test: AloneTest, out: string, tag: string | undefined): Promis
   const args = aloneRunArguments(test, dir, tag);
   const started = Date.now();
   return new Promise((done) => {
-    const child = spawn(...heldPlaywright(args), { cwd: REPO_ROOT, env: childEnv(json) });
+    const child = spawn(...heldPnpm(args), { cwd: REPO_ROOT, env: childEnv(json) });
     let output = "";
     child.stdout.on("data", (chunk) => {
       output += chunk;

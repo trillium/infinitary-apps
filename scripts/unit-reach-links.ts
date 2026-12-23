@@ -144,6 +144,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path) => path === "scripts/unit-reach-split-links.ts",
     readers: [
       "tests/android-lane-paths.test.ts",
+      "tests/held-pnpm.test.ts",
       "tests/reach-own-part.test.ts",
       "tests/release-tailscale-contract.test.ts",
       "tests/release-workflows-alpha-cut.test.ts",

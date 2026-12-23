@@ -1710,7 +1710,7 @@ test("a computer makes a setup token from Settings here by keys, with the code p
       }),
     },
   });
-  await openIntelligence(page);
+  await openIntelligence(page, deviceId);
   const group = page.locator(`[data-device-sign-ins="${deviceId}"]`);
   const add = group.locator("[data-add-token-button]");
   await expect(add).toBeVisible();

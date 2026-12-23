@@ -1,21 +1,21 @@
-# A change whose phone files are all generated starts no iPhone or Android journey
+# Generated phone words that change only their words start no iPhone part; generated Android files start no journey
 
 - Status: kept (checked against the fork's tree at main 1de49129f; upstream main was not read)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none seen in the fork's tree; not checked against upstream main
-- Present in the tree: `scripts/fork-phone-scope.ts` `scripts/affected-phone.ts` (one import and one hook line, and the summary line that names the skipped generated files, around line 1401) `scripts/affected-android.ts` (one import and one hook line) `scripts/android-test-plan.ts` (one line in `ANDROID_LANE_FILES`, an upstream file) `tests/fork-phone-scope.test.ts` `docs/testing.md` ("What a task branch requests", the phone and Android rows, and the sections they point to) `docs/ios.md` (the phone section)
+- Present in the tree: `scripts/fork-phone-scope.ts` `scripts/affected-phone.ts` (one import and one hook line, and the summary line that names the skipped words files, around line 1401) `scripts/affected-android.ts` (one import and one hook line) `scripts/android-test-plan.ts` (one line in `ANDROID_LANE_FILES`, an upstream file) `tests/fork-phone-scope.test.ts` `docs/testing.md` ("What a task branch requests", the phone and Android rows, and the sections they point to) `docs/ios.md` (the phone section)
 
 ## What
 
-A change whose phone files are all generated ones selects no iPhone part and no Android journey part, and its task requests neither `phone.yml` nor `android.yml`. Generated means Android's `res/values*/strings*.xml`, its `*.generated.js`, `*.generated.kt`, `*.generated.json` and `*.generated.tsv`, and iOS's `*.lproj` files and its `*.generated.swift`, `*.generated.json` and `*.generated.js`; `pnpm check` already proves them current. A change that also edits hand-written phone code is chosen by those hand-written files alone. A generator's own script (`scripts/generate-phone-*.ts`) is not generated output and still counts.
+A generated phone words file whose change edits only its words selects no iPhone part, and a change whose phone files are all such words files requests no phone check. Words files are Android's `res/values*/strings*.xml` and its generated files, and iOS's `*.lproj` strings, its generated messages, the card and panel hosts and the generated words JSON. A generated file whose change also edits code, and any other generated iOS file, still selects the iPhone check as before. Android journeys read no generated file: a change whose Android files are all generated requests no Android check. A change that also edits hand-written phone code is chosen by those hand-written files and the generated files that still count. A generator's own script (`scripts/generate-phone-*.ts`) is not generated output and still counts. `pnpm check` already proves the generated files current.
 
 ## Why
 
-The approved plan for FORK-1523, part words-skip-phones, names this rule: a change whose phone files are all generated starts no phone checks. The basis in FORK-1523's report: since December 19, 57 of 81 changes touching `ios/` and 67 of 76 touching `android/` held only generated phone files. Until the nightly iPhone run (FORK-1538) lands, no iPhone or Android journey runs on these changes in the fork, so a generated change that breaks a screen shows only in a manual request or at the phone release.
+The approved plan for FORK-1523, part words-skip-phones, says changes that only add words stop starting phone checks. The captain chose on the review card "Skip words only; card code changes still start the iPhone check". The basis in FORK-1523's report: since December 19, 57 of 81 changes touching `ios/` and 67 of 76 touching `android/` held only generated phone files. Until the nightly iPhone run (FORK-1538) lands, no iPhone or Android journey runs on these changes in the fork, so a generated change that breaks a screen shows only in a manual request or at the phone release.
 
 ## Where it lives
 
-`scripts/fork-phone-scope.ts` holds the rule; `scripts/affected-phone.ts` and `scripts/affected-android.ts` each call it once; `docs/testing.md` states it in its two rows and in the sections they point to, and `docs/ios.md` says it in its phone section.
+`scripts/fork-phone-scope.ts` holds the rule; `scripts/affected-phone.ts` calls it once with `wordsReach` (the iPhone chooser's reader that tells words from code); `scripts/affected-android.ts` calls it once for every generated file. `docs/testing.md` states it in its two rows and in the sections they point to, and `docs/ios.md` says it in its phone section.
 
 ## Checked against upstream
 

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { PHONE_MESSAGES_PATH } from "./generate-messages.ts";
 import { PART_OWNERS, phoneFileOwners } from "./phone-part-owners.ts";
-import { withoutGeneratedPhoneFiles } from "./fork-phone-scope.ts";
+import { withoutWordOnlyPhoneFiles, wordsEntriesOnly } from "./fork-phone-scope.ts";
 import {
   dealPhonePasses, devicePartNames, PHONE_DEVICES, PHONE_JOURNEY, PHONE_PART_TIMES, PHONE_PARTS, type PhoneDealtJob, type PhoneDevice,
   type PhoneJob, type PhonePassTimes, partDevices, partIdentifier, partTimes, PHONE_STORE_TEST, phonePasses, phoneToolEntry,
@@ -1296,8 +1296,6 @@ function main(): void {
       console.error(`Phone last pass ${values.since} could not be read; comparing the whole change with ${base.base}.`);
     }
   }
-  // The fork's phone scope (scripts/fork-phone-scope.ts): generated phone files, proved current by pnpm check, select no part.
-  paths = withoutGeneratedPhoneFiles(paths);
   // The test files the comparison counts, so a narrowed comparison reads no other test file's edits.
   const macTests = PHONE_PARTS.flatMap((part) => "mac" in part && part.mac ? [suiteFile(part)!] : []);
   const testSpec = since ? since.files.filter((path) => path.startsWith(UI_TESTS) || hostedTest(path)) : [UI_TESTS, APP_TESTS, ...macTests];
@@ -1308,6 +1306,14 @@ function main(): void {
     const diff = git(["diff", "-U0", "--no-renames", range, "--", ...files]);
     return since ? sinceDiff(diff, since.passEdit, since.nowEdit) : diff;
   };
+  const readFile = (path: string) => { try { return readFileSync(path, "utf8"); } catch { return undefined; } };
+  // The fork's phone scope (scripts/fork-phone-scope.ts): a generated words file whose change edits only words selects no part.
+  paths = paths && withoutWordOnlyPhoneFiles(paths, (path) => {
+    try {
+      if (!phoneWordsFile(path)) return path.endsWith(".json") && wordsEntriesOnly(changeDiff([path]));
+      return wordsReach(changeDiff([path]), readFile(join(root, path)), new Map(), path) !== undefined;
+    } catch { return false; }
+  });
   let generatedDiff: string | undefined;
   if (paths?.includes(GENERATED_CONTRACT)) {
     try {
@@ -1315,7 +1321,6 @@ function main(): void {
     } catch { /* An unreadable file comparison selects the gate. */ }
   }
   const decision = phoneDecision(paths, generatedDiff, { virtualMac });
-  const readFile = (path: string) => { try { return readFileSync(path, "utf8"); } catch { return undefined; } };
   let placement: Placement[] = [];
   if (decision.run) {
     let testDiff: string | undefined;
@@ -1398,7 +1403,7 @@ function main(): void {
       ...(base.ignored ? [`The requested base ${base.ignored} is behind this branch's merge point with main, so the change is read from ${merged.base}.`, ""] : []),
       ...(onBatch.batch ? [`This branch is built on the batch version ${onBatch.batch}, so the change is read from it; each of the batch's other changes ran its own phone check.`, ""] : []),
       ...(since ? [`Only the change's own edits since its last pass at ${since.commit}${since.batch ? `, read from the batch version ${since.batch} it was built on,` : ""} count; the earlier pass stays the proof for every other part. Edited since: ${since.files.join(", ") || "nothing"}.`, ""] : []),
-      ...(decision.run ? decision.reasons.map((reason) => `- ${reason}`) : ["No hand-written phone input changed; the generated phone files in the change select nothing (scripts/fork-phone-scope.ts)."]),
+      ...(decision.run ? decision.reasons.map((reason) => `- ${reason}`) : ["No phone input the gate uses changed: generated words files whose change edits only words select nothing (scripts/fork-phone-scope.ts)."]),
       "", `Ordinary coverage: ${kept.join(" ") || "none"}; complete live selection: ${repeats.full}.`,
       `On the iPhone only: ${iphoneOnly.join(" ") || "none"}.`,
       ...(explicit || !kept.length ? [] : [screens.length

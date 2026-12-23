@@ -87,7 +87,8 @@ abstract class RecordPinJourney : TalkJourney() {
     private fun requirePin(pinned: Boolean, key: String, moment: String) {
         val words = "${if (pinned) "Unpin" else "Pin"} $key"
         requireSoon("$moment the pin never read \"$words\"") {
-            device.findObject(PIN)?.let { it.contentDescription == words && it.isSelected == pinned } == true
+            // Compose tells Android a tab is selected but any other selected control, this button too, is checked.
+            device.findObject(PIN)?.let { it.contentDescription == words && (it.isSelected || it.isChecked) == pinned } == true
         }
     }
 

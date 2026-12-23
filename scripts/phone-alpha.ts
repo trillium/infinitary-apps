@@ -44,7 +44,7 @@ const APP_ID = "com.trillium.infinitary";
 const LABEL = "com.trillium.infinitary.phone-alpha";
 /** launchd gives a job no shell profile; Homebrew holds Node and Go, Xcode's tools are the system's. */
 const AGENT_PATH = "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin";
-/** The Mac's Infinitary app folder, whose .switch holds what the fork's release step reads (docs/rebuild.md). */
+/** The Mac's Infinitary app folder, whose .switch says what the fork's own scripts put in use (docs/rebuild.md). */
 const APP_FOLDER = join(homedir(), "Library/Application Support/infinitary/work/app");
 const LIBTAILSCALE_SCRIPT = "scripts/build-phone-tailscale.sh";
 const BUNDLE_CHECK_SCRIPT = "scripts/phone-bundle-loads.ts";
@@ -317,14 +317,14 @@ class Rebuild {
     const at = new Date();
     this.save({ waiting: undefined, installed: { ...waiting, at: at.toISOString() } });
     say(`Build ${waiting.build} from ${short(waiting.commit)} is on the phone.`);
-    this.tellReleases(waiting, at);
+    this.recordInstall(waiting, at);
   }
 
   /**
-   * Names the alpha on the phone for the notes of the fork's next release (scripts/fork-publish-release.mjs). They are
-   * public and print each value as it stands here, so the install is a day, not a moment; state.json has the moment.
+   * Records which alpha is on the phone. The record is meant to be quoted in public release notes, so it says the day
+   * of the install and not the moment, which state.json has.
    */
-  private tellReleases({ commit, build }: { commit: string; build: string }, at: Date): void {
+  private recordInstall({ commit, build }: { commit: string; build: string }, at: Date): void {
     if (!existsSync(APP_FOLDER)) return;
     mkdirSync(join(APP_FOLDER, ".switch"), { recursive: true });
     writeRecord(join(APP_FOLDER, ".switch/phone-install.json"), {

@@ -18,7 +18,7 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 // changes the phone app is built from main and put on the phone; merges share a build, at most one an hour; nothing
 // app-facing builds nothing; only one build runs at a time; a phone out of reach gets its build later. Their second
 // ask, the same month: the name under the icon says the month, day, hour and minute of the build.
-// And the fork's release notes name the alpha on the phone (docs/rebuild.md, "A fork build's release").
+// And from the owner's plan for the fork's releases, the same month: a record says which alpha is on the phone.
 // It runs here on a real scratch repository, with stand-ins for Xcode and for a phone that keeps what it is given.
 
 vi.setConfig({ testTimeout: 60_000 });
@@ -133,8 +133,8 @@ function world() {
     /** The name under the icon on the phone. */
     name: () => lines("name")[0],
     kept: () => readdirSync(at("job/builds")).sort(),
-    /** What the fork's release step reads about the alpha on the phone. */
-    forReleases: () => {
+    /** The record of the alpha on the phone. */
+    installRecord: () => {
       const file = at(`${appFolder}/.switch/phone-install.json`);
       return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as unknown) : undefined;
     },
@@ -229,26 +229,26 @@ describe("the alpha's rebuild after a merge", () => {
     expect(run("install", "20261201.0900").status).toBe(1);
   });
 
-  it("tells the fork's releases which alpha is on the phone, once it is there", () => {
-    const { run, built, phone, set, keptBefore, forReleases } = world();
+  it("records which alpha is on the phone, once it is there", () => {
+    const { run, built, phone, set, keptBefore, installRecord } = world();
     const today = () => new Date().toLocaleDateString("en-CA");
     const before = today();
     const older = "9a6e2c4b7d1f08355e6b1c9d2a7f4e80b3c5d6f1";
     keptBefore("20261203.0900", older);
     set("away", true);
     run("tick");
-    expect(forReleases()).toBeUndefined();
+    expect(installRecord()).toBeUndefined();
 
     set("away", false);
     run("tick");
-    expect(forReleases()).toEqual({
+    expect(installRecord()).toEqual({
       version: `0.8.20+${phone()}`,
       commit: built()[0],
       installedAt: expect.toSatisfy((day: string) => [before, today()].includes(day)),
     });
 
     run("install", "20261203.0900");
-    expect(forReleases()).toMatchObject({ version: "0.8.19+20261203.0900", commit: older });
+    expect(installRecord()).toMatchObject({ version: "0.8.19+20261203.0900", commit: older });
   });
 
   it("leaves a running build alone, even when asked to build now", async () => {

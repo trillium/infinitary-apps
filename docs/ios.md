@@ -1377,6 +1377,8 @@ A build counts as installed only when the phone's own list of apps shows its bui
 The name under its icon is that date and time without the year (`12/22 19:20`), so the Home Screen says when the build on the phone was made.
 It replaces "Infinitary α" everywhere iOS names the app, the App Shortcuts' phrases for Siri included, and changes only with an install.
 An install closes the alpha if it is open.
+After each install, a kept build put back included, the job writes `.switch/phone-install.json` in the Mac's Infinitary app folder: the alpha's `version` (`0.8.20+20261222.1920`), the `commit` it was built from and the day it was installed (`installedAt`).
+The notes of the fork's next release name that alpha, word for word and in public; a Mac with no Infinitary app folder gets no record.
 The job builds the alpha without the place it shares with the stable build ("One shared place for the stable and the alpha"): that needs an App Group in the provisioning profile, which takes an Apple account signed in to Xcode or an App Store Connect key, and that Mac has neither, so this alpha keeps a key and computers of its own.
 It also links the app with a 4 MB main-thread stack: the Release app runs out of the default 1 MB while it draws its first screen on a real iPhone, and closes.
 The signing certificate and the profile each last a year; once either ends, builds fail until one of those two renews them.

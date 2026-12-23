@@ -44,6 +44,8 @@ const APP_ID = "com.trillium.infinitary";
 const LABEL = "com.trillium.infinitary.phone-alpha";
 /** launchd gives a job no shell profile; Homebrew holds Node and Go, Xcode's tools are the system's. */
 const AGENT_PATH = "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin";
+/** The Mac's Infinitary app folder, whose .switch holds what the fork's release step reads (docs/rebuild.md). */
+const APP_FOLDER = join(homedir(), "Library/Application Support/infinitary/work/app");
 const LIBTAILSCALE_SCRIPT = "scripts/build-phone-tailscale.sh";
 const BUNDLE_CHECK_SCRIPT = "scripts/phone-bundle-loads.ts";
 
@@ -82,6 +84,8 @@ type State = {
 
 const short = (commit: string) => commit.slice(0, 9);
 const clock = (at: number) => new Date(at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+const two = (value: number) => String(value).padStart(2, "0");
+const day = (at: Date) => `${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())}`;
 const say = (words: string) => console.log(`${new Date().toISOString()} ${words}`);
 
 /** Whether to build now, from the phone-app merges no build carries yet, newest first. */
@@ -100,6 +104,15 @@ export function decide(
   if (now < settled) return { build: false, why: `${waiting} until ${clock(settled)} for merges to settle.` };
   return { build: true, why: `${waiting} for a build.` };
 }
+
+/** Replaces the file in one step, so a reader never finds half of it. */
+function writeRecord(file: string, record: object): void {
+  writeFileSync(`${file}.new`, `${JSON.stringify(record, null, 2)}\n`);
+  renameSync(`${file}.new`, file);
+}
+
+/** One value of a built app's Info.plist. */
+const info = (app: string, key: string) => run("plutil", ["-extract", key, "raw", "-o", "-", join(app, "Info.plist")]).trim();
 
 /** Runs a program to its end and answers what it printed. `log` sends its output to a file instead. */
 function run(program: string, args: readonly string[], { cwd, log, limit = 5 * MINUTE }: { cwd?: string; log?: string; limit?: number } = {}): string {
@@ -139,8 +152,7 @@ class Rebuild {
 
   private save(change: Partial<State>): void {
     this.state = { ...this.state, ...change };
-    writeFileSync(`${this.stateFile}.new`, `${JSON.stringify(this.state, null, 2)}\n`);
-    renameSync(`${this.stateFile}.new`, this.stateFile);
+    writeRecord(this.stateFile, this.state);
   }
 
   private git(...args: string[]): string {
@@ -185,13 +197,12 @@ class Rebuild {
 
   private build(head: string, newest: string): void {
     const at = new Date();
-    const two = (value: number) => String(value).padStart(2, "0");
-    const build = `${at.getFullYear()}${two(at.getMonth() + 1)}${two(at.getDate())}.${two(at.getHours())}${two(at.getMinutes())}`;
+    const build = `${day(at).replaceAll("-", "")}.${two(at.getHours())}${two(at.getMinutes())}`;
     // Saved before the work, so a build that dies with the job still counts toward the hour.
     this.save({ lastStart: at.toISOString() });
     say(`Building ${build} from ${short(head)}.`);
     try {
-      this.keep(this.xcodebuild(build), build);
+      this.keep(this.xcodebuild(build), build, head);
     } catch (error) {
       const why = (error as Error).message;
       const before = this.state.failed;
@@ -230,8 +241,7 @@ class Rebuild {
       "SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) INFINITARY_LIBTAILSCALE",
     ], { cwd: this.source, log, limit: BUILD_LIMIT_MS });
     const app = join(derived, "Build/Products/Release-iphoneos/Infinitary.app");
-    const info = (key: string) => run("plutil", ["-extract", key, "raw", "-o", "-", join(app, "Info.plist")]).trim();
-    const made = `${info("CFBundleIdentifier")} ${info("CFBundleVersion")}`;
+    const made = `${info(app, "CFBundleIdentifier")} ${info(app, "CFBundleVersion")}`;
     if (made !== `${APP_ID} ${build}`) throw new Error(`Xcode made ${made}, not ${APP_ID} ${build}.`);
     run("codesign", ["--verify", "--deep", "--strict", app]);
     run("node", [BUNDLE_CHECK_SCRIPT, app], { cwd: this.source });
@@ -260,9 +270,15 @@ class Rebuild {
     return join(this.root, "builds", build, "Infinitary.app");
   }
 
+  /** The file beside a kept app that says which commit it was built from. */
+  private commitFile(build: string): string {
+    return join(this.root, "builds", build, "commit");
+  }
+
   /** Copies the app out of Xcode's folder, which the next build changes, and drops all but the newest three. */
-  private keep(app: string, build: string): void {
+  private keep(app: string, build: string, commit: string): void {
     mkdirSync(join(this.root, "builds", build), { recursive: true });
+    writeFileSync(this.commitFile(build), commit);
     run("cp", ["-R", app, this.app(build)]);
     for (const old of this.builds().slice(KEPT_BUILDS)) rmSync(join(this.root, "builds", old), { recursive: true, force: true });
   }
@@ -298,13 +314,27 @@ class Rebuild {
       throw new Error(`Installed ${waiting.build}, but the phone could not be read after. ${(error as Error).message}`);
     }
     if (found !== waiting.build) throw new Error(`Installed ${waiting.build}, but the phone lists ${found ?? "no alpha"}.`);
-    this.save({ waiting: undefined, installed: { ...waiting, at: new Date().toISOString() } });
+    const at = new Date();
+    this.save({ waiting: undefined, installed: { ...waiting, at: at.toISOString() } });
     say(`Build ${waiting.build} from ${short(waiting.commit)} is on the phone.`);
+    this.tellReleases(waiting, at);
+  }
+
+  /**
+   * Names the alpha on the phone for the notes of the fork's next release (scripts/fork-publish-release.mjs). They are
+   * public and print each value as it stands here, so the install is a day, not a moment; state.json has the moment.
+   */
+  private tellReleases({ commit, build }: { commit: string; build: string }, at: Date): void {
+    if (!existsSync(APP_FOLDER)) return;
+    mkdirSync(join(APP_FOLDER, ".switch"), { recursive: true });
+    writeRecord(join(APP_FOLDER, ".switch/phone-install.json"), {
+      version: `${info(this.app(build), "CFBundleShortVersionString")}+${build}`, commit, installedAt: day(at),
+    });
   }
 
   putBack(build: string): void {
     if (!this.builds().includes(build)) throw new Error(`No kept build ${build}. Kept: ${this.builds().join(", ") || "none"}.`);
-    this.save({ waiting: { commit: "kept", build } });
+    this.save({ waiting: { commit: readFileSync(this.commitFile(build), "utf8"), build } });
     this.install();
   }
 }

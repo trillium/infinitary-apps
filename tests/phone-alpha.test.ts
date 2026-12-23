@@ -18,6 +18,7 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 // changes the phone app is built from main and put on the phone; merges share a build, at most one an hour; nothing
 // app-facing builds nothing; only one build runs at a time; a phone out of reach gets its build later. Their second
 // ask, the same month: the name under the icon says the month, day, hour and minute of the build.
+// And the fork's release notes name the alpha on the phone (docs/rebuild.md, "A fork build's release").
 // It runs here on a real scratch repository, with stand-ins for Xcode and for a phone that keeps what it is given.
 
 vi.setConfig({ testTimeout: 60_000 });
@@ -41,7 +42,7 @@ while [ -e "$WORLD/slow" ]; do sleep 0.05; done
 [ -e "$WORLD/broken" ] && { echo "Chat.swift:12:3: error: cannot find 'x' in scope"; exit 65; }
 app="$derived/Build/Products/Release-iphoneos/Infinitary.app"
 mkdir -p "$app"
-printf 'CFBundleIdentifier com.trillium.infinitary\\nCFBundleVersion %s\\nCFBundleDisplayName %s\\n' "$build" "$name" > "$app/Info.plist"`;
+printf 'CFBundleIdentifier com.trillium.infinitary\\nCFBundleShortVersionString 0.8.20\\nCFBundleVersion %s\\nCFBundleDisplayName %s\\n' "$build" "$name" > "$app/Info.plist"`;
 
 /** devicectl on a paired phone: it answers in the shapes devicectl wrote for a real one, or fails while it is away. */
 const XCRUN = `
@@ -101,8 +102,16 @@ function world() {
   merge("ios/Infinitary/Infinitary/Chat.swift");
   write(at("job/config.json"), JSON.stringify({ device: "a-phone", repo: `file://${at("main")}` }));
 
+  const appFolder = "home/Library/Application Support/infinitary/work/app";
+  mkdirSync(at(appFolder), { recursive: true });
+
   const command = ["--root", at("job")];
-  const env = { ...process.env, WORLD: root, PATH: `${at("bin")}:${process.env.PATH}` };
+  const env = {
+    ...process.env,
+    WORLD: root,
+    HOME: at("home"),
+    PATH: `${at("bin")}:${process.env.PATH}`,
+  };
   const lines = (name: string) =>
     existsSync(at(name)) ? readFileSync(at(name), "utf8").trim().split("\n") : [];
   return {
@@ -124,11 +133,21 @@ function world() {
     /** The name under the icon on the phone. */
     name: () => lines("name")[0],
     kept: () => readdirSync(at("job/builds")).sort(),
+    /** What the fork's release step reads about the alpha on the phone. */
+    forReleases: () => {
+      const file = at(`${appFolder}/.switch/phone-install.json`);
+      return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as unknown) : undefined;
+    },
     set: (name: "away" | "broken" | "slow" | "refuses", on: boolean) =>
       on ? writeFileSync(at(name), "") : rmSync(at(name)),
     /** A build an earlier run made and kept. */
-    keptBefore: (build: string) =>
-      write(at(`job/builds/${build}/Infinitary.app/Info.plist`), `CFBundleVersion ${build}\n`),
+    keptBefore: (build: string, commit = "0".repeat(40)) => {
+      write(at(`job/builds/${build}/commit`), commit);
+      write(
+        at(`job/builds/${build}/Infinitary.app/Info.plist`),
+        `CFBundleShortVersionString 0.8.19\nCFBundleVersion ${build}\n`,
+      );
+    },
     /** Moves the last build's start back in time instead of waiting. */
     anHourPasses: () => {
       const file = at("job/state.json");
@@ -208,6 +227,28 @@ describe("the alpha's rebuild after a merge", () => {
     expect(run("install", "20261203.0900").status).toBe(0);
     expect(phone()).toBe("20261203.0900");
     expect(run("install", "20261201.0900").status).toBe(1);
+  });
+
+  it("tells the fork's releases which alpha is on the phone, once it is there", () => {
+    const { run, built, phone, set, keptBefore, forReleases } = world();
+    const today = () => new Date().toLocaleDateString("en-CA");
+    const before = today();
+    const older = "9a6e2c4b7d1f08355e6b1c9d2a7f4e80b3c5d6f1";
+    keptBefore("20261203.0900", older);
+    set("away", true);
+    run("tick");
+    expect(forReleases()).toBeUndefined();
+
+    set("away", false);
+    run("tick");
+    expect(forReleases()).toEqual({
+      version: `0.8.20+${phone()}`,
+      commit: built()[0],
+      installedAt: expect.toSatisfy((day: string) => [before, today()].includes(day)),
+    });
+
+    run("install", "20261203.0900");
+    expect(forReleases()).toMatchObject({ version: "0.8.19+20261203.0900", commit: older });
   });
 
   it("leaves a running build alone, even when asked to build now", async () => {

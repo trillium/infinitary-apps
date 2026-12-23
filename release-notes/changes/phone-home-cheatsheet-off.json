@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "phone-home-cheatsheet-off",
-      "reason": "The phone check's test home saves the Cursorless cheatsheet panel switch off, so the iPhone panels part counts only the panels its steps open; it changes only a test helper."
+      "reason": "The phone check's test home saves the Cursorless cheatsheet panel switch off, so the iPhone and iPad panels and project-filter parts count only the panels their steps open; it changes only a test helper."
     }
   ]
 }

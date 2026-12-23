@@ -99,14 +99,30 @@ function bundle(dir: string, commit: string, phone?: object) {
 function run(env: ReturnType<typeof scratch>, app: string, record: string) {
   return spawnSync(
     "node",
-    [SCRIPT, app, "--repo", env.repo, "--remote", "origin", "--fork", "o/r", "--forge", env.forge, "--phone-record", record],
+    [
+      SCRIPT,
+      app,
+      "--repo",
+      env.repo,
+      "--remote",
+      "origin",
+      "--fork",
+      "o/r",
+      "--forge",
+      env.forge,
+      "--phone-record",
+      record,
+    ],
     { encoding: "utf8", env: { ...process.env, STAND_IN_DIR: env.dir } },
   );
 }
 
 const posts = (dir: string) =>
   existsSync(join(dir, "posts.log"))
-    ? readFileSync(join(dir, "posts.log"), "utf8").trim().split("\n").map((l) => JSON.parse(l))
+    ? readFileSync(join(dir, "posts.log"), "utf8")
+        .trim()
+        .split("\n")
+        .map((l) => JSON.parse(l))
     : [];
 
 describe("publishing a fork build's release", () => {

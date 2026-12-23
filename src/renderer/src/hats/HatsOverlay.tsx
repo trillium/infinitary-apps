@@ -33,21 +33,6 @@ import "./hats.css";
 /** How soon after the page changes the hats are measured again, so typing and scrolling stay smooth. */
 const RESCAN_MS = 120;
 
-/** Whether a mutation is the overlay's own, or the scanner's measuring copy of a text box. */
-function isOwn(record: MutationRecord): boolean {
-  const own = (node: Node) =>
-    node instanceof Element &&
-    (node.hasAttribute("data-hats-overlay") || node.hasAttribute("data-hats-mirror"));
-  const inside = (node: Node) =>
-    (node instanceof Element ? node : node.parentElement)?.closest(
-      "[data-hats-overlay], [data-hats-mirror]",
-    ) != null;
-  return (
-    inside(record.target) ||
-    (record.target === document.body && [...record.addedNodes, ...record.removedNodes].every(own))
-  );
-}
-
 /**
  * The one overlay that draws every hat (docs/hats.md). It exists only while
  * Cursorless is on and hats show, scans the window's words on change, and

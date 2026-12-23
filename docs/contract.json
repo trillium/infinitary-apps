@@ -28534,6 +28534,21 @@
                               }
                             }
                           },
+                          "loginIds": {
+                            "type": "object",
+                            "properties": {
+                              "account": {
+                                "type": "string"
+                              },
+                              "organization": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "account",
+                              "organization"
+                            ]
+                          },
                           "gateway": {
                             "type": "string",
                             "enum": [
@@ -58312,6 +58327,21 @@
                 }
               }
             },
+            "loginIds": {
+              "type": "object",
+              "properties": {
+                "account": {
+                  "type": "string"
+                },
+                "organization": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "account",
+                "organization"
+              ]
+            },
             "gateway": {
               "type": "string",
               "enum": [
@@ -58740,6 +58770,21 @@
                   }
                 }
               },
+              "loginIds": {
+                "type": "object",
+                "properties": {
+                  "account": {
+                    "type": "string"
+                  },
+                  "organization": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "account",
+                  "organization"
+                ]
+              },
               "gateway": {
                 "type": "string",
                 "enum": [
@@ -59159,6 +59204,21 @@
                     "type": "boolean"
                   }
                 }
+              },
+              "loginIds": {
+                "type": "object",
+                "properties": {
+                  "account": {
+                    "type": "string"
+                  },
+                  "organization": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "account",
+                  "organization"
+                ]
               },
               "gateway": {
                 "type": "string",
@@ -187945,6 +188005,21 @@
                         }
                       }
                     },
+                    "loginIds": {
+                      "type": "object",
+                      "properties": {
+                        "account": {
+                          "type": "string"
+                        },
+                        "organization": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "account",
+                        "organization"
+                      ]
+                    },
                     "gateway": {
                       "type": "string",
                       "enum": [
@@ -210433,6 +210508,21 @@
                               }
                             }
                           },
+                          "loginIds": {
+                            "type": "object",
+                            "properties": {
+                              "account": {
+                                "type": "string"
+                              },
+                              "organization": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "account",
+                              "organization"
+                            ]
+                          },
                           "gateway": {
                             "type": "string",
                             "enum": [
@@ -213446,6 +213536,21 @@
                                 "type": "boolean"
                               }
                             }
+                          },
+                          "loginIds": {
+                            "type": "object",
+                            "properties": {
+                              "account": {
+                                "type": "string"
+                              },
+                              "organization": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "account",
+                              "organization"
+                            ]
                           },
                           "gateway": {
                             "type": "string",
@@ -219530,6 +219635,21 @@
                         "type": "boolean"
                       }
                     }
+                  },
+                  "loginIds": {
+                    "type": "object",
+                    "properties": {
+                      "account": {
+                        "type": "string"
+                      },
+                      "organization": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "account",
+                      "organization"
+                    ]
                   },
                   "gateway": {
                     "type": "string",

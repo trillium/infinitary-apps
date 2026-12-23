@@ -7,7 +7,7 @@
 
 ## What
 
-When a reading of a Claude login shows room again, every account of that login still held for its spent limit is let go before the reset the refusal named, on the home and on each computer that runs work, and the tasks it stopped go on by themselves. A switch in Settings, Intelligence (Restart work when a limit resets early) turns it off; it ships on.
+When a reading of a Claude login shows room again, every account of that login still held for its spent limit is let go before the reset the refusal named, on the home and on each computer that runs work, and the tasks it stopped go on by themselves. Two accounts are one login by the ids their rows carry (`AccountView.loginIds`), else by email. A switch in Settings, Intelligence (Restart work when a limit resets early) turns it off; it ships on.
 
 ## Why
 
@@ -17,7 +17,9 @@ A setup-token account's only readings are its own turns. Held for its limit it r
 
 src/core/quota/earlyReset.ts (the rule), called at each new reading in src/core/accounts/homeAccountUpkeep.ts.
 
-Ending the hold: src/core/pi/accountVault.ts (`endSpentHold`), src/core/quota/homeQuota.ts, src/core/helper/accounts.ts, src/core/helper/signIns.ts, src/core/devices/deviceSignIns.ts, src/core/computers (`limit-reset`, `AccountNow.spentHold`), src/shared/signIns.ts (`inf:sign-ins:limit-reset`).
+Ending the hold: src/core/pi/accountVault.ts (`endSpentHold`), src/core/quota/homeQuota.ts, src/core/helper/accounts.ts, src/core/helper/signIns.ts, src/core/devices/deviceSignIns.ts, src/core/computers (`limit-reset`, `AccountNow.spentHold`, `AccountNow.loginIds`), src/shared/signIns.ts (`inf:sign-ins:limit-reset`).
+
+The login's ids on an account row: src/core/claude/tokenLogin.ts (`loginIdsOf`), src/core/claude/claudeAuth.ts, src/core/accounts (`identity.loginIds`), src/core/pi/setupTokenAccounts.ts (`rowFacts`), src/core/pi/accountVault.ts (`loginIdsSync`), src/shared/accounts.ts.
 
 The switch: src/renderer/src/settings/EarlyResetRow.tsx, src/shared/earlyResetActions.ts, src/core/storage/settingsStore.ts (key `early-reset`) and the settings channel files beside the other switches.
 

@@ -168,6 +168,7 @@ function nowHere(options: HomeComputerOptions): SignInsNow {
       const tokenLogin = claude
         ? vault.setupTokens.rowFacts(account.id).tokenLogin?.login
         : undefined;
+      const loginIds = claude ? vault.loginIdsSync(account.id) : undefined;
       return {
         id: account.id,
         providerId: account.providerId,
@@ -188,6 +189,7 @@ function nowHere(options: HomeComputerOptions): SignInsNow {
         ...(organization ? { organization } : {}),
         ...(identity ? { identity } : {}),
         ...(tokenLogin ? { tokenLogin } : {}),
+        ...(loginIds ? { loginIds } : {}),
       };
     }),
     allowance: options.homeQuota.quota.latest() ?? null,

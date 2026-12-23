@@ -7448,7 +7448,7 @@
     <string name="settingsDevicesWorkRemovalUnfinished">Работа пока не может начаться: прежнее удаление на компьютере %1$s ещё не завершено.</string>
     <string name="settingsDevicesWorkStarting">Работа на компьютере %1$s запускается.</string>
     <string name="settingsDevicesWorksOnce">действует один раз · осталось %1$s</string>
-    <string name="settingsEarlyResetDescription">When Infinitary reads that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, the work waits for that time.</string>
+    <string name="settingsEarlyResetDescription">When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account\'s own reading can restart its work before that time.</string>
     <string name="settingsEarlyResetTitle">Restart work when a limit resets early</string>
     <string name="settingsFirstMatesLabel">Ваши старпомы</string>
     <string name="settingsFirstMatesListedAsWork">Старпом на компьютере %1$s числит этот компьютер среди тех, что выполняют работу; здесь ничего не выполняется</string>

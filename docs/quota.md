@@ -351,7 +351,7 @@ The fact lives on the account's registry row (`cutOff`, additive: a row an older
   Only a `rejected` reading's reset is trusted (rows from before migration 51 held seconds).
   The vault still records `no_headroom` with its reset for the lane and seat phases, and holds none with no reset named, since nothing could clear it.
   When the captain's Try again ends the hold, the home's quota wiring ends the account's `rejected` readings with it (`AccountVault.onCutOffChange` in `src/core/quota/homeQuota.ts`, only while the account goes by its answers), so the seat, the crew lanes and the meter never read two answers.
-  Every other way a hold ends keeps its own way with the readings: a reset ends each at its own reset, a reading with more left ends them, credits serve past them, and another login forgets them.
+  Every other way a hold ends keeps its own way with the readings: a reset ends each at its own reset, a reading with more left ends them, credits serve past them, another login forgets them, and so does an early reset read from another account of the login ("A limit that resets early", below).
 - **A hold on one model.**
   A cut-off that names a model while the sensor's latest reading shows room in the plan's account-wide windows (`roomOf`, `spentAllowanceHold`; a model's own weekly does not count) holds only that model on the account (`AccountVault.modelHolds`, kept on the registry row as `modelHolds`, additive), never the account: the account's other models, and the crewmates on them, serve on, and the plan's window is not laid at 0% for it.
   Crewmates on the held model wait without turns and go on when it ends, as on a held account (`docs/inbox.md`, "A lane on a withheld account"); a computer that runs work reports its own holds on its account rows (`AccountView.modelHolds`), so a crewmate there on the held model waits the same way (`docs/helper.md`, "Its own sign-ins").
@@ -407,9 +407,13 @@ Another account of the same login, on this computer or any other, is still read,
   A spent allowance (`no_headroom`) standing on a Claude account of any computer (`AccountNow.spentHold`).
   A refusal, a lost sign-in and a hold on one model stay as they are.
 - **Which reading ends it.**
-  One of the same login: the same email, or the same setup-token file while the login is not read yet, and never two organizations that both name themselves and differ.
-  It was measured at least ten minutes after the stop, is not stale, belongs to an account that is not held itself (a held one's row says 0% until its named reset), shows every window that was spent, and has more than 10% left in each window it shows (`CREW_NEAR_FLOOR_PERCENT`).
-  The spent windows are those whose reset the hold's own row names, or the session and the week when it names none.
+  One of the same login (`sameLogin`, `src/core/claude/tokenLogin.ts`): the same account and organization ids, which each row carries once they are read (`AccountView.loginIds`), so a setup token whose email is not known matches too.
+  Where either row has no ids, the same email, and never two organizations that both name themselves and differ; where neither is known, the same setup-token file.
+  It was measured at least ten minutes after the stop, is not stale and belongs to an account that is not held itself (a held one's row says 0% until its named reset).
+  It shows every window that was spent, with more than 10% left (`CREW_NEAR_FLOOR_PERCENT`) in each of them and in every window that bounds the whole plan.
+  A model's own weekly limit counts only when it was the one spent, whether the refusal and the reading name it by its family (`seven_day_opus`) or its id (`model:<id>`).
+  A refusal by a newer model's weekly names no model (`seven_day_overage_included`, as Fable's does), so every model's weekly in the reading then has to have room.
+  The spent windows are those the hold's own row shows spent until the hold's reset, or the session and the week when it shows none.
   A row made of an account's own turns has no measured time, so it never counts.
 - **What happens.**
   The home ends the hold through the computer port: `limit-reset`, on a computer that runs work the order `inf:sign-ins:limit-reset`, sent only while it is in reach and lists the `early-limit-reset` contract change.
@@ -418,11 +422,13 @@ Another account of the same login, on this computer or any other, is still read,
   The lanes then go on as after any ended hold (`docs/inbox.md`, "A lane on a withheld account"): one `provider-back` wake and one turn for each task that waited, while a task put back in the backlog stays there.
   An order that fails is logged and tried again at the next reading.
 - **Refused again.**
-  When the account is refused again for the same reset, the reading was wrong about it, so the rule leaves that hold until the login has read spent and then shows room again.
+  When the account is refused again for the same reset, a reading was wrong about it, so the rule believes room only from an account that has itself read that limit spent since, at a later reading of its own.
+  Two accounts that disagree, such as two organizations behind one email, therefore cannot end that second hold between them.
   This memory lasts while the app runs.
 - **The switch.**
   Settings → Intelligence, Restart work when a limit resets early (settings key `early-reset`), on unless the person turns it off, and the first mate's `app_change` line `early-reset`.
-  Off, a held account waits for the reset its provider named.
+  It covers only a reset learned from another account.
+  Off, a held account waits for the reset its provider named, unless its own reading shows more left first (`AccountVault.noteReading`), which no switch covers.
 
 `src/core/quota/earlyReset.test.ts` holds the rule, `earlyReset.home.test.ts` the home's own store and row, `placedCutOff.test.ts` (its cases in `tests/helpers/earlyResetCases.ts`) the stopped tasks on another computer, and `tests/e2e/early-limit-reset.spec.ts` the built app and its switch.
 

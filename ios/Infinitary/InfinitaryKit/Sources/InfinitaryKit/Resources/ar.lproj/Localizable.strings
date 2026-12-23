@@ -6081,7 +6081,7 @@
 "settingsDevicesWorkRemovalUnfinished" = "لا يمكن أن يبدأ عمله بعد: لم تنتهِ إزالة سابقة على %1$@.";
 "settingsDevicesWorkStarting" = "عمله على %1$@ يبدأ الآن.";
 "settingsDevicesWorksOnce" = "يعمل مرة واحدة · متبقٍّ %1$@";
-"settingsEarlyResetDescription" = "When Infinitary reads that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, the work waits for that time.";
+"settingsEarlyResetDescription" = "When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.";
 "settingsEarlyResetTitle" = "Restart work when a limit resets early";
 "settingsFirstMatesLabel" = "نواب القبطان لديك";
 "settingsFirstMatesListedAsWork" = "يُدرج %1$@ هذا الكمبيوتر كجهاز يشغّل العمل، لكن لا عمل يعمل هنا";

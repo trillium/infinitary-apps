@@ -6770,7 +6770,7 @@
     <string name="settingsDevicesWorkRemovalUnfinished">아직 작업을 시작할 수 없어요. %1$s에서 이전 제거가 끝나지 않았어요.</string>
     <string name="settingsDevicesWorkStarting">%1$s의 작업을 시작하고 있어요.</string>
     <string name="settingsDevicesWorksOnce">한 번만 사용 가능 · %1$s 남음</string>
-    <string name="settingsEarlyResetDescription">When Infinitary reads that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, the work waits for that time.</string>
+    <string name="settingsEarlyResetDescription">When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account\'s own reading can restart its work before that time.</string>
     <string name="settingsEarlyResetTitle">Restart work when a limit resets early</string>
     <string name="settingsFirstMatesLabel">내 일등항해사</string>
     <string name="settingsFirstMatesListedAsWork">%1$s은(는) 이 컴퓨터를 작업을 실행하는 컴퓨터로 표시하지만, 여기서는 아무 작업도 실행되지 않아요</string>

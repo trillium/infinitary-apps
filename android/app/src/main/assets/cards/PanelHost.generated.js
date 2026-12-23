@@ -178627,11 +178627,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsEarlyResetDescription() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Ŵĥéñ Îñƒîñîţáŕý ŕéáðš ţĥáţ á ļîɱîţ ĥáš ŕéšéţ ƀéƒöŕé ţĥé ţîɱé îţš þŕöṽîðéŕ ĝáṽé, ţĥé ŵöŕķ ţĥáţ ļîɱîţ šţöþþéð ĝöéš öñ ƀý îţšéļƒ. Öƒƒ, ţĥé ŵöŕķ ŵáîţš ƒöŕ ţĥáţ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéñ áñöţĥéŕ áççöûñţ öƒ ţĥé šáɱé ļöĝîñ šĥöŵš ţĥáţ á ļîɱîţ ĥáš ŕéšéţ ƀéƒöŕé ţĥé ţîɱé îţš þŕöṽîðéŕ ĝáṽé, ţĥé ŵöŕķ ţĥáţ ļîɱîţ šţöþþéð ĝöéš öñ ƀý îţšéļƒ. Öƒƒ, öñļý ţĥé šţöþþéð áççöûñţ'š öŵñ ŕéáðîñĝ çáñ ŕéšţáŕţ îţš ŵöŕķ ƀéƒöŕé ţĥáţ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When Infinitary reads that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, the work waits for that time.‬`;
+        return `‮When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.‬`;
     }
-    return `When Infinitary reads that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, the work waits for that time.`;
+    return `When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.`;
   }
   function settingsEarlyResetTitle() {
     switch (currentLanguage()) {
@@ -310488,6 +310488,12 @@ ${FRAME_KEYBOARD_SCRIPT}
       viaTurn: boolean().optional(),
       warning: boolean().optional()
     }).optional(),
+    /**
+     * The ids of the login a Claude account, or its setup token, signs in as,
+     * for a home to tell whether two accounts are one login
+     * (`early-limit-reset.md`). Compared, never shown, and no credential.
+     */
+    loginIds: object({ account: string(), organization: string() }).optional(),
     /**
      * Who set the address a Claude subscription's requests go to, when Claude
      * Code's settings name an address and no token command. Absent otherwise.

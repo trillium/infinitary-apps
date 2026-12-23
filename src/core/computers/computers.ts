@@ -106,6 +106,8 @@ export type AccountNow = {
   identity?: string;
   /** The login a setup-token row's token signs in as, in words (an email when known); absent for any other account. */
   tokenLogin?: string;
+  /** The ids of the login a Claude account or its setup token signs in as (`AccountView.loginIds`). */
+  loginIds?: AccountView["loginIds"];
 };
 
 /** A computer's own accounts and allowance reading as they stand now, read without asking it. */

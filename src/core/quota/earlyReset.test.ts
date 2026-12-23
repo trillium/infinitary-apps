@@ -1,9 +1,11 @@
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import type { QuotaProviderView } from "@shared/quota";
 import { describe, expect, it } from "vitest";
+import { ACCOUNT_A, ACCOUNT_B } from "../../../tests/helpers/policyAnswer";
 import type { AccountChange, AccountNow, Reach } from "../computers/computers";
 import { earlyResets } from "./earlyReset";
 import { buildWindow } from "./pace";
+import { parseClaudeUsage } from "./providers/claude";
 import { pushedProviderViews } from "./pushedQuota";
 
 /**
@@ -22,6 +24,10 @@ const LOGIN = "builder@example.com";
 
 type Side = { reach: Reach; takes: boolean; accounts: AccountNow[]; rows: QuotaProviderView[] };
 
+/** What a token's row says when the client named its login by ids alone. */
+const DIGITS = "Claude account 3b1f2c4d";
+const ELSEWHERE = { account: ACCOUNT_A.account, organization: ACCOUNT_B.organization };
+
 /** An account signed in to `LOGIN` in its own right, read by the allowance sensor. */
 function signedIn(id: string, over: Partial<AccountNow> = {}): AccountNow {
   return {
@@ -34,6 +40,7 @@ function signedIn(id: string, over: Partial<AccountNow> = {}): AccountNow {
     onAccess: false,
     spent: false,
     identity: LOGIN,
+    loginIds: ACCOUNT_A,
     ...over,
   };
 }
@@ -49,6 +56,16 @@ function held(id: string, over: Partial<AccountNow> = {}): AccountNow {
     spentHold: { since: STOPPED, resetsAt: NAMED_RESET },
     ...over,
   };
+}
+
+/** The same row from a computer whose version says no ids, or whose login is not read yet. */
+function withoutIds({ loginIds: _ids, ...account }: AccountNow): AccountNow {
+  return account;
+}
+
+/** The same row before anything told the app who its login is. */
+function notRead({ identity: _email, tokenLogin: _login, ...account }: AccountNow): AccountNow {
+  return account;
 }
 
 /** A sensed row: the session and weekly windows, each with its percent left. */
@@ -80,18 +97,49 @@ function sensed(
   };
 }
 
-/** The held token account's own row: its refused turn's word, and nothing measured. */
-function refusedRow(accountId: string, at: number): QuotaProviderView {
+/** A sensed row as Claude's usage answer lists the limits now: percent used, a model's weekly by its name. */
+function listed(
+  accountId: string,
+  measuredAt: number,
+  used: { session: number; week: number; models: { id?: string; name: string; used: number }[] },
+): QuotaProviderView {
+  const resets_at = new Date(measuredAt + 6 * 24 * 60 * MINUTE).toISOString();
+  const { windows } = parseClaudeUsage(
+    {
+      limits: [
+        { kind: "session", group: "session", percent: used.session, resets_at },
+        { kind: "weekly_all", group: "weekly", percent: used.week, resets_at },
+        ...used.models.map((model) => ({
+          kind: "weekly_scoped",
+          group: "weekly",
+          percent: model.used,
+          resets_at,
+          scope: { model: { id: model.id ?? null, display_name: model.name } },
+        })),
+      ],
+    },
+    measuredAt,
+  );
+  return { ...sensed(accountId, measuredAt, {}), windows };
+}
+
+/** The held token account's own row: its turns' words, the last one refused, and nothing measured. */
+function refusedRow(
+  accountId: string,
+  at: number,
+  windowId = "seven_day",
+  ...allowed: { windowId: string; utilization: number }[]
+): QuotaProviderView {
   const [row] = pushedProviderViews(
     [{ accountId, accountLabel: accountId, quotaId: "claude", providerLabel: "Claude" }],
     () => [
-      {
-        windowId: "seven_day",
-        status: "rejected",
-        utilization: 1,
+      { windowId, status: "rejected", utilization: 1, resetsAt: NAMED_RESET, at: STOPPED },
+      ...allowed.map((window) => ({
+        ...window,
+        status: "allowed" as const,
         resetsAt: NAMED_RESET,
-        at: STOPPED,
-      },
+        at: STOPPED - MINUTE,
+      })),
     ],
     at,
   );
@@ -195,12 +243,30 @@ describe("a limit that reset before the time its provider named", () => {
     expect(at.sent.map((order) => order.computer)).toEqual([null]);
   });
 
-  it("matches an account whose login is not known yet by the setup-token file both computers hold", async () => {
+  it.each<[string, { stopped: AccountNow; read: AccountNow }]>([
+    [
+      "its ids, for a token whose login has no email",
+      { stopped: held("token", { tokenLogin: DIGITS }), read: signedIn("mine") },
+    ],
+    [
+      "its email, where one computer says no ids",
+      {
+        stopped: withoutIds(held("token", { tokenLogin: "Builder@Example.com" })),
+        read: signedIn("mine"),
+      },
+    ],
+    [
+      "the setup-token file both computers hold, while its login is not read",
+      {
+        stopped: withoutIds(notRead(held("token"))),
+        read: withoutIds(notRead(signedIn("token", { onAccess: true }))),
+      },
+    ],
+  ])("knows the login by %s", async (_how, { stopped, read }) => {
     const at = fleet();
-    const { tokenLogin: _unread, ...unread } = held("token");
-    at.side("mini").accounts = [unread];
-    at.side(null).accounts = [signedIn("token", { onAccess: true })];
-    at.side(null).rows = [sensed("token", at.now(), { session: 100, week: 98 })];
+    at.side("mini").accounts = [stopped];
+    at.side(null).accounts = [read];
+    at.side(null).rows = [sensed(read.id, at.now(), { session: 100, week: 98 })];
     await at.read();
     expect(at.sent).toEqual([ENDED_ON_MINI]);
   });
@@ -237,16 +303,40 @@ describe("a limit that reset before the time its provider named", () => {
     [
       "of another login",
       (at) => {
-        at.side(null).accounts = [signedIn("mine", { identity: "someone@example.com" })];
+        at.side(null).accounts = [
+          signedIn("mine", { identity: "someone@example.com", loginIds: ACCOUNT_B }),
+        ];
         at.side(null).rows = [sensed("mine", at.now(), { session: 100, week: 98 })];
       },
     ],
     [
-      "of the same login in another organization",
+      "of the same email in another organization, by their ids",
       (at) => {
-        at.side("mini").accounts = [held("token", { organization: "Studio" })];
+        at.side(null).accounts = [signedIn("mine", { loginIds: ELSEWHERE })];
+        at.side(null).rows = [sensed("mine", at.now(), { session: 100, week: 98 })];
+      },
+    ],
+    [
+      "of the same email in another organization, by their names",
+      (at) => {
+        const { tokenLogin: _none, ...stopped } = held("theirs", {
+          identity: LOGIN,
+          onAccess: false,
+          organization: "Studio",
+        });
+        at.side("mini").accounts = [withoutIds(stopped)];
         at.side(null).accounts = [signedIn("mine", { organization: "Personal" })];
         at.side(null).rows = [sensed("mine", at.now(), { session: 100, week: 98 })];
+      },
+    ],
+    [
+      "of another token whose login shows the same digits",
+      (at) => {
+        const shown = { tokenLogin: DIGITS };
+        const { identity: _none, ...other } = signedIn("other", { ...shown, onAccess: true });
+        at.side("mini").accounts = [withoutIds(held("token", shown))];
+        at.side(null).accounts = [withoutIds(other)];
+        at.side(null).rows = [sensed("other", at.now(), { session: 100, week: 98 })];
       },
     ],
     [
@@ -290,6 +380,83 @@ describe("a limit that reset before the time its provider named", () => {
     expect(at.sent).toEqual([]);
   });
 
+  const FABLE = "seven_day_overage_included";
+  it.each<[string, { refused: string; used: Parameters<typeof listed>[2]; ends: boolean }]>([
+    [
+      "the week back, and another model's own weekly nearly spent",
+      {
+        refused: "seven_day",
+        used: { session: 0, week: 2, models: [{ name: "Opus", used: 96 }] },
+        ends: true,
+      },
+    ],
+    [
+      "Opus's weekly back by its name",
+      {
+        refused: "seven_day_opus",
+        used: { session: 0, week: 40, models: [{ name: "Opus", used: 2 }] },
+        ends: true,
+      },
+    ],
+    [
+      "Opus's weekly back by its model id",
+      {
+        refused: "seven_day_opus",
+        used: { session: 0, week: 40, models: [{ id: "claude-opus-5", name: "Opus 5", used: 2 }] },
+        ends: true,
+      },
+    ],
+    [
+      "Opus's weekly still nearly spent",
+      {
+        refused: "seven_day_opus",
+        used: { session: 0, week: 40, models: [{ name: "Opus", used: 96 }] },
+        ends: false,
+      },
+    ],
+    [
+      "Opus's weekly left out",
+      {
+        refused: "seven_day_opus",
+        used: { session: 0, week: 40, models: [{ name: "Fable", used: 2 }] },
+        ends: false,
+      },
+    ],
+    // The client names a refusal by Fable's weekly "seven_day_overage_included", never the model.
+    [
+      "Fable's weekly back",
+      {
+        refused: FABLE,
+        used: { session: 0, week: 40, models: [{ name: "Fable", used: 2 }] },
+        ends: true,
+      },
+    ],
+    [
+      "Fable's weekly still nearly spent",
+      {
+        refused: FABLE,
+        used: { session: 0, week: 40, models: [{ name: "Fable", used: 96 }] },
+        ends: false,
+      },
+    ],
+  ])("a reading with %s", async (_what, { refused, used, ends }) => {
+    const at = fleet();
+    at.side("mini").rows = [refusedRow("token", at.now(), refused)];
+    at.side(null).rows = [listed("mine", at.now(), used)];
+    await at.read();
+    expect(at.sent).toEqual(ends ? [ENDED_ON_MINI] : []);
+  });
+
+  it("asks nothing about a model's weekly the held row shows with room, though it resets with the week", async () => {
+    const at = fleet();
+    at.side("mini").rows = [
+      refusedRow("token", at.now(), "seven_day", { windowId: "seven_day_opus", utilization: 0.4 }),
+    ];
+    at.side(null).rows = [sensed("mine", at.now(), { session: 100, week: 98 })];
+    await at.read();
+    expect(at.sent).toEqual([ENDED_ON_MINI]);
+  });
+
   it("leaves every hold until its named reset while the switch is off", async () => {
     const at = fleet({ on: false });
     at.side(null).rows = [sensed("mine", at.now(), { session: 100, week: 98 })];
@@ -331,6 +498,48 @@ describe("the same limit refused again after its hold ended early", () => {
       ENDED_ON_MINI.change,
       { ...ENDED_ON_MINI.change, since: again.since },
     ]);
+  });
+
+  it("believes room only from the account that read the limit spent, when two of one email disagree", async () => {
+    const at = fleet();
+    // Two organizations behind one email, which only their ids would tell apart.
+    const stopped = (since: number) =>
+      withoutIds(held("token", { spentHold: { since, resetsAt: NAMED_RESET } }));
+    at.side("mini").accounts = [stopped(STOPPED)];
+    at.side(null).accounts = [signedIn("mine"), signedIn("second", { loginIds: ELSEWHERE })];
+    const read = async (mine: number, second: number) => {
+      at.pass(15 * MINUTE);
+      at.side(null).rows = [
+        sensed("mine", at.now(), { session: 100, week: mine }),
+        sensed("second", at.now(), { session: 100, week: second }),
+      ];
+      await at.read();
+    };
+    await read(0, 98);
+    expect(at.sent).toHaveLength(1);
+
+    at.side("mini").accounts = [stopped(at.now())];
+    for (let reading = 0; reading < 4; reading++) await read(0, 98);
+    expect(at.sent).toHaveLength(1);
+
+    await read(98, 98);
+    expect(at.sent).toHaveLength(2);
+  });
+
+  it("takes a spent session for no word on the week that was refused", async () => {
+    const at = fleet();
+    const read = async (left: { session: number; week: number }) => {
+      at.pass(15 * MINUTE);
+      at.side(null).rows = [sensed("mine", at.now(), left)];
+      await at.read();
+    };
+    await read({ session: 100, week: 98 });
+    at.side("mini").accounts = [
+      held("token", { spentHold: { since: at.now(), resetsAt: NAMED_RESET } }),
+    ];
+    await read({ session: 0, week: 98 });
+    await read({ session: 100, week: 98 });
+    expect(at.sent).toHaveLength(1);
   });
 
   it("takes no other held account's 0% for the login read spent", async () => {

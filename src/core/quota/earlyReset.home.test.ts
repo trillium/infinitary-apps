@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, utimesSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
@@ -11,9 +11,11 @@ import {
   setup,
 } from "../../../tests/helpers/crewHarness";
 import { settle, wakesThroughInbox } from "../../../tests/helpers/idleLadderHarness";
+import { ACCOUNT_A, policyAnswerFile } from "../../../tests/helpers/policyAnswer";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { type AccountBackend, statusFromHealth } from "../accounts/accountBackend";
 import { createOwnAccounts } from "../accounts/ownAccounts";
+import { ClaudeAuthBackend } from "../claude/claudeAuth";
+import { POLICY_ANSWER_FILE } from "../claude/tokenLogin";
 import type { ComputerPort } from "../computers/computers";
 import { type HomeComputerOptions, homeComputer } from "../computers/homeComputer";
 import { absentKeychain } from "../host";
@@ -26,16 +28,17 @@ import { startHomeQuota } from "./homeQuota";
 /**
  * Intent: the captain's ask of December 2026, "when a quota reading shows a
  * limit has reset earlier than it said, restart the work that limit stopped",
- * on the first mate's own computer. Real: its account store, its adopted
- * token file, its allowance service, its side of the computer port and its
- * crew supervisor. Stand-ins: the clock, the crewmate's session and Claude's
- * usage answer, since nobody can make a provider reset a limit early.
+ * on the first mate's own computer. Real: its account store, its reading of
+ * the Claude sign-in, its adopted token file, its allowance service, its side
+ * of the computer port and its crew supervisor. The client named no email for
+ * the token, only the ids of its login. Stand-ins: the clock, the crewmate's
+ * session, Claude's client and its usage answer, since nobody can make a
+ * provider reset a limit early.
  */
 
 const MINUTE = 60_000;
 const STOPPED = Date.parse("2026-12-23T03:01:53Z");
 const NAMED_RESET = Date.parse("2026-12-29T00:00:00Z");
-const LOGIN = "builder@example.com";
 
 /** Percent used per window in Claude's next usage answer. */
 const usage = { session: 0, week: 0 };
@@ -63,6 +66,22 @@ afterEach(async () => {
   await new Promise((resolve) => server.close(resolve));
 });
 
+/** What Claude's client writes in an account's folder when the captain signs in there. */
+function writeSignIn(configDir: string) {
+  const written = (name: string, value: object) =>
+    writeFileSync(join(configDir, name), JSON.stringify(value), { mode: 0o600 });
+  written(".credentials.json", {
+    claudeAiOauth: { accessToken: "access", expiresAt: NAMED_RESET, subscriptionType: "max" },
+  });
+  written(".claude.json", {
+    oauthAccount: {
+      emailAddress: "builder@example.com",
+      accountUuid: ACCOUNT_A.account,
+      organizationUuid: ACCOUNT_A.organization,
+    },
+  });
+}
+
 /** A home with a setup-token account and its own sign-in for the same login. */
 async function home() {
   const dir = scratchDir("infinitary-early-reset-home-");
@@ -70,25 +89,28 @@ async function home() {
   const terminal = join(dir, ".claude");
   mkdirSync(tokens, { mode: 0o700 });
   mkdirSync(terminal, { mode: 0o700 });
-  writeFileSync(join(tokens, "work.token"), "sk-ant-oat01-early-reset-test\n", { mode: 0o600 });
-  const health = {
-    state: "healthy" as const,
-    authType: "oauth" as const,
-    identity: { label: LOGIN },
-  };
-  const claude: AccountBackend = {
-    id: "claude",
-    authTypes: () => ["oauth"],
-    login: async () => {},
-    logout: async () => undefined,
-    health: async () => health,
-    renew: async () => ({ outcome: "renewed" }),
-    status: async () => statusFromHealth(health),
-    binding: (account) => ({ via: "own-folder", configDir: join(dir, account.accountId) }),
-  };
+  const file = join(tokens, "work.token");
+  writeFileSync(file, "sk-ant-oat01-early-reset-test\n", { mode: 0o600 });
+  // Written before the stop, as the client's answer about it, never at this run's real time.
+  utimesSync(file, new Date(STOPPED - 60 * MINUTE), new Date(STOPPED - 60 * MINUTE));
+  const claude = new ClaudeAuthBackend({
+    run: async (args, configDir) => {
+      if (args.includes("login")) writeSignIn(configDir);
+      return { code: 0, stdout: JSON.stringify({ loggedIn: true }), stderr: "" };
+    },
+    available: () => true,
+    keychain: absentKeychain,
+    configDir: () => terminal,
+  });
   const own = createOwnAccounts({
     paths: { accountsDir: join(dir, "accounts") },
-    tokenLogins: { probe: async () => ({ email: LOGIN }), pauseNew: false },
+    tokenLogins: {
+      probe: async ({ configDir }) => {
+        writeFileSync(join(configDir, POLICY_ANSWER_FILE), policyAnswerFile(ACCOUNT_A, Date.now()));
+        return {};
+      },
+      pauseNew: false,
+    },
     servedStarters: {
       store: () => servedStartersFile(join(dir, "served-starters.json")),
       url: undefined,
@@ -106,18 +128,11 @@ async function home() {
   await own.vault.setupTokens.adopt(tokens, terminal);
   const token = own.vault.list(CLAUDE_PROVIDER_ID)[0];
   if (!token) throw new Error("The token file was not adopted.");
-  const signedIn = await own.vault.add(CLAUDE_PROVIDER_ID, "oauth", {
+  await own.vault.add(CLAUDE_PROVIDER_ID, "oauth", {
     prompt: async () => "",
     notify: () => {},
     openExternal: async () => {},
   });
-  mkdirSync(join(dir, signedIn.id), { recursive: true });
-  writeFileSync(
-    join(dir, signedIn.id, ".credentials.json"),
-    JSON.stringify({
-      claudeAiOauth: { accessToken: "access", expiresAt: NAMED_RESET, subscriptionType: "max" },
-    }),
-  );
   await own.vault.views();
   const quota = startHomeQuota({
     standIns: { quotaEndpoints: { claudeUsageUrl } },
@@ -179,6 +194,14 @@ it("ends the token account's hold once the same login reads room, and its row st
   await at.readAt(75, { session: 1, week: 3 });
   expect(at.vault.cutOff(at.token)).toBeUndefined();
   expect(at.row()?.windows ?? []).toEqual([]);
+});
+
+it("says the ids of the login behind its own sign-in and behind the token file", async () => {
+  const at = await home();
+  expect(at.computer.signIns.now()?.accounts.map((account) => account.loginIds)).toEqual([
+    ACCOUNT_A,
+    ACCOUNT_A,
+  ]);
 });
 
 it("leaves a hold that began after the one the reading answered", async () => {

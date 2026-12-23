@@ -7900,7 +7900,7 @@
     <string name="settingsDevicesWorkRemovalUnfinished">لا يمكن أن يبدأ عمله بعد: لم تنتهِ إزالة سابقة على %1$s.</string>
     <string name="settingsDevicesWorkStarting">عمله على %1$s يبدأ الآن.</string>
     <string name="settingsDevicesWorksOnce">يعمل مرة واحدة · متبقٍّ %1$s</string>
-    <string name="settingsEarlyResetDescription">When Infinitary reads that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, the work waits for that time.</string>
+    <string name="settingsEarlyResetDescription">When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account\'s own reading can restart its work before that time.</string>
     <string name="settingsEarlyResetTitle">Restart work when a limit resets early</string>
     <string name="settingsFirstMatesLabel">نواب القبطان لديك</string>
     <string name="settingsFirstMatesListedAsWork">يُدرج %1$s هذا الكمبيوتر كجهاز يشغّل العمل، لكن لا عمل يعمل هنا</string>

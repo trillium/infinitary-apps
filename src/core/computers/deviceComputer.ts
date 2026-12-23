@@ -43,6 +43,7 @@ export function signInsNowOf(said: ComputerSignIns, now: number): SignInsNow {
       ...(row.organization ? { organization: row.organization } : {}),
       ...(row.identity ? { identity: row.identity } : {}),
       ...(row.setupToken && row.tokenLogin?.login ? { tokenLogin: row.tokenLogin.login } : {}),
+      ...(row.loginIds ? { loginIds: row.loginIds } : {}),
     })),
     allowance: said.quota,
     limitRefused: said.limitRefused ?? [],

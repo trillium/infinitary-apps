@@ -11,7 +11,7 @@ export const earlyResetLines = {
     current: "inf:settings:early-reset:get",
     value: z.strictObject({ enabled: z.boolean() }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Turn on or off that work a spent limit stopped goes on by itself once a reading shows the limit reset before the time its provider named, when asked. On by default.",
+    line: "Turn on or off that work a spent limit stopped goes on by itself once a reading of another account of the same login shows the limit reset before the time its provider named, when asked. Off, only the held account's own reading ends its hold early. On by default.",
     toRequest: (v) => [v.enabled],
     readValue: enabledValue,
     // i18n-exempt: activity trail line, fork-only

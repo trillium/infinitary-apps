@@ -1,12 +1,18 @@
 import type { CutOffClass } from "@shared/authFailure";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
-import type { QuotaProviderView } from "@shared/quota";
-import { boundsNothing, CREW_NEAR_FLOOR_PERCENT } from "@shared/quotaSignals";
+import type { QuotaProviderView, QuotaWindowView } from "@shared/quota";
+import {
+  boundsNothing,
+  CREW_NEAR_FLOOR_PERCENT,
+  classifyProviderWindows,
+} from "@shared/quotaSignals";
+import { type KnownLogin, sameLogin } from "../claude/tokenLogin";
 import { readingNow } from "../computers/accountFacts";
 import type { AccountNow, Computer } from "../computers/computers";
 import { contractChange } from "../connection/contractChanges";
 import { accountKeyOn } from "../placed/accountKeys";
-import { lowestLeft } from "./spentAllowance";
+import { scopeAppliesToModel } from "./catalog";
+import { lowestLeft, roomOf } from "./spentAllowance";
 
 /**
  * A limit that reset earlier than its provider said (docs/quota.md, "A limit
@@ -35,6 +41,12 @@ const SAME_RESET_MS = 60 * 1000;
 /** The windows that bound every Claude plan, for a hold whose own window is not known. */
 const PLAN_WINDOWS = ["five_hour", "seven_day"];
 
+/**
+ * How the client names a refusal by a newer model's weekly limit, such as
+ * Fable's: never which model. The usage answer names it "model:" and the model.
+ */
+const UNNAMED_MODEL_WEEKLY = "seven_day_overage_included";
+
 export type EarlyResets = {
   /**
    * Ends each hold a reading taken since shows has reset. Run at every new
@@ -53,6 +65,8 @@ export function spentHoldOf(
 
 type SpentHold = NonNullable<AccountNow["spentHold"]>;
 type Reading = { computer: string | null; account: AccountNow; row: QuotaProviderView };
+/** What one account's reading since a stop says of the limit that was spent. */
+type Shown = { reader: string; measuredAt: number; left: "room" | "spent" };
 
 export function earlyResets(options: {
   /** Every computer's own accounts, the home's under null (`ComputerPort.at`). */
@@ -66,12 +80,14 @@ export function earlyResets(options: {
   log?: (line: string) => void;
 }): EarlyResets {
   /**
-   * The last hold ended early on each account. The same reset refused again
-   * means the reading was wrong about this account, so it is believed again
-   * only after it has read spent since: otherwise every reading would send
-   * the stopped work into the same refusal.
+   * The last hold ended early on each account, and when each reader has read
+   * the limit spent since. The same reset refused again means a reading was
+   * wrong about this account, so room is believed again only from a reader
+   * that itself read spent before it: two readers can disagree for good, as
+   * two organizations behind one email do, and each reading would send the
+   * stopped work into the same refusal.
    */
-  const ended = new Map<string, { resetsAt: number; readSpent: boolean }>();
+  const ended = new Map<string, { resetsAt: number; readSpent: Map<string, number> }>();
   const sending = new Set<string>();
 
   const readings = (at: number): Reading[] =>
@@ -85,21 +101,24 @@ export function earlyResets(options: {
       });
     });
 
-  /** Whether the hold's own login was read since it began with its window spent, or with room. */
+  /** What each reading of the hold's own login taken since it began shows of the limit it spent. */
   const readSince = (
     computer: string | null,
     account: AccountNow,
     hold: SpentHold,
     all: readonly Reading[],
-  ) => {
+  ): Shown[] => {
     const ownRow = all.find((at) => at.computer === computer && at.account.id === account.id)?.row;
-    const windows = spentWindows(ownRow, hold);
-    // A held account's row says 0% until its named reset, whatever was
-    // measured since (`withRejectedReadings`), so it is no reading of the login.
-    const shows = all
-      .filter((at) => !at.account.spentHold && sameLogin(account, at.account))
-      .map((at) => roomIn(at.row, windows, hold.since + AFTER_STOP_MS));
-    return { spent: shows.includes("spent"), room: shows.includes("room") };
+    const scopes = spentScopes(ownRow, hold);
+    return all.flatMap((at) => {
+      // A held account's row says 0% until its named reset, whatever was
+      // measured since (`withRejectedReadings`), so it is no reading of the login.
+      if (at.account.spentHold || !onePlan(account, at.account)) return [];
+      const { measuredAt } = at.row;
+      if (measuredAt === undefined || measuredAt < hold.since + AFTER_STOP_MS) return [];
+      const left = leftIn(at.row, scopes);
+      return left ? [{ reader: accountKeyOn(at.computer, at.account.id), measuredAt, left }] : [];
+    });
   };
 
   const endHold = async (
@@ -112,7 +131,7 @@ export function earlyResets(options: {
     sending.add(key);
     try {
       await computer.signIns.set({ kind: "limit-reset", accountId: account.id, since: hold.since });
-      ended.set(key, { resetsAt: hold.resetsAt, readSpent: false });
+      ended.set(key, { resetsAt: hold.resetsAt, readSpent: new Map() });
     } catch (error) {
       // i18n-exempt: an operator log, not a window string
       options.log?.(`an early reset could not be sent, so the next reading tries again: ${error}`);
@@ -133,11 +152,17 @@ export function earlyResets(options: {
           const hold = account.spentHold;
           if (!hold || account.providerId !== CLAUDE_PROVIDER_ID) continue;
           all ??= readings(at);
-          const { spent, room } = readSince(deviceId, account, hold, all);
+          const shown = readSince(deviceId, account, hold, all);
           const last = ended.get(accountKeyOn(deviceId, account.id));
           const again = last && sameReset(last.resetsAt, hold.resetsAt) ? last : undefined;
-          if (again && spent) again.readSpent = true;
-          if (!room || (again && !again.readSpent)) continue;
+          for (const { reader, measuredAt, left } of shown)
+            if (left === "spent") again?.readSpent.set(reader, measuredAt);
+          const believed = shown.some(
+            ({ reader, measuredAt, left }) =>
+              left === "room" &&
+              (!again || (again.readSpent.get(reader) ?? Number.POSITIVE_INFINITY) < measuredAt),
+          );
+          if (!believed) continue;
           const reach = computer.reach();
           if (reach !== "here" && reach !== "in-reach") continue;
           if (!computer.supports(ENDS_HOLD_EARLY)) continue;
@@ -150,49 +175,66 @@ export function earlyResets(options: {
 }
 
 /**
- * Whether two Claude accounts spend one login's plan: one login by the words
- * its provider says for it, in one organization where both name theirs. An
- * account whose login is not known yet matches only its own id, which two
- * computers share when they hold the same setup-token file.
+ * Whether two Claude accounts spend one login's plan (`sameLogin`): by the
+ * ids of their logins, else by their emails in one organization where both
+ * name theirs. Where neither can say, an account matches only its own id,
+ * which two computers share when they hold the same setup-token file.
  */
-function sameLogin(held: AccountNow, other: AccountNow): boolean {
-  const [ours, theirs] = [said(held.organization), said(other.organization)];
-  if (ours && theirs && ours !== theirs) return false;
-  const [mine, their] = [loginOf(held), loginOf(other)];
-  return mine && their ? mine === their : held.id === other.id;
+function onePlan(held: AccountNow, other: AccountNow): boolean {
+  if (!held.loginIds || !other.loginIds) {
+    const [ours, theirs] = [lower(held.organization), lower(other.organization)];
+    if (ours && theirs && ours !== theirs) return false;
+  }
+  return sameLogin(knownLogin(held), knownLogin(other)) ?? held.id === other.id;
 }
 
-const said = (words: string | undefined) => words?.trim().toLowerCase() || undefined;
-const loginOf = (account: AccountNow) => said(account.tokenLogin ?? account.identity);
+/** A token row whose login has no email says "Claude account" and digits, words two logins could share. */
+function knownLogin(account: AccountNow): KnownLogin {
+  const words = (account.tokenLogin ?? account.identity)?.trim();
+  return { ...account.loginIds, ...(words?.includes("@") ? { email: words } : {}) };
+}
+
+const lower = (words: string | undefined) => words?.trim().toLowerCase() || undefined;
 const sameReset = (a: number, b: number) => Math.abs(a - b) <= SAME_RESET_MS;
 
-/** The windows the held account's own row says reset when the hold does, else every plan's. */
-function spentWindows(own: QuotaProviderView | undefined, hold: SpentHold): readonly string[] {
+/**
+ * What a window bounds: a model's weekly its model, and any other itself. A
+ * refusal names a model's weekly "seven_day_opus" and the usage answer
+ * "model:opus" or "model:" and the model's id, so two are one limit when
+ * either names the other's model.
+ */
+const scopeOf = (window: QuotaWindowView): string =>
+  [...classifyProviderWindows("claude", [window]).scoped.keys()][0] ?? window.id;
+const sameScope = (spent: string, shown: string) =>
+  spent === shown ||
+  (spent === UNNAMED_MODEL_WEEKLY
+    ? shown.startsWith("model:")
+    : scopeAppliesToModel(spent, shown) || scopeAppliesToModel(shown, spent));
+
+/** The limits the held account's own row says are spent until the hold's reset, else every plan's. */
+function spentScopes(own: QuotaProviderView | undefined, hold: SpentHold): readonly string[] {
   const named = (own?.windows ?? []).filter(
     (window) =>
-      !boundsNothing(window.id) &&
+      (window.id === UNNAMED_MODEL_WEEKLY || !boundsNothing(window.id)) &&
+      (window.percentRemaining ?? 0) <= CREW_NEAR_FLOOR_PERCENT &&
       window.resetsAtMs !== undefined &&
       sameReset(window.resetsAtMs, hold.resetsAt),
   );
-  return named.length > 0 ? named.map((window) => window.id) : PLAN_WINDOWS;
+  return named.length > 0 ? named.map(scopeOf) : PLAN_WINDOWS;
 }
 
 /**
- * What a reading taken after `from` says of the windows that were spent, or
- * undefined where it says nothing: it was not measured then, or leaves one
- * of them out. A row made of an account's own turns has no measured time, so
- * it never counts. Room is above the crew's near-floor line in every window.
+ * What a reading says of the limits that were spent, or undefined where it
+ * says nothing: it leaves one of them out, or they have room and the plan has
+ * none. Room is above the crew's near-floor line, in each of them and in every
+ * window that bounds the whole plan; another model's weekly bounds neither.
  */
-function roomIn(
-  row: QuotaProviderView,
-  windows: readonly string[],
-  from: number,
-): "room" | "spent" | undefined {
+function leftIn(row: QuotaProviderView, spent: readonly string[]): Shown["left"] | undefined {
   if (row.status !== "ok" || row.stale) return undefined;
-  if (row.measuredAt === undefined || row.measuredAt < from) return undefined;
-  const shown = new Set(
-    row.windows.flatMap((window) => (window.percentRemaining === undefined ? [] : [window.id])),
+  const lefts = spent.map((scope) =>
+    lowestLeft(row.windows.filter((window) => sameScope(scope, scopeOf(window)))),
   );
-  if (!windows.every((id) => shown.has(id))) return undefined;
-  return (lowestLeft(row.windows) ?? 0) > CREW_NEAR_FLOOR_PERCENT ? "room" : "spent";
+  if (lefts.includes(undefined)) return undefined;
+  if (lefts.some((left) => (left ?? 0) <= CREW_NEAR_FLOOR_PERCENT)) return "spent";
+  return (roomOf(row.windows).planLeft ?? 0) > CREW_NEAR_FLOOR_PERCENT ? "room" : undefined;
 }

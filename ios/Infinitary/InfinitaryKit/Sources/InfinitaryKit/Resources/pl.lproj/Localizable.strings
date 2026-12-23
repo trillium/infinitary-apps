@@ -6081,7 +6081,7 @@
 "settingsDevicesWorkRemovalUnfinished" = "Jego praca nie może się jeszcze uruchomić: wcześniejsze usuwanie na komputerze %1$@ jeszcze się nie zakończyło.";
 "settingsDevicesWorkStarting" = "Jego praca na komputerze %1$@ właśnie się uruchamia.";
 "settingsDevicesWorksOnce" = "działa raz · zostało %1$@";
-"settingsEarlyResetDescription" = "When Infinitary reads that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, the work waits for that time.";
+"settingsEarlyResetDescription" = "When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.";
 "settingsEarlyResetTitle" = "Restart work when a limit resets early";
 "settingsFirstMatesLabel" = "Twoi pierwsi oficerowie";
 "settingsFirstMatesListedAsWork" = "Pierwszy oficer na komputerze %1$@ ma ten komputer na liście wykonujących pracę; żadna praca tu nie działa";

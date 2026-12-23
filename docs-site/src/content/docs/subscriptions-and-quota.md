@@ -257,13 +257,14 @@ Infinitary never buys credits or sets their limit; the provider's own site does.
 ### A limit that resets early
 
 A provider sometimes resets a limit before the time it named.
-When Infinitary reads that a Claude login has room again, the work that limit stopped goes on by itself, on every computer that uses the login.
+When one of your computers reads that a Claude login has room again, the work that limit stopped goes on by itself, on every computer that uses the login.
 You don't press anything, and each stopped task goes on once.
 
 A computer that uses a Claude setup token can't see an early reset by itself, so it needs the same Claude login signed in on one of your computers.
 Without one, its work waits for the time Claude named.
 
-To make work always wait for the named time, turn off **Restart work when a limit resets early** in **Settings**, **Intelligence**.
+To stop one account's reading from restarting another account's work, turn off **Restart work when a limit resets early** in **Settings**, **Intelligence**.
+An account that reads its own limit still goes on as soon as that reading shows more left.
 
 ### Saved Codex resets
 

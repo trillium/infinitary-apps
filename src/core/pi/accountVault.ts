@@ -730,6 +730,12 @@ export class AccountVault {
     return this.lastStatus.get(accountId)?.identity?.organization;
   }
 
+  /** The ids of the login the account, or its setup token, signs in as, when both are known. */
+  loginIdsSync(accountId: string): AccountView["loginIds"] {
+    const token = this.setupTokens.rowFacts(accountId);
+    return token.setupToken ? token.loginIds : this.lastStatus.get(accountId)?.identity?.loginIds;
+  }
+
   /**
    * A fresh credential read (health or allowance) names the current store; no token crosses here.
    * Refusals keep their stamps; Claude's row follows the current identity, never an old label.

@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { CLAUDE_MODELS } from "../../src/core/claude/claudeModels";
 import { DESCRIPTOR_CLIENT_FLOOR } from "../../src/core/claude/setupTokens";
+import { POLICY_ANSWER_FILE } from "../../src/core/claude/tokenLogin";
 import { startComputerAccounts } from "../../src/core/helper/accounts";
 import { startConversations } from "../../src/core/helper/conversations";
 import { joinHome } from "../../src/core/helper/join";
@@ -20,6 +21,7 @@ import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { CLAUDE_CLIENT_MISSING_TEXT } from "../../src/shared/claudeClient";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers";
+import { policyAnswerFile } from "../helpers/policyAnswer";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import {
@@ -50,15 +52,17 @@ import { focusOn, pressKey, pressWindowKey, typeInto } from "./windowKeys";
  * computer is the helper as the work mode composes it, in this test's own
  * process, holding a setup token of the same login: an account whose only
  * readings are its own turns, so nothing on that computer can say its limit
- * is back. Stand-ins: Claude's client there, which refuses for the week and
+ * is back. Claude's client named no email for that token, so its row shows
+ * none and only the login's ids say it is the home's. Stand-ins: Claude's client there, which refuses for the week and
  * later answers, and the home's allowance reading, since nobody can make a
  * provider reset a limit early.
  */
 
 const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;
-/** The login the home's account and the computer's token both spend (`signedInAs`). */
-const LOGIN = "kun@example.com";
+/** The login the home's account and the computer's token both spend, by the ids `signedInAs` writes. */
+const LOGIN = { account: "account-one", organization: "org-shipyard" };
+const TOKEN_NAME = "studio";
 const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 };
 const TASK = "Fix the footer";
 const ANSWER = "The footer is fixed.";
@@ -151,7 +155,7 @@ function projectWithOrigin(): string {
 /** The home with its own Claude login, and a computer joined to it that holds a token of that login. */
 async function homeAndComputer(spent: { until: number | undefined }) {
   process.env.PI_OFFLINE = "1";
-  const app = await launchClaudeCrew({ prepareHome: signedInAs("account-one") });
+  const app = await launchClaudeCrew({ prepareHome: signedInAs(LOGIN.account) });
   apps.push(app);
   const { page } = app;
   const invite = await page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
@@ -166,7 +170,7 @@ async function homeAndComputer(spent: { until: number | undefined }) {
   if (!joined.ok) throw new Error(joined.reason);
 
   const tokenDir = scratchDir("infinitary-e2e-early-reset-tokens-");
-  writeFileSync(join(tokenDir, `${LOGIN}.token`), "sk-ant-oat01-e2e-early-reset\n", {
+  writeFileSync(join(tokenDir, `${TOKEN_NAME}.token`), "sk-ant-oat01-e2e-early-reset\n", {
     mode: 0o600,
   });
   const terminal = join(scratchDir("infinitary-e2e-early-reset-claude-"), "terminal");
@@ -184,7 +188,13 @@ async function homeAndComputer(spent: { until: number | undefined }) {
           startComputerAccounts({
             ...options,
             tokenDir,
-            tokenLoginProbe: async () => ({ email: LOGIN }),
+            tokenLoginProbe: async ({ configDir }) => {
+              writeFileSync(
+                join(configDir, POLICY_ANSWER_FILE),
+                policyAnswerFile(LOGIN, Date.now()),
+              );
+              return {};
+            },
             http: async () => ({ status: 404 }),
             clock: false,
             claude: {
@@ -245,6 +255,7 @@ async function homeAndComputer(spent: { until: number | undefined }) {
   await expect
     .poll(accountThere, { timeout: 30_000 })
     .toMatchObject({ enabled: true, connected: true });
+  expect((await accountThere())?.tokenLogin?.login).not.toContain("@");
   return { app, page, deviceId, claude, accountThere };
 }
 
@@ -264,7 +275,7 @@ async function homeReads(app: LaunchedApp, stoppedAt: number, after: number, wee
         provider: "claude",
         label: "Claude",
         accountId: CLAUDE_CREW_ACCOUNT,
-        accountLabel: LOGIN,
+        accountLabel: "Claude",
         status: "ok",
         stale: false,
         measuredAt,

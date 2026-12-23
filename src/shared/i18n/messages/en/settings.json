@@ -1072,7 +1072,7 @@
   "settingsDevicesWorkRemovalUnfinished": "Its work cannot start yet: an earlier removal on {device} has not finished.",
   "settingsDevicesWorkStarting": "Its work on {device} is starting.",
   "settingsDevicesWorksOnce": "works once · {left} left",
-  "settingsEarlyResetDescription": "When Infinitary reads that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, the work waits for that time.",
+  "settingsEarlyResetDescription": "When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.",
   "settingsEarlyResetTitle": "Restart work when a limit resets early",
   "settingsFirstMatesLabel": "Your first mates",
   "settingsFirstMatesListedAsWork": "{name} lists this computer as one that runs work; none runs here",

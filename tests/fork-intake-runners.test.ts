@@ -58,7 +58,7 @@ const otherKinds = [...kinds].filter((kind) => kind !== "intake");
 const queues = (names: string[]) =>
   JSON.stringify(Object.fromEntries(names.map((kind) => [kind, `q-${kind}`])));
 
-type Step = { uses?: string; with?: Record<string, unknown> };
+type Step = { uses?: string; if?: string; with?: Record<string, unknown> };
 type Job = {
   "runs-on"?: string;
   strategy?: { matrix?: Record<string, unknown> };
@@ -86,12 +86,16 @@ const jobs = files.flatMap((file) => {
       name: `${file}:${id}`,
       entry,
       steps: job.steps ?? [],
-      at: (github: Record<string, unknown>, vars: Record<string, string>) =>
+      at: (
+        github: Record<string, unknown>,
+        vars: Record<string, string>,
+        inputs: Record<string, unknown> = {},
+      ) =>
         evaluate(runsOn, {
           vars: { MAC_QUEUES: '{"phone":"mini-mac-phone"}', ...vars },
           github,
           matrix: entry,
-          inputs: {},
+          inputs,
           needs: {},
         }),
     }));
@@ -174,9 +178,24 @@ describe("the fork's intake kind", () => {
     const taken = jobs.filter((job) =>
       Object.values(events).some((github) => labels.has(String(job.at(github, vars)))),
     );
-    expect(taken.map((job) => job.name)).toEqual(expect.arrayContaining(intake));
+    // The gate kind moves the journeys chooser and the phone request, so the value must name it.
+    expect(taken.map((job) => job.name)).toEqual(
+      expect.arrayContaining([...intake, "journeys.yml:choose-journeys", "phone.yml:request"]),
+    );
+    // phone.yml's request job takes a release's call (one with a source commit) on
+    // hosted Ubuntu, and its release-only checkout runs only for that call. Only
+    // that one step, with that exact condition, is exempt, and only while the job
+    // runs hosted for the release's call; any other full checkout fails.
+    const releaseCall = { source_commit: "0123456789abcdef0123456789abcdef01234567" };
+    const releaseOnly = "inputs.source_commit && !inputs.device";
+    const onlyHosted = (job: (typeof taken)[number], step: Step) =>
+      job.name === "phone.yml:request" &&
+      step.if === releaseOnly &&
+      !labels.has(String(job.at(events.hand, vars, releaseCall)));
     for (const job of taken)
-      for (const step of job.steps.filter((each) => each.uses?.startsWith("actions/checkout@")))
+      for (const step of job.steps.filter(
+        (each) => each.uses?.startsWith("actions/checkout@") && !onlyHosted(job, each),
+      ))
         expect(
           {
             paths: typeof step.with?.["sparse-checkout"] === "string",

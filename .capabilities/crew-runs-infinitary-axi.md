@@ -1,7 +1,7 @@
 # Let the crew's programs read and leave notes with infinitary-axi
 
 - Status: kept (compared with upstream main 736d425cd)
-- Commits: `fa3aab60d`
+- Commits: `fa3aab60d` `65958c93c`
 - Upstream change: none
 - Present in the tree: `src/renderer/src/settings/InboxCrewRow.tsx` `src/shared/contract-changes/command-crew-switch.md`
 

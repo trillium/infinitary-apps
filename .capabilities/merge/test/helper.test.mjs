@@ -40,6 +40,9 @@ writeFileSync(".capabilities/english-only/messages.txt", ours.filter((id) => !th
 
 // The size check's scripts as the project has them, which rewrite its list of upstream's code files.
 const SIZE_SCRIPTS = ["file-sizes.ts", "github-errors.ts", "upstream-files.ts", "refresh-upstream-files.ts"];
+// And the ones that rewrite the upstream release the fork's phone builds are named after.
+const RELEASE_SCRIPTS = ["upstream-release.ts", "refresh-upstream-release.ts"];
+const RELEASE_RECORD = "ios/Infinitary/UpstreamRelease.xcconfig";
 let upstreamTip;
 
 before(() => {
@@ -63,6 +66,7 @@ before(() => {
   sh("add", "-A");
   sh("commit", "-qm", "u0");
   const u0 = sh("rev-parse", "HEAD");
+  sh("tag", "v0.8.20");
   put("src/shared/i18n/messages/en/a.json", json({ keepBoth: "upstream wording", onlyBase: "base", fromUpstream: "u" }));
   put("src/shared/i18n/messages/en/b.json", json({ other: "o" }));
   put("out/words.txt", "STALE UPSTREAM COPY\n");
@@ -71,6 +75,9 @@ before(() => {
   put("src/icon.bin", "upstream\0icon");
   sh("commit", "-qam", "u1");
   upstreamTip = sh("rev-parse", "HEAD");
+  // Upstream promotes an alpha to stable on its own commit, which then carries both tags.
+  sh("tag", "v0.8.21-alpha.4");
+  sh("tag", "v0.8.21");
   // The fork lands upstream's state as one squash, so git has no record of u0 in the fork's history.
   sh("checkout", "-q", "-b", "fork", root);
   sh("checkout", "-q", u0, "--", ".");
@@ -80,7 +87,8 @@ before(() => {
   // keepBoth stands for an id the list named before upstream gained it.
   put(".capabilities/english-only/messages.txt", "fromFork\nkeepBoth\n");
   put("scripts/refresh-english-only.ts", REFRESH);
-  for (const script of SIZE_SCRIPTS) put(`scripts/${script}`, readFileSync(join(HERE, "../../../scripts", script), "utf8"));
+  for (const script of [...SIZE_SCRIPTS, ...RELEASE_SCRIPTS]) put(`scripts/${script}`, readFileSync(join(HERE, "../../../scripts", script), "utf8"));
+  put(RELEASE_RECORD, `// Upstream commit: ${u0}\nINF_UPSTREAM_RELEASE = 0.8.20\n`);
   put(".capabilities/upstream-code-files.txt", `# Upstream commit: ${u0}\nsrc/app.ts\nsrc/gone.ts\n`);
   put("src/fork-only.ts", "export const forkOnly = 1;\n");
   put("src/shared/i18n/messages/en/a.json", json({ keepBoth: "fork wording", onlyBase: "base", fromFork: "f" }));
@@ -134,6 +142,13 @@ test("run records the carried commit, merges the catalog by key, regenerates, an
   );
   assert.equal(sh("diff", "--name-only", "--", ".capabilities/upstream-code-files.txt"), "");
   assert.match(sh("diff", "--cached", "--name-only"), /^\.capabilities\/upstream-code-files\.txt$/m);
+  // And it rewrote the release the phone builds are named after to the newest stable release the upstream side holds,
+  // and staged it (docs/ios.md, "The release a fork phone build names").
+  const release = readFileSync(join(dir, RELEASE_RECORD), "utf8");
+  assert.match(release, new RegExp(`^// Upstream commit: ${upstreamTip}$`, "m"));
+  assert.match(release, /^INF_UPSTREAM_RELEASE = 0\.8\.21$/m);
+  assert.equal(sh("diff", "--name-only", "--", RELEASE_RECORD), "");
+  assert.match(sh("diff", "--cached", "--name-only"), /^ios\/Infinitary\/UpstreamRelease\.xcconfig$/m);
   assert.equal(out.summary.generatedTakenFromUpstream, 1);
   // A file upstream deleted and the fork changed has no markers; it stays a conflict, never settled toward either side.
   assert.deepEqual(out.conflicts.map((c) => c.file), ["src/app.ts", "src/gone.ts", "src/icon.bin"]);

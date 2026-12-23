@@ -156,7 +156,8 @@ declare module "@infinitary/contracts" {
     /** 0 urgent, 1 high, 3 low; absent means normal (2). */
     priority?: number;
     demand: { cpu: number; memoryBytes: number };
-    reason?: "line" | "capacity" | "pressure" | "unavailable";
+    /** \`disk\`: the line holds it because its task's disk reads under the floor; the free bytes stay out. */
+    reason?: "line" | "capacity" | "pressure" | "unavailable" | "disk";
     /** Milliseconds since it joined the line, on the owning computer's own clock. */
     ageMs?: number;
     /** Milliseconds since admission; absent when none was saved. */

@@ -315809,7 +315809,7 @@ ${startersHtml()}`;
         ahead: run.ahead,
         ...run.priority === void 0 ? {} : { priority: run.priority },
         demand: { cpu: run.demand.cpu, memoryBytes: run.demand.memoryBytes },
-        ...run.reason === void 0 ? {} : { reason: run.reason },
+        ...run.diskFreeBytes !== void 0 ? { reason: "disk" } : run.reason === void 0 ? {} : { reason: run.reason },
         ...run.ageMs === void 0 ? {} : { ageMs: run.ageMs },
         ...run.runningMs === void 0 ? {} : { runningMs: run.runningMs }
       }))

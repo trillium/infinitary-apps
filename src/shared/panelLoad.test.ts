@@ -63,6 +63,57 @@ describe("panelComputerLoad", () => {
 
   it("keeps a stale line's last-known runs under unknown, and a fresh empty line empty", () => {
     expect(panelComputerLoad({ status: "fresh", runs: [] })).toEqual({ status: "fresh", runs: [] });
-    expect(panelComputerLoad({ status: "unknown", runs: [] }).status).toBe("unknown");
+    expect(
+      panelComputerLoad({
+        status: "unknown",
+        runs: [
+          {
+            id: "5e2a9c41-7b3d-4e08-a6f1-3d9c8b7a2e10",
+            taskId: "f00dcafe",
+            demand: { cpu: 1, memoryBytes: 2_147_483_648 },
+            state: "running",
+            ahead: 0,
+            runningMs: 30_000,
+          },
+        ],
+      }),
+    ).toEqual({
+      status: "unknown",
+      runs: [
+        {
+          taskId: "f00dcafe",
+          state: "running",
+          ahead: 0,
+          demand: { cpu: 1, memoryBytes: 2_147_483_648 },
+          runningMs: 30_000,
+        },
+      ],
+    });
+  });
+
+  it("says a run held for disk space waits for disk, without the free bytes", () => {
+    const projected = panelComputerLoad({
+      status: "fresh",
+      runs: [
+        {
+          id: "9d4e1b73-0c2f-4a85-b6e9-1f7a3c5d8e22",
+          taskId: "b0a7c0de",
+          demand: { cpu: 2, memoryBytes: 4_294_967_296 },
+          state: "waiting",
+          ahead: 0,
+          reason: "capacity",
+          diskFreeBytes: 3_000_000_000,
+        },
+      ],
+    });
+    expect(projected.runs).toEqual([
+      {
+        taskId: "b0a7c0de",
+        state: "waiting",
+        ahead: 0,
+        demand: { cpu: 2, memoryBytes: 4_294_967_296 },
+        reason: "disk",
+      },
+    ]);
   });
 });

@@ -35,6 +35,49 @@ describe("panelComputerResources", () => {
   });
 });
 
+describe("panelComputerResources load", () => {
+  it("hands each computer its projected line, and unknown where none came", () => {
+    const [first, second] = macBookResourcesView.computers;
+    if (!first || !second) throw new Error("fixture");
+    const projected = panelComputerResources({
+      computers: [
+        {
+          ...first,
+          load: {
+            status: "fresh",
+            runs: [
+              {
+                id: "3a6c8e10-5d2b-4f97-8c14-7e0b9a2d6f55",
+                taskId: "d62d2519",
+                demand: { cpu: 2, memoryBytes: 3_221_225_472 },
+                state: "waiting",
+                ahead: 2,
+                reason: "line",
+                ageMs: 75_000,
+              },
+            ],
+          },
+        },
+        second,
+      ],
+    });
+    expect(projected.computers[0]?.load).toEqual({
+      status: "fresh",
+      runs: [
+        {
+          taskId: "d62d2519",
+          state: "waiting",
+          ahead: 2,
+          demand: { cpu: 2, memoryBytes: 3_221_225_472 },
+          reason: "line",
+          ageMs: 75_000,
+        },
+      ],
+    });
+    expect(projected.computers[1]?.load).toEqual({ status: "unknown" });
+  });
+});
+
 describe("validMemoryUsedBytes", () => {
   it("accepts a figure up to installed memory and refuses one past it", () => {
     expect(validMemoryUsedBytes(100, undefined)).toBe(true);

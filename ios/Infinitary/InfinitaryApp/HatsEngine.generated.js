@@ -12819,12 +12819,12 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
       };
     });
   }
-  function getRankedTokens(ide2, activeTextEditor, visibleTextEditors, forcedHatMap) {
+  function getRankedTokens(ide2, activeTextEditor, visibleTextEditors, forcedHatMap, shared) {
     const editors = getRankedEditors(
       activeTextEditor,
       visibleTextEditors
     );
-    const tokens = editors.flatMap((editor) => {
+    const perEditor = editors.map((editor) => {
       const referencePosition = editor.selections[0].active;
       const displayLineMap = getDisplayLineMap(editor, [referencePosition.line]);
       const tokens2 = editor.visibleRanges.flatMap(
@@ -12839,8 +12839,20 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
           referencePosition.character
         )
       );
-      return tokens2;
+      return { editor, tokens: tokens2 };
     });
+    const tokens = [];
+    let sharedDone = false;
+    for (const { editor, tokens: own2 } of perEditor) {
+      if (shared == null || !shared.editors.includes(editor)) {
+        tokens.push(...own2);
+      } else if (!sharedDone) {
+        sharedDone = true;
+        tokens.push(
+          ...perEditor.filter((other) => shared.editors.includes(other.editor)).flatMap((other) => other.tokens).sort(shared.compare)
+        );
+      }
+    }
     return tokens.map((token, index) => ({
       token,
       rank: -index
@@ -12866,14 +12878,17 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
     oldTokenHats,
     hatStability,
     activeTextEditor,
-    visibleTextEditors
+    visibleTextEditors,
+    sharedRanking
   }) {
     const forcedHatMap = void 0;
     const tokenOldHatMap = getTokenOldHatMap(oldTokenHats);
     const rankedTokens = getRankedTokens(
       ide2,
       activeTextEditor,
-      visibleTextEditors
+      visibleTextEditors,
+      forcedHatMap,
+      sharedRanking
     );
     const context = getHatRankingContext(
       rankedTokens,
@@ -12954,17 +12969,27 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
   }
   const SLOT_SPAN = 2 ** 24;
   class WindowDocument {
-    constructor(lines, starts) {
+    constructor(lines, starts, languageId = "plaintext", id = "window") {
       this.lines = lines;
       this.starts = starts;
+      this.languageId = languageId;
+      this.uri = u.parse(`infinitary://${id.replace(":", "/")}`);
+      this.filename = id;
+      let hash = 0;
+      if (languageId !== "plaintext")
+        for (const line of lines)
+          for (let at = 0; at <= line.text.length; at++)
+            hash = Math.imul(hash, 31) + (line.text.charCodeAt(at) || 10) | 0;
+      this.version = hash;
     }
     lines;
     starts;
-    uri = u.parse("infinitary://window");
-    filename = "window";
-    languageId = "plaintext";
-    version = 0;
+    languageId;
+    uri;
+    filename;
     eol = "LF";
+    /** The words as a version number: the engine's tree-sitter cache is keyed by it, so changed code is read again. */
+    version;
     get lineCount() {
       return this.lines.length;
     }

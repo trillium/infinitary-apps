@@ -768,7 +768,7 @@
   "cardSpentStartWaitUnread": "Wait for {provider} keeps them stopped until a reading shows its allowance back, then your first mate starts them.",
   "cardSpentTryOnce": "If your first mate reaches {provider} on another sign-in, such as a token your own setup passes, trying again sends your messages once; if the allowance is still used up, it pauses again.",
   "cardStaleEndedLine": "No longer applies: {fact}. Nothing on it waits on you.",
-  "cardStaleFactChose": "you chose on another card about the same work at {time}",
+  "cardStaleFactChose": "you chose on another card of {task} at {time}",
   "cardStaleFactDay": "its last revision, at {time}, was over a day ago",
   "cardStaleFactNamedClosed": "{task}, which it names, closed at {time}",
   "cardStaleFactNamedStarted": "{task}, which it names, started at {time}",

@@ -8,6 +8,7 @@ import {
   settledLineOf,
 } from "@shared/endedCard";
 import { withoutPlanStepsPanel } from "@shared/planStepsInBody";
+import { withoutStaleMark } from "@shared/staleCards";
 import type { CardStore } from "../storage/cardStore";
 import type { StackOrder } from "./stackRanks";
 
@@ -151,7 +152,7 @@ function endedView(card: Card): Card {
   } = card;
   return {
     ...rest,
-    body: withoutPlanStepsPanel(withoutMergeClosesLine(rest.body)),
+    body: withoutStaleMark(withoutPlanStepsPanel(withoutMergeClosesLine(rest.body))),
     actions: [],
     corner: endedCornerOf(),
     noteDone: endedCloseOf(),

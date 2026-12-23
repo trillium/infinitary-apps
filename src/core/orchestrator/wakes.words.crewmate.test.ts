@@ -23,7 +23,7 @@ const unknownSecret = await secretsReceipt("unknown");
 const CASES: WordsCases<CrewmateOtherWakeKind> = {
   "card-no-longer-applies": [
     {
-      name: "the stale card check ended a card whose task closed (docs/stale-cards.md)",
+      name: "the stale check ended a card the captain had seen after they wrote about its task (docs/stale-cards.md)",
       wake: {
         facts: {
           kind: "card-no-longer-applies",
@@ -31,12 +31,42 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
           card: "card-4c1e9a-take-mini0-out",
           title: "Take mini0 out of the runner pool?",
           about: { id: "task-204", title: "Take mini0 out of the runner pool" },
-          // 1:11 AM in the test's time zone, as the captain wrote.
-          fact: { kind: "captain-wrote", at: new Date(2026, 11, 22, 1, 11).getTime() },
+          fact: { kind: "captain-wrote", at: Date.UTC(2026, 11, 22, 9, 11) },
+          shown: true,
         },
       },
       words:
-        'The app ended your card card-4c1e9a-take-mini0-out "Take mini0 out of the runner pool?" in place, since you wrote about the same work at 1:11 AM. The captain no longer has buttons on it; it shows a Close and says it no longer applies. If the question still matters, show it again with what changed. Call emit_card with the same id to show it again, or carry on if nothing is needed from the captain.',
+        'The app ended your card card-4c1e9a-take-mini0-out "Take mini0 out of the runner pool?" in place, since the captain wrote a message about the same task or project at 2026-12-22T09:11:00.000Z. The captain had seen it, so it stays on their stack as an ended card that says it no longer applies, with a Close and no buttons. If the question still matters, show it again with what changed. Call emit_card with the same id to show it again, or carry on if nothing is needed from the captain.',
+    },
+    {
+      name: "the stale check ended a card the captain had not seen, so it left their stack",
+      wake: {
+        facts: {
+          kind: "card-no-longer-applies",
+          lane: "crewmate",
+          card: "card-7d2b10-switch-lanes",
+          title: "Switch the runner lanes?",
+          fact: { kind: "task-closed", at: Date.UTC(2026, 11, 22, 11, 33) },
+          shown: false,
+        },
+      },
+      words:
+        'The app ended your card card-7d2b10-switch-lanes "Switch the runner lanes?" in place, since the card\'s task closed at 2026-12-22T11:33:00.000Z. The captain had not seen it, so it left their stack. If the question still matters, show it again with what changed. Call emit_card with the same id to show it again, or carry on if nothing is needed from the captain.',
+    },
+    {
+      name: "the stale check ended a first mate card the captain had seen, and its words name the first mate's tool",
+      wake: {
+        facts: {
+          kind: "card-no-longer-applies",
+          lane: "firstmate",
+          card: "card-9a3c51-pick-runner",
+          title: "Which runner takes the phone checks?",
+          fact: { kind: "captain-chose", at: Date.UTC(2026, 11, 22, 10, 5), task: "dotfiles-204" },
+          shown: true,
+        },
+      },
+      words:
+        '[fm-op] The app ended your card card-9a3c51-pick-runner "Which runner takes the phone checks?" in place, since the captain chose a button on another card of dotfiles-204 at 2026-12-22T10:05:00.000Z. The captain had seen it, so it stays on their stack as an ended card that says it no longer applies, with a Close and no buttons. If the question still matters, show it again with what changed. Revise it with emit_card under the same id, or put up a new card.',
     },
   ],
   "review-handoff": [

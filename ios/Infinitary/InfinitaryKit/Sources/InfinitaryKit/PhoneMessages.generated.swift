@@ -1292,7 +1292,7 @@ public enum PhoneMessages {
     public static func `cardSpentStartWaitUnread`(`provider`: String) -> String { PhoneWords.format("cardSpentStartWaitUnread", [`provider`]) }
     public static func `cardSpentTryOnce`(`provider`: String) -> String { PhoneWords.format("cardSpentTryOnce", [`provider`]) }
     public static func `cardStaleEndedLine`(`fact`: String) -> String { PhoneWords.format("cardStaleEndedLine", [`fact`]) }
-    public static func `cardStaleFactChose`(`time`: String) -> String { PhoneWords.format("cardStaleFactChose", [`time`]) }
+    public static func `cardStaleFactChose`(`task`: String, `time`: String) -> String { PhoneWords.format("cardStaleFactChose", [`task`, `time`]) }
     public static func `cardStaleFactDay`(`time`: String) -> String { PhoneWords.format("cardStaleFactDay", [`time`]) }
     public static func `cardStaleFactNamedClosed`(`task`: String, `time`: String) -> String { PhoneWords.format("cardStaleFactNamedClosed", [`task`, `time`]) }
     public static func `cardStaleFactNamedStarted`(`task`: String, `time`: String) -> String { PhoneWords.format("cardStaleFactNamedStarted", [`task`, `time`]) }
@@ -10497,7 +10497,7 @@ extension PhoneWords {
         "cardSpentStartWaitUnread": ["provider"],
         "cardSpentTryOnce": ["provider"],
         "cardStaleEndedLine": ["fact"],
-        "cardStaleFactChose": ["time"],
+        "cardStaleFactChose": ["task", "time"],
         "cardStaleFactDay": ["time"],
         "cardStaleFactNamedClosed": ["task", "time"],
         "cardStaleFactNamedStarted": ["task", "time"],

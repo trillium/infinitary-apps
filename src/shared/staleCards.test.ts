@@ -22,8 +22,8 @@ describe("the stale card's words", () => {
         "its author showed a newer card on the same task at 1:11 AM",
       ],
       [
-        { kind: "captain-chose", at: AT_111 },
-        "you chose on another card about the same work at 1:11 AM",
+        { kind: "captain-chose", at: AT_111, task: "dotfiles-204" },
+        "you chose on another card of dotfiles-204 at 1:11 AM",
       ],
       [{ kind: "captain-wrote", at: AT_111 }, "you wrote about the same work at 1:11 AM"],
       [

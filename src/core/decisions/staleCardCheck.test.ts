@@ -2,6 +2,7 @@ import type { Card } from "@shared/cards";
 import type { DecisionAnswer } from "@shared/decisions";
 import type { StaleFact } from "@shared/staleCards";
 import { describe, expect, it } from "vitest";
+import type { StaleAsked } from "../storage/staleCardAsks";
 import {
   STALE_ASK_EVERY_MS,
   STALE_ASKS_PER_PASS,
@@ -51,8 +52,11 @@ function harness(
     allowed?: boolean;
     typing?: (id: string) => boolean;
     revise?: (id: string) => Card | undefined;
+    /** The memory a restart keeps; a second check built on the same one is the restarted app. */
+    kept?: Map<string, StaleAsked>;
   } = {},
 ) {
+  const kept = options.kept ?? new Map<string, StaleAsked>();
   const clock = { t: NOW };
   const log: string[] = [];
   const asked: Parameters<StaleCheckSeams["decide"]>[1][] = [];
@@ -70,6 +74,12 @@ function harness(
     end: (c, fact) => (log.push(`end ${c.id} ${fact.kind}`), true),
     mark: (c, fact) => (log.push(`mark ${c.id} ${fact.kind}`), true),
     wake: (c, fact) => log.push(`wake ${c.id} ${fact.kind}`),
+    asks: {
+      get: (id) => kept.get(id),
+      set: (id, asked) => void kept.set(id, asked),
+      ids: () => [...kept.keys()],
+      delete: (id) => void kept.delete(id),
+    },
   };
   return { check: new StaleCardCheck(seams), clock, log, asked };
 }
@@ -149,6 +159,25 @@ describe("when the check asks", () => {
     expect(f.asked).toHaveLength(2);
   });
 
+  it("asks again on the next pass when the call failed, since a failure is not an ask", async () => {
+    const f = harness({
+      answers: (call) => (call === 1 ? answer("unclear", "failed") : answer("current")),
+    });
+    await f.check.run();
+    await f.check.run();
+    expect(f.asked).toHaveLength(2);
+  });
+
+  it("asks nothing again about the same facts after a restart", async () => {
+    const kept = new Map<string, StaleAsked>();
+    const before = harness({ kept });
+    await before.check.run();
+    expect(before.asked).toHaveLength(1);
+    const restarted = harness({ kept });
+    await restarted.check.run();
+    expect(restarted.asked).toEqual([]);
+  });
+
   it("asks at most a handful of cards in one pass and the rest on the next", async () => {
     const many = Array.from({ length: STALE_ASKS_PER_PASS + 3 }, (_, at) => ({
       card: card(`card-${at}`),
@@ -185,7 +214,7 @@ describe("what the model reads", () => {
       card_buttons: "Keep it held | Accept: check after merge",
       card_words: "Check after merge",
       now: new Date(NOW).toISOString(),
-      facts_that_moved: `${new Date(WROTE.at).toISOString()}: you wrote about the same work at 1:11 AM`,
+      facts_that_moved: `${new Date(WROTE.at).toISOString()}: the captain wrote a message about the same task or project at ${new Date(WROTE.at).toISOString()}`,
     });
   });
 

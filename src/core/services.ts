@@ -1283,6 +1283,7 @@ export async function createServices(
   });
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
   const staleCards = startStaleCards({
+    db,
     tasks,
     cards: cardStore,
     supervisor,

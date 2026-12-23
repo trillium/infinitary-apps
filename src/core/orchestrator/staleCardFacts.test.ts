@@ -46,7 +46,7 @@ function reads(patch: Partial<StaleReads> = {}): StaleReads {
   return {
     now: NOW,
     task: (id) => (id === "t-204" ? task() : undefined),
-    taskByKey: () => undefined,
+    tasksNamedIn: () => [],
     lastRevisionAt: () => REVISED,
     newerCardAt: () => undefined,
     captainChoseAt: () => undefined,
@@ -78,26 +78,25 @@ describe("the facts behind a card", () => {
     );
     expect(facts).toEqual([
       { kind: "captain-wrote", at: REVISED + 1_000 },
-      { kind: "captain-chose", at: REVISED + 2_000 },
+      { kind: "captain-chose", at: REVISED + 2_000, task: "dotfiles-204" },
       { kind: "newer-card", at: REVISED + 3_000 },
     ]);
   });
 
   it("reads a task the card names closing or starting after its last revision, never the card's own", () => {
-    const named = (id: string): StaleTask | undefined =>
-      id === "dotfiles-234"
-        ? task({
-            id: "t-234",
-            key: "dotfiles-234",
-            closedAt: REVISED + 5_000,
-            startedAt: REVISED + 4_000,
-          })
-        : id === "dotfiles-204"
-          ? task()
-          : undefined;
+    const dotfiles234 = task({
+      id: "t-234",
+      key: "dotfiles-234",
+      closedAt: REVISED + 5_000,
+      startedAt: REVISED + 4_000,
+    });
+    const named = (text: string): StaleTask[] => [
+      ...(text.includes("dotfiles-234") ? [dotfiles234] : []),
+      ...(text.includes("dotfiles-204") ? [task()] : []),
+    ];
     const facts = staleFactsOf(
       card({ body: "<p>Does this hold after dotfiles-234 and dotfiles-204 ship?</p>" }),
-      reads({ taskByKey: named }),
+      reads({ tasksNamedIn: named }),
     );
     expect(facts).toEqual([
       { kind: "named-started", at: REVISED + 4_000, task: "dotfiles-234" },
@@ -110,13 +109,14 @@ describe("the facts behind a card", () => {
       staleFactsOf(
         card({ body: "<p>After dotfiles-234.</p>" }),
         reads({
-          taskByKey: () =>
+          tasksNamedIn: () => [
             task({
               id: "t-234",
               key: "dotfiles-234",
               closedAt: REVISED - 1,
               startedAt: REVISED - 9,
             }),
+          ],
         }),
       ),
     ).toEqual([]);
@@ -162,5 +162,15 @@ describe("the cards the check leaves out", () => {
     expect(exempt({ continues: true })).toBe(true);
     expect(exempt({ requiredActions: [] })).toBe(true);
     expect(exempt({}, () => true)).toBe(true);
+  });
+
+  it("leaves out a card whose button carries an effect or a care, a browser hand-off and a design-only card", () => {
+    expect(
+      exempt({
+        actions: [{ id: "yes", label: "Yes", effect: { kind: "settle", mode: "discard" } }],
+      }),
+    ).toBe(true);
+    expect(exempt({ actions: [{ id: "yes", label: "Yes", care: "reviewed" }] })).toBe(true);
+    expect(exempt({ designOnly: true })).toBe(true);
   });
 });

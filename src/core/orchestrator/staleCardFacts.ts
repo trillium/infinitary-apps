@@ -1,19 +1,7 @@
 import type { Card } from "@shared/cards";
+import { cardWords } from "@shared/cardWords";
 import { mergeActionsOf } from "@shared/mergeHeld";
 import type { StaleFact } from "@shared/staleCards";
-import { TASK_KEYS_MAX } from "@shared/taskKeys";
-
-/**
- * A word that may name a task: a project's short key or its name, a hyphen
- * and a number (`FI3-594`, `dotfiles-234`). Only a word the record finds a
- * task for counts (`StaleReads.taskByKey`), as a body links one.
- */
-const KEY_WORD =
-  /(?<![A-Za-z0-9_-])[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z][A-Za-z0-9]*)*-[0-9]{1,9}(?![A-Za-z0-9_-])/g;
-
-function keyWords(text: string): string[] {
-  return [...new Set(text.match(KEY_WORD) ?? [])].slice(0, TASK_KEYS_MAX);
-}
 
 export const STALE_DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -34,12 +22,13 @@ export type StaleTask = {
 export type StaleReads = {
   now: number;
   task(id: string): StaleTask | undefined;
-  taskByKey(key: string): StaleTask | undefined;
+  /** The tasks a text names by key or by a project's name, as a body links them. */
+  tasksNamedIn(text: string): StaleTask[];
   /** When the card's words were last written: its newest revision, else its first writing. */
   lastRevisionAt(card: Card): number;
   /** When its author showed a newer card on the same task, past `since`. */
   newerCardAt(card: Card, since: number): number | undefined;
-  /** When the captain last chose on another card of the same project, past `since`. */
+  /** When the captain last chose one of another card's own buttons on the same task, past `since`. */
   captainChoseAt(card: Card, project: string | undefined, since: number): number | undefined;
   /** When the captain last wrote about the same task or project, past `since`. */
   captainWroteAt(card: Card, project: string | undefined, since: number): number | undefined;
@@ -48,12 +37,19 @@ export type StaleReads = {
 /**
  * The cards the check never judges: the app's own, which hold facts only the
  * app can settle (merge cards, Secrets, consents, validation requests,
- * required-action steps), a consent its crewmate goes on from, a card
- * waiting on its author's answer, and a note, which asks nothing and goes to
- * the morning digest.
+ * required-action steps, an allowance offer, a browser hand-off and any
+ * button with an effect), a consent its crewmate goes on from, a card
+ * waiting on its author's answer, and a note, which asks nothing.
  */
-export function staleExempt(card: Card, isValidationCard: (card: Card) => boolean): boolean {
+export function staleExempt(card: Card, holdsConsent: (card: Card) => boolean): boolean {
+  // Any effect on a button is a consent ask (as `automaticChoice` reads it): only the captain's click answers it.
+  const effects = card.actions.some(
+    (action) => action.effect || action.care || action.passes || action.sendDraft,
+  );
   return (
+    effects ||
+    card.designOnly === true ||
+    (card.attachment?.kind === "browser" && Boolean(card.attachment.handoff)) ||
     card.author === "host" ||
     card.actions.length === 0 ||
     card.awaiting !== undefined ||
@@ -61,7 +57,7 @@ export function staleExempt(card: Card, isValidationCard: (card: Card) => boolea
     card.requiredActions !== undefined ||
     card.risk !== undefined ||
     mergeActionsOf(card).length > 0 ||
-    isValidationCard(card)
+    holdsConsent(card)
   );
 }
 
@@ -74,12 +70,12 @@ export function staleFactsOf(card: Card, reads: StaleReads): StaleFact[] {
   const newer = card.taskId ? reads.newerCardAt(card, since) : undefined;
   if (newer !== undefined) facts.push({ kind: "newer-card", at: newer });
   const chose = reads.captainChoseAt(card, own?.projectId, since);
-  if (chose !== undefined) facts.push({ kind: "captain-chose", at: chose });
+  if (chose !== undefined)
+    facts.push({ kind: "captain-chose", at: chose, ...(own ? { task: own.key } : {}) });
   const wrote = reads.captainWroteAt(card, own?.projectId, since);
   if (wrote !== undefined) facts.push({ kind: "captain-wrote", at: wrote });
-  for (const key of keyWords(`${card.title}\n${card.body}`)) {
-    const named = reads.taskByKey(key);
-    if (!named || named.id === card.taskId) continue;
+  for (const named of reads.tasksNamedIn(`${card.title}\n${cardWords(card.body)}`)) {
+    if (named.id === card.taskId) continue;
     if (named.closedAt != null && named.closedAt > since)
       facts.push({ kind: "named-closed", at: named.closedAt, task: named.key });
     if (named.startedAt != null && named.startedAt > since)

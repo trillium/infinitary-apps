@@ -1436,7 +1436,7 @@
     <string name="cardSpentStartWaitUnread">選擇「等待 %1$s」後，它們會保持停止，直到讀數顯示額度恢復，然後由你的大副啟動。</string>
     <string name="cardSpentTryOnce">如果你的大副透過另一個登入（例如你自己的設定傳入的權杖）連到 %1$s，再試一次會把你的訊息送出一次；如果額度仍已用完，它會再次暫停。</string>
     <string name="cardStaleEndedLine">No longer applies: %1$s. Nothing on it waits on you.</string>
-    <string name="cardStaleFactChose">you chose on another card about the same work at %1$s</string>
+    <string name="cardStaleFactChose">you chose on another card of %1$s at %2$s</string>
     <string name="cardStaleFactDay">its last revision, at %1$s, was over a day ago</string>
     <string name="cardStaleFactNamedClosed">%1$s, which it names, closed at %2$s</string>
     <string name="cardStaleFactNamedStarted">%1$s, which it names, started at %2$s</string>
@@ -6206,7 +6206,7 @@
     <string name="settingsDecisionUseSavedResetName">使用已儲存的重設還是等待</string>
     <string name="settingsDecisionUseSavedResetReads">當工作在等待一個開啟了「自動使用已儲存的重設」的 Codex 帳號時，它權衡是使用一次已儲存的重設，還是等待額度恢復。它讀取該帳號的方案、每項額度的剩餘量和恢復時間、持有的已儲存的重設次數，以及等待中的工作。</string>
     <string name="settingsDecisionUseStaleCardsName">Cards that no longer apply</string>
-    <string name="settingsDecisionUseStaleCardsReads">When something behind an open card from a crewmate or your first mate moves, such as its task closing, a newer card on the same task, your own words about the work or a day passing, one question asks whether the card still applies. It reads the card\'s title and words and what moved, with when. A card it finds overtaken ends in place with the reason and its author is told once; one it cannot judge gets a line at its top saying what changed.</string>
+    <string name="settingsDecisionUseStaleCardsReads">When something behind an open card from a crewmate or your first mate moves, such as its task closing, a newer card on the same task, your own words about the work or a day passing, one question asks whether the card still applies. It sends the card\'s title, its words, its buttons\' labels, whether a crewmate or the first mate wrote it, and what moved, with when. A card it finds overtaken ends in place with the reason and its author is told once; one it cannot judge gets a line at its top saying what changed.</string>
     <string name="settingsDecisionUseTagsName">自動為任務加上標籤</string>
     <string name="settingsDecisionUseTagsReads">有標籤的專案中的每個新任務都會與這些標籤對照，並獲得符合的標籤。它讀取任務的標題、目標和你的原話、所屬專案以及它所屬的任務。</string>
     <string name="settingsDecisionsActions">決定模型動作</string>

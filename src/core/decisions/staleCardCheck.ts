@@ -1,4 +1,5 @@
 import type { Card } from "@shared/cards";
+import { cardWords } from "@shared/cardWords";
 import type {
   DecisionAnswer,
   DecisionCaller,
@@ -6,8 +7,9 @@ import type {
   DecisionState,
 } from "@shared/decisions";
 import type { DecisionUseId } from "@shared/decisionUses";
-import { newestFact, type StaleFact, staleFactEnglish, withoutStaleMark } from "@shared/staleCards";
+import { newestFact, type StaleFact, staleFactServed, withoutStaleMark } from "@shared/staleCards";
 import { staleFingerprint } from "../orchestrator/staleCardFacts";
+import type { StaleAsked } from "../storage/staleCardAsks";
 
 /**
  * The stale card check (docs/stale-cards.md): when a typed fact behind an
@@ -36,22 +38,17 @@ export const STALE_CARD_QUESTION: DecisionQuestion = {
   abstain: "unclear",
 };
 
-const CLIP_AT = 4_000;
+const STALE_WORDS_LIMIT = 4_000;
 const TAIL = 1_000;
 // i18n-exempt: marks the cut in text served to the decision model
-// i18n-exempt: served to the decision model, never shown to a person
 const MIDDLE = "\n[... middle left out ...]\n";
 
-/** The card's words as the model reads them: tags taken out, blanks folded, both ends kept. */
+/** The card's words as the model reads them: its text, both ends kept past the limit. */
 export function staleCardText(body: string): string {
-  const text = body
-    .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, "")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/[ \t]+/g, " ")
-    .replace(/\n\s*\n+/g, "\n\n")
-    .trim();
-  return text.length <= CLIP_AT ? text : text.slice(0, CLIP_AT - TAIL) + MIDDLE + text.slice(-TAIL);
+  const text = cardWords(body).trim();
+  return text.length <= STALE_WORDS_LIMIT
+    ? text
+    : text.slice(0, STALE_WORDS_LIMIT - TAIL) + MIDDLE + text.slice(-TAIL);
 }
 
 export function staleCardState(
@@ -68,7 +65,7 @@ export function staleCardState(
       card_words: staleCardText(withoutStaleMark(card.body)),
       now: new Date(now).toISOString(),
       facts_that_moved: facts
-        .map((fact) => `${new Date(fact.at).toISOString()}: ${staleFactEnglish(fact)}`)
+        .map((fact) => `${new Date(fact.at).toISOString()}: ${staleFactServed(fact)}`)
         .join("\n"),
     },
   };
@@ -96,6 +93,13 @@ export type StaleCheckSeams = {
   mark(card: Card, fact: StaleFact): boolean;
   /** Tell the card's author, once. */
   wake(card: Card, fact: StaleFact): void;
+  /** What was last asked of each card, kept past a restart. */
+  asks: {
+    get(cardId: string): StaleAsked | undefined;
+    set(cardId: string, asked: StaleAsked): void;
+    ids(): string[];
+    delete(cardId: string): void;
+  };
 };
 
 /** At most one question per card in this long. */
@@ -104,13 +108,14 @@ export const STALE_ASK_EVERY_MS = 60 * 60 * 1000;
 export const STALE_ASKS_PER_PASS = 8;
 const STALE_DEADLINE_MS = 30_000;
 
-type Asked = { at: number; fingerprint: string };
-
 export class StaleCardCheck {
-  private readonly asked = new Map<string, Asked>();
   private running: Promise<number> | undefined;
 
   constructor(private readonly seams: StaleCheckSeams) {}
+
+  private get asked() {
+    return this.seams.asks;
+  }
 
   /** One pass; passes never overlap. Returns how many cards it asked about. */
   run(): Promise<number> {
@@ -124,7 +129,7 @@ export class StaleCardCheck {
     const { seams } = this;
     if (!seams.allowsUse("stale-cards")) return 0;
     const now = seams.now();
-    for (const id of this.asked.keys()) if (!seams.current(id)) this.asked.delete(id);
+    for (const id of this.asked.ids()) if (!seams.current(id)) this.asked.delete(id);
     let asks = 0;
     for (const { card, facts } of seams.candidates()) {
       if (asks >= STALE_ASKS_PER_PASS) break;
@@ -134,13 +139,13 @@ export class StaleCardCheck {
       if (last && (last.fingerprint === fingerprint || now - last.at < STALE_ASK_EVERY_MS))
         continue;
       asks += 1;
-      this.asked.set(card.id, { at: now, fingerprint });
-      await this.ask(card, facts);
+      if (await this.ask(card, facts)) this.asked.set(card.id, { at: now, fingerprint });
     }
     return asks;
   }
 
-  private async ask(card: Card, facts: StaleFact[]): Promise<void> {
+  /** Whether the model answered: a failed call is not an ask, and the card is read again next pass. */
+  private async ask(card: Card, facts: StaleFact[]): Promise<boolean> {
     const { seams } = this;
     const signal = AbortSignal.timeout(STALE_DEADLINE_MS);
     const answers = await seams.decide(
@@ -150,17 +155,18 @@ export class StaleCardCheck {
       signal,
     );
     const answer = answers.applies;
-    if (!answer || answer.outcome === "failed") return;
+    if (!answer || answer.outcome === "failed") return false;
     const fact = newestFact(facts);
-    if (!fact) return;
+    if (!fact) return true;
     const now = seams.current(card.id);
     // A revision or a choice while the model read it makes the answer about a card that is gone.
     if (!now || now.offerId !== card.offerId || now.body !== card.body || seams.typing(card.id))
-      return;
+      return true;
     if (answer.outcome === "answered" && answer.value === "overtaken") {
       if (seams.end(now, fact)) seams.wake(now, fact);
     } else if (answer.value === "unclear" || answer.outcome === "abstained") {
       seams.mark(now, fact);
     }
+    return true;
   }
 }

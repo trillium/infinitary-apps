@@ -202,6 +202,7 @@ Each reason you want a card gone has one way:
 - **No, none of these**: press **Decline**. The card closes, and its author goes on without those choices.
 - **Settled elsewhere**: type where it was settled and press **Decline**. The card closes, and its author reads that work and goes on from it without redoing or undoing it.
 - **No longer applies**: type why and press **Decline**. The card closes, and its author drops the question.
+- **The app found it overtaken**: a card whose task closed, or that your own words or a newer card settled, can end by itself, marked **Ended** with a line saying what changed and when; one it cannot judge gets a line at its top and keeps its buttons. Turn this off in **Settings**, **Intelligence**, **Decisions**, **Cards that no longer apply**.
 - **Not yet**: press **Put aside**. The card hides, and its work still waits on you.
 - **Talk it over**: type your words and press **Chat**. The card stays open while its author answers, revises or withdraws it.
 - **Seen and done with**: press **Close** on an ended card, or **Got it** on a note. The card leaves your screen and the record stays unchanged.

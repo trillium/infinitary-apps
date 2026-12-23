@@ -1286,7 +1286,7 @@ cardSpentStartWaitLine	provider,time
 cardSpentStartWaitUnread	provider	
 cardSpentTryOnce	provider	
 cardStaleEndedLine	fact	
-cardStaleFactChose	time	
+cardStaleFactChose	task,time	
 cardStaleFactDay	time	
 cardStaleFactNamedClosed	task,time	
 cardStaleFactNamedStarted	task,time	

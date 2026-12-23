@@ -1292,7 +1292,7 @@ object PhoneMessages {
     fun `cardSpentStartWaitUnread`(`provider`: String): String = PhoneWords.format("cardSpentStartWaitUnread", listOf(`provider`))
     fun `cardSpentTryOnce`(`provider`: String): String = PhoneWords.format("cardSpentTryOnce", listOf(`provider`))
     fun `cardStaleEndedLine`(`fact`: String): String = PhoneWords.format("cardStaleEndedLine", listOf(`fact`))
-    fun `cardStaleFactChose`(`time`: String): String = PhoneWords.format("cardStaleFactChose", listOf(`time`))
+    fun `cardStaleFactChose`(`task`: String, `time`: String): String = PhoneWords.format("cardStaleFactChose", listOf(`task`, `time`))
     fun `cardStaleFactDay`(`time`: String): String = PhoneWords.format("cardStaleFactDay", listOf(`time`))
     fun `cardStaleFactNamedClosed`(`task`: String, `time`: String): String = PhoneWords.format("cardStaleFactNamedClosed", listOf(`task`, `time`))
     fun `cardStaleFactNamedStarted`(`task`: String, `time`: String): String = PhoneWords.format("cardStaleFactNamedStarted", listOf(`task`, `time`))

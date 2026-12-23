@@ -1,4 +1,4 @@
-import { type StaleFact, staleFactEnglish } from "@shared/staleCards";
+import { type StaleFact, staleFactServed } from "@shared/staleCards";
 import { appTool, seatTool } from "../axi/appToolWords";
 import type { TypedWake } from "./wakes";
 
@@ -15,10 +15,12 @@ export type CardNoLongerAppliesFacts = {
   title: string;
   about?: { id: string; title: string };
   fact: StaleFact;
+  /** The captain had seen the card, so it stays on their stack as an ended card; otherwise it left the stack. */
+  shown: boolean;
 };
 
 export function cardNoLongerAppliesWake(
-  card: { id: string; title: string; lifecycleId?: string },
+  card: { id: string; title: string; lifecycleId?: string; seen?: boolean; minimized?: boolean },
   task: { id: string; title: string } | undefined,
   fact: StaleFact,
   lane: "crewmate" | "firstmate",
@@ -31,15 +33,20 @@ export function cardNoLongerAppliesWake(
       title: card.title,
       ...(task ? { about: { id: task.id, title: task.title } } : {}),
       fact,
+      shown: card.seen === true && card.minimized !== true,
     },
     once: `card-no-longer-applies:${card.id}:${card.lifecycleId ?? ""}`,
   };
 }
 
 export function renderCardNoLongerApplies(facts: CardNoLongerAppliesFacts): string {
-  const moved = staleFactEnglish(facts.fact);
+  const moved = staleFactServed(facts.fact);
   // i18n-exempt: served to the card's author, not shown to a person
-  const ended = `The app ended your card ${facts.card} "${facts.title}" in place, since ${moved}. The captain no longer has buttons on it; it shows a Close and says it no longer applies. If the question still matters, show it again with what changed.`;
+  // i18n-exempt: served to the card's author, not shown to a person
+  const where = facts.shown
+    ? "The captain had seen it, so it stays on their stack as an ended card that says it no longer applies, with a Close and no buttons."
+    : "The captain had not seen it, so it left their stack.";
+  const ended = `The app ended your card ${facts.card} "${facts.title}" in place, since ${moved}. ${where} If the question still matters, show it again with what changed.`;
   // i18n-exempt: served to the card's author, not shown to a person
   if (facts.lane === "firstmate")
     return `[fm-op] ${ended} Revise it with ${seatTool("emit_card")} under the same id, or put up a new card.`;

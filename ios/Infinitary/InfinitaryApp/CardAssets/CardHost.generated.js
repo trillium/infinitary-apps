@@ -48655,14 +48655,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `No longer applies: ${fact}. Nothing on it waits on you.`;
   }
   function cardStaleFactChose(input2) {
+    const task = input2.task;
     const time2 = input2.time;
     switch (currentLanguage()) {
       case "en-XA":
-        return `[ýöû çĥöšé öñ áñöţĥéŕ çáŕð áƀöûţ ţĥé šáɱé ŵöŕķ áţ ${time2} ~~~~~~~~~~~~~~~~~]`;
+        return `[ýöû çĥöšé öñ áñöţĥéŕ çáŕð öƒ ${task} áţ ${time2} ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮you chose on another card about the same work at ‬${time2}`;
+        return `‮you chose on another card of ‬${task}‮ at ‬${time2}`;
     }
-    return `you chose on another card about the same work at ${time2}`;
+    return `you chose on another card of ${task} at ${time2}`;
   }
   function cardStaleFactDay(input2) {
     const time2 = input2.time;
@@ -160378,11 +160379,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsDecisionUseStaleCardsReads() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Ŵĥéñ šöɱéţĥîñĝ ƀéĥîñð áñ öþéñ çáŕð ƒŕöɱ á çŕéŵɱáţé öŕ ýöûŕ ƒîŕšţ ɱáţé ɱöṽéš, šûçĥ áš îţš ţášķ çļöšîñĝ, á ñéŵéŕ çáŕð öñ ţĥé šáɱé ţášķ, ýöûŕ öŵñ ŵöŕðš áƀöûţ ţĥé ŵöŕķ öŕ á ðáý þáššîñĝ, öñé ǫûéšţîöñ ášķš ŵĥéţĥéŕ ţĥé çáŕð šţîļļ áþþļîéš. Îţ ŕéáðš ţĥé çáŕð'š ţîţļé áñð ŵöŕðš áñð ŵĥáţ ɱöṽéð, ŵîţĥ ŵĥéñ. Å çáŕð îţ ƒîñðš öṽéŕţáķéñ éñðš îñ þļáçé ŵîţĥ ţĥé ŕéášöñ áñð îţš áûţĥöŕ îš ţöļð öñçé; öñé îţ çáññöţ ĵûðĝé ĝéţš á ļîñé áţ îţš ţöþ šáýîñĝ ŵĥáţ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ŵĥéñ šöɱéţĥîñĝ ƀéĥîñð áñ öþéñ çáŕð ƒŕöɱ á çŕéŵɱáţé öŕ ýöûŕ ƒîŕšţ ɱáţé ɱöṽéš, šûçĥ áš îţš ţášķ çļöšîñĝ, á ñéŵéŕ çáŕð öñ ţĥé šáɱé ţášķ, ýöûŕ öŵñ ŵöŕðš áƀöûţ ţĥé ŵöŕķ öŕ á ðáý þáššîñĝ, öñé ǫûéšţîöñ ášķš ŵĥéţĥéŕ ţĥé çáŕð šţîļļ áþþļîéš. Îţ šéñðš ţĥé çáŕð'š ţîţļé, îţš ŵöŕðš, îţš ƀûţţöñš' ļáƀéļš, ŵĥéţĥéŕ á çŕéŵɱáţé öŕ ţĥé ƒîŕšţ ɱáţé ŵŕöţé îţ, áñð ŵĥáţ ɱöṽéð, ŵîţĥ ŵĥéñ. Å çáŕð îţ ƒîñðš öṽéŕţáķéñ éñðš îñ þļáçé ŵîţĥ ţĥé ŕéášöñ áñð îţš áûţĥöŕ îš ţöļð öñçé; öñé îţ çáññöţ ĵûðĝé ĝéţš á ļîñé áţ îţš ţöþ šáýîñĝ ŵĥáţ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮When something behind an open card from a crewmate or your first mate moves, such as its task closing, a newer card on the same task, your own words about the work or a day passing, one question asks whether the card still applies. It reads the card's title and words and what moved, with when. A card it finds overtaken ends in place with the reason and its author is told once; one it cannot judge gets a line at its top saying what changed.‬`;
+        return `‮When something behind an open card from a crewmate or your first mate moves, such as its task closing, a newer card on the same task, your own words about the work or a day passing, one question asks whether the card still applies. It sends the card's title, its words, its buttons' labels, whether a crewmate or the first mate wrote it, and what moved, with when. A card it finds overtaken ends in place with the reason and its author is told once; one it cannot judge gets a line at its top saying what changed.‬`;
     }
-    return `When something behind an open card from a crewmate or your first mate moves, such as its task closing, a newer card on the same task, your own words about the work or a day passing, one question asks whether the card still applies. It reads the card's title and words and what moved, with when. A card it finds overtaken ends in place with the reason and its author is told once; one it cannot judge gets a line at its top saying what changed.`;
+    return `When something behind an open card from a crewmate or your first mate moves, such as its task closing, a newer card on the same task, your own words about the work or a day passing, one question asks whether the card still applies. It sends the card's title, its words, its buttons' labels, whether a crewmate or the first mate wrote it, and what moved, with when. A card it finds overtaken ends in place with the reason and its author is told once; one it cannot judge gets a line at its top saying what changed.`;
   }
   function settingsDecisionUseTagsName() {
     switch (currentLanguage()) {
@@ -289893,7 +289894,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardSpentStartWaitUnread": ["provider"],
     "cardSpentTryOnce": ["provider"],
     "cardStaleEndedLine": ["fact"],
-    "cardStaleFactChose": ["time"],
+    "cardStaleFactChose": ["task", "time"],
     "cardStaleFactDay": ["time"],
     "cardStaleFactNamedClosed": ["task", "time"],
     "cardStaleFactNamedStarted": ["task", "time"],

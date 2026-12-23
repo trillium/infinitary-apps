@@ -5,9 +5,11 @@
       "kind": "feature",
       "area": "cards",
       "title": "Cards that no longer apply end or say what changed",
-      "body": "When something behind an open decision card moves, such as its task closing, a newer card, your words about the same work or a day passing, a small model checks whether the card still applies. An overtaken card ends in place with a line saying what changed and when; an unclear one gets a line at the top and keeps its buttons. Settings, Decisions, Cards that no longer apply turns it off.",
-      "noPicture": "A card gains an app line and an Ended mark that depend on live records; a row is added to the Decisions list in Settings.",
-      "noDocsSite": "The docs site has no page on decision uses or card endings; the repository's stale cards page holds it.",
+      "body": "When something behind an open decision card moves, such as its task closing, a newer card, your words about the same work or a day passing, a small model checks whether the card still applies. An overtaken card ends in place with a line saying what changed and when; an unclear one gets a line at the top and keeps its buttons. Settings, Intelligence, Decisions, Cards that no longer apply turns it off.",
+      "noPicture": "The ended card and the line at a card's top reuse the stack's existing ended-card and app-line looks, and appear only from live records, so no still can be committed.",
+      "docsSite": [
+        "cards-and-decisions"
+      ],
       "provenance": {
         "origin": "change"
       }

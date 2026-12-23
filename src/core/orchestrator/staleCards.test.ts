@@ -67,10 +67,11 @@ describe("a card the stale check ends", () => {
 
   it("lifts the task's gate and records the withdrawal", () => {
     const f = fixture();
-    const gates = f.gates.length;
+    expect(f.cards.snapshot().some((entry) => entry.taskId === "dotfiles-204")).toBe(true);
     f.cards.stale.end(f.cards.stale.get(f.id) as Card, WROTE);
-    expect(f.gates.length).toBeGreaterThan(gates);
-    expect(f.cardStore.get(f.id)).toBeDefined();
+    // The gate is synced for the task, and no open card of it is left to hold it.
+    expect(f.gates.at(-1)).toBe("dotfiles-204");
+    expect(f.cards.snapshot().some((entry) => entry.taskId === "dotfiles-204")).toBe(false);
     expect(f.cardStore.chosenAction(f.id)).toBe("no-longer-applies");
   });
 
@@ -84,6 +85,33 @@ describe("a card the stale check ends", () => {
     );
     expect(f.cards.stale.end(read, WROTE)).toBe(false);
     expect(f.cards.has(f.id)).toBe(true);
+  });
+});
+
+describe("a marked card that later ends or is resent", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("draws no line about its buttons once it is ended", () => {
+    const f = fixture();
+    seen(f.cards, f.id);
+    f.cards.stale.mark(f.cards.stale.get(f.id) as Card, WROTE);
+    f.cards.stale.end(f.cards.stale.get(f.id) as Card, WROTE);
+    f.cards.flushBroadcast();
+    const kept = f.pushes.at(-1)?.find((entry) => entry.id === f.id) as Card;
+    expect(hasStaleMark(kept.body)).toBe(false);
+  });
+
+  it("loses the line when its author resends the body it had", () => {
+    const f = fixture();
+    f.cards.stale.mark(f.cards.stale.get(f.id) as Card, WROTE);
+    const marked = f.cards.stale.get(f.id) as Card;
+    f.cards.emitCrewmateCard("dotfiles-204", { ...DECISION, id: f.id, body: marked.body }, "m");
+    expect(hasStaleMark((f.cards.stale.get(f.id) as Card).body)).toBe(false);
   });
 });
 

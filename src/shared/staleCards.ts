@@ -20,7 +20,7 @@ export type StaleFact = {
   kind: StaleFactKind;
   /** Epoch ms the fact happened: for `day-passed`, the card's last revision. */
   at: number;
-  /** The task a `named-*` fact is about, as its key. */
+  /** The task a `named-*` or `captain-chose` fact is about, as its key. */
   task?: string;
 };
 
@@ -36,7 +36,7 @@ export function staleFactPart(fact: StaleFact): SaidPart {
     case "newer-card":
       return saidPart("cardStaleFactNewerCard", { time });
     case "captain-chose":
-      return saidPart("cardStaleFactChose", { time });
+      return saidPart("cardStaleFactChose", { task: fact.task ?? "", time });
     case "captain-wrote":
       return saidPart("cardStaleFactWrote", { time });
     case "named-closed":
@@ -90,7 +90,34 @@ export function withoutStaleMark(body: string): string {
   return body.replace(STALE_LINE, "");
 }
 
-/** The fact in English, for the wake its author hears and the notes of a record. */
+/**
+ * The fact as text served to a model - the decision model and the card's
+ * author - in the third person, since "you" in the app's own line is the
+ * captain and a model would read it as itself. Times are ISO.
+ */
+export function staleFactServed(fact: StaleFact): string {
+  const at = new Date(fact.at).toISOString();
+  const task = fact.task ?? "a task";
+  // i18n-exempt: served to a model, never shown to a person
+  switch (fact.kind) {
+    case "task-closed":
+      return `the card's task closed at ${at}`;
+    case "newer-card":
+      return `the card's author showed a newer card on the same task at ${at}`;
+    case "captain-chose":
+      return `the captain chose a button on another card of ${task} at ${at}`;
+    case "captain-wrote":
+      return `the captain wrote a message about the same task or project at ${at}`;
+    case "named-closed":
+      return `${task}, which the card names, closed at ${at}`;
+    case "named-started":
+      return `${task}, which the card names, started at ${at}`;
+    case "day-passed":
+      return `the card's last revision, at ${at}, was over a day ago`;
+  }
+}
+
+/** The fact in English as the app words it to the captain, for notes of a record. */
 export function staleFactEnglish(fact: StaleFact): string {
   return englishOf(staleFactPart(fact) as Said);
 }

@@ -1357,6 +1357,38 @@ The alpha shares none of the App Store app's connection details: its phone key, 
 It shares them with the fork's stable variant instead ("One shared place for the stable and the alpha").
 `INFINITARY_ICON_VARIANT=alpha` makes `scripts/render-phone-icon.mjs` write the alpha icon the way "Generated and bundled assets" describes.
 
+## The alpha rebuilds itself after a merge
+
+`scripts/phone-alpha.ts` keeps the alpha on one iPhone level with the fork's main, with no click.
+It runs as a background job in the login session of a Mac the iPhone is paired with, because signing needs that session's keychain; GitHub never starts it and holds none of its signing material.
+Every five minutes the job brings its own checkout to main, which also updates the script it runs, and decides:
+
+| What it finds | What it does |
+| --- | --- |
+| No merge since the last build changes `ios/Infinitary` (tests aside) or `scripts/build-phone-tailscale.sh` | Nothing |
+| The last build started less than an hour ago | Waits for the hour to end; every merge until then shares the next build |
+| The newest such merge is under 10 minutes old | Waits for merges to settle, at most 30 minutes from the first one |
+| Otherwise | Builds main's newest commit once, signed with the Mac's Apple development identity, and installs it over the alpha |
+| Another run holds the job's folder | Ends at once, so one build runs at a time |
+| The phone does not answer, or refuses while it is locked | Keeps the build and tries again every five minutes, with no new build |
+| The build fails | Tries the same code again hourly, three times in all, then waits for the next phone app merge |
+
+A build counts as installed only when the phone's own list of apps shows its build number, which is the local date and time the build started (`20261222.1920`).
+An install closes the alpha if it is open.
+The job runs outside the computer's line for heavy runs, which takes only a crewmate's own runs; it asks Xcode for at most four jobs, and launchd runs it below the Mac's other work.
+
+Everything the job keeps is in `~/Library/Application Support/infinitary-phone-alpha`: the phone's id (`config.json`, never in the repository), what it built and installed (`state.json`), its checkout, the newest three builds (`builds/`), Xcode's last output (`build.log`) and one line per look (`log.txt`).
+
+| To | Run |
+| --- | --- |
+| Start the job, or start it again after moving the phone or the Mac | `node scripts/phone-alpha.ts install-agent --device <id from xcrun devicectl list devices>` |
+| Build main now, whatever changed | `node scripts/phone-alpha.ts tick --now` |
+| Put a kept build back | `node scripts/phone-alpha.ts install <build>`; the next phone app merge replaces it |
+| Stop the job | `node scripts/phone-alpha.ts remove-agent`; the app and the builds stay |
+
+A run ends with a failure while main's phone app does not build, so `--wrap "<command>"` on `install-agent` can hand the job to a health check that reports its exit.
+A version of the script that cannot start cannot fetch its own fix: once the fix is on main, run `install-agent` again from a current checkout.
+
 ## The fork's stable variant
 
 `Stable.xcconfig` builds a second personal build, named S and the upstream release such as "S 0.8.20", beside the alpha: `INF_BASE_ID` `com.trillium.infinitary.stable`, team `85PWBA3B59`, icon `AppIcon-Stable` (the design skill's app icon with an S mark), link scheme `infinitary-stable` and `INF_PUSHES = NO`.

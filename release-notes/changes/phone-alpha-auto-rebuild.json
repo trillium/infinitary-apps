@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-alpha-auto-rebuild",
+      "reason": "Repo rule for the fork only: scripts/phone-alpha.ts rebuilds the fork owner's iPhone alpha after a merge and installs it on their paired phone, and docs/ios.md describes it; it changes nothing in the apps a person opens."
+    }
+  ]
+}

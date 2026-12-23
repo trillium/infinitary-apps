@@ -32,9 +32,9 @@
 #      the old bundle back when the new one does not answer (its --answer-timeout, 120 seconds).
 # The build is named by the newest upstream version main stands on (the larger of the running
 # version's and main's newest v tag's) and this computer's date and 24-hour time.
-# Build and install are heavy: run the whole script under infinitary-load-run.
+# Build and install are heavy: run the whole script under infinitary-load-axi run.
 # Exit status: 0 current or switch started, 1 failed, 2 bad usage, 4 the saved data would change,
-# 10 (--check) main is newer.
+# main cannot open it or a fact could not be read, 10 (--check) main is newer.
 set -euo pipefail
 
 HOME_DIR="${HOME:?}"

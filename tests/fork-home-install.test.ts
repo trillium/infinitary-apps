@@ -301,6 +301,18 @@ describe.runIf(onMac)("scripts/fork-home-install.sh", () => {
     expect(existsSync(w.marker)).toBe(false);
   });
 
+  it("stops with the unreadable fact named when main's saved-data facts cannot be read, and builds nothing", () => {
+    const w = world();
+    git(w.repo, "rm", "-q", "src/core/storage/migrations.ts");
+    git(w.repo, "commit", "-q", "-m", "main loses its migrations list");
+    const r = install(w, ["--accept-data-change"]);
+    expect(r.status, r.stderr + r.stdout).toBe(4);
+    expect(r.stderr).toContain("could not read a fact (unknown)");
+    expect(r.stderr).toContain("--accept-data-change does not help");
+    expect(existsSync(w.marker)).toBe(false);
+    expect(readdirSync(w.side)).toEqual([]);
+  });
+
   it("prints how the last switch ended when it was not switched, even when the home runs main", () => {
     const w = world();
     const run = join(w.apps, ".switch/20261221-020000-1");

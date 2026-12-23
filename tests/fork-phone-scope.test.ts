@@ -1,12 +1,17 @@
 import { execFileSync } from "node:child_process";
-import { appendFileSync, cpSync, mkdirSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { withoutGeneratedPhoneFiles, withoutWordOnlyPhoneFiles, wordsEntriesOnly } from "../scripts/fork-phone-scope.ts";
+import {
+  withoutGeneratedPhoneFiles,
+  withoutWordOnlyPhoneFiles,
+  wordsEntriesOnly,
+} from "../scripts/fork-phone-scope.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
-// FORK-1523's part words-skip-phones (the approved plan): a change whose phone files are all generated selects no phone
-// part and no Android journey part; hand-written phone files alone choose; a generator's own script still counts.
+// The approved plan for FORK-1523, part words-skip-phones, and the captain's answer on review: a generated words file
+// whose change edits only its words starts no iPhone part, card code still starts the iPhone check, and generated Android
+// files start no journey part. A generator's own script still counts.
 
 // The choosers the scratch repository runs: their working-copy text is read at each test, so an edit to either one
 // reaches the test, and a change to either file selects this test file.
@@ -19,11 +24,19 @@ const CHOOSER_ENV = Object.fromEntries(
 );
 const IDENTITY = ["-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid"];
 
+/** A file's text with one of its words replaced, the way a real message edit reads. */
+const reword = (from: string, to: string) => (text: string) => {
+  if (!text.includes(from)) throw new Error(`fixture text "${from}" is not in the file`);
+  return text.replace(from, to);
+};
+/** A file's text with a line appended. */
+const append = (line: string) => (text: string) => `${text}${line}\n`;
+
 /**
  * A scratch repository holding the working copy's choosers and the files they import, committed as a base; then each
- * named file gets its appended text in a second commit. `edits` maps a project-relative path to the text it appends.
+ * named file is rewritten by its transform in a second commit. `edits` maps a project-relative path to its transform.
  */
-function scratchRepo(edits: Readonly<Record<string, string>>): { dir: string; base: string } {
+function scratchRepo(edits: Readonly<Record<string, (text: string) => string>>): { dir: string; base: string } {
   const dir = scratchDir("fork-phone-scope-");
   for (const part of ["scripts", "tests/helpers", ".github/actions/change-base"]) {
     cpSync(join(ROOT, part), join(dir, part), { recursive: true });
@@ -34,23 +47,30 @@ function scratchRepo(edits: Readonly<Record<string, string>>): { dir: string; ba
     mkdirSync(join(dir, path, ".."), { recursive: true });
     cpSync(join(ROOT, path), join(dir, path));
   }
-  const git = (...args: string[]) => execFileSync("git", [...IDENTITY, ...args], { cwd: dir, encoding: "utf8", env: CHOOSER_ENV }).trim();
+  const git = (...args: string[]) =>
+    execFileSync("git", [...IDENTITY, ...args], { cwd: dir, encoding: "utf8", env: CHOOSER_ENV }).trim();
   git("init", "-q");
   git("add", "-A");
   git("commit", "-q", "-m", "base");
   const base = git("rev-parse", "HEAD");
-  for (const [path, text] of Object.entries(edits)) appendFileSync(join(dir, path), text);
+  for (const [path, transform] of Object.entries(edits)) {
+    writeFileSync(join(dir, path), transform(readFileSync(join(dir, path), "utf8")));
+  }
   git("add", "-A");
   git("commit", "-q", "-m", "fixture edit");
   return { dir, base };
 }
 
 function chooser(dir: string, script: string, args: string[]): string {
-  return execFileSync(process.execPath, [join(dir, "scripts", script), ...args], { cwd: dir, encoding: "utf8", env: CHOOSER_ENV });
+  return execFileSync(process.execPath, [join(dir, "scripts", script), ...args], {
+    cwd: dir,
+    encoding: "utf8",
+    env: CHOOSER_ENV,
+  });
 }
 
 describe("the fork's phone scope", () => {
-  it("drops every generated phone file, so an all-generated change keeps nothing", () => {
+  it("drops every generated phone file for the Android chooser", () => {
     const generated = [
       "android/app/src/main/res/values/strings.xml",
       "android/app/src/main/res/values-de/strings.xml",
@@ -93,6 +113,10 @@ describe("the fork's phone scope", () => {
     expect(withoutGeneratedPhoneFiles(lookalikes)).toEqual(lookalikes);
   });
 
+  it("leaves an unreadable change unreadable, so the choosers still run their gates", () => {
+    expect(withoutGeneratedPhoneFiles(undefined)).toBeUndefined();
+  });
+
   it("the iPhone chooser drops a generated file only where its change is judged words alone", () => {
     const paths = [
       "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js",
@@ -120,13 +144,16 @@ describe("the fork's phone scope", () => {
     expect(wordsEntriesOnly("--- a/x\n+++ b/x\n@@ -1,0 +1,0 @@")).toBe(false);
   });
 
-  it("leaves an unreadable change unreadable, so the choosers still run their gates", () => {
-    expect(withoutGeneratedPhoneFiles(undefined)).toBeUndefined();
-  });
-
-  it("the phone chooser selects no part when a generated words file edits only its words", () => {
+  it("the phone chooser selects no part when generated words files edit only their words", () => {
     const { dir, base } = scratchRepo({
-      "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/en.lproj/Localizable.strings": "// fixture edit\n",
+      "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/en.lproj/Localizable.strings": reword(
+        "This Antigravity conversation has ended.",
+        "This Antigravity conversation has finished.",
+      ),
+      "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js": reword(
+        "`This Antigravity conversation has ended.`",
+        "`This Antigravity conversation has finished.`",
+      ),
     });
     const out = chooser(dir, "affected-phone.ts", ["--base", base, "--head", "HEAD"]);
     expect(out).toContain("\nrun=false\n");
@@ -134,16 +161,28 @@ describe("the fork's phone scope", () => {
     expect(out).toContain("\njobs=[]\n");
   }, 120_000);
 
+  it("the phone chooser selects no part when the app's own string table edits only its words", () => {
+    const { dir, base } = scratchRepo({
+      "ios/Infinitary/InfinitaryApp/en.lproj/Localizable.strings": (text) =>
+        text.replace(/" = "[^"]*";/, '" = "Fixture words.";'),
+    });
+    const out = chooser(dir, "affected-phone.ts", ["--base", base, "--head", "HEAD"]);
+    expect(out).toContain("\nrun=false\n");
+    expect(out).toContain("\njobs=[]\n");
+  }, 120_000);
+
   it("the phone chooser keeps the iPhone check when a generated bundle's code changes", () => {
-    const { dir, base } = scratchRepo({ "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js": "fixtureCode();\n" });
+    const { dir, base } = scratchRepo({
+      "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js": append("fixtureCode();"),
+    });
     const out = chooser(dir, "affected-phone.ts", ["--base", base, "--head", "HEAD"]);
     expect(out).toContain("\nrun=true\n");
   }, 120_000);
 
   it("the phone chooser still selects parts for a hand-written phone file in the same change", () => {
     const { dir, base } = scratchRepo({
-      "ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift": "// fixture edit\n",
-      "ios/Infinitary/InfinitaryApp/CardReader.swift": "// fixture edit\n",
+      "ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift": append("// fixture edit"),
+      "ios/Infinitary/InfinitaryApp/CardReader.swift": append("// fixture edit"),
     });
     const out = chooser(dir, "affected-phone.ts", ["--base", base, "--head", "HEAD"]);
     expect(out).toContain("\nrun=true\n");
@@ -152,8 +191,8 @@ describe("the fork's phone scope", () => {
 
   it("the Android chooser selects no journey part for generated Android files, code included", () => {
     const { dir, base } = scratchRepo({
-      "android/app/src/main/res/values/strings.xml": "<!-- fixture edit -->\n",
-      "android/app/src/main/assets/cards/CardHost.generated.js": "fixtureCode();\n",
+      "android/app/src/main/res/values/strings.xml": append("<!-- fixture edit -->"),
+      "android/app/src/main/assets/cards/CardHost.generated.js": append("fixtureCode();"),
     });
     const out = chooser(dir, "affected-android.ts", ["--base", base, "--affected"]);
     expect(out).toContain("The change reaches no journey part.");
@@ -162,8 +201,8 @@ describe("the fork's phone scope", () => {
 
   it("the Android chooser still reaches parts for a hand-written Android file in the same change", () => {
     const { dir, base } = scratchRepo({
-      "android/app/src/main/res/values/strings.xml": "<!-- fixture edit -->\n",
-      "android/app/src/main/kotlin/com/getinfinitary/app/ActivityPane.kt": "// fixture edit\n",
+      "android/app/src/main/res/values/strings.xml": append("<!-- fixture edit -->"),
+      "android/app/src/main/kotlin/com/getinfinitary/app/ActivityPane.kt": append("// fixture edit"),
     });
     const out = chooser(dir, "affected-android.ts", ["--base", base, "--affected"]);
     expect(out).toContain("android/app/src/main/kotlin/com/getinfinitary/app/ActivityPane.kt reaches every part.");

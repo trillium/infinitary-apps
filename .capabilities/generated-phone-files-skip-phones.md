@@ -3,7 +3,7 @@
 - Status: kept (checked against the fork's tree at main 1de49129f; upstream main was not read)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none seen in the fork's tree; not checked against upstream main
-- Present in the tree: `scripts/fork-phone-scope.ts` `scripts/affected-phone.ts` (one import and one hook line, and the summary line that names the skipped words files, around line 1401) `scripts/affected-android.ts` (one import and one hook line) `scripts/android-test-plan.ts` (one line in `ANDROID_LANE_FILES`, an upstream file) `tests/fork-phone-scope.test.ts` `docs/testing.md` ("What a task branch requests", the phone and Android rows, and the sections they point to) `docs/ios.md` (the phone section)
+- Present in the tree: `scripts/fork-phone-scope.ts` `scripts/affected-phone.ts` (one import, one hook block for the words check with the `readFile` reader it now reads from moved up beside it, and the summary line that names the skipped words files, around line 1401) `scripts/affected-android.ts` (one import and one hook line) `scripts/android-test-plan.ts` (one line in `ANDROID_LANE_FILES`, an upstream file) `tests/fork-phone-scope.test.ts` `docs/testing.md` ("What a task branch requests", the phone and Android rows, and the sections they point to) `docs/ios.md` (the phone section)
 
 ## What
 
@@ -11,7 +11,7 @@ A generated phone words file whose change edits only its words selects no iPhone
 
 ## Why
 
-The approved plan for FORK-1523, part words-skip-phones, says changes that only add words stop starting phone checks. The captain chose on the review card "Skip words only; card code changes still start the iPhone check". The basis in FORK-1523's report: since December 19, 57 of 81 changes touching `ios/` and 67 of 76 touching `android/` held only generated phone files. Until the nightly iPhone run (FORK-1538) lands, no iPhone or Android journey runs on these changes in the fork, so a generated change that breaks a screen shows only in a manual request or at the phone release.
+The approved plan for FORK-1523, part words-skip-phones, says changes that only add words stop starting phone checks. The captain chose on the review card "Skip words only; card code changes still start the iPhone check". The basis in FORK-1523's report: since December 19, 57 of 81 changes touching `ios/` and 67 of 76 touching `android/` held only generated phone files. Until the nightly iPhone run (FORK-1538) lands, no iPhone or Android journey runs by itself on these changes: a words-only change runs none, and a card code change runs the iPhone check only when its crewmate requests it.
 
 ## Where it lives
 
@@ -23,4 +23,4 @@ Before this change the fork's choosers read generated files as phone inputs. Ups
 
 ## For the merge
 
-Keep. The rule sits in the fork-owned `scripts/fork-phone-scope.ts`; each chooser holds one import and one hook line (`scripts/affected-phone.ts` also holds the summary line around line 1401, which an upstream merge must keep), and `scripts/android-test-plan.ts` holds one line in `ANDROID_LANE_FILES` that an upstream merge must keep.
+Keep. The rule sits in the fork-owned `scripts/fork-phone-scope.ts`; each chooser holds one import and one hook block (`scripts/affected-phone.ts` also holds the moved `readFile` reader and the summary line around line 1401, which an upstream merge must keep), and `scripts/android-test-plan.ts` holds one line in `ANDROID_LANE_FILES` that an upstream merge must keep.

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { PHONE_MESSAGES_PATH } from "./generate-messages.ts";
 import { PART_OWNERS, phoneFileOwners } from "./phone-part-owners.ts";
-import { withoutWordOnlyPhoneFiles, wordsEntriesOnly } from "./fork-phone-scope.ts";
+import { isWordsTablePath, withoutWordOnlyPhoneFiles, wordsEntriesOnly } from "./fork-phone-scope.ts";
 import {
   dealPhonePasses, devicePartNames, PHONE_DEVICES, PHONE_JOURNEY, PHONE_PART_TIMES, PHONE_PARTS, type PhoneDealtJob, type PhoneDevice,
   type PhoneJob, type PhonePassTimes, partDevices, partIdentifier, partTimes, PHONE_STORE_TEST, phonePasses, phoneToolEntry,
@@ -1310,6 +1310,7 @@ function main(): void {
   // The fork's phone scope (scripts/fork-phone-scope.ts): a generated words file whose change edits only words selects no part.
   paths = paths && withoutWordOnlyPhoneFiles(paths, (path) => {
     try {
+      if (isWordsTablePath(path)) return true;
       if (!phoneWordsFile(path)) return path.endsWith(".json") && wordsEntriesOnly(changeDiff([path]));
       return wordsReach(changeDiff([path]), readFile(join(root, path)), new Map(), path) !== undefined;
     } catch { return false; }

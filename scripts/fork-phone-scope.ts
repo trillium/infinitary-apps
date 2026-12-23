@@ -33,6 +33,9 @@ export function wordsEntriesOnly(diff: string): boolean {
   return changed.length > 0 && changed.every((line) => WORDS_ENTRY.test(line.slice(1)));
 }
 
+/** An iOS string table, in the app or the kit: every line is a word, so its change is words alone by its path. */
+export const isWordsTablePath = (path: string) => /^ios\/.*\.lproj\/[^/]+$/.test(path);
+
 /**
  * The changed paths the iPhone chooser reads: every path but a generated phone file that `wordsOnly` judges a change to
  * its words alone. A generated file whose change also edits code, or that `wordsOnly` cannot place, stays in the change.

@@ -130,11 +130,16 @@ import XCTest
         window.overrideUserInterfaceStyle = .dark
         window.rootViewController = UIHostingController(rootView: CardMediaView(presentation: presentation, session: session))
         window.makeKeyAndVisible()
+        // The page and its picture load on this wait, since all the looks for a part together get at most a minute.
         var opening = PhoneWaitDeadline(20)
         while true {
             window.layoutIfNeeded()
-            if let viewer = Self.viewer(in: window), viewer.bounds.width > 0 { return (window, viewer) }
-            if opening.expired() { close(window); throw XCTestError(.timeoutWhileWaiting) }
+            if let viewer = Self.viewer(in: window), viewer.bounds.width > 0, viewer.url != nil, !viewer.isLoading { return (window, viewer) }
+            if opening.expired() {
+                close(window)
+                XCTFail("The viewer never finished loading its page and picture")
+                throw XCTestError(.timeoutWhileWaiting)
+            }
             try await Task.sleep(for: .seconds(PhoneWaitDeadline.tick))
         }
     }
@@ -156,12 +161,16 @@ import XCTest
     private func expect(_ part: CGRect, drawnAt scale: CGFloat, _ place: CGPoint, _ viewer: WKWebView, _ window: UIWindow,
                         file: StaticString = #filePath, line: UInt = #line) async throws {
         let cut = try XCTUnwrap(Shades(Self.picture, size: Self.size, part: part, scale: scale))
-        // The clock counts at most two ticks a look, and a look searches for about a second: this is some sixty looks.
+        // The clock counts at most two ticks a look and a look searches for a second or more, so this ends at sixty looks or
+        // at the clock's own cap of a minute.
         var deadline = PhoneWaitDeadline(3)
         while true {
             let frame = viewer.convert(viewer.bounds, to: window)
             let drawn = UIGraphicsImageRenderer(bounds: frame).image { _ in window.drawHierarchy(in: window.bounds, afterScreenUpdates: true) }
-            let found = try XCTUnwrap(Shades(drawn, size: frame.size)).find(cut, within: Self.sameShade)
+            let whole = try XCTUnwrap(Shades(drawn, size: frame.size)), limit = Self.sameShade
+            // Off the main thread, which WebKit needs to start a page: searching there kept an iPad's next page from starting
+            // for 48 seconds.
+            let found = await Task.detached { whole.find(cut, within: limit) }.value
             let there = found.map { abs($0.x - place.x) <= 1 && abs($0.y - place.y) <= 1 } ?? false
             if there || deadline.expired() {
                 let kept = XCTAttachment(image: drawn)

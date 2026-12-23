@@ -1,6 +1,6 @@
 {
-  "cursorlessPanelCardBoxActions": "Actions in a message box",
-  "cursorlessPanelCardBoxOnly": "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.",
+  "cursorlessPanelCardBoxActions": "Actions in a text box",
+  "cursorlessPanelCardBoxOnly": "Write, so they work in every text box of the window except a secret one. Where a hat may write, in Settings, can limit them to message boxes. A card's text box takes chuck, change, bring, swap and move under either answer, and never a snippet. With the cursor in another text box, Talon types the command there.",
   "cursorlessPanelCardColors": "Colors",
   "cursorlessPanelCardFind": "Find",
   "cursorlessPanelCardFindLabel": "Find a spoken form on the page",

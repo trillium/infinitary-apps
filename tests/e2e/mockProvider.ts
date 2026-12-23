@@ -1662,7 +1662,7 @@ function owingNothing(call: ScriptedCall): ScriptedCall {
     (Array.isArray(args.actions) && args.actions.length > 0)
   )
     return call;
-  return { ...call, args: { ...args, owes: [] } } as ScriptedCall;
+  return { ...call, args: { ...args, owes: [] } } as unknown as ScriptedCall;
 }
 
 /** A first mate call naming the captain's message it answers, unless it names a source already. */

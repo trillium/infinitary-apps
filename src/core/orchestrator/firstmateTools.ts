@@ -609,6 +609,7 @@ export function buildFirstmateTools(
   ): string => {
     if (!owes?.length) return "";
     const ask = host.asks.current();
+    // i18n-exempt: served only to the first mate's model
     if (!keepsPromisedSteps()) return owedResult({ notFiled: "Keep promised steps open is off" });
     if (!ask) return owedResult({ notFiled: "no captain message is in hand for this note" });
     const { filed, already } = fileOwedSteps(host.options.tasks, {

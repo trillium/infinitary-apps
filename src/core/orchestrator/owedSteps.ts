@@ -87,15 +87,17 @@ export function fileOwedSteps(
 }
 
 /** What a write's result says about its `owes`, so the first mate never believes a dropped step is kept. */
-// i18n-exempt: served only to the first mate's model
 export function owedResult(
   outcome: { filed: readonly string[]; already: number } | { notFiled: string },
 ): string {
+  // i18n-exempt: served only to the first mate's model
   if ("notFiled" in outcome) return `No steps were filed: ${outcome.notFiled}.`;
   const parts = [
+    // i18n-exempt: served only to the first mate's model
     outcome.filed.length
       ? `Filed ${outcome.filed.length === 1 ? "1 step" : `${outcome.filed.length} steps`} as your tasks: ${outcome.filed.join(", ")}.`
       : "",
+    // i18n-exempt: served only to the first mate's model
     outcome.already ? `${outcome.already} already filed, left as they are.` : "",
   ];
   return parts.filter(Boolean).join(" ");

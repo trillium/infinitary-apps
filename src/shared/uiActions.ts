@@ -114,6 +114,7 @@ const ROWS: readonly (readonly [string, readonly string[], UiActionRun])[] = [
   ["action.secret.enroll", ["inf:secrets:enroll"], "input"],
   ["action.secret.decide", ["inf:secrets:decide"], "input"],
   ["action.secret.keep", ["inf:secrets:keep"], "input"],
+  ["action.secret.keep-file", ["inf:secrets:keep-file"], "input"],
   ["action.secret.bring", ["inf:secrets:bring"], "input"],
   ["action.device.add", ["inf:devices:add"], "input"],
   ["action.device.home-at", ["inf:devices:home-at"], "input"],

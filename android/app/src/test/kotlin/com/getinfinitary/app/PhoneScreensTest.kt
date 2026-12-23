@@ -1650,12 +1650,12 @@ class PhoneScreensTest : PhoneScreenFixture() {
         ))
         inReach(computer)
         ask(computer, "ask-13", "tasks.go-to", false, "here", task["key"].text)
-        assertEquals("ran", answerTo(computer, "ask-13")["message"].text)
-        until { computer.answer(); compose.onAllNodesWithTag("task-record-title").fetchSemanticsNodes().isNotEmpty() }
-        until { computer.answer(); compose.onAllNodesWithTag("record-tab-cards").fetchSemanticsNodes().isNotEmpty() }
+        assertRan(computer, "ask-13")
+        untilNamed("the task record's title") { computer.answer(); compose.onAllNodesWithTag("task-record-title").fetchSemanticsNodes().isNotEmpty() }
+        untilNamed("the record's cards tab") { computer.answer(); compose.onAllNodesWithTag("record-tab-cards").fetchSemanticsNodes().isNotEmpty() }
         ask(computer, "ask-14", "cards.show-cards")
-        assertEquals("ran", answerTo(computer, "ask-14")["message"].text)
-        until { computer.answer(); runCatching { compose.onNodeWithTag("record-tab-cards").assertIsSelected() }.isSuccess }
+        assertRan(computer, "ask-14")
+        untilNamed("the cards tab selected") { computer.answer(); runCatching { compose.onNodeWithTag("record-tab-cards").assertIsSelected() }.isSuccess }
     }
 
     /** The message box command brings Home forward from another tab. */

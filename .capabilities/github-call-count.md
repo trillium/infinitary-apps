@@ -1,7 +1,7 @@
 # The app counts its own GitHub calls
 
 - Status: kept (upstream main efe71e5cfb and release v0.8.20 205dcebba were searched as text: neither reads GitHub's used count)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `7e6737b60`
 - Upstream change: none
 
 ## What

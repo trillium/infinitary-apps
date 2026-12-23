@@ -1,7 +1,7 @@
 # A change whose phone files are all generated starts no iPhone or Android journey
 
 - Status: kept (checked against the fork's tree at main 1de49129f; upstream main was not read)
-- Commits: named when this change lands
+- Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none seen in the fork's tree; not checked against upstream main
 - Present in the tree: `scripts/fork-phone-scope.ts` `scripts/affected-phone.ts` (one import and one hook line) `scripts/affected-android.ts` (one import and one hook line) `tests/fork-phone-scope.test.ts` `docs/testing.md` ("What a task branch requests", the phone and Android rows)
 
@@ -11,11 +11,11 @@ A change whose phone files are all generated ones selects no iPhone part and no 
 
 ## Why
 
-The captain's words in FORK-1523: a change whose phone files are all generated starts no phone checks. Most phone checks since December 19 started from regenerated words files alone: 57 of 81 changes touching `ios/` and 67 of 76 touching `android/` held only generated phone files. The night's iPhone run covers a generated change that breaks a screen.
+The approved plan for FORK-1523, part words-skip-phones, names this rule: a change whose phone files are all generated starts no phone checks. The basis in FORK-1523's report: since December 19, 57 of 81 changes touching `ios/` and 67 of 76 touching `android/` held only generated phone files. Until the nightly iPhone run (FORK-1538) lands, no iPhone or Android journey runs on these changes in the fork, so a generated change that breaks a screen shows only in a manual request or at the phone release.
 
 ## Where it lives
 
-`scripts/fork-phone-scope.ts` holds the rule; `scripts/affected-phone.ts` and `scripts/affected-android.ts` each call it once; `docs/testing.md` states it in two rows.
+`scripts/fork-phone-scope.ts` holds the rule; `scripts/affected-phone.ts` and `scripts/affected-android.ts` each call it once; `docs/testing.md` states it in its two rows and in the sections they point to, and `docs/ios.md` says it in its phone and Android sections.
 
 ## Checked against upstream
 

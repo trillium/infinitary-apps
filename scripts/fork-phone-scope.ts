@@ -1,9 +1,9 @@
 /**
- * The fork's phone scope (FORK-1523's part words-skip-phones, the captain's "a change whose phone files are all generated
- * starts no phone checks"): the generated phone files that `pnpm check` already proves current are not a reason to run the
- * iPhone or Android journeys. The chooser reads the hand-written files alone, so a change that also edits hand-written phone
- * code is chosen by those files, and a generator's own script (scripts/generate-phone-*.ts) is never generated, so it counts.
- * Used by scripts/affected-phone.ts and scripts/affected-android.ts through one hook each.
+ * The fork's phone scope: the approved plan for FORK-1523, part words-skip-phones, says a change whose phone files are
+ * all generated starts no phone checks. The generated phone files are proved current by `pnpm check`, so they select no
+ * iPhone part and no Android journey part. The choosers read the hand-written files alone, so a change that also edits
+ * hand-written phone code is chosen by those files. A generator's own script (scripts/generate-phone-*.ts) is not
+ * generated output and still counts. Used by scripts/affected-phone.ts and scripts/affected-android.ts, one hook each.
  */
 
 const GENERATED_PHONE_FILES: readonly RegExp[] = [

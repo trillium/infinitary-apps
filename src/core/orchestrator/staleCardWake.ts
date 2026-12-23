@@ -41,13 +41,13 @@ export function cardNoLongerAppliesWake(
 
 export function renderCardNoLongerApplies(facts: CardNoLongerAppliesFacts): string {
   const moved = staleFactServed(facts.fact);
-  // i18n-exempt: served to the card's author, not shown to a person
-  // i18n-exempt: served to the card's author, not shown to a person
   const where = facts.shown
-    ? "The captain had seen it, so it stays on their stack as an ended card that says it no longer applies, with a Close and no buttons."
-    : "The captain had not seen it, so it left their stack.";
-  const ended = `The app ended your card ${facts.card} "${facts.title}" in place, since ${moved}. ${where} If the question still matters, show it again with what changed.`;
+    ? // i18n-exempt: served to the card's author, not shown to a person
+      "The captain had seen it, so it stays on their stack as an ended card that says it no longer applies, with a Close and no buttons."
+    : // i18n-exempt: served to the card's author, not shown to a person
+      "The captain had not seen it, so it left their stack.";
   // i18n-exempt: served to the card's author, not shown to a person
+  const ended = `The app ended your card ${facts.card} "${facts.title}" in place, since ${moved}. ${where} If the question still matters, show it again with what changed.`;
   if (facts.lane === "firstmate")
     return `[fm-op] ${ended} Revise it with ${seatTool("emit_card")} under the same id, or put up a new card.`;
   // i18n-exempt: served to the card's author, not shown to a person

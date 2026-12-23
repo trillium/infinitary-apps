@@ -97,22 +97,29 @@ export function withoutStaleMark(body: string): string {
  */
 export function staleFactServed(fact: StaleFact): string {
   const at = new Date(fact.at).toISOString();
-  const task = fact.task ?? "a task";
   // i18n-exempt: served to a model, never shown to a person
+  const task = fact.task ?? "a task";
   switch (fact.kind) {
     case "task-closed":
+      // i18n-exempt: served to a model, never shown to a person
       return `the card's task closed at ${at}`;
     case "newer-card":
+      // i18n-exempt: served to a model, never shown to a person
       return `the card's author showed a newer card on the same task at ${at}`;
     case "captain-chose":
+      // i18n-exempt: served to a model, never shown to a person
       return `the captain chose a button on another card of ${task} at ${at}`;
     case "captain-wrote":
+      // i18n-exempt: served to a model, never shown to a person
       return `the captain wrote a message about the same task or project at ${at}`;
     case "named-closed":
+      // i18n-exempt: served to a model, never shown to a person
       return `${task}, which the card names, closed at ${at}`;
     case "named-started":
+      // i18n-exempt: served to a model, never shown to a person
       return `${task}, which the card names, started at ${at}`;
     case "day-passed":
+      // i18n-exempt: served to a model, never shown to a person
       return `the card's last revision, at ${at}, was over a day ago`;
   }
 }

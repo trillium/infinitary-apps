@@ -324,8 +324,8 @@ describe("check-file-flag.yml", () => {
       "pull_request_target",
       "workflow_dispatch",
     ]);
-    // An outside pull request stays hosted whatever the fork's intake queue
-    // names (tests/release-workflows-runners.test.ts, "Each Linux job's kind").
+    // The fork's intake queue never takes an outside pull request
+    // (tests/fork-intake-runners.test.ts).
     const outside = {
       repository: "infinitary-labs/infinitary-apps",
       event_name: "pull_request_target",

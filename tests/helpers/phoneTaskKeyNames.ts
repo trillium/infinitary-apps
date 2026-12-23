@@ -16,24 +16,33 @@ const LONG_PROJECT = { name: "firstmate-share", key: "FIS" };
 
 /**
  * The captain's choice for a long project name the card bar cuts: a decision about a task of firstmate-share, whose
- * head names the project in full on a line of its own. It joins the cards already up, so a journey can go on to them.
- * Answers the card's title, the key the bar draws and the project name the head's line reads.
+ * head names the project in full on a line of its own. The task waits on another of the project's tasks, so its
+ * record's Waiting on banner writes that task's key. It joins the cards already up, so a journey can go on to them.
+ * Answers the card's title, the key the bar draws, the project name the head's line reads, and the stored and drawn
+ * key of the task it waits on.
  */
-export async function raiseLongProjectCard(
-  core: Core,
-): Promise<{ title: string; shownKey: string; project: string }> {
+export async function raiseLongProjectCard(core: Core): Promise<{
+  title: string;
+  shownKey: string;
+  project: string;
+  blockerKey: string;
+  blockerShownKey: string;
+}> {
   const repoId =
     core.services.repos.list().find((repo) => repo.name === LONG_PROJECT.name)?.id ??
     (await core.dispatch("inf:repos:setup", [{ kind: "init", ...LONG_PROJECT }])).repo.id;
-  const taskId = "phone-long-project";
-  const task =
-    core.services.tasks.get(taskId) ??
+  const seeded = (id: string, title: string, blockedBy: string[] = []) =>
+    core.services.tasks.get(id) ??
     seedTask(core.services.tasks, {
-      id: taskId,
-      title: "Publish the share page",
+      id,
+      title,
       status: "idle",
+      startPolicy: "on-request",
       repoId,
+      blockedBy,
     });
+  const blocker = seeded("phone-long-project-draft", "Draft the share page");
+  const task = seeded("phone-long-project", "Publish the share page", [blocker.id]);
   const cards = core.services.supervisor.cards;
   const title = "Publish the share page now?";
   cards.emitCrewmateCard(
@@ -53,5 +62,11 @@ export async function raiseLongProjectCard(
   );
   cards.closeOut({ kind: "crewmate", taskId: task.id }, "idle");
   cards.flushBroadcast();
-  return { title, shownKey: phoneShownKey(core, task.id), project: LONG_PROJECT.name };
+  return {
+    title,
+    shownKey: phoneShownKey(core, task.id),
+    project: LONG_PROJECT.name,
+    blockerKey: blocker.key,
+    blockerShownKey: phoneShownKey(core, blocker.id),
+  };
 }

@@ -25,12 +25,16 @@ extension PhoneJourney {
     /// The captain's choice for a long project name the card bar cuts (`raiseLongProjectCard`,
     /// tests/helpers/phoneTaskKeyNames.ts): on a card about a task of a project named firstmate-share, as in the
     /// captain's own picture, the bar keeps the named key, cut where it does not fit, and the head names the project in
-    /// full on a line of its own.
+    /// full on a line of its own. The task's record then writes the key it waits on with its project's name in its
+    /// Waiting on banner, never the short code. Leaves the record open.
     func verifyLongProjectName() async throws {
         let fixture = try await home("task-key-names-long-card")
         let title = try XCTUnwrap(fixture["title"] as? String)
         let shown = try XCTUnwrap(fixture["shownKey"] as? String)
         let name = try XCTUnwrap(fixture["project"] as? String)
+        let blocker = try XCTUnwrap(fixture["blockerKey"] as? String)
+        let blockerShown = try XCTUnwrap(fixture["blockerShownKey"] as? String)
+        XCTAssertNotEqual(blockerShown, blocker, "The task it waits on sits in a project whose name the key can carry")
         showCard(title)
         let taskKey = app.buttons["card-task-key"], project = app.staticTexts["card-project"]
         XCTAssertTrue(taskKey.waitForPresence(timeout: 10), app.debugDescription)
@@ -38,6 +42,12 @@ extension PhoneJourney {
         XCTAssertTrue(project.waitForPresence(timeout: 10), "The card's head names its project\n\(app.debugDescription)")
         XCTAssertEqual(project.value as? String, name)
         picture("task-key-names-long-project")
+        tapOnPhone(taskKey)
+        let banner = app.staticTexts["task-record-attention"]
+        XCTAssertTrue(banner.waitForPresence(timeout: 10), "The record shows what its task waits on\n\(app.debugDescription)")
+        XCTAssertTrue(banner.label.contains(blockerShown), "The banner names \(blockerShown): \(banner.label)")
+        XCTAssertFalse(banner.label.contains(blocker), "The banner keeps the short code \(blocker): \(banner.label)")
+        picture("task-key-names-long-record")
     }
 
     private func turnTaskKeyNames(on: Bool) {

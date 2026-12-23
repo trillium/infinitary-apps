@@ -7,6 +7,8 @@ import XCTest
 /// The captain's ask that the iPhone alpha opens: a Release build of it closed at every launch on an iPhone 17 Pro Max,
 /// its main thread's stack full while the first card drew. A simulator gives an app eight times an iPhone's stack, so
 /// no journey there closes; this reads how deep the shipped workspace goes instead.
+/// The phone check runs this in a Debug build, which uses more stack than the Release build an iPhone runs: after a
+/// failure, read the same card in a Release build before blaming the card.
 @MainActor final class PhoneCardStackTests: XCTestCase {
     /// The main thread's stack on an iPhone, as its crash report lists it: 1008K.
     private static let phoneStack = 1008 * 1024
@@ -34,7 +36,7 @@ import XCTest
         return size - (words.firstIndex { $0 != Self.mark } ?? words.count) * MemoryLayout<UInt64>.size
     }
 
-    /// Data: the sample's own first card. Completion: its body has loaded and stands at its height in the window.
+    /// Data: the sample's own first card. Completion: its drawn body is revealed at its height.
     func testTheFirstCardDrawsWithinAnIPhonesStack() async throws {
         let session = ReadOnlySession.sample()
         session.start()
@@ -58,10 +60,12 @@ import XCTest
         XCTAssertLessThan(used, Self.phoneStack, "Drawing the first card used \(used / 1024)K of the main thread's stack")
     }
 
+    /// A card's web view stands in the window, its page loaded, before the page builds the body. It stops being an
+    /// accessibility element of its own only once the shown card's body is drawn and revealed.
     private func cardBodyDrawn(in window: UIWindow) -> Bool {
         var waiting: [UIView] = [window]
         while let view = waiting.popLast() {
-            if let body = view as? WKWebView, !body.isLoading, body.bounds.height > 1 { return true }
+            if view is WKWebView, view.accessibilityIdentifier == "card-body", !view.isAccessibilityElement { return true }
             waiting += view.subviews
         }
         return false

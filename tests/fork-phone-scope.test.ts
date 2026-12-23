@@ -1,34 +1,52 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { describe, expect, it } from "vitest";
 import { withoutGeneratedPhoneFiles } from "../scripts/fork-phone-scope.ts";
+import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // FORK-1523's part words-skip-phones (the approved plan): a change whose phone files are all generated selects no phone
 // part and no Android journey part; hand-written phone files alone choose; a generator's own script still counts.
 
-const SCRATCH: string[] = [];
-afterAll(() => {
-  for (const dir of SCRATCH) rmSync(dir, { recursive: true, force: true });
-});
+// The choosers the scratch repository runs: their working-copy text is read at each test, so an edit to either one
+// reaches the test, and a change to either file selects this test file.
+const inventoryFiles = ["scripts/affected-phone.ts", "scripts/affected-android.ts", "scripts/fork-phone-scope.ts"];
 
-/** A clone of this repository's committed version with one commit that edits the given files, run from the clone. */
-function changedClone(edits: readonly string[]): { dir: string; base: string } {
-  const dir = mkdtempSync(join(tmpdir(), "fork-phone-scope-"));
-  SCRATCH.push(dir);
-  const root = join(import.meta.dirname, "..");
-  execFileSync("git", ["clone", "-q", "--shared", root, dir]);
-  const git = (...args: string[]) => execFileSync("git", args, { cwd: dir, encoding: "utf8" }).trim();
-  const base = git("rev-parse", "HEAD");
-  for (const path of edits) writeFileSync(join(dir, path), `${readFileSync(join(dir, path), "utf8")}\n// fixture edit\n`);
+const ROOT = resolve(import.meta.dirname, "..");
+// A chooser reads GitHub's job environment for batch runs and writes its outputs there; a test must not reach either.
+const CHOOSER_ENV = Object.fromEntries(
+  Object.entries(process.env).filter(([name]) => !name.startsWith("GITHUB_") && !name.startsWith("GIT_")),
+);
+const IDENTITY = ["-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid"];
+
+/**
+ * A scratch repository holding the working copy's choosers and the files they import, committed as a base, then each
+ * named file with a line appended in a second commit.
+ */
+function scratchRepo(edits: readonly string[]): { dir: string; base: string } {
+  const dir = scratchDir("fork-phone-scope-");
+  for (const part of ["scripts", "tests/helpers", ".github/actions/change-base"]) {
+    cpSync(join(ROOT, part), join(dir, part), { recursive: true });
+  }
+  mkdirSync(join(dir, "src/shared/i18n"), { recursive: true });
+  cpSync(join(ROOT, "src/shared/i18n/languages.ts"), join(dir, "src/shared/i18n/languages.ts"));
+  for (const path of edits) {
+    mkdirSync(join(dir, path, ".."), { recursive: true });
+    writeFileSync(join(dir, path), "// fixture base\n");
+  }
+  const git = (...args: string[]) => execFileSync("git", [...IDENTITY, ...args], { cwd: dir, encoding: "utf8", env: CHOOSER_ENV }).trim();
+  git("init", "-q");
   git("add", "-A");
-  git("-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid", "commit", "-q", "-m", "fixture edit");
+  git("commit", "-q", "-m", "base");
+  const base = git("rev-parse", "HEAD");
+  for (const path of edits) writeFileSync(join(dir, path), `${readFileSync(join(dir, path), "utf8")}// fixture edit\n`);
+  git("add", "-A");
+  git("commit", "-q", "-m", "fixture edit");
   return { dir, base };
 }
 
 function chooser(dir: string, script: string, args: string[]): string {
-  return execFileSync(process.execPath, [join(dir, "scripts", script), ...args], { cwd: dir, encoding: "utf8" });
+  return execFileSync(process.execPath, [join(dir, "scripts", script), ...args], { cwd: dir, encoding: "utf8", env: CHOOSER_ENV });
 }
 
 describe("the fork's phone scope", () => {
@@ -80,7 +98,7 @@ describe("the fork's phone scope", () => {
   });
 
   it("the phone chooser selects no part for a change to generated phone files alone", () => {
-    const { dir, base } = changedClone(["ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift"]);
+    const { dir, base } = scratchRepo(["ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift"]);
     const out = chooser(dir, "affected-phone.ts", ["--base", base, "--head", "HEAD"]);
     expect(out).toContain("\nrun=false\n");
     expect(out).toContain("\nparts=\n");
@@ -88,7 +106,7 @@ describe("the fork's phone scope", () => {
   }, 120_000);
 
   it("the phone chooser still selects parts for a hand-written phone file in the same change", () => {
-    const { dir, base } = changedClone([
+    const { dir, base } = scratchRepo([
       "ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift",
       "ios/Infinitary/InfinitaryApp/CardReader.swift",
     ]);
@@ -98,14 +116,14 @@ describe("the fork's phone scope", () => {
   }, 120_000);
 
   it("the Android chooser selects no journey part for generated Android files alone", () => {
-    const { dir, base } = changedClone(["android/app/src/main/res/values/strings.xml"]);
+    const { dir, base } = scratchRepo(["android/app/src/main/res/values/strings.xml"]);
     const out = chooser(dir, "affected-android.ts", ["--base", base, "--affected"]);
     expect(out).toContain("The change reaches no journey part.");
     expect(out).toContain("No emulator job runs.");
   }, 120_000);
 
   it("the Android chooser still reaches parts for a hand-written Android file in the same change", () => {
-    const { dir, base } = changedClone([
+    const { dir, base } = scratchRepo([
       "android/app/src/main/res/values/strings.xml",
       "android/app/src/main/kotlin/com/getinfinitary/app/ActivityPane.kt",
     ]);

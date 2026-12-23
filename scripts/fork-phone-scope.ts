@@ -17,14 +17,7 @@ const GENERATED_PHONE_FILES: readonly RegExp[] = [
   /^ios\/.*\.generated\.(swift|json|js)$/,
 ];
 
-export function isGeneratedPhoneFile(path: string): boolean {
-  return GENERATED_PHONE_FILES.some((pattern) => pattern.test(path));
-}
-
 /** The changed paths the phone and Android choosers read: every path but the generated phone files; an unreadable change stays unreadable. */
-export function withoutGeneratedPhoneFiles(paths: readonly string[]): string[];
-export function withoutGeneratedPhoneFiles(paths: undefined): undefined;
-export function withoutGeneratedPhoneFiles(paths: readonly string[] | undefined): string[] | undefined;
 export function withoutGeneratedPhoneFiles(paths: readonly string[] | undefined): string[] | undefined {
-  return paths?.filter((path) => !isGeneratedPhoneFile(path));
+  return paths?.filter((path) => !GENERATED_PHONE_FILES.some((pattern) => pattern.test(path)));
 }

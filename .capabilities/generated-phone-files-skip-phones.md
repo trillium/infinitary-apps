@@ -3,7 +3,7 @@
 - Status: kept (checked against the fork's tree at main 1de49129f; upstream main was not read)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none seen in the fork's tree; not checked against upstream main
-- Present in the tree: `scripts/fork-phone-scope.ts` `scripts/affected-phone.ts` (one import and one hook line) `scripts/affected-android.ts` (one import and one hook line) `tests/fork-phone-scope.test.ts` `docs/testing.md` ("What a task branch requests", the phone and Android rows)
+- Present in the tree: `scripts/fork-phone-scope.ts` `scripts/affected-phone.ts` (one import and one hook line) `scripts/affected-android.ts` (one import and one hook line) `scripts/android-test-plan.ts` (one line in `ANDROID_LANE_FILES`, an upstream file) `tests/fork-phone-scope.test.ts` `docs/testing.md` ("What a task branch requests", the phone and Android rows, and the sections they point to) `docs/ios.md` (the phone section)
 
 ## What
 
@@ -15,7 +15,7 @@ The approved plan for FORK-1523, part words-skip-phones, names this rule: a chan
 
 ## Where it lives
 
-`scripts/fork-phone-scope.ts` holds the rule; `scripts/affected-phone.ts` and `scripts/affected-android.ts` each call it once; `docs/testing.md` states it in its two rows and in the sections they point to, and `docs/ios.md` says it in its phone and Android sections.
+`scripts/fork-phone-scope.ts` holds the rule; `scripts/affected-phone.ts` and `scripts/affected-android.ts` each call it once; `docs/testing.md` states it in its two rows and in the sections they point to, and `docs/ios.md` says it in its phone section.
 
 ## Checked against upstream
 
@@ -23,4 +23,4 @@ Before this change the fork's choosers read generated files as phone inputs. Ups
 
 ## For the merge
 
-Keep. The rule sits in the fork-owned `scripts/fork-phone-scope.ts`; each chooser holds one import and one hook line.
+Keep. The rule sits in the fork-owned `scripts/fork-phone-scope.ts`; each chooser holds one import and one hook line, and `scripts/android-test-plan.ts` holds one line in `ANDROID_LANE_FILES` that an upstream merge must keep.

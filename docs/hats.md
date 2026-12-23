@@ -23,7 +23,7 @@ A row an older or newer build wrote that this build cannot read is the defaults,
 | Hat size | `cursorless.hatSizeAdjustment` | 0 percent |
 | Hat height | `cursorless.hatVerticalOffset` | 0 percent |
 | A box with no hint (`noHintBox`) | none: Infinitary's own | name |
-| Where bring writes (`hatWrites`) | none: Infinitary's own | message boxes |
+| Where a hat may write (`hatWrites`) | none: Infinitary's own | every box |
 | Line height for hats | none: Infinitary's own, this Mac's look | on |
 | Cursorless uses the card cursor | none: Infinitary's own, this Mac's look | on |
 | Word separators | `cursorless.wordSeparators` | `_` |
@@ -212,13 +212,13 @@ A window that views another Mac's first mate asks the first mate for it, and say
 
 The panel is a Find field over a short list of actions and scopes and the hat mode keys.
 Its header button and its one command, Open cheatsheet (`panel:cursorless/open`, ⌃⌥/ where that key is free; cheatsheet, cheat, sheet, cursorless, reference, help and spoken find it), put up the card: a wide, fill-height page in Cursorless's own cheatsheet layout, drawn in Infinitary's tokens.
-Its sections are Actions, Actions in a message box, Destinations, Scopes, Modifiers, Paired delimiters, Special marks, Compound targets (the ranges Cursorless names, such as between and past), the Colors and Shapes that are on in Settings, Hat mode keys, a Legend and Notes.
+Its sections are Actions, Actions in a text box, Destinations, Scopes, Modifiers, Paired delimiters, Special marks, Compound targets (the ranges Cursorless names, such as between and past), the Colors and Shapes that are on in Settings, Hat mode keys, a Legend and Notes.
 The card reads; it never writes.
 
 The page's rows come from one place:
 
 - `src/renderer/src/cursorless/lib-common/cheatsheet/` is Cursorless's `getCheatsheetInfo` at the pinned commit, with the spoken forms and meanings Cursorless itself shows.
-- `src/renderer/src/hats/cursorlessSupport.ts` holds one typed support table over every Cursorless action id: it works on any word, works where text can be edited (a message box, and a card's text box except for snippets), or is not here, with its reason.
+- `src/renderer/src/hats/cursorlessSupport.ts` holds one typed support table over every Cursorless action id: it works on any word, works where text can be edited (in the window, every text box but a secret one under the default `every-box` and a message box under `message-boxes`; in a card's text box chuck, change, bring, swap and move under either answer, and never a snippet), or is not here, with its reason.
   The Talon door refuses a not-here action by that reason before reading any text, and `WindowEditor`'s refusals read the same table.
   Scout all and snip make are refused with Infinitary's own words.
   The same file lists the scopes, modifiers, paired delimiters and marks that work.

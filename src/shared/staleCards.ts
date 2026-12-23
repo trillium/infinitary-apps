@@ -22,7 +22,18 @@ export type StaleFact = {
   at: number;
   /** The task a `named-*` or `captain-chose` fact is about, as its key. */
   task?: string;
+  /** What moved, clipped, for the model alone: the captain's words, or the other card's title and the button chosen. */
+  detail?: string;
 };
+
+/** How much of one fact's detail goes to the model. */
+export const STALE_DETAIL_LIMIT = 300;
+
+/** A detail as served: one line, clipped. */
+export function staleDetail(text: string): string {
+  const line = text.replace(/\s+/g, " ").trim();
+  return line.length <= STALE_DETAIL_LIMIT ? line : `${line.slice(0, STALE_DETAIL_LIMIT)}...`;
+}
 
 /** The one mark an app line at the top of a card's body carries. */
 export const STALE_MARK = "data-inf-stale-card";
@@ -96,6 +107,12 @@ export function withoutStaleMark(body: string): string {
  * captain and a model would read it as itself. Times are ISO.
  */
 export function staleFactServed(fact: StaleFact): string {
+  const said = staleFactServedBare(fact);
+  // i18n-exempt: served to a model, never shown to a person
+  return fact.detail ? `${said}: ${JSON.stringify(fact.detail)}` : said;
+}
+
+function staleFactServedBare(fact: StaleFact): string {
   const at = new Date(fact.at).toISOString();
   // i18n-exempt: served to a model, never shown to a person
   const task = fact.task ?? "a task";

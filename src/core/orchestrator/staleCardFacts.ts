@@ -4,6 +4,8 @@ import { mergeActionsOf } from "@shared/mergeHeld";
 import type { StaleFact } from "@shared/staleCards";
 
 export const STALE_DAY_MS = 24 * 60 * 60 * 1000;
+/** How long before a card's last writing the captain's words about the same work still count against it. */
+export const STALE_WORDS_BEFORE_MS = 6 * 60 * 60 * 1000;
 
 /** A task as a card's facts read it: typed fields of the record, never its words. */
 export type StaleTask = {
@@ -27,15 +29,19 @@ export type StaleReads = {
   /** When the card's words were last written: its newest revision, else its first writing. */
   lastRevisionAt(card: Card): number;
   /** When its author showed a newer card on the same task, past `since`. */
-  newerCardAt(card: Card, since: number): number | undefined;
+  newerCardAt(card: Card, since: number): { at: number; detail?: string } | undefined;
   /** When the captain last chose one of another card's own buttons on the same task or project, past `since`, and that card's task. */
   captainChoseAt(
     card: Card,
     project: string | undefined,
     since: number,
-  ): { at: number; task: string } | undefined;
+  ): { at: number; task: string; detail?: string } | undefined;
   /** When the captain last wrote about the same task or project, past `since`. */
-  captainWroteAt(card: Card, project: string | undefined, since: number): number | undefined;
+  captainWroteAt(
+    card: Card,
+    project: string | undefined,
+    since: number,
+  ): { at: number; detail?: string } | undefined;
 };
 
 /**
@@ -71,11 +77,12 @@ export function staleFactsOf(card: Card, reads: StaleReads): StaleFact[] {
   const own = card.taskId ? reads.task(card.taskId) : undefined;
   if (own?.closedAt != null) facts.push({ kind: "task-closed", at: own.closedAt });
   const newer = card.taskId ? reads.newerCardAt(card, since) : undefined;
-  if (newer !== undefined) facts.push({ kind: "newer-card", at: newer });
+  if (newer) facts.push({ kind: "newer-card", ...newer });
   const chose = reads.captainChoseAt(card, own?.projectId, since);
-  if (chose !== undefined) facts.push({ kind: "captain-chose", at: chose.at, task: chose.task });
-  const wrote = reads.captainWroteAt(card, own?.projectId, since);
-  if (wrote !== undefined) facts.push({ kind: "captain-wrote", at: wrote });
+  if (chose) facts.push({ kind: "captain-chose", ...chose });
+  // The person's words from hours before the card first showed count too: its author may have written it without them.
+  const wrote = reads.captainWroteAt(card, own?.projectId, since - STALE_WORDS_BEFORE_MS);
+  if (wrote) facts.push({ kind: "captain-wrote", ...wrote });
   for (const named of reads.tasksNamedIn(`${card.title}\n${cardWords(card.body)}`)) {
     if (named.id === card.taskId) continue;
     if (named.closedAt != null && named.closedAt > since)

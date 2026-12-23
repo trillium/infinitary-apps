@@ -71,9 +71,9 @@ describe("the facts behind a card", () => {
     const facts = staleFactsOf(
       card(),
       reads({
-        newerCardAt: () => REVISED + 3_000,
+        newerCardAt: () => ({ at: REVISED + 3_000 }),
         captainChoseAt: () => ({ at: REVISED + 2_000, task: "dotfiles-234" }),
-        captainWroteAt: () => REVISED + 1_000,
+        captainWroteAt: () => ({ at: REVISED + 1_000 }),
       }),
     );
     expect(facts).toEqual([
@@ -132,7 +132,7 @@ describe("the facts behind a card", () => {
   it("reads a first mate card, which has no task, by the captain's words and the clock alone", () => {
     const facts = staleFactsOf(
       card({ id: "firstmate-card", author: "firstmate", taskId: undefined }),
-      reads({ captainWroteAt: () => REVISED + 1_000 }),
+      reads({ captainWroteAt: () => ({ at: REVISED + 1_000 }) }),
     );
     expect(facts).toEqual([{ kind: "captain-wrote", at: REVISED + 1_000 }]);
   });

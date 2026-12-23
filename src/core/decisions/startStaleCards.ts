@@ -1,4 +1,5 @@
 import type { Card } from "@shared/cards";
+import { staleDetail } from "@shared/staleCards";
 import { taskKeysNamedIn } from "@shared/taskKeys";
 import { cardConsents } from "../orchestrator/automaticChoice";
 import type { CardDrafts } from "../orchestrator/cardDrafts";
@@ -21,9 +22,6 @@ import { StaleCardCheck } from "./staleCardCheck";
 
 /** How far back the captain's words are kept in memory: longer than any card's wait is read. */
 const WORDS_KEPT_MS = 7 * STALE_DAY_MS;
-
-const newest = (times: number[]): number | undefined =>
-  times.length > 0 ? Math.max(...times) : undefined;
 
 /**
  * The stale card check at home (docs/stale-cards.md): reads the record's
@@ -88,11 +86,13 @@ export function startStaleCards(options: {
       .filter(
         (head) => head.taskId !== undefined && head.actions.some((a) => a.id === head.action),
       );
-    const messageTasks = new Map<string, string | undefined>();
-    const taskOfMessage = (id: string) => {
-      if (!messageTasks.has(id))
-        messageTasks.set(id, tasks.capture.getAsk(id)?.taskId ?? undefined);
-      return messageTasks.get(id);
+    const messages = new Map<string, { taskId?: string; text: string }>();
+    const messageOf = (id: string) => {
+      if (!messages.has(id)) {
+        const ask = tasks.capture.getAsk(id);
+        messages.set(id, { taskId: ask?.taskId ?? undefined, text: ask?.text ?? "" });
+      }
+      return messages.get(id) as { taskId?: string; text: string };
     };
     const projects = new Map<string, string | undefined>();
     const projectOf = (taskId: string) => {
@@ -115,7 +115,7 @@ export function startStaleCards(options: {
           newestCards.set(key, cards.newestForTask(card.taskId, card.author));
         const newest = newestCards.get(key);
         return newest && newest.id !== card.id && newest.createdAt > since
-          ? newest.createdAt
+          ? { at: newest.createdAt, detail: staleDetail(`a newer card titled "${newest.title}"`) }
           : undefined;
       },
       captainChoseAt: (card, project, since) => {
@@ -128,14 +128,21 @@ export function startStaleCards(options: {
           )
           .sort((a, b) => b.resolvedAt - a.resolvedAt)[0];
         const task = taskOf(chosen?.taskId);
-        return chosen && task ? { at: chosen.resolvedAt, task: task.key } : undefined;
+        if (!chosen || !task) return undefined;
+        const button = chosen.actions.find((a) => a.id === chosen.action)?.label ?? chosen.action;
+        const title = stack.resolutionOf(chosen.cardId)?.card.title ?? "";
+        return {
+          at: chosen.resolvedAt,
+          task: task.key,
+          detail: staleDetail(`the card "${title}", button "${button}"`),
+        };
       },
-      captainWroteAt: (card, project, since) =>
-        newest(
-          [...words]
-            .filter(([id, at]) => at > since && sameWork(card, project, taskOfMessage(id)))
-            .map(([, at]) => at),
-        ),
+      captainWroteAt: (card, project, since) => {
+        const wrote = [...words]
+          .filter(([id, at]) => at > since && sameWork(card, project, messageOf(id).taskId))
+          .sort((a, b) => b[1] - a[1])[0];
+        return wrote ? { at: wrote[1], detail: staleDetail(messageOf(wrote[0]).text) } : undefined;
+      },
     };
   };
   const holdsConsent = (card: Card) => {

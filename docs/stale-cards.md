@@ -9,12 +9,12 @@ The fork carries it (`.capabilities/stale-card-check.md`); upstream's own gap is
 
 ## The facts
 
-Each is read from the record, with the time it happened, never from a card's words (`src/core/orchestrator/staleCardFacts.ts`):
+Each is read from the record, with the time it happened, never from a card's words; the model also reads a clipped detail of what moved (below) (`src/core/orchestrator/staleCardFacts.ts`):
 
 - Its task closed (`closedAt`).
 - Its author showed a newer card on the same task after the card's last revision.
 - The captain chose one of another card's own buttons on the same task or project after that revision; a dismissal or a note's Got it is not a choice, and the line names the chosen card's task.
-- The captain wrote a message about the same task or project after that revision, as the message is attached to its task when the pass runs.
+- The captain wrote a message about the same task or project after that revision or in the six hours before it, as the message is attached to its task when the pass runs.
 - A task the card names closed or started after that revision.
   The same reader that links a task's key in a card names it, by short key or by the project's name.
 - 24 hours passed since that revision.
@@ -31,6 +31,9 @@ A snoozed or put-aside card is checked like any other, so one that returns has b
 
 One question, `applies` (`STALE_CARD_QUESTION`, version `stale1`), per card, asked at most once an hour and only when the facts differ from the ones last asked about.
 The last ask of each card is kept in the home's record (`stale_card_asks`), so a restart inside the hour asks nothing; a call that failed or came back unreadable still counts as an attempt, so the card waits the hour before the next ask, though its facts are not saved as answered.
+It reads, for each fact that moved, a detail clipped to 300 characters (`STALE_DETAIL_LIMIT`): the captain's own words for a message, the other card's title and the button chosen, or the newer card's title.
+The captain's words count from six hours before the card's last writing (`STALE_WORDS_BEFORE_MS`), since its author may have written it without them; the app's own line on the card names the fact and its time and never the words.
+The app cannot tell a free-tier answering model from a billed one, so the use's Settings line says the captain's words go to it and names what is sent.
 It reads the card's title, its buttons' labels, its words (`cardWords`) clipped to 4,000 characters with both ends, its author, and each fact with its time in the third person.
 It answers `current`, `overtaken` or `unclear`, the abstention.
 A pass asks at most 8 cards, in the order the stack lists them, so a first pass over a long stack spreads over the next passes, one every two minutes (`startStaleCards`).

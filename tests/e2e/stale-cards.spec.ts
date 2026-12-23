@@ -1,16 +1,14 @@
-import { mkdirSync } from "node:fs";
-import { createServer, type Server } from "node:http";
-import type { AddressInfo } from "node:net";
 import { expect, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
-import { DECISION_APPROVAL_VERSION } from "../../src/shared/decisionUses";
 import { STALE_MARK } from "../../src/shared/staleCards";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
+import { answerDecisionsWithJev, startJevStandIn } from "./jevStandIn";
 import { launchApp, SHORT_TICK } from "./launch";
+import { regionShot } from "./pictures";
 import { expectEndedCard, showCard, shownCard } from "./stack";
 
 /**
@@ -21,53 +19,21 @@ import { expectEndedCard, showCard, shownCard } from "./stack";
  * model's answer is the stand-in; what it proves is the record, the check's
  * facts, the ended card and the body line drawn together.
  */
-const STUB_KEY = "ts-live-e2e-0000000000";
 const OVERTAKEN_TITLE = "Keep mini0 out of the runner pool?";
 const NEWER_TITLE = "Which runner takes the first CI job?";
 const MARKED_TITLE = "Check the first CI job after the merge?";
 const evidence = process.env.FM_STALE_CARDS_EVIDENCE;
 
-type Stub = { server: Server; url: string; asked: string[] };
-
-/** A Jev-shaped endpoint that judges by the card's title: the replaced one is overtaken, the day-old one unclear. */
-async function startStub(): Promise<Stub> {
-  const stub: Stub = { server: createServer(), url: "", asked: [] };
-  stub.server.on("request", (request, response) => {
-    const chunks: Buffer[] = [];
-    request.on("data", (chunk: Buffer) => chunks.push(chunk));
-    request.on("end", () => {
-      const body = JSON.parse(Buffer.concat(chunks).toString("utf8")) as {
-        state?: { card_title?: string };
-        questions?: Record<string, unknown>;
-      };
-      const title = body.state?.card_title ?? "";
-      if ("applies" in (body.questions ?? {})) stub.asked.push(title);
-      const choice =
-        title === OVERTAKEN_TITLE ? "overtaken" : title === MARKED_TITLE ? "unclear" : "current";
-      response.writeHead(200, { "content-type": "application/json" });
-      response.end(
-        JSON.stringify({
-          model: "jev-1.13.0",
-          answers: {
-            applies: {
-              type: "choice",
-              choice,
-              confidence: 0.95,
-              probabilities: { [choice]: 0.95 },
-            },
-          },
-          usage: { input_tokens: 400, output_tokens: 0 },
-        }),
-      );
-    });
-  });
-  await new Promise<void>((resolve) => stub.server.listen(0, "127.0.0.1", resolve));
-  stub.url = `http://127.0.0.1:${(stub.server.address() as AddressInfo).port}/v1/systemone`;
-  return stub;
-}
-
 test("an overtaken card ends in place and an unclear one is marked, buttons kept", async () => {
-  const stub = await startStub();
+  const stub = await startJevStandIn((id, _options, state) =>
+    id === "applies"
+      ? state.card_title === OVERTAKEN_TITLE
+        ? "overtaken"
+        : state.card_title === MARKED_TITLE
+          ? "unclear"
+          : "current"
+      : undefined,
+  );
   const userDataDir = scratchDir("infinitary-stale-cards-");
   const db = openDatabase(userDataDir);
   const tasks = new TaskService({ db, strict: true });
@@ -114,45 +80,47 @@ test("an overtaken card ends in place and an unclear one is marked, buttons kept
   });
   try {
     const { page } = launched;
-    // The overtaken card is shown first so the captain has seen it and it stays as an ended card.
+    const shot = async (title: string, name: string) => {
+      if (evidence) await regionShot(shownCard(page, title), `${evidence}/${name}.png`);
+    };
+    // Both cards are shown first, so the captain has seen them and the replaced one stays as an ended card.
+    await showCard(page, MARKED_TITLE);
+    await shot(MARKED_TITLE, "marked-before");
     await showCard(page, OVERTAKEN_TITLE);
-    const view = await page.evaluate(
-      (key) => window.infinitary.models.setDecisionKey("jev", key),
-      STUB_KEY,
-    );
-    expect(view.natives[0]).toMatchObject({ keyStored: true });
-    await page.evaluate(
-      (consentedVersion) =>
-        window.infinitary.models.setDecisions({
-          version: 1,
-          answerer: { kind: "native", id: "jev" },
-          egress: { jev: { enabled: true, consentedVersion } },
-        }),
-      DECISION_APPROVAL_VERSION,
-    );
+    await shot(OVERTAKEN_TITLE, "ended-before");
+    await answerDecisionsWithJev(page);
 
     await expectEndedCard(page, OVERTAKEN_TITLE, { timeout: 60_000 });
-    await expect(shownCard(page, OVERTAKEN_TITLE)).toContainText("No longer applies");
-    if (evidence) {
-      mkdirSync(evidence, { recursive: true });
-      await page.screenshot({ path: `${evidence}/ended-card.png` });
-    }
+    const ended = shownCard(page, OVERTAKEN_TITLE);
+    await expect(ended).toContainText("No longer applies");
+    // The change is outlined in red so the picture shows what is new (docs/testing.md, "Capturing pictures of a change").
+    await ended
+      .getByText(/No longer applies/)
+      .first()
+      .evaluate((el) => {
+        (el as HTMLElement).style.outline = "3px solid #e5484d";
+      });
+    await shot(OVERTAKEN_TITLE, "ended-after");
 
     await showCard(page, MARKED_TITLE);
-    await expect(cardBody(page, MARKED_TITLE).locator(`[${STALE_MARK}]`)).toBeVisible({
-      timeout: 60_000,
-    });
+    const mark = cardBody(page, MARKED_TITLE).locator(`[${STALE_MARK}]`);
+    await expect(mark).toBeVisible({ timeout: 60_000 });
     await expect(
       shownCard(page, MARKED_TITLE).getByRole("button", { name: "Accept it" }),
     ).toBeVisible();
-    if (evidence) await page.screenshot({ path: `${evidence}/marked-card.png` });
+    await mark.evaluate((el) => {
+      (el as HTMLElement).style.outline = "3px solid #e5484d";
+    });
+    await shot(MARKED_TITLE, "marked-after");
 
-    // The replacing card has no moved fact, so nothing asks about it and it stays open.
-    expect(stub.asked).not.toContain(NEWER_TITLE);
+    // The replacing card has no moved fact, so the model was never asked about it; it is listed and open.
+    expect(stub.asked.map((ask) => ask.state.card_title)).not.toContain(NEWER_TITLE);
     const open = await page.evaluate(() => window.infinitary.cards.list());
-    expect(open.find((card) => card.title === NEWER_TITLE)?.ended).toBeUndefined();
+    const newer = open.find((card) => card.title === NEWER_TITLE);
+    expect(newer).toBeDefined();
+    expect(newer?.ended).toBeUndefined();
   } finally {
     await launched.close();
-    stub.server.close();
+    await stub.close();
   }
 });

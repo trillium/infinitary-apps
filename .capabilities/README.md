@@ -109,7 +109,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A test that a kept merge approval held back by a working crewmate merges after the next merge](kept-approval-after-busy-turn.md) | kept | none |
 | [A running job and a long heavy-run wait wake a model only when it has something to do](quiet-job-and-line-waits.md) | kept | none |
 | [Infinitary Listen, a second app that speaks cards](infinitary-listen.md) | kept | none |
-| [A Playwright run under a load hold stays in the hold's process group](held-playwright.md) | kept | none |
+| [Work a load hold starts through pnpm stays in the hold's process group](held-playwright.md) | kept | none |
 | [A crewmate's own words show bold, code and lists](crewmate-reply-formatting.md) | kept | none yet (upstream pull request 1165) |
 
 ## How it was checked

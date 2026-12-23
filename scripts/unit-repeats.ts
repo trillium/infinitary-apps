@@ -5,6 +5,7 @@ import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { changedPaths, PROBE_FILES } from "./affected-probes.ts";
 import { ownHoldPayload, passHold, takeHeavyRunPlace, thisRun, unitRepeatsNeeds } from "./heavy-run-place.ts";
+import { heldPnpm } from "./held-pnpm.ts";
 import { MAC_UNIT_FILES } from "./mac-unit-tests.ts";
 import { prRuns } from "./pr-paths.ts";
 import { ownPartLines, withOwnParts } from "./reach-own-part.ts";
@@ -651,7 +652,7 @@ async function main(): Promise<void> {
     if (!args.includes("--run")) return;
     process.exitCode = runLinuxReach(
       mine,
-      (command) => spawnSync("pnpm", command, { cwd: ROOT, stdio: "inherit" }).status,
+      (command) => spawnSync(...heldPnpm(command), { cwd: ROOT, stdio: "inherit" }).status,
       report,
     );
     return;
@@ -693,7 +694,7 @@ async function main(): Promise<void> {
     process.exitCode = runKeepingPass(
       selection,
       shard,
-      (command) => spawnSync("pnpm", command, { cwd: ROOT, stdio: "inherit", env: childEnv }).status,
+      (command) => spawnSync(...heldPnpm(command, childEnv), { cwd: ROOT, stdio: "inherit", env: childEnv }).status,
       report,
       keep,
       effectiveWorkers,

@@ -6,6 +6,7 @@ import { LOAD_COMMAND } from "../src/shared/load.ts";
 import { needsMac } from "../tests/lint/e2eMacTag.ts";
 import { named as namedJourneys } from "./affected-journeys.ts";
 import { journeyRunNeeds, LOCAL_JOURNEY_WORKERS } from "./heavy-run-place.ts";
+import { heldPnpm } from "./held-pnpm.ts";
 
 /** INF-2259: a selected native source check owns build through cleanup under
  * one declaration. No development-signing preparation or global CI-setting edit.
@@ -27,7 +28,7 @@ function main(): void {
     process.exitCode = result.status ?? 1;
     return;
   }
-  const build = spawnSync("pnpm", ["build"], { stdio: "inherit" });
+  const build = spawnSync(...heldPnpm(["build"]), { stdio: "inherit" });
   if (build.status !== 0) { process.exitCode = build.status ?? 1; return; }
   const run = spawnSync(process.execPath, ["scripts/journey-runs.ts", "--base", base ?? "origin/main", "--files", files.join(" "), "--alone-tag", "@mac-only", "--", "--grep", "@mac-only", "--workers", String(LOCAL_JOURNEY_WORKERS)], {
     stdio: "inherit",

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "held-pnpm",
+      "reason": "Internal: under a load hold, the quick check's lint steps, the test repeats' Vitest rounds and the local Mac journey route's build start their programs directly instead of through pnpm, so on a Mac whose pnpm is pnpm 12 they run in the hold's process group and the load line measures them; nothing a person sees in the app changes."
+    }
+  ]
+}

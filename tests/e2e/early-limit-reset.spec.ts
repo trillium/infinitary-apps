@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { type ComputerAccounts, startComputerAccounts } from "../../src/core/helper/accounts";
+import { startComputerAccounts } from "../../src/core/helper/accounts";
 import { startConversations } from "../../src/core/helper/conversations";
 import { joinHome } from "../../src/core/helper/join";
 import { startSignIns } from "../../src/core/helper/signIns";
@@ -17,7 +17,6 @@ import { buildWindow } from "../../src/core/quota/pace";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { CLAUDE_CLIENT_MISSING_TEXT } from "../../src/shared/claudeClient";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import {
@@ -168,7 +167,6 @@ async function homeAndComputer(spent: { until: number | undefined }) {
   const terminal = join(scratchDir("infinitary-e2e-early-reset-claude-"), "terminal");
   mkdirSync(terminal, { mode: 0o700 });
   const claude = claudeThere(spent);
-  let accounts: ComputerAccounts | undefined;
   const started = startHelper({
     dataDir,
     say: () => {},
@@ -177,8 +175,8 @@ async function homeAndComputer(spent: { until: number | undefined }) {
     signIns: (start) =>
       startSignIns({
         ...start,
-        accounts: async (options) => {
-          accounts = await startComputerAccounts({
+        accounts: (options) =>
+          startComputerAccounts({
             ...options,
             tokenDir,
             tokenLoginProbe: async () => ({ email: LOGIN }),
@@ -198,9 +196,7 @@ async function homeAndComputer(spent: { until: number | undefined }) {
                 throw new Error(CLAUDE_CLIENT_MISSING_TEXT);
               },
             },
-          });
-          return accounts;
-        },
+          }),
       }),
     conversations: (start) =>
       startConversations({
@@ -230,10 +226,11 @@ async function homeAndComputer(spent: { until: number | undefined }) {
       deviceId,
     );
   // A new token file waits, paused, until its owner turns it on.
-  await expect.poll(async () => (await accountThere())?.id, { timeout: 30_000 }).toBeTruthy();
-  const token = accounts?.vault.list(CLAUDE_PROVIDER_ID)[0];
-  if (!accounts || !token) throw new Error("The computer adopted no setup token.");
-  accounts.vault.setEnabled(token.id, true);
+  await expect.poll(async () => (await accountThere())?.enabled, { timeout: 30_000 }).toBe(false);
+  await page.evaluate(
+    async ({ accountId, device }) => window.infinitary.accounts.setEnabled(accountId, true, device),
+    { accountId: (await accountThere())?.id ?? "", device: deviceId },
+  );
   await expect.poll(async () => (await accountThere())?.enabled, { timeout: 30_000 }).toBe(true);
   return { app, page, deviceId, claude, accountThere };
 }

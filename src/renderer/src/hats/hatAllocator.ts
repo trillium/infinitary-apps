@@ -5,6 +5,7 @@ import {
   type HatsSettings,
   hatStyleMap,
 } from "@shared/hats";
+import { useCardVisual } from "../cards/cardVisual";
 import {
   HatStability,
   Position,
@@ -342,16 +343,17 @@ const boxEditors = new WeakMap<Field, BoxEditor>();
 /**
  * Where the cursor is among the window's read-only lines, which hats are ranked from as
  * VS Code ranks them from an editor's cursor: in the card or panel that holds
- * focus, where its page said its caret or selection is; otherwise the window's
- * own selection. Null while a text box of the window holds focus, which ranks
- * from its own caret, or when no line holds the cursor.
+ * focus, where its page said its caret, selection or card cursor is; otherwise
+ * the window's own selection. Null while a text box of the window holds focus,
+ * which ranks from its own caret, or when no line holds the cursor.
  */
 function cursorIn(lines: readonly HatLine[]): Position | null {
   if (typeof document === "undefined") return null;
   const focused = document.activeElement;
-  if (focused instanceof HTMLIFrameElement) {
+  const frame = focused instanceof HTMLIFrameElement ? focused : cardCursorFrame(focused);
+  if (frame) {
     const index = lines.findIndex(
-      (line) => line.inFrame?.frame === focused && line.inFrame.cursor !== undefined,
+      (line) => line.inFrame?.frame === frame && line.inFrame.cursor !== undefined,
     );
     const at = lines[index]?.inFrame?.cursor;
     return at === undefined ? null : new Position(index, at);
@@ -366,6 +368,15 @@ function cursorIn(lines: readonly HatLine[]): Position | null {
     if (at !== null) return new Position(index, at);
   }
   return null;
+}
+
+/**
+ * The body a card's cursor is drawn in, while focus stays on the card or its
+ * body around that frame, as the cursor keeps it (`cards/cardVisual.ts`).
+ */
+function cardCursorFrame(focused: Element | null): HTMLIFrameElement | null {
+  const { frame, mode } = useCardVisual.getState();
+  return mode === "cursor" && frame && focused?.contains(frame) ? frame : null;
 }
 
 /** Where a text box's cursor is: the end its selection was made toward, as VS Code's `active`. */

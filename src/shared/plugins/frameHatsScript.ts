@@ -341,8 +341,10 @@ export const FRAME_HATS_SCRIPT = `
     if (cursor) read.cursor = cursor;
     post(read);
   }
-  // Where the page's cursor is, as a line of the read and a place in it, which the window ranks hats from: the caret of the text box with focus, or the end a selection was made toward. None in a secret box, or off the lines read.
+  // Where the page's cursor is, as a line of the read and a place in it, which the window ranks hats from: the card cursor's character while it is drawn, the caret of the text box with focus, or the end a selection was made toward. None in a secret box, or off the lines read.
   function hatsCursor(flat) {
+    // The card cursor leaves focus on the card and draws no selection, so only its own place says where it is (FRAME_VISUAL_SCRIPT).
+    if (visual.mode === "cursor") return visual.c ? hatsTextPlace(flat, visual.c.node, visual.c.offset) : null;
     var active = document.activeElement;
     if (active && (active.localName === "input" || active.localName === "textarea")) {
       var field = hatsFieldOf(active);
@@ -353,7 +355,10 @@ export const FRAME_HATS_SCRIPT = `
       }
       return null;
     }
-    var selection = window.getSelection(), node = selection && selection.focusNode, offset = selection ? selection.focusOffset : -1;
+    var selection = window.getSelection();
+    return selection ? hatsTextPlace(flat, selection.focusNode, selection.focusOffset) : null;
+  }
+  function hatsTextPlace(flat, node, offset) {
     if (!node || node.nodeType !== 3) return null;
     for (var j = 0; j < flat.length; j++) {
       if (flat[j].field) continue;

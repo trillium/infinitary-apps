@@ -6,8 +6,10 @@ The stored key (`projects.key`, `tasks.key`, events, saved references, branch na
 ## The setting
 
 Settings, Appearance, "Write task keys with project names" is the `task-key-names` line of the app action catalog (`src/shared/appearanceActions.ts`), held as `appearance.taskKeyNames` (`src/shared/preferences.ts`).
-It is off by default and saved in its own `task-key-names` settings row only while on, so a profile with nothing chosen needs no migration and an older build ignores the row (`docs/saved-data-compatibility.md`, "Task keys").
+It is on by default: a look without `taskKeyNames` reads on, and so does a profile with no `task-key-names` settings row, so it needs no migration; every saved look writes the row, `true` or `false`, which an older build ignores (`docs/saved-data-compatibility.md`, "Task keys").
+A window on a computer that controls another draws its own computer's look, so its own default applies there (`docs/view.md`).
 The first mate sets it as any asked setting, and panels read it through `settings.current` as `{ on }`.
+A journey's launch saves it off before the app starts, as it does the hats, since journeys read short codes; a journey about the names passes `taskKeyNames: true` (`docs/e2e-contracts.md`).
 
 ## The name part
 
@@ -25,7 +27,14 @@ With the setting on, every place that draws a key draws the name part and keeps 
 - The window reads the names once (`src/renderer/src/app/taskKeyNames.ts`); a panel reads them through `usePanelKeyLabels` and `usePanelTaskKeys` (`tasks.board` and `settings.current`, so its manifest lists both).
 - A card body's keys are linked by its frame's bridge: the host's `tasks` message carries `labels` (each project's name part by short code, so words written by name link) and `named` (draw them), and the bridge redraws keys already linked when either changes; both fields are optional, so the bridge version stays and an older frame script ignores them.
 - Plain-text spots - Tasks rows and board tiles, the record's head and parts, crew summaries, the Cards list, command search and this computer's notifications - draw through the same names.
-- Settings, Projects keeps the short code, and a phone keeps its own words.
+- Settings, Projects keeps the short code.
+
+## On the phone
+
+The iPhone, iPad and Android apps draw a key with its project's name in a card's head, the task record's head and the record's Waits on, Holds up and Part of links.
+Each phone has its own switch, Settings, Appearance, "Write task keys with project names", on by default and saved on the device as `phone-task-key-names`, since a phone keeps its own look; the computer's setting changes only its windows.
+`PhoneTaskKeyNames` in each kit makes the name parts from the board's projects as `projectNameParts` does, and `PhoneTaskKeyNames.generated.json`, made from `taskKeys.ts` by `scripts/generate-phone-scene.ts`, holds both kits to the computer's reading, whitespace and lowercase included.
+Tasks rows, Activity and crew summaries on a phone draw the short code.
 
 ## What is read
 

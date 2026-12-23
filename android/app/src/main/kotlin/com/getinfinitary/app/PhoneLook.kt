@@ -61,7 +61,8 @@ fun PhoneLook(dark: Boolean = isSystemInDarkTheme(), appearance: PhoneAppearance
     val palette = if (appearance != null && look != null) appearance.palette(look, dark)
         else if (dark) PhonePalette.Dark else PhonePalette.Light
     val frame = if (appearance != null && look != null) appearance.frameValue(look) else JsonNull
-    PhoneScheme(palette, drawnDark, frame) { KeyboardComesUp(content = content) }
+    val named = appearance?.taskKeyNames?.collectAsState()?.value ?: true
+    CompositionLocalProvider(LocalTaskKeyNames provides named) { PhoneScheme(palette, drawnDark, frame) { KeyboardComesUp(content = content) } }
 }
 
 @Composable

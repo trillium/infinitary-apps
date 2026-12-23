@@ -41,7 +41,7 @@ extension PhoneCardPane {
                     .accessibilityIdentifier("card-quick")
             }
             if let task {
-                let key = Button(task.key) { onTask(task.key) }
+                let key = Button(session.drawnTaskKey(task.key, named: appearance?.taskKeyNames ?? true)) { onTask(task.key) }
                     .font(PhoneFont.mono).foregroundStyle(PhoneTheme.secondary).buttonStyle(.plain).lineLimit(1)
                     .frame(minHeight: 28).contentShape(Rectangle())
                     .accessibilityHint(PhoneMessages.phoneCardsTaskKeyHint()).accessibilityIdentifier("card-task-key")

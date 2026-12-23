@@ -518,6 +518,7 @@ private fun AppearancePage(session: PhoneSession, appearance: PhoneAppearance, c
     SwipeToDecide(appearance, device)
     ReadCardsAloudRow()
     RecordPinSwitch(device)
+    TaskKeyNamesRow(appearance)
     LocalFoldPrefs.current?.let { FoldSplit(it); StylusTop(it) }
 }
 

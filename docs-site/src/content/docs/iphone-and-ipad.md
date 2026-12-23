@@ -145,6 +145,13 @@ Choose **By computer**, **By project** or **No grouping**, which seats every cre
 Your computer and your other devices keep their own choice, and a crewmate on a computer out of reach stays with that computer.
 It starts with your computer's choice.
 
+## Task keys with project names
+
+Settings → Appearance → **Write task keys with project names** on your iPhone or iPad is its own, and it starts on.
+A card and a task's record then show each task key with its project's name, such as `firstmate-share-14` instead of `FIS-14`, so you can tell projects apart without opening anything.
+Turn it off to see the short codes again.
+Your computer and your other devices keep their own setting.
+
 ## Read a card on an open foldable iPhone
 
 With **Split at the fold** on under Settings → Appearance, Infinitary folds the side panel while you read a card, leaving more room for the card.

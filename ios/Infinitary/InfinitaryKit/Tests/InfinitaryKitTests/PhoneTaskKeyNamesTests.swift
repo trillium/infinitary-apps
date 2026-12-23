@@ -1,0 +1,52 @@
+import Foundation
+import InfinitaryKit
+import Testing
+
+/// The captain's ask to tell a card's project from its header with some 200 projects: the phone draws each task key
+/// with its project's name exactly as the computer's window does. Each reading is a board and the computer's own name
+/// parts and drawn keys for it (`projectNameParts`, `displayTaskKey`, written by scripts/generate-phone-scene.ts).
+@Suite struct PhoneTaskKeyNamesTests {
+    private struct Reading: Decodable {
+        let projects: [PhoneBoard.Project]
+        let parts: [String: String]
+        let drawn: [Drawn]
+    }
+    private struct Drawn: Decodable {
+        let key: String
+        let drawn: String
+    }
+
+    private func readings() throws -> [Reading] {
+        let url = try #require(Bundle.module.url(forResource: "PhoneTaskKeyNames.generated", withExtension: "json", subdirectory: "Fixtures"))
+        return try JSONDecoder().decode([Reading].self, from: Data(contentsOf: url))
+    }
+
+    @Test func namesEachProjectAsTheComputerDoes() throws {
+        let readings = try readings()
+        #expect(readings.count == 3)
+        for reading in readings {
+            #expect(PhoneTaskKeyNames.parts(of: reading.projects) == reading.parts, "\(reading.projects.map(\.name))")
+        }
+    }
+
+    @Test func drawsEachKeyAsTheComputerDoes() throws {
+        for reading in try readings() {
+            let parts = PhoneTaskKeyNames.parts(of: reading.projects)
+            for key in reading.drawn {
+                #expect(PhoneTaskKeyNames.drawn(key.key, parts: parts) == key.drawn, "\(key.key)")
+            }
+        }
+    }
+
+    /// The fork's rule for an asked feature: on until a person turns it off, as the computer's own switch ships.
+    @Test func isOnUntilTurnedOff() throws {
+        let suite = "PhoneTaskKeyNamesTests-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        #expect(PhoneTaskKeyNames.saved(in: defaults))
+        PhoneTaskKeyNames.save(false, in: defaults)
+        #expect(!PhoneTaskKeyNames.saved(in: defaults))
+        PhoneTaskKeyNames.save(true, in: defaults)
+        #expect(PhoneTaskKeyNames.saved(in: defaults))
+    }
+}

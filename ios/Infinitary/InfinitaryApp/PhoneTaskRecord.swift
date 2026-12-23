@@ -16,6 +16,7 @@ struct PhoneTaskRecord: View {
     /// stack of its own can push one; a sheet pushes it.
     var open: ((PhoneTask) -> Void)? = nil
     @Environment(PhoneMessageContext.self) private var messageContext
+    @Environment(PhoneAppearance.self) private var appearance: PhoneAppearance?
     @State private var detail: PhoneTask?
     @State private var crew: PhoneCrew?
     @State private var crewUnreadable = false
@@ -145,7 +146,7 @@ struct PhoneTaskRecord: View {
                         .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("task-record-reason")
                 }
                 if let priority = PhoneTaskList.priority(task) { PhoneTaskPriorityMark(level: priority) }
-                Text(task.key).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted).lineLimit(1)
+                Text(drawn(task.key)).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted).lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("task-record-key")
                 PhoneRecordPin(task: task, session: session, keys: pinKeys) { refusal in
                     problem = refusal
@@ -279,7 +280,7 @@ struct PhoneTaskRecord: View {
 
     @ViewBuilder private func keyLink(_ key: String) -> some View {
         if let other = session.board?.tasks.first(where: { $0.key == key }) {
-            let label = Text(key).font(PhoneFont.mono).foregroundStyle(PhoneTheme.accent)
+            let label = Text(drawn(key)).font(PhoneFont.mono).foregroundStyle(PhoneTheme.accent)
                 // Each key answers a 44-point touch without spacing the row apart.
                 .padding(.vertical, 12).contentShape(Rectangle()).padding(.vertical, -12)
             if let open {
@@ -289,9 +290,11 @@ struct PhoneTaskRecord: View {
                     .buttonStyle(.plain).accessibilityIdentifier("task-record-key-\(key)")
             }
         } else {
-            Text(key).font(PhoneFont.mono).foregroundStyle(PhoneTheme.secondary)
+            Text(drawn(key)).font(PhoneFont.mono).foregroundStyle(PhoneTheme.secondary)
         }
     }
+
+    private func drawn(_ key: String) -> String { session.drawnTaskKey(key, named: appearance?.taskKeyNames ?? true) }
 
     /// The goal, with the captain's words folded under it beside why it was filed and why there was no plan.
     @ViewBuilder private func goal(among labels: [String], now: Double) -> some View {

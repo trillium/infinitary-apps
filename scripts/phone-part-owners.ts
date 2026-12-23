@@ -185,6 +185,9 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneIntents.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneLook.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSwipeToDecide.swift",
+    // Write task keys with project names: every part's card head and record draw keys by it (PhoneCards.swift).
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneTaskKeyNames.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneTaskKeyNamesRow.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCrewGrouping.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCardDeckOrder.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCardDraw.swift",

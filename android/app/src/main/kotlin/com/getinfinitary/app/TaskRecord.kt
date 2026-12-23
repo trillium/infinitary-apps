@@ -90,6 +90,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.getinfinitary.kit.PhoneAnswer
+import com.getinfinitary.kit.PhoneBoard
 import com.getinfinitary.kit.PhoneCardLinks
 import com.getinfinitary.kit.PhoneCrew
 import com.getinfinitary.kit.PhoneCrewLive
@@ -313,7 +314,7 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
                 .widthIn(max = 720.dp),
             verticalArrangement = Arrangement.spacedBy(PhoneTheme.space4),
         ) {
-            Head(task, now, session, session.canChange) { refusal -> problem = refusal; refresh(false) }
+            Head(task, now, board, session, session.canChange) { refusal -> problem = refusal; refresh(false) }
             if (tabs.size > 1) Tabs(tabs, shown) { tab = it }
             changesOff?.let { Text(it, style = PhoneFonts.callout, color = palette.secondary) }
             readProblem?.let { Text(it, style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.warning) }
@@ -406,7 +407,7 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
  * high or low open or active task, then the key and the pin; the title under them.
  */
 @Composable
-internal fun Head(task: PhoneTask, now: Double, session: PhoneSession, canChange: Boolean, pinAnswered: suspend (refusal: String?) -> Unit) {
+internal fun Head(task: PhoneTask, now: Double, board: PhoneBoard?, session: PhoneSession, canChange: Boolean, pinAnswered: suspend (refusal: String?) -> Unit) {
     val palette = LocalPalette.current
     val status = PhoneRecord.status(task, now)
     val tone = PhoneRecord.pillTone(task)
@@ -430,7 +431,7 @@ internal fun Head(task: PhoneTask, now: Double, session: PhoneSession, canChange
                     modifier = Modifier.align(Alignment.CenterVertically).testTag("task-record-reason"))
             }
             PhoneTaskList.priority(task)?.let { TaskPriorityMark(it, named = true, modifier = Modifier.align(Alignment.CenterVertically)) }
-            Text(task.key, style = PhoneFonts.mono, color = palette.muted, modifier = Modifier.align(Alignment.CenterVertically).testTag("task-record-key"))
+            Text(drawnTaskKey(task.key, board), style = PhoneFonts.mono, color = palette.muted, modifier = Modifier.align(Alignment.CenterVertically).testTag("task-record-key"))
         }
         Text(task.title, style = PhoneFonts.title.ownDirectionFromLeading(), color = palette.text, modifier = Modifier.semantics { heading() }.testTag("task-record-title"))
     }
@@ -488,10 +489,10 @@ internal fun InfoContent(session: PhoneSession, task: PhoneTask, now: Double, op
             Text(it.words(now), style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.muted, modifier = Modifier.testTag("task-record-closed"))
         }
         task.parentId?.let { parent -> board?.tasks?.firstOrNull { it.id == parent } }?.let { parent ->
-            Fact(PhoneMessages.`phoneRecordPartOf`(), "task-record-part-of") { Keys(listOf(parent.key), "task-record-part-of", openKey) }
+            Fact(PhoneMessages.`phoneRecordPartOf`(), "task-record-part-of") { Keys(listOf(parent.key), "task-record-part-of", openKey, board) }
         }
-        if (task.blockedBy.isNotEmpty()) Fact(PhoneMessages.`phoneRecordWaitsOn`(), "task-record-waits-on") { Keys(task.blockedBy, "task-record-waits-on", openKey) }
-        task.blocks?.takeIf { it.isNotEmpty() }?.let { Fact(PhoneMessages.`phoneRecordHoldsUp`(), "task-record-holds-up") { Keys(it, "task-record-holds-up", openKey) } }
+        if (task.blockedBy.isNotEmpty()) Fact(PhoneMessages.`phoneRecordWaitsOn`(), "task-record-waits-on") { Keys(task.blockedBy, "task-record-waits-on", openKey, board) }
+        task.blocks?.takeIf { it.isNotEmpty() }?.let { Fact(PhoneMessages.`phoneRecordHoldsUp`(), "task-record-holds-up") { Keys(it, "task-record-holds-up", openKey, board) } }
         task.children?.takeIf { it.total > 0 }?.let { children ->
             Fact(PhoneMessages.`phoneRecordParts`(), "task-record-parts") {
                 Text(PhoneMessages.`phoneRecordPartsClosed`(`closed` = PhoneCardLinks.number(children.closed), `total` = PhoneCardLinks.number(children.total)), style = PhoneFonts.callout, color = palette.text)
@@ -706,9 +707,9 @@ private fun Fact(label: String, tag: String, value: @Composable () -> Unit) {
 }
 
 @Composable
-private fun Keys(keys: List<String>, tag: String, open: (String) -> Unit) {
+private fun Keys(keys: List<String>, tag: String, open: (String) -> Unit, board: PhoneBoard?) {
     KeyRow(keys, tag) { key ->
-        Text(key, style = PhoneFonts.mono, color = LocalPalette.current.accent,
+        Text(drawnTaskKey(key, board), style = PhoneFonts.mono, color = LocalPalette.current.accent,
             modifier = Modifier.clickable(role = Role.Button) { open(key) }.padding(vertical = 8.dp).testTag("task-record-key-$key"))
     }
 }

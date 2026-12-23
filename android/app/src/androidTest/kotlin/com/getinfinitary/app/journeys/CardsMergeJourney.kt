@@ -165,7 +165,8 @@ class CardsMergeJourney : CardPagesJourney() {
         requireVisible(By.res("tab-home").checked(true), "Home, where the ready card shows")
         requireAbsent(By.res("task-record-title"), "The row brings its card forward, not its record")
         val page = pageOf(title)
-        requireVisible(inCard(page, "card-task-key").text(fixture.getString("key")), "the task's key in the card's bar")
+        requireVisible(inCard(page, "card-task-key").text(fixture.getString("shownKey")), "the task's key in the card's bar")
+        taskKeyNamesSwitch(page, shown = fixture.getString("shownKey"), key = fixture.getString("key"))
         requireVisible(inCard(page, "card-aside"), "the card's minus")
 
         // The section's style sets the label in capitals, which the WebView may read out as drawn: match it in any case.
@@ -263,6 +264,7 @@ class CardsMergeJourney : CardPagesJourney() {
         pageTo(title)
         reveal(inCard(page, "note-done"), "the note's Done, back with its card")
         openRecord(taskId)
+        requireVisible(By.res("task-record-key").text(fixture.getString("shownKey")), "the record's key, with its project's name")
         requireVisible(By.res("record-answer-done").enabled(true), "the record's Done")
         closeRecord()
         val hidden = answerState(taskId)
@@ -377,6 +379,40 @@ class CardsMergeJourney : CardPagesJourney() {
         }
         tap(By.res("record-back"))
         assertTrue("The record stayed open\n${dump()}", waitForGone(By.res("task-record-title")))
+    }
+
+    /**
+     * The captain, on a card whose head read only FIS-14: "there needs to be a better way for me to see what project this
+     * is". Write task keys with project names starts on under Settings, Appearance; off, the card's bar reads the stored
+     * key, and on again the key with its project's name.
+     */
+    private fun taskKeyNamesSwitch(page: String, shown: String, key: String) {
+        assertTrue("The card's task sits in a project whose name the key can carry: $key", shown != key)
+        turnTaskKeyNames(on = false)
+        requireVisible(inCard(page, "card-task-key").text(key), "the task's short key once names are off")
+        picture("task-key-names-off-card")
+        turnTaskKeyNames(on = true)
+        requireVisible(inCard(page, "card-task-key").text(shown), "the task's key with its project's name again")
+    }
+
+    private fun turnTaskKeyNames(on: Boolean) {
+        tap(By.res("settings-button"))
+        showThisPhoneSide()
+        tapSettingsRow("settings-appearance")
+        val names = By.res("phone-task-key-names")
+        run {
+            repeat(MOST_SCROLLS) {
+                if (exists(names)) return@run
+                device.findObject(By.res("settings-sheet"))?.scroll(Direction.DOWN, 0.6f)
+            }
+        }
+        val toggle = requireVisible(names, "the Write task keys with project names switch")
+        assertEquals("The switch starts on and keeps what it was turned to", !on, toggle.isChecked)
+        toggle.click()
+        eventually("The switch never turned ${if (on) "on" else "off"}") { device.findObject(names)?.isChecked == on }
+        if (!on) picture("task-key-names-switch-off")
+        repeat(3) { if (exists(By.res("settings-sheet"))) back() }
+        assertTrue("Settings closed\n${dump()}", waitForGone(By.res("settings-sheet")))
     }
 
     private fun answerState(taskId: String, expected: String? = null): JSONObject =

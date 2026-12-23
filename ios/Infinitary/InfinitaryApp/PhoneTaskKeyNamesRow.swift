@@ -1,0 +1,38 @@
+import InfinitaryKit
+import SwiftUI
+
+extension ReadOnlySession {
+    /// `key` as this device draws it: with its project's name while Write task keys with project names is on
+    /// (`PhoneTaskKeyNames`), so the card head and the record tell the project apart without a press.
+    func drawnTaskKey(_ key: String, named: Bool) -> String {
+        guard named, let projects = board?.projects else { return key }
+        return PhoneTaskKeyNames.drawn(key, parts: PhoneTaskKeyNames.parts(of: projects))
+    }
+}
+
+/// Settings → Appearance's Write task keys with project names: this device's own switch, on until a person turns it
+/// off, saved beside Theme and never sent to the computer, whose own switch stays as it is. Tab reaches it; Return or
+/// Space turns it.
+struct PhoneTaskKeyNamesRow: View {
+    @Bindable var appearance: PhoneAppearance
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: PhoneTheme.space2) {
+            HStack(spacing: PhoneTheme.space3) {
+                Text(PhoneMessages.settingsAppearanceTaskKeyNames()).font(PhoneFont.headline)
+                Spacer(minLength: 0)
+                Toggle(PhoneMessages.settingsAppearanceTaskKeyNames(), isOn: $appearance.taskKeyNames)
+                    .labelsHidden().tint(PhoneTheme.accent)
+                    .focusable().focused($focused)
+                    .onKeyPress(.return) { appearance.taskKeyNames.toggle(); return .handled }
+                    .onKeyPress(.space) { appearance.taskKeyNames.toggle(); return .handled }
+                    .overlay { if focused { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
+                    .accessibilityIdentifier("phone-task-key-names")
+            }
+            .padding(.top, PhoneTheme.space3)
+            Text(PhoneMessages.settingsAppearanceTaskKeyNamesDescription())
+                .font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}

@@ -89,7 +89,7 @@ internal fun CardBar(
             (key ?: card.value["taskKey"].text)?.let {
                 val opens = key != null && taskId != null && openTask != null
                 val hint = PhoneMessages.`phoneCardsTaskKeyHint`()
-                Text(it, style = PhoneFonts.mono, color = palette.secondary, maxLines = 1, modifier = Modifier
+                Text(drawnTaskKey(it, board.value), style = PhoneFonts.mono, color = palette.secondary, maxLines = 1, modifier = Modifier
                     .then(if (opens) Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClickLabel = hint) { openTask(taskId) }
                         .wrapContentHeight() else Modifier)
                     .testTag("card-task-key"))

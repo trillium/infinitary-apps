@@ -1330,7 +1330,8 @@ Group crew animation,
 Read cards aloud ("Reading a card aloud" below),
 Show a pin on each task ("The pin on a task's record" below),
 Keep a call going in the background ("A call that goes on in the background" below),
-Link tasks and cards in messages and,
+Link tasks and cards in messages,
+Write task keys with project names and,
 on a device that folds,
 Split at the fold,
 each this device's own;
@@ -1388,6 +1389,8 @@ Panels' column steps its bar aside either way.
 Tab or the down arrow from the row above reaches it, Return or Space flips it, and the up arrow goes back to that row; the down arrow from it goes on to Read cards aloud and Show a pin on each task (`arrowsReachRecordPin`).
 The cards-swipe part drives it by keys and reads the deck's edges with it off,
 and the cards-top-bar part's last step turns it off and reads the bars staying while the long card is read down.
+Under Show a pin on each task, Write task keys with project names is this device's own switch (`PhoneTaskKeyNames`), on by default, saved beside Theme and never sent to the computer, whose own setting stays as it is: on, a card's head and the task record draw a key with its project's name, such as `firstmate-share-14` for `FIS-14` (`docs/task-keys.md`, "On the phone").
+Tab reaches it, and Return or Space turns it.
 The launch screen, which iOS draws before the app runs, keeps the device's own appearance.
 Last of this device's switches,
 under Keep a call going in the background,

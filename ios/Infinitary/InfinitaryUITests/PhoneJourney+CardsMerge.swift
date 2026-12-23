@@ -129,7 +129,7 @@ extension PhoneJourney {
         XCTAssertFalse(app.staticTexts["task-record-title"].exists, "The row brings its card forward, not its record")
         showCard(title)
         XCTAssertTrue(cardHeading(title).waitForPresence(timeout: 10), app.debugDescription)
-        XCTAssertEqual(app.buttons["card-task-key"].label, try XCTUnwrap(fixture["key"] as? String))
+        verifyTaskKeyNamesSwitch(shown: try XCTUnwrap(fixture["shownKey"] as? String), key: try XCTUnwrap(fixture["key"] as? String))
         XCTAssertTrue(app.staticTexts["card-model"].exists)
         XCTAssertTrue(app.staticTexts["card-place"].exists)
         XCTAssertTrue(app.staticTexts["card-revised"].exists)
@@ -277,6 +277,7 @@ extension PhoneJourney {
         let done = app.buttons["record-answer-done"]
         XCTAssertTrue(done.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(app.staticTexts["task-record-title"].waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(app.staticTexts["task-record-key"].label, try XCTUnwrap(fixture["shownKey"] as? String))
         XCTAssertTrue(done.isHittable, app.debugDescription)
         let hide = app.buttons["close-record"]
         XCTAssertEqual(hide.label, try XCTUnwrap(fixture["hideLabel"] as? String))

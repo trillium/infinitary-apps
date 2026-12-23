@@ -9,7 +9,8 @@
 
 ## What
 
-An Appearance switch in Settings, below the theme tiles and off by default, draws every task key with the project's name, such as lighthouse-4 instead of LIGH-4. Stored keys never change, and either form finds its task.
+An Appearance switch in Settings, below the theme tiles and on by default, draws every task key with the project's name, such as lighthouse-4 instead of LIGH-4. Stored keys never change, and either form finds its task.
+The iPhone, iPad and Android apps have the same switch in their own Settings, Appearance, on by default and kept on the device, and draw the name in a card's head and the task record.
 
 ## Why
 
@@ -17,7 +18,7 @@ The captain tells tasks of several projects apart at a glance.
 
 ## Where it lives
 
-src/shared/taskKeys.ts, src/renderer/src/settings/AppearanceTab.tsx, src/core/storage/projectKeyNames.ts, src/renderer/src/app/taskKeyNames.ts, src/renderer/src/design/panel/TaskKey.tsx, src/renderer/src/cards/TaskKey.tsx, docs/task-keys.md
+src/shared/taskKeys.ts, src/renderer/src/settings/AppearanceTab.tsx, src/core/storage/projectKeyNames.ts, src/renderer/src/app/taskKeyNames.ts, src/renderer/src/design/panel/TaskKey.tsx, src/renderer/src/cards/TaskKey.tsx, docs/task-keys.md, tests/e2e/hatsOff.ts, scripts/phone-task-key-names-readings.ts, ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneTaskKeyNames.swift, ios/Infinitary/InfinitaryApp/PhoneTaskKeyNamesRow.swift, android/kit/src/main/kotlin/com/getinfinitary/kit/PhoneTaskKeyNames.kt, android/app/src/main/kotlin/com/getinfinitary/app/TaskKeyNames.kt
 
 ## Checked against upstream
 
@@ -29,5 +30,8 @@ Keep. TaskKey.tsx is a conflict file. 4f5ce2d05 also raised crewPrograms.test.ts
 
 On Appearance, this switch and upstream's Show views side by side on wide windows and Group crew animation by project sit below the theme tiles, so the tiles still show at the smallest window, with two projects or more too; upstream keeps both of its switches above them.
 Keep that order in AppearanceTab.tsx and in the Appearance list of docs-site's settings page in every language when upstream changes any of them.
+
+Being on by default is the fork's own choice: a missing `taskKeyNames` reads on (`appearance.ts`, `settingValues.ts`, `homeNotifier.ts`), `SettingsStore.setAppearance` writes the row either way, and `launchApp` saves it off for journeys (`seedTaskKeyNamesOff`). If upstream takes the switch off by default, keep the fork's default.
+On the phones, the rows in upstream files are one line each in PhoneSettingsSheet.swift, PhoneCards.swift, PhoneTaskRecord.swift, PhoneAppearance.swift, SettingsSheet.kt, CardBar.kt, TaskRecord.kt, PhoneAppearance.kt and PhoneLook.kt; the rest lives in the fork's own files above.
 
 A project's name and number is read as a stored key by `storedKeyNamedIn` in src/core/storage/projectKeyNames.ts, which `TaskStore.byKey` calls: upstream's size check refuses a change that grows a code file past 1,800 lines, and src/core/storage/taskRecords.ts reached it after the merge of upstream's v0.8.20.

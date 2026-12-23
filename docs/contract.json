@@ -3439,6 +3439,73 @@
         ]
       }
     },
+    "inf:task:fast-path": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "panel": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              }
+            },
+            "required": [
+              "panel"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 3
+      },
+      "response": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "ok"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": false
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ok",
+              "text"
+            ]
+          }
+        ]
+      }
+    },
     "inf:task:tags": {
       "effect": "change",
       "reach": "views",
@@ -123379,6 +123446,9 @@
           "cursorlessCardCursor": {
             "type": "boolean"
           },
+          "fastPathPresses": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
           },
@@ -136263,6 +136333,9 @@
               "cursorlessCardCursor": {
                 "type": "boolean"
               },
+              "fastPathPresses": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
               },
@@ -138283,6 +138356,9 @@
             "type": "boolean"
           },
           "cursorlessCardCursor": {
+            "type": "boolean"
+          },
+          "fastPathPresses": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -140962,6 +141038,9 @@
                 "type": "boolean"
               },
               "cursorlessCardCursor": {
+                "type": "boolean"
+              },
+              "fastPathPresses": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -165072,6 +165151,7 @@
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
+                      "fast-path-presses",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -165794,6 +165874,7 @@
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
+                      "fast-path-presses",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -166735,6 +166816,7 @@
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
+                      "fast-path-presses",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -200828,6 +200910,7 @@
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
+                      "fast-path-presses",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -201550,6 +201633,7 @@
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
+                      "fast-path-presses",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -202351,6 +202435,7 @@
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
+                      "fast-path-presses",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -202904,6 +202989,9 @@
                 "type": "boolean"
               },
               "cursorlessCardCursor": {
+                "type": "boolean"
+              },
+              "fastPathPresses": {
                 "type": "boolean"
               },
               "taskKeyNames": {

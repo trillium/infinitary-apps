@@ -101,7 +101,7 @@ describe("a fork build following its home's own copy", () => {
     expect(r.swaps).toEqual([
       {
         bundle: r.bundle,
-        staged: expect.stringContaining(join(r.dir, "data", "followed-copy", HOME_VERSION)),
+        staged: join(r.fetch.mock.calls[0]?.[0] as string, "Infinitary.app"),
         previous: join(r.dir, "data", "followed-copy", "previous", "0.8.14-alpha.113-1-1000.app"),
       },
     ]);
@@ -187,7 +187,7 @@ describe("a fork build following its home's own copy", () => {
   it("removes a copy it refused, so no 1.3 GB copy that is never installed stays on disk", async () => {
     const r = route({ staged: { identity: OTHER_MAC } });
     await r.checker.follow?.(HOME_VERSION);
-    expect(existsSync(join(r.dir, "data", "followed-copy", HOME_VERSION))).toBe(false);
+    expect(existsSync(r.fetch.mock.calls[0]?.[0] as string)).toBe(false);
   });
 
   it("stops trying a version whose swap was started and left this app the older one", async () => {

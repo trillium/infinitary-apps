@@ -4733,7 +4733,7 @@
 "refuseFirstMateShownNow" = "지금 표시 중이에요";
 "refuseHatsAreHidden" = "모자가 숨겨져 있습니다";
 "refuseHatsInBrowserPage" = "브라우저 페이지에서는 모자 모드의 키가 전달되지 않아 모자를 그리지 않습니다";
-"refuseHatsPaneNotShown" = "%1$@ is closed or folded, so it has no hats to swap";
+"refuseHatsPaneNotShown" = "%1$@ is closed, folded or not in this window, so it has no hats to swap";
 "refuseHatsPaneShapesOff" = "Hat shapes for panes are off in Settings, Keyboard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary가 이 사본의 설치 방식을 확인하지 못했어요";
 "refuseNoCallIsOn" = "통화 중이 아니에요";

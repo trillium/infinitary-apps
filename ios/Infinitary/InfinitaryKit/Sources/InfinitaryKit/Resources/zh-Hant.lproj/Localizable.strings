@@ -4733,7 +4733,7 @@
 "refuseFirstMateShownNow" = "已在顯示";
 "refuseHatsAreHidden" = "帽子已隱藏";
 "refuseHatsInBrowserPage" = "瀏覽器頁面收不到帽子模式的按鍵，所以不繪製帽子";
-"refuseHatsPaneNotShown" = "%1$@ is closed or folded, so it has no hats to swap";
+"refuseHatsPaneNotShown" = "%1$@ is closed, folded or not in this window, so it has no hats to swap";
 "refuseHatsPaneShapesOff" = "Hat shapes for panes are off in Settings, Keyboard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary 無法確認這份程式的安裝方式";
 "refuseNoCallIsOn" = "目前沒有通話";

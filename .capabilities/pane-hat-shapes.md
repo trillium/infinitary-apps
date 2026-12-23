@@ -23,4 +23,4 @@ Upstream has no Cursorless support of any kind, so nothing here has an upstream 
 
 ## For the merge
 
-Keep. The only edit inside the vendored engine is the six-line `allowStyle` option; keep it when the engine is refreshed. The words are English only and listed in `.capabilities/english-only/messages.txt`. The `inference-use` pane id is the captain's own panel; no built-in panel has it.
+Keep. The only edit inside the vendored engine is the six-line `allowStyle` option; keep it when the engine is refreshed. The words are English only and listed in `.capabilities/english-only/messages.txt`. The Inference use pane has the id `claude-use`, the captain's own panel, which is absent where it is not installed and then refuses in words.

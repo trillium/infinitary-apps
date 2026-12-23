@@ -26,7 +26,7 @@ function page() {
   return mount(
     PANEL("activity", "review merged alpha banner cache delta") +
       PANEL("automation", "nightly backup archive rotate digest") +
-      PANEL("inference-use", "tokens quota plan weekly reset") +
+      PANEL("claude-use", "tokens quota plan weekly reset") +
       `<article style="margin:4px;line-height:2.4"><p style="margin:0">hats pane swap first reading again</p></article>`,
   );
 }
@@ -62,7 +62,7 @@ test("each pane's words wear only its own shape and the card area wears plain ha
   const shapes = shapesByPane(hats);
   expect(shapes.activity).toEqual(new Set(["fox"]));
   expect(shapes.automation).toEqual(new Set(["curve"]));
-  expect(shapes["inference-use"]).toEqual(new Set(["bolt"]));
+  expect(shapes["claude-use"]).toEqual(new Set(["bolt"]));
   expect(shapes.card).toEqual(new Set(["plain"]));
   // Every hat is one style and letter of its own, so a spoken "blue fox air" names one word.
   const named = hats.map((hat) => `${hat.style} ${hat.grapheme}`);
@@ -73,7 +73,7 @@ test("the pairing is the one the plan card picked: Activity fox, Automation curv
   expect(PANE_SHAPES.map((entry) => `${entry.pane} ${entry.shape}`)).toEqual([
     "activity fox",
     "automation curve",
-    "inference-use bolt",
+    "claude-use bolt",
   ]);
   expect(paneShapeOf("activity")).toBe("fox");
 });
@@ -88,7 +88,7 @@ test("saying fox gives Activity the plain hats, the card area the fox, keeps oth
   expect(shapes.activity).toEqual(new Set(["plain"]));
   expect(shapes.card).toEqual(new Set(["fox"]));
   expect(shapes.automation).toEqual(new Set(["curve"]));
-  expect(shapes["inference-use"]).toEqual(new Set(["bolt"]));
+  expect(shapes["claude-use"]).toEqual(new Set(["bolt"]));
   expect(identity(swapped)).toEqual(identity(first));
   swapPlainHats("activity");
   expect(plainHolder()).toBeNull();
@@ -111,7 +111,7 @@ test("saying another pane's shape while one holds the plain hats moves the plain
   expect(identity(hats)).toEqual(identity(first));
 });
 
-test("the door request swaps, answers in words for a shape no pane wears, a folded pane and the switch turned off", async () => {
+test("the door request swaps, answers in words for a shape no pane wears, a folded pane, an absent pane and the switch turned off", async () => {
   page();
   drawHats();
   const done = await runCommandServerRequest("infinitary.swapPaneHats", ["fox"], noCommands);
@@ -131,9 +131,16 @@ test("the door request swaps, answers in words for a shape no pane wears, a fold
   const folded = await runCommandServerRequest("infinitary.swapPaneHats", ["curve"], noCommands);
   expect(folded).toEqual({
     ran: false,
-    message: "Automation is closed or folded, so it has no hats to swap",
+    message: "Automation is closed, folded or not in this window, so it has no hats to swap",
   });
   expect(plainHolder()).toBe("activity");
+
+  document.querySelector('[data-side-panel="claude-use"]')?.remove();
+  const absent = await runCommandServerRequest("infinitary.swapPaneHats", ["bolt"], noCommands);
+  expect(absent).toEqual({
+    ran: false,
+    message: "Inference use is closed, folded or not in this window, so it has no hats to swap",
+  });
 
   applyHats({ ...DEFAULT_HATS, paneShapes: false });
   const off = await runCommandServerRequest("infinitary.swapPaneHats", ["bolt"], noCommands);

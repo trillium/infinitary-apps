@@ -5735,7 +5735,7 @@
     <string name="refuseFirstMateShownNow">Ele já está sendo exibido</string>
     <string name="refuseHatsAreHidden">Os chapéus estão ocultos</string>
     <string name="refuseHatsInBrowserPage">Os chapéus não são desenhados numa página do navegador, onde as teclas do modo chapéu não chegam</string>
-    <string name="refuseHatsPaneNotShown">%1$s is closed or folded, so it has no hats to swap</string>
+    <string name="refuseHatsPaneNotShown">%1$s is closed, folded or not in this window, so it has no hats to swap</string>
     <string name="refuseHatsPaneShapesOff">Hat shapes for panes are off in Settings, Keyboard</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">O Infinitary não conseguiu confirmar como esta cópia foi instalada</string>
     <string name="refuseNoCallIsOn">Nenhuma ligação em andamento</string>

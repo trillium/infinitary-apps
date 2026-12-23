@@ -5735,7 +5735,7 @@
     <string name="refuseFirstMateShownNow">Ya se muestra</string>
     <string name="refuseHatsAreHidden">Los sombreros están ocultos</string>
     <string name="refuseHatsInBrowserPage">Los sombreros no se dibujan en una página del navegador, donde no llegan las teclas del modo sombrero</string>
-    <string name="refuseHatsPaneNotShown">%1$s is closed or folded, so it has no hats to swap</string>
+    <string name="refuseHatsPaneNotShown">%1$s is closed, folded or not in this window, so it has no hats to swap</string>
     <string name="refuseHatsPaneShapesOff">Hat shapes for panes are off in Settings, Keyboard</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary no pudo confirmar cómo se instaló esta copia</string>
     <string name="refuseNoCallIsOn">No hay ninguna llamada en curso</string>

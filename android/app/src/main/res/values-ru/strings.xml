@@ -5934,7 +5934,7 @@
     <string name="refuseFirstMateShownNow">Он показан сейчас</string>
     <string name="refuseHatsAreHidden">Шляпы скрыты</string>
     <string name="refuseHatsInBrowserPage">Шляпы не рисуются на странице в браузере: клавиши режима шляп туда не доходят</string>
-    <string name="refuseHatsPaneNotShown">%1$s is closed or folded, so it has no hats to swap</string>
+    <string name="refuseHatsPaneNotShown">%1$s is closed, folded or not in this window, so it has no hats to swap</string>
     <string name="refuseHatsPaneShapesOff">Hat shapes for panes are off in Settings, Keyboard</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary не удалось определить, как была установлена эта копия</string>
     <string name="refuseNoCallIsOn">Сейчас нет звонка</string>

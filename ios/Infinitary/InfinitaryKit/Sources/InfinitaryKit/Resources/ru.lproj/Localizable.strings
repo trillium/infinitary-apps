@@ -4733,7 +4733,7 @@
 "refuseFirstMateShownNow" = "Он показан сейчас";
 "refuseHatsAreHidden" = "Шляпы скрыты";
 "refuseHatsInBrowserPage" = "Шляпы не рисуются на странице в браузере: клавиши режима шляп туда не доходят";
-"refuseHatsPaneNotShown" = "%1$@ is closed or folded, so it has no hats to swap";
+"refuseHatsPaneNotShown" = "%1$@ is closed, folded or not in this window, so it has no hats to swap";
 "refuseHatsPaneShapesOff" = "Hat shapes for panes are off in Settings, Keyboard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary не удалось определить, как была установлена эта копия";
 "refuseNoCallIsOn" = "Сейчас нет звонка";

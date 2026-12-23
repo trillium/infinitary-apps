@@ -19,14 +19,14 @@ describe("which shape a group wears", () => {
     expect(groupShape(null, null)).toBe("default");
     expect(groupShape("activity", null)).toBe("fox");
     expect(groupShape("automation", null)).toBe("curve");
-    expect(groupShape("inference-use", null)).toBe("bolt");
+    expect(groupShape("claude-use", null)).toBe("bolt");
   });
 
   it("gives the plain hats to the pane that holds them and its shape to the card area, other panes keeping theirs", () => {
     expect(groupShape("activity", "activity")).toBe("default");
     expect(groupShape(null, "activity")).toBe("fox");
     expect(groupShape("automation", "activity")).toBe("curve");
-    expect(groupShape("inference-use", "automation")).toBe("bolt");
+    expect(groupShape("claude-use", "automation")).toBe("bolt");
     expect(groupShape(null, "automation")).toBe("curve");
   });
 

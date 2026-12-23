@@ -88,13 +88,13 @@ The Cursorless engine loads only once the switch is on: the overlay is a lazy ch
 ## Pane shapes
 
 Hat shapes for panes, in Settings → Keyboard → Cursorless and on by default, gives each paired side panel one hat shape, and the card area and every other word the plain hat (`src/shared/paneShapes.ts`, saved as `paneShapes` in the hats row).
-The pairing is Activity with the fox, Automation with the curve and Inference use with the bolt, found by the panel's `data-side-panel` id; a word's pane is the nearest element that carries one.
+The pairing is Activity with the fox, Automation with the curve and Inference use (`claude-use`, the captain's own panel) with the bolt, found by the panel's `data-side-panel` id; a word's pane is the nearest element that carries one.
 A hat of a paired pane is allocated only from that pane's own styles, the enabled colours with its one shape (`allowStyle`, a small hook in the vendored `allocateHats`), so a word never wears another pane's shape and the Cursorless grammar's own "blue fox air" keeps naming a fox hat.
 Hat shapes in the settings row still pick the shapes a person's own words may use; with this switch on the pairing wins for every word.
 
 `hats.swap-activity`, `hats.swap-automation` and `hats.swap-inference-use` ("Swap hats with Activity" and so on, in command search) swap the plain hat between the card area and that pane; the other paired panes keep their shape, and running the same command again swaps back.
 The swap renames the old hat styles before it allocates (`restyle`), so each word keeps its letter and colour, and the plain style and the shapes are always a permutation of the same four, so a rename never clashes.
-A closed or folded pane, a switch that is off and hidden hats refuse in words (`paneSwapRefusal`).
+A closed, folded or absent pane, such as Inference use where it is not installed, a switch that is off and hidden hats refuse in words (`paneSwapRefusal`).
 The same swap is the door request `infinitary.swapPaneHats` with the shape's id as its one argument (`docs/talon-door.md`).
 
 Every shape is drawn whole (`src/renderer/src/hats/hatShapes.tsx`): an SVG outline on a stretched 100 by 100 box with a two pixel ring in the colour of the line, never a clip path, and at least 12 pixels wide.

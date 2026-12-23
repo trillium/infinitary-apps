@@ -4733,7 +4733,7 @@
 "refuseFirstMateShownNow" = "Ele já está sendo exibido";
 "refuseHatsAreHidden" = "Os chapéus estão ocultos";
 "refuseHatsInBrowserPage" = "Os chapéus não são desenhados numa página do navegador, onde as teclas do modo chapéu não chegam";
-"refuseHatsPaneNotShown" = "%1$@ is closed or folded, so it has no hats to swap";
+"refuseHatsPaneNotShown" = "%1$@ is closed, folded or not in this window, so it has no hats to swap";
 "refuseHatsPaneShapesOff" = "Hat shapes for panes are off in Settings, Keyboard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "O Infinitary não conseguiu confirmar como esta cópia foi instalada";
 "refuseNoCallIsOn" = "Nenhuma ligação em andamento";

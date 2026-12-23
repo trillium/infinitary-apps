@@ -5337,7 +5337,7 @@
     <string name="refuseFirstMateShownNow">지금 표시 중이에요</string>
     <string name="refuseHatsAreHidden">모자가 숨겨져 있습니다</string>
     <string name="refuseHatsInBrowserPage">브라우저 페이지에서는 모자 모드의 키가 전달되지 않아 모자를 그리지 않습니다</string>
-    <string name="refuseHatsPaneNotShown">%1$s is closed or folded, so it has no hats to swap</string>
+    <string name="refuseHatsPaneNotShown">%1$s is closed, folded or not in this window, so it has no hats to swap</string>
     <string name="refuseHatsPaneShapesOff">Hat shapes for panes are off in Settings, Keyboard</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary가 이 사본의 설치 방식을 확인하지 못했어요</string>
     <string name="refuseNoCallIsOn">통화 중이 아니에요</string>

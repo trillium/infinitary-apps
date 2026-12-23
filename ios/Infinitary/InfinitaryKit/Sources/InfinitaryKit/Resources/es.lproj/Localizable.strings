@@ -4733,7 +4733,7 @@
 "refuseFirstMateShownNow" = "Ya se muestra";
 "refuseHatsAreHidden" = "Los sombreros están ocultos";
 "refuseHatsInBrowserPage" = "Los sombreros no se dibujan en una página del navegador, donde no llegan las teclas del modo sombrero";
-"refuseHatsPaneNotShown" = "%1$@ is closed or folded, so it has no hats to swap";
+"refuseHatsPaneNotShown" = "%1$@ is closed, folded or not in this window, so it has no hats to swap";
 "refuseHatsPaneShapesOff" = "Hat shapes for panes are off in Settings, Keyboard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary no pudo confirmar cómo se instaló esta copia";
 "refuseNoCallIsOn" = "No hay ninguna llamada en curso";

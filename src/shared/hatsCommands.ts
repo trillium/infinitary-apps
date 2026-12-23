@@ -60,7 +60,7 @@ export const HATS_TAKE = {
 export const PANE_WORDS: Record<PaneId, () => string> = {
   activity: m.hatsPaneActivity,
   automation: m.hatsPaneAutomation,
-  "inference-use": m.hatsPaneInferenceUse,
+  "claude-use": m.hatsPaneInferenceUse,
 };
 
 /**
@@ -86,4 +86,4 @@ function swapCommand(pane: PaneId) {
 
 export const HATS_SWAP_ACTIVITY = swapCommand("activity");
 export const HATS_SWAP_AUTOMATION = swapCommand("automation");
-export const HATS_SWAP_INFERENCE_USE = swapCommand("inference-use");
+export const HATS_SWAP_INFERENCE_USE = swapCommand("claude-use");

@@ -132869,11 +132869,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const pane = input2.pane;
     switch (currentLanguage()) {
       case "en-XA":
-        return `[${pane} îš çļöšéð öŕ ƒöļðéð, šö îţ ĥáš ñö ĥáţš ţö šŵáþ ~~~~~~~~~~~~~~~~]`;
+        return `[${pane} îš çļöšéð, ƒöļðéð öŕ ñöţ îñ ţĥîš ŵîñðöŵ, šö îţ ĥáš ñö ĥáţš ţö šŵáþ ~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `${pane}‮ is closed or folded, so it has no hats to swap‬`;
+        return `${pane}‮ is closed, folded or not in this window, so it has no hats to swap‬`;
     }
-    return `${pane} is closed or folded, so it has no hats to swap`;
+    return `${pane} is closed, folded or not in this window, so it has no hats to swap`;
   }
   function refuseHatsPaneShapesOff() {
     switch (currentLanguage()) {
@@ -296986,7 +296986,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const PANE_WORDS = {
     activity: hatsPaneActivity,
     automation: hatsPaneAutomation,
-    "inference-use": hatsPaneInferenceUse
+    "claude-use": hatsPaneInferenceUse
   };
   function swapCommand(pane) {
     return {
@@ -297005,7 +297005,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   const HATS_SWAP_ACTIVITY = swapCommand("activity");
   const HATS_SWAP_AUTOMATION = swapCommand("automation");
-  const HATS_SWAP_INFERENCE_USE = swapCommand("inference-use");
+  const HATS_SWAP_INFERENCE_USE = swapCommand("claude-use");
   const KEYBOARD_COMMANDS = {
     // The window's own commands, in the order command search lists them.
     "commands.search": {

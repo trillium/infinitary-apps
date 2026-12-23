@@ -5337,7 +5337,7 @@
     <string name="refuseFirstMateShownNow">Thuyền phó này đang được hiện</string>
     <string name="refuseHatsAreHidden">Các mũ đang bị ẩn</string>
     <string name="refuseHatsInBrowserPage">Mũ không được vẽ trong trang trình duyệt, nơi các phím của chế độ mũ không đến được</string>
-    <string name="refuseHatsPaneNotShown">%1$s is closed or folded, so it has no hats to swap</string>
+    <string name="refuseHatsPaneNotShown">%1$s is closed, folded or not in this window, so it has no hats to swap</string>
     <string name="refuseHatsPaneShapesOff">Hat shapes for panes are off in Settings, Keyboard</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary không thể xác nhận bản sao này đã được cài đặt theo cách nào</string>
     <string name="refuseNoCallIsOn">Không có cuộc gọi nào</string>

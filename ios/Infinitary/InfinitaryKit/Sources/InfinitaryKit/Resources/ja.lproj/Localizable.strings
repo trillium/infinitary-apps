@@ -4733,7 +4733,7 @@
 "refuseFirstMateShownNow" = "すでに表示中です";
 "refuseHatsAreHidden" = "帽子は非表示です";
 "refuseHatsInBrowserPage" = "ブラウザのページでは、帽子モードのキーが届かないため帽子を描きません";
-"refuseHatsPaneNotShown" = "%1$@ is closed or folded, so it has no hats to swap";
+"refuseHatsPaneNotShown" = "%1$@ is closed, folded or not in this window, so it has no hats to swap";
 "refuseHatsPaneShapesOff" = "Hat shapes for panes are off in Settings, Keyboard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary はこのコピーのインストール方法を確認できませんでした";
 "refuseNoCallIsOn" = "通話中ではありません";

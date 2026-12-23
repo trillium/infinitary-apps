@@ -5337,7 +5337,7 @@
     <string name="refuseFirstMateShownNow">已在顯示</string>
     <string name="refuseHatsAreHidden">帽子已隱藏</string>
     <string name="refuseHatsInBrowserPage">瀏覽器頁面收不到帽子模式的按鍵，所以不繪製帽子</string>
-    <string name="refuseHatsPaneNotShown">%1$s is closed or folded, so it has no hats to swap</string>
+    <string name="refuseHatsPaneNotShown">%1$s is closed, folded or not in this window, so it has no hats to swap</string>
     <string name="refuseHatsPaneShapesOff">Hat shapes for panes are off in Settings, Keyboard</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary 無法確認這份程式的安裝方式</string>
     <string name="refuseNoCallIsOn">目前沒有通話</string>

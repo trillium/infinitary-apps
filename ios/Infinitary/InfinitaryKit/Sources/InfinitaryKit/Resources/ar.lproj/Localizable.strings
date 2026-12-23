@@ -4733,7 +4733,7 @@
 "refuseFirstMateShownNow" = "إنه معروض الآن";
 "refuseHatsAreHidden" = "القبعات مخفية";
 "refuseHatsInBrowserPage" = "لا تُرسم القبعات في صفحة المتصفح لأن مفاتيح وضع القبعات لا تصل إليها";
-"refuseHatsPaneNotShown" = "%1$@ is closed or folded, so it has no hats to swap";
+"refuseHatsPaneNotShown" = "%1$@ is closed, folded or not in this window, so it has no hats to swap";
 "refuseHatsPaneShapesOff" = "Hat shapes for panes are off in Settings, Keyboard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "تعذّر على Infinitary التأكد من طريقة تثبيت هذه النسخة";
 "refuseNoCallIsOn" = "لا توجد مكالمة جارية";

@@ -4733,7 +4733,7 @@
 "refuseFirstMateShownNow" = "Thuyền phó này đang được hiện";
 "refuseHatsAreHidden" = "Các mũ đang bị ẩn";
 "refuseHatsInBrowserPage" = "Mũ không được vẽ trong trang trình duyệt, nơi các phím của chế độ mũ không đến được";
-"refuseHatsPaneNotShown" = "%1$@ is closed or folded, so it has no hats to swap";
+"refuseHatsPaneNotShown" = "%1$@ is closed, folded or not in this window, so it has no hats to swap";
 "refuseHatsPaneShapesOff" = "Hat shapes for panes are off in Settings, Keyboard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary không thể xác nhận bản sao này đã được cài đặt theo cách nào";
 "refuseNoCallIsOn" = "Không có cuộc gọi nào";

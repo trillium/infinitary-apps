@@ -5536,7 +5536,7 @@
     <string name="refuseFirstMateShownNow">Er wird gerade gezeigt</string>
     <string name="refuseHatsAreHidden">Die Hüte sind verborgen</string>
     <string name="refuseHatsInBrowserPage">Hüte werden auf einer Browserseite nicht gezeichnet, weil dort die Tasten des Hutmodus nicht ankommen</string>
-    <string name="refuseHatsPaneNotShown">%1$s is closed or folded, so it has no hats to swap</string>
+    <string name="refuseHatsPaneNotShown">%1$s is closed, folded or not in this window, so it has no hats to swap</string>
     <string name="refuseHatsPaneShapesOff">Hat shapes for panes are off in Settings, Keyboard</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary konnte nicht bestätigen, wie diese Kopie installiert wurde</string>
     <string name="refuseNoCallIsOn">Es läuft kein Anruf</string>

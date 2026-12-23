@@ -4733,7 +4733,7 @@
 "refuseFirstMateShownNow" = "Er wird gerade gezeigt";
 "refuseHatsAreHidden" = "Die Hüte sind verborgen";
 "refuseHatsInBrowserPage" = "Hüte werden auf einer Browserseite nicht gezeichnet, weil dort die Tasten des Hutmodus nicht ankommen";
-"refuseHatsPaneNotShown" = "%1$@ is closed or folded, so it has no hats to swap";
+"refuseHatsPaneNotShown" = "%1$@ is closed, folded or not in this window, so it has no hats to swap";
 "refuseHatsPaneShapesOff" = "Hat shapes for panes are off in Settings, Keyboard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary konnte nicht bestätigen, wie diese Kopie installiert wurde";
 "refuseNoCallIsOn" = "Es läuft kein Anruf";

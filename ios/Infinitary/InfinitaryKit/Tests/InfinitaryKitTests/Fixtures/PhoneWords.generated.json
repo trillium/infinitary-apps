@@ -3862,7 +3862,7 @@
   {"said":{"m":"refuseFirstMateShownNow"},"words":"It is shown now"},
   {"said":{"m":"refuseHatsAreHidden"},"words":"Hats are hidden"},
   {"said":{"m":"refuseHatsInBrowserPage"},"words":"Hats are not drawn in a browser page, where hat mode's keys are not heard"},
-  {"said":{"m":"refuseHatsPaneNotShown","a":{"pane":"‹pane›"}},"words":"‹pane› is closed or folded, so it has no hats to swap"},
+  {"said":{"m":"refuseHatsPaneNotShown","a":{"pane":"‹pane›"}},"words":"‹pane› is closed, folded or not in this window, so it has no hats to swap"},
   {"said":{"m":"refuseHatsPaneShapesOff"},"words":"Hat shapes for panes are off in Settings, Keyboard"},
   {"said":{"m":"refuseInfinitaryCouldNotConfirmHowThisCopy"},"words":"Infinitary could not confirm how this copy was installed"},
   {"said":{"m":"refuseNoCallIsOn"},"words":"No call is on"},

@@ -472,7 +472,8 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
     // to 900, since its screening round measured help reads per trial falling from 0.33 to 0.19 on
     // Claude and from 0.52 to 0.40 on Codex with no case passing less often.
     // The project map's approved plan (FORK-1027, part `ladder`) adds the crew command `task gates`
-    // that records a gate result, one line of 52 characters, so the cap rises from 900 to 920.
+    // that records a gate result, one line of 52 characters, so the cap rises from 900 to 920, and the
+    // captain approved the raise on FORK-1328's review card so every crewmate's prompt names the command.
     const verbs = CREWMATE_COMMANDS.flatMap((def) => def.verbs as readonly AppToolVerbDef[]);
     const toolOf = (verb: AppToolVerbDef) => CREWMATE_TOOLS.find((tool) => tool.name === verb.tool);
     const described = verbs

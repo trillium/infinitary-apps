@@ -1,7 +1,7 @@
 # The app finishes a crewmate's standing merge card call and starts the review it declared ready
 
 - Status: kept (compared with upstream main e018d3cd81 as merged in v0.8.20; upstream finishes neither)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `5de7d622c`
 - Upstream change: none
 - Present in the tree: `src/core/orchestrator/standingMergeCard.ts` `src/core/orchestrator/declaredReview.ts` `docs/delivery-rigor.md` `src/shared/contract-changes/crew-finishes-declared.md` `src/shared/contract-changes/report-ready-for-review.md`
 

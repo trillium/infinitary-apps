@@ -82,6 +82,7 @@ Every action closes the card: the captain asks for a revision by replying, so th
 Keep `--space-3` above the action row so the body and buttons stay distinct.
 The choices are one group in a right-aligned wrapping row: when the card is too narrow for one row they move down together, and the default never sits alone on a row.
 The choices stay on one row, their labels wrapping at spaces, for as long as no word would break inside; when a word would, the group wraps whole buttons onto more rows, right-aligned, as on the approval card with five choices at the usual width (INF-14504), and the default keeps Chat beside it on the last row, or the choice before it on a card without Chat.
+The choice before the default stands on that row too while it, the default and Chat fit, and moves up a row when they do not; a default too long to stand whole beside Chat wraps at its spaces.
 A word breaks inside only when it alone is wider than the card.
 On a card with its own field (not under an open thread's), when the queue group, Decline and the choices with Chat would not fit one row, the queue group and Decline move into the field's row after the field, `--space-3` apart and vertically centred, keeping their order and keys, and the choices with Chat take the action row alone (#627).
 They move only while the field keeps at least 280 px beside them, so the field's row keeps room for words (INF-9039); otherwise the footer wraps as above.

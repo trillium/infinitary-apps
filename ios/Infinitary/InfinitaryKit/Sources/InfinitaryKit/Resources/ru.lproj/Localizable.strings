@@ -1326,6 +1326,8 @@
 "commandCallToggleWords" = "голос, говорить, телефон, разговор, положить трубку";
 "commandCancel" = "Отменить";
 "commandCancelWords" = "escape, esc, закрыть, назад";
+"commandCardsBack" = "Go back to the last card you used";
+"commandCardsBackWords" = "back, previous, last, history, return, undo";
 "commandCardsChoice1" = "Нажать рекомендуемый вариант";
 "commandCardsChoice1Words" = "карточка, кнопка, по умолчанию, первый";
 "commandCardsChoice2" = "Нажать второй вариант";
@@ -3351,6 +3353,7 @@
 "panelChangeAutomationPauseAll" = "Поставить на паузу все автоматизации";
 "panelChangeAutomationState" = "Поставить на паузу или возобновить автоматизацию";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "Размер карточек";
 "panelChangeChoiceLeavesAtOnce" = "Сразу переходить к следующей карточке после выбора";
 "panelChangeCopyStop" = "Перестать хранить копию на другом компьютере";
@@ -4727,6 +4730,7 @@
 "refuseARecordingIsRunning" = "Идёт запись";
 "refuseBrowserTabCannotBeFound" = "На вкладке «Браузер» показано изображение страницы, поэтому текст в ней не найти";
 "refuseCallsAreNotInThisBuild" = "Звонков нет в этой сборке";
+"refuseCardBackIsOff" = "Going back to the last card is off in Settings, Appearance";
 "refuseCardIsComingUp" = "Карточка ещё появляется";
 "refuseCloseTheOpenDialogFirst" = "Сначала закройте открытое диалоговое окно";
 "refuseCommandSearchIsOpen" = "Открыт поиск команд";
@@ -4744,6 +4748,7 @@
 "refuseNoCardIsShown" = "Ни одна карточка не показана";
 "refuseNoCardIsShownOrPutAside" = "Нет показанных или убранных в сторону карточек";
 "refuseNoCardThreadIsReadAboveIts" = "Ни одна переписка карточки не прокручена выше последнего сообщения";
+"refuseNoCardToGoBackTo" = "No earlier card to go back to";
 "refuseNoCardsAreOpen" = "Открытых карточек нет";
 "refuseNoKeyForCommand" = "Сейчас у него нет клавиши, нажимать нечего";
 "refuseNoMessageFieldFocused" = "Нужно поле сообщения с курсором";
@@ -5084,6 +5089,8 @@
 "settingsAddRepositoryNew" = "Новый репозиторий";
 "settingsAddRepositoryNext" = "Репозиторий, добавленный здесь, войдёт в проект %2$@, а его задачи получат префикс %1$@.";
 "settingsAddRepositoryTitle" = "Добавить репозиторий";
+"settingsAppearanceCardBack" = "Go back to the last card you used";
+"settingsAppearanceCardBackDescription" = "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.";
 "settingsAppearanceCardFull" = "Полный";
 "settingsAppearanceCardMaximized" = "Развёрнутый";
 "settingsAppearanceCardSize" = "Размер карточек по умолчанию";

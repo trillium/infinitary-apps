@@ -1326,6 +1326,8 @@
 "commandCallToggleWords" = "voice, talk, phone, speak, hang up";
 "commandCancel" = "Cancel";
 "commandCancelWords" = "escape, esc, close, back";
+"commandCardsBack" = "Go back to the last card you used";
+"commandCardsBackWords" = "back, previous, last, history, return, undo";
 "commandCardsChoice1" = "Press the recommended choice";
 "commandCardsChoice1Words" = "card, button, default, first";
 "commandCardsChoice2" = "Press the second choice";
@@ -3351,6 +3353,7 @@
 "panelChangeAutomationPauseAll" = "Pause every automation";
 "panelChangeAutomationState" = "Pause or resume an automation";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "Card size";
 "panelChangeChoiceLeavesAtOnce" = "Move to the next card as soon as you choose";
 "panelChangeCopyStop" = "Stop keeping a copy on another computer";
@@ -4727,6 +4730,7 @@
 "refuseARecordingIsRunning" = "A recording is running";
 "refuseBrowserTabCannotBeFound" = "The Browser tab shows a picture of a page, so its words cannot be found";
 "refuseCallsAreNotInThisBuild" = "Calls are not in this build";
+"refuseCardBackIsOff" = "Going back to the last card is off in Settings, Appearance";
 "refuseCardIsComingUp" = "The card is still coming up";
 "refuseCloseTheOpenDialogFirst" = "Close the open dialog first";
 "refuseCommandSearchIsOpen" = "Command search is open";
@@ -4744,6 +4748,7 @@
 "refuseNoCardIsShown" = "No card is shown";
 "refuseNoCardIsShownOrPutAside" = "No card is shown or put aside";
 "refuseNoCardThreadIsReadAboveIts" = "No card thread is read above its latest message";
+"refuseNoCardToGoBackTo" = "No earlier card to go back to";
 "refuseNoCardsAreOpen" = "No cards are open";
 "refuseNoKeyForCommand" = "Has no key now, so there is nothing to press";
 "refuseNoMessageFieldFocused" = "Needs a message field with the caret in it";
@@ -5084,6 +5089,8 @@
 "settingsAddRepositoryNew" = "New repository";
 "settingsAddRepositoryNext" = "A repository added here joins %2$@, and its tasks take the task key %1$@.";
 "settingsAddRepositoryTitle" = "Add a repository";
+"settingsAppearanceCardBack" = "Go back to the last card you used";
+"settingsAppearanceCardBackDescription" = "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.";
 "settingsAppearanceCardFull" = "Full";
 "settingsAppearanceCardMaximized" = "Maximized";
 "settingsAppearanceCardSize" = "Default card size";

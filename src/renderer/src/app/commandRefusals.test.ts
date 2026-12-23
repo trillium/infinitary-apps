@@ -477,6 +477,19 @@ describe("why a window command cannot run now", () => {
     );
   });
 
+  // The captain's ask for a "card back" command, behind the fork's rule that a feature asked for
+  // has a switch: from Settings too, as Go to a card, and each refusal says what is in the way.
+  it("goes back to a card used before from anywhere, unless none was used or the switch is off", () => {
+    const settings = { ...HOME, view: "settings" as const };
+    const usedOne = { ...CLEAR, cardBack: true };
+    expect(commandRefusal("cards.back", HOME, usedOne)).toBeNull();
+    expect(commandRefusal("cards.back", settings, usedOne)).toBeNull();
+    expect(commandRefusal("cards.back", HOME, CLEAR)).toBe("No earlier card to go back to");
+    expect(commandRefusal("cards.back", { ...HOME, cardBack: false }, usedOne)).toBe(
+      "Going back to the last card is off in Settings, Appearance",
+    );
+  });
+
   it("holds every shell command while the dictation key is picked, and all but its own while search is open", () => {
     const picking = { ...HOME, pickingDictationKey: true, view: "settings" as const };
     expect(commandRefusal("commands.search", picking, CLEAR)).toBe(

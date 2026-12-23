@@ -17,6 +17,7 @@ import {
 } from "./preferences";
 import {
   buildContentsValue,
+  cardBackValue,
   choiceLeavesAtOnceValue,
   crewFinishesDeclaredValue,
   crewGroupingValue,
@@ -156,6 +157,20 @@ export const appearanceLines = {
     readValue: choiceLeavesAtOnceValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `choices ${v.on ? "move to the next card at once" : "wait on their card"}`,
+  },
+  "card-back": {
+    fields: ["cardBack"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Go back to the last card you used, when asked: on (the default) lets the window command cards.back, its key and the spoken words card back show the last card the captain pressed, replied on or opened in this window, one card earlier each time; off refuses that command. It changes only how this window moves between cards, never any card's answer.",
+    toRequest: (v, current) => [{ ...(current as Appearance), cardBack: v.on }],
+    readValue: cardBackValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `going back to the last card used ${v.on ? "on" : "off"}`,
   },
   "crew-finishes-declared": {
     fields: ["crewFinishesDeclared"],

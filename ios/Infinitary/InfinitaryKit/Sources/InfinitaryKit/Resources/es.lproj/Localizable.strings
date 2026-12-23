@@ -1326,6 +1326,8 @@
 "commandCallToggleWords" = "voz, hablar, teléfono, conversar, colgar";
 "commandCancel" = "Cancelar";
 "commandCancelWords" = "escape, cerrar, volver, atrás";
+"commandCardsBack" = "Go back to the last card you used";
+"commandCardsBackWords" = "back, previous, last, history, return, undo";
 "commandCardsChoice1" = "Presionar la opción recomendada";
 "commandCardsChoice1Words" = "tarjeta, botón, predeterminada, primera";
 "commandCardsChoice2" = "Presionar la segunda opción";
@@ -3351,6 +3353,7 @@
 "panelChangeAutomationPauseAll" = "Pausar todas las automatizaciones";
 "panelChangeAutomationState" = "Pausar o reanudar una automatización";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "Tamaño de las tarjetas";
 "panelChangeChoiceLeavesAtOnce" = "Pasar a la siguiente tarjeta en cuanto eliges";
 "panelChangeCopyStop" = "Dejar de guardar una copia en otra computadora";
@@ -4727,6 +4730,7 @@
 "refuseARecordingIsRunning" = "Hay una grabación en curso";
 "refuseBrowserTabCannotBeFound" = "La pestaña Navegador muestra una imagen de una página, así que sus palabras no se pueden buscar";
 "refuseCallsAreNotInThisBuild" = "Las llamadas no están en esta compilación";
+"refuseCardBackIsOff" = "Going back to the last card is off in Settings, Appearance";
 "refuseCardIsComingUp" = "La tarjeta aún está apareciendo";
 "refuseCloseTheOpenDialogFirst" = "Primero cierra el cuadro de diálogo abierto";
 "refuseCommandSearchIsOpen" = "La búsqueda de comandos está abierta";
@@ -4744,6 +4748,7 @@
 "refuseNoCardIsShown" = "No se muestra ninguna tarjeta";
 "refuseNoCardIsShownOrPutAside" = "No se muestra ni está apartada ninguna tarjeta";
 "refuseNoCardThreadIsReadAboveIts" = "Ningún hilo de tarjeta está leído por encima de su último mensaje";
+"refuseNoCardToGoBackTo" = "No earlier card to go back to";
 "refuseNoCardsAreOpen" = "No hay tarjetas abiertas";
 "refuseNoKeyForCommand" = "Ahora no tiene tecla, así que no hay nada que pulsar";
 "refuseNoMessageFieldFocused" = "Necesita un campo de mensaje con el cursor dentro";
@@ -5084,6 +5089,8 @@
 "settingsAddRepositoryNew" = "Nuevo repositorio";
 "settingsAddRepositoryNext" = "Un repositorio agregado aquí se une a %2$@, y sus tareas llevan la clave de tareas %1$@.";
 "settingsAddRepositoryTitle" = "Agregar un repositorio";
+"settingsAppearanceCardBack" = "Go back to the last card you used";
+"settingsAppearanceCardBackDescription" = "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.";
 "settingsAppearanceCardFull" = "Completa";
 "settingsAppearanceCardMaximized" = "Maximizada";
 "settingsAppearanceCardSize" = "Tamaño predeterminado de las tarjetas";

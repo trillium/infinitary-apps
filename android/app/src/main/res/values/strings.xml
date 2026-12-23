@@ -1633,6 +1633,8 @@
     <string name="commandCallToggleWords">voice, talk, phone, speak, hang up</string>
     <string name="commandCancel">Cancel</string>
     <string name="commandCancelWords">escape, esc, close, back</string>
+    <string name="commandCardsBack">Go back to the last card you used</string>
+    <string name="commandCardsBackWords">back, previous, last, history, return, undo</string>
     <string name="commandCardsChoice1">Press the recommended choice</string>
     <string name="commandCardsChoice1Words">card, button, default, first</string>
     <string name="commandCardsChoice2">Press the second choice</string>
@@ -3870,6 +3872,7 @@
     <string name="panelChangeAutomationPauseAll">Pause every automation</string>
     <string name="panelChangeAutomationState">Pause or resume an automation</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">Card size</string>
     <string name="panelChangeChoiceLeavesAtOnce">Move to the next card as soon as you choose</string>
     <string name="panelChangeCopyStop">Stop keeping a copy on another computer</string>
@@ -5530,6 +5533,7 @@
     <string name="refuseARecordingIsRunning">A recording is running</string>
     <string name="refuseBrowserTabCannotBeFound">The Browser tab shows a picture of a page, so its words cannot be found</string>
     <string name="refuseCallsAreNotInThisBuild">Calls are not in this build</string>
+    <string name="refuseCardBackIsOff">Going back to the last card is off in Settings, Appearance</string>
     <string name="refuseCardIsComingUp">The card is still coming up</string>
     <string name="refuseCloseTheOpenDialogFirst">Close the open dialog first</string>
     <string name="refuseCommandSearchIsOpen">Command search is open</string>
@@ -5547,6 +5551,7 @@
     <string name="refuseNoCardIsShown">No card is shown</string>
     <string name="refuseNoCardIsShownOrPutAside">No card is shown or put aside</string>
     <string name="refuseNoCardThreadIsReadAboveIts">No card thread is read above its latest message</string>
+    <string name="refuseNoCardToGoBackTo">No earlier card to go back to</string>
     <string name="refuseNoCardsAreOpen">No cards are open</string>
     <string name="refuseNoKeyForCommand">Has no key now, so there is nothing to press</string>
     <string name="refuseNoMessageFieldFocused">Needs a message field with the caret in it</string>
@@ -5943,6 +5948,8 @@
     <string name="settingsAddRepositoryNew">New repository</string>
     <string name="settingsAddRepositoryNext">A repository added here joins %2$s, and its tasks take the task key %1$s.</string>
     <string name="settingsAddRepositoryTitle">Add a repository</string>
+    <string name="settingsAppearanceCardBack">Go back to the last card you used</string>
+    <string name="settingsAppearanceCardBackDescription">Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.</string>
     <string name="settingsAppearanceCardFull">Full</string>
     <string name="settingsAppearanceCardMaximized">Maximized</string>
     <string name="settingsAppearanceCardSize">Default card size</string>

@@ -221,6 +221,24 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().choiceLeavesAtOnce).toBeUndefined();
   });
 
+  // The captain's "card back" ask under the fork's rule that a feature asked for ships on in every
+  // instance: going back works unless turned off, and the off is kept in its own row.
+  it("keeps going back to the last card off only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().cardBack).toBeUndefined();
+    settings.setAppearance({ theme: "dark", cardBack: false });
+    expect(readRow("card-back")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain("cardBack");
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().cardBack).toBe(false);
+    settings.setAppearance({ theme: "light", cardBack: true });
+    expect(readRow("card-back")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().cardBack).toBeUndefined();
+  });
+
   // The captain's SCR-1799 ask under the fork's rule that a feature asked for ships on in every
   // instance: the app finishes what a crewmate declared unless turned off, and the off is kept in
   // its own row an older build never meets.

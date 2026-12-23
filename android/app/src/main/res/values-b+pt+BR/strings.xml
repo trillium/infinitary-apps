@@ -1709,6 +1709,8 @@
     <string name="commandCallToggleWords">voz, falar, telefone, conversar, desligar</string>
     <string name="commandCancel">Cancelar</string>
     <string name="commandCancelWords">sair, fechar, voltar</string>
+    <string name="commandCardsBack">Go back to the last card you used</string>
+    <string name="commandCardsBackWords">back, previous, last, history, return, undo</string>
     <string name="commandCardsChoice1">Pressionar a escolha recomendada</string>
     <string name="commandCardsChoice1Words">cartão, botão, padrão, primeira</string>
     <string name="commandCardsChoice2">Pressionar a segunda escolha</string>
@@ -3998,6 +4000,7 @@
     <string name="panelChangeAutomationPauseAll">Pausar todas as automações</string>
     <string name="panelChangeAutomationState">Pausar ou retomar uma automação</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">Tamanho dos cartões</string>
     <string name="panelChangeChoiceLeavesAtOnce">Ir para o próximo cartão assim que você escolher</string>
     <string name="panelChangeCopyStop">Parar de manter uma cópia em outro computador</string>
@@ -5729,6 +5732,7 @@
     <string name="refuseARecordingIsRunning">Há uma gravação em andamento</string>
     <string name="refuseBrowserTabCannotBeFound">A aba Navegador mostra uma imagem de uma página, então as palavras dela não podem ser buscadas</string>
     <string name="refuseCallsAreNotInThisBuild">As ligações não estão nesta versão</string>
+    <string name="refuseCardBackIsOff">Going back to the last card is off in Settings, Appearance</string>
     <string name="refuseCardIsComingUp">O cartão ainda está aparecendo</string>
     <string name="refuseCloseTheOpenDialogFirst">Feche primeiro a caixa de diálogo aberta</string>
     <string name="refuseCommandSearchIsOpen">A busca de comandos está aberta</string>
@@ -5746,6 +5750,7 @@
     <string name="refuseNoCardIsShown">Nenhum cartão está sendo mostrado</string>
     <string name="refuseNoCardIsShownOrPutAside">Nenhum cartão está sendo mostrado nem foi deixado de lado</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Nenhuma conversa de cartão está sendo lida acima da última mensagem</string>
+    <string name="refuseNoCardToGoBackTo">No earlier card to go back to</string>
     <string name="refuseNoCardsAreOpen">Não há cartões abertos</string>
     <string name="refuseNoKeyForCommand">Não tem tecla agora, então não há o que pressionar</string>
     <string name="refuseNoMessageFieldFocused">Precisa de um campo de mensagem com o cursor nele</string>
@@ -6156,6 +6161,8 @@
     <string name="settingsAddRepositoryNew">Novo repositório</string>
     <string name="settingsAddRepositoryNext">Um repositório adicionado aqui entra em %2$s, e as tarefas dele usam a chave das tarefas %1$s.</string>
     <string name="settingsAddRepositoryTitle">Adicionar um repositório</string>
+    <string name="settingsAppearanceCardBack">Go back to the last card you used</string>
+    <string name="settingsAppearanceCardBackDescription">Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.</string>
     <string name="settingsAppearanceCardFull">Completo</string>
     <string name="settingsAppearanceCardMaximized">Maximizado</string>
     <string name="settingsAppearanceCardSize">Tamanho padrão dos cartões</string>

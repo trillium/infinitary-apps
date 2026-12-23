@@ -180,6 +180,7 @@ export const PANEL_CHANGES = {
   "side-by-side-views": true,
   "new-opens-cards": true,
   "choice-leaves-at-once": true,
+  "card-back": true,
   "build-contents": true,
   "crew-finishes-declared": true,
   "send-opens-conversation": true,

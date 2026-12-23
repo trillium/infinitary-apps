@@ -604,6 +604,12 @@ The appearance it hands a view carries `newOpensCards` only for a view whose hel
 A choice pressed on a card leaving at once while it is sent (`docs/card-threads.md`, "A choice leaves at once") is the `choice-leaves-at-once` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps each card up until its choice is answered.
 The appearance it hands a view carries `choiceLeavesAtOnce` only for a view whose hello lists the `choice-leaves-at-once` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## Going back to the last card used
+
+Going back to the last card used (`docs/keyboard.md`, "Going back to a card") is the `card-back` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row.
+The appearance it hands a view carries `cardBack` only for a view whose hello lists the `card-back` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+The cards used are never saved.
+
 ## The app finishing what a crewmate declared
 
 The app finishing a crewmate's standing show_merge_card call and starting the review a builder's report declared ready (`docs/delivery-rigor.md`, "A standing merge card call") is the `crew-finishes-declared` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row.

@@ -1326,6 +1326,8 @@
 "commandCallToggleWords" = "語音, 說話, 電話, 講話, 掛斷";
 "commandCancel" = "取消";
 "commandCancelWords" = "跳出, 關閉, 返回";
+"commandCardsBack" = "Go back to the last card you used";
+"commandCardsBackWords" = "back, previous, last, history, return, undo";
 "commandCardsChoice1" = "按下建議的選項";
 "commandCardsChoice1Words" = "卡片, 按鈕, 預設, 第一個";
 "commandCardsChoice2" = "按下第二個選項";
@@ -3351,6 +3353,7 @@
 "panelChangeAutomationPauseAll" = "暫停所有自動化";
 "panelChangeAutomationState" = "暫停或恢復自動化";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "卡片大小";
 "panelChangeChoiceLeavesAtOnce" = "選擇後立即前往下一張卡片";
 "panelChangeCopyStop" = "停止在另一台電腦上保留副本";
@@ -4727,6 +4730,7 @@
 "refuseARecordingIsRunning" = "正在錄音";
 "refuseBrowserTabCannotBeFound" = "瀏覽器分頁顯示的是網頁的圖片，因此無法尋找其中的文字";
 "refuseCallsAreNotInThisBuild" = "這個版本沒有通話功能";
+"refuseCardBackIsOff" = "Going back to the last card is off in Settings, Appearance";
 "refuseCardIsComingUp" = "卡片正在顯示";
 "refuseCloseTheOpenDialogFirst" = "請先關閉開啟中的對話框";
 "refuseCommandSearchIsOpen" = "指令搜尋已開啟";
@@ -4744,6 +4748,7 @@
 "refuseNoCardIsShown" = "目前沒有顯示卡片";
 "refuseNoCardIsShownOrPutAside" = "目前沒有顯示或放到一旁的卡片";
 "refuseNoCardThreadIsReadAboveIts" = "沒有卡片討論串停在最新訊息之前";
+"refuseNoCardToGoBackTo" = "No earlier card to go back to";
 "refuseNoCardsAreOpen" = "沒有開啟的卡片";
 "refuseNoKeyForCommand" = "現在沒有按鍵，所以無從按下";
 "refuseNoMessageFieldFocused" = "需要游標所在的訊息輸入框";
@@ -5084,6 +5089,8 @@
 "settingsAddRepositoryNew" = "新增存放庫";
 "settingsAddRepositoryNext" = "在這裡加入的存放庫會成為 %2$@ 的一部分，它的任務使用任務編號前綴 %1$@。";
 "settingsAddRepositoryTitle" = "加入存放庫";
+"settingsAppearanceCardBack" = "Go back to the last card you used";
+"settingsAppearanceCardBackDescription" = "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.";
 "settingsAppearanceCardFull" = "全寬";
 "settingsAppearanceCardMaximized" = "最大化";
 "settingsAppearanceCardSize" = "預設卡片大小";

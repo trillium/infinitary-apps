@@ -1326,6 +1326,8 @@
 "commandCallToggleWords" = "giọng nói, nói chuyện, điện thoại, nói, cúp máy";
 "commandCancel" = "Hủy";
 "commandCancelWords" = "escape, esc, đóng, quay lại";
+"commandCardsBack" = "Go back to the last card you used";
+"commandCardsBackWords" = "back, previous, last, history, return, undo";
 "commandCardsChoice1" = "Nhấn lựa chọn được khuyên dùng";
 "commandCardsChoice1Words" = "thẻ, nút, mặc định, đầu tiên";
 "commandCardsChoice2" = "Nhấn lựa chọn thứ hai";
@@ -3351,6 +3353,7 @@
 "panelChangeAutomationPauseAll" = "Tạm dừng mọi tự động hóa";
 "panelChangeAutomationState" = "Tạm dừng hoặc tiếp tục một tự động hóa";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "Kích thước thẻ";
 "panelChangeChoiceLeavesAtOnce" = "Chuyển sang thẻ tiếp theo ngay khi bạn chọn";
 "panelChangeCopyStop" = "Ngừng giữ bản sao trên máy tính khác";
@@ -4727,6 +4730,7 @@
 "refuseARecordingIsRunning" = "Đang ghi âm";
 "refuseBrowserTabCannotBeFound" = "Thẻ mục Trình duyệt hiển thị ảnh của một trang, nên không thể tìm từ trong đó";
 "refuseCallsAreNotInThisBuild" = "Cuộc gọi không có trong bản dựng này";
+"refuseCardBackIsOff" = "Going back to the last card is off in Settings, Appearance";
 "refuseCardIsComingUp" = "Thẻ đang được mở lên";
 "refuseCloseTheOpenDialogFirst" = "Hãy đóng hộp thoại đang mở trước";
 "refuseCommandSearchIsOpen" = "Tìm kiếm lệnh đang mở";
@@ -4744,6 +4748,7 @@
 "refuseNoCardIsShown" = "Không có thẻ nào đang hiển thị";
 "refuseNoCardIsShownOrPutAside" = "Không có thẻ nào đang hiển thị hoặc được gác lại";
 "refuseNoCardThreadIsReadAboveIts" = "Không có chuỗi trao đổi nào của thẻ đang được xem phía trên tin nhắn mới nhất";
+"refuseNoCardToGoBackTo" = "No earlier card to go back to";
 "refuseNoCardsAreOpen" = "Không có thẻ nào đang mở";
 "refuseNoKeyForCommand" = "Hiện không có phím, nên không có gì để bấm";
 "refuseNoMessageFieldFocused" = "Cần một ô tin nhắn đang có con trỏ";
@@ -5084,6 +5089,8 @@
 "settingsAddRepositoryNew" = "Kho lưu trữ mới";
 "settingsAddRepositoryNext" = "Kho lưu trữ được thêm ở đây sẽ thuộc về %2$@, và các tác vụ của nó dùng mã tác vụ %1$@.";
 "settingsAddRepositoryTitle" = "Thêm kho lưu trữ";
+"settingsAppearanceCardBack" = "Go back to the last card you used";
+"settingsAppearanceCardBackDescription" = "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.";
 "settingsAppearanceCardFull" = "Đầy đủ";
 "settingsAppearanceCardMaximized" = "Phóng to hết cỡ";
 "settingsAppearanceCardSize" = "Kích thước thẻ mặc định";

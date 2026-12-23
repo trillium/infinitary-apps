@@ -458,6 +458,23 @@ export const KEYBOARD_COMMANDS = {
       { key: "}", meta: true, alt: true, shift: true },
     ],
   },
+  // The mirror of the next new card's key, so ⌘[ stays free for a history of every view.
+  "cards.back": {
+    get label() {
+      return m.commandCardsBack();
+    },
+    get searchWords() {
+      return searchWords(m.commandCardsBackWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [
+      { key: "[", meta: true, alt: true, shift: true },
+      { key: "{", meta: true, alt: true, shift: true },
+    ],
+  },
   // The list view of the main stage (docs/renderer.md, "The list view"),
   // shared by every window; the key is the switch beside the pager's.
   "cards.view": {

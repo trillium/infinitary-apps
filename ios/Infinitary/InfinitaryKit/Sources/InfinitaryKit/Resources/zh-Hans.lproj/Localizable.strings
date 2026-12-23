@@ -1326,6 +1326,8 @@
 "commandCallToggleWords" = "语音, 说话, 电话, 讲话, 挂断";
 "commandCancel" = "取消";
 "commandCancelWords" = "退出, 关闭, 返回";
+"commandCardsBack" = "Go back to the last card you used";
+"commandCardsBackWords" = "back, previous, last, history, return, undo";
 "commandCardsChoice1" = "点击推荐的选项";
 "commandCardsChoice1Words" = "卡片, 按钮, 默认, 第一个";
 "commandCardsChoice2" = "点击第二个选项";
@@ -3351,6 +3353,7 @@
 "panelChangeAutomationPauseAll" = "暂停所有自动化";
 "panelChangeAutomationState" = "暂停或恢复自动化";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "卡片大小";
 "panelChangeChoiceLeavesAtOnce" = "选择后立即转到下一张卡片";
 "panelChangeCopyStop" = "停止在另一台电脑上保留副本";
@@ -4727,6 +4730,7 @@
 "refuseARecordingIsRunning" = "正在录音";
 "refuseBrowserTabCannotBeFound" = "浏览器标签页显示的是网页的图片，因此无法查找其中的文字";
 "refuseCallsAreNotInThisBuild" = "此版本不包含通话功能";
+"refuseCardBackIsOff" = "Going back to the last card is off in Settings, Appearance";
 "refuseCardIsComingUp" = "卡片正在显示";
 "refuseCloseTheOpenDialogFirst" = "请先关闭打开的对话框";
 "refuseCommandSearchIsOpen" = "命令搜索已打开";
@@ -4744,6 +4748,7 @@
 "refuseNoCardIsShown" = "没有显示任何卡片";
 "refuseNoCardIsShownOrPutAside" = "没有显示或放到一边的卡片";
 "refuseNoCardThreadIsReadAboveIts" = "没有哪张卡片的讨论停在最新消息之上";
+"refuseNoCardToGoBackTo" = "No earlier card to go back to";
 "refuseNoCardsAreOpen" = "没有打开的卡片";
 "refuseNoKeyForCommand" = "现在没有按键，所以无从按下";
 "refuseNoMessageFieldFocused" = "需要光标所在的消息输入框";
@@ -5084,6 +5089,8 @@
 "settingsAddRepositoryNew" = "新建仓库";
 "settingsAddRepositoryNext" = "在这里添加的仓库会加入 %2$@，它的任务使用任务编号前缀 %1$@。";
 "settingsAddRepositoryTitle" = "添加仓库";
+"settingsAppearanceCardBack" = "Go back to the last card you used";
+"settingsAppearanceCardBackDescription" = "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.";
 "settingsAppearanceCardFull" = "全宽";
 "settingsAppearanceCardMaximized" = "最大化";
 "settingsAppearanceCardSize" = "默认卡片大小";

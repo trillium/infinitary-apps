@@ -1557,6 +1557,8 @@
     <string name="commandCallToggleWords">giọng nói, nói chuyện, điện thoại, nói, cúp máy</string>
     <string name="commandCancel">Hủy</string>
     <string name="commandCancelWords">escape, esc, đóng, quay lại</string>
+    <string name="commandCardsBack">Go back to the last card you used</string>
+    <string name="commandCardsBackWords">back, previous, last, history, return, undo</string>
     <string name="commandCardsChoice1">Nhấn lựa chọn được khuyên dùng</string>
     <string name="commandCardsChoice1Words">thẻ, nút, mặc định, đầu tiên</string>
     <string name="commandCardsChoice2">Nhấn lựa chọn thứ hai</string>
@@ -3742,6 +3744,7 @@
     <string name="panelChangeAutomationPauseAll">Tạm dừng mọi tự động hóa</string>
     <string name="panelChangeAutomationState">Tạm dừng hoặc tiếp tục một tự động hóa</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">Kích thước thẻ</string>
     <string name="panelChangeChoiceLeavesAtOnce">Chuyển sang thẻ tiếp theo ngay khi bạn chọn</string>
     <string name="panelChangeCopyStop">Ngừng giữ bản sao trên máy tính khác</string>
@@ -5331,6 +5334,7 @@
     <string name="refuseARecordingIsRunning">Đang ghi âm</string>
     <string name="refuseBrowserTabCannotBeFound">Thẻ mục Trình duyệt hiển thị ảnh của một trang, nên không thể tìm từ trong đó</string>
     <string name="refuseCallsAreNotInThisBuild">Cuộc gọi không có trong bản dựng này</string>
+    <string name="refuseCardBackIsOff">Going back to the last card is off in Settings, Appearance</string>
     <string name="refuseCardIsComingUp">Thẻ đang được mở lên</string>
     <string name="refuseCloseTheOpenDialogFirst">Hãy đóng hộp thoại đang mở trước</string>
     <string name="refuseCommandSearchIsOpen">Tìm kiếm lệnh đang mở</string>
@@ -5348,6 +5352,7 @@
     <string name="refuseNoCardIsShown">Không có thẻ nào đang hiển thị</string>
     <string name="refuseNoCardIsShownOrPutAside">Không có thẻ nào đang hiển thị hoặc được gác lại</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Không có chuỗi trao đổi nào của thẻ đang được xem phía trên tin nhắn mới nhất</string>
+    <string name="refuseNoCardToGoBackTo">No earlier card to go back to</string>
     <string name="refuseNoCardsAreOpen">Không có thẻ nào đang mở</string>
     <string name="refuseNoKeyForCommand">Hiện không có phím, nên không có gì để bấm</string>
     <string name="refuseNoMessageFieldFocused">Cần một ô tin nhắn đang có con trỏ</string>
@@ -5730,6 +5735,8 @@
     <string name="settingsAddRepositoryNew">Kho lưu trữ mới</string>
     <string name="settingsAddRepositoryNext">Kho lưu trữ được thêm ở đây sẽ thuộc về %2$s, và các tác vụ của nó dùng mã tác vụ %1$s.</string>
     <string name="settingsAddRepositoryTitle">Thêm kho lưu trữ</string>
+    <string name="settingsAppearanceCardBack">Go back to the last card you used</string>
+    <string name="settingsAppearanceCardBackDescription">Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.</string>
     <string name="settingsAppearanceCardFull">Đầy đủ</string>
     <string name="settingsAppearanceCardMaximized">Phóng to hết cỡ</string>
     <string name="settingsAppearanceCardSize">Kích thước thẻ mặc định</string>

@@ -6566,6 +6566,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "side-by-side-views": true,
     "new-opens-cards": true,
     "choice-leaves-at-once": true,
+    "card-back": true,
     "build-contents": true,
     "crew-finishes-declared": true,
     "send-opens-conversation": true,
@@ -53146,6 +53147,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮escape, esc, close, back‬`;
     }
     return `escape, esc, close, back`;
+  }
+  function commandCardsBack() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĝö ƀáçķ ţö ţĥé ļášţ çáŕð ýöû ûšéð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Go back to the last card you used‬`;
+    }
+    return `Go back to the last card you used`;
+  }
+  function commandCardsBackWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ƀáçķ, þŕéṽîöûš, ļášţ, ĥîšţöŕý, ŕéţûŕñ, ûñðö ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮back, previous, last, history, return, undo‬`;
+    }
+    return `back, previous, last, history, return, undo`;
   }
   function commandCardsChoice1() {
     switch (currentLanguage()) {
@@ -109736,6 +109755,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What's in this build`;
   }
+  function panelChangeCardBack() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĝö ƀáçķ ţö ţĥé ļášţ çáŕð ýöû ûšéð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Go back to the last card you used‬`;
+    }
+    return `Go back to the last card you used`;
+  }
   function panelChangeCardSize() {
     switch (currentLanguage()) {
       case "ar":
@@ -132663,6 +132691,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Calls are not in this build`;
   }
+  function refuseCardBackIsOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĝöîñĝ ƀáçķ ţö ţĥé ļášţ çáŕð îš öƒƒ îñ Šéţţîñĝš, Åþþéáŕáñçé ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Going back to the last card is off in Settings, Appearance‬`;
+    }
+    return `Going back to the last card is off in Settings, Appearance`;
+  }
   function refuseCardIsComingUp() {
     switch (currentLanguage()) {
       case "ar":
@@ -133216,6 +133253,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮No card thread is read above its latest message‬`;
     }
     return `No card thread is read above its latest message`;
+  }
+  function refuseNoCardToGoBackTo() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñö éáŕļîéŕ çáŕð ţö ĝö ƀáçķ ţö ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No earlier card to go back to‬`;
+    }
+    return `No earlier card to go back to`;
   }
   function refuseNoCardsAreOpen() {
     switch (currentLanguage()) {
@@ -145586,6 +145632,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Add a repository‬`;
     }
     return `Add a repository`;
+  }
+  function settingsAppearanceCardBack() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĝö ƀáçķ ţö ţĥé ļášţ çáŕð ýöû ûšéð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Go back to the last card you used‬`;
+    }
+    return `Go back to the last card you used`;
+  }
+  function settingsAppearanceCardBackDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îţš ķéý šĥöŵš ţĥé ļášţ çáŕð ýöû þŕéššéð, ŕéþļîéð öñ öŕ öþéñéð îñ ţĥîš ŵîñðöŵ, áñð öñé çáŕð éáŕļîéŕ éáçĥ ţîɱé. Öƒƒ, ţĥé ķéý ðöéš ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.‬`;
+    }
+    return `Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.`;
   }
   function settingsAppearanceCardFull() {
     switch (currentLanguage()) {
@@ -282999,6 +283063,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandCallToggleWords,
     commandCancel,
     commandCancelWords,
+    commandCardsBack,
+    commandCardsBackWords,
     commandCardsChoice1,
     commandCardsChoice1Words,
     commandCardsChoice2,
@@ -284666,6 +284732,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeAutomationPauseAll,
     panelChangeAutomationState,
     panelChangeBuildContents,
+    panelChangeCardBack,
     panelChangeCardSize,
     panelChangeChoiceLeavesAtOnce,
     panelChangeCopyStop,
@@ -285247,6 +285314,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseARecordingIsRunning,
     refuseBrowserTabCannotBeFound,
     refuseCallsAreNotInThisBuild,
+    refuseCardBackIsOff,
     refuseCardIsComingUp,
     refuseCloseTheOpenDialogFirst,
     refuseCommandSearchIsOpen,
@@ -285264,6 +285332,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNoCardIsShown,
     refuseNoCardIsShownOrPutAside,
     refuseNoCardThreadIsReadAboveIts,
+    refuseNoCardToGoBackTo,
     refuseNoCardsAreOpen,
     refuseNoKeyForCommand,
     refuseNoMessageFieldFocused,
@@ -285618,6 +285687,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAddRepositoryNew,
     settingsAddRepositoryNext,
     settingsAddRepositoryTitle,
+    settingsAppearanceCardBack,
+    settingsAppearanceCardBackDescription,
     settingsAppearanceCardFull,
     settingsAppearanceCardMaximized,
     settingsAppearanceCardSize,
@@ -290771,6 +290842,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandCallToggleWords": [],
     "commandCancel": [],
     "commandCancelWords": [],
+    "commandCardsBack": [],
+    "commandCardsBackWords": [],
     "commandCardsChoice1": [],
     "commandCardsChoice1Words": [],
     "commandCardsChoice2": [],
@@ -292438,6 +292511,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeAutomationPauseAll": [],
     "panelChangeAutomationState": [],
     "panelChangeBuildContents": [],
+    "panelChangeCardBack": [],
     "panelChangeCardSize": [],
     "panelChangeChoiceLeavesAtOnce": [],
     "panelChangeCopyStop": [],
@@ -293019,6 +293093,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseARecordingIsRunning": [],
     "refuseBrowserTabCannotBeFound": [],
     "refuseCallsAreNotInThisBuild": [],
+    "refuseCardBackIsOff": [],
     "refuseCardIsComingUp": [],
     "refuseCloseTheOpenDialogFirst": [],
     "refuseCommandSearchIsOpen": [],
@@ -293036,6 +293111,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNoCardIsShown": [],
     "refuseNoCardIsShownOrPutAside": [],
     "refuseNoCardThreadIsReadAboveIts": [],
+    "refuseNoCardToGoBackTo": [],
     "refuseNoCardsAreOpen": [],
     "refuseNoKeyForCommand": [],
     "refuseNoMessageFieldFocused": [],
@@ -293390,6 +293466,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAddRepositoryNew": [],
     "settingsAddRepositoryNext": ["key", "project"],
     "settingsAddRepositoryTitle": [],
+    "settingsAppearanceCardBack": [],
+    "settingsAppearanceCardBackDescription": [],
     "settingsAppearanceCardFull": [],
     "settingsAppearanceCardMaximized": [],
     "settingsAppearanceCardSize": [],
@@ -297778,6 +297856,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       keys: [
         { key: "]", meta: true, alt: true, shift: true },
         { key: "}", meta: true, alt: true, shift: true }
+      ]
+    },
+    // The mirror of the next new card's key, so ⌘[ stays free for a history of every view.
+    "cards.back": {
+      get label() {
+        return commandCardsBack();
+      },
+      get searchWords() {
+        return searchWords(commandCardsBackWords());
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: [
+        { key: "[", meta: true, alt: true, shift: true },
+        { key: "{", meta: true, alt: true, shift: true }
       ]
     },
     // The list view of the main stage (docs/renderer.md, "The list view"),

@@ -101,6 +101,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `cards.previous`, Show the previous card | window, run by the shell page | ⇧⌘[ (`[` or `{` with Shift) |
 | `cards.next`, Show the next card | window, run by the shell page | ⇧⌘] (`]` or `}` with Shift) |
 | `cards.next-new`, Show the next new card | window, run by the shell page | ⌥⇧⌘] (`]` or `}` with ⌥ and Shift; unread, new and jump find it too) |
+| `cards.back`, Go back to the last card you used | window, run by the shell page | ⌥⇧⌘[ (`[` or `{` with ⌥ and Shift; back, previous, last, history, return and undo find it too); "Going back to a card" |
 | `cards.view`, Switch between the card stack and the card list | window, run by the shell page | ⇧⌘U |
 | `views.left`, `views.right`, Show the view on the left or on the right | window, run by the shell page | ⌥⌘← and ⌥⌘→ on a Mac; none on Linux and Windows, where Ctrl+Alt and an arrow is the desktop's ("Keys on each system"): chosen by name (list, stack, conversation and view find them too) |
 | `cards.minimize`, Put card aside | window, run by the shell page | ⇧⌘M |
@@ -728,6 +729,27 @@ On the iPhone and iPad the footer's count is the same stepper, drawn by the phon
 The Android app draws the same stepper (`CardAnswers.kt`, `docs/android.md` "Home"), with Ctrl+J and Ctrl+Shift+J, or the Meta key in their place, from a hardware keyboard.
 The phone asks through its card page's `question` (`ios/Infinitary/CardRuntime/cardHost.ts`), and the card's one scroller brings the question's box into view, as it does a body's own Enter or Shift+Enter.
 A question's radio and checkbox options are not typing ("Keys used when not typing"), so a digit there would reach a person's own bare digit key; the bridge takes the digit first when it names one of the question's options, and the body's key is then its own, while a digit past the last option still reaches the person's key.
+
+## Going back to a card
+
+`cards.back` shows the last card the person used in this window, and each further press from there shows the card used before it.
+A card is used when they open it (its row in the list, Go to a card, a tile, a link, or their first mate or a connected program showing it), press a choice, Done or its minus, snooze it, pick an answer on it, write in its reply field or queue a note there, or send a reply.
+A card only paged past is never used, and neither is one that Put every card aside took away with the rest of the stack.
+
+- An open card comes up live with the keyboard's focus.
+- A card put aside or snoozed comes back to the stack first, as Go to a card brings it.
+- A closed card opens read-only, and hiding it returns to the open card it came up over. The next step gives its place on the stack to the card it shows.
+- A choice still being sent is waited for, so its card opens with the answer, or live again when the choice was refused; if the window moved to something else meanwhile, it stays there.
+- A card that is neither open nor kept as a closed one is passed over.
+
+It works from Settings, the list and the conversation too, where no card is on screen, so the first step is the last card used.
+Using a card, one gone back to included, makes it the newest again.
+With nothing earlier the command is refused with "No earlier card to go back to".
+Settings, Appearance, "Go back to the last card you used" turns the command off; it is on by default (`cardBack`, `docs/saved-data-compatibility.md`).
+
+`src/renderer/src/app/cardBack.ts` keeps the list: 50 card ids at most, in the window's memory, so a reload starts empty and each window has its own.
+It watches the store (`followUsedCards`) and hears each press from `noteCardPress`, so no door that opens a card reports to it.
+Task records, panels, Settings pages and the conversation are not in it, and there is no forward step.
 
 ## Finding in the shown card
 

@@ -123,7 +123,7 @@ A hat outside a card names no card, and a task action there with no key to read 
 Cursorless's `comment` (`toggleLineComment`) opens Annotate on its target with the caret in the note box.
 The target is a word, a range, a line or the current selection of a card's body: the card's page selects it and the note box opens, as Annotate's own button does (`annotate-selection` in the card's bridge).
 Visual mode or the card cursor, when showing, ends with the words kept, so the box taking focus does not clear their highlight.
-Reference picks its words the same way once Point at is on, and leaves Point at on when it already is.
+Reference picks its words the same way once Point at is on, and does not press Point at off when it is already on; a pick then turns it off, as every pick does.
 A range across lines of one card, or the whole card, is selected in the card's page from its first line to its last (the bridge's `hats-act` take with an end line) and Annotate takes it as it takes one word.
 A named block of code is a file of its own (`docs/hats.md`, "Code scopes"), so a range can run over its lines or over the card's other words, and one from prose into the block is refused.
 Where Annotate cannot reach, which is every word outside a card's body, such as the conversation, a task row, a card's head or a text box, and a card that takes no Point at, `comment` is refused in words ("Annotate reaches the words in a card's body, and that text is not in one") and the status line shows them.

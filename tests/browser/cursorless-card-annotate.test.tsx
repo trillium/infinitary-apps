@@ -58,11 +58,11 @@ test("comment over the card cursor keeps the words lit, and reference picks its 
   await userEvent.keyboard("{Escape}");
   await expect.poll(inNoteBox).toBe(false);
 
-  // Point at already on stays on for the pick.
+  // Reference with nothing to pick does not press Point at off when it is already on.
   command(bridge, "cards.point-at");
   await expect.poll(() => useShellStore.getState().pointAtCard).not.toBeNull();
-  const again = await words("plain", frame);
-  await again.page.showReferences(again.range);
-  await expect.poll(inNoteBox).toBe(true);
-  await expect.poll(lit).toEqual(["plain"]);
+  const pointed = useShellStore.getState().pointAtCard;
+  const empty = await words("plain", frame);
+  await empty.page.showReferences(new Range(empty.line, empty.from, empty.line, empty.from));
+  expect(useShellStore.getState().pointAtCard).toBe(pointed);
 });

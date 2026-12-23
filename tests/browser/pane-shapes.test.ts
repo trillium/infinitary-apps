@@ -242,3 +242,17 @@ test("a line in a card page's frame belongs to the pane that holds the frame", (
   expect(paneOfLine(line(inPane))).toBe("automation");
   expect(paneOfLine(line(inCard))).toBeNull();
 });
+
+test("a block of code before a pane's words leaves each word judged by its own pane", () => {
+  mount(
+    `<article style="margin:4px;line-height:2.4"><pre><code class="language-typescript">const sample = 1;
+const other = sample + 2;
+const third = other + 3;</code></pre><p style="margin:0">cardword followed afterwards</p></article>` +
+      PANEL("activity", "review merged alpha banner cache delta") +
+      PANEL("automation", "nightly backup archive rotate digest"),
+  );
+  const shapes = shapesByPane(drawHats());
+  expect(shapes.activity).toEqual(new Set(["fox"]));
+  expect(shapes.automation).toEqual(new Set(["curve"]));
+  expect(shapes.card).toEqual(new Set(["plain"]));
+});

@@ -554,16 +554,18 @@ export function allocateOver(
   }
   const editors = editorsOf(lines, at);
   windowIde.setEditors(editors);
-  const pageLines = lines.filter((line) => !line.field);
   const groups = new Map<string, PaneGroup>();
   const groupOf = (token: Token): PaneGroup => {
     const key = tokenKey(token);
     if (groups.has(key)) return groups.get(key) ?? null;
     const editor = token.editor;
+    // The page editor numbers only the lines outside code blocks, so its own lines, not a list of every line, hold the token's.
     const line =
       editor instanceof BoxEditor
         ? editor.hatLine(token.range.start.line)
-        : pageLines[token.range.start.line];
+        : editor instanceof WindowEditor
+          ? editor.lines[token.range.start.line]
+          : undefined;
     const group = paneOfLine(line);
     groups.set(key, group);
     return group;

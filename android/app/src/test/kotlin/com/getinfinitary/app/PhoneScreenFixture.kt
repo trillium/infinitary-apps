@@ -37,6 +37,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.serialization.json.JsonElement
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.robolectric.shadows.ShadowLooper
@@ -169,6 +170,17 @@ abstract class PhoneScreenFixture {
         "t" to "live", "channel" to "inf:view:ask",
         "payload" to mapOf("id" to id, "deviceId" to "phone-1", "channel" to "inf:window:run", "args" to words.toList()),
     )
+
+    /** A wait that names what it waited for, so a timeout in CI says which step of a window run never happened. */
+    protected fun untilNamed(what: String, condition: () -> Boolean) {
+        try { until(condition) } catch (e: Throwable) { throw AssertionError("Timed out waiting for $what", e) }
+    }
+
+    /** The run's answer must be ran; a refusal fails with its whole answer, words and reason, in the message. */
+    protected fun assertRan(computer: StandInComputer, id: String) {
+        val answer = answerTo(computer, id)
+        assertEquals("answer to $id: $answer", "ran", answer["message"].text)
+    }
 
     protected fun answerTo(computer: StandInComputer, id: String): JsonElement {
         until { computer.invokes.any { it["channel"].text == PhoneCardRequest.`viewAnswer`.raw && it["args"].list[0].text == id } }

@@ -606,10 +606,6 @@ A working copy already left without a patch gets it at its next install that cha
 The installs in these three tests start the pinned pnpm itself, which `tests/helpers/pinnedPnpm.ts` finds with the computer's own pnpm settings, so they pass on a computer whose own pnpm is another version.
 Pointed at the stand-in registry, a pnpm of another version asks it for the pinned one first and fails there.
 
-An install over an earlier one can also drop a package from the ones pnpm lifts to `node_modules/.pnpm/node_modules`, when the lockfile moved its version.
-A working copy first installed before `@electron/asar` moved to 4.3.4 lost its lifted link that way, and `tests/installed-update-fixtures.test.ts`, which reads the package there, fails with "Cannot find module '@electron/asar'".
-Remove that copy's `node_modules` and run `pnpm install`; a later install over it does not bring the link back.
-
 ## GitHub refusing a job's token
 
 Every checkout in main's check and in a release waits while GitHub refuses the job's token, then checks out once more.

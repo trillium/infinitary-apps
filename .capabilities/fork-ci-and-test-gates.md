@@ -35,6 +35,8 @@ The branch check runs `src/core/axi/connectorLauncher.test.ts` as a part of its 
 
 The three tests that install from a stand-in npm registry start the pinned pnpm itself: `tests/helpers/pinnedPnpm.ts` asks the computer's pnpm, with its own settings, for the file the pinned version runs from.
 
+The installed-update fixtures reach `@electron/asar` through `app-builder-lib`, the package that depends on it, instead of the copy pnpm lifts.
+
 ## Why
 
 The fork's CI failed on these without them.
@@ -64,6 +66,8 @@ The part it left ran as short of memory without it: 653 MiB free with four integ
 
 The fork's Macs carry nixpkgs' pnpm 12.9.0 while the project pins 11.1.2. Pointed at the tests' stand-in registry, that pnpm asked it for pnpm 11.1.2 first and got a 404, so 4 cases of tests/pnpm-action.test.ts, tests/check-installed-packages.test.ts and tests/apply-skipped-patches.test.ts failed on such a Mac, while CI, whose pnpm is the pinned one, passed them.
 
+pnpm 11.1.2 drops the lifted `@electron/asar` link when it installs the 0.8.20 lockfile, which moved the package from 3.4.1 to 4.3.4, over an older install, and no later install brings it back. A clean install, as CI's is, has the link, while tests/installed-update-fixtures.test.ts could not find the package in the fork's older working copies.
+
 ## Where it lives
 
 .github/actions/browser-chromium/action.yml
@@ -92,6 +96,8 @@ scripts/reach-own-part.ts, scripts/reach.vitest.config.ts, scripts/unit-repeats.
 
 tests/helpers/pinnedPnpm.ts, tests/helpers/npmRegistryStandIn.ts (`pnpmInstall`), docs/testing.md ("pnpm's own download"), release-notes/changes/stand-in-registry-pinned-pnpm.json
 
+tests/fixtures/installed-updates/readVersion.ts, tests/installed-update-fixtures.test.ts (`asarPath`), release-notes/changes/installed-update-asar-lookup.json
+
 ## Checked against upstream
 
 Upstream's source-journeys.yml shares 1 of 7 added lines and unit-reach.ts none; both files changed heavily upstream (7d0baf1fa, 9a9ad14e5).
@@ -119,6 +125,7 @@ Upstream main c6e78e76da still runs the git of tests/browser-fresh-home.test.ts 
 Upstream main 8bc38014de has no `src/core/axi/connectorLauncher.test.ts`, which came with the fork's MCP connector, so the part of its own is fork-only. It has the three files above and the same `integrationWorkers`, so its branch check can run as short of memory on a hosted 16 GB runner.
 
 Upstream main 89478f18fb still starts whichever `pnpm` is on the search path in tests/helpers/npmRegistryStandIn.ts, the same file as v0.8.20's, so the three tests fail the same way on a computer whose pnpm is not the pinned one; the fix can be offered upstream.
+The same commit still asks for `@electron/asar` from `electron-builder` in both installed-update files, so that test fails the same way in a working copy installed before its lockfile moved the package; the fix can be offered upstream.
 
 ## For the merge
 
@@ -145,3 +152,5 @@ Keep the `vi.mock` of `utilityQos` in tests/browser-fresh-home.test.ts and tests
 Keep `reachParts` handing its files to `withOwnParts` through a conflict in scripts/unit-repeats.ts, with upstream's own split as the body of `sharedParts`; the list of files stays in scripts/reach-own-part.ts. Keep the `--config` of `reachArgs` too, unless upstream's own limit starts no more than two integration files on a 16 GB runner. Keep tests/reach-own-part.test.ts in the row of scripts/unit-reach-links.ts that owns scripts/unit-reach-split-links.ts, and the split tests' files in tests/unit-repeats.test.ts free of `OWN_PART_FILES`.
 
 Keep `pinnedPnpm` in `pnpmInstall` through a conflict in tests/helpers/npmRegistryStandIn.ts: without it, the three tests fail again on a Mac whose own pnpm is not the pinned version.
+
+Keep the `app-builder-lib` lookup of `@electron/asar` in tests/installed-update-fixtures.test.ts and tests/fixtures/installed-updates/readVersion.ts through a conflict there, unless upstream's version also asks a package that depends on it.

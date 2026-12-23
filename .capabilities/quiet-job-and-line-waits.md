@@ -1,7 +1,7 @@
 # A running job and a long heavy-run wait wake a model only when it has something to do
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `df96fe492`
 - Upstream change: none
 - Present in the tree: `src/core/placed/lineWait.ts` `src/core/placed/computerNotices.ts` `docs/heavy-runs.md` `docs/report-sort.md` `src/core/prompts/contract-revisions/line-wait-only-when-actionable.md`
 - Absent in the tree: `askForCheckBack` in `src/core/orchestrator/crewTurns.ts`

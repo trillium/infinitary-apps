@@ -1,9 +1,11 @@
 import { spawn } from "node:child_process";
-import { accessSync, constants } from "node:fs";
+import { accessSync, constants, readFileSync } from "node:fs";
 import type { Socket } from "node:net";
+import { availableParallelism, totalmem } from "node:os";
 import { delimiter, join } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
+import { emptyCapacity } from "../src/core/placed/resourceCapacity.ts";
 import { LOAD_COMMAND } from "../src/shared/loadCommand.ts";
 import { PHONE_LANE_NEEDS } from "./phone-test-plan.ts";
 
@@ -38,9 +40,22 @@ export const LOCAL_RUN_MAX_PROCESSORS = 4;
 /** INF-10863 captain choice (`vitest-two`): a busy shared load line starts 2-processor asks far sooner than 4. */
 export const VITEST_RUN_MAX_PROCESSORS = 2;
 
-/** Measured on the 14-core Mac mini: a 1-file Vitest run took 1.04 avg processors and 1.76 GiB RSS. */
+/**
+ * What `pnpm test` (`scripts/vitest-run.ts`) measured on the 14-core Mac mini, as the line counts it (summed resident
+ * memory of the run's processes, INF-15404 and INF-16170): 4.2 to 7.9 GiB for one file on one worker, 6.5 and 7.5 GiB
+ * for 7 or 8 files on two, 7.2 to 9.3 GiB for 32 or 33 files on two and 7 to 12.6 GiB for 64 to 323 files on two, by
+ * which files ran. Vitest's own process and the esbuild service its projects' Vite servers share hold most of it before
+ * any worker; the workers' figures below carry the runner's growth with the files too, leaning to the heavier runs,
+ * since a run past its declaration lets the line admit other runs beside it. One Vitest run is flatter than a
+ * `pnpm test:repeats` place (`unitRepeatsNeeds`), which holds the highest of several rounds.
+ */
+const VITEST_RUNNER_MIB = 4608;
+/** A worker's share after one file, */
 const VITEST_WORKER_MIB = 1024;
-const VITEST_RUNNER_MIB = 1024;
+/** what each doubling of the files it runs adds, */
+const VITEST_WORKER_DOUBLING_MIB = 512;
+/** and the most it reaches, which keeps the widest run within what a 16 GiB computer gives one run. */
+const VITEST_WORKER_MOST_MIB = 4096;
 
 /**
  * The most files a full `check:changed` lints and still asks the small place.
@@ -73,22 +88,27 @@ export function checkChangedLanes(needs: HeavyRunNeeds): number {
 }
 
 /**
- * Worker count and load-line needs for a local Vitest or `unit-repeats --run` run,
- * bounded to the file count, any caller limit, and `VITEST_RUN_MAX_PROCESSORS`.
+ * Worker count and load-line needs for a local Vitest run of `files` test files: its workers bounded to the file
+ * count, any caller limit and `VITEST_RUN_MAX_PROCESSORS`, and memory close to what such a run measured, but never
+ * more than `mostMib`, the most this computer's line gives one run (`oneRunMostMib`), since the line refuses a run that
+ * asks more as one that could never start. `measuredMib` names what such a run asks where it fits.
  */
 export function vitestRunNeeds(
   files: number,
   maxWorkers?: number,
-): { workers: number; needs: HeavyRunNeeds } {
+  mostMib = Number.POSITIVE_INFINITY,
+): { workers: number; needs: HeavyRunNeeds; measuredMib?: number } {
   const limit =
     maxWorkers !== undefined && maxWorkers > 0
       ? Math.min(maxWorkers, VITEST_RUN_MAX_PROCESSORS)
       : VITEST_RUN_MAX_PROCESSORS;
   const workers = Math.max(1, Math.min(Math.max(1, files), limit));
-  return {
-    workers,
-    needs: { processors: workers, memoryMib: workers * VITEST_WORKER_MIB + VITEST_RUNNER_MIB },
-  };
+  const doublings = Math.log2(Math.max(1, files / workers));
+  const worker = Math.min(VITEST_WORKER_MOST_MIB, VITEST_WORKER_MIB + VITEST_WORKER_DOUBLING_MIB * doublings);
+  // Whole 256 MiB steps, so the line's words name a round figure.
+  const memoryMib = Math.ceil((VITEST_RUNNER_MIB + workers * worker) / 256) * 256;
+  if (memoryMib <= mostMib) return { workers, needs: { processors: workers, memoryMib } };
+  return { workers, needs: { processors: workers, memoryMib: mostMib }, measuredMib: memoryMib };
 }
 
 /**
@@ -112,18 +132,67 @@ const REPEATS_WORKER_MOST_MIB = 5632;
 
 /**
  * Worker count and load-line needs for `pnpm test:repeats`, which holds one place for every round: its workers as
- * `vitestRunNeeds` counts them for its widest round of `files`, and memory close to what such a round measured.
+ * `vitestRunNeeds` counts them for its widest round of `files`, and memory close to what such a round measured, but
+ * never more than `mostMib`, the most this computer's line gives one run (`oneRunMostMib`), since the line refuses a
+ * run that asks more as one that could never start. `measuredMib` names what such a round asks where it fits.
  */
 export function unitRepeatsNeeds(
   files: number,
   maxWorkers?: number,
-): { workers: number; needs: HeavyRunNeeds } {
+  mostMib = Number.POSITIVE_INFINITY,
+): { workers: number; needs: HeavyRunNeeds; measuredMib?: number } {
   const { workers } = vitestRunNeeds(files, maxWorkers);
   const doublings = Math.log2(Math.max(1, files / workers));
   const worker = Math.min(REPEATS_WORKER_MOST_MIB, REPEATS_WORKER_MIB + REPEATS_WORKER_DOUBLING_MIB * doublings);
   // Whole 256 MiB steps, so the line's words name a round figure.
   const memoryMib = Math.ceil((REPEATS_RUNNER_MIB + workers * worker) / 256) * 256;
-  return { workers, needs: { processors: workers, memoryMib } };
+  if (memoryMib <= mostMib) return { workers, needs: { processors: workers, memoryMib } };
+  return { workers, needs: { processors: workers, memoryMib: mostMib }, measuredMib: memoryMib };
+}
+
+const MIB = 1024 ** 2;
+
+function readOrNothing(path: string): string | undefined {
+  try {
+    return readFileSync(path, "utf8");
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * The lowest memory limit (`memory.max`) on Linux's control groups from the root down to this process's own, or
+ * undefined where there is none, as off Linux. Where task programs run in groups of their own, that is the crew
+ * slice's limit, the memory ceiling every task's programs share (`crewCeiling`, src/core/crewGroups.ts). Node's
+ * `process.constrainedMemory()` reads only the process's own group, a task's scope, which carries no limit.
+ */
+export function cgroupMemoryLimitBytes(read: (path: string) => string | undefined = readOrNothing): number | undefined {
+  const own = read("/proc/self/cgroup")
+    ?.split("\n")
+    .find((line) => line.startsWith("0::"))
+    ?.slice(3)
+    .trim();
+  if (!own) return undefined;
+  const parts = own.split("/").filter(Boolean);
+  let lowest: number | undefined;
+  for (let depth = 0; depth <= parts.length; depth++) {
+    // "max" where a group sets no limit, and no file at the root.
+    const limit = Number(read(join("/sys/fs/cgroup", ...parts.slice(0, depth), "memory.max"))?.trim());
+    if (Number.isFinite(limit) && limit > 0) lowest = Math.min(lowest ?? limit, limit);
+  }
+  return lowest;
+}
+
+/**
+ * The most memory this computer's load line gives one run, in whole 256 MiB steps below it: installed memory less the
+ * line's margin (`emptyCapacity`), and no more than a control group's limit above this process
+ * (`cgroupMemoryLimitBytes`), as the line keeps runs within the crew's ceiling (docs/heavy-runs.md, "Capacity and
+ * pressure").
+ */
+export function oneRunMostMib(totalBytes = totalmem(), limitBytes = cgroupMemoryLimitBytes()): number {
+  const installed = emptyCapacity(availableParallelism(), totalBytes).memoryBytes;
+  const most = Math.min(installed, limitBytes ?? Number.POSITIVE_INFINITY);
+  return Math.floor(most / MIB / 256) * 256;
 }
 
 /** INF-2165: local journeys default to two workers; CLI overrides are resolved by Playwright. */
@@ -449,10 +518,36 @@ export async function takeHeavyRunPlace(
           : HEAVY_RUN_NEEDS[kind]);
     // A payload its line started with no hold, as a listed command, keeps a place beside
     // itself rather than start itself again.
-    if (options.rerun && !env[OWN_HOLD_ENV])
+    if (options.rerun && !env[OWN_HOLD_ENV]) {
+      if (!options.env && process.execve) await waitLean(command, kind, needs, options.rerun);
       process.exit(await runAsHold(command, kind, needs, options.rerun, env, log));
+    }
     return takeLine(command, kind, needs, env, log);
   }
   log(heavyRunWords.noLine);
   return { close() {} };
+}
+
+const WAIT_AS_HOLD = "--wait-as-hold";
+
+/**
+ * Replaces this process, keeping its process number, with a bare Node running only `runAsHold`, so a
+ * run waiting in line holds none of the memory its sizing took: a test selection, or a Vitest runner and
+ * its esbuild service (INF-16298 measured 1.4 to 1.7 GB and 1 to 2.8 GB held while waiting). Each child process
+ * this one started ends with the pipes it reads, which close on exec. Windows has no `process.execve`,
+ * so a run there still waits in the process that sized it.
+ */
+async function waitLean(command: string, kind: HeavyRunKind, needs: HeavyRunNeeds, payload: string[]) {
+  // Output to a pipe is asynchronous on macOS; what is not yet written would be lost with the process image.
+  for (const stream of [process.stdout, process.stderr])
+    await new Promise<void>((done) => stream.write("", () => done()));
+  const self = fileURLToPath(import.meta.url);
+  const args = [WAIT_AS_HOLD, command, kind, `${needs.processors}`, `${needs.memoryMib}`, ...payload];
+  process.execve?.(process.execPath, [process.execPath, self, ...args], process.env as Record<string, string>);
+}
+
+if (process.argv[2] === WAIT_AS_HOLD && process.argv[1] === fileURLToPath(import.meta.url)) {
+  const [command, kind, processors, memoryMib, ...payload] = process.argv.slice(3) as [string, HeavyRunKind, string, string];
+  const needs = { processors: Number(processors), memoryMib: Number(memoryMib) };
+  process.exit(await runAsHold(command, kind, needs, payload, process.env, (line) => console.error(line)));
 }

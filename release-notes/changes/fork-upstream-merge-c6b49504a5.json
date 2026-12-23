@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-upstream-merge-c6b49504a5",
+      "reason": "Brings upstream main at c6b49504a5 into this fork, whose own notes cover its changes. The fork additions it keeps are already noted in their own release notes, and the merge adds only the fork-side renames and wiring that let both sides compile."
+    }
+  ]
+}

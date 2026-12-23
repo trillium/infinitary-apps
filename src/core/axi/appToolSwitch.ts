@@ -29,8 +29,15 @@ import type { AppToolWordsMode } from "./appToolWords";
  * cards and input per build call, neither from the commands themselves, and
  * the captain chose release (INF-15109, `release`). OpenCode crewmates keep
  * tools in release builds, since no evaluation has measured them on commands.
- * The first mate stays off in release builds by the captain's seat answer
- * (INF-9709, `first-mate-stays`).
+ * Release builds serve commands to a Claude first mate: it passed the first
+ * mate evaluation, which runs the same cases on tools and on commands, and the
+ * captain chose to switch it although 3.0% of its command lines on a day of
+ * alpha work were refused and retried
+ * (INF-15553, `switch-now`). A Pi first mate stays on tools in release
+ * builds: on commands it failed two sign-off cases of that evaluation, each
+ * opening with a card reply that named no title (INF-16278). Antigravity
+ * seats no first mate (docs/antigravity-client.md), so its first mate row is
+ * never read.
  */
 
 /** The runtimes a crewmate or the first mate runs on, each with its own switch. */
@@ -51,7 +58,7 @@ export const APP_TOOL_COMMANDS_SWITCH: Readonly<Record<AppToolSeat, AppToolSwitc
     opencode: { alpha: true, release: false },
   },
   firstmate: {
-    claude: { alpha: true, release: false },
+    claude: { alpha: true, release: true },
     pi: { alpha: true, release: false },
     antigravity: { alpha: true, release: false },
     opencode: { alpha: true, release: false },

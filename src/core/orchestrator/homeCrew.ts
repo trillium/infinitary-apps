@@ -22,6 +22,7 @@ import type { HomeDevices } from "../devices/homeDevices";
 import type { CoreEventSink } from "../events";
 import { type FeedbackHost, taskFeedback } from "../feedback/feedbackCommand";
 import type { startHomeFiles } from "../files/homeFiles";
+import { projectCommitAs } from "../forge/commitAs";
 import type { HomeForges } from "../forge/homeForges";
 import type { HostCapabilities } from "../host";
 import type { HomeIntegrations } from "../integrations/homeIntegrations";
@@ -301,14 +302,22 @@ export function startHomeCrew({
     fileRules: (repoId) => later.fileRules(repoId),
     ...(later.projectRunbooks ? { projectRunbooks: later.projectRunbooks } : {}),
     ...(later.projectPanels ? { projectPanels: later.projectPanels } : {}),
+    forgeAccountOf: (host, user) => {
+      const key = forgeSignIns.keyOfUser(host, user);
+      const login = forgeSignIns.loginOfUser(host, user);
+      return { ...(key ? { key } : {}), ...(login ? { login } : {}) };
+    },
     commitName: (cwd, taskId) => {
       const task = tasks.get(taskId);
       const facts = task?.shape?.in_place;
       if (isFolderRepair(facts) && facts.started_in === cwd) return resolveCommitName(cwd);
       // At first open the record holds no branch name yet; the task id finds the marked branch.
       const branch = task?.branch;
-      return sessionCommitName(cwd, branch ? { branch } : { taskId }, (host) =>
-        forgeSignIns.commitIdentity(host),
+      const project = task?.repoId ? repos.get(task.repoId) : undefined;
+      return sessionCommitName(
+        cwd,
+        branch ? { branch } : { taskId },
+        projectCommitAs(forgeSignIns, project),
       );
     },
     mergeDecision: {
@@ -317,7 +326,7 @@ export function startHomeCrew({
       words: (record) =>
         captainWords(
           record,
-          crewRecords.crewTranscripts.of(record, tasks.timeline(record.id), false).lines,
+          crewRecords.crewTranscripts.captainSent(record, tasks.timeline(record.id), false),
         ),
       directions: (repo) => knowledge.directions.applying(repo),
       onUnreadable: (direction) =>

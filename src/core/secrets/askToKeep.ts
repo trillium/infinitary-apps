@@ -103,8 +103,8 @@ export type AskHost = {
   now: () => number;
   /** The owner open now, without opening one. */
   owner: () => AskOwner | undefined;
-  /** Lets go of the open owner, as Unlock does, so the next read opens it again. */
-  letGo: () => void;
+  /** Lets go of this owner while it is the open one and opened without its store, so the next read opens it again. */
+  letGo: (owner: AskOwner) => void;
 };
 
 /**
@@ -333,7 +333,7 @@ export class SecretAsks {
           const unlocked =
             setup === "no-store" || unreadable ? false : await this.host.options.unlock?.();
           const owner = this.host.owner();
-          if (owner && owner.protected.availability !== "available") this.host.letGo();
+          if (owner) this.host.letGo(owner);
           const now = unlocked
             ? undefined
             : await standing(await this.host.ready().catch(() => undefined));
@@ -534,7 +534,7 @@ export class SecretAsks {
                 : "unreadable";
         // As Unlock does: only an owner that is itself no longer open is let go,
         // never one whose custody locked while its uses still wait or run.
-        if (owner && owner.protected.availability !== "available") this.host.letGo();
+        if (owner) this.host.letGo(owner);
       } else {
         const metadata = await owner.protected.metadata();
         const taken = [

@@ -366,10 +366,14 @@ describe("ipc contract", () => {
       "inf:cards:view-close",
       "inf:cards:view-file",
       "inf:cards:view-piece",
-      // The window's unsent message lent to the card overlay, and words the overlay kept with
-      // no window to take them (docs/card-overlay.md, "The message box").
+      // The window's unsent message lent to the card overlay, words the overlay kept with
+      // no window to take them, and words the window gives back to be kept because it was
+      // typed in as they came (docs/card-overlay.md, "The message box").
+      "inf:composer:keep",
       "inf:composer:lent",
       "inf:composer:take-kept",
+      // A move from a controlling window: only that computer's program may confirm the transfer of Secrets.
+      "inf:devices:confirm-move",
       // Control it from here, once a home turned this computer's control back on: the window follows that grant, switching only itself (docs/view.md, "A computer that cannot control").
       "inf:devices:control-from-here",
       // The approved plan for several first mates on a desktop: the list this computer
@@ -713,6 +717,9 @@ describe("ipc contract", () => {
       "inf:forges:sign-in-cli",
       "inf:forges:sign-in-key",
       "inf:forges:sign-out",
+      // docs/view.md, Settings on a view: the command owns startup, but Dock stays local.
+      "inf:home-login:get",
+      "inf:home-login:set",
       "inf:home-move:cancel",
       "inf:home-move:look-for-space",
       "inf:home-move:now",
@@ -788,6 +795,7 @@ describe("ipc contract", () => {
       // `inf:cards:file` is (docs/personal-panels.md, "Files a panel shows").
       "inf:plugins:kept-file",
       "inf:plugins:library",
+      "inf:plugins:off-panels",
       "inf:plugins:personal:list",
       "inf:plugins:personal:mounts",
       "inf:plugins:remove",
@@ -825,6 +833,8 @@ describe("ipc contract", () => {
       "inf:retention:kept-files:set",
       "inf:retention:purge",
       "inf:retention:scope",
+      "inf:runbooks:files",
+      "inf:runbooks:read",
       "inf:screens:shown",
       ...pairedSecretsChannels,
       "inf:settings:appearance:get",
@@ -864,6 +874,7 @@ describe("ipc contract", () => {
       "inf:settings:own-list:join",
       "inf:settings:own-list:remove",
       "inf:settings:own-themes:get",
+      "inf:settings:panels:set",
       "inf:settings:personal-resources:get",
       "inf:settings:personal-resources:set",
       "inf:settings:project-panels:apply",
@@ -914,6 +925,7 @@ describe("ipc contract", () => {
       "inf:task:pin",
       "inf:task:run",
       "inf:task:steer",
+      "inf:task:switch-effort",
       "inf:task:switch-model",
       "inf:task:switch-options",
       "inf:task:tags",

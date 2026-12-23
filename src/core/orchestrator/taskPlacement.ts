@@ -112,6 +112,8 @@ type WaitSubject = {
   runHere: Said;
   /** The project's name, for the GitHub card a wait for its computer's sign-in raises. */
   project: string;
+  /** The project, whose recorded account that card names. */
+  repoId?: string | null;
 };
 
 /** What placement reaches of the supervisor beyond its options. */
@@ -1003,6 +1005,7 @@ export class TaskPlacement {
           here: PLACE_SAID.here,
         }),
         project,
+        repoId: record.repoId,
       };
     }
     return {
@@ -1014,6 +1017,7 @@ export class TaskPlacement {
         here: PLACE_SAID.here,
       }),
       project,
+      repoId: record.repoId,
     };
   }
 
@@ -1022,8 +1026,9 @@ export class TaskPlacement {
     key: string;
     name: string;
     project: string;
+    repoId: string;
   } {
-    return { key: repo.id, name: `${repo.name}'s next task`, project: repo.name };
+    return { key: repo.id, name: `${repo.name}'s next task`, project: repo.name, repoId: repo.id };
   }
 
   /**
@@ -1155,11 +1160,15 @@ export class TaskPlacement {
   deviceForgeSignInNeeded(
     deviceId: string,
     host: string,
-    subject: { key: string; name: string; project: string },
+    subject: { key: string; name: string; project: string; repoId?: string | null },
   ): void {
     const place = this.options.machines?.placeOf(deviceId);
     if (!place) return;
-    const name = computerForgeName(host);
+    // A project that records its account asks that computer for that account, by its login.
+    const repo = subject.repoId ? this.options.repos.get(subject.repoId) : undefined;
+    const user = repo?.host?.name === host ? repo.forgeAccount : undefined;
+    const login = user ? this.options.forgeAccountOf?.(host, user)?.login : undefined;
+    const name = login ? `${computerForgeName(host)} (${login})` : computerForgeName(host);
     // Said once per subject and computer, until that computer signs in.
     const said = `${deviceForgeGateRef(host, deviceId)}\n${subject.key}`;
     if (!this.deviceForgeSaid.has(said)) {

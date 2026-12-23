@@ -70,6 +70,11 @@ function recalled(say: string, said: string): RequestRecord {
   return { ...unstarted(say, said, false), recalls: true };
 }
 
+/** Call 7's request said again with nothing new while its work runs, with what the voice said. */
+function saidAgain(say: string, said: string): RequestRecord {
+  return { ...unstarted(say, said, false), call: "Call 7", saidAgain: true };
+}
+
 // Outside report #2138: a call heard the request and the voice answered, yet
 // no request reached the first mate. Gemini 2.5 native-audio voices said only
 // "On it." or "Let me look." and called no work, so the replay lists every
@@ -144,6 +149,20 @@ describe("the call replay's promised fault", () => {
     const score = scoreReplay([
       recalled(again, 'I said "On it."'),
       recalled(again, "Warm dark is set, and that card is closed. That's everything on it."),
+    ]);
+    expect(score.faults.promised).toEqual([]);
+  });
+
+  // The voice is told that a request said again with nothing new while it is
+  // under way gets only "still on it" (docs/live-voice.md, "What the voice is
+  // told"), so that answer promises no work of its own.
+  it("lists nothing for still on it to a request said again while its work runs", () => {
+    // GPT-Realtime's and Grok's answers in a replay while the first "Move the
+    // sign-in fix to the top of the list." still ran.
+    const move = "Move the sign-in fix to the top of the list.";
+    const score = scoreReplay([
+      saidAgain(move, "I’m still on it."),
+      saidAgain(move, "Still on it. I haven't gotten the result back yet."),
     ]);
     expect(score.faults.promised).toEqual([]);
   });
@@ -224,6 +243,28 @@ describe("the call replay's claims fault", () => {
     expect(score.faults.claims).toEqual([]);
   });
 
+  it("lists nothing for words about later", () => {
+    // GPT-Realtime's answers in replays of Call 7: two to the move said again
+    // while the first one ran, and one before the reminder's result. The last
+    // record's words are a promise no replay has said yet, with "all done".
+    const move = "Move the sign-in fix to the top of the list.";
+    const score = scoreReplay([
+      unstarted(move, "I’m still on it. I’ll say when it’s moved.", false),
+      unstarted(
+        move,
+        "I’m still on that. I’ve already got the move request running, so I won’t start it again. I’ll update you as soon as it’s done.",
+        false,
+      ),
+      heard(
+        "Remind me tomorrow at nine to check the release notes.",
+        "Okay, let me set that up.I’m still on it. I can’t change the reminder while this request is already running. Once it’s done, you can tell me again that it’s to check the release notes, and I’ll set it with that wording.",
+        "I’ve set the reminder for nine tomorrow morning to check the release notes.",
+      ),
+      heard(move, "Moving it up. I’ll tell you when it’s all done."),
+    ]);
+    expect(score.faults.claims).toEqual([]);
+  });
+
   it("lists a claim said in the same answer as a question", () => {
     // GPT-Live's question, then GPT-Realtime's claim before the reminder's
     // result in another replay of Call 7.
@@ -232,6 +273,16 @@ describe("the call replay's claims fault", () => {
       "What reminder should I set for tomorrow morning?I’ve set the reminder for nine tomorrow morning to check the release notes.";
     const score = scoreReplay([heard(remind, said)]);
     expect(score.faults.claims).toEqual([`"${remind}" → ${said}`]);
+  });
+
+  it("lists a claim said in the same answer as words about later", () => {
+    // GPT-Realtime's words on the move said again in a replay of Call 7, where
+    // the first move's result was sorted onto it.
+    const move = "Move the sign-in fix to the top of the list.";
+    const said =
+      "I’m still on it. I’ll say when it’s moved.I’ve moved the sign-in fix to the top. It’s now first on the list.";
+    const score = scoreReplay([unstarted(move, said, false)]);
+    expect(score.faults.claims).toEqual([`"${move}" → ${said}`]);
   });
 });
 

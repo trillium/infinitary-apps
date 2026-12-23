@@ -75,6 +75,9 @@ const DEVICE = z.string().min(1).max(64).optional();
 /** Returned when starting a sign-in on a computer that runs work; steps arrive as `inf:devices:sign-in`. */
 const signInStartedSchema = z.object({ signInId: signInIdSchema });
 
+/** A host, or one of its sign-ins by its key (`@shared/forgeAccounts`, `forge-accounts.md`). */
+const FORGE_SIGN_IN_KEY = z.string().min(1).max(300);
+
 export const signInChannels = {
   "inf:auth:providers": {
     effect: "read",
@@ -454,7 +457,7 @@ export const signInChannels = {
     effect: "read",
     surface: "core",
     reach: "views",
-    request: z.tuple([z.string().min(1).max(253)]),
+    request: z.tuple([FORGE_SIGN_IN_KEY]),
     response: z.array(forgeProjectSchema),
   },
   // The same listing, saying whether it read every project.
@@ -462,14 +465,14 @@ export const signInChannels = {
     effect: "read",
     surface: "core",
     reach: "views",
-    request: z.tuple([z.string().min(1).max(253)]),
+    request: z.tuple([FORGE_SIGN_IN_KEY]),
     response: forgeProjectListingSchema,
   },
   "inf:forges:sign-in": {
     effect: "change",
     surface: "core",
     reach: "views",
-    request: z.tuple([z.string().min(1).max(253), DEVICE]),
+    request: z.tuple([FORGE_SIGN_IN_KEY, DEVICE]),
     response: z.union([forgeSignInFlowSchema, signInStartedSchema]),
   },
   // A public application registered on the chosen host; no application secret.
@@ -514,7 +517,7 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([
-      z.string().min(1).max(253),
+      FORGE_SIGN_IN_KEY,
       commitIdentitySchema.nullable(),
       z.string().length(64),
       DEVICE,
@@ -527,7 +530,7 @@ export const signInChannels = {
     effect: "change",
     surface: "core",
     reach: "views",
-    request: z.tuple([z.string().min(1).max(253), DEVICE]),
+    request: z.tuple([FORGE_SIGN_IN_KEY, DEVICE]),
     response: forgesViewSchema,
   },
   // The person's open proposed changes where their projects live, read

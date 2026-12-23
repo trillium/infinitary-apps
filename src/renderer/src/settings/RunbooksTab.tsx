@@ -22,6 +22,7 @@ import {
   PolicySourcesLine,
   useManagedPolicy,
 } from "./policyLock";
+import { RunbookFiles } from "./RunbookFiles";
 import { RunbookViewer } from "./RunbookViewer";
 import {
   ROW_GAP,
@@ -38,6 +39,10 @@ export function RunbooksTab() {
   const thisMac = useShellStore((s) => s.thisMac);
   const policy = useManagedPolicy();
   const remote = isView(thisMac);
+  const canOpen = !remote || thisMac.homeSettings;
+  // On a computer that controls the first mate, Open folder lists the personal
+  // folder's files in its row; every runbook's own files open in RunbookViewer.
+  const [expanded, setExpanded] = useState(false);
   const folderKeys = useCommandKeys("runbooks.open-folder");
   const [opening, setOpening] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -69,6 +74,10 @@ export function RunbooksTab() {
   // serves, so the list is read again whenever the policy changes.
   useEffect(() => window.infinitary.policy.onChange(() => void saved.refresh()), [saved.refresh]);
   const open = async (id?: string) => {
+    if (remote) {
+      setExpanded(!expanded);
+      return;
+    }
     setOpening(id ?? "personal");
     setError(null);
     try {
@@ -307,14 +316,19 @@ export function RunbooksTab() {
         <div style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>
           <SettingRow
             id="runbooks-folder"
+            below={
+              remote && expanded ? <RunbookFiles id={undefined} computer={thisMac.name} /> : null
+            }
             title={m.settingsRunbooksFolder()}
             description={
               remote
-                ? m.settingsRunbooksFolderRemote({ computer: thisMac.name })
+                ? canOpen
+                  ? m.settingsRunbooksFilesOn({ computer: thisMac.name })
+                  : m.settingsRunbooksFolderRemote({ computer: thisMac.name })
                 : m.settingsRunbooksFolderHere()
             }
             control={
-              remote ? null : (
+              !canOpen ? null : (
                 <Button
                   data-runbooks-open-folder
                   variant="secondary"
@@ -322,9 +336,10 @@ export function RunbooksTab() {
                   {...folderKeys}
                   pending={opening === "personal"}
                   disabled={opening !== null}
+                  aria-expanded={remote ? expanded : undefined}
                   onClick={() => void open()}
                 >
-                  {m.settingsRunbooksOpenFolder()}
+                  {expanded ? m.settingsRunbooksFilesClose() : m.settingsRunbooksOpenFolder()}
                 </Button>
               )
             }

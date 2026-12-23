@@ -124,6 +124,7 @@ import { WindowScreens } from "./windowScreens";
 /** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
 const HOME_RESET = contractChange("home-reset");
 const WORDS_ACT_SWITCH = contractChange("words-act-switch");
+const HOME_SETTINGS = contractChange("home-settings");
 /** The first mate takes a whole set of pictures in one message (docs/composer.md, "Paste and limits"). */
 const PICTURE_SETS = contractChange("message-picture-sets");
 /** The first mate takes any attached file up to 25 MB together in one message (docs/composer.md, "Files"). */
@@ -138,6 +139,7 @@ const PAIRED_PROJECT_EDITS = contractChange("paired-project-edits");
 const CUSTOM_ALLOWANCE_READER = contractChange("custom-allowance-reader");
 /** A home that carries a work computer's sign-in with another account there (`computer-sign-in-another.md`). */
 const COMPUTER_SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
+const MOVE_FROM_A_VIEW = contractChange("move-from-a-view");
 /** Settings -> Secrets from a view (`secrets-from-a-view.md`). */
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
 /** The Cursorless hats row a window reads and saves (`hats-settings.md`). */
@@ -217,6 +219,8 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:card-link-input",
   "inf:devices",
   "inf:devices:addresses",
+  "inf:home-move:progress",
+  "inf:standby:views",
   "inf:devices:tailscale",
   // The first mate's computer's administrator policy, for Settings' rows Set by your organization.
   "inf:policy",
@@ -724,12 +728,10 @@ export class ViewBackend {
             (asked, args) =>
               isLocalTailscaleWindowChannel(asked)
                 ? answerLocalTailscale(options.localTailscale, asked, args)
-                : asked === "inf:devices:reach"
-                  ? answerReachAsk(
-                      args,
-                      options.reachDial ?? pinnedReach,
-                      options.dialTailscale ? pinnedReachThrough(options.dialTailscale) : null,
-                      options.remoteAccessSignal,
+                : asked === "inf:devices:confirm-move"
+                  ? this.approver.confirmMove(
+                      parseInvokeRequest(asked, args)[0],
+                      options.record.grant.deviceId,
                     )
                   : isPageAsk(asked)
                     ? options.windowRuns
@@ -737,9 +739,20 @@ export class ViewBackend {
                       : Promise.reject(new Error(WINDOW_RUN_WORDS.noPage))
                     : asked === "inf:window:picture"
                       ? this.screens.picture(args)
-                      : WINDOW_ONLY_CHANNELS.has(asked)
-                        ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
-                        : this.dispatch(asked as CoreInvokeChannel, [...args]),
+                      : asked === "inf:devices:reach"
+                        ? answerReachAsk(
+                            args,
+                            options.reachDial ?? pinnedReach,
+                            options.dialTailscale
+                              ? pinnedReachThrough(options.dialTailscale)
+                              : null,
+                            options.remoteAccessSignal,
+                          )
+                        : WINDOW_ONLY_CHANNELS.has(asked)
+                          ? Promise.resolve(
+                              answerKeyReminders(options.keyReminders?.(), asked, args),
+                            )
+                          : this.dispatch(asked as CoreInvokeChannel, [...args]),
             (id, answer) => this.link.invoke("inf:view:answer", [id, answer]),
           );
         // A streamed reply piece or a tool's start or end, outside the numbering.
@@ -901,8 +914,10 @@ export class ViewBackend {
       ...(homeAnswersUpdate(state.homeVersion, state.homeChanges, HOME_UPDATE_CHECKS)
         ? { homeUpdateChecks: true as const }
         : {}),
+      ...(listsChange(state.homeChanges, MOVE_FROM_A_VIEW) ? { moveFromView: true as const } : {}),
       ...(listsChange(state.homeChanges, HOME_RESET) ? { homeResets: true as const } : {}),
       ...(listsChange(state.homeChanges, WORDS_ACT_SWITCH) ? { wordsActs: true as const } : {}),
+      ...(listsChange(state.homeChanges, HOME_SETTINGS) ? { homeSettings: true as const } : {}),
       ...(listsChange(state.homeChanges, PICTURE_SETS) ? { pictureSets: true as const } : {}),
       ...(listsChange(state.homeChanges, ANY_FILES) ? { anyFiles: true as const } : {}),
       ...(listsChange(state.homeChanges, PANEL_SETTINGS) ? { panelSettings: true as const } : {}),
@@ -1190,7 +1205,11 @@ export class ViewBackend {
             >,
         );
         const ask = () => this.link.invoke(sent.channel, sent.args);
-        answer = channel === "inf:call:start" ? await this.calls.start(ask, viewer) : await ask();
+        if (channel === "inf:home-move:start" && listsChange(homeChanges, MOVE_FROM_A_VIEW)) {
+          const [destination] = parseInvokeRequest("inf:home-move:start", args);
+          answer = await this.approver.startingMove(destination, ask);
+        } else
+          answer = channel === "inf:call:start" ? await this.calls.start(ask, viewer) : await ask();
       }
       if (
         (signedRemovals || pairedCopy || setUp) &&

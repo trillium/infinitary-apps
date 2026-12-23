@@ -390,7 +390,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
     // The approved plan's templates (INF-9709, part command-templates): a shape past it is help's.
     TEMPLATE_SHAPE_MAX: record(
-      "a longer shape shows as <json|@file> in the call template; <command> <verb> --help gives it whole",
+      "a longer shape shows as <json|@file> in the call template, or only the fields its verb names with ...; <command> <verb> --help gives it whole",
     ),
   },
   "src/core/axi/cli.ts": {
@@ -574,6 +574,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/freeze/memoryRecorder.ts": {
     MEMORY_RECORD_MAX_LINES: physical(
       "the oldest readings drop so the file on disk stays small; the newest week is kept",
+    ),
+  },
+  // GitHub's rate-limit page asks a caller it refused without naming a time to wait at least a minute.
+  "src/core/forge/forge.ts": {
+    HOST_WAIT_FLOOR_MS: outside(
+      "a refused timed read waits a minute or the time the host named, then reads again by itself; nothing to do",
     ),
   },
   "src/core/forge/api.ts": {
@@ -980,6 +986,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FOLLOWED_MAX: physical("the least recently read file is let go and read again from the start"),
   },
   "src/core/tasks/crewTranscript.ts": {
+    CAPTAIN_SENT_MAX: physical("the least recently read task's captain's words are let go and read again from its transcript at its next read"),
     FOLLOWED_MAX: physical("the least recently read is let go and rebuilt at its next read"),
     LIVE_TEXT_MAX: physical("keeps the newest text; the session has it all after the next call"),
   },
@@ -1534,6 +1541,11 @@ export const BASELINE: Record<string, Record<string, string>> = {
   // kernel holds task programs rather than stopping them all (#480's "stop one only if holding fails").
   "src/core/crewGroups.ts": {
     APP_RESERVE_MAX_SHARE: "an app past half of memory still leaves the crew half; if memory then runs out, the kernel stops a task program first, at its higher score",
+  },
+  // GitHub asks for growing waits while it keeps refusing but names no longest one; an hour is the
+  // hourly allowance's window, chosen so a host that answers again is read within the hour.
+  "src/core/forge/forge.ts": {
+    HOST_WAIT_CAP_MS: "a host still refusing is read again once an hour until it answers; nothing to do",
   },
   "src/core/forge/projects.ts": {
     MAX_LISTED: "first 8 shown, hidden matches uncounted; a fuller name narrows it",

@@ -138,6 +138,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "The captain's own line in a task's Crewmate tab; conversation, not an app setting",
   ],
+  "inf:task:switch-effort": [
+    "consent",
+    "The captain's own Change now or Keep on a task record; the first mate names an effort with update_task",
+  ],
   "inf:auth:prompt-reply": ["credential", "Sign-in interaction"],
   "inf:accounts:custom:connect": ["credential", "Sign-in preparation"],
   "inf:accounts:custom:prepare": ["credential", "Sign-in preparation"],
@@ -627,6 +631,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "window",
     `Which first mate the window on this ${COMPUTER.one} shows; the first mate's tools do not reach that window`,
   ],
+  "inf:devices:confirm-move": [
+    "credential",
+    "The approving computer signs for one move of Secrets only after its own fresh confirmation",
+  ],
   "inf:devices:reach-at": [
     "window",
     `The window of a ${COMPUTER.one} out of reach of its first mate dials another address from there; the first mate's tools do not reach that window`,
@@ -805,6 +813,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "inf:composer:lent": [
     "window",
     "The window lending its unsent message to the card overlay as it opens",
+  ],
+  "inf:composer:keep": [
+    "window",
+    "The window giving back the card overlay's words it could not take because words were typed in its box as they came",
   ],
   "inf:overlay:wide": [
     "window",

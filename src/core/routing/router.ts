@@ -3,6 +3,7 @@ import {
   findNamedOffering,
   namesOffering,
   offeringKey,
+  type ReasoningChoice,
   type Slot,
   slotSchema,
 } from "@shared/modelSlots";
@@ -355,6 +356,11 @@ export class Router {
 
   reasoningChoice(ref: PiModelRef, slot: Slot) {
     return this.options.slots?.reasoningChoice(ref, slot);
+  }
+
+  /** The reasoning a session on `ref` asked for `requested` opens at (`ModelSlots.servedReasoning`). */
+  servedReasoning(ref: PiModelRef, requested: ReasoningChoice, quick: boolean) {
+    return this.options.slots?.servedReasoning(ref, requested, quick);
   }
 
   /**

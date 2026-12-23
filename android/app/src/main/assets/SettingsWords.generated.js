@@ -26164,6 +26164,8 @@ ${events}` : prompt;
        * change), so Settings → General offers that row (docs/reset.md).
        */
       homeResets: literal(true).optional(),
+      /** Login, panel recovery and runbook files on the first mate's computer. */
+      homeSettings: literal(true).optional(),
       /**
        * The first mate's computer holds the switch Your words act like your
        * clicks (`inf:settings:words-act:*`, the `words-act-switch` contract
@@ -26281,6 +26283,8 @@ ${events}` : prompt;
        * waits for an update there (docs/view.md, "A first mate on an older version").
        */
       devicesNeedUpdateThere: literal(true).optional(),
+      /** The home lists `move-from-a-view`: this window can offer the move, copy and keep-one controls. */
+      moveFromView: literal(true).optional(),
       /**
        * This computer dials the first mate at addresses it keeps, rather than
        * only through that computer's own SSH, so while it is out of reach
@@ -27108,7 +27112,11 @@ ${events}` : prompt;
      * (`leftBehindSchema`), so the computer's list says when it is cleared.
      */
     keptInFile: literal(true).optional(),
-    /** The keeps a merged or answered close left running, which the home records (`KeptJobs`). */
+    /**
+     * The keeps a close left running, which the home records (`KeptJobs`):
+     * a merged or answered close's, or a still-open task's, as after a move
+     * off that computer.
+     */
     kept: array(taskKeepSchema.omit({ cwd: true, at: true })).optional(),
     /** How each keep's remove went at a discard, cancel or failure close, after the stops. */
     removed: array(stopOutcomeSchema).optional(),
@@ -27122,7 +27130,8 @@ ${events}` : prompt;
       startedAt: number().int().nonnegative().optional(),
       /**
        * What the close does with the task's keeps (`kept-jobs.md`): a merged or
-       * answered close keeps them running, any other runs their removes.
+       * answered close, or one of a task still open, as after a move off that
+       * computer, keeps them running; any other runs their removes.
        * Absent, as from a home without the change, they are removed.
        */
       keeps: _enum(["keep", "remove"]).optional()
@@ -27715,6 +27724,14 @@ ${events}` : prompt;
   const forgeSignInViewSchema = object({
     /** The host name the sign-in is for, lower case ("github.com"). */
     host: string().min(1).max(253),
+    /**
+     * The sign-in's own key (`@shared/forgeAccounts`): the host's name for
+     * its first account, `<host>+<id>` for each further one. Absent from a
+     * home that keeps one sign-in per host.
+     */
+    key: string().min(1).max(300).optional(),
+    /** The host's permanent number for the account, which a renamed login keeps; absent where it named none. */
+    user: string().min(1).max(100).optional(),
     /** The person's word for the host ("GitHub", a GitHub Enterprise host's address). */
     name: string().min(1).max(64),
     /** Who the host says the person is; null until it has answered once. */
@@ -27772,7 +27789,9 @@ ${events}` : prompt;
     cloneUrl: string(),
     url: string().nullable(),
     updatedAt: string().nullable(),
-    private: boolean()
+    private: boolean(),
+    /** Whether the sign-in that read it can push there, where the host says; Add project picks an account by it. */
+    canPush: boolean().optional()
   });
   object({
     projects: array(forgeProjectSchema),
@@ -27821,6 +27840,9 @@ ${events}` : prompt;
     }).strict()
   ]);
   const FORGE_HOST_NAME = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$/;
+  function isForgeHostName(host) {
+    return FORGE_HOST_NAME.test(host);
+  }
   const forgeChangeRowSchema = object({
     host: string().min(1).max(253),
     /** `owner/name`; a GitLab project's whole path, `group/subgroup/name`. */
@@ -27841,6 +27863,12 @@ ${events}` : prompt;
     reachable: boolean(),
     changes: array(forgeChangeRowSchema)
   }).strict();
+  const FURTHER_KEY = /^([^+@]+)\+([a-z0-9]{8,32})$/;
+  function isForgeSignInKey(key) {
+    if (isForgeHostName(key)) return true;
+    const further = FURTHER_KEY.exec(key);
+    return further !== null && isForgeHostName(further[1]);
+  }
   const savedResetResultSchema = object({
     outcome: _enum(["used", "nothing-to-reset", "none-left"]),
     left: number().int().nonnegative().optional()
@@ -27853,10 +27881,18 @@ ${events}` : prompt;
   const SIGN_IN_ANSWER_MAX_CHARS = 16384;
   const okSchema = object({ ok: literal(true) });
   const forgeHostSchema = string().min(1).max(253).regex(FORGE_HOST_NAME);
+  const forgeSignInTargetSchema = string().min(1).max(300).refine(isForgeSignInKey, "not a code-host sign-in");
   const computerForgesSchema = object({
     signIns: array(
       object({
         host: forgeHostSchema,
+        /**
+         * The sign-in's key there (`@shared/forgeAccounts`, `forge-accounts`):
+         * its host for the first account, absent from a computer before it.
+         */
+        key: string().min(1).max(300).optional(),
+        /** The host's permanent number for the account, which a project records. */
+        user: string().max(100).optional(),
         /** The person's word for the host ("GitHub"). */
         name: string().min(1).max(64),
         /** Who the host says it is signed in as; null until it has answered once. */
@@ -28083,7 +28119,7 @@ ${events}` : prompt;
      * `inf:sign-ins:cancel` stops it.
      */
     "inf:sign-ins:forge": {
-      request: tuple([object({ signInId: signInIdSchema, host: forgeHostSchema })])
+      request: tuple([object({ signInId: signInIdSchema, host: forgeSignInTargetSchema })])
     },
     /**
      * Signs that computer in to a GitHub host through its own GitHub CLI's
@@ -28115,11 +28151,15 @@ ${events}` : prompt;
       request: tuple([forgeBrowserSignInSchema.extend({ signInId: signInIdSchema })])
     },
     "inf:sign-ins:commit-identity": {
-      request: tuple([forgeHostSchema, commitIdentitySchema.nullable(), string().length(64)])
+      request: tuple([
+        forgeSignInTargetSchema,
+        commitIdentitySchema.nullable(),
+        string().length(64)
+      ])
     },
     /** Signs that computer out where a project lives: its sign-in there is deleted. */
     "inf:sign-ins:forge-out": {
-      request: tuple([object({ host: forgeHostSchema })])
+      request: tuple([object({ host: forgeSignInTargetSchema })])
     },
     /**
      * A custom API connection typed at the home and kept on this computer,
@@ -28704,7 +28744,15 @@ ${events}` : prompt;
       origin: string().trim().min(1),
       name: string().optional(),
       key: projectKeyChoiceSchema.optional(),
-      project: projectJoinSchema.optional()
+      project: projectJoinSchema.optional(),
+      /**
+       * The host's number for the account it uses there, picked in Add
+       * project when the host holds several (`forge-accounts`); absent, the
+       * app picks the one that can open it.
+       */
+      forgeAccount: string().min(1).max(100).optional(),
+      /** The account the person chose under Account, used only when several could serve the project. */
+      accountChoice: string().min(1).max(100).optional()
     }),
     strictObject({
       kind: literal("init"),
@@ -28717,7 +28765,9 @@ ${events}` : prompt;
       path: string().trim().min(1),
       name: string().optional(),
       key: projectKeyChoiceSchema.optional(),
-      project: projectJoinSchema.optional()
+      project: projectJoinSchema.optional(),
+      /** The account the person chose under Account, used only when several could serve the project. */
+      accountChoice: string().min(1).max(100).optional()
     })
   ]);
   const repoKindSchema = _enum(["project", "personal"]);
@@ -28797,10 +28847,19 @@ ${events}` : prompt;
      * is brought up to date with, and is offered onto. Null clears it, and
      * an empty setting keeps the host's default branch.
      */
-    workingBranch: workingBranchSchema.nullable().optional()
+    workingBranch: workingBranchSchema.nullable().optional(),
+    /**
+     * The project page's Account, shown once its host holds two accounts
+     * (docs/forge.md, "Several accounts on one host"): the host's permanent
+     * number for the account the project uses there. Null takes it back to
+     * the host's only account, or its first. Sent with an address on another
+     * host, it is the person's Account choice instead: the Add project rule
+     * picks the account, and this decides only when that rule leaves several.
+     */
+    forgeAccount: string().min(1).max(100).nullable().optional()
   }).strict().refine((patch) => Object.values(patch).some((value) => value !== void 0), {
     // i18n-exempt: a tool answer served to the first mate
-    message: "pass delivery, autonomy, decisionCards, rigor, costLimit, scope, name, path, origin, requireChecks, batchGap, contributorDisclosure, reviewGate, workingBranch, or several"
+    message: "pass delivery, autonomy, decisionCards, rigor, costLimit, scope, name, path, origin, requireChecks, batchGap, contributorDisclosure, reviewGate, workingBranch, forgeAccount, or several"
   });
   const noChecksRecordSchema = object({
     at: number(),
@@ -28834,6 +28893,12 @@ ${events}` : prompt;
     origin: string().nullable(),
     /** Where the project lives, read from `origin`; null = kept on this Mac. */
     host: repoHostSchema,
+    /**
+     * The host's permanent number for the code-host account the project
+     * uses for everything there (docs/forge.md, "Several accounts on one
+     * host"); absent while its host held one account, which it uses.
+     */
+    forgeAccount: string().min(1).max(100).optional(),
     contribution: contributionRouteSchema.optional(),
     /** A successful host inspection, including a direct route with no fork requirement. */
     contributionChecked: boolean().optional(),
@@ -30883,7 +30948,9 @@ ${events}` : prompt;
       readerAge
     ].filter(Boolean).join(" · ") : account.access ? [CLAUDE_ACCESS_LABEL[account.access], readerAge].filter(Boolean).join(" · ") : [
       plan ?? kindCopy(account.kind),
-      identity,
+      // The row's name already says an identity it equals, such as a Claude
+      // account named by its email; a renamed account still shows it here.
+      identity === account.label ? void 0 : identity,
       // A row signed out names no login; its state says what to do instead.
       account.claudeLogin && account.connected ? CLAUDE_LOGIN_WORDS[account.claudeLogin]() : void 0,
       account.antigravityLogin && account.connected ? ANTIGRAVITY_LOGIN_WORDS[account.antigravityLogin]() : void 0,

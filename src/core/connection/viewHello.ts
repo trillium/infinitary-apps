@@ -35,6 +35,8 @@ import {
   DEVICE_SAVED_NAMES,
   EVERY_BUTTON_CHANGE,
   EVERY_BUTTON_UNREAD,
+  FORGE_ACCOUNTS,
+  FORGE_ACCOUNTS_UNREAD,
   FORGE_COMMIT_IDENTITY,
   GOOGLE_ACCOUNTS,
   GOOGLE_ACCOUNTS_UNREAD,
@@ -138,6 +140,7 @@ export function unnumberedFor(hello: ViewHello, name: FoldedInto16): Unnumbered 
 export function unreadLook(hello: ViewHello): string[] {
   return [
     ...(listsChange(hello.changes, FORGE_COMMIT_IDENTITY) ? [] : ["commitIdentity"]),
+    ...(listsChange(hello.changes, FORGE_ACCOUNTS) ? [] : [FORGE_ACCOUNTS_UNREAD]),
     ...(viewHas(hello, "language-choice") ? [] : ["language"]),
     ...(viewHas(hello, "font-choice") ? [] : ["fonts"]),
     ...(listsChange(hello.changes, AMBIENT_MUSIC) ? [] : ["ambientMusic", "ambientVolume"]),

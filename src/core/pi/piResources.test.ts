@@ -844,9 +844,10 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // INF-14374's approved plan (part served-names) names a computer by its own name on cards, replies and reports.
   // INF-11791's approved plan (enforce: guidance) shows each option in the open, keeping <select> for a long list of like names.
   // INF-11793's approved plan (part block-copy) puts text the captain takes out whole in one block marked data-inf-copy.
+  // INF-16337 finding 1 (the captain's start: an instruction tweak only) also puts words to copy from a step or a reply in such a block.
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   expect(hash(CARD_AUTHORING)).toBe(
-    "9f36e5033d0607410456c1f894cc9179f2f8d1d66630332758297468f6b32e19",
+    "ae6db922ca1d1578c58a395c04020a12e21647d1e84c593e37ab778ed1f573e5",
   );
   // INF-416 piece H drops HANDOFF's restatement of reading the saved plan by key; the core still says it.
   // INF-976 widens the first mate's check before a start to filing, read off the built-on work.

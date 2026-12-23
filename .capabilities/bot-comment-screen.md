@@ -1,7 +1,7 @@
 # Screen bot comments with the decision model
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `cf342863b`
 - Upstream change: none
 - Present in the tree: `src/core/decisions/botCommentScreen.ts` `src/core/decisions/botCommentScreen.test.ts` `src/core/orchestrator/pullComments.ts` `src/core/forge/providers/github/comments.ts` `release-notes/changes/bot-comment-screen.json`
 

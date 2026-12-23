@@ -19,46 +19,61 @@ const files = [
   "tests/e2e/window-size.spec.ts",
 ];
 const held = { ...process.env, INFINITARY_LOAD_HOLD: "135eb6fe-44c5-4911-9423-4e5d417f9968" };
-const groupOf = (pid: number) => execFileSync("ps", ["-o", "pgid=", "-p", String(pid)], { encoding: "utf8" }).trim();
+const groupOf = (pid: number) =>
+  execFileSync("ps", ["-o", "pgid=", "-p", String(pid)], { encoding: "utf8" }).trim();
 
 function run([program, args]: [string, string[]], cwd = PROJECT_ROOT) {
   return spawnSync(program, args, { cwd, env: held, encoding: "utf8" });
 }
 
-describe.skipIf(process.platform === "win32")("a command a held gate runs through pnpm, under a load hold", () => {
-  it("runs in the caller's process group, with the project's node_modules/.bin first on its PATH", () => {
-    const report = `const { execFileSync } = require("node:child_process");
+describe.skipIf(process.platform === "win32")(
+  "a command a held gate runs through pnpm, under a load hold",
+  () => {
+    it("runs in the caller's process group, with the project's node_modules/.bin first on its PATH", () => {
+      const report = `const { execFileSync } = require("node:child_process");
 const group = execFileSync("ps", ["-o", "pgid=", "-p", String(process.pid)], { encoding: "utf8" }).trim();
 console.log(JSON.stringify({ group, path: process.env.PATH.split(":")[0] }));`;
-    const started = run(heldPnpm(["exec", "node", "-e", report], held));
-    expect(started.status, started.stderr).toBe(0);
-    expect(JSON.parse(started.stdout)).toEqual({
-      group: groupOf(process.pid),
-      path: join(PROJECT_ROOT, "node_modules/.bin"),
+      const started = run(heldPnpm(["exec", "node", "-e", report], held));
+      expect(started.status, started.stderr).toBe(0);
+      expect(JSON.parse(started.stdout)).toEqual({
+        group: groupOf(process.pid),
+        path: join(PROJECT_ROOT, "node_modules/.bin"),
+      });
     });
-  });
 
-  it("starts the project's own command with the arguments that followed exec", () => {
-    const version = (JSON.parse(readFileSync(join(PROJECT_ROOT, "node_modules/vitest/package.json"), "utf8")) as { version: string }).version;
-    const started = run(heldPnpm(["exec", "vitest", "--version"], held), tmpdir());
-    expect(started.status, started.stderr).toBe(0);
-    expect(started.stdout).toContain(`vitest/${version}`);
-    for (const args of [
-      journeyArguments(files, ["--grep", "@mac-only", "--workers", "2"]),
-      repetitionArgs(["tests/held-pnpm.test.ts"], undefined, "2") ?? [],
-      biomeStep(files)?.args ?? [],
-    ])
-      expect(heldPnpm(args, held)).toEqual(["/bin/sh", ["-c", expect.any(String), PROJECT_ROOT, ...args.slice(1)]]);
-  });
+    it("starts the project's own command with the arguments that followed exec", () => {
+      const version = (
+        JSON.parse(
+          readFileSync(join(PROJECT_ROOT, "node_modules/vitest/package.json"), "utf8"),
+        ) as { version: string }
+      ).version;
+      const started = run(heldPnpm(["exec", "vitest", "--version"], held), tmpdir());
+      expect(started.status, started.stderr).toBe(0);
+      expect(started.stdout).toContain(`vitest/${version}`);
+      for (const args of [
+        journeyArguments(files, ["--grep", "@mac-only", "--workers", "2"]),
+        repetitionArgs(["tests/held-pnpm.test.ts"], undefined, "2") ?? [],
+        biomeStep(files)?.args ?? [],
+      ])
+        expect(heldPnpm(args, held)).toEqual([
+          "/bin/sh",
+          ["-c", expect.any(String), PROJECT_ROOT, ...args.slice(1)],
+        ]);
+    });
 
-  // The route's `pnpm build` runs package.json's prebuild steps, then the build; a failed prebuild step stops it.
-  it("runs a script's pre script first, from the project's root, and stops at the first that fails", () => {
-    const scripts = { prebuild: "echo prebuild in $PWD", build: "echo build; exit 3", postbuild: "echo postbuild" };
-    const started = run(heldPnpm(["build"], held, scripts), tmpdir());
-    expect(started.stdout).toBe(`prebuild in ${PROJECT_ROOT}\nbuild\n`);
-    expect(started.status).toBe(3);
-  });
-});
+    // The route's `pnpm build` runs package.json's prebuild steps, then the build; a failed prebuild step stops it.
+    it("runs a script's pre script first, from the project's root, and stops at the first that fails", () => {
+      const scripts = {
+        prebuild: "echo prebuild in $PWD",
+        build: "echo build; exit 3",
+        postbuild: "echo postbuild",
+      };
+      const started = run(heldPnpm(["build"], held, scripts), tmpdir());
+      expect(started.stdout).toBe(`prebuild in ${PROJECT_ROOT}\nbuild\n`);
+      expect(started.status).toBe(3);
+    });
+  },
+);
 
 it("with no hold, as in CI, still goes through pnpm", () => {
   expect(heldPnpm(journeyArguments(files), {})).toEqual([

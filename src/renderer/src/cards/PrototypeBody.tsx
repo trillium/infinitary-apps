@@ -42,6 +42,7 @@ import {
 import { themeFrameStyle } from "../app/colorTheme";
 import { available } from "../app/focusRecovery";
 import { fontFrameStyle, useFontsDrawn } from "../app/fonts";
+import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import type { ViewerLog } from "../design/cards/LogReader";
 import type { ViewerDemo } from "../design/cards/PictureViewer";
@@ -463,8 +464,12 @@ export function HtmlCardBody({ inset: chrome, lead, trail, ...saved }: BodyProps
       : body;
   const whole = chromed(given);
   const wholeMarks = whole.marks?.join(",") ?? "";
+  const chart = useShellStore((s) => s.tradeoffChart);
   // biome-ignore lint/correctness/useExhaustiveDependencies: wholeMarks stands for marks, a new array on every push
-  const vehicle = useMemo(() => cardBodyVehicle(whole.body, whole.marks), [whole.body, wholeMarks]);
+  const vehicle = useMemo(
+    () => cardBodyVehicle(whole.body, whole.marks, chart),
+    [whole.body, wholeMarks, chart],
+  );
   // A body too large for its mount opens with its words, under one line
   // saying its drawings are off (INF-3887); nothing to retry.
   const props = vehicle === "words" ? chromed(leadBody(given, drawingsOffLine())) : whole;
@@ -1041,6 +1046,7 @@ function SrcdocCardBody(props: SrcdocProps) {
   const marksKey = props.marks?.join(",") ?? "";
   // A change of font builds the document again in the new fonts (docs/fonts.md).
   const fontsDrawn = useFontsDrawn();
+  const chart = useShellStore((s) => s.tradeoffChart);
   // biome-ignore lint/correctness/useExhaustiveDependencies: marksKey stands for marks, a new array on every push; fontsDrawn moves with fontFrameStyle
   const srcdoc = useMemo(
     // The color theme rides the bridge after birth, so it builds nothing again.
@@ -1051,8 +1057,9 @@ function SrcdocCardBody(props: SrcdocProps) {
         props.marks,
         `${fontFrameStyle()}\n${themeFrameStyle(theme)}`,
         shared,
+        chart,
       ),
-    [body, theme, marksKey, fontsDrawn, shared],
+    [body, theme, marksKey, fontsDrawn, shared, chart],
   );
 
   // A new frame keeps its first document until that document has loaded. A
@@ -1066,8 +1073,8 @@ function SrcdocCardBody(props: SrcdocProps) {
   const shown = loaded && !props.inPlace ? srcdoc : firstDocument;
   // biome-ignore lint/correctness/useExhaustiveDependencies: marksKey stands for marks, a new array on every push
   const markup = useMemo(
-    () => (props.inPlace ? cardBodyMarkup(body, props.marks).html : undefined),
-    [props.inPlace, body, marksKey],
+    () => (props.inPlace ? cardBodyMarkup(body, props.marks, chart).html : undefined),
+    [props.inPlace, body, marksKey, chart],
   );
 
   const [fadeDocument] = useState(srcdoc);
@@ -1177,12 +1184,13 @@ function ScriptedCardBody(props: SrcdocProps) {
     setAttempt((n) => n + 1);
   }, [active]);
   const marksKey = props.marks?.join(",") ?? "";
+  const chart = useShellStore((s) => s.tradeoffChart);
   // The bars ride the served markup as they ride srcdoc: an attribute on each
   // new part and a style block after the body, so no script's text changes.
   // biome-ignore lint/correctness/useExhaustiveDependencies: marksKey stands for marks, a new array on every push
   const template = useMemo(
-    () => ({ html: cardBodyMarkup(body, props.marks).html }),
-    [body, marksKey],
+    () => ({ html: cardBodyMarkup(body, props.marks, chart).html }),
+    [body, marksKey, chart],
   );
 
   // One mount per body (and per retry). The theme at mount time seeds the

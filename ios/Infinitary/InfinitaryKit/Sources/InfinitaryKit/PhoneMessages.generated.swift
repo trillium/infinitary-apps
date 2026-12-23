@@ -5407,6 +5407,10 @@ public enum PhoneMessages {
     public static func `settingsAppearanceThemeOwnRemoveNamed`(`name`: String) -> String { PhoneWords.format("settingsAppearanceThemeOwnRemoveNamed", [`name`]) }
     public static func `settingsAppearanceThemeYours`() -> String { PhoneWords.format("settingsAppearanceThemeYours", []) }
     public static func `settingsAppearanceThemeYoursNote`() -> String { PhoneWords.format("settingsAppearanceThemeYoursNote", []) }
+    public static func `settingsAppearanceTradeoffChart`() -> String { PhoneWords.format("settingsAppearanceTradeoffChart", []) }
+    public static func `settingsAppearanceTradeoffChartBars`() -> String { PhoneWords.format("settingsAppearanceTradeoffChartBars", []) }
+    public static func `settingsAppearanceTradeoffChartDescription`() -> String { PhoneWords.format("settingsAppearanceTradeoffChartDescription", []) }
+    public static func `settingsAppearanceTradeoffChartRadar`() -> String { PhoneWords.format("settingsAppearanceTradeoffChartRadar", []) }
     public static func `settingsAppearanceWash`() -> String { PhoneWords.format("settingsAppearanceWash", []) }
     public static func `settingsAppearanceWashDescription`() -> String { PhoneWords.format("settingsAppearanceWashDescription", []) }
     public static func `settingsAppearanceWashValue`(`percent`: String) -> String { PhoneWords.format("settingsAppearanceWashValue", [`percent`]) }
@@ -14702,6 +14706,10 @@ extension PhoneWords {
         "settingsAppearanceThemeOwnRemoveNamed": ["name"],
         "settingsAppearanceThemeYours": [],
         "settingsAppearanceThemeYoursNote": [],
+        "settingsAppearanceTradeoffChart": [],
+        "settingsAppearanceTradeoffChartBars": [],
+        "settingsAppearanceTradeoffChartDescription": [],
+        "settingsAppearanceTradeoffChartRadar": [],
         "settingsAppearanceWash": [],
         "settingsAppearanceWashDescription": [],
         "settingsAppearanceWashValue": ["percent"],

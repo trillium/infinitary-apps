@@ -5188,6 +5188,10 @@
 "settingsAppearanceThemeOwnRemoveNamed" = "Usuń motyw %1$@";
 "settingsAppearanceThemeYours" = "Twoje";
 "settingsAppearanceThemeYoursNote" = "Twoje własne motywy są dostępne na każdym komputerze. Usunięcie motywu zdejmuje go ze wszystkich komputerów, a komputer, który go używał, wraca do motywu Ciemny lub Jasny.";
+"settingsAppearanceTradeoffChart" = "Tradeoff charts";
+"settingsAppearanceTradeoffChartBars" = "Bars";
+"settingsAppearanceTradeoffChartDescription" = "How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.";
+"settingsAppearanceTradeoffChartRadar" = "Radar";
 "settingsAppearanceWash" = "Zabarwienie okna";
 "settingsAppearanceWashDescription" = "Jak mocno kolor motywu pokrywa rozmyte tło. Domyślnie 40%%.";
 "settingsAppearanceWashValue" = "Krycie %1$@%%";

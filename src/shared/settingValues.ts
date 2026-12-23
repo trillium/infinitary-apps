@@ -11,6 +11,7 @@ import {
   type ShellPreferences,
   type UiSize,
 } from "./preferences";
+import { DEFAULT_TRADEOFF_CHART } from "./tradeoffChartStyle";
 
 /**
  * The narrow value of a setting line, read from its `current` answer: the
@@ -75,6 +76,9 @@ export const cursorlessCardCursorValue = (c: unknown) => ({
   on: look(c).cursorlessCardCursor ?? true,
 });
 export const taskKeyNamesValue = (c: unknown) => ({ on: look(c).taskKeyNames ?? false });
+export const tradeoffChartValue = (c: unknown) => ({
+  chart: look(c).tradeoffChart ?? DEFAULT_TRADEOFF_CHART,
+});
 export const ambientMusicValue = (c: unknown) => ({
   on: look(c).ambientMusic ?? false,
   volume: look(c).ambientVolume ?? DEFAULT_AMBIENT_VOLUME,

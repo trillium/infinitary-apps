@@ -4,6 +4,7 @@ import { type DomNode, ELEMENT_TYPES } from "./cardHeadings";
 import { cardNavigationParts } from "./cardParts";
 import { servedNumber } from "./i18n/format";
 import { FRAME_TEMPLATE_MAX_BYTES } from "./plugins/frameDocument";
+import { TRADEOFF_CHARTS } from "./tradeoffChartStyle";
 
 /**
  * Every card is measured before it is shown (INF-3887): the window refuses a
@@ -28,11 +29,14 @@ const NAMED_PARTS = 6;
 /**
  * How long the card's markup is as the window's card frame receives it: the
  * body as markup with every change bar it could carry, since a later revision
- * marks its new parts. Characters, as the window's limit counts them.
+ * marks its new parts, and its tradeoff tables drawn the longest way a
+ * window's look may draw them. Characters, as the window's limit counts them.
  */
 export function cardWindowLength(body: string): number {
   const starts = cardNavigationParts(body).map((part) => part.start);
-  return cardBodyMarkup(body, starts).html.length;
+  return Math.max(
+    ...TRADEOFF_CHARTS.map((chart) => cardBodyMarkup(body, starts, chart).html.length),
+  );
 }
 
 const words = (node: Element): string =>

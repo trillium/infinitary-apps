@@ -5188,6 +5188,10 @@
 "settingsAppearanceThemeOwnRemoveNamed" = "Удалить тему %1$@";
 "settingsAppearanceThemeYours" = "Ваши";
 "settingsAppearanceThemeYoursNote" = "Ваши собственные темы есть на каждом компьютере. Удалённая тема исчезает со всех, а компьютер, где она выбрана, возвращается к тёмной или светлой.";
+"settingsAppearanceTradeoffChart" = "Tradeoff charts";
+"settingsAppearanceTradeoffChartBars" = "Bars";
+"settingsAppearanceTradeoffChartDescription" = "How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.";
+"settingsAppearanceTradeoffChartRadar" = "Radar";
 "settingsAppearanceWash" = "Тонировка окна";
 "settingsAppearanceWashDescription" = "Насколько цвет темы закрывает размытый фон. По умолчанию — 40 %%.";
 "settingsAppearanceWashValue" = "Непрозрачность %1$@ %%";

@@ -6,6 +6,7 @@ import effectsCss from "../../design/tokens/effects.css?raw";
 import fontsCss from "../../design/tokens/fonts.css?raw";
 import spacingCss from "../../design/tokens/spacing.css?raw";
 import typographyCss from "../../design/tokens/typography.css?raw";
+import { TRADEOFF_BARS_STYLE } from "./tradeoffBarsStyle";
 
 /**
  * The stylesheet every plugin frame carries: the design system's tokens,
@@ -718,6 +719,7 @@ export function frameStylesheet(): string {
     revealsCss,
     frameFontFaces(),
     FRAME_BASE_STYLE,
+    TRADEOFF_BARS_STYLE,
   ].join("\n");
   return cached;
 }

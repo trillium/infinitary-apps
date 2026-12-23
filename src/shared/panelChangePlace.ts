@@ -97,6 +97,7 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "crew-finishes-declared": "window",
   "send-opens-conversation": "window",
   "task-key-names": "window",
+  "tradeoff-chart": "window",
   "hats-line-height": "window",
   "cursorless-card-cursor": "window",
   "cursorless-engine": "shared",

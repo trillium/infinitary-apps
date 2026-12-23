@@ -17,6 +17,7 @@ import {
   type Theme,
   type UiSize,
 } from "@shared/preferences";
+import { DEFAULT_TRADEOFF_CHART, type TradeoffChart } from "@shared/tradeoffChartStyle";
 import { DEFAULT_USAGE_UNIT, type UsageUnit } from "@shared/usage";
 import type { UsageWrappedSaved } from "@shared/wrappedPicture";
 import { isCardOverlayPage } from "../overlay/overlayPage";
@@ -102,6 +103,8 @@ export type AppearanceSlice = {
   cursorlessCardCursor: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
+  /** How this window draws a card's tradeoff tables (docs/card-authoring.md, "The tradeoff chart"). */
+  tradeoffChart: TradeoffChart;
   /**
    * Whether the ambient music plays, and how loud, 0-100 (docs/ambient-music.md):
    * one on/off for the sound button, its key and Settings' switch.
@@ -160,6 +163,7 @@ export type AppearanceSlice = {
   setHatsLineHeight: (on: boolean) => void;
   setCursorlessCardCursor: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
+  setTradeoffChart: (chart: TradeoffChart) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
   setAmbientVolume: (volume: number) => void;
@@ -201,6 +205,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     hatsLineHeight: appearance.hatsLineHeight ?? true,
     cursorlessCardCursor: appearance.cursorlessCardCursor ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
+    tradeoffChart: appearance.tradeoffChart ?? DEFAULT_TRADEOFF_CHART,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
     ambientVolume: appearance.ambientVolume ?? DEFAULT_AMBIENT_VOLUME,
@@ -304,6 +309,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         hatsLineHeight: s.hatsLineHeight,
         cursorlessCardCursor: s.cursorlessCardCursor,
         taskKeyNames: s.taskKeyNames,
+        tradeoffChart: s.tradeoffChart,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
         ambientVolume: s.ambientVolume,
@@ -344,6 +350,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     hatsLineHeight: true,
     cursorlessCardCursor: true,
     taskKeyNames: false,
+    tradeoffChart: DEFAULT_TRADEOFF_CHART,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
     ambientVolume: DEFAULT_AMBIENT_VOLUME,
@@ -435,6 +442,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setTaskKeyNames: (taskKeyNames) => {
       set({ taskKeyNames });
       saveAppearance("taskKeyNames", { taskKeyNames });
+    },
+    setTradeoffChart: (tradeoffChart) => {
+      set({ tradeoffChart });
+      saveAppearance("tradeoffChart", { tradeoffChart });
     },
     setSideBySideViews: (sideBySideViews) => {
       set({ sideBySideViews });

@@ -6260,6 +6260,10 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">Supprimer %1$s</string>
     <string name="settingsAppearanceThemeYours">Les vôtres</string>
     <string name="settingsAppearanceThemeYoursNote">Vos thèmes à vous sont sur tous vos ordinateurs. En supprimer un le supprime de tous, et un ordinateur qui le porte revient à Sombre ou Clair.</string>
+    <string name="settingsAppearanceTradeoffChart">Tradeoff charts</string>
+    <string name="settingsAppearanceTradeoffChartBars">Bars</string>
+    <string name="settingsAppearanceTradeoffChartDescription">How a card draws the chart that compares a question\'s options: a bar for each quality, or a plane or radar shape.</string>
+    <string name="settingsAppearanceTradeoffChartRadar">Radar</string>
     <string name="settingsAppearanceWash">Voile de la fenêtre</string>
     <string name="settingsAppearanceWashDescription">La part de la couleur du thème qui couvre l’arrière-plan flou. 40 %% est la valeur par défaut.</string>
     <string name="settingsAppearanceWashValue">%1$s %% d’opacité</string>

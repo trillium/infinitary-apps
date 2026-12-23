@@ -194,6 +194,7 @@ export const PANEL_CHANGES = {
   "send-opens-conversation": true,
   "fast-path-presses": true,
   "task-key-names": true,
+  "tradeoff-chart": true,
   "ambient-music": true,
   // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
   "ambient-own-style": true,

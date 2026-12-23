@@ -335,6 +335,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   // The fork's rows, drawn in the tabs that hold them (AppearanceTab, SubscriptionsTab, GeneralTab).
   { section: "appearance", item: "task-key-names", title: m.settingsAppearanceTaskKeyNames },
+  { section: "appearance", item: "tradeoff-chart", title: m.settingsAppearanceTradeoffChart },
   { section: "appearance", item: "new-opens-cards", title: m.settingsAppearanceNewOpensCards },
   {
     section: "appearance",

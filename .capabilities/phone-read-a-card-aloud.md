@@ -1,7 +1,7 @@
 # The phone reads a card aloud in the phone's own voice
 
 - Status: kept (compared with upstream main c24fdfca9 and release v0.8.17 df7f49162)
-- Commits: `e34aa7f0a`
+- Commits: `e34aa7f0a` `a4d3019de`
 - Upstream change: none
 
 ## What

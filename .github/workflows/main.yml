@@ -297,7 +297,7 @@ jobs:
   # by hand cuts no alpha.
   alpha:
     needs: [alpha-wait, sort, covered, partial, outside, verify, startup]
-    if: ${{ !cancelled() && !failure() && github.event_name != 'workflow_dispatch' && (needs.sort.outputs.kind == 'full' || needs.sort.outputs.kind == 'covered' || needs.sort.outputs.kind == 'partial') }}
+    if: ${{ github.repository_owner == 'infinitary-labs' && !cancelled() && !failure() && github.event_name != 'workflow_dispatch' && (needs.sort.outputs.kind == 'full' || needs.sort.outputs.kind == 'covered' || needs.sort.outputs.kind == 'partial') }}
     name: ${{ format('{0} · Start the alpha cut', (github.event_name != 'workflow_dispatch' && 'Main push' || 'Manual request')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10

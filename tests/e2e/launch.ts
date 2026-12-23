@@ -19,6 +19,7 @@ import { standInDnsSd } from "../helpers/dnsSdStandIn";
 import { withoutRunnerSession } from "../helpers/runnerSession";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
+import { seedAnonOff } from "./anonOff";
 import { keysWaitForCards } from "./cardArrival";
 import { CLOSED_PROVIDERS_ENV, closedProvidersScript } from "./closedProviders";
 import { seedHatsOff } from "./hatsOff";
@@ -322,6 +323,12 @@ export type LaunchOptions = {
    * journey is about hats and names `true` (docs/hats.md).
    */
   hats?: boolean;
+  /**
+   * Anon mode ships on and draws seeded account names as stand-ins: a launch
+   * turns it off unless the journey is about anon mode and names `true`
+   * (docs/anon-mode.md).
+   */
+  anon?: boolean;
 };
 
 /** Where the default Claude stub lives in a run's userData (its Keychain record too). */
@@ -702,6 +709,8 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
   // stops with it too.
   stopWithWorker(userDataDir);
   const diagnostics = launchDiagnostics(userDataDir, mockProvider);
+  const anonOff =
+    options.shell !== false && options.anon !== true ? seedAnonOff(userDataDir) : "kept";
   const hatsOff =
     options.shell !== false && options.hats !== true ? seedHatsOff(userDataDir) : "kept";
   const opening = electron.launch({
@@ -833,6 +842,14 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
         try {
           const row = await window.infinitary.settings.getHats();
           await window.infinitary.settings.setHats({ ...row, enabled: false });
+        } catch {}
+      });
+    }
+    if (anonOff === "ask") {
+      await page.evaluate(async () => {
+        try {
+          const look = await window.infinitary.settings.getAppearance();
+          await window.infinitary.settings.setAppearance({ ...look, anonMode: false });
         } catch {}
       });
     }

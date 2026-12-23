@@ -123135,6 +123135,9 @@
           "hatsLineHeight": {
             "type": "boolean"
           },
+          "anonMode": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
           },
@@ -136013,6 +136016,9 @@
               "hatsLineHeight": {
                 "type": "boolean"
               },
+              "anonMode": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
               },
@@ -138027,6 +138033,9 @@
             "type": "boolean"
           },
           "hatsLineHeight": {
+            "type": "boolean"
+          },
+          "anonMode": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -140700,6 +140709,9 @@
                 "type": "boolean"
               },
               "hatsLineHeight": {
+                "type": "boolean"
+              },
+              "anonMode": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -164225,6 +164237,7 @@
                       "dictation",
                       "hats",
                       "hats-line-height",
+                      "anon-mode",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -164944,6 +164957,7 @@
                       "dictation",
                       "hats",
                       "hats-line-height",
+                      "anon-mode",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -165882,6 +165896,7 @@
                       "dictation",
                       "hats",
                       "hats-line-height",
+                      "anon-mode",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -199941,6 +199956,7 @@
                       "dictation",
                       "hats",
                       "hats-line-height",
+                      "anon-mode",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -200660,6 +200676,7 @@
                       "dictation",
                       "hats",
                       "hats-line-height",
+                      "anon-mode",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -201458,6 +201475,7 @@
                       "dictation",
                       "hats",
                       "hats-line-height",
+                      "anon-mode",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -202024,6 +202042,9 @@
                 "type": "boolean"
               },
               "hatsLineHeight": {
+                "type": "boolean"
+              },
+              "anonMode": {
                 "type": "boolean"
               },
               "taskKeyNames": {

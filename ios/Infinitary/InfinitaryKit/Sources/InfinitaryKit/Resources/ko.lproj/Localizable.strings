@@ -1297,6 +1297,8 @@
 "commandAmbientStyleWords" = "음악, 스타일, 로파이, 소리, 분위기, 고르기, 바꾸기";
 "commandAmbientToggle" = "앰비언트 음악 재생 또는 정지";
 "commandAmbientToggleWords" = "음악, lofi, 사운드, 배경음, 정지";
+"commandAnonToggle" = "Turn anon mode on or off";
+"commandAnonToggleWords" = "anon, anonymous, private, privacy, hide, names, emails, addresses, screenshot, on, off";
 "commandAutomationPauseAll" = "모든 자동화 일시 정지";
 "commandAutomationPauseAllWords" = "예약, 예약됨, 반복, 중지";
 "commandBrowserAddress" = "브라우저 주소로 이동";
@@ -4991,6 +4993,8 @@
 "settingsAddRepositoryNew" = "새 저장소";
 "settingsAddRepositoryNext" = "여기서 추가한 저장소는 %2$@에 들어가고, 그 작업은 작업 키 %1$@를 써요.";
 "settingsAddRepositoryTitle" = "저장소 추가";
+"settingsAppearanceAnonMode" = "Anon mode";
+"settingsAppearanceAnonModeDescription" = "Account names, sign-in email addresses and people's names show as Account 1, ••• and the like, in every window, card, panel and the card overlay, so you can share a screenshot. What you type and send stays as written.";
 "settingsAppearanceCardFull" = "전체";
 "settingsAppearanceCardMaximized" = "최대화";
 "settingsAppearanceCardSize" = "기본 카드 크기";

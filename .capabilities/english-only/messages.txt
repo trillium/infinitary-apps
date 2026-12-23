@@ -86,6 +86,8 @@ clientCopyStepCurrent
 clientCopyStepDone
 clientCopyStepNext
 clientCopyStepSkipped
+commandAnonToggle
+commandAnonToggleWords
 commandCardsSnooze
 commandCardsSnoozeHour
 commandCardsSnoozeTomorrow
@@ -263,6 +265,8 @@ refuseUpdatesAreOffInThisBuild
 secretsAskStillUnreadableTitle
 secretsAskUnreadableHow
 secretsAskUnreadableTitle
+settingsAppearanceAnonMode
+settingsAppearanceAnonModeDescription
 settingsAppearanceChoiceLeavesAtOnce
 settingsAppearanceChoiceLeavesAtOnceDescription
 settingsAppearanceCrewModelNames

@@ -68,6 +68,8 @@ export const BUILD_CONTENTS = contractChange("build-contents");
 export const SEND_OPENS_CONVERSATION = contractChange("send-opens-conversation");
 /** The line height for Cursorless hats, in the look (`hats-line-height.md`). */
 export const HATS_LINE_HEIGHT = contractChange("hats-line-height");
+/** Anon mode in the look (`anon-mode.md`). */
+export const ANON_MODE = contractChange("anon-mode");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
 /** Sizes below 100 in the look (`smaller-sizes.md`). */

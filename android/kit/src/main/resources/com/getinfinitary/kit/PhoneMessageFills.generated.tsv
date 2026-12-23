@@ -1372,6 +1372,8 @@ commandAmbientStyle
 commandAmbientStyleWords		
 commandAmbientToggle		
 commandAmbientToggleWords		
+commandAnonToggle		
+commandAnonToggleWords		
 commandAutomationPauseAll		
 commandAutomationPauseAllWords		
 commandBrowserAddress		
@@ -5204,6 +5206,8 @@ settingsAddRepositoryLabel	project
 settingsAddRepositoryNew		
 settingsAddRepositoryNext	key,project	
 settingsAddRepositoryTitle		
+settingsAppearanceAnonMode		
+settingsAppearanceAnonModeDescription		
 settingsAppearanceCardFull		
 settingsAppearanceCardMaximized		
 settingsAppearanceCardSize		

@@ -157,4 +157,23 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(await appearance()).toEqual(was);
     expect(on.lines).toEqual(["line height for hats on"]);
   });
+
+  // The ask for an anon mode that hides account names and email addresses so a screenshot can be
+  // shared, reached by typed words: the first mate reads it on in a fresh home and turns it off
+  // and on as its Settings switch does.
+  it("reads anon mode on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "anon-mode",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("anon-mode", { on: false });
+    expect(await appearance()).toEqual({ ...was, anonMode: false });
+    expect(off.lines).toEqual(["anon mode off"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("anon-mode", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["anon mode on"]);
+  });
 });

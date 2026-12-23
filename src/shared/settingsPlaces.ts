@@ -329,6 +329,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "send-opens-conversation",
     title: m.settingsAppearanceSendOpensConversation,
   },
+  { section: "appearance", item: "anon-mode", title: m.settingsAppearanceAnonMode },
   { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
   { section: "subscriptions", item: "recommendation-tool", title: m.settingsRecToolTitle },
   { section: "general", item: "web-view", title: m.settingsGeneralWebView },

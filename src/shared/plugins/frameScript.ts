@@ -13,6 +13,7 @@ import {
 import { TASK_KEY_IN_TEXT } from "../taskKeys";
 import { FRAME_BRIDGE_VERSION, FRAME_LOG_NAME_MAX } from "./bridge";
 import { FRAME_ANNOTATION_SCRIPT } from "./frameAnnotationScript";
+import { FRAME_ANON_SCRIPT } from "./frameAnonScript";
 import { FRAME_CANVAS_SCRIPT } from "./frameCanvasScript";
 import { FRAME_COPY_SCRIPT } from "./frameCopyScript";
 import { FRAME_EXPAND_SCRIPT } from "./frameExpandScript";
@@ -223,6 +224,7 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   ${FRAME_ANNOTATION_SCRIPT}
   ${FRAME_FIND_SCRIPT}
   ${FRAME_HATS_SCRIPT}
+  ${FRAME_ANON_SCRIPT}
   ${FRAME_VISUAL_SCRIPT}
   var nextId = 1;
   var pending = {};
@@ -660,6 +662,10 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
     } else if (data.type === "hats-space") {
       if (data.document !== documentId) return;
       hatsSpace(data.leading);
+    } else if (data.type === "anon" || data.type === "anon-mark") {
+      if (data.document !== documentId) return;
+      if (data.type === "anon") anonSet(data.on);
+      else if (Number.isSafeInteger(data.seq) && data.seq >= 1) anonMark(data);
     } else if (data.type === "hats-read" || data.type === "hats-place" || data.type === "hats-act") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
       if (data.type === "hats-read") hatsRead(data);
@@ -1062,4 +1068,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-VLUpOdOiLc+Ui/cANf1RLKXhtT+2AZ0YOWmQm1MC4rI=";
+export const FRAME_BRIDGE_SHA256 = "sha256-7x8Rczw6RRgBx/X1e4a7dY7gPPSFnnlquppnLvPlAr8=";

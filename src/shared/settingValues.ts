@@ -66,6 +66,7 @@ export const sendOpensConversationValue = (c: unknown) => ({
   on: look(c).sendOpensConversation ?? true,
 });
 export const hatsLineHeightValue = (c: unknown) => ({ on: look(c).hatsLineHeight ?? true });
+export const anonModeValue = (c: unknown) => ({ on: look(c).anonMode ?? true });
 export const taskKeyNamesValue = (c: unknown) => ({ on: look(c).taskKeyNames ?? false });
 export const ambientMusicValue = (c: unknown) => ({
   on: look(c).ambientMusic ?? false,

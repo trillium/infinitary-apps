@@ -11,6 +11,7 @@ import type {
 } from "@shared/plugins/frameDocument";
 import { randomId } from "@shared/randomId";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { anonWaitFrame } from "../../anon/anonWaiting";
 import { themeFrameStyle, useThemeColorsDrawn } from "../../app/colorTheme";
 import { offerNotTypingKey } from "../../app/focusLanding";
 import { fontFrameStyle, useFontsDrawn } from "../../app/fonts";
@@ -223,6 +224,7 @@ export function useFrameController(
         onResize: (height) => specRef.current.onResize?.(height),
         onDrawn: (height, width, held) => specRef.current.onDrawn?.(height, width, held),
         onBorn: () => specRef.current.onBorn?.(),
+        onAnonWaiting: (waiting) => anonWaitFrame(frameRef.current, waiting),
         onInteraction: () => specRef.current.onInteraction?.(),
         onLiveChange: () => specRef.current.onLiveChange?.(),
         onLink: (href) => specRef.current.onLink?.(href),

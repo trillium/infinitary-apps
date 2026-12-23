@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "github-call-count",
+      "reason": "Internal: the app writes a log of its GitHub calls and staggers the reads that follow a spent hourly allowance; nothing a person sees changes."
+    }
+  ]
+}

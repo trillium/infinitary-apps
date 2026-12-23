@@ -105,7 +105,8 @@ function setup() {
 }
 
 describe("a main failure's wake (INF-833 Fix 4)", () => {
-  // INF-2149: on a spent hourly allowance the read waits for GitHub's reset, not the usual pause.
+  // INF-2149: on a spent hourly allowance the read waits for GitHub's reset, not the usual pause,
+  // then for this project's own share of the five minutes past it.
   it("reads the default branch again only at the reset GitHub named for a spent allowance", async () => {
     const { db, answer, poll, reads } = setup();
     try {
@@ -119,9 +120,9 @@ describe("a main failure's wake (INF-833 Fix 4)", () => {
       });
       await poll(at);
       await poll(at + CHECK_WATCH_SLOW_MS);
-      await poll(resetAt - 1);
+      await poll(resetAt + 259_056);
       expect(reads).toHaveLength(1);
-      await poll(resetAt);
+      await poll(resetAt + 259_057);
       expect(reads).toHaveLength(2);
     } finally {
       db.close();

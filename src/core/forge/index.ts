@@ -99,6 +99,7 @@ export {
   type WhichChange,
   whichIs,
 } from "./forge";
+export { callingGitHub } from "./githubCalls";
 export { type GitHubCli, githubCliFor } from "./githubCli";
 export {
   NO_MISTAKES_ATTESTATION_PREFIX,

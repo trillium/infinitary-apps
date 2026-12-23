@@ -17,6 +17,7 @@ import type { TaskRecord } from "../storage/taskRecordTypes";
 import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { Forge, ForgeLocation } from "./forge";
+import { countedGitHubCalls, fetchCountedAs } from "./githubCalls";
 import { githubCliFor } from "./githubCli";
 import { forgeHealthNoteLine } from "./healthNote";
 import {
@@ -117,16 +118,21 @@ export function startHomeForges(options: {
   const forgeEndpoints = { packaged: host.app.packaged };
   // Every GitHub read the app makes, through one store of answers GitHub
   // tagged: an unchanged answer is a 304 that spends no allowance (INF-2149).
-  const githubReads = conditionalGets();
+  // Under it, each call that reaches GitHub is counted by the part that made it.
+  const signInStore = new ForgeSignInStore(paths.forgesDir);
+  const githubReads = conditionalGets(
+    countedGitHubCalls(fetch, (line) => signInStore.appendGitHubCalls(line)),
+  );
+  const signInReads = fetchCountedAs("sign-in", githubReads);
   let onForgeHealth: (change: ForgeHealthChange) => void = () => {};
   let onForgeRenewed: (forgeHost: string) => void = () => {};
   let integrationsChanged: () => void = () => {};
   const projectsOnForge = (forgeHost: string) =>
     repos.list().filter((repo) => repo.host?.name === forgeHost).length;
   const forgeSignIns = new ForgeSignIns({
-    store: new ForgeSignInStore(paths.forgesDir),
-    providers: forgeSignInProviders({ ...forgeEndpoints, githubFetch: githubReads }),
-    servers: forgeSignInServers({ ...forgeEndpoints, githubFetch: githubReads }),
+    store: signInStore,
+    providers: forgeSignInProviders({ ...forgeEndpoints, githubFetch: signInReads }),
+    servers: forgeSignInServers({ ...forgeEndpoints, githubFetch: signInReads }),
     projectHosts: () =>
       repos
         .hosts()
@@ -261,6 +267,7 @@ export function startHomeForges(options: {
       github: async (forgeHost, token) => {
         try {
           return await readOpenChanges({
+            fetch: fetchCountedAs("changes-panel", githubReads),
             host: forgeHost,
             token,
             apiBaseUrl: githubApiBaseFor(forgeHost, forgeEndpoints),

@@ -4,6 +4,7 @@ import { REQUEST_QUIET_MS, underSignal } from "../session/requestLimit";
 import type { InboxStore } from "../storage/inboxStore";
 import type { CiWatch, TaskRecord } from "../storage/taskRecords";
 import { TaskService } from "../tasks/taskService";
+import { afterAllowanceReset } from "./allowanceSpread";
 import {
   type CoveredFailure,
   coveredNextStep,
@@ -636,7 +637,13 @@ export class CheckWatcher {
       case "failed":
         // A host hiccup is not a verdict: read again, inside the bound.
         if (read.transient && inBound)
-          return this.readAgain(taskId, watch, current, now, read.retryAt);
+          return this.readAgain(
+            taskId,
+            watch,
+            current,
+            now,
+            read.retryAt === undefined ? 0 : afterAllowanceReset(read.retryAt, taskId),
+          );
         return this.end(
           taskId,
           current,
@@ -719,14 +726,16 @@ export class CheckWatcher {
    * the same. Nothing wakes the crewmate for a wait (INF-2149).
    */
   private waitForAllowance(taskId: string, resetAt: number, now: number): void {
+    const readAt = afterAllowanceReset(resetAt, taskId);
     const watch = this.watchOf(taskId);
     if (watch) {
       this.host.tasks.delivery.recordChangeEvidence(taskId, {
-        ciWatch: { ...watch, nextAt: Math.max(watch.nextAt, resetAt) },
+        ciWatch: { ...watch, nextAt: Math.max(watch.nextAt, readAt) },
       });
       return;
     }
-    this.refreshAfter.set(taskId, Math.max(now, resetAt - CHECK_REFRESH_MS));
+    // Never before now, so a turn that ended earlier does not read again while the allowance is spent.
+    this.refreshAfter.set(taskId, Math.max(now, readAt - CHECK_REFRESH_MS));
   }
 
   /**

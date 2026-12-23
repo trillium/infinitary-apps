@@ -2322,7 +2322,8 @@ The design follows the firstmate repo's PR poll: a watcher that is not a model, 
   At a version the captain's standing approval covers, a finish with every check passed sends no wake and runs the approval instead, and any other wake carries the approval's line (INF-4018, `docs/delivery-rigor.md` "No second card for an approved version").
   A `gone` wake after the pull request read merged outside the app carries no approval line, since nothing is left for the approval to merge or repair (INF-4161).
   The end wake carries the finished check states without a passing verdict; `timed-out`, still running after `CHECK_WATCH_BOUND_MS` (two hours), or with no check started in that time (`noneStarted`), when it names the absence declaration instead; `gone` (no open change for the branch); `unreadable` (a sign-in, permission or other refusal; a transient failure reads again inside the bound).
-  A spent hourly allowance is not a refusal: the watch keeps standing, wakes nobody, and reads again at the reset GitHub named (`ForgeAllowanceSpent.resetAt`, INF-2149); the quiet refresh and the merge read wait the same.
+  A spent hourly allowance is not a refusal: the watch keeps standing, wakes nobody, and reads again after the reset GitHub named (`ForgeAllowanceSpent.resetAt`, INF-2149); the quiet refresh and the merge read wait the same.
+  Every watch is told the same reset, so each waits its own share of the five minutes past it (`src/core/orchestrator/allowanceSpread.ts`), and they do not all read on the first tick.
   Each wake is named by the watch and the event (`check-watch:<head>:<since>:failure` or `:end`), and the inbox records the name with the row it queues (`InboxStore.enqueueSteerOnce`), so a restart between the wake and the clear never sends it again.
   A wake recorded before the early wake existed, named `check-watch:<head>:<since>`, still counts as the end wake.
   The watch relays failure states without deciding readiness; the fact reader retains any explicit allowed-to-fail metadata.
@@ -2374,7 +2375,7 @@ The inbox records `main-check-finished:<sha>`, so a restart does not send that c
 The named task's close still resumes the crewmate.
 On Bitbucket and Bitbucket Data Center the reading is the build statuses on the main branch's head.
 A host without `branchChecks` — a plain Git host, and GitLab until it can read a branch's checks apart from a merge request — keeps that close as the only resume.
-A failed read waits out the check watch's slow pause and wakes nobody; on a spent hourly allowance it waits until the reset GitHub named, when that is later.
+A failed read waits out the check watch's slow pause and wakes nobody; on a spent hourly allowance it waits until its share of the time past the reset GitHub named, when that is later.
 The same branch reading answers a crewmate's own failed check at once: a reading of the task's pull request that finds a check red records the default branch's newest run of it as evidence ("Check facts and crew judgment", INF-1915 fix 1), so the diagnosis a `baseline-blocked` classification needs starts from a typed fact rather than a second read.
 
 ## The checks cell's time
@@ -2419,7 +2420,7 @@ If the first failure reading also sees the run ended, only the end wake goes.
 GitLab jobs marked `allow_failure` do not send an early wake; GitHub exposes no such flag in its jobs API, and a continue-on-error job reported successful is not a failure.
 The watch never guesses allowed failure from a job's name.
 The end names passed, failed or cancelled; a run still going at three hours, a gone run or an unreadable run sends an end wake too.
-A typed transient host failure reads again within the bound, and a spent hourly allowance reads again at its reset, also within the bound; a sign-in or other permission refusal ends the watch immediately.
+A typed transient host failure reads again within the bound, and a spent hourly allowance reads again after its reset, spread as the check watch spreads, also within the bound; a sign-in or other permission refusal ends the watch immediately.
 An incomplete jobs list is named on a failure wake rather than claiming every failed job was seen.
 A run of the open batch's branch, read by a task that is not one of the batch's changes, carries the batch on its failure and end wakes (`runBatchFacts`, `src/core/orchestrator/ownBatches.ts`; INF-4574).
 For a batch of several the wake says the app holds the batch and the first mate starts one repair that owns the failure, so the crewmate finds that repair by the batch's pull request and names or waits on it, unless its own task is the repair; for a batch of one it names the change's own task as the owner.
@@ -2472,6 +2473,16 @@ GitHub does not count a signed-in 304 against the hourly allowance, so a watch t
 The key is the address, the `Accept` and API version headers, and a hash of the sign-in, so one sign-in never reads another's answer.
 It keeps nothing for a write, a ranged or unsigned read, a redirect, or an answer that is not JSON, and forgets the oldest answer past its byte bound (`KEPT_ANSWERS_MAX_BYTES`).
 The app builds a new client for each call, so the store lives in the home's forge wiring (`homeForges.ts`), one for the run.
+
+## Counting GitHub calls
+
+Every program signed in as the same person shares one hourly allowance, and GitHub names no caller, so the app tallies its own calls (`src/core/forge/githubCalls.ts`) and writes them to `forges/github-calls.log` in the data folder, a file that keeps its newest lines.
+A line holds GitHub's own `X-RateLimit-Used` and limit for one allowance (the REST `core` one and GraphQL's are separate), the time it resets, and the app's calls since that window began, by the part that made them, with unchanged (304) answers counted apart.
+Used above the app's count is what other programs spent.
+`GET /rate_limit` is not read, because it reports a different counter from the one GitHub enforces.
+A line is written at a window's first call, then on the first call five minutes or more after the last line, at once when the allowance is spent, and when the next window's first call closes it, so a quit loses the calls since the last line.
+The supervisor's hooks are named in `src/core/orchestrator/githubCallers.ts`; the sign-in's health read and the changes panel are named where they are built, and any other call reads `other`.
+A computer that runs work reads only its own sign-in's health there, and those calls are not counted.
 
 ## Time limits
 

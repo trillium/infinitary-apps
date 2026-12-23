@@ -6,7 +6,7 @@ import type { ForgeReadiness } from "../forge";
 import { REQUEST_QUIET_MS } from "../session/requestLimit";
 import { openInMemoryDatabase } from "../storage/db";
 import { InboxStore } from "../storage/inboxStore";
-import type { MergeWait } from "../storage/taskRecords";
+import type { MergeWait, TaskDelivery as TaskDeliverySeed } from "../storage/taskRecords";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import {
@@ -859,5 +859,71 @@ describe("armWatch", () => {
       nextAt: minutes(8),
       tries: 0,
     });
+  });
+});
+
+// The ask: spread watch refreshes after a reset. Every watch is told the same
+// reset time, and they all read on the first tick after it (195 calls in one
+// 20-second step, measured on the hour the allowance ran out).
+describe("watches after a spent allowance", () => {
+  const IDS = ["t1", "t2", "t3", "t4", "t5", "t6"];
+
+  async function firstReadsAfterReset(delivery: (start: number) => TaskDeliverySeed) {
+    let now = 1_000_000;
+    const start = now;
+    const resetAt = start + minutes(20);
+    const db = openInMemoryDatabase();
+    const tasks = new TaskService({ db, strict: true, now: () => now });
+    for (const id of IDS) {
+      seedTask(tasks, { id, title: "Ship it", status: "completed", branch: `fm/task-${id}` });
+      seedDelivery(tasks, id, delivery(start));
+    }
+    const minuteRead: Record<string, number> = {};
+    const early: string[] = [];
+    const watcher = new CheckWatcher({
+      tasks,
+      inbox: new InboxStore(db, { now: () => now }),
+      read: async (taskId) => {
+        if (now < resetAt) {
+          if (now >= start + minutes(10)) early.push(taskId);
+          return {
+            kind: "failed",
+            transient: true,
+            problem: "GitHub answered 403 (the hourly allowance is spent)",
+            retryAt: resetAt,
+          };
+        }
+        minuteRead[taskId] ??= (now - resetAt) / minutes(1);
+        return { kind: "pending", head: HEAD, change: "PR #7", pending: [] };
+      },
+      steer: async () => undefined,
+    });
+    for (let tick = 5; tick <= 26; tick += 1) {
+      now = start + minutes(tick);
+      await watcher.poll(now);
+    }
+    db.close();
+    return { minuteRead, early };
+  }
+
+  const SPREAD = { t1: 2, t2: 4, t3: 5, t4: 4, t5: 5, t6: 3 };
+
+  it("reads standing watches across five minutes past the reset, none before it", async () => {
+    const { minuteRead, early } = await firstReadsAfterReset((start) => ({
+      ciWatch: armWatch(undefined, HEAD, start),
+    }));
+    expect(early).toEqual([]);
+    expect(minuteRead).toEqual(SPREAD);
+  });
+
+  it("spreads the quiet refresh of finished checks the same way", async () => {
+    const { minuteRead, early } = await firstReadsAfterReset((start) => ({
+      ci: "green",
+      ciAt: start,
+      headSha: HEAD,
+      prNumber: 7,
+    }));
+    expect(early).toEqual([]);
+    expect(minuteRead).toEqual(SPREAD);
   });
 });

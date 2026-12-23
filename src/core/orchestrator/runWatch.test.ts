@@ -11,7 +11,7 @@ import type { TypedWake } from "./wakes";
 /**
  * INF-2149: a spent hourly allowance ended every run watch as unreadable and
  * woke its crewmate, though the run was still going. The watch now keeps
- * standing and reads again at the reset GitHub named.
+ * standing and reads again after the reset GitHub named.
  */
 describe("RunWatcher on a spent allowance (INF-2149)", () => {
   it("keeps the watch standing, wakes no one, and reads again at GitHub's reset", async () => {
@@ -50,7 +50,9 @@ describe("RunWatcher on a spent allowance (INF-2149)", () => {
     });
     await watcher.poll(start);
     expect(steers).toEqual([]);
-    expect(tasks.get("t1")?.delivery?.runWatches).toEqual([{ ...watch, nextAt: resetAt }]);
+    expect(tasks.get("t1")?.delivery?.runWatches).toEqual([
+      { ...watch, nextAt: resetAt + 122_159 },
+    ]);
     await watcher.poll(start + RUN_WATCH_TICK_MS);
     expect(reads).toHaveLength(1);
     answer = () => ({
@@ -66,7 +68,8 @@ describe("RunWatcher on a spent allowance (INF-2149)", () => {
       },
       list: { jobs: [], total: 0, complete: true },
     });
-    await watcher.poll(resetAt);
+    // This watch's own share of the five minutes past the reset.
+    await watcher.poll(resetAt + 122_159);
     expect(reads).toHaveLength(2);
     expect(steers).toHaveLength(1);
     expect(steers[0]).toMatchObject({ facts: { kind: "run-watch", outcome: "passed" } });

@@ -71,6 +71,8 @@ export type AccountChange =
    * (docs/inbox.md, "A refusal in a crewmate's report").
    */
   | { kind: "refusal"; accountId: string; refused: boolean }
+  /** Ends the spent allowance held since `since`: its login was read with room again (`earlyResets`). */
+  | { kind: "limit-reset"; accountId: string; since: number }
   /** Signs the computer out of the account; its row goes. */
   | { kind: "remove"; accountId: string };
 
@@ -96,6 +98,8 @@ export type AccountNow = {
   onAccess: boolean;
   /** A spent allowance cut it off (`no_headroom`) and its reset has not come. */
   spent: boolean;
+  /** When that hold began and the reset its provider named; absent while none stands. */
+  spentHold?: { since: number; resetsAt: number };
   /** The organization a Claude account's client last named. */
   organization?: string;
   /** The email the provider says this account signed in as, when it said (`AccountView.identity`); a rename leaves it. */

@@ -28234,6 +28234,15 @@ ${events}` : prompt;
       request: tuple([object({ accountId: string().min(1).max(256) })])
     },
     /**
+     * Ends the spent allowance held since `since` on one of that computer's
+     * own accounts before its named reset (`AccountVault.endSpentHold`), from
+     * the contract change `early-limit-reset`: the home read the same login
+     * with room again. A hold that began later stays.
+     */
+    "inf:sign-ins:limit-reset": {
+      request: tuple([object({ accountId: string().min(1).max(256), since: number() })])
+    },
+    /**
      * Check now in the allowance reader's sheet for one of that computer's
      * own accounts: runs the command once there and answers what it read,
      * saving nothing (the contract change `allowance-reader`).

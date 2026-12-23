@@ -6308,6 +6308,8 @@ settingsDevicesWorkOtherHome	device
 settingsDevicesWorkRemovalUnfinished	device	
 settingsDevicesWorkStarting	device	
 settingsDevicesWorksOnce	left	
+settingsEarlyResetDescription		
+settingsEarlyResetTitle		
 settingsFirstMatesLabel		
 settingsFirstMatesListedAsWork	name	
 settingsFirstMatesRunsWork		

@@ -178144,6 +178144,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `works once · ${left} left`;
   }
+  function settingsEarlyResetDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéñ Îñƒîñîţáŕý ŕéáðš ţĥáţ á ļîɱîţ ĥáš ŕéšéţ ƀéƒöŕé ţĥé ţîɱé îţš þŕöṽîðéŕ ĝáṽé, ţĥé ŵöŕķ ţĥáţ ļîɱîţ šţöþþéð ĝöéš öñ ƀý îţšéļƒ. Öƒƒ, ţĥé ŵöŕķ ŵáîţš ƒöŕ ţĥáţ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When Infinitary reads that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, the work waits for that time.‬`;
+    }
+    return `When Infinitary reads that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, the work waits for that time.`;
+  }
+  function settingsEarlyResetTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéšţáŕţ ŵöŕķ ŵĥéñ á ļîɱîţ ŕéšéţš éáŕļý ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Restart work when a limit resets early‬`;
+    }
+    return `Restart work when a limit resets early`;
+  }
   function settingsFirstMatesLabel() {
     switch (currentLanguage()) {
       case "ar":
@@ -286820,6 +286838,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesWorkRemovalUnfinished,
     settingsDevicesWorkStarting,
     settingsDevicesWorksOnce,
+    settingsEarlyResetDescription,
+    settingsEarlyResetTitle,
     settingsFirstMatesLabel,
     settingsFirstMatesListedAsWork,
     settingsFirstMatesRunsWork,
@@ -294665,6 +294685,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesWorkRemovalUnfinished": ["device"],
     "settingsDevicesWorkStarting": ["device"],
     "settingsDevicesWorksOnce": ["left"],
+    "settingsEarlyResetDescription": [],
+    "settingsEarlyResetTitle": [],
     "settingsFirstMatesLabel": [],
     "settingsFirstMatesListedAsWork": ["name"],
     "settingsFirstMatesRunsWork": [],
@@ -308242,6 +308264,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "project-batch-control": true,
     "cost-limit": true,
     "summary-point": true,
+    "early-reset": true,
     "crew-actions": [
       "consent",
       "Crew actions is the captain's choice of how much the crew does without a yes"
@@ -318411,6 +318434,15 @@ ${startersHtml()}`;
     /** Ends a refusal on one of that computer's own accounts on the captain's word (`AccountVault.tryAgain`). */
     "inf:sign-ins:try-again": {
       request: tuple([object({ accountId: string().min(1).max(256) })])
+    },
+    /**
+     * Ends the spent allowance held since `since` on one of that computer's
+     * own accounts before its named reset (`AccountVault.endSpentHold`), from
+     * the contract change `early-limit-reset`: the home read the same login
+     * with room again. A hold that began later stays.
+     */
+    "inf:sign-ins:limit-reset": {
+      request: tuple([object({ accountId: string().min(1).max(256), since: number() })])
     },
     /**
      * Check now in the allowance reader's sheet for one of that computer's

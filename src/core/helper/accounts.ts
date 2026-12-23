@@ -133,6 +133,13 @@ export type ComputerAccounts = {
    * names it.
    */
   refusedForLimit?: () => readonly LimitRefusal[];
+  /**
+   * The home read this account's login with room again (`earlyResets`): the
+   * spent allowance held since `since` ends, with the readings its refused
+   * turn left, which say 0% until the reset that did not wait. Settles once
+   * the allowance was read without them.
+   */
+  endSpentHold?: (accountId: string, since: number) => Promise<void>;
   /** Stops the clock that reads the allowance and renews what is expiring. */
   close: () => void;
   /**
@@ -508,6 +515,11 @@ export async function startComputerAccounts(
     },
     checkReader: (command) => sensor.checkReader(command),
     refusedForLimit: () => sensor.refusedForLimit(),
+    endSpentHold: async (accountId, since) => {
+      if (!vault.endSpentHold(accountId, since)) return;
+      pushed.forget(accountId);
+      await readAllowance("pushed");
+    },
     setAllowanceReader: (accountId, command) => {
       vault.setAllowanceReader(accountId, command);
       sensor.forget(accountId);

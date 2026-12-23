@@ -15,6 +15,7 @@ settings.md#fast-path-buttons
 settings.md#let-the-app-finish-what-a-crewmate-declared
 settings.md#whats-in-this-build
 settings.md#your-words-act-like-your-clicks
+subscriptions-and-quota.md#a-limit-that-resets-early
 subscriptions-and-quota.md#keeping-a-model-to-simple-work
 subscriptions-and-quota.md#opencodes-free-models
 subscriptions-and-quota.md#use-when-on-a-model

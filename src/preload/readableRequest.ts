@@ -261,6 +261,11 @@ export const REQUEST_COPY = {
     prefix: "",
   },
   // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
+  "inf:settings:early-reset:set": {
+    fallback: "Could not save the early reset setting. Please try again.",
+    prefix: "Could not save the early reset setting: ",
+  },
+  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
   "inf:settings:words-act:set": {
     fallback: "Could not save your words setting. Please try again.",
     prefix: "Could not save your words setting: ",

@@ -6081,6 +6081,8 @@
 "settingsDevicesWorkRemovalUnfinished" = "Su trabajo todavía no puede empezar: una eliminación anterior en %1$@ no ha terminado.";
 "settingsDevicesWorkStarting" = "Su trabajo en %1$@ está empezando.";
 "settingsDevicesWorksOnce" = "funciona una vez · quedan %1$@";
+"settingsEarlyResetDescription" = "When Infinitary reads that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, the work waits for that time.";
+"settingsEarlyResetTitle" = "Restart work when a limit resets early";
 "settingsFirstMatesLabel" = "Tus primeros oficiales";
 "settingsFirstMatesListedAsWork" = "%1$@ indica que este ordenador ejecuta trabajo, pero aquí no se ejecuta ninguno";
 "settingsFirstMatesRunsWork" = "Esta computadora acepta trabajo para él";

@@ -508,6 +508,29 @@ export function computerContract(
       expect(w.vault.cutOff(accounts.second)).toBeUndefined();
     });
 
+    // The captain's ask of December 2026: "when a quota reading shows a limit
+    // has reset earlier than it said, restart the work that limit stopped."
+    // The hold ends where the account lives, so each adapter carries it there.
+    it("ends a spent allowance held since the moment named through set, and never one held since another", async () => {
+      const { world: w, accounts } = await world();
+      const resetsAt = Date.now() + 6 * 24 * 3_600_000;
+      w.vault.noteCutOff(accounts.second, { class: "no_headroom", resetsAt });
+      const since = w.vault.cutOff(accounts.second)?.since ?? 0;
+      await w.computer.signIns.fresh();
+      const signIns = w.computer.signIns;
+      const holdOf = (accountId: string) =>
+        signIns.now()?.accounts.find((account) => account.id === accountId)?.spentHold;
+      expect(holdOf(accounts.second)).toEqual({ since, resetsAt });
+      expect(holdOf(accounts.claude)).toBeUndefined();
+
+      await signIns.set({ kind: "limit-reset", accountId: accounts.second, since: since - 1 });
+      expect(holdOf(accounts.second)).toEqual({ since, resetsAt });
+
+      await signIns.set({ kind: "limit-reset", accountId: accounts.second, since });
+      expect(w.vault.cutOff(accounts.second)).toBeUndefined();
+      expect(holdOf(accounts.second)).toBeUndefined();
+    });
+
     it("says no row for an account it no longer holds, so that account allows no project", async () => {
       const { world: w, accounts } = await world();
       await w.computer.signIns.fresh();

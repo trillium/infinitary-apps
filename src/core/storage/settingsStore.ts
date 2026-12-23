@@ -1586,6 +1586,15 @@ export class SettingsStore {
     this.set("tool-activity", enabled);
   }
 
+  /** Whether a limit a newer reading shows has reset restarts the work it stopped (`earlyResets`): default on. */
+  getEarlyReset(): boolean {
+    return this.get("early-reset") !== false;
+  }
+
+  setEarlyReset(enabled: boolean): void {
+    this.set("early-reset", enabled);
+  }
+
   /** Notifications when the window is not front (P2): default on. */
   getNotificationsEnabled(): boolean {
     return this.get("notifications") !== false;

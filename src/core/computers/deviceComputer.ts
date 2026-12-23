@@ -6,6 +6,7 @@ import type { DeviceSignIns } from "../devices/deviceSignIns";
 import type { PlacedCopies } from "../placed/placedCopies";
 import type { WorkDevices } from "../placed/workDevices";
 import type { SaidPolicies } from "../policy/computerPolicies";
+import { spentHoldOf } from "../quota/earlyReset";
 import { readerlessOf } from "../quota/readerless";
 import type { AccountChange, Computer, SignInsNow } from "./computers";
 
@@ -38,6 +39,7 @@ export function signInsNowOf(said: ComputerSignIns, now: number): SignInsNow {
       onTerminalLogin: row.claudeLogin === "terminal" || row.antigravityLogin === "terminal",
       onAccess: row.access !== undefined || row.setupToken === true,
       spent: standingCutOff(row, now)?.class === "no_headroom",
+      ...spentHoldOf(standingCutOff(row, now)),
       ...(row.organization ? { organization: row.organization } : {}),
       ...(row.identity ? { identity: row.identity } : {}),
       ...(row.setupToken && row.tokenLogin?.login ? { tokenLogin: row.tokenLogin.login } : {}),
@@ -148,6 +150,8 @@ function setThere(signIns: DeviceSignIns, deviceId: string, change: AccountChang
       return signIns.allowNewProject(deviceId, change.accountId, change.projectId);
     case "refusal":
       return signIns.setRefusal(deviceId, change.accountId, change.refused);
+    case "limit-reset":
+      return signIns.endSpentHold(deviceId, change.accountId, change.since);
     default:
       return signIns.setAccount(deviceId, change);
   }

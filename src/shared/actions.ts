@@ -34,6 +34,7 @@ import {
 } from "./devices";
 import { offerParts, packageRouteSaid } from "./deviceUpdateNudge";
 import { type DictationKey, type DictationSettings, dictationKeySchema } from "./dictation";
+import { earlyResetLines } from "./earlyResetActions";
 import { FONT_SLOTS, type FontChoices, type FontSlot, fontFamilySchema } from "./fonts";
 import { hostOfAddress, kindByName } from "./forge";
 import { signInHost } from "./forgeKinds";
@@ -244,6 +245,7 @@ const actionLines = {
   ...modelPinLines,
   ...wordsActLines,
   ...toolActivityLines,
+  ...earlyResetLines,
   ...cardPressLines,
   "project-setup": {
     area: "projects",

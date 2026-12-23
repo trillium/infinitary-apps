@@ -1606,6 +1606,7 @@ declare module "@infinitary/contracts" {
     | "device-rename"
     | "device-try-again"
     | "dictation"
+    | "early-reset"
     | "firstmate-account"
     | "firstmate-model"
     | "font"

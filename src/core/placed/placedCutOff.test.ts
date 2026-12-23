@@ -10,6 +10,7 @@ import { computerSelectors, homeAttachment } from "../../../tests/helpers/accoun
 import { startStubApi } from "../../../tests/helpers/anthropicDialect";
 import { claimedPort } from "../../../tests/helpers/claimedPort";
 import { keepCrewGroupsOff } from "../../../tests/helpers/crewGroupsOff";
+import { earlyResetCases } from "../../../tests/helpers/earlyResetCases";
 import { manualClock } from "../../../tests/helpers/manualClock";
 import { piStubRuntime } from "../../../tests/helpers/piStubRuntime";
 import { homeWorkspace } from "../../../tests/helpers/placedHome";
@@ -129,7 +130,7 @@ type Clock = ReturnType<typeof sharedClock>;
  * A Claude credential that reads healthy, with no keychain. Signing in
  * again there writes the credential anew, which its next read sees.
  */
-function claudeCredential(login: string) {
+function claudeCredential(login: string, email?: string) {
   let written = 1;
   const backend: AccountBackend = {
     id: "claude",
@@ -139,6 +140,7 @@ function claudeCredential(login: string) {
     health: async () => ({
       state: "healthy",
       authType: "oauth",
+      ...(email ? { identity: { label: email } } : {}),
       stamp: { login, written: `file:${written}`, client: "2.1.234" },
     }),
     renew: async () => ({ outcome: "renewed" }),
@@ -252,6 +254,7 @@ function startHome(options: {
   pairing: () => DevicePairing;
   clock: Clock;
   piRuntime: ModelRuntime;
+  login?: string | undefined;
 }) {
   const now = options.clock.now;
   const db = openDatabase(options.userData);
@@ -262,7 +265,7 @@ function startHome(options: {
   const devices = new WorkDevices();
   // This Mac's own Claude sign-in, which serves its Firstmate and crew here.
   const vault = AccountVault.create(paths, {
-    backends: [claudeCredential("this-mac-login").backend],
+    backends: [claudeCredential("this-mac-login", options.login).backend],
     modelsForAccount: ({ providerId }) =>
       providerId === CLAUDE_PROVIDER_ID ? claudeAvailableModels() : [],
   });
@@ -414,6 +417,8 @@ function startHome(options: {
   let connection: HomeConnection | undefined;
   return {
     settings,
+    signIns,
+    devices,
     accountOf: (deviceId: string, task: string) => placed.accountOf(deviceId, task),
     /** Waits behind the branch an idle end brings here on its own, one task at a time. */
     branchHome: (task: string) => placed.bringBranchHome(task),
@@ -456,7 +461,7 @@ const API_ACCOUNT = "studio-claude-api";
 const FABLE = "claude-fable-5-2";
 
 /** This Mac and its joined Mac mini with its own Claude subscription. */
-async function world(options: { api?: boolean } = {}) {
+async function world(options: { api?: boolean; login?: string } = {}) {
   const clock = sharedClock();
   const claude = scriptedClaude();
   const api = await startStubApi(() => true);
@@ -475,7 +480,14 @@ async function world(options: { api?: boolean } = {}) {
   };
   stops.push(() => pairing?.dispose());
   const port = await claimedPort();
-  let home = startHome({ userData, port, pairing: pairingNow, clock, piRuntime });
+  let home = startHome({
+    userData,
+    port,
+    pairing: pairingNow,
+    clock,
+    piRuntime,
+    login: options.login,
+  });
   stops.push(() => home.quit());
   await home.listen();
   // Another Mac, as a Mac added by its address is found to be.
@@ -497,7 +509,7 @@ async function world(options: { api?: boolean } = {}) {
   // The Mac mini's own Claude sign-in, on the shared clock, before its helper
   // starts, in the store `startComputerAccounts` builds: until its Claude
   // Code's list is read, the account serves Claude's shipped list.
-  const credential = claudeCredential("mac-mini-login");
+  const credential = claudeCredential("mac-mini-login", options.login);
   const computerStore = createAccountStore(
     { accountsDir: join(dataDir, "accounts") },
     {
@@ -586,6 +598,7 @@ async function world(options: { api?: boolean } = {}) {
     allowance: () => null,
     readAllowance: async () => null,
     setKeepGoingOnCredits: () => {},
+    endSpentHold: async (accountId, since) => void computerVault.endSpentHold(accountId, since),
     noteCutOff,
     recordTokenReading: () => {},
     recordClaudeRateLimit: () => {},
@@ -712,7 +725,14 @@ async function world(options: { api?: boolean } = {}) {
       await home.quit();
       pairing?.dispose();
       pairing = undefined;
-      home = startHome({ userData, port, pairing: pairingNow, clock, piRuntime });
+      home = startHome({
+        userData,
+        port,
+        pairing: pairingNow,
+        clock,
+        piRuntime,
+        login: options.login,
+      });
       home.supervisor.reconcileCutOffs();
       await home.listen();
     },
@@ -1163,3 +1183,6 @@ describe("a Use on limit saved on another computer before this home hears of it"
     await home.branchHome("t1");
   });
 });
+
+// The fork's early reset over this same world (docs/quota.md, "A limit that resets early").
+earlyResetCases(world);

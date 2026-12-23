@@ -372,6 +372,7 @@ The fact lives on the account's registry row (`cutOff`, additive: a row an older
     It also clears on the captain's "Try <provider> again" on the first mate's spent-allowance card, offered once the captain's recheck from the card leaves the seat paused, whether or not its reading was taken (`AccountVault.tryPastSpent`).
     The client can answer on a login the store does not name, such as a token a launcher passes it, and only the provider sees that one, so the account then goes by the provider's answers rather than its allowance reading (`AccountRecord.goesByAnswers`, which `Flagship.pause` reads) until the provider refuses it again or the store names another login.
     The next turn is the attempt: served, the seat stays on the account; refused, the hold, its refused reading and the pause come back, at the cost of that one refused request.
+    A Claude account's hold also ends when another account of the same login reads room again ("A limit that resets early", below).
   - `signed_out` clears when the store is written again, names another login, or the provider accepts that same login again.
     A dead login cannot renew itself, so a rewrite is a new sign-in (or a renewal that worked).
     A still-live login never rewrites itself, so a good allowance reading or a turn that succeeded on it clears the mark too (`AccountVault.noteAccepted`), and so does the row's Sign in once it ends, since a store the app cannot read shows no rewrite of the new login.
@@ -393,6 +394,37 @@ The fact lives on the account's registry row (`cutOff`, additive: a row an older
 - **A refusal never renews.**
   `AccountVault.renew` answers `withheld` without asking the backend while a refusal stands; the health tick already skips a degraded account, and the sensor's 401 path reads `withheld` as `renewal_withheld` (not knowing), never a sign-out.
   A lost sign-in may still renew: only a 401 renews, and that is the path to proof.
+
+### A limit that resets early
+
+A provider can reset a limit before the time its refusal named.
+A Claude setup-token account with no reader never learns it: its only readings are its own turns, and while it is held it runs none.
+Another account of the same login, on this computer or any other, is still read, so its reading ends the hold (`earlyResets`, `src/core/quota/earlyReset.ts`).
+
+- **When it runs.**
+  At every new allowance reading: the home's own, and each one a computer that runs work reports (`onQuotaRefreshed` and `syncCards` in `src/core/accounts/homeAccountUpkeep.ts`).
+- **Which hold.**
+  A spent allowance (`no_headroom`) standing on a Claude account of any computer (`AccountNow.spentHold`).
+  A refusal, a lost sign-in and a hold on one model stay as they are.
+- **Which reading ends it.**
+  One of the same login: the same email, or the same setup-token file while the login is not read yet, and never two organizations that both name themselves and differ.
+  It was measured at least ten minutes after the stop, is not stale, belongs to an account that is not held itself (a held one's row says 0% until its named reset), shows every window that was spent, and has more than 10% left in each window it shows (`CREW_NEAR_FLOOR_PERCENT`).
+  The spent windows are those whose reset the hold's own row names, or the session and the week when it names none.
+  A row made of an account's own turns has no measured time, so it never counts.
+- **What happens.**
+  The home ends the hold through the computer port: `limit-reset`, on a computer that runs work the order `inf:sign-ins:limit-reset`, sent only while it is in reach and lists the `early-limit-reset` contract change.
+  The order names when the hold began, so a refusal met since stays (`AccountVault.endSpentHold`).
+  The refused turn's readings end with the hold, so the row reads unknown until the account's next turn, not 0%.
+  The lanes then go on as after any ended hold (`docs/inbox.md`, "A lane on a withheld account"): one `provider-back` wake and one turn for each task that waited, while a task put back in the backlog stays there.
+  An order that fails is logged and tried again at the next reading.
+- **Refused again.**
+  When the account is refused again for the same reset, the reading was wrong about it, so the rule leaves that hold until the login has read spent and then shows room again.
+  This memory lasts while the app runs.
+- **The switch.**
+  Settings → Intelligence, Restart work when a limit resets early (settings key `early-reset`), on unless the person turns it off, and the first mate's `app_change` line `early-reset`.
+  Off, a held account waits for the reset its provider named.
+
+`src/core/quota/earlyReset.test.ts` holds the rule, `earlyReset.home.test.ts` the home's own store and row, `placedCutOff.test.ts` (its cases in `tests/helpers/earlyResetCases.ts`) the stopped tasks on another computer, and `tests/e2e/early-limit-reset.spec.ts` the built app and its switch.
 
 ## Which account serves
 

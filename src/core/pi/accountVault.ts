@@ -868,6 +868,18 @@ export class AccountVault {
     if (this.cutOff(accountId)?.class === "no_headroom") this.clearCutOff(accountId);
   }
 
+  /**
+   * Another account of the same login was read with room again
+   * (`earlyResets`): ends the spent allowance held since `since`, never one
+   * held after it. Answers whether it ended one.
+   */
+  endSpentHold(accountId: string, since: number): boolean {
+    const standing = this.cutOff(accountId);
+    if (standing?.class !== "no_headroom" || standing.since !== since) return false;
+    this.clearCutOff(accountId);
+    return true;
+  }
+
   /** Whether the account goes by its provider's answers past its reading (`tryPastSpent`). */
   goesByAnswers(accountId: string): boolean {
     return this.registry.accounts.find((entry) => entry.id === accountId)?.goesByAnswers === true;

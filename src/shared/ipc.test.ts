@@ -851,6 +851,8 @@ describe("ipc contract", () => {
       "inf:settings:cursorless-engine:set",
       "inf:settings:decisions",
       "inf:settings:decisions:set",
+      "inf:settings:early-reset:get",
+      "inf:settings:early-reset:set",
       "inf:settings:firstmate-account:get",
       "inf:settings:firstmate-account:set",
       "inf:settings:firstmate-model:get",

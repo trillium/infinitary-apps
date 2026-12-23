@@ -746,6 +746,11 @@ export function createApi(
       getUsageConnection: () => invoke("inf:settings:usage-connection:get"),
       saveUsageConnection: (input) => invoke("inf:settings:usage-connection:save", input),
       removeUsageConnection: () => invoke("inf:settings:usage-connection:remove"),
+      getEarlyReset: () => invoke("inf:settings:early-reset:get"),
+      setEarlyReset: (enabled) =>
+        readableRequest("inf:settings:early-reset:set", () =>
+          invoke("inf:settings:early-reset:set", enabled),
+        ),
       getWordsAct: () => invoke("inf:settings:words-act:get"),
       setWordsAct: (enabled) =>
         readableRequest("inf:settings:words-act:set", () =>

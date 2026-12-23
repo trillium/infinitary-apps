@@ -119,6 +119,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "card-press": { unreadable: "act" },
   "words-act-like-clicks": { unreadable: "home" },
   "tool-activity": { unreadable: "home" },
+  "early-reset": { unreadable: "home" },
   "update-install": { unreadable: "act" },
   "update-later": { unreadable: "act" },
   "home-update-install": { unreadable: "act" },

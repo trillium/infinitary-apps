@@ -5315,6 +5315,8 @@
   {"said":{"m":"settingsDevicesWorkRemovalUnfinished","a":{"device":"‹device›"}},"words":"Its work cannot start yet: an earlier removal on ‹device› has not finished."},
   {"said":{"m":"settingsDevicesWorkStarting","a":{"device":"‹device›"}},"words":"Its work on ‹device› is starting."},
   {"said":{"m":"settingsDevicesWorksOnce","a":{"left":"‹left›"}},"words":"works once · ‹left› left"},
+  {"said":{"m":"settingsEarlyResetDescription"},"words":"When Infinitary reads that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, the work waits for that time."},
+  {"said":{"m":"settingsEarlyResetTitle"},"words":"Restart work when a limit resets early"},
   {"said":{"m":"settingsFirstMatesLabel"},"words":"Your first mates"},
   {"said":{"m":"settingsFirstMatesListedAsWork","a":{"name":"‹name›"}},"words":"‹name› lists this computer as one that runs work; none runs here"},
   {"said":{"m":"settingsFirstMatesRunsWork"},"words":"This computer takes work for it"},

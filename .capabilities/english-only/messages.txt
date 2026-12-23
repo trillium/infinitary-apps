@@ -537,6 +537,8 @@ settingsDevicesTokenProvider
 settingsDevicesTokenTitle
 settingsDevicesTokenUnavailable
 settingsDevicesTokenUpdate
+settingsEarlyResetDescription
+settingsEarlyResetTitle
 settingsForgeCommitIdentitySummary
 settingsGeneralWebView
 settingsGeneralWebViewBeside

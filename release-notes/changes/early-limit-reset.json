@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "early-limit-reset",
+      "kind": "feature",
+      "area": "subscriptions",
+      "title": "Work a Claude limit stopped goes on by itself when the limit resets early",
+      "body": "When Claude resets a limit before the time it named and one of your computers reads that login with room again, Infinitary restarts the tasks that limit stopped, on every computer that uses the login. Each stopped task goes on once, and a task you put back in the backlog stays there. To always wait for the named time, turn off Restart work when a limit resets early in Settings, Intelligence.",
+      "noPicture": "A row with a switch is added to Settings, Intelligence; nothing else on screen changes.",
+      "docsSite": ["subscriptions-and-quota"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

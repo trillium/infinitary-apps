@@ -6770,6 +6770,8 @@
     <string name="settingsDevicesWorkRemovalUnfinished">它的工作暫時無法開始：%1$s 上先前的一次移除還沒有完成。</string>
     <string name="settingsDevicesWorkStarting">%1$s 上的工作正在啟動。</string>
     <string name="settingsDevicesWorksOnce">只能用一次 · 剩餘 %1$s</string>
+    <string name="settingsEarlyResetDescription">When Infinitary reads that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, the work waits for that time.</string>
+    <string name="settingsEarlyResetTitle">Restart work when a limit resets early</string>
     <string name="settingsFirstMatesLabel">你的大副</string>
     <string name="settingsFirstMatesListedAsWork">%1$s 將這台電腦列為執行工作的電腦，但這裡沒有執行任何工作</string>
     <string name="settingsFirstMatesRunsWork">這台電腦為它接工作</string>

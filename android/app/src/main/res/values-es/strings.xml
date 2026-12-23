@@ -7222,6 +7222,8 @@
     <string name="settingsDevicesWorkRemovalUnfinished">Su trabajo todavía no puede empezar: una eliminación anterior en %1$s no ha terminado.</string>
     <string name="settingsDevicesWorkStarting">Su trabajo en %1$s está empezando.</string>
     <string name="settingsDevicesWorksOnce">funciona una vez · quedan %1$s</string>
+    <string name="settingsEarlyResetDescription">When Infinitary reads that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, the work waits for that time.</string>
+    <string name="settingsEarlyResetTitle">Restart work when a limit resets early</string>
     <string name="settingsFirstMatesLabel">Tus primeros oficiales</string>
     <string name="settingsFirstMatesListedAsWork">%1$s indica que este ordenador ejecuta trabajo, pero aquí no se ejecuta ninguno</string>
     <string name="settingsFirstMatesRunsWork">Esta computadora acepta trabajo para él</string>

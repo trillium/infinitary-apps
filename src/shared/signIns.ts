@@ -566,6 +566,17 @@ export const signInOrders = {
     response: okSchema,
   },
   /**
+   * Ends the spent allowance held since `since` on one of that computer's
+   * own accounts before its named reset (`AccountVault.endSpentHold`), from
+   * the contract change `early-limit-reset`: the home read the same login
+   * with room again. A hold that began later stays.
+   */
+  "inf:sign-ins:limit-reset": {
+    effect: "change",
+    request: z.tuple([z.object({ accountId: z.string().min(1).max(256), since: z.number() })]),
+    response: okSchema,
+  },
+  /**
    * Check now in the allowance reader's sheet for one of that computer's
    * own accounts: runs the command once there and answers what it read,
    * saving nothing (the contract change `allowance-reader`).

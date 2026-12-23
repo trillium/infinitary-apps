@@ -26,6 +26,7 @@ import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneSwipeDecideMotion
 import com.getinfinitary.kit.PhoneSwipeToDecide
 import com.getinfinitary.kit.StandInComputer
+import com.getinfinitary.kit.flag
 import com.getinfinitary.kit.get
 import com.getinfinitary.kit.list
 import com.getinfinitary.kit.text
@@ -292,15 +293,16 @@ class CardDeckTest : PhoneScreenFixture() {
         compose.onNodeWithTag("card-deck").assertExists()
         ask(computer, "ask-20", "cards.next")
         assertRan(computer, "ask-20")
-        // The deck's front card changes as its page settles, so a Done sent at once is answered try again until the note is in front.
-        var answer = ""
-        for (round in 0 until 20) {
-            ask(computer, "ask-21-$round", "cards.done")
-            answer = answerTo(computer, "ask-21-$round").toString()
-            if (answer.contains("\"ran\"")) break
+        // The deck's front card follows a redraw, so a Done sent at once may still be answered try again.
+        ask(computer, "ask-21", "cards.done")
+        var answer = answerTo(computer, "ask-21")
+        for (round in 1 until 20) {
+            if (answer["ran"].flag) break
             compose.mainClock.advanceTimeBy(200)
+            ask(computer, "ask-21-$round", "cards.done")
+            answer = answerTo(computer, "ask-21-$round")
         }
-        assertTrue("Done never answered ran: $answer", answer.contains("\"ran\""))
+        assertTrue("Done never answered ran: $answer", answer["ran"].flag)
         untilNamed("the note's Done to reach the computer") { computer.invokes.any { it["channel"].text == PhoneCardRequest.`noteDone`.raw && it["args"].list[0].text == "c-note" } }
         untilNamed("the note to leave the deck") { session.cards.value.none { it.id == "c-note" } }
     }

@@ -120,6 +120,20 @@ class PhoneWindowRunsTest {
         assertEquals(PhoneWindowRun.noCardShown, list.first { it["id"].text == "cards.done" }["refusal"].text)
     }
 
+    @Test fun aFrontThatLagsAShownCardIsStillTheCardJustSent() {
+        val note = card("b", "noteDone" to PhoneJson.obj("label" to id("Got it")))
+        val cards = listOf(card("a"), note, card("c"))
+        val shown = mutableListOf<String>()
+        val home = home(cards, front = "a").also { it.showCard = { c -> shown += c.id } }
+        val rows = PhoneWindowRuns().also { it.screen = home }
+        fun ask(vararg words: JsonElement) = runBlocking { rows.answer("inf:window:run", words.toList()) }
+        assertEquals(true, ask(id("cards.next"))["ran"].flag)
+        // Home has not redrawn: the card in front is still a, yet a Done meets the note just sent.
+        assertEquals(PhoneWindowRun.notRun.replace("{command}", "cards.done"), ask(id("cards.done"))["message"].text)
+        assertEquals(true, ask(id("cards.next"))["ran"].flag)
+        assertEquals(listOf("b", "c"), shown)
+    }
+
     @Test fun aRowNotDrawnYetIsTryAgainNotAMissingButton() {
         val home = home(listOf(card("a", "noteDone" to PhoneJson.obj("label" to id("Got it")), "actions" to JsonArray(emptyList()))), front = "a")
         val rows = PhoneWindowRuns().also { it.screen = home }

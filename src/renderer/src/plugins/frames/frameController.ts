@@ -39,7 +39,7 @@ import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fet
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
 import type { ReadExecutor } from "../reads/executor";
-import { FrameHatsAsk, type HatsRead, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
+import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
 import { StoreSeen } from "./storeSeen";

@@ -65,7 +65,12 @@ export class FrameHatsAsk {
    * place and act name this read by; the page first sets `leading`, Line
    * height for hats' spacing or null for its own (docs/hats.md).
    */
-  async read(send: HatsSend | undefined, view: HatsView, leading: number | null, empty?: NoHintBox) {
+  async read(
+    send: HatsSend | undefined,
+    view: HatsView,
+    leading: number | null,
+    empty?: NoHintBox,
+  ) {
     if (!send) return undefined;
     const seq = this.next();
     const answer = await this.ask(seq, "hats-lines", () =>

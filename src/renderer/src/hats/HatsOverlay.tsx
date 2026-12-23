@@ -192,7 +192,9 @@ export function HatsOverlay() {
       // wait reads the draft's words where they end up.
       if (moved) await Promise.resolve();
       if (stopped) return;
-      const pages = hasFramePages() ? readFrameLines(spacing.current?.leading() ?? null, view.settings.noHintBox) : null;
+      const pages = hasFramePages()
+        ? readFrameLines(spacing.current?.leading() ?? null, view.settings.noHintBox)
+        : null;
       // The pages' last hats stay drawn and allocated until they answer, so a card's hat neither blinks nor changes letter; a closed card's go at once.
       showKept();
       if (!pages) {

@@ -43,10 +43,17 @@ export const hatsLines = {
       showOnStart: (c as HatsSettings).showOnStart,
       stability: (c as HatsSettings).stability ?? DEFAULT_HAT_STABILITY,
     }),
-    // The trail passes the whole value read after the change, so the line names every part of it.
+    // The trail passes the whole value read after the change, so the line names every part of it,
+    // in the 64 characters an Activity line's title keeps whole (`TASK_TITLE_MAX`).
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) =>
-      `Cursorless hats ${v.enabled === false ? "off" : v.enabled ? "on" : "unchanged"}${v.stability === undefined ? "" : `, hat stability ${v.stability}`}`,
+      [
+        `Cursorless hats ${v.enabled === false ? "off" : v.enabled ? "on" : "unchanged"}`,
+        ...(v.showOnStart === undefined
+          ? []
+          : [v.showOnStart ? "shown at start" : "hidden at start"]),
+        ...(v.stability === undefined ? [] : [`hat stability ${v.stability}`]),
+      ].join(", "),
   },
   "cursorless-cheatsheet": {
     area: "general",

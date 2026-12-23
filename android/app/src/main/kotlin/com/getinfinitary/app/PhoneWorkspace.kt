@@ -616,7 +616,7 @@ fun PhoneWorkspace(
             }
             val panelShown = if (wide) !folded && !maximized else shown != PhoneTab.Home
             val sizeControl = if (wide && homeStage.isNotEmpty()) CardSizeControl(maximized) { foldPrefs.maximize(!maximized) } else null
-            SideEffect { voiceMover.sizeOffered = sizeControl != null }
+            SideEffect { voiceMover.sizeOffered = sizeControl != null; runHome.messageBox = { !maximized } }
             CompositionLocalProvider(LocalStylus provides stylus, LocalCrewGrouping provides phoneGrouping) {
             PhonePagesBox(room, choices, pages, keyboard, Modifier.weight(1f).fillMaxWidth()) {
                 if (panelShown) {

@@ -115,7 +115,8 @@ export function startStaleCards(options: {
           newestCards.set(key, cards.newestForTask(card.taskId, card.author));
         const newest = newestCards.get(key);
         return newest && newest.id !== card.id && newest.createdAt > since
-          ? { at: newest.createdAt, detail: staleDetail(`a newer card titled "${newest.title}"`) }
+          ? // i18n-exempt: served to the decision model, never shown to a person
+            { at: newest.createdAt, detail: staleDetail(`a newer card titled "${newest.title}"`) }
           : undefined;
       },
       captainChoseAt: (card, project, since) => {
@@ -134,6 +135,7 @@ export function startStaleCards(options: {
         return {
           at: chosen.resolvedAt,
           task: task.key,
+          // i18n-exempt: served to the decision model, never shown to a person
           detail: staleDetail(`the card "${title}", button "${button}"`),
         };
       },

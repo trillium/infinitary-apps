@@ -11,7 +11,6 @@ import type { InboxStore } from "../storage/inboxStore";
 import type { RunWatch, RunWatchReading, TaskDelivery } from "../storage/taskRecords";
 import type { ChangeEvidenceUpdate } from "../tasks/taskDeliveries";
 import { TaskService } from "../tasks/taskService";
-import { afterAllowanceReset } from "./allowanceSpread";
 import { observeRunFailures } from "./checkRepair";
 import type { RunBatchFacts } from "./deliveryWakes";
 import type { TypedWake } from "./wakes";
@@ -196,10 +195,7 @@ export class RunWatcher {
         if (transient && now - watch.since < RUN_WATCH_BOUND_MS) {
           this.update(taskId, watch, {
             ...watch,
-            nextAt: Math.max(
-              now + RUN_WATCH_TICK_MS,
-              resetAt === undefined ? 0 : afterAllowanceReset(resetAt, key),
-            ),
+            nextAt: Math.max(now + RUN_WATCH_TICK_MS, resetAt ?? 0),
           });
           return;
         }

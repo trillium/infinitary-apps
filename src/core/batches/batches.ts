@@ -38,6 +38,7 @@ import {
   ForgeError,
   type ForgePull,
   type ForgeReadiness,
+  callingGitHub,
   isSignInForgeFailure,
   isTransientForgeFailure,
   requestLinkAtRepo,
@@ -929,13 +930,15 @@ export class Batches {
 
   /** One step of a project's line and batch, from what the host reads now. */
   pass(repoId: string): Promise<void> {
-    return this.serial(repoId, () => this.step(repoId)).catch((caught: unknown) => {
-      // A sign-in, the network or a busy host: the next pass reads again.
-      if (!isSignInForgeFailure(caught) && !isTransientForgeFailure(caught))
-        console.warn(
-          `[batches] ${repoId}: ${caught instanceof ForgeError ? caught.message : gitFailure(caught)}`,
-        );
-    });
+    return this.serial(repoId, () => callingGitHub("batches", () => this.step(repoId))).catch(
+      (caught: unknown) => {
+        // A sign-in, the network or a busy host: the next pass reads again.
+        if (!isSignInForgeFailure(caught) && !isTransientForgeFailure(caught))
+          console.warn(
+            `[batches] ${repoId}: ${caught instanceof ForgeError ? caught.message : gitFailure(caught)}`,
+          );
+      },
+    );
   }
 
   /**

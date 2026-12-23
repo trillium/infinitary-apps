@@ -2,7 +2,6 @@ import { allowanceResetOf, type ForgeCheckState } from "../forge";
 import type { InboxStore } from "../storage/inboxStore";
 import { standingBaselineChecks } from "../tasks/dependencyWaits";
 import type { TaskService } from "../tasks/taskService";
-import { afterAllowanceReset } from "./allowanceSpread";
 import { CHECK_WATCH_SLOW_MS } from "./checkWatch";
 import type { TypedWake } from "./wakes";
 
@@ -116,12 +115,7 @@ export class MainCheckWatcher {
     if (read.kind !== "read" || !BRANCH_SHA.test(read.sha)) {
       this.retryAfter.set(
         repoId,
-        Math.max(
-          now + CHECK_WATCH_SLOW_MS,
-          read.kind === "failed" && read.retryAt !== undefined
-            ? afterAllowanceReset(read.retryAt, repoId)
-            : 0,
-        ),
+        Math.max(now + CHECK_WATCH_SLOW_MS, read.kind === "failed" ? (read.retryAt ?? 0) : 0),
       );
       return;
     }

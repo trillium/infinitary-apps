@@ -20,6 +20,14 @@ const CALLERS = {
   downloadArtifact: "crew-artifact",
   githubRead: "crew-read",
   githubWrite: "crew-write",
+  mergePullRequest: "merge",
+  mergedStory: "merge",
+  removeQueuedApproval: "merge",
+  mergeReview: "merge-review",
+  reviewGate: "review-gate",
+  closePullRequest: "pull-close",
+  sendWriteAsk: "approved-write",
+  sendTakenIntegrationAsk: "approved-write",
 } as const satisfies Partial<Record<keyof CrewSupervisorOptions, string>>;
 
 /** Names each hook in place, so the options' getters stay getters. */

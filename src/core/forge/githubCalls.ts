@@ -5,7 +5,8 @@ import { AsyncLocalStorage } from "node:async_hooks";
  * "Counting GitHub calls"). Every program signed in as the same person shares
  * one allowance and GitHub names no caller, so the app tallies its own calls
  * by the part that made them and writes them beside GitHub's own used count;
- * the difference is what other programs spent. `GET /rate_limit` is not read:
+ * the difference is what other programs spent, or what the app spent before
+ * the count began. `GET /rate_limit` is not read:
  * it reports a different counter from the one GitHub enforces.
  */
 
@@ -24,10 +25,13 @@ type Tally = {
   used: number;
   limit: string;
   spent: boolean;
+  since: number;
   writtenAt?: number;
   unwritten: boolean;
-  callers: Map<string, { calls: number; unchanged: number }>;
+  callers: Map<string, Row>;
 };
+
+type Row = { calls: number; unchanged: number; refused: number };
 
 /**
  * `base`, tallying every answer that carries GitHub's used count; any other
@@ -50,22 +54,35 @@ export function countedGitHubCalls(
     const resource = response.headers.get("x-ratelimit-resource") ?? "core";
     const key = `${url.host} ${resource}`;
     let tally = tallies.get(key);
-    // A later reset opens a new window; an earlier one is a slow answer from the last.
+    // A slow answer from the last window: its used count and its "spent" are not this one's.
+    if (tally && reset < tally.reset) return;
     if (!tally || reset > tally.reset) {
       if (tally?.unwritten) write(line(key, tally));
-      tally = { reset, used: 0, limit: "", spent: false, unwritten: false, callers: new Map() };
+      tally = {
+        reset,
+        used: 0,
+        limit: "",
+        spent: false,
+        since: now(),
+        unwritten: false,
+        callers: new Map(),
+      };
       tallies.set(key, tally);
     }
     // Answers arrive out of order, and the used count only rises within a window.
-    if (reset === tally.reset) tally.used = Math.max(tally.used, used);
+    tally.used = Math.max(tally.used, used);
     tally.limit = response.headers.get("x-ratelimit-limit") ?? tally.limit;
     const name = caller.getStore() ?? "other";
-    const row = tally.callers.get(name) ?? { calls: 0, unchanged: 0 };
+    const row = tally.callers.get(name) ?? { calls: 0, unchanged: 0, refused: 0 };
+    const spent = response.headers.get("x-ratelimit-remaining") === "0";
+    // The call that takes the last of the allowance answers 200 with none remaining; only
+    // the ones refused after it leave GitHub's used count where it was.
     if (response.status === 304) row.unchanged += 1;
+    else if (spent && (response.status === 403 || response.status === 429)) row.refused += 1;
     else row.calls += 1;
     tally.callers.set(name, row);
     tally.unwritten = true;
-    const newlySpent = !tally.spent && response.headers.get("x-ratelimit-remaining") === "0";
+    const newlySpent = !tally.spent && spent;
     tally.spent ||= newlySpent;
     const at = now();
     if (!newlySpent && tally.writtenAt !== undefined && at - tally.writtenAt < GITHUB_CALLS_LINE_MS)
@@ -90,14 +107,18 @@ export function countedGitHubCalls(
 /** One window's tally so far, the caller that spent most first. */
 function line(key: string, tally: Tally): string {
   const rows = [...tally.callers].sort(([, a], [, b]) => b.calls - a.calls);
-  const total = (field: "calls" | "unchanged") =>
-    rows.reduce((sum, [, row]) => sum + row[field], 0);
+  const total = (field: keyof Row) => rows.reduce((sum, [, row]) => sum + row[field], 0);
   const each = rows
-    .map(([name, row]) =>
-      row.unchanged ? `${name} ${row.calls} (+${row.unchanged} unchanged)` : `${name} ${row.calls}`,
-    )
+    .map(([name, row]) => {
+      const apart = [
+        ...(row.unchanged ? [`+${row.unchanged} unchanged`] : []),
+        ...(row.refused ? [`+${row.refused} refused`] : []),
+      ];
+      return apart.length ? `${name} ${row.calls} (${apart.join(", ")})` : `${name} ${row.calls}`;
+    })
     .join(", ");
-  return `${key}: used ${tally.used} of ${tally.limit}, resets ${new Date(tally.reset * 1000).toISOString()}; this app ${total("calls")} counted and ${total("unchanged")} unchanged: ${each}`;
+  const iso = (ms: number) => new Date(ms).toISOString();
+  return `${key}: used ${tally.used} of ${tally.limit}, resets ${iso(tally.reset * 1000)}; this app since ${iso(tally.since)}: ${total("calls")} counted, ${total("unchanged")} unchanged and ${total("refused")} refused: ${each}`;
 }
 
 /** `base`, counting under `name` the calls no caller has named. */

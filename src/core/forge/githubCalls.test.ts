@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { id, setup as batchHome } from "../../../tests/helpers/batchesHarness";
 import type { CrewSupervisorOptions } from "../orchestrator/crewSupervisorOptions";
 import { namedGitHubCallers } from "../orchestrator/githubCallers";
 import { countedGitHubCalls, fetchCountedAs } from "./githubCalls";
@@ -51,7 +52,7 @@ function setup() {
 }
 
 const HEADLINE = "api.github.com core: used";
-const RESETS = "resets 2026-12-23T03:00:36.000Z; this app";
+const RESETS = "resets 2026-12-23T03:00:36.000Z; this app since 2026-12-23T02:00:50.000Z:";
 
 describe("the GitHub calls log", () => {
   it("says GitHub's used count beside each caller's calls, unchanged answers apart", async () => {
@@ -67,23 +68,31 @@ describe("the GitHub calls log", () => {
     pass(5 * MINUTE);
     await call({ used: 143 }, watch);
     expect(lines).toEqual([
-      `${HEADLINE} 76 of 5000, ${RESETS} 1 counted and 0 unchanged: check-watch 1`,
-      `${HEADLINE} 143 of 5000, ${RESETS} 4 counted and 1 unchanged: check-watch 3 (+1 unchanged), other 1`,
+      `${HEADLINE} 76 of 5000, ${RESETS} 1 counted, 0 unchanged and 0 refused: check-watch 1`,
+      `${HEADLINE} 143 of 5000, ${RESETS} 4 counted, 1 unchanged and 0 refused: check-watch 3 (+1 unchanged), other 1`,
     ]);
   });
 
-  it("closes a window's tally when the next opens, and says at once that one is spent", async () => {
-    const { lines, call } = setup();
-    await call({ used: 4998 });
+  it("says at once that a window is spent, and counts the calls refused after it apart", async () => {
+    const { lines, call, pass } = setup();
     await call({ used: 4999 });
+    // The call that takes the last of the allowance is answered, with none remaining.
+    await call({ used: 5000 });
     await call({ used: 5000, status: 403 });
+    await call({ used: 5000, status: 429 });
+    pass(MINUTE);
+    const next = RESET + 3600;
+    await call({ used: 1, reset: next });
+    // A slow answer from the last window neither counts here nor marks this one spent.
     await call({ used: 5000, status: 403 });
-    await call({ used: 1, reset: RESET + 3600 });
+    await call({ used: 5000, reset: next });
+    const later = "resets 2026-12-23T04:00:36.000Z; this app since 2026-12-23T02:01:50.000Z:";
     expect(lines).toEqual([
-      `${HEADLINE} 4998 of 5000, ${RESETS} 1 counted and 0 unchanged: other 1`,
-      `${HEADLINE} 5000 of 5000, ${RESETS} 3 counted and 0 unchanged: other 3`,
-      `${HEADLINE} 5000 of 5000, ${RESETS} 4 counted and 0 unchanged: other 4`,
-      `${HEADLINE} 1 of 5000, resets 2026-12-23T04:00:36.000Z; this app 1 counted and 0 unchanged: other 1`,
+      `${HEADLINE} 4999 of 5000, ${RESETS} 1 counted, 0 unchanged and 0 refused: other 1`,
+      `${HEADLINE} 5000 of 5000, ${RESETS} 2 counted, 0 unchanged and 0 refused: other 2`,
+      `${HEADLINE} 5000 of 5000, ${RESETS} 2 counted, 0 unchanged and 2 refused: other 2 (+2 refused)`,
+      `${HEADLINE} 1 of 5000, ${later} 1 counted, 0 unchanged and 0 refused: other 1`,
+      `${HEADLINE} 5000 of 5000, ${later} 2 counted, 0 unchanged and 0 refused: other 2`,
     ]);
   });
 
@@ -92,8 +101,8 @@ describe("the GitHub calls log", () => {
     await call({ used: 200 });
     await call({ used: 3, resource: "graphql" });
     expect(lines).toEqual([
-      `${HEADLINE} 200 of 5000, ${RESETS} 1 counted and 0 unchanged: other 1`,
-      `api.github.com graphql: used 3 of 5000, ${RESETS} 1 counted and 0 unchanged: other 1`,
+      `${HEADLINE} 200 of 5000, ${RESETS} 1 counted, 0 unchanged and 0 refused: other 1`,
+      `api.github.com graphql: used 3 of 5000, ${RESETS} 1 counted, 0 unchanged and 0 refused: other 1`,
     ]);
   });
 
@@ -108,7 +117,31 @@ describe("the GitHub calls log", () => {
     namedGitHubCallers(hooks);
     await hooks.readRunWatch?.("t1", 1);
     expect(lines).toEqual([
-      `${HEADLINE} 12 of 5000, ${RESETS} 1 counted and 0 unchanged: run-watch 1`,
+      `${HEADLINE} 12 of 5000, ${RESETS} 1 counted, 0 unchanged and 0 refused: run-watch 1`,
+    ]);
+  });
+
+  it("names the batch pass's calls", async () => {
+    const { counted, lines, call } = setup();
+    const home = batchHome();
+    const read = home.forge.changeFor;
+    vi.spyOn(home.forge, "changeFor").mockImplementation(async (branch) => {
+      await call({ used: 12 }, fetchCountedAs("sign-in", counted));
+      return read(branch);
+    });
+
+    await home.approve({
+      taskId: "t-change-1",
+      branch: "inf/change-1",
+      head: id("change 1"),
+      title: "fix(meter): read the meter's dial as it shows",
+      body: "- The dial reads as the meter shows it.",
+      at: 1_000,
+    });
+    await home.pass();
+
+    expect(lines).toEqual([
+      `${HEADLINE} 12 of 5000, ${RESETS} 1 counted, 0 unchanged and 0 refused: batches 1`,
     ]);
   });
 });

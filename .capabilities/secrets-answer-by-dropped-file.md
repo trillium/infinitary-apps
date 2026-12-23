@@ -1,7 +1,7 @@
 # Answer a Secrets ask by dropping a credentials file
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba and upstream main a5f3b9c006)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `9342134e4`
 - Upstream change: none
 - Present in the tree: `src/core/secrets/secretDrops.ts` `src/core/secrets/dropRead.ts` `src/core/secrets/askTemplate.ts` `src/core/secrets/askKeepLoop.ts` `tests/e2e/secret-ask-file.spec.ts`
 

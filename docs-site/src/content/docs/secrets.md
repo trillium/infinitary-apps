@@ -58,6 +58,14 @@ The crewmate gets the secret's name, never its value, and each use still asks yo
 
 Type a secret only into a field Infinitary draws, never into a card's reply field or your message box.
 
+### Answer a crewmate's ask with a file
+
+Instead of typing a value, you can answer the same card with a credentials file.
+The card then has a drop area, **Choose file** and, on the computer where your first mate lives, **Show drop folder**.
+**Save template** gives you a file with each secret's name and what it must be allowed to do, and no values, to fill in.
+Drop your credentials file on the card or in the folder: Infinitary reads it, removes it, and fills the card, and you choose **Save secret** to keep it.
+The crewmate never reads the file or the folder.
+
 ## Copy a value
 
 When you need a value yourself, such as to paste a key into a website, open the secret's row and choose **Copy value**.

@@ -434,6 +434,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "Automic Vault holds at most 1 MiB per secret; a larger value arrives unticked as too large and stays where it is",
     ),
   },
+  "src/core/secrets/dropRead.ts": {
+    DROP_FILE_MAX_BYTES: physical(
+      "a larger file is refused with words and left where it is; drop one secret's file at a time",
+    ),
+  },
   "src/core/secrets/bringJson.ts": {
     JSON_DEPTH_MAX: physical("invalid source; ask the tool for a flat object with the names to keep"),
   },

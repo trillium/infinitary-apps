@@ -67,6 +67,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "credential",
     "The captain's typed values on an ask card the app drew, sent with its one-time pass; never a first mate operation or an agent-authored form",
   ],
+  "inf:secrets:keep-file": [
+    "credential",
+    "A file the captain dropped or chose for an ask card the app drew, sent with its one-time pass; the home reads and removes it, and no agent receives the value",
+  ],
   "inf:secrets:bring": [
     "credential",
     "The captain's ticks on a bring card the app drew, sent with its one-time pass; it carries no value and is never a first mate operation",
@@ -719,6 +723,18 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "inf:app:open-kept-files": [
     "window",
     "Shows the Kept working files folder on the first mate's computer whose window asked",
+  ],
+  "inf:app:save-secret-template": [
+    "window",
+    "Saves an ask card's template into the Downloads of the computer whose window asked",
+  ],
+  "inf:app:remove-dropped-file": [
+    "window",
+    "Removes the file a window sent to the first mate's computer, on the computer whose window asked",
+  ],
+  "inf:app:open-secret-drop": [
+    "window",
+    "Shows an ask card's drop folder on the first mate's computer whose window asked",
   ],
   "inf:app:open-runbook-folder": [
     "window",

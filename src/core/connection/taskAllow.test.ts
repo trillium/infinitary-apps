@@ -854,3 +854,38 @@ describe("a card page's note for a view without the card-pages change", () => {
     ).toBe(note);
   });
 });
+
+// FORK-441 piece 2: an ask's Keep offer carries a drop strip, scopes and file
+// marks. A view that lists `secrets-ask` but not `secrets-ask-file` reads the
+// offer strictly, so it gets the offer without them and still draws Keep.
+it("leaves the drop strip, scope and file marks off the Keep offer of a view that does not list them", () => {
+  const offer = {
+    drop: true,
+    template: true,
+    fields: [
+      { id: "s1", name: "Stripe key", scope: "Read charges", filled: "creds.env" },
+      { id: "s2", name: "Signing key", file: "AuthKey_*.p8" },
+    ],
+  };
+  const frame = JSON.stringify({
+    actions: [
+      { id: "pass", effect: { kind: "host", op: "secrets-keep", arg: JSON.stringify(offer) } },
+    ],
+  });
+  const read = (changes: string[]) => {
+    const out = JSON.parse(
+      frameWithoutUnreadActions(
+        frame,
+        actionReadsFor({ protocolVersion: PROTOCOL_VERSION, changes }),
+      ),
+    ) as { actions: { effect: { arg: string } }[] };
+    return JSON.parse(out.actions[0]?.effect.arg ?? "{}");
+  };
+  expect(read(["secrets-ask"])).toEqual({
+    fields: [
+      { id: "s1", name: "Stripe key" },
+      { id: "s2", name: "Signing key" },
+    ],
+  });
+  expect(read(["secrets-ask", "secrets-ask-file"])).toEqual(offer);
+});

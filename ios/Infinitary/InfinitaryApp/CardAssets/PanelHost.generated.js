@@ -139011,6 +139011,179 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Don't save`;
   }
+  function secretsAskDropChanged() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ƒîļé ŵéñţ áŵáý öŕ ŵáš šţîļļ çĥáñĝîñĝ. Ðŕöþ îţ áĝáîñ öñçé îţ ĥáš ƒîñîšĥéð çöþýîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That file went away or was still changing. Drop it again once it has finished copying.‬`;
+    }
+    return `That file went away or was still changing. Drop it again once it has finished copying.`;
+  }
+  function secretsAskDropChoose() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥööšé ƒîļé ~~~~]`;
+      case "ar-XB":
+        return `‮Choose file‬`;
+    }
+    return `Choose file`;
+  }
+  function secretsAskDropExtra() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ƒîļé ñáɱéš šéçŕéţš ţĥîš çáŕð ðöéš ñöţ ášķ ƒöŕ, šö Îñƒîñîţáŕý ţööķ ñöţĥîñĝ áñð ļéƒţ ţĥé ƒîļé ŵĥéŕé îţ îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That file names secrets this card does not ask for, so Infinitary took nothing and left the file where it is.‬`;
+    }
+    return `That file names secrets this card does not ask for, so Infinitary took nothing and left the file where it is.`;
+  }
+  function secretsAskDropFilled(input2) {
+    const file = input2.file;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒîļļéð ƒŕöɱ ${file}. Šáṽé ķééþš îţ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Filled from ‬${file}‮. Save keeps it.‬`;
+    }
+    return `Filled from ${file}. Save keeps it.`;
+  }
+  function secretsAskDropNotFile() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ðîð ñöţ ţáķé ţĥáţ: îţ îš ñöţ á þļáîñ ƒîļé öƒ ýöûŕš (á ļîñķ, á ƒöļðéŕ öŕ áñöţĥéŕ ûšéŕ'š ƒîļé). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary did not take that: it is not a plain file of yours (a link, a folder or another user's file).‬`;
+    }
+    return `Infinitary did not take that: it is not a plain file of yours (a link, a folder or another user's file).`;
+  }
+  function secretsAskDropNotRemoved() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ĥöļðš ţĥé ṽáļûé ƀûţ çöûļð ñöţ ŕéɱöṽé ţĥé ƒîļé. Ðéļéţé îţ ýöûŕšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary holds the value but could not remove the file. Delete it yourself.‬`;
+    }
+    return `Infinitary holds the value but could not remove the file. Delete it yourself.`;
+  }
+  function secretsAskDropNotText() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ðîð ñöţ ţáķé ţĥáţ ƒîļé: îţ îš ñöţ ţéẋţ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary did not take that file: it is not text.‬`;
+    }
+    return `Infinitary did not take that file: it is not text.`;
+  }
+  function secretsAskDropNote() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ŕéáðš ţĥé ƒîļé öñçé, ŕéɱöṽéš îţ, áñð ñéṽéŕ šĥöŵš îţš ṽáļûé ţö ţĥé çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary reads the file once, removes it, and never shows its value to the crew.‬`;
+    }
+    return `Infinitary reads the file once, removes it, and never shows its value to the crew.`;
+  }
+  function secretsAskDropNothing() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ƒîļé ĝáṽé ñö ṽáļûé ƒöŕ ţĥîš çáŕð. Ƒîļļ îñ ţĥé ţéɱþļáţé áñð ðŕöþ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That file gave no value for this card. Fill in the template and drop it again.‬`;
+    }
+    return `That file gave no value for this card. Fill in the template and drop it again.`;
+  }
+  function secretsAskDropShow() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ ðŕöþ ƒöļðéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show drop folder‬`;
+    }
+    return `Show drop folder`;
+  }
+  function secretsAskDropTarget() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ðŕöþ á ƒîļé ĥéŕé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Drop a file here‬`;
+    }
+    return `Drop a file here`;
+  }
+  function secretsAskDropTemplate() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šáṽé ţéɱþļáţé ~~~~~]`;
+      case "ar-XB":
+        return `‮Save template‬`;
+    }
+    return `Save template`;
+  }
+  function secretsAskDropTemplateNotSaved() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çöûļð ñöţ šáṽé ţĥé ţéɱþļáţé. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not save the template.‬`;
+    }
+    return `Could not save the template.`;
+  }
+  function secretsAskDropTemplateSaved(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šáṽéð ${name} îñ Ðöŵñļöáðš. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved ‬${name}‮ in Downloads.‬`;
+    }
+    return `Saved ${name} in Downloads.`;
+  }
+  function secretsAskDropTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öŕ áñšŵéŕ ŵîţĥ á ƒîļé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Or answer with a file‬`;
+    }
+    return `Or answer with a file`;
+  }
+  function secretsAskDropTooLarge() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ðîð ñöţ ţáķé ţĥáţ ƒîļé: îţ îš ļáŕĝéŕ ţĥáñ 8 ṀîƁ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary did not take that file: it is larger than 8 MiB.‬`;
+    }
+    return `Infinitary did not take that file: it is larger than 8 MiB.`;
+  }
+  function secretsAskDropWaits() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šéçŕéţš šţöŕáĝé îš ñöţ öþéñ, šö Îñƒîñîţáŕý ŕéáð ñöţĥîñĝ. Öþéñ îţ, ţĥéñ ðŕöþ ţĥé ƒîļé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets storage is not open, so Infinitary read nothing. Open it, then drop the file again.‬`;
+    }
+    return `Secrets storage is not open, so Infinitary read nothing. Open it, then drop the file again.`;
+  }
+  function secretsAskDropWebWhere() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţö áñšŵéŕ ŵîţĥ á ƒîļé, ðŕöþ îţ îñţö ţĥé ðŕöþ ƒöļðéŕ öñ ţĥé çöɱþûţéŕ Îñƒîñîţáŕý ŕûñš öñ, öŕ öþéñ ţĥé áþþ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To answer with a file, drop it into the drop folder on the computer Infinitary runs on, or open the app there.‬`;
+    }
+    return `To answer with a file, drop it into the drop folder on the computer Infinitary runs on, or open the app there.`;
+  }
+  function secretsAskDropWhich() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ ţéļļ ŵĥîçĥ šéçŕéţ ţĥáţ ƒîļé îš ƒöŕ. Ûšé ţĥé ţéɱþļáţé, öŕ ðŕöþ öñé ƒîļé ƒöŕ öñé šéçŕéţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not tell which secret that file is for. Use the template, or drop one file for one secret.‬`;
+    }
+    return `Infinitary could not tell which secret that file is for. Use the template, or drop one file for one secret.`;
+  }
   function secretsAskElsewhere() {
     switch (currentLanguage()) {
       case "ar":
@@ -139142,6 +139315,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Type each secret‬`;
     }
     return `Type each secret`;
+  }
+  function secretsAskFileAny() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åŕŕîṽéš áš á ŵĥöļé ƒîļé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Arrives as a whole file‬`;
+    }
+    return `Arrives as a whole file`;
+  }
+  function secretsAskFilePattern(input2) {
+    const pattern = input2.pattern;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åŕŕîṽéš áš á ŵĥöļé ƒîļé ñáɱéð ļîķé ${pattern} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Arrives as a whole file named like ‬${pattern}`;
+    }
+    return `Arrives as a whole file named like ${pattern}`;
   }
   function secretsAskGone() {
     switch (currentLanguage()) {
@@ -139996,6 +140188,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Save secret`;
   }
+  function secretsAskScope(input2) {
+    const scope = input2.scope;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñééðš: ${scope} ~~~]`;
+      case "ar-XB":
+        return `‮Needs: ‬${scope}`;
+    }
+    return `Needs: ${scope}`;
+  }
   function secretsAskSetUpKeyring() {
     switch (currentLanguage()) {
       case "ar":
@@ -140290,6 +140492,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Secrets still cannot read its key‬`;
     }
     return `Secrets still cannot read its key`;
+  }
+  function secretsAskTemplateAsIs() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ðŕöþ ţĥáţ ƒîļé áš îţ îš, ñöţ çöþîéð îñţö ţĥîš öñé. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Drop that file as it is, not copied into this one.‬`;
+    }
+    return `Drop that file as it is, not copied into this one.`;
+  }
+  function secretsAskTemplateEmpty() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å ļîñé ţĥáţ šţáýš éɱþţý îš ŕéáð áš ñöţĥîñĝ; ðéļéţé îţ ţö ļéáṽé ţĥáţ šéçŕéţ öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A line that stays empty is read as nothing; delete it to leave that secret out.‬`;
+    }
+    return `A line that stays empty is read as nothing; delete it to leave that secret out.`;
+  }
+  function secretsAskTemplateIntro() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒîļļ îñ éáçĥ ṽáļûé, ţĥéñ ðŕöþ ţĥîš ƒîļé öñ ţĥé ášķ çáŕð öŕ îñ îţš ðŕöþ ƒöļðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fill in each value, then drop this file on the ask card or in its drop folder.‬`;
+    }
+    return `Fill in each value, then drop this file on the ask card or in its drop folder.`;
   }
   function secretsAskTitleMany(input2) {
     const count = formatNumber(input2.count);
@@ -140907,6 +141136,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${name}‮ needs Windows Hello before it can approve. On ‬${name}‮, set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options.‬`;
     }
     return `${name} needs Windows Hello before it can approve. On ${name}, set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options.`;
+  }
+  function secretsDroppedKept(input2) {
+    const file = input2.file;
+    const secrets = input2.secrets;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ķéþţ ${secrets} ƒŕöɱ ţĥé ðŕöþþéð ƒîļé ${file}. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Kept ‬${secrets}‮ from the dropped file ‬${file}‮.‬`;
+    }
+    return `Kept ${secrets} from the dropped file ${file}.`;
   }
   function secretsEnrollConfirmHere() {
     switch (currentLanguage()) {
@@ -223648,6 +223888,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary keeps this for a server you added in Integrations and gives it to the server each time it starts, without asking: adding it with the server was your consent. Remove the server there to forget it.`;
   }
+  function settingsSecretsKeptFromDroppedFile(input2) {
+    const file = input2.file;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ķéþţ ƒŕöɱ á ðŕöþþéð ƒîļé: ${file} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Kept from a dropped file: ‬${file}`;
+    }
+    return `Kept from a dropped file: ${file}`;
+  }
   function settingsSecretsKeptLeftOver() {
     switch (currentLanguage()) {
       case "ar":
@@ -284496,10 +284746,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAskCheckAgain,
     secretsAskClosed,
     secretsAskDontSave,
+    secretsAskDropChanged,
+    secretsAskDropChoose,
+    secretsAskDropExtra,
+    secretsAskDropFilled,
+    secretsAskDropNotFile,
+    secretsAskDropNotRemoved,
+    secretsAskDropNotText,
+    secretsAskDropNote,
+    secretsAskDropNothing,
+    secretsAskDropShow,
+    secretsAskDropTarget,
+    secretsAskDropTemplate,
+    secretsAskDropTemplateNotSaved,
+    secretsAskDropTemplateSaved,
+    secretsAskDropTitle,
+    secretsAskDropTooLarge,
+    secretsAskDropWaits,
+    secretsAskDropWebWhere,
+    secretsAskDropWhich,
     secretsAskElsewhere,
     secretsAskEmpty,
     secretsAskEnded,
     secretsAskFields,
+    secretsAskFileAny,
+    secretsAskFilePattern,
     secretsAskGone,
     secretsAskHowMany,
     secretsAskHowOne,
@@ -284523,6 +284794,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAskReplaces,
     secretsAskSaveMany,
     secretsAskSaveOne,
+    secretsAskScope,
     secretsAskSetUpKeyring,
     secretsAskStale,
     secretsAskStillLocked,
@@ -284532,6 +284804,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAskStillNoKeyringTitle,
     secretsAskStillNoStoreTitle,
     secretsAskStillUnreadableTitle,
+    secretsAskTemplateAsIs,
+    secretsAskTemplateEmpty,
+    secretsAskTemplateIntro,
     secretsAskTitleMany,
     secretsAskTitleOne,
     secretsAskTitleTwo,
@@ -284548,6 +284823,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsBringReplaces,
     secretsDeny,
     secretsDevicesNeedsWindowsHello,
+    secretsDroppedKept,
     secretsEnrollConfirmHere,
     secretsEnrollConfirmOn,
     secretsEnrollConfirmReason,
@@ -286910,6 +287186,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSecretsHistoryExported,
     settingsSecretsKeptDecisionModels,
     settingsSecretsKeptForProgram,
+    settingsSecretsKeptFromDroppedFile,
     settingsSecretsKeptLeftOver,
     settingsSecretsKeptLiveVoice,
     settingsSecretsKeptSignIn,
@@ -292211,10 +292488,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAskCheckAgain": [],
     "secretsAskClosed": [],
     "secretsAskDontSave": [],
+    "secretsAskDropChanged": [],
+    "secretsAskDropChoose": [],
+    "secretsAskDropExtra": [],
+    "secretsAskDropFilled": ["file"],
+    "secretsAskDropNotFile": [],
+    "secretsAskDropNotRemoved": [],
+    "secretsAskDropNotText": [],
+    "secretsAskDropNote": [],
+    "secretsAskDropNothing": [],
+    "secretsAskDropShow": [],
+    "secretsAskDropTarget": [],
+    "secretsAskDropTemplate": [],
+    "secretsAskDropTemplateNotSaved": [],
+    "secretsAskDropTemplateSaved": ["name"],
+    "secretsAskDropTitle": [],
+    "secretsAskDropTooLarge": [],
+    "secretsAskDropWaits": [],
+    "secretsAskDropWebWhere": [],
+    "secretsAskDropWhich": [],
     "secretsAskElsewhere": [],
     "secretsAskEmpty": [],
     "secretsAskEnded": [],
     "secretsAskFields": [],
+    "secretsAskFileAny": [],
+    "secretsAskFilePattern": ["pattern"],
     "secretsAskGone": [],
     "secretsAskHowMany": [],
     "secretsAskHowOne": [],
@@ -292238,6 +292536,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAskReplaces": ["version"],
     "secretsAskSaveMany": [],
     "secretsAskSaveOne": [],
+    "secretsAskScope": ["scope"],
     "secretsAskSetUpKeyring": [],
     "secretsAskStale": [],
     "secretsAskStillLocked": [],
@@ -292247,6 +292546,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAskStillNoKeyringTitle": [],
     "secretsAskStillNoStoreTitle": [],
     "secretsAskStillUnreadableTitle": [],
+    "secretsAskTemplateAsIs": [],
+    "secretsAskTemplateEmpty": [],
+    "secretsAskTemplateIntro": [],
     "secretsAskTitleMany": ["count"],
     "secretsAskTitleOne": ["name"],
     "secretsAskTitleTwo": ["first", "second"],
@@ -292263,6 +292565,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsBringReplaces": ["version"],
     "secretsDeny": [],
     "secretsDevicesNeedsWindowsHello": ["name"],
+    "secretsDroppedKept": ["file", "secrets"],
     "secretsEnrollConfirmHere": [],
     "secretsEnrollConfirmOn": ["computer", "home"],
     "secretsEnrollConfirmReason": ["device", "home"],
@@ -294625,6 +294928,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsHistoryExported": [],
     "settingsSecretsKeptDecisionModels": [],
     "settingsSecretsKeptForProgram": [],
+    "settingsSecretsKeptFromDroppedFile": ["file"],
     "settingsSecretsKeptLeftOver": [],
     "settingsSecretsKeptLiveVoice": [],
     "settingsSecretsKeptSignIn": [],

@@ -69,6 +69,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A reply in the Conversation keeps a tile for each card it acted on](reply-card-tiles.md) | kept | none |
 | [Make a setup token on any computer with a pasted code](setup-token-on-any-computer.md) | kept | none |
 | [Snooze a card until a time](card-snooze.md) | kept | none |
+| [Answer a Secrets ask by dropping a credentials file](secrets-answer-by-dropped-file.md) | kept | none |
 | [The window asks to update an older Mac in its own language](update-there-in-the-window-language.md) | kept | none |
 | [Secrets says which state its storage is in and what repairs it](secrets-storage-states.md) | kept | none |
 | [A Mac whose search path finds GNU coreutils first is added and updated with the Mac's own stat and mktemp](mac-own-stat-and-mktemp.md) | kept | none |

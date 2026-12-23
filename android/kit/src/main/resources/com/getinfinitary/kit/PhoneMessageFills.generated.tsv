@@ -5103,10 +5103,31 @@ secretsAskByFirstMate
 secretsAskCheckAgain		
 secretsAskClosed		
 secretsAskDontSave		
+secretsAskDropChanged		
+secretsAskDropChoose		
+secretsAskDropExtra		
+secretsAskDropFilled	file	
+secretsAskDropNotFile		
+secretsAskDropNotRemoved		
+secretsAskDropNotText		
+secretsAskDropNote		
+secretsAskDropNothing		
+secretsAskDropShow		
+secretsAskDropTarget		
+secretsAskDropTemplate		
+secretsAskDropTemplateNotSaved		
+secretsAskDropTemplateSaved	name	
+secretsAskDropTitle		
+secretsAskDropTooLarge		
+secretsAskDropWaits		
+secretsAskDropWebWhere		
+secretsAskDropWhich		
 secretsAskElsewhere		
 secretsAskEmpty		
 secretsAskEnded		
 secretsAskFields		
+secretsAskFileAny		
+secretsAskFilePattern	pattern	
 secretsAskGone		
 secretsAskHowMany		
 secretsAskHowOne		
@@ -5130,6 +5151,7 @@ secretsAskReplaceTwo	first,second
 secretsAskReplaces	version	
 secretsAskSaveMany		
 secretsAskSaveOne		
+secretsAskScope	scope	
 secretsAskSetUpKeyring		
 secretsAskStale		
 secretsAskStillLocked		
@@ -5139,6 +5161,9 @@ secretsAskStillNoKeyringHow
 secretsAskStillNoKeyringTitle		
 secretsAskStillNoStoreTitle		
 secretsAskStillUnreadableTitle		
+secretsAskTemplateAsIs		
+secretsAskTemplateEmpty		
+secretsAskTemplateIntro		
 secretsAskTitleMany	count	count
 secretsAskTitleOne	name	
 secretsAskTitleTwo	first,second	
@@ -5155,6 +5180,7 @@ secretsBringPicks
 secretsBringReplaces	version	
 secretsDeny		
 secretsDevicesNeedsWindowsHello	name	
+secretsDroppedKept	file,secrets	
 secretsEnrollConfirmHere		
 secretsEnrollConfirmOn	computer,home	
 secretsEnrollConfirmReason	device,home	
@@ -7517,6 +7543,7 @@ settingsSecretsForgottenThere	mac
 settingsSecretsHistoryExported		
 settingsSecretsKeptDecisionModels		
 settingsSecretsKeptForProgram		
+settingsSecretsKeptFromDroppedFile	file	
 settingsSecretsKeptLeftOver		
 settingsSecretsKeptLiveVoice		
 settingsSecretsKeptSignIn		

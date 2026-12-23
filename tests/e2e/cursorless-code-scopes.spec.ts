@@ -1,14 +1,11 @@
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
-import { communicationDir } from "../../src/main/commandServer/commandServerIo";
 import { scratchDir } from "../helpers/scratchDirs";
-import { cardBody, cardBodySelector } from "./frames";
+import { cardBody, cardBodyElement } from "./frames";
 import { launchApp } from "./launch";
 import { showCard } from "./stack";
-import { pressWindowKey } from "./windowKeys";
+import { hatInside, talonClient } from "./talonRequest";
 
 /**
  * Cursorless's language scopes on a card's code (docs/hats.md, "Code scopes";
@@ -40,40 +37,11 @@ function seedCard(userDataDir: string): void {
   }
 }
 
-/** The hat over a word drawn inside the card's frame, read from where it is drawn. */
-async function hatOverIn(
-  page: Page,
-  word: string,
-): Promise<{ style: string; char: string } | null> {
-  const found = await page.evaluate(
-    ({ word, selector }) => {
-      const box = document.querySelector<HTMLElement>(selector)?.getBoundingClientRect();
-      if (!box) return "";
-      for (const hat of document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat]")) {
-        if (hat.dataset.hatWord !== word) continue;
-        const at = hat.getBoundingClientRect();
-        if (
-          at.left >= box.left &&
-          at.right <= box.right &&
-          at.top >= box.top - 12 &&
-          at.bottom <= box.bottom
-        )
-          return hat.dataset.hat ?? "";
-      }
-      return "";
-    },
-    { word, selector: cardBodySelector(TITLE) },
-  );
-  const split = found.lastIndexOf("-");
-  return split < 1 ? null : { style: found.slice(0, split), char: found.slice(split + 1) };
-}
-
 test("take funk on a word of a card's fenced code selects the whole function, with the app's own policy", async () => {
   test.setTimeout(180_000);
   const userDataDir = scratchDir("infinitary-code-scopes-");
   const temp = scratchDir("infinitary-code-scopes-tmp-");
   seedCard(userDataDir);
-  const folder = communicationDir({ TMPDIR: temp });
   const { app, page, close } = await launchApp({
     userDataDir,
     withMockProvider: true,
@@ -81,47 +49,12 @@ test("take funk on a word of a card's fenced code selects the whole function, wi
     env: { TMPDIR: temp },
   });
   try {
-    await expect.poll(() => existsSync(folder), { timeout: 30_000 }).toBe(true);
+    const talon = talonClient(app, temp);
+    await talon.ready();
     await showCard(page, TITLE);
-    await expect.poll(async () => (await hatOverIn(page, "return"))?.char ?? "").not.toBe("");
-    const hat = await hatOverIn(page, "return");
-    const response = join(folder, "response.json");
-    rmSync(response, { force: true });
-    // Talon's client touches this file as a phrase begins; the hats drawn by then are the ones its commands name.
-    writeFileSync(join(folder, "signals", "prePhrase"), "");
-    const uuid = "00000000-0000-4000-8000-000000000001";
-    writeFileSync(
-      join(folder, "request.json"),
-      JSON.stringify({
-        uuid,
-        commandId: "cursorless.command",
-        args: [
-          {
-            version: 7,
-            spokenForm: "take funk return",
-            usePrePhraseSnapshot: true,
-            action: {
-              name: "setSelection",
-              target: {
-                type: "primitive",
-                mark: { type: "decoratedSymbol", symbolColor: hat?.style, character: hat?.char },
-                modifiers: [{ type: "containingScope", scopeType: { type: "namedFunction" } }],
-              },
-            },
-          },
-        ],
-        returnCommandOutput: false,
-        waitForFinish: true,
-      }),
-    );
-    await pressWindowKey(app, "F17", ["meta", "shift"]);
-    await expect
-      .poll(() => existsSync(response) && readFileSync(response, "utf8").endsWith("\n"), {
-        timeout: 30_000,
-      })
-      .toBe(true);
-    const answer = JSON.parse(readFileSync(response, "utf8")) as { error: unknown };
-    expect(answer.error).toBeNull();
+    await talon.take(await hatInside(page, cardBodyElement(page, TITLE), "return"), {
+      type: "namedFunction",
+    });
     await expect
       .poll(() =>
         cardBody(page, TITLE)

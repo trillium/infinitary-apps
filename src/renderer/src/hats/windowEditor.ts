@@ -57,9 +57,6 @@ export const NO_CARET_WORDS = "A card's read-only words have no caret to put the
 /** The card frames a Talon edit of the running command changed, which a focusing selection then returns focus to (the page restores the caret). */
 const cardsEdited = new Set<HTMLIFrameElement>();
 
-/** Each page line's offsets start at a slot of its own, so a hat stays on its word as the view changes (`hatAllocator.ts`). */
-export const SLOT_SPAN = 2 ** 24;
-
 type Field = HTMLTextAreaElement | HTMLInputElement;
 
 /** The element that held focus when the running command began, set by the door (`runCommandServerRequest`). */
@@ -488,23 +485,32 @@ abstract class WindowEditorBase implements EditableTextEditor {
   }
 }
 
-/** The read-only text of the page, or of one named block of code in it, as a document with offsets that belong to each line's own slot. */
+/** The read-only text of the page, or of one named block of code in it, as a document whose offsets count through `getText()`, as the engine's searches of the whole text do. */
 export class WindowDocument implements TextDocument {
   readonly uri: URI;
   readonly filename: string;
   readonly eol = "LF" as const;
   /** The words as a version number: the engine's tree-sitter cache is keyed by it, so changed code is read again. */
   readonly version: number;
+  /** Where each line starts in `getText()`. */
+  private readonly starts: readonly number[];
+  private readonly length: number;
 
   constructor(
     private readonly lines: readonly HatLine[],
-    private readonly starts: readonly number[],
     /** The page's own prose is plain text; a block of code names its language and is a file of its own. */
     readonly languageId = "plaintext",
     id = "window",
   ) {
     this.uri = URI.parse(`infinitary://${id.replace(":", "/")}`);
     this.filename = id;
+    let next = 0;
+    this.starts = lines.map((line) => {
+      const start = next;
+      next += line.text.length + 1;
+      return start;
+    });
+    this.length = Math.max(next - 1, 0);
     let hash = 0;
     if (languageId !== "plaintext")
       for (const line of lines)
@@ -534,14 +540,20 @@ export class WindowDocument implements TextDocument {
     );
   }
 
-  offsetAt(position: Position): number {
-    return (this.starts[position.line] ?? 0) + position.character;
+  offsetAt({ line, character }: Position): number {
+    if (line < 0) return 0;
+    const start = this.starts[line];
+    if (start === undefined) return this.length;
+    return start + Math.min(Math.max(character, 0), this.lines[line]?.text.length ?? 0);
   }
 
   positionAt(offset: number): Position {
-    const found = this.starts.indexOf(Math.floor(offset / SLOT_SPAN) * SLOT_SPAN);
-    const line = found < 0 ? Math.max(this.lines.length - 1, 0) : found;
-    return new Position(line, offset - (this.starts[line] ?? 0));
+    const inText = Math.min(Math.max(offset, 0), this.length);
+    const line = Math.max(
+      this.starts.findLastIndex((start) => start <= inText),
+      0,
+    );
+    return new Position(line, inText - (this.starts[line] ?? 0));
   }
 
   getText(range?: Range): string {
@@ -575,14 +587,15 @@ export class WindowEditor extends WindowEditorBase {
 
   constructor(
     readonly lines: readonly HatLine[],
-    starts: readonly number[],
+    /** The number each line keeps while the view changes, which its hats are known by (`slotFor` in `hatAllocator.ts`). */
+    readonly slots: readonly number[],
     /** The line a cursor sits on when nothing is selected: the one nearest the focused control. */
     private readonly nearest: number,
     readonly id = "window",
     languageId = "plaintext",
   ) {
     super();
-    this.document = new WindowDocument(lines, starts, languageId, id);
+    this.document = new WindowDocument(lines, languageId, id);
     this.visibleRanges = lines.map(
       (line, index) =>
         new Range(

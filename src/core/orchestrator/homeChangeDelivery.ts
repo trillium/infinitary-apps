@@ -54,6 +54,7 @@ export function startHomeChangeDelivery({
   later,
   step,
   boardRows,
+  screenBotComments,
 }: {
   tasks: TaskService;
   repos: RepoRegistry;
@@ -74,6 +75,8 @@ export function startHomeChangeDelivery({
   /** The freeze recorder's step runner (docs/freeze-recorder.md, "Work outside the pass"). */
   step: StepRunner;
   broadcastEvent: (event: FmEvent) => void;
+  /** The bot comment screen, bound once the decision models exist (`botCommentScreen`). */
+  screenBotComments: NonNullable<ChangeDeliveryOptions["screenBotComments"]>;
   beforeAct: () => Promise<void>;
   /** The board's rows, which the stuck rule reads of a held batch's repair (`batchHoldFactsOf`). */
   boardRows: () => readonly BatchHoldRow[];
@@ -160,6 +163,7 @@ export function startHomeChangeDelivery({
         inbox.enqueueSteerOnce(taskId, { ...wake, once: wake.once });
     },
     commentsWatched: () => runbooks.wakes().has(PULL_REQUEST_COMMENTS_WAKE),
+    screenBotComments,
     bringBranchHome: (taskId, strict, branch) => placed.bringBranchHome(taskId, strict, branch),
     checkedOut: (taskId) => placed.checkedOut(taskId),
     unpushed: (taskId, pushed) => placed.unpushed(taskId, pushed),

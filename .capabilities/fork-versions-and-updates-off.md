@@ -1,22 +1,22 @@
 # Fork versions and builds that take no upstream updates
 
 - Status: kept (compared with upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `84cfc881d` `8c330ad11` `a95e6a372` `86c2f4525` `1e4dfc412` `ad561c5df` `329504838` `5cb593bda` `b648b8c8d` `34fe4f833` `e82e24107` `bba004957` `87faa4553` `4b057fe56` `11e8f7a85`
+- Commits: `84cfc881d` `8c330ad11` `a95e6a372` `86c2f4525` `1e4dfc412` `ad561c5df` `329504838` `5cb593bda` `b648b8c8d` `34fe4f833` `e82e24107` `bba004957` `87faa4553` `4b057fe56` `11e8f7a85` `72c08b655`
 - Upstream change: none
 
 ## What
 
-A build made from the fork is named by the upstream version it stands on and its build time (builds-named-by-time.md) and fork releases are gated by a verify script; a fork build takes no upstream updates, and as a home it sends every computer it adds or updates its own copy, never a published release's; the fork has its own electron-builder file. A rebuild script snapshots the profile, checks its config survives and puts back only lost settings. A second script installs a new build beside the running one, verifies it and switches between the two by renaming outside the app's process tree; its rollback goes back to the bundle the last switch replaced, also when that switch failed with the new build still live, and refuses when a newer switch was cut off before it recorded a result.
+A build made from the fork is named by the upstream version it stands on and its build time (builds-named-by-time.md) and fork releases are gated by a verify script; a release script writes, from a built bundle, the release on the fork that whoever switches the build in sends, tagged with that version at its commit; a fork build takes no upstream updates, and as a home it sends every computer it adds or updates its own copy, never a published release's; the fork has its own electron-builder file. A rebuild script snapshots the profile, checks its config survives and puts back only lost settings. A second script installs a new build beside the running one, verifies it and switches between the two by renaming outside the app's process tree; its rollback goes back to the bundle the last switch replaced, also when that switch failed with the new build still live, and refuses when a newer switch was cut off before it recorded a result.
 
 The switch script's test starts its stand-in agents and window as plain background processes, not through `nohup`, so it also passes inside a launchd daemon's session, where `nohup` exits 127 when launchd refuses its detach.
 
 ## Why
 
-The fork's builds must not be replaced by upstream's updater, no computer a fork home adds or updates may get upstream's build, and a fork release must be traceable to the upstream version it is built on.
+The fork's builds must not be replaced by upstream's updater, no computer a fork home adds or updates may get upstream's build, and a fork release must be traceable to the upstream version it is built on, so a build switched in to run can be looked up on the fork as a numbered release naming its commit.
 
 ## Where it lives
 
-electron-builder.fork.yml, scripts/verify-fork-release.mjs, scripts/rebuild.sh, scripts/app-switch.sh, scripts/saved-data-facts.mjs, src/core/update, src/core/devices/publishedBuilds.ts (publishedBuildsFor) and its use in src/core/devices/homeDevices.ts, .github/workflows/release.yml, docs/rebuild.md, tests/app-switch.test.ts
+electron-builder.fork.yml, scripts/verify-fork-release.mjs, scripts/fork-release.mjs, scripts/rebuild.sh, scripts/app-switch.sh, scripts/saved-data-facts.mjs, src/core/update, src/core/devices/publishedBuilds.ts (publishedBuildsFor) and its use in src/core/devices/homeDevices.ts, .github/workflows/release.yml, docs/rebuild.md, tests/app-switch.test.ts, tests/fork-release.test.ts
 
 a02c8153b also carries a formatting change to tests/app-switch.test.ts; it is named in axi-http-commands.md, since a commit is named in one entry only.
 

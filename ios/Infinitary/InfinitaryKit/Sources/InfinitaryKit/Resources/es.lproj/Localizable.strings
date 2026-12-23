@@ -5562,6 +5562,8 @@
 "settingsDecisionUseActionReviewReads" = "Con Revisión automática, cada comando, solicitud web o edición fuera de la copia de trabajo que un tripulante va a hacer se comprueba antes de ejecutarse, y se detiene si es arriesgado. Lee la acción, el objetivo de la tarea, tus palabras, el trabajo reciente del tripulante y las reglas de revisión de tu organización.";
 "settingsDecisionUseAwakeName" = "Mantener una computadora despierta mientras trabaja";
 "settingsDecisionUseAwakeReads" = "Mientras tu tripulación trabaja en una computadora, esta se mantiene despierta si está enchufada, salvo que tus directrices permanentes digan otra cosa. Para ello, lee tus directrices permanentes, la hora local y si esa computadora está enchufada o usa la batería.";
+"settingsDecisionUseBotCommentsName" = "Screen bot comments";
+"settingsDecisionUseBotCommentsReads" = "Before your crewmate is told about new comments on a pull request, a comment by a bot, such as a skipped-review notice or a successful deploy, that plainly needs nothing is left out of the notice. It reads the bot's name, where the comment is and its words.";
 "settingsDecisionUseCardReaderChoice" = "El tripulante ve qué lecturas no pasaron y decide si reescribe la tarjeta; nunca se retiene una tarjeta. Desactívalo cuando quieras.";
 "settingsDecisionUseCardReaderCost" = "Dos preguntas breves por tarjeta. Si responden tus propios modelos, cada vez tarda unos segundos y gasta un poco de la asignación de tu plan.";
 "settingsDecisionUseCardReaderName" = "Revisión de lectura en las tarjetas";
@@ -5604,6 +5606,8 @@
 "settingsDecisionsAnswerAwakeSleep" = "dejarla dormir";
 "settingsDecisionsAnswerAwakeTimed" = "depende de la hora";
 "settingsDecisionsAnswerAwakeUsual" = "como siempre";
+"settingsDecisionsAnswerBotNothing" = "plainly needs nothing";
+"settingsDecisionsAnswerBotWork" = "may need a look";
 "settingsDecisionsAnswerComputerKeep" = "quedarse ahí si está ocupada";
 "settingsDecisionsAnswerComputerNamed" = "una computadora concreta";
 "settingsDecisionsAnswerComputerOther" = "otra computadora si está ocupada";

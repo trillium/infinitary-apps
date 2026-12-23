@@ -6861,6 +6861,8 @@
     <string name="settingsDecisionUseActionReviewReads">W trybie „Automatyczna recenzja” każde polecenie, żądanie sieciowe lub edycja poza kopią roboczą, które członek załogi zamierza wykonać, są sprawdzane przed wykonaniem, a ryzykowne działanie jest zatrzymywane. Odczytuje działanie, cel zadania, twoje słowa, ostatnią pracę członka załogi i reguły recenzji twojej organizacji.</string>
     <string name="settingsDecisionUseAwakeName">Nie usypiaj komputera, gdy pracuje</string>
     <string name="settingsDecisionUseAwakeReads">Gdy twoja załoga pracuje na komputerze, nie usypia on, jeśli jest podłączony do zasilania, chyba że twoje stałe wytyczne mówią inaczej. Odczytuje twoje stałe wytyczne, czas lokalny i to, czy komputer jest podłączony do zasilania, czy działa na baterii.</string>
+    <string name="settingsDecisionUseBotCommentsName">Screen bot comments</string>
+    <string name="settingsDecisionUseBotCommentsReads">Before your crewmate is told about new comments on a pull request, a comment by a bot, such as a skipped-review notice or a successful deploy, that plainly needs nothing is left out of the notice. It reads the bot\'s name, where the comment is and its words.</string>
     <string name="settingsDecisionUseCardReaderChoice">Członek załogi widzi, które sprawdzenia nie wypadły pomyślnie, i decyduje, czy napisać kartę od nowa; karta nigdy nie jest wstrzymywana. Możesz to wyłączyć w każdej chwili.</string>
     <string name="settingsDecisionUseCardReaderCost">Dwa krótkie pytania na kartę. Gdy odpowiadają twoje własne modele, zajmuje to za każdym razem kilka sekund i zużywa odrobinę limitu twojego planu.</string>
     <string name="settingsDecisionUseCardReaderName">Sprawdzanie czytelności kart</string>
@@ -6903,6 +6905,8 @@
     <string name="settingsDecisionsAnswerAwakeSleep">pozwól uśpić</string>
     <string name="settingsDecisionsAnswerAwakeTimed">zależy od pory</string>
     <string name="settingsDecisionsAnswerAwakeUsual">jak zwykle</string>
+    <string name="settingsDecisionsAnswerBotNothing">plainly needs nothing</string>
+    <string name="settingsDecisionsAnswerBotWork">may need a look</string>
     <string name="settingsDecisionsAnswerComputerKeep">zostaw je tam, gdy jest zajęty</string>
     <string name="settingsDecisionsAnswerComputerNamed">wskazany komputer</string>
     <string name="settingsDecisionsAnswerComputerOther">inny komputer, gdy jest zajęty</string>

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "docs-site-fork-release-address",
+      "reason": "The docs site's What's new links a fork release, whose version carries a plus sign, at the address the site builder gives its page; only a fork's own build of the site has such a page, and every other release keeps its address."
+    }
+  ]
+}

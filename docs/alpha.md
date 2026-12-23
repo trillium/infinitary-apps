@@ -1044,6 +1044,7 @@ SemVer gives build metadata no order, so `compareSemver` in `src/shared/semver.t
 An app from before this naming reads a stamp as no difference, so it ranks a stamped build above its own `-fork.N` and calls two stamped builds of one upstream version equal.
 The update reader keeps a fork stable on the stable channel and a fork alpha on the alpha channel.
 Settings → General → Version shows a fork build by its full version.
+That full version is the build's release number: the release sent to the fork when a switch makes it a Mac's running build is tagged `v` and the version (`docs/rebuild.md`, "A fork build's release").
 
 **What's in this build.**
 Settings → General lists, under Version, what the running build adds to the upstream version it stands on: the title of each feature, improvement and fix with the day it landed, newest first, three visible until Show more (`src/renderer/src/settings/BuildContentsRow.tsx`).

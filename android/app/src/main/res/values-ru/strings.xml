@@ -6869,6 +6869,8 @@
     <string name="settingsDecisionUseActionReviewReads">При автоматическом ревью каждая команда, веб-запрос или правка вне рабочей копии, которую собирается сделать член экипажа, проверяется до запуска, а рискованная останавливается. Читает действие, цель задачи, ваши слова, недавнюю работу члена экипажа и правила ревью вашей организации.</string>
     <string name="settingsDecisionUseAwakeName">Не давать компьютеру уснуть, пока он работает</string>
     <string name="settingsDecisionUseAwakeReads">Пока экипаж работает на компьютере, тот не засыпает, если подключён к сети, если только ваши постоянные указания не говорят иначе. Читает ваши постоянные указания, местное время и то, подключён ли компьютер к сети или работает от батареи.</string>
+    <string name="settingsDecisionUseBotCommentsName">Screen bot comments</string>
+    <string name="settingsDecisionUseBotCommentsReads">Before your crewmate is told about new comments on a pull request, a comment by a bot, such as a skipped-review notice or a successful deploy, that plainly needs nothing is left out of the notice. It reads the bot\'s name, where the comment is and its words.</string>
     <string name="settingsDecisionUseCardReaderChoice">Член экипажа видит, какие проверки читаемости не пройдены, и сам решает, переписывать ли карточку; карточку никогда не задерживают. Это можно выключить в любой момент.</string>
     <string name="settingsDecisionUseCardReaderCost">Два коротких вопроса на карточку. Когда отвечают ваши модели, каждый раз это занимает несколько секунд и немного лимита вашего тарифа.</string>
     <string name="settingsDecisionUseCardReaderName">Проверка читаемости карточек</string>
@@ -6911,6 +6913,8 @@
     <string name="settingsDecisionsAnswerAwakeSleep">дать уснуть</string>
     <string name="settingsDecisionsAnswerAwakeTimed">зависит от времени</string>
     <string name="settingsDecisionsAnswerAwakeUsual">как обычно</string>
+    <string name="settingsDecisionsAnswerBotNothing">plainly needs nothing</string>
+    <string name="settingsDecisionsAnswerBotWork">may need a look</string>
     <string name="settingsDecisionsAnswerComputerKeep">оставить там, если занят</string>
     <string name="settingsDecisionsAnswerComputerNamed">конкретный компьютер</string>
     <string name="settingsDecisionsAnswerComputerOther">другой компьютер, если занят</string>

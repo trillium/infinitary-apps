@@ -34,6 +34,8 @@ describe("decision model uses", () => {
     // The uses INF-4000 added wait for the person's own OK (below).
     expect(fresh["event-screen"]).toMatchObject({ kind: "needs-ok", on: false });
     expect(fresh["card-reader"]).toMatchObject({ kind: "needs-ok", on: false });
+    // The fork ships the bot comment screen on (FORK-996).
+    expect(fresh["bot-comments"]).toMatchObject({ kind: "default-on", on: true });
     expect(Object.keys(fresh)).toEqual(DECISION_USES.map((use) => use.id));
 
     const switchedOff = byId(
@@ -53,6 +55,7 @@ describe("decision model uses", () => {
     const old = byId(decisionUsesView(jevApproved(DECISION_FIRST_APPROVAL_VERSION), {}));
     expect(old.kind).toMatchObject({ on: true, needsApproval: false });
     expect(old["reply-checks"]).toMatchObject({ on: false, needsApproval: true });
+    expect(old["bot-comments"]).toMatchObject({ on: false, needsApproval: true });
 
     const openRouterOld: DecisionsSettings = {
       ...DEFAULT_DECISIONS,

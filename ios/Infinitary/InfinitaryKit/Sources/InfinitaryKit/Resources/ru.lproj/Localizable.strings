@@ -5562,6 +5562,8 @@
 "settingsDecisionUseActionReviewReads" = "При автоматическом ревью каждая команда, веб-запрос или правка вне рабочей копии, которую собирается сделать член экипажа, проверяется до запуска, а рискованная останавливается. Читает действие, цель задачи, ваши слова, недавнюю работу члена экипажа и правила ревью вашей организации.";
 "settingsDecisionUseAwakeName" = "Не давать компьютеру уснуть, пока он работает";
 "settingsDecisionUseAwakeReads" = "Пока экипаж работает на компьютере, тот не засыпает, если подключён к сети, если только ваши постоянные указания не говорят иначе. Читает ваши постоянные указания, местное время и то, подключён ли компьютер к сети или работает от батареи.";
+"settingsDecisionUseBotCommentsName" = "Screen bot comments";
+"settingsDecisionUseBotCommentsReads" = "Before your crewmate is told about new comments on a pull request, a comment by a bot, such as a skipped-review notice or a successful deploy, that plainly needs nothing is left out of the notice. It reads the bot's name, where the comment is and its words.";
 "settingsDecisionUseCardReaderChoice" = "Член экипажа видит, какие проверки читаемости не пройдены, и сам решает, переписывать ли карточку; карточку никогда не задерживают. Это можно выключить в любой момент.";
 "settingsDecisionUseCardReaderCost" = "Два коротких вопроса на карточку. Когда отвечают ваши модели, каждый раз это занимает несколько секунд и немного лимита вашего тарифа.";
 "settingsDecisionUseCardReaderName" = "Проверка читаемости карточек";
@@ -5604,6 +5606,8 @@
 "settingsDecisionsAnswerAwakeSleep" = "дать уснуть";
 "settingsDecisionsAnswerAwakeTimed" = "зависит от времени";
 "settingsDecisionsAnswerAwakeUsual" = "как обычно";
+"settingsDecisionsAnswerBotNothing" = "plainly needs nothing";
+"settingsDecisionsAnswerBotWork" = "may need a look";
 "settingsDecisionsAnswerComputerKeep" = "оставить там, если занят";
 "settingsDecisionsAnswerComputerNamed" = "конкретный компьютер";
 "settingsDecisionsAnswerComputerOther" = "другой компьютер, если занят";

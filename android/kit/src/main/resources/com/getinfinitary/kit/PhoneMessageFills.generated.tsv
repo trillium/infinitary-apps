@@ -5779,6 +5779,8 @@ settingsDecisionUseActionReviewName
 settingsDecisionUseActionReviewReads		
 settingsDecisionUseAwakeName		
 settingsDecisionUseAwakeReads		
+settingsDecisionUseBotCommentsName		
+settingsDecisionUseBotCommentsReads		
 settingsDecisionUseCardReaderChoice		
 settingsDecisionUseCardReaderCost		
 settingsDecisionUseCardReaderName		
@@ -5821,6 +5823,8 @@ settingsDecisionsAnswerAwakeNone
 settingsDecisionsAnswerAwakeSleep		
 settingsDecisionsAnswerAwakeTimed		
 settingsDecisionsAnswerAwakeUsual		
+settingsDecisionsAnswerBotNothing		
+settingsDecisionsAnswerBotWork		
 settingsDecisionsAnswerComputerKeep		
 settingsDecisionsAnswerComputerNamed		
 settingsDecisionsAnswerComputerOther		

@@ -8,7 +8,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import { resolveClaudeExecutable } from "../src/core/claude/claudeCli";
 import { defaultClaudeConfigDir } from "../src/core/claude/claudeQuota";
 import { CHROMIUM_TEMP, commandChromiumOptions } from "./helpers/browserChromiumTemp";
-import { readHome } from "./helpers/browserFreshHome";
+import { readHome as bootHome } from "./helpers/browserFreshHome";
 import type { FreshHomeAnswers } from "./helpers/browserProvided";
 import { scratchDir } from "./helpers/scratchDirs";
 
@@ -21,9 +21,34 @@ import { scratchDir } from "./helpers/scratchDirs";
  * stand-in on the search path that leaves a mark when anything runs it.
  */
 
-afterEach(() => {
+// Each boot chains the product's git as it seeds the personal workspace, and
+// this file is not about the utility-QoS clamp, so that git runs at this run's
+// own priority (tests/helpers/unclampedQos.ts): clamped, a busy Mac starves it
+// past the 5 s limit.
+vi.mock("../src/core/utilityQos", async (importOriginal) =>
+  (await import("./helpers/unclampedQos")).unclampedQos(importOriginal),
+);
+
+/** The boot a test started, which keeps running when the test's limit runs out first. */
+let boot: Promise<unknown> = Promise.resolve();
+
+afterEach(async () => {
+  // A boot sets HOME and the Claude client while it runs and puts back what it
+  // found only as it ends, the stubs among them, so the next test waits for it
+  // and the stubs come off after.
+  await boot;
   vi.unstubAllEnvs();
 });
+
+/**
+ * The helper's `readHome`, its boot kept for `afterEach` to wait on, so every
+ * test here that boots is waited for.
+ */
+function readHome(...args: Parameters<typeof bootHome>): ReturnType<typeof bootHome> {
+  const reading = bootHome(...args);
+  boot = reading.catch(() => undefined);
+  return reading;
+}
 
 /** A Claude Code on this computer's search path; `ran` exists once anything has run it. */
 function installedClaudeCode(): { ran: string } {

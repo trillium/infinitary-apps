@@ -93,36 +93,15 @@ extension PhoneJourney {
         XCTAssertFalse(app.webViews["card-picture"].exists, "A body's picture opens the canvas, not the viewer")
         XCTAssertTrue(canvas.images["Blue harbour survey"].firstMatch.waitForPresence(timeout: 10), "The canvas shows the picture it opened at")
         waitForSteadyTarget(app.buttons["Done"])
-        let readingWidth = canvas.images["Blue harbour survey"].firstMatch.frame.width
         picture("canvas-opened")
         _ = try await home("capture-picture-start")
         canvas.pinch(withScale: 1.6, velocity: 1)
-        let zoomedInWidth = canvas.images["Blue harbour survey"].firstMatch.frame.width
-        // The swipes pan the zoomed picture and move the view before the pinch out.
+        // The swipes pan the zoomed picture and move the view to a later block, past the frame's 250 ms settle, for Done to hand back.
         for _ in 0..<3 { canvas.swipeUp() }
         picture("canvas-zoomed")
         _ = try await home("capture-stop")
-        // Pinching out to the page's whole width and resting keeps that zoom: the body is laid out at the card's Mac width, about
-        // twice the screen, so its whole width is narrower than reading size, and the canvas never snaps back to the width it
-        // opened at. The frame reports a rest after a 250 ms settle, so the width is read for 1.5 s, past it.
-        let canvasPicture = canvas.images["Blue harbour survey"].firstMatch
-        XCTAssertTrue(canvasPicture.exists, "The canvas keeps the picture it opened at in its tree\n\(app.debugDescription)")
-        let swipedWidth = canvasPicture.frame.width
-        canvas.pinch(withScale: 0.4, velocity: -1)
-        picture("canvas-pinched-out")
-        let settleEnds = Date().addingTimeInterval(1.5)
-        while Date() < settleEnds {
-            let width = canvasPicture.frame.width
-            XCTAssertLessThan(width, readingWidth * 0.8,
-                              "The canvas could not rest zoomed out past reading size (the picture's width: opened \(readingWidth), pinched in \(zoomedInWidth), swiped \(swipedWidth), now \(width))\n\(app.debugDescription)")
-            try await Task.sleep(nanoseconds: 100_000_000)
-        }
         // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.
         XCTAssertTrue(canvas.staticTexts.firstMatch.waitForPresence(timeout: 10), "The canvas lays out the body's words too")
-        // At the whole width the short body shows whole and rests on the picture's own block, so the view zooms back in and
-        // swipes to a later block, past the frame's 250 ms settle, for Done to hand back.
-        canvas.pinch(withScale: 3, velocity: 1)
-        for _ in 0..<3 { canvas.swipeUp() }
         try await Task.sleep(nanoseconds: 800_000_000)
         tapOnPhone(app.buttons["Done"])
         // INF-1337: a finger held on the picture opens it too. WebKit can send a press it holds past its own press moment
@@ -140,6 +119,23 @@ extension PhoneJourney {
         // The canvas's cover has finished sliding in once its Done holds still, so the picture shows it whole.
         waitForSteadyTarget(app.buttons["Done"])
         picture("canvas-after-a-held-press")
+        let readingWidth = canvas.images["Blue harbour survey"].firstMatch.frame.width
+        // Pinching out to the page's whole width and resting keeps that zoom: the body is laid out at the card's Mac width, about
+        // twice the screen, so its whole width is narrower than reading size, and the canvas never snaps back to the width it
+        // opened at; a second canvas, opened by the held press, since the first was swiped to a later block for the hand-back. The frame reports a rest after a 250 ms settle, so the width is read for 1.5 s, past it.
+        let canvasPicture = canvas.images["Blue harbour survey"].firstMatch
+        XCTAssertTrue(canvasPicture.exists, "The canvas keeps the picture it opened at in its tree\n\(app.debugDescription)")
+        canvas.pinch(withScale: 0.4, velocity: -1)
+        picture("canvas-pinched-out")
+        let settleEnds = Date().addingTimeInterval(1.5)
+        while Date() < settleEnds {
+            let width = canvasPicture.frame.width
+            XCTAssertLessThan(width, readingWidth * 0.8,
+                              "The canvas could not rest zoomed out past reading size (the picture's width: opened \(readingWidth), now \(width))\n\(app.debugDescription)")
+            try await Task.sleep(nanoseconds: 100_000_000)
+        }
+        // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.
+        XCTAssertTrue(canvas.staticTexts.firstMatch.waitForPresence(timeout: 10), "The canvas lays out the body's words too")
         tapOnPhone(app.buttons["Done"])
         // INF-3107 (the captain's Approve and build): a tapped diagram opens full screen, fitted; a double-tap shows it
         // at its own size where tapped and a second one fits it again; a swipe down while fitted closes it.

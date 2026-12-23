@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "settings",
       "title": "Cursorless takes brackets, quotes and list items on any words",
-      "body": "With Talon, \"take round\", \"take curly\", \"take quad\" and \"take item\" on a word in the window, in a card or in a block of code were refused or could select the wrong place. They now select the brackets, the quoted words or the one item of a comma-separated list the word is in. In a card, brackets over several lines are taken only in a block of code that names its language, such as TypeScript; anywhere else the command says it cannot select them. In a message box, a second one no longer misses what you typed since the first.",
+      "body": "With Talon, \"take round\", \"take curly\", \"take quad\" and \"take item\" on a word in the window, in a card or in a block of code were refused or could select the wrong place. They now select the brackets, the quoted words or the one item of a comma-separated list the word is in. In a card, brackets may run over several lines too; with Cursorless uses the card cursor off, only in a block of code that names its language, such as TypeScript, and anywhere else the command says it cannot select them. In a message box, a second one no longer misses what you typed since the first.",
       "noPicture": "The words and hats look as they did; what changed is which words a spoken command selects, which shows only for a moment after speaking.",
       "noDocsSite": "The Keyboard page is written from the app's command list and its words, which this change leaves as they were; no hand-written page covers hats.",
       "provenance": { "origin": "change" }

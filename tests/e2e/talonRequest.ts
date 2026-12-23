@@ -102,12 +102,11 @@ export function talonClient(app: ElectronApplication, temp: string) {
     return answer.error;
   }
   return {
-    answerTo,
     /** Returns once the app has made the folder; Talon's client writes nothing before that. */
     async ready(): Promise<void> {
       await expect.poll(() => existsSync(folder), { timeout: 30_000 }).toBe(true);
     },
-    /** `answerTo`, for a take that must work. */
+    /** Says the take and holds that the app answered it with no error. */
     async take(hat: SpokenHat, scopeType: Record<string, unknown>): Promise<void> {
       expect(await answerTo(hat, scopeType)).toBeNull();
     },

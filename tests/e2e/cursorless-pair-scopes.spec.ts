@@ -20,6 +20,7 @@ const SIZES = "Pick a size (small, very medium, large) today";
 const COLORS = "Then choose colors (amber, violet) instead";
 const PLAIN = "Read the code that names no language";
 const BODY = "{\n  return send(first, second);\n}";
+const PLAIN_BODY = `{\n${"  call(first);\n".repeat(8)}  return first;\n}`;
 
 function seedCards(userDataDir: string): void {
   const db = openDatabase(userDataDir);
@@ -50,7 +51,7 @@ function seedCards(userDataDir: string): void {
       ...base,
       id: "card-pairs-plain",
       title: PLAIN,
-      body: `<pre><code>function plain(first) {\n${"  call(first);\n".repeat(8)}  return first;\n}</code></pre>`,
+      body: `<pre><code>function plain(first) ${PLAIN_BODY}</code></pre>`,
       priority: 5,
     });
     // The thread opens beside the card, and its later lines are drawn as high as the code's.
@@ -79,8 +80,8 @@ const topOfHat = (page: Page, word: string) =>
 
 const windowSelection = (page: Page) => page.evaluate(() => String(window.getSelection()));
 
-const cardSelection = (page: Page) =>
-  cardBody(page, SIZES)
+const cardSelection = (page: Page, title = SIZES) =>
+  cardBody(page, title)
     .locator("body")
     .evaluate(() => String(window.getSelection()).replaceAll("\n\n", "\n"));
 
@@ -125,6 +126,8 @@ test("take round, curly, quad and item select what they name in the window, a ca
       await hatInside(page, card, "}");
       await talon.take(await hatInside(page, card, "return"), CURLY);
       await expect.poll(() => cardSelection(page)).toBe(BODY);
+      // The buttons a selection in a card shows cover the line below it, whose words wear no hats until they go.
+      await page.keyboard.press("Escape");
       await talon.take(await hatInside(page, card, "words"), QUAD);
       await expect.poll(() => cardSelection(page)).toBe('"two words"');
       await talon.take(await hatInside(page, card, "third"), ITEM);
@@ -138,7 +141,7 @@ test("take round, curly, quad and item select what they name in the window, a ca
       await expect.poll(() => windowSelection(page)).toBe("(amber, violet)");
     });
 
-    await test.step("not over several lines of code that names no language, with the window's words beside it", async () => {
+    await test.step("over several lines of code that names no language, without the window's words beside it", async () => {
       await showCard(page, PLAIN);
       const code = cardBodyElement(page, PLAIN);
       await hatInside(page, code, "}");
@@ -147,7 +150,8 @@ test("take round, curly, quad and item select what they name in the window, a ca
       expect(await topOfHat(page, "alongside")).toBeGreaterThan(await topOfHat(page, "plain"));
       expect(await topOfHat(page, "alongside")).toBeLessThan(await topOfHat(page, "return"));
       const before = await windowSelection(page);
-      expect(await talon.answerTo(hat, CURLY)).toContain("more than one line of a card's own page");
+      await talon.take(hat, CURLY);
+      await expect.poll(() => cardSelection(page, PLAIN)).toBe(PLAIN_BODY);
       expect(await windowSelection(page)).toBe(before);
     });
 

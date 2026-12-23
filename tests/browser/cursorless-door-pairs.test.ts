@@ -162,8 +162,8 @@ const beside = (own: HatLine[], card: (text: string) => HatLine): HatLine[] => [
 ];
 const ROWS = `<p>Panel row one</p><p>Panel row two</p>`;
 
-/** Intent (the review of FORK-959): a take the window cannot make is refused in words, never answered with the words beside it. */
-test("take curly over several lines of a card's unnamed code is refused with window words beside it", async () => {
+/** Intent (the review of FORK-959): a take the window cannot make, as in a panel's page, is refused in words, never answered with the words beside it. */
+test("take curly over several lines of unnamed code outside the shown card's body is refused with window words beside it", async () => {
   await withCardLines(ROWS, beside, async (hat, asked) => {
     expect(await answerTo(pair("curlyBrackets"), hat("return"))).toEqual({
       ran: false,

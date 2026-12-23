@@ -386,7 +386,8 @@ abstract class WindowEditorBase implements EditableTextEditor {
     if (!first || !last) return null;
     for (let at = start.line; at <= end.line; at++) {
       const frame = this.cardLine(at)?.inFrame;
-      if (!frame || frame.writable !== 0 || frame.frame !== first.inFrame?.frame) return null;
+      // Lines run down the window, so words drawn beside the card can lie between the two ends: they are not its lines.
+      if (frame && frame.frame === first.inFrame?.frame && frame.writable !== 0) return null;
     }
     const marked = await markCardWords("visual", first, start.character, last, end.character);
     if (marked === null) return null;

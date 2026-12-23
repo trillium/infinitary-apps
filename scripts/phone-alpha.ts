@@ -48,7 +48,8 @@ const LIBTAILSCALE_SCRIPT = "scripts/build-phone-tailscale.sh";
 
 /**
  * The alpha without the place it shares with the stable build. That place is an App Group, which the provisioning
- * profile must name, and only an Apple account signed in to Xcode can add it to one; the Mac that runs this has none.
+ * profile must name. Adding it takes an Apple account signed in to Xcode or an App Store Connect key, and the Mac that
+ * runs this has neither.
  * These sit in the -xcconfig file because that file beats settings on xcodebuild's command line.
  */
 const ALONE = "INF_SHARED_GROUP =\nINF_ENTITLEMENTS = Infinitary.entitlements\n";

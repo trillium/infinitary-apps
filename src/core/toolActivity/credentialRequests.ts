@@ -16,6 +16,8 @@ const CREDENTIAL_ARGUMENTS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeC
   "inf:accounts:custom:prepare",
   "inf:auth:prompt-reply",
   "inf:browser:input",
+  // Carries any other request, a key's among them, inside its own arguments.
+  "inf:command:op",
   "inf:decisions:key:set",
   "inf:devices:add",
   "inf:devices:custom:connect",
@@ -108,25 +110,36 @@ const API_SWITCHES: ReadonlySet<string> = new Set([
   "--string",
 ]);
 
+/** A word before a request's name that reads as a verb or a flag; as in a name, no digit passes. */
+const VERB_WORD = /^[a-z-]+$/;
+
 /**
  * What the page shows after the program's name of a command line that can
  * carry a key; undefined shows the line whole. `api` sends any request, and
  * `api show` and `api list` send none, so those hide only words they do not
- * take.
+ * take. A request's name under any other verb is held to the same rule: the
+ * command refuses a flag before `api` or a mistyped verb, but the refused
+ * line is still recorded.
  */
 export function hiddenCommandWords(argv: readonly string[]): string | undefined {
-  const at = argv.findIndex((word) => word.startsWith(REQUEST_PREFIX));
-  const name = argv[at] ?? "";
-  const api = argv[0] === "api";
-  const reads = api && (argv[1] === "show" || argv[1] === "list") ? argv[1] : undefined;
-  if (reads === "list" && at < 0) return undefined;
-  // Another verb names a request that takes a key only where `api` was left out or mistyped.
-  if (!api && at !== 0 && !(isRequest(name) && CREDENTIAL_ARGUMENTS.has(name))) return undefined;
-  const verbs = [...(api ? ["api"] : []), ...(reads ? [reads] : [])];
-  const given = argv.some(
-    (word, index) => index !== at && index >= verbs.length && !API_SWITCHES.has(word),
+  const verbAt = argv.findIndex((word) => !word.startsWith("-"));
+  const verb = argv[verbAt];
+  const next = argv[verbAt + 1];
+  const reads = verb === "api" && (next === "show" || next === "list");
+  const at = argv.findIndex(
+    (word, index) =>
+      word.startsWith(REQUEST_PREFIX) &&
+      // `watch` takes a push's name there, which is no request.
+      !(verb === "watch" && argv[index - 1] === "--channel"),
   );
+  if (at < 0 && (verb !== "api" || next === "list")) return undefined;
+  const lead = argv.slice(0, at < 0 ? verbAt + (reads ? 2 : 1) : at);
+  const verbs = lead.filter((word) => VERB_WORD.test(word));
+  const after = argv.slice(at < 0 ? lead.length : at + 1);
+  const given = verbs.length < lead.length || after.some((word) => !API_SWITCHES.has(word));
   if (at < 0 && !given) return undefined;
-  if (!hidesArguments(name, given) && (reads || !hidesAnswer(name))) return undefined;
+  const name = argv[at] ?? "";
+  const answers = verb === "api" && !reads && hidesAnswer(name);
+  if (!hidesArguments(name, given) && !answers) return undefined;
   return [...verbs, ...shownWords(name, given)].join(" ");
 }

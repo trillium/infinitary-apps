@@ -18,6 +18,8 @@ import {
 /** Made up, in no issuer's format, so only the request it came with can hide it. */
 const KEY = "madeup7customapikey4plainwords";
 const HEADER_VALUE = "madeup3gatewayheader9value";
+/** A key's request as `inf:command:op` carries it (docs/connection.md, "The window's own door"). */
+const WRAPPED = JSON.stringify({ channel: "inf:forges:sign-in-key", args: [{ key: KEY }] });
 
 beforeEach(() => setToolActivity(true));
 afterEach(() => setToolActivity(false));
@@ -105,6 +107,15 @@ describe("a request that carries a key, on the feed", () => {
     ["the api verb mistyped", ["apl", "inf:live-voice:key:set", KEY]],
     ["the show verb left in", ["api", "show", "inf:live-voice:key:set", KEY]],
     ["a request only the window sends", ["api", "inf:secrets:decide", KEY]],
+    ["a flag before a mistyped name", ["--json", "api", "inf:live-voice:key:sett", KEY]],
+    ["a flag before a Secrets request", ["--json", "api", "inf:secrets:decide", KEY]],
+    ["a flag and its value before api", ["--limit", "5", "api", "inf:secrets:decide", KEY]],
+    ["a flag before api and no name", ["--json", "api", KEY]],
+    ["the verb and the name mistyped", ["apl", "inf:live-voice:key:sett", KEY]],
+    ["the verb of a Secrets request mistyped", ["apl", "inf:secrets:decide", KEY]],
+    ["the verb of a work computer's request mistyped", ["apl", "inf:work:sign-in", KEY]],
+    ["the key before the name", ["apl", KEY, "inf:live-voice:key:set"]],
+    ["a key's request inside another", ["api", "inf:command:op", "captain.request", WRAPPED]],
   ])("hides a key typed with %s", async (_case, argv) => {
     const event = await typed(argv, { exitCode: 2, stdout: `error: ${argv.join(" ")}\n` });
     expect(event?.outcome).toBe("error");
@@ -123,6 +134,18 @@ describe("a request that carries a key, on the feed", () => {
     });
     expect(event).toMatchObject({ ran, args: "[arguments hidden]", outcome: "error" });
     expect(JSON.stringify(event)).not.toContain(KEY);
+  });
+
+  it("hides a key in a request that another request carries by POST /command", () => {
+    const event = posted("inf:command:op", ["captain.request", JSON.parse(WRAPPED)], {
+      ok: true,
+      returned: { ok: true, data: { value: { ok: false, problem: "unreachable" } } },
+    });
+    expect(event).toMatchObject({
+      ran: "POST /command inf:command:op",
+      args: "[arguments hidden]",
+      returned: "[answer hidden]",
+    });
   });
 
   // docs/devices.md: the join link lets whoever holds it join.
@@ -146,7 +169,8 @@ describe("a command that carries no key, on the feed", () => {
       stdout: '1,object,"fields kind, address, key"\n',
     },
     { argv: ["api", "list", "--area", "forges"], stdout: "channels[1]:\n" },
-    { argv: ["watch", "--channel", "inf:cards"], stdout: "cursor: 4\n" },
+    { argv: ["watch", "--channel", "inf:cards", "--for", "5"], stdout: "cursor: 4\n" },
+    { argv: ["task", "search", "inf:forges:sign-in-key"], stdout: "tasks: []\n" },
   ])("shows $argv whole, with what it printed", async ({ argv, stdout }) => {
     expect(await typed(argv, { exitCode: 0, stdout })).toMatchObject({
       ran: ["infinitary-axi", ...argv].join(" "),

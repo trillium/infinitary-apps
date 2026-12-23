@@ -25,10 +25,12 @@ Arguments are redacted with `redactDeep` and what came back and the line that ra
 A key can also come as a field named only `key`, a header's `value` or a bare argument, in no known format, which no such rule can tell from other words.
 So a request of `infinitary-axi` or `POST /command` that can carry one shows by its name alone, with who called it, ok or error and how long it took, its arguments as `[arguments hidden]` and its answer as `[answer hidden]`, since a refusal quotes the value it refuses (`src/core/toolActivity/credentialRequests.ts`):
 
-- The requests that file lists: a custom connection's, a code host's, a sign-in's, a search service's or an integration's key, a computer's password, and what a person types into a task's browser.
+- The requests that file lists: a custom connection's, a code host's, a sign-in's, a search service's or an integration's key, a computer's password, what a person types into a task's browser, and `inf:command:op`, which carries any other request inside its arguments.
   Three more hide their answer, a link that lets its holder in.
 - Every Secrets request and every request only a computer that runs work asks, which the command refuses after the arguments came.
 - A request whose name the contract does not know, once it was sent anything, since a key's request may be mistyped.
+
+The rule holds under any verb of a command line and with flags before it, since the command refuses such a line but the page still records it.
 
 `credentialRequests.test.ts` reads every core request's contract and fails for one whose name or fields say it takes a key until it is on that list or named there as carrying none.
 A key that is a bare argument under a name that says nothing of it passes that test, so whoever adds such a request adds it to the list.

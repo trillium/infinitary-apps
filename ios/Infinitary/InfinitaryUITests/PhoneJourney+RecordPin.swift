@@ -30,7 +30,8 @@ extension PhoneJourney {
     /// Turned on again, the pin pins and unpins open work and a Done task as the Mac record's does, the computer's own
     /// task says so, and a refusal gives the pin back and says why.
     func pinFromRecord(work: String, done: String) async throws {
-        turnRecordPin(on: true)
+        let byKeys = UIDevice.current.userInterfaceIdiom == .pad
+        turnRecordPin(on: true, byKeys: byKeys)
         openRecord(work)
         try await pressRecordPin(work, pictured: true)
         let task = try await home("talk-state", method: "GET")["task"] as? [String: Any]
@@ -39,7 +40,7 @@ extension PhoneJourney {
         listedOncePinned(work)
         picture("tasks-pinned-from-record")
         openRecord(work)
-        try await pressRecordPin(work)
+        try await pressRecordPin(work, byKeys: byKeys)
         let after = try await home("talk-state", method: "GET")["task"] as? [String: Any]
         XCTAssertNil(after?["pinnedAt"] as? Double, "The computer holds the task unpinned")
 
@@ -67,8 +68,9 @@ extension PhoneJourney {
     }
 
     /// One press, read from the pin's name and its selected state, which turn at the tap while the computer still holds
-    /// the change and stay so once it answered.
-    private func pressRecordPin(_ id: String, pictured: Bool = false) async throws {
+    /// the change and stay so once it answered. By keys, the record has just opened with nothing focused, so one Tab
+    /// reaches the pin and Return presses it.
+    private func pressRecordPin(_ id: String, pictured: Bool = false, byKeys: Bool = false) async throws {
         XCTAssertTrue(recordPin.waitForPresence(timeout: 10), app.debugDescription)
         let key = app.staticTexts["task-record-key"].label
         let pinning = recordPin.label == "Pin \(key)"
@@ -76,7 +78,11 @@ extension PhoneJourney {
         XCTAssertEqual(recordPin.isSelected, !pinning)
         if pictured { try await appearances("task-record-pin", showing: recordPin) }
         _ = try await home("hold-card-action", body: #"{"channel":"inf:task:pin"}"#)
-        tapOnPhone(recordPin)
+        if byKeys {
+            app.typeKey("\t", modifierFlags: [])
+            picture("task-record-pin-focused")
+            app.typeKey("\n", modifierFlags: [])
+        } else { tapOnPhone(recordPin) }
         _ = try await home("card-action-held")
         let turned = NSPredicate(format: "label == %@ AND selected == %@", "\(pinning ? "Unpin" : "Pin") \(key)", NSNumber(value: pinning))
         XCTAssertEqual(waitForPhonePredicate(turned, object: recordPin, timeout: 10), .completed, "The pin turns at the tap: \(recordPin.label)")
@@ -110,7 +116,8 @@ extension PhoneJourney {
         XCTAssertTrue(app.staticTexts["task-record-key"].waitForAbsence(timeout: 10), app.debugDescription)
     }
 
-    private func turnRecordPin(on: Bool) {
+    /// By keys, the page opens on Theme: the down arrow passes Language, Swipe to decide and Read cards aloud on its way.
+    private func turnRecordPin(on: Bool, byKeys: Bool = false) {
         tapOnPhone(app.buttons["phone-settings"])
         showThisPhoneSide()
         let appearance = app.buttons["phone-settings-appearance"]
@@ -119,7 +126,12 @@ extension PhoneJourney {
         let toggle = app.switches["phone-record-pin"].firstMatch
         XCTAssertTrue(toggle.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(toggle.value as? String, on ? "0" : "1", "The switch reads the choice kept on this device")
-        tapOnPhone(toggle)
+        if byKeys {
+            waitForSteadyTarget(phoneThemeTiles)
+            for _ in 0..<4 { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
+            app.typeKey(" ", modifierFlags: [])
+            XCTAssertTrue(toggle.isHittable, "The arrows bring the switch into view")
+        } else { tapOnPhone(toggle) }
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == %@", on ? "1" : "0"), object: toggle, timeout: 10), .completed)
         waitForSteadyTarget(toggle)
         picture(on ? "record-pin-settings-on" : "record-pin-settings-off")

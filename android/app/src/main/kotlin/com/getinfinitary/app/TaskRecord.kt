@@ -394,7 +394,7 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
 
 /**
  * The pill with the Tasks list's own mark and word, the reason beside it in its tone, the priority mark of an urgent,
- * high or low open or active task, then the key; the title under them.
+ * high or low open or active task, then the key and the pin; the title under them.
  */
 @Composable
 private fun Head(task: PhoneTask, now: Double, session: PhoneSession, canChange: Boolean, pinAnswered: suspend (refusal: String?) -> Unit) {

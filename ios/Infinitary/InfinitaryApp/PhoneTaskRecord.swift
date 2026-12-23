@@ -3,8 +3,8 @@ import SwiftUI
 
 /// INF-2935 (INF-2928 piece 2, the captain's direction A): the task record as the Mac's record card draws it
 /// (src/renderer/src/cards/RecordCard.tsx, RecordPaneChrome.tsx, RecordHead.tsx and CrewmateView.tsx). The status pill,
-/// its reason and the key share the top row over the title; the tabs follow the Mac's (Info, Timeline, Cards and Files
-/// with their counts, Activity, Crewmate), and a task with only Info has none. Info, Cards and Activity end with the Mac's record bar; the
+/// its reason, the key and the pin share the top row over the title; the tabs follow the Mac's (Info, Timeline, Cards
+/// and Files with their counts, Activity, Crewmate), and a task with only Info has none. Info, Cards and Activity end with the Mac's record bar; the
 /// Crewmate tab ends with its status line and Stop, then the message box, which a closed task does not have.
 /// What the record says and offers is `PhoneRecord`'s, replayed against the Mac's own readings.
 struct PhoneTaskRecord: View {
@@ -138,7 +138,7 @@ struct PhoneTaskRecord: View {
                 if let priority = PhoneTaskList.priority(task) { PhoneTaskPriorityMark(level: priority) }
                 Text(task.key).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted).lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("task-record-key")
-                PhoneRecordPin(task: task, session: session) { refusal in
+                PhoneRecordPin(task: task, session: session, boxHoldsKeys: steerFocused || steerLook.ring != nil) { refusal in
                     problem = refusal
                     if refusal == nil { sent += 1 }
                     await refresh(crewmate: false)

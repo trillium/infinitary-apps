@@ -268,7 +268,7 @@ A task opens its record in the same column: goal, captain’s words, progress, o
 Its Tags row sits under Project once the task's project has tags or it carries one: the names comma-separated in `text`, or No tags in `muted`, with no way to edit them.
 The timeline's events sit on a hairline rail in caption size, with each time right-aligned.
 The record's heading is the task's own title, with its key in mono at the start of the line below; the bar above it carries no key.
-The status row above the title ends with the Mac record's pin, outlined in `muted` until the task is pinned and filled in `text` after, its glyph on the title's trailing edge; its touch target reaches past the row and adds no height to it.
+The status row above the title ends with the Mac record's pin, outlined in `muted` until the task is pinned and filled in `text` after, its glyph on the title's trailing edge; its touch target reaches past the row, which adds no height on iPhone and iPad and 12 dp above the row on Android.
 Start and Continue follow the Mac’s own allowed moves; Steer sends to that crewmate, and Interrupt stops only its current turn.
 The actions sit at the record's foot like a card's footer: Start or Continue last with the accent fill, Interrupt outlined beside it, and above them a capsule message box whose arrow is Steer.
 A closed task remains readable without a message box or actions.

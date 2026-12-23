@@ -1,7 +1,7 @@
 # Cursorless cheatsheet panel
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `e522d0bbf` `0cb32e153`
+- Commits: `e522d0bbf` `0cb32e153` `2fecfcf08`
 - Upstream change: none
 - Present in the tree: `src/panels/cursorless/` `src/shared/cursorlessCheatsheet.ts` `src/renderer/src/hats/cursorlessSupport.ts` `src/renderer/src/hats/cheatsheetBuild.ts` `src/renderer/src/hats/cheatsheetState.ts` `src/renderer/src/cursorless/lib-common/cheatsheet/` `scripts/generate-cursorless-cheatsheet.ts` `docs/hats.md` `tests/browser/cursorless-cheatsheet.test.ts` `tests/e2e/cursorless-cheatsheet.spec.ts` `tests/helpers/phoneCheatsheetOff.ts`
 

@@ -45,6 +45,7 @@ const LABEL = "com.trillium.infinitary.phone-alpha";
 /** launchd gives a job no shell profile; Homebrew holds Node and Go, Xcode's tools are the system's. */
 const AGENT_PATH = "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin";
 const LIBTAILSCALE_SCRIPT = "scripts/build-phone-tailscale.sh";
+const BUNDLE_CHECK_SCRIPT = "scripts/phone-bundle-loads.ts";
 
 /**
  * The alpha without the place it shares with the stable build. That place is an App Group, which the provisioning
@@ -54,10 +55,15 @@ const LIBTAILSCALE_SCRIPT = "scripts/build-phone-tailscale.sh";
  */
 const ALONE = "INF_SHARED_GROUP =\nINF_ENTITLEMENTS = Infinitary.entitlements\n";
 
-/** What the built app is made from. A path left out here only costs a needless build; one wrongly excluded is missed. */
+/**
+ * What the built app is made from, with this script and the bundle check, so a repair to either makes a build due. A
+ * merge to an input missing here is never built; a missing exclusion only costs a needless build.
+ */
 const APP_PATHS = [
   "ios/Infinitary",
   LIBTAILSCALE_SCRIPT,
+  BUNDLE_CHECK_SCRIPT,
+  "scripts/phone-alpha.ts",
   ":(exclude)ios/Infinitary/InfinitaryTests",
   ":(exclude)ios/Infinitary/InfinitaryUITests",
   ":(exclude)ios/Infinitary/InfinitaryKit/Tests",
@@ -153,12 +159,12 @@ class Rebuild {
     return this.git("rev-parse", "HEAD");
   }
 
-  /** The merges to main since the last good build that change the phone app, newest first. */
+  /** The merges to main since the last good build that change the phone app, newest first; the newest one with no such build. */
   private merges(head: string): Merge[] {
     const built = this.state.built?.commit;
-    // With no build yet, or one from a main that was since rewritten away, main itself is the one change.
-    if (!built || spawnSync("git", ["-C", this.source, "cat-file", "-e", `${built}^{commit}`]).status !== 0) return [{ commit: head, at: 0 }];
-    return this.git("log", "--first-parent", "--format=%H %ct", `${built}..${head}`, "--", ...APP_PATHS)
+    // A main rewritten since the last build no longer holds its commit.
+    const since = built && spawnSync("git", ["-C", this.source, "cat-file", "-e", `${built}^{commit}`]).status === 0;
+    return this.git("log", "--first-parent", "--format=%H %ct", ...(since ? [`${built}..${head}`] : ["-1", head]), "--", ...APP_PATHS)
       .split("\n").filter(Boolean)
       .map((line) => ({ commit: line.split(" ")[0]!, at: Number(line.split(" ")[1]) * 1000 }));
   }
@@ -214,7 +220,10 @@ class Rebuild {
       // The most a local run asks of a shared Mac (LOCAL_RUN_MAX_PROCESSORS in scripts/heavy-run-place.ts).
       "-jobs", "4",
       "-allowProvisioningUpdates", "CODE_SIGN_STYLE=Automatic", `CURRENT_PROJECT_VERSION=${build}`,
-      `LIBRARY_SEARCH_PATHS=$(inherited) "${library}"`, "OTHER_LDFLAGS=$(inherited) -ltailscale_ios -lresolv",
+      `LIBRARY_SEARCH_PATHS=$(inherited) "${library}"`, 
+      // The Release app runs out of the default 1 MB main-thread stack while it draws its first screen on a real iPhone,
+      // and closes. Drop -stack_size once it opens without.
+      "OTHER_LDFLAGS=$(inherited) -ltailscale_ios -lresolv -Wl,-stack_size,0x400000",
       "SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) INFINITARY_LIBTAILSCALE",
     ], { cwd: this.source, log, limit: BUILD_LIMIT_MS });
     const app = join(derived, "Build/Products/Release-iphoneos/Infinitary.app");
@@ -222,7 +231,7 @@ class Rebuild {
     const made = `${info("CFBundleIdentifier")} ${info("CFBundleVersion")}`;
     if (made !== `${APP_ID} ${build}`) throw new Error(`Xcode made ${made}, not ${APP_ID} ${build}.`);
     run("codesign", ["--verify", "--deep", "--strict", app]);
-    run("node", ["scripts/phone-bundle-loads.ts", app], { cwd: this.source });
+    run("node", [BUNDLE_CHECK_SCRIPT, app], { cwd: this.source });
     return app;
   }
 
@@ -255,35 +264,36 @@ class Rebuild {
     for (const old of this.builds().slice(KEPT_BUILDS)) rmSync(join(this.root, "builds", old), { recursive: true, force: true });
   }
 
-  /** A reading of the phone, or undefined while it does not answer: away, off or out of the network. */
-  private phone<T>(...args: string[]): T | undefined {
+  /** Reads the phone, or throws devicectl's own words, which tell a phone that is away from one that lost its pairing. */
+  private phone<T>(...args: string[]): T {
     const answer = join(this.root, "phone.json");
     rmSync(answer, { force: true });
-    try {
-      run("xcrun", ["devicectl", "device", ...args, "--device", this.config.device, "--timeout", "60", "--json-output", answer]);
-      return (JSON.parse(readFileSync(answer, "utf8")) as { result: T }).result;
-    } catch {
-      return undefined;
-    }
-  }
-
-  private onPhone(): string | undefined {
-    return this.phone<{ apps: { bundleVersion: string }[] }>("info", "apps", "--bundle-id", APP_ID)?.apps[0]?.bundleVersion;
+    run("xcrun", ["devicectl", "device", ...args, "--device", this.config.device, "--timeout", "60", "--json-output", answer]);
+    return (JSON.parse(readFileSync(answer, "utf8")) as { result: T }).result;
   }
 
   /** Puts the waiting build on the phone, over the app there, and believes only the phone's own list of apps. */
   private install(): void {
     const { waiting } = this.state;
     if (!waiting) return;
-    const lock = this.phone<{ passcodeRequired: boolean }>("info", "lockState");
-    if (!lock) return say(`Build ${waiting.build} waits for the phone, which does not answer.`);
+    let locked: boolean;
+    try {
+      locked = this.phone<{ passcodeRequired: boolean }>("info", "lockState").passcodeRequired;
+    } catch (error) {
+      return say(`Build ${waiting.build} waits for the phone, which cannot be read. ${(error as Error).message}`);
+    }
     try {
       run("xcrun", ["devicectl", "device", "install", "app", "--device", this.config.device, "--timeout", "600", this.app(waiting.build)], { limit: 15 * MINUTE });
     } catch (error) {
-      if (lock.passcodeRequired) return say(`Build ${waiting.build} waits for the phone to be unlocked.`);
+      if (locked) return say(`Build ${waiting.build} waits for the phone to be unlocked. ${(error as Error).message}`);
       throw error;
     }
-    const found = this.onPhone();
+    let found: string | undefined;
+    try {
+      found = this.phone<{ apps: { bundleVersion: string }[] }>("info", "apps", "--bundle-id", APP_ID).apps[0]?.bundleVersion;
+    } catch (error) {
+      throw new Error(`Installed ${waiting.build}, but the phone could not be read after. ${(error as Error).message}`);
+    }
     if (found !== waiting.build) throw new Error(`Installed ${waiting.build}, but the phone lists ${found ?? "no alpha"}.`);
     this.save({ waiting: undefined, installed: { ...waiting, at: new Date().toISOString() } });
     say(`Build ${waiting.build} from ${short(waiting.commit)} is on the phone.`);
@@ -296,13 +306,16 @@ class Rebuild {
   }
 }
 
+const SQLITE_BUSY = 5;
+
 /** Runs the work while no other run holds the folder. SQLite's own file lock ends with its process, however that ends. */
 function alone(root: string, work: () => void): void {
   mkdirSync(root, { recursive: true });
   const lock = new DatabaseSync(join(root, "lock"), { timeout: 0 });
   try {
     lock.exec("BEGIN EXCLUSIVE");
-  } catch {
+  } catch (error) {
+    if ((error as { errcode?: number }).errcode !== SQLITE_BUSY) throw error;
     say("A rebuild is already running; leaving it alone.");
     return;
   }
@@ -350,8 +363,10 @@ function installAgent(root: string, label: string, device: string, script: strin
 </dict></plist>
 `);
   // launchd refuses a label until the job it just stopped has fully ended.
-  for (let tries = 0; spawnSync("launchctl", ["bootstrap", domain, file]).status !== 0; tries++) {
-    if (tries === 20) throw new Error(`launchd did not take ${file}.`);
+  for (let tries = 1; ; tries++) {
+    const { status, stderr } = spawnSync("launchctl", ["bootstrap", domain, file], { encoding: "utf8" });
+    if (status === 0) break;
+    if (tries === 20) throw new Error(`launchd did not take ${file}. ${stderr.trim()}`);
     spawnSync("sleep", ["0.5"]);
   }
   say(`${label} looks at main every ${LOOK_EVERY_SECONDS / 60} minutes. Its log is ${log}.`);

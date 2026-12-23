@@ -167,7 +167,10 @@ describe("the alpha's rebuild after a merge", () => {
   it("keeps a build for a phone that is away and installs it when the phone answers", () => {
     const { run, built, phone, kept, set } = world();
     set("away", true);
-    expect(run("tick").status).toBe(0);
+    expect(run("tick")).toMatchObject({
+      status: 0,
+      said: expect.stringContaining("The specified device was not found."),
+    });
     expect(phone()).toBeUndefined();
     set("away", false);
     run("tick");
@@ -207,19 +210,20 @@ describe("the alpha's rebuild after a merge", () => {
     expect(built()).toHaveLength(1);
   });
 
-  it("tries a main that does not build three times, then waits for the next phone change", () => {
+  it("tries a main that does not build three times, then waits for a change to the app or this script", () => {
     const { merge, run, built, phone, set, anHourPasses } = world();
     set("broken", true);
     for (let hour = 0; hour < 5; hour++) {
       const { status } = run("tick");
       expect(status).toBe(1);
+      merge("src/main/index.ts");
       anHourPasses();
     }
     expect(built()).toHaveLength(3);
     expect(phone()).toBeUndefined();
 
     set("broken", false);
-    const fix = merge("ios/Infinitary/Infinitary/Chat.swift");
+    const fix = merge("scripts/phone-alpha.ts");
     expect(run("tick").status).toBe(0);
     expect(built().at(-1)).toBe(fix);
     expect(phone()).toBeDefined();

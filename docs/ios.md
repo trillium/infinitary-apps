@@ -1365,17 +1365,18 @@ Every five minutes the job brings its own checkout to main, which also updates t
 
 | What it finds | What it does |
 | --- | --- |
-| No merge since the last build changes `ios/Infinitary` (tests aside) or `scripts/build-phone-tailscale.sh` | Nothing |
+| No merge since the last build changes `ios/Infinitary` (tests aside), `scripts/build-phone-tailscale.sh`, `scripts/phone-bundle-loads.ts` or the job's own script | Nothing |
 | The last build started less than an hour ago | Waits for the hour to end; every merge until then shares the next build |
 | The newest such merge is under 10 minutes old | Waits for merges to settle, at most 30 minutes from the first one |
 | Otherwise | Builds main's newest commit once, signed with the Mac's Apple development identity, and installs it over the alpha |
 | Another run holds the job's folder | Ends at once, so one build runs at a time |
-| The phone does not answer, or refuses while it is locked | Keeps the build and tries again every five minutes, with no new build |
-| The build fails | Tries the same code again hourly, three times in all, then waits for the next phone app merge |
+| The phone cannot be read, or refuses while it is locked | Keeps the build, logs `devicectl`'s reason and tries again every five minutes, with no new build |
+| The build fails | Tries the same code again hourly, three times in all, then waits for the next merge that changes one of those |
 
 A build counts as installed only when the phone's own list of apps shows its build number, which is the local date and time the build started (`20261222.1920`).
 An install closes the alpha if it is open.
 The job builds the alpha without the place it shares with the stable build ("One shared place for the stable and the alpha"): that needs an App Group in the provisioning profile, which takes an Apple account signed in to Xcode or an App Store Connect key, and that Mac has neither, so this alpha keeps a key and computers of its own.
+It also links the app with a 4 MB main-thread stack: the Release app runs out of the default 1 MB while it draws its first screen on a real iPhone, and closes.
 The signing certificate and the profile each last a year; once either ends, builds fail until one of those two renews them.
 The job runs outside the computer's line for heavy runs, which takes only a crewmate's own runs; it asks Xcode for at most four jobs, and launchd runs it below the Mac's other work.
 

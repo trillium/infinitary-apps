@@ -3,7 +3,7 @@
     {
       "id": "load-line-recovers-from-failed-save",
       "kind": "fix",
-      "area": "crew",
+      "area": "crewmates",
       "title": "Heavy runs start again after a full disk frees up",
       "body": "When a computer ran short of disk space, one failed save made every heavy run refuse to start until Infinitary restarted. The line now tries again on its next check, and runs start as soon as saving works.",
       "noPicture": "No screen changes: a refused run now starts or waits as it did before the failed save.",

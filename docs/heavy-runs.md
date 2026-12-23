@@ -352,7 +352,8 @@ The join time is that computer's own wall clock in milliseconds, so a run's wait
 It is additive: a hold saved without one takes the time the line first reads it after an update, saved once, and older code ignores the field.
 Only that join-time save is best-effort: when it fails, the restored holds still show and the time is saved with the line's next change, while a failure to save any change to the holds themselves still stops the line.
 It writes before answering admission and refuses admissions, and the listing, while its saved state cannot be read or written.
-That refusal lasts only as long as the failure: it logs the first cause once, and each later check, claim or listing tries the step again, writing the holds it has or reading the file again, and drops the refusal when it works. A file that has gone is read as empty; one that exists but cannot be read is never treated as empty or written over.
+That refusal lasts only as long as the failure: it logs the first cause once, and each later check, claim or listing tries the step again, writing the holds it has or reading the file again, and drops the refusal when it works.
+A file that has gone is read as empty; one that exists but cannot be read is never treated as empty or written over.
 A failed declaration store leaves independent measured Use available and marks last-known declarations unavailable, never ended.
 It stores no command, arguments, environment or credentials.
 A hold without verified launch evidence, such as one older code saved, keeps its processor declaration until the group ends; on Windows a hold restored running takes its launch from the table as a new one does, from a program born after its saved admission ("On Windows").

@@ -310,7 +310,6 @@
   "phonePairLinkSpent": "이 링크는 더 이상 쓸 수 없어요. 컴퓨터의 기기에서 새 링크를 만드세요.",
   "phonePairRefused": "컴퓨터에서 이 휴대폰을 추가할 수 없었어요. 기기에서 새 링크를 만들고 다시 시도하세요.",
   "phonePairUpdateComputer": "이 휴대폰을 연결하기 전에 컴퓨터의 Infinitary를 업데이트하세요.",
-  "phonePairUpdateMac": "이 휴대폰을 연결하기 전에 Mac의 Infinitary를 업데이트하세요.",
   "phonePanelFileMismatch": "받은 파일이 이 패널이 보관한 것과 맞지 않아요. 다시 시도하세요.",
   "phonePanelFileWaiting": "{computer} 기다리는 중",
   "phonePanelIntegrity": "파일 하나가 컴퓨터가 알려 준 내용과 맞지 않아 실행하지 않았어요.",

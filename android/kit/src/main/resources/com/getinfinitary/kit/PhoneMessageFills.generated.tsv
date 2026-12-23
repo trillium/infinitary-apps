@@ -637,24 +637,7 @@ batchesPanelTryAgainEffect
 batchesPanelWaiting	count	count
 batchesPanelWaitingCount	count	count
 batchesPanelWaitingHeading		
-batchesPanelWaitsAfter	key	
-batchesPanelWaitsBase	key	
-batchesPanelWaitsBatch	number	
-batchesPanelWaitsBatchCombine	number	
-batchesPanelWaitsBatchRepair	number	
-batchesPanelWaitsClashesTrial	number	
-batchesPanelWaitsFits		
-batchesPanelWaitsFitsAfter	key	
-batchesPanelWaitsFix		
 batchesPanelWaitsForWords	duration,key	
-batchesPanelWaitsGap	time	
-batchesPanelWaitsNow		
-batchesPanelWaitsPaused		
-batchesPanelWaitsPracticed	practice,reason	
-batchesPanelWaitsRebuilding		
-batchesPanelWaitsRebuildingAhead	key	
-batchesPanelWaitsRepair		
-batchesPanelWaitsRepairAhead	key	
 batchesPanelWhoApprove	key	
 batchesPanelWhoCard	key	
 batchesPanelWhoFixFailed	key	
@@ -3920,7 +3903,6 @@ phoneNoticeReply
 phonePairLinkSpent		
 phonePairRefused		
 phonePairUpdateComputer		
-phonePairUpdateMac		
 phonePanelFileMismatch		
 phonePanelFileWaiting	computer	
 phonePanelIntegrity		

@@ -5,6 +5,7 @@ import {
   LISTED_WAITS,
   readsFile,
   scan,
+  upstreamExemption,
   type Wait,
   waitProblems,
   waitsIn,
@@ -158,22 +159,27 @@ describe("main-thread file and utility waits", () => {
               }
   });
 
-  // Intent: the nightly upstream merge at c6b49504a5 (d:d-rjns2w, the size check's own rule): a rise counts only the files the fork owns, and upstream's code files keep their ledger count.
-  it("counts a rise only in the fork's own files; upstream's code files keep their ledger count", () => {
+  // Intent: the nightly upstream merge at c6b49504a5 moves the upstream code list, and only that change may count an upstream file's rise differently; any other change to an upstream file is counted like the fork's own.
+  it("exempts upstream's code files from the rise only when the change moves the upstream commit", () => {
     const wait = (path: string): Wait => ({ path, line: 1, call: "readFileSync" });
-    const upstream = new Set(["src/core/upstreamOwned.ts"]);
-    expect(
-      fileProblems(
-        [wait("src/core/upstreamOwned.ts")],
-        { "src/core/upstreamOwned.ts": 1 },
-        [],
-        upstream,
-      ),
-    ).toEqual([]);
-    expect(
-      fileProblems([wait("src/core/forkOwned.ts")], { "src/core/forkOwned.ts": 1 }, [], upstream),
-    ).toHaveLength(1);
-    expect(fileProblems([wait("src/core/upstreamOwned.ts")], {}, [], upstream)).toHaveLength(1);
+    const upstreamPath = "src/core/upstreamOwned.ts";
+    const forkPath = "src/core/forkOwned.ts";
+    const list = (commit: string) => ({
+      commit,
+      paths: new Set([upstreamPath]),
+    });
+    const merged = upstreamExemption(
+      list("c6b49504a50b759fda21970a426da6ebb859a51a"),
+      list("205dcebba1581a0c8c33ae25cede2ed8986b27fc"),
+    );
+    const ordinary = upstreamExemption(
+      list("c6b49504a50b759fda21970a426da6ebb859a51a"),
+      list("c6b49504a50b759fda21970a426da6ebb859a51a"),
+    );
+    expect(fileProblems([wait(upstreamPath)], { [upstreamPath]: 1 }, [], merged)).toEqual([]);
+    expect(fileProblems([wait(upstreamPath)], { [upstreamPath]: 1 }, [], ordinary)).toHaveLength(1);
+    expect(fileProblems([wait(forkPath)], { [forkPath]: 1 }, [], merged)).toHaveLength(1);
+    expect(fileProblems([wait(upstreamPath)], {}, [], merged)).toHaveLength(1);
   });
 
   it("requires each utility process to be the child whose stop is wrapped", () => {

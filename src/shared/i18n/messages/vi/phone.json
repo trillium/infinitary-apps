@@ -310,7 +310,6 @@
   "phonePairLinkSpent": "Liên kết này không còn hiệu lực. Hãy tạo liên kết mới trong mục Thiết bị trên máy tính của bạn.",
   "phonePairRefused": "Máy tính của bạn không thể thêm điện thoại này. Hãy tạo liên kết mới trong mục Thiết bị và thử lại.",
   "phonePairUpdateComputer": "Hãy cập nhật Infinitary trên máy tính trước khi tham gia bằng điện thoại này.",
-  "phonePairUpdateMac": "Hãy cập nhật Infinitary trên máy Mac trước khi tham gia bằng điện thoại này.",
   "phonePanelFileMismatch": "Tệp vừa nhận không khớp với những gì bảng này đã giữ. Hãy thử lại.",
   "phonePanelFileWaiting": "Đang chờ {computer}",
   "phonePanelIntegrity": "Một tệp của bảng không khớp với thông tin máy tính cung cấp, nên bảng không được chạy.",

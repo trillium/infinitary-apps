@@ -734,24 +734,7 @@
         <item quantity="other">%1$s warten</item>
     </plurals>
     <string name="batchesPanelWaitingHeading">wartend</string>
-    <string name="batchesPanelWaitsAfter">Kommt direkt hinter %1$s, auf dem es aufbaut</string>
-    <string name="batchesPanelWaitsBase">Wartet auf %1$s, bevor es für das nächste Bündel geprüft wird</string>
-    <string name="batchesPanelWaitsBatch">Kommt ins Bündel nach #%1$s</string>
-    <string name="batchesPanelWaitsBatchCombine">Wartet, bis #%1$s neu zusammengeführt ist, bevor es für das nächste Bündel geprüft wird</string>
-    <string name="batchesPanelWaitsBatchRepair">Wartet auf die Reparatur von #%1$s, bevor es für das nächste Bündel geprüft wird</string>
-    <string name="batchesPanelWaitsClashesTrial">Kollidiert auf dem frühen Lauf von #%1$s; soll neu bauen, sobald dieser Lauf die Version des Bündels wird</string>
-    <string name="batchesPanelWaitsFits">Passt in den nächsten Batch</string>
-    <string name="batchesPanelWaitsFitsAfter">Passt in den nächsten Batch direkt hinter %1$s</string>
-    <string name="batchesPanelWaitsFix">Kommt als Korrektur ins angehaltene Bündel</string>
     <string name="batchesPanelWaitsForWords">wartet seit %1$s auf %2$s</string>
-    <string name="batchesPanelWaitsGap">Kommt um %1$s ins nächste Bündel</string>
-    <string name="batchesPanelWaitsNow">Kommt ins nächste Bündel</string>
-    <string name="batchesPanelWaitsPaused">Kommt ins nächste Bündel, sobald du neue Bündel startest oder fortsetzt</string>
-    <string name="batchesPanelWaitsPracticed">%1$s. %2$s</string>
-    <string name="batchesPanelWaitsRebuilding">Wird für den nächsten Batch neu gebaut</string>
-    <string name="batchesPanelWaitsRebuildingAhead">Wird für den nächsten Batch neu gebaut (Konflikt mit %1$s)</string>
-    <string name="batchesPanelWaitsRepair">Wartet vor dem Neubau auf eine frühere Reparatur</string>
-    <string name="batchesPanelWaitsRepairAhead">Wartet vor dem Neubau auf die Reparatur von %1$s</string>
     <string name="batchesPanelWhoApprove">%1$s hat eine Korrektur erstellt. Bestätige sie, um dieses Bündel zusammenzuführen.</string>
     <string name="batchesPanelWhoCard">%1$s braucht deine Antwort, um weiterzumachen.</string>
     <string name="batchesPanelWhoFixFailed">Die Überprüfungen mit der Korrektur von %1$s sind fehlgeschlagen.</string>
@@ -4335,7 +4318,6 @@
     <string name="phonePairLinkSpent">Dieser Link funktioniert nicht mehr. Erstelle auf deinem Computer unter „Geräte“ einen neuen.</string>
     <string name="phonePairRefused">Dein Computer konnte dieses Telefon nicht hinzufügen. Erstelle unter „Geräte“ einen neuen Link und versuch es erneut.</string>
     <string name="phonePairUpdateComputer">Aktualisiere Infinitary auf deinem Computer, bevor du dieses Telefon verbindest.</string>
-    <string name="phonePairUpdateMac">Aktualisiere Infinitary auf deinem Mac, bevor du dieses Telefon verbindest.</string>
     <string name="phonePanelFileMismatch">Die angekommene Datei passt nicht zu dem, was dieses Panel aufbewahrt hat. Versuche es erneut.</string>
     <string name="phonePanelFileWaiting">Wartet auf %1$s</string>
     <string name="phonePanelIntegrity">Eine seiner Dateien stimmte nicht mit dem überein, was der Computer angegeben hat, daher wurde es nicht ausgeführt.</string>

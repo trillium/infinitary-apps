@@ -643,24 +643,7 @@ public enum PhoneMessages {
     public static func `batchesPanelWaiting`(`count`: Int) -> String { PhoneWords.format("batchesPanelWaiting", [`count`]) }
     public static func `batchesPanelWaitingCount`(`count`: Int) -> String { PhoneWords.format("batchesPanelWaitingCount", [`count`]) }
     public static func `batchesPanelWaitingHeading`() -> String { PhoneWords.format("batchesPanelWaitingHeading", []) }
-    public static func `batchesPanelWaitsAfter`(`key`: String) -> String { PhoneWords.format("batchesPanelWaitsAfter", [`key`]) }
-    public static func `batchesPanelWaitsBase`(`key`: String) -> String { PhoneWords.format("batchesPanelWaitsBase", [`key`]) }
-    public static func `batchesPanelWaitsBatch`(`number`: String) -> String { PhoneWords.format("batchesPanelWaitsBatch", [`number`]) }
-    public static func `batchesPanelWaitsBatchCombine`(`number`: String) -> String { PhoneWords.format("batchesPanelWaitsBatchCombine", [`number`]) }
-    public static func `batchesPanelWaitsBatchRepair`(`number`: String) -> String { PhoneWords.format("batchesPanelWaitsBatchRepair", [`number`]) }
-    public static func `batchesPanelWaitsClashesTrial`(`number`: String) -> String { PhoneWords.format("batchesPanelWaitsClashesTrial", [`number`]) }
-    public static func `batchesPanelWaitsFits`() -> String { PhoneWords.format("batchesPanelWaitsFits", []) }
-    public static func `batchesPanelWaitsFitsAfter`(`key`: String) -> String { PhoneWords.format("batchesPanelWaitsFitsAfter", [`key`]) }
-    public static func `batchesPanelWaitsFix`() -> String { PhoneWords.format("batchesPanelWaitsFix", []) }
     public static func `batchesPanelWaitsForWords`(`duration`: String, `key`: String) -> String { PhoneWords.format("batchesPanelWaitsForWords", [`duration`, `key`]) }
-    public static func `batchesPanelWaitsGap`(`time`: String) -> String { PhoneWords.format("batchesPanelWaitsGap", [`time`]) }
-    public static func `batchesPanelWaitsNow`() -> String { PhoneWords.format("batchesPanelWaitsNow", []) }
-    public static func `batchesPanelWaitsPaused`() -> String { PhoneWords.format("batchesPanelWaitsPaused", []) }
-    public static func `batchesPanelWaitsPracticed`(`practice`: String, `reason`: String) -> String { PhoneWords.format("batchesPanelWaitsPracticed", [`practice`, `reason`]) }
-    public static func `batchesPanelWaitsRebuilding`() -> String { PhoneWords.format("batchesPanelWaitsRebuilding", []) }
-    public static func `batchesPanelWaitsRebuildingAhead`(`key`: String) -> String { PhoneWords.format("batchesPanelWaitsRebuildingAhead", [`key`]) }
-    public static func `batchesPanelWaitsRepair`() -> String { PhoneWords.format("batchesPanelWaitsRepair", []) }
-    public static func `batchesPanelWaitsRepairAhead`(`key`: String) -> String { PhoneWords.format("batchesPanelWaitsRepairAhead", [`key`]) }
     public static func `batchesPanelWhoApprove`(`key`: String) -> String { PhoneWords.format("batchesPanelWhoApprove", [`key`]) }
     public static func `batchesPanelWhoCard`(`key`: String) -> String { PhoneWords.format("batchesPanelWhoCard", [`key`]) }
     public static func `batchesPanelWhoFixFailed`(`key`: String) -> String { PhoneWords.format("batchesPanelWhoFixFailed", [`key`]) }
@@ -3926,7 +3909,6 @@ public enum PhoneMessages {
     public static func `phonePairLinkSpent`() -> String { PhoneWords.format("phonePairLinkSpent", []) }
     public static func `phonePairRefused`() -> String { PhoneWords.format("phonePairRefused", []) }
     public static func `phonePairUpdateComputer`() -> String { PhoneWords.format("phonePairUpdateComputer", []) }
-    public static func `phonePairUpdateMac`() -> String { PhoneWords.format("phonePairUpdateMac", []) }
     public static func `phonePanelFileMismatch`() -> String { PhoneWords.format("phonePanelFileMismatch", []) }
     public static func `phonePanelFileWaiting`(`computer`: String) -> String { PhoneWords.format("phonePanelFileWaiting", [`computer`]) }
     public static func `phonePanelIntegrity`() -> String { PhoneWords.format("phonePanelIntegrity", []) }
@@ -9931,24 +9913,7 @@ extension PhoneWords {
         "batchesPanelWaiting": ["count"],
         "batchesPanelWaitingCount": ["count"],
         "batchesPanelWaitingHeading": [],
-        "batchesPanelWaitsAfter": ["key"],
-        "batchesPanelWaitsBase": ["key"],
-        "batchesPanelWaitsBatch": ["number"],
-        "batchesPanelWaitsBatchCombine": ["number"],
-        "batchesPanelWaitsBatchRepair": ["number"],
-        "batchesPanelWaitsClashesTrial": ["number"],
-        "batchesPanelWaitsFits": [],
-        "batchesPanelWaitsFitsAfter": ["key"],
-        "batchesPanelWaitsFix": [],
         "batchesPanelWaitsForWords": ["duration", "key"],
-        "batchesPanelWaitsGap": ["time"],
-        "batchesPanelWaitsNow": [],
-        "batchesPanelWaitsPaused": [],
-        "batchesPanelWaitsPracticed": ["practice", "reason"],
-        "batchesPanelWaitsRebuilding": [],
-        "batchesPanelWaitsRebuildingAhead": ["key"],
-        "batchesPanelWaitsRepair": [],
-        "batchesPanelWaitsRepairAhead": ["key"],
         "batchesPanelWhoApprove": ["key"],
         "batchesPanelWhoCard": ["key"],
         "batchesPanelWhoFixFailed": ["key"],
@@ -13214,7 +13179,6 @@ extension PhoneWords {
         "phonePairLinkSpent": [],
         "phonePairRefused": [],
         "phonePairUpdateComputer": [],
-        "phonePairUpdateMac": [],
         "phonePanelFileMismatch": [],
         "phonePanelFileWaiting": ["computer"],
         "phonePanelIntegrity": [],

@@ -316,7 +316,6 @@
   "phonePairLinkSpent": "Dieser Link funktioniert nicht mehr. Erstelle auf deinem Computer unter „Geräte“ einen neuen.",
   "phonePairRefused": "Dein Computer konnte dieses Telefon nicht hinzufügen. Erstelle unter „Geräte“ einen neuen Link und versuch es erneut.",
   "phonePairUpdateComputer": "Aktualisiere Infinitary auf deinem Computer, bevor du dieses Telefon verbindest.",
-  "phonePairUpdateMac": "Aktualisiere Infinitary auf deinem Mac, bevor du dieses Telefon verbindest.",
   "phonePanelFileMismatch": "Die angekommene Datei passt nicht zu dem, was dieses Panel aufbewahrt hat. Versuche es erneut.",
   "phonePanelFileWaiting": "Wartet auf {computer}",
   "phonePanelIntegrity": "Eine seiner Dateien stimmte nicht mit dem überein, was der Computer angegeben hat, daher wurde es nicht ausgeführt.",

@@ -340,7 +340,6 @@
   "phonePairLinkSpent": "لم يعد هذا الرابط يعمل. أنشئ رابطًا جديدًا في «الأجهزة» على حاسوبك.",
   "phonePairRefused": "تعذّر على حاسوبك إضافة هذا الهاتف. أنشئ رابطًا جديدًا في «الأجهزة» وحاول مجددًا.",
   "phonePairUpdateComputer": "حدّث Infinitary على حاسوبك قبل ضم هذا الهاتف.",
-  "phonePairUpdateMac": "حدّث Infinitary على حاسوب Mac قبل ضم هذا الهاتف.",
   "phonePanelFileMismatch": "الملف الذي وصل لا يطابق ما احتفظت به هذه اللوحة. أعد المحاولة.",
   "phonePanelFileWaiting": "في انتظار {computer}",
   "phonePanelIntegrity": "لم يطابق أحد ملفاتها ما قال الحاسوب إنه يحويه، لذا لم تُشغَّل.",

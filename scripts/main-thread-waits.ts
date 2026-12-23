@@ -5,7 +5,8 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { baseRef } from "./check-changed.ts";
-import { readUpstreamFiles } from "./upstream-files.ts";
+import { parseUpstreamFiles, readUpstreamFiles, UPSTREAM_CODE_FILES } from "./upstream-files.ts";
+const UPSTREAM_CODE_FILES_PATH = UPSTREAM_CODE_FILES;
 
 /** The code the main process runs; the window's own code and tests are not it. */
 export const MAIN_PROCESS_ROOTS = ["src/main", "src/core", "src/shared"] as const;
@@ -147,6 +148,32 @@ function fileCounts(files: Wait[]): Counts {
  * list: a held batch's version lists counts its combined code does not hold.
  * The rise is a total, so a split that moves references between files passes.
  */
+/**
+ * The upstream code files whose rise the rule leaves alone. Only a change that
+ * moves the list's upstream commit (an upstream merge) exempts them; any other
+ * change to an upstream file is counted like the fork's own.
+ */
+export function upstreamExemption(
+  head: { commit: string | undefined; paths: ReadonlySet<string> },
+  base: { commit: string | undefined; paths: ReadonlySet<string> },
+): ReadonlySet<string> {
+  return head.commit !== base.commit ? head.paths : new Set();
+}
+
+/** The upstream code list at the base commit; an empty list when the base had none. */
+export function readBaseUpstreamList(root: string, commit: string) {
+  try {
+    const text = execFileSync("git", ["show", `${commit}:${UPSTREAM_CODE_FILES_PATH}`], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+    return parseUpstreamFiles(text);
+  } catch {
+    return { commit: undefined, paths: new Set<string>() };
+  }
+}
+
 export function fileProblems(
   files: Wait[],
   ledger: Counts,
@@ -160,8 +187,6 @@ export function fileProblems(
       .filter((file) => file.path === path)
       .map(({ line, call }) => line + ":" + call)
       .join(", ");
-  // The rise counts only the files the fork owns. Upstream's own code files (.capabilities/upstream-code-files.txt)
-  // keep their ledger count, as the size check leaves them alone.
   const forkFiles = files.filter((file) => !upstream.has(file.path));
   const forkBase = base.filter((file) => !upstream.has(file.path));
   if (forkFiles.length > forkBase.length) {
@@ -270,7 +295,9 @@ function main(): number {
   }
   const base = baseReferences(root, process.env.CHANGE_BASE || baseRef(root), files);
   const ledger = JSON.parse(fs.readFileSync(resolve(root, ledgerPath), "utf8"));
-  const upstream = readUpstreamFiles(root).paths;
+  const baseList = readBaseUpstreamList(root, process.env.CHANGE_BASE || baseRef(root));
+  const headList = readUpstreamFiles(root);
+  const upstream = upstreamExemption(headList, baseList);
   problems.push(...waitProblems(waits, LISTED_WAITS), ...fileProblems(files, ledger, base, upstream));
   for (const problem of problems) console.error(problem);
   if (problems.length) {

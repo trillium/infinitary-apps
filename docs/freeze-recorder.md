@@ -271,7 +271,7 @@ A pull request no longer starts journeys, so a crewmate whose change it selects 
 A blocked main thread can spend almost no processor time, so `pnpm check` enforces one wait rule in `scripts/main-thread-waits.ts`:
 
 - In `src/main`, `src/core` and `src/shared`, `execSync`, `execFileSync` and `spawnSync` need a reason in `LISTED_WAITS` until the file stops waiting, and every `utilityProcess.fork` goes directly inside `stopsWithoutWaiting`.
-- In `src/main` and `src/core`, each file's synchronous `node:fs` references, including callbacks, must match `scripts/main-thread-files.json`, and a change may not raise their total against its base.
+- In `src/main` and `src/core`, each file's synchronous `node:fs` references, including callbacks, must match `scripts/main-thread-files.json`, and a change may not raise their total against its base. The total counts the files the fork owns: upstream's code files (`.capabilities/upstream-code-files.txt`) keep their list count, and only a change that moves that list's upstream commit (an upstream merge) leaves their rise out of the total.
   Use asynchronous I/O or a worker instead.
   When removing a reference, lower that file's count or delete its entry at zero.
   A split that moves references between files lists each file's new count, since moving adds none to the total.

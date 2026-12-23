@@ -734,24 +734,7 @@
         <item quantity="other">%1$s waiting</item>
     </plurals>
     <string name="batchesPanelWaitingHeading">waiting</string>
-    <string name="batchesPanelWaitsAfter">Goes right behind %1$s, which it is built on</string>
-    <string name="batchesPanelWaitsBase">Waits for %1$s before it is checked for the next batch</string>
-    <string name="batchesPanelWaitsBatch">Joins the batch after #%1$s</string>
-    <string name="batchesPanelWaitsBatchCombine">Waits for #%1$s to combine again before it is checked for the next batch</string>
-    <string name="batchesPanelWaitsBatchRepair">Waits for #%1$s’s repair before it is checked for the next batch</string>
-    <string name="batchesPanelWaitsClashesTrial">Clashes on the early run of #%1$s; told to rebuild once that run becomes the batch’s version</string>
-    <string name="batchesPanelWaitsFits">Fits for the next batch</string>
-    <string name="batchesPanelWaitsFitsAfter">Fits for the next batch right behind %1$s</string>
-    <string name="batchesPanelWaitsFix">Joins the held batch as its fix</string>
     <string name="batchesPanelWaitsForWords">waits for %2$s %1$s</string>
-    <string name="batchesPanelWaitsGap">Joins the next batch at %1$s</string>
-    <string name="batchesPanelWaitsNow">Joins the next batch</string>
-    <string name="batchesPanelWaitsPaused">Goes in the next batch once you start or resume new batches</string>
-    <string name="batchesPanelWaitsPracticed">%1$s. %2$s</string>
-    <string name="batchesPanelWaitsRebuilding">Rebuilding for the next batch</string>
-    <string name="batchesPanelWaitsRebuildingAhead">Rebuilding for the next batch (clashed with %1$s)</string>
-    <string name="batchesPanelWaitsRepair">Waiting for an earlier repair before rebuilding</string>
-    <string name="batchesPanelWaitsRepairAhead">Waiting for %1$s’s repair before rebuilding</string>
     <string name="batchesPanelWhoApprove">%1$s made a fix. Approve it to merge this batch.</string>
     <string name="batchesPanelWhoCard">%1$s needs your answer to go on.</string>
     <string name="batchesPanelWhoFixFailed">The checks with %1$s’s fix failed.</string>
@@ -4335,7 +4318,6 @@
     <string name="phonePairLinkSpent">This link no longer works. Make a new one in Devices on your computer.</string>
     <string name="phonePairRefused">Your computer could not add this phone. Make a new link in Devices and try again.</string>
     <string name="phonePairUpdateComputer">Update Infinitary on your computer before joining this phone.</string>
-    <string name="phonePairUpdateMac">Update Infinitary on your Mac before joining this phone.</string>
     <string name="phonePanelFileMismatch">The file that arrived does not match what this panel kept. Try again.</string>
     <string name="phonePanelFileWaiting">Waiting for %1$s</string>
     <string name="phonePanelIntegrity">One of its files did not match what the computer said it holds, so it was not run.</string>

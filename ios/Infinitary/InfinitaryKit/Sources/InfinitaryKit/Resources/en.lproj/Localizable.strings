@@ -3423,6 +3423,7 @@
 "panelChangeFont" = "Fonts";
 "panelChangeHats" = "Cursorless hats settings";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHoldDuringCondense" = "Hold messages during a condense";
 "panelChangeHomeMoveCancel" = "Cancel a move of the record";
 "panelChangeHomeOnly" = "%1$@ stays with the computer your first mate runs on. Change it in Infinitary's window there. Nothing was changed.";
 "panelChangeInboxLink" = "Link an inbox";

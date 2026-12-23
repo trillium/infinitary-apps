@@ -3423,6 +3423,7 @@
 "panelChangeFont" = "字體";
 "panelChangeHats" = "Cursorless 帽子設定";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHoldDuringCondense" = "Hold messages during a condense";
 "panelChangeHomeMoveCancel" = "取消記錄的遷移";
 "panelChangeHomeOnly" = "%1$@屬於執行大副的那台電腦。請在那台電腦的 Infinitary 視窗中變更。沒有任何更改。";
 "panelChangeInboxLink" = "連結收件匣";

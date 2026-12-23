@@ -3423,6 +3423,7 @@
 "panelChangeFont" = "フォント";
 "panelChangeHats" = "Cursorless の帽子の設定";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHoldDuringCondense" = "Hold messages during a condense";
 "panelChangeHomeMoveCancel" = "記録の移動を取り消す";
 "panelChangeHomeOnly" = "%1$@は一等航海士が動いているコンピュータのものです。そのコンピュータのInfinitaryのウインドウで変更してください。何も変更されていません。";
 "panelChangeInboxLink" = "受信トレイをリンク";

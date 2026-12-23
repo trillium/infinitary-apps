@@ -3814,6 +3814,7 @@
     <string name="panelChangeFont">字体</string>
     <string name="panelChangeHats">Cursorless 帽子设置</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHoldDuringCondense">Hold messages during a condense</string>
     <string name="panelChangeHomeMoveCancel">取消记录的迁移</string>
     <string name="panelChangeHomeOnly">%1$s属于运行大副的那台电脑。请在那台电脑的 Infinitary 窗口中更改。没有任何更改。</string>
     <string name="panelChangeInboxLink">关联收件箱</string>

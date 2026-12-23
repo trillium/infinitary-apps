@@ -3423,6 +3423,7 @@
 "panelChangeFont" = "الخطوط";
 "panelChangeHats" = "إعدادات قبعات Cursorless";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHoldDuringCondense" = "Hold messages during a condense";
 "panelChangeHomeMoveCancel" = "إلغاء نقل السجل";
 "panelChangeHomeOnly" = "%1$@ يبقى على الحاسوب الذي يعمل عليه نائب القبطان. غيّره في نافذة Infinitary هناك. لم يتغير شيء.";
 "panelChangeInboxLink" = "ربط صندوق وارد";

@@ -3423,6 +3423,7 @@
 "panelChangeFont" = "Czcionki";
 "panelChangeHats" = "Cursorless hats settings";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHoldDuringCondense" = "Hold messages during a condense";
 "panelChangeHomeMoveCancel" = "Anulowanie przeniesienia dziennika";
 "panelChangeHomeOnly" = "Ustawienie „%1$@” pozostaje przy komputerze, na którym działa twój pierwszy oficer. Zmień je tam, w oknie Infinitary. Niczego nie zmieniono.";
 "panelChangeInboxLink" = "Połączenie skrzynki odbiorczej";

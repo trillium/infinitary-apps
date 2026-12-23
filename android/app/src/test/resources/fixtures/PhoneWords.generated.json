@@ -3214,6 +3214,7 @@
   {"said":{"m":"panelChangeFont"},"words":"Fonts"},
   {"said":{"m":"panelChangeHats"},"words":"Cursorless hats settings"},
   {"said":{"m":"panelChangeHatsLineHeight"},"words":"Line height for hats"},
+  {"said":{"m":"panelChangeHoldDuringCondense"},"words":"Hold messages during a condense"},
   {"said":{"m":"panelChangeHomeMoveCancel"},"words":"Cancel a move of the record"},
   {"said":{"m":"panelChangeHomeOnly","a":{"setting":"‹setting›"}},"words":"‹setting› stays with the computer your first mate runs on. Change it in Infinitary's window there. Nothing was changed."},
   {"said":{"m":"panelChangeInboxLink"},"words":"Link an inbox"},

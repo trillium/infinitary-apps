@@ -1,8 +1,8 @@
 import type { ThisMac } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
 import type { CommandId } from "@shared/keyboard";
-import { type KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from "react";
-import { useLentAreaTabs } from "../app/areaTabs";
+import { type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
+import { useSettingsAreaTabs } from "../app/areaTabs";
 import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import { useRestLabel } from "../design";
@@ -173,29 +173,11 @@ export function SettingsScreen() {
     setTabId(section.id);
     tabList.current?.querySelector<HTMLElement>(`#${CSS.escape(tabDomId(section.id))}`)?.focus();
   };
-  const tabsKey = offered.map((section) => `${section.id}\n${section.label}`).join("\n\n");
-  const shownAt = Math.max(
-    0,
-    offered.findIndex((section) => section.id === tab?.id),
-  );
-  // biome-ignore lint/correctness/useExhaustiveDependencies: offered is drawn anew each time; its ids and labels (tabsKey) say when it changed
-  const lentTabs = useMemo(
-    () => ({
-      tabs: offered.map((section) => ({ id: section.id, label: section.label })),
-      shown: shownAt,
-      choose: (index: number) => {
-        const section = offered[index];
-        if (!section) return;
-        setTabId(section.id);
-        tabList.current
-          ?.querySelector<HTMLElement>(`#${CSS.escape(tabDomId(section.id))}`)
-          ?.focus();
-      },
-    }),
-    [tabsKey, shownAt],
-  );
-  // At a phone's width no tabs are drawn to step between.
-  useLentAreaTabs("settings", phone ? null : lentTabs);
+  // Next tab and Previous tab step these tabs as the arrows do (docs/view-follow.md).
+  useSettingsAreaTabs(offered, tab?.id, phone, (id) => {
+    setTabId(id);
+    tabList.current?.querySelector<HTMLElement>(`#${CSS.escape(tabDomId(id))}`)?.focus();
+  });
   if (phone && !pageOpen) {
     return (
       <SettingsList

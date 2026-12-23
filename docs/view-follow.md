@@ -34,7 +34,7 @@ While Next tab follows the view is on, `cards.next-tab` and `cards.previous-tab`
 - in the conversation, Everything and Cards, as pressing the view switch does; the keyboard stays where it was, so the message box keeps it, and a view pill that held it moves with the view;
 - in Settings, the tabs in their column's order, the chosen tab taking focus, as the arrows on the tabs do (`docs/keyboard.md`, "Lists and Settings").
 
-Each area lends its tabs while it is drawn (`useLentAreaTabs`), as a task card lends its strip (`docs/task-card-tabs.md`); at a phone's width Settings draws no tabs and lends none.
+Each area lends its tabs while it is drawn (`useConversationViewTabs` and `useSettingsAreaTabs`), as a task card lends its strip (`docs/task-card-tabs.md`); at a phone's width Settings draws no tabs and lends none.
 Everywhere else, and with the switch off, they step the shown task card's strip as before (`docs/keyboard.md`, "Who runs a window command"), and command search's refusal reads the same answer, so a row is offered exactly where the command moves.
 
 ## Tests

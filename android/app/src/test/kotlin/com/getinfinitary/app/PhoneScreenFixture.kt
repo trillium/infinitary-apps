@@ -175,3 +175,9 @@ abstract class PhoneScreenFixture {
         return computer.invokes.last { it["channel"].text == PhoneCardRequest.`viewAnswer`.raw && it["args"].list[0].text == id }["args"].list[1]["result"]!!
     }
 }
+
+// A tablet held sideways, as the pictures' own Wide look (pictures/PictureVariant.kt) draws it.
+internal const val WIDE = "w1280dp-h800dp-xhdpi"
+
+/** The test clock's frame in milliseconds, `MainTestClock`'s default. */
+internal const val FRAME_MS = 16

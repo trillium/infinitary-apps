@@ -6271,7 +6271,7 @@
     <string name="settingsAddRepositoryNext">Repozytorium dodane tutaj dołącza do projektu %2$s, a jego zadania otrzymują prefiks zadań %1$s.</string>
     <string name="settingsAddRepositoryTitle">Dodaj repozytorium</string>
     <string name="settingsAppearanceAnonMode">Anon mode</string>
-    <string name="settingsAppearanceAnonModeDescription">Account names, sign-in email addresses and people\'s names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.</string>
+    <string name="settingsAppearanceAnonModeDescription">Account names, sign-in email addresses and people\'s names show as Account 1, ••• and the like, in every window, card, panel and the card overlay, so you can share a screenshot. What you type and send stays as written.</string>
     <string name="settingsAppearanceCardFull">Pełna</string>
     <string name="settingsAppearanceCardMaximized">Zmaksymalizowana</string>
     <string name="settingsAppearanceCardSize">Domyślny rozmiar karty</string>

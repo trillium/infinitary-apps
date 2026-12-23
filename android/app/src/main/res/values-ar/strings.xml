@@ -6705,7 +6705,7 @@
     <string name="settingsAddRepositoryNext">ينضم المستودع الذي تضيفه هنا إلى %2$s، وتأخذ مهامه رمز المهام %1$s.</string>
     <string name="settingsAddRepositoryTitle">إضافة مستودع</string>
     <string name="settingsAppearanceAnonMode">Anon mode</string>
-    <string name="settingsAppearanceAnonModeDescription">Account names, sign-in email addresses and people\'s names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.</string>
+    <string name="settingsAppearanceAnonModeDescription">Account names, sign-in email addresses and people\'s names show as Account 1, ••• and the like, in every window, card, panel and the card overlay, so you can share a screenshot. What you type and send stays as written.</string>
     <string name="settingsAppearanceCardFull">كامل</string>
     <string name="settingsAppearanceCardMaximized">مكبّر</string>
     <string name="settingsAppearanceCardSize">حجم البطاقة الافتراضي</string>

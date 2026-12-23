@@ -5853,7 +5853,7 @@
     <string name="settingsAddRepositoryNext">Ein hier hinzugefügtes Repository gehört zu %2$s, und seine Aufgaben tragen das Aufgabenkürzel %1$s.</string>
     <string name="settingsAddRepositoryTitle">Ein Repository hinzufügen</string>
     <string name="settingsAppearanceAnonMode">Anon mode</string>
-    <string name="settingsAppearanceAnonModeDescription">Account names, sign-in email addresses and people\'s names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.</string>
+    <string name="settingsAppearanceAnonModeDescription">Account names, sign-in email addresses and people\'s names show as Account 1, ••• and the like, in every window, card, panel and the card overlay, so you can share a screenshot. What you type and send stays as written.</string>
     <string name="settingsAppearanceCardFull">Voll</string>
     <string name="settingsAppearanceCardMaximized">Maximiert</string>
     <string name="settingsAppearanceCardSize">Standardgröße der Karten</string>

@@ -4994,7 +4994,7 @@
 "settingsAddRepositoryNext" = "在这里添加的仓库会加入 %2$@，它的任务使用任务编号前缀 %1$@。";
 "settingsAddRepositoryTitle" = "添加仓库";
 "settingsAppearanceAnonMode" = "Anon mode";
-"settingsAppearanceAnonModeDescription" = "Account names, sign-in email addresses and people's names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.";
+"settingsAppearanceAnonModeDescription" = "Account names, sign-in email addresses and people's names show as Account 1, ••• and the like, in every window, card, panel and the card overlay, so you can share a screenshot. What you type and send stays as written.";
 "settingsAppearanceCardFull" = "全宽";
 "settingsAppearanceCardMaximized" = "最大化";
 "settingsAppearanceCardSize" = "默认卡片大小";

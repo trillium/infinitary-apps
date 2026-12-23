@@ -5640,7 +5640,7 @@
     <string name="settingsAddRepositoryNext">ここで追加したリポジトリは %2$s に加わり、そのタスクはタスクキー %1$s を使います。</string>
     <string name="settingsAddRepositoryTitle">リポジトリを追加</string>
     <string name="settingsAppearanceAnonMode">Anon mode</string>
-    <string name="settingsAppearanceAnonModeDescription">Account names, sign-in email addresses and people\'s names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.</string>
+    <string name="settingsAppearanceAnonModeDescription">Account names, sign-in email addresses and people\'s names show as Account 1, ••• and the like, in every window, card, panel and the card overlay, so you can share a screenshot. What you type and send stays as written.</string>
     <string name="settingsAppearanceCardFull">フル</string>
     <string name="settingsAppearanceCardMaximized">最大化</string>
     <string name="settingsAppearanceCardSize">カードの標準サイズ</string>

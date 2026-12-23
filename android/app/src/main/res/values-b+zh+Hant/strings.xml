@@ -5640,7 +5640,7 @@
     <string name="settingsAddRepositoryNext">在這裡加入的存放庫會成為 %2$s 的一部分，它的任務使用任務編號前綴 %1$s。</string>
     <string name="settingsAddRepositoryTitle">加入存放庫</string>
     <string name="settingsAppearanceAnonMode">Anon mode</string>
-    <string name="settingsAppearanceAnonModeDescription">Account names, sign-in email addresses and people\'s names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.</string>
+    <string name="settingsAppearanceAnonModeDescription">Account names, sign-in email addresses and people\'s names show as Account 1, ••• and the like, in every window, card, panel and the card overlay, so you can share a screenshot. What you type and send stays as written.</string>
     <string name="settingsAppearanceCardFull">全寬</string>
     <string name="settingsAppearanceCardMaximized">最大化</string>
     <string name="settingsAppearanceCardSize">預設卡片大小</string>

@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "settings",
       "title": "Anon mode hides account names and email addresses for screenshots",
-      "body": "Anon mode shows account names, sign-in email addresses and people's names as stand-ins such as Account 1 and •••, in the window, on cards and in panels, so you can share a screenshot. A Claude account keeps the same number it has in panels. What you type and send stays as written, and Copy on a card copies the real words. It starts on; turn it off in Settings, Appearance, from command search, or by asking your first mate.",
+      "body": "Anon mode shows account names, sign-in email addresses and people's names as stand-ins such as Account 1 and •••, in the window, on cards, in panels and in the card overlay, so you can share a screenshot. A Claude account keeps the same number it has in panels. What you type and send stays as written, and Copy on a card copies the real words. It starts on; turn it off in Settings, Appearance, from command search, or by asking your first mate.",
       "picture": {
         "dark": "anon-mode-dark.webp",
         "light": "anon-mode-light.webp",

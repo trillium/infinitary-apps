@@ -1,6 +1,6 @@
 # Anon mode
 
-Anon mode draws the names that say who a person is as stand-ins, so a screenshot of the window, a card or a panel can be shared.
+Anon mode draws the names that say who a person is as stand-ins, so a screenshot of the window, a card, a panel or the card overlay can be shared.
 It is the Anon mode switch in Settings → Appearance, on by default in every home, as the fork ships each feature; command search's "Turn anon mode on or off" (`anon.toggle`) and the first mate's `anon-mode` line of the action catalog (`src/shared/anonActions.ts`) turn it too.
 It only changes what a window draws: no saved record, no message, no card and nothing sent to a model or a project host changes.
 
@@ -23,7 +23,8 @@ It only changes what a window draws: no saved record, no message, no card and no
 
 Names are matched as whole words in any letter case, the longer of two first, so `sharedclaude2` never shows as an alias with a 2 after it.
 A name shorter than three letters or all digits is never hidden as words, as it would hide those letters everywhere.
-A label that is a plain word, such as an account named "Work", hides that word wherever the window writes it.
+A label that is a plain word, such as an account named "Work", or an address whose part before its "@" is one, such as `work@example.com`, hides that word wherever the window writes it.
+Anything shaped like an address shows as `•••@•••` even when it is not one, such as `git@github.com` in a clone address, and the part after `/users/` or `/home/` in any letter case shows as `•••` even in a web address, such as a project host's `/users/<name>` page.
 A person's name no record holds, such as one a crewmate wrote in a report, is not known and shows as written.
 
 ## The window
@@ -32,6 +33,7 @@ A person's name no record holds, such as one a crewmate wrote in a report, is no
 A mutation observer masks each change before the next paint, so a name is never drawn first and hidden after, and turning anon mode off puts every word back.
 A text box, a select's value and anything editable keep their words, so a message, a rename or a search goes out as typed.
 `useAnonMode` (`src/renderer/src/anon/useAnonMode.ts`) follows the look and re-reads the records when the allowance readings, project hosts, integrations, devices or other computers' sign-ins change.
+The card overlay's page (`docs/card-overlay.md`) runs it too, since the overlay floats over other apps and a screenshot of the screen shows its card.
 
 ## Cards and panels
 

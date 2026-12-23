@@ -141,7 +141,7 @@ It is on by default, and your words can turn it off.
 
 ### Anon mode
 
-**Anon mode** shows account names, sign-in email addresses and people's names as stand-ins, such as **Account 1** and •••, so you can share a screenshot of the window, a card or a panel.
+**Anon mode** shows account names, sign-in email addresses and people's names as stand-ins, such as **Account 1** and •••, so you can share a screenshot of the window, a card, a panel or the card overlay.
 A Claude account shows by the same number everywhere, an email address no account has shows as •••@•••, and the user name in a folder path shows as •••.
 What you type and send stays as written, and **Copy** on a card copies the real words.
 It is on by default; turn it off in Settings, from command search, or by asking your first mate.

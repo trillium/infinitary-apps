@@ -646,6 +646,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/core/forge/signInStore.ts": {
     HEALTH_LOG_MAX_BYTES: physical("the oldest lines drop; the newest half is kept"),
+    GITHUB_CALLS_LOG_MAX_BYTES: physical("the oldest lines drop; the newest half is kept"),
   },
   "src/core/forge/workflows.ts": {
     WORKFLOW_LOG_MAX_BYTES: physical("refused in words naming 8 MiB; no way to read a longer log"),

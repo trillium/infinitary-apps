@@ -2473,6 +2473,17 @@ The key is the address, the `Accept` and API version headers, and a hash of the 
 It keeps nothing for a write, a ranged or unsigned read, a redirect, or an answer that is not JSON, and forgets the oldest answer past its byte bound (`KEPT_ANSWERS_MAX_BYTES`).
 The app builds a new client for each call, so the store lives in the home's forge wiring (`homeForges.ts`), one for the run.
 
+## Counting GitHub calls
+
+Every program signed in as the same person shares one hourly allowance, and GitHub names no caller, so the app tallies its own calls (`src/core/forge/githubCalls.ts`) and writes them to `forges/github-calls.log` in the data folder, a file that keeps its newest lines.
+A line holds GitHub's own `X-RateLimit-Used` and limit for one allowance (the REST `core` one and GraphQL's are separate), the time it resets, when the app's count for that window began, and its calls since then by the part that made them.
+Unchanged (304) answers and calls refused because the allowance is spent are counted apart, since neither raises GitHub's used count.
+Used above the app's count is what other programs spent, or what this app spent before the count began: a restart starts the count again.
+`GET /rate_limit` is not read, because it reports a different counter from the one GitHub enforces.
+A line is written at a window's first call, then on the first call five minutes or more after the last line, at once when the allowance is spent, and when the next window's first call closes it, so a quit loses the calls since the last line.
+The supervisor's hooks are named in `src/core/orchestrator/githubCallers.ts`; the sign-in's health read, the changes panel and the batch pass are named where they are built, and any other call reads `other`.
+A computer that runs work reads only its own sign-in's health there, and those calls are not counted.
+
 ## Time limits
 
 Every request to where the project lives has a time limit that covers its whole answer, the body included: `fetchWithin` in `src/core/forge/api.ts`, which each provider's request path calls with its own limit (30 seconds for an API call or a download hop, 60 for an evidence upload, 30 minutes for a release file).

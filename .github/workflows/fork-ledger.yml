@@ -61,14 +61,22 @@ jobs:
   entry:
     if: ${{ github.repository == 'trillium/infinitary-apps' && github.event_name == 'pull_request' }}
     name: Pull request · Fork ledger entry
-    runs-on: ubuntu-24.04
+    # It runs the pull request's own scripts, so an outside pull request
+    # stays on GitHub's throwaway machines and only this project's own may
+    # take the intake queue.
+    runs-on: ${{ github.event.pull_request.head.repo.full_name == github.repository && fromJSON(vars.LINUX_QUEUES || '{}').intake || 'ubuntu-24.04' }}
     timeout-minutes: 10
     steps:
-      # The merge commit and its two parents.
+      # The merge commit and its two parents, and only the ledger's folder: a
+      # self-hosted runner reuses its working copy, and a full checkout after
+      # another job's non-cone sparse one keeps that job's patterns, since
+      # actions/checkout's disable is undone when it drops worktreeConfig.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 2
           persist-credentials: false
+          sparse-checkout: .capabilities/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24

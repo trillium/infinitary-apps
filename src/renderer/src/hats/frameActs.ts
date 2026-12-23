@@ -28,7 +28,7 @@ export async function actOnCardLine(
     block?: "start" | "center" | "end";
     /** `fold` opens or closes the section around the word; absent, it toggles. */
     open?: boolean;
-    /** A take that runs on to character `to` of a later line of the same read; one inside a block of code goes by the page's code rule. */
+    /** A take that runs on to character `to` of a later line of the same read. */
     end?: { line: HatLine; to: number };
   },
 ): Promise<CardActResult> {
@@ -40,22 +40,13 @@ export async function actOnCardLine(
   const endsIn = end?.line.inFrame;
   // A span ends on a line of the page read it started on, or the page cannot tell where it runs.
   if (end && (endsIn?.frame !== where.frame || endsIn.seq !== where.seq)) return "moved";
-  const inOneBlock = end?.line.code && end.line.code.block === line.code?.block;
   const result = await controller.hatsAct({
     seq: where.seq,
     line: where.index,
     word: ask.from === ask.to ? beside(line.text, ask.from) : line.text.slice(ask.from, ask.to),
     ...rest,
     ...(end && endsIn
-      ? {
-          ...(inOneBlock
-            ? { lineEnd: endsIn.index, endWord: end.line.text.slice(0, end.to) }
-            : {
-                endLine: endsIn.index,
-                endWord: end.line.text.slice(Math.max(0, end.to - 40), end.to),
-              }),
-          endTo: end.to,
-        }
+      ? { lineEnd: endsIn.index, endTo: end.to, endWord: end.line.text.slice(0, end.to) }
       : {}),
   });
   return result ?? "moved";

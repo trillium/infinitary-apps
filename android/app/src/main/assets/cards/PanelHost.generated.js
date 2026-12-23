@@ -304530,12 +304530,12 @@ ${FRAME_TAG_SCRIPT}
     var reply = function (result) { post({ type: "hats-acted", document: documentId, seq: data.seq, result: result }); };
     if (!line) { reply("moved"); return; }
     var from = data.from, to = data.to, word = typeof data.word === "string" ? data.word : "";
-    // A take of one block of code may run on to a later line of the same block; the later line is checked as the first is.
+    // A take may run on to a later line, both in one block of code or both in none; the later line is checked as the first is.
     var tail = null;
     if (data.lineEnd !== undefined) {
       tail = data.act === "take" && Number.isSafeInteger(data.lineEnd) && data.lineEnd > data.line ? round.lines[data.lineEnd] : null;
       var endWord = typeof data.endWord === "string" ? data.endWord : "";
-      if (!tail || tail.field || line.field || !line.code || !tail.code || tail.code[0] !== line.code[0] || !Number.isSafeInteger(data.endTo) || data.endTo < 1 || data.endTo > tail.text.length || to !== line.text.length || !endWord || tail.text.slice(0, data.endTo) !== endWord || !hatsLive(tail, 0, data.endTo)) { reply("moved"); return; }
+      if (!tail || tail.field || line.field || !line.code !== !tail.code || (line.code && tail.code[0] !== line.code[0]) || !Number.isSafeInteger(data.endTo) || data.endTo < 1 || data.endTo > tail.text.length || to !== line.text.length || !endWord || tail.text.slice(0, data.endTo) !== endWord || !hatsLive(tail, 0, data.endTo)) { reply("moved"); return; }
     }
     // A caret, or an insertion, is a place between characters: the word names the characters beside it.
     var empty = from === to && (data.act === "caret" || data.act === "edit");
@@ -304592,20 +304592,13 @@ ${FRAME_TAG_SCRIPT}
       reply("done");
       return;
     }
-    var endLine = tail || line, endTo = tail ? data.endTo : to;
-    if (Number.isSafeInteger(data.endLine)) {
-      endLine = hatsRound.lines[data.endLine];
-      endTo = data.endTo;
-      var endText = typeof data.endWord === "string" ? data.endWord : "";
-      var endFrom = Number.isSafeInteger(endTo) ? endTo - endText.length : -1;
-      if (!endLine || endLine.field || line.field || !endText || endFrom < 0 || endTo > endLine.text.length || endLine.text.slice(endFrom, endTo) !== endText || !hatsLive(endLine, endFrom, endTo)) { reply("moved"); return; }
-    }
-    var last = endLine.pieces.filter(function (piece) { return endTo > piece.at && endTo <= piece.at + (piece.to - piece.from); })[0];
+    var end = tail ? data.endTo : to;
+    var last = (tail || line).pieces.filter(function (piece) { return end > piece.at && end <= piece.at + (piece.to - piece.from); })[0];
     var selection = window.getSelection();
     if (!first || !last || !selection) { reply("moved"); return; }
     var span = document.createRange();
     span.setStart(first.node, first.from + from - first.at);
-    span.setEnd(last.node, last.from + endTo - last.at);
+    span.setEnd(last.node, last.from + end - last.at);
     selection.removeAllRanges();
     selection.addRange(span);
     reply("done");
@@ -307348,7 +307341,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-67P05bYit2UNWlyHoX3hu3eLbokJVES6UPjEbTKontU=";
+  const FRAME_BRIDGE_SHA256 = "sha256-Q0qGOOn1QTJHvJrA0CO0xwGZSzjfdwQCHj7aSpr2RHk=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

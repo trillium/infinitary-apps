@@ -93,7 +93,8 @@ type Ask = {
   line: number;
   from: number;
   to: number;
-  endLine?: number;
+  lineEnd?: number;
+  endWord?: string;
   endTo?: number;
 };
 
@@ -109,6 +110,7 @@ async function withCard(
   cardId: string,
   run: (editor: WindowEditor, asked: (Ask | "annotate")[], host: HTMLElement) => Promise<void>,
   lines: string[] = ["Card words here", "Second line"],
+  code?: HatLine["code"],
 ) {
   const host = mount(
     `<div data-stage-entry-id="${cardId}"><div data-card-body=""><iframe></iframe></div></div><p>Window words</p>`,
@@ -149,6 +151,7 @@ async function withCard(
     ({
       ...windowLine,
       text,
+      code,
       segments: [],
       inFrame: { frame, seq: 7, index, scale: 1, writable: 0 },
     }) as unknown as HatLine;
@@ -182,11 +185,27 @@ test("comment on a range across lines of a card selects it in the card's page, t
     editor.goLive();
     await editor.toggleLineComment([new Range(new Position(1, 5), new Position(2, 4))]);
     expect(asked).toMatchObject([
-      { act: "take", line: 0, from: 5, to: 15, endLine: 1, endTo: 4 },
+      { act: "take", line: 0, from: 5, to: 15, lineEnd: 1, endTo: 4 },
       "annotate",
     ]);
     expect(document.activeElement).toBe(document.querySelector(".inf-annotation-popover textarea"));
   });
+});
+
+test("comment on a range across lines of one block of code selects it, then opens Annotate", async () => {
+  await withCard(
+    "card-1",
+    async (editor, asked) => {
+      editor.goLive();
+      await editor.toggleLineComment([new Range(new Position(1, 9), new Position(3, 1))]);
+      expect(asked).toMatchObject([
+        { act: "take", line: 0, from: 9, to: 14, lineEnd: 2, endTo: 1, endWord: "}" },
+        "annotate",
+      ]);
+    },
+    ["function a() {", "  return 1;", "}"],
+    { block: {}, language: "typescript" },
+  );
 });
 
 test("comment on the whole card selects every line of its page, then opens Annotate", async () => {
@@ -194,7 +213,7 @@ test("comment on the whole card selects every line of its page, then opens Annot
     editor.goLive();
     await editor.toggleLineComment([new Range(new Position(1, 0), new Position(2, 11))]);
     expect(asked).toMatchObject([
-      { act: "take", line: 0, from: 0, to: 15, endLine: 1, endTo: 11 },
+      { act: "take", line: 0, from: 0, to: 15, lineEnd: 1, endTo: 11 },
       "annotate",
     ]);
   });

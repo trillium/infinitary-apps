@@ -474,8 +474,8 @@ abstract class WindowEditorBase implements EditableTextEditor {
 
   /**
    * Selects a range across lines of one card's page, as the page's own selection,
-   * which Annotate then takes: the engine's one selection cannot be set across
-   * a card's lines (`CARD_PAGE_WORDS`).
+   * which Annotate then takes: outside one block of code, the engine's one
+   * selection cannot be set across a card's lines (`CARD_PAGE_WORDS`).
    */
   private async takeAcrossCardLines(range: Range, first: HatLine, last: HatLine): Promise<void> {
     const start = Math.min(range.start.character, Math.max(0, first.text.length - 1));

@@ -68,7 +68,7 @@ With a card's frame holding focus, a command that names the cursor is answered a
 A "change" removes the word through the page and gives the card's frame focus back, whose page puts the caret in the box.
 A flash or highlight over a card's words is drawn over the rectangles the page measured (`hats-place` with an end), placed by the frame's position at each draw and dropped once the page reads again, so it never sits on other words.
 A page that changed since the hats were drawn refuses in words.
-A selection over two lines of a card's page is refused, one across the window's text and a card's page keeps the window's text, and "follow link" and "take link" find no link there, since the page's own link scope is the window's alone.
+A selection over two lines of a card's page is refused, except inside one named block of code, whose lines the page selects as one, and for comment ("Comment is Annotate"); one across the window's text and a card's page keeps the window's text, and "follow link" and "take link" find no link there, since the page's own link scope is the window's alone.
 Copying several targets joins them as VS Code does, so "carve air and bat" removes both and puts both on the clipboard.
 Following presses the link or button the word sits in as a person's press: a task key, a link or a card's button answers as it does to a click, and a button that is disabled or gone is refused in words.
 Cursorless's "link" (scope type `url`) on the page is the whole text of the link or button a word sits in, from its first word to its last, so "follow link air" presses a link that shows a name, a button, or an address with no dot such as `staging:8300`, and "take link air" selects the link's whole name.
@@ -123,6 +123,7 @@ A hat outside a card names no card, and a task action there with no key to read 
 Cursorless's `comment` (`toggleLineComment`) opens Annotate on its target with the caret in the note box.
 The target is a word, a range, a line or the current selection of a card's body: the card's page selects it and the note box opens, as Annotate's own button does (`annotate-selection` in the card's bridge).
 A range across lines of one card, or the whole card, is selected in the card's page from its first line to its last (the bridge's `hats-act` take with an end line) and Annotate takes it as it takes one word.
+A named block of code is a file of its own (`docs/hats.md`, "Code scopes"), so a range can run over its lines or over the card's other words, and one from prose into the block is refused.
 Where Annotate cannot reach, which is every word outside a card's body, such as the conversation, a task row, a card's head or a text box, and a card that takes no Point at, `comment` is refused in words ("Annotate reaches the words in a card's body, and that text is not in one") and the status line shows them.
 
 ## Command ids

@@ -517,6 +517,6 @@ A page's own script can post its own answer: the window takes each only for the 
 Line height for hats reaches the page only as a number: the bridge drops one that is not between 1 and 10, sets it as the page's line height in a style sheet it builds itself, never from the window's text, and takes the sheet away when the window sends none, so the page keeps its own style sheets.
 The page's own spacing that a drawing keeps goes into that sheet's rules as property values, never into its text.
 A `hats-lines` line may also carry the block of code it is in and a language id the bridge looks up in a fixed list; a forged id reaches only which grammar reads those words in the window.
-A `take` over several lines of one block asks the page to select between two of its own lines, and the page refuses an end that moved or lies in another block.
+A `take` over several lines asks the page to select between two of its own lines, and the page refuses an end that moved, or two ends that are not both in one block of code or both in none.
 An edit goes only into a text box the page shows, through the box's own edit commands, so the page sees it as typing; it never reaches a secret, read-only or disabled box.
 The messages add no frame permission, network access or host action declaration; sandbox tokens and CSP sources stay unchanged, and the bridge hash is repinned with its script.

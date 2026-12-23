@@ -113,7 +113,6 @@ async function act(
     word: string;
     text?: string;
     block?: string;
-    endLine?: number;
     lineEnd?: number;
     endTo?: number;
     endWord?: string;
@@ -213,6 +212,20 @@ test("a word of an earlier read is taken while it still reads as it did, and ref
   );
 });
 
+/** Intent (FORK-61 review): a spoken phrase names the hats drawn when it began, so both ends of its range are lines of that read. */
+test("a take over lines of an earlier read ends on that read's line after a line above it went", async () => {
+  const host = await mounted(`<p id="top">Top</p><p>Alpha beta</p><p>Gamma delta</p>`, "");
+  const first = await read(host, 1);
+  const at = first.findIndex((line) => line.text === "Alpha beta");
+  await inFrame(() => document.querySelector("#top")?.remove(), null);
+  await read(host, 2);
+  const span = { act: "take", line: at, from: 0, to: 10, word: "Alpha beta" };
+  expect(await act(host, 1, { ...span, lineEnd: at + 1, endTo: 5, endWord: "Gamma" })).toBe("done");
+  expect((await inFrame(() => String(window.getSelection()), null)).replaceAll("\n\n", "\n")).toBe(
+    "Alpha beta\nGamma",
+  );
+});
+
 /** Intent (FORK-61 review): the page keeps a read for the span after a newer one replaced it, not after it was made, so a read that stood a quiet minute still serves the phrase that names it. */
 test("a read that stood a quiet minute is kept for 30 seconds after a newer read replaced it", async () => {
   const host = await mounted(`<p>Alpha beta</p>`, "");
@@ -268,7 +281,7 @@ test("a take that runs on to another line selects across the lines, and a change
     from,
     to: first.length,
     word: first.slice(from),
-    endLine: next,
+    lineEnd: next,
     endTo: 5,
     endWord: "Press",
   };

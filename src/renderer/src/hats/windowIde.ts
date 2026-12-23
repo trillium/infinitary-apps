@@ -139,17 +139,25 @@ export class WindowIde extends FakeIDE {
     }
   }
 
-  /** Cursorless's custom actions: the id is a window command's, which runs as command search runs it. */
-  findInDocument(query: string): Promise<void> {
-    openCardFind(false);
+  /**
+   * Scout runs Find in this card as its key does, so wherever Find is refused
+   * scout is refused in Find's own words, and no Find is left open for the next
+   * card to show with the words in it.
+   */
+  async findInDocument(query: string): Promise<void> {
+    const answer = await this.runner?.("cards.find");
+    if (!answer?.ran) throw new Error(answer?.message || NOT_IN_WINDOW("scout"));
     setCardFindWords(query);
-    return Promise.resolve();
+    // Find's field drew and selected its old words before the runner answered;
+    // opening it again, already open, selects these as ⌘F leaves its words.
+    openCardFind(false);
   }
 
   findInWorkspace(): Promise<void> {
     return Promise.reject(new Error(NOT_IN_WINDOW("scout all")));
   }
 
+  /** Cursorless's custom actions: the id is a window command's, which runs as command search runs it. */
   async executeCommand<T>(command: string): Promise<T | undefined> {
     const before = document.activeElement;
     const answer = await this.runner?.(command);

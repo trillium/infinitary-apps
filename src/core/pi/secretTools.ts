@@ -13,7 +13,7 @@ import { boundTool } from "../session/tools";
 export const ASK_SECRET_TOOL_NAME = "ask_secret";
 
 export const ASK_SECRET_TOOL_DESCRIPTION =
-  "Ask the captain to keep a key, token or password in Secrets: name each short (place only tells two of one name apart) or a reference to replace, and why; never a value. Give how when the captain must make or find it; give each a scope (what it must be allowed to do) and mark a file for one that is a whole file (such as AuthKey_*.p8): the captain can then drop it, and you never read the drop folder. The app raises its masked card; emit none. You hear once what was kept; cancel withdraws. Never ask for one in another tool: a crewmate moves it (bring-secrets skill).";
+  "Ask the captain to keep a key, token or password in Secrets: name each short (place only tells two of one name apart) or a reference to replace, and why; never a value. Give how when the captain must make or find it; give each a scope, and mark a file for one that is a whole file: the captain can then drop it, and you never read the drop folder. The app raises its masked card; emit none. You hear once what was kept; cancel withdraws. Never ask for one in another tool: a crewmate moves it (bring-secrets skill).";
 
 /** What the first mate's ask reaches: the Secrets owner's ask, for the first mate. */
 export type SecretAskReach = {
@@ -37,16 +37,13 @@ export function createSecretTools(reach: SecretAskReach, raised?: (askId: string
               name: Type.Optional(Type.String()),
               place: Type.Optional(Type.String()),
               replace: Type.Optional(Type.String()),
-              scope: Type.Optional(
-                Type.String({ description: "One line: what the key must be allowed to do." }),
-              ),
-              file: Type.Optional(
-                Type.Union([Type.Literal(true), Type.String()], {
-                  description:
-                    "It arrives as a whole file: true, or a name pattern such as AuthKey_*.p8.",
-                }),
-              ),
+              scope: Type.Optional(Type.String()),
+              file: Type.Optional(Type.Union([Type.Literal(true), Type.String()])),
             }),
+            {
+              description:
+                "scope: one line, what the key must be allowed to do. file: true, or a name pattern such as AuthKey_*.p8.",
+            },
           ),
         ),
         how: Type.Optional(

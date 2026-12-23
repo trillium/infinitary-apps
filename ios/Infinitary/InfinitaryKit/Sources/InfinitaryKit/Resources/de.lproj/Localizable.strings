@@ -1297,6 +1297,8 @@
 "commandAmbientStyleWords" = "Musik, Stil, Lofi, Klang, Ambiente, wählen, ändern";
 "commandAmbientToggle" = "Ambient-Musik abspielen oder stoppen";
 "commandAmbientToggleWords" = "Musik, Lofi, Ton, Klang, stoppen";
+"commandAnonToggle" = "Turn anon mode on or off";
+"commandAnonToggleWords" = "anon, anonymous, private, privacy, hide, names, emails, addresses, screenshot, on, off";
 "commandAutomationPauseAll" = "Alle Automatisierungen pausieren";
 "commandAutomationPauseAllWords" = "Zeitplan, geplant, wiederkehrend, anhalten, stoppen";
 "commandBrowserAddress" = "Zur Adresse des Browsers";
@@ -4991,6 +4993,8 @@
 "settingsAddRepositoryNew" = "Neues Repository";
 "settingsAddRepositoryNext" = "Ein hier hinzugefügtes Repository gehört zu %2$@, und seine Aufgaben tragen das Aufgabenkürzel %1$@.";
 "settingsAddRepositoryTitle" = "Ein Repository hinzufügen";
+"settingsAppearanceAnonMode" = "Anon mode";
+"settingsAppearanceAnonModeDescription" = "Account names, sign-in email addresses and people's names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.";
 "settingsAppearanceCardFull" = "Voll";
 "settingsAppearanceCardMaximized" = "Maximiert";
 "settingsAppearanceCardSize" = "Standardgröße der Karten";

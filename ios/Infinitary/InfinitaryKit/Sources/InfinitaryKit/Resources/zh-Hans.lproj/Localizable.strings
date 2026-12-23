@@ -1297,6 +1297,8 @@
 "commandAmbientStyleWords" = "音乐, 风格, lofi, 声音, 氛围, 选择, 更换";
 "commandAmbientToggle" = "播放或停止环境音乐";
 "commandAmbientToggleWords" = "音乐, lofi, 声音, 背景音, 停止";
+"commandAnonToggle" = "Turn anon mode on or off";
+"commandAnonToggleWords" = "anon, anonymous, private, privacy, hide, names, emails, addresses, screenshot, on, off";
 "commandAutomationPauseAll" = "暂停所有自动化";
 "commandAutomationPauseAllWords" = "计划, 定时, 重复, 停止";
 "commandBrowserAddress" = "前往浏览器地址栏";
@@ -4991,6 +4993,8 @@
 "settingsAddRepositoryNew" = "新建仓库";
 "settingsAddRepositoryNext" = "在这里添加的仓库会加入 %2$@，它的任务使用任务编号前缀 %1$@。";
 "settingsAddRepositoryTitle" = "添加仓库";
+"settingsAppearanceAnonMode" = "Anon mode";
+"settingsAppearanceAnonModeDescription" = "Account names, sign-in email addresses and people's names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.";
 "settingsAppearanceCardFull" = "全宽";
 "settingsAppearanceCardMaximized" = "最大化";
 "settingsAppearanceCardSize" = "默认卡片大小";

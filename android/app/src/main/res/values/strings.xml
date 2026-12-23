@@ -1604,6 +1604,8 @@
     <string name="commandAmbientStyleWords">music, style, lofi, sound, ambience, pick, change</string>
     <string name="commandAmbientToggle">Play or stop ambient music</string>
     <string name="commandAmbientToggleWords">music, lofi, sound, ambience, stop</string>
+    <string name="commandAnonToggle">Turn anon mode on or off</string>
+    <string name="commandAnonToggleWords">anon, anonymous, private, privacy, hide, names, emails, addresses, screenshot, on, off</string>
     <string name="commandAutomationPauseAll">Pause all automations</string>
     <string name="commandAutomationPauseAllWords">schedule, scheduled, recurring, stop</string>
     <string name="commandBrowserAddress">Go to the browser\'s address</string>
@@ -5850,6 +5852,8 @@
     <string name="settingsAddRepositoryNew">New repository</string>
     <string name="settingsAddRepositoryNext">A repository added here joins %2$s, and its tasks take the task key %1$s.</string>
     <string name="settingsAddRepositoryTitle">Add a repository</string>
+    <string name="settingsAppearanceAnonMode">Anon mode</string>
+    <string name="settingsAppearanceAnonModeDescription">Account names, sign-in email addresses and people\'s names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.</string>
     <string name="settingsAppearanceCardFull">Full</string>
     <string name="settingsAppearanceCardMaximized">Maximized</string>
     <string name="settingsAppearanceCardSize">Default card size</string>

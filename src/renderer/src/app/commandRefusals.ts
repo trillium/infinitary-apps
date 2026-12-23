@@ -491,6 +491,8 @@ const REFUSALS: Readonly<
   // Settings → Keyboard's Cursorless group (docs/hats.md).
   "hats.toggle": () => hatsRefusal(),
   "hats.line-height": () => hatsRefusal(),
+  // Settings → Appearance's anon mode (docs/anon-mode.md), which turns in any window.
+  "anon.toggle": () => null,
   "hats.take": (s) => {
     if (s.recording) return m.refuseARecordingIsRunning();
     const view = hatsView();

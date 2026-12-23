@@ -1297,6 +1297,8 @@
 "commandAmbientStyleWords" = "nhạc, thể loại, lofi, âm thanh, không gian, chọn, đổi";
 "commandAmbientToggle" = "Phát hoặc dừng nhạc nền";
 "commandAmbientToggleWords" = "nhạc, lofi, âm thanh, không gian, dừng";
+"commandAnonToggle" = "Turn anon mode on or off";
+"commandAnonToggleWords" = "anon, anonymous, private, privacy, hide, names, emails, addresses, screenshot, on, off";
 "commandAutomationPauseAll" = "Tạm dừng mọi tự động hóa";
 "commandAutomationPauseAllWords" = "lịch trình, định kỳ, lặp lại, dừng";
 "commandBrowserAddress" = "Đi tới địa chỉ của trình duyệt";
@@ -4991,6 +4993,8 @@
 "settingsAddRepositoryNew" = "Kho lưu trữ mới";
 "settingsAddRepositoryNext" = "Kho lưu trữ được thêm ở đây sẽ thuộc về %2$@, và các tác vụ của nó dùng mã tác vụ %1$@.";
 "settingsAddRepositoryTitle" = "Thêm kho lưu trữ";
+"settingsAppearanceAnonMode" = "Anon mode";
+"settingsAppearanceAnonModeDescription" = "Account names, sign-in email addresses and people's names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.";
 "settingsAppearanceCardFull" = "Đầy đủ";
 "settingsAppearanceCardMaximized" = "Phóng to hết cỡ";
 "settingsAppearanceCardSize" = "Kích thước thẻ mặc định";

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from "react";
+import { useAnonMode } from "../anon/useAnonMode";
 import { guardStrayFileDrops } from "../attachments/strayDrops";
 import { closeCardFind, useCardFind } from "../cards/cardFind";
 import { LinkInputPanelHost } from "../cards/share/LinkInputPanel";
@@ -78,6 +79,7 @@ export function App() {
   const theme = useShellStore((s) => s.theme);
   const view = useShellStore((s) => s.view);
   const hatsOn = useHats().settings.enabled;
+  useAnonMode();
   const setView = useShellStore((s) => s.setView);
   const init = useShellStore((s) => s.init);
   // Under the notice of a command that stopped, nothing in the window is reached.

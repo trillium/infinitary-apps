@@ -90,6 +90,8 @@ export type AppearanceSlice = {
    * (docs/hats.md, "Line height for hats").
    */
   hatsLineHeight: boolean;
+  /** Whether the window shows names and addresses by stand-ins (docs/anon-mode.md). */
+  anonMode: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /**
@@ -145,6 +147,7 @@ export type AppearanceSlice = {
   setBuildContents: (on: boolean) => void;
   setSendOpensConversation: (on: boolean) => void;
   setHatsLineHeight: (on: boolean) => void;
+  setAnonMode: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
@@ -182,6 +185,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     buildContents: appearance.buildContents ?? true,
     sendOpensConversation: appearance.sendOpensConversation ?? true,
     hatsLineHeight: appearance.hatsLineHeight ?? true,
+    anonMode: appearance.anonMode ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
@@ -281,6 +285,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         buildContents: s.buildContents,
         sendOpensConversation: s.sendOpensConversation,
         hatsLineHeight: s.hatsLineHeight,
+        anonMode: s.anonMode,
         taskKeyNames: s.taskKeyNames,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
@@ -317,6 +322,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     buildContents: true,
     sendOpensConversation: true,
     hatsLineHeight: true,
+    anonMode: true,
     taskKeyNames: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
@@ -433,6 +439,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setHatsLineHeight: (hatsLineHeight) => {
       set({ hatsLineHeight });
       saveAppearance("hatsLineHeight", { hatsLineHeight });
+    },
+    setAnonMode: (anonMode) => {
+      set({ anonMode });
+      saveAppearance("anonMode", { anonMode });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

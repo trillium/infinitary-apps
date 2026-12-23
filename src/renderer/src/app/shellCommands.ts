@@ -558,6 +558,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     const s = useShellStore.getState();
     s.setHatsLineHeight(!s.hatsLineHeight);
   },
+  "anon.toggle": () => {
+    const s = useShellStore.getState();
+    s.setAnonMode(!s.anonMode);
+  },
   "cards.select-words": () => selectCardWords(),
   "cards.next-revision": () =>
     toShownPart(cardBody, (body) =>

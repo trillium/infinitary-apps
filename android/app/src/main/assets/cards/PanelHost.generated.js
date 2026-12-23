@@ -6502,6 +6502,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless"
     ],
     "hats-line-height": true,
+    "anon-mode": true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,
@@ -52202,6 +52203,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮music, lofi, sound, ambience, stop‬`;
     }
     return `music, lofi, sound, ambience, stop`;
+  }
+  function commandAnonToggle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţûŕñ áñöñ ɱöðé öñ öŕ öƒƒ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn anon mode on or off‬`;
+    }
+    return `Turn anon mode on or off`;
+  }
+  function commandAnonToggleWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[áñöñ, áñöñýɱöûš, þŕîṽáţé, þŕîṽáçý, ĥîðé, ñáɱéš, éɱáîļš, áððŕéššéš, šçŕééñšĥöţ, öñ, öƒƒ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮anon, anonymous, private, privacy, hide, names, emails, addresses, screenshot, on, off‬`;
+    }
+    return `anon, anonymous, private, privacy, hide, names, emails, addresses, screenshot, on, off`;
   }
   function commandAutomationPauseAll() {
     switch (currentLanguage()) {
@@ -144441,6 +144460,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Add a repository‬`;
     }
     return `Add a repository`;
+  }
+  function settingsAppearanceAnonMode() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åñöñ ɱöðé ~~~]`;
+      case "ar-XB":
+        return `‮Anon mode‬`;
+    }
+    return `Anon mode`;
+  }
+  function settingsAppearanceAnonModeDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åççöûñţ ñáɱéš, šîĝñ-îñ éɱáîļ áððŕéššéš áñð þéöþļé'š ñáɱéš šĥöŵ áš Åççöûñţ 1, ••• áñð ţĥé ļîķé, îñ ţĥîš ŵîñðöŵ áñð îţš çáŕðš áñð þáñéļš, šö ýöû çáñ šĥáŕé á šçŕééñšĥöţ. Ŵĥáţ ýöû ţýþé áñð šéñð šţáýš áš ŵŕîţţéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Account names, sign-in email addresses and people's names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.‬`;
+    }
+    return `Account names, sign-in email addresses and people's names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.`;
   }
   function settingsAppearanceCardFull() {
     switch (currentLanguage()) {
@@ -281542,6 +281579,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandAmbientStyleWords,
     commandAmbientToggle,
     commandAmbientToggleWords,
+    commandAnonToggle,
+    commandAnonToggleWords,
     commandAutomationPauseAll,
     commandAutomationPauseAllWords,
     commandBrowserAddress,
@@ -284099,6 +284138,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAddRepositoryNew,
     settingsAddRepositoryNext,
     settingsAddRepositoryTitle,
+    settingsAppearanceAnonMode,
+    settingsAppearanceAnonModeDescription,
     settingsAppearanceCardFull,
     settingsAppearanceCardMaximized,
     settingsAppearanceCardSize,
@@ -289204,6 +289245,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandAmbientStyleWords": [],
     "commandAmbientToggle": [],
     "commandAmbientToggleWords": [],
+    "commandAnonToggle": [],
+    "commandAnonToggleWords": [],
     "commandAutomationPauseAll": [],
     "commandAutomationPauseAllWords": [],
     "commandBrowserAddress": [],
@@ -291761,6 +291804,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAddRepositoryNew": [],
     "settingsAddRepositoryNext": ["key", "project"],
     "settingsAddRepositoryTitle": [],
+    "settingsAppearanceAnonMode": [],
+    "settingsAppearanceAnonModeDescription": [],
     "settingsAppearanceCardFull": [],
     "settingsAppearanceCardMaximized": [],
     "settingsAppearanceCardSize": [],
@@ -295656,6 +295701,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function searchWords(words2) {
     return words2.split(/[,、，]/).map((word) => word.trim()).filter(Boolean);
   }
+  const ANON_TOGGLE = {
+    get label() {
+      return commandAnonToggle();
+    },
+    get searchWords() {
+      return searchWords(commandAnonToggleWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: []
+  };
   const HATS_TOGGLE = {
     get label() {
       return commandHatsToggle();
@@ -296381,6 +296439,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hats.toggle": HATS_TOGGLE,
     "hats.take": HATS_TAKE,
     "hats.line-height": HATS_LINE_HEIGHT,
+    "anon.toggle": ANON_TOGGLE,
     // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
     "cards.cursor": {
       get label() {
@@ -300464,6 +300523,199 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     alias: string().min(1).max(32),
     request: mediatedFetchRequestSchema
   });
+  const FRAME_ANON_TEXTS_MAX = 2e3;
+  const FRAME_ANON_CHARS_MAX = 4 * 1024 * 1024;
+  const FRAME_ANON_SCRIPT = `
+  var anon = { on: false, seq: 0, sent: {}, latest: new WeakMap(), texts: new WeakMap(), attributes: new WeakMap(), queue: [], queued: false, whole: false, watch: null, waiting: null };
+  var ANON_ATTRIBUTES = ["title", "aria-label", "alt", "placeholder"];
+  var ANON_KEPT = "script, style, textarea, noscript, template, [contenteditable]";
+  function anonKept(element) {
+    return !element || element.closest(ANON_KEPT) !== null || element.isContentEditable === true;
+  }
+  function anonVisit(from, text, element) {
+    if (!from) return;
+    if (from.nodeType === 3) { if (!anonKept(from.parentElement)) text(from); return; }
+    if (from.nodeType !== 1 || anonKept(from)) return;
+    element(from);
+    var walk = document.createTreeWalker(from, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        return node.nodeType === 1 && (node.matches(ANON_KEPT) || node.isContentEditable === true) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    for (var node = walk.nextNode(); node; node = walk.nextNode()) {
+      if (node.nodeType === 3) text(node); else element(node);
+    }
+  }
+  function anonWaitSet() {
+    if (anon.waiting || !globalThis.CSS || !CSS.highlights || typeof Highlight !== "function") return anon.waiting;
+    var style = document.createElement("style");
+    style.textContent = "::highlight(inf-anon-wait){color:transparent;text-decoration-color:transparent;text-shadow:none}";
+    (document.head || document.documentElement).appendChild(style);
+    anon.waiting = { highlight: new Highlight(), ranges: new Map() };
+    CSS.highlights.set("inf-anon-wait", anon.waiting.highlight);
+    return anon.waiting;
+  }
+  function anonWait(node) {
+    var waiting = anonWaitSet();
+    if (!waiting || waiting.ranges.has(node)) return;
+    var range = document.createRange();
+    range.selectNodeContents(node);
+    waiting.ranges.set(node, range);
+    waiting.highlight.add(range);
+  }
+  function anonUnwait(node) {
+    var waiting = anon.waiting;
+    var range = waiting && waiting.ranges.get(node);
+    if (!range) return;
+    waiting.highlight.delete(range);
+    waiting.ranges.delete(node);
+  }
+  function anonQueueText(node) {
+    var was = anon.texts.get(node);
+    // The bridge's own write coming back: what it replaced stays the original.
+    if (was && node.data === was.shown) return;
+    if (was) anon.texts.delete(node);
+    if (node.data.length < 3 || node.data.length > ${FRAME_ANON_CHARS_MAX}) return;
+    anon.queue.push({ node: node, text: node.data });
+    anonWait(node);
+    anonSchedule();
+  }
+  function anonQueueAttribute(element, name) {
+    var value = element.getAttribute(name);
+    var held = anon.attributes.get(element);
+    var was = held && held[name];
+    if (value === null || (was && value === was.shown)) return;
+    if (was) delete held[name];
+    if (value.length < 3 || value.length > ${FRAME_ANON_CHARS_MAX}) return;
+    anon.queue.push({ element: element, name: name, text: value });
+    anonSchedule();
+  }
+  function anonQueueElement(element) {
+    for (var i = 0; i < ANON_ATTRIBUTES.length; i++) {
+      if (element.hasAttribute(ANON_ATTRIBUTES[i])) anonQueueAttribute(element, ANON_ATTRIBUTES[i]);
+    }
+  }
+  function anonSchedule() {
+    if (anon.queued) return;
+    anon.queued = true;
+    queueMicrotask(anonFlush);
+  }
+  function anonFlush() {
+    anon.queued = false;
+    if (!anon.on) { anon.queue = []; return; }
+    // A whole read answers even with no text, so the host hears the page is written.
+    var whole = anon.whole;
+    anon.whole = false;
+    while (anon.queue.length || whole) {
+      whole = false;
+      var items = [], texts = [], chars = 0;
+      while (anon.queue.length && items.length < ${FRAME_ANON_TEXTS_MAX} && chars + anon.queue[0].text.length <= ${FRAME_ANON_CHARS_MAX}) {
+        var item = anon.queue.shift();
+        if (item.node) anon.latest.set(item.node, anon.seq + 1);
+        items.push(item);
+        texts.push(item.text);
+        chars += item.text.length;
+      }
+      var seq = ++anon.seq;
+      anon.sent[seq] = items;
+      post({ type: "anon-text", seq: seq, texts: texts });
+    }
+  }
+  function anonQuiet() {
+    if (anon.watch) anon.watch.takeRecords();
+    if (typeof keyWatch !== "undefined") keyWatch.takeRecords();
+    if (typeof sizeWatch !== "undefined") sizeWatch.takeRecords();
+  }
+  function anonMark(data) {
+    var items = anon.sent[data.seq];
+    if (!items) return;
+    delete anon.sent[data.seq];
+    var edits = Array.isArray(data.edits) ? data.edits : [];
+    var changed = false;
+    for (var k = 0; k < edits.length; k++) {
+      var edit = edits[k];
+      if (!Array.isArray(edit) || !Number.isSafeInteger(edit[0]) || typeof edit[1] !== "string") continue;
+      var item = items[edit[0]];
+      if (!item) continue;
+      if (item.node) {
+        if (item.node.data !== item.text) continue;
+        anon.texts.set(item.node, { original: item.text, shown: edit[1] });
+        item.node.data = edit[1];
+      } else {
+        if (item.element.getAttribute(item.name) !== item.text) continue;
+        var held = anon.attributes.get(item.element) || {};
+        held[item.name] = { original: item.text, shown: edit[1] };
+        anon.attributes.set(item.element, held);
+        item.element.setAttribute(item.name, edit[1]);
+      }
+      changed = true;
+    }
+    // A text that changed again stays unseen until the answer about its newest words.
+    for (var i = 0; i < items.length; i++) if (items[i].node && anon.latest.get(items[i].node) === data.seq) anonUnwait(items[i].node);
+    // The same words in their place: masking is not the page changing.
+    anonQuiet();
+    if (changed) resize();
+    post({ type: "anon-marked", seq: data.seq });
+  }
+  function anonRestore() {
+    anonVisit(document.documentElement, function (node) {
+      var was = anon.texts.get(node);
+      if (was && node.data === was.shown) node.data = was.original;
+      anon.texts.delete(node);
+    }, function (element) {
+      var held = anon.attributes.get(element);
+      if (!held) return;
+      for (var name in held) if (element.getAttribute(name) === held[name].shown) element.setAttribute(name, held[name].original);
+      anon.attributes.delete(element);
+    });
+    anon.sent = {};
+    anon.queue = [];
+    if (anon.waiting) { anon.waiting.highlight.clear(); anon.waiting.ranges.clear(); }
+    anonQuiet();
+  }
+  function anonSet(on) {
+    anonRestore();
+    anon.on = on === true;
+    if (!anon.on) {
+      if (anon.watch) { anon.watch.disconnect(); anon.watch = null; }
+      resize();
+      return;
+    }
+    if (!anon.watch) {
+      anon.watch = new MutationObserver(function (records) {
+        if (!anon.on) return;
+        records.forEach(function (record) {
+          if (record.type === "characterData") {
+            if (!anonKept(record.target.parentElement)) anonQueueText(record.target);
+          } else if (record.type === "attributes") {
+            if (record.attributeName && !anonKept(record.target)) anonQueueAttribute(record.target, record.attributeName);
+          } else {
+            Array.prototype.forEach.call(record.addedNodes, function (node) {
+              if (node.isConnected) anonVisit(node, anonQueueText, anonQueueElement);
+            });
+          }
+        });
+      });
+      anon.watch.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ANON_ATTRIBUTES });
+    }
+    anonVisit(document.documentElement, anonQueueText, anonQueueElement);
+    anon.whole = true;
+    anonSchedule();
+  }
+  // A block's words as written, for the bridge's Copy: what a person copies is never the mask.
+  function anonPlainText(block) {
+    if (!anon.on) return block.innerText;
+    var put = [];
+    anonVisit(block, function (node) {
+      var was = anon.texts.get(node);
+      if (was && node.data === was.shown) { node.data = was.original; put.push([node, was.shown]); }
+    }, function () {});
+    var text = block.innerText;
+    for (var i = 0; i < put.length; i++) put[i][0].data = put[i][1];
+    anonQuiet();
+    return text;
+  }
+`;
   const FRAME_BRIDGE_VERSION = 2;
   const ACTION_VALUE_MAX_BYTES = 4096;
   const FRAME_MAX_SUBSCRIPTIONS = 32;
@@ -300792,6 +301044,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       seq: correlationId,
       result: _enum(["done", "moved", "none", "locked"])
     }),
+    /** Texts the page draws, for the host to write as anon mode shows them (docs/anon-mode.md, "Cards and panels"). */
+    object({
+      fm: fmMarker,
+      type: literal("anon-text"),
+      document: string(),
+      seq: correlationId,
+      texts: array(string().max(FRAME_ANON_CHARS_MAX)).max(FRAME_ANON_TEXTS_MAX).refine((texts) => texts.reduce((sum, text) => sum + text.length, 0) <= FRAME_ANON_CHARS_MAX)
+    }),
+    /** The host's `anon-mark` of that number is written in the page. */
+    object({ fm: fmMarker, type: literal("anon-marked"), document: string(), seq: correlationId }),
     object({
       fm: fmMarker,
       type: literal("ready"),
@@ -301441,7 +301703,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     var button = event.currentTarget;
     var block = button.parentElement;
     if (!block || !block.matches(COPY_BLOCK)) return;
-    var text = block.innerText;
+    var text = anonPlainText(block);
     copying.text = text;
     copying.wrote = false;
     var done = false;
@@ -304947,6 +305209,7 @@ ${FRAME_TAG_SCRIPT}
   ${FRAME_ANNOTATION_SCRIPT}
   ${FRAME_FIND_SCRIPT}
   ${FRAME_HATS_SCRIPT}
+  ${FRAME_ANON_SCRIPT}
   ${FRAME_VISUAL_SCRIPT}
   var nextId = 1;
   var pending = {};
@@ -305384,6 +305647,10 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
     } else if (data.type === "hats-space") {
       if (data.document !== documentId) return;
       hatsSpace(data.leading);
+    } else if (data.type === "anon" || data.type === "anon-mark") {
+      if (data.document !== documentId) return;
+      if (data.type === "anon") anonSet(data.on);
+      else if (Number.isSafeInteger(data.seq) && data.seq >= 1) anonMark(data);
     } else if (data.type === "hats-read" || data.type === "hats-place" || data.type === "hats-act") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
       if (data.type === "hats-read") hatsRead(data);
@@ -305779,7 +306046,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-VLUpOdOiLc+Ui/cANf1RLKXhtT+2AZ0YOWmQm1MC4rI=";
+  const FRAME_BRIDGE_SHA256 = "sha256-7x8Rczw6RRgBx/X1e4a7dY7gPPSFnnlquppnLvPlAr8=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -306178,6 +306445,246 @@ ${FRAME_KEYBOARD_SCRIPT}
       return void 0;
     }
   }
+  const NO_ANON_RULES = { addresses: [], words: [] };
+  const ANON_ADDRESS = "•••@•••";
+  const ANON_HIDDEN = "•••";
+  const ANON_WORD_MIN = 3;
+  const ADDRESS = "(?<![\\w.%+-])[\\w.%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}(?![\\w%+-]|\\.\\w)";
+  const HOME_FOLDER_USER = "(?<=[/\\\\](?:Users|home)[/\\\\])[^/\\\\\\s\"'<>`:]+";
+  const WORD_BEFORE = "(?<![\\p{L}\\p{N}_])";
+  const WORD_AFTER = "(?![\\p{L}\\p{N}_])";
+  function escaped(text) {
+    return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+  function keyOf(text) {
+    return text.toLowerCase();
+  }
+  function anonMasker(rules) {
+    const addresses = /* @__PURE__ */ new Map();
+    for (const { find, as } of rules.addresses) {
+      const key = keyOf(find);
+      if (!addresses.has(key)) addresses.set(key, as);
+    }
+    const words2 = /* @__PURE__ */ new Map();
+    for (const { find, as } of rules.words) {
+      const name = find.trim();
+      if (name.length < ANON_WORD_MIN || /^\d+$/.test(name) || name === as) continue;
+      const key = keyOf(name);
+      if (!words2.has(key)) words2.set(key, as);
+    }
+    const alternatives = [...words2.keys()].sort((a, b) => b.length - a.length).map(escaped);
+    const pattern = new RegExp(
+      [
+        `(${ADDRESS})`,
+        `(${HOME_FOLDER_USER})`,
+        ...alternatives.length > 0 ? [`${WORD_BEFORE}(?:${alternatives.join("|")})${WORD_AFTER}`] : []
+      ].join("|"),
+      "giu"
+    );
+    return (text) => {
+      if (text.length < ANON_WORD_MIN) return text;
+      return text.replace(pattern, (found, address, folder) => {
+        if (address !== void 0) return addresses.get(keyOf(found)) ?? ANON_ADDRESS;
+        if (folder !== void 0) return words2.get(keyOf(found)) ?? ANON_HIDDEN;
+        return words2.get(keyOf(found)) ?? ANON_HIDDEN;
+      });
+    };
+  }
+  const HERE = {
+    this: "this computer"
+  };
+  const HERE_IN = {
+    en: [HERE.this],
+    de: ["diesem Computer", "dieser Computer", "diesen Computer", ["dieses Computers", "von {name}"]],
+    es: ["esta computadora", "este ordenador", "este equipo"],
+    fr: ["cet ordinateur"],
+    ja: ["このコンピューター", "このコンピュータ"],
+    ko: ["이 컴퓨터"],
+    "pt-BR": [
+      "este computador",
+      "esse computador",
+      ["neste computador", "em {name}"],
+      ["nesse computador", "em {name}"],
+      ["deste computador", "de {name}"],
+      ["desse computador", "de {name}"]
+    ],
+    ru: [
+      "этот компьютер",
+      "этом компьютере",
+      "этого компьютера",
+      "этому компьютеру",
+      "этим компьютером"
+    ],
+    vi: ["máy tính này"],
+    "zh-Hans": ["这台电脑", "此电脑"],
+    "zh-Hant": ["這台電腦", "此電腦"],
+    ar: ["هذا الحاسوب", "هذا الكمبيوتر"],
+    pl: [
+      ["ten komputer", "komputer {name}"],
+      ["tego komputera", "komputera {name}"],
+      ["temu komputerowi", "komputerowi {name}"],
+      ["tym komputerze", "komputerze {name}"],
+      ["tym komputerem", "komputerem {name}"]
+    ]
+  };
+  const capitalized = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+  const HERE_FORMS = new Map(
+    Object.values(HERE_IN).flat().flatMap((form) => {
+      const [said, around] = typeof form === "string" ? [form, "{name}"] : form;
+      return [
+        [said, around],
+        [capitalized(said), capitalized(around)]
+      ];
+    }).sort(([a], [b]) => b.length - a.length)
+  );
+  new RegExp(
+    [...HERE_FORMS.keys()].map((form) => form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
+    "g"
+  );
+  const crewSpeedSchema = _enum(["standard", "fast", "ultrafast"]);
+  object({
+    requested: crewSpeedSchema,
+    sent: crewSpeedSchema,
+    /** Only a provider reply can confirm service. */
+    confirmed: string().optional(),
+    reason: string().optional()
+  });
+  const unavailableSchema = object({
+    note: string(),
+    detail: string(),
+    link: object({ label: string(), url: string() }).optional(),
+    appFound: boolean().optional(),
+    /**
+     * The provider is off for now (`isComingSoonProvider`), not missing a
+     * program: the window says the computer's own words, never an install
+     * sentence of its own. A computer built before it
+     * (`unavailable-coming-soon.md`) sends none.
+     */
+    comingSoon: literal(true).optional()
+  });
+  const providerViewSchema = object({
+    id: string(),
+    name: string(),
+    /**
+     * Catalog placement. `key` is an API-key sign-in. `escape_hatch` remains
+     * so an older view still parses; nothing in the catalog uses it, and the
+     * chip labels both as "API key".
+     */
+    tier: _enum(["subscription", "key", "escape_hatch"]),
+    /** Auth methods Pi offers for this provider. */
+    authTypes: array(_enum(["oauth", "api_key"])),
+    /**
+     * Why there is no way in right now, when the provider's backend has a
+     * sentence for it and `authTypes` is empty: `note` is the short line on the
+     * chip, `detail` the sentence behind it. A Claude account runs the Claude
+     * Code the person installed (F14), so a Mac without it says so here.
+     * `link` is where the person installs what is missing, drawn beside the
+     * chip; `appFound` says the provider's own desktop app is there without
+     * the program Infinitary runs (Antigravity's app or IDE without `agy`), so
+     * the home can say so in its own words for another computer. A computer
+     * built before either (`unavailable-install-link.md`) sends neither.
+     */
+    unavailable: unavailableSchema.optional(),
+    connected: boolean(),
+    activeAuthType: _enum(["oauth", "api_key"]).optional(),
+    billedPerToken: boolean(),
+    /**
+     * The provider keeps one account on this computer, on the sign-in its own
+     * program keeps (Antigravity while `antigravityMultiAccount` is off): once
+     * a row is there the chip adds no other, and rows offer no Make active and
+     * no sign-in with another account. A computer built before it
+     * (`provider-one-account.md`) sends none.
+     */
+    oneAccount: literal(true).optional()
+  });
+  const authPromptSchema = object({
+    promptId: string(),
+    providerId: string(),
+    /** Which account row this prompt belongs to, when a login is account-scoped. */
+    accountId: string().optional(),
+    kind: _enum(["text", "secret", "select", "manual_code"]),
+    message: string(),
+    placeholder: string().optional(),
+    /**
+     * What a text prompt's field starts with, such as a value read from the
+     * person's own settings. Absent, the field starts empty.
+     */
+    value: string().optional(),
+    options: array(object({ id: string(), label: string(), description: string().optional() })).optional()
+  });
+  const authNoticeSchema = object({
+    providerId: string(),
+    /** Which account row this notice belongs to, when a login is account-scoped. */
+    accountId: string().optional(),
+    kind: _enum(["info", "auth_url", "device_code", "progress"]),
+    message: string(),
+    url: string().optional(),
+    userCode: string().optional(),
+    /**
+     * When a device code stops working, in epoch milliseconds, from the
+     * provider's own answer (`expires_in`): the code step says the code
+     * expired once a sign-in ends past it.
+     */
+    expiresAt: number().optional(),
+    /** Set when the system opener could not launch a browser for this address. */
+    openFailed: boolean().optional(),
+    /** Set when this sign-in flow offered Pi's headless device_code method. */
+    deviceCodeOption: boolean().optional()
+  });
+  _enum(["pi", "claude", "antigravity", "opencode"]);
+  anonMasker(NO_ANON_RULES);
+  const listeners = /* @__PURE__ */ new Set();
+  function anonMask(text) {
+    return text;
+  }
+  function onAnonChange(listener) {
+    listeners.add(listener);
+    return () => listeners.delete(listener);
+  }
+  class FrameAnon {
+    constructor(waiting) {
+      this.waiting = waiting;
+    }
+    waiting;
+    send;
+    stop = null;
+    /** A document of the frame was born and speaks through `send`. */
+    born(send) {
+      this.send = send;
+      this.stop ??= onAnonChange(() => this.tell(false));
+      this.tell(true);
+    }
+    tell(birth) {
+      if (!this.send) {
+        this.waiting(false);
+        return;
+      }
+      {
+        this.waiting(false);
+        if (!birth) this.send({ type: "anon", on: false });
+      }
+    }
+    /** The page's texts, answered with those that read otherwise in anon mode. */
+    answer(message) {
+      if (!this.send) return;
+      const edits = [];
+      message.texts.forEach((text, index) => {
+        const shown = anonMask(text);
+        if (shown !== text) edits.push([index, shown]);
+      });
+      this.send({ type: "anon-mark", seq: message.seq, edits });
+    }
+    /** The page wrote an answer: what it draws reads as anon mode shows it. */
+    marked() {
+      this.waiting(false);
+    }
+    clear() {
+      this.stop?.();
+      this.stop = null;
+      this.send = void 0;
+      this.waiting(false);
+    }
+  }
   const HATS_ANSWER_TIMEOUT_MS = 1e3;
   class FrameHatsAsk {
     seq = 0;
@@ -306434,57 +306941,6 @@ ${FRAME_KEYBOARD_SCRIPT}
     object({ ok: literal(true) }),
     object({ ok: literal(false), text: string() })
   ]);
-  const HERE = {
-    this: "this computer"
-  };
-  const HERE_IN = {
-    en: [HERE.this],
-    de: ["diesem Computer", "dieser Computer", "diesen Computer", ["dieses Computers", "von {name}"]],
-    es: ["esta computadora", "este ordenador", "este equipo"],
-    fr: ["cet ordinateur"],
-    ja: ["このコンピューター", "このコンピュータ"],
-    ko: ["이 컴퓨터"],
-    "pt-BR": [
-      "este computador",
-      "esse computador",
-      ["neste computador", "em {name}"],
-      ["nesse computador", "em {name}"],
-      ["deste computador", "de {name}"],
-      ["desse computador", "de {name}"]
-    ],
-    ru: [
-      "этот компьютер",
-      "этом компьютере",
-      "этого компьютера",
-      "этому компьютеру",
-      "этим компьютером"
-    ],
-    vi: ["máy tính này"],
-    "zh-Hans": ["这台电脑", "此电脑"],
-    "zh-Hant": ["這台電腦", "此電腦"],
-    ar: ["هذا الحاسوب", "هذا الكمبيوتر"],
-    pl: [
-      ["ten komputer", "komputer {name}"],
-      ["tego komputera", "komputera {name}"],
-      ["temu komputerowi", "komputerowi {name}"],
-      ["tym komputerze", "komputerze {name}"],
-      ["tym komputerem", "komputerem {name}"]
-    ]
-  };
-  const capitalized = (text) => text.charAt(0).toUpperCase() + text.slice(1);
-  const HERE_FORMS = new Map(
-    Object.values(HERE_IN).flat().flatMap((form) => {
-      const [said, around] = typeof form === "string" ? [form, "{name}"] : form;
-      return [
-        [said, around],
-        [capitalized(said), capitalized(around)]
-      ];
-    }).sort(([a], [b]) => b.length - a.length)
-  );
-  new RegExp(
-    [...HERE_FORMS.keys()].map((form) => form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
-    "g"
-  );
   const appFollowStepSchema = _enum(["getting", "waiting", "restarting", "cannot", "failed"]);
   const appFollowReasonSchema = _enum([
     "package-manager",
@@ -307620,97 +308076,6 @@ ${FRAME_KEYBOARD_SCRIPT}
     preferred: boolean()
   });
   record(string().min(1), useWhenStateSchema);
-  const crewSpeedSchema = _enum(["standard", "fast", "ultrafast"]);
-  object({
-    requested: crewSpeedSchema,
-    sent: crewSpeedSchema,
-    /** Only a provider reply can confirm service. */
-    confirmed: string().optional(),
-    reason: string().optional()
-  });
-  const unavailableSchema = object({
-    note: string(),
-    detail: string(),
-    link: object({ label: string(), url: string() }).optional(),
-    appFound: boolean().optional(),
-    /**
-     * The provider is off for now (`isComingSoonProvider`), not missing a
-     * program: the window says the computer's own words, never an install
-     * sentence of its own. A computer built before it
-     * (`unavailable-coming-soon.md`) sends none.
-     */
-    comingSoon: literal(true).optional()
-  });
-  const providerViewSchema = object({
-    id: string(),
-    name: string(),
-    /**
-     * Catalog placement. `key` is an API-key sign-in. `escape_hatch` remains
-     * so an older view still parses; nothing in the catalog uses it, and the
-     * chip labels both as "API key".
-     */
-    tier: _enum(["subscription", "key", "escape_hatch"]),
-    /** Auth methods Pi offers for this provider. */
-    authTypes: array(_enum(["oauth", "api_key"])),
-    /**
-     * Why there is no way in right now, when the provider's backend has a
-     * sentence for it and `authTypes` is empty: `note` is the short line on the
-     * chip, `detail` the sentence behind it. A Claude account runs the Claude
-     * Code the person installed (F14), so a Mac without it says so here.
-     * `link` is where the person installs what is missing, drawn beside the
-     * chip; `appFound` says the provider's own desktop app is there without
-     * the program Infinitary runs (Antigravity's app or IDE without `agy`), so
-     * the home can say so in its own words for another computer. A computer
-     * built before either (`unavailable-install-link.md`) sends neither.
-     */
-    unavailable: unavailableSchema.optional(),
-    connected: boolean(),
-    activeAuthType: _enum(["oauth", "api_key"]).optional(),
-    billedPerToken: boolean(),
-    /**
-     * The provider keeps one account on this computer, on the sign-in its own
-     * program keeps (Antigravity while `antigravityMultiAccount` is off): once
-     * a row is there the chip adds no other, and rows offer no Make active and
-     * no sign-in with another account. A computer built before it
-     * (`provider-one-account.md`) sends none.
-     */
-    oneAccount: literal(true).optional()
-  });
-  const authPromptSchema = object({
-    promptId: string(),
-    providerId: string(),
-    /** Which account row this prompt belongs to, when a login is account-scoped. */
-    accountId: string().optional(),
-    kind: _enum(["text", "secret", "select", "manual_code"]),
-    message: string(),
-    placeholder: string().optional(),
-    /**
-     * What a text prompt's field starts with, such as a value read from the
-     * person's own settings. Absent, the field starts empty.
-     */
-    value: string().optional(),
-    options: array(object({ id: string(), label: string(), description: string().optional() })).optional()
-  });
-  const authNoticeSchema = object({
-    providerId: string(),
-    /** Which account row this notice belongs to, when a login is account-scoped. */
-    accountId: string().optional(),
-    kind: _enum(["info", "auth_url", "device_code", "progress"]),
-    message: string(),
-    url: string().optional(),
-    userCode: string().optional(),
-    /**
-     * When a device code stops working, in epoch milliseconds, from the
-     * provider's own answer (`expires_in`): the code step says the code
-     * expired once a sign-in ends past it.
-     */
-    expiresAt: number().optional(),
-    /** Set when the system opener could not launch a browser for this address. */
-    openFailed: boolean().optional(),
-    /** Set when this sign-in flow offered Pi's headless device_code method. */
-    deviceCodeOption: boolean().optional()
-  });
-  _enum(["pi", "claude", "antigravity", "opencode"]);
   const STATUS_PATTERNS = [
     // formatProviderError "<status>: <body>"; SDK messages leading with the status.
     /^\s*40[13]\b/,
@@ -317512,12 +317877,12 @@ ${FRAME_KEYBOARD_SCRIPT}
     }
     /** One read's run, held value and invalidations, handed to every reader joined to it. */
     open(readName, entry2, args, grant, closed) {
-      const listeners = /* @__PURE__ */ new Set();
+      const listeners2 = /* @__PURE__ */ new Set();
       const wholeReaders = /* @__PURE__ */ new Set();
       const { narrows } = entry2;
       const readArgs = () => narrows && wholeReaders.size === 0 ? narrows.args : args;
       const each = (send) => {
-        for (const listener of [...listeners]) {
+        for (const listener of [...listeners2]) {
           try {
             send(listener);
           } catch (caught) {
@@ -317679,8 +318044,8 @@ ${FRAME_KEYBOARD_SCRIPT}
             onValue: (value) => subscriber.onValue(value),
             onError: (error2) => subscriber.onError(error2)
           };
-          const first = listeners.size === 0;
-          listeners.add(listener);
+          const first = listeners2.size === 0;
+          listeners2.add(listener);
           if (narrows && !asksLess) {
             wholeReaders.add(listener);
             if (!first && inFlight && inFlightLesser) dirty = true;
@@ -317691,7 +318056,7 @@ ${FRAME_KEYBOARD_SCRIPT}
           } else if (hasValue) {
             const joined = epoch;
             queueMicrotask(() => {
-              if (disposed || !listeners.has(listener) || epoch !== joined) return;
+              if (disposed || !listeners2.has(listener) || epoch !== joined) return;
               listener.onValue(this.api.present?.(readName, current, grant) ?? current);
             });
           } else if (!inFlight) {
@@ -317699,7 +318064,7 @@ ${FRAME_KEYBOARD_SCRIPT}
           }
           return () => {
             wholeReaders.delete(listener);
-            if (listeners.delete(listener) && listeners.size === 0) stop();
+            if (listeners2.delete(listener) && listeners2.size === 0) stop();
           };
         }
       };
@@ -317982,6 +318347,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     findSeq = 0;
     findMarks = 0;
     hats = new FrameHatsAsk();
+    anon = new FrameAnon((waiting) => this.spec.onAnonWaiting?.(waiting));
     finding;
     collectSeq = 0;
     questionSeq = 0;
@@ -318139,6 +318505,7 @@ ${FRAME_KEYBOARD_SCRIPT}
           this.documentId = message.document;
           notifyHatsMoved();
           this.port.post(this.themeMessage());
+          this.anon.born(this.anonSend());
           if (this.spec.state !== void 0) {
             this.port.post({ fm: V, type: "state", state: this.spec.state });
           }
@@ -318230,6 +318597,12 @@ ${FRAME_KEYBOARD_SCRIPT}
           this.hats.answer(message);
           return;
         }
+        case "anon-text":
+          this.anon.answer(message);
+          return;
+        case "anon-marked":
+          this.anon.marked();
+          return;
         case "hats-moved": {
           if (message.document === this.documentId) notifyHatsMoved();
           return;
@@ -318484,6 +318857,12 @@ ${FRAME_KEYBOARD_SCRIPT}
       const document2 = this.documentId;
       return (message) => this.port.post({ fm: V, document: document2, ...message });
     }
+    /** Where this frame's anon messages go, as `hatsSend`'s hat messages do. */
+    anonSend() {
+      if (this.disposed || !this.ready || !this.documentId) return void 0;
+      const document2 = this.documentId;
+      return (message) => this.port.post({ fm: V, document: document2, ...message });
+    }
     /** The lines of words the page shows inside `view`, the part of the frame that shows, spaced by `leading` first (docs/hats.md, "Cards and panels"). */
     hatsRead(view, leading) {
       return this.hats.read(this.hatsSend(), view, leading);
@@ -318660,6 +319039,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       for (const resolve of this.collecting.values()) resolve(void 0);
       this.collecting.clear();
       this.hats.clear();
+      this.anon.clear();
       for (const heard of this.hearing.values()) heard();
       this.disarmWatchdog();
       this.dropSubscriptions();
@@ -319664,7 +320044,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
   }
   const minimizedRowId = (cardId) => `minimized-card:${cardId}`;
   function phoneReads(ask2) {
-    const listeners = /* @__PURE__ */ new Map();
+    const listeners2 = /* @__PURE__ */ new Map();
     const resyncs = /* @__PURE__ */ new Set();
     function onResync(listener) {
       resyncs.add(listener);
@@ -319673,10 +320053,10 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
       };
     }
     function listen(channel, listener) {
-      let set = listeners.get(channel);
+      let set = listeners2.get(channel);
       if (!set) {
         set = /* @__PURE__ */ new Set();
-        listeners.set(channel, set);
+        listeners2.set(channel, set);
       }
       set.add(listener);
       return () => {
@@ -319753,7 +320133,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
       executor: new ReadExecutor(readApi),
       listen,
       push(channel, payload) {
-        for (const listener of [...listeners.get(channel) ?? []]) listener(payload);
+        for (const listener of [...listeners2.get(channel) ?? []]) listener(payload);
       },
       resync() {
         for (const listener of [...resyncs]) listener();

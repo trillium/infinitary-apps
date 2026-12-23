@@ -9,6 +9,7 @@ import { ambientStyleIn, UI_SIZES, type UiSize } from "@shared/preferences";
 import { useEffect, useRef, useState } from "react";
 import { usePresence } from "../ambient/presence";
 import { describeOwnStyle, STYLE_GROUPS, STYLE_WORDS, styleWords } from "../ambient/styleList";
+import { AnonModeRow } from "../anon/AnonModeRow";
 import type { AppearanceChoice } from "../app/appearance";
 import { useCrewGroupingShown } from "../app/crewGroupingShown";
 import { useCommandKeys } from "../app/keyHints";
@@ -385,6 +386,7 @@ export function AppearanceTab() {
             />
           }
         />
+        <AnonModeRow />
         {groupingShown && (
           <SettingRow
             id="crew-grouping"

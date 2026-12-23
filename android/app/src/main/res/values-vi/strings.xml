@@ -1528,6 +1528,8 @@
     <string name="commandAmbientStyleWords">nhạc, thể loại, lofi, âm thanh, không gian, chọn, đổi</string>
     <string name="commandAmbientToggle">Phát hoặc dừng nhạc nền</string>
     <string name="commandAmbientToggleWords">nhạc, lofi, âm thanh, không gian, dừng</string>
+    <string name="commandAnonToggle">Turn anon mode on or off</string>
+    <string name="commandAnonToggleWords">anon, anonymous, private, privacy, hide, names, emails, addresses, screenshot, on, off</string>
     <string name="commandAutomationPauseAll">Tạm dừng mọi tự động hóa</string>
     <string name="commandAutomationPauseAllWords">lịch trình, định kỳ, lặp lại, dừng</string>
     <string name="commandBrowserAddress">Đi tới địa chỉ của trình duyệt</string>
@@ -5637,6 +5639,8 @@
     <string name="settingsAddRepositoryNew">Kho lưu trữ mới</string>
     <string name="settingsAddRepositoryNext">Kho lưu trữ được thêm ở đây sẽ thuộc về %2$s, và các tác vụ của nó dùng mã tác vụ %1$s.</string>
     <string name="settingsAddRepositoryTitle">Thêm kho lưu trữ</string>
+    <string name="settingsAppearanceAnonMode">Anon mode</string>
+    <string name="settingsAppearanceAnonModeDescription">Account names, sign-in email addresses and people\'s names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.</string>
     <string name="settingsAppearanceCardFull">Đầy đủ</string>
     <string name="settingsAppearanceCardMaximized">Phóng to hết cỡ</string>
     <string name="settingsAppearanceCardSize">Kích thước thẻ mặc định</string>

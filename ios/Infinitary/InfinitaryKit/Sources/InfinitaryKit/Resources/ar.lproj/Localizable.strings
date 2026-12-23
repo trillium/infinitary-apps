@@ -1297,6 +1297,8 @@
 "commandAmbientStyleWords" = "موسيقى، نمط، لوفاي، صوت، أجواء، اختيار، تغيير";
 "commandAmbientToggle" = "تشغيل الموسيقى الهادئة أو إيقافها";
 "commandAmbientToggleWords" = "موسيقى, lofi, صوت, أجواء, إيقاف";
+"commandAnonToggle" = "Turn anon mode on or off";
+"commandAnonToggleWords" = "anon, anonymous, private, privacy, hide, names, emails, addresses, screenshot, on, off";
 "commandAutomationPauseAll" = "إيقاف كل عمليات الأتمتة مؤقتًا";
 "commandAutomationPauseAllWords" = "جدولة, مجدولة, متكررة, إيقاف";
 "commandBrowserAddress" = "الانتقال إلى عنوان المتصفح";
@@ -4991,6 +4993,8 @@
 "settingsAddRepositoryNew" = "مستودع جديد";
 "settingsAddRepositoryNext" = "ينضم المستودع الذي تضيفه هنا إلى %2$@، وتأخذ مهامه رمز المهام %1$@.";
 "settingsAddRepositoryTitle" = "إضافة مستودع";
+"settingsAppearanceAnonMode" = "Anon mode";
+"settingsAppearanceAnonModeDescription" = "Account names, sign-in email addresses and people's names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.";
 "settingsAppearanceCardFull" = "كامل";
 "settingsAppearanceCardMaximized" = "مكبّر";
 "settingsAppearanceCardSize" = "حجم البطاقة الافتراضي";

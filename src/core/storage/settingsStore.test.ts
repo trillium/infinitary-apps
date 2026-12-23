@@ -284,6 +284,28 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().hatsLineHeight).toBeUndefined();
   });
 
+  // The ask for an anon mode that hides account names and email addresses so a screenshot can be
+  // shared, under the standing rule that the fork ships each feature on in every instance: anon
+  // mode reads on in a home that never chose, and its off is kept in a row of its own.
+  it("keeps anon mode off only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().anonMode).toBeUndefined();
+    settings.setAppearance({ theme: "dark", anonMode: false });
+    expect(readRow("anon-mode")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain("anonMode");
+    settings.setAppearance({ theme: "light", anonMode: true });
+    expect(readRow("anon-mode")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().anonMode).toBeUndefined();
+    settings.setAnonMode(false);
+    expect(new SettingsStore(db).getAppearance()).toMatchObject({
+      theme: "light",
+      anonMode: false,
+    });
+  });
+
   // FORK-89's approved plan: Task keys is off by default, and its on is kept
   // in its own row, which an older build's stricter look never meets.
   it("keeps task keys drawn with project names only in their own row, and reads off without one", () => {

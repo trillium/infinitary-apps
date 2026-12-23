@@ -1908,6 +1908,8 @@
     <string name="commandAmbientStyleWords">موسيقى، نمط، لوفاي، صوت، أجواء، اختيار، تغيير</string>
     <string name="commandAmbientToggle">تشغيل الموسيقى الهادئة أو إيقافها</string>
     <string name="commandAmbientToggleWords">موسيقى, lofi, صوت, أجواء, إيقاف</string>
+    <string name="commandAnonToggle">Turn anon mode on or off</string>
+    <string name="commandAnonToggleWords">anon, anonymous, private, privacy, hide, names, emails, addresses, screenshot, on, off</string>
     <string name="commandAutomationPauseAll">إيقاف كل عمليات الأتمتة مؤقتًا</string>
     <string name="commandAutomationPauseAllWords">جدولة, مجدولة, متكررة, إيقاف</string>
     <string name="commandBrowserAddress">الانتقال إلى عنوان المتصفح</string>
@@ -6702,6 +6704,8 @@
     <string name="settingsAddRepositoryNew">مستودع جديد</string>
     <string name="settingsAddRepositoryNext">ينضم المستودع الذي تضيفه هنا إلى %2$s، وتأخذ مهامه رمز المهام %1$s.</string>
     <string name="settingsAddRepositoryTitle">إضافة مستودع</string>
+    <string name="settingsAppearanceAnonMode">Anon mode</string>
+    <string name="settingsAppearanceAnonModeDescription">Account names, sign-in email addresses and people\'s names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.</string>
     <string name="settingsAppearanceCardFull">كامل</string>
     <string name="settingsAppearanceCardMaximized">مكبّر</string>
     <string name="settingsAppearanceCardSize">حجم البطاقة الافتراضي</string>

@@ -612,6 +612,11 @@ Spacing the window's lines apart while Cursorless hats show (`docs/hats.md`, "Li
 It is part of the look rather than the `hats` row, whose strict schema an older build would refuse whole if it met a new field.
 The appearance it hands a view carries `hatsLineHeight` only for a view whose hello lists the `hats-line-height` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## Anon mode
+
+Drawing account names, addresses and people's names as stand-ins (`docs/anon-mode.md`) is the `anon-mode` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and draws names as written.
+The appearance it hands a view carries `anonMode` only for a view whose hello lists the `anon-mode` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
 ## Task keys
 
 Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.

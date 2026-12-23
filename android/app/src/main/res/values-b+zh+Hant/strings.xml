@@ -1528,6 +1528,8 @@
     <string name="commandAmbientStyleWords">音樂, 風格, lofi, 聲音, 氛圍, 選擇, 更換</string>
     <string name="commandAmbientToggle">播放或停止環境音樂</string>
     <string name="commandAmbientToggleWords">音樂, lofi, 聲音, 背景音, 停止</string>
+    <string name="commandAnonToggle">Turn anon mode on or off</string>
+    <string name="commandAnonToggleWords">anon, anonymous, private, privacy, hide, names, emails, addresses, screenshot, on, off</string>
     <string name="commandAutomationPauseAll">暫停所有自動化</string>
     <string name="commandAutomationPauseAllWords">排程, 已排程, 定期, 停止</string>
     <string name="commandBrowserAddress">前往瀏覽器網址列</string>
@@ -5637,6 +5639,8 @@
     <string name="settingsAddRepositoryNew">新增存放庫</string>
     <string name="settingsAddRepositoryNext">在這裡加入的存放庫會成為 %2$s 的一部分，它的任務使用任務編號前綴 %1$s。</string>
     <string name="settingsAddRepositoryTitle">加入存放庫</string>
+    <string name="settingsAppearanceAnonMode">Anon mode</string>
+    <string name="settingsAppearanceAnonModeDescription">Account names, sign-in email addresses and people\'s names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.</string>
     <string name="settingsAppearanceCardFull">全寬</string>
     <string name="settingsAppearanceCardMaximized">最大化</string>
     <string name="settingsAppearanceCardSize">預設卡片大小</string>

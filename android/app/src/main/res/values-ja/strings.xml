@@ -1528,6 +1528,8 @@
     <string name="commandAmbientStyleWords">音楽, スタイル, ローファイ, サウンド, 環境音, 選ぶ, 変更</string>
     <string name="commandAmbientToggle">アンビエント音楽を再生または停止</string>
     <string name="commandAmbientToggleWords">音楽, lofi, サウンド, 環境音, 停止</string>
+    <string name="commandAnonToggle">Turn anon mode on or off</string>
+    <string name="commandAnonToggleWords">anon, anonymous, private, privacy, hide, names, emails, addresses, screenshot, on, off</string>
     <string name="commandAutomationPauseAll">すべての自動化を一時停止</string>
     <string name="commandAutomationPauseAllWords">スケジュール, 予定, 定期, 停止</string>
     <string name="commandBrowserAddress">ブラウザのアドレスへ移動</string>
@@ -5637,6 +5639,8 @@
     <string name="settingsAddRepositoryNew">新しいリポジトリ</string>
     <string name="settingsAddRepositoryNext">ここで追加したリポジトリは %2$s に加わり、そのタスクはタスクキー %1$s を使います。</string>
     <string name="settingsAddRepositoryTitle">リポジトリを追加</string>
+    <string name="settingsAppearanceAnonMode">Anon mode</string>
+    <string name="settingsAppearanceAnonModeDescription">Account names, sign-in email addresses and people\'s names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.</string>
     <string name="settingsAppearanceCardFull">フル</string>
     <string name="settingsAppearanceCardMaximized">最大化</string>
     <string name="settingsAppearanceCardSize">カードの標準サイズ</string>

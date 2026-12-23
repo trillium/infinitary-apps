@@ -15,6 +15,7 @@ import { KNOWLEDGE_ID_EXACT } from "../knowledge";
 import { FRAME_LINK_HREF_MAX } from "../linkify";
 import { TASK_KEY_EXACT } from "../taskKeys";
 import { mediatedFetchRequestSchema } from "./fetch";
+import { FRAME_ANON_CHARS_MAX, FRAME_ANON_TEXTS_MAX } from "./frameAnonScript";
 import type { ReadTransfer } from "./readTransfer";
 
 /** A key that takes a question's option or moves past it: the number keys 1 to 9 and Enter. */
@@ -543,6 +544,24 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     seq: correlationId,
     result: z.enum(["done", "moved", "none", "locked"]),
   }),
+  /** Texts the page draws, for the host to write as anon mode shows them (docs/anon-mode.md, "Cards and panels"). */
+  z.object({
+    fm: fmMarker,
+    type: z.literal("anon-text"),
+    document: z.string(),
+    seq: correlationId,
+    texts: z
+      .array(z.string().max(FRAME_ANON_CHARS_MAX))
+      .max(FRAME_ANON_TEXTS_MAX)
+      .refine((texts) => texts.reduce((sum, text) => sum + text.length, 0) <= FRAME_ANON_CHARS_MAX),
+  }),
+  /** The host's `anon-mark` of that number is written in the page. */
+  z.object({
+    fm: fmMarker,
+    type: z.literal("anon-marked"),
+    document: z.string(),
+    seq: correlationId,
+  }),
   z.object({
     fm: fmMarker,
     type: z.literal("ready"),
@@ -897,6 +916,20 @@ export type HostMessage =
       type: "hats-space";
       document: string;
       leading: number | null;
+    }
+  /**
+   * Anon mode on or off in the page (docs/anon-mode.md, "Cards and panels"):
+   * on, the page hands out what it draws (`anon-text`); off, it puts back
+   * every text as written. Sent again on when the names it hides change.
+   */
+  | { fm: typeof FRAME_BRIDGE_VERSION; type: "anon"; document: string; on: boolean }
+  /** Each `[index, text]` replaces that text of the `anon-text` of the same number; a text not named stays. */
+  | {
+      fm: typeof FRAME_BRIDGE_VERSION;
+      type: "anon-mark";
+      document: string;
+      seq: number;
+      edits: [number, string][];
     }
   /**
    * Where the hats sit: for the read of the same number, each hat's line (its

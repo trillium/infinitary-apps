@@ -1297,6 +1297,8 @@
 "commandAmbientStyleWords" = "музыка, стиль, lofi, звук, атмосфера, выбрать, сменить";
 "commandAmbientToggle" = "Включить или остановить фоновую музыку";
 "commandAmbientToggleWords" = "музыка, lofi, звук, атмосфера, остановить";
+"commandAnonToggle" = "Turn anon mode on or off";
+"commandAnonToggleWords" = "anon, anonymous, private, privacy, hide, names, emails, addresses, screenshot, on, off";
 "commandAutomationPauseAll" = "Приостановить все автоматизации";
 "commandAutomationPauseAllWords" = "расписание, по расписанию, повторяющиеся, остановить";
 "commandBrowserAddress" = "Перейти к адресу в браузере";
@@ -4991,6 +4993,8 @@
 "settingsAddRepositoryNew" = "Новый репозиторий";
 "settingsAddRepositoryNext" = "Репозиторий, добавленный здесь, войдёт в проект %2$@, а его задачи получат префикс %1$@.";
 "settingsAddRepositoryTitle" = "Добавить репозиторий";
+"settingsAppearanceAnonMode" = "Anon mode";
+"settingsAppearanceAnonModeDescription" = "Account names, sign-in email addresses and people's names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.";
 "settingsAppearanceCardFull" = "Полный";
 "settingsAppearanceCardMaximized" = "Развёрнутый";
 "settingsAppearanceCardSize" = "Размер карточек по умолчанию";

@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import type { UpdateStatus } from "@shared/update";
@@ -35,9 +35,10 @@ function route(
     staged?: { identity: string | null; whole?: boolean; version?: string };
     fetchFails?: Error;
     writable?: boolean;
+    dir?: string;
   } = {},
 ) {
-  const dir = scratchDir("home-copy-follow-");
+  const dir = options.dir ?? scratchDir("home-copy-follow-");
   const bundle = join(dir, "Applications", "Infinitary.app");
   mkdirSync(bundle, { recursive: true });
   const staged = options.staged ?? { identity: MINE };
@@ -209,5 +210,35 @@ describe("a fork build following its home's own copy", () => {
     // Quitting disposes the view, which unfollows, before the detached swap runs.
     r.checker.unfollow?.();
     expect(existsSync(r.swaps[0]?.staged as string)).toBe(true);
+  });
+
+  // The review of this change: every kept first mate's view has its own route over one folder.
+  it("keeps one route's copy when another route on the folder unfollows or fetches", async () => {
+    const dir = scratchDir("home-copy-follow-two-");
+    const other = "0.8.20-alpha.22";
+    const installing = route({ dir });
+    const beside = route({ dir, staged: { identity: MINE, version: other } });
+    await installing.checker.follow?.(HOME_VERSION);
+    await installing.checker.installFollowed?.(HOME_VERSION, () => true);
+    beside.checker.unfollow?.();
+    expect(existsSync(installing.swaps[0]?.staged as string)).toBe(true);
+
+    const third = "0.8.20-alpha.23";
+    const waiting = route({ dir, staged: { identity: MINE, version: third } });
+    await waiting.checker.follow?.(third);
+    await beside.checker.follow?.(other);
+    expect(await waiting.checker.installFollowed?.(third, () => true)).toEqual({ ok: true });
+    expect(waiting.swaps).toHaveLength(1);
+  });
+
+  it("starts no swap whose unpacked copy is gone", async () => {
+    const r = route();
+    await r.checker.follow?.(HOME_VERSION);
+    rmSync(join(r.dir, "data", "followed-copy", HOME_VERSION), { recursive: true });
+    expect(await r.checker.installFollowed?.(HOME_VERSION, () => true)).toEqual({
+      ok: false,
+      problem: m.updateNotFollowed(),
+    });
+    expect(r.swaps).toEqual([]);
   });
 });

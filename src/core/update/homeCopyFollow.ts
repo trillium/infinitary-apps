@@ -55,11 +55,26 @@ const TRIED = "tried";
 
 const safe = (text: string) => text.replace(/[^\w.+-]/g, "_");
 
-/** Removes every unpacked copy under `root` but `keep`; the replaced bundles and markers stay. */
-function clearCopies(root: string, keep?: string): void {
+/**
+ * Every first mate kept on this computer has its own view and so its own route over the one
+ * followed-copy folder. A route's unpacked copy, and one whose swap started, are not another
+ * route's to remove, so the versions each holds are kept per folder, never per route.
+ */
+const held = new Map<string, Map<object, { version: string; swapping: boolean }>>();
+
+function hold(root: string, route: object, entry: { version: string; swapping: boolean } | null) {
+  const routes = held.get(root) ?? new Map();
+  held.set(root, routes);
+  if (entry) routes.set(route, entry);
+  else if (!routes.get(route)?.swapping) routes.delete(route);
+}
+
+/** Removes every unpacked copy under `root` that no route holds; the replaced bundles and markers stay. */
+function clearCopies(root: string): void {
   if (!existsSync(root)) return;
+  const keep = new Set([...(held.get(root)?.values() ?? [])].map((entry) => safe(entry.version)));
   for (const name of readdirSync(root))
-    if (name !== KEPT && name !== TRIED && name !== keep)
+    if (name !== KEPT && name !== TRIED && !keep.has(name))
       rmSync(join(root, name), { recursive: true, force: true });
 }
 
@@ -79,9 +94,7 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
   const root = join(options.dataDir, FOLDER);
   let followed: { version: string; staged: string } | undefined;
   let busy = false;
-  // The version whose swap has started: quitting disposes the view, which unfollows, and the
-  // detached swap still needs that version's unpacked copy.
-  let swapping: string | undefined;
+  const route = {};
   let fetching: AbortController | undefined;
 
   const follow = async (version: string): Promise<AppFollowResult> => {
@@ -99,6 +112,7 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
     // A copy already unpacked and checked is ready again with nothing fetched.
     if (followed?.version === version && existsSync(followed.staged)) return { ok: true };
     followed = undefined;
+    hold(root, route, null);
     busy = true;
     const controller = new AbortController();
     fetching = controller;
@@ -158,6 +172,7 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
         final: true,
       };
     followed = { version, staged };
+    hold(root, route, { version, swapping: false });
     keep();
     return { ok: true };
   };
@@ -174,6 +189,12 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
         ? base.installFollowed(version, stillWanted)
         : { ok: false, problem: m.updateNotFollowed() };
     if (wanted.version !== version || !bundle) return { ok: false, problem: m.updateNotFollowed() };
+    // Another route's unfollow or fetch may have removed it; a swap with nothing to rename would put the old app back.
+    if (!existsSync(wanted.staged)) {
+      followed = undefined;
+      hold(root, route, null);
+      return { ok: false, problem: m.updateNotFollowed() };
+    }
     if (busy) return { ok: false, problem: m.updateAlreadyInstalling() };
     busy = true;
     try {
@@ -192,9 +213,10 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
         // Written before the app quits, so a swap that did not take is known when it opens again.
         mkdirSync(join(root, TRIED), { recursive: true });
         writeFileSync(join(root, TRIED, safe(version)), "");
-        swapping = version;
+        hold(root, route, { version, swapping: true });
         options.swap({ bundle, staged: wanted.staged, previous });
       } catch {
+        hold(root, route, { version, swapping: false });
         options.saving.release();
         return { ok: false, problem: m.updateHomeCopyNoStart() };
       }
@@ -212,7 +234,8 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
     unfollow: () => {
       fetching?.abort();
       followed = undefined;
-      if (!busy) clearCopies(root, swapping && safe(swapping));
+      hold(root, route, null);
+      if (!busy) clearCopies(root);
       base.unfollow?.();
     },
   };

@@ -628,7 +628,8 @@ A refusal answers `failed` with the app's own words and `final`, which `AppFollo
 `installFollowed` then asks the steps every follow asks: the crew's work is saved, `stillWanted` is asked again (`holdsUnsentWords` and a window in front hold it as before), and the app tells the home it is `restarting`.
 It never copies onto the running bundle: a detached shell waits for this app's process to end, renames the running bundle to `followed-copy/previous/<version>-<time>.app`, renames the unpacked one into its place and opens it, and puts the old one back and opens it should the second rename fail (`startSwap`).
 The replaced bundles are never deleted.
-A copy that is refused, cut off or no longer wanted is removed.
+A copy that is refused, cut off or no longer wanted is removed, except one that another first mate's view on this computer holds unpacked or has started to swap in: every kept first mate's view has its own route over the one folder, and each route's copy is kept per folder.
+A swap whose unpacked copy is gone is not started.
 A marker per version is written before the app quits: when the app opens again still older than that version, the swap did not take, and the follow answers `failed` with `final` instead of fetching the copy again.
 A swap that waits a minute for the app to quit opens it again and stops.
 An app whose bundle or folder does not let it be renamed answers `cannot` with `installation`.

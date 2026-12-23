@@ -537,6 +537,8 @@ The home reads standing overrides through `TaskService.passingOverridesForComput
 Closed tasks remain eligible because a declared process group can survive its task closing; `overridePasses` retains the recorded hold and version scope.
 Every computer that takes work runs the home's contract major, so the home asks each one for its load and grants it the load capability.
 The iPhone and iPad app retains its existing surface and ignores these optional facts.
+A panel reads each computer's line through `computers.resources` (`load` on each computer, `panelComputerLoad` in `src/shared/panelLoad.ts`): task id, state, runs ahead, priority, demand, reason, `ageMs` and `runningMs`, with no run id, process count, free room, disk figure, command or path.
+A computer that sends no line reads `unknown` with no runs, never an empty line (`personal-panels.md`).
 
 ## Checks
 

@@ -860,6 +860,8 @@ describe("ipc contract", () => {
       "inf:settings:firstmate-model:set",
       "inf:settings:hats:get",
       "inf:settings:hats:set",
+      "inf:settings:hold-during-condense:get",
+      "inf:settings:hold-during-condense:set",
       "inf:settings:hooks:change",
       "inf:settings:hooks:file",
       "inf:settings:hooks:get",

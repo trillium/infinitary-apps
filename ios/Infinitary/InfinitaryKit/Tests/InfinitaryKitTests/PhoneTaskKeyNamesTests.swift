@@ -4,15 +4,21 @@ import Testing
 
 /// The captain's ask to tell a card's project from its header with some 200 projects: the phone draws each task key
 /// with its project's name exactly as the computer's window does. Each reading is a board and the computer's own name
-/// parts and drawn keys for it (`projectNameParts`, `displayTaskKey`, written by scripts/generate-phone-scene.ts).
+/// parts, drawn keys and keys drawn inside words for it (`projectNameParts`, `displayTaskKey`, `drawTaskKeysIn`, written
+/// by scripts/generate-phone-scene.ts).
 @Suite struct PhoneTaskKeyNamesTests {
     private struct Reading: Decodable {
         let projects: [PhoneBoard.Project]
         let parts: [String: String]
         let drawn: [Drawn]
+        let drawnIn: [DrawnIn]
     }
     private struct Drawn: Decodable {
         let key: String
+        let drawn: String
+    }
+    private struct DrawnIn: Decodable {
+        let text: String
         let drawn: String
     }
 
@@ -34,6 +40,16 @@ import Testing
             let parts = PhoneTaskKeyNames.parts(of: reading.projects)
             for key in reading.drawn {
                 #expect(PhoneTaskKeyNames.drawn(key.key, parts: parts) == key.drawn, "\(key.key)")
+            }
+        }
+    }
+
+    /// The record's Waiting on banner names each task as its Waits on line does, as the computer's record does.
+    @Test func drawsKeysInWordsAsTheComputerDoes() throws {
+        for reading in try readings() {
+            let parts = PhoneTaskKeyNames.parts(of: reading.projects)
+            for text in reading.drawnIn {
+                #expect(PhoneTaskKeyNames.drawn(in: text.text, parts: parts) == text.drawn, "\(text.text)")
             }
         }
     }

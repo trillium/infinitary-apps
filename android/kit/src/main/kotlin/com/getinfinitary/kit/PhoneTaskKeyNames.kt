@@ -52,6 +52,16 @@ object PhoneTaskKeyNames {
         return "$part-${match.groupValues[2]}"
     }
 
+    /** `TASK_KEY_IN_TEXT` (`src/shared/taskKeys.ts`); its classes are ASCII, so both regular expressions read the same UTF-16 text alike. */
+    private val keyInText = Regex("(?<![A-Za-z0-9_-])[A-Z0-9]{2,4}-[0-9]{1,9}(?![A-Za-z0-9_-])")
+
+    /**
+     * The computer's `drawTaskKeysIn`: each whole key in `text`, found by its `TASK_KEY_IN_TEXT`, drawn as [drawn] draws
+     * it, for words written around keys, such as the record's Waiting on banner.
+     */
+    fun drawnIn(text: String, parts: Map<String, String>): String =
+        if (parts.isEmpty()) text else keyInText.replace(text) { drawn(it.value, parts) }
+
     /**
      * The computer's `nameToPart`: trimmed, each run of spaces one hyphen, in lowercase. JavaScript's `\s` is Unicode
      * whitespace, which Android's regular expressions cannot ask for, so its characters are named here; Java's

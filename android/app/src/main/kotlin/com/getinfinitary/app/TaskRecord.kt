@@ -469,13 +469,13 @@ internal fun InfoContent(session: PhoneSession, task: PhoneTask, now: Double, op
                     .padding(PhoneTheme.space3).testTag("task-record-attention"),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text(attention.title, style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.text)
+                Text(drawnTaskKeys(attention.title, board), style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.text)
                 // A failure's title is the failure; what the task waits on ends its guidance (`Attention.rows`).
                 val guidance = @Composable {
-                    if (attention.guidance.isNotEmpty()) Text(attention.guidance, style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.secondary)
+                    if (attention.guidance.isNotEmpty()) Text(drawnTaskKeys(attention.guidance, board), style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.secondary)
                 }
                 if (attention.danger) guidance()
-                if (attention.rows.isNotEmpty()) NamesMore(attention.rows, "task-record-attention-more")
+                if (attention.rows.isNotEmpty()) NamesMore(attention.rows.map { drawnTaskKeys(it, board) }, "task-record-attention-more")
                 if (!attention.danger) guidance()
             }
         }

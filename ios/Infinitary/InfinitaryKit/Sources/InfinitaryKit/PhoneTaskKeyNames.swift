@@ -15,6 +15,17 @@ public enum PhoneTaskKeyNames {
         defaults.set(on, forKey: key)
     }
 
+    /// What a card's head and a record read of the board's projects: each name part by its short code. The session settles it once per board (`PhoneHomeReadings`), so a push that renames no project draws
+    /// no card again (docs/ios.md, "Smooth while the crew works").
+    public struct Projects: Equatable, Sendable {
+        public let parts: [String: String]
+        public static let none = Projects([])
+
+        public init(_ projects: [PhoneBoard.Project]) {
+            parts = PhoneTaskKeyNames.parts(of: projects)
+        }
+    }
+
     /// Each project's name part by its short code, for the board's projects; a project without a key draws nothing.
     public static func parts(of projects: [PhoneBoard.Project]) -> [String: String] {
         parts(projects.compactMap { project in project.key.map { (key: $0, name: project.name) } })
@@ -50,6 +61,24 @@ public enum PhoneTaskKeyNames {
               let part = parts[String(code)] else { return key }
         return part + "-" + number
     }
+
+    /// The computer's `drawTaskKeysIn`: each whole key in `text`, found by its `TASK_KEY_IN_TEXT`, drawn as `drawn`
+    /// draws it, for words written around keys, such as the record's Waiting on banner.
+    public static func drawn(in text: String, parts: [String: String]) -> String {
+        guard !parts.isEmpty else { return text }
+        var out = "", last = text.startIndex
+        for match in keyInText.matches(in: text, range: NSRange(text.startIndex..., in: text)) {
+            guard let found = Range(match.range, in: text) else { continue }
+            out += text[last..<found.lowerBound] + drawn(String(text[found]), parts: parts)
+            last = found.upperBound
+        }
+        return out + text[last...]
+    }
+
+    /// `TASK_KEY_IN_TEXT` (`src/shared/taskKeys.ts`); its classes are ASCII, so both regular expressions read the same
+    /// UTF-16 text alike.
+    private static let keyInText = try! NSRegularExpression(
+        pattern: "(?<![A-Za-z0-9_-])[A-Z0-9]{2,4}-[0-9]{1,9}(?![A-Za-z0-9_-])")
 
     /// The computer's `nameToPart`: trimmed, each run of spaces one hyphen, in lowercase.
     public static func part(of name: String) -> String {

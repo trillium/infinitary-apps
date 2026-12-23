@@ -83,6 +83,28 @@
         "key": "HARB-0012",
         "drawn": "harbour-survey-0012"
       }
+    ],
+    "drawnIn": [
+      {
+        "text": "Waiting on FIS-10 · wait recorded 3 hours ago",
+        "drawn": "Waiting on firstmate-share-10 · wait recorded 3 hours ago"
+      },
+      {
+        "text": "Waiting on HARB-14, LIGH-4",
+        "drawn": "Waiting on harbour-survey-14, lighthouse-4"
+      },
+      {
+        "text": "(TIDE-120). DOCS-3; ZZZ-3 and F13-572 stay",
+        "drawn": "(tide-tables-120). docs-3; ZZZ-3 and F13-572 stay"
+      },
+      {
+        "text": "xHARB-14 HARB-14x HARB-14-plan _LIGH-4 -DOCS-3 HARB-1234567890",
+        "drawn": "xHARB-14 HARB-14x HARB-14-plan _LIGH-4 -DOCS-3 HARB-1234567890"
+      },
+      {
+        "text": "港湾HARB-3は待機中",
+        "drawn": "港湾harbour-survey-3は待機中"
+      }
     ]
   },
   {
@@ -145,6 +167,12 @@
       {
         "key": "MOOR-5",
         "drawn": "MOOR-5"
+      }
+    ],
+    "drawnIn": [
+      {
+        "text": "Waiting on TID1-2, LAMP-7, LIGH-4 and BUOY-1",
+        "drawn": "Waiting on TID1-2, LAMP-7, lighthouse-4 and BUOY-1"
       }
     ]
   },
@@ -213,6 +241,12 @@
       {
         "key": "ODOS-6",
         "drawn": "οδος-φαρου-6"
+      }
+    ],
+    "drawnIn": [
+      {
+        "text": "Waiting on ODOS-6 · KOWN-3 · IST-5",
+        "drawn": "Waiting on οδος-φαρου-6 · 港湾-測量-3 · i̇stanbul-port-5"
       }
     ]
   }

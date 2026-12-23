@@ -35,8 +35,16 @@ val LocalTaskKeyNames = compositionLocalOf { true }
  * the project apart without a press.
  */
 @Composable
-fun drawnTaskKey(key: String, board: PhoneBoard?): String =
-    if (LocalTaskKeyNames.current && board != null) PhoneTaskKeyNames.drawn(key, PhoneTaskKeyNames.parts(board.projects)) else key
+fun drawnTaskKey(key: String, board: PhoneBoard?): String = drawnTaskKey(key, board, LocalTaskKeyNames.current)
+
+/** `text` with each key in it drawn as [drawnTaskKey] draws one, for words written around keys, such as the record's Waiting on banner. */
+@Composable
+fun drawnTaskKeys(text: String, board: PhoneBoard?): String =
+    if (LocalTaskKeyNames.current && board != null) PhoneTaskKeyNames.drawnIn(text, PhoneTaskKeyNames.parts(board.projects)) else text
+
+/** The same as [drawnTaskKey], outside composition, for a `derivedStateOf` that redraws only when the drawn key changes. */
+fun drawnTaskKey(key: String, board: PhoneBoard?, named: Boolean): String =
+    if (named && board != null) PhoneTaskKeyNames.drawn(key, PhoneTaskKeyNames.parts(board.projects)) else key
 
 /**
  * Settings, Appearance's Write task keys with project names, as the iPhone's: this phone's own switch, on until a person

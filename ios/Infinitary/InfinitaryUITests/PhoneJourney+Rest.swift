@@ -529,8 +529,8 @@ extension PhoneJourney {
             XCTAssertEqual(mark.label, words, "\(name): the record's mark says the desktop's word")
         }
         // INF-2935, the captain's direction A: the record lists each task it waits on by its key under Waits on, as the
-        // Mac's record does.
-        for key in want["blocked"] as? [String] ?? [] {
+        // Mac's record does, written with its project's name.
+        for key in want["recordBlocked"] as? [String] ?? [] {
             let waitsOn = app.descendants(matching: .any).matching(identifier: "task-record-waits-on").firstMatch
             XCTAssertTrue(waitsOn.waitForPresence(timeout: 10), "\(name): the record shows what it waits on")
             XCTAssertTrue(waitsOn.descendants(matching: .any).matching(NSPredicate(format: "label == %@", key)).firstMatch.exists,

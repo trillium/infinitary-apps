@@ -12,6 +12,7 @@ import { BATCH_CHECK, BATCH_STATUS_WORDS, BATCH_WAITING_WORDS } from "@shared/ba
 import { DEVICE_SETUP_ACTIONS, deviceSetupCardId } from "@shared/deviceSetup";
 import { reasoningWord } from "@shared/reasoning";
 import { taskFactsOf } from "@shared/taskFacts";
+import { displayTaskKey, projectNameParts } from "@shared/taskKeys";
 import { taskStatusLabel } from "@shared/taskPresentation";
 import {
   layoutProgram,
@@ -341,6 +342,10 @@ export function phoneSceneFixture(core: Core, userData: string, ready: () => Pro
               reasoning: facts.reasoning ? reasoningWord(facts.reasoning) : null,
             },
             blocked: row.blockedBy,
+            // The record's Waits on writes each key with its project's name, as the phone's switch ships.
+            recordBlocked: row.blockedBy.map((key) =>
+              displayTaskKey(key, projectNameParts(board.projects)),
+            ),
           };
         }
         return {

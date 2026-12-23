@@ -5,8 +5,13 @@ extension ReadOnlySession {
     /// `key` as this device draws it: with its project's name while Write task keys with project names is on
     /// (`PhoneTaskKeyNames`), so the card head and the record tell the project apart without a press.
     func drawnTaskKey(_ key: String, named: Bool) -> String {
-        guard named, let projects = board?.projects else { return key }
-        return PhoneTaskKeyNames.drawn(key, parts: PhoneTaskKeyNames.parts(of: projects))
+        named ? PhoneTaskKeyNames.drawn(key, parts: taskKeyProjects.parts) : key
+    }
+
+    /// `text` with each key in it drawn as `drawnTaskKey` draws one, for words written around keys, such as the record's
+    /// Waiting on banner.
+    func drawnTaskKeys(in text: String, named: Bool) -> String {
+        named ? PhoneTaskKeyNames.drawn(in: text, parts: taskKeyProjects.parts) : text
     }
 }
 

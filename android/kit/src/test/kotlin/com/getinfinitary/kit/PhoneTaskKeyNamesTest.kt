@@ -10,8 +10,8 @@ import org.junit.Test
 /**
  * The captain's ask to tell a card's project from its header with some 200 projects, as the iPhone kit's
  * `PhoneTaskKeyNamesTests`: Android draws each task key with its project's name exactly as the computer's window does.
- * Each reading is a board and the computer's own name parts and drawn keys for it (`projectNameParts`,
- * `displayTaskKey`, written by scripts/generate-phone-scene.ts).
+ * Each reading is a board and the computer's own name parts, drawn keys and keys drawn inside words for it
+ * (`projectNameParts`, `displayTaskKey`, `drawTaskKeysIn`, written by scripts/generate-phone-scene.ts).
  */
 class PhoneTaskKeyNamesTest {
     private val readings = iosFixture("PhoneTaskKeyNames.generated.json").list
@@ -31,6 +31,16 @@ class PhoneTaskKeyNamesTest {
             val parts = PhoneTaskKeyNames.parts(projects(reading))
             for (key in reading["drawn"].list) {
                 assertEquals(key["key"].text, key["drawn"].text, PhoneTaskKeyNames.drawn(key["key"].text!!, parts))
+            }
+        }
+    }
+
+    /** The record's Waiting on banner names each task as its Waits on line does, as the computer's record does. */
+    @Test fun drawsKeysInWordsAsTheComputerDoes() {
+        for (reading in readings) {
+            val parts = PhoneTaskKeyNames.parts(projects(reading))
+            for (text in reading["drawnIn"].list) {
+                assertEquals(text["text"].text, text["drawn"].text, PhoneTaskKeyNames.drawnIn(text["text"].text!!, parts))
             }
         }
     }

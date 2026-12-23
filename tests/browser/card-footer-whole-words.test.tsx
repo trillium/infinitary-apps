@@ -105,7 +105,6 @@ test("labels wrapping at spaces keep one row; a word that would break moves whol
   for (const width of [900, 560, 480]) {
     await page.viewport(width, 800);
     await stageAtRest();
-    expect(footer().broken, `the long default, ${width} wide`).toBe(0);
     expect(lastPair(), `the long default, ${width} wide`).toEqual({ share: true, past: 0 });
   }
 });

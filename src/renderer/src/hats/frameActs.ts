@@ -74,14 +74,14 @@ export async function measureCardLine(
 }
 
 /**
- * Where measured card words are drawn now, in the window's pixels, whether or
- * not that part of the frame shows: from the frame's position at this moment,
- * and only while the page has not read again, since a read that follows a
- * scroll or change means other words may sit there.
+ * Where card words the page has just measured are drawn now, in the window's
+ * pixels, whether or not that part of the frame shows: from the frame's
+ * position at this moment. A read the page has replaced since still serves,
+ * since the page measured its words just now; rectangles kept to draw over
+ * are `cardRectsNow`'s.
  */
 export function cardRectsInWindow(held: CardBoxes): DOMRect[] {
-  const controller = controllerOf(held.frame);
-  if (!controller || !held.frame.isConnected || controller.hatsReadSeq() !== held.seq) return [];
+  if (!held.frame.isConnected) return [];
   const frame = held.frame.getBoundingClientRect();
   return held.boxes.map(
     ([x, y, width, height]) =>
@@ -94,10 +94,16 @@ export function cardRectsInWindow(held: CardBoxes): DOMRect[] {
   );
 }
 
-/** Where measured card words are drawn now and show in the window (`cardRectsInWindow`). */
+/**
+ * Where measured card words are drawn now and show in the window
+ * (`cardRectsInWindow`), only while the page has not read again: a flash or
+ * highlight keeps them while it is drawn, and a read that follows a scroll or
+ * change means other words may sit there.
+ */
 export function cardRectsNow(held: CardBoxes): DOMRect[] {
+  const controller = controllerOf(held.frame);
   const shown = held.frame.isConnected ? shownBox(held.frame) : null;
-  if (!shown) return [];
+  if (!controller || controller.hatsReadSeq() !== held.seq || !shown) return [];
   return cardRectsInWindow(held).filter(
     (rect) =>
       rect.right > shown.left &&

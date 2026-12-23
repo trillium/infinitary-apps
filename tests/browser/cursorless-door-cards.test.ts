@@ -314,6 +314,48 @@ test("a selection over window text and a card page keeps the window's, and one o
   });
 });
 
+/**
+ * Intent (FORK-909, the captain: "I can crown jury, for example, and that will move the screens area to the
+ * center of the J token"): Talon names the hats drawn when its phrase began, and the card may be read again
+ * before the crown lands, so the window still moves its own list to where the page just measured the word:
+ * the word's top at the list's top less its --space-6 reading margin, 32 pixels here.
+ */
+test("crown on a card word of a read the page has since replaced still moves the window's list", async () => {
+  const root = mount(
+    `<p>Window words here.</p><div id="list" style="height:200px;overflow:auto;--space-6:32px"><div style="height:400px"></div><div id="slot"></div><div style="height:900px"></div></div>`,
+  );
+  const scan = scanHatLines();
+  const [windowLine] = scan.lines as [HatLine];
+  const list = root.querySelector("#list") as HTMLElement;
+  const frame = document.createElement("iframe");
+  frame.style.cssText = "display:block;height:300px;border:0";
+  root.querySelector("#slot")?.append(frame);
+  const stop = trackFrame({ current: frame }, {
+    hatsAct: async () => "done",
+    // The page measures the word 20 pixels down its own view.
+    hatsMeasure: async () => [[[10, 20, 30, 12]]],
+    // The line below belongs to read 7, and the page has answered read 8 since.
+    hatsReadSeq: () => 8,
+    returnFocus: () => {},
+  } as never);
+  const cardLine = {
+    ...windowLine,
+    text: "Card words",
+    segments: [],
+    inFrame: { frame, seq: 7, index: 3, scale: 1, writable: 0 },
+  } as unknown as HatLine;
+  try {
+    const editor = new WindowEditor([windowLine, cardLine], [0, 2 ** 24], 0);
+    editor.goLive();
+    await editor.revealRangeAt(new Range(1, 5, 1, 10), RevealLineAt.top);
+    const wordTop = frame.getBoundingClientRect().top + 20;
+    expect(Math.abs(wordTop - (list.getBoundingClientRect().top + 32))).toBeLessThanOrEqual(1);
+  } finally {
+    stop();
+    scan.release();
+  }
+});
+
 /** Intent (the review of FORK-57): with a card focused, the cursor hats are ranked from stays on a line of the window's own text. */
 test("the reference cursor stays off a card page's line even when it is the nearest", () => {
   mount(`<p>Window words here.</p>`);

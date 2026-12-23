@@ -525,6 +525,36 @@ test("the rectangles of a text box's words are where the words show, however far
   expect(await rows(2, scrolled, ["garnet", "hazel"])).toEqual([0, 1]);
 });
 
+/**
+ * Intent (FORK-909, the captain: "I can crown jury ... that will move the screens area to the center of the J
+ * token"): Talon names the hats drawn when its phrase began, so after crown scrolls the page the window
+ * measures the word in that read, which a newer read may have replaced; the page answers while the word
+ * still reads as it did, and nothing once it changed.
+ */
+test("a place in an earlier read answers its rectangles while its words read as they did, and none once they changed", async () => {
+  const host = await mounted(`<p id="one">Alpha beta</p>`, "");
+  const first = await read(host, 1);
+  await read(host, 2);
+  const at = first.findIndex((line) => line.text === "Alpha beta");
+  const boxesOf = async () => {
+    host.heard.length = 0;
+    host.post({ type: "hats-place", document: host.document(), seq: 1, at: [[at, 0, 5]] });
+    await expect.poll(() => host.heard.some((m) => m.type === "hats-placed")).toBe(true);
+    return (host.heard.find((m) => m.type === "hats-placed")?.boxes as number[][][])[0];
+  };
+  const kept = await boxesOf();
+  // Five characters of 16px monospace, about 9.6px each, where the read put the line.
+  expect(kept?.length).toBe(1);
+  expect(kept?.[0]?.[0]).toBeCloseTo(first[at]?.left ?? -1, 0);
+  expect(kept?.[0]?.[2]).toBeGreaterThan(40);
+  expect(kept?.[0]?.[2]).toBeLessThan(55);
+  await inFrame(() => {
+    const text = document.querySelector("#one")?.firstChild as Text;
+    text.data = "Omega beta";
+  }, null);
+  expect(await boxesOf()).toEqual([]);
+});
+
 test("read-only text cannot be edited, and an act for a read the page did not make is refused", async () => {
   const host = await mounted();
   const lines = await read(host, 3);

@@ -3,6 +3,7 @@ import { page, userEvent } from "vitest/browser";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
+import { hatWordsOver } from "./hatWords";
 import { answerStack, shownEntry } from "./stack";
 import { openSize, openWindow } from "./window";
 
@@ -14,27 +15,6 @@ import { openSize, openWindow } from "./window";
  */
 
 const CARD_TITLE = "Name the export file";
-
-/** Each drawn hat's word and the element under the letter it sits over. */
-function drawnHats(): { word: string; under: Element | null }[] {
-  return [...document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat]")].map(
-    (hat) => {
-      const at = hat.getBoundingClientRect();
-      return {
-        word: hat.dataset.hatWord ?? "",
-        under: document.elementFromPoint(at.left + at.width / 2, at.bottom + 4),
-      };
-    },
-  );
-}
-
-/** The words of hats drawn over `region`. */
-function hatWordsOver(region: Element | null): string[] {
-  if (!region) return [];
-  return drawnHats()
-    .filter((hat) => hat.under !== null && region.contains(hat.under))
-    .map((hat) => hat.word);
-}
 
 /** The innermost element of `row` whose whole text is `words`, as a row's title or description is. */
 function textOf(row: Element, words: string): Element {

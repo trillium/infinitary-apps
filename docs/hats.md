@@ -2,7 +2,7 @@
 
 Settings → Keyboard has a Cursorless group.
 Its switch is on by default in every home and a person turns it off in Settings: while it is off no word is measured, no hat is drawn, no key answers and the keyboard is not recorded, so the window behaves as it did before.
-Turned on, a hat sits over one letter of each word the window shows, except in Settings, where only what a person can press or pick wears one, and a person names a word by its hat, as in Cursorless for VS Code.
+Turned on, a hat sits over one letter of each word the window shows, except in Settings, where only what a person can press or pick wears one, and on the few words that wear none anywhere, such as a card's first four choices ("Where hats are left out"), and a person names a word by its hat, as in Cursorless for VS Code.
 The group copies VS Code's Cursorless settings (cursorless-dev/cursorless at 3c77c47, `packages/app-vscode/package.json`).
 
 ## The setting
@@ -78,7 +78,12 @@ A row's title, its description and a section's label wear none, and a text box k
 Each of those hats is one `follow` presses, so following a theme tile's hat picks that theme.
 A region marked `data-hats-only-controls` keeps hats to its controls this way (`wearsHats` in `hatTargets.ts`); both Settings screens, the desktop's and a phone width's list, carry the mark, and so does the top bar while Settings shows, so its title wears none, and the controls are the ones `follow` presses (`CONTROLS` in `doorPress.ts`).
 Everywhere else every word wears a hat, a card's above all, since a card is read and annotated word by word, and so does a card's own page.
-Talon reads the same lines, so a Cursorless command finds no static Settings words either.
+A few words wear none anywhere (`BARE_WORDS` in `hatTargets.ts`).
+A card's first four choices, a note's Got it or Done among them, carry `data-card-choice`, the index ⌘1 to ⌘4 press them by, so a hat there would only repeat a command: their labels and key caps wear none.
+The order counts a quiet action, such as Explain more, after the other choices (`choiceOrder`), so on a card with three or fewer other choices it carries a key and wears none too.
+A fifth or later choice has no key and no such mark, so it keeps its hats.
+The word Working wears none where it says someone is busy: the first mate's line above the message box, its line in the conversation, a call's chip, a crewmate's state word, and a pressed button's Working… while its press is in flight, when the button is busy and disabled.
+Talon reads the same lines, so a Cursorless command finds none of these words, and no static Settings words either.
 
 A browser's web-view page draws no hats and refuses `hats.toggle` and `hats.take` in words: the web view answers the key recording with a bare answer and never sends the keys back, so no hat could be named and Escape could not leave hat mode (`docs/web-view.md`).
 The Cursorless group still shows in that page's Settings, since the row is saved for the whole home.
@@ -205,6 +210,8 @@ Vertical ranges, a compound target that needs a cursor on each of several target
 `tests/browser/hats-line-height-cards.test.tsx` draws the real window with a card whose body wraps over four lines: as a fresh read of the page draws them, the hats over its later lines sit below the letters of the line above, with a bigger hat too, and the command, hidden hats and Cursorless off give the page its own spacing back; a drawing in the body keeps the page's own line height throughout.
 `src/core/core.settingsParity.forkSwitches.test.ts` reads Line height for hats on in a fresh home and turns it off and on through the first mate's `app_change`, as its Settings switch does.
 `tests/browser/hats-settings.test.tsx` draws the real window: a card's title wears a hat on every word, and Settings, Appearance puts hats on its tabs and theme tiles and none on a row's title or description.
+`tests/browser/hats-bare-words.test.tsx` draws the real window with a five-choice card: the four choices ⌘1 to ⌘4 press wear no hat and each key still presses its own choice, the fifth choice, Chat, Explain more and the title keep theirs, the fifth choice pressed while the core holds its answer reads Working… with no hat, and a live call's chip over the maximized card says Working with no hat.
+`tests/browser/hats-working-bare.test.tsx` holds that the first mate's Working line wears no hat above the message box or in the conversation, while the captain's message beside it keeps its hats.
 `tests/browser/hats-scan.test.ts` scans a real layout: a bullet with bold words and a link, a table row, a button and a preformatted block as lines, clipped and scrolled text, a covered message box and the measuring a busy window needs, counted, never timed.
 `tests/browser/frame-hats.test.ts` runs the real bridge in a sandboxed frame: line grouping, secret fields, take, follow, chuck and its refusals, and placement.
 `tests/browser/hats-focused-box.test.ts` holds that a focused text box ranks first, though a button's corner is nearer its middle than its own lines, so its words keep their hats when more of the window's words join.

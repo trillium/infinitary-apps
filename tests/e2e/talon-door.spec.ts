@@ -21,9 +21,21 @@ import { focusOn, pressWindowKey } from "./windowKeys";
  */
 
 /**
+ * Four choices that come before the leftmost button in the order ⌘1 to ⌘4
+ * press, so the button a step follows is a fifth choice, which keeps its hats
+ * while the four keyed choices wear none (docs/hats.md, "Where hats are left out").
+ */
+const KEYED_CHOICES = [
+  { id: "hold", label: "Hold" },
+  { id: "later", label: "Later" },
+  { id: "skip", label: "Skip" },
+  { id: "wait", label: "Wait", default: true },
+];
+
+/**
  * Three cards on disposable data: one with an Approve button, one with a Merge
  * button, which names a merge effect that has no task to merge, and one whose
- * button's label is two words.
+ * button's label is two words, each the card's fifth choice.
  */
 function seedCards(userDataDir: string): void {
   const db = openDatabase(userDataDir);
@@ -35,7 +47,7 @@ function seedCards(userDataDir: string): void {
       id: "card-door-approve",
       title: "Ready to ship",
       body: "<p>Ship the change?</p>",
-      actions: [{ id: "approve", label: "Approve", variant: "primary", default: true }],
+      actions: [{ id: "approve", label: "Approve", variant: "primary" }, ...KEYED_CHOICES],
       priority: 30,
     } as never);
     cards.upsert({
@@ -43,7 +55,10 @@ function seedCards(userDataDir: string): void {
       id: "card-door-merge",
       title: "Ready to merge",
       body: "<p>Merge the change?</p>",
-      actions: [{ id: "merge", label: "Merge", effect: { kind: "merge", after: "close" } }],
+      actions: [
+        { id: "merge", label: "Merge", effect: { kind: "merge", after: "close" } },
+        ...KEYED_CHOICES,
+      ],
       priority: 20,
     } as never);
     cards.upsert({
@@ -51,7 +66,10 @@ function seedCards(userDataDir: string): void {
       id: "card-door-link",
       title: "Ready to publish",
       body: "<p>Send it now?</p>",
-      actions: [{ id: "publish", label: "Publish changelog", variant: "primary", default: true }],
+      actions: [
+        { id: "publish", label: "Publish changelog", variant: "primary" },
+        ...KEYED_CHOICES,
+      ],
       priority: 10,
     } as never);
     cards.upsert({

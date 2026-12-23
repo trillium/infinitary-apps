@@ -82,7 +82,7 @@ tests/release-notes.test.ts (`Fixture.git`'s environment), release-notes/changes
 
 tests/browser-fresh-home.test.ts (its own `readHome` and `afterEach`), tests/phone-scene-projection.test.ts, docs/test-cohorts.md ("Budgets"), release-notes/changes/boot-tests-busy-mac.json
 
-scripts/reach-own-part.ts, scripts/unit-repeats.ts (`reachParts`, `sharedParts` and the summary's `ownPartLines`), tests/reach-own-part.test.ts, docs/testing.md ("Notes"), release-notes/changes/launcher-test-own-part.json
+scripts/reach-own-part.ts, scripts/unit-repeats.ts (`reachParts`, `sharedParts` and the summary's `ownPartLines`), scripts/unit-reach-links.ts (the split owners' row lists tests/reach-own-part.test.ts), tests/reach-own-part.test.ts, tests/unit-repeats.test.ts (the split tests' files leave out `OWN_PART_FILES`), docs/testing.md ("Notes"), release-notes/changes/launcher-test-own-part.json
 
 ## Checked against upstream
 
@@ -132,4 +132,4 @@ Keep the latency check's run by hand in docs/testing.md and its skip reason thro
 
 Keep the `vi.mock` of `utilityQos` in tests/browser-fresh-home.test.ts and tests/phone-scene-projection.test.ts, and the fresh-home `afterEach` that waits for `boot` before `vi.unstubAllEnvs()`, through a conflict there. Keep the helper's `readHome` imported under another name, so every test's `readHome` call, the Chromium test upstream's f1ce1b8766 added included, reaches the file's own `readHome`, whose boot the `afterEach` waits for.
 
-Keep `reachParts` handing its files to `withOwnParts` through a conflict in scripts/unit-repeats.ts, with upstream's own split as the body of `sharedParts`; the list of files stays in scripts/reach-own-part.ts.
+Keep `reachParts` handing its files to `withOwnParts` through a conflict in scripts/unit-repeats.ts, with upstream's own split as the body of `sharedParts`; the list of files stays in scripts/reach-own-part.ts. Keep tests/reach-own-part.test.ts in the row of scripts/unit-reach-links.ts that owns scripts/unit-reach-split-links.ts, and the split tests' files in tests/unit-repeats.test.ts free of `OWN_PART_FILES`.

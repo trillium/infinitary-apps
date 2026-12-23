@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { execFile } from "node:child_process";
 import { type FSWatcher, watch } from "node:fs";
 import { chmod, mkdir, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -116,12 +116,6 @@ export class SecretDrops {
     // A sticky exclusion needs no administrator and can take ten seconds on a
     // busy Mac, so it is never awaited: the card must not wait for it. Until it
     // lands, or if it fails, a file waiting in the folder can reach a backup.
-    // Neither it nor a pipe to it holds the process, which may end first.
-    const excluding = spawn("tmutil", ["addexclusion", this.root], {
-      env: hostEnv(),
-      stdio: "ignore",
-    });
-    excluding.on("error", () => undefined);
-    excluding.unref();
+    execFile("tmutil", ["addexclusion", this.root], { env: hostEnv() }, () => undefined);
   }
 }

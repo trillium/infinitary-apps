@@ -123379,6 +123379,9 @@
           "cursorlessCardCursor": {
             "type": "boolean"
           },
+          "hatsPaneShapes": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
           },
@@ -136263,6 +136266,9 @@
               "cursorlessCardCursor": {
                 "type": "boolean"
               },
+              "hatsPaneShapes": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
               },
@@ -138283,6 +138289,9 @@
             "type": "boolean"
           },
           "cursorlessCardCursor": {
+            "type": "boolean"
+          },
+          "hatsPaneShapes": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -140962,6 +140971,9 @@
                 "type": "boolean"
               },
               "cursorlessCardCursor": {
+                "type": "boolean"
+              },
+              "hatsPaneShapes": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -165005,6 +165017,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "hats-pane-shapes",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -165727,6 +165740,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "hats-pane-shapes",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -166668,6 +166682,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "hats-pane-shapes",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -200761,6 +200776,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "hats-pane-shapes",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -201483,6 +201499,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "hats-pane-shapes",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -202284,6 +202301,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "hats-pane-shapes",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -202874,6 +202892,9 @@
                 "type": "boolean"
               },
               "cursorlessCardCursor": {
+                "type": "boolean"
+              },
+              "hatsPaneShapes": {
                 "type": "boolean"
               },
               "taskKeyNames": {

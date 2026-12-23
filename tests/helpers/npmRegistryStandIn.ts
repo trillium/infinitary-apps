@@ -6,6 +6,7 @@ import { delimiter, dirname, join } from "node:path";
 import { expect } from "vitest";
 import { hostEnv } from "../../src/core/hostEnv";
 import { claimedPort } from "./claimedPort";
+import { pinnedPnpm } from "./pinnedPnpm";
 
 /**
  * A stand-in for npm's registry and the project's own pnpm installing from
@@ -138,13 +139,12 @@ export function pnpmInstall(
     JSON.stringify({ name: "project", version: "1.0.0", packageManager: ownPnpm, ...manifest }),
   );
   const outside = Object.entries(hostEnv()).filter(([name]) => !/^(npm|pnpm)_config_/i.test(name));
-  const child = spawn("pnpm", [...args, "--reporter=append-only"], {
+  const [program, ...first] = pinnedPnpm(ownPnpm);
+  const child = spawn(program, [...first, ...args, "--reporter=append-only"], {
     cwd: project,
     env: {
       ...Object.fromEntries(outside),
       PATH: `${dirname(process.execPath)}${delimiter}${hostEnv().PATH ?? ""}`,
-      // The machine's own cache stays, since a version manager such as
-      // Corepack keeps the pinned pnpm there; pnpm's own goes beside the store.
       XDG_CONFIG_HOME: join(folder, "config"),
       XDG_DATA_HOME: join(folder, "data"),
       XDG_STATE_HOME: join(folder, "state"),

@@ -603,6 +603,9 @@ It reads `patchedDependencies` only as `name@version: path`, the form `pnpm patc
 A working copy already left without a patch gets it at its next install that changes anything, since pnpm runs no `postinstall` when it finds nothing to install.
 `tests/apply-skipped-patches.test.ts` runs the project's own pnpm, with the step as its `postinstall`, against a stand-in registry publishing packages shaped as Playwright's are, and installs from a lockfile carrying a changed patch over an earlier install, with and without a package that names the patched one as a peer.
 
+The installs in these three tests start the pinned pnpm itself, which `tests/helpers/pinnedPnpm.ts` finds with the computer's own pnpm settings, so they pass on a computer whose own pnpm is another version.
+Pointed at the stand-in registry, a pnpm of another version asks it for the pinned one first and fails there.
+
 ## GitHub refusing a job's token
 
 Every checkout in main's check and in a release waits while GitHub refuses the job's token, then checks out once more.

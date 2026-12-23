@@ -127,6 +127,7 @@ test("a row's Fast path writes priority 0 by keys, leaving restores it, and the 
       await list.locator("[data-now-query]").fill("lighthouse");
       await expect(nowRow(page, oldKey)).toHaveCount(1);
       await expect(list.locator('[data-now-fast-path="fp-old"]')).toHaveCount(0);
+      await list.locator("[data-now-query]").fill("");
     });
 
     await test.step("turned off in Appearance, the row keeps its pin and offers no Fast path", async () => {

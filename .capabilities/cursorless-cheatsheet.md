@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
 - Commits: `e522d0bbf` `0cb32e153`
 - Upstream change: none
-- Present in the tree: `src/panels/cursorless/` `src/shared/cursorlessCheatsheet.ts` `src/renderer/src/hats/cursorlessSupport.ts` `src/renderer/src/hats/cheatsheetBuild.ts` `src/renderer/src/hats/cheatsheetState.ts` `src/renderer/src/cursorless/lib-common/cheatsheet/` `scripts/generate-cursorless-cheatsheet.ts` `docs/hats.md` `tests/browser/cursorless-cheatsheet.test.ts` `tests/e2e/cursorless-cheatsheet.spec.ts`
+- Present in the tree: `src/panels/cursorless/` `src/shared/cursorlessCheatsheet.ts` `src/renderer/src/hats/cursorlessSupport.ts` `src/renderer/src/hats/cheatsheetBuild.ts` `src/renderer/src/hats/cheatsheetState.ts` `src/renderer/src/cursorless/lib-common/cheatsheet/` `scripts/generate-cursorless-cheatsheet.ts` `docs/hats.md` `tests/browser/cursorless-cheatsheet.test.ts` `tests/e2e/cursorless-cheatsheet.spec.ts` `tests/helpers/phoneCheatsheetOff.ts`
 
 ## What
 
@@ -23,7 +23,7 @@ Upstream main 260ee2de9 and v0.8.18 have no Cursorless support of any kind.
 
 ## For the merge
 
-Keep. Regenerate the phone contract, `docs/contract.json`, the personal-panel environment and the compiled messages after the merge.
+Keep. Regenerate the phone contract, `docs/contract.json`, the personal-panel environment and the compiled messages after the merge. Keep the phone test home's `seedCheatsheetOff(userData)` call in `tests/helpers/phoneHome.ts`, before its core boots: a computer serves the Cursorless panel to a phone, and without the call the iPhone and iPad panels and project-filter parts wait for a Panels tab that never leaves.
 
 Its Settings switch, `cursorless-cheatsheet`, has its place in upstream's src/shared/settingsPlaces.ts (Keyboard, after `cursorless`), which tests/settings-place-coverage.test.ts holds to the rows drawn. Keep that place through any merge that moves the Cursorless rows.
 `appPanelGates` always answers the `cursorless-cheatsheet` gate, shut with no settings to read, so upstream's src/core/runbooks/runbooks.scanReads.test.ts lists it in the gates it expects. Keep it there when upstream edits that test.

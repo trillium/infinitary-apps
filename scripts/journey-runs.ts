@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { changedPaths } from "./affected-probes.ts";
+import { heldPlaywright } from "./held-playwright.ts";
 import { type JourneyLane, laneFiles } from "./journey-groups.ts";
 
 /** INF-2259: ordinary proof once; directly edited selected files twice more.
@@ -133,7 +134,7 @@ function main(): void {
       if (!command) continue;
       const report = destination ? `${destination}.round-${round}-${lane}.json` : undefined;
       console.log(JSON.stringify({ head, platform: process.platform, base, round, lane, files: part }));
-      const result = spawnSync("pnpm", command, {
+      const result = spawnSync(...heldPlaywright(command), {
         stdio: "inherit",
         env: { ...process.env, ...(report ? { PLAYWRIGHT_JSON_OUTPUT_FILE: report } : {}) },
       });

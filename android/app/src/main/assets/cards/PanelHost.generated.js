@@ -312853,30 +312853,6 @@ ${FRAME_KEYBOARD_SCRIPT}
     const name = src.slice(prefix.length);
     return parseCardDataFileName(name) ? name : void 0;
   }
-  function byteLength(value) {
-    const text = JSON.stringify(value) ?? "";
-    return new TextEncoder().encode(text).byteLength;
-  }
-  function questionsOf(message) {
-    if (message.questions === void 0) {
-      return message.questionsGap ? { questionsGap: message.questionsGap } : {};
-    }
-    const questions = cardQuestionsSchema.safeParse(message.questions);
-    if (!questions.success) return { questionsGap: "invalid" };
-    if (cardQuestionsBytes(questions.data) > CARD_QUESTIONS_MAX_BYTES) {
-      return { questionsGap: "too-large" };
-    }
-    return { questions: questions.data };
-  }
-  function plainAnswer(answer) {
-    if (answer === void 0) return void 0;
-    try {
-      const text = JSON.stringify(answer);
-      return text === void 0 ? void 0 : JSON.parse(text);
-    } catch {
-      return void 0;
-    }
-  }
   const HATS_ANSWER_TIMEOUT_MS = 1e3;
   class FrameHatsAsk {
     seq = 0;
@@ -324707,6 +324683,21 @@ ${FRAME_KEYBOARD_SCRIPT}
     return { fm: V, type: "width", width, ...maximized ? { maximized } : {} };
   }
   const hostUpdates = /* @__PURE__ */ new Set();
+  function byteLength(value) {
+    const text = JSON.stringify(value) ?? "";
+    return new TextEncoder().encode(text).byteLength;
+  }
+  function questionsOf(message) {
+    if (message.questions === void 0) {
+      return message.questionsGap ? { questionsGap: message.questionsGap } : {};
+    }
+    const questions = cardQuestionsSchema.safeParse(message.questions);
+    if (!questions.success) return { questionsGap: "invalid" };
+    if (cardQuestionsBytes(questions.data) > CARD_QUESTIONS_MAX_BYTES) {
+      return { questionsGap: "too-large" };
+    }
+    return { questions: questions.data };
+  }
   class FrameController {
     constructor(spec, theme, deps, port) {
       this.deps = deps;
@@ -325825,6 +325816,15 @@ ${FRAME_KEYBOARD_SCRIPT}
     }
     dropSubscriptions() {
       this.subscriptions.drop();
+    }
+  }
+  function plainAnswer(answer) {
+    if (answer === void 0) return void 0;
+    try {
+      const text = JSON.stringify(answer);
+      return text === void 0 ? void 0 : JSON.parse(text);
+    } catch {
+      return void 0;
     }
   }
   const revealsCss = `/* Shared by the shell and frame documents; no geometry or close choreography. */

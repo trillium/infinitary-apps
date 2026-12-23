@@ -1,7 +1,7 @@
 # Cursorless hats over the window's words
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `9887c66f5` `885b8c99d` `81818cfbd` `7f5eb43bf`
+- Commits: `9887c66f5` `885b8c99d` `81818cfbd` `7f5eb43bf` `09ce670eb`
 - Upstream change: none
 - Present in the tree: `src/shared/hats.ts` `src/renderer/src/hats/` `docs/hats.md` `tests/e2e/cursorless-hats.spec.ts` `tests/e2e/hats-view.spec.ts` `src/shared/plugins/frameHatsScript.ts` `tests/e2e/cursorless-frame-hats.spec.ts`
 
@@ -30,3 +30,5 @@ Hats also sit over the words inside a card's frame through the frame bridge's `h
 Upstream's message box scrolls its caret into view after an edit of its own (src/renderer/src/design/core/composerCaret.ts), so the stand-in field in src/renderer/src/hats/hatActions.test.ts has an `ownerDocument`.
 
 `HATS_CHANNELS` in src/main/view/viewBackend.ts is built from its two verbs, as the cheatsheet's channels beside it are, to keep that upstream file at 1,800 lines after the merge of upstream's v0.8.20.
+
+Hats rank from the text box that holds focus while it shows text, as Cursorless ranks from the editor with focus, so the words being typed keep their hats when a panel's words get hats a moment later (`tests/browser/hats-focused-box.test.ts`).

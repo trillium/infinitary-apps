@@ -310,7 +310,16 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
     editor.place(scanned, near?.ownerBase ?? null);
     return editor;
   });
+  // Cursorless ranks from the editor that holds focus, so a box being typed in keeps its
+  // words' hats when other words join the window, such as a panel's that answer later.
+  // Distance alone cannot find it: a tall box's lines start at its left edge, and a
+  // button's corner above it can be nearer the box's middle than any of them.
+  const focused = typeof document === "undefined" ? null : document.activeElement;
+  const focusedBox = boxes.find(
+    (box) => box.field === focused && (byBox.get(box.field)?.length ?? 0) > 0,
+  );
   const nearest: TextEditor | undefined =
+    focusedBox ??
     (nearestLine?.field ? boxes.find((box) => box.field === nearestLine?.field) : page) ??
     page ??
     boxes[0];

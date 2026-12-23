@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "held-playwright",
+      "reason": "Internal: the local Mac journey route starts Playwright in its load hold's process group, so its nested load-line ask is admitted on a Mac whose pnpm is pnpm 12; nothing a person sees in the app changes."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Infinitary Listen, a second app that speaks cards
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `1e0e1eeb8`
 - Upstream change: none
 
 ## What

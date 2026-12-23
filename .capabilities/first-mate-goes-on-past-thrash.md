@@ -1,7 +1,7 @@
 # The first mate goes on past Claude Code's autocompact thrash stop
 
 - Status: kept (compared with upstream main a5f3b9c006 and release v0.8.20)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `98abfb2fe`
 - Upstream change: none
 
 ## What

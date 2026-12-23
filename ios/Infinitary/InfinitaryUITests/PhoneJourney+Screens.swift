@@ -105,7 +105,8 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "isSelected == true"), object: app.buttons["record-tab-cards"], timeout: 10), .completed, app.debugDescription)
         let previousTab = try await home("screens-run-real", body: try Self.json(["command": "cards.previous-tab"]))
         XCTAssertEqual(previousTab["ran"] as? String, "yes", "\(previousTab)")
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "isSelected == true"), object: app.buttons["record-tab-info"], timeout: 10), .completed, app.debugDescription)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "isSelected == false"), object: app.buttons["record-tab-cards"], timeout: 10), .completed,
+                       "Previous tab leaves the Cards tab for the one before it, which depends on the seeded task's tabs: \(app.debugDescription)")
         let box = try await home("screens-run-real", body: try Self.json(["command": "focus.main-message"]))
         XCTAssertEqual(box["ran"] as? String, "yes", "\(box)")
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "hasKeyboardFocus == true"), object: app.textFields["message-box"], timeout: 10), .completed, app.debugDescription)

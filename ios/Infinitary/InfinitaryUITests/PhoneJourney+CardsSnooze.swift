@@ -19,9 +19,9 @@ extension PhoneJourney {
         XCTAssertTrue(minus.waitForPresence(timeout: 10), app.debugDescription)
         reveal(minus)
         minus.press(forDuration: 1.2)
-        let hour = app.buttons["snooze-hour"]
+        let hour = app.buttons["snooze-hour"].firstMatch
         XCTAssertTrue(hour.waitForPresence(timeout: 10), "A hold on the minus opens the time menu\n\(app.debugDescription)")
-        XCTAssertTrue(app.buttons["snooze-tomorrow"].exists, app.debugDescription)
+        XCTAssertTrue(app.buttons["snooze-tomorrow"].firstMatch.exists, app.debugDescription)
         picture("0-snooze-menu")
         let before = Date().timeIntervalSince1970 * 1000
         tapOnPhone(hour)
@@ -50,7 +50,7 @@ extension PhoneJourney {
         if UIDevice.current.userInterfaceIdiom == .pad {
             waitForShownBodyRevealed()
             app.typeKey("s", modifierFlags: [.command, .shift])
-            XCTAssertTrue(app.buttons["snooze-hour"].waitForPresence(timeout: 10), "Shift-Command-S opens the time menu\n\(app.debugDescription)")
+            XCTAssertTrue(app.buttons["snooze-hour"].firstMatch.waitForPresence(timeout: 10), "Shift-Command-S opens the time menu\n\(app.debugDescription)")
         }
     }
 }

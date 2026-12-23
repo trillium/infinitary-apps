@@ -1724,3 +1724,69 @@ describe("a group left holding only exited processes (#1139)", () => {
     );
   });
 });
+
+// SCR-486: one failed save of the holds, or an unreadable holds file at start, refused
+// every claim and listing until the app restarted, though the folder had recovered.
+describe("a load line whose holds could not be kept", () => {
+  const joinedAt = Date.parse("2026-11-30T05:59:00Z");
+  const alive = { value: true };
+  function waiting(stateFile: string, wall: { now: number }) {
+    const line = new LoadLine({
+      stateFile,
+      processes: async () => identities,
+      groupExists: () => alive.value,
+      wallClock: () => wall.now,
+    });
+    lines.push(line);
+    return line;
+  }
+  const input = { pid: rowAt(identities, 0).pid, demand: { cpu: 4, memoryBytes: 1024 ** 3 } };
+  const second = { ...input, pid: rowAt(identities, 1).pid };
+  const taskIds = (stateFile: string) =>
+    JSON.parse(readFileSync(stateFile, "utf8")).map((row: { taskId: string }) => row.taskId);
+
+  it("admits a claim again once the folder is writable, after a check's save failed", async () => {
+    vi.useFakeTimers();
+    try {
+      const stateFile = join(scratchDir("save-recovers-"), "holds.json");
+      const line = waiting(stateFile, { now: joinedAt });
+      await line.forTask("INF-7904").claim(input);
+      chmodSync(dirname(stateFile), 0o500);
+      alive.value = false; // The next check drops the run and must save the change.
+      try {
+        await vi.advanceTimersByTimeAsync(10_000);
+        await expect(line.forTask("INF-7905").claim(second)).rejects.toThrow(
+          "holds could not be kept",
+        );
+      } finally {
+        chmodSync(dirname(stateFile), 0o700);
+      }
+      await line.forTask("INF-7905").claim(second);
+      expect(taskIds(stateFile)).toEqual(["INF-7904", "INF-7905"]);
+    } finally {
+      alive.value = true;
+      vi.useRealTimers();
+    }
+  });
+
+  it("reads an unreadable holds file again instead of treating it as empty", async () => {
+    const stateFile = join(scratchDir("read-recovers-"), "holds.json");
+    const first = waiting(stateFile, { now: joinedAt });
+    await first.forTask("INF-7904").claim(input);
+    first.dispose();
+    const saved = readFileSync(stateFile, "utf8");
+    writeFileSync(stateFile, "{ not json");
+    const restarted = waiting(stateFile, { now: joinedAt });
+    await expect(restarted.forTask("INF-7905").claim(second)).rejects.toThrow(
+      "holds could not be kept",
+    );
+    writeFileSync(stateFile, saved);
+    await restarted.forTask("INF-7905").claim(second);
+    expect(
+      restarted
+        .snapshot()
+        .runs.map((run) => run.taskId)
+        .sort(),
+    ).toEqual(["INF-7904", "INF-7905"]);
+  });
+});

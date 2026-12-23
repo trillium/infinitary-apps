@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "load-line-recovers-from-failed-save",
+      "reason": "The load line retries a failed or unreadable holds file on the next check or claim instead of refusing every run until a restart; it has no view of its own, so there is nothing to photograph or note."
+    }
+  ]
+}

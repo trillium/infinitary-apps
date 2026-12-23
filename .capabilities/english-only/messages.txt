@@ -164,6 +164,7 @@ feedConnectorEverythingOff
 feedConnectorGave
 feedConnectorGaveTook
 feedConnectorTook
+feedHeavyRunWaited
 feedModelFreeLimitSpent
 feedProviderRefusedSignIn
 hatsActionBring

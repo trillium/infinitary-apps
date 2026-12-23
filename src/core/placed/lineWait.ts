@@ -71,6 +71,17 @@ export function lineMoveOffers(facts: LineWaitFacts): LineMoveOffer[] {
     : [];
 }
 
+/**
+ * Whether a wait leaves the first mate something to do, from typed facts
+ * only: a task that could move to a computer with room, or a run held for
+ * disk space, which may carry the disk look's offer. A wait with neither
+ * has no move to offer and no offer to make; a run that stalls while it
+ * holds the line wakes its own crewmate (`QuietRun`).
+ */
+function hasSomethingToDo(wait: LineWaitFacts, movable: LineMoveOffer[]): boolean {
+  return movable.length > 0 || wait.run.diskFreeBytes !== undefined;
+}
+
 /** One notice per waiting hold, regardless of how often the resource feed rereads it. */
 export class LineWait {
   private readonly told: Set<string>;
@@ -93,6 +104,11 @@ export class LineWait {
       cardId?: (stableId: string) => string;
       snapshot: () => ComputerResourcesView;
       notify: (wake: TypedWake) => unknown;
+      /**
+       * Shows a wait nobody can act on on its task and starts no first mate
+       * turn; it records `once` so a restart does not show it again.
+       */
+      show: (facts: LineWaitFacts, once: string) => void;
       heard: (prefix: string) => string[];
     },
   ) {
@@ -159,6 +175,10 @@ export class LineWait {
       this.options.kept?.(wait.run.taskId, wait.computerId) === true;
     const notify = (current: LineWaitFacts, movable: LineMoveOffer[], kept: string[]) => {
       this.told.add(once);
+      if (!hasSomethingToDo(current, movable)) {
+        this.options.show(current, once);
+        return;
+      }
       this.options.notify({
         facts: {
           ...current,

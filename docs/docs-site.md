@@ -36,6 +36,7 @@ Two pages are written from the app's own data, so neither tells a person somethi
   Each change shows its title, with its detail folded under it in a disclosure, as the app's What's new card folds every change under "All N changes".
   What's new shows the five newest stables, a release heading each (`## 0.8.7`), and ends with "Every release", a line linking each stable that changed something to its own page, so a release stays on the site once newer ones push it off What's new.
   A stable that changed nothing a person sees gets no page of its own.
+  In this fork, a release named with its build time takes a dash for the plus sign too (`0.8.20+20261221.2350` is `/whats-new/0-8-20-20261221-2350/`), since the site builder drops a plus sign from a page's address and a link that kept it would lead nowhere.
   The Discord announcement of a stable links to its own page and waits for the site to serve it (`docs/alpha.md`, "Announcing a stable").
   The pages are not in the sidebar; What's new links to them.
   They combine local stable tags with the archived stable manifests, newest first, without repeating a version.

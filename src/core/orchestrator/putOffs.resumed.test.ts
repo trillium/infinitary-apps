@@ -253,7 +253,6 @@ describe("a put-off card after its task moves on its own (#346)", () => {
       slot.running = true;
       slot.startedAt = clock.now;
     });
-    expect(h.supervisor.waits.witnesses(h.taskId, clock.now).putOff).toBeUndefined();
     clock.now += minutes(12);
     await jobFails();
     await endTurn(h.crewmate, h.taskId, "The heavy suite failed.");

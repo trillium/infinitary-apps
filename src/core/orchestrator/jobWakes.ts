@@ -71,8 +71,9 @@ export type JobFacts =
     }
   | {
       /**
-       * Its crewmate's turn ended with a background job running and no
-       * check-back named (INF-1244): the one ask for a time, once per job.
+       * Saved rows only: the host no longer asks a crewmate whose turn ended
+       * with a job running for a check-back time, but a lane may still hold
+       * a row an earlier build queued, and its drain serves these words.
        */
       kind: "check-back-ask";
       /** The job's command, already capped. */
@@ -245,12 +246,15 @@ function stopWords(jobId: string | undefined): string {
       "stop it and say so";
 }
 
-/** The check-back ask's once-name: one ask per job (INF-1244). */
+/**
+ * The check-back ask's once-name: one ask per job (INF-1244). The host
+ * queues no such ask; only tests build it, to stand in for a saved row.
+ */
 export function checkBackAskOnce(job: { jobId: string; startedAt: number }): string {
   return `check-back-ask:${job.jobId}:${job.startedAt}`;
 }
 
-/** The one ask for a check-back time while a job runs (INF-1244). */
+/** The check-back ask a crewmate once got while a job ran (INF-1244). */
 export function checkBackAsk(
   job: { jobId: string; command: string; startedAt: number },
   now: number,

@@ -78,11 +78,12 @@ function reworded(name: string): CrewmateTool[] {
 
 describe("a task that runs on a computer that runs work", () => {
   // INF-1536: INF-1534's Pi crewmate there, whose Gmail read became a
-  // background job, was asked when it would look again at "background work
-  // in the Claude client".
+  // background job, was told its job as "background work in the Claude
+  // client"; the crew line and the job bound's wake still name it.
   describe("words about a Pi crewmate's background job there (INF-1536)", () => {
     async function endTurnWithJob(at: Awaited<ReturnType<typeof world>>, taskId: string) {
       const answered = "I pick up its result when it ends.";
+      const noted = "Still running; nothing new.";
       model([
         {
           tools: [
@@ -92,26 +93,29 @@ describe("a task that runs on a computer that runs work", () => {
             },
           ],
         },
-        { text: "The suite runs as a background job; I will pick up its result." },
         { text: answered },
+        { text: noted },
       ]);
       const requests = api.requests.length;
       await at.start(taskId);
       await expect.poll(() => at.home().tasks.get(taskId)?.outcome).toBe(answered);
-      // The check-back ask is the newest thing its turn after the job's receipt was told.
-      const ask = JSON.stringify(api.requests[requests + 2]?.body.messages?.at(-1) ?? null);
-      expect(ask).toContain("Report again with check_back");
-      return ask;
+      // A host ask for a check-back would queue on the task's lane right after the turn, ahead of
+      // this steer, and take the scripted "noted" answer: the steer's own turn answers it instead.
+      await at.home().supervisor.steer.steerCrewmate(taskId, "Anything new on the job?");
+      await expect.poll(() => at.home().tasks.get(taskId)?.outcome).toBe(noted);
+      const asked = api.requests
+        .slice(requests)
+        .filter((request) =>
+          JSON.stringify(request.body.messages).includes("Report again with check_back"),
+        );
+      expect(asked).toEqual([]);
+      expect(api.requests.length - requests).toBe(3);
     }
 
-    /** The words of a job's command in a steer, as its JSON request carries them. */
-    const quoted = (command: string) => JSON.stringify(`: "${command}".`).slice(1, -1);
-
-    it("names the job's command in the check-back ask, the crew line and the job bound's wake", async () => {
+    it("names the job's command in the crew line and the job bound's wake, and asks no check-back", async () => {
       const at = await world(undefined, { jobs: true });
-      const ask = await endTurnWithJob(at, "t-job-named");
+      await endTurnWithJob(at, "t-job-named");
       const home = at.home();
-      expect(ask).toContain(quoted("sleep 600"));
       expect(home.supervisor.facts.crewStatus("t-job-named")[0]?.job).toMatch(/: sleep 600$/);
       const wakes = home.wakes.length;
       home.supervisor.watch.reconcileIdle(now() + JOB_BOUND_MS);
@@ -127,9 +131,10 @@ describe("a task that runs on a computer that runs work", () => {
         .list()
         .find((device) => device.id === at.deviceId)?.name;
       expect(computer).toBeDefined();
-      const ask = await endTurnWithJob(at, "t-job-counted");
-      expect(ask).toContain(quoted(unnamedBackgroundWork(computer)));
-      expect(ask).not.toContain(unnamedBackgroundWork());
+      await endTurnWithJob(at, "t-job-counted");
+      const job = at.home().supervisor.facts.crewStatus("t-job-counted")[0]?.job;
+      expect(job).toContain(unnamedBackgroundWork(computer));
+      expect(job).not.toContain(unnamedBackgroundWork());
     });
   });
 
@@ -139,7 +144,6 @@ describe("a task that runs on a computer that runs work", () => {
   it("tells a crewmate waiting on a background job, as its next turn and once, that its computer's restart stopped the job (INF-367)", async () => {
     const at = await world(undefined, { jobs: true });
     const waiting = "The suite runs as a background job; I will pick up its result.";
-    const answered = "I pick up its result when it ends.";
     model([
       {
         tools: [
@@ -150,30 +154,27 @@ describe("a task that runs on a computer that runs work", () => {
         ],
       },
       { text: waiting },
-      // Its turn ended with the job running: the one check-back ask (INF-1244).
-      { text: answered },
       { text: "Running the suite again." },
     ]);
     const requests = api.requests.length;
     await at.start("t-job");
     const home = at.home();
-    await expect.poll(() => home.tasks.get("t-job")?.outcome).toBe(answered);
+    await expect.poll(() => home.tasks.get("t-job")?.outcome).toBe(waiting);
     const job = /background job ([0-9a-f]{8})/.exec(said(api.requests[requests + 1]))?.[1];
     expect(job).toBeDefined();
-    expect(said(api.requests[requests + 2])).toContain("Report again with check_back");
 
     await at.restartComputer();
     await expect.poll(() => home.tasks.get("t-job")?.outcome).toBe("Running the suite again.");
     const heard = said(api.requests.at(-1));
     expect(heard).toContain(`background job ${job} did not finish`);
     expect(heard).toContain(JSON.stringify('"sleep 600" was stopped').slice(1, -1));
-    expect(api.requests.length - requests).toBe(4);
+    expect(api.requests.length - requests).toBe(3);
     // Once: nothing is left there to tell again, and its lane is empty.
     expect(existsSync(join(at.folders("t-job").root, "jobs.json"))).toBe(false);
     expect(home.inbox.allFor("t-job")).toEqual([]);
     await at.restartComputer();
     await at.inReach("t-job");
-    expect(api.requests.length - requests).toBe(4);
+    expect(api.requests.length - requests).toBe(3);
   });
 
   // INF-379: a Claude crewmate's background work runs inside its client,

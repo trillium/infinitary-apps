@@ -2721,6 +2721,7 @@
     <string name="feedFirstmateStepFiledWhy">Registrada para seu imediato quando %1$s foi mesclada, como o cartão de mesclagem listava: %2$s</string>
     <string name="feedGuidanceKeepsPlace">Sua mesclagem de \"%1$s\" continua mantida, e a alteração mantém seu lugar. Ela é mesclada assim que o tripulante disser que suas palavras mais recentes deixam o trabalho aprovado como estava.</string>
     <string name="feedHandedToFirstmate">Entregue ao seu imediato, que a faz com as próprias ferramentas</string>
+    <string name="feedHeavyRunWaited">Waited %2$s minutes in the heavy-run line on %1$s</string>
     <string name="feedLineKeptByDirection">Continua aqui na fila de execuções pesadas, como diz sua diretriz: %1$s</string>
     <string name="feedLineKeptOnCard">Continua aqui na fila de execuções pesadas: você o manteve, então mover não é mais oferecido</string>
     <string name="feedMerged">Mesclada</string>

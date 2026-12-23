@@ -166,9 +166,8 @@ export class PutOffs {
    * #346): each until the task moves on its own after its click. A move of
    * its own is a check-back its crewmate reported, a steer that carried no
    * put-off card's choice or reply (the first mate's, the captain's on a
-   * card not put off, a check-back's time coming, a turn that ended with its
-   * job still running), or another lane row that reached the task since
-   * (`moved`). The turns that hear the put-off choices themselves move
+   * card not put off, a check-back's time coming), or another lane row that
+   * reached the task since (`moved`). The turns that hear the put-off choices themselves move
    * nothing, so a crewmate that only answers them leaves the put-offs
    * holding. A put-off that stops holding is still kept: its card comes
    * back at its moment.

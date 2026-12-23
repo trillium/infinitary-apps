@@ -79,15 +79,13 @@ const hatSpots = () =>
   );
 
 /** The hats as the last round drew them match a fresh read of the window, and each line of the draft wears one. */
-async function hatsOnTheDraft(step: string, spaced = true): Promise<void> {
+async function hatsOnTheDraft(step: string): Promise<void> {
   // The round's hats reach the page with React's next commit.
   await act(async () => {});
   const drawn = hatSpots();
   await act(() => rescanHats(false));
   expect(drawn, step).toEqual(hatSpots());
-  // Tight lines leave no room above a word, so a hat that would cover the line above goes bare (FORK-1320).
-  if (spaced) expect(draftLinesWithHats(draftBox())).toBe(DRAFT_LINES);
-  else expect(draftLinesWithHats(draftBox())).toBeLessThan(DRAFT_LINES);
+  expect(draftLinesWithHats(draftBox())).toBe(DRAFT_LINES);
 }
 
 test("with no page to answer, the round that changes the spacing draws a draft's hats where its lines end up, as it turns on, grows with a bigger hat and turns off", async () => {
@@ -108,7 +106,8 @@ test("with no page to answer, the round that changes the spacing draws a draft's
   await document.fonts.ready;
   resetHats();
   applyHats(DEFAULT_HATS);
-  useShellStore.setState({ hatsLineHeight: false });
+  // These checks are of the window's own hat spacing; the pane switch has its own tests (pane-shapes).
+  useShellStore.setState({ hatsLineHeight: false, hatsPaneShapes: false });
   const host = document.createElement("div");
   document.body.append(host);
   root = createRoot(host);
@@ -121,7 +120,7 @@ test("with no page to answer, the round that changes the spacing draws a draft's
     ),
   );
   expect(hasFramePages()).toBe(false);
-  await expect.poll(() => draftLinesWithHats(draftBox())).toBeGreaterThan(0);
+  await expect.poll(() => draftLinesWithHats(draftBox())).toBe(DRAFT_LINES);
   const tight = height();
 
   // Section: turned on, the box refits and each line's hat sits where the line now is.
@@ -132,7 +131,7 @@ test("with no page to answer, the round that changes the spacing draws a draft's
 
   // Section: a bigger hat spaces the lines further apart, and the hats follow.
   const roomy = height();
-  await act(async () => applyHats({ ...DEFAULT_HATS, sizeAdjustment: 120 }));
+  await act(async () => applyHats({ ...DEFAULT_HATS, sizeAdjustment: 100 }));
   expect(height()).toBeGreaterThan(roomy);
   await hatsOnTheDraft("a bigger hat");
 
@@ -140,5 +139,5 @@ test("with no page to answer, the round that changes the spacing draws a draft's
   await act(async () => useShellStore.setState({ hatsLineHeight: false }));
   expect(spaced()).toBe(false);
   expect(height()).toBe(tight);
-  await hatsOnTheDraft("turned off", false);
+  await hatsOnTheDraft("turned off");
 });

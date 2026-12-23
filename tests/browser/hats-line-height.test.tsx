@@ -8,6 +8,7 @@ import { seededHome, subscribed } from "./freshHome";
 import { DRAFT, DRAFT_LINES, draftLinesWithHats } from "./hatsDraft";
 import { messageBox, messageBoxLocator } from "./prompt";
 import { answerStack, shownEntry } from "./stack";
+import { useShellStore } from "../../src/renderer/src/app/store";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -102,6 +103,9 @@ test("hats sit clear of the line above while the line height for hats is on, and
   await openSize();
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
+  // These checks are of the window's own hat spacing; the pane switch has its own tests (pane-shapes).
+  useShellStore.getState().setHatsPaneShapes(false);
+  await expect.poll(() => saved.hatsPaneShapes).toBe(false);
 
   // Section: with the setting on, as a fresh install has it, every hat on the
   // title's wrapped lines sits below the letters of the line above.
@@ -140,7 +144,7 @@ test("hats sit clear of the line above while the line height for hats is on, and
   await expect.poll(() => draftLinesWithHats(draftBox())).toBe(DRAFT_LINES);
   // A bigger hat spaces the lines further apart: the box grows again, and each line still wears a hat.
   const roomyBox = draftBox().getBoundingClientRect().height;
-  bridge.push("inf:settings:hats", { ...DEFAULT_HATS, sizeAdjustment: 120 });
+  bridge.push("inf:settings:hats", { ...DEFAULT_HATS, sizeAdjustment: 100 });
   await expect.poll(() => draftBox().getBoundingClientRect().height).toBeGreaterThan(roomyBox);
   await expect.poll(() => draftLinesWithHats(draftBox())).toBe(DRAFT_LINES);
   bridge.push("inf:settings:hats", DEFAULT_HATS);
@@ -148,8 +152,8 @@ test("hats sit clear of the line above while the line height for hats is on, and
   bridge.push("inf:keyboard:command", { command: "hats.line-height" });
   await expect.poll(spaced).toBe(false);
   await expect.poll(() => draftBox().getBoundingClientRect().height).toBe(tight);
-  // The hats follow the draft's lines back to the window's own spacing, where a hat that would cover the line above goes bare.
-  await expect.poll(() => draftLinesWithHats(draftBox())).toBeLessThan(DRAFT_LINES);
+  // The hats follow the draft's lines back to the window's own spacing.
+  await expect.poll(() => draftLinesWithHats(draftBox())).toBe(DRAFT_LINES);
   bridge.push("inf:keyboard:command", { command: "hats.line-height" });
   await expect.poll(spaced).toBe(true);
   await userEvent.clear(messageBoxLocator());

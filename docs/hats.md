@@ -91,6 +91,7 @@ Hat shapes for panes, in Settings → Keyboard → Cursorless and on by default,
 Like Line height for hats it is part of this Mac's look (`hatsPaneShapes`, the `hats-pane-shapes` row written only while off, `docs/saved-data-compatibility.md`), not of the hats row, so an older build never meets it.
 The pairing is Activity with the fox, Automation with the curve and Inference use (`claude-use`, the captain's own panel) with the bolt, found by the panel's `data-side-panel` id; a word's pane is the nearest element that carries one.
 A hat of a paired pane is allocated only from that pane's own styles, the enabled colours with its one shape (`allowStyle`, a small hook in the vendored `allocateHats`), so a word never wears another pane's shape and the Cursorless grammar's own "blue fox air" keeps naming a fox hat.
+The first mate turns it with the `hats-pane-shapes` line of the action catalog, `{ on }`, and `src/core/core.settingsParity.forkSwitches.test.ts` reads it on and turns it off and on.
 Hat shapes in the settings row still pick the shapes a person's own words may use; with this switch on the pairing wins for every word.
 
 `hats.swap-activity`, `hats.swap-automation` and `hats.swap-inference-use` ("Swap hats with Activity" and so on, in command search) swap the plain hat between the card area and that pane; the other paired panes keep their shape, and running the same command again swaps back.

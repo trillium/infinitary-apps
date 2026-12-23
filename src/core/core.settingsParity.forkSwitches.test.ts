@@ -175,4 +175,21 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(await appearance()).toEqual(was);
     expect(on.lines).toEqual(["Cursorless uses the card cursor on"]);
   });
+
+  // FORK-1374, the captain's "Cursorless hat shapes as pane selectors", reached by typed words.
+  it("reads the hat shapes for panes on, and turns them off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "hats-pane-shapes",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("hats-pane-shapes", { on: false });
+    expect(await appearance()).toEqual({ ...was, hatsPaneShapes: false });
+    expect(off.lines).toEqual(["hat shapes for panes off"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("hats-pane-shapes", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["hat shapes for panes on"]);
+  });
 });

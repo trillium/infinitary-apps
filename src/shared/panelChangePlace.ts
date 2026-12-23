@@ -97,6 +97,7 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "task-key-names": "window",
   "hats-line-height": "window",
   "cursorless-card-cursor": "window",
+  "hats-pane-shapes": "window",
 };
 
 export function panelChangePlace(action: string): PanelChangePlace {

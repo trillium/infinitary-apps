@@ -120,6 +120,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `connection.md`: the connection paired devices use.
 - `view.md`: the app as a view of another Mac.
 - `web-view.md`: the window served to a browser by the first mate's computer.
+- `listen.md`: Infinitary Listen, a second app on the same first mate that shows a card's charts and speaks its points and choices.
 - `helper.md`: running work for another computer with no window, and the one writer of each store under `userData/work/`.
 - `harness-policies.md`: Infinitary as the harness, each control it provides beside Claude Code's and Codex's, what Claude Code and Antigravity still enforce, and the Claude permission mode chosen from a Claude Code policy.
 - `managed-policy.md`: the administrator policy an organization sets on a computer, its sources, the strictest-wins merge and its Settings rows.

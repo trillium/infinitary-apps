@@ -54,6 +54,7 @@ extension PhoneCardPane {
                 .font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
             if ask.takesFile { secretFileChoice(ask) }
         }
+        .onAppear { if side.typed?.pass != ask.pass { side.typed = nil } }
         .onDisappear { secretValues.removeAll() }
     }
 
@@ -79,6 +80,8 @@ extension PhoneCardPane {
 
     func sendSecretFile(_ ask: PhoneSecretAsk, _ url: URL) {
         side.fileNote = nil
+        // Kept before the send: the card can be raised again, and this pane gone, before the answer arrives.
+        side.typed = .init(pass: ask.pass, values: secretValues)
         perform {
             pending = ask.pass
             defer { pending = nil }
@@ -87,7 +90,9 @@ extension PhoneCardPane {
             case .taken(let removed, let fromICloud):
                 if !removed { side.refused = PhoneMessages.secretsAskDropNotRemoved() }
                 else if fromICloud { side.fileNote = PhoneMessages.phoneSecretsAskFileICloud() }
-            case .refused(let words): side.refused = words
+            case .refused(let words):
+                side.typed = nil
+                side.refused = words
             }
         }
     }
@@ -102,6 +107,7 @@ extension PhoneCardPane {
             switch try await ask.keep(values, home: session) {
             case .kept:
                 secretValues.removeAll()
+                side.typed = nil
                 secretFocus = nil
                 host.chosen = true
                 onSent()

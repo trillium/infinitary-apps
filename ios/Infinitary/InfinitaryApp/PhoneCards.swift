@@ -800,6 +800,21 @@ struct PhoneCardSide: Equatable {
     var refused: String?
     /// What became of a chosen file's original, kept here so it outlasts the card raised again with the file's values.
     var fileNote: String?
+    /// What was typed for an ask's other secrets when a file was sent, kept in memory across the card raised again for
+    /// that file. Gone once a pane under the new pass takes it, the file is refused, the values are saved or the card goes.
+    var typed: TypedSecrets?
+
+    struct TypedSecrets: Equatable {
+        /// The pass they were typed under: only a pane under a newer one takes them.
+        let pass: String
+        let values: [String: String]
+
+        /// The values a pane of this ask takes over, none for the fields a file filled.
+        func values(for ask: PhoneSecretAsk?) -> [String: String]? {
+            guard let ask, ask.pass != pass else { return nil }
+            return values.filter { id, _ in ask.fields.contains { $0.id == id && $0.filled == nil } }
+        }
+    }
 }
 
 struct PhoneCardPane: View {
@@ -945,6 +960,7 @@ struct PhoneCardPane: View {
         // INF-3460: a card the row kept loaded beside the shown one arrives with its body already drawn.
         _host = State(initialValue: bodies?.body(card) { Self.bodyHost(card, session, fill) } ?? Self.bodyHost(card, session, fill))
         _side = side
+        _secretValues = State(initialValue: side.wrappedValue.typed?.values(for: PhoneSecretAsk.of(card)) ?? [:])
         // A pane built again while its back shows starts on the back, with no turn.
         let showsBack = side.wrappedValue.turned && Self.hasBack(card, Self.messages(card, session))
         _flipped = State(initialValue: showsBack); _backMounted = State(initialValue: showsBack)

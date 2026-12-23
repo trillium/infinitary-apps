@@ -55,11 +55,8 @@ function scratch() {
   const repo = join(dir, "checkout");
   sh(dir, "init", "--bare", "-b", "main", bare);
   sh(dir, "init", "-b", "main", repo);
-  for (const [key, value] of [
-    ["user.name", "Test"],
-    ["user.email", "test@example.com"],
-  ])
-    sh(repo, "config", key, value);
+  sh(repo, "config", "user.name", "Test");
+  sh(repo, "config", "user.email", "test@example.com");
   writeFileSync(join(repo, "a.txt"), "one\n");
   sh(repo, "add", ".");
   sh(repo, "commit", "-m", "base");

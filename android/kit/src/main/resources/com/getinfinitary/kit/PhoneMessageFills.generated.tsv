@@ -6633,14 +6633,6 @@ settingsKeyboardCursorlessShowOnStart
 settingsKeyboardCursorlessShowOnStartDescription		
 settingsKeyboardCursorlessSize		
 settingsKeyboardCursorlessSizeDescription		
-settingsKeyboardCursorlessStability		
-settingsKeyboardCursorlessStabilityBalanced		
-settingsKeyboardCursorlessStabilityBalancedMeaning		
-settingsKeyboardCursorlessStabilityDescription		
-settingsKeyboardCursorlessStabilityGreedy		
-settingsKeyboardCursorlessStabilityGreedyMeaning		
-settingsKeyboardCursorlessStabilityStable		
-settingsKeyboardCursorlessStabilityStableMeaning		
 settingsKeyboardFree		
 settingsKeyboardHeading		
 settingsKeyboardJobChangesInputSource	key	

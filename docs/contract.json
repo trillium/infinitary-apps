@@ -144647,19 +144647,10 @@
               "type": "string",
               "pattern": "^\\S$"
             }
-          },
-          "hatStability": {
-            "type": "string",
-            "enum": [
-              "greedy",
-              "balanced",
-              "stable"
-            ]
           }
         },
         "required": [
-          "wordSeparators",
-          "hatStability"
+          "wordSeparators"
         ]
       }
     },
@@ -144678,19 +144669,10 @@
                   "type": "string",
                   "pattern": "^\\S$"
                 }
-              },
-              "hatStability": {
-                "type": "string",
-                "enum": [
-                  "greedy",
-                  "balanced",
-                  "stable"
-                ]
               }
             },
             "required": [
-              "wordSeparators",
-              "hatStability"
+              "wordSeparators"
             ]
           }
         ],
@@ -144707,19 +144689,10 @@
               "type": "string",
               "pattern": "^\\S$"
             }
-          },
-          "hatStability": {
-            "type": "string",
-            "enum": [
-              "greedy",
-              "balanced",
-              "stable"
-            ]
           }
         },
         "required": [
-          "wordSeparators",
-          "hatStability"
+          "wordSeparators"
         ]
       }
     },
@@ -202082,19 +202055,10 @@
               "type": "string",
               "pattern": "^\\S$"
             }
-          },
-          "hatStability": {
-            "type": "string",
-            "enum": [
-              "greedy",
-              "balanced",
-              "stable"
-            ]
           }
         },
         "required": [
-          "wordSeparators",
-          "hatStability"
+          "wordSeparators"
         ]
       }
     },

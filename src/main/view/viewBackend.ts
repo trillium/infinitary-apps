@@ -143,7 +143,7 @@ const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
 /** The Cursorless hats row a window reads and saves (`hats-settings.md`). */
 const HATS_SETTINGS = contractChange("hats-settings");
 const CURSORLESS_CHEATSHEET_SWITCH = contractChange("cursorless-cheatsheet-switch");
-/** Cursorless's word separators and hat stability, a row beside the hats row (`cursorless-engine-settings.md`). */
+/** Cursorless's word separators, a row beside the hats row (`cursorless-engine-settings.md`). */
 const CURSORLESS_ENGINE_SETTINGS = contractChange("cursorless-engine-settings");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
@@ -248,7 +248,7 @@ const CHEATSHEET_CHANNELS: ReadonlySet<string> = new Set(
   ["get", "set"].map((verb) => `inf:settings:cursorless-cheatsheet:${verb}`),
 );
 
-// Word separators and hat stability beside the hats row (`cursorless-engine-settings.md`).
+// Word separators beside the hats row (`cursorless-engine-settings.md`).
 const ENGINE_CHANNELS: ReadonlySet<string> = new Set(
   ["get", "set"].map((verb) => `inf:settings:cursorless-engine:${verb}`),
 );

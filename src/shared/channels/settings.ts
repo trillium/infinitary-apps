@@ -387,7 +387,7 @@ export const settingsChannels = {
     request: z.tuple([cheatsheetSettingsSchema]),
     response: cheatsheetSettingsSchema,
   },
-  // Word separators and hat stability (docs/hats.md, "The setting"): a row of its own too.
+  // Word separators (docs/hats.md, "The setting"): a row of its own too.
   "inf:settings:cursorless-engine:get": {
     effect: "read",
     surface: "core",

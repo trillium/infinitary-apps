@@ -3358,7 +3358,7 @@
 "panelChangeCrewSlotsReset" = "크루 모델 초기화";
 "panelChangeCrewSpeed" = "크루의 속도";
 "panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
-"panelChangeCursorlessEngine" = "Cursorless word separators and hat stability";
+"panelChangeCursorlessEngine" = "Cursorless word separators";
 "panelChangeCustomConnectionFile" = "연결 파일";
 "panelChangeDecisionModel" = "판단 모델";
 "panelChangeDecisionUseOff" = "판단 모델의 용도 하나 끄기";
@@ -6391,14 +6391,6 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Cursorless를 켜면 모자가 바로 표시됩니다. 아니면 표시할 때까지 숨겨져 있습니다.";
 "settingsKeyboardCursorlessSize" = "모자 크기";
 "settingsKeyboardCursorlessSizeDescription" = "모자를 보통보다 얼마나 크거나 작게 그리는지 퍼센트로 정합니다.";
-"settingsKeyboardCursorlessStability" = "Hat stability";
-"settingsKeyboardCursorlessStabilityBalanced" = "Balanced";
-"settingsKeyboardCursorlessStabilityBalancedMeaning" = "Hats move only to keep a colored shape, such as a blue fox, off the words near the cursor. Otherwise they stay where they are.";
-"settingsKeyboardCursorlessStabilityDescription" = "How readily hats move as you scroll, type and move the cursor, to keep the best hats near it.";
-"settingsKeyboardCursorlessStabilityGreedy" = "Greedy";
-"settingsKeyboardCursorlessStabilityGreedyMeaning" = "The best hats always go to the words nearest the cursor.";
-"settingsKeyboardCursorlessStabilityStable" = "Stable";
-"settingsKeyboardCursorlessStabilityStableMeaning" = "Hats move only so the words near the cursor have one at all. With no shapes on, this is the same as Balanced.";
 "settingsKeyboardFree" = "다른 명령이 쓰지 않는 키예요.";
 "settingsKeyboardHeading" = "키보드";
 "settingsKeyboardJobChangesInputSource" = "%1$@은(는) 입력 소스를 바꿔요";
@@ -8768,7 +8760,7 @@
 "viewBrowserHttpUpdateThere" = "여기서 http로 사이트를 열려면 %1$@의 Infinitary를 업데이트하세요.";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "이 컴퓨터에서 %1$@의 일등항해사를 다시 조작할 수 있어요.";
-"viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators and hat stability from here.";
+"viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";
 "viewDevicesAddAbilitiesUpdateThere" = "컴퓨터를 추가하면서 할 수 있는 일을 선택하려면 먼저 %1$@의 Infinitary를 업데이트하세요.";
 "viewFromHomeOnly" = "이 항목은 %1$@의 설정에만 있어요. 그곳에서 이 카드로 선택하세요.";
 "viewFromHomeOnlyThere" = "이 항목은 일등항해사의 컴퓨터 설정에만 있어요. 그곳에서 이 카드로 선택하세요.";

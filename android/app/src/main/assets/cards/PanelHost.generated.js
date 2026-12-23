@@ -109957,11 +109957,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function panelChangeCursorlessEngine() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Çûŕšöŕļéšš ŵöŕð šéþáŕáţöŕš áñð ĥáţ šţáƀîļîţý ~~~~~~~~~~~~~~~]`;
+        return `[Çûŕšöŕļéšš ŵöŕð šéþáŕáţöŕš ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Cursorless word separators and hat stability‬`;
+        return `‮Cursorless word separators‬`;
     }
-    return `Cursorless word separators and hat stability`;
+    return `Cursorless word separators`;
   }
   function panelChangeCustomConnectionFile() {
     switch (currentLanguage()) {
@@ -191879,78 +191879,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮How much larger or smaller than normal the hats draw, in percent.‬`;
     }
     return `How much larger or smaller than normal the hats draw, in percent.`;
-  }
-  function settingsKeyboardCursorlessStability() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Ĥáţ šţáƀîļîţý ~~~~~]`;
-      case "ar-XB":
-        return `‮Hat stability‬`;
-    }
-    return `Hat stability`;
-  }
-  function settingsKeyboardCursorlessStabilityBalanced() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Ɓáļáñçéð ~~~]`;
-      case "ar-XB":
-        return `‮Balanced‬`;
-    }
-    return `Balanced`;
-  }
-  function settingsKeyboardCursorlessStabilityBalancedMeaning() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Ĥáţš ɱöṽé öñļý ţö ķééþ á çöļöŕéð šĥáþé, šûçĥ áš á ƀļûé ƒöẋ, öƒƒ ţĥé ŵöŕðš ñéáŕ ţĥé çûŕšöŕ. Öţĥéŕŵîšé ţĥéý šţáý ŵĥéŕé ţĥéý áŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Hats move only to keep a colored shape, such as a blue fox, off the words near the cursor. Otherwise they stay where they are.‬`;
-    }
-    return `Hats move only to keep a colored shape, such as a blue fox, off the words near the cursor. Otherwise they stay where they are.`;
-  }
-  function settingsKeyboardCursorlessStabilityDescription() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Ĥöŵ ŕéáðîļý ĥáţš ɱöṽé áš ýöû šçŕöļļ, ţýþé áñð ɱöṽé ţĥé çûŕšöŕ, ţö ķééþ ţĥé ƀéšţ ĥáţš ñéáŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮How readily hats move as you scroll, type and move the cursor, to keep the best hats near it.‬`;
-    }
-    return `How readily hats move as you scroll, type and move the cursor, to keep the best hats near it.`;
-  }
-  function settingsKeyboardCursorlessStabilityGreedy() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Ĝŕééðý ~~]`;
-      case "ar-XB":
-        return `‮Greedy‬`;
-    }
-    return `Greedy`;
-  }
-  function settingsKeyboardCursorlessStabilityGreedyMeaning() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Ţĥé ƀéšţ ĥáţš áļŵáýš ĝö ţö ţĥé ŵöŕðš ñéáŕéšţ ţĥé çûŕšöŕ. ~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮The best hats always go to the words nearest the cursor.‬`;
-    }
-    return `The best hats always go to the words nearest the cursor.`;
-  }
-  function settingsKeyboardCursorlessStabilityStable() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Šţáƀļé ~~]`;
-      case "ar-XB":
-        return `‮Stable‬`;
-    }
-    return `Stable`;
-  }
-  function settingsKeyboardCursorlessStabilityStableMeaning() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Ĥáţš ɱöṽé öñļý šö ţĥé ŵöŕðš ñéáŕ ţĥé çûŕšöŕ ĥáṽé öñé áţ áļļ. Ŵîţĥ ñö šĥáþéš öñ, ţĥîš îš ţĥé šáɱé áš Ɓáļáñçéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Hats move only so the words near the cursor have one at all. With no shapes on, this is the same as Balanced.‬`;
-    }
-    return `Hats move only so the words near the cursor have one at all. With no shapes on, this is the same as Balanced.`;
   }
   function settingsKeyboardFree() {
     switch (currentLanguage()) {
@@ -276838,11 +276766,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const mac = input2.mac;
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš Çûŕšöŕļéšš ŵöŕð šéþáŕáţöŕš áñð ĥáţ šţáƀîļîţý ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš Çûŕšöŕļéšš ŵöŕð šéþáŕáţöŕš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Update Infinitary on ‬${mac}‮ to read and change its Cursorless word separators and hat stability from here.‬`;
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its Cursorless word separators from here.‬`;
     }
-    return `Update Infinitary on ${mac} to read and change its Cursorless word separators and hat stability from here.`;
+    return `Update Infinitary on ${mac} to read and change its Cursorless word separators from here.`;
   }
   function viewDevicesAddAbilitiesUpdateThere(input2) {
     const mac = input2.mac;
@@ -286645,14 +286573,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardCursorlessShowOnStartDescription,
     settingsKeyboardCursorlessSize,
     settingsKeyboardCursorlessSizeDescription,
-    settingsKeyboardCursorlessStability,
-    settingsKeyboardCursorlessStabilityBalanced,
-    settingsKeyboardCursorlessStabilityBalancedMeaning,
-    settingsKeyboardCursorlessStabilityDescription,
-    settingsKeyboardCursorlessStabilityGreedy,
-    settingsKeyboardCursorlessStabilityGreedyMeaning,
-    settingsKeyboardCursorlessStabilityStable,
-    settingsKeyboardCursorlessStabilityStableMeaning,
     settingsKeyboardFree,
     settingsKeyboardHeading,
     settingsKeyboardJobChangesInputSource,
@@ -294409,14 +294329,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardCursorlessShowOnStartDescription": [],
     "settingsKeyboardCursorlessSize": [],
     "settingsKeyboardCursorlessSizeDescription": [],
-    "settingsKeyboardCursorlessStability": [],
-    "settingsKeyboardCursorlessStabilityBalanced": [],
-    "settingsKeyboardCursorlessStabilityBalancedMeaning": [],
-    "settingsKeyboardCursorlessStabilityDescription": [],
-    "settingsKeyboardCursorlessStabilityGreedy": [],
-    "settingsKeyboardCursorlessStabilityGreedyMeaning": [],
-    "settingsKeyboardCursorlessStabilityStable": [],
-    "settingsKeyboardCursorlessStabilityStableMeaning": [],
     "settingsKeyboardFree": [],
     "settingsKeyboardHeading": [],
     "settingsKeyboardJobChangesInputSource": ["key"],

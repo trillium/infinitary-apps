@@ -3749,7 +3749,7 @@
     <string name="panelChangeCrewSlotsReset">クルーのモデルをリセット</string>
     <string name="panelChangeCrewSpeed">クルーの速度</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
-    <string name="panelChangeCursorlessEngine">Cursorless word separators and hat stability</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators</string>
     <string name="panelChangeCustomConnectionFile">接続ファイル</string>
     <string name="panelChangeDecisionModel">判断モデル</string>
     <string name="panelChangeDecisionUseOff">判断モデルの用途を一つオフにする</string>
@@ -7125,14 +7125,6 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Cursorless をオンにするとすぐ帽子が表示されます。オフの場合は表示するまで隠れたままです。</string>
     <string name="settingsKeyboardCursorlessSize">帽子のサイズ</string>
     <string name="settingsKeyboardCursorlessSizeDescription">帽子を標準より大きく、または小さく描く割合（パーセント）です。</string>
-    <string name="settingsKeyboardCursorlessStability">Hat stability</string>
-    <string name="settingsKeyboardCursorlessStabilityBalanced">Balanced</string>
-    <string name="settingsKeyboardCursorlessStabilityBalancedMeaning">Hats move only to keep a colored shape, such as a blue fox, off the words near the cursor. Otherwise they stay where they are.</string>
-    <string name="settingsKeyboardCursorlessStabilityDescription">How readily hats move as you scroll, type and move the cursor, to keep the best hats near it.</string>
-    <string name="settingsKeyboardCursorlessStabilityGreedy">Greedy</string>
-    <string name="settingsKeyboardCursorlessStabilityGreedyMeaning">The best hats always go to the words nearest the cursor.</string>
-    <string name="settingsKeyboardCursorlessStabilityStable">Stable</string>
-    <string name="settingsKeyboardCursorlessStabilityStableMeaning">Hats move only so the words near the cursor have one at all. With no shapes on, this is the same as Balanced.</string>
     <string name="settingsKeyboardFree">ほかのコマンドでは使われていません。</string>
     <string name="settingsKeyboardHeading">キーボード</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s は入力ソースを切り替えます</string>
@@ -9659,7 +9651,7 @@
     <string name="viewBrowserHttpUpdateThere">ここで http のサイトを開くには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">このコンピューターから %1$s の一等航海士をまた操作できます。</string>
-    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators and hat stability from here.</string>
+    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">コンピューターを追加するときにできることを選ぶには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewFromHomeOnly">これは %1$s の設定にしかありません。そちらでこのカードから選んでください。</string>
     <string name="viewFromHomeOnlyThere">これは一等航海士のコンピューターの設定にしかありません。そちらでこのカードから選んでください。</string>

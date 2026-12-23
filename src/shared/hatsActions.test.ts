@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import { ACTIONS } from "./actions";
 
 /**
- * Intent: word separators and hat stability are settings (the captain's answer on
- * the Cursorless hats card, Dec 17), which the first mate can set when asked as
- * it sets the other Cursorless rows: one of the two alone leaves the other as saved.
+ * Intent: word separators are a setting (the captain's answer on the Cursorless
+ * hats card, Dec 17), which the first mate can set when asked as it sets the
+ * other Cursorless rows.
  */
-describe("the first mate's Cursorless word separators and hat stability line", () => {
+describe("the first mate's Cursorless word separators line", () => {
   const action = ACTIONS["cursorless-engine"];
-  const saved = { wordSeparators: ["_"], hatStability: "balanced" };
+  const saved = { wordSeparators: ["_"] };
 
   it("changes only when asked, through the row's own channels", () => {
     expect(action.tier).toBe("asked");
@@ -16,26 +16,23 @@ describe("the first mate's Cursorless word separators and hat stability line", (
     expect(action.current).toBe("inf:settings:cursorless-engine:get");
   });
 
-  it("sets one of the two and keeps the other as saved", () => {
+  it("sets the separators and names them when done", () => {
     const separators = { wordSeparators: ["_", "-"] };
     expect(action.value.safeParse(separators).success).toBe(true);
     expect(action.toRequest(separators, saved, (path) => path)).toEqual([
-      { wordSeparators: ["_", "-"], hatStability: "balanced" },
+      { wordSeparators: ["_", "-"] },
     ]);
     expect(action.done(separators)).toBe("Cursorless word separators _ -");
-    const stability = { hatStability: "greedy" };
-    expect(action.value.safeParse(stability).success).toBe(true);
-    expect(action.toRequest(stability, saved, (path) => path)).toEqual([
-      { wordSeparators: ["_"], hatStability: "greedy" },
-    ]);
-    expect(action.done(stability)).toBe("hat stability greedy");
+    expect(action.done({ wordSeparators: [] })).toBe("Cursorless word separators none");
     expect(action.readValue(saved)).toEqual(saved);
   });
 
-  it("refuses a value naming neither, a separator longer than one character, and a stability VS Code lacks", () => {
+  it("refuses an empty value, a separator longer than one character or a space, and a hat stability", () => {
     expect(action.value.safeParse({}).success).toBe(false);
     expect(action.value.safeParse({ wordSeparators: ["__"] }).success).toBe(false);
     expect(action.value.safeParse({ wordSeparators: [" "] }).success).toBe(false);
-    expect(action.value.safeParse({ hatStability: "eager" }).success).toBe(false);
+    expect(action.value.safeParse({ wordSeparators: ["_"], hatStability: "greedy" }).success).toBe(
+      false,
+    );
   });
 });

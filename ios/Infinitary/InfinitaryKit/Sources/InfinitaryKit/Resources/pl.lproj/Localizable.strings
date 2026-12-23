@@ -3358,7 +3358,7 @@
 "panelChangeCrewSlotsReset" = "Zresetowanie modeli załogi";
 "panelChangeCrewSpeed" = "Szybkość załogi";
 "panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
-"panelChangeCursorlessEngine" = "Cursorless word separators and hat stability";
+"panelChangeCursorlessEngine" = "Cursorless word separators";
 "panelChangeCustomConnectionFile" = "Plik połączeń";
 "panelChangeDecisionModel" = "Model decyzji";
 "panelChangeDecisionUseOff" = "Wyłączenie jednego zastosowania modelu decyzji";
@@ -6391,14 +6391,6 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "When Cursorless turns on, the hats show at once. Otherwise they stay hidden until you show them.";
 "settingsKeyboardCursorlessSize" = "Hat size";
 "settingsKeyboardCursorlessSizeDescription" = "How much larger or smaller than normal the hats draw, in percent.";
-"settingsKeyboardCursorlessStability" = "Hat stability";
-"settingsKeyboardCursorlessStabilityBalanced" = "Balanced";
-"settingsKeyboardCursorlessStabilityBalancedMeaning" = "Hats move only to keep a colored shape, such as a blue fox, off the words near the cursor. Otherwise they stay where they are.";
-"settingsKeyboardCursorlessStabilityDescription" = "How readily hats move as you scroll, type and move the cursor, to keep the best hats near it.";
-"settingsKeyboardCursorlessStabilityGreedy" = "Greedy";
-"settingsKeyboardCursorlessStabilityGreedyMeaning" = "The best hats always go to the words nearest the cursor.";
-"settingsKeyboardCursorlessStabilityStable" = "Stable";
-"settingsKeyboardCursorlessStabilityStableMeaning" = "Hats move only so the words near the cursor have one at all. With no shapes on, this is the same as Balanced.";
 "settingsKeyboardFree" = "Nie używa go żadne inne polecenie.";
 "settingsKeyboardHeading" = "Klawiatura";
 "settingsKeyboardJobChangesInputSource" = "Skrót %1$@ zmienia źródło wprowadzania";
@@ -8766,7 +8758,7 @@
 "viewBrowserHttpUpdateThere" = "Zaktualizuj Infinitary na komputerze %1$@, zanim otworzysz tutaj stronę przez http.";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "Ten komputer znów może sterować twoim pierwszym oficerem na komputerze %1$@.";
-"viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators and hat stability from here.";
+"viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";
 "viewDevicesAddAbilitiesUpdateThere" = "Zaktualizuj Infinitary na komputerze %1$@, zanim wybierzesz, co komputer może robić, gdy go dodajesz.";
 "viewFromHomeOnly" = "To jest tylko w Ustawieniach na komputerze %1$@. Wybierz to tam, na tej karcie.";
 "viewFromHomeOnlyThere" = "To jest tylko w Ustawieniach na komputerze twojego pierwszego oficera. Wybierz to tam, na tej karcie.";

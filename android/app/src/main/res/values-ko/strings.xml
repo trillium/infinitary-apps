@@ -3749,7 +3749,7 @@
     <string name="panelChangeCrewSlotsReset">크루 모델 초기화</string>
     <string name="panelChangeCrewSpeed">크루의 속도</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
-    <string name="panelChangeCursorlessEngine">Cursorless word separators and hat stability</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators</string>
     <string name="panelChangeCustomConnectionFile">연결 파일</string>
     <string name="panelChangeDecisionModel">판단 모델</string>
     <string name="panelChangeDecisionUseOff">판단 모델의 용도 하나 끄기</string>
@@ -7125,14 +7125,6 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Cursorless를 켜면 모자가 바로 표시됩니다. 아니면 표시할 때까지 숨겨져 있습니다.</string>
     <string name="settingsKeyboardCursorlessSize">모자 크기</string>
     <string name="settingsKeyboardCursorlessSizeDescription">모자를 보통보다 얼마나 크거나 작게 그리는지 퍼센트로 정합니다.</string>
-    <string name="settingsKeyboardCursorlessStability">Hat stability</string>
-    <string name="settingsKeyboardCursorlessStabilityBalanced">Balanced</string>
-    <string name="settingsKeyboardCursorlessStabilityBalancedMeaning">Hats move only to keep a colored shape, such as a blue fox, off the words near the cursor. Otherwise they stay where they are.</string>
-    <string name="settingsKeyboardCursorlessStabilityDescription">How readily hats move as you scroll, type and move the cursor, to keep the best hats near it.</string>
-    <string name="settingsKeyboardCursorlessStabilityGreedy">Greedy</string>
-    <string name="settingsKeyboardCursorlessStabilityGreedyMeaning">The best hats always go to the words nearest the cursor.</string>
-    <string name="settingsKeyboardCursorlessStabilityStable">Stable</string>
-    <string name="settingsKeyboardCursorlessStabilityStableMeaning">Hats move only so the words near the cursor have one at all. With no shapes on, this is the same as Balanced.</string>
     <string name="settingsKeyboardFree">다른 명령이 쓰지 않는 키예요.</string>
     <string name="settingsKeyboardHeading">키보드</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s은(는) 입력 소스를 바꿔요</string>
@@ -9659,7 +9651,7 @@
     <string name="viewBrowserHttpUpdateThere">여기서 http로 사이트를 열려면 %1$s의 Infinitary를 업데이트하세요.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">이 컴퓨터에서 %1$s의 일등항해사를 다시 조작할 수 있어요.</string>
-    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators and hat stability from here.</string>
+    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">컴퓨터를 추가하면서 할 수 있는 일을 선택하려면 먼저 %1$s의 Infinitary를 업데이트하세요.</string>
     <string name="viewFromHomeOnly">이 항목은 %1$s의 설정에만 있어요. 그곳에서 이 카드로 선택하세요.</string>
     <string name="viewFromHomeOnlyThere">이 항목은 일등항해사의 컴퓨터 설정에만 있어요. 그곳에서 이 카드로 선택하세요.</string>

@@ -2,7 +2,7 @@ import { type CursorlessEngineSettings, DEFAULT_CURSORLESS_ENGINE } from "@share
 import { useSyncExternalStore } from "react";
 
 /**
- * Cursorless's word separators and hat stability as the core last pushed them
+ * Cursorless's word separators as the core last pushed them
  * (docs/hats.md, "The setting"). A row not yet read is VS Code's defaults,
  * which the engine reads anyway, so hats draw before the read lands and the
  * overlay places them again once it does.

@@ -1,7 +1,5 @@
 import {
   type CursorlessEngineSettings,
-  HAT_STABILITIES,
-  type HatStabilityName,
   separatorsFrom,
   separatorsText,
 } from "@shared/cursorlessEngine";
@@ -19,8 +17,7 @@ import { Switch } from "../design";
 import { saveCheatsheet, useCheatsheet } from "../hats/cheatsheetState";
 import { saveCursorlessEngine, useCursorlessEngine } from "../hats/cursorlessEngineState";
 import { saveHats, useHats } from "../hats/hatsState";
-import { FIRSTMATE_SELECT_STYLE } from "./GeneralTab";
-import { ROW_GAP, SETTINGS_QUIET_TEXT, SettingRow } from "./settingRows";
+import { ROW_GAP, SettingRow } from "./settingRows";
 
 /**
  * Settings → Keyboard's Cursorless group (docs/hats.md): a switch, on by
@@ -52,21 +49,6 @@ const SHAPE_WORDS: Record<Exclude<HatShape, "default">, () => string> = {
   ex: m.hatsShapeEx,
   crosshairs: m.hatsShapeCrosshairs,
   eye: m.hatsShapeEye,
-};
-
-const STABILITY_WORDS: Record<HatStabilityName, { name: () => string; meaning: () => string }> = {
-  greedy: {
-    name: m.settingsKeyboardCursorlessStabilityGreedy,
-    meaning: m.settingsKeyboardCursorlessStabilityGreedyMeaning,
-  },
-  balanced: {
-    name: m.settingsKeyboardCursorlessStabilityBalanced,
-    meaning: m.settingsKeyboardCursorlessStabilityBalancedMeaning,
-  },
-  stable: {
-    name: m.settingsKeyboardCursorlessStabilityStable,
-    meaning: m.settingsKeyboardCursorlessStabilityStableMeaning,
-  },
 };
 
 function Checks<K extends string>({
@@ -215,51 +197,6 @@ function SeparatorsRow({
             if (event.key === "Enter") commit();
           }}
         />
-      }
-    />
-  );
-}
-
-function StabilityRow({
-  value,
-  disabled,
-  onSave,
-}: {
-  value: HatStabilityName;
-  disabled: boolean;
-  onSave: (hatStability: HatStabilityName) => void;
-}) {
-  const title = m.settingsKeyboardCursorlessStability();
-  return (
-    <SettingRow
-      id="cursorless-stability"
-      title={title}
-      description={m.settingsKeyboardCursorlessStabilityDescription()}
-      detail={
-        <div
-          data-cursorless-stability-meaning=""
-          style={{ fontSize: "var(--text-sm)", color: SETTINGS_QUIET_TEXT }}
-        >
-          {STABILITY_WORDS[value].meaning()}
-        </div>
-      }
-      control={
-        <select
-          aria-label={title}
-          value={value}
-          disabled={disabled}
-          onChange={(event) => {
-            const picked = HAT_STABILITIES.find((name) => name === event.target.value);
-            if (picked && picked !== value) onSave(picked);
-          }}
-          style={FIRSTMATE_SELECT_STYLE}
-        >
-          {HAT_STABILITIES.map((name) => (
-            <option key={name} value={name}>
-              {STABILITY_WORDS[name].name()}
-            </option>
-          ))}
-        </select>
       }
     />
   );
@@ -437,11 +374,6 @@ export function CursorlessRows() {
         disabled={engineOff}
         error={engineError ?? engine.refused}
         onSave={(wordSeparators) => writeEngine({ ...engine.settings, wordSeparators })}
-      />
-      <StabilityRow
-        value={engine.settings.hatStability}
-        disabled={engineOff}
-        onSave={(hatStability) => writeEngine({ ...engine.settings, hatStability })}
       />
     </div>
   );

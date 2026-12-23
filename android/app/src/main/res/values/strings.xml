@@ -3877,7 +3877,7 @@
     <string name="panelChangeCrewSlotsReset">Reset the crew\'s models</string>
     <string name="panelChangeCrewSpeed">The crew\'s speed</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
-    <string name="panelChangeCursorlessEngine">Cursorless word separators and hat stability</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators</string>
     <string name="panelChangeCustomConnectionFile">The connection file</string>
     <string name="panelChangeDecisionModel">The decision model</string>
     <string name="panelChangeDecisionUseOff">Turn off one use of the decision model</string>
@@ -7366,14 +7366,6 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">When Cursorless turns on, the hats show at once. Otherwise they stay hidden until you show them.</string>
     <string name="settingsKeyboardCursorlessSize">Hat size</string>
     <string name="settingsKeyboardCursorlessSizeDescription">How much larger or smaller than normal the hats draw, in percent.</string>
-    <string name="settingsKeyboardCursorlessStability">Hat stability</string>
-    <string name="settingsKeyboardCursorlessStabilityBalanced">Balanced</string>
-    <string name="settingsKeyboardCursorlessStabilityBalancedMeaning">Hats move only to keep a colored shape, such as a blue fox, off the words near the cursor. Otherwise they stay where they are.</string>
-    <string name="settingsKeyboardCursorlessStabilityDescription">How readily hats move as you scroll, type and move the cursor, to keep the best hats near it.</string>
-    <string name="settingsKeyboardCursorlessStabilityGreedy">Greedy</string>
-    <string name="settingsKeyboardCursorlessStabilityGreedyMeaning">The best hats always go to the words nearest the cursor.</string>
-    <string name="settingsKeyboardCursorlessStabilityStable">Stable</string>
-    <string name="settingsKeyboardCursorlessStabilityStableMeaning">Hats move only so the words near the cursor have one at all. With no shapes on, this is the same as Balanced.</string>
     <string name="settingsKeyboardFree">No other command uses it.</string>
     <string name="settingsKeyboardHeading">Keyboard</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s changes the input source</string>
@@ -9953,7 +9945,7 @@
     <string name="viewBrowserHttpUpdateThere">Update Infinitary on %1$s before opening a site over http here.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">This computer can control your first mate on %1$s again.</string>
-    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators and hat stability from here.</string>
+    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Update Infinitary on %1$s before choosing what a computer can do as you add it.</string>
     <string name="viewFromHomeOnly">This is in Settings on %1$s only. Choose it on this card there.</string>
     <string name="viewFromHomeOnlyThere">This is in Settings on your first mate\'s computer only. Choose it on this card there.</string>

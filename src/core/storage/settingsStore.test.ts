@@ -987,46 +987,40 @@ describe("SettingsStore Cheatsheet panel switch", () => {
 });
 
 /**
- * Intent: word separators and hat stability are settings (the captain's answer on
- * the Cursorless hats card, Dec 17), kept in a row of their own so a build that
- * does not know them never resets the strict `hats` row, and VS Code's defaults
- * (`_`, balanced) where nothing readable was saved.
+ * Intent: word separators are a setting (the captain's answer on the Cursorless
+ * hats card, Dec 17), kept in a row of their own so a build that does not know
+ * them never resets the strict `hats` row, and VS Code's default (`_`) where
+ * nothing readable was saved.
  */
-describe("SettingsStore Cursorless word separators and hat stability", () => {
-  const VS_CODE_DEFAULTS = { wordSeparators: ["_"], hatStability: "balanced" };
+describe("SettingsStore Cursorless word separators", () => {
+  const VS_CODE_DEFAULT = { wordSeparators: ["_"] };
 
-  it("reads VS Code's defaults in a home that never saved them, and when the row cannot be read", () => {
+  it("reads VS Code's default in a home that never saved them, and when the row cannot be read", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
-    expect(settings.getCursorlessEngine()).toEqual(VS_CODE_DEFAULTS);
+    expect(settings.getCursorlessEngine()).toEqual(VS_CODE_DEFAULT);
     db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)").run(
       "cursorlessEngine",
-      '{"wordSeparators":["_"],"hatStability":"eager"}',
+      '{"wordSeparators":["__"]}',
     );
-    expect(settings.getCursorlessEngine()).toEqual(VS_CODE_DEFAULTS);
+    expect(settings.getCursorlessEngine()).toEqual(VS_CODE_DEFAULT);
   });
 
   it("keeps its own values when a later build saved a key this one does not know", () => {
     const db = openInMemoryDatabase();
     db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)").run(
       "cursorlessEngine",
-      '{"wordSeparators":["_","-"],"hatStability":"greedy","decorationDebounceDelayMs":80}',
+      '{"wordSeparators":["_","-"],"decorationDebounceDelayMs":80}',
     );
-    expect(new SettingsStore(db).getCursorlessEngine()).toEqual({
-      wordSeparators: ["_", "-"],
-      hatStability: "greedy",
-    });
+    expect(new SettingsStore(db).getCursorlessEngine()).toEqual({ wordSeparators: ["_", "-"] });
   });
 
-  it("saves the separators and stability without changing the hats row", () => {
+  it("saves the separators without changing the hats row", () => {
     const settings = new SettingsStore(openInMemoryDatabase());
     const hats = { ...settings.getHats(), sizeAdjustment: 20 };
     settings.setHats(hats);
-    settings.setCursorlessEngine({ wordSeparators: ["_", "-"], hatStability: "greedy" });
-    expect(settings.getCursorlessEngine()).toEqual({
-      wordSeparators: ["_", "-"],
-      hatStability: "greedy",
-    });
+    settings.setCursorlessEngine({ wordSeparators: ["_", "-"] });
+    expect(settings.getCursorlessEngine()).toEqual({ wordSeparators: ["_", "-"] });
     expect(settings.getHats()).toEqual(hats);
   });
 });

@@ -4005,7 +4005,7 @@
     <string name="panelChangeCrewSlotsReset">Redefinir os modelos da tripulação</string>
     <string name="panelChangeCrewSpeed">A velocidade da tripulação</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
-    <string name="panelChangeCursorlessEngine">Cursorless word separators and hat stability</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators</string>
     <string name="panelChangeCustomConnectionFile">O arquivo de conexões</string>
     <string name="panelChangeDecisionModel">O modelo de decisões</string>
     <string name="panelChangeDecisionUseOff">Desativar um uso do modelo de decisões</string>
@@ -7607,14 +7607,6 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Quando o Cursorless liga, os chapéus aparecem na hora. Senão, ficam ocultos até você mostrá-los.</string>
     <string name="settingsKeyboardCursorlessSize">Tamanho do chapéu</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Quanto maiores ou menores que o normal os chapéus são desenhados, em porcentagem.</string>
-    <string name="settingsKeyboardCursorlessStability">Hat stability</string>
-    <string name="settingsKeyboardCursorlessStabilityBalanced">Balanced</string>
-    <string name="settingsKeyboardCursorlessStabilityBalancedMeaning">Hats move only to keep a colored shape, such as a blue fox, off the words near the cursor. Otherwise they stay where they are.</string>
-    <string name="settingsKeyboardCursorlessStabilityDescription">How readily hats move as you scroll, type and move the cursor, to keep the best hats near it.</string>
-    <string name="settingsKeyboardCursorlessStabilityGreedy">Greedy</string>
-    <string name="settingsKeyboardCursorlessStabilityGreedyMeaning">The best hats always go to the words nearest the cursor.</string>
-    <string name="settingsKeyboardCursorlessStabilityStable">Stable</string>
-    <string name="settingsKeyboardCursorlessStabilityStableMeaning">Hats move only so the words near the cursor have one at all. With no shapes on, this is the same as Balanced.</string>
     <string name="settingsKeyboardFree">Nenhum outro comando a usa.</string>
     <string name="settingsKeyboardHeading">Teclado</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s muda a fonte de entrada</string>
@@ -10247,7 +10239,7 @@
     <string name="viewBrowserHttpUpdateThere">Atualize o Infinitary em %1$s antes de abrir um site por http aqui.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">Este computador pode controlar seu imediato em %1$s de novo.</string>
-    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators and hat stability from here.</string>
+    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Atualize o Infinitary em %1$s antes de escolher o que um computador pode fazer ao adicioná-lo.</string>
     <string name="viewFromHomeOnly">Isso só está nos Ajustes de %1$s. Escolha lá, neste cartão.</string>
     <string name="viewFromHomeOnlyThere">Isso só está nos Ajustes do computador do seu imediato. Escolha lá, neste cartão.</string>

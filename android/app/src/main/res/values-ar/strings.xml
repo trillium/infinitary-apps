@@ -4389,7 +4389,7 @@
     <string name="panelChangeCrewSlotsReset">إعادة ضبط نماذج الطاقم</string>
     <string name="panelChangeCrewSpeed">سرعة الطاقم</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
-    <string name="panelChangeCursorlessEngine">Cursorless word separators and hat stability</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators</string>
     <string name="panelChangeCustomConnectionFile">ملف الاتصالات</string>
     <string name="panelChangeDecisionModel">نموذج القرارات</string>
     <string name="panelChangeDecisionUseOff">إيقاف أحد استخدامات نموذج القرارات</string>
@@ -8330,14 +8330,6 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">عند تشغيل Cursorless تظهر القبعات فورًا. وإلا تبقى مخفية حتى تظهرها.</string>
     <string name="settingsKeyboardCursorlessSize">حجم القبعة</string>
     <string name="settingsKeyboardCursorlessSizeDescription">مقدار تكبير القبعات أو تصغيرها عن المعتاد، بالنسبة المئوية.</string>
-    <string name="settingsKeyboardCursorlessStability">Hat stability</string>
-    <string name="settingsKeyboardCursorlessStabilityBalanced">Balanced</string>
-    <string name="settingsKeyboardCursorlessStabilityBalancedMeaning">Hats move only to keep a colored shape, such as a blue fox, off the words near the cursor. Otherwise they stay where they are.</string>
-    <string name="settingsKeyboardCursorlessStabilityDescription">How readily hats move as you scroll, type and move the cursor, to keep the best hats near it.</string>
-    <string name="settingsKeyboardCursorlessStabilityGreedy">Greedy</string>
-    <string name="settingsKeyboardCursorlessStabilityGreedyMeaning">The best hats always go to the words nearest the cursor.</string>
-    <string name="settingsKeyboardCursorlessStabilityStable">Stable</string>
-    <string name="settingsKeyboardCursorlessStabilityStableMeaning">Hats move only so the words near the cursor have one at all. With no shapes on, this is the same as Balanced.</string>
     <string name="settingsKeyboardFree">لا يستخدمه أي أمر آخر.</string>
     <string name="settingsKeyboardHeading">لوحة المفاتيح</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s يغيّر مصدر الإدخال</string>
@@ -11129,7 +11121,7 @@
     <string name="viewBrowserHttpUpdateThere">حدّث Infinitary على %1$s قبل فتح موقع عبر http هنا.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">يمكن لهذا الحاسوب التحكم في نائب القبطان على %1$s مجددًا.</string>
-    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators and hat stability from here.</string>
+    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">حدّث Infinitary على %1$s قبل اختيار ما يمكن للحاسوب فعله عند إضافته.</string>
     <string name="viewFromHomeOnly">هذا موجود في الإعدادات على %1$s فقط. اختره من هذه البطاقة هناك.</string>
     <string name="viewFromHomeOnlyThere">هذا موجود في الإعدادات على حاسوب نائب القبطان فقط. اختره من هذه البطاقة هناك.</string>

@@ -1,10 +1,9 @@
 import { z } from "zod";
 
 /**
- * Settings → Keyboard → Cursorless's word separators and hat stability
- * (docs/hats.md, "The setting"): VS Code's `cursorless.wordSeparators` and
- * `cursorless.experimental.hatStability` (cursorless-dev/cursorless at
- * 3c77c47, `packages/app-vscode/package.json`), which the window's copy of
+ * Settings → Keyboard → Cursorless's word separators (docs/hats.md, "The
+ * setting"): VS Code's `cursorless.wordSeparators` (cursorless-dev/cursorless
+ * at 3c77c47, `packages/app-vscode/package.json`), which the window's copy of
  * the engine reads as its own configuration.
  *
  * Its own saved row, `settings.cursorlessEngine`, and never keys of the strict
@@ -14,10 +13,6 @@ import { z } from "zod";
  * instead of turning the row back to its defaults.
  */
 
-/** Cursorless's three stabilities, in its own order: how readily a hat moves to a word nearer the cursor. */
-export const HAT_STABILITIES = ["greedy", "balanced", "stable"] as const;
-export type HatStabilityName = (typeof HAT_STABILITIES)[number];
-
 /**
  * A separator is one character that is not a space, as VS Code's setting
  * describes them; the row's text is read a character at a time.
@@ -26,14 +21,12 @@ const separator = z.string().regex(/^\S$/u);
 
 export const cursorlessEngineSchema = z.object({
   wordSeparators: z.array(separator),
-  hatStability: z.enum(HAT_STABILITIES),
 });
 export type CursorlessEngineSettings = z.infer<typeof cursorlessEngineSchema>;
 
-/** VS Code's defaults, kept as they are: `_` keeps `hello_world` one identifier under one hat, and balanced stability. */
+/** VS Code's default, kept as it is: `_` keeps `hello_world` one identifier under one hat. */
 export const DEFAULT_CURSORLESS_ENGINE: CursorlessEngineSettings = {
   wordSeparators: ["_"],
-  hatStability: "balanced",
 };
 
 /** The Word separators row's text: each separator, with a space between them. */

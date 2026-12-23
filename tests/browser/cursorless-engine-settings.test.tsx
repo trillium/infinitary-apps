@@ -7,10 +7,10 @@ import { freshHome, subscribed } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
- * Intent: word separators and hat stability are settings, so hats can match
- * VS Code (the captain's answer on the Cursorless hats card, Dec 17). The rows
- * start at VS Code's defaults (`_`, balanced), save what is typed or picked, and
- * a separator saved there joins a hyphenated word in the message box under one hat.
+ * Intent: word separators are a setting, so hats can match VS Code (the
+ * captain's answer on the Cursorless hats card, Dec 17). The row starts at VS
+ * Code's default (`_`), saves what is typed, and a separator saved there joins
+ * a hyphenated word in the message box under one hat.
  * A spoken command splits words by the saved separators too, even while hats are
  * hidden, as in VS Code (docs/hats.md, "The setting").
  */
@@ -46,7 +46,7 @@ const takeToken = {
   },
 };
 
-test("the separators and stability rows save VS Code's settings, a saved - joins a hyphenated word under one hat, and a command spoken while hats are hidden splits words as saved", async () => {
+test("the separators row saves VS Code's setting, a saved - joins a hyphenated word under one hat, and a command spoken while hats are hidden splits words as saved", async () => {
   const bridge = fakeBridge(subscribed(freshHome()));
   bridge.answer("inf:settings:cursorless-engine:set", (row) => row);
   await openSize();
@@ -67,32 +67,14 @@ test("the separators and stability rows save VS Code's settings, a saved - joins
     name: m.settingsKeyboardCursorlessSeparators(),
     exact: true,
   });
-  const stability = page.getByRole("combobox", {
-    name: m.settingsKeyboardCursorlessStability(),
-    exact: true,
-  });
   await expect.element(separators).toHaveValue("_");
-  await expect.element(stability).toHaveValue("balanced");
-  await expect
-    .element(
-      page.getByText(m.settingsKeyboardCursorlessStabilityBalancedMeaning(), { exact: true }),
-    )
-    .toBeVisible();
 
   await userEvent.fill(separators, "_-");
   await userEvent.keyboard("{Enter}");
   await expect
     .poll(() => bridge.requests("inf:settings:cursorless-engine:set"))
-    .toEqual([[{ wordSeparators: ["_", "-"], hatStability: "balanced" }]]);
+    .toEqual([[{ wordSeparators: ["_", "-"] }]]);
   await expect.element(separators).toHaveValue("_ -");
-
-  await userEvent.selectOptions(stability, "greedy");
-  await expect
-    .poll(() => bridge.requests("inf:settings:cursorless-engine:set").at(-1))
-    .toEqual([{ wordSeparators: ["_", "-"], hatStability: "greedy" }]);
-  await expect
-    .element(page.getByText(m.settingsKeyboardCursorlessStabilityGreedyMeaning(), { exact: true }))
-    .toBeVisible();
 
   await userEvent.keyboard("{Escape}");
   await expect.element(page.getByRole("button", { name: "Settings", exact: true })).toBeVisible();
@@ -107,7 +89,7 @@ test("the separators and stability rows save VS Code's settings, a saved - joins
   await userEvent.keyboard("{Enter}");
   await expect
     .poll(() => bridge.requests("inf:settings:cursorless-engine:set").at(-1))
-    .toEqual([{ wordSeparators: ["_"], hatStability: "greedy" }]);
+    .toEqual([{ wordSeparators: ["_"] }]);
   await userEvent.keyboard("{Escape}");
   await expect.poll(messageBox).not.toBeNull();
   const box = messageBox() as HTMLTextAreaElement;

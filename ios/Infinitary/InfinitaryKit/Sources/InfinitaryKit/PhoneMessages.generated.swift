@@ -6639,14 +6639,6 @@ public enum PhoneMessages {
     public static func `settingsKeyboardCursorlessShowOnStartDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessShowOnStartDescription", []) }
     public static func `settingsKeyboardCursorlessSize`() -> String { PhoneWords.format("settingsKeyboardCursorlessSize", []) }
     public static func `settingsKeyboardCursorlessSizeDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessSizeDescription", []) }
-    public static func `settingsKeyboardCursorlessStability`() -> String { PhoneWords.format("settingsKeyboardCursorlessStability", []) }
-    public static func `settingsKeyboardCursorlessStabilityBalanced`() -> String { PhoneWords.format("settingsKeyboardCursorlessStabilityBalanced", []) }
-    public static func `settingsKeyboardCursorlessStabilityBalancedMeaning`() -> String { PhoneWords.format("settingsKeyboardCursorlessStabilityBalancedMeaning", []) }
-    public static func `settingsKeyboardCursorlessStabilityDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessStabilityDescription", []) }
-    public static func `settingsKeyboardCursorlessStabilityGreedy`() -> String { PhoneWords.format("settingsKeyboardCursorlessStabilityGreedy", []) }
-    public static func `settingsKeyboardCursorlessStabilityGreedyMeaning`() -> String { PhoneWords.format("settingsKeyboardCursorlessStabilityGreedyMeaning", []) }
-    public static func `settingsKeyboardCursorlessStabilityStable`() -> String { PhoneWords.format("settingsKeyboardCursorlessStabilityStable", []) }
-    public static func `settingsKeyboardCursorlessStabilityStableMeaning`() -> String { PhoneWords.format("settingsKeyboardCursorlessStabilityStableMeaning", []) }
     public static func `settingsKeyboardFree`() -> String { PhoneWords.format("settingsKeyboardFree", []) }
     public static func `settingsKeyboardHeading`() -> String { PhoneWords.format("settingsKeyboardHeading", []) }
     public static func `settingsKeyboardJobChangesInputSource`(`key`: String) -> String { PhoneWords.format("settingsKeyboardJobChangesInputSource", [`key`]) }
@@ -15843,14 +15835,6 @@ extension PhoneWords {
         "settingsKeyboardCursorlessShowOnStartDescription": [],
         "settingsKeyboardCursorlessSize": [],
         "settingsKeyboardCursorlessSizeDescription": [],
-        "settingsKeyboardCursorlessStability": [],
-        "settingsKeyboardCursorlessStabilityBalanced": [],
-        "settingsKeyboardCursorlessStabilityBalancedMeaning": [],
-        "settingsKeyboardCursorlessStabilityDescription": [],
-        "settingsKeyboardCursorlessStabilityGreedy": [],
-        "settingsKeyboardCursorlessStabilityGreedyMeaning": [],
-        "settingsKeyboardCursorlessStabilityStable": [],
-        "settingsKeyboardCursorlessStabilityStableMeaning": [],
         "settingsKeyboardFree": [],
         "settingsKeyboardHeading": [],
         "settingsKeyboardJobChangesInputSource": ["key"],

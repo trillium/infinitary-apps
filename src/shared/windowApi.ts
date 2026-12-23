@@ -1145,7 +1145,7 @@ export type FirstmateApi = {
     onCursorlessCheatsheet: (listener: (setting: CheatsheetSettings) => void) => () => void;
     getCursorlessCheatsheet: () => Promise<CheatsheetSettings>;
     setCursorlessCheatsheet: (setting: CheatsheetSettings) => Promise<CheatsheetSettings>;
-    /** Word separators and hat stability of the same group, pushed whole after every write (docs/hats.md, "The setting"). */
+    /** Word separators of the same group, pushed whole after every write (docs/hats.md, "The setting"). */
     onCursorlessEngine: (listener: (setting: CursorlessEngineSettings) => void) => () => void;
     getCursorlessEngine: () => Promise<CursorlessEngineSettings>;
     setCursorlessEngine: (setting: CursorlessEngineSettings) => Promise<CursorlessEngineSettings>;

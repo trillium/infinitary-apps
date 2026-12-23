@@ -11,7 +11,6 @@ import { cardBody } from "./frames";
 import { leaveSettings } from "./handoverCards";
 import { resizeWindow } from "./layout";
 import { claudeFolderIdentitiesHome, writeMockClaudeClient } from "./mockClaudeClient";
-import { promptInput } from "./prompt";
 import { seedQuotaFixture } from "./quotaFixtures";
 import { activityFrame, dockRegion, expandDock, nowFrame, openGroup } from "./rails";
 import { settingRow } from "./settings";
@@ -24,8 +23,9 @@ import { commandSearch, pressWindowKey } from "./windowKeys";
  * A home holds two Claude accounts and a Codex account named by stand-in
  * handles and addresses; with anon mode on, Settings, a card's title, body
  * and thread, the Activity and Tasks docks draw them as Account N and
- * `•••@•••`, the message box keeps what is typed, and command search turns
- * it off and on again without a reload.
+ * `•••@•••`, and command search turns it off and on again without a reload.
+ * What a person types is kept as written by the window's masker itself
+ * (tests/browser/anon-mode.test.ts), which never reads a field's value.
  */
 
 const HOUR = 3600_000;
@@ -205,7 +205,7 @@ async function runCommand(app: ElectronApplication, page: Page): Promise<void> {
   await expect(search.dialog).toHaveCount(0);
 }
 
-test("anon mode draws seeded account names and addresses as stand-ins everywhere, keeps typing, and turns off and on", async () => {
+test("anon mode draws seeded account names and addresses as stand-ins everywhere, and turns off and on", async () => {
   test.setTimeout(180_000);
   const { userDataDir, quotaDir } = seedHome();
   const launched = await launchSignedInClaude(CLAUDE_ONE, {
@@ -259,13 +259,6 @@ test("anon mode draws seeded account names and addresses as stand-ins everywhere
       await expect(tasks()).toContainText(taskTitle(place(2)));
       await expect.poll(() => drawn(tasks())).not.toMatch(SEEDED);
       await expect.poll(() => drawn(dockRegion(page, "now"))).not.toMatch(SEEDED);
-    });
-
-    await test.step("the message box keeps an address as typed", async () => {
-      const typed = `Ask ${ONE} about ${CODEX_LOGIN}`;
-      await promptInput(page).fill(typed);
-      await expect(promptInput(page)).toHaveValue(typed);
-      await promptInput(page).fill("");
     });
 
     await test.step("command search turns anon mode off, and every view draws the names as written", async () => {

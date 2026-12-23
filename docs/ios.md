@@ -1374,6 +1374,8 @@ Every five minutes the job brings its own checkout to main, which also updates t
 | The build fails | Tries the same code again hourly, three times in all, then waits for the next merge that changes one of those |
 
 A build counts as installed only when the phone's own list of apps shows its build number, which is the local date and time the build started (`20261222.1920`).
+The name under its icon is that date and time without the year (`12/22 19:20`), so the Home Screen says when the build on the phone was made.
+It replaces "Infinitary α" everywhere iOS names the app, the App Shortcuts' phrases for Siri included, and changes only with an install.
 An install closes the alpha if it is open.
 The job builds the alpha without the place it shares with the stable build ("One shared place for the stable and the alpha"): that needs an App Group in the provisioning profile, which takes an Apple account signed in to Xcode or an App Store Connect key, and that Mac has neither, so this alpha keeps a key and computers of its own.
 It also links the app with a 4 MB main-thread stack: the Release app runs out of the default 1 MB while it draws its first screen on a real iPhone, and closes.

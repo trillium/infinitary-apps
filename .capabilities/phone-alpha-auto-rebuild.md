@@ -7,7 +7,7 @@
 
 ## What
 
-`scripts/phone-alpha.ts` runs as a launchd job in the login session of a Mac the owner's iPhone is paired with. Every five minutes it brings its own checkout to the fork's main and, when a merge changed the phone app, builds the alpha (phone-alpha-variant.md), signs it with that Mac's Apple development identity and installs it over the alpha on the phone. Merges share a build, at most one an hour; one build runs at a time; a phone out of reach gets its build when it answers; the newest three builds are kept for going back. `docs/ios.md` ("The alpha rebuilds itself after a merge") holds the rules and the commands that start, stop and ask it.
+`scripts/phone-alpha.ts` runs as a launchd job in the login session of a Mac the owner's iPhone is paired with. Every five minutes it brings its own checkout to the fork's main and, when a merge changed the phone app, builds the alpha (phone-alpha-variant.md), signs it with that Mac's Apple development identity and installs it over the alpha on the phone. Merges share a build, at most one an hour; one build runs at a time; a phone out of reach gets its build when it answers; the newest three builds are kept for going back; the name under the alpha's icon carries the build's month, day, hour and minute. `docs/ios.md` ("The alpha rebuilds itself after a merge") holds the rules and the commands that start, stop and ask it.
 
 ## Why
 

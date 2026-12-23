@@ -210,7 +210,10 @@ class Rebuild {
     const library = this.libtailscale(log);
     const derived = join(this.root, "derived");
     const overlay = join(this.root, "PhoneAlpha.xcconfig");
-    writeFileSync(overlay, `#include "${join(this.source, "ios/Infinitary/Alpha.xcconfig")}"\n${ALONE}`);
+    // The name under the icon says when the build was made ("12/22 20:06"). The Home Screen cuts a longer name short,
+    // so it leaves out the app's own name, and the alpha's icon tells it from the other builds.
+    const name = `INF_DISPLAY_NAME = ${build.replace(/^\d{4}(..)(..)\.(..)(..)$/, "$1/$2 $3:$4")}\n`;
+    writeFileSync(overlay, `#include "${join(this.source, "ios/Infinitary/Alpha.xcconfig")}"\n${ALONE}${name}`);
     run("xcodebuild", [
       "build", "-project", "ios/Infinitary/Infinitary.xcodeproj", "-scheme", "Infinitary", "-configuration", "Release",
       // Not the phone's own id: Xcode then leaves out Swift libraries that phone's iOS holds, which the bundle check refuses.

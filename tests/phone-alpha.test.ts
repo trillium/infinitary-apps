@@ -16,7 +16,8 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // Intent (the fork owner's ask, Dec 2026: rebuild and reinstall the iPhone alpha by itself after merges): a merge that
 // changes the phone app is built from main and put on the phone; merges share a build, at most one an hour; nothing
-// app-facing builds nothing; only one build runs at a time; a phone out of reach gets its build later.
+// app-facing builds nothing; only one build runs at a time; a phone out of reach gets its build later. Their second
+// ask, the same month: the name under the icon says the month, day, hour and minute of the build.
 // It runs here on a real scratch repository, with stand-ins for Xcode and for a phone that keeps what it is given.
 
 vi.setConfig({ testTimeout: 60_000 });
@@ -25,11 +26,12 @@ const script = resolve("scripts/phone-alpha.ts");
 const MINUTE = 60_000;
 const LIBTAILSCALE = "scripts/build-phone-tailscale.sh";
 
-/** xcodebuild notes the commit it built and makes an app that carries the build number it was asked for. */
+/** xcodebuild notes the commit it built and makes an app that carries the build number and the name it was asked for. */
 const XCODEBUILD = `
 while [ $# -gt 0 ]; do
   case "$1" in
     -derivedDataPath) derived=$2; shift;;
+    -xcconfig) name=$(sed -n 's/^INF_DISPLAY_NAME = //p' "$2"); shift;;
     CURRENT_PROJECT_VERSION=*) build=\${1#*=};;
   esac
   shift
@@ -39,7 +41,7 @@ while [ -e "$WORLD/slow" ]; do sleep 0.05; done
 [ -e "$WORLD/broken" ] && { echo "Chat.swift:12:3: error: cannot find 'x' in scope"; exit 65; }
 app="$derived/Build/Products/Release-iphoneos/Infinitary.app"
 mkdir -p "$app"
-printf 'CFBundleIdentifier com.trillium.infinitary\\nCFBundleVersion %s\\n' "$build" > "$app/Info.plist"`;
+printf 'CFBundleIdentifier com.trillium.infinitary\\nCFBundleVersion %s\\nCFBundleDisplayName %s\\n' "$build" "$name" > "$app/Info.plist"`;
 
 /** devicectl on a paired phone: it answers in the shapes devicectl wrote for a real one, or fails while it is away. */
 const XCRUN = `
@@ -48,7 +50,9 @@ what="$3 $4"
 for last; do :; done
 case "$what" in
   "info lockState") echo '{"result":{"passcodeRequired":false,"unlockedSinceBoot":true}}' > "$last";;
-  "install app") [ -e "$WORLD/refuses" ] || sed -n 's/^CFBundleVersion //p' "$last/Info.plist" > "$WORLD/phone";;
+  "install app") [ -e "$WORLD/refuses" ] || {
+    sed -n 's/^CFBundleVersion //p' "$last/Info.plist" > "$WORLD/phone"
+    sed -n 's/^CFBundleDisplayName //p' "$last/Info.plist" > "$WORLD/name"; };;
   "info apps") echo '{"result":{"apps":[{"bundleIdentifier":"com.trillium.infinitary","bundleVersion":"'"$(cat "$WORLD/phone")"'"}]}}' > "$last";;
 esac`;
 
@@ -117,6 +121,8 @@ function world() {
     built: () => lines("built"),
     /** The build number on the phone. */
     phone: () => lines("phone")[0],
+    /** The name under the icon on the phone. */
+    name: () => lines("name")[0],
     kept: () => readdirSync(at("job/builds")).sort(),
     set: (name: "away" | "broken" | "slow" | "refuses", on: boolean) =>
       on ? writeFileSync(at(name), "") : rmSync(at(name)),
@@ -146,6 +152,13 @@ describe("the alpha's rebuild after a merge", () => {
     anHourPasses();
     expect(run("tick").status).toBe(0);
     expect(built()).toHaveLength(1);
+  });
+
+  it("names the app on the phone after the month, day, hour and minute of its build", () => {
+    const { run, phone, name } = world();
+    run("tick");
+    const [, month, day, hour, minute] = /^\d{4}(\d\d)(\d\d)\.(\d\d)(\d\d)$/.exec(phone()!)!;
+    expect(name()).toBe(`${month}/${day} ${hour}:${minute}`);
   });
 
   it("gives the merges of one hour a single build, from the newest", () => {

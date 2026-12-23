@@ -13,8 +13,8 @@ Each is read from the record, with the time it happened, never from a card's wor
 
 - Its task closed (`closedAt`).
 - Its author showed a newer card on the same task after the card's last revision.
-- The captain chose one of another card's own buttons on the same task after that revision; a dismissal or a note's Got it is not a choice, and the line names the task's key.
-- The captain chose a button on another card of the same task or project, or wrote a message about the same task or project, after that revision, as the message is attached to its task when the pass runs.
+- The captain chose one of another card's own buttons on the same task or project after that revision; a dismissal or a note's Got it is not a choice, and the line names the chosen card's task.
+- The captain wrote a message about the same task or project after that revision, as the message is attached to its task when the pass runs.
 - A task the card names closed or started after that revision.
   The same reader that links a task's key in a card names it, by short key or by the project's name.
 - 24 hours passed since that revision.

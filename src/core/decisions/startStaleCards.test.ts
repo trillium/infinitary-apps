@@ -1,6 +1,6 @@
 import type { Card } from "@shared/cards";
 import type { DecisionAnswer } from "@shared/decisions";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { setup } from "../../../tests/helpers/cardServiceHarness";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import type { Ticker } from "../orchestrator/ticker";
@@ -69,10 +69,12 @@ function home(options: { allowed?: boolean } = {}) {
   const tick = (ms: number) => {
     clock += ms;
   };
-  return { ...f, cards, id, asked, woken, started, listAsks, say, tick };
+  return { ...f, cards, id, asked, woken, started, listAsks, say, tick, clockNow: () => clock };
 }
 
 describe("the check at home", () => {
+  afterEach(() => vi.restoreAllMocks());
+
   it("counts the captain's message against the task it is attached to when the pass runs", async () => {
     const h = home();
     h.say("ask-1", "dotfiles-204");
@@ -143,6 +145,8 @@ describe("the check at home", () => {
 
   it("shows a pick to an older card in the same pass as a newer card it came before", async () => {
     const h = home();
+    // The store stamps a pick with Date.now(), so it follows the harness clock to land between the two cards' revisions.
+    vi.spyOn(Date, "now").mockImplementation(() => h.clockNow());
     h.tick(60_000);
     const other = h.cards.emitCrewmateCard(
       "dotfiles-300",
@@ -156,7 +160,9 @@ describe("the check at home", () => {
     h.cards.emitCrewmateCard("dotfiles-400", { ...DECISION, title: "Newer card" }, "m");
     h.cards.closeOut({ kind: "crewmate", taskId: "dotfiles-400" }, "idle");
     await h.started.check.run();
-    expect(h.asked.map((facts) => facts.card_title)).toContain(DECISION.title);
+    const byTitle = new Map(h.asked.map((facts) => [facts.card_title, String(facts.facts_that_moved)]));
+    expect(byTitle.get(DECISION.title)).toContain("the captain chose a button on another card");
+    expect(byTitle.get("Newer card") ?? "").not.toContain("the captain chose a button");
   });
 
   it("asks nothing after a restart over the same record, since the asks are kept in it", async () => {

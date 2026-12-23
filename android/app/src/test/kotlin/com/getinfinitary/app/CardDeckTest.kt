@@ -291,10 +291,10 @@ class CardDeckTest : PhoneScreenFixture() {
         val session = inReach(computer, cards = JsonArray(listOf(StandInComputer.home.list.first { it["id"].text == "c-chart" }, note)), appearance = swipeOn())
         compose.onNodeWithTag("card-deck").assertExists()
         ask(computer, "ask-20", "cards.next")
-        assertEquals("ran", answerTo(computer, "ask-20")["message"].text)
+        assertRan(computer, "ask-20")
         ask(computer, "ask-21", "cards.done")
-        until { computer.invokes.any { it["channel"].text == PhoneCardRequest.`noteDone`.raw && it["args"].list[0].text == "c-note" } }
-        assertEquals("ran", answerTo(computer, "ask-21")["message"].text)
-        until { session.cards.value.none { it.id == "c-note" } }
+        untilNamed("the note's Done to reach the computer") { computer.invokes.any { it["channel"].text == PhoneCardRequest.`noteDone`.raw && it["args"].list[0].text == "c-note" } }
+        assertRan(computer, "ask-21")
+        untilNamed("the note to leave the deck") { session.cards.value.none { it.id == "c-note" } }
     }
 }

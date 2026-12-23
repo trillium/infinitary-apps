@@ -3,6 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { copyText } from "../clipboard";
 import { editMessageBox } from "../design/core/ComposerField";
 import { controllerOf, giveFocusBack } from "../plugins/frames/frameFocus";
+import { markCardWords } from "./cardTake";
 import { pressControlAround } from "./doorPress";
 import { actOnCardLine } from "./frameActs";
 import type { PlacedHat } from "./hatAllocator";
@@ -50,18 +51,24 @@ const FRAME_REFUSALS = {
 } as const;
 
 /** Acts on a word in a card's page, which edits and selects it itself; the window only names the word (`actOnCardLine`). */
-function actInFrame(
+async function actInFrame(
   act: "take" | "follow" | "edit",
   hat: PlacedHat,
   to: number,
   text?: string,
+  visual = false,
 ): Promise<string | null> {
-  return actOnCardLine(hat.line, {
-    act,
-    from: hat.from,
-    to,
-    ...(text === undefined ? {} : { text }),
-  }).then((result) => (result === "done" ? null : FRAME_REFUSALS[result]()));
+  // `visual` is a hat-mode take or point: on a card body's words it starts visual mode when Cursorless uses the card cursor (cardTake.ts), where a copy keeps the page selection.
+  const marked = visual ? await markCardWords("visual", hat.line, hat.from, hat.line, to) : null;
+  const result =
+    marked ??
+    (await actOnCardLine(hat.line, {
+      act,
+      from: hat.from,
+      to,
+      ...(text === undefined ? {} : { text }),
+    }));
+  return result === "done" ? null : FRAME_REFUSALS[result]();
 }
 
 /** Writes a word into the text box of the card or panel the person was typing in when hat mode began. */
@@ -156,7 +163,7 @@ function runInFrame(action: HatAction, hat: PlacedHat, returnTo: Field | null): 
   switch (action) {
     case "take":
     case "point":
-      return { done: true, later: actInFrame("take", hat, hat.to) };
+      return { done: true, later: actInFrame("take", hat, hat.to, undefined, true) };
     case "copy":
       return {
         done: true,

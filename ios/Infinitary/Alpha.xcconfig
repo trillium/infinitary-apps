@@ -1,9 +1,14 @@
 // The fork's alpha variant, chosen at build time with `-xcconfig ios/Infinitary/Alpha.xcconfig` (docs/ios.md, "The fork's alpha variant").
 // It installs beside the App Store app: other ids, another URL scheme and the fork owner's own team. Every setting
 // here replaces a default the project sets for the App Store app, which a build without this file keeps.
+#include "UpstreamRelease.xcconfig"
 INF_BASE_ID = com.trillium.infinitary
 INF_TEAM = 85PWBA3B59
-INF_DISPLAY_NAME = Infinitary α
+// The upstream release the fork carries is this build's version and ends its Home Screen name, so each rebuild names
+// itself with no edit (docs/ios.md, "The release a fork phone build names"). The name leaves out "Infinitary" because
+// a Home Screen label that long is cut short.
+MARKETING_VERSION = $(INF_UPSTREAM_RELEASE)
+INF_DISPLAY_NAME = α $(INF_UPSTREAM_RELEASE)
 INF_ICON = AppIcon-Alpha
 // The App Store app keeps infinitary:// for its own widget and notification links.
 INF_LINK_SCHEME = infinitary-alpha

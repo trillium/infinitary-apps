@@ -3387,6 +3387,7 @@
 "panelChangeCrewSlots" = "Модели экипажа";
 "panelChangeCrewSlotsReset" = "Сбросить модели экипажа";
 "panelChangeCrewSpeed" = "Скорость экипажа";
+"panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
 "panelChangeCustomConnectionFile" = "Файл подключений";
 "panelChangeDecisionModel" = "Модель решений";
 "panelChangeDecisionUseOff" = "Выключить одно из применений модели решений";
@@ -6400,6 +6401,8 @@
 "settingsKeyboardClashSame" = "Сочетание %2$@ уже запускает команду «%1$@» %3$@";
 "settingsKeyboardClashStarts" = "Сочетание %2$@ запускает команду «%1$@» %3$@ и начинается с этой клавиши";
 "settingsKeyboardCursorless" = "Cursorless";
+"settingsKeyboardCursorlessCardCursor" = "Cursorless uses the card cursor";
+"settingsKeyboardCursorlessCardCursorDescription" = "A take, pre or post on the words of a card moves the card's own cursor or selection, so your keys carry on from it.";
 "settingsKeyboardCursorlessCheatsheet" = "Cheatsheet panel";
 "settingsKeyboardCursorlessCheatsheetDescription" = "Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.";
 "settingsKeyboardCursorlessColors" = "Цвета шляп";

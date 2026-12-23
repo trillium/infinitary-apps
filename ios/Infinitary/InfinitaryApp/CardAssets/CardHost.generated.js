@@ -109757,6 +109757,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The crew's speed`;
   }
+  function panelChangeCursorlessCardCursor() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ûšéš ţĥé çáŕð çûŕšöŕ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless uses the card cursor‬`;
+    }
+    return `Cursorless uses the card cursor`;
+  }
   function panelChangeCustomConnectionFile() {
     switch (currentLanguage()) {
       case "ar":
@@ -191258,6 +191267,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Cursorless‬`;
     }
     return `Cursorless`;
+  }
+  function settingsKeyboardCursorlessCardCursor() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ûšéš ţĥé çáŕð çûŕšöŕ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless uses the card cursor‬`;
+    }
+    return `Cursorless uses the card cursor`;
+  }
+  function settingsKeyboardCursorlessCardCursorDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å ţáķé, þŕé öŕ þöšţ öñ ţĥé ŵöŕðš öƒ á çáŕð ɱöṽéš ţĥé çáŕð'š öŵñ çûŕšöŕ öŕ šéļéçţîöñ, šö ýöûŕ ķéýš çáŕŕý öñ ƒŕöɱ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A take, pre or post on the words of a card moves the card's own cursor or selection, so your keys carry on from it.‬`;
+    }
+    return `A take, pre or post on the words of a card moves the card's own cursor or selection, so your keys carry on from it.`;
   }
   function settingsKeyboardCursorlessCheatsheet() {
     switch (currentLanguage()) {
@@ -284067,6 +284094,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeCrewSlots,
     panelChangeCrewSlotsReset,
     panelChangeCrewSpeed,
+    panelChangeCursorlessCardCursor,
     panelChangeCustomConnectionFile,
     panelChangeDecisionModel,
     panelChangeDecisionUseOff,
@@ -286330,6 +286358,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardClashSame,
     settingsKeyboardClashStarts,
     settingsKeyboardCursorless,
+    settingsKeyboardCursorlessCardCursor,
+    settingsKeyboardCursorlessCardCursorDescription,
     settingsKeyboardCursorlessCheatsheet,
     settingsKeyboardCursorlessCheatsheetDescription,
     settingsKeyboardCursorlessColors,
@@ -291846,6 +291876,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeCrewSlots": [],
     "panelChangeCrewSlotsReset": [],
     "panelChangeCrewSpeed": [],
+    "panelChangeCursorlessCardCursor": [],
     "panelChangeCustomConnectionFile": [],
     "panelChangeDecisionModel": [],
     "panelChangeDecisionUseOff": [],
@@ -294109,6 +294140,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardClashSame": ["command", "keys", "place"],
     "settingsKeyboardClashStarts": ["command", "keys", "place"],
     "settingsKeyboardCursorless": [],
+    "settingsKeyboardCursorlessCardCursor": [],
+    "settingsKeyboardCursorlessCardCursorDescription": [],
     "settingsKeyboardCursorlessCheatsheet": [],
     "settingsKeyboardCursorlessCheatsheetDescription": [],
     "settingsKeyboardCursorlessColors": [],
@@ -301760,6 +301793,47 @@ ${FRAME_TAG_SCRIPT}
     hatsEdit(box, box.selectionStart, box.selectionEnd, text);
     reply("done");
   }
+  // Where a hat line's character is in visualWords' text, the character visual mode draws; null when that character is not shown or the read no longer says what the page does.
+  function hatsVisualAt(words, line, at, step) {
+    var piece = line.pieces.filter(function (one) { return at >= one.at && at < one.at + (one.to - one.from); })[0];
+    if (!piece) return null;
+    var index = visualIndex(words, piece.node, piece.from + at - piece.at);
+    if (index === null || !visualHas(words, index)) return null;
+    // The read shows a source newline as a space except in preformatted text.
+    var shownChar = words.text[index];
+    if ((line.pre || shownChar !== "\\n" ? shownChar : " ") !== line.text[at]) return null;
+    var code = words.text.charCodeAt(index);
+    if (step < 0 && code >= 0xdc00 && code <= 0xdfff && index > 0) index -= 1;
+    return index;
+  }
+  // A Cursorless take, pre or post on a card body's read-only words starts the body's visual mode or its cursor (docs/hats.md, "Cursorless on the card cursor"). Like every act it names words of the read and is refused when they moved; the window's own cursor request answers the draw (cardTake.ts), and no words are posted.
+  function hatsMark(data, line, from, to, reply, round) {
+    if (line.field) { reply("none"); return; }
+    var tail = line, tailTo = to;
+    if (data.lineEnd !== undefined) {
+      tail = Number.isSafeInteger(data.lineEnd) && data.lineEnd > data.line ? round.lines[data.lineEnd] : null;
+      tailTo = data.endTo;
+      var endWord = typeof data.endWord === "string" ? data.endWord : "";
+      if (!tail || tail.field || !Number.isSafeInteger(tailTo) || tailTo > tail.text.length || !endWord || endWord.length > tailTo || tail.text.slice(tailTo - endWord.length, tailTo) !== endWord || !hatsLive(tail, tailTo - endWord.length, tailTo)) { reply("moved"); return; }
+    }
+    var words = visualWords();
+    var a = hatsVisualAt(words, line, from, 1), c = hatsVisualAt(words, tail, tailTo - 1, -1);
+    // The place after a word that ends its block (before a line break, at a cell's end) holds a space only the read adds; the cursor goes on the word's last shown character instead.
+    if (data.act === "cursor" && a === null) { for (var back = from - 1; back >= 0 && a === null; back--) a = hatsVisualAt(words, line, back, 1); c = a; }
+    if (a === null || c === null || c < a || (data.act === "cursor" && c !== a)) { reply("moved"); return; }
+    visual.vim = data.vim === true;
+    visual.page = Number(data.page) > 0 ? Number(data.page) : 400;
+    visual.goal = null; visual.typingFrom = null; visual.typingField = null; visual.clicked = null; visual.kept = null;
+    // A take ends Point at as a click on a word does, and replaces any cursor or selection already drawn.
+    if (annotation.mode) { annotation.mode = false; annotation.current = null; paintAnnotations(); post({ type: "point-exit" }); }
+    var drawn;
+    if (data.act === "cursor") drawn = cursorDraw(words, a, { focus: "card" });
+    else {
+      if (document.activeElement === document.body || !document.activeElement) { document.body.tabIndex = -1; document.body.focus({ preventScroll: true }); }
+      drawn = visualDraw(words, a, c);
+    }
+    reply(drawn ? "done" : "moved");
+  }
   function hatsAct(data) {
     if (data.act === "insert") { hatsInsert(data); return; }
     // A spoken phrase names the hats drawn when it began, which an earlier read may hold; each line is still checked live below.
@@ -301770,7 +301844,7 @@ ${FRAME_TAG_SCRIPT}
     var from = data.from, to = data.to, word = typeof data.word === "string" ? data.word : "";
     // A take may run on to a later line, both in one block of code or both in none; the later line is checked as the first is.
     var tail = null;
-    if (data.lineEnd !== undefined) {
+    if (data.lineEnd !== undefined && data.act === "take") {
       tail = data.act === "take" && Number.isSafeInteger(data.lineEnd) && data.lineEnd > data.line ? round.lines[data.lineEnd] : null;
       var endWord = typeof data.endWord === "string" ? data.endWord : "";
       if (!tail || tail.field || line.field || !line.code !== !tail.code || (line.code && tail.code[0] !== line.code[0]) || !Number.isSafeInteger(data.endTo) || data.endTo < 1 || data.endTo > tail.text.length || to !== line.text.length || !endWord || tail.text.slice(0, data.endTo) !== endWord || !hatsLive(tail, 0, data.endTo)) { reply("moved"); return; }
@@ -301787,6 +301861,7 @@ ${FRAME_TAG_SCRIPT}
       var current = line.field.value.slice(line.base + from, line.base + from + word.length);
       if (!line.field.isConnected || current !== word) { reply("moved"); return; }
     } else if (!hatsLive(line, from, to)) { reply("moved"); return; }
+    if (data.act === "visual" || data.act === "cursor") { hatsMark(data, line, from, to, reply, round); return; }
     if (data.act === "caret") {
       line.field.focus({ preventScroll: true });
       line.field.setSelectionRange(line.base + from, line.base + from);
@@ -304590,7 +304665,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-Q0qGOOn1QTJHvJrA0CO0xwGZSzjfdwQCHj7aSpr2RHk=";
+  const FRAME_BRIDGE_SHA256 = "sha256-3v+1+bK9RxrMZ34mOE48a9fqRuhd9az+Kt6K3TgcWMA=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -307143,6 +307218,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless"
     ],
     "hats-line-height": true,
+    "cursorless-card-cursor": true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,

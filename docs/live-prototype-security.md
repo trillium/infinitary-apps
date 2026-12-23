@@ -488,6 +488,14 @@ The recording warning is advice, not a security boundary, and there is no additi
 This still requires the person's matching native press in that same focused frame; a card cannot manufacture a press or borrow one from another frame.
 The message adds no frame permission, network access or host action declaration; sandbox tokens and CSP sources stay unchanged, and the bridge hash is repinned with its script.
 
+## Cursorless on the card cursor
+
+A Cursorless take, pre or post on the shown card body's read-only words starts the body's visual mode or cursor through the bridge's existing `hats-act` message, with the acts `visual` and `cursor` (`docs/keyboard.md`, "Cursorless on the card cursor").
+The window registers its own cursor request first (`armCardTake`, the same single request slot every window start uses), so the bridge's `visual-moved` answer is honored under the rules of "Selecting words by keys": a frame that was not asked cannot start the mode, and a request expires after 250 ms.
+`hats-act` comes only from `window.parent` for the current document and a read the window made; the bridge checks every named word, and the first and last characters of a multi-line take, against its read and the shown text, refuses a text box's line, and posts no words.
+A page's script can forge its own read, so it can make the window name only that card's own words; it cannot start the mode, since only the window's request is answered, and it cannot reach another frame.
+The message adds no frame permission, network access or host action declaration; sandbox tokens and CSP sources stay unchanged, and the bridge hash is repinned with its script.
+
 ## Finding in a card
 
 Finding words in the shown card (`docs/keyboard.md`, "Finding in the shown card") never sends the words the person typed into a card's document.

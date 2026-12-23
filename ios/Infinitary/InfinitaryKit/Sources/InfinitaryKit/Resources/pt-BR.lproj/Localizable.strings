@@ -3387,6 +3387,7 @@
 "panelChangeCrewSlots" = "Os modelos da tripulação";
 "panelChangeCrewSlotsReset" = "Redefinir os modelos da tripulação";
 "panelChangeCrewSpeed" = "A velocidade da tripulação";
+"panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
 "panelChangeCustomConnectionFile" = "O arquivo de conexões";
 "panelChangeDecisionModel" = "O modelo de decisões";
 "panelChangeDecisionUseOff" = "Desativar um uso do modelo de decisões";
@@ -6400,6 +6401,8 @@
 "settingsKeyboardClashSame" = "%2$@ já executa “%1$@” %3$@";
 "settingsKeyboardClashStarts" = "%2$@ executa “%1$@” %3$@, e começa com esta tecla";
 "settingsKeyboardCursorless" = "Cursorless";
+"settingsKeyboardCursorlessCardCursor" = "Cursorless uses the card cursor";
+"settingsKeyboardCursorlessCardCursorDescription" = "A take, pre or post on the words of a card moves the card's own cursor or selection, so your keys carry on from it.";
 "settingsKeyboardCursorlessCheatsheet" = "Cheatsheet panel";
 "settingsKeyboardCursorlessCheatsheetDescription" = "Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.";
 "settingsKeyboardCursorlessColors" = "Cores dos chapéus";

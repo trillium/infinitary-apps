@@ -3515,6 +3515,7 @@ panelChangeCrewSimpleOnly
 panelChangeCrewSlots		
 panelChangeCrewSlotsReset		
 panelChangeCrewSpeed		
+panelChangeCursorlessCardCursor		
 panelChangeCustomConnectionFile		
 panelChangeDecisionModel		
 panelChangeDecisionUseOff		
@@ -6642,6 +6643,8 @@ settingsKeyboardClashPlaceWindow
 settingsKeyboardClashSame	command,keys,place	
 settingsKeyboardClashStarts	command,keys,place	
 settingsKeyboardCursorless		
+settingsKeyboardCursorlessCardCursor		
+settingsKeyboardCursorlessCardCursorDescription		
 settingsKeyboardCursorlessCheatsheet		
 settingsKeyboardCursorlessCheatsheetDescription		
 settingsKeyboardCursorlessColors		

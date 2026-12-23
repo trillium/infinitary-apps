@@ -23,6 +23,7 @@ A row an older or newer build wrote that this build cannot read is the defaults,
 | Hat size | `cursorless.hatSizeAdjustment` | 0 percent |
 | Hat height | `cursorless.hatVerticalOffset` | 0 percent |
 | Line height for hats | none: Infinitary's own, this Mac's look | on |
+| Cursorless uses the card cursor | none: Infinitary's own, this Mac's look | on |
 
 VS Code's other Cursorless settings stay at their defaults: penalties, stability, redraw delay, word separators, theme colors and keyboard mode.
 
@@ -157,7 +158,15 @@ The grammars are `@cursorless/tree-sitter-wasms`' files and the parser is web-tr
 The queries are Cursorless's, copied for those ids at the pinned commit into `src/renderer/src/cursorless/queries/` (`README.md` there), and each loads when its language is first met.
 The grammars, parser wasm and queries are built into the renderer's assets and are the app's only addition; the package that holds the grammars is a build-time input, so the packaged app carries no second copy.
 A take that runs over several lines of a card's block selects them as one, inside that block only: `hats-act` carries the later line (`lineEnd`, `endTo`, `endWord`), and the page refuses it, in words, when either end moved or the two lines are not both in one block or both in none.
+While Cursorless uses the card cursor is on, a take over several lines of a block in the shown card's body is one visual selection instead, as any other take on those words is; this block take applies while the switch is off, and on a panel's page or a past card.
 Code is read-only, so scopes select, copy and flash there and the edits stay refused in words.
+
+## Cursorless on the card cursor
+
+Cursorless uses the card cursor, on by default and greyed while Cursorless is off, is part of the look (`cursorlessCardCursor`, the `cursorless-card-cursor` row, written only while off, and the first mate's `cursorless-card-cursor` line), like Line height for hats.
+While it is on, a take or point on read-only words of the shown card's body, a multi-line take over them, and a pre or post there, go through `hats-act` with the acts `visual` and `cursor` (`src/renderer/src/hats/cardTake.ts`, `hatsMark` in `frameHatsScript.ts`) instead of `take`: the window makes its own cursor request first (`armCardTake` in `cardVisual.ts`), and the page checks the words against its read, as for any act, and draws the card's own visual selection or cursor, posting no words.
+The act reaches only the body of the shown card, never a text box, a panel's page or a past card, and only a take, pre or post (`SetSelection`) or a hat-mode take reaches it; a selection another command sets first, such as a copy's, keeps the page selection.
+`docs/keyboard.md`, "Cursorless on the card cursor" holds what the keys do, and `docs/live-prototype-security.md`, "Cursorless on the card cursor" the permissions.
 
 ## Hat colors
 
@@ -211,6 +220,9 @@ Vertical ranges, a compound target that needs a cursor on each of several target
 `tests/browser/card-hats-note-box.test.tsx` chucks a word in Annotate's note box.
 `tests/e2e/cursorless-frame-hats.spec.ts` takes and chucks words by their hats inside a card, brings a word of the card and of the window into the card's text box, finds none over a password box, and, in a fill panel, shows hats over the first rows, moves them with a scroll inside the panel and takes a word there.
 `tests/e2e/hats-view.spec.ts` joins a second app to a first mate as its window: one run reads and saves the first mate's Cursorless row, the other withholds `hats-settings` and expects the update-there words and no hats.
+`tests/browser/cursorless-card-cursor.test.tsx` draws the real window and plays SetSelection's calls over the page's real read: a take on "queue" then `e` selects "queue sent", a take with the cursor showing leaves one mark, pre and post put the cursor on the word's first character, the one after it and, at a block's end or before a line break, the last one, and a take over two lines is one selection.
+`tests/browser/cursorless-card-cursor-emacs.test.tsx` holds that Ctrl-F's move extends the same take, and `tests/browser/cursorless-card-cursor-off.test.tsx` that a take keeps the page selection and pre is refused while the switch is off.
+`src/core/core.settingsParity.forkSwitches.test.ts` reads the switch on and turns it off and on through the first mate's line, as it does Line height for hats.
 `tests/browser/cursorless-cheatsheet.test.ts` runs every action of the support table through the engine in a real page (a row marked any or box must run, a row marked none must be refused in the table's words, and a card row must say in its own words what it needs on a page with no card), the listed scopes, modifiers, paired delimiters and marks, and Talon's `cursorless.showCheatsheet`.
 `tests/e2e/cursorless-cheatsheet.spec.ts` opens the card by ⌃⌥/ (a Mac's key), by command search and by the door request.
 A window started again reads the row once more when its first mate answers (`rereadHats`, held by `hatsState.test.ts` and, through the store's return to reach, `store.reconnect.test.ts`).

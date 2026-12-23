@@ -1,9 +1,9 @@
 # The fork's own pull request checks may run on its own Linux runner
 
 - Status: kept (upstream main a5f3b9c006 has no intake kind)
-- Commits: `a3d3a34a4`
+- Commits: `a3d3a34a4` `9f1cad88c`
 - Upstream change: none
-- Present in the tree: `.github/workflows/contributor-agreement.yml` `.github/workflows/careful-review-check.yml` `.github/workflows/check-file-flag.yml` `.github/workflows/fork-ledger.yml` `tests/fork-intake-runners.test.ts` `tests/check-file-flag.test.ts` `docs/testing.md` `docs/public-ci.md` `release-notes/changes/intake-checks-on-the-fork-runner.json`
+- Present in the tree: `.github/workflows/contributor-agreement.yml` `.github/workflows/careful-review-check.yml` `.github/workflows/check-file-flag.yml` `.github/workflows/fork-ledger.yml` `tests/fork-intake-runners.test.ts` `tests/check-file-flag.test.ts` `docs/testing.md` `docs/public-ci.md` `release-notes/changes/intake-checks-on-the-fork-runner.json` `release-notes/changes/own-agreement-runs-skip-comment-wait.json`
 
 ## What
 
@@ -12,12 +12,15 @@ It holds four small checks that install nothing: the contributor agreement, the 
 When `LINUX_QUEUES` names `intake`, those checks take its label for this project's own pull requests, and the Careful review check and the check-file flag for a hand start too.
 An outside contributor's pull request and every comment-started run keep hosted `ubuntu-24.04` whatever the variable says, and `LINUX_RUNNER` never moves them.
 Unset, or a value without `intake`, keeps upstream's behavior: hosted `ubuntu-24.04`.
+The contributor agreement's runs for this project's own pull requests also keep a concurrency group of their own, `contributor-agreement-own-<number>`, whatever the variable says; an outside pull request's runs and every comment's share `contributor-agreement-<number>`, as upstream's do.
 
 ## Why
 
 The fork's project lives on a personal account, whose hosted Linux jobs share one small pool with every other project on that account.
 A crew push starts several runs, and the contributor agreement and Careful review statuses that main's branch rule requires waited hours in that line behind the branch checks, while the fork's self-hosted Linux runner sat idle: since its earlier label was taken off, no job named a label it carries.
 That runner's account has no passwordless sudo, so it cannot take a job that installs system packages, such as a browser's; these four checks install nothing, so they can go there.
+Upstream runs every agreement event of a pull request one at a time in one group, so an own pull request's push run on the fork's runner would wait, pending, behind a comment's run that waits hours for a hosted machine, such as the one a review bot's comment starts.
+An own pull request's run writes no record entry, only a success status on the newest commit, and so does a comment's run on it, so the two need not take turns; a comment's event does not say whose pull request it is, so comments keep the shared group, and an outside pull request's push still waits for an acceptance in progress.
 
 ## The fork's home settings
 
@@ -32,8 +35,9 @@ So every job that label takes checks out named paths without cone mode, or nothi
 ## For the merge
 
 The edit is one `runs-on:` line and its comment in each of three upstream workflows (`contributor-agreement.yml`'s `check`, `careful-review-check.yml`'s `check`, `check-file-flag.yml`'s `flag`), plus the closing sentence of each one's header comment, which now says it runs on GitHub's own machines for an outside pull request.
+`contributor-agreement.yml` also prefixes its concurrency group with `own-` for this project's own pull request, under the same guard, with a comment saying why.
 A merge of upstream that rewrites those lines must keep the guard: the job reads `intake` only when `github.event.pull_request.head.repo.full_name == github.repository`, or for a hand start.
-`tests/fork-intake-runners.test.ts`, the fork's own file, evaluates each of the four jobs for this project's own pull request, an outside one, a comment and a hand start, and fails when the guard is lost; it also fails when naming `intake` moves any other job.
+`tests/fork-intake-runners.test.ts`, the fork's own file, evaluates each of the four jobs for this project's own pull request, an outside one, a comment and a hand start, and fails when the guard is lost; it also fails when naming `intake` moves any other job, when an own pull request's agreement runs share its comments' group, and when an outside one's do not.
 Upstream's `tests/release-workflows-runners.test.ts` is unchanged: it keeps the three upstream checks in its always-hosted list, where they still pass, since its runs name no outside pull request and never set `intake`.
 `tests/check-file-flag.test.ts` evaluates the flag's runner for an outside pull request instead of reading a fixed `ubuntu-24.04`, `docs/testing.md`'s kind table has an `intake` row, and `docs/public-ci.md` says the three upstream checks run an outside pull request on hosted Ubuntu; a merge that takes upstream's version of any of them must put the fork's lines back.
 `fork-ledger.yml` is the fork's own file; its naming job, which pushes to main, stays on hosted Ubuntu.

@@ -4162,6 +4162,7 @@
     <string name="panelChangeCrewSlots">Модели экипажа</string>
     <string name="panelChangeCrewSlotsReset">Сбросить модели экипажа</string>
     <string name="panelChangeCrewSpeed">Скорость экипажа</string>
+    <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
     <string name="panelChangeCustomConnectionFile">Файл подключений</string>
     <string name="panelChangeDecisionModel">Модель решений</string>
     <string name="panelChangeDecisionUseOff">Выключить одно из применений модели решений</string>
@@ -7857,6 +7858,8 @@
     <string name="settingsKeyboardClashSame">Сочетание %2$s уже запускает команду «%1$s» %3$s</string>
     <string name="settingsKeyboardClashStarts">Сочетание %2$s запускает команду «%1$s» %3$s и начинается с этой клавиши</string>
     <string name="settingsKeyboardCursorless">Cursorless</string>
+    <string name="settingsKeyboardCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="settingsKeyboardCursorlessCardCursorDescription">A take, pre or post on the words of a card moves the card\'s own cursor or selection, so your keys carry on from it.</string>
     <string name="settingsKeyboardCursorlessCheatsheet">Cheatsheet panel</string>
     <string name="settingsKeyboardCursorlessCheatsheetDescription">Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.</string>
     <string name="settingsKeyboardCursorlessColors">Цвета шляп</string>

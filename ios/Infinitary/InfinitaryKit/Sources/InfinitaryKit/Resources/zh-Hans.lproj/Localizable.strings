@@ -3387,6 +3387,7 @@
 "panelChangeCrewSlots" = "船员的模型";
 "panelChangeCrewSlotsReset" = "重置船员的模型";
 "panelChangeCrewSpeed" = "船员的速度";
+"panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
 "panelChangeCustomConnectionFile" = "连接文件";
 "panelChangeDecisionModel" = "决策模型";
 "panelChangeDecisionUseOff" = "关闭决策模型的一项用途";
@@ -6400,6 +6401,8 @@
 "settingsKeyboardClashSame" = "%2$@ 已在%3$@运行“%1$@”";
 "settingsKeyboardClashStarts" = "%2$@ 在%3$@运行“%1$@”，并以此键开头";
 "settingsKeyboardCursorless" = "Cursorless";
+"settingsKeyboardCursorlessCardCursor" = "Cursorless uses the card cursor";
+"settingsKeyboardCursorlessCardCursorDescription" = "A take, pre or post on the words of a card moves the card's own cursor or selection, so your keys carry on from it.";
 "settingsKeyboardCursorlessCheatsheet" = "Cheatsheet panel";
 "settingsKeyboardCursorlessCheatsheetDescription" = "Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.";
 "settingsKeyboardCursorlessColors" = "帽子颜色";

@@ -3778,6 +3778,7 @@
     <string name="panelChangeCrewSlots">Các mô hình của thủy thủ đoàn</string>
     <string name="panelChangeCrewSlotsReset">Đặt lại các mô hình của thủy thủ đoàn</string>
     <string name="panelChangeCrewSpeed">Tốc độ của thủy thủ đoàn</string>
+    <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
     <string name="panelChangeCustomConnectionFile">Tệp kết nối</string>
     <string name="panelChangeDecisionModel">Mô hình quyết định</string>
     <string name="panelChangeDecisionUseOff">Tắt một công dụng của mô hình quyết định</string>
@@ -7134,6 +7135,8 @@
     <string name="settingsKeyboardClashSame">%2$s đã chạy “%1$s” %3$s</string>
     <string name="settingsKeyboardClashStarts">%2$s chạy “%1$s” %3$s, và bắt đầu bằng phím này</string>
     <string name="settingsKeyboardCursorless">Cursorless</string>
+    <string name="settingsKeyboardCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="settingsKeyboardCursorlessCardCursorDescription">A take, pre or post on the words of a card moves the card\'s own cursor or selection, so your keys carry on from it.</string>
     <string name="settingsKeyboardCursorlessCheatsheet">Cheatsheet panel</string>
     <string name="settingsKeyboardCursorlessCheatsheetDescription">Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.</string>
     <string name="settingsKeyboardCursorlessColors">Màu mũ</string>

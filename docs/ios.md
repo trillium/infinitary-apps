@@ -173,6 +173,8 @@ URLSession's WebSocket reports no bytes before a whole message arrives, so silen
 The phone works out its preferred address order once a connection first reaches its address, not on every frame (INF-2773).
 Each round dials every saved and nearby address together (INF-2157): private IPv4 candidates first and the rest a quarter second later (`ReadOnlySession.privateLead`, RFC 8305's attempt delay), so the private network wins when both answer.
 The first attempt whose WebSocket opens (`PinnedTransport.opened`, after the pinned TLS, the phone's key and the upgrade) is kept and greeted; the others are closed before any hello, so each round makes one welcomed connection.
+A cancel that meets an attempt's own upgrade answer leaves its connection open with no task to close it, since URLSession then reports the socket cancelled and then opened (FORK-1068).
+So once the computer's pinned key has passed, `PinnedTransport.close` waits for the upgrade to open or fail before it ends the session, and ends it `PinnedTransport.closeGrace` (10 s) after the close when the upgrade is still unanswered; a close before the key passed ends the session at once and refuses the handshake that follows.
 A round dials saved and nearby addresses directly first, and when Tailscale in this app is enabled, asks for its proxy after `PhoneTailscaleRoutePolicy.tailscaleLead` (1.5 s) in the same `ReadOnlySession.dialLimit` round — waiting for a starting device until the round ends — so whichever opens first wins; the round fails once every attempt failed or none opened within `ReadOnlySession.dialLimit`, cancelling its transports so a stalled TLS handshake does not inherit the socket's longer lifetime.
 Failed rounds wait 2, 4 and 8 s and so on, each up to a quarter longer at random, never past `ReadOnlySession.longestWait`, so a computer that comes back is found within 15 s.
 A connection that ends before its catch-up showed counts as a failed round, even once the computer was in reach on it, so a read the phone refuses on every connection, such as a board it cannot read, waits longer each round instead of dialing again at once; only a connection whose catch-up showed sets the next round to dial at once (#1955; `PhoneRoundWaitTests`, Android's `PhoneSessionTest`).
@@ -1330,7 +1332,8 @@ Each setting replaces a default the project file sets at its top level for the A
 | --- | --- | --- |
 | `INF_BASE_ID` (the app, `.notifications`, `.widget`, `.tests` and `.uitests` ids derive from it) | `com.getinfinitary.app` | `com.trillium.infinitary` |
 | `INF_TEAM` | `Y44V95NP6K` | `85PWBA3B59` |
-| `INF_DISPLAY_NAME` (the Home Screen name) | Infinitary | Infinitary α |
+| `INF_DISPLAY_NAME` (the Home Screen name) | Infinitary | α and the upstream release the fork carries, such as α 0.8.20 |
+| `MARKETING_VERSION` (the version Settings, About and the computer's Devices list show) | the phone release's own, such as 0.32.0 (`scripts/release-phone.sh`) | that upstream release, such as 0.8.20 |
 | `INF_ICON` | `AppIcon` | `AppIcon-Alpha`, the design skill's app icon with an alpha mark |
 | `INF_LINK_SCHEME` (widget and notification links) | `infinitary` | `infinitary-alpha` |
 | `INF_PUSHES` | `YES` | `NO` |
@@ -1356,9 +1359,21 @@ It shares them with the fork's stable variant instead ("One shared place for the
 
 ## The fork's stable variant
 
-`Stable.xcconfig` builds a second personal build, "Infinitary S", beside the alpha: `INF_BASE_ID` `com.trillium.infinitary.stable`, team `85PWBA3B59`, icon `AppIcon-Stable` (the design skill's app icon with an S mark), link scheme `infinitary-stable` and `INF_PUSHES = NO`.
+`Stable.xcconfig` builds a second personal build, named S and the upstream release such as "S 0.8.20", beside the alpha: `INF_BASE_ID` `com.trillium.infinitary.stable`, team `85PWBA3B59`, icon `AppIcon-Stable` (the design skill's app icon with an S mark), link scheme `infinitary-stable` and `INF_PUSHES = NO`.
 `StableSimulator.xcconfig` is its unsigned simulator build, embedding `SimulatorStable*.entitlements`.
 Neither build is the App Store app, which another team signs; iOS opens a Keychain group or an app group only to apps of one team, so the App Store app stays a separate phone with its own key and the only app that gets card notifications.
+
+## The release a fork phone build names
+
+Both overlays include `UpstreamRelease.xcconfig`, whose `INF_UPSTREAM_RELEASE` is the newest stable release tag of upstream's that the upstream commit the fork carries holds (`.capabilities/upstream-sync.md`), such as `v0.8.20`.
+Each overlay takes it as `MARKETING_VERSION` and ends `INF_DISPLAY_NAME` with it, so every rebuild of the alpha or the stable build names the release it carries with no hand edit, and its build number stays the time stamp its build job passes.
+The name leaves out "Infinitary": a Home Screen label as long as "Infinitary α 0.8.20" is cut short, and the icon already says which app it is.
+Upstream's alpha tags and the fork's own release tags, which carry `-alpha.N` or a `+` build stamp, never name a phone build.
+
+`node scripts/refresh-upstream-release.ts [<upstream commit>]` rewrites the file from that commit's tags (`scripts/upstream-release.ts`); it refuses a commit that holds no stable release tag, or one older than the file records, since either means the clone lacks upstream's tags.
+The merge helper runs it with the merge's upstream side and stages the file (`.capabilities/merge/README.md`, step 3), and `tests/upstream-release.test.ts` fails until the file names the same upstream commit as `.capabilities/upstream-sync.md`.
+So a fork build carrying a newer upstream release is named after it from the merge that brings it in, and the phone builds that follow a merge pick it up.
+No setting in the app can change the name, since iOS reads it from the installed app.
 
 ## One shared place for the stable and the alpha
 

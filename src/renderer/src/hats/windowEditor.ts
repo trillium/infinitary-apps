@@ -24,9 +24,10 @@ import {
 } from "../cursorless/lib-engine/snippets/vendor/vscodeSnippet/snippetParser";
 import { editMessageBox } from "../design/core/ComposerField";
 import { giveFocusBack } from "../plugins/frames/frameFocus";
+import { cursorCharacter, markCardWords } from "./cardTake";
 import { NOT_IN_WINDOW, ONE_SELECTION_WORDS, refusalOf } from "./cursorlessSupport";
 import { pressControlAround } from "./doorPress";
-import { actOnCardLine, type CardBoxes, measureCardLine } from "./frameActs";
+import { actOnCardLine, type CardActResult, type CardBoxes, measureCardLine } from "./frameActs";
 import {
   annotateFrame,
   foldAtTarget,
@@ -396,11 +397,34 @@ abstract class WindowEditorBase implements EditableTextEditor {
       to: end,
       ...(block ? { block } : {}),
     });
+    this.refuseCardMark(result);
+    return true;
+  }
+  /** Starts the card's visual mode over several lines of one body; null when the lines are not read-only words of one (`cardTake.ts`). */
+  protected async markCardLines(
+    start: { line: number; character: number },
+    end: { line: number; character: number },
+  ): Promise<true | null> {
+    const first = this.cardLine(start.line);
+    const last = this.cardLine(end.line);
+    if (!first || !last) return null;
+    for (let at = start.line; at <= end.line; at++) {
+      const frame = this.cardLine(at)?.inFrame;
+      if (!frame || frame.writable !== 0 || frame.frame !== first.inFrame?.frame) return null;
+    }
+    const marked = await markCardWords("visual", first, start.character, last, end.character);
+    if (marked === null) return null;
+    this.refuseCardMark(marked);
+    return true;
+  }
+
+  /** Throws the refusal a page's answer other than done stands for. */
+  protected refuseCardMark(result: CardActResult): void {
     if (result === "moved") throw new Error(MOVED_WORDS());
     if (result === "none") throw new Error(NOTHING_TO_FOLLOW());
     if (result === "locked") throw new Error(READ_ONLY_WORDS());
-    return true;
   }
+
   /** Whether the text a line named is no longer what the window shows there. */
   protected abstract moved(line: number): boolean;
 
@@ -712,9 +736,20 @@ export class WindowEditor extends WindowEditorBase {
     let reachable = false;
     for (let at = start.line; at <= end.line; at++) if (!this.lines[at]?.inFrame) reachable = true;
     if (!reachable) {
+      // A take, pre or post (SetSelection passes highlightWord) goes to the card's own cursor (`cardTake.ts`).
+      const setting = opts?.focusEditor === true && opts.highlightWord !== undefined;
       if (start.line !== end.line) {
+        // A range that ends at the start of a line ends at the end of the line before it, as takeCodeLines reads one.
+        const back = end.character === 0 && end.line > start.line;
+        const last = back
+          ? { line: end.line - 1, character: this.lines[end.line - 1]?.text.length ?? 0 }
+          : end;
+        const marked =
+          setting && last.line > start.line && last.character > 0
+            ? await this.markCardLines(start, last)
+            : null;
         // One block of code in a card's page is a file, and its scopes run over its lines.
-        await this.takeCodeLines(start, end);
+        if (marked === null) await this.takeCodeLines(start, end);
         return;
       }
       const framed = this.cardLine(start.line)?.inFrame;
@@ -727,8 +762,27 @@ export class WindowEditor extends WindowEditorBase {
         // A cursor with nothing selected goes into a text box of the card, and has no place in its read-only words.
         if (framed?.writable)
           await this.onCardPage(start.line, start.character, start.character, "caret");
-        else if (opts?.focusEditor === true) throw new Error(NO_CARET_WORDS());
+        else if (opts?.focusEditor === true) {
+          const held = this.cardLine(start.line);
+          const at = held ? cursorCharacter(held, start.character) : null;
+          const marked =
+            held && at !== null && setting
+              ? await markCardWords("cursor", held, at, held, at + 1)
+              : null;
+          if (marked === null) throw new Error(NO_CARET_WORDS());
+          this.refuseCardMark(marked);
+        }
         return;
+      }
+      if (setting) {
+        const held = this.cardLine(start.line);
+        const marked = held
+          ? await markCardWords("visual", held, start.character, held, end.character)
+          : null;
+        if (marked !== null) {
+          this.refuseCardMark(marked);
+          return;
+        }
       }
       await this.onCardPage(start.line, start.character, end.character, "take");
       return;

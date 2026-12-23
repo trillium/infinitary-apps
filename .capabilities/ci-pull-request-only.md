@@ -3,11 +3,11 @@
 - Status: kept (compared with upstream main a5f3b9c006)
 - Commits: `cedd1e682`
 - Upstream change: none
-- Present in the tree: `.github/workflows/ci.yml` `tests/unit-repeats-workflow.test.ts` `scripts/checks-mode.ts` `docs/testing.md` `release-notes/changes/ci-pull-request-only.json`
+- Present in the tree: `.github/workflows/ci.yml` `.github/workflows/share-page.yml` `.github/workflows/docs-site.yml` `tests/unit-repeats-workflow.test.ts` `scripts/checks-mode.ts` `docs/testing.md` `release-notes/changes/ci-pull-request-only.json`
 
 ## What
 
-When the repository variable `CI_PULL_REQUEST_ONLY` is `true`, a push of an `inf/**` or `fm/task-*` branch starts only `journeys-list` and the journeys it lists; the code checks, the tests a change reaches, the browser tests and the build skip, and the pull request runs them once. Unset, or any other value, keeps upstream's behavior. A manual request is unaffected. The variable is set on the fork's repository.
+When the repository variable `CI_PULL_REQUEST_ONLY` is `true`, a push of an `inf/**` or `fm/task-*` branch starts only `journeys-list` and the journeys it lists; the code checks, the tests a change reaches, the browser tests and the build skip, and the pull request runs them once. The shared card page's `browsers` job (`share-page.yml`) and the docs site's `build-and-check` job (`docs-site.yml`) skip a push the same way. Unset, or any other value, keeps upstream's behavior. A manual request is unaffected. The variable is set on the fork's repository. A branch with no pull request gets none of these checks.
 
 ## Why
 
@@ -17,7 +17,7 @@ A push runs under `refs/heads/...` and its pull request under `refs/pull/N/merge
 
 ## For the merge
 
-The edit is one clause on five upstream `if:` lines (`code-checks`, `reached-tests`, `browser-tests`, `reached-tests-parts`, `build`) plus a comment above the `push:` trigger. A merge of upstream that rewrites those lines must keep the clause; `tests/unit-repeats-workflow.test.ts` evaluates the jobs' conditions for a push with the variable on and fails when it is lost.
+The edit is one clause on five upstream `if:` lines in `ci.yml` (`code-checks`, `reached-tests`, `browser-tests`, `reached-tests-parts`, `build`) plus a comment above the `push:` trigger, and one job-level `if:` each on `browsers` in `share-page.yml` and `build-and-check` in `docs-site.yml`. A merge of upstream that rewrites those lines must keep the clause; `tests/unit-repeats-workflow.test.ts` evaluates the jobs' conditions for a push with the variable on, unset and set to another value, and for a pull request and a manual request, and fails when one is lost.
 
 With the variable on, a push skips `code-checks`, so `cancel-journeys` never cancels a branch's journeys and `hold-for-journeys` no longer waits on the push's code checks; the pull request's run holds those.
 

@@ -56,7 +56,7 @@ import SwiftUI
         return .went
     }
     /// The open record switches tab as it does for a call's voice (`PhoneMessageContext.voiceTab`).
-    func show(tab id: String) { if let task = context.recordShown?.task { context.voiceTab = .init(task: task, tab: id) } }
+    func show(tab id: String) {}
     func focusMessageBox() { goHome?(); context.focusComposer = true }
 
     /// Decided from the card in front, which is known before its pane is drawn while the row still moves.

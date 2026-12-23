@@ -29,6 +29,8 @@ It also reads backboardd's deferring rules for the app: a registration read befo
 
 Every unit test file that mocks a module runs in `unit-isolated`, and the shared `pure` and `unit` projects refuse `vi.mock` and `vi.doMock`, naming the isolated list.
 
+On a GitHub-hosted Linux runner, a job that passes `webkit: "true"` to `browser-chromium` restores WebKit's browser folder and its Ubuntu packages from one Actions cache keyed by the Playwright version and the runner image, restored before Chromium's install and saved once the WebKit install passed. A hit installs the saved packages without refreshing apt's index. Keep this at an upstream merge: a conflict in `.github/actions/browser-chromium/action.yml` keeps the restore before Chromium and the direct install on a hit.
+
 ## Why
 
 The fork's CI failed on these without them.
@@ -53,6 +55,8 @@ The release-notes fixture runs git with only `PATH`, `HOME` and its own git sett
 On a busy Mac, in a run of the tests that read a change, the fresh-home boot spent 12.7 s of 15.5 s seeding the personal workspace, a chain of git the product runs below the UI, so `the fresh home on a computer with Claude Code reads as one without, and never runs it` and `a disposable home publishes the scene facts without device-management data` ran out their 5 s limits. The timed-out boot kept running with its own throwaway HOME, so the file's next test took that HOME as its own and failed too.
 
 ## Where it lives
+
+.github/actions/browser-chromium/action.yml
 
 .github/workflows/source-journeys.yml, scripts/unit-reach.ts, tests/mac-unit-gates.test.ts
 

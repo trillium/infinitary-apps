@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-alpha-cut-only-in-infinitary-labs",
+      "reason": "Internal: the project's main workflow starts its alpha cut only in the infinitary-labs owner, so a fork's own main runs no longer dispatch upstream's release workflow; nothing a person sees in the app changes."
+    }
+  ]
+}

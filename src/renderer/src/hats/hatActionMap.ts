@@ -14,6 +14,11 @@ export function setActionRunner(next: RunWindowCommand | null): void {
   runner = next;
 }
 
+/** The runner the door gave for the command it is running, or null outside one. */
+export function actionRunner(): RunWindowCommand | null {
+  return runner;
+}
+
 /** Runs a window command on the card or task under the hat, as a custom word's id does. */
 export function runOnTarget(id: string, target: HatTarget): Promise<void> {
   return runCommandOn(

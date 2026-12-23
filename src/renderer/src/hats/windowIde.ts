@@ -13,7 +13,7 @@ import {
   type TextEditor,
 } from "../cursorless/lib-common/index";
 import { type CardBoxes, cardRectsNow } from "./frameActs";
-import { runOnTarget, scoutAll, setActionRunner } from "./hatActionMap";
+import { actionRunner, runOnTarget, scoutAll, setActionRunner } from "./hatActionMap";
 import { focusedPlace, hatTarget } from "./hatTarget";
 import type { RunWindowCommand } from "./uiActionRun";
 import {
@@ -175,7 +175,7 @@ export class WindowIde extends FakeIDE {
    * card to show with the words in it.
    */
   async findInDocument(query: string): Promise<void> {
-    const answer = await this.runner?.("cards.find");
+    const answer = await actionRunner()?.("cards.find");
     if (!answer?.ran) throw new Error(answer?.message || NOT_IN_WINDOW("scout"));
     setCardFindWords(query);
     // Find's field drew and selected its old words before the runner answered;

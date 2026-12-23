@@ -31,7 +31,7 @@ Every unit test file that mocks a module runs in `unit-isolated`, and the shared
 
 On a GitHub-hosted Linux runner, a job that passes `webkit: "true"` to `browser-chromium` restores WebKit's browser folder and its Ubuntu packages from one Actions cache keyed by the Playwright version and the runner image, restored before Chromium's install and saved once the WebKit install passed. A hit installs the saved packages without refreshing apt's index. Keep this at an upstream merge: a conflict in `.github/actions/browser-chromium/action.yml` keeps the restore before Chromium and the direct install on a hit.
 
-The branch check runs `src/core/axi/connectorLauncher.test.ts` as a part of its own, on a machine no other test shares, past the parts the other tests a change reaches take.
+The branch check runs `src/core/axi/connectorLauncher.test.ts` as a part of its own, on a machine no other test shares, past the parts the other tests a change reaches take. Each of those parts starts at most two integration files at once.
 
 ## Why
 
@@ -56,7 +56,9 @@ The release-notes fixture runs git with only `PATH`, `HOME` and its own git sett
 
 On a busy Mac, in a run of the tests that read a change, the fresh-home boot spent 12.7 s of 15.5 s seeding the personal workspace, a chain of git the product runs below the UI, so `the fresh home on a computer with Claude Code reads as one without, and never runs it` and `a disposable home publishes the scene facts without device-management data` ran out their 5 s limits. The timed-out boot kept running with its own throwaway HOME, so the file's next test took that HOME as its own and failed too.
 
-`src/core/axi/connectorLauncher.test.ts` runs for minutes, but with no time on record the split into parts weighed it as a typical 4 seconds and put it beside the longest integration files. While four of them were at work at once, its part left 440 to 1,286 MiB free on a hosted runner of 16 GB in the four traced rounds of run 51224800963, on untouched main as on a change, and three earlier runs of a pull request lost the runner there. The file does not fill the runner by itself: once the others had ended, it and Vitest held 3 to 4 GB.
+`src/core/axi/connectorLauncher.test.ts` runs for minutes, but with no time on record the split into parts weighed it as a typical 4 seconds and put it beside the longest integration files. That part lost a hosted runner of 16 GB in three runs of a pull request and in one of two measured rounds of run 51258577925. By itself the file leaves 8.2 GB free there.
+
+The part it left ran as short of memory without it: 653 MiB free with four integration files at once, and 622 MiB with three. `integrationWorkers` counts 2 GiB for each file with its programs, but `recordReader.integration.test.ts` holds 3.6 to 4.3 GB and a child of 1 GB, `placedCallbacks.test.ts` 2.5 to 3.4 GB and `signInResume.test.ts` 2.4 to 2.8 GB, and as the longest they start together.
 
 ## Where it lives
 
@@ -82,7 +84,7 @@ tests/release-notes.test.ts (`Fixture.git`'s environment), release-notes/changes
 
 tests/browser-fresh-home.test.ts (its own `readHome` and `afterEach`), tests/phone-scene-projection.test.ts, docs/test-cohorts.md ("Budgets"), release-notes/changes/boot-tests-busy-mac.json
 
-scripts/reach-own-part.ts, scripts/unit-repeats.ts (`reachParts`, `sharedParts` and the summary's `ownPartLines`), scripts/unit-reach-links.ts (the split owners' row lists tests/reach-own-part.test.ts), tests/reach-own-part.test.ts, tests/unit-repeats.test.ts (the split tests' files leave out `OWN_PART_FILES`), docs/testing.md ("Notes"), release-notes/changes/launcher-test-own-part.json
+scripts/reach-own-part.ts, scripts/reach.vitest.config.ts, scripts/unit-repeats.ts (`reachParts`, `sharedParts`, the summary's `ownPartLines` and the `--config` of `reachArgs`), scripts/unit-reach-links.ts (the split owners' row lists tests/reach-own-part.test.ts), tests/reach-own-part.test.ts, tests/unit-repeats.test.ts (the split tests' files leave out `OWN_PART_FILES`), docs/testing.md ("Notes"), docs/test-cohorts.md, release-notes/changes/launcher-test-own-part.json
 
 ## Checked against upstream
 
@@ -108,7 +110,7 @@ Upstream main bbaf6e999 still names `journeys.yml` and `verify.yml` with `perf` 
 
 Upstream main c6e78e76da still runs the git of tests/browser-fresh-home.test.ts and tests/phone-scene-projection.test.ts below the UI, and the fresh-home file takes its stubs off before a timed-out boot ends; the fix can be offered upstream.
 
-Upstream main 8bc38014de has no `src/core/axi/connectorLauncher.test.ts`, which came with the fork's MCP connector, so the part of its own is fork-only.
+Upstream main 8bc38014de has no `src/core/axi/connectorLauncher.test.ts`, which came with the fork's MCP connector, so the part of its own is fork-only. It has the three files above and the same `integrationWorkers`, so its branch check can run as short of memory on a hosted 16 GB runner.
 
 ## For the merge
 
@@ -132,4 +134,4 @@ Keep the latency check's run by hand in docs/testing.md and its skip reason thro
 
 Keep the `vi.mock` of `utilityQos` in tests/browser-fresh-home.test.ts and tests/phone-scene-projection.test.ts, and the fresh-home `afterEach` that waits for `boot` before `vi.unstubAllEnvs()`, through a conflict there. Keep the helper's `readHome` imported under another name, so every test's `readHome` call, the Chromium test upstream's f1ce1b8766 added included, reaches the file's own `readHome`, whose boot the `afterEach` waits for.
 
-Keep `reachParts` handing its files to `withOwnParts` through a conflict in scripts/unit-repeats.ts, with upstream's own split as the body of `sharedParts`; the list of files stays in scripts/reach-own-part.ts. Keep tests/reach-own-part.test.ts in the row of scripts/unit-reach-links.ts that owns scripts/unit-reach-split-links.ts, and the split tests' files in tests/unit-repeats.test.ts free of `OWN_PART_FILES`.
+Keep `reachParts` handing its files to `withOwnParts` through a conflict in scripts/unit-repeats.ts, with upstream's own split as the body of `sharedParts`; the list of files stays in scripts/reach-own-part.ts. Keep the `--config` of `reachArgs` too, unless upstream's own limit starts no more than two integration files on a 16 GB runner. Keep tests/reach-own-part.test.ts in the row of scripts/unit-reach-links.ts that owns scripts/unit-reach-split-links.ts, and the split tests' files in tests/unit-repeats.test.ts free of `OWN_PART_FILES`.

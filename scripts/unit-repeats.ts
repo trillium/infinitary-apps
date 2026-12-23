@@ -147,6 +147,8 @@ export function reachArgs(
     "exec",
     "vitest",
     "run",
+    "--config",
+    "scripts/reach.vitest.config.ts",
     "--retry",
     "0",
     "--reporter=default",

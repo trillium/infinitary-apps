@@ -42,7 +42,7 @@ const SCENARIOS: Scenario[] = [
       return (
         panel("activity", "left:8px;top:40px;width:190px;font:13px sans-serif", crowd) +
         panel("automation", "left:210px;top:40px;width:190px;font:13px sans-serif", crowd) +
-        panel("inference-use", "left:8px;top:300px;width:190px;font:13px sans-serif", crowd) +
+        panel("claude-use", "left:8px;top:300px;width:190px;font:13px sans-serif", crowd) +
         `<p style="position:absolute;left:210px;top:300px;width:190px;margin:0;font:13px sans-serif;line-height:1.2">${WORDS.join(" ")}</p>`
       );
     },
@@ -73,7 +73,7 @@ const SCENARIOS: Scenario[] = [
         `<p style="margin:0">${"abcdefghijklmnopqrstuvwxyz".split("").join(" ")}</p>`,
       ) +
       panel(
-        "inference-use",
+        "claude-use",
         "left:8px;top:200px;width:380px;font:14px sans-serif",
         `<p style="margin:0">${"abcdefghijklmnopqrstuvwxyz".split("").join(" ")}</p>`,
       ) +

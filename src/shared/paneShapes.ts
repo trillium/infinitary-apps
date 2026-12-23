@@ -19,7 +19,7 @@ export const PANE_SHAPES = [
   { pane: "activity", shape: "fox" },
   { pane: "automation", shape: "curve" },
   // The captain's own panel: the id is the one its folder gives, not an app panel's.
-  { pane: "inference-use", shape: "bolt" },
+  { pane: "claude-use", shape: "bolt" },
 ] as const satisfies readonly { pane: string; shape: Exclude<HatShape, "default"> }[];
 
 /** The command client request Talon's file sends with the shape said (docs/talon-door.md). */

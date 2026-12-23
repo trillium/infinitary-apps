@@ -494,7 +494,7 @@ const REFUSALS: Readonly<
   "hats.line-height": () => hatsRefusal(),
   "hats.swap-activity": () => paneSwapRefusal("activity"),
   "hats.swap-automation": () => paneSwapRefusal("automation"),
-  "hats.swap-inference-use": () => paneSwapRefusal("inference-use"),
+  "hats.swap-inference-use": () => paneSwapRefusal("claude-use"),
   "hats.take": (s) => {
     if (s.recording) return m.refuseARecordingIsRunning();
     const view = hatsView();

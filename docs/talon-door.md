@@ -44,7 +44,7 @@ The page (`src/renderer/src/commandServer/runRequest.ts`) answers four ids, VS C
   Hiding leaves Cursorless on, so "take air" stops working and "take line" keeps working.
 - `cursorless.recomputeDecorations` measures the hats again.
 - `infinitary.swapPaneHats` takes a hat shape's id (`fox`, `curve` or `bolt`) as its one argument and swaps the plain hats between the card area and the pane that wears that shape, as `hats.swap-activity` and its two siblings do (`docs/hats.md`, "Pane shapes").
-  An unknown shape, a closed or folded pane and a switch that is off are refused in words.
+  An unknown shape, a closed, folded or absent pane and a switch that is off are refused in words.
 - `cursorless.showCheatsheet` runs the Open cheatsheet command (`docs/hats.md`, "The cheatsheet"), so the page is drawn in the window; with the Cheatsheet panel switch off it is refused in words.
   `talon/infinitary_cursorless.py` overrides cursorless-talon's cheat sheet action in a context of `app: infinitary` and `tag: user.cursorless`, so Talon sends this request and opens no browser tab.
 

@@ -557,7 +557,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "hats.take": () => startTaking(),
   "hats.swap-activity": () => void runPaneSwap("activity"),
   "hats.swap-automation": () => void runPaneSwap("automation"),
-  "hats.swap-inference-use": () => void runPaneSwap("inference-use"),
+  "hats.swap-inference-use": () => void runPaneSwap("claude-use"),
   "hats.line-height": () => {
     const s = useShellStore.getState();
     s.setHatsLineHeight(!s.hatsLineHeight);

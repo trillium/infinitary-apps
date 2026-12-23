@@ -52,6 +52,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [First mate tool fixes: card-less answer and flat review_of](first-mate-tool-refusals.md) | kept | none |
 | [Fork CI and test gate fixes](fork-ci-and-test-gates.md) | kept | none |
 | [The phone app built as the fork's own alpha beside the App Store app](phone-alpha-variant.md) | kept | none |
+| [Tests that a part of a card's picture lands in its place in the phone's viewer](card-picture-place-tests.md) | kept | none |
 | [An older desktop window keeps its cards when first mate cards name projects](older-desktop-card-projects.md) | kept | none |
 | [Going back from a run from source deletes the record files first](source-run-way-back.md) | kept | none |
 | [The card list's put-aside line and rows show the keyboard's focus](card-list-put-aside-focus.md) | kept | none |

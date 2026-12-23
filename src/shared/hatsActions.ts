@@ -5,7 +5,7 @@ import type { HatsSettings } from "./hats";
 import type { Appearance } from "./preferences";
 import { cursorlessCardCursorValue, hatsLineHeightValue } from "./settingValues";
 
-/** The catalog lines for the Cursorless switch, Show hats at start and the line height for hats (docs/hats.md). */
+/** The catalog lines for the Cursorless switch, Show hats at start, the line height for hats and Cursorless using the card cursor (docs/hats.md). */
 export const hatsLines = {
   hats: {
     area: "general",

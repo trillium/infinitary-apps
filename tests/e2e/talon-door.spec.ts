@@ -583,7 +583,14 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
         .toBe("release");
       // Intent (FORK-1321's plan): the take is the card's own visual selection, so the preset's keys carry on from it.
       await expect(body.locator("[data-inf-visual-caret]")).toHaveCount(1);
+      const caretLeft = () =>
+        body
+          .locator("[data-inf-visual-caret]")
+          .evaluate((caret) => caret.getBoundingClientRect().left);
+      const before = await caretLeft();
       await page.keyboard.press("Shift+ArrowRight");
+      // Chromium extends a plain page selection by itself, so the drawn caret moving is what only visual mode does.
+      await expect.poll(caretLeft).toBeGreaterThan(before);
       await expect
         .poll(() => body.locator("body").evaluate(() => String(getSelection())))
         .toBe("release ");

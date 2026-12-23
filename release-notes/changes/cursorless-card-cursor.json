@@ -6,7 +6,7 @@
       "title": "A Cursorless take in a card carries on with your keys",
       "body": "Saying take, pre or post on the words of a card now moves the card's own cursor or selection, so the next keys of your preset carry on from them, such as e in Vim or Control-F in Emacs, instead of losing the word. A take over several lines of the card is one selection. Cursorless uses the card cursor, in Settings under Keyboard, starts on; turn it off to keep the page's plain selection.",
       "area": "settings",
-      "noPicture": "The result is a word highlighted in a card that the next key extends, which a still picture cannot tell from today's plain selection.",
+      "noPicture": "The change shows only after a spoken or hat-mode take in a card, and looks like today's highlighted word plus a key strip, so no hero pair stands for the entry; the new Settings row and the card after a take were photographed for the change's review.",
       "noDocsSite": "The Keyboard page is written from the app's command list and its words, and no hand-written page covers Cursorless in a card.",
       "provenance": { "origin": "change" }
     }

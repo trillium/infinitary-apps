@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { create } from "zustand";
 import { installedBindings, installedKeymap } from "../design/core/installedKeys";
 import { focusWithRing } from "../design/focus";
-import { controllerOf } from "../plugins/frames/frameFocus";
+import { controllerOf, focusFrame } from "../plugins/frames/frameFocus";
 import { offersPointAt } from "./annotationBridge";
 import { bringIntoView, shownStageEntry } from "./cardFind";
 import { readingScrollTop } from "./cardKeys";
@@ -368,7 +368,9 @@ export function selectCardWords(): void {
  * (`hats/cardTake.ts`, docs/hats.md): the window's own cursor request, made
  * before the page is asked, so the answer that starts visual mode or the
  * cursor is honored under the rules of docs/live-prototype-security.md.
- * Null when the frame is not the body of the shown card.
+ * Null when the frame is not the body of the shown card, which then keeps
+ * focus where it was. The frame is focused first, unless it already is: a blur
+ * would end a visual selection showing and withdraw the request.
  */
 export function armCardTake(
   frame: HTMLIFrameElement,
@@ -380,6 +382,7 @@ export function armCardTake(
   }
   const cardId = entry.getAttribute("data-stage-entry-id") ?? "";
   const vim = vimModeEnabled();
+  if (document.activeElement !== frame) focusFrame(frame);
   buttonsFromCursor = null;
   typingFromCursor = null;
   attachVisualHandlers(frame, vim, isVimCursorDefault(), offersPointAt(cardId));

@@ -416,7 +416,10 @@ export const FRAME_HATS_SCRIPT = `
     var piece = line.pieces.filter(function (one) { return at >= one.at && at < one.at + (one.to - one.from); })[0];
     if (!piece) return null;
     var index = visualIndex(words, piece.node, piece.from + at - piece.at);
-    if (index === null || !visualHas(words, index) || words.text[index] !== line.text[at]) return null;
+    if (index === null || !visualHas(words, index)) return null;
+    // The read shows a source newline as a space except in preformatted text.
+    var shownChar = words.text[index];
+    if ((line.pre || shownChar !== "\\n" ? shownChar : " ") !== line.text[at]) return null;
     var code = words.text.charCodeAt(index);
     if (step < 0 && code >= 0xdc00 && code <= 0xdfff && index > 0) index -= 1;
     return index;
@@ -433,6 +436,8 @@ export const FRAME_HATS_SCRIPT = `
     }
     var words = visualWords();
     var a = hatsVisualAt(words, line, from, 1), c = hatsVisualAt(words, tail, tailTo - 1, -1);
+    // The place after a word that ends its block (before a line break, at a cell's end) holds a space only the read adds; the cursor goes on the word's last shown character instead.
+    if (data.act === "cursor" && a === null) { for (var back = from - 1; back >= 0 && a === null; back--) a = hatsVisualAt(words, line, back, 1); c = a; }
     if (a === null || c === null || c < a || (data.act === "cursor" && c !== a)) { reply("moved"); return; }
     visual.vim = data.vim === true;
     visual.page = Number(data.page) > 0 ? Number(data.page) : 400;

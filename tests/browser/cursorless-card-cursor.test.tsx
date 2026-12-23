@@ -2,11 +2,10 @@ import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import { Selection } from "../../src/renderer/src/cursorless/lib-common/index";
 import type { SetSelectionsOpts } from "../../src/renderer/src/cursorless/lib-common/types/TextEditor";
-import { editorsOver } from "../../src/renderer/src/hats/hatAllocator";
-import { readFrameLines } from "../../src/renderer/src/hats/hatFrames";
-import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
 import { NO_CARET_WORDS } from "../../src/renderer/src/hats/windowEditor";
-import { caretDrawn, cursorChar, cursorDrawn, selected, vimWindow } from "./cardVisual";
+import { ANNOTATION_TITLE } from "../fixtures/cardAnnotations";
+import { caretDrawn, cursorChar, cursorDrawn, placeWords, selected, vimWindow } from "./cardVisual";
+import { inCardBody } from "./stack";
 
 /**
  * Intent (FORK-1321's approved plan, part 1): a Cursorless take, pre or post
@@ -24,27 +23,6 @@ const SET = { focusEditor: true } as const;
 const TAKE = { ...SET, highlightWord: false } as const;
 const HIGHLIGHT = { ...SET, highlightWord: true } as const;
 
-/** The window's editor over the body's real read, and the place of `words` in it. */
-async function place(words: string, frame: HTMLIFrameElement) {
-  const lines = await readFrameLines(null);
-  const scan = scanHatLines();
-  try {
-    const all = [...scan.lines, ...lines];
-    const editors = editorsOver(all, { x: 0, y: 0 });
-    const pageLines = all.filter((line) => !line.field);
-    const line = pageLines.findIndex(
-      (one) => one.inFrame?.frame === frame && one.text.includes(words),
-    );
-    expect(line).toBeGreaterThanOrEqual(0);
-    const text = pageLines[line]?.text ?? "";
-    const from = text.indexOf(words);
-    if (!editors.page) throw new Error("no page editor");
-    return { page: editors.page, line, from, to: from + words.length, length: text.length };
-  } finally {
-    scan.release();
-  }
-}
-
 test("a take on card words starts visual mode, replaces any mark, and pre and post put the cursor", async () => {
   const { frame } = await vimWindow();
   // The door reads the page again for each command, so each step does.
@@ -53,7 +31,7 @@ test("a take on card words starts visual mode, replaces any mark, and pre and po
     edge: "word" | "pre" | "post",
     opts: SetSelectionsOpts = HIGHLIGHT,
   ) => {
-    const { page, line, from, to } = await place(words, frame);
+    const { page, line, from, to } = await placeWords(words, frame);
     const [start, end] = edge === "word" ? [from, to] : edge === "pre" ? [from, from] : [to, to];
     await page.setSelections([new Selection(line, start, line, end)], opts);
   };
@@ -82,33 +60,26 @@ test("a take on card words starts visual mode, replaces any mark, and pre and po
   await selectWords("check.", "post");
   await expect.poll(() => cursorChar()).toBe(".");
 
+  // A word before a line break, or at the end of a source line, takes post on its last character, or on the space the source line shows.
+  await inCardBody(ANNOTATION_TITLE, () => {
+    const added = document.createElement("p");
+    added.innerHTML = "Hold the brake<br>then the tail\nlands softly.";
+    document.body.append(added);
+  });
+  await selectWords("brake", "post");
+  await expect.poll(() => cursorChar()).toBe("e");
+  await selectWords("tail", "post");
+  await expect.poll(() => cursorChar()).toBe(" ");
+
   // A collapsed selection no Cursorless take, pre or post asked for keeps today's refusal.
   await expect(selectWords("queue", "pre", SET)).rejects.toThrow(NO_CARET_WORDS);
 
   // A take over two lines of the body is one visual selection.
-  const lines = await readFrameLines(null);
-  const scan = scanHatLines();
-  try {
-    const all = [...scan.lines, ...lines];
-    const editors = editorsOver(all, { x: 0, y: 0 });
-    const pageLines = all.filter((one) => !one.field);
-    const at = pageLines.findIndex(
-      (one) => one.inFrame?.frame === frame && one.text.includes("queue"),
-    );
-    const next = pageLines.findIndex(
-      (one, index) => index > at && one.inFrame?.frame === frame && one.text.trim() !== "",
-    );
-    expect(next).toBeGreaterThan(at);
-    const start = (pageLines[at]?.text ?? "").indexOf("queue");
-    await editors.page?.setSelections([new Selection(at, start, next, 3)], {
-      ...SET,
-      highlightWord: false,
-    });
-    await expect.poll(caretDrawn).toBe(true);
-    await expect.poll(() => cursorDrawn()).toBe(false);
-    await expect.poll(selected).toContain("queue");
-    expect(await selected()).toContain((pageLines[next]?.text ?? "").slice(0, 3));
-  } finally {
-    scan.release();
-  }
+  const { page, line, from, next, pageLines } = await placeWords("queue", frame);
+  expect(next).toBeGreaterThan(line);
+  await page.setSelections([new Selection(line, from, next, 3)], TAKE);
+  await expect.poll(caretDrawn).toBe(true);
+  await expect.poll(() => cursorDrawn()).toBe(false);
+  await expect.poll(selected).toContain("queue");
+  expect(await selected()).toContain((pageLines[next]?.text ?? "").slice(0, 3));
 });

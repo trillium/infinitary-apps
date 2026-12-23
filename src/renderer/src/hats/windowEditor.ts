@@ -352,30 +352,6 @@ abstract class WindowEditorBase implements EditableTextEditor {
    * line's first character, where a reveal of a whole line points; a caret
    * is the one act that takes a place between characters.
    */
-  /** Starts the card's visual mode over several lines of one body; null when the lines are not read-only words of one (`cardTake.ts`). */
-  protected async markCardLines(
-    start: { line: number; character: number },
-    end: { line: number; character: number },
-  ): Promise<true | null> {
-    const first = this.cardLine(start.line);
-    const last = this.cardLine(end.line);
-    if (!first || !last || first.code) return null;
-    for (let at = start.line; at <= end.line; at++) {
-      const frame = this.cardLine(at)?.inFrame;
-      if (!frame || frame.writable !== 0 || frame.frame !== first.inFrame?.frame) return null;
-    }
-    const marked = await markCardWords("visual", first, start.character, last, end.character);
-    if (marked === null) return null;
-    this.refuseCardMark(marked);
-    return true;
-  }
-
-  protected refuseCardMark(result: CardActResult): void {
-    if (result === "moved") throw new Error(MOVED_WORDS);
-    if (result === "none") throw new Error(NOTHING_TO_FOLLOW);
-    if (result === "locked") throw new Error(READ_ONLY_WORDS);
-  }
-
   protected async onCardPage(
     line: number,
     from: number,
@@ -400,11 +376,34 @@ abstract class WindowEditorBase implements EditableTextEditor {
       to: end,
       ...(block ? { block } : {}),
     });
+    this.refuseCardMark(result);
+    return true;
+  }
+  /** Starts the card's visual mode over several lines of one body; null when the lines are not read-only words of one (`cardTake.ts`). */
+  protected async markCardLines(
+    start: { line: number; character: number },
+    end: { line: number; character: number },
+  ): Promise<true | null> {
+    const first = this.cardLine(start.line);
+    const last = this.cardLine(end.line);
+    if (!first || !last || first.code) return null;
+    for (let at = start.line; at <= end.line; at++) {
+      const frame = this.cardLine(at)?.inFrame;
+      if (!frame || frame.writable !== 0 || frame.frame !== first.inFrame?.frame) return null;
+    }
+    const marked = await markCardWords("visual", first, start.character, last, end.character);
+    if (marked === null) return null;
+    this.refuseCardMark(marked);
+    return true;
+  }
+
+  /** Throws the refusal a page's answer other than done stands for. */
+  protected refuseCardMark(result: CardActResult): void {
     if (result === "moved") throw new Error(MOVED_WORDS);
     if (result === "none") throw new Error(NOTHING_TO_FOLLOW);
     if (result === "locked") throw new Error(READ_ONLY_WORDS);
-    return true;
   }
+
   /** Whether the text a line named is no longer what the window shows there. */
   protected abstract moved(line: number): boolean;
 

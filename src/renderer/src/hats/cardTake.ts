@@ -1,6 +1,6 @@
 import { useShellStore } from "../app/store";
 import { armCardTake } from "../cards/cardVisual";
-import { controllerOf, focusFrame } from "../plugins/frames/frameFocus";
+import { controllerOf } from "../plugins/frames/frameFocus";
 import type { CardActResult } from "./frameActs";
 import type { HatLine } from "./hatTargets";
 
@@ -45,8 +45,6 @@ export async function markCardWords(
   if (a.frame !== b.frame || a.seq !== b.seq || b.index < a.index) return null;
   const controller = controllerOf(a.frame);
   if (!controller) return null;
-  // The page answers only while focus is on its frame; a frame already focused keeps it, since a blur would end a visual selection showing and withdraw the request.
-  if (document.activeElement !== a.frame) focusFrame(a.frame);
   const armed = armCardTake(a.frame, act);
   if (!armed) return null;
   const several = first !== last;

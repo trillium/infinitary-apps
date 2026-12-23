@@ -56,10 +56,10 @@ async function actInFrame(
   hat: PlacedHat,
   to: number,
   text?: string,
+  visual = false,
 ): Promise<string | null> {
-  // A take on a card body's words starts its visual mode when Cursorless uses the card cursor (cardTake.ts).
-  const marked =
-    act === "take" ? await markCardWords("visual", hat.line, hat.from, hat.line, to) : null;
+  // `visual` is a hat-mode take or point: on a card body's words it starts visual mode when Cursorless uses the card cursor (cardTake.ts), where a copy keeps the page selection.
+  const marked = visual ? await markCardWords("visual", hat.line, hat.from, hat.line, to) : null;
   const result =
     marked ??
     (await actOnCardLine(hat.line, {
@@ -163,7 +163,7 @@ function runInFrame(action: HatAction, hat: PlacedHat, returnTo: Field | null): 
   switch (action) {
     case "take":
     case "point":
-      return { done: true, later: actInFrame("take", hat, hat.to) };
+      return { done: true, later: actInFrame("take", hat, hat.to, undefined, true) };
     case "copy":
       return {
         done: true,

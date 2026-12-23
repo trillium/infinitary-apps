@@ -11,6 +11,6 @@ What the first mate is now told, while the Short reload after a condense switch 
 With the switch off the context is today's text, byte for byte.
 
 Homes: the index shape is the context block (`src/core/orchestrator/foldIndex.ts`); the two lines of wording are the context's own `delivery` and `recovery`, and name tools through `seatTool`.
-The fixed context grows by one catalog line and one enum value: `ACTIONS["short-reload"].line` (`src/shared/shortReloadActions.ts`) tells the first mate that Short reload after a condense (Settings, General) can be turned on or off when the captain asks, and `short-reload` joins `app_change`'s action enum (a few tokens). The index wording itself is served in a context block, not in the prompt.
+The fixed context grows by one enum value alone: `short-reload` joins `app_change`'s action enum (a few tokens). `ACTIONS["short-reload"].line` (`src/shared/shortReloadActions.ts`) is served only when the first mate reads `app_state`: it says Short reload after a condense (Settings, General) can be turned on or off when the captain asks. The index wording itself is served in a context block, not in the prompt.
 
 Served sentences removed or altered (`node scripts/served-sentences.ts`), first mate: none. The two lines are new constants beside the unchanged `DELIVERY_COMPLETE` and `FOLD_RECOVERY`, served only while the switch is on.

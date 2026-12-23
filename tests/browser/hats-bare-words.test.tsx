@@ -1,5 +1,6 @@
 import type { CardAction } from "@shared/cards";
 import { expect, test } from "vitest";
+import { PENDING_LABEL } from "../../src/renderer/src/design/core/Button";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
@@ -15,10 +16,11 @@ import { openSize, openWindow } from "./window";
  * left out"). Each of ⌘1 to ⌘4 still presses its own choice once the hats
  * are gone. The first mate's own Working line is
  * tests/browser/hats-working-bare.test.tsx's. Fixture: a first mate decision
- * card with five choices and a quiet Explain more, and a live call's chip
- * over the maximized card. Failure: a hat over a choice that has a key or
- * over the chip's Working, a fifth choice, Chat or the title without hats,
- * or a choice key pressing another choice.
+ * card with five choices and a quiet Explain more, the fifth choice pressed
+ * while the core holds the answer, and a live call's chip over the maximized
+ * card. Failure: a hat over a choice that has a key, over a pressed button's
+ * Working… or over the chip's Working, a fifth choice, Chat or the title
+ * without hats, or a choice key pressing another choice.
  */
 
 const CARD_ID = "card-hats-bare-words";
@@ -77,6 +79,34 @@ test("a card's first four choices wear no hat and their keys still press them, w
   expect(await pressedBy(2)).toBe("later");
   expect(await pressedBy(3)).toBe("project");
   expect(await pressedBy(4)).toBe("ask");
+
+  // Section: the fifth choice, pressed and held in flight, reads Working… with no hat on it.
+  // Appearance's switch turned off keeps a pressed choice on its card until its answer.
+  const { useShellStore } = await import("../../src/renderer/src/app/store");
+  useShellStore.setState({ choiceLeavesAtOnce: false });
+  let release = () => {};
+  bridge.answer(
+    "inf:cards:act",
+    () =>
+      new Promise((resolve) => {
+        release = () => resolve({ refusal: HELD });
+      }),
+  );
+  const before = hatWordsOver(footer("keep"));
+  footer("keep").click();
+  const pendingHats = () => {
+    const button = footer("keep");
+    if (button?.innerText !== PENDING_LABEL) return `not pending: ${button?.innerText}`;
+    return hatWordsOver(button);
+  };
+  // The overlay swaps its hats in one step, so the label's hats are gone only once it read the pending label.
+  await expect.poll(pendingHats).not.toEqual(before);
+  expect(pendingHats()).toEqual([]);
+  release();
+  await expect.poll(() => footer("keep")?.disabled).toBe(false);
+  useShellStore.setState({ choiceLeavesAtOnce: true });
+  await bodyDrawn(TITLE);
+  await stageAtRest();
 
   // Section: over the maximized card, a live call's chip says Working with no hat on it.
   const { useCallStore } = await import("../../src/renderer/src/call/callController");

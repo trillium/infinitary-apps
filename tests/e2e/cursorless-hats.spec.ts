@@ -35,7 +35,14 @@ import {
 
 const CARD_TITLE = "Name the export file";
 
-/** Seeds the card both journeys show, whose Approve button is the window's one control with a word on it. */
+/**
+ * The button the hat-mode steps bring, chuck and follow: the seeded card's
+ * fifth choice, which keeps its hats, since the four choices ⌘1 to ⌘4 press
+ * wear none (docs/hats.md, "Where hats are left out").
+ */
+const BUTTON_WORD = "Approve";
+
+/** Seeds the card both journeys show, with Approve as its fifth choice. */
 function seedHatsCard(userDataDir: string): void {
   const db = openDatabase(userDataDir);
   try {
@@ -45,7 +52,13 @@ function seedHatsCard(userDataDir: string): void {
       meta: "firstmate",
       title: CARD_TITLE,
       body: `<p>Which name should the file take?</p><input type="text" name="file" aria-label="File name">`,
-      actions: [{ id: "approve", label: "Approve", variant: "primary", default: true }],
+      actions: [
+        { id: "approve", label: BUTTON_WORD, variant: "primary" },
+        { id: "hold", label: "Hold" },
+        { id: "later", label: "Later" },
+        { id: "skip", label: "Skip" },
+        { id: "wait", label: "Wait", default: true },
+      ],
       priority: 30,
       status: "ready",
       createdAt: Date.now(),
@@ -285,24 +298,7 @@ test("hats are on from the start, Settings turns them off and on, and they name 
     await test.step("bring writes a word of a button into the message box that had focus", async () => {
       await promptInput(page).fill("");
       await focusOn(promptInput(page));
-      const buttonWord = () =>
-        page.evaluate(() => {
-          for (const hat of document.querySelectorAll<HTMLElement>(
-            "[data-hats-overlay] [data-hat]",
-          )) {
-            const at = hat.getBoundingClientRect();
-            const under = document.elementFromPoint(at.left + at.width / 2, at.bottom + 4);
-            if (
-              under?.closest("button, a[href], [role='button']") &&
-              !under.closest("[data-composer-field]")
-            )
-              return hat.dataset.hatWord ?? "";
-          }
-          return "";
-        });
-      await expect.poll(buttonWord).not.toBe("");
-      const word = await buttonWord();
-      expect(word).not.toBe("");
+      const word = BUTTON_WORD;
       await runCommand(app, page, ...TAKE);
       await expect(page.locator("[data-hats-status]")).toBeVisible();
       const hat = await untilHat(page, word, "button");
@@ -334,21 +330,7 @@ test("hats are on from the start, Settings turns them off and on, and they name 
     });
 
     await test.step("chuck refuses in words on text that is not a message box", async () => {
-      const word = await page.evaluate(() => {
-        for (const hat of document.querySelectorAll<HTMLElement>(
-          "[data-hats-overlay] [data-hat]",
-        )) {
-          const at = hat.getBoundingClientRect();
-          const under = document.elementFromPoint(at.left + at.width / 2, at.bottom + 4);
-          if (
-            under?.closest("button, a[href], [role='button']") &&
-            !under.closest("[data-composer-field]")
-          )
-            return hat.dataset.hatWord ?? "";
-        }
-        return "";
-      });
-      expect(word).not.toBe("");
+      const word = BUTTON_WORD;
       const before = await page.locator("body").innerText();
       await runCommand(app, page, ...TAKE);
       await expect(page.locator("[data-hats-status]")).toBeVisible();
@@ -374,23 +356,7 @@ test("hats are on from the start, Settings turns them off and on, and they name 
           true,
         );
       });
-      const word = await page.evaluate(() => {
-        for (const hat of document.querySelectorAll<HTMLElement>(
-          "[data-hats-overlay] [data-hat]",
-        )) {
-          const at = hat.getBoundingClientRect();
-          const under = document.elementFromPoint(at.left + at.width / 2, at.bottom + 4);
-          const control = under?.closest("button, a[href], [role='button']");
-          if (
-            control &&
-            !control.closest("[data-hats-overlay]") &&
-            !control.hasAttribute("disabled")
-          )
-            return hat.dataset.hatWord ?? "";
-        }
-        return "";
-      });
-      expect(word).not.toBe("");
+      const word = BUTTON_WORD;
       await runCommand(app, page, ...TAKE);
       await expect(page.locator("[data-hats-status]")).toBeVisible();
       const hat = await untilHat(page, word, "button");

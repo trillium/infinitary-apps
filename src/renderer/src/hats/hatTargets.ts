@@ -220,7 +220,9 @@ function hitsWord(element: Element, x: number, y: number): boolean {
  * card's first four choices carry `data-card-choice`, the index ⌘1 to ⌘4
  * press by, so a hat over them only repeats a command; a fifth or later
  * choice has no such key and no mark, so it keeps its hats. The Working
- * words say the first mate, a call or a crewmate is busy, which nothing acts on.
+ * words say the first mate, a call or a crewmate is busy, which nothing acts on;
+ * a pressed button reads Working… while its press is in flight, and Button marks
+ * only that state both busy and disabled, so the hat could press nothing.
  */
 const BARE_WORDS = [
   "[data-card-choice]",
@@ -228,6 +230,7 @@ const BARE_WORDS = [
   '[data-conversation-words][data-state="working"]',
   '[data-call-chip="working"] .call-words',
   '[data-crew-state-word="working"]',
+  'button[aria-busy="true"]:disabled',
 ].join(", ");
 
 /**

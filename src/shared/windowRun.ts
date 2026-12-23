@@ -228,23 +228,22 @@ export const PHONE_WINDOW_ACTIONS = [
 ] as const;
 export type PhoneWindowAction = (typeof PHONE_WINDOW_ACTIONS)[number];
 
-/** `android` is false for what only the iPhone's screens have: tasks, their record's tabs and the message box. */
 export const PHONE_WINDOW_COMMANDS = {
-  "cards.next": { does: "next-card", android: true },
-  "cards.previous": { does: "previous-card", android: true },
-  "cards.go-to": { does: "go-to-card", android: true },
-  "tasks.go-to": { does: "go-to-task", android: false },
-  "cards.show-info": { does: "show-info", android: false },
-  "cards.show-cards": { does: "show-cards", android: false },
-  "cards.show-files": { does: "show-files", android: false },
-  "cards.show-activity": { does: "show-activity", android: false },
-  "cards.show-crewmate": { does: "show-crewmate", android: false },
-  "cards.next-tab": { does: "next-tab", android: false },
-  "cards.previous-tab": { does: "previous-tab", android: false },
-  "focus.main-message": { does: "message-box", android: false },
-  "cards.done": { does: "done", android: true },
-  "cards.decline": { does: "decline", android: true },
-} as const satisfies Partial<Record<CommandId, { does: PhoneWindowAction; android: boolean }>>;
+  "cards.next": { does: "next-card" },
+  "cards.previous": { does: "previous-card" },
+  "cards.go-to": { does: "go-to-card" },
+  "tasks.go-to": { does: "go-to-task" },
+  "cards.show-info": { does: "show-info" },
+  "cards.show-cards": { does: "show-cards" },
+  "cards.show-files": { does: "show-files" },
+  "cards.show-activity": { does: "show-activity" },
+  "cards.show-crewmate": { does: "show-crewmate" },
+  "cards.next-tab": { does: "next-tab" },
+  "cards.previous-tab": { does: "previous-tab" },
+  "focus.main-message": { does: "message-box" },
+  "cards.done": { does: "done" },
+  "cards.decline": { does: "decline" },
+} as const satisfies Partial<Record<CommandId, { does: PhoneWindowAction }>>;
 
 /**
  * The phone's own answers, read in a terminal, so they stay English like

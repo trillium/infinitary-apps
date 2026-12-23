@@ -143,7 +143,7 @@ class PhoneSession(
     private val _lastTurn = MutableStateFlow<JsonElement?>(null)
     /** The computer's last turn, with each message this phone is taking back marked taken back at the tap. */
     val lastTurn: StateFlow<JsonElement?> = _lastTurn.asStateFlow()
-    /** Answers the first mate's screen commands; the app sets its `screen` while Home shows. */
+    /** Answers the first mate's screen commands; the workspace sets its `screen` while it shows. */
     val windowRuns = PhoneWindowRuns()
     private var syncedTurn: JsonElement? = null
     private val _firstRun = MutableStateFlow<PhoneFirstRun?>(null)
@@ -847,8 +847,8 @@ class PhoneSession(
     private fun answerWindowRun(ask: JsonElement) {
         val id = ask["id"].text ?: return
         val channel = ask["channel"].text ?: return
-        val result = windowRuns.answer(channel, ask["args"].list)
         scope.launch {
+            val result = windowRuns.answer(channel, ask["args"].list)
             runCatching { change(PhoneCardRequest.`viewAnswer`, listOf(JsonPrimitive(id), PhoneJson.obj("ok" to JsonPrimitive(true), "result" to result))) }
         }
     }

@@ -139,7 +139,6 @@ import com.getinfinitary.kit.PhoneNewWalk
 import com.getinfinitary.kit.PhonePictureBudget
 import com.getinfinitary.kit.PhoneReach
 import com.getinfinitary.kit.PhoneRunButton
-import com.getinfinitary.kit.PhoneRunHome
 import com.getinfinitary.kit.PhoneSecretAsk
 import com.getinfinitary.kit.PhoneSecretBring
 import com.getinfinitary.kit.PhoneSecrets
@@ -219,13 +218,6 @@ fun HomeStage(
             view.performHapticFeedback(if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.VIRTUAL_KEY)
         }
     }
-    // The first mate's screen commands reach Home through this, with or without a card up (`PhoneRunHome`); the card row
-    // fills in its moves while it shows, and the swipe deck, which has none, leaves the commands answering try again.
-    val runHome = remember(session) { PhoneRunHome(known = { session.cards.value }, canChange = { session.canChange }) }
-    DisposableEffect(runHome) {
-        session.windowRuns.screen = runHome
-        onDispose { session.windowRuns.screen = null }
-    }
     // An empty stage is the crew's: the scene draws under the whole window and this frame lines it up (`CrewStage`).
     val firstRun by session.firstRun.collectAsState()
     val lastTurn by session.lastTurn.collectAsState()
@@ -234,7 +226,7 @@ fun HomeStage(
     if (stage.isEmpty() && greets) StageGreeting(session, scene, focus, modifier.fillMaxWidth(), frosted, openTask, greetingDraft!!)
     else if (stage.isEmpty()) CrewStage(session, scene, focus, modifier.fillMaxWidth(), frosted, openTask)
     else if (swipe) CardDeck(session, stage, bodies, fieldPhotos, modifier, panels, pagerKeys, keeper, typing, pagerAside, snug, inView, onHidePast, scene)
-    else CardRow(session, stage, bodies, runHome, fieldPhotos, modifier, panels, pagerKeys, keeper, typing, pagerAside, snug, inView, onHidePast)
+    else CardRow(session, stage, bodies, fieldPhotos, modifier, panels, pagerKeys, keeper, typing, pagerAside, snug, inView, onHidePast)
 }
 
 /** The stage's rule: cards awaiting their author leave it unless sent back, and cards put aside wait on their task's row. */
@@ -319,10 +311,18 @@ internal fun since(context: Context, at: Long): String {
     return if (DateUtils.isToday(at)) time else DateUtils.formatDateTime(context, at, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH) + " " + time
 }
 
-/** The shown card's Done and Decline, which a window run presses; the page of the card sets it while it is shown. */
-private class RunPane {
+/**
+ * The shown card's Done and Decline, which a window run presses (`PhoneRunHome.pressShown`): the card sets them while it is
+ * shown, in the row and in the swipe deck alike, as [CardTurnKeys] holds its turn.
+ */
+internal object RunPane {
     @Volatile var card: String? = null
     @Volatile var press: ((PhoneRunButton) -> String?)? = null
+
+    fun press(button: PhoneRunButton): String? {
+        val press = press?.takeIf { card == button.card } ?: return PhoneWindowRun.notRun
+        return press(button)
+    }
 }
 
 /**
@@ -346,7 +346,7 @@ class PagerKeys {
  */
 @Composable
 private fun CardRow(
-    session: PhoneSession, stage: List<PhoneCard>, bodies: MutableMap<String, Int>, runHome: PhoneRunHome, fieldPhotos: CardFieldPhotos, modifier: Modifier, panels: PanelsModel?, pagerKeys: PagerKeys?, keeper: CardBodyKeeper?,
+    session: PhoneSession, stage: List<PhoneCard>, bodies: MutableMap<String, Int>, fieldPhotos: CardFieldPhotos, modifier: Modifier, panels: PanelsModel?, pagerKeys: PagerKeys?, keeper: CardBodyKeeper?,
     typing: CardTyping?, pagerAside: Boolean, snug: Boolean, inView: (PhoneCard?) -> Unit, onHidePast: () -> Unit,
 ) {
     val palette = LocalPalette.current
@@ -437,21 +437,6 @@ private fun CardRow(
         val kept = stage.indices.filter { abs(it - pager.currentPage) <= neighbours || (shownIndex >= 0 && abs(it - shownIndex) <= neighbours) }
         keeper?.keep(only = kept.map { stage[it].id }.toSet())
     }
-    // The first mate's next, previous, Go to a card, Done and Decline commands move this row as its pager and buttons do.
-    val runPane = remember { RunPane() }
-    val liveStage by rememberUpdatedState(stage)
-    DisposableEffect(runHome) {
-        runHome.row = PhoneRunHome.Row(
-            front = { liveStage.getOrNull(pager.currentPage)?.id },
-            page = { delta -> scope.launch { pager.animateScrollToPage((pager.currentPage + delta + liveStage.size) % liveStage.size) } },
-            show = { card -> scope.launch { liveStage.indexOfFirst { it.id == card }.takeIf { it >= 0 }?.let { pager.animateScrollToPage(it) } } },
-            press = press@{ button ->
-                val press = runPane.press?.takeIf { runPane.card == button.card } ?: return@press PhoneWindowRun.notRun
-                press(button)
-            },
-        )
-        onDispose { runHome.row = null }
-    }
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         HorizontalPager(
             state = pager,
@@ -468,7 +453,7 @@ private fun CardRow(
                 if (card.panelEntryId != null && panels != null) PanelCardPage(panels, card.id, shown = pager.currentPage == index)
                 else CardPage(
                     session, card, shown = pager.currentPage == index, keepsBody = abs(pager.currentPage - index) <= neighbours, bodies, keeper, fieldPhotos, typing, snug,
-                    atRest = !departing && pager.settledPage == index && !pager.isScrollInProgress, onRead = { walk = walk.reading(card) }, onHidePast = onHidePast, runPane = runPane,
+                    atRest = !departing && pager.settledPage == index && !pager.isScrollInProgress, onRead = { walk = walk.reading(card) }, onHidePast = onHidePast,
                 )
             }
         }
@@ -598,7 +583,7 @@ internal fun NewCards(count: Int, onPress: () -> Unit) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun CardPage(
-    session: PhoneSession, card: PhoneCard, shown: Boolean, keepsBody: Boolean, bodies: MutableMap<String, Int>, keeper: CardBodyKeeper?, fieldPhotos: CardFieldPhotos, typing: CardTyping?, snug: Boolean, runPane: RunPane,
+    session: PhoneSession, card: PhoneCard, shown: Boolean, keepsBody: Boolean, bodies: MutableMap<String, Int>, keeper: CardBodyKeeper?, fieldPhotos: CardFieldPhotos, typing: CardTyping?, snug: Boolean,
     atRest: Boolean = shown, onRead: () -> Unit = {}, onHidePast: () -> Unit,
     /** Swipe to decide's deck, which the shown card tells how it stands and hands the press a throw holds. */
     deck: CardDeckBridge? = null,
@@ -1201,8 +1186,8 @@ internal fun CardPage(
     // While this is the shown card, a window run's Done or Decline presses its buttons as a tap does, on the main thread.
     SideEffect {
         if (shown) {
-            runPane.card = card.id
-            runPane.press = press@{ button ->
+            RunPane.card = card.id
+            RunPane.press = press@{ button ->
                 if (busy) return@press PhoneWindowRun.busy
                 scope.launch {
                     when (button.kind) {
@@ -1214,7 +1199,7 @@ internal fun CardPage(
             }
         }
     }
-    DisposableEffect(shown, card.id) { onDispose { if (runPane.card == card.id) { runPane.card = null; runPane.press = null } } }
+    DisposableEffect(shown, card.id) { onDispose { if (RunPane.card == card.id) { RunPane.card = null; RunPane.press = null } } }
     val shape = RoundedCornerShape(PhoneTheme.cardRadius)
     val shadow = PhoneTheme.cardShadows(dark).firstOrNull()
     val keyboardNow = rememberKeyboardUp()

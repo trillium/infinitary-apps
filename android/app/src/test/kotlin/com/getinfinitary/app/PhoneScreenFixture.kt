@@ -18,6 +18,8 @@ import androidx.compose.ui.test.onRoot
 import androidx.test.core.app.ApplicationProvider
 import com.getinfinitary.app.scene.CrewSceneHost
 import com.getinfinitary.kit.JoinedMac
+import com.getinfinitary.kit.PhoneCardRequest
+import com.getinfinitary.kit.list
 import com.getinfinitary.kit.PhoneReach
 import com.getinfinitary.kit.PhoneRequest
 import com.getinfinitary.kit.PhoneSession
@@ -161,10 +163,15 @@ abstract class PhoneScreenFixture {
         resolver.openOutputStream(screenshot)!!.use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
         context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newUri(resolver, "Screenshot", screenshot))
     }
+
+    /** The first mate's `inf:view:ask` live frame, as the core sends it to this phone. */
+    protected fun ask(computer: StandInComputer, id: String, vararg words: Any?) = computer.frame(
+        "t" to "live", "channel" to "inf:view:ask",
+        "payload" to mapOf("id" to id, "deviceId" to "phone-1", "channel" to "inf:window:run", "args" to words.toList()),
+    )
+
+    protected fun answerTo(computer: StandInComputer, id: String): JsonElement {
+        until { computer.invokes.any { it["channel"].text == PhoneCardRequest.`viewAnswer`.raw && it["args"].list[0].text == id } }
+        return computer.invokes.last { it["channel"].text == PhoneCardRequest.`viewAnswer`.raw && it["args"].list[0].text == id }["args"].list[1]["result"]!!
+    }
 }
-
-// A tablet held sideways, as the pictures' own Wide look (pictures/PictureVariant.kt) draws it.
-internal const val WIDE = "w1280dp-h800dp-xhdpi"
-
-/** The test clock's frame in milliseconds, `MainTestClock`'s default. */
-internal const val FRAME_MS = 16

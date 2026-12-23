@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "own-agreement-runs-skip-comment-wait",
+      "reason": "Internal: the contributor agreement check's runs for the project's own pull requests no longer wait behind a comment's run of the same pull request; nothing a person sees in the app changes."
+    }
+  ]
+}

@@ -5,8 +5,8 @@ import { describe, expect, it } from "vitest";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // Intent: the captain's ask for FORK-1337's publish-release part - a running fork build with
-// no release gets its tag pushed at its own commit and its release sent, once, through the
-// forge tools; a tag that names other code is refused.
+// no release gets its release sent, once, through the
+// forge tools, which makes the tag at its own commit; a tag that names other code is refused.
 
 const SCRIPT = join(import.meta.dirname, "..", "scripts", "fork-publish-release.mjs");
 const VERSION = "0.8.20+20261222.1433";
@@ -148,7 +148,7 @@ const posts = (dir: string) =>
     : [];
 
 describe("publishing a fork build's release", () => {
-  it("pushes the build's commit as its tag, sends the release once, and does nothing the second time", () => {
+  it("has the release request make the tag at the build's commit, sends it once, and does nothing the second time", () => {
     const env = scratch();
     const commit = sh(env.repo, "rev-parse", "HEAD");
     const { app, record } = bundle(env.dir, commit);

@@ -411,6 +411,42 @@ export const FRAME_HATS_SCRIPT = `
     hatsEdit(box, box.selectionStart, box.selectionEnd, text);
     reply("done");
   }
+  // Where a hat line's character is in visualWords' text, the character visual mode draws; null when that character is not shown or the read no longer says what the page does.
+  function hatsVisualAt(words, line, at, step) {
+    var piece = line.pieces.filter(function (one) { return at >= one.at && at < one.at + (one.to - one.from); })[0];
+    if (!piece) return null;
+    var index = visualIndex(words, piece.node, piece.from + at - piece.at);
+    if (index === null || !visualHas(words, index) || words.text[index] !== line.text[at]) return null;
+    var code = words.text.charCodeAt(index);
+    if (step < 0 && code >= 0xdc00 && code <= 0xdfff && index > 0) index -= 1;
+    return index;
+  }
+  // A Cursorless take, pre or post on a card body's read-only words starts the body's visual mode or its cursor (docs/hats.md, "Cursorless on the card cursor"). Like every act it names words of the read and is refused when they moved; the window's own cursor request answers the draw (cardTake.ts), and no words are posted.
+  function hatsMark(data, line, from, to, reply, round) {
+    if (line.field) { reply("none"); return; }
+    var tail = line, tailTo = to;
+    if (data.lineEnd !== undefined) {
+      tail = Number.isSafeInteger(data.lineEnd) && data.lineEnd > data.line ? round.lines[data.lineEnd] : null;
+      tailTo = data.endTo;
+      var endWord = typeof data.endWord === "string" ? data.endWord : "";
+      if (!tail || tail.field || !Number.isSafeInteger(tailTo) || tailTo > tail.text.length || !endWord || endWord.length > tailTo || tail.text.slice(tailTo - endWord.length, tailTo) !== endWord || !hatsLive(tail, tailTo - endWord.length, tailTo)) { reply("moved"); return; }
+    }
+    var words = visualWords();
+    var a = hatsVisualAt(words, line, from, 1), c = hatsVisualAt(words, tail, tailTo - 1, -1);
+    if (a === null || c === null || c < a || (data.act === "cursor" && c !== a)) { reply("moved"); return; }
+    visual.vim = data.vim === true;
+    visual.page = Number(data.page) > 0 ? Number(data.page) : 400;
+    visual.goal = null; visual.typingFrom = null; visual.typingField = null; visual.clicked = null; visual.kept = null;
+    // A take ends Point at as a click on a word does, and replaces any cursor or selection already drawn.
+    if (annotation.mode) { annotation.mode = false; annotation.current = null; paintAnnotations(); post({ type: "point-exit" }); }
+    var drawn;
+    if (data.act === "cursor") drawn = cursorDraw(words, a, { focus: "card" });
+    else {
+      if (document.activeElement === document.body || !document.activeElement) { document.body.tabIndex = -1; document.body.focus({ preventScroll: true }); }
+      drawn = visualDraw(words, a, c);
+    }
+    reply(drawn ? "done" : "moved");
+  }
   function hatsAct(data) {
     if (data.act === "insert") { hatsInsert(data); return; }
     // A spoken phrase names the hats drawn when it began, which an earlier read may hold; each line is still checked live below.
@@ -421,7 +457,7 @@ export const FRAME_HATS_SCRIPT = `
     var from = data.from, to = data.to, word = typeof data.word === "string" ? data.word : "";
     // A take of one block of code may run on to a later line of the same block; the later line is checked as the first is.
     var tail = null;
-    if (data.lineEnd !== undefined) {
+    if (data.lineEnd !== undefined && data.act === "take") {
       tail = data.act === "take" && Number.isSafeInteger(data.lineEnd) && data.lineEnd > data.line ? round.lines[data.lineEnd] : null;
       var endWord = typeof data.endWord === "string" ? data.endWord : "";
       if (!tail || tail.field || line.field || !line.code || !tail.code || tail.code[0] !== line.code[0] || !Number.isSafeInteger(data.endTo) || data.endTo < 1 || data.endTo > tail.text.length || to !== line.text.length || !endWord || tail.text.slice(0, data.endTo) !== endWord || !hatsLive(tail, 0, data.endTo)) { reply("moved"); return; }
@@ -438,6 +474,7 @@ export const FRAME_HATS_SCRIPT = `
       var current = line.field.value.slice(line.base + from, line.base + from + word.length);
       if (!line.field.isConnected || current !== word) { reply("moved"); return; }
     } else if (!hatsLive(line, from, to)) { reply("moved"); return; }
+    if (data.act === "visual" || data.act === "cursor") { hatsMark(data, line, from, to, reply, round); return; }
     if (data.act === "caret") {
       line.field.focus({ preventScroll: true });
       line.field.setSelectionRange(line.base + from, line.base + from);

@@ -3,7 +3,7 @@ import type { ActionLine } from "./actions";
 import type { CheatsheetSettings } from "./cursorlessCheatsheet";
 import type { HatsSettings } from "./hats";
 import type { Appearance } from "./preferences";
-import { hatsLineHeightValue } from "./settingValues";
+import { cursorlessCardCursorValue, hatsLineHeightValue } from "./settingValues";
 
 /** The catalog lines for the Cursorless switch, Show hats at start and the line height for hats (docs/hats.md). */
 export const hatsLines = {
@@ -60,5 +60,19 @@ export const hatsLines = {
     readValue: hatsLineHeightValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `line height for hats ${v.on ? "on" : "off"}`,
+  },
+  "cursorless-card-cursor": {
+    fields: ["cursorlessCardCursor"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Cursorless uses the card cursor (Settings, Keyboard, Cursorless), when asked: on (the default) makes a Cursorless take, pre or post on the words of the shown card's body start that card's visual mode or cursor, so the preset's own keys carry on from them; off keeps a take as a plain page selection and pre and post refused on those words.",
+    toRequest: (v, current) => [{ ...(current as Appearance), cursorlessCardCursor: v.on }],
+    readValue: cursorlessCardCursorValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `Cursorless uses the card cursor ${v.on ? "on" : "off"}`,
   },
 } as const satisfies Record<string, ActionLine>;

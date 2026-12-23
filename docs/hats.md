@@ -23,6 +23,7 @@ A row an older or newer build wrote that this build cannot read is the defaults,
 | Hat size | `cursorless.hatSizeAdjustment` | 0 percent |
 | Hat height | `cursorless.hatVerticalOffset` | 0 percent |
 | Line height for hats | none: Infinitary's own, this Mac's look | on |
+| Cursorless uses the card cursor | none: Infinitary's own, this Mac's look | on |
 
 VS Code's other Cursorless settings stay at their defaults: penalties, stability, redraw delay, word separators, theme colors and keyboard mode.
 
@@ -152,6 +153,13 @@ The queries are Cursorless's, copied for those ids at the pinned commit into `sr
 The grammars, parser wasm and queries are built into the renderer's assets and are the app's only addition; the package that holds the grammars is a build-time input, so the packaged app carries no second copy.
 A take that runs over several lines of a card's block selects them as one, inside that block only: `hats-act` carries the later line (`lineEnd`, `endTo`, `endWord`), and the page refuses it, in words, when either end moved or the later line is in another block or in prose.
 Code is read-only, so scopes select, copy and flash there and the edits stay refused in words.
+
+## Cursorless on the card cursor
+
+Cursorless uses the card cursor, on by default and greyed while Cursorless is off, is part of the look (`cursorlessCardCursor`, the `cursorless-card-cursor` row, written only while off, and the first mate's `cursorless-card-cursor` line), like Line height for hats.
+While it is on, a take or point on read-only words of the shown card's body, a multi-line take over them, and a pre or post there, go through `hats-act` with the acts `visual` and `cursor` (`src/renderer/src/hats/cardTake.ts`, `hatsMark` in `frameHatsScript.ts`) instead of `take`: the window makes its own cursor request first (`armCardTake` in `cardVisual.ts`), and the page checks the words against its read, as for any act, and draws the card's own visual selection or cursor, posting no words.
+The act reaches only the body of the shown card, never a text box, a panel's page or a past card, and only a take, pre or post (`SetSelection`) or a hat-mode take reaches it; a selection another command sets first, such as a copy's, keeps the page selection.
+`docs/keyboard.md`, "Cursorless on the card cursor" holds what the keys do, and `docs/live-prototype-security.md`, "Cursorless on the card cursor" the permissions.
 
 ## Hat colors
 

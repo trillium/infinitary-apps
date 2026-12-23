@@ -32,10 +32,11 @@ export const strip = () => document.querySelector("[data-visual-keys]");
 export async function vimWindow(
   title = ANNOTATION_TITLE,
   input?: unknown,
+  preset: "vim" | "emacs" = "vim",
 ): Promise<{ bridge: FakeBridge; frame: HTMLIFrameElement; home: Answers }> {
   const home = await seededHome(input);
   const bridge = fakeBridge(home);
-  const vim = { saved: presetKeymap("vim"), unreadable: false };
+  const vim = { saved: presetKeymap(preset), unreadable: false };
   bridge.answer("inf:keyboard:keymap", keymapSnapshot(vim, 1));
   // The window tells main its panels' commands and installs the keys main answers.
   bridge.answer("inf:keyboard:panels", (panels) =>

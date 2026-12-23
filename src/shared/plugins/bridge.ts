@@ -925,7 +925,7 @@ export type HostMessage =
       type: "hats-act";
       document: string;
       seq: number;
-      act: "take" | "follow" | "edit" | "insert" | "scroll" | "caret";
+      act: "take" | "follow" | "edit" | "insert" | "scroll" | "caret" | "visual" | "cursor";
       line: number;
       from: number;
       to: number;
@@ -933,10 +933,17 @@ export type HostMessage =
       text?: string;
       /** Where `scroll` puts the word in the page's view; the nearest edge when absent. */
       block?: "start" | "center" | "end";
-      /** A `take` of one block of code that runs on to line `lineEnd` of the read, ending at `endTo`; `word` then runs to the end of `line`, and `endWord` is the characters of `lineEnd` before `endTo`. */
+      /** A `take` of one block of code, or a `visual` over several lines of the body, that runs on to line `lineEnd` of the read, ending at `endTo`; `word` then runs to the end of `line`, and `endWord` is the characters of `lineEnd` before `endTo`. */
       lineEnd?: number;
       endTo?: number;
       endWord?: string;
+      /**
+       * `visual` starts the card's visual mode on the characters, `cursor` its
+       * cursor on the one character (docs/hats.md); `vim` and `page` are what
+       * the window's own visual start would carry.
+       */
+      vim?: boolean;
+      page?: number;
     }
   /**
    * The document may report its drawing. `latePictures`: the host's pictures can arrive long after the body,

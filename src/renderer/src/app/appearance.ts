@@ -90,6 +90,11 @@ export type AppearanceSlice = {
    * (docs/hats.md, "Line height for hats").
    */
   hatsLineHeight: boolean;
+  /**
+   * Whether a Cursorless take or point on a card body's words starts that body's
+   * visual mode or cursor (docs/hats.md, "Cursorless on the card cursor").
+   */
+  cursorlessCardCursor: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /**
@@ -145,6 +150,7 @@ export type AppearanceSlice = {
   setBuildContents: (on: boolean) => void;
   setSendOpensConversation: (on: boolean) => void;
   setHatsLineHeight: (on: boolean) => void;
+  setCursorlessCardCursor: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
@@ -182,6 +188,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     buildContents: appearance.buildContents ?? true,
     sendOpensConversation: appearance.sendOpensConversation ?? true,
     hatsLineHeight: appearance.hatsLineHeight ?? true,
+    cursorlessCardCursor: appearance.cursorlessCardCursor ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
@@ -281,6 +288,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         buildContents: s.buildContents,
         sendOpensConversation: s.sendOpensConversation,
         hatsLineHeight: s.hatsLineHeight,
+        cursorlessCardCursor: s.cursorlessCardCursor,
         taskKeyNames: s.taskKeyNames,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
@@ -317,6 +325,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     buildContents: true,
     sendOpensConversation: true,
     hatsLineHeight: true,
+    cursorlessCardCursor: true,
     taskKeyNames: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
@@ -433,6 +442,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setHatsLineHeight: (hatsLineHeight) => {
       set({ hatsLineHeight });
       saveAppearance("hatsLineHeight", { hatsLineHeight });
+    },
+    setCursorlessCardCursor: (cursorlessCardCursor) => {
+      set({ cursorlessCardCursor });
+      saveAppearance("cursorlessCardCursor", { cursorlessCardCursor });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

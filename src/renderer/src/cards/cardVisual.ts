@@ -363,6 +363,30 @@ export function selectCardWords(): void {
   controller.visual({ mode: "visual", vim, ...sightIn(frame) });
 }
 
+/**
+ * A Cursorless take, pre or post on the shown card body's words
+ * (`hats/cardTake.ts`, docs/hats.md): the window's own cursor request, made
+ * before the page is asked, so the answer that starts visual mode or the
+ * cursor is honored under the rules of docs/live-prototype-security.md.
+ * Null when the frame is not the body of the shown card.
+ */
+export function armCardTake(
+  frame: HTMLIFrameElement,
+  mode: "visual" | "cursor",
+): { vim: boolean; page: number } | null {
+  const entry = shownStageEntry();
+  if (!entry?.contains(frame) || !frame.closest("[data-card-body]") || frame.closest("[inert]")) {
+    return null;
+  }
+  const cardId = entry.getAttribute("data-stage-entry-id") ?? "";
+  const vim = vimModeEnabled();
+  buttonsFromCursor = null;
+  typingFromCursor = null;
+  attachVisualHandlers(frame, vim, isVimCursorDefault(), offersPointAt(cardId));
+  requestCursor(frame, [mode === "visual" ? "frame" : "card"], true);
+  return { vim, page: sightIn(frame).page };
+}
+
 /** Ends cursor or visual mode with its selection cleared. */
 export function endCardVisual(): void {
   const { frame } = useCardVisual.getState();

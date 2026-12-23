@@ -3357,6 +3357,7 @@
 "panelChangeCrewSlots" = "The crew's models";
 "panelChangeCrewSlotsReset" = "Reset the crew's models";
 "panelChangeCrewSpeed" = "The crew's speed";
+"panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
 "panelChangeCustomConnectionFile" = "The connection file";
 "panelChangeDecisionModel" = "The decision model";
 "panelChangeDecisionUseOff" = "Turn off one use of the decision model";
@@ -6370,6 +6371,8 @@
 "settingsKeyboardClashSame" = "%2$@ already runs “%1$@” %3$@";
 "settingsKeyboardClashStarts" = "%2$@ runs “%1$@” %3$@, and starts with this key";
 "settingsKeyboardCursorless" = "Cursorless";
+"settingsKeyboardCursorlessCardCursor" = "Cursorless uses the card cursor";
+"settingsKeyboardCursorlessCardCursorDescription" = "A take, pre or post on the words of a card moves the card's own cursor or selection, so your keys carry on from it.";
 "settingsKeyboardCursorlessCheatsheet" = "Cheatsheet panel";
 "settingsKeyboardCursorlessCheatsheetDescription" = "Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.";
 "settingsKeyboardCursorlessColors" = "Hat colors";

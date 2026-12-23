@@ -25,4 +25,6 @@ Upstream main 260ee2de9 and v0.8.18 have no Cursorless support of any kind.
 
 Keep. Upstream v0.8.18's window ask schema has no `command-server` kind; add it to `windowRunAskSchema` with the result's `value` and `warnings`. The new packages in package.json (lodash-es, itertools, vscode-uri, immer, immutability-helper, uuid, tinycolor2, nearley, moo, web-tree-sitter, @cursorless/tree-sitter-wasms and @cursorless/talon-tools) come with the vendored engine.
 
+"Pre", "post" and a multi-line selection on a card body's read-only words, once refused, go to the card cursor and visual mode while Cursorless uses the card cursor is on (`windowEditor.ts` `setSelections`, `cardTake.ts`).
+
 The app leaves the command server folder in its temp folder when it quits, so any journey that starts the app with an environment of its own gives it its own TMPDIR, as tests/e2e/user-data-folder.spec.ts does; otherwise the run ends with "left 1 temp entry behind".

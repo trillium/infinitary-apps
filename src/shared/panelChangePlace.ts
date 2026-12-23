@@ -96,6 +96,7 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "send-opens-conversation": "window",
   "task-key-names": "window",
   "hats-line-height": "window",
+  "cursorless-card-cursor": "window",
 };
 
 export function panelChangePlace(action: string): PanelChangePlace {

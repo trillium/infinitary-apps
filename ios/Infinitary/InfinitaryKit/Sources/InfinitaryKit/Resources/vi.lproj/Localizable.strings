@@ -3357,6 +3357,7 @@
 "panelChangeCrewSlots" = "Các mô hình của thủy thủ đoàn";
 "panelChangeCrewSlotsReset" = "Đặt lại các mô hình của thủy thủ đoàn";
 "panelChangeCrewSpeed" = "Tốc độ của thủy thủ đoàn";
+"panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
 "panelChangeCustomConnectionFile" = "Tệp kết nối";
 "panelChangeDecisionModel" = "Mô hình quyết định";
 "panelChangeDecisionUseOff" = "Tắt một công dụng của mô hình quyết định";
@@ -6370,6 +6371,8 @@
 "settingsKeyboardClashSame" = "%2$@ đã chạy “%1$@” %3$@";
 "settingsKeyboardClashStarts" = "%2$@ chạy “%1$@” %3$@, và bắt đầu bằng phím này";
 "settingsKeyboardCursorless" = "Cursorless";
+"settingsKeyboardCursorlessCardCursor" = "Cursorless uses the card cursor";
+"settingsKeyboardCursorlessCardCursorDescription" = "A take, pre or post on the words of a card moves the card's own cursor or selection, so your keys carry on from it.";
 "settingsKeyboardCursorlessCheatsheet" = "Cheatsheet panel";
 "settingsKeyboardCursorlessCheatsheetDescription" = "Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.";
 "settingsKeyboardCursorlessColors" = "Màu mũ";

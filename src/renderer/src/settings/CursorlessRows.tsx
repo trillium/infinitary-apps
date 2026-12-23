@@ -170,6 +170,11 @@ export function CursorlessRows() {
   const lineHeightError = useShellStore((s) =>
     s.appearanceError?.choice === "hatsLineHeight" ? s.appearanceError.message : null,
   );
+  const cardCursor = useShellStore((s) => s.cursorlessCardCursor);
+  const setCardCursor = useShellStore((s) => s.setCursorlessCardCursor);
+  const cardCursorError = useShellStore((s) =>
+    s.appearanceError?.choice === "cursorlessCardCursor" ? s.appearanceError.message : null,
+  );
   return (
     <div data-cursorless-settings="" style={{ marginBottom: ROW_GAP }}>
       <SettingRow
@@ -227,6 +232,20 @@ export function CursorlessRows() {
             checked={lineHeight}
             disabled={off}
             onChange={setLineHeight}
+          />
+        }
+      />
+      <SettingRow
+        id="cursorless-card-cursor"
+        error={cardCursorError}
+        title={m.settingsKeyboardCursorlessCardCursor()}
+        description={m.settingsKeyboardCursorlessCardCursorDescription()}
+        control={
+          <Switch
+            aria-label={m.settingsKeyboardCursorlessCardCursor()}
+            checked={cardCursor}
+            disabled={off}
+            onChange={setCardCursor}
           />
         }
       />

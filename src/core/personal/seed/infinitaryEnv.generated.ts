@@ -1567,6 +1567,7 @@ declare module "@infinitary/contracts" {
     | "font"
     | "hats"
     | "hats-line-height"
+    | "cursorless-card-cursor"
     | "home-move-cancel"
     | "inbox-link"
     | "integration-check"

@@ -287,6 +287,13 @@ export const appearanceSchema = z.strictObject({
    */
   hatsLineHeight: z.boolean().optional(),
   /**
+   * Whether a Cursorless take or point on a card body's words starts the body's
+   * visual mode or cursor, so one selection path serves the preset's keys
+   * (docs/hats.md). Missing means on. The core keeps it in a row of its own,
+   * written only while off, so an older build never meets it.
+   */
+  cursorlessCardCursor: z.boolean().optional(),
+  /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means
    * off, on a fresh install and an older one. The core keeps it in a row of

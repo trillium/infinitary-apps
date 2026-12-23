@@ -3748,6 +3748,7 @@
     <string name="panelChangeCrewSlots">크루의 모델</string>
     <string name="panelChangeCrewSlotsReset">크루 모델 초기화</string>
     <string name="panelChangeCrewSpeed">크루의 속도</string>
+    <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
     <string name="panelChangeCustomConnectionFile">연결 파일</string>
     <string name="panelChangeDecisionModel">판단 모델</string>
     <string name="panelChangeDecisionUseOff">판단 모델의 용도 하나 끄기</string>
@@ -7104,6 +7105,8 @@
     <string name="settingsKeyboardClashSame">%2$s은(는) %3$s 이미 “%1$s”을(를) 실행해요</string>
     <string name="settingsKeyboardClashStarts">%2$s은(는) %3$s “%1$s”을(를) 실행하고, 이 키로 시작해요</string>
     <string name="settingsKeyboardCursorless">Cursorless</string>
+    <string name="settingsKeyboardCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="settingsKeyboardCursorlessCardCursorDescription">A take, pre or post on the words of a card moves the card\'s own cursor or selection, so your keys carry on from it.</string>
     <string name="settingsKeyboardCursorlessCheatsheet">Cheatsheet panel</string>
     <string name="settingsKeyboardCursorlessCheatsheetDescription">Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.</string>
     <string name="settingsKeyboardCursorlessColors">모자 색</string>

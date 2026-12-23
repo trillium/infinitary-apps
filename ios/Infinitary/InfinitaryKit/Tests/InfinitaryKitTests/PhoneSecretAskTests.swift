@@ -58,6 +58,23 @@ import Testing
         #expect(PhoneSecretAsk.of(try Self.card(author: "crewmate")) == nil)
     }
 
+    /// Intent: the review of this change. A card's id can be asked again and field ids are only s1, s2 in order, so a
+    /// typed value stays only with the secret it was typed for, and only while that field still takes typing.
+    @Test func aTypedValueStaysOnlyWithTheSecretItWasTypedFor() throws {
+        let ask = try #require(PhoneSecretAsk.of(try Self.card()))
+        let typed = [ask.fields[0].held: "sk_test_invented", ask.fields[1].held: "whsec_invented"]
+        #expect(ask.values(ask.stillTyped(typed)) == ["s1": "sk_test_invented", "s2": "whsec_invented"])
+
+        let another = #"{"fields":[{"id":"s1","name":"Stripe live key","place":"Test"},{"id":"s2","name":"Webhook secret","place":"Live"}]}"#
+        let again = try #require(PhoneSecretAsk.of(try Self.card(offer: another)))
+        #expect(again.stillTyped(typed) == [:])
+        #expect(again.values(typed) == ["s1": "", "s2": ""])
+
+        let filled = #"{"fields":[{"id":"s1","name":"Stripe test key","place":"Test","filled":"keys.txt"},{"id":"s2","name":"Webhook secret"}]}"#
+        let after = try #require(PhoneSecretAsk.of(try Self.card(offer: filled)))
+        #expect(after.stillTyped(typed) == [ask.fields[1].held: "whsec_invented"])
+    }
+
     @Test func keepSendsEachValueWithThePassInItsOwnRequest() async throws {
         let ask = try #require(PhoneSecretAsk.of(try Self.card()))
         let home = Home()

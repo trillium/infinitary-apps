@@ -127,6 +127,11 @@ struct PhoneCards<Content: View>: View {
         .onChange(of: deck.menuOpen) { old, open in
             if old && !open && deck.menuCardID != nil { dismissDeckMenu(glideBack: true) }
         }
+        // Typed secrets last only while their card is the one shown.
+        .onChange(of: card?.id) { _, shown in
+            guard let shown else { return }
+            for id in Array(sides.keys) where id != shown { sides[id]?.secrets = [:] }
+        }
         .onChange(of: card.map { $0.isPast ? PhoneMessageContext.Card.past($0.id) : .current($0.id) }, initial: true) { _, shown in
             // A panel's card is this phone's own: the computer hears no card it does not hold.
             messageContext.card = card?.panelEntryID == nil ? shown : nil
@@ -800,8 +805,9 @@ struct PhoneCardSide: Equatable {
     var refused: String?
     /// What became of a chosen file's original, kept here so it outlasts the card raised again with the file's values.
     var fileNote: String?
-    /// What is typed into an ask's masked fields, by field, in memory only. Held here because the pane and its fields
-    /// are drawn again when the card is raised again or relays out; gone once saved or the card goes.
+    /// What is typed into an ask's masked fields, by `Field.held`, in memory only. Held here because the pane and its
+    /// fields are drawn again when the card is raised again or relays out; gone once saved, once the ask no longer takes
+    /// it, when another card is shown or the card goes.
     var secrets: [String: String] = [:]
 }
 

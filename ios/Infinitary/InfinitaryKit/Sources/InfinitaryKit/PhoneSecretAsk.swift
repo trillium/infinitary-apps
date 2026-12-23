@@ -36,6 +36,10 @@ public struct PhoneSecretAsk: Equatable, Sendable {
             self.filled = filled
         }
 
+        /// What a typed value is held under. Ids only count up and a card's id can be asked again, so the name and
+        /// place keep a value from showing under another secret.
+        public var held: String { [id, name, place ?? ""].joined(separator: "\u{1f}") }
+
         /// The line under its name saying what the key needs and whether it arrives as a file, as the Mac draws it.
         public var needs: String {
             var needs: [String] = []
@@ -83,6 +87,17 @@ public struct PhoneSecretAsk: Equatable, Sendable {
             return fields.isEmpty ? nil : PhoneSecretAsk(pass: pass, fields: fields, takesFile: offer["drop"].flag)
         }
         return nil
+    }
+
+    /// The typed values this ask still takes: none for a field it no longer has or a file filled.
+    public func stillTyped(_ typed: [String: String]) -> [String: String] {
+        let asked = Set(fields.filter { $0.filled == nil }.map(\.held))
+        return typed.filter { asked.contains($0.key) }
+    }
+
+    /// The typed values by field id, as `keep` takes them.
+    public func values(_ typed: [String: String]) -> [String: String] {
+        Dictionary(fields.map { ($0.id, typed[$0.held] ?? "") }, uniquingKeysWith: { first, _ in first })
     }
 
     /// Whether this button is an ask's Save secret, whose click sends the typed values, never a card choice.

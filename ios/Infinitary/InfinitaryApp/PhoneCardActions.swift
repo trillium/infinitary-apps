@@ -35,8 +35,8 @@ extension PhoneCardPane {
                     } else {
                         let next = typed.drop { $0 != field.id }.dropFirst().first
                         SecureField(PhoneMessages.phoneSecretsAskPlaceholder(), text: Binding(
-                            get: { secretValues[field.id] ?? "" },
-                            set: { secretValues[field.id] = $0 }))
+                            get: { secretValues[field.held] ?? "" },
+                            set: { secretValues[field.held] = $0 }))
                             .textFieldStyle(.phone).textContentType(.password)
                             .autocorrectionDisabled().textInputAutocapitalization(.never)
                             .focused($secretFocus, equals: field.id)
@@ -54,9 +54,8 @@ extension PhoneCardPane {
                 .font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
             if ask.takesFile { secretFileChoice(ask) }
         }
-        // A value typed for a field a file has since filled is let go.
-        .onChange(of: ask.fields.filter { $0.filled != nil }.map(\.id), initial: true) { _, filled in
-            for id in filled { secretValues[id] = nil }
+        .onChange(of: ask.fields.filter { $0.filled == nil }.map(\.held), initial: true) { _, _ in
+            secretValues = ask.stillTyped(secretValues)
         }
     }
 
@@ -98,7 +97,7 @@ extension PhoneCardPane {
     /// Sends what was typed with the Save button's pass in its own request, never as a card choice. The home withdraws
     /// the card once everything is kept; otherwise the card stays, says why, and keeps the fields for another Keep.
     func keepSecrets(_ ask: PhoneSecretAsk) {
-        let values = secretValues
+        let values = ask.values(secretValues)
         perform {
             pending = ask.pass
             defer { pending = nil }

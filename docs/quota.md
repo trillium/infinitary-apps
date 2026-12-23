@@ -413,7 +413,8 @@ Another account of the same login, on this computer or any other, is still read,
   It shows every window that was spent, with more than 10% left (`CREW_NEAR_FLOOR_PERCENT`) in each of them and in every window that bounds the whole plan.
   A model's own weekly limit counts only when it was the one spent, whether the refusal and the reading name it by its family (`seven_day_opus`) or its id (`model:<id>`).
   A refusal by a newer model's weekly names no model (`seven_day_overage_included`, as Fable's does), so every model's weekly in the reading then has to have room.
-  The spent windows are those the hold's own row shows spent until the hold's reset, or the session and the week when it shows none.
+  The spent windows are those the hold's own row shows spent until the hold's reset.
+  A row shows none after its computer restarts, since the hold is saved there and its turns' words are not: the week then stands in, and the session beside it only for a hold that ends within one, since a usage answer can leave the session out.
   A row made of an account's own turns has no measured time, so it never counts.
 - **What happens.**
   The home ends the hold through the computer port: `limit-reset`, on a computer that runs work the order `inf:sign-ins:limit-reset`, sent only while it is in reach and lists the `early-limit-reset` contract change.

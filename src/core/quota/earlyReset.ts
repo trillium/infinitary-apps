@@ -12,6 +12,7 @@ import type { AccountNow, Computer } from "../computers/computers";
 import { contractChange } from "../connection/contractChanges";
 import { accountKeyOn } from "../placed/accountKeys";
 import { scopeAppliesToModel } from "./catalog";
+import { SESSION_WINDOW_SECONDS } from "./pace";
 import { lowestLeft, roomOf } from "./spentAllowance";
 
 /**
@@ -40,6 +41,12 @@ const SAME_RESET_MS = 60 * 1000;
 
 /** The windows that bound every Claude plan, for a hold whose own window is not known. */
 const PLAN_WINDOWS = ["five_hour", "seven_day"];
+/**
+ * The same for a hold that outlasts a session, which a session's limit never
+ * does. Claude's usage answer can leave the session out, so asking about it
+ * would keep such a hold until its named reset.
+ */
+const PLAN_WINDOWS_PAST_A_SESSION = ["seven_day"];
 
 /**
  * How the client names a refusal by a newer model's weekly limit, such as
@@ -211,7 +218,11 @@ const sameScope = (spent: string, shown: string) =>
     ? shown.startsWith("model:")
     : scopeAppliesToModel(spent, shown) || scopeAppliesToModel(shown, spent));
 
-/** The limits the held account's own row says are spent until the hold's reset, else every plan's. */
+/**
+ * The limits the held account's own row says are spent until the hold's reset,
+ * else every plan's. The row names none once its computer restarts: the hold
+ * is saved there, and what its turns said is not.
+ */
 function spentScopes(own: QuotaProviderView | undefined, hold: SpentHold): readonly string[] {
   const named = (own?.windows ?? []).filter(
     (window) =>
@@ -220,7 +231,9 @@ function spentScopes(own: QuotaProviderView | undefined, hold: SpentHold): reado
       window.resetsAtMs !== undefined &&
       sameReset(window.resetsAtMs, hold.resetsAt),
   );
-  return named.length > 0 ? named.map(scopeOf) : PLAN_WINDOWS;
+  if (named.length > 0) return named.map(scopeOf);
+  const pastASession = hold.resetsAt - hold.since > SESSION_WINDOW_SECONDS * 1000 + SAME_RESET_MS;
+  return pastASession ? PLAN_WINDOWS_PAST_A_SESSION : PLAN_WINDOWS;
 }
 
 /**

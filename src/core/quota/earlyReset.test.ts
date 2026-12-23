@@ -147,6 +147,17 @@ function refusedRow(
   return row;
 }
 
+/** The held token account's own row after its computer restarted, before any new turn. */
+function restartedRow(accountId: string, at: number): QuotaProviderView {
+  const [row] = pushedProviderViews(
+    [{ accountId, accountLabel: accountId, quotaId: "claude", providerLabel: "Claude" }],
+    () => [],
+    at,
+  );
+  if (!row) throw new Error("No row was made.");
+  return row;
+}
+
 /** The home (null) and one work computer, with every order sent to either. */
 function fleet(options: { at?: number; on?: boolean } = {}) {
   let now = options.at ?? STOPPED + 60 * MINUTE;
@@ -274,6 +285,29 @@ describe("a limit that reset before the time its provider named", () => {
   it("asks only about the window that was spent, where the held account's row names it", async () => {
     const at = fleet();
     at.side(null).rows = [sensed("mine", at.now(), { week: 98 })];
+    await at.read();
+    expect(at.sent).toEqual([ENDED_ON_MINI]);
+  });
+
+  // The case of December 23, 2026: a work computer keeps the hold across a restart and not
+  // its turns' words, and Claude's usage answer listed the week and no session.
+  it("ends a weekly hold whose row names no window, from a reading that shows no session", async () => {
+    const at = fleet();
+    at.side("mini").rows = [restartedRow("token", at.now())];
+    at.side(null).rows = [sensed("mine", at.now(), { week: 75 })];
+    await at.read();
+    expect(at.sent).toEqual([ENDED_ON_MINI]);
+  });
+
+  it("asks about the session too, where a hold whose row names no window ends within one", async () => {
+    const at = fleet();
+    const hold = { since: STOPPED, resetsAt: STOPPED + 5 * 60 * MINUTE };
+    at.side("mini").accounts = [held("token", { spentHold: hold })];
+    at.side("mini").rows = [restartedRow("token", at.now())];
+    at.side(null).rows = [sensed("mine", at.now(), { week: 75 })];
+    await at.read();
+    expect(at.sent).toEqual([]);
+    at.side(null).rows = [sensed("mine", at.now(), { session: 100, week: 75 })];
     await at.read();
     expect(at.sent).toEqual([ENDED_ON_MINI]);
   });

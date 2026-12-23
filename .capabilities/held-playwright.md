@@ -7,7 +7,7 @@
 
 ## What
 
-Under a load hold (`INFINITARY_LOAD_HOLD`), `scripts/journey-runs.ts` and the run-alone pass (`scripts/e2e-alone.ts`) start Playwright as the project's own command, `node_modules/.bin/playwright`, with the arguments that followed `pnpm exec playwright`. With no hold, as in CI, and on Windows, they start `pnpm exec playwright` as before. So `node scripts/local-mac-journeys.ts` runs its rounds' Playwright, its workers and their apps in its one hold's process group, and the journeys' nested ask in Playwright's setup is admitted there.
+Under a load hold (`INFINITARY_LOAD_HOLD`), `scripts/journey-runs.ts` and the run-alone pass (`scripts/e2e-alone.ts`) start Playwright as the project's own command, `node_modules/.bin/playwright`, with the arguments that followed `pnpm exec playwright`. With no hold, as in CI, and on Windows, they start `pnpm exec playwright` as before. So `node scripts/local-mac-journeys.ts` runs its rounds' Playwright and its workers in its one hold's process group, and the journeys' nested ask in Playwright's setup is admitted there. Each app a worker launches still leads a group of its own, since Playwright starts it detached, as it does with no hold; the line counts that memory through its credit for growth outside held groups (`docs/heavy-runs.md`).
 
 ## Why
 

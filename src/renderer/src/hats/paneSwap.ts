@@ -1,4 +1,5 @@
 import { isPaneId, type PaneGroup, type PaneId } from "@shared/paneShapes";
+import { useShellStore } from "../app/store";
 import type { HatLine } from "./hatTargets";
 
 /**
@@ -7,6 +8,9 @@ import type { HatLine } from "./hatTargets";
  * hats going away, puts the plain hats back in the card area.
  */
 let holder: PaneGroup = null;
+
+/** Hat shapes for panes, as the look holds it (Settings, Keyboard, Cursorless). */
+export const paneShapesOn = (): boolean => useShellStore.getState().hatsPaneShapes;
 
 export function plainHolder(): PaneGroup {
   return holder;

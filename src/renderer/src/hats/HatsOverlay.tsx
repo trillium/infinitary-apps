@@ -13,6 +13,7 @@ import {
   hatKeyOf,
   parseHatStyle,
   resolveHatKeys,
+  wearsShapes,
 } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import type { RecordedKey } from "@shared/ipc";
@@ -105,6 +106,7 @@ export function HatsOverlay() {
   const view = useHats();
   const active = hatsActive(view);
   const spaced = useShellStore((s) => s.hatsLineHeight);
+  const paneShapes = useShellStore((s) => s.hatsPaneShapes);
   const [hats, setHatsState] = useState<PlacedHat[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
   const isTaking = view.taking !== null;
@@ -180,6 +182,8 @@ export function HatsOverlay() {
     // since the window's hats show before any page is waited for.
     /** Only hats drawn whole stay: one over another hat, over a line of text or past the window's edge goes bare and leaves the allocation. */
     const fitted = (drawn: PlacedHat[], text: ReturnType<typeof lineBoxes>) => {
+      // With no shape in use the hats are drawn as before, so none is sent bare.
+      if (!wearsShapes(view.settings, paneShapes)) return drawn;
       const { kept, bare } = fitHats(
         drawn,
         view.settings,
@@ -199,7 +203,9 @@ export function HatsOverlay() {
     };
     const round = async () => {
       // The lines are spaced before each round reads them, so a hat is measured where it is drawn.
-      const moved = spacing.current?.measure(view.settings) || unspaced.current;
+      const moved =
+        spacing.current?.measure(view.settings, wearsShapes(view.settings, paneShapes)) ||
+        unspaced.current;
       unspaced.current = false;
       // A text box that sizes its draft in pixels (ComposerField) refits to a
       // change of spacing from its own watch of the mark, and a height it sets
@@ -322,7 +328,7 @@ export function HatsOverlay() {
       document.removeEventListener("animationend", soon, true);
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [active, view.settings, isTaking, setHats, spaced]);
+  }, [active, view.settings, isTaking, setHats, spaced, paneShapes]);
 
   useEffect(() => {
     if (!isTaking) return;

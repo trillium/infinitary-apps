@@ -284,6 +284,23 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().hatsLineHeight).toBeUndefined();
   });
 
+  // FORK-1320 review: the pane-shapes switch ships on and keeps its off in a row of its own, as the line height does, so an older build's strict hats row and look never meet it.
+  it("keeps hat shapes for panes off only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().hatsPaneShapes).toBeUndefined();
+    settings.setAppearance({ theme: "dark", hatsPaneShapes: false });
+    expect(readRow("hats-pane-shapes")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "hatsPaneShapes",
+    );
+    expect(new SettingsStore(db).getAppearance().hatsPaneShapes).toBe(false);
+    settings.setAppearance({ theme: "dark", hatsPaneShapes: true });
+    expect(readRow("hats-pane-shapes")).toBeUndefined();
+  });
+
   // FORK-89's approved plan: Task keys is off by default, and its on is kept
   // in its own row, which an older build's stricter look never meets.
   it("keeps task keys drawn with project names only in their own row, and reads off without one", () => {

@@ -811,6 +811,7 @@ export class SettingsStore {
       ...(this.get("send-opens-conversation") === false ? { sendOpensConversation: false } : {}),
       ...(this.get("hats-line-height") === false ? { hatsLineHeight: false } : {}),
       ...(this.get("cursorless-card-cursor") === false ? { cursorlessCardCursor: false } : {}),
+      ...(this.get("hats-pane-shapes") === false ? { hatsPaneShapes: false } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(ambient.success
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
@@ -898,6 +899,7 @@ export class SettingsStore {
       sendOpensConversation,
       hatsLineHeight,
       cursorlessCardCursor,
+      hatsPaneShapes,
       taskKeyNames,
       usageWrapped,
       usageWrappedOpened,
@@ -947,6 +949,8 @@ export class SettingsStore {
     else this.remove("hats-line-height");
     if (cursorlessCardCursor === false) this.set("cursorless-card-cursor", false);
     else this.remove("cursorless-card-cursor");
+    if (hatsPaneShapes === false) this.set("hats-pane-shapes", false);
+    else this.remove("hats-pane-shapes");
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
     if (colorTheme === undefined) this.remove("color-theme");

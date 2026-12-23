@@ -46,7 +46,7 @@ export const CHEATSHEET_COMMAND = "panel:cursorless/open";
 /**
  * The commands of Talon's command client that Infinitary answers
  * (docs/talon-door.md): VS Code's own ids for Cursorless, so Talon's files
- * run unchanged.
+ * run unchanged, and Infinitary's own `infinitary.swapPaneHats`.
  */
 export const COMMAND_SERVER_COMMANDS = [
   "cursorless.command",

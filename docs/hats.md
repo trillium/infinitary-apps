@@ -87,7 +87,8 @@ The Cursorless engine loads only once the switch is on: the overlay is a lazy ch
 
 ## Pane shapes
 
-Hat shapes for panes, in Settings → Keyboard → Cursorless and on by default, gives each paired side panel one hat shape, and the card area and every other word the plain hat (`src/shared/paneShapes.ts`, saved as `paneShapes` in the hats row).
+Hat shapes for panes, in Settings → Keyboard → Cursorless and on by default, gives each paired side panel one hat shape, and the card area and every other word the plain hat (`src/shared/paneShapes.ts`).
+Like Line height for hats it is part of this Mac's look (`hatsPaneShapes`, the `hats-pane-shapes` row written only while off, `docs/saved-data-compatibility.md`), not of the hats row, so an older build never meets it.
 The pairing is Activity with the fox, Automation with the curve and Inference use (`claude-use`, the captain's own panel) with the bolt, found by the panel's `data-side-panel` id; a word's pane is the nearest element that carries one.
 A hat of a paired pane is allocated only from that pane's own styles, the enabled colours with its one shape (`allowStyle`, a small hook in the vendored `allocateHats`), so a word never wears another pane's shape and the Cursorless grammar's own "blue fox air" keeps naming a fox hat.
 Hat shapes in the settings row still pick the shapes a person's own words may use; with this switch on the pairing wins for every word.
@@ -97,10 +98,11 @@ The swap renames the old hat styles before it allocates (`restyle`), so each wor
 A closed, folded or absent pane, such as Inference use where it is not installed, a switch that is off and hidden hats refuse in words (`paneSwapRefusal`).
 The same swap is the door request `infinitary.swapPaneHats` with the shape's id as its one argument (`docs/talon-door.md`).
 
-Every shape is drawn whole (`src/renderer/src/hats/hatShapes.tsx`): an SVG outline on a stretched 100 by 100 box with a two pixel ring in the colour of the line, never a clip path, and at least 12 pixels wide.
-The line height reserves room for a shaped hat in every case, so a swap changes no hat's place (`hatBox`).
+Every shape is drawn whole (`src/renderer/src/hats/hatShapes.tsx`): an SVG outline on a stretched 100 by 100 box with a ring of about one pixel in the window's background colour painted outside the outline, never a clip path, and at least 12 pixels wide.
+While any hat can wear a shape, the line height reserves room for a shaped hat, so a swap changes no hat's place (`hatBox`); with the switch off and no shape chosen in Hat shapes, lines keep their former spacing and the fit pass leaves every hat drawn.
 After placing, `src/renderer/src/hats/hatFit.ts` sends a hat bare when its box with one pixel round it would cover another hat, a line of text other than its own word's, or the window's edge; a hat that goes bare is taken out of the allocation, so no spoken hat names one that is not drawn.
 A hat that goes bare keeps its word's other letters; the allocator does not try another letter for it.
+A pane that holds the plain hats and then folds gives them back to the card area, renamed as a swap renames them.
 
 `tests/browser/pane-shapes-whole.test.tsx` draws each hat alone and again in the full window, and fails on any pixel the full window moves by more than the blend of the hat's edge over the text under it; it runs a crowded panel, the tops of the window and a panel, adjacent one-letter words and the smallest text.
 

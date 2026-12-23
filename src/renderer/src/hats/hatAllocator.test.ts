@@ -1,5 +1,6 @@
 import { DEFAULT_HATS } from "@shared/hats";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
+import { useShellStore } from "../app/store";
 import type { TokenHat } from "../cursorless/lib-common/index";
 import { allocateOver, editorsOver, forgetHats } from "./hatAllocator";
 import type { HatLine } from "./hatTargets";
@@ -33,6 +34,8 @@ function allocate(lines: string[], settings = DEFAULT_HATS) {
 
 /** Intent: hats match what a person sees in VS Code (FORK-25 plan card; FORK-70 review): the engine's allocator gives the word nearest the cursor the grey default hat. */
 describe("the hat allocator, through the window adapter", () => {
+  afterEach(() => useShellStore.setState({ hatsPaneShapes: true }));
+
   it("gives the grey hat to the word nearest the cursor, over a letter after its first, as Cursorless does", () => {
     expect(allocate(["bat bar"])).toEqual(["bat: default a", "bar: default r"]);
   });
@@ -42,6 +45,7 @@ describe("the hat allocator, through the window adapter", () => {
   });
 
   it("gives plain colours before shaped ones when shapes are on", () => {
+    useShellStore.setState({ hatsPaneShapes: false });
     const hats = allocate(
       Array.from({ length: 8 }, () => "a"),
       {
@@ -58,6 +62,16 @@ describe("the hat allocator, through the window adapter", () => {
       "yellow a",
     ]);
     expect(hats[6]).toBe("a: default-fox a");
+  });
+
+  /** Intent (FORK-1320): with Hat shapes for panes on, the words outside every pane keep the plain hats, however many they are. */
+  it("gives words outside every pane only plain hats while the panes wear the shapes", () => {
+    const hats = allocate(
+      Array.from({ length: 8 }, () => "a"),
+      { ...DEFAULT_HATS, shapes: { ...DEFAULT_HATS.shapes, fox: true } },
+    );
+    expect(hats).toHaveLength(6);
+    expect(hats.every((hat) => !hat.includes("-"))).toBe(true);
   });
 
   it("keeps each word's hat when the view scrolls by a line", () => {

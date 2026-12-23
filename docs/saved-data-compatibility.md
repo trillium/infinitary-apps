@@ -618,6 +618,12 @@ Whether a Cursorless take or pre or post on a card body's words starts the card'
 It is part of the look rather than the `hats` row, whose strict schema an older build would refuse whole if it met a new field.
 The appearance it hands a view carries `cursorlessCardCursor` only for a view whose hello lists the `cursorless-card-cursor` change (`unreadLook`).
 
+
+## Hat shapes for panes
+
+The switch that gives each paired side panel one hat shape (`docs/hats.md`, "Pane shapes") is the `hats-pane-shapes` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row.
+It is part of the look rather than the `hats` row, whose strict schema an older build would refuse whole if it met a new field.
+The appearance it hands a view carries `hatsPaneShapes` only for a view whose hello lists the `hats-pane-shapes` change.
 ## Task keys
 
 Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.

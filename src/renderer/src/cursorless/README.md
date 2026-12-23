@@ -18,6 +18,7 @@ the cheat sheet's page (`lib-cheatsheet`, which the panel redraws), tutorials, s
 Changes from upstream, each only to run here:
 
 - `@cursorless/*` imports point at these folders.
+- `allocateHats` takes an optional `allowStyle(token, style)`, which lets the host keep a word to the styles of its pane (docs/hats.md, "Pane shapes").
 - A file with `// @ts-nocheck` on its first line failed this project's
   `noUncheckedIndexedAccess`, which upstream does not enable.
 - `lib-engine/core/HatTokenMapImpl.ts` has `setTokenHats`, which takes the

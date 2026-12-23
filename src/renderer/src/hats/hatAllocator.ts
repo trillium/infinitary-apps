@@ -24,7 +24,7 @@ import { tokenize } from "../cursorless/lib-engine/tokenizer/index";
 import { allocateHats } from "../cursorless/lib-engine/util/allocateHats";
 import type { SharedRanking } from "../cursorless/lib-engine/util/allocateHats/getRankedTokens";
 import { type HatLine, type HatScan, pointIn } from "./hatTargets";
-import { paneOfLine, paneShown, plainHolder, setPlainHolder } from "./paneSwap";
+import { paneOfLine, paneShapesOn, paneShown, plainHolder, setPlainHolder } from "./paneSwap";
 import { BoxEditor, type EditLogEntry, SLOT_SPAN, WindowEditor } from "./windowEditor";
 import { forgetHighlights, redrawHighlights } from "./windowFlash";
 import { type WindowEditors, WindowIde } from "./windowIde";
@@ -73,7 +73,11 @@ function tokenKey(token: Token): string {
  * hats share a style and a letter.
  */
 export function swapPlainHats(pane: PaneId): void {
-  const next = holderAfterSwap(plainHolder(), pane);
+  holdPlainHats(holderAfterSwap(plainHolder(), pane));
+}
+
+/** Gives the plain style to a group, renaming the old hats so each word keeps its letter and colour. */
+function holdPlainHats(next: PaneGroup): void {
   previous = previous.map((hat) => ({
     ...hat,
     hatStyle: restyle(
@@ -525,7 +529,7 @@ export function allocateOver(
   };
   // A pane that closed while it held the plain hats gives them back, or no word would wear them.
   const held = plainHolder();
-  if (held !== null && typeof document !== "undefined" && !paneShown(held)) setPlainHolder(null);
+  if (held !== null && typeof document !== "undefined" && !paneShown(held)) holdPlainHats(null);
   const holder = plainHolder();
   // A box that holds text and shows none of it is an editor a command can write in, with no hats.
   const visible = windowIde.visibleTextEditors.filter(
@@ -534,8 +538,8 @@ export function allocateOver(
   previous = allocateHats({
     ide: windowIde,
     tokenGraphemeSplitter: splitter,
-    enabledHatStyles: settings.paneShapes ? paneStyleMap(settings) : hatStyleMap(settings),
-    allowStyle: settings.paneShapes
+    enabledHatStyles: paneShapesOn() ? paneStyleMap(settings) : hatStyleMap(settings),
+    allowStyle: paneShapesOn()
       ? (token, style) => styleFitsGroup(style, groupOf(token), holder)
       : undefined,
     forceTokenHats: undefined,

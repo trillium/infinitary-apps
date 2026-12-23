@@ -11,6 +11,7 @@ import {
   hatStyleMap,
   parseHatStyle,
   resolveHatKeys,
+  wearsShapes,
 } from "./hats";
 
 /** Intent: the hats copy VS Code's Cursorless settings (FORK-25 plan card, FORK-70 review): a grey default hat at penalty 0, the colours on by default at 1, each shape one more. */
@@ -122,24 +123,34 @@ describe("the line height for hats", () => {
   const SHAPED_ROOM = 0.8986;
 
   it("holds a shaped hat, a bigger one and a raised one", () => {
-    expect(hatLineHeight(SPACE_GROTESK, DEFAULT_HATS)).toBeCloseTo(
+    expect(hatLineHeight(SPACE_GROTESK, DEFAULT_HATS, true)).toBeCloseTo(
       SPACE_GROTESK + SHAPED_ROOM + 0.1,
     );
-    expect(hatLineHeight(SPACE_GROTESK, { sizeAdjustment: 100, verticalOffset: 0 })).toBeCloseTo(
-      SPACE_GROTESK + 0.9 + 0.1,
+    expect(
+      hatLineHeight(SPACE_GROTESK, { sizeAdjustment: 100, verticalOffset: 0 }, true),
+    ).toBeCloseTo(SPACE_GROTESK + 0.9 + 0.1);
+    expect(
+      hatLineHeight(SPACE_GROTESK, { sizeAdjustment: 0, verticalOffset: 20 }, true),
+    ).toBeCloseTo(SPACE_GROTESK + SHAPED_ROOM + 0.2 + 0.1);
+  });
+
+  /** Intent (FORK-1320 review): with no shape in use the lines keep the spacing they had before shapes, 0.45 em of hat plus the gap. */
+  it("keeps the old spacing while no hat wears a shape", () => {
+    expect(hatLineHeight(SPACE_GROTESK, DEFAULT_HATS, false)).toBeCloseTo(
+      SPACE_GROTESK + 0.45 + 0.1,
     );
-    expect(hatLineHeight(SPACE_GROTESK, { sizeAdjustment: 0, verticalOffset: 20 })).toBeCloseTo(
-      SPACE_GROTESK + SHAPED_ROOM + 0.2 + 0.1,
-    );
+    expect(wearsShapes(DEFAULT_HATS, false)).toBe(false);
+    expect(wearsShapes(DEFAULT_HATS, true)).toBe(true);
+    expect(wearsShapes({ shapes: { ...DEFAULT_HATS.shapes, fox: true } }, false)).toBe(true);
   });
 
   it("keeps a shaped hat's room for a smaller or lowered hat, so lines never draw closer and a swap moves none", () => {
-    expect(hatLineHeight(SPACE_GROTESK, { sizeAdjustment: -50, verticalOffset: 0 })).toBeCloseTo(
-      SPACE_GROTESK + SHAPED_ROOM + 0.1,
-    );
-    expect(hatLineHeight(SPACE_GROTESK, { sizeAdjustment: 0, verticalOffset: -30 })).toBeCloseTo(
-      SPACE_GROTESK + SHAPED_ROOM + 0.1,
-    );
+    expect(
+      hatLineHeight(SPACE_GROTESK, { sizeAdjustment: -50, verticalOffset: 0 }, true),
+    ).toBeCloseTo(SPACE_GROTESK + SHAPED_ROOM + 0.1);
+    expect(
+      hatLineHeight(SPACE_GROTESK, { sizeAdjustment: 0, verticalOffset: -30 }, true),
+    ).toBeCloseTo(SPACE_GROTESK + SHAPED_ROOM + 0.1);
   });
 
   it("leaves more room between two lines' text than the overlay's hat takes, at every text size", () => {
@@ -152,7 +163,7 @@ describe("the line height for hats", () => {
         [50, 25],
       ] as const) {
         const leading =
-          (hatLineHeight(SPACE_GROTESK, { sizeAdjustment, verticalOffset }) - SPACE_GROTESK) *
+          (hatLineHeight(SPACE_GROTESK, { sizeAdjustment, verticalOffset }, true) - SPACE_GROTESK) *
           fontPx;
         // The shaped hat is the tallest a hat gets; its top sits this far above its word's text box.
         const hat = 100 - hatBox(fontPx, { sizeAdjustment, verticalOffset }, true, 0, 100).top;

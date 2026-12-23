@@ -91,12 +91,6 @@ export const hatsSettingsSchema = z.strictObject({
   sizeAdjustment: z.number().int().min(-90).max(300),
   /** Percent of the font size the hat moves up; positive is up, as in VS Code. */
   verticalOffset: z.number().int().min(-100).max(100),
-  /**
-   * Infinitary's own: each paired side panel wears one hat shape and the rest
-   * of the window wears plain hats (docs/hats.md, "Pane shapes"). A row an
-   * older build saved has none, which reads as on.
-   */
-  paneShapes: z.boolean().default(true),
 });
 export type HatsSettings = z.infer<typeof hatsSettingsSchema>;
 
@@ -134,7 +128,6 @@ export const DEFAULT_HATS: HatsSettings = {
   },
   sizeAdjustment: 0,
   verticalOffset: 0,
-  paneShapes: true,
 };
 
 /** Cursorless's default colour: the grey hat, always on, with no penalty. */
@@ -329,6 +322,13 @@ const SHAPED_HAT_ROOM =
     HAT_DOT_RAISE * HAT_FONT_SHARE * HAT_SMALLEST_TEXT_PX) /
   HAT_SMALLEST_TEXT_PX;
 
+/** Whether any hat can wear a shape: the panes' shapes are on or a shape is chosen in the settings row. */
+export function wearsShapes(settings: Pick<HatsSettings, "shapes">, paneShapes: boolean): boolean {
+  return (
+    paneShapes || HAT_SHAPES.some((shape) => shape !== HAT_DEFAULT_SHAPE && settings.shapes[shape])
+  );
+}
+
 /**
  * The space, in ems, left between a hat and the text of the line above. The
  * overlay rounds a hat's size and its lift to whole pixels, together up to a
@@ -344,14 +344,16 @@ const HAT_LINE_GAP = 0.1;
  * hat sits on that box's top edge, its size and lift above it, so the lines'
  * leading must hold the whole hat for it to clear the box of the line above.
  * A hat shrunk by the size row keeps the room of a hat at its usual size, so
- * the window's lines never draw closer than their own spacing.
+ * the window's lines never draw closer than their own spacing. While `shaped`,
+ * some hat wears a shape, the room of the narrowest shaped hat is kept too.
  */
 export function hatLineHeight(
   contentShare: number,
   settings: Pick<HatsSettings, "sizeAdjustment" | "verticalOffset">,
+  shaped: boolean,
 ): number {
   const size = Math.max(
-    SHAPED_HAT_ROOM,
+    shaped ? SHAPED_HAT_ROOM : 0,
     (HAT_FONT_SHARE * Math.max(100, 100 + settings.sizeAdjustment)) / 100,
   );
   const lift = Math.max(0, settings.verticalOffset) / 100;

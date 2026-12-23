@@ -70,6 +70,8 @@ export const SEND_OPENS_CONVERSATION = contractChange("send-opens-conversation")
 export const HATS_LINE_HEIGHT = contractChange("hats-line-height");
 /** The card cursor under Cursorless, in the look (`cursorless-card-cursor.md`). */
 export const CURSORLESS_CARD_CURSOR = contractChange("cursorless-card-cursor");
+/** Hat shapes for panes, in the look (`hats-pane-shapes.md`). */
+export const HATS_PANE_SHAPES = contractChange("hats-pane-shapes");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
 /** Sizes below 100 in the look (`smaller-sizes.md`). */

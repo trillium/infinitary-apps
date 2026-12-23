@@ -293,6 +293,13 @@ export const appearanceSchema = z.strictObject({
    * written only while off, so an older build never meets it.
    */
   cursorlessCardCursor: z.boolean().optional(),
+
+  /**
+   * Whether each paired side panel wears one hat shape and the swap commands
+   * apply (docs/hats.md, "Pane shapes"). Missing means on. The core keeps it in
+   * a row of its own, written only while off, so an older build never meets it.
+   */
+  hatsPaneShapes: z.boolean().optional(),
   /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means

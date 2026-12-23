@@ -21,11 +21,11 @@ test("the rule matches Infinitary with Cursorless on and steps aside for the spe
   expect(conditions).toEqual([
     "app: infinitary",
     "tag: user.cursorless",
-    "not tag: user.speak_history_active",
+    "and not tag: user.speak_history_active",
   ]);
   const rule = (rules ?? "").split("\n").filter((line) => line.trim() !== "");
   expect(rule).toEqual([
-    "{user.cursorless_hat_shape}: user.infinitary_swap_pane_hats(user.cursorless_hat_shape)",
+    "^{user.cursorless_hat_shape}$: user.infinitary_swap_pane_hats(user.cursorless_hat_shape)",
   ]);
 });
 

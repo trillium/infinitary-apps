@@ -95,6 +95,8 @@ export type AppearanceSlice = {
    * visual mode or cursor (docs/hats.md, "Cursorless on the card cursor").
    */
   cursorlessCardCursor: boolean;
+  /** Whether each paired side panel wears one hat shape (docs/hats.md, "Pane shapes"). */
+  hatsPaneShapes: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /**
@@ -151,6 +153,7 @@ export type AppearanceSlice = {
   setSendOpensConversation: (on: boolean) => void;
   setHatsLineHeight: (on: boolean) => void;
   setCursorlessCardCursor: (on: boolean) => void;
+  setHatsPaneShapes: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
@@ -189,6 +192,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     sendOpensConversation: appearance.sendOpensConversation ?? true,
     hatsLineHeight: appearance.hatsLineHeight ?? true,
     cursorlessCardCursor: appearance.cursorlessCardCursor ?? true,
+    hatsPaneShapes: appearance.hatsPaneShapes ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
@@ -289,6 +293,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         sendOpensConversation: s.sendOpensConversation,
         hatsLineHeight: s.hatsLineHeight,
         cursorlessCardCursor: s.cursorlessCardCursor,
+        hatsPaneShapes: s.hatsPaneShapes,
         taskKeyNames: s.taskKeyNames,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
@@ -326,6 +331,8 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     sendOpensConversation: true,
     hatsLineHeight: true,
     cursorlessCardCursor: true,
+    },
+    hatsPaneShapes: true,
     taskKeyNames: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
@@ -446,6 +453,9 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setCursorlessCardCursor: (cursorlessCardCursor) => {
       set({ cursorlessCardCursor });
       saveAppearance("cursorlessCardCursor", { cursorlessCardCursor });
+    setHatsPaneShapes: (hatsPaneShapes) => {
+      set({ hatsPaneShapes });
+      saveAppearance("hatsPaneShapes", { hatsPaneShapes });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

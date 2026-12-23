@@ -494,6 +494,10 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
     ],
   },
   "inf:settings:appearance:set": {
+    hatsPaneShapes: [
+      "window",
+      "Settings, Keyboard, Cursorless: which hat shapes select side panels, picked in the window; the first mate has no line for it",
+    ],
     cardView: [
       "window",
       "Captain-only card presentation: the stack or the list, picked by the switch beside the pager or its key; it changes no card",

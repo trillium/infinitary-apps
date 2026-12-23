@@ -277,6 +277,11 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "cursorless-show-on-start",
     title: m.settingsKeyboardCursorlessShowOnStart,
   },
+  {
+    section: "keyboard",
+    item: "cursorless-line-height",
+    title: m.settingsKeyboardCursorlessLineHeight,
+  },
   { section: "keyboard", item: "cursorless-colors", title: m.settingsKeyboardCursorlessColors },
   { section: "keyboard", item: "cursorless-shapes", title: m.settingsKeyboardCursorlessShapes },
   // Drawn only where this computer supports the cards overlay, which Keyboard reads.

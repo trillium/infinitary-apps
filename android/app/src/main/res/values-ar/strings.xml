@@ -7164,6 +7164,8 @@
     <string name="settingsDecisionUseActionReviewReads">في المراجعة التلقائية، يُفحص كل أمر أو طلب ويب أو تعديل خارج نسخة العمل يوشك فرد الطاقم على تنفيذه قبل أن يعمل، ويُوقَف الخطِر منها. ويقرأ لذلك الإجراء وهدف المهمة وكلماتك وعمل فرد الطاقم الأخير وقواعد المراجعة في مؤسستك.</string>
     <string name="settingsDecisionUseAwakeName">إبقاء الحاسوب مستيقظًا أثناء عمله</string>
     <string name="settingsDecisionUseAwakeReads">أثناء عمل طاقمك على حاسوب، يبقى مستيقظًا ما دام موصولًا بالكهرباء، ما لم تقل توجيهاتك الدائمة غير ذلك. ويقرأ لذلك توجيهاتك الدائمة والوقت المحلي وما إذا كان ذلك الحاسوب موصولًا بالكهرباء أو يعمل على البطارية.</string>
+    <string name="settingsDecisionUseBotCommentsName">Screen bot comments</string>
+    <string name="settingsDecisionUseBotCommentsReads">Before your crewmate is told about new comments on a pull request, a comment by a bot, such as a skipped-review notice or a successful deploy, that plainly needs nothing is left out of the notice. It reads the bot\'s name, where the comment is and its words.</string>
     <string name="settingsDecisionUseCardReaderChoice">يرى فرد الطاقم أي القراءات لم تنجح ويقرر هل يعيد كتابة البطاقة؛ ولا تُحجب بطاقة أبدًا. أوقف هذا متى شئت.</string>
     <string name="settingsDecisionUseCardReaderCost">سؤالان قصيران لكل بطاقة. وحين تجيب نماذجك أنت، يستغرق ذلك بضع ثوانٍ وقدرًا قليلًا من رصيد باقتك في كل مرة.</string>
     <string name="settingsDecisionUseCardReaderName">فحص قراءة البطاقات</string>
@@ -7206,6 +7208,8 @@
     <string name="settingsDecisionsAnswerAwakeSleep">تركه ينام</string>
     <string name="settingsDecisionsAnswerAwakeTimed">يتوقف على الوقت</string>
     <string name="settingsDecisionsAnswerAwakeUsual">كالمعتاد</string>
+    <string name="settingsDecisionsAnswerBotNothing">plainly needs nothing</string>
+    <string name="settingsDecisionsAnswerBotWork">may need a look</string>
     <string name="settingsDecisionsAnswerComputerKeep">البقاء عليه إن كان مشغولًا</string>
     <string name="settingsDecisionsAnswerComputerNamed">حاسوب محدد</string>
     <string name="settingsDecisionsAnswerComputerOther">حاسوب آخر إن كان مشغولًا</string>

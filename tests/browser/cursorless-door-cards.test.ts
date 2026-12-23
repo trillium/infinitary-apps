@@ -380,6 +380,57 @@ test("while a card holds focus, the word at its page's cursor wears the gray hat
 });
 
 /**
+ * Intent (FORK-909, as above): a card's block of code is a file of its own (docs/hats.md, "Code scopes"),
+ * and its words still rank from the page's cursor beside the window's prose, so the word at the cursor in
+ * the block wears the gray hat, not the block's word nearest the window's text.
+ */
+test("while a card holds focus, the word at its page's cursor in a block of code wears the gray hat", () => {
+  mount(`<p>Window words here.</p>`);
+  const scan = scanHatLines();
+  const [windowLine] = scan.lines as [HatLine];
+  const frame = document.createElement("iframe");
+  document.body.append(frame);
+  const block = {};
+  const owners = [{}, {}, {}];
+  const codeLine = (index: number, cursor?: number) =>
+    ({
+      ...windowLine,
+      owner: owners[index],
+      ownerBase: 0,
+      ownerText: "aa",
+      text: "aa",
+      segments: [],
+      code: { block, language: "typescript" },
+      inFrame: {
+        frame,
+        seq: 7,
+        index,
+        scale: 1,
+        writable: 0,
+        ...(cursor === undefined ? {} : { cursor }),
+      },
+    }) as unknown as HatLine;
+  try {
+    frame.focus();
+    expect(document.activeElement).toBe(frame);
+    const gray = allocateOver(
+      [windowLine, codeLine(0), codeLine(1), codeLine(2, 1)],
+      DEFAULT_HATS,
+      { x: windowLine.left, y: windowLine.top },
+    )
+      .filter((hat) => hat.hatStyle === "default" && hat.token.text === "aa")
+      .map(
+        (hat) =>
+          `${hat.token.editor.id.startsWith("code") ? "code" : "page"} ${hat.token.range.start.line}`,
+      );
+    expect(gray).toEqual(["code 2"]);
+  } finally {
+    frame.remove();
+    scan.release();
+  }
+});
+
+/**
  * Intent (FORK-909, as above): while a text box holds focus, its hats rank from its caret, not from its
  * first line, and its words come before the window's, even when a line of the window is nearer.
  */

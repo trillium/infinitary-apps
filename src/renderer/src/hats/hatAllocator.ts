@@ -340,7 +340,7 @@ type Field = HTMLTextAreaElement | HTMLInputElement;
 const boxEditors = new WeakMap<Field, BoxEditor>();
 
 /**
- * Where the cursor is among the page's lines, which hats are ranked from as
+ * Where the cursor is among the window's read-only lines, which hats are ranked from as
  * VS Code ranks them from an editor's cursor: in the card or panel that holds
  * focus, where its page said its caret or selection is; otherwise the window's
  * own selection. Null while a text box of the window holds focus, which ranks
@@ -468,8 +468,9 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   const inBlock = anchor?.code
     ? code.find((editor) => editor.id === codeEditorId(anchor.code?.block ?? {}))
     : undefined;
+  const reading = [...(page ? [page] : []), ...code];
   const withCursor = cursorLine
-    ? [...(page ? [page] : []), ...code].find((editor) => editor.lines.includes(cursorLine))
+    ? reading.find((editor) => editor.lines.includes(cursorLine))
     : undefined;
   // The editor the cursor is in comes first, as VS Code's active editor does
   // and as the IDE answers a command (`windowIde.ts`): the text box that holds
@@ -491,7 +492,6 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   // The page and its blocks of code are one column of text to a person, so their words rank by
   // distance down it from the cursor, as one editor's words rank from its cursor (`getTokenComparator`).
   const order = new Map(readOnly.map((line, index) => [line, index]));
-  const reading = [...(page ? [page] : []), ...code];
   const lineOf = (token: Token) =>
     order.get((token.editor as WindowEditor).lines[token.range.start.line] as HatLine) ?? 0;
   const from = cursorLine ?? anchor;

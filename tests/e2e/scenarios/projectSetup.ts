@@ -17,11 +17,7 @@ export const projectSetup: Scenario =
   ({ body, isFirstmate, wantsStream, latestUserTail, hasToolResults }) => {
     if (!isFirstmate || !wantsStream || hasToolResults) return undefined;
     if (latestUserTail.includes(ADOPT_REPO_PROMPT_MARKER)) {
-      // The short reload's index repeats the words cut at 80 characters before
-      // the typed message, so the last match is the whole path.
-      const path = [...latestUserTail.matchAll(/manage my folder at ([^"\\]+)/g)]
-        .at(-1)?.[1]
-        ?.trim() as string;
+      const path = latestUserTail.match(/manage my folder at ([^"\\]+)/)?.[1]?.trim() as string;
       return {
         calls: [
           {

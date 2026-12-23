@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream v0.8.20 205dcebba)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
-- Present in the tree: `src/core/orchestrator/foldIndex.ts` `src/shared/shortReload.ts` `src/renderer/src/settings/ShortReloadRow.tsx` `src/core/orchestrator/foldIndex.test.ts`
+- Present in the tree: `src/core/orchestrator/foldIndex.ts` `src/shared/shortReload.ts` `src/shared/shortReloadActions.ts` `src/renderer/src/settings/ShortReloadRow.tsx` `src/core/orchestrator/foldIndex.test.ts`
 
 ## What
 
@@ -15,7 +15,7 @@ On the record of Dec 22 the full state after a condense was 395,250 characters, 
 
 ## Where it lives
 
-src/core/orchestrator/foldIndex.ts, src/core/orchestrator/firstmateContext.ts (one call in `forTurn`), src/shared/shortReload.ts, src/renderer/src/settings/ShortReloadRow.tsx, docs/orchestrator-contract.md
+src/core/orchestrator/foldIndex.ts, src/core/orchestrator/firstmateContext.ts (one call in `forTurn`), src/shared/shortReload.ts, src/shared/shortReloadActions.ts (the catalog line), src/renderer/src/settings/ShortReloadRow.tsx, docs/orchestrator-contract.md
 
 ## Checked against upstream
 
@@ -23,4 +23,4 @@ Upstream's `FirstmateContext.forTurn` sends every section whole in a complete co
 
 ## For the merge
 
-Keep. The only upstream file with fork lines is firstmateContext.ts: one import and one expression in `forTurn`; keep the rest in foldIndex.ts.
+Keep. Fork lines in upstream files, all small hooks to keep: firstmateContext.ts (one import and one expression in `forTurn`), dispatcher.ts and settingsStore.ts (the switch's get and set), channels/settings.ts (its two channels), preload/api.ts and windowApi.ts, settingsPlaces.ts and GeneralTab.tsx (the row), actions.ts (one import and one spread of `shortReloadLines`), panelChanges.ts, panelChangePlace.ts, panelSettings.ts and personal/contracts.ts (the panel grant, place and type name). Keep the rest in foldIndex.ts and shortReloadActions.ts.

@@ -682,7 +682,13 @@ export async function startMockProvider(
           body.lastIndexOf('"role":"user"'),
           body.lastIndexOf('"role": "user"'),
         );
-        const latestUserTail = lastUserIndex >= 0 ? body.slice(lastUserIndex) : body;
+        // The short reload's index repeats 80 characters of each open message
+        // inside the served context, which is no word of this turn: a marker
+        // is read only from what the captain typed.
+        const latestUserTail = (lastUserIndex >= 0 ? body.slice(lastUserIndex) : body).replace(
+          /open_asks_index:(?:\\n {2,}(?:[^\\]|\\(?!n))*)*/g,
+          "open_asks_index:",
+        );
         const usage = { prompt_tokens: 42, completion_tokens: 17, total_tokens: 59 };
         const hasToolResults =
           latestUserTail.includes('"tool_call_id"') ||
@@ -1610,7 +1616,8 @@ export function inTurnOpenAsks(served: string): string[] {
     if (/^delivery: "?complete/m.test(text) || /^removed_sections.*\bopen_asks\b/m.test(text))
       rows.clear();
     // The short reload's index (foldIndex.ts) lists the unanswered and in-turn
-    // messages newest first, with no sent time: a row's place stands for its age.
+    // messages newest first, with no sent time: a row's place stands for its age,
+    // under a prefix that sorts before every ISO time so a later row always wins.
     const indexAt = text.search(/^open_asks_index:/m);
     if (indexAt >= 0) {
       let place = 0;
@@ -1620,7 +1627,7 @@ export function inTurnOpenAsks(served: string): string[] {
         if (row?.[1]) {
           place += 1;
           rows.set(row[1], {
-            sent: String(1_000_000 - place),
+            sent: `0000-${String(1_000_000 - place)}`,
             inTurn: row[2]?.includes(IN_TURN) ?? false,
           });
         }

@@ -1,7 +1,7 @@
 # A phone connection attempt closed during its upgrade answer still ends
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `ef7545c7d`
 - Upstream change: none
 - Present in the tree: `release-notes/changes/phone-close-during-upgrade.json`
 

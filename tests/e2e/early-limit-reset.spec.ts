@@ -3,6 +3,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { userInfo } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { CLAUDE_MODELS } from "../../src/core/claude/claudeModels";
+import { DESCRIPTOR_CLIENT_FLOOR } from "../../src/core/claude/setupTokens";
 import { startComputerAccounts } from "../../src/core/helper/accounts";
 import { startConversations } from "../../src/core/helper/conversations";
 import { joinHome } from "../../src/core/helper/join";
@@ -17,6 +19,7 @@ import { buildWindow } from "../../src/core/quota/pace";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { CLAUDE_CLIENT_MISSING_TEXT } from "../../src/shared/claudeClient";
 import * as m from "../../src/shared/i18n/messages.generated";
+import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import {
@@ -59,6 +62,8 @@ const LOGIN = "kun@example.com";
 const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 };
 const TASK = "Fix the footer";
 const ANSWER = "The footer is fixed.";
+/** The computer goes by Claude's shipped list, since its client answers none. */
+const MODEL = CLAUDE_MODELS.find(({ name }) => name.includes("Sonnet"));
 
 const runs: HelperRun[] = [];
 const apps: LaunchedApp[] = [];
@@ -184,6 +189,12 @@ async function homeAndComputer(spent: { until: number | undefined }) {
             clock: false,
             claude: {
               available: () => true,
+              // A setup token serves only on a client whose version is known to take one.
+              client: async () => ({
+                state: "ready",
+                executable: "/usr/local/bin/claude",
+                version: DESCRIPTOR_CLIENT_FLOOR,
+              }),
               configDir: () => terminal,
               run: async () => ({
                 code: 0,
@@ -231,7 +242,9 @@ async function homeAndComputer(spent: { until: number | undefined }) {
     async ({ accountId, device }) => window.infinitary.accounts.setEnabled(accountId, true, device),
     { accountId: (await accountThere())?.id ?? "", device: deviceId },
   );
-  await expect.poll(async () => (await accountThere())?.enabled, { timeout: 30_000 }).toBe(true);
+  await expect
+    .poll(accountThere, { timeout: 30_000 })
+    .toMatchObject({ enabled: true, connected: true });
   return { app, page, deviceId, claude, accountThere };
 }
 
@@ -315,7 +328,10 @@ test("a task its computer's weekly limit stopped goes on by itself once the home
         goal: ANSWER,
         user_words: words,
         repo_id: repo.id,
-        shape: { skipped_plan_because: "A one-line fix" },
+        shape: {
+          skipped_plan_because: "A one-line fix",
+          override_model_id: `${CLAUDE_PROVIDER_ID}/${MODEL?.id}`,
+        },
       },
     },
   ]);

@@ -1,7 +1,7 @@
 # A Playwright run under a load hold stays in the hold's process group
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: none yet
+- Commits: `8ec0900bb`
 - Upstream change: none
 - Present in the tree: `scripts/held-playwright.ts` `tests/held-playwright.test.ts` `docs/testing.md`
 

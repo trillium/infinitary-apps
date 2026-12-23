@@ -51,7 +51,9 @@ runs:
         # sudo -n succeeds only where the place installs packages without a password.
         shopt -s nullglob
         debs=("$APT_DIR"/*.deb)
-        if [[ "$CACHE_HIT" == 'true' && ${#debs[@]} -gt 0 ]] && sudo apt-get install -y --no-install-recommends "${debs[@]}"; then
+        # The runner image's index lists the same versions as the saved files, so
+        # apt would download them again unless the sources are hidden from this one command.
+        if [[ "$CACHE_HIT" == 'true' && ${#debs[@]} -gt 0 ]] && sudo apt-get install -y --no-install-recommends -o Dir::Etc::SourceList=/dev/null -o Dir::Etc::SourceParts=/dev/null "${debs[@]}"; then
           pnpm exec playwright install webkit
         elif sudo -n true 2>/dev/null; then
           pnpm exec playwright install --with-deps webkit

@@ -36,6 +36,8 @@ Every one of them needs `talon/infinitary_app.py` beside it, and `talon/infinita
 
 The folder's name is written twice, in that file and as `COMMAND_SERVER_NAME` in `commandServerIo.ts`, and the two change together.
 
+A Talon file can also match the window's title, which names the view and tab the keyboard is in, such as `title: /^Infinitary - Conversation - Cards$/`, and run Next tab and Previous tab by name, which step that view's tabs (`docs/view-follow.md`).
+
 ### Going back to a card
 
 Saying "card back" shows the last card the person used, and saying it again shows the one used before it (`docs/keyboard.md`, "Going back to a card").

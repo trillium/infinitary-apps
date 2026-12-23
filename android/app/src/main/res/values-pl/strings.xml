@@ -4207,6 +4207,7 @@
     <string name="panelChangeModelUseWhen">When a model may be used</string>
     <string name="panelChangeModelsCheck">Sprawdzenie nowych modeli</string>
     <string name="panelChangeNewOpensCards">Open new cards from the new count</string>
+    <string name="panelChangeNextTabFollowsView">Next tab follows the view</string>
     <string name="panelChangeNoDelete">Panel nigdy nie usuwa niczego, co należy do ciebie. Niczego nie zmieniono.</string>
     <string name="panelChangeNotAsked">Ustawienie zmienia tylko twoje własne kliknięcie lub naciśnięcie klawisza w tym panelu. Niczego nie zmieniono.</string>
     <string name="panelChangeNotGranted">Ten panel nie może zmieniać ustawienia „%1$s”. Niczego nie zmieniono.</string>
@@ -4241,6 +4242,7 @@
     <string name="panelChangeUsageUnit">Jak liczone jest użycie</string>
     <string name="panelChangeVoiceModel">Model głosu</string>
     <string name="panelChangeWindowSize">Rozmiar tekstu</string>
+    <string name="panelChangeWindowTitleNamesView">Window title names the view</string>
     <string name="panelChangeWindowWash">Zabarwienie okna</string>
     <string name="panelCollapse">Zwiń panel %1$s</string>
     <string name="panelCommandGone">Jego panelu teraz tu nie ma</string>
@@ -7951,6 +7953,8 @@
     <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
     <string name="settingsKeyboardLineEnders">Line enders</string>
     <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
+    <string name="settingsKeyboardNextTabFollowsView">Next tab follows the view</string>
+    <string name="settingsKeyboardNextTabFollowsViewDescription">Next tab and Previous tab move between the tabs of the view you are in, such as the conversation\'s Everything and Cards or the Settings tabs. Off, they move only between a task\'s tabs.</string>
     <string name="settingsKeyboardNoKey">Brak skrótu</string>
     <string name="settingsKeyboardNoMatch">Żadne polecenie nie pasuje</string>
     <string name="settingsKeyboardNotTyping">Poza pisaniem</string>
@@ -8027,6 +8031,8 @@
     <string name="settingsKeyboardWarningOption">Gdy ten klawisz stanie się skrótem, %1$s nie będzie już pisać w żadnym polu tekstowym.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s wpisuje „%1$s”, a gdy ten klawisz stanie się skrótem, żadne pole tekstowe nie przyjmie już z niego tego znaku.</string>
     <string name="settingsKeyboardWhereLabel">Gdzie działa skrót %2$s polecenia %1$s</string>
+    <string name="settingsKeyboardWindowTitleNamesView">Window title names the view</string>
+    <string name="settingsKeyboardWindowTitleNamesViewDescription">The window\'s title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.</string>
     <string name="settingsLanguage">Język</string>
     <string name="settingsLanguageDefault">%1$s (domyślny)</string>
     <string name="settingsLanguageDescription">Słowa, które pokazuje Infinitary, oraz język, w którym piszą do ciebie twój pierwszy oficer i załoga.</string>

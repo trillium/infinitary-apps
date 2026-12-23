@@ -100,6 +100,16 @@ export type AppearanceSlice = {
    * visual mode or cursor (docs/hats.md, "Cursorless on the card cursor").
    */
   cursorlessCardCursor: boolean;
+  /**
+   * Whether the window's title names the view and tab the keyboard is in
+   * (docs/view-follow.md, "The window title").
+   */
+  windowTitleNamesView: boolean;
+  /**
+   * Whether Next tab and Previous tab step the tabs of the area the keyboard
+   * is in (docs/view-follow.md, "Next tab and Previous tab").
+   */
+  nextTabFollowsView: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /**
@@ -159,6 +169,8 @@ export type AppearanceSlice = {
   setFastPathPresses: (on: boolean) => void;
   setHatsLineHeight: (on: boolean) => void;
   setCursorlessCardCursor: (on: boolean) => void;
+  setWindowTitleNamesView: (on: boolean) => void;
+  setNextTabFollowsView: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
@@ -200,6 +212,8 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     fastPathPresses: appearance.fastPathPresses ?? true,
     hatsLineHeight: appearance.hatsLineHeight ?? true,
     cursorlessCardCursor: appearance.cursorlessCardCursor ?? true,
+    windowTitleNamesView: appearance.windowTitleNamesView ?? true,
+    nextTabFollowsView: appearance.nextTabFollowsView ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
@@ -303,6 +317,8 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         fastPathPresses: s.fastPathPresses,
         hatsLineHeight: s.hatsLineHeight,
         cursorlessCardCursor: s.cursorlessCardCursor,
+        windowTitleNamesView: s.windowTitleNamesView,
+        nextTabFollowsView: s.nextTabFollowsView,
         taskKeyNames: s.taskKeyNames,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
@@ -343,6 +359,8 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     fastPathPresses: true,
     hatsLineHeight: true,
     cursorlessCardCursor: true,
+    windowTitleNamesView: true,
+    nextTabFollowsView: true,
     taskKeyNames: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
@@ -475,6 +493,14 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setCursorlessCardCursor: (cursorlessCardCursor) => {
       set({ cursorlessCardCursor });
       saveAppearance("cursorlessCardCursor", { cursorlessCardCursor });
+    },
+    setWindowTitleNamesView: (windowTitleNamesView) => {
+      set({ windowTitleNamesView });
+      saveAppearance("windowTitleNamesView", { windowTitleNamesView });
+    },
+    setNextTabFollowsView: (nextTabFollowsView) => {
+      set({ nextTabFollowsView });
+      saveAppearance("nextTabFollowsView", { nextTabFollowsView });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

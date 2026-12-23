@@ -60,6 +60,7 @@ import {
 } from "./keyRecorder";
 import { LineEnderRows } from "./LineEnderRows";
 import { ROW_GAP, SectionLabel, SettingError, SettingRow } from "./settingRows";
+import { ViewFollowRows } from "./ViewFollowRows";
 
 /**
  * Settings → Keyboard (docs/keyboard.md, "Changing keys"; design
@@ -323,6 +324,7 @@ export function KeyboardTab() {
         <TypingMarkRow />
       </div>
       <LineEnderRows />
+      <ViewFollowRows />
       <CursorlessRows />
       <CardOverlayRow
         recording={overlayRecording}

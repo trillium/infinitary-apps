@@ -3825,6 +3825,7 @@
     <string name="panelChangeModelUseWhen">모델을 사용할 수 있는 때</string>
     <string name="panelChangeModelsCheck">새 모델 확인</string>
     <string name="panelChangeNewOpensCards">새 카드 수에서 새 카드 열기</string>
+    <string name="panelChangeNextTabFollowsView">Next tab follows the view</string>
     <string name="panelChangeNoDelete">패널은 내 것을 절대 삭제하지 않아요. 아무것도 바뀌지 않았어요.</string>
     <string name="panelChangeNotAsked">이 패널 안에서 직접 클릭하거나 키를 누를 때만 설정이 바뀝니다. 아무것도 바뀌지 않았습니다.</string>
     <string name="panelChangeNotGranted">이 패널은 %1$s을(를) 바꿀 수 없습니다. 아무것도 바뀌지 않았습니다.</string>
@@ -3859,6 +3860,7 @@
     <string name="panelChangeUsageUnit">사용량 단위</string>
     <string name="panelChangeVoiceModel">음성 모델</string>
     <string name="panelChangeWindowSize">글자 크기</string>
+    <string name="panelChangeWindowTitleNamesView">Window title names the view</string>
     <string name="panelChangeWindowWash">창 색조</string>
     <string name="panelCollapse">%1$s 접기</string>
     <string name="panelCommandGone">해당 패널이 지금 여기에 없어요</string>
@@ -7236,6 +7238,8 @@
     <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
     <string name="settingsKeyboardLineEnders">Line enders</string>
     <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
+    <string name="settingsKeyboardNextTabFollowsView">Next tab follows the view</string>
+    <string name="settingsKeyboardNextTabFollowsViewDescription">Next tab and Previous tab move between the tabs of the view you are in, such as the conversation\'s Everything and Cards or the Settings tabs. Off, they move only between a task\'s tabs.</string>
     <string name="settingsKeyboardNoKey">키 없음</string>
     <string name="settingsKeyboardNoMatch">일치하는 명령이 없어요</string>
     <string name="settingsKeyboardNotTyping">입력 중이 아닐 때</string>
@@ -7312,6 +7316,8 @@
     <string name="settingsKeyboardWarningOption">단축키로 정하면 어떤 입력란에서도 %1$s 키로 입력할 수 없게 돼요.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s 키를 누르면 “%1$s” 글자가 입력되지만, 단축키로 정하면 어떤 입력란에서도 이 키로 그 글자를 입력할 수 없게 돼요.</string>
     <string name="settingsKeyboardWhereLabel">%1$s의 %2$s 키가 작동하는 곳</string>
+    <string name="settingsKeyboardWindowTitleNamesView">Window title names the view</string>
+    <string name="settingsKeyboardWindowTitleNamesViewDescription">The window\'s title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.</string>
     <string name="settingsLanguage">언어</string>
     <string name="settingsLanguageDefault">%1$s(기본)</string>
     <string name="settingsLanguageDescription">Infinitary가 보여 주는 말, 그리고 일등항해사와 선원들이 여러분에게 쓰는 언어예요.</string>

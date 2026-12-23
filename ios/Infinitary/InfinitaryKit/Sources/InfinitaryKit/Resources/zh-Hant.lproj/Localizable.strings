@@ -3434,6 +3434,7 @@
 "panelChangeModelUseWhen" = "模型何時可以使用";
 "panelChangeModelsCheck" = "檢查新模型";
 "panelChangeNewOpensCards" = "從新卡片數打開新卡片";
+"panelChangeNextTabFollowsView" = "Next tab follows the view";
 "panelChangeNoDelete" = "面板從不刪除你的任何內容。沒有任何更改。";
 "panelChangeNotAsked" = "只有你在此面板中親自點按或按鍵才會變更設定。沒有任何變更。";
 "panelChangeNotGranted" = "此面板不能變更 %1$@。沒有任何變更。";
@@ -3468,6 +3469,7 @@
 "panelChangeUsageUnit" = "用量的計量方式";
 "panelChangeVoiceModel" = "語音模型";
 "panelChangeWindowSize" = "文字大小";
+"panelChangeWindowTitleNamesView" = "Window title names the view";
 "panelChangeWindowWash" = "視窗底色";
 "panelCollapse" = "收合 %1$@";
 "panelCommandGone" = "它的面板目前不在這裡";
@@ -6502,6 +6504,8 @@
 "settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
 "settingsKeyboardLineEnders" = "Line enders";
 "settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
+"settingsKeyboardNextTabFollowsView" = "Next tab follows the view";
+"settingsKeyboardNextTabFollowsViewDescription" = "Next tab and Previous tab move between the tabs of the view you are in, such as the conversation's Everything and Cards or the Settings tabs. Off, they move only between a task's tabs.";
 "settingsKeyboardNoKey" = "沒有按鍵";
 "settingsKeyboardNoMatch" = "沒有符合的指令";
 "settingsKeyboardNotTyping" = "沒在打字時";
@@ -6578,6 +6582,8 @@
 "settingsKeyboardWarningOption" = "設為快速鍵後，%1$@ 將無法再在任何文字欄位中輸入。";
 "settingsKeyboardWarningOptionTypes" = "%2$@ 會輸入「%1$@」，設為快速鍵後，任何文字欄位都無法再透過這個鍵輸入它。";
 "settingsKeyboardWhereLabel" = "%1$@ 的 %2$@ 在哪裡有效";
+"settingsKeyboardWindowTitleNamesView" = "Window title names the view";
+"settingsKeyboardWindowTitleNamesViewDescription" = "The window's title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.";
 "settingsLanguage" = "語言";
 "settingsLanguageDefault" = "%1$@（預設）";
 "settingsLanguageDescription" = "Infinitary 顯示的文字，以及你的大副和船員寫給你時使用的語言。";

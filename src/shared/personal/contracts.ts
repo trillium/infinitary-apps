@@ -1335,6 +1335,7 @@ export type PanelChangeSetting =
   | "model-pins"
   | "models-check"
   | "new-opens-cards"
+  | "next-tab-follows-view"
   | "notifications"
   | "panel"
   | "panel-collapse"
@@ -1365,6 +1366,7 @@ export type PanelChangeSetting =
   | "usage-unit"
   | "voice-model"
   | "window-size"
+  | "window-title-names-view"
   | "window-wash";
 
 /**

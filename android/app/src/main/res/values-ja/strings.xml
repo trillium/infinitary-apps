@@ -3825,6 +3825,7 @@
     <string name="panelChangeModelUseWhen">モデルを使える時間と条件</string>
     <string name="panelChangeModelsCheck">新しいモデルを確認</string>
     <string name="panelChangeNewOpensCards">新着の数から新しいカードを開く</string>
+    <string name="panelChangeNextTabFollowsView">Next tab follows the view</string>
     <string name="panelChangeNoDelete">パネルがあなたのものを削除することはありません。何も変更されていません。</string>
     <string name="panelChangeNotAsked">設定を変更できるのは、このパネル内でのあなた自身のクリックやキー操作だけです。何も変更していません。</string>
     <string name="panelChangeNotGranted">このパネルは %1$s を変更できません。何も変更していません。</string>
@@ -3859,6 +3860,7 @@
     <string name="panelChangeUsageUnit">使用量の単位</string>
     <string name="panelChangeVoiceModel">音声モデル</string>
     <string name="panelChangeWindowSize">文字サイズ</string>
+    <string name="panelChangeWindowTitleNamesView">Window title names the view</string>
     <string name="panelChangeWindowWash">ウインドウの色合い</string>
     <string name="panelCollapse">%1$s を折りたたむ</string>
     <string name="panelCommandGone">そのパネルは今ここにありません</string>
@@ -7236,6 +7238,8 @@
     <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
     <string name="settingsKeyboardLineEnders">Line enders</string>
     <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
+    <string name="settingsKeyboardNextTabFollowsView">Next tab follows the view</string>
+    <string name="settingsKeyboardNextTabFollowsViewDescription">Next tab and Previous tab move between the tabs of the view you are in, such as the conversation\'s Everything and Cards or the Settings tabs. Off, they move only between a task\'s tabs.</string>
     <string name="settingsKeyboardNoKey">キーなし</string>
     <string name="settingsKeyboardNoMatch">一致するコマンドはありません</string>
     <string name="settingsKeyboardNotTyping">入力中以外</string>
@@ -7312,6 +7316,8 @@
     <string name="settingsKeyboardWarningOption">ショートカットにすると、%1$s ではどのテキスト欄にも入力できなくなります。</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s では「%1$s」が入力されますが、ショートカットにすると、どのテキスト欄でもこのキーからは入力できなくなります。</string>
     <string name="settingsKeyboardWhereLabel">%1$s の %2$s が使える場所</string>
+    <string name="settingsKeyboardWindowTitleNamesView">Window title names the view</string>
+    <string name="settingsKeyboardWindowTitleNamesViewDescription">The window\'s title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.</string>
     <string name="settingsLanguage">言語</string>
     <string name="settingsLanguageDefault">%1$s（既定）</string>
     <string name="settingsLanguageDescription">Infinitary に表示される言葉と、一等航海士と乗組員があなたに書く言語です。</string>

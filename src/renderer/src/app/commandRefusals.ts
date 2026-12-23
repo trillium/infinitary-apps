@@ -34,6 +34,7 @@ import { hatsView } from "../hats/hatsState";
 import { pluginHost } from "../plugins/host";
 import { secretsMoveRefusal } from "../settings/secretsMove";
 import { isWebViewPage } from "../webView/webViewPage";
+import { areaTabStep } from "./areaTabs";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";
 import { callRefusal, mainMessageRefusal } from "./composer";
@@ -97,6 +98,7 @@ export type RefusalState = Pick<
       | "viewBand"
       | "newOpensCards"
       | "cardBack"
+      | "nextTabFollowsView"
     >
   >;
 
@@ -581,8 +583,8 @@ const REFUSALS: Readonly<
   "task.edit-tags": (_s, facts) =>
     facts.taskEditTags ? null : m.refuseShowATaggableTasksRecordFirst(),
   "cards.show-browser": (s) => tabRefusal(s, "cards.show-browser"),
-  "cards.next-tab": (s) => tabRefusal(s, "cards.next-tab"),
-  "cards.previous-tab": (s) => tabRefusal(s, "cards.previous-tab"),
+  "cards.next-tab": (s) => (areaTabStep(s, 1) ? null : tabRefusal(s, "cards.next-tab")),
+  "cards.previous-tab": (s) => (areaTabStep(s, -1) ? null : tabRefusal(s, "cards.previous-tab")),
   "cards.point-at": (s, facts) => {
     if (facts.viewerPointAt) return null;
     const refused = cardRefusal(s);

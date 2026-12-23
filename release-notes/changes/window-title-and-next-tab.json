@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "window-title-and-next-tab",
+      "kind": "feature",
+      "title": "The window's title names the view, and Next tab moves between its tabs",
+      "body": "The window's title now says where you are, such as Infinitary - Conversation - Cards or Infinitary - Settings - Keyboard, so a voice tool that reads the title can choose its commands by it. Next tab and Previous tab now also move between the conversation's Everything and Cards, and between the Settings tabs, as well as a task's tabs. Both start on, each with its own switch in Settings under Keyboard.",
+      "area": "settings",
+      "picture": {
+        "dark": "window-title-and-next-tab-dark.webp",
+        "light": "window-title-and-next-tab-light.webp",
+        "alt": "Settings under Keyboard, with the switches Window title names the view and Next tab follows the view, both on, below the key hint switches."
+      },
+      "noDocsSite": "The Keyboard page is written from the app's command list and its words, and no hand-written page covers the window's title or Next tab and Previous tab.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

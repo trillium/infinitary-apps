@@ -4465,6 +4465,7 @@
     <string name="panelChangeModelUseWhen">متى يمكن استخدام نموذج</string>
     <string name="panelChangeModelsCheck">التحقق من نماذج جديدة</string>
     <string name="panelChangeNewOpensCards">فتح البطاقات الجديدة من عددها</string>
+    <string name="panelChangeNextTabFollowsView">Next tab follows the view</string>
     <string name="panelChangeNoDelete">لا تحذف اللوحة أي شيء يخصك أبدًا. لم يتغير شيء.</string>
     <string name="panelChangeNotAsked">لا يغيّر إعدادًا إلا نقرك أو ضغطك مفتاحًا بنفسك في هذه اللوحة. لم يتغير شيء.</string>
     <string name="panelChangeNotGranted">لا يمكن لهذه اللوحة تغيير %1$s. لم يتغير شيء.</string>
@@ -4499,6 +4500,7 @@
     <string name="panelChangeUsageUnit">طريقة احتساب الاستخدام</string>
     <string name="panelChangeVoiceModel">نموذج الصوت</string>
     <string name="panelChangeWindowSize">حجم النص</string>
+    <string name="panelChangeWindowTitleNamesView">Window title names the view</string>
     <string name="panelChangeWindowWash">تلوين النافذة</string>
     <string name="panelCollapse">طي %1$s</string>
     <string name="panelCommandGone">لوحتها غير موجودة الآن</string>
@@ -8441,6 +8443,8 @@
     <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
     <string name="settingsKeyboardLineEnders">Line enders</string>
     <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
+    <string name="settingsKeyboardNextTabFollowsView">Next tab follows the view</string>
+    <string name="settingsKeyboardNextTabFollowsViewDescription">Next tab and Previous tab move between the tabs of the view you are in, such as the conversation\'s Everything and Cards or the Settings tabs. Off, they move only between a task\'s tabs.</string>
     <string name="settingsKeyboardNoKey">بلا مفتاح</string>
     <string name="settingsKeyboardNoMatch">لا يطابق أي أمر</string>
     <string name="settingsKeyboardNotTyping">في غير أثناء الكتابة</string>
@@ -8517,6 +8521,8 @@
     <string name="settingsKeyboardWarningOption">لن يكتب %1$s في أي حقل نص بعد أن يصبح اختصارًا.</string>
     <string name="settingsKeyboardWarningOptionTypes">يكتب %2$s «%1$s»، ولن يقبله أي حقل نص من هذا المفتاح بعد أن يصبح اختصارًا.</string>
     <string name="settingsKeyboardWhereLabel">أين يعمل %2$s لـ %1$s</string>
+    <string name="settingsKeyboardWindowTitleNamesView">Window title names the view</string>
+    <string name="settingsKeyboardWindowTitleNamesViewDescription">The window\'s title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.</string>
     <string name="settingsLanguage">اللغة</string>
     <string name="settingsLanguageDefault">%1$s (الافتراضية)</string>
     <string name="settingsLanguageDescription">الكلمات التي يعرضها Infinitary، واللغة التي يكتب بها إليك نائب القبطان والطاقم.</string>

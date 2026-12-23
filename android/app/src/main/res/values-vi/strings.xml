@@ -3825,6 +3825,7 @@
     <string name="panelChangeModelUseWhen">Khi nào được dùng một mô hình</string>
     <string name="panelChangeModelsCheck">Kiểm tra mô hình mới</string>
     <string name="panelChangeNewOpensCards">Mở thẻ mới từ số thẻ mới</string>
+    <string name="panelChangeNextTabFollowsView">Next tab follows the view</string>
     <string name="panelChangeNoDelete">Bảng không bao giờ xóa bất kỳ dữ liệu nào của bạn. Không có gì thay đổi.</string>
     <string name="panelChangeNotAsked">Chỉ thao tác nhấp hoặc nhấn phím của chính bạn trong bảng này mới đổi được cài đặt. Không có gì thay đổi.</string>
     <string name="panelChangeNotGranted">Bảng này không được phép thay đổi %1$s. Không có gì thay đổi.</string>
@@ -3859,6 +3860,7 @@
     <string name="panelChangeUsageUnit">Cách tính mức sử dụng</string>
     <string name="panelChangeVoiceModel">Mô hình giọng nói</string>
     <string name="panelChangeWindowSize">Cỡ chữ</string>
+    <string name="panelChangeWindowTitleNamesView">Window title names the view</string>
     <string name="panelChangeWindowWash">Lớp phủ cửa sổ</string>
     <string name="panelCollapse">Thu gọn %1$s</string>
     <string name="panelCommandGone">Bảng của lệnh này hiện không có ở đây</string>
@@ -7236,6 +7238,8 @@
     <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
     <string name="settingsKeyboardLineEnders">Line enders</string>
     <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
+    <string name="settingsKeyboardNextTabFollowsView">Next tab follows the view</string>
+    <string name="settingsKeyboardNextTabFollowsViewDescription">Next tab and Previous tab move between the tabs of the view you are in, such as the conversation\'s Everything and Cards or the Settings tabs. Off, they move only between a task\'s tabs.</string>
     <string name="settingsKeyboardNoKey">Không có phím</string>
     <string name="settingsKeyboardNoMatch">Không có lệnh nào khớp</string>
     <string name="settingsKeyboardNotTyping">Khi không gõ</string>
@@ -7312,6 +7316,8 @@
     <string name="settingsKeyboardWarningOption">Khi đã thành phím tắt, %1$s sẽ không còn gõ được vào ô nhập văn bản nào nữa.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s gõ ra “%1$s”, nhưng khi phím này đã thành phím tắt, sẽ không ô nhập văn bản nào nhận ký tự đó từ phím này nữa.</string>
     <string name="settingsKeyboardWhereLabel">Nơi phím %2$s cho %1$s hoạt động</string>
+    <string name="settingsKeyboardWindowTitleNamesView">Window title names the view</string>
+    <string name="settingsKeyboardWindowTitleNamesViewDescription">The window\'s title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.</string>
     <string name="settingsLanguage">Ngôn ngữ</string>
     <string name="settingsLanguageDefault">%1$s (mặc định)</string>
     <string name="settingsLanguageDescription">Ngôn ngữ hiển thị trên Infinitary, và ngôn ngữ thuyền phó cùng thủy thủ đoàn dùng để viết cho bạn.</string>

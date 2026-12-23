@@ -3562,6 +3562,7 @@ panelChangeModelPins
 panelChangeModelUseWhen		
 panelChangeModelsCheck		
 panelChangeNewOpensCards		
+panelChangeNextTabFollowsView		
 panelChangeNoDelete		
 panelChangeNotAsked		
 panelChangeNotGranted	setting	
@@ -3596,6 +3597,7 @@ panelChangeUpdateCheck
 panelChangeUsageUnit		
 panelChangeVoiceModel		
 panelChangeWindowSize		
+panelChangeWindowTitleNamesView		
 panelChangeWindowWash		
 panelCollapse	title	
 panelCommandGone		
@@ -6744,6 +6746,8 @@ settingsKeyboardLineEnderWords
 settingsKeyboardLineEnderWordsDescription		
 settingsKeyboardLineEnders		
 settingsKeyboardLineEndersDescription		
+settingsKeyboardNextTabFollowsView		
+settingsKeyboardNextTabFollowsViewDescription		
 settingsKeyboardNoKey		
 settingsKeyboardNoMatch		
 settingsKeyboardNotTyping		
@@ -6820,6 +6824,8 @@ settingsKeyboardWarningClose
 settingsKeyboardWarningOption	key	
 settingsKeyboardWarningOptionTypes	character,key	
 settingsKeyboardWhereLabel	command,key	
+settingsKeyboardWindowTitleNamesView		
+settingsKeyboardWindowTitleNamesViewDescription		
 settingsLanguage		
 settingsLanguageDefault	language	
 settingsLanguageDescription		

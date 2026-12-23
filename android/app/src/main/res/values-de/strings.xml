@@ -3953,6 +3953,7 @@
     <string name="panelChangeModelUseWhen">Wann ein Modell eingesetzt werden darf</string>
     <string name="panelChangeModelsCheck">Nach neuen Modellen suchen</string>
     <string name="panelChangeNewOpensCards">Neue Karten über die Anzahl neuer Karten öffnen</string>
+    <string name="panelChangeNextTabFollowsView">Next tab follows the view</string>
     <string name="panelChangeNoDelete">Ein Panel löscht nie etwas von dir. Nichts wurde geändert.</string>
     <string name="panelChangeNotAsked">Nur dein eigener Klick oder Tastendruck in diesem Panel ändert eine Einstellung. Nichts wurde geändert.</string>
     <string name="panelChangeNotGranted">Dieses Panel darf %1$s nicht ändern. Nichts wurde geändert.</string>
@@ -3987,6 +3988,7 @@
     <string name="panelChangeUsageUnit">Wie die Nutzung gezählt wird</string>
     <string name="panelChangeVoiceModel">Sprachmodell</string>
     <string name="panelChangeWindowSize">Textgröße</string>
+    <string name="panelChangeWindowTitleNamesView">Window title names the view</string>
     <string name="panelChangeWindowWash">Fenstertönung</string>
     <string name="panelCollapse">%1$s einklappen</string>
     <string name="panelCommandGone">Sein Panel ist gerade nicht da</string>
@@ -7477,6 +7479,8 @@
     <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
     <string name="settingsKeyboardLineEnders">Line enders</string>
     <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
+    <string name="settingsKeyboardNextTabFollowsView">Next tab follows the view</string>
+    <string name="settingsKeyboardNextTabFollowsViewDescription">Next tab and Previous tab move between the tabs of the view you are in, such as the conversation\'s Everything and Cards or the Settings tabs. Off, they move only between a task\'s tabs.</string>
     <string name="settingsKeyboardNoKey">Keine Taste</string>
     <string name="settingsKeyboardNoMatch">Kein Befehl passt</string>
     <string name="settingsKeyboardNotTyping">Außer beim Tippen</string>
@@ -7553,6 +7557,8 @@
     <string name="settingsKeyboardWarningOption">%1$s tippt in keinem Textfeld mehr, sobald die Taste ein Tastenkürzel ist.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s tippt „%1$s“, doch sobald die Taste ein Tastenkürzel ist, nimmt kein Textfeld dieses Zeichen mehr von ihr an.</string>
     <string name="settingsKeyboardWhereLabel">Wo %2$s für %1$s wirkt</string>
+    <string name="settingsKeyboardWindowTitleNamesView">Window title names the view</string>
+    <string name="settingsKeyboardWindowTitleNamesViewDescription">The window\'s title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.</string>
     <string name="settingsLanguage">Sprache</string>
     <string name="settingsLanguageDefault">%1$s (Standard)</string>
     <string name="settingsLanguageDescription">Die Wörter, die Infinitary anzeigt, und die Sprache, in der dein erster Offizier und deine Crew dir schreiben.</string>

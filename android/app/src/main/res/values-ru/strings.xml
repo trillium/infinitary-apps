@@ -4209,6 +4209,7 @@
     <string name="panelChangeModelUseWhen">Когда можно использовать модель</string>
     <string name="panelChangeModelsCheck">Проверить наличие новых моделей</string>
     <string name="panelChangeNewOpensCards">Открывать новые карточки по их числу</string>
+    <string name="panelChangeNextTabFollowsView">Next tab follows the view</string>
     <string name="panelChangeNoDelete">Панель никогда не удаляет ваши данные. Ничего не изменено.</string>
     <string name="panelChangeNotAsked">Настройку меняет только ваш собственный клик или нажатие клавиши в этой панели. Ничего не изменено.</string>
     <string name="panelChangeNotGranted">Эта панель не может менять настройку %1$s. Ничего не изменено.</string>
@@ -4243,6 +4244,7 @@
     <string name="panelChangeUsageUnit">Как считается использование</string>
     <string name="panelChangeVoiceModel">Голосовая модель</string>
     <string name="panelChangeWindowSize">Размер текста</string>
+    <string name="panelChangeWindowTitleNamesView">Window title names the view</string>
     <string name="panelChangeWindowWash">Тонировка окна</string>
     <string name="panelCollapse">Свернуть панель %1$s</string>
     <string name="panelCommandGone">Панели этой команды сейчас нет</string>
@@ -7959,6 +7961,8 @@
     <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
     <string name="settingsKeyboardLineEnders">Line enders</string>
     <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
+    <string name="settingsKeyboardNextTabFollowsView">Next tab follows the view</string>
+    <string name="settingsKeyboardNextTabFollowsViewDescription">Next tab and Previous tab move between the tabs of the view you are in, such as the conversation\'s Everything and Cards or the Settings tabs. Off, they move only between a task\'s tabs.</string>
     <string name="settingsKeyboardNoKey">Нет клавиши</string>
     <string name="settingsKeyboardNoMatch">Нет подходящих команд</string>
     <string name="settingsKeyboardNotTyping">Не во время набора</string>
@@ -8035,6 +8039,8 @@
     <string name="settingsKeyboardWarningOption">Как только %1$s станет сочетанием для команды, в текстовых полях оно больше ничего не напечатает.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s печатает «%1$s»; как только это сочетание станет командой, ни одно текстовое поле больше не получит от него этот символ.</string>
     <string name="settingsKeyboardWhereLabel">Где работает %2$s для команды «%1$s»</string>
+    <string name="settingsKeyboardWindowTitleNamesView">Window title names the view</string>
+    <string name="settingsKeyboardWindowTitleNamesViewDescription">The window\'s title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.</string>
     <string name="settingsLanguage">Язык</string>
     <string name="settingsLanguageDefault">%1$s (по умолчанию)</string>
     <string name="settingsLanguageDescription">Язык надписей Infinitary и язык, на котором вам пишут старпом и экипаж.</string>

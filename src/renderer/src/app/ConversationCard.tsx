@@ -29,6 +29,7 @@ import { useWindowedRows } from "../design/core/windowedRows";
 import { focusWithRing } from "../design/focus";
 import { SpokenMark } from "../design/voice/CallControls";
 import { answerCame } from "./answerCard";
+import { useLentAreaTabs } from "./areaTabs";
 import {
   type ConversationLoaded,
   conversationReadingPlaceId,
@@ -99,6 +100,8 @@ type Landing = "newest" | "older" | "top" | { round: string };
 
 /** Where switching to a view brings the reader: Everything at its newest round, Cards at the cards waiting on the captain. */
 const VIEW_START: Record<ConversationView, Landing> = { everything: "newest", cards: "top" };
+
+const VIEW_INPUT = "conversation-view";
 
 function landingOf(entry: ConversationEntry): Landing {
   if (entry.round !== undefined) return { round: entry.round };
@@ -583,6 +586,32 @@ export function ConversationCard({
     if (entry.view === undefined && entry.opened === undefined && !answerCame(before, entry))
       landing.current = landingOf(entry);
   }
+  const chooseView = useCallback((next: ConversationView) => {
+    landing.current = VIEW_START[next];
+    setView(next);
+    useShellStore.getState().setConversationView(next);
+    // Next tab run while a view pill holds the keyboard moves it with the view.
+    const held = document.activeElement;
+    if (held instanceof HTMLInputElement && held.name === VIEW_INPUT)
+      held
+        .closest('[role="radiogroup"]')
+        ?.querySelector<HTMLInputElement>(`input[value="${next}"]`)
+        ?.focus();
+  }, []);
+  const everythingWord = m.shellConversationEverything();
+  const cardsWord = m.shellConversationCards();
+  const viewTabs = useMemo(
+    () => ({
+      tabs: [
+        { id: "everything", label: everythingWord },
+        { id: "cards", label: cardsWord },
+      ],
+      shown: view === "cards" ? 1 : 0,
+      choose: (index: number) => chooseView(index === 1 ? "cards" : "everything"),
+    }),
+    [view, everythingWord, cardsWord, chooseView],
+  );
+  useLentAreaTabs("conversation", shown ? viewTabs : null);
   /** Whether the reader stands at the foot, where a new round keeps them. */
   const atFoot = useRef(visit?.atFoot ?? true);
   /** A pressed round not drawn yet when the open landed: brought into the drawn rounds, then landed on. */
@@ -823,17 +852,13 @@ export function ConversationCard({
           <h3 className="conversation-heading">{conversationHeading()}</h3>
           <GroupedPills<ConversationView>
             name={m.shellConversationShow()}
-            htmlName="conversation-view"
+            htmlName={VIEW_INPUT}
             value={view}
             options={[
-              { value: "everything", label: m.shellConversationEverything() },
-              { value: "cards", label: m.shellConversationCards() },
+              { value: "everything", label: everythingWord },
+              { value: "cards", label: cardsWord },
             ]}
-            onChange={(next) => {
-              landing.current = VIEW_START[next];
-              setView(next);
-              useShellStore.getState().setConversationView(next);
-            }}
+            onChange={chooseView}
           />
         </span>
       }

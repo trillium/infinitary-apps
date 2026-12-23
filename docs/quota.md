@@ -414,7 +414,8 @@ Another account of the same login, on this computer or any other, is still read,
   A model's own weekly limit counts only when it was the one spent, whether the refusal and the reading name it by its family (`seven_day_opus`) or its id (`model:<id>`).
   A refusal by a newer model's weekly names no model (`seven_day_overage_included`, as Fable's does), so every model's weekly in the reading then has to have room.
   The spent windows are those the hold's own row shows spent until the hold's reset.
-  A row shows none after its computer restarts, since the hold is saved there and its turns' words are not: the week then stands in, and the session beside it only for a hold that ends within one, since a usage answer can leave the session out.
+  A setup-token account's row shows none after a computer that runs work restarts, since that computer saves the hold and keeps its turns' words in memory; the home saves both.
+  The week then stands in, and the session beside it only for a hold that ends within one, since a usage answer can leave the session out.
   A row made of an account's own turns has no measured time, so it never counts.
 - **What happens.**
   The home ends the hold through the computer port: `limit-reset`, on a computer that runs work the order `inf:sign-ins:limit-reset`, sent only while it is in reach and lists the `early-limit-reset` contract change.
@@ -431,7 +432,7 @@ Another account of the same login, on this computer or any other, is still read,
   It covers only a reset learned from another account.
   Off, a held account waits for the reset its provider named, unless its own reading shows more left first (`AccountVault.noteReading`), which no switch covers.
 
-`src/core/quota/earlyReset.test.ts` holds the rule, `earlyReset.home.test.ts` the home's own store and row, `placedCutOff.test.ts` (its cases in `tests/helpers/earlyResetCases.ts`) the stopped tasks on another computer, and `tests/e2e/early-limit-reset.spec.ts` the built app and its switch.
+`src/core/quota/earlyReset.test.ts` holds the rule, `earlyReset.home.test.ts` the home's own store and row and a computer that runs work restarted during a hold, `placedCutOff.test.ts` (its cases in `tests/helpers/earlyResetCases.ts`) the stopped tasks on another computer, and `tests/e2e/early-limit-reset.spec.ts` the built app and its switch.
 
 ## Which account serves
 

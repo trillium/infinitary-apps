@@ -220,8 +220,9 @@ const sameScope = (spent: string, shown: string) =>
 
 /**
  * The limits the held account's own row says are spent until the hold's reset,
- * else every plan's. The row names none once its computer restarts: the hold
- * is saved there, and what its turns said is not.
+ * else every plan's. A setup-token account's row names none once a computer
+ * that runs work restarts: the hold is saved there, and what its turns said is
+ * kept in memory. The home saves both.
  */
 function spentScopes(own: QuotaProviderView | undefined, hold: SpentHold): readonly string[] {
   const named = (own?.windows ?? []).filter(

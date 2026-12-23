@@ -2,7 +2,10 @@ import { mkdirSync, utimesSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
+import { standingCutOff } from "@shared/accounts";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
+import type { QuotaProviderView } from "@shared/quota";
+import type { ComputerSignIns } from "@shared/signIns";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import {
   type FakeCrewmate,
@@ -16,14 +19,21 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { createOwnAccounts } from "../accounts/ownAccounts";
 import { ClaudeAuthBackend } from "../claude/claudeAuth";
 import { POLICY_ANSWER_FILE } from "../claude/tokenLogin";
-import type { ComputerPort } from "../computers/computers";
+import type { AccountChange, ComputerPort } from "../computers/computers";
+import { signInsNowOf } from "../computers/deviceComputer";
 import { type HomeComputerOptions, homeComputer } from "../computers/homeComputer";
+import { CONTRACT_CHANGES } from "../connection/contractChanges";
+import { startComputerAccounts } from "../helper/accounts";
+import { SignInHost } from "../helper/signIns";
 import { absentKeychain } from "../host";
 import { servedStartersFile } from "../models/servedStarters";
+import type { AccountVault } from "../pi/accountVault";
 import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
+import { catalogRefreshesSettled } from "../pi/modelRuntime";
 import { openInMemoryDatabase } from "../storage/db";
 import { earlyResets } from "./earlyReset";
 import { startHomeQuota } from "./homeQuota";
+import { parseClaudeUsage } from "./providers/claude";
 
 /**
  * Intent: the captain's ask of December 2026, "when a quota reading shows a
@@ -34,6 +44,11 @@ import { startHomeQuota } from "./homeQuota";
  * the token, only the ids of its login. Stand-ins: the clock, the crewmate's
  * session, Claude's client and its usage answer, since nobody can make a
  * provider reset a limit early.
+ *
+ * The last case is a computer that runs work, restarted while its account is
+ * held. Real there: its account store, closed and started again over its
+ * folder, its adopted token file, and the report and orders it answers. The
+ * connection is a direct call.
  */
 
 const MINUTE = 60_000;
@@ -220,8 +235,12 @@ it("leaves a hold that began after the one the reading answered", async () => {
   expect(at.vault.cutOff(at.token)?.since).toBe(STOPPED + 30 * MINUTE);
 });
 
-/** A crewmate on the home whose turns the token account serves, idle after its first. */
-async function crewmateOn(at: Awaited<ReturnType<typeof home>>) {
+/** A crewmate whose turns the token account serves, idle after its first. */
+async function crewmateOn(at: {
+  token: string;
+  vault: Pick<AccountVault, "cutOff" | "onCutOffChange">;
+  noteCutOff: AccountVault["noteCutOff"];
+}) {
   const crewmate: FakeCrewmate = {
     ...fakeCrewmate(),
     controlProfile: { ...PI_CONTROL_PROFILE, backgroundWork: "client", failureSignals: "typed" },
@@ -285,4 +304,212 @@ it("a crewmate the limit stopped there goes on by itself, in one turn, with what
   await at.readAt(75, { session: 1, week: 3 });
   await settle();
   expect(crewmate.promptCalls).toHaveLength(3);
+});
+
+/** A computer that runs work with a setup-token account, and what the home last heard it say. */
+async function workComputer() {
+  const root = scratchDir("infinitary-early-reset-work-");
+  const tokens = join(root, "claude-tokens");
+  const terminal = join(root, ".claude");
+  mkdirSync(tokens, { mode: 0o700 });
+  mkdirSync(terminal, { mode: 0o700 });
+  const file = join(tokens, "work.token");
+  writeFileSync(file, "sk-ant-oat01-early-reset-test\n", { mode: 0o600 });
+  utimesSync(file, new Date(STOPPED - 60 * MINUTE), new Date(STOPPED - 60 * MINUTE));
+  let loginReads = 0;
+  let said: ComputerSignIns | undefined;
+  let heard = () => {};
+  const start = async () => {
+    const accounts = await startComputerAccounts({
+      dataDir: join(root, "data"),
+      clock: false,
+      onAllowance: () => {},
+      tokenDir: tokens,
+      claude: {
+        available: () => true,
+        configDir: () => terminal,
+        run: async () => ({ code: 0, stdout: "{}", stderr: "" }),
+      },
+      claudeList: { read: async () => [], clientVersion: async () => "2.1.0" },
+      tokenLoginProbe: async ({ configDir }) => {
+        loginReads += 1;
+        writeFileSync(join(configDir, POLICY_ANSWER_FILE), policyAnswerFile(ACCOUNT_A, Date.now()));
+        return {};
+      },
+    });
+    const host = new SignInHost({
+      accounts,
+      forges: { view: () => ({ signIns: [], hosts: [] }) } as never,
+      tell: async (_channel, args) => {
+        [said] = args as [ComputerSignIns];
+        heard();
+      },
+      log: () => {},
+      homeChanges: () => CONTRACT_CHANGES.names,
+    });
+    return { accounts, host };
+  };
+  let run = await start();
+  const token = run.accounts.vault.list(CLAUDE_PROVIDER_ID)[0]?.id;
+  if (!token) throw new Error("The token file was not adopted.");
+  // A new file's account starts paused until the captain resumes it.
+  run.accounts.vault.setEnabled(token, true);
+  await run.accounts.readAllowance("demand");
+  await run.host.report();
+  const account = () => said?.accounts.find((row) => row.id === token);
+  return {
+    token,
+    account,
+    row: () => said?.quota?.providers.find((row) => row.accountId === token),
+    loginReads: () => loginReads,
+    vault: {
+      cutOff: () => {
+        const row = account();
+        return row && standingCutOff(row, Date.now());
+      },
+      onCutOffChange: (listener: () => void) => {
+        heard = listener;
+        return () => {};
+      },
+    } as Pick<AccountVault, "cutOff" | "onCutOffChange">,
+    /** A turn there refused for the week: its session's words, then its typed cut-off. */
+    refuse: async () => {
+      run.accounts.recordTokenReading(token, {
+        status: "rejected",
+        windowId: "seven_day",
+        utilization: 1,
+        resetsAt: NAMED_RESET,
+      });
+      run.accounts.noteCutOff(token, { class: "no_headroom", resetsAt: NAMED_RESET });
+      await run.host.report();
+    },
+    restart: async () => {
+      await run.host.close();
+      run.accounts.close();
+      run = await start();
+      await run.accounts.readAllowance("demand");
+      await run.host.report();
+    },
+    port: {
+      id: "mini",
+      reach: () => "in-reach",
+      supports: () => true,
+      signIns: {
+        now: () => (said ? signInsNowOf(said, Date.now()) : null),
+        set: async (change: AccountChange) => {
+          if (change.kind !== "limit-reset") throw new Error(`Not sent there: ${change.kind}`);
+          const { accountId, since } = change;
+          await run.host.answer("inf:sign-ins:limit-reset", [{ accountId, since }]);
+        },
+      },
+    } as unknown as ReturnType<ComputerPort["at"]>,
+    close: async () => {
+      await run.host.close();
+      run.accounts.close();
+      // A late catalog write would put the scratch folder back after its removal.
+      await catalogRefreshesSettled();
+    },
+  };
+}
+
+/** Another account of the login on the home, as Claude's usage answer listed it on December 23, 2026: no session. */
+function readAtHome(minutes: number, usedOfWeek: number): ReturnType<ComputerPort["at"]> {
+  const measuredAt = STOPPED + minutes * MINUTE;
+  const resets_at = new Date(NAMED_RESET).toISOString();
+  const { windows } = parseClaudeUsage(
+    {
+      limits: [
+        { kind: "weekly_all", group: "weekly", percent: usedOfWeek, resets_at },
+        {
+          kind: "weekly_scoped",
+          group: "weekly",
+          percent: 0,
+          resets_at,
+          scope: { model: { id: null, display_name: "Fable" } },
+        },
+      ],
+    },
+    measuredAt,
+  );
+  const row: QuotaProviderView = {
+    provider: "claude",
+    label: "Claude",
+    accountId: "mine",
+    accountLabel: "Claude",
+    status: "ok",
+    stale: false,
+    measuredAt,
+    windows,
+  };
+  return {
+    id: null,
+    reach: () => "here",
+    supports: () => true,
+    signIns: {
+      now: () => ({
+        accounts: [{ id: "mine", providerId: CLAUDE_PROVIDER_ID, loginIds: ACCOUNT_A }],
+        allowance: {
+          generatedAt: new Date(measuredAt).toISOString(),
+          fetchedAt: measuredAt,
+          providers: [row],
+        },
+      }),
+    },
+  } as unknown as ReturnType<ComputerPort["at"]>;
+}
+
+it("a crewmate stopped on a work computer goes on after that computer restarted, from a reading with no session", async () => {
+  const there = await workComputer();
+  try {
+    let here = readAtHome(0, 100);
+    const early = earlyResets({
+      computers: { ids: () => ["mini"], at: (id) => (id === null ? here : there.port) },
+      on: () => true,
+      now: Date.now,
+    });
+    // That computer records its own turn's cut-off, so the home records nothing.
+    const { crewmate, taskId, steer } = await crewmateOn({ ...there, noteCutOff: () => {} });
+    await steer("Make the footer blue.");
+    await expect.poll(() => crewmate.promptCalls.length).toBe(2);
+    await there.refuse();
+    crewmate.emit({
+      type: "turn_failed",
+      taskId,
+      error: "You've hit your weekly limit",
+      cutOff: { class: "no_headroom", resetsAt: NAMED_RESET },
+    });
+    crewmate.emit({ type: "turn_end", taskId });
+    crewmate.finishPrompt();
+    await settle();
+    expect(await steer("Make the header blue.")).toBe("recorded-held");
+    expect(there.row()?.windows).toMatchObject([{ id: "seven_day", percentRemaining: 0 }]);
+
+    const held = there.account()?.cutOff;
+    expect(held).toMatchObject({ class: "no_headroom", resetsAt: NAMED_RESET });
+
+    vi.setSystemTime(STOPPED + 30 * MINUTE);
+    await there.restart();
+    expect(there.account()).toMatchObject({ cutOff: held, loginIds: ACCOUNT_A });
+    expect(there.row()?.windows).toEqual([]);
+    expect(there.loginReads()).toBe(1);
+
+    vi.setSystemTime(STOPPED + 60 * MINUTE);
+    here = readAtHome(60, 100);
+    await early.read();
+    await settle();
+    expect(there.account()?.cutOff).toBeDefined();
+    expect(crewmate.promptCalls).toHaveLength(2);
+
+    vi.setSystemTime(STOPPED + 75 * MINUTE);
+    here = readAtHome(75, 25);
+    await early.read();
+    await expect.poll(() => crewmate.promptCalls.length).toBe(3);
+    expect(crewmate.promptCalls[2]).toContain("Make the header blue.");
+    expect(there.account()?.cutOff).toBeUndefined();
+    await early.read();
+    await settle();
+    expect(crewmate.promptCalls).toHaveLength(3);
+  } finally {
+    await there.close();
+  }
 });

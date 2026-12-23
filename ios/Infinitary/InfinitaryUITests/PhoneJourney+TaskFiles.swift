@@ -156,6 +156,7 @@ extension PhoneJourney {
         let olderLink = app.buttons.matching(identifier: "task-files-card-link").element(boundBy: 1)
         revealInRecord(olderLink); tapOnPhone(olderLink)
         XCTAssertTrue(cardHeading(olderTitle).waitForPresence(timeout: 20), app.debugDescription)
+        try await verifyLongProjectName()
 
         // INF-14151: in Arabic with a region that writes Arabic digits, as Egypt's does, the viewer writes the picture's
         // place in the same digits as the total, ٢ من ٣ at the second of three, never 2 من ٣. Foundation may set the

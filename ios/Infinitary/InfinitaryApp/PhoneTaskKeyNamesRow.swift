@@ -15,6 +15,22 @@ extension ReadOnlySession {
     }
 }
 
+/// The captain's choice for a long project name the card bar cuts, such as `firstmate-sh…`: while the switch is on,
+/// the card's head names its task's project in full on a line of its own under the bar, which wraps instead.
+struct PhoneCardProjectLine: View {
+    let session: ReadOnlySession
+    let key: String?
+    let named: Bool
+
+    var body: some View {
+        if named, let key, let name = session.taskKeyProjects.name(ofKey: key) {
+            Text(name).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel(PhoneMessages.phoneRecordProject()).accessibilityValue(name)
+                .accessibilityIdentifier("card-project")
+        }
+    }
+}
+
 /// Settings → Appearance's Write task keys with project names: this device's own switch, on until a person turns it
 /// off, saved beside Theme and never sent to the computer, whose own switch stays as it is. Tab reaches it; Return or
 /// Space turns it.

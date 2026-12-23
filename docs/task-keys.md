@@ -31,7 +31,8 @@ With the setting on, every place that draws a key draws the name part and keeps 
 
 ## On the phone
 
-The iPhone, iPad and Android apps draw a key with its project's name in a card's head, the task record's head and the record's Waits on, Holds up and Part of links.
+The iPhone, iPad and Android apps draw a key with its project's name in a card's head, the task record's head, the record's Waiting on banner and its Waits on, Holds up and Part of links.
+A card's bar cuts a long key to fit beside the card's kind, so with names on a card's head also names its task's project in full on a line of its own under the bar, wrapping where it is long (`PhoneCardProjectLine` on the iPhone, `CardProjectLine` on Android).
 Each phone has its own switch, Settings, Appearance, "Write task keys with project names", on by default and saved on the device as `phone-task-key-names`, since a phone keeps its own look; the computer's setting changes only its windows.
 `PhoneTaskKeyNames` in each kit makes the name parts from the board's projects as `projectNameParts` does, and `PhoneTaskKeyNames.generated.json`, made from `taskKeys.ts` by `scripts/generate-phone-scene.ts`, holds both kits to the computer's reading, whitespace and lowercase included.
 Tasks rows, Activity and crew summaries on a phone draw the short code.

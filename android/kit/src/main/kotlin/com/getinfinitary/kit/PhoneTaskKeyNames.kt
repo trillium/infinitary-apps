@@ -13,6 +13,12 @@ object PhoneTaskKeyNames {
 
     fun save(on: Boolean, saved: PhoneSaved) = saved.write(KEY, if (on) "true" else "false")
 
+    /** The name of the project `key` belongs to, by its short code; null for a key of no listed project or a blank name. */
+    fun projectName(key: String, projects: List<PhoneBoard.Project>): String? {
+        val code = key.substringBefore('-', missingDelimiterValue = "")
+        return projects.firstOrNull { it.key == code }?.name?.trim()?.takeIf { it.isNotEmpty() }
+    }
+
     /** Each project's name part by its short code, for the board's projects; a project without a key draws nothing. */
     fun parts(projects: List<PhoneBoard.Project>): Map<String, String> =
         partsOf(projects.mapNotNull { project -> project.key?.let { it to project.name } })

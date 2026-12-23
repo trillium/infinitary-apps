@@ -18,6 +18,7 @@ import { raiseNewVersionCard } from "./phoneNewVersion";
 import { revisingCardCommand } from "./phoneRevisingCard";
 import { phoneSwipeCommand } from "./phoneSwipeFixture";
 import { raiseTaskFiles } from "./phoneTaskFiles";
+import { raiseLongProjectCard } from "./phoneTaskKeyNames";
 import { seedDelivery } from "./taskDelivery";
 
 /** Puts every card away, so a part's own card is the only one the phone shows. */
@@ -554,6 +555,7 @@ export const CREW_CARD_FIXTURES: Record<string, (core: Core) => Promise<unknown>
   "late-font-revision": reviseLateFontDecision,
   "compare-card": (core) => raiseCompareCard(core, clearPhoneCards),
   "new-version-card": (core) => raiseNewVersionCard(core, clearPhoneCards),
+  "task-key-names-long-card": raiseLongProjectCard,
 };
 
 /** Answers the crew-card fixtures and the batch project-setup completion read for the phone home. */

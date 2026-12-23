@@ -4,6 +4,7 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -43,6 +44,23 @@ class PhoneTaskKeyNamesTest {
                 assertEquals(text["text"].text, text["drawn"].text, PhoneTaskKeyNames.drawnIn(text["text"].text!!, parts))
             }
         }
+    }
+
+    /**
+     * The captain's choice for a long project name the card bar cuts, as the iPhone kit's: the card's head names the
+     * key's project in full, its name with the ends trimmed, and names nothing for a key of no project or a blank name.
+     */
+    @Test fun namesAKeysProjectInFull() {
+        val first = projects(readings[0])
+        assertEquals("firstmate-share", PhoneTaskKeyNames.projectName("FIS-14", first))
+        assertEquals("Tide   tables", PhoneTaskKeyNames.projectName("TIDE-120", first))
+        assertNull(PhoneTaskKeyNames.projectName("ZZZ-3", first))
+        assertNull(PhoneTaskKeyNames.projectName("FIS", first))
+        val second = projects(readings[1])
+        assertEquals("tide CLOCK", PhoneTaskKeyNames.projectName("TID2-9", second))
+        assertNull(PhoneTaskKeyNames.projectName("BUOY-1", second))
+        assertNull(PhoneTaskKeyNames.projectName("MOOR-5", second))
+        assertEquals("Night\twatch", PhoneTaskKeyNames.projectName("WTCH-2", projects(readings[2])))
     }
 
     /** The fork's rule for an asked feature: on until a person turns it off, as the computer's own switch ships. */

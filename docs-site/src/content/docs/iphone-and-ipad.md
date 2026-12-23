@@ -149,6 +149,7 @@ It starts with your computer's choice.
 
 Settings → Appearance → **Write task keys with project names** on your iPhone or iPad is its own, and it starts on.
 A card and a task's record then show each task key with its project's name, such as `firstmate-share-14` instead of `FIS-14`, so you can tell projects apart without opening anything.
+A card also names its project in full on its own line under the card's top bar, so a long name reads whole.
 Turn it off to see the short codes again.
 Your computer and your other devices keep their own setting.
 

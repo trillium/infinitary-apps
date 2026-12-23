@@ -3,20 +3,41 @@ import XCTest
 /// The captain, on a phone card whose head read only FIS-14: "there needs to be a better way for me to see what project
 /// this is". Write task keys with project names starts on, under Settings → Appearance, and is this device's own.
 extension PhoneJourney {
-    /// The shown card's key reads `shown`, the key with its project's name; the switch turned off draws the stored `key`
-    /// and turned back on draws `shown` again.
+    /// The shown card's key reads `shown`, the key with its project's name, and its head names the project on a line of
+    /// its own; the switch turned off draws the stored `key` and no project line, and turned back on draws both again.
     func verifyTaskKeyNamesSwitch(shown: String, key: String) {
         XCTAssertNotEqual(shown, key, "The card's task sits in a project whose name the key can carry")
-        let taskKey = app.buttons["card-task-key"]
+        let taskKey = app.buttons["card-task-key"], project = app.staticTexts["card-project"]
         XCTAssertTrue(taskKey.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(taskKey.label, shown)
+        XCTAssertTrue(project.waitForPresence(timeout: 10), "The card's head names its project\n\(app.debugDescription)")
         turnTaskKeyNames(on: false)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", key), object: taskKey, timeout: 10),
                        .completed, "Off, the card's head reads the short code: \(taskKey.label)")
+        XCTAssertTrue(project.waitForAbsence(timeout: 10), "Off, the card's head draws no project line")
         picture("task-key-names-off-card")
         turnTaskKeyNames(on: true)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label == %@", shown), object: taskKey, timeout: 10),
                        .completed, "On again, the card's head reads the project's name: \(taskKey.label)")
+        XCTAssertTrue(project.waitForPresence(timeout: 10), "On again, the card's head names its project")
+    }
+
+    /// The captain's choice for a long project name the card bar cuts (`raiseLongProjectCard`,
+    /// tests/helpers/phoneTaskKeyNames.ts): on a card about a task of a project named firstmate-share, as in the
+    /// captain's own picture, the bar keeps the named key, cut where it does not fit, and the head names the project in
+    /// full on a line of its own.
+    func verifyLongProjectName() async throws {
+        let fixture = try await home("task-key-names-long-card")
+        let title = try XCTUnwrap(fixture["title"] as? String)
+        let shown = try XCTUnwrap(fixture["shownKey"] as? String)
+        let name = try XCTUnwrap(fixture["project"] as? String)
+        showCard(title)
+        let taskKey = app.buttons["card-task-key"], project = app.staticTexts["card-project"]
+        XCTAssertTrue(taskKey.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(taskKey.label, shown)
+        XCTAssertTrue(project.waitForPresence(timeout: 10), "The card's head names its project\n\(app.debugDescription)")
+        XCTAssertEqual(project.value as? String, name)
+        picture("task-key-names-long-project")
     }
 
     private func turnTaskKeyNames(on: Bool) {

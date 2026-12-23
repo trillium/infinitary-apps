@@ -388,11 +388,15 @@ class CardsMergeJourney : CardPagesJourney() {
      */
     private fun taskKeyNamesSwitch(page: String, shown: String, key: String) {
         assertTrue("The card's task sits in a project whose name the key can carry: $key", shown != key)
+        // The captain's choice for a long name the bar cuts: the head names the project on a line of its own.
+        requireVisible(inCard(page, "card-project"), "the card's project under its bar")
         turnTaskKeyNames(on = false)
         requireVisible(inCard(page, "card-task-key").text(key), "the task's short key once names are off")
+        assertTrue("Off, the card's head draws no project line", waitForGone(inCard(page, "card-project")))
         picture("task-key-names-off-card")
         turnTaskKeyNames(on = true)
         requireVisible(inCard(page, "card-task-key").text(shown), "the task's key with its project's name again")
+        requireVisible(inCard(page, "card-project"), "the card's project under its bar again")
     }
 
     private fun turnTaskKeyNames(on: Boolean) {

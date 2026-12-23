@@ -55,10 +55,11 @@ import kotlin.math.floor
 
 /** The words over a card's body: whose it is, its model, its risk, its title, and when it was revised or asked. */
 @Composable
-internal fun CardHead(card: PhoneCard, keyboardNow: () -> Boolean, keyboardDown: () -> Unit) {
+internal fun CardHead(session: PhoneSession, card: PhoneCard, keyboardNow: () -> Boolean, keyboardDown: () -> Unit) {
     val palette = LocalPalette.current
     Column(Modifier.fillMaxWidth().tapPutsKeyboardDown(keyboardNow, keyboardDown)
         .padding(start = PhoneTheme.space4, end = PhoneTheme.space4, bottom = PhoneTheme.space2)) {
+        CardProjectLine(session, card)
         // Someone else's pull request, the model chip and, on a merge card, its risk dots share the head's first
         // line, as on the iPhone.
         val risk = card.value["risk"]["declared"]

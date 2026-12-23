@@ -91,6 +91,7 @@ extension PhoneCardPane {
     /// revised line and the asked lines.
     var headRest: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
+            PhoneCardProjectLine(session: session, key: task?.key, named: appearance?.taskKeyNames ?? true)
             PhoneCardHeadChips(card: card)
             // A core from before INF-2714 names the task a first mate card speaks about; a crewmate's own name stays off the head.
             if card.author == "firstmate", let meta = card.meta, meta != "firstmate" {

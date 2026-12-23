@@ -1443,7 +1443,7 @@ internal fun CardPage(
             Column(Modifier.weight(1f).fillMaxWidth().underBar(scroll, barStays, palette.line).verticalScroll(scroll).testTag("card-scroll")
                 .onPlaced { content[0] = it }.measuresAgain(scrollMeasuresAgain)) {
                 if (!barStays) bar()
-                CardHead(card, keyboardNow, keyboardDown)
+                CardHead(session, card, keyboardNow, keyboardDown)
                 if (card.isPast) PastEnding(card)
                 CardSteps(card, beforeBody = true)
                 val bodyHeight = if (height > 0) pageHeight(height, density) else 48.dp

@@ -15,14 +15,27 @@ public enum PhoneTaskKeyNames {
         defaults.set(on, forKey: key)
     }
 
-    /// What a card's head and a record read of the board's projects: each name part by its short code. The session settles it once per board (`PhoneHomeReadings`), so a push that renames no project draws
+    /// What a card's head and a record read of the board's projects: each name part and each project's name by its
+    /// short code. The session settles it once per board (`PhoneHomeReadings`), so a push that renames no project draws
     /// no card again (docs/ios.md, "Smooth while the crew works").
     public struct Projects: Equatable, Sendable {
         public let parts: [String: String]
+        let names: [String: String]
         public static let none = Projects([])
 
         public init(_ projects: [PhoneBoard.Project]) {
             parts = PhoneTaskKeyNames.parts(of: projects)
+            var names: [String: String] = [:]
+            for project in projects {
+                if let key = project.key, names[key] == nil { names[key] = project.name.trimmingCharacters(in: .whitespacesAndNewlines) }
+            }
+            self.names = names
+        }
+
+        /// The name of the project `key` belongs to, by its short code; nil for a key of no listed project or a blank name.
+        public func name(ofKey key: String) -> String? {
+            guard let hyphen = key.firstIndex(of: "-"), let name = names[String(key[..<hyphen])], !name.isEmpty else { return nil }
+            return name
         }
     }
 

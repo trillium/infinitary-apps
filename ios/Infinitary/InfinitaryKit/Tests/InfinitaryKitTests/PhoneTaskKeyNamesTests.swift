@@ -54,6 +54,22 @@ import Testing
         }
     }
 
+    /// The captain's choice for a long project name the card bar cuts: the card's head names the key's project in full,
+    /// its name with the ends trimmed, and names nothing for a key of no project or a project with a blank name.
+    @Test func namesAKeysProjectInFull() throws {
+        let readings = try readings()
+        let first = PhoneTaskKeyNames.Projects(readings[0].projects)
+        #expect(first.name(ofKey: "FIS-14") == "firstmate-share")
+        #expect(first.name(ofKey: "TIDE-120") == "Tide   tables")
+        #expect(first.name(ofKey: "ZZZ-3") == nil)
+        #expect(first.name(ofKey: "FIS") == nil)
+        let second = PhoneTaskKeyNames.Projects(readings[1].projects)
+        #expect(second.name(ofKey: "TID2-9") == "tide CLOCK")
+        #expect(second.name(ofKey: "BUOY-1") == nil)
+        #expect(second.name(ofKey: "MOOR-5") == nil)
+        #expect(PhoneTaskKeyNames.Projects(readings[2].projects).name(ofKey: "WTCH-2") == "Night\twatch")
+    }
+
     /// The fork's rule for an asked feature: on until a person turns it off, as the computer's own switch ships.
     @Test func isOnUntilTurnedOff() throws {
         let suite = "PhoneTaskKeyNamesTests-\(UUID().uuidString)"

@@ -1,6 +1,12 @@
 import type { CardsListOptions } from "@shared/cardSearch";
 import { type Card, compareStack, onStage, withoutMergeClosesLine } from "@shared/cards";
-import { type CardEnded, endedCloseOf, endedCornerOf, endedLineOf, settledLineOf } from "@shared/endedCard";
+import {
+  type CardEnded,
+  endedCloseOf,
+  endedCornerOf,
+  endedLineOf,
+  settledLineOf,
+} from "@shared/endedCard";
 import { withoutPlanStepsPanel } from "@shared/planStepsInBody";
 import type { CardStore } from "../storage/cardStore";
 import type { StackOrder } from "./stackRanks";

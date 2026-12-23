@@ -1,7 +1,6 @@
 import { join } from "node:path";
 import { type Card, type CardMutation, isRoutineMergeCard, mergeEffectOf } from "@shared/cards";
 import { readyPresentation } from "@shared/changePresentation";
-import type { StaleFact } from "@shared/staleCards";
 import { waitingForMaintainers } from "@shared/contributions";
 import type { CrewSpeed } from "@shared/crewSpeed";
 import { computerForgeName } from "@shared/deviceSetup";
@@ -10,6 +9,7 @@ import type { PlanChange } from "@shared/planParts";
 import { speedOfferFor } from "@shared/providers";
 import { compareSemver } from "@shared/semver";
 import type { ServedWakeOrigin } from "@shared/servedFrame";
+import type { StaleFact } from "@shared/staleCards";
 import {
   type EffectiveTaskPolicies,
   policyEditConsequences,
@@ -53,7 +53,6 @@ import { CrewTurns } from "./crewTurns";
 import { CrewUpdates } from "./crewUpdates";
 import { CrewWatch } from "./crewWatch";
 import { mergeCardBehindWake } from "./deliveryWakes";
-import { cardNoLongerAppliesWake } from "./staleCardWake";
 import { ForgeSignInWaits } from "./forgeSignInWaits";
 import { HoldRules } from "./holdRules";
 import { premiumRetryPossible } from "./holds";
@@ -85,6 +84,7 @@ import { ownMergeThread, reworkHold } from "./reworkHold";
 import { RuleNotes, type RuleNotesRules } from "./ruleNotes";
 import { type MergeBehind, SettleFacts } from "./settleCardFacts";
 import { createSettleOwners, type SettleOwners } from "./settleOwners";
+import { cardNoLongerAppliesWake } from "./staleCardWake";
 import { CrewStarts } from "./starts";
 import { eventWatchGoneWake } from "./startWakes";
 import { heldMergeFact, StoryNoteReads } from "./storyNoteReads";

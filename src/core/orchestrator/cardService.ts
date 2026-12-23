@@ -64,7 +64,6 @@ import {
 } from "./cardThreads";
 import { costCardId } from "./costLimits";
 import { ENDED_STAYS, EndedCards } from "./endedCards";
-import { StaleCards } from "./staleCards";
 import { HostCardStack } from "./hostCardStack";
 import { withHostAnswerer } from "./hostCards";
 import { PutOffs } from "./putOffs";
@@ -74,6 +73,7 @@ import { isRunCard, RunCards } from "./runCards";
 import { type OpenMergeAction, openMergeActionIn } from "./settleHost";
 import { seenMergeOf } from "./sinceSeen";
 import { StackOrder } from "./stackRanks";
+import { StaleCards } from "./staleCards";
 
 /**
  * The card stack (the primitives review's P4 and P6, docs/card-threads.md):

@@ -3,8 +3,8 @@ import {
   hasStaleMark,
   newestFact,
   noLongerAppliesLine,
-  staleFactEnglish,
   type StaleFact,
+  staleFactEnglish,
   withoutStaleMark,
   withStaleMark,
 } from "./staleCards";
@@ -34,10 +34,7 @@ describe("the stale card's words", () => {
         { kind: "named-started", at: AT_218, task: "dotfiles-234" },
         "dotfiles-234, which it names, started at 2:18 AM",
       ],
-      [
-        { kind: "day-passed", at: AT_111 },
-        "its last revision, at 1:11 AM, was over a day ago",
-      ],
+      [{ kind: "day-passed", at: AT_111 }, "its last revision, at 1:11 AM, was over a day ago"],
     ];
     for (const [fact, words] of facts) expect(staleFactEnglish(fact)).toBe(words);
   });

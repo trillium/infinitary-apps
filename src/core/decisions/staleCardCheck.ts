@@ -51,9 +51,7 @@ export function staleCardText(body: string): string {
     .replace(/[ \t]+/g, " ")
     .replace(/\n\s*\n+/g, "\n\n")
     .trim();
-  return text.length <= CLIP_AT
-    ? text
-    : text.slice(0, CLIP_AT - TAIL) + MIDDLE + text.slice(-TAIL);
+  return text.length <= CLIP_AT ? text : text.slice(0, CLIP_AT - TAIL) + MIDDLE + text.slice(-TAIL);
 }
 
 export function staleCardState(

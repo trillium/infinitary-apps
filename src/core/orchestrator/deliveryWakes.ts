@@ -30,10 +30,7 @@ import {
   mergeApprover,
   NEW_MERGE_OFFER,
 } from "./mergeIssuerWords";
-import {
-  type CardNoLongerAppliesFacts,
-  renderCardNoLongerApplies,
-} from "./staleCardWake";
+import { type CardNoLongerAppliesFacts, renderCardNoLongerApplies } from "./staleCardWake";
 import type { KindWords, TypedWake, WakeFacts, WakeTask } from "./wakes";
 
 export type DeliveryFacts =

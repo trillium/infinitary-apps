@@ -100,7 +100,9 @@ describe("a card the stale check could not judge", () => {
     expect(f.cards.stale.mark(f.cards.stale.get(f.id) as Card, WROTE)).toBe(true);
     const marked = f.cards.stale.get(f.id) as Card;
     expect(hasStaleMark(marked.body)).toBe(true);
-    expect(marked.body.indexOf("data-inf-stale-card")).toBeLessThan(marked.body.indexOf("Check after"));
+    expect(marked.body.indexOf("data-inf-stale-card")).toBeLessThan(
+      marked.body.indexOf("Check after"),
+    );
     expect(marked.actions.map((action) => action.id)).toEqual(["keep", "accept"]);
 
     f.cards.emitCrewmateCard(

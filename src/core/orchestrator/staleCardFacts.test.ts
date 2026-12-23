@@ -62,9 +62,9 @@ describe("the facts behind a card", () => {
 
   it("reads its task closing at the time the record closed it", () => {
     const closed = REVISED + 600_000;
-    expect(
-      staleFactsOf(card(), reads({ task: () => task({ closedAt: closed }) })),
-    ).toEqual([{ kind: "task-closed", at: closed }]);
+    expect(staleFactsOf(card(), reads({ task: () => task({ closedAt: closed }) }))).toEqual([
+      { kind: "task-closed", at: closed },
+    ]);
   });
 
   it("reads the captain's words and a choice on another card, and a newer card from its author, with their times", () => {
@@ -111,7 +111,12 @@ describe("the facts behind a card", () => {
         card({ body: "<p>After dotfiles-234.</p>" }),
         reads({
           taskByKey: () =>
-            task({ id: "t-234", key: "dotfiles-234", closedAt: REVISED - 1, startedAt: REVISED - 9 }),
+            task({
+              id: "t-234",
+              key: "dotfiles-234",
+              closedAt: REVISED - 1,
+              startedAt: REVISED - 9,
+            }),
         }),
       ),
     ).toEqual([]);
@@ -135,8 +140,7 @@ describe("the facts behind a card", () => {
 
 describe("the cards the check leaves out", () => {
   const none = () => false;
-  const exempt = (patch: Partial<Card>, validation = none) =>
-    staleExempt(card(patch), validation);
+  const exempt = (patch: Partial<Card>, validation = none) => staleExempt(card(patch), validation);
 
   it("judges a crewmate's decision and a first mate's", () => {
     expect(exempt({})).toBe(false);

@@ -8,7 +8,8 @@ import { TASK_KEYS_MAX } from "@shared/taskKeys";
  * and a number (`FI3-594`, `dotfiles-234`). Only a word the record finds a
  * task for counts (`StaleReads.taskByKey`), as a body links one.
  */
-const KEY_WORD = /(?<![A-Za-z0-9_-])[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z][A-Za-z0-9]*)*-[0-9]{1,9}(?![A-Za-z0-9_-])/g;
+const KEY_WORD =
+  /(?<![A-Za-z0-9_-])[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z][A-Za-z0-9]*)*-[0-9]{1,9}(?![A-Za-z0-9_-])/g;
 
 function keyWords(text: string): string[] {
   return [...new Set(text.match(KEY_WORD) ?? [])].slice(0, TASK_KEYS_MAX);

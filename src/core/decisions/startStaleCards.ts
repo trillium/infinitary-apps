@@ -2,9 +2,9 @@ import type { Card } from "@shared/cards";
 import type { CardDrafts } from "../orchestrator/cardDrafts";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import {
+  STALE_DAY_MS,
   type StaleReads,
   type StaleTask,
-  STALE_DAY_MS,
   staleExempt,
   staleFactsOf,
 } from "../orchestrator/staleCardFacts";
@@ -40,8 +40,7 @@ export function startStaleCards(options: {
   const words: { at: number; taskId: string | null }[] = [];
   const keep = (ask: { at: number; taskId: string | null; hintTaskId: string | null }) =>
     words.push({ at: ask.at, taskId: ask.taskId ?? ask.hintTaskId });
-  for (const ask of tasks.capture.listAsks())
-    if (ask.at > ticker.now() - WORDS_KEPT_MS) keep(ask);
+  for (const ask of tasks.capture.listAsks()) if (ask.at > ticker.now() - WORDS_KEPT_MS) keep(ask);
 
   const taskOf = (id: string | null | undefined): StaleTask | undefined => {
     const record = id ? tasks.get(id) : undefined;
@@ -99,11 +98,11 @@ export function startStaleCards(options: {
     decide: (caller, state, questions, signal) => models.decide(caller, state, questions, signal),
     candidates: () => {
       const read = reads();
-      return stack.stale.open().flatMap((card) =>
-        staleExempt(card, isValidationCard)
-          ? []
-          : [{ card, facts: staleFactsOf(card, read) }],
-      );
+      return stack.stale
+        .open()
+        .flatMap((card) =>
+          staleExempt(card, isValidationCard) ? [] : [{ card, facts: staleFactsOf(card, read) }],
+        );
     },
     typing: (cardId) => {
       const draft = drafts.of(cardId);

@@ -42,6 +42,11 @@ A text waits drawn in no color, through the CSS Custom Highlight API, from the m
 The bridge's Copy takes a block's words as written, so a drafted email copies with its real address.
 Turning anon mode off, or the names changing, sends `anon` again and the page puts every text back first.
 
+## Taking words
+
+Words a person takes from what anon mode draws are its stand-ins: a Cursorless hat's take, bring and copy (`docs/hats.md`), visual mode's `y` in a card's body and a selection copied with ⌘C all read the drawn text, so a brought name reaches the message box, and the first mate, as `Account 1` or `•••`.
+Only the bridge's Copy takes the real words; turning anon mode off draws the real words again, and every way of taking words takes them.
+
 ## What it does not reach
 
 The iPhone, iPad and Android apps draw names as before.

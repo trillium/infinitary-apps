@@ -865,7 +865,7 @@ export class SettingsStore {
       ...(this.get("zen-mode-offered") === false ? { zenOffered: false } : {}),
       ...(this.get("zen-mode") === true ? { zen: true } : {}),
       ...(this.get("magazine-columns") === false ? { magazineColumns: false } : {}),
-      ...(this.get("anon-mode") === false ? { anonMode: false } : {}),
+      ...(this.anonMode() ? {} : { anonMode: false }),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(this.get("tradeoff-chart") === "radar" ? { tradeoffChart: "radar" as const } : {}),
       ...(ambient.success
@@ -1256,6 +1256,11 @@ export class SettingsStore {
   setAnonMode(on: boolean): void {
     if (on) this.remove("anon-mode");
     else this.set("anon-mode", false);
+  }
+
+  /** Whether anon mode is on: its row is there only while it is off. */
+  anonMode(): boolean {
+    return this.get("anon-mode") !== false;
   }
 
   /**

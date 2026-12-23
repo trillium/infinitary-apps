@@ -40,7 +40,7 @@ export function seedAnonOff(
         n: number;
       };
       current = done.n === DATABASE_VERSION;
-      saved = current && peek.prepare(SAVED).get() !== undefined;
+      saved = current && !new SettingsStore(peek).anonMode();
     } catch {
       current = false;
     } finally {
@@ -54,12 +54,11 @@ export function seedAnonOff(
   }
   const db = open(userDataDir);
   try {
-    if (db.prepare(SAVED).get() !== undefined) return "kept";
-    new SettingsStore(db).setAnonMode(false);
+    const settings = new SettingsStore(db);
+    if (!settings.anonMode()) return "kept";
+    settings.setAnonMode(false);
     return "seeded";
   } finally {
     db.close();
   }
 }
-
-const SAVED = "SELECT 1 FROM settings WHERE key = 'anon-mode'";

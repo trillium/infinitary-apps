@@ -86,6 +86,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A card body laid out as a pannable canvas in the card frame](card-body-canvas.md) | kept | none |
 | [Ambient music journey reads presence from events, not the Mac's state](ambient-music-presence-events.md) | kept | none |
 | [Screen bot comments with the decision model](bot-comment-screen.md) | kept | none |
+| [Cards that no longer apply end or get a line](stale-card-check.md) | kept | none |
 | [The card list groups its rows by project, and a web view page keeps its own project pick](card-list-project-groups.md) | kept | none |
 | [The local door answers every action over HTTP](axi-http-commands.md) | kept | none |
 | [A push to main names its landed commits in this ledger](landed-commit-naming.md) | kept | none |

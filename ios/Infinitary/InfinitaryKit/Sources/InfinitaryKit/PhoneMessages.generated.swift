@@ -1291,6 +1291,15 @@ public enum PhoneMessages {
     public static func `cardSpentStartWaitLine`(`provider`: String, `time`: String) -> String { PhoneWords.format("cardSpentStartWaitLine", [`provider`, `time`]) }
     public static func `cardSpentStartWaitUnread`(`provider`: String) -> String { PhoneWords.format("cardSpentStartWaitUnread", [`provider`]) }
     public static func `cardSpentTryOnce`(`provider`: String) -> String { PhoneWords.format("cardSpentTryOnce", [`provider`]) }
+    public static func `cardStaleEndedLine`(`fact`: String) -> String { PhoneWords.format("cardStaleEndedLine", [`fact`]) }
+    public static func `cardStaleFactChose`(`time`: String) -> String { PhoneWords.format("cardStaleFactChose", [`time`]) }
+    public static func `cardStaleFactDay`(`time`: String) -> String { PhoneWords.format("cardStaleFactDay", [`time`]) }
+    public static func `cardStaleFactNamedClosed`(`task`: String, `time`: String) -> String { PhoneWords.format("cardStaleFactNamedClosed", [`task`, `time`]) }
+    public static func `cardStaleFactNamedStarted`(`task`: String, `time`: String) -> String { PhoneWords.format("cardStaleFactNamedStarted", [`task`, `time`]) }
+    public static func `cardStaleFactNewerCard`(`time`: String) -> String { PhoneWords.format("cardStaleFactNewerCard", [`time`]) }
+    public static func `cardStaleFactTaskClosed`(`time`: String) -> String { PhoneWords.format("cardStaleFactTaskClosed", [`time`]) }
+    public static func `cardStaleFactWrote`(`time`: String) -> String { PhoneWords.format("cardStaleFactWrote", [`time`]) }
+    public static func `cardStaleMarkLine`(`fact`: String) -> String { PhoneWords.format("cardStaleMarkLine", [`fact`]) }
     public static func `cardStallCrashHeld`() -> String { PhoneWords.format("cardStallCrashHeld", []) }
     public static func `cardStallPullRequest`(`pullRequest`: String) -> String { PhoneWords.format("cardStallPullRequest", [`pullRequest`]) }
     public static func `cardStandingStripLead`(`button`: String) -> String { PhoneWords.format("cardStandingStripLead", [`button`]) }
@@ -5760,6 +5769,8 @@ public enum PhoneMessages {
     public static func `settingsDecisionUseReviewerReads`() -> String { PhoneWords.format("settingsDecisionUseReviewerReads", []) }
     public static func `settingsDecisionUseSavedResetName`() -> String { PhoneWords.format("settingsDecisionUseSavedResetName", []) }
     public static func `settingsDecisionUseSavedResetReads`() -> String { PhoneWords.format("settingsDecisionUseSavedResetReads", []) }
+    public static func `settingsDecisionUseStaleCardsName`() -> String { PhoneWords.format("settingsDecisionUseStaleCardsName", []) }
+    public static func `settingsDecisionUseStaleCardsReads`() -> String { PhoneWords.format("settingsDecisionUseStaleCardsReads", []) }
     public static func `settingsDecisionUseTagsName`() -> String { PhoneWords.format("settingsDecisionUseTagsName", []) }
     public static func `settingsDecisionUseTagsReads`() -> String { PhoneWords.format("settingsDecisionUseTagsReads", []) }
     public static func `settingsDecisionsActions`() -> String { PhoneWords.format("settingsDecisionsActions", []) }
@@ -5797,6 +5808,8 @@ public enum PhoneMessages {
     public static func `settingsDecisionsAnswerSentencesLong`() -> String { PhoneWords.format("settingsDecisionsAnswerSentencesLong", []) }
     public static func `settingsDecisionsAnswerSentencesShort`() -> String { PhoneWords.format("settingsDecisionsAnswerSentencesShort", []) }
     public static func `settingsDecisionsAnswerSentencesUnsure`() -> String { PhoneWords.format("settingsDecisionsAnswerSentencesUnsure", []) }
+    public static func `settingsDecisionsAnswerStaleCurrent`() -> String { PhoneWords.format("settingsDecisionsAnswerStaleCurrent", []) }
+    public static func `settingsDecisionsAnswerStaleOvertaken`() -> String { PhoneWords.format("settingsDecisionsAnswerStaleOvertaken", []) }
     public static func `settingsDecisionsAnswerTagsFit`(`count`: Int) -> String { PhoneWords.format("settingsDecisionsAnswerTagsFit", [`count`]) }
     public static func `settingsDecisionsAnswerTagsNone`() -> String { PhoneWords.format("settingsDecisionsAnswerTagsNone", []) }
     public static func `settingsDecisionsAnswerUnsure`() -> String { PhoneWords.format("settingsDecisionsAnswerUnsure", []) }
@@ -10483,6 +10496,15 @@ extension PhoneWords {
         "cardSpentStartWaitLine": ["provider", "time"],
         "cardSpentStartWaitUnread": ["provider"],
         "cardSpentTryOnce": ["provider"],
+        "cardStaleEndedLine": ["fact"],
+        "cardStaleFactChose": ["time"],
+        "cardStaleFactDay": ["time"],
+        "cardStaleFactNamedClosed": ["task", "time"],
+        "cardStaleFactNamedStarted": ["task", "time"],
+        "cardStaleFactNewerCard": ["time"],
+        "cardStaleFactTaskClosed": ["time"],
+        "cardStaleFactWrote": ["time"],
+        "cardStaleMarkLine": ["fact"],
         "cardStallCrashHeld": [],
         "cardStallPullRequest": ["pullRequest"],
         "cardStandingStripLead": ["button"],
@@ -14952,6 +14974,8 @@ extension PhoneWords {
         "settingsDecisionUseReviewerReads": [],
         "settingsDecisionUseSavedResetName": [],
         "settingsDecisionUseSavedResetReads": [],
+        "settingsDecisionUseStaleCardsName": [],
+        "settingsDecisionUseStaleCardsReads": [],
         "settingsDecisionUseTagsName": [],
         "settingsDecisionUseTagsReads": [],
         "settingsDecisionsActions": [],
@@ -14989,6 +15013,8 @@ extension PhoneWords {
         "settingsDecisionsAnswerSentencesLong": [],
         "settingsDecisionsAnswerSentencesShort": [],
         "settingsDecisionsAnswerSentencesUnsure": [],
+        "settingsDecisionsAnswerStaleCurrent": [],
+        "settingsDecisionsAnswerStaleOvertaken": [],
         "settingsDecisionsAnswerTagsFit": ["count"],
         "settingsDecisionsAnswerTagsNone": [],
         "settingsDecisionsAnswerUnsure": [],

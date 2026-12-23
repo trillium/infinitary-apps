@@ -1213,6 +1213,15 @@
 "cardSpentStartWaitLine" = "يُبقيها انتظار %1$@ متوقفة حتى إعادة تعيين الحصة في %2$@، ثم يبدؤها نائب القبطان.";
 "cardSpentStartWaitUnread" = "يُبقيها انتظار %1$@ متوقفة حتى تُظهر قراءةٌ عودة حصته، ثم يبدؤها نائب القبطان.";
 "cardSpentTryOnce" = "إذا كان نائب القبطان يصل إلى %1$@ بتسجيل دخول آخر، مثل رمز يمرّره إعدادك الخاص، فإن المحاولة مرة أخرى ترسل رسائلك مرة واحدة؛ وإذا كان الرصيد لا يزال مستنفدًا، يتوقف مؤقتًا مرة أخرى.";
+"cardStaleEndedLine" = "No longer applies: %1$@. Nothing on it waits on you.";
+"cardStaleFactChose" = "you chose on another card about the same work at %1$@";
+"cardStaleFactDay" = "its last revision, at %1$@, was over a day ago";
+"cardStaleFactNamedClosed" = "%1$@, which it names, closed at %2$@";
+"cardStaleFactNamedStarted" = "%1$@, which it names, started at %2$@";
+"cardStaleFactNewerCard" = "its author showed a newer card on the same task at %1$@";
+"cardStaleFactTaskClosed" = "its task closed at %1$@";
+"cardStaleFactWrote" = "you wrote about the same work at %1$@";
+"cardStaleMarkLine" = "This card may no longer apply: %1$@. Its buttons still work; read it with that in mind.";
 "cardStallCrashHeld" = "توقّف التطبيق فجأة مرتين أثناء دورها، لذا لا يوجد زر التنبيه: يختار نائب القبطان هل يوجّهها أو يعيد تشغيلها أو ينقلها.";
 "cardStallPullRequest" = "طلب السحب الخاص بها هو %1$@.";
 "cardStandingStripLead" = "يطلب %1$@ أيضًا من نائب القبطان حفظ هذا توجيهًا دائمًا لهذا المشروع";
@@ -5537,6 +5546,8 @@
 "settingsDecisionUseReviewerReads" = "حين تبدأ مراجعة مستقلة، تعمل على النموذج الذي تطلبه توجيهاتك الدائمة، أو على الاختيار المعتاد. ويقرأ لذلك عنوان المهمة وهدفها وتوجيهاتك الدائمة والنماذج التي وضعتها.";
 "settingsDecisionUseSavedResetName" = "استخدام إعادة تعيين محفوظة أو الانتظار";
 "settingsDecisionUseSavedResetReads" = "عندما ينتظر العمل حسابًا في Codex شُغّل له «استخدام إعادات التعيين المحفوظة تلقائيًا»، يوازن بين استخدام إحدى إعادات التعيين المحفوظة وانتظار تجدد الرصيد. يقرأ خطة الحساب، وما تبقّى من كل رصيد وموعد تجدده، وعدد إعادات التعيين المحفوظة لديه، وأي عمل ينتظر.";
+"settingsDecisionUseStaleCardsName" = "Cards that no longer apply";
+"settingsDecisionUseStaleCardsReads" = "When something behind an open card from a crewmate or your first mate moves, such as its task closing, a newer card on the same task, your own words about the work or a day passing, one question asks whether the card still applies. It reads the card's title and words and what moved, with when. A card it finds overtaken ends in place with the reason and its author is told once; one it cannot judge gets a line at its top saying what changed.";
 "settingsDecisionUseTagsName" = "وسم المهام تلقائيًا";
 "settingsDecisionUseTagsReads" = "تُقارن كل مهمة جديدة في مشروع له وسوم بهذه الوسوم، وتحصل على الوسوم التي تناسبها. يقرأ عنوان المهمة وهدفها وكلماتك، ومشروعها والمهمة التي هي جزء منها.";
 "settingsDecisionsActions" = "إجراءات نموذج القرارات";
@@ -5574,6 +5585,8 @@
 "settingsDecisionsAnswerSentencesLong" = "الجمل طويلة جدًا";
 "settingsDecisionsAnswerSentencesShort" = "الجمل قصيرة";
 "settingsDecisionsAnswerSentencesUnsure" = "الجمل: تعذّر الحكم";
+"settingsDecisionsAnswerStaleCurrent" = "still applies";
+"settingsDecisionsAnswerStaleOvertaken" = "no longer applies";
 "settingsDecisionsAnswerTagsNone" = "لا يناسب أي وسم";
 "settingsDecisionsAnswerUnsure" = "تعذّر الحكم";
 "settingsDecisionsAnswerUsualPick" = "الاختيار المعتاد";

@@ -1,6 +1,7 @@
 import { join } from "node:path";
-import { type CardMutation, isRoutineMergeCard, mergeEffectOf } from "@shared/cards";
+import { type Card, type CardMutation, isRoutineMergeCard, mergeEffectOf } from "@shared/cards";
 import { readyPresentation } from "@shared/changePresentation";
+import type { StaleFact } from "@shared/staleCards";
 import { waitingForMaintainers } from "@shared/contributions";
 import type { CrewSpeed } from "@shared/crewSpeed";
 import { computerForgeName } from "@shared/deviceSetup";
@@ -52,6 +53,7 @@ import { CrewTurns } from "./crewTurns";
 import { CrewUpdates } from "./crewUpdates";
 import { CrewWatch } from "./crewWatch";
 import { mergeCardBehindWake } from "./deliveryWakes";
+import { cardNoLongerAppliesWake } from "./staleCardWake";
 import { ForgeSignInWaits } from "./forgeSignInWaits";
 import { HoldRules } from "./holdRules";
 import { premiumRetryPossible } from "./holds";
@@ -1315,6 +1317,21 @@ export class CrewSupervisor {
     };
     const runtime = crewmate ? this.tasks.get(record.id) : undefined;
     if (!runtime || !this.crewmateCards.redrawBehind(runtime, card, behind, tell)) tell();
+  }
+
+  /**
+   * A card the stale check ended (docs/stale-cards.md): its author hears
+   * once, as it does of a merge card behind its change, so it can show the
+   * card again with what changed. A task that closed meanwhile takes no wake.
+   */
+  cardNoLongerApplies(card: Card, fact: StaleFact): void {
+    const record = card.taskId ? this.options.tasks.get(card.taskId) : undefined;
+    if (record && TaskService.isClosed(record)) return;
+    const crewmate = card.author === "crewmate";
+    const wake = cardNoLongerAppliesWake(card, record, fact, crewmate ? "crewmate" : "firstmate");
+    if (crewmate && record)
+      void this.steer.steerInternal(record.id, wake, SUPERVISOR_STEER).catch(() => undefined);
+    else if (!crewmate) this.hooks.notifyOp(wake, "agent", record?.id);
   }
 
   /** Called after the atomic record edit; never dispatches or restarts work. */

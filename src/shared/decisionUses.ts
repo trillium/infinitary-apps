@@ -52,6 +52,7 @@ export const DECISION_USE_IDS = [
   "inside-job",
   "action-review",
   "merge",
+  "stale-cards",
 ] as const;
 export type DecisionUseId = (typeof DECISION_USE_IDS)[number];
 
@@ -200,6 +201,16 @@ export const DECISION_USES: readonly DecisionUse[] = [
     id: "merge",
     name: englishOf(said("settingsDecisionUseMergeName")),
     reads: englishOf(said("settingsDecisionUseMergeReads")),
+    kind: "default-on",
+    approval: DECISION_APPROVAL_VERSION,
+  },
+  {
+    id: "stale-cards",
+    name: englishOf(said("settingsDecisionUseStaleCardsName")),
+    reads: englishOf(said("settingsDecisionUseStaleCardsReads")),
+    // The fork ships it on, as its direction for fork features asks. Only an
+    // answered `overtaken` ends a card and only an abstention marks one, and
+    // the facts it reads are the card's own words and times.
     kind: "default-on",
     approval: DECISION_APPROVAL_VERSION,
   },

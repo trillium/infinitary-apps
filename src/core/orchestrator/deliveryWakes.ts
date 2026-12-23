@@ -30,9 +30,14 @@ import {
   mergeApprover,
   NEW_MERGE_OFFER,
 } from "./mergeIssuerWords";
+import {
+  type CardNoLongerAppliesFacts,
+  renderCardNoLongerApplies,
+} from "./staleCardWake";
 import type { KindWords, TypedWake, WakeFacts, WakeTask } from "./wakes";
 
 export type DeliveryFacts =
+  | CardNoLongerAppliesFacts
   | {
       /**
        * The captain's kept merge stopped on something only a new version
@@ -1404,6 +1409,7 @@ function webAnsweredWords(facts: Omit<WriteAnswered, "kind" | "also">): string {
 }
 
 export const DELIVERY_WORDS: KindWords<DeliveryFacts> = {
+  "card-no-longer-applies": (facts) => renderCardNoLongerApplies(facts),
   "kept-merge-stopped": (facts) => renderKeptMergeStopped(facts),
   // i18n-exempt: served to the crewmate as its steer, stays English
   "secrets-use-started": (facts) =>

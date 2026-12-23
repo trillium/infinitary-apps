@@ -66,6 +66,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `reset.md`: Reset Infinitary, which takes this computer's Infinitary back to how it was just installed.
 - `card-authoring.md`: the card body contract between agents and the card surface.
 - `card-threads.md`: cards as threads between the captain and the card's author.
+- `stale-cards.md`: the check that ends or marks an open card that no longer applies.
 - `card-evidence.md`: the record of what each card offered and what the captain chose.
 - `card-links.md`: the web page a card shared as a link opens: the card in its frame, votes, notes and the page's bundle.
 - `live-prototype-security.md`: the sandbox review of agent-written HTML.

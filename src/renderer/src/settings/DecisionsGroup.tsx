@@ -788,6 +788,10 @@ const USE_WORDS: Record<
     name: m.settingsDecisionUseBotCommentsName,
     reads: m.settingsDecisionUseBotCommentsReads,
   },
+  "stale-cards": {
+    name: m.settingsDecisionUseStaleCardsName,
+    reads: m.settingsDecisionUseStaleCardsReads,
+  },
   "card-reader": {
     name: m.settingsDecisionUseCardReaderName,
     reads: m.settingsDecisionUseCardReaderReads,

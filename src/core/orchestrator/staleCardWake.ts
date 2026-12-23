@@ -1,0 +1,46 @@
+import { type StaleFact, staleFactEnglish } from "@shared/staleCards";
+import { appTool, seatTool } from "../axi/appToolWords";
+import type { TypedWake } from "./wakes";
+
+/**
+ * The one wake to the author of a card the stale check ended
+ * (docs/stale-cards.md): what moved and when, so it can show the card again
+ * with what changed. Once per card and lifecycle: a card shown again under
+ * its id is a new opening and may be ended again.
+ */
+export type CardNoLongerAppliesFacts = {
+  kind: "card-no-longer-applies";
+  lane: "crewmate" | "firstmate";
+  card: string;
+  title: string;
+  about?: { id: string; title: string };
+  fact: StaleFact;
+};
+
+export function cardNoLongerAppliesWake(
+  card: { id: string; title: string; lifecycleId?: string },
+  task: { id: string; title: string } | undefined,
+  fact: StaleFact,
+  lane: "crewmate" | "firstmate",
+): TypedWake {
+  return {
+    facts: {
+      kind: "card-no-longer-applies",
+      lane,
+      card: card.id,
+      title: card.title,
+      ...(task ? { about: { id: task.id, title: task.title } } : {}),
+      fact,
+    },
+    once: `card-no-longer-applies:${card.id}:${card.lifecycleId ?? ""}`,
+  };
+}
+
+export function renderCardNoLongerApplies(facts: CardNoLongerAppliesFacts): string {
+  const moved = staleFactEnglish(facts.fact);
+  // i18n-exempt: served to the card's author, not shown to a person
+  const ended = `The app ended your card ${facts.card} "${facts.title}" in place, since ${moved}. The captain no longer has buttons on it; it shows a Close and says it no longer applies. If the question still matters, show it again with what changed.`;
+  if (facts.lane === "firstmate")
+    return `[fm-op] ${ended} Revise it with ${seatTool("emit_card")} under the same id, or put up a new card.`;
+  return `${ended} Call ${appTool("emit_card")} with the same id to show it again, or carry on if nothing is needed from the captain.`;
+}

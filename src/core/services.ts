@@ -31,6 +31,7 @@ import { botCommentScreen } from "./decisions/botCommentScreen";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
 import { startHomeQuestions } from "./decisions/homeQuestions";
 import { startCorrections } from "./decisions/startCorrections";
+import { startStaleCards } from "./decisions/startStaleCards";
 import { startTaskTagger } from "./decisions/taskTagger";
 import { CaptainPlaces } from "./devices/captainPlaces";
 import { ownComputerName } from "./devices/computerName";
@@ -1281,6 +1282,14 @@ export async function createServices(
     repos,
   });
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
+  const staleCards = startStaleCards({
+    tasks,
+    cards: cardStore,
+    supervisor,
+    models: decisions,
+    drafts: cardDrafts,
+    ticker,
+  });
   // The first mate's allowance line names every computer's accounts; the port is built after it.
   const firstmate = startHomeFirstmate({
     connectorHolds: (service, kind) => connector.holds(service, kind),
@@ -1662,6 +1671,7 @@ export async function createServices(
     eventScreenOffer,
     corrections,
     tagging,
+    staleCards,
     stopLivenessSweep: () => {
       awake.stop();
       stopPolicyPush();

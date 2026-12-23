@@ -21,6 +21,24 @@ const completedSecret = await secretsReceipt("completed");
 const unknownSecret = await secretsReceipt("unknown");
 
 const CASES: WordsCases<CrewmateOtherWakeKind> = {
+  "card-no-longer-applies": [
+    {
+      name: "the stale card check ended a card whose task closed (docs/stale-cards.md)",
+      wake: {
+        facts: {
+          kind: "card-no-longer-applies",
+          lane: "crewmate",
+          card: "card-4c1e9a-take-mini0-out",
+          title: "Take mini0 out of the runner pool?",
+          about: { id: "task-204", title: "Take mini0 out of the runner pool" },
+          // 1:11 AM in the test's time zone, as the captain wrote.
+          fact: { kind: "captain-wrote", at: new Date(2026, 11, 22, 1, 11).getTime() },
+        },
+      },
+      words:
+        'The app ended your card card-4c1e9a-take-mini0-out "Take mini0 out of the runner pool?" in place, since you wrote about the same work at 1:11 AM. The captain no longer has buttons on it; it shows a Close and says it no longer applies. If the question still matters, show it again with what changed. Call emit_card with the same id to show it again, or carry on if nothing is needed from the captain.',
+    },
+  ],
   "review-handoff": [
     {
       name: "a passed review goes directly to its builder (session audit finding E)",

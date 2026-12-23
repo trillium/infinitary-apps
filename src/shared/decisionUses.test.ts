@@ -36,6 +36,7 @@ describe("decision model uses", () => {
     expect(fresh["card-reader"]).toMatchObject({ kind: "needs-ok", on: false });
     // The fork ships the bot comment screen on (FORK-996).
     expect(fresh["bot-comments"]).toMatchObject({ kind: "default-on", on: true });
+    expect(fresh["stale-cards"]).toMatchObject({ kind: "default-on", on: true });
     expect(Object.keys(fresh)).toEqual(DECISION_USES.map((use) => use.id));
 
     const switchedOff = byId(

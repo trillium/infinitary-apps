@@ -37,6 +37,8 @@ The three tests that install from a stand-in npm registry start the pinned pnpm 
 
 The installed-update fixtures reach `@electron/asar` through `app-builder-lib`, the package that depends on it, instead of the copy pnpm lifts.
 
+The phone check's dealt jobs are stopped at 94 minutes, and job 1 of a check of several at 106, where they were 34 and 46: the 60 added is the wait behind another project's make check, whose step is stopped at 60 minutes. An undealt job keeps 345.
+
 ## Why
 
 The fork's CI failed on these without them.
@@ -68,6 +70,8 @@ The fork's Macs carry nixpkgs' pnpm 12.9.0 while the project pins 11.1.2. Pointe
 
 pnpm 11.1.2 drops the lifted `@electron/asar` link when it installs the 0.8.20 lockfile, which moved the package from 3.4.1 to 4.3.4, over an older install, and no later install brings it back. A clean install, as CI's is, has the link, while tests/installed-update-fixtures.test.ts could not find the package in the fork's older working copies.
 
+The fork's dealt phone jobs ran with 34 and 46 minutes and a job that waited behind another project's 60-minute make check had nothing left for its own checks.
+
 ## Where it lives
 
 .github/actions/browser-chromium/action.yml
@@ -97,6 +101,8 @@ scripts/reach-own-part.ts, scripts/reach.vitest.config.ts, scripts/unit-repeats.
 tests/helpers/pinnedPnpm.ts, tests/helpers/npmRegistryStandIn.ts (`pnpmInstall`), docs/testing.md ("pnpm's own download"), release-notes/changes/stand-in-registry-pinned-pnpm.json
 
 tests/fixtures/installed-updates/readVersion.ts, tests/installed-update-fixtures.test.ts (`asarPath`), release-notes/changes/installed-update-asar-lookup.json
+
+.github/workflows/phone.yml (native-phone's `timeout-minutes`), tests/phone-ci.test.ts, tests/phone-release-dealing.test.ts, release-notes/changes/phone-job-limit-shared-mac-wait.json
 
 ## Checked against upstream
 
@@ -128,6 +134,8 @@ Upstream main 89478f18fb still starts whichever `pnpm` is on the search path in 
 The same commit still asks for `@electron/asar` from `electron-builder` in both installed-update files, so that test fails the same way in a working copy installed before its lockfile moved the package; the fix can be offered upstream.
 
 ## For the merge
+
+Keep the dealt phone limits at 94 and 106 (job 1 of several at 106) and the 60 in phone.yml's comment; upstream's 34 and 46 return otherwise.
 
 Re-check at the merge: upstream's CI regrouping may already cover Chromium.
 

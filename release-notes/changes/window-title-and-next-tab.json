@@ -9,7 +9,7 @@
       "picture": {
         "dark": "window-title-and-next-tab-dark.webp",
         "light": "window-title-and-next-tab-light.webp",
-        "alt": "Settings under Keyboard, with the switches Window title names the view and Next tab follows the view, both on, below the key hint switches."
+        "alt": "The Keyboard settings with the switches Window title names the view and Next tab follows the view, both on, below the switches for key hints."
       },
       "noDocsSite": "The Keyboard page is written from the app's command list and its words, and no hand-written page covers the window's title or Next tab and Previous tab.",
       "provenance": { "origin": "change" }

@@ -4,7 +4,7 @@
       "id": "talon-crown-card-words",
       "kind": "improvement",
       "title": "Crown, center and bottom move a card to the word",
-      "body": "With Cursorless on, Talon's \"crown\", \"center\" and \"bottom\" on a hat inside a card or panel scroll the card so that word sits at its top, middle or bottom, not the start of its paragraph, and they do the same for the window's own lists. Hats are also given again from the cursor each time it moves, greedily as Cursorless can in VS Code, so the words beside the cursor wear the plainest hats. A new Hat stability choice in Settings, Keyboard, Cursorless picks Greedy, Balanced or Stable; Greedy is the default.",
+      "body": "With Cursorless on, Talon's \"crown\", \"center\" and \"bottom\" on a hat inside a card or panel scroll the card so that word sits at its top, middle or bottom, not the start of its paragraph, and they do the same for the window's own lists. Hats are also given again from the cursor each time it moves, greedily as Cursorless can in VS Code, so the words beside the cursor wear the plainest hats. A new Hat stability choice in Settings, Keyboard, Cursorless picks Greedy, Balanced or Stable; Greedy is the default, and the first mate sets it when you ask.",
       "area": "settings",
       "provenance": {
         "origin": "change"

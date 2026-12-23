@@ -6,7 +6,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { leaveSettings } from "./handoverCards";
-import { conversation } from "./lastTurn";
+import { askFirstmate, conversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { promptInput } from "./prompt";
@@ -133,7 +133,8 @@ test("the window title names the view, and Next tab and Previous tab move betwee
     await expectTitle(app, page, "Infinitary - Stack");
 
     await test.step("the conversation's Everything and Cards are two tabs, and the title says which shows", async () => {
-      await viewSwitch(page, "conversation").click();
+      // A sent message opens the conversation on Everything, the drawing ahead of the store's view.
+      await askFirstmate(page, "What is waiting on me?");
       await expect(conversation(page)).toHaveAttribute("data-conversation", "everything");
       await expectTitle(app, page, "Infinitary - Conversation - Everything");
       // Dictating into the message box, the captain moves between the views by voice.

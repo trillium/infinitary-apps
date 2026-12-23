@@ -104,11 +104,21 @@ test("a crewmate's ask is kept from Infinitary's own card by keys alone", async 
     await expect(card.getByLabel(new RegExp(`^${KEY.name}`))).toHaveCount(1);
 
     // Tab order: a card with a secret's field has no reply row under it (Chat
-    // opens its thread instead), so Shift-Tab from Don't save reaches the last
-    // field, then the first.
+    // opens its thread instead), and its drop strip sits between the fields and
+    // the buttons, so Shift-Tab from Don't save walks back through Save template,
+    // Show drop folder and Choose file, then reaches the last field, then the first.
     const dontSave = card.getByRole("button", { name: SECRET_ASK_CARD_WORDS.dontSave });
+    const template = card.getByRole("button", { name: SECRET_ASK_CARD_WORDS.dropTemplate });
+    const show = card.getByRole("button", { name: SECRET_ASK_CARD_WORDS.dropShow });
+    const choose = card.getByRole("button", { name: SECRET_ASK_CARD_WORDS.dropChoose });
     await focusOn(dontSave);
     await pressKey(dontSave, "Shift+Tab");
+    await expect(template).toBeFocused();
+    await pressKey(template, "Shift+Tab");
+    await expect(show).toBeFocused();
+    await pressKey(show, "Shift+Tab");
+    await expect(choose).toBeFocused();
+    await pressKey(choose, "Shift+Tab");
     await expect(hookField).toBeFocused();
     await pressKey(hookField, "Shift+Tab");
     await expect(keyField).toBeFocused();

@@ -1645,8 +1645,14 @@ class PhoneScreensTest : PhoneScreenFixture() {
         val board = reading("several projects")["board"]!!
         val task = board["tasks"].list.first { it["waitingCardId"].text == null && it["parentId"].text == null }
         val id = task["id"].text!!
+        // The board's row has no cards, so its record shows only Info and Crewmate: the detail holds a closed card to give it a Cards tab.
+        val row = StandInComputer.recorded("PhoneTaskRecord.generated.json")["cases"].list
+            .single { it["name"].text == "working, its cards holding files, pictures, a recording and clips" }["row"]["cards"].list
+            .first { it["state"].text == "closed" }.jsonObject
         val computer = StandInComputer(mapOf(
-            PhoneRequest.`board`.raw to board, PhoneRequest.`detail`.raw to task, PhoneRequest.`crew`.raw to crewmateSession(id, emptyList()),
+            PhoneRequest.`board`.raw to board,
+            PhoneRequest.`detail`.raw to JsonObject(task.jsonObject + mapOf("cards" to JsonArray(listOf(row)))),
+            PhoneRequest.`crew`.raw to crewmateSession(id, emptyList()),
         ))
         inReach(computer)
         ask(computer, "ask-13", "tasks.go-to", false, "here", task["key"].text)

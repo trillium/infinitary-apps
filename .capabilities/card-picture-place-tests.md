@@ -1,7 +1,7 @@
 # Tests that a part of a card's picture lands in its place in the phone's viewer
 
 - Status: kept (compared with upstream main c6b49504a)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `8962c7faf`
 - Upstream change: none
 - Present in the tree: `ios/Infinitary/InfinitaryTests/CardPicturePlaceTests.swift` `release-notes/changes/card-picture-place-tests.json`
 

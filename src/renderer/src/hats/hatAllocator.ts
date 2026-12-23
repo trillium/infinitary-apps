@@ -397,7 +397,7 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   // button's corner above it can be nearer the box's middle than any of them.
   const focused = typeof document === "undefined" ? null : document.activeElement;
   const focusedBox = boxes.find(
-    (box) => box.field === focused && (byBox.get(box.field)?.length ?? 0) > 0,
+    (box) => box.field === focused && (byBox.get(box.field)?.some((line) => !line.empty) ?? false),
   );
   const nearest: TextEditor | undefined =
     focusedBox ??

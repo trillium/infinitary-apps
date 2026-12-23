@@ -80,3 +80,19 @@ test("the box that holds focus ranks first, so its words keep their hats when mo
   );
   expect(boxHats(placeFromFocus(), box)).toEqual({ 0: "blue b", 1: "default a", 2: "default b" });
 });
+
+test("an empty box that holds focus does not outrank a draft nearer the cursor", async () => {
+  await openSize();
+  forgetHats();
+  const root = mount(`
+    <textarea id="empty" placeholder="ab" style="position:fixed;left:100px;top:100px;width:200px;height:20px;margin:0;padding:0;border:0;font:16px/20px monospace;resize:none"></textarea>
+    <textarea id="draft" style="position:fixed;left:100px;top:124px;width:200px;height:60px;margin:0;padding:0;border:0;font:16px/20px monospace;resize:none">ab\nab\nab</textarea>`);
+  const empty = root.querySelector<HTMLTextAreaElement>("#empty") as HTMLTextAreaElement;
+  const draft = root.querySelector<HTMLTextAreaElement>("#draft") as HTMLTextAreaElement;
+  empty.focus();
+  const placed = placeFromFocus();
+  // The draft's top line is nearest the cursor, so the draft picks before the empty box's hint.
+  expect(boxHats(placed, draft)).toEqual({ 0: "default b", 1: "default a", 2: "blue b" });
+  const hint = placed.find((hat) => hat.line.field === empty);
+  expect(hint && `${hint.style} ${hint.grapheme}`).toBe("green b");
+});

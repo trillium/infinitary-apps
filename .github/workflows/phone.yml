@@ -364,11 +364,11 @@ jobs:
     # stopped at 34. INF-6039's plan, part 1: in a check of several jobs, job 1 builds the app (2.4 to 3.8 minutes measured,
     # stopped at 12) and uploads it before its gate, whose own build it then skips, so job 1 gets the build step's 12
     # minutes more, 46 for its own run, and its gate's 30 still ends inside it. A dealt job can also wait behind SayType's
-    # make check on the phone Mac, whose step is stopped at 60 minutes (trillium/saytype's ci.yml, its pull request #1,
-    # still open), so a dealt job gets that 60 more: 94, and job 1 106. An undealt job's limit of 345 already leaves room
-    # for that wait: its gate step stops at 90 minutes, and the rest is setup, checks, cleanup and evidence upload, 165
-    # minutes for the ordinary pass and 90 more for each of the two edited-part passes, which ran as jobs of 165 minutes
-    # each before INF-2582. The device gate has its own limit.
+    # make check on the phone Mac, whose make check step is stopped at 60 minutes (trillium/saytype's ci.yml), so a dealt
+    # job gets that 60 more: 94, and job 1 106. An undealt job keeps its limit for setup, checks, cleanup and evidence
+    # upload: 165 minutes for the ordinary pass, and 90 more for each of the two edited-part passes, which ran as jobs of
+    # 165 minutes each before INF-2582. Its gate step stops at 90 minutes, so its 345 also leaves room for a 60-minute
+    # wait. The device gate has its own limit.
     timeout-minutes: ${{ matrix.passes && (matrix.key == 'job-1' && strategy.job-total > 1 && 106 || 94) || 345 }}
     defaults:
       run:

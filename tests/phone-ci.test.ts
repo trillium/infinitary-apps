@@ -466,9 +466,10 @@ describe("the native gate on an affected request", () => {
   // INF-2582: the two edited-part passes run in the same gate, each with the same 90 minutes, and the job
   // keeps 165 minutes for the ordinary pass and 90 more for each further pass.
   // INF-5387's plan, piece 2: the edited-part passes ride a request's dealt jobs, a dealt job is stopped at 94 minutes:
-  // its gate's 30, its wait for SayType's make check (60 minutes, its step's own limit) and 34 for its own run (INF-6058
-  // raised the run about 2 minutes for the wait on the simulator's wallpaper prewarm, and INF-6234's approved plan raised
-  // it with the job size from 14 recorded minutes to 20); a call, which runs no further pass, keeps its gate's 90 and its job's limit.
+  // 60 for its wait behind SayType's make check (its step's own limit) and 34 for its own run, whose gate's 30 ends
+  // inside it (INF-6058 raised the run about 2 minutes for the wait on the simulator's wallpaper prewarm, and INF-6234's
+  // approved plan raised it with the job size from 14 recorded minutes to 20); a call, which runs no further pass, keeps
+  // its gate's 90 and its job's limit.
   // INF-6039's plan, part 1, and the captain's answer on its review ("Give the first job 12 more minutes, the build
   // step's own limit"): job 1 of a check of several jobs builds and uploads before its gate, so its job keeps 106.
   it("caps an undealt job's gate at ninety minutes and a dealt job's gate at 30, each within its job's limit", () => {
@@ -492,6 +493,10 @@ describe("the native gate on an affected request", () => {
       expect(limits({ device, key: device })).toEqual([90, 165 + 90 * 2]);
     // The gate stops first, so an over-long one fails its job, which still keeps its results.
     expect(FULL_JOBS.length).toBeGreaterThan(1);
+    const build = workflow.jobs[NATIVE_JOB].steps.find((step: { run?: string }) =>
+      /scripts\/phone-build\.ts/.test(step.run ?? ""),
+    );
+    expect(build["timeout-minutes"]).toBe(12);
     for (const job of FULL_JOBS)
       expect(limits(job, { "job-total": FULL_JOBS.length })).toEqual([
         30,

@@ -37,8 +37,8 @@ export const PHONE_WRAP_UP_BUDGET_MS = 60_000;
  * which its Mac part, counted here though it runs beside the simulators, covers.
  * INF-6039's plan, part 1: in a request dealt into several jobs, the first job builds the app in a step of its own
  * before its gate and uploads it for the others, and its gate and theirs skip the build when they take it; the first
- * job's build and upload then come before its gate, so that job's limit in phone.yml is 12 minutes longer, 46, the
- * build step's own limit, and its gate's 30 still ends inside it.
+ * job's build and upload then come before its gate, so that job's own run is 12 minutes longer, 46, the build step's
+ * own limit, and with the wait behind SayType's make check its limit in phone.yml is 106; its gate's 30 still ends inside it.
  * INF-6234's plan: raised from 14 recorded minutes to 20, since about 40% of each job is start-up and clean-up and the
  * phone Macs were nearly full at peak, so fewer, longer jobs finish a check sooner. */
 export const PHONE_JOB_BUDGET_MS = 20 * 60_000;

@@ -56,9 +56,9 @@ The release-notes fixture runs git with only `PATH`, `HOME` and its own git sett
 
 On a busy Mac, in a run of the tests that read a change, the fresh-home boot spent 12.7 s of 15.5 s seeding the personal workspace, a chain of git the product runs below the UI, so `the fresh home on a computer with Claude Code reads as one without, and never runs it` and `a disposable home publishes the scene facts without device-management data` ran out their 5 s limits. The timed-out boot kept running with its own throwaway HOME, so the file's next test took that HOME as its own and failed too.
 
-`src/core/axi/connectorLauncher.test.ts` runs for minutes, but with no time on record the split into parts weighed it as a typical 4 seconds and put it beside the longest integration files. That part lost a hosted runner of 16 GB in three runs of a pull request and in one of two measured rounds of run 51258577925. By itself the file leaves 8.2 GB free there.
+`src/core/axi/connectorLauncher.test.ts` runs for minutes, but with no time on record the split into parts weighed it as a typical 4 seconds and put it beside the heaviest integration files. That part lost a hosted runner of 16 GB in three runs of a pull request and in one of two measured rounds of run 51258577925. By itself the file leaves 8.2 GB free there.
 
-The part it left ran as short of memory without it: 653 MiB free with four integration files at once, and 622 MiB with three. `integrationWorkers` counts 2 GiB for each file with its programs, but `recordReader.integration.test.ts` holds 3.6 to 4.3 GB and a child of 1 GB, `placedCallbacks.test.ts` 2.5 to 3.4 GB and `signInResume.test.ts` 2.4 to 2.8 GB, and as the longest they start together.
+The part it left ran as short of memory without it: 653 MiB free with four integration files at once, and 622 MiB with three. `integrationWorkers` counts 2 GiB for each file with its programs, but `recordReader.integration.test.ts` holds 3.6 to 4.3 GB and a child of 1 GB, `placedCallbacks.test.ts` 2.5 to 3.4 GB and `signInResume.test.ts` 2.4 to 2.8 GB. Memory was lowest while those three were at work together.
 
 ## Where it lives
 

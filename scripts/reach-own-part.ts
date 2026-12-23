@@ -3,9 +3,9 @@
  * scripts/unit-repeats.ts; docs/testing.md, "Notes").
  *
  * connectorLauncher.test.ts bundles the command process, boots the whole core and runs for minutes. With no time on
- * record, the split weighed it as a typical 4 seconds and put it beside the longest integration files, on the part that
- * lost a hosted runner of 16 GB in three pull request runs and in one of two measured rounds. By itself the file leaves
- * 8.2 GB free there. The part it left runs as short of memory without it, which the limit in
+ * record, the split weighed it as a typical 4 seconds and put it beside the heaviest integration files, on the part
+ * that lost a hosted runner of 16 GB in three pull request runs and in one of two measured rounds. By itself the file
+ * leaves 8.2 GB free there. The part it left runs as short of memory without it, which the limit in
  * scripts/reach.vitest.config.ts answers.
  */
 export const OWN_PART_FILES: readonly string[] = ["src/core/axi/connectorLauncher.test.ts"];

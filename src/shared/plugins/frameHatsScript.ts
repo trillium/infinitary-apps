@@ -341,12 +341,13 @@ export const FRAME_HATS_SCRIPT = `
     if (cursor) read.cursor = cursor;
     post(read);
   }
-  // Where the page's cursor is, as a line of the read and a place in it, which the window ranks hats from: the card cursor's character while it is drawn, the caret of the text box with focus, or the end a selection was made toward. None in a secret box, or off the lines read.
+  // Where the page's cursor is, as a line of the read and a place in it, which the window ranks hats from: the caret of the text box that holds focus, the card cursor's character while it is drawn, the caret of the text box the page last focused, or the end a selection was made toward. None in a secret box, or off the lines read.
   function hatsCursor(flat) {
-    // The card cursor leaves focus on the card and draws no selection, so only its own place says where it is (FRAME_VISUAL_SCRIPT).
-    if (visual.mode === "cursor") return visual.c ? hatsTextPlace(flat, visual.c.node, visual.c.offset) : null;
     var active = document.activeElement;
-    if (active && (active.localName === "input" || active.localName === "textarea")) {
+    var box = active && (active.localName === "input" || active.localName === "textarea");
+    // A caret put in a box leaves the card cursor drawn, so the box wins while the page holds focus; once focus goes back to the card, the page still names the box active, and the card cursor wins. The card cursor draws no selection, so only its own place says where it is (FRAME_VISUAL_SCRIPT).
+    if (visual.mode === "cursor" && !(box && document.hasFocus())) return visual.c ? hatsTextPlace(flat, visual.c.node, visual.c.offset) : null;
+    if (box) {
       var field = hatsFieldOf(active);
       var at = field && (field.selectionDirection === "backward" ? field.selectionStart : field.selectionEnd);
       if (!field || !Number.isSafeInteger(at)) return null;

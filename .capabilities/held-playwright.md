@@ -15,7 +15,7 @@ The fork's Macs run pnpm 12 from nix as their system pnpm, which starts each com
 
 ## For the merge
 
-The fork's lines in upstream's files are an import in `scripts/journey-runs.ts` and `scripts/e2e-alone.ts`, three spawns that read `...heldPlaywright(args)` where they read `"pnpm", args` (the round's `spawnSync` in `journey-runs.ts`, `listLater` and `runAlone` in `e2e-alone.ts`), and one sentence in `docs/testing.md` after "Nested launchers reuse that hold". A merge of upstream that rewrites those spawns must keep the call; `tests/held-playwright.test.ts` holds the command it returns. `pnpm build` inside the route still runs in pnpm's group: it asks the line nothing.
+The fork's lines in upstream's files are an import in `scripts/journey-runs.ts` and `scripts/e2e-alone.ts`, three spawns that read `...heldPlaywright(args)` where they read `"pnpm", args` (the round's `spawnSync` in `journey-runs.ts`, `listLater` and `runAlone` in `e2e-alone.ts`), and one sentence in `docs/testing.md` after "Nested launchers reuse that hold". A merge of upstream that rewrites those spawns must keep the call; `tests/held-playwright.test.ts` holds the command it returns. `pnpm build` inside the route still runs in pnpm's group: it asks the line nothing, so nothing is refused, but the line measures none of its memory. The same holds for `pnpm test:repeats`' Vitest rounds and `pnpm check:changed`'s `pnpm exec` steps; FORK-1278 owns that gap.
 
 ## Where it lives
 

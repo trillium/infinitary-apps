@@ -410,8 +410,10 @@ import SwiftUI
         view.onLayout = { [weak self] in layout?(); self?.sendCanvasView() }
     }
 
-    /// WebKit puts the scroll view's minimum zoom back to 1 whenever it lays the page out, whatever the viewport meta says, so
-    /// the page's whole width is the floor only if it is set here again each time WebKit moves it.
+    /// On every commit WebKit sets the scroll view's minimum zoom to its own floor: the viewport meta's minimum-scale, raised so
+    /// the page never ends above the view. A page no taller than the view, as a short body's is, is raised to 1 and cannot zoom
+    /// out to its whole width, so the app sets the floor again each time WebKit moves it. The web process still clamps the zoom
+    /// it is told to its own floor, so below that the scroll view's scale and the page's differ.
     private func holdCanvasFloor() {
         guard part == .canvas, let view, let page = canvasPage, page.width > 0, view.bounds.width > 0 else { return }
         let scroll = view.scrollView

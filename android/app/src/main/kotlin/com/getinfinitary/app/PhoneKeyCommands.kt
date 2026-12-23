@@ -47,6 +47,7 @@ enum class PhoneKeyCommand(
     NextNewCard(Key.RightBracket, NativeKeyEvent.KEYCODE_RIGHT_BRACKET, shift = true, alt = true, label = { PhoneMessages.`uiCardStackShowNew`() }),
     PutAside(Key.M, NativeKeyEvent.KEYCODE_M, shift = true, label = { PhoneMessages.`commandCardsMinimize`() }),
     TurnCard(Key.Backslash, NativeKeyEvent.KEYCODE_BACKSLASH, label = { PhoneMessages.`commandCardsThread`() }),
+    ReadCard(Key.S, NativeKeyEvent.KEYCODE_S, alt = true, label = { PhoneMessages.`phoneReadAloud`() }),
     NextQuestion(Key.J, NativeKeyEvent.KEYCODE_J, label = { PhoneMessages.`commandCardsNextQuestion`() }),
     PreviousQuestion(Key.J, NativeKeyEvent.KEYCODE_J, shift = true, label = { PhoneMessages.`commandCardsPreviousQuestion`() }),
     Undo(Key.Z, NativeKeyEvent.KEYCODE_Z, label = { PhoneMessages.`phoneCardsSwipeUndo`() }),

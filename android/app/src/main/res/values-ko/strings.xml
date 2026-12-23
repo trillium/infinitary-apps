@@ -292,6 +292,11 @@
     <string name="accountsCustomApiNotSavedRow">저장되지 않았어요. 표시된 행을 고친 뒤 저장을 다시 누르세요.</string>
     <string name="accountsCustomApiNothingAnswered">%2$s/%1$s에서 아무것도 답하지 않았어요.</string>
     <string name="accountsCustomApiNothingAnsweredV1">%2$s/%1$s에서 아무것도 답하지 않았어요. 많은 서버 주소가 /v1로 끝나요.</string>
+    <string name="accountsCustomApiOllamaConflict">Ollama에는 Infinitary가 %1$s용으로 준비할 모델이 이미 있지만 설정이 달라요. Infinitary는 그대로 두었어요. Ollama에서 삭제하거나 다른 모델을 고르세요.</string>
+    <string name="accountsCustomApiOllamaInfo">Ollama가 %1$s에 대해 Infinitary가 설정할 만큼의 정보를 알려주지 않아요. 모델을 다시 받거나 다른 모델을 고르세요.</string>
+    <string name="accountsCustomApiOllamaMemory">%1$s은(는) 65,536토큰 창으로는 Ollama의 그래픽 메모리에 들어가지 않아요. 다른 모델을 닫거나 더 작은 모델을 고른 다음 다시 저장하세요.</string>
+    <string name="accountsCustomApiOllamaOld">이 Ollama는 0.34.2보다 오래된 버전이에요. 너무 긴 프롬프트가 잘리지 않고 실패하도록 Infinitary에 0.34.2 이상이 필요해요. Ollama를 업데이트한 다음 다시 저장하세요.</string>
+    <string name="accountsCustomApiOllamaWindow">%1$s은(는) Infinitary가 Ollama에서 필요로 하는 65,536토큰 창을 담을 수 없어요. 컨텍스트 창이 더 큰 모델을 고르세요.</string>
     <string name="accountsCustomApiOperationAddress">기능 하나의 주소예요. 서버의 기본 주소를 쓰세요.</string>
     <string name="accountsCustomApiOutput">출력</string>
     <string name="accountsCustomApiOutputFor">%1$s의 출력 토큰</string>

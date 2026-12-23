@@ -16656,6 +16656,175 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Nothing answered at ${where}/${operation}. Many servers end in /v1.`;
   }
+  function accountsCustomApiOllamaConflict(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لدى Ollama بالفعل نموذج كان Infinitary سيُعدّه لـ ${model}، لكنه مضبوط بشكل مختلف. تركه Infinitary دون تغيير؛ احذفه في Ollama أو اختر نموذجًا آخر.`;
+      case "de":
+        return `Ollama hat bereits ein Modell, das Infinitary für ${model} einrichten würde, aber anders konfiguriert. Infinitary hat es unverändert gelassen; entferne es in Ollama oder wähle ein anderes Modell.`;
+      case "es":
+        return `Ollama ya tiene un modelo que Infinitary prepararía para ${model}, pero configurado de otra forma. Infinitary lo dejó sin cambios; elimínalo en Ollama o elige otro modelo.`;
+      case "fr":
+        return `Ollama a déjà un modèle qu’Infinitary préparerait pour ${model}, mais configuré autrement. Infinitary l’a laissé tel quel ; supprimez-le dans Ollama ou choisissez un autre modèle.`;
+      case "ja":
+        return `Ollama には、Infinitary が ${model} 用に用意するモデルがすでにありますが、設定が異なります。Infinitary は変更しませんでした。Ollama で削除するか、別のモデルを選んでください。`;
+      case "ko":
+        return `Ollama에는 Infinitary가 ${model}용으로 준비할 모델이 이미 있지만 설정이 달라요. Infinitary는 그대로 두었어요. Ollama에서 삭제하거나 다른 모델을 고르세요.`;
+      case "pl":
+        return `Ollama ma już model, który Infinitary skonfigurowałoby dla ${model}, ale ustawiony inaczej. Infinitary zostawiło go bez zmian; usuń go w Ollama albo wybierz inny model.`;
+      case "pt-BR":
+        return `O Ollama já tem um modelo que o Infinitary prepararia para ${model}, mas configurado de outro jeito. O Infinitary o deixou como estava; remova-o no Ollama ou escolha outro modelo.`;
+      case "ru":
+        return `В Ollama уже есть модель, которую Infinitary подготовил бы для ${model}, но с другой настройкой. Infinitary оставил её без изменений; удалите её в Ollama или выберите другую модель.`;
+      case "vi":
+        return `Ollama đã có một mô hình mà Infinitary sẽ thiết lập cho ${model}, nhưng được cấu hình khác. Infinitary đã để nguyên; hãy xóa nó trong Ollama hoặc chọn mô hình khác.`;
+      case "zh-Hans":
+        return `Ollama 中已有 Infinitary 会为 ${model} 准备的模型，但配置不同。Infinitary 没有改动它；请在 Ollama 中删除它，或选择其他模型。`;
+      case "zh-Hant":
+        return `Ollama 中已有 Infinitary 會為 ${model} 準備的模型，但設定不同。Infinitary 沒有更動它；請在 Ollama 中刪除它，或選擇其他模型。`;
+      case "en-XA":
+        return `[Öļļáɱá áļŕéáðý ĥáš á ɱöðéļ ţĥáţ Îñƒîñîţáŕý ŵöûļð šéţ ûþ ƒöŕ ${model}, çöñƒîĝûŕéð ðîƒƒéŕéñţļý. Îñƒîñîţáŕý ļéƒţ îţ ûñçĥáñĝéð; ŕéɱöṽé îţ îñ Öļļáɱá öŕ çĥööšé áñöţĥéŕ ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ollama already has a model that Infinitary would set up for ‬${model}‮, configured differently. Infinitary left it unchanged; remove it in Ollama or choose another model.‬`;
+    }
+    return `Ollama already has a model that Infinitary would set up for ${model}, configured differently. Infinitary left it unchanged; remove it in Ollama or choose another model.`;
+  }
+  function accountsCustomApiOllamaInfo(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يعرض Ollama معلومات كافية عن ${model} ليتمكن Infinitary من إعداده. اسحب النموذج مرة أخرى أو اختر نموذجًا آخر.`;
+      case "de":
+        return `Ollama meldet nicht genug über ${model}, damit Infinitary es einrichten kann. Lade das Modell erneut oder wähle ein anderes.`;
+      case "es":
+        return `Ollama no informa lo suficiente sobre ${model} para que Infinitary lo configure. Vuelve a descargar el modelo o elige otro.`;
+      case "fr":
+        return `Ollama ne fournit pas assez d'informations sur ${model} pour qu'Infinitary le configure. Téléchargez à nouveau le modèle ou choisissez-en un autre.`;
+      case "ja":
+        return `Ollama が ${model} について、Infinitary が設定するのに十分な情報を返していません。モデルをもう一度取得するか、別のモデルを選んでください。`;
+      case "ko":
+        return `Ollama가 ${model}에 대해 Infinitary가 설정할 만큼의 정보를 알려주지 않아요. 모델을 다시 받거나 다른 모델을 고르세요.`;
+      case "pl":
+        return `Ollama nie podaje o ${model} dość informacji, aby Infinitary mogło go skonfigurować. Pobierz model ponownie albo wybierz inny.`;
+      case "pt-BR":
+        return `O Ollama não informa o suficiente sobre ${model} para o Infinitary configurá-lo. Baixe o modelo de novo ou escolha outro.`;
+      case "ru":
+        return `Ollama сообщает о модели ${model} недостаточно сведений, чтобы Infinitary мог её настроить. Загрузите модель заново или выберите другую.`;
+      case "vi":
+        return `Ollama không báo đủ thông tin về ${model} để Infinitary thiết lập. Hãy tải lại mô hình hoặc chọn mô hình khác.`;
+      case "zh-Hans":
+        return `Ollama 没有提供足够的 ${model} 信息，Infinitary 无法对其进行设置。请重新拉取该模型或选择其他模型。`;
+      case "zh-Hant":
+        return `Ollama 沒有提供足夠的 ${model} 資訊，Infinitary 無法對其進行設定。請重新拉取該模型或選擇其他模型。`;
+      case "en-XA":
+        return `[Öļļáɱá ðöéš ñöţ ŕéþöŕţ éñöûĝĥ áƀöûţ ${model} ƒöŕ Îñƒîñîţáŕý ţö šéţ îţ ûþ. Þûļļ ţĥé ɱöðéļ áĝáîñ öŕ çĥööšé áñöţĥéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ollama does not report enough about ‬${model}‮ for Infinitary to set it up. Pull the model again or choose another.‬`;
+    }
+    return `Ollama does not report enough about ${model} for Infinitary to set it up. Pull the model again or choose another.`;
+  }
+  function accountsCustomApiOllamaMemory(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يتسع ${model} في ذاكرة الرسوميات في Ollama مع نافذة من 65,536 رمزًا. أغلق نماذج أخرى أو اختر نموذجًا أصغر ثم احفظ مرة أخرى.`;
+      case "de":
+        return `${model} passt mit einem Fenster von 65.536 Tokens nicht in den Grafikspeicher von Ollama. Schließe andere Modelle oder wähle ein kleineres, dann speichere erneut.`;
+      case "es":
+        return `${model} no cabe en la memoria gráfica de Ollama con una ventana de 65 536 tokens. Cierra otros modelos o elige uno más pequeño y vuelve a guardar.`;
+      case "fr":
+        return `${model} ne tient pas dans la mémoire graphique d’Ollama avec une fenêtre de 65 536 jetons. Fermez d’autres modèles ou choisissez-en un plus petit, puis enregistrez à nouveau.`;
+      case "ja":
+        return `${model} は 65,536 トークンのウィンドウでは Ollama のグラフィックスメモリに収まりません。ほかのモデルを閉じるか、より小さいモデルを選んでから、もう一度保存してください。`;
+      case "ko":
+        return `${model}은(는) 65,536토큰 창으로는 Ollama의 그래픽 메모리에 들어가지 않아요. 다른 모델을 닫거나 더 작은 모델을 고른 다음 다시 저장하세요.`;
+      case "pl":
+        return `${model} nie mieści się w pamięci graficznej Ollama przy oknie 65 536 tokenów. Zamknij inne modele albo wybierz mniejszy, a potem zapisz ponownie.`;
+      case "pt-BR":
+        return `${model} não cabe na memória gráfica do Ollama com uma janela de 65.536 tokens. Feche outros modelos ou escolha um menor e salve de novo.`;
+      case "ru":
+        return `Модель ${model} не помещается в видеопамять Ollama с окном в 65 536 токенов. Закройте другие модели или выберите поменьше и сохраните снова.`;
+      case "vi":
+        return `${model} không vừa bộ nhớ đồ họa của Ollama với cửa sổ 65.536 token. Hãy đóng các mô hình khác hoặc chọn mô hình nhỏ hơn rồi lưu lại.`;
+      case "zh-Hans":
+        return `${model} 在 65,536 个词元的窗口下放不进 Ollama 的显存。请关闭其他模型或选择更小的模型，然后再次保存。`;
+      case "zh-Hant":
+        return `${model} 在 65,536 個詞元的視窗下放不進 Ollama 的顯示記憶體。請關閉其他模型或選擇較小的模型，然後再儲存一次。`;
+      case "en-XA":
+        return `[${model} ðöéšñ'ţ ƒîţ îñ Öļļáɱá'š ĝŕáþĥîçš ɱéɱöŕý ŵîţĥ á 65,536-ţöķéñ ŵîñðöŵ. Çļöšé öţĥéŕ ɱöðéļš öŕ çĥööšé á šɱáļļéŕ öñé, ţĥéñ šáṽé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ doesn't fit in Ollama's graphics memory with a 65,536-token window. Close other models or choose a smaller one, then save again.‬`;
+    }
+    return `${model} doesn't fit in Ollama's graphics memory with a 65,536-token window. Close other models or choose a smaller one, then save again.`;
+  }
+  function accountsCustomApiOllamaOld() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إصدار Ollama هذا أقدم من 0.34.2. يحتاج Infinitary إلى 0.34.2 أو أحدث حتى تفشل المطالبة الطويلة جدًا بدل أن تُقطع. حدّث Ollama ثم احفظ مرة أخرى.`;
+      case "de":
+        return `Dieses Ollama ist älter als 0.34.2. Infinitary braucht diese Version, damit ein zu langer Prompt scheitert, statt gekürzt zu werden. Aktualisiere Ollama und speichere dann erneut.`;
+      case "es":
+        return `Esta versión de Ollama es anterior a la 0.34.2, que Infinitary necesita para que un prompt demasiado largo falle en lugar de recortarse. Actualiza Ollama y vuelve a guardar.`;
+      case "fr":
+        return `Cette version d’Ollama est antérieure à 0.34.2, dont Infinitary a besoin pour qu’une requête trop longue échoue au lieu d’être tronquée. Mettez Ollama à jour, puis enregistrez à nouveau.`;
+      case "ja":
+        return `この Ollama は 0.34.2 より古いバージョンです。長すぎるプロンプトを切り詰めずにエラーにするため、Infinitary は 0.34.2 以降を必要とします。Ollama を更新してから、もう一度保存してください。`;
+      case "ko":
+        return `이 Ollama는 0.34.2보다 오래된 버전이에요. 너무 긴 프롬프트가 잘리지 않고 실패하도록 Infinitary에 0.34.2 이상이 필요해요. Ollama를 업데이트한 다음 다시 저장하세요.`;
+      case "pl":
+        return `Ta wersja Ollama jest starsza niż 0.34.2, której Infinitary potrzebuje, aby zbyt długi prompt kończył się błędem, a nie był ucinany. Zaktualizuj Ollama, a potem zapisz ponownie.`;
+      case "pt-BR":
+        return `Este Ollama é anterior à versão 0.34.2, que o Infinitary exige para que um prompt longo demais falhe em vez de ser cortado. Atualize o Ollama e salve de novo.`;
+      case "ru":
+        return `Эта версия Ollama старше 0.34.2, а Infinitary нужна именно она, чтобы слишком длинный запрос завершался ошибкой, а не обрезался. Обновите Ollama и сохраните снова.`;
+      case "vi":
+        return `Phiên bản Ollama này cũ hơn 0.34.2. Infinitary cần bản 0.34.2 trở lên để lời nhắc quá dài báo lỗi thay vì bị cắt. Hãy cập nhật Ollama rồi lưu lại.`;
+      case "zh-Hans":
+        return `此 Ollama 版本低于 0.34.2。Infinitary 需要 0.34.2 或更高版本，这样过长的提示会报错而不是被截断。请更新 Ollama，然后再次保存。`;
+      case "zh-Hant":
+        return `這個 Ollama 版本低於 0.34.2。Infinitary 需要 0.34.2 或更新版本，這樣過長的提示會失敗而不是被截斷。請更新 Ollama，然後再儲存一次。`;
+      case "en-XA":
+        return `[Ţĥîš Öļļáɱá îš öļðéŕ ţĥáñ 0.34.2, ŵĥîçĥ Îñƒîñîţáŕý ñééðš šö á þŕöɱþţ ţĥáţ îš ţöö ļöñĝ ƒáîļš îñšţéáð öƒ ƀéîñĝ çûţ. Ûþðáţé Öļļáɱá, ţĥéñ šáṽé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This Ollama is older than 0.34.2, which Infinitary needs so a prompt that is too long fails instead of being cut. Update Ollama, then save again.‬`;
+    }
+    return `This Ollama is older than 0.34.2, which Infinitary needs so a prompt that is too long fails instead of being cut. Update Ollama, then save again.`;
+  }
+  function accountsCustomApiOllamaWindow(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يتسع ${model} لنافذة من 65,536 رمزًا، وهي ما يحتاجه Infinitary مع Ollama. اختر نموذجًا بنافذة سياق أكبر.`;
+      case "de":
+        return `${model} fasst kein Fenster von 65.536 Tokens, das Infinitary mit Ollama braucht. Wähle ein Modell mit größerem Kontextfenster.`;
+      case "es":
+        return `${model} no admite una ventana de 65 536 tokens, que Infinitary necesita con Ollama. Elige un modelo con una ventana de contexto mayor.`;
+      case "fr":
+        return `${model} ne peut pas contenir une fenêtre de 65 536 jetons, dont Infinitary a besoin avec Ollama. Choisissez un modèle avec une fenêtre de contexte plus grande.`;
+      case "ja":
+        return `${model} は、Infinitary が Ollama で必要とする 65,536 トークンのウィンドウに対応していません。コンテキストウィンドウがより大きいモデルを選んでください。`;
+      case "ko":
+        return `${model}은(는) Infinitary가 Ollama에서 필요로 하는 65,536토큰 창을 담을 수 없어요. 컨텍스트 창이 더 큰 모델을 고르세요.`;
+      case "pl":
+        return `${model} nie mieści okna 65 536 tokenów, którego Infinitary potrzebuje w Ollama. Wybierz model z większym oknem kontekstu.`;
+      case "pt-BR":
+        return `${model} não comporta uma janela de 65.536 tokens, de que o Infinitary precisa no Ollama. Escolha um modelo com janela de contexto maior.`;
+      case "ru":
+        return `Модель ${model} не вмещает окно в 65 536 токенов, которое нужно Infinitary с Ollama. Выберите модель с большим контекстным окном.`;
+      case "vi":
+        return `${model} không chứa được cửa sổ 65.536 token mà Infinitary cần trên Ollama. Hãy chọn mô hình có cửa sổ ngữ cảnh lớn hơn.`;
+      case "zh-Hans":
+        return `${model} 无法容纳 65,536 个词元的窗口，而这是 Infinitary 在 Ollama 上所需的。请选择上下文窗口更大的模型。`;
+      case "zh-Hant":
+        return `${model} 無法容納 65,536 個詞元的視窗，而這是 Infinitary 在 Ollama 上所需的。請選擇上下文視窗更大的模型。`;
+      case "en-XA":
+        return `[${model} çáñ'ţ ĥöļð á 65,536-ţöķéñ ŵîñðöŵ, ŵĥîçĥ Îñƒîñîţáŕý ñééðš öñ Öļļáɱá. Çĥööšé á ɱöðéļ ŵîţĥ á ļáŕĝéŕ çöñţéẋţ ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ can't hold a 65,536-token window, which Infinitary needs on Ollama. Choose a model with a larger context window.‬`;
+    }
+    return `${model} can't hold a 65,536-token window, which Infinitary needs on Ollama. Choose a model with a larger context window.`;
+  }
   function accountsCustomApiOperationAddress() {
     switch (currentLanguage()) {
       case "ar":
@@ -281897,6 +282066,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsCustomApiNotSavedRow,
     accountsCustomApiNothingAnswered,
     accountsCustomApiNothingAnsweredV1,
+    accountsCustomApiOllamaConflict,
+    accountsCustomApiOllamaInfo,
+    accountsCustomApiOllamaMemory,
+    accountsCustomApiOllamaOld,
+    accountsCustomApiOllamaWindow,
     accountsCustomApiOperationAddress,
     accountsCustomApiOutput,
     accountsCustomApiOutputFor,
@@ -289679,6 +289853,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsCustomApiNotSavedRow": [],
     "accountsCustomApiNothingAnswered": ["operation", "where"],
     "accountsCustomApiNothingAnsweredV1": ["operation", "where"],
+    "accountsCustomApiOllamaConflict": ["model"],
+    "accountsCustomApiOllamaInfo": ["model"],
+    "accountsCustomApiOllamaMemory": ["model"],
+    "accountsCustomApiOllamaOld": [],
+    "accountsCustomApiOllamaWindow": ["model"],
     "accountsCustomApiOperationAddress": [],
     "accountsCustomApiOutput": [],
     "accountsCustomApiOutputFor": ["name"],
@@ -311566,6 +311745,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "limits",
     "context-limit"
   ]);
+  const customOllamaIssueSchema = _enum(["old", "info", "window", "memory", "conflict"]);
   const customProtocolSchema = _enum([
     "openai-completions",
     "openai-responses",
@@ -311831,6 +312011,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     allowStorageDefault: boolean(),
     /** The person made an exception for this address's DNS answers. */
     addressException: boolean().optional(),
+    /**
+     * The server answers as Ollama: a draft's model lines take their sizes from
+     * the prepared model, so Save needs none typed.
+     */
+    ollama: literal(true).optional(),
     compaction: customCompactionSchema.optional(),
     /**
      * A connection approved from the connection file: its key there, and
@@ -311881,7 +312066,9 @@ ${FRAME_KEYBOARD_SCRIPT}
          */
         settingsRefused: literal(true).optional(),
         /** The check ran out of time at this reasoning level, after the ones before it passed. */
-        timedOutAt: customCheckTimeoutSchema.optional()
+        timedOutAt: customCheckTimeoutSchema.optional(),
+        /** The server answers as Ollama and refused this model on its native path. */
+        ollama: customOllamaIssueSchema.optional()
       })
     )
   });
@@ -311895,7 +312082,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** A base address to offer instead, when the one entered ends in an operation. */
     suggestion: string().optional(),
     /** `address`: the address, key or form was refused; `list`: the server's model list failed. */
-    stage: _enum(["address", "list"])
+    stage: _enum(["address", "list"]),
+    /** The server answers as Ollama and this refusal is its own (an Ollama too old for the native path). */
+    ollama: customOllamaIssueSchema.optional()
   });
   object({
     view: customApiViewSchema.optional(),

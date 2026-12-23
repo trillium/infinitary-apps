@@ -53,6 +53,7 @@ import { CrewUpdates } from "./crewUpdates";
 import { CrewWatch } from "./crewWatch";
 import { mergeCardBehindWake } from "./deliveryWakes";
 import { ForgeSignInWaits } from "./forgeSignInWaits";
+import { namedGitHubCallers } from "./githubCallers";
 import { HoldRules } from "./holdRules";
 import { premiumRetryPossible } from "./holds";
 import { HostOps } from "./hostOps";
@@ -221,6 +222,7 @@ export class CrewSupervisor {
   private ruleNotes: RuleNotes | undefined;
 
   constructor(private readonly options: CrewSupervisorOptions) {
+    namedGitHubCallers(options);
     this.mergeDirections = options.mergeDecision
       ? new MergeDirections(options, {
           ...options.mergeDecision,

@@ -79,6 +79,9 @@ Other OpenAI-compatible endpoints retain the existing transport.
 
 No renderer protocol, prompt contract, account binding, crew routing or packaged-build gate changes for this path.
 
+`ollamaProfile.ts` and `ollamaStream.ts` are also the native path of a Custom API connection whose server answers as Ollama, which is not dev-only: `customApiOllama.ts` hands them a `fetch` over the connection's guarded transport and approved destination, so the alias, the 95% residency check, the 0.34.2 floor, the refusal of a conflicting alias and `truncate: false` with `shift: false` on every request are the same here (`docs/custom-api.md`, "Ollama's native path").
+Each refusal carries a typed `issue` (`OllamaSetupError`) for a surface that words it itself; the first mate's seat shows the message.
+
 ## Reading the result
 
 Observe (Settings → Observe, development, alpha and fork builds) lists the first mate's session with `local/<model>` as its model, and the transcript is the same rolling session JSONL every first mate turn writes.

@@ -24459,6 +24459,7 @@ ${events}` : prompt;
     "limits",
     "context-limit"
   ]);
+  const customOllamaIssueSchema = _enum(["old", "info", "window", "memory", "conflict"]);
   const customProtocolSchema = _enum([
     "openai-completions",
     "openai-responses",
@@ -24724,6 +24725,11 @@ ${events}` : prompt;
     allowStorageDefault: boolean(),
     /** The person made an exception for this address's DNS answers. */
     addressException: boolean().optional(),
+    /**
+     * The server answers as Ollama: a draft's model lines take their sizes from
+     * the prepared model, so Save needs none typed.
+     */
+    ollama: literal(true).optional(),
     compaction: customCompactionSchema.optional(),
     /**
      * A connection approved from the connection file: its key there, and
@@ -24774,7 +24780,9 @@ ${events}` : prompt;
          */
         settingsRefused: literal(true).optional(),
         /** The check ran out of time at this reasoning level, after the ones before it passed. */
-        timedOutAt: customCheckTimeoutSchema.optional()
+        timedOutAt: customCheckTimeoutSchema.optional(),
+        /** The server answers as Ollama and refused this model on its native path. */
+        ollama: customOllamaIssueSchema.optional()
       })
     )
   });
@@ -24788,7 +24796,9 @@ ${events}` : prompt;
     /** A base address to offer instead, when the one entered ends in an operation. */
     suggestion: string().optional(),
     /** `address`: the address, key or form was refused; `list`: the server's model list failed. */
-    stage: _enum(["address", "list"])
+    stage: _enum(["address", "list"]),
+    /** The server answers as Ollama and this refusal is its own (an Ollama too old for the native path). */
+    ollama: customOllamaIssueSchema.optional()
   });
   object({
     view: customApiViewSchema.optional(),

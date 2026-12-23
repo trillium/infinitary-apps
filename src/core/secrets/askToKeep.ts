@@ -297,6 +297,11 @@ export class SecretAsks {
     for (const ask of this.asks.all()) void this.reaskAfterReplace(ask);
   }
 
+  /** The app is closing: no drop folder is watched any more (`SecretDrops.stop`). */
+  stop(): void {
+    this.drops?.stop();
+  }
+
   private askCardId(ask: WaitingSecretAsk): string {
     return secretAskCardId(ask.task, ask.id);
   }

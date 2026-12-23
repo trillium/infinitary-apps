@@ -22,8 +22,8 @@ import {
   customApiHostname,
   normalizeCustomApiBase,
 } from "./customApiPolicy";
-
 import { CustomApiTokenError, type CustomTokenCommand, customApiToken } from "./customApiToken";
+import { ollamaPromptTooLong } from "./ollamaStream";
 
 const MAX_BYTES = 1024 * 1024;
 /**
@@ -81,13 +81,55 @@ export const CUSTOM_API_TURN_LIMITS: CustomApiReplyLimits = {
 };
 
 /**
+ * The `ollama/*` operations are Ollama's native API, `{base without /v1}/api/*`.
+ * They reach only the connection's own approved destination: the caller names
+ * an operation, never a URL, and each goes through the same checked DNS answers,
+ * credential and bounds as the others (`customApiOllama.ts`).
+ */
+export type OllamaOperation =
+  | "ollama/version"
+  | "ollama/tags"
+  | "ollama/ps"
+  | "ollama/show"
+  | "ollama/create"
+  | "ollama/delete"
+  | "ollama/load"
+  | "ollama/chat";
+/**
  * `model/info` is LiteLLM's model info, read only for the sizes its model list
  * leaves out (`listCustomApiModels`); like the list, it is a bounded GET.
  * `props` is llama.cpp's server properties, which sit beside
  * `/v1` rather than under it; it is read the same way, for the window it serves.
  */
-type Operation = "models" | "model/info" | "props" | "chat/completions" | "responses" | "messages";
+export type Operation =
+  | "models"
+  | "model/info"
+  | "props"
+  | "chat/completions"
+  | "responses"
+  | "messages"
+  | OllamaOperation;
 const LISTINGS: readonly Operation[] = ["models", "model/info", "props"];
+/** Bodyless reads. */
+const READS: readonly Operation[] = [...LISTINGS, "ollama/version", "ollama/tags", "ollama/ps"];
+const OPERATIONS: readonly Operation[] = [
+  ...READS,
+  "chat/completions",
+  "responses",
+  "messages",
+  "ollama/show",
+  "ollama/create",
+  "ollama/delete",
+  "ollama/load",
+  "ollama/chat",
+];
+const NATIVE_ACCEPT = ["application/json", "application/x-ndjson"].join(", ");
+/**
+ * Preparing a model on Ollama (creating its alias, loading it into memory)
+ * takes longer than a connection check's request; only `ollama/chat` is bounded as a generation
+ * and the version probe as a listing.
+ */
+const NATIVE_PREPARE_LIMITS: CustomApiReplyLimits = { totalMs: 120_000, replyBytes: MAX_BYTES };
 /** Anthropic's documented API version; the Messages request carries it, never the connection. */
 const ANTHROPIC_VERSION = "2023-06-01";
 export type CustomApiHeader = Readonly<{ name: string; value: string; secret: boolean }>;
@@ -228,15 +270,13 @@ export function createCustomApiTransport(
     requestKey = key,
   ): Promise<Response> {
     if (closed) throw new CustomApiError("closed");
-    if (
-      !["models", "model/info", "props", "chat/completions", "responses", "messages"].includes(
-        operation,
-      )
-    ) {
+    if (!OPERATIONS.includes(operation)) {
       throw new CustomApiError("address");
     }
-    const listing = LISTINGS.includes(operation);
-    if (listing !== (body === undefined)) throw new CustomApiError("malformed");
+    const native = operation.startsWith("ollama/");
+    // A read, and Ollama's setup calls, answer with a status only: their bodies are never read for a reason.
+    const listing = LISTINGS.includes(operation) || (native && operation !== "ollama/chat");
+    if (READS.includes(operation) !== (body === undefined)) throw new CustomApiError("malformed");
     if (
       body !== undefined &&
       Buffer.byteLength(body) > customApiRequestBytes(context, pictureBytes)
@@ -246,7 +286,15 @@ export function createCustomApiTransport(
       throw new CustomApiError("context-limit");
     }
     if (signal?.aborted) throw new CustomApiError("cancelled");
-    const limits = listing ? LIST_LIMITS : generation;
+    const limits = native
+      ? operation === "ollama/chat"
+        ? generation
+        : operation === "ollama/version"
+          ? LIST_LIMITS
+          : NATIVE_PREPARE_LIMITS
+      : listing
+        ? LIST_LIMITS
+        : generation;
     const releaseToken = requestKey === undefined ? undefined : token?.retain(requestKey);
 
     // Bounds start before DNS; cancellation/close also cuts off pending lookup.
@@ -293,15 +341,24 @@ export function createCustomApiTransport(
         else assertCustomApiAddresses(addresses, destination.mode);
         const address = addresses[0];
         if (!address) throw new CustomApiError("destination");
-        const url =
-          operation === "props"
+        const url = native
+          ? new URL(
+              `${destination.baseUrl.replace(/\/v1\/?$/, "")}/api/${
+                operation === "ollama/load" ? "chat" : operation.slice("ollama/".length)
+              }`,
+            )
+          : operation === "props"
             ? new URL(`${destination.baseUrl.replace(/\/v1$/, "")}/props`)
             : new URL(`${destination.baseUrl}/${operation}`);
         const send = url.protocol === "https:" ? httpsRequest : httpRequest;
         req = send(
           url,
           {
-            method: listing ? "GET" : "POST",
+            method: READS.includes(operation)
+              ? "GET"
+              : operation === "ollama/delete"
+                ? "DELETE"
+                : "POST",
             agent: false,
             // One checked address keeps an explicit family, which disables Node's
             // multi-address connect. Several go to that connect, which tries the
@@ -325,7 +382,7 @@ export function createCustomApiTransport(
               ...(opencodeSession && session && !listing
                 ? { [OPENCODE_SESSION_HEADER]: session }
                 : {}),
-              Accept: listing ? "application/json" : "text/event-stream",
+              Accept: native ? NATIVE_ACCEPT : listing ? "application/json" : "text/event-stream",
               ...(options.anthropic
                 ? {
                     "anthropic-version": ANTHROPIC_VERSION,
@@ -356,7 +413,14 @@ export function createCustomApiTransport(
               // an overflow, which Pi compacts on, from any other server error,
               // and to keep a short excerpt of a refusal's reason.
               if (category === "server" && !listing) {
-                classifyServerError(reply, status, fail, heard, (text) => !echoes(text));
+                classifyServerError(
+                  reply,
+                  status,
+                  fail,
+                  heard,
+                  (text) => !echoes(text),
+                  operation === "ollama/chat",
+                );
                 return;
               }
               fail(
@@ -380,7 +444,10 @@ export function createCustomApiTransport(
               return;
             }
             const type = reply.headers["content-type"]?.split(";", 1)[0]?.trim().toLowerCase();
-            if (type !== (listing ? "application/json" : "text/event-stream")) {
+            const expected = native
+              ? type === "application/json" || type === "application/x-ndjson"
+              : type === (listing ? "application/json" : "text/event-stream");
+            if (!expected) {
               fail(new CustomApiError("malformed"));
               reply.destroy();
               return;
@@ -428,7 +495,7 @@ export function createCustomApiTransport(
               },
             });
             settled = true;
-            accept(new Response(responseBody, { status, headers: { "Content-Type": type } }));
+            accept(new Response(responseBody, { status, headers: { "Content-Type": type ?? "" } }));
           },
         );
         req.on("error", (error: NodeJS.ErrnoException) => {
@@ -453,9 +520,9 @@ export function createCustomApiTransport(
     session?: string,
   ): Promise<Response> {
     if (!token) return requestOnce(operation, body, signal, context, pictureBytes, session);
-    // Model info and props are optional: their refusal neither renews the token nor marks
-    // the token command broken, since the model list just took the same token.
-    if (operation === "model/info" || operation === "props")
+    // Model info, props and the Ollama version probe are optional: their refusal neither renews the
+    // token nor marks the token command broken, since the model list just took the same token.
+    if (operation === "model/info" || operation === "props" || operation === "ollama/version")
       return requestOnce(
         operation,
         body,
@@ -571,6 +638,7 @@ function classifyServerError(
   fail: (error: CustomApiError) => void,
   heard: () => void,
   safe: (text: string) => boolean,
+  ollamaChat = false,
 ): void {
   const chunks: Buffer[] = [];
   let bytes = 0;
@@ -580,10 +648,12 @@ function classifyServerError(
     settled = true;
     const text = Buffer.concat(chunks).toString("utf8");
     chunks.length = 0;
-    const overflow = isContextOverflow({
-      stopReason: "error",
-      errorMessage: text,
-    } as AssistantMessage);
+    const overflow =
+      isContextOverflow({
+        stopReason: "error",
+        errorMessage: text,
+      } as AssistantMessage) ||
+      (ollamaChat && ollamaPromptTooLong(text));
     if (overflow) fail(new CustomApiError("context-limit", status));
     // Only a 4xx is a refusal whose reason may be shown; a 5xx keeps no text.
     else if (status < 400 || status >= 500) fail(new CustomApiError("server", status));

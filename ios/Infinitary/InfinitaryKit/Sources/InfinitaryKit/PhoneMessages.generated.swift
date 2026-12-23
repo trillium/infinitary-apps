@@ -288,6 +288,11 @@ public enum PhoneMessages {
     public static func `accountsCustomApiNotSavedRow`() -> String { PhoneWords.format("accountsCustomApiNotSavedRow", []) }
     public static func `accountsCustomApiNothingAnswered`(`operation`: String, `where`: String) -> String { PhoneWords.format("accountsCustomApiNothingAnswered", [`operation`, `where`]) }
     public static func `accountsCustomApiNothingAnsweredV1`(`operation`: String, `where`: String) -> String { PhoneWords.format("accountsCustomApiNothingAnsweredV1", [`operation`, `where`]) }
+    public static func `accountsCustomApiOllamaConflict`(`model`: String) -> String { PhoneWords.format("accountsCustomApiOllamaConflict", [`model`]) }
+    public static func `accountsCustomApiOllamaInfo`(`model`: String) -> String { PhoneWords.format("accountsCustomApiOllamaInfo", [`model`]) }
+    public static func `accountsCustomApiOllamaMemory`(`model`: String) -> String { PhoneWords.format("accountsCustomApiOllamaMemory", [`model`]) }
+    public static func `accountsCustomApiOllamaOld`() -> String { PhoneWords.format("accountsCustomApiOllamaOld", []) }
+    public static func `accountsCustomApiOllamaWindow`(`model`: String) -> String { PhoneWords.format("accountsCustomApiOllamaWindow", [`model`]) }
     public static func `accountsCustomApiOperationAddress`() -> String { PhoneWords.format("accountsCustomApiOperationAddress", []) }
     public static func `accountsCustomApiOutput`() -> String { PhoneWords.format("accountsCustomApiOutput", []) }
     public static func `accountsCustomApiOutputFor`(`name`: String) -> String { PhoneWords.format("accountsCustomApiOutputFor", [`name`]) }
@@ -9510,6 +9515,11 @@ extension PhoneWords {
         "accountsCustomApiNotSavedRow": [],
         "accountsCustomApiNothingAnswered": ["operation", "where"],
         "accountsCustomApiNothingAnsweredV1": ["operation", "where"],
+        "accountsCustomApiOllamaConflict": ["model"],
+        "accountsCustomApiOllamaInfo": ["model"],
+        "accountsCustomApiOllamaMemory": ["model"],
+        "accountsCustomApiOllamaOld": [],
+        "accountsCustomApiOllamaWindow": ["model"],
         "accountsCustomApiOperationAddress": [],
         "accountsCustomApiOutput": [],
         "accountsCustomApiOutputFor": ["name"],

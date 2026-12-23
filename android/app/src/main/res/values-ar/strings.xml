@@ -307,6 +307,11 @@
     <string name="accountsCustomApiNotSavedRow">لم يُحفظ. أصلح الصف المعلَّم واضغط «حفظ» مرة أخرى.</string>
     <string name="accountsCustomApiNothingAnswered">لم يُجب شيء عند %2$s/%1$s.</string>
     <string name="accountsCustomApiNothingAnsweredV1">لم يُجب شيء عند %2$s/%1$s. تنتهي عناوين كثير من الخوادم بـ /v1.</string>
+    <string name="accountsCustomApiOllamaConflict">لدى Ollama بالفعل نموذج كان Infinitary سيُعدّه لـ %1$s، لكنه مضبوط بشكل مختلف. تركه Infinitary دون تغيير؛ احذفه في Ollama أو اختر نموذجًا آخر.</string>
+    <string name="accountsCustomApiOllamaInfo">لا يعرض Ollama معلومات كافية عن %1$s ليتمكن Infinitary من إعداده. اسحب النموذج مرة أخرى أو اختر نموذجًا آخر.</string>
+    <string name="accountsCustomApiOllamaMemory">لا يتسع %1$s في ذاكرة الرسوميات في Ollama مع نافذة من 65,536 رمزًا. أغلق نماذج أخرى أو اختر نموذجًا أصغر ثم احفظ مرة أخرى.</string>
+    <string name="accountsCustomApiOllamaOld">إصدار Ollama هذا أقدم من 0.34.2. يحتاج Infinitary إلى 0.34.2 أو أحدث حتى تفشل المطالبة الطويلة جدًا بدل أن تُقطع. حدّث Ollama ثم احفظ مرة أخرى.</string>
+    <string name="accountsCustomApiOllamaWindow">لا يتسع %1$s لنافذة من 65,536 رمزًا، وهي ما يحتاجه Infinitary مع Ollama. اختر نموذجًا بنافذة سياق أكبر.</string>
     <string name="accountsCustomApiOperationAddress">هذا عنوان وظيفة واحدة. استخدم العنوان الأساسي للخادم.</string>
     <string name="accountsCustomApiOutput">المخرجات</string>
     <string name="accountsCustomApiOutputFor">رموز المخرجات لـ %1$s</string>

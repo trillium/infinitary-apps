@@ -29114,6 +29114,10 @@
                           "addressException": {
                             "type": "boolean"
                           },
+                          "ollama": {
+                            "type": "boolean",
+                            "const": true
+                          },
                           "compaction": {
                             "type": "object",
                             "properties": {
@@ -29525,6 +29529,16 @@
                                     "level",
                                     "reached",
                                     "levels"
+                                  ]
+                                },
+                                "ollama": {
+                                  "type": "string",
+                                  "enum": [
+                                    "old",
+                                    "info",
+                                    "window",
+                                    "memory",
+                                    "conflict"
                                   ]
                                 }
                               },
@@ -31656,6 +31670,10 @@
               "addressException": {
                 "type": "boolean"
               },
+              "ollama": {
+                "type": "boolean",
+                "const": true
+              },
               "compaction": {
                 "type": "object",
                 "properties": {
@@ -32068,6 +32086,16 @@
                         "reached",
                         "levels"
                       ]
+                    },
+                    "ollama": {
+                      "type": "string",
+                      "enum": [
+                        "old",
+                        "info",
+                        "window",
+                        "memory",
+                        "conflict"
+                      ]
                     }
                   },
                   "required": [
@@ -32178,6 +32206,16 @@
                 "enum": [
                   "address",
                   "list"
+                ]
+              },
+              "ollama": {
+                "type": "string",
+                "enum": [
+                  "old",
+                  "info",
+                  "window",
+                  "memory",
+                  "conflict"
                 ]
               }
             },
@@ -32338,6 +32376,10 @@
           },
           "addressException": {
             "type": "boolean"
+          },
+          "ollama": {
+            "type": "boolean",
+            "const": true
           },
           "compaction": {
             "type": "object",
@@ -32750,6 +32792,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -33028,6 +33080,10 @@
           "addressException": {
             "type": "boolean"
           },
+          "ollama": {
+            "type": "boolean",
+            "const": true
+          },
           "compaction": {
             "type": "object",
             "properties": {
@@ -33439,6 +33495,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -33612,6 +33678,10 @@
           "addressException": {
             "type": "boolean"
           },
+          "ollama": {
+            "type": "boolean",
+            "const": true
+          },
           "compaction": {
             "type": "object",
             "properties": {
@@ -34023,6 +34093,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -52908,6 +52988,10 @@
               "addressException": {
                 "type": "boolean"
               },
+              "ollama": {
+                "type": "boolean",
+                "const": true
+              },
               "compaction": {
                 "type": "object",
                 "properties": {
@@ -53320,6 +53404,16 @@
                         "reached",
                         "levels"
                       ]
+                    },
+                    "ollama": {
+                      "type": "string",
+                      "enum": [
+                        "old",
+                        "info",
+                        "window",
+                        "memory",
+                        "conflict"
+                      ]
                     }
                   },
                   "required": [
@@ -53430,6 +53524,16 @@
                 "enum": [
                   "address",
                   "list"
+                ]
+              },
+              "ollama": {
+                "type": "string",
+                "enum": [
+                  "old",
+                  "info",
+                  "window",
+                  "memory",
+                  "conflict"
                 ]
               }
             },
@@ -54011,6 +54115,10 @@
           "addressException": {
             "type": "boolean"
           },
+          "ollama": {
+            "type": "boolean",
+            "const": true
+          },
           "compaction": {
             "type": "object",
             "properties": {
@@ -54422,6 +54530,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -54596,6 +54714,10 @@
           "addressException": {
             "type": "boolean"
           },
+          "ollama": {
+            "type": "boolean",
+            "const": true
+          },
           "compaction": {
             "type": "object",
             "properties": {
@@ -55007,6 +55129,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -55279,6 +55411,10 @@
           "addressException": {
             "type": "boolean"
           },
+          "ollama": {
+            "type": "boolean",
+            "const": true
+          },
           "compaction": {
             "type": "object",
             "properties": {
@@ -55690,6 +55826,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -55861,6 +56007,10 @@
           "addressException": {
             "type": "boolean"
           },
+          "ollama": {
+            "type": "boolean",
+            "const": true
+          },
           "compaction": {
             "type": "object",
             "properties": {
@@ -56272,6 +56422,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -57295,6 +57455,10 @@
             "addressException": {
               "type": "boolean"
             },
+            "ollama": {
+              "type": "boolean",
+              "const": true
+            },
             "compaction": {
               "type": "object",
               "properties": {
@@ -57706,6 +57870,16 @@
                       "level",
                       "reached",
                       "levels"
+                    ]
+                  },
+                  "ollama": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "info",
+                      "window",
+                      "memory",
+                      "conflict"
                     ]
                   }
                 },
@@ -187676,6 +187850,10 @@
                     "addressException": {
                       "type": "boolean"
                     },
+                    "ollama": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "compaction": {
                       "type": "object",
                       "properties": {
@@ -188087,6 +188265,16 @@
                               "level",
                               "reached",
                               "levels"
+                            ]
+                          },
+                          "ollama": {
+                            "type": "string",
+                            "enum": [
+                              "old",
+                              "info",
+                              "window",
+                              "memory",
+                              "conflict"
                             ]
                           }
                         },
@@ -210084,6 +210272,10 @@
                           "addressException": {
                             "type": "boolean"
                           },
+                          "ollama": {
+                            "type": "boolean",
+                            "const": true
+                          },
                           "compaction": {
                             "type": "object",
                             "properties": {
@@ -210495,6 +210687,16 @@
                                     "level",
                                     "reached",
                                     "levels"
+                                  ]
+                                },
+                                "ollama": {
+                                  "type": "string",
+                                  "enum": [
+                                    "old",
+                                    "info",
+                                    "window",
+                                    "memory",
+                                    "conflict"
                                   ]
                                 }
                               },
@@ -213088,6 +213290,10 @@
                           "addressException": {
                             "type": "boolean"
                           },
+                          "ollama": {
+                            "type": "boolean",
+                            "const": true
+                          },
                           "compaction": {
                             "type": "object",
                             "properties": {
@@ -213499,6 +213705,16 @@
                                     "level",
                                     "reached",
                                     "levels"
+                                  ]
+                                },
+                                "ollama": {
+                                  "type": "string",
+                                  "enum": [
+                                    "old",
+                                    "info",
+                                    "window",
+                                    "memory",
+                                    "conflict"
                                   ]
                                 }
                               },
@@ -219158,6 +219374,10 @@
                   "addressException": {
                     "type": "boolean"
                   },
+                  "ollama": {
+                    "type": "boolean",
+                    "const": true
+                  },
                   "compaction": {
                     "type": "object",
                     "properties": {
@@ -219569,6 +219789,16 @@
                             "level",
                             "reached",
                             "levels"
+                          ]
+                        },
+                        "ollama": {
+                          "type": "string",
+                          "enum": [
+                            "old",
+                            "info",
+                            "window",
+                            "memory",
+                            "conflict"
                           ]
                         }
                       },
@@ -221434,6 +221664,10 @@
                 "addressException": {
                   "type": "boolean"
                 },
+                "ollama": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "compaction": {
                   "type": "object",
                   "properties": {
@@ -221846,6 +222080,16 @@
                           "reached",
                           "levels"
                         ]
+                      },
+                      "ollama": {
+                        "type": "string",
+                        "enum": [
+                          "old",
+                          "info",
+                          "window",
+                          "memory",
+                          "conflict"
+                        ]
                       }
                     },
                     "required": [
@@ -221955,6 +222199,16 @@
                   "enum": [
                     "address",
                     "list"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -222109,6 +222363,10 @@
             },
             "addressException": {
               "type": "boolean"
+            },
+            "ollama": {
+              "type": "boolean",
+              "const": true
             },
             "compaction": {
               "type": "object",
@@ -222521,6 +222779,16 @@
                       "level",
                       "reached",
                       "levels"
+                    ]
+                  },
+                  "ollama": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "info",
+                      "window",
+                      "memory",
+                      "conflict"
                     ]
                   }
                 },
@@ -222780,6 +223048,10 @@
             "addressException": {
               "type": "boolean"
             },
+            "ollama": {
+              "type": "boolean",
+              "const": true
+            },
             "compaction": {
               "type": "object",
               "properties": {
@@ -223191,6 +223463,16 @@
                       "level",
                       "reached",
                       "levels"
+                    ]
+                  },
+                  "ollama": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "info",
+                      "window",
+                      "memory",
+                      "conflict"
                     ]
                   }
                 },
@@ -223357,6 +223639,10 @@
             "addressException": {
               "type": "boolean"
             },
+            "ollama": {
+              "type": "boolean",
+              "const": true
+            },
             "compaction": {
               "type": "object",
               "properties": {
@@ -223768,6 +224054,16 @@
                       "level",
                       "reached",
                       "levels"
+                    ]
+                  },
+                  "ollama": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "info",
+                      "window",
+                      "memory",
+                      "conflict"
                     ]
                   }
                 },

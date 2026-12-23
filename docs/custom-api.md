@@ -69,7 +69,8 @@ This is a transport lifetime, not the account Pause policy.
   Private HTTPS may append explicitly reviewed, locally supplied public CAs to this transport only ("Organization certificates" below).
   Private keys, remote downloads and client certificates are refused.
   There is no certificate bypass.
-- The only request operations are `models` and `model/info` (GET), `chat/completions`, `responses` and `messages` (POST).
+- The only request operations are `models`, `model/info` and `props` (GET), `chat/completions`, `responses` and `messages` (POST).
+  Ollama's native API adds `ollama/version`, `ollama/tags` and `ollama/ps` (GET), `ollama/show`, `ollama/create`, `ollama/load` and `ollama/chat` (POST) and `ollama/delete` (DELETE), reached only through the destination this transport already holds ("Ollama's native path" below).
   Callers cannot supply request headers or an alternate URL; the only extra headers are the connection's own, captured at construction ("Extra request headers" below).
   A no-key connection sends no Authorization header of its own, in any mode.
   A bearer key is printable ASCII, at most 8 KiB, without outer whitespace; shell/environment-looking values stay literal.
@@ -222,10 +223,10 @@ Allowance remains unknown unless the connection has an allowance reader ("An all
 Above **Name**, a new connection's form (never Edit, a connection file's approval or Use) offers one button per local server, from `CUSTOM_API_PRESETS` in `customApiPresets.ts`, the one typed table: Ollama (`http://localhost:11434/v1`), llama.cpp server (`http://localhost:9931/v1`, the server's current default) and MLX server (`http://localhost:8080/v1`, `mlx_lm.server`).
 The buttons are ordinary buttons in the tab order, and the chosen one is `aria-pressed`.
 A press sets the name, the address, Chat Completions and **Connect with → Key** with no key, then asks for the server's models exactly as **Fetch from server** does, so plain HTTP still needs its checkbox first (the press shows the same refusal until it is ticked), and Save's checks and Save as the approval to send are unchanged.
-The llama.cpp port note (older builds and Docker examples use 8080) shows under the address while that preset stands; under the buttons the form says that Ollama's and MLX's servers state no window (so the person types sizes or takes **Use these sizes**), and that lines start Free and Simple work only.
+The llama.cpp port note (older builds and Docker examples use 8080) shows under the address while that preset stands; under the buttons the form says that MLX's server states no window (so the person types sizes or takes **Use these sizes**), and that lines start Free and Simple work only; Ollama's button says nothing about sizes, since Save sets them.
 Every line added from the list while a preset stands starts with four zero prices (changed under **Name and price**) and `simpleOnly`, which the person switches off on the saved model's line, as for any model.
 A preset's models are placed at Simple on that first checked Save (the board's "spare" rule: a model that carries the fact before it is first served is placed at Simple), so the crew uses them there; crew use stays the Models board's to change.
-Ollama's window sizes come from the Ollama window part of the plan, not from this form.
+Ollama's window sizes come from Ollama's native path (Save prepares the window and sets them), not from this form.
 There is no OpenCode Zen preset: OpenCode refuses its free models to every program but its own.
 
 The fact is not part of the connection.
@@ -607,3 +608,37 @@ No production policy is loosened or test seam exposed by the UI.
 
 A LiteLLM proxy in front of Vertex AI writes the model's signed thinking into each tool call id, as `<name>__thought__<base64>` whose signature grows with the conversation (about 700 characters in a check, over 6,600 in a long crewmate session).
 The check and the session accept such an id and send it back unchanged.
+
+## Ollama's native path
+
+Ollama's `/v1` route ignores the window and truncation controls, and Ollama's default window is 4K below 24 GiB of graphics memory.
+A connection whose server answers as Ollama therefore runs on Ollama's native API, through the same guarded transport and approved destination, with the modules the developer-only local first mate uses (`ollamaProfile.ts`, `ollamaStream.ts`, `docs/local-orchestrator.md`, "Ollama context and failure safety").
+`customApiOllama.ts` owns the join.
+
+- **Detection** is `GET {base without /v1}/api/version` on a connection of any protocol, sent on the model list's own transport right after the list (`discover`), bounded as a listing and never renewing a token.
+  Only a JSON answer with a version marks the draft (`ollama` on the view); a missing route or any other reply leaves the connection on its Chat Completions, Responses or Messages path.
+  A version older than 0.34.2 stops Save with its words, "Update Ollama", placed at the address (`ollama: "old"`, `failure.ollama`); nothing is prepared.
+- **The transport's own operations** carry every native call.
+  `ollamaFetch` is a `fetch` over `transport.request`: the URL the two modules build only names the operation, the host in it is never read, and an operation outside the set above is refused before anything is sent, so no address but the approved one is reached.
+  Setup calls (`version`, `tags`, `ps`, `show`, `create`, `delete`, `load`) answer a status the setup reads, within 120 seconds and 1 MiB each; `chat` keeps the check's or the turn's generation bounds.
+- **The alias** is `prepareOllama`'s: the smaller of 65,536 and the model's trained window, which is 65,536 whenever the model is admitted, created from the base tag with `parameters.num_ctx`, and kept only when `/api/ps` shows the window and at least 95% of the model in graphics memory.
+  A model trained for less than 65,536 tokens (`ollama: "window"`), one that does not fit (`"memory"`) and an existing alias set up differently (`"conflict"`, never overwritten or deleted) fail that model's line, as does a model Ollama reports too little about to set up (`"info"`, worded on the row, not as an old Ollama), with words in the catalog; a model without tools fails as any model that makes no tool call.
+  Each model of a draft prepares one at a time, so the server admits each as the only load.
+- **Save's check runs on this path.**
+  `check` prepares the alias, then sets the line's sizes from it: context 65,536 and output the typed or listed output cut to 8,192 (`CUSTOM_OLLAMA_OUTPUT`, the first mate's seat's output cap), so Save asks for no typed size and the form takes the sizes back onto the row.
+  Wherever a native line is read, checked or run (`limitsOf`), those are its sizes: a size typed, listed or stated by a connection file never replaces them.
+  A preparation stops with the caller's cancel; a recheck's also stops at a four-minute bound, reported as a timeout.
+  A native reply's usage goes through the same step as on the other protocols, so a count Ollama leaves out stays unknown and the line's price applies; a line that reads no pictures sends the same placeholder words Chat Completions writes for them.
+  The proof carries `ollama: true` and its fingerprint binds it, so a line checked on `/v1` before this change is checked again.
+  A catalog profile's reasoning levels do not apply: native chat keeps the model's own thinking default, and Find when checking is not run.
+  A background `recheck` of a saved Ollama connection prepares the alias again before it checks.
+- **Request fields:** a model's `samplingParams` go into the native request's `options` (Ollama takes the same names), beneath the window and output limit the connection sets.
+  `samplingParamsByThinkingLevel` and `maxTokensField` do not apply on native chat: it sends no level and has its own output field.
+- **A turn** prepares its model's alias once for as long as the connection's transport lives (an earlier Save's alias is reused, so it is a few reads), then sends native chat with `truncate: false` and `shift: false` on every request.
+  An oversized prompt is refused by the server's tokenizer and arrives as the context overflow a rolling session compacts and retries on; it is never shortened.
+  Ollama's own refusal (HTTP 400, "the prompt is longer than the context length currently available to the model") is recognized as that overflow on native chat (`ollamaPromptTooLong`), since Pi's overflow patterns do not know those words; the developer-only local first mate's stream words it for Pi the same way.
+  A reply that ends on its length limit is a length stop, as on the other protocols.
+- **A connection saved before the fact was kept** (`ollama` unset in `custom-auth.json`) asks its server once each time it opens, on its first turn (`moveToNative`): a current Ollama is saved as `ollama: true` and its lines are checked again natively, one model at a time, so it moves without being saved again; a server that answered as something other than Ollama is saved as `ollama: false` and never asked again, and a server that does not answer or an Ollama older than 0.34.2 stays unset and is asked the next time the connection opens.
+  A turn's Stop ends only its own wait on the move.
+  A hosted Ollama that answers a version below 0.34.2 is refused at Save like any old Ollama.
+- **Home checks do not stand in** for an Ollama line: it is prepared and checked on the computer that runs it.

@@ -33,9 +33,9 @@ source:
   "#sign-in-again":
     "8db1c0aa66b73938"
   "#custom-api":
-    "2e1518e1d11daa32"
+    "8e1ae2de37e47352"
   "#start-from-a-local-server":
-    "8122edc24152a554"
+    "983423fd1920e230"
   "#keeping-a-model-to-simple-work":
     "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
@@ -346,6 +346,11 @@ Nếu tổ chức của bạn chạy máy chủ AI riêng, hãy chọn **API tù
 Đặt cho nó một tên, địa chỉ của máy chủ, một khóa nếu cần, và các mô hình sẽ dùng.
 **Lấy từ máy chủ** liệt kê các mô hình của máy chủ: gõ vào **Lọc mô hình** để thu hẹp danh sách, nhấn một mô hình để thêm hoặc nhấn lần nữa để bỏ đi, hoặc nhấn **Thêm N mục đang hiện** để thêm mọi mô hình trò chuyện mà danh sách đang hiển thị.
 Mỗi mô hình bạn thêm từ danh sách sẽ nhận kích thước ngữ cảnh và đầu ra mà máy chủ nêu. Khi danh sách mô hình của máy chủ không nêu kích thước nào, như máy chủ LiteLLM, Infinitary đọc thêm thông tin mô hình của LiteLLM một lần để lấy kích thước; kích thước bạn tự nhập luôn được giữ nguyên.
+Trên máy chủ Ollama, Lưu tự đặt kích thước: nó chuẩn bị cửa sổ 65.536 token cho mỗi mô hình, và kích thước bạn gõ không thay thế được nó.
+Lưu kiểm tra mô hình trên giao diện riêng của Ollama, giao diện này giữ nguyên một prompt dài thay vì cắt bớt.
+Để làm vậy, nó tạo trong Ollama của bạn một mô hình riêng cho từng mô hình, tên bắt đầu bằng `fm3000-context-`, và kiểm tra xem nó có vừa bộ nhớ đồ họa của bạn không; nó không bao giờ đổi hay xóa mô hình do bạn tạo.
+Kết nối bạn đã lưu trước đó sẽ tạo chúng ở lần dùng đầu tiên mà không cần lưu lại, và lượt đầu tiên đó chờ việc kiểm tra.
+Mô hình được huấn luyện cho dưới 65.536 token bị từ chối, Ollama cũ hơn 0.34.2 cũng vậy cho đến khi bạn cập nhật.
 Khi máy chủ không nêu kích thước nào, mô hình có cấu hình suy luận nêu kích thước trong danh mục sẽ hiện **Dùng các kích thước này**, nút này điền cả hai để bạn thay đổi; giới hạn riêng của máy chủ bạn có thể thấp hơn của danh mục.
 **Lưu** kiểm tra từng mô hình trước khi thủy thủ đoàn có thể dùng.
 Sau đó bạn chọn trên bảng **Mô hình** xem thủy thủ đoàn có dùng các mô hình này hay không.
@@ -357,7 +362,7 @@ Nút này điền tên, địa chỉ thường dùng của máy chủ, định d
 Ollama dùng `http://localhost:11434/v1`, llama.cpp dùng `http://localhost:9931/v1` và MLX dùng `http://localhost:8080/v1`; các bản dựng llama.cpp cũ và ví dụ Docker dùng cổng 8080, nên hãy đổi địa chỉ nếu máy bạn dùng cổng đó.
 HTTP không mã hóa vẫn cần bạn chấp thuận trước khi gửi bất cứ thứ gì.
 Mỗi mô hình bạn thêm sau đó bắt đầu ở trạng thái **Miễn phí** và **Chỉ việc đơn giản**: đổi giá ở **Tên và giá**, và **Chỉ việc đơn giản** trên dòng của mô hình đã lưu. **Lưu** đặt các mô hình này ở **Đơn giản** trên bảng **Mô hình**.
-llama.cpp nêu cửa sổ ngữ cảnh nên kích thước mô hình được điền sẵn; Ollama và MLX không nêu, nên hãy nhập kích thước hoặc dùng kích thước mà **Lưu** đề xuất.
+llama.cpp nêu cửa sổ ngữ cảnh nên kích thước mô hình được điền sẵn; MLX không nêu, nên hãy nhập kích thước hoặc dùng kích thước mà **Lưu** đề xuất. Với Ollama, **Lưu** tự đặt kích thước, như mô tả ở trên.
 
 ### Giới hạn một mô hình ở việc đơn giản {#keeping-a-model-to-simple-work}
 

@@ -61,10 +61,12 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Use when rules in the one account pick](use-when-rules.md) | kept | none |
 | [The app switch keeps a hold and the fixes a Mac must keep](app-switch-hold-and-kept-fixes.md) | kept | none |
 | [A hotfix lane builds a reviewed outage fix onto the running commit](app-hotfix-lane.md) | kept | none |
+| [The load line recovers from a failed save or unreadable holds file](load-line-recovers-from-failed-save.md) | kept | none |
 | [A Claude client file that cannot run reads as an unusable client](unrunnable-claude-client.md) | kept | none |
 | [An interaction trail of each press, exported from the Help menu](interaction-trail.md) | kept | none |
 | [Upstream catch-up and its fix-ups](upstream-catch-up-fixups.md) | partly superseded | `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` |
 | [A custom API check accepts a reply that repeats its one call](custom-api-check-repeated-call.md) | kept | none |
+| [A Custom API connection to Ollama runs on native chat with a window that never cuts a prompt](ollama-native-window.md) | kept | none |
 | [A narrow tradeoff chart lists its options at the body's size](tradeoff-chart-narrow-list.md) | kept | none |
 | [The merge helper for the nightly upstream merge](merge-helper.md) | kept | none |
 | [The ACP client, tool server and readings shared outside Antigravity](acp-shared-client.md) | kept | none |
@@ -111,6 +113,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Infinitary Listen, a second app that speaks cards](infinitary-listen.md) | kept | none |
 | [A Playwright run under a load hold stays in the hold's process group](held-playwright.md) | kept | none |
 | [A crewmate's own words show bold, code and lists](crewmate-reply-formatting.md) | kept | none yet (upstream pull request 1165) |
+| [The app counts its own GitHub calls](github-call-count.md) | kept | none |
 
 ## How it was checked
 

@@ -33,9 +33,9 @@ source:
   "#sign-in-again":
     "8db1c0aa66b73938"
   "#custom-api":
-    "2e1518e1d11daa32"
+    "8e1ae2de37e47352"
   "#start-from-a-local-server":
-    "8122edc24152a554"
+    "983423fd1920e230"
   "#keeping-a-model-to-simple-work":
     "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
@@ -346,6 +346,11 @@ Si tu organización tiene su propio servidor de IA, elige **API personalizada** 
 Dale un nombre, la dirección del servidor, una clave si la necesita y los modelos que usar.
 **Obtener del servidor** muestra los modelos del servidor: escribe en **Filtrar modelos** para acotar la lista, pulsa un modelo para agregarlo o vuelve a pulsarlo para quitarlo, o pulsa **Agregar N mostrados** para agregar cada modelo de chat que muestra la lista.
 Cada modelo que agregas desde la lista toma los tamaños de contexto y de salida que indica el servidor. Cuando su lista de modelos no indica ninguno, como ocurre con un servidor LiteLLM, Infinitary también lee una vez la información de modelos de LiteLLM para obtener los tamaños; un tamaño que escribas siempre se mantiene.
+En un servidor Ollama, Guardar fija los tamaños por sí mismo: prepara una ventana de 65 536 tokens para cada modelo, y un tamaño que escribas no la sustituye.
+Guardar comprueba el modelo en la interfaz propia de Ollama, que conserva entero un prompt largo en lugar de cortarlo.
+Para ello crea en tu Ollama un modelo propio por cada uno, con un nombre que empieza por `fm3000-context-`, y comprueba que cabe en tu memoria gráfica; nunca cambia ni elimina un modelo que hayas creado.
+Una conexión que guardaste antes los crea en su primer uso sin guardar de nuevo, y ese primer turno espera a la comprobación.
+Se rechaza un modelo entrenado para menos de 65 536 tokens, y también un Ollama anterior a 0.34.2 hasta que lo actualices.
 Cuando el servidor no indica ningún tamaño, un modelo cuyo perfil de razonamiento los indica en el catálogo ofrece **Usar estos tamaños**, que rellena ambos para que los cambies; los límites de tu servidor pueden ser menores que los del catálogo.
 **Guardar** comprueba cada modelo antes de que tu tripulación pueda usarlo.
 Luego eliges en el tablero **Modelos** si tu tripulación usa estos modelos.
@@ -357,7 +362,7 @@ El botón rellena el nombre, la dirección habitual del servidor, el formato Cha
 Ollama usa `http://localhost:11434/v1`, llama.cpp usa `http://localhost:9931/v1` y MLX usa `http://localhost:8080/v1`; las compilaciones antiguas de llama.cpp y los ejemplos de Docker usan el puerto 8080, así que cambia la dirección si es tu caso.
 El HTTP sin cifrar sigue necesitando tu aprobación antes de enviar nada.
 Cada modelo que añades después empieza como **Gratis** y **Solo trabajo simple**: cambia los precios en **Nombre y precio** y **Solo trabajo simple** en la línea del modelo guardado. **Guardar** coloca esos modelos en **Simple** en el tablero **Modelos**.
-llama.cpp indica su ventana de contexto, que rellena el tamaño del modelo; Ollama y MLX no indican ninguna, así que escribe los tamaños o usa los que ofrece **Guardar**.
+llama.cpp indica su ventana de contexto, que rellena el tamaño del modelo; MLX no indica ninguna, así que escribe los tamaños o usa los que ofrece **Guardar**. En Ollama, **Guardar** fija los tamaños por sí mismo, como se describe arriba.
 
 ### Limitar un modelo al trabajo simple {#keeping-a-model-to-simple-work}
 

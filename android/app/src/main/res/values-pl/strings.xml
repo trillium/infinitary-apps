@@ -301,6 +301,11 @@
     <string name="accountsCustomApiNotSavedRow">Nie zapisano. Popraw zaznaczony wiersz i ponownie naciśnij „Zapisz”.</string>
     <string name="accountsCustomApiNothingAnswered">Pod adresem %2$s/%1$s nic nie odpowiada.</string>
     <string name="accountsCustomApiNothingAnsweredV1">Pod adresem %2$s/%1$s nic nie odpowiada. Adresy wielu serwerów kończą się na /v1.</string>
+    <string name="accountsCustomApiOllamaConflict">Ollama ma już model, który Infinitary skonfigurowałoby dla %1$s, ale ustawiony inaczej. Infinitary zostawiło go bez zmian; usuń go w Ollama albo wybierz inny model.</string>
+    <string name="accountsCustomApiOllamaInfo">Ollama nie podaje o %1$s dość informacji, aby Infinitary mogło go skonfigurować. Pobierz model ponownie albo wybierz inny.</string>
+    <string name="accountsCustomApiOllamaMemory">%1$s nie mieści się w pamięci graficznej Ollama przy oknie 65 536 tokenów. Zamknij inne modele albo wybierz mniejszy, a potem zapisz ponownie.</string>
+    <string name="accountsCustomApiOllamaOld">Ta wersja Ollama jest starsza niż 0.34.2, której Infinitary potrzebuje, aby zbyt długi prompt kończył się błędem, a nie był ucinany. Zaktualizuj Ollama, a potem zapisz ponownie.</string>
+    <string name="accountsCustomApiOllamaWindow">%1$s nie mieści okna 65 536 tokenów, którego Infinitary potrzebuje w Ollama. Wybierz model z większym oknem kontekstu.</string>
     <string name="accountsCustomApiOperationAddress">To adres pojedynczej operacji. Użyj adresu bazowego serwera.</string>
     <string name="accountsCustomApiOutput">Wyjście</string>
     <string name="accountsCustomApiOutputFor">Tokeny wyjścia dla modelu %1$s</string>

@@ -331,6 +331,8 @@ export class LoadLine {
   /** What the line had to give when it last compared the run first in line and it did not fit. */
   private room: { id: string; free: LoadDemand } | undefined;
   private failure: unknown;
+  /** Which store failed, so a retry repeats that step: a read at start or a save of the holds. */
+  private failed: "read" | "save" | undefined;
   private stopped = false;
   /**
    * The sampler's newest process table and when its reading began, so a
@@ -400,7 +402,7 @@ export class LoadLine {
     try {
       this.held = z.array(heldSchema).parse(JSON.parse(readFileSync(options.stateFile, "utf8")));
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== "ENOENT") this.failure = error;
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") this.fail(error, "read");
       this.held = [];
     }
     this.unkept = new EndedRuns(options.endedFile ?? join(dirname(options.stateFile), ENDED_FILE));
@@ -421,6 +423,11 @@ export class LoadLine {
       verified: this.verified,
       leftRuns: () => this.leftRuns,
     });
+    this.restoreHeld();
+  }
+
+  /** Takes up the holds just read from the file; runs again when an unreadable file reads. */
+  private restoreHeld(): void {
     for (const held of this.held) {
       this.track(held);
       if (held.launch) this.verified.set(held.id, this.now());
@@ -516,6 +523,7 @@ export class LoadLine {
     _window?: ProcessWindow,
     cpuWindow?: CpuWindow,
   ): void {
+    if (this.failure) this.recover();
     if (this.stopped || this.failure) return;
     // A repeated endpoint is not a new interval. Never let an old lifetime or
     // out-of-order reply replace current capacity or advance startup coverage.
@@ -640,7 +648,7 @@ export class LoadLine {
       this.admit();
     } catch (error) {
       // A failed declaration store must not turn the independent Use reading unknown.
-      this.failure = error;
+      this.fail(error, "save");
     }
     // A reading can change a waiting run's reason without changing the saved line.
     this.notify();
@@ -666,11 +674,12 @@ export class LoadLine {
 
   /** The home may refresh recorded overrides without collecting another resource sample. */
   reconsider(): void {
+    if (this.failure) this.recover();
     if (this.stopped || this.failure) return;
     try {
       this.admit();
     } catch (error) {
-      this.failure = error;
+      this.fail(error, "save");
     }
     this.notify();
   }
@@ -1109,7 +1118,7 @@ export class LoadLine {
         this.commit(next);
         this.admit();
       } catch (error) {
-        this.failure = error;
+        this.fail(error, "save");
       }
       this.notify();
     }
@@ -1596,10 +1605,7 @@ export class LoadLine {
     // Saved before the holds, so a quit between the writes loses no place (`RestartPlaces.add`).
     if (restarted.length) next = this.keepRestartPlaces(next, restarted);
     // Persist before a caller can receive a grant. A failed write grants nothing.
-    mkdirSync(dirname(this.options.stateFile), { recursive: true, mode: 0o700 });
-    const temporary = `${this.options.stateFile}.new`;
-    writeFileSync(temporary, JSON.stringify(next), { mode: 0o600 });
-    renameSync(temporary, this.options.stateFile);
+    this.persist(next);
     const ended: LineEnded[] = [];
     for (const held of this.held) {
       if (next.some((row) => row.id === held.id)) continue;
@@ -1724,7 +1730,7 @@ export class LoadLine {
           this.timer = undefined;
         }
       } catch (error) {
-        this.failure = error;
+        this.fail(error, "save");
       }
     };
     this.timer = setInterval(
@@ -1736,8 +1742,51 @@ export class LoadLine {
 
   private check(): void {
     if (this.stopped) throw new Error("The computer's load line is closed; nothing started.");
+    if (this.failure) this.recover();
     if (this.failure)
       throw new Error("The computer's load holds could not be kept; nothing started.");
+  }
+
+  private persist(rows: readonly Held[]): void {
+    mkdirSync(dirname(this.options.stateFile), { recursive: true, mode: 0o700 });
+    const temporary = `${this.options.stateFile}.new`;
+    writeFileSync(temporary, JSON.stringify(rows), { mode: 0o600 });
+    renameSync(temporary, this.options.stateFile);
+  }
+
+  private fail(error: unknown, store: "read" | "save"): void {
+    // The first cause stays and is logged once; later passes repeat that failure or meet the line's own refusal.
+    if (this.failure) return;
+    this.failure = error;
+    this.failed = store;
+    console.warn(`[load-line] could not keep the load holds (${store}): ${String(error)}`);
+  }
+
+  /**
+   * One failed read or save must not refuse every run until a restart: each check
+   * or claim tries the step again and drops the failure once it works.
+   */
+  private recover(): void {
+    try {
+      if (this.failed === "read") {
+        this.held = z
+          .array(heldSchema)
+          .parse(JSON.parse(readFileSync(this.options.stateFile, "utf8")));
+        this.failure = undefined;
+        this.failed = undefined;
+        this.restoreHeld();
+      } else {
+        // `commit` skips unchanged rows, which would clear the failure without a save.
+        this.persist(this.held);
+        this.failure = undefined;
+        this.failed = undefined;
+      }
+    } catch (error) {
+      if (this.failed === "read" && (error as NodeJS.ErrnoException).code === "ENOENT") {
+        this.failure = undefined;
+        this.failed = undefined;
+      }
+    }
   }
 
   private now(): number {

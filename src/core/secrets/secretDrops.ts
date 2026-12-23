@@ -20,6 +20,7 @@ export class SecretDrops {
   /** One opening per ask: two overlapping opens would each make a watcher, and the first would never close. */
   private readonly opening = new Map<string, Promise<string>>();
   private excluded = false;
+  private stopped = false;
   /**
    * Files already handed over, by name with size and time, so one landing seen
    * twice is read once while the same name dropped again, changed, is read again.
@@ -54,6 +55,8 @@ export class SecretDrops {
     await mkdir(dir, { recursive: true, mode: 0o700 });
     await chmod(dir, 0o700);
     await this.exclude();
+    // An opening still under way when the app closed would leave a watch nothing ends.
+    if (this.stopped) return dir;
     const watcher = watch(dir, () => void this.scan(ask));
     watcher.on("error", () => undefined);
     this.watchers.set(ask, watcher);
@@ -74,6 +77,17 @@ export class SecretDrops {
     this.seen.delete(ask);
     await rm(this.folder(ask), { recursive: true, force: true }).catch(() => undefined);
     // The empty root stays, so its exclusion is made once, not again for each ask.
+  }
+
+  /**
+   * The app is closing: every watch ends, since one left open keeps the process
+   * alive. The folders stay for the asks still waiting, which come back with
+   * the next start.
+   */
+  stop(): void {
+    this.stopped = true;
+    for (const watcher of this.watchers.values()) watcher.close();
+    this.watchers.clear();
   }
 
   private async scan(ask: string): Promise<void> {

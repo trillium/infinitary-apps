@@ -249,7 +249,8 @@ jobs:
       # first four as they fill with at least 120 measured seconds each
       # (scripts/unit-repeats.ts, REACH_PART_FLOOR), and enough that each holds
       # at most 900 (REACH_PART_SECONDS), so a wide change's reader step ends
-      # inside its limit on a slow machine as on a quick one (INF-5493).
+      # inside its limit on a slow machine as on a quick one (INF-5493), and
+      # one more for a file that takes its own (scripts/reach-own-part.ts).
       # reached-tests and reached-tests-parts run
       # the first four at once; this step names any past them, which
       # reached-tests-wide-parts starts when this job ends. A few seconds,
@@ -446,7 +447,8 @@ jobs:
   # branch-check parts 5 to 8 with 2 to 4"): each finds the change's base,
   # installs and counts the parts itself, and ends there when the version
   # needs fewer, about a minute, as a change whose tests hold under 240
-  # measured seconds does (REACH_PART_FLOOR). It skips with
+  # measured seconds (REACH_PART_FLOOR) and no file that takes its own part
+  # (scripts/reach-own-part.ts) does. It skips with
   # reached-tests, and on a branch built on a batch's version stops after
   # its base step.
   reached-tests-parts:

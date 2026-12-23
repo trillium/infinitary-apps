@@ -241,8 +241,10 @@ It reads the bundle's `self-map.json` through `fork-release.mjs`, then asks the 
 
 1. **A release exists:** it prints so and exits 0, sending and pushing nothing.
 2. **No release, and the tag names another commit** than the bundle's (an annotated tag is followed to its commit): it exits 1 naming both commits, and sends nothing.
-3. **No release and no tag:** if the fork lacks the build's commit (a hotfix's, never pushed), it pushes the commit from the checkout as the branch `release-build/<version>`; a commit neither the fork nor the checkout holds is refused. The app's git endpoint refuses every crewmate push to `refs/tags/`, so the tag is never pushed.
-4. **Then** it sends `fork-release.mjs`'s create-release request, which makes the tag at the build's commit, and reads the tag back to check its commit. A `422` because a concurrent run made the release first counts as present; any other answer, including a write the app holds for the captain's click, is refused with the forge tool's own words.
+3. **No release and no tag:** if the fork lacks the build's commit (a hotfix's, never pushed), it pushes the commit from the checkout as the branch `release-build/<version>`; a commit neither the fork nor the checkout holds is refused.
+   The app's git endpoint refuses every crewmate push to `refs/tags/`, so the tag is never pushed.
+4. **Then** it sends `fork-release.mjs`'s create-release request, which makes the tag at the build's commit, and reads the tag back to check its commit.
+   A `422` because a concurrent run made the release first counts as present; any other answer, including a write the app holds for the captain's click, is refused with the forge tool's own words.
 
 The notes gain an "iPhone alpha" line naming the alpha the iPhone job installed last when `.switch/phone-install.json` in the app folder (or `--phone-record`) holds a JSON record with a `version` (and optionally `commit` and `installedAt`); no record or an unreadable one adds no line.
 Nothing writes that record yet: the iPhone alpha job owns writing it.

@@ -46,6 +46,13 @@ const LABEL = "com.trillium.infinitary.phone-alpha";
 const AGENT_PATH = "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin";
 const LIBTAILSCALE_SCRIPT = "scripts/build-phone-tailscale.sh";
 
+/**
+ * The alpha without the place it shares with the stable build. That place is an App Group, which the provisioning
+ * profile must name, and only an Apple account signed in to Xcode can add it to one; the Mac that runs this has none.
+ * These sit in the -xcconfig file because that file beats settings on xcodebuild's command line.
+ */
+const ALONE = "INF_SHARED_GROUP =\nINF_ENTITLEMENTS = Infinitary.entitlements\n";
+
 /** What the built app is made from. A path left out here only costs a needless build; one wrongly excluded is missed. */
 const APP_PATHS = [
   "ios/Infinitary",
@@ -195,9 +202,12 @@ class Rebuild {
     writeFileSync(log, "");
     const library = this.libtailscale(log);
     const derived = join(this.root, "derived");
+    const overlay = join(this.root, "PhoneAlpha.xcconfig");
+    writeFileSync(overlay, `#include "${join(this.source, "ios/Infinitary/Alpha.xcconfig")}"\n${ALONE}`);
     run("xcodebuild", [
       "build", "-project", "ios/Infinitary/Infinitary.xcodeproj", "-scheme", "Infinitary", "-configuration", "Release",
-      "-destination", "generic/platform=iOS", "-xcconfig", "ios/Infinitary/Alpha.xcconfig",
+      // Not the phone's own id: Xcode then leaves out Swift libraries that phone's iOS holds, which the bundle check refuses.
+      "-destination", "generic/platform=iOS", "-xcconfig", overlay,
       "-derivedDataPath", derived, "-clonedSourcePackagesDirPath", join(this.root, "packages"),
       "-disableAutomaticPackageResolution", "-onlyUsePackageVersionsFromResolvedFile",
       // The most a local run asks of a shared Mac (LOCAL_RUN_MAX_PROCESSORS in scripts/heavy-run-place.ts).

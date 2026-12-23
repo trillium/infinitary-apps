@@ -1375,6 +1375,8 @@ Every five minutes the job brings its own checkout to main, which also updates t
 
 A build counts as installed only when the phone's own list of apps shows its build number, which is the local date and time the build started (`20261222.1920`).
 An install closes the alpha if it is open.
+The job builds the alpha without the place it shares with the stable build ("One shared place for the stable and the alpha"): that needs an App Group in the provisioning profile, which only an Apple account signed in to Xcode on that Mac can add, so this alpha keeps a key and computers of its own.
+The signing certificate and the profile each last a year; once either ends, builds fail until an account signed in to Xcode renews them.
 The job runs outside the computer's line for heavy runs, which takes only a crewmate's own runs; it asks Xcode for at most four jobs, and launchd runs it below the Mac's other work.
 
 Everything the job keeps is in `~/Library/Application Support/infinitary-phone-alpha`: the phone's id (`config.json`, never in the repository), what it built and installed (`state.json`), its checkout, the newest three builds (`builds/`), Xcode's last output (`build.log`) and one line per look (`log.txt`).

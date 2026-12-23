@@ -6,7 +6,6 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { baseRef } from "./check-changed.ts";
 import { parseUpstreamFiles, readUpstreamFiles, UPSTREAM_CODE_FILES } from "./upstream-files.ts";
-const UPSTREAM_CODE_FILES_PATH = UPSTREAM_CODE_FILES;
 
 /** The code the main process runs; the window's own code and tests are not it. */
 export const MAIN_PROCESS_ROOTS = ["src/main", "src/core", "src/shared"] as const;
@@ -144,11 +143,6 @@ function fileCounts(files: Wait[]): Counts {
 }
 
 /**
- * `base` is the references the change's base holds in its code, not in its
- * list: a held batch's version lists counts its combined code does not hold.
- * The rise is a total, so a split that moves references between files passes.
- */
-/**
  * The upstream code files whose rise the rule leaves alone. Only a change that
  * moves the list's upstream commit (an upstream merge) exempts them; any other
  * change to an upstream file is counted like the fork's own.
@@ -157,13 +151,14 @@ export function upstreamExemption(
   head: { commit: string | undefined; paths: ReadonlySet<string> },
   base: { commit: string | undefined; paths: ReadonlySet<string> },
 ): ReadonlySet<string> {
-  return head.commit !== base.commit ? head.paths : new Set();
+  // An unreadable base list has no commit to compare: it exempts nothing.
+  return base.commit !== undefined && head.commit !== base.commit ? head.paths : new Set();
 }
 
 /** The upstream code list at the base commit; an empty list when the base had none. */
 export function readBaseUpstreamList(root: string, commit: string) {
   try {
-    const text = execFileSync("git", ["show", `${commit}:${UPSTREAM_CODE_FILES_PATH}`], {
+    const text = execFileSync("git", ["show", `${commit}:${UPSTREAM_CODE_FILES}`], {
       cwd: root,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
@@ -174,6 +169,11 @@ export function readBaseUpstreamList(root: string, commit: string) {
   }
 }
 
+/**
+ * `base` is the references the change's base holds in its code, not in its
+ * list: a held batch's version lists counts its combined code does not hold.
+ * The rise is a total, so a split that moves references between files passes.
+ */
 export function fileProblems(
   files: Wait[],
   ledger: Counts,
@@ -195,7 +195,7 @@ export function fileProblems(
       .filter(([path, count]) => count > (before[path] ?? 0))
       .map(([path, count]) => `${path} from ${before[path] ?? 0} to ${count} (${lines(path)})`);
     problems.push(
-      `the change adds synchronous file references in files the fork owns, ${forkBase.length} at its base and ${forkFiles.length} now; moving references between files, as a split does, adds none, so use asynchronous I/O or a worker for the new ones. Check ${rose.join("; ")}`,
+      `the change adds synchronous file references, ${forkBase.length} at its base and ${forkFiles.length} now; moving references between files, as a split does, adds none, so use asynchronous I/O or a worker for the new ones. Check ${rose.join("; ")}`,
     );
   }
   for (const path of new Set([...Object.keys(ledger), ...Object.keys(byPath)])) {

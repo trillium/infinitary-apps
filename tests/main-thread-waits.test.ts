@@ -159,7 +159,6 @@ describe("main-thread file and utility waits", () => {
               }
   });
 
-  // Intent: the nightly upstream merge at c6b49504a5 moves the upstream code list, and only that change may count an upstream file's rise differently; any other change to an upstream file is counted like the fork's own.
   it("exempts upstream's code files from the rise only when the change moves the upstream commit", () => {
     const wait = (path: string): Wait => ({ path, line: 1, call: "readFileSync" });
     const upstreamPath = "src/core/upstreamOwned.ts";
@@ -180,6 +179,13 @@ describe("main-thread file and utility waits", () => {
     expect(fileProblems([wait(upstreamPath)], { [upstreamPath]: 1 }, [], ordinary)).toHaveLength(1);
     expect(fileProblems([wait(forkPath)], { [forkPath]: 1 }, [], merged)).toHaveLength(1);
     expect(fileProblems([wait(upstreamPath)], {}, [], merged)).toHaveLength(1);
+    const unreadable = upstreamExemption(list("c6b49504a50b759fda21970a426da6ebb859a51a"), {
+      commit: undefined,
+      paths: new Set(),
+    });
+    expect(fileProblems([wait(upstreamPath)], { [upstreamPath]: 1 }, [], unreadable)).toHaveLength(
+      1,
+    );
   });
 
   it("requires each utility process to be the child whose stop is wrapped", () => {

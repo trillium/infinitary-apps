@@ -10,17 +10,14 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Install Chromium for the browser tests
-      shell: bash
-      working-directory: ${{ inputs.working-directory }}
-      run: pnpm exec playwright install --only-shell chromium
-    # WebKit's system packages (221 MB from the Ubuntu archive) and its browser
-    # download took 3 to 15 minutes on a slow archive day, on every webkit job.
-    # On a GitHub-hosted Linux runner they are restored from the Actions cache
-    # instead, so a job reaches those servers only on a key's first run. The
-    # keys name the Playwright version and the runner image, which fix the
-    # browser build and the package versions. A self-hosted Linux place keeps
-    # its own packages and runs only the install step, as before.
+    # On a GitHub-hosted Linux runner, a WebKit job restores WebKit's browser
+    # folder and the system packages its install downloaded, from one cache
+    # keyed by the Playwright version and the runner image. The restore comes
+    # before Chromium's install, so a hit already holds Chromium. A hit installs
+    # the saved packages without refreshing apt's index, so a newer archive
+    # version is not fetched; a miss installs from the archive as before and
+    # saves the set once the install passed. A self-hosted Linux place runs no
+    # cache step.
     - id: webkit-plan
       if: inputs.webkit == 'true' && runner.environment == 'github-hosted' && runner.os == 'Linux'
       shell: bash
@@ -28,44 +25,45 @@ runs:
       run: |
         version="$(node -p 'require("./package.json").devDependencies["@playwright/test"]')"
         image="${ImageOS:-unknown}-${ImageVersion:-unknown}-${RUNNER_ARCH}"
-        printf 'browsers-key=%s\n' "webkit-browsers-$image-pw$version" >> "$GITHUB_OUTPUT"
-        printf 'apt-key=%s\n' "webkit-apt-$image-pw$version" >> "$GITHUB_OUTPUT"
+        printf 'key=%s\n' "webkit-$image-pw$version" >> "$GITHUB_OUTPUT"
         printf 'apt-dir=%s\n' "$RUNNER_TEMP/webkit-apt" >> "$GITHUB_OUTPUT"
-    - id: webkit-browsers
-      if: inputs.webkit == 'true' && runner.environment == 'github-hosted' && runner.os == 'Linux'
+    - id: webkit-cache
+      if: steps.webkit-plan.outcome == 'success'
       uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
       with:
-        path: ~/.cache/ms-playwright
-        key: ${{ steps.webkit-plan.outputs.browsers-key }}
-    - id: webkit-apt
-      if: inputs.webkit == 'true' && runner.environment == 'github-hosted' && runner.os == 'Linux'
-      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-      with:
-        path: ${{ steps.webkit-plan.outputs.apt-dir }}
-        key: ${{ steps.webkit-plan.outputs.apt-key }}
-    # apt installs a package from its archive folder without downloading it when
-    # the file there matches the index, so the restored .deb files go there first.
-    - name: Put the cached WebKit packages where apt reads them
-      if: inputs.webkit == 'true' && runner.environment == 'github-hosted' && runner.os == 'Linux'
+        path: |
+          ~/.cache/ms-playwright
+          ${{ steps.webkit-plan.outputs.apt-dir }}
+        key: ${{ steps.webkit-plan.outputs.key }}
+    - name: Install Chromium for the browser tests
       shell: bash
-      env:
-        APT_DIR: ${{ steps.webkit-plan.outputs.apt-dir }}
-      run: |
-        shopt -s nullglob
-        debs=("$APT_DIR"/*.deb)
-        if (( ${#debs[@]} > 0 )); then
-          sudo cp "${debs[@]}" /var/cache/apt/archives/
-        fi
+      working-directory: ${{ inputs.working-directory }}
+      run: pnpm exec playwright install --only-shell chromium
     - id: webkit-install
       name: Install WebKit for the tall step diagram test
       if: inputs.webkit == 'true'
       shell: bash
       working-directory: ${{ inputs.working-directory }}
-      run: pnpm exec playwright install --with-deps webkit
-    # Saved only after the install passed, and only on a miss: a failing job
-    # leaves its key empty, and a restored key is never saved again.
-    - name: Save the WebKit packages apt downloaded
-      if: inputs.webkit == 'true' && runner.environment == 'github-hosted' && runner.os == 'Linux' && steps.webkit-install.outcome == 'success' && steps.webkit-apt.outputs.cache-hit != 'true'
+      env:
+        APT_DIR: ${{ steps.webkit-plan.outputs.apt-dir }}
+        CACHE_HIT: ${{ steps.webkit-cache.outputs.cache-hit }}
+      run: |
+        # sudo -n succeeds only where the place installs packages without a password.
+        shopt -s nullglob
+        debs=("$APT_DIR"/*.deb)
+        if [[ "$CACHE_HIT" == 'true' && ${#debs[@]} -gt 0 ]] && sudo apt-get install -y --no-install-recommends "${debs[@]}"; then
+          pnpm exec playwright install webkit
+        elif sudo -n true 2>/dev/null; then
+          pnpm exec playwright install --with-deps webkit
+        else
+          # Without a password the place installs the browser only; its own packages must hold WebKit's.
+          pnpm exec playwright install webkit
+        fi
+    # Copied out of apt's archive folder on a miss, after the install passed. A
+    # set with no packages is not saved: a later hit would have nothing to install.
+    - id: webkit-packages
+      name: Set the WebKit packages apt downloaded aside for the cache
+      if: steps.webkit-plan.outcome == 'success' && steps.webkit-cache.outputs.cache-hit != 'true'
       shell: bash
       env:
         APT_DIR: ${{ steps.webkit-plan.outputs.apt-dir }}
@@ -76,14 +74,12 @@ runs:
         if (( ${#debs[@]} > 0 )); then
           sudo cp "${debs[@]}" "$APT_DIR"/
           sudo chown -R "$(id -un):$(id -gn)" "$APT_DIR"
+          printf 'saved=true\n' >> "$GITHUB_OUTPUT"
         fi
-    - if: inputs.webkit == 'true' && runner.environment == 'github-hosted' && runner.os == 'Linux' && steps.webkit-install.outcome == 'success' && steps.webkit-apt.outputs.cache-hit != 'true'
+    - if: steps.webkit-packages.outputs.saved == 'true'
       uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
       with:
-        path: ${{ steps.webkit-plan.outputs.apt-dir }}
-        key: ${{ steps.webkit-plan.outputs.apt-key }}
-    - if: inputs.webkit == 'true' && runner.environment == 'github-hosted' && runner.os == 'Linux' && steps.webkit-install.outcome == 'success' && steps.webkit-browsers.outputs.cache-hit != 'true'
-      uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-      with:
-        path: ~/.cache/ms-playwright
-        key: ${{ steps.webkit-plan.outputs.browsers-key }}
+        path: |
+          ~/.cache/ms-playwright
+          ${{ steps.webkit-plan.outputs.apt-dir }}
+        key: ${{ steps.webkit-plan.outputs.key }}

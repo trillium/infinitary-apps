@@ -76,6 +76,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Secrets says which state its storage is in and what repairs it](secrets-storage-states.md) | kept | none |
 | [A Mac whose search path finds GNU coreutils first is added and updated with the Mac's own stat and mktemp](mac-own-stat-and-mktemp.md) | kept | none |
 | [The phone's Conversation keeps its page when the computer leaves reach](phone-conversation-keeps-page.md) | kept | none |
+| [A phone connection attempt closed during its upgrade answer still ends](phone-close-during-upgrade.md) | kept | none |
 | [Keep a model to Simple work only](simple-work-only.md) | kept | none |
 | [The phone presses a computer's Update it](phone-presses-update-it.md) | partly superseded | `202e491df` |
 | [A task a Use when or Use on limit holds waits and says why](limit-holds-say-their-wait.md) | partly superseded | `64f3a0a2e` |

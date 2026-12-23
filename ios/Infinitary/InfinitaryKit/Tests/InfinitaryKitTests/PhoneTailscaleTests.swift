@@ -395,8 +395,43 @@ final class PhoneTailscaleTests: XCTestCase {
         let dialed = try XCTUnwrap(rawDialed)
         defer { dialed.transport?.close() }
         let loser = dialed.address == "127.0.0.1:\(stubA.port)" ? stubB : stubA
-        let loserClosed = await waitUntil(timeout: .seconds(3)) { loser.openConnections() == 0 }
+        let loserClosed = await waitUntil(timeout: Self.closeEnds) { loser.openConnections() == 0 }
         XCTAssertTrue(loserClosed, "dial() must close every losing transport it does not keep")
+    }
+
+    /// A closed transport's connection ends once its upgrade settles, or `PinnedTransport.closeGrace` after the close
+    /// at the latest; a wait for that end allows twice the grace, since a loaded Mac runs timers late.
+    private static let closeEnds = PinnedTransport.closeGrace * 2
+
+    /// FORK-1068: a loser's close lands at whatever moment dial() keeps the winner, its own 101 upgrade answer arriving
+    /// included, and a close meeting that answer left URLSession's connection open with no task to close it.
+    @MainActor func testCloseMeetingUpgradeAnswerEndsConnection() async throws {
+        let phone = try ScratchPhone.identity()
+        let serverIdentity = try ScratchPhone.identity()
+        let serverPin = try XCTUnwrap(PhoneIdentity.pin(of: serverIdentity.certificate))
+        let stub = try await LocalPinnedWebSocketStub.start(identity: serverIdentity.identity, holdsAnswers: true)
+        defer { stub.stop() }
+        let queue = DispatchQueue.global(qos: .userInitiated)
+        // Microseconds from the close to the answer: below zero the close comes first, above zero the answer does.
+        for offset in stride(from: -200, through: 200, by: 4) {
+            let transport = PinnedTransport(pin: serverPin, phone: phone, purpose: .connection)
+            _ = try transport.socket(at: "127.0.0.1:\(stub.port)")
+            var held: (@Sendable () -> Void)?
+            let asked = await waitUntil(timeout: Self.closeEnds) { held = stub.takeAnswer(); return held != nil }
+            guard asked, let answer = held else { return XCTFail("The upgrade request must reach the stub") }
+            if offset < 0 {
+                transport.close()
+                queue.asyncAfter(deadline: .now() + .microseconds(-offset)) { answer() }
+            } else {
+                answer()
+                queue.asyncAfter(deadline: .now() + .microseconds(offset)) { transport.close() }
+            }
+            // The round must end on the upgrade's own settling, so its wait stays under the grace that would end it.
+            let ended = await waitUntil(timeout: PinnedTransport.closeGrace / 2) { stub.openConnections() == 0 }
+            guard ended else {
+                return XCTFail("A close \(offset) µs from its upgrade answer left the connection open after the upgrade settled")
+            }
+        }
     }
 
     /// Verifies that a mismatched SPKI pin is rejected over the authenticated SOCKS5 proxy before any HTTP request
@@ -443,10 +478,13 @@ private enum LocalPinnedWebSocketStub {
     struct Handle: Sendable {
         let port: UInt16
         let openConnections: @Sendable () -> Int
+        /// With `holdsAnswers`, the oldest upgrade request's 101 answer not yet taken, sent when called.
+        let takeAnswer: @Sendable () -> (@Sendable () -> Void)?
         let stop: @Sendable () -> Void
     }
 
-    static func start(identity: SecIdentity) async throws -> Handle {
+    static func start(identity: SecIdentity, holdsAnswers: Bool = false) async throws -> Handle {
+        let held = OSAllocatedUnfairLock<[@Sendable () -> Void]>(initialState: [])
         let tls = NWProtocolTLS.Options()
         sec_protocol_options_set_min_tls_protocol_version(tls.securityProtocolOptions, .TLSv13)
         if let secId = sec_identity_create(identity) {
@@ -502,6 +540,8 @@ private enum LocalPinnedWebSocketStub {
                     }
                     if isComplete {
                         markClosed(); conn.cancel()
+                    } else if holdsAnswers {
+                        held.withLock { $0.append(finish) }
                     } else {
                         finish()
                     }
@@ -509,7 +549,8 @@ private enum LocalPinnedWebSocketStub {
             }
             listener.start(queue: queue)
         }
-        return Handle(port: port, openConnections: { openCount.withLock { $0 } }, stop: { listener.cancel() })
+        return Handle(port: port, openConnections: { openCount.withLock { $0 } },
+                      takeAnswer: { held.withLock { $0.isEmpty ? nil : $0.removeFirst() } }, stop: { listener.cancel() })
     }
 
     private static func drainUntilClose(_ conn: NWConnection, markClosed: @escaping @Sendable () -> Void) {

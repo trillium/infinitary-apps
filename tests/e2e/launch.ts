@@ -708,7 +708,9 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
   const dailyLockOff =
     options.shell !== false && options.dailyLock !== true ? seedDailyLockOff(userDataDir) : "kept";
   const namesOff =
-    options.shell !== false && options.taskKeyNames !== true ? seedTaskKeyNamesOff(userDataDir) : "kept";
+    options.shell !== false && options.taskKeyNames !== true
+      ? seedTaskKeyNamesOff(userDataDir)
+      : "kept";
   const opening = electron.launch({
     // Playwright otherwise inserts --no-sandbox on Linux. Exercise the
     // same sandbox a normal desktop launch uses.

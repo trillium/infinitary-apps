@@ -603,8 +603,11 @@ describe("SettingsStore preferences", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
     const readRow = (key: string) =>
-      (db.prepare("SELECT value FROM settings WHERE key = ?").get(key) as { value: string } | undefined)
-        ?.value;
+      (
+        db.prepare("SELECT value FROM settings WHERE key = ?").get(key) as
+          | { value: string }
+          | undefined
+      )?.value;
     const named = () => taskKeyNamesValue(new SettingsStore(db).getAppearance());
     expect(named()).toEqual({ on: true });
     settings.setAppearance({ theme: "dark", washStrength: 30 });

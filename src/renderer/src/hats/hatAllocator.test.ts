@@ -18,7 +18,6 @@ function linesOf(texts: string[], owners: object[] = texts.map(() => ({}))): Hat
     shown: { from: 0, to: text.length },
     top: at * 20,
     left: 0,
-    yShift: 0,
   }));
 }
 

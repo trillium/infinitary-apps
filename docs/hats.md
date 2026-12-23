@@ -62,7 +62,8 @@ The first mate turns it with the `hats-line-height` line of the action catalog, 
 
 `src/renderer/src/hats/hatTargets.ts` reads the window's own document as lines of text, and a line is the unit Annotate lights: a paragraph, a bullet or a table row, across bold words and links, never one text node.
 The nearest ancestor that is not inline groups the text, a table row joins its cells with a space, a preformatted run and a text box's value are cut at each newline, and a button, a flex item or an inline-block stands alone.
-A text box's value is laid out by a hidden mirror as the box does.
+A text box's value is laid out by a hidden mirror as the box does, placed as far up and to the side as the box is scrolled, so a word is measured where the box draws it.
+A one-line box cuts its words off inside its padding, so only the words between its paddings wear hats (`fieldSight`).
 A line that is partly scrolled out of view keeps only its visible span.
 Text clipped by an ancestor that hides or scrolls its overflow, such as a row cut by an ellipsis or a pane scrolled past its edge, keeps only the part that shows, and a message box's words under another layer, such as command search, wear no hat.
 Another part of a word's own control laid over it does not hide it: a theme tile's unseen radio covers the tile, and its name still wears a hat.
@@ -127,6 +128,7 @@ Each read arms one `hats-moved` in the page: the first scroll, change, typed cha
 A line is in view as a whole when its paragraph, bullet or row shows, so a link or bold word scrolled out of view keeps its characters in the line and the hats after it stay put; words in a closed `<details>` other than its summary wear no hat.
 A hat action goes back as `hats-act` after the window gives the frame its focus, since a page may click or edit only while its frame holds focus: `take` selects the word in the frame, `follow` clicks its link or button, `edit` chucks, changes or inserts in a text box of the card, leaving the caret there, `caret` puts a text box's caret between two characters, and `scroll` scrolls the page to the word and takes no focus.
 A `hats-place` entry that names an end also answers the rectangles of those characters, which Talon's flash and highlight draw over until the page reads again; for a word in a text box, they count how far the box is scrolled when the page measures them.
+In a text box, the window's or a card's, the rectangles are cut to the part that shows, so characters the box has scrolled out of sight draw nothing.
 Bring from a text box of a card sends `insert`, which writes the word into the box the page holds focus in, never a secret one.
 A word is acted on only while the page still reads it as it did at the read, so a card that rewrites its text in between gets `moved`.
 The window shows its own hats first and the pages' when they answer, keeping the pages' last hats drawn and allocated meanwhile, so a card's hat neither blinks nor changes letter and a page that never answers costs only its own hats.
@@ -206,8 +208,9 @@ Vertical ranges, a compound target that needs a cursor on each of several target
 `src/core/core.settingsParity.forkSwitches.test.ts` reads Line height for hats on in a fresh home and turns it off and on through the first mate's `app_change`, as its Settings switch does.
 `tests/browser/hats-settings.test.tsx` draws the real window: a card's title wears a hat on every word, and Settings, Appearance puts hats on its tabs and theme tiles and none on a row's title or description.
 `tests/browser/hats-scan.test.ts` scans a real layout: a bullet with bold words and a link, a table row, a button and a preformatted block as lines, clipped and scrolled text, a covered message box and the measuring a busy window needs, counted, never timed.
-`tests/browser/frame-hats.test.ts` runs the real bridge in a sandboxed frame: line grouping, secret fields, take, follow, chuck and its refusals, placement, and the rectangles of a text box's words however far the box is scrolled.
+`tests/browser/frame-hats.test.ts` runs the real bridge in a sandboxed frame: line grouping, secret fields, take, follow, chuck and its refusals, placement, in a one-line box scrolled sideways too, and the rectangles of a text box's words however far the box is scrolled.
 `tests/browser/hats-focused-box.test.ts` holds that a focused text box ranks first, though a button's corner is nearer its middle than its own lines, so its words keep their hats when more of the window's words join.
+`tests/browser/hats-sideways-box.test.ts` scrolls a one-line box of the window sideways, read from the left and from the right, and holds each hat, flash and highlight against the character Chromium itself puts a caret at.
 `tests/browser/hats-overlay-pages.test.tsx` runs the overlay over a stand-in page: a page that never answers costs only its own hats, a card's hat keeps its letter across a rescan, a closed card's hats go, hat mode holds its keys until the fresh read lands, and Escape leaves at once.
 `tests/browser/hat-frames-places.test.ts` holds that a point a page answers outside the part of the frame that shows draws no hat.
 `src/renderer/src/hats/hatActions.frame.test.ts` holds a card's words acted on through the frame (focus first, edit, bring into a card's box).

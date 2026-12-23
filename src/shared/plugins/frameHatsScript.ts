@@ -112,11 +112,22 @@ export const FRAME_HATS_SCRIPT = `
     }
     return hatsShadow;
   }
+  // The part of a text box its words show in: Chromium cuts a one-line box's words off inside its padding, and shows a box of many lines' words in its padding too.
+  function hatsSight(field) {
+    var box = field.getBoundingClientRect(), left = box.left, right = box.right;
+    if (field.localName === "input") {
+      var style = getComputedStyle(field);
+      left = box.left + field.clientLeft + (Number.parseFloat(style.paddingLeft) || 0);
+      right = box.left + field.clientLeft + field.clientWidth - (Number.parseFloat(style.paddingRight) || 0);
+    }
+    return { left: left, top: box.top, right: right, bottom: box.bottom };
+  }
+  // The copy sits as far up and to the side as the box is scrolled, so a character's rectangle in it is where the box draws that character.
   function hatsMirror(field) {
     var style = getComputedStyle(field), rect = field.getBoundingClientRect(), mirror = document.createElement("div");
-    ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "textTransform", "textIndent", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "tabSize"].forEach(function (name) { mirror.style[name] = style[name]; });
+    ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "textTransform", "textIndent", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "tabSize", "direction"].forEach(function (name) { mirror.style[name] = style[name]; });
     var borders = Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.borderRightWidth);
-    mirror.style.position = "fixed"; mirror.style.left = rect.left + "px"; mirror.style.top = rect.top + "px";
+    mirror.style.position = "fixed"; mirror.style.left = (rect.left - field.scrollLeft) + "px"; mirror.style.top = (rect.top - field.scrollTop) + "px";
     mirror.style.boxSizing = "border-box"; mirror.style.width = (field.clientWidth + (Number.isFinite(borders) ? borders : 0)) + "px";
     mirror.style.visibility = "hidden"; mirror.style.pointerEvents = "none";
     mirror.style.whiteSpace = field.localName === "textarea" ? "pre-wrap" : "pre"; mirror.style.overflowWrap = "break-word";
@@ -143,9 +154,9 @@ export const FRAME_HATS_SCRIPT = `
     return pieces;
   }
   // The characters of a line that show inside its clip and the box of the first one; null when none shows.
-  function hatsShownOf(pieces, clipFor, shift, range) {
+  function hatsShownOf(pieces, clipFor, range) {
     var fits = function (rect, clip) {
-      var x = rect.left + rect.width / 2, y = rect.top + shift + rect.height / 2;
+      var x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
       return x >= clip.left && x <= clip.right && y >= clip.top && y <= clip.bottom;
     };
     var from = -1, to = -1, first = null;
@@ -154,8 +165,8 @@ export const FRAME_HATS_SCRIPT = `
       range.setStart(piece.node, piece.from); range.setEnd(piece.node, piece.to);
       var whole = range.getBoundingClientRect();
       if (!whole.width && !whole.height) return;
-      var inside = whole.left >= clip.left && whole.right <= clip.right && whole.top + shift >= clip.top && whole.bottom + shift <= clip.bottom;
-      if (!inside && (whole.right < clip.left || whole.left > clip.right || whole.bottom + shift < clip.top || whole.top + shift > clip.bottom)) return;
+      var inside = whole.left >= clip.left && whole.right <= clip.right && whole.top >= clip.top && whole.bottom <= clip.bottom;
+      if (!inside && (whole.right < clip.left || whole.left > clip.right || whole.bottom < clip.top || whole.top > clip.bottom)) return;
       for (var k = piece.from; k < piece.to; k++) {
         if (!inside) {
           range.setStart(piece.node, k); range.setEnd(piece.node, k + 1);
@@ -167,7 +178,7 @@ export const FRAME_HATS_SCRIPT = `
           range.setStart(piece.node, k); range.setEnd(piece.node, k + 1);
           var char = range.getBoundingClientRect();
           if (!/\\S/.test(piece.node.data.charAt(k)) || (!char.width && !char.height)) continue;
-          from = line; first = { left: char.left, width: char.width, top: char.top + shift, height: char.height, element: piece.element };
+          from = line; first = { left: char.left, width: char.width, top: char.top, height: char.height, element: piece.element };
         }
         to = line + 1;
       }
@@ -290,14 +301,13 @@ export const FRAME_HATS_SCRIPT = `
     runs.forEach(function (one) {
       var owner = hatsIdOf(one.field || one.unit);
       var code = one.field ? null : hatsCodeOf(one.unit);
-      var shift = 0, clip = null, element, clipFor;
+      var clip = null, element, clipFor;
       if (one.field) {
         element = one.field;
         var mirror = hatsMirror(one.field); mirrors.push(mirror);
         one.segments = [{ node: mirror.firstChild, at: 0, length: one.text.length, element: one.field }];
-        shift = -one.field.scrollTop;
-        var box = one.field.getBoundingClientRect();
-        clip = { left: Math.max(view.left, box.left), top: Math.max(view.top, box.top), right: Math.min(view.right, box.right), bottom: Math.min(view.bottom, box.bottom) };
+        var sight = hatsSight(one.field);
+        clip = { left: Math.max(view.left, sight.left), top: Math.max(view.top, sight.top), right: Math.min(view.right, sight.right), bottom: Math.min(view.bottom, sight.bottom) };
         clipFor = function () { return clip; };
         if (values.length < 64) values.push([owner, one.text.slice(0, ${FRAME_HATS_LINE_MAX} * 8)]);
       } else {
@@ -309,11 +319,11 @@ export const FRAME_HATS_SCRIPT = `
         var text = one.text.slice(cut[0], Math.min(cut[1], cut[0] + ${FRAME_HATS_LINE_MAX}));
         if (!/\\S/.test(text)) return;
         var pieces = hatsPieces(one, cut[0], cut[0] + text.length);
-        var shown = hatsShownOf(pieces, clipFor, shift, range);
+        var shown = hatsShownOf(pieces, clipFor, range);
         if (!shown) return;
         var hit = document.elementFromPoint(shown.first.left + shown.first.width / 2, shown.first.top + shown.first.height / 2);
         if (!hit || !(element.contains(hit) || hit.contains(element) || shown.first.element.contains(hit) || hit.contains(shown.first.element))) return;
-        flat.push({ pieces: pieces, text: text, field: one.field || null, base: cut[0], shift: shift, pre: one.pre, code: code });
+        flat.push({ pieces: pieces, text: text, field: one.field || null, base: cut[0], pre: one.pre, code: code });
         lines.push({
           owner: owner, base: (one.index || 0) * 10000000 + (one.field || one.pre ? cut[0] : 0), text: text, from: shown.from, to: Math.min(shown.to, text.length),
           top: shown.first.top, left: shown.first.left, font: Number.parseFloat(getComputedStyle(shown.first.element).fontSize) || 14,
@@ -329,26 +339,33 @@ export const FRAME_HATS_SCRIPT = `
     hatsRound = { seq: data.seq, lines: flat };
     post({ type: "hats-lines", document: documentId, seq: data.seq, lines: lines, values: values });
   }
-  // The rectangles of characters AT to TO of a line, which the window draws a flash or highlight over; none when no end was asked for.
+  // The rectangles of characters AT to TO of a line, which the window draws a flash or highlight over; none when no end was asked for. A text box's are cut to the part of it that shows: the words it has scrolled out of sight lie outside it, over other text.
   function hatsBoxes(line, at, to, mirrors, range) {
     var out = [];
     if (!line || !Number.isSafeInteger(at) || !Number.isSafeInteger(to) || at < 0 || to <= at || to > line.text.length) return out;
     line.pieces.forEach(function (piece) {
       var start = Math.max(at, piece.at), end = Math.min(to, piece.at + (piece.to - piece.from));
-      var node = piece.node, scrolled = 0;
+      var node = piece.node, sight = null;
       if (end <= start || out.length >= 64) return;
       if (line.field) {
         if (!line.field.isConnected) return;
+        sight = hatsSight(line.field);
         var mirror = mirrors.get(line.field) || hatsMirror(line.field);
         mirrors.set(line.field, mirror);
         node = mirror.firstChild;
-        // The copy never scrolls, and the box may have scrolled since the read, so its scroll is read here and not taken from the read's shift.
-        scrolled = line.field.scrollTop;
       }
       if (!node || !node.isConnected) return;
       try {
         range.setStart(node, piece.from + start - piece.at); range.setEnd(node, piece.from + end - piece.at);
-        Array.prototype.forEach.call(range.getClientRects(), function (rect) { if (out.length < 64) out.push([rect.left, rect.top - scrolled, rect.width, rect.height]); });
+        Array.prototype.forEach.call(range.getClientRects(), function (rect) {
+          var left = rect.left, top = rect.top, width = rect.width, height = rect.height;
+          if (sight) {
+            left = Math.max(left, sight.left); top = Math.max(top, sight.top);
+            width = Math.min(rect.right, sight.right) - left; height = Math.min(rect.bottom, sight.bottom) - top;
+            if (width <= 0 || height <= 0) return;
+          }
+          if (out.length < 64) out.push([left, top, width, height]);
+        });
       } catch (e) { return; }
     });
     return out;
@@ -373,7 +390,7 @@ export const FRAME_HATS_SCRIPT = `
           try {
             range.setStart(node, piece.from + at - piece.at); range.setEnd(node, piece.from + at - piece.at + 1);
             var rect = range.getBoundingClientRect();
-            point = [rect.left + rect.width / 2, rect.top + line.shift];
+            point = [rect.left + rect.width / 2, rect.top];
           } catch (e) { point = null; }
         }
       }

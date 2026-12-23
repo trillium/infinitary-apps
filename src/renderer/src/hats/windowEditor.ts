@@ -29,6 +29,7 @@ import { actOnCardLine, type CardActResult, type CardBoxes, measureCardLine } fr
 import {
   edgeIn,
   elementAt,
+  fieldSight,
   type HatLine,
   lineMoved,
   mirrorOf,
@@ -316,13 +317,11 @@ function before(a: Point, b: Point): boolean {
 }
 
 /** The rectangles of a range of characters laid out in a text node, as the page draws them. */
-function rectsIn(node: Text, from: number, to: number, shiftY: number): DOMRect[] {
+function rectsIn(node: Text, from: number, to: number): DOMRect[] {
   const range = document.createRange();
   range.setStart(node, from);
   range.setEnd(node, to);
-  return [...range.getClientRects()].map(
-    (rect) => new DOMRect(rect.left, rect.top + shiftY, rect.width, rect.height),
-  );
+  return [...range.getClientRects()];
 }
 
 /** What both editors of the window share: the actions a window has no meaning for, and following a link. */
@@ -815,7 +814,7 @@ export class WindowEditor extends WindowEditorBase {
         const a = Math.max(from, piece.at);
         const b = Math.min(to, piece.at + length);
         if (b > a)
-          out.push(...rectsIn(piece.node, piece.from + a - piece.at, piece.from + b - piece.at, 0));
+          out.push(...rectsIn(piece.node, piece.from + a - piece.at, piece.from + b - piece.at));
       }
     }
     return out;
@@ -1029,7 +1028,15 @@ export class BoxEditor extends WindowEditorBase {
         range.type === "line"
           ? this.document.offsetAt(new Position(last, this.document.lineAt(last).text.length))
           : this.document.offsetAt(range.end);
-      return rectsIn(node, from, to, -this.field.scrollTop);
+      // The words a box has scrolled out of sight lie outside it, over other text.
+      const sight = fieldSight(this.field);
+      return rectsIn(node, from, to).flatMap((rect) => {
+        const left = Math.max(rect.left, sight.left);
+        const top = Math.max(rect.top, sight.top);
+        const width = Math.min(rect.right, sight.right) - left;
+        const height = Math.min(rect.bottom, sight.bottom) - top;
+        return width > 0 && height > 0 ? [new DOMRect(left, top, width, height)] : [];
+      });
     } finally {
       mirror.remove();
     }

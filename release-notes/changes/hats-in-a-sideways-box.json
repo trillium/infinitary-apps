@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "hats-in-a-sideways-box",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Each hat names the word under it in a one-line box scrolled sideways",
+      "body": "When a one-line text box held more words than it shows and was scrolled sideways, its Cursorless hats stayed on the words that had gone out of sight. Naming the hat over one word could remove another you could not see. Each hat now sits over the word it names, and a flash or highlight lands on that word, in a card's boxes and in the window's own.",
+      "picture": {
+        "dark": "hats-in-a-sideways-box-dark.webp",
+        "light": "hats-in-a-sideways-box-light.webp",
+        "alt": "A card whose one-line box is scrolled to its last words, by Priya before noon, then printed twice, with a hat over each word"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

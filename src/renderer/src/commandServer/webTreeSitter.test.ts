@@ -49,7 +49,6 @@ function codeEditor(languageId: string, code: string): WindowEditor {
       shown: { from: 0, to: text.length },
       top: at * 20,
       left: 0,
-      yShift: 0,
     }),
   );
   return new WindowEditor(

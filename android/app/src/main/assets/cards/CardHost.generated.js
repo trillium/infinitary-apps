@@ -315799,6 +315799,22 @@ ${startersHtml()}`;
       })
     }
   });
+  function panelComputerLoad(load) {
+    if (!load) return { status: "unknown" };
+    return {
+      status: load.status,
+      runs: load.runs.map((run) => ({
+        taskId: run.taskId,
+        state: run.state,
+        ahead: run.ahead,
+        ...run.priority === void 0 ? {} : { priority: run.priority },
+        demand: { cpu: run.demand.cpu, memoryBytes: run.demand.memoryBytes },
+        ...run.reason === void 0 ? {} : { reason: run.reason },
+        ...run.ageMs === void 0 ? {} : { ageMs: run.ageMs },
+        ...run.runningMs === void 0 ? {} : { runningMs: run.runningMs }
+      }))
+    };
+  }
   const RESOURCE_SAMPLE_MS = 250;
   const RESOURCE_MAX_SAMPLE_MS = 5e3;
   const RESOURCE_MAX_AGE_MS = 1e4;
@@ -315990,7 +316006,8 @@ ${startersHtml()}`;
       computers: view.computers.map((computer) => ({
         computerId: computer.computerId,
         label: computer.label,
-        reading: panelReading(computer.reading)
+        reading: panelReading(computer.reading),
+        load: panelComputerLoad(computer.load)
       }))
     };
   }

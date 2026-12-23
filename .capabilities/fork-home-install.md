@@ -3,11 +3,11 @@
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
-- Present in the tree: `scripts/fork-home-install.sh` `docs/rebuild.md` `tests/fork-home-install.test.ts` `AGENTS.md`
+- Present in the tree: `scripts/fork-home-install.sh` `scripts/fork-build-chain.sh` `docs/rebuild.md` `tests/fork-home-install.test.ts` `AGENTS.md`
 
 ## What
 
-`scripts/fork-home-install.sh` reads the running bundle's source commit from its `self-map.json`, fetches fork main and compares: when the running commit already holds main it prints one line and exits, building nothing. When main is newer it asks `app-switch.sh facts` about the saved data (any change stops it until `--accept-data-change`), builds main in a temporary worktree with `electron-builder.fork.yml` and the fork's sign hook, runs `scripts/verify-fork-release.mjs artifact`, installs the bundle beside the running one with `app-switch.sh install` (which runs `codesign --verify --deep --strict`) and starts `app-switch.sh switch --detach --wait-idle --wait-hold`. The switch keeps the old bundle in the side folder, leaves the run agent's plist and its environment keys alone, restarts the agents and puts the old bundle back when the new one does not answer. The first mate runs it as a recurring job on the home after the nightly upstream merge, in the captain's window (`docs/rebuild.md`, "The nightly home install"), and the app's own update then carries each build to the work computers.
+`scripts/fork-home-install.sh` reads the running bundle's source commit from its `self-map.json`, fetches fork main and compares: when the running commit already holds main it prints one line and exits, building nothing. When main is newer it asks `app-switch.sh facts` about the saved data (a change stops it until `--accept-data-change`; a refusal or an unreadable fact stops it for good), builds main in a temporary worktree with `electron-builder.fork.yml` and the fork's sign hook, runs `scripts/verify-fork-release.mjs artifact`, installs the bundle beside the running one with `app-switch.sh install` (which runs `codesign --verify --deep --strict`) and starts `app-switch.sh switch --detach --wait-idle --wait-hold`. The switch keeps the old bundle in the side folder, leaves the run agent's plist and its environment keys alone, restarts the agents and puts the old bundle back when the new one does not answer; the next run prints how that switch ended. The first mate runs it as a recurring job on the home after the nightly upstream merge, at 2:00 AM with its switch waiting for the hold's end at 6:30 AM (`docs/rebuild.md`, "The nightly home install"), and the app's own update then carries each build to the work computers.
 
 ## Why
 
@@ -15,7 +15,7 @@ The computers ran different versions because two were installed by hand past a h
 
 ## Where it lives
 
-scripts/fork-home-install.sh, docs/rebuild.md ("The nightly home install"), tests/fork-home-install.test.ts, AGENTS.md (one line under the Signing rule).
+scripts/fork-home-install.sh, scripts/fork-build-chain.sh (shared with app-hotfix.sh), docs/rebuild.md ("The nightly home install"), tests/fork-home-install.test.ts, AGENTS.md (one line under the Signing rule).
 
 ## Checked against upstream
 

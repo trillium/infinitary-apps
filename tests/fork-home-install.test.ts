@@ -285,6 +285,47 @@ describe.runIf(onMac)("scripts/fork-home-install.sh", () => {
     expect(existsSync(w.switched)).toBe(true);
   });
 
+  it("stops with a reason that --accept-data-change cannot cure when main is behind the home's saved data", () => {
+    const w = world();
+    w.advance("src/core/storage/migrations.ts", "export const MIGRATIONS = [1];\n");
+    // The home's record holds two migrations, which main's one cannot open.
+    const db = join(w.data, "firstmate.db");
+    execFileSync("sqlite3", [
+      db,
+      "create table schema_migrations(version integer); insert into schema_migrations values (1),(2);",
+    ]);
+    const r = install(w, ["--accept-data-change"]);
+    expect(r.status, r.stderr + r.stdout).toBe(4);
+    expect(r.stderr).toContain("cannot open the home's saved data");
+    expect(r.stderr).toContain("--accept-data-change does not help");
+    expect(existsSync(w.marker)).toBe(false);
+  });
+
+  it("prints how the last switch ended when it was not switched, even when the home runs main", () => {
+    const w = world();
+    const run = join(w.apps, ".switch/20261221-020000-1");
+    mkdirSync(run, { recursive: true });
+    writeFileSync(
+      join(run, "result.json"),
+      JSON.stringify({ state: "rolled-back", reason: "the new build did not answer" }),
+    );
+    symlinkSync(run, join(w.apps, ".switch/last"));
+    const r = install(w);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(r.stdout).toContain("the last switch ended rolled-back");
+    expect(r.stdout).toContain("the new build did not answer");
+  });
+
+  it("stops when the release check refuses the build and installs nothing", () => {
+    const w = world();
+    w.advance("app.txt", "two\n");
+    const r = install(w, ["--verify-release", "exit 1"]);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("the release check refused the build");
+    expect(readdirSync(w.side)).toEqual([]);
+    expect(existsSync(w.switched)).toBe(false);
+  });
+
   it("stops when the build fails and installs nothing", () => {
     const w = world();
     w.advance("app.txt", "two\n");

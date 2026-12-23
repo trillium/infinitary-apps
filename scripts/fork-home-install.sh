@@ -12,14 +12,15 @@
 #   rehearsal: [--app-switch <script>] [--build <cmd>] [--verify-release <cmd>]
 #
 # In order it:
+#   0. prints how the last switch ended when it was not "switched" (the switch outlives this script);
 #   1. reads the running bundle's source commit and version from Contents/Resources/self-map.json;
 #   2. fetches the branch (default origin main) and compares: when the running commit already
 #      holds fork main, it prints one line saying so and exits 0, building and touching nothing;
 #   3. with --check it stops there, printing the commits, and exits 10 when main is newer;
 #   4. otherwise asks app-switch.sh facts about main's saved data and goes on only for "same";
-#      any other verdict stops it (exit 4), since a build that changes the data format leaves the
-#      running build unable to open the data: the captain is told and --accept-data-change is the
-#      yes for a later run (app-switch.sh then copies the data first and says where);
+#      any other verdict stops it (exit 4): "changes" leaves the running build unable to open the
+#      data, so the captain is told and --accept-data-change is the yes for a later run (app-switch.sh
+#      then copies the data first and says where); "refuses" and "unknown" are not helped by it;
 #   5. builds main in a temporary worktree with the steps in the header of electron-builder.fork.yml
 #      (signed by the fork's sign hook), runs verify-fork-release.mjs artifact and asks
 #      app-switch.sh install, which verifies the signature (codesign --verify --deep --strict)
@@ -79,12 +80,20 @@ LIVE="$APP_DIR/Infinitary.app"
 REPO="$(cd "$REPO" && pwd -P)"
 SWITCH_OPTS=(--app-dir "$APP_DIR" --side-dir "$SIDE_DIR" --data-dir "$DATA_DIR" --repo "$REPO")
 git_repo() { git -C "$REPO" "$@"; }
-# plutil prints a value only when the key exists (macOS 15 writes its missing-key error to standard output).
-map_get() { local v; if v="$(plutil -extract "$2" raw -o - "$1/Contents/Resources/self-map.json" 2>/dev/null)"; then printf '%s\n' "$v"; fi; }
+source "$SCRIPT_DIR/fork-build-chain.sh"
 
 LIVE_COMMIT="$(map_get "$LIVE" commit)"
 LIVE_VERSION="$(map_get "$LIVE" version)"
 [[ "$LIVE_COMMIT" =~ ^[0-9a-f]{40}$ ]] || fail "$LIVE names no source commit in Resources/self-map.json, so it cannot be compared with $REMOTE/$BRANCH" 1
+
+# The switch runs detached and this script is gone before it ends, so the next run reports how it ended:
+# without this a rolled-back or failed switch would go unseen and main's bundle would be tried again each night.
+last_out="$("$APP_SWITCH" status "${SWITCH_OPTS[@]}" 2>/dev/null || true)"
+last_state="$(printf '%s\n' "$last_out" | sed -n 's/.*"state": *"\([a-z-]*\)".*/\1/p' | head -1)"
+if [[ -n "$last_state" && "$last_state" != "switched" ]]; then
+  say "the last switch ended $last_state:"
+  printf '%s\n' "$last_out"
+fi
 
 # A failed fetch must never read as "current": a home that cannot see main would then never update.
 git_repo fetch --quiet "$REMOTE" "$BRANCH" || fail "could not fetch $BRANCH from $REMOTE in $REPO" 1
@@ -143,11 +152,17 @@ gate_saved_data() { # gate_saved_data <bundle> <what>
   verdict="$(printf '%s\n' "$out" | sed -n 's/^app-switch: saved data (\([a-z]*\)): .*/\1/p' | head -1)"
   sentence="$(printf '%s\n' "$out" | sed -n 's/^app-switch: saved data ([a-z]*): //p' | head -1)"
   if [[ "$verdict" != "same" ]]; then
-    if [[ "$ACCEPT_DATA" == 1 && "$verdict" == "changes" ]]; then
-      say "saved data changes, accepted: $sentence The running build cannot open the data after the new one has run; the switch copies it first and says where."
-      return
+    if [[ "$verdict" == "changes" ]]; then
+      if [[ "$ACCEPT_DATA" == 1 ]]; then
+        say "saved data changes, accepted: $sentence The running build cannot open the data after the new one has run; the switch copies it first and says where."
+        return
+      fi
+      fail "stopped: $2 changes the saved data: $sentence The running build cannot open the data after the new one has run. The captain must be told; run again with --accept-data-change once they agree." 4
     fi
-    fail "stopped: the saved-data check of $2 says ${verdict:-unreadable}: ${sentence:-$out}. The captain must be told; run again with --accept-data-change once they agree." 4
+    if [[ "$verdict" == "refuses" ]]; then
+      fail "stopped: $2 cannot open the home's saved data, which is newer than it reads: $sentence It runs once main catches up; --accept-data-change does not help." 4
+    fi
+    fail "stopped: the saved-data check of $2 could not read a fact (${verdict:-unreadable}): ${sentence:-$out}. Fix that first; --accept-data-change does not help." 4
   fi
   say "saved data: $sentence"
 }
@@ -185,27 +200,7 @@ if [[ -z "$DEST" ]]; then
 
   APP_OUT="$WT/dist/mac-universal/Infinitary.app"
   export INFINITARY_RELEASE_VERSION="$NEW_VERSION" HOTFIX_VERSION="$NEW_VERSION" HOTFIX_COMMIT="$TARGET"
-  if [[ -n "$BUILD" ]]; then
-    say "building with the stand-in: $BUILD"
-    (cd "$WT" && bash -c "$BUILD") || fail "the build failed" 1
-  else
-    grep -q -- "electron-builder --mac dir --universal --config electron-builder.fork.yml" "$WT/electron-builder.fork.yml" \
-      || fail "the header of electron-builder.fork.yml at $TARGET no longer names the build steps this script runs; follow that header by hand" 1
-    say "building $NEW_VERSION (signed through the fork's sign hook)"
-    # Chained with &&: set -e does not reach a subshell that `|| fail` follows, so a failed step would be skipped over.
-    (
-      cd "$WT" \
-        && pnpm install --frozen-lockfile \
-        && node scripts/generate-messages.ts --compiled \
-        && node scripts/build-tailscale.ts \
-        && pnpm exec electron-vite build \
-        && node scripts/generate-self-source.mjs \
-        && node scripts/release-notes.ts generate --dev --out packaging/generated/release-notes.json \
-        && pnpm exec electron-builder --mac dir --universal --config electron-builder.fork.yml \
-          -c.extraMetadata.version="$NEW_VERSION" -c.mac.bundleShortVersion="$BUILD_CORE" -c.mac.bundleVersion="$BUILD_CORE" \
-        && node scripts/verify-local-codesign.mjs --packaged "$APP_OUT"
-    ) || fail "the build failed" 1
-  fi
+  fork_build_chain "$WT" "$NEW_VERSION" "$BUILD_CORE" "$BUILD" || fail "the build failed" 1
   [[ -d "$APP_OUT" ]] || fail "the build left no $APP_OUT" 1
 
   if [[ -n "$VERIFY_RELEASE" ]]; then

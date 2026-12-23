@@ -286,7 +286,7 @@ A slow feature, a wrong word or a defect with a workaround is not one: it follow
 7. **Answers on record.**
    The proof's standing yes is for live outages on the fork only and is limited to separate copies, test data, no sign-ins, no plan allowance and no cost.
    If the home stops answering during the hold, a ready fix switches in at 6:30 AM, when the hold ends, not before.
-   The nightly install runs where "The nightly home install" puts it (2:00 AM, the captain's later answer on FORK-159's card); a hold that covers that time makes its switch wait until the hold ends.
+   The nightly install's switch starts at 6:30 AM, outside the hold, not at 2:00 AM; its build may start earlier ("The nightly home install").
 
 The packaging run signs with this Mac's real material (`docs/local-code-signing.md`), so whoever runs the script, the script itself checks nothing here, runs it only where the captain's standing direction for that Mac covers fork builds and installs, and asks first elsewhere.
 
@@ -325,7 +325,7 @@ In order, it:
 
 1. reads the running bundle's source commit and version from `Contents/Resources/self-map.json`;
 2. fetches the branch (`--remote` and `--branch`, default `origin main`) and compares: when the running commit already holds main, it prints one line saying the home runs fork main and exits 0, so the job stays quiet; a fetch that fails exits 1, never reads as current; `--check` stops here and exits 10 when main is newer;
-3. asks `app-switch.sh facts` about main's saved data and goes on only for `same`; any other verdict exits 4, since a build that changes the data leaves the running build unable to open it, and `--accept-data-change` is the yes for a later run, which the switch then backs up first;
+3. asks `app-switch.sh facts` about main's saved data and goes on only for `same`; any other verdict exits 4: `changes` leaves the running build unable to open the data, and `--accept-data-change` is the yes for a later run, which the switch then backs up first, while `refuses` (the data is newer than main reads) and `unknown` (a fact could not be read) name their reason and are not helped by it;
 4. builds main in a temporary worktree with the steps in the header of `electron-builder.fork.yml`, named `X.Y.Z+YYYYMMDD.HHMM` after the larger of the running version's and main's newest `v` tag's upstream version (`--core` and `--version` name another), runs `scripts/verify-fork-release.mjs artifact`, and installs it beside the running bundle with `app-switch.sh install`, which runs `codesign --verify --deep --strict` on the bundle and its copy; a bundle of main's commit already in the side folder is used without building again, so a switch that was refused is repeated by running the script again;
 5. starts `app-switch.sh switch --detach --wait-idle --wait-hold`.
 
@@ -336,15 +336,18 @@ The build is heavy: run it under `infinitary-load-axi run`.
 
 ### The job
 
-The first mate sets the recurring job on the home, after the nightly upstream merge, and follows the captain's window answer on FORK-159's card:
+The first mate sets the recurring job on the home, after the nightly upstream merge.
+It follows the captain's window answer on FORK-159's card, run at 2:00 AM when the hold covers that time, and the captain's answer on the hotfix lane's card (6:30 AM, when the hold ends), so the build starts at 2:00 AM and the switch, which `--wait-hold` leaves to the one-shot job, starts at 6:30 AM, outside the hold:
 
-- **nightly:** run at 2:00 AM;
+- **nightly:** run at 2:00 AM; the switch waits for the hold's end;
 - **idle:** run as soon as a build is ready and nobody is at the app;
 - **ask:** build, and raise one card per build with Install now and Not yet.
 
-The job runs the script with `--check` first and stays quiet when the home already runs fork main.
-Exit status: 0 current or the switch started, 1 failed, 2 bad usage, 4 the saved data would change, 10 (`--check`) main is newer.
+The script itself stays quiet when the home already runs fork main, so the job needs no check of its own first.
+Each run starts by printing how the last switch ended when it was not `switched`, which the job reports: the switch outlives the script, and a rolled-back build of main's commit would otherwise be tried again every night unseen.
+Exit status: 0 current or the switch started, 1 failed, 2 bad usage, 4 the saved data would change or cannot be read, 10 (`--check`) main is newer.
 `--app-dir`, `--side-dir`, `--data-dir` and `--repo` move the folders; `--build`, `--verify-release` and `--app-switch` stand in the build, the release check and the switch for a rehearsal, which is how `tests/fork-home-install.test.ts` runs it on a scratch repository and home.
+`scripts/app-hotfix.sh` and this script share one build chain, `scripts/fork-build-chain.sh`.
 
 ## Upgrading the whole fleet
 

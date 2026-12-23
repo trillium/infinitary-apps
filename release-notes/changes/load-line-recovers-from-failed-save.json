@@ -1,9 +1,17 @@
 {
-  "entries": [],
-  "exclusions": [
+  "entries": [
     {
       "id": "load-line-recovers-from-failed-save",
-      "reason": "The load line retries a failed or unreadable holds file on the next check or claim instead of refusing every run until a restart; it has no view of its own, so there is nothing to photograph or note."
+      "kind": "fix",
+      "area": "crew",
+      "title": "Heavy runs start again after a full disk frees up",
+      "body": "When a computer ran short of disk space, one failed save made every heavy run refuse to start until Infinitary restarted. The line now tries again on its next check, and runs start as soon as saving works.",
+      "noPicture": "No screen changes: a refused run now starts or waits as it did before the failed save.",
+      "noDocsSite": "No page covers the load line's saved holds.",
+      "provenance": {
+        "origin": "change"
+      }
     }
-  ]
+  ],
+  "exclusions": []
 }

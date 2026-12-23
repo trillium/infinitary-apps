@@ -1725,8 +1725,8 @@ describe("a group left holding only exited processes (#1139)", () => {
   });
 });
 
-// SCR-486: one failed save of the holds, or an unreadable holds file at start, refused
-// every claim and listing until the app restarted, though the folder had recovered.
+// A failed save of the holds, or an unreadable holds file at start, refuses claims only
+// until the next check finds the folder or file working again.
 describe("a load line whose holds could not be kept", () => {
   const joinedAt = Date.parse("2026-11-30T05:59:00Z");
   const alive = { value: true };
@@ -1754,7 +1754,14 @@ describe("a load line whose holds could not be kept", () => {
       chmodSync(dirname(stateFile), 0o500);
       alive.value = false; // The next check drops the run and must save the change.
       try {
-        await vi.advanceTimersByTimeAsync(10_000);
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        try {
+          await vi.advanceTimersByTimeAsync(10_000);
+          expect(warn).toHaveBeenCalledTimes(1);
+          expect(String(warn.mock.calls[0]?.[0])).toContain("EACCES");
+        } finally {
+          warn.mockRestore();
+        }
         await expect(line.forTask("INF-7905").claim(second)).rejects.toThrow(
           "holds could not be kept",
         );

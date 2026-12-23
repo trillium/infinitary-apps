@@ -1755,6 +1755,8 @@ export class LoadLine {
   }
 
   private fail(error: unknown, store: "read" | "save"): void {
+    // The first cause stays and is logged once; later passes only see the line's own refusal.
+    if (this.failure) return;
     this.failure = error;
     this.failed = store;
     console.warn(`[load-line] could not keep the load holds (${store}): ${String(error)}`);

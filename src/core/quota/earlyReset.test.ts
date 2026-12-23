@@ -510,7 +510,8 @@ describe("the same limit refused again after its hold ended early", () => {
     const read = async (mine: number, second: number) => {
       at.pass(15 * MINUTE);
       at.side(null).rows = [
-        sensed("mine", at.now(), { session: 100, week: mine }),
+        // Each account is read at a moment of its own, so either's room can be the newer word.
+        sensed("mine", at.now() - 5 * MINUTE, { session: 100, week: mine }),
         sensed("second", at.now(), { session: 100, week: second }),
       ];
       await at.read();
@@ -526,9 +527,12 @@ describe("the same limit refused again after its hold ended early", () => {
     expect(at.sent).toHaveLength(2);
   });
 
-  it("takes a spent session for no word on the week that was refused", async () => {
+  it.each<[string, { session: number; week?: number }]>([
+    ["a spent session", { session: 0, week: 98 }],
+    ["a reading that leaves the week out", { session: 60 }],
+  ])("takes %s for no word on the week that was refused", async (_what, said) => {
     const at = fleet();
-    const read = async (left: { session: number; week: number }) => {
+    const read = async (left: { session: number; week?: number }) => {
       at.pass(15 * MINUTE);
       at.side(null).rows = [sensed("mine", at.now(), left)];
       await at.read();
@@ -537,7 +541,7 @@ describe("the same limit refused again after its hold ended early", () => {
     at.side("mini").accounts = [
       held("token", { spentHold: { since: at.now(), resetsAt: NAMED_RESET } }),
     ];
-    await read({ session: 0, week: 98 });
+    await read(said);
     await read({ session: 100, week: 98 });
     expect(at.sent).toHaveLength(1);
   });
@@ -567,6 +571,13 @@ describe("the same limit refused again after its hold ended early", () => {
       at.pass(15 * MINUTE);
       await read();
     }
+    expect(ordersToMini()).toBe(1);
+
+    // Try again ends the home's own hold, and its numbers still trail the refusal.
+    at.pass(15 * MINUTE);
+    at.side(null).accounts = [signedIn("mine")];
+    at.side(null).rows = [sensed("mine", at.now(), { session: 100, week: 98 })];
+    await at.read();
     expect(ordersToMini()).toBe(1);
   });
 });

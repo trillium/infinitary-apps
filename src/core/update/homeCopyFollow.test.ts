@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import type { UpdateStatus } from "@shared/update";
 import { describe, expect, it, vi } from "vitest";
@@ -101,7 +101,7 @@ describe("a fork build following its home's own copy", () => {
     expect(r.swaps).toEqual([
       {
         bundle: r.bundle,
-        staged: join(r.dir, "data", "followed-copy", HOME_VERSION, "Infinitary.app"),
+        staged: expect.stringContaining(join(r.dir, "data", "followed-copy", HOME_VERSION)),
         previous: join(r.dir, "data", "followed-copy", "previous", "0.8.14-alpha.113-1-1000.app"),
       },
     ]);
@@ -212,7 +212,7 @@ describe("a fork build following its home's own copy", () => {
     expect(existsSync(r.swaps[0]?.staged as string)).toBe(true);
   });
 
-  // The review of this change: every kept first mate's view has its own route over one folder.
+  // Every kept first mate's view has its own route over one followed-copy folder.
   it("keeps one route's copy when another route on the folder unfollows or fetches", async () => {
     const dir = scratchDir("home-copy-follow-two-");
     const other = "0.8.20-alpha.22";
@@ -231,10 +231,22 @@ describe("a fork build following its home's own copy", () => {
     expect(waiting.swaps).toHaveLength(1);
   });
 
+  it("leaves a held copy as it is when another route follows the same version and its copy is refused", async () => {
+    const dir = scratchDir("home-copy-follow-same-");
+    const holder = route({ dir });
+    const refused = route({ dir, staged: { identity: "0123456789abcdef" } });
+    expect(await holder.checker.follow?.(HOME_VERSION)).toEqual({ ok: true });
+    expect((await refused.checker.follow?.(HOME_VERSION))?.ok).toBe(false);
+    expect(await holder.checker.installFollowed?.(HOME_VERSION, () => true)).toEqual({ ok: true });
+    expect(holder.swaps).toHaveLength(1);
+    // The holder's bundle is the one it checked: the other route unpacked elsewhere.
+    expect(dirname(holder.swaps[0]?.staged as string)).not.toBe(refused.fetch.mock.calls[0]?.[0]);
+  });
+
   it("starts no swap whose unpacked copy is gone", async () => {
     const r = route();
     await r.checker.follow?.(HOME_VERSION);
-    rmSync(join(r.dir, "data", "followed-copy", HOME_VERSION), { recursive: true });
+    rmSync(r.fetch.mock.calls[0]?.[0] as string, { recursive: true });
     expect(await r.checker.installFollowed?.(HOME_VERSION, () => true)).toEqual({
       ok: false,
       problem: m.updateNotFollowed(),

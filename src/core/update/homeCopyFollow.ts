@@ -60,19 +60,21 @@ const safe = (text: string) => text.replace(/[^\w.+-]/g, "_");
  * followed-copy folder. A route's unpacked copy, and one whose swap started, are not another
  * route's to remove, so the versions each holds are kept per folder, never per route.
  */
-const held = new Map<string, Map<object, { version: string; swapping: boolean }>>();
+type Held = { version: string; folder: string; swapping: boolean };
+const held = new Map<string, Map<object, Held>>();
+let routes = 0;
 
-function hold(root: string, route: object, entry: { version: string; swapping: boolean } | null) {
-  const routes = held.get(root) ?? new Map();
-  held.set(root, routes);
-  if (entry) routes.set(route, entry);
-  else if (!routes.get(route)?.swapping) routes.delete(route);
+function hold(root: string, route: object, entry: Held | null) {
+  const mine = held.get(root) ?? new Map();
+  held.set(root, mine);
+  if (entry) mine.set(route, entry);
+  else if (!mine.get(route)?.swapping) mine.delete(route);
 }
 
 /** Removes every unpacked copy under `root` that no route holds; the replaced bundles and markers stay. */
 function clearCopies(root: string): void {
   if (!existsSync(root)) return;
-  const keep = new Set([...(held.get(root)?.values() ?? [])].map((entry) => safe(entry.version)));
+  const keep = new Set([...(held.get(root)?.values() ?? [])].map((entry) => entry.folder));
   for (const name of readdirSync(root))
     if (name !== KEPT && name !== TRIED && !keep.has(name))
       rmSync(join(root, name), { recursive: true, force: true });
@@ -95,6 +97,8 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
   let followed: { version: string; staged: string } | undefined;
   let busy = false;
   const route = {};
+  // Its own folder under the version's name: another route following the same version must not unpack over this route's checked copy.
+  const mark = `${(routes += 1)}`;
   let fetching: AbortController | undefined;
 
   const follow = async (version: string): Promise<AppFollowResult> => {
@@ -117,7 +121,9 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
     const controller = new AbortController();
     fetching = controller;
     try {
-      const folder = join(root, safe(version));
+      const name = `${safe(version)}.${mark}`;
+      const folder = join(root, name);
+      hold(root, route, { version, folder: name, swapping: false });
       clearCopies(root);
       mkdirSync(folder, { recursive: true });
       // A copy that is not taken is not kept: 1.3 GB each, and never installed.
@@ -125,7 +131,10 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
       try {
         return await check(folder, bundle, version, controller.signal, () => (kept = true));
       } finally {
-        if (!kept) clearCopies(root);
+        if (!kept) {
+          hold(root, route, null);
+          clearCopies(root);
+        }
       }
     } finally {
       busy = false;
@@ -172,7 +181,6 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
         final: true,
       };
     followed = { version, staged };
-    hold(root, route, { version, swapping: false });
     keep();
     return { ok: true };
   };
@@ -189,7 +197,7 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
         ? base.installFollowed(version, stillWanted)
         : { ok: false, problem: m.updateNotFollowed() };
     if (wanted.version !== version || !bundle) return { ok: false, problem: m.updateNotFollowed() };
-    // Another route's unfollow or fetch may have removed it; a swap with nothing to rename would put the old app back.
+    // Something outside this route, such as a disk cleanup, may have removed it; a swap with nothing to rename would put the old app back.
     if (!existsSync(wanted.staged)) {
       followed = undefined;
       hold(root, route, null);
@@ -213,10 +221,10 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
         // Written before the app quits, so a swap that did not take is known when it opens again.
         mkdirSync(join(root, TRIED), { recursive: true });
         writeFileSync(join(root, TRIED, safe(version)), "");
-        hold(root, route, { version, swapping: true });
+        hold(root, route, { version, folder: `${safe(version)}.${mark}`, swapping: true });
         options.swap({ bundle, staged: wanted.staged, previous });
       } catch {
-        hold(root, route, { version, swapping: false });
+        hold(root, route, { version, folder: `${safe(version)}.${mark}`, swapping: false });
         options.saving.release();
         return { ok: false, problem: m.updateHomeCopyNoStart() };
       }

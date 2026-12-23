@@ -315,6 +315,13 @@
     <string name="accountsCustomApiPause">إيقاف مؤقت</string>
     <string name="accountsCustomApiPausedHint">متوقف مؤقتًا. استأنف لاستخدام هذه النماذج.</string>
     <string name="accountsCustomApiPrepareFailed">تعذّر على نائب القبطان تجهيز هذا الاتصال. حاول مرة أخرى.</string>
+    <string name="accountsCustomApiPresetLines">تبدأ النماذج التي تضيفها من هذا الخادم مجانية وعلى «أعمال بسيطة فقط». الأسعار تحت الاسم والسعر؛ و«أعمال بسيطة فقط» في سطر النموذج المحفوظ.</string>
+    <string name="accountsCustomApiPresetLlamaCpp">llama.cpp server</string>
+    <string name="accountsCustomApiPresetLlamaCppPort">يستمع خادم llama.cpp إلى المنفذ 9931 افتراضيًا. تستخدم الإصدارات الأقدم وأمثلة Docker المنفذ 8080: غيّر العنوان إن كان هذا حالك.</string>
+    <string name="accountsCustomApiPresetMlx">MLX server</string>
+    <string name="accountsCustomApiPresetOllama">Ollama</string>
+    <string name="accountsCustomApiPresetSizes">لا يذكر هذا الخادم حجم النافذة. اكتب الأحجام لكل سطر، أو استخدم الأحجام التي يقترحها الحفظ.</string>
+    <string name="accountsCustomApiPresetsLabel">ابدأ من خادم محلي</string>
     <string name="accountsCustomApiPriceCacheRead">قراءة الذاكرة المؤقتة</string>
     <string name="accountsCustomApiPriceCacheWrite">كتابة الذاكرة المؤقتة</string>
     <string name="accountsCustomApiPriceFree">مجاني</string>

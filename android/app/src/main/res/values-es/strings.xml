@@ -306,6 +306,13 @@
     <string name="accountsCustomApiPause">Pausar</string>
     <string name="accountsCustomApiPausedHint">En pausa. Reanuda para usar estos modelos.</string>
     <string name="accountsCustomApiPrepareFailed">Tu primer oficial no pudo preparar esta conexión. Vuelve a intentarlo.</string>
+    <string name="accountsCustomApiPresetLines">Los modelos que añadas desde este servidor empiezan como Gratis y Solo trabajo simple. Los precios están en Nombre y precio; Solo trabajo simple está en la línea del modelo guardado.</string>
+    <string name="accountsCustomApiPresetLlamaCpp">llama.cpp server</string>
+    <string name="accountsCustomApiPresetLlamaCppPort">El servidor de llama.cpp escucha por defecto en el puerto 9931. Las compilaciones antiguas y los ejemplos de Docker usan el puerto 8080: cambia la dirección si es tu caso.</string>
+    <string name="accountsCustomApiPresetMlx">MLX server</string>
+    <string name="accountsCustomApiPresetOllama">Ollama</string>
+    <string name="accountsCustomApiPresetSizes">Este servidor no indica el tamaño de ventana. Escribe los tamaños de cada línea o usa los que ofrece Guardar.</string>
+    <string name="accountsCustomApiPresetsLabel">Empezar con un servidor local</string>
     <string name="accountsCustomApiPriceCacheRead">Lectura de caché</string>
     <string name="accountsCustomApiPriceCacheWrite">Escritura de caché</string>
     <string name="accountsCustomApiPriceFree">Gratis</string>

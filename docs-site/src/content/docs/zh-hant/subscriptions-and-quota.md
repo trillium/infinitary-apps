@@ -34,6 +34,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "2e1518e1d11daa32"
+  "#start-from-a-local-server":
+    "8122edc24152a554"
   "#keeping-a-model-to-simple-work":
     "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
@@ -347,6 +349,15 @@ ChatGPT 可以給 Codex 帳號一些已儲存的重設。
 當伺服器完全沒有提供大小時，若模型的推理設定檔在目錄中列出了大小，就會顯示 **使用這些大小**，按下即可填入兩項，之後仍可修改；你的伺服器本身的上限可能低於目錄中的數值。
 **儲存** 會在船員能使用之前檢查每個模型。
 接著你可以在 **模型** 看板上，選擇船員是否使用這些模型。
+
+### 從本機伺服器開始 {#start-from-a-local-server}
+
+如果伺服器執行在你自己的電腦上，請按位址上方的 **Ollama**、**llama.cpp server** 或 **MLX server**，不必自己輸入位址。
+按鈕會填入名稱、伺服器常用的位址、Chat Completions 格式和無金鑰，然後像 **從伺服器取得** 一樣列出伺服器的模型。
+Ollama 使用 `http://localhost:11434/v1`，llama.cpp 使用 `http://localhost:9931/v1`，MLX 使用 `http://localhost:8080/v1`；舊版 llama.cpp 和 Docker 範例改用 8080 連接埠，如果你的是這樣，請修改位址。
+未加密的 HTTP 在傳送任何內容之前仍需要你的批准。
+之後新增的每個模型都以 **免費** 和 **僅限簡單工作** 開始：價格在 **名稱和價格** 中修改，**僅限簡單工作** 在已儲存模型的那一行修改。**儲存** 會把這些模型放在 **模型** 看板的 **簡單**。
+llama.cpp 會說明其上下文視窗，從而填入模型的大小；Ollama 和 MLX 不說明，所以請輸入大小，或使用 **儲存** 提供的大小。
 
 ### 將模型限定為簡單工作 {#keeping-a-model-to-simple-work}
 

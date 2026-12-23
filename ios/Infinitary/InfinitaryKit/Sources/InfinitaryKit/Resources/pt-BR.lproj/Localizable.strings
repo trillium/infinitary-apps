@@ -288,6 +288,13 @@
 "accountsCustomApiPause" = "Pausar";
 "accountsCustomApiPausedHint" = "Pausada. Retome para usar estes modelos.";
 "accountsCustomApiPrepareFailed" = "Seu imediato não conseguiu preparar esta conexão. Tente de novo.";
+"accountsCustomApiPresetLines" = "Os modelos que você adiciona deste servidor começam como Grátis e Somente trabalho simples. Os preços ficam em Nome e preço; Somente trabalho simples fica na linha do modelo salvo.";
+"accountsCustomApiPresetLlamaCpp" = "llama.cpp server";
+"accountsCustomApiPresetLlamaCppPort" = "O servidor llama.cpp escuta na porta 9931 por padrão. Builds antigos e exemplos de Docker usam a porta 8080: mude o endereço se for o seu caso.";
+"accountsCustomApiPresetMlx" = "MLX server";
+"accountsCustomApiPresetOllama" = "Ollama";
+"accountsCustomApiPresetSizes" = "Este servidor não informa o tamanho da janela. Digite os tamanhos de cada linha ou use os que Salvar oferece.";
+"accountsCustomApiPresetsLabel" = "Começar com um servidor local";
 "accountsCustomApiPriceCacheRead" = "Leitura de cache";
 "accountsCustomApiPriceCacheWrite" = "Gravação de cache";
 "accountsCustomApiPriceFree" = "Grátis";

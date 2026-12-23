@@ -288,6 +288,13 @@
 "accountsCustomApiPause" = "Pause";
 "accountsCustomApiPausedHint" = "Paused. Resume to use these models.";
 "accountsCustomApiPrepareFailed" = "Your first mate could not prepare this connection. Try again.";
+"accountsCustomApiPresetLines" = "Models you add from this server start Free and Simple work only. Prices are under Name and price; Simple work only is on the saved model’s line.";
+"accountsCustomApiPresetLlamaCpp" = "llama.cpp server";
+"accountsCustomApiPresetLlamaCppPort" = "llama.cpp server listens on port 9931 by default. Older builds and Docker examples use port 8080: change the address if yours does.";
+"accountsCustomApiPresetMlx" = "MLX server";
+"accountsCustomApiPresetOllama" = "Ollama";
+"accountsCustomApiPresetSizes" = "This server does not state a window size. Type each line’s sizes, or use the sizes Save offers.";
+"accountsCustomApiPresetsLabel" = "Start from a local server";
 "accountsCustomApiPriceCacheRead" = "Cache read";
 "accountsCustomApiPriceCacheWrite" = "Cache write";
 "accountsCustomApiPriceFree" = "Free";

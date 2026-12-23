@@ -1126,6 +1126,19 @@ describe("ModelSlots - Simple work only (docs/routing.md)", () => {
     expect(saved.simpleOnly).toEqual([freeKey]);
   });
 
+  it("places a line a form kept to Simple on a computer that runs work, once its saved connection is listed", () => {
+    const onComputer: AccountModels = { ...custom, accountId: "mini0:acct-remote" };
+    const other = { provider: free.provider, id: "gemma-paid" };
+    const { slots, setAccounts } = build([]);
+    slots.remoteSimpleOnly.draft("mini0", "draft-1", [free.id]);
+    slots.remoteSimpleOnly.save("mini0", "draft-1", "acct-remote");
+    setAccounts([{ ...onComputer, models: [free, other] }]);
+    slots.reconcile();
+    expect(slots.slotsOf(free)).toEqual(["low"]);
+    expect(slots.view().models.find((row) => row.id === free.id)?.simpleOnly).toBe(true);
+    expect(slots.view().models.find((row) => row.id === other.id)?.simpleOnly).toBeUndefined();
+  });
+
   it("forgets the fact with its provider", () => {
     const { slots, settings } = build([custom]);
     slots.setSimpleOnly(freeKey, true);

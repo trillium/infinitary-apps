@@ -288,6 +288,13 @@
 "accountsCustomApiPause" = "Приостановить";
 "accountsCustomApiPausedHint" = "На паузе. Возобновите, чтобы использовать эти модели.";
 "accountsCustomApiPrepareFailed" = "Ваш старпом не смог подготовить это подключение. Попробуйте снова.";
+"accountsCustomApiPresetLines" = "Модели, добавленные с этого сервера, начинаются как «Бесплатно» и «Только простая работа». Цены — в разделе «Название и цена», а «Только простая работа» — на строке сохранённой модели.";
+"accountsCustomApiPresetLlamaCpp" = "llama.cpp server";
+"accountsCustomApiPresetLlamaCppPort" = "Сервер llama.cpp по умолчанию слушает порт 9931. Старые сборки и примеры Docker используют порт 8080: измените адрес, если у вас так.";
+"accountsCustomApiPresetMlx" = "MLX server";
+"accountsCustomApiPresetOllama" = "Ollama";
+"accountsCustomApiPresetSizes" = "Этот сервер не сообщает размер окна. Введите размеры для каждой строки или используйте те, что предложит «Сохранить».";
+"accountsCustomApiPresetsLabel" = "Начать с локального сервера";
 "accountsCustomApiPriceCacheRead" = "Чтение кеша";
 "accountsCustomApiPriceCacheWrite" = "Запись в кеш";
 "accountsCustomApiPriceFree" = "Бесплатно";

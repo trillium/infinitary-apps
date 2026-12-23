@@ -34,6 +34,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "2e1518e1d11daa32"
+  "#start-from-a-local-server":
+    "8122edc24152a554"
   "#keeping-a-model-to-simple-work":
     "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
@@ -347,6 +349,15 @@ Chaque modèle ajouté depuis la liste reprend les tailles de contexte et de sor
 Quand le serveur n’indique aucune taille, un modèle dont le profil de raisonnement en indique dans le catalogue propose **Utiliser ces tailles**, qui remplit les deux pour que vous les modifiiez ; les limites de votre serveur peuvent être plus basses que celles du catalogue.
 **Enregistrer** vérifie chaque modèle avant que votre équipage puisse l’utiliser.
 Vous choisissez ensuite sur le tableau **Modèles** si votre équipage utilise ces modèles.
+
+### Partir d’un serveur local {#start-from-a-local-server}
+
+Si le serveur tourne sur votre propre ordinateur, appuyez sur **Ollama**, **llama.cpp server** ou **MLX server** au-dessus de l’adresse plutôt que de la saisir.
+Le bouton renseigne le nom, l’adresse habituelle du serveur, le format Chat Completions et aucune clé, puis liste les modèles du serveur comme le fait **Récupérer depuis le serveur**.
+Ollama utilise `http://localhost:11434/v1`, llama.cpp utilise `http://localhost:9931/v1` et MLX utilise `http://localhost:8080/v1` ; les anciennes versions de llama.cpp et les exemples Docker utilisent le port 8080, donc modifiez l’adresse si c’est le cas.
+Le HTTP non chiffré demande toujours votre approbation avant tout envoi.
+Chaque modèle ajouté ensuite démarre en **Gratuit** et **Travail simple uniquement** : modifiez les prix sous **Nom et prix**, et **Travail simple uniquement** sur la ligne du modèle enregistré. **Enregistrer** place ces modèles au niveau **Simple** sur le tableau **Modèles**.
+llama.cpp indique sa fenêtre de contexte, qui remplit la taille du modèle ; Ollama et MLX n’en indiquent aucune, donc saisissez les tailles ou utilisez celles que propose **Enregistrer**.
 
 ### Limiter un modèle au travail simple {#keeping-a-model-to-simple-work}
 

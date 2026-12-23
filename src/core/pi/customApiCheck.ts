@@ -749,6 +749,13 @@ export async function listCustomApiModels(
     }
     if (models.size && [...models.values()].every((model) => !model.context && !model.output))
       await readModelInfoSizes(transport, models, signal);
+    // Only llama.cpp's own list names itself as the owner, so no other server is asked for /props.
+    if (
+      models.size === 1 &&
+      data.every((entry) => objectOf(entry)?.owned_by === "llamacpp") &&
+      [...models.values()].every((model) => !model.context)
+    )
+      await readServedWindow(transport, models, signal);
     // Deliberately discard endpoints, executable settings, headers, prices and
     // other capabilities. Only IDs, stated limits, the not-a-chat-model mark and
     // the named reasoning levels are kept, and a listing cannot check or
@@ -800,6 +807,30 @@ async function readModelInfoSizes(
     );
     if (context !== undefined) model.context = context;
     if (output !== undefined) model.output = output;
+  }
+}
+
+/**
+ * llama.cpp's server states the window it was started with in `/props` as
+ * `default_generation_settings.n_ctx`, and its model list states none. Read only
+ * for a server that lists one model, whose window that is; a router that lists
+ * several would answer for none of them, and only a list that names llama.cpp as
+ * its owner asks at all. The answer is optional, so any failure
+ * leaves the list as it was.
+ */
+async function readServedWindow(
+  transport: CustomApiTransport,
+  models: Map<string, CustomListedModel>,
+  signal?: AbortSignal,
+): Promise<void> {
+  const [model] = models.values();
+  if (!model) return;
+  try {
+    const response = await transport.request("props", undefined, signal);
+    const window = objectOf(objectOf(await response.json())?.default_generation_settings)?.n_ctx;
+    if (positiveInteger(window)) model.context = window;
+  } catch {
+    // The window stays unstated; Save asks for it as for any server that states none.
   }
 }
 

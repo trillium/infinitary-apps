@@ -153,12 +153,13 @@ function seededNotes(notes: readonly SeededNote[]): string {
  */
 function minutesApart(): { notes: SeededNote[]; newest: string } {
   const now = Date.now();
+  const newest = { id: "note-upstream", title: "Upstream 0.8.21 is in the fork" };
   const notes = [
     { id: "note-allowance", title: "Weekly allowance summary", createdAt: now - 30 * 60_000 },
     { id: "note-talon", title: "Talon log review finished", createdAt: now - 12 * 60_000 },
-    { id: "note-upstream", title: "Upstream 0.8.21 is in the fork", createdAt: now - 2 * 60_000 },
+    { ...newest, createdAt: now - 2 * 60_000 },
   ];
-  return { notes, newest: notes[2].title };
+  return { notes, newest: newest.title };
 }
 
 test("the outside command goes to a card by its id and presses its Done", async () => {

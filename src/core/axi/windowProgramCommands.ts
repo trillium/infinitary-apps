@@ -51,6 +51,7 @@ export type OpenableCard = { id: string; title: string; createdAt?: number };
 /** `card open`'s part of the card command's usage line. */
 // i18n-exempt: a terminal command's usage, never shown in the window
 export const CARD_OPEN_VERB = "open --newest [--on <screen>]";
+// i18n-exempt: a terminal command's usage, never shown in the window
 const CARD_OPEN_USAGE = `card ${CARD_OPEN_VERB}`;
 
 const CARD_OPEN_FLAGS = ["--newest", "--on"] as const;
@@ -224,6 +225,7 @@ export function windowProgramCommands({
       typeof onFlag === "string" ? onFlag : HERE_SCREEN,
       newest.id,
     ]);
+    // i18n-exempt: a terminal command's answer, never shown in the window
     return printed(
       args,
       {

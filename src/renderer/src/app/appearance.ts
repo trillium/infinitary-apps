@@ -331,7 +331,6 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     sendOpensConversation: true,
     hatsLineHeight: true,
     cursorlessCardCursor: true,
-    },
     hatsPaneShapes: true,
     taskKeyNames: false,
     ambientMusic: false,
@@ -453,6 +452,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setCursorlessCardCursor: (cursorlessCardCursor) => {
       set({ cursorlessCardCursor });
       saveAppearance("cursorlessCardCursor", { cursorlessCardCursor });
+    },
     setHatsPaneShapes: (hatsPaneShapes) => {
       set({ hatsPaneShapes });
       saveAppearance("hatsPaneShapes", { hatsPaneShapes });

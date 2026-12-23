@@ -6503,6 +6503,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     ],
     "hats-line-height": true,
     "cursorless-card-cursor": true,
+    "hats-pane-shapes": true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,

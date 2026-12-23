@@ -122,8 +122,8 @@ Không có gì ở đó có thể thay đổi trong ứng dụng; xem [Quản l�
   **Tự mô tả chủ đề riêng** bắt đầu tin nhắn đó, và **Gỡ bỏ** gỡ chủ đề của riêng bạn đang được dùng.
   Các chủ đề của bạn có trên mọi máy tính, nên **Gỡ bỏ** gỡ một chủ đề khỏi tất cả máy tính, và một máy tính đang dùng nó sẽ quay về **Tối** hoặc **Sáng**.
 - **Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng** bật sẵn và hiển thị danh sách thẻ, thẻ và cuộc trò chuyện thành các cột trên cửa sổ rộng.
-- **Viết mã nhiệm vụ bằng tên dự án** tắt theo mặc định.
-  Khi bật, mã nhiệm vụ hiện là `lighthouse-4` thay vì `LIGH-4`; chỉ cách viết mã thay đổi, và cả hai dạng đều tìm ra nhiệm vụ.
+- **Viết mã nhiệm vụ bằng tên dự án** bật sẵn, nên mã nhiệm vụ hiện là `lighthouse-4` thay vì `LIGH-4`.
+  Khi tắt, mã lại hiện là `LIGH-4`; chỉ cách viết mã thay đổi, và cả hai dạng đều tìm ra nhiệm vụ.
 - **Mở thẻ mới từ số thẻ mới** bật sẵn.
   Bên dưới cuộc trò chuyện và danh sách thẻ, nhấn “3 mới” cạnh “66 thẻ” sẽ mở thẻ mới đầu tiên, rồi thẻ tiếp theo.
   Khi tắt, “3 mới” ở đó chỉ là một con số.

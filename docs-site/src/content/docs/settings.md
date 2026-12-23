@@ -177,8 +177,8 @@ A new day starts at 4:00 AM, your crew keeps working behind the cover, and the s
   **Describe your own** starts that message, and **Remove** takes away the theme of yours you have on.
   Your themes are on every computer, so **Remove** takes one off all of them, and a computer that had it on goes back to **Dark** or **Light**.
 - **Show views side by side on wide windows** is on by default and shows the card list, the card and the conversation as columns on a wide window.
-- **Write task keys with project names** is off by default.
-  Turn it on and a task key reads `lighthouse-4` instead of `LIGH-4`; only how keys are written changes, and either form finds the task.
+- **Write task keys with project names** is on by default, so a task key reads `lighthouse-4` instead of `LIGH-4`.
+  Turned off, it reads `LIGH-4` again; only how keys are written changes, and either form finds the task.
 - **Open new cards from the new count** is on by default.
   Under the conversation and the card list, pressing "3 new" beside "66 cards" opens the first new card, then the next.
   Turned off, "3 new" there is only a count.

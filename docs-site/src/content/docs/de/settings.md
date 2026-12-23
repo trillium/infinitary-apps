@@ -124,8 +124,8 @@ Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in *
   **Eigenes beschreiben** beginnt diese Nachricht, und **Entfernen** löscht das eigene Design, das du gerade trägst.
   Deine Designs gibt es auf jedem Computer, deshalb nimmt **Entfernen** eines von allen, und ein Computer, der es trug, kehrt zu **Dunkel** oder **Hell** zurück.
 - **Ansichten in breiten Fenstern nebeneinander zeigen** ist standardmäßig an und zeigt in einem breiten Fenster die Kartenliste, die Karte und die Unterhaltung als Spalten.
-- **Aufgabenschlüssel mit Projektnamen schreiben** ist standardmäßig aus.
-  Wenn du es einschaltest, lautet ein Aufgabenschlüssel `lighthouse-4` statt `LIGH-4`; nur die Schreibweise ändert sich, und beide Formen finden die Aufgabe.
+- **Aufgabenschlüssel mit Projektnamen schreiben** ist standardmäßig an, also lautet ein Aufgabenschlüssel `lighthouse-4` statt `LIGH-4`.
+  Ausgeschaltet lautet er wieder `LIGH-4`; nur die Schreibweise ändert sich, und beide Formen finden die Aufgabe.
 - **Neue Karten über die Anzahl neuer Karten öffnen** ist standardmäßig an.
   Unter der Unterhaltung und der Kartenliste öffnet ein Druck auf „3 neu“ neben „66 Karten“ die erste neue Karte, dann die nächste.
   Ausgeschaltet ist „3 neu“ dort nur eine Anzahl.

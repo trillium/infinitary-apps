@@ -4,6 +4,7 @@ import { DEFAULT_DICTATION, dictationKeySchema } from "@shared/dictation";
 import { DEFAULT_HATS, hatsSettingsSchema } from "@shared/hats";
 import { DEFAULT_LIVE_VOICE_STYLE } from "@shared/liveVoiceStyle";
 import { appearanceSchema, DEFAULT_CREW_LABELS } from "@shared/preferences";
+import { taskKeyNamesValue } from "@shared/settingValues";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ComputerDictation } from "./computerDictation";
@@ -594,24 +595,29 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().zen).toBeUndefined();
   });
 
-  // FORK-89's approved plan: Task keys is off by default, and its on is kept
-  // in its own row, which an older build's stricter look never meets.
-  it("keeps task keys drawn with project names only in their own row, and reads off without one", () => {
+  // FORK-89's approved plan keeps Task keys in its own row, which an older
+  // build's stricter look never meets; the fork's rule for an asked feature
+  // ships it on, and an older fork build draws names only for a
+  // row saying true.
+  it("keeps task keys drawn with project names in their own row, on until a look saves them off", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
     const readRow = (key: string) =>
-      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
-    expect(settings.getAppearance().taskKeyNames).toBeUndefined();
-    settings.setAppearance({ theme: "dark", taskKeyNames: true });
-    expect(readRow("task-key-names")).toBeDefined();
-    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
-      "taskKeyNames",
-    );
-    settings.setAppearance({ theme: "light", washStrength: 30 });
-    expect(new SettingsStore(db).getAppearance().taskKeyNames).toBe(true);
-    settings.setAppearance({ theme: "light", taskKeyNames: false });
-    expect(readRow("task-key-names")).toBeUndefined();
-    expect(new SettingsStore(db).getAppearance().taskKeyNames).toBeUndefined();
+      (db.prepare("SELECT value FROM settings WHERE key = ?").get(key) as { value: string } | undefined)
+        ?.value;
+    const named = () => taskKeyNamesValue(new SettingsStore(db).getAppearance());
+    expect(named()).toEqual({ on: true });
+    settings.setAppearance({ theme: "dark", washStrength: 30 });
+    expect(readRow("task-key-names")).toBe("true");
+    expect(named()).toEqual({ on: true });
+    settings.setAppearance({ theme: "dark", taskKeyNames: false });
+    expect(readRow("task-key-names")).toBe("false");
+    expect(readRow("appearance")).not.toContain("taskKeyNames");
+    settings.setAppearance({ theme: "light", washStrength: 40 });
+    expect(named()).toEqual({ on: false });
+    settings.setAppearance({ theme: "light", taskKeyNames: true });
+    expect(readRow("task-key-names")).toBe("true");
+    expect(named()).toEqual({ on: true });
   });
 
   // Hiding personal details on screen is on from the start (docs/private-details.md); showing them is kept in its own

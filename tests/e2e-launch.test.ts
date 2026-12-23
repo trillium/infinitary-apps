@@ -9,7 +9,8 @@ import { openDatabase } from "../src/core/storage/db";
 import { SettingsStore } from "../src/core/storage/settingsStore";
 import { DEFAULT_HATS } from "../src/shared/hats";
 import { PHONE_PUSH_RELAY } from "../src/shared/phonePush";
-import { seedHatsOff } from "./e2e/hatsOff";
+import { taskKeyNamesValue } from "../src/shared/settingValues";
+import { seedHatsOff, seedTaskKeyNamesOff } from "./e2e/hatsOff";
 import { builtAppDir, finishAfterExit, hermeticEnv } from "./e2e/launch";
 import { scratchDir } from "./helpers/scratchDirs";
 
@@ -190,5 +191,43 @@ describe("the launcher's hats-off seed", () => {
     openDatabase(home, 1).close();
 
     expect(seedHatsOff(home)).toBe("ask");
+  });
+});
+
+// Write task keys with project names ships on, and journeys read and press
+// keys by their short codes, so a launch saves it off as it does the hats.
+describe("the launcher's task key names seed", () => {
+  it("saves names off in a fresh home beside the hats and files no task", () => {
+    const home = temporaryCheckout();
+
+    expect(seedHatsOff(home)).toBe("seeded");
+    expect(seedTaskKeyNamesOff(home)).toBe("seeded");
+
+    const db = openDatabase(home);
+    try {
+      const settings = new SettingsStore(db);
+      expect(taskKeyNamesValue(settings.getAppearance())).toEqual({ on: false });
+      expect(settings.getHats().enabled).toBe(false);
+      expect((db.prepare("SELECT COUNT(*) AS n FROM tasks").get() as { n: number }).n).toBe(0);
+    } finally {
+      db.close();
+    }
+  });
+
+  it("keeps names a journey saved on", () => {
+    const home = temporaryCheckout();
+    const db = openDatabase(home);
+    const settings = new SettingsStore(db);
+    settings.setAppearance({ ...settings.getAppearance(), taskKeyNames: true });
+    db.close();
+
+    expect(seedTaskKeyNamesOff(home)).toBe("kept");
+
+    const again = openDatabase(home);
+    try {
+      expect(taskKeyNamesValue(new SettingsStore(again).getAppearance())).toEqual({ on: true });
+    } finally {
+      again.close();
+    }
   });
 });

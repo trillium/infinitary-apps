@@ -481,6 +481,7 @@ Open `http://<computer>:47625/live` in a browser, where `<computer>` is the Tail
 This computer and your own devices on your tailnet can open it; other devices and other sites' pages cannot.
 The newest call shows large, and pressing another in the list of recent calls below it shows that one.
 Keys, tokens and passwords in a call are hidden, but your own words, paths and what came back are shown.
+A command that can carry a key, such as one that adds a custom API or signs in to a code host with a key, shows its name without what you gave it or what came back.
 It is on by default; turn the switch off and nothing is kept and the page stops answering.
 Calls a crewmate makes while it works on another of your computers, commands you run on a computer that only controls your first mate, and programs run under `infinitary-load-axi run` do not show.
 

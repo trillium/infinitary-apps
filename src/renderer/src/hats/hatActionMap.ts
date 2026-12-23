@@ -109,11 +109,19 @@ export async function annotateFrame(frame: HTMLIFrameElement | null): Promise<HT
   return box;
 }
 
-/** Reference: Point at starts, and the words under the hat in a card's body are its pick. */
-export async function referenceAtTarget(target: HatTarget): Promise<void> {
+/**
+ * Reference: Point at starts, and `pick` takes the words under the hat in a
+ * card's body as its pick. The words are selected after Point at, which clears
+ * the page's selection as it turns on; on already, it is not pressed off.
+ */
+export async function referenceAtTarget(
+  target: HatTarget,
+  pick: (() => Promise<void>) | undefined,
+): Promise<void> {
   const frame = frameOf(target);
-  await runOnTarget("cards.point-at", target);
-  if (frame && annotatableCard(frame)) await annotateFrame(frame);
+  if (!target.cardId || useShellStore.getState().pointAtCard !== target.cardId)
+    await runOnTarget("cards.point-at", target);
+  if (pick && frame && annotatableCard(frame)) await pick();
 }
 
 /** Type deaf: the project of the task under the hat is the only one the window shows. */

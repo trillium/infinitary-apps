@@ -544,7 +544,11 @@ abstract class WindowEditorBase implements EditableTextEditor {
   }
 
   async showReferences(range?: Range): Promise<void> {
-    await referenceAtTarget(this.hatTarget(range));
+    const words = range ?? targetedOn(this) ?? (this.selections[0] as Range | undefined);
+    await referenceAtTarget(
+      this.hatTarget(range),
+      words && !words.isEmpty ? () => this.toggleLineComment([words]) : undefined,
+    );
   }
 
   async revealDefinition(range?: Range): Promise<void> {

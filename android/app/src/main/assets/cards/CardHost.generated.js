@@ -304409,8 +304409,8 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
       if (data.document !== documentId) return;
       cursorStepQuestion(data.step === -1 ? -1 : 1, data.fromButtons === true, data.top);
     } else if (data.type === "annotate-selection") {
-      // The phone's own Annotate in the selection's menu: the words selected now open the popover with its comment ready.
-      if (data.document === documentId) selectedAnnotation(true);
+      // The phone's own Annotate in the selection's menu, and Cursorless's comment: the words selected now open the popover with its comment ready. Visual mode or the cursor ends with the words kept, or the box taking focus would end it and clear them.
+      if (data.document === documentId && selectedAnnotation(true)) visualEnd(true, true);
     } else if (data.type === "reveal") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || !Number.isSafeInteger(data.start)) return;
       var stamp = document.querySelector("[data-inf-revision-offer]");
@@ -304844,7 +304844,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-3v+1+bK9RxrMZ34mOE48a9fqRuhd9az+Kt6K3TgcWMA=";
+  const FRAME_BRIDGE_SHA256 = "sha256-VCj/X6qDQJK7Wfz3aBcLQ9MYVCIG7xTMflcPRLRNtFk=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

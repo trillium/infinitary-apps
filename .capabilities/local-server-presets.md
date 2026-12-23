@@ -14,7 +14,7 @@ A local model should take one press to connect, and a small local model should n
 
 ## Where it lives
 
-src/renderer/src/accounts/CustomPresets.tsx, customApiPresets.ts, CustomApiForm.tsx (a small hook), src/core/pi/customApiCheck.ts, customApiAccounts.ts, src/core/routing/remoteSimpleOnly.ts, docs/custom-api.md
+src/renderer/src/accounts/CustomPresets.tsx, customApiPresets.ts, CustomApiForm.tsx (a small hook), src/core/pi/customApiCheck.ts, customApiAccounts.ts, src/core/routing/remoteSimpleOnly.ts, docs/custom-api.md. Small hooks in upstream files: src/core/routing/modelSlots.ts, src/core/pi/customApiTransport.ts, src/core/dispatcher/signInActions.ts, src/core/homeAccountStartup.ts, src/core/services.ts, src/shared/customApi.ts, scripts/second-copies-ledger.ts, and the accounts word files in every language. The fork's own files: CustomApiFormModels.tsx, useHomeSimpleOnly.ts and customApi.css.
 
 ## Checked against upstream
 

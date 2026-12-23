@@ -58,7 +58,15 @@ export async function placeWords(words: string, frame: HTMLIFrameElement) {
       (one, index) => index > line && one.inFrame?.frame === frame && one.text.trim() !== "",
     );
     if (!editors.page) throw new Error("no page editor");
-    return { page: editors.page, line, from, to: from + words.length, next, pageLines };
+    return {
+      page: editors.page,
+      code: editors.code ?? [],
+      line,
+      from,
+      to: from + words.length,
+      next,
+      pageLines,
+    };
   } finally {
     scan.release();
   }

@@ -82,4 +82,20 @@ test("a take on card words starts visual mode, replaces any mark, and pre and po
   await expect.poll(() => cursorDrawn()).toBe(false);
   await expect.poll(selected).toContain("queue");
   expect(await selected()).toContain((pageLines[next]?.text ?? "").slice(0, 3));
+
+  // A take over two lines of a block of code, put first so both lines are in view, is one visual selection too, where the page's own block take would leave a selection no key moves.
+  await inCardBody(ANNOTATION_TITLE, () => {
+    const added = document.createElement("pre");
+    added.innerHTML =
+      '<code class="language-ts">function seal(order) {\n  return order.sent;\n}</code>';
+    document.body.prepend(added);
+  });
+  // A block of code is an editor of its own, whose lines are the block's.
+  const { code } = await placeWords("function seal", frame);
+  expect(code).toHaveLength(1);
+  await code[0]?.setSelections([new Selection(0, 0, 1, 8)], TAKE);
+  await expect.poll(caretDrawn).toBe(true);
+  await expect.poll(selected).toBe("function seal(order) {\n  return");
+  await userEvent.keyboard("e");
+  await expect.poll(selected).toContain("order");
 });

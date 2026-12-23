@@ -386,7 +386,7 @@ abstract class WindowEditorBase implements EditableTextEditor {
   ): Promise<true | null> {
     const first = this.cardLine(start.line);
     const last = this.cardLine(end.line);
-    if (!first || !last || first.code) return null;
+    if (!first || !last) return null;
     for (let at = start.line; at <= end.line; at++) {
       const frame = this.cardLine(at)?.inFrame;
       if (!frame || frame.writable !== 0 || frame.frame !== first.inFrame?.frame) return null;
@@ -632,7 +632,15 @@ export class WindowEditor extends WindowEditorBase {
       // A take, pre or post (SetSelection passes highlightWord) goes to the card's own cursor (`cardTake.ts`).
       const setting = opts?.focusEditor === true && opts.highlightWord !== undefined;
       if (start.line !== end.line) {
-        const marked = setting ? await this.markCardLines(start, end) : null;
+        // A range that ends at the start of a line ends at the end of the line before it, as takeCodeLines reads one.
+        const back = end.character === 0 && end.line > start.line;
+        const last = back
+          ? { line: end.line - 1, character: this.lines[end.line - 1]?.text.length ?? 0 }
+          : end;
+        const marked =
+          setting && last.line > start.line && last.character > 0
+            ? await this.markCardLines(start, last)
+            : null;
         // One block of code in a card's page is a file, and its scopes run over its lines.
         if (marked === null) await this.takeCodeLines(start, end);
         return;

@@ -40,7 +40,8 @@ function priorityBeforePress(writer: TaskWriter, id: string): number {
 /**
  * The captain's fast-path press (`inf:task:fast-path`): on writes priority 0
  * through the record's one writer, and keeps the priority it had in the
- * history entry it writes; off writes back that priority, or normal. It
+ * history entry it writes; off writes back the latest priority other than 0
+ * the history holds (`priorityBeforePress`), or normal. It
  * writes nothing else, so the home's line and each work computer's order
  * follow the priority write as they follow any other (`ComputerLoads.follow`).
  * Pressing it where it already is, or leaving it where it is not, changes nothing.

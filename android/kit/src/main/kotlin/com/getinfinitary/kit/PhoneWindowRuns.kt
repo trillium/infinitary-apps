@@ -239,7 +239,15 @@ class PhoneRunHome(
     @Volatile var pressShown: (PhoneRunButton) -> String? = { PhoneWindowRun.notRun }
 
     override val openCards: List<String> get() = stage().filter { !it.isPast }.map { it.id }
-    override val frontCard: String? get() = front()
+    /** The card last sent to Home, until Home draws it or a moment passes: the workspace's front follows a redraw, so a Done sent right after next would read the old card. */
+    @Volatile private var sent: Pair<String, Long>? = null
+    override val frontCard: String? get() {
+        val actual = front()
+        val last = sent ?: return actual
+        if (actual == last.first || System.nanoTime() - last.second > SENT_HOLD_NANOS) { sent = null; return actual }
+        return last.first
+    }
+    private fun send(card: PhoneCard) { sent = card.id to System.nanoTime(); showCard(card) }
     override val record: PhoneRunRecord? get() = shownRecord()
     override val messageBoxAvailable: Boolean get() = messageBox()
     override val changeRefusal: String? get() = if (canChange()) null else PhoneWindowRun.outOfReach
@@ -247,15 +255,15 @@ class PhoneRunHome(
     override fun page(delta: Int) {
         val ids = openCards
         if (ids.size < 2) return
-        val at = ids.indexOf(front()).coerceAtLeast(0)
-        stage().first { it.id == ids[(at + delta + ids.size) % ids.size] }.let(showCard)
+        val at = ids.indexOf(frontCard).coerceAtLeast(0)
+        stage().first { it.id == ids[(at + delta + ids.size) % ids.size] }.let(::send)
     }
     /** A card awaiting its author never shows, and a put-aside one cannot come back while the phone cannot change anything. */
     override fun show(card: String): PhoneRunGo {
         val target = known().firstOrNull { it.id == card } ?: return PhoneRunGo.None
         if (target.awaiting != null && target.sentBackAt == null) return PhoneRunGo.Refused(PhoneWindowRun.notOnHome)
         if (target.minimized && !canChange()) return PhoneRunGo.Refused(PhoneWindowRun.outOfReach)
-        showCard(target)
+        send(target)
         return PhoneRunGo.Went
     }
     /** The closed rows the board left out are read first and the key looked for again within the ask's time. */
@@ -279,3 +287,5 @@ class PhoneRunHome(
     }
     override fun press(button: PhoneRunButton): String? = pressShown(button)
 }
+
+private const val SENT_HOLD_NANOS = 3_000_000_000L

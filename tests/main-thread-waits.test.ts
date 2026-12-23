@@ -158,6 +158,24 @@ describe("main-thread file and utility waits", () => {
               }
   });
 
+  // Intent: the nightly upstream merge at c6b49504a5 (d:d-rjns2w, the size check's own rule): a rise counts only the files the fork owns, and upstream's code files keep their ledger count.
+  it("counts a rise only in the fork's own files; upstream's code files keep their ledger count", () => {
+    const wait = (path: string): Wait => ({ path, line: 1, call: "readFileSync" });
+    const upstream = new Set(["src/core/upstreamOwned.ts"]);
+    expect(
+      fileProblems(
+        [wait("src/core/upstreamOwned.ts")],
+        { "src/core/upstreamOwned.ts": 1 },
+        [],
+        upstream,
+      ),
+    ).toEqual([]);
+    expect(
+      fileProblems([wait("src/core/forkOwned.ts")], { "src/core/forkOwned.ts": 1 }, [], upstream),
+    ).toHaveLength(1);
+    expect(fileProblems([wait("src/core/upstreamOwned.ts")], {}, [], upstream)).toHaveLength(1);
+  });
+
   it("requires each utility process to be the child whose stop is wrapped", () => {
     for (const receiver of ["utilityProcess", "electron.utilityProcess", "helper"]) {
       for (const access of [".fork", '["fork"]']) {

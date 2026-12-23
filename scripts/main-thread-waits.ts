@@ -5,6 +5,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { baseRef } from "./check-changed.ts";
+import { readUpstreamFiles } from "./upstream-files.ts";
 
 /** The code the main process runs; the window's own code and tests are not it. */
 export const MAIN_PROCESS_ROOTS = ["src/main", "src/core", "src/shared"] as const;
@@ -146,7 +147,12 @@ function fileCounts(files: Wait[]): Counts {
  * list: a held batch's version lists counts its combined code does not hold.
  * The rise is a total, so a split that moves references between files passes.
  */
-export function fileProblems(files: Wait[], ledger: Counts, base: readonly Wait[]): string[] {
+export function fileProblems(
+  files: Wait[],
+  ledger: Counts,
+  base: readonly Wait[],
+  upstream: ReadonlySet<string> = new Set(),
+): string[] {
   const problems: string[] = [];
   const byPath = fileCounts(files);
   const lines = (path: string) =>
@@ -154,13 +160,17 @@ export function fileProblems(files: Wait[], ledger: Counts, base: readonly Wait[
       .filter((file) => file.path === path)
       .map(({ line, call }) => line + ":" + call)
       .join(", ");
-  if (files.length > base.length) {
-    const before = fileCounts([...base]);
-    const rose = Object.entries(byPath)
+  // The rise counts only the files the fork owns. Upstream's own code files (.capabilities/upstream-code-files.txt)
+  // keep their ledger count, as the size check leaves them alone.
+  const forkFiles = files.filter((file) => !upstream.has(file.path));
+  const forkBase = base.filter((file) => !upstream.has(file.path));
+  if (forkFiles.length > forkBase.length) {
+    const before = fileCounts([...forkBase]);
+    const rose = Object.entries(fileCounts(forkFiles))
       .filter(([path, count]) => count > (before[path] ?? 0))
       .map(([path, count]) => `${path} from ${before[path] ?? 0} to ${count} (${lines(path)})`);
     problems.push(
-      `the change adds synchronous file references, ${base.length} at its base and ${files.length} now; moving references between files, as a split does, adds none, so use asynchronous I/O or a worker for the new ones. Check ${rose.join("; ")}`,
+      `the change adds synchronous file references in files the fork owns, ${forkBase.length} at its base and ${forkFiles.length} now; moving references between files, as a split does, adds none, so use asynchronous I/O or a worker for the new ones. Check ${rose.join("; ")}`,
     );
   }
   for (const path of new Set([...Object.keys(ledger), ...Object.keys(byPath)])) {
@@ -260,7 +270,8 @@ function main(): number {
   }
   const base = baseReferences(root, process.env.CHANGE_BASE || baseRef(root), files);
   const ledger = JSON.parse(fs.readFileSync(resolve(root, ledgerPath), "utf8"));
-  problems.push(...waitProblems(waits, LISTED_WAITS), ...fileProblems(files, ledger, base));
+  const upstream = readUpstreamFiles(root).paths;
+  problems.push(...waitProblems(waits, LISTED_WAITS), ...fileProblems(files, ledger, base, upstream));
   for (const problem of problems) console.error(problem);
   if (problems.length) {
     console.error(`main-thread waits: ${problems.length} out of step with the list`);

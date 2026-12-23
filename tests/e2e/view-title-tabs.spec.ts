@@ -126,7 +126,7 @@ test("the window title names the view, and Next tab and Previous tab move betwee
   test.setTimeout(180_000);
   const userDataDir = scratchDir("infinitary-view-title-");
   seed(userDataDir);
-  const launched = await launchApp({ userDataDir });
+  const launched = await launchApp({ userDataDir, withMockProvider: true });
   try {
     const { app, page } = launched;
     await expect(shownCard(page, seeds[0].title)).toBeVisible();
@@ -162,13 +162,24 @@ test("the window title names the view, and Next tab and Previous tab move betwee
       await expect(shownCard(page, seeds[0].title)).toBeVisible();
       await expectTitle(app, page, "Infinitary - Stack");
       await runFromSearch(app, page, "cards.show-info");
-      const { selected } = taskTabs(page);
+      const { tabs, selected } = taskTabs(page);
       await expect(selected).toHaveText(m.taskTabInfo());
       await expectTitle(app, page, `Infinitary - Stack - ${m.taskTabInfo()}`);
-      // The task showed one card, so its tabs are Info and Cards.
+      // The strip's order is the task's: Next tab shows the tab after Info, named by its fixed word.
+      const kinds = await tabs.evaluateAll((all) =>
+        all.map((tab) => tab.getAttribute("data-task-tab") ?? ""),
+      );
+      const next = kinds[(kinds.indexOf("info") + 1) % kinds.length] ?? "";
+      const words: Record<string, string> = {
+        timeline: m.taskTabTimeline(),
+        cards: m.taskTabCards(),
+        files: m.taskTabFiles(),
+        activity: m.taskTabActivity(),
+      };
+      expect(Object.keys(words)).toContain(next);
       await runByName(app, page, "Next tab", "cards.next-tab");
-      await expect(selected).toHaveText(new RegExp(`^${m.taskTabCards()}`));
-      await expectTitle(app, page, `Infinitary - Stack - ${m.taskTabCards()}`);
+      await expect(selected).toHaveAttribute("data-task-tab", next);
+      await expectTitle(app, page, `Infinitary - Stack - ${words[next]}`);
       await runByName(app, page, "Previous tab", "cards.previous-tab");
       await expect(selected).toHaveText(m.taskTabInfo());
       await expectTitle(app, page, `Infinitary - Stack - ${m.taskTabInfo()}`);
@@ -179,7 +190,6 @@ test("the window title names the view, and Next tab and Previous tab move betwee
     await test.step("Settings' tabs are the area's tabs, going round at either end", async () => {
       await pressWindowKey(app, ",", ["meta"]);
       await expect(settingsTabs(page).first()).toHaveAttribute("aria-selected", "true");
-      const count = await settingsTabs(page).count();
       await expectTitle(app, page, `Infinitary - Settings - ${await settingsTabLabel(page, 0)}`);
       await runByName(app, page, "Next tab", "cards.next-tab");
       await expect(settingsTabs(page).nth(1)).toHaveAttribute("aria-selected", "true");
@@ -187,11 +197,13 @@ test("the window title names the view, and Next tab and Previous tab move betwee
       await expectTitle(app, page, `Infinitary - Settings - ${await settingsTabLabel(page, 1)}`);
       await runByName(app, page, "Previous tab", "cards.previous-tab");
       await runByName(app, page, "Previous tab", "cards.previous-tab");
-      await expect(settingsTabs(page).nth(count - 1)).toHaveAttribute("aria-selected", "true");
+      // Some tabs draw only once their facts arrive: the last one is read after they have.
+      const last = settingsTabs(page).last();
+      await expect(last).toHaveAttribute("aria-selected", "true");
       await expectTitle(
         app,
         page,
-        `Infinitary - Settings - ${await settingsTabLabel(page, count - 1)}`,
+        `Infinitary - Settings - ${await last.locator("[data-settings-tab-label]").innerText()}`,
       );
     });
 

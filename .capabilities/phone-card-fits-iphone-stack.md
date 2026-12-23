@@ -19,7 +19,16 @@ ios/Infinitary/InfinitaryApp/PhoneCards.swift (the two `AnyView` calls in `Phone
 
 ## Checked against upstream
 
-TO MEASURE
+Release builds in an iPhone 17 Pro Max simulator on iOS 27.2, opened on the sample's first card. The second column is the main-thread stack in use with the simulator's own 8176K, the third what happens with an iPhone's 1008K.
+
+| Version | Used | With 1008K |
+| --- | --- | --- |
+| Upstream v0.8.20 205dcebba | 1008K | opens, under 16K to spare |
+| Upstream main 8bc38014d | 1056K | closes after about 2 seconds |
+| The fork before this change | 1088K | closes after about 2 seconds |
+| The fork with this change | 800K | opens |
+
+Upstream main has the same chain with two more modifiers, and no box around either side.
 
 ## For the merge
 

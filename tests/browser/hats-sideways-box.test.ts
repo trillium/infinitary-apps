@@ -87,6 +87,7 @@ test("a flash over a word of a one-line box scrolled sideways covers that word, 
     { style: "referenced" as never, editor, range: characters(word.start, word.end) },
   ]);
   const [flash, ...more] = drawn();
+  if (!flash) throw new Error("no flash was drawn");
   expect(more).toEqual([]);
   expect(WORDS.slice(caretAt(box, flash.left + 2), caretAt(box, flash.right - 2))).toBe(word.word);
 

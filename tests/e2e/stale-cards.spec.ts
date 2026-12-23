@@ -3,6 +3,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { STALE_MARK } from "../../src/shared/staleCards";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
@@ -22,6 +23,8 @@ import { expectEndedCard, showCard, shownCard, shownEntry } from "./stack";
 const OVERTAKEN_TITLE = "Keep mini0 out of the runner pool?";
 const NEWER_TITLE = "Which runner takes the first CI job?";
 const MARKED_TITLE = "Check the first CI job after the merge?";
+// The ended card's line opens with the catalog's own words, whatever the fact after them.
+const ENDED_LINE_OPENING = m.cardStaleEndedLine({ fact: "" }).split(":")[0] ?? "";
 const evidence = process.env.FM_STALE_CARDS_EVIDENCE;
 // Set only to retake the release note's hero pair (docs/testing.md, "A hero picture").
 const heroName = process.env.FM_STALE_CARDS_HERO;
@@ -97,10 +100,10 @@ test("an overtaken card ends in place and an unclear one is marked, buttons kept
     // The app's line is in the card's thread beside the body.
     const ended = shownEntry(page);
     await expect(shownCard(page, OVERTAKEN_TITLE)).toBeVisible();
-    await expect(ended).toContainText("No longer applies");
+    await expect(ended).toContainText(ENDED_LINE_OPENING);
     // The change is outlined in red so the picture shows what is new (docs/testing.md, "Capturing pictures of a change").
     await ended
-      .getByText(/No longer applies/)
+      .getByText(ENDED_LINE_OPENING)
       .first()
       .evaluate((el) => {
         (el as HTMLElement).style.outline = "3px solid #e5484d";

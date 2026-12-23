@@ -58,7 +58,12 @@ const otherKinds = [...kinds].filter((kind) => kind !== "intake");
 const queues = (names: string[]) =>
   JSON.stringify(Object.fromEntries(names.map((kind) => [kind, `q-${kind}`])));
 
-type Job = { "runs-on"?: string; strategy?: { matrix?: Record<string, unknown> } };
+type Step = { uses?: string; with?: Record<string, unknown> };
+type Job = {
+  "runs-on"?: string;
+  strategy?: { matrix?: Record<string, unknown> };
+  steps?: Step[];
+};
 const evaluate = (value: string, contexts: Record<string, unknown>) =>
   value.includes("${{") ? workflowValue(value, contexts) : value;
 
@@ -80,6 +85,7 @@ const jobs = files.flatMap((file) => {
     return entries.map((entry) => ({
       name: `${file}:${id}`,
       entry,
+      steps: job.steps ?? [],
       at: (github: Record<string, unknown>, vars: Record<string, string>) =>
         evaluate(runsOn, {
           vars: { MAC_QUEUES: '{"phone":"mini-mac-phone"}', ...vars },
@@ -91,6 +97,12 @@ const jobs = files.flatMap((file) => {
     }));
   });
 });
+
+// The fork's own value of LINUX_QUEUES, as its ledger entry records it.
+const forkQueues = readFileSync(
+  new URL("../.capabilities/intake-checks-on-the-fork-runner.md", import.meta.url),
+  "utf8",
+).match(/`LINUX_QUEUES` reads `(\{[^`]*\})`/)?.[1];
 
 describe("the fork's intake kind", () => {
   it("finds the four checks, and intake among the kinds the workflows read", () => {
@@ -151,5 +163,28 @@ describe("the fork's intake kind", () => {
             job.at(github, withIntake),
             `${job.name} ${JSON.stringify(job.entry)} ${event} ${JSON.stringify(withIntake)}`,
           ).toEqual(job.at(github, without));
+  });
+
+  // The bug: the fork ledger entry checked out in full on the fork's runner
+  // right after a journeys request's non-cone sparse checkout, and found no
+  // .capabilities. That runner reuses one working copy, and actions/checkout
+  // leaves an earlier non-cone job's patterns on for a full checkout.
+  it("checks out only named paths, without cone mode, in every job the fork's runner can take", () => {
+    expect(forkQueues).toBeDefined();
+    const vars = { LINUX_QUEUES: forkQueues ?? "{}" };
+    const labels = new Set(Object.values(JSON.parse(vars.LINUX_QUEUES) as Record<string, string>));
+    const taken = jobs.filter((job) =>
+      Object.values(events).some((github) => labels.has(String(job.at(github, vars)))),
+    );
+    expect(taken.map((job) => job.name)).toEqual(expect.arrayContaining(intake));
+    for (const job of taken)
+      for (const step of job.steps.filter((each) => each.uses?.startsWith("actions/checkout@")))
+        expect(
+          {
+            paths: typeof step.with?.["sparse-checkout"] === "string",
+            cone: step.with?.["sparse-checkout-cone-mode"],
+          },
+          job.name,
+        ).toEqual({ paths: true, cone: false });
   });
 });

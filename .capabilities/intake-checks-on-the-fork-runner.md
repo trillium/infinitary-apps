@@ -26,6 +26,8 @@ The self-hosted Linux runner carries the label `fork-linux-light`, and `LINUX_QU
 Upstream's `gate` kind stays hosted: `journeys.yml`'s `choose-journeys` runs a full `pnpm install` with native builds, and it goes on the runner only once one such run passes there.
 Setting `LINUX_QUEUES` back to `{}` returns every one of these jobs to hosted Ubuntu.
 A job sent to that label waits while the runner is offline, since nothing else carries it.
+The runner reuses one working copy for every job, and `actions/checkout` leaves an earlier job's non-cone sparse patterns on for a later full checkout, which then lacks most of the tree.
+So every job that label takes checks out named paths without cone mode, or nothing: the fork ledger's entry checks out only `.capabilities/`, and `tests/fork-intake-runners.test.ts` fails when a job this value sends there checks out in full or in cone mode.
 
 ## For the merge
 

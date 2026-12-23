@@ -1330,7 +1330,8 @@ Each setting replaces a default the project file sets at its top level for the A
 | --- | --- | --- |
 | `INF_BASE_ID` (the app, `.notifications`, `.widget`, `.tests` and `.uitests` ids derive from it) | `com.getinfinitary.app` | `com.trillium.infinitary` |
 | `INF_TEAM` | `Y44V95NP6K` | `85PWBA3B59` |
-| `INF_DISPLAY_NAME` (the Home Screen name) | Infinitary | Infinitary α |
+| `INF_DISPLAY_NAME` (the Home Screen name) | Infinitary | α and the upstream release the fork carries, such as α 0.8.20 |
+| `MARKETING_VERSION` (the version Settings, About and the computer's Devices list show) | the phone release's own, such as 0.32.0 (`scripts/release-phone.sh`) | that upstream release, such as 0.8.20 |
 | `INF_ICON` | `AppIcon` | `AppIcon-Alpha`, the design skill's app icon with an alpha mark |
 | `INF_LINK_SCHEME` (widget and notification links) | `infinitary` | `infinitary-alpha` |
 | `INF_PUSHES` | `YES` | `NO` |
@@ -1356,9 +1357,21 @@ It shares them with the fork's stable variant instead ("One shared place for the
 
 ## The fork's stable variant
 
-`Stable.xcconfig` builds a second personal build, "Infinitary S", beside the alpha: `INF_BASE_ID` `com.trillium.infinitary.stable`, team `85PWBA3B59`, icon `AppIcon-Stable` (the design skill's app icon with an S mark), link scheme `infinitary-stable` and `INF_PUSHES = NO`.
+`Stable.xcconfig` builds a second personal build, named S and the upstream release such as "S 0.8.20", beside the alpha: `INF_BASE_ID` `com.trillium.infinitary.stable`, team `85PWBA3B59`, icon `AppIcon-Stable` (the design skill's app icon with an S mark), link scheme `infinitary-stable` and `INF_PUSHES = NO`.
 `StableSimulator.xcconfig` is its unsigned simulator build, embedding `SimulatorStable*.entitlements`.
 Neither build is the App Store app, which another team signs; iOS opens a Keychain group or an app group only to apps of one team, so the App Store app stays a separate phone with its own key and the only app that gets card notifications.
+
+## The release a fork phone build names
+
+Both overlays include `UpstreamRelease.xcconfig`, whose `INF_UPSTREAM_RELEASE` is the newest stable release tag of upstream's that the upstream commit the fork carries holds (`.capabilities/upstream-sync.md`), such as `v0.8.20`.
+Each overlay takes it as `MARKETING_VERSION` and ends `INF_DISPLAY_NAME` with it, so every rebuild of the alpha or the stable build names the release it carries with no hand edit, and its build number stays the time stamp its build job passes.
+The name leaves out "Infinitary": a Home Screen label as long as "Infinitary α 0.8.20" is cut short, and the icon already says which app it is.
+Upstream's alpha tags and the fork's own release tags, which carry `-alpha.N` or a `+` build stamp, never name a phone build.
+
+`node scripts/refresh-upstream-release.ts [<upstream commit>]` rewrites the file from that commit's tags (`scripts/upstream-release.ts`); it refuses a commit that holds no stable release tag, or one older than the file records, since either means the clone lacks upstream's tags.
+The merge helper runs it with the merge's upstream side and stages the file (`.capabilities/merge/README.md`, step 3), and `tests/upstream-release.test.ts` fails until the file names the same upstream commit as `.capabilities/upstream-sync.md`.
+So a fork build carrying a newer upstream release is named after it from the merge that brings it in, and the phone builds that follow a merge pick it up.
+iOS reads the Home Screen name from the installed app, so no setting in the app can change it.
 
 ## One shared place for the stable and the alpha
 

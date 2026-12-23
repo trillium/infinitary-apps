@@ -36,9 +36,7 @@ extension PhoneCardPane {
                         let next = typed.drop { $0 != field.id }.dropFirst().first
                         SecureField(PhoneMessages.phoneSecretsAskPlaceholder(), text: Binding(
                             get: { secretValues[field.id] ?? "" },
-                            // An edit makes the values held for a sent file old. Only a changed value counts, since a field
-                            // can write its own back as it is torn down.
-                            set: { if $0 != secretValues[field.id] ?? "" { side.typed = nil }; secretValues[field.id] = $0 }))
+                            set: { secretValues[field.id] = $0 }))
                             .textFieldStyle(.phone).textContentType(.password)
                             .autocorrectionDisabled().textInputAutocapitalization(.never)
                             .focused($secretFocus, equals: field.id)
@@ -56,8 +54,10 @@ extension PhoneCardPane {
                 .font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
             if ask.takesFile { secretFileChoice(ask) }
         }
-        .onAppear { if side.typed?.pass != ask.pass { side.typed = nil } }
-        .onDisappear { secretValues.removeAll() }
+        // A value typed for a field a file has since filled is let go.
+        .onChange(of: ask.fields.filter { $0.filled != nil }.map(\.id), initial: true) { _, filled in
+            for id in filled { secretValues[id] = nil }
+        }
     }
 
     /// Choose file, with what happens to the file said before it is chosen, since it is removed.
@@ -82,8 +82,6 @@ extension PhoneCardPane {
 
     func sendSecretFile(_ ask: PhoneSecretAsk, _ url: URL) {
         side.fileNote = nil
-        // Kept before the send: the card can be raised again, and this pane gone, before the answer arrives.
-        side.typed = .init(pass: ask.pass, values: secretValues)
         perform {
             pending = ask.pass
             defer { pending = nil }
@@ -92,9 +90,7 @@ extension PhoneCardPane {
             case .taken(let removed, let fromICloud):
                 if !removed { side.refused = PhoneMessages.secretsAskDropNotRemoved() }
                 else if fromICloud { side.fileNote = PhoneMessages.phoneSecretsAskFileICloud() }
-            case .refused(let words):
-                side.typed = nil
-                side.refused = words
+            case .refused(let words): side.refused = words
             }
         }
     }
@@ -109,7 +105,6 @@ extension PhoneCardPane {
             switch try await ask.keep(values, home: session) {
             case .kept:
                 secretValues.removeAll()
-                side.typed = nil
                 secretFocus = nil
                 host.chosen = true
                 onSent()

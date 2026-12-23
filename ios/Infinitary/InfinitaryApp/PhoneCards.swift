@@ -176,7 +176,7 @@ struct PhoneCards<Content: View>: View {
             heldIDs = Set(session.openStack.map(\.id)).subtracting(ids)
             if !moving && swipedFrom == nil { bodies.keep(only: ids.isEmpty ? [] : keptCards); bodies.setAside(except: card) }
             sides = sides.filter { ids.contains($0.key) || $0.key == past?.id }; fieldPhotos = fieldPhotos.filter { ids.contains($0.key) || !$0.value.isEmpty }
-            if let past, ids.contains(past.id) { self.past = nil }
+            if let past, ids.contains(past.id) { self.past = nil } else if let past { sides[past.id]?.secrets = [:] }
             reconcileDeckStack()
         }
         // A card that arrives while the focus holds it stirs nothing here, and is kept among the held ones.
@@ -800,21 +800,9 @@ struct PhoneCardSide: Equatable {
     var refused: String?
     /// What became of a chosen file's original, kept here so it outlasts the card raised again with the file's values.
     var fileNote: String?
-    /// What was typed for an ask's other secrets when a file was sent, kept in memory across the card raised again for
-    /// that file. Gone once a pane under the new pass takes it, the file is refused, the values are saved or the card goes.
-    var typed: TypedSecrets?
-
-    struct TypedSecrets: Equatable {
-        /// The pass they were typed under: only a pane under a newer one takes them.
-        let pass: String
-        let values: [String: String]
-
-        /// The values a pane of this ask takes over, none for the fields a file filled.
-        func values(for ask: PhoneSecretAsk?) -> [String: String]? {
-            guard let ask, ask.pass != pass else { return nil }
-            return values.filter { id, _ in ask.fields.contains { $0.id == id && $0.filled == nil } }
-        }
-    }
+    /// What is typed into an ask's masked fields, by field, in memory only. Held here because the pane and its fields
+    /// are drawn again when the card is raised again or relays out; gone once saved or the card goes.
+    var secrets: [String: String] = [:]
 }
 
 struct PhoneCardPane: View {
@@ -840,8 +828,10 @@ struct PhoneCardPane: View {
     let onTask: (String) -> Void
     let onDraft: (String) -> Void
     @State var surfaceHeight: CGFloat = 0
-    /// INF-4239 piece 4: what is typed into an ask's masked fields, by field; emptied once kept or the card goes.
-    @State var secretValues: [String: String] = [:]
+    var secretValues: [String: String] {
+        get { side.secrets }
+        nonmutating set { side.secrets = newValue }
+    }
     @FocusState var secretFocus: String?
     /// The system document picker for an ask's Choose file.
     @State var choosingSecretFile = false
@@ -960,7 +950,6 @@ struct PhoneCardPane: View {
         // INF-3460: a card the row kept loaded beside the shown one arrives with its body already drawn.
         _host = State(initialValue: bodies?.body(card) { Self.bodyHost(card, session, fill) } ?? Self.bodyHost(card, session, fill))
         _side = side
-        _secretValues = State(initialValue: side.wrappedValue.typed?.values(for: PhoneSecretAsk.of(card)) ?? [:])
         // A pane built again while its back shows starts on the back, with no turn.
         let showsBack = side.wrappedValue.turned && Self.hasBack(card, Self.messages(card, session))
         _flipped = State(initialValue: showsBack); _backMounted = State(initialValue: showsBack)

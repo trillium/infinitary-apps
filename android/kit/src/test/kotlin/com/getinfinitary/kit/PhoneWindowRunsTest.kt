@@ -98,6 +98,19 @@ class PhoneWindowRunsTest {
         assertEquals(listOf("p"), shown)
     }
 
+    @Test fun aMaximizedCardLeavesNoMessageBoxToFocus() {
+        var drawn = false
+        var focused = 0
+        val home = home(listOf(card("a"))).also { it.messageBox = { drawn }; it.focusMessage = { focused++ } }
+        val rows = PhoneWindowRuns().also { it.screen = home }
+        fun ask() = runBlocking { rows.answer("inf:window:run", listOf(id("focus.main-message"))) }
+        assertEquals(PhoneWindowRun.noMessageBox, ask()["message"].text)
+        assertEquals(0, focused)
+        drawn = true
+        assertEquals(true, ask()["ran"].flag)
+        assertEquals(1, focused)
+    }
+
     @Test fun anEmptyHomeSaysNoCardIsShownAndAnUnknownNameIsUnknown() {
         val home = home(emptyList())
         val rows = PhoneWindowRuns().also { it.screen = home }

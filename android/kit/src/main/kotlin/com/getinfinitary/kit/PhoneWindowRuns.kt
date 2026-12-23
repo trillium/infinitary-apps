@@ -233,13 +233,15 @@ class PhoneRunHome(
     @Volatile var shownRecord: () -> PhoneRunRecord? = { null }
     @Volatile var askTab: (task: String, tab: String) -> Unit = { _, _ -> }
     @Volatile var focusMessage: () -> Unit = {}
+    /** False while a maximized card leaves the message box undrawn, so a run asking for it hears so instead of setting a flag that fires later. */
+    @Volatile var messageBox: () -> Boolean = { true }
     /** The shown card's own press, which answers its refusal in words and null once pressed. */
     @Volatile var pressShown: (PhoneRunButton) -> String? = { PhoneWindowRun.notRun }
 
     override val openCards: List<String> get() = stage().filter { !it.isPast }.map { it.id }
     override val frontCard: String? get() = front()
     override val record: PhoneRunRecord? get() = shownRecord()
-    override val messageBoxAvailable: Boolean get() = true
+    override val messageBoxAvailable: Boolean get() = messageBox()
     override val changeRefusal: String? get() = if (canChange()) null else PhoneWindowRun.outOfReach
     override fun canShow(card: String) = known().any { it.id == card }
     override fun page(delta: Int) {

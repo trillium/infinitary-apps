@@ -699,7 +699,7 @@ fun PhoneWorkspace(
             }
             val panelShown = if (wide) !folded && !maximized else shown != PhoneTab.Home
             val sizeControl = if (wide && homeStage.isNotEmpty()) CardSizeControl(maximized) { foldPrefs.maximize(!maximized) } else null
-            SideEffect { voiceMover.sizeOffered = sizeControl != null }
+            SideEffect { voiceMover.sizeOffered = sizeControl != null; runHome.messageBox = { !maximized } }
             CompositionLocalProvider(LocalStylus provides stylus, LocalCrewGrouping provides phoneGrouping, LocalHomeChrome provides chrome) {
             PhonePagesBox(room, choices, pages, keyboard, Modifier.weight(1f).fillMaxWidth(), stageOverRow = if (chrome.overRow) chrome.bottomSafe else null) {
                 if (panelShown) {

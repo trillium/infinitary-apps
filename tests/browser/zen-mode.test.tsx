@@ -60,25 +60,31 @@ test("the button enters Zen, the top bar returns after a 300 ms rest on the top 
 
   // Section: a pointer that rests on it brings the bar back over the window, and leaving it sends it away.
   // The 300 ms is counted from the page receiving the move, which a busy runner can deliver late, so
-  // the test waits for the move itself and keeps what the page saw to name the cause if the bar stays away.
-  const seen: string[] = [];
+  // every rest waits for its move to reach the page first, and a bar that stays away fails with the
+  // events the page saw. The runner scales the page, so a move to y 1 arrives as about 1.1.
+  const seen: { type: string; y: number }[] = [];
   const watch = (event: Event) => {
-    const { clientY, pointerType } = event as PointerEvent;
-    seen.push(`${event.type} y=${clientY} ${pointerType} zen=${root.hasAttribute("data-zen")}`);
+    seen.push({ type: event.type, y: (event as PointerEvent).clientY });
   };
   document.addEventListener("pointermove", watch);
   root.addEventListener("pointerleave", watch);
-  await pointerAt(1);
-  await expect
-    .poll(() => seen.length > 0 || "no pointermove reached the page", { timeout: 5000 })
-    .toBe(true);
+  const restAtTopEdge = async () => {
+    seen.length = 0;
+    await pointerAt(1);
+    await expect
+      .poll(() => seen.some((e) => e.type === "pointermove" && e.y <= 4) || "no top-edge move")
+      .toBe(true);
+  };
+  const barComes = (comes: boolean) =>
+    expect
+      .poll(() => root.hasAttribute("data-zen-bar") === comes || JSON.stringify(seen), {
+        timeout: 3000,
+      })
+      .toBe(true);
+  await restAtTopEdge();
   await new Promise((resolve) => setTimeout(resolve, 150));
   expect(root.hasAttribute("data-zen-bar")).toBe(false);
-  await expect
-    .poll(() => root.hasAttribute("data-zen-bar") || seen.join("; "), { timeout: 5000 })
-    .toBe(true);
-  document.removeEventListener("pointermove", watch);
-  root.removeEventListener("pointerleave", watch);
+  await barComes(true);
   await expect.poll(shown).toBe(true);
   expect(zenButton()?.getAttribute("aria-label")).toBe("Zen mode");
   expect(zenButton()?.getAttribute("aria-pressed")).toBe("true");
@@ -92,15 +98,15 @@ test("the button enters Zen, the top bar returns after a 300 ms rest on the top 
   leaveAt(400);
   await expect.poll(() => root.hasAttribute("data-zen-bar")).toBe(false);
   // The same leave during a rest keeps the rest running, so the bar still returns.
-  await pointerAt(1);
+  await restAtTopEdge();
   leaveAt(0);
-  await expect.poll(() => root.hasAttribute("data-zen-bar")).toBe(true);
+  await barComes(true);
   await pointerAt(400);
-  await expect.poll(() => root.hasAttribute("data-zen-bar")).toBe(false);
+  await barComes(false);
   await expect.poll(shown).toBe(false);
 
   // Section: the switch's off, from Settings, leaves Zen and removes the button.
-  await pointerAt(1);
+  await restAtTopEdge();
   await expect.poll(shown).toBe(true);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
   await userEvent.click(page.getByRole("tab", { name: "Appearance", exact: true }));

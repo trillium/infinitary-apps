@@ -5,10 +5,12 @@
       "kind": "feature",
       "area": "cards",
       "title": "Cards that no longer apply end or say what changed",
-      "body": "When something behind an open decision card moves, such as its task closing, a newer card from the same author, your own words about the same work, a task it names finishing or a day passing, Infinitary asks a small decision model whether the card still applies. A card the model finds overtaken ends in place, marked Ended with one Close and a line that says what changed and when, and its author is told so it can show the card again. A card the model cannot judge gets one line at the top saying what changed, and its buttons stay. Turn it off under Settings, Intelligence, Decisions, Cards that no longer apply.",
+      "body": "When something behind an open decision card moves, such as its task closing, a newer card, your words about the same work or a day passing, a small model checks whether the card still applies. An overtaken card ends in place with a line saying what changed and when; an unclear one gets a line at the top and keeps its buttons. Settings, Decisions, Cards that no longer apply turns it off.",
       "noPicture": "A card gains an app line and an Ended mark that depend on live records; a row is added to the Decisions list in Settings.",
       "noDocsSite": "The docs site has no page on decision uses or card endings; the repository's stale cards page holds it.",
-      "provenance": { "origin": "change" }
+      "provenance": {
+        "origin": "change"
+      }
     }
   ],
   "exclusions": []

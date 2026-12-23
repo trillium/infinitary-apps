@@ -14,7 +14,8 @@ Each is read from the record, with the time it happened, never from a card's wor
 - Its task closed (`closedAt`).
 - Its author showed a newer card on the same task after the card's last revision.
 - The captain chose on another card, or wrote a message, about the same task or project after that revision.
-- A task the card names closed or started after that revision. A word counts as naming a task only when the record finds a task for it, by short key or by the project's name.
+- A task the card names closed or started after that revision.
+  A word counts as naming a task only when the record finds a task for it, by short key or by the project's name.
 - 24 hours passed since that revision.
 
 The card's last revision is its newest revision's time (`card_revisions.replaced_at`), else its first writing.
@@ -34,8 +35,13 @@ A pass asks at most 8 cards, oldest facts first as the stack lists them, so a fi
 
 ## What it does
 
-- `overtaken`: the card ends in place (`StaleCards.end`). Its row resolves as the author's withdrawal, so its task's gate lifts, and a card the captain had seen stays on the stack as an ended card: chip Ended, one Close, and the line "No longer applies:" with the newest fact and its time. The line is the app's words, saved as a fact (`cardStaleEndedLine`) so each window and both phones word it in their own language; the model chooses only among the three answers. The card's author is woken once with the fact (`card-no-longer-applies`), so it can show the card again with what changed.
-- `unclear`: one app line goes at the top of the card's body (`data-inf-stale-card`), saying what changed and when. The buttons stay. A revision by the author replaces the body and so clears it; a later pass with newer facts replaces the line.
+- `overtaken`: the card ends in place (`StaleCards.end`).
+  Its row resolves as the author's withdrawal, so its task's gate lifts, and a card the captain had seen stays on the stack as an ended card: chip Ended, one Close, and the line "No longer applies:" with the newest fact and its time.
+  The line is the app's words, saved as a fact (`cardStaleEndedLine`) so each window and both phones word it in their own language; the model chooses only among the three answers.
+  The card's author is woken once with the fact (`card-no-longer-applies`), so it can show the card again with what changed.
+- `unclear`: one app line goes at the top of the card's body (`data-inf-stale-card`), saying what changed and when.
+  The buttons stay.
+  A revision by the author replaces the body and so clears it; a later pass with newer facts replaces the line.
 - `current`, a failed call, an unreadable answer and a use that is off change nothing.
 
 An answer about a card its author revised or the captain chose on while the model read it is dropped.

@@ -36,9 +36,10 @@ export const STALE_CARD_QUESTION: DecisionQuestion = {
   abstain: "unclear",
 };
 
-const WORDS_LIMIT = 4_000;
+const CLIP_AT = 4_000;
 const TAIL = 1_000;
 // i18n-exempt: marks the cut in text served to the decision model
+// i18n-exempt: served to the decision model, never shown to a person
 const MIDDLE = "\n[... middle left out ...]\n";
 
 /** The card's words as the model reads them: tags taken out, blanks folded, both ends kept. */
@@ -50,9 +51,9 @@ export function staleCardText(body: string): string {
     .replace(/[ \t]+/g, " ")
     .replace(/\n\s*\n+/g, "\n\n")
     .trim();
-  return text.length <= WORDS_LIMIT
+  return text.length <= CLIP_AT
     ? text
-    : text.slice(0, WORDS_LIMIT - TAIL) + MIDDLE + text.slice(-TAIL);
+    : text.slice(0, CLIP_AT - TAIL) + MIDDLE + text.slice(-TAIL);
 }
 
 export function staleCardState(
@@ -63,6 +64,7 @@ export function staleCardState(
   return {
     facts: {
       card_title: card.title,
+      // i18n-exempt: served to the decision model, never shown to a person
       card_author: card.author === "firstmate" ? "the first mate" : "a crewmate",
       card_buttons: card.actions.map((action) => action.label).join(" | "),
       card_words: staleCardText(withoutStaleMark(card.body)),

@@ -40,7 +40,9 @@ export function renderCardNoLongerApplies(facts: CardNoLongerAppliesFacts): stri
   const moved = staleFactEnglish(facts.fact);
   // i18n-exempt: served to the card's author, not shown to a person
   const ended = `The app ended your card ${facts.card} "${facts.title}" in place, since ${moved}. The captain no longer has buttons on it; it shows a Close and says it no longer applies. If the question still matters, show it again with what changed.`;
+  // i18n-exempt: served to the card's author, not shown to a person
   if (facts.lane === "firstmate")
     return `[fm-op] ${ended} Revise it with ${seatTool("emit_card")} under the same id, or put up a new card.`;
+  // i18n-exempt: served to the card's author, not shown to a person
   return `${ended} Call ${appTool("emit_card")} with the same id to show it again, or carry on if nothing is needed from the captain.`;
 }

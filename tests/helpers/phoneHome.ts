@@ -38,7 +38,6 @@ import { PROTOCOL_VERSION, VIEW_FLOOR } from "@shared/ipc";
 import { pastEndingWords } from "@shared/pastCard";
 import { RISK_WORDS } from "@shared/risk";
 import { SECRET_ASK_CARD_WORDS, SECRET_DEVICE_WORDS } from "@shared/secrets";
-import { displayTaskKey, projectNameParts } from "@shared/taskKeys";
 import { CONTRACT_CHANGES } from "../../src/core/connection/contractChanges";
 import { letterBox } from "../../src/core/phoneLetters";
 import { REQUIRED_ACTIONS_LEAD } from "../../src/renderer/src/cards/requiredActionsWords";
@@ -130,6 +129,7 @@ import { phoneSshControls } from "./phoneSsh";
 import { phoneTakeOverControls } from "./phoneTakeOver";
 import { phoneTalkControls, TALK_WRITES } from "./phoneTalk";
 import { discardChart, longActivity, seedTaskList, updateTaskList } from "./phoneTaskFixtures";
+import { phoneShownKey } from "./phoneTaskKeyNames";
 import { tasksRestCommand } from "./phoneTasksRest";
 import { raiseConversationCard, seedReplyReading, threadWordsFor } from "./replyReading";
 import { startScriptedClient } from "./scriptedClient";
@@ -242,9 +242,6 @@ export async function startPhoneHome(
     },
   });
   if (!options.hats) saveHatsOff(core);
-  // A phone's own Write task keys with project names ships on, so its card bar and record draw what the window would.
-  const shownKey = (id: string) =>
-    displayTaskKey(core.services.tasks.get(id)?.key ?? "", projectNameParts(core.services.taskProtocol.board().projects));
   const scene = phoneSceneFixture(core, userData, () => connection.settled());
   const driftCard = phoneSceneDrift(core);
   const google = phoneGoogleControls(core, googleStandIn);
@@ -1280,7 +1277,7 @@ export async function startPhoneHome(
           cards.closeOut({ kind: "crewmate", taskId: answer.id }, "idle");
           result = {
             taskId: answer.id,
-            shownKey: shownKey(answer.id),
+            shownKey: phoneShownKey(core, answer.id),
             id,
             title: "The harbour launch window is ready",
             answerText,
@@ -1602,7 +1599,7 @@ export async function startPhoneHome(
           result = {
             title: "Merge the north entrance chart",
             key: core.services.tasks.get(merging.id)?.key,
-            shownKey: shownKey(merging.id),
+            shownKey: phoneShownKey(core, merging.id),
             taskId: merging.id,
             words: "Hold it for the morning survey.",
             sinceSeenLabel: englishOf(sinceSeenSaid(sinceSeen)),

@@ -11,6 +11,7 @@ import { fileSizeWords } from "@shared/attachments";
 import { type CardFile, cardFileId, cardFileStoredName } from "@shared/cardFiles";
 import { encodePng } from "../e2e/pictureFixtures";
 import { MOVING_BOX, movingBoxBytes } from "./mp4Fixture";
+import { phoneShownKey } from "./phoneTaskKeyNames";
 
 const TASK_ID = "phone-task-files";
 export const TASK_FILES_OLDER_TITLE = "The first draft of the letter";
@@ -149,6 +150,7 @@ export async function raiseTaskFiles(core: Core, clear: (core: Core) => Promise<
   return {
     taskId: task.id,
     key: core.services.tasks.get(task.id)?.key,
+    shownKey: phoneShownKey(core, task.id),
     older: { id: olderId, title: TASK_FILES_OLDER_TITLE, files: [line(olderFiles[1] as CardFile)] },
     newer: { id: newerId, title: TASK_FILES_NEWER_TITLE, files: newerFiles.map(line) },
     // The viewer's pictures in the list's order: the newer card's, then the older card's own.

@@ -556,6 +556,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneTaskTime.swift",
     "tests/helpers/phoneTaskFiles.ts",
   ] },
+  // The keys the cards-merge and task-files parts read against a card's head and the record, as the window draws them.
+  { parts: ["cards-merge", "task-files"], files: ["tests/helpers/phoneTaskKeyNames.ts"] },
   // The big-home part times Tasks and a task's record over 1,715 tasks, where the freeze it repeats was.
   { parts: [...family("talk"), "tasks-rest", ...family("task"), "big-home", "hats"], files: [
     "ios/Infinitary/InfinitaryApp/PhoneRecordPin.swift",

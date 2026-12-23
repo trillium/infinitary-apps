@@ -1,7 +1,7 @@
 # Fork builds are signed with the owner's Apple team certificate
 
 - Status: kept (compared with upstream main a5f3b9c006 and release v0.8.20 205dcebba)
-- Commits: the commit that adds scripts/team-codesign.mjs
+- Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
 
 ## What

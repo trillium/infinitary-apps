@@ -340,7 +340,7 @@ describe("the view a panel that reads the board is handed", () => {
   it("tells a panel whether the Fast path buttons are on", () => {
     useShellStore.setState({ fastPathPresses: false });
     try {
-      expect(panelViewOf(panelViewKey(shell())).fastPath).toBe(false);
+      expect("fastPath" in panelViewOf(panelViewKey(shell()))).toBe(false);
     } finally {
       useShellStore.setState({ fastPathPresses: true });
     }

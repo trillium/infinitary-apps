@@ -364,7 +364,6 @@ fun PhoneWorkspace(
         runHome.pressShown = RunPane::press
     }
     DisposableEffect(runHome) {
-        session.windowRuns.screen = runHome
         onDispose { if (session.windowRuns.screen === runHome) session.windowRuns.screen = null }
     }
     // A panel's pointing, from the captain's own tap in its page (docs/android.md, "Panels").

@@ -171,6 +171,17 @@ describe("the fork's phone scope", () => {
     expect(out).toContain("\njobs=[]\n");
   }, 120_000);
 
+  it("the phone chooser keeps the iPhone check when a card style rule in the bundle changes", () => {
+    const { dir, base } = scratchRepo({
+      "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js": reword(
+        "svg { max-width: 100%; height: auto;",
+        "svg { max-width: 50%; height: auto;",
+      ),
+    });
+    const out = chooser(dir, "affected-phone.ts", ["--base", base, "--head", "HEAD"]);
+    expect(out).toContain("\nrun=true\n");
+  }, 120_000);
+
   it("the phone chooser keeps the iPhone check when a generated bundle's code changes", () => {
     const { dir, base } = scratchRepo({
       "ios/Infinitary/InfinitaryApp/CardAssets/CardHost.generated.js": append("fixtureCode();"),

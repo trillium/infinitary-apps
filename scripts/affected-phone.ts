@@ -267,8 +267,10 @@ const CATALOG_TABLES = ["MESSAGES", "MESSAGE_FILLS"];
 function wordsLines(path: string, text: string, changed: readonly number[]): (string | undefined)[] {
   const lines = text.split("\n");
   const host = PHONE_HOSTS.test(path) ? hostDeclarations(lines) : [];
+  // A line outside every declaration has the empty name, which no message bears: it is code, not a word.
   const catalog = new Set(host.filter((each) => each.name === "MESSAGES")
-    .flatMap((each) => lines.slice(each.start, each.end).map((line) => /^ {4}([\w$]+),?$/.exec(line)?.[1] ?? "")));
+    .flatMap((each) => lines.slice(each.start, each.end).map((line) => /^ {4}([\w$]+),?$/.exec(line)?.[1]))
+    .filter((name): name is string => Boolean(name)));
   return changed.map((line) => {
     const at = lines[line - 1]?.trim() ?? "";
     if (!at || /^(\/\/|\/\*|<!--)/.test(at)) return "";

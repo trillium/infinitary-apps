@@ -18,7 +18,7 @@
 #   1. reads the running bundle's source commit and version from Contents/Resources/self-map.json;
 #   2. fetches the branch (default origin main) and compares: when the running commit already
 #      holds fork main, it prints one line saying so and exits 0, building and touching nothing;
-#   3. with --check it stops there, printing the commits, and exits 10 when main is newer;
+#   3. with --check it stops there, having deleted nothing, printing the commits, and exits 10 when main is newer;
 #   4. otherwise asks app-switch.sh facts about main's saved data and goes on only for "same";
 #      any other verdict stops it (exit 4): "changes" leaves the running build unable to open the
 #      data, so the captain is told and --accept-data-change is the yes for a later run (app-switch.sh
@@ -123,7 +123,7 @@ if [[ -n "$last_state" && "$last_state" != "switched" ]]; then
   say "the last switch ended $last_state:"
   printf '%s\n' "$last_out"
 fi
-if [[ "$last_state" == "switched" ]]; then
+if [[ "$last_state" == "switched" && "$CHECK" == 0 ]]; then
   replaced="$(printf '%s\n' "$last_out" | sed -n 's/.*"replacedBundle": *"\(.*\)".*/\1/p' | head -1)"
   [[ -z "$replaced" ]] || prune_side_folder "$(basename "$replaced")"
 fi

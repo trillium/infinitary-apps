@@ -346,6 +346,25 @@ describe.runIf(onMac)("scripts/fork-home-install.sh", () => {
     expect(r.stdout).toContain("removing");
   });
 
+  it("deletes nothing under --check, even after a switch that answered", () => {
+    const w = world();
+    makeBundle(join(w.side, "Infinitary-0.8.18+20261218.0200.app"), "0.8.18+20261218.0200", w.base);
+    makeBundle(join(w.side, "Infinitary-0.8.18+20261220.0200.app"), "0.8.18+20261220.0200", w.base);
+    const run = join(w.apps, ".switch/20261221-020000-1");
+    mkdirSync(run, { recursive: true });
+    writeFileSync(
+      join(run, "result.json"),
+      JSON.stringify({
+        state: "switched",
+        replacedBundle: join(w.side, "Infinitary-0.8.18+20261220.0200.app"),
+      }),
+    );
+    symlinkSync(run, join(w.apps, ".switch/last"));
+    w.advance("app.txt", "two\n");
+    expect(install(w, ["--check"]).status).toBe(10);
+    expect(readdirSync(w.side)).toHaveLength(2);
+  });
+
   it("deletes nothing when the last switch did not end switched", () => {
     const w = world();
     makeBundle(join(w.side, "Infinitary-0.8.18+20261218.0200.app"), "0.8.18+20261218.0200", w.base);

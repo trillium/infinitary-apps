@@ -109,9 +109,11 @@ extension PhoneJourney {
         XCTAssertTrue(canvas.waitForAbsence(timeout: 10), app.debugDescription)
         XCTAssertTrue(pictureElement.waitForPresence(timeout: 10), "Done hands the card back at the place the canvas rested")
         // The card's own scroller followed the canvas to a later block than the picture, so the picture moved up the screen.
-        // Without the hand-back the card would stand where it stood before the canvas opened.
-        XCTAssertLessThan(pictureElement.frame.minY, pictureY - 1,
-                          "Done left the card where it was, not at the place the canvas rested\n\(app.debugDescription)")
+        // Without the hand-back the card would stand where it stood before the canvas opened. The move follows a round trip to
+        // the body's page after the canvas closes, so it is waited for, never read at once.
+        let handedBack = waitForPhonePredicate(NSPredicate { _, _ in pictureElement.frame.minY < pictureY - 1 }, object: pictureElement, timeout: 10)
+        XCTAssertEqual(handedBack, .completed,
+                       "Done left the card where it was, not at the place the canvas rested (the picture stood at \(pictureY), now \(pictureElement.frame.minY))\n\(app.debugDescription)")
         reveal(pictureElement); waitForSteadyTarget(pictureElement)
         pictureElement.press(forDuration: 1.5)
         XCTAssertTrue(app.webViews["card-canvas"].waitForPresence(timeout: 10),

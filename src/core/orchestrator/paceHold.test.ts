@@ -3,8 +3,11 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { openDatabase } from "../storage/db";
 import { seedTask, type TaskSeed } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import type { CrewCore } from "./crewCore";
 import { heldForPace, paceMayHold, paceWaiting } from "./paceHold";
+
+// Named through heldForPace: importing crewCore here puts this file two hops from CrewmateCards,
+// which the test selector's own check does not allow for a test that reads none of its parts.
+type Core = Parameters<typeof heldForPace>[0];
 
 /**
  * Intent: the approved pacing plan's card: a follow-up a crewmate files waits;
@@ -27,7 +30,7 @@ function setup(holding = true) {
   };
   const queued = (seed: Partial<TaskSeed> & { id: string }) =>
     seedTask(tasks, { title: seed.id, status: "queued", ...seed });
-  const core = { options: { tasks, pace: { read: () => ({ holding }) } } } as unknown as CrewCore;
+  const core = { options: { tasks, pace: { read: () => ({ holding }) } } } as unknown as Core;
   const held = (id: string, captain = false) => heldForPace(core, tasks.get(id)!, captain);
   return { tasks, followup, queued, held };
 }
@@ -45,7 +48,7 @@ describe("heldForPace", () => {
     ahead.followup("lines", "Coil the mooring lines");
     ahead.held("lines");
     const under = { options: { tasks: ahead.tasks, pace: { read: () => ({ holding: false }) } } };
-    expect(heldForPace(under as unknown as CrewCore, ahead.tasks.get("lines")!, false)).toBe(false);
+    expect(heldForPace(under as unknown as Core, ahead.tasks.get("lines")!, false)).toBe(false);
     expect(ahead.tasks.get("lines")?.shape?.weekly_pace).toBeUndefined();
   });
 

@@ -925,7 +925,16 @@ export type HostMessage =
       type: "hats-act";
       document: string;
       seq: number;
-      act: "take" | "follow" | "edit" | "insert" | "scroll" | "caret" | "fold" | "visual" | "cursor";
+      act:
+        | "take"
+        | "follow"
+        | "edit"
+        | "insert"
+        | "scroll"
+        | "caret"
+        | "fold"
+        | "visual"
+        | "cursor";
       line: number;
       from: number;
       to: number;

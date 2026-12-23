@@ -218,6 +218,9 @@ const moveComputerButton = (entryId: string) =>
 /** The shown record's Model value, a button where its model menu may switch the task. */
 const modelMenuButton = (entryId: string) => shownPart(entryId, "[data-record-model-menu]");
 
+/** The shown record's Fast path or Leave fast path, drawn while the press is on and the work is open. */
+const fastPathButton = (entryId: string) => shownPart(entryId, "[data-record-fast-path]");
+
 const closeDoneButton = (entryId: string) => shownPart(entryId, "[data-record-close-done]:enabled");
 
 /** The shown record's Edit tags, on its Info tab while its project has tags. */
@@ -613,6 +616,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "task.close-done": () => toShownPart(closeDoneButton, (button) => button.click()),
   // The click itself: the menu opens with focus on its first tag.
   "task.edit-tags": editTags,
+  "task.fast-path": () => toShownPart(fastPathButton, (button) => button.click()),
   "cards.show-browser": () => toTab("cards.show-browser"),
   "cards.next-tab": () => toTab("cards.next-tab"),
   "cards.previous-tab": () => toTab("cards.previous-tab"),
@@ -924,6 +928,10 @@ function windowFacts(s: ShellState): WindowFacts {
     taskCloseDone: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && closeDoneButton(id) !== null;
+    })(),
+    taskFastPath: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && fastPathButton(id) !== null;
     })(),
     taskEditTags: (() => {
       const id = shownEntry(useShellStore.getState())?.id;

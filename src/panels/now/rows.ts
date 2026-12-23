@@ -344,8 +344,23 @@ export function isCardOnly(task: PanelTaskRow): boolean {
   return !task.key && Boolean(task.minimizedCardId);
 }
 
+/**
+ * Whether a task is on the captain's fast path (priority 0, Urgent), or null
+ * where it has none to press: closed work, and a card with no task behind it.
+ */
+export function isOnFastPath(task: PanelTaskRow): boolean | null {
+  if (isCardOnly(task) || !task.key) return null;
+  if (task.status !== "open" && task.status !== "active") return null;
+  return task.priority === 0;
+}
+
 /** What a row offers while the pointer or the keyboard rests on it: its Start, and Pin or Unpin. */
-export type RowControls = { start: RowStart | null; pin: "pin" | "unpin" | null };
+export type RowControls = {
+  start: RowStart | null;
+  pin: "pin" | "unpin" | null;
+  /** Fast path or Leave fast path, on open or active work (docs/task-graph.md, "Priority"). */
+  fastPath: "on" | "off" | null;
+};
 
 /**
  * The controls a row of a panel that moves tasks shows on rest: a backlog
@@ -362,6 +377,7 @@ export function rowControlsOf(
   return {
     start: group === "backlog" || home === "backlog" ? rowStartOf(task) : null,
     pin: isCardOnly(task) ? null : isPinned(task) ? "unpin" : "pin",
+    fastPath: isOnFastPath(task) === null ? null : isOnFastPath(task) ? "on" : "off",
   };
 }
 

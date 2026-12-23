@@ -264,6 +264,7 @@ describe("the command catalog", () => {
       "task.switch-model", // INF-11647's plan, the model menu: chosen by name.
       "task.close-done",
       "task.edit-tags",
+      "task.fast-path",
       "cards.show-browser",
       "cards.next-tab",
       "cards.previous-tab",

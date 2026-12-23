@@ -283,6 +283,25 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().sendOpensConversation).toBeUndefined();
   });
 
+  // FORK-1265 (fast-path-press) under the same rule: the Fast path presses read on in a home
+  // that never chose, and their off is kept in a row of its own an older build never meets.
+  it("keeps the Fast path presses off only in their own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().fastPathPresses).toBeUndefined();
+    settings.setAppearance({ theme: "dark", fastPathPresses: false });
+    expect(readRow("fast-path-presses")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "fastPathPresses",
+    );
+    expect(new SettingsStore(db).getAppearance().fastPathPresses).toBe(false);
+    settings.setAppearance({ theme: "light", fastPathPresses: true });
+    expect(readRow("fast-path-presses")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().fastPathPresses).toBeUndefined();
+  });
+
   // The captain's ask for a line height toggle so Cursorless hats sit outside the text, under the
   // standing rule that the fork ships each feature on in every instance: the line height reads on
   // in a home that never chose, and its off is kept in a row of its own an older build never meets.

@@ -274,6 +274,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "The captain's own pin in Tasks, on the task board or on the record; what the Tasks panel lists first, never an app setting",
   ],
+  "inf:task:fast-path": [
+    "window",
+    "The captain's own Fast path press on a task's record, row or board tile; a task's priority, which the first mate sets with update_task, never an app setting",
+  ],
   "inf:task:tags": [
     "window",
     "The captain's own Edit tags on a task's record; the first mate sets a task's tags with update_task, never an app setting",

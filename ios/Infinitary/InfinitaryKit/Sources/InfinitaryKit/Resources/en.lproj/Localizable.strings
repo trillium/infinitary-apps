@@ -1562,6 +1562,8 @@
 "commandTaskCloseDoneWords" = "done, finish, finished, complete, close, record, task";
 "commandTaskEditTags" = "Edit the task's tags";
 "commandTaskEditTagsWords" = "tags, tag, label, labels, category, kind, record, task";
+"commandTaskFastPath" = "Fast path or leave fast path for the task";
+"commandTaskFastPathWords" = "fast path, urgent, priority, first, queue, line, heavy run, task";
 "commandTaskMoveComputer" = "Move the task to another computer";
 "commandTaskMoveComputerWords" = "computer, mac, machine, move, device, record";
 "commandTaskSwitchModel" = "Switch the task's model";
@@ -3198,12 +3200,15 @@
 "nowPanelBoardAskStartAgain" = "Start %1$@ again? Its crewmate carries on in the same conversation and spends your plan's allowance.";
 "nowPanelBoardBroughtCard" = "Brought its merge card forward. Only the card's own button merges.";
 "nowPanelBoardCancel" = "Cancel";
+"nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
 "nowPanelBoardCannotMove" = "This board cannot move tasks here.";
 "nowPanelBoardCannotPin" = "This board cannot pin tasks here.";
 "nowPanelBoardCardGone" = "Its merge card is no longer up.";
 "nowPanelBoardDoneCardShown" = "%1$@'s card is shown.";
 "nowPanelBoardDoneContinued" = "%1$@'s crewmate was told to carry on.";
 "nowPanelBoardDoneDropped" = "%1$@ dropped. Its record stays.";
+"nowPanelBoardDoneFastPath" = "%1$@ is on the fast path.";
+"nowPanelBoardDoneLeftFastPath" = "%1$@ left the fast path.";
 "nowPanelBoardDonePinned" = "%1$@ is pinned to the top of Tasks.";
 "nowPanelBoardDoneQueued" = "%1$@ is queued. It may start at once.";
 "nowPanelBoardDoneStartedAgain" = "%1$@ started again as a new task.";
@@ -3224,6 +3229,7 @@
 "nowPanelBoardEmptyQueued" = "Nothing queued";
 "nowPanelBoardEmptyWaiting" = "Nothing waits on you";
 "nowPanelBoardEmptyWorking" = "Nothing working";
+"nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "Find on task board";
 "nowPanelBoardFindPlaceholder" = "Find a task";
 "nowPanelBoardHint" = "Arrows move · %1$@ opens · %2$@ menu";
@@ -3232,6 +3238,7 @@
 "nowPanelBoardLandedAsks" = "The tile landed and asks once. Cancel returns it.";
 "nowPanelBoardLaneDropped" = "dropped · 7d";
 "nowPanelBoardLaneEarlier" = "earlier matches";
+"nowPanelBoardLeaveFastPathDetail" = "Puts its priority back · at once";
 "nowPanelBoardMenuContinue" = "Continue";
 "nowPanelBoardMenuContinueDetail" = "Picks the work up where it stopped";
 "nowPanelBoardMenuDropDetail" = "Asks once";
@@ -4774,6 +4781,7 @@
 "refuseShowAStartedTaskThatCanSwitchModel" = "Show the Info of a started task that can switch its model first";
 "refuseShowAStartedTasksRecordFirst" = "Show a started task's record first";
 "refuseShowATaggableTasksRecordFirst" = "Show the record of a task whose project has tags first";
+"refuseShowAnOpenTasksRecordFirst" = "Show the record of an open or active task first";
 "refuseTabIsOnComputer" = "%2$@ is on %1$@";
 "refuseThatTabIsAlreadyShown" = "That tab is already shown";
 "refuseThereIsNoOtherTabToGo" = "There is no other tab to go to";
@@ -5110,6 +5118,8 @@
 "settingsAppearanceCrewModelNames" = "Crew model names";
 "settingsAppearanceCrewModelNamesDescription" = "Show model names while crewmates use only one orbit.";
 "settingsAppearanceCrewNotGrouped" = "Crew animation not grouped";
+"settingsAppearanceFastPathPresses" = "Fast path buttons";
+"settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceHeading" = "Appearance";
 "settingsAppearanceKeepMaximized" = "Keep cards maximized";
 "settingsAppearanceKeepMaximizedDescription" = "After you maximize a card, every card stays maximized until you restore one.";
@@ -8414,6 +8424,8 @@
 "taskBrowserStoppedTaskClosed" = "stopped when the task closed";
 "taskChecksRequiredNotReported" = "required, not reported";
 "taskChecksWaitingForBatch" = "waiting for its batch";
+"taskFastPathOff" = "Leave fast path";
+"taskFastPathOn" = "Fast path";
 "taskFilesListen" = "Listen";
 "taskFilesNone" = "No card of this task holds a file, picture, recording or sound clip yet.";
 "taskFilesOpenPicture" = "Open picture: %1$@";

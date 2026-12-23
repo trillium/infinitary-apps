@@ -22,6 +22,7 @@ import {
   crewGroupingValue,
   crewLabelsValue,
   crewModelNamesValue,
+  fastPathPressesValue,
   newOpensCardsValue,
   sendOpensConversationValue,
   sideBySideValue,
@@ -198,6 +199,20 @@ export const appearanceLines = {
     readValue: sendOpensConversationValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `sending ${v.on ? "opens the conversation" : "leaves the conversation closed"}`,
+  },
+  "fast-path-presses": {
+    fields: ["fastPathPresses"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Fast path presses, when asked: on (the default) draws a Fast path press on a task's record, its Tasks row and its board tile, which puts the task's waiting heavy runs first in each computer's line; off hides those presses and keeps the first mate's priority 0 and every task's priority as they are.",
+    toRequest: (v, current) => [{ ...(current as Appearance), fastPathPresses: v.on }],
+    readValue: fastPathPressesValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `the Fast path presses ${v.on ? "drawn" : "hidden"}`,
   },
   "task-key-names": {
     fields: ["taskKeyNames"],

@@ -51,6 +51,7 @@
   "refuseShowAStartedTaskThatCanSwitchModel": "Mostre primeiro a Info de uma tarefa iniciada que possa trocar de modelo",
   "refuseShowAStartedTasksRecordFirst": "Mostre primeiro o registro de uma tarefa iniciada",
   "refuseShowATaggableTasksRecordFirst": "Mostre primeiro o registro de uma tarefa cujo projeto tenha etiquetas",
+  "refuseShowAnOpenTasksRecordFirst": "Mostre primeiro o registro de uma tarefa aberta ou ativa",
   "refuseTabIsOnComputer": "{tab} está em {computer}",
   "refuseThatTabIsAlreadyShown": "Essa aba já está sendo mostrada",
   "refuseThereIsNoOtherTabToGo": "Não há outra aba para onde ir",

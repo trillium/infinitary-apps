@@ -918,6 +918,7 @@ describe("ipc contract", () => {
       "inf:task:abort",
       "inf:task:close-done",
       "inf:task:delete",
+      "inf:task:fast-path",
       "inf:task:interrupt",
       "inf:task:move",
       "inf:task:move-options",

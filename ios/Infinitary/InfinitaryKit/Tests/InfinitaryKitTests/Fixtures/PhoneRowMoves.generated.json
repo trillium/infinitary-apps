@@ -158,7 +158,8 @@
           "label": "Start",
           "reason": null
         },
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -320,7 +321,8 @@
           "label": "Start",
           "reason": "INF-3101 must finish first."
         },
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -484,7 +486,8 @@
           "label": "Start",
           "reason": "INF-3101, INF-3102 and INF-3110 must finish first."
         },
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -643,7 +646,8 @@
           "label": "Start",
           "reason": null
         },
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -802,7 +806,8 @@
           "label": "Start",
           "reason": "Its parts are the work. Start a part instead."
         },
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -961,7 +966,8 @@
           "label": "Start",
           "reason": "Its parts are the work. Start a part instead."
         },
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -1125,7 +1131,8 @@
           "label": "Try again",
           "reason": null
         },
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -1290,7 +1297,8 @@
           "label": "Start",
           "reason": null
         },
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -1457,7 +1465,8 @@
           "label": "Start",
           "reason": null
         },
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -1614,7 +1623,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -1773,7 +1783,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -1932,7 +1943,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -2075,7 +2087,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -2229,7 +2242,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -2384,7 +2398,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -2539,7 +2554,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -2693,7 +2709,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -2841,7 +2858,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -2991,7 +3009,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -3140,7 +3159,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -3286,7 +3306,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -3429,7 +3450,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -3573,7 +3595,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": "off"
       }
     },
     {
@@ -3648,7 +3671,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": null
       }
     },
     {
@@ -3767,7 +3791,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": null
       }
     },
     {
@@ -3863,7 +3888,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "pin"
+        "pin": "pin",
+        "fastPath": null
       }
     },
     {
@@ -4025,7 +4051,8 @@
           "label": "Start",
           "reason": null
         },
-        "pin": "unpin"
+        "pin": "unpin",
+        "fastPath": "off"
       }
     },
     {
@@ -4101,7 +4128,8 @@
       "home": "landed",
       "controls": {
         "start": null,
-        "pin": "unpin"
+        "pin": "unpin",
+        "fastPath": null
       }
     },
     {
@@ -4221,7 +4249,8 @@
       "home": null,
       "controls": {
         "start": null,
-        "pin": "unpin"
+        "pin": "unpin",
+        "fastPath": null
       }
     }
   ],

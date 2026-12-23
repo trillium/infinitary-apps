@@ -72,6 +72,8 @@
   "settingsAppearanceCrewModelNames": "Tên mô hình của thủy thủ đoàn",
   "settingsAppearanceCrewModelNamesDescription": "Hiển thị tên mô hình khi các thủy thủ chỉ dùng một quỹ đạo.",
   "settingsAppearanceCrewNotGrouped": "Hình động thủy thủ đoàn không nhóm",
+  "settingsAppearanceFastPathPresses": "Nút làm trước",
+  "settingsAppearanceFastPathPressesDescription": "Hiện Làm trước trên bản ghi của một tác vụ, dòng của nó trong Tác vụ và ô trên bảng. Nó khởi chạy các lượt chạy nặng đang chờ của tác vụ trước tiên trong hàng đợi của mỗi máy tính.",
   "settingsAppearanceHeading": "Giao diện",
   "settingsAppearanceKeepMaximized": "Giữ thẻ ở trạng thái phóng to",
   "settingsAppearanceKeepMaximizedDescription": "Sau khi bạn phóng to một thẻ, mọi thẻ đều giữ nguyên trạng thái phóng to cho đến khi bạn thu nhỏ lại một thẻ.",

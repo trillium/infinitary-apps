@@ -1793,6 +1793,8 @@
     <string name="commandTaskCloseDoneWords">完了, 終了, 済み, 閉じる, 記録, タスク</string>
     <string name="commandTaskEditTags">タスクのタグを編集</string>
     <string name="commandTaskEditTagsWords">タグ, ラベル, 分類, 種類, 記録, タスク</string>
+    <string name="commandTaskFastPath">タスクを優先ルートにする、または外す</string>
+    <string name="commandTaskFastPathWords">優先ルート, 緊急, 優先度, 最初, 待ち行列, 重い実行, タスク</string>
     <string name="commandTaskMoveComputer">タスクを別のコンピューターへ移す</string>
     <string name="commandTaskMoveComputerWords">コンピューター, マック, マシン, 移動, デバイス, 記録</string>
     <string name="commandTaskSwitchModel">タスクのモデルを切り替える</string>
@@ -3556,12 +3558,15 @@
     <string name="nowPanelBoardAskStartAgain">%1$s を再び開始しますか？担当の乗組員が同じ会話で続け、プランの利用枠を消費します。</string>
     <string name="nowPanelBoardBroughtCard">マージカードを前面に表示しました。マージするのはカード自身のボタンだけです。</string>
     <string name="nowPanelBoardCancel">キャンセル</string>
+    <string name="nowPanelBoardCannotFastPath">このボードではここから優先ルートを変更できません。</string>
     <string name="nowPanelBoardCannotMove">このボードでは、ここにタスクを移動できません。</string>
     <string name="nowPanelBoardCannotPin">このボードでは、ここでタスクを固定できません。</string>
     <string name="nowPanelBoardCardGone">マージカードはもう表示されていません。</string>
     <string name="nowPanelBoardDoneCardShown">%1$s のカードを表示しました。</string>
     <string name="nowPanelBoardDoneContinued">%1$s の担当の乗組員に続けるよう伝えました。</string>
     <string name="nowPanelBoardDoneDropped">%1$s を取りやめました。記録は残ります。</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s は優先ルートに入りました。</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s は優先ルートを外れました。</string>
     <string name="nowPanelBoardDonePinned">%1$s をタスクの先頭に固定しました。</string>
     <string name="nowPanelBoardDoneQueued">%1$s を待機中にしました。すぐに開始する場合があります。</string>
     <string name="nowPanelBoardDoneStartedAgain">%1$s を新しいタスクとして再び開始しました。</string>
@@ -3585,6 +3590,7 @@
     <string name="nowPanelBoardEmptyQueued">待機中のものはありません</string>
     <string name="nowPanelBoardEmptyWaiting">あなたを待っているものはありません</string>
     <string name="nowPanelBoardEmptyWorking">作業中のものはありません</string>
+    <string name="nowPanelBoardFastPathDetail">待機中の重い実行を最初に開始 · すぐに</string>
     <string name="nowPanelBoardFindLabel">タスクボードで検索</string>
     <string name="nowPanelBoardFindPlaceholder">タスクを検索</string>
     <string name="nowPanelBoardHint">矢印キーで移動 · %1$s で開く · %2$s でメニュー</string>
@@ -3593,6 +3599,7 @@
     <string name="nowPanelBoardLandedAsks">タイルをドロップしました。一度だけ確認します。キャンセルすると元に戻ります。</string>
     <string name="nowPanelBoardLaneDropped">取りやめ · 7日</string>
     <string name="nowPanelBoardLaneEarlier">以前の該当タスク</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">元の優先度に戻す · すぐに</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="other">%2$s、%1$s件のタスク</item>
     </plurals>
@@ -5378,6 +5385,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">先に、モデルを切り替えられる開始済みタスクの情報を表示してください</string>
     <string name="refuseShowAStartedTasksRecordFirst">先に開始済みのタスクの記録を表示してください</string>
     <string name="refuseShowATaggableTasksRecordFirst">先にタグのあるプロジェクトのタスクの記録を表示してください</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">まず未完了または実行中のタスクの記録を表示してください</string>
     <string name="refuseTabIsOnComputer">%2$s は %1$s にあります</string>
     <string name="refuseThatTabIsAlreadyShown">そのタブはすでに表示されています</string>
     <string name="refuseThereIsNoOtherTabToGo">移動できる他のタブがありません</string>
@@ -5756,6 +5764,8 @@
     <string name="settingsAppearanceCrewModelNames">乗組員のモデル名</string>
     <string name="settingsAppearanceCrewModelNamesDescription">乗組員が1つの軌道だけを使うとき、モデル名を表示します。</string>
     <string name="settingsAppearanceCrewNotGrouped">乗組員のアニメーションをまとめないようにしました</string>
+    <string name="settingsAppearanceFastPathPresses">優先ルートのボタン</string>
+    <string name="settingsAppearanceFastPathPressesDescription">タスクの記録、タスク一覧の行、ボードのタイルに優先ルートを表示します。各コンピューターの待ち行列で、そのタスクの待機中の重い実行を最初に開始します。</string>
     <string name="settingsAppearanceHeading">外観</string>
     <string name="settingsAppearanceKeepMaximized">カードを最大化したままにする</string>
     <string name="settingsAppearanceKeepMaximizedDescription">カードを最大化すると、どれかを元に戻すまで、すべてのカードが最大化されたままになります。</string>
@@ -9268,6 +9278,8 @@
     <string name="taskBrowserStoppedTaskClosed">タスクの終了とともに停止しました</string>
     <string name="taskChecksRequiredNotReported">必須、未報告</string>
     <string name="taskChecksWaitingForBatch">一括プルリクエスト待ち</string>
+    <string name="taskFastPathOff">優先ルートを外す</string>
+    <string name="taskFastPathOn">優先ルート</string>
     <string name="taskFilesListen">聴く</string>
     <string name="taskFilesNone">このタスクのカードには、まだファイル、画像、録画、サウンドクリップがありません。</string>
     <string name="taskFilesOpenPicture">画像を開く: %1$s</string>

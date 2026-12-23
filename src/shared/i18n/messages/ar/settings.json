@@ -82,6 +82,8 @@
   "settingsAppearanceCrewModelNames": "أسماء نماذج الطاقم",
   "settingsAppearanceCrewModelNamesDescription": "إظهار أسماء النماذج ما دام أفراد الطاقم يشغلون مدارًا واحدًا فقط.",
   "settingsAppearanceCrewNotGrouped": "رسوم الطاقم المتحركة بلا تجميع",
+  "settingsAppearanceFastPathPresses": "أزرار المسار السريع",
+  "settingsAppearanceFastPathPressesDescription": "اعرض المسار السريع في سجل المهمة وصفها في المهام وبطاقتها على اللوحة. يبدأ تشغيلاتها الثقيلة المنتظرة أولاً في طابور كل كمبيوتر.",
   "settingsAppearanceHeading": "المظهر",
   "settingsAppearanceKeepMaximized": "إبقاء البطاقات مكبّرة",
   "settingsAppearanceKeepMaximizedDescription": "بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.",

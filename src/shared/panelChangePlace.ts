@@ -98,7 +98,11 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "task-key-names": "window",
   "hats-line-height": "window",
   "cursorless-card-cursor": "window",
+<<<<<<< HEAD
   "cursorless-engine": "shared",
+=======
+  "fast-path-presses": "window",
+>>>>>>> 7e743908f2 (feat(tasks): add the captain's fast path press for the heavy-run line)
 };
 
 export function panelChangePlace(action: string): PanelChangePlace {

@@ -19,6 +19,8 @@
   "taskBrowserStoppedTaskClosed": "أُوقف عند إغلاق المهمة",
   "taskChecksRequiredNotReported": "مطلوب، لم يُبلَّغ عنه",
   "taskChecksWaitingForBatch": "بانتظار دفعتها",
+  "taskFastPathOff": "ترك المسار السريع",
+  "taskFastPathOn": "المسار السريع",
   "taskFilesListen": "استمع",
   "taskFilesNone": "لا تحمل أي بطاقة لهذه المهمة ملفًا أو صورة أو تسجيلًا أو مقطعًا صوتيًا بعد.",
   "taskFilesOpenPicture": "فتح الصورة: {alt}",

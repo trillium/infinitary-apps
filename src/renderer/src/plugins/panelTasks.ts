@@ -24,6 +24,21 @@ import { z } from "zod";
 /** The id a panel's or a card's frame moves a task through (`inf.action`). */
 export const PANEL_TASKS_ACTIONS = ["tasks.run", "tasks.pin"] as const;
 
+/** The id a frame asks the captain's fast path through; a desktop window alone offers it. */
+export const PANEL_FAST_PATH_ACTION = "tasks.fastPath";
+
+const fastPathSchema = z.strictObject({
+  taskId: z.string().min(1).max(64),
+  on: z.boolean(),
+});
+
+/** What `inf:task:fast-path` needs from the window: a task's fast path, from the panel the captain pressed it in. */
+export type TaskFastPather = (
+  taskId: string,
+  on: boolean,
+  from: { panel: string } | undefined,
+) => Promise<PanelMoveResult>;
+
 /**
  * Why a move made without the captain's click or key wrote nothing: worded
  * when it is answered, as `m.panelMoveNotAsked()`; this is those words as the
@@ -75,8 +90,34 @@ export function panelTasks(
   gate: () => Promise<boolean>,
   run: TaskRunner = runForReal,
   pin: TaskPinner = pinForReal,
+  fastPath?: TaskFastPather,
 ): PanelTasks {
   return {
+    // The captain's fast path is gated and checked as a pin is: only the
+    // captain's own click or key in this page writes it, naming the panel.
+    ...(fastPath
+      ? {
+          fastPath: async (taskId: string, on: boolean): Promise<PanelMoveResult> => {
+            const parsed = fastPathSchema.safeParse({ taskId, on });
+            if (!parsed.success) {
+              const issue = parsed.error.issues[0];
+              throw new Error(
+                `tasks.fastPath: ${issue?.path.join(".") || "fast path"}: ${issue?.message}`,
+              );
+            }
+            if (!(await gate())) return { ok: false, text: m.panelMoveNotAsked() };
+            try {
+              return await fastPath(
+                parsed.data.taskId,
+                parsed.data.on,
+                panel.own ? undefined : { panel: panel.title },
+              );
+            } catch (caught) {
+              return { ok: false, text: caught instanceof Error ? caught.message : String(caught) };
+            }
+          },
+        }
+      : {}),
     // A pin is checked and gated as a move is (INF-3127): only the captain's
     // own click or key in this page writes it, naming the panel.
     pin: async (taskId, pinned) => {
@@ -126,6 +167,11 @@ export function frameTasksAction(
   tasks: PanelTasks,
 ): (id: string, value: unknown) => Promise<unknown> {
   return async (id, value) => {
+    if (id === PANEL_FAST_PATH_ACTION) {
+      const arg = (value ?? {}) as { taskId?: unknown; on?: unknown };
+      if (!tasks.fastPath) throw new Error(`"${id}" is not a panel's move here`);
+      return tasks.fastPath(arg.taskId as string, arg.on as boolean);
+    }
     if (id === "tasks.pin") {
       const arg = (value ?? {}) as { taskId?: unknown; pinned?: unknown };
       return tasks.pin(arg.taskId as string, arg.pinned as boolean);

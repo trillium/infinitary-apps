@@ -257,6 +257,8 @@
   "commandTaskCloseDoneWords": "完成, 结束, 已完成, 做完, 关闭, 记录, 任务",
   "commandTaskEditTags": "编辑任务的标签",
   "commandTaskEditTagsWords": "标签, 标记, 分类, 类别, 记录, 任务",
+  "commandTaskFastPath": "将任务设为优先通道或取消",
+  "commandTaskFastPathWords": "优先通道, 紧急, 优先级, 最先, 队列, 重型运行, 任务",
   "commandTaskMoveComputer": "将任务移到另一台电脑",
   "commandTaskMoveComputerWords": "电脑, 计算机, 设备, 移动, 迁移, 记录",
   "commandTaskSwitchModel": "切换任务的模型",

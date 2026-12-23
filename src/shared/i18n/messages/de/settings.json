@@ -74,6 +74,8 @@
   "settingsAppearanceCrewModelNames": "Modellnamen der Crew",
   "settingsAppearanceCrewModelNamesDescription": "Modellnamen zeigen, solange die Crewmitglieder nur eine Umlaufbahn belegen.",
   "settingsAppearanceCrewNotGrouped": "Crew-Animation nicht gruppiert",
+  "settingsAppearanceFastPathPresses": "Schnellspur-Schaltflächen",
+  "settingsAppearanceFastPathPressesDescription": "Zeigt Schnellspur im Protokoll einer Aufgabe, in ihrer Zeile in Aufgaben und auf ihrer Kachel. Sie startet die wartenden schweren Läufe der Aufgabe zuerst in der Schlange jedes Computers.",
   "settingsAppearanceHeading": "Erscheinungsbild",
   "settingsAppearanceKeepMaximized": "Karten maximiert lassen",
   "settingsAppearanceKeepMaximizedDescription": "Nachdem du eine Karte maximiert hast, bleibt jede Karte maximiert, bis du eine wiederherstellst.",

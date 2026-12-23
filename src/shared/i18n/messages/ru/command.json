@@ -257,6 +257,8 @@
   "commandTaskCloseDoneWords": "готово, завершить, завершена, выполнена, закрыть, журнал, задача",
   "commandTaskEditTags": "Изменить метки задачи",
   "commandTaskEditTagsWords": "метки, метка, ярлык, ярлыки, категория, вид, журнал, задача",
+  "commandTaskFastPath": "Поставить задачу вне очереди или вернуть",
+  "commandTaskFastPathWords": "вне очереди, срочно, приоритет, первым, очередь, тяжёлый запуск, задача",
   "commandTaskMoveComputer": "Перенести задачу на другой компьютер",
   "commandTaskMoveComputerWords": "компьютер, mac, машина, перенести, устройство, журнал",
   "commandTaskSwitchModel": "Сменить модель задачи",

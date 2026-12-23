@@ -78,6 +78,8 @@
   "settingsAppearanceCrewModelNames": "Названия моделей экипажа",
   "settingsAppearanceCrewModelNamesDescription": "Показывать названия моделей, пока члены экипажа занимают только одну орбиту.",
   "settingsAppearanceCrewNotGrouped": "Анимация экипажа без групп",
+  "settingsAppearanceFastPathPresses": "Кнопки «Вне очереди»",
+  "settingsAppearanceFastPathPressesDescription": "Показывает «Вне очереди» в записи задачи, её строке в «Задачах» и плитке на доске. Ожидающие тяжёлые запуски задачи стартуют первыми в очереди каждого компьютера.",
   "settingsAppearanceHeading": "Оформление",
   "settingsAppearanceKeepMaximized": "Оставлять карточки развёрнутыми",
   "settingsAppearanceKeepMaximizedDescription": "Если развернуть карточку, все карточки остаются развёрнутыми, пока вы не вернёте одной из них прежний размер.",

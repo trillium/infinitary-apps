@@ -323,6 +323,7 @@ describe("the view a panel that reads the board is handed", () => {
       shownTaskId: "t-open",
       litTaskId: null,
       focusedProjectId: null,
+      fastPath: true,
     });
     shell().emitPanelCard("desk", { ...reader, id: "r" }, true);
     shell().aimPanelCard("desk", "r", "t-waits");
@@ -331,6 +332,7 @@ describe("the view a panel that reads the board is handed", () => {
       shownTaskId: "t-waits",
       litTaskId: null,
       focusedProjectId: null,
+      fastPath: true,
     });
   });
 

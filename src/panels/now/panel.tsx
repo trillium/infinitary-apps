@@ -42,6 +42,7 @@ import {
   groupingOf,
   hasSingleRegisteredRepoProject,
   isGatheredGroup,
+  isOnFastPath,
   isPinned,
   isPriorityGroup,
   isTagGroup,
@@ -285,6 +286,12 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
     (task: PanelTaskRow) => {
       if (!tasks) return;
       void tasks.pin(task.id, !isPinned(task)).catch(() => {});
+    },
+    [tasks],
+  );
+  const fastPathTask = useCallback(
+    (task: PanelTaskRow) => {
+      void tasks?.fastPath?.(task.id, !isOnFastPath(task)).catch(() => {});
     },
     [tasks],
   );
@@ -1176,6 +1183,7 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
                   onStart={startTask}
                   onFocusStart={focusStart}
                   onPin={tasks ? pinTask : undefined}
+                  onFastPath={tasks?.fastPath && view.fastPath ? fastPathTask : undefined}
                 />
               );
             })}

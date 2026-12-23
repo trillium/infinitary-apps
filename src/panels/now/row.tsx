@@ -1,6 +1,8 @@
 import type { PanelTaskRow } from "@infinitary/contracts";
 import {
   displayTaskKey,
+  FastPathGlyph,
+  fastPathActionLabel,
   KeyLabelsContext,
   PanelExpandChevron,
   PinGlyph,
@@ -26,7 +28,15 @@ import {
 } from "react";
 import * as m from "./messages.generated";
 import { barSegments, PartsBar, useBarRest } from "./partsBar";
-import { isPinned, type NowGroup, type PanelGroup, rowTrailing, rowWaitLine, wordOf } from "./rows";
+import {
+  isOnFastPath,
+  isPinned,
+  type NowGroup,
+  type PanelGroup,
+  rowTrailing,
+  rowWaitLine,
+  wordOf,
+} from "./rows";
 import { foldLabel, partsCountWords, ROW_COLLAPSED_WORDS } from "./words";
 
 /**
@@ -65,6 +75,7 @@ export const Row = memo(function Row({
   onStart,
   onFocusStart,
   onPin,
+  onFastPath,
   parts,
   folds = false,
   shut = false,
@@ -101,6 +112,8 @@ export const Row = memo(function Row({
   onFocusStart?: (start: HTMLElement, row: HTMLElement, task: PanelTaskRow) => void;
   /** The row's pin, on a panel that pins tasks and a row with a task behind it (`rowControlsOf`). */
   onPin?: ((task: PanelTaskRow) => void) | undefined;
+  /** The row's Fast path or Leave fast path, where the panel offers it and the task is open or active. */
+  onFastPath?: ((task: PanelTaskRow) => void) | undefined;
   /** Its finished parts and all of them, `3/7`, on a task with parts. */
   parts?: string | undefined;
   /** It has rows listed under it: it offers the collapse control. */
@@ -191,7 +204,8 @@ export const Row = memo(function Row({
       )}
     </button>
   );
-  if (startLabel === undefined && !onPin && parts === undefined && !folds) return row;
+  if (startLabel === undefined && !onPin && !onFastPath && parts === undefined && !folds)
+    return row;
   const focusControl = (control: HTMLElement, row: HTMLElement, at: PanelTaskRow) => {
     onStop?.(navKey);
     onFocusStart?.(control, row, at);
@@ -211,6 +225,14 @@ export const Row = memo(function Row({
             busy={startBusy}
             onStart={onStart}
             onFocusStart={focusControl}
+            onBlurRow={onBlurRow}
+          />
+        )}
+        {onFastPath && (
+          <RowFastPath
+            task={task}
+            onFastPath={onFastPath}
+            onFocusControl={focusControl}
             onBlurRow={onBlurRow}
           />
         )}
@@ -321,6 +343,53 @@ function RowControls({ children }: { children: ReactNode }) {
     <span data-now-controls="" ref={ref}>
       {children}
     </span>
+  );
+}
+
+/**
+ * A row's Fast path: a bolt and no text, filled while the task is at Urgent,
+ * its rest label saying what a press does - Fast path INF-402, or Leave fast
+ * path INF-402. Like the pin it is reached with → from the row.
+ */
+function RowFastPath({
+  task,
+  onFastPath,
+  onFocusControl,
+  onBlurRow,
+}: {
+  task: PanelTaskRow;
+  onFastPath: (task: PanelTaskRow) => void;
+  onFocusControl?: (control: HTMLElement, row: HTMLElement, task: PanelTaskRow) => void;
+  onBlurRow?: (row: HTMLElement) => void;
+}) {
+  const on = isOnFastPath(task) === true;
+  const label = fastPathActionLabel(on, useDrawnKey(task.key));
+  const rest = useRestLabel(label);
+  return (
+    <button
+      type="button"
+      data-now-fast-path={task.id}
+      data-now-control=""
+      data-now-fast-path-on={on ? "" : undefined}
+      tabIndex={-1}
+      aria-label={label}
+      aria-pressed={on ? "true" : "false"}
+      {...rest}
+      onClick={() => onFastPath(task)}
+      onKeyDown={rest.onKeyDown}
+      onFocus={(event) => {
+        rest.onFocus(event);
+        const row = rowOfControl(event.currentTarget);
+        if (row) onFocusControl?.(event.currentTarget, row, task);
+      }}
+      onBlur={(event) => {
+        rest.onBlur(event);
+        const row = rowOfControl(event.currentTarget);
+        if (row) onBlurRow?.(row);
+      }}
+    >
+      <FastPathGlyph on={on} />
+    </button>
   );
 }
 

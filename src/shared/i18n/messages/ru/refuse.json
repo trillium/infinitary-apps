@@ -51,6 +51,7 @@
   "refuseShowAStartedTaskThatCanSwitchModel": "Сначала покажите сведения запущенной задачи, которая может сменить модель",
   "refuseShowAStartedTasksRecordFirst": "Сначала покажите журнал запущенной задачи",
   "refuseShowATaggableTasksRecordFirst": "Сначала покажите журнал задачи, в проекте которой есть метки",
+  "refuseShowAnOpenTasksRecordFirst": "Сначала покажите запись открытой или активной задачи",
   "refuseTabIsOnComputer": "Раздел «{tab}» есть только на компьютере {computer}",
   "refuseThatTabIsAlreadyShown": "Эта вкладка уже показана",
   "refuseThereIsNoOtherTabToGo": "Нет другой вкладки для перехода",

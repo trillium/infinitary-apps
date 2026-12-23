@@ -1945,6 +1945,8 @@
     <string name="commandTaskCloseDoneWords">terminé, finir, fini, achevé, clore, fermer, fiche, tâche</string>
     <string name="commandTaskEditTags">Modifier les étiquettes de la tâche</string>
     <string name="commandTaskEditTagsWords">étiquettes, étiquette, tag, catégorie, genre, fiche, tâche</string>
+    <string name="commandTaskFastPath">Mettre la tâche en voie rapide ou la quitter</string>
+    <string name="commandTaskFastPathWords">voie rapide, urgent, priorité, premier, file, exécution lourde, tâche</string>
     <string name="commandTaskMoveComputer">Déplacer la tâche vers un autre ordinateur</string>
     <string name="commandTaskMoveComputerWords">ordinateur, déplacer, appareil, fiche</string>
     <string name="commandTaskSwitchModel">Changer le modèle de la tâche</string>
@@ -3790,12 +3792,15 @@
     <string name="nowPanelBoardAskStartAgain">Redémarrer %1$s ? Son équipier poursuit dans la même conversation et consomme l’allocation de votre forfait.</string>
     <string name="nowPanelBoardBroughtCard">Sa carte de fusion est passée au premier plan. Seul le bouton de la carte fusionne.</string>
     <string name="nowPanelBoardCancel">Annuler</string>
+    <string name="nowPanelBoardCannotFastPath">Ce tableau ne peut pas changer la voie rapide ici.</string>
     <string name="nowPanelBoardCannotMove">Ce tableau ne peut pas déplacer de tâches ici.</string>
     <string name="nowPanelBoardCannotPin">Ce tableau ne peut pas épingler de tâches ici.</string>
     <string name="nowPanelBoardCardGone">Sa carte de fusion n’est plus affichée.</string>
     <string name="nowPanelBoardDoneCardShown">La carte de %1$s est affichée.</string>
     <string name="nowPanelBoardDoneContinued">L’équipier de %1$s a reçu l’ordre de poursuivre.</string>
     <string name="nowPanelBoardDoneDropped">%1$s écartée. Sa fiche reste.</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s est en voie rapide.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s a quitté la voie rapide.</string>
     <string name="nowPanelBoardDonePinned">%1$s est épinglée en haut de Tâches.</string>
     <string name="nowPanelBoardDoneQueued">%1$s est en file. Elle peut démarrer immédiatement.</string>
     <string name="nowPanelBoardDoneStartedAgain">%1$s a redémarré comme nouvelle tâche.</string>
@@ -3821,6 +3826,7 @@
     <string name="nowPanelBoardEmptyQueued">Rien en attente</string>
     <string name="nowPanelBoardEmptyWaiting">Rien ne vous attend</string>
     <string name="nowPanelBoardEmptyWorking">Rien en cours</string>
+    <string name="nowPanelBoardFastPathDetail">Lance d\'abord ses exécutions lourdes en attente · aussitôt</string>
     <string name="nowPanelBoardFindLabel">Rechercher dans le tableau des tâches</string>
     <string name="nowPanelBoardFindPlaceholder">Rechercher une tâche</string>
     <string name="nowPanelBoardHint">Flèches : déplacer · %1$s : ouvrir · %2$s : menu</string>
@@ -3829,6 +3835,7 @@
     <string name="nowPanelBoardLandedAsks">La vignette a été déposée et demande une fois. Annuler la remet en place.</string>
     <string name="nowPanelBoardLaneDropped">écartées · 7 j</string>
     <string name="nowPanelBoardLaneEarlier">résultats plus anciens</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Rétablit sa priorité · aussitôt</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="one">%2$s, %1$s tâche</item>
         <item quantity="many">%2$s, %1$s tâches</item>
@@ -5776,6 +5783,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Affichez d’abord l’onglet Infos d’une tâche démarrée qui peut changer de modèle</string>
     <string name="refuseShowAStartedTasksRecordFirst">Affichez d’abord la fiche d’une tâche démarrée</string>
     <string name="refuseShowATaggableTasksRecordFirst">Affichez d’abord la fiche d’une tâche dont le projet a des étiquettes</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Affiche d\'abord le dossier d\'une tâche ouverte ou active</string>
     <string name="refuseTabIsOnComputer">%2$s est sur %1$s</string>
     <string name="refuseThatTabIsAlreadyShown">Cet onglet est déjà affiché</string>
     <string name="refuseThereIsNoOtherTabToGo">Il n’y a pas d’autre onglet où aller</string>
@@ -6182,6 +6190,8 @@
     <string name="settingsAppearanceCrewModelNames">Noms des modèles de l’équipage</string>
     <string name="settingsAppearanceCrewModelNamesDescription">Afficher les noms des modèles tant que les équipiers n’occupent qu’une seule orbite.</string>
     <string name="settingsAppearanceCrewNotGrouped">Animation de l’équipage sans groupes</string>
+    <string name="settingsAppearanceFastPathPresses">Boutons de voie rapide</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Affiche Voie rapide sur le dossier d\'une tâche, sa ligne dans Tâches et sa tuile du tableau. Elle lance d\'abord ses exécutions lourdes en attente dans la file de chaque ordinateur.</string>
     <string name="settingsAppearanceHeading">Apparence</string>
     <string name="settingsAppearanceKeepMaximized">Garder les cartes agrandies</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Après avoir agrandi une carte, toutes les cartes restent agrandies jusqu’à ce que vous en restauriez une.</string>
@@ -9830,6 +9840,8 @@
     <string name="taskBrowserStoppedTaskClosed">arrêté à la clôture de la tâche</string>
     <string name="taskChecksRequiredNotReported">obligatoire, non signalée</string>
     <string name="taskChecksWaitingForBatch">en attente de son lot</string>
+    <string name="taskFastPathOff">Quitter la voie rapide</string>
+    <string name="taskFastPathOn">Voie rapide</string>
     <string name="taskFilesListen">Écouter</string>
     <string name="taskFilesNone">Aucune carte de cette tâche ne contient encore de fichier, d\'image, d\'enregistrement ou d\'extrait sonore.</string>
     <string name="taskFilesOpenPicture">Ouvrir l\'image : %1$s</string>

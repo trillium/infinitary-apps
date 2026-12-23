@@ -72,6 +72,8 @@
   "settingsAppearanceCrewModelNames": "乗組員のモデル名",
   "settingsAppearanceCrewModelNamesDescription": "乗組員が1つの軌道だけを使うとき、モデル名を表示します。",
   "settingsAppearanceCrewNotGrouped": "乗組員のアニメーションをまとめないようにしました",
+  "settingsAppearanceFastPathPresses": "優先ルートのボタン",
+  "settingsAppearanceFastPathPressesDescription": "タスクの記録、タスク一覧の行、ボードのタイルに優先ルートを表示します。各コンピューターの待ち行列で、そのタスクの待機中の重い実行を最初に開始します。",
   "settingsAppearanceHeading": "外観",
   "settingsAppearanceKeepMaximized": "カードを最大化したままにする",
   "settingsAppearanceKeepMaximizedDescription": "カードを最大化すると、どれかを元に戻すまで、すべてのカードが最大化されたままになります。",

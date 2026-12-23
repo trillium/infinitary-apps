@@ -142,6 +142,8 @@ export type WindowFacts = {
    * whose project has tags or that carries tags.
    */
   taskEditTags?: boolean;
+  /** The shown record draws its Fast path press: open or active work, with the presses on. */
+  taskFastPath?: boolean;
   answerDoneReady?: boolean;
   /** The shown card offers Share in its menu (docs/card-links.md). */
   shareReady?: boolean;
@@ -560,6 +562,8 @@ const REFUSALS: Readonly<
     facts.taskSwitchModel ? null : m.refuseShowAStartedTaskThatCanSwitchModel(),
   "task.close-done": (_s, facts) =>
     facts.taskCloseDone ? null : m.refuseShowAStartedTasksRecordFirst(),
+  "task.fast-path": (_s, facts) =>
+    facts.taskFastPath ? null : m.refuseShowAnOpenTasksRecordFirst(),
   "task.edit-tags": (_s, facts) =>
     facts.taskEditTags ? null : m.refuseShowATaggableTasksRecordFirst(),
   "cards.show-browser": (s) => tabRefusal(s, "cards.show-browser"),

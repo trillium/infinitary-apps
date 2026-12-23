@@ -1869,6 +1869,8 @@
     <string name="commandTaskCloseDoneWords">erledigt, fertig, beenden, abgeschlossen, abschließen, schließen, Protokoll, Aufgabe</string>
     <string name="commandTaskEditTags">Tags der Aufgabe bearbeiten</string>
     <string name="commandTaskEditTagsWords">Tags, Tag, Label, Etikett, Kategorie, Art, Protokoll, Aufgabe</string>
+    <string name="commandTaskFastPath">Schnellspur der Aufgabe setzen oder verlassen</string>
+    <string name="commandTaskFastPathWords">Schnellspur, dringend, Priorität, zuerst, Warteschlange, Schlange, schwerer Lauf, Aufgabe</string>
     <string name="commandTaskMoveComputer">Aufgabe auf einen anderen Computer verschieben</string>
     <string name="commandTaskMoveComputerWords">Computer, Mac, Rechner, verschieben, Gerät, Protokoll</string>
     <string name="commandTaskSwitchModel">Modell der Aufgabe wechseln</string>
@@ -3673,12 +3675,15 @@
     <string name="nowPanelBoardAskStartAgain">%1$s erneut starten? Ihr Crewmitglied macht in derselben Unterhaltung weiter und verbraucht das Kontingent deines Tarifs.</string>
     <string name="nowPanelBoardBroughtCard">Ihre Karte zum Zusammenführen wurde nach vorn geholt. Nur der Knopf der Karte selbst führt zusammen.</string>
     <string name="nowPanelBoardCancel">Abbrechen</string>
+    <string name="nowPanelBoardCannotFastPath">Dieses Board kann die Schnellspur hier nicht ändern.</string>
     <string name="nowPanelBoardCannotMove">Dieses Board kann hier keine Aufgaben verschieben.</string>
     <string name="nowPanelBoardCannotPin">Dieses Board kann hier keine Aufgaben anheften.</string>
     <string name="nowPanelBoardCardGone">Ihre Karte zum Zusammenführen liegt nicht mehr bereit.</string>
     <string name="nowPanelBoardDoneCardShown">Die Karte von %1$s wird angezeigt.</string>
     <string name="nowPanelBoardDoneContinued">Das Crewmitglied von %1$s soll weitermachen.</string>
     <string name="nowPanelBoardDoneDropped">%1$s aufgegeben. Ihr Protokoll bleibt.</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s ist auf der Schnellspur.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s hat die Schnellspur verlassen.</string>
     <string name="nowPanelBoardDonePinned">%1$s ist oben in Aufgaben angeheftet.</string>
     <string name="nowPanelBoardDoneQueued">%1$s ist eingereiht. Sie kann sofort starten.</string>
     <string name="nowPanelBoardDoneStartedAgain">%1$s wurde als neue Aufgabe erneut gestartet.</string>
@@ -3703,6 +3708,7 @@
     <string name="nowPanelBoardEmptyQueued">Nichts eingereiht</string>
     <string name="nowPanelBoardEmptyWaiting">Nichts wartet auf dich</string>
     <string name="nowPanelBoardEmptyWorking">Nichts in Arbeit</string>
+    <string name="nowPanelBoardFastPathDetail">Startet ihre wartenden schweren Läufe zuerst · sofort</string>
     <string name="nowPanelBoardFindLabel">Auf dem Aufgabenboard suchen</string>
     <string name="nowPanelBoardFindPlaceholder">Aufgabe suchen</string>
     <string name="nowPanelBoardHint">Pfeile bewegen · %1$s öffnet · %2$s Menü</string>
@@ -3711,6 +3717,7 @@
     <string name="nowPanelBoardLandedAsks">Die Kachel wurde abgelegt und fragt einmal. Abbrechen bringt sie zurück.</string>
     <string name="nowPanelBoardLaneDropped">aufgegeben · 7 T.</string>
     <string name="nowPanelBoardLaneEarlier">frühere Treffer</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Setzt ihre Priorität zurück · sofort</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="one">%2$s, %1$s Aufgabe</item>
         <item quantity="other">%2$s, %1$s Aufgaben</item>
@@ -5577,6 +5584,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Zeig zuerst die Info einer gestarteten Aufgabe, die ihr Modell wechseln kann</string>
     <string name="refuseShowAStartedTasksRecordFirst">Zeig zuerst das Protokoll einer gestarteten Aufgabe</string>
     <string name="refuseShowATaggableTasksRecordFirst">Zeig zuerst das Protokoll einer Aufgabe, deren Projekt Tags hat</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Zeig zuerst das Protokoll einer offenen oder aktiven Aufgabe</string>
     <string name="refuseTabIsOnComputer">%2$s ist auf %1$s</string>
     <string name="refuseThatTabIsAlreadyShown">Dieser Tab wird schon angezeigt</string>
     <string name="refuseThereIsNoOtherTabToGo">Es gibt keinen anderen Tab</string>
@@ -5969,6 +5977,8 @@
     <string name="settingsAppearanceCrewModelNames">Modellnamen der Crew</string>
     <string name="settingsAppearanceCrewModelNamesDescription">Modellnamen zeigen, solange die Crewmitglieder nur eine Umlaufbahn belegen.</string>
     <string name="settingsAppearanceCrewNotGrouped">Crew-Animation nicht gruppiert</string>
+    <string name="settingsAppearanceFastPathPresses">Schnellspur-Schaltflächen</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Zeigt Schnellspur im Protokoll einer Aufgabe, in ihrer Zeile in Aufgaben und auf ihrer Kachel. Sie startet die wartenden schweren Läufe der Aufgabe zuerst in der Schlange jedes Computers.</string>
     <string name="settingsAppearanceHeading">Erscheinungsbild</string>
     <string name="settingsAppearanceKeepMaximized">Karten maximiert lassen</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Nachdem du eine Karte maximiert hast, bleibt jede Karte maximiert, bis du eine wiederherstellst.</string>
@@ -9549,6 +9559,8 @@
     <string name="taskBrowserStoppedTaskClosed">beim Schließen der Aufgabe gestoppt</string>
     <string name="taskChecksRequiredNotReported">erforderlich, nicht gemeldet</string>
     <string name="taskChecksWaitingForBatch">wartet auf sein Bündel</string>
+    <string name="taskFastPathOff">Schnellspur verlassen</string>
+    <string name="taskFastPathOn">Schnellspur</string>
     <string name="taskFilesListen">Anhören</string>
     <string name="taskFilesNone">Noch keine Karte dieser Aufgabe enthält eine Datei, ein Bild, eine Aufnahme oder einen Tonclip.</string>
     <string name="taskFilesOpenPicture">Bild öffnen: %1$s</string>

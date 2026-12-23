@@ -257,6 +257,8 @@
   "commandTaskCloseDoneWords": "xong, hoàn tất, hoàn thành, đóng, hồ sơ, tác vụ",
   "commandTaskEditTags": "Sửa nhãn của tác vụ",
   "commandTaskEditTagsWords": "nhãn, danh mục, loại, hồ sơ, tác vụ",
+  "commandTaskFastPath": "Làm trước hoặc bỏ làm trước tác vụ",
+  "commandTaskFastPathWords": "làm trước, khẩn cấp, ưu tiên, đầu tiên, hàng đợi, lượt chạy nặng, tác vụ",
   "commandTaskMoveComputer": "Chuyển tác vụ sang máy tính khác",
   "commandTaskMoveComputerWords": "máy tính, mac, di chuyển, thiết bị, hồ sơ",
   "commandTaskSwitchModel": "Chuyển mô hình của tác vụ",

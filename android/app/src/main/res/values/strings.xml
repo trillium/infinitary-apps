@@ -1869,6 +1869,8 @@
     <string name="commandTaskCloseDoneWords">done, finish, finished, complete, close, record, task</string>
     <string name="commandTaskEditTags">Edit the task\'s tags</string>
     <string name="commandTaskEditTagsWords">tags, tag, label, labels, category, kind, record, task</string>
+    <string name="commandTaskFastPath">Fast path or leave fast path for the task</string>
+    <string name="commandTaskFastPathWords">fast path, urgent, priority, first, queue, line, heavy run, task</string>
     <string name="commandTaskMoveComputer">Move the task to another computer</string>
     <string name="commandTaskMoveComputerWords">computer, mac, machine, move, device, record</string>
     <string name="commandTaskSwitchModel">Switch the task\'s model</string>
@@ -3673,12 +3675,15 @@
     <string name="nowPanelBoardAskStartAgain">Start %1$s again? Its crewmate carries on in the same conversation and spends your plan\'s allowance.</string>
     <string name="nowPanelBoardBroughtCard">Brought its merge card forward. Only the card\'s own button merges.</string>
     <string name="nowPanelBoardCancel">Cancel</string>
+    <string name="nowPanelBoardCannotFastPath">This board cannot change the fast path here.</string>
     <string name="nowPanelBoardCannotMove">This board cannot move tasks here.</string>
     <string name="nowPanelBoardCannotPin">This board cannot pin tasks here.</string>
     <string name="nowPanelBoardCardGone">Its merge card is no longer up.</string>
     <string name="nowPanelBoardDoneCardShown">%1$s\'s card is shown.</string>
     <string name="nowPanelBoardDoneContinued">%1$s\'s crewmate was told to carry on.</string>
     <string name="nowPanelBoardDoneDropped">%1$s dropped. Its record stays.</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s is on the fast path.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s left the fast path.</string>
     <string name="nowPanelBoardDonePinned">%1$s is pinned to the top of Tasks.</string>
     <string name="nowPanelBoardDoneQueued">%1$s is queued. It may start at once.</string>
     <string name="nowPanelBoardDoneStartedAgain">%1$s started again as a new task.</string>
@@ -3703,6 +3708,7 @@
     <string name="nowPanelBoardEmptyQueued">Nothing queued</string>
     <string name="nowPanelBoardEmptyWaiting">Nothing waits on you</string>
     <string name="nowPanelBoardEmptyWorking">Nothing working</string>
+    <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">Find on task board</string>
     <string name="nowPanelBoardFindPlaceholder">Find a task</string>
     <string name="nowPanelBoardHint">Arrows move · %1$s opens · %2$s menu</string>
@@ -3711,6 +3717,7 @@
     <string name="nowPanelBoardLandedAsks">The tile landed and asks once. Cancel returns it.</string>
     <string name="nowPanelBoardLaneDropped">dropped · 7d</string>
     <string name="nowPanelBoardLaneEarlier">earlier matches</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Puts its priority back · at once</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="one">%2$s, %1$s task</item>
         <item quantity="other">%2$s, %1$s tasks</item>
@@ -5577,6 +5584,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Show the Info of a started task that can switch its model first</string>
     <string name="refuseShowAStartedTasksRecordFirst">Show a started task\'s record first</string>
     <string name="refuseShowATaggableTasksRecordFirst">Show the record of a task whose project has tags first</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Show the record of an open or active task first</string>
     <string name="refuseTabIsOnComputer">%2$s is on %1$s</string>
     <string name="refuseThatTabIsAlreadyShown">That tab is already shown</string>
     <string name="refuseThereIsNoOtherTabToGo">There is no other tab to go to</string>
@@ -5969,6 +5977,8 @@
     <string name="settingsAppearanceCrewModelNames">Crew model names</string>
     <string name="settingsAppearanceCrewModelNamesDescription">Show model names while crewmates use only one orbit.</string>
     <string name="settingsAppearanceCrewNotGrouped">Crew animation not grouped</string>
+    <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
     <string name="settingsAppearanceHeading">Appearance</string>
     <string name="settingsAppearanceKeepMaximized">Keep cards maximized</string>
     <string name="settingsAppearanceKeepMaximizedDescription">After you maximize a card, every card stays maximized until you restore one.</string>
@@ -9549,6 +9559,8 @@
     <string name="taskBrowserStoppedTaskClosed">stopped when the task closed</string>
     <string name="taskChecksRequiredNotReported">required, not reported</string>
     <string name="taskChecksWaitingForBatch">waiting for its batch</string>
+    <string name="taskFastPathOff">Leave fast path</string>
+    <string name="taskFastPathOn">Fast path</string>
     <string name="taskFilesListen">Listen</string>
     <string name="taskFilesNone">No card of this task holds a file, picture, recording or sound clip yet.</string>
     <string name="taskFilesOpenPicture">Open picture: %1$s</string>

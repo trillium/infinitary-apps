@@ -257,6 +257,8 @@
   "commandTaskCloseDoneWords": "完了, 終了, 済み, 閉じる, 記録, タスク",
   "commandTaskEditTags": "タスクのタグを編集",
   "commandTaskEditTagsWords": "タグ, ラベル, 分類, 種類, 記録, タスク",
+  "commandTaskFastPath": "タスクを優先ルートにする、または外す",
+  "commandTaskFastPathWords": "優先ルート, 緊急, 優先度, 最初, 待ち行列, 重い実行, タスク",
   "commandTaskMoveComputer": "タスクを別のコンピューターへ移す",
   "commandTaskMoveComputerWords": "コンピューター, マック, マシン, 移動, デバイス, 記録",
   "commandTaskSwitchModel": "タスクのモデルを切り替える",

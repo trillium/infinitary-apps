@@ -1945,6 +1945,8 @@
     <string name="commandTaskCloseDoneWords">hecho, terminar, terminada, completar, cerrar, registro, tarea</string>
     <string name="commandTaskEditTags">Editar las etiquetas de la tarea</string>
     <string name="commandTaskEditTagsWords">etiquetas, etiqueta, tag, categoría, tipo, registro, tarea</string>
+    <string name="commandTaskFastPath">Poner la tarea en vía rápida o sacarla</string>
+    <string name="commandTaskFastPathWords">vía rápida, urgente, prioridad, primero, cola, ejecución pesada, tarea</string>
     <string name="commandTaskMoveComputer">Mover la tarea a otra computadora</string>
     <string name="commandTaskMoveComputerWords">computadora, equipo, mover, dispositivo, registro</string>
     <string name="commandTaskSwitchModel">Cambiar el modelo de la tarea</string>
@@ -3790,12 +3792,15 @@
     <string name="nowPanelBoardAskStartAgain">¿Volver a iniciar %1$s? Su tripulante sigue en la misma conversación y gasta la asignación de tu plan.</string>
     <string name="nowPanelBoardBroughtCard">Su tarjeta de fusión pasó al frente. Solo el botón de la propia tarjeta fusiona.</string>
     <string name="nowPanelBoardCancel">Cancelar</string>
+    <string name="nowPanelBoardCannotFastPath">Este tablero no puede cambiar la vía rápida aquí.</string>
     <string name="nowPanelBoardCannotMove">Este tablero no puede mover tareas aquí.</string>
     <string name="nowPanelBoardCannotPin">Este tablero no puede fijar tareas aquí.</string>
     <string name="nowPanelBoardCardGone">Su tarjeta de fusión ya no está a la vista.</string>
     <string name="nowPanelBoardDoneCardShown">Se muestra la tarjeta de %1$s.</string>
     <string name="nowPanelBoardDoneContinued">Se le dijo al tripulante de %1$s que siga.</string>
     <string name="nowPanelBoardDoneDropped">%1$s abandonada. Su registro se conserva.</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s está en la vía rápida.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s salió de la vía rápida.</string>
     <string name="nowPanelBoardDonePinned">%1$s está fijada arriba en Tareas.</string>
     <string name="nowPanelBoardDoneQueued">%1$s está en cola. Puede iniciarse al instante.</string>
     <string name="nowPanelBoardDoneStartedAgain">%1$s se volvió a iniciar como una tarea nueva.</string>
@@ -3821,6 +3826,7 @@
     <string name="nowPanelBoardEmptyQueued">Nada en cola</string>
     <string name="nowPanelBoardEmptyWaiting">Nada te espera</string>
     <string name="nowPanelBoardEmptyWorking">Nada en marcha</string>
+    <string name="nowPanelBoardFastPathDetail">Inicia primero sus ejecuciones pesadas en espera · al instante</string>
     <string name="nowPanelBoardFindLabel">Buscar en el tablero de tareas</string>
     <string name="nowPanelBoardFindPlaceholder">Buscar una tarea</string>
     <string name="nowPanelBoardHint">Flechas mueven · %1$s abre · %2$s menú</string>
@@ -3829,6 +3835,7 @@
     <string name="nowPanelBoardLandedAsks">La ficha se soltó y pregunta una vez. Cancelar la devuelve.</string>
     <string name="nowPanelBoardLaneDropped">abandonadas · 7 d</string>
     <string name="nowPanelBoardLaneEarlier">coincidencias anteriores</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Devuelve su prioridad anterior · al instante</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="one">%2$s, %1$s tarea</item>
         <item quantity="many">%2$s, %1$s de tareas</item>
@@ -5776,6 +5783,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Primero muestra la Info de una tarea iniciada que pueda cambiar de modelo</string>
     <string name="refuseShowAStartedTasksRecordFirst">Primero muestra el registro de una tarea iniciada</string>
     <string name="refuseShowATaggableTasksRecordFirst">Primero muestra el registro de una tarea cuyo proyecto tenga etiquetas</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Muestra primero el registro de una tarea abierta o activa</string>
     <string name="refuseTabIsOnComputer">%2$s está en %1$s</string>
     <string name="refuseThatTabIsAlreadyShown">Esa pestaña ya se muestra</string>
     <string name="refuseThereIsNoOtherTabToGo">No hay otra pestaña a la que ir</string>
@@ -6182,6 +6190,8 @@
     <string name="settingsAppearanceCrewModelNames">Nombres de modelo de la tripulación</string>
     <string name="settingsAppearanceCrewModelNamesDescription">Muestra los nombres de los modelos mientras los tripulantes usan una sola órbita.</string>
     <string name="settingsAppearanceCrewNotGrouped">Animación de la tripulación sin agrupar</string>
+    <string name="settingsAppearanceFastPathPresses">Botones de vía rápida</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Muestra Vía rápida en el registro de una tarea, su fila en Tareas y su ficha del tablero. Inicia primero sus ejecuciones pesadas en espera en la cola de cada ordenador.</string>
     <string name="settingsAppearanceHeading">Apariencia</string>
     <string name="settingsAppearanceKeepMaximized">Mantener las tarjetas maximizadas</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Después de maximizar una tarjeta, todas siguen maximizadas hasta que restaures una.</string>
@@ -9830,6 +9840,8 @@
     <string name="taskBrowserStoppedTaskClosed">se detuvo al cerrarse la tarea</string>
     <string name="taskChecksRequiredNotReported">obligatoria, sin informar</string>
     <string name="taskChecksWaitingForBatch">esperando su lote</string>
+    <string name="taskFastPathOff">Salir de la vía rápida</string>
+    <string name="taskFastPathOn">Vía rápida</string>
     <string name="taskFilesListen">Escuchar</string>
     <string name="taskFilesNone">Ninguna tarjeta de esta tarea tiene todavía un archivo, una imagen, una grabación o un clip de sonido.</string>
     <string name="taskFilesOpenPicture">Abrir imagen: %1$s</string>

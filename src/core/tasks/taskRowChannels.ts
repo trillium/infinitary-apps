@@ -21,6 +21,9 @@ export function taskRowChannels(hostOps: () => HostOps, tasks: TaskService) {
     },
     "inf:task:pin": (taskId: string, pinned: boolean, from?: TaskMoveFrom) =>
       tasks.setPinned(taskId, pinned, { actor: "captain", panel: from?.panel }),
+    // The captain's fast path (docs/task-graph.md, "Priority"): priority 0, or the prior one back.
+    "inf:task:fast-path": (taskId: string, on: boolean, from?: TaskMoveFrom) =>
+      tasks.setFastPath(taskId, on, { actor: "captain", panel: from?.panel }),
     // Edit tags on the record (docs/task-tags.md): the captain's own tags.
     "inf:task:tags": (taskId: string, tagIds: string[]) => {
       try {

@@ -19,6 +19,8 @@
   "taskBrowserStoppedTaskClosed": "arrêté à la clôture de la tâche",
   "taskChecksRequiredNotReported": "obligatoire, non signalée",
   "taskChecksWaitingForBatch": "en attente de son lot",
+  "taskFastPathOff": "Quitter la voie rapide",
+  "taskFastPathOn": "Voie rapide",
   "taskFilesListen": "Écouter",
   "taskFilesNone": "Aucune carte de cette tâche ne contient encore de fichier, d'image, d'enregistrement ou d'extrait sonore.",
   "taskFilesOpenPicture": "Ouvrir l'image : {alt}",

@@ -1793,6 +1793,8 @@
     <string name="commandTaskCloseDoneWords">xong, hoàn tất, hoàn thành, đóng, hồ sơ, tác vụ</string>
     <string name="commandTaskEditTags">Sửa nhãn của tác vụ</string>
     <string name="commandTaskEditTagsWords">nhãn, danh mục, loại, hồ sơ, tác vụ</string>
+    <string name="commandTaskFastPath">Làm trước hoặc bỏ làm trước tác vụ</string>
+    <string name="commandTaskFastPathWords">làm trước, khẩn cấp, ưu tiên, đầu tiên, hàng đợi, lượt chạy nặng, tác vụ</string>
     <string name="commandTaskMoveComputer">Chuyển tác vụ sang máy tính khác</string>
     <string name="commandTaskMoveComputerWords">máy tính, mac, di chuyển, thiết bị, hồ sơ</string>
     <string name="commandTaskSwitchModel">Chuyển mô hình của tác vụ</string>
@@ -3556,12 +3558,15 @@
     <string name="nowPanelBoardAskStartAgain">Khởi chạy lại %1$s? Thủy thủ phụ trách sẽ tiếp tục trong cùng cuộc trò chuyện và dùng hạn mức gói của bạn.</string>
     <string name="nowPanelBoardBroughtCard">Đã đưa thẻ gộp lên phía trước. Chỉ nút trên chính thẻ đó mới thực hiện gộp.</string>
     <string name="nowPanelBoardCancel">Hủy</string>
+    <string name="nowPanelBoardCannotFastPath">Bảng này không thể đổi làm trước ở đây.</string>
     <string name="nowPanelBoardCannotMove">Bảng này không thể di chuyển tác vụ tại đây.</string>
     <string name="nowPanelBoardCannotPin">Bảng này không thể ghim tác vụ tại đây.</string>
     <string name="nowPanelBoardCardGone">Thẻ gộp của tác vụ không còn mở nữa.</string>
     <string name="nowPanelBoardDoneCardShown">Đã hiện thẻ của %1$s.</string>
     <string name="nowPanelBoardDoneContinued">Đã báo thủy thủ của %1$s tiếp tục.</string>
     <string name="nowPanelBoardDoneDropped">Đã bỏ qua %1$s. Hồ sơ của tác vụ vẫn được giữ lại.</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s đang được làm trước.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s đã bỏ làm trước.</string>
     <string name="nowPanelBoardDonePinned">Đã ghim %1$s lên đầu mục Tác vụ.</string>
     <string name="nowPanelBoardDoneQueued">%1$s đã vào hàng chờ. Tác vụ có thể bắt đầu ngay.</string>
     <string name="nowPanelBoardDoneStartedAgain">%1$s đã khởi chạy lại thành tác vụ mới.</string>
@@ -3585,6 +3590,7 @@
     <string name="nowPanelBoardEmptyQueued">Không có gì đang xếp hàng</string>
     <string name="nowPanelBoardEmptyWaiting">Không có gì đang chờ bạn</string>
     <string name="nowPanelBoardEmptyWorking">Không có gì đang làm</string>
+    <string name="nowPanelBoardFastPathDetail">Chạy trước các lượt chạy nặng đang chờ · ngay lập tức</string>
     <string name="nowPanelBoardFindLabel">Tìm trên bảng tác vụ</string>
     <string name="nowPanelBoardFindPlaceholder">Tìm một tác vụ</string>
     <string name="nowPanelBoardHint">Phím mũi tên di chuyển · %1$s mở · %2$s menu</string>
@@ -3593,6 +3599,7 @@
     <string name="nowPanelBoardLandedAsks">Ô đã thả và sẽ hỏi lại một lần. Hủy để trả về chỗ cũ.</string>
     <string name="nowPanelBoardLaneDropped">đã bỏ qua · 7 ng</string>
     <string name="nowPanelBoardLaneEarlier">kết quả cũ hơn</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Trả lại mức ưu tiên cũ · ngay lập tức</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="other">%2$s, %1$s tác vụ</item>
     </plurals>
@@ -5378,6 +5385,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Hãy mở phần Thông tin của một tác vụ đã khởi chạy có thể chuyển mô hình trước</string>
     <string name="refuseShowAStartedTasksRecordFirst">Hãy mở hồ sơ của một tác vụ đã khởi chạy trước</string>
     <string name="refuseShowATaggableTasksRecordFirst">Hãy mở hồ sơ của một tác vụ thuộc dự án có nhãn trước</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Hãy hiện bản ghi của một tác vụ đang mở hoặc đang chạy trước</string>
     <string name="refuseTabIsOnComputer">%2$s nằm trên %1$s</string>
     <string name="refuseThatTabIsAlreadyShown">Thẻ mục đó đang hiển thị rồi</string>
     <string name="refuseThereIsNoOtherTabToGo">Không có thẻ mục nào khác để chuyển tới</string>
@@ -5756,6 +5764,8 @@
     <string name="settingsAppearanceCrewModelNames">Tên mô hình của thủy thủ đoàn</string>
     <string name="settingsAppearanceCrewModelNamesDescription">Hiển thị tên mô hình khi các thủy thủ chỉ dùng một quỹ đạo.</string>
     <string name="settingsAppearanceCrewNotGrouped">Hình động thủy thủ đoàn không nhóm</string>
+    <string name="settingsAppearanceFastPathPresses">Nút làm trước</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Hiện Làm trước trên bản ghi của một tác vụ, dòng của nó trong Tác vụ và ô trên bảng. Nó khởi chạy các lượt chạy nặng đang chờ của tác vụ trước tiên trong hàng đợi của mỗi máy tính.</string>
     <string name="settingsAppearanceHeading">Giao diện</string>
     <string name="settingsAppearanceKeepMaximized">Giữ thẻ ở trạng thái phóng to</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Sau khi bạn phóng to một thẻ, mọi thẻ đều giữ nguyên trạng thái phóng to cho đến khi bạn thu nhỏ lại một thẻ.</string>
@@ -9268,6 +9278,8 @@
     <string name="taskBrowserStoppedTaskClosed">đã dừng khi tác vụ đóng</string>
     <string name="taskChecksRequiredNotReported">bắt buộc, chưa báo cáo</string>
     <string name="taskChecksWaitingForBatch">đang chờ lô gộp</string>
+    <string name="taskFastPathOff">Bỏ làm trước</string>
+    <string name="taskFastPathOn">Làm trước</string>
     <string name="taskFilesListen">Nghe</string>
     <string name="taskFilesNone">Chưa có thẻ nào của tác vụ này chứa tệp, ảnh, bản ghi hay đoạn âm thanh.</string>
     <string name="taskFilesOpenPicture">Mở ảnh: %1$s</string>

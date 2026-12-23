@@ -158,6 +158,24 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(on.lines).toEqual(["sending opens the conversation"]);
   });
 
+  // FORK-1265 (fast-path-press): the first mate reads the Fast path presses on and turns them
+  // off and on as their Settings switch does.
+  it("reads the Fast path presses on, and turns them off and on as their Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "fast-path-presses",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("fast-path-presses", { on: false });
+    expect(await appearance()).toEqual({ ...was, fastPathPresses: false });
+    expect(off.lines).toEqual(["the Fast path presses hidden"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("fast-path-presses", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["the Fast path presses drawn"]);
+  });
+
   // FORK-910, the captain's "a line height toggle inside Infinitary to make it so that the hats
   // sit outside of the text", reached by typed words: the first mate reads it on in a fresh home
   // and turns it off and on as its Settings switch does.

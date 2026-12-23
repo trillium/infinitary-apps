@@ -1066,6 +1066,22 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandTaskEditTagsWords());
     },
   },
+  // The shown task record's Fast path or Leave fast path (docs/task-graph.md,
+  // "Priority"): presses the record's own button, so a task at Urgent goes
+  // back to the priority it had.
+  "task.fast-path": {
+    get label() {
+      return m.commandTaskFastPath();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "edit",
+    keys: [{ key: "f", meta: true, alt: true, shift: true }],
+    get searchWords() {
+      return searchWords(m.commandTaskFastPathWords());
+    },
+  },
   "cards.show-browser": {
     get label() {
       return m.commandCardsShowBrowser();

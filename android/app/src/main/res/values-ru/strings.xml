@@ -2021,6 +2021,8 @@
     <string name="commandTaskCloseDoneWords">готово, завершить, завершена, выполнена, закрыть, журнал, задача</string>
     <string name="commandTaskEditTags">Изменить метки задачи</string>
     <string name="commandTaskEditTagsWords">метки, метка, ярлык, ярлыки, категория, вид, журнал, задача</string>
+    <string name="commandTaskFastPath">Поставить задачу вне очереди или вернуть</string>
+    <string name="commandTaskFastPathWords">вне очереди, срочно, приоритет, первым, очередь, тяжёлый запуск, задача</string>
     <string name="commandTaskMoveComputer">Перенести задачу на другой компьютер</string>
     <string name="commandTaskMoveComputerWords">компьютер, mac, машина, перенести, устройство, журнал</string>
     <string name="commandTaskSwitchModel">Сменить модель задачи</string>
@@ -3907,12 +3909,15 @@
     <string name="nowPanelBoardAskStartAgain">Запустить задачу %1$s снова? Её член экипажа продолжит в том же разговоре и будет расходовать лимит вашего тарифа.</string>
     <string name="nowPanelBoardBroughtCard">Карточка слияния выведена вперёд. Слить можно только кнопкой на самой карточке.</string>
     <string name="nowPanelBoardCancel">Отменить</string>
+    <string name="nowPanelBoardCannotFastPath">Эта доска не может здесь менять очерёдность.</string>
     <string name="nowPanelBoardCannotMove">Эта доска не может перемещать сюда задачи.</string>
     <string name="nowPanelBoardCannotPin">Эта доска не может закреплять здесь задачи.</string>
     <string name="nowPanelBoardCardGone">Её карточки слияния больше нет.</string>
     <string name="nowPanelBoardDoneCardShown">Карточка задачи %1$s показана.</string>
     <string name="nowPanelBoardDoneContinued">Члену экипажа задачи %1$s сказали продолжать.</string>
     <string name="nowPanelBoardDoneDropped">Задача %1$s снята. Её журнал сохранён.</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s идёт вне очереди.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s возвращена в обычную очередь.</string>
     <string name="nowPanelBoardDonePinned">Задача %1$s закреплена вверху списка задач.</string>
     <string name="nowPanelBoardDoneQueued">Задача %1$s в очереди. Она может начаться сразу.</string>
     <string name="nowPanelBoardDoneStartedAgain">Задача %1$s снова запущена как новая задача.</string>
@@ -3939,6 +3944,7 @@
     <string name="nowPanelBoardEmptyQueued">В очереди пусто</string>
     <string name="nowPanelBoardEmptyWaiting">Вас ничего не ждёт</string>
     <string name="nowPanelBoardEmptyWorking">В работе пусто</string>
+    <string name="nowPanelBoardFastPathDetail">Её ожидающие тяжёлые запуски стартуют первыми · сразу</string>
     <string name="nowPanelBoardFindLabel">Поиск по доске задач</string>
     <string name="nowPanelBoardFindPlaceholder">Найти задачу</string>
     <string name="nowPanelBoardHint">Стрелки — перемещение · %1$s — открыть · %2$s — меню</string>
@@ -3947,6 +3953,7 @@
     <string name="nowPanelBoardLandedAsks">Плитка опущена и спросит один раз. «Отменить» вернёт её.</string>
     <string name="nowPanelBoardLaneDropped">снято · 7 д</string>
     <string name="nowPanelBoardLaneEarlier">более ранние совпадения</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Возвращает прежний приоритет · сразу</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="one">%2$s, %1$s задача</item>
         <item quantity="few">%2$s, %1$s задачи</item>
@@ -5975,6 +5982,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Сначала покажите сведения запущенной задачи, которая может сменить модель</string>
     <string name="refuseShowAStartedTasksRecordFirst">Сначала покажите журнал запущенной задачи</string>
     <string name="refuseShowATaggableTasksRecordFirst">Сначала покажите журнал задачи, в проекте которой есть метки</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Сначала покажите запись открытой или активной задачи</string>
     <string name="refuseTabIsOnComputer">Раздел «%2$s» есть только на компьютере %1$s</string>
     <string name="refuseThatTabIsAlreadyShown">Эта вкладка уже показана</string>
     <string name="refuseThereIsNoOtherTabToGo">Нет другой вкладки для перехода</string>
@@ -6395,6 +6403,8 @@
     <string name="settingsAppearanceCrewModelNames">Названия моделей экипажа</string>
     <string name="settingsAppearanceCrewModelNamesDescription">Показывать названия моделей, пока члены экипажа занимают только одну орбиту.</string>
     <string name="settingsAppearanceCrewNotGrouped">Анимация экипажа без групп</string>
+    <string name="settingsAppearanceFastPathPresses">Кнопки «Вне очереди»</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Показывает «Вне очереди» в записи задачи, её строке в «Задачах» и плитке на доске. Ожидающие тяжёлые запуски задачи стартуют первыми в очереди каждого компьютера.</string>
     <string name="settingsAppearanceHeading">Оформление</string>
     <string name="settingsAppearanceKeepMaximized">Оставлять карточки развёрнутыми</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Если развернуть карточку, все карточки остаются развёрнутыми, пока вы не вернёте одной из них прежний размер.</string>
@@ -10111,6 +10121,8 @@
     <string name="taskBrowserStoppedTaskClosed">остановлен при закрытии задачи</string>
     <string name="taskChecksRequiredNotReported">обязательна, не сообщила</string>
     <string name="taskChecksWaitingForBatch">ждёт своего пакета</string>
+    <string name="taskFastPathOff">Вернуть в очередь</string>
+    <string name="taskFastPathOn">Вне очереди</string>
     <string name="taskFilesListen">Слушать</string>
     <string name="taskFilesNone">Ни в одной карточке этой задачи пока нет файла, изображения, записи или звукового фрагмента.</string>
     <string name="taskFilesOpenPicture">Открыть изображение: %1$s</string>

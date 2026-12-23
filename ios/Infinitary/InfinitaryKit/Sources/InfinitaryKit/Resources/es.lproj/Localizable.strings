@@ -1562,6 +1562,8 @@
 "commandTaskCloseDoneWords" = "hecho, terminar, terminada, completar, cerrar, registro, tarea";
 "commandTaskEditTags" = "Editar las etiquetas de la tarea";
 "commandTaskEditTagsWords" = "etiquetas, etiqueta, tag, categoría, tipo, registro, tarea";
+"commandTaskFastPath" = "Poner la tarea en vía rápida o sacarla";
+"commandTaskFastPathWords" = "vía rápida, urgente, prioridad, primero, cola, ejecución pesada, tarea";
 "commandTaskMoveComputer" = "Mover la tarea a otra computadora";
 "commandTaskMoveComputerWords" = "computadora, equipo, mover, dispositivo, registro";
 "commandTaskSwitchModel" = "Cambiar el modelo de la tarea";
@@ -3198,12 +3200,15 @@
 "nowPanelBoardAskStartAgain" = "¿Volver a iniciar %1$@? Su tripulante sigue en la misma conversación y gasta la asignación de tu plan.";
 "nowPanelBoardBroughtCard" = "Su tarjeta de fusión pasó al frente. Solo el botón de la propia tarjeta fusiona.";
 "nowPanelBoardCancel" = "Cancelar";
+"nowPanelBoardCannotFastPath" = "Este tablero no puede cambiar la vía rápida aquí.";
 "nowPanelBoardCannotMove" = "Este tablero no puede mover tareas aquí.";
 "nowPanelBoardCannotPin" = "Este tablero no puede fijar tareas aquí.";
 "nowPanelBoardCardGone" = "Su tarjeta de fusión ya no está a la vista.";
 "nowPanelBoardDoneCardShown" = "Se muestra la tarjeta de %1$@.";
 "nowPanelBoardDoneContinued" = "Se le dijo al tripulante de %1$@ que siga.";
 "nowPanelBoardDoneDropped" = "%1$@ abandonada. Su registro se conserva.";
+"nowPanelBoardDoneFastPath" = "%1$@ está en la vía rápida.";
+"nowPanelBoardDoneLeftFastPath" = "%1$@ salió de la vía rápida.";
 "nowPanelBoardDonePinned" = "%1$@ está fijada arriba en Tareas.";
 "nowPanelBoardDoneQueued" = "%1$@ está en cola. Puede iniciarse al instante.";
 "nowPanelBoardDoneStartedAgain" = "%1$@ se volvió a iniciar como una tarea nueva.";
@@ -3224,6 +3229,7 @@
 "nowPanelBoardEmptyQueued" = "Nada en cola";
 "nowPanelBoardEmptyWaiting" = "Nada te espera";
 "nowPanelBoardEmptyWorking" = "Nada en marcha";
+"nowPanelBoardFastPathDetail" = "Inicia primero sus ejecuciones pesadas en espera · al instante";
 "nowPanelBoardFindLabel" = "Buscar en el tablero de tareas";
 "nowPanelBoardFindPlaceholder" = "Buscar una tarea";
 "nowPanelBoardHint" = "Flechas mueven · %1$@ abre · %2$@ menú";
@@ -3232,6 +3238,7 @@
 "nowPanelBoardLandedAsks" = "La ficha se soltó y pregunta una vez. Cancelar la devuelve.";
 "nowPanelBoardLaneDropped" = "abandonadas · 7 d";
 "nowPanelBoardLaneEarlier" = "coincidencias anteriores";
+"nowPanelBoardLeaveFastPathDetail" = "Devuelve su prioridad anterior · al instante";
 "nowPanelBoardMenuContinue" = "Continuar";
 "nowPanelBoardMenuContinueDetail" = "Retoma el trabajo donde se detuvo";
 "nowPanelBoardMenuDropDetail" = "Pregunta una vez";
@@ -4774,6 +4781,7 @@
 "refuseShowAStartedTaskThatCanSwitchModel" = "Primero muestra la Info de una tarea iniciada que pueda cambiar de modelo";
 "refuseShowAStartedTasksRecordFirst" = "Primero muestra el registro de una tarea iniciada";
 "refuseShowATaggableTasksRecordFirst" = "Primero muestra el registro de una tarea cuyo proyecto tenga etiquetas";
+"refuseShowAnOpenTasksRecordFirst" = "Muestra primero el registro de una tarea abierta o activa";
 "refuseTabIsOnComputer" = "%2$@ está en %1$@";
 "refuseThatTabIsAlreadyShown" = "Esa pestaña ya se muestra";
 "refuseThereIsNoOtherTabToGo" = "No hay otra pestaña a la que ir";
@@ -5110,6 +5118,8 @@
 "settingsAppearanceCrewModelNames" = "Nombres de modelo de la tripulación";
 "settingsAppearanceCrewModelNamesDescription" = "Muestra los nombres de los modelos mientras los tripulantes usan una sola órbita.";
 "settingsAppearanceCrewNotGrouped" = "Animación de la tripulación sin agrupar";
+"settingsAppearanceFastPathPresses" = "Botones de vía rápida";
+"settingsAppearanceFastPathPressesDescription" = "Muestra Vía rápida en el registro de una tarea, su fila en Tareas y su ficha del tablero. Inicia primero sus ejecuciones pesadas en espera en la cola de cada ordenador.";
 "settingsAppearanceHeading" = "Apariencia";
 "settingsAppearanceKeepMaximized" = "Mantener las tarjetas maximizadas";
 "settingsAppearanceKeepMaximizedDescription" = "Después de maximizar una tarjeta, todas siguen maximizadas hasta que restaures una.";
@@ -8414,6 +8424,8 @@
 "taskBrowserStoppedTaskClosed" = "se detuvo al cerrarse la tarea";
 "taskChecksRequiredNotReported" = "obligatoria, sin informar";
 "taskChecksWaitingForBatch" = "esperando su lote";
+"taskFastPathOff" = "Salir de la vía rápida";
+"taskFastPathOn" = "Vía rápida";
 "taskFilesListen" = "Escuchar";
 "taskFilesNone" = "Ninguna tarjeta de esta tarea tiene todavía un archivo, una imagen, una grabación o un clip de sonido.";
 "taskFilesOpenPicture" = "Abrir imagen: %1$@";

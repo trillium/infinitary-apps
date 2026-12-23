@@ -1562,6 +1562,8 @@
 "commandTaskCloseDoneWords" = "完了, 終了, 済み, 閉じる, 記録, タスク";
 "commandTaskEditTags" = "タスクのタグを編集";
 "commandTaskEditTagsWords" = "タグ, ラベル, 分類, 種類, 記録, タスク";
+"commandTaskFastPath" = "タスクを優先ルートにする、または外す";
+"commandTaskFastPathWords" = "優先ルート, 緊急, 優先度, 最初, 待ち行列, 重い実行, タスク";
 "commandTaskMoveComputer" = "タスクを別のコンピューターへ移す";
 "commandTaskMoveComputerWords" = "コンピューター, マック, マシン, 移動, デバイス, 記録";
 "commandTaskSwitchModel" = "タスクのモデルを切り替える";
@@ -3198,12 +3200,15 @@
 "nowPanelBoardAskStartAgain" = "%1$@ を再び開始しますか？担当の乗組員が同じ会話で続け、プランの利用枠を消費します。";
 "nowPanelBoardBroughtCard" = "マージカードを前面に表示しました。マージするのはカード自身のボタンだけです。";
 "nowPanelBoardCancel" = "キャンセル";
+"nowPanelBoardCannotFastPath" = "このボードではここから優先ルートを変更できません。";
 "nowPanelBoardCannotMove" = "このボードでは、ここにタスクを移動できません。";
 "nowPanelBoardCannotPin" = "このボードでは、ここでタスクを固定できません。";
 "nowPanelBoardCardGone" = "マージカードはもう表示されていません。";
 "nowPanelBoardDoneCardShown" = "%1$@ のカードを表示しました。";
 "nowPanelBoardDoneContinued" = "%1$@ の担当の乗組員に続けるよう伝えました。";
 "nowPanelBoardDoneDropped" = "%1$@ を取りやめました。記録は残ります。";
+"nowPanelBoardDoneFastPath" = "%1$@ は優先ルートに入りました。";
+"nowPanelBoardDoneLeftFastPath" = "%1$@ は優先ルートを外れました。";
 "nowPanelBoardDonePinned" = "%1$@ をタスクの先頭に固定しました。";
 "nowPanelBoardDoneQueued" = "%1$@ を待機中にしました。すぐに開始する場合があります。";
 "nowPanelBoardDoneStartedAgain" = "%1$@ を新しいタスクとして再び開始しました。";
@@ -3224,6 +3229,7 @@
 "nowPanelBoardEmptyQueued" = "待機中のものはありません";
 "nowPanelBoardEmptyWaiting" = "あなたを待っているものはありません";
 "nowPanelBoardEmptyWorking" = "作業中のものはありません";
+"nowPanelBoardFastPathDetail" = "待機中の重い実行を最初に開始 · すぐに";
 "nowPanelBoardFindLabel" = "タスクボードで検索";
 "nowPanelBoardFindPlaceholder" = "タスクを検索";
 "nowPanelBoardHint" = "矢印キーで移動 · %1$@ で開く · %2$@ でメニュー";
@@ -3232,6 +3238,7 @@
 "nowPanelBoardLandedAsks" = "タイルをドロップしました。一度だけ確認します。キャンセルすると元に戻ります。";
 "nowPanelBoardLaneDropped" = "取りやめ · 7日";
 "nowPanelBoardLaneEarlier" = "以前の該当タスク";
+"nowPanelBoardLeaveFastPathDetail" = "元の優先度に戻す · すぐに";
 "nowPanelBoardMenuContinue" = "続行";
 "nowPanelBoardMenuContinueDetail" = "止まったところから作業を再開";
 "nowPanelBoardMenuDropDetail" = "一度だけ確認";
@@ -4774,6 +4781,7 @@
 "refuseShowAStartedTaskThatCanSwitchModel" = "先に、モデルを切り替えられる開始済みタスクの情報を表示してください";
 "refuseShowAStartedTasksRecordFirst" = "先に開始済みのタスクの記録を表示してください";
 "refuseShowATaggableTasksRecordFirst" = "先にタグのあるプロジェクトのタスクの記録を表示してください";
+"refuseShowAnOpenTasksRecordFirst" = "まず未完了または実行中のタスクの記録を表示してください";
 "refuseTabIsOnComputer" = "%2$@ は %1$@ にあります";
 "refuseThatTabIsAlreadyShown" = "そのタブはすでに表示されています";
 "refuseThereIsNoOtherTabToGo" = "移動できる他のタブがありません";
@@ -5110,6 +5118,8 @@
 "settingsAppearanceCrewModelNames" = "乗組員のモデル名";
 "settingsAppearanceCrewModelNamesDescription" = "乗組員が1つの軌道だけを使うとき、モデル名を表示します。";
 "settingsAppearanceCrewNotGrouped" = "乗組員のアニメーションをまとめないようにしました";
+"settingsAppearanceFastPathPresses" = "優先ルートのボタン";
+"settingsAppearanceFastPathPressesDescription" = "タスクの記録、タスク一覧の行、ボードのタイルに優先ルートを表示します。各コンピューターの待ち行列で、そのタスクの待機中の重い実行を最初に開始します。";
 "settingsAppearanceHeading" = "外観";
 "settingsAppearanceKeepMaximized" = "カードを最大化したままにする";
 "settingsAppearanceKeepMaximizedDescription" = "カードを最大化すると、どれかを元に戻すまで、すべてのカードが最大化されたままになります。";
@@ -8414,6 +8424,8 @@
 "taskBrowserStoppedTaskClosed" = "タスクの終了とともに停止しました";
 "taskChecksRequiredNotReported" = "必須、未報告";
 "taskChecksWaitingForBatch" = "一括プルリクエスト待ち";
+"taskFastPathOff" = "優先ルートを外す";
+"taskFastPathOn" = "優先ルート";
 "taskFilesListen" = "聴く";
 "taskFilesNone" = "このタスクのカードには、まだファイル、画像、録画、サウンドクリップがありません。";
 "taskFilesOpenPicture" = "画像を開く: %1$@";

@@ -74,6 +74,8 @@
   "settingsAppearanceCrewLabelsOff": "Wyłączone",
   "settingsAppearanceCrewLabelsShort": "Krótki tytuł",
   "settingsAppearanceCrewNotGrouped": "Animacja załogi bez grupowania",
+  "settingsAppearanceFastPathPresses": "Przyciski szybkiej ścieżki",
+  "settingsAppearanceFastPathPressesDescription": "Pokazuje Szybką ścieżkę w rekordzie zadania, jego wierszu w Zadaniach i kafelku na tablicy. Uruchamia oczekujące ciężkie przebiegi zadania jako pierwsze w kolejce każdego komputera.",
   "settingsAppearanceHeading": "Wygląd",
   "settingsAppearanceKeepMaximized": "Utrzymuj karty zmaksymalizowane",
   "settingsAppearanceKeepMaximizedDescription": "Po zmaksymalizowaniu karty każda karta pozostaje zmaksymalizowana, dopóki którejś nie przywrócisz.",

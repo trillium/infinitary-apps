@@ -1562,6 +1562,8 @@
 "commandTaskCloseDoneWords" = "완료, 마치기, 끝남, 종료, 닫기, 기록, 작업";
 "commandTaskEditTags" = "작업의 태그 편집";
 "commandTaskEditTagsWords" = "태그, 라벨, 분류, 종류, 기록, 작업";
+"commandTaskFastPath" = "작업 우선 처리 켜기 또는 해제";
+"commandTaskFastPathWords" = "우선 처리, 긴급, 우선순위, 먼저, 대기열, 무거운 실행, 작업";
 "commandTaskMoveComputer" = "작업을 다른 컴퓨터로 옮기기";
 "commandTaskMoveComputerWords" = "컴퓨터, 맥, 옮기기, 기기, 기록";
 "commandTaskSwitchModel" = "작업의 모델 전환";
@@ -3198,12 +3200,15 @@
 "nowPanelBoardAskStartAgain" = "%1$@을(를) 다시 시작할까요? 선원이 같은 대화에서 이어서 하고 사용 한도를 써요.";
 "nowPanelBoardBroughtCard" = "병합 카드를 앞으로 가져왔어요. 병합은 카드의 버튼으로만 해요.";
 "nowPanelBoardCancel" = "취소";
+"nowPanelBoardCannotFastPath" = "이 보드에서는 여기서 우선 처리를 바꿀 수 없습니다.";
 "nowPanelBoardCannotMove" = "이 보드에서는 작업을 여기로 옮길 수 없어요.";
 "nowPanelBoardCannotPin" = "이 보드에서는 작업을 여기에 고정할 수 없어요.";
 "nowPanelBoardCardGone" = "병합 카드가 더 이상 올라와 있지 않아요.";
 "nowPanelBoardDoneCardShown" = "%1$@의 카드를 표시했어요.";
 "nowPanelBoardDoneContinued" = "%1$@의 선원에게 이어서 하라고 전했어요.";
 "nowPanelBoardDoneDropped" = "%1$@을(를) 중단했어요. 작업 기록은 남아요.";
+"nowPanelBoardDoneFastPath" = "%1$@이(가) 우선 처리 중입니다.";
+"nowPanelBoardDoneLeftFastPath" = "%1$@의 우선 처리가 해제되었습니다.";
 "nowPanelBoardDonePinned" = "%1$@을(를) 작업 맨 위에 고정했어요.";
 "nowPanelBoardDoneQueued" = "%1$@을(를) 대기열에 넣었어요. 바로 시작될 수 있어요.";
 "nowPanelBoardDoneStartedAgain" = "%1$@을(를) 새 작업으로 다시 시작했어요.";
@@ -3224,6 +3229,7 @@
 "nowPanelBoardEmptyQueued" = "대기열이 비어 있어요";
 "nowPanelBoardEmptyWaiting" = "선장님을 기다리는 것이 없어요";
 "nowPanelBoardEmptyWorking" = "작업 중인 것이 없어요";
+"nowPanelBoardFastPathDetail" = "대기 중인 무거운 실행을 먼저 시작 · 즉시";
 "nowPanelBoardFindLabel" = "작업 보드에서 찾기";
 "nowPanelBoardFindPlaceholder" = "작업 찾기";
 "nowPanelBoardHint" = "화살표로 이동 · %1$@ 열기 · %2$@ 메뉴";
@@ -3232,6 +3238,7 @@
 "nowPanelBoardLandedAsks" = "타일을 놓았고 한 번 물어봐요. 취소하면 제자리로 돌아가요.";
 "nowPanelBoardLaneDropped" = "중단됨 · 7일";
 "nowPanelBoardLaneEarlier" = "이전 검색 결과";
+"nowPanelBoardLeaveFastPathDetail" = "이전 우선순위로 되돌림 · 즉시";
 "nowPanelBoardMenuContinue" = "이어서 하기";
 "nowPanelBoardMenuContinueDetail" = "멈춘 곳에서 작업을 이어서 해요";
 "nowPanelBoardMenuDropDetail" = "한 번 물어봄";
@@ -4774,6 +4781,7 @@
 "refuseShowAStartedTaskThatCanSwitchModel" = "모델을 전환할 수 있는 시작된 작업의 정보를 먼저 표시하세요";
 "refuseShowAStartedTasksRecordFirst" = "시작된 작업의 기록을 먼저 표시하세요";
 "refuseShowATaggableTasksRecordFirst" = "태그가 있는 프로젝트의 작업 기록을 먼저 표시하세요";
+"refuseShowAnOpenTasksRecordFirst" = "먼저 열려 있거나 진행 중인 작업의 기록을 표시하세요";
 "refuseTabIsOnComputer" = "%2$@은(는) %1$@에 있어요";
 "refuseThatTabIsAlreadyShown" = "그 탭은 이미 표시되어 있어요";
 "refuseThereIsNoOtherTabToGo" = "이동할 다른 탭이 없어요";
@@ -5110,6 +5118,8 @@
 "settingsAppearanceCrewModelNames" = "선원 모델 이름";
 "settingsAppearanceCrewModelNamesDescription" = "선원들이 궤도 하나만 쓸 때 모델 이름을 보여 줘요.";
 "settingsAppearanceCrewNotGrouped" = "선원 애니메이션을 묶지 않았어요";
+"settingsAppearanceFastPathPresses" = "우선 처리 버튼";
+"settingsAppearanceFastPathPressesDescription" = "작업 기록, 작업 목록의 행, 보드 타일에 우선 처리를 표시합니다. 각 컴퓨터의 대기열에서 해당 작업의 대기 중인 무거운 실행을 가장 먼저 시작합니다.";
 "settingsAppearanceHeading" = "모양";
 "settingsAppearanceKeepMaximized" = "카드 최대화 유지";
 "settingsAppearanceKeepMaximizedDescription" = "카드를 최대화하면, 카드 하나를 원래 크기로 되돌릴 때까지 모든 카드가 최대화된 채로 있어요.";
@@ -8416,6 +8426,8 @@
 "taskBrowserStoppedTaskClosed" = "작업이 닫히면서 중지됨";
 "taskChecksRequiredNotReported" = "필수, 보고되지 않음";
 "taskChecksWaitingForBatch" = "일괄 끌어오기 요청 대기 중";
+"taskFastPathOff" = "우선 처리 해제";
+"taskFastPathOn" = "우선 처리";
 "taskFilesListen" = "듣기";
 "taskFilesNone" = "이 작업의 카드에는 아직 파일, 사진, 녹화 또는 소리 클립이 없습니다.";
 "taskFilesOpenPicture" = "사진 열기: %1$@";

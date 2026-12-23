@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_HATS,
-  HAT_FONT_SHARE,
   hatBox,
   hatKeyOf,
   hatLift,

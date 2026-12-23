@@ -922,9 +922,9 @@ describe("the offline catalog", () => {
 });
 
 describe("an upstream release a fork took in as one squashed commit", () => {
-  // The fork's own What's new listed upstream 0.8.18 to 0.8.20 as changing
-  // nothing and credited their notes to the fork's next release, because the
-  // fork lands each upstream release as one squashed commit.
+  // The fork reaches upstream's 1.1.0 only through its tag: it takes the
+  // release in as one squashed commit, as a fork of Infinitary does with each
+  // upstream release.
   it("lists its own changes on What's new, and the fork's release only what the fork added", () => {
     const f = new Fixture();
     f.commit("feat: first", {

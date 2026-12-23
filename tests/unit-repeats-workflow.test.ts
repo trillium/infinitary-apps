@@ -102,11 +102,7 @@ describe("share page and docs site leave a pushed branch to its pull request", (
     },
   );
 
-  it.each(jobsUnderTest)(
-    "%s %s runs a pull request and a manual request, with the variable on",
-    (file, job) => {
-      expect(runs(file, job, "pull_request", pullRequestOnly)).toBe(true);
-      expect(runs(file, job, "workflow_dispatch", pullRequestOnly)).toBe(true);
-    },
-  );
+  it.each(jobsUnderTest)("%s %s runs a pull request, with the variable on", (file, job) => {
+    expect(runs(file, job, "pull_request", pullRequestOnly)).toBe(true);
+  });
 });

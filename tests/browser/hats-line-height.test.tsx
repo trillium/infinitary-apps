@@ -2,13 +2,13 @@ import { DEFAULT_HATS, HATS_LINE_HEIGHT_MARK } from "@shared/hats";
 import type { Appearance } from "@shared/preferences";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { useShellStore } from "../../src/renderer/src/app/store";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
 import { DRAFT, DRAFT_LINES, draftLinesWithHats } from "./hatsDraft";
 import { messageBox, messageBoxLocator } from "./prompt";
 import { answerStack, shownEntry } from "./stack";
-import { useShellStore } from "../../src/renderer/src/app/store";
 import { openSize, openWindow } from "./window";
 
 /**

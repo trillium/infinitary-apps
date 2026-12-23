@@ -5,10 +5,18 @@ import { useShellStore } from "../../src/renderer/src/app/store";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { placeHats, swapPlainHats } from "../../src/renderer/src/hats/hatAllocator";
 import { applyHats } from "../../src/renderer/src/hats/hatsState";
+import type { HatLine } from "../../src/renderer/src/hats/hatTargets";
 import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
 import { paneOfLine, plainHolder } from "../../src/renderer/src/hats/paneSwap";
-import type { HatLine } from "../../src/renderer/src/hats/hatTargets";
-import { command, drawHats, hatOn, installDoorPage, mount, noCommands, takeHatTarget } from "./cursorlessDoorKit";
+import {
+  command,
+  drawHats,
+  hatOn,
+  installDoorPage,
+  mount,
+  noCommands,
+  takeHatTarget,
+} from "./cursorlessDoorKit";
 
 /**
  * Intent (FORK-1320, approved part pane-shapes): each paired side panel gets

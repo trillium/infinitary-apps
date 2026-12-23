@@ -144544,10 +144544,6 @@
             "type": "integer",
             "minimum": -100,
             "maximum": 100
-          },
-          "paneShapes": {
-            "default": true,
-            "type": "boolean"
           }
         },
         "required": [
@@ -144556,8 +144552,7 @@
           "colors",
           "shapes",
           "sizeAdjustment",
-          "verticalOffset",
-          "paneShapes"
+          "verticalOffset"
         ]
       }
     },
@@ -144675,10 +144670,6 @@
                 "type": "integer",
                 "minimum": -100,
                 "maximum": 100
-              },
-              "paneShapes": {
-                "default": true,
-                "type": "boolean"
               }
             },
             "required": [
@@ -144804,10 +144795,6 @@
             "type": "integer",
             "minimum": -100,
             "maximum": 100
-          },
-          "paneShapes": {
-            "default": true,
-            "type": "boolean"
           }
         },
         "required": [
@@ -144816,8 +144803,7 @@
           "colors",
           "shapes",
           "sizeAdjustment",
-          "verticalOffset",
-          "paneShapes"
+          "verticalOffset"
         ]
       }
     },
@@ -202663,10 +202649,6 @@
             "type": "integer",
             "minimum": -100,
             "maximum": 100
-          },
-          "paneShapes": {
-            "default": true,
-            "type": "boolean"
           }
         },
         "required": [
@@ -202675,8 +202657,7 @@
           "colors",
           "shapes",
           "sizeAdjustment",
-          "verticalOffset",
-          "paneShapes"
+          "verticalOffset"
         ]
       }
     },

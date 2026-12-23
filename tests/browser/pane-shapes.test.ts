@@ -1,6 +1,7 @@
 import { DEFAULT_HATS } from "@shared/hats";
 import { PANE_SHAPES, paneShapeOf } from "@shared/paneShapes";
-import { expect, test } from "vitest";
+import { afterEach, expect, test } from "vitest";
+import { useShellStore } from "../../src/renderer/src/app/store";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { placeHats, swapPlainHats } from "../../src/renderer/src/hats/hatAllocator";
 import { applyHats } from "../../src/renderer/src/hats/hatsState";
@@ -18,6 +19,8 @@ import { drawHats, installDoorPage, mount, noCommands } from "./cursorlessDoorKi
  */
 
 installDoorPage();
+
+afterEach(() => useShellStore.setState({ hatsPaneShapes: true }));
 
 const PANEL = (id: string, words: string) =>
   `<section data-side-panel="${id}" style="margin:4px;line-height:2.4"><p style="margin:0">${words}</p></section>`;
@@ -142,7 +145,7 @@ test("the door request swaps, answers in words for a shape no pane wears, a fold
     message: "Inference use is closed, folded or not in this window, so it has no hats to swap",
   });
 
-  applyHats({ ...DEFAULT_HATS, paneShapes: false });
+  useShellStore.setState({ hatsPaneShapes: false });
   const off = await runCommandServerRequest("infinitary.swapPaneHats", ["bolt"], noCommands);
   expect(off).toEqual({
     ran: false,
@@ -151,7 +154,8 @@ test("the door request swaps, answers in words for a shape no pane wears, a fold
 });
 
 test("with the switch off every word gets Cursorless's own allocation, plain first, and no pane has a shape", () => {
-  const off = { ...DEFAULT_HATS, paneShapes: false };
+  const off = DEFAULT_HATS;
+  useShellStore.setState({ hatsPaneShapes: false });
   applyHats(off);
   page();
   const scan = scanHatLines();
@@ -159,4 +163,34 @@ test("with the switch off every word gets Cursorless's own allocation, plain fir
   scan.release();
   const shapes = shapesByPane(hats);
   for (const set of Object.values(shapes)) expect(set).toEqual(new Set(["plain"]));
+});
+
+/** Intent (FORK-1320 review): a pane that holds the plain hats folding gives them back to the card area with each word's letter and colour kept. */
+test("when the pane holding the plain hats folds, the card area gets them back with every letter and colour kept", () => {
+  page();
+  const first = drawHats();
+  swapPlainHats("activity");
+  const swapped = drawHats();
+  document
+    .querySelector('[data-side-panel="activity"]')
+    ?.setAttribute("data-side-panel-folded", "");
+  const folded = drawHats();
+  expect(plainHolder()).toBeNull();
+  const shapes = shapesByPane(folded);
+  expect(shapes.card).toEqual(new Set(["plain"]));
+  const kept = identity(swapped);
+  for (const word of ["hats", "pane", "swap", "first", "reading", "again"])
+    expect(identity(folded)[word], word).toBe(kept[word]);
+  expect(identity(first)).toBeDefined();
+});
+
+/** Intent (FORK-1320 review): a pane with more words than free letters leaves the rest bare and never borrows another pane's shape. */
+test("a pane with more words than free hats leaves the rest bare and wears only its own shape", () => {
+  const many = Array.from({ length: 80 }, (_, at) => `w${at}x`).join(" ");
+  mount(
+    `<section data-side-panel="activity"><p style="margin:0;width:300px">${many}</p></section>`,
+  );
+  const hats = drawHats();
+  expect(hats.length).toBeLessThan(80);
+  expect(new Set(hats.map((hat) => shapeOf(hat.style)))).toEqual(new Set(["fox"]));
 });

@@ -36,7 +36,7 @@ The folder's name is written twice, in that file and as `COMMAND_SERVER_NAME` in
 
 ## What it answers
 
-The page (`src/renderer/src/commandServer/runRequest.ts`) answers four ids, VS Code's own, so Talon's files need no change:
+The page (`src/renderer/src/commandServer/runRequest.ts`) answers four of VS Code's own ids, so Talon's files need no change, and Infinitary's own `infinitary.swapPaneHats` (below):
 
 - `cursorless.command` runs a Cursorless command through the engine, with the full engine of `src/renderer/src/cursorless/`.
   A command's value comes back as `returnValue` when the request asks for it.

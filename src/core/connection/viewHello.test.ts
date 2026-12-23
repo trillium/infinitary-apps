@@ -138,6 +138,20 @@ describe("a look sent to a view that may not know the line height for hats", () 
   });
 });
 
+describe("a look sent to a view that may not know hat shapes for panes", () => {
+  const older = { protocolVersion: "16.0.0", system: "macos", changes: ["side-by-side-views"] };
+  const newer = { ...older, changes: ["side-by-side-views", "hats-pane-shapes"] };
+  const look = { theme: "dark", size: 100, hatsPaneShapes: false };
+
+  it("leaves the field out for an older view and keeps it for a view that lists the change", () => {
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(older))).toEqual({
+      theme: "dark",
+      size: 100,
+    });
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(newer))).toEqual(look);
+  });
+});
+
 it("answers and pushes an android phone as ios to a connected view that does not list android-system", async () => {
   const pixel: DeviceView = {
     id: "pixel",

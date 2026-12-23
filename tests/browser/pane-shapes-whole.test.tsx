@@ -127,7 +127,7 @@ afterEach(async () => {
   host?.remove();
   styles?.remove();
   document.body.innerHTML = "";
-  useShellStore.setState({ hatsLineHeight: true });
+  useShellStore.setState({ hatsLineHeight: true, hatsPaneShapes: true });
 });
 
 const settle = () => act(() => new Promise((done) => setTimeout(done, 500)));
@@ -269,3 +269,27 @@ for (const scenario of SCENARIOS) {
     expect(faults).toEqual([]);
   }, 180_000);
 }
+
+/** Intent (FORK-1320 review): with Hat shapes for panes off and no shape chosen, hats look as they do today, so tight lines keep every hat. */
+const TIGHT = `<p style="margin:0;font:14px sans-serif;line-height:1">alpha beta gamma delta</p><p style="margin:0;font:14px sans-serif;line-height:1">omega sigma theta kappa</p><p style="margin:0;font:14px sans-serif;line-height:1">quartz ember flint grove</p>`;
+
+async function hatsOnTight(paneShapes: boolean): Promise<number> {
+  useShellStore.setState({ hatsLineHeight: false, hatsPaneShapes: paneShapes });
+  document.body.style.margin = "0";
+  document.body.innerHTML = `<div style="padding-top:40px">${TIGHT}</div>`;
+  host = document.createElement("div");
+  host.setAttribute("data-test-host", "");
+  document.body.append(host);
+  root = createRoot(host);
+  await act(async () => root.render(<HatsOverlay />));
+  await settle();
+  return document.querySelectorAll("[data-hats-overlay] .hats-hat").length;
+}
+
+test("with the switch off and no shape chosen every word on tight lines keeps its hat", async () => {
+  expect(await hatsOnTight(false)).toBe(12);
+});
+
+test("with the switch on, hats that would cover the line above on tight lines go bare", async () => {
+  expect(await hatsOnTight(true)).toBeLessThan(12);
+});

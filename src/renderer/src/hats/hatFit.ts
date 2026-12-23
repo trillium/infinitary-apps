@@ -83,6 +83,27 @@ function grown(box: Box): Box {
 }
 
 /**
+ * The text box that is the word's own line, which a hat may touch: a page's
+ * line by identity, a window's by holding the point just below the hat's
+ * anchor. Tight lines make the boxes of two visual lines overlap, so the one
+ * that starts lowest is the word's own and the line above stays other text.
+ */
+function ownText(
+  hat: PlacedHat,
+  text: readonly { line: HatLine | null; box: Box }[],
+): { line: HatLine | null; box: Box } | undefined {
+  const y = hat.y + 1;
+  let own: { line: HatLine | null; box: Box } | undefined;
+  for (const entry of text) {
+    if (entry.line !== null && entry.line === hat.line) return entry;
+    const { box } = entry;
+    const holds = hat.x >= box.left && hat.x <= box.right && y >= box.top && y <= box.bottom;
+    if (holds && (own === undefined || box.top > own.box.top)) own = entry;
+  }
+  return own;
+}
+
+/**
  * The hats that are drawn whole: a hat covering another hat, a line of text
  * other than its own word's line, or reaching past the window's edge goes bare
  * (docs/hats.md, "Pane shapes"). Earlier hats keep their place over later ones.
@@ -101,11 +122,10 @@ export function fitHats(
     const box = grown(drawnBox(hat, settings));
     const outside =
       box.left < 0 || box.top < 0 || box.right > view.width || box.bottom > view.height;
+    const own = ownText(hat, text);
     const covers =
       taken.some((other) => overlap(box, other)) ||
-      text.some(
-        (entry) => (entry.line === null || entry.line !== hat.line) && overlap(box, entry.box),
-      );
+      text.some((entry) => entry !== own && overlap(box, entry.box));
     if (outside || covers) {
       bare.add(hat.id);
       continue;

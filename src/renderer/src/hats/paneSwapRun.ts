@@ -4,14 +4,14 @@ import { type PaneId, paneOfShape } from "@shared/paneShapes";
 import { isWebViewPage } from "../webView/webViewPage";
 import { swapPlainHats } from "./hatAllocator";
 import { hatsView, rescanHats } from "./hatsState";
-import { paneShown } from "./paneSwap";
+import { paneShapesOn, paneShown } from "./paneSwap";
 
 /** Why a pane's shape cannot be swapped now, in words, or null when it can. */
 export function paneSwapRefusal(pane: PaneId): string | null {
   const view = hatsView();
   if (!view.settings.enabled) return view.refused ?? m.refuseCursorlessIsOff();
   if (isWebViewPage()) return m.refuseHatsInBrowserPage();
-  if (!view.settings.paneShapes) return m.refuseHatsPaneShapesOff();
+  if (!paneShapesOn()) return m.refuseHatsPaneShapesOff();
   if (!view.showing) return m.refuseHatsAreHidden();
   return paneShown(pane) ? null : m.refuseHatsPaneNotShown({ pane: PANE_WORDS[pane]() });
 }

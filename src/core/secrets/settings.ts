@@ -1764,6 +1764,11 @@ export class SecretsSettings {
     return this.asks.resumeAsks();
   }
 
+  /** The app is closing (`SecretAsks.stop`). */
+  stop(): void {
+    this.asks.stop();
+  }
+
   /** A file for an ask card, or its template or folder (`SecretAsks.dropRequest`). */
   keepFile(input: SecretKeepFileInput): Promise<SecretKeepFile> {
     return this.asks.dropRequest(input);

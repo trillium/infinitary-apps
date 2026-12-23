@@ -62,9 +62,13 @@ test("the button enters Zen, the top bar returns after a 300 ms rest on the top 
   // The 300 ms is counted from the page receiving the move, which a busy runner can deliver late, so
   // every rest waits for its move to reach the page first, and a bar that stays away fails with the
   // events the page saw. The runner scales the page, so a move to y 1 arrives as about 1.1.
-  const seen: { type: string; y: number }[] = [];
+  const seen: { type: string; y: number; zen: boolean }[] = [];
   const watch = (event: Event) => {
-    seen.push({ type: event.type, y: (event as PointerEvent).clientY });
+    seen.push({
+      type: event.type,
+      y: (event as PointerEvent).clientY,
+      zen: root.hasAttribute("data-zen"),
+    });
   };
   document.addEventListener("pointermove", watch);
   root.addEventListener("pointerleave", watch);
@@ -72,14 +76,14 @@ test("the button enters Zen, the top bar returns after a 300 ms rest on the top 
     seen.length = 0;
     await pointerAt(1);
     await expect
-      .poll(() => seen.some((e) => e.type === "pointermove" && e.y <= 4) || "no top-edge move")
+      .poll(() => seen.some((e) => e.type === "pointermove" && e.y <= 4) || "no top-edge move", {
+        timeout: 5000,
+      })
       .toBe(true);
   };
   const barComes = (comes: boolean) =>
     expect
-      .poll(() => root.hasAttribute("data-zen-bar") === comes || JSON.stringify(seen), {
-        timeout: 3000,
-      })
+      .poll(() => root.hasAttribute("data-zen-bar") === comes || JSON.stringify(seen))
       .toBe(true);
   await restAtTopEdge();
   await new Promise((resolve) => setTimeout(resolve, 150));
@@ -107,6 +111,7 @@ test("the button enters Zen, the top bar returns after a 300 ms rest on the top 
 
   // Section: the switch's off, from Settings, leaves Zen and removes the button.
   await restAtTopEdge();
+  await barComes(true);
   await expect.poll(shown).toBe(true);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
   await userEvent.click(page.getByRole("tab", { name: "Appearance", exact: true }));

@@ -466,7 +466,7 @@ describe("the native gate on an affected request", () => {
   // INF-2582: the two edited-part passes run in the same gate, each with the same 90 minutes, and the job
   // keeps 165 minutes for the ordinary pass and 90 more for each further pass.
   // INF-5387's plan, piece 2: the edited-part passes ride a request's dealt jobs, a dealt job is stopped at 94 minutes:
-  // 60 for its wait behind SayType's make check (its step's own limit) and 34 for its own run, whose gate's 30 ends
+  // 60 for its wait behind another project's make check (its step's own limit) and 34 for its own run, whose gate's 30 ends
   // inside it (INF-6058 raised the run about 2 minutes for the wait on the simulator's wallpaper prewarm, and INF-6234's
   // approved plan raised it with the job size from 14 recorded minutes to 20); a call, which runs no further pass, keeps
   // its gate's 90 and its job's limit.

@@ -37,7 +37,7 @@ name: phone
 # INF-5387's plan, piece 2: a manual request that chooses its parts on Linux runs them as dealt jobs instead: the
 # chooser builds the passes its device jobs ran and deals them into jobs of at most 20 recorded minutes, each device
 # past a job's first counted as 3 (scripts/affected-phone.ts, `dealPhonePasses`; INF-5546, INF-6058), one phone Mac
-# each, side by side, each stopped at 94 minutes (34 for its own run and 60 for a wait behind SayType's make check),
+# each, side by side, each stopped at 94 minutes (34 for its own run and 60 for a wait behind another project's make check),
 # the first of several at 106 (46 for its own run), since it builds and shares the app first
 # (INF-6039; INF-6234 raised 14, 27 and 39 to 20, 34 and 46 for its own run).
 # INF-7079's fix 5 (the captain's "Split TestFlight's every-device phone check into jobs of about 20 minutes that run
@@ -363,8 +363,8 @@ jobs:
     # prewarm included, and sooner on one with two, and setup and evidence upload add up to about 3, so its own run is
     # stopped at 34. INF-6039's plan, part 1: in a check of several jobs, job 1 builds the app (2.4 to 3.8 minutes measured,
     # stopped at 12) and uploads it before its gate, whose own build it then skips, so job 1 gets the build step's 12
-    # minutes more, 46 for its own run, and its gate's 30 still ends inside it. A dealt job can also wait behind SayType's
-    # make check on the phone Mac, whose make check step is stopped at 60 minutes (trillium/saytype's ci.yml), so a dealt
+    # minutes more, 46 for its own run, and its gate's 30 still ends inside it. A dealt job can also wait behind another
+    # project's make check on the same phone Mac, whose step is stopped at 60 minutes, so a dealt
     # job gets that 60 more: 94, and job 1 106. An undealt job keeps its limit for setup, checks, cleanup and evidence
     # upload: 165 minutes for the ordinary pass, and 90 more for each of the two edited-part passes, which ran as jobs of
     # 165 minutes each before INF-2582. Its gate step stops at 90 minutes, so its 345 also leaves room for a 60-minute
@@ -525,8 +525,8 @@ jobs:
           path: ${{ runner.temp }}/phone-build
       - id: both
         name: Read and recover on iPhone and iPad
-        # A dealt job's gate is stopped at 30 minutes, inside its job's own run of 34 (94 with the wait behind SayType's make
-        # check), so an over-long gate fails the job and its results, cleanup and evidence upload still run; an undealt job's
+        # A dealt job's gate is stopped at 30 minutes, inside its job's own run of 34 (94 with the wait behind another project's
+        # make check), so an over-long gate fails the job and its results, cleanup and evidence upload still run; an undealt job's
         # gate keeps 90 minutes. Job 1 of a check of several jobs runs its build and upload steps before its gate, so its own
         # run keeps 12 minutes more, 46, and its job 106 (INF-6039's plan, part 1).
         timeout-minutes: ${{ matrix.passes && 30 || 90 }}

@@ -1,9 +1,0 @@
-{
-  "entries": [],
-  "exclusions": [
-    {
-      "id": "phone-job-limit-saytype-wait",
-      "reason": "Raise the phone check job's GitHub time limit so a job queued behind SayType's check still has time to run; only how the project's own checks are timed changes."
-    }
-  ]
-}

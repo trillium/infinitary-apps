@@ -474,10 +474,14 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   // The editor the cursor is in comes first, as VS Code's active editor does
   // and as the IDE answers a command (`windowIde.ts`): the text box that holds
   // focus, or the page or block of code its cursor is in, in a card's page or
-  // the window's text. A focused message box with no words in sight still
-  // comes first, since a command such as bring writes into it.
+  // the window's text. A focused box that holds text and shows none of it does
+  // not come first: its words wear no hats, so ranked first they would take the
+  // cheapest hats from the words on screen.
   const nearest: TextEditor | undefined =
-    boxes.find((box) => typeof document !== "undefined" && document.activeElement === box.field) ??
+    boxes.find(
+      (box) =>
+        typeof document !== "undefined" && document.activeElement === box.field && !box.hidden,
+    ) ??
     withCursor ??
     (nearestLine?.field
       ? boxes.find((box) => box.field === nearestLine?.field)
@@ -499,8 +503,7 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
           editors: reading,
           compare: (a, b) =>
             Math.abs(lineOf(a) - away) - Math.abs(lineOf(b) - away) ||
-            Math.abs(a.range.start.character - column) -
-              Math.abs(b.range.start.character - column),
+            Math.abs(a.range.start.character - column) - Math.abs(b.range.start.character - column),
         }
       : undefined;
   return {

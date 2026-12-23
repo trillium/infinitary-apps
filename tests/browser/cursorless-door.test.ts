@@ -803,12 +803,16 @@ test("a message box that shows none of its text wears no hats but is still an ed
     `<p>page</p><div style="position:relative"><textarea data-composer-field style="width:300px">alpha beta</textarea>` +
       `<div style="position:absolute;inset:0;background:white"></div></div>`,
   );
-  drawHats();
-  const placement = latestPlacement();
-  expect(placement?.editors.boxes).toHaveLength(1);
-  expect(
-    placement?.hats.filter((hat) => hat.token.editor.id === placement.editors.boxes[0]?.id),
-  ).toHaveLength(0);
+  const boxHats = () => {
+    drawHats();
+    const placement = latestPlacement();
+    expect(placement?.editors.boxes).toHaveLength(1);
+    return placement?.hats.filter((hat) => hat.token.editor.id === placement.editors.boxes[0]?.id);
+  };
+  expect(boxHats()).toHaveLength(0);
+  // Focused too (FORK-909): the covered box does not rank first, so its words take no hats.
+  (document.querySelector("textarea") as HTMLTextAreaElement).focus();
+  expect(boxHats()).toHaveLength(0);
 });
 
 test("take on a hat in a message box names its own word after words were dictated earlier in the box", async () => {

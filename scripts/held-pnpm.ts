@@ -22,6 +22,8 @@ const IN_ROOT = 'cd "$0" && PATH="$0/node_modules/.bin:$PATH" && export PATH';
  *   finds it, with that folder first on its PATH.
  * - `<script>`, with no arguments: package.json's `pre<script>`, `<script>` and `post<script>`, each only after
  *   the one before it passed, from the project's root with `node_modules/.bin` first on PATH.
+ * Either skips pnpm's check that the install matches the lockfile, which installs when it does not; a caller
+ * that needs a current install runs one `pnpm` command first, as the local Mac journey route does before its build.
  * Anything else, every call with no hold, as in CI, and every call on Windows go through pnpm as before:
  * Windows has no `/bin/sh`, and there the line follows a run through a job object, not a process group
  * (docs/heavy-runs.md).

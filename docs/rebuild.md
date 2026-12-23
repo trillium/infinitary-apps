@@ -210,7 +210,7 @@ A `-wal` or `-shm` left from v2 beside a restored database is the hazard: SQLite
 A crewmate runs inside the app being replaced, so the script refuses its plain `switch`: it installs with `install` (which touches nothing running) and starts the switch with `--detach`, then reads `result.json` on a later turn.
 Every task's declared heavy runs are load runs in the running bundle, so that job is refused while any of them runs unless `--wait-idle` gives them long enough to end; a switch within `--min-gap` of the last one, or inside the hold unless `--wait-hold` leaves the wait to the job, is refused at once, before any job starts.
 Replacing the running app on a Mac still follows the captain's direction for that Mac; this script is the only procedure it permits.
-Once `result.json` reads switched, it sends the build's release ("A fork build's release").
+Once `result.json` reads switched, it publishes the build's release ("Publishing a fork build's release").
 
 ## A fork build's release
 
@@ -223,12 +223,35 @@ node scripts/fork-release.mjs <bundle.app>
 
 prints the body of GitHub's create-release request, read from the bundle itself; send it to the fork's `POST /repos/{owner}/{repo}/releases`, for example by piping it to `gh api repos/{owner}/{repo}/releases --input -`.
 It reads the version from the packaged `package.json`, as the app does, and refuses a bundle that is not a fork build by the release gate's rules (`scripts/verify-fork-release.mjs`), printing each reason and no request.
-Whoever's switch makes the build a Mac's running build sends it once the switch reads switched: the person after `app-switch.sh switch` or `fleet-upgrade.sh`, a crewmate once `result.json` does ("What a crewmate does").
-Nothing sends it on its own, so a build switched in without this step has no release until someone sends it.
+`scripts/fork-publish-release.mjs` sends it ("Publishing a fork build's release"); a crewmate runs it once a switch reads switched.
+Nothing runs it on its own, so a build switched in without this step has no release until someone sends it.
 Every Mac that builds one version builds it from the same commit ("Upgrading the whole fleet"), so a version gets one release, and GitHub refuses a second release for a tag that has one.
 A tag that already exists without a release keeps its own commit whatever the request names, so read the release's tag back to check its commit.
 GitHub also refuses a commit the fork's repository does not hold, such as a hotfix commit that was never pushed: push it first.
 The release carries no download, since a fork build is signed by the Mac that builds it.
+
+### Publishing a fork build's release
+
+```
+node scripts/fork-publish-release.mjs <bundle.app> [--repo <checkout>] [--remote <name>] [--fork <owner/repo>] [--phone-record <file>]
+```
+
+is one idempotent step, run in a crewmate's shell (it needs the task's `infinitary-forge-axi`) once a switch's `result.json` reads `switched`, on the running bundle (`Infinitary.app` in the app folder).
+It reads the bundle's `self-map.json` through `fork-release.mjs`, then asks the fork (`trillium/infinitary-apps` unless `--fork` names another) for the release `v<version>`:
+
+1. **A release exists:** it prints so and exits 0, sending and pushing nothing.
+2. **No release, and the tag names another commit** than the bundle's (an annotated tag is followed to its commit): it exits 1 naming both commits, and sends nothing.
+3. **No release and no tag:** if the fork lacks the build's commit (a hotfix's, never pushed), it pushes the commit from the checkout as the branch `release-build/<version>`; a commit neither the fork nor the checkout holds is refused.
+   The app's git endpoint refuses every crewmate push to `refs/tags/`, so the tag is never pushed.
+4. **Then** it sends `fork-release.mjs`'s create-release request, which makes the tag at the build's commit, and reads the tag back to check its commit.
+   A `422` because a concurrent run made the release first counts as present; any other answer, including a write the app holds for the captain's click, is refused with the forge tool's own words.
+
+The notes gain an "iPhone alpha" line naming the alpha the iPhone job installed last when `.switch/phone-install.json` in the app folder (or `--phone-record`) holds a JSON record with a `version` (and optionally `commit` and `installedAt`); no record or an unreadable one adds no line.
+Nothing writes that record yet: the iPhone alpha job owns writing it.
+
+GitHub is reached only through the running crew task's own sign-in: the reads, the release and the branch push go through `infinitary-forge-axi` and the checkout's own remote (`--forge` names another forge command, which is how `tests/fork-publish-release.test.ts` answers with stand-in GitHub answers on a scratch repository that refuses tag pushes), so no token is stored on the Mac.
+The captain's approval of publishing these releases on the public fork covers each send, with no card.
+`--allowance` names a kept yes for the forge write when one is needed.
 
 ## The hotfix lane
 

@@ -835,6 +835,7 @@
         "!tests/app-switch.test.ts",
         "!tests/fleet-upgrade.test.ts",
         "!tests/app-hotfix.test.ts",
+        "!tests/fork-publish-release.test.ts",
         "!tests/setup-remote.test.ts",
         "!tests/saved-data-facts.test.ts",
         "!tests/package-check-attempts.test.ts",

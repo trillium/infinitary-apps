@@ -13,9 +13,12 @@ const VERSION = "0.8.20+20261222.1433";
 const TAG = `v${VERSION}`;
 
 /**
- * Stands in for `infinitary-forge-axi`, printing the answers GitHub gave the fork's real reads
- * (status line, then the body's fields). Tags come from the scratch bare remote itself, so a
- * pushed tag is what the next read sees; releases are kept in a file and a POST is logged.
+ * Stands in for `infinitary-forge-axi`, printing the shapes GitHub gave the fork's real reads
+ * (a status line, then the body's fields; an annotated tag's own sha before its object's).
+ * Tags and commits come from the scratch bare remote itself. Like GitHub, a create-release
+ * request makes the tag at target_commitish when the remote holds that commit, and answers 422
+ * when it does not; STAND_IN_RACE makes another run win the release first, and STAND_IN_KEPT
+ * answers a write the app holds for the captain's click, which carries an ask id and no status.
  */
 const FORGE = `#!/usr/bin/env node
 const { execFileSync } = require("node:child_process");
@@ -28,6 +31,7 @@ const bare = dir + "/remote.git";
 const out = (status, body) => console.log("status: " + status + "\\nok: " + (status < 300) + "\\nbody:\\n" + body);
 const git = (...a) => execFileSync("git", ["-C", bare, ...a], { encoding: "utf8" }).trim();
 const releases = () => (fs.existsSync(dir + "/releases.json") ? JSON.parse(fs.readFileSync(dir + "/releases.json", "utf8")) : []);
+const addRelease = (tag) => fs.writeFileSync(dir + "/releases.json", JSON.stringify([...releases(), tag]));
 let m;
 if (verb === "read" && (m = /\\/releases\\/tags\\/(.+)$/.exec(path))) {
   releases().includes(m[1]) ? out(200, "  tag_name: " + m[1]) : out(404, "  message: Not Found");
@@ -37,11 +41,17 @@ if (verb === "read" && (m = /\\/releases\\/tags\\/(.+)$/.exec(path))) {
     out(200, "  ref: refs/tags/" + m[1] + "\\n  object:\\n    sha: " + sha + "\\n    type: " + git("cat-file", "-t", sha));
   } catch { out(404, "  message: Not Found"); }
 } else if (verb === "read" && (m = /\\/git\\/tags\\/(.+)$/.exec(path))) {
-  out(200, "  object:\\n    sha: " + git("rev-parse", m[1] + "^{commit}") + "\\n    type: commit");
+  out(200, "  node_id: x\\n  sha: " + m[1] + "\\n  tag: t\\n  object:\\n    sha: " + git("rev-parse", m[1] + "^{commit}") + "\\n    type: commit");
+} else if (verb === "read" && (m = /\\/commits\\/(.+)$/.exec(path))) {
+  try { git("cat-file", "-e", m[1] + "^{commit}"); out(200, "  sha: " + m[1]); } catch { out(422, "  message: No commit found for SHA"); }
 } else if (verb === "write" && /\\/releases$/.test(path) && opt("--method") === "POST") {
+  if (process.env.STAND_IN_KEPT) { console.log("ask_id: ask-9\\nkept: true\\nnote: waiting for the captain's click"); process.exit(0); }
   const request = JSON.parse(opt("--body"));
+  if (process.env.STAND_IN_RACE) { addRelease(request.tag_name); out(422, "  message: Validation Failed"); process.exit(0); }
+  try { git("cat-file", "-e", request.target_commitish + "^{commit}"); } catch { out(422, "  message: target_commitish is invalid"); process.exit(0); }
+  git("update-ref", "refs/tags/" + request.tag_name, request.target_commitish);
   fs.appendFileSync(dir + "/posts.log", JSON.stringify(request) + "\\n");
-  fs.writeFileSync(dir + "/releases.json", JSON.stringify([...releases(), request.tag_name]));
+  addRelease(request.tag_name);
   out(201, "  tag_name: " + request.tag_name);
 } else { out(500, "  message: unexpected " + verb + " " + path); }
 `;
@@ -60,6 +70,13 @@ function scratch() {
   writeFileSync(join(repo, "a.txt"), "one\n");
   sh(repo, "add", ".");
   sh(repo, "commit", "-m", "base");
+  // The app's git endpoint refuses every crewmate push to refs/tags/ (docs/forge.md).
+  const hook = join(bare, "hooks", "pre-receive");
+  writeFileSync(
+    hook,
+    '#!/bin/sh\nwhile read old new ref; do case "$ref" in refs/tags/*) echo "tags are refused" >&2; exit 1;; esac; done\n',
+  );
+  chmodSync(hook, 0o755);
   sh(repo, "remote", "add", "origin", bare);
   sh(repo, "push", "origin", "main");
   const forge = join(dir, "forge.cjs");
@@ -96,7 +113,12 @@ function bundle(dir: string, commit: string, phone?: object) {
   return { app, record };
 }
 
-function run(env: ReturnType<typeof scratch>, app: string, record: string) {
+function run(
+  env: ReturnType<typeof scratch>,
+  app: string,
+  record: string,
+  extraEnv: Record<string, string> = {},
+) {
   return spawnSync(
     "node",
     [
@@ -113,7 +135,7 @@ function run(env: ReturnType<typeof scratch>, app: string, record: string) {
       "--phone-record",
       record,
     ],
-    { encoding: "utf8", env: { ...process.env, STAND_IN_DIR: env.dir } },
+    { encoding: "utf8", env: { ...process.env, STAND_IN_DIR: env.dir, ...extraEnv } },
   );
 }
 
@@ -145,27 +167,24 @@ describe("publishing a fork build's release", () => {
     expect(posts(env.dir)).toHaveLength(1);
   });
 
-  it("pushes from refs/hotfix when the commit exists only there, and refuses a commit nowhere", () => {
+  it("pushes a commit the fork lacks as a branch first, so the release makes the tag; refuses a commit nowhere", () => {
     const env = scratch();
-    sh(env.repo, "checkout", "-q", "-b", "scratch-fix");
+    sh(env.repo, "checkout", "-q", "-b", "hotfix-work");
     writeFileSync(join(env.repo, "a.txt"), "hotfix\n");
     sh(env.repo, "commit", "-qam", "hotfix");
     const hotfix = sh(env.repo, "rev-parse", "HEAD");
-    sh(env.repo, "update-ref", `refs/hotfix/fix-${VERSION}`, hotfix);
-    sh(env.repo, "checkout", "-q", "main");
-    sh(env.repo, "branch", "-D", "scratch-fix");
     const { app, record } = bundle(env.dir, hotfix);
 
     const done = run(env, app, record);
     expect(done.status, done.stderr).toBe(0);
-    expect(done.stdout).toContain(`(from refs/hotfix/fix-${VERSION})`);
+    expect(sh(env.bare, "rev-parse", `refs/heads/release-build/${VERSION}`)).toBe(hotfix);
     expect(sh(env.bare, "rev-parse", `refs/tags/${TAG}^{commit}`)).toBe(hotfix);
 
     const other = scratch();
     const lost = bundle(other.dir, "1".repeat(40));
     const refused = run(other, lost.app, lost.record);
     expect(refused.status).toBe(1);
-    expect(refused.stderr).toContain("is neither in");
+    expect(refused.stderr).toContain("neither o/r nor the checkout");
     expect(posts(other.dir)).toEqual([]);
   });
 
@@ -175,7 +194,8 @@ describe("publishing a fork build's release", () => {
     writeFileSync(join(env.repo, "a.txt"), "two\n");
     sh(env.repo, "commit", "-qam", "later");
     const later = sh(env.repo, "rev-parse", "HEAD");
-    sh(env.repo, "push", "origin", `${later}:refs/tags/${TAG}`);
+    sh(env.repo, "push", "origin", "main");
+    sh(env.bare, "update-ref", `refs/tags/${TAG}`, later);
     const { app, record } = bundle(env.dir, commit);
 
     const result = run(env, app, record);
@@ -188,13 +208,38 @@ describe("publishing a fork build's release", () => {
   it("accepts an annotated tag that points at the build's commit", () => {
     const env = scratch();
     const commit = sh(env.repo, "rev-parse", "HEAD");
-    sh(env.repo, "tag", "-a", TAG, "-m", "annotated");
-    sh(env.repo, "push", "origin", `refs/tags/${TAG}`);
+    sh(
+      env.bare,
+      "-c",
+      "user.name=T",
+      "-c",
+      "user.email=t@example.com",
+      "tag",
+      "-a",
+      TAG,
+      commit,
+      "-m",
+      "annotated",
+    );
     const { app, record } = bundle(env.dir, commit);
 
     const result = run(env, app, record);
     expect(result.status, result.stderr).toBe(0);
     expect(posts(env.dir)).toHaveLength(1);
+  });
+
+  it("reports a write the app holds with its words, and a release a concurrent run made first as present", () => {
+    const kept = scratch();
+    const k = bundle(kept.dir, sh(kept.repo, "rev-parse", "HEAD"));
+    const held = run(kept, k.app, k.record, { STAND_IN_KEPT: "1" });
+    expect(held.status).toBe(1);
+    expect(held.stderr).toContain("ask_id: ask-9");
+
+    const raced = scratch();
+    const r = bundle(raced.dir, sh(raced.repo, "rev-parse", "HEAD"));
+    const result = run(raced, r.app, r.record, { STAND_IN_RACE: "1" });
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).toContain("already has the release");
   });
 
   it("adds the iPhone alpha the phone job installed last only when its record exists and reads", () => {

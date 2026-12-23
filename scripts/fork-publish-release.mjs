@@ -8,10 +8,12 @@
 //     [--allowance <id>]
 //
 // The bundle's own self-map.json names the version and commit (fork-release.mjs).
-// When the fork has no release for v<version>, the step pushes the commit as the
-// tag, from refs/hotfix/<fix>-<version> when the checkout holds the commit only
-// there, then sends fork-release.mjs's create-release request. A tag that already
-// names another commit is refused: a release would silently describe other code.
+// When the fork has no release for v<version>, the step sends fork-release.mjs's
+// create-release request, which makes the tag at the build's commit; a commit the
+// fork lacks (a hotfix's) is pushed first as the branch release-build/<version>.
+// The tag is never pushed: the app's git endpoint refuses crewmate pushes to
+// refs/tags/. A tag that already names another commit is refused: a release would
+// silently describe other code.
 //
 // GitHub is reached only through the forge tools of the crew task that runs the
 // step (`infinitary-forge-axi`) and the checkout's own remote, which the app
@@ -29,11 +31,18 @@ const DEFAULT_FORK = "trillium/infinitary-apps";
 
 class Refusal extends Error {}
 
-/** Parses the forge tools' answer: a `status:` line, then the body's fields indented under `body:`. */
+/**
+ * Parses the forge tools' answer: a `status:` line, then the body's fields indented under `body:`.
+ * `sha` and `type` are the body's `object:` block when it has one: an annotated tag's own sha
+ * comes first in GitHub's answer and names the tag object, not its commit.
+ */
 export function parseForgeAnswer(text) {
   const status = Number(/^status:\s*(\d+)/m.exec(text)?.[1] ?? Number.NaN);
-  const field = (name) => new RegExp(`^\\s+${name}:\\s*"?([^"\\n]+)"?\\s*$`, "m").exec(text)?.[1];
-  return { status, sha: field("sha"), type: field("type"), field };
+  const lines = text.split("\n");
+  const objectAt = lines.findIndex((line) => /^\s+object:\s*$/.test(line));
+  const scope = objectAt === -1 ? lines : lines.slice(objectAt + 1);
+  const field = (name) => scope.map((line) => new RegExp(`^\\s+${name}:\\s*"?([^"]+?)"?\\s*$`).exec(line)?.[1]).find((v) => v !== undefined);
+  return { status, sha: field("sha"), type: field("type"), text };
 }
 
 function makeForge({ forge, allowance }) {
@@ -44,7 +53,7 @@ function makeForge({ forge, allowance }) {
     return parseForgeAnswer(result.stdout);
   };
   return {
-    read: (path) => run(["read", "--path", path]),
+    read: (path, ...fields) => run(["read", "--path", path, ...fields.flatMap((f) => ["--fields", f])]),
     write: (path, body, reason) =>
       run([
         "write",
@@ -61,30 +70,15 @@ function makeForge({ forge, allowance }) {
   };
 }
 
-const git = (repo, args, options = {}) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", ...options }).trim();
-
-function gitOk(repo, args) {
-  return spawnSync("git", ["-C", repo, ...args], { stdio: "ignore" }).status === 0;
-}
-
 /** The commit a tag on the fork names, following an annotated tag to its commit; null when there is no tag. */
 function tagCommit(forge, fork, tag) {
-  const ref = forge.read(`/repos/${fork}/git/ref/tags/${encodeURIComponent(tag)}`);
+  const ref = forge.read(`/repos/${fork}/git/ref/tags/${encodeURIComponent(tag)}`, "object.sha", "object.type");
   if (ref.status === 404) return null;
   if (ref.status !== 200 || !ref.sha) throw new Refusal(`reading the tag ${tag} answered ${ref.status}`);
   if (ref.type !== "tag") return ref.sha;
-  const annotated = forge.read(`/repos/${fork}/git/tags/${ref.sha}`);
+  const annotated = forge.read(`/repos/${fork}/git/tags/${ref.sha}`, "object.sha", "object.type");
   if (annotated.status !== 200 || !annotated.sha) throw new Refusal(`reading the annotated tag ${tag} answered ${annotated.status}`);
   return annotated.sha;
-}
-
-/** What to push to name the commit: the hotfix ref that holds it, else the commit itself. */
-function pushSource(repo, commit, version) {
-  const refs = git(repo, ["for-each-ref", "--format=%(refname) %(objectname)", "refs/hotfix/"]).split("\n");
-  const hotfix = refs.map((line) => line.split(" ")).find(([name, sha]) => name.endsWith(`-${version}`) && sha === commit);
-  if (hotfix) return hotfix[0];
-  if (gitOk(repo, ["cat-file", "-e", `${commit}^{commit}`])) return commit;
-  throw new Refusal(`commit ${commit} is neither in ${repo} nor under refs/hotfix/<fix>-${version}, so it cannot be pushed as the tag; fetch it or rebuild the hotfix ref first`);
 }
 
 function remoteOf(repo) {
@@ -131,15 +125,28 @@ export function publish({ app, repo, remote, fork, forgeRunner, phoneRecord, all
     throw new Refusal(`the tag ${tag} on ${fork} names commit ${named}, not the build's commit ${commit}; a release there would describe other code, so nothing was sent`);
   }
   if (named === null) {
-    const source = pushSource(repo, commit, version);
-    execFileSync("git", ["-C", repo, "push", remote, `${source}:refs/tags/${tag}`], { stdio: ["ignore", 2, 2] });
-    log(`pushed ${commit} (from ${source}) as the tag ${tag}`);
+    // The app's git endpoint refuses crewmate pushes to refs/tags/, so the tag is made by the
+    // create-release request below; a commit the fork lacks (a hotfix) goes up as a branch first.
+    const known = forge.read(`/repos/${fork}/commits/${commit}`, "sha");
+    if (known.status !== 200) {
+      if (spawnSync("git", ["-C", repo, "cat-file", "-e", `${commit}^{commit}`], { stdio: "ignore" }).status !== 0) {
+        throw new Refusal(`neither ${fork} nor the checkout ${repo} holds commit ${commit}; fetch it into the checkout first`);
+      }
+      execFileSync("git", ["-C", repo, "push", remote, `${commit}:refs/heads/release-build/${version}`], { stdio: ["ignore", 2, 2] });
+      log(`pushed ${commit} to the branch release-build/${version}, which the fork lacked`);
+    }
   }
 
   const phone = phoneLine(phoneRecord);
   const body = phone ? `${request.body}\n## iPhone alpha\n\n${phone}\n` : request.body;
   const sent = forge.write(`/repos/${fork}/releases`, { ...request, body }, `Publish the fork's release ${tag} for the build that runs on the captain's Mac`);
-  if (sent.status !== 201) throw new Refusal(`creating the release ${tag} answered ${sent.status}`);
+  if (sent.status === 422 && forge.read(`/repos/${fork}/releases/tags/${encodeURIComponent(tag)}`).status === 200) {
+    log(`${fork} already has the release ${tag}; a concurrent run made it first`);
+    return "present";
+  }
+  if (sent.status !== 201) throw new Refusal(`creating the release ${tag} was not done: ${sent.text.trim()}`);
+  const made = tagCommit(forge, fork, tag);
+  if (made !== commit) throw new Refusal(`the release ${tag} was created but its tag names ${made}, not the build's commit ${commit}`);
   log(`published the release ${tag}`);
   return "published";
 }

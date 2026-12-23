@@ -83,7 +83,9 @@ extension PhoneJourney {
     /// unfolds, so the pin's row is far enough away for the list to drop it: scrolling there takes the ring off, and one
     /// Tab brings both back.
     func recordPinStaysReachable() {
-        XCTAssertTrue(app.staticTexts["crew-sending"].waitForAbsence(timeout: 20), app.debugDescription)
+        // The sending line is below the fold here. Stop stays dim until the answered steer's lines are read.
+        let stop = app.buttons["crew-stop"]
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in !stop.exists || stop.isEnabled }, object: nil, timeout: 20), .completed)
         recordPinInView("A new line leaves the ringed pin in view")
         tapOnPhone(app.buttons["The brief"].firstMatch)
         let foot = app.staticTexts["crew-status"].coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 60, dy: -60))

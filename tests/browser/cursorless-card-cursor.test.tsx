@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import { Selection } from "../../src/renderer/src/cursorless/lib-common/index";
+import type { SetSelectionsOpts } from "../../src/renderer/src/cursorless/lib-common/types/TextEditor";
 import { editorsOver } from "../../src/renderer/src/hats/hatAllocator";
 import { readFrameLines } from "../../src/renderer/src/hats/hatFrames";
 import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
@@ -47,7 +48,11 @@ async function place(words: string, frame: HTMLIFrameElement) {
 test("a take on card words starts visual mode, replaces any mark, and pre and post put the cursor", async () => {
   const { frame } = await vimWindow();
   // The door reads the page again for each command, so each step does.
-  const selectWords = async (words: string, edge: "word" | "pre" | "post", opts = HIGHLIGHT) => {
+  const selectWords = async (
+    words: string,
+    edge: "word" | "pre" | "post",
+    opts: SetSelectionsOpts = HIGHLIGHT,
+  ) => {
     const { page, line, from, to } = await place(words, frame);
     const [start, end] = edge === "word" ? [from, to] : edge === "pre" ? [from, from] : [to, to];
     await page.setSelections([new Selection(line, start, line, end)], opts);

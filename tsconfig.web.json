@@ -47,6 +47,9 @@
     "src/shared/**/*.ts",
     // The page a shared card's link opens (docs/card-links.md).
     "src/share-page/**/*.ts",
+    // Infinitary Listen's window and the readers it shares with its main process (docs/listen.md).
+    "src/listen/renderer/**/*.ts",
+    "src/listen/shared/**/*.ts",
     "tests/fixtures/cardAnnotations.ts",
     "tests/fixtures/crewmateTabFiles.ts",
     "tests/fixtures/waitingPictures.ts",

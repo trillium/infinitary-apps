@@ -39,6 +39,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Fork versions and builds that take no upstream updates](fork-versions-and-updates-off.md) | kept | none |
 | [Set up a Mac over ssh with one script](setup-mac-over-ssh.md) | kept | none |
 | [A moved task drops its old repository's publication origin](moved-task-drops-old-publication.md) | kept | none |
+| [The first mate goes on past Claude Code's autocompact thrash stop](first-mate-goes-on-past-thrash.md) | kept | none |
 | [Read a runbook's files in the app](runbook-viewer.md) | kept | none |
 | [Task keys written with the project's name](descriptive-task-keys.md) | kept | none |
 | [Client copy export and Glimmervoid diagram layout](client-copy-and-diagram-layout.md) | kept | none |
@@ -68,6 +69,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A reply in the Conversation keeps a tile for each card it acted on](reply-card-tiles.md) | kept | none |
 | [Make a setup token on any computer with a pasted code](setup-token-on-any-computer.md) | kept | none |
 | [Snooze a card until a time](card-snooze.md) | kept | none |
+| [Answer a Secrets ask by dropping a credentials file](secrets-answer-by-dropped-file.md) | kept | none |
 | [The window asks to update an older Mac in its own language](update-there-in-the-window-language.md) | kept | none |
 | [Secrets says which state its storage is in and what repairs it](secrets-storage-states.md) | kept | none |
 | [A Mac whose search path finds GNU coreutils first is added and updated with the Mac's own stat and mktemp](mac-own-stat-and-mktemp.md) | kept | none |
@@ -102,6 +104,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A task branch with a pull request runs the branch check once](ci-pull-request-only.md) | kept | none |
 | [A test that a kept merge approval held back by a working crewmate merges after the next merge](kept-approval-after-busy-turn.md) | kept | none |
 | [A running job and a long heavy-run wait wake a model only when it has something to do](quiet-job-and-line-waits.md) | kept | none |
+| [Infinitary Listen, a second app that speaks cards](infinitary-listen.md) | kept | none |
 
 ## How it was checked
 

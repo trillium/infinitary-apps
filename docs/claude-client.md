@@ -481,7 +481,7 @@ The client clamps that window to the model's own context window, so a smaller mo
 The session environment removes `DISABLE_AUTO_COMPACT`, `DISABLE_COMPACT`, `CLAUDE_CODE_AUTO_COMPACT_WINDOW`, `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` and `CLAUDE_CODE_BLOCKING_LIMIT_OVERRIDE`, so a person's shell cannot disable or enlarge this app-owned budget.
 The person's Claude configuration stays untouched.
 `claudeSeatOverflow.integration.test.ts` drives the real boxed client through growing first mate context with the global opt-out and environment switches set, on a large-window model and Haiku's smaller window.
-A failed result whose typed `terminal_reason` is `prompt_too_long` carries `contextOverflow: true`; words alone never declare it.
+A failed result whose typed `terminal_reason` is one the client's own loop classes as the context limit carries `contextOverflow: true`: `prompt_too_long`, the client's `blocking_limit`, and `rapid_refill_breaker`, its stop after three summaries in a row that each refilled the context within three turns ("Autocompact is thrashing"), which reaches no request the API refused; words alone never declare it.
 A failed turn whose own assistant message stopped with `stop_reason` `refusal`, the model's safety filter refusing the conversation, carries `refused` with the provider's category, which the stuck count reads (`docs/inbox.md`, "Stuck at its provider"); its words, which name a fresh message id each time, never declare it.
 The first mate's bounded fresh-conversation recovery is documented in `docs/firstmate-runaway-hardening.md`.
 

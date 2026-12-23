@@ -109,6 +109,8 @@ export type TurnEnd =
         error: string | undefined;
         cutOff: CutOff | undefined;
         pausing: boolean;
+        /** The session typed the failure as the model's context limit. */
+        contextOverflow: boolean;
         recoverContext: boolean;
       };
     };
@@ -126,6 +128,7 @@ export function endedTurn(
       error: turn.error,
       cutOff: turn.cutOff,
       pausing: turn.cutOff !== undefined && turn.pausing,
+      contextOverflow: turn.contextOverflow,
       recoverContext: turn.contextOverflow && !recoveryAttempted && !threw,
     },
   };

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "listen-audio-cards",
+      "reason": "Add Infinitary Listen, a second app run from the project's source beside the installed app, which draws a card's charts and speaks its points and choices; the packaged app is unchanged and does not carry Listen, so nothing in a release reaches a person who installs it."
+    }
+  ]
+}

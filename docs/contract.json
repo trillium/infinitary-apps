@@ -150481,6 +150481,73 @@
         ]
       }
     },
+    "inf:secrets:keep-file": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "pass": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 255
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "bytes": {
+                "type": "string",
+                "maxLength": 11200000
+              },
+              "show": {
+                "type": "boolean",
+                "const": true
+              },
+              "template": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "pass"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "taken": {
+            "type": "boolean"
+          },
+          "words": {
+            "type": "string"
+          },
+          "template": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "taken"
+        ]
+      }
+    },
     "inf:secrets:bring": {
       "effect": "change",
       "reach": "views",
@@ -151214,6 +151281,9 @@
                 "copied": {
                   "type": "boolean",
                   "const": true
+                },
+                "dropped": {
+                  "type": "string"
                 },
                 "forTask": {
                   "type": "boolean",
@@ -152239,6 +152309,9 @@
                 "copied": {
                   "type": "boolean",
                   "const": true
+                },
+                "dropped": {
+                  "type": "string"
                 },
                 "forTask": {
                   "type": "boolean",
@@ -153779,6 +153852,9 @@
                 "copied": {
                   "type": "boolean",
                   "const": true
+                },
+                "dropped": {
+                  "type": "string"
                 },
                 "forTask": {
                   "type": "boolean",
@@ -179725,6 +179801,20 @@
                             },
                             "replace": {
                               "type": "string"
+                            },
+                            "scope": {
+                              "type": "string"
+                            },
+                            "file": {
+                              "anyOf": [
+                                {
+                                  "type": "boolean",
+                                  "const": true
+                                },
+                                {
+                                  "type": "string"
+                                }
+                              ]
                             }
                           },
                           "additionalProperties": false

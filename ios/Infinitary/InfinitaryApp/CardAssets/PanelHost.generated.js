@@ -102901,6 +102901,468 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `now heard from you`;
   }
+  function listenFieldHint() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šáý á ñûɱƀéŕ, á çĥöîçé, öŕ ñéẋţ, ƀáçķ, ŕéþéáţ öŕ šţöþ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Say a number, a choice, or next, back, repeat or stop‬`;
+    }
+    return `Say a number, a choice, or next, back, repeat or stop`;
+  }
+  function listenFieldLabel() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥáţ ýöû šáý ~~~~]`;
+      case "ar-XB":
+        return `‮What you say‬`;
+    }
+    return `What you say`;
+  }
+  function listenFiguresLabel() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé çáŕð'š çĥáŕţš ~~~~~~]`;
+      case "ar-XB":
+        return `‮The card's charts‬`;
+    }
+    return `The card's charts`;
+  }
+  function listenLost() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý Ļîšţéñ çáññöţ ŕéáçĥ ýöûŕ ƒîŕšţ ɱáţé. Šţáŕţ Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ, ţĥéñ šţáŕţ Ļîšţéñ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary Listen cannot reach your first mate. Start Infinitary on this computer, then start Listen again.‬`;
+    }
+    return `Infinitary Listen cannot reach your first mate. Start Infinitary on this computer, then start Listen again.`;
+  }
+  function listenNoCards() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñö çáŕðš áŕé ŵáîţîñĝ. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮No cards are waiting.‬`;
+    }
+    return `No cards are waiting.`;
+  }
+  function listenNoFigures() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš çáŕð ĥáš ñö çĥáŕţš. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card has no charts.‬`;
+    }
+    return `This card has no charts.`;
+  }
+  function listenPosition(input2) {
+    const count = input2.count;
+    const position = input2.position;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çáŕð ${position} öƒ ${count} ~~~]`;
+      case "ar-XB":
+        return `‮Card ‬${position}‮ of ‬${count}`;
+    }
+    return `Card ${position} of ${count}`;
+  }
+  function listenRiskChart() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥöŵ ŕîšķý ţĥîš çĥáñĝé îš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How risky this change is‬`;
+    }
+    return `How risky this change is`;
+  }
+  function listenSaysAnswered(input2) {
+    const answer = input2.answer;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${answer}. ~]`;
+      case "ar-XB":
+        return `${answer}‮.‬`;
+    }
+    return `${answer}.`;
+  }
+  function listenSaysCard(input2) {
+    const count = input2.count;
+    const position = input2.position;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çáŕð ${position} öƒ ${count}: ${title} ~~~~]`;
+      case "ar-XB":
+        return `‮Card ‬${position}‮ of ‬${count}‮: ‬${title}`;
+    }
+    return `Card ${position} of ${count}: ${title}`;
+  }
+  function listenSaysChanged() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš çáŕð çĥáñĝéð. ~~~~~~]`;
+      case "ar-XB":
+        return `‮This card changed.‬`;
+    }
+    return `This card changed.`;
+  }
+  function listenSaysChoiceDefault(input2) {
+    const label = input2.label;
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${number2}: ${label}, ţĥé šûĝĝéšţéð çĥöîçé. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${number2}‮: ‬${label}‮, the suggested choice.‬`;
+    }
+    return `${number2}: ${label}, the suggested choice.`;
+  }
+  function listenSaysChoiceWindowOnly(input2) {
+    const label = input2.label;
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${number2}: ${label}, öñļý îñ Îñƒîñîţáŕý'š ŵîñðöŵ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${number2}‮: ‬${label}‮, only in Infinitary's window.‬`;
+    }
+    return `${number2}: ${label}, only in Infinitary's window.`;
+  }
+  function listenSaysChoices() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ýöûŕ çĥöîçéš: ~~~~~]`;
+      case "ar-XB":
+        return `‮Your choices:‬`;
+    }
+    return `Your choices:`;
+  }
+  function listenSaysConfirm(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${label}. Šáý ýéš ţö šéñð îţ, öŕ ñö. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${label}‮. Say yes to send it, or no.‬`;
+    }
+    return `${label}. Say yes to send it, or no.`;
+  }
+  function listenSaysFirst() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš îš ţĥé ƒîŕšţ çáŕð. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This is the first card.‬`;
+    }
+    return `This is the first card.`;
+  }
+  function listenSaysFirstAnswer() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé çáŕð'š ǫûéšţîöñš ñééð áñšŵéŕš ƒîŕšţ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The card's questions need answers first.‬`;
+    }
+    return `The card's questions need answers first.`;
+  }
+  function listenSaysGone() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ çáŕð ŵáš áñšŵéŕéð öŕ çļöšéð šöɱéŵĥéŕé éļšé. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That card was answered or closed somewhere else.‬`;
+    }
+    return `That card was answered or closed somewhere else.`;
+  }
+  function listenSaysLast() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ŵáš ţĥé ļášţ çáŕð. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That was the last card.‬`;
+    }
+    return `That was the last card.`;
+  }
+  function listenSaysNeedsAnswer() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš ǫûéšţîöñ ñééðš áñ áñšŵéŕ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This question needs an answer.‬`;
+    }
+    return `This question needs an answer.`;
+  }
+  function listenSaysNew(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å ñéŵ çáŕð: ${title} ~~~~]`;
+      case "ar-XB":
+        return `‮A new card: ‬${title}`;
+    }
+    return `A new card: ${title}`;
+  }
+  function listenSaysNote(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šáý ${label} ŵĥéñ ýöû ĥáṽé ĥéáŕð îţ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Say ‬${label}‮ when you have heard it.‬`;
+    }
+    return `Say ${label} when you have heard it.`;
+  }
+  function listenSaysOnlyOne() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Þîçķ öñé çĥöîçé. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick one choice.‬`;
+    }
+    return `Pick one choice.`;
+  }
+  function listenSaysOption(input2) {
+    const label = input2.label;
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${number2}: ${label}. ~]`;
+      case "ar-XB":
+        return `${number2}‮: ‬${label}‮.‬`;
+    }
+    return `${number2}: ${label}.`;
+  }
+  function listenSaysOptionRecommended(input2) {
+    const label = input2.label;
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${number2}: ${label}, ŕéçöɱɱéñðéð. ~~~~~~]`;
+      case "ar-XB":
+        return `${number2}‮: ‬${label}‮, recommended.‬`;
+    }
+    return `${number2}: ${label}, recommended.`;
+  }
+  function listenSaysOptional() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš öñé îš öþţîöñáļ. Šáý šķîþ ţö ķééþ ţĥé çáŕð'š áñšŵéŕ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This one is optional. Say skip to keep the card's answer.‬`;
+    }
+    return `This one is optional. Say skip to keep the card's answer.`;
+  }
+  function listenSaysOwnWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öŕ šáý ýöûŕ öŵñ ŵöŕðš. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Or say your own words.‬`;
+    }
+    return `Or say your own words.`;
+  }
+  function listenSaysRefused(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñöţ šéñţ: ${reason} ~~~~]`;
+      case "ar-XB":
+        return `‮Not sent: ‬${reason}`;
+    }
+    return `Not sent: ${reason}`;
+  }
+  function listenSaysSayAnswer() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šáý ýöûŕ áñšŵéŕ. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Say your answer.‬`;
+    }
+    return `Say your answer.`;
+  }
+  function listenSaysSent(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šéñţ: ${label}. ~~~]`;
+      case "ar-XB":
+        return `‮Sent: ‬${label}‮.‬`;
+    }
+    return `Sent: ${label}.`;
+  }
+  function listenSaysSeveral() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ýöû çáñ þîçķ ɱöŕé ţĥáñ öñé, šûçĥ áš 1 áñð 3. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You can pick more than one, such as 1 and 3.‬`;
+    }
+    return `You can pick more than one, such as 1 and 3.`;
+  }
+  function listenSaysUnheard(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Î ðîðñ'ţ çáţçĥ “${words2}”. Šáý á ñûɱƀéŕ öŕ á çĥöîçé, öŕ šáý ŕéþéáţ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I didn't catch “‬${words2}‮”. Say a number or a choice, or say repeat.‬`;
+    }
+    return `I didn't catch “${words2}”. Say a number or a choice, or say repeat.`;
+  }
+  function listenSaysWindowOnly(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${label} îš þŕéššéð öñļý îñ Îñƒîñîţáŕý'š ŵîñðöŵ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${label}‮ is pressed only in Infinitary's window.‬`;
+    }
+    return `${label} is pressed only in Infinitary's window.`;
+  }
+  function listenTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý Ļîšţéñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary Listen‬`;
+    }
+    return `Infinitary Listen`;
+  }
+  function listenWaiting() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ýöûŕ ƒîŕšţ ɱáţé öñ ţĥîš çöɱþûţéŕ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for your first mate on this computer‬`;
+    }
+    return `Waiting for your first mate on this computer`;
+  }
+  function listenWordsBack() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ƀáçķ, þŕéṽîöûš, þŕéṽîöûš çáŕð, ĝö ƀáçķ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮back, previous, previous card, go back‬`;
+    }
+    return `back, previous, previous card, go back`;
+  }
+  function listenWordsChoices() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[çĥöîçéš, öþţîöñš, ŵĥáţ áŕé ɱý çĥöîçéš ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮choices, options, what are my choices‬`;
+    }
+    return `choices, options, what are my choices`;
+  }
+  function listenWordsDown() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ðöŵñ, šçŕöļļ ðöŵñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮down, scroll down‬`;
+    }
+    return `down, scroll down`;
+  }
+  function listenWordsFiller() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[öþţîöñ, ñûɱƀéŕ, çĥöîçé, þîçķ, þŕéšš, çĥööšé, šéļéçţ, ţĥé, áñð ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮option, number, choice, pick, press, choose, select, the, and‬`;
+    }
+    return `option, number, choice, pick, press, choose, select, the, and`;
+  }
+  function listenWordsNext() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ñéẋţ, ñéẋţ çáŕð ~~~~~]`;
+      case "ar-XB":
+        return `‮next, next card‬`;
+    }
+    return `next, next card`;
+  }
+  function listenWordsNo() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ñö, ñöþé, çáñçéļ, ðöñ'ţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮no, nope, cancel, don't‬`;
+    }
+    return `no, nope, cancel, don't`;
+  }
+  function listenWordsNumbers() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[öñé, ţŵö, ţĥŕéé, ƒöûŕ, ƒîṽé, šîẋ, šéṽéñ, éîĝĥţ, ñîñé, ţéñ ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮one, two, three, four, five, six, seven, eight, nine, ten‬`;
+    }
+    return `one, two, three, four, five, six, seven, eight, nine, ten`;
+  }
+  function listenWordsOrdinals() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ƒîŕšţ, šéçöñð, ţĥîŕð, ƒöûŕţĥ, ƒîƒţĥ, šîẋţĥ, šéṽéñţĥ, éîĝĥţĥ, ñîñţĥ, ţéñţĥ ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮first, second, third, fourth, fifth, sixth, seventh, eighth, ninth, tenth‬`;
+    }
+    return `first, second, third, fourth, fifth, sixth, seventh, eighth, ninth, tenth`;
+  }
+  function listenWordsRepeat() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ŕéþéáţ, áĝáîñ, šáý áĝáîñ, ŵĥáţ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮repeat, again, say again, what‬`;
+    }
+    return `repeat, again, say again, what`;
+  }
+  function listenWordsSkip() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[šķîþ, šķîþ îţ, ļéáṽé îţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮skip, skip it, leave it‬`;
+    }
+    return `skip, skip it, leave it`;
+  }
+  function listenWordsStop() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[šţöþ, ǫûîéţ, ĥûšĥ, þáûšé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮stop, quiet, hush, pause‬`;
+    }
+    return `stop, quiet, hush, pause`;
+  }
+  function listenWordsSummary() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[šûɱɱáŕý, ŕéáð îţ áĝáîñ, ƒŕöɱ ţĥé ţöþ, šţáŕţ öṽéŕ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮summary, read it again, from the top, start over‬`;
+    }
+    return `summary, read it again, from the top, start over`;
+  }
+  function listenWordsUp() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ûþ, šçŕöļļ ûþ ~~~~~]`;
+      case "ar-XB":
+        return `‮up, scroll up‬`;
+    }
+    return `up, scroll up`;
+  }
+  function listenWordsYes() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ýéš, ýéáĥ, ýéþ, šéñð, šéñð îţ, çöñƒîŕɱ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮yes, yeah, yep, send, send it, confirm‬`;
+    }
+    return `yes, yeah, yep, send, send it, confirm`;
+  }
   function localYesAllow() {
     switch (currentLanguage()) {
       case "ar":
@@ -142799,6 +143261,179 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Don't save`;
   }
+  function secretsAskDropChanged() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ƒîļé ŵéñţ áŵáý öŕ ŵáš šţîļļ çĥáñĝîñĝ. Ðŕöþ îţ áĝáîñ öñçé îţ ĥáš ƒîñîšĥéð çöþýîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That file went away or was still changing. Drop it again once it has finished copying.‬`;
+    }
+    return `That file went away or was still changing. Drop it again once it has finished copying.`;
+  }
+  function secretsAskDropChoose() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥööšé ƒîļé ~~~~]`;
+      case "ar-XB":
+        return `‮Choose file‬`;
+    }
+    return `Choose file`;
+  }
+  function secretsAskDropExtra() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ƒîļé ñáɱéš šéçŕéţš ţĥîš çáŕð ðöéš ñöţ ášķ ƒöŕ, šö Îñƒîñîţáŕý ţööķ ñöţĥîñĝ áñð ļéƒţ ţĥé ƒîļé ŵĥéŕé îţ îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That file names secrets this card does not ask for, so Infinitary took nothing and left the file where it is.‬`;
+    }
+    return `That file names secrets this card does not ask for, so Infinitary took nothing and left the file where it is.`;
+  }
+  function secretsAskDropFilled(input2) {
+    const file = input2.file;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒîļļéð ƒŕöɱ ${file}. Šáṽé ķééþš îţ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Filled from ‬${file}‮. Save keeps it.‬`;
+    }
+    return `Filled from ${file}. Save keeps it.`;
+  }
+  function secretsAskDropNotFile() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ðîð ñöţ ţáķé ţĥáţ: îţ îš ñöţ á þļáîñ ƒîļé öƒ ýöûŕš (á ļîñķ, á ƒöļðéŕ öŕ áñöţĥéŕ ûšéŕ'š ƒîļé). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary did not take that: it is not a plain file of yours (a link, a folder or another user's file).‬`;
+    }
+    return `Infinitary did not take that: it is not a plain file of yours (a link, a folder or another user's file).`;
+  }
+  function secretsAskDropNotRemoved() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ĥöļðš ţĥé ṽáļûé ƀûţ çöûļð ñöţ ŕéɱöṽé ţĥé ƒîļé. Ðéļéţé îţ ýöûŕšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary holds the value but could not remove the file. Delete it yourself.‬`;
+    }
+    return `Infinitary holds the value but could not remove the file. Delete it yourself.`;
+  }
+  function secretsAskDropNotText() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ðîð ñöţ ţáķé ţĥáţ ƒîļé: îţ îš ñöţ ţéẋţ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary did not take that file: it is not text.‬`;
+    }
+    return `Infinitary did not take that file: it is not text.`;
+  }
+  function secretsAskDropNote() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ŕéáðš ţĥé ƒîļé öñçé, ŕéɱöṽéš îţ, áñð ñéṽéŕ šĥöŵš îţš ṽáļûé ţö ţĥé çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary reads the file once, removes it, and never shows its value to the crew.‬`;
+    }
+    return `Infinitary reads the file once, removes it, and never shows its value to the crew.`;
+  }
+  function secretsAskDropNothing() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ƒîļé ĝáṽé ñö ṽáļûé ƒöŕ ţĥîš çáŕð. Ƒîļļ îñ ţĥé ţéɱþļáţé áñð ðŕöþ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That file gave no value for this card. Fill in the template and drop it again.‬`;
+    }
+    return `That file gave no value for this card. Fill in the template and drop it again.`;
+  }
+  function secretsAskDropShow() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ ðŕöþ ƒöļðéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show drop folder‬`;
+    }
+    return `Show drop folder`;
+  }
+  function secretsAskDropTarget() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ðŕöþ á ƒîļé ĥéŕé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Drop a file here‬`;
+    }
+    return `Drop a file here`;
+  }
+  function secretsAskDropTemplate() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šáṽé ţéɱþļáţé ~~~~~]`;
+      case "ar-XB":
+        return `‮Save template‬`;
+    }
+    return `Save template`;
+  }
+  function secretsAskDropTemplateNotSaved() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çöûļð ñöţ šáṽé ţĥé ţéɱþļáţé. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not save the template.‬`;
+    }
+    return `Could not save the template.`;
+  }
+  function secretsAskDropTemplateSaved(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šáṽéð ${name} îñ Ðöŵñļöáðš. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved ‬${name}‮ in Downloads.‬`;
+    }
+    return `Saved ${name} in Downloads.`;
+  }
+  function secretsAskDropTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öŕ áñšŵéŕ ŵîţĥ á ƒîļé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Or answer with a file‬`;
+    }
+    return `Or answer with a file`;
+  }
+  function secretsAskDropTooLarge() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ðîð ñöţ ţáķé ţĥáţ ƒîļé: îţ îš ļáŕĝéŕ ţĥáñ 8 ṀîƁ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary did not take that file: it is larger than 8 MiB.‬`;
+    }
+    return `Infinitary did not take that file: it is larger than 8 MiB.`;
+  }
+  function secretsAskDropWaits() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šéçŕéţš šţöŕáĝé îš ñöţ öþéñ, šö Îñƒîñîţáŕý ŕéáð ñöţĥîñĝ. Öþéñ îţ, ţĥéñ ðŕöþ ţĥé ƒîļé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets storage is not open, so Infinitary read nothing. Open it, then drop the file again.‬`;
+    }
+    return `Secrets storage is not open, so Infinitary read nothing. Open it, then drop the file again.`;
+  }
+  function secretsAskDropWebWhere() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţö áñšŵéŕ ŵîţĥ á ƒîļé, ðŕöþ îţ îñţö ţĥé ðŕöþ ƒöļðéŕ öñ ţĥé çöɱþûţéŕ Îñƒîñîţáŕý ŕûñš öñ, öŕ öþéñ ţĥé áþþ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To answer with a file, drop it into the drop folder on the computer Infinitary runs on, or open the app there.‬`;
+    }
+    return `To answer with a file, drop it into the drop folder on the computer Infinitary runs on, or open the app there.`;
+  }
+  function secretsAskDropWhich() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ ţéļļ ŵĥîçĥ šéçŕéţ ţĥáţ ƒîļé îš ƒöŕ. Ûšé ţĥé ţéɱþļáţé, öŕ ðŕöþ öñé ƒîļé ƒöŕ öñé šéçŕéţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not tell which secret that file is for. Use the template, or drop one file for one secret.‬`;
+    }
+    return `Infinitary could not tell which secret that file is for. Use the template, or drop one file for one secret.`;
+  }
   function secretsAskElsewhere() {
     switch (currentLanguage()) {
       case "ar":
@@ -142930,6 +143565,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Type each secret‬`;
     }
     return `Type each secret`;
+  }
+  function secretsAskFileAny() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åŕŕîṽéš áš á ŵĥöļé ƒîļé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Arrives as a whole file‬`;
+    }
+    return `Arrives as a whole file`;
+  }
+  function secretsAskFilePattern(input2) {
+    const pattern = input2.pattern;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åŕŕîṽéš áš á ŵĥöļé ƒîļé ñáɱéð ļîķé ${pattern} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Arrives as a whole file named like ‬${pattern}`;
+    }
+    return `Arrives as a whole file named like ${pattern}`;
   }
   function secretsAskGone() {
     switch (currentLanguage()) {
@@ -143784,6 +144438,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Save secret`;
   }
+  function secretsAskScope(input2) {
+    const scope = input2.scope;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñééðš: ${scope} ~~~]`;
+      case "ar-XB":
+        return `‮Needs: ‬${scope}`;
+    }
+    return `Needs: ${scope}`;
+  }
   function secretsAskSetUpKeyring() {
     switch (currentLanguage()) {
       case "ar":
@@ -144078,6 +144742,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Secrets still cannot read its key‬`;
     }
     return `Secrets still cannot read its key`;
+  }
+  function secretsAskTemplateAsIs() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ðŕöþ ţĥáţ ƒîļé áš îţ îš, ñöţ çöþîéð îñţö ţĥîš öñé. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Drop that file as it is, not copied into this one.‬`;
+    }
+    return `Drop that file as it is, not copied into this one.`;
+  }
+  function secretsAskTemplateEmpty() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å ļîñé ţĥáţ šţáýš éɱþţý îš ŕéáð áš ñöţĥîñĝ; ðéļéţé îţ ţö ļéáṽé ţĥáţ šéçŕéţ öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A line that stays empty is read as nothing; delete it to leave that secret out.‬`;
+    }
+    return `A line that stays empty is read as nothing; delete it to leave that secret out.`;
+  }
+  function secretsAskTemplateIntro() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒîļļ îñ éáçĥ ṽáļûé, ţĥéñ ðŕöþ ţĥîš ƒîļé öñ ţĥé ášķ çáŕð öŕ îñ îţš ðŕöþ ƒöļðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fill in each value, then drop this file on the ask card or in its drop folder.‬`;
+    }
+    return `Fill in each value, then drop this file on the ask card or in its drop folder.`;
   }
   function secretsAskTitleMany(input2) {
     const count = formatNumber(input2.count);
@@ -144695,6 +145386,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${name}‮ needs Windows Hello before it can approve. On ‬${name}‮, set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options.‬`;
     }
     return `${name} needs Windows Hello before it can approve. On ${name}, set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options.`;
+  }
+  function secretsDroppedKept(input2) {
+    const file = input2.file;
+    const secrets = input2.secrets;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ķéþţ ${secrets} ƒŕöɱ ţĥé ðŕöþþéð ƒîļé ${file}. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Kept ‬${secrets}‮ from the dropped file ‬${file}‮.‬`;
+    }
+    return `Kept ${secrets} from the dropped file ${file}.`;
   }
   function secretsEnrollConfirmHere() {
     switch (currentLanguage()) {
@@ -228581,6 +229283,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary keeps this for a server you added in Integrations and gives it to the server each time it starts, without asking: adding it with the server was your consent. Remove the server there to forget it.`;
   }
+  function settingsSecretsKeptFromDroppedFile(input2) {
+    const file = input2.file;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ķéþţ ƒŕöɱ á ðŕöþþéð ƒîļé: ${file} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Kept from a dropped file: ‬${file}`;
+    }
+    return `Kept from a dropped file: ${file}`;
+  }
   function settingsSecretsKeptLeftOver() {
     switch (currentLanguage()) {
       case "ar":
@@ -288501,6 +289213,55 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     knowledgeDirectionActivityNoLongerHeard,
     knowledgeDirectionActivityNotHeard,
     knowledgeDirectionActivityNowHeard,
+    listenFieldHint,
+    listenFieldLabel,
+    listenFiguresLabel,
+    listenLost,
+    listenNoCards,
+    listenNoFigures,
+    listenPosition,
+    listenRiskChart,
+    listenSaysAnswered,
+    listenSaysCard,
+    listenSaysChanged,
+    listenSaysChoiceDefault,
+    listenSaysChoiceWindowOnly,
+    listenSaysChoices,
+    listenSaysConfirm,
+    listenSaysFirst,
+    listenSaysFirstAnswer,
+    listenSaysGone,
+    listenSaysLast,
+    listenSaysNeedsAnswer,
+    listenSaysNew,
+    listenSaysNote,
+    listenSaysOnlyOne,
+    listenSaysOption,
+    listenSaysOptionRecommended,
+    listenSaysOptional,
+    listenSaysOwnWords,
+    listenSaysRefused,
+    listenSaysSayAnswer,
+    listenSaysSent,
+    listenSaysSeveral,
+    listenSaysUnheard,
+    listenSaysWindowOnly,
+    listenTitle,
+    listenWaiting,
+    listenWordsBack,
+    listenWordsChoices,
+    listenWordsDown,
+    listenWordsFiller,
+    listenWordsNext,
+    listenWordsNo,
+    listenWordsNumbers,
+    listenWordsOrdinals,
+    listenWordsRepeat,
+    listenWordsSkip,
+    listenWordsStop,
+    listenWordsSummary,
+    listenWordsUp,
+    listenWordsYes,
     localYesAllow,
     localYesAsksTo,
     localYesCliAllowed,
@@ -289574,10 +290335,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAskCheckAgain,
     secretsAskClosed,
     secretsAskDontSave,
+    secretsAskDropChanged,
+    secretsAskDropChoose,
+    secretsAskDropExtra,
+    secretsAskDropFilled,
+    secretsAskDropNotFile,
+    secretsAskDropNotRemoved,
+    secretsAskDropNotText,
+    secretsAskDropNote,
+    secretsAskDropNothing,
+    secretsAskDropShow,
+    secretsAskDropTarget,
+    secretsAskDropTemplate,
+    secretsAskDropTemplateNotSaved,
+    secretsAskDropTemplateSaved,
+    secretsAskDropTitle,
+    secretsAskDropTooLarge,
+    secretsAskDropWaits,
+    secretsAskDropWebWhere,
+    secretsAskDropWhich,
     secretsAskElsewhere,
     secretsAskEmpty,
     secretsAskEnded,
     secretsAskFields,
+    secretsAskFileAny,
+    secretsAskFilePattern,
     secretsAskGone,
     secretsAskHowMany,
     secretsAskHowOne,
@@ -289601,6 +290383,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAskReplaces,
     secretsAskSaveMany,
     secretsAskSaveOne,
+    secretsAskScope,
     secretsAskSetUpKeyring,
     secretsAskStale,
     secretsAskStillLocked,
@@ -289610,6 +290393,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAskStillNoKeyringTitle,
     secretsAskStillNoStoreTitle,
     secretsAskStillUnreadableTitle,
+    secretsAskTemplateAsIs,
+    secretsAskTemplateEmpty,
+    secretsAskTemplateIntro,
     secretsAskTitleMany,
     secretsAskTitleOne,
     secretsAskTitleTwo,
@@ -289626,6 +290412,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsBringReplaces,
     secretsDeny,
     secretsDevicesNeedsWindowsHello,
+    secretsDroppedKept,
     secretsEnrollConfirmHere,
     secretsEnrollConfirmOn,
     secretsEnrollConfirmReason,
@@ -292022,6 +292809,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSecretsHistoryExported,
     settingsSecretsKeptDecisionModels,
     settingsSecretsKeptForProgram,
+    settingsSecretsKeptFromDroppedFile,
     settingsSecretsKeptLeftOver,
     settingsSecretsKeptLiveVoice,
     settingsSecretsKeptSignIn,
@@ -296329,6 +297117,55 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "knowledgeDirectionActivityNoLongerHeard": [],
     "knowledgeDirectionActivityNotHeard": [],
     "knowledgeDirectionActivityNowHeard": [],
+    "listenFieldHint": [],
+    "listenFieldLabel": [],
+    "listenFiguresLabel": [],
+    "listenLost": [],
+    "listenNoCards": [],
+    "listenNoFigures": [],
+    "listenPosition": ["count", "position"],
+    "listenRiskChart": [],
+    "listenSaysAnswered": ["answer"],
+    "listenSaysCard": ["count", "position", "title"],
+    "listenSaysChanged": [],
+    "listenSaysChoiceDefault": ["label", "number"],
+    "listenSaysChoiceWindowOnly": ["label", "number"],
+    "listenSaysChoices": [],
+    "listenSaysConfirm": ["label"],
+    "listenSaysFirst": [],
+    "listenSaysFirstAnswer": [],
+    "listenSaysGone": [],
+    "listenSaysLast": [],
+    "listenSaysNeedsAnswer": [],
+    "listenSaysNew": ["title"],
+    "listenSaysNote": ["label"],
+    "listenSaysOnlyOne": [],
+    "listenSaysOption": ["label", "number"],
+    "listenSaysOptionRecommended": ["label", "number"],
+    "listenSaysOptional": [],
+    "listenSaysOwnWords": [],
+    "listenSaysRefused": ["reason"],
+    "listenSaysSayAnswer": [],
+    "listenSaysSent": ["label"],
+    "listenSaysSeveral": [],
+    "listenSaysUnheard": ["words"],
+    "listenSaysWindowOnly": ["label"],
+    "listenTitle": [],
+    "listenWaiting": [],
+    "listenWordsBack": [],
+    "listenWordsChoices": [],
+    "listenWordsDown": [],
+    "listenWordsFiller": [],
+    "listenWordsNext": [],
+    "listenWordsNo": [],
+    "listenWordsNumbers": [],
+    "listenWordsOrdinals": [],
+    "listenWordsRepeat": [],
+    "listenWordsSkip": [],
+    "listenWordsStop": [],
+    "listenWordsSummary": [],
+    "listenWordsUp": [],
+    "listenWordsYes": [],
     "localYesAllow": [],
     "localYesAsksTo": [],
     "localYesCliAllowed": ["devices"],
@@ -297402,10 +298239,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAskCheckAgain": [],
     "secretsAskClosed": [],
     "secretsAskDontSave": [],
+    "secretsAskDropChanged": [],
+    "secretsAskDropChoose": [],
+    "secretsAskDropExtra": [],
+    "secretsAskDropFilled": ["file"],
+    "secretsAskDropNotFile": [],
+    "secretsAskDropNotRemoved": [],
+    "secretsAskDropNotText": [],
+    "secretsAskDropNote": [],
+    "secretsAskDropNothing": [],
+    "secretsAskDropShow": [],
+    "secretsAskDropTarget": [],
+    "secretsAskDropTemplate": [],
+    "secretsAskDropTemplateNotSaved": [],
+    "secretsAskDropTemplateSaved": ["name"],
+    "secretsAskDropTitle": [],
+    "secretsAskDropTooLarge": [],
+    "secretsAskDropWaits": [],
+    "secretsAskDropWebWhere": [],
+    "secretsAskDropWhich": [],
     "secretsAskElsewhere": [],
     "secretsAskEmpty": [],
     "secretsAskEnded": [],
     "secretsAskFields": [],
+    "secretsAskFileAny": [],
+    "secretsAskFilePattern": ["pattern"],
     "secretsAskGone": [],
     "secretsAskHowMany": [],
     "secretsAskHowOne": [],
@@ -297429,6 +298287,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAskReplaces": ["version"],
     "secretsAskSaveMany": [],
     "secretsAskSaveOne": [],
+    "secretsAskScope": ["scope"],
     "secretsAskSetUpKeyring": [],
     "secretsAskStale": [],
     "secretsAskStillLocked": [],
@@ -297438,6 +298297,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAskStillNoKeyringTitle": [],
     "secretsAskStillNoStoreTitle": [],
     "secretsAskStillUnreadableTitle": [],
+    "secretsAskTemplateAsIs": [],
+    "secretsAskTemplateEmpty": [],
+    "secretsAskTemplateIntro": [],
     "secretsAskTitleMany": ["count"],
     "secretsAskTitleOne": ["name"],
     "secretsAskTitleTwo": ["first", "second"],
@@ -297454,6 +298316,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsBringReplaces": ["version"],
     "secretsDeny": [],
     "secretsDevicesNeedsWindowsHello": ["name"],
+    "secretsDroppedKept": ["file", "secrets"],
     "secretsEnrollConfirmHere": [],
     "secretsEnrollConfirmOn": ["computer", "home"],
     "secretsEnrollConfirmReason": ["device", "home"],
@@ -299850,6 +300713,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsHistoryExported": [],
     "settingsSecretsKeptDecisionModels": [],
     "settingsSecretsKeptForProgram": [],
+    "settingsSecretsKeptFromDroppedFile": ["file"],
     "settingsSecretsKeptLeftOver": [],
     "settingsSecretsKeptLiveVoice": [],
     "settingsSecretsKeptSignIn": [],
@@ -318972,7 +319836,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       line: /* @__PURE__ */ saidPart("feedReviewBranchHasCommit")
     }
   ];
-  const CONVERSATION_FULL_LINE = "the conversation grew too long for the model - try again";
+  const CONVERSATION_FULL_LINE = "the conversation grew too long for the model - the app tries again on its own";
   const RULES = [
     ...GIT_RULES,
     ...REVIEW_COPY_RULES,

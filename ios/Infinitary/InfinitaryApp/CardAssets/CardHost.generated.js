@@ -144010,11 +144010,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsAppearanceAnonModeDescription() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Åççöûñţ ñáɱéš, šîĝñ-îñ éɱáîļ áððŕéššéš áñð þéöþļé'š ñáɱéš šĥöŵ áš Åççöûñţ 1, ••• áñð ţĥé ļîķé, îñ ţĥîš ŵîñðöŵ áñð îţš çáŕðš áñð þáñéļš, šö ýöû çáñ šĥáŕé á šçŕééñšĥöţ. Ŵĥáţ ýöû ţýþé áñð šéñð šţáýš áš ŵŕîţţéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åççöûñţ ñáɱéš, šîĝñ-îñ éɱáîļ áððŕéššéš áñð þéöþļé'š ñáɱéš šĥöŵ áš Åççöûñţ 1, ••• áñð ţĥé ļîķé, îñ éṽéŕý ŵîñðöŵ, çáŕð, þáñéļ áñð ţĥé çáŕð öṽéŕļáý, šö ýöû çáñ šĥáŕé á šçŕééñšĥöţ. Ŵĥáţ ýöû ţýþé áñð šéñð šţáýš áš ŵŕîţţéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Account names, sign-in email addresses and people's names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.‬`;
+        return `‮Account names, sign-in email addresses and people's names show as Account 1, ••• and the like, in every window, card, panel and the card overlay, so you can share a screenshot. What you type and send stays as written.‬`;
     }
-    return `Account names, sign-in email addresses and people's names show as Account 1, ••• and the like, in this window and its cards and panels, so you can share a screenshot. What you type and send stays as written.`;
+    return `Account names, sign-in email addresses and people's names show as Account 1, ••• and the like, in every window, card, panel and the card overlay, so you can share a screenshot. What you type and send stays as written.`;
   }
   function settingsAppearanceCardFull() {
     switch (currentLanguage()) {

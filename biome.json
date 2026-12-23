@@ -841,6 +841,7 @@
         "!tests/app-hotfix.test.ts",
         "!tests/fork-publish-release.test.ts",
         "!tests/phone-alpha.test.ts",
+        "!tests/fork-home-install.test.ts",
         "!tests/setup-remote.test.ts",
         "!tests/saved-data-facts.test.ts",
         "!tests/package-check-attempts.test.ts",

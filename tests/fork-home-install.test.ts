@@ -1,0 +1,297 @@
+import { execFileSync, spawnSync } from "node:child_process";
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
+import { join, resolve } from "node:path";
+import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "./helpers/scratchDirs.ts";
+
+// Intent (FORK-159, part nightly-home-install): scripts/fork-home-install.sh compares the running
+// bundle's commit with fork main and says nothing more when it holds main; when main is newer it
+// builds it, verifies it, installs it beside, leaves the run agent's plist alone and starts the
+// switch, which owns the rollback (tests/app-switch.test.ts). A saved-data change stops it.
+// It runs here on a scratch repository, a stand-in build and switch and the real app-switch.sh
+// install, under a scratch home.
+
+vi.setConfig({ testTimeout: 60_000 });
+
+const script = resolve("scripts/fork-home-install.sh");
+const realSwitch = resolve("scripts/app-switch.sh");
+const realFacts = resolve("scripts/saved-data-facts.mjs");
+const realModules = resolve("node_modules");
+const onMac = process.platform === "darwin";
+
+const GIT_ENV = {
+  ...process.env,
+  GIT_AUTHOR_NAME: "Test",
+  GIT_AUTHOR_EMAIL: "t@example.invalid",
+  GIT_COMMITTER_NAME: "Test",
+  GIT_COMMITTER_EMAIL: "t@example.invalid",
+};
+
+function git(repo: string, ...args: string[]) {
+  return execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", env: GIT_ENV }).trim();
+}
+
+function plistXml(entries: Record<string, string>) {
+  const body = Object.entries(entries)
+    .map(([k, v]) => `<key>${k}</key><string>${v}</string>`)
+    .join("");
+  return `<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict>${body}</dict></plist>`;
+}
+
+function makeBundle(path: string, version: string, commit: string) {
+  mkdirSync(join(path, "Contents/MacOS"), { recursive: true });
+  mkdirSync(join(path, "Contents/Resources"), { recursive: true });
+  writeFileSync(
+    join(path, "Contents/Info.plist"),
+    plistXml({
+      CFBundleExecutable: "Infinitary",
+      CFBundleShortVersionString: "0.8.18",
+      CFBundleVersion: "0.8.18",
+    }),
+  );
+  writeFileSync(join(path, "Contents/MacOS/Infinitary"), "#!/bin/bash\nexit 0\n");
+  chmodSync(join(path, "Contents/MacOS/Infinitary"), 0o755);
+  writeFileSync(
+    join(path, "Contents/Resources/self-map.json"),
+    JSON.stringify({ version, commit }),
+  );
+  const fw = join(path, "Contents/Frameworks/Electron Framework.framework");
+  mkdirSync(join(fw, "Resources"), { recursive: true });
+  writeFileSync(join(fw, "Electron Framework"), "binary");
+  chmodSync(join(fw, "Electron Framework"), 0o755);
+  writeFileSync(join(fw, "Resources/Info.plist"), plistXml({ CFBundleVersion: "43.8.13" }));
+  const helper = join(path, "Contents/Frameworks/Infinitary Helper.app");
+  mkdirSync(join(helper, "Contents/MacOS"), { recursive: true });
+  writeFileSync(
+    join(helper, "Contents/Info.plist"),
+    plistXml({ CFBundleExecutable: "Infinitary Helper", CFBundleVersion: "0.8.18" }),
+  );
+  writeFileSync(join(helper, "Contents/MacOS/Infinitary Helper"), "helper");
+  chmodSync(join(helper, "Contents/MacOS/Infinitary Helper"), 0o755);
+}
+
+function sh(path: string, body: string) {
+  writeFileSync(path, `#!/bin/bash\n${body}\n`);
+  chmodSync(path, 0o755);
+}
+
+const RUN_PLIST = "Library/LaunchAgents/com.getinfinitary.infinitary.run.plist";
+
+/** A repository whose first commit is what the running bundle was built from; `main` is moved by advance(). */
+function world() {
+  const root = realpathSync(scratchDir("fork-home-install-"));
+  const repo = join(root, "repo");
+  mkdirSync(join(repo, "src/core/storage"), { recursive: true });
+  execFileSync("git", ["init", "-q", "-b", "main", repo]);
+  writeFileSync(
+    join(repo, "src/core/storage/migrations.ts"),
+    "export const MIGRATIONS = [1, 2];\n",
+  );
+  writeFileSync(join(repo, "src/core/storage/knowledgeStore.ts"), "const MIGRATIONS = [1];\n");
+  writeFileSync(
+    join(repo, "src/core/storage/savedDataCompatibility.ts"),
+    "export const PERSISTED_FORMAT_REVISION = 3;\n",
+  );
+  writeFileSync(join(repo, "app.txt"), "one\n");
+  writeFileSync(
+    join(repo, "electron-builder.fork.yml"),
+    "# electron-builder --mac dir --universal --config electron-builder.fork.yml\n",
+  );
+  git(repo, "add", "-A");
+  git(repo, "commit", "-q", "-m", "base");
+  const base = git(repo, "rev-parse", "HEAD");
+  const w = {
+    root,
+    repo,
+    base,
+    /** Commit a change on main. */
+    advance(file: string, content: string) {
+      writeFileSync(join(repo, file), content);
+      git(repo, "commit", "-q", "-am", "main moves");
+      return git(repo, "rev-parse", "HEAD");
+    },
+    apps: join(root, "work/app"),
+    side: join(root, "work/app-side"),
+    data: join(root, "data"),
+    marker: join(root, "build-ran"),
+    switched: join(root, "switch-args"),
+  };
+  // app-switch.sh reads saved-data-facts.mjs from the checkout it is given; these two stay untracked.
+  mkdirSync(join(repo, "scripts"));
+  copyFileSync(realFacts, join(repo, "scripts/saved-data-facts.mjs"));
+  symlinkSync(realModules, join(repo, "node_modules"));
+  mkdirSync(w.apps, { recursive: true });
+  mkdirSync(w.side, { recursive: true });
+  mkdirSync(w.data, { recursive: true });
+  makeBundle(join(w.apps, "Infinitary.app"), "0.8.18+20261218.0900", base);
+  makeBundle(join(root, "template.app"), "x", base);
+  mkdirSync(join(root, "Library/LaunchAgents"), { recursive: true });
+  writeFileSync(
+    join(root, RUN_PLIST),
+    plistXml({ Label: "com.getinfinitary.infinitary.run" }).replace(
+      "</dict>",
+      "<key>EnvironmentVariables</key><dict><key>ZETA_KEY</key><string>secret-value-1</string><key>ALPHA_KEY</key><string>secret-value-2</string></dict></dict>",
+    ),
+  );
+  // The real install with the signature checks stood in for; a switch only records that it was asked.
+  mkdirSync(join(root, "tool dir"));
+  sh(
+    join(root, "tool dir/switch.sh"),
+    `if [ "$1" = switch ]; then echo "$*" > "${w.switched}"; exit 0; fi\nexec "${realSwitch}" "$@" --codesign true --verify-codesign true`,
+  );
+  sh(
+    join(root, "build.sh"),
+    `touch "${w.marker}"; mkdir -p dist/mac-universal; cp -R "${join(root, "template.app")}" dist/mac-universal/Infinitary.app; printf '{"version":"%s","commit":"%s"}' "$HOTFIX_VERSION" "$HOTFIX_COMMIT" > dist/mac-universal/Infinitary.app/Contents/Resources/self-map.json`,
+  );
+  mkdirSync(join(root, "clock"));
+  sh(
+    join(root, "clock/date"),
+    `[ "$*" = "+%Y%m%d.%H%M" ] && echo "\${AT:-20261222.0200}" || exec /bin/date "$@"`,
+  );
+  return w;
+}
+
+function install(w: ReturnType<typeof world>, extra: string[] = []) {
+  return spawnSync(
+    script,
+    [
+      "--remote",
+      w.repo,
+      "--app-dir",
+      w.apps,
+      "--side-dir",
+      w.side,
+      "--data-dir",
+      w.data,
+      "--repo",
+      w.repo,
+      "--app-switch",
+      join(w.root, "tool dir/switch.sh"),
+      "--build",
+      `bash "${join(w.root, "build.sh")}"`,
+      "--verify-release",
+      "true",
+      ...extra,
+    ],
+    {
+      encoding: "utf8",
+      env: { ...GIT_ENV, HOME: w.root, PATH: `${join(w.root, "clock")}:${process.env.PATH}` },
+      timeout: 45_000,
+      killSignal: "SIGKILL",
+    },
+  );
+}
+
+describe.runIf(onMac)("scripts/fork-home-install.sh", () => {
+  it("says the home runs fork main, and builds, installs and switches nothing, when the running commit holds main", () => {
+    const w = world();
+    const r = install(w);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(r.stdout.trim().split("\n")).toHaveLength(1);
+    expect(r.stdout).toContain("the home runs fork main");
+    expect(existsSync(w.marker)).toBe(false);
+    expect(existsSync(w.switched)).toBe(false);
+    expect(readdirSync(w.side)).toEqual([]);
+  });
+
+  it("fails, never reads as current, when main cannot be fetched", () => {
+    const w = world();
+    const r = install(w, ["--branch", "no-such-branch"]);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("could not fetch no-such-branch");
+  });
+
+  it("--check reports newer main with status 10 and builds nothing", () => {
+    const w = world();
+    const main = w.advance("app.txt", "two\n");
+    const r = install(w, ["--check"]);
+    expect(r.status, r.stderr + r.stdout).toBe(10);
+    expect(r.stdout).toContain(main);
+    expect(existsSync(w.marker)).toBe(false);
+  });
+
+  it("builds a newer main, installs it beside the running bundle under the newest upstream version and starts the detached switch, leaving the run agent's plist as it was", () => {
+    const w = world();
+    const main = w.advance("app.txt", "two\n");
+    git(w.repo, "tag", "v0.8.19", main);
+    const plistBefore = readFileSync(join(w.root, RUN_PLIST), "utf8");
+    const r = install(w);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+
+    const installed = join(w.side, "Infinitary-0.8.19+20261222.0200.app");
+    const map = JSON.parse(
+      readFileSync(join(installed, "Contents/Resources/self-map.json"), "utf8"),
+    );
+    expect(map).toEqual({ version: "0.8.19+20261222.0200", commit: main });
+    expect(readFileSync(w.switched, "utf8")).toMatch(
+      /^switch .*Infinitary-0\.8\.19\+20261222\.0200\.app --detach --wait-idle 900 --wait-hold /,
+    );
+    // The running bundle is only ever replaced by the switch, which the stand-in did not run.
+    expect(
+      JSON.parse(
+        readFileSync(join(w.apps, "Infinitary.app/Contents/Resources/self-map.json"), "utf8"),
+      ).version,
+    ).toBe("0.8.18+20261218.0900");
+    expect(readFileSync(join(w.root, RUN_PLIST), "utf8")).toBe(plistBefore);
+    expect(r.stdout).toContain("environment keys: ALPHA_KEY ZETA_KEY");
+    expect(r.stdout + r.stderr).not.toContain("secret-value");
+    expect(readdirSync(join(w.data, "work/fork-home-install"))).toEqual([]);
+  });
+
+  it("starts the switch for a copy of main already installed without building again", () => {
+    const w = world();
+    const main = w.advance("app.txt", "two\n");
+    makeBundle(join(w.side, "Infinitary-0.8.18+20261222.0100.app"), "0.8.18+20261222.0100", main);
+    const r = install(w);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(r.stdout).toContain("not building again");
+    expect(existsSync(w.marker)).toBe(false);
+    expect(readFileSync(w.switched, "utf8")).toContain("Infinitary-0.8.18+20261222.0100.app");
+  });
+
+  it("refuses a build name that would not be newer than one already installed", () => {
+    const w = world();
+    w.advance("app.txt", "two\n");
+    expect(install(w).status).toBe(0);
+    // A second main commit in the same minute: the first one's installed copy stands in the way.
+    w.advance("app.txt", "three\n");
+    const again = install(w);
+    expect(again.status).toBe(1);
+    expect(again.stderr).toContain("would not be newer than 0.8.18+20261222.0200");
+  });
+
+  it("stops before building when main changes the saved data, and --accept-data-change goes on", () => {
+    const w = world();
+    w.advance("src/core/storage/migrations.ts", "export const MIGRATIONS = [1, 2, 3];\n");
+    const r = install(w);
+    expect(r.status).toBe(4);
+    expect(r.stderr).toContain("The captain must be told");
+    expect(r.stderr).toContain("database (2 to 3 migrations)");
+    expect(existsSync(w.marker)).toBe(false);
+    expect(existsSync(w.switched)).toBe(false);
+
+    const accepted = install(w, ["--accept-data-change"]);
+    expect(accepted.status, accepted.stderr + accepted.stdout).toBe(0);
+    expect(existsSync(w.switched)).toBe(true);
+  });
+
+  it("stops when the build fails and installs nothing", () => {
+    const w = world();
+    w.advance("app.txt", "two\n");
+    const r = install(w, ["--build", "exit 1"]);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("the build failed");
+    expect(readdirSync(w.side)).toEqual([]);
+    expect(existsSync(w.switched)).toBe(false);
+  });
+});

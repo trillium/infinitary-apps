@@ -557,6 +557,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/app-hotfix.test.ts` | bash, git, plutil, the real `app-switch.sh install` and `saved-data-facts.mjs` on a scratch repository and home, with a stand-in build | 60 s |
 | `tests/fork-publish-release.test.ts` | node, real git against a scratch bare remote, with a stand-in forge command answering GitHub's reads and release | 5 s default |
 | `tests/phone-alpha.test.ts` | node, bash and git on a scratch repository, with a stand-in Xcode, a stand-in `security` and a stand-in phone | 60 s |
+| `tests/fork-home-install.test.ts` | bash, git, plutil, the real `app-switch.sh install` and `saved-data-facts.mjs` on a scratch repository and home, with a stand-in build and switch | 60 s |
 | `tests/setup-remote.test.ts` | bash, rsync and a stand-in ssh that runs the script's remote steps on this Mac, with a stand-in app bundle in scratch folders | 5 s default (Mac slowest 0.9 s) |
 | `tests/saved-data-facts.test.ts` | node, git and better-sqlite3 on a scratch repository and data folder | 5 s default |
 | `tests/mockClaudeClient.test.ts` | the e2e Claude stub and a recording client, a shell | 5 s default |

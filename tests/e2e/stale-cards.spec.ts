@@ -8,14 +8,14 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { answerDecisionsWithJev, startJevStandIn } from "./jevStandIn";
 import { launchApp, SHORT_TICK } from "./launch";
-import { regionShot } from "./pictures";
-import { expectEndedCard, showCard, shownCard } from "./stack";
+import { heroShot, regionShot } from "./pictures";
+import { expectEndedCard, showCard, shownCard, shownEntry } from "./stack";
 
 /**
  * The cards that no longer apply (docs/stale-cards.md), in the running app
  * against a scripted decision model: a card its author replaced with a newer
  * one is ended in place with the app's line, and a card a day old that the
- * model cannot judge is marked at the top with its buttons still there. The
+ * model abstains on is marked at the top with its buttons still there. The
  * model's answer is the stand-in; what it proves is the record, the check's
  * facts, the ended card and the body line drawn together.
  */
@@ -23,14 +23,17 @@ const OVERTAKEN_TITLE = "Keep mini0 out of the runner pool?";
 const NEWER_TITLE = "Which runner takes the first CI job?";
 const MARKED_TITLE = "Check the first CI job after the merge?";
 const evidence = process.env.FM_STALE_CARDS_EVIDENCE;
+// Set only to retake the release note's hero pair (docs/testing.md, "A hero picture").
+const heroName = process.env.FM_STALE_CARDS_HERO;
 
 test("an overtaken card ends in place and an unclear one is marked, buttons kept", async () => {
+  test.setTimeout(180_000);
   const stub = await startJevStandIn((id, _options, state) =>
     id === "applies"
       ? state.card_title === OVERTAKEN_TITLE
         ? "overtaken"
         : state.card_title === MARKED_TITLE
-          ? "unclear"
+          ? undefined
           : "current"
       : undefined,
   );
@@ -80,18 +83,20 @@ test("an overtaken card ends in place and an unclear one is marked, buttons kept
   });
   try {
     const { page } = launched;
-    const shot = async (title: string, name: string) => {
-      if (evidence) await regionShot(shownCard(page, title), `${evidence}/${name}.png`);
+    const shot = async (name: string) => {
+      if (evidence) await regionShot(shownEntry(page), `${evidence}/${name}.png`);
     };
     // Both cards are shown first, so the captain has seen them and the replaced one stays as an ended card.
     await showCard(page, MARKED_TITLE);
-    await shot(MARKED_TITLE, "marked-before");
+    await shot("marked-before");
     await showCard(page, OVERTAKEN_TITLE);
-    await shot(OVERTAKEN_TITLE, "ended-before");
+    await shot("ended-before");
     await answerDecisionsWithJev(page);
 
     await expectEndedCard(page, OVERTAKEN_TITLE, { timeout: 60_000 });
-    const ended = shownCard(page, OVERTAKEN_TITLE);
+    // The app's line is in the card's thread beside the body.
+    const ended = shownEntry(page);
+    await expect(shownCard(page, OVERTAKEN_TITLE)).toBeVisible();
     await expect(ended).toContainText("No longer applies");
     // The change is outlined in red so the picture shows what is new (docs/testing.md, "Capturing pictures of a change").
     await ended
@@ -100,7 +105,7 @@ test("an overtaken card ends in place and an unclear one is marked, buttons kept
       .evaluate((el) => {
         (el as HTMLElement).style.outline = "3px solid #e5484d";
       });
-    await shot(OVERTAKEN_TITLE, "ended-after");
+    await shot("ended-after");
 
     await showCard(page, MARKED_TITLE);
     const mark = cardBody(page, MARKED_TITLE).locator(`[${STALE_MARK}]`);
@@ -108,10 +113,13 @@ test("an overtaken card ends in place and an unclear one is marked, buttons kept
     await expect(
       shownCard(page, MARKED_TITLE).getByRole("button", { name: "Accept it" }),
     ).toBeVisible();
+    if (heroName) {
+      await heroShot(launched.app, page, { region: shownEntry(page), name: heroName });
+    }
     await mark.evaluate((el) => {
       (el as HTMLElement).style.outline = "3px solid #e5484d";
     });
-    await shot(MARKED_TITLE, "marked-after");
+    await shot("marked-after");
 
     // The replacing card has no moved fact, so the model was never asked about it; it is listed and open.
     expect(stub.asked.map((ask) => ask.state.card_title)).not.toContain(NEWER_TITLE);

@@ -138,6 +138,25 @@ describe("the facts behind a card", () => {
   });
 });
 
+describe("the captain's words from before a card first showed", () => {
+  it("asks for words from six hours before the card's last writing, and carries the detail", () => {
+    const sinces: number[] = [];
+    const facts = staleFactsOf(
+      card(),
+      reads({
+        captainWroteAt: (_card, _project, since) => {
+          sinces.push(since);
+          return { at: REVISED - 5_000, detail: "mini0 keeps its runners" };
+        },
+      }),
+    );
+    expect(sinces).toEqual([REVISED - 6 * 60 * 60 * 1000]);
+    expect(facts).toEqual([
+      { kind: "captain-wrote", at: REVISED - 5_000, detail: "mini0 keeps its runners" },
+    ]);
+  });
+});
+
 describe("the cards the check leaves out", () => {
   const none = () => false;
   const exempt = (patch: Partial<Card>, validation = none) => staleExempt(card(patch), validation);

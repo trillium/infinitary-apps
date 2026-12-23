@@ -1371,7 +1371,7 @@ Upstream's alpha tags and the fork's own release tags, which carry `-alpha.N` or
 `node scripts/refresh-upstream-release.ts [<upstream commit>]` rewrites the file from that commit's tags (`scripts/upstream-release.ts`); it refuses a commit that holds no stable release tag, or one older than the file records, since either means the clone lacks upstream's tags.
 The merge helper runs it with the merge's upstream side and stages the file (`.capabilities/merge/README.md`, step 3), and `tests/upstream-release.test.ts` fails until the file names the same upstream commit as `.capabilities/upstream-sync.md`.
 So a fork build carrying a newer upstream release is named after it from the merge that brings it in, and the phone builds that follow a merge pick it up.
-iOS reads the Home Screen name from the installed app, so no setting in the app can change it.
+No setting in the app can change the name, since iOS reads it from the installed app.
 
 ## One shared place for the stable and the alpha
 

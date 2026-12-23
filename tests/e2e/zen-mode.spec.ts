@@ -133,6 +133,9 @@ test("Zen mode's switch, turned off, leaves Zen and takes away its button, key a
     await expect(search.row("window.zen")).toHaveCount(0);
     await search.field.fill("distraction");
     await expect(search.row("window.zen")).toHaveCount(0);
+    // The Settings row keeps its place, so typing "zen" may list the setting, never the command.
+    await search.field.fill("zen");
+    await expect(search.row("window.zen")).toHaveCount(0);
     await page.keyboard.press("Escape");
     expect(await zenMarked(launched)).toBe(false);
     expect(await inFullScreen(launched)).toBe(false);

@@ -16,7 +16,6 @@ import {
   uiSizeSchema,
   washStrengthSchema,
 } from "./preferences";
-import { promisedStepsLines } from "./promisedStepsActions";
 import {
   buildContentsValue,
   cardBackValue,
@@ -51,7 +50,6 @@ const CREW_LABEL_DONE: Record<CrewLabels, string> = {
 export const appearanceLines = {
   ...hatsLines,
   ...lineEnderLines,
-  ...promisedStepsLines,
   "window-wash": {
     fields: ["washStrength"],
     area: "appearance",

@@ -8,7 +8,6 @@ import {
 } from "../../../tests/helpers/firstmateHarness";
 import { liveFirstmateTasks } from "../tasks/firstmateTasks";
 import { TaskService } from "../tasks/taskService";
-import { owedStepId } from "./owedSteps";
 
 fakeClockEachTest();
 
@@ -39,7 +38,7 @@ async function asked() {
   const f = setup({ silent: true });
   await f.agent.converse("please redo the Talon runbook card");
   const askId = f.tasks.capture.listAsks()[0]?.id ?? "";
-  const emit = toolsOf(f.specs).get("emit_card");
+  const emit = toolsOf(f.specs, { asWritten: true }).get("emit_card");
   if (!emit) throw new Error("No emit_card.");
   const send = async (params: Record<string, unknown>) => {
     try {
@@ -64,10 +63,6 @@ describe("a note that lists the steps it owes", () => {
       .owed()
       .sort((a, b) => (a.delivery?.owedStep?.index ?? 0) - (b.delivery?.owedStep?.index ?? 0));
     expect(rows.map((row) => row.goal)).toEqual(TWO_STEPS.map((step) => step.goal));
-    expect(rows.map((row) => row.id)).toEqual([
-      owedStepId(f.cardId("talon-answer"), 0),
-      owedStepId(f.cardId("talon-answer"), 1),
-    ]);
     for (const [index, row] of rows.entries()) {
       expect(row).toMatchObject({
         kind: "work",
@@ -111,6 +106,49 @@ describe("a note that lists the steps it owes", () => {
     );
   });
 
+  it("names the tasks it filed in its result, and the steps a revision found already filed", async () => {
+    const f = await asked();
+    const first = await f.send(note(TWO_STEPS));
+    const keys = f.owed().map((row) => row.key);
+    expect(first).toContain(`Filed 2 steps as your tasks: ${keys.join(", ")}.`);
+    expect(await f.send(note(TWO_STEPS))).toContain("2 already filed, left as they are.");
+  });
+
+  it("files a later message's steps on a card that already filed steps for an earlier one", async () => {
+    const f = await asked();
+    await f.send(note(TWO_STEPS));
+    await f.agent.converse("and also check the Match Royale card");
+    const second = f.tasks.capture.listAsks().find((ask) => ask.id !== f.askId);
+    const said = await f.send({
+      id: "talon-answer",
+      reply: "I will also recheck the Match Royale card.",
+      owes: [
+        { title: "Recheck the Match Royale card", goal: "The Match Royale card is rechecked." },
+      ],
+    });
+    expect(said).toContain("Filed 1 step as your tasks");
+    expect(f.owed()).toHaveLength(3);
+    expect(f.owed().filter((row) => row.delivery?.owedStep?.ask === second?.id)).toHaveLength(1);
+  });
+
+  it("keeps its message working through Got it until each step closes, then ends it", async () => {
+    const f = await asked();
+    await f.send(note(TWO_STEPS));
+    const ending = f.supervisor.askEnding;
+    const thread = ending.thread(f.askId);
+    if (!thread) throw new Error("No thread.");
+    const card = f.supervisor.cards.get(f.cardId("talon-answer"));
+    if (!card) throw new Error("No card.");
+    ending.captainResponded(card, "close");
+    const stateNow = () => ending.state(ending.thread(f.askId) ?? thread).kind;
+    expect(stateNow()).toBe("working");
+    const [first, second] = f.owed();
+    f.tasks.close(first?.id ?? "", { status: "done", reason: "answered", actor: "host" });
+    expect(stateNow()).toBe("working");
+    f.tasks.close(second?.id ?? "", { status: "done", reason: "answered", actor: "host" });
+    expect(stateNow()).not.toBe("working");
+  });
+
   it("files nothing again when the same note is revised", async () => {
     const f = await asked();
     await f.send(note(TWO_STEPS));
@@ -129,10 +167,11 @@ describe("a note that lists the steps it owes", () => {
 
   it("files nothing while Keep promised steps open is off, and refuses nothing", async () => {
     const f = await asked();
-    f.settings.setAppearance({ ...f.settings.getAppearance(), keepPromisedSteps: false });
+    f.settings.setKeepPromisedSteps(false);
     expect(await f.send(note())).toContain("Card shown");
-    f.settings.setAppearance({ ...f.settings.getAppearance(), keepPromisedSteps: false });
-    expect(await f.send({ ...note(TWO_STEPS), id: "second-answer" })).toContain("Card shown");
+    const said = await f.send({ ...note(TWO_STEPS), id: "second-answer" });
+    expect(said).toContain("Card shown");
+    expect(said).toContain("No steps were filed: Keep promised steps open is off");
     expect(f.owed()).toHaveLength(0);
   });
 });

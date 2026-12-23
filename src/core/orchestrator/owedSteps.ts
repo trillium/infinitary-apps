@@ -18,9 +18,13 @@ import type { TaskService } from "../tasks/taskService";
  * facts about the message.
  */
 
-/** The id a step takes from its card and place, so a revision or a restart finds it again. */
-export function owedStepId(cardId: string, index: number): string {
-  return createHash("sha256").update(`owed:${cardId}:${index}`).digest("hex").slice(0, 8);
+/**
+ * The id a step takes from the message, the card and its place, so a revision
+ * or a restart finds it again while a later message answered on the same
+ * card files its own steps.
+ */
+export function owedStepId(ask: string, cardId: string, index: number): string {
+  return createHash("sha256").update(`owed:${ask}:${cardId}:${index}`).digest("hex").slice(0, 8);
 }
 
 export type OwedFiling = {
@@ -36,16 +40,24 @@ export type OwedFiling = {
 };
 
 /**
- * Files each step the card's list names that no earlier write of the same
- * card filed. A step whose place already holds a task, open or closed, is
- * left as it is. Returns the ids of the tasks filed now.
+ * Files each step the list names that no earlier write answering the same
+ * message on the same card filed. A step whose place already holds a task,
+ * open or closed, is left as it is. Returns the tasks filed now and how many
+ * were already there.
  */
-export function fileOwedSteps(tasks: TaskService, filing: OwedFiling): string[] {
+export function fileOwedSteps(
+  tasks: TaskService,
+  filing: OwedFiling,
+): { filed: string[]; already: number } {
   const record = filing.recordId ? tasks.get(filing.recordId) : undefined;
   const filed: string[] = [];
+  let already = 0;
   filing.owes.forEach((step, index) => {
-    const id = owedStepId(filing.cardId, index);
-    if (tasks.get(id)) return;
+    const id = owedStepId(filing.ask, filing.cardId, index);
+    if (tasks.get(id)) {
+      already += 1;
+      return;
+    }
     const created = tasks.create({
       id,
       kind: "work",
@@ -71,8 +83,27 @@ export function fileOwedSteps(tasks: TaskService, filing: OwedFiling): string[] 
     filing.attach(created.id);
     filed.push(created.id);
   });
-  return filed;
+  return { filed, already };
 }
+
+/** What a write's result says about its `owes`, so the first mate never believes a dropped step is kept. */
+// i18n-exempt: served only to the first mate's model
+export function owedResult(
+  outcome: { filed: readonly string[]; already: number } | { notFiled: string },
+): string {
+  if ("notFiled" in outcome) return `No steps were filed: ${outcome.notFiled}.`;
+  const parts = [
+    outcome.filed.length
+      ? `Filed ${outcome.filed.length === 1 ? "1 step" : `${outcome.filed.length} steps`} as your tasks: ${outcome.filed.join(", ")}.`
+      : "",
+    outcome.already ? `${outcome.already} already filed, left as they are.` : "",
+  ];
+  return parts.filter(Boolean).join(" ");
+}
+
+// i18n-exempt: a refusal served only to the first mate's model
+export const owesOnOthersCard =
+  "owes cannot ride a write on someone else's card, which files nothing. Send the steps in a note or reply of your own. Nothing was written.";
 
 /** Whether a message's work has started: a crewmate began it, or the first mate holds a step for it. */
 export function workStarted(tasks: TaskService, work: readonly TaskCoverageFields[]): boolean {

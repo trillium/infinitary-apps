@@ -330,17 +330,13 @@ describe("SettingsStore preferences", () => {
     const settings = new SettingsStore(db);
     const readRow = (key: string) =>
       db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
-    expect(settings.getAppearance().keepPromisedSteps).toBeUndefined();
-    settings.setAppearance({ theme: "dark", keepPromisedSteps: false });
+    expect(settings.getKeepPromisedSteps()).toBe(true);
+    settings.setKeepPromisedSteps(false);
     expect(readRow("keep-promised-steps")).toBeDefined();
-    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
-      "keepPromisedSteps",
-    );
-    settings.setAppearance({ theme: "light", washStrength: 30 });
-    expect(new SettingsStore(db).getAppearance().keepPromisedSteps).toBe(false);
-    settings.setAppearance({ theme: "light", keepPromisedSteps: true });
+    expect(new SettingsStore(db).getKeepPromisedSteps()).toBe(false);
+    settings.setKeepPromisedSteps(true);
     expect(readRow("keep-promised-steps")).toBeUndefined();
-    expect(new SettingsStore(db).getAppearance().keepPromisedSteps).toBeUndefined();
+    expect(new SettingsStore(db).getKeepPromisedSteps()).toBe(true);
   });
 
   // FORK-89's approved plan: Task keys is off by default, and its on is kept

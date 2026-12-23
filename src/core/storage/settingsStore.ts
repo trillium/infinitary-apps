@@ -823,7 +823,6 @@ export class SettingsStore {
       ...(this.get("send-opens-conversation") === false ? { sendOpensConversation: false } : {}),
       ...(this.get("hats-line-height") === false ? { hatsLineHeight: false } : {}),
       ...(this.get("cursorless-card-cursor") === false ? { cursorlessCardCursor: false } : {}),
-      ...(this.get("keep-promised-steps") === false ? { keepPromisedSteps: false } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(ambient.success
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
@@ -915,7 +914,6 @@ export class SettingsStore {
       sendOpensConversation,
       hatsLineHeight,
       cursorlessCardCursor,
-      keepPromisedSteps,
       taskKeyNames,
       usageWrapped,
       usageWrappedOpened,
@@ -969,8 +967,6 @@ export class SettingsStore {
     else this.remove("hats-line-height");
     if (cursorlessCardCursor === false) this.set("cursorless-card-cursor", false);
     else this.remove("cursorless-card-cursor");
-    if (keepPromisedSteps === false) this.set("keep-promised-steps", false);
-    else this.remove("keep-promised-steps");
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
     if (colorTheme === undefined) this.remove("color-theme");
@@ -1278,6 +1274,21 @@ export class SettingsStore {
   getSummaryPoint(): SummaryPoint {
     const parsed = summaryPointSchema.safeParse(this.get("summary-point"));
     return parsed.success ? parsed.data : DEFAULT_SUMMARY_POINT;
+  }
+
+  /**
+   * Whether the first mate files the steps a note promises as open tasks
+   * (docs/task-capture.md, "Promised steps stay open"). On until the person
+   * turns it off; the row exists only while off, so an older build never meets
+   * it and a profile that never chose needs no migration.
+   */
+  getKeepPromisedSteps(): boolean {
+    return this.get("keep-promised-steps") !== false;
+  }
+
+  setKeepPromisedSteps(on: boolean): void {
+    if (on) this.remove("keep-promised-steps");
+    else this.set("keep-promised-steps", false);
   }
 
   setSummaryPoint(point: SummaryPoint): void {

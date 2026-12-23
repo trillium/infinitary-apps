@@ -39,6 +39,7 @@ import { FIRSTMATE_SELECT_STYLE, FirstmateModelRow, SettingRow } from "./General
 import { ImageGenerationSection } from "./ImageGenerationSection";
 import { ModelsSection } from "./ModelsSection";
 import { checkModels, offersModelCheck, useModelChecks } from "./modelChecks";
+import { PromisedStepsRow } from "./PromisedStepsRow";
 import { PolicyLockedLine, PolicyLockedValue, useManagedPolicy } from "./policyLock";
 import { RecommendationToolRow } from "./RecommendationToolRow";
 import { SummaryPointRow } from "./SummaryPointRow";
@@ -892,6 +893,7 @@ export function SubscriptionsTab() {
               <CostLimitRow />
               <UsageConnectionRow />
               <SummaryPointRow />
+              <PromisedStepsRow />
               <SettingRow
                 id="personal-resources"
                 error={personalSave.error}

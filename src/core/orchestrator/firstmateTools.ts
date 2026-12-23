@@ -54,6 +54,7 @@ import { type BoundTool, bindTool } from "../session/tools";
 import type { TaskRecord } from "../storage/taskRecordTypes";
 import type { SettleRefusal } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
+import { keyOrId } from "../tasks/taskWriter";
 import { locateProject, renderLocated } from "../workspace/projectLocator";
 import {
   ANSWER_ONLY_REFUSAL,
@@ -78,7 +79,7 @@ import {
   OVERRIDE_REFUSED,
 } from "./captainOverrides";
 import { FIRSTMATE_CARD_PREFIX, type OwnCardWrite } from "./cardEmit";
-import { ownCardLineWords } from "./cardMutationText";
+import { cardMutationText, ownCardLineWords } from "./cardMutationText";
 import { escapeCardText } from "./cardText";
 import type { DecisionCapture } from "./decisionCapture";
 import { refuseStepDone } from "./doneClose";
@@ -87,7 +88,7 @@ import { premiumCanServe } from "./firstmateModelPick";
 import { type FirstmateTaskToolsHost, firstmateTaskTools } from "./firstmateTaskTools";
 import { keepInLine, type LineKeepDirection } from "./lineKeep";
 import { readOpenWork } from "./openWork";
-import { fileOwedSteps, owesRefusal, workStarted } from "./owedSteps";
+import { fileOwedSteps, owedResult, owesOnOthersCard, owesRefusal, workStarted } from "./owedSteps";
 import { servedTaskTitle } from "./readerData";
 import { startedReply } from "./replyLine";
 import { writeStartedLine } from "./startedFromCard";
@@ -598,17 +599,19 @@ export function buildFirstmateTools(
   // Promised steps stay open (docs/task-capture.md): the typed `owes` list is
   // filed once per card place, and a note that leaves it out for a message
   // with no work started is refused once.
-  const keepsPromisedSteps = (): boolean =>
-    host.options.settings.getAppearance().keepPromisedSteps !== false;
+  const keepsPromisedSteps = (): boolean => host.options.settings.getKeepPromisedSteps();
   const refusedOwes = new Set<string>();
+  /** Files the list and answers what it did, or says why nothing was filed; empty when no step was named. */
   const fileOwed = (
     owes: readonly OwedStep[] | undefined,
     cardId: string,
     recordId: string | undefined,
-  ): void => {
+  ): string => {
+    if (!owes?.length) return "";
     const ask = host.asks.current();
-    if (!owes?.length || !ask || !keepsPromisedSteps()) return;
-    const filed = fileOwedSteps(host.options.tasks, {
+    if (!keepsPromisedSteps()) return owedResult({ notFiled: "Keep promised steps open is off" });
+    if (!ask) return owedResult({ notFiled: "no captain message is in hand for this note" });
+    const { filed, already } = fileOwedSteps(host.options.tasks, {
       ask: ask.id,
       cardId,
       ...(recordId ? { recordId } : {}),
@@ -616,6 +619,13 @@ export function buildFirstmateTools(
       attach: (taskId) => host.asks.attach(taskId, "emit_card", true),
     });
     if (filed.length) void supervisor.watch.sweepGates(Date.now());
+    return owedResult({
+      filed: filed.map((id) => {
+        const row = host.options.tasks.get(id);
+        return row ? keyOrId(row) : id;
+      }),
+      already,
+    });
   };
   const owesLint = (card: EmittedCard): string | undefined => {
     if (card.owes !== undefined || card.actions.length > 0 || !keepsPromisedSteps()) return;
@@ -634,6 +644,14 @@ export function buildFirstmateTools(
     if (!unstarted.length) return;
     for (const askId of unstarted) refusedOwes.add(askId);
     return owesRefusal(unstarted);
+  };
+  const withOwed = (
+    text: string,
+    owes: readonly OwedStep[] | undefined,
+    cardId: string,
+  ): string => {
+    const owed = fileOwed(owes, cardId, host.options.tasks.capture.taskForCard(cardId)?.id);
+    return owed ? `${text} ${owed}` : text;
   };
   const emitCard = createEmitCardTool(
     (card) => {
@@ -654,7 +672,7 @@ export function buildFirstmateTools(
       host.decisions.noteCard(cardId);
       // Attach first (P1): the card lands on its task, or files one.
       const recordId = recordCardFiling(host, card, cardId);
-      fileOwed(card.owes, cardId, recordId);
+      const owed = fileOwed(card.owes, cardId, recordId);
       supervisor.declareStandaloneRequiredActions(card, cardId);
       // A write that left the card as it was and added a line is the first
       // mate's words in the card's thread, never a card shown again, so it is
@@ -673,12 +691,18 @@ export function buildFirstmateTools(
         answeredAsks(cardId, written.line?.answered),
       );
       // The receipt says what the line did, so one answer is never written twice.
-      return written.line ? { shown: cardId, line: ownCardLineWords(written) } : cardId;
+      if (written.line || owed)
+        return {
+          shown: cardId,
+          line: [written.line ? ownCardLineWords(written) : "", owed].filter(Boolean).join(" "),
+        };
+      return cardId;
     },
     (card) => {
       // Someone else's card keeps its own rules: the contribution refuses
       // what its writer may not change, so this card's lint is not its.
-      if (supervisor.writesOnOthersCard(card.id)) return undefined;
+      if (supervisor.writesOnOthersCard(card.id))
+        return card.owes?.length ? owesOnOthersCard : undefined;
       let crewCard: { id: string; title: string; taskId: string } | undefined;
       // A message the turn read from the main message box; one typed under a
       // card is answered in that card's thread.
@@ -751,21 +775,31 @@ export function buildFirstmateTools(
             cardId,
             settles,
           });
-          if (settled.mutation) noteTyped(settled.mutation, others);
-          else host.noteDelivery({ outcome: "refused", tool: "emit_card", reason: "card-refused" });
-          return settled.text;
+          if (!settled.mutation) {
+            host.noteDelivery({ outcome: "refused", tool: "emit_card", reason: "card-refused" });
+            return settled.text;
+          }
+          noteTyped(settled.mutation, others);
+          return withOwed(settled.text, reply.owes, cardId);
         }
         if (reply.signsOff) {
           const { signsOff: _signsOff, ...line } = reply;
           const signed = supervisor.cards.threads.signOffFromFirstmate({ ...line, cardId });
-          if (signed.mutation) noteTyped(signed.mutation, others);
-          else host.noteDelivery({ outcome: "refused", tool: "emit_card", reason: "card-refused" });
-          return signed.text;
+          if (!signed.mutation) {
+            host.noteDelivery({ outcome: "refused", tool: "emit_card", reason: "card-refused" });
+            return signed.text;
+          }
+          noteTyped(signed.mutation, others);
+          return withOwed(signed.text, reply.owes, cardId);
         }
         const mutation = supervisor.cards.replyAs({ actor: "firstmate" }, { ...reply, cardId });
         noteTyped(mutation, others);
-        fileOwed(reply.owes, cardId, host.options.tasks.capture.taskForCard(cardId)?.id);
-        return mutation;
+        const owed = fileOwed(
+          reply.owes,
+          cardId,
+          host.options.tasks.capture.taskForCard(cardId)?.id,
+        );
+        return owed ? `${cardMutationText(mutation)} ${owed}` : mutation;
       },
     },
   );

@@ -722,6 +722,8 @@ export function createApi(
       getHooks: () => invoke("inf:settings:hooks:get"),
       changeHooks: (change) => invoke("inf:settings:hooks:change", change),
       readHookFile: (id, sha256) => invoke("inf:settings:hooks:file", id, sha256),
+      getKeepPromisedSteps: () => invoke("inf:settings:keep-promised-steps:get"),
+      setKeepPromisedSteps: (on) => invoke("inf:settings:keep-promised-steps:set", on),
       getSummaryPoint: () => invoke("inf:settings:summary-point:get"),
       setSummaryPoint: (point) => invoke("inf:settings:summary-point:set", point),
       getImageGeneration: () => invoke("inf:settings:image-generation:get"),

@@ -4,7 +4,7 @@
       "id": "promised-steps-stay-open",
       "kind": "improvement",
       "title": "Steps your first mate promises stay on its list",
-      "body": "When your first mate answers a message and says what it will do next, each step it promises now becomes an open task for it that survives a long conversation condensing and an app restart, until it finishes the step or drops it with a reason. A note that answers a message with no work started is sent back once to say what is still owed. Keep promised steps open, in Settings under Appearance, starts on; turn it off, or ask your first mate to, and the first mate goes back to promising in words alone.",
+      "body": "When your first mate answers a message and says what it will do next, each step it promises now becomes an open task for it that survives a long conversation condensing and an app restart, until it finishes the step or drops it with a reason. A note that answers a message with no work started is sent back once to say what is still owed. Keep promised steps open, in Settings under Intelligence, starts on and works the same from any computer's window; turn it off, or ask your first mate to, and the first mate goes back to promising in words alone.",
       "area": "settings",
       "noPicture": "The visible result is a task on the first mate's list and one Settings switch row; the row is the same as its neighbors and the list is the existing one.",
       "noDocsSite": "No hand-written docs site page describes how the first mate keeps its promises; the Settings page is written from the app's own words.",

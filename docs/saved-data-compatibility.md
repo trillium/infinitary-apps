@@ -642,7 +642,7 @@ The appearance it hands a view carries `cursorlessCardCursor` only for a view wh
 
 Keeping the first mate's promised steps as open tasks (`docs/task-capture.md`, "Promised steps stay open") is the `keep-promised-steps` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and files nothing.
 A step it filed is an ordinary task row whose change evidence carries `owedStep` (the message, the card and the step's place); a field a build does not know is evidence, so an older build opens the record, lists the task as assigned to the first mate and drops nothing.
-The appearance it hands a view carries `keepPromisedSteps` only for a view whose hello lists the `keep-promised-steps` change (`unreadLook`).
+The switch is the first mate's own, read and written at its computer through `inf:settings:keep-promised-steps:get` and `:set`, so a window on any computer turns the one the first mate reads; the look carries no field for it.
 
 ## Line enders
 

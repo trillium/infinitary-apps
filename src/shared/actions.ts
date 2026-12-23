@@ -69,6 +69,7 @@ import { normalizePrivateSite, type PrivateSitesView } from "./privateSites";
 import { projectMoveLines } from "./projectMoveActions";
 import { projectSettingsRead } from "./projectSettingsRead";
 import { projectSetupProposalSchema } from "./projectSetup";
+import { promisedStepsLines } from "./promisedStepsActions";
 import { catalogEntry, speedOffersLine } from "./providers";
 import { reasoningWordInEnglish } from "./reasoning";
 import type { ReleaseNotesView } from "./releaseTracking";
@@ -1497,6 +1498,7 @@ const actionLines = {
   ...showLines,
   ...cardMoveLines,
   ...summaryPointLines,
+  ...promisedStepsLines,
   ...crewActionsLines,
   ...crewSimpleOnlyLines,
   ...keptFilesLines,

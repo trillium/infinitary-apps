@@ -24,14 +24,18 @@ Promised words alone do not survive a condense, so the note lists each step it s
 
 - A task assigned to the first mate (`WorkShape.doer` firstmate), `when-ready` with nothing to wait for, so the ready sweep hands it over and wakes the first mate.
   It is attached to the message through `attachAsk`, related to the card's record, and listed in the first mate's context `firstmate_tasks` with `promised_for_message` after any condense.
-- The task's id comes from the card and the step's place in its list, and its delivery record carries `owedStep` with the message, the card and the place.
+- The task's id comes from the message, the card and the step's place in its list, so a later message answered on a card that already filed steps files its own, and its delivery record carries `owedStep` with the message, the card and the place.
   A revision of the same note, or a restart, finds the task and files nothing again; a closed step is never filed again.
 - It closes only with evidence (`settle_task` done) or a drop with a reason (`update_task`), as a merge's first-mate step does.
 - An empty `owes` files nothing and says nothing is owed.
   The host never reads the note's words.
 - A note, not a decision card, for a captain message with no work started that leaves `owes` out is refused once per message; the refusal says to pass the steps or an empty list.
   A message counts as having work started when a task for it has started, closed done, or was handed to the first mate.
-- Settings, Appearance, Keep promised steps open, on by default (the `keep-promised-steps` row, written only while off, so no migration adds it), turns the filing and the refusal off together; the first mate turns it as the switch does.
+- Settings, Intelligence, Keep promised steps open, on by default (the `keep-promised-steps` row, written only while off, so no migration adds it), turns the filing and the refusal off together.
+  It is the first mate's own switch, shared by every computer's window, and the first mate turns it as the switch does.
+- The write's result says what `owes` did: the keys of the tasks filed, how many were already filed, or why none were (the switch is off, or no captain message is in hand).
+  A write on someone else's card that carries `owes` is refused, since it files nothing.
+  A thread reply, one that settles and one that signs off file their steps the same way a note does.
 
 The `owedStep` mark is a new key in a task's change evidence, which an older build reads as an unknown key and keeps (`docs/saved-data-compatibility.md`, "Promised steps").
 

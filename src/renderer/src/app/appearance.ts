@@ -99,8 +99,6 @@ export type AppearanceSlice = {
    * visual mode or cursor (docs/hats.md, "Cursorless on the card cursor").
    */
   cursorlessCardCursor: boolean;
-  /** Whether the first mate files the steps it promises as open tasks (docs/task-capture.md, "Promised steps stay open"). */
-  keepPromisedSteps: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /**
@@ -159,7 +157,6 @@ export type AppearanceSlice = {
   setSendOpensConversation: (on: boolean) => void;
   setHatsLineHeight: (on: boolean) => void;
   setCursorlessCardCursor: (on: boolean) => void;
-  setKeepPromisedSteps: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
@@ -200,7 +197,6 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     sendOpensConversation: appearance.sendOpensConversation ?? true,
     hatsLineHeight: appearance.hatsLineHeight ?? true,
     cursorlessCardCursor: appearance.cursorlessCardCursor ?? true,
-    keepPromisedSteps: appearance.keepPromisedSteps ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
@@ -303,7 +299,6 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         sendOpensConversation: s.sendOpensConversation,
         hatsLineHeight: s.hatsLineHeight,
         cursorlessCardCursor: s.cursorlessCardCursor,
-        keepPromisedSteps: s.keepPromisedSteps,
         taskKeyNames: s.taskKeyNames,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
@@ -343,7 +338,6 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     sendOpensConversation: true,
     hatsLineHeight: true,
     cursorlessCardCursor: true,
-    keepPromisedSteps: true,
     taskKeyNames: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
@@ -464,10 +458,6 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setSendOpensConversation: (sendOpensConversation) => {
       set({ sendOpensConversation });
       saveAppearance("sendOpensConversation", { sendOpensConversation });
-    },
-    setKeepPromisedSteps: (keepPromisedSteps) => {
-      set({ keepPromisedSteps });
-      saveAppearance("keepPromisedSteps", { keepPromisedSteps });
     },
     setHatsLineHeight: (hatsLineHeight) => {
       set({ hatsLineHeight });

@@ -1193,6 +1193,9 @@ export type FirstmateApi = {
     /** A file a listed hook names, by the hook's id and the file's fingerprint. */
     readHookFile: (id: string, sha256: string) => Promise<HookFileText>;
     /** Where long conversations summarize (Settings → Intelligence; INF-6693). */
+    /** Keep promised steps open, the first mate's own switch (docs/task-capture.md, "Promised steps stay open"). */
+    getKeepPromisedSteps: () => Promise<{ on: boolean }>;
+    setKeepPromisedSteps: (on: boolean) => Promise<{ on: boolean }>;
     getSummaryPoint: () => Promise<SummaryPointView>;
     setSummaryPoint: (point: SummaryPoint) => Promise<SummaryPointView>;
     /** The Image generation list (docs/image-generation.md). */

@@ -11,7 +11,7 @@
         "light": "cursorless-hats-choice-keys-working-light.webp",
         "alt": "A decision card with Cursorless on: hats over its title, its words, the fifth choice Keep the old name, Explain more and Chat, and none over Use the date, Not now, Use the project name and Ask me each time, which ⌘1 to ⌘4 press."
       },
-      "docsSite": ["keyboard"],
+      "noDocsSite": "No hand-written page covers which words wear hats; the Keyboard page, which a script writes from each language's words file, now says so.",
       "provenance": { "origin": "change" }
     }
   ],

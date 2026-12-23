@@ -1,7 +1,7 @@
 # Ollama, llama.cpp and MLX presets in the Custom API form
 
 - Status: kept (compared with upstream main a5f3b9c006)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `21c688f83`
 - Upstream change: none
 
 ## What

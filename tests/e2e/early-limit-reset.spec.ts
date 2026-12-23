@@ -226,7 +226,7 @@ async function homeAndComputer(spent: { until: number | undefined }) {
       async (id) =>
         (await window.infinitary.devices.signIns())
           .find((entry) => entry.deviceId === id)
-          ?.signIns.accounts.find((account) => account.providerId === "anthropic-claude"),
+          ?.signIns?.accounts.find((account) => account.providerId === "anthropic-claude"),
       deviceId,
     );
   // A new token file waits, paused, until its owner turns it on.

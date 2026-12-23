@@ -20,7 +20,7 @@ import { CustomApiError } from "./customApiPolicy";
 import {
   type CustomGeneration,
   customCallId,
-  customPictures,
+  customPictureBytes,
   customToolName,
 } from "./customApiProtocol";
 import type { CustomApiTransport } from "./customApiTransport";
@@ -34,7 +34,7 @@ import {
 
 const AVAILABILITY_KEY = "firstmate-custom-availability-only";
 const FRAME_ALLOWANCE = 16_384;
-const PI_TIMEOUT_MS = 60 * 60_000 + 5_000;
+export const PI_TIMEOUT_MS = 60 * 60_000 + 5_000;
 
 type CustomOperation = "chat/completions" | "responses" | "messages";
 function customOperation(protocol: CustomGeneration["protocol"]): CustomOperation {
@@ -104,10 +104,7 @@ export async function readCustomApiWithPi(
           await pinnedBody(request, init, operation, remember),
           combinedSignal(signal, init?.signal, request),
           input.limits.context,
-          customPictures(input).reduce(
-            (bytes, image) => bytes + image.data.length + image.mimeType.length + 128,
-            0,
-          ),
+          customPictureBytes(input),
           input.sessionId,
         );
         return guardFrames(response, FRAME_ALLOWANCE + 4 * output, remember, operation);
@@ -234,7 +231,7 @@ function enforcePolicy(input: CustomGeneration, payload: unknown): Record<string
   return body;
 }
 
-function validateReply(message: AssistantMessage, input: CustomGeneration): void {
+export function validateReply(message: AssistantMessage, input: CustomGeneration): void {
   if (!["stop", "toolUse", "length"].includes(message.stopReason))
     throw new CustomApiError("incompatible");
   const tools = getCurrentTools(input.context.messages);
@@ -297,7 +294,7 @@ function observeUsagePresence(event: unknown, present: Set<UsageCount>): void {
     if (typeof value === "number" && Number.isSafeInteger(value) && value >= 0)
       present.add(key as UsageCount);
 }
-function restoreUnknownUsage(
+export function restoreUnknownUsage(
   usage: Usage,
   model: Model<CustomGeneration["protocol"]>,
   present: Set<UsageCount>,

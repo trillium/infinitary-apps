@@ -46,6 +46,7 @@ import {
   customPiModel,
   customStatedCapabilities,
 } from "./customApiModels";
+import { CUSTOM_OLLAMA_OUTPUT, detectOllama, prepareCustomOllama } from "./customApiOllama";
 import {
   assertCustomHeaders,
   assertLiteralBearerKey,
@@ -66,6 +67,7 @@ import {
 } from "./customApiTransport";
 import { setCustomCacheRetention, setCustomCompaction } from "./customCompaction";
 import { createModelRuntime } from "./modelRuntime";
+import { OLLAMA_TARGET_CONTEXT, type OllamaProfile } from "./ollamaProfile";
 import { OPENAI_API_URL, type OpenAiVoice, openOpenAiVoiceSocket } from "./openAiVoiceSocket";
 
 // This owner alone may read/write a custom key or secret header. Pi receives only an in-memory
@@ -78,6 +80,12 @@ type Stored = {
   proofs: Record<string, CustomModelProof>;
   capabilities?: Record<string, CustomCapabilities>;
   reviewedCertificates: CustomApiView["certificates"];
+  /**
+   * Whether the server answered as an Ollama that keeps a prompt whole when
+   * this connection was saved or first opened. Unset on a connection saved
+   * before this was kept: its first turn asks once (`moveToNative`).
+   */
+  ollama?: boolean;
 };
 type Draft = Stored & {
   id: string;
@@ -85,6 +93,18 @@ type Draft = Stored & {
   failures: Map<string, CustomApiError>;
   /** The models whose check is in flight; several run at once (`runCustomChecks`). */
   checking: Set<string>;
+  /**
+   * The server answered the address as Ollama (`connect`), so each model is
+   * prepared and checked on Ollama's native path and takes its sizes from the
+   * prepared alias.
+   */
+  ollama?: boolean;
+  /** The server answered as an Ollama older than the first that keeps a prompt whole. */
+  ollamaOld?: boolean;
+  /** The server answered the version route as something other than Ollama. */
+  notOllama?: boolean;
+  /** Preparations run one at a time: each is admitted against the server's memory as the only load. */
+  preparing?: Promise<unknown>;
   /**
    * The reasoning levels this draft's last reading of the server's list named,
    * by model: what Find tries on a level field. A model the list did not name,
@@ -120,6 +140,8 @@ type Live = {
   closed: boolean;
   transport?: CustomApiTransport;
   tokenCommandFailed?: boolean;
+  /** Prepared Ollama aliases by model, for as long as the transport lives. */
+  ollama?: { profiles: Map<string, Promise<OllamaProfile>>; queue: Promise<unknown> };
   runtime?: Promise<ModelRuntime>;
   ready?: ModelRuntime;
   waiters: Set<() => void>;
@@ -128,6 +150,10 @@ type Live = {
   voices?: Set<WebSocket>;
   /** Its fresh check in flight (`recheck`); Disconnect aborts it. */
   rechecking?: AbortController;
+  /** The one question of whether this saved connection is a current Ollama, shared by turns that wait on it. */
+  moving?: Promise<void>;
+  /** The probe was made since this connection opened, so it is not asked again until then. */
+  asked?: boolean;
   /**
    * Whether what it follows - the connection file's newest reading, or what
    * the first mate's computer last sent - still says what was approved here.
@@ -243,6 +269,12 @@ export class CustomApiAccountOwner {
         ),
       );
       if (draft.home) draft.home.listed = new Set(listed.map((entry) => entry.id));
+      if (draft.ollamaOld)
+        return {
+          view: this.viewStored(draft, false, undefined, draft),
+          listed,
+          failure: { category: "incompatible", stage: "address", ollama: "old" },
+        };
       return { view: this.viewStored(draft, false, undefined, draft), listed };
     } catch (error) {
       if (this.drafts.get(draft.id) !== draft) return { failure: failureOf(error, "list") };
@@ -481,8 +513,14 @@ export class CustomApiAccountOwner {
     draft.setAside = undefined;
     draft.failures.delete(modelId);
     try {
-      const candidate = this.candidate(draft, modelId);
       const model = draft.input.models.find((entry) => entry.id === modelId);
+      let ollama: OllamaProfile | undefined;
+      if (draft.ollama && model) {
+        ollama = await this.prepareDraftModel(draft, modelId);
+        // The line's sizes are the prepared alias's, whatever was typed or listed.
+        Object.assign(model, limitsOf(true, model));
+      }
+      const candidate = { ...this.candidate(draft, modelId), ...(ollama ? { ollama } : {}) };
       // Find on a line whose model has an exact profile is the person's own
       // pick: the form never makes it the default there.
       const findReasoning =
@@ -517,6 +555,26 @@ export class CustomApiAccountOwner {
     return this.viewStored(draft, false, undefined, draft);
   }
 
+  private async prepareDraftModel(draft: Draft, modelId: string): Promise<OllamaProfile> {
+    const run = async () => {
+      const transport = createCustomApiTransport(
+        { ...this.destination(draft), generation: "check" },
+        this.resolve,
+      );
+      const stop = () => transport.close();
+      draft.abort.signal.addEventListener("abort", stop, { once: true });
+      try {
+        return await prepareCustomOllama(transport, modelId, draft.abort.signal);
+      } finally {
+        draft.abort.signal.removeEventListener("abort", stop);
+        transport.close();
+      }
+    };
+    const turn = (draft.preparing ?? Promise.resolve()).then(run, run);
+    draft.preparing = turn.catch(() => undefined);
+    return turn;
+  }
+
   /**
    * Once the first model the first mate's computer checked passed its own
    * check here, with this computer's key, every other model whose check
@@ -527,7 +585,8 @@ export class CustomApiAccountOwner {
    */
   private borrowHomeChecks(draft: Draft, anchor: string): void {
     const home = draft.home;
-    if (!home?.listed) return;
+    // An Ollama line is prepared and checked here, on this computer's own server.
+    if (!home?.listed || draft.ollama) return;
     for (const model of draft.input.models) {
       const checked = home.checks.get(model.id);
       if (
@@ -549,11 +608,31 @@ export class CustomApiAccountOwner {
     }
   }
 
+  /**
+   * Whether the server answers as Ollama, and if so whether its version keeps a
+   * prompt whole. It asks on the listing's own transport after the list, so it
+   * adds no token command run and no more than a listing's bound; a server that
+   * does not answer as Ollama stays on the existing path.
+   */
+  private async detectNative(draft: Draft, transport: CustomApiTransport): Promise<void> {
+    draft.ollama = false;
+    draft.ollamaOld = false;
+    draft.notOllama = false;
+    const found = await detectOllama(transport, draft.abort.signal);
+    if (this.drafts.get(draft.id) !== draft) throw new CustomApiError("cancelled");
+    if (found === "other") draft.notOllama = true;
+    if (!found || found === "other") return;
+    if (found.native) draft.ollama = true;
+    else draft.ollamaOld = true;
+  }
+
   async discover(draftId: string): Promise<CustomListedModel[]> {
     const draft = this.requireDraft(draftId);
     const transport = createCustomApiTransport(this.destination(draft), this.resolve);
     try {
-      return await listCustomApiModels(transport, draft.abort.signal);
+      const listed = await listCustomApiModels(transport, draft.abort.signal);
+      await this.detectNative(draft, transport);
+      return listed;
     } finally {
       transport.close();
     }
@@ -596,6 +675,7 @@ export class CustomApiAccountOwner {
       proofs: { ...draft.proofs },
       capabilities: draft.capabilities,
       reviewedCertificates: draft.reviewedCertificates,
+      ...(draft.ollama ? { ollama: true } : draft.notOllama ? { ollama: false } : {}),
     };
     this.write(ref, stored);
     // Before the account is listed, so its models are first served already kept to Simple.
@@ -609,6 +689,8 @@ export class CustomApiAccountOwner {
       // existing runtime closures alive; their next request reads this owner.
       old.transport?.close();
       old.transport = undefined;
+      old.ollama = undefined;
+      old.asked = undefined;
       old.tokenCommandFailed = undefined;
       old.stored.input.key = "";
       old.stored.input.headers = [];
@@ -728,7 +810,9 @@ export class CustomApiAccountOwner {
         (typeof unchecked)[number],
         { proof?: CustomModelProof; failure?: CustomApiError }
       >(unchecked, {
-        atOnce: customChecksAtOnce(stored.input.mode),
+        // Native models prepare one at a time, as a draft's do: the server
+        // admits each as the only load, which the residency check relies on.
+        atOnce: nativeOllama(stored) ? 1 : customChecksAtOnce(stored.input.mode),
         signal: abort.signal,
         check: async (model) => {
           try {
@@ -1005,6 +1089,7 @@ export class CustomApiAccountOwner {
           live.active++;
           try {
             await this.admit(live, signal);
+            await this.moveToNative(live, modelId, signal);
             if (!this.proofMatches(live.stored, modelId)) throw new CustomApiError("incompatible");
             const candidate = this.candidate(live.stored, modelId);
             live.transport ??= createCustomApiTransport({
@@ -1014,6 +1099,9 @@ export class CustomApiAccountOwner {
                 live.tokenCommandFailed = failed;
               },
             });
+            const ollama = candidate.ollama
+              ? await this.liveProfile(live, live.transport, modelId, signal)
+              : undefined;
             let released = false;
             return {
               transport: live.transport,
@@ -1032,6 +1120,7 @@ export class CustomApiAccountOwner {
                 capabilities: candidate.capabilities,
                 requestFields: candidate.requestFields,
                 cacheRetention: candidate.cacheRetention,
+                ...(ollama ? { ollama } : {}),
               },
             };
           } catch (error) {
@@ -1057,14 +1146,89 @@ export class CustomApiAccountOwner {
             provider: live.ref.providerId,
             model: model.id,
             name: model.name ?? known?.name,
-            limits: { context: model.context, output: model.output },
+            limits: limitsOf(nativeOllama(live.stored), model),
             readsPictures: live.stored.proofs[model.id]?.readsPictures,
-            capabilities: live.stored.capabilities?.[model.id],
+            capabilities: nativeOllama(live.stored)
+              ? undefined
+              : live.stored.capabilities?.[model.id],
             requestFields: model.requestFields,
             cost: customModelCost(model.cost, known?.cost),
           });
         }),
     });
+  }
+
+  /**
+   * A connection saved before the fact was kept asks its server once each
+   * time it opens, on its first turn: a current Ollama is checked again on its
+   * native path (which prepares the 64K alias) and runs there from then on; a
+   * server that answered as something else is saved so it is never asked
+   * again. A server that does not answer, or an Ollama too old to keep a
+   * prompt whole, stays unset and is asked again the next time the connection
+   * opens. The turn's own signal ends only its wait, never the shared move.
+   */
+  private moveToNative(live: Live, modelId: string, signal?: AbortSignal): Promise<void> {
+    // A turn that arrives while the move runs waits for it: its /v1 proof no longer matches the native line.
+    if (live.moving) return waitFor(live.moving, signal);
+    if (live.stored.ollama !== undefined || live.asked) return Promise.resolve();
+    live.moving = (async () => {
+      const stored = live.stored;
+      const transport = createCustomApiTransport({
+        ...this.candidate(stored, modelId),
+        generation: "turn",
+      });
+      let found: Awaited<ReturnType<typeof detectOllama>>;
+      try {
+        found = await detectOllama(transport, AbortSignal.timeout(15_000));
+      } catch {
+        found = undefined;
+      } finally {
+        transport.close();
+      }
+      if (live.stored !== stored || live.closed) return;
+      live.asked = true;
+      if (found === "other") {
+        stored.ollama = false;
+        this.write(live.ref, stored);
+        return;
+      }
+      if (!found?.native) return;
+      stored.ollama = true;
+      this.write(live.ref, stored);
+      live.transport?.close();
+      live.transport = undefined;
+      live.ollama = undefined;
+      await this.recheck(live.ref.accountId).catch(() => undefined);
+    })().finally(() => {
+      live.moving = undefined;
+    });
+    return waitFor(live.moving, signal);
+  }
+
+  /**
+   * The model's prepared alias for a turn, made once for as long as the
+   * transport lives and one model at a time. Preparing again reuses the alias
+   * the Save check made; a model changed on the server prepares a new one.
+   */
+  private async liveProfile(
+    live: Live,
+    transport: CustomApiTransport,
+    modelId: string,
+    signal?: AbortSignal,
+  ): Promise<OllamaProfile> {
+    live.ollama ??= { profiles: new Map(), queue: Promise.resolve() };
+    const cache = live.ollama;
+    let profile = cache.profiles.get(modelId);
+    if (!profile) {
+      const run = () => prepareCustomOllama(transport, modelId);
+      const turn = cache.queue.then(run, run);
+      cache.queue = turn.catch(() => undefined);
+      profile = turn;
+      cache.profiles.set(modelId, profile);
+      // A failed preparation is asked again by the next turn.
+      profile.catch(() => cache.profiles.delete(modelId));
+    }
+    return waitFor(profile, signal);
   }
 
   private async admit(live: Live, signal?: AbortSignal): Promise<void> {
@@ -1105,13 +1269,16 @@ export class CustomApiAccountOwner {
     const input = stored.input;
     const model = input.models.find((entry) => entry.id === modelId);
     if (!model) throw new CustomApiError("limits");
+    const native = nativeOllama(stored);
     return {
       ...this.destination(stored),
       protocol: input.protocol,
       credentialRevision: stored.credentialRevision,
       model: modelId,
-      limits: { context: model.context, output: model.output },
-      capabilities: stored.capabilities?.[modelId],
+      limits: limitsOf(native, model),
+      // Native chat keeps the model's own reasoning, so no catalog profile's levels apply.
+      capabilities: native ? undefined : stored.capabilities?.[modelId],
+      ...(native ? { ollama: true as const } : {}),
       ...(model.requestFields ? { requestFields: model.requestFields } : {}),
       cacheRetention: model.cacheRetention ?? customDefaultCacheRetention(input.protocol),
       ...(model.input && !model.input.includes("image") ? { textOnly: true } : {}),
@@ -1170,6 +1337,7 @@ export class CustomApiAccountOwner {
       enabled,
       allowStorageDefault: input.allowStorageDefault,
       ...(input.addressException ? { addressException: true } : {}),
+      ...(draft?.ollama ? { ollama: true as const } : {}),
       ...(input.compaction ? { compaction: input.compaction } : {}),
       ...(input.file ? { file: { name: input.file, state: followedState() } } : {}),
       ...(input.home ? { home: { name: input.home, state: followedState() } } : {}),
@@ -1181,6 +1349,7 @@ export class CustomApiAccountOwner {
         const failure = failures?.get(model.id);
         return {
           ...model,
+          ...(checked && nativeOllama(stored) ? limitsOf(true, model) : {}),
           checked,
           readsPictures: checked && stored.proofs[model.id]?.readsPictures === true,
           reasonsOnItsOwn: checked && stored.proofs[model.id]?.reasonsOnItsOwn === true,
@@ -1205,6 +1374,7 @@ export class CustomApiAccountOwner {
           ...(failure?.retryAfterMs !== undefined ? { retryAfterMs: failure.retryAfterMs } : {}),
           ...(failure?.settingsRefused ? { settingsRefused: true as const } : {}),
           ...(failure?.timedOutAt ? { timedOutAt: { ...failure.timedOutAt } } : {}),
+          ...(failure?.ollama ? { ollama: failure.ollama } : {}),
         };
       }),
     };
@@ -1370,11 +1540,45 @@ function deniedAnswers(
     exceptionOffered: customApiExceptionAllows(error.addresses),
   };
 }
+/**
+ * A native line's sizes are its prepared alias's, which Ollama admits only at
+ * this window: a size typed, listed or read from a file never replaces them.
+ */
+function limitsOf(
+  native: boolean,
+  model: { context: number; output: number },
+): { context: number; output: number } {
+  if (!native) return { context: model.context, output: model.output };
+  return {
+    context: OLLAMA_TARGET_CONTEXT,
+    output: Math.min(model.output || CUSTOM_OLLAMA_OUTPUT, CUSTOM_OLLAMA_OUTPUT),
+  };
+}
+
+/** A draft follows what its server answered; a saved connection, what its checks were made on. */
+function nativeOllama(stored: Stored): boolean {
+  return "abort" in stored
+    ? (stored as Draft).ollama === true
+    : stored.ollama === true || Object.values(stored.proofs).some((proof) => proof.ollama === true);
+}
+
+/** A turn's wait on a shared promise ends with its own signal; the promise goes on for others. */
+function waitFor<T>(shared: Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (!signal) return shared;
+  if (signal.aborted) return Promise.reject(new CustomApiError("cancelled"));
+  return new Promise<T>((resolve, reject) => {
+    const stop = () => reject(new CustomApiError("cancelled"));
+    signal.addEventListener("abort", stop, { once: true });
+    shared.then(resolve, reject).finally(() => signal.removeEventListener("abort", stop));
+  });
+}
+
 function failureOf(error: unknown, stage: CustomApiFailure["stage"]): CustomApiFailure {
   if (!(error instanceof CustomApiError)) return { category: "malformed", stage };
   return {
     category: error.category,
     stage,
     ...(error.baseSuggestion ? { suggestion: error.baseSuggestion } : {}),
+    ...(error.ollama ? { ollama: error.ollama } : {}),
   };
 }

@@ -298,6 +298,11 @@
     <string name="accountsCustomApiNotSavedRow">Non enregistré. Corrigez la ligne signalée et appuyez de nouveau sur Enregistrer.</string>
     <string name="accountsCustomApiNothingAnswered">Rien n’a répondu à %2$s/%1$s.</string>
     <string name="accountsCustomApiNothingAnsweredV1">Rien n’a répondu à %2$s/%1$s. Beaucoup de serveurs se terminent par /v1.</string>
+    <string name="accountsCustomApiOllamaConflict">Ollama a déjà un modèle qu’Infinitary préparerait pour %1$s, mais configuré autrement. Infinitary l’a laissé tel quel ; supprimez-le dans Ollama ou choisissez un autre modèle.</string>
+    <string name="accountsCustomApiOllamaInfo">Ollama ne fournit pas assez d\'informations sur %1$s pour qu\'Infinitary le configure. Téléchargez à nouveau le modèle ou choisissez-en un autre.</string>
+    <string name="accountsCustomApiOllamaMemory">%1$s ne tient pas dans la mémoire graphique d’Ollama avec une fenêtre de 65 536 jetons. Fermez d’autres modèles ou choisissez-en un plus petit, puis enregistrez à nouveau.</string>
+    <string name="accountsCustomApiOllamaOld">Cette version d’Ollama est antérieure à 0.34.2, dont Infinitary a besoin pour qu’une requête trop longue échoue au lieu d’être tronquée. Mettez Ollama à jour, puis enregistrez à nouveau.</string>
+    <string name="accountsCustomApiOllamaWindow">%1$s ne peut pas contenir une fenêtre de 65 536 jetons, dont Infinitary a besoin avec Ollama. Choisissez un modèle avec une fenêtre de contexte plus grande.</string>
     <string name="accountsCustomApiOperationAddress">Ceci est l’adresse d’une seule opération. Utilisez l’adresse de base du serveur.</string>
     <string name="accountsCustomApiOutput">Sortie</string>
     <string name="accountsCustomApiOutputFor">Jetons de sortie pour %1$s</string>

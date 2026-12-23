@@ -836,6 +836,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     LIST_LIMITS: physical("fails in words (too slow, too large); models can be typed by hand"),
     CUSTOM_API_CHECK_LIMITS: physical("the check fails in words; Save paused without checking saves anyway"),
     CUSTOM_API_TURN_LIMITS: physical("the turn fails in words: stalled, timeout or oversized; no auto retry"),
+    NATIVE_PREPARE_LIMITS: physical("preparing a model on Ollama fails in words (timeout); preparing is retried by checking the line again"),
   },
   "src/core/pi/ollamaProfile.ts": {
     OLLAMA_MIN_CONTEXT: physical("refused in words; choose a model with a larger context window"),

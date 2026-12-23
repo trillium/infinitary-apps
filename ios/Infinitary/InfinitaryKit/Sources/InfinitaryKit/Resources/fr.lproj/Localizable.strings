@@ -280,6 +280,11 @@
 "accountsCustomApiNotSavedRow" = "Non enregistré. Corrigez la ligne signalée et appuyez de nouveau sur Enregistrer.";
 "accountsCustomApiNothingAnswered" = "Rien n’a répondu à %2$@/%1$@.";
 "accountsCustomApiNothingAnsweredV1" = "Rien n’a répondu à %2$@/%1$@. Beaucoup de serveurs se terminent par /v1.";
+"accountsCustomApiOllamaConflict" = "Ollama a déjà un modèle qu’Infinitary préparerait pour %1$@, mais configuré autrement. Infinitary l’a laissé tel quel ; supprimez-le dans Ollama ou choisissez un autre modèle.";
+"accountsCustomApiOllamaInfo" = "Ollama ne fournit pas assez d'informations sur %1$@ pour qu'Infinitary le configure. Téléchargez à nouveau le modèle ou choisissez-en un autre.";
+"accountsCustomApiOllamaMemory" = "%1$@ ne tient pas dans la mémoire graphique d’Ollama avec une fenêtre de 65 536 jetons. Fermez d’autres modèles ou choisissez-en un plus petit, puis enregistrez à nouveau.";
+"accountsCustomApiOllamaOld" = "Cette version d’Ollama est antérieure à 0.34.2, dont Infinitary a besoin pour qu’une requête trop longue échoue au lieu d’être tronquée. Mettez Ollama à jour, puis enregistrez à nouveau.";
+"accountsCustomApiOllamaWindow" = "%1$@ ne peut pas contenir une fenêtre de 65 536 jetons, dont Infinitary a besoin avec Ollama. Choisissez un modèle avec une fenêtre de contexte plus grande.";
 "accountsCustomApiOperationAddress" = "Ceci est l’adresse d’une seule opération. Utilisez l’adresse de base du serveur.";
 "accountsCustomApiOutput" = "Sortie";
 "accountsCustomApiOutputFor" = "Jetons de sortie pour %1$@";

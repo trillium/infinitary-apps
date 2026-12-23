@@ -34,6 +34,13 @@ export async function startCustomApiFixture(
     let raw = "";
     for await (const chunk of req) raw += chunk;
     const body = raw ? (JSON.parse(raw) as Record<string, unknown>) : {};
+    // The address is asked whether it is Ollama on each Fetch; this stand-in is not, and the
+    // question is not a model request. The base path varies, so the match is the route's end.
+    if (req.url?.endsWith("/api/version")) {
+      res.writeHead(404);
+      res.end();
+      return;
+    }
     requests.push({
       path: req.url ?? "",
       authorization: Boolean(req.headers.authorization),

@@ -207,6 +207,9 @@ export const placedSecretAskInputSchema = z.discriminatedUnion("op", [
           name: z.string().optional(),
           place: z.string().optional(),
           replace: z.string().optional(),
+          /** From a computer whose home lists `secrets-ask-file`. */
+          scope: z.string().optional(),
+          file: z.union([z.literal(true), z.string()]).optional(),
         }),
       )
       .min(1),

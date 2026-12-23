@@ -66,6 +66,13 @@ export type JournalEntry =
        */
       copied?: true;
       /**
+       * The captain answered an ask with a dropped file (docs/secrets.md,
+       * "Answering with a file"): the file's base name. No program ran and
+       * `program` is empty. It rides the request, as `copied` does, so a build
+       * that predates it reads a use; never the value, its length or a digest.
+       */
+      dropped?: string;
+      /**
        * The asking task's allowance covered it, which the person confirmed
        * earlier (docs/secrets.md, "Allow for this task"), so no approval line
        * follows. It rides the request, as `given` does, so a build that
@@ -132,6 +139,8 @@ export type HistoryItem = {
   copied?: true;
   /** Every secret it named is set to Always allowed, which allowed it (docs/secrets.md, "Always allowed"). */
   bySetting?: true;
+  /** The captain answered an ask with a dropped file, by its base name (docs/secrets.md, "Answering with a file"). */
+  dropped?: string;
   device?: string;
   reconciled?: true;
   recoveredFrom?: string;
@@ -475,6 +484,7 @@ export class UseJournal {
           ...(entry.computer ? { computer: entry.computer } : {}),
           ...(entry.brought ? { brought: entry.brought } : {}),
           ...(entry.copied ? { copied: true as const } : {}),
+          ...(entry.dropped ? { dropped: entry.dropped } : {}),
           ...(entry.forTask ? { forTask: true as const } : {}),
           ...(entry.bySetting ? { bySetting: true as const } : {}),
         });

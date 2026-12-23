@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-crew-runs-infinitary-axi-65958c93c",
+      "reason": "Names a landed commit in the fork's .capabilities/crew-runs-infinitary-axi.md; it changes no code a person runs."
+    }
+  ]
+}

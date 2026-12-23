@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self' about:; connect-src 'none'"
+    />
+    <title>Infinitary Listen</title>
+  </head>
+  <body>
+    <main class="listen">
+      <header class="listen-head">
+        <span class="listen-position inf-mono" data-listen-position></span>
+        <h1 class="listen-title" data-listen-title>Infinitary Listen</h1>
+      </header>
+      <p class="listen-status" data-listen-status hidden></p>
+      <section class="listen-figures" data-listen-figures>
+        <p class="listen-empty" data-listen-empty hidden></p>
+      </section>
+      <form class="listen-say" data-listen-form autocomplete="off">
+        <input id="listen-said" class="listen-said" data-listen-said type="text" spellcheck="false" />
+      </form>
+      <ol class="listen-transcript" data-listen-transcript hidden></ol>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

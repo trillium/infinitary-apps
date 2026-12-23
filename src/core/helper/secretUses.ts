@@ -163,7 +163,12 @@ export class SecretUsesThere implements SecretsCommand {
    * asker hears so. `takesStatus` says whether it answers a status read
    * (`secret-ask-status.md`).
    */
-  offerAsks(home: SecretAsksHome | undefined, takesHow = false, takesStatus = false): void {
+  offerAsks(
+    home: SecretAsksHome | undefined,
+    takesHow = false,
+    takesStatus = false,
+    takesFile = false,
+  ): void {
     if (!home) {
       this.ask = undefined;
       this.cancelAsk = undefined;
@@ -173,9 +178,17 @@ export class SecretUsesThere implements SecretsCommand {
     this.ask = async (input) => {
       const copied: SecretAskInput = structuredClone(input);
       if (!validSecretAsk(copied)) throw new Error("Invalid ask.");
-      const { how, ...rest } = copied;
+      const { how } = copied;
       const dropped = how !== undefined && !takesHow;
-      const answer = await home({ op: "ask", ...(dropped ? rest : copied) });
+      // An older home takes no scope or file mark (`secrets-ask-file.md`): they are left off.
+      const sent = takesFile
+        ? copied
+        : {
+            ...copied,
+            secrets: copied.secrets.map(({ scope: _s, file: _f, ...secret }) => secret),
+          };
+      const { how: _how, ...sentRest } = sent;
+      const answer = await home({ op: "ask", ...(dropped ? sentRest : sent) });
       if (!("ask" in answer)) throw new Error("The home answered an ask with something else.");
       return dropped && answer.ask.state === "waiting"
         ? { ...answer.ask, without: "how" }

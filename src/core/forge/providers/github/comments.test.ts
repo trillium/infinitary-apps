@@ -154,7 +154,14 @@ describe("GitHub's comments on a pull request", () => {
         replyTo: 21,
         reviewId: 32,
       },
-      { id: 30, author: "lint-bot[bot]", relation: "bot", kind: "review" },
+      // Only a bot's words are carried on, for the bot comment screen.
+      {
+        id: 30,
+        author: "lint-bot[bot]",
+        relation: "bot",
+        kind: "review",
+        words: "Two style issues.",
+      },
       { id: 31, author: "maria-dev", relation: "can-write", kind: "review", empty: true },
       { id: 33, author: "helper", relation: "cannot-write", kind: "review" },
       { id: 35, author: "org-peer", relation: "can-write", kind: "review" },

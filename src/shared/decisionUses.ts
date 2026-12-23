@@ -45,6 +45,7 @@ export const DECISION_USE_IDS = [
   "awake",
   "reviewer",
   "event-screen",
+  "bot-comments",
   "card-reader",
   "saved-reset",
   "tags",
@@ -127,6 +128,16 @@ export const DECISION_USES: readonly DecisionUse[] = [
         englishOf(said("settingsDecisionUseEventScreenCost")),
       ],
     },
+  },
+  {
+    id: "bot-comments",
+    name: englishOf(said("settingsDecisionUseBotCommentsName")),
+    reads: englishOf(said("settingsDecisionUseBotCommentsReads")),
+    // The fork ships it on, as its direction for fork features asks. Only an
+    // answered "nothing" leaves a comment out of a wake, so a model that is
+    // off, fails or doubts changes nothing for the crewmate.
+    kind: "default-on",
+    approval: DECISION_APPROVAL_VERSION,
   },
   {
     id: "card-reader",

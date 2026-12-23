@@ -40,6 +40,7 @@ const pairedSecretsChannels = [
   "inf:secrets:entry",
   "inf:secrets:history",
   "inf:secrets:keep",
+  "inf:secrets:keep-file",
   "inf:secrets:paired-copy",
   "inf:secrets:shown",
   "inf:secrets:view",
@@ -337,12 +338,15 @@ describe("ipc contract", () => {
       "inf:app:open-external",
       "inf:app:open-kept-files",
       "inf:app:open-runbook-folder",
+      "inf:app:open-secret-drop",
       "inf:app:quit",
+      "inf:app:remove-dropped-file",
       // Reset Infinitary quits this program and starts it again (docs/reset.md).
       "inf:app:reset",
       "inf:app:restart-command",
       // Wrapped's save sheet, on the window the person pressed Save picture in (docs/usage.md).
       "inf:app:save-picture",
+      "inf:app:save-secret-template",
       "inf:app:start-here",
       "inf:app:stop-command",
       "inf:cards:open-saved-file",

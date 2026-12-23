@@ -1,0 +1,26 @@
+# Answer a Secrets ask by dropping a credentials file
+
+- Status: kept (compared with upstream release v0.8.20 205dcebba and upstream main a5f3b9c006)
+- Commits: `9342134e4`
+- Upstream change: none
+- Present in the tree: `src/core/secrets/secretDrops.ts` `src/core/secrets/dropRead.ts` `src/core/secrets/askTemplate.ts` `src/core/secrets/askKeepLoop.ts` `tests/e2e/secret-ask-file.spec.ts`
+
+## What
+
+A waiting Secrets ask can be answered with a file. The card draws a drop strip with Choose file, Show drop folder and Save template, and takes a file dragged onto it. Each waiting ask also has a private folder (mode 0700, kept out of Time Machine and Spotlight) that Infinitary watches only while the ask waits. Infinitary reads the file as NAME=value lines or as one whole value, fills the card, removes the file and leaves Save to the person. An ask may carry a one-line scope and a file-name pattern per secret, and the first mate's tool and `ask --secrets` take them. The template is a values-free file of names and scopes. The Use history row, the journal line and the asker's inbox say a value was kept from a dropped file, never the value, its length or a digest. A window on another computer sends the file's bytes and removes its own copy once the home answers taken; the web view only says where to drop the file. A window whose home does not list `secrets-ask-file` draws none of it.
+
+## Why
+
+A key held as a file, such as an App Store `.p8`, otherwise has to be pasted into the card or read by an agent; a dropped file keeps the value from every agent.
+
+## Where it lives
+
+src/core/secrets (askToKeep, askKeepLoop, askTemplate, dropRead, secretDrops, asks, handlers, journal, wiring), src/core/pi/secretTools.ts, src/core/axi/secretsCommands.ts, src/shared/contract-changes/secrets-ask-file.md, src/main/ipc (droppedFile, inf:app:open-secret-drop, inf:app:save-secret-template, inf:app:remove-dropped-file), src/preload/api.ts, src/renderer/src/cards/SecretAskFields.tsx, src/renderer/src/app/stage/StackedCard.tsx, src/renderer/src/settings/SecretsTab.tsx, docs/secrets.md ("Answering with a file"), primitives/secrets.md, the docs site's secrets page, release-notes/changes/secrets-ask-dropped-file.json, and tests/e2e/secret-ask-file.spec.ts
+
+## Checked against upstream
+
+Upstream release v0.8.20 and main a5f3b9c006 take a Secrets ask's values only typed into the card; neither watches a drop folder or accepts a file for an ask.
+
+## For the merge
+
+Keep. The ask's keep loop lives in `keepFields` (askKeepLoop.ts) and Save and a dropped file both go through it; when upstream edits the keep loop in askToKeep.ts, port the edit there. Keep the `secrets-ask-file` contract change listed in the views' hello so an older view gets the plain Keep offer (`plainKeepOffer` in taskAllow.ts).

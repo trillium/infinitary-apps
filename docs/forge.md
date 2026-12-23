@@ -2332,7 +2332,7 @@ The design follows the firstmate repo's PR poll: a watcher that is not a model, 
 
 ## Comments on a pull request
 
-While an enabled runbook asks for the `pull-request-comments` wake (`docs/runbooks.md`, "Built-ins"; Pull request comments starts off), the host reads new comments on a followed pull request and wakes its crewmate, with plain forge calls and no model turn (`src/core/orchestrator/pullComments.ts`).
+While an enabled runbook asks for the `pull-request-comments` wake (`docs/runbooks.md`, "Built-ins"; Pull request comments starts off), the host reads new comments on a followed pull request and wakes its crewmate, with plain forge calls and no model turn of the crewmate's own; the only model call is the one question the bot comment screen asks per bot comment (`src/core/orchestrator/pullComments.ts`).
 
 - **Which pull requests**: each live task's current change, when its crewmate's conversation was served guidance that asks for the wake, read on the quiet refresh (`CheckWatcher`'s `readComments`, after the merge read): its own pull request, or one it was pointed at with `check_change` `pull` (`currentChange`).
   The host records which wakes that guidance asks for when the conversation opens, and when a policy notice adds guidance (`servedWakes`, `Runbooks.crew`), so a crewmate whose conversation opened while the runbook was off is never woken about guidance it does not hold.
@@ -2345,10 +2345,14 @@ While an enabled runbook asks for the `pull-request-comments` wake (`docs/runboo
   The forge is handed `seen` too, so a comment already read asks for no account or permission again, and a reading with nothing new costs the comment list alone.
   The first reading of a pull request reads every comment already on it.
   For a crewmate told of the wake, a pull request's last-changed time alone no longer sends the contribution-updated wake; a state change still does, and an untold crewmate still hears every activity.
+- **Bot comments**: while the `bot-comments` decision use is on (`docs/decision-models.md`, "The uses"), each new comment by a bot is asked about before the wake, one question each, and a comment answered `nothing`, such as a skipped-review notice, is left out of the wake and still counted in the cursor's `seen`, so it never wakes later.
+  `work`, `unclear`, a failed call, a use that is off and a comment whose words the forge reader did not give all wake the crewmate as before; a person's comment always wakes, and a quiet bot comment beside it is left out of that wake.
+  Check news is its own wake and still arrives.
+  Only a bot's words are carried from the reader to the screen (`words`, `readPullComments`), never into the wake's facts, and only GitHub's reader gives them.
 - **Whose comments**: the crewmate's own replies are left out by id, since they share the captain's sign-in: the gateway keeps the id of each comment, line comment or review a crewmate's `github_write` sent, on whichever project it went to (`sentComments`), and a line comment inside such a review is left out by its review.
   The kept ids are read after GitHub answers the reading, so a reply sent during it is the crewmate's own too.
   The app's story comment and its comments that carry a batch's stories, by the story marker in them, and a review with no words are left out too.
-  Every other comment wakes, the captain's own included.
+  Every other comment wakes, the captain's own included, except a bot's comment the screen answered needs nothing ("Bot comments").
 - **The wake** names each new comment's id, kind, author, the author's relation and its file and line, never its words, which the crewmate reads itself with `github_read` as outside data.
   The relation comes from GitHub's facts: `bot` for a bot account, `you` for the signed-in person, `can-write` for an owner, or for a member or collaborator whose permission on the project GitHub names as admin or write, which folds every role, a custom one included (`GET /collaborators/{login}/permission`, once per author per reading), `cannot-write` for anyone else.
   When GitHub refuses that lookup, a member or collaborator counts as `can-write`.
@@ -2357,7 +2361,7 @@ While an enabled runbook asks for the `pull-request-comments` wake (`docs/runboo
   One wake per reading, named by the comments it carries (`pull-comments:<number>:<digest>`), so a restart between the wake and the saved reading never sends it again (`InboxStore.enqueueSteerOnce`).
 - **A batch's comments** go to the changes they are about: a line comment to each change whose commit changes its file (`Forge.commitFiles`), any other comment, or one whose file no commit changed, to every change; the wake names the change's commit and how many changes the batch carries.
   The batch's cursor is kept on each of its changes' tasks.
-- Every judgment about a comment - fix it, ask the captain, answer or let it be - is the runbook's crew section, never the host's.
+- Every judgment about what to do with a comment - fix it, ask the captain, answer or let it be - is the runbook's crew section, never the host's; the host's only judgment is the bot comment screen's, whether a bot's comment plainly needs nothing, which a decision model answers.
 
 ## A main failure's wake
 

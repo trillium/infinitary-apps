@@ -1,7 +1,7 @@
 # Web view on the tailnet and in a phone's browser
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `a2df7fadc` `9b6025960` `1554ecf8a` `42982fb79` `a83fddf64` `0982c7fc0` `7661670cb` `508f5c7ef` `7d955434f` `14b8f8514` `9b0e4919e` `73c97dc74` `e401a11ff` `a33c22cc5` `148a06646` `b03f8b194` `307909fbd` `b54b0e4a3` `d7e442667` `28315a965` `e9fa509f8` `25e7a9ce5` `356106460` `391d9f4ad` `e1f7ce1bf` `c86f52993` `407cb4156`
+- Commits: `a2df7fadc` `9b6025960` `1554ecf8a` `42982fb79` `a83fddf64` `0982c7fc0` `7661670cb` `508f5c7ef` `7d955434f` `14b8f8514` `9b0e4919e` `73c97dc74` `e401a11ff` `a33c22cc5` `148a06646` `b03f8b194` `307909fbd` `b54b0e4a3` `d7e442667` `28315a965` `e9fa509f8` `25e7a9ce5` `356106460` `391d9f4ad` `e1f7ce1bf` `c86f52993` `407cb4156` `dc3430de1`
 - Upstream change: none
 
 ## What
@@ -40,6 +40,7 @@ In src/renderer/src/app/stage/CardList.tsx, keep `data-card-list-touch` from `us
 In src/renderer/src/app/stage/CardList.tsx, take upstream's heights: its 0e0cb3a00 (in v0.8.19) caps the list surface at `CARD_MAX_HEIGHT` and the opened put-aside rows at `ASIDE_ROWS_SHOWN * ROW_HEIGHT`, which replaces the fork's own cap and its room for those rows.
 In src/renderer/src/cards/prototypeSrcdoc.ts, take upstream's `CARD_TABLE_STYLE`: its fb0f08da4 (in main, after v0.8.19) scrolls a wide card table sideways on every device, which replaces the fork's touch-device rule.
 In src/renderer/src/accounts/CustomApiForm.tsx, src/renderer/src/settings/McpAddForm.tsx and src/renderer/src/cards/CardRefusedLink.tsx, keep `randomId()` and `copyText()` through any change upstream makes there; `pnpm check` names a direct `crypto.randomUUID` or `navigator.clipboard.writeText` the merge brings in.
+In tests/e2e/web-view.spec.ts's first journey, keep the restart step waiting for the tab's own reload to show the refused words before the test reloads it once for the no-link words: the tab finds the refused token itself and reloads, so a reload of the test's own there races it, through any change upstream makes to how a page comes back after a dropped connection.
 
 Upstream's page bundle fence (`scripts/page-bundle-fence.ts`, in v0.8.20) refuses a page build that holds the message contract, which the web view's bridge, `src/renderer/src/webView/webBridge.ts`, checks answers against in a browser; electron.vite.config.ts passes that bridge as `browserOnly`, so the fence still refuses any other import path to the contract. Keep that argument and the walk that honours it through any change upstream makes to the fence.
 

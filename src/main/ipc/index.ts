@@ -66,6 +66,7 @@ import type { WebViewControl } from "../webView/control";
 import { controlWindow, windowState } from "../windowControls";
 import { pushWindows } from "../windows";
 import { markDownload } from "./downloadMark";
+import { removeDroppedFile } from "./droppedFile";
 import { eventBatch } from "./eventBatch";
 import { pictureFile } from "./pictureSave";
 import { followInvokes, forwardInvoke, handleInvoke } from "./registry";
@@ -456,6 +457,41 @@ export function registerIpc(options: IpcOptions): void {
     const folder = await shell.dispatch("inf:runbooks:folder", [request]);
     const error = await systemShell.openPath(folder);
     if (error) throw new Error("The system could not open this folder. Try again.");
+    return { ok: true as const };
+  });
+
+  handleInvoke("inf:app:open-secret-drop", rendererSource, async (_event, pass) => {
+    // The folder is on the first mate's computer, so only a window there opens it.
+    if (shell.thisMac().role === "view")
+      throw new Error("Open this folder on the computer where your first mate lives.");
+    const answer = await shell.dispatch("inf:secrets:keep-file", [{ pass, show: true }]);
+    const folder = (answer as { folder?: string }).folder;
+    if (!folder)
+      throw new Error((answer as { words?: string }).words ?? "This ask is no longer waiting.");
+    const error = await systemShell.openPath(folder);
+    if (error) throw new Error("The system could not open this folder. Try again.");
+    return { ok: true as const };
+  });
+
+  handleInvoke("inf:app:save-secret-template", rendererSource, async (_event, pass) => {
+    // The host writes the template the core drew, into this computer's Downloads,
+    // so the window needs no browser download.
+    const answer = (await shell.dispatch("inf:secrets:keep-file", [{ pass, template: true }])) as {
+      template?: string;
+      words?: string;
+    };
+    if (!answer.template) throw new Error(answer.words ?? "This ask is no longer waiting.");
+    const saved = await saveBytesIntoDownloads({
+      folder: app.getPath("downloads"),
+      name: "secrets-template.env",
+      data: Buffer.from(answer.template),
+      mark: markDownload,
+    });
+    return { savedAs: saved.savedAs };
+  });
+
+  handleInvoke("inf:app:remove-dropped-file", rendererSource, async (_event, path) => {
+    await removeDroppedFile(path);
     return { ok: true as const };
   });
 

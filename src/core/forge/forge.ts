@@ -189,6 +189,8 @@ export type ForgePullComment = import("@shared/pullComments").PullCommentFact & 
   reviewId?: number;
   story?: true;
   empty?: true;
+  /** A bot's words, kept only for the bot comment screen; never part of the wake's facts. */
+  words?: string;
 };
 
 /** One of the app's own comments on a pull request, with its words: an id to rewrite or delete it by. */

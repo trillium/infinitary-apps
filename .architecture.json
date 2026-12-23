@@ -57,6 +57,12 @@
       "group": "Desktop app"
     },
     {
+      "name": "listen",
+      "path": "src/listen",
+      "about": "Infinitary Listen: a second, smaller window onto the first mate that draws a card's figures and speaks the rest",
+      "group": "Desktop app"
+    },
+    {
       "name": "tailscale helper",
       "path": "tailscale-helper",
       "about": "Small Go tsnet program that joins Tailscale as this computer's own device and forwards raw streams",
@@ -412,6 +418,36 @@
       "from": "core",
       "to": "share service",
       "why": "sends a card the person shares as a link, sealed, reads its votes and notes as the owner, and ends its link"
+    },
+    {
+      "from": "listen",
+      "to": "core",
+      "why": "reads the first mate's cards over the local door and presses their buttons"
+    },
+    {
+      "from": "listen",
+      "to": "main",
+      "why": "reaches the local door through the window's own link"
+    },
+    {
+      "from": "listen",
+      "to": "renderer",
+      "why": "draws figures with the design tokens and frame styles"
+    },
+    {
+      "from": "listen",
+      "to": "shared",
+      "why": "reads card shapes, tradeoff charts and words"
+    },
+    {
+      "from": "listen",
+      "to": "Claude client",
+      "why": "condenses a card into a few spoken points"
+    },
+    {
+      "from": "listen",
+      "to": "the system",
+      "why": "speaks through the system voice"
     }
   ]
 }

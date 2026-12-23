@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "web-view-journey-restart-race",
+      "reason": "The web view journey's restart step waits for the page's own reload instead of reloading it, which raced the page; it changes only a test and its docs."
+    }
+  ]
+}

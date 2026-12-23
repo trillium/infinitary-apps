@@ -1140,6 +1140,27 @@ export function createApi(
       action: (input) => invoke("inf:secrets:action", input),
       rehearse: (input) => invoke("inf:secrets:rehearse", input),
       keep: (input) => invoke("inf:secrets:keep", input),
+      keepFile: (input) => invoke("inf:secrets:keep-file", input),
+      openDrop: (pass) =>
+        readableRequest("inf:app:open-secret-drop", () => invoke("inf:app:open-secret-drop", pass)),
+      saveTemplate: (pass) =>
+        readableRequest("inf:app:save-secret-template", () =>
+          invoke("inf:app:save-secret-template", pass),
+        ),
+      removeCopy: (file) =>
+        readableRequest("inf:app:remove-dropped-file", () => {
+          // Only a file the person handed to this window has a path to remove.
+          const path = files.pathForFile(file);
+          if (!path) throw new Error("This file could not be removed. Delete it yourself.");
+          return invoke("inf:app:remove-dropped-file", path);
+        }),
+      pathOf: (file) => {
+        try {
+          return files.pathForFile(file);
+        } catch {
+          return "";
+        }
+      },
       bring: (input) => invoke("inf:secrets:bring", input),
       exportHistory: () => invoke("inf:secrets:export"),
       onChange: (listener) => subscribe("inf:secrets:changed", listener),

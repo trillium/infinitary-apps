@@ -168,7 +168,7 @@ function need(flags: Map<string, string | true>, name: string): string {
 
 class Repo {
   private readonly ancestorCache = new Map<string, Set<string>>();
-  private added: Map<string, string> | null = null;
+  private readonly addedCache = new Map<string, Map<string, string>>();
   private tagCache: { version: string; commit: string }[] | null = null;
 
   readonly root: string;
@@ -261,9 +261,13 @@ class Repo {
    * it adds itself; a note a merge only passes along keeps its older adding
    * commit, which the topological order lists after the merge.
    */
-  addedBy = (path: string): string | null => {
-    if (!this.added) {
-      this.added = new Map();
+  addedBy = (path: string): string | null => this.addedIn("HEAD")(path);
+
+  /** `addedBy` read in the history of `tip` instead of the checkout's own. */
+  addedIn(tip: string): (path: string) => string | null {
+    let added = this.addedCache.get(tip);
+    if (!added) {
+      added = new Map<string, string>();
       let commit = "";
       const out = this.git(
         "log",
@@ -273,18 +277,20 @@ class Repo {
         "--no-renames",
         "--name-only",
         "--format=%x00%H",
-        "HEAD",
+        tip,
         "--",
         `${NOTES_DIR}/`,
       );
       // Children before parents, so the oldest commit that added a path is written last.
       for (const line of out.split("\n")) {
         if (line.startsWith("\0")) commit = line.slice(1);
-        else if (line) this.added.set(line, commit);
+        else if (line) added.set(line, commit);
       }
+      this.addedCache.set(tip, added);
     }
-    return this.added.get(path) ?? null;
-  };
+    const found = added;
+    return (path) => found.get(path) ?? null;
+  }
 
   date(commit: string): string {
     return this.git("log", "-1", "--format=%cs", commit);
@@ -474,7 +480,15 @@ function derive(
   loaded: Loaded,
   release: { version: string; sourceCommit: string; promotedFrom: string | null },
 ): ReleaseManifest {
-  const commits = entryCommits(loaded.files, repo.addedBy);
+  // A release the checkout's own history does not hold, as an upstream release
+  // this fork takes in as one squashed commit is not, reads which commit added
+  // each note from its own history: the squash that added the note here is
+  // none of its ancestors, so it would get none of its own notes and the
+  // fork's next release all of them.
+  const added = repo.ancestors("HEAD").has(release.sourceCommit)
+    ? repo.addedBy
+    : repo.addedIn(release.sourceCommit);
+  const commits = entryCommits(loaded.files, added);
   const entryIds = membership(commits, repo.ancestors(release.sourceCommit));
   // A fresh history's first commit takes the archived tree whole, so a
   // release on it carries everything the archived releases did, though the

@@ -4,7 +4,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { dirname, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { commitMessage } from "../scripts/batch-regenerate.ts";
-import { stableReleases } from "../scripts/docs-site-whats-new.ts";
+import { ledgerEntries, releaseChanges, stableReleases } from "../scripts/docs-site-whats-new.ts";
 import { stableChanges } from "../scripts/release-card.ts";
 import { run } from "../scripts/release-notes";
 import { webpBytes } from "./helpers/images";
@@ -918,6 +918,47 @@ describe("the offline catalog", () => {
     const side = catalog.releases.find((release) => release.version === "1.0.1-alpha.2");
     expect(side?.entryIds).toEqual(["first-feature"]);
     expect(base).toBeTruthy();
+  });
+});
+
+describe("an upstream release a fork took in as one squashed commit", () => {
+  // The fork's own What's new listed upstream 0.8.18 to 0.8.20 as changing
+  // nothing and credited their notes to the fork's next release, because the
+  // fork lands each upstream release as one squashed commit.
+  it("lists its own changes on What's new, and the fork's release only what the fork added", () => {
+    const f = new Fixture();
+    f.commit("feat: first", {
+      "src.txt": "0",
+      "release-notes/changes/first.json": note("first-feature"),
+    });
+    f.tag("1.0.0");
+    f.git("checkout", "-q", "-b", "upstream");
+    f.commit("feat: upstream's change", {
+      "release-notes/changes/upstream.json": note("upstream-change"),
+    });
+    f.tag("1.1.0");
+    f.git("checkout", "-q", "main");
+    f.commit("feat: the fork's change", { "release-notes/changes/fork.json": note("fork-change") });
+    // The squash: upstream's files arrive in one commit whose only parent is the fork's.
+    f.git("checkout", "upstream", "--", "release-notes/changes/upstream.json");
+    f.commit("chore(merge): take in upstream's 1.1.0 release", {});
+    f.git("branch", "-q", "-D", "upstream");
+    f.tag("1.1.0+20261221.2350");
+
+    const releases = stableReleases(f.dir);
+    const entries = ledgerEntries(f.dir);
+    const listed = (version: string) => {
+      const stable = releases.find((item) => item.release.version === version);
+      if (!stable) throw new Error(`What's new has no ${version}`);
+      return releaseChanges(stable.release, stable.before, entries).map((entry) => entry.id);
+    };
+    expect(releases.map((item) => item.release.version)).toEqual([
+      "1.1.0+20261221.2350",
+      "1.1.0",
+      "1.0.0",
+    ]);
+    expect(listed("1.1.0")).toEqual(["upstream-change"]);
+    expect(listed("1.1.0+20261221.2350")).toEqual(["fork-change"]);
   });
 });
 

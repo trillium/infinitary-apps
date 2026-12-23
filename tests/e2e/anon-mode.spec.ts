@@ -3,13 +3,14 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { launchSignedInClaude } from "./claudeAccount";
 import { cardBody } from "./frames";
 import { leaveSettings } from "./handoverCards";
 import { resizeWindow } from "./layout";
-import { claudeFolderIdentity, writeMockClaudeClient } from "./mockClaudeClient";
+import { claudeFolderIdentitiesHome, writeMockClaudeClient } from "./mockClaudeClient";
 import { promptInput } from "./prompt";
 import { seedQuotaFixture } from "./quotaFixtures";
 import { activityFrame, dockRegion, expandDock, nowFrame, openGroup } from "./rails";
@@ -31,13 +32,30 @@ const HOUR = 3600_000;
 const CLAUDE_ONE = "acct_cl1";
 const CLAUDE_TWO = "acct_cl2";
 const CODEX = "acct_cx1";
+const ONE = "sharedclaude1@example.com";
+const TWO = "sharedclaude2@example.com";
+const CODEX_LOGIN = "kfarrow";
+const CODEX_ADDRESS = "kfarrow@example.org";
 /** Every seeded handle and address, in any letter case. */
 const SEEDED = /sharedclaude|kfarrow|@example\./i;
+/** What anon mode draws an account as: its place, as panels name a Claude sign-in. */
+const place = (n: number) => m.accountsPanelPlace({ number: String(n) });
+/** The part of an address before its "@", which a message may name an account by. */
+const handle = (address: string) => address.slice(0, address.indexOf("@"));
+
+// The seeded words, each composed with the names it carries so the journey
+// expects them with the names as written or as their stand-ins.
 const CARD = "anon-card";
-const TITLE = "sharedclaude2 is near its weekly limit";
-const MASKED_TITLE = "Account 2 is near its weekly limit";
-const TASK_TITLE = "Move crew work off sharedclaude2";
-const TOGGLE = ["anon.toggle", "Turn anon mode on or off"] as const;
+const title = (two: string) => `${two} is near its weekly limit`;
+const left = (two: string, one: string) => `${two} has 12% of its week left. ${one} has 64%.`;
+const codexLine = (login: string, address: string) =>
+  `${login} on Codex can take the rest; ask ${address} before it does.`;
+const handover = (one: string) => `${one} takes over now.`;
+const ranLow = (two: string) => `${two} ran low`;
+const taskTitle = (two: string) => `Move crew work off ${two}`;
+const TITLE = title(handle(TWO));
+const MASKED_TITLE = title(place(2));
+const TOGGLE = ["anon.toggle", m.commandAnonToggle()] as const;
 
 function seedHome(): { userDataDir: string; quotaDir: string } {
   const userDataDir = scratchDir("infinitary-anon-mode-");
@@ -58,7 +76,7 @@ function seedHome(): { userDataDir: string; quotaDir: string } {
       id: CLAUDE_ONE,
       providerId: "anthropic-claude",
       kind: "subscription_oauth",
-      label: "sharedclaude1@example.com",
+      label: ONE,
       enabled: true,
       createdAt: day(0),
     },
@@ -66,7 +84,7 @@ function seedHome(): { userDataDir: string; quotaDir: string } {
       id: CLAUDE_TWO,
       providerId: "anthropic-claude",
       kind: "subscription_oauth",
-      label: "sharedclaude2@example.com",
+      label: TWO,
       enabled: true,
       createdAt: day(1),
     },
@@ -74,7 +92,7 @@ function seedHome(): { userDataDir: string; quotaDir: string } {
       id: CODEX,
       providerId: "openai-codex",
       kind: "subscription_oauth",
-      label: "kfarrow",
+      label: CODEX_LOGIN,
       enabled: true,
       createdAt: day(2),
     },
@@ -96,9 +114,9 @@ function seedHome(): { userDataDir: string; quotaDir: string } {
         provider: "claude",
         label: "Claude",
         accountId: CLAUDE_ONE,
-        accountLabel: "sharedclaude1@example.com",
+        accountLabel: ONE,
         plan: "Max",
-        account: "sharedclaude1@example.com",
+        account: ONE,
         status: "ok",
         stale: false,
         windows: [week("seven_day", 64)],
@@ -107,9 +125,9 @@ function seedHome(): { userDataDir: string; quotaDir: string } {
         provider: "claude",
         label: "Claude",
         accountId: CLAUDE_TWO,
-        accountLabel: "sharedclaude2@example.com",
+        accountLabel: TWO,
         plan: "Max",
-        account: "sharedclaude2@example.com",
+        account: TWO,
         status: "ok",
         stale: false,
         windows: [week("seven_day", 12)],
@@ -118,9 +136,9 @@ function seedHome(): { userDataDir: string; quotaDir: string } {
         provider: "codex",
         label: "Codex",
         accountId: CODEX,
-        accountLabel: "kfarrow",
+        accountLabel: CODEX_LOGIN,
         plan: "Plus",
-        account: "kfarrow@example.org",
+        account: CODEX_ADDRESS,
         status: "ok",
         stale: false,
         windows: [week("weekly", 80)],
@@ -131,10 +149,10 @@ function seedHome(): { userDataDir: string; quotaDir: string } {
   try {
     seedTask(new TaskService({ db, strict: true }), {
       id: "move-crew",
-      title: TASK_TITLE,
+      title: taskTitle(handle(TWO)),
       status: "idle",
       startPolicy: "on-request",
-      outcome: "sharedclaude2@example.com ran low, so crew work moved to sharedclaude1.",
+      outcome: `${ranLow(TWO)}, so crew work moved to ${handle(ONE)}.`,
     });
     const cards = new CardStore(db);
     cards.upsert({
@@ -144,13 +162,13 @@ function seedHome(): { userDataDir: string; quotaDir: string } {
       priority: 30,
       title: TITLE,
       body:
-        '<p id="left">sharedclaude2@example.com has 12% of its week left. sharedclaude1@example.com has 64%.</p>' +
-        '<p id="codex">kfarrow on Codex can take the rest; ask kfarrow@example.org before it does.</p>',
+        `<p id="left">${left(TWO, ONE)}</p>` +
+        `<p id="codex">${codexLine(CODEX_LOGIN, CODEX_ADDRESS)}</p>`,
       status: "ready",
       createdAt: Date.now(),
       actions: [{ id: "ok", label: "Got it", variant: "primary", default: true }],
     });
-    cards.appendMessage({ cardId: CARD, who: "firstmate", text: "sharedclaude1 takes over now." });
+    cards.appendMessage({ cardId: CARD, who: "firstmate", text: handover(handle(ONE)) });
   } finally {
     db.close();
   }
@@ -172,7 +190,7 @@ function drawn(region: Locator): Promise<string> {
 async function openIntelligence(page: Page): Promise<Locator> {
   if ((await page.locator("[data-settings-column]").count()) === 0)
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("tab", { name: "Intelligence" }).click();
+  await page.getByRole("tab", { name: m.panelSettingsIntelligence(), exact: true }).click();
   const list = page.locator("[data-subscriptions-list]").first();
   await expect(list.locator("[data-account-row]").first()).toBeVisible({ timeout: 20_000 });
   return list;
@@ -198,16 +216,10 @@ test("anon mode draws seeded account names and addresses as stand-ins everywhere
       INFINITARY_QUOTA_FIXTURE_DIR: quotaDir,
       INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-anon-claude-")),
     },
-    prepareHome: (home) => {
-      claudeFolderIdentity(home, CLAUDE_ONE, {
-        email: "sharedclaude1@example.com",
-        accountUuid: "account-one",
-      });
-      claudeFolderIdentity(home, CLAUDE_TWO, {
-        email: "sharedclaude2@example.com",
-        accountUuid: "account-two",
-      });
-    },
+    prepareHome: claudeFolderIdentitiesHome({
+      [CLAUDE_ONE]: { email: ONE, accountUuid: "account-one" },
+      [CLAUDE_TWO]: { email: TWO, accountUuid: "account-two" },
+    }),
   });
   const { app, page } = launched;
   try {
@@ -220,8 +232,8 @@ test("anon mode draws seeded account names and addresses as stand-ins everywhere
 
     await test.step("Settings names each account Account N and hides every handle and address", async () => {
       const list = await openIntelligence(page);
-      await expect.poll(() => drawn(list)).toContain("Account 1");
-      await expect.poll(() => drawn(list)).toContain("Account 2");
+      await expect.poll(() => drawn(list)).toContain(place(1));
+      await expect.poll(() => drawn(list)).toContain(place(2));
       await expect.poll(() => drawn(list)).not.toMatch(SEEDED);
       await leaveSettings(page);
     });
@@ -229,32 +241,28 @@ test("anon mode draws seeded account names and addresses as stand-ins everywhere
     await test.step("a card's title, body and thread draw the stand-ins", async () => {
       await showCard(page, MASKED_TITLE);
       const body = cardBody(page, MASKED_TITLE);
-      await expect(body.locator("#left")).toHaveText(
-        "Account 2 has 12% of its week left. Account 1 has 64%.",
-      );
-      await expect(body.locator("#codex")).toHaveText(
-        "Account 3 on Codex can take the rest; ask Account 3 before it does.",
-      );
-      await expect(cardThread(page, CARD)).toContainText("Account 1 takes over now.");
+      await expect(body.locator("#left")).toHaveText(left(place(2), place(1)));
+      await expect(body.locator("#codex")).toHaveText(codexLine(place(3), place(3)));
+      await expect(cardThread(page, CARD)).toContainText(handover(place(1)));
       await expect.poll(() => drawn(shownEntry(page))).not.toMatch(SEEDED);
     });
 
     await test.step("the Activity and Tasks docks draw the stand-ins, in the window and in their pages", async () => {
       // With its thread open the card needs the docks' room and folds them.
-      await shownEntry(page).getByRole("button", { name: "Collapse thread" }).click();
+      await shownEntry(page).getByRole("button", { name: m.cardThreadCollapse() }).click();
       await expandDock(page, "activity");
       await expandDock(page, "now");
       await openGroup(page, "backlog");
-      await expect(activity()).toContainText("Account 2 ran low");
+      await expect(activity()).toContainText(ranLow(place(2)));
       await expect.poll(() => drawn(activity())).not.toMatch(SEEDED);
       await expect.poll(() => drawn(dockRegion(page, "activity"))).not.toMatch(SEEDED);
-      await expect(tasks()).toContainText("Move crew work off Account 2");
+      await expect(tasks()).toContainText(taskTitle(place(2)));
       await expect.poll(() => drawn(tasks())).not.toMatch(SEEDED);
       await expect.poll(() => drawn(dockRegion(page, "now"))).not.toMatch(SEEDED);
     });
 
     await test.step("the message box keeps an address as typed", async () => {
-      const typed = "Ask sharedclaude1@example.com about kfarrow";
+      const typed = `Ask ${ONE} about ${CODEX_LOGIN}`;
       await promptInput(page).fill(typed);
       await expect(promptInput(page)).toHaveValue(typed);
       await promptInput(page).fill("");
@@ -263,15 +271,13 @@ test("anon mode draws seeded account names and addresses as stand-ins everywhere
     await test.step("command search turns anon mode off, and every view draws the names as written", async () => {
       await runCommand(app, page);
       await showCard(page, TITLE);
-      await expect(cardBody(page, TITLE).locator("#left")).toHaveText(
-        "sharedclaude2@example.com has 12% of its week left. sharedclaude1@example.com has 64%.",
-      );
+      await expect(cardBody(page, TITLE).locator("#left")).toHaveText(left(TWO, ONE));
       await expect(shownEntry(page)).toContainText(TITLE);
-      await expect(activity()).toContainText("sharedclaude2@example.com ran low");
-      await expect(tasks()).toContainText(TASK_TITLE);
+      await expect(activity()).toContainText(ranLow(TWO));
+      await expect(tasks()).toContainText(taskTitle(handle(TWO)));
       const list = await openIntelligence(page);
       await expect.poll(() => drawn(list)).toMatch(SEEDED);
-      await page.getByRole("tab", { name: "Appearance" }).click();
+      await page.getByRole("tab", { name: m.panelSettingsAppearance(), exact: true }).click();
       await expect(settingRow(page, "anon-mode").getByRole("switch")).not.toBeChecked();
     });
 
@@ -283,7 +289,7 @@ test("anon mode draws seeded account names and addresses as stand-ins everywhere
       await leaveSettings(page);
       await showCard(page, MASKED_TITLE);
       await expect(cardBody(page, MASKED_TITLE).locator("#left")).toHaveText(
-        "Account 2 has 12% of its week left. Account 1 has 64%.",
+        left(place(2), place(1)),
       );
       await expect.poll(() => drawn(activity())).not.toMatch(SEEDED);
       await expect.poll(() => drawn(tasks())).not.toMatch(SEEDED);

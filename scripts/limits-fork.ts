@@ -161,6 +161,13 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
       "past 4096 ray and blocker pairs the router finds the first blocker with a sweep instead of a pairwise scan; the answer is the same, only faster",
     ),
   },
+  // Anon mode's messages between a card's or a panel's page and the window (docs/anon-mode.md, "Cards and panels").
+  "src/shared/plugins/frameAnonScript.ts": {
+    FRAME_ANON_TEXTS_MAX: physical("a page showing more texts sends them in several messages, and every one is answered"),
+    FRAME_ANON_CHARS_MAX: physical(
+      "a page's texts go in several messages; one text longer than this is never sent and shows as written, so its author splits it into shorter elements",
+    ),
+  },
   "src/shared/plugins/canvas.ts": {
     CANVAS_WIDTH_MIN: record("none needed: the host stamps its card's own Mac width; a stamp outside the range is refused and the card opens as it was"),
     CANVAS_WIDTH_MAX: record("none needed: the host stamps its card's own Mac width, which no card draws wider than a full card"),
@@ -170,6 +177,10 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
 });
 
 export const forkBaseline: Record<string, Record<string, string>> = {
+  // Three letters is anon mode's own line between a short name and the words it would also hide, such as "MB" or "Al"; no fact sets it.
+  "src/shared/anonMask.ts": {
+    ANON_WORD_MIN: "a name of one or two letters shows as written outside an address, which anon mode still hides whole; none yet for the name itself",
+  },
   "src/shared/glimmervoidLayout/vendor/whiteboard-nudge-core.ts": {
     MAX_GAP_REACH: "a shared lane is nudged only within 160 pixels of its line; the wire stays where the router put it",
   },

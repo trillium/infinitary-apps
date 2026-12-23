@@ -297746,6 +297746,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     alias: string().min(1).max(32),
     request: mediatedFetchRequestSchema
   });
+  const ANON_WORD_MIN = 3;
   const FRAME_ANON_TEXTS_MAX = 2e3;
   const FRAME_ANON_CHARS_MAX = 4 * 1024 * 1024;
   const FRAME_ANON_SCRIPT = `
@@ -297798,7 +297799,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     // The bridge's own write coming back: what it replaced stays the original.
     if (was && node.data === was.shown) return;
     if (was) anon.texts.delete(node);
-    if (node.data.length < 3 || node.data.length > ${FRAME_ANON_CHARS_MAX}) return;
+    if (node.data.length < ${ANON_WORD_MIN} || node.data.length > ${FRAME_ANON_CHARS_MAX}) return;
     anon.queue.push({ node: node, text: node.data });
     anonWait(node);
     anonSchedule();
@@ -297809,7 +297810,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     var was = held && held[name];
     if (value === null || (was && value === was.shown)) return;
     if (was) delete held[name];
-    if (value.length < 3 || value.length > ${FRAME_ANON_CHARS_MAX}) return;
+    if (value.length < ${ANON_WORD_MIN} || value.length > ${FRAME_ANON_CHARS_MAX}) return;
     anon.queue.push({ element: element, name: name, text: value });
     anonSchedule();
   }
@@ -298275,7 +298276,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       texts: array(string().max(FRAME_ANON_CHARS_MAX)).max(FRAME_ANON_TEXTS_MAX).refine((texts) => texts.reduce((sum, text) => sum + text.length, 0) <= FRAME_ANON_CHARS_MAX)
     }),
     /** The host's `anon-mark` of that number is written in the page. */
-    object({ fm: fmMarker, type: literal("anon-marked"), document: string(), seq: correlationId }),
+    object({
+      fm: fmMarker,
+      type: literal("anon-marked"),
+      document: string(),
+      seq: correlationId
+    }),
     object({
       fm: fmMarker,
       type: literal("ready"),

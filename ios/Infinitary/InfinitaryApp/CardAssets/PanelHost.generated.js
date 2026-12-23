@@ -10583,38 +10583,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Add a custom API`;
   }
   function accountsCustomApiAddTitleOn(input2) {
-    const on = input2.on;
+    const on2 = input2.on;
     switch (currentLanguage()) {
       case "ar":
-        return `إضافة API مخصصة ${on}`;
+        return `إضافة API مخصصة ${on2}`;
       case "de":
-        return `Eigene API ${on} hinzufügen`;
+        return `Eigene API ${on2} hinzufügen`;
       case "es":
-        return `Agregar una API personalizada ${on}`;
+        return `Agregar una API personalizada ${on2}`;
       case "fr":
-        return `Ajouter une API personnalisée ${on}`;
+        return `Ajouter une API personnalisée ${on2}`;
       case "ja":
-        return `カスタム API を${on}追加`;
+        return `カスタム API を${on2}追加`;
       case "ko":
-        return `${on} 사용자 지정 API 추가`;
+        return `${on2} 사용자 지정 API 추가`;
       case "pl":
-        return `Dodaj własne API ${on}`;
+        return `Dodaj własne API ${on2}`;
       case "pt-BR":
-        return `Adicionar uma API personalizada ${on}`;
+        return `Adicionar uma API personalizada ${on2}`;
       case "ru":
-        return `Добавить свой API ${on}`;
+        return `Добавить свой API ${on2}`;
       case "vi":
-        return `Thêm một API tùy chỉnh ${on}`;
+        return `Thêm một API tùy chỉnh ${on2}`;
       case "zh-Hans":
-        return `${on}添加自定义 API`;
+        return `${on2}添加自定义 API`;
       case "zh-Hant":
-        return `${on}加入自訂 API`;
+        return `${on2}加入自訂 API`;
       case "en-XA":
-        return `[Åðð á çûšţöɱ ÅÞÎ ${on} ~~~~~~]`;
+        return `[Åðð á çûšţöɱ ÅÞÎ ${on2} ~~~~~~]`;
       case "ar-XB":
-        return `‮Add a custom API ‬${on}`;
+        return `‮Add a custom API ‬${on2}`;
     }
-    return `Add a custom API ${on}`;
+    return `Add a custom API ${on2}`;
   }
   function accountsCustomApiAddressLabel() {
     switch (currentLanguage()) {
@@ -20154,38 +20154,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `Use ${model}`;
   }
   function accountsCustomApiUseOn(input2) {
-    const on = input2.on;
+    const on2 = input2.on;
     switch (currentLanguage()) {
       case "ar":
-        return `استخدام ${on}`;
+        return `استخدام ${on2}`;
       case "de":
-        return `Verwenden ${on}`;
+        return `Verwenden ${on2}`;
       case "es":
-        return `Usar ${on}`;
+        return `Usar ${on2}`;
       case "fr":
-        return `Utiliser ${on}`;
+        return `Utiliser ${on2}`;
       case "ja":
-        return `これを${on}使う`;
+        return `これを${on2}使う`;
       case "ko":
-        return `${on} 사용`;
+        return `${on2} 사용`;
       case "pl":
-        return `Użyj ${on}`;
+        return `Użyj ${on2}`;
       case "pt-BR":
-        return `Usar ${on}`;
+        return `Usar ${on2}`;
       case "ru":
-        return `Использовать ${on}`;
+        return `Использовать ${on2}`;
       case "vi":
-        return `Dùng ${on}`;
+        return `Dùng ${on2}`;
       case "zh-Hans":
-        return `${on}使用`;
+        return `${on2}使用`;
       case "zh-Hant":
-        return `${on}使用`;
+        return `${on2}使用`;
       case "en-XA":
-        return `[Ûšé ${on} ~~]`;
+        return `[Ûšé ${on2} ~~]`;
       case "ar-XB":
-        return `‮Use ‬${on}`;
+        return `‮Use ‬${on2}`;
     }
-    return `Use ${on}`;
+    return `Use ${on2}`;
   }
   function accountsCustomApiUseProfileSizes() {
     switch (currentLanguage()) {
@@ -20256,38 +20256,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function accountsCustomApiUseTitle(input2) {
     const name = input2.name;
-    const on = input2.on;
+    const on2 = input2.on;
     switch (currentLanguage()) {
       case "ar":
-        return `استخدام ${name} ${on}`;
+        return `استخدام ${name} ${on2}`;
       case "de":
-        return `${name} ${on} verwenden`;
+        return `${name} ${on2} verwenden`;
       case "es":
-        return `Usar ${name} ${on}`;
+        return `Usar ${name} ${on2}`;
       case "fr":
-        return `Utiliser ${name} ${on}`;
+        return `Utiliser ${name} ${on2}`;
       case "ja":
-        return `${name} を${on}使う`;
+        return `${name} を${on2}使う`;
       case "ko":
-        return `${on} ${name} 사용`;
+        return `${on2} ${name} 사용`;
       case "pl":
-        return `Użyj połączenia ${name} ${on}`;
+        return `Użyj połączenia ${name} ${on2}`;
       case "pt-BR":
-        return `Usar ${name} ${on}`;
+        return `Usar ${name} ${on2}`;
       case "ru":
-        return `Использовать ${name} ${on}`;
+        return `Использовать ${name} ${on2}`;
       case "vi":
-        return `Dùng ${name} ${on}`;
+        return `Dùng ${name} ${on2}`;
       case "zh-Hans":
-        return `${on}使用 ${name}`;
+        return `${on2}使用 ${name}`;
       case "zh-Hant":
-        return `${on}使用 ${name}`;
+        return `${on2}使用 ${name}`;
       case "en-XA":
-        return `[Ûšé ${name} ${on} ~~]`;
+        return `[Ûšé ${name} ${on2} ~~]`;
       case "ar-XB":
-        return `‮Use ‬${name}‮ ‬${on}`;
+        return `‮Use ‬${name}‮ ‬${on2}`;
     }
-    return `Use ${name} ${on}`;
+    return `Use ${name} ${on2}`;
   }
   function accountsOpenCodeFreeLimit(input2) {
     const model = input2.model;
@@ -202414,124 +202414,124 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function settingsPhoneRunbooksOff(input2) {
     const count = formatNumber(input2.count);
-    const on = input2.on;
+    const on2 = input2.on;
     switch (currentLanguage()) {
       case "ar":
         switch (pluralCategory(input2.count)) {
           case "zero":
-            return `${on} · معطّلة: ${count}`;
+            return `${on2} · معطّلة: ${count}`;
           case "one":
-            return `${on} · معطّلة: ${count}`;
+            return `${on2} · معطّلة: ${count}`;
           case "two":
-            return `${on} · معطّلة: ${count}`;
+            return `${on2} · معطّلة: ${count}`;
           case "few":
-            return `${on} · معطّلة: ${count}`;
+            return `${on2} · معطّلة: ${count}`;
           case "many":
-            return `${on} · معطّلة: ${count}`;
+            return `${on2} · معطّلة: ${count}`;
           default:
-            return `${on} · معطّلة: ${count}`;
+            return `${on2} · معطّلة: ${count}`;
         }
       case "de":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${on} · ${count} aus`;
+            return `${on2} · ${count} aus`;
           default:
-            return `${on} · ${count} aus`;
+            return `${on2} · ${count} aus`;
         }
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${on} · desactivados: ${count}`;
+            return `${on2} · desactivados: ${count}`;
           case "many":
-            return `${on} · desactivados: ${count}`;
+            return `${on2} · desactivados: ${count}`;
           default:
-            return `${on} · desactivados: ${count}`;
+            return `${on2} · desactivados: ${count}`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${on} · ${count} désactivée`;
+            return `${on2} · ${count} désactivée`;
           case "many":
-            return `${on} · ${count} désactivées`;
+            return `${on2} · ${count} désactivées`;
           default:
-            return `${on} · ${count} désactivées`;
+            return `${on2} · ${count} désactivées`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
           default:
-            return `${on} · ${count}件がオフ`;
+            return `${on2} · ${count}件がオフ`;
         }
       case "ko":
         switch (pluralCategory(input2.count)) {
           default:
-            return `${on} · ${count}개 꺼짐`;
+            return `${on2} · ${count}개 꺼짐`;
         }
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${on} · ${count} wyłączona`;
+            return `${on2} · ${count} wyłączona`;
           case "few":
-            return `${on} · ${count} wyłączone`;
+            return `${on2} · ${count} wyłączone`;
           case "many":
-            return `${on} · ${count} wyłączonych`;
+            return `${on2} · ${count} wyłączonych`;
           default:
-            return `${on} · ${count} wyłączonej`;
+            return `${on2} · ${count} wyłączonej`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${on} · ${count} desativado`;
+            return `${on2} · ${count} desativado`;
           case "many":
-            return `${on} · ${count} desativados`;
+            return `${on2} · ${count} desativados`;
           default:
-            return `${on} · ${count} desativados`;
+            return `${on2} · ${count} desativados`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${on} · выключено: ${count}`;
+            return `${on2} · выключено: ${count}`;
           case "few":
-            return `${on} · выключено: ${count}`;
+            return `${on2} · выключено: ${count}`;
           case "many":
-            return `${on} · выключено: ${count}`;
+            return `${on2} · выключено: ${count}`;
           default:
-            return `${on} · выключено: ${count}`;
+            return `${on2} · выключено: ${count}`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
           default:
-            return `${on} · ${count} đang tắt`;
+            return `${on2} · ${count} đang tắt`;
         }
       case "zh-Hans":
         switch (pluralCategory(input2.count)) {
           default:
-            return `${on} · ${count} 个关闭`;
+            return `${on2} · ${count} 个关闭`;
         }
       case "zh-Hant":
         switch (pluralCategory(input2.count)) {
           default:
-            return `${on} · ${count} 個關閉`;
+            return `${on2} · ${count} 個關閉`;
         }
       case "en-XA":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `[${on} · ${count} öƒƒ ~~~]`;
+            return `[${on2} · ${count} öƒƒ ~~~]`;
           default:
-            return `[${on} · ${count} öƒƒ ~~~]`;
+            return `[${on2} · ${count} öƒƒ ~~~]`;
         }
       case "ar-XB":
         switch (pluralCategory(input2.count, "en")) {
           case "one":
-            return `${on}‮ · ‬${count}‮ off‬`;
+            return `${on2}‮ · ‬${count}‮ off‬`;
           default:
-            return `${on}‮ · ‬${count}‮ off‬`;
+            return `${on2}‮ · ‬${count}‮ off‬`;
         }
     }
     switch (pluralCategory(input2.count)) {
       case "one":
-        return `${on} · ${count} off`;
+        return `${on2} · ${count} off`;
       default:
-        return `${on} · ${count} off`;
+        return `${on2} · ${count} off`;
     }
   }
   function settingsPhoneRunbooksOn(input2) {
@@ -266034,109 +266034,109 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function taskWaitChainUntil(input2) {
     const end = input2.end;
-    const on = input2.on;
+    const on2 = input2.on;
     const time2 = input2.time;
     switch (currentLanguage()) {
       case "ar":
-        return `بانتظار ${on} · ${end} ينتظر حتى ${time2}`;
+        return `بانتظار ${on2} · ${end} ينتظر حتى ${time2}`;
       case "de":
-        return `Wartet auf ${on} · ${end} wartet bis ${time2}`;
+        return `Wartet auf ${on2} · ${end} wartet bis ${time2}`;
       case "es":
-        return `Esperando a ${on} · ${end} espera hasta ${time2}`;
+        return `Esperando a ${on2} · ${end} espera hasta ${time2}`;
       case "fr":
-        return `Attend ${on} · ${end} attend jusqu’à ${time2}`;
+        return `Attend ${on2} · ${end} attend jusqu’à ${time2}`;
       case "ja":
-        return `${on} 待ち · ${end} は ${time2} まで待機`;
+        return `${on2} 待ち · ${end} は ${time2} まで待機`;
       case "ko":
-        return `${on} 기다리는 중 · ${end}은(는) ${time2}까지 대기`;
+        return `${on2} 기다리는 중 · ${end}은(는) ${time2}까지 대기`;
       case "pl":
-        return `Czeka na ${on} · ${end} czeka do ${time2}`;
+        return `Czeka na ${on2} · ${end} czeka do ${time2}`;
       case "pt-BR":
-        return `Aguardando ${on} · ${end} aguarda até ${time2}`;
+        return `Aguardando ${on2} · ${end} aguarda até ${time2}`;
       case "ru":
-        return `Ждёт ${on} · ${end} ждёт до ${time2}`;
+        return `Ждёт ${on2} · ${end} ждёт до ${time2}`;
       case "vi":
-        return `Đang chờ ${on} · ${end} chờ đến ${time2}`;
+        return `Đang chờ ${on2} · ${end} chờ đến ${time2}`;
       case "zh-Hans":
-        return `正在等待 ${on} · ${end} 等到 ${time2}`;
+        return `正在等待 ${on2} · ${end} 等到 ${time2}`;
       case "zh-Hant":
-        return `正在等待 ${on} · ${end} 等到 ${time2}`;
+        return `正在等待 ${on2} · ${end} 等到 ${time2}`;
       case "en-XA":
-        return `[Ŵáîţîñĝ öñ ${on} · ${end} ŵáîţš ûñţîļ ${time2} ~~~~~~~~~]`;
+        return `[Ŵáîţîñĝ öñ ${on2} · ${end} ŵáîţš ûñţîļ ${time2} ~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Waiting on ‬${on}‮ · ‬${end}‮ waits until ‬${time2}`;
+        return `‮Waiting on ‬${on2}‮ · ‬${end}‮ waits until ‬${time2}`;
     }
-    return `Waiting on ${on} · ${end} waits until ${time2}`;
+    return `Waiting on ${on2} · ${end} waits until ${time2}`;
   }
   function taskWaitChainUpdate(input2) {
     const end = input2.end;
-    const on = input2.on;
+    const on2 = input2.on;
     switch (currentLanguage()) {
       case "ar":
-        return `بانتظار ${on} · ${end} ينتظر تحديث التطبيق`;
+        return `بانتظار ${on2} · ${end} ينتظر تحديث التطبيق`;
       case "de":
-        return `Wartet auf ${on} · ${end} wartet auf ein App-Update`;
+        return `Wartet auf ${on2} · ${end} wartet auf ein App-Update`;
       case "es":
-        return `Esperando a ${on} · ${end} espera una actualización de la app`;
+        return `Esperando a ${on2} · ${end} espera una actualización de la app`;
       case "fr":
-        return `Attend ${on} · ${end} attend une mise à jour de l’app`;
+        return `Attend ${on2} · ${end} attend une mise à jour de l’app`;
       case "ja":
-        return `${on} 待ち · ${end} はアプリのアップデート待ち`;
+        return `${on2} 待ち · ${end} はアプリのアップデート待ち`;
       case "ko":
-        return `${on} 기다리는 중 · ${end}은(는) 앱 업데이트 대기`;
+        return `${on2} 기다리는 중 · ${end}은(는) 앱 업데이트 대기`;
       case "pl":
-        return `Czeka na ${on} · ${end} czeka na aktualizację aplikacji`;
+        return `Czeka na ${on2} · ${end} czeka na aktualizację aplikacji`;
       case "pt-BR":
-        return `Aguardando ${on} · ${end} aguarda uma atualização do app`;
+        return `Aguardando ${on2} · ${end} aguarda uma atualização do app`;
       case "ru":
-        return `Ждёт ${on} · ${end} ждёт обновления приложения`;
+        return `Ждёт ${on2} · ${end} ждёт обновления приложения`;
       case "vi":
-        return `Đang chờ ${on} · ${end} chờ cập nhật ứng dụng`;
+        return `Đang chờ ${on2} · ${end} chờ cập nhật ứng dụng`;
       case "zh-Hans":
-        return `正在等待 ${on} · ${end} 在等待应用更新`;
+        return `正在等待 ${on2} · ${end} 在等待应用更新`;
       case "zh-Hant":
-        return `正在等待 ${on} · ${end} 在等待應用程式更新`;
+        return `正在等待 ${on2} · ${end} 在等待應用程式更新`;
       case "en-XA":
-        return `[Ŵáîţîñĝ öñ ${on} · ${end} ŵáîţš ƒöŕ áñ áþþ ûþðáţé ~~~~~~~~~~~~~]`;
+        return `[Ŵáîţîñĝ öñ ${on2} · ${end} ŵáîţš ƒöŕ áñ áþþ ûþðáţé ~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Waiting on ‬${on}‮ · ‬${end}‮ waits for an app update‬`;
+        return `‮Waiting on ‬${on2}‮ · ‬${end}‮ waits for an app update‬`;
     }
-    return `Waiting on ${on} · ${end} waits for an app update`;
+    return `Waiting on ${on2} · ${end} waits for an app update`;
   }
   function taskWaitChainVia(input2) {
     const end = input2.end;
-    const on = input2.on;
+    const on2 = input2.on;
     switch (currentLanguage()) {
       case "ar":
-        return `بانتظار ${on} · الذي ينتظر ${end}`;
+        return `بانتظار ${on2} · الذي ينتظر ${end}`;
       case "de":
-        return `Wartet auf ${on} · das auf ${end} wartet`;
+        return `Wartet auf ${on2} · das auf ${end} wartet`;
       case "es":
-        return `Esperando a ${on} · que espera a ${end}`;
+        return `Esperando a ${on2} · que espera a ${end}`;
       case "fr":
-        return `Attend ${on} · qui attend ${end}`;
+        return `Attend ${on2} · qui attend ${end}`;
       case "ja":
-        return `${on} 待ち · その先は ${end} 待ち`;
+        return `${on2} 待ち · その先は ${end} 待ち`;
       case "ko":
-        return `${on} 기다리는 중 · 그 작업은 ${end} 대기`;
+        return `${on2} 기다리는 중 · 그 작업은 ${end} 대기`;
       case "pl":
-        return `Czeka na ${on} · a to czeka na ${end}`;
+        return `Czeka na ${on2} · a to czeka na ${end}`;
       case "pt-BR":
-        return `Aguardando ${on} · que aguarda ${end}`;
+        return `Aguardando ${on2} · que aguarda ${end}`;
       case "ru":
-        return `Ждёт ${on} · а та ждёт ${end}`;
+        return `Ждёт ${on2} · а та ждёт ${end}`;
       case "vi":
-        return `Đang chờ ${on} · đang chờ ${end}`;
+        return `Đang chờ ${on2} · đang chờ ${end}`;
       case "zh-Hans":
-        return `正在等待 ${on} · 它在等待 ${end}`;
+        return `正在等待 ${on2} · 它在等待 ${end}`;
       case "zh-Hant":
-        return `正在等待 ${on} · 它在等待 ${end}`;
+        return `正在等待 ${on2} · 它在等待 ${end}`;
       case "en-XA":
-        return `[Ŵáîţîñĝ öñ ${on} · ŵĥîçĥ ŵáîţš öñ ${end} ~~~~~~~~~~]`;
+        return `[Ŵáîţîñĝ öñ ${on2} · ŵĥîçĥ ŵáîţš öñ ${end} ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Waiting on ‬${on}‮ · which waits on ‬${end}`;
+        return `‮Waiting on ‬${on2}‮ · which waits on ‬${end}`;
     }
-    return `Waiting on ${on} · which waits on ${end}`;
+    return `Waiting on ${on2} · which waits on ${end}`;
   }
   function taskWaitNotStarted(input2) {
     const task = input2.task;
@@ -266173,107 +266173,107 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return `${task} (not started)`;
   }
   function taskWaitOn(input2) {
-    const on = input2.on;
+    const on2 = input2.on;
     switch (currentLanguage()) {
       case "ar":
-        return `بانتظار ${on}`;
+        return `بانتظار ${on2}`;
       case "de":
-        return `Wartet auf ${on}`;
+        return `Wartet auf ${on2}`;
       case "es":
-        return `Esperando a ${on}`;
+        return `Esperando a ${on2}`;
       case "fr":
-        return `Attend ${on}`;
+        return `Attend ${on2}`;
       case "ja":
-        return `${on} 待ち`;
+        return `${on2} 待ち`;
       case "ko":
-        return `${on} 기다리는 중`;
+        return `${on2} 기다리는 중`;
       case "pl":
-        return `Czeka na ${on}`;
+        return `Czeka na ${on2}`;
       case "pt-BR":
-        return `Aguardando ${on}`;
+        return `Aguardando ${on2}`;
       case "ru":
-        return `Ждёт ${on}`;
+        return `Ждёт ${on2}`;
       case "vi":
-        return `Đang chờ ${on}`;
+        return `Đang chờ ${on2}`;
       case "zh-Hans":
-        return `正在等待 ${on}`;
+        return `正在等待 ${on2}`;
       case "zh-Hant":
-        return `正在等待 ${on}`;
+        return `正在等待 ${on2}`;
       case "en-XA":
-        return `[Ŵáîţîñĝ öñ ${on} ~~~~]`;
+        return `[Ŵáîţîñĝ öñ ${on2} ~~~~]`;
       case "ar-XB":
-        return `‮Waiting on ‬${on}`;
+        return `‮Waiting on ‬${on2}`;
     }
-    return `Waiting on ${on}`;
+    return `Waiting on ${on2}`;
   }
   function taskWaitOnUntil(input2) {
-    const on = input2.on;
+    const on2 = input2.on;
     const time2 = input2.time;
     switch (currentLanguage()) {
       case "ar":
-        return `بانتظار ${on} · الذي ينتظر حتى ${time2}`;
+        return `بانتظار ${on2} · الذي ينتظر حتى ${time2}`;
       case "de":
-        return `Wartet auf ${on} · das wartet bis ${time2}`;
+        return `Wartet auf ${on2} · das wartet bis ${time2}`;
       case "es":
-        return `Esperando a ${on} · espera hasta ${time2}`;
+        return `Esperando a ${on2} · espera hasta ${time2}`;
       case "fr":
-        return `Attend ${on} · qui attend jusqu’à ${time2}`;
+        return `Attend ${on2} · qui attend jusqu’à ${time2}`;
       case "ja":
-        return `${on} 待ち · ${time2} まで待機`;
+        return `${on2} 待ち · ${time2} まで待機`;
       case "ko":
-        return `${on} 기다리는 중 · ${time2}까지 대기`;
+        return `${on2} 기다리는 중 · ${time2}까지 대기`;
       case "pl":
-        return `Czeka na ${on} · a to czeka do ${time2}`;
+        return `Czeka na ${on2} · a to czeka do ${time2}`;
       case "pt-BR":
-        return `Aguardando ${on} · que aguarda até ${time2}`;
+        return `Aguardando ${on2} · que aguarda até ${time2}`;
       case "ru":
-        return `Ждёт ${on} · она ждёт до ${time2}`;
+        return `Ждёт ${on2} · она ждёт до ${time2}`;
       case "vi":
-        return `Đang chờ ${on} · chờ đến ${time2}`;
+        return `Đang chờ ${on2} · chờ đến ${time2}`;
       case "zh-Hans":
-        return `正在等待 ${on} · 它等到 ${time2}`;
+        return `正在等待 ${on2} · 它等到 ${time2}`;
       case "zh-Hant":
-        return `正在等待 ${on} · 它等到 ${time2}`;
+        return `正在等待 ${on2} · 它等到 ${time2}`;
       case "en-XA":
-        return `[Ŵáîţîñĝ öñ ${on} · îţ ŵáîţš ûñţîļ ${time2} ~~~~~~~~~~]`;
+        return `[Ŵáîţîñĝ öñ ${on2} · îţ ŵáîţš ûñţîļ ${time2} ~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Waiting on ‬${on}‮ · it waits until ‬${time2}`;
+        return `‮Waiting on ‬${on2}‮ · it waits until ‬${time2}`;
     }
-    return `Waiting on ${on} · it waits until ${time2}`;
+    return `Waiting on ${on2} · it waits until ${time2}`;
   }
   function taskWaitOnUpdate(input2) {
-    const on = input2.on;
+    const on2 = input2.on;
     switch (currentLanguage()) {
       case "ar":
-        return `بانتظار ${on} · الذي ينتظر تحديث التطبيق`;
+        return `بانتظار ${on2} · الذي ينتظر تحديث التطبيق`;
       case "de":
-        return `Wartet auf ${on} · das wartet auf ein App-Update`;
+        return `Wartet auf ${on2} · das wartet auf ein App-Update`;
       case "es":
-        return `Esperando a ${on} · espera una actualización de la app`;
+        return `Esperando a ${on2} · espera una actualización de la app`;
       case "fr":
-        return `Attend ${on} · qui attend une mise à jour de l’app`;
+        return `Attend ${on2} · qui attend une mise à jour de l’app`;
       case "ja":
-        return `${on} 待ち · アプリのアップデート待ち`;
+        return `${on2} 待ち · アプリのアップデート待ち`;
       case "ko":
-        return `${on} 기다리는 중 · 앱 업데이트 대기`;
+        return `${on2} 기다리는 중 · 앱 업데이트 대기`;
       case "pl":
-        return `Czeka na ${on} · a to czeka na aktualizację aplikacji`;
+        return `Czeka na ${on2} · a to czeka na aktualizację aplikacji`;
       case "pt-BR":
-        return `Aguardando ${on} · que aguarda uma atualização do app`;
+        return `Aguardando ${on2} · que aguarda uma atualização do app`;
       case "ru":
-        return `Ждёт ${on} · она ждёт обновления приложения`;
+        return `Ждёт ${on2} · она ждёт обновления приложения`;
       case "vi":
-        return `Đang chờ ${on} · chờ cập nhật ứng dụng`;
+        return `Đang chờ ${on2} · chờ cập nhật ứng dụng`;
       case "zh-Hans":
-        return `正在等待 ${on} · 它在等待应用更新`;
+        return `正在等待 ${on2} · 它在等待应用更新`;
       case "zh-Hant":
-        return `正在等待 ${on} · 它在等待應用程式更新`;
+        return `正在等待 ${on2} · 它在等待應用程式更新`;
       case "en-XA":
-        return `[Ŵáîţîñĝ öñ ${on} · îţ ŵáîţš ƒöŕ áñ áþþ ûþðáţé ~~~~~~~~~~~~~~]`;
+        return `[Ŵáîţîñĝ öñ ${on2} · îţ ŵáîţš ƒöŕ áñ áþþ ûþðáţé ~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Waiting on ‬${on}‮ · it waits for an app update‬`;
+        return `‮Waiting on ‬${on2}‮ · it waits for an app update‬`;
     }
-    return `Waiting on ${on} · it waits for an app update`;
+    return `Waiting on ${on2} · it waits for an app update`;
   }
   function terminalStepClose() {
     switch (currentLanguage()) {
@@ -300523,6 +300523,51 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     alias: string().min(1).max(32),
     request: mediatedFetchRequestSchema
   });
+  const NO_ANON_RULES = { addresses: [], words: [] };
+  const ANON_ADDRESS = "•••@•••";
+  const ANON_HIDDEN = "•••";
+  const ANON_WORD_MIN = 3;
+  const ADDRESS = "(?<![\\w.%+-])[\\w.%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}(?![\\w%+-]|\\.\\w)";
+  const HOME_FOLDER_USER = "(?<=[/\\\\](?:Users|home)[/\\\\])[^/\\\\\\s\"'<>`:]+";
+  const WORD_BEFORE = "(?<![\\p{L}\\p{N}_])";
+  const WORD_AFTER = "(?![\\p{L}\\p{N}_])";
+  function escaped(text) {
+    return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+  function keyOf(text) {
+    return text.toLowerCase();
+  }
+  function anonMasker(rules) {
+    const addresses = /* @__PURE__ */ new Map();
+    for (const { find, as } of rules.addresses) {
+      const key = keyOf(find);
+      if (!addresses.has(key)) addresses.set(key, as);
+    }
+    const words2 = /* @__PURE__ */ new Map();
+    for (const { find, as } of rules.words) {
+      const name = find.trim();
+      if (name.length < ANON_WORD_MIN || /^\d+$/.test(name) || name === as) continue;
+      const key = keyOf(name);
+      if (!words2.has(key)) words2.set(key, as);
+    }
+    const alternatives = [...words2.keys()].sort((a, b) => b.length - a.length).map(escaped);
+    const pattern = new RegExp(
+      [
+        `(${ADDRESS})`,
+        `(${HOME_FOLDER_USER})`,
+        ...alternatives.length > 0 ? [`${WORD_BEFORE}(?:${alternatives.join("|")})${WORD_AFTER}`] : []
+      ].join("|"),
+      "giu"
+    );
+    return (text) => {
+      if (text.length < ANON_WORD_MIN) return text;
+      return text.replace(pattern, (found, address, folder) => {
+        if (address !== void 0) return addresses.get(keyOf(found)) ?? ANON_ADDRESS;
+        if (folder !== void 0) return words2.get(keyOf(found)) ?? ANON_HIDDEN;
+        return words2.get(keyOf(found)) ?? ANON_HIDDEN;
+      });
+    };
+  }
   const FRAME_ANON_TEXTS_MAX = 2e3;
   const FRAME_ANON_CHARS_MAX = 4 * 1024 * 1024;
   const FRAME_ANON_SCRIPT = `
@@ -300575,7 +300620,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     // The bridge's own write coming back: what it replaced stays the original.
     if (was && node.data === was.shown) return;
     if (was) anon.texts.delete(node);
-    if (node.data.length < 3 || node.data.length > ${FRAME_ANON_CHARS_MAX}) return;
+    if (node.data.length < ${ANON_WORD_MIN} || node.data.length > ${FRAME_ANON_CHARS_MAX}) return;
     anon.queue.push({ node: node, text: node.data });
     anonWait(node);
     anonSchedule();
@@ -300586,7 +300631,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     var was = held && held[name];
     if (value === null || (was && value === was.shown)) return;
     if (was) delete held[name];
-    if (value.length < 3 || value.length > ${FRAME_ANON_CHARS_MAX}) return;
+    if (value.length < ${ANON_WORD_MIN} || value.length > ${FRAME_ANON_CHARS_MAX}) return;
     anon.queue.push({ element: element, name: name, text: value });
     anonSchedule();
   }
@@ -301053,7 +301098,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       texts: array(string().max(FRAME_ANON_CHARS_MAX)).max(FRAME_ANON_TEXTS_MAX).refine((texts) => texts.reduce((sum, text) => sum + text.length, 0) <= FRAME_ANON_CHARS_MAX)
     }),
     /** The host's `anon-mark` of that number is written in the page. */
-    object({ fm: fmMarker, type: literal("anon-marked"), document: string(), seq: correlationId }),
+    object({
+      fm: fmMarker,
+      type: literal("anon-marked"),
+      document: string(),
+      seq: correlationId
+    }),
     object({
       fm: fmMarker,
       type: literal("ready"),
@@ -306421,75 +306471,6 @@ ${FRAME_KEYBOARD_SCRIPT}
     const name = src.slice(prefix.length);
     return parseCardDataFileName(name) ? name : void 0;
   }
-  function byteLength(value) {
-    const text = JSON.stringify(value) ?? "";
-    return new TextEncoder().encode(text).byteLength;
-  }
-  function questionsOf(message) {
-    if (message.questions === void 0) {
-      return message.questionsGap ? { questionsGap: message.questionsGap } : {};
-    }
-    const questions = cardQuestionsSchema.safeParse(message.questions);
-    if (!questions.success) return { questionsGap: "invalid" };
-    if (cardQuestionsBytes(questions.data) > CARD_QUESTIONS_MAX_BYTES) {
-      return { questionsGap: "too-large" };
-    }
-    return { questions: questions.data };
-  }
-  function plainAnswer(answer) {
-    if (answer === void 0) return void 0;
-    try {
-      const text = JSON.stringify(answer);
-      return text === void 0 ? void 0 : JSON.parse(text);
-    } catch {
-      return void 0;
-    }
-  }
-  const NO_ANON_RULES = { addresses: [], words: [] };
-  const ANON_ADDRESS = "•••@•••";
-  const ANON_HIDDEN = "•••";
-  const ANON_WORD_MIN = 3;
-  const ADDRESS = "(?<![\\w.%+-])[\\w.%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}(?![\\w%+-]|\\.\\w)";
-  const HOME_FOLDER_USER = "(?<=[/\\\\](?:Users|home)[/\\\\])[^/\\\\\\s\"'<>`:]+";
-  const WORD_BEFORE = "(?<![\\p{L}\\p{N}_])";
-  const WORD_AFTER = "(?![\\p{L}\\p{N}_])";
-  function escaped(text) {
-    return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  }
-  function keyOf(text) {
-    return text.toLowerCase();
-  }
-  function anonMasker(rules) {
-    const addresses = /* @__PURE__ */ new Map();
-    for (const { find, as } of rules.addresses) {
-      const key = keyOf(find);
-      if (!addresses.has(key)) addresses.set(key, as);
-    }
-    const words2 = /* @__PURE__ */ new Map();
-    for (const { find, as } of rules.words) {
-      const name = find.trim();
-      if (name.length < ANON_WORD_MIN || /^\d+$/.test(name) || name === as) continue;
-      const key = keyOf(name);
-      if (!words2.has(key)) words2.set(key, as);
-    }
-    const alternatives = [...words2.keys()].sort((a, b) => b.length - a.length).map(escaped);
-    const pattern = new RegExp(
-      [
-        `(${ADDRESS})`,
-        `(${HOME_FOLDER_USER})`,
-        ...alternatives.length > 0 ? [`${WORD_BEFORE}(?:${alternatives.join("|")})${WORD_AFTER}`] : []
-      ].join("|"),
-      "giu"
-    );
-    return (text) => {
-      if (text.length < ANON_WORD_MIN) return text;
-      return text.replace(pattern, (found, address, folder) => {
-        if (address !== void 0) return addresses.get(keyOf(found)) ?? ANON_ADDRESS;
-        if (folder !== void 0) return words2.get(keyOf(found)) ?? ANON_HIDDEN;
-        return words2.get(keyOf(found)) ?? ANON_HIDDEN;
-      });
-    };
-  }
   const HERE = {
     this: "this computer"
   };
@@ -306632,8 +306613,12 @@ ${FRAME_KEYBOARD_SCRIPT}
     deviceCodeOption: boolean().optional()
   });
   _enum(["pi", "claude", "antigravity", "opencode"]);
+  let on = false;
   anonMasker(NO_ANON_RULES);
   const listeners = /* @__PURE__ */ new Set();
+  function anonOn() {
+    return on;
+  }
   function anonMask(text) {
     return text;
   }
@@ -306648,6 +306633,14 @@ ${FRAME_KEYBOARD_SCRIPT}
     waiting;
     send;
     stop = null;
+    /**
+     * A new document is about to load in the frame: it stays unseen from its
+     * first paint while anon mode is on, since it may draw before it is born
+     * and hears anon mode.
+     */
+    expect() {
+      this.waiting(anonOn());
+    }
     /** A document of the frame was born and speaks through `send`. */
     born(send) {
       this.send = send;
@@ -306683,6 +306676,30 @@ ${FRAME_KEYBOARD_SCRIPT}
       this.stop = null;
       this.send = void 0;
       this.waiting(false);
+    }
+  }
+  function byteLength(value) {
+    const text = JSON.stringify(value) ?? "";
+    return new TextEncoder().encode(text).byteLength;
+  }
+  function questionsOf(message) {
+    if (message.questions === void 0) {
+      return message.questionsGap ? { questionsGap: message.questionsGap } : {};
+    }
+    const questions = cardQuestionsSchema.safeParse(message.questions);
+    if (!questions.success) return { questionsGap: "invalid" };
+    if (cardQuestionsBytes(questions.data) > CARD_QUESTIONS_MAX_BYTES) {
+      return { questionsGap: "too-large" };
+    }
+    return { questions: questions.data };
+  }
+  function plainAnswer(answer) {
+    if (answer === void 0) return void 0;
+    try {
+      const text = JSON.stringify(answer);
+      return text === void 0 ? void 0 : JSON.parse(text);
+    } catch {
+      return void 0;
     }
   }
   const HATS_ANSWER_TIMEOUT_MS = 1e3;
@@ -315890,13 +315907,13 @@ ${FRAME_KEYBOARD_SCRIPT}
     return blockedBy.length === 1 ? `Waiting on ${blockedBy[0]}` : `Waiting on ${blockedBy.length} tasks`;
   }
   function waitChainWords(chain, now = Date.now()) {
-    const { on, end } = chain;
-    if (chain.update) return end ? taskWaitChainUpdate({ on, end }) : taskWaitOnUpdate({ on });
+    const { on: on2, end } = chain;
+    if (chain.update) return end ? taskWaitChainUpdate({ on: on2, end }) : taskWaitOnUpdate({ on: on2 });
     if (chain.until !== void 0) {
       const time2 = waitRecordedTime(chain.until, now);
-      return end ? taskWaitChainUntil({ on, end, time: time2 }) : taskWaitOnUntil({ on, time: time2 });
+      return end ? taskWaitChainUntil({ on: on2, end, time: time2 }) : taskWaitOnUntil({ on: on2, time: time2 });
     }
-    return end ? taskWaitChainVia({ on, end }) : taskWaitOn({ on });
+    return end ? taskWaitChainVia({ on: on2, end }) : taskWaitOn({ on: on2 });
   }
   function waitRecordedTime(at, now) {
     const date2 = new Date(at);
@@ -319117,6 +319134,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       this.ready = false;
       this.dropSubscriptions();
       this.armWatchdog();
+      this.anon.expect();
     }
     retireDocument() {
       this.revealing?.resolve(void 0);

@@ -810,7 +810,7 @@ export class SettingsStore {
       ...(this.get("build-contents") === false ? { buildContents: false } : {}),
       ...(this.get("send-opens-conversation") === false ? { sendOpensConversation: false } : {}),
       ...(this.get("hats-line-height") === false ? { hatsLineHeight: false } : {}),
-      ...(this.get("anon-mode") === false ? { anonMode: false } : {}),
+      ...(this.anonMode() ? {} : { anonMode: false }),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(ambient.success
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
@@ -1149,6 +1149,11 @@ export class SettingsStore {
   setAnonMode(on: boolean): void {
     if (on) this.remove("anon-mode");
     else this.set("anon-mode", false);
+  }
+
+  /** Whether anon mode is on: its row is there only while it is off. */
+  anonMode(): boolean {
+    return this.get("anon-mode") !== false;
   }
 
   /** Settings → Keyboard's Cursorless group; a row this build cannot read is the shipped defaults, on. */

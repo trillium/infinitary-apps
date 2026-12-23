@@ -44,6 +44,7 @@ Turning anon mode off, or the names changing, sends `anon` again and the page pu
 
 The iPhone, iPad and Android apps draw names as before.
 A system notification, a picture, a canvas drawing such as Usage Wrapped's, and a file the window opens show their words as written.
+A single text in a card's or a panel's page longer than about four million characters is never sent to the window and shows as written (`FRAME_ANON_CHARS_MAX`).
 
 ## The setting
 

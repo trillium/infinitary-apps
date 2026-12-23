@@ -47,6 +47,7 @@ struct PhoneTaskRecord: View {
     /// The Mac's Crewmate tab follows its end while the captain reads there and stays where they scrolled otherwise;
     /// its newest line stays in sight as the keyboard shortens it.
     @State private var following = true
+    @State private var pinKeys = PhoneRecordPinKeys()
     @State private var activityEarlier = false
     @State private var planEarlier = false
     /// INF-2553: the record as the home last read it, with the captain's pending start, finish, interrupt or steer
@@ -89,6 +90,9 @@ struct PhoneTaskRecord: View {
             .onChange(of: crewNewest) { followEnd(shown) }
             // The Crewmate tab opens at its end; the other tabs open at their top.
             .onChange(of: shown) { _, now in following = true; position.scrollTo(edge: now == "crewmate" ? .bottom : .top) }
+            .recordPinKeys($pinKeys, offered: session.canChange && !task.key.isEmpty, boxHoldsKeys: steerFocused || steerLook.ring != nil) {
+                following = false; position.scrollTo(edge: .top)
+            }
             foot(crewmate: shown == "crewmate")
         }.background(PhoneTheme.background).navigationBarTitleDisplayMode(.inline)
             // INF-1208's direction C: each record page asks for the one-row bar, a related task's pushed page included.
@@ -138,7 +142,7 @@ struct PhoneTaskRecord: View {
                 if let priority = PhoneTaskList.priority(task) { PhoneTaskPriorityMark(level: priority) }
                 Text(task.key).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted).lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("task-record-key")
-                PhoneRecordPin(task: task, session: session, boxHoldsKeys: steerFocused || steerLook.ring != nil) { refusal in
+                PhoneRecordPin(task: task, session: session, keys: pinKeys) { refusal in
                     problem = refusal
                     if refusal == nil { sent += 1 }
                     await refresh(crewmate: false)
@@ -563,7 +567,7 @@ struct PhoneTaskRecord: View {
     }
 
     private func followEnd(_ shown: String) {
-        if shown == "crewmate" && following { position.scrollTo(edge: .bottom) }
+        if shown == "crewmate" && following && !pinKeys.ringed { position.scrollTo(edge: .bottom) }
     }
 
     /// The transcript's rows sit straight in the record's lazy stack, so only the lines on screen are laid out.

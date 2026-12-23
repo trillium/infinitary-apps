@@ -1238,7 +1238,9 @@ The glyph turns at the tap and keeps what was asked until the record has read it
 A refusal turns it back and says why on the record's own line, and while the phone cannot change anything the pin is dim.
 Its touch target is 44 points and reaches past the row, so the row stays as tall as its pill and the title keeps its place.
 VoiceOver hears Pin or Unpin with the task's key, the words the long press uses.
-From a keyboard Tab puts the accent ring around the pin's glyph and Return or Space presses it; Tab again or Escape takes the ring off, and without it Escape closes the record.
+From a keyboard Tab puts the accent ring around the pin's glyph, scrolling the record back to its top when the pin is out of sight, and Return or Space presses it.
+Tab again, Escape or scrolling the pin away takes the ring off, so no key presses a pin nobody sees, and the Crewmate tab stops following its end while the pin is ringed (`recordPinKeys`).
+Without the ring, Escape closes a record shown as a sheet; one in the panel's place on a foldable goes back by ⌘[ and leaves Escape alone.
 
 Show a pin on each task, on the Appearance page of Settings, is this device's own switch (`@AppStorage("phone-record-pin")`, `PhoneRecordPin.shownKey`): it starts on, and off takes the pin off the record and leaves the long press alone.
 From a keyboard the down arrow goes on from the last switch above to Read cards aloud and then to this one and brings it into view, the up arrow comes back the same way, and Return or Space turns it (`arrowsReachRecordPin`).
@@ -2063,6 +2065,7 @@ Native hero pictures use the same crop in both themes from the simulator's full-
 `talk-tasks` pulls the task search down, closes it, opens it again by Find a task's key, then searches and starts an on-request task, checks that the real Mac ran it, and interrupts its turn.
 Before that it pins the harbour task from its long press, checks that it lists under Pinned above every group and takes the `tasks-pinned` picture, then unpins it back under its state (INF-3127).
 Those long presses run with Show a pin on each task off, which the part turns off first and checks across a relaunch; it then turns the switch on and pins and unpins both tasks from their records (`pinFromRecord`), on the iPad with the switch and one of those presses by keys.
+On the iPad it also rings the pin with Tab from the end of the Crewmate tab, once just before a steer's answer arrives and once with the brief unfolded, and finds the pin in view each time (`ringRecordPinFromCrewmateEnd`, `recordPinStaysReachable`).
 It also presses the Start in the harbour task's long press, which sends the Mac's start with no ask, and pins and unpins a Done task from its long press, which keeps Open record.
 The fixture then gives that real task’s saved workspace and session the Interrupted state used by recovery; the phone continues it and sends a steer that the held mock-provider turn actually reads.
 That steer carries a photo, which first opens by a tap and by Tab, Return and Escape inside the record's sheet; `cards-carried` does the same for a card's field, then types in the message box while the card's photo is still ringed (`openPhoneWaitingPhotoByKeys`).

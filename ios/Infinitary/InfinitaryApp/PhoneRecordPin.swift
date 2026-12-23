@@ -9,23 +9,13 @@ struct PhoneRecordPin: View {
 
     let task: PhoneTask
     let session: ReadOnlySession
-    /// The record's own message box, or a photo waiting in it, has the keyboard.
-    let boxHoldsKeys: Bool
+    let keys: PhoneRecordPinKeys
     /// The computer's answer: nil once it took the change, else why it refused. The pin keeps what was asked until this
     /// returns, so the record reads itself again in here and the glyph never flips back between the two.
     let answered: @MainActor (_ refusal: String?) async -> Void
 
     @AppStorage(Self.shownKey) private var shown = Self.shownAtFirst
     @State private var asked: Bool?
-    @State private var ringed = false
-    @Environment(PhoneMessageContext.self) private var messageContext
-
-    /// Whatever else on the screen owns the same keys goes first: on a foldable's pages the record shares it with Home.
-    private var takesKeys: Bool {
-        session.canChange && !boxHoldsKeys && !messageContext.crewBrowsing && !messageContext.waitingPhotosTakeKeys
-            && !messageContext.bringRowsTakeKeys && !messageContext.composerFocused && !messageContext.replyFocused
-            && !messageContext.panelFieldFocused && !messageContext.panelCardTyping
-    }
 
     var body: some View {
         if shown && !task.key.isEmpty {
@@ -38,24 +28,12 @@ struct PhoneRecordPin: View {
             .buttonStyle(.plain)
             // Drawn around the glyph, not the 44 points, which reach over the title.
             .overlay {
-                if ringed {
+                if keys.ringed {
                     RoundedRectangle(cornerRadius: PhoneTheme.controlRadius)
                         .strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(PhoneTheme.space2).allowsHitTesting(false)
                 }
             }
-            // SwiftUI's own focus never reaches a button in the record by Tab. Unringed, the pin takes Tab alone, so
-            // Escape still closes the record.
-            .background {
-                PhoneBrowsingKeys(active: takesKeys, returnOpens: ringed, keys: ringed ? [.next, .open, .stop] : [.next],
-                                  yieldsToPresentations: true, yieldsToTextInput: true) { key in
-                    switch key {
-                    case .next: ringed.toggle()
-                    case .open: press(pinned: !pinned)
-                    default: ringed = false
-                    }
-                }.frame(width: 0, height: 0).accessibilityHidden(true)
-            }
-            .onChange(of: takesKeys) { _, takes in if !takes { ringed = false } }
+            .onChange(of: keys.presses) { press(pinned: !pinned) }
             .disabled(!session.canChange)
             .accessibilityLabel("\(pinned ? PhoneRowMoveWords.unpin : PhoneRowMoveWords.pin) \(task.key)")
             .accessibilityAddTraits(pinned ? .isSelected : [])
@@ -79,6 +57,64 @@ struct PhoneRecordPin: View {
             await answered(refusal)
             asked = nil
         }
+    }
+}
+
+/// The pin's keyboard ring and the presses made on it. The record holds both, not the pin: its lazy stack drops the pin's
+/// row once that is scrolled far enough away, and Tab has to bring it back.
+struct PhoneRecordPinKeys {
+    fileprivate(set) var ringed = false
+    fileprivate(set) var presses = 0
+}
+
+extension View {
+    /// On the record's scroll view: Tab rings the pin, and Return or Space presses it only while it is ringed and in view.
+    /// `boxHoldsKeys` is the record's own message box, or a photo waiting in it, with the keyboard; `showTop` scrolls the
+    /// record to the pin.
+    func recordPinKeys(_ keys: Binding<PhoneRecordPinKeys>, offered: Bool, boxHoldsKeys: Bool,
+                       showTop: @escaping () -> Void) -> some View {
+        modifier(PhoneRecordPinKeyboard(keys: keys, offered: offered, boxHoldsKeys: boxHoldsKeys, showTop: showTop))
+    }
+}
+
+private struct PhoneRecordPinKeyboard: ViewModifier {
+    @Binding var keys: PhoneRecordPinKeys
+    let offered: Bool
+    let boxHoldsKeys: Bool
+    let showTop: () -> Void
+    @AppStorage(PhoneRecordPin.shownKey) private var shown = PhoneRecordPin.shownAtFirst
+    @State private var topAway = false
+    @Environment(PhoneMessageContext.self) private var messageContext
+
+    /// Whatever else on the screen owns the same keys goes first: on a foldable's pages the record shares it with Home.
+    private var takesKeys: Bool {
+        shown && offered && !boxHoldsKeys && !messageContext.crewBrowsing && !messageContext.waitingPhotosTakeKeys
+            && !messageContext.bringRowsTakeKeys && !messageContext.composerFocused && !messageContext.replyFocused
+            && !messageContext.panelFieldFocused && !messageContext.panelCardTyping
+    }
+
+    func body(content: Content) -> some View {
+        content
+            // The top row stands one padding down, so the ring is whole until the record has scrolled that far.
+            .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > PhoneTheme.space4 } action: { _, away in
+                topAway = away
+                if away { keys.ringed = false }
+            }
+            // SwiftUI's own focus never reaches a button in the record by Tab. Unringed, this takes Tab alone, so Escape
+            // still closes a record shown as a sheet; one in the panel's place has no Escape and goes back by Command-[.
+            .background {
+                PhoneBrowsingKeys(active: takesKeys, returnOpens: keys.ringed, keys: keys.ringed ? [.next, .open, .stop] : [.next],
+                                  yieldsToPresentations: true, yieldsToTextInput: true) { key in
+                    switch key {
+                    case .next:
+                        keys.ringed.toggle()
+                        if keys.ringed && topAway { showTop() }
+                    case .open: keys.presses += 1
+                    default: keys.ringed = false
+                    }
+                }.frame(width: 0, height: 0).accessibilityHidden(true)
+            }
+            .onChange(of: takesKeys) { _, takes in if !takes { keys.ringed = false } }
     }
 }
 

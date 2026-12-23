@@ -67,6 +67,42 @@ extension PhoneJourney {
         XCTAssertTrue(app.buttons["task-\(done)"].waitForPresence(timeout: 10), "Unpinned, it lists under Done again")
     }
 
+    /// The Crewmate tab opens at its end, where the pin's row can be out of sight: Tab brings the record back to the pin
+    /// it rings. Called while the computer holds a steer, so the answer to it then arrives with the ring on.
+    func ringRecordPinFromCrewmateEnd() {
+        // Leaving the tab lets go of the message box, which otherwise keeps Tab.
+        tapOnPhone(app.buttons["record-tab-info"])
+        tapOnPhone(app.buttons["record-tab-crewmate"])
+        XCTAssertTrue(app.staticTexts["crew-sending"].waitForPresence(timeout: 10), app.debugDescription)
+        app.typeKey("\t", modifierFlags: [])
+        recordPinInView("Tab brings the pin it rings into view")
+        picture("crewmate-pin-focused")
+    }
+
+    /// The answer's new lines leave the ringed pin where it is, though the tab follows its end otherwise. Then the brief
+    /// unfolds, so the pin's row is far enough away for the list to drop it: scrolling there takes the ring off, and one
+    /// Tab brings both back.
+    func recordPinStaysReachable() {
+        XCTAssertTrue(app.staticTexts["crew-sending"].waitForAbsence(timeout: 20), app.debugDescription)
+        recordPinInView("A new line leaves the ringed pin in view")
+        tapOnPhone(app.buttons["The brief"].firstMatch)
+        let foot = app.staticTexts["crew-status"].coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 60, dy: -60))
+        for _ in 0..<3 {
+            foot.press(forDuration: 0.05, thenDragTo: foot.withOffset(CGVector(dx: 0, dy: -380)), withVelocity: .fast, thenHoldForDuration: 0)
+        }
+        XCTAssertTrue(waitForPhonePredicate(NSPredicate { _, _ in !self.recordPinShows }, object: nil, timeout: 10) == .completed,
+                      "The record scrolls its pin out of sight")
+        app.typeKey("\t", modifierFlags: [])
+        recordPinInView("Tab reaches the pin however far away it is")
+    }
+
+    /// Below the sheet's bar: a row scrolled up under the bar, or past the sheet's edge, still reads a frame.
+    private var recordPinShows: Bool { recordPin.exists && recordPin.frame.midY > app.buttons["close-record"].frame.maxY }
+
+    private func recordPinInView(_ why: String) {
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in self.recordPinShows }, object: nil, timeout: 10), .completed, why)
+    }
+
     /// One press, read from the pin's name and its selected state, which turn at the tap while the computer still holds
     /// the change and stay so once it answered. By keys, the record has just opened with nothing focused, so one Tab
     /// reaches the pin and Return presses it.

@@ -257,8 +257,6 @@
   "commandTaskCloseDoneWords": "완료, 마치기, 끝남, 종료, 닫기, 기록, 작업",
   "commandTaskEditTags": "작업의 태그 편집",
   "commandTaskEditTagsWords": "태그, 라벨, 분류, 종류, 기록, 작업",
-  "commandTaskFastPath": "작업 우선 처리 켜기 또는 해제",
-  "commandTaskFastPathWords": "우선 처리, 긴급, 우선순위, 먼저, 대기열, 무거운 실행, 작업",
   "commandTaskMoveComputer": "작업을 다른 컴퓨터로 옮기기",
   "commandTaskMoveComputerWords": "컴퓨터, 맥, 옮기기, 기기, 기록",
   "commandTaskSwitchModel": "작업의 모델 전환",

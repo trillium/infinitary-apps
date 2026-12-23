@@ -3900,6 +3900,7 @@
     <string name="panelChangeDeviceRename">Rename a device</string>
     <string name="panelChangeDeviceTryAgain">Try a computer again</string>
     <string name="panelChangeDictation">Dictation</string>
+    <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">The first mate\'s account</string>
     <string name="panelChangeFirstmateModel">The first mate\'s model</string>
     <string name="panelChangeFont">Fonts</string>
@@ -5544,6 +5545,7 @@
     <string name="refuseDevicesOn">Devices is on %1$s</string>
     <string name="refuseEachNewCardWasAlreadyShown">Each new card was already shown</string>
     <string name="refuseEveryProjectIsShown">Every project is shown</string>
+    <string name="refuseFastPathButtonsAreOff">Fast path buttons are off in Settings, Appearance</string>
     <string name="refuseFirstMateCannotControl">This computer cannot control it</string>
     <string name="refuseFirstMateShownNow">It is shown now</string>
     <string name="refuseHatsAreHidden">Hats are hidden</string>

@@ -241,8 +241,6 @@
   "commandTaskCloseDoneWords": "gotowe, zakończ, zakończone, ukończ, zamknij, dziennik, zadanie",
   "commandTaskEditTags": "Edytuj etykiety zadania",
   "commandTaskEditTagsWords": "etykiety, etykieta, tag, tagi, kategoria, rodzaj, dziennik, zadanie",
-  "commandTaskFastPath": "Szybka ścieżka zadania lub jej opuszczenie",
-  "commandTaskFastPathWords": "szybka ścieżka, pilne, priorytet, pierwszy, kolejka, ciężki przebieg, zadanie",
   "commandTaskMoveComputer": "Przenieś zadanie na inny komputer",
   "commandTaskMoveComputerWords": "komputer, mac, maszyna, przenieś, urządzenie, dziennik",
   "commandTaskSwitchModel": "Zmień model zadania",

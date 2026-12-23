@@ -1562,8 +1562,8 @@
 "commandTaskCloseDoneWords" = "erledigt, fertig, beenden, abgeschlossen, abschließen, schließen, Protokoll, Aufgabe";
 "commandTaskEditTags" = "Tags der Aufgabe bearbeiten";
 "commandTaskEditTagsWords" = "Tags, Tag, Label, Etikett, Kategorie, Art, Protokoll, Aufgabe";
-"commandTaskFastPath" = "Schnellspur der Aufgabe setzen oder verlassen";
-"commandTaskFastPathWords" = "Schnellspur, dringend, Priorität, zuerst, Warteschlange, Schlange, schwerer Lauf, Aufgabe";
+"commandTaskFastPath" = "Fast path or leave fast path for the task";
+"commandTaskFastPathWords" = "fast path, urgent, priority, first, queue, line, heavy run, task";
 "commandTaskMoveComputer" = "Aufgabe auf einen anderen Computer verschieben";
 "commandTaskMoveComputerWords" = "Computer, Mac, Rechner, verschieben, Gerät, Protokoll";
 "commandTaskSwitchModel" = "Modell der Aufgabe wechseln";
@@ -3200,15 +3200,15 @@
 "nowPanelBoardAskStartAgain" = "%1$@ erneut starten? Ihr Crewmitglied macht in derselben Unterhaltung weiter und verbraucht das Kontingent deines Tarifs.";
 "nowPanelBoardBroughtCard" = "Ihre Karte zum Zusammenführen wurde nach vorn geholt. Nur der Knopf der Karte selbst führt zusammen.";
 "nowPanelBoardCancel" = "Abbrechen";
-"nowPanelBoardCannotFastPath" = "Dieses Board kann die Schnellspur hier nicht ändern.";
+"nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
 "nowPanelBoardCannotMove" = "Dieses Board kann hier keine Aufgaben verschieben.";
 "nowPanelBoardCannotPin" = "Dieses Board kann hier keine Aufgaben anheften.";
 "nowPanelBoardCardGone" = "Ihre Karte zum Zusammenführen liegt nicht mehr bereit.";
 "nowPanelBoardDoneCardShown" = "Die Karte von %1$@ wird angezeigt.";
 "nowPanelBoardDoneContinued" = "Das Crewmitglied von %1$@ soll weitermachen.";
 "nowPanelBoardDoneDropped" = "%1$@ aufgegeben. Ihr Protokoll bleibt.";
-"nowPanelBoardDoneFastPath" = "%1$@ ist auf der Schnellspur.";
-"nowPanelBoardDoneLeftFastPath" = "%1$@ hat die Schnellspur verlassen.";
+"nowPanelBoardDoneFastPath" = "%1$@ is on the fast path.";
+"nowPanelBoardDoneLeftFastPath" = "%1$@ left the fast path.";
 "nowPanelBoardDonePinned" = "%1$@ ist oben in Aufgaben angeheftet.";
 "nowPanelBoardDoneQueued" = "%1$@ ist eingereiht. Sie kann sofort starten.";
 "nowPanelBoardDoneStartedAgain" = "%1$@ wurde als neue Aufgabe erneut gestartet.";
@@ -3229,7 +3229,7 @@
 "nowPanelBoardEmptyQueued" = "Nichts eingereiht";
 "nowPanelBoardEmptyWaiting" = "Nichts wartet auf dich";
 "nowPanelBoardEmptyWorking" = "Nichts in Arbeit";
-"nowPanelBoardFastPathDetail" = "Startet ihre wartenden schweren Läufe zuerst · sofort";
+"nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "Auf dem Aufgabenboard suchen";
 "nowPanelBoardFindPlaceholder" = "Aufgabe suchen";
 "nowPanelBoardHint" = "Pfeile bewegen · %1$@ öffnet · %2$@ Menü";
@@ -3238,7 +3238,7 @@
 "nowPanelBoardLandedAsks" = "Die Kachel wurde abgelegt und fragt einmal. Abbrechen bringt sie zurück.";
 "nowPanelBoardLaneDropped" = "aufgegeben · 7 T.";
 "nowPanelBoardLaneEarlier" = "frühere Treffer";
-"nowPanelBoardLeaveFastPathDetail" = "Setzt ihre Priorität zurück · sofort";
+"nowPanelBoardLeaveFastPathDetail" = "Puts its priority back · at once";
 "nowPanelBoardMenuContinue" = "Fortsetzen";
 "nowPanelBoardMenuContinueDetail" = "Setzt die Arbeit dort fort, wo sie aufgehört hat";
 "nowPanelBoardMenuDropDetail" = "Fragt einmal";
@@ -3381,6 +3381,7 @@
 "panelChangeDeviceRename" = "Ein Gerät umbenennen";
 "panelChangeDeviceTryAgain" = "Computer erneut versuchen";
 "panelChangeDictation" = "Diktat";
+"panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "Konto des Ersten Offiziers";
 "panelChangeFirstmateModel" = "Modell des Ersten Offiziers";
 "panelChangeFont" = "Schriften";
@@ -4741,6 +4742,7 @@
 "refuseDevicesOn" = "Geräte ist auf %1$@";
 "refuseEachNewCardWasAlreadyShown" = "Jede neue Karte wurde schon gezeigt";
 "refuseEveryProjectIsShown" = "Alle Projekte werden angezeigt";
+"refuseFastPathButtonsAreOff" = "Fast path buttons are off in Settings, Appearance";
 "refuseFirstMateCannotControl" = "Dieser Computer kann ihn nicht steuern";
 "refuseFirstMateShownNow" = "Er wird gerade gezeigt";
 "refuseHatsAreHidden" = "Die Hüte sind verborgen";
@@ -4781,7 +4783,7 @@
 "refuseShowAStartedTaskThatCanSwitchModel" = "Zeig zuerst die Info einer gestarteten Aufgabe, die ihr Modell wechseln kann";
 "refuseShowAStartedTasksRecordFirst" = "Zeig zuerst das Protokoll einer gestarteten Aufgabe";
 "refuseShowATaggableTasksRecordFirst" = "Zeig zuerst das Protokoll einer Aufgabe, deren Projekt Tags hat";
-"refuseShowAnOpenTasksRecordFirst" = "Zeig zuerst das Protokoll einer offenen oder aktiven Aufgabe";
+"refuseShowAnOpenTasksRecordFirst" = "Show the record of an open or active task first";
 "refuseTabIsOnComputer" = "%2$@ ist auf %1$@";
 "refuseThatTabIsAlreadyShown" = "Dieser Tab wird schon angezeigt";
 "refuseThereIsNoOtherTabToGo" = "Es gibt keinen anderen Tab";
@@ -5118,8 +5120,8 @@
 "settingsAppearanceCrewModelNames" = "Modellnamen der Crew";
 "settingsAppearanceCrewModelNamesDescription" = "Modellnamen zeigen, solange die Crewmitglieder nur eine Umlaufbahn belegen.";
 "settingsAppearanceCrewNotGrouped" = "Crew-Animation nicht gruppiert";
-"settingsAppearanceFastPathPresses" = "Schnellspur-Schaltflächen";
-"settingsAppearanceFastPathPressesDescription" = "Zeigt Schnellspur im Protokoll einer Aufgabe, in ihrer Zeile in Aufgaben und auf ihrer Kachel. Sie startet die wartenden schweren Läufe der Aufgabe zuerst in der Schlange jedes Computers.";
+"settingsAppearanceFastPathPresses" = "Fast path buttons";
+"settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceHeading" = "Erscheinungsbild";
 "settingsAppearanceKeepMaximized" = "Karten maximiert lassen";
 "settingsAppearanceKeepMaximizedDescription" = "Nachdem du eine Karte maximiert hast, bleibt jede Karte maximiert, bis du eine wiederherstellst.";
@@ -8424,8 +8426,8 @@
 "taskBrowserStoppedTaskClosed" = "beim Schließen der Aufgabe gestoppt";
 "taskChecksRequiredNotReported" = "erforderlich, nicht gemeldet";
 "taskChecksWaitingForBatch" = "wartet auf sein Bündel";
-"taskFastPathOff" = "Schnellspur verlassen";
-"taskFastPathOn" = "Schnellspur";
+"taskFastPathOff" = "Leave fast path";
+"taskFastPathOn" = "Fast path";
 "taskFilesListen" = "Anhören";
 "taskFilesNone" = "Noch keine Karte dieser Aufgabe enthält eine Datei, ein Bild, eine Aufnahme oder einen Tonclip.";
 "taskFilesOpenPicture" = "Bild öffnen: %1$@";

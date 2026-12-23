@@ -10,6 +10,7 @@ import {
   failedStartCount,
   foldedRowsOf,
   isGatheredGroup,
+  isOnFastPath,
   isPriorityGroup,
   isTagGroup,
   type ListGroup,
@@ -162,7 +163,7 @@ export function Group({
           onStart={onStart}
           onFocusStart={onFocusStart}
           onPin={controls.pin ? onPin : undefined}
-          onFastPath={controls.fastPath ? onFastPath : undefined}
+          onFastPath={isOnFastPath(task) !== null ? onFastPath : undefined}
           parts={count ? `${count.closed}/${count.total}` : undefined}
           folds={folds}
           shut={shut}

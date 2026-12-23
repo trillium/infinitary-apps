@@ -3509,6 +3509,7 @@ panelChangeDeviceKeep
 panelChangeDeviceRename		
 panelChangeDeviceTryAgain		
 panelChangeDictation		
+panelChangeFastPathPresses		
 panelChangeFirstmateAccount		
 panelChangeFirstmateModel		
 panelChangeFont		
@@ -4940,6 +4941,7 @@ refuseCursorlessIsOff
 refuseDevicesOn	home	
 refuseEachNewCardWasAlreadyShown		
 refuseEveryProjectIsShown		
+refuseFastPathButtonsAreOff		
 refuseFirstMateCannotControl		
 refuseFirstMateShownNow		
 refuseHatsAreHidden		

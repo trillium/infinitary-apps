@@ -11,6 +11,7 @@
   "refuseDevicesOn": "Devices is on {home}",
   "refuseEachNewCardWasAlreadyShown": "Each new card was already shown",
   "refuseEveryProjectIsShown": "Every project is shown",
+  "refuseFastPathButtonsAreOff": "Fast path buttons are off in Settings, Appearance",
   "refuseFirstMateCannotControl": "This computer cannot control it",
   "refuseFirstMateShownNow": "It is shown now",
   "refuseHatsAreHidden": "Hats are hidden",

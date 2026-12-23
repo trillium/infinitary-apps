@@ -918,3 +918,16 @@ describe("the line height for hats command", () => {
     expect(commandRefusal("hats.line-height", HOME, CLEAR)).toBeNull();
   });
 });
+
+/** Intent: FORK-1268, the Fast path command says why it cannot run: no open task's record shown, or the Settings switch off. */
+describe("the Fast path command", () => {
+  it("asks for an open task's record, and says when the buttons are off in Settings", () => {
+    expect(commandRefusal("task.fast-path", HOME, CLEAR)).toBe(
+      m.refuseShowAnOpenTasksRecordFirst(),
+    );
+    expect(commandRefusal("task.fast-path", HOME, { ...CLEAR, fastPathPressesOff: true })).toBe(
+      m.refuseFastPathButtonsAreOff(),
+    );
+    expect(commandRefusal("task.fast-path", HOME, { ...CLEAR, taskFastPath: true })).toBeNull();
+  });
+});

@@ -842,7 +842,7 @@ export default function TasksPanel({ reads, point, view, asks, rail, tasks, stor
       }
     }
     // → from a row reaches its first control (a backlog row's Start, then
-    // its pin); → and ← move between them, and ← from the first goes back.
+    // an open row's Fast path, then its pin); → and ← move between them, and ← from the first goes back.
     const item = target.closest<HTMLElement>("[data-now-item]");
     const controls = item ? [...item.querySelectorAll<HTMLElement>("[data-now-control]")] : [];
     if (controls.length > 0 && (event.key === "ArrowRight" || event.key === "ArrowLeft")) {

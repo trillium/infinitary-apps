@@ -9,24 +9,30 @@ import type { TaskWriter } from "./taskWriter";
 
 export type FastPathResult = { ok: true; changed: boolean } | { ok: false; text: string };
 
-/** Whether work is still open or running: a closed task has no heavy run to put first. */
+/** The statuses with no heavy run left to put first. */
 const CLOSED = new Set(["done", "dropped"]);
 
+const validBack = (p: unknown): p is number =>
+  typeof p === "number" && Number.isInteger(p) && p >= 1 && p <= 3;
+
 /**
- * The priority a leave restores: the one the latest press recorded in its
- * history entry, or normal when the newest fast-path entry is a leave or none
- * exists, such as a priority 0 the first mate set.
+ * The priority a leave restores: the latest priority other than 0 the task
+ * had, read newest first from its history. A press entry keeps the priority
+ * it replaced; a later priority edit, such as the first mate's, wins over an
+ * earlier press. Normal when none, such as a priority 0 set from the start.
  */
 function priorityBeforePress(writer: TaskWriter, id: string): number {
   const entries = writer.events.listFor(id);
   for (let at = entries.length - 1; at >= 0; at--) {
-    const data = entries[at]?.data as { fastPath?: unknown; from?: unknown } | null | undefined;
-    if (data?.fastPath === "off") break;
-    if (data?.fastPath !== "on") continue;
-    const from = data.from;
-    if (typeof from === "number" && Number.isInteger(from) && from >= 0 && from <= 3 && from !== 0)
-      return from;
-    break;
+    const data = entries[at]?.data as
+      | { fastPath?: unknown; from?: unknown; changes?: { priority?: unknown } }
+      | null
+      | undefined;
+    if (data?.fastPath === "on") {
+      if (validBack(data.from)) return data.from;
+      continue;
+    }
+    if (validBack(data?.changes?.priority)) return data.changes.priority;
   }
   return FAST_PATH_NORMAL_PRIORITY;
 }

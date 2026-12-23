@@ -3515,6 +3515,7 @@ public enum PhoneMessages {
     public static func `panelChangeDeviceRename`() -> String { PhoneWords.format("panelChangeDeviceRename", []) }
     public static func `panelChangeDeviceTryAgain`() -> String { PhoneWords.format("panelChangeDeviceTryAgain", []) }
     public static func `panelChangeDictation`() -> String { PhoneWords.format("panelChangeDictation", []) }
+    public static func `panelChangeFastPathPresses`() -> String { PhoneWords.format("panelChangeFastPathPresses", []) }
     public static func `panelChangeFirstmateAccount`() -> String { PhoneWords.format("panelChangeFirstmateAccount", []) }
     public static func `panelChangeFirstmateModel`() -> String { PhoneWords.format("panelChangeFirstmateModel", []) }
     public static func `panelChangeFont`() -> String { PhoneWords.format("panelChangeFont", []) }
@@ -4946,6 +4947,7 @@ public enum PhoneMessages {
     public static func `refuseDevicesOn`(`home`: String) -> String { PhoneWords.format("refuseDevicesOn", [`home`]) }
     public static func `refuseEachNewCardWasAlreadyShown`() -> String { PhoneWords.format("refuseEachNewCardWasAlreadyShown", []) }
     public static func `refuseEveryProjectIsShown`() -> String { PhoneWords.format("refuseEveryProjectIsShown", []) }
+    public static func `refuseFastPathButtonsAreOff`() -> String { PhoneWords.format("refuseFastPathButtonsAreOff", []) }
     public static func `refuseFirstMateCannotControl`() -> String { PhoneWords.format("refuseFirstMateCannotControl", []) }
     public static func `refuseFirstMateShownNow`() -> String { PhoneWords.format("refuseFirstMateShownNow", []) }
     public static func `refuseHatsAreHidden`() -> String { PhoneWords.format("refuseHatsAreHidden", []) }
@@ -12763,6 +12765,7 @@ extension PhoneWords {
         "panelChangeDeviceRename": [],
         "panelChangeDeviceTryAgain": [],
         "panelChangeDictation": [],
+        "panelChangeFastPathPresses": [],
         "panelChangeFirstmateAccount": [],
         "panelChangeFirstmateModel": [],
         "panelChangeFont": [],
@@ -14194,6 +14197,7 @@ extension PhoneWords {
         "refuseDevicesOn": ["home"],
         "refuseEachNewCardWasAlreadyShown": [],
         "refuseEveryProjectIsShown": [],
+        "refuseFastPathButtonsAreOff": [],
         "refuseFirstMateCannotControl": [],
         "refuseFirstMateShownNow": [],
         "refuseHatsAreHidden": [],

@@ -1793,8 +1793,8 @@
     <string name="commandTaskCloseDoneWords">完成, 結束, 已完成, 做完, 關閉, 紀錄, 任務</string>
     <string name="commandTaskEditTags">編輯任務的標籤</string>
     <string name="commandTaskEditTagsWords">標籤, 標記, 分類, 類別, 紀錄, 任務</string>
-    <string name="commandTaskFastPath">將任務設為優先通道或取消</string>
-    <string name="commandTaskFastPathWords">優先通道, 緊急, 優先順序, 最先, 佇列, 重型執行, 任務</string>
+    <string name="commandTaskFastPath">Fast path or leave fast path for the task</string>
+    <string name="commandTaskFastPathWords">fast path, urgent, priority, first, queue, line, heavy run, task</string>
     <string name="commandTaskMoveComputer">把任務移到另一台電腦</string>
     <string name="commandTaskMoveComputerWords">電腦, 機器, 移動, 裝置, 紀錄</string>
     <string name="commandTaskSwitchModel">切換任務的模型</string>
@@ -3558,15 +3558,15 @@
     <string name="nowPanelBoardAskStartAgain">再次開始 %1$s 嗎？船員會在同一段對話中繼續，並使用你的方案額度。</string>
     <string name="nowPanelBoardBroughtCard">已把它的合併卡片帶到前面。只有卡片自己的按鈕能合併。</string>
     <string name="nowPanelBoardCancel">取消</string>
-    <string name="nowPanelBoardCannotFastPath">此看板無法在這裡更改優先通道。</string>
+    <string name="nowPanelBoardCannotFastPath">This board cannot change the fast path here.</string>
     <string name="nowPanelBoardCannotMove">這個看板無法把任務移到這裡。</string>
     <string name="nowPanelBoardCannotPin">這個看板無法在這裡釘選任務。</string>
     <string name="nowPanelBoardCardGone">它的合併卡片已不再顯示。</string>
     <string name="nowPanelBoardDoneCardShown">已顯示 %1$s 的卡片。</string>
     <string name="nowPanelBoardDoneContinued">已告訴 %1$s 的船員繼續。</string>
     <string name="nowPanelBoardDoneDropped">%1$s 已放棄。它的紀錄會保留。</string>
-    <string name="nowPanelBoardDoneFastPath">%1$s 已進入優先通道。</string>
-    <string name="nowPanelBoardDoneLeftFastPath">%1$s 已離開優先通道。</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s is on the fast path.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s left the fast path.</string>
     <string name="nowPanelBoardDonePinned">%1$s 已釘選在任務頂端。</string>
     <string name="nowPanelBoardDoneQueued">%1$s 已排入佇列。它可能會立即開始。</string>
     <string name="nowPanelBoardDoneStartedAgain">%1$s 已作為新任務重新開始。</string>
@@ -3590,7 +3590,7 @@
     <string name="nowPanelBoardEmptyQueued">沒有排入佇列的任務</string>
     <string name="nowPanelBoardEmptyWaiting">沒有等你處理的事</string>
     <string name="nowPanelBoardEmptyWorking">沒有進行中的任務</string>
-    <string name="nowPanelBoardFastPathDetail">讓它等待中的重型執行最先開始 · 立即生效</string>
+    <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">在任務看板中搜尋</string>
     <string name="nowPanelBoardFindPlaceholder">搜尋任務</string>
     <string name="nowPanelBoardHint">方向鍵移動 · %1$s 開啟 · %2$s 選單</string>
@@ -3599,7 +3599,7 @@
     <string name="nowPanelBoardLandedAsks">任務已放下，會詢問一次。取消會把它放回原處。</string>
     <string name="nowPanelBoardLaneDropped">已放棄 · 7 天</string>
     <string name="nowPanelBoardLaneEarlier">較早的相符項目</string>
-    <string name="nowPanelBoardLeaveFastPathDetail">恢復原來的優先順序 · 立即生效</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Puts its priority back · at once</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="other">%2$s，%1$s 項任務</item>
     </plurals>
@@ -3772,6 +3772,7 @@
     <string name="panelChangeDeviceRename">重新命名裝置</string>
     <string name="panelChangeDeviceTryAgain">重試電腦</string>
     <string name="panelChangeDictation">聽寫</string>
+    <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">大副的帳號</string>
     <string name="panelChangeFirstmateModel">大副的模型</string>
     <string name="panelChangeFont">字體</string>
@@ -5345,6 +5346,7 @@
     <string name="refuseDevicesOn">裝置在 %1$s 上</string>
     <string name="refuseEachNewCardWasAlreadyShown">每張新卡片都已顯示過</string>
     <string name="refuseEveryProjectIsShown">所有專案都已顯示</string>
+    <string name="refuseFastPathButtonsAreOff">Fast path buttons are off in Settings, Appearance</string>
     <string name="refuseFirstMateCannotControl">這台電腦無法控制它</string>
     <string name="refuseFirstMateShownNow">已在顯示</string>
     <string name="refuseHatsAreHidden">帽子已隱藏</string>
@@ -5385,7 +5387,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">請先顯示一項已開始且可以切換模型的任務資訊</string>
     <string name="refuseShowAStartedTasksRecordFirst">請先顯示一項已開始任務的紀錄</string>
     <string name="refuseShowATaggableTasksRecordFirst">請先顯示一項所在專案有標籤的任務的紀錄</string>
-    <string name="refuseShowAnOpenTasksRecordFirst">請先顯示一個未完成或進行中任務的記錄</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Show the record of an open or active task first</string>
     <string name="refuseTabIsOnComputer">%2$s 在 %1$s 上</string>
     <string name="refuseThatTabIsAlreadyShown">那個分頁已經顯示</string>
     <string name="refuseThereIsNoOtherTabToGo">沒有其他分頁可以前往</string>
@@ -5764,8 +5766,8 @@
     <string name="settingsAppearanceCrewModelNames">船員模型名稱</string>
     <string name="settingsAppearanceCrewModelNamesDescription">船員只使用一個軌道時，顯示模型名稱。</string>
     <string name="settingsAppearanceCrewNotGrouped">船員動畫未分組</string>
-    <string name="settingsAppearanceFastPathPresses">優先通道按鈕</string>
-    <string name="settingsAppearanceFastPathPressesDescription">在任務記錄、任務列表列與看板卡片上顯示優先通道。它會讓該任務等待中的重型執行在每台電腦的佇列中最先開始。</string>
+    <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
     <string name="settingsAppearanceHeading">外觀</string>
     <string name="settingsAppearanceKeepMaximized">讓卡片保持最大化</string>
     <string name="settingsAppearanceKeepMaximizedDescription">最大化一張卡片後，所有卡片都會保持最大化，直到你還原其中一張。</string>
@@ -9278,8 +9280,8 @@
     <string name="taskBrowserStoppedTaskClosed">任務關閉時已停止</string>
     <string name="taskChecksRequiredNotReported">必要，未回報</string>
     <string name="taskChecksWaitingForBatch">等待批次</string>
-    <string name="taskFastPathOff">離開優先通道</string>
-    <string name="taskFastPathOn">優先通道</string>
+    <string name="taskFastPathOff">Leave fast path</string>
+    <string name="taskFastPathOn">Fast path</string>
     <string name="taskFilesListen">收聽</string>
     <string name="taskFilesNone">這個任務的卡片還沒有檔案、圖片、錄影或聲音片段。</string>
     <string name="taskFilesOpenPicture">開啟圖片：%1$s</string>

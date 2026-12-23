@@ -336,6 +336,17 @@ describe("the view a panel that reads the board is handed", () => {
     });
   });
 
+  // FORK-1268: a panel draws its Fast path buttons only while Settings, Appearance has them on.
+  it("tells a panel whether the Fast path buttons are on", () => {
+    useShellStore.setState({ fastPathPresses: false });
+    try {
+      expect(panelViewOf(panelViewKey(shell())).fastPath).toBe(false);
+    } finally {
+      useShellStore.setState({ fastPathPresses: true });
+    }
+    expect(panelViewOf(panelViewKey(shell())).fastPath).toBe(true);
+  });
+
   it("carries the lit task, so every panel draws the rest anywhere in the window (INF-237)", () => {
     expect(panelViewOf(panelViewKey(shell(), "t-lit")).litTaskId).toBe("t-lit");
     expect(panelViewKey(shell(), "t-lit")).not.toBe(panelViewKey(shell()));

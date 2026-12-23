@@ -3381,6 +3381,7 @@
 "panelChangeDeviceRename" = "Rename a device";
 "panelChangeDeviceTryAgain" = "Try a computer again";
 "panelChangeDictation" = "Dictation";
+"panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "The first mate's account";
 "panelChangeFirstmateModel" = "The first mate's model";
 "panelChangeFont" = "Fonts";
@@ -4741,6 +4742,7 @@
 "refuseDevicesOn" = "Devices is on %1$@";
 "refuseEachNewCardWasAlreadyShown" = "Each new card was already shown";
 "refuseEveryProjectIsShown" = "Every project is shown";
+"refuseFastPathButtonsAreOff" = "Fast path buttons are off in Settings, Appearance";
 "refuseFirstMateCannotControl" = "This computer cannot control it";
 "refuseFirstMateShownNow" = "It is shown now";
 "refuseHatsAreHidden" = "Hats are hidden";

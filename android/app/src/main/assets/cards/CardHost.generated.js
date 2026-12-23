@@ -60343,30 +60343,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function commandTaskFastPath() {
     switch (currentLanguage()) {
-      case "ar":
-        return `المسار السريع للمهمة أو تركه`;
-      case "de":
-        return `Schnellspur der Aufgabe setzen oder verlassen`;
-      case "es":
-        return `Poner la tarea en vía rápida o sacarla`;
-      case "fr":
-        return `Mettre la tâche en voie rapide ou la quitter`;
-      case "ja":
-        return `タスクを優先ルートにする、または外す`;
-      case "ko":
-        return `작업 우선 처리 켜기 또는 해제`;
-      case "pl":
-        return `Szybka ścieżka zadania lub jej opuszczenie`;
-      case "pt-BR":
-        return `Pôr a tarefa na via rápida ou tirá-la`;
-      case "ru":
-        return `Поставить задачу вне очереди или вернуть`;
-      case "vi":
-        return `Làm trước hoặc bỏ làm trước tác vụ`;
-      case "zh-Hans":
-        return `将任务设为优先通道或取消`;
-      case "zh-Hant":
-        return `將任務設為優先通道或取消`;
       case "en-XA":
         return `[Ƒášţ þáţĥ öŕ ļéáṽé ƒášţ þáţĥ ƒöŕ ţĥé ţášķ ~~~~~~~~~~~~~~]`;
       case "ar-XB":
@@ -60376,30 +60352,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function commandTaskFastPathWords() {
     switch (currentLanguage()) {
-      case "ar":
-        return `المسار السريع، عاجل، أولوية، أولاً، طابور، تشغيل ثقيل، مهمة`;
-      case "de":
-        return `Schnellspur, dringend, Priorität, zuerst, Warteschlange, Schlange, schwerer Lauf, Aufgabe`;
-      case "es":
-        return `vía rápida, urgente, prioridad, primero, cola, ejecución pesada, tarea`;
-      case "fr":
-        return `voie rapide, urgent, priorité, premier, file, exécution lourde, tâche`;
-      case "ja":
-        return `優先ルート, 緊急, 優先度, 最初, 待ち行列, 重い実行, タスク`;
-      case "ko":
-        return `우선 처리, 긴급, 우선순위, 먼저, 대기열, 무거운 실행, 작업`;
-      case "pl":
-        return `szybka ścieżka, pilne, priorytet, pierwszy, kolejka, ciężki przebieg, zadanie`;
-      case "pt-BR":
-        return `via rápida, urgente, prioridade, primeiro, fila, execução pesada, tarefa`;
-      case "ru":
-        return `вне очереди, срочно, приоритет, первым, очередь, тяжёлый запуск, задача`;
-      case "vi":
-        return `làm trước, khẩn cấp, ưu tiên, đầu tiên, hàng đợi, lượt chạy nặng, tác vụ`;
-      case "zh-Hans":
-        return `优先通道, 紧急, 优先级, 最先, 队列, 重型运行, 任务`;
-      case "zh-Hant":
-        return `優先通道, 緊急, 優先順序, 最先, 佇列, 重型執行, 任務`;
       case "en-XA":
         return `[ƒášţ þáţĥ, ûŕĝéñţ, þŕîöŕîţý, ƒîŕšţ, ǫûéûé, ļîñé, ĥéáṽý ŕûñ, ţášķ ~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
@@ -110016,6 +109968,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Dictation`;
   }
+  function panelChangeFastPathPresses() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ Ƒášţ þáţĥ ƀûţţöñš öñ ţášķš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show Fast path buttons on tasks‬`;
+    }
+    return `Show Fast path buttons on tasks`;
+  }
   function panelChangeFirstmateAccount() {
     switch (currentLanguage()) {
       case "ar":
@@ -132490,6 +132451,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Every project is shown`;
   }
+  function refuseFastPathButtonsAreOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒášţ þáţĥ ƀûţţöñš áŕé öƒƒ îñ Šéţţîñĝš, Åþþéáŕáñçé ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fast path buttons are off in Settings, Appearance‬`;
+    }
+    return `Fast path buttons are off in Settings, Appearance`;
+  }
   function refuseFirstMateCannotControl() {
     switch (currentLanguage()) {
       case "ar":
@@ -133795,30 +133765,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function refuseShowAnOpenTasksRecordFirst() {
     switch (currentLanguage()) {
-      case "ar":
-        return `اعرض أولاً سجل مهمة مفتوحة أو نشطة`;
-      case "de":
-        return `Zeig zuerst das Protokoll einer offenen oder aktiven Aufgabe`;
-      case "es":
-        return `Muestra primero el registro de una tarea abierta o activa`;
-      case "fr":
-        return `Affiche d'abord le dossier d'une tâche ouverte ou active`;
-      case "ja":
-        return `まず未完了または実行中のタスクの記録を表示してください`;
-      case "ko":
-        return `먼저 열려 있거나 진행 중인 작업의 기록을 표시하세요`;
-      case "pl":
-        return `Najpierw pokaż rekord otwartego lub aktywnego zadania`;
-      case "pt-BR":
-        return `Mostre primeiro o registro de uma tarefa aberta ou ativa`;
-      case "ru":
-        return `Сначала покажите запись открытой или активной задачи`;
-      case "vi":
-        return `Hãy hiện bản ghi của một tác vụ đang mở hoặc đang chạy trước`;
-      case "zh-Hans":
-        return `请先显示一个未完成或进行中任务的记录`;
-      case "zh-Hant":
-        return `請先顯示一個未完成或進行中任務的記錄`;
       case "en-XA":
         return `[Šĥöŵ ţĥé ŕéçöŕð öƒ áñ öþéñ öŕ áçţîṽé ţášķ ƒîŕšţ ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
@@ -146022,30 +145968,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function settingsAppearanceFastPathPresses() {
     switch (currentLanguage()) {
-      case "ar":
-        return `أزرار المسار السريع`;
-      case "de":
-        return `Schnellspur-Schaltflächen`;
-      case "es":
-        return `Botones de vía rápida`;
-      case "fr":
-        return `Boutons de voie rapide`;
-      case "ja":
-        return `優先ルートのボタン`;
-      case "ko":
-        return `우선 처리 버튼`;
-      case "pl":
-        return `Przyciski szybkiej ścieżki`;
-      case "pt-BR":
-        return `Botões de via rápida`;
-      case "ru":
-        return `Кнопки «Вне очереди»`;
-      case "vi":
-        return `Nút làm trước`;
-      case "zh-Hans":
-        return `优先通道按钮`;
-      case "zh-Hant":
-        return `優先通道按鈕`;
       case "en-XA":
         return `[Ƒášţ þáţĥ ƀûţţöñš ~~~~~~]`;
       case "ar-XB":
@@ -146055,30 +145977,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function settingsAppearanceFastPathPressesDescription() {
     switch (currentLanguage()) {
-      case "ar":
-        return `اعرض المسار السريع في سجل المهمة وصفها في المهام وبطاقتها على اللوحة. يبدأ تشغيلاتها الثقيلة المنتظرة أولاً في طابور كل كمبيوتر.`;
-      case "de":
-        return `Zeigt Schnellspur im Protokoll einer Aufgabe, in ihrer Zeile in Aufgaben und auf ihrer Kachel. Sie startet die wartenden schweren Läufe der Aufgabe zuerst in der Schlange jedes Computers.`;
-      case "es":
-        return `Muestra Vía rápida en el registro de una tarea, su fila en Tareas y su ficha del tablero. Inicia primero sus ejecuciones pesadas en espera en la cola de cada ordenador.`;
-      case "fr":
-        return `Affiche Voie rapide sur le dossier d'une tâche, sa ligne dans Tâches et sa tuile du tableau. Elle lance d'abord ses exécutions lourdes en attente dans la file de chaque ordinateur.`;
-      case "ja":
-        return `タスクの記録、タスク一覧の行、ボードのタイルに優先ルートを表示します。各コンピューターの待ち行列で、そのタスクの待機中の重い実行を最初に開始します。`;
-      case "ko":
-        return `작업 기록, 작업 목록의 행, 보드 타일에 우선 처리를 표시합니다. 각 컴퓨터의 대기열에서 해당 작업의 대기 중인 무거운 실행을 가장 먼저 시작합니다.`;
-      case "pl":
-        return `Pokazuje Szybką ścieżkę w rekordzie zadania, jego wierszu w Zadaniach i kafelku na tablicy. Uruchamia oczekujące ciężkie przebiegi zadania jako pierwsze w kolejce każdego komputera.`;
-      case "pt-BR":
-        return `Mostra Via rápida no registro de uma tarefa, na linha dela em Tarefas e no bloco do quadro. Ela inicia primeiro as execuções pesadas em espera na fila de cada computador.`;
-      case "ru":
-        return `Показывает «Вне очереди» в записи задачи, её строке в «Задачах» и плитке на доске. Ожидающие тяжёлые запуски задачи стартуют первыми в очереди каждого компьютера.`;
-      case "vi":
-        return `Hiện Làm trước trên bản ghi của một tác vụ, dòng của nó trong Tác vụ và ô trên bảng. Nó khởi chạy các lượt chạy nặng đang chờ của tác vụ trước tiên trong hàng đợi của mỗi máy tính.`;
-      case "zh-Hans":
-        return `在任务记录、任务列表行和看板卡片上显示优先通道。它会让该任务等待中的重型运行在每台电脑的队列里最先开始。`;
-      case "zh-Hant":
-        return `在任務記錄、任務列表列與看板卡片上顯示優先通道。它會讓該任務等待中的重型執行在每台電腦的佇列中最先開始。`;
       case "en-XA":
         return `[Šĥöŵ Ƒášţ þáţĥ öñ á ţášķ'š ŕéçöŕð, îţš Ţášķš ŕöŵ áñð îţš ƀöáŕð ţîļé. Îţ šţáŕţš ţĥé ţášķ'š ŵáîţîñĝ ĥéáṽý ŕûñš ƒîŕšţ îñ éáçĥ çöɱþûţéŕ'š ļîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
@@ -262654,30 +262552,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function taskFastPathOff() {
     switch (currentLanguage()) {
-      case "ar":
-        return `ترك المسار السريع`;
-      case "de":
-        return `Schnellspur verlassen`;
-      case "es":
-        return `Salir de la vía rápida`;
-      case "fr":
-        return `Quitter la voie rapide`;
-      case "ja":
-        return `優先ルートを外す`;
-      case "ko":
-        return `우선 처리 해제`;
-      case "pl":
-        return `Opuść szybką ścieżkę`;
-      case "pt-BR":
-        return `Sair da via rápida`;
-      case "ru":
-        return `Вернуть в очередь`;
-      case "vi":
-        return `Bỏ làm trước`;
-      case "zh-Hans":
-        return `离开优先通道`;
-      case "zh-Hant":
-        return `離開優先通道`;
       case "en-XA":
         return `[Ļéáṽé ƒášţ þáţĥ ~~~~~]`;
       case "ar-XB":
@@ -262687,30 +262561,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function taskFastPathOn() {
     switch (currentLanguage()) {
-      case "ar":
-        return `المسار السريع`;
-      case "de":
-        return `Schnellspur`;
-      case "es":
-        return `Vía rápida`;
-      case "fr":
-        return `Voie rapide`;
-      case "ja":
-        return `優先ルート`;
-      case "ko":
-        return `우선 처리`;
-      case "pl":
-        return `Szybka ścieżka`;
-      case "pt-BR":
-        return `Via rápida`;
-      case "ru":
-        return `Вне очереди`;
-      case "vi":
-        return `Làm trước`;
-      case "zh-Hans":
-        return `优先通道`;
-      case "zh-Hant":
-        return `優先通道`;
       case "en-XA":
         return `[Ƒášţ þáţĥ ~~~]`;
       case "ar-XB":
@@ -284652,6 +284502,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeDeviceRename,
     panelChangeDeviceTryAgain,
     panelChangeDictation,
+    panelChangeFastPathPresses,
     panelChangeFirstmateAccount,
     panelChangeFirstmateModel,
     panelChangeFont,
@@ -285217,6 +285068,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseDevicesOn,
     refuseEachNewCardWasAlreadyShown,
     refuseEveryProjectIsShown,
+    refuseFastPathButtonsAreOff,
     refuseFirstMateCannotControl,
     refuseFirstMateShownNow,
     refuseHatsAreHidden,
@@ -292453,6 +292305,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeDeviceRename": [],
     "panelChangeDeviceTryAgain": [],
     "panelChangeDictation": [],
+    "panelChangeFastPathPresses": [],
     "panelChangeFirstmateAccount": [],
     "panelChangeFirstmateModel": [],
     "panelChangeFont": [],
@@ -293018,6 +292871,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseDevicesOn": ["home"],
     "refuseEachNewCardWasAlreadyShown": [],
     "refuseEveryProjectIsShown": [],
+    "refuseFastPathButtonsAreOff": [],
     "refuseFirstMateCannotControl": [],
     "refuseFirstMateShownNow": [],
     "refuseHatsAreHidden": [],

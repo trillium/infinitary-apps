@@ -72,8 +72,6 @@
   "settingsAppearanceCrewModelNames": "船員模型名稱",
   "settingsAppearanceCrewModelNamesDescription": "船員只使用一個軌道時，顯示模型名稱。",
   "settingsAppearanceCrewNotGrouped": "船員動畫未分組",
-  "settingsAppearanceFastPathPresses": "優先通道按鈕",
-  "settingsAppearanceFastPathPressesDescription": "在任務記錄、任務列表列與看板卡片上顯示優先通道。它會讓該任務等待中的重型執行在每台電腦的佇列中最先開始。",
   "settingsAppearanceHeading": "外觀",
   "settingsAppearanceKeepMaximized": "讓卡片保持最大化",
   "settingsAppearanceKeepMaximizedDescription": "最大化一張卡片後，所有卡片都會保持最大化，直到你還原其中一張。",

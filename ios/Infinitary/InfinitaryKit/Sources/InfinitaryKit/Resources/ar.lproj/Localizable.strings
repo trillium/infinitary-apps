@@ -1562,8 +1562,8 @@
 "commandTaskCloseDoneWords" = "تم, إنهاء, منتهية, مكتملة, إغلاق, سجل, مهمة";
 "commandTaskEditTags" = "تعديل وسوم المهمة";
 "commandTaskEditTagsWords" = "وسوم, وسم, تصنيف, فئة, نوع, سجل, مهمة";
-"commandTaskFastPath" = "المسار السريع للمهمة أو تركه";
-"commandTaskFastPathWords" = "المسار السريع، عاجل، أولوية، أولاً، طابور، تشغيل ثقيل، مهمة";
+"commandTaskFastPath" = "Fast path or leave fast path for the task";
+"commandTaskFastPathWords" = "fast path, urgent, priority, first, queue, line, heavy run, task";
 "commandTaskMoveComputer" = "نقل المهمة إلى حاسوب آخر";
 "commandTaskMoveComputerWords" = "حاسوب, جهاز, نقل, سجل";
 "commandTaskSwitchModel" = "تبديل نموذج المهمة";
@@ -3200,15 +3200,15 @@
 "nowPanelBoardAskStartAgain" = "بدء %1$@ من جديد؟ يواصل فرد الطاقم في المحادثة نفسها ويستهلك من رصيد باقتك.";
 "nowPanelBoardBroughtCard" = "أُظهرت بطاقة الدمج الخاصة بها. وحده زر البطاقة نفسها يدمج.";
 "nowPanelBoardCancel" = "إلغاء";
-"nowPanelBoardCannotFastPath" = "لا يمكن لهذه اللوحة تغيير المسار السريع هنا.";
+"nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
 "nowPanelBoardCannotMove" = "لا يمكن لهذا اللوح نقل المهام إلى هنا.";
 "nowPanelBoardCannotPin" = "لا يمكن لهذا اللوح تثبيت المهام هنا.";
 "nowPanelBoardCardGone" = "لم تعد بطاقة الدمج الخاصة بها معروضة.";
 "nowPanelBoardDoneCardShown" = "عُرضت بطاقة %1$@.";
 "nowPanelBoardDoneContinued" = "طُلب من فرد الطاقم في %1$@ أن يواصل.";
 "nowPanelBoardDoneDropped" = "أُسقطت %1$@. يبقى سجلها.";
-"nowPanelBoardDoneFastPath" = "%1$@ على المسار السريع.";
-"nowPanelBoardDoneLeftFastPath" = "%1$@ غادرت المسار السريع.";
+"nowPanelBoardDoneFastPath" = "%1$@ is on the fast path.";
+"nowPanelBoardDoneLeftFastPath" = "%1$@ left the fast path.";
 "nowPanelBoardDonePinned" = "ثُبّتت %1$@ في أعلى المهام.";
 "nowPanelBoardDoneQueued" = "أُضيفت %1$@ إلى قائمة الانتظار. قد تبدأ فورًا.";
 "nowPanelBoardDoneStartedAgain" = "بدأت %1$@ من جديد كمهمة جديدة.";
@@ -3229,7 +3229,7 @@
 "nowPanelBoardEmptyQueued" = "لا شيء في قائمة الانتظار";
 "nowPanelBoardEmptyWaiting" = "لا شيء بانتظارك";
 "nowPanelBoardEmptyWorking" = "لا شيء قيد العمل";
-"nowPanelBoardFastPathDetail" = "تبدأ تشغيلاتها الثقيلة المنتظرة أولاً · فوراً";
+"nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "البحث في لوح المهام";
 "nowPanelBoardFindPlaceholder" = "البحث عن مهمة";
 "nowPanelBoardHint" = "الأسهم للتنقل · %1$@ للفتح · %2$@ للقائمة";
@@ -3238,7 +3238,7 @@
 "nowPanelBoardLandedAsks" = "أُفلتت البطاقة وتسأل مرة واحدة. الإلغاء يعيدها.";
 "nowPanelBoardLaneDropped" = "أُسقطت · 7 أيام";
 "nowPanelBoardLaneEarlier" = "نتائج بحث أقدم";
-"nowPanelBoardLeaveFastPathDetail" = "تعيد أولويتها السابقة · فوراً";
+"nowPanelBoardLeaveFastPathDetail" = "Puts its priority back · at once";
 "nowPanelBoardMenuContinue" = "متابعة";
 "nowPanelBoardMenuContinueDetail" = "يستأنف العمل من حيث توقف";
 "nowPanelBoardMenuDropDetail" = "يسأل مرة واحدة";
@@ -3381,6 +3381,7 @@
 "panelChangeDeviceRename" = "إعادة تسمية جهاز";
 "panelChangeDeviceTryAgain" = "إعادة محاولة حاسوب";
 "panelChangeDictation" = "الإملاء";
+"panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "حساب نائب القبطان";
 "panelChangeFirstmateModel" = "نموذج نائب القبطان";
 "panelChangeFont" = "الخطوط";
@@ -4741,6 +4742,7 @@
 "refuseDevicesOn" = "الأجهزة على %1$@";
 "refuseEachNewCardWasAlreadyShown" = "سبق عرض كل بطاقة جديدة";
 "refuseEveryProjectIsShown" = "كل المشاريع معروضة";
+"refuseFastPathButtonsAreOff" = "Fast path buttons are off in Settings, Appearance";
 "refuseFirstMateCannotControl" = "لا يمكن لهذا الكمبيوتر التحكم فيه";
 "refuseFirstMateShownNow" = "إنه معروض الآن";
 "refuseHatsAreHidden" = "القبعات مخفية";
@@ -4781,7 +4783,7 @@
 "refuseShowAStartedTaskThatCanSwitchModel" = "اعرض أولًا معلومات مهمة بدأت ويمكنها تبديل نموذجها";
 "refuseShowAStartedTasksRecordFirst" = "اعرض أولًا سجل مهمة بدأت";
 "refuseShowATaggableTasksRecordFirst" = "اعرض أولًا سجل مهمة لمشروعها وسوم";
-"refuseShowAnOpenTasksRecordFirst" = "اعرض أولاً سجل مهمة مفتوحة أو نشطة";
+"refuseShowAnOpenTasksRecordFirst" = "Show the record of an open or active task first";
 "refuseTabIsOnComputer" = "%2$@ على %1$@";
 "refuseThatTabIsAlreadyShown" = "علامة التبويب هذه معروضة بالفعل";
 "refuseThereIsNoOtherTabToGo" = "لا توجد علامة تبويب أخرى للانتقال إليها";
@@ -5118,8 +5120,8 @@
 "settingsAppearanceCrewModelNames" = "أسماء نماذج الطاقم";
 "settingsAppearanceCrewModelNamesDescription" = "إظهار أسماء النماذج ما دام أفراد الطاقم يشغلون مدارًا واحدًا فقط.";
 "settingsAppearanceCrewNotGrouped" = "رسوم الطاقم المتحركة بلا تجميع";
-"settingsAppearanceFastPathPresses" = "أزرار المسار السريع";
-"settingsAppearanceFastPathPressesDescription" = "اعرض المسار السريع في سجل المهمة وصفها في المهام وبطاقتها على اللوحة. يبدأ تشغيلاتها الثقيلة المنتظرة أولاً في طابور كل كمبيوتر.";
+"settingsAppearanceFastPathPresses" = "Fast path buttons";
+"settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceHeading" = "المظهر";
 "settingsAppearanceKeepMaximized" = "إبقاء البطاقات مكبّرة";
 "settingsAppearanceKeepMaximizedDescription" = "بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.";
@@ -8424,8 +8426,8 @@
 "taskBrowserStoppedTaskClosed" = "أُوقف عند إغلاق المهمة";
 "taskChecksRequiredNotReported" = "مطلوب، لم يُبلَّغ عنه";
 "taskChecksWaitingForBatch" = "بانتظار دفعتها";
-"taskFastPathOff" = "ترك المسار السريع";
-"taskFastPathOn" = "المسار السريع";
+"taskFastPathOff" = "Leave fast path";
+"taskFastPathOn" = "Fast path";
 "taskFilesListen" = "استمع";
 "taskFilesNone" = "لا تحمل أي بطاقة لهذه المهمة ملفًا أو صورة أو تسجيلًا أو مقطعًا صوتيًا بعد.";
 "taskFilesOpenPicture" = "فتح الصورة: %1$@";

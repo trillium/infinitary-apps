@@ -257,8 +257,6 @@
   "commandTaskCloseDoneWords": "تم, إنهاء, منتهية, مكتملة, إغلاق, سجل, مهمة",
   "commandTaskEditTags": "تعديل وسوم المهمة",
   "commandTaskEditTagsWords": "وسوم, وسم, تصنيف, فئة, نوع, سجل, مهمة",
-  "commandTaskFastPath": "المسار السريع للمهمة أو تركه",
-  "commandTaskFastPathWords": "المسار السريع، عاجل، أولوية، أولاً، طابور، تشغيل ثقيل، مهمة",
   "commandTaskMoveComputer": "نقل المهمة إلى حاسوب آخر",
   "commandTaskMoveComputerWords": "حاسوب, جهاز, نقل, سجل",
   "commandTaskSwitchModel": "تبديل نموذج المهمة",

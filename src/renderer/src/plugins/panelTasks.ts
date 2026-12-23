@@ -162,7 +162,7 @@ export function panelTasks(
   };
 }
 
-/** The host's answer to a frame's `tasks.run` or `tasks.pin`: the value carries the call's arguments. */
+/** The host's answer to a frame's `tasks.run`, `tasks.pin` or `tasks.fastPath`: the value carries the call's arguments. */
 export function frameTasksAction(
   tasks: PanelTasks,
 ): (id: string, value: unknown) => Promise<unknown> {

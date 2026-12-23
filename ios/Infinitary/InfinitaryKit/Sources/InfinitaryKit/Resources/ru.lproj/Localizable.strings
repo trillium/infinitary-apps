@@ -1562,8 +1562,8 @@
 "commandTaskCloseDoneWords" = "готово, завершить, завершена, выполнена, закрыть, журнал, задача";
 "commandTaskEditTags" = "Изменить метки задачи";
 "commandTaskEditTagsWords" = "метки, метка, ярлык, ярлыки, категория, вид, журнал, задача";
-"commandTaskFastPath" = "Поставить задачу вне очереди или вернуть";
-"commandTaskFastPathWords" = "вне очереди, срочно, приоритет, первым, очередь, тяжёлый запуск, задача";
+"commandTaskFastPath" = "Fast path or leave fast path for the task";
+"commandTaskFastPathWords" = "fast path, urgent, priority, first, queue, line, heavy run, task";
 "commandTaskMoveComputer" = "Перенести задачу на другой компьютер";
 "commandTaskMoveComputerWords" = "компьютер, mac, машина, перенести, устройство, журнал";
 "commandTaskSwitchModel" = "Сменить модель задачи";
@@ -3200,15 +3200,15 @@
 "nowPanelBoardAskStartAgain" = "Запустить задачу %1$@ снова? Её член экипажа продолжит в том же разговоре и будет расходовать лимит вашего тарифа.";
 "nowPanelBoardBroughtCard" = "Карточка слияния выведена вперёд. Слить можно только кнопкой на самой карточке.";
 "nowPanelBoardCancel" = "Отменить";
-"nowPanelBoardCannotFastPath" = "Эта доска не может здесь менять очерёдность.";
+"nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
 "nowPanelBoardCannotMove" = "Эта доска не может перемещать сюда задачи.";
 "nowPanelBoardCannotPin" = "Эта доска не может закреплять здесь задачи.";
 "nowPanelBoardCardGone" = "Её карточки слияния больше нет.";
 "nowPanelBoardDoneCardShown" = "Карточка задачи %1$@ показана.";
 "nowPanelBoardDoneContinued" = "Члену экипажа задачи %1$@ сказали продолжать.";
 "nowPanelBoardDoneDropped" = "Задача %1$@ снята. Её журнал сохранён.";
-"nowPanelBoardDoneFastPath" = "%1$@ идёт вне очереди.";
-"nowPanelBoardDoneLeftFastPath" = "%1$@ возвращена в обычную очередь.";
+"nowPanelBoardDoneFastPath" = "%1$@ is on the fast path.";
+"nowPanelBoardDoneLeftFastPath" = "%1$@ left the fast path.";
 "nowPanelBoardDonePinned" = "Задача %1$@ закреплена вверху списка задач.";
 "nowPanelBoardDoneQueued" = "Задача %1$@ в очереди. Она может начаться сразу.";
 "nowPanelBoardDoneStartedAgain" = "Задача %1$@ снова запущена как новая задача.";
@@ -3229,7 +3229,7 @@
 "nowPanelBoardEmptyQueued" = "В очереди пусто";
 "nowPanelBoardEmptyWaiting" = "Вас ничего не ждёт";
 "nowPanelBoardEmptyWorking" = "В работе пусто";
-"nowPanelBoardFastPathDetail" = "Её ожидающие тяжёлые запуски стартуют первыми · сразу";
+"nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "Поиск по доске задач";
 "nowPanelBoardFindPlaceholder" = "Найти задачу";
 "nowPanelBoardHint" = "Стрелки — перемещение · %1$@ — открыть · %2$@ — меню";
@@ -3238,7 +3238,7 @@
 "nowPanelBoardLandedAsks" = "Плитка опущена и спросит один раз. «Отменить» вернёт её.";
 "nowPanelBoardLaneDropped" = "снято · 7 д";
 "nowPanelBoardLaneEarlier" = "более ранние совпадения";
-"nowPanelBoardLeaveFastPathDetail" = "Возвращает прежний приоритет · сразу";
+"nowPanelBoardLeaveFastPathDetail" = "Puts its priority back · at once";
 "nowPanelBoardMenuContinue" = "Продолжить";
 "nowPanelBoardMenuContinueDetail" = "Продолжает работу с места остановки";
 "nowPanelBoardMenuDropDetail" = "Спросит один раз";
@@ -3381,6 +3381,7 @@
 "panelChangeDeviceRename" = "Переименовать устройство";
 "panelChangeDeviceTryAgain" = "Повторить попытку для компьютера";
 "panelChangeDictation" = "Диктовка";
+"panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "Аккаунт старпома";
 "panelChangeFirstmateModel" = "Модель старпома";
 "panelChangeFont" = "Шрифты";
@@ -4741,6 +4742,7 @@
 "refuseDevicesOn" = "Раздел «Устройства» доступен только там: %1$@";
 "refuseEachNewCardWasAlreadyShown" = "Все новые карточки уже показаны";
 "refuseEveryProjectIsShown" = "Показаны все проекты";
+"refuseFastPathButtonsAreOff" = "Fast path buttons are off in Settings, Appearance";
 "refuseFirstMateCannotControl" = "Этот компьютер не может им управлять";
 "refuseFirstMateShownNow" = "Он показан сейчас";
 "refuseHatsAreHidden" = "Шляпы скрыты";
@@ -4781,7 +4783,7 @@
 "refuseShowAStartedTaskThatCanSwitchModel" = "Сначала покажите сведения запущенной задачи, которая может сменить модель";
 "refuseShowAStartedTasksRecordFirst" = "Сначала покажите журнал запущенной задачи";
 "refuseShowATaggableTasksRecordFirst" = "Сначала покажите журнал задачи, в проекте которой есть метки";
-"refuseShowAnOpenTasksRecordFirst" = "Сначала покажите запись открытой или активной задачи";
+"refuseShowAnOpenTasksRecordFirst" = "Show the record of an open or active task first";
 "refuseTabIsOnComputer" = "Раздел «%2$@» есть только на компьютере %1$@";
 "refuseThatTabIsAlreadyShown" = "Эта вкладка уже показана";
 "refuseThereIsNoOtherTabToGo" = "Нет другой вкладки для перехода";
@@ -5118,8 +5120,8 @@
 "settingsAppearanceCrewModelNames" = "Названия моделей экипажа";
 "settingsAppearanceCrewModelNamesDescription" = "Показывать названия моделей, пока члены экипажа занимают только одну орбиту.";
 "settingsAppearanceCrewNotGrouped" = "Анимация экипажа без групп";
-"settingsAppearanceFastPathPresses" = "Кнопки «Вне очереди»";
-"settingsAppearanceFastPathPressesDescription" = "Показывает «Вне очереди» в записи задачи, её строке в «Задачах» и плитке на доске. Ожидающие тяжёлые запуски задачи стартуют первыми в очереди каждого компьютера.";
+"settingsAppearanceFastPathPresses" = "Fast path buttons";
+"settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceHeading" = "Оформление";
 "settingsAppearanceKeepMaximized" = "Оставлять карточки развёрнутыми";
 "settingsAppearanceKeepMaximizedDescription" = "Если развернуть карточку, все карточки остаются развёрнутыми, пока вы не вернёте одной из них прежний размер.";
@@ -8424,8 +8426,8 @@
 "taskBrowserStoppedTaskClosed" = "остановлен при закрытии задачи";
 "taskChecksRequiredNotReported" = "обязательна, не сообщила";
 "taskChecksWaitingForBatch" = "ждёт своего пакета";
-"taskFastPathOff" = "Вернуть в очередь";
-"taskFastPathOn" = "Вне очереди";
+"taskFastPathOff" = "Leave fast path";
+"taskFastPathOn" = "Fast path";
 "taskFilesListen" = "Слушать";
 "taskFilesNone" = "Ни в одной карточке этой задачи пока нет файла, изображения, записи или звукового фрагмента.";
 "taskFilesOpenPicture" = "Открыть изображение: %1$@";

@@ -110,7 +110,7 @@ export const Row = memo(function Row({
   startBusy?: boolean;
   onStart?: (task: PanelTaskRow) => void;
   onFocusStart?: (start: HTMLElement, row: HTMLElement, task: PanelTaskRow) => void;
-  /** The row's pin, on a panel that pins tasks and a row with a task behind it (`rowControlsOf`). */
+  /** The row's pin, on a panel that pins tasks and a row with a task behind it (`rowControlsOf`; Fast path comes from `isOnFastPath` instead, so the phones' reading has none). */
   onPin?: ((task: PanelTaskRow) => void) | undefined;
   /** The row's Fast path or Leave fast path, where the panel offers it and the task is open or active. */
   onFastPath?: ((task: PanelTaskRow) => void) | undefined;

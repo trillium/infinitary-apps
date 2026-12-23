@@ -1562,8 +1562,8 @@
 "commandTaskCloseDoneWords" = "完成, 结束, 已完成, 做完, 关闭, 记录, 任务";
 "commandTaskEditTags" = "编辑任务的标签";
 "commandTaskEditTagsWords" = "标签, 标记, 分类, 类别, 记录, 任务";
-"commandTaskFastPath" = "将任务设为优先通道或取消";
-"commandTaskFastPathWords" = "优先通道, 紧急, 优先级, 最先, 队列, 重型运行, 任务";
+"commandTaskFastPath" = "Fast path or leave fast path for the task";
+"commandTaskFastPathWords" = "fast path, urgent, priority, first, queue, line, heavy run, task";
 "commandTaskMoveComputer" = "将任务移到另一台电脑";
 "commandTaskMoveComputerWords" = "电脑, 计算机, 设备, 移动, 迁移, 记录";
 "commandTaskSwitchModel" = "切换任务的模型";
@@ -3200,15 +3200,15 @@
 "nowPanelBoardAskStartAgain" = "再次开始 %1$@ 吗？它的船员会在同一段对话中继续，并消耗你的套餐额度。";
 "nowPanelBoardBroughtCard" = "已把它的合并卡片调到前面。只有卡片自己的按钮能合并。";
 "nowPanelBoardCancel" = "取消";
-"nowPanelBoardCannotFastPath" = "此看板无法在这里更改优先通道。";
+"nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
 "nowPanelBoardCannotMove" = "这个看板不能把任务移到这里。";
 "nowPanelBoardCannotPin" = "这个看板不能在这里固定任务。";
 "nowPanelBoardCardGone" = "它的合并卡片已不再显示。";
 "nowPanelBoardDoneCardShown" = "已显示 %1$@ 的卡片。";
 "nowPanelBoardDoneContinued" = "已告诉 %1$@ 的船员继续。";
 "nowPanelBoardDoneDropped" = "%1$@ 已放弃。它的记录会保留。";
-"nowPanelBoardDoneFastPath" = "%1$@ 已进入优先通道。";
-"nowPanelBoardDoneLeftFastPath" = "%1$@ 已离开优先通道。";
+"nowPanelBoardDoneFastPath" = "%1$@ is on the fast path.";
+"nowPanelBoardDoneLeftFastPath" = "%1$@ left the fast path.";
 "nowPanelBoardDonePinned" = "%1$@ 已固定在任务顶部。";
 "nowPanelBoardDoneQueued" = "%1$@ 已排队。它可能会立即开始。";
 "nowPanelBoardDoneStartedAgain" = "%1$@ 已作为新任务重新开始。";
@@ -3229,7 +3229,7 @@
 "nowPanelBoardEmptyQueued" = "没有排队的任务";
 "nowPanelBoardEmptyWaiting" = "没有等你处理的事";
 "nowPanelBoardEmptyWorking" = "没有进行中的任务";
-"nowPanelBoardFastPathDetail" = "让它等待中的重型运行最先开始 · 立即生效";
+"nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "在任务看板中查找";
 "nowPanelBoardFindPlaceholder" = "查找任务";
 "nowPanelBoardHint" = "方向键移动 · %1$@ 打开 · %2$@ 菜单";
@@ -3238,7 +3238,7 @@
 "nowPanelBoardLandedAsks" = "任务已放下，会询问一次。取消会把它放回原处。";
 "nowPanelBoardLaneDropped" = "已放弃 · 7 天";
 "nowPanelBoardLaneEarlier" = "更早的匹配";
-"nowPanelBoardLeaveFastPathDetail" = "恢复原来的优先级 · 立即生效";
+"nowPanelBoardLeaveFastPathDetail" = "Puts its priority back · at once";
 "nowPanelBoardMenuContinue" = "继续";
 "nowPanelBoardMenuContinueDetail" = "从停下的地方接着工作";
 "nowPanelBoardMenuDropDetail" = "询问一次";
@@ -3381,6 +3381,7 @@
 "panelChangeDeviceRename" = "重命名设备";
 "panelChangeDeviceTryAgain" = "重试电脑";
 "panelChangeDictation" = "听写";
+"panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "大副的账号";
 "panelChangeFirstmateModel" = "大副的模型";
 "panelChangeFont" = "字体";
@@ -4741,6 +4742,7 @@
 "refuseDevicesOn" = "设备在 %1$@ 上";
 "refuseEachNewCardWasAlreadyShown" = "每张新卡片都已显示过";
 "refuseEveryProjectIsShown" = "所有项目都已显示";
+"refuseFastPathButtonsAreOff" = "Fast path buttons are off in Settings, Appearance";
 "refuseFirstMateCannotControl" = "这台电脑无法控制它";
 "refuseFirstMateShownNow" = "已在显示";
 "refuseHatsAreHidden" = "帽子已隐藏";
@@ -4781,7 +4783,7 @@
 "refuseShowAStartedTaskThatCanSwitchModel" = "请先显示一个已开始且可以切换模型的任务的信息";
 "refuseShowAStartedTasksRecordFirst" = "请先显示一个已开始任务的记录";
 "refuseShowATaggableTasksRecordFirst" = "请先显示一个所在项目有标签的任务的记录";
-"refuseShowAnOpenTasksRecordFirst" = "请先显示一个未完成或进行中任务的记录";
+"refuseShowAnOpenTasksRecordFirst" = "Show the record of an open or active task first";
 "refuseTabIsOnComputer" = "%2$@ 在 %1$@ 上";
 "refuseThatTabIsAlreadyShown" = "该标签页已在显示";
 "refuseThereIsNoOtherTabToGo" = "没有其他标签页可前往";
@@ -5118,8 +5120,8 @@
 "settingsAppearanceCrewModelNames" = "船员模型名称";
 "settingsAppearanceCrewModelNamesDescription" = "船员只使用一个轨道时显示模型名称。";
 "settingsAppearanceCrewNotGrouped" = "船员动画未分组";
-"settingsAppearanceFastPathPresses" = "优先通道按钮";
-"settingsAppearanceFastPathPressesDescription" = "在任务记录、任务列表行和看板卡片上显示优先通道。它会让该任务等待中的重型运行在每台电脑的队列里最先开始。";
+"settingsAppearanceFastPathPresses" = "Fast path buttons";
+"settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceHeading" = "外观";
 "settingsAppearanceKeepMaximized" = "保持卡片最大化";
 "settingsAppearanceKeepMaximizedDescription" = "最大化一张卡片后，所有卡片都会保持最大化，直到你还原其中一张。";
@@ -8424,8 +8426,8 @@
 "taskBrowserStoppedTaskClosed" = "任务关闭时已停止";
 "taskChecksRequiredNotReported" = "必需，未报告";
 "taskChecksWaitingForBatch" = "等待这批改动";
-"taskFastPathOff" = "离开优先通道";
-"taskFastPathOn" = "优先通道";
+"taskFastPathOff" = "Leave fast path";
+"taskFastPathOn" = "Fast path";
 "taskFilesListen" = "收听";
 "taskFilesNone" = "这个任务的卡片还没有文件、图片、录屏或声音片段。";
 "taskFilesOpenPicture" = "打开图片：%1$@";

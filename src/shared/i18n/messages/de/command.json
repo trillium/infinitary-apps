@@ -257,8 +257,6 @@
   "commandTaskCloseDoneWords": "erledigt, fertig, beenden, abgeschlossen, abschließen, schließen, Protokoll, Aufgabe",
   "commandTaskEditTags": "Tags der Aufgabe bearbeiten",
   "commandTaskEditTagsWords": "Tags, Tag, Label, Etikett, Kategorie, Art, Protokoll, Aufgabe",
-  "commandTaskFastPath": "Schnellspur der Aufgabe setzen oder verlassen",
-  "commandTaskFastPathWords": "Schnellspur, dringend, Priorität, zuerst, Warteschlange, Schlange, schwerer Lauf, Aufgabe",
   "commandTaskMoveComputer": "Aufgabe auf einen anderen Computer verschieben",
   "commandTaskMoveComputerWords": "Computer, Mac, Rechner, verschieben, Gerät, Protokoll",
   "commandTaskSwitchModel": "Modell der Aufgabe wechseln",

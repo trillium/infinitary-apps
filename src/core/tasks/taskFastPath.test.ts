@@ -42,7 +42,7 @@ describe("the captain's fast path on a task record", () => {
     }
   });
 
-  it("goes to normal when no press wrote the priority 0, and when the last entry was a leave", () => {
+  it("goes to normal when no priority other than 0 was ever written, and to the last one after a leave", () => {
     const f = fixture();
     try {
       f.tasks.updateFields("work", { priority: 0 }, "host");
@@ -52,6 +52,21 @@ describe("the captain's fast path on a task record", () => {
       f.tasks.setFastPath("work", true, { actor: "captain" });
       f.tasks.setFastPath("work", false, { actor: "captain" });
       expect(f.tasks.get("work")?.priority).toBe(3);
+      f.tasks.updateFields("work", { priority: 0 }, "host");
+      f.tasks.setFastPath("work", false, { actor: "captain" });
+      expect(f.tasks.get("work")?.priority).toBe(3);
+    } finally {
+      f.protocol.dispose();
+      f.db.close();
+    }
+  });
+
+  it("restores the priority the first mate set after the press, not the one the press replaced", () => {
+    const f = fixture();
+    try {
+      f.tasks.updateFields("work", { priority: 1 }, "host");
+      f.tasks.setFastPath("work", true, { actor: "captain" });
+      f.tasks.updateFields("work", { priority: 2 }, "host");
       f.tasks.updateFields("work", { priority: 0 }, "host");
       f.tasks.setFastPath("work", false, { actor: "captain" });
       expect(f.tasks.get("work")?.priority).toBe(2);

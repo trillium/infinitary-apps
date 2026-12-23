@@ -107,6 +107,8 @@ commandPanelsGoToWords
 commandProjectFocusGroup
 commandProjectFocusOn
 commandProjectFocusOnWords
+commandTaskFastPath
+commandTaskFastPathWords
 commandTasksGoTo
 commandTasksGoToWords
 commandTrailExport
@@ -253,6 +255,11 @@ listenWordsSummary
 listenWordsUp
 listenWordsYes
 menuExportTrail
+nowPanelBoardCannotFastPath
+nowPanelBoardDoneFastPath
+nowPanelBoardDoneLeftFastPath
+nowPanelBoardFastPathDetail
+nowPanelBoardLeaveFastPathDetail
 nowPanelRowSnoozedUntil
 panelChangeAccountUseWhen
 panelChangeBuildContents
@@ -261,6 +268,7 @@ panelChangeCrewFinishesDeclared
 panelChangeCrewSimpleOnly
 panelChangeCursorlessCardCursor
 panelChangeCursorlessEngine
+panelChangeFastPathPresses
 panelChangeHats
 panelChangeHatsLineHeight
 panelChangeModelUseWhen
@@ -304,6 +312,7 @@ placeUseWhenWaitModelsLater
 placeUseWhenWaitModelsOpen
 placeUseWhenWaitOpen
 refuseCursorlessIsOff
+refuseFastPathButtonsAreOff
 refuseHatsAreHidden
 refuseHatsInBrowserPage
 refuseNoCardIsNew
@@ -313,6 +322,7 @@ refuseNoPanelsToGoTo
 refuseNoTrailInABrowser
 refuseOnlyAnOpenCardCanBeSnoozed
 refuseProjectFocusedNow
+refuseShowAnOpenTasksRecordFirst
 refuseTonightIsOfferedUntil8
 refuseUpdatesAreOffInThisBuild
 secretsAskDropChanged
@@ -350,6 +360,8 @@ settingsAppearanceCrewFinishesDeclared
 settingsAppearanceCrewFinishesDeclaredDescription
 settingsAppearanceCrewModelNames
 settingsAppearanceCrewModelNamesDescription
+settingsAppearanceFastPathPresses
+settingsAppearanceFastPathPressesDescription
 settingsAppearanceNewOpensCards
 settingsAppearanceNewOpensCardsDescription
 settingsAppearanceSendOpensConversation
@@ -726,6 +738,8 @@ shellPanelSearchGroup
 shellPanelSearchLabel
 shellTaskSearchGroup
 shellTaskSearchLabel
+taskFastPathOff
+taskFastPathOn
 uiCardListNoProject
 uiCardSnoozedUntil
 uiSnoozeHour

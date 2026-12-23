@@ -929,6 +929,7 @@ function windowFacts(s: ShellState): WindowFacts {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && closeDoneButton(id) !== null;
     })(),
+    fastPathPressesOff: useShellStore.getState().fastPathPresses === false,
     taskFastPath: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && fastPathButton(id) !== null;

@@ -140,6 +140,7 @@ export function RecordPaneChrome({
 }) {
   const shownKey = useDrawnTaskKey(taskKey ?? "");
   const keyCut = useCutWords(taskKey ? shownKey : undefined);
+  const fastPathKeys = useCommandKeys("task.fast-path");
   // The find field stands where the status reason and the key were while it is open.
   const findField = useCardFindField();
   const findRoom = useFindFieldRoom();
@@ -261,6 +262,8 @@ export function RecordPaneChrome({
           {fastPath && taskKey ? (
             <IconButton
               label={fastPathActionLabel(fastPath.on, shownKey)}
+              keys={fastPathKeys.keys}
+              aria-keyshortcuts={fastPathKeys["aria-keyshortcuts"]}
               size={28}
               data-record-fast-path={fastPath.on ? "on" : "off"}
               aria-pressed={fastPath.on ? "true" : "false"}

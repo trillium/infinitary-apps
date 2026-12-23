@@ -257,8 +257,6 @@
   "commandTaskCloseDoneWords": "hecho, terminar, terminada, completar, cerrar, registro, tarea",
   "commandTaskEditTags": "Editar las etiquetas de la tarea",
   "commandTaskEditTagsWords": "etiquetas, etiqueta, tag, categoría, tipo, registro, tarea",
-  "commandTaskFastPath": "Poner la tarea en vía rápida o sacarla",
-  "commandTaskFastPathWords": "vía rápida, urgente, prioridad, primero, cola, ejecución pesada, tarea",
   "commandTaskMoveComputer": "Mover la tarea a otra computadora",
   "commandTaskMoveComputerWords": "computadora, equipo, mover, dispositivo, registro",
   "commandTaskSwitchModel": "Cambiar el modelo de la tarea",

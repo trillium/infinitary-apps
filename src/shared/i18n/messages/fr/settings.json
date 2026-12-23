@@ -76,8 +76,6 @@
   "settingsAppearanceCrewModelNames": "Noms des modèles de l’équipage",
   "settingsAppearanceCrewModelNamesDescription": "Afficher les noms des modèles tant que les équipiers n’occupent qu’une seule orbite.",
   "settingsAppearanceCrewNotGrouped": "Animation de l’équipage sans groupes",
-  "settingsAppearanceFastPathPresses": "Boutons de voie rapide",
-  "settingsAppearanceFastPathPressesDescription": "Affiche Voie rapide sur le dossier d'une tâche, sa ligne dans Tâches et sa tuile du tableau. Elle lance d'abord ses exécutions lourdes en attente dans la file de chaque ordinateur.",
   "settingsAppearanceHeading": "Apparence",
   "settingsAppearanceKeepMaximized": "Garder les cartes agrandies",
   "settingsAppearanceKeepMaximizedDescription": "Après avoir agrandi une carte, toutes les cartes restent agrandies jusqu’à ce que vous en restauriez une.",

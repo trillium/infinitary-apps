@@ -1562,8 +1562,8 @@
 "commandTaskCloseDoneWords" = "xong, hoàn tất, hoàn thành, đóng, hồ sơ, tác vụ";
 "commandTaskEditTags" = "Sửa nhãn của tác vụ";
 "commandTaskEditTagsWords" = "nhãn, danh mục, loại, hồ sơ, tác vụ";
-"commandTaskFastPath" = "Làm trước hoặc bỏ làm trước tác vụ";
-"commandTaskFastPathWords" = "làm trước, khẩn cấp, ưu tiên, đầu tiên, hàng đợi, lượt chạy nặng, tác vụ";
+"commandTaskFastPath" = "Fast path or leave fast path for the task";
+"commandTaskFastPathWords" = "fast path, urgent, priority, first, queue, line, heavy run, task";
 "commandTaskMoveComputer" = "Chuyển tác vụ sang máy tính khác";
 "commandTaskMoveComputerWords" = "máy tính, mac, di chuyển, thiết bị, hồ sơ";
 "commandTaskSwitchModel" = "Chuyển mô hình của tác vụ";
@@ -3200,15 +3200,15 @@
 "nowPanelBoardAskStartAgain" = "Khởi chạy lại %1$@? Thủy thủ phụ trách sẽ tiếp tục trong cùng cuộc trò chuyện và dùng hạn mức gói của bạn.";
 "nowPanelBoardBroughtCard" = "Đã đưa thẻ gộp lên phía trước. Chỉ nút trên chính thẻ đó mới thực hiện gộp.";
 "nowPanelBoardCancel" = "Hủy";
-"nowPanelBoardCannotFastPath" = "Bảng này không thể đổi làm trước ở đây.";
+"nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
 "nowPanelBoardCannotMove" = "Bảng này không thể di chuyển tác vụ tại đây.";
 "nowPanelBoardCannotPin" = "Bảng này không thể ghim tác vụ tại đây.";
 "nowPanelBoardCardGone" = "Thẻ gộp của tác vụ không còn mở nữa.";
 "nowPanelBoardDoneCardShown" = "Đã hiện thẻ của %1$@.";
 "nowPanelBoardDoneContinued" = "Đã báo thủy thủ của %1$@ tiếp tục.";
 "nowPanelBoardDoneDropped" = "Đã bỏ qua %1$@. Hồ sơ của tác vụ vẫn được giữ lại.";
-"nowPanelBoardDoneFastPath" = "%1$@ đang được làm trước.";
-"nowPanelBoardDoneLeftFastPath" = "%1$@ đã bỏ làm trước.";
+"nowPanelBoardDoneFastPath" = "%1$@ is on the fast path.";
+"nowPanelBoardDoneLeftFastPath" = "%1$@ left the fast path.";
 "nowPanelBoardDonePinned" = "Đã ghim %1$@ lên đầu mục Tác vụ.";
 "nowPanelBoardDoneQueued" = "%1$@ đã vào hàng chờ. Tác vụ có thể bắt đầu ngay.";
 "nowPanelBoardDoneStartedAgain" = "%1$@ đã khởi chạy lại thành tác vụ mới.";
@@ -3229,7 +3229,7 @@
 "nowPanelBoardEmptyQueued" = "Không có gì đang xếp hàng";
 "nowPanelBoardEmptyWaiting" = "Không có gì đang chờ bạn";
 "nowPanelBoardEmptyWorking" = "Không có gì đang làm";
-"nowPanelBoardFastPathDetail" = "Chạy trước các lượt chạy nặng đang chờ · ngay lập tức";
+"nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "Tìm trên bảng tác vụ";
 "nowPanelBoardFindPlaceholder" = "Tìm một tác vụ";
 "nowPanelBoardHint" = "Phím mũi tên di chuyển · %1$@ mở · %2$@ menu";
@@ -3238,7 +3238,7 @@
 "nowPanelBoardLandedAsks" = "Ô đã thả và sẽ hỏi lại một lần. Hủy để trả về chỗ cũ.";
 "nowPanelBoardLaneDropped" = "đã bỏ qua · 7 ng";
 "nowPanelBoardLaneEarlier" = "kết quả cũ hơn";
-"nowPanelBoardLeaveFastPathDetail" = "Trả lại mức ưu tiên cũ · ngay lập tức";
+"nowPanelBoardLeaveFastPathDetail" = "Puts its priority back · at once";
 "nowPanelBoardMenuContinue" = "Tiếp tục";
 "nowPanelBoardMenuContinueDetail" = "Làm tiếp từ chỗ đã dừng";
 "nowPanelBoardMenuDropDetail" = "Hỏi lại một lần";
@@ -3381,6 +3381,7 @@
 "panelChangeDeviceRename" = "Đổi tên thiết bị";
 "panelChangeDeviceTryAgain" = "Thử lại một máy tính";
 "panelChangeDictation" = "Nhập giọng nói";
+"panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "Tài khoản của thuyền phó";
 "panelChangeFirstmateModel" = "Mô hình của thuyền phó";
 "panelChangeFont" = "Phông chữ";
@@ -4741,6 +4742,7 @@
 "refuseDevicesOn" = "Thiết bị nằm trên %1$@";
 "refuseEachNewCardWasAlreadyShown" = "Tất cả các thẻ mới đều đã được hiển thị";
 "refuseEveryProjectIsShown" = "Tất cả các dự án đều đang hiển thị";
+"refuseFastPathButtonsAreOff" = "Fast path buttons are off in Settings, Appearance";
 "refuseFirstMateCannotControl" = "Máy tính này không thể điều khiển nó";
 "refuseFirstMateShownNow" = "Thuyền phó này đang được hiện";
 "refuseHatsAreHidden" = "Các mũ đang bị ẩn";
@@ -4781,7 +4783,7 @@
 "refuseShowAStartedTaskThatCanSwitchModel" = "Hãy mở phần Thông tin của một tác vụ đã khởi chạy có thể chuyển mô hình trước";
 "refuseShowAStartedTasksRecordFirst" = "Hãy mở hồ sơ của một tác vụ đã khởi chạy trước";
 "refuseShowATaggableTasksRecordFirst" = "Hãy mở hồ sơ của một tác vụ thuộc dự án có nhãn trước";
-"refuseShowAnOpenTasksRecordFirst" = "Hãy hiện bản ghi của một tác vụ đang mở hoặc đang chạy trước";
+"refuseShowAnOpenTasksRecordFirst" = "Show the record of an open or active task first";
 "refuseTabIsOnComputer" = "%2$@ nằm trên %1$@";
 "refuseThatTabIsAlreadyShown" = "Thẻ mục đó đang hiển thị rồi";
 "refuseThereIsNoOtherTabToGo" = "Không có thẻ mục nào khác để chuyển tới";
@@ -5118,8 +5120,8 @@
 "settingsAppearanceCrewModelNames" = "Tên mô hình của thủy thủ đoàn";
 "settingsAppearanceCrewModelNamesDescription" = "Hiển thị tên mô hình khi các thủy thủ chỉ dùng một quỹ đạo.";
 "settingsAppearanceCrewNotGrouped" = "Hình động thủy thủ đoàn không nhóm";
-"settingsAppearanceFastPathPresses" = "Nút làm trước";
-"settingsAppearanceFastPathPressesDescription" = "Hiện Làm trước trên bản ghi của một tác vụ, dòng của nó trong Tác vụ và ô trên bảng. Nó khởi chạy các lượt chạy nặng đang chờ của tác vụ trước tiên trong hàng đợi của mỗi máy tính.";
+"settingsAppearanceFastPathPresses" = "Fast path buttons";
+"settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceHeading" = "Giao diện";
 "settingsAppearanceKeepMaximized" = "Giữ thẻ ở trạng thái phóng to";
 "settingsAppearanceKeepMaximizedDescription" = "Sau khi bạn phóng to một thẻ, mọi thẻ đều giữ nguyên trạng thái phóng to cho đến khi bạn thu nhỏ lại một thẻ.";
@@ -8424,8 +8426,8 @@
 "taskBrowserStoppedTaskClosed" = "đã dừng khi tác vụ đóng";
 "taskChecksRequiredNotReported" = "bắt buộc, chưa báo cáo";
 "taskChecksWaitingForBatch" = "đang chờ lô gộp";
-"taskFastPathOff" = "Bỏ làm trước";
-"taskFastPathOn" = "Làm trước";
+"taskFastPathOff" = "Leave fast path";
+"taskFastPathOn" = "Fast path";
 "taskFilesListen" = "Nghe";
 "taskFilesNone" = "Chưa có thẻ nào của tác vụ này chứa tệp, ảnh, bản ghi hay đoạn âm thanh.";
 "taskFilesOpenPicture" = "Mở ảnh: %1$@";

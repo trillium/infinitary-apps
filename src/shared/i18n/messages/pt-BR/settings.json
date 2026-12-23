@@ -76,8 +76,6 @@
   "settingsAppearanceCrewModelNames": "Nomes dos modelos da tripulação",
   "settingsAppearanceCrewModelNamesDescription": "Mostra os nomes dos modelos enquanto os tripulantes usam só uma órbita.",
   "settingsAppearanceCrewNotGrouped": "Animação da tripulação sem agrupar",
-  "settingsAppearanceFastPathPresses": "Botões de via rápida",
-  "settingsAppearanceFastPathPressesDescription": "Mostra Via rápida no registro de uma tarefa, na linha dela em Tarefas e no bloco do quadro. Ela inicia primeiro as execuções pesadas em espera na fila de cada computador.",
   "settingsAppearanceHeading": "Aparência",
   "settingsAppearanceKeepMaximized": "Manter os cartões maximizados",
   "settingsAppearanceKeepMaximizedDescription": "Depois que você maximiza um cartão, todos ficam maximizados até você restaurar um.",

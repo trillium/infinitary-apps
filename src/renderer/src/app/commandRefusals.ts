@@ -144,6 +144,8 @@ export type WindowFacts = {
   taskEditTags?: boolean;
   /** The shown record draws its Fast path press: open or active work, with the presses on. */
   taskFastPath?: boolean;
+  /** Settings, Appearance has the Fast path buttons off, so no record draws one. */
+  fastPathPressesOff?: boolean;
   answerDoneReady?: boolean;
   /** The shown card offers Share in its menu (docs/card-links.md). */
   shareReady?: boolean;
@@ -563,7 +565,11 @@ const REFUSALS: Readonly<
   "task.close-done": (_s, facts) =>
     facts.taskCloseDone ? null : m.refuseShowAStartedTasksRecordFirst(),
   "task.fast-path": (_s, facts) =>
-    facts.taskFastPath ? null : m.refuseShowAnOpenTasksRecordFirst(),
+    facts.taskFastPath
+      ? null
+      : facts.fastPathPressesOff
+        ? m.refuseFastPathButtonsAreOff()
+        : m.refuseShowAnOpenTasksRecordFirst(),
   "task.edit-tags": (_s, facts) =>
     facts.taskEditTags ? null : m.refuseShowATaggableTasksRecordFirst(),
   "cards.show-browser": (s) => tabRefusal(s, "cards.show-browser"),

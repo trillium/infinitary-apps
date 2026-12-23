@@ -1945,8 +1945,8 @@
     <string name="commandTaskCloseDoneWords">concluído, concluir, terminar, terminado, completo, encerrar, fechar, registro, tarefa</string>
     <string name="commandTaskEditTags">Editar as etiquetas da tarefa</string>
     <string name="commandTaskEditTagsWords">etiquetas, etiqueta, tag, categoria, tipo, registro, tarefa</string>
-    <string name="commandTaskFastPath">Pôr a tarefa na via rápida ou tirá-la</string>
-    <string name="commandTaskFastPathWords">via rápida, urgente, prioridade, primeiro, fila, execução pesada, tarefa</string>
+    <string name="commandTaskFastPath">Fast path or leave fast path for the task</string>
+    <string name="commandTaskFastPathWords">fast path, urgent, priority, first, queue, line, heavy run, task</string>
     <string name="commandTaskMoveComputer">Mover a tarefa para outro computador</string>
     <string name="commandTaskMoveComputerWords">computador, máquina, mover, dispositivo, registro</string>
     <string name="commandTaskSwitchModel">Trocar o modelo da tarefa</string>
@@ -3792,15 +3792,15 @@
     <string name="nowPanelBoardAskStartAgain">Iniciar %1$s de novo? O tripulante dela continua na mesma conversa e gasta a franquia do seu plano.</string>
     <string name="nowPanelBoardBroughtCard">O cartão de mesclagem dela veio para a frente. Só o botão do próprio cartão mescla.</string>
     <string name="nowPanelBoardCancel">Cancelar</string>
-    <string name="nowPanelBoardCannotFastPath">Este quadro não pode mudar a via rápida aqui.</string>
+    <string name="nowPanelBoardCannotFastPath">This board cannot change the fast path here.</string>
     <string name="nowPanelBoardCannotMove">Este quadro não pode mover tarefas para cá.</string>
     <string name="nowPanelBoardCannotPin">Este quadro não pode fixar tarefas aqui.</string>
     <string name="nowPanelBoardCardGone">O cartão de mesclagem dela não está mais aberto.</string>
     <string name="nowPanelBoardDoneCardShown">O cartão de %1$s está à mostra.</string>
     <string name="nowPanelBoardDoneContinued">O tripulante de %1$s foi avisado para continuar.</string>
     <string name="nowPanelBoardDoneDropped">%1$s abandonada. O registro dela fica.</string>
-    <string name="nowPanelBoardDoneFastPath">%1$s está na via rápida.</string>
-    <string name="nowPanelBoardDoneLeftFastPath">%1$s saiu da via rápida.</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s is on the fast path.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s left the fast path.</string>
     <string name="nowPanelBoardDonePinned">%1$s está fixada no topo de Tarefas.</string>
     <string name="nowPanelBoardDoneQueued">%1$s está na fila. Pode iniciar na hora.</string>
     <string name="nowPanelBoardDoneStartedAgain">%1$s foi iniciada de novo como uma tarefa nova.</string>
@@ -3826,7 +3826,7 @@
     <string name="nowPanelBoardEmptyQueued">Nada na fila</string>
     <string name="nowPanelBoardEmptyWaiting">Nada aguarda você</string>
     <string name="nowPanelBoardEmptyWorking">Nada em andamento</string>
-    <string name="nowPanelBoardFastPathDetail">Inicia primeiro as execuções pesadas em espera · na hora</string>
+    <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">Buscar no quadro de tarefas</string>
     <string name="nowPanelBoardFindPlaceholder">Buscar uma tarefa</string>
     <string name="nowPanelBoardHint">Setas movem · %1$s abre · %2$s menu</string>
@@ -3835,7 +3835,7 @@
     <string name="nowPanelBoardLandedAsks">O bloco foi solto e pergunta uma vez. Cancelar o devolve.</string>
     <string name="nowPanelBoardLaneDropped">abandonadas · 7 d</string>
     <string name="nowPanelBoardLaneEarlier">resultados anteriores</string>
-    <string name="nowPanelBoardLeaveFastPathDetail">Devolve a prioridade anterior · na hora</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Puts its priority back · at once</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="one">%2$s, %1$s tarefa</item>
         <item quantity="many">%2$s, %1$s tarefas</item>
@@ -4028,6 +4028,7 @@
     <string name="panelChangeDeviceRename">Renomear um dispositivo</string>
     <string name="panelChangeDeviceTryAgain">Tentar um computador de novo</string>
     <string name="panelChangeDictation">Ditado</string>
+    <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">A conta do imediato</string>
     <string name="panelChangeFirstmateModel">O modelo do imediato</string>
     <string name="panelChangeFont">Fontes</string>
@@ -5743,6 +5744,7 @@
     <string name="refuseDevicesOn">Dispositivos está em %1$s</string>
     <string name="refuseEachNewCardWasAlreadyShown">Cada cartão novo já foi mostrado</string>
     <string name="refuseEveryProjectIsShown">Todos os projetos estão sendo mostrados</string>
+    <string name="refuseFastPathButtonsAreOff">Fast path buttons are off in Settings, Appearance</string>
     <string name="refuseFirstMateCannotControl">Este computador não pode controlá-lo</string>
     <string name="refuseFirstMateShownNow">Ele já está sendo exibido</string>
     <string name="refuseHatsAreHidden">Os chapéus estão ocultos</string>
@@ -5783,7 +5785,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Mostre primeiro a Info de uma tarefa iniciada que possa trocar de modelo</string>
     <string name="refuseShowAStartedTasksRecordFirst">Mostre primeiro o registro de uma tarefa iniciada</string>
     <string name="refuseShowATaggableTasksRecordFirst">Mostre primeiro o registro de uma tarefa cujo projeto tenha etiquetas</string>
-    <string name="refuseShowAnOpenTasksRecordFirst">Mostre primeiro o registro de uma tarefa aberta ou ativa</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Show the record of an open or active task first</string>
     <string name="refuseTabIsOnComputer">%2$s está em %1$s</string>
     <string name="refuseThatTabIsAlreadyShown">Essa aba já está sendo mostrada</string>
     <string name="refuseThereIsNoOtherTabToGo">Não há outra aba para onde ir</string>
@@ -6190,8 +6192,8 @@
     <string name="settingsAppearanceCrewModelNames">Nomes dos modelos da tripulação</string>
     <string name="settingsAppearanceCrewModelNamesDescription">Mostra os nomes dos modelos enquanto os tripulantes usam só uma órbita.</string>
     <string name="settingsAppearanceCrewNotGrouped">Animação da tripulação sem agrupar</string>
-    <string name="settingsAppearanceFastPathPresses">Botões de via rápida</string>
-    <string name="settingsAppearanceFastPathPressesDescription">Mostra Via rápida no registro de uma tarefa, na linha dela em Tarefas e no bloco do quadro. Ela inicia primeiro as execuções pesadas em espera na fila de cada computador.</string>
+    <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
     <string name="settingsAppearanceHeading">Aparência</string>
     <string name="settingsAppearanceKeepMaximized">Manter os cartões maximizados</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Depois que você maximiza um cartão, todos ficam maximizados até você restaurar um.</string>
@@ -9840,8 +9842,8 @@
     <string name="taskBrowserStoppedTaskClosed">parou quando a tarefa foi encerrada</string>
     <string name="taskChecksRequiredNotReported">obrigatória, não relatada</string>
     <string name="taskChecksWaitingForBatch">aguardando seu lote</string>
-    <string name="taskFastPathOff">Sair da via rápida</string>
-    <string name="taskFastPathOn">Via rápida</string>
+    <string name="taskFastPathOff">Leave fast path</string>
+    <string name="taskFastPathOn">Fast path</string>
     <string name="taskFilesListen">Ouvir</string>
     <string name="taskFilesNone">Nenhum cartão desta tarefa tem ainda um arquivo, imagem, gravação ou clipe de som.</string>
     <string name="taskFilesOpenPicture">Abrir imagem: %1$s</string>

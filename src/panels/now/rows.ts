@@ -354,13 +354,12 @@ export function isOnFastPath(task: PanelTaskRow): boolean | null {
   return task.priority === 0;
 }
 
-/** What a row offers while the pointer or the keyboard rests on it: its Start, and Pin or Unpin. */
-export type RowControls = {
-  start: RowStart | null;
-  pin: "pin" | "unpin" | null;
-  /** Fast path or Leave fast path, on open or active work (docs/task-graph.md, "Priority"). */
-  fastPath: "on" | "off" | null;
-};
+/**
+ * What a row offers while the pointer or the keyboard rests on it: its Start, and Pin or Unpin.
+ * A desktop row adds Fast path from `isOnFastPath`; it stays out of this reading, which the phones'
+ * row moves are generated from, so phones get none.
+ */
+export type RowControls = { start: RowStart | null; pin: "pin" | "unpin" | null };
 
 /**
  * The controls a row of a panel that moves tasks shows on rest: a backlog
@@ -377,7 +376,6 @@ export function rowControlsOf(
   return {
     start: group === "backlog" || home === "backlog" ? rowStartOf(task) : null,
     pin: isCardOnly(task) ? null : isPinned(task) ? "unpin" : "pin",
-    fastPath: isOnFastPath(task) === null ? null : isOnFastPath(task) ? "on" : "off",
   };
 }
 

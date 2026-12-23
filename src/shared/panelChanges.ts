@@ -118,6 +118,7 @@ export const PANEL_CHANGES = {
   "hats-line-height": true,
   "cursorless-card-cursor": true,
   "cursorless-engine": true,
+  "hats-pane-shapes": true,
   "firstmate-model": true,
   "firstmate-account": true,
   "crew-slots": true,

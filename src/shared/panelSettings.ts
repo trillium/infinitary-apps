@@ -195,6 +195,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "hats-line-height": { unreadable: "later" },
   "cursorless-card-cursor": { unreadable: "later" },
   "cursorless-engine": { unreadable: "later" },
+  "hats-pane-shapes": { unreadable: "later" },
   "ambient-own-style": { unreadable: "own" },
   "own-theme": { unreadable: "own" },
   "firstmate-model": { unreadable: "unchecked" },

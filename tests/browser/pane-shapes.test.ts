@@ -6,8 +6,9 @@ import { runCommandServerRequest } from "../../src/renderer/src/commandServer/ru
 import { placeHats, swapPlainHats } from "../../src/renderer/src/hats/hatAllocator";
 import { applyHats } from "../../src/renderer/src/hats/hatsState";
 import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
-import { plainHolder } from "../../src/renderer/src/hats/paneSwap";
-import { drawHats, installDoorPage, mount, noCommands } from "./cursorlessDoorKit";
+import { paneOfLine, plainHolder } from "../../src/renderer/src/hats/paneSwap";
+import type { HatLine } from "../../src/renderer/src/hats/hatTargets";
+import { command, drawHats, hatOn, installDoorPage, mount, noCommands, takeHatTarget } from "./cursorlessDoorKit";
 
 /**
  * Intent (FORK-1320, approved part pane-shapes): each paired side panel gets
@@ -178,10 +179,11 @@ test("when the pane holding the plain hats folds, the card area gets them back w
   expect(plainHolder()).toBeNull();
   const shapes = shapesByPane(folded);
   expect(shapes.card).toEqual(new Set(["plain"]));
-  const kept = identity(swapped);
+  expect(Object.keys(identity(first)).length).toBeGreaterThan(5);
+  expect(Object.keys(identity(swapped)).length).toBeGreaterThan(5);
+  const kept = identity(first);
   for (const word of ["hats", "pane", "swap", "first", "reading", "again"])
     expect(identity(folded)[word], word).toBe(kept[word]);
-  expect(identity(first)).toBeDefined();
 });
 
 /** Intent (FORK-1320 review): a pane with more words than free letters leaves the rest bare and never borrows another pane's shape. */
@@ -193,4 +195,42 @@ test("a pane with more words than free hats leaves the rest bare and wears only 
   const hats = drawHats();
   expect(hats.length).toBeLessThan(80);
   expect(new Set(hats.map((hat) => shapeOf(hat.style)))).toEqual(new Set(["fox"]));
+});
+
+/** Intent (FORK-1374 plan, scenarios: the shaped mark): "take blue fox air" names the Activity word from anywhere, and after the swap "take blue air" does. */
+test("take with a shaped mark selects the Activity word, and after the swap the plain mark does", async () => {
+  page();
+  const fox = drawHats().find((hat) => hat.word === "review");
+  expect(fox && shapeOf(fox.style)).toBe("fox");
+  const take = async (hat: typeof fox) =>
+    runCommandServerRequest(
+      "cursorless.command",
+      [command({ name: "setSelection", target: takeHatTarget(hat) })],
+      noCommands,
+    );
+  const named = await take(fox);
+  expect(named.ran).toBe(true);
+  expect(window.getSelection()?.toString()).toBe("review");
+  window.getSelection()?.removeAllRanges();
+
+  swapPlainHats("activity");
+  const plain = drawHats().find((hat) => hat.word === "review");
+  expect(plain && shapeOf(plain.style)).toBe("plain");
+  expect(plain?.style.split("-")[0]).toBe(fox?.style.split("-")[0]);
+  expect(plain?.grapheme).toBe(fox?.grapheme);
+  const after = await take(plain);
+  expect(after.ran).toBe(true);
+  expect(window.getSelection()?.toString()).toBe("review");
+  expect(hatOn("review").mark).toEqual(takeHatTarget(plain).mark);
+});
+
+/** Intent (FORK-1374 plan, scenarios: Activity and Automation are iframe panels): a line drawn in a pane's frame belongs to that pane. */
+test("a line in a card page's frame belongs to the pane that holds the frame", () => {
+  mount(
+    `<section data-side-panel="automation"><iframe></iframe></section><article><iframe></iframe></article>`,
+  );
+  const [inPane, inCard] = [...document.querySelectorAll("iframe")];
+  const line = (frame: Element | undefined) => ({ inFrame: { frame } }) as unknown as HatLine;
+  expect(paneOfLine(line(inPane))).toBe("automation");
+  expect(paneOfLine(line(inCard))).toBeNull();
 });

@@ -210,6 +210,10 @@ test("a browser opens the window's page from the Mac and uses it", async ({}, te
 
     // Infinitary starts again with a new token: the tab's kept token is
     // refused once and then forgotten, so the next load asks for a link.
+    // The tab finds the refusal itself, on its retry after the dropped
+    // connection, and reloads (webBridge.ts, comeBack), so the test waits for
+    // that load's words: a reload of its own here would race the tab's, and
+    // whichever came second would find the token already forgotten.
     const earlier = launched;
     launched = undefined;
     await earlier.close();
@@ -221,7 +225,6 @@ test("a browser opens the window's page from the Mac and uses it", async ({}, te
       },
     });
     await linkOf(launched, port);
-    await page.reload();
     await expect(page.locator("#root")).toContainText(WEB_VIEW_REFUSED_WORDS, { timeout: 30_000 });
     await page.reload();
     await expect(page.locator("#root")).toContainText(WEB_VIEW_NO_LINK_WORDS);

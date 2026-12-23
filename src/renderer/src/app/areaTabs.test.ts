@@ -104,7 +104,7 @@ describe("Next tab and Previous tab in the area the keyboard is in", () => {
 
   it("steps the conversation's tabs side by side only while the keyboard is in its column", () => {
     const view = lend("conversation", VIEW_TABS, 0);
-    const sideBySide = { ...HOME, conversation: null, viewBand: 3 };
+    const sideBySide: AreaTabState = { ...HOME, conversation: null, viewBand: 3 };
     try {
       expect(step(sideBySide, 1, () => "stack")).toBe(false);
       expect(step(sideBySide, 1, () => "list")).toBe(false);

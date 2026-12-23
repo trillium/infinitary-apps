@@ -86,7 +86,7 @@ describe("the window title", () => {
   });
 
   it("names the column the keyboard is in while views stand side by side", () => {
-    const columns = { ...HOME, conversation: null, viewBand: 3 };
+    const columns: TitleState = { ...HOME, conversation: null, viewBand: 3 };
     const lent = lending({ conversation: shown(VIEW_TABS, 1) });
     expect(windowTitleOf(columns, () => "conversation", lent)).toBe(
       "Infinitary - Conversation - Cards",

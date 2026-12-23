@@ -122,6 +122,7 @@ test("take round, curly, quad and item select what they name in the window, a ca
     });
 
     await test.step("on a block of code", async () => {
+      await hatInside(page, card, "}");
       await talon.take(await hatInside(page, card, "return"), CURLY);
       await expect.poll(() => cardSelection(page)).toBe(BODY);
       await talon.take(await hatInside(page, card, "words"), QUAD);
@@ -140,6 +141,7 @@ test("take round, curly, quad and item select what they name in the window, a ca
     await test.step("not over several lines of code that names no language, with the window's words beside it", async () => {
       await showCard(page, PLAIN);
       const code = cardBodyElement(page, PLAIN);
+      await hatInside(page, code, "}");
       await hatInside(page, cardThread(page, "card-pairs-plain"), "alongside");
       const hat = await hatInside(page, code, "return");
       expect(await topOfHat(page, "alongside")).toBeGreaterThan(await topOfHat(page, "plain"));

@@ -52,9 +52,9 @@ test("take funk on a word of a card's fenced code selects the whole function, wi
     const talon = talonClient(app, temp);
     await talon.ready();
     await showCard(page, TITLE);
-    await talon.take(await hatInside(page, cardBodyElement(page, TITLE), "return"), {
-      type: "namedFunction",
-    });
+    const card = cardBodyElement(page, TITLE);
+    await hatInside(page, card, "}");
+    await talon.take(await hatInside(page, card, "return"), { type: "namedFunction" });
     await expect
       .poll(() =>
         cardBody(page, TITLE)

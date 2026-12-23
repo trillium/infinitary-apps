@@ -10,7 +10,9 @@ export type SpokenHat = { style: string; char: string };
 /**
  * The hat drawn over a word inside `within`, a card's page or its title. The
  * overlay draws every hat in the window, so a word is told from the same word
- * elsewhere by where its hat sits.
+ * elsewhere by where its hat sits. A card that is still opening wears hats on
+ * the lines shown so far, and a phrase reads only those: before a scope that
+ * runs over several lines, wait for a hat on the last of them.
  */
 export async function hatInside(page: Page, within: Locator, word: string): Promise<SpokenHat> {
   let found = "";

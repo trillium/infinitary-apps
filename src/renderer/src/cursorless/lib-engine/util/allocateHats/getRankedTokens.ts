@@ -20,13 +20,14 @@ export function getRankedTokens(
   activeTextEditor: TextEditor | undefined,
   visibleTextEditors: readonly TextEditor[],
   forcedHatMap: CompositeKeyMap<Token, TokenHat> | undefined,
+  shared?: SharedRanking,
 ): RankedToken[] {
   const editors: readonly TextEditor[] = getRankedEditors(
     activeTextEditor,
     visibleTextEditors,
   );
 
-  const tokens = editors.flatMap((editor) => {
+  const perEditor = editors.map((editor) => {
     /**
      * The reference position that will be used to judge how likely a given
      * token is to be used.  Tokens closer to this position will be considered
@@ -49,8 +50,26 @@ export function getRankedTokens(
       ),
     );
 
-    return tokens;
+    return { editor, tokens };
   });
+
+  // The shared editors rank as one list, placed where the first of them
+  // stands, so a window's code blocks rank by distance beside its prose.
+  const tokens: Token[] = [];
+  let sharedDone = false;
+  for (const { editor, tokens: own } of perEditor) {
+    if (shared == null || !shared.editors.includes(editor)) {
+      tokens.push(...own);
+    } else if (!sharedDone) {
+      sharedDone = true;
+      tokens.push(
+        ...perEditor
+          .filter((other) => shared.editors.includes(other.editor))
+          .flatMap((other) => other.tokens)
+          .sort(shared.compare),
+      );
+    }
+  }
 
   if (forcedHatMap != null) {
     moveForcedHatsToFront(forcedHatMap, tokens);
@@ -94,6 +113,16 @@ function getRankedEditors(
     ];
   }
   return editors;
+}
+
+/**
+ * Editors whose tokens rank as one list, ordered by `compare`. A host whose
+ * several editors are one document to a person (the window's page and its
+ * blocks of code) names them here.
+ */
+export interface SharedRanking {
+  editors: readonly TextEditor[];
+  compare: (a: Token, b: Token) => number;
 }
 
 export interface RankedToken {

@@ -1,3 +1,4 @@
+import { CODE_LANGUAGE_ALIASES } from "../codeLanguages";
 import { FRAME_HATS_EDIT_MAX, FRAME_HATS_LINE_MAX, FRAME_HATS_LINES_MAX } from "./bridge";
 
 /**
@@ -23,6 +24,9 @@ import { FRAME_HATS_EDIT_MAX, FRAME_HATS_LINE_MAX, FRAME_HATS_LINES_MAX } from "
  */
 export const FRAME_HATS_SCRIPT = `
   var hatsRound = { seq: 0, lines: [] };
+  var hatsPast = [];
+  // The window keeps the placement that was current 30 s ago beside newer ones, so a read is kept for 30 s after a newer read replaced it, however long it stood before; the count only bounds memory.
+  var HATS_PAST_MS = 30000, HATS_PAST_MAX = 256;
   var hatsIds = new WeakMap();
   var hatsNextId = 1;
   var HATS_REJECT = "script,style,noscript,template,svg,title,select,option,[data-inf-hats-mirror]";
@@ -31,10 +35,27 @@ export const FRAME_HATS_SCRIPT = `
   var hatsHost = null, hatsShadow = null, hatsArmed = false, hatsTimer = 0;
   var hatsSheet = null, hatsLeading = null, hatsOwn = null;
   var HATS_FOLLOW = "a[href], button, [role=button], [role=link], [role=tab], summary, label, [data-inf-action], [data-inf-draft]";
+  var HATS_LANGUAGES = ${JSON.stringify(CODE_LANGUAGE_ALIASES)};
   function hatsIdOf(thing) {
     var id = hatsIds.get(thing);
     if (!id) { id = hatsNextId++; hatsIds.set(thing, id); }
     return id;
+  }
+  // The block of code a unit is in and the language its pre or code names, as the window's own scan reads it (codeBlockOf in hatTargets.ts); null for any other words.
+  function hatsCodeOf(unit) {
+    var pre = unit.closest("pre");
+    if (!pre) return null;
+    var names = [];
+    [pre, pre.querySelector("code")].forEach(function (element) {
+      if (!element) return;
+      names.push(element.getAttribute("data-language") || "");
+      Array.prototype.forEach.call(element.classList, function (name) { names.push(name); });
+    });
+    for (var at = 0; at < names.length; at++) {
+      var word = names[at].toLowerCase().replace(/^(language|lang)[-_:]/, "");
+      if (Object.prototype.hasOwnProperty.call(HATS_LANGUAGES, word)) return [hatsIdOf(pre), HATS_LANGUAGES[word]];
+    }
+    return null;
   }
   function hatsFieldOf(node) {
     if (node.localName === "textarea") return !HATS_SECRET.test(node.autocomplete || "") ? node : null;
@@ -268,6 +289,7 @@ export const FRAME_HATS_SCRIPT = `
     var range = document.createRange(), lines = [], flat = [], values = [], mirrors = [];
     runs.forEach(function (one) {
       var owner = hatsIdOf(one.field || one.unit);
+      var code = one.field ? null : hatsCodeOf(one.unit);
       var shift = 0, clip = null, element, clipFor;
       if (one.field) {
         element = one.field;
@@ -291,15 +313,19 @@ export const FRAME_HATS_SCRIPT = `
         if (!shown) return;
         var hit = document.elementFromPoint(shown.first.left + shown.first.width / 2, shown.first.top + shown.first.height / 2);
         if (!hit || !(element.contains(hit) || hit.contains(element) || shown.first.element.contains(hit) || hit.contains(shown.first.element))) return;
-        flat.push({ pieces: pieces, text: text, field: one.field || null, base: cut[0], shift: shift, pre: one.pre });
+        flat.push({ pieces: pieces, text: text, field: one.field || null, base: cut[0], shift: shift, pre: one.pre, code: code });
         lines.push({
           owner: owner, base: (one.index || 0) * 10000000 + (one.field || one.pre ? cut[0] : 0), text: text, from: shown.from, to: Math.min(shown.to, text.length),
           top: shown.first.top, left: shown.first.left, font: Number.parseFloat(getComputedStyle(shown.first.element).fontSize) || 14,
-          field: one.field ? (one.field.readOnly || one.field.disabled ? 2 : 1) : 0
+          field: one.field ? (one.field.readOnly || one.field.disabled ? 2 : 1) : 0,
+          code: code
         });
       });
     });
     mirrors.forEach(function (mirror) { mirror.remove(); });
+    var now = Date.now();
+    hatsRound.until = now;
+    hatsPast = hatsPast.concat(hatsRound).filter(function (past) { return now - past.until < HATS_PAST_MS; }).slice(-HATS_PAST_MAX);
     hatsRound = { seq: data.seq, lines: flat };
     post({ type: "hats-lines", document: documentId, seq: data.seq, lines: lines, values: values });
   }
@@ -387,10 +413,19 @@ export const FRAME_HATS_SCRIPT = `
   }
   function hatsAct(data) {
     if (data.act === "insert") { hatsInsert(data); return; }
-    var line = data.seq === hatsRound.seq && Number.isSafeInteger(data.line) ? hatsRound.lines[data.line] : null;
+    // A spoken phrase names the hats drawn when it began, which an earlier read may hold; each line is still checked live below.
+    var round = data.seq === hatsRound.seq ? hatsRound : hatsPast.filter(function (past) { return past.seq === data.seq; })[0];
+    var line = round && Number.isSafeInteger(data.line) ? round.lines[data.line] : null;
     var reply = function (result) { post({ type: "hats-acted", document: documentId, seq: data.seq, result: result }); };
     if (!line) { reply("moved"); return; }
     var from = data.from, to = data.to, word = typeof data.word === "string" ? data.word : "";
+    // A take of one block of code may run on to a later line of the same block; the later line is checked as the first is.
+    var tail = null;
+    if (data.lineEnd !== undefined) {
+      tail = data.act === "take" && Number.isSafeInteger(data.lineEnd) && data.lineEnd > data.line ? round.lines[data.lineEnd] : null;
+      var endWord = typeof data.endWord === "string" ? data.endWord : "";
+      if (!tail || tail.field || line.field || !line.code || !tail.code || tail.code[0] !== line.code[0] || !Number.isSafeInteger(data.endTo) || data.endTo < 1 || data.endTo > tail.text.length || to !== line.text.length || !endWord || tail.text.slice(0, data.endTo) !== endWord || !hatsLive(tail, 0, data.endTo)) { reply("moved"); return; }
+    }
     // A caret, or an insertion, is a place between characters: the word names the characters beside it.
     var empty = from === to && (data.act === "caret" || data.act === "edit");
     if (!Number.isSafeInteger(from) || !Number.isSafeInteger(to) || from < 0 || to < from || to > line.text.length) { reply("moved"); return; }
@@ -439,12 +474,13 @@ export const FRAME_HATS_SCRIPT = `
       reply("done");
       return;
     }
-    var last = line.pieces.filter(function (piece) { return to > piece.at && to <= piece.at + (piece.to - piece.from); })[0];
+    var end = tail ? data.endTo : to;
+    var last = (tail || line).pieces.filter(function (piece) { return end > piece.at && end <= piece.at + (piece.to - piece.from); })[0];
     var selection = window.getSelection();
     if (!first || !last || !selection) { reply("moved"); return; }
     var span = document.createRange();
     span.setStart(first.node, first.from + from - first.at);
-    span.setEnd(last.node, last.from + to - last.at);
+    span.setEnd(last.node, last.from + end - last.at);
     selection.removeAllRanges();
     selection.addRange(span);
     reply("done");

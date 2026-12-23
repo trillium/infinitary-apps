@@ -133,8 +133,25 @@ Escape leaves hat mode at once, even while a page has not answered.
 The bridge answers `hats-acted` with `done`, `moved` (the page changed since the read), `none` (nothing to follow) or `locked` (read-only text, a read-only or disabled box, or a word outside a text box), and the window says so in words.
 `hats-read` also carries the line height Line height for hats sets, or none, and `hats-space` carries only that, with no sequence number and no answer: the bridge keeps the rule in a constructed style sheet adopted by the document, so it adds no node the page or its own watch sees, and a change of it arms nothing new but says `hats-moved` once a read armed it, since the page's height changes with it.
 Every message carries the document id, each but `hats-space` a sequence number, and the window takes an answer only for the sequence it asked.
+The page keeps each read for 30 seconds after a newer read replaced it, the span the window keeps a phrase's placement beside newer ones, so a spoken phrase that names hats drawn when it began still acts on that read's words while each still reads as it did, and refuses once it changed.
 A secret field is never read, placed or edited, and a card's page cannot learn more than it already shows.
 `docs/live-prototype-security.md`, "Hats in a card" holds the permissions.
+
+## Code scopes
+
+A block of code is a file in its language, so Cursorless's language scopes ("function", "class", "key" and the others whose queries read one syntax tree) work on it as in VS Code; "pair" and the comma-separated item scopes misplace on window text (FORK-959).
+The file holds only the lines in view, as everything in view is what wears a hat, so a function partly scrolled out is taken and copied in part.
+The window and a card's bridge name a block by its `pre`: the language comes from a `language-ts` or `lang-py` class or a `data-language` on the `pre` or its `code`, read by `codeLanguageOf` (`src/shared/codeLanguages.ts`, which also lists the 13 language ids and the grammar each uses: TypeScript, TSX, JavaScript, JSX, Python, JSON, JSON with comments, CSS, HTML, shell, YAML, Go and Rust).
+A block that names no such language stays plain text in the page's editor, where only the scopes that read text alone work.
+`editorsOf` (`hatAllocator.ts`) makes each named block an editor of its own (`windowEditor.ts`, `code:<n>`, stable while the page changes), so its lines are the file the grammar parses, and its words rank by distance down the window's text beside the page's, through `sharedRanking`.
+A crewmate's Edit diff is a block too, when its path names a language: its added and unchanged rows are the file, and its removed rows stay plain text outside it.
+A card page's blocks arrive as the `code` pair (block id, language) on each `hats-lines` line (`frameHatsScript.ts`); a line's blank neighbours are not read, so the parsed file has no blank lines.
+While a block is in view, `loadCodeLanguages` (`commandServer/engineHost.ts`) reads the grammar and Cursorless's own queries for each language in view and for each language a hat the command names sits in (a card's code that the window's own scan does not read), and only then does the engine ask for a scope.
+The grammars are `@cursorless/tree-sitter-wasms`' files and the parser is web-tree-sitter's, both bundled by the build (`commandServer/windowTreeSitter.ts`) and read from the app, never fetched from outside; the window's policy already allows WebAssembly (`wasm-unsafe-eval`, `docs/architecture.md`, section 4), so the policy is unchanged.
+The queries are Cursorless's, copied for those ids at the pinned commit into `src/renderer/src/cursorless/queries/` (`README.md` there), and each loads when its language is first met.
+The grammars, parser wasm and queries are built into the renderer's assets and are the app's only addition; the package that holds the grammars is a build-time input, so the packaged app carries no second copy.
+A take that runs over several lines of a card's block selects them as one, inside that block only: `hats-act` carries the later line (`lineEnd`, `endTo`, `endWord`), and the page refuses it, in words, when either end moved or the later line is in another block or in prose.
+Code is read-only, so scopes select, copy and flash there and the edits stay refused in words.
 
 ## Hat colors
 
@@ -163,12 +180,14 @@ The page's rows come from one place:
   The same file lists the scopes, modifiers, paired delimiters and marks that work.
 - `scripts/generate-cursorless-cheatsheet.ts` writes `src/panels/cursorless/data.generated.ts` from both; `pnpm check` runs it with `--check`, and `src/renderer/src/hats/cheatsheetBuild.test.ts` fails when the file is stale.
 
-Vertical ranges, a compound target that needs a cursor on each of several targets, are left off, and a code scope such as a function is left off too, since the window holds no syntax trees.
+Vertical ranges, a compound target that needs a cursor on each of several targets, are left off, and a code scope such as a function is left off too, since it finds text only on a block of code ("Code scopes").
 
 ## Tests
 
 `src/shared/hats.test.ts` holds the model and the key resolution.
 `src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls, and which letters stay bare.
+`src/renderer/src/commandServer/webTreeSitter.test.ts` runs Cursorless's own queries over each bundled grammar and finds a scope in a sample of each language.
+`tests/browser/cursorless-door-code.test.ts` runs "take funk" and "take key" on code in a real layout, and `tests/e2e/cursorless-code-scopes.spec.ts` runs it in a card of the packaged window under its own policy.
 `src/renderer/src/hats/hatsState.test.ts` holds the switch, the toggle and the key recording.
 `src/renderer/src/hats/hatActions.test.ts` holds which fields chuck, change and bring may write, and copy's write and its notice.
 `tests/browser/hats-line-height.test.tsx` draws the real window with a card whose title wraps: each hat over its second line sits below the letters of the first while the setting is on, a four-line draft written while it is off shows every line once it turns on, with a hat on each, grows again with a bigger hat and keeps a hat on each line as it turns off, and the command, hidden hats, Cursorless off and the Settings switch by keys each give the title its own spacing back.

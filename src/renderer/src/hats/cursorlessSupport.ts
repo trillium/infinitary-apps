@@ -126,10 +126,10 @@ export function refusalOf(action: string | null): string | null {
 
 /**
  * The other words of the grammar the window can run, by their reference id in
- * `lib-common/references`: only text scopes (Tree-sitter is not loaded, so no
- * code scope finds anything), and the modifiers, paired delimiters, marks and
- * ranges `tests/browser/cursorless-cheatsheet.test.ts` runs to a result in a
- * real page. The Cheatsheet lists exactly these; whitespace as a pair fails
+ * `lib-common/references`: only text scopes (a code scope finds text only on
+ * a block of code, never in a message box or prose), and the modifiers, paired
+ * delimiters, marks and ranges `tests/browser/cursorless-cheatsheet.test.ts`
+ * runs to a result in a real page. The Cheatsheet lists exactly these; whitespace as a pair fails
  * in the engine there, so it is left off.
  */
 export const WORKING_SCOPES = [

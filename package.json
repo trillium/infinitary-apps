@@ -98,6 +98,7 @@
     "@actions/expressions": "0.3.61",
     "@biomejs/biome": "2.5.8",
     "@cursorless/talon-tools": "0.13.1",
+    "@cursorless/tree-sitter-wasms": "0.14.0",
     "@eslint/eslintrc": "3.3.6",
     "@huggingface/transformers": "4.2.0",
     "@modelcontextprotocol/server": "2.3.1",

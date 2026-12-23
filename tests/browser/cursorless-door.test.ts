@@ -15,6 +15,7 @@ import {
   installDoorPage,
   mount,
   noCommands,
+  phraseBegins,
   takeHatTarget,
 } from "./cursorlessDoorKit";
 
@@ -509,16 +510,6 @@ test("take block selects the paragraph or bullet under the hat, and a message bo
   expect(answer.message).toBe("Done");
   expect(box.value.slice(box.selectionStart, box.selectionEnd)).toBe("four five");
 });
-
-const later = () => new Promise<void>((done) => setTimeout(done, 5));
-
-/** Talon's phrase-start signal as the door hands it over: the moment the phrase began. */
-async function phraseBegins(): Promise<{ clipboard: string; prePhrase: string }> {
-  await later();
-  const prePhrase = String(Date.now());
-  await later();
-  return { clipboard: "", prePhrase };
-}
 
 function inPhrase(action: Record<string, unknown>) {
   return { ...command(action), usePrePhraseSnapshot: true };

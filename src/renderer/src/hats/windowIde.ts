@@ -10,6 +10,7 @@ import {
   type TextDocumentChangeEvent,
   type TextEditor,
 } from "../cursorless/lib-common/index";
+import type { SharedRanking } from "../cursorless/lib-engine/util/allocateHats/getRankedTokens";
 import { type CardBoxes, cardRectsNow } from "./frameActs";
 import {
   BoxEditor,
@@ -27,9 +28,13 @@ export type CommandRunner = (id: string) => Promise<{ ran: boolean; message: str
 /** The editors of the window as the last placement made them (`hatAllocator.ts`). */
 export type WindowEditors = {
   page: WindowEditor | null;
+  /** Each block of code in the window or a card's page, a file of its own in its language. */
+  code?: readonly WindowEditor[];
   boxes: readonly BoxEditor[];
   /** The editor the hats were ranked from. */
   nearest: TextEditor;
+  /** Set when blocks of code stand beside prose: the editors whose words rank as one list. */
+  sharedRanking?: SharedRanking;
 };
 
 /**
@@ -84,7 +89,11 @@ export class WindowIde extends FakeIDE {
 
   get visibleTextEditors(): TextEditor[] {
     return this.editors
-      ? [...(this.editors.page ? [this.editors.page] : []), ...this.editors.boxes]
+      ? [
+          ...(this.editors.page ? [this.editors.page] : []),
+          ...(this.editors.code ?? []),
+          ...this.editors.boxes,
+        ]
       : [];
   }
 

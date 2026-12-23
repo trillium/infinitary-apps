@@ -216,12 +216,29 @@ function hitsWord(element: Element, x: number, y: number): boolean {
 }
 
 /**
+ * Words that never wear a hat (docs/hats.md, "Where hats are left out"). A
+ * card's first four choices carry `data-card-choice`, the index ⌘1 to ⌘4
+ * press by, so a hat over them only repeats a command; a fifth or later
+ * choice has no such key and no mark, so it keeps its hats. The Working
+ * words say the first mate, a call or a crewmate is busy, which nothing acts on.
+ */
+const BARE_WORDS = [
+  "[data-card-choice]",
+  '[data-last-turn-bubble="firstmate"][data-state="working"]',
+  '[data-conversation-words][data-state="working"]',
+  '[data-call-chip="working"] .call-words',
+  '[data-crew-state-word="working"]',
+].join(", ");
+
+/**
  * Whether words in this element wear hats. In a region marked
  * `data-hats-only-controls`, such as Settings, only a control's words do:
  * a static label there gives a hat nothing to do, while a card is read and
- * annotated word by word, so everywhere else every word wears one.
+ * annotated word by word, so everywhere else every word wears one, except
+ * the `BARE_WORDS`.
  */
 function wearsHats(element: Element): boolean {
+  if (element.closest(BARE_WORDS) !== null) return false;
   const region = element.closest("[data-hats-only-controls]");
   if (region === null) return true;
   const control = element.closest(CONTROLS);

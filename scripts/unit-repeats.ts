@@ -262,7 +262,8 @@ export const REACH_PARTS_AT_ONCE = 8;
 /**
  * The most parts the floor spreads a selection over (`reachParts`), fewer than start at once: a selection that four
  * parts of REACH_PART_SECONDS hold takes no more than four, as before parts 5 to 8 started at once, so a light change
- * adds no Chromium, test tools and Vitest start on the machines past these, which end after counting.
+ * adds no Chromium, test tools and Vitest start on the machines past these, which end after counting. A file of
+ * OWN_PART_FILES takes one more.
  */
 export const REACH_SPREAD_PARTS = 4;
 

@@ -2,12 +2,11 @@
  * The test files the branch check runs as a part of their own, each on a machine no other test shares (`reachParts`,
  * scripts/unit-repeats.ts; docs/testing.md, "Notes").
  *
- * connectorLauncher.test.ts bundles the command process, boots the whole core and sends the launcher lines of up to
- * 24 MB. One of its tests alone peaked at 6.5 to 8.6 GiB on a Mac, Vitest and the programs it starts included, where
- * an integration worker's share is 2 GiB (`TEST_PROCESS_MEMORY_BYTES`, scripts/job-cores.ts). A split by time cannot
- * see that: with no time on record the file weighed a typical 4 seconds, so it landed beside the longest integration
- * files. That part left as little as 440 MiB free on a hosted runner of 16 GB and lost the runner in three pull
- * request runs.
+ * connectorLauncher.test.ts bundles the command process, boots the whole core and runs for minutes. With no time on
+ * record, the split weighed it as a typical 4 seconds and put it beside the longest integration files. While four of
+ * them were at work at once, that part left 440 to 1,286 MiB free on a hosted runner of 16 GB in four traced runs, and
+ * it lost the runner in three pull request runs. The launcher file was one of those four, not what fills the runner by
+ * itself: once the others had ended, it and Vitest held 3 to 4 GB there.
  */
 export const OWN_PART_FILES: readonly string[] = ["src/core/axi/connectorLauncher.test.ts"];
 

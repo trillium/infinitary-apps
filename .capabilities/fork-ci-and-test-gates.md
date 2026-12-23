@@ -56,7 +56,7 @@ The release-notes fixture runs git with only `PATH`, `HOME` and its own git sett
 
 On a busy Mac, in a run of the tests that read a change, the fresh-home boot spent 12.7 s of 15.5 s seeding the personal workspace, a chain of git the product runs below the UI, so `the fresh home on a computer with Claude Code reads as one without, and never runs it` and `a disposable home publishes the scene facts without device-management data` ran out their 5 s limits. The timed-out boot kept running with its own throwaway HOME, so the file's next test took that HOME as its own and failed too.
 
-`src/core/axi/connectorLauncher.test.ts` holds several integration workers' share of memory by itself, and the split into parts weighs only time, so it landed beside the longest integration files. Its part left 440 to 1,286 MiB free on a hosted runner of 16 GB in the four rounds of run 51224800963, on untouched main as on a change, and three earlier runs of a pull request lost the runner there.
+`src/core/axi/connectorLauncher.test.ts` runs for minutes, but with no time on record the split into parts weighed it as a typical 4 seconds and put it beside the longest integration files. While four of them were at work at once, its part left 440 to 1,286 MiB free on a hosted runner of 16 GB in the four traced rounds of run 51224800963, on untouched main as on a change, and three earlier runs of a pull request lost the runner there. The file does not fill the runner by itself: once the others had ended, it and Vitest held 3 to 4 GB.
 
 ## Where it lives
 

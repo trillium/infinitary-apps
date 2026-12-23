@@ -3092,6 +3092,55 @@ knowledgePanelWhyConnect
 knowledgePanelZoomIn		
 knowledgePanelZoomOut		
 knowledgePanelZoomSaid	percent	
+listenFieldHint		
+listenFieldLabel		
+listenFiguresLabel		
+listenLost		
+listenNoCards		
+listenNoFigures		
+listenPosition	count,position	
+listenRiskChart		
+listenSaysAnswered	answer	
+listenSaysCard	count,position,title	
+listenSaysChanged		
+listenSaysChoiceDefault	label,number	
+listenSaysChoiceWindowOnly	label,number	
+listenSaysChoices		
+listenSaysConfirm	label	
+listenSaysFirst		
+listenSaysFirstAnswer		
+listenSaysGone		
+listenSaysLast		
+listenSaysNeedsAnswer		
+listenSaysNew	title	
+listenSaysNote	label	
+listenSaysOnlyOne		
+listenSaysOption	label,number	
+listenSaysOptionRecommended	label,number	
+listenSaysOptional		
+listenSaysOwnWords		
+listenSaysRefused	reason	
+listenSaysSayAnswer		
+listenSaysSent	label	
+listenSaysSeveral		
+listenSaysUnheard	words	
+listenSaysWindowOnly	label	
+listenTitle		
+listenWaiting		
+listenWordsBack		
+listenWordsChoices		
+listenWordsDown		
+listenWordsFiller		
+listenWordsNext		
+listenWordsNo		
+listenWordsNumbers		
+listenWordsOrdinals		
+listenWordsRepeat		
+listenWordsSkip		
+listenWordsStop		
+listenWordsSummary		
+listenWordsUp		
+listenWordsYes		
 localYesAllow		
 localYesAsksTo		
 localYesCliAllowed	devices	
@@ -5084,10 +5133,31 @@ secretsAskByFirstMate
 secretsAskCheckAgain		
 secretsAskClosed		
 secretsAskDontSave		
+secretsAskDropChanged		
+secretsAskDropChoose		
+secretsAskDropExtra		
+secretsAskDropFilled	file	
+secretsAskDropNotFile		
+secretsAskDropNotRemoved		
+secretsAskDropNotText		
+secretsAskDropNote		
+secretsAskDropNothing		
+secretsAskDropShow		
+secretsAskDropTarget		
+secretsAskDropTemplate		
+secretsAskDropTemplateNotSaved		
+secretsAskDropTemplateSaved	name	
+secretsAskDropTitle		
+secretsAskDropTooLarge		
+secretsAskDropWaits		
+secretsAskDropWebWhere		
+secretsAskDropWhich		
 secretsAskElsewhere		
 secretsAskEmpty		
 secretsAskEnded		
 secretsAskFields		
+secretsAskFileAny		
+secretsAskFilePattern	pattern	
 secretsAskGone		
 secretsAskHowMany		
 secretsAskHowOne		
@@ -5111,6 +5181,7 @@ secretsAskReplaceTwo	first,second
 secretsAskReplaces	version	
 secretsAskSaveMany		
 secretsAskSaveOne		
+secretsAskScope	scope	
 secretsAskSetUpKeyring		
 secretsAskStale		
 secretsAskStillLocked		
@@ -5120,6 +5191,9 @@ secretsAskStillNoKeyringHow
 secretsAskStillNoKeyringTitle		
 secretsAskStillNoStoreTitle		
 secretsAskStillUnreadableTitle		
+secretsAskTemplateAsIs		
+secretsAskTemplateEmpty		
+secretsAskTemplateIntro		
 secretsAskTitleMany	count	count
 secretsAskTitleOne	name	
 secretsAskTitleTwo	first,second	
@@ -5136,6 +5210,7 @@ secretsBringPicks
 secretsBringReplaces	version	
 secretsDeny		
 secretsDevicesNeedsWindowsHello	name	
+secretsDroppedKept	file,secrets	
 secretsEnrollConfirmHere		
 secretsEnrollConfirmOn	computer,home	
 secretsEnrollConfirmReason	device,home	
@@ -5672,6 +5747,8 @@ settingsDecisionUseActionReviewName
 settingsDecisionUseActionReviewReads		
 settingsDecisionUseAwakeName		
 settingsDecisionUseAwakeReads		
+settingsDecisionUseBotCommentsName		
+settingsDecisionUseBotCommentsReads		
 settingsDecisionUseCardReaderChoice		
 settingsDecisionUseCardReaderCost		
 settingsDecisionUseCardReaderName		
@@ -5714,6 +5791,8 @@ settingsDecisionsAnswerAwakeNone
 settingsDecisionsAnswerAwakeSleep		
 settingsDecisionsAnswerAwakeTimed		
 settingsDecisionsAnswerAwakeUsual		
+settingsDecisionsAnswerBotNothing		
+settingsDecisionsAnswerBotWork		
 settingsDecisionsAnswerComputerKeep		
 settingsDecisionsAnswerComputerNamed		
 settingsDecisionsAnswerComputerOther		
@@ -7494,6 +7573,7 @@ settingsSecretsForgottenThere	mac
 settingsSecretsHistoryExported		
 settingsSecretsKeptDecisionModels		
 settingsSecretsKeptForProgram		
+settingsSecretsKeptFromDroppedFile	file	
 settingsSecretsKeptLeftOver		
 settingsSecretsKeptLiveVoice		
 settingsSecretsKeptSignIn		

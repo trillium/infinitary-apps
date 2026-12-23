@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "hats-line-height-row-placed",
+      "reason": "Gives the Line height for hats row its place in Settings' list of rows, which every row now needs, so Find a setting and a card's open button land on it. The hats-line-height note already describes the setting."
+    }
+  ]
+}

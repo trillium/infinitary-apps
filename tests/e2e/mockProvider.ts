@@ -473,6 +473,8 @@ export type ScenarioRequest = {
  * long, the way a real model takes its time over a turn's last line; with a
  * text's `lead`, that lead streams at once and only the rest waits, or with
  * `restHeld` waits until the spec lets it go (`releaseThreadAnswer`).
+ * `inputTokens` is the request size the answer reports in place of the
+ * stand-in's own small count, for a context at a client's summary point.
  */
 export type ScenarioAnswer = (
   | { calls: ScriptedCall[] }
@@ -487,7 +489,7 @@ export type ScenarioAnswer = (
   | { held: true }
   | { threadHeld: ScriptedCall[] }
   | { trickle: Trickle }
-) & { afterMs?: number };
+) & { afterMs?: number; inputTokens?: number };
 
 /**
  * Words written a piece at a time, one piece every `everyMs`, the way a
@@ -945,6 +947,10 @@ export async function startMockProvider(
         };
 
         const send = (answer: ScenarioAnswer) => {
+          if (answer.inputTokens !== undefined) {
+            usage.prompt_tokens = answer.inputTokens;
+            usage.total_tokens = answer.inputTokens + usage.completion_tokens;
+          }
           const now = () => {
             if ("calls" in answer) streamToolCalls(answer.calls);
             else if ("text" in answer) streamText(answer.text);

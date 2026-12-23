@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "bot-comment-screen",
+      "kind": "feature",
+      "area": "crewmates",
+      "title": "A crewmate is no longer woken for bot comments that need nothing",
+      "body": "Before your crewmate is told about new comments on its pull request, a decision model reads each comment a bot wrote, such as a skipped-review notice or a successful deploy, and leaves out the ones that plainly need nothing. A comment that may need a look, an unclear one, a failed call or a comment it could not read still wakes the crewmate as before. Turn it off under Settings, Intelligence, Decisions, Screen bot comments.",
+      "noPicture": "A row is added to the Decisions list in Settings; nothing else on screen changes.",
+      "noDocsSite": "The docs site has no page on decision uses; the repository's decision models and forge pages hold it.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

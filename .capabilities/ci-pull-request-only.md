@@ -1,7 +1,7 @@
 # A task branch with a pull request runs the branch check once
 
 - Status: kept (compared with upstream main a5f3b9c006)
-- Commits: none yet
+- Commits: `cedd1e682`
 - Upstream change: none
 - Present in the tree: `.github/workflows/ci.yml` `tests/unit-repeats-workflow.test.ts` `scripts/checks-mode.ts` `docs/testing.md` `release-notes/changes/ci-pull-request-only.json`
 

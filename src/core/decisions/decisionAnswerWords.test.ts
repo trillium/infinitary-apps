@@ -17,6 +17,7 @@ import {
 } from "../placed/computerChoice";
 import { KIND_QUESTIONS } from "../routing/decisionKindClassifier";
 import { ACTION_REVIEW_QUESTION } from "./actionReview";
+import { BOT_COMMENT_QUESTION } from "./botCommentScreen";
 import { CARD_READINGS } from "./cardReader";
 import { CORRECTION_QUESTION } from "./correctionQuestion";
 import { EVENT_SCREEN_QUESTION } from "./eventScreen";
@@ -82,6 +83,7 @@ const ASKED: Record<DecisionUseId, Record<string, DecisionQuestion>[]> = {
   awake: [awakeQuestions(awake)],
   reviewer: [reviewerChoiceQuestions(models), reviewerChoiceQuestions(models, "Critique on Sol")],
   "event-screen": [{ screen: EVENT_SCREEN_QUESTION }],
+  "bot-comments": [{ screen: BOT_COMMENT_QUESTION }],
   "card-reader": [CARD_READINGS],
   "saved-reset": [{ reset: SAVED_RESET_QUESTION }],
   merge: [

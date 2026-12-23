@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-card-picture-place-tests-8962c7faf",
+      "reason": "Names a landed commit in the fork's .capabilities/card-picture-place-tests.md; it changes no code a person runs."
+    }
+  ]
+}

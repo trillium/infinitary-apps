@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loadYamlFile, workflowValue } from "./helpers/releaseWorkflows";
+import { loadYamlFile, workflowString, workflowValue } from "./helpers/releaseWorkflows";
 
 // The fork's intake kind (.capabilities/intake-checks-on-the-fork-runner.md):
 // LINUX_QUEUES may send four small checks that install nothing to the fork's
@@ -184,5 +184,30 @@ describe("the fork's intake kind", () => {
           },
           job.name,
         ).toEqual({ paths: true, cone: false });
+  });
+});
+
+// An own pull request's agreement runs take the fork's runner while every
+// comment's run stays hosted, so the two must not share a concurrency group,
+// or a queued comment run holds the next push's run; an outside pull
+// request's push still waits for its comments, since a comment may accept
+// (.capabilities/intake-checks-on-the-fork-runner.md).
+describe("the contributor agreement's concurrency group", () => {
+  const { concurrency } = loadYamlFile(".github/workflows/contributor-agreement.yml") as {
+    concurrency: { group: string };
+  };
+  const group = (github: Record<string, unknown>) => workflowString(concurrency.group, { github });
+  const otherOwn = {
+    ...events.own,
+    event: { pull_request: { number: 305, head: { repo: { full_name: repository } } } },
+  };
+
+  it("keeps an own pull request's runs apart from its comments' and other pull requests' runs", () => {
+    expect(group(events.own)).not.toBe(group(events.comment));
+    expect(group(events.own)).not.toBe(group(otherOwn));
+  });
+
+  it("keeps an outside pull request's runs in the group its comments wait in", () => {
+    expect(group(events.outside)).toBe(group(events.comment));
   });
 });

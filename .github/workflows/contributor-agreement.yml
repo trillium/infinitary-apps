@@ -30,8 +30,12 @@ permissions:
 
 # One run at a time for each pull request, so two acceptances never write
 # two entries; none is cancelled, since each may carry an acceptance.
+# This project's own pull request writes no entry, so the runs its pull
+# request events start keep a group of their own and never wait behind a
+# comment's run on GitHub's machines; a comment's event does not say whose
+# pull request it is, so every comment stays in the shared group.
 concurrency:
-  group: contributor-agreement-${{ github.event.pull_request.number || github.event.issue.number }}
+  group: contributor-agreement-${{ github.event.pull_request.head.repo.full_name == github.repository && 'own-' || '' }}${{ github.event.pull_request.number || github.event.issue.number }}
   cancel-in-progress: false
 
 jobs:

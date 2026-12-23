@@ -1,5 +1,14 @@
 import { execFileSync, spawn, spawnSync } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { decide } from "../scripts/phone-alpha.ts";
@@ -60,10 +69,18 @@ function world() {
   tool("plutil", `sed -n "s/^$2 //p" "$6"`);
 
   const git = (date: Date, ...args: string[]) =>
-    execFileSync("git", ["-C", at("main"), "-c", "user.name=Test", "-c", "user.email=t@example.invalid", ...args], {
-      encoding: "utf8",
-      env: { ...process.env, GIT_AUTHOR_DATE: date.toISOString(), GIT_COMMITTER_DATE: date.toISOString() },
-    }).trim();
+    execFileSync(
+      "git",
+      ["-C", at("main"), "-c", "user.name=Test", "-c", "user.email=t@example.invalid", ...args],
+      {
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          GIT_AUTHOR_DATE: date.toISOString(),
+          GIT_COMMITTER_DATE: date.toISOString(),
+        },
+      },
+    ).trim();
   /** Lands a change to one file on main, two hours ago so it has settled, and answers its commit. */
   const merge = (path: string, text = `// ${Math.random()}\n`) => {
     const date = new Date(Date.now() - 120 * MINUTE);
@@ -82,22 +99,30 @@ function world() {
 
   const command = ["--root", at("job")];
   const env = { ...process.env, WORLD: root, PATH: `${at("bin")}:${process.env.PATH}` };
-  const lines = (name: string) => (existsSync(at(name)) ? readFileSync(at(name), "utf8").trim().split("\n") : []);
+  const lines = (name: string) =>
+    existsSync(at(name)) ? readFileSync(at(name), "utf8").trim().split("\n") : [];
   return {
     merge,
     run: (...args: string[]) => {
-      const { status, stdout, stderr } = spawnSync("node", [script, ...args, ...command], { encoding: "utf8", env, timeout: 20_000 });
+      const { status, stdout, stderr } = spawnSync("node", [script, ...args, ...command], {
+        encoding: "utf8",
+        env,
+        timeout: 20_000,
+      });
       return { status, said: stdout + stderr };
     },
-    start: (...args: string[]) => spawn("node", [script, ...args, ...command], { env, stdio: "ignore" }),
+    start: (...args: string[]) =>
+      spawn("node", [script, ...args, ...command], { env, stdio: "ignore" }),
     /** The commits Xcode built, oldest first. */
     built: () => lines("built"),
     /** The build number on the phone. */
     phone: () => lines("phone")[0],
     kept: () => readdirSync(at("job/builds")).sort(),
-    set: (name: "away" | "broken" | "slow" | "refuses", on: boolean) => (on ? writeFileSync(at(name), "") : rmSync(at(name))),
+    set: (name: "away" | "broken" | "slow" | "refuses", on: boolean) =>
+      on ? writeFileSync(at(name), "") : rmSync(at(name)),
     /** A build an earlier run made and kept. */
-    keptBefore: (build: string) => write(at(`job/builds/${build}/Infinitary.app/Info.plist`), `CFBundleVersion ${build}\n`),
+    keptBefore: (build: string) =>
+      write(at(`job/builds/${build}/Infinitary.app/Info.plist`), `CFBundleVersion ${build}\n`),
     /** Moves the last build's start back in time instead of waiting. */
     anHourPasses: () => {
       const file = at("job/state.json");
@@ -204,7 +229,11 @@ describe("the alpha's rebuild after a merge", () => {
 describe("when a build is due", () => {
   const at = (clock: string) => Date.parse(`2026-12-22T${clock}:00Z`);
   const due = (now: string, merges: string[], lastStart = "09:00") =>
-    decide({ merges: merges.map((time) => ({ commit: time, at: at(time) })), lastStart: at(lastStart), now: at(now) }).build;
+    decide({
+      merges: merges.map((time) => ({ commit: time, at: at(time) })),
+      lastStart: at(lastStart),
+      now: at(now),
+    }).build;
 
   it("waits for merges to settle, but not for a stream of them", () => {
     expect(due("12:09", ["12:00"])).toBe(false);

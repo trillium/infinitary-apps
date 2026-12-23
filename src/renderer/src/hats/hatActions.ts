@@ -144,9 +144,11 @@ function stillThere(hat: PlacedHat): boolean {
 
 /**
  * Runs one hat action on a word (docs/hats.md, "What a hat does"). The
- * writing actions work only in a message box that can be edited and refuse in
- * words anywhere else. `returnTo` is the field that had focus before hat mode;
- * `bring` writes into it only when it is a message box.
+ * writing actions work in a text box that can be edited, every one but a
+ * secret box under `hatWrites` `every-box` (the default) or only a message box
+ * under `message-boxes`, and refuse in words anywhere else. `returnTo` is the
+ * field that had focus before hat mode; `bring` writes into it by the same
+ * rule.
  */
 export function runHatAction(
   action: HatAction,

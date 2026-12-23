@@ -35,7 +35,7 @@ source:
   "#custom-api":
     "8e1ae2de37e47352"
   "#start-from-a-local-server":
-    "8122edc24152a554"
+    "983423fd1920e230"
   "#keeping-a-model-to-simple-work":
     "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
@@ -362,7 +362,7 @@ Nút này điền tên, địa chỉ thường dùng của máy chủ, định d
 Ollama dùng `http://localhost:11434/v1`, llama.cpp dùng `http://localhost:9931/v1` và MLX dùng `http://localhost:8080/v1`; các bản dựng llama.cpp cũ và ví dụ Docker dùng cổng 8080, nên hãy đổi địa chỉ nếu máy bạn dùng cổng đó.
 HTTP không mã hóa vẫn cần bạn chấp thuận trước khi gửi bất cứ thứ gì.
 Mỗi mô hình bạn thêm sau đó bắt đầu ở trạng thái **Miễn phí** và **Chỉ việc đơn giản**: đổi giá ở **Tên và giá**, và **Chỉ việc đơn giản** trên dòng của mô hình đã lưu. **Lưu** đặt các mô hình này ở **Đơn giản** trên bảng **Mô hình**.
-llama.cpp nêu cửa sổ ngữ cảnh nên kích thước mô hình được điền sẵn; Ollama và MLX không nêu, nên hãy nhập kích thước hoặc dùng kích thước mà **Lưu** đề xuất.
+llama.cpp nêu cửa sổ ngữ cảnh nên kích thước mô hình được điền sẵn; MLX không nêu, nên hãy nhập kích thước hoặc dùng kích thước mà **Lưu** đề xuất. Với Ollama, **Lưu** tự đặt kích thước, như mô tả ở trên.
 
 ### Giới hạn một mô hình ở việc đơn giản {#keeping-a-model-to-simple-work}
 

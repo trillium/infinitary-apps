@@ -15,7 +15,7 @@ export type CustomApiPreset = {
   protocol: CustomApiView["protocol"];
   /** Said beside the address when its port is not the only one servers use. */
   addressNote?: () => string;
-  /** Said when the server's own list and properties state no window size. */
+  /** Said when the server states no window size and nothing else sets one; Ollama's Save sets its own. */
   sizesNote?: () => string;
 };
 
@@ -25,7 +25,6 @@ export const CUSTOM_API_PRESETS: readonly CustomApiPreset[] = [
     name: m.accountsCustomApiPresetOllama,
     address: "http://localhost:11434/v1",
     protocol: "openai-completions",
-    sizesNote: m.accountsCustomApiPresetSizes,
   },
   {
     id: "llama-cpp",

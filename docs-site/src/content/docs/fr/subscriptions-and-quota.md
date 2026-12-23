@@ -35,7 +35,7 @@ source:
   "#custom-api":
     "8e1ae2de37e47352"
   "#start-from-a-local-server":
-    "8122edc24152a554"
+    "983423fd1920e230"
   "#keeping-a-model-to-simple-work":
     "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
@@ -362,7 +362,7 @@ Le bouton renseigne le nom, l’adresse habituelle du serveur, le format Chat Co
 Ollama utilise `http://localhost:11434/v1`, llama.cpp utilise `http://localhost:9931/v1` et MLX utilise `http://localhost:8080/v1` ; les anciennes versions de llama.cpp et les exemples Docker utilisent le port 8080, donc modifiez l’adresse si c’est le cas.
 Le HTTP non chiffré demande toujours votre approbation avant tout envoi.
 Chaque modèle ajouté ensuite démarre en **Gratuit** et **Travail simple uniquement** : modifiez les prix sous **Nom et prix**, et **Travail simple uniquement** sur la ligne du modèle enregistré. **Enregistrer** place ces modèles au niveau **Simple** sur le tableau **Modèles**.
-llama.cpp indique sa fenêtre de contexte, qui remplit la taille du modèle ; Ollama et MLX n’en indiquent aucune, donc saisissez les tailles ou utilisez celles que propose **Enregistrer**.
+llama.cpp indique sa fenêtre de contexte, qui remplit la taille du modèle ; MLX n’en indique aucune, donc saisissez les tailles ou utilisez celles que propose **Enregistrer**. Sur Ollama, **Enregistrer** fixe lui-même les tailles, comme décrit plus haut.
 
 ### Limiter un modèle au travail simple {#keeping-a-model-to-simple-work}
 

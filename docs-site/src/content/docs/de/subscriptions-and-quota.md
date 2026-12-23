@@ -35,7 +35,7 @@ source:
   "#custom-api":
     "8e1ae2de37e47352"
   "#start-from-a-local-server":
-    "8122edc24152a554"
+    "983423fd1920e230"
   "#keeping-a-model-to-simple-work":
     "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
@@ -362,7 +362,7 @@ Die Schaltfläche trägt den Namen, die übliche Adresse des Servers, das Chat-C
 Ollama nutzt `http://localhost:11434/v1`, llama.cpp nutzt `http://localhost:9931/v1` und MLX nutzt `http://localhost:8080/v1`; ältere llama.cpp-Builds und Docker-Beispiele nutzen stattdessen Port 8080, ändere die Adresse also, falls deiner das tut.
 Unverschlüsseltes HTTP braucht weiterhin deine Zustimmung, bevor etwas gesendet wird.
 Jedes Modell, das du danach hinzufügst, startet als **Kostenlos** und **Nur einfache Arbeit**: Ändere die Preise unter **Name und Preis** und **Nur einfache Arbeit** in der Zeile des gespeicherten Modells. **Speichern** setzt diese Modelle auf der **Modelltafel** auf **Einfach**.
-llama.cpp nennt sein Kontextfenster, das die Größe des Modells füllt; Ollama und MLX nennen keines, also tippe die Größen ein oder nutze die, die **Speichern** anbietet.
+llama.cpp nennt sein Kontextfenster, das die Größe des Modells füllt; MLX nennt keines, also tippe die Größen ein oder nutze die, die **Speichern** anbietet. Bei Ollama setzt **Speichern** die Größen selbst, wie oben beschrieben.
 
 ### Ein Modell auf einfache Arbeit beschränken {#keeping-a-model-to-simple-work}
 

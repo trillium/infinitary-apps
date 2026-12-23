@@ -35,7 +35,7 @@ source:
   "#custom-api":
     "8e1ae2de37e47352"
   "#start-from-a-local-server":
-    "8122edc24152a554"
+    "983423fd1920e230"
   "#keeping-a-model-to-simple-work":
     "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
@@ -363,7 +363,7 @@ Ollama サーバーでは、保存がサイズを自分で決めます。各モ�
 Ollama は `http://localhost:11434/v1`、llama.cpp は `http://localhost:9931/v1`、MLX は `http://localhost:8080/v1` を使います。古い llama.cpp のビルドや Docker の例は代わりにポート 8080 を使うので、該当する場合はアドレスを変更してください。
 暗号化されない HTTP は、何かを送る前にあなたの承認が必要なままです。
 その後に追加した各モデルは **無料** かつ **簡単な作業のみ** で始まります。価格は **名前と価格** で、**簡単な作業のみ** は保存したモデルの行で変更できます。**保存** すると、これらのモデルは **モデル** ボードの **簡単** に置かれます。
-llama.cpp はコンテキストウィンドウを示すので、モデルのサイズが入ります。Ollama と MLX は示さないため、サイズを入力するか **保存** が示すサイズを使ってください。
+llama.cpp はコンテキストウィンドウを示すので、モデルのサイズが入ります。MLX は示さないため、サイズを入力するか **保存** が示すサイズを使ってください。Ollama では、前述のとおり **保存** がサイズを自分で設定します。
 
 ### モデルを簡単な作業に限定する {#keeping-a-model-to-simple-work}
 

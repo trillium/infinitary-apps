@@ -303,7 +303,7 @@ The button fills in the name, the server's usual address, the Chat Completions f
 Ollama uses `http://localhost:11434/v1`, llama.cpp uses `http://localhost:9931/v1` and MLX uses `http://localhost:8080/v1`; older llama.cpp builds and Docker examples use port 8080 instead, so change the address if yours does.
 Plain HTTP still needs your approval before anything is sent.
 Each model you add after pressing one starts **Free** and **Simple work only**: change the prices under **Name and price**, and **Simple work only** on the saved model's line. **Save** places those models at **Simple** on the **Models** board.
-llama.cpp states its context window, which fills in the model's size; Ollama and MLX state none, so type the sizes or use the ones **Save** offers.
+llama.cpp states its context window, which fills in the model's size; MLX states none, so type the sizes or use the ones **Save** offers. On Ollama, **Save** sets the sizes itself, as described above.
 
 ### Keeping a model to simple work
 

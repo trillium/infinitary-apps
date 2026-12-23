@@ -69,7 +69,7 @@ This is a transport lifetime, not the account Pause policy.
   Private HTTPS may append explicitly reviewed, locally supplied public CAs to this transport only ("Organization certificates" below).
   Private keys, remote downloads and client certificates are refused.
   There is no certificate bypass.
-- The only request operations are `models` and `model/info` (GET), `chat/completions`, `responses` and `messages` (POST).
+- The only request operations are `models`, `model/info` and `props` (GET), `chat/completions`, `responses` and `messages` (POST).
   Ollama's native API adds `ollama/version`, `ollama/tags` and `ollama/ps` (GET), `ollama/show`, `ollama/create`, `ollama/load` and `ollama/chat` (POST) and `ollama/delete` (DELETE), reached only through the destination this transport already holds ("Ollama's native path" below).
   Callers cannot supply request headers or an alternate URL; the only extra headers are the connection's own, captured at construction ("Extra request headers" below).
   A no-key connection sends no Authorization header of its own, in any mode.
@@ -223,10 +223,10 @@ Allowance remains unknown unless the connection has an allowance reader ("An all
 Above **Name**, a new connection's form (never Edit, a connection file's approval or Use) offers one button per local server, from `CUSTOM_API_PRESETS` in `customApiPresets.ts`, the one typed table: Ollama (`http://localhost:11434/v1`), llama.cpp server (`http://localhost:9931/v1`, the server's current default) and MLX server (`http://localhost:8080/v1`, `mlx_lm.server`).
 The buttons are ordinary buttons in the tab order, and the chosen one is `aria-pressed`.
 A press sets the name, the address, Chat Completions and **Connect with → Key** with no key, then asks for the server's models exactly as **Fetch from server** does, so plain HTTP still needs its checkbox first (the press shows the same refusal until it is ticked), and Save's checks and Save as the approval to send are unchanged.
-The llama.cpp port note (older builds and Docker examples use 8080) shows under the address while that preset stands; under the buttons the form says that Ollama's and MLX's servers state no window (so the person types sizes or takes **Use these sizes**), and that lines start Free and Simple work only.
+The llama.cpp port note (older builds and Docker examples use 8080) shows under the address while that preset stands; under the buttons the form says that MLX's server states no window (so the person types sizes or takes **Use these sizes**), and that lines start Free and Simple work only; Ollama's button says nothing about sizes, since Save sets them.
 Every line added from the list while a preset stands starts with four zero prices (changed under **Name and price**) and `simpleOnly`, which the person switches off on the saved model's line, as for any model.
 A preset's models are placed at Simple on that first checked Save (the board's "spare" rule: a model that carries the fact before it is first served is placed at Simple), so the crew uses them there; crew use stays the Models board's to change.
-Ollama's window sizes come from the Ollama window part of the plan, not from this form.
+Ollama's window sizes come from Ollama's native path (Save prepares the window and sets them), not from this form.
 There is no OpenCode Zen preset: OpenCode refuses its free models to every program but its own.
 
 The fact is not part of the connection.

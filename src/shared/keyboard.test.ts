@@ -89,6 +89,9 @@ describe("the command catalog", () => {
       "cards.link-input", // INF-14427's plan: a shared card's From the link view, chosen by name.
       "cards.find-or-task", // INF-8998's plan: Vim's / alone, no key in Legacy.
       "hats.line-height", // FORK-910: the line height for hats is chosen by name.
+      "hats.swap-activity", // Pane shapes: a pane's hats are swapped by name.
+      "hats.swap-automation",
+      "hats.swap-inference-use",
       "cards.cursor", // INF-9440's plan: command search under every preset, tmux prefix [.
       "cards.select-words", // INF-9001's plan: Vim's v alone, no key in Legacy.
       "cards.next-revision",
@@ -230,6 +233,9 @@ describe("the command catalog", () => {
       "hats.toggle",
       "hats.take",
       "hats.line-height",
+      "hats.swap-activity",
+      "hats.swap-automation",
+      "hats.swap-inference-use",
       // INF-9440's approved plan: moving a cursor in the shown card before selecting.
       "cards.cursor",
       // INF-9001's approved plan: picking words in the shown card by keys.

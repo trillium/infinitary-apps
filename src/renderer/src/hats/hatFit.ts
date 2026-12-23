@@ -1,0 +1,117 @@
+import { HAT_DEFAULT_SHAPE, type HatsSettings, hatBox, parseHatStyle } from "@shared/hats";
+import type { PlacedHat } from "./hatAllocator";
+import type { HatLine } from "./hatTargets";
+
+/** A rectangle in the window's pixels. */
+export type Box = { left: number; top: number; right: number; bottom: number };
+
+/** The room around a hat, its one-pixel ring and the antialiasing past it, that another hat or a line of text must stay clear of. */
+const RING = 1;
+/**
+ * A card's or panel's page reports only the box of a line's first letter, so
+ * its line is taken as this many ems tall and each shown character this many ems wide.
+ */
+const PAGE_LINE_HEIGHT = 1.25;
+const PAGE_CHAR_WIDTH = 0.6;
+
+/** The box a hat is drawn in, as the overlay draws it. */
+export function drawnBox(hat: PlacedHat, settings: HatsSettings): Box {
+  const shape = parseHatStyle(hat.style)?.shape ?? HAT_DEFAULT_SHAPE;
+  const box = hatBox(hat.fontPx, settings, shape !== HAT_DEFAULT_SHAPE, hat.x, hat.y);
+  return {
+    left: box.left,
+    top: box.top,
+    right: box.left + box.width,
+    bottom: box.top + box.height,
+  };
+}
+
+/**
+ * The boxes of the text of the lines, which a hat must not cover: a window
+ * line's text as measured, one box for each visual line of a paragraph that
+ * wraps, and a page's line as estimated.
+ */
+export function lineBoxes(lines: readonly HatLine[]): { line: HatLine | null; box: Box }[] {
+  const range = document.createRange();
+  const boxes: { line: HatLine | null; box: Box }[] = [];
+  for (const line of lines) {
+    if (line.inFrame || line.segments.length === 0) {
+      const chars = line.shown ? line.shown.to - line.shown.from : line.text.length;
+      boxes.push({
+        line,
+        box: {
+          left: line.left,
+          top: line.top,
+          right: line.left + chars * PAGE_CHAR_WIDTH * line.fontPx,
+          bottom: line.top + PAGE_LINE_HEIGHT * line.fontPx,
+        },
+      });
+      continue;
+    }
+    for (const piece of line.segments) {
+      range.setStart(piece.node, piece.from);
+      range.setEnd(piece.node, piece.to);
+      for (const rect of range.getClientRects()) {
+        if (rect.width === 0 && rect.height === 0) continue;
+        // A window line's own text sits below its hat, so a hat is checked against all of it: the visual line above it in the same paragraph included.
+        boxes.push({
+          line: null,
+          box: {
+            left: rect.left,
+            top: rect.top + line.yShift,
+            right: rect.right,
+            bottom: rect.bottom + line.yShift,
+          },
+        });
+      }
+    }
+  }
+  return boxes;
+}
+
+function overlap(a: Box, b: Box): boolean {
+  return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+}
+
+function grown(box: Box): Box {
+  return {
+    left: box.left - RING,
+    top: box.top - RING,
+    right: box.right + RING,
+    bottom: box.bottom + RING,
+  };
+}
+
+/**
+ * The hats that are drawn whole: a hat covering another hat, a line of text
+ * other than its own word's line, or reaching past the window's edge goes bare
+ * (docs/hats.md, "Pane shapes"). Earlier hats keep their place over later ones.
+ * The ids of the hats that go bare come back with the hats that stay.
+ */
+export function fitHats(
+  hats: readonly PlacedHat[],
+  settings: HatsSettings,
+  view: { width: number; height: number },
+  text: readonly { line: HatLine | null; box: Box }[],
+): { kept: PlacedHat[]; bare: Set<string> } {
+  const kept: PlacedHat[] = [];
+  const bare = new Set<string>();
+  const taken: Box[] = [];
+  for (const hat of hats) {
+    const box = grown(drawnBox(hat, settings));
+    const outside =
+      box.left < 0 || box.top < 0 || box.right > view.width || box.bottom > view.height;
+    const covers =
+      taken.some((other) => overlap(box, other)) ||
+      text.some(
+        (entry) => (entry.line === null || entry.line !== hat.line) && overlap(box, entry.box),
+      );
+    if (outside || covers) {
+      bare.add(hat.id);
+      continue;
+    }
+    taken.push(box);
+    kept.push(hat);
+  }
+  return { kept, bare };
+}

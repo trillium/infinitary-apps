@@ -1,5 +1,6 @@
 import * as m from "./i18n/messages.generated.ts";
 import type { KeyboardCommand } from "./keyboardCommands";
+import type { PaneId } from "./paneShapes";
 import { searchWords } from "./searchWords";
 
 /**
@@ -54,3 +55,35 @@ export const HATS_TAKE = {
   risk: "edit",
   keys: [{ key: "h", ctrl: true, meta: true }],
 } as const satisfies KeyboardCommand;
+
+/** Each pane's name as the window says it: the words of its swap command. */
+export const PANE_WORDS: Record<PaneId, () => string> = {
+  activity: m.hatsPaneActivity,
+  automation: m.hatsPaneAutomation,
+  "inference-use": m.hatsPaneInferenceUse,
+};
+
+/**
+ * Saying a pane's shape alone (docs/hats.md, "Pane shapes"): the plain hats go
+ * to that pane and the card area wears its shape; again, they go back. Chosen by
+ * name in command search or by the Talon door request, so it has no key.
+ */
+function swapCommand(pane: PaneId) {
+  return {
+    get label() {
+      return m.commandHatsSwapPane({ pane: PANE_WORDS[pane]() });
+    },
+    get searchWords() {
+      return searchWords(`${m.commandHatsSwapPaneWords()}, ${PANE_WORDS[pane]()}`);
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+  } as const satisfies KeyboardCommand;
+}
+
+export const HATS_SWAP_ACTIVITY = swapCommand("activity");
+export const HATS_SWAP_AUTOMATION = swapCommand("automation");
+export const HATS_SWAP_INFERENCE_USE = swapCommand("inference-use");

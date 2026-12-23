@@ -31,6 +31,7 @@ import {
   waitsForUpdate,
 } from "../devices/viewWords";
 import { hatsView } from "../hats/hatsState";
+import { paneSwapRefusal } from "../hats/paneSwapRun";
 import { pluginHost } from "../plugins/host";
 import { secretsMoveRefusal } from "../settings/secretsMove";
 import { isWebViewPage } from "../webView/webViewPage";
@@ -491,6 +492,9 @@ const REFUSALS: Readonly<
   // Settings → Keyboard's Cursorless group (docs/hats.md).
   "hats.toggle": () => hatsRefusal(),
   "hats.line-height": () => hatsRefusal(),
+  "hats.swap-activity": () => paneSwapRefusal("activity"),
+  "hats.swap-automation": () => paneSwapRefusal("automation"),
+  "hats.swap-inference-use": () => paneSwapRefusal("inference-use"),
   "hats.take": (s) => {
     if (s.recording) return m.refuseARecordingIsRunning();
     const view = hatsView();

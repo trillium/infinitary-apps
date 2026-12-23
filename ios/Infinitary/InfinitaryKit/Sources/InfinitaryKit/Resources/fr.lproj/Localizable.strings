@@ -1424,6 +1424,8 @@
 "commandFocusMainMessage" = "Aller au message principal";
 "commandHatsLineHeight" = "Turn line height for hats on or off";
 "commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
+"commandHatsSwapPane" = "Swap hats with %1$@";
+"commandHatsSwapPaneWords" = "cursorless, hats, swap, shape, pane, plain, dots, region, select, switch";
 "commandHatsTake" = "Prendre un mot par son chapeau";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "Afficher ou masquer les chapeaux";
@@ -2453,6 +2455,9 @@
 "hatsNoTextBox" = "Aucune zone de message n’est disponible pour y amener le mot";
 "hatsNotEditable" = "Chuck et change ne fonctionnent que dans les zones de message";
 "hatsNothingToFollow" = "Ce mot n’est ni un lien ni un bouton";
+"hatsPaneActivity" = "Activity";
+"hatsPaneAutomation" = "Automation";
+"hatsPaneInferenceUse" = "Inference use";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -4728,6 +4733,8 @@
 "refuseFirstMateShownNow" = "Il est déjà affiché";
 "refuseHatsAreHidden" = "Les chapeaux sont masqués";
 "refuseHatsInBrowserPage" = "Les chapeaux ne sont pas dessinés dans une page de navigateur, où les touches du mode chapeau ne sont pas reçues";
+"refuseHatsPaneNotShown" = "%1$@ is closed or folded, so it has no hats to swap";
+"refuseHatsPaneShapesOff" = "Hat shapes for panes are off in Settings, Keyboard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary n’a pas pu confirmer comment cette copie a été installée";
 "refuseNoCallIsOn" = "Aucun appel n’est en cours";
 "refuseNoCardIsNew" = "Aucune carte n’est nouvelle";
@@ -6382,6 +6389,8 @@
 "settingsKeyboardCursorlessHeightDescription" = "De combien les chapeaux s’élèvent au-dessus de leurs lettres, en pourcentage de la taille du texte.";
 "settingsKeyboardCursorlessLineHeight" = "Line height for hats";
 "settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
+"settingsKeyboardCursorlessPaneShapes" = "Hat shapes for panes";
+"settingsKeyboardCursorlessPaneShapesDescription" = "Activity, Automation and Inference use each wear one hat shape (fox, curve, bolt) and everything else wears plain hats. Say a shape alone, such as fox, to swap the plain hats with that pane; say it again to swap back.";
 "settingsKeyboardCursorlessShapes" = "Formes des chapeaux";
 "settingsKeyboardCursorlessShapesDescription" = "Chaque forme ajoute un chapeau par couleur. La forme simple est toujours active.";
 "settingsKeyboardCursorlessShowOnStart" = "Afficher les chapeaux au démarrage";

@@ -24,6 +24,7 @@ A row an older or newer build wrote that this build cannot read is the defaults,
 | Hat height | `cursorless.hatVerticalOffset` | 0 percent |
 | Line height for hats | none: Infinitary's own, this Mac's look | on |
 | Cursorless uses the card cursor | none: Infinitary's own, this Mac's look | on |
+| Hat shapes for panes | none: Infinitary's own | on |
 
 VS Code's other Cursorless settings stay at their defaults: penalties, stability, redraw delay, word separators, theme colors and keyboard mode.
 
@@ -46,7 +47,7 @@ While Cursorless is on, hats show and the setting is on, the overlay (`src/rende
 The spacing has an effect of its own, apart from the scan, so entering hat mode or changing Hat size or Hat height only updates the value and never takes the spacing away between scans.
 A text box that sizes itself in pixels, the message box, a card's reply and the Crewmate tab's box (`docs/composer.md`), watches that mark and measures its draft again, so a draft keeps every line in view as the spacing turns on or off.
 Such a box refits from its watch of the mark, and a height it sets is no change the scan's watch sees, so a round that moved the lines, by changing the spacing or ending it, waits one microtask, until that watch's callback has run, and reads the draft's words where they end up.
-`hatLineHeight` in `src/shared/hats.ts` works it out as a multiple of each line's font size: the tallest text box, the hat's size at Hat size (never less than a usual hat, so lines never draw closer), the Hat height lift when it is raised, and a tenth of the font size for the whole pixels the overlay rounds the hat to.
+`hatLineHeight` in `src/shared/hats.ts` works it out as a multiple of each line's font size: the tallest text box, the hat's size at Hat size (never less than a usual hat, and never less than the room a shaped hat needs, `SHAPED_HAT_ROOM`, so a swap of shapes moves no hat and lines never draw closer), the Hat height lift when it is raised, and a tenth of the font size for the whole pixels the overlay rounds the hat to.
 `hats.css` then sets every element of the window's own document to that line height, and the type tokens `--leading-body` and `--leading-tight` with it; an element whose own style fixes its line height, such as a button's or a key cap's, keeps it, so a control's size does not change.
 Hidden hats, Cursorless off or the setting off remove the mark, and the window has its own spacing again.
 A card's or a panel's frame is a page of its own, which the window's style does not reach, so the window sends the same line height with every `hats-read`, and its bridge sets it on the page's lines and the page's type tokens before it reads them; an element whose own style fixes its line height keeps it, as in the window ("Cards and panels").
@@ -83,6 +84,25 @@ Talon reads the same lines, so a Cursorless command finds no static Settings wor
 A browser's web-view page draws no hats and refuses `hats.toggle` and `hats.take` in words: the web view answers the key recording with a bare answer and never sends the keys back, so no hat could be named and Escape could not leave hat mode (`docs/web-view.md`).
 The Cursorless group still shows in that page's Settings, since the row is saved for the whole home.
 The Cursorless engine loads only once the switch is on: the overlay is a lazy chunk the window fetches when the saved row reads on.
+
+## Pane shapes
+
+Hat shapes for panes, in Settings → Keyboard → Cursorless and on by default, gives each paired side panel one hat shape, and the card area and every other word the plain hat (`src/shared/paneShapes.ts`, saved as `paneShapes` in the hats row).
+The pairing is Activity with the fox, Automation with the curve and Inference use with the bolt, found by the panel's `data-side-panel` id; a word's pane is the nearest element that carries one.
+A hat of a paired pane is allocated only from that pane's own styles, the enabled colours with its one shape (`allowStyle`, a small hook in the vendored `allocateHats`), so a word never wears another pane's shape and the Cursorless grammar's own "blue fox air" keeps naming a fox hat.
+Hat shapes in the settings row still pick the shapes a person's own words may use; with this switch on the pairing wins for every word.
+
+`hats.swap-activity`, `hats.swap-automation` and `hats.swap-inference-use` ("Swap hats with Activity" and so on, in command search) swap the plain hat between the card area and that pane; the other paired panes keep their shape, and running the same command again swaps back.
+The swap renames the old hat styles before it allocates (`restyle`), so each word keeps its letter and colour, and the plain style and the shapes are always a permutation of the same four, so a rename never clashes.
+A closed or folded pane, a switch that is off and hidden hats refuse in words (`paneSwapRefusal`).
+The same swap is the door request `infinitary.swapPaneHats` with the shape's id as its one argument (`docs/talon-door.md`).
+
+Every shape is drawn whole (`src/renderer/src/hats/hatShapes.tsx`): an SVG outline on a stretched 100 by 100 box with a two pixel ring in the colour of the line, never a clip path, and at least 12 pixels wide.
+The line height reserves room for a shaped hat in every case, so a swap changes no hat's place (`hatBox`).
+After placing, `src/renderer/src/hats/hatFit.ts` sends a hat bare when its box with one pixel round it would cover another hat, a line of text other than its own word's, or the window's edge; a hat that goes bare is taken out of the allocation, so no spoken hat names one that is not drawn.
+A hat that goes bare keeps its word's other letters; the allocator does not try another letter for it.
+
+`tests/browser/pane-shapes-whole.test.tsx` draws each hat alone and again in the full window, and fails on any pixel the full window moves by more than the blend of the hat's edge over the text under it; it runs a crowded panel, the tops of the window and a panel, adjacent one-letter words and the smallest text.
 
 ## Allocation
 

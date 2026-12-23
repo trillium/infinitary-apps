@@ -1807,6 +1807,8 @@
     <string name="commandFocusMainMessage">Ir al mensaje principal</string>
     <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
     <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
+    <string name="commandHatsSwapPane">Swap hats with %1$s</string>
+    <string name="commandHatsSwapPaneWords">cursorless, hats, swap, shape, pane, plain, dots, region, select, switch</string>
     <string name="commandHatsTake">Tomar una palabra por su sombrero</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">Mostrar u ocultar sombreros</string>
@@ -2930,6 +2932,9 @@
     <string name="hatsNoTextBox">No hay un cuadro de mensaje donde traer la palabra</string>
     <string name="hatsNotEditable">Chuck y change solo funcionan en los cuadros de mensaje</string>
     <string name="hatsNothingToFollow">Esa palabra no es un enlace ni un botón</string>
+    <string name="hatsPaneActivity">Activity</string>
+    <string name="hatsPaneAutomation">Automation</string>
+    <string name="hatsPaneInferenceUse">Inference use</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -5730,6 +5735,8 @@
     <string name="refuseFirstMateShownNow">Ya se muestra</string>
     <string name="refuseHatsAreHidden">Los sombreros están ocultos</string>
     <string name="refuseHatsInBrowserPage">Los sombreros no se dibujan en una página del navegador, donde no llegan las teclas del modo sombrero</string>
+    <string name="refuseHatsPaneNotShown">%1$s is closed or folded, so it has no hats to swap</string>
+    <string name="refuseHatsPaneShapesOff">Hat shapes for panes are off in Settings, Keyboard</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary no pudo confirmar cómo se instaló esta copia</string>
     <string name="refuseNoCallIsOn">No hay ninguna llamada en curso</string>
     <string name="refuseNoCardIsNew">No hay ninguna tarjeta nueva</string>
@@ -7598,6 +7605,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">Cuánto se elevan los sombreros sobre sus letras, en porcentaje del tamaño del texto.</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessPaneShapes">Hat shapes for panes</string>
+    <string name="settingsKeyboardCursorlessPaneShapesDescription">Activity, Automation and Inference use each wear one hat shape (fox, curve, bolt) and everything else wears plain hats. Say a shape alone, such as fox, to swap the plain hats with that pane; say it again to swap back.</string>
     <string name="settingsKeyboardCursorlessShapes">Formas de sombrero</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Cada forma añade otro sombrero por color. La forma simple siempre está activa.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Mostrar sombreros al inicio</string>

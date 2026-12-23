@@ -91,6 +91,12 @@ export const hatsSettingsSchema = z.strictObject({
   sizeAdjustment: z.number().int().min(-90).max(300),
   /** Percent of the font size the hat moves up; positive is up, as in VS Code. */
   verticalOffset: z.number().int().min(-100).max(100),
+  /**
+   * Infinitary's own: each paired side panel wears one hat shape and the rest
+   * of the window wears plain hats (docs/hats.md, "Pane shapes"). A row an
+   * older build saved has none, which reads as on.
+   */
+  paneShapes: z.boolean().default(true),
 });
 export type HatsSettings = z.infer<typeof hatsSettingsSchema>;
 
@@ -128,6 +134,7 @@ export const DEFAULT_HATS: HatsSettings = {
   },
   sizeAdjustment: 0,
   verticalOffset: 0,
+  paneShapes: true,
 };
 
 /** Cursorless's default colour: the grey hat, always on, with no penalty. */
@@ -280,6 +287,48 @@ export const HATS_LINE_HEIGHT_MARK = "data-hats-line-height";
 /** A hat's size before the size row: this share of its word's font size. */
 export const HAT_FONT_SHARE = 0.45;
 
+/** A hat's height over its width, for the plain dot and every shape. */
+export const HAT_HEIGHT_RATIO = 0.7;
+/** The narrowest a shaped hat is drawn, so its outline reads whole (docs/hats.md, "Pane shapes"). */
+export const NARROWEST_SHAPED_HAT = 12;
+/** The window's smallest text (`--text-xs`), which the room kept for a shaped hat is sized to. */
+const HAT_SMALLEST_TEXT_PX = 11;
+/** How far, in ems of the smallest text, a plain dot's lower edge sits above its word's text box: 0.3 of its width. */
+const HAT_DOT_RAISE = 0.3;
+
+/** A hat as the overlay draws it, in the window's pixels. */
+export type HatBox = { left: number; top: number; width: number; height: number };
+
+/**
+ * Where a hat is drawn over a word's first letter at `x`, the top of its text
+ * box at `y`. A shaped hat is at least 12 px wide and shares its lower edge
+ * and middle with the plain dot, so a swap changes a hat's shape and moves
+ * nothing.
+ */
+export function hatBox(
+  fontPx: number,
+  settings: Pick<HatsSettings, "sizeAdjustment" | "verticalOffset">,
+  shaped: boolean,
+  x: number,
+  y: number,
+): HatBox {
+  const size = hatSize(fontPx * HAT_FONT_SHARE, settings.sizeAdjustment);
+  const width = shaped ? Math.max(NARROWEST_SHAPED_HAT, size) : size;
+  const height = width * HAT_HEIGHT_RATIO;
+  const bottom = y - hatLift(fontPx, settings.verticalOffset) - HAT_DOT_RAISE * size;
+  return { left: x - width / 2, top: bottom - height, width, height };
+}
+
+/**
+ * The room above a text box, in ems of the smallest text, that a minimum
+ * shaped hat takes: always kept, so the lines never move when a swap puts a
+ * shape on a word.
+ */
+const SHAPED_HAT_ROOM =
+  (NARROWEST_SHAPED_HAT * HAT_HEIGHT_RATIO +
+    HAT_DOT_RAISE * HAT_FONT_SHARE * HAT_SMALLEST_TEXT_PX) /
+  HAT_SMALLEST_TEXT_PX;
+
 /**
  * The space, in ems, left between a hat and the text of the line above. The
  * overlay rounds a hat's size and its lift to whole pixels, together up to a
@@ -301,7 +350,10 @@ export function hatLineHeight(
   contentShare: number,
   settings: Pick<HatsSettings, "sizeAdjustment" | "verticalOffset">,
 ): number {
-  const size = (HAT_FONT_SHARE * Math.max(100, 100 + settings.sizeAdjustment)) / 100;
+  const size = Math.max(
+    SHAPED_HAT_ROOM,
+    (HAT_FONT_SHARE * Math.max(100, 100 + settings.sizeAdjustment)) / 100,
+  );
   const lift = Math.max(0, settings.verticalOffset) / 100;
   return contentShare + size + lift + HAT_LINE_GAP;
 }

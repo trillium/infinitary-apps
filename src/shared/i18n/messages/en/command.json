@@ -129,6 +129,8 @@
   "commandFocusMainMessage": "Go to the main message",
   "commandHatsLineHeight": "Turn line height for hats on or off",
   "commandHatsLineHeightWords": "cursorless, hats, line, height, spacing, leading, room, on, off",
+  "commandHatsSwapPane": "Swap hats with {pane}",
+  "commandHatsSwapPaneWords": "cursorless, hats, swap, shape, pane, plain, dots, region, select, switch",
   "commandHatsTake": "Take a word by its hat",
   "commandHatsTakeWords": "cursorless, hat, take, select, copy, bring, chuck, change, follow",
   "commandHatsToggle": "Show or hide hats",

@@ -15,6 +15,8 @@
   "refuseFirstMateShownNow": "It is shown now",
   "refuseHatsAreHidden": "Hats are hidden",
   "refuseHatsInBrowserPage": "Hats are not drawn in a browser page, where hat mode's keys are not heard",
+  "refuseHatsPaneNotShown": "{pane} is closed or folded, so it has no hats to swap",
+  "refuseHatsPaneShapesOff": "Hat shapes for panes are off in Settings, Keyboard",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "Infinitary could not confirm how this copy was installed",
   "refuseNoCallIsOn": "No call is on",
   "refuseNoCardIsNew": "No card is new",

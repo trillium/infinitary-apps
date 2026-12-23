@@ -1424,6 +1424,8 @@
 "commandFocusMainMessage" = "الانتقال إلى الرسالة الرئيسية";
 "commandHatsLineHeight" = "Turn line height for hats on or off";
 "commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
+"commandHatsSwapPane" = "Swap hats with %1$@";
+"commandHatsSwapPaneWords" = "cursorless, hats, swap, shape, pane, plain, dots, region, select, switch";
 "commandHatsTake" = "اختيار كلمة بقبعتها";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "إظهار القبعات أو إخفاؤها";
@@ -2453,6 +2455,9 @@
 "hatsNoTextBox" = "لا يوجد مربع رسالة لإحضار الكلمة إليه";
 "hatsNotEditable" = "يعمل chuck وchange في مربعات الرسائل فقط";
 "hatsNothingToFollow" = "هذه الكلمة ليست رابطًا ولا زرًا";
+"hatsPaneActivity" = "Activity";
+"hatsPaneAutomation" = "Automation";
+"hatsPaneInferenceUse" = "Inference use";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -4728,6 +4733,8 @@
 "refuseFirstMateShownNow" = "إنه معروض الآن";
 "refuseHatsAreHidden" = "القبعات مخفية";
 "refuseHatsInBrowserPage" = "لا تُرسم القبعات في صفحة المتصفح لأن مفاتيح وضع القبعات لا تصل إليها";
+"refuseHatsPaneNotShown" = "%1$@ is closed or folded, so it has no hats to swap";
+"refuseHatsPaneShapesOff" = "Hat shapes for panes are off in Settings, Keyboard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "تعذّر على Infinitary التأكد من طريقة تثبيت هذه النسخة";
 "refuseNoCallIsOn" = "لا توجد مكالمة جارية";
 "refuseNoCardIsNew" = "لا توجد بطاقة جديدة";
@@ -6382,6 +6389,8 @@
 "settingsKeyboardCursorlessHeightDescription" = "مقدار ارتفاع القبعات فوق حروفها، بالنسبة المئوية من حجم النص.";
 "settingsKeyboardCursorlessLineHeight" = "Line height for hats";
 "settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
+"settingsKeyboardCursorlessPaneShapes" = "Hat shapes for panes";
+"settingsKeyboardCursorlessPaneShapesDescription" = "Activity, Automation and Inference use each wear one hat shape (fox, curve, bolt) and everything else wears plain hats. Say a shape alone, such as fox, to swap the plain hats with that pane; say it again to swap back.";
 "settingsKeyboardCursorlessShapes" = "أشكال القبعات";
 "settingsKeyboardCursorlessShapesDescription" = "يضيف كل شكل قبعة أخرى لكل لون. الشكل العادي مفعّل دائمًا.";
 "settingsKeyboardCursorlessShowOnStart" = "إظهار القبعات عند البدء";

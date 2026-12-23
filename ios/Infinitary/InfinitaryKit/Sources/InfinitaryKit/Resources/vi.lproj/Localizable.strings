@@ -1424,6 +1424,8 @@
 "commandFocusMainMessage" = "Đi tới tin nhắn chính";
 "commandHatsLineHeight" = "Turn line height for hats on or off";
 "commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
+"commandHatsSwapPane" = "Swap hats with %1$@";
+"commandHatsSwapPaneWords" = "cursorless, hats, swap, shape, pane, plain, dots, region, select, switch";
 "commandHatsTake" = "Lấy một từ bằng mũ của nó";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "Hiện hoặc ẩn mũ";
@@ -2453,6 +2455,9 @@
 "hatsNoTextBox" = "Không có ô tin nhắn để đưa từ vào";
 "hatsNotEditable" = "Chuck và change chỉ dùng được trong các ô tin nhắn";
 "hatsNothingToFollow" = "Từ đó không phải liên kết hay nút";
+"hatsPaneActivity" = "Activity";
+"hatsPaneAutomation" = "Automation";
+"hatsPaneInferenceUse" = "Inference use";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -4728,6 +4733,8 @@
 "refuseFirstMateShownNow" = "Thuyền phó này đang được hiện";
 "refuseHatsAreHidden" = "Các mũ đang bị ẩn";
 "refuseHatsInBrowserPage" = "Mũ không được vẽ trong trang trình duyệt, nơi các phím của chế độ mũ không đến được";
+"refuseHatsPaneNotShown" = "%1$@ is closed or folded, so it has no hats to swap";
+"refuseHatsPaneShapesOff" = "Hat shapes for panes are off in Settings, Keyboard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary không thể xác nhận bản sao này đã được cài đặt theo cách nào";
 "refuseNoCallIsOn" = "Không có cuộc gọi nào";
 "refuseNoCardIsNew" = "Không có thẻ mới nào";
@@ -6382,6 +6389,8 @@
 "settingsKeyboardCursorlessHeightDescription" = "Mũ nâng lên trên chữ bao xa, tính theo phần trăm cỡ chữ.";
 "settingsKeyboardCursorlessLineHeight" = "Line height for hats";
 "settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
+"settingsKeyboardCursorlessPaneShapes" = "Hat shapes for panes";
+"settingsKeyboardCursorlessPaneShapesDescription" = "Activity, Automation and Inference use each wear one hat shape (fox, curve, bolt) and everything else wears plain hats. Say a shape alone, such as fox, to swap the plain hats with that pane; say it again to swap back.";
 "settingsKeyboardCursorlessShapes" = "Hình dạng mũ";
 "settingsKeyboardCursorlessShapesDescription" = "Mỗi hình dạng thêm một mũ cho mỗi màu. Hình dạng trơn luôn bật.";
 "settingsKeyboardCursorlessShowOnStart" = "Hiện mũ khi bắt đầu";

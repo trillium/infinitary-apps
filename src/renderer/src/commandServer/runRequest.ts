@@ -1,3 +1,4 @@
+import { PANE_SWAP_REQUEST } from "@shared/paneShapes";
 import { CURSORLESS_OFF_WORDS, type WindowRunResult } from "@shared/windowRun";
 import type { TokenHat } from "../cursorless/lib-common/index";
 import { UNKNOWN } from "../cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
@@ -14,6 +15,7 @@ import {
 } from "../hats/hatAllocator";
 import { hatsActive, hatsView, releaseRescan, rescanHats, toggleHats } from "../hats/hatsState";
 import { scanHatLines } from "../hats/hatTargets";
+import { paneOfRequest, paneSwapRefusal, runPaneSwap } from "../hats/paneSwapRun";
 import {
   actionNameOf,
   BoxEditor,
@@ -34,6 +36,7 @@ const WORDS = {
   unknown: (id: string) => `Infinitary does not answer ${id}`,
   done: "Done",
   noHats: "Infinitary had drawn no hats when you began speaking; say it again",
+  noPane: (shape: string) => `No pane of Infinitary wears the ${shape} hat shape`,
   cheatsheetOff: "The Cursorless cheatsheet is off in Settings, Keyboard",
 };
 
@@ -50,6 +53,8 @@ export const COMMAND_SERVER_COMMANDS = [
   "cursorless.toggleDecorations",
   "cursorless.recomputeDecorations",
   "cursorless.showCheatsheet",
+  // Infinitary's own: Talon's file for pane shapes sends the shape said alone (docs/hats.md, "Pane shapes").
+  PANE_SWAP_REQUEST,
 ] as const;
 
 /** What the running request brings from outside the page. */
@@ -191,6 +196,14 @@ export async function runCommandServerRequest(
       if (!cheatsheetView().settings.enabled) return { ran: false, message: WORDS.cheatsheetOff };
       const answer = await runWindowCommand(CHEATSHEET_COMMAND);
       return answer.ran ? { ran: true, message: WORDS.done } : answer;
+    }
+    case PANE_SWAP_REQUEST: {
+      const pane = paneOfRequest(args[0]);
+      if (!pane) return { ran: false, message: WORDS.noPane(String(args[0])) };
+      const refused = paneSwapRefusal(pane);
+      if (refused) return { ran: false, message: refused };
+      await runPaneSwap(pane);
+      return { ran: true, message: WORDS.done };
     }
     case "cursorless.recomputeDecorations":
       void rescanHats(false);

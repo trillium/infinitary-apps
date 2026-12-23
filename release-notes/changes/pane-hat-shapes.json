@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "id": "pane-hat-shapes",
+      "kind": "feature",
+      "area": "keyboard",
+      "title": "Name a side panel by its hat shape",
+      "body": "With Cursorless on, the Activity, Automation and Inference use panels each wear their own hat shape, and the card area wears the plain hat. Swap hats with a panel from command search, or say its shape with Talon, to move the plain hat there; every word keeps its letter and colour. Turn it off with Hat shapes for panes in Settings, Keyboard.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

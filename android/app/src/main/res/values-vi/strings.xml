@@ -1655,6 +1655,8 @@
     <string name="commandFocusMainMessage">Đi tới tin nhắn chính</string>
     <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
     <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
+    <string name="commandHatsSwapPane">Swap hats with %1$s</string>
+    <string name="commandHatsSwapPaneWords">cursorless, hats, swap, shape, pane, plain, dots, region, select, switch</string>
     <string name="commandHatsTake">Lấy một từ bằng mũ của nó</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">Hiện hoặc ẩn mũ</string>
@@ -2742,6 +2744,9 @@
     <string name="hatsNoTextBox">Không có ô tin nhắn để đưa từ vào</string>
     <string name="hatsNotEditable">Chuck và change chỉ dùng được trong các ô tin nhắn</string>
     <string name="hatsNothingToFollow">Từ đó không phải liên kết hay nút</string>
+    <string name="hatsPaneActivity">Activity</string>
+    <string name="hatsPaneAutomation">Automation</string>
+    <string name="hatsPaneInferenceUse">Inference use</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -5332,6 +5337,8 @@
     <string name="refuseFirstMateShownNow">Thuyền phó này đang được hiện</string>
     <string name="refuseHatsAreHidden">Các mũ đang bị ẩn</string>
     <string name="refuseHatsInBrowserPage">Mũ không được vẽ trong trang trình duyệt, nơi các phím của chế độ mũ không đến được</string>
+    <string name="refuseHatsPaneNotShown">%1$s is closed or folded, so it has no hats to swap</string>
+    <string name="refuseHatsPaneShapesOff">Hat shapes for panes are off in Settings, Keyboard</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary không thể xác nhận bản sao này đã được cài đặt theo cách nào</string>
     <string name="refuseNoCallIsOn">Không có cuộc gọi nào</string>
     <string name="refuseNoCardIsNew">Không có thẻ mới nào</string>
@@ -7116,6 +7123,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">Mũ nâng lên trên chữ bao xa, tính theo phần trăm cỡ chữ.</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessPaneShapes">Hat shapes for panes</string>
+    <string name="settingsKeyboardCursorlessPaneShapesDescription">Activity, Automation and Inference use each wear one hat shape (fox, curve, bolt) and everything else wears plain hats. Say a shape alone, such as fox, to swap the plain hats with that pane; say it again to swap back.</string>
     <string name="settingsKeyboardCursorlessShapes">Hình dạng mũ</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Mỗi hình dạng thêm một mũ cho mỗi màu. Hình dạng trơn luôn bật.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Hiện mũ khi bắt đầu</string>

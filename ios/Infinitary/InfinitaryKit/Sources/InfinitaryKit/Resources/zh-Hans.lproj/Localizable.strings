@@ -1424,6 +1424,8 @@
 "commandFocusMainMessage" = "前往主消息框";
 "commandHatsLineHeight" = "Turn line height for hats on or off";
 "commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
+"commandHatsSwapPane" = "Swap hats with %1$@";
+"commandHatsSwapPaneWords" = "cursorless, hats, swap, shape, pane, plain, dots, region, select, switch";
 "commandHatsTake" = "通过帽子选取单词";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "显示或隐藏帽子";
@@ -2453,6 +2455,9 @@
 "hatsNoTextBox" = "没有可放入该单词的消息框";
 "hatsNotEditable" = "chuck 和 change 只能在消息框中使用";
 "hatsNothingToFollow" = "该单词不是链接或按钮";
+"hatsPaneActivity" = "Activity";
+"hatsPaneAutomation" = "Automation";
+"hatsPaneInferenceUse" = "Inference use";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -4728,6 +4733,8 @@
 "refuseFirstMateShownNow" = "已在显示";
 "refuseHatsAreHidden" = "帽子已隐藏";
 "refuseHatsInBrowserPage" = "浏览器页面里收不到帽子模式的按键，所以不绘制帽子";
+"refuseHatsPaneNotShown" = "%1$@ is closed or folded, so it has no hats to swap";
+"refuseHatsPaneShapesOff" = "Hat shapes for panes are off in Settings, Keyboard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary 无法确认这份副本的安装方式";
 "refuseNoCallIsOn" = "当前没有通话";
 "refuseNoCardIsNew" = "没有新卡片";
@@ -6382,6 +6389,8 @@
 "settingsKeyboardCursorlessHeightDescription" = "帽子高出字母多少，以文字大小的百分比计。";
 "settingsKeyboardCursorlessLineHeight" = "Line height for hats";
 "settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
+"settingsKeyboardCursorlessPaneShapes" = "Hat shapes for panes";
+"settingsKeyboardCursorlessPaneShapesDescription" = "Activity, Automation and Inference use each wear one hat shape (fox, curve, bolt) and everything else wears plain hats. Say a shape alone, such as fox, to swap the plain hats with that pane; say it again to swap back.";
 "settingsKeyboardCursorlessShapes" = "帽子形状";
 "settingsKeyboardCursorlessShapesDescription" = "每种形状为每种颜色多增加一顶帽子。普通形状始终开启。";
 "settingsKeyboardCursorlessShowOnStart" = "启动时显示帽子";

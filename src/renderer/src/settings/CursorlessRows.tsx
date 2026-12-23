@@ -250,6 +250,19 @@ export function CursorlessRows() {
         }
       />
       <SettingRow
+        id="cursorless-pane-shapes"
+        title={m.settingsKeyboardCursorlessPaneShapes()}
+        description={m.settingsKeyboardCursorlessPaneShapesDescription()}
+        control={
+          <Switch
+            aria-label={m.settingsKeyboardCursorlessPaneShapes()}
+            checked={settings.paneShapes}
+            disabled={off}
+            onChange={(paneShapes) => write({ ...settings, paneShapes })}
+          />
+        }
+      />
+      <SettingRow
         id="cursorless-colors"
         title={m.settingsKeyboardCursorlessColors()}
         description={m.settingsKeyboardCursorlessColorsDescription()}

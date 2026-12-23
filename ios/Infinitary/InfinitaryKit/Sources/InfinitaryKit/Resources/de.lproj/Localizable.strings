@@ -1424,6 +1424,8 @@
 "commandFocusMainMessage" = "Zur Hauptnachricht gehen";
 "commandHatsLineHeight" = "Turn line height for hats on or off";
 "commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
+"commandHatsSwapPane" = "Swap hats with %1$@";
+"commandHatsSwapPaneWords" = "cursorless, hats, swap, shape, pane, plain, dots, region, select, switch";
 "commandHatsTake" = "Wort über seinen Hut nehmen";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "Hüte zeigen oder verbergen";
@@ -2453,6 +2455,9 @@
 "hatsNoTextBox" = "Es gibt kein Nachrichtenfeld, in das das Wort kommen könnte";
 "hatsNotEditable" = "Löschen und Ändern funktionieren nur in den Nachrichtenfeldern";
 "hatsNothingToFollow" = "Dieses Wort ist kein Link und keine Schaltfläche";
+"hatsPaneActivity" = "Activity";
+"hatsPaneAutomation" = "Automation";
+"hatsPaneInferenceUse" = "Inference use";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -4728,6 +4733,8 @@
 "refuseFirstMateShownNow" = "Er wird gerade gezeigt";
 "refuseHatsAreHidden" = "Die Hüte sind verborgen";
 "refuseHatsInBrowserPage" = "Hüte werden auf einer Browserseite nicht gezeichnet, weil dort die Tasten des Hutmodus nicht ankommen";
+"refuseHatsPaneNotShown" = "%1$@ is closed or folded, so it has no hats to swap";
+"refuseHatsPaneShapesOff" = "Hat shapes for panes are off in Settings, Keyboard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary konnte nicht bestätigen, wie diese Kopie installiert wurde";
 "refuseNoCallIsOn" = "Es läuft kein Anruf";
 "refuseNoCardIsNew" = "Keine Karte ist neu";
@@ -6382,6 +6389,8 @@
 "settingsKeyboardCursorlessHeightDescription" = "Wie weit die Hüte über ihren Buchstaben schweben, in Prozent der Textgröße.";
 "settingsKeyboardCursorlessLineHeight" = "Line height for hats";
 "settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
+"settingsKeyboardCursorlessPaneShapes" = "Hat shapes for panes";
+"settingsKeyboardCursorlessPaneShapesDescription" = "Activity, Automation and Inference use each wear one hat shape (fox, curve, bolt) and everything else wears plain hats. Say a shape alone, such as fox, to swap the plain hats with that pane; say it again to swap back.";
 "settingsKeyboardCursorlessShapes" = "Hutformen";
 "settingsKeyboardCursorlessShapesDescription" = "Jede Form fügt pro Farbe einen weiteren Hut hinzu. Die schlichte Form ist immer an.";
 "settingsKeyboardCursorlessShowOnStart" = "Hüte beim Start zeigen";

@@ -1424,6 +1424,8 @@
 "commandFocusMainMessage" = "メインのメッセージ欄へ移動";
 "commandHatsLineHeight" = "Turn line height for hats on or off";
 "commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
+"commandHatsSwapPane" = "Swap hats with %1$@";
+"commandHatsSwapPaneWords" = "cursorless, hats, swap, shape, pane, plain, dots, region, select, switch";
 "commandHatsTake" = "帽子で単語を選ぶ";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "帽子を表示または非表示";
@@ -2453,6 +2455,9 @@
 "hatsNoTextBox" = "単語を持ってくるメッセージ欄がありません";
 "hatsNotEditable" = "chuck と change はメッセージ欄でのみ使えます";
 "hatsNothingToFollow" = "その単語はリンクでもボタンでもありません";
+"hatsPaneActivity" = "Activity";
+"hatsPaneAutomation" = "Automation";
+"hatsPaneInferenceUse" = "Inference use";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -4728,6 +4733,8 @@
 "refuseFirstMateShownNow" = "すでに表示中です";
 "refuseHatsAreHidden" = "帽子は非表示です";
 "refuseHatsInBrowserPage" = "ブラウザのページでは、帽子モードのキーが届かないため帽子を描きません";
+"refuseHatsPaneNotShown" = "%1$@ is closed or folded, so it has no hats to swap";
+"refuseHatsPaneShapesOff" = "Hat shapes for panes are off in Settings, Keyboard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary はこのコピーのインストール方法を確認できませんでした";
 "refuseNoCallIsOn" = "通話中ではありません";
 "refuseNoCardIsNew" = "新着カードはありません";
@@ -6382,6 +6389,8 @@
 "settingsKeyboardCursorlessHeightDescription" = "帽子が文字の上にどれだけ浮くか、文字サイズに対するパーセントです。";
 "settingsKeyboardCursorlessLineHeight" = "Line height for hats";
 "settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
+"settingsKeyboardCursorlessPaneShapes" = "Hat shapes for panes";
+"settingsKeyboardCursorlessPaneShapesDescription" = "Activity, Automation and Inference use each wear one hat shape (fox, curve, bolt) and everything else wears plain hats. Say a shape alone, such as fox, to swap the plain hats with that pane; say it again to swap back.";
 "settingsKeyboardCursorlessShapes" = "帽子の形";
 "settingsKeyboardCursorlessShapesDescription" = "形を足すと、色ごとに帽子が増えます。シンプルな形は常にオンです。";
 "settingsKeyboardCursorlessShowOnStart" = "起動時に帽子を表示";

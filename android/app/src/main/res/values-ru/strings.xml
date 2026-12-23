@@ -1883,6 +1883,8 @@
     <string name="commandFocusMainMessage">Перейти к главному сообщению</string>
     <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
     <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
+    <string name="commandHatsSwapPane">Swap hats with %1$s</string>
+    <string name="commandHatsSwapPaneWords">cursorless, hats, swap, shape, pane, plain, dots, region, select, switch</string>
     <string name="commandHatsTake">Взять слово по его шляпе</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">Показать или скрыть шляпы</string>
@@ -3024,6 +3026,9 @@
     <string name="hatsNoTextBox">Нет поля сообщения, куда можно перенести слово</string>
     <string name="hatsNotEditable">Chuck и change работают только в полях сообщений</string>
     <string name="hatsNothingToFollow">Это слово не ссылка и не кнопка</string>
+    <string name="hatsPaneActivity">Activity</string>
+    <string name="hatsPaneAutomation">Automation</string>
+    <string name="hatsPaneInferenceUse">Inference use</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -5929,6 +5934,8 @@
     <string name="refuseFirstMateShownNow">Он показан сейчас</string>
     <string name="refuseHatsAreHidden">Шляпы скрыты</string>
     <string name="refuseHatsInBrowserPage">Шляпы не рисуются на странице в браузере: клавиши режима шляп туда не доходят</string>
+    <string name="refuseHatsPaneNotShown">%1$s is closed or folded, so it has no hats to swap</string>
+    <string name="refuseHatsPaneShapesOff">Hat shapes for panes are off in Settings, Keyboard</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary не удалось определить, как была установлена эта копия</string>
     <string name="refuseNoCallIsOn">Сейчас нет звонка</string>
     <string name="refuseNoCardIsNew">Новых карточек нет</string>
@@ -7839,6 +7846,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">Насколько шляпы приподняты над буквами, в процентах от размера текста.</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessPaneShapes">Hat shapes for panes</string>
+    <string name="settingsKeyboardCursorlessPaneShapesDescription">Activity, Automation and Inference use each wear one hat shape (fox, curve, bolt) and everything else wears plain hats. Say a shape alone, such as fox, to swap the plain hats with that pane; say it again to swap back.</string>
     <string name="settingsKeyboardCursorlessShapes">Формы шляп</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Каждая форма добавляет ещё одну шляпу на цвет. Простая форма включена всегда.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Показывать шляпы при запуске</string>

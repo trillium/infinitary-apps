@@ -1655,6 +1655,8 @@
     <string name="commandFocusMainMessage">前往主消息框</string>
     <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
     <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
+    <string name="commandHatsSwapPane">Swap hats with %1$s</string>
+    <string name="commandHatsSwapPaneWords">cursorless, hats, swap, shape, pane, plain, dots, region, select, switch</string>
     <string name="commandHatsTake">通过帽子选取单词</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">显示或隐藏帽子</string>
@@ -2742,6 +2744,9 @@
     <string name="hatsNoTextBox">没有可放入该单词的消息框</string>
     <string name="hatsNotEditable">chuck 和 change 只能在消息框中使用</string>
     <string name="hatsNothingToFollow">该单词不是链接或按钮</string>
+    <string name="hatsPaneActivity">Activity</string>
+    <string name="hatsPaneAutomation">Automation</string>
+    <string name="hatsPaneInferenceUse">Inference use</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -5332,6 +5337,8 @@
     <string name="refuseFirstMateShownNow">已在显示</string>
     <string name="refuseHatsAreHidden">帽子已隐藏</string>
     <string name="refuseHatsInBrowserPage">浏览器页面里收不到帽子模式的按键，所以不绘制帽子</string>
+    <string name="refuseHatsPaneNotShown">%1$s is closed or folded, so it has no hats to swap</string>
+    <string name="refuseHatsPaneShapesOff">Hat shapes for panes are off in Settings, Keyboard</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary 无法确认这份副本的安装方式</string>
     <string name="refuseNoCallIsOn">当前没有通话</string>
     <string name="refuseNoCardIsNew">没有新卡片</string>
@@ -7116,6 +7123,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">帽子高出字母多少，以文字大小的百分比计。</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessPaneShapes">Hat shapes for panes</string>
+    <string name="settingsKeyboardCursorlessPaneShapesDescription">Activity, Automation and Inference use each wear one hat shape (fox, curve, bolt) and everything else wears plain hats. Say a shape alone, such as fox, to swap the plain hats with that pane; say it again to swap back.</string>
     <string name="settingsKeyboardCursorlessShapes">帽子形状</string>
     <string name="settingsKeyboardCursorlessShapesDescription">每种形状为每种颜色多增加一顶帽子。普通形状始终开启。</string>
     <string name="settingsKeyboardCursorlessShowOnStart">启动时显示帽子</string>

@@ -1731,6 +1731,8 @@
     <string name="commandFocusMainMessage">Zur Hauptnachricht gehen</string>
     <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
     <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
+    <string name="commandHatsSwapPane">Swap hats with %1$s</string>
+    <string name="commandHatsSwapPaneWords">cursorless, hats, swap, shape, pane, plain, dots, region, select, switch</string>
     <string name="commandHatsTake">Wort über seinen Hut nehmen</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">Hüte zeigen oder verbergen</string>
@@ -2836,6 +2838,9 @@
     <string name="hatsNoTextBox">Es gibt kein Nachrichtenfeld, in das das Wort kommen könnte</string>
     <string name="hatsNotEditable">Löschen und Ändern funktionieren nur in den Nachrichtenfeldern</string>
     <string name="hatsNothingToFollow">Dieses Wort ist kein Link und keine Schaltfläche</string>
+    <string name="hatsPaneActivity">Activity</string>
+    <string name="hatsPaneAutomation">Automation</string>
+    <string name="hatsPaneInferenceUse">Inference use</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -5531,6 +5536,8 @@
     <string name="refuseFirstMateShownNow">Er wird gerade gezeigt</string>
     <string name="refuseHatsAreHidden">Die Hüte sind verborgen</string>
     <string name="refuseHatsInBrowserPage">Hüte werden auf einer Browserseite nicht gezeichnet, weil dort die Tasten des Hutmodus nicht ankommen</string>
+    <string name="refuseHatsPaneNotShown">%1$s is closed or folded, so it has no hats to swap</string>
+    <string name="refuseHatsPaneShapesOff">Hat shapes for panes are off in Settings, Keyboard</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary konnte nicht bestätigen, wie diese Kopie installiert wurde</string>
     <string name="refuseNoCallIsOn">Es läuft kein Anruf</string>
     <string name="refuseNoCardIsNew">Keine Karte ist neu</string>
@@ -7357,6 +7364,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">Wie weit die Hüte über ihren Buchstaben schweben, in Prozent der Textgröße.</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessPaneShapes">Hat shapes for panes</string>
+    <string name="settingsKeyboardCursorlessPaneShapesDescription">Activity, Automation and Inference use each wear one hat shape (fox, curve, bolt) and everything else wears plain hats. Say a shape alone, such as fox, to swap the plain hats with that pane; say it again to swap back.</string>
     <string name="settingsKeyboardCursorlessShapes">Hutformen</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Jede Form fügt pro Farbe einen weiteren Hut hinzu. Die schlichte Form ist immer an.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Hüte beim Start zeigen</string>

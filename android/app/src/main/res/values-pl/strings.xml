@@ -1881,6 +1881,8 @@
     <string name="commandFocusMainMessage">Przejdź do głównej wiadomości</string>
     <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
     <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
+    <string name="commandHatsSwapPane">Swap hats with %1$s</string>
+    <string name="commandHatsSwapPaneWords">cursorless, hats, swap, shape, pane, plain, dots, region, select, switch</string>
     <string name="commandHatsTake">Take a word by its hat</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">Show or hide hats</string>
@@ -3022,6 +3024,9 @@
     <string name="hatsNoTextBox">There is no message box to bring the word into</string>
     <string name="hatsNotEditable">Chuck and change work only in the message boxes</string>
     <string name="hatsNothingToFollow">That word is not a link or a button</string>
+    <string name="hatsPaneActivity">Activity</string>
+    <string name="hatsPaneAutomation">Automation</string>
+    <string name="hatsPaneInferenceUse">Inference use</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -5921,6 +5926,8 @@
     <string name="refuseFirstMateShownNow">Jest teraz pokazany</string>
     <string name="refuseHatsAreHidden">Hats are hidden</string>
     <string name="refuseHatsInBrowserPage">Hats are not drawn in a browser page, where hat mode\'s keys are not heard</string>
+    <string name="refuseHatsPaneNotShown">%1$s is closed or folded, so it has no hats to swap</string>
+    <string name="refuseHatsPaneShapesOff">Hat shapes for panes are off in Settings, Keyboard</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary nie może potwierdzić, jak zainstalowano tę kopię</string>
     <string name="refuseNoCallIsOn">Nie trwa żadne połączenie</string>
     <string name="refuseNoCardIsNew">No card is new</string>
@@ -7831,6 +7838,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">How far the hats rise above their letters, in percent of the text size.</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessPaneShapes">Hat shapes for panes</string>
+    <string name="settingsKeyboardCursorlessPaneShapesDescription">Activity, Automation and Inference use each wear one hat shape (fox, curve, bolt) and everything else wears plain hats. Say a shape alone, such as fox, to swap the plain hats with that pane; say it again to swap back.</string>
     <string name="settingsKeyboardCursorlessShapes">Hat shapes</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Each shape adds another hat per color. The plain shape is always on.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Show hats at start</string>

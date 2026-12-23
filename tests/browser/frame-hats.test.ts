@@ -540,7 +540,8 @@ test("a place in an earlier read answers its rectangles while its words read as 
     host.heard.length = 0;
     host.post({ type: "hats-place", document: host.document(), seq: 1, at: [[at, 0, 5]] });
     await expect.poll(() => host.heard.some((m) => m.type === "hats-placed")).toBe(true);
-    return (host.heard.find((m) => m.type === "hats-placed")?.boxes as number[][][])[0];
+    const boxes = host.heard.find((m) => m.type === "hats-placed")?.boxes as number[][][];
+    return boxes[0];
   };
   const kept = await boxesOf();
   // Five characters of 16px monospace, about 9.6px each, where the read put the line.

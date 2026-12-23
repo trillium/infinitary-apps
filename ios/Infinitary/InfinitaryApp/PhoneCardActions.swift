@@ -36,7 +36,9 @@ extension PhoneCardPane {
                         let next = typed.drop { $0 != field.id }.dropFirst().first
                         SecureField(PhoneMessages.phoneSecretsAskPlaceholder(), text: Binding(
                             get: { secretValues[field.id] ?? "" },
-                            set: { secretValues[field.id] = $0 }))
+                            // An edit makes the values held for a sent file old. Only a changed value counts, since a field
+                            // can write its own back as it is torn down.
+                            set: { if $0 != secretValues[field.id] ?? "" { side.typed = nil }; secretValues[field.id] = $0 }))
                             .textFieldStyle(.phone).textContentType(.password)
                             .autocorrectionDisabled().textInputAutocapitalization(.never)
                             .focused($secretFocus, equals: field.id)

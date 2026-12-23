@@ -308792,7 +308792,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   const HATS_ANSWER_TIMEOUT_MS = 1e3;
   class FrameHatsAsk {
     seq = 0;
-    /** The number of the read the page last answered: a card's measured places belong to it and are void once the page reads again. */
+    /** The number of the read the page last answered: rectangles kept for a flash or highlight are dropped once the page has read again (`cardRectsNow`). */
     lastRead = 0;
     waiting = /* @__PURE__ */ new Map();
     next() {

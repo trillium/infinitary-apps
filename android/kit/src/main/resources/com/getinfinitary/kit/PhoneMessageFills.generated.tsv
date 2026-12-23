@@ -3542,6 +3542,7 @@ panelChangeDeviceKeep
 panelChangeDeviceRename		
 panelChangeDeviceTryAgain		
 panelChangeDictation		
+panelChangeEarlyReset		
 panelChangeFastPathPresses		
 panelChangeFirstmateAccount		
 panelChangeFirstmateModel		

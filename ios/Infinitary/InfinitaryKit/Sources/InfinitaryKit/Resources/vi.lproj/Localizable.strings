@@ -3414,6 +3414,7 @@
 "panelChangeDeviceRename" = "Đổi tên thiết bị";
 "panelChangeDeviceTryAgain" = "Thử lại một máy tính";
 "panelChangeDictation" = "Nhập giọng nói";
+"panelChangeEarlyReset" = "Restart work when a limit resets early";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "Tài khoản của thuyền phó";
 "panelChangeFirstmateModel" = "Mô hình của thuyền phó";

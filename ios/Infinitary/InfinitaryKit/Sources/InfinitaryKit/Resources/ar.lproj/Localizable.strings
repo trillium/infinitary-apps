@@ -3414,6 +3414,7 @@
 "panelChangeDeviceRename" = "إعادة تسمية جهاز";
 "panelChangeDeviceTryAgain" = "إعادة محاولة حاسوب";
 "panelChangeDictation" = "الإملاء";
+"panelChangeEarlyReset" = "Restart work when a limit resets early";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "حساب نائب القبطان";
 "panelChangeFirstmateModel" = "نموذج نائب القبطان";

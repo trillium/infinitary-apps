@@ -3414,6 +3414,7 @@
 "panelChangeDeviceRename" = "Переименовать устройство";
 "panelChangeDeviceTryAgain" = "Повторить попытку для компьютера";
 "panelChangeDictation" = "Диктовка";
+"panelChangeEarlyReset" = "Restart work when a limit resets early";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "Аккаунт старпома";
 "panelChangeFirstmateModel" = "Модель старпома";

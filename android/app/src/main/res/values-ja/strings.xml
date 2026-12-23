@@ -3805,6 +3805,7 @@
     <string name="panelChangeDeviceRename">デバイスの名前を変更</string>
     <string name="panelChangeDeviceTryAgain">コンピュータを再試行</string>
     <string name="panelChangeDictation">音声入力</string>
+    <string name="panelChangeEarlyReset">Restart work when a limit resets early</string>
     <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">一等航海士のアカウント</string>
     <string name="panelChangeFirstmateModel">一等航海士のモデル</string>

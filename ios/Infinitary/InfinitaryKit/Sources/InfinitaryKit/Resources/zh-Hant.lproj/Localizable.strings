@@ -3414,6 +3414,7 @@
 "panelChangeDeviceRename" = "重新命名裝置";
 "panelChangeDeviceTryAgain" = "重試電腦";
 "panelChangeDictation" = "聽寫";
+"panelChangeEarlyReset" = "Restart work when a limit resets early";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "大副的帳號";
 "panelChangeFirstmateModel" = "大副的模型";

@@ -3414,6 +3414,7 @@
 "panelChangeDeviceRename" = "기기 이름 바꾸기";
 "panelChangeDeviceTryAgain" = "컴퓨터 다시 시도";
 "panelChangeDictation" = "받아쓰기";
+"panelChangeEarlyReset" = "Restart work when a limit resets early";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "일등항해사의 계정";
 "panelChangeFirstmateModel" = "일등항해사의 모델";

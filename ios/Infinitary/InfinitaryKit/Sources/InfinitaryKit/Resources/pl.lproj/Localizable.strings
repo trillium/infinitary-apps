@@ -3414,6 +3414,7 @@
 "panelChangeDeviceRename" = "Zmiana nazwy urządzenia";
 "panelChangeDeviceTryAgain" = "Ponowna próba z komputerem";
 "panelChangeDictation" = "Dyktowanie";
+"panelChangeEarlyReset" = "Restart work when a limit resets early";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "Konto pierwszego oficera";
 "panelChangeFirstmateModel" = "Model pierwszego oficera";

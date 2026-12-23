@@ -3414,6 +3414,7 @@
 "panelChangeDeviceRename" = "デバイスの名前を変更";
 "panelChangeDeviceTryAgain" = "コンピュータを再試行";
 "panelChangeDictation" = "音声入力";
+"panelChangeEarlyReset" = "Restart work when a limit resets early";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "一等航海士のアカウント";
 "panelChangeFirstmateModel" = "一等航海士のモデル";

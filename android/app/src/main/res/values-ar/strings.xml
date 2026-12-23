@@ -4445,6 +4445,7 @@
     <string name="panelChangeDeviceRename">إعادة تسمية جهاز</string>
     <string name="panelChangeDeviceTryAgain">إعادة محاولة حاسوب</string>
     <string name="panelChangeDictation">الإملاء</string>
+    <string name="panelChangeEarlyReset">Restart work when a limit resets early</string>
     <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">حساب نائب القبطان</string>
     <string name="panelChangeFirstmateModel">نموذج نائب القبطان</string>

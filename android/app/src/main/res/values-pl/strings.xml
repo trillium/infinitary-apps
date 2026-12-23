@@ -4187,6 +4187,7 @@
     <string name="panelChangeDeviceRename">Zmiana nazwy urządzenia</string>
     <string name="panelChangeDeviceTryAgain">Ponowna próba z komputerem</string>
     <string name="panelChangeDictation">Dyktowanie</string>
+    <string name="panelChangeEarlyReset">Restart work when a limit resets early</string>
     <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">Konto pierwszego oficera</string>
     <string name="panelChangeFirstmateModel">Model pierwszego oficera</string>

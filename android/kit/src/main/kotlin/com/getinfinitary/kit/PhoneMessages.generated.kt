@@ -3548,6 +3548,7 @@ object PhoneMessages {
     fun `panelChangeDeviceRename`(): String = PhoneWords.format("panelChangeDeviceRename", listOf())
     fun `panelChangeDeviceTryAgain`(): String = PhoneWords.format("panelChangeDeviceTryAgain", listOf())
     fun `panelChangeDictation`(): String = PhoneWords.format("panelChangeDictation", listOf())
+    fun `panelChangeEarlyReset`(): String = PhoneWords.format("panelChangeEarlyReset", listOf())
     fun `panelChangeFastPathPresses`(): String = PhoneWords.format("panelChangeFastPathPresses", listOf())
     fun `panelChangeFirstmateAccount`(): String = PhoneWords.format("panelChangeFirstmateAccount", listOf())
     fun `panelChangeFirstmateModel`(): String = PhoneWords.format("panelChangeFirstmateModel", listOf())

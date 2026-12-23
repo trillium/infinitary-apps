@@ -3805,6 +3805,7 @@
     <string name="panelChangeDeviceRename">重新命名裝置</string>
     <string name="panelChangeDeviceTryAgain">重試電腦</string>
     <string name="panelChangeDictation">聽寫</string>
+    <string name="panelChangeEarlyReset">Restart work when a limit resets early</string>
     <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">大副的帳號</string>
     <string name="panelChangeFirstmateModel">大副的模型</string>

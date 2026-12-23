@@ -403,10 +403,20 @@ import SwiftUI
         canvasWatch = [
             scroll.observe(\.contentOffset) { [weak self] _, _ in MainActor.assumeIsolated { self?.sendCanvasView() } },
             scroll.observe(\.zoomScale) { [weak self] _, _ in MainActor.assumeIsolated { self?.sendCanvasView() } },
-            scroll.observe(\.contentSize) { [weak self] _, _ in MainActor.assumeIsolated { self?.applyCanvasScroll(); self?.sendCanvasView() } },
+            scroll.observe(\.contentSize) { [weak self] _, _ in MainActor.assumeIsolated { self?.applyCanvasScroll(); self?.holdCanvasFloor(); self?.sendCanvasView() } },
+            scroll.observe(\.minimumZoomScale) { [weak self] _, _ in MainActor.assumeIsolated { self?.holdCanvasFloor() } },
         ]
         let layout = view.onLayout
         view.onLayout = { [weak self] in layout?(); self?.sendCanvasView() }
+    }
+
+    /// WebKit puts the scroll view's minimum zoom back to 1 whenever it lays the page out, whatever the viewport meta says, so
+    /// the page's whole width is the floor only if it is set here again each time WebKit moves it.
+    private func holdCanvasFloor() {
+        guard part == .canvas, let view, let page = canvasPage, page.width > 0, view.bounds.width > 0 else { return }
+        let scroll = view.scrollView
+        let whole = min(1, view.bounds.width.rounded() / page.width)
+        if abs(scroll.minimumZoomScale - whole) > 0.001 { scroll.minimumZoomScale = whole }
     }
 
     /// Tells the frame the rectangle of its page in view, in the frame's own points, and the web view's zoom. A burst of
@@ -419,6 +429,7 @@ import SwiftUI
             self.canvasSending = false
             guard let view = self.view, view.bounds.width > 0, view.bounds.height > 0 else { return }
             let scroll = view.scrollView
+            self.holdCanvasFloor()
             let zoom = max(0.01, scroll.zoomScale)
             let seen: [String: Any] = ["left": max(0, scroll.contentOffset.x / zoom), "top": max(0, scroll.contentOffset.y / zoom),
                                        "width": view.bounds.width / zoom, "height": view.bounds.height / zoom, "scale": zoom]
@@ -589,7 +600,7 @@ import SwiftUI
         case "canvas-view":
             guard part == .canvas else { replyHandler(nil, PhoneMessages.phoneCardWebCannotDo()); return }
             if let block = payload["block"].numeric, block >= 0 { canvasBlock = Int(block) }
-            if let width = payload["width"].numeric, let height = payload["height"].numeric { canvasPage = CGSize(width: width, height: height) }
+            if let width = payload["width"].numeric, let height = payload["height"].numeric { canvasPage = CGSize(width: width, height: height); holdCanvasFloor() }
             applyCanvasScroll(); sendCanvasView()
             replyHandler(true, nil)
         case "canvas-scroll":

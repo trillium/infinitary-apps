@@ -1,7 +1,7 @@
 # The fork's own pull request checks may run on its own Linux runner
 
 - Status: kept (upstream main a5f3b9c006 has no intake kind)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `a3d3a34a4`
 - Upstream change: none
 - Present in the tree: `.github/workflows/contributor-agreement.yml` `.github/workflows/careful-review-check.yml` `.github/workflows/check-file-flag.yml` `.github/workflows/fork-ledger.yml` `tests/fork-intake-runners.test.ts` `tests/check-file-flag.test.ts` `docs/testing.md` `docs/public-ci.md` `release-notes/changes/intake-checks-on-the-fork-runner.json`
 

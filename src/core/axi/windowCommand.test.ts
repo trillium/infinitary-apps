@@ -183,3 +183,155 @@ describe("infinitary-axi window", () => {
     expect(await ids("--limit", "3")).toEqual(commands.slice(0, 3).map((row) => row.id));
   });
 });
+
+/**
+ * `infinitary-axi card open --newest`, the captain's one command to open the
+ * card created last ("do we have a command to open the most recently created
+ * card on Infinitary? If I were to be doing this from the MacBook, for
+ * example?"), and the created time `card list` prints beside each card. The
+ * rows are host notes as the core lists them, and the places as it reads them.
+ */
+describe("infinitary-axi card open --newest", () => {
+  const BOARD = { at: Date.parse("2026-12-23T09:30:00.000Z"), projects: [], tasks: [] };
+  function note(id: string, title: string, createdAt: string) {
+    return {
+      id,
+      author: "host",
+      priority: 40,
+      title,
+      meta: "Infinitary",
+      body: `<p>${title}.</p>`,
+      actions: [],
+      status: "ready",
+      createdAt: Date.parse(createdAt),
+    };
+  }
+  // In the stack's own order, oldest first, so the newest is never the first row.
+  const ALLOWANCE = note("note-allowance", "Weekly allowance summary", "2026-12-23T09:00:00.000Z");
+  const TALON = note("note-talon", "Talon log review finished", "2026-12-23T09:18:00.000Z");
+  const UPSTREAM = note(
+    "note-upstream",
+    "Upstream 0.8.21 is in the fork",
+    "2026-12-23T09:28:00.000Z",
+  );
+  const onStack = { place: "on_stack" };
+  function cardAnswers(
+    cards: ReturnType<typeof note>[],
+    places: Record<string, unknown>,
+    ran: unknown = { ran: true, message: "ran" },
+  ) {
+    return {
+      "inf:cards:list": cards,
+      "inf:tasks:board": BOARD,
+      "inf:cards:places": {
+        places: Object.entries(places).map(([id, place]) => ({ id, place })),
+        rows: [],
+      },
+      "inf:window:run": ran,
+    };
+  }
+  const windowRuns = (asked: { channel: string; args: unknown[] }[]) =>
+    asked.filter((one) => one.channel === "inf:window:run");
+
+  it("goes to the card created last on this computer's window, brought to the front", async () => {
+    const { open, asked } = connection(
+      cardAnswers([ALLOWANCE, TALON, UPSTREAM], {
+        "note-allowance": onStack,
+        "note-talon": onStack,
+        "note-upstream": onStack,
+      }),
+    );
+    const out = await run(open, ["card", "open", "--newest", "--json"]);
+    expect(out.exitCode).toBe(0);
+    expect(windowRuns(asked)).toEqual([
+      { channel: "inf:window:run", args: ["cards.go-to", true, "here", "note-upstream"] },
+    ]);
+    expect(JSON.parse(out.text)).toEqual({
+      opened: "note-upstream",
+      title: "Upstream 0.8.21 is in the fork",
+      created: "2026-12-23T09:28:00.000Z",
+      result: "ran",
+    });
+  });
+
+  it("passes over a card the window cannot go to, and opens a put-aside one", async () => {
+    const { open, asked } = connection(
+      cardAnswers([ALLOWANCE, TALON, UPSTREAM], {
+        "note-allowance": onStack,
+        "note-talon": { place: "aside" },
+        "note-upstream": { place: "waiting", wait: { for: "answer" } },
+      }),
+    );
+    const out = await run(open, ["card", "open", "--newest"]);
+    expect(out.exitCode).toBe(0);
+    expect(windowRuns(asked)).toEqual([
+      { channel: "inf:window:run", args: ["cards.go-to", true, "here", "note-talon"] },
+    ]);
+  });
+
+  it("names another screen with --on, and exits 1 with its words when it is not open", async () => {
+    const words = "Infinitary is not open on macbook.";
+    const { open, asked } = connection(
+      cardAnswers(
+        [ALLOWANCE],
+        { "note-allowance": onStack },
+        { ran: false, why: "closed", message: words },
+      ),
+    );
+    const out = await run(open, ["card", "open", "--newest", "--on", "macbook"]);
+    expect(out.exitCode).toBe(1);
+    expect(out.text).toContain(words);
+    expect(windowRuns(asked)).toEqual([
+      { channel: "inf:window:run", args: ["cards.go-to", true, "macbook", "note-allowance"] },
+    ]);
+  });
+
+  it("answers that nothing is open, and asks no window, when no card can be opened", async () => {
+    const { open, asked } = connection(
+      cardAnswers([UPSTREAM], { "note-upstream": { place: "waiting", wait: { for: "merge" } } }),
+    );
+    const out = await run(open, ["card", "open", "--newest", "--json"]);
+    expect(out.exitCode).toBe(0);
+    expect(JSON.parse(out.text)).toEqual({
+      opened: "nothing",
+      cards: "0 cards on your stack or put aside",
+    });
+    expect(windowRuns(asked)).toEqual([]);
+  });
+
+  // docs/axi-commands.md: a malformed ask exits 2 and sends nothing.
+  it("exits 2 and asks no window without --newest, with a card id, or with --newest on another verb", async () => {
+    const { open, asked } = connection(cardAnswers([ALLOWANCE], { "note-allowance": onStack }));
+    expect((await run(open, ["card", "open"])).exitCode).toBe(2);
+    expect((await run(open, ["card", "open", "note-allowance", "--newest"])).exitCode).toBe(2);
+    expect((await run(open, ["card", "list", "--newest"])).exitCode).toBe(2);
+    expect(windowRuns(asked)).toEqual([]);
+  });
+
+  it("card list prints each card's created time beside its place", async () => {
+    const { open } = connection(
+      cardAnswers([ALLOWANCE, UPSTREAM], {
+        "note-allowance": onStack,
+        "note-upstream": { place: "aside" },
+      }),
+    );
+    const out = await run(open, ["card", "list", "--json"]);
+    expect(out.exitCode).toBe(0);
+    expect(JSON.parse(out.text).cards).toEqual([
+      {
+        id: "note-allowance",
+        title: "Weekly allowance summary",
+        from: "Infinitary",
+        place: "on_stack",
+        created: "2026-12-23T09:00:00.000Z",
+      },
+      {
+        id: "note-upstream",
+        title: "Upstream 0.8.21 is in the fork",
+        from: "Infinitary",
+        place: "aside",
+        created: "2026-12-23T09:28:00.000Z",
+      },
+    ]);
+  });
+});

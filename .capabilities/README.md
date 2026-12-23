@@ -78,6 +78,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The phone presses a computer's Update it](phone-presses-update-it.md) | partly superseded | `202e491df` |
 | [A task a Use when or Use on limit holds waits and says why](limit-holds-say-their-wait.md) | partly superseded | `64f3a0a2e` |
 | [Let the crew's programs read and leave notes with infinitary-axi](crew-runs-infinitary-axi.md) | kept | none |
+| [Open the newest card with infinitary-axi card open --newest](card-open-newest.md) | kept | none |
 | [Agents gather chosen cards onto one page](agents-gather-cards-one-page.md) | kept | none |
 | [Command search focuses a project by typing its name](project-search-focus.md) | kept | none |
 | [A card body laid out as a pannable canvas in the card frame](card-body-canvas.md) | kept | none |

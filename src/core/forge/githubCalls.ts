@@ -111,13 +111,16 @@ function line(key: string, tally: Tally): string {
   const each = rows
     .map(([name, row]) => {
       const apart = [
+        // i18n-exempt: a line of the GitHub calls log, never shown to a person
         ...(row.unchanged ? [`+${row.unchanged} unchanged`] : []),
+        // i18n-exempt: a line of the GitHub calls log, never shown to a person
         ...(row.refused ? [`+${row.refused} refused`] : []),
       ];
       return apart.length ? `${name} ${row.calls} (${apart.join(", ")})` : `${name} ${row.calls}`;
     })
     .join(", ");
   const iso = (ms: number) => new Date(ms).toISOString();
+  // i18n-exempt: a line of the GitHub calls log, never shown to a person
   return `${key}: used ${tally.used} of ${tally.limit}, resets ${iso(tally.reset * 1000)}; this app since ${iso(tally.since)}: ${total("calls")} counted, ${total("unchanged")} unchanged and ${total("refused")} refused: ${each}`;
 }
 

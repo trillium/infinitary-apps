@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { id, setup as batchHome } from "../../../tests/helpers/batchesHarness";
+import { setup as batchHome, id } from "../../../tests/helpers/batchesHarness";
 import type { CrewSupervisorOptions } from "../orchestrator/crewSupervisorOptions";
 import { namedGitHubCallers } from "../orchestrator/githubCallers";
 import { countedGitHubCalls, fetchCountedAs } from "./githubCalls";

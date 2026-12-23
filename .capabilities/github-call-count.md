@@ -22,4 +22,6 @@ Upstream keeps no count of the app's GitHub calls.
 
 ## For the merge
 
-Keep. The hooks in upstream's files are one or two lines each; the bulk is in the fork's own files.
+Keep. The bulk is in the fork's own files.
+src/core/forge/signInStore.ts (the log's writer, sharing the health log's append) and src/core/forge/homeForges.ts (the counted fetch's wiring) hold more than a hook, so look there first.
+The other changes in upstream's files are a line or two each, besides the docs/forge.md section.

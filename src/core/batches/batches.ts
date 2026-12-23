@@ -31,6 +31,7 @@ import { englishOf, type Said, wordSaid } from "@shared/i18n/said";
 import type { RepoView } from "@shared/repos";
 import { resolvedWorkBranch } from "@shared/workingBranch";
 import {
+  callingGitHub,
   type Forge,
   type ForgeChange,
   type ForgeCheck,
@@ -38,7 +39,6 @@ import {
   ForgeError,
   type ForgePull,
   type ForgeReadiness,
-  callingGitHub,
   isSignInForgeFailure,
   isTransientForgeFailure,
   requestLinkAtRepo,
@@ -930,15 +930,14 @@ export class Batches {
 
   /** One step of a project's line and batch, from what the host reads now. */
   pass(repoId: string): Promise<void> {
-    return this.serial(repoId, () => callingGitHub("batches", () => this.step(repoId))).catch(
-      (caught: unknown) => {
-        // A sign-in, the network or a busy host: the next pass reads again.
-        if (!isSignInForgeFailure(caught) && !isTransientForgeFailure(caught))
-          console.warn(
-            `[batches] ${repoId}: ${caught instanceof ForgeError ? caught.message : gitFailure(caught)}`,
-          );
-      },
-    );
+    const step = () => callingGitHub("batches", () => this.step(repoId));
+    return this.serial(repoId, step).catch((caught: unknown) => {
+      // A sign-in, the network or a busy host: the next pass reads again.
+      if (!isSignInForgeFailure(caught) && !isTransientForgeFailure(caught))
+        console.warn(
+          `[batches] ${repoId}: ${caught instanceof ForgeError ? caught.message : gitFailure(caught)}`,
+        );
+    });
   }
 
   /**

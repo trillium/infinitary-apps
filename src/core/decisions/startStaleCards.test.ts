@@ -66,7 +66,10 @@ function home(options: { allowed?: boolean } = {}) {
     f.tasks.capture.openAsk({ id: askId, text: "Leave mini0 in", hintTaskId: hint ?? null });
     if (attachTo) f.tasks.capture.attachAsk(askId, attachTo, "host:fallback");
   };
-  return { ...f, cards, id, asked, woken, started, listAsks, say };
+  const tick = (ms: number) => {
+    clock += ms;
+  };
+  return { ...f, cards, id, asked, woken, started, listAsks, say, tick };
 }
 
 describe("the check at home", () => {
@@ -121,5 +124,66 @@ describe("the check at home", () => {
     expect(String(picked.asked[0]?.facts_that_moved)).toContain(
       "the captain chose a button on another card of scratch-1",
     );
+  });
+
+  it("counts a pick of a card on another task of the same project, and names that task", async () => {
+    const h = home();
+    const other = h.cards.emitCrewmateCard(
+      "dotfiles-300",
+      { ...DECISION, title: "Another job's question" },
+      "m",
+    );
+    h.cards.closeOut({ kind: "crewmate", taskId: "dotfiles-300" }, "idle");
+    h.cards.resolve(h.cards.stale.get(other) as Card, "keep", "keep");
+    await h.started.check.run();
+    expect(String(h.asked[0]?.facts_that_moved)).toContain(
+      "the captain chose a button on another card of scratch-2",
+    );
+  });
+
+  it("shows a pick to an older card in the same pass as a newer card it came before", async () => {
+    const h = home();
+    h.tick(60_000);
+    const other = h.cards.emitCrewmateCard(
+      "dotfiles-300",
+      { ...DECISION, title: "Another job's question" },
+      "m",
+    );
+    h.cards.closeOut({ kind: "crewmate", taskId: "dotfiles-300" }, "idle");
+    h.cards.resolve(h.cards.stale.get(other) as Card, "keep", "keep");
+    h.tick(60_000);
+    seedTask(h.tasks, { id: "dotfiles-400", title: "A newer job", status: "running" });
+    h.cards.emitCrewmateCard("dotfiles-400", { ...DECISION, title: "Newer card" }, "m");
+    h.cards.closeOut({ kind: "crewmate", taskId: "dotfiles-400" }, "idle");
+    await h.started.check.run();
+    expect(h.asked.map((facts) => facts.card_title)).toContain(DECISION.title);
+  });
+
+  it("asks nothing after a restart over the same record, since the asks are kept in it", async () => {
+    const h = home();
+    h.say("ask-restart", "dotfiles-204");
+    await h.started.check.run();
+    expect(h.asked).toHaveLength(1);
+    const before = h.asked.length;
+    const restarted = startStaleCards({
+      db: h.db,
+      tasks: h.tasks,
+      cards: h.cardStore,
+      supervisor: {
+        cards: h.cards,
+        cardNoLongerApplies: () => undefined,
+      } as unknown as CrewSupervisor,
+      models: {
+        allowsUse: () => true,
+        decide: async (_c: unknown, state: { facts: Record<string, unknown> }) => {
+          h.asked.push(state.facts);
+          return { applies: OVERTAKEN };
+        },
+      } as unknown as DecisionModels,
+      drafts: { of: () => ({ words: "", answers: [], notes: [] }) as never },
+      ticker: { now: () => 1_000_000, register: () => () => {} } as unknown as Ticker,
+    });
+    await restarted.check.run();
+    expect(h.asked).toHaveLength(before);
   });
 });

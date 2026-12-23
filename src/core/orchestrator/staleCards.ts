@@ -47,9 +47,10 @@ export class StaleCards {
    * End the card in place: its row resolves as a withdrawal (so its task's
    * gate lifts), and a card the captain had seen stays on the stack as an
    * ended card with the app's line and one Close. False when the card is
-   * gone or no longer the version the check judged.
+   * gone or no longer the version the check judged; otherwise whether the
+   * captain's stack kept it.
    */
-  end(expected: Card, fact: StaleFact): boolean {
+  end(expected: Card, fact: StaleFact): false | { kept: boolean } {
     const card = this.cards.get(expected.id);
     if (!card || !sameVersion(card, expected)) return false;
     const shown = this.seams.snapshot().find((entry) => entry.id === card.id);
@@ -82,7 +83,7 @@ export class StaleCards {
     );
     this.seams.left(card);
     this.seams.scheduleBroadcast();
-    return true;
+    return { kept: kept !== undefined };
   }
 
   /**

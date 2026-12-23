@@ -71,9 +71,9 @@ function harness(
     candidates: () => candidates,
     typing: options.typing ?? (() => false),
     current: (id) => options.revise?.(id) ?? candidates.find((entry) => entry.card.id === id)?.card,
-    end: (c, fact) => (log.push(`end ${c.id} ${fact.kind}`), true),
+    end: (c, fact) => (log.push(`end ${c.id} ${fact.kind}`), { kept: true }),
     mark: (c, fact) => (log.push(`mark ${c.id} ${fact.kind}`), true),
-    wake: (c, fact) => log.push(`wake ${c.id} ${fact.kind}`),
+    wake: (c, fact, shown) => log.push(`wake ${c.id} ${fact.kind} ${shown ? "shown" : "unseen"}`),
     asks: {
       get: (id) => kept.get(id),
       set: (id, asked) => void kept.set(id, asked),
@@ -88,7 +88,7 @@ describe("what the check does with an answer", () => {
   it("ends the card and wakes its author once when the model answers overtaken", async () => {
     const f = harness({ answers: () => answer("overtaken") });
     await f.check.run();
-    expect(f.log).toEqual(["end card-204 captain-wrote", "wake card-204 captain-wrote"]);
+    expect(f.log).toEqual(["end card-204 captain-wrote", "wake card-204 captain-wrote shown"]);
   });
 
   it("marks the card, and ends nothing, when the model abstains", async () => {
@@ -159,11 +159,14 @@ describe("when the check asks", () => {
     expect(f.asked).toHaveLength(2);
   });
 
-  it("asks again on the next pass when the call failed, since a failure is not an ask", async () => {
+  it("waits the hour after a failed call, then asks again, since a failure answers nothing", async () => {
     const f = harness({
       answers: (call) => (call === 1 ? answer("unclear", "failed") : answer("current")),
     });
     await f.check.run();
+    await f.check.run();
+    expect(f.asked).toHaveLength(1);
+    f.clock.t += STALE_ASK_EVERY_MS;
     await f.check.run();
     expect(f.asked).toHaveLength(2);
   });

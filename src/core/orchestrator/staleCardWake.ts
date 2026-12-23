@@ -20,10 +20,11 @@ export type CardNoLongerAppliesFacts = {
 };
 
 export function cardNoLongerAppliesWake(
-  card: { id: string; title: string; lifecycleId?: string; seen?: boolean; minimized?: boolean },
+  card: { id: string; title: string; lifecycleId?: string },
   task: { id: string; title: string } | undefined,
   fact: StaleFact,
   lane: "crewmate" | "firstmate",
+  shown: boolean,
 ): TypedWake {
   return {
     facts: {
@@ -33,7 +34,7 @@ export function cardNoLongerAppliesWake(
       title: card.title,
       ...(task ? { about: { id: task.id, title: task.title } } : {}),
       fact,
-      shown: card.seen === true && card.minimized !== true,
+      shown,
     },
     once: `card-no-longer-applies:${card.id}:${card.lifecycleId ?? ""}`,
   };
@@ -41,11 +42,10 @@ export function cardNoLongerAppliesWake(
 
 export function renderCardNoLongerApplies(facts: CardNoLongerAppliesFacts): string {
   const moved = staleFactServed(facts.fact);
+  // i18n-exempt: served to the card's author, not shown to a person
   const where = facts.shown
-    ? // i18n-exempt: served to the card's author, not shown to a person
-      "The captain had seen it, so it stays on their stack as an ended card that says it no longer applies, with a Close and no buttons."
-    : // i18n-exempt: served to the card's author, not shown to a person
-      "The captain had not seen it, so it left their stack.";
+    ? "The captain had seen it, so it stays on their stack as an ended card that says it no longer applies, with a Close and no buttons."
+    : "The captain had not seen it, so it left their stack.";
   // i18n-exempt: served to the card's author, not shown to a person
   const ended = `The app ended your card ${facts.card} "${facts.title}" in place, since ${moved}. ${where} If the question still matters, show it again with what changed.`;
   if (facts.lane === "firstmate")

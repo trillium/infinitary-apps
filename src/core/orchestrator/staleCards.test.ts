@@ -51,7 +51,7 @@ describe("a card the stale check ends", () => {
     const f = fixture();
     seen(f.cards, f.id);
     const card = f.cards.stale.get(f.id) as Card;
-    expect(f.cards.stale.end(card, WROTE)).toBe(true);
+    expect(f.cards.stale.end(card, WROTE)).toEqual({ kept: true });
     f.cards.flushBroadcast();
     const kept = f.pushes.at(-1)?.find((entry) => entry.id === f.id);
     expect(kept).toMatchObject({
@@ -63,6 +63,11 @@ describe("a card the stale check ends", () => {
     });
     expect(kept?.noteDone?.label).toBe("Close");
     expect(f.cards.has(f.id)).toBe(false);
+  });
+
+  it("tells whether the stack kept the card: not when the captain never saw it", () => {
+    const f = fixture();
+    expect(f.cards.stale.end(f.cards.stale.get(f.id) as Card, WROTE)).toEqual({ kept: false });
   });
 
   it("lifts the task's gate and records the withdrawal", () => {

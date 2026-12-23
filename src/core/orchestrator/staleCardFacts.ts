@@ -28,8 +28,12 @@ export type StaleReads = {
   lastRevisionAt(card: Card): number;
   /** When its author showed a newer card on the same task, past `since`. */
   newerCardAt(card: Card, since: number): number | undefined;
-  /** When the captain last chose one of another card's own buttons on the same task, past `since`. */
-  captainChoseAt(card: Card, project: string | undefined, since: number): number | undefined;
+  /** When the captain last chose one of another card's own buttons on the same task or project, past `since`, and that card's task. */
+  captainChoseAt(
+    card: Card,
+    project: string | undefined,
+    since: number,
+  ): { at: number; task: string } | undefined;
   /** When the captain last wrote about the same task or project, past `since`. */
   captainWroteAt(card: Card, project: string | undefined, since: number): number | undefined;
 };
@@ -48,7 +52,6 @@ export function staleExempt(card: Card, holdsConsent: (card: Card) => boolean): 
   );
   return (
     effects ||
-    card.designOnly === true ||
     (card.attachment?.kind === "browser" && Boolean(card.attachment.handoff)) ||
     card.author === "host" ||
     card.actions.length === 0 ||
@@ -70,8 +73,7 @@ export function staleFactsOf(card: Card, reads: StaleReads): StaleFact[] {
   const newer = card.taskId ? reads.newerCardAt(card, since) : undefined;
   if (newer !== undefined) facts.push({ kind: "newer-card", at: newer });
   const chose = reads.captainChoseAt(card, own?.projectId, since);
-  if (chose !== undefined)
-    facts.push({ kind: "captain-chose", at: chose, ...(own ? { task: own.key } : {}) });
+  if (chose !== undefined) facts.push({ kind: "captain-chose", at: chose.at, task: chose.task });
   const wrote = reads.captainWroteAt(card, own?.projectId, since);
   if (wrote !== undefined) facts.push({ kind: "captain-wrote", at: wrote });
   for (const named of reads.tasksNamedIn(`${card.title}\n${cardWords(card.body)}`)) {

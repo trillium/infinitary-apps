@@ -88,11 +88,11 @@ export type StaleCheckSeams = {
   /** The card as it stands now; undefined once it is gone. */
   current(cardId: string): Card | undefined;
   /** End the card in place; false when it changed meanwhile or was gone. */
-  end(card: Card, fact: StaleFact): boolean;
+  end(card: Card, fact: StaleFact): false | { kept: boolean };
   /** Put the line at the card's top; false when it changed meanwhile or was gone. */
   mark(card: Card, fact: StaleFact): boolean;
   /** Tell the card's author, once. */
-  wake(card: Card, fact: StaleFact): void;
+  wake(card: Card, fact: StaleFact, shown: boolean): void;
   /** What was last asked of each card, kept past a restart. */
   asks: {
     get(cardId: string): StaleAsked | undefined;
@@ -139,21 +139,28 @@ export class StaleCardCheck {
       if (last && (last.fingerprint === fingerprint || now - last.at < STALE_ASK_EVERY_MS))
         continue;
       asks += 1;
-      if (await this.ask(card, facts)) this.asked.set(card.id, { at: now, fingerprint });
+      // A failed call still waits the hour, but its facts are not recorded as answered.
+      const answered = await this.ask(card, facts);
+      this.asked.set(card.id, {
+        at: now,
+        fingerprint: answered ? fingerprint : (last?.fingerprint ?? ""),
+      });
     }
     return asks;
   }
 
-  /** Whether the model answered: a failed call is not an ask, and the card is read again next pass. */
+  /** Whether the model answered; a call that failed or was unreadable answers nothing. */
   private async ask(card: Card, facts: StaleFact[]): Promise<boolean> {
     const { seams } = this;
     const signal = AbortSignal.timeout(STALE_DEADLINE_MS);
-    const answers = await seams.decide(
-      { purpose: "stale-cards", use: "stale-cards" },
-      staleCardState(card, facts, seams.now()),
-      { applies: STALE_CARD_QUESTION },
-      signal,
-    );
+    const answers = await seams
+      .decide(
+        { purpose: "stale-cards", use: "stale-cards" },
+        staleCardState(card, facts, seams.now()),
+        { applies: STALE_CARD_QUESTION },
+        signal,
+      )
+      .catch(() => ({}) as Record<string, DecisionAnswer>);
     const answer = answers.applies;
     if (!answer || answer.outcome === "failed") return false;
     const fact = newestFact(facts);
@@ -163,7 +170,8 @@ export class StaleCardCheck {
     if (!now || now.offerId !== card.offerId || now.body !== card.body || seams.typing(card.id))
       return true;
     if (answer.outcome === "answered" && answer.value === "overtaken") {
-      if (seams.end(now, fact)) seams.wake(now, fact);
+      const ended = seams.end(now, fact);
+      if (ended) seams.wake(now, fact, ended.kept);
     } else if (answer.value === "unclear" || answer.outcome === "abstained") {
       seams.mark(now, fact);
     }

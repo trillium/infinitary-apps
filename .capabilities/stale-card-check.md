@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
 - Commits: named once it lands
 - Upstream change: none; upstream tracks the general gap as issue #1051
-- Present in the tree: `src/shared/staleCards.ts` `src/core/orchestrator/staleCardFacts.ts` `src/core/orchestrator/staleCards.ts` `src/core/orchestrator/staleCardWake.ts` `src/core/decisions/staleCardCheck.ts` `src/core/decisions/startStaleCards.ts` `docs/stale-cards.md` `release-notes/changes/stale-card-check.json`
+- Present in the tree: `src/shared/staleCards.ts` `src/core/orchestrator/staleCardFacts.ts` `src/core/orchestrator/staleCards.ts` `src/core/orchestrator/staleCardWake.ts` `src/core/decisions/staleCardCheck.ts` `src/core/decisions/startStaleCards.ts` `src/core/storage/staleCardAsks.ts` `src/core/prompts/contract-revisions/cards-that-no-longer-apply-wake.md` `scripts/limits-fork.ts` (row `STALE_WORDS_LIMIT`) `docs/stale-cards.md` `release-notes/changes/stale-card-check.json`
 
 ## What
 
@@ -15,7 +15,7 @@ The captain replied to cards that looked current but no longer applied: on Dec 2
 
 ## Where it lives
 
-src/shared/staleCards.ts, src/core/decisions/staleCardCheck.ts, src/core/decisions/startStaleCards.ts, src/core/orchestrator/staleCardFacts.ts, src/core/orchestrator/staleCards.ts (`CardService.stale`), src/core/orchestrator/staleCardWake.ts, src/core/orchestrator/deliveryWakes.ts, src/core/orchestrator/endedCards.ts (`end`'s app line), src/core/orchestrator/crewSupervisor.ts (`cardNoLongerApplies`), src/core/services.ts, src/shared/decisionUses.ts, src/shared/decisionAnswerWords.ts, src/renderer/src/settings/DecisionsGroup.tsx, docs/stale-cards.md, docs/decision-models.md.
+src/shared/staleCards.ts, src/core/decisions/staleCardCheck.ts, src/core/decisions/startStaleCards.ts, src/core/orchestrator/staleCardFacts.ts, src/core/orchestrator/staleCards.ts (`CardService.stale`), src/core/orchestrator/staleCardWake.ts, src/core/orchestrator/deliveryWakes.ts, src/core/orchestrator/endedCards.ts (`end`'s app line), src/core/orchestrator/crewSupervisor.ts (`cardNoLongerApplies`), src/core/orchestrator/cardEmit.ts (strips the stale mark at emit), src/core/storage/staleCardAsks.ts, src/core/prompts/contract-revisions/cards-that-no-longer-apply-wake.md, scripts/limits-fork.ts (row `STALE_WORDS_LIMIT`), src/core/services.ts, src/shared/decisionUses.ts, src/shared/decisionAnswerWords.ts, src/renderer/src/settings/DecisionsGroup.tsx, docs/stale-cards.md, docs/decision-models.md.
 
 ## Checked against upstream
 
@@ -23,4 +23,4 @@ Upstream v0.8.20 ends a question card when its task closes and keeps the task's 
 
 ## For the merge
 
-Keep. Add `stale-cards` beside `bot-comments` in `DECISION_USES`, `DECISION_USE_IDS`, `USE_ANSWERS` and `USE_WORDS`; its messages are English only (`.capabilities/english-only/messages.txt`). `EndedCards.end` takes an optional sixth argument, the app's line; `DeliveryFacts` and `DELIVERY_WORDS` each gain one `card-no-longer-applies` entry.
+Keep. Add `stale-cards` beside `bot-comments` in `DECISION_USES`, `DECISION_USE_IDS`, `USE_ANSWERS` and `USE_WORDS`; its messages are English only (`.capabilities/english-only/messages.txt`). `EndedCards.end` takes an optional sixth argument, the app's line; `cardEmit.ts` strips the stale mark at emit, an upstream file edit the merge must keep. `DeliveryFacts` and `DELIVERY_WORDS` each gain one `card-no-longer-applies` entry.

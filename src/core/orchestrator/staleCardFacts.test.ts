@@ -72,13 +72,13 @@ describe("the facts behind a card", () => {
       card(),
       reads({
         newerCardAt: () => REVISED + 3_000,
-        captainChoseAt: () => REVISED + 2_000,
+        captainChoseAt: () => ({ at: REVISED + 2_000, task: "dotfiles-234" }),
         captainWroteAt: () => REVISED + 1_000,
       }),
     );
     expect(facts).toEqual([
       { kind: "captain-wrote", at: REVISED + 1_000 },
-      { kind: "captain-chose", at: REVISED + 2_000, task: "dotfiles-204" },
+      { kind: "captain-chose", at: REVISED + 2_000, task: "dotfiles-234" },
       { kind: "newer-card", at: REVISED + 3_000 },
     ]);
   });
@@ -164,13 +164,25 @@ describe("the cards the check leaves out", () => {
     expect(exempt({}, () => true)).toBe(true);
   });
 
-  it("leaves out a card whose button carries an effect or a care, a browser hand-off and a design-only card", () => {
+  it("leaves out a card whose button carries an effect or a care, and a browser hand-off, and judges a design-only card", () => {
     expect(
       exempt({
         actions: [{ id: "yes", label: "Yes", effect: { kind: "settle", mode: "discard" } }],
       }),
     ).toBe(true);
     expect(exempt({ actions: [{ id: "yes", label: "Yes", care: "reviewed" }] })).toBe(true);
-    expect(exempt({ designOnly: true })).toBe(true);
+    expect(
+      exempt({
+        attachment: {
+          kind: "browser",
+          label: "Sign in",
+          taskId: "t-204",
+          session: "s-1",
+          generation: 1,
+          handoff: true,
+        },
+      }),
+    ).toBe(true);
+    expect(exempt({ designOnly: true })).toBe(false);
   });
 });

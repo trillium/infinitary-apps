@@ -46,27 +46,27 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
           lane: "crewmate",
           card: "card-7d2b10-switch-lanes",
           title: "Switch the runner lanes?",
-          fact: { kind: "task-closed", at: Date.UTC(2026, 11, 22, 11, 33) },
+          fact: { kind: "newer-card", at: Date.UTC(2026, 11, 22, 11, 33) },
           shown: false,
         },
       },
       words:
-        'The app ended your card card-7d2b10-switch-lanes "Switch the runner lanes?" in place, since the card\'s task closed at 2026-12-22T11:33:00.000Z. The captain had not seen it, so it left their stack. If the question still matters, show it again with what changed. Call emit_card with the same id to show it again, or carry on if nothing is needed from the captain.',
+        'The app ended your card card-7d2b10-switch-lanes "Switch the runner lanes?" in place, since the card\'s author showed a newer card on the same task at 2026-12-22T11:33:00.000Z. The captain had not seen it, so it left their stack. If the question still matters, show it again with what changed. Call emit_card with the same id to show it again, or carry on if nothing is needed from the captain.',
     },
     {
-      name: "the stale check ended a first mate card the captain had seen, and its words name the first mate's tool",
+      name: "the stale check ended a first mate card the captain had seen, naming a task it names (its words name the first mate's tool)",
       wake: {
         facts: {
           kind: "card-no-longer-applies",
           lane: "firstmate",
           card: "card-9a3c51-pick-runner",
           title: "Which runner takes the phone checks?",
-          fact: { kind: "captain-chose", at: Date.UTC(2026, 11, 22, 10, 5), task: "dotfiles-204" },
+          fact: { kind: "named-closed", at: Date.UTC(2026, 11, 22, 10, 5), task: "dotfiles-234" },
           shown: true,
         },
       },
       words:
-        '[fm-op] The app ended your card card-9a3c51-pick-runner "Which runner takes the phone checks?" in place, since the captain chose a button on another card of dotfiles-204 at 2026-12-22T10:05:00.000Z. The captain had seen it, so it stays on their stack as an ended card that says it no longer applies, with a Close and no buttons. If the question still matters, show it again with what changed. Revise it with emit_card under the same id, or put up a new card.',
+        '[fm-op] The app ended your card card-9a3c51-pick-runner "Which runner takes the phone checks?" in place, since dotfiles-234, which the card names, closed at 2026-12-22T10:05:00.000Z. The captain had seen it, so it stays on their stack as an ended card that says it no longer applies, with a Close and no buttons. If the question still matters, show it again with what changed. Revise it with emit_card under the same id, or put up a new card.',
     },
   ],
   "review-handoff": [

@@ -13,7 +13,6 @@ const CARD = {
   taskId: "dotfiles-204",
   author: "crewmate",
   title: "Take mini0 out of the runner pool?",
-  seen: true,
 } as Card;
 
 function supervisor(closed = false) {
@@ -31,7 +30,7 @@ function supervisor(closed = false) {
     hooks: { notifyOp: (wake: { facts: { kind: string } }) => void noted.push(wake.facts.kind) },
   };
   const call = (card: Card) =>
-    CrewSupervisor.prototype.cardNoLongerApplies.call(self as never, card, FACT);
+    CrewSupervisor.prototype.cardNoLongerApplies.call(self as never, card, FACT, true);
   return { call, steered, noted };
 }
 

@@ -6,7 +6,7 @@ export type StaleAsked = { at: number; fingerprint: string };
 /**
  * The stale card check's memory of what it asked (docs/stale-cards.md), kept
  * so a restart inside the hour asks nothing again. No migration makes the
- * table: it is made at first use, like the daily usage totals', and a record
+ * table: it is made when the home starts, like the daily usage totals' at their first read, and a record
  * reversed to an older migration simply forgets, which asks once more.
  */
 export class StaleCardAsks {

@@ -46,17 +46,16 @@ export function startStaleCards(options: {
   // Only each message's id and time are kept: the task a message is about is read when a pass asks,
   // since a message attaches to its task after it arrives.
   const words = new Map<string, number>();
-  const keep = (ask: { id: string; at: number }) => words.set(ask.id, ask.at);
+  const keep = (ask: { id: string; at: number }) => {
+    words.set(ask.id, ask.at);
+    for (const [id, at] of words) if (at <= ticker.now() - WORDS_KEPT_MS) words.delete(id);
+  };
   let seeded = false;
   const seed = () => {
     if (seeded) return;
     seeded = true;
     for (const ask of tasks.capture.listAsks())
       if (ask.at > ticker.now() - WORDS_KEPT_MS) keep(ask);
-  };
-  const wordsSince = (since: number) => {
-    for (const [id, at] of words) if (at <= ticker.now() - WORDS_KEPT_MS) words.delete(id);
-    return [...words].filter(([, at]) => at > since);
   };
 
   // The project names of the pass being read, so a fact says dotfiles-204 as the captain's key setting would.
@@ -79,14 +78,30 @@ export function startStaleCards(options: {
       : undefined;
   };
   const reads = (): StaleReads => {
-    // One read of the captain's resolutions and of each task's newest card for the whole pass.
+    // Each read below is made once for the whole pass and shared across cards.
     const newestCards = new Map<string, Card | undefined>();
     nameParts = projectNamePartsIn(db);
-    let resolved: ReturnType<typeof stack.captainResolutionHeadsSince> | undefined;
-    const resolutionsSince = (since: number) => {
-      resolved ??= stack.captainResolutionHeadsSince(since);
-      return resolved.filter((head) => head.resolvedAt > since);
+    const windowStart = ticker.now() - WORDS_KEPT_MS;
+    const picks = stack
+      .captainResolutionHeadsSince(windowStart)
+      // A pick of one of another card's own buttons: a dismissal or a note's Got it is not a choice.
+      .filter(
+        (head) => head.taskId !== undefined && head.actions.some((a) => a.id === head.action),
+      );
+    const messageTasks = new Map<string, string | undefined>();
+    const taskOfMessage = (id: string) => {
+      if (!messageTasks.has(id))
+        messageTasks.set(id, tasks.capture.getAsk(id)?.taskId ?? undefined);
+      return messageTasks.get(id);
     };
+    const projects = new Map<string, string | undefined>();
+    const projectOf = (taskId: string) => {
+      if (!projects.has(taskId)) projects.set(taskId, tasks.get(taskId)?.projectId);
+      return projects.get(taskId);
+    };
+    const sameWork = (card: Card, project: string | undefined, taskId: string | undefined) =>
+      taskId !== undefined &&
+      (taskId === card.taskId || (project !== undefined && projectOf(taskId) === project));
     return {
       now: ticker.now(),
       task: (id) => taskOf(id),
@@ -103,35 +118,26 @@ export function startStaleCards(options: {
           ? newest.createdAt
           : undefined;
       },
-      // A pick of another card's own button on the same task: a dismissal or a note's Got it is not a choice.
-      captainChoseAt: (card, _project, since) =>
-        card.taskId === undefined
-          ? undefined
-          : newest(
-              resolutionsSince(since)
-                .filter(
-                  (head) =>
-                    head.cardId !== card.id &&
-                    head.taskId === card.taskId &&
-                    head.actions.some((action) => action.id === head.action),
-                )
-                .map((head) => head.resolvedAt),
-            ),
+      captainChoseAt: (card, project, since) => {
+        const chosen = picks
+          .filter(
+            (head) =>
+              head.resolvedAt > since &&
+              head.cardId !== card.id &&
+              sameWork(card, project, head.taskId),
+          )
+          .sort((a, b) => b.resolvedAt - a.resolvedAt)[0];
+        const task = taskOf(chosen?.taskId);
+        return chosen && task ? { at: chosen.resolvedAt, task: task.key } : undefined;
+      },
       captainWroteAt: (card, project, since) =>
         newest(
-          wordsSince(since)
-            .filter(([id]) =>
-              sameWork(card, project, tasks.capture.getAsk(id)?.taskId ?? undefined),
-            )
+          [...words]
+            .filter(([id, at]) => at > since && sameWork(card, project, taskOfMessage(id)))
             .map(([, at]) => at),
         ),
     };
   };
-  function sameWork(card: Card, project: string | undefined, taskId: string | undefined) {
-    if (!taskId) return false;
-    if (taskId === card.taskId) return true;
-    return project !== undefined && taskOf(taskId)?.projectId === project;
-  }
   const holdsConsent = (card: Card) => {
     const kept = cardConsents(card.taskId ? tasks.get(card.taskId)?.delivery : undefined, card.id);
     return kept.allowance || kept.validationDecision;
@@ -157,7 +163,7 @@ export function startStaleCards(options: {
     current: (cardId) => stack.stale.get(cardId),
     end: (card, fact) => stack.stale.end(card, fact),
     mark: (card, fact) => stack.stale.mark(card, fact),
-    wake: (card, fact) => supervisor.cardNoLongerApplies(card, fact),
+    wake: (card, fact, shown) => supervisor.cardNoLongerApplies(card, fact, shown),
     asks: new StaleCardAsks(db),
   });
   let stopped = false;

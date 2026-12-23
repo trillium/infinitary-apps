@@ -14,7 +14,7 @@ Each is read from the record, with the time it happened, never from a card's wor
 - Its task closed (`closedAt`).
 - Its author showed a newer card on the same task after the card's last revision.
 - The captain chose one of another card's own buttons on the same task after that revision; a dismissal or a note's Got it is not a choice, and the line names the task's key.
-- The captain wrote a message about the same task or project after that revision, as the message is attached to its task when the pass runs.
+- The captain chose a button on another card of the same task or project, or wrote a message about the same task or project, after that revision, as the message is attached to its task when the pass runs.
 - A task the card names closed or started after that revision.
   The same reader that links a task's key in a card names it, by short key or by the project's name.
 - 24 hours passed since that revision.
@@ -24,13 +24,13 @@ A revision always restarts the clock.
 
 ## The cards it leaves out
 
-The app's own cards (merge cards, app and Secrets cards), every consent card (an allowance offer, a live validation question, a browser hand-off, a button with an effect, a design-only card), required-action steps, a card its crewmate goes on from, a card waiting on its author's answer to a reply, a note that asks nothing, and the shown card while the captain has words, picks or notes unsent in it (`CardDrafts`).
+The app's own cards (merge cards, app and Secrets cards), every consent card (an allowance offer, a live validation question, a browser hand-off, a button with an effect), required-action steps, a card its crewmate goes on from, a card waiting on its author's answer to a reply, a note that asks nothing, and the shown card while the captain has words, picks or notes unsent in it (`CardDrafts`).
 A snoozed or put-aside card is checked like any other, so one that returns has been read within the last pass.
 
 ## The question
 
 One question, `applies` (`STALE_CARD_QUESTION`, version `stale1`), per card, asked at most once an hour and only when the facts differ from the ones last asked about.
-The last ask of each card is kept in the home's record (`stale_card_asks`), so a restart inside the hour asks nothing; a call that failed is not an ask.
+The last ask of each card is kept in the home's record (`stale_card_asks`), so a restart inside the hour asks nothing; a call that failed or came back unreadable still counts as an attempt, so the card waits the hour before the next ask, though its facts are not saved as answered.
 It reads the card's title, its buttons' labels, its words (`cardWords`) clipped to 4,000 characters with both ends, its author, and each fact with its time in the third person.
 It answers `current`, `overtaken` or `unclear`, the abstention.
 A pass asks at most 8 cards, in the order the stack lists them, so a first pass over a long stack spreads over the next passes, one every two minutes (`startStaleCards`).
@@ -40,7 +40,7 @@ A pass asks at most 8 cards, in the order the stack lists them, so a first pass 
 - `overtaken`: the card ends in place (`StaleCards.end`).
   Its row resolves as the author's withdrawal, so its task's gate lifts, and a card the captain had seen stays on the stack as an ended card: chip Ended, one Close, and the line "No longer applies:" with the newest fact and its time.
   The line is the app's words, saved as a fact (`cardStaleEndedLine`) so each window and both phones word it in their own language; the model chooses only among the three answers.
-  The card's author is woken once with the fact (`card-no-longer-applies`) and whether the captain had seen the card, so it can show the card again with what changed.
+  The card's author is woken once with the fact (`card-no-longer-applies`) and whether the app kept the card as an ended card (`StaleCards.end` answers that), so it can show the card again with what changed.
 - `unclear`: one app line goes at the top of the card's body (`data-inf-stale-card`), saying what changed and when.
   The buttons stay.
   A revision by the author replaces the body and so clears it; a later pass with newer facts replaces the line.

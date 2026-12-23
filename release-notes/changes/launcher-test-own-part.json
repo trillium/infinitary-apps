@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "launcher-test-own-part",
+      "reason": "Internal: the branch check runs one memory-heavy test file on a machine of its own; nothing a person sees in the app changes."
+    }
+  ]
+}

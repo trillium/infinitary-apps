@@ -7,6 +7,7 @@ import { changedPaths, PROBE_FILES } from "./affected-probes.ts";
 import { ownHoldPayload, passHold, takeHeavyRunPlace, thisRun, unitRepeatsNeeds } from "./heavy-run-place.ts";
 import { MAC_UNIT_FILES } from "./mac-unit-tests.ts";
 import { prRuns } from "./pr-paths.ts";
+import { ownPartLines, withOwnParts } from "./reach-own-part.ts";
 import { workingTree } from "./rebase-recheck.ts";
 import {
   balanceShards,
@@ -222,7 +223,7 @@ export const REACH_PART_FLOOR = 120;
  * fewer than the parts of at most `most` that keep each machine inside its limit, so a wider change takes more
  * machines instead of a longer step. The parts are balanced by measured time (scripts/shard-balance.ts); a count whose
  * lightest part would fall under the floor, as when one long file holds most of the time, gives way to the next lower
- * one. Every machine computes the same parts from the same version.
+ * one. Every machine computes the same parts from the same version. A file of OWN_PART_FILES takes a part past these.
  */
 export function reachParts(
   files: readonly string[],
@@ -230,6 +231,10 @@ export function reachParts(
   most = REACH_PART_SECONDS,
   floor = REACH_PART_FLOOR,
 ): string[][] {
+  return withOwnParts(files, (shared) => sharedParts(shared, timings, most, floor));
+}
+
+function sharedParts(files: readonly string[], timings: ShardTimings, most: number, floor: number): string[][] {
   const weights = fileWeights(files, timings);
   const total = [...weights.values()].reduce((sum, seconds) => sum + seconds, 0);
   const fewest = Math.max(1, Math.min(files.length, Math.ceil(total / most)));
@@ -631,6 +636,7 @@ async function main(): Promise<void> {
       lines.push(
         "",
         `These files hold about ${seconds(run)} measured seconds, so they run as ${parts.length} parts on as many machines side by side: a part holds at least ${REACH_PART_FLOOR} and at most ${REACH_PART_SECONDS}, give or take one file.`,
+        ...ownPartLines(run),
         ...(mine === run
           ? []
           : [

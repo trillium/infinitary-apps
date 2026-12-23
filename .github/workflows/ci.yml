@@ -249,7 +249,8 @@ jobs:
       # first four as they fill with at least 120 measured seconds each
       # (scripts/unit-repeats.ts, REACH_PART_FLOOR), and enough that each holds
       # at most 900 (REACH_PART_SECONDS), so a wide change's reader step ends
-      # inside its limit on a slow machine as on a quick one (INF-5493).
+      # inside its limit on a slow machine as on a quick one (INF-5493), and
+      # one more for a file that takes its own (scripts/reach-own-part.ts).
       # reached-tests and reached-tests-parts run
       # the first four at once; this step names any past them, which
       # reached-tests-wide-parts starts when this job ends. A few seconds,

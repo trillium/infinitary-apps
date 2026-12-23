@@ -31,6 +31,8 @@ Every unit test file that mocks a module runs in `unit-isolated`, and the shared
 
 On a GitHub-hosted Linux runner, a job that passes `webkit: "true"` to `browser-chromium` restores WebKit's browser folder and its Ubuntu packages from one Actions cache keyed by the Playwright version and the runner image, restored before Chromium's install and saved once the WebKit install passed. A hit installs the saved packages without refreshing apt's index. Keep this at an upstream merge: a conflict in `.github/actions/browser-chromium/action.yml` keeps the restore before Chromium and the direct install on a hit.
 
+The branch check runs `src/core/axi/connectorLauncher.test.ts` as a part of its own, on a machine no other test shares, past the parts the other tests a change reaches take.
+
 ## Why
 
 The fork's CI failed on these without them.
@@ -53,6 +55,8 @@ Node 26 refuses `--experimental-transform-types` and exits before running anythi
 The release-notes fixture runs git with only `PATH`, `HOME` and its own git settings, so the app's git launcher, finding no `INFINITARY_GIT_DIR`, steps aside to the next git on the search path; on a Mac where that is a guard refusing a bare `git add -A` unless `GIT_ALLOW_BARE_ADD` is set, all 46 cases failed at `Fixture.commit`. Staging only the files a case writes would not do: `pin` commits the files the CLI's `manifest --write` wrote.
 
 On a busy Mac, in a run of the tests that read a change, the fresh-home boot spent 12.7 s of 15.5 s seeding the personal workspace, a chain of git the product runs below the UI, so `the fresh home on a computer with Claude Code reads as one without, and never runs it` and `a disposable home publishes the scene facts without device-management data` ran out their 5 s limits. The timed-out boot kept running with its own throwaway HOME, so the file's next test took that HOME as its own and failed too.
+
+`src/core/axi/connectorLauncher.test.ts` holds several integration workers' share of memory by itself, and the split into parts weighs only time, so it landed beside the longest integration files. Its part left 440 to 1,286 MiB free on a hosted runner of 16 GB in the four rounds of run 51224800963, on untouched main as on a change, and three earlier runs of a pull request lost the runner there.
 
 ## Where it lives
 
@@ -78,6 +82,8 @@ tests/release-notes.test.ts (`Fixture.git`'s environment), release-notes/changes
 
 tests/browser-fresh-home.test.ts (its own `readHome` and `afterEach`), tests/phone-scene-projection.test.ts, docs/test-cohorts.md ("Budgets"), release-notes/changes/boot-tests-busy-mac.json
 
+scripts/reach-own-part.ts, scripts/unit-repeats.ts (`reachParts`, `sharedParts` and the summary's `ownPartLines`), tests/reach-own-part.test.ts, docs/testing.md ("Notes"), release-notes/changes/launcher-test-own-part.json
+
 ## Checked against upstream
 
 Upstream's source-journeys.yml shares 1 of 7 added lines and unit-reach.ts none; both files changed heavily upstream (7d0baf1fa, 9a9ad14e5).
@@ -102,6 +108,8 @@ Upstream main bbaf6e999 still names `journeys.yml` and `verify.yml` with `perf` 
 
 Upstream main c6e78e76da still runs the git of tests/browser-fresh-home.test.ts and tests/phone-scene-projection.test.ts below the UI, and the fresh-home file takes its stubs off before a timed-out boot ends; the fix can be offered upstream.
 
+Upstream main 8bc38014de has no `src/core/axi/connectorLauncher.test.ts`, which came with the fork's MCP connector, so the part of its own is fork-only.
+
 ## For the merge
 
 Re-check at the merge: upstream's CI regrouping may already cover Chromium.
@@ -123,3 +131,5 @@ The fork's own rows of the limits ledger live in scripts/limits-fork.ts, so take
 Keep the latency check's run by hand in docs/testing.md and its skip reason through a conflict there, unless upstream's change gives the check a Mac runner that draws on its own graphics card.
 
 Keep the `vi.mock` of `utilityQos` in tests/browser-fresh-home.test.ts and tests/phone-scene-projection.test.ts, and the fresh-home `afterEach` that waits for `boot` before `vi.unstubAllEnvs()`, through a conflict there. Keep the helper's `readHome` imported under another name, so every test's `readHome` call, the Chromium test upstream's f1ce1b8766 added included, reaches the file's own `readHome`, whose boot the `afterEach` waits for.
+
+Keep `reachParts` handing its files to `withOwnParts` through a conflict in scripts/unit-repeats.ts, with upstream's own split as the body of `sharedParts`; the list of files stays in scripts/reach-own-part.ts.

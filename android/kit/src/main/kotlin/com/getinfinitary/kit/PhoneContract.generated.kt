@@ -173,6 +173,7 @@ enum class PhoneRequest(val raw: String) {
     `secretEnroll`("inf:secrets:enroll"),
     `secretDecide`("inf:secrets:decide"),
     `secretKeep`("inf:secrets:keep"),
+    `secretKeepFile`("inf:secrets:keep-file"),
     `secretBring`("inf:secrets:bring"),
     `integrations`("inf:integrations:list"),
     `signIn`("inf:integrations:sign-in"),
@@ -239,7 +240,7 @@ enum class PhoneRequest(val raw: String) {
 
     val changes: Boolean
         get() = when (this) {
-            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `otherAccount`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `runbookApply`, `homeUpdateInstall`, `homeUpdateLater`, `homeUpdateCheck`, `devicesPush`, `takeBack`, `callStart`, `callAudio`, `callCard`, `callEnd`, `callMoved`, `viewAnswer`, `devicesAddedAddressAdd`, `report`, `cardLinkCreate`, `cardLinkUpdate`, `cardLinkEnd`, `cardLinkDecision`, `cardLinkRemove` -> true
+            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretKeepFile`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `otherAccount`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `runbookApply`, `homeUpdateInstall`, `homeUpdateLater`, `homeUpdateCheck`, `devicesPush`, `takeBack`, `callStart`, `callAudio`, `callCard`, `callEnd`, `callMoved`, `viewAnswer`, `devicesAddedAddressAdd`, `report`, `cardLinkCreate`, `cardLinkUpdate`, `cardLinkEnd`, `cardLinkDecision`, `cardLinkRemove` -> true
             else -> false
         }
 

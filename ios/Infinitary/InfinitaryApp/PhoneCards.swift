@@ -798,6 +798,8 @@ struct PhoneCardSide: Equatable {
     var readCount: Int?
     var faceOffer: String?
     var refused: String?
+    /// What became of a chosen file's original, kept here so it outlasts the card raised again with the file's values.
+    var fileNote: String?
 }
 
 struct PhoneCardPane: View {
@@ -826,6 +828,8 @@ struct PhoneCardPane: View {
     /// INF-4239 piece 4: what is typed into an ask's masked fields, by field; emptied once kept or the card goes.
     @State var secretValues: [String: String] = [:]
     @FocusState var secretFocus: String?
+    /// The system document picker for an ask's Choose file.
+    @State var choosingSecretFile = false
     /// A bring card's ticks, by its Bring button's pass, and the row under the keyboard's ring (`PhoneCardBring.swift`).
     @State var bringTicked: [String: Set<String>] = [:]
     @State var bringRing: String?

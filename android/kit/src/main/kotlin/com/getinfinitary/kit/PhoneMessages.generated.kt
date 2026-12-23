@@ -4236,6 +4236,8 @@ object PhoneMessages {
     fun `phoneSceneWaitingBatchCheck`(): String = PhoneWords.format("phoneSceneWaitingBatchCheck", listOf())
     fun `phoneSceneWaitingChecks`(): String = PhoneWords.format("phoneSceneWaitingChecks", listOf())
     fun `phoneSceneWorking`(): String = PhoneWords.format("phoneSceneWorking", listOf())
+    fun `phoneSecretsAskFileICloud`(): String = PhoneWords.format("phoneSecretsAskFileICloud", listOf())
+    fun `phoneSecretsAskFileUnread`(): String = PhoneWords.format("phoneSecretsAskFileUnread", listOf())
     fun `phoneSecretsAskNoteMany`(): String = PhoneWords.format("phoneSecretsAskNoteMany", listOf())
     fun `phoneSecretsAskNoteOne`(): String = PhoneWords.format("phoneSecretsAskNoteOne", listOf())
     fun `phoneSecretsAskPlace`(`place`: String): String = PhoneWords.format("phoneSecretsAskPlace", listOf(`place`))

@@ -4080,6 +4080,8 @@
 "phoneSceneWaitingBatchCheck" = "Wartet auf die Sammelprüfung";
 "phoneSceneWaitingChecks" = "Wartet auf die Überprüfungen";
 "phoneSceneWorking" = "Arbeitet";
+"phoneSecretsAskFileICloud" = "Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.";
+"phoneSecretsAskFileUnread" = "Infinitary could not read that file. Choose it again.";
 "phoneSecretsAskNoteMany" = "Jedes geht direkt in Geheimnisse und wird nie wieder gezeigt. Dein erster Offizier und deine Crew bekommen ihre Namen, nie die Werte, und jede Nutzung fragt dich weiterhin.";
 "phoneSecretsAskNoteOne" = "Es geht direkt in Geheimnisse und wird nie wieder gezeigt. Dein erster Offizier und deine Crew bekommen seinen Namen, nie den Wert, und jede Nutzung fragt dich weiterhin.";
 "phoneSecretsAskPlace" = "Ort: %1$@";

@@ -4837,6 +4837,8 @@
     <string name="phoneSceneWaitingBatchCheck">En attente de la vérification groupée</string>
     <string name="phoneSceneWaitingChecks">En attente des vérifications</string>
     <string name="phoneSceneWorking">Au travail</string>
+    <string name="phoneSecretsAskFileICloud">Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.</string>
+    <string name="phoneSecretsAskFileUnread">Infinitary could not read that file. Choose it again.</string>
     <string name="phoneSecretsAskNoteMany">Chacun va directement dans Secrets et n’est plus jamais affiché. Votre second et votre équipage reçoivent leurs noms, jamais leurs valeurs, et chaque utilisation vous est encore demandée.</string>
     <string name="phoneSecretsAskNoteOne">Il va directement dans Secrets et n’est plus jamais affiché. Votre second et votre équipage reçoivent son nom, jamais sa valeur, et chaque utilisation vous est encore demandée.</string>
     <string name="phoneSecretsAskPlace">Emplacement : %1$s</string>

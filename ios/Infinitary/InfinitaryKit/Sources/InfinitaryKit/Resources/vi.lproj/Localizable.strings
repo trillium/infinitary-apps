@@ -4080,6 +4080,8 @@
 "phoneSceneWaitingBatchCheck" = "Đang chờ kiểm tra lô";
 "phoneSceneWaitingChecks" = "Đang chờ các kiểm tra";
 "phoneSceneWorking" = "Đang làm";
+"phoneSecretsAskFileICloud" = "Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.";
+"phoneSecretsAskFileUnread" = "Infinitary could not read that file. Choose it again.";
 "phoneSecretsAskNoteMany" = "Mỗi giá trị sẽ được lưu thẳng vào Bí mật và không bao giờ hiển thị lại. Thuyền phó và thủy thủ đoàn của bạn chỉ nhận được tên chứ không bao giờ thấy giá trị, và mỗi lần dùng vẫn hỏi bạn.";
 "phoneSecretsAskNoteOne" = "Giá trị sẽ được lưu thẳng vào Bí mật và không bao giờ hiển thị lại. Thuyền phó và thủy thủ đoàn của bạn chỉ nhận được tên chứ không bao giờ thấy giá trị, và mỗi lần dùng vẫn hỏi bạn.";
 "phoneSecretsAskPlace" = "Nơi lưu: %1$@";

@@ -4080,6 +4080,8 @@
 "phoneSceneWaitingBatchCheck" = "一括チェックを待っています";
 "phoneSceneWaitingChecks" = "チェックを待っています";
 "phoneSceneWorking" = "作業中";
+"phoneSecretsAskFileICloud" = "Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.";
+"phoneSecretsAskFileUnread" = "Infinitary could not read that file. Choose it again.";
 "phoneSecretsAskNoteMany" = "各値はそのままシークレットに保存され、二度と表示されません。一等航海士と乗組員には名前だけが渡り、値は渡りません。使うたびに、引き続きあなたに確認します。";
 "phoneSecretsAskNoteOne" = "値はそのままシークレットに保存され、二度と表示されません。一等航海士と乗組員には名前だけが渡り、値は渡りません。使うたびに、引き続きあなたに確認します。";
 "phoneSecretsAskPlace" = "場所: %1$@";

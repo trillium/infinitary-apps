@@ -4080,6 +4080,8 @@
 "phoneSceneWaitingBatchCheck" = "Ждёт проверки пакета";
 "phoneSceneWaitingChecks" = "Ждёт проверок";
 "phoneSceneWorking" = "Работает";
+"phoneSecretsAskFileICloud" = "Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.";
+"phoneSecretsAskFileUnread" = "Infinitary could not read that file. Choose it again.";
 "phoneSecretsAskNoteMany" = "Каждый сразу попадает в Секреты и больше никогда не показывается. Ваш старпом и экипаж получают их названия, но не значения, и о каждом использовании вас всё равно спросят.";
 "phoneSecretsAskNoteOne" = "Он сразу попадает в Секреты и больше никогда не показывается. Ваш старпом и экипаж получают его название, но не значение, и о каждом использовании вас всё равно спросят.";
 "phoneSecretsAskPlace" = "Место: %1$@";

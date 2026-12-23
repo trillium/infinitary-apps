@@ -4537,6 +4537,8 @@
     <string name="phoneSceneWaitingBatchCheck">一括チェックを待っています</string>
     <string name="phoneSceneWaitingChecks">チェックを待っています</string>
     <string name="phoneSceneWorking">作業中</string>
+    <string name="phoneSecretsAskFileICloud">Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.</string>
+    <string name="phoneSecretsAskFileUnread">Infinitary could not read that file. Choose it again.</string>
     <string name="phoneSecretsAskNoteMany">各値はそのままシークレットに保存され、二度と表示されません。一等航海士と乗組員には名前だけが渡り、値は渡りません。使うたびに、引き続きあなたに確認します。</string>
     <string name="phoneSecretsAskNoteOne">値はそのままシークレットに保存され、二度と表示されません。一等航海士と乗組員には名前だけが渡り、値は渡りません。使うたびに、引き続きあなたに確認します。</string>
     <string name="phoneSecretsAskPlace">場所: %1$s</string>

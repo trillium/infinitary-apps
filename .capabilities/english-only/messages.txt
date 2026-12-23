@@ -284,6 +284,8 @@ phoneReadStop
 phoneReadWord
 phoneRecordPinSetting
 phoneRecordPinSettingScope
+phoneSecretsAskFileICloud
+phoneSecretsAskFileUnread
 phoneSettingsDevices
 phoneSettingsGeneral
 phoneSettingsNotificationsViaStore

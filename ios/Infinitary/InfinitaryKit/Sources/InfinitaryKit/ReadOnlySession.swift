@@ -850,7 +850,7 @@ import Observation
     /// The contract changes this phone understands, which the computer reads in its hello.
     nonisolated static let helloChanges: [String] = [
         PhoneContract.frameParts, PhoneContract.cardAnnotations, PhoneGoogleWords.signInReturn, PhoneGoogleWords.accounts,
-        PhoneContract.secretsAsk, PhoneContract.secretsBring,
+        PhoneContract.secretsAsk, PhoneContract.secretsAskFile, PhoneContract.secretsBring,
         PhoneContract.cardAnswerSkipped, PhoneContract.cardDrafts, PhoneContract.settingsCurrent,
         PhoneContract.choiceAttachments, PhoneContract.cardAnsweredByCrewmate, PhoneContract.catchUpShown,
         PhoneContract.removalNotice,

@@ -4837,6 +4837,8 @@
     <string name="phoneSceneWaitingBatchCheck">Esperando la comprobación del lote</string>
     <string name="phoneSceneWaitingChecks">Esperando las comprobaciones</string>
     <string name="phoneSceneWorking">Trabajando</string>
+    <string name="phoneSecretsAskFileICloud">Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.</string>
+    <string name="phoneSecretsAskFileUnread">Infinitary could not read that file. Choose it again.</string>
     <string name="phoneSecretsAskNoteMany">Cada uno va directamente a Secretos y no vuelve a mostrarse. Tu primer oficial y tu tripulación reciben sus nombres, nunca los valores, y cada uso te lo sigue preguntando.</string>
     <string name="phoneSecretsAskNoteOne">Va directamente a Secretos y no vuelve a mostrarse. Tu primer oficial y tu tripulación reciben su nombre, nunca el valor, y cada uso te lo sigue preguntando.</string>
     <string name="phoneSecretsAskPlace">Lugar: %1$s</string>

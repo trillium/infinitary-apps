@@ -39,6 +39,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Fork versions and builds that take no upstream updates](fork-versions-and-updates-off.md) | kept | none |
 | [Set up a Mac over ssh with one script](setup-mac-over-ssh.md) | kept | none |
 | [A moved task drops its old repository's publication origin](moved-task-drops-old-publication.md) | kept | none |
+| [The first mate goes on past Claude Code's autocompact thrash stop](first-mate-goes-on-past-thrash.md) | kept | none |
 | [Read a runbook's files in the app](runbook-viewer.md) | kept | none |
 | [Task keys written with the project's name](descriptive-task-keys.md) | kept | none |
 | [Client copy export and Glimmervoid diagram layout](client-copy-and-diagram-layout.md) | kept | none |

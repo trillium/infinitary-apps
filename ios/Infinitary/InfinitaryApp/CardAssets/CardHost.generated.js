@@ -318545,7 +318545,7 @@ ${startersHtml()}`;
       line: /* @__PURE__ */ saidPart("feedReviewBranchHasCommit")
     }
   ];
-  const CONVERSATION_FULL_LINE = "the conversation grew too long for the model - try again";
+  const CONVERSATION_FULL_LINE = "the conversation grew too long for the model - the app tries again on its own";
   const RULES = [
     ...GIT_RULES,
     ...REVIEW_COPY_RULES,

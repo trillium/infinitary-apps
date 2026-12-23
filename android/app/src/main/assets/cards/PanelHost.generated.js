@@ -110899,6 +110899,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Line height for hats`;
   }
+  function panelChangeHoldDuringCondense() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥöļð ɱéššáĝéš ðûŕîñĝ á çöñðéñšé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hold messages during a condense‬`;
+    }
+    return `Hold messages during a condense`;
+  }
   function panelChangeHomeMoveCancel() {
     switch (currentLanguage()) {
       case "ar":
@@ -285451,6 +285460,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeFont,
     panelChangeHats,
     panelChangeHatsLineHeight,
+    panelChangeHoldDuringCondense,
     panelChangeHomeMoveCancel,
     panelChangeHomeOnly,
     panelChangeInboxLink,
@@ -293301,6 +293311,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeFont": [],
     "panelChangeHats": [],
     "panelChangeHatsLineHeight": [],
+    "panelChangeHoldDuringCondense": [],
     "panelChangeHomeMoveCancel": [],
     "panelChangeHomeOnly": ["setting"],
     "panelChangeInboxLink": [],

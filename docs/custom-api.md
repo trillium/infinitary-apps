@@ -151,6 +151,8 @@ This is a transport lifetime, not the account Pause policy.
    Each `data[]` entry whose `model_name` is a listed ID gives that model the sizes its `model_info` object states, read by the same fields and rules as a list entry's own; the first entry of a name that states a size wins.
    Only those sizes are read: `litellm_params` and every other field stay unread, and a name the list does not hold adds nothing.
    A missing, refused or unreadable answer leaves the list as it was and never fails Fetch or Save; it neither renews a token command's token nor marks it failing.
+   A list of exactly one model whose entry names `llamacpp` as its `owned_by`, and that still states no context, makes the owner ask once for `GET /props` at the base address with its trailing `/v1` replaced (beside it, so a base path or prefix is kept), with the same bounds, key and headers and the same optional treatment: `default_generation_settings.n_ctx`, a positive whole number, is that model's context.
+   No other server is asked for `/props`, and llama.cpp states no output limit, so that field stays the person's to type.
    A model typed without limits takes the listed ones; a typed number always stands.
    When a line has neither size, the server was asked (the draft read its list on Fetch from server or Save, or Save marked the line's sizes unknown) and stated none for it (the list, with its model info, holds no size for the line's ID), and its picked profile's catalog entry states a context window and an output limit, with the output below the context, the line offers that profile's sizes, naming the profile and both numbers (`CustomProfileSizes`).
    That holds on every form, the connection file's Approve and the first mate's computer's Use included, since a size the file states is never blank.
@@ -185,7 +187,7 @@ This is a transport lifetime, not the account Pause policy.
    The picture result is saved beside the check, bound to its fingerprint; older picture-less checks remain text-only until the next Save, with no startup request.
    No project files, real tools or first mate prompts are sent.
    Cancellation aborts and prevents late proof/activation.
-6. Checked save is **unselected**.
+6. Checked save is **unselected**, except that a preset's lines are placed at **Simple** on their first checked Save and kept to Simple work only ("Presets").
    The Settings list shows one block per connection: name, address, an **Unencrypted** tag for HTTP, a **Token command** tag when selected, status and any token-renewal failure instructions, then Edit, Pause and Disconnect, and one line per model with its status, a **Reads pictures** tag when proved, a **Reasons on its own** tag when its check saw it reason with nothing sent, and a first mate choice; a locked control says why.
    Crew use is set on the Models board, which shows whenever any model can be placed, a custom API's alone included; the one other control is a checked model's **Simple work only** switch on its line, which keeps the model to Simple and is the same fact the board's model panel switches (`docs/routing.md`, "Slots").
    The fact is saved by provider and model id in the slot record, not in the connection, so editing or re-checking the model never changes it, and Disconnect forgets it with the connection's other slot metadata (`ModelSlots.forgetProvider`).
@@ -214,6 +216,22 @@ When input and output are reported without a total, Pi's context-token calculati
 Reported reasoning tokens remain an optional subset of output in the event and saved usage record, never another token or cost category.
 An unmatched id with no stated price, missing counts or missing rates leaves the estimate unavailable; nothing reprices older records.
 Allowance remains unknown unless the connection has an allowance reader ("An allowance reader" below).
+
+## Presets
+
+Above **Name**, a new connection's form (never Edit, a connection file's approval or Use) offers one button per local server, from `CUSTOM_API_PRESETS` in `customApiPresets.ts`, the one typed table: Ollama (`http://localhost:11434/v1`), llama.cpp server (`http://localhost:9931/v1`, the server's current default) and MLX server (`http://localhost:8080/v1`, `mlx_lm.server`).
+The buttons are ordinary buttons in the tab order, and the chosen one is `aria-pressed`.
+A press sets the name, the address, Chat Completions and **Connect with → Key** with no key, then asks for the server's models exactly as **Fetch from server** does, so plain HTTP still needs its checkbox first (the press shows the same refusal until it is ticked), and Save's checks and Save as the approval to send are unchanged.
+The llama.cpp port note (older builds and Docker examples use 8080) shows under the address while that preset stands; under the buttons the form says that Ollama's and MLX's servers state no window (so the person types sizes or takes **Use these sizes**), and that lines start Free and Simple work only.
+Every line added from the list while a preset stands starts with four zero prices (changed under **Name and price**) and `simpleOnly`, which the person switches off on the saved model's line, as for any model.
+A preset's models are placed at Simple on that first checked Save (the board's "spare" rule: a model that carries the fact before it is first served is placed at Simple), so the crew uses them there; crew use stays the Models board's to change.
+Ollama's window sizes come from the Ollama window part of the plan, not from this form.
+There is no OpenCode Zen preset: OpenCode refuses its free models to every program but its own.
+
+The fact is not part of the connection.
+The form sends the line ids in `simpleOnlyModels` on the connect request (`inf:accounts:custom:connect`, change `custom-api-presets`), the draft keeps those that are still lines, and `CustomApiAccountOwner.save` hands them to its `keep` hook (wired in `services.ts` to `ModelSlots.setSimpleOnly`, by provider and id) once the save stored the connection and before its account is listed, so the models are first served already kept to Simple (`docs/routing.md`, "Simple work only").
+Routing and the Models board read only the first mate's computer's slot record, so for a computer that runs work the fact goes there, not to that computer's own record: the first mate's computer remembers the ids from the forwarded connect and save (`RemoteSimpleOnly`, on `ModelSlots`) and sets them by the connection's provider id when `reconcile` first lists its models, before it places them.
+Use of a first mate's computer connection starts each line it keeps to Simple work only (`useHomeSimpleOnly`) kept the same, so the new connection's models are placed at Simple too.
 
 ## Checking several models at once
 

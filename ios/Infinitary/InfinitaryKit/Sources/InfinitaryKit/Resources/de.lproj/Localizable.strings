@@ -288,6 +288,13 @@
 "accountsCustomApiPause" = "Pausieren";
 "accountsCustomApiPausedHint" = "Pausiert. Setz fort, um diese Modelle zu verwenden.";
 "accountsCustomApiPrepareFailed" = "Dein erster Offizier konnte diese Verbindung nicht vorbereiten. Versuch es noch einmal.";
+"accountsCustomApiPresetLines" = "Modelle, die du von diesem Server hinzufügst, starten als Kostenlos und nur für einfache Arbeit. Die Preise findest du unter Name und Preis; Nur einfache Arbeit steht in der Zeile des gespeicherten Modells.";
+"accountsCustomApiPresetLlamaCpp" = "llama.cpp server";
+"accountsCustomApiPresetLlamaCppPort" = "Der llama.cpp-Server lauscht standardmäßig auf Port 9931. Ältere Builds und Docker-Beispiele nutzen Port 8080: Ändere die Adresse, falls deiner das tut.";
+"accountsCustomApiPresetMlx" = "MLX server";
+"accountsCustomApiPresetOllama" = "Ollama";
+"accountsCustomApiPresetSizes" = "Dieser Server nennt keine Fenstergröße. Gib die Größen je Zeile ein oder nutze die Größen, die Speichern anbietet.";
+"accountsCustomApiPresetsLabel" = "Mit einem lokalen Server beginnen";
 "accountsCustomApiPriceCacheRead" = "Cache-Lesen";
 "accountsCustomApiPriceCacheWrite" = "Cache-Schreiben";
 "accountsCustomApiPriceFree" = "Kostenlos";
@@ -1743,7 +1750,7 @@
 "cursorlessPanelCardNoMatch" = "Nothing on this page matches.";
 "cursorlessPanelCardNote1" = "Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.";
 "cursorlessPanelCardNote2" = "Snip make is refused here.";
-"cursorlessPanelCardNote3" = "Code scopes such as function and class find nothing, since this window holds no syntax trees.";
+"cursorlessPanelCardNote3" = "Code scopes such as function and class work only on a block of code or a crewmate's edit in a language the app parses, find nothing on other words and are not listed on this page.";
 "cursorlessPanelCardNote4" = "The window has one selection, so a command that would add another is refused.";
 "cursorlessPanelCardNote5" = "These are Cursorless's own words; a Talon file of your own may speak some of them differently.";
 "cursorlessPanelCardNotes" = "Notes";

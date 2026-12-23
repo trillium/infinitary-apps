@@ -288,6 +288,13 @@
 "accountsCustomApiPause" = "暂停";
 "accountsCustomApiPausedHint" = "已暂停。恢复后即可使用这些模型。";
 "accountsCustomApiPrepareFailed" = "你的大副无法准备此连接。请重试。";
+"accountsCustomApiPresetLines" = "从此服务器添加的模型默认为免费且仅限简单工作。价格在“名称和价格”中；“仅限简单工作”在已保存模型的那一行。";
+"accountsCustomApiPresetLlamaCpp" = "llama.cpp server";
+"accountsCustomApiPresetLlamaCppPort" = "llama.cpp 服务器默认监听 9931 端口。旧版本和 Docker 示例使用 8080 端口，如果你的是这样，请修改地址。";
+"accountsCustomApiPresetMlx" = "MLX server";
+"accountsCustomApiPresetOllama" = "Ollama";
+"accountsCustomApiPresetSizes" = "此服务器不提供窗口大小。请为每行输入大小，或使用“保存”提供的大小。";
+"accountsCustomApiPresetsLabel" = "从本地服务器开始";
 "accountsCustomApiPriceCacheRead" = "缓存读取";
 "accountsCustomApiPriceCacheWrite" = "缓存写入";
 "accountsCustomApiPriceFree" = "免费";
@@ -1743,7 +1750,7 @@
 "cursorlessPanelCardNoMatch" = "Nothing on this page matches.";
 "cursorlessPanelCardNote1" = "Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.";
 "cursorlessPanelCardNote2" = "Snip make is refused here.";
-"cursorlessPanelCardNote3" = "Code scopes such as function and class find nothing, since this window holds no syntax trees.";
+"cursorlessPanelCardNote3" = "Code scopes such as function and class work only on a block of code or a crewmate's edit in a language the app parses, find nothing on other words and are not listed on this page.";
 "cursorlessPanelCardNote4" = "The window has one selection, so a command that would add another is refused.";
 "cursorlessPanelCardNote5" = "These are Cursorless's own words; a Talon file of your own may speak some of them differently.";
 "cursorlessPanelCardNotes" = "Notes";

@@ -83,9 +83,11 @@ export const CUSTOM_API_TURN_LIMITS: CustomApiReplyLimits = {
 /**
  * `model/info` is LiteLLM's model info, read only for the sizes its model list
  * leaves out (`listCustomApiModels`); like the list, it is a bounded GET.
+ * `props` is llama.cpp's server properties, which sit beside
+ * `/v1` rather than under it; it is read the same way, for the window it serves.
  */
-type Operation = "models" | "model/info" | "chat/completions" | "responses" | "messages";
-const LISTINGS: readonly Operation[] = ["models", "model/info"];
+type Operation = "models" | "model/info" | "props" | "chat/completions" | "responses" | "messages";
+const LISTINGS: readonly Operation[] = ["models", "model/info", "props"];
 /** Anthropic's documented API version; the Messages request carries it, never the connection. */
 const ANTHROPIC_VERSION = "2023-06-01";
 export type CustomApiHeader = Readonly<{ name: string; value: string; secret: boolean }>;
@@ -227,7 +229,9 @@ export function createCustomApiTransport(
   ): Promise<Response> {
     if (closed) throw new CustomApiError("closed");
     if (
-      !["models", "model/info", "chat/completions", "responses", "messages"].includes(operation)
+      !["models", "model/info", "props", "chat/completions", "responses", "messages"].includes(
+        operation,
+      )
     ) {
       throw new CustomApiError("address");
     }
@@ -289,7 +293,10 @@ export function createCustomApiTransport(
         else assertCustomApiAddresses(addresses, destination.mode);
         const address = addresses[0];
         if (!address) throw new CustomApiError("destination");
-        const url = new URL(`${destination.baseUrl}/${operation}`);
+        const url =
+          operation === "props"
+            ? new URL(`${destination.baseUrl.replace(/\/v1$/, "")}/props`)
+            : new URL(`${destination.baseUrl}/${operation}`);
         const send = url.protocol === "https:" ? httpsRequest : httpRequest;
         req = send(
           url,
@@ -446,9 +453,9 @@ export function createCustomApiTransport(
     session?: string,
   ): Promise<Response> {
     if (!token) return requestOnce(operation, body, signal, context, pictureBytes, session);
-    // Model info is optional: its refusal neither renews the token nor marks
+    // Model info and props are optional: their refusal neither renews the token nor marks
     // the token command broken, since the model list just took the same token.
-    if (operation === "model/info")
+    if (operation === "model/info" || operation === "props")
       return requestOnce(
         operation,
         body,

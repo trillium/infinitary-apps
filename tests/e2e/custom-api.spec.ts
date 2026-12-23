@@ -173,6 +173,45 @@ test("first setup reads a named loopback site's models, takes its /v1 address in
   }
 });
 
+// FORK-471, part local-server-presets (docs/keyboard.md, "A new feature"): a preset is pressed from
+// the keyboard and fills the form; the line it adds saves Free and at Simple only.
+test("a llama.cpp preset pressed from the keyboard fills the form, and its saved line is Free at Simple only", async () => {
+  model = await startMockProvider();
+  api = await startCustomApiFixture(model.port, undefined, {
+    object: "list",
+    data: [
+      { id: "qwen3-4b", owned_by: "llamacpp", context_length: 16384, max_output_tokens: 2048 },
+    ],
+  });
+  launched = await launchApp({
+    reuseMockProvider: model,
+    modelsJson: () => JSON.stringify({ providers: {} }),
+  });
+  const page = launched.page;
+  await chooseWhereFirstMateLives(page, "here");
+  await page.locator("[data-first-run-gate] [data-connect-custom-api]").click();
+  const f = customApiForm(page);
+  await pressKey(f.form.locator('[data-custom-preset="llama-cpp"]'), "Enter");
+  await expect(f.name).toHaveValue("llama.cpp server");
+  await expect(f.address).toHaveValue("http://localhost:9931/v1");
+  await expect(f.protocol).toHaveValue("openai-completions");
+  await expect(f.form.getByText(/8080/).first()).toBeVisible();
+  // The stand-in server sits on another port than the preset's, so the address is retyped;
+  // the lines this form adds still come from the preset.
+  await f.address.fill(api.baseUrl);
+  await f.http.check();
+  await f.fetch.click();
+  await f.listed("qwen3-4b").click();
+  await f.price("qwen3-4b").open.click();
+  await expect(f.price("qwen3-4b").free).toBeChecked();
+  expect(await saveCustomApi(page)).toBe("saved");
+  const slots = await page.evaluate(() => window.infinitary.models.slots());
+  expect(slots.models.find((row) => row.id === "qwen3-4b")).toMatchObject({
+    slots: ["low"],
+    simpleOnly: true,
+  });
+});
+
 // A provider that refuses one model's check with HTTP 400 and its own reason,
 // as a provider asking for an account setting does (INF-6842's reproduction).
 test("a provider's 400 refusal of a model's check is told beside Save with its reason, and the summary marks no field", async () => {

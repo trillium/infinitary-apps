@@ -53,7 +53,7 @@ Any other id is refused by name.
 ## The engine over the window
 
 `src/renderer/src/cursorless/` is Cursorless's own engine, `lib-engine`, `lib-common` and `lib-sentence-parser`, copied at the commit `README.md` there names.
-The window is a set of text editors (`src/renderer/src/hats/windowEditor.ts`) over the lines the hats scan reads (`docs/hats.md`, "What wears a hat"): the page's read-only text is one, and every text box is another over its whole value, so a message box with several lines, one line or nothing in it all work as VS Code's editors do.
+The window is a set of text editors (`src/renderer/src/hats/windowEditor.ts`) over the lines the hats scan reads (`docs/hats.md`, "What wears a hat"): the page's read-only prose is one, each named block of code is another of its own, and every text box another over its whole value, so a message box with several lines, one line or nothing in it all work as VS Code's editors do.
 `windowIde.ts` is the IDE the engine runs in; it gives the engine each change a message box takes, so the cursor and selections follow the text.
 A focused message box is the active editor.
 A focus the engine does not edit is not stood in for by another box.
@@ -82,11 +82,11 @@ Paste inserts what the clipboard held when the request began; the main process r
 The page never reads the clipboard itself, and drops what it was sent when the command ends.
 A snippet inserts its text through Cursorless's own snippet parser: each placeholder shows its default, a choice its first option, the selected-text variable the words of the range it wraps, and the cursor goes to the first placeholder.
 Flash and highlight draw over the words they name; a highlight is measured again with each scan and as the page scrolls, and a line of the page that changed draws nothing, and the other lines still do, so it never sits on other words and a ticking line elsewhere does not remove it.
-A selection may span lines of the page, so "take file" selects the page's whole text, from the earliest place one of its lines starts in the page's own order to the latest place one ends, even where the page draws a list last item first.
+A selection may span lines of the page, so "take file" selects the page's whole prose, leaving out the code blocks that are editors of their own, from the earliest place one of its lines starts in the page's own order to the latest place one ends, even where the page draws a list last item first.
 The window has one selection, so "append", "append pre", "append post", a take of two targets, and "change", "pour", "drink" and a snippet inserted at two targets, named in a custom command too, are refused in words before any text changes.
 An edit leaves the cursor where it was, moved by the text around it, in the box the command began in, and a put-back selection reaches only that box.
 Actions that mean nothing on a window (break point, indent, outdent, rename, extract, git and snippet making) are refused in words by name before the engine moves the selection, and the status line says so (`docs/hats.md`, "The status line"); "append" is refused by the one-selection rule above.
-Tree-sitter is not loaded, so language scopes such as "function" and "class" find nothing; the scopes that read text alone, such as line, token, word and sentence, work.
+Language scopes such as "function" and "class" work on a block of code that names one of the bundled languages (`docs/hats.md`, "Code scopes"); on any other words only the scopes that read text alone, such as line, token, word and sentence, work.
 A command that asks for the phrase's hats (`usePrePhraseSnapshot`) names the hats the overlay had drawn when the phrase began: the last placement drawn at or before the moment Talon touched its signal, kept for 30 seconds beside newer ones.
 Every command of the phrase names them again as the window's text reads now: a hat in a message box moves with what was typed in the box since the phrase's last command and with each write the last command made, one write at a time, so a word between the two places of a move or a swap keeps its hat.
 It is dropped when a change reached its word or joined onto it: the hat stays only where the engine's tokenizer still finds a word at that place (typing "max" after "beta" makes another word).

@@ -499,6 +499,8 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
           font: z.number().finite().positive().max(1_000),
           /** 0 for read-only text, 1 for a text box that can be written, 2 for one that cannot. */
           field: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+          /** The block of code the line is in and its language, for Cursorless's language scopes (docs/hats.md, "Code scopes"); absent for other words. */
+          code: z.tuple([z.number().int().nonnegative(), z.string().max(32)]).nullish(),
         }),
       )
       .max(FRAME_HATS_LINES_MAX),
@@ -935,6 +937,8 @@ export type HostMessage =
       open?: boolean;
       /** A `take` that runs on to character `endTo` of the read's line `endLine`; `endWord` is the characters before `endTo`, which the page checks as `word`. */
       endLine?: number;
+      /** A `take` of one block of code that runs on to line `lineEnd` of the read, ending at `endTo`; `word` then runs to the end of `line`, and `endWord` is the characters of `lineEnd` before `endTo`. */
+      lineEnd?: number;
       endTo?: number;
       endWord?: string;
     }

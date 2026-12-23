@@ -65,3 +65,13 @@ export function hatOn(word: string) {
 export function command(action: Record<string, unknown>) {
   return { version: 7, spokenForm: "", usePrePhraseSnapshot: false, action };
 }
+
+const later = () => new Promise<void>((done) => setTimeout(done, 5));
+
+/** Talon's phrase-start signal as the door hands it over: the moment the phrase began. */
+export async function phraseBegins(): Promise<{ clipboard: string; prePhrase: string }> {
+  await later();
+  const prePhrase = String(Date.now());
+  await later();
+  return { clipboard: "", prePhrase };
+}

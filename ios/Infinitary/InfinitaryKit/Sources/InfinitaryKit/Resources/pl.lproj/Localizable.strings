@@ -288,6 +288,13 @@
 "accountsCustomApiPause" = "Zapauzuj";
 "accountsCustomApiPausedHint" = "Pauza. Wznów, aby używać tych modeli.";
 "accountsCustomApiPrepareFailed" = "Twój pierwszy oficer nie zdołał przygotować tego połączenia. Spróbuj ponownie.";
+"accountsCustomApiPresetLines" = "Modele dodane z tego serwera zaczynają jako Bezpłatne i tylko do prostej pracy. Ceny są w polu Nazwa i cena; przełącznik Simple work only widnieje w wierszu zapisanego modelu.";
+"accountsCustomApiPresetLlamaCpp" = "Serwer llama.cpp";
+"accountsCustomApiPresetLlamaCppPort" = "Serwer llama.cpp domyślnie nasłuchuje na porcie 9931. Starsze wersje i przykłady Dockera używają portu 8080: zmień adres, jeśli twój tak robi.";
+"accountsCustomApiPresetMlx" = "Serwer MLX";
+"accountsCustomApiPresetOllama" = "Ollama";
+"accountsCustomApiPresetSizes" = "Ten serwer nie podaje rozmiaru okna. Wpisz rozmiary każdego wiersza albo użyj rozmiarów, które proponuje Zapis.";
+"accountsCustomApiPresetsLabel" = "Zacznij od serwera lokalnego";
 "accountsCustomApiPriceCacheRead" = "Odczyt z pamięci podręcznej";
 "accountsCustomApiPriceCacheWrite" = "Zapis do pamięci podręcznej";
 "accountsCustomApiPriceFree" = "Bezpłatnie";
@@ -1743,7 +1750,7 @@
 "cursorlessPanelCardNoMatch" = "Nothing on this page matches.";
 "cursorlessPanelCardNote1" = "Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.";
 "cursorlessPanelCardNote2" = "Snip make is refused here.";
-"cursorlessPanelCardNote3" = "Code scopes such as function and class find nothing, since this window holds no syntax trees.";
+"cursorlessPanelCardNote3" = "Code scopes such as function and class work only on a block of code or a crewmate's edit in a language the app parses, find nothing on other words and are not listed on this page.";
 "cursorlessPanelCardNote4" = "The window has one selection, so a command that would add another is refused.";
 "cursorlessPanelCardNote5" = "These are Cursorless's own words; a Talon file of your own may speak some of them differently.";
 "cursorlessPanelCardNotes" = "Notes";

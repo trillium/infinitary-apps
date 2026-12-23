@@ -288,6 +288,13 @@
 "accountsCustomApiPause" = "إيقاف مؤقت";
 "accountsCustomApiPausedHint" = "متوقف مؤقتًا. استأنف لاستخدام هذه النماذج.";
 "accountsCustomApiPrepareFailed" = "تعذّر على نائب القبطان تجهيز هذا الاتصال. حاول مرة أخرى.";
+"accountsCustomApiPresetLines" = "تبدأ النماذج التي تضيفها من هذا الخادم مجانية وعلى «أعمال بسيطة فقط». الأسعار تحت الاسم والسعر؛ و«أعمال بسيطة فقط» في سطر النموذج المحفوظ.";
+"accountsCustomApiPresetLlamaCpp" = "llama.cpp server";
+"accountsCustomApiPresetLlamaCppPort" = "يستمع خادم llama.cpp إلى المنفذ 9931 افتراضيًا. تستخدم الإصدارات الأقدم وأمثلة Docker المنفذ 8080: غيّر العنوان إن كان هذا حالك.";
+"accountsCustomApiPresetMlx" = "MLX server";
+"accountsCustomApiPresetOllama" = "Ollama";
+"accountsCustomApiPresetSizes" = "لا يذكر هذا الخادم حجم النافذة. اكتب الأحجام لكل سطر، أو استخدم الأحجام التي يقترحها الحفظ.";
+"accountsCustomApiPresetsLabel" = "ابدأ من خادم محلي";
 "accountsCustomApiPriceCacheRead" = "قراءة الذاكرة المؤقتة";
 "accountsCustomApiPriceCacheWrite" = "كتابة الذاكرة المؤقتة";
 "accountsCustomApiPriceFree" = "مجاني";
@@ -1743,7 +1750,7 @@
 "cursorlessPanelCardNoMatch" = "Nothing on this page matches.";
 "cursorlessPanelCardNote1" = "Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.";
 "cursorlessPanelCardNote2" = "Snip make is refused here.";
-"cursorlessPanelCardNote3" = "Code scopes such as function and class find nothing, since this window holds no syntax trees.";
+"cursorlessPanelCardNote3" = "Code scopes such as function and class work only on a block of code or a crewmate's edit in a language the app parses, find nothing on other words and are not listed on this page.";
 "cursorlessPanelCardNote4" = "The window has one selection, so a command that would add another is refused.";
 "cursorlessPanelCardNote5" = "These are Cursorless's own words; a Talon file of your own may speak some of them differently.";
 "cursorlessPanelCardNotes" = "Notes";

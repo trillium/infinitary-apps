@@ -300,6 +300,13 @@
     <string name="accountsCustomApiPause">일시 정지</string>
     <string name="accountsCustomApiPausedHint">일시 정지됨. 이 모델들을 쓰려면 다시 시작하세요.</string>
     <string name="accountsCustomApiPrepareFailed">일등항해사가 이 연결을 준비하지 못했어요. 다시 시도하세요.</string>
+    <string name="accountsCustomApiPresetLines">이 서버에서 추가한 모델은 무료와 간단한 작업만으로 시작합니다. 가격은 이름과 가격에서, 간단한 작업만은 저장된 모델의 줄에서 바꿀 수 있습니다.</string>
+    <string name="accountsCustomApiPresetLlamaCpp">llama.cpp server</string>
+    <string name="accountsCustomApiPresetLlamaCppPort">llama.cpp 서버의 기본 포트는 9931입니다. 이전 빌드와 Docker 예제는 8080을 사용하므로, 해당하면 주소를 바꾸세요.</string>
+    <string name="accountsCustomApiPresetMlx">MLX server</string>
+    <string name="accountsCustomApiPresetOllama">Ollama</string>
+    <string name="accountsCustomApiPresetSizes">이 서버는 창 크기를 알려주지 않습니다. 각 줄의 크기를 입력하거나 저장이 제안하는 크기를 사용하세요.</string>
+    <string name="accountsCustomApiPresetsLabel">로컬 서버로 시작</string>
     <string name="accountsCustomApiPriceCacheRead">캐시 읽기</string>
     <string name="accountsCustomApiPriceCacheWrite">캐시 쓰기</string>
     <string name="accountsCustomApiPriceFree">무료</string>
@@ -1989,7 +1996,7 @@
     <string name="cursorlessPanelCardNoMatch">Nothing on this page matches.</string>
     <string name="cursorlessPanelCardNote1">Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.</string>
     <string name="cursorlessPanelCardNote2">Snip make is refused here.</string>
-    <string name="cursorlessPanelCardNote3">Code scopes such as function and class find nothing, since this window holds no syntax trees.</string>
+    <string name="cursorlessPanelCardNote3">Code scopes such as function and class work only on a block of code or a crewmate\'s edit in a language the app parses, find nothing on other words and are not listed on this page.</string>
     <string name="cursorlessPanelCardNote4">The window has one selection, so a command that would add another is refused.</string>
     <string name="cursorlessPanelCardNote5">These are Cursorless\'s own words; a Talon file of your own may speak some of them differently.</string>
     <string name="cursorlessPanelCardNotes">Notes</string>

@@ -288,6 +288,13 @@
 "accountsCustomApiPause" = "一時停止";
 "accountsCustomApiPausedHint" = "一時停止中です。これらのモデルを使うには再開してください。";
 "accountsCustomApiPrepareFailed" = "一等航海士がこの接続を準備できませんでした。もう一度お試しください。";
+"accountsCustomApiPresetLines" = "このサーバーから追加したモデルは、無料かつ「簡単な作業のみ」で始まります。価格は「名前と価格」で、「簡単な作業のみ」は保存したモデルの行で変更できます。";
+"accountsCustomApiPresetLlamaCpp" = "llama.cpp server";
+"accountsCustomApiPresetLlamaCppPort" = "llama.cpp サーバーの既定ポートは 9931 です。古いビルドや Docker の例では 8080 を使います。該当する場合はアドレスを変更してください。";
+"accountsCustomApiPresetMlx" = "MLX server";
+"accountsCustomApiPresetOllama" = "Ollama";
+"accountsCustomApiPresetSizes" = "このサーバーはウィンドウサイズを示しません。各行のサイズを入力するか、保存時に提示されるサイズを使ってください。";
+"accountsCustomApiPresetsLabel" = "ローカルサーバーから始める";
 "accountsCustomApiPriceCacheRead" = "キャッシュ読み取り";
 "accountsCustomApiPriceCacheWrite" = "キャッシュ書き込み";
 "accountsCustomApiPriceFree" = "無料";
@@ -1743,7 +1750,7 @@
 "cursorlessPanelCardNoMatch" = "Nothing on this page matches.";
 "cursorlessPanelCardNote1" = "Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.";
 "cursorlessPanelCardNote2" = "Snip make is refused here.";
-"cursorlessPanelCardNote3" = "Code scopes such as function and class find nothing, since this window holds no syntax trees.";
+"cursorlessPanelCardNote3" = "Code scopes such as function and class work only on a block of code or a crewmate's edit in a language the app parses, find nothing on other words and are not listed on this page.";
 "cursorlessPanelCardNote4" = "The window has one selection, so a command that would add another is refused.";
 "cursorlessPanelCardNote5" = "These are Cursorless's own words; a Talon file of your own may speak some of them differently.";
 "cursorlessPanelCardNotes" = "Notes";

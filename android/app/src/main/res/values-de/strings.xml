@@ -303,6 +303,13 @@
     <string name="accountsCustomApiPause">Pausieren</string>
     <string name="accountsCustomApiPausedHint">Pausiert. Setz fort, um diese Modelle zu verwenden.</string>
     <string name="accountsCustomApiPrepareFailed">Dein erster Offizier konnte diese Verbindung nicht vorbereiten. Versuch es noch einmal.</string>
+    <string name="accountsCustomApiPresetLines">Modelle, die du von diesem Server hinzufügst, starten als Kostenlos und nur für einfache Arbeit. Die Preise findest du unter Name und Preis; Nur einfache Arbeit steht in der Zeile des gespeicherten Modells.</string>
+    <string name="accountsCustomApiPresetLlamaCpp">llama.cpp server</string>
+    <string name="accountsCustomApiPresetLlamaCppPort">Der llama.cpp-Server lauscht standardmäßig auf Port 9931. Ältere Builds und Docker-Beispiele nutzen Port 8080: Ändere die Adresse, falls deiner das tut.</string>
+    <string name="accountsCustomApiPresetMlx">MLX server</string>
+    <string name="accountsCustomApiPresetOllama">Ollama</string>
+    <string name="accountsCustomApiPresetSizes">Dieser Server nennt keine Fenstergröße. Gib die Größen je Zeile ein oder nutze die Größen, die Speichern anbietet.</string>
+    <string name="accountsCustomApiPresetsLabel">Mit einem lokalen Server beginnen</string>
     <string name="accountsCustomApiPriceCacheRead">Cache-Lesen</string>
     <string name="accountsCustomApiPriceCacheWrite">Cache-Schreiben</string>
     <string name="accountsCustomApiPriceFree">Kostenlos</string>
@@ -2070,7 +2077,7 @@
     <string name="cursorlessPanelCardNoMatch">Nothing on this page matches.</string>
     <string name="cursorlessPanelCardNote1">Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.</string>
     <string name="cursorlessPanelCardNote2">Snip make is refused here.</string>
-    <string name="cursorlessPanelCardNote3">Code scopes such as function and class find nothing, since this window holds no syntax trees.</string>
+    <string name="cursorlessPanelCardNote3">Code scopes such as function and class work only on a block of code or a crewmate\'s edit in a language the app parses, find nothing on other words and are not listed on this page.</string>
     <string name="cursorlessPanelCardNote4">The window has one selection, so a command that would add another is refused.</string>
     <string name="cursorlessPanelCardNote5">These are Cursorless\'s own words; a Talon file of your own may speak some of them differently.</string>
     <string name="cursorlessPanelCardNotes">Notes</string>

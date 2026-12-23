@@ -34,6 +34,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "2e1518e1d11daa32"
+  "#start-from-a-local-server":
+    "8122edc24152a554"
   "#keeping-a-model-to-simple-work":
     "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
@@ -347,6 +349,15 @@ Cada modelo que agregas desde la lista toma los tamaños de contexto y de salida
 Cuando el servidor no indica ningún tamaño, un modelo cuyo perfil de razonamiento los indica en el catálogo ofrece **Usar estos tamaños**, que rellena ambos para que los cambies; los límites de tu servidor pueden ser menores que los del catálogo.
 **Guardar** comprueba cada modelo antes de que tu tripulación pueda usarlo.
 Luego eliges en el tablero **Modelos** si tu tripulación usa estos modelos.
+
+### Empezar con un servidor local {#start-from-a-local-server}
+
+Si el servidor se ejecuta en tu propio ordenador, pulsa **Ollama**, **llama.cpp server** o **MLX server** sobre la dirección en lugar de escribirla.
+El botón rellena el nombre, la dirección habitual del servidor, el formato Chat Completions y ninguna clave, y luego lista los modelos del servidor como lo hace **Obtener del servidor**.
+Ollama usa `http://localhost:11434/v1`, llama.cpp usa `http://localhost:9931/v1` y MLX usa `http://localhost:8080/v1`; las compilaciones antiguas de llama.cpp y los ejemplos de Docker usan el puerto 8080, así que cambia la dirección si es tu caso.
+El HTTP sin cifrar sigue necesitando tu aprobación antes de enviar nada.
+Cada modelo que añades después empieza como **Gratis** y **Solo trabajo simple**: cambia los precios en **Nombre y precio** y **Solo trabajo simple** en la línea del modelo guardado. **Guardar** coloca esos modelos en **Simple** en el tablero **Modelos**.
+llama.cpp indica su ventana de contexto, que rellena el tamaño del modelo; Ollama y MLX no indican ninguna, así que escribe los tamaños o usa los que ofrece **Guardar**.
 
 ### Limitar un modelo al trabajo simple {#keeping-a-model-to-simple-work}
 

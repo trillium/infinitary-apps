@@ -296,6 +296,13 @@ public enum PhoneMessages {
     public static func `accountsCustomApiPause`() -> String { PhoneWords.format("accountsCustomApiPause", []) }
     public static func `accountsCustomApiPausedHint`() -> String { PhoneWords.format("accountsCustomApiPausedHint", []) }
     public static func `accountsCustomApiPrepareFailed`() -> String { PhoneWords.format("accountsCustomApiPrepareFailed", []) }
+    public static func `accountsCustomApiPresetLines`() -> String { PhoneWords.format("accountsCustomApiPresetLines", []) }
+    public static func `accountsCustomApiPresetLlamaCpp`() -> String { PhoneWords.format("accountsCustomApiPresetLlamaCpp", []) }
+    public static func `accountsCustomApiPresetLlamaCppPort`() -> String { PhoneWords.format("accountsCustomApiPresetLlamaCppPort", []) }
+    public static func `accountsCustomApiPresetMlx`() -> String { PhoneWords.format("accountsCustomApiPresetMlx", []) }
+    public static func `accountsCustomApiPresetOllama`() -> String { PhoneWords.format("accountsCustomApiPresetOllama", []) }
+    public static func `accountsCustomApiPresetSizes`() -> String { PhoneWords.format("accountsCustomApiPresetSizes", []) }
+    public static func `accountsCustomApiPresetsLabel`() -> String { PhoneWords.format("accountsCustomApiPresetsLabel", []) }
     public static func `accountsCustomApiPriceCacheRead`() -> String { PhoneWords.format("accountsCustomApiPriceCacheRead", []) }
     public static func `accountsCustomApiPriceCacheWrite`() -> String { PhoneWords.format("accountsCustomApiPriceCacheWrite", []) }
     public static func `accountsCustomApiPriceFree`() -> String { PhoneWords.format("accountsCustomApiPriceFree", []) }
@@ -9508,6 +9515,13 @@ extension PhoneWords {
         "accountsCustomApiPause": [],
         "accountsCustomApiPausedHint": [],
         "accountsCustomApiPrepareFailed": [],
+        "accountsCustomApiPresetLines": [],
+        "accountsCustomApiPresetLlamaCpp": [],
+        "accountsCustomApiPresetLlamaCppPort": [],
+        "accountsCustomApiPresetMlx": [],
+        "accountsCustomApiPresetOllama": [],
+        "accountsCustomApiPresetSizes": [],
+        "accountsCustomApiPresetsLabel": [],
         "accountsCustomApiPriceCacheRead": [],
         "accountsCustomApiPriceCacheWrite": [],
         "accountsCustomApiPriceFree": [],

@@ -1,0 +1,188 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { loadYamlFile, workflowValue } from "./helpers/releaseWorkflows";
+
+// The fork's intake kind (.capabilities/intake-checks-on-the-fork-runner.md):
+// LINUX_QUEUES may send four small checks that install nothing to the fork's
+// own Linux runner for this project's own pull requests and the two hand
+// starts, while an outside pull request and every comment keep hosted Ubuntu
+// (docs/public-ci.md, "Outside contributors").
+const intake = [
+  "contributor-agreement.yml:check",
+  "check-file-flag.yml:flag",
+  "careful-review-check.yml:check",
+  "fork-ledger.yml:entry",
+];
+const handStarted = ["check-file-flag.yml:flag", "careful-review-check.yml:check"];
+
+const repository = "infinitary-labs/infinitary-apps";
+const pull = (head: string) => ({
+  repository,
+  event_name: "pull_request_target",
+  event: { pull_request: { number: 304, head: { repo: { full_name: head } } } },
+});
+const events = {
+  own: pull(repository),
+  outside: pull("contributor/infinitary-apps"),
+  comment: {
+    repository,
+    event_name: "issue_comment",
+    event: {
+      issue: {
+        number: 304,
+        pull_request: { url: `https://api.github.com/repos/${repository}/pulls/304` },
+      },
+      comment: {
+        body: "I agree that my submission is governed by the Contributor License Agreement",
+      },
+    },
+  },
+  hand: { repository, event_name: "workflow_dispatch", event: { inputs: { pull: "304" } } },
+  push: { repository, event_name: "push", ref: "refs/heads/main", event: {} },
+};
+
+const workflows = new URL("../.github/workflows/", import.meta.url);
+const files = readdirSync(workflows).filter((name) => name.endsWith(".yml"));
+
+// Every kind a workflow reads from LINUX_QUEUES, from the files themselves.
+const kinds = new Set(
+  files.flatMap((file) =>
+    [
+      ...readFileSync(new URL(file, workflows), "utf8").matchAll(
+        /fromJSON\(vars\.LINUX_QUEUES \|\| '\{\}'\)\.([a-z_]+)/g,
+      ),
+    ].flatMap((match) => (match[1] ? [match[1]] : [])),
+  ),
+);
+const otherKinds = [...kinds].filter((kind) => kind !== "intake");
+const queues = (names: string[]) =>
+  JSON.stringify(Object.fromEntries(names.map((kind) => [kind, `q-${kind}`])));
+
+type Step = { uses?: string; with?: Record<string, unknown> };
+type Job = {
+  "runs-on"?: string;
+  strategy?: { matrix?: Record<string, unknown> };
+  steps?: Step[];
+};
+const evaluate = (value: string, contexts: Record<string, unknown>) =>
+  value.includes("${{") ? workflowValue(value, contexts) : value;
+
+// Each job with a runner, once per matrix entry, as GitHub would place it.
+const jobs = files.flatMap((file) => {
+  const { jobs } = loadYamlFile(`.github/workflows/${file}`) as { jobs: Record<string, Job> };
+  return Object.entries(jobs).flatMap(([id, job]) => {
+    const runsOn = job["runs-on"];
+    if (!runsOn) return [];
+    const matrix = job.strategy?.matrix ?? {};
+    const include = Array.isArray(matrix.include) ? (matrix.include as object[]) : [];
+    const lanes =
+      typeof matrix.lane === "string" ? evaluate(matrix.lane, { inputs: {}, vars: {} }) : [];
+    const entries: object[] = include.length
+      ? include
+      : Array.isArray(lanes) && lanes.length
+        ? lanes.map((lane) => ({ lane }))
+        : [{}];
+    return entries.map((entry) => ({
+      name: `${file}:${id}`,
+      entry,
+      steps: job.steps ?? [],
+      at: (github: Record<string, unknown>, vars: Record<string, string>) =>
+        evaluate(runsOn, {
+          vars: { MAC_QUEUES: '{"phone":"mini-mac-phone"}', ...vars },
+          github,
+          matrix: entry,
+          inputs: {},
+          needs: {},
+        }),
+    }));
+  });
+});
+
+// The fork's own value of LINUX_QUEUES, as its ledger entry records it.
+const forkQueues = readFileSync(
+  new URL("../.capabilities/intake-checks-on-the-fork-runner.md", import.meta.url),
+  "utf8",
+).match(/`LINUX_QUEUES` reads `(\{[^`]*\})`/)?.[1];
+
+describe("the fork's intake kind", () => {
+  it("finds the four checks, and intake among the kinds the workflows read", () => {
+    expect(kinds.has("intake")).toBe(true);
+    expect(otherKinds.length).toBeGreaterThan(0);
+    expect(
+      [...new Set(jobs.map((job) => job.name))].filter((name) => intake.includes(name)).toSorted(),
+    ).toEqual(intake.toSorted());
+  });
+
+  it("sends the four checks to its queue for this project's own pull requests and the hand starts alone", () => {
+    const queue = { LINUX_QUEUES: queues(["intake"]) };
+    for (const job of jobs.filter((each) => intake.includes(each.name))) {
+      expect(job.at(events.own, queue), job.name).toBe("q-intake");
+      expect(job.at(events.outside, queue), job.name).toBe("ubuntu-24.04");
+      expect(job.at(events.comment, queue), job.name).toBe("ubuntu-24.04");
+      expect(job.at(events.hand, queue), job.name).toBe(
+        handStarted.includes(job.name) ? "q-intake" : "ubuntu-24.04",
+      );
+      // Every other variable leaves them on hosted Ubuntu, and LINUX_RUNNER
+      // never moves them.
+      const elsewhere: Record<string, string>[] = [
+        {},
+        { LINUX_QUEUES: "{}" },
+        { LINUX_RUNNER: "shell-pc-linux" },
+        { LINUX_QUEUES: queues(otherKinds), LINUX_RUNNER: "shell-pc-linux" },
+        ...otherKinds.map((kind) => ({ LINUX_QUEUES: queues([kind]) })),
+      ];
+      for (const vars of elsewhere)
+        for (const [event, github] of Object.entries(events))
+          expect(job.at(github, vars), `${job.name} ${event} ${JSON.stringify(vars)}`).toBe(
+            "ubuntu-24.04",
+          );
+      // An outside pull request stays hosted even when the variables name every kind.
+      expect(
+        job.at(events.outside, {
+          LINUX_QUEUES: queues([...kinds]),
+          LINUX_RUNNER: "shell-pc-linux",
+        }),
+        job.name,
+      ).toBe("ubuntu-24.04");
+    }
+  });
+
+  it("moves no other job when LINUX_QUEUES names intake", () => {
+    const pairs: [Record<string, string>, Record<string, string>][] = [
+      [{}, { LINUX_QUEUES: queues(["intake"]) }],
+      [
+        { LINUX_RUNNER: "shell-pc-linux" },
+        { LINUX_RUNNER: "shell-pc-linux", LINUX_QUEUES: queues(["intake"]) },
+      ],
+      [{ LINUX_QUEUES: queues(otherKinds) }, { LINUX_QUEUES: queues([...kinds]) }],
+    ];
+    for (const job of jobs.filter((each) => !intake.includes(each.name)))
+      for (const [event, github] of Object.entries(events))
+        for (const [without, withIntake] of pairs)
+          expect(
+            job.at(github, withIntake),
+            `${job.name} ${JSON.stringify(job.entry)} ${event} ${JSON.stringify(withIntake)}`,
+          ).toEqual(job.at(github, without));
+  });
+
+  // The fork's runner reuses one working copy, and a full checkout there after
+  // a non-cone sparse one keeps that job's patterns and lacks most of the tree.
+  it("checks out only named paths, without cone mode, in every job the fork's runner can take", () => {
+    expect(forkQueues).toBeDefined();
+    const vars = { LINUX_QUEUES: forkQueues ?? "{}" };
+    const labels = new Set(Object.values(JSON.parse(vars.LINUX_QUEUES) as Record<string, string>));
+    const taken = jobs.filter((job) =>
+      Object.values(events).some((github) => labels.has(String(job.at(github, vars)))),
+    );
+    expect(taken.map((job) => job.name)).toEqual(expect.arrayContaining(intake));
+    for (const job of taken)
+      for (const step of job.steps.filter((each) => each.uses?.startsWith("actions/checkout@")))
+        expect(
+          {
+            paths: typeof step.with?.["sparse-checkout"] === "string",
+            cone: step.with?.["sparse-checkout-cone-mode"],
+          },
+          job.name,
+        ).toEqual({ paths: true, cone: false });
+  });
+});

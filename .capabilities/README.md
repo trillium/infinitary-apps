@@ -49,6 +49,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Ask on each change as a fork project's Target project](ask-on-each-change-target.md) | kept | none |
 | [A task browser's loopback connections held in a relay process](browser-loopback-relay.md) | kept | none |
 | [Crewmates stop a server by ending only the program listening on its port](crew-port-stop-listener-only.md) | kept | none |
+| [Ollama, llama.cpp and MLX presets in the Custom API form](local-server-presets.md) | kept | none |
 | [First mate tool fixes: card-less answer and flat review_of](first-mate-tool-refusals.md) | kept | none |
 | [Fork CI and test gate fixes](fork-ci-and-test-gates.md) | kept | none |
 | [The phone app built as the fork's own alpha beside the App Store app](phone-alpha-variant.md) | kept | none |
@@ -103,6 +104,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A busy connection keeps up, and a cut send says it may have arrived](busy-link-keeps-up.md) | partly superseded | `fd5fcf102` `7485b56d6` |
 | [The size check leaves upstream's files alone and holds the fork's own](size-check-leaves-upstream-files.md) | kept | none |
 | [A task branch with a pull request runs the branch check once](ci-pull-request-only.md) | kept | none |
+| [The fork's own pull request checks may run on its own Linux runner](intake-checks-on-the-fork-runner.md) | kept | none |
 | [A test that a kept merge approval held back by a working crewmate merges after the next merge](kept-approval-after-busy-turn.md) | kept | none |
 | [A running job and a long heavy-run wait wake a model only when it has something to do](quiet-job-and-line-waits.md) | kept | none |
 | [Infinitary Listen, a second app that speaks cards](infinitary-listen.md) | kept | none |

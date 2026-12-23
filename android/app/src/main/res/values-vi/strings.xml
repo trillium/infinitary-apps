@@ -300,6 +300,13 @@
     <string name="accountsCustomApiPause">Tạm dừng</string>
     <string name="accountsCustomApiPausedHint">Đang tạm dừng. Chọn Tiếp tục để dùng các mô hình này.</string>
     <string name="accountsCustomApiPrepareFailed">Thuyền phó của bạn không thể chuẩn bị kết nối này. Hãy thử lại.</string>
+    <string name="accountsCustomApiPresetLines">Các mô hình bạn thêm từ máy chủ này bắt đầu ở trạng thái Miễn phí và Chỉ việc đơn giản. Giá nằm ở Tên và giá; Chỉ việc đơn giản nằm trên dòng của mô hình đã lưu.</string>
+    <string name="accountsCustomApiPresetLlamaCpp">llama.cpp server</string>
+    <string name="accountsCustomApiPresetLlamaCppPort">Máy chủ llama.cpp mặc định lắng nghe cổng 9931. Các bản dựng cũ và ví dụ Docker dùng cổng 8080: hãy đổi địa chỉ nếu máy bạn dùng cổng đó.</string>
+    <string name="accountsCustomApiPresetMlx">MLX server</string>
+    <string name="accountsCustomApiPresetOllama">Ollama</string>
+    <string name="accountsCustomApiPresetSizes">Máy chủ này không nêu kích thước cửa sổ. Hãy nhập kích thước cho từng dòng, hoặc dùng kích thước mà Lưu đề xuất.</string>
+    <string name="accountsCustomApiPresetsLabel">Bắt đầu từ máy chủ cục bộ</string>
     <string name="accountsCustomApiPriceCacheRead">Đọc bộ nhớ đệm</string>
     <string name="accountsCustomApiPriceCacheWrite">Ghi bộ nhớ đệm</string>
     <string name="accountsCustomApiPriceFree">Miễn phí</string>
@@ -1989,7 +1996,7 @@
     <string name="cursorlessPanelCardNoMatch">Nothing on this page matches.</string>
     <string name="cursorlessPanelCardNote1">Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.</string>
     <string name="cursorlessPanelCardNote2">Snip make is refused here.</string>
-    <string name="cursorlessPanelCardNote3">Code scopes such as function and class find nothing, since this window holds no syntax trees.</string>
+    <string name="cursorlessPanelCardNote3">Code scopes such as function and class work only on a block of code or a crewmate\'s edit in a language the app parses, find nothing on other words and are not listed on this page.</string>
     <string name="cursorlessPanelCardNote4">The window has one selection, so a command that would add another is refused.</string>
     <string name="cursorlessPanelCardNote5">These are Cursorless\'s own words; a Talon file of your own may speak some of them differently.</string>
     <string name="cursorlessPanelCardNotes">Notes</string>

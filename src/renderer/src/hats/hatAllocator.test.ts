@@ -1,7 +1,7 @@
 import { DEFAULT_HATS } from "@shared/hats";
 import { describe, expect, it } from "vitest";
 import type { TokenHat } from "../cursorless/lib-common/index";
-import { allocateOver, forgetHats } from "./hatAllocator";
+import { allocateOver, editorsOver, forgetHats } from "./hatAllocator";
 import type { HatLine } from "./hatTargets";
 
 /** Read-only lines as the scan makes them; `owner` stands for the box the line's slots belong to. */
@@ -182,5 +182,35 @@ describe("hats written down from Cursorless's documented rules", () => {
       hats.map((hat) => [hat.token.range.start.line, `${hat.hatStyle} ${hat.grapheme}`]),
     );
     expect(byLine).toEqual({ 0: "default a", 1: "default b" });
+  });
+
+  /** Intent (FORK-61 review, FORK-25 part code-scopes): a block of code ranks by distance down the window beside its prose, down the window's text. */
+  it("gives a block of code near the cursor a hat before far prose, when the window has more words than hats", () => {
+    forgetHats();
+    const block = {};
+    const lines = linesOf(Array.from({ length: 8 }, () => "a"));
+    const last = lines[7];
+    if (last) last.code = { block, language: "typescript" };
+    // Six hats take a letter; the cursor sits on the last prose line, the code line is one line away, and the two farthest prose lines stay bare.
+    const hats = allocateOver(lines, DEFAULT_HATS, { x: 0, y: 120 });
+    const hatted = hats
+      .map((hat) =>
+        hat.token.editor.id.startsWith("code") ? "code" : `page ${hat.token.range.start.line}`,
+      )
+      .sort();
+    expect(hatted).toEqual(["code", "page 2", "page 3", "page 4", "page 5", "page 6"]);
+  });
+
+  /** Intent (FORK-61 review): the cursor stays on the window's own text, so a card's code that the focus is nearest to is never where a command with no hat runs. */
+  it("keeps the cursor on the window's own text when a card's code is the nearest line", () => {
+    forgetHats();
+    const lines = linesOf(["prose words", "const a = 1;"]);
+    const card = lines[1];
+    if (card) {
+      card.code = { block: {}, language: "typescript" };
+      card.inFrame = { frame: 1 } as unknown as HatLine["inFrame"];
+    }
+    const editors = editorsOver(lines, { x: 0, y: 20 });
+    expect(editors.nearest).toBe(editors.page);
   });
 });

@@ -33,7 +33,7 @@ import {
   endCommand,
 } from "../hats/windowEditor";
 import { isWebViewPage } from "../webView/webViewPage";
-import { cursorlessEngine, nameHats, setPrePhraseVersion } from "./engineHost";
+import { cursorlessEngine, loadCodeLanguages, nameHats, setPrePhraseVersion } from "./engineHost";
 
 // i18n-exempt: Talon's own word for a command that ran
 const DONE = "Done";
@@ -224,6 +224,7 @@ async function answerRequest(
         }
         await placeNow(asksForPhraseStart(args), context.prePhrase);
         const engine = await cursorlessEngine();
+        await loadCodeLanguages(engine);
         const value = await engine.commandApi.runCommandSafe(...args);
         return {
           ran: true,

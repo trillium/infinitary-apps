@@ -290,6 +290,13 @@ accountsCustomApiOversized	model
 accountsCustomApiPause		
 accountsCustomApiPausedHint		
 accountsCustomApiPrepareFailed		
+accountsCustomApiPresetLines		
+accountsCustomApiPresetLlamaCpp		
+accountsCustomApiPresetLlamaCppPort		
+accountsCustomApiPresetMlx		
+accountsCustomApiPresetOllama		
+accountsCustomApiPresetSizes		
+accountsCustomApiPresetsLabel		
 accountsCustomApiPriceCacheRead		
 accountsCustomApiPriceCacheWrite		
 accountsCustomApiPriceFree		

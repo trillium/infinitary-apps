@@ -16459,6 +16459,237 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your first mate could not prepare this connection. Try again.`;
   }
+  function accountsCustomApiPresetLines() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبدأ النماذج التي تضيفها من هذا الخادم مجانية وعلى «أعمال بسيطة فقط». الأسعار تحت الاسم والسعر؛ و«أعمال بسيطة فقط» في سطر النموذج المحفوظ.`;
+      case "de":
+        return `Modelle, die du von diesem Server hinzufügst, starten als Kostenlos und nur für einfache Arbeit. Die Preise findest du unter Name und Preis; Nur einfache Arbeit steht in der Zeile des gespeicherten Modells.`;
+      case "es":
+        return `Los modelos que añadas desde este servidor empiezan como Gratis y Solo trabajo simple. Los precios están en Nombre y precio; Solo trabajo simple está en la línea del modelo guardado.`;
+      case "fr":
+        return `Les modèles ajoutés depuis ce serveur démarrent en Gratuit et Travail simple uniquement. Les prix se trouvent sous Nom et prix ; Travail simple uniquement se règle sur la ligne du modèle enregistré.`;
+      case "ja":
+        return `このサーバーから追加したモデルは、無料かつ「簡単な作業のみ」で始まります。価格は「名前と価格」で、「簡単な作業のみ」は保存したモデルの行で変更できます。`;
+      case "ko":
+        return `이 서버에서 추가한 모델은 무료와 간단한 작업만으로 시작합니다. 가격은 이름과 가격에서, 간단한 작업만은 저장된 모델의 줄에서 바꿀 수 있습니다.`;
+      case "pl":
+        return `Modele dodane z tego serwera zaczynają jako Bezpłatne i tylko do prostej pracy. Ceny są w polu Nazwa i cena; przełącznik Simple work only widnieje w wierszu zapisanego modelu.`;
+      case "pt-BR":
+        return `Os modelos que você adiciona deste servidor começam como Grátis e Somente trabalho simples. Os preços ficam em Nome e preço; Somente trabalho simples fica na linha do modelo salvo.`;
+      case "ru":
+        return `Модели, добавленные с этого сервера, начинаются как «Бесплатно» и «Только простая работа». Цены — в разделе «Название и цена», а «Только простая работа» — на строке сохранённой модели.`;
+      case "vi":
+        return `Các mô hình bạn thêm từ máy chủ này bắt đầu ở trạng thái Miễn phí và Chỉ việc đơn giản. Giá nằm ở Tên và giá; Chỉ việc đơn giản nằm trên dòng của mô hình đã lưu.`;
+      case "zh-Hans":
+        return `从此服务器添加的模型默认为免费且仅限简单工作。价格在“名称和价格”中；“仅限简单工作”在已保存模型的那一行。`;
+      case "zh-Hant":
+        return `從此伺服器新增的模型預設為免費且僅限簡單工作。價格在「名稱和價格」中；「僅限簡單工作」在已儲存模型的那一行。`;
+      case "en-XA":
+        return `[Ṁöðéļš ýöû áðð ƒŕöɱ ţĥîš šéŕṽéŕ šţáŕţ Ƒŕéé áñð Šîɱþļé ŵöŕķ öñļý. Þŕîçéš áŕé ûñðéŕ Ñáɱé áñð þŕîçé; Šîɱþļé ŵöŕķ öñļý îš öñ ţĥé šáṽéð ɱöðéļ’š ļîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Models you add from this server start Free and Simple work only. Prices are under Name and price; Simple work only is on the saved model’s line.‬`;
+    }
+    return `Models you add from this server start Free and Simple work only. Prices are under Name and price; Simple work only is on the saved model’s line.`;
+  }
+  function accountsCustomApiPresetLlamaCpp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `llama.cpp server`;
+      case "de":
+        return `llama.cpp server`;
+      case "es":
+        return `llama.cpp server`;
+      case "fr":
+        return `llama.cpp server`;
+      case "ja":
+        return `llama.cpp server`;
+      case "ko":
+        return `llama.cpp server`;
+      case "pl":
+        return `Serwer llama.cpp`;
+      case "pt-BR":
+        return `llama.cpp server`;
+      case "ru":
+        return `llama.cpp server`;
+      case "vi":
+        return `llama.cpp server`;
+      case "zh-Hans":
+        return `llama.cpp server`;
+      case "zh-Hant":
+        return `llama.cpp server`;
+      case "en-XA":
+        return `[ļļáɱá.çþþ šéŕṽéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮llama.cpp server‬`;
+    }
+    return `llama.cpp server`;
+  }
+  function accountsCustomApiPresetLlamaCppPort() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستمع خادم llama.cpp إلى المنفذ 9931 افتراضيًا. تستخدم الإصدارات الأقدم وأمثلة Docker المنفذ 8080: غيّر العنوان إن كان هذا حالك.`;
+      case "de":
+        return `Der llama.cpp-Server lauscht standardmäßig auf Port 9931. Ältere Builds und Docker-Beispiele nutzen Port 8080: Ändere die Adresse, falls deiner das tut.`;
+      case "es":
+        return `El servidor de llama.cpp escucha por defecto en el puerto 9931. Las compilaciones antiguas y los ejemplos de Docker usan el puerto 8080: cambia la dirección si es tu caso.`;
+      case "fr":
+        return `Le serveur llama.cpp écoute par défaut sur le port 9931. Les anciennes versions et les exemples Docker utilisent le port 8080 : modifiez l’adresse si c’est le vôtre.`;
+      case "ja":
+        return `llama.cpp サーバーの既定ポートは 9931 です。古いビルドや Docker の例では 8080 を使います。該当する場合はアドレスを変更してください。`;
+      case "ko":
+        return `llama.cpp 서버의 기본 포트는 9931입니다. 이전 빌드와 Docker 예제는 8080을 사용하므로, 해당하면 주소를 바꾸세요.`;
+      case "pl":
+        return `Serwer llama.cpp domyślnie nasłuchuje na porcie 9931. Starsze wersje i przykłady Dockera używają portu 8080: zmień adres, jeśli twój tak robi.`;
+      case "pt-BR":
+        return `O servidor llama.cpp escuta na porta 9931 por padrão. Builds antigos e exemplos de Docker usam a porta 8080: mude o endereço se for o seu caso.`;
+      case "ru":
+        return `Сервер llama.cpp по умолчанию слушает порт 9931. Старые сборки и примеры Docker используют порт 8080: измените адрес, если у вас так.`;
+      case "vi":
+        return `Máy chủ llama.cpp mặc định lắng nghe cổng 9931. Các bản dựng cũ và ví dụ Docker dùng cổng 8080: hãy đổi địa chỉ nếu máy bạn dùng cổng đó.`;
+      case "zh-Hans":
+        return `llama.cpp 服务器默认监听 9931 端口。旧版本和 Docker 示例使用 8080 端口，如果你的是这样，请修改地址。`;
+      case "zh-Hant":
+        return `llama.cpp 伺服器預設監聽 9931 連接埠。舊版本和 Docker 範例使用 8080 連接埠，若你的是這樣，請修改位址。`;
+      case "en-XA":
+        return `[ļļáɱá.çþþ šéŕṽéŕ ļîšţéñš öñ þöŕţ 9931 ƀý ðéƒáûļţ. Öļðéŕ ƀûîļðš áñð Ðöçķéŕ éẋáɱþļéš ûšé þöŕţ 8080: çĥáñĝé ţĥé áððŕéšš îƒ ýöûŕš ðöéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮llama.cpp server listens on port 9931 by default. Older builds and Docker examples use port 8080: change the address if yours does.‬`;
+    }
+    return `llama.cpp server listens on port 9931 by default. Older builds and Docker examples use port 8080: change the address if yours does.`;
+  }
+  function accountsCustomApiPresetMlx() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `MLX server`;
+      case "de":
+        return `MLX server`;
+      case "es":
+        return `MLX server`;
+      case "fr":
+        return `MLX server`;
+      case "ja":
+        return `MLX server`;
+      case "ko":
+        return `MLX server`;
+      case "pl":
+        return `Serwer MLX`;
+      case "pt-BR":
+        return `MLX server`;
+      case "ru":
+        return `MLX server`;
+      case "vi":
+        return `MLX server`;
+      case "zh-Hans":
+        return `MLX server`;
+      case "zh-Hant":
+        return `MLX server`;
+      case "en-XA":
+        return `[ṀĻẊ šéŕṽéŕ ~~~~]`;
+      case "ar-XB":
+        return `‮MLX server‬`;
+    }
+    return `MLX server`;
+  }
+  function accountsCustomApiPresetOllama() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Ollama`;
+      case "de":
+        return `Ollama`;
+      case "es":
+        return `Ollama`;
+      case "fr":
+        return `Ollama`;
+      case "ja":
+        return `Ollama`;
+      case "ko":
+        return `Ollama`;
+      case "pl":
+        return `Ollama`;
+      case "pt-BR":
+        return `Ollama`;
+      case "ru":
+        return `Ollama`;
+      case "vi":
+        return `Ollama`;
+      case "zh-Hans":
+        return `Ollama`;
+      case "zh-Hant":
+        return `Ollama`;
+      case "en-XA":
+        return `[Öļļáɱá ~~]`;
+      case "ar-XB":
+        return `‮Ollama‬`;
+    }
+    return `Ollama`;
+  }
+  function accountsCustomApiPresetSizes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يذكر هذا الخادم حجم النافذة. اكتب الأحجام لكل سطر، أو استخدم الأحجام التي يقترحها الحفظ.`;
+      case "de":
+        return `Dieser Server nennt keine Fenstergröße. Gib die Größen je Zeile ein oder nutze die Größen, die Speichern anbietet.`;
+      case "es":
+        return `Este servidor no indica el tamaño de ventana. Escribe los tamaños de cada línea o usa los que ofrece Guardar.`;
+      case "fr":
+        return `Ce serveur n’indique pas de taille de fenêtre. Saisissez les tailles de chaque ligne ou utilisez celles que propose Enregistrer.`;
+      case "ja":
+        return `このサーバーはウィンドウサイズを示しません。各行のサイズを入力するか、保存時に提示されるサイズを使ってください。`;
+      case "ko":
+        return `이 서버는 창 크기를 알려주지 않습니다. 각 줄의 크기를 입력하거나 저장이 제안하는 크기를 사용하세요.`;
+      case "pl":
+        return `Ten serwer nie podaje rozmiaru okna. Wpisz rozmiary każdego wiersza albo użyj rozmiarów, które proponuje Zapis.`;
+      case "pt-BR":
+        return `Este servidor não informa o tamanho da janela. Digite os tamanhos de cada linha ou use os que Salvar oferece.`;
+      case "ru":
+        return `Этот сервер не сообщает размер окна. Введите размеры для каждой строки или используйте те, что предложит «Сохранить».`;
+      case "vi":
+        return `Máy chủ này không nêu kích thước cửa sổ. Hãy nhập kích thước cho từng dòng, hoặc dùng kích thước mà Lưu đề xuất.`;
+      case "zh-Hans":
+        return `此服务器不提供窗口大小。请为每行输入大小，或使用“保存”提供的大小。`;
+      case "zh-Hant":
+        return `此伺服器不提供視窗大小。請為每行輸入大小，或使用「儲存」提供的大小。`;
+      case "en-XA":
+        return `[Ţĥîš šéŕṽéŕ ðöéš ñöţ šţáţé á ŵîñðöŵ šîžé. Ţýþé éáçĥ ļîñé’š šîžéš, öŕ ûšé ţĥé šîžéš Šáṽé öƒƒéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This server does not state a window size. Type each line’s sizes, or use the sizes Save offers.‬`;
+    }
+    return `This server does not state a window size. Type each line’s sizes, or use the sizes Save offers.`;
+  }
+  function accountsCustomApiPresetsLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابدأ من خادم محلي`;
+      case "de":
+        return `Mit einem lokalen Server beginnen`;
+      case "es":
+        return `Empezar con un servidor local`;
+      case "fr":
+        return `Partir d’un serveur local`;
+      case "ja":
+        return `ローカルサーバーから始める`;
+      case "ko":
+        return `로컬 서버로 시작`;
+      case "pl":
+        return `Zacznij od serwera lokalnego`;
+      case "pt-BR":
+        return `Começar com um servidor local`;
+      case "ru":
+        return `Начать с локального сервера`;
+      case "vi":
+        return `Bắt đầu từ máy chủ cục bộ`;
+      case "zh-Hans":
+        return `从本地服务器开始`;
+      case "zh-Hant":
+        return `從本機伺服器開始`;
+      case "en-XA":
+        return `[Šţáŕţ ƒŕöɱ á ļöçáļ šéŕṽéŕ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Start from a local server‬`;
+    }
+    return `Start from a local server`;
+  }
   function accountsCustomApiPriceCacheRead() {
     switch (currentLanguage()) {
       case "ar":
@@ -281184,6 +281415,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsCustomApiPause,
     accountsCustomApiPausedHint,
     accountsCustomApiPrepareFailed,
+    accountsCustomApiPresetLines,
+    accountsCustomApiPresetLlamaCpp,
+    accountsCustomApiPresetLlamaCppPort,
+    accountsCustomApiPresetMlx,
+    accountsCustomApiPresetOllama,
+    accountsCustomApiPresetSizes,
+    accountsCustomApiPresetsLabel,
     accountsCustomApiPriceCacheRead,
     accountsCustomApiPriceCacheWrite,
     accountsCustomApiPriceFree,
@@ -288956,6 +289194,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsCustomApiPause": [],
     "accountsCustomApiPausedHint": [],
     "accountsCustomApiPrepareFailed": [],
+    "accountsCustomApiPresetLines": [],
+    "accountsCustomApiPresetLlamaCpp": [],
+    "accountsCustomApiPresetLlamaCppPort": [],
+    "accountsCustomApiPresetMlx": [],
+    "accountsCustomApiPresetOllama": [],
+    "accountsCustomApiPresetSizes": [],
+    "accountsCustomApiPresetsLabel": [],
     "accountsCustomApiPriceCacheRead": [],
     "accountsCustomApiPriceCacheWrite": [],
     "accountsCustomApiPriceFree": [],
@@ -299238,7 +299483,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           left: number().finite(),
           font: number().finite().positive().max(1e3),
           /** 0 for read-only text, 1 for a text box that can be written, 2 for one that cannot. */
-          field: union([literal(0), literal(1), literal(2)])
+          field: union([literal(0), literal(1), literal(2)]),
+          /** The block of code the line is in and its language, for Cursorless's language scopes (docs/hats.md, "Code scopes"); absent for other words. */
+          code: tuple([number().int().nonnegative(), string().max(32)]).nullish()
         })
       ).max(FRAME_HATS_LINES_MAX),
       /** The whole value of each text box in `lines`, by owner, which keeps hats on an edited box's later lines. */
@@ -301095,8 +301342,40 @@ ${FRAME_TAG_SCRIPT}
     }
     readForm();
   }`;
+  const CODE_LANGUAGE_ALIASES = {
+    ts: "typescript",
+    typescript: "typescript",
+    tsx: "typescriptreact",
+    typescriptreact: "typescriptreact",
+    js: "javascript",
+    mjs: "javascript",
+    cjs: "javascript",
+    javascript: "javascript",
+    jsx: "javascriptreact",
+    javascriptreact: "javascriptreact",
+    py: "python",
+    python: "python",
+    json: "json",
+    jsonc: "jsonc",
+    css: "css",
+    html: "html",
+    sh: "shellscript",
+    bash: "shellscript",
+    zsh: "shellscript",
+    shell: "shellscript",
+    shellscript: "shellscript",
+    yaml: "yaml",
+    yml: "yaml",
+    go: "go",
+    golang: "go",
+    rust: "rust",
+    rs: "rust"
+  };
   const FRAME_HATS_SCRIPT = `
   var hatsRound = { seq: 0, lines: [] };
+  var hatsPast = [];
+  // The window keeps the placement that was current 30 s ago beside newer ones, so a read is kept for 30 s after a newer read replaced it, however long it stood before; the count only bounds memory.
+  var HATS_PAST_MS = 30000, HATS_PAST_MAX = 256;
   var hatsIds = new WeakMap();
   var hatsNextId = 1;
   var HATS_REJECT = "script,style,noscript,template,svg,title,select,option,[data-inf-hats-mirror]";
@@ -301105,10 +301384,27 @@ ${FRAME_TAG_SCRIPT}
   var hatsHost = null, hatsShadow = null, hatsArmed = false, hatsTimer = 0;
   var hatsSheet = null, hatsLeading = null, hatsOwn = null;
   var HATS_FOLLOW = "a[href], button, [role=button], [role=link], [role=tab], summary, label, [data-inf-action], [data-inf-draft]";
+  var HATS_LANGUAGES = ${JSON.stringify(CODE_LANGUAGE_ALIASES)};
   function hatsIdOf(thing) {
     var id = hatsIds.get(thing);
     if (!id) { id = hatsNextId++; hatsIds.set(thing, id); }
     return id;
+  }
+  // The block of code a unit is in and the language its pre or code names, as the window's own scan reads it (codeBlockOf in hatTargets.ts); null for any other words.
+  function hatsCodeOf(unit) {
+    var pre = unit.closest("pre");
+    if (!pre) return null;
+    var names = [];
+    [pre, pre.querySelector("code")].forEach(function (element) {
+      if (!element) return;
+      names.push(element.getAttribute("data-language") || "");
+      Array.prototype.forEach.call(element.classList, function (name) { names.push(name); });
+    });
+    for (var at = 0; at < names.length; at++) {
+      var word = names[at].toLowerCase().replace(/^(language|lang)[-_:]/, "");
+      if (Object.prototype.hasOwnProperty.call(HATS_LANGUAGES, word)) return [hatsIdOf(pre), HATS_LANGUAGES[word]];
+    }
+    return null;
   }
   function hatsFieldOf(node) {
     if (node.localName === "textarea") return !HATS_SECRET.test(node.autocomplete || "") ? node : null;
@@ -301342,6 +301638,7 @@ ${FRAME_TAG_SCRIPT}
     var range = document.createRange(), lines = [], flat = [], values = [], mirrors = [];
     runs.forEach(function (one) {
       var owner = hatsIdOf(one.field || one.unit);
+      var code = one.field ? null : hatsCodeOf(one.unit);
       var shift = 0, clip = null, element, clipFor;
       if (one.field) {
         element = one.field;
@@ -301365,15 +301662,19 @@ ${FRAME_TAG_SCRIPT}
         if (!shown) return;
         var hit = document.elementFromPoint(shown.first.left + shown.first.width / 2, shown.first.top + shown.first.height / 2);
         if (!hit || !(element.contains(hit) || hit.contains(element) || shown.first.element.contains(hit) || hit.contains(shown.first.element))) return;
-        flat.push({ pieces: pieces, text: text, field: one.field || null, base: cut[0], shift: shift, pre: one.pre });
+        flat.push({ pieces: pieces, text: text, field: one.field || null, base: cut[0], shift: shift, pre: one.pre, code: code });
         lines.push({
           owner: owner, base: (one.index || 0) * 10000000 + (one.field || one.pre ? cut[0] : 0), text: text, from: shown.from, to: Math.min(shown.to, text.length),
           top: shown.first.top, left: shown.first.left, font: Number.parseFloat(getComputedStyle(shown.first.element).fontSize) || 14,
-          field: one.field ? (one.field.readOnly || one.field.disabled ? 2 : 1) : 0
+          field: one.field ? (one.field.readOnly || one.field.disabled ? 2 : 1) : 0,
+          code: code
         });
       });
     });
     mirrors.forEach(function (mirror) { mirror.remove(); });
+    var now = Date.now();
+    hatsRound.until = now;
+    hatsPast = hatsPast.concat(hatsRound).filter(function (past) { return now - past.until < HATS_PAST_MS; }).slice(-HATS_PAST_MAX);
     hatsRound = { seq: data.seq, lines: flat };
     post({ type: "hats-lines", document: documentId, seq: data.seq, lines: lines, values: values });
   }
@@ -301461,10 +301762,19 @@ ${FRAME_TAG_SCRIPT}
   }
   function hatsAct(data) {
     if (data.act === "insert") { hatsInsert(data); return; }
-    var line = data.seq === hatsRound.seq && Number.isSafeInteger(data.line) ? hatsRound.lines[data.line] : null;
+    // A spoken phrase names the hats drawn when it began, which an earlier read may hold; each line is still checked live below.
+    var round = data.seq === hatsRound.seq ? hatsRound : hatsPast.filter(function (past) { return past.seq === data.seq; })[0];
+    var line = round && Number.isSafeInteger(data.line) ? round.lines[data.line] : null;
     var reply = function (result) { post({ type: "hats-acted", document: documentId, seq: data.seq, result: result }); };
     if (!line) { reply("moved"); return; }
     var from = data.from, to = data.to, word = typeof data.word === "string" ? data.word : "";
+    // A take of one block of code may run on to a later line of the same block; the later line is checked as the first is.
+    var tail = null;
+    if (data.lineEnd !== undefined) {
+      tail = data.act === "take" && Number.isSafeInteger(data.lineEnd) && data.lineEnd > data.line ? round.lines[data.lineEnd] : null;
+      var endWord = typeof data.endWord === "string" ? data.endWord : "";
+      if (!tail || tail.field || line.field || !line.code || !tail.code || tail.code[0] !== line.code[0] || !Number.isSafeInteger(data.endTo) || data.endTo < 1 || data.endTo > tail.text.length || to !== line.text.length || !endWord || tail.text.slice(0, data.endTo) !== endWord || !hatsLive(tail, 0, data.endTo)) { reply("moved"); return; }
+    }
     // A caret, or an insertion, is a place between characters: the word names the characters beside it.
     var empty = from === to && (data.act === "caret" || data.act === "edit");
     if (!Number.isSafeInteger(from) || !Number.isSafeInteger(to) || from < 0 || to < from || to > line.text.length) { reply("moved"); return; }
@@ -301520,13 +301830,13 @@ ${FRAME_TAG_SCRIPT}
       reply("done");
       return;
     }
-    var endLine = line, endTo = to;
+    var endLine = tail || line, endTo = tail ? data.endTo : to;
     if (Number.isSafeInteger(data.endLine)) {
       endLine = hatsRound.lines[data.endLine];
       endTo = data.endTo;
-      var endWord = typeof data.endWord === "string" ? data.endWord : "";
-      var endFrom = Number.isSafeInteger(endTo) ? endTo - endWord.length : -1;
-      if (!endLine || endLine.field || line.field || !endWord || endFrom < 0 || endTo > endLine.text.length || endLine.text.slice(endFrom, endTo) !== endWord || !hatsLive(endLine, endFrom, endTo)) { reply("moved"); return; }
+      var endText = typeof data.endWord === "string" ? data.endWord : "";
+      var endFrom = Number.isSafeInteger(endTo) ? endTo - endText.length : -1;
+      if (!endLine || endLine.field || line.field || !endText || endFrom < 0 || endTo > endLine.text.length || endLine.text.slice(endFrom, endTo) !== endText || !hatsLive(endLine, endFrom, endTo)) { reply("moved"); return; }
     }
     var last = endLine.pieces.filter(function (piece) { return endTo > piece.at && endTo <= piece.at + (piece.to - piece.from); })[0];
     var selection = window.getSelection();
@@ -304287,7 +304597,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-jJKptFOciOiBkXmgfUMb8SUkN08KFlFADhrPO5WR7RU=";
+  const FRAME_BRIDGE_SHA256 = "sha256-67P05bYit2UNWlyHoX3hu3eLbokJVES6UPjEbTKontU=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -316266,6 +316576,11 @@ ${startersHtml()}`;
     home: string().min(1).max(256).optional()
   });
   const customApiConnectInputSchema = customApiInputSchema.omit({ mode: true }).extend({
+    /**
+     * The ids of lines kept to Simple work only (`docs/routing.md`, "Simple work only"),
+     * set on the saved connection's slot record at Save, never kept in the connection.
+     */
+    simpleOnlyModels: array(string().min(1).max(256)).max(100).optional(),
     /**
      * On a computer that runs work, Use or Approve again from one of the first
      * mate's computer's connections: each model line whose check counts there,

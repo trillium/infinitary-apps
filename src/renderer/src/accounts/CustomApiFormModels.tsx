@@ -51,6 +51,8 @@ export type FormModel = {
   cacheRetention?: "none" | "short" | "long";
   name?: string;
   prices?: PriceText;
+  /** Kept to Simple work only; set on the connection's slot record at Save, never in the connection. */
+  simpleOnly?: true;
 };
 export type RowError = { text: string; at: "id" | "sizes" | "model" | "price" | "reasoning" };
 

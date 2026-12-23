@@ -2,6 +2,7 @@ package com.getinfinitary.kit
 
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
+import kotlinx.coroutines.delay
 import kotlinx.serialization.json.JsonPrimitive
 
 /** A card's button a window run presses: the card, and the action's id, or none for a note's own Done. */
@@ -16,21 +17,32 @@ sealed class PhoneRunGo {
     data class Refused(val words: String) : PhoneRunGo()
 }
 
+/** The task record the phone shows: its task, its tabs in the strip's order, and the one open. */
+data class PhoneRunRecord(val task: String, val tabs: List<String>, val shown: String)
+
 /**
- * What the phone's own screens give a window run (`window-run-phone`): where Home stands and the moves its pager and
- * buttons already make. The app implements it once; a test stands in for it. This phone has Home's row of cards only,
- * so the commands for tasks, a record's tabs and the message box are not on it (`PhoneWindowRun.Command.android`).
+ * What the phone's own screens give a window run (`window-run-phone`): where Home stands and the moves its pager,
+ * links and buttons already make. The app implements it once; a test stands in for it.
  */
 interface PhoneRunScreen {
     /** The cards Home pages through, in order, and the one in front. */
     val openCards: List<String>
     val frontCard: String?
+    /** The task record shown, null when none is. */
+    val record: PhoneRunRecord?
+    /** Whether Home's message box can be brought forward to type in. */
+    val messageBoxAvailable: Boolean
     /** Why the phone cannot change anything now, null when it can. */
     val changeRefusal: String?
     /** Whether a card by this id exists on the phone, on Home or put aside, so a name it does not know is told from a card it cannot show. */
     fun canShow(card: String): Boolean
     fun page(delta: Int)
+    /** Brings the card to Home's front as a link to it does, which brings a put-aside card back first. */
     fun show(card: String): PhoneRunGo
+    /** A task by its key or its id, as a link to it opens its record, after reading the closed rows the board left out. */
+    suspend fun showTask(key: String): PhoneRunGo
+    fun showTab(tab: String)
+    fun focusMessageBox()
     /** The front card's button of this kind, null when it has none. */
     fun button(kind: PhoneRunButton.Kind): PhoneRunButton?
     /** Presses it as its tap does; the refusal in words, null once pressed. */
@@ -69,15 +81,15 @@ object PhoneRunButtons {
 }
 
 /**
- * The phone's answer to `inf:window:run` and `inf:window:commands`: the commands this phone's screens have, each done
- * through the move their button makes, and every other id answered in words that it is not on the phone. The
+ * The phone's answer to `inf:window:run` and `inf:window:commands`: the commands its screens have, each done through
+ * the move their button or link makes, and every other id answered in words that it is not on the phone. The
  * iPhone's `PhoneWindowRuns` shares the command table and the words, generated from `windowRun.ts`; it differs in
- * bringing a put-aside card back, and in refusing a Decline that opens something on the computer, which Android presses.
+ * refusing a Decline that opens something on the computer, which Android presses.
  */
-class PhoneWindowRuns(private val commands: List<PhoneWindowRun.Command> = PhoneWindowRun.commands.filter { it.android }) {
+class PhoneWindowRuns(private val commands: List<PhoneWindowRun.Command> = PhoneWindowRun.commands) {
     @Volatile var screen: PhoneRunScreen? = null
 
-    fun answer(channel: String, args: List<JsonElement>): JsonElement {
+    suspend fun answer(channel: String, args: List<JsonElement>): JsonElement {
         if (channel == "inf:window:commands") return list()
         val id = args.getOrNull(0).text ?: return result(false, PhoneWindowRun.notOnPhone.replace("{command}", ""))
         return run(id, target = args.getOrNull(3).text, dry = args.getOrNull(4).flag)
@@ -90,7 +102,7 @@ class PhoneWindowRuns(private val commands: List<PhoneWindowRun.Command> = Phone
         )
     }))
 
-    private fun run(id: String, target: String?, dry: Boolean): JsonElement {
+    private suspend fun run(id: String, target: String?, dry: Boolean): JsonElement {
         val command = commands.firstOrNull { it.id == id }
             ?: return result(false, PhoneWindowRun.notOnPhone.replace("{command}", id))
         val screen = screen ?: return result(false, PhoneWindowRun.notRun.replace("{command}", id))
@@ -99,12 +111,15 @@ class PhoneWindowRuns(private val commands: List<PhoneWindowRun.Command> = Phone
             return result(false, PhoneWindowRun.takesNoTarget.replace("{command}", id), why = "unknown")
         }
         if (target != null) {
-            if (!screen.canShow(target)) return result(false, PhoneWindowRun.noTarget.replace("{target}", target), why = "unknown")
-            return when (val went = screen.show(target)) {
-                PhoneRunGo.Went -> result(true, PhoneWindowRun.ran)
-                PhoneRunGo.None -> result(false, PhoneWindowRun.noTarget.replace("{target}", target), why = "unknown")
-                is PhoneRunGo.Refused -> result(false, went.words.replace("{command}", id).replace("{target}", target))
+            when (command.does) {
+                PhoneWindowRun.Action.GO_TO_CARD -> {
+                    if (!screen.canShow(target)) return result(false, PhoneWindowRun.noTarget.replace("{target}", target), why = "unknown")
+                    refused(screen.show(target), PhoneWindowRun.noTarget, target, id)?.let { return it }
+                }
+                PhoneWindowRun.Action.GO_TO_TASK -> refused(screen.showTask(target), PhoneWindowRun.noTask, target, id)?.let { return it }
+                else -> {}
             }
+            return result(true, PhoneWindowRun.ran)
         }
         refusal(command)?.let { return result(false, it) }
         when (command.does) {
@@ -112,11 +127,23 @@ class PhoneWindowRuns(private val commands: List<PhoneWindowRun.Command> = Phone
             PhoneWindowRun.Action.PREVIOUS_CARD -> screen.page(-1)
             PhoneWindowRun.Action.GO_TO_CARD ->
                 return result(false, PhoneWindowRun.needsTarget.replace("{command}", id).replace("{what}", PhoneWindowRun.targetCard))
+            PhoneWindowRun.Action.GO_TO_TASK ->
+                return result(false, PhoneWindowRun.needsTarget.replace("{command}", id).replace("{what}", PhoneWindowRun.targetTask))
+            PhoneWindowRun.Action.SHOW_INFO, PhoneWindowRun.Action.SHOW_CARDS, PhoneWindowRun.Action.SHOW_FILES,
+            PhoneWindowRun.Action.SHOW_ACTIVITY, PhoneWindowRun.Action.SHOW_CREWMATE -> screen.showTab(tabOf(command.does).orEmpty())
+            PhoneWindowRun.Action.NEXT_TAB, PhoneWindowRun.Action.PREVIOUS_TAB -> {
+                val record = screen.record
+                val at = record?.tabs?.indexOf(record.shown) ?: -1
+                if (record != null && at >= 0) {
+                    val step = if (command.does == PhoneWindowRun.Action.NEXT_TAB) 1 else -1
+                    screen.showTab(record.tabs[(at + step + record.tabs.size) % record.tabs.size])
+                }
+            }
+            PhoneWindowRun.Action.MESSAGE_BOX -> screen.focusMessageBox()
             PhoneWindowRun.Action.DONE, PhoneWindowRun.Action.DECLINE -> {
                 val button = screen.button(kindOf(command)) ?: return result(false, PhoneWindowRun.notRun.replace("{command}", id))
                 screen.press(button)?.let { return result(false, it.replace("{command}", id)) }
             }
-            else -> return result(false, PhoneWindowRun.notOnPhone.replace("{command}", id))
         }
         return result(true, PhoneWindowRun.ran)
     }
@@ -136,6 +163,15 @@ class PhoneWindowRuns(private val commands: List<PhoneWindowRun.Command> = Phone
     private fun kindOf(command: PhoneWindowRun.Command) =
         if (command.does == PhoneWindowRun.Action.DONE) PhoneRunButton.Kind.Done else PhoneRunButton.Kind.Decline
 
+    private fun tabOf(does: PhoneWindowRun.Action): String? = when (does) {
+        PhoneWindowRun.Action.SHOW_INFO -> "info"
+        PhoneWindowRun.Action.SHOW_CARDS -> "cards"
+        PhoneWindowRun.Action.SHOW_FILES -> "files"
+        PhoneWindowRun.Action.SHOW_ACTIVITY -> "activity"
+        PhoneWindowRun.Action.SHOW_CREWMATE -> "crewmate"
+        else -> null
+    }
+
     /** Why a command cannot run now, in words, or null; a go-to command's place is named by the run, not here. */
     private fun refusal(command: PhoneWindowRun.Command): String? {
         val screen = screen ?: return PhoneWindowRun.notRun.replace("{command}", command.id)
@@ -143,7 +179,18 @@ class PhoneWindowRuns(private val commands: List<PhoneWindowRun.Command> = Phone
             PhoneWindowRun.Action.NEXT_CARD, PhoneWindowRun.Action.PREVIOUS_CARD ->
                 if (screen.openCards.isEmpty()) PhoneWindowRun.noCardShown
                 else if (screen.openCards.size > 1) null else PhoneWindowRun.noOtherCard
-            PhoneWindowRun.Action.GO_TO_CARD -> null
+            PhoneWindowRun.Action.GO_TO_CARD, PhoneWindowRun.Action.GO_TO_TASK -> null
+            PhoneWindowRun.Action.SHOW_INFO, PhoneWindowRun.Action.SHOW_CARDS, PhoneWindowRun.Action.SHOW_FILES,
+            PhoneWindowRun.Action.SHOW_ACTIVITY, PhoneWindowRun.Action.SHOW_CREWMATE -> {
+                val record = screen.record ?: return PhoneWindowRun.noRecord
+                val tab = tabOf(command.does).orEmpty()
+                if (tab in record.tabs) null else PhoneWindowRun.noTab.replace("{tab}", tab)
+            }
+            PhoneWindowRun.Action.NEXT_TAB, PhoneWindowRun.Action.PREVIOUS_TAB -> {
+                val record = screen.record ?: return PhoneWindowRun.noRecord
+                if (record.tabs.size > 1) null else PhoneWindowRun.noTab.replace("{tab}", "other")
+            }
+            PhoneWindowRun.Action.MESSAGE_BOX -> if (screen.messageBoxAvailable) null else PhoneWindowRun.noMessageBox
             PhoneWindowRun.Action.DONE, PhoneWindowRun.Action.DECLINE -> {
                 val kind = kindOf(command)
                 if (screen.frontCard == null) PhoneWindowRun.noCardShown
@@ -151,8 +198,13 @@ class PhoneWindowRuns(private val commands: List<PhoneWindowRun.Command> = Phone
                     PhoneWindowRun.noButton.replace("{button}", if (kind == PhoneRunButton.Kind.Done) "Done" else "Decline")
                 } else screen.changeRefusal
             }
-            else -> PhoneWindowRun.notOnPhone.replace("{command}", command.id)
         }
+    }
+
+    private fun refused(go: PhoneRunGo, none: String, target: String, id: String): JsonElement? = when (go) {
+        PhoneRunGo.Went -> null
+        PhoneRunGo.None -> result(false, none.replace("{target}", target), why = "unknown")
+        is PhoneRunGo.Refused -> result(false, go.words.replace("{command}", id).replace("{target}", target))
     }
 
     private fun result(ran: Boolean, message: String, why: String? = null): JsonElement =
@@ -160,40 +212,68 @@ class PhoneWindowRuns(private val commands: List<PhoneWindowRun.Command> = Phone
 }
 
 /**
- * Home as the app shows it, for a window run: the cards the stage holds, the row that pages them while one shows, and
- * every card the phone knows, so a card put aside is told from a name it has never heard. The app sets `row` while its
- * row of cards is drawn, which an empty stage replaces with the crew scene.
+ * Home and the screens over it as the app shows them, for a window run: the cards the stage holds, every card the phone
+ * knows so a card put aside is told from a name it has never heard, and the workspace's own moves for Home, Tasks'
+ * records and the message box. The workspace registers it beside the call's voice moves, so a command answers on
+ * whichever tab shows and with the swipe deck as with the row; each hook is the move a tap or link there makes.
  */
-class PhoneRunHome(private val known: () -> List<PhoneCard>, private val canChange: () -> Boolean) : PhoneRunScreen {
-    /** The row of cards: the card in front, the pager's move, its jump to a card, and the shown card's button press. */
-    class Row(val front: () -> String?, val page: (Int) -> Unit, val show: (String) -> Unit, val press: (PhoneRunButton) -> String?)
+class PhoneRunHome(
+    private val known: () -> List<PhoneCard>,
+    private val canChange: () -> Boolean,
+    private val board: () -> PhoneBoard?,
+    private val readClosedRows: () -> Unit,
+) : PhoneRunScreen {
+    /** What Home pages through, and the card in front of it. */
+    @Volatile var stage: () -> List<PhoneCard> = { emptyList() }
+    @Volatile var front: () -> String? = { null }
+    /** Brings Home forward and turns it to the card, bringing it back from aside or from behind the project focus first. */
+    @Volatile var showCard: (PhoneCard) -> Unit = {}
+    @Volatile var home: () -> Unit = {}
+    @Volatile var openRecord: (String) -> Unit = {}
+    @Volatile var shownRecord: () -> PhoneRunRecord? = { null }
+    @Volatile var askTab: (task: String, tab: String) -> Unit = { _, _ -> }
+    @Volatile var focusMessage: () -> Unit = {}
+    /** The shown card's own press, which answers its refusal in words and null once pressed. */
+    @Volatile var pressShown: (PhoneRunButton) -> String? = { PhoneWindowRun.notRun }
 
-    @Volatile var row: Row? = null
-
-    override val openCards: List<String> get() = stage(known()).map { it.id }
-    override val frontCard: String? get() = row?.front()
+    override val openCards: List<String> get() = stage().filter { !it.isPast }.map { it.id }
+    override val frontCard: String? get() = front()
+    override val record: PhoneRunRecord? get() = shownRecord()
+    override val messageBoxAvailable: Boolean get() = true
     override val changeRefusal: String? get() = if (canChange()) null else PhoneWindowRun.outOfReach
     override fun canShow(card: String) = known().any { it.id == card }
-    override fun page(delta: Int) { row?.page(delta) }
+    override fun page(delta: Int) {
+        val ids = openCards
+        if (ids.size < 2) return
+        val at = ids.indexOf(front()).coerceAtLeast(0)
+        stage().first { it.id == ids[(at + delta + ids.size) % ids.size] }.let(showCard)
+    }
+    /** A card awaiting its author never shows, and a put-aside one cannot come back while the phone cannot change anything. */
     override fun show(card: String): PhoneRunGo {
-        if (openCards.none { it == card }) return PhoneRunGo.Refused(PhoneWindowRun.notOnHome)
-        val row = row ?: return PhoneRunGo.Refused(PhoneWindowRun.notRun)
-        row.show(card)
+        val target = known().firstOrNull { it.id == card } ?: return PhoneRunGo.None
+        if (target.awaiting != null && target.sentBackAt == null) return PhoneRunGo.Refused(PhoneWindowRun.notOnHome)
+        if (target.minimized && !canChange()) return PhoneRunGo.Refused(PhoneWindowRun.outOfReach)
+        showCard(target)
         return PhoneRunGo.Went
     }
+    /** The closed rows the board left out are read first and the key looked for again within the ask's time. */
+    override suspend fun showTask(key: String): PhoneRunGo {
+        if (board() == null) return PhoneRunGo.Refused(PhoneWindowRun.notRun)
+        fun held() = board()?.tasks?.firstOrNull { it.key == key || it.id == key }
+        if (held() == null && board()?.closedLeftOut != null) {
+            readClosedRows()
+            repeat(30) { if (held() == null && board()?.closedLeftOut != null) delay(100) }
+            if (held() == null && board()?.closedLeftOut != null) return PhoneRunGo.Refused(PhoneWindowRun.notRun)
+        }
+        val found = held() ?: return PhoneRunGo.None
+        openRecord(found.id)
+        return PhoneRunGo.Went
+    }
+    override fun showTab(tab: String) { shownRecord()?.let { askTab(it.task, tab) } }
+    override fun focusMessageBox() { home(); focusMessage() }
     override fun button(kind: PhoneRunButton.Kind): PhoneRunButton? {
         val front = frontCard ?: return null
         return known().firstOrNull { it.id == front }?.let { PhoneRunButtons.button(kind, it) }
     }
-    /** Null means the button was pressed; a refusal says why it was not. */
-    override fun press(button: PhoneRunButton): String? {
-        val row = row?.takeIf { it.front() == button.card } ?: return PhoneWindowRun.notRun
-        return row.press(button)
-    }
-
-    companion object {
-        /** The stage's rule: cards awaiting their author leave it unless sent back, and cards put aside wait on their task's row. */
-        fun stage(cards: List<PhoneCard>): List<PhoneCard> =
-            cards.filter { (it.awaiting == null || it.sentBackAt != null) && !it.minimized && !it.isPast }
-    }
+    override fun press(button: PhoneRunButton): String? = pressShown(button)
 }

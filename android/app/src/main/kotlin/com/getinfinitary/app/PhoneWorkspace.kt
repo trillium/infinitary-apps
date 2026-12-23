@@ -104,6 +104,8 @@ import androidx.compose.ui.zIndex
 import com.getinfinitary.kit.CardReading
 import com.getinfinitary.kit.PhoneMessageHint
 import com.getinfinitary.kit.PhoneCard
+import com.getinfinitary.kit.PhoneRunHome
+import com.getinfinitary.kit.PhoneRunRecord
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneSettingsPlace
 import com.getinfinitary.kit.PhoneNotice
@@ -340,6 +342,30 @@ fun PhoneWorkspace(
         val mover = voiceMover.run
         session.call.mover = mover
         onDispose { if (session.call.mover === mover) session.call.mover = null }
+    }
+    // The first mate's screen commands (`PhoneRunHome`) reach Home, Tasks' records and the message box through the moves the
+    // voice mover reads, whichever tab shows, and press the shown card's own buttons (`RunPane`).
+    val runHome = remember(session) {
+        PhoneRunHome(known = { session.cards.value }, canChange = { session.canChange }, board = { session.taskBoard.value }, readClosedRows = session::readClosedRows)
+    }
+    SideEffect {
+        runHome.stage = { homeStage }
+        runHome.front = { homeCard }
+        runHome.home = voiceMover.home
+        runHome.showCard = { card ->
+            if (card.minimized) scope.launch { runCatching { session.bringBack(card.id) } }
+            if (homeStage.none { it.id == card.id }) focus.letThrough(card.id)
+            voiceMover.home(); session.show(card.id)
+        }
+        runHome.openRecord = voiceMover.openRecord
+        runHome.shownRecord = { RecordVoiceTabs.shown?.let { PhoneRunRecord(it.task, it.tabs, it.tab) } }
+        runHome.askTab = { task, tab -> RecordVoiceTabs.asked.value = task to tab }
+        runHome.focusMessage = { record = null; draft.focusAsked.value = true }
+        runHome.pressShown = RunPane::press
+    }
+    DisposableEffect(runHome) {
+        session.windowRuns.screen = runHome
+        onDispose { if (session.windowRuns.screen === runHome) session.windowRuns.screen = null }
     }
     // A panel's pointing, from the captain's own tap in its page (docs/android.md, "Panels").
     panels.onDraft = { words ->

@@ -703,23 +703,22 @@ public enum PhoneWindowRun {
         public let label: String
         public let does: Action
         public let takes: String?
-        public let android: Bool
     }
     public static let commands: [Command] = [
-        Command(id: "cards.next", label: "Show the next card", does: .nextCard, takes: nil, android: true),
-        Command(id: "cards.previous", label: "Show the previous card", does: .previousCard, takes: nil, android: true),
-        Command(id: "cards.go-to", label: "Go to a card", does: .goToCard, takes: "card", android: true),
-        Command(id: "tasks.go-to", label: "Go to a task", does: .goToTask, takes: "task", android: false),
-        Command(id: "cards.show-info", label: "Show Info", does: .showInfo, takes: nil, android: false),
-        Command(id: "cards.show-cards", label: "Show Cards", does: .showCards, takes: nil, android: false),
-        Command(id: "cards.show-files", label: "Show Files", does: .showFiles, takes: nil, android: false),
-        Command(id: "cards.show-activity", label: "Show Activity", does: .showActivity, takes: nil, android: false),
-        Command(id: "cards.show-crewmate", label: "Show Crewmate", does: .showCrewmate, takes: nil, android: false),
-        Command(id: "cards.next-tab", label: "Next tab", does: .nextTab, takes: nil, android: false),
-        Command(id: "cards.previous-tab", label: "Previous tab", does: .previousTab, takes: nil, android: false),
-        Command(id: "focus.main-message", label: "Go to the main message", does: .messageBox, takes: nil, android: false),
-        Command(id: "cards.done", label: "Press the note's Done or Got it", does: .done, takes: nil, android: true),
-        Command(id: "cards.decline", label: "End the card with none of its choices", does: .decline, takes: nil, android: true)
+        Command(id: "cards.next", label: "Show the next card", does: .nextCard, takes: nil),
+        Command(id: "cards.previous", label: "Show the previous card", does: .previousCard, takes: nil),
+        Command(id: "cards.go-to", label: "Go to a card", does: .goToCard, takes: "card"),
+        Command(id: "tasks.go-to", label: "Go to a task", does: .goToTask, takes: "task"),
+        Command(id: "cards.show-info", label: "Show Info", does: .showInfo, takes: nil),
+        Command(id: "cards.show-cards", label: "Show Cards", does: .showCards, takes: nil),
+        Command(id: "cards.show-files", label: "Show Files", does: .showFiles, takes: nil),
+        Command(id: "cards.show-activity", label: "Show Activity", does: .showActivity, takes: nil),
+        Command(id: "cards.show-crewmate", label: "Show Crewmate", does: .showCrewmate, takes: nil),
+        Command(id: "cards.next-tab", label: "Next tab", does: .nextTab, takes: nil),
+        Command(id: "cards.previous-tab", label: "Previous tab", does: .previousTab, takes: nil),
+        Command(id: "focus.main-message", label: "Go to the main message", does: .messageBox, takes: nil),
+        Command(id: "cards.done", label: "Press the note's Done or Got it", does: .done, takes: nil),
+        Command(id: "cards.decline", label: "End the card with none of its choices", does: .decline, takes: nil)
     ]
     public enum Words {
         public static let notOnPhone = "{command} is not on the phone."

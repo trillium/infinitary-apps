@@ -838,22 +838,22 @@ object PhoneWindowRun {
         DONE("done"),
         DECLINE("decline");
     }
-    data class Command(val id: String, val label: String, val does: Action, val takes: String?, val android: Boolean)
+    data class Command(val id: String, val label: String, val does: Action, val takes: String?)
     val commands: List<Command> = listOf(
-        Command("cards.next", "Show the next card", Action.NEXT_CARD, null, true),
-        Command("cards.previous", "Show the previous card", Action.PREVIOUS_CARD, null, true),
-        Command("cards.go-to", "Go to a card", Action.GO_TO_CARD, "card", true),
-        Command("tasks.go-to", "Go to a task", Action.GO_TO_TASK, "task", false),
-        Command("cards.show-info", "Show Info", Action.SHOW_INFO, null, false),
-        Command("cards.show-cards", "Show Cards", Action.SHOW_CARDS, null, false),
-        Command("cards.show-files", "Show Files", Action.SHOW_FILES, null, false),
-        Command("cards.show-activity", "Show Activity", Action.SHOW_ACTIVITY, null, false),
-        Command("cards.show-crewmate", "Show Crewmate", Action.SHOW_CREWMATE, null, false),
-        Command("cards.next-tab", "Next tab", Action.NEXT_TAB, null, false),
-        Command("cards.previous-tab", "Previous tab", Action.PREVIOUS_TAB, null, false),
-        Command("focus.main-message", "Go to the main message", Action.MESSAGE_BOX, null, false),
-        Command("cards.done", "Press the note's Done or Got it", Action.DONE, null, true),
-        Command("cards.decline", "End the card with none of its choices", Action.DECLINE, null, true),
+        Command("cards.next", "Show the next card", Action.NEXT_CARD, null),
+        Command("cards.previous", "Show the previous card", Action.PREVIOUS_CARD, null),
+        Command("cards.go-to", "Go to a card", Action.GO_TO_CARD, "card"),
+        Command("tasks.go-to", "Go to a task", Action.GO_TO_TASK, "task"),
+        Command("cards.show-info", "Show Info", Action.SHOW_INFO, null),
+        Command("cards.show-cards", "Show Cards", Action.SHOW_CARDS, null),
+        Command("cards.show-files", "Show Files", Action.SHOW_FILES, null),
+        Command("cards.show-activity", "Show Activity", Action.SHOW_ACTIVITY, null),
+        Command("cards.show-crewmate", "Show Crewmate", Action.SHOW_CREWMATE, null),
+        Command("cards.next-tab", "Next tab", Action.NEXT_TAB, null),
+        Command("cards.previous-tab", "Previous tab", Action.PREVIOUS_TAB, null),
+        Command("focus.main-message", "Go to the main message", Action.MESSAGE_BOX, null),
+        Command("cards.done", "Press the note's Done or Got it", Action.DONE, null),
+        Command("cards.decline", "End the card with none of its choices", Action.DECLINE, null),
     )
     val notOnPhone: String = "{command} is not on the phone."
     val needsTarget: String = "{command} needs --target on the phone, {what}."

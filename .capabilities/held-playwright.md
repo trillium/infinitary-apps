@@ -1,7 +1,7 @@
 # Work a load hold starts through pnpm stays in the hold's process group
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `8ec0900bb`
+- Commits: `8ec0900bb` `b49ed7aed`
 - Upstream change: none
 - Present in the tree: `scripts/held-pnpm.ts` `tests/held-pnpm.test.ts` `docs/testing.md`
 

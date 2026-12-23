@@ -292,9 +292,16 @@ class CardDeckTest : PhoneScreenFixture() {
         compose.onNodeWithTag("card-deck").assertExists()
         ask(computer, "ask-20", "cards.next")
         assertRan(computer, "ask-20")
-        ask(computer, "ask-21", "cards.done")
+        // The deck's front card changes as its page settles, so a Done sent at once is answered try again until the note is in front.
+        var answer = ""
+        for (round in 0 until 20) {
+            ask(computer, "ask-21-$round", "cards.done")
+            answer = answerTo(computer, "ask-21-$round").toString()
+            if (answer.contains("\"ran\"")) break
+            compose.mainClock.advanceTimeBy(200)
+        }
+        assertTrue("Done never answered ran: $answer", answer.contains("\"ran\""))
         untilNamed("the note's Done to reach the computer") { computer.invokes.any { it["channel"].text == PhoneCardRequest.`noteDone`.raw && it["args"].list[0].text == "c-note" } }
-        assertRan(computer, "ask-21")
         untilNamed("the note to leave the deck") { session.cards.value.none { it.id == "c-note" } }
     }
 }

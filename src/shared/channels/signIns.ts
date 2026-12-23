@@ -16,7 +16,7 @@ import {
 } from "../allowanceReader";
 import { accountBudgetSchema } from "../budget";
 import { connectorNameSchema, connectorTickSchema } from "../connector";
-import { connectorZoomSchema } from "../connectorZoom";
+import { connectorSwitchSchema } from "../connectorSwitch";
 import {
   customApiAddressSchema,
   customApiConnectInputSchema,
@@ -581,14 +581,29 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([]),
-    response: connectorZoomSchema,
+    response: connectorSwitchSchema,
   },
   "inf:connector:zoom:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([z.boolean()]),
-    response: connectorZoomSchema,
+    response: connectorSwitchSchema,
+  },
+  // Whether connected programs may read the first mate's status (docs/connector.md, "The first mate's status").
+  "inf:connector:status:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: connectorSwitchSchema,
+  },
+  "inf:connector:status:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: connectorSwitchSchema,
   },
   // A client's answer page (docs/connector.md, "A client's answer page"): make or replace its key, read its
   // address for Copy link, or end it. The address is the only place the key travels.

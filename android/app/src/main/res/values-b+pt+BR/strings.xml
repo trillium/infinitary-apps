@@ -6561,6 +6561,8 @@
     <string name="settingsConnectorRefused">Não permitido</string>
     <string name="settingsConnectorRemove">Remover</string>
     <string name="settingsConnectorResume">Retomar</string>
+    <string name="settingsConnectorStatus">Let programs read the first mate\'s status</string>
+    <string name="settingsConnectorStatusNote">A connected program that may read your cards can ask the first mate\'s state, model, context size and last error in one call, without opening Infinitary\'s database or logs.</string>
     <string name="settingsConnectorTitle">Serviços conectados</string>
     <string name="settingsConnectorWaiting">Esperando sua resposta no cartão</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>

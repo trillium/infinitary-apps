@@ -6777,6 +6777,8 @@
     <string name="settingsConnectorRefused">Не разрешено</string>
     <string name="settingsConnectorRemove">Удалить</string>
     <string name="settingsConnectorResume">Продолжить</string>
+    <string name="settingsConnectorStatus">Let programs read the first mate\'s status</string>
+    <string name="settingsConnectorStatusNote">A connected program that may read your cards can ask the first mate\'s state, model, context size and last error in one call, without opening Infinitary\'s database or logs.</string>
     <string name="settingsConnectorTitle">Подключённые программы</string>
     <string name="settingsConnectorWaiting">Ждёт вашего ответа на её карточке</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>

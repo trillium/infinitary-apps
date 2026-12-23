@@ -20,7 +20,13 @@ import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { useEffect, useState } from "react";
 import { copyText } from "../clipboard";
 import { Button } from "../design";
-import { ConnectorZoomRow } from "./ConnectorZoomRow";
+import { ConnectorSwitchRow } from "./ConnectorSwitchRow";
+
+// Stable references, so a row reads again only when the list of services changes.
+const zoomRead = () => window.infinitary.integrations.connectorZoom();
+const zoomSet = (on: boolean) => window.infinitary.integrations.setConnectorZoom(on);
+const statusRead = () => window.infinitary.integrations.connectorStatus();
+const statusSet = (on: boolean) => window.infinitary.integrations.setConnectorStatus(on);
 
 /** The line under a service's name; null when the ticks say it all. */
 function stateWords(service: ConnectorServiceView, ticks: boolean): string | null {
@@ -153,7 +159,22 @@ export function ConnectorsSectionView({
     <div className="fm-forges-box fm-integrations-inbox" data-connectors-section="">
       <div className="fm-integrations-inbox-title">{m.settingsConnectorTitle()}</div>
       <p className="fm-integrations-door-lead">{m.settingsConnectorIntro()}</p>
-      <ConnectorZoomRow changed={services} />
+      <ConnectorSwitchRow
+        changed={services}
+        name="zoom"
+        title={m.settingsConnectorZoom()}
+        note={m.settingsConnectorZoomNote()}
+        read={zoomRead}
+        set={zoomSet}
+      />
+      <ConnectorSwitchRow
+        changed={services}
+        name="status"
+        title={m.settingsConnectorStatus()}
+        note={m.settingsConnectorStatusNote()}
+        read={statusRead}
+        set={statusSet}
+      />
       {services.map((service) => (
         <div key={service.name} className="fm-integrations-door" data-connector={service.name}>
           <div className="fm-integrations-door-line">

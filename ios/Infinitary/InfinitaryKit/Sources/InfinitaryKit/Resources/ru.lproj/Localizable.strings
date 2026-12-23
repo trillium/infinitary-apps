@@ -5470,6 +5470,8 @@
 "settingsConnectorRefused" = "Не разрешено";
 "settingsConnectorRemove" = "Удалить";
 "settingsConnectorResume" = "Продолжить";
+"settingsConnectorStatus" = "Let programs read the first mate's status";
+"settingsConnectorStatusNote" = "A connected program that may read your cards can ask the first mate's state, model, context size and last error in one call, without opening Infinitary's database or logs.";
 "settingsConnectorTitle" = "Подключённые программы";
 "settingsConnectorWaiting" = "Ждёт вашего ответа на её карточке";
 "settingsConnectorZoom" = "Let programs zoom your windows";

@@ -457,6 +457,12 @@ In the **Answer page** row of a client, press **Make link** to put its page onli
 Anyone with the link sees that project's open cards and can press their buttons, each marked **From** the client's name; a button that needs one of your consents stays yours to press.
 **Copy link** copies the same address again, **New link** replaces it and ends the old one, and **End link** closes the page.
 
+### Read the first mate's status
+
+A program allowed to read your cards can also ask for the first mate's status in one call: whether it is working, its model, how large its conversation is now, how often it was compacted and its last error.
+It reads only what Settings, Observe shows, so it never needs to open Infinitary's database or logs through a shell.
+**Let programs read the first mate's status**, in **Connected services**, stops every program from asking; it is on until you turn it off.
+
 ## Log links
 
 **Log links**, in the same list, let another device read your first mate's log in a browser.

@@ -5687,6 +5687,8 @@ settingsConnectorProjectNone
 settingsConnectorRefused		
 settingsConnectorRemove		
 settingsConnectorResume		
+settingsConnectorStatus		
+settingsConnectorStatusNote		
 settingsConnectorTitle		
 settingsConnectorWaiting		
 settingsConnectorZoom		

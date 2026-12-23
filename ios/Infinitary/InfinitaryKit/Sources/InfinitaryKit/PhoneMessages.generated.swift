@@ -5693,6 +5693,8 @@ public enum PhoneMessages {
     public static func `settingsConnectorRefused`() -> String { PhoneWords.format("settingsConnectorRefused", []) }
     public static func `settingsConnectorRemove`() -> String { PhoneWords.format("settingsConnectorRemove", []) }
     public static func `settingsConnectorResume`() -> String { PhoneWords.format("settingsConnectorResume", []) }
+    public static func `settingsConnectorStatus`() -> String { PhoneWords.format("settingsConnectorStatus", []) }
+    public static func `settingsConnectorStatusNote`() -> String { PhoneWords.format("settingsConnectorStatusNote", []) }
     public static func `settingsConnectorTitle`() -> String { PhoneWords.format("settingsConnectorTitle", []) }
     public static func `settingsConnectorWaiting`() -> String { PhoneWords.format("settingsConnectorWaiting", []) }
     public static func `settingsConnectorZoom`() -> String { PhoneWords.format("settingsConnectorZoom", []) }
@@ -14893,6 +14895,8 @@ extension PhoneWords {
         "settingsConnectorRefused": [],
         "settingsConnectorRemove": [],
         "settingsConnectorResume": [],
+        "settingsConnectorStatus": [],
+        "settingsConnectorStatusNote": [],
         "settingsConnectorTitle": [],
         "settingsConnectorWaiting": [],
         "settingsConnectorZoom": [],

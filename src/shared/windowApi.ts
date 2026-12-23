@@ -68,7 +68,7 @@ import type {
   ClaudeTokenMintRequest,
 } from "./claudeTokenFolder";
 import type { ConnectorTick } from "./connector";
-import type { ConnectorZoom } from "./connectorZoom";
+import type { ConnectorSwitch } from "./connectorSwitch";
 import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";
@@ -1656,8 +1656,11 @@ export type FirstmateApi = {
     setConnectorAllowed: (name: string, tick: ConnectorTick) => Promise<IntegrationsView>;
     removeConnector: (name: string) => Promise<IntegrationsView>;
     /** Whether connected programs may zoom Infinitary's windows (Let programs zoom your windows). */
-    connectorZoom: () => Promise<ConnectorZoom>;
-    setConnectorZoom: (on: boolean) => Promise<ConnectorZoom>;
+    connectorZoom: () => Promise<ConnectorSwitch>;
+    setConnectorZoom: (on: boolean) => Promise<ConnectorSwitch>;
+    /** Whether connected programs may read the first mate's status (Let programs read the first mate's status). */
+    connectorStatus: () => Promise<ConnectorSwitch>;
+    setConnectorStatus: (on: boolean) => Promise<ConnectorSwitch>;
     /** Makes (or replaces), reads or ends a client's answer page address; null when it has none. */
     connectorAnswerLink: (
       name: string,

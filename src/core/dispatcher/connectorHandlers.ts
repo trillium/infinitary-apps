@@ -30,6 +30,11 @@ export function connectorHandlers(services: CoreServices): ConnectorHandlers {
       services.connector.store.setZoomOn(on);
       return { on: services.connector.store.zoomOn() };
     },
+    "inf:connector:status:get": () => ({ on: services.connector.store.statusOn() }),
+    "inf:connector:status:set": (on) => {
+      services.connector.store.setStatusOn(on);
+      return { on: services.connector.store.statusOn() };
+    },
     "inf:connector:answer-link": async (name, how, base) => ({
       address: await services.connector.answers.link(name, how, base),
     }),

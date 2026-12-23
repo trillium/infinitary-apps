@@ -98,7 +98,8 @@ export function followHomeCopy(base: UpdateChecker, options: HomeCopyOptions): U
   let busy = false;
   const route = {};
   // Its own folder under the version's name: another route following the same version must not unpack over this route's checked copy.
-  const mark = `${(routes += 1)}`;
+  routes += 1;
+  const mark = String(routes);
   let fetching: AbortController | undefined;
 
   const follow = async (version: string): Promise<AppFollowResult> => {

@@ -6,13 +6,11 @@ import SwiftUI
 /// command never has a path of its own.
 @MainActor final class PhoneRunBridge: PhoneRunScreen {
     struct Cards { let ids: () -> [String]; let front: () -> String?; let page: (Int) -> Void }
-    struct Record { let token: UUID; let tabs: () -> [String]; let shown: () -> String; let show: (String) -> Void }
     struct Pane { let card: String; let press: (PhoneRunButton) -> String? }
 
     private unowned let context: PhoneMessageContext
     weak var session: ReadOnlySession?
     var cards: Cards?
-    var recordHooks: Record?
     var pane: Pane?
     /// Brings Home forward, which the workspace does for its tab or rail.
     var goHome: (() -> Void)?
@@ -21,7 +19,8 @@ import SwiftUI
 
     var openCards: [String] { cards?.ids() ?? [] }
     var frontCard: String? { cards?.front() }
-    var record: PhoneRunRecord? { recordHooks.map { PhoneRunRecord(tabs: $0.tabs(), shown: $0.shown()) } }
+    /// The open record's tabs and the one shown, as a call's voice reads them (`PhoneMessageContext.recordShown`).
+    var record: PhoneRunRecord? { context.recordShown.map { PhoneRunRecord(tabs: $0.tabs, shown: $0.tab) } }
     var messageBoxAvailable: Bool { goHome != nil }
     var changeRefusal: String? { session?.canChange == true ? nil : PhoneWindowRun.Words.outOfReach }
 
@@ -56,7 +55,8 @@ import SwiftUI
         context.pointTask = .init(id: task.id, record: true)
         return .went
     }
-    func show(tab id: String) { recordHooks?.show(id) }
+    /// The open record switches tab as it does for a call's voice (`PhoneMessageContext.voiceTab`).
+    func show(tab id: String) { if let task = context.recordShown?.task { context.voiceTab = .init(task: task, tab: id) } }
     func focusMessageBox() { goHome?(); context.focusComposer = true }
 
     /// Decided from the card in front, which is known before its pane is drawn while the row still moves.

@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "other",
       "title": "Run Infinitary commands on your iPhone or Android phone from a script or voice control",
-      "body": "infinitary-axi window run --on iphone now moves the phone: next and previous card, Go to a card, and the shown card's Done and Decline. The iPhone also goes to a task, chooses a task record's tab and opens the message box. Anything the phone does not have answers that it is not on the phone, and a phone that is not open answers that Infinitary is not open there. The phone needs this version on both sides.",
+      "body": "infinitary-axi window run --on iphone now moves the phone: next and previous card, Go to a card, Go to a task, a task record's tab, the message box, and the shown card's Done and Decline, on the iPhone and on Android. Anything the phone does not have answers that it is not on the phone, and a phone that is not open answers that Infinitary is not open there. The phone needs this version on both sides.",
       "noPicture": "A command moves the phone through the same cards and buttons a tap does, so no new view appears.",
       "noDocsSite": "The docs site pages for connecting an assistant say commands run on a screen you name; which commands each phone has is kept in the app's own docs.",
       "provenance": { "origin": "change" }

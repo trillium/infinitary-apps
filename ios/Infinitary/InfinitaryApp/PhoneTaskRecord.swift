@@ -21,7 +21,6 @@ struct PhoneTaskRecord: View {
     @State private var crewUnreadable = false
     @State private var live: PhoneCrewLive?
     @State private var tab = "info"
-    @State private var recordToken: UUID?
     /// The Files tab's thumbnails by served name, kept here so a return to the tab draws them without reading again.
     @State private var fileThumbnails: [String: UIImage] = [:]
     @State private var draft = ""
@@ -100,17 +99,7 @@ struct PhoneTaskRecord: View {
             .phoneOneRowBar()
             // INF-589 item 12: a soft tap once the computer accepts a change from the record.
             .sensoryFeedback(.phone, trigger: sent)
-            .onAppear {
-                messageContext.taskID = initial.id
-                // FORK-446: the first mate's tab commands choose among this record's tabs, as a tap on the strip does.
-                let token = UUID()
-                messageContext.runs.recordHooks = PhoneRunBridge.Record(
-                    token: token,
-                    tabs: { PhoneRecord.tabs(task).map(\.id) },
-                    shown: { PhoneRecord.tabs(task).contains { $0.id == tab } ? tab : "info" },
-                    show: { tab = $0 })
-                recordToken = token
-            }
+            .onAppear { messageContext.taskID = initial.id }
             // A call's voice opens a tab of the record in front, as the Mac's record tab keys do.
             .onChange(of: messageContext.voiceTab, initial: true) { _, asked in
                 guard let asked, asked.task == task.id, asked.tab == "info" || tabs.contains(where: { $0.id == asked.tab }) else { return }
@@ -118,10 +107,7 @@ struct PhoneTaskRecord: View {
             }
             .onChange(of: PhoneMessageContext.RecordShown(task: task.id, tabs: tabs.isEmpty ? ["info"] : tabs.map(\.id), tab: shown),
                       initial: true) { _, record in messageContext.recordShown = record }
-            .onDisappear {
-                if messageContext.recordShown?.task == task.id { messageContext.recordShown = nil }
-                if messageContext.runs.recordHooks?.token == recordToken { messageContext.runs.recordHooks = nil }
-            }
+            .onDisappear { if messageContext.recordShown?.task == task.id { messageContext.recordShown = nil } }
             .task(id: "\(session.contact)|\(shown)") {
                 guard session.contact == "in-reach" else { return }
                 // Only the open record polls; the board follows pushes. Transcript writes may follow their event.

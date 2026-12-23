@@ -1549,17 +1549,6 @@ class PhoneScreensTest : PhoneScreenFixture() {
     @Test @Config(qualifiers = WIDE) fun messageBoxOnAWideTablet() = pictureMessageBoxAndConversation("wide")
 
 
-    /** The first mate's `inf:view:ask` live frame, as the core sends it to this phone. */
-    private fun ask(computer: StandInComputer, id: String, vararg words: Any?) = computer.frame(
-        "t" to "live", "channel" to "inf:view:ask",
-        "payload" to mapOf("id" to id, "deviceId" to "phone-1", "channel" to "inf:window:run", "args" to words.toList()),
-    )
-
-    private fun answerTo(computer: StandInComputer, id: String): JsonElement {
-        until { computer.invokes.any { it["channel"].text == PhoneCardRequest.`viewAnswer`.raw && it["args"].list[0].text == id } }
-        return computer.invokes.last { it["channel"].text == PhoneCardRequest.`viewAnswer`.raw && it["args"].list[0].text == id }["args"].list[1]["result"]!!
-    }
-
     /** FORK-446: next card, over the real session and Home, pages the row as the chevron does and answers by `inf:view:answer`. */
     @Test fun aWindowRunNextCardPagesHomeAndIsAnswered() {
         val computer = StandInComputer()
@@ -1632,5 +1621,50 @@ class PhoneScreensTest : PhoneScreenFixture() {
         until { computer.invokes.any { it["channel"].text == PhoneCardRequest.`act`.raw } }
         val act = computer.invokes.last { it["channel"].text == PhoneCardRequest.`act`.raw }
         assertEquals(listOf("c-two", "later"), act["args"].list.take(2).map { it.text })
+    }
+
+    private val noteCard = PhoneJson.obj(
+        "id" to JsonPrimitive("c-note"), "title" to JsonPrimitive("The tide note"), "author" to JsonPrimitive("firstmate"),
+        "body" to JsonPrimitive("<p>The next tide is in the morning.</p>"), "actions" to JsonArray(emptyList()),
+        "noteDone" to PhoneJson.obj("label" to JsonPrimitive("Got it"), "restWords" to JsonPrimitive("Got it"), "closesTask" to JsonPrimitive(false)),
+        "lifecycleId" to JsonPrimitive("life-note-3"), "offerId" to JsonPrimitive("offer-note-3"),
+    )
+
+    /** While Tasks shows, Home is not composed; a card command brings it forward and moves it, as the card links do. */
+    @Test fun aWindowRunNextCardWhileTasksShowsBringsHomeForwardAndMovesIt() {
+        val computer = StandInComputer()
+        inReach(computer)
+        compose.onNodeWithTag("tab-tasks").performClick()
+        ask(computer, "ask-12", "cards.next")
+        assertEquals("ran", answerTo(computer, "ask-12")["message"].text)
+        until { compose.onAllNodesWithText(PhoneMessages.`phoneCardsPagerPosition`(`position` = "2", `total` = "2")).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    /** Go to a task opens its record as a tap on its row does, and its tabs answer from there. */
+    @Test fun aWindowRunGoesToATaskAndShowsATabOfItsRecord() {
+        val board = reading("several projects")["board"]!!
+        val task = board["tasks"].list.first { it["waitingCardId"].text == null && it["parentId"].text == null }
+        val id = task["id"].text!!
+        val computer = StandInComputer(mapOf(
+            PhoneRequest.`board`.raw to board, PhoneRequest.`detail`.raw to task, PhoneRequest.`crew`.raw to crewmateSession(id, emptyList()),
+        ))
+        inReach(computer)
+        ask(computer, "ask-13", "tasks.go-to", false, "here", task["key"].text)
+        assertEquals("ran", answerTo(computer, "ask-13")["message"].text)
+        until { computer.answer(); compose.onAllNodesWithTag("task-record-title").fetchSemanticsNodes().isNotEmpty() }
+        until { computer.answer(); compose.onAllNodesWithTag("record-tab-cards").fetchSemanticsNodes().isNotEmpty() }
+        ask(computer, "ask-14", "cards.show-cards")
+        assertEquals("ran", answerTo(computer, "ask-14")["message"].text)
+        until { computer.answer(); runCatching { compose.onNodeWithTag("record-tab-cards").assertIsSelected() }.isSuccess }
+    }
+
+    /** The message box command brings Home forward from another tab. */
+    @Test fun aWindowRunMessageBoxBringsHomeForward() {
+        val computer = StandInComputer()
+        inReach(computer)
+        compose.onNodeWithTag("tab-tasks").performClick()
+        ask(computer, "ask-15", "focus.main-message")
+        assertEquals("ran", answerTo(computer, "ask-15")["message"].text)
+        until { compose.onAllNodesWithText(PhoneMessages.`phoneCardsPagerPosition`(`position` = "1", `total` = "2")).fetchSemanticsNodes().isNotEmpty() }
     }
 }

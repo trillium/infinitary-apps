@@ -727,15 +727,6 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "contributors.yml:paths",
     "contributor-stop.yml:watch",
     "contributor-stop.yml:stop",
-    // The contributor agreement check, which holds a write token for an
-    // outside pull request (docs/public-ci.md, "Outside contributors").
-    "contributor-agreement.yml:check",
-    // The check-file flag, which holds a write token for an outside pull
-    // request (docs/public-ci.md, "Outside contributors").
-    "check-file-flag.yml:flag",
-    // The Careful review check, which holds a write token for an outside
-    // pull request (docs/public-ci.md, "The Careful review check").
-    "careful-review-check.yml:check",
     // The feedback labels, which hold a write token on any new issue
     // (docs/feedback.md, "Triage").
     "feedback-labels.yml:label",
@@ -757,11 +748,46 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "mac-placement-probe.yml:when-cancelled",
     "mac-placement-probe.yml:on-failure",
     "mac-placement-probe.yml:verdict",
-    // The fork's ledger: the naming job holds a write token for main, and its
-    // pull request check runs a few Git reads (.capabilities/README.md).
+    // The fork's ledger: the naming job holds a write token for main (.capabilities/README.md).
     "fork-ledger.yml:name-landed",
+  ];
+  // The fork's intake kind (.capabilities/intake-checks-on-the-fork-runner.md):
+  // write-token checks that install nothing, which LINUX_QUEUES may send to
+  // the fork's own Linux runner for this project's own pull requests, and the
+  // two a maintainer starts by hand, while an outside pull request and every
+  // comment keep hosted Ubuntu (docs/public-ci.md, "Outside contributors").
+  const intake = [
+    "contributor-agreement.yml:check",
+    "check-file-flag.yml:flag",
+    "careful-review-check.yml:check",
     "fork-ledger.yml:entry",
   ];
+  const handStarted = ["check-file-flag.yml:flag", "careful-review-check.yml:check"];
+  const repository = "infinitary-labs/infinitary-apps";
+  const pull = (head: string) => ({
+    repository,
+    event_name: "pull_request_target",
+    event: { pull_request: { number: 304, head: { repo: { full_name: head } } } },
+  });
+  const intakeEvents = {
+    own: pull(repository),
+    outside: pull("contributor/infinitary-apps"),
+    comment: {
+      repository,
+      event_name: "issue_comment",
+      event: {
+        issue: {
+          number: 304,
+          pull_request: { url: `https://api.github.com/repos/${repository}/pulls/304` },
+        },
+        comment: {
+          body: "I agree that my submission is governed by the Contributor License Agreement",
+        },
+      },
+    },
+    hand: { repository, event_name: "workflow_dispatch", event: { inputs: { pull: "304" } } },
+  };
+  const intakeSeen = new Set<string>();
   // INF-9050 (arm64-build-check): ARM64 Linux package jobs always run on
   // GitHub's free ubuntu-24.04-arm runner, never on x64 LINUX_RUNNER.
   const hostedAlwaysArm64 = ["linux-packages.yml:build-arm64", "linux-packages.yml:check-arm64"];
@@ -856,6 +882,32 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
         if (typeof hosted !== "string" || !hosted.startsWith("ubuntu-")) continue;
         const name = `${file}:${id} ${JSON.stringify(entry)}`;
         linux.push(name);
+        if (intake.includes(`${file}:${id}`)) {
+          intakeSeen.add(`${file}:${id}`);
+          const at = (github: Record<string, unknown>, vars: Record<string, string>) =>
+            evaluate(job["runs-on"] ?? "", { vars, github, matrix: entry, inputs: {}, needs: {} });
+          const elsewhere: Record<string, string>[] = [
+            {},
+            { LINUX_QUEUES: "{}" },
+            { LINUX_RUNNER: "shell-pc-linux" },
+            ...Object.keys(queues).map((kind) => ({
+              LINUX_QUEUES: JSON.stringify({ [kind]: `q-${kind}` }),
+            })),
+          ];
+          for (const vars of elsewhere)
+            for (const [event, github] of Object.entries(intakeEvents))
+              expect(at(github, vars), `${name} ${event} ${JSON.stringify(vars)}`).toBe(
+                "ubuntu-24.04",
+              );
+          const queue = { LINUX_QUEUES: JSON.stringify({ intake: "q-intake" }) };
+          expect(at(intakeEvents.own, queue), name).toBe("q-intake");
+          expect(at(intakeEvents.outside, queue), name).toBe("ubuntu-24.04");
+          expect(at(intakeEvents.comment, queue), name).toBe("ubuntu-24.04");
+          expect(at(intakeEvents.hand, queue), name).toBe(
+            handStarted.includes(`${file}:${id}`) ? "q-intake" : "ubuntu-24.04",
+          );
+          continue;
+        }
         if (hostedAlways.includes(`${file}:${id}`)) {
           expect(hosted, name).toBe("ubuntu-24.04");
           expect(runner({ LINUX_RUNNER: "shell-pc-linux" }), name).toBe("ubuntu-24.04");
@@ -899,6 +951,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
       .flatMap(([kind, jobs]) => jobs.map((job) => `${kind} ${job}`))
       .toSorted(),
   );
+  expect([...intakeSeen].toSorted()).toEqual(intake.toSorted());
   // The jobs the plan named, so a job the check could not read is not missed.
   for (const job of [
     "ci.yml:unit-tests",

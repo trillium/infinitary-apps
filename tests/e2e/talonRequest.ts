@@ -53,48 +53,61 @@ export async function hatInside(page: Page, within: Locator, word: string): Prom
 export function talonClient(app: ElectronApplication, temp: string) {
   const folder = communicationDir({ TMPDIR: temp });
   let sent = 0;
+  /** Says "take" with a scope around a hat's word, as one phrase, and returns the error of the answer, or null. */
+  async function answerTo(
+    hat: SpokenHat,
+    scopeType: Record<string, unknown>,
+  ): Promise<string | null> {
+    const response = join(folder, "response.json");
+    rmSync(response, { force: true });
+    writeFileSync(join(folder, "signals", "prePhrase"), "");
+    const uuid = `00000000-0000-4000-8000-${String(++sent).padStart(12, "0")}`;
+    writeFileSync(
+      join(folder, "request.json"),
+      JSON.stringify({
+        uuid,
+        commandId: "cursorless.command",
+        args: [
+          {
+            version: 7,
+            spokenForm: "",
+            usePrePhraseSnapshot: true,
+            action: {
+              name: "setSelection",
+              target: {
+                type: "primitive",
+                mark: { type: "decoratedSymbol", symbolColor: hat.style, character: hat.char },
+                modifiers: [{ type: "containingScope", scopeType }],
+              },
+            },
+          },
+        ],
+        returnCommandOutput: false,
+        waitForFinish: true,
+      }),
+    );
+    await pressWindowKey(app, "F17", ["meta", "shift"]);
+    await expect
+      .poll(() => existsSync(response) && readFileSync(response, "utf8").endsWith("\n"), {
+        timeout: 30_000,
+      })
+      .toBe(true);
+    const answer = JSON.parse(readFileSync(response, "utf8")) as {
+      uuid: string;
+      error: string | null;
+    };
+    expect(answer.uuid).toBe(uuid);
+    return answer.error;
+  }
   return {
+    answerTo,
     /** Returns once the app has made the folder; Talon's client writes nothing before that. */
     async ready(): Promise<void> {
       await expect.poll(() => existsSync(folder), { timeout: 30_000 }).toBe(true);
     },
-    /** Says "take" with a scope around a hat's word, as one phrase, and expects an answer with no error. */
+    /** `answerTo`, for a take that must work. */
     async take(hat: SpokenHat, scopeType: Record<string, unknown>): Promise<void> {
-      const response = join(folder, "response.json");
-      rmSync(response, { force: true });
-      writeFileSync(join(folder, "signals", "prePhrase"), "");
-      const uuid = `00000000-0000-4000-8000-${String(++sent).padStart(12, "0")}`;
-      writeFileSync(
-        join(folder, "request.json"),
-        JSON.stringify({
-          uuid,
-          commandId: "cursorless.command",
-          args: [
-            {
-              version: 7,
-              spokenForm: "",
-              usePrePhraseSnapshot: true,
-              action: {
-                name: "setSelection",
-                target: {
-                  type: "primitive",
-                  mark: { type: "decoratedSymbol", symbolColor: hat.style, character: hat.char },
-                  modifiers: [{ type: "containingScope", scopeType }],
-                },
-              },
-            },
-          ],
-          returnCommandOutput: false,
-          waitForFinish: true,
-        }),
-      );
-      await pressWindowKey(app, "F17", ["meta", "shift"]);
-      await expect
-        .poll(() => existsSync(response) && readFileSync(response, "utf8").endsWith("\n"), {
-          timeout: 30_000,
-        })
-        .toBe(true);
-      expect(JSON.parse(readFileSync(response, "utf8"))).toMatchObject({ uuid, error: null });
+      expect(await answerTo(hat, scopeType)).toBeNull();
     },
   };
 }

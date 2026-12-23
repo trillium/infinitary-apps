@@ -3,6 +3,7 @@ import { expect, test } from "vitest";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { allocateOver } from "../../src/renderer/src/hats/hatAllocator";
 import { type HatLine, scanHatLines } from "../../src/renderer/src/hats/hatTargets";
+import { CARD_PAGE_WORDS } from "../../src/renderer/src/hats/windowEditor";
 import { trackFrame } from "../../src/renderer/src/plugins/frames/frameFocus";
 import {
   command,
@@ -24,13 +25,13 @@ installDoorPage();
 const ITEM = { type: "collectionItem" };
 const pair = (delimiter: string) => ({ type: "surroundingPair", delimiter });
 
-/** Takes the scope around a hat's word, or, with `at`, around the place that modifier names in it. */
-async function take(
+/** The door's answer to a take of the scope around a hat's word, or, with `at`, around the place that modifier names in it. */
+function answerTo(
   scopeType: Record<string, unknown>,
   target: ReturnType<typeof takeHatTarget>,
   at: Record<string, unknown>[] = [],
 ) {
-  const answer = await runCommandServerRequest(
+  return runCommandServerRequest(
     "cursorless.command",
     [
       command({
@@ -40,7 +41,10 @@ async function take(
     ],
     noCommands,
   );
-  expect(answer).toMatchObject({ ran: true, message: "Done" });
+}
+
+async function take(...asked: Parameters<typeof answerTo>) {
+  expect(await answerTo(...asked)).toMatchObject({ ran: true, message: "Done" });
 }
 
 const selected = () => window.getSelection()?.toString().replaceAll("\n\n", "\n");
@@ -83,10 +87,21 @@ test("take item and take quad on a later line of a code block select that line's
   expect(selected()).toBe('"two words"');
 });
 
-test("a card's words take their pair and their item through the card's own page", async () => {
-  mount(`<p>Window words here.</p>`);
+/**
+ * Runs `run` over the window's own lines with a stand-in card page's lines put
+ * among them by `order`, as the overlay sorts both down the window. `hat` names
+ * a word's hat, and `asked` holds what the card's page was asked to do.
+ */
+async function withCardLines(
+  html: string,
+  order: (own: HatLine[], card: (text: string) => HatLine) => HatLine[],
+  run: (
+    hat: (word: string) => ReturnType<typeof takeHatTarget>,
+    asked: Record<string, unknown>[],
+  ) => Promise<void>,
+) {
+  mount(html);
   const scan = scanHatLines();
-  const [windowLine] = scan.lines as [HatLine];
   const frame = document.createElement("iframe");
   document.body.append(frame);
   const asked: Record<string, unknown>[] = [];
@@ -98,31 +113,89 @@ test("a card's words take their pair and their item through the card's own page"
     hatsReadSeq: () => 7,
     returnFocus: () => {},
   } as never);
-  const text = "Sizes are (small, medium, large) today";
-  const cardLine = {
-    ...windowLine,
-    text,
-    owner: {},
-    ownerText: text,
-    segments: [],
-    shown: { from: 0, to: text.length },
-    inFrame: { frame, seq: 7, index: 3, scale: 1, writable: 0 },
-  } as unknown as HatLine;
+  let index = 3;
+  const card = (text: string) =>
+    ({
+      ...(scan.lines[0] as HatLine),
+      text,
+      owner: {},
+      ownerText: text,
+      segments: [],
+      shown: { from: 0, to: text.length },
+      inFrame: { frame, seq: 7, index: index++, scale: 1, writable: 0 },
+    }) as unknown as HatLine;
   try {
-    const hats = allocateOver([windowLine, cardLine], DEFAULT_HATS, { x: 0, y: 0 });
-    const hat = hats.find((one) => one.token.text === "medium");
-    const target = takeHatTarget(hat && { style: hat.hatStyle, grapheme: hat.grapheme });
-    await take(pair("parentheses"), target);
-    await take(ITEM, target);
-    expect(asked.map(({ act, line, word }) => ({ act, line, word }))).toEqual([
-      { act: "take", line: 3, word: "(small, medium, large)" },
-      { act: "take", line: 3, word: "medium" },
-    ]);
+    const hats = allocateOver(order(scan.lines, card), DEFAULT_HATS, { x: 0, y: 0 });
+    await run((word) => {
+      const hat = hats.find((one) => one.token.text === word);
+      return takeHatTarget(hat && { style: hat.hatStyle, grapheme: hat.grapheme });
+    }, asked);
   } finally {
     stop();
     frame.remove();
     scan.release();
   }
+}
+
+test("a card's words take their pair and their item through the card's own page", async () => {
+  await withCardLines(
+    `<p>Window words here.</p>`,
+    (own, card) => [...own, card("Sizes are (small, medium, large) today")],
+    async (hat, asked) => {
+      await take(pair("parentheses"), hat("medium"));
+      await take(ITEM, hat("medium"));
+      expect(asked.map(({ act, line, word }) => ({ act, line, word }))).toEqual([
+        { act: "take", line: 3, word: "(small, medium, large)" },
+        { act: "take", line: 3, word: "medium" },
+      ]);
+    },
+  );
+});
+
+/** Lines of a card's code that names no language, with two of the window's own drawn at heights between them. */
+const beside = (own: HatLine[], card: (text: string) => HatLine): HatLine[] => [
+  card("function add(first) {"),
+  own[0] as HatLine,
+  card("return first;"),
+  own[1] as HatLine,
+  card("}"),
+];
+const ROWS = `<p>Panel row one</p><p>Panel row two</p>`;
+
+/** Intent (the review of FORK-959): a take the window cannot make is refused in words, never answered with the words beside it. */
+test("take curly over several lines of a card's unnamed code is refused with window words beside it", async () => {
+  await withCardLines(ROWS, beside, async (hat, asked) => {
+    expect(await answerTo(pair("curlyBrackets"), hat("return"))).toEqual({
+      ran: false,
+      message: CARD_PAGE_WORDS,
+    });
+    expect(selected()).toBe("");
+    expect(asked).toEqual([]);
+  });
+});
+
+/** Intent (docs/talon-door.md, "take file"): the whole file is the window's own words, whatever cards its first and last lines are in. */
+test("take file selects the window's words when a card holds the first and the last line", async () => {
+  await withCardLines(ROWS, beside, async (hat, asked) => {
+    await take({ type: "document" }, hat("two"));
+    expect(selected()).toBe("Panel row one\nPanel row two");
+    expect(asked).toEqual([]);
+  });
+});
+
+/** Intent (the review of FORK-959): a pair over several of the window's lines holds the words between its two ends, not those of a column beside them. */
+test.each([
+  ["a block of code that names no language", (code: string) => `<pre>${code}</pre>`],
+  [
+    "a message that keeps its line breaks",
+    (code: string) => `<div style="white-space: pre-wrap">${code}</div>`,
+  ],
+])("take curly in %s leaves out the column beside it", async (_, column) => {
+  mount(
+    `<div style="display: flex; line-height: 20px"><div style="width: 300px">${column("function add(first) {\n  return first;\n}")}</div><div><div>Other row one</div><div>Other row two</div><div>Other row three</div><div>Other row four</div></div></div>`,
+  );
+  await take(pair("curlyBrackets"), hatOn("return"));
+  expect(selected()).toBe("{\n  return first;\n}");
 });
 
 /** Intent (FORK-959): for a place between characters the engine searches one character to each side, which at a line's start is the line above. */

@@ -641,6 +641,10 @@ export class WindowEditor extends WindowEditorBase {
     if (!this.lines[start.line] || !this.lines[end.line]) return;
     let reachable = false;
     for (let at = start.line; at <= end.line; at++) if (!this.lines[at]?.inFrame) reachable = true;
+    const whole = this.document.getText(first).trim() === this.document.getText().trim();
+    // A range between two places in cards names the cards' words, so the window's lines drawn between them are not
+    // its words. The whole file is the window's own, whatever lines are its first and last.
+    if (!whole && this.cardLine(start.line) && this.cardLine(end.line)) reachable = false;
     if (!reachable) {
       // A take, pre or post (SetSelection passes highlightWord) goes to the card's own cursor (`cardTake.ts`).
       const setting = opts?.focusEditor === true && opts.highlightWord !== undefined;
@@ -699,10 +703,15 @@ export class WindowEditor extends WindowEditorBase {
     // so it runs from the earliest place one of the lines starts to the latest place one ends.
     let from: Point | null = null;
     let to: Point | null = null;
+    // Lines run down the window, so another column's lines can lie between the two ends: only those in the
+    // smallest element that holds both ends count, unless the range is the whole file.
+    const holder = whole ? undefined : this.holderOf(start, end);
     for (let at = start.line; at <= end.line; at++) {
       const line = this.lines[at];
       // A line between the two ends whose text changed holds no place to start or end at.
       if (!line || line.inFrame || this.moved(at)) continue;
+      const between = at > start.line && at < end.line;
+      if (between && holder && !holder.contains(this.elementOf(at) ?? null)) continue;
       const wanted = at === start.line ? start.character : 0;
       const last = at === end.line ? end.character : line.text.length;
       const head =
@@ -720,6 +729,14 @@ export class WindowEditor extends WindowEditorBase {
     const selection = window.getSelection();
     selection?.removeAllRanges();
     selection?.addRange(range);
+  }
+
+  /** The smallest element that holds both ends of a range; none when an end is in a card's page. */
+  private holderOf(start: Position, end: Position): Element | undefined {
+    const tail = this.elementOf(end.line, Math.max(end.character - 1, 0));
+    let holder = tail && this.elementOf(start.line, start.character);
+    while (holder && tail && !holder.contains(tail)) holder = holder.parentElement ?? undefined;
+    return holder;
   }
 
   /** Takes the words of a block of code in a card's page that run over several of its lines, which the page selects as one. */

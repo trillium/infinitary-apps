@@ -5,7 +5,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody, cardBodyElement } from "./frames";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
-import { showCard, shownCard } from "./stack";
+import { cardThread, showCard, shownCard } from "./stack";
 import { hatInside, talonClient } from "./talonRequest";
 
 /**
@@ -18,6 +18,7 @@ import { hatInside, talonClient } from "./talonRequest";
 
 const SIZES = "Pick a size (small, very medium, large) today";
 const COLORS = "Then choose colors (amber, violet) instead";
+const PLAIN = "Read the code that names no language";
 const BODY = "{\n  return send(first, second);\n}";
 
 function seedCards(userDataDir: string): void {
@@ -45,6 +46,22 @@ function seedCards(userDataDir: string): void {
       body: "<p>Plain words.</p>",
       priority: 10,
     });
+    cards.upsert({
+      ...base,
+      id: "card-pairs-plain",
+      title: PLAIN,
+      body: `<pre><code>function plain(first) {\n${"  call(first);\n".repeat(8)}  return first;\n}</code></pre>`,
+      priority: 5,
+    });
+    // The thread opens beside the card, and its later lines are drawn as high as the code's.
+    for (const [who, text] of [
+      ["captain", "Does it call eight times?"],
+      ["firstmate", "Yes, once for each part."],
+      ["captain", "Then keep it."],
+      ["firstmate", "Kept, alongside the note."],
+      ["captain", "Thank you."],
+    ] as const)
+      cards.appendMessage({ cardId: "card-pairs-plain", who, text });
   } finally {
     db.close();
   }
@@ -54,6 +71,11 @@ const ROUND = { type: "surroundingPair", delimiter: "parentheses" };
 const CURLY = { type: "surroundingPair", delimiter: "curlyBrackets" };
 const QUAD = { type: "surroundingPair", delimiter: "doubleQuotes" };
 const ITEM = { type: "collectionItem" };
+
+const topOfHat = (page: Page, word: string) =>
+  page
+    .locator(`[data-hats-overlay] [data-hat-word="${word}"]`)
+    .evaluate((hat) => hat.getBoundingClientRect().top);
 
 const windowSelection = (page: Page) => page.evaluate(() => String(window.getSelection()));
 
@@ -113,6 +135,18 @@ test("take round, curly, quad and item select what they name in the window, a ca
       await showCard(page, COLORS);
       await talon.take(await hatInside(page, title(COLORS), "violet"), ROUND);
       await expect.poll(() => windowSelection(page)).toBe("(amber, violet)");
+    });
+
+    await test.step("not over several lines of code that names no language, with the window's words beside it", async () => {
+      await showCard(page, PLAIN);
+      const code = cardBodyElement(page, PLAIN);
+      await hatInside(page, cardThread(page, "card-pairs-plain"), "alongside");
+      const hat = await hatInside(page, code, "return");
+      expect(await topOfHat(page, "alongside")).toBeGreaterThan(await topOfHat(page, "plain"));
+      expect(await topOfHat(page, "alongside")).toBeLessThan(await topOfHat(page, "return"));
+      const before = await windowSelection(page);
+      expect(await talon.answerTo(hat, CURLY)).toContain("more than one line of a card's own page");
+      expect(await windowSelection(page)).toBe(before);
     });
 
     await test.step("in the message box, typed in between two commands", async () => {

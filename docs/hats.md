@@ -154,6 +154,7 @@ The file holds only the lines in view, as everything in view is what wears a hat
 The window and a card's bridge name a block by its `pre`: the language comes from a `language-ts` or `lang-py` class or a `data-language` on the `pre` or its `code`, read by `codeLanguageOf` (`src/shared/codeLanguages.ts`, which also lists the 13 language ids and the grammar each uses: TypeScript, TSX, JavaScript, JSX, Python, JSON, JSON with comments, CSS, HTML, shell, YAML, Go and Rust).
 The card-authoring text asks an agent to write each block as `<pre><code class="language-ts">` (`src/core/prompts/cardContract.ts`), so a block on a real card is meant to name its language.
 A block that names no such language stays plain text in the page's editor, where only the scopes that read text alone work, pairs and items among them.
+In a card's page such a block gives up only what sits on one of its lines: a pair over several of them, such as "curly" on a function's body, is refused in words, since the page selects several lines only in a block that names its language.
 `editorsOf` (`hatAllocator.ts`) makes each named block an editor of its own (`windowEditor.ts`, `code:<n>`, stable while the page changes), so its lines are the file the grammar parses, and its words rank by distance down the window's text beside the page's, through `sharedRanking`.
 A crewmate's Edit diff is a block too, when its path names a language: its added and unchanged rows are the file, and its removed rows stay plain text outside it.
 A card page's blocks arrive as the `code` pair (block id, language) on each `hats-lines` line (`frameHatsScript.ts`); a line's blank neighbours are not read, so the parsed file has no blank lines.
@@ -164,9 +165,10 @@ The grammars, parser wasm and queries are built into the renderer's assets and a
 A take that runs over several lines of a card's block selects them as one, inside that block only: `hats-act` carries the later line (`lineEnd`, `endTo`, `endWord`), and the page refuses it, in words, when either end moved or the later line is in another block or in prose.
 While Cursorless uses the card cursor is on, a take over several lines of a block in the shown card's body is one visual selection instead, as any other take on those words is; this block take applies while the switch is off, and on a panel's page or a past card.
 Code is read-only, so scopes select, copy and flash there and the edits stay refused in words.
-Pairs ("round", "curly", "quad" and the rest) and the comma-separated item need no grammar: Cursorless finds them by searching a document's whole text, so they work on the page's words, a card's words, a block of code and a text box alike.
+Pairs ("round", "curly", "quad" and the rest) and the comma-separated item need no grammar: Cursorless finds them by searching a document's whole text, so they work on the page's words, a card's words, a block of code and a text box alike, over several lines of a card only in a block that names its language.
 That search counts characters through `getText()`, so `WindowDocument` (`windowEditor.ts`) gives and takes offsets in that same text.
 Cursorless keeps the last pairs and items it found by a document's address and version, and the window makes new documents for each command, so the Talon door clears what it kept before each one (`commandServer/runRequest.ts`).
+Lines run down the window whatever column they are in, so a range over several of the window's own lines leaves out the lines another column draws between its two ends (`WindowEditor.setSelections`).
 
 ## Cursorless on the card cursor
 
@@ -209,7 +211,7 @@ Vertical ranges, a compound target that needs a cursor on each of several target
 `src/shared/hats.test.ts` holds the model and the key resolution.
 `src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls or the text above it changes, which letters stay bare, and the word separators splitting or joining an identifier.
 `src/renderer/src/commandServer/webTreeSitter.test.ts` runs Cursorless's own queries over each bundled grammar and finds a scope in a sample of each language.
-`tests/browser/cursorless-door-pairs.test.ts` takes pairs and items on the page's words, a card's words, code and a message box, and again after the text changed since the last command, and `tests/e2e/cursorless-pair-scopes.spec.ts` does so in the built app.
+`tests/browser/cursorless-door-pairs.test.ts` takes pairs and items on the page's words, a card's words, code and a message box, and again after the text changed since the last command, and over several lines with other words beside them, and `tests/e2e/cursorless-pair-scopes.spec.ts` does so in the built app.
 `tests/browser/cursorless-door-code.test.ts` runs "take funk" and "take key" on code in a real layout, and `tests/e2e/cursorless-code-scopes.spec.ts` runs it in a card of the packaged window under its own policy.
 `src/core/storage/settingsStore.test.ts` holds the separators row's default, a row it cannot read, and that saving it leaves the hats row alone; `src/shared/hatsActions.test.ts` holds the first mate's `cursorless-engine` line.
 `src/renderer/src/hats/hatsState.test.ts` holds the switch, the toggle and the key recording.

@@ -612,6 +612,12 @@ Spacing the window's lines apart while Cursorless hats show (`docs/hats.md`, "Li
 It is part of the look rather than the `hats` row, whose strict schema an older build would refuse whole if it met a new field.
 The appearance it hands a view carries `hatsLineHeight` only for a view whose hello lists the `hats-line-height` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## Cursorless uses the card cursor
+
+Whether a Cursorless take or pre or post on a card body's words starts the card's visual mode or cursor (`docs/hats.md`, "Cursorless on the card cursor") is the `cursorless-card-cursor` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build never meets it.
+It is part of the look rather than the `hats` row, whose strict schema an older build would refuse whole if it met a new field.
+The appearance it hands a view carries `cursorlessCardCursor` only for a view whose hello lists the `cursorless-card-cursor` change (`unreadLook`).
+
 ## Task keys
 
 Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.

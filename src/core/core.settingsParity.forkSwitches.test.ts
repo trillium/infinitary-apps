@@ -157,4 +157,22 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(await appearance()).toEqual(was);
     expect(on.lines).toEqual(["line height for hats on"]);
   });
+
+  // FORK-1321's plan, under the standing rule that a fork feature sits behind a setting on by
+  // default: the first mate reads Cursorless using the card cursor on and turns it off and on.
+  it("reads Cursorless using the card cursor on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "cursorless-card-cursor",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("cursorless-card-cursor", { on: false });
+    expect(await appearance()).toEqual({ ...was, cursorlessCardCursor: false });
+    expect(off.lines).toEqual(["Cursorless uses the card cursor off"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("cursorless-card-cursor", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["Cursorless uses the card cursor on"]);
+  });
 });

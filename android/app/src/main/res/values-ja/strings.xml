@@ -3748,6 +3748,7 @@
     <string name="panelChangeCrewSlots">クルーのモデル</string>
     <string name="panelChangeCrewSlotsReset">クルーのモデルをリセット</string>
     <string name="panelChangeCrewSpeed">クルーの速度</string>
+    <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
     <string name="panelChangeCustomConnectionFile">接続ファイル</string>
     <string name="panelChangeDecisionModel">判断モデル</string>
     <string name="panelChangeDecisionUseOff">判断モデルの用途を一つオフにする</string>
@@ -7104,6 +7105,8 @@
     <string name="settingsKeyboardClashSame">%2$s はすでに%3$s「%1$s」を実行します</string>
     <string name="settingsKeyboardClashStarts">%2$s は%3$s「%1$s」を実行し、このキーで始まります</string>
     <string name="settingsKeyboardCursorless">Cursorless</string>
+    <string name="settingsKeyboardCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="settingsKeyboardCursorlessCardCursorDescription">A take, pre or post on the words of a card moves the card\'s own cursor or selection, so your keys carry on from it.</string>
     <string name="settingsKeyboardCursorlessCheatsheet">Cheatsheet panel</string>
     <string name="settingsKeyboardCursorlessCheatsheetDescription">Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.</string>
     <string name="settingsKeyboardCursorlessColors">帽子の色</string>

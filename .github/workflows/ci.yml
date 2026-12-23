@@ -83,6 +83,9 @@ on:
   # Each push of a task's branch; the app's own batch branches
   # (infinitary-batch/*), check-only branches (tmp/**) and main start nothing
   # here (docs/testing.md, "A diagnostic branch").
+  # With the repository variable CI_PULL_REQUEST_ONLY set to true, a push
+  # starts only journeys-list (and the journeys it lists); the pull request
+  # runs the rest.
   push:
     branches:
       - "inf/**"
@@ -119,7 +122,7 @@ jobs:
   # only reached-tests-wide-parts waits, for the code checks' count of the
   # parts past the ones that start at once.
   code-checks:
-    if: ${{ !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) }}
+    if: ${{ !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) && !(github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true') }}
     name: ${{ github.event_name == 'pull_request' && 'Pull request · Code checks (Linux)' || github.event_name == 'push' && 'Branch push · Code checks (Linux)' || 'Manual request · Code checks (Linux)' }}
     # An outside contributor's pull request takes hosted Ubuntu before any variable.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -303,7 +306,7 @@ jobs:
   # The tests a change reaches. A request runs none unless it names
   # branch_check: its sweep, when it asks for one, is the jobs further down.
   reached-tests:
-    if: ${{ (github.event_name != 'workflow_dispatch' || inputs.branch_check) && !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) }}
+    if: ${{ (github.event_name != 'workflow_dispatch' || inputs.branch_check) && !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) && !(github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true') }}
     name: ${{ github.event_name == 'pull_request' && 'Pull request · Tests a change reaches (Linux)' || github.event_name == 'push' && 'Branch push · Tests a change reaches (Linux)' || 'Manual request · Tests a change reaches (Linux)' }}
     # An outside contributor's pull request takes hosted Ubuntu before any variable.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -377,7 +380,7 @@ jobs:
   # others"). A requested sweep runs them in unit-tests, and the swept batch
   # on every approved change.
   browser-tests:
-    if: ${{ (github.event_name != 'workflow_dispatch' || inputs.branch_check) && !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) }}
+    if: ${{ (github.event_name != 'workflow_dispatch' || inputs.branch_check) && !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) && !(github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true') }}
     name: ${{ format('{0} · Browser tests (Linux; group {1}/{2})', github.event_name == 'pull_request' && 'Pull request' || github.event_name == 'push' && 'Branch push' || 'Manual request', matrix.group, strategy.job-total) }}
     # An outside contributor's pull request takes hosted Ubuntu before any variable.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -447,7 +450,7 @@ jobs:
   # reached-tests, and on a branch built on a batch's version stops after
   # its base step.
   reached-tests-parts:
-    if: ${{ (github.event_name != 'workflow_dispatch' || inputs.branch_check) && !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) }}
+    if: ${{ (github.event_name != 'workflow_dispatch' || inputs.branch_check) && !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) && !(github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true') }}
     name: ${{ format('{0} · Tests a change reaches (Linux; part {1})', github.event_name == 'pull_request' && 'Pull request' || github.event_name == 'push' && 'Branch push' || 'Manual request', matrix.part) }}
     # An outside contributor's pull request takes hosted Ubuntu before any variable.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -568,7 +571,7 @@ jobs:
   # The build and the critical path. A request builds; a change, and a
   # request that names branch_check, builds only when the paths step says so.
   build:
-    if: ${{ !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) }}
+    if: ${{ !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) && !(github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true') }}
     name: ${{ github.event_name == 'pull_request' && 'Pull request · Build and critical path (Linux)' || github.event_name == 'push' && 'Branch push · Build and critical path (Linux)' || inputs.branch_check && 'Manual request · Build and critical path (Linux)' || 'Manual request · Build (Linux)' }}
     # An outside contributor's pull request takes hosted Ubuntu before any variable.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}

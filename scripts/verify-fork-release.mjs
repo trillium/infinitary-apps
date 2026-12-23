@@ -66,7 +66,7 @@ export function forkArtifactProblems({ version, source, main, packaged, selfMap,
   return problems;
 }
 
-function readJson(path) {
+export function readJson(path) {
   try {
     return JSON.parse(readFileSync(path, "utf8"));
   } catch {
@@ -91,7 +91,7 @@ function asarLibrary() {
  * The packaged app's package.json, read from its asar when it is packed there.
  * Throws why when app.asar holds none that can be read.
  */
-function readPackaged(resources) {
+export function readPackaged(resources) {
   const loose = join(resources, "app", "package.json");
   if (existsSync(loose)) return readJson(loose);
   const asar = join(resources, "app.asar");

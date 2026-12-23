@@ -69,6 +69,7 @@ it("offers the next card id once the captain answered the line's move card", asy
       cardId: (stable) => f.supervisor.cards.offerCardId(stable),
       snapshot: view,
       notify,
+      show: vi.fn(),
       heard: () => [],
     });
     now += WAIT;

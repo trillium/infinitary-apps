@@ -1252,7 +1252,8 @@ test("a spoken snippet insert at two targets is refused before any text changes"
  * Intent (FORK-860, approved part cursor-box-fallback): the door reports the
  * focused element, a cursor command in a box the engine does not edit answers
  * with a fallback, a cursor named another way is refused without a write into
- * the nearest box, and scout opens the card's find.
+ * the nearest box, and scout opens the card's find through the window's own
+ * Find in this card (FORK-1080: refused in Find's words where Find is).
  */
 const cursor = { type: "primitive", mark: { type: "cursor" } };
 const bringBeta = () =>
@@ -1480,18 +1481,24 @@ test("bring after this is refused on every focus the engine does not edit", asyn
   }
 });
 
-test("scout opens find with the target's words, and scout all is refused by name", async () => {
+test("scout runs the window's Find in this card, gives it the target's words only once it ran, and scout all is refused by name", async () => {
   const root = mount(
     `<p>alpha beta</p><textarea data-composer-field style="width:300px">keep</textarea>`,
   );
   const box = root.querySelector("textarea") as HTMLTextAreaElement;
-  const scouted = await runCommandServerRequest(
-    "cursorless.command",
-    [command({ name: "findInDocument", target: hatOn("beta") })],
-    noCommands,
-  );
+  const scoutBeta = () => command({ name: "findInDocument", target: hatOn("beta") });
+  // Find refused here (no window command runs in this page), so its words stay as they were.
+  const refused = await runCommandServerRequest("cursorless.command", [scoutBeta()], noCommands);
+  expect(refused.ran).toBe(false);
+  expect(useCardFind.getState().words).toBe("");
+
+  const asked: string[] = [];
+  const scouted = await runCommandServerRequest("cursorless.command", [scoutBeta()], async (id) => {
+    asked.push(id);
+    return { ran: true, message: "ran" };
+  });
   expect(scouted.ran).toBe(true);
-  expect(useCardFind.getState().open).toBe(true);
+  expect(asked).toEqual(["cards.find"]);
   expect(useCardFind.getState().words).toBe("beta");
   expect(box.value).toBe("keep");
 

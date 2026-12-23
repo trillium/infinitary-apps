@@ -2541,6 +2541,7 @@
     <string name="feedFirstmateStepFiledWhy">%1$s 合併時，依其合併卡片所列，記為大副的任務：%2$s</string>
     <string name="feedGuidanceKeepsPlace">你對「%1$s」的合併仍然保留，它的變更也留在原位。等船員說你的新話不改變你核准的工作後，它就會合併。</string>
     <string name="feedHandedToFirstmate">已交給大副，由大副用自己的工具完成</string>
+    <string name="feedHeavyRunWaited">Waited %2$s minutes in the heavy-run line on %1$s</string>
     <string name="feedLineKeptByDirection">按你的指引，留在這裡繁重執行的排隊中：%1$s</string>
     <string name="feedLineKeptOnCard">留在這裡繁重執行的排隊中：你選擇了保留，所以不再提議移走</string>
     <string name="feedMerged">已合併</string>

@@ -100,6 +100,7 @@ it("leaves a task the captain kept on the line's card off the next card for that
     groupExists: () => true,
   });
   const notify = vi.fn();
+  const show = vi.fn();
   try {
     await line.forTask("c0ffee01").claim({ pid: 118, demand: { cpu: 4, memoryBytes: 8 * GIB } });
     line.observe(reading.observation, rows, now);
@@ -126,6 +127,7 @@ it("leaves a task the captain kept on the line's card off the next card for that
       kept: keptOn(tasks),
       snapshot: view,
       notify,
+      show,
       heard: () => [],
     });
     now += WAIT;
@@ -137,23 +139,18 @@ it("leaves a task the captain kept on the line's card off the next card for that
       expect(facts.kept).toEqual([key("0b11061a")]);
     }
 
-    // The captain then keeps the other two, as on Dec 12 at 6:21 PM: a later wait shows no card.
+    // The captain then keeps the other two, as on Dec 12 at 6:21 PM: a later wait has nothing to move,
+    // so it shows on its task and wakes the first mate no more.
     await run("move_task", { task_id: "0b12185a", stay_from: "line-move-mac-mini" });
     await run("move_task", { task_id: "0b12178a", stay_from: "line-move-mac-mini" });
     await line.forTask("0b12185a").claim({ pid: 122, demand: big });
     now += WAIT;
     watch.observe(view());
+    const lastId = line.snapshot().runs.at(-1)?.id;
     await vi.waitFor(() =>
-      expect(notify.mock.calls.map(([wake]) => wake.facts.run.id)).toContain(
-        line.snapshot().runs.at(-1)?.id,
-      ),
+      expect(show.mock.calls.map(([facts]) => facts.run.id)).toContain(lastId),
     );
-    const later = notify.mock.calls.slice(3).map(([wake]) => wake.facts as LineWaitFacts);
-    for (const facts of later) {
-      expect(facts.movable).toBeUndefined();
-      expect(facts.card).toBeUndefined();
-      expect(facts.kept).toEqual([key("0b11061a"), key("0b12185a"), key("0b12178a")]);
-    }
+    expect(notify).toHaveBeenCalledTimes(3);
   } finally {
     line.dispose();
   }

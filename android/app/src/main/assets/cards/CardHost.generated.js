@@ -84888,6 +84888,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Handed to your first mate, which does it with its own tools`;
   }
+  function feedHeavyRunWaited(input2) {
+    const computer = input2.computer;
+    const minutes = input2.minutes;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵáîţéð ${minutes} ɱîñûţéš îñ ţĥé ĥéáṽý-ŕûñ ļîñé öñ ${computer} ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waited ‬${minutes}‮ minutes in the heavy-run line on ‬${computer}`;
+    }
+    return `Waited ${minutes} minutes in the heavy-run line on ${computer}`;
+  }
   function feedLineKeptByDirection(input2) {
     const direction = input2.direction;
     switch (currentLanguage()) {
@@ -282027,6 +282038,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedFirstmateStepFiledWhy,
     feedGuidanceKeepsPlace,
     feedHandedToFirstmate,
+    feedHeavyRunWaited,
     feedLineKeptByDirection,
     feedLineKeptOnCard,
     feedMerged,
@@ -289688,6 +289700,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedFirstmateStepFiledWhy": ["change", "why"],
     "feedGuidanceKeepsPlace": ["task"],
     "feedHandedToFirstmate": [],
+    "feedHeavyRunWaited": ["computer", "minutes"],
     "feedLineKeptByDirection": ["direction"],
     "feedLineKeptOnCard": [],
     "feedMerged": [],

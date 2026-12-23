@@ -1666,5 +1666,6 @@ class PhoneScreensTest : PhoneScreenFixture() {
         ask(computer, "ask-15", "focus.main-message")
         assertEquals("ran", answerTo(computer, "ask-15")["message"].text)
         until { compose.onAllNodesWithText(PhoneMessages.`phoneCardsPagerPosition`(`position` = "1", `total` = "2")).fetchSemanticsNodes().isNotEmpty() }
+        until { runCatching { compose.onNodeWithTag("message-input").assertIsFocused() }.isSuccess }
     }
 }

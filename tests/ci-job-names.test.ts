@@ -761,6 +761,18 @@ describe("CI job names (INF-2410 scheme A, trigger first)", () => {
   };
   const workflow = (file: string) => loadYamlFile(`.github/workflows/${file}`) as Workflow;
 
+  // The daily run had failed every day on the fork, which lands no merge batch
+  // for it to read; upstream's daily run and a run by hand keep the job.
+  it("leaves test-times' daily run out on the fork alone", () => {
+    const fork = "trillium/infinitary-apps";
+    const upstream = "infinitary-labs/infinitary-apps";
+    const names = (event_name: string, repository: string) =>
+      runJobNames("test-times.yml", { github: { event_name, repository } });
+    expect(names("schedule", fork)).toEqual([]);
+    expect(names("schedule", upstream)).toEqual(["Daily · Measured test times"]);
+    expect(names("workflow_dispatch", fork)).toEqual(["Manual request · Measured test times"]);
+  });
+
   it("covers every workflow", () => {
     const called = new Set([
       "alpha-wait.yml",

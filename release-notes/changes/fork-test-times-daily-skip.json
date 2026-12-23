@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-test-times-daily-skip",
+      "reason": "The daily refresh of the measured test times no longer runs on the fork, which lands no merge batch for it to read; only how the project is checked changes."
+    }
+  ]
+}

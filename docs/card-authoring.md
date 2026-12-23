@@ -699,6 +699,7 @@ An answer task's brief says this in its answer-shape section; the first mate's i
 The vocabulary beyond plain text:
 
 - Disclosure: `<details>` (optionally `open`) with a `<summary>`, for evidence the reader may skip.
+- Code: `<pre><code class="language-ts">`, naming the language so code scopes work on it; `docs/hats.md`, "Code scopes", lists the language names.
 - Inline emphasis: `<mark>` for the one thing to notice, `<kbd>` for keys.
 - Figures: inline `<svg>`, wrapped in `<figure>` with an `aria-label` and an optional `<figcaption>` when it adds value.
   All of SVG renders - any shape, path, gradient, filter, marker, and wrapped text via `<foreignObject>`.

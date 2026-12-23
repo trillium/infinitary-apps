@@ -419,7 +419,8 @@ export class SignInHost {
         const [reset] = request as SignInOrderRequest<"inf:sign-ins:limit-reset">;
         this.ownAccount(reset.accountId);
         await this.options.accounts.endSpentHold?.(reset.accountId, reset.since);
-        void this.report();
+        // Before the answer: the home reads these rows once its order returns, and asks for none.
+        await this.report();
         return { ok: true };
       }
       case "inf:sign-ins:pin": {

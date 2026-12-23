@@ -1088,7 +1088,10 @@ export class DeviceSignIns {
    * Ends a spent allowance held on one of that computer's own accounts
    * since `since`, which another reading of its login shows has reset
    * (`early-limit-reset.md`); the caller asks first whether it takes this.
-   * Resolves once that computer's rows came back.
+   * That computer reports its rows before it answers. Asking for them again
+   * here would race the work this starts there: an answer written before
+   * that work is refused anew, heard after the report of the refusal, reads
+   * as that hold's end.
    */
   async endSpentHold(deviceId: string, accountId: string, since: number): Promise<void> {
     const who = this.who(deviceId);
@@ -1097,7 +1100,6 @@ export class DeviceSignIns {
     } catch (error) {
       throw reachable(error, who);
     }
-    await this.refresh(deviceId);
   }
 
   /** Whether that computer takes `inf:sign-ins:use-on` (`account-use-on.md`). */

@@ -127,7 +127,7 @@ export async function startLitellmGateway(
     req.on("end", () => {
       const raw = Buffer.concat(chunks).toString("utf8");
       const body: ChatBody = raw ? JSON.parse(raw) : {};
-      // The address is asked once whether it is Ollama; this gateway is not, and the probe is not a model request.
+      // Each Fetch and Save asks the address whether it is Ollama; this gateway is not, and the question is not a model request.
       if (req.url === "/api/version") {
         res.writeHead(404);
         res.end();

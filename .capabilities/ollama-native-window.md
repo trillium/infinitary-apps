@@ -14,7 +14,7 @@ Ollama's `/v1` route ignores a requested window and cuts a long prompt without a
 
 ## Where it lives
 
-src/core/pi/customApiOllama.ts, src/core/pi/customApiAccounts.ts, src/core/pi/customApiCheck.ts, docs/custom-api.md, docs/local-orchestrator.md
+src/core/pi/customApiOllama.ts, src/core/pi/customApiAccounts.ts, src/core/pi/customApiCheck.ts, src/core/pi/customApiTransport.ts, src/core/pi/customApiProtocol.ts, src/core/pi/ollamaProfile.ts, src/core/pi/ollamaStream.ts, docs/custom-api.md, docs/local-orchestrator.md
 
 ## Checked against upstream
 
@@ -22,4 +22,10 @@ Upstream v0.8.20 205dcebba keeps src/core/pi/ollamaProfile.ts and src/core/pi/ol
 
 ## For the merge
 
-Keep customApiOllama.ts and its three joins in customApiAccounts.ts (the fact `ollama` on a saved connection, the move on a turn and the recheck) and the `ollama:true` in customApiCheck.ts's fingerprint. If upstream's side of those files is taken, re-apply them.
+Keep customApiOllama.ts and its joins; if upstream's side of any file below is taken, re-apply them, or Save stops asking and sends the cutting path:
+
+- customApiAccounts.ts: the fact `ollama` on a saved connection, the version question after the model list (`detectNative`), the old-version refusal in `connect`, the draft's preparation (`prepareDraftModel`), the alias sizes in `limitsOf`, the move on a turn and the recheck.
+- customApiTransport.ts: the `ollama/*` operations and `NATIVE_PREPARE_LIMITS`.
+- customApiProtocol.ts: the native route in the model reader.
+- customApiCheck.ts: the preparation before a native check and `ollama:true` in the fingerprint.
+- ollamaProfile.ts and ollamaStream.ts: this change edits upstream's own modules, which still serve the local first mate.

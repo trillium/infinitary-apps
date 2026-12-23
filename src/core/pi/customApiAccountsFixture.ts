@@ -94,7 +94,7 @@ export async function fixture() {
     let raw = "";
     for await (const chunk of req) raw += chunk;
     const body = raw ? JSON.parse(raw) : {};
-    // The address is asked once whether it is Ollama; this stand-in is not, and the probe is not a model request.
+    // Each Fetch and Save asks the address whether it is Ollama; this stand-in is not, and the question is not a model request.
     if (req.url === "/api/version") {
       res.writeHead(404);
       res.end();

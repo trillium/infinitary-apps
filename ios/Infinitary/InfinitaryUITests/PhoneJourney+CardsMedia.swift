@@ -95,14 +95,17 @@ extension PhoneJourney {
         waitForSteadyTarget(app.buttons["Done"])
         picture("canvas-opened")
         _ = try await home("capture-picture-start")
-        canvas.pinch(withScale: 1.6, velocity: 1)
-        // The swipes pan the zoomed picture and move the view to a later block, past the frame's 250 ms settle, for Done to hand back.
-        for _ in 0..<3 { canvas.swipeUp() }
+        canvas.pinch(withScale: 3, velocity: 1)
+        // The swipes pan the zoomed picture to the end of the body, where the third of the view down rests on a block far below
+        // the picture, past the frame's 250 ms settle, for Done to hand back.
+        let canvasPicture0 = canvas.images["Blue harbour survey"].firstMatch
+        for _ in 0..<8 { canvas.swipeUp() }
         picture("canvas-zoomed")
         _ = try await home("capture-stop")
         // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.
         XCTAssertTrue(canvas.staticTexts.firstMatch.waitForPresence(timeout: 10), "The canvas lays out the body's words too")
         try await Task.sleep(nanoseconds: 800_000_000)
+        let pannedPicture = canvasPicture0.exists ? "\(canvasPicture0.frame)" : "out of the tree"
         tapOnPhone(app.buttons["Done"])
         // INF-1337: a finger held on the picture opens it too. WebKit can send a press it holds past its own press moment
         // no click, so before the fix a 1.5 s press could open nothing.
@@ -113,7 +116,7 @@ extension PhoneJourney {
         // the body's page after the canvas closes, so it is waited for, never read at once.
         let handedBack = waitForPhonePredicate(NSPredicate { _, _ in pictureElement.frame.minY < pictureY - 1 }, object: pictureElement, timeout: 10)
         XCTAssertEqual(handedBack, .completed,
-                       "Done left the card where it was, not at the place the canvas rested (the picture stood at \(pictureY), now \(pictureElement.frame.minY))\n\(app.debugDescription)")
+                       "Done left the card where it was, not at the place the canvas rested (the picture stood at \(pictureY), now \(pictureElement.frame.minY); in the canvas it showed as \(pannedPicture) when Done was pressed)\n\(app.debugDescription)")
         reveal(pictureElement); waitForSteadyTarget(pictureElement)
         pictureElement.press(forDuration: 1.5)
         XCTAssertTrue(app.webViews["card-canvas"].waitForPresence(timeout: 10),

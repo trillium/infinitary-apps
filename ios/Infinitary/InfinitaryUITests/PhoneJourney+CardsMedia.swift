@@ -119,6 +119,11 @@ extension PhoneJourney {
         }
         // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.
         XCTAssertTrue(canvas.staticTexts.firstMatch.waitForPresence(timeout: 10), "The canvas lays out the body's words too")
+        // At the whole width the short body shows whole and rests on the picture's own block, so the view zooms back in and
+        // swipes to a later block, past the frame's 250 ms settle, for Done to hand back.
+        canvas.pinch(withScale: 3, velocity: 1)
+        for _ in 0..<3 { canvas.swipeUp() }
+        try await Task.sleep(nanoseconds: 800_000_000)
         tapOnPhone(app.buttons["Done"])
         // INF-1337: a finger held on the picture opens it too. WebKit can send a press it holds past its own press moment
         // no click, so before the fix a 1.5 s press could open nothing.

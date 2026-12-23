@@ -14,7 +14,7 @@ export function setActionRunner(next: RunWindowCommand | null): void {
   runner = next;
 }
 
-/** The runner the door gave for the command it is running, or null outside one. */
+/** The runner the door gave with its latest request, or null before the first. */
 export function actionRunner(): RunWindowCommand | null {
   return runner;
 }

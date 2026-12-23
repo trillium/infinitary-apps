@@ -344,7 +344,11 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
         /^\$\{\{\s*|\s*\}\}$/g,
         "",
       );
-      const ast = new Parser(new Lexer(expression).lex().tokens, ["github", "inputs"], []).parse();
+      const ast = new Parser(
+        new Lexer(expression).lex().tokens,
+        ["github", "inputs", "vars"],
+        [],
+      ).parse();
       const eligible = new Evaluator(
         ast,
         new data.Dictionary(
@@ -359,6 +363,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
               { key: "branch_check", value: new data.BooleanData(false) },
             ),
           },
+          { key: "vars", value: new data.Dictionary() },
         ),
       );
       const fullSweep = id === "unit-tests" || id === "integration-tests" || id === "probe-tests";

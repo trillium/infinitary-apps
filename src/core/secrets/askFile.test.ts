@@ -262,6 +262,26 @@ describe("answering an ask with a dropped file", () => {
     expect(f.heard[0]).toMatchObject({ state: "kept", from: "file" });
   });
 
+  // Intent: a phone gate run ends by itself once its part passed (FORK-1399). macOS can take ten
+  // seconds to note the folder's exclusion, and an app or test home that closes first must not wait.
+  it.runIf(process.platform === "darwin")(
+    "leaves macOS to keep the folder out of backups without holding the process open",
+    async () => {
+      const held = () =>
+        process
+          .getActiveResourcesInfo()
+          .filter((one) => one === "ProcessWrap" || one === "PipeWrap").length;
+      const f = fixture();
+      const before = held();
+      await f.settings.askToKeep("task-a", {
+        id: "cred",
+        reason: "Charge cards",
+        secrets: [{ name: "Stripe key" }],
+      });
+      expect(held()).toBe(before);
+    },
+  );
+
   it("refuses a pass a Save already spent", async () => {
     const f = fixture();
     await f.settings.askToKeep("task-a", {

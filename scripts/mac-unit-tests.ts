@@ -87,6 +87,8 @@ export const MAC_UNIT_FILES = [
   "tests/app-store-pictures.test.ts",
   // A protected run's start refused with ENOEXEC, which only macOS's posix_spawn returns.
   "src/core/secrets/protected.notStarted.test.ts",
+  // Time Machine's own tmutil, started as an ask's drop folder opens and left to finish alone.
+  "src/core/secrets/askFile.test.ts",
   // The live Mac catalog retains its existing offline/opt-in behavior.
   "src/core/pi/piCatalogProbe.test.ts",
   // The installed Google Chrome's zoomed window in the Dock, which only a Mac's

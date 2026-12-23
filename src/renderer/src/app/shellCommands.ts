@@ -54,6 +54,7 @@ import { thisDesktop } from "../design/core/desktop";
 import { installedKeymap } from "../design/core/installedKeys";
 import { focusWithRing } from "../design/focus";
 import { hatsView, startTaking, toggleHats } from "../hats/hatsState";
+import { runPaneSwap } from "../hats/paneSwapRun";
 import { giveFocusBack, moveInFrame } from "../plugins/frames/frameFocus";
 import { pluginHost } from "../plugins/host";
 import { panelCommandRefusal, runPanelCommand } from "../plugins/panelCommands";
@@ -554,6 +555,9 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.cursor": () => startCardCursor(),
   "hats.toggle": () => toggleHats(),
   "hats.take": () => startTaking(),
+  "hats.swap-activity": () => void runPaneSwap("activity"),
+  "hats.swap-automation": () => void runPaneSwap("automation"),
+  "hats.swap-inference-use": () => void runPaneSwap("inference-use"),
   "hats.line-height": () => {
     const s = useShellStore.getState();
     s.setHatsLineHeight(!s.hatsLineHeight);

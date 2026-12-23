@@ -1,6 +1,15 @@
 import type { CursorlessEngineSettings } from "@shared/cursorlessEngine";
 import { type HatsSettings, hatStyleMap } from "@shared/hats";
 import {
+  groupShape,
+  holderAfterSwap,
+  type PaneGroup,
+  type PaneId,
+  paneStyleMap,
+  restyle,
+  styleFitsGroup,
+} from "@shared/paneShapes";
+import {
   HatStability,
   Position,
   Range,
@@ -17,7 +26,8 @@ import { tokenize } from "../cursorless/lib-engine/tokenizer/index";
 import { allocateHats } from "../cursorless/lib-engine/util/allocateHats";
 import type { SharedRanking } from "../cursorless/lib-engine/util/allocateHats/getRankedTokens";
 import { type HatLine, type HatScan, pointIn } from "./hatTargets";
-import { BoxEditor, type EditLogEntry, WindowEditor } from "./windowEditor";
+import { paneOfLine, paneShown, plainHolder, setPlainHolder } from "./paneSwap";
+import { BoxEditor, type EditLogEntry, SLOT_SPAN, WindowEditor } from "./windowEditor";
 import { forgetHighlights, redrawHighlights } from "./windowFlash";
 import { type WindowEditors, WindowIde } from "./windowIde";
 
@@ -67,6 +77,31 @@ export function configureEngine(settings: CursorlessEngineSettings): void {
 
 /** The previous allocation, which the engine keeps hats stable against. */
 let previous: readonly TokenHat[] = [];
+/** The pane each word of the previous allocation was in, by `tokenKey`. */
+let groupsOfPrevious = new Map<string, PaneGroup>();
+
+function tokenKey(token: Token): string {
+  return `${token.editor.id}:${token.offsets.start}:${token.offsets.end}`;
+}
+
+/**
+ * Saying a pane's shape: the pane holds the plain hats, or gives them back to
+ * the card area when it held them. The previous hats are renamed to the shapes
+ * their groups now wear before the next allocation, which keeps each word's
+ * letter and colour: the shapes are only exchanged between groups, so no two
+ * hats share a style and a letter.
+ */
+export function swapPlainHats(pane: PaneId): void {
+  const next = holderAfterSwap(plainHolder(), pane);
+  previous = previous.map((hat) => ({
+    ...hat,
+    hatStyle: restyle(
+      hat.hatStyle,
+      groupShape(groupsOfPrevious.get(tokenKey(hat.token)) ?? null, next),
+    ),
+  }));
+  setPlainHolder(next);
+}
 
 /**
  * Each page line has a slot, a number that belongs to the line itself,
@@ -84,6 +119,8 @@ let slots = 0;
 
 export function forgetHats(): void {
   previous = [];
+  groupsOfPrevious = new Map();
+  setPlainHolder(null);
   latest = null;
   kept = new WeakMap();
   slots = 0;
@@ -451,6 +488,7 @@ function goLive(editors: WindowEditors): void {
 
 type Placement = {
   editors: WindowEditors;
+  /** Hats a round could not draw whole are dropped from it (`dropHats`). */
   hats: readonly TokenHat[];
   /** Each box's text when the placement was drawn, which its hats' offsets are in. */
   texts: ReadonlyMap<string, string>;
@@ -461,6 +499,18 @@ let latest: Placement | null = null;
 /** How long a placement stays after a newer one, for a phrase that began before it was drawn over. */
 const HISTORY_MS = 30_000;
 let history: { at: number; placement: Placement }[] = [];
+
+/**
+ * Hats that could not be drawn whole leave the allocation too, so a spoken
+ * command never names a hat nobody sees, and their letters and styles are free
+ * for the next round (docs/hats.md, "Pane shapes").
+ */
+export function dropHats(ids: ReadonlySet<string>): void {
+  if (ids.size === 0) return;
+  const keep = (hat: TokenHat) => !ids.has(tokenKey(hat.token));
+  previous = previous.filter(keep);
+  if (latest) latest.hats = latest.hats.filter(keep);
+}
 
 export function latestPlacement(): Placement | null {
   return latest;
@@ -500,6 +550,24 @@ export function allocateOver(
   }
   const editors = editorsOf(lines, at);
   windowIde.setEditors(editors);
+  const pageLines = lines.filter((line) => !line.field);
+  const groups = new Map<string, PaneGroup>();
+  const groupOf = (token: Token): PaneGroup => {
+    const key = tokenKey(token);
+    if (groups.has(key)) return groups.get(key) ?? null;
+    const editor = token.editor;
+    const line =
+      editor instanceof BoxEditor
+        ? editor.hatLine(token.range.start.line)
+        : pageLines[token.range.start.line];
+    const group = paneOfLine(line);
+    groups.set(key, group);
+    return group;
+  };
+  // A pane that closed while it held the plain hats gives them back, or no word would wear them.
+  const held = plainHolder();
+  if (held !== null && typeof document !== "undefined" && !paneShown(held)) setPlainHolder(null);
+  const holder = plainHolder();
   // A box that holds text and shows none of it is an editor a command can write in, with no hats.
   const visible = windowIde.visibleTextEditors.filter(
     (editor) => !(editor instanceof BoxEditor && editor.hidden),
@@ -507,7 +575,10 @@ export function allocateOver(
   previous = allocateHats({
     ide: windowIde,
     tokenGraphemeSplitter: splitter,
-    enabledHatStyles: hatStyleMap(settings),
+    enabledHatStyles: settings.paneShapes ? paneStyleMap(settings) : hatStyleMap(settings),
+    allowStyle: settings.paneShapes
+      ? (token, style) => styleFitsGroup(style, groupOf(token), holder)
+      : undefined,
     forceTokenHats: undefined,
     oldTokenHats: movedWithLines(movedByEdit(previous, editors.boxes), [
       ...(editors.page ? [editors.page] : []),
@@ -518,6 +589,7 @@ export function allocateOver(
     visibleTextEditors: visible,
     sharedRanking: editors.sharedRanking,
   });
+  groupsOfPrevious = new Map(previous.map((hat) => [tokenKey(hat.token), groupOf(hat.token)]));
   goLive(editors);
   remember({
     editors,

@@ -1,4 +1,11 @@
-import { HATS_LINE_HEIGHT, HATS_TAKE, HATS_TOGGLE } from "./hatsCommands";
+import {
+  HATS_LINE_HEIGHT,
+  HATS_SWAP_ACTIVITY,
+  HATS_SWAP_AUTOMATION,
+  HATS_SWAP_INFERENCE_USE,
+  HATS_TAKE,
+  HATS_TOGGLE,
+} from "./hatsCommands";
 import * as m from "./i18n/messages.generated.ts";
 import { type KeyboardCommand, searchWords } from "./keyboardCommandShape.ts";
 
@@ -707,6 +714,9 @@ export const KEYBOARD_COMMANDS = {
   "hats.toggle": HATS_TOGGLE,
   "hats.take": HATS_TAKE,
   "hats.line-height": HATS_LINE_HEIGHT,
+  "hats.swap-activity": HATS_SWAP_ACTIVITY,
+  "hats.swap-automation": HATS_SWAP_AUTOMATION,
+  "hats.swap-inference-use": HATS_SWAP_INFERENCE_USE,
   // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
   "cards.cursor": {
     get label() {

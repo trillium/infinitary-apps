@@ -35,6 +35,8 @@ interface AllocateHatsOptions {
   activeTextEditor: TextEditor | undefined;
   visibleTextEditors: readonly TextEditor[];
   sharedRanking?: SharedRanking;
+  /** Infinitary's own: a style a token may not wear is never offered to it (docs/hats.md, "Pane shapes"). */
+  allowStyle?: (token: Token, style: HatStyleName) => boolean;
 }
 
 /**
@@ -66,6 +68,7 @@ export function allocateHats({
   activeTextEditor,
   visibleTextEditors,
   sharedRanking,
+  allowStyle,
 }: AllocateHatsOptions): TokenHat[] {
   /**
    * Maps from tokens to their forced hat, if any
@@ -129,6 +132,7 @@ export function allocateHats({
         token,
         graphemeRemainingHatCandidates,
         enabledHatStyles,
+        allowStyle,
       );
 
       const chosenHat = chooseTokenHat(
@@ -180,6 +184,7 @@ function getTokenRemainingHatCandidates(
   token: Token,
   graphemeRemainingHatCandidates: DefaultMap<string, HatStyleName[]>,
   enabledHatStyles: HatStyleMap,
+  allowStyle?: (token: Token, style: HatStyleName) => boolean,
 ): HatCandidate[] {
   const candidates: HatCandidate[] = [];
   const graphemes = tokenGraphemeSplitter.getTokenGraphemes(token.text);
@@ -197,6 +202,7 @@ function getTokenRemainingHatCandidates(
     const isFirstLetter = firstLetterOffsets.has(grapheme.tokenStartOffset);
 
     for (const style of graphemeRemainingHatCandidates.get(grapheme.text)) {
+      if (allowStyle && !allowStyle(token, style)) continue;
       // Allocating and pushing all of these objects is
       // the single most expensive thing in hat allocation.
       // Please pay attention to performance when modifying this code.

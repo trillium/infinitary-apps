@@ -152,9 +152,9 @@ async function expectAtEveryWidth(offered: Card) {
 
 /**
  * Narrows the window until the last two choices and Chat are wider than one
- * row, and checks the footer there. How wide a button's key is drawn differs
- * by computer, so at the card's narrowest dragged width the three fit on one
- * and not on another; here they fit on none.
+ * row, and checks the footer there. At the card's narrowest dragged width the
+ * three fit one row on Linux CI and not on a Mac, so that width alone does not
+ * reach the case everywhere.
  */
 async function expectWhereLastThreeDoNotFit(offered: Card) {
   await page.viewport(480, 800);

@@ -530,10 +530,7 @@ export function StackedCard({
         }}
       >
         {withChat(index === all.length - 1, whole, [
-          ...group.actions.map((action, place) => {
-            // Bound to Chat on one row, a long label gives way at its spaces.
-            const besideChat =
-              chat !== null && index === all.length - 1 && place === group.actions.length - 1;
+          ...group.actions.map((action) => {
             const at = choiceIndex.get(action.id);
             const choiceKey = at === undefined ? undefined : choiceKeys[at];
             const answering =
@@ -561,10 +558,11 @@ export function StackedCard({
                 style={{
                   minWidth: choicesIn ? undefined : 0,
                   maxWidth: "100%",
-                  flexShrink: whole && !besideChat ? 0 : 1,
+                  flexShrink: 1,
                   whiteSpace: "normal",
                   // A whole button wraps at spaces and breaks inside a word
-                  // only when one word alone is wider than the card.
+                  // only when one word alone is wider than the card, or, on
+                  // the default, than the room Chat leaves beside it.
                   overflowWrap: choicesIn || whole ? "break-word" : "anywhere",
                   ...(unanswered && action.default
                     ? {

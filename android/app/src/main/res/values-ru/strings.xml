@@ -4195,6 +4195,7 @@
     <string name="panelChangeFont">Шрифты</string>
     <string name="panelChangeHats">Настройки шляп Cursorless</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHatsTypeAtCursor">Typing at the cursor in input boxes</string>
     <string name="panelChangeHomeMoveCancel">Отменить перенос журнала</string>
     <string name="panelChangeHomeOnly">%1$s относится к компьютеру, на котором работает ваш старпом. Измените это в окне Infinitary на нём. Ничего не изменено.</string>
     <string name="panelChangeInboxLink">Создать ссылку на команду Infinitary</string>
@@ -7915,6 +7916,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Когда Cursorless включается, шляпы появляются сразу. Иначе они скрыты, пока вы их не покажете.</string>
     <string name="settingsKeyboardCursorlessSize">Размер шляп</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Насколько шляпы крупнее или мельче обычного, в процентах.</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">Другие команды это сочетание не используют.</string>
     <string name="settingsKeyboardHeading">Клавиатура</string>
     <string name="settingsKeyboardJobChangesInputSource">Сочетание %1$s меняет источник ввода</string>

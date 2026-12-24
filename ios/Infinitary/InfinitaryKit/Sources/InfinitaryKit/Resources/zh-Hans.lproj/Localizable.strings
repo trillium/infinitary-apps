@@ -3420,6 +3420,7 @@
 "panelChangeFont" = "字体";
 "panelChangeHats" = "Cursorless 帽子设置";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHatsTypeAtCursor" = "Typing at the cursor in input boxes";
 "panelChangeHomeMoveCancel" = "取消记录的迁移";
 "panelChangeHomeOnly" = "%1$@属于运行大副的那台电脑。请在那台电脑的 Infinitary 窗口中更改。没有任何更改。";
 "panelChangeInboxLink" = "关联收件箱";
@@ -6458,6 +6459,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "开启 Cursorless 时立即显示帽子。否则帽子保持隐藏，直到你显示它们。";
 "settingsKeyboardCursorlessSize" = "帽子大小";
 "settingsKeyboardCursorlessSizeDescription" = "帽子比正常大小放大或缩小多少，以百分比计。";
+"settingsKeyboardCursorlessTypeAtCursor" = "Type at the cursor in input boxes";
+"settingsKeyboardCursorlessTypeAtCursorDescription" = "When the cursor is in an input box such as a card's find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.";
 "settingsKeyboardFree" = "没有其他命令使用它。";
 "settingsKeyboardHeading" = "键盘";
 "settingsKeyboardJobChangesInputSource" = "%1$@ 用于切换输入法";

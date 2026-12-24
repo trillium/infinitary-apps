@@ -6497,6 +6497,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panels-switch": ["consent", "The panels switch is the captain's consent to run panels at all"],
     dictation: true,
     hats: true,
+    "hats-type-at-cursor": true,
     "cursorless-cheatsheet": [
       "ruling",
       "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless"
@@ -110898,6 +110899,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Line height for hats`;
   }
+  function panelChangeHatsTypeAtCursor() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţýþîñĝ áţ ţĥé çûŕšöŕ îñ îñþûţ ƀöẋéš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Typing at the cursor in input boxes‬`;
+    }
+    return `Typing at the cursor in input boxes`;
+  }
   function panelChangeHomeMoveCancel() {
     switch (currentLanguage()) {
       case "ar":
@@ -192674,6 +192684,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮How much larger or smaller than normal the hats draw, in percent.‬`;
     }
     return `How much larger or smaller than normal the hats draw, in percent.`;
+  }
+  function settingsKeyboardCursorlessTypeAtCursor() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţýþé áţ ţĥé çûŕšöŕ îñ îñþûţ ƀöẋéš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Type at the cursor in input boxes‬`;
+    }
+    return `Type at the cursor in input boxes`;
+  }
+  function settingsKeyboardCursorlessTypeAtCursorDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéñ ţĥé çûŕšöŕ îš îñ áñ îñþûţ ƀöẋ šûçĥ áš á çáŕð'š ƒîñð ƀöẋ, çöɱɱáñðš ļîķé "ƀŕîñĝ çáþ" ĥáñð ƀáçķ ţö Ţáļöñ, ŵĥîçĥ ţýþéš ţĥé ŵöŕð áţ ţĥé çûŕšöŕ. Þáššŵöŕð ƀöẋéš ñéṽéŕ ţáķé ţýþéð ŵöŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When the cursor is in an input box such as a card's find box, commands like "bring cap" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.‬`;
+    }
+    return `When the cursor is in an input box such as a card's find box, commands like "bring cap" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.`;
   }
   function settingsKeyboardFree() {
     switch (currentLanguage()) {
@@ -285405,6 +285433,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeFont,
     panelChangeHats,
     panelChangeHatsLineHeight,
+    panelChangeHatsTypeAtCursor,
     panelChangeHomeMoveCancel,
     panelChangeHomeOnly,
     panelChangeInboxLink,
@@ -287691,6 +287720,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardCursorlessShowOnStartDescription,
     settingsKeyboardCursorlessSize,
     settingsKeyboardCursorlessSizeDescription,
+    settingsKeyboardCursorlessTypeAtCursor,
+    settingsKeyboardCursorlessTypeAtCursorDescription,
     settingsKeyboardFree,
     settingsKeyboardHeading,
     settingsKeyboardJobChangesInputSource,
@@ -293250,6 +293281,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeFont": [],
     "panelChangeHats": [],
     "panelChangeHatsLineHeight": [],
+    "panelChangeHatsTypeAtCursor": [],
     "panelChangeHomeMoveCancel": [],
     "panelChangeHomeOnly": ["setting"],
     "panelChangeInboxLink": [],
@@ -295536,6 +295568,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardCursorlessShowOnStartDescription": [],
     "settingsKeyboardCursorlessSize": [],
     "settingsKeyboardCursorlessSizeDescription": [],
+    "settingsKeyboardCursorlessTypeAtCursor": [],
+    "settingsKeyboardCursorlessTypeAtCursorDescription": [],
     "settingsKeyboardFree": [],
     "settingsKeyboardHeading": [],
     "settingsKeyboardJobChangesInputSource": ["key"],

@@ -672,6 +672,11 @@ export function createApi(
         readableRequest("inf:settings:line-enders:set", () =>
           invoke("inf:settings:line-enders:set", setting),
         ),
+      getTypeAtCursor: () => invoke("inf:settings:type-at-cursor:get"),
+      setTypeAtCursor: (on) =>
+        readableRequest("inf:settings:type-at-cursor:set", () =>
+          invoke("inf:settings:type-at-cursor:set", on),
+        ),
       onCursorlessCheatsheet: (listener) =>
         subscribe("inf:settings:cursorless-cheatsheet", listener),
       getCursorlessCheatsheet: () =>

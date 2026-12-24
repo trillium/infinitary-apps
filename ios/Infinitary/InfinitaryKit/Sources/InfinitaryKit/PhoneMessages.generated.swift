@@ -3554,6 +3554,7 @@ public enum PhoneMessages {
     public static func `panelChangeFont`() -> String { PhoneWords.format("panelChangeFont", []) }
     public static func `panelChangeHats`() -> String { PhoneWords.format("panelChangeHats", []) }
     public static func `panelChangeHatsLineHeight`() -> String { PhoneWords.format("panelChangeHatsLineHeight", []) }
+    public static func `panelChangeHatsTypeAtCursor`() -> String { PhoneWords.format("panelChangeHatsTypeAtCursor", []) }
     public static func `panelChangeHomeMoveCancel`() -> String { PhoneWords.format("panelChangeHomeMoveCancel", []) }
     public static func `panelChangeHomeOnly`(`setting`: String) -> String { PhoneWords.format("panelChangeHomeOnly", [`setting`]) }
     public static func `panelChangeInboxLink`() -> String { PhoneWords.format("panelChangeInboxLink", []) }
@@ -6706,6 +6707,8 @@ public enum PhoneMessages {
     public static func `settingsKeyboardCursorlessShowOnStartDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessShowOnStartDescription", []) }
     public static func `settingsKeyboardCursorlessSize`() -> String { PhoneWords.format("settingsKeyboardCursorlessSize", []) }
     public static func `settingsKeyboardCursorlessSizeDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessSizeDescription", []) }
+    public static func `settingsKeyboardCursorlessTypeAtCursor`() -> String { PhoneWords.format("settingsKeyboardCursorlessTypeAtCursor", []) }
+    public static func `settingsKeyboardCursorlessTypeAtCursorDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessTypeAtCursorDescription", []) }
     public static func `settingsKeyboardFree`() -> String { PhoneWords.format("settingsKeyboardFree", []) }
     public static func `settingsKeyboardHeading`() -> String { PhoneWords.format("settingsKeyboardHeading", []) }
     public static func `settingsKeyboardJobChangesInputSource`(`key`: String) -> String { PhoneWords.format("settingsKeyboardJobChangesInputSource", [`key`]) }
@@ -12846,6 +12849,7 @@ extension PhoneWords {
         "panelChangeFont": [],
         "panelChangeHats": [],
         "panelChangeHatsLineHeight": [],
+        "panelChangeHatsTypeAtCursor": [],
         "panelChangeHomeMoveCancel": [],
         "panelChangeHomeOnly": ["setting"],
         "panelChangeInboxLink": [],
@@ -15998,6 +16002,8 @@ extension PhoneWords {
         "settingsKeyboardCursorlessShowOnStartDescription": [],
         "settingsKeyboardCursorlessSize": [],
         "settingsKeyboardCursorlessSizeDescription": [],
+        "settingsKeyboardCursorlessTypeAtCursor": [],
+        "settingsKeyboardCursorlessTypeAtCursorDescription": [],
         "settingsKeyboardFree": [],
         "settingsKeyboardHeading": [],
         "settingsKeyboardJobChangesInputSource": ["key"],

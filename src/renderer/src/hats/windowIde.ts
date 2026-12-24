@@ -81,6 +81,7 @@ export class WindowIde extends FakeIDE {
   override capabilities = new WindowCapabilities();
   private editors: WindowEditors | undefined;
   private clipboardText = "";
+  private noEditor: WindowEditor | undefined;
   private readonly listeners = new Set<(event: TextDocumentChangeEvent) => void>();
 
   constructor() {
@@ -105,13 +106,14 @@ export class WindowIde extends FakeIDE {
   get activeTextEditor(): TextEditor | undefined {
     const all = this.visibleTextEditors;
     const focused = typeof document === "undefined" ? null : document.activeElement;
-    const focusedEditor = all.find(
-      (editor) => "field" in editor && (editor as BoxEditor).field === focused,
-    );
-    if (focusedEditor) return focusedEditor;
-    // Focus the engine does not edit is never stood in for by another box.
-    // The door refuses a cursor named another way; the engine would otherwise answer Done.
-    if (focusIsOther(focused)) return undefined;
+    const own = all.find((editor) => "field" in editor && (editor as BoxEditor).field === focused);
+    if (own) return own;
+    // Focus where the window makes no editor (a find box, a password box, a frame, the
+    // browser page) writes nothing and takes no other box's place: the empty editor refuses in words.
+    if (focusIsOther(focused)) {
+      this.noEditor ??= new WindowEditor([], [], 0);
+      return this.noEditor;
+    }
     return this.editors?.nearest ?? all[0];
   }
 

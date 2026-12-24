@@ -192,6 +192,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   purge: { unreadable: "act" },
   "kept-files": { unreadable: "later" },
   dictation: { unreadable: "home" },
+  "hats-type-at-cursor": { unreadable: "later" },
   "cursorless-cheatsheet": { unreadable: "later" },
   "hats-line-height": { unreadable: "later" },
   "line-enders": { unreadable: "later" },

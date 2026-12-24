@@ -3420,6 +3420,7 @@
 "panelChangeFont" = "Czcionki";
 "panelChangeHats" = "Cursorless hats settings";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHatsTypeAtCursor" = "Typing at the cursor in input boxes";
 "panelChangeHomeMoveCancel" = "Anulowanie przeniesienia dziennika";
 "panelChangeHomeOnly" = "Ustawienie „%1$@” pozostaje przy komputerze, na którym działa twój pierwszy oficer. Zmień je tam, w oknie Infinitary. Niczego nie zmieniono.";
 "panelChangeInboxLink" = "Połączenie skrzynki odbiorczej";
@@ -6458,6 +6459,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "When Cursorless turns on, the hats show at once. Otherwise they stay hidden until you show them.";
 "settingsKeyboardCursorlessSize" = "Hat size";
 "settingsKeyboardCursorlessSizeDescription" = "How much larger or smaller than normal the hats draw, in percent.";
+"settingsKeyboardCursorlessTypeAtCursor" = "Type at the cursor in input boxes";
+"settingsKeyboardCursorlessTypeAtCursorDescription" = "When the cursor is in an input box such as a card's find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.";
 "settingsKeyboardFree" = "Nie używa go żadne inne polecenie.";
 "settingsKeyboardHeading" = "Klawiatura";
 "settingsKeyboardJobChangesInputSource" = "Skrót %1$@ zmienia źródło wprowadzania";

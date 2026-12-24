@@ -1177,6 +1177,17 @@ export class SettingsStore {
     this.set("hats", setting);
   }
 
+  /** Whether Cursorless commands type at the cursor in an input box: on unless the row says off. */
+  getTypeAtCursor(): boolean {
+    return this.get("type-at-cursor") !== false;
+  }
+
+  /** Written only while off, so a profile that never turned it off has no row for an older build to meet. */
+  setTypeAtCursor(on: boolean): void {
+    if (on) this.remove("type-at-cursor");
+    else this.set("type-at-cursor", false);
+  }
+
   /** The Cheatsheet panel switch, a row of its own beside `hats`; a row this build cannot read is on. */
   getCursorlessCheatsheet(): CheatsheetSettings {
     const parsed = cheatsheetSettingsSchema.safeParse(this.get("cursorlessCheatsheet"));

@@ -144898,6 +144898,36 @@
         ]
       }
     },
+    "inf:settings:type-at-cursor:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:type-at-cursor:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
     "inf:settings:cursorless-cheatsheet:get": {
       "effect": "read",
       "reach": "views",
@@ -165202,6 +165232,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
@@ -165926,6 +165957,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
@@ -166869,6 +166901,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
@@ -200964,6 +200997,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
@@ -201688,6 +201722,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
@@ -202491,6 +202526,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",

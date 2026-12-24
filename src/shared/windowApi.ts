@@ -1161,6 +1161,9 @@ export type FirstmateApi = {
     onLineEnders: (listener: (setting: LineEnderSettings) => void) => () => void;
     getLineEnders: () => Promise<LineEnderSettings>;
     setLineEnders: (setting: LineEnderSettings) => Promise<LineEnderSettings>;
+    /** Whether Cursorless commands type at the cursor in an input box; a row of its own (docs/talon-door.md). */
+    getTypeAtCursor: () => Promise<boolean>;
+    setTypeAtCursor: (on: boolean) => Promise<boolean>;
     /** The Cheatsheet panel switch of the same group, pushed whole after every write (docs/hats.md, "The cheatsheet"). */
     onCursorlessCheatsheet: (listener: (setting: CheatsheetSettings) => void) => () => void;
     getCursorlessCheatsheet: () => Promise<CheatsheetSettings>;

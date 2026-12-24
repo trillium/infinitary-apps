@@ -4067,6 +4067,7 @@
     <string name="panelChangeFont">Fuentes</string>
     <string name="panelChangeHats">Ajustes de los sombreros de Cursorless</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHatsTypeAtCursor">Typing at the cursor in input boxes</string>
     <string name="panelChangeHomeMoveCancel">Cancelar un traslado del registro</string>
     <string name="panelChangeHomeOnly">%1$s pertenece al ordenador donde se ejecuta tu primer oficial. Cámbialo en la ventana de Infinitary de ese ordenador. No se cambió nada.</string>
     <string name="panelChangeInboxLink">Vincular una bandeja de entrada</string>
@@ -7674,6 +7675,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Al activar Cursorless, los sombreros se muestran de inmediato. Si no, siguen ocultos hasta que los muestres.</string>
     <string name="settingsKeyboardCursorlessSize">Tamaño del sombrero</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Cuánto más grandes o pequeños que lo normal se dibujan los sombreros, en porcentaje.</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">Ningún otro comando la usa.</string>
     <string name="settingsKeyboardHeading">Teclado</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s cambia la fuente de entrada</string>

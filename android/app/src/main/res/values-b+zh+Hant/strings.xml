@@ -3811,6 +3811,7 @@
     <string name="panelChangeFont">字體</string>
     <string name="panelChangeHats">Cursorless 帽子設定</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHatsTypeAtCursor">Typing at the cursor in input boxes</string>
     <string name="panelChangeHomeMoveCancel">取消記錄的遷移</string>
     <string name="panelChangeHomeOnly">%1$s屬於執行大副的那台電腦。請在那台電腦的 Infinitary 視窗中變更。沒有任何更改。</string>
     <string name="panelChangeInboxLink">連結收件匣</string>
@@ -7192,6 +7193,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">開啟 Cursorless 時立即顯示帽子。否則帽子保持隱藏，直到你顯示它們。</string>
     <string name="settingsKeyboardCursorlessSize">帽子大小</string>
     <string name="settingsKeyboardCursorlessSizeDescription">帽子比正常大小放大或縮小多少，以百分比計。</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">沒有其他指令使用它。</string>
     <string name="settingsKeyboardHeading">鍵盤</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s 用於切換輸入方式</string>

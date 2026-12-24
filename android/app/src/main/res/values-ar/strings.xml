@@ -4451,6 +4451,7 @@
     <string name="panelChangeFont">الخطوط</string>
     <string name="panelChangeHats">إعدادات قبعات Cursorless</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHatsTypeAtCursor">Typing at the cursor in input boxes</string>
     <string name="panelChangeHomeMoveCancel">إلغاء نقل السجل</string>
     <string name="panelChangeHomeOnly">%1$s يبقى على الحاسوب الذي يعمل عليه نائب القبطان. غيّره في نافذة Infinitary هناك. لم يتغير شيء.</string>
     <string name="panelChangeInboxLink">ربط صندوق وارد</string>
@@ -8397,6 +8398,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">عند تشغيل Cursorless تظهر القبعات فورًا. وإلا تبقى مخفية حتى تظهرها.</string>
     <string name="settingsKeyboardCursorlessSize">حجم القبعة</string>
     <string name="settingsKeyboardCursorlessSizeDescription">مقدار تكبير القبعات أو تصغيرها عن المعتاد، بالنسبة المئوية.</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">لا يستخدمه أي أمر آخر.</string>
     <string name="settingsKeyboardHeading">لوحة المفاتيح</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s يغيّر مصدر الإدخال</string>

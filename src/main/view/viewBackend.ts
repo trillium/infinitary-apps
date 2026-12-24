@@ -105,6 +105,7 @@ import { skippedAnswersFor } from "./cardAnswerSkipped";
 import { noteWordsUnheard, pressInputFor } from "./cardPressInput";
 import { crewmateFilesUnheard, crewmateLineTooLong } from "./crewmateTabFiles";
 import { crewTranscriptArgsFor } from "./crewTranscriptHeld";
+import { hatsChangeMissing } from "./hatsGate";
 import { HeardCards } from "./heardCards";
 import { homeCardReads } from "./homeCardReads";
 import { signInRequestForHome } from "./legacySignInChannels";
@@ -140,8 +141,6 @@ const CUSTOM_ALLOWANCE_READER = contractChange("custom-allowance-reader");
 const COMPUTER_SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
 /** Settings -> Secrets from a view (`secrets-from-a-view.md`). */
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
-/** The Cursorless hats row a window reads and saves (`hats-settings.md`). */
-const HATS_SETTINGS = contractChange("hats-settings");
 const CURSORLESS_CHEATSHEET_SWITCH = contractChange("cursorless-cheatsheet-switch");
 /** Cursorless's word separators, a row beside the hats row (`cursorless-engine-settings.md`). */
 const CURSORLESS_ENGINE_SETTINGS = contractChange("cursorless-engine-settings");
@@ -242,10 +241,6 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:plugins:db",
 ]);
 
-/** The requests of the Cursorless hats row. */
-const HATS_CHANNELS: ReadonlySet<string> = new Set(
-  ["get", "set"].map((verb) => `inf:settings:hats:${verb}`),
-);
 // The Cheatsheet panel switch beside the hats row (`cursorless-cheatsheet-switch.md`).
 const CHEATSHEET_CHANNELS: ReadonlySet<string> = new Set(
   ["get", "set"].map((verb) => `inf:settings:cursorless-cheatsheet:${verb}`),
@@ -1024,8 +1019,7 @@ export class ViewBackend {
     }
     if (!isViewInvokeChannel(channel))
       throw new Error(`${channel} is answered only on ${HOME.the}.`);
-    // A home without the change has no hats row to read or save, so nothing is sent.
-    if (HATS_CHANNELS.has(channel) && !listsChange(this.link.state().homeChanges, HATS_SETTINGS))
+    if (hatsChangeMissing(channel, this.link.state().homeChanges))
       throw new Error(m.viewHatsUpdateThere({ mac: this.homeName() }));
     if (
       CHEATSHEET_CHANNELS.has(channel) &&

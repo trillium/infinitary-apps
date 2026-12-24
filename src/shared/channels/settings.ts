@@ -373,6 +373,22 @@ export const settingsChannels = {
     request: z.tuple([hatsSettingsSchema]),
     response: hatsSettingsSchema,
   },
+  // Whether Cursorless commands type at the cursor in an input box
+  // (docs/talon-door.md): a row of its own, kept only while off.
+  "inf:settings:type-at-cursor:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:settings:type-at-cursor:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
   // The Cheatsheet panel switch beside it (docs/hats.md, "The cheatsheet"): a row of its own.
   "inf:settings:cursorless-cheatsheet:get": {
     effect: "read",

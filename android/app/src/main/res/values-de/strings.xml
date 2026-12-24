@@ -3939,6 +3939,7 @@
     <string name="panelChangeFont">Schriften</string>
     <string name="panelChangeHats">Einstellungen der Cursorless-Hüte</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHatsTypeAtCursor">Typing at the cursor in input boxes</string>
     <string name="panelChangeHomeMoveCancel">Umzug der Aufzeichnung abbrechen</string>
     <string name="panelChangeHomeOnly">%1$s gehört zu dem Computer, auf dem dein erster Offizier läuft. Ändere es dort im Fenster von Infinitary. Nichts wurde geändert.</string>
     <string name="panelChangeInboxLink">Postfach verknüpfen</string>
@@ -7433,6 +7434,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Beim Einschalten von Cursorless erscheinen die Hüte sofort. Sonst bleiben sie verborgen, bis du sie zeigst.</string>
     <string name="settingsKeyboardCursorlessSize">Hutgröße</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Wie viel größer oder kleiner als normal die Hüte gezeichnet werden, in Prozent.</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">Kein anderer Befehl nutzt sie.</string>
     <string name="settingsKeyboardHeading">Tastatur</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s wechselt die Eingabequelle</string>

@@ -12,12 +12,14 @@ The row is `settings.hats`, read and written through `inf:settings:hats:get` and
 A window that views another Mac's first mate reads and saves the same row, asked of a first mate that lists `hats-settings` (`docs/view.md`).
 The first mate reaches it through the `hats` line of the action catalog (`src/shared/actions.ts`), with the value `{ enabled?, showOnStart? }`; a panel reads it through `settings.current`'s `hats` name, which delivers `{ enabled, colors, shapes }`, the colors and shapes that are on; the cheatsheet card draws only those.
 A row an older or newer build wrote that this build cannot read is the defaults, which have the switch on.
+Type at the cursor in input boxes is a row of its own (`type-at-cursor`, `inf:settings:type-at-cursor:get` and `:set`, the first mate's `hats-type-at-cursor` line), never a key of this row, so older builds read this row as before; a window re-reads it on every push of the hats row and hides its Settings row where the home cannot answer it.
 
 | Row | VS Code's setting | Default |
 | --- | --- | --- |
 | Cursorless switch | none: Infinitary's own | on |
 | Cheatsheet panel | none: Infinitary's own | on |
 | Show hats at start | `cursorless.showOnStart` | on |
+| Type at the cursor in input boxes | none: Infinitary's own | on |
 | Hat colors | `cursorless.hatEnablement.colors` | blue, green, red, pink, yellow |
 | Hat shapes | `cursorless.hatEnablement.shapes` | none beyond the plain shape |
 | Hat size | `cursorless.hatSizeAdjustment` | 0 percent |
@@ -99,6 +101,7 @@ The Cursorless engine loads only once the switch is on: the overlay is a lazy ch
 The allocator is Cursorless's own, vendored with the rest of its engine from cursorless-dev/cursorless at 3c77c47 (MIT) in `src/renderer/src/cursorless/` (`README.md` there names what was kept and changed).
 Talon can run Cursorless commands on those hats (`docs/talon-door.md`).
 A spoken command whose target or destination is the cursor, while the cursor is in a text box the engine does not edit, a card or panel frame, or the task browser's page, is answered with Cursorless's fallback, which Talon types in that box (`docs/talon-door.md`, "The fallback").
+A password box never takes typed words, and Settings → Keyboard's "Type at the cursor in input boxes" (on by default) turns the fallback off.
 Scout opens the card's find with the named words, and wherever Find in this card is refused it is refused in the same words.
 `src/renderer/src/hats/hatAllocator.ts` is the Infinitary IDE adapter: it joins the page's read-only lines into one text editor and makes each text box an editor over its whole value (`windowEditor.ts`), ranks from the text box that holds focus while it shows text, as Cursorless ranks from the editor with focus, so the words being typed keep their hats when a panel's words answer later, and otherwise puts the reference cursor on the line nearest the focused control or the middle of the window, and runs `allocateHats` with Cursorless's balanced stability, so a hat stays on its word while the page changes: each page line has a slot, a number that belongs to the run of its paragraph, bullet or row it came from (`slotFor`; a button or chip inside a paragraph splits it into runs that each keep their own identity), not to its place among the lines in view, and the old hats move to where their lines' slots are now before each allocation (`movedWithLines`), so scrolling keeps every hat, and when the text of a node changes the slots of the lines after the edit follow their lines (`carried`); a text box's offsets are its own text's, so scrolling keeps every hat there too, and an edit moves the box's old hats by the edit before the next allocation (`movedByEdit`), so the hats after it stay on their words.
 A message box that holds text and shows none of it, because a card covers it or it is scrolled away, is still an editor a command can write in, and wears no hats.

@@ -35,6 +35,22 @@ export const hatsLines = {
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `Cursorless hats ${v.enabled === false ? "off" : v.enabled ? "on" : "unchanged"}`,
   },
+  // Its own row, written only while off (docs/saved-data-compatibility.md), so
+  // the strict hats row stays as every older build reads it.
+  "hats-type-at-cursor": {
+    area: "general",
+    tier: "asked",
+    change: "inf:settings:type-at-cursor:set",
+    current: "inf:settings:type-at-cursor:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: 'Turn on or off that Cursorless commands such as "bring cap" type at the cursor in an input box (Settings, Keyboard, Cursorless). On by default. Password boxes never take typed words.',
+    toRequest: (v) => [v.on],
+    reverse: (_v, before) => (typeof before.on === "boolean" ? { on: before.on } : null),
+    readValue: (c) => ({ on: c !== false }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `type at the cursor in input boxes ${v.on ? "on" : "off"}`,
+  },
   "cursorless-cheatsheet": {
     area: "general",
     tier: "asked",

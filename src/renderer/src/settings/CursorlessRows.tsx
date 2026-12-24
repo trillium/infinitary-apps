@@ -16,7 +16,7 @@ import { useShellStore } from "../app/store";
 import { Switch } from "../design";
 import { saveCheatsheet, useCheatsheet } from "../hats/cheatsheetState";
 import { saveCursorlessEngine, useCursorlessEngine } from "../hats/cursorlessEngineState";
-import { saveHats, useHats } from "../hats/hatsState";
+import { saveHats, saveTypeAtCursor, useHats } from "../hats/hatsState";
 import { ROW_GAP, SettingRow } from "./settingRows";
 
 /**
@@ -203,7 +203,7 @@ function SeparatorsRow({
 }
 
 export function CursorlessRows() {
-  const { settings, read, refused } = useHats();
+  const { settings, read, refused, typeAtCursor } = useHats();
   const cheatsheet = useCheatsheet();
   const [saveError, setSaveError] = useState<string | null>(null);
   const [cheatsheetError, setCheatsheetError] = useState<string | null>(null);
@@ -285,6 +285,26 @@ export function CursorlessRows() {
           />
         }
       />
+      {typeAtCursor !== null && (
+        <SettingRow
+          id="cursorless-type-at-cursor"
+          title={m.settingsKeyboardCursorlessTypeAtCursor()}
+          description={m.settingsKeyboardCursorlessTypeAtCursorDescription()}
+          control={
+            <Switch
+              aria-label={m.settingsKeyboardCursorlessTypeAtCursor()}
+              checked={typeAtCursor}
+              disabled={off}
+              onChange={(on) => {
+                setSaveError(null);
+                void saveTypeAtCursor(on).catch((error: unknown) =>
+                  setSaveError(error instanceof Error ? error.message : String(error)),
+                );
+              }}
+            />
+          }
+        />
+      )}
       <SettingRow
         id="cursorless-line-height"
         error={lineHeightError}

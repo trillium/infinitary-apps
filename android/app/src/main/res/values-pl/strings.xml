@@ -4193,6 +4193,7 @@
     <string name="panelChangeFont">Czcionki</string>
     <string name="panelChangeHats">Cursorless hats settings</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHatsTypeAtCursor">Typing at the cursor in input boxes</string>
     <string name="panelChangeHomeMoveCancel">Anulowanie przeniesienia dziennika</string>
     <string name="panelChangeHomeOnly">Ustawienie „%1$s” pozostaje przy komputerze, na którym działa twój pierwszy oficer. Zmień je tam, w oknie Infinitary. Niczego nie zmieniono.</string>
     <string name="panelChangeInboxLink">Połączenie skrzynki odbiorczej</string>
@@ -7907,6 +7908,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">When Cursorless turns on, the hats show at once. Otherwise they stay hidden until you show them.</string>
     <string name="settingsKeyboardCursorlessSize">Hat size</string>
     <string name="settingsKeyboardCursorlessSizeDescription">How much larger or smaller than normal the hats draw, in percent.</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">Nie używa go żadne inne polecenie.</string>
     <string name="settingsKeyboardHeading">Klawiatura</string>
     <string name="settingsKeyboardJobChangesInputSource">Skrót %1$s zmienia źródło wprowadzania</string>

@@ -66,6 +66,7 @@ import { projectHandlers } from "./dispatcher/projectHandlers";
 import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
+import { typeAtCursorHandlers } from "./dispatcher/typeAtCursorHandlers";
 import { VIEWER_CHANNELS } from "./dispatcher/viewerChannels";
 import { webViewHandlers } from "./dispatcher/webViewHandlers";
 import type { CoreEventSink } from "./events";
@@ -1194,6 +1195,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:hats", services.settings.getHats());
       return services.settings.getHats();
     },
+    ...typeAtCursorHandlers(services, emit),
     "inf:settings:cursorless-cheatsheet:get": () => services.settings.getCursorlessCheatsheet(),
     "inf:settings:cursorless-cheatsheet:set": (setting) => {
       services.settings.setCursorlessCheatsheet(setting);

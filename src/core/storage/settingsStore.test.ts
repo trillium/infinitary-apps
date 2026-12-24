@@ -259,6 +259,22 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().crewFinishesDeclared).toBeUndefined();
   });
 
+  // FORK-860 part 1 under the fork's rule that a feature asked for ships on: type at the cursor
+  // is on unless turned off, and the off is its own row, leaving the hats row as older builds read it.
+  it("keeps type at the cursor off only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getTypeAtCursor()).toBe(true);
+    settings.setTypeAtCursor(false);
+    expect(new SettingsStore(db).getTypeAtCursor()).toBe(false);
+    expect(readRow("hats")).toBeUndefined();
+    settings.setTypeAtCursor(true);
+    expect(readRow("type-at-cursor")).toBeUndefined();
+    expect(new SettingsStore(db).getTypeAtCursor()).toBe(true);
+  });
+
   // The ask for a plain-words list of what landed in each build, under the fork's rule that a
   // feature asked for ships on in every instance: the list shows unless turned off, and the off is
   // kept in its own row an older build never meets.

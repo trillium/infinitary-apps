@@ -1287,6 +1287,7 @@ export type PanelChangeSetting =
   | "hats"
   | "hats-line-height"
   | "cursorless-card-cursor"
+  | "hats-type-at-cursor"
   | "home-move-cancel"
   | "inbox-link"
   | "integration-check"

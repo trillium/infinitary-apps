@@ -17,6 +17,14 @@ The destination may also read `ask`, the project's Ask on each change (`docs/for
 A change's own answer is its task's `contribution`, which never carries `ask`, and the first mate's suggestion waits in the same record as `contributionPick` with its optional one-line `reason`, which an older build ignores.
 The migration history guard refuses a build that predates the new column before it can write these records.
 
+## Cursorless hats row: type at the cursor
+
+Settings → Keyboard's "Type at the cursor in input boxes" is the settings row `type-at-cursor`, written only as `false` while the switch is off and removed when it is on, so a profile with nothing chosen needs no migration.
+The hats row (`settings.hats`) is untouched, so a build from before it reads that row, and an older view reads the pushed row, exactly as before; such a build ignores the new row.
+A build of the fork's main from before the switch has the fallback without it, so on the same data folder it keeps typing at the cursor even with the switch saved off.
+A newer window on a home without the change hides the switch and always types at the cursor.
+A window asks the home for the switch only where the home lists the `hats-type-at-cursor` change, and hides the Settings row where it does not.
+
 ## Snoozed cards
 
 `cards.snoozed_until` stores the epoch milliseconds a put-aside card returns; it is null on every existing card and is read only beside `minimized`.

@@ -3420,6 +3420,7 @@
 "panelChangeFont" = "Polices";
 "panelChangeHats" = "Réglages des chapeaux Cursorless";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHatsTypeAtCursor" = "Typing at the cursor in input boxes";
 "panelChangeHomeMoveCancel" = "Annuler un déplacement du registre";
 "panelChangeHomeOnly" = "%1$@ reste sur l’ordinateur où tourne votre second. Modifiez-le dans la fenêtre d’Infinitary sur cet ordinateur. Rien n’a été modifié.";
 "panelChangeInboxLink" = "Lier une boîte de réception";
@@ -6458,6 +6459,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Quand Cursorless s’active, les chapeaux s’affichent aussitôt. Sinon ils restent masqués jusqu’à ce que vous les affichiez.";
 "settingsKeyboardCursorlessSize" = "Taille des chapeaux";
 "settingsKeyboardCursorlessSizeDescription" = "De combien les chapeaux sont plus grands ou plus petits que la normale, en pourcentage.";
+"settingsKeyboardCursorlessTypeAtCursor" = "Type at the cursor in input boxes";
+"settingsKeyboardCursorlessTypeAtCursorDescription" = "When the cursor is in an input box such as a card's find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.";
 "settingsKeyboardFree" = "Aucune autre commande ne l’utilise.";
 "settingsKeyboardHeading" = "Clavier";
 "settingsKeyboardJobChangesInputSource" = "%1$@ change de source de saisie";

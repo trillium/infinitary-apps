@@ -6,7 +6,7 @@ import { runCommandServerRequest } from "../../src/renderer/src/commandServer/ru
 import { Range } from "../../src/renderer/src/cursorless/lib-common/index";
 import { personsClick } from "../../src/renderer/src/hats/doorPress";
 import { latestPlacement, windowIde } from "../../src/renderer/src/hats/hatAllocator";
-import { applyHats, toggleHats } from "../../src/renderer/src/hats/hatsState";
+import { applyHats, applyTypeAtCursor, toggleHats } from "../../src/renderer/src/hats/hatsState";
 import { actionNameOf } from "../../src/renderer/src/hats/windowEditor";
 
 import {
@@ -1542,3 +1542,75 @@ test("a phrase that began before any hats were drawn is refused in words", async
   expect(answer.ran).toBe(false);
   expect(answer.message).toBe("Infinitary had drawn no hats when you began speaking; say it again");
 });
+
+/**
+ * Intent (FORK-860 part 1): a password box never takes typed words and writes
+ * no other box, and the setting turns the fallback off, a card's frame and the
+ * task browser's page included. The fallback itself is the "each other focus" test.
+ */
+function bringHat(hat: { style: string; grapheme: string } | undefined) {
+  return {
+    version: 7,
+    spokenForm: "bring",
+    usePrePhraseSnapshot: false,
+    action: {
+      name: "replaceWithTarget",
+      source: takeHatTarget(hat),
+      destination: { type: "implicit" },
+    },
+  };
+}
+
+test("bring with the cursor in a password box writes nothing, in the box or in a message box nearby", async () => {
+  mount(
+    `<textarea id="msg" data-composer-field style="width:300px">hello</textarea><p>alpha beta gamma</p><input id="key" type="password" style="width:200px">`,
+  );
+  const beta = drawHats().find((hat) => hat.word === "beta");
+  (document.getElementById("key") as HTMLInputElement).focus();
+  const answer = await runCommandServerRequest("cursorless.command", [bringHat(beta)], noCommands);
+  expect(answer.ran).toBe(false);
+  expect(answer.value).toBeUndefined();
+  expect((document.getElementById("msg") as HTMLTextAreaElement).value).toBe("hello");
+  expect((document.getElementById("key") as HTMLInputElement).value).toBe("");
+});
+
+test("bring with the setting off writes into no box and types nothing for Talon", async () => {
+  mount(
+    `<textarea id="msg" data-composer-field style="width:300px">hello</textarea><p>alpha beta gamma</p><input id="find" style="width:200px">`,
+  );
+  const beta = drawHats().find((hat) => hat.word === "beta");
+  (document.getElementById("find") as HTMLInputElement).focus();
+  applyTypeAtCursor(false);
+  const answer = await runCommandServerRequest("cursorless.command", [bringHat(beta)], noCommands);
+  expect(answer.ran).toBe(false);
+  expect(answer.value).toBeUndefined();
+  expect((document.getElementById("msg") as HTMLTextAreaElement).value).toBe("hello");
+});
+
+test.each([
+  [
+    "a card's frame",
+    `<div data-card-body><iframe id="spot" style="width:200px;height:40px"></iframe></div>`,
+  ],
+  [
+    "the task browser's page",
+    `<div id="spot" tabindex="0" data-browser-page data-browser-input="captain">page</div>`,
+  ],
+])(
+  "bring with the setting off and the cursor in %s writes into no message box",
+  async (_name, spot) => {
+    mount(
+      `<textarea id="msg" data-composer-field style="width:300px">hello</textarea><p>alpha beta gamma</p>${spot}`,
+    );
+    const beta = drawHats().find((hat) => hat.word === "beta");
+    (document.getElementById("spot") as HTMLElement).focus();
+    applyTypeAtCursor(false);
+    const answer = await runCommandServerRequest(
+      "cursorless.command",
+      [bringHat(beta)],
+      noCommands,
+    );
+    expect(answer.ran).toBe(false);
+    expect((document.getElementById("msg") as HTMLTextAreaElement).value).toBe("hello");
+  },
+);

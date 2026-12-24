@@ -3420,6 +3420,7 @@
 "panelChangeFont" = "Phông chữ";
 "panelChangeHats" = "Cài đặt mũ Cursorless";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHatsTypeAtCursor" = "Typing at the cursor in input boxes";
 "panelChangeHomeMoveCancel" = "Hủy việc chuyển hồ sơ";
 "panelChangeHomeOnly" = "%1$@ thuộc về máy tính nơi thuyền phó của bạn chạy. Hãy thay đổi trong cửa sổ Infinitary trên máy đó. Không có gì thay đổi.";
 "panelChangeInboxLink" = "Liên kết hộp thư đến";
@@ -6458,6 +6459,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Khi bật Cursorless, các mũ hiện ngay. Nếu không, chúng ẩn cho đến khi bạn hiện chúng.";
 "settingsKeyboardCursorlessSize" = "Cỡ mũ";
 "settingsKeyboardCursorlessSizeDescription" = "Mũ được vẽ lớn hơn hoặc nhỏ hơn bình thường bao nhiêu, tính theo phần trăm.";
+"settingsKeyboardCursorlessTypeAtCursor" = "Type at the cursor in input boxes";
+"settingsKeyboardCursorlessTypeAtCursorDescription" = "When the cursor is in an input box such as a card's find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.";
 "settingsKeyboardFree" = "Không có lệnh nào khác dùng phím này.";
 "settingsKeyboardHeading" = "Bàn phím";
 "settingsKeyboardJobChangesInputSource" = "%1$@ đổi nguồn nhập";

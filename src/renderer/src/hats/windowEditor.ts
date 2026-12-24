@@ -79,9 +79,10 @@ const CURSOR_PER_TARGET = new Set([
 ]);
 
 /**
- * The engine treats a cursor with no editor as no destinations and answers Done.
- * A command that names the cursor in a way the fallback does not cover, while focus
- * is in a box the engine does not edit, is refused here instead of that no-op.
+ * While focus is in a box the engine does not edit, the active editor is an empty
+ * one that refuses edits (`WindowIde.activeTextEditor`). A command that names the
+ * cursor in a way the fallback does not cover is refused here in words, so the
+ * engine does not answer it with that editor's bare read-only error.
  */
 export function cursorNamedAnotherWay(command: unknown): boolean {
   const focused = typeof document === "undefined" ? null : document.activeElement;

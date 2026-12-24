@@ -289,6 +289,11 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "cursorless-card-cursor",
     title: m.settingsKeyboardCursorlessCardCursor,
   },
+  {
+    section: "keyboard",
+    item: "cursorless-type-at-cursor",
+    title: m.settingsKeyboardCursorlessTypeAtCursor,
+  },
   { section: "keyboard", item: "cursorless-colors", title: m.settingsKeyboardCursorlessColors },
   { section: "keyboard", item: "cursorless-shapes", title: m.settingsKeyboardCursorlessShapes },
   {

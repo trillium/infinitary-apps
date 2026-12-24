@@ -3420,6 +3420,7 @@
 "panelChangeFont" = "Schriften";
 "panelChangeHats" = "Einstellungen der Cursorless-Hüte";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHatsTypeAtCursor" = "Typing at the cursor in input boxes";
 "panelChangeHomeMoveCancel" = "Umzug der Aufzeichnung abbrechen";
 "panelChangeHomeOnly" = "%1$@ gehört zu dem Computer, auf dem dein erster Offizier läuft. Ändere es dort im Fenster von Infinitary. Nichts wurde geändert.";
 "panelChangeInboxLink" = "Postfach verknüpfen";
@@ -6458,6 +6459,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Beim Einschalten von Cursorless erscheinen die Hüte sofort. Sonst bleiben sie verborgen, bis du sie zeigst.";
 "settingsKeyboardCursorlessSize" = "Hutgröße";
 "settingsKeyboardCursorlessSizeDescription" = "Wie viel größer oder kleiner als normal die Hüte gezeichnet werden, in Prozent.";
+"settingsKeyboardCursorlessTypeAtCursor" = "Type at the cursor in input boxes";
+"settingsKeyboardCursorlessTypeAtCursorDescription" = "When the cursor is in an input box such as a card's find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.";
 "settingsKeyboardFree" = "Kein anderer Befehl nutzt sie.";
 "settingsKeyboardHeading" = "Tastatur";
 "settingsKeyboardJobChangesInputSource" = "%1$@ wechselt die Eingabequelle";

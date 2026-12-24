@@ -1524,6 +1524,8 @@
   "settingsKeyboardCursorlessShowOnStartDescription": "When Cursorless turns on, the hats show at once. Otherwise they stay hidden until you show them.",
   "settingsKeyboardCursorlessSize": "Hat size",
   "settingsKeyboardCursorlessSizeDescription": "How much larger or smaller than normal the hats draw, in percent.",
+  "settingsKeyboardCursorlessTypeAtCursor": "Type at the cursor in input boxes",
+  "settingsKeyboardCursorlessTypeAtCursorDescription": "When the cursor is in an input box such as a card's find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.",
   "settingsKeyboardFree": "No other command uses it.",
   "settingsKeyboardHeading": "Keyboard",
   "settingsKeyboardJobChangesInputSource": "{key} changes the input source",

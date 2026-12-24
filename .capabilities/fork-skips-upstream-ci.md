@@ -29,7 +29,7 @@ The merge that brings `ci.yml`'s `windows-tests` job puts the same clause at the
 
 Before merging upstream, read the state of each workflow above (upstream-sync.md, step 7); each reads `disabled_manually`. `check-images.yml`'s push trigger lists its own file, so the merge's push starts a run of it at once unless its path is still disabled: one that reads anything else is disabled before the merge lands, or, if the merge landed first, as soon as the file is on main, and the run that push started is cancelled.
 
-`docs/testing.md`, "The Android check on request", has one fork line beginning "In the fork"; a merge that takes upstream's version of that section puts it back.
+In `docs/testing.md`, "The Android check on request" has this change's line beginning "In the fork, `trillium/infinitary-apps`", and the Android row of "What a task branch requests" ends its first cell with "in the fork, none"; a merge that takes upstream's version of either puts it back.
 
 An upstream pull request leaves all of these lines as upstream has them.
 
@@ -39,4 +39,4 @@ Enable a workflow with `PUT repos/trillium/infinitary-apps/actions/workflows/<id
 
 ## Where it lives
 
-.github/workflows/android.yml (the five `if:` lines), tests/fork-skipped-ci.test.ts, docs/testing.md ("The Android check on request"), .capabilities/upstream-sync.md (step 7, which reads the disabled workflows before a merge), release-notes/changes/fork-skips-upstream-ci.json; the workflows' state lives in the fork's Actions settings.
+.github/workflows/android.yml (the five `if:` lines), tests/fork-skipped-ci.test.ts, docs/testing.md ("The Android check on request" and the Android row of "What a task branch requests"), .capabilities/upstream-sync.md (step 7, which reads the disabled workflows before a merge), release-notes/changes/fork-skips-upstream-ci.json; the workflows' state lives in the fork's Actions settings.

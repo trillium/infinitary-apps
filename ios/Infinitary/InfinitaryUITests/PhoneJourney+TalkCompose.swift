@@ -516,13 +516,15 @@ extension PhoneJourney {
         let input = app.textFields["message-box"]
         let kept = "hold this one bravely and more"
         focusForPhoneTyping(input, in: app)
-        input.typeText("hold this one bravely")
-        input.typeText(" and more")
+        let beforeWait = try await home("talk-state", method: "GET")
+        input.typeText("hold this one bravely and more")
         XCTAssertTrue(phoneStaysUnsatisfied(NSPredicate { _, _ in (input.value as? String) != kept }, object: nil, for: 2.5),
                       "An edit within the second ends the wait: the box keeps its words \(app.debugDescription)")
         let before = try await home("talk-state", method: "GET")
-        XCTAssertNotEqual((before["lastTurn"] as? [String: Any])?["you"] as? String, kept, "Nothing was sent while the wait was cancelled")
+        XCTAssertEqual((before["writes"] as? [Any])?.count, (beforeWait["writes"] as? [Any])?.count,
+                       "Nothing was sent while the wait was cancelled")
         input.typeText(" bravely")
+        picture("line-ender-waiting")
         var sent: String?
         for _ in 0..<20 where sent != kept {
             try await Task.sleep(for: .milliseconds(500))

@@ -33,7 +33,7 @@ struct PhoneLineEndersTests {
     }
 
     /// A wait whose timer a test runs by hand.
-    private final class Rig {
+    @MainActor private final class Rig {
         var text = ""
         var blocked = false
         var settings: PhoneLineEnderSettings? = PhoneLineEnderSettings(enabled: true, words: ["bravely", "lap"])
@@ -50,7 +50,7 @@ struct PhoneLineEndersTests {
             return wait
         }()
 
-        func type(_ value: String) { text = value; wait.edited(value) }
+        func type(_ value: String) { let old = text; text = value; wait.edited(value, from: old) }
         func runTimer() { runs.last?() }
     }
 
@@ -61,6 +61,16 @@ struct PhoneLineEndersTests {
         rig.runTimer()
         #expect(rig.sent == ["status."])
         #expect(!rig.wait.waiting)
+    }
+
+    /// Review of 5bd47d44e9: a correction earlier in a draft that already ends in an ender must not send it.
+    @Test func anEditBeforeTheEnderStartsNoWait() {
+        let rig = Rig()
+        rig.text = "fix the tpyo bravely"
+        rig.type("fix the typo bravely")
+        #expect(!rig.wait.waiting)
+        rig.type("fix the typo bravely.")
+        #expect(rig.wait.waiting)
     }
 
     @Test func aFurtherEditEndsTheWait() {

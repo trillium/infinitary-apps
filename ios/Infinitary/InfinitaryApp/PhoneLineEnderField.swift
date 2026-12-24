@@ -6,8 +6,9 @@ extension PhoneLineEnderWait {
     /// restored, recalled or put-back drafts the box takes from code go around it and never start a wait.
     func typed(_ text: Binding<String>) -> Binding<String> {
         Binding(get: { text.wrappedValue }, set: { value in
+            let old = text.wrappedValue
             text.wrappedValue = value
-            edited(value)
+            edited(value, from: old)
         })
     }
 }
@@ -25,16 +26,18 @@ private struct PhoneLineEnderTint: ViewModifier {
             // The tint sits behind the words and takes no room, so nothing in the row moves.
             .background(wait.waiting ? PhoneTheme.accentDim : Color.clear, in: RoundedRectangle(cornerRadius: 8))
             .onKeyPress(.escape) { wait.escape() ? .handled : .ignored }
-            .onAppear {
+            // The wait's closures are made again with every text, so the one that runs after the second reads and sends
+            // the box as it then stands, not as it stood when the box appeared.
+            .onChange(of: text, initial: true) { _, text in
                 wait.send = send
                 wait.reading = { .init(text: text, settings: session.lineEnders, blocked: blocked()) }
+                // A text set from outside (sent, restored, recalled, put in by a card) ends a wait on the old one.
+                wait.replaced(text)
             }
-            // A text set from outside (sent, restored, recalled, put in by a card) ends a wait on the old one.
-            .onChange(of: text) { _, text in wait.replaced(text) }
             // Switching it off, or changing its words, or the box becoming busy, ends a wait too.
             .onChange(of: session.lineEnders) { wait.cancel() }
             .onChange(of: blocked()) { _, blocked in if blocked { wait.cancel() } }
-            .onDisappear { wait.cancel() }
+            .onDisappear { wait.cancel(); wait.send = { _ in } }
     }
 }
 

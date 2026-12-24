@@ -6,7 +6,7 @@
       "title": "Line enders work on the iPhone and iPad too",
       "body": "In the iPhone and iPad app, the message box, a card's reply and a task's message box now send themselves when their last word is one of your line enders, such as bravely. The word and your settings come from your computer's Line enders row in Settings under Keyboard. Typing on, or Escape on a keyboard, stops the send. A computer without line enders leaves the phone as it was.",
       "area": "message-box",
-      "noPicture": "The only sign is a faint tint behind the words for one second before the message goes, which a still picture cannot show.",
+      "noPicture": "The tint is the one the desktop entry pictures; the phone's own picture comes from the phone journey's line-ender-waiting picture in a phone run's phone-pictures artifact.",
       "noDocsSite": "No hand-written page covers the message box's keys or dictation.",
       "provenance": { "origin": "change" }
     }

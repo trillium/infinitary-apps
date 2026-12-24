@@ -385,16 +385,12 @@ try {
   for (const change of [cardLinksChange, cardLinkInputChange, cardLinkPreviewsChange])
     if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${change}.md`))) throw new Error(`No contract change ${change}`);
   // The phone asks the own themes' read only of a home that lists this change, and keeps the last list it read.
-  // The phone reads the line enders only of a home that lists this change; any other leaves its boxes as they are.
-  const lineEndersChange = "line-enders-settings";
-  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${lineEndersChange}.md`))) throw new Error(`No contract change ${lineEndersChange}`);
-  const { LINE_ENDER_WAIT_MS } = await runner.import<typeof import("../src/shared/lineEnders.ts")>(join(REPO_ROOT, "src/shared/lineEnders.ts"));
-  // The phone reads the line enders only of a home that lists this change; any other leaves its boxes as they are.
-  const lineEndersChange = "line-enders-settings";
-  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${lineEndersChange}.md`))) throw new Error(`No contract change ${lineEndersChange}`);
-  const { LINE_ENDER_WAIT_MS } = await runner.import<typeof import("../src/shared/lineEnders.ts")>(join(REPO_ROOT, "src/shared/lineEnders.ts"));
   const ownThemesChange = "own-themes-worked";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${ownThemesChange}.md`))) throw new Error(`No contract change ${ownThemesChange}`);
+  // The phone reads the line enders only of a home that lists this change; any other leaves its boxes as they are.
+  const lineEndersChange = "line-enders-settings";
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${lineEndersChange}.md`))) throw new Error(`No contract change ${lineEndersChange}`);
+  const { LINE_ENDER_WAIT_MS } = await runner.import<typeof import("../src/shared/lineEnders.ts")>(join(REPO_ROOT, "src/shared/lineEnders.ts"));
   // The phone lists it, so its home sends each own theme's look, which the phone's cards and panels wear.
   const themeLooksChange = "theme-looks";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${themeLooksChange}.md`))) throw new Error(`No contract change ${themeLooksChange}`);

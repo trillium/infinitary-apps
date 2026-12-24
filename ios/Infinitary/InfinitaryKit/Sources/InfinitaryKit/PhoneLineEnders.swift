@@ -37,6 +37,14 @@ public enum PhoneLineEnders {
                      through: whole.substring(to: found.range.location + found.range.length))
     }
 
+    /// Where the edit that turned `old` into `new` ends in `new`, in UTF-16 units: the text after it is the same in both.
+    public static func editEnd(old: String, new: String) -> Int {
+        let a = Array(old.utf16), b = Array(new.utf16)
+        var same = 0
+        while same < a.count, same < b.count, a[a.count - 1 - same] == b[b.count - 1 - same] { same += 1 }
+        return b.count - same
+    }
+
     /// Drops the joiner left in front of the word ("status, " becomes "status.") and the space. Line breaks inside stay.
     private static func tidy(_ text: String) -> String {
         var trimmed = Substring(text)
@@ -91,13 +99,15 @@ public final class PhoneLineEnderWait {
         return { task.cancel() }
     }
 
-    /// The person's own edit left `value` in the box.
-    public func edited(_ value: String) {
+    /// The person's own edit turned `old` into `value`. Like the desktop, only an edit that ends at or after the ender
+    /// starts a wait, so a correction earlier in a draft that already ends in one never sends it.
+    public func edited(_ value: String, from old: String = "") {
         cancel()
         let now = reading()
         if let dismissed, !value.hasPrefix(dismissed) { self.dismissed = nil }
         guard let settings = now.settings, settings.enabled, !now.blocked,
-              let match = PhoneLineEnders.match(value, words: settings.words), match.through != dismissed else { return }
+              let match = PhoneLineEnders.match(value, words: settings.words), match.through != dismissed,
+              PhoneLineEnders.editEnd(old: old, new: value) >= match.through.utf16.count else { return }
         armed = (value, match.through)
         waiting = true
         stopTimer = schedule(PhoneLineEnders.wait) { [weak self] in self?.fire() }

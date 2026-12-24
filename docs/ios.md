@@ -1375,7 +1375,7 @@ Every five minutes the job brings its own checkout to main, which also updates t
 
 A build counts as installed only when the phone's own list of apps shows its build number, which is the local date and time the build started (`20261222.1920`).
 The name under its icon is that date and time without the year (`12/22 19:20`), so the Home Screen says when the build on the phone was made.
-It replaces "Infinitary α" everywhere iOS names the app, the App Shortcuts' phrases for Siri included, and changes only with an install.
+It takes the place of the name `Alpha.xcconfig` gives ("The release a fork phone build names") everywhere iOS names the app, the App Shortcuts' phrases for Siri included, and changes only with an install; the app's version stays the upstream release.
 An install closes the alpha if it is open.
 After each install, a kept build put back included, the job writes `.switch/phone-install.json` in the Mac's Infinitary app folder: the alpha's `version` (`0.8.20+20261222.1920`), the `commit` it was built from and the day it was installed (`installedAt`).
 The record is meant to be quoted in public release notes, so it holds no time of day beyond the build number's; a Mac with no Infinitary app folder gets no record.
@@ -1404,13 +1404,14 @@ Neither build is the App Store app, which another team signs; iOS opens a Keycha
 ## The release a fork phone build names
 
 Both overlays include `UpstreamRelease.xcconfig`, whose `INF_UPSTREAM_RELEASE` is the newest stable release tag of upstream's that the upstream commit the fork carries holds (`.capabilities/upstream-sync.md`), such as `v0.8.20`.
-Each overlay takes it as `MARKETING_VERSION` and ends `INF_DISPLAY_NAME` with it, so every rebuild of the alpha or the stable build names the release it carries with no hand edit, and its build number stays the time stamp its build job passes.
+Each overlay takes it as `MARKETING_VERSION` and ends `INF_DISPLAY_NAME` with it, so every build of the alpha or the stable build names the release it carries with no hand edit, and its build number stays the time stamp its build job passes.
+The alpha that `scripts/phone-alpha.ts` builds has the release as its version only: its name is the build's date and time ("The alpha rebuilds itself after a merge").
 The name leaves out "Infinitary": a Home Screen label as long as "Infinitary α 0.8.20" is cut short, and the icon already says which app it is.
 Upstream's alpha tags and the fork's own release tags, which carry `-alpha.N` or a `+` build stamp, never name a phone build.
 
 `node scripts/refresh-upstream-release.ts [<upstream commit>]` rewrites the file from that commit's tags (`scripts/upstream-release.ts`); it refuses a commit that holds no stable release tag, or one older than the file records, since either means the clone lacks upstream's tags.
 The merge helper runs it with the merge's upstream side and stages the file (`.capabilities/merge/README.md`, step 3), and `tests/upstream-release.test.ts` fails until the file names the same upstream commit as `.capabilities/upstream-sync.md`.
-So a fork build carrying a newer upstream release is named after it from the merge that brings it in, and the phone builds that follow a merge pick it up.
+So a fork build carrying a newer upstream release takes it from the merge that brings it in, and the phone builds that follow a merge pick it up.
 No setting in the app can change the name, since iOS reads it from the installed app.
 
 ## One shared place for the stable and the alpha

@@ -28,6 +28,7 @@ import { runsWorkHere, ShellJoins } from "./shellJoin";
 import { SwitchablePreferences } from "./shellLooks";
 import type { BesideMode, HomeMode, ShellOptions, ViewMode } from "./shellOptions";
 import { ShellTailscale } from "./shellTailscale";
+import { sendingDoorCalls } from "./toolActivity/windowCalls";
 import { VIEW_PUSHES, ViewBackend } from "./view/viewBackend";
 import { settingsNowWithLook, WINDOW_LOOK } from "./view/windowLook";
 import { sizeCommands } from "./windowSize";
@@ -975,7 +976,8 @@ export class Shell {
       () => (this.mode?.kind === "view" ? this.mode.view.commandOn() : null),
     )
       .then((door) => {
-        if (this.mode?.kind === "view") this.door = door;
+        // Its commands show on that first mate's tool-call feed (docs/tool-activity.md).
+        if (this.mode?.kind === "view") this.door = sendingDoorCalls(door, this.mode.view);
         else door.close();
       })
       .catch((error: unknown) =>

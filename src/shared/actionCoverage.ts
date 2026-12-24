@@ -389,6 +389,11 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
     "A command a program the captain runs sends from the computer their window controls this one through; it asks the same requests the window does, never a setting of its own",
   ],
+  "inf:tool-activity:ran": [
+    "window",
+    // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
+    "A command a computer whose window controls this first mate ran there for the person, for its tool-call feed; asked only by that computer's program, never a page, a phone or a command, and nothing is set",
+  ],
   "inf:window:front": [
     "window",
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
@@ -454,6 +459,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:work:job-exit": WORK_REQUEST,
   "inf:work:events": WORK_REQUEST,
   "inf:work:browser": WORK_REQUEST,
+  "inf:work:tool-activity": WORK_REQUEST,
   "inf:work:browser-frame": WORK_REQUEST,
   "inf:work:browser-event": WORK_REQUEST,
   "inf:work:secret-use": WORK_REQUEST,

@@ -168843,6 +168843,109 @@
         ]
       }
     },
+    "inf:tool-activity:ran": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "call": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "tool",
+                      "command"
+                    ]
+                  },
+                  "tool": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "ran": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "outcome": {
+                    "type": "string",
+                    "enum": [
+                      "ok",
+                      "error"
+                    ]
+                  },
+                  "durationMs": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "args": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "argsOmitted": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "returned": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "returnedOmitted": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "pictures": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "at",
+                  "kind",
+                  "tool",
+                  "ran",
+                  "outcome",
+                  "durationMs",
+                  "args",
+                  "argsOmitted",
+                  "returned",
+                  "returnedOmitted",
+                  "pictures"
+                ]
+              }
+            },
+            "required": [
+              "call"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
     "inf:window:commands": {
       "effect": "read",
       "reach": "home",
@@ -181345,6 +181448,114 @@
               "ok"
             ]
           }
+        ]
+      }
+    },
+    "inf:work:tool-activity": {
+      "effect": "change",
+      "reach": "work",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "task": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "call": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "tool",
+                      "command"
+                    ]
+                  },
+                  "tool": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "ran": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "outcome": {
+                    "type": "string",
+                    "enum": [
+                      "ok",
+                      "error"
+                    ]
+                  },
+                  "durationMs": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "args": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "argsOmitted": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "returned": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "returnedOmitted": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "pictures": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "at",
+                  "kind",
+                  "tool",
+                  "ran",
+                  "outcome",
+                  "durationMs",
+                  "args",
+                  "argsOmitted",
+                  "returned",
+                  "returnedOmitted",
+                  "pictures"
+                ]
+              }
+            },
+            "required": [
+              "task",
+              "call"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
         ]
       }
     },

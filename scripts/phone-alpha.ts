@@ -235,9 +235,7 @@ class Rebuild {
       "-jobs", "4",
       "-allowProvisioningUpdates", "CODE_SIGN_STYLE=Automatic", `CURRENT_PROJECT_VERSION=${build}`,
       `LIBRARY_SEARCH_PATHS=$(inherited) "${library}"`, 
-      // The Release app runs out of the default 1 MB main-thread stack while it draws its first screen on a real iPhone,
-      // and closes. Drop -stack_size once it opens without.
-      "OTHER_LDFLAGS=$(inherited) -ltailscale_ios -lresolv -Wl,-stack_size,0x400000",
+      "OTHER_LDFLAGS=$(inherited) -ltailscale_ios -lresolv",
       "SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) INFINITARY_LIBTAILSCALE",
     ], { cwd: this.source, log, limit: BUILD_LIMIT_MS });
     const app = join(derived, "Build/Products/Release-iphoneos/Infinitary.app");

@@ -1380,7 +1380,6 @@ An install closes the alpha if it is open.
 After each install, a kept build put back included, the job writes `.switch/phone-install.json` in the Mac's Infinitary app folder: the alpha's `version` (`0.8.20+20261222.1920`), the `commit` it was built from and the day it was installed (`installedAt`).
 The record is meant to be quoted in public release notes, so it holds no time of day beyond the build number's; a Mac with no Infinitary app folder gets no record.
 The job builds the alpha without the place it shares with the stable build ("One shared place for the stable and the alpha"): that needs an App Group in the provisioning profile, which takes an Apple account signed in to Xcode or an App Store Connect key, and that Mac has neither, so this alpha keeps a key and computers of its own.
-It also links the app with a 4 MB main-thread stack: the Release app runs out of the default 1 MB while it draws its first screen on a real iPhone, and closes.
 The signing certificate and the profile each last a year; once either ends, builds fail until one of those two renews them.
 The job runs outside the computer's line for heavy runs, which takes only a crewmate's own runs; it asks Xcode for at most four jobs, and launchd runs it below the Mac's other work.
 

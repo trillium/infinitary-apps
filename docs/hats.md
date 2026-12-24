@@ -222,6 +222,7 @@ The page shows the person's own spoken forms when cursorless-talon wrote them, a
 The `cursorless.cheatsheet` read (`src/shared/reads.ts`) carries that channel to the panel's frame and again every five seconds, so a changed file reaches an open page.
 The window turns the answer into the page's data (`presentCheatsheet`, `src/renderer/src/hats/cheatsheetWords.ts`): the file's entries are laid over Cursorless's own and given to the vendored `getCheatsheetInfo`, so a type the file does not carry keeps Cursorless's rows, then kept to the rows the support table lists.
 A hat color or shape the file renames shows its own word.
+The Notes name snip make, which the window refuses, by the person's own word for it, and leave that note out when the file gives it no words (`actionWords`, each action's first spoken form in the page's data).
 A file that is missing or cannot be read leaves Cursorless's own words, and the page's subtitle says which.
 A phone has no Talon file and reads nothing of this kind: the panel keeps Cursorless's own words there.
 
@@ -257,6 +258,7 @@ A phone has no Talon file and reads nothing of this kind: the panel keeps Cursor
 `tests/browser/cursorless-card-cursor-emacs.test.tsx` holds that Ctrl-F's move extends the same take, and `tests/browser/cursorless-card-cursor-off.test.tsx` that a take keeps the page selection and pre is refused while the switch is off.
 `src/core/core.settingsParity.forkSwitches.test.ts` reads the switch on and turns it off and on through the first mate's line, as it does Line height for hats.
 `tests/browser/cursorless-cheatsheet.test.ts` runs every action of the support table through the engine in a real page (a row marked any or box must run, a row marked none must be refused in the table's words, and a card row must say in its own words what it needs on a page with no card), the listed scopes, modifiers, paired delimiters and marks, and Talon's `cursorless.showCheatsheet`.
+`tests/browser/cursorless-cheatsheet-notes.test.tsx` draws the card over the window's presenter: a Talon file that says snippet make for snip make makes its Notes refuse snippet make, and a missing or unreadable file keeps snip make.
 `tests/e2e/cursorless-cheatsheet.spec.ts` opens the card by ⌃⌥/ (a Mac's key), by command search and by the door request.
 A window started again reads the row once more when its first mate answers (`rereadHats`, held by `hatsState.test.ts` and, through the store's return to reach, `store.reconnect.test.ts`).
 A journey's launch (`launchApp`) saves the hats row off in the launched folder before the app starts, unless the journey passes `hats: true` or already saved a row, so a journey that does not test hats keeps its pixels and hit tests and the board counts no task.

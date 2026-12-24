@@ -1120,6 +1120,11 @@ declare module "@infinitary/contracts" {
     colors: PanelCheatsheetItem[];
     shapes: PanelCheatsheetItem[];
     hatModeKeys: PanelCheatsheetHatKey[];
+    /**
+     * Each action's spoken form by Cursorless's action id, the first one as the rows show it,
+     * for a note that names an action the page does not list; an action with no words is absent.
+     */
+    actionWords: Record<string, string>;
   };
 
   /**

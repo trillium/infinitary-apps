@@ -1845,7 +1845,7 @@ public enum PhoneMessages {
     public static func `cursorlessPanelCardMeaning`() -> String { PhoneWords.format("cursorlessPanelCardMeaning", []) }
     public static func `cursorlessPanelCardNoMatch`() -> String { PhoneWords.format("cursorlessPanelCardNoMatch", []) }
     public static func `cursorlessPanelCardNote1`() -> String { PhoneWords.format("cursorlessPanelCardNote1", []) }
-    public static func `cursorlessPanelCardNote2`() -> String { PhoneWords.format("cursorlessPanelCardNote2", []) }
+    public static func `cursorlessPanelCardNote2`(`form`: String) -> String { PhoneWords.format("cursorlessPanelCardNote2", [`form`]) }
     public static func `cursorlessPanelCardNote3`() -> String { PhoneWords.format("cursorlessPanelCardNote3", []) }
     public static func `cursorlessPanelCardNote4`() -> String { PhoneWords.format("cursorlessPanelCardNote4", []) }
     public static func `cursorlessPanelCardNote5`() -> String { PhoneWords.format("cursorlessPanelCardNote5", []) }
@@ -11140,7 +11140,7 @@ extension PhoneWords {
         "cursorlessPanelCardMeaning": [],
         "cursorlessPanelCardNoMatch": [],
         "cursorlessPanelCardNote1": [],
-        "cursorlessPanelCardNote2": [],
+        "cursorlessPanelCardNote2": ["form"],
         "cursorlessPanelCardNote3": [],
         "cursorlessPanelCardNote4": [],
         "cursorlessPanelCardNote5": [],

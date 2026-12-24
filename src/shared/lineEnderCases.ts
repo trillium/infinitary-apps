@@ -7,8 +7,12 @@
  */
 export type LineEnderCase = { text: string; rest: string | null };
 
+// i18n-exempt: test phrases the matcher reads, never shown to a person
 export const LINE_ENDER_CASES: readonly LineEnderCase[] = [
-  { text: "Please move the meeting to Thursday, bravely.", rest: "Please move the meeting to Thursday." },
+  {
+    text: "Please move the meeting to Thursday, bravely.",
+    rest: "Please move the meeting to Thursday.",
+  },
   { text: "Move it to Thursday bravely", rest: "Move it to Thursday" },
   { text: "status, bravely.", rest: "status." },
   { text: "tell Dana I will be late, Beverly", rest: "tell Dana I will be late." },

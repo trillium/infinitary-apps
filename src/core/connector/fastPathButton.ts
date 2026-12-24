@@ -18,6 +18,7 @@ export async function fastPathButton(
     fastPathPresses?: boolean;
   };
   if (look.fastPathPresses === false)
+    // i18n-exempt: served to a connected program, which reads English
     throw new ToolRefused(
       "The fast path buttons are off in Settings, Appearance, Fast path buttons, so this does nothing until the captain turns them on.",
     );
@@ -25,6 +26,7 @@ export async function fastPathButton(
     task.id,
     input.button === "fast_path",
   ])) as { ok: boolean; changed?: boolean; text?: string };
+  // i18n-exempt: served to a connected program, which reads English
   if (!done.ok) throw new ToolRefused(done.text ?? "Refused.");
   return { task: input.key, [input.button]: done.changed === false ? "already" : "yes" };
 }

@@ -247,7 +247,7 @@ The task record adds a live Use cell to its row of facts, beside Runs on, its va
 It shows the computer name, measured processor equivalents, resident memory and attributed process count in mono, without a meter or a color judgment.
 A missing or stale reading says Use unavailable; no matched processes says No processes running for this task.
 Resident memory counts shared pages once per process and is not the computer’s used-memory figure.
-A declared heavy run adds a separate Run cell beside Use, in the same cell type and mono value, without another panel, meter or control.
+A declared heavy run adds a separate Run cell beside Use, in the same cell type and mono value, without another panel or meter; its one control is the record's Fast path press, drawn only while a run waits behind others.
 It names the computer, waiting or running, the reason or runs ahead while waiting, and processor and memory amounts explicitly marked declared.
 Unavailable remote run facts say Run status unavailable on that computer, rather than showing the old state as current or implying completion.
 

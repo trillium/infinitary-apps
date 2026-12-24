@@ -6,6 +6,7 @@
       "area": "tasks",
       "title": "Move a waiting run to the front",
       "body": "A run waiting behind others on a task's record now has a Fast path button in its Run row, and a press puts the task's runs first in line. A panel with the moves permission can do the same for the waiting run it picks, and a connected program with the run ability can fast path a task through task_button. Fast path buttons, in Settings under Appearance, hides all of them.",
+      "docsSite": ["settings"],
       "noPicture": "The button is one small control in a row the record already shows.",
       "provenance": { "origin": "change" }
     }

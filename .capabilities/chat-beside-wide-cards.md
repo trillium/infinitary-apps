@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main a5f3b9c006 and release v0.8.20 205dcebba)
 - Commits: this change
 - Upstream change: none
-- Present in the tree: `src/renderer/src/app/stage/sideThread.ts` `src/renderer/src/app/stage/sideThread.test.ts` `src/renderer/src/app/stage/entryView.ts` `tests/e2e/card-maximize.spec.ts` `tests/e2e/card-threads.spec.ts`
+- Present in the tree: `src/renderer/src/app/stage/sideThread.ts` `src/renderer/src/app/stage/sideThread.test.ts` `src/renderer/src/app/stage/entryView.ts` `tests/e2e/card-maximize.spec.ts`
 
 ## What
 

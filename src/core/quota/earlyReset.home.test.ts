@@ -367,11 +367,11 @@ async function workComputer() {
         const row = account();
         return row && standingCutOff(row, Date.now());
       },
-      onCutOffChange: (listener: () => void) => {
-        heard = listener;
+      onCutOffChange: (listener) => {
+        heard = () => listener(token);
         return () => {};
       },
-    } as Pick<AccountVault, "cutOff" | "onCutOffChange">,
+    } satisfies Pick<AccountVault, "cutOff" | "onCutOffChange">,
     /** A turn there refused for the week: its session's words, then its typed cut-off. */
     refuse: async () => {
       run.accounts.recordTokenReading(token, {

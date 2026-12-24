@@ -2,7 +2,7 @@ import { type ChildProcessWithoutNullStreams, spawn, spawnSync } from "node:chil
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { CONNECTOR_ABILITIES } from "@shared/connector";
+import { CONNECTOR_ABILITIES, CONSENT_KINDS } from "@shared/connector";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
 import { fakeHost, quotaFixture, waitFor } from "../../../tests/helpers/bootedCore";
@@ -496,7 +496,7 @@ describe("infinitary-axi mcp --as <name>", () => {
 
       const refused = await typo.call("initialize", {});
       expect(refused.error?.message).toBe(
-        "--grants takes merge, discard, request_write, allows, validation, required_action, browser, integration, danger; deploy is not one of them",
+        `--grants takes ${CONSENT_KINDS.join(", ")}; deploy is not one of them`,
       );
       expect((await typo.call("tools/list")).error?.message).toContain("deploy is not one of them");
       expect(
@@ -566,9 +566,16 @@ describe("infinitary-axi mcp --as <name>", () => {
       ] as const) {
         const contents = await read(uri);
         expect(contents).toEqual([{ uri, mimeType: "application/json", text: expect.any(String) }]);
-        expect(contents[0]?.text).toBe(
-          reading(await mcp.call("tools/call", { name, arguments: args })),
-        );
+        const answer = reading(await mcp.call("tools/call", { name, arguments: args }));
+        if (name !== "task") expect(contents[0]?.text).toBe(answer);
+        else {
+          // A task's time reads the clock at each read, so the two reads differ only there.
+          const { time: readAt, ...resource } = JSON.parse(contents[0]?.text ?? "{}");
+          const { time: calledAt, ...tool } = JSON.parse(answer);
+          expect(resource).toEqual(tool);
+          expect(readAt).toMatchObject({ open: true });
+          expect(calledAt).toMatchObject({ open: true });
+        }
       }
       core.services.supervisor.cardActions.act("card-probe-read", "ok", "chrome", {});
       const ended = JSON.parse((await read("infinitary://card/card-probe-read"))[0]?.text ?? "{}");

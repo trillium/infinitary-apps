@@ -200,8 +200,8 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   expect(viewOnMap().top).toBeCloseTo(300 * scale(), 0);
   expect(viewOnMap().height).toBeCloseTo(body().clientHeight * scale(), 0);
 
-  // Section: pressing a section's name brings its heading to the body's top. At the body's start
-  // the first name is the map's Tab stop.
+  // Section: pressing a section's name brings its heading to the body's top and makes that name the
+  // map's Tab stop, which at the body's start is the first name.
   const buttons = () => [
     ...(map() as HTMLElement).querySelectorAll<HTMLButtonElement>(
       "[data-card-mini-map-names] button",
@@ -215,10 +215,11 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   await expect.poll(stops).toEqual([SECTIONS[0]]);
   await userEvent.click(nameButton(SECTIONS[2]));
   await expect.poll(() => headingBelowTop(SECTIONS[2])).toBeCloseTo(8, 0);
+  expect(stops()).toEqual([SECTIONS[2]]);
 
   // Section: Tab from the body's last control lands on the name of the section in view, the names'
-  // one Tab stop: the pressed one when the keys come back to the body with no scroll, and the one a
-  // scroll brings. The arrows move among the names with the ring and Enter goes to the section.
+  // one Tab stop, when the keys come back to the body with no scroll and after a scroll. The arrows
+  // move among the names with the ring, and Enter goes to the section.
   const toBodyEnd = async () => {
     (cardBodyFrame(WIDE_TITLE) as HTMLIFrameElement).focus({ preventScroll: true });
     await inCardBody(WIDE_TITLE, () =>
@@ -235,6 +236,12 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   await userEvent.keyboard("{ArrowUp}");
   expect(document.activeElement?.textContent).toBe(SECTIONS[1]);
   expect((document.activeElement as HTMLElement).matches(":focus-visible")).toBe(true);
+  expect(stops()).toEqual([SECTIONS[1]]);
+  await toBodyEnd();
+  expect(body().scrollTop).toBe(scrolled);
+  await expect.poll(stops).toEqual([SECTIONS[2]]);
+  await userEvent.keyboard("{Tab}{ArrowUp}");
+  expect(document.activeElement?.textContent).toBe(SECTIONS[1]);
   await userEvent.keyboard("{Enter}");
   await expect.poll(() => headingBelowTop(SECTIONS[1])).toBeCloseTo(8, 0);
   await toBodyEnd();

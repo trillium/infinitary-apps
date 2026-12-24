@@ -69,9 +69,12 @@ async function sayChat(app: ElectronApplication, words: string, enter: boolean):
       await wait(100);
       for (const letter of said.words) {
         const keyCode = letter === " " ? "Space" : letter;
-        contents.sendInputEvent({ type: "keyDown", keyCode });
-        contents.sendInputEvent({ type: "char", keyCode: letter });
-        contents.sendInputEvent({ type: "keyUp", keyCode });
+        // A capital comes with Shift held, as a keyboard and Talon type it; without it the
+        // key reads lowercase and only the char event carries the capital.
+        const modifiers: Array<"shift"> = letter !== letter.toLowerCase() ? ["shift"] : [];
+        contents.sendInputEvent({ type: "keyDown", keyCode, modifiers });
+        contents.sendInputEvent({ type: "char", keyCode: letter, modifiers });
+        contents.sendInputEvent({ type: "keyUp", keyCode, modifiers });
       }
       if (!said.enter) return;
       await wait(50);

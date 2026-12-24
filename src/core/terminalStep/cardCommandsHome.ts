@@ -75,11 +75,17 @@ export class CardCommandsHome {
   async change(change: CardCommandsChange): Promise<CardCommandsView> {
     const saved = this.deps.saved();
     if ("on" in change) this.deps.save({ ...saved, on: change.on });
-    else if (this.deps.computers().some((computer) => computer.id === change.computer))
+    else {
+      const known = this.deps.computers().map((computer) => computer.id);
+      if (!known.includes(change.computer))
+        throw new Error(
+          `No computer ${change.computer} here. The computers are: ${known.join(", ")}.`,
+        );
       this.deps.save({
         ...saved,
         terminals: { ...saved.terminals, [change.computer]: change.terminal },
       });
+    }
     return this.view();
   }
 

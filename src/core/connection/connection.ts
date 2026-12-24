@@ -189,7 +189,7 @@ const doorEnds = new WeakMap<object, LoopbackEnds>();
  * home's own window and a view on the home's Mac stand in front of the home;
  * a paired window, of its own computer. A phone stands in front of none.
  */
-function terminalReadsOf(client: {
+export function terminalReadsOf(client: {
   device: PairedDevice;
   changes: readonly string[] | undefined;
   phone?: boolean;
@@ -200,13 +200,16 @@ function terminalReadsOf(client: {
     : local || client.device.onThisMac
       ? [TERMINAL_HOME_ID, ...(local ? [] : [client.device.id])]
       : [client.device.id];
-  const reads = local || listsChange(client.changes, TERMINAL_STEP);
-  const anywhere = reads && (local || listsChange(client.changes, CARD_COMMANDS_ANYWHERE));
+  const anywhere = local || listsChange(client.changes, CARD_COMMANDS_ANYWHERE);
   const home = anywhere ? cardCommandsHome() : undefined;
+  const runsAnywhere = !!home?.on();
+  // The native phones list card-commands-anywhere without terminal-step, so
+  // the switch being on is what lets them read the step.
+  const reads = local || listsChange(client.changes, TERMINAL_STEP) || runsAnywhere;
   return {
     reads,
     here,
-    ...(home?.on() ? { anywhere: { states: (id: string) => home.state(id) } } : {}),
+    ...(home && runsAnywhere ? { anywhere: { states: (id: string) => home.state(id) } } : {}),
   };
 }
 

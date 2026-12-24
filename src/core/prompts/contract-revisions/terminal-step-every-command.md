@@ -12,3 +12,5 @@ The words cost about 35 more tokens in each persona's fixed prompt.
 Served sentences altered (`node scripts/served-sentences.ts`):
 
 1. fleet-work text, "A step needing an administrator: ..." now continues "...declare every command the captain should run as a terminal, never only as text to copy, since its card then offers one button that runs it on the computer it names, from any window or phone;" after the folder and version clause. Mark: kept, one clause added.
+
+2. required-action line, "Run in Terminal" now continues "(Run on a computer, which runs it at once, while Run card commands from any window is on)". Mark: kept, one clause added.

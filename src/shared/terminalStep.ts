@@ -7,7 +7,9 @@ import { commitSchema } from "./workIdentity.ts";
  * (docs/required-actions.md, "A step that runs in your terminal"): the exact
  * command, the computers where Run in Terminal may open it, and the folder
  * and version it must run in. The person confirms in their terminal or in
- * the paired window's SSH review; the crew cannot start it.
+ * the paired window's SSH review, or, with Run card commands from any window
+ * on, presses Run on a computer, which is the yes and runs it at once in the
+ * terminal picked for that computer; the crew cannot start it.
  */
 /** The id of the first mate's own computer, as `computer_versions` and `move_task` name it. */
 export const TERMINAL_HOME_ID = "this-mac";

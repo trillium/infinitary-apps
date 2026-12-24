@@ -848,9 +848,24 @@ export const wordsSettingsLines = {
     area: "general",
     current: "inf:card-commands:get",
     line: 'Turn Run card commands from any window on or off, or pick the terminal a computer opens a card\'s command in, as Settings, Devices, Card commands does. args is [{"on": true | false}] or [{"computer": <device id or this-mac>, "terminal": "wezterm" | "iterm" | "system"}]; a computer lists the terminals it has under installed. On, a step card that declares a command shows Run on a computer in every window and phone and the press runs it at once, with no Return.',
-    readValue: (current) => ({ on: (current as { on?: boolean }).on !== false }),
-    reverse: (_value, before) =>
-      typeof before.on === "boolean" ? { args: [{ on: before.on }] } : null,
+    readValue: (current) => {
+      const view = current as { on?: boolean; computers?: { id: string; terminal?: string }[] };
+      return {
+        on: view.on !== false,
+        terminals: Object.fromEntries((view.computers ?? []).map((c) => [c.id, c.terminal])),
+      };
+    },
+    reverse: (value, before) => {
+      const change = argAt(value, 0) as { on?: boolean; computer?: string } | undefined;
+      if (typeof change?.on === "boolean")
+        return typeof before.on === "boolean" ? { args: [{ on: before.on }] } : null;
+      const terminal = change?.computer
+        ? (before.terminals as Record<string, string | undefined> | undefined)?.[change.computer]
+        : undefined;
+      return change?.computer && terminal
+        ? { args: [{ computer: change.computer, terminal }] }
+        : null;
+    },
     did: (args, _result, before) => {
       const change = args[0] as { on?: boolean; computer?: string; terminal?: string } | undefined;
       if (!change) return null;

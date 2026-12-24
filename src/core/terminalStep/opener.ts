@@ -174,7 +174,8 @@ const OPEN_WAIT_MS = 30_000;
  * Opens one step in the person's own terminal and waits for how it ended:
  * a fresh private folder holds the wrapper and, once the person acts, its
  * result; the folder goes once the result is read. Nothing here runs the
- * command: only the wrapper does, after the person's Return.
+ * command: only the wrapper does, after the person's Return, or at once when
+ * the press was the yes (`run.direct`).
  */
 export async function runInTerminal(
   run: TerminalStepRun,
@@ -227,7 +228,7 @@ export async function runInTerminal(
     const watch = run.direct ? directWatch({ ...options } as DirectOptions) : undefined;
     const result = await waitForResult(dir, options, watch);
     if (result.status === "waiting") {
-      keepRun(run.runId, dir);
+      keepRun(run.runId, dir, options.waitMs ?? DAY_MS);
       keep = true;
     }
     return result;

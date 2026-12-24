@@ -28,11 +28,19 @@ function stty(tty: string, platform: NodeJS.Platform): Promise<string> {
   });
 }
 
-/** A run that answered waiting: its folder, held until the run ends. */
+/** A run that answered waiting: its folder, held until the run ends or its wait does. */
 const kept = new Map<string, string>();
 
-export function keepRun(runId: string, dir: string): void {
+/**
+ * Keeps a waiting run's folder for the end order, and drops it once the
+ * computer's own wait ends (`afterMs`): a home restart or a lost connection
+ * never sends that order, and the folder holds the command's output.
+ */
+export function keepRun(runId: string, dir: string, afterMs: number): void {
   kept.set(runId, dir);
+  setTimeout(() => {
+    if (kept.get(runId) === dir) void dropKeptRun(runId);
+  }, afterMs).unref();
 }
 
 export function keptRun(runId: string): string | undefined {

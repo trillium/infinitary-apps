@@ -295,7 +295,11 @@ describe("Run on a computer", () => {
 
   it("keeps today's press when the switch is off", () => {
     const f = setup({ on: ["dev-1"], front: [], switchOn: false });
-    expect(f.steps.check(f.press, "task-1", true)).toMatchObject({ refused: "words" });
+    expect(f.steps.check(f.press, "task-1", true)).toEqual({
+      refused: "words",
+      words:
+        "Press Run in Terminal in Infinitary's window on Build box. Your terminal shows this command again and runs it only when you press Return.",
+    });
   });
 
   it("refuses a computer that is not connected, keeping the step", () => {
@@ -319,7 +323,11 @@ describe("Run on a computer", () => {
       front: [],
       computers: [{ id: "dev-1", name: "Build box", opens: true, connected: true, current: false }],
     });
-    expect(f.steps.check(f.press, "task-1", true)).toMatchObject({ refused: "words" });
+    expect(f.steps.check(f.press, "task-1", true)).toEqual({
+      refused: "words",
+      words:
+        "Build box runs an older Infinitary that cannot open this step. Update it, or copy the command and run it there.",
+    });
   });
 
   it("offers the step again at a password prompt and completes when the second order hears exit 0", async () => {

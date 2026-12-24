@@ -96,7 +96,7 @@ Work that waits only on a step reads as waiting on the captain, as work they sto
 ## A step the captain needs now
 
 A look can need the captain's step before anything is approved, such as a read-only report only an administrator can run (INF-13003, finding 3).
-A crewmate marks such a step `now: true` on a card without a merge, on any task, and the host files it at once as the first mate's own steps on such a card are: an `operation` task with its own card, which shows the command with Copy and Run in Terminal and says where to press it (`keepPlanSteps`, `fileStepsNow`).
+A crewmate marks such a step `now: true` on a card without a merge, on any task, and the host files it at once as the first mate's own steps on such a card are: an `operation` task with its own card, which shows the command with Copy and Run in Terminal (Run on a computer with the switch on) and says where to press it (`keepPlanSteps`, `fileStepsNow`).
 The card that declared it lists it with "Its own card is up now", or, while a prerequisite is not done and its card is held, that its card comes up once that work is done; emit_card's answer names the step's task, so the crewmate can report with `waits_on` naming it and hear when it closes.
 Filing it leaves the task's kept declaration as it stands (`fileRequiredActionsNow`), so a change's merge-card steps stay its own.
 Showing the card again files nothing twice: while the step's task is open it takes the newer offer, as any re-filed step does, and once it has closed nothing files it again, the card says it already closed and the answer says so; asking again takes a new step id.
@@ -204,11 +204,11 @@ Run in Terminal shows only in a window in front of a computer the step names (`t
 | --- | --- | --- |
 | Infinitary's window on a named computer, or a view on the first mate's Mac when `this-mac` is named | Run in Terminal, I ran it myself, the command and Copy | The terminal opens where the captain sits. |
 | A window on another computer | The command, Copy, I ran it myself, where Run in Terminal opens it, and Run over SSH when the step names the first mate’s computer | An SSH session needs no terminal on either screen. |
-| A phone | The command, Copy, I ran it myself, and where to press | A phone runs no terminal step. |
+| A phone | The command, Copy, I ran it myself, and where to press; with Run card commands from any window on, Run on a computer | A phone runs no terminal step of its own. |
 | A window from an Infinitary before this change | The command and I ran it myself, with no Run in Terminal, and with Copy only from a version that draws a marked block's Copy | It cannot read the step's `terminal` (`src/shared/contract-changes/terminal-step.md`). |
 | A named computer with no display of the person's own, or no terminal the app can find | Copy and I ran it myself, after a host line says no terminal opened | Nothing can show the command there. |
 
-The press is checked again before the card closes (`TerminalSteps.check`): the step must be the generation the card shows, the window must stand in front of one of its computers (`askedInFrontOf`, the same check the file change service's restart uses), and a computer that runs work must list the change; otherwise the card stays up and says where to press, or to update that computer.
+The press is checked again before the card closes (`TerminalSteps.check`): the step must be the generation the card shows, the window must stand in front of one of its computers (`askedInFrontOf`, the same check the file change service's restart uses), unless Run card commands from any window is on, when a connected computer is all it asks, and a computer that runs work must list the change; otherwise the card stays up and says where to press, or to update that computer.
 
 ### Running from another computer
 

@@ -344,8 +344,10 @@ export class HostOps {
   /**
    * Refuses a press of Run in Terminal before its card closes, and passes
    * every other choice: it opens only from the step's own button, in a window
-   * in front of a computer the step names (docs/required-actions.md, "A step
-   * that runs in your terminal"); elsewhere the card stays up and says where.
+   * in front of a computer the step names, or, with Run card commands from any
+   * window on, from any window while a named computer is connected
+   * (docs/required-actions.md, "A step that runs in your terminal"); otherwise
+   * the card stays up and says where.
    */
   checkTerminalStep(
     chosen: CardAction,

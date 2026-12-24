@@ -78,7 +78,7 @@ export function shellQuote(text: string): string {
  * same variable it printed. The whole script is one function and its call
  * sits on the last line with `exit`, so the shell has read every line before
  * the first one runs and reads none after it. Only an empty line, the
- * person's Return, runs the command; end of input, other text or a closed
+ * person's Return, runs the command (a press that was the yes reads no Return); end of input, other text or a closed
  * window runs nothing. The result goes to `status` in the private folder by
  * a rename, so the app never reads half of it. `pid` and `running` let the
  * app tell a terminal that ended with no word (killed, or its window gone

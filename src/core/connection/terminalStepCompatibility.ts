@@ -1,6 +1,7 @@
 import { type CardComputerState, pickComputer } from "@shared/cardCommands";
 import { channelIn, type Spelling } from "@shared/codeNames";
 import * as m from "@shared/i18n/messages.generated";
+import { said, saidMark } from "@shared/i18n/said";
 import { TERMINAL_STEP_OP, terminalStepPressSchema } from "@shared/terminalStep";
 import { contractChange } from "./contractChanges";
 import { type JournalEntry, pushFrameIn } from "./journal";
@@ -51,6 +52,37 @@ function shownHere(action: { effect?: { arg?: unknown } }, reads: TerminalStepRe
   return !!reads.anywhere || parsed.data.on.some((id) => reads.here.includes(id));
 }
 
+const WHERE_KEY = "cardRequiredActionTerminalWhere";
+const WHERE_LINE = /<p([^>]*?) data-inf-said="([^"]*)">[^<]*<\/p>/g;
+
+/**
+ * The step card's body as a window that reads Run on sees it: the line that
+ * promised a second chance at Return says the command runs at once, since
+ * the press is the yes.
+ */
+function runsAtOnce(body: string): string {
+  return body.replace(WHERE_LINE, (line, attributes: string, mark: string) => {
+    let fact: { m?: string; a?: { computers?: string } };
+    try {
+      fact = JSON.parse(
+        mark
+          .replace(/&quot;/g, '"')
+          .replace(/&lt;/g, "<")
+          .replace(/&gt;/g, ">")
+          .replace(/&amp;/g, "&"),
+      );
+    } catch {
+      return line;
+    }
+    if (fact.m !== WHERE_KEY || typeof fact.a?.computers !== "string") return line;
+    return saidMark(
+      said("cardRequiredActionTerminalWhereAtOnce", { computers: fact.a.computers }),
+      "p",
+      attributes.trim(),
+    );
+  });
+}
+
 /** The step's button as a window that reads Run on sees it: named for the computer it would run on. */
 function runOnLabel(item: Record<string, unknown>, reads: TerminalStepReads): unknown {
   if (!reads.anywhere) return item;
@@ -76,6 +108,8 @@ function runOnLabel(item: Record<string, unknown>, reads: TerminalStepReads): un
  * terminal step costs one walk and no copy.
  */
 export function terminalStepFor(value: unknown, reads: TerminalStepReads): unknown {
+  if (typeof value === "string")
+    return reads.anywhere && value.includes(WHERE_KEY) ? runsAtOnce(value) : value;
   if (Array.isArray(value)) {
     let changed = false;
     const kept: unknown[] = [];

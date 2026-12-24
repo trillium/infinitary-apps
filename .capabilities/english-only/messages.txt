@@ -98,6 +98,7 @@ cardRequiredActionTerminalOffline
 cardRequiredActionTerminalPassword
 cardRequiredActionTerminalRunOn
 cardRequiredActionTerminalStarted
+cardRequiredActionTerminalWhereAtOnce
 cardScreenStep
 cardScreenStepOpenPane
 cardScreenStepWhereBrowser

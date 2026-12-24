@@ -39,6 +39,7 @@ import type { Screens } from "../devices/screens";
 import { type BatchDeps, type DoneEntry, doneManyTool, readCardsTool } from "./batchTools";
 import type { CardHolds, Hold } from "./cardGate";
 import { cardFilterShown, cardsDescription, searchedCards } from "./cardSearchTool";
+import { FAST_PATH_BUTTONS, fastPathButton } from "./fastPathButton";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
 import {
   PicturedAnswer,
@@ -1446,27 +1447,12 @@ export class ConnectorTools {
             "queue",
             "unqueue",
             "drop",
-            "fast_path",
-            "leave_fast_path",
+            ...FAST_PATH_BUTTONS,
           ]),
         }),
         run: async (input: { key: string; button: string }, caller) => {
-          if (input.button === "fast_path" || input.button === "leave_fast_path") {
-            const look = (await this.host.dispatch("inf:settings:appearance:get", [])) as {
-              fastPathPresses?: boolean;
-            };
-            if (look.fastPathPresses === false)
-              throw new ToolRefused(
-                "The fast path buttons are off in Settings, Appearance, Fast path buttons, so this does nothing until the captain turns them on.",
-              );
-            const id = (await this.taskOf(input.key)).id;
-            const done = (await this.host.dispatch("inf:task:fast-path", [
-              id,
-              input.button === "fast_path",
-            ])) as { ok: boolean; changed?: boolean; text?: string };
-            if (!done.ok) throw new ToolRefused(done.text ?? "Refused.");
-            return { task: input.key, [input.button]: done.changed === false ? "already" : "yes" };
-          }
+          if (input.button === "fast_path" || input.button === "leave_fast_path")
+            return fastPathButton(this.host, await this.taskOf(input.key), input);
           const ops = {
             start: "start-task",
             stop: "stop-task",

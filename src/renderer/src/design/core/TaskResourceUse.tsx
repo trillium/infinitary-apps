@@ -100,14 +100,11 @@ export function TaskResourceUse({
         <RecordCell label={m.uiTaskResourceRun()} dim data-task-load="">
           {runs.join("; ")}
           {onFastPath && behind && (
-            <Button
-              variant="ghost"
-              size="sm"
-              data-task-load-fast-path=""
-              onClick={onFastPath}
-            >
-              {m.taskFastPathOn()}
-            </Button>
+            <span data-task-load-fast-path="">
+              <Button variant="ghost" size="sm" onClick={onFastPath}>
+                {m.taskFastPathOn()}
+              </Button>
+            </span>
           )}
         </RecordCell>
       )}

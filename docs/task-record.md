@@ -811,7 +811,8 @@ The row stays live while the record is open, including when a background job con
 The sampler and pressure notices are owned by `docs/helper.md`, "Running tasks’ resource use".
 A separate Run cell beside Use shows each caller-declared heavy run's computer, waiting or admitted state, and declared processor and memory amounts (`docs/heavy-runs.md`).
 A waiting run says what it awaits or how many runs are ahead; unavailable remote facts keep the last-known run explicitly unavailable, never completed.
-A declaration is never presented as measured Use, and neither cell adds a task state. The Run cell adds one control: a run waiting behind others shows the record's own Fast path press (`docs/heavy-runs.md`, "What the task shows").
+A declaration is never presented as measured Use, and neither cell adds a task state.
+The Run cell adds one control: a run waiting behind others shows the record's own Fast path press (`docs/heavy-runs.md`, "What the task shows").
 
 ## The Now line
 

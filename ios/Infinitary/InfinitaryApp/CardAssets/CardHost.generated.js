@@ -32547,6 +32547,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your tasks, each only when you click or press a key in it. It can never merge or discard.`;
   }
+  function cardConsentMovesFastPath() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åļšö ţĥé ƒášţ þáţĥ: îţ çáñ þûţ á ţášķ'š ŵáîţîñĝ ĥéáṽý ŕûñš ƒîŕšţ îñ ļîñé, ŵĥéñ ýöû çļîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Also the fast path: it can put a task's waiting heavy runs first in line, when you click.‬`;
+    }
+    return `Also the fast path: it can put a task's waiting heavy runs first in line, when you click.`;
+  }
   function cardConsentMovesLine() {
     switch (currentLanguage()) {
       case "ar":
@@ -282398,6 +282407,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardConsentKeepsUpTo,
     cardConsentMoves,
     cardConsentMovesDetail,
+    cardConsentMovesFastPath,
     cardConsentMovesLine,
     cardConsentMovesValue,
     cardConsentNothingOfYours,
@@ -290213,6 +290223,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardConsentKeepsUpTo": ["size"],
     "cardConsentMoves": [],
     "cardConsentMovesDetail": [],
+    "cardConsentMovesFastPath": [],
     "cardConsentMovesLine": [],
     "cardConsentMovesValue": [],
     "cardConsentNothingOfYours": [],

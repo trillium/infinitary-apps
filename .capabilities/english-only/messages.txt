@@ -283,6 +283,7 @@ hatsActionTake
 hatsAnswerActionNotRun
 hatsAnswerAnnotateNoBox
 hatsAnswerAnnotateUnreachable
+hatsAnswerBoxTwoSteps
 hatsAnswerCardPage
 hatsAnswerControl
 hatsAnswerFindEmpty
@@ -300,6 +301,7 @@ hatsAnswerNotInWindow
 hatsAnswerNothingToFollow
 hatsAnswerOneSelection
 hatsAnswerReadOnly
+hatsAnswerSecretBox
 hatsAnswerUnknown
 hatsAnswerUnknownCommand
 hatsAnswerWebView

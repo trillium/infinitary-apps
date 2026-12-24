@@ -70,6 +70,7 @@ import {
   takesSecondKey,
 } from "./keyRecorder";
 import { LineEnderRows } from "./LineEnderRows";
+import { ReplyKeyCrewmateRow } from "./ReplyKeyCrewmateRow";
 import { ROW_GAP, SettingError, SettingRow } from "./settingRows";
 import { ViewFollowRows } from "./ViewFollowRows";
 
@@ -404,6 +405,7 @@ export function KeyboardTab() {
         <KeyReminderRow />
         <TypingMarkRow />
         <CardButtonWordsRow />
+        <ReplyKeyCrewmateRow />
       </div>
       <LineEnderRows />
       <ViewFollowRows />

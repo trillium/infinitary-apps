@@ -555,4 +555,23 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     });
     expect(bare.lines).toEqual(["empty-box hats on, no hint: no hat, writes in message boxes"]);
   });
+
+  // The captain's ask that a spoken "chat" reach a task card's Crewmate box, under the standing
+  // rule that a fork feature sits behind a setting on by default: the first mate reads the reply
+  // keys' switch on and turns it off and on.
+  it("reads the reply keys reaching the Crewmate box on, and turns them off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "reply-key-crewmate",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("reply-key-crewmate", { on: false });
+    expect(await appearance()).toEqual({ ...was, replyKeyCrewmate: false });
+    expect(off.lines).toEqual(["reply keys leave the Crewmate box"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("reply-key-crewmate", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["reply keys reach the Crewmate box"]);
+  });
 });

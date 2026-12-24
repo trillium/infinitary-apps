@@ -783,6 +783,13 @@ The appearance it hands a view carries `computerLinks` only for a view whose hel
 
 Offering Zen mode (`docs/renderer.md`, "Zen mode") is the `zen-mode-offered` settings row, written only while it is off, and whether this computer's window is in Zen is the `zen-mode` row, written only while it is on and dropped while the switch is off, so a profile with nothing chosen needs no migration and an older build ignores both rows and shows the usual window.
 The appearance it hands a view carries `zenOffered` and `zen` only for a view whose hello lists the `zen-mode` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
+## Reply keys reach the Crewmate box
+
+Whether Go to the card's reply and Go to the card's reply and clear it reach a task card's Crewmate box (`docs/keyboard.md`, "Go to the card's reply") is the `reply-key-crewmate` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and refuses those keys on a task's card.
+The appearance it hands a view carries `replyKeyCrewmate` only for a view whose hello lists the `reply-key-crewmate` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+The two new keys are catalog commands with default chords, so a saved keymap from an older build, which names neither, gives them their defaults.
+
 ## Task keys
 
 Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.

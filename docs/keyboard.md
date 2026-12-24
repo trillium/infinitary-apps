@@ -95,6 +95,8 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `commands.search`, Search commands | window, run by the shell page | ⌘K |
 | `focus.main-message`, Go to the main message | window, run by the shell page | ⌘L |
 | `focus.card-reply`, Go to the card's reply | window, run by the shell page | ⇧⌘L |
+| `focus.card-reply-clear`, Go to the card's reply and clear it | window, run by the shell page | ⌃⇧⌘L; none on Linux and Windows |
+| `focus.main-message-clear`, Go to the main message and clear it | window, run by the shell page | ⌃⌘L; none on Linux and Windows |
 | `focus.card-body`, Go to the card's body | window, run by the shell page | none: chosen by name |
 | `focus.card-actions`, Go to the card's buttons | window, run by the shell page | none: chosen by name |
 | `cards.choice-1`, Press the recommended choice | window, run by the shell page | ⌘1 |
@@ -375,6 +377,12 @@ The main process's own commands, the size keys, are never refused by the page.
   It does nothing while a recording runs, while Settings picks the dictation key, or while the main message is held by the first-launch gate (`mainMessageRefusal`).
 - `focus.card-reply`, Go to the card's reply, focuses the shown card's one field (`docs/card-authoring.md`, "The card's one field"), its words and caret as they were; from Settings it goes home first and focuses the reply once that card finishes appearing.
   In the Browser tab it focuses a docked card's reply field or, with no card docked, opens the Crewmate column and focuses its message box.
+  On a task's own card, this fork's Settings → Keyboard switch "Reply keys reach the Crewmate box" (`reply-key-crewmate`, on by default) sends it to the Crewmate tab's message box (`src/renderer/src/app/crewmateBox.ts`): from Info, Timeline, Cards, Files or Activity it shows the Crewmate tab first, and on the Crewmate tab it puts the caret back in the box with its draft.
+  It does so while the task's record, as its card last read it, shows the task's crewmate started and the task still open; a task no crewmate started has no Crewmate tab, and a closed task's draws no box, so there it refuses as before and does nothing.
+  A voice command that presses the key and then types, such as a Talon "chat" command, so writes into that box, and Enter sends the line to the crewmate (`docs/task-card-tabs.md`, "The Crewmate tab").
+- `focus.card-reply-clear`, Go to the card's reply and clear it (⌃⇧⌘L), and `focus.main-message-clear`, Go to the main message and clear it (⌃⌘L), go where Go to the card's reply and Go to the main message go and empty that box's words as Select All and Delete would, so the box's own undo brings them back; pictures and files waiting in it stay.
+  Each refuses where its plain command refuses, so where no box takes it nothing is emptied: one key does both, never a Select All and Delete that a voice command types after a refused or late focus, which would empty whichever box still held focus.
+  Their ⌃ chords have no place on Linux and Windows, where Ctrl already holds ⌘'s place (`systemChord`): there they have no key until a person gives them one, and command search runs them.
   `browser.address`, Go to the browser's address (⌥⌘L), focuses the shown browser's address field while you hold its page, and refuses in words otherwise; Escape there hands the keys back to the page.
   `browser.page`, Go to the browser page, takes focus back to the page while you hold control; a request card's open-browser click puts focus there by itself once the page is yours (`docs/task-browser.md`, "Asking for help").
   Command search also finds it by "anything to add" and "comment".

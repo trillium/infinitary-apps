@@ -94,6 +94,14 @@ import { cardReadyForCommands, cardStage } from "./cardStage";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
 import { commandOffered } from "./commandRows";
 import { callRefusal, mainMessageRefusal } from "./composer";
+import {
+  CREWMATE_TAB_BOX,
+  crewmateBoxTask,
+  focusEmptied,
+  followShownTask,
+  MAIN_MESSAGE_FIELD,
+  toCrewmateTab,
+} from "./crewmateBox";
 import { confirmDailyLockByWord, dailyLocked } from "./dailyLockState";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
@@ -335,6 +343,29 @@ const shareVersionButton = (entryId: string) =>
 const declineButton = (entryId: string) =>
   shownPart(entryId, `${CARD_BUTTONS} button[data-card-declines]:not(:disabled)`);
 
+/**
+ * Go to the card's reply, and its twin that clears it: `enter` puts focus in
+ * the field found. On a task's card whose crewmate can be told something, the
+ * fork shows its Crewmate tab and finds that box (./crewmateBox).
+ */
+function toCardReply(enter: (field: HTMLElement) => void): void {
+  if (toCrewmateTab()) {
+    toShownPart((id) => shownPart(id, CREWMATE_TAB_BOX), enter);
+    return;
+  }
+  toShownPart(replyField, enter, (id) => {
+    // A folded request or Chat-first card opens its thread before the field appears.
+    if (replyField(id) === null && (foldedRequest(id) !== null || chatOpens(id) !== null))
+      onShownCard((stage) => stage.thread?.());
+  });
+}
+
+/** The main message, once the window has drawn it where it can take focus. */
+function mainMessageField(): HTMLElement | null {
+  const field = document.querySelector<HTMLElement>(MAIN_MESSAGE_FIELD);
+  return field && available(field) ? field : null;
+}
+
 /** The shown card's field, or that of the request docked beside a shown browser's page. */
 const replyField = (cardId: string) =>
   shownPart(cardId, `[data-card-reply="${CSS.escape(cardId)}"] textarea`) ??
@@ -526,16 +557,18 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   },
   "focus.main-message": () => useShellStore.getState().focusMainMessage(),
   // From Settings it goes home first; the words and caret wait in the field.
-  "focus.card-reply": () =>
-    toShownPart(
-      replyField,
-      (field) => field.focus(),
-      (id) => {
-        // A folded request or Chat-first card opens its thread before the field appears.
-        if (replyField(id) === null && (foldedRequest(id) !== null || chatOpens(id) !== null))
-          onShownCard((stage) => stage.thread?.());
+  "focus.card-reply": () => toCardReply((field) => field.focus()),
+  "focus.card-reply-clear": () => toCardReply(focusEmptied),
+  "focus.main-message-clear": () => {
+    useShellStore.getState().focusMainMessage();
+    whenReady(
+      () => mainMessageField() !== null,
+      () => {
+        const field = mainMessageField();
+        if (field) focusEmptied(field);
       },
-    ),
+    );
+  },
   "focus.card-body": (via) =>
     toShownPart(cardBody, (body) => {
       if (via === "key") noteNativeFocusPress();
@@ -1083,6 +1116,7 @@ function windowFacts(s: ShellState): WindowFacts {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && (replyField(id) !== null || foldedRequest(id) !== null);
     })(),
+    crewmateBox: crewmateBoxTask(s) !== null,
     browserPage: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && browserPage(id) !== null;
@@ -1533,11 +1567,13 @@ export function followShellCommands(): () => void {
       .then((answer) => window.infinitary.keyboard.answerRun(id, answer))
       .catch(() => {});
   });
+  const stopTask = followShownTask();
   const stop = () => {
     stopCommands();
     stopMoves();
     stopRuns();
     stopTalonState();
+    stopTask();
   };
   void window.infinitary.keyboard
     .keymap()

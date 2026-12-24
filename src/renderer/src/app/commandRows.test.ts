@@ -150,6 +150,12 @@ describe("command search's list", () => {
     );
     expect(rows).toEqual([
       { id: "focus.card-reply", label: "Go to the card's reply", keys: "⇧⌘L", refusal: null },
+      {
+        id: "focus.card-reply-clear",
+        label: "Go to the card's reply and clear it",
+        keys: "⌃⇧⌘L",
+        refusal: null,
+      },
       { id: "focus.card-body", label: "Go to the card's body", keys: undefined, refusal: null },
       {
         id: "focus.card-actions",
@@ -327,6 +333,7 @@ describe("command search's list", () => {
     });
     expect(commandRows("card", () => null, bindings).map((row) => [row.id, row.keys])).toEqual([
       ["focus.card-reply", undefined],
+      ["focus.card-reply-clear", "⌃⇧⌘L"],
       ["focus.card-body", undefined],
       ["focus.card-actions", undefined],
       ["cards.choice-1", "⌘1"],

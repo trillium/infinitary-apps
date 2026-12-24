@@ -97,6 +97,7 @@ export const zenValue = (c: unknown) => ({
   on: (look(c).zenOffered ?? true) && (look(c).zen ?? false),
 });
 export const magazineColumnsValue = (c: unknown) => ({ on: look(c).magazineColumns ?? true });
+export const replyKeyCrewmateValue = (c: unknown) => ({ on: look(c).replyKeyCrewmate ?? true });
 export const taskKeyNamesValue = (c: unknown) => ({ on: look(c).taskKeyNames ?? false });
 export const tradeoffChartValue = (c: unknown) => ({
   chart: look(c).tradeoffChart ?? DEFAULT_TRADEOFF_CHART,

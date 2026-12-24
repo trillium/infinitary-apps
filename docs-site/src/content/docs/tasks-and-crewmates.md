@@ -181,6 +181,15 @@ You can tell a crewmate something three ways:
 To stop a crewmate's turn, press **Stop** on its Crewmate tab.
 The task stays open, and you can tell it what to do next.
 
+### Reach the crewmate's box by key
+
+On a task's card, **Go to the card's reply** (<kbd>⇧⌘L</kbd>, <kbd>Ctrl+Shift+L</kbd> on Linux and Windows) shows the **Crewmate** tab and puts the cursor in its box, from **Info**, **Timeline** or any other tab, so what you type next goes to the crewmate.
+A voice command that presses that key and then types, such as a Talon "chat" command, writes there too.
+**Go to the card's reply and clear it** (<kbd>⌃⇧⌘L</kbd> on a Mac) goes to the same box and empties it, and **Go to the main message and clear it** (<kbd>⌃⌘L</kbd> on a Mac) empties the message box to your first mate.
+On Linux and Windows these two have no key until you give them one; command search runs them.
+On a task whose crewmate has not started, or one that is closed, the keys do nothing.
+Turn off **Reply keys reach the Crewmate box** in **Settings**, under **Keyboard**, to keep the keys to a card's own reply.
+
 ## Rigor
 
 Rigor is how thoroughly work is checked before it reaches you.

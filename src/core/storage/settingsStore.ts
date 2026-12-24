@@ -959,6 +959,7 @@ export class SettingsStore {
       ...(this.get("magazine-columns") === false ? { magazineColumns: false } : {}),
       ...(this.get("card-mini-map") === false ? { cardMiniMap: false } : {}),
       ...(this.get("card-mini-map-widens") === false ? { cardMiniMapWidens: false } : {}),
+      ...(this.get("reply-key-crewmate") === false ? { replyKeyCrewmate: false } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(this.get("private-details-shown") === true ? { privateDetailsShown: true } : {}),
       ...(this.get("tradeoff-chart") === "radar" ? { tradeoffChart: "radar" as const } : {}),
@@ -1011,9 +1012,9 @@ export class SettingsStore {
    * `next-tab-follows-view`, computers' short names as links in cards
    * `computer-links`, two columns on wide cards `magazine-columns`, the
    * card mini-map `card-mini-map`, a wide card growing for it
-   * `card-mini-map-widens`, task
-   * keys as project names `task-key-names` and personal details drawn in
-   * the open `private-details-shown`, kept only while on, and drawing
+   * `card-mini-map-widens`, the reply keys reaching a task's Crewmate box
+   * `reply-key-crewmate`, task keys as project names `task-key-names` and
+   * personal details drawn in the open `private-details-shown`, kept only while on, and drawing
    * tradeoff tables as the plane and radar is `tradeoff-chart`, kept only
    * while chosen, a row an older build never reads. A look saved paused, by this
    * build's read of the old `ambient-paused` row or by an older view, is
@@ -1074,6 +1075,7 @@ export class SettingsStore {
       magazineColumns,
       cardMiniMap,
       cardMiniMapWidens,
+      replyKeyCrewmate,
       taskKeyNames,
       privateDetailsShown,
       tradeoffChart,
@@ -1156,6 +1158,8 @@ export class SettingsStore {
     else this.remove("card-mini-map");
     if (cardMiniMapWidens === false) this.set("card-mini-map-widens", false);
     else this.remove("card-mini-map-widens");
+    if (replyKeyCrewmate === false) this.set("reply-key-crewmate", false);
+    else this.remove("reply-key-crewmate");
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
     if (privateDetailsShown) this.set("private-details-shown", true);

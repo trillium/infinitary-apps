@@ -1990,6 +1990,8 @@
   "settingsKeyboardReminders": "Show an action's key after I click it",
   "settingsKeyboardRemindersDescription": "After a mouse click, the bottom of the window names the key that does the same. It stops for an action once you press its key.",
   "settingsKeyboardRemove": "Remove",
+  "settingsKeyboardReplyKeyCrewmate": "Reply keys reach the Crewmate box",
+  "settingsKeyboardReplyKeyCrewmateDescription": "On a task's card, Go to the card's reply and Go to the card's reply and clear it open the Crewmate tab and put the caret in the box that tells the crewmate something.",
   "settingsKeyboardReset": "Reset",
   "settingsKeyboardResetAll": "Reset all keys",
   "settingsKeyboardResetAllConfirm": "Confirm reset",

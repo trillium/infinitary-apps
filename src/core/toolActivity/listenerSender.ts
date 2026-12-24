@@ -86,9 +86,10 @@ export function startListenerSender(options: ListenerSenderOptions): () => void 
   async function deliver(batch: ToolActivityEvent[], began: number): Promise<boolean> {
     // Read for each request: the installer may put the file down after the app started.
     const token = (await readFile(tokenFile, "utf8").catch(() => "")).trim();
-    if (began !== generation || stopped) return true;
     // With no token the listener would refuse every request, so nothing waits for one.
     if (!token || !options.allowed()) return true;
+    // The switch may have gone off while the token was read or inside allowed().
+    if (began !== generation || stopped) return true;
     const answer = await postOtlpHttp(
       url,
       undefined,

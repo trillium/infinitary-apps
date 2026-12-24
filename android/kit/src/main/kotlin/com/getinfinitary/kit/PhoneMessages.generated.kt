@@ -4084,6 +4084,8 @@ object PhoneMessages {
     fun `phoneRecordPartsClosed`(`closed`: String, `total`: String): String = PhoneWords.format("phoneRecordPartsClosed", listOf(`closed`, `total`))
     fun `phoneRecordPartsDo`(`count`: Int): String = PhoneWords.format("phoneRecordPartsDo", listOf(`count`), count = `count`)
     fun `phoneRecordPartsProgress`(`closed`: String, `open`: String): String = PhoneWords.format("phoneRecordPartsProgress", listOf(`closed`, `open`))
+    fun `phoneRecordPinSetting`(): String = PhoneWords.format("phoneRecordPinSetting", listOf())
+    fun `phoneRecordPinSettingScope`(`device`: String): String = PhoneWords.format("phoneRecordPinSettingScope", listOf(`device`))
     fun `phoneRecordPlanCount`(`done`: String, `total`: String): String = PhoneWords.format("phoneRecordPlanCount", listOf(`done`, `total`))
     fun `phoneRecordPlanSkipped`(): String = PhoneWords.format("phoneRecordPlanSkipped", listOf())
     fun `phoneRecordProgress`(): String = PhoneWords.format("phoneRecordProgress", listOf())

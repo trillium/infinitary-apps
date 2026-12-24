@@ -307,7 +307,7 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
                 .widthIn(max = 720.dp),
             verticalArrangement = Arrangement.spacedBy(PhoneTheme.space4),
         ) {
-            Head(task, now)
+            Head(task, now, session, session.canChange) { refusal -> problem = refusal; refresh(false) }
             if (tabs.size > 1) Tabs(tabs, shown) { tab = it }
             changesOff?.let { Text(it, style = PhoneFonts.callout, color = palette.secondary) }
             readProblem?.let { Text(it, style = PhoneFonts.callout, color = palette.warning) }
@@ -394,10 +394,10 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
 
 /**
  * The pill with the Tasks list's own mark and word, the reason beside it in its tone, the priority mark of an urgent,
- * high or low open or active task, then the key; the title under them.
+ * high or low open or active task, then the key and the pin; the title under them.
  */
 @Composable
-private fun Head(task: PhoneTask, now: Double) {
+private fun Head(task: PhoneTask, now: Double, session: PhoneSession, canChange: Boolean, pinAnswered: suspend (refusal: String?) -> Unit) {
     val palette = LocalPalette.current
     val status = PhoneRecord.status(task, now)
     val tone = PhoneRecord.pillTone(task)
@@ -407,7 +407,7 @@ private fun Head(task: PhoneTask, now: Double) {
         else -> palette.secondary to palette.raised
     }
     Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        RecordPinRow(task, session, canChange, pinAnswered) {
             Row(
                 Modifier.background(bg, CircleShape).padding(horizontal = PhoneTheme.space2, vertical = 3.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),

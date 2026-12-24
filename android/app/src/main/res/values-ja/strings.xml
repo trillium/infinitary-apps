@@ -4377,6 +4377,8 @@
         <item quantity="other">%1$s件のパートが作業を行います</item>
     </plurals>
     <string name="phoneRecordPartsProgress">%1$s件が終了、%2$s件がまだ進行中です。</string>
+    <string name="phoneRecordPinSetting">Show a pin on each task</string>
+    <string name="phoneRecordPinSettingScope">The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$s only.</string>
     <string name="phoneRecordPlanCount">%1$s/%2$s</string>
     <string name="phoneRecordPlanSkipped">スキップ</string>
     <string name="phoneRecordProgress">進捗</string>

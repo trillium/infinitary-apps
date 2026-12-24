@@ -432,6 +432,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "tests/helpers/phoneTaskFiles.ts",
   ] },
   { parts: [...family("talk"), "tasks-rest", ...family("task")], files: [
+    "ios/Infinitary/InfinitaryApp/PhoneRecordPin.swift",
     "ios/Infinitary/InfinitaryApp/PhoneTaskRecord.swift",
     "ios/Infinitary/InfinitaryApp/PhoneTasks.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneRowMoves.swift",

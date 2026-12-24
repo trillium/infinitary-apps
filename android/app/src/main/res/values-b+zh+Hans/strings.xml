@@ -4377,6 +4377,8 @@
         <item quantity="other">由它的 %1$s 个部分完成工作</item>
     </plurals>
     <string name="phoneRecordPartsProgress">%1$s 个已关闭，%2$s 个仍未关闭。</string>
+    <string name="phoneRecordPinSetting">Show a pin on each task</string>
+    <string name="phoneRecordPinSettingScope">The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$s only.</string>
     <string name="phoneRecordPlanCount">%1$s / %2$s</string>
     <string name="phoneRecordPlanSkipped">已跳过</string>
     <string name="phoneRecordProgress">进度</string>

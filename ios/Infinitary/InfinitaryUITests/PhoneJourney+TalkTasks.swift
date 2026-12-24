@@ -254,8 +254,11 @@ extension PhoneJourney {
         picture("tasks-backlog")
         let seeded = try await rowMoves()
         try await failedStartRecord(seeded)
+        let done = try XCTUnwrap(seeded["done"] as? String)
+        try await turnRecordPinOff(on: "phone-work")
         pinRow("phone-work")
-        pinDoneRow(try XCTUnwrap(seeded["done"] as? String))
+        pinDoneRow(done)
+        try await pinFromRecord(work: "phone-work", done: done)
         // INF-589 item 9: search waits above the list until it is pulled down, and Find a task opens it by key, as on the Mac.
         let search = app.textFields["task-search"]
         XCTAssertFalse(search.exists)
@@ -352,6 +355,8 @@ extension PhoneJourney {
         XCTAssertNotEqual(steerField.value as? String, steer, "The steer box clears at the tap")
         XCTAssertEqual(app.buttons.matching(identifier: "steer-photo-chip").count, 0, "The steer box lets go of its photo at the tap")
         picture("task-steer-at-tap")
+        let byKeys = UIDevice.current.userInterfaceIdiom == .pad
+        if byKeys { ringRecordPinFromCrewmateEnd() }
         _ = try await home("release-card-action")
         let steered = try await home("talk-steered")
         let task = try XCTUnwrap(steered["task"] as? [String: Any])
@@ -367,6 +372,7 @@ extension PhoneJourney {
         XCTAssertEqual(steerImages.first?["mimeType"] as? String, "image/jpeg")
         XCTAssertGreaterThan(try XCTUnwrap(steerImages.first?["bytes"] as? Int), 0)
         picture("crewmate-steered")
+        if byKeys { recordPinStaysReachable() }
         tapOnPhone(app.buttons["close-record"])
         // INF-589 item 6: the notice is a quiet pill under the title on any tab, and a tap opens its card.
         let notice = app.buttons["phone-notice"]

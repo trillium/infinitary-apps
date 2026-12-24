@@ -4815,6 +4815,8 @@
         <item quantity="other">Работу делают её %1$s части</item>
     </plurals>
     <string name="phoneRecordPartsProgress">Закрыто: %1$s, ещё открыто: %2$s.</string>
+    <string name="phoneRecordPinSetting">Show a pin on each task</string>
+    <string name="phoneRecordPinSettingScope">The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$s only.</string>
     <string name="phoneRecordPlanCount">%1$s из %2$s</string>
     <string name="phoneRecordPlanSkipped">пропущено</string>
     <string name="phoneRecordProgress">Ход работы</string>

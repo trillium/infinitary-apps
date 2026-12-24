@@ -4084,6 +4084,8 @@ public enum PhoneMessages {
     public static func `phoneRecordPartsClosed`(`closed`: String, `total`: String) -> String { PhoneWords.format("phoneRecordPartsClosed", [`closed`, `total`]) }
     public static func `phoneRecordPartsDo`(`count`: Int) -> String { PhoneWords.format("phoneRecordPartsDo", [`count`]) }
     public static func `phoneRecordPartsProgress`(`closed`: String, `open`: String) -> String { PhoneWords.format("phoneRecordPartsProgress", [`closed`, `open`]) }
+    public static func `phoneRecordPinSetting`() -> String { PhoneWords.format("phoneRecordPinSetting", []) }
+    public static func `phoneRecordPinSettingScope`(`device`: String) -> String { PhoneWords.format("phoneRecordPinSettingScope", [`device`]) }
     public static func `phoneRecordPlanCount`(`done`: String, `total`: String) -> String { PhoneWords.format("phoneRecordPlanCount", [`done`, `total`]) }
     public static func `phoneRecordPlanSkipped`() -> String { PhoneWords.format("phoneRecordPlanSkipped", []) }
     public static func `phoneRecordProgress`() -> String { PhoneWords.format("phoneRecordProgress", []) }
@@ -13290,6 +13292,8 @@ extension PhoneWords {
         "phoneRecordPartsClosed": ["closed", "total"],
         "phoneRecordPartsDo": ["count"],
         "phoneRecordPartsProgress": ["closed", "open"],
+        "phoneRecordPinSetting": [],
+        "phoneRecordPinSettingScope": ["device"],
         "phoneRecordPlanCount": ["done", "total"],
         "phoneRecordPlanSkipped": [],
         "phoneRecordProgress": [],

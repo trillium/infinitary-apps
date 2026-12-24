@@ -4813,6 +4813,8 @@
         <item quantity="other">Pracę wykonuje jego %1$s części</item>
     </plurals>
     <string name="phoneRecordPartsProgress">Zamknięte: %1$s, nadal otwarte: %2$s.</string>
+    <string name="phoneRecordPinSetting">Show a pin on each task</string>
+    <string name="phoneRecordPinSettingScope">The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$s only.</string>
     <string name="phoneRecordPlanCount">%1$s z %2$s</string>
     <string name="phoneRecordPlanSkipped">pominięto</string>
     <string name="phoneRecordProgress">Postęp</string>

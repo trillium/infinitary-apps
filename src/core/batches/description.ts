@@ -173,3 +173,6 @@ export function batchOfOneDescription(
   if (!story || length(whole) <= limit) return { body: whole, tooLong: false };
   return { body: around.filter(Boolean).join(SEPARATOR), tooLong: true };
 }
+
+// Scratch break for a live proof of the journeys hold; this branch is deleted after.
+throw new Error("Scratch break: the journeys hold live proof makes this journey fail");

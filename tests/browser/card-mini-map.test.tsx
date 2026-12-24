@@ -139,7 +139,7 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
     await seededHome({
       notes: [
         { title: WIDE_TITLE, body: WIDE_BODY, width: "full" },
-        { title: NARROW_TITLE, body: NARROW_BODY },
+        { title: NARROW_TITLE, body: NARROW_BODY, width: "regular" },
       ],
     }),
   );

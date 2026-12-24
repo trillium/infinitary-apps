@@ -100,6 +100,8 @@ test("a row of the Projects panel puts up the project's card, and Escape lets it
     await page.keyboard.press("Escape");
     await expect(entry).toHaveCount(0);
     // With no card up, a card command lands on the list instead of doing nothing.
+    // The frame still remembers the clicked row, so blur it or the check passes without the fallback.
+    await row.evaluate((el) => (el as HTMLElement).blur());
     await runFromSearch(app.app, page, `panel:${PANEL}/focus`);
     await expect(row).toBeFocused();
   } finally {

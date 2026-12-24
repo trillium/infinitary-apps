@@ -499,8 +499,8 @@ test("a hosted canvas follows what its host says is in view and asks the host to
   expect(place.top as number).toBeCloseTo(last, 0);
 });
 
-// FORK-468: the iPhone told the frame the same view every frame while the canvas rested, and each repeat restarted the
-// settle timer, so Done handed the card back to the block the canvas opened at.
+// FORK-468: a host may tell the same view many times while the view rests; a repeat is not a move, so the block the view
+// rests on is still reported.
 test("a host that repeats the view it rests on still gets the block it rests on", async () => {
   const heard = await mounted({ ...STAMP, hosted: true, at: { picture: 1 } });
   const resting = {

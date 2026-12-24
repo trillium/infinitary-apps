@@ -1,6 +1,7 @@
 import { copyFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import Database from "better-sqlite3";
+import { resetMarkPath } from "../../src/core/reset/mark";
 import { DATABASE_VERSION, openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { DEFAULT_HATS } from "../../src/shared/hats";
@@ -39,6 +40,8 @@ export function seedDailyLockOff(
   userDataDir: string,
   open: typeof openDatabase = openDatabase,
 ): "seeded" | "kept" | "ask" {
+  // A start that finishes a reset wipes the folder, and a row saved before it with it.
+  if (existsSync(resetMarkPath(userDataDir))) return "ask";
   return seedRowOff(userDataDir, "daily-lock", (settings) => settings.setDailyLockOn(false), open);
 }
 

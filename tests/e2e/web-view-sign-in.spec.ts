@@ -20,6 +20,7 @@ import { signInPlace } from "../../src/shared/signIns";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { BUILDER } from "./deviceFixtures";
+import { seedDailyLockOff } from "./hatsOff";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
 import {
@@ -407,6 +408,7 @@ test("the home's own Claude sign-in asked from a page served by the windowless c
     homeDir: scratchDir("web-view-command-home-"),
     loopbackPort: String(await claimedPort()),
   });
+  seedDailyLockOff(data);
   command = spawn(electronPath as unknown as string, [builtAppDir(), "run"], {
     env: {
       ...base,

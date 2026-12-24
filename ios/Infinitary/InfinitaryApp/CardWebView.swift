@@ -437,6 +437,7 @@ import SwiftUI
             let scroll = view.scrollView
             self.holdCanvasFloor()
             let zoom = max(0.01, scroll.zoomScale)
+            NSLog("DIAG visible offsetY=%f zoom=%f h=%f", scroll.contentOffset.y, zoom, view.bounds.height)
             let seen: [String: Any] = ["left": max(0, scroll.contentOffset.x / zoom), "top": max(0, scroll.contentOffset.y / zoom),
                                        "width": view.bounds.width / zoom, "height": view.bounds.height / zoom, "scale": zoom]
             view.callAsyncJavaScript("window.phoneCard?.canvasVisible(seen)", arguments: ["seen": seen], in: nil, in: .page, completionHandler: nil)
@@ -606,6 +607,7 @@ import SwiftUI
         case "canvas-view":
             guard part == .canvas else { replyHandler(nil, PhoneMessages.phoneCardWebCannotDo()); return }
             if let block = payload["block"].numeric, block >= 0 { canvasBlock = Int(block) }
+            NSLog("DIAG canvas-view block=%@ blocks=%@ width=%@ height=%@ offsetY=%f zoom=%f", "\(payload["block"])", "\(payload["blocks"])", "\(payload["width"])", "\(payload["height"])", view?.scrollView.contentOffset.y ?? -1, view?.scrollView.zoomScale ?? -1)
             if let width = payload["width"].numeric, let height = payload["height"].numeric { canvasPage = CGSize(width: width, height: height); holdCanvasFloor() }
             applyCanvasScroll(); sendCanvasView()
             replyHandler(true, nil)

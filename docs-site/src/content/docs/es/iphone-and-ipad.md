@@ -6,6 +6,8 @@ source:
     "bdcf9aaa5370aeb3"
   "#join-your-computer":
     "980a5ef60c911993"
+  "#card-ids-are-links":
+    "15e4c28139908e0d"
   "#look-around-a-sample":
     "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
@@ -79,6 +81,13 @@ Si la cámara no está permitida, pega el enlace.
 
 Tu teléfono y tu computadora necesitan compartir una red: la misma Wi-Fi, o la misma red privada cuando estás fuera.
 Únete solo a tu propia computadora.
+
+## Los id de tarjeta son enlaces {#card-ids-are-links}
+
+Cuando el primer oficial nombra una tarjeta por su id en la conversación o en el hilo de una tarjeta, como `card-fm-165-fe1b84`, el id es un enlace mientras tu computadora siga guardando esa tarjeta.
+Toca el id para traer una tarjeta al frente, recuperar una que dejaste a un lado o abrir una que ya terminó.
+Un id que tu computadora no guarda sigue siendo texto sin enlace.
+La clave de una tarea en esas palabras, como `FORK-26`, también es un enlace: tócala para abrir el registro de esa tarea.
 
 ## Ver un ejemplo {#look-around-a-sample}
 

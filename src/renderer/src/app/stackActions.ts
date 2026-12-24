@@ -218,8 +218,11 @@ export type StackSlice = {
    * live card takes the keyboard as a card pointed at does, unless
    * `keyboard` is false: a sent message's answer card (`answerCard`) shows
    * as a card arriving does, the message box keeping the keyboard.
+   * `from` is the card whose thread the id was written in, which the
+   * Conversation is not open behind: a card on the stage comes forward, and a
+   * past card returns to that card on Hide.
    */
-  openCardFromConversation: (cardId: string, keyboard?: boolean) => void;
+  openCardFromConversation: (cardId: string, keyboard?: boolean, from?: string) => void;
   /**
    * Opens or focuses one task's browser view at the front (docs/task-browser.md),
    * from a card's live attachment when `from` names it ("From a card").
@@ -462,8 +465,15 @@ function closeHeld(s: ShellState, match: (held: OpenRecord) => boolean): Partial
   const records = s.records.filter((record) => !closing.includes(record));
   const shown = stackOf({ ...s, records });
   // A tab a card opened returns to that card while it is up.
+  // A past card opened from another past card's thread names it by its card id, while its stack entry is the
+  // held `past:` id.
+  const from = "from" in first ? first.from?.cardId : undefined;
   const opener =
-    "from" in first && first.from ? shown.findIndex((card) => card.id === first.from?.cardId) : -1;
+    from === undefined
+      ? -1
+      : shown.findIndex(
+          (card) => card.id === from || card.id === heldEntryId({ pastCardId: from }),
+        );
   const cardIndex =
     entry !== undefined && closingIds.has(entry.id)
       ? opener >= 0
@@ -796,8 +806,22 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
     },
     setConversationView: (view) =>
       set((s) => (s.conversation ? { conversation: { ...s.conversation, view } } : s)),
-    openCardFromConversation: (cardId, keyboard = true) => {
+    openCardFromConversation: (cardId, keyboard = true, back) => {
       const s = get();
+      if (back !== undefined) {
+        // From a card's thread the Conversation is not the place to come back to: a card on the stage comes
+        // forward and a past card returns to the thread's card.
+        const there = s.cards.find((card) => card.id === cardId);
+        if (there?.minimized && !changesOff(s.thisMac)) {
+          restoreCard(get, set, cardId, () =>
+            get().openCardFromConversation(cardId, keyboard, back),
+          );
+          return;
+        }
+        if (there && get().focusCard(cardId, pressesSoFar(), keyboard)) return;
+        get().openPastCard(cardId, { cardId: back });
+        return;
+      }
       // Side by side the conversation stands in its own column, opened or
       // not, and a tile shows its card in the card's column.
       const beside = sideBySide(s) && conversationOnScreen(s);

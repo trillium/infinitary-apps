@@ -6,6 +6,8 @@ source:
     "bdcf9aaa5370aeb3"
   "#join-your-computer":
     "980a5ef60c911993"
+  "#card-ids-are-links":
+    "15e4c28139908e0d"
   "#look-around-a-sample":
     "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
@@ -79,6 +81,13 @@ Nếu máy ảnh không được cho phép, hãy dán liên kết thay thế.
 
 Điện thoại và máy tính của bạn cần dùng chung một mạng: cùng Wi-Fi, hoặc cùng mạng riêng khi bạn ở xa.
 Chỉ tham gia máy tính của chính bạn.
+
+## Mã thẻ là liên kết {#card-ids-are-links}
+
+Khi thuyền phó nhắc một thẻ bằng mã của nó trong cuộc trò chuyện hoặc chủ đề của thẻ, chẳng hạn `card-fm-165-fe1b84`, mã đó là một liên kết miễn là máy tính của bạn vẫn giữ thẻ ấy.
+Chạm vào mã để đưa một thẻ lên trước, đưa lại thẻ bạn đã đặt sang một bên, hoặc mở thẻ đã kết thúc.
+Mã mà máy tính của bạn không giữ vẫn là chữ thường.
+Khóa của một tác vụ trong những lời đó, chẳng hạn `FORK-26`, cũng là một liên kết: chạm vào để mở bản ghi của tác vụ ấy.
 
 ## Xem thử bản mẫu {#look-around-a-sample}
 

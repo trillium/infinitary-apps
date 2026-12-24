@@ -294,6 +294,32 @@ extension PhoneJourney {
         XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 20), "A tap on the address opens it in the browser")
         app.activate()
         XCTAssertTrue(back.waitForPresence(timeout: 10), app.debugDescription)
+        // The captain's ask, "when you reference a card in the chat, I want that card to turn into a link": the answer
+        // names the tide note by its id, which the computer keeps, and card-in-front, which it does not. Only the id
+        // of a kept card is a link, and a tap on it brings that card forward on Home.
+        let noteID = try XCTUnwrap(answered["threadCard"] as? String)
+        let cardLink = back.links[noteID]
+        XCTAssertTrue(cardLink.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(back.links["card-in-front"].exists, "An id the computer keeps no card for stays words")
+        picture("card-thread-card-link")
+        tapOnPhone(cardLink)
+        XCTAssertTrue(cardHeading("The tide note").waitForPresence(timeout: 10), "A tap on a card id brings its card forward")
+        showCard("Read the harbour chart")
+        if !back.exists { tapOnPhone(app.buttons["thread-cue"]) }
+        XCTAssertTrue(back.waitForPresence(timeout: 10), app.debugDescription)
+        // The answer also names an ended card. A tap on its id opens it as a past card, and closing it returns to the
+        // chart card with its thread, with no pick from the pager.
+        let endedID = try XCTUnwrap(answered["threadEnded"] as? String)
+        let endedLink = back.links[endedID]
+        XCTAssertTrue(endedLink.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(endedLink)
+        XCTAssertTrue(app.staticTexts["Past"].waitForPresence(timeout: 10), "A tap on an ended card's id opens it as a past card: \(app.debugDescription)")
+        XCTAssertTrue(cardHeading("The old berth question").waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(back.waitForAbsence(timeout: 10), "The past card takes the row, so the thread is hidden: \(app.debugDescription)")
+        tapOnPhone(app.buttons["put-aside-card"])
+        XCTAssertTrue(app.staticTexts["Past"].waitForAbsence(timeout: 10), "Closing the past card leaves it: \(app.debugDescription)")
+        XCTAssertTrue(cardHeading("Read the harbour chart").waitForPresence(timeout: 10), "The chart card returns: \(app.debugDescription)")
+        XCTAssertTrue(back.waitForPresence(timeout: 10), "Its thread shows again: \(app.debugDescription)")
         _ = try await home("capture-stop")
         // Command-backslash turns it back, as on the Mac; the line is read now.
         try await pressPhoneKey("\\", modifiers: .command, in: app)

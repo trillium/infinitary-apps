@@ -1147,6 +1147,7 @@
     <string name="cardLeaveHide">Ausblenden</string>
     <string name="cardLeaveHidePanelRest">Ausblenden · die Ansicht bleibt verfügbar</string>
     <string name="cardLeaveHideRest">Ausblenden · die Aufgabe geht weiter</string>
+    <string name="cardLinkGone">Diese Karte gibt es nicht mehr.</string>
     <string name="cardLinkInputEmpty">Über den Link ist noch nichts gekommen.</string>
     <string name="cardLinkInputLead">Das haben Personen mit dem Link geschrieben. Namen sind, was sie eingegeben haben, und niemand hat sie geprüft.</string>
     <string name="cardLinkInputOpen">Über den Link: %1$s</string>

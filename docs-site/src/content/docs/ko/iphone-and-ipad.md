@@ -6,6 +6,8 @@ source:
     "bdcf9aaa5370aeb3"
   "#join-your-computer":
     "980a5ef60c911993"
+  "#card-ids-are-links":
+    "15e4c28139908e0d"
   "#look-around-a-sample":
     "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
@@ -79,6 +81,13 @@ iPhone과 iPad용 Infinitary는 [App Store](https://apps.apple.com/app/infinitar
 
 휴대폰과 컴퓨터는 같은 네트워크에 있어야 해요: 같은 Wi-Fi, 또는 밖에 있을 때는 같은 사설 네트워크요.
 내 컴퓨터에만 연결하세요.
+
+## 카드 ID는 링크입니다 {#card-ids-are-links}
+
+일등항해사가 대화나 카드 스레드에서 `card-fm-165-fe1b84`처럼 카드를 ID로 부르면, 컴퓨터가 그 카드를 보관하고 있는 동안 그 ID가 링크가 됩니다.
+탭하면 카드를 앞으로 가져오거나, 옆에 둔 카드를 되돌리거나, 끝난 카드를 열 수 있습니다.
+컴퓨터가 보관하지 않는 ID는 그대로 일반 글자로 남습니다.
+그 글 안의 작업 키(예: `FORK-26`)도 링크입니다. 탭하면 그 작업의 기록이 열립니다.
 
 ## 샘플 둘러보기 {#look-around-a-sample}
 

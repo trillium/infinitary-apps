@@ -1201,6 +1201,7 @@
     <string name="cardLeaveHide">Masquer</string>
     <string name="cardLeaveHidePanelRest">Masquer · la vue reste disponible</string>
     <string name="cardLeaveHideRest">Masquer · la tâche continue</string>
+    <string name="cardLinkGone">Cette carte n’existe plus.</string>
     <string name="cardLinkInputEmpty">Rien n’est encore arrivé par le lien.</string>
     <string name="cardLinkInputLead">Des personnes ayant le lien ont écrit ceci. Les noms sont ceux qu’elles ont saisis, et personne ne les a vérifiés.</string>
     <string name="cardLinkInputOpen">Depuis le lien : %1$s</string>

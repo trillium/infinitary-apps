@@ -123,6 +123,10 @@
     {
       "reason": "Apple's build sends no notifications itself: they come through the App Store app, where Android uses Firebase (see the Android delivery entry).",
       "phrases": ["phoneSettingsNotificationsViaStore"]
+    },
+    {
+      "reason": "Card id links in the Conversation are built on iPhone and iPad first; Android has no linked card ids yet, so it has no phrase for a kept card that has since gone.",
+      "phrases": ["cardLinkGone"]
     }
   ],
   "android": [

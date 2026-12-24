@@ -622,6 +622,7 @@ describe("ipc contract", () => {
       "inf:cards:log",
       "inf:cards:media",
       "inf:cards:minimize",
+      "inf:cards:named",
       "inf:cards:note-done",
       "inf:cards:open-page",
       "inf:cards:past",

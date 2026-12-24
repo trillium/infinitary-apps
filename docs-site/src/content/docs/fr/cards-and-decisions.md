@@ -33,7 +33,7 @@ source:
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
-    "385e226415cbfc72"
+    "c68c240f7b8b4754"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
   "#sharing-a-card":
@@ -278,6 +278,8 @@ Cela concerne les adresses qui commencent par https://, et les adresses http:// 
 Une longue adresse passe à la ligne dans la carte.
 Une adresse que l’app ne peut pas ouvrir reste du texte, dans la carte et dans son fil, pour ne jamais ressembler à un lien qui ne fait rien.
 Une adresse dans le fil d’une carte, dans vos réponses comme dans celles de l’équipage, s’ouvre de la même façon.
+
+L'identifiant d'une carte dans le fil d'une carte, comme `card-fm-165-fe1b84`, est aussi un lien tant que ton ordinateur garde cette carte : clique dessus ou appuie sur Entrée pour l'ouvrir.
 
 ## Copier le texte d'une carte {#copying-text-from-a-card}
 

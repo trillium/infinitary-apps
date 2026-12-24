@@ -987,6 +987,7 @@ object PhoneMessages {
     fun `cardLeaveHide`(): String = PhoneWords.format("cardLeaveHide", listOf())
     fun `cardLeaveHidePanelRest`(): String = PhoneWords.format("cardLeaveHidePanelRest", listOf())
     fun `cardLeaveHideRest`(): String = PhoneWords.format("cardLeaveHideRest", listOf())
+    fun `cardLinkGone`(): String = PhoneWords.format("cardLinkGone", listOf())
     fun `cardLinkInputEmpty`(): String = PhoneWords.format("cardLinkInputEmpty", listOf())
     fun `cardLinkInputLead`(): String = PhoneWords.format("cardLinkInputLead", listOf())
     fun `cardLinkInputOpen`(`counts`: String): String = PhoneWords.format("cardLinkInputOpen", listOf(`counts`))

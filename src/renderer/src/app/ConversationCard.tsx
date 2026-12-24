@@ -21,6 +21,7 @@ import {
 } from "react";
 import { useCardFind } from "../cards/cardFind";
 import { useCardReadingPlace } from "../cards/cardReadingPlace";
+import { LinkedText } from "../cards/LinkedText";
 import { SentRows } from "../cards/SentRows";
 import { ResponseCard } from "../design/cards/ResponseCard";
 import { Badge, type BadgeTone } from "../design/core/Badge";
@@ -286,7 +287,7 @@ function Mate({
         data-conversation-words=""
         data-state={words === null ? "working" : problem ? "problem" : "reply"}
       >
-        {words ?? m.shellLastTurnWorking()}
+        {words === null ? m.shellLastTurnWorking() : <LinkedText text={words} />}
       </div>
     </div>
   );

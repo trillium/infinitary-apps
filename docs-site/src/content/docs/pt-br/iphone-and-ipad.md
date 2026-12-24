@@ -6,6 +6,8 @@ source:
     "bdcf9aaa5370aeb3"
   "#join-your-computer":
     "980a5ef60c911993"
+  "#card-ids-are-links":
+    "15e4c28139908e0d"
   "#look-around-a-sample":
     "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
@@ -79,6 +81,13 @@ Se a câmera não tiver permissão, cole o link no lugar.
 
 Seu celular e seu computador precisam estar na mesma rede: o mesmo Wi-Fi, ou a mesma rede privada quando você está fora.
 Conecte-se só ao seu próprio computador.
+
+## Os ids de cartão são links {#card-ids-are-links}
+
+Quando o imediato cita um cartão pelo id na conversa ou no tópico de um cartão, como `card-fm-165-fe1b84`, o id vira um link enquanto o seu computador ainda guarda esse cartão.
+Toque nele para trazer um cartão para a frente, recuperar um que você deixou de lado ou abrir um que já terminou.
+Um id que o seu computador não guarda continua como texto simples.
+A chave de uma tarefa nessas palavras, como `FORK-26`, também é um link: toque nela para abrir o registro dessa tarefa.
 
 ## Conhecer um exemplo {#look-around-a-sample}
 

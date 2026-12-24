@@ -381,6 +381,7 @@
   "cardLeaveHide": "Hide",
   "cardLeaveHidePanelRest": "Hide · the view stays available",
   "cardLeaveHideRest": "Hide · the task goes on",
+  "cardLinkGone": "That card is no longer here.",
   "cardLinkInputEmpty": "Nothing has come in from the link yet.",
   "cardLinkInputLead": "People with the link wrote these. Names are what they typed, and nobody checked them.",
   "cardLinkInputOpen": "From the link: {counts}",

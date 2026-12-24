@@ -6,6 +6,8 @@ source:
     "bdcf9aaa5370aeb3"
   "#join-your-computer":
     "980a5ef60c911993"
+  "#card-ids-are-links":
+    "15e4c28139908e0d"
   "#look-around-a-sample":
     "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
@@ -79,6 +81,13 @@ Wenn die Kamera nicht erlaubt ist, füg stattdessen den Link ein.
 
 Dein Telefon und dein Computer müssen im selben Netzwerk sein: im selben WLAN oder, wenn du unterwegs bist, im selben privaten Netzwerk.
 Verbinde dich nur mit deinem eigenen Computer.
+
+## Karten-IDs sind Links {#card-ids-are-links}
+
+Wenn der Erste Offizier im Gespräch oder im Verlauf einer Karte eine Karte mit ihrer ID nennt, etwa `card-fm-165-fe1b84`, ist die ID ein Link, solange dein Computer diese Karte noch führt.
+Tippe darauf, um eine Karte nach vorn zu holen, eine zur Seite gelegte Karte zurückzuholen oder eine beendete zu öffnen.
+Eine ID, die dein Computer nicht führt, bleibt einfacher Text.
+Auch der Schlüssel einer Aufgabe in diesen Worten, etwa `FORK-26`, ist ein Link: Tippe darauf, um den Eintrag dieser Aufgabe zu öffnen.
 
 ## Ein Beispiel ansehen {#look-around-a-sample}
 

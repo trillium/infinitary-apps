@@ -176,6 +176,11 @@ import Observation
     /// heard at the welcome or in a look push; nil until heard. A device that has not chosen its own starts from it,
     /// once (`PhoneCrewGrouping`); this device's choice is never sent to the computer.
     public private(set) var crewGrouping: String?
+    /// The computer answers `inf:cards:named` (`card-id-links`), so a card id in the Conversation and in a thread may link.
+    public private(set) var homeNamesCards = false
+    /// The cards the computer keeps among the ids the phone's words wrote, by id, as it last answered. An id it keeps no
+    /// card for is not here, so words such as `card-in-front` stay plain.
+    public private(set) var namedCards: [String: PhoneNamedCard] = [:]
     /// Whether the computer answers its grouping, so the phone's Appearance offers its own choice.
     public private(set) var homeGroupsCrew = false
     /// Whether the computer counts a saved interval rule's preview from that rule's own next run when the phone names
@@ -687,6 +692,19 @@ import Observation
         if conversationFocus != stripFocus { readStrip() }
     }
 
+    /// Asks the computer which of `ids` it keeps a card for and where, and keeps its answer: an id it no longer keeps
+    /// leaves `namedCards`. A computer that does not answer, or one without the change, names none.
+    public func nameCards(_ ids: [String]) async {
+        let wanted = Array(ids.prefix(PhoneCardIdRule.perRead))
+        guard homeNamesCards, !wanted.isEmpty,
+              let answer = try? await ask(.named, [.array(wanted.map { .string($0) })]) else { return }
+        var kept = namedCards.filter { !wanted.contains($0.key) }
+        for card in answer.list {
+            if let named = PhoneNamedCard(card), wanted.contains(named.id) { kept[named.id] = named }
+        }
+        if kept != namedCards { namedCards = kept }
+    }
+
     private func failCall(_ id: Int) {
         waitingSince.removeValue(forKey: id)
         guard let (changes, continuation) = calls.removeValue(forKey: id) else { return }
@@ -860,7 +878,7 @@ import Observation
         PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails,
         PhoneContract.homeMoveReachPhone,
         PhoneContract.liveVoiceSources, PhoneContract.callVoiceMoves, PhoneContract.callVoiceHeldPresses, PhoneContract.screens,
-        PhoneContract.cardPages,
+        PhoneContract.cardPages, PhoneContract.cardIdLinks,
     ]
 
     /// INF-2668: the captain's patience, two missed heartbeats. In reach may stay this long on a quiet connection.
@@ -1328,6 +1346,8 @@ import Observation
             homeReadsSkips = homeChanges.contains(PhoneContract.cardAnswerSkipped)
             homeKeepsDrafts = homeChanges.contains(PhoneContract.cardDrafts)
             homeKeepsScreens = homeChanges.contains(PhoneContract.screens)
+            homeNamesCards = homeChanges.contains(PhoneContract.cardIdLinks)
+            if !homeNamesCards { namedCards = [:] }
             homeTakesChoiceAttachments = homeChanges.contains(PhoneContract.choiceAttachments)
             homeTakesPictureSets = homeChanges.contains(PhoneContract.pictureSets)
             homeTakesCrewmateFiles = homeChanges.contains(PhoneContract.crewmateTabFiles)

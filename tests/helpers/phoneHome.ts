@@ -117,7 +117,7 @@ import { phoneTakeOverControls } from "./phoneTakeOver";
 import { phoneTalkControls, TALK_WRITES } from "./phoneTalk";
 import { seedTaskList, updateTaskList } from "./phoneTaskFixtures";
 import { tasksRestCommand } from "./phoneTasksRest";
-import { raiseConversationCard, seedReplyReading, THREAD_WORDS } from "./replyReading";
+import { raiseConversationCard, seedReplyReading, threadWordsFor } from "./replyReading";
 import { startScriptedClient } from "./scriptedClient";
 import { bundleSqlProcess } from "./sqlProcessBundle";
 
@@ -2158,6 +2158,7 @@ export async function startPhoneHome(
         case "POST conversation-waiting":
         case "POST conversation-crew-card":
         case "POST conversation-mate-card":
+        case "POST conversation-names-card":
           result = raiseConversationCard(core, command);
           break;
         // INF-3881: a card holding the Advanced architecture map part, filled with this project's own map files, with words
@@ -2585,16 +2586,15 @@ export async function startPhoneHome(
           result = { ok: true };
           break;
         case "POST thread-answer": {
-          // The first mate's answer names the captain's reply; its closing
-          // words before it left that reply open.
-          const { cards } = core.services.supervisor;
+          const { cards } = core.services.supervisor,
+            words = threadWordsFor(cardIDs.note, core);
           const harbourReply = cards
             .thread(cardIDs.conversation)
             .messages.findLast((line) => line.who === "captain")?.id;
           cards.addMessage(
             cardIDs.conversation,
             "firstmate",
-            THREAD_WORDS.threadAnswer,
+            words.threadAnswer,
             undefined,
             undefined,
             undefined,
@@ -2602,7 +2602,7 @@ export async function startPhoneHome(
             harbourReply !== undefined ? { answersMessage: harbourReply } : {},
           );
           cards.closeOut({ kind: "firstmate" }, "turn-end");
-          result = { ok: true, ...THREAD_WORDS };
+          result = { ok: true, ...words };
           break;
         }
         case "POST show-past":

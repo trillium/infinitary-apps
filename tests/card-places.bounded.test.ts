@@ -118,7 +118,7 @@ function readMix(holder: State | undefined, cases: CardCase[]): Reading[] {
   const rows = new Map<string, string>();
   const endedIds = new Set<string>();
   const ended = new EndedCards(
-    { markEnded: () => {}, listEnded: () => [] },
+    { markEnded: () => {}, listEnded: () => [], ref: () => undefined },
     {
       snapshot: () =>
         [...open.values()].map((card) => stagedVersion(card, holds.get(card.id) ?? {})),

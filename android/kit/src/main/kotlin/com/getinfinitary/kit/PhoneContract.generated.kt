@@ -127,6 +127,7 @@ enum class PhoneCardRequest(val raw: String) {
     `seenUpdate`("inf:cards:seen-update"),
     `thread`("inf:cards:thread"),
     `past`("inf:cards:past"),
+    `named`("inf:cards:named"),
     `reply`("inf:cards:reply"),
     `picture`("inf:cards:picture"),
     `typeface`("inf:cards:typeface"),

@@ -268,6 +268,58 @@ extension PhoneJourney {
         tapOnPhone(app.buttons["close-conversation"])
         XCTAssertTrue(app.buttons["close-conversation"].waitForAbsence(timeout: 10))
         try await verifyCardActsOnTheStrip(chart: title, waiting: waiting)
+        try await verifyConversationCardLink()
+        _ = try await home("empty-cards")
+    }
+
+    /// The captain's ask, "when you reference a card in the chat, I want that card to turn into a link": the first mate's
+    /// saved reply names a card the computer keeps and one it does not. In the Conversation sheet only the kept id is a
+    /// link; a tap on it closes the sheet and brings the card forward; and a card put aside comes back by the same tap. Data: this part's test home, one first mate card
+    /// and a saved reply naming it and card-in-front, and an earlier reply (reading-names-key) with a board task's key. Resources: this part's own simulator.
+    private func verifyConversationCardLink() async throws {
+        _ = try await home("empty-cards")
+        let named = try await home("conversation-names-card")
+        let id = try XCTUnwrap(named["id"] as? String)
+        let heading = cardHeading(try XCTUnwrap(named["title"] as? String))
+        XCTAssertTrue(heading.waitForPresence(timeout: 10), app.debugDescription)
+        let reply = app.buttons["last-turn-reply"]
+        let close = app.buttons["close-conversation"]
+        // Round 0 meets the card on the stage, round 1 the card put aside by round 0.
+        let rounds = 2
+        // Each link is read inside the reply that holds it.
+        func line(_ words: String) -> XCUIElement {
+            app.staticTexts.matching(identifier: "conversation-words").matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
+        }
+        for round in 0..<rounds {
+            tapOnPhone(reply)
+            let link = line("card-in-front").links[id]
+            XCTAssertTrue(link.waitForPresence(timeout: 10), "A kept card's id is a link in the Conversation: \(app.debugDescription)")
+            XCTAssertFalse(app.links["card-in-front"].exists, "An id no card has stays words")
+            if round == 0 { picture("conversation-card-link") }
+            tapOnPhone(link)
+            XCTAssertTrue(close.waitForAbsence(timeout: 10), "Opening the card closes the Conversation: \(app.debugDescription)")
+            XCTAssertTrue(heading.waitForPresence(timeout: 10), "The card comes forward: \(app.debugDescription)")
+            // The card put aside, the Conversation it was opened from comes back, as it does for a tile.
+            tapOnPhone(app.buttons["put-aside-card"])
+            XCTAssertTrue(heading.waitForAbsence(timeout: 10), "The card is put aside: \(app.debugDescription)")
+            XCTAssertTrue(close.waitForPresence(timeout: 10), "The Conversation comes back: \(app.debugDescription)")
+            tapOnPhone(close)
+            XCTAssertTrue(close.waitForAbsence(timeout: 10), app.debugDescription)
+        }
+        // An earlier reply (reading-names-key) writes a board task's key: a tap on it closes the sheet and opens that task's record.
+        let taskKey = try XCTUnwrap(named["taskKey"] as? String)
+        tapOnPhone(reply)
+        let keyLink = line("charts the berths").links[taskKey]
+        XCTAssertTrue(keyLink.waitForPresence(timeout: 10), "A board task's key is a link in the Conversation: \(app.debugDescription)")
+        tapOnPhone(keyLink)
+        XCTAssertTrue(close.waitForAbsence(timeout: 10), "Opening the record closes the Conversation: \(app.debugDescription)")
+        XCTAssertTrue(app.staticTexts["task-record-title"].waitForPresence(timeout: 10), "The task's record opens: \(app.debugDescription)")
+        XCTAssertEqual(app.staticTexts["task-record-title"].label, try XCTUnwrap(named["taskTitle"] as? String))
+        // Back to Home, where the message box is for the parts that follow.
+        let hide = app.buttons["close-record"]
+        tapOnPhone(hide)
+        XCTAssertTrue(hide.waitForAbsence(timeout: 10), app.debugDescription)
+        tab("Home")
         _ = try await home("empty-cards")
     }
 

@@ -530,6 +530,7 @@ A line that arrives after the thread's first read - the captain's own reply, or 
 
 A message's words link every recorded task's key (`KeyedText`) and every address the safe opener takes, an https address anywhere or an http one to this computer, written as words (INF-7045's plan, part 2; `LinkedText`).
 The split is `splitCardBodyUrls` in `src/shared/linkify.ts`, so trailing punctuation and an unmatched closing bracket stay outside the link, and a key inside an address stays part of it.
+A card id the computer keeps (`card-fm-165-fe1b84`) in those words is a link too: the window reads `cards.named` (the preload's window API, not a plugin read, since the read catalog names nothing card-shaped), and a click or Enter opens the card by the Conversation tile's path.
 A click or Enter on the address, only the captain's own, opens it in the default browser through the app's opener; the phone's thread splits a message the same way (`docs/ios.md`, "Cards on the phone").
 
 A request card for the captain's help in a task's browser has a second place: beside the page in the browser view opened from it, as a column of its own with the card on top, its thread under it and its field at the foot (`docs/task-browser.md`, "The request beside the page").

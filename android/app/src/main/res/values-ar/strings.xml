@@ -1363,6 +1363,7 @@
     <string name="cardLeaveHide">إخفاء</string>
     <string name="cardLeaveHidePanelRest">إخفاء · يبقى العرض متاحًا</string>
     <string name="cardLeaveHideRest">إخفاء · تستمر المهمة</string>
+    <string name="cardLinkGone">لم تعد هذه البطاقة موجودة.</string>
     <string name="cardLinkInputEmpty">لم يصل شيء من الرابط بعد.</string>
     <string name="cardLinkInputLead">كتب هذا أشخاص لديهم الرابط. الأسماء هي ما كتبوه، ولم يتحقق منها أحد.</string>
     <string name="cardLinkInputOpen">من الرابط: %1$s</string>

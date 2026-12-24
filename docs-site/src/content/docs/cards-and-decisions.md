@@ -242,6 +242,8 @@ A long address wraps inside the card.
 An address the app cannot open stays as words, in the card and in its thread, so it never looks like a link that does nothing.
 An address in a card's thread, in your replies and in the crew's, opens the same way.
 
+A card's id in a card's thread, such as `card-fm-165-fe1b84`, is a link too while your computer keeps that card: click it or press Enter to open that card.
+
 ## Copying text from a card
 
 When a card holds text for you to take out of the app as written, such as a drafted email, a reply to paste or a command, that text sits in its own box with **Copy** in the top-right corner.

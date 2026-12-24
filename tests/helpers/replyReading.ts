@@ -27,6 +27,38 @@ export const THREAD_WORDS = {
   threadAddress: THREAD_ADDRESS,
 };
 
+/**
+ * The answer on the chart's thread once it also names two cards the home keeps by their ids, one on the stage and one
+ * ended, and a card id no card has. The home's thread-answer command posts it as the answer to the captain's reply, and
+ * the first mate's closing words before it left that reply open.
+ */
+export function threadWordsFor(cardId: string, core: Core) {
+  const endedId = endedCardFor(core);
+  return {
+    ...THREAD_WORDS,
+    threadAnswer: `${THREAD_WORDS.threadAnswer} The tide note is card ${cardId}, the old berth question is card ${endedId}, and card-in-front is no card.`,
+    threadCard: cardId,
+    threadEnded: endedId,
+  };
+}
+
+/** A first mate card the captain already answered, so the home keeps it as an ended card. */
+function endedCardFor(core: Core) {
+  const { supervisor } = core.services;
+  const id = supervisor.addFirstmateCard({
+    id: "phone-thread-ended",
+    title: "The old berth question",
+    body: "<p>Berth four stays with the ferry.</p>",
+    actions: [{ id: "go", label: "Go", default: true }],
+  });
+  supervisor.cards.resolve(
+    supervisor.cards.get(id) as Parameters<typeof supervisor.cards.resolve>[0],
+    "go",
+    "go",
+  );
+  return id;
+}
+
 /** Real saved-round shapes through the task owner, not a replacement reply store or renderer hook. */
 export function seedReplyReading(tasks: TaskService, broadcastEvent?: (event: FmEvent) => void) {
   const problemWords = plainProblem(undefined);
@@ -62,11 +94,13 @@ export function seedReplyReading(tasks: TaskService, broadcastEvent?: (event: Fm
 }
 
 /**
- * INF-6366's cards on the phone's home, each answered from the phone so the strip and the Conversation show the act
- * as a card round: `conversation-card`, a first mate card answered with its own button; `conversation-waiting`, one
+ * INF-6366's cards on the phone's home. Four are answered from the phone so the strip and the Conversation show the
+ * act as a card round: `conversation-card`, a first mate card answered with its own button; `conversation-waiting`, one
  * left waiting for the Cards view and then pressed, so two card acts follow a message; `conversation-crew-card`, a
  * crewmate's note to type a line under, which is not a message; and `conversation-mate-card`, a first mate card to
- * type a line under, which is also a message and keeps its reply line.
+ * type a line under, which is also a message and keeps its reply line. `conversation-names-card` is not answered:
+ * it is a first mate card with saved replies that name it by its id and a board task by its key, for the
+ * Conversation's links.
  */
 export function raiseConversationCard(core: Core, command?: string) {
   const firstmate = (card: Parameters<Core["services"]["supervisor"]["addFirstmateCard"]>[0]) => ({
@@ -100,6 +134,46 @@ export function raiseConversationCard(core: Core, command?: string) {
         }),
         label: "North first",
       };
+    case "conversation-names-card": {
+      // The first mate's saved reply names this card by its id and card-in-front, which no card has, so the Conversation
+      // sheet links the first only.
+      const named = firstmate({
+        id: "phone-conversation-mooring",
+        title: "The mooring plan",
+        body: "<p>Three berths are free on the north quay.</p>",
+        actions: [{ id: "ok", label: "Looks right", default: true }],
+      });
+      // A task on the board whose key an earlier reply writes, which the phone links and opens as its record. Each link is
+      // in a reply of its own: XCTest read a link in a reply that holds two with no frame or missed the other altogether,
+      // depending on where each sat, so a tap is made on a reply with one link.
+      const task = seedTask(core.services.tasks, {
+        id: "phone-conversation-linked-task",
+        title: "Chart the mooring berths",
+        status: "idle",
+        shape: { kind: "research", deliverable: "answer" },
+      });
+      const { capture } = core.services.tasks;
+      const answer = (id: string, at: number, question: string, reply: string) => {
+        capture.openAsk({ id, at, text: question });
+        capture.setAskReply(id, { text: reply });
+        capture.setAskDelivery(id, "covered");
+        capture.closeAsk(id, "closed");
+        capture.markAnswered(id, null);
+      };
+      answer(
+        "reading-names-key",
+        Date.now() - 3000,
+        "Who charts the berths?",
+        `${task.key} charts the berths.`,
+      );
+      answer(
+        "reading-names-card",
+        Date.now(),
+        "Where is the mooring plan?",
+        `It is card ${named.id}, and card-in-front is no card.`,
+      );
+      return { ...named, taskKey: task.key, taskTitle: task.title };
+    }
     case "conversation-mate-card":
       return firstmate({
         id: "phone-conversation-reminder",

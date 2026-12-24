@@ -33,7 +33,7 @@ source:
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
-    "385e226415cbfc72"
+    "c68c240f7b8b4754"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
   "#sharing-a-card":
@@ -278,6 +278,8 @@ Se aplica a las direcciones que empiezan por https:// y a las direcciones http:/
 Una dirección larga se ajusta dentro de la tarjeta.
 Una dirección que la app no puede abrir se queda como texto, en la tarjeta y en su hilo, para que nunca parezca un enlace que no hace nada.
 Una dirección en el hilo de una tarjeta, en tus respuestas y en las de la tripulación, se abre de la misma manera.
+
+El id de una tarjeta en el hilo de otra, como `card-fm-165-fe1b84`, también es un enlace mientras tu computadora guarde esa tarjeta: haz clic o pulsa Enter para abrirla.
 
 ## Copiar texto de una tarjeta {#copying-text-from-a-card}
 

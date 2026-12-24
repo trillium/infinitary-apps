@@ -928,6 +928,7 @@
 "cardLeaveHide" = "Ocultar";
 "cardLeaveHidePanelRest" = "Ocultar · a visualização continua disponível";
 "cardLeaveHideRest" = "Ocultar · a tarefa continua";
+"cardLinkGone" = "Esse cartão não existe mais.";
 "cardLinkInputEmpty" = "Nada chegou pelo link ainda.";
 "cardLinkInputLead" = "Pessoas com o link escreveram isto. Os nomes são o que elas digitaram, e ninguém os verificou.";
 "cardLinkInputOpen" = "Pelo link: %1$@";

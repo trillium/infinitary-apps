@@ -19,7 +19,7 @@ source:
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
-    "fb91b4ea095a405d"
+    "344f7b5ab7c5fffb"
   "#choosing-its-model":
     "1c170c380fa1cb10"
   "#keep-its-computer-on":
@@ -164,6 +164,9 @@ Un mensaje que envías se suma al pie de la conversación, y la respuesta llega 
 Cuando la respuesta trae una tarjeta, esa tarjeta aparece delante de la conversación, y Esc en la tarjeta trae de vuelta la conversación.
 Escape cierra la conversación y vuelve a mostrar tus tarjetas.
 Abrirla y leerla no le dice nada a tu primer oficial.
+
+En las respuestas de tu primer oficial, el id de una tarjeta como `card-fm-165-fe1b84`, una dirección web y la clave de una tarea también son enlaces: haz clic o pulsa Enter para abrirlos.
+Un id que tu computadora no guarda sigue siendo texto sin enlace.
 
 ## Elegir su modelo {#choosing-its-model}
 

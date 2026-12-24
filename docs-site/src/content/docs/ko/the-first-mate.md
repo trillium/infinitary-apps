@@ -19,7 +19,7 @@ source:
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
-    "fb91b4ea095a405d"
+    "344f7b5ab7c5fffb"
   "#choosing-its-model":
     "1c170c380fa1cb10"
   "#keep-its-computer-on":
@@ -164,6 +164,9 @@ iPhone, iPad, Android 앱에서도 컴퓨터를 거쳐 같은 방법으로 일�
 답장에 카드가 함께 오면 그 카드가 대화 앞에 나타나고, 카드에서 Esc를 누르면 대화가 다시 돌아와요.
 Escape는 대화를 닫고 카드를 다시 보여 줘요.
 대화를 열고 읽어도 일등항해사에게는 아무것도 전해지지 않아요.
+
+일등항해사의 답장에서는 `card-fm-165-fe1b84` 같은 카드 ID, 웹 주소, 작업 키도 링크입니다. 클릭하거나 Enter를 누르면 열립니다.
+컴퓨터가 보관하지 않는 ID는 그대로 일반 글자로 남습니다.
 
 ## 모델 고르기 {#choosing-its-model}
 

@@ -1093,6 +1093,7 @@
     <string name="cardLeaveHide">Ẩn</string>
     <string name="cardLeaveHidePanelRest">Ẩn · chế độ xem vẫn có thể mở lại</string>
     <string name="cardLeaveHideRest">Ẩn · tác vụ vẫn tiếp tục</string>
+    <string name="cardLinkGone">Thẻ đó không còn nữa.</string>
     <string name="cardLinkInputEmpty">Chưa có gì đến từ liên kết.</string>
     <string name="cardLinkInputLead">Những người có liên kết đã viết những điều này. Tên là do họ tự nhập và chưa ai kiểm tra.</string>
     <string name="cardLinkInputOpen">Từ liên kết: %1$s</string>

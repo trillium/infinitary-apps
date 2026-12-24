@@ -1,7 +1,11 @@
 import { DomUtils, parseDocument } from "htmlparser2";
 import { describe, expect, it } from "vitest";
 import { cardBodyMarkup } from "./cardBodyMarkup";
+import type { CardNote } from "./cardNotes";
+import { noteWhere } from "./cardNoteWhere";
+import { cardNavigationParts } from "./cardParts";
 import { cardWindowLength } from "./cardSize";
+import { TRADEOFF_CHARTS } from "./tradeoffChartStyle";
 
 // FORK-1286, the captain on a review card's three-heading radar: "I don't really
 // find that any more easy to understand than a bar chart ... what it would look
@@ -154,5 +158,33 @@ describe("a tradeoff table drawn as bars", () => {
     const radar = cardBodyMarkup(QUESTION, [], "radar").html.length;
     expect(radar).toBeGreaterThan(cardBodyMarkup(QUESTION, [], "bars").html.length);
     expect(cardWindowLength(QUESTION)).toBeGreaterThanOrEqual(radar);
+  });
+
+  // A note the captain makes on a card is counted over the text their window drew, and the core
+  // names its place from that count, so each drawing a window may show must place it.
+  it.each(TRADEOFF_CHARTS)("places a note picked under the %s drawing", (chart) => {
+    const [part] = cardNavigationParts(QUESTION);
+    if (!part) throw new Error("the question is no part");
+    const drawn = DomUtils.findOne(
+      (node) => node.attribs?.["data-inf-target"] === String(part.start),
+      parseDocument(cardBodyMarkup(QUESTION, [], chart).html).children as never,
+    );
+    const text = DomUtils.textContent(drawn as never);
+    const excerpt = "install-only token. It keeps install guarded";
+    const start = text.indexOf(`Pick: ${excerpt}`) + "Pick: ".length;
+    const note: CardNote = {
+      start: part.start,
+      key: part.key,
+      kind: "text",
+      excerpt,
+      span: { start, end: start + excerpt.length },
+      comment: "why not any device?",
+      line: 1,
+    };
+    expect(noteWhere({ body: QUESTION }, note)).toEqual({
+      found: true,
+      line: "Pick: install-only token. It keeps install guarded; it costs a one-time setup per Mac.",
+      question: "How should installing a model that passed be guarded?",
+    });
   });
 });

@@ -19,7 +19,7 @@ import type { TradeoffChart } from "./tradeoffChartStyle";
  * words (the frame stylesheet's `TRADEOFF_BARS_STYLE`). Any count of
  * headings draws this way, two included.
  */
-export const barsChart: TradeoffDrawing = (table: TradeoffTable, own: boolean): string => {
+const barsChart: TradeoffDrawing = (table: TradeoffTable, own: boolean): string => {
   const options = table.rows.map((row) => {
     const bars = table.headings.map(
       (heading, i) =>
@@ -30,12 +30,7 @@ export const barsChart: TradeoffDrawing = (table: TradeoffTable, own: boolean): 
   return `<div data-inf-tradeoff-chart="bars" aria-hidden="true"><div data-inf-tradeoff-rows>${options.join("")}</div></div>`;
 };
 
-/** The drawing a choice names: the bars, or nothing for the plane and radar the chart draws on its own. */
-export function tradeoffDrawing(chart: TradeoffChart): TradeoffDrawing | undefined {
-  return chart === "bars" ? barsChart : undefined;
-}
-
-/** The markup with each sound tradeoff table drawn the way `chart` names. */
+/** The markup with each sound tradeoff table drawn the way `chart` names; Radar is the chart's own drawing. */
 export function withChosenTradeoffCharts(html: string, chart: TradeoffChart): string {
-  return withTradeoffCharts(html, tradeoffDrawing(chart));
+  return withTradeoffCharts(html, chart === "bars" ? barsChart : undefined);
 }

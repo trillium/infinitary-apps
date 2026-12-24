@@ -10,9 +10,10 @@ import { formatRefusalList } from "./refusalList";
  * plan, piece 2): a question's options weighed under a few headings, which the
  * author writes as a plain table marked `data-inf-tradeoff` and every reader -
  * the window, a view of another computer and the phone - draws when it builds
- * the body's markup (`withTradeoffCharts`, from `cardBodyMarkup`). Two
- * headings draw as one scatter; three or more draw a small radar on each
- * option, unless the window's look chose another drawing (`TradeoffDrawing`).
+ * the body's markup (`withTradeoffCharts`, from `cardBodyMarkup`). It draws
+ * bars unless a window's look chose Radar (`TradeoffDrawing`,
+ * `src/shared/tradeoffBars.ts`). Under Radar two headings draw as one
+ * scatter and three or more a small radar on each option.
  * Up, right and outward are always more of a heading, so High is the
  * outer ring. Each option appears once on the chart, and a press on it picks
  * the question's own option, which stays the keyboard's way to pick. The

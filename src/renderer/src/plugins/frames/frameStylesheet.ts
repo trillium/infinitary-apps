@@ -557,11 +557,12 @@ export const FRAME_BASE_STYLE = `
   [data-inf-as-built] { margin-top: var(--space-1); margin-inline-end: var(--space-1); }
   /* The tradeoff chart (docs/card-authoring.md, "The tradeoff chart"),
      drawn from the author's table marked data-inf-tradeoff: each option one
-     mark that a press picks, the question's own option picked with it. Two
-     headings are one plane, the first up and the second across; three or
-     more are a small radar on each option. Outward, up and right are always
-     more of a heading. The recommended option's mark takes the accent, and
-     the picked one its ring filled and an accent border. */
+     mark that a press picks, the question's own option picked with it. Bars
+     are the default (TRADEOFF_BARS_STYLE); under Radar two headings are one
+     plane, the first up and the second across, and three or more a small
+     radar on each option. Outward, up and right are always more of a
+     heading. The recommended option's mark takes the accent, and the picked
+     one its ring filled and an accent border. */
   [data-inf-tradeoff-chart] { margin: var(--space-2) 0; }
   /* A charted option shows once, on the chart: its label and control leave
      view but stay in the form, so the keyboard still reaches and picks it,

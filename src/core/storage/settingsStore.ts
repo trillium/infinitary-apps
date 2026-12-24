@@ -871,8 +871,8 @@ export class SettingsStore {
    * `hats-line-height`, the card cursor under Cursorless
    * `cursorless-card-cursor`, and task keys as project names are
    * `task-key-names`, kept only while on, and drawing tradeoff tables as
-   * the plane and radar is `tradeoff-chart`, kept only while chosen; an
-   * older build reads anything else there as bars. A look saved paused, by this
+   * the plane and radar is `tradeoff-chart`, kept only while chosen, a row
+   * an older build never reads. A look saved paused, by this
    * build's read of the old `ambient-paused` row or by an older view, is
    * saved off and the row removed (`foldAmbientPause`). The person's own
    * styles and color themes are never saved here: they are the one list every

@@ -719,6 +719,7 @@
         "!src/core/files/fileReachLocks.integration.test.ts",
         "!src/core/files/arrivingReach.bounded.test.ts",
         "!src/main/host/helperProcess.integration.test.ts",
+        "!src/main/host/lowSwapPause.integration.test.ts",
         "!src/core/personal/panelKeptFiles.integration.test.ts",
         "!src/core/program/programRunner.test.ts",
         "!src/core/axi/appToolCommands.integration.test.ts",

@@ -1,4 +1,5 @@
 import koffi from "koffi";
+import { hostPlatform } from "../../core/platform";
 
 /**
  * macOS suspends a program marked for the low-swap pause once swap runs out,
@@ -11,7 +12,7 @@ const PROC_SETPC_NONE = 0;
 
 /** Clears this process's low-swap pause mark on a Mac; any failure is logged and the start goes on. */
 export function optOutOfLowSwapPause(
-  platform: NodeJS.Platform = process.platform,
+  platform: NodeJS.Platform = hostPlatform(),
   warn: (message: string) => void = console.warn,
 ): void {
   if (platform !== "darwin") return;

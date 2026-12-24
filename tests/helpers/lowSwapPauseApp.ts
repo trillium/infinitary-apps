@@ -1,5 +1,5 @@
-import koffi from "koffi";
 import { app } from "electron";
+import koffi from "koffi";
 import { optOutOfLowSwapPause } from "../../src/main/host/lowSwapPause";
 
 /**

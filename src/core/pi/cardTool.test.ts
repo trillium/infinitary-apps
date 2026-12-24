@@ -273,6 +273,8 @@ describe("createEmitCardTool", () => {
       "task_id",
       "review_task_id",
       "related",
+      // FORK-1158 promised-steps: the steps a note still owes, in the first mate's schema only.
+      "owes",
       // INF-11899 part G: the first mate's card may ask about a task's gaps.
       "validation_request",
     ]);

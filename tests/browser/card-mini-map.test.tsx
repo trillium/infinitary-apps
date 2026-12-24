@@ -27,13 +27,11 @@ import { openSize, openWindow } from "./window";
  * and the names are one Tab stop, after the body's last control, that the
  * arrows move through. A regular-width card keeps its whole width, Settings,
  * Appearance turns the map off and on, and the map going while its card
- * stays shown leaves the body's usual 20px right padding (a bug found in
- * review, where the padding went to nothing). The conversation, which opens
- * at 720px between the regular and wide sizes, gets the map too (found in
- * review under a 720px threshold, which its 718px body missed). Data: a
- * crewmate's note on trimming a quarterly export, long enough to scroll, with
- * a table, a drawing and a folded section, and the captain's messages about
- * the same export.
+ * stays shown leaves the body its usual 20px right padding. The conversation,
+ * which opens at 720px between the regular and wide sizes, gets the map too.
+ * Data: a crewmate's note on trimming a quarterly export, long enough to
+ * scroll, with a table, a drawing and a folded section, and the captain's
+ * messages about the same export.
  */
 
 const WIDE_TITLE = "Trim the quarterly export to the files the team reads";

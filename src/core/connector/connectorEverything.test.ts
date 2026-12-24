@@ -183,7 +183,9 @@ describe("an edit of the file", () => {
     [
       "a disconnection",
       (row) => Object.assign(row, { state: "refused" }),
-      ["Took from duet: Read your cards, tasks and conversation, Talk to your first mate and your crew and Merge"],
+      [
+        "Took from duet: Read your cards, tasks and conversation, Talk to your first mate and your crew and Merge",
+      ],
     ],
     [
       "a project limit",

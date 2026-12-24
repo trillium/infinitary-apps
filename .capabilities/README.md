@@ -54,6 +54,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Ollama, llama.cpp and MLX presets in the Custom API form](local-server-presets.md) | kept | none |
 | [First mate tool fixes: card-less answer and flat review_of](first-mate-tool-refusals.md) | kept | none |
 | [Fork CI and test gate fixes](fork-ci-and-test-gates.md) | kept | none |
+| [CodeRabbit's review status messages are off on the fork](coderabbit-review-status-off.md) | kept | none |
 | [The phone app built as the fork's own alpha beside the App Store app](phone-alpha-variant.md) | kept | none |
 | [Tests that a part of a card's picture lands in its place in the phone's viewer](card-picture-place-tests.md) | kept | none |
 | [The iPhone alpha rebuilds and reinstalls itself after a merge](phone-alpha-auto-rebuild.md) | kept | none |

@@ -104,7 +104,7 @@ It never writes into `Infinitary.app` or the app folder and refuses to install t
 - `Electron Framework.framework` holds its binary and its `Info.plist`: the shape a copy that stopped half way lacks.
 - Every `*Helper*.app` in `Contents/Frameworks` (and at least one) has its executable and the same build as the app, each printed with its version.
 - `codesign --verify --deep --strict` passes.
-- `scripts/verify-local-codesign.mjs --packaged <bundle>` passes: the bundle carries this Mac's local code identity (`docs/local-code-signing.md`).
+- `scripts/verify-local-codesign.mjs --packaged <bundle>` passes: the bundle carries this Mac's local code identity or its Apple team's (`docs/local-code-signing.md`).
 
 ### What it says about saved data
 

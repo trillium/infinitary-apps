@@ -138,11 +138,11 @@ function tool(fallback, name) {
   return fallback;
 }
 
-function opensslBin() {
+export function opensslBin() {
   return tool(OPENSSL, "OPENSSL_BIN");
 }
 
-function securityBin() {
+export function securityBin() {
   return tool(SECURITY, "SECURITY_BIN");
 }
 
@@ -162,7 +162,7 @@ const WRONG_PASSWORD_EXIT = 51;
  * stdin form), and that secret must never reach a log or a CI transcript.
  * The error carries the exit status.
  */
-function run(file, args, input) {
+export function run(file, args, input) {
   const result = spawnSync(file, args, { encoding: "utf8", input });
   if (result.error) {
     throw result.error;

@@ -1,11 +1,12 @@
 import { deviceRunsWork, isPhone } from "@shared/devices";
 import {
   TERMINAL_HOME_ID,
+  TERMINAL_STEP_END_ORDER,
   TERMINAL_STEP_ORDER,
   terminalStepResultSchema,
 } from "@shared/terminalStep";
 import { listsChange } from "../connection/contractChanges";
-import { TERMINAL_STEP } from "../connection/terminalStepCompatibility";
+import { CARD_COMMANDS_ANYWHERE, TERMINAL_STEP } from "../connection/terminalStepCompatibility";
 import { askedInFrontOf } from "../devices/askedInFrontOf";
 import type { DevicePairing } from "../devices/pairing";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
@@ -13,8 +14,11 @@ import type { TypedWake } from "../orchestrator/wakes";
 import type { WorkDevices } from "../placed/workDevices";
 import { hostPlatform } from "../platform";
 import type { StandIns } from "../standIns";
+import type { SettingsStore } from "../storage/settingsStore";
 import type { TaskService } from "../tasks/taskService";
-import { runInTerminal } from "./opener";
+import { CardCommandsHome, setCardCommandsHome } from "./cardCommandsHome";
+import { installedHere } from "./installedHere";
+import { endOfDirectRun, runInTerminal } from "./opener";
 import { type TerminalStepComputer, TerminalSteps } from "./terminalSteps";
 
 /**
@@ -30,6 +34,7 @@ export function startTerminalSteps({
   devices,
   workDevices,
   standIns,
+  settings,
   tell,
 }: {
   homeName: () => string;
@@ -37,20 +42,37 @@ export function startTerminalSteps({
   supervisor: Pick<CrewSupervisor, "cards" | "hostOps">;
   devices: Pick<DevicePairing, "list">;
   workDevices: Pick<WorkDevices, "ask" | "version">;
+  settings: Pick<SettingsStore, "getCardCommands" | "setCardCommands">;
   standIns: Pick<StandIns, "terminalOpener">;
   tell: (wake: TypedWake) => void;
 }): TerminalSteps {
   const computers = (): TerminalStepComputer[] => [
-    { id: TERMINAL_HOME_ID, name: homeName(), opens: true },
+    { id: TERMINAL_HOME_ID, name: homeName(), opens: true, connected: true, current: true },
     ...devices
       .list()
       .filter((device) => deviceRunsWork(device.kind) && !isPhone(device))
-      .map((device) => ({
-        id: device.id,
-        name: device.name,
-        opens: listsChange(workDevices.version(device.id)?.changes, TERMINAL_STEP),
-      })),
+      .map((device) => {
+        const version = workDevices.version(device.id);
+        const changes = version?.changes;
+        return {
+          id: device.id,
+          name: device.name,
+          opens: listsChange(changes, TERMINAL_STEP),
+          // A run that reads no Return would wait unseen on a computer without the change.
+          connected: version !== undefined,
+          current: listsChange(changes, CARD_COMMANDS_ANYWHERE),
+        };
+      }),
   ];
+  const cardCommands = new CardCommandsHome({
+    saved: () => settings.getCardCommands(),
+    save: (saved) => settings.setCardCommands(saved),
+    computers,
+    isHome: (id) => id === TERMINAL_HOME_ID,
+    localInstalled: () => installedHere(hostPlatform()),
+    ask: (id, channel, args) => workDevices.ask(id, channel, args),
+  });
+  setCardCommandsHome(cardCommands);
   tasks.delivery.terminalComputers.set(computers);
   const steps = new TerminalSteps({
     task: (id) => {
@@ -91,6 +113,17 @@ export function startTerminalSteps({
       );
     },
     tell,
+    cardCommands: () => ({ on: cardCommands.on(), terminal: (id) => cardCommands.terminal(id) }),
+    end: async (computerId, runId) => {
+      if (computerId === TERMINAL_HOME_ID)
+        return endOfDirectRun(runId, {
+          platform: hostPlatform(),
+          ...(standIns.terminalOpener ? { standIn: standIns.terminalOpener } : {}),
+        });
+      return terminalStepResultSchema.parse(
+        await workDevices.ask(computerId, TERMINAL_STEP_END_ORDER, [runId]),
+      );
+    },
   });
   supervisor.hostOps.setTerminalSteps(steps);
   for (const task of tasks.listOpen())

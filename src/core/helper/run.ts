@@ -48,7 +48,13 @@ import {
   tailscaleOrders,
   tailscaleTargetsOf,
 } from "@shared/tailscale";
-import { TERMINAL_STEP_ORDER, terminalStepOrders } from "@shared/terminalStep";
+import {
+  cardCommandOrders,
+  TERMINAL_LIST_ORDER,
+  TERMINAL_STEP_END_ORDER,
+  TERMINAL_STEP_ORDER,
+  terminalStepOrders,
+} from "@shared/terminalStep";
 import { worktreesDirOf } from "@shared/work";
 import { browserOrders, isBrowserOrderChannel } from "@shared/workBrowsers";
 import {
@@ -135,7 +141,8 @@ import {
 import { keptRoots, runKeptJobHere } from "../tasks/keptRunning";
 import { FIRST_MATE_LEFT_DIR } from "../tasks/leftBehind";
 import { leftBehindHere } from "../tasks/leftoverPrograms";
-import { runInTerminal } from "../terminalStep/opener";
+import { installedHere } from "../terminalStep/installedHere";
+import { endOfDirectRun, runInTerminal } from "../terminalStep/opener";
 import { keepWorkBelowUi } from "../workPriority";
 import { deleteTree } from "../workspace/deleteTree";
 import { readAutomaticStartup, retireStrays, separateMac } from "./background";
@@ -1193,6 +1200,18 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
           platform: hostPlatform(),
           ...(terminalOpener ? { standIn: terminalOpener } : {}),
         });
+      }
+      // Run on a computer: the end of a run that answered waiting, and the terminals this computer has.
+      if (channel === TERMINAL_STEP_END_ORDER) {
+        const [runId] = cardCommandOrders[TERMINAL_STEP_END_ORDER].request.parse(args);
+        return endOfDirectRun(runId, {
+          platform: hostPlatform(),
+          ...(terminalOpener ? { standIn: terminalOpener } : {}),
+        });
+      }
+      if (channel === TERMINAL_LIST_ORDER) {
+        cardCommandOrders[TERMINAL_LIST_ORDER].request.parse(args);
+        return installedHere(hostPlatform());
       }
       if (channel === FSEVENTSD_AUTO_OFF_ORDER) {
         resourceOrders[FSEVENTSD_AUTO_OFF_ORDER].request.parse(args);

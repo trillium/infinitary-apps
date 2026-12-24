@@ -159,6 +159,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "connector-allowed": { unreadable: "act" },
   "connector-answer-link": { unreadable: "act" },
   ...FORK_PANEL_SETTINGS,
+  "card-commands": { unreadable: "act" },
   "allowance-reader-check": { unreadable: "act" },
   "repo-offer-folder": { unreadable: "act" },
   "task-interrupt": { unreadable: "act" },

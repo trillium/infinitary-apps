@@ -844,6 +844,24 @@ export const wordsSettingsLines = {
     says: (value) =>
       `This removes the connected program ${asName(argAt(value, 0))} and what you ticked for it.`,
   }),
+  "card-commands": wordsLine("inf:card-commands:set", {
+    area: "general",
+    current: "inf:card-commands:get",
+    line: 'Turn Run card commands from any window on or off, or pick the terminal a computer opens a card\'s command in, as Settings, Devices, Card commands does. args is [{"on": true | false}] or [{"computer": <device id or this-mac>, "terminal": "wezterm" | "iterm" | "system"}]; a computer lists the terminals it has under installed. On, a step card that declares a command shows Run on a computer in every window and phone and the press runs it at once, with no Return.',
+    readValue: (current) => ({ on: (current as { on?: boolean }).on !== false }),
+    reverse: (_value, before) => (typeof before.on === "boolean" ? { args: [{ on: before.on }] } : null),
+    did: (args, _result, before) => {
+      const change = args[0] as { on?: boolean; computer?: string; terminal?: string } | undefined;
+      if (!change) return null;
+      if (typeof change.on === "boolean")
+        return (before as { on?: boolean } | null)?.on === change.on
+          ? null
+          : // i18n-exempt: an Activity line, written in the project's own language
+            `turned ${change.on ? "on" : "off"} Run card commands from any window`;
+      // i18n-exempt: an Activity line, written in the project's own language
+      return `set the terminal for card commands on ${asName(change.computer)} to ${asName(change.terminal)}`;
+    },
+  }),
   "connector-zoom": wordsLine("inf:connector:zoom:set", {
     area: "integrations",
     current: "inf:connector:zoom:get",

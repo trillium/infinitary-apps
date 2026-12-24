@@ -1,0 +1,124 @@
+import {
+  type CardCommandsChange,
+  type CardCommandsSaved,
+  type CardCommandsView,
+  type CardComputerState,
+  type CardTerminal,
+  cardTerminalSchema,
+  defaultTerminal,
+} from "@shared/cardCommands";
+import { TERMINAL_LIST_ORDER } from "@shared/terminalStep";
+import type { TerminalStepComputer } from "./terminalSteps";
+
+/**
+ * The home's side of Settings, Devices, Card commands (docs/required-actions.md,
+ * "Run on a computer from any window"): the saved switch and terminals, the
+ * terminals each computer says it has, and the computers as a press and a
+ * button's label read them.
+ */
+export class CardCommandsHome {
+  /** What each computer last said it has installed; a computer not asked yet is absent. */
+  private readonly installed = new Map<string, readonly CardTerminal[]>();
+
+  constructor(
+    private readonly deps: {
+      saved: () => CardCommandsSaved;
+      save: (saved: CardCommandsSaved) => void;
+      computers: () => readonly TerminalStepComputer[];
+      isHome: (computerId: string) => boolean;
+      localInstalled: () => CardTerminal[];
+      ask: (computerId: string, channel: string, args: unknown) => Promise<unknown>;
+    },
+  ) {}
+
+  on(): boolean {
+    return this.deps.saved().on;
+  }
+
+  /** The terminal a press on `computerId` opens: the person's pick, else WezTerm, which the computer replaces with the system's own when it lacks it. */
+  terminal(computerId: string): CardTerminal {
+    const known = this.installed.get(computerId);
+    return (
+      this.deps.saved().terminals[computerId] ?? (known ? defaultTerminal(known) : "wezterm")
+    );
+  }
+
+  /** A computer as the button's label and a press read it, or undefined for one the home does not know. */
+  state(computerId: string): CardComputerState | undefined {
+    const found = this.deps.computers().find((entry) => entry.id === computerId);
+    return (
+      found && {
+        id: found.id,
+        name: found.name,
+        connected: found.connected,
+        current: found.current,
+      }
+    );
+  }
+
+  async view(): Promise<CardCommandsView> {
+    const computers = await Promise.all(
+      this.deps.computers().map(async (computer) => {
+        if (computer.connected && computer.current) await this.refresh(computer.id);
+        const installed = [...(this.installed.get(computer.id) ?? [])];
+        return {
+          id: computer.id,
+          name: computer.name,
+          connected: computer.connected,
+          current: computer.current,
+          installed,
+          terminal: this.terminal(computer.id),
+        };
+      }),
+    );
+    return { on: this.on(), computers };
+  }
+
+  async change(change: CardCommandsChange): Promise<CardCommandsView> {
+    const saved = this.deps.saved();
+    if ("on" in change) this.deps.save({ ...saved, on: change.on });
+    else if (this.deps.computers().some((computer) => computer.id === change.computer))
+      this.deps.save({
+        ...saved,
+        terminals: { ...saved.terminals, [change.computer]: change.terminal },
+      });
+    return this.view();
+  }
+
+  private async refresh(computerId: string): Promise<void> {
+    try {
+      const list = this.deps.isHome(computerId)
+        ? this.deps.localInstalled()
+        : await withTimeout(this.deps.ask(computerId, TERMINAL_LIST_ORDER, []), 3_000);
+      const parsed = cardTerminalSchema.array().safeParse(list);
+      if (parsed.success) this.installed.set(computerId, parsed.data);
+    } catch {
+      // A computer that does not answer keeps what it last said.
+    }
+  }
+}
+
+function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("timeout")), ms);
+    work.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        clearTimeout(timer);
+        reject(error);
+      },
+    );
+  });
+}
+
+let home: CardCommandsHome | undefined;
+export function setCardCommandsHome(next: CardCommandsHome | undefined): void {
+  home = next;
+}
+/** The running home's card commands, or undefined before it starts (tests with no terminal steps). */
+export function cardCommandsHome(): CardCommandsHome | undefined {
+  return home;
+}

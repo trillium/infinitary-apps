@@ -312,6 +312,19 @@ A terminal that never opened, a result that never came back and a run a restart 
 After a run that failed, I ran it myself on the card offered again finishes the step the same way.
 A wait the first mate puts on the step while its run is out, such as work it needs, a tag or an outside event, keeps the run on the step, and when the run ends with the wait still holding, the step waits as blocked and its card comes back once the wait clears (`TaskDeliveries.dropTerminalRun`).
 
+### Run on a computer from any window
+
+A step with a `terminal` shows one button, Run on <computer>, in every window, the web view and both phone apps that list the `card-commands-anywhere` contract change (`src/shared/contract-changes/card-commands-anywhere.md`), and the captain's typed words can press it (`cardPress.ts`); a connected program and a voice call stay refused.
+The computer is the window's own when the step names it, else the first named one that is connected and lists the change (`pickComputer`, `src/shared/cardCommands.ts`); the button names the same one.
+A press runs the exact command at once in the terminal Settings, Devices, Card commands picks for that computer, with no Return: WezTerm where installed, otherwise the system's own, iTerm offered where installed (`terminalOpenCommand`, `src/core/terminalStep/cardTerminals.ts`).
+A press from another computer opens it in the background (`open -g -n -a WezTerm`); one on that computer comes to the front.
+The window closes when the command exits 0 and stays open on any other end.
+The card comes back, with the output so far, when a password prompt waits (`directWatch` reads the terminal's `icanon` and `-echo` twice in a row), after two minutes still running, and on any failure; the run's end is heard by a second order by run id (`inf:computer:terminal-step-end`).
+A computer that is not connected, or runs an Infinitary before the change, refuses the press and the card stays up.
+The generation, hidden-character, folder and version checks and one run at a time per step hold as for Run in Terminal.
+Run card commands from any window, in Settings, Devices, is on by default; off, a window shows Run in Terminal as before.
+It is kept as `cardCommands` in the settings store, with no migration.
+
 ## Confirmation and deferral
 
 `CardService` presents the first confirmation card and records its presented generation in one transaction.

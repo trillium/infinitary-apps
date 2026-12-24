@@ -30,6 +30,12 @@ export type WrapperInput = {
   command: string;
   folder?: string;
   version?: string;
+  /**
+   * The press was the yes (`card-commands-anywhere.md`): no Return is read,
+   * the terminal's name goes to `tty` for the password check, and the window
+   * closes on exit 0 and stays open for the person otherwise.
+   */
+  direct?: boolean;
   words: WrapperWords;
 };
 
@@ -80,6 +86,7 @@ export function shellQuote(text: string): string {
  */
 export function posixWrapper(input: WrapperInput): string {
   refuseUnprintable(input);
+  const direct = input.direct === true;
   const q = shellQuote;
   const w = input.words;
   const line = (name: string, text: string | undefined) =>
@@ -107,6 +114,7 @@ export function posixWrapper(input: WrapperInput): string {
     `  close_prompt() { printf '\\n%s' "$w_close"; IFS= read -r _ || true; }`,
     `  trap 'finish "not-run closed"; exit 129' HUP`,
     `  printf '%s\\n' "$$" > "$dir/pid"`,
+    ...(direct ? [`  tty > "$dir/tty" 2>/dev/null || :`] : []),
     `  printf '\\n%s\\n' "$w_from"`,
     `  if [ -n "$folder" ]; then`,
     `    printf '%s\\n' "$w_folder"`,
@@ -121,9 +129,13 @@ export function posixWrapper(input: WrapperInput): string {
     "  fi",
     `  printf '\\n%s\\n\\n' "$w_command"`,
     `  printf '%s\\n' "$command"`,
-    `  printf '\\n%s ' "$w_press"`,
-    `  if ! IFS= read -r answer; then printf '\\n'; finish "not-run closed"; return; fi`,
-    `  if [ -n "$answer" ]; then printf '%s\\n' "$w_not_run"; finish "not-run declined"; close_prompt; return; fi`,
+    ...(direct
+      ? [`  printf '\\n'`]
+      : [
+          `  printf '\\n%s ' "$w_press"`,
+          `  if ! IFS= read -r answer; then printf '\\n'; finish "not-run closed"; return; fi`,
+          `  if [ -n "$answer" ]; then printf '%s\\n' "$w_not_run"; finish "not-run declined"; close_prompt; return; fi`,
+        ]),
     // A window closed while the command runs leaves its outcome unknown, never a guess.
     `  trap 'finish unknown; exit 129' HUP`,
     `  : > "$dir/running"`,
@@ -131,8 +143,13 @@ export function posixWrapper(input: WrapperInput): string {
     `  { "$shell_path" -l -c "$command"; printf '%s\\n' "$?" > "$dir/exit"; } 2>&1 | tee "$dir/output"`,
     `  code=$(cat "$dir/exit" 2>/dev/null) || code=""`,
     `  if [ -z "$code" ]; then finish unknown; else finish "ran $code"; fi`,
-    `  printf '\\n%s %s\\n' "$w_exited" "$code"`,
-    "  close_prompt",
+    ...(direct
+      ? [
+          `  if [ "$code" = 0 ]; then return; fi`,
+          `  printf '\\n%s %s\\n' "$w_exited" "$code"`,
+          "  close_prompt",
+        ]
+      : [`  printf '\\n%s %s\\n' "$w_exited" "$code"`, "  close_prompt"]),
     "}",
     "infinitary_step; exit 0",
     "",
@@ -162,6 +179,7 @@ export function powershellQuote(text: string): string {
  */
 export function powershellWrapper(input: WrapperInput): string {
   refuseUnprintable(input);
+  const direct = input.direct === true;
   const q = powershellQuote;
   const w = input.words;
   const line = (name: string, text: string | undefined) =>
@@ -212,10 +230,14 @@ export function powershellWrapper(input: WrapperInput): string {
     "  Write-Host ''",
     "  Write-Host $command",
     "  Write-Host ''",
-    '  Write-Host -NoNewline "$wPress "',
-    "  $answer = [Console]::ReadLine()",
-    "  if ($null -eq $answer) { Finish 'not-run closed'; return }",
-    "  if ($answer -ne '') { Write-Host $wNotRun; Finish 'not-run declined'; Close-Prompt; return }",
+    ...(direct
+      ? []
+      : [
+          '  Write-Host -NoNewline "$wPress "',
+          "  $answer = [Console]::ReadLine()",
+          "  if ($null -eq $answer) { Finish 'not-run closed'; return }",
+          "  if ($answer -ne '') { Write-Host $wNotRun; Finish 'not-run declined'; Close-Prompt; return }",
+        ]),
     "  $output = Join-Path $dir 'output'",
     "  [IO.File]::WriteAllText((Join-Path $dir 'running'), '')",
     "  $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($command))",
@@ -223,6 +245,7 @@ export function powershellWrapper(input: WrapperInput): string {
     `  & $shell -NoLogo -EncodedCommand $encoded 2>&1 | ForEach-Object { $line = "$_"; Write-Host $line; [IO.File]::AppendAllText($output, "$line\`n") }`,
     "  $code = $LASTEXITCODE",
     '  Finish "ran $code"',
+    ...(direct ? ["  if ($code -eq 0) { return }"] : []),
     "  Write-Host ''",
     "  Write-Host $wExited $code",
     "  Close-Prompt",

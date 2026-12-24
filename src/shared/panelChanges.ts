@@ -409,6 +409,10 @@ export const PANEL_CHANGES = {
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
   ],
   ...FORK_PANEL_CHANGES,
+  "card-commands": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
   "allowance-reader-check": [
     "consent",
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",

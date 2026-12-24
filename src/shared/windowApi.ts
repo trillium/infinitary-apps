@@ -58,6 +58,7 @@ import type {
   WindowState,
 } from "./channels/shell";
 import type { ClaudeCrewMode } from "./claudeCrewMode";
+import type { CardCommandsChange, CardCommandsView } from "./cardCommands";
 import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";
@@ -693,6 +694,9 @@ export type FirstmateApi = SignInsApi & {
     ) => Promise<SchedulerAnswer>;
     /** A computer's work hours, or `"this"` for the first mate's own; null is any time. */
     setHours: (target: string, hours: WorkHours | null) => Promise<{ ok: true }>;
+    /** Run card commands from any window and each computer's terminal (Settings, Devices, Card commands). */
+    cardCommands: () => Promise<CardCommandsView>;
+    setCardCommands: (change: CardCommandsChange) => Promise<CardCommandsView>;
     /** Keep it: a computer waiting to be removed once it is back stays. */
     keep: (deviceId: string) => Promise<DeviceView>;
     /**

@@ -14,6 +14,7 @@ import { WORDS_SWITCH_ACTIONS, type WordsPassed } from "@shared/wordsAuthority";
 import { loadImages } from "../attachments";
 import { inSeatCommands, seatTool } from "../axi/appToolWords";
 import { readCardPress } from "../connector/cardPress";
+import { cardCommandsHome } from "../terminalStep/cardCommandsHome";
 import type { CoreDispatch } from "../dispatcher";
 import { protectedPlaces } from "../files/fileReach";
 import { hostEnv } from "../hostEnv";
@@ -1117,6 +1118,7 @@ export function buildFirstmateTools(
           {
             gate: { cards: supervisor.cards, options: { tasks: host.options.tasks } },
             showOpenCard: (id) => supervisor.cards.showOpenCard(id),
+            cardCommandsOn: () => cardCommandsHome()?.on() === true,
             holds: host.options.connectorHolds ?? (() => false),
             windowTakes: async (said) => {
               const result = await host.options.openWindow?.(windowOf(said), null);

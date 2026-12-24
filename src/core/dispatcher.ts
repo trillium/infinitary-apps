@@ -60,6 +60,7 @@ import {
   catalogLines,
   createCatalogDispatch,
 } from "./dispatcher/catalogDispatch";
+import { cardCommandsHandlers } from "./dispatcher/cardCommandsHandlers";
 import { ChangeLines } from "./dispatcher/changeLines";
 import { connectorHandlers } from "./dispatcher/connectorHandlers";
 import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
@@ -1536,6 +1537,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     ...standbyHandlers(options.standbys, () => refusalUnless(policyNow(), ["work-computers"])),
     ...integrationHandlers(services, options.signInReturns, say),
     ...connectorHandlers(services),
+    ...cardCommandsHandlers(),
 
     "inf:log-links:list": () => services.logs.links.view(host.webViewPage?.() ?? null),
     "inf:log-links:change": (change) =>

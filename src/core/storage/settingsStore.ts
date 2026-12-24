@@ -14,6 +14,11 @@ import {
   allowanceReaderOffersSchema,
 } from "@shared/allowanceReader";
 import { ownStylesSchema } from "@shared/ambientOwn";
+import {
+  type CardCommandsSaved,
+  cardCommandsSavedSchema,
+  DEFAULT_CARD_COMMANDS,
+} from "@shared/cardCommands";
 import { type ApprovalMode, approvalModeSchema, DEFAULT_APPROVAL_MODE } from "@shared/approvalMode";
 import { accountBudgetSchema } from "@shared/budget";
 import {
@@ -1424,6 +1429,16 @@ export class SettingsStore {
   setTypeAtCursor(on: boolean): void {
     if (on) this.remove("type-at-cursor");
     else this.set("type-at-cursor", false);
+  }
+
+  /** Run card commands from any window and each computer's terminal (docs/required-actions.md); on until turned off, and a row this build cannot read is the default. */
+  getCardCommands(): CardCommandsSaved {
+    const parsed = cardCommandsSavedSchema.safeParse(this.get("cardCommands"));
+    return parsed.success ? parsed.data : { ...DEFAULT_CARD_COMMANDS, terminals: {} };
+  }
+
+  setCardCommands(setting: CardCommandsSaved): void {
+    this.set("cardCommands", setting);
   }
 
   /** The Cheatsheet panel switch, a row of its own beside `hats`; a row this build cannot read is on. */

@@ -1,0 +1,26 @@
+# A card's command runs on a computer from any window
+
+- Status: kept (compared with upstream main a5f3b9c006)
+- Commits: filled in when landed
+- Upstream change: none
+- Present in the tree: `src/shared/cardCommands.ts` `src/core/terminalStep/cardTerminals.ts` `src/core/terminalStep/directRun.ts` `src/core/terminalStep/cardCommandsHome.ts` `src/core/dispatcher/cardCommandsHandlers.ts` `src/renderer/src/settings/CardCommandsGroup.tsx` `src/shared/contract-changes/card-commands-anywhere.md`
+
+## What
+
+A step that declares a command shows Run on a computer in every window, the web view and both phone apps, and the captain's typed words can press it. A press runs the exact command at once, with no Return, in the terminal Settings, Devices, Card commands picks for that computer (WezTerm where installed, else the system's own; iTerm also offered). The window closes on exit 0 and stays open otherwise; the card comes back at a password prompt, after two minutes and on any failure, and a second order by run id hears the end. A computer that is not connected or runs an older build refuses the press. The switch Run card commands from any window is on by default; off, Run in Terminal behaves as before.
+
+## Why
+
+The captain, on a phone, could only copy a command a card told them to run themselves, and asked for a way to run it in the terminal they designate on the connected computer.
+
+## Where it lives
+
+src/shared/terminalStep.ts, src/shared/publishedContract.ts, src/core/terminalStep/terminalSteps.ts, src/core/terminalStep/opener.ts, src/core/terminalStep/wrapper.ts, src/core/terminalStep/startTerminalSteps.ts, src/core/connection/terminalStepCompatibility.ts, src/core/connection/connection.ts, src/core/orchestrator/hostOps.ts, src/core/connector/cardPress.ts, src/core/helper/run.ts, src/core/storage/settingsStore.ts, src/core/prompts/fleetWork.ts, scripts/generate-phone-contract.ts, docs/required-actions.md ("Run on a computer from any window")
+
+## Checked against upstream
+
+Upstream's Run in Terminal opens only from a window in front of a computer and waits for Return; it has no direct run, terminal choice or contract change of this name.
+
+## For the merge
+
+Keep. It adds small hooks to upstream's terminal step files; the bulk lives in the fork-owned files above. If upstream changes `TerminalStepRun` or `runInTerminal`, keep the `direct`, `terminal` and `forward` fields and the `waiting` result.

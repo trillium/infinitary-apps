@@ -57,6 +57,7 @@ import {
 import { HOME_GOODBYE_LIVE, HOME_ROUTES_LIVE } from "@shared/standby";
 import type { TaskBrowserFrame } from "@shared/taskBrowser";
 import { TERMINAL_HOME_ID } from "@shared/terminalStep";
+import { cardCommandsHome } from "../terminalStep/cardCommandsHome";
 import { WebSocket, WebSocketServer } from "ws";
 import type { BrowserViewer } from "../browser/browserViews";
 import { createKeyIdentity } from "../devices/identity";
@@ -109,6 +110,7 @@ import { socketRoute } from "./remoteRoute";
 import { readBody } from "./requestBody";
 import { draftFor } from "./reviewModelDraftCompatibility";
 import {
+  CARD_COMMANDS_ANYWHERE,
   TERMINAL_STEP,
   type TerminalStepReads,
   terminalStepFrames,
@@ -198,7 +200,14 @@ function terminalReadsOf(client: {
     : local || client.device.onThisMac
       ? [TERMINAL_HOME_ID, ...(local ? [] : [client.device.id])]
       : [client.device.id];
-  return { reads: local || listsChange(client.changes, TERMINAL_STEP), here };
+  const reads = local || listsChange(client.changes, TERMINAL_STEP);
+  const anywhere = reads && (local || listsChange(client.changes, CARD_COMMANDS_ANYWHERE));
+  const home = anywhere ? cardCommandsHome() : undefined;
+  return {
+    reads,
+    here,
+    ...(home?.on() ? { anywhere: { states: (id: string) => home.state(id) } } : {}),
+  };
 }
 
 /**

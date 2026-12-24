@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { cardTerminalSchema } from "./cardCommands.ts";
 import { commitSchema } from "./workIdentity.ts";
 
 /**
@@ -175,6 +176,15 @@ export const terminalStepRunSchema = z.object({
   command: z.string().min(1),
   folder: z.string().min(1).max(1024).optional(),
   version: z.string().optional(),
+  /**
+   * The press was the yes (Run on a computer, `card-commands-anywhere.md`): the
+   * wrapper reads no Return, opens `terminal`, and the answer may come back
+   * as `waiting` while the command goes on.
+   */
+  direct: z.literal(true).optional(),
+  terminal: cardTerminalSchema.optional(),
+  /** Whether the press came from a window on this very computer, which then comes forward. */
+  forward: z.boolean().optional(),
 });
 export type TerminalStepRun = z.infer<typeof terminalStepRunSchema>;
 
@@ -196,14 +206,42 @@ export const terminalStepResultSchema = z.discriminatedUnion("status", [
   }),
   z.object({ status: z.literal("no-terminal") }),
   z.object({ status: z.literal("unknown") }),
+  /** A direct run still going: at a password prompt or past `DIRECT_WAIT_MS`, with its output so far. */
+  z.object({
+    status: z.literal("waiting"),
+    why: z.enum(["password", "long"]),
+    output: z.string().max(TERMINAL_OUTPUT_CHARS),
+  }),
 ]);
 export type TerminalStepResult = z.infer<typeof terminalStepResultSchema>;
+
+/** How long a direct run goes on before the card comes back with its output so far. */
+export const DIRECT_WAIT_MS = 120_000;
+
+/** The second order for a direct run that answered `waiting`: it answers once the run ends. */
+export const TERMINAL_STEP_END_ORDER = "inf:computer:terminal-step-end";
+/** The terminals a computer has installed, for Settings, Devices. */
+export const TERMINAL_LIST_ORDER = "inf:computer:terminals";
 
 export const terminalStepOrders = {
   [TERMINAL_STEP_ORDER]: {
     effect: "change",
     request: z.tuple([terminalStepRunSchema]),
     response: terminalStepResultSchema,
+  },
+} as const;
+
+/** The orders Run on a computer adds (`card-commands-anywhere.md`). */
+export const cardCommandOrders = {
+  [TERMINAL_STEP_END_ORDER]: {
+    effect: "change",
+    request: z.tuple([z.string().min(1).max(64)]),
+    response: terminalStepResultSchema,
+  },
+  [TERMINAL_LIST_ORDER]: {
+    effect: "read",
+    request: z.tuple([]),
+    response: z.array(cardTerminalSchema),
   },
 } as const;
 

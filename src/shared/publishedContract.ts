@@ -56,7 +56,7 @@ import {
   standbyPeersOrders,
 } from "./standbyPeers";
 import { COMPUTER_TAILNET_CHANGE, TAILSCALE_ORDER_CHANNELS, tailscaleOrders } from "./tailscale";
-import { terminalStepOrders } from "./terminalStep";
+import { cardCommandOrders, terminalStepOrders } from "./terminalStep";
 import { WORK_ORDER_CHANNELS, workOrders } from "./work";
 import { BROWSER_ORDER_CHANNELS, browserOrders } from "./workBrowsers";
 import {
@@ -426,6 +426,20 @@ export function publishedContract() {
       change: SET_ASIDE_WORDS_CHANGE,
       requests: Object.fromEntries(
         Object.entries(setAsideWordsOrders).map(([channel, declared]) => [
+          channel,
+          {
+            effect: declared.effect,
+            // i18n-exempt: descriptions in the published contract, never shown
+            request: received(`The ${channel} order`, declared.request),
+            // i18n-exempt: descriptions in the published contract, never shown
+            response: sent(`The ${channel} answer`, declared.response),
+          },
+    // Run on a computer: the end of a run still going and the terminals a computer has
+    // (docs/required-actions.md, "Run on a computer from any window").
+    cardCommandOrders: {
+      change: "card-commands-anywhere",
+      requests: Object.fromEntries(
+        Object.entries(cardCommandOrders).map(([channel, declared]) => [
           channel,
           {
             effect: declared.effect,

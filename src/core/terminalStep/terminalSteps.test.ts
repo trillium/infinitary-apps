@@ -49,6 +49,8 @@ function setup(options: {
   result?: TerminalStepResult | Error | "out";
   computers?: TerminalStepComputer[];
   completion?: "terminal" | "manual";
+  switchOn?: boolean;
+  ended?: TerminalStepResult;
 }) {
   const step = action(options.on, options.completion);
   const said: string[] = [];
@@ -72,8 +74,8 @@ function setup(options: {
     say: (_card, text) => said.push(text),
     computers: () =>
       options.computers ?? [
-        { id: "this-mac", name: "Studio", opens: true },
-        { id: "dev-1", name: "Build box", opens: true },
+        { id: "this-mac", name: "Studio", opens: true, connected: true, current: true },
+        { id: "dev-1", name: "Build box", opens: true, connected: true, current: true },
       ],
     inFrontOf: (id) => options.front.includes(id),
     open: async (computer, run) => {
@@ -83,6 +85,8 @@ function setup(options: {
       return options.result ?? { status: "ran", exit: 0, output: "done" };
     },
     tell: (wake) => told.push(wake),
+    cardCommands: () => ({ on: options.switchOn ?? true, terminal: () => "wezterm" }),
+    end: async () => options.ended ?? { status: "ran", exit: 0, output: "finished" },
   };
   const steps = new TerminalSteps(host);
   const press = JSON.stringify({ task: "task-1", generation: 2, on: options.on });
@@ -114,7 +118,7 @@ describe("Run in Terminal", () => {
     const f = setup({
       on: ["dev-1"],
       front: ["dev-1"],
-      computers: [{ id: "dev-1", name: "Build box", opens: false }],
+      computers: [{ id: "dev-1", name: "Build box", opens: false, connected: true, current: false }],
     });
     expect(f.steps.check(f.press, "task-1")).toEqual({
       refused: "words",
@@ -217,7 +221,9 @@ describe("Run in Terminal", () => {
       opened: () => {},
       offerAgain: () => {},
       say: () => {},
-      computers: () => [{ id: "this-mac", name: "Studio", opens: true }],
+      computers: () => [{ id: "this-mac", name: "Studio", opens: true, connected: true, current: true }],
+      cardCommands: () => ({ on: false, terminal: () => "wezterm" }),
+      end: async () => ({ status: "unknown" }),
       inFrontOf: () => true,
       open: () => new Promise((resolve) => (finish = resolve)),
       tell: () => {},
@@ -263,5 +269,60 @@ describe("Run in Terminal", () => {
     expect(f.step.opened).toBeUndefined();
     new TerminalSteps(f.host).lost("task-1");
     expect(f.offered).toEqual(["task-1"]);
+  });
+});
+
+// FORK-1293, run-from-anywhere: a press from a view that lists the change runs
+// at once on the computer the step names, refuses a computer out of reach, and
+// hears the end of a run that stopped at a password prompt.
+describe("Run on a computer", () => {
+  const phonePress = (f: ReturnType<typeof setup>) => f.press;
+
+  it("sends a direct run to a connected computer the window is not in front of", async () => {
+    const f = setup({ on: ["dev-1"], front: [] });
+    expect(f.steps.check(phonePress(f), "task-1", true)).toBeUndefined();
+    await f.steps.start(f.press);
+    expect(f.opened[0]?.computer).toBe("dev-1");
+    expect(f.opened[0]?.run).toMatchObject({ direct: true, terminal: "wezterm", forward: false });
+    expect(f.said[0]).toBe("Started in a terminal on Build box. It runs at once, and the window closes when the command exits with status 0.");
+  });
+
+  it("keeps today's press when the switch is off", () => {
+    const f = setup({ on: ["dev-1"], front: [], switchOn: false });
+    expect(f.steps.check(f.press, "task-1", true)).toMatchObject({ refused: "words" });
+  });
+
+  it("refuses a computer that is not connected, keeping the step", () => {
+    const f = setup({
+      on: ["dev-1"],
+      front: [],
+      computers: [{ id: "dev-1", name: "Build box", opens: true, connected: false, current: false }],
+    });
+    expect(f.steps.check(f.press, "task-1", true)).toEqual({
+      refused: "words",
+      words: "Build box is not connected, so nothing ran. Connect it, or copy the command and run it there.",
+    });
+  });
+
+  it("refuses a connected computer on a build from before the change", () => {
+    const f = setup({
+      on: ["dev-1"],
+      front: [],
+      computers: [{ id: "dev-1", name: "Build box", opens: true, connected: true, current: false }],
+    });
+    expect(f.steps.check(f.press, "task-1", true)).toMatchObject({ refused: "words" });
+  });
+
+  it("offers the step again at a password prompt and completes when the second order hears exit 0", async () => {
+    const f = setup({
+      on: ["dev-1"],
+      front: [],
+      result: { status: "waiting", why: "password", output: "Password:" },
+    });
+    f.steps.check(f.press, "task-1", true);
+    await f.steps.start(f.press);
+    expect(f.offered).toEqual(["task-1"]);
+    expect(f.said.some((line) => line.includes("Password:"))).toBe(true);
+    expect(f.completed).toHaveLength(1);
   });
 });

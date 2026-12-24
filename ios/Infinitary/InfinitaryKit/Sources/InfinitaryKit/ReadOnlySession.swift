@@ -902,6 +902,7 @@ import Observation
         PhoneContract.callVoiceCardIds, PhoneContract.callVoiceSections,
         PhoneContract.callBetweenParts, PhoneContract.callTurns, PhoneContract.browserDialogs, PhoneContract.callEndLimited, PhoneContract.screens,
         PhoneContract.cardPages, PhoneContract.dailyLock, PhoneContract.cardIdLinks, PhoneWindowRun.change,
+        PhoneContract.cardCommandsAnywhere,
     ]
 
     /// The words follow `contact`, except that In reach stays until the computer was last heard `patience` ago.

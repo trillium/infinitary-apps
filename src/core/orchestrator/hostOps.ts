@@ -40,6 +40,8 @@ import {
 } from "@shared/taskQueue";
 import type { CrewStop } from "@shared/tasks";
 import { TERMINAL_STEP_OP } from "@shared/terminalStep";
+import { askedFromAView, askingViewLists } from "../askedFromAView";
+import { CARD_COMMANDS_ANYWHERE } from "../connection/terminalStepCompatibility";
 import { connectorNow } from "../askedFromTheCommand";
 import { inSeatCommands, seatTool } from "../axi/appToolWords";
 import { ConnectorGrantRefused, lacksToEnd } from "../connector/grants";
@@ -354,8 +356,10 @@ export class HostOps {
     // Only the captain's own click runs a step in their terminal; a call's voice never does (`clickOnlyForVoice`).
     if (source !== "chrome" || chosen.id !== REQUIRED_ACTION_TERMINAL)
       throw new CardChoiceUnavailableError("undeclared");
+    // A window or the captain's typed words press Run on a computer; a view that does not list it presses today's Run in Terminal.
+    const anywhere = !askedFromAView() || askingViewLists(CARD_COMMANDS_ANYWHERE);
     const refusal: TerminalStepRefusal | undefined = this.terminalSteps
-      ? this.terminalSteps.check(chosen.effect.arg, cardTaskId)
+      ? this.terminalSteps.check(chosen.effect.arg, cardTaskId, anywhere)
       : { refused: "changed" };
     if (refusal?.refused === "changed") throw new CardChoiceUnavailableError("action-changed");
     if (refusal) throw new Error(refusal.words);

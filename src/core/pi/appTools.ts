@@ -490,10 +490,9 @@ export function createAppTools(delegate: AppToolsDelegate) {
             return {
               text: JSON.stringify({
                 ...(await actionReading(name, namedWindow)),
-                // A click's line says in words what its value holds and where its ids come from.
-                ...(line.tier === "hands" || line.tier === "yours"
-                  ? { line: lineOf(line), ...wordsFacts(name) }
-                  : {}),
+                // The line holds an action's own rules, such as what deletes files at once.
+                line: lineOf(line),
+                ...(line.tier === "hands" || line.tier === "yours" ? wordsFacts(name) : {}),
               }),
             };
           } catch (error) {

@@ -73,6 +73,10 @@ describe("Settings buttons on the captain's words", () => {
     const one = JSON.parse(await read({ action: "kept-files-remove" }));
     expect(one).toMatchObject({ onCitedWords: "runs", readback: true });
     expect(one.line).toContain("args is");
+    // An action the first mate runs itself keeps its rules there too.
+    const aside = JSON.parse(await read({ action: "card-aside" }));
+    expect(aside.line).toContain("never on your own judgment");
+    expect(aside.onCitedWords).toBeUndefined();
     expect(JSON.parse(await read({ action: "update-later" })).readback).toBeUndefined();
     await run({
       action: "update-later",

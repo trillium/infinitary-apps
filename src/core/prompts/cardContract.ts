@@ -243,7 +243,7 @@ export const FIRSTMATE_CARD_AUTHORING = renderInstructions(CARD_AUTHORING_PARTS,
 export const FIRSTMATE_TRADEOFFS_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "tradeoffs");
 /** The first mate's questions guide: how a card's question fields are built. */
 export const FIRSTMATE_QUESTIONS_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "questions");
-/** The first mate's figures guide: how a card's figure is drawn. */
+/** The first mate's figures guide: how a card's figure is drawn and a block of code names its language. */
 export const FIRSTMATE_FIGURES_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "figures");
 
 /**

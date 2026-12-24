@@ -18,8 +18,8 @@ src/core/pi/appTools.ts, src/core/pi/cardTool.ts, src/core/pi/taskTools.ts, src/
 
 ## Checked against upstream
 
-Upstream trims its own text for the same check: 3de536159 and 700c68ca4 are carried here word for word ahead of the merge that brings them, and so is the bare `app_state` index of 7e8676052. Upstream still serves `app_change`'s action names as an enum.
+Upstream trims its own text for the same check: 3de536159 and 700c68ca4 are carried here word for word ahead of the merge that brings them. So is the bare `app_state` index of 7e8676052, with the fork's own additions to it: the description's `onCitedWords` sentence, and in a one-action read the line's own words, `onCitedWords` and `readback`. Upstream's one-action read leaves the line's words out. Upstream still serves `app_change`'s action names as an enum.
 
 ## For the merge
 
-Take upstream's version of the three changes above; the text is the same. Keep the plain action name in `app_change`, and in `app_state` keep what a one-action read adds for a click-only line (its words, `onCitedWords`, `readback`). After a merge, run `node scripts/prompt-budget.ts`: upstream's text grows between releases, so a merge can need a trim of its own.
+Take upstream's version of 3de536159 and 700c68ca4; the text is the same. For 7e8676052 keep the fork's side of src/core/pi/appTools.ts and the `line` key in src/core/core.settings.test.ts, or the additions above are lost. Keep the plain action name in `app_change`. After a merge, run `node scripts/prompt-budget.ts`: upstream's text grows between releases, so a merge can need a trim of its own.

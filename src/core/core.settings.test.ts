@@ -810,8 +810,8 @@ describe("the core, driven with no Electron in the process", () => {
     );
     // INF-16543 finding 4, which the captain chose to add here: saving one
     // standing direction read whole areas of about 100,000 characters, so a
-    // read naming one action answers only its value format, current value and
-    // who may act, and a refused area or read names that flag.
+    // read naming one action answers only its value format, current value, who
+    // may act and its own words, and a refused area or read names that flag.
     const one = JSON.parse((await state.run({ action: "notifications" })).text);
     expect(Object.keys(one).sort()).toEqual([
       "action",
@@ -819,6 +819,7 @@ describe("the core, driven with no Electron in the process", () => {
       "captainAllowed",
       "current",
       "firstmateAllowed",
+      "line",
       "valueSchema",
     ]);
     expect(one).toMatchObject(

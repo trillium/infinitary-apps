@@ -1,13 +1,14 @@
 # Trim the fork's own served text back under both budgets
 
 The first mate's core read 23,124 tokens against its 21,820 budget, and the largest crewmate reading 33,954 against 33,792.
-Upstream's text alone read 21,919, and the fork's own added 1,205, so the fork's sentences could not bring the core under by themselves: this change also takes upstream's two later trims (`trim-first-mate-core-direction-text`, `trim-first-mate-tool-text-wakes-say`) and its short `app_state` index (`app-state-bare-index`) word for word, each with its own marked list.
-The core now reads 21,576 and the largest crewmate reading 33,766.
+Upstream's text alone read 21,919, and the fork's own added 1,205, so the fork's sentences could not bring the core under by themselves: this change also takes upstream's two later trims (`trim-first-mate-core-direction-text`, `trim-first-mate-tool-text-wakes-say`) word for word, and its short `app_state` index (`app-state-bare-index`), each with its own marked list.
+The index keeps the fork's `onCitedWords` sentence, and its one-action read also answers the line's own words, which hold an action's rules, and for a click-only line what cited words do.
+The core now reads 21,588 and the largest crewmate reading 33,778.
 Neither budget changes, and no protected sentence does.
 
 What moved, and the one home of each:
 
-- The names of `app_change`'s actions: `app_state` with no area. The enum of 202 names was 936 tokens of every request, and a change already needs `app_state` for the action's value. An action named alone answers a `hands` or `yours` line's words, which say what its value holds, and what cited words do.
+- The names of `app_change`'s actions: `app_state` with no area. The enum of 202 names was 936 tokens of every request, and a change already needs `app_state` for the action's value. An action named alone answers its line's words, which hold its rules and what its value takes.
 - How to pick one change's target: the `target_project` line of a project that asks on each change, which is the only kind of project that takes one.
 - The block of code sentence: the figures guide, which the first mate now also reads before a card that shows code. A crewmate still reads it in its prompt.
 
@@ -71,8 +72,8 @@ First mate and crewmate, `gather_cards`:
 14. - Before: "The home checks every id: an unknown id is refused by name, and a closed card stays on the page, read-only."
     - Mark: dropped; the answer names each kept and refused id with its reason, and nothing is asked of the agent.
 15. - Before: "The captain gets a note listing the cards, with Open the page and End the page; until the page is being served the call is refused and you show the cards with emit_card instead."
-    - After: "The captain gets a note that opens or ends the page; the same ids again revise it."
-    - Mark: kept what the note does; the rest is moved to the refusal, which says "Show the cards with emit_card for now." No call can know it beforehand.
+    - After: "The captain gets a note that opens or ends the page; the same ids again revise it. Refused until the page is served: use emit_card."
+    - Mark: kept in fewer words; dropped that the note lists the cards, which it shows the captain and asks nothing of the agent.
 16. - Before: "Your answer holds the page's id and the kept and refused ids, never the page's address."
     - Mark: dropped; it describes the answer the call shows.
 17. - Before: "Naming the same ids again from the same task revises that note."

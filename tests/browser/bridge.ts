@@ -89,7 +89,7 @@ export function fakeBridge(answers: Answers = {}): FakeBridge {
       // "A yes on this computer"); a computer that runs no work for another keeps none.
       if (channel === "inf:local-yes:work-get" && !table.has(channel))
         return { state: null, failed: false };
-      // Every window tells its own main process the shown card's buttons for Talon
+      // The main window tells its own main process the shown card's buttons for Talon
       // (docs/talon-door.md), and main only writes them to a file.
       if (channel === "inf:keyboard:talon-state" && !table.has(channel)) return { ok: true };
       if (!table.has(channel)) {

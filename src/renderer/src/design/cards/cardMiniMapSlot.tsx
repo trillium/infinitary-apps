@@ -6,7 +6,7 @@ import { useCallback, useState } from "react";
  * mini-map"). The window lends the map once, as it starts
  * (`lendCardMiniMap`, src/renderer/src/main.tsx), and every card's shell asks
  * for it here with its body: the map decides whether it shows, tells the
- * shell the room it takes at the body's right (`onRoom`), and draws itself
+ * shell the room it takes at the body's end (`onRoom`), and draws itself
  * beside the body. `drawn` is false on a card the stage prepares, which keeps
  * the room, so its body draws at the width it is shown at, and draws no map.
  */
@@ -22,12 +22,12 @@ export function lendCardMiniMap(map: React.ComponentType<CardMiniMapProps>): voi
   lent = map;
 }
 
-/** The body's usual right padding, which the map's room adds to (ResponseCard). */
-const BODY_RIGHT = 20;
+/** The body's usual padding at its end, which the map's room adds to (ResponseCard). */
+const BODY_END = 20;
 
 /**
  * The shell's half: a ref for the body that also sets the owner's `bodyRef`,
- * the body's right padding while the map takes room, and the map itself,
+ * the body's padding at its end while the map takes room, and the map itself,
  * which the shell places right after the card's middle.
  */
 export function useCardMiniMap(
@@ -64,7 +64,7 @@ export function useCardMiniMap(
   const MiniMap = lent;
   return {
     ref,
-    bodyStyle: room > 0 ? { paddingRight: BODY_RIGHT + room } : undefined,
+    bodyStyle: room > 0 ? { paddingInlineEnd: BODY_END + room } : undefined,
     node: MiniMap && body ? <MiniMap body={body} drawn={!bare} onRoom={setRoom} /> : null,
   };
 }

@@ -11,8 +11,8 @@ import "./cardMiniMap.css";
 
 /**
  * The card mini-map (docs/renderer.md, "The card mini-map"): a small drawing
- * of a wide card's whole body, pinned at the body's right as VS Code pins
- * its mini-map beside the editor. A box over it marks the part of the body in
+ * of a wide card's whole body, pinned at the body's end (its right, left to
+ * right) as VS Code pins its mini-map beside the editor. A box over it marks the part of the body in
  * view; a press brings that part into view and a drag scrolls along; the
  * body's headings stand on it as names that scroll to their section. It
  * shows while Settings, Appearance, Card mini-map is on, on a body at least
@@ -20,10 +20,10 @@ import "./cardMiniMap.css";
  */
 
 export const MAP_WIDTH = 112;
-/** From the map to the body's right edge, and from the body's words to the map. */
+/** From the map to the body's end edge, and from the body's words to the map. */
 const MAP_EDGE = 12;
 const MAP_GAP = 16;
-/** The room the map takes past the body's usual 20 px of right padding. */
+/** The room the map takes past the body's usual 20 px of padding at its end. */
 export const MAP_ROOM = MAP_GAP + MAP_WIDTH + MAP_EDGE - 20;
 /**
  * A regular card's body (560 px) stays whole; the conversation's (720 px, inside its
@@ -234,14 +234,14 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
     const view = body.clientHeight;
     const height = Math.min(view, tall);
     const far = Math.max(0, body.scrollHeight - view);
+    // The body's end is its left right to left, where its scrollbar's room is inside clientLeft.
+    const rtl = getComputedStyle(body).direction === "rtl";
     return {
       scale,
       left:
         (bodyRect.left - anchorRect.left) / scale +
         body.clientLeft +
-        body.clientWidth -
-        MAP_EDGE -
-        MAP_WIDTH,
+        (rtl ? MAP_EDGE : body.clientWidth - MAP_EDGE - MAP_WIDTH),
       top: (bodyRect.top - anchorRect.top) / scale + body.clientTop,
       view,
       height,

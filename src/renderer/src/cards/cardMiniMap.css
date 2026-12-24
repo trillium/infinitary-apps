@@ -1,5 +1,5 @@
-/* The card mini-map (CardMiniMap.tsx): pinned over the body's right padding,
-   beside its scroller, by an anchor of no height right after the card's
+/* The card mini-map (CardMiniMap.tsx): pinned over the padding at the body's
+   end, beside its scroller, by an anchor of no height right after the card's
    middle, so it adds nothing to the card's height or to its middle's parts. */
 [data-card-mini-map-anchor] {
   position: relative;
@@ -24,8 +24,7 @@
 /* The part of the body in view: VS Code's slider, in the theme's words. */
 [data-card-mini-map-view] {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   border-radius: var(--radius-xs);
   background: color-mix(in srgb, var(--fg-1) 8%, transparent);
   box-shadow: inset 0 0 0 1px var(--line-1);
@@ -44,7 +43,7 @@
 }
 [data-card-mini-map-names] > button {
   position: absolute;
-  right: 2px;
+  inset-inline-end: 2px;
   max-width: calc(100% - 4px);
   box-sizing: border-box;
   margin: 0;

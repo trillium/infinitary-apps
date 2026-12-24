@@ -387,7 +387,9 @@ export class ConnectorStore {
    * while an edit is being written. The app's next write replaces such a file,
    * so a copy stays beside it for whoever made the edit.
    */
-  private readFile(): { services: Service[]; zoomOff: boolean; batchOff: boolean; screensOff?: boolean } | undefined {
+  private readFile():
+    | { services: Service[]; zoomOff: boolean; batchOff: boolean; screensOff?: boolean }
+    | undefined {
     try {
       const kept = JSON.parse(readFileSync(this.file, "utf8")) as Kept;
       if (Array.isArray(kept.services))

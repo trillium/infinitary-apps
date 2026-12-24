@@ -6154,6 +6154,7 @@
 "settingsGeneralStartAtLogin" = "Ouvrir à la connexion";
 "settingsGeneralStartAtLoginDescription" = "Lancer Infinitary quand vous vous connectez.";
 "settingsGeneralWebView" = "Vue web";
+"settingsGeneralWebViewBeside" = "Votre second tourne en arrière-plan sur cet ordinateur ; cette fenêtre montre donc la vue web de cette exécution et ses liens.";
 "settingsGeneralWebViewCode" = "Code du lien de la vue web, à ouvrir avec l’appareil photo d’un téléphone";
 "settingsGeneralWebViewCopied" = "Copié";
 "settingsGeneralWebViewCopy" = "Copier le lien";
@@ -6167,6 +6168,10 @@
 "settingsGeneralWebViewListeningWatch" = "À l’écoute sur %1$@. Une page ne fait que regarder.";
 "settingsGeneralWebViewNoTailnet" = "Cet ordinateur n’a pas d’adresse Tailscale : lui seul peut l’ouvrir.";
 "settingsGeneralWebViewProblem" = "La vue web n’a pas démarré : %1$@";
+"settingsGeneralWebViewReach" = "Portée de la page";
+"settingsGeneralWebViewReachDescription" = "Observer laisse une page seulement lire. Agir comme vous laisse une page faire tout ce que vous pouvez. Le changer pendant que la vue web est active la relance, avec de nouveaux liens.";
+"settingsGeneralWebViewReachFull" = "Agir comme vous";
+"settingsGeneralWebViewReachWatch" = "Observer";
 "settingsGeneralWordsAct" = "Your words act like your clicks";
 "settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "Vos panneaux";

@@ -6393,6 +6393,7 @@ public enum PhoneMessages {
     public static func `settingsGeneralStartAtLoginDescription`() -> String { PhoneWords.format("settingsGeneralStartAtLoginDescription", []) }
     public static func `settingsGeneralTasksPurged`(`count`: Int) -> String { PhoneWords.format("settingsGeneralTasksPurged", [`count`]) }
     public static func `settingsGeneralWebView`() -> String { PhoneWords.format("settingsGeneralWebView", []) }
+    public static func `settingsGeneralWebViewBeside`() -> String { PhoneWords.format("settingsGeneralWebViewBeside", []) }
     public static func `settingsGeneralWebViewCode`() -> String { PhoneWords.format("settingsGeneralWebViewCode", []) }
     public static func `settingsGeneralWebViewCopied`() -> String { PhoneWords.format("settingsGeneralWebViewCopied", []) }
     public static func `settingsGeneralWebViewCopy`() -> String { PhoneWords.format("settingsGeneralWebViewCopy", []) }
@@ -6406,6 +6407,10 @@ public enum PhoneMessages {
     public static func `settingsGeneralWebViewListeningWatch`(`addresses`: String) -> String { PhoneWords.format("settingsGeneralWebViewListeningWatch", [`addresses`]) }
     public static func `settingsGeneralWebViewNoTailnet`() -> String { PhoneWords.format("settingsGeneralWebViewNoTailnet", []) }
     public static func `settingsGeneralWebViewProblem`(`reason`: String) -> String { PhoneWords.format("settingsGeneralWebViewProblem", [`reason`]) }
+    public static func `settingsGeneralWebViewReach`() -> String { PhoneWords.format("settingsGeneralWebViewReach", []) }
+    public static func `settingsGeneralWebViewReachDescription`() -> String { PhoneWords.format("settingsGeneralWebViewReachDescription", []) }
+    public static func `settingsGeneralWebViewReachFull`() -> String { PhoneWords.format("settingsGeneralWebViewReachFull", []) }
+    public static func `settingsGeneralWebViewReachWatch`() -> String { PhoneWords.format("settingsGeneralWebViewReachWatch", []) }
     public static func `settingsGeneralWordsAct`() -> String { PhoneWords.format("settingsGeneralWordsAct", []) }
     public static func `settingsGeneralWordsActDescription`() -> String { PhoneWords.format("settingsGeneralWordsActDescription", []) }
     public static func `settingsGeneralYourPanels`() -> String { PhoneWords.format("settingsGeneralYourPanels", []) }
@@ -15601,6 +15606,7 @@ extension PhoneWords {
         "settingsGeneralStartAtLoginDescription": [],
         "settingsGeneralTasksPurged": ["count"],
         "settingsGeneralWebView": [],
+        "settingsGeneralWebViewBeside": [],
         "settingsGeneralWebViewCode": [],
         "settingsGeneralWebViewCopied": [],
         "settingsGeneralWebViewCopy": [],
@@ -15614,6 +15620,10 @@ extension PhoneWords {
         "settingsGeneralWebViewListeningWatch": ["addresses"],
         "settingsGeneralWebViewNoTailnet": [],
         "settingsGeneralWebViewProblem": ["reason"],
+        "settingsGeneralWebViewReach": [],
+        "settingsGeneralWebViewReachDescription": [],
+        "settingsGeneralWebViewReachFull": [],
+        "settingsGeneralWebViewReachWatch": [],
         "settingsGeneralWordsAct": [],
         "settingsGeneralWordsActDescription": [],
         "settingsGeneralYourPanels": [],

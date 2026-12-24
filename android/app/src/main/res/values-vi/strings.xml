@@ -6861,6 +6861,7 @@
         <item quantity="other">Đã xóa %1$s tác vụ.</item>
     </plurals>
     <string name="settingsGeneralWebView">Chế độ xem web</string>
+    <string name="settingsGeneralWebViewBeside">Thuyền phó của bạn chạy nền trên máy tính này, nên cửa sổ này hiển thị chế độ xem web của lần chạy đó và các liên kết của nó.</string>
     <string name="settingsGeneralWebViewCode">Mã của liên kết chế độ xem web, để mở bằng camera điện thoại</string>
     <string name="settingsGeneralWebViewCopied">Đã sao chép</string>
     <string name="settingsGeneralWebViewCopy">Sao chép liên kết</string>
@@ -6874,6 +6875,10 @@
     <string name="settingsGeneralWebViewListeningWatch">Đang lắng nghe tại %1$s. Một trang chỉ được xem.</string>
     <string name="settingsGeneralWebViewNoTailnet">Máy tính này không có địa chỉ Tailscale, nên chỉ máy này mở được.</string>
     <string name="settingsGeneralWebViewProblem">Chế độ xem web không bật được: %1$s</string>
+    <string name="settingsGeneralWebViewReach">Quyền của trang</string>
+    <string name="settingsGeneralWebViewReachDescription">Quan sát cho phép trang chỉ đọc. Hành động như bạn cho phép trang làm mọi việc bạn làm được. Đổi khi chế độ xem web đang bật sẽ khởi động lại với các liên kết mới.</string>
+    <string name="settingsGeneralWebViewReachFull">Hành động như bạn</string>
+    <string name="settingsGeneralWebViewReachWatch">Quan sát</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
     <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">Bảng của bạn</string>

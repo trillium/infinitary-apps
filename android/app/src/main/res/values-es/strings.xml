@@ -7325,6 +7325,7 @@
         <item quantity="other">%1$s tareas eliminadas.</item>
     </plurals>
     <string name="settingsGeneralWebView">Vista web</string>
+    <string name="settingsGeneralWebViewBeside">Tu primer oficial se ejecuta en segundo plano en este ordenador, así que esta ventana muestra la vista web de esa ejecución y sus enlaces.</string>
     <string name="settingsGeneralWebViewCode">Código del enlace de la vista web, para abrirla con la cámara del teléfono</string>
     <string name="settingsGeneralWebViewCopied">Copiado</string>
     <string name="settingsGeneralWebViewCopy">Copiar enlace</string>
@@ -7338,6 +7339,10 @@
     <string name="settingsGeneralWebViewListeningWatch">Escuchando en %1$s. Una página solo observa.</string>
     <string name="settingsGeneralWebViewNoTailnet">Este ordenador no tiene dirección de Tailscale, así que solo él puede abrirla.</string>
     <string name="settingsGeneralWebViewProblem">La vista web no se inició: %1$s</string>
+    <string name="settingsGeneralWebViewReach">Alcance de la página</string>
+    <string name="settingsGeneralWebViewReachDescription">Observar deja que una página solo lea. Actuar como tú deja que una página haga todo lo que tú puedes. Cambiarlo con la vista web activa la reinicia, con enlaces nuevos.</string>
+    <string name="settingsGeneralWebViewReachFull">Actuar como tú</string>
+    <string name="settingsGeneralWebViewReachWatch">Observar</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
     <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">Tus paneles</string>

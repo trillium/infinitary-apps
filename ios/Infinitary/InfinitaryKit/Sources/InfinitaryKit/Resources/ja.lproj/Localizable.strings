@@ -6154,6 +6154,7 @@
 "settingsGeneralStartAtLogin" = "サインイン時に起動";
 "settingsGeneralStartAtLoginDescription" = "サインインしたときに Infinitary を起動します。";
 "settingsGeneralWebView" = "Webビュー";
+"settingsGeneralWebViewBeside" = "一等航海士はこのコンピュータでバックグラウンド実行されているため、このウィンドウにはその実行のWebビューとリンクが表示されます。";
 "settingsGeneralWebViewCode" = "Webビューのリンクのコード。スマートフォンのカメラで開けます";
 "settingsGeneralWebViewCopied" = "コピーしました";
 "settingsGeneralWebViewCopy" = "リンクをコピー";
@@ -6167,6 +6168,10 @@
 "settingsGeneralWebViewListeningWatch" = "%1$@で待ち受け中です。ページは見るだけです。";
 "settingsGeneralWebViewNoTailnet" = "このコンピュータにはTailscaleアドレスがないため、このコンピュータでのみ開けます。";
 "settingsGeneralWebViewProblem" = "Webビューを開始できませんでした: %1$@";
+"settingsGeneralWebViewReach" = "ページの権限";
+"settingsGeneralWebViewReachDescription" = "「見るだけ」では、ページは読み取りだけができます。「あなたとして操作」では、あなたができることをすべてページが行えます。Webビューがオンのときに変更すると、新しいリンクで再起動します。";
+"settingsGeneralWebViewReachFull" = "あなたとして操作";
+"settingsGeneralWebViewReachWatch" = "見るだけ";
 "settingsGeneralWordsAct" = "Your words act like your clicks";
 "settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "あなたのパネル";

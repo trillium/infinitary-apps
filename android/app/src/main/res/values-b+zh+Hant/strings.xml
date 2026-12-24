@@ -6861,6 +6861,7 @@
         <item quantity="other">已清除 %1$s 項任務。</item>
     </plurals>
     <string name="settingsGeneralWebView">網頁檢視</string>
+    <string name="settingsGeneralWebViewBeside">你的大副在這台電腦上於背景執行，所以此視窗顯示的是該次執行的網頁檢視與連結。</string>
     <string name="settingsGeneralWebViewCode">網頁檢視連結的 QR 碼，用手機相機開啟</string>
     <string name="settingsGeneralWebViewCopied">已拷貝</string>
     <string name="settingsGeneralWebViewCopy">拷貝連結</string>
@@ -6874,6 +6875,10 @@
     <string name="settingsGeneralWebViewListeningWatch">正在監聽 %1$s。網頁只能檢視。</string>
     <string name="settingsGeneralWebViewNoTailnet">這台電腦沒有 Tailscale 位址，因此只有這台電腦能開啟。</string>
     <string name="settingsGeneralWebViewProblem">網頁檢視未能啟動：%1$s</string>
+    <string name="settingsGeneralWebViewReach">頁面權限</string>
+    <string name="settingsGeneralWebViewReachDescription">「只看」讓頁面只能讀取。「以你的身分操作」讓頁面能做你能做的一切。網頁檢視開啟時更改會重新啟動，並產生新連結。</string>
+    <string name="settingsGeneralWebViewReachFull">以你的身分操作</string>
+    <string name="settingsGeneralWebViewReachWatch">只看</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
     <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">你的面板</string>

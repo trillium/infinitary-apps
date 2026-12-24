@@ -6387,6 +6387,7 @@ settingsGeneralStartAtLogin
 settingsGeneralStartAtLoginDescription		
 settingsGeneralTasksPurged	count	count
 settingsGeneralWebView		
+settingsGeneralWebViewBeside		
 settingsGeneralWebViewCode		
 settingsGeneralWebViewCopied		
 settingsGeneralWebViewCopy		
@@ -6400,6 +6401,10 @@ settingsGeneralWebViewListeningFull	addresses
 settingsGeneralWebViewListeningWatch	addresses	
 settingsGeneralWebViewNoTailnet		
 settingsGeneralWebViewProblem	reason	
+settingsGeneralWebViewReach		
+settingsGeneralWebViewReachDescription		
+settingsGeneralWebViewReachFull		
+settingsGeneralWebViewReachWatch		
 settingsGeneralWordsAct		
 settingsGeneralWordsActDescription		
 settingsGeneralYourPanels		

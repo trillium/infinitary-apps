@@ -455,6 +455,7 @@ describe("ipc contract", () => {
       "inf:voice:transcribe",
       "inf:voice:warm-up",
       "inf:webview:keyless:set",
+      "inf:webview:reach",
       "inf:webview:set",
       "inf:webview:state",
       // The window's own menu for a right click on a task's page (docs/task-browser.md, "Copy").

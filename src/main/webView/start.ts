@@ -7,6 +7,7 @@ import { readHostLog } from "@core/logLinks/hostLog";
 import { runLabelOf } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
 import { WEB_VIEW_DEFAULT_PORT } from "@shared/webView";
+import type { WebViewReachChoice } from "@shared/webViewSetting";
 import { ownBuildContents } from "../buildContents";
 import type { CardOverlayHost } from "../cardOverlayWindow";
 import { onPush } from "../ipc";
@@ -14,7 +15,8 @@ import type { KeyReminderStore } from "../keyReminders";
 import type { Shell } from "../shell";
 import { serveBrowserRuns, windowRuns } from "../shellWindowRuns";
 import { ownRunFlavor } from "../workContext";
-import { createWebViewControl, type WebViewControl } from "./control";
+import { besideWebViewControl } from "./beside";
+import { createWebViewControl, type WebViewControl, type WebViewSwitch } from "./control";
 import { TailnetName } from "./tailnetName";
 import { keylessPeerFor, ownerCheck } from "./tailnetOwner";
 import {
@@ -22,7 +24,6 @@ import {
   type WebView,
   type WebViewLocalAnswer,
   type WebViewLogPage,
-  webViewAsked,
   webViewReach,
 } from "./webView";
 
@@ -47,6 +48,7 @@ type WebViewHostOptions = {
 async function begin(
   options: WebViewHostOptions,
   setting: string,
+  reach: WebViewReachChoice,
   keyless: () => boolean,
 ): Promise<WebView> {
   const { shell, keyReminders, cardOverlay } = options;
@@ -111,7 +113,7 @@ async function begin(
     localChanges: new Set(["inf:keyboard:panels"]),
     rendererDir: join(options.mainDir, "../renderer"),
     setting,
-    reach: webViewReach(settingFrom(process.env, "WEB_VIEW_REACH")),
+    reach,
     linkKeyFile: join(options.dataDir, "web-view", "key"),
     // A page with no key is let in only from the captain's own untagged tailnet devices, while the Settings switch is on.
     keylessPeer: keylessPeerFor(keyless, ownerCheck()),
@@ -124,17 +126,70 @@ async function begin(
 
 /**
  * The web view's switch for this run. Its `open()` starts it at launch when
- * the run asks (`INFINITARY_WEB_VIEW`) or the saved switch is on; a start
- * that fails is said and the app goes on. The window turns it on and off from
- * then on.
+ * the run asks (`INFINITARY_WEB_VIEW`) or the saved switch is on, which with
+ * nothing saved is so for a process that runs an installed home's own first
+ * mate (`defaultOn`, docs/web-view.md, "Turning it on"); a start that fails is
+ * said and the app goes on. The window turns it on and off from then on.
  */
-export function webViewControlFor(options: WebViewHostOptions): WebViewControl {
-  const asked = settingFrom(process.env, "WEB_VIEW");
-  return createWebViewControl({
+export function webViewControlFor(
+  options: WebViewHostOptions & { defaultOn: boolean },
+): WebViewControl {
+  const reachWord = settingFrom(process.env, "WEB_VIEW_REACH");
+  const control = createWebViewControl({
     file: join(options.dataDir, "web-view.json"),
-    launchSetting: webViewAsked(asked) ? asked : undefined,
-    start: (setting, keyless) => begin(options, setting, keyless),
+    launchWord: settingFrom(process.env, "WEB_VIEW"),
+    ...(reachWord?.trim() ? { launchReach: webViewReach(reachWord) } : {}),
+    defaultOn: options.defaultOn,
+    start: (setting, reach, keyless) => begin(options, setting, reach, keyless),
     tailnetName: new TailnetName(),
     log: (line) => console.info(`[infinitary] ${line}`),
   });
+  return control;
+}
+
+/**
+ * The switch of a window beside a command: the command's web view, asked over the
+ * local door, never one of its own. `defaultOn` is whether that command serves by
+ * default, read from the same facts as its own `webViewSwitchKind`.
+ */
+export function webViewBesideCommand(
+  shell: Shell,
+  dataDir: string,
+  defaultOn: boolean,
+): WebViewSwitch {
+  return besideWebViewControl({
+    dataDir,
+    defaultOn,
+    ask: {
+      state: () => shell.dispatch("inf:run-web-view:state", []),
+      set: (on) => shell.dispatch("inf:run-web-view:set", [on]),
+      setReach: (reach) => shell.dispatch("inf:run-web-view:reach", [reach]),
+      setKeyless: (on) => shell.dispatch("inf:run-web-view:keyless", [on]),
+    },
+  });
+}
+
+/**
+ * Which switch a process has (docs/web-view.md, "Turning it on"): `default` serves
+ * unless a person turned it off, `beside` shows and sets a command's, and
+ * `ordinary` serves only when asked. Only an installed app on the account's own
+ * data folder is anything else, so a development run, an isolated or test home,
+ * a view of another computer and a computer that only runs work stay off.
+ */
+export function webViewSwitchKind(facts: {
+  packaged: boolean;
+  isolated: boolean;
+  ownDataFolder: boolean;
+  runsFirstMate: boolean;
+  besideRun: boolean;
+  /**
+   * Whether the organization's managed policy leaves some network kind open, read
+   * at launch. With none open the home listens on loopback alone
+   * (docs/managed-policy.md, "Remote access by kind"), so it serves only when asked.
+   */
+  networkOpen: boolean;
+}): "default" | "beside" | "ordinary" {
+  if (!facts.packaged || facts.isolated || !facts.ownDataFolder) return "ordinary";
+  if (facts.runsFirstMate) return facts.networkOpen ? "default" : "ordinary";
+  return facts.besideRun ? "beside" : "ordinary";
 }

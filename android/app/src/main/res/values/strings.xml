@@ -7093,6 +7093,7 @@
         <item quantity="other">%1$s tasks purged.</item>
     </plurals>
     <string name="settingsGeneralWebView">Web view</string>
+    <string name="settingsGeneralWebViewBeside">Your first mate runs in the background on this computer, so this window shows that run\'s web view and links.</string>
     <string name="settingsGeneralWebViewCode">Code for the web view link, to open it from a phone\'s camera</string>
     <string name="settingsGeneralWebViewCopied">Copied</string>
     <string name="settingsGeneralWebViewCopy">Copy link</string>
@@ -7106,6 +7107,10 @@
     <string name="settingsGeneralWebViewListeningWatch">Listening at %1$s. A page only watches.</string>
     <string name="settingsGeneralWebViewNoTailnet">This computer has no Tailscale address, so only this computer can open it.</string>
     <string name="settingsGeneralWebViewProblem">The web view did not start: %1$s</string>
+    <string name="settingsGeneralWebViewReach">Page reach</string>
+    <string name="settingsGeneralWebViewReachDescription">Watch lets a page only read. Act as you lets a page do whatever you can. Changing it while the web view is on starts it again, with new links.</string>
+    <string name="settingsGeneralWebViewReachFull">Act as you</string>
+    <string name="settingsGeneralWebViewReachWatch">Watch</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
     <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">Your panels</string>

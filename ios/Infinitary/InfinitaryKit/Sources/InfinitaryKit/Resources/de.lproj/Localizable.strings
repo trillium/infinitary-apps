@@ -6154,6 +6154,7 @@
 "settingsGeneralStartAtLogin" = "Bei Anmeldung starten";
 "settingsGeneralStartAtLoginDescription" = "Infinitary öffnen, wenn du dich anmeldest.";
 "settingsGeneralWebView" = "Webansicht";
+"settingsGeneralWebViewBeside" = "Dein erster Offizier läuft im Hintergrund auf diesem Computer, daher zeigt dieses Fenster die Webansicht dieses Laufs und deren Links.";
 "settingsGeneralWebViewCode" = "Code für den Link der Webansicht, zum Öffnen mit der Kamera eines Telefons";
 "settingsGeneralWebViewCopied" = "Kopiert";
 "settingsGeneralWebViewCopy" = "Link kopieren";
@@ -6167,6 +6168,10 @@
 "settingsGeneralWebViewListeningWatch" = "Hört auf %1$@. Eine Seite sieht nur zu.";
 "settingsGeneralWebViewNoTailnet" = "Dieser Computer hat keine Tailscale-Adresse, daher kann nur er sie öffnen.";
 "settingsGeneralWebViewProblem" = "Die Webansicht wurde nicht gestartet: %1$@";
+"settingsGeneralWebViewReach" = "Reichweite der Seite";
+"settingsGeneralWebViewReachDescription" = "Zusehen lässt eine Seite nur lesen. Wie du handeln lässt eine Seite alles tun, was du kannst. Eine Änderung bei laufender Webansicht startet sie neu, mit neuen Links.";
+"settingsGeneralWebViewReachFull" = "Wie du handeln";
+"settingsGeneralWebViewReachWatch" = "Zusehen";
 "settingsGeneralWordsAct" = "Your words act like your clicks";
 "settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "Deine Panels";

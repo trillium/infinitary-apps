@@ -6154,6 +6154,7 @@
 "settingsGeneralStartAtLogin" = "البدء عند تسجيل الدخول";
 "settingsGeneralStartAtLoginDescription" = "تشغيل Infinitary عند تسجيل دخولك.";
 "settingsGeneralWebView" = "عرض الويب";
+"settingsGeneralWebViewBeside" = "نائب القبطان يعمل في الخلفية على هذا الكمبيوتر، لذا تعرض هذه النافذة عرض الويب لذلك التشغيل وروابطه.";
 "settingsGeneralWebViewCode" = "رمز رابط عرض الويب، لفتحه بكاميرا الهاتف";
 "settingsGeneralWebViewCopied" = "تم النسخ";
 "settingsGeneralWebViewCopy" = "نسخ الرابط";
@@ -6167,6 +6168,10 @@
 "settingsGeneralWebViewListeningWatch" = "يستمع على %1$@. تكتفي الصفحة بالمشاهدة.";
 "settingsGeneralWebViewNoTailnet" = "لا يملك هذا الكمبيوتر عنوان Tailscale، لذا لا يستطيع فتحه سواه.";
 "settingsGeneralWebViewProblem" = "لم يبدأ عرض الويب: %1$@";
+"settingsGeneralWebViewReach" = "صلاحية الصفحة";
+"settingsGeneralWebViewReachDescription" = "«المشاهدة» تتيح للصفحة القراءة فقط. «التصرف كأنك أنت» تتيح للصفحة فعل كل ما تستطيعه. تغييرها أثناء تشغيل عرض الويب يعيد تشغيله بروابط جديدة.";
+"settingsGeneralWebViewReachFull" = "التصرف كأنك أنت";
+"settingsGeneralWebViewReachWatch" = "المشاهدة";
 "settingsGeneralWordsAct" = "Your words act like your clicks";
 "settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "لوحاتك";

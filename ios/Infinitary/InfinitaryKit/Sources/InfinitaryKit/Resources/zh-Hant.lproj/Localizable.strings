@@ -6154,6 +6154,7 @@
 "settingsGeneralStartAtLogin" = "登入時啟動";
 "settingsGeneralStartAtLoginDescription" = "登入時啟動 Infinitary。";
 "settingsGeneralWebView" = "網頁檢視";
+"settingsGeneralWebViewBeside" = "你的大副在這台電腦上於背景執行，所以此視窗顯示的是該次執行的網頁檢視與連結。";
 "settingsGeneralWebViewCode" = "網頁檢視連結的 QR 碼，用手機相機開啟";
 "settingsGeneralWebViewCopied" = "已拷貝";
 "settingsGeneralWebViewCopy" = "拷貝連結";
@@ -6167,6 +6168,10 @@
 "settingsGeneralWebViewListeningWatch" = "正在監聽 %1$@。網頁只能檢視。";
 "settingsGeneralWebViewNoTailnet" = "這台電腦沒有 Tailscale 位址，因此只有這台電腦能開啟。";
 "settingsGeneralWebViewProblem" = "網頁檢視未能啟動：%1$@";
+"settingsGeneralWebViewReach" = "頁面權限";
+"settingsGeneralWebViewReachDescription" = "「只看」讓頁面只能讀取。「以你的身分操作」讓頁面能做你能做的一切。網頁檢視開啟時更改會重新啟動，並產生新連結。";
+"settingsGeneralWebViewReachFull" = "以你的身分操作";
+"settingsGeneralWebViewReachWatch" = "只看";
 "settingsGeneralWordsAct" = "Your words act like your clicks";
 "settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "你的面板";

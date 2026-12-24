@@ -1223,6 +1223,7 @@
     "other": "{count} tarefas excluídas."
   },
   "settingsGeneralWebView": "Visualização web",
+  "settingsGeneralWebViewBeside": "Seu imediato roda em segundo plano neste computador, então esta janela mostra a visualização web dessa execução e seus links.",
   "settingsGeneralWebViewCode": "Código do link da visualização web, para abrir com a câmera do celular",
   "settingsGeneralWebViewCopied": "Copiado",
   "settingsGeneralWebViewCopy": "Copiar link",
@@ -1234,6 +1235,10 @@
   "settingsGeneralWebViewListeningWatch": "Ouvindo em {addresses}. Uma página só observa.",
   "settingsGeneralWebViewNoTailnet": "Este computador não tem endereço Tailscale, então só ele pode abrir.",
   "settingsGeneralWebViewProblem": "A visualização web não iniciou: {reason}",
+  "settingsGeneralWebViewReach": "Alcance da página",
+  "settingsGeneralWebViewReachDescription": "Observar deixa uma página apenas ler. Agir como você deixa uma página fazer tudo o que você pode. Mudar isso com a visualização web ativa a reinicia, com novos links.",
+  "settingsGeneralWebViewReachFull": "Agir como você",
+  "settingsGeneralWebViewReachWatch": "Observar",
   "settingsGeneralYourPanels": "Seus painéis",
   "settingsGeneralYourPanelsOn": "Os painéis que seu imediato criou para você e os que você adicionou. Desligado, todos saem até você ligá-los de novo.",
   "settingsGeneralYourPanelsSafeMode": "Desligados porque o app fechou duas vezes logo depois de abrir. Ligue-os de novo quando quiser.",

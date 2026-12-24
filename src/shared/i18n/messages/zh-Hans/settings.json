@@ -1181,6 +1181,7 @@
     "other": "已清除 {count} 个任务。"
   },
   "settingsGeneralWebView": "网页视图",
+  "settingsGeneralWebViewBeside": "你的大副在这台电脑上于后台运行，所以此窗口显示的是该次运行的网页视图和链接。",
   "settingsGeneralWebViewCode": "网页视图链接的二维码，用手机相机打开",
   "settingsGeneralWebViewCopied": "已复制",
   "settingsGeneralWebViewCopy": "复制链接",
@@ -1192,6 +1193,10 @@
   "settingsGeneralWebViewListeningWatch": "正在监听 {addresses}。网页只能查看。",
   "settingsGeneralWebViewNoTailnet": "这台电脑没有 Tailscale 地址，因此只有这台电脑能打开。",
   "settingsGeneralWebViewProblem": "网页视图未能启动：{reason}",
+  "settingsGeneralWebViewReach": "页面权限",
+  "settingsGeneralWebViewReachDescription": "“只看”让页面只能读取。“以你的身份操作”让页面能做你能做的一切。网页视图开启时更改会重新启动它，并生成新链接。",
+  "settingsGeneralWebViewReachFull": "以你的身份操作",
+  "settingsGeneralWebViewReachWatch": "只看",
   "settingsGeneralYourPanels": "你的面板",
   "settingsGeneralYourPanelsOn": "你的大副为你制作的面板，以及你添加的面板。关闭后会把它们全部撤下，直到你重新打开。",
   "settingsGeneralYourPanelsSafeMode": "应用两次在启动后不久就关闭，因此已将它们关闭。准备好后再重新打开。",

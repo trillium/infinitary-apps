@@ -154283,6 +154283,380 @@
         ]
       }
     },
+    "inf:run-web-view:state": {
+      "effect": "read",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "saved": {
+            "type": "boolean"
+          },
+          "fromLaunch": {
+            "type": "boolean"
+          },
+          "reach": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          },
+          "savedReach": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          },
+          "beside": {
+            "type": "boolean"
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "phoneLink": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "keyless": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on",
+          "saved",
+          "fromLaunch",
+          "reach",
+          "savedReach",
+          "beside",
+          "addresses",
+          "links",
+          "phoneLink",
+          "problem",
+          "keyless"
+        ]
+      }
+    },
+    "inf:run-web-view:set": {
+      "effect": "change",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "saved": {
+            "type": "boolean"
+          },
+          "fromLaunch": {
+            "type": "boolean"
+          },
+          "reach": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          },
+          "savedReach": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          },
+          "beside": {
+            "type": "boolean"
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "phoneLink": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "keyless": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on",
+          "saved",
+          "fromLaunch",
+          "reach",
+          "savedReach",
+          "beside",
+          "addresses",
+          "links",
+          "phoneLink",
+          "problem",
+          "keyless"
+        ]
+      }
+    },
+    "inf:run-web-view:reach": {
+      "effect": "change",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "saved": {
+            "type": "boolean"
+          },
+          "fromLaunch": {
+            "type": "boolean"
+          },
+          "reach": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          },
+          "savedReach": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          },
+          "beside": {
+            "type": "boolean"
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "phoneLink": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "keyless": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on",
+          "saved",
+          "fromLaunch",
+          "reach",
+          "savedReach",
+          "beside",
+          "addresses",
+          "links",
+          "phoneLink",
+          "problem",
+          "keyless"
+        ]
+      }
+    },
+    "inf:run-web-view:keyless": {
+      "effect": "change",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "saved": {
+            "type": "boolean"
+          },
+          "fromLaunch": {
+            "type": "boolean"
+          },
+          "reach": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          },
+          "savedReach": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          },
+          "beside": {
+            "type": "boolean"
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "phoneLink": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "keyless": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on",
+          "saved",
+          "fromLaunch",
+          "reach",
+          "savedReach",
+          "beside",
+          "addresses",
+          "links",
+          "phoneLink",
+          "problem",
+          "keyless"
+        ]
+      }
+    },
     "inf:voice:status": {
       "effect": "read",
       "reach": "home",

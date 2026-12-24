@@ -441,6 +441,7 @@ object PhoneMessages {
     fun `accountsSetupTokenClient`(): String = PhoneWords.format("accountsSetupTokenClient", listOf())
     fun `accountsSetupTokenMissing`(): String = PhoneWords.format("accountsSetupTokenMissing", listOf())
     fun `accountsSetupTokenRow`(): String = PhoneWords.format("accountsSetupTokenRow", listOf())
+    fun `accountsSetupTokenWindows`(): String = PhoneWords.format("accountsSetupTokenWindows", listOf())
     fun `accountsSignInNoAnswer`(`name`: String): String = PhoneWords.format("accountsSignInNoAnswer", listOf(`name`))
     fun `accountsTokenLogin`(`login`: String): String = PhoneWords.format("accountsTokenLogin", listOf(`login`))
     fun `accountsTokenLoginAccount`(): String = PhoneWords.format("accountsTokenLoginAccount", listOf())

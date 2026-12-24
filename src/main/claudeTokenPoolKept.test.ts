@@ -132,6 +132,7 @@ describe("the setup-token pool on the merged main", () => {
       renewalRecord: undefined,
       available: () => true,
       access: async () => ({}),
+      client: async () => ({ state: "ready", executable: "/x/claude", version: "2.1.355" }),
     });
     const health = await home.health({
       providerId: CLAUDE_PROVIDER_ID,

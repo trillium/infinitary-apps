@@ -685,7 +685,8 @@ What it draws comes from the body as it is drawn (`readBodySketch`, `src/rendere
 The window reads its own rows in the body, such as a task record's head, and asks each frame's page for a sketch over the bridge (`map-read`, answered by `map-sketch`; `src/shared/plugins/frameMapScript.ts` and `frameMapSketch.ts`): each line of words as a rectangle in its color, each box's background and border, each picture, canvas, video or inner frame as one block, an inline drawing's shapes by their fill or stroke, and the page's section names, its `h1` to `h4` headings and each folded section's own line (`summary`), in reading order.
 Both sides read colors back from a pixel, so any color syntax a page or a color theme uses comes out as eight hex digits.
 A page answers only the window's ask, at most 8,000 shapes, 256 colors and 64 names of 60 characters, and from its first read on says `map-moved`, carrying nothing, 200 ms after it changes; a page the window never read posts nothing.
-The window reads again after a `map-moved`, a new page in a frame, a change of the body's size or of what it holds, and a change of color theme, at most once every 400 ms.
+The window reads again after a `map-moved`, a new page in a frame, a change of the body's size or of what it holds, and a change of color theme, at most once every 400 ms, in the window's idle time (400 ms past the gap at most).
+A read on a long card's frame takes several milliseconds, so none runs while the window or the card is hidden; the window showing again, or the card's new size, reads it.
 The canvas draws boxes and pictures first, then borders, then each line of words as a bar through its middle, as VS Code draws a line it shows no letters of; a body taller than 8,192px at the map's scale is drawn shorter as well as narrower.
 When the drawing is taller than the body's view, it slides up as the body scrolls, so the box over the part in view stays on the map and reaches its foot at the body's end.
 

@@ -212,6 +212,8 @@ test("chat reaches a working crewmate's box from Info and Timeline, and change c
       await runFromSearch(app, page, "cards.show-info");
       await expect(selectedTab(page)).toHaveAttribute("data-task-tab", "info");
       await reply(app);
+      // Search opens only after the window has handled the key before it, so the tab is read after.
+      await refusedInSearch(app, page, "focus.card-reply");
       await expect(selectedTab(page)).toHaveAttribute("data-task-tab", "info");
     });
   } finally {
@@ -307,14 +309,16 @@ test("chat leaves a card's own reply as it was, and does nothing where a task's 
         await page.evaluate(() => document.activeElement?.setAttribute("data-chat-key-focus", ""));
         await reply(app);
         if (process.platform === "darwin") await startOver(app, page, "focus.card-reply-clear");
+        // Search opens only after the window has handled the keys before it, and gives focus back
+        // as it closes, so what follows reads the window after the keys.
+        await refusedInSearch(app, page, "focus.card-reply");
+        await refusedInSearch(app, page, "focus.card-reply-clear");
         await expect(recordCard(page)).toHaveAttribute("data-task-record", id);
         if (closed) await expect(selectedTab(page)).toHaveAttribute("data-task-tab", "info");
         expect(
           await page.evaluate(() => document.activeElement?.hasAttribute("data-chat-key-focus")),
         ).toBe(true);
         await expect(input).toHaveValue(MAIN_WORDS);
-        await refusedInSearch(app, page, "focus.card-reply");
-        await refusedInSearch(app, page, "focus.card-reply-clear");
         await startOver(app, page, "focus.main-message-clear");
         await expect(input).toHaveValue("");
       });

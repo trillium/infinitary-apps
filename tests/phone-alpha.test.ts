@@ -162,7 +162,11 @@ function world() {
     /** A desktop build starts signing: its keychain joins the list, and it holds the signing lease until it is killed. */
     desktopSigns: () => {
       write(at("search-list"), `${LOGIN_KEYCHAIN}\n${signingKeychain}\n`);
-      const lease = openSync(at("signing/signing.lease"), constants.O_RDONLY | constants.O_CREAT | O_SHLOCK, 0o600);
+      const lease = openSync(
+        at("signing/signing.lease"),
+        constants.O_RDONLY | constants.O_CREAT | O_SHLOCK,
+        0o600,
+      );
       return { killed: () => closeSync(lease) };
     },
     /** The record of the alpha on the phone. */

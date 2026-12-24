@@ -312210,9 +312210,9 @@ ${FRAME_KEYBOARD_SCRIPT}
   const barsChart = (table, own2) => {
     const options = table.rows.map((row) => {
       const bars = table.headings.map(
-        (heading, i) => `<span data-inf-tradeoff-bar-name>${escapeHtml(heading)}</span><span data-inf-tradeoff-bar="${row.levels[i] ?? "low"}"><i></i><i></i><i></i></span>`
+        (heading, i) => `<div data-inf-tradeoff-bar-name>${escapeHtml(heading)}</div><span data-inf-tradeoff-bar="${row.levels[i] ?? "low"}"><i></i><i></i><i></i></span>`
       );
-      return `<div${pickAttributes(row)}><p>${optionWords(row, own2)}</p><span data-inf-tradeoff-bars>${bars.join("")}</span></div>`;
+      return `<div${pickAttributes(row)}><p>${optionWords(row, own2)}</p><div data-inf-tradeoff-bars>${bars.join("")}</div></div>`;
     });
     return `<div data-inf-tradeoff-chart="bars" aria-hidden="true"><div data-inf-tradeoff-rows>${options.join("")}</div></div>`;
   };

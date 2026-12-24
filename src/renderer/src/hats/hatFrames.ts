@@ -169,8 +169,8 @@ export async function placeFramedHats(framed: FramedHat[]): Promise<PlacedHat[]>
         if (x < shown.left || x > shown.right || y < shown.top - line.fontPx || y > shown.bottom)
           return;
         const placed = placedHat(hat, line, x, y, line.fontPx);
-        // The frame's box as the points were placed against it: the window's scrolls move the frame, and its hats with it.
-        pin(placed, frame, { box: rect });
+        // Pinned in the task that read `rect`, so the frame's box is the one the points were placed against.
+        pin(placed, frame);
         out.push(placed);
       });
       return out;

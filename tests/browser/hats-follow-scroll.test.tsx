@@ -18,10 +18,11 @@ import { APP_WINDOW } from "./window";
  * Intent: the captain's ask in FORK-1564, "When I scroll a page the hats
  * remain on the screen in their original positions. What should happen is
  * that the hats should be applied to the text itself". Each hat moves with
- * its word as a column, a card's frame inside it or a text box scrolls, before
- * any scan reads the window again: the rounds are held, as a running Talon
- * command or hat mode holds them, so only the follow can move a hat. A hat
- * whose word left the column hides, a header that sticks keeps its hat, and
+ * its word as a column, a card's frame inside it, a text box or a fold that
+ * scrolls its own text scrolls, before any scan reads the window again: the
+ * rounds are held, as a running Talon command or hat mode holds them, so only
+ * the follow can move a hat. A hat whose word left the column, or whose row a
+ * long list stopped drawing, hides, a header that sticks keeps its hat, and
  * the next scan draws each kept hat where the follow already had it.
  */
 
@@ -63,14 +64,16 @@ const hatOf = (word: string) =>
 const shows = (hat: HTMLElement) => getComputedStyle(hat).visibility !== "hidden";
 const column = () => document.getElementById("column") as HTMLElement;
 const box = () => document.getElementById("box") as HTMLTextAreaElement;
+/** A fold that scrolls its own text, as a tool result's fold in the Crewmate tab does (`.fm-crew-out`). */
+const fold = () => document.getElementById("fold") as HTMLElement;
 
-/** The box of a word of the column, read from its own text node. */
+/** The box of a word of the column or the fold, read from its own text node. */
 function wordBox(word: string): DOMRect {
-  for (const element of column().querySelectorAll("p, h3")) {
+  for (const element of document.querySelectorAll("#column p, #column h3, #fold")) {
     const node = element.firstChild as Text;
-    const at = node.data.split(" ").indexOf(word);
-    if (at < 0) continue;
-    const start = node.data.split(" ").slice(0, at).join(" ").length + (at > 0 ? 1 : 0);
+    const match = new RegExp(`(^|\\s)${word}(?=\\s|$)`).exec(node.data);
+    if (!match) continue;
+    const start = match.index + (match[1] ?? "").length;
     const range = document.createRange();
     range.setStart(node, start);
     range.setEnd(node, start + word.length);
@@ -118,7 +121,8 @@ beforeEach(async () => {
       <h3 style="position:sticky;top:0;margin:0;padding:4px 8px;background:#eee;font:16px monospace">header</h3>
       ${paragraphs.join("")}
     </div>
-    <textarea id="box" style="position:fixed;left:420px;top:60px;width:240px;height:100px;font:16px monospace;line-height:20px;padding:4px;border:1px solid #888;resize:none">${Array.from({ length: 14 }, (_, n) => `reed${n} moss${n}`).join("\n")}</textarea>`;
+    <textarea id="box" style="position:fixed;left:420px;top:60px;width:240px;height:100px;font:16px monospace;line-height:20px;padding:4px;border:1px solid #888;resize:none">${Array.from({ length: 14 }, (_, n) => `reed${n} moss${n}`).join("\n")}</textarea>
+    <div id="fold" style="position:fixed;left:420px;top:220px;width:240px;height:100px;overflow:auto;white-space:pre-wrap;font:16px monospace;line-height:20px;padding:4px;background:#fff">${Array.from({ length: 14 }, (_, n) => `fern${n} sage${n}`).join("\n")}</div>`;
   resetHats();
   applyHats(DEFAULT_HATS);
   trackFrame(
@@ -137,13 +141,13 @@ afterEach(async () => {
   document.body.innerHTML = "";
 });
 
-test("hats move with their words as a column, a card in it and a text box scroll, before any scan", async () => {
+test("hats move with their words as a column, a card in it, a text box and a fold scroll, before any scan", async () => {
   await settle();
   const landed = rescanHats(true);
   await settle();
   await landed;
   // Words that show at the start and still show below the header after the scroll.
-  const kept = ["kiwi3", "plum3", "kiwi5", "plum6"];
+  const kept = ["kiwi3", "plum3", "kiwi5", "plum6", "fern2", "sage3"];
   const against = Object.fromEntries(kept.map((word) => [word, hatAgainstWord(word)]));
   const gone = ["kiwi0", "plum0"].filter((word) => hatOf(word));
   expect(gone.length).toBeGreaterThan(0);
@@ -152,11 +156,13 @@ test("hats move with their words as a column, a card in it and a text box scroll
   const boxHats = ["reed0", "reed2", "reed3"].map((word) => hatOf(word)?.getBoundingClientRect());
   expect(card).toBeTruthy();
   expect(boxHats.every(Boolean)).toBe(true);
+  expect(hatOf("fern0")).toBeTruthy();
   const lines = 2;
   const boxScroll = lines * 20;
 
   column().scrollTop = SCROLL;
   box().scrollTop = boxScroll;
+  fold().scrollTop = boxScroll;
   await drawn();
 
   for (const word of kept) {
@@ -164,8 +170,9 @@ test("hats move with their words as a column, a card in it and a text box scroll
     expect(Math.abs(now.x - (against[word]?.x ?? Number.NaN)), word).toBeLessThan(0.5);
     expect(Math.abs(now.y - (against[word]?.y ?? Number.NaN)), word).toBeLessThan(0.5);
   }
-  // The column's first paragraph scrolled above the column's top, out of sight.
-  for (const word of gone) expect(shows(hatOf(word) as HTMLElement), word).toBe(false);
+  // The column's first paragraph scrolled above the column's top, out of sight, as the fold's first line did above the fold's.
+  for (const word of [...gone, "fern0"])
+    expect(shows(hatOf(word) as HTMLElement), word).toBe(false);
   // The header sticks at the column's top, and its hat stays over it.
   expect(hatOf("header")?.getBoundingClientRect().top).toBeCloseTo(
     header.hat?.top ?? Number.NaN,
@@ -194,19 +201,29 @@ test("hats move with their words as a column, a card in it and a text box scroll
     expect(hatOf(word)?.getBoundingClientRect().top, word).toBeCloseTo(followed[word] ?? 0, 0);
 });
 
-test("hat mode's held hats follow a scroll, and their keys still take the same word", async () => {
+test("hat mode's held hats follow a scroll, a dropped row's hat hides, and the keys still take the same word", async () => {
   await settle();
   await act(async () => startTaking());
   await settle();
   const word = "kiwi6";
   const against = hatAgainstWord(word);
   const style = hatOf(word)?.dataset.hat ?? "";
+  // A long list stops drawing a row far outside its box and keeps its height in a spacer (docs/renderer.md, "Long lists").
+  const dropped = [...column().querySelectorAll("p")].find((row) =>
+    row.textContent?.startsWith("kiwi8 "),
+  ) as HTMLElement;
+  expect(hatOf("kiwi8")).toBeTruthy();
+  const spacer = document.createElement("div");
+  spacer.style.height = `${dropped.offsetHeight}px`;
+  spacer.style.margin = "8px";
+  dropped.replaceWith(spacer);
   column().scrollTop = SCROLL;
   await drawn();
   const now = hatAgainstWord(word);
   expect(Math.abs(now.x - against.x)).toBeLessThan(0.5);
   expect(Math.abs(now.y - against.y)).toBeLessThan(0.5);
   expect(hatOf(word)?.dataset.hat).toBe(style);
+  expect(shows(hatOf("kiwi8") as HTMLElement)).toBe(false);
 
   const split = style.lastIndexOf("-");
   const parsed = parseHatStyle(style.slice(0, split));

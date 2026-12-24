@@ -5,9 +5,10 @@ import type { PlacedHat } from "./hatAllocator";
  * The overlay draws every hat at a window point measured when its word was
  * scanned, and a scan comes only a moment after a scroll, so on its own a hat
  * would stay at that point while the words scroll under it. Each hat is pinned
- * to what its word moves with - the element its text is in, a text box with
- * its own scroll, or a card's frame - and on each scroll the overlay moves it
- * by how far that moved since the measure, before the next scan.
+ * to what its word moves with - the element its text is in, a text box or a
+ * card's frame - together with that element's own scroll, and on each scroll
+ * the overlay moves it by how far that moved since the measure, before the
+ * next scan.
  */
 
 type Pin = {
@@ -16,8 +17,9 @@ type Pin = {
   /** The element's box when the hat was measured. */
   left: number;
   top: number;
-  /** A text box's own scroll when the hat was measured; its words scroll inside a box that stays put. */
-  scroll: { left: number; top: number } | null;
+  /** The element's own scroll when the hat was measured: a box that scrolls its own text, such as a text box, moves its words inside a box that stays put. */
+  scrollLeft: number;
+  scrollTop: number;
   /** The elements that cut what shows of the word, the element itself included when it clips. */
   clips: Element[];
 };
@@ -58,26 +60,23 @@ function clipsOf(element: Element, memo: Map<Element, Element[]>): Element[] {
  * in neither. Keep one pinner per round, so the clipping boxes above each
  * element are read once.
  */
-export function hatPinner(): (
-  hat: PlacedHat,
-  element: Element,
-  options?: { field?: HTMLTextAreaElement | HTMLInputElement; box?: DOMRect },
-) => void {
+export function hatPinner(): (hat: PlacedHat, element: Element) => void {
   const memo = new Map<Element, Element[]>();
-  return (hat, element, options = {}) => {
-    const target =
-      options.field ?? (element instanceof HTMLIFrameElement ? element : boxed(element));
-    const box = options.box ?? target.getBoundingClientRect();
-    // A text box and a frame always cut their own words to their box.
-    const own = options.field !== undefined || target instanceof HTMLIFrameElement;
+  return (hat, element) => {
+    const target = boxed(element);
+    const box = target.getBoundingClientRect();
+    // A text box and a frame cut their own words to their box whatever their overflow style says.
+    const own =
+      target instanceof HTMLTextAreaElement ||
+      target instanceof HTMLInputElement ||
+      target instanceof HTMLIFrameElement;
     const above = clipsOf(target, memo);
     pins.set(hat, {
       element: target,
       left: box.left,
       top: box.top,
-      scroll: options.field
-        ? { left: options.field.scrollLeft, top: options.field.scrollTop }
-        : null,
+      scrollLeft: target.scrollLeft,
+      scrollTop: target.scrollTop,
       clips: own && above[0] !== target ? [target, ...above] : above,
     });
   };
@@ -86,8 +85,9 @@ export function hatPinner(): (
 /**
  * How far each hat's word moved since its measure, read now. Boxes are read
  * once per element in a call, so read every drawn hat in one call. A hat with
- * no pin, or whose element left the page, has no shift: it stays where it was
- * drawn until the next scan.
+ * no pin has no shift: it stays where it was drawn until the next scan. A hat
+ * whose element left the page hides, since its word is gone: a long list
+ * stops drawing rows far outside its box (docs/renderer.md, "Long lists").
  */
 export function hatShifts(hats: readonly PlacedHat[]): (HatShift | null)[] {
   const boxes = new Map<Element, DOMRect>();
@@ -101,14 +101,11 @@ export function hatShifts(hats: readonly PlacedHat[]): (HatShift | null)[] {
   };
   return hats.map((hat) => {
     const pin = pins.get(hat);
-    if (!pin?.element.isConnected) return null;
+    if (!pin) return null;
+    if (!pin.element.isConnected) return { x: 0, y: 0, shown: false };
     const box = boxOf(pin.element);
-    let x = box.left - pin.left;
-    let y = box.top - pin.top;
-    if (pin.scroll && pin.element instanceof HTMLElement) {
-      x -= pin.element.scrollLeft - pin.scroll.left;
-      y -= pin.element.scrollTop - pin.scroll.top;
-    }
+    const x = box.left - pin.left - (pin.element.scrollLeft - pin.scrollLeft);
+    const y = box.top - pin.top - (pin.element.scrollTop - pin.scrollTop);
     if (x === 0 && y === 0) return { x, y, shown: true };
     // A hat shows where its character's middle does, as the scan judges a character in view.
     const left = hat.x + x;

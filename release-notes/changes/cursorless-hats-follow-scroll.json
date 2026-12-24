@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "settings",
       "title": "Cursorless hats stay on their words while you scroll",
-      "body": "When you scrolled a card, a pane or a message box, the hats stayed where the words had been and jumped to them a moment after the scroll, and in hat mode they did not move at all. Each hat now moves with its word as the page scrolls, a hat whose word scrolls out of sight hides, and the words that scroll into view get their hats a moment later, as before.",
+      "body": "When you scrolled a card, a pane or a message box, the hats stayed where the words had been and jumped to them a moment after the scroll, and in hat mode they did not move at all. Each hat now moves with its word as you scroll them, a hat whose word scrolls out of sight hides, and the words that scroll into view get their hats a moment later, as before. A panel that scrolls its own page still moves its hats a moment after the scroll.",
       "noPicture": "The hats look as they did; what changed is how they move during a scroll, which a still picture cannot show.",
       "provenance": { "origin": "change" }
     }

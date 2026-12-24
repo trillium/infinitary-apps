@@ -161,9 +161,8 @@ export function HatsOverlay() {
         const found = placeAllHats(inReadingOrder([...scan.lines, ...framed]), view.settings, at, interim);
         const pin = hatPinner();
         for (const hat of found.placed) {
-          const { field } = hat.line;
-          const element = field ?? elementAt(hat.line, hat.from);
-          if (element) pin(hat, element, field ? { field } : {});
+          const element = hat.line.field ?? elementAt(hat.line, hat.from);
+          if (element) pin(hat, element);
         }
         return found;
       } finally {
@@ -262,9 +261,10 @@ export function HatsOverlay() {
       },
     );
     if (isTaking) {
-      // Hat mode freezes the hats, so a key never meets a hat that moved. It
-      // freezes the page as it is now, not as the last scan, up to a rescan
-      // delay ago, saw it; the keys wait until that read has landed.
+      // Hat mode freezes the hats, so a key never meets a hat that changed
+      // its word or letter. It freezes the page as it is now, not as the last
+      // scan, up to a rescan delay ago, saw it; the keys wait until that read
+      // has landed.
       frozen.current = false;
       const release = () => {
         if (stopped) return;

@@ -155,12 +155,13 @@ A card's or panel's box wears the same hat through the bridge ("Cards and panels
 ## Following a scroll
 
 The overlay is one layer over the whole window, so a hat is drawn at the window point where its letter was measured, and a scan comes only a moment after a scroll.
-Between scans each hat moves with its word instead (`src/renderer/src/hats/hatsFollow.ts`): when a round measures a hat it notes what the word moves with, the element its text is in, a text box together with that box's own scroll, or a card's or panel's frame, and where that was.
+Between scans each hat moves with its word instead (`src/renderer/src/hats/hatsFollow.ts`): when a round measures a hat it notes what the word moves with, the element its text is in, a text box, or a card's or panel's frame, and where that was, together with that element's own scroll, so the words of a text box or of a fold that scrolls its own text move with it too.
 On every scroll anywhere in the window, in the scroll's own frame, the overlay moves each drawn hat by how far that moved since the measure, and hides a hat whose letter's middle left the window or a box that cuts its word, such as the pane it scrolled out of or the text box it scrolled past.
+A hat whose word's element left the page hides until the next scan, since its word is gone: a long list stops drawing rows far outside its box (`docs/renderer.md`, "Long lists").
 A header that sticks while the words under it scroll keeps its hats where they are, since its text did not move.
 The hats keep their letters through the move, so hat mode's frozen hats and the hats of a running Talon command move too, and a key still names the word it named.
 The scan that follows gives hats to the words that came into view and draws every kept hat where the move already had it.
-A scroll inside a panel's own page happens in another document, which the window cannot read, so those hats follow the page's `hats-moved` message ("Cards and panels"); a card's page grows to its words, so scrolling a card scrolls the window and its hats move at once.
+A scroll inside a panel's own page happens in another document, which the window cannot read, so those hats stay where they were until the page's `hats-moved` message starts the next round ("Cards and panels"); a card's page grows to its words, so scrolling a card scrolls the window and its hats move at once.
 A word scrolled under a header that sticks inside the same pane keeps its hat over the header until the next scan, which tests what covers each word.
 
 ## Where hats are left out
@@ -231,7 +232,7 @@ or in a card's block of code while the card's cursor is in it.
 A hat is a style over one character of a word: grey with no colour, or a colour and a shape when they are on, costing one point each.
 The engine ranks words by their distance from the cursor and gives each the cheapest style that is free over one of its characters, by penalty first; among equal penalties it avoids a word's first letter.
 A character no key names is left without a hat.
-The allocation is frozen while hat mode is on, so a hat does not move under the keys: hat mode first reads the page as it is now, holds the keys it records until that read lands, then runs them in order against the frozen hats.
+The allocation is frozen while hat mode is on, so a hat keeps its word and letter under the keys: hat mode first reads the page as it is now, holds the keys it records until that read lands, then runs them in order against the frozen hats.
 Until then a card's or panel's hats are still those of its last read ("Cards and panels"),
 and the window's hats are placed again once the pages answer,
 so the frozen hats can give a hat drawn before that to another word.

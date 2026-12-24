@@ -539,7 +539,7 @@ function emptyBoxLine(
     element: field,
     clip: rect,
   };
-  const measured = measureLine(range, [piece], 0);
+  const measured = measureLine(range, [piece]);
   const word = firstWord(label.text);
   if (
     !measured ||
@@ -572,7 +572,6 @@ function emptyBoxLine(
       shown: { from: 0, to: word.length },
       top: measured.first.top,
       left: measured.first.left,
-      yShift: 0,
       empty: {
         kind: label.kind,
         secret,

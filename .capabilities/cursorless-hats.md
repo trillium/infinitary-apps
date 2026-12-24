@@ -1,7 +1,7 @@
 # Cursorless hats over the window's words
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `9887c66f5` `885b8c99d` `81818cfbd` `7f5eb43bf` `09ce670eb` `5eb8b550c` `dd4b59059` `fe3790650` `2d300261c` none yet (named once it lands on the fork's main)
+- Commits: `9887c66f5` `885b8c99d` `81818cfbd` `7f5eb43bf` `09ce670eb` `5eb8b550c` `dd4b59059` `fe3790650` `2d300261c` `8bdf0c796`
 - Upstream change: none
 - Present in the tree: `src/shared/hats.ts` `src/renderer/src/hats/` `docs/hats.md` `tests/e2e/cursorless-hats.spec.ts` `tests/e2e/hats-view.spec.ts` `src/shared/plugins/frameHatsScript.ts` `tests/e2e/cursorless-frame-hats.spec.ts`
 

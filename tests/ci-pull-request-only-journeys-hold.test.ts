@@ -10,11 +10,10 @@ import { githubScript, loadYamlFile, workflowString, workflowValue } from "./hel
 // pending status journeys-list posted; everywhere else it keeps upstream's
 // condition (.capabilities/ci-pull-request-only.md).
 
-type Step = { env?: Record<string, string>; with?: { script?: string } };
+type Step = { name?: string; env?: Record<string, string>; with?: { script?: string } };
 type Job = { if?: string; needs?: string[]; steps?: Step[] };
-const hold = (loadYamlFile(".github/workflows/ci.yml").jobs as Record<string, Job>)[
-  "hold-for-journeys"
-];
+const ci = loadYamlFile(".github/workflows/ci.yml").jobs as Record<string, Job>;
+const hold = ci["hold-for-journeys"];
 const step = hold?.steps?.[0];
 
 // The version, push run and pending status of the push that held pull request
@@ -214,5 +213,23 @@ describe("hold-for-journeys on a push with CI_PULL_REQUEST_ONLY on (ci.yml)", ()
           "Request journeys.yml for the 3 journeys affected-journeys.ts --request lists at this version",
       },
     ]);
+  });
+});
+
+// The switch scripts/journey-status.ts reads before it posts the pending
+// status; tests/journey-status-git.test.ts runs the script with it on and off.
+describe("journeys-list's switch for the pending status (ci.yml)", () => {
+  const listStep = ci["journeys-list"]?.steps?.find((found) => found.name === STATUS);
+  const pending = (event_name: string, vars: Record<string, string>) =>
+    workflowString(listStep?.env?.HOLD_PENDING ?? "", { github: { event_name }, vars });
+
+  it("turns it on for a push with CI_PULL_REQUEST_ONLY true", () => {
+    expect(pending("push", { CI_PULL_REQUEST_ONLY: "true" })).toBe("true");
+  });
+
+  it("leaves it off when the variable is unset or another value, and on a request by hand", () => {
+    expect(pending("push", {})).toBe("false");
+    expect(pending("push", { CI_PULL_REQUEST_ONLY: "false" })).toBe("false");
+    expect(pending("workflow_dispatch", { CI_PULL_REQUEST_ONLY: "true" })).toBe("false");
   });
 });

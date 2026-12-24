@@ -31,20 +31,16 @@ export function createDailyLock({ settings, now, changed, zone = localTimeZoneNa
       nextChangeAt: nextDayStart(at, zone()),
     };
   };
-  /** The day a surface last read; null until one did, when none shows a day to move on from. */
-  let seenDay: string | null = null;
-  const get = (): DailyLockState => {
-    const current = state();
-    seenDay = current.day;
-    return current;
-  };
+  // Only what was pushed moves this: a screen reading first at 4:00 AM must not keep the others from hearing.
+  let pushedDay = lockDay(now(), zone());
   const push = (): DailyLockState => {
-    const next = get();
+    const next = state();
+    pushedDay = next.day;
     changed(next);
     return next;
   };
   return {
-    get,
+    get: state,
     /** A second press on the same day writes and pushes nothing. */
     confirm(): DailyLockState {
       const current = state();
@@ -58,7 +54,7 @@ export function createDailyLock({ settings, now, changed, zone = localTimeZoneNa
     },
     /** A new day changes no saved row, so the home looks for one itself, after sleep too. */
     tick(): void {
-      if (seenDay !== null && lockDay(now(), zone()) !== seenDay) push();
+      if (lockDay(now(), zone()) !== pushedDay) push();
     },
   };
 }

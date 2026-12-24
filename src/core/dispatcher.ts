@@ -244,7 +244,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   services.workDevices?.onWorkDevice?.(() => deviceTailscale.devicesChanged());
   const dailyLock = createDailyLock({
     settings: services.settings,
-    now: () => services.ticker.now(),
+    now: () => services.ticker?.now() ?? Date.now(),
     changed: (state) => emit("inf:daily-lock:changed", state),
   });
   services.ticker?.register("daily-lock", TICK_PERIOD_MS, () => dailyLock.tick());

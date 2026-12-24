@@ -1,5 +1,7 @@
 import { isCardOverlayPage } from "../overlay/overlayPage";
+import { isWebViewPage } from "../webView/webViewPage";
 import { confirmDailyLock, dailyLocked } from "./dailyLockState";
+import { useShellStore } from "./store";
 
 /** Quit, hide, minimize and close stay the system's while the cover shows. */
 const SYSTEM_KEYS = new Set(["q", "h", "m", "w"]);
@@ -22,10 +24,16 @@ export function followDailyLockFailures(next: (error: unknown) => void): () => v
 export function followDailyLockKeys(): () => void {
   const take = (event: KeyboardEvent) => {
     if (!dailyLocked()) return;
+    // The notice of a command that stopped is drawn over the cover and keeps its keys (docs/run.md).
+    const thisMac = useShellStore.getState().thisMac;
+    if (thisMac?.role === "home" && thisMac.command) return;
     // The card overlay floats over another app, so Escape still sends it away.
     if (event.key === "Escape" && isCardOverlayPage()) return;
     event.stopImmediatePropagation();
-    if ((event.metaKey || event.ctrlKey) && SYSTEM_KEYS.has(event.key.toLowerCase())) return;
+    const chord = event.metaKey || event.ctrlKey;
+    if (chord && SYSTEM_KEYS.has(event.key.toLowerCase())) return;
+    // A browser's own shortcuts, such as reload and the address bar, stay the browser's.
+    if (chord && isWebViewPage()) return;
     // Also keeps the focused button from clicking a second time for the same key.
     event.preventDefault();
     if (

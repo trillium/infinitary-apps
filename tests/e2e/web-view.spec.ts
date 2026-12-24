@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { type AddressInfo, connect, createServer, type Server, type Socket } from "node:net";
 import { join } from "node:path";
 import { chromium, expect, type Page, test } from "@playwright/test";
@@ -16,6 +16,7 @@ import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { settingRow } from "./settings";
 import { pager, showCard, shownCard, stagePrepared } from "./stack";
+import { linkOf } from "./webViewLink";
 
 /**
  * The web view (docs/web-view.md): the Mac that runs Infinitary serves the
@@ -69,22 +70,6 @@ async function startRelay(port: number): Promise<Relay> {
   };
 }
 
-/** Asks the run for its link as the command the log names does: once, with the key it wrote. */
-async function askLink(app: LaunchedApp, port: number): Promise<Response> {
-  const keyFile = join(app.userDataDir, "web-view", "key");
-  for (let attempt = 0; attempt < 200; attempt++) {
-    if (existsSync(keyFile)) {
-      const [name, value] = readFileSync(keyFile, "utf8").trim().split(": ");
-      return fetch(`http://127.0.0.1:${port}/web-view/link`, {
-        method: "POST",
-        headers: { [name as string]: value as string },
-      });
-    }
-    await new Promise((resolve) => setTimeout(resolve, 100));
-  }
-  throw new Error("The web view wrote no key for its link.");
-}
-
 /** What a page that works never does: throw, fetch a missing or refused file, or break the content policy. */
 function collectFailures(page: Page): string[] {
   const failures: string[] = [];
@@ -97,15 +82,6 @@ function collectFailures(page: Page): string[] {
       failures.push(message.text());
   });
   return failures;
-}
-
-async function linkOf(app: LaunchedApp, port: number): Promise<string> {
-  const answer = await askLink(app, port);
-  expect(answer.status).toBe(200);
-  const link = (await answer.text()).trim().split("\n")[0] ?? "";
-  // Shown once: a second ask is refused.
-  expect((await askLink(app, port)).status).toBe(410);
-  return link;
 }
 
 test.setTimeout(180_000);

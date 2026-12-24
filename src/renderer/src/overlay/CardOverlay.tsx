@@ -148,11 +148,13 @@ export function CardOverlay() {
     };
     const check = () => {
       // With no card, the box alone is ready once drawn.
-      const entry = useShellStore.getState().cardsSnapshotLoaded
+      // Under the daily lock neither a card nor the box is drawn: the cover is what is ready.
+      const cover = document.querySelector<HTMLElement>("[data-daily-lock]");
+      const entry = cover ?? (useShellStore.getState().cardsSnapshotLoaded
         ? stackOf(useShellStore.getState()).length === 0
           ? document.querySelector<HTMLElement>("[data-overlay-message]")
           : document.querySelector<HTMLElement>('[data-stage-entry="shown"]')
-        : null;
+        : null);
       if (entry && !entry.inert) requestAnimationFrame(() => requestAnimationFrame(tell));
     };
     const observer = new MutationObserver(check);

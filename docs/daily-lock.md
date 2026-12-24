@@ -11,13 +11,13 @@ The first mate's computer keeps the last confirmed day in the `daily-lock-confir
 `src/core/dailyLock/` is the one writer of both.
 
 A new day starts at 4:00 AM in the time zone of the first mate's computer (`lockDay` in `src/shared/dailyLock.ts`), so a session past midnight stays open.
-The home looks for the new day once a minute, after sleep too, and each surface also reads again at the time the last reading named.
+The home looks for the new day once a minute, so a computer asleep at the start hour locks as it wakes, and each surface also reads again at the time the last reading named.
 
 ## What locks
 
 | Surface | Under the lock |
 | --- | --- |
-| Every window, on every computer, and the web view | The crew animation, the words, one focused button and the count of running tasks. |
+| Every window, on every computer, and the web view | The crew animation, the words, one focused button and the count of running tasks. The docked panels stay loaded out of sight and out of reach, so what crewmates do with them goes on. |
 | The card overlay | The same words and button in a panel; Escape still sends it away. |
 | iPhone and iPad | A full-screen cover over everything the app shows, sheets included (`docs/ios.md`, "The daily lock"). |
 
@@ -30,7 +30,7 @@ A window or phone that never read the lock shows no cover, and one that lost the
 ## Confirming
 
 - **I did it**, or Return or Space.
-  Every other key of the window does nothing while the cover shows, and no window command runs; Quit, Hide, Minimize and Close stay the system's.
+  Every other key of the window does nothing while the cover shows, and no window command runs; Quit, Hide, Minimize and Close stay the system's, a browser's shortcuts stay the browser's, and the notice of a command that stopped keeps its keys.
 - The captain's Talon word, `visualized` (`talon/infinitary_lock.talon`), which sends `infinitary.confirmDailyLock` through the command server (`docs/talon-door.md`).
   It works with Cursorless off, and is refused in words when no lock shows.
 - The captain's own words to the first mate, which runs `daily-lock-confirm` only on a citation, never on its own.
@@ -44,5 +44,6 @@ The first leaves one Activity line naming the day.
 
 ## Tests
 
-`src/core/dailyLock/dailyLock.test.ts` holds the day, `src/core/core.dailyLock.test.ts` who may confirm, and `tests/e2e/daily-lock.spec.ts` the cover, its keys and the Talon word.
+`src/core/dailyLock/dailyLock.test.ts` holds the day, `src/core/core.dailyLock.test.ts` who may confirm, and `tests/e2e/daily-lock.spec.ts` the cover, its keys, the switch, the web view and the Talon word.
+`tests/browser/daily-lock-keeps-pages.test.tsx` holds the panels under the lock, `tests/browser/daily-lock-overlay.test.tsx` the card overlay, and `ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/PhoneDailyLockTests.swift` the phone.
 Every other journey saves the switch off as it launches (`tests/e2e/hatsOff.ts`).

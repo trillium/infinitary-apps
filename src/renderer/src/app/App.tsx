@@ -84,7 +84,8 @@ export function App() {
   const init = useShellStore((s) => s.init);
   // Under the notice of a command that stopped, nothing in the window is reached.
   const stopped = useShellStore((s) => s.thisMac?.role === "home" && Boolean(s.thisMac.command));
-  // While the daily lock shows, the window draws the crew and the cover alone (docs/daily-lock.md).
+  // While the daily lock shows, the window draws the crew and the cover, and keeps the
+  // rails and panel drafts running out of sight for the crew (docs/daily-lock.md).
   const locked = useDailyLock()?.locked === true;
   const backButtonRef = useRef<HTMLButtonElement>(null);
   // The captain's layout (hidden panels, moved panels) is applied here,
@@ -255,32 +256,14 @@ export function App() {
   useEffect(() => {
     if (controlOff) closePanelFile();
   }, [controlOff]);
-  // Settings folds the rails away rather than ending them, so every panel's
-  // page runs on behind it and comes back as it was (outside request #2080).
-  // Before paint, so Settings never draws a frame with the rails beside it.
-  const away = view === "settings";
+  // Settings and the daily lock fold the rails away rather than ending them, so
+  // every panel's page runs on behind them and comes back as it was (outside
+  // request #2080). Before paint, so neither draws a frame with the rails beside it.
+  const away = view === "settings" || locked;
   useLayoutEffect(() => {
     foldRails("settings", away);
     return () => foldRails("settings", false);
   }, [away]);
-
-  if (locked)
-    return (
-      <div
-        inert={stopped}
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: "transparent",
-          overflow: "hidden",
-          fontFamily: "var(--font-ui)",
-        }}
-      >
-        <CommandStoppedNotice />
-        <HomeMate covered />
-        <DailyLockCover />
-      </div>
-    );
 
   // The home shell (D5): two dock rails frame a STAGE that holds the fixed
   // geometry. An empty rail is zero-width (design/styles.css), so with both
@@ -307,11 +290,11 @@ export function App() {
       {/* Over the whole window: the command this window stood beside stopped (docs/run.md). */}
       <CommandStoppedNotice />
       {/* Another device waits for a yes at this computer (docs/managed-policy.md). */}
-      <LocalYesSheet />
+      {!locked && <LocalYesSheet />}
       {/* A card's Share panel, over the whole window (docs/card-links.md). */}
-      <SharePanelHost />
-      <LinkInputPanelHost />
-      {home && <HomeMate />}
+      {!locked && <SharePanelHost />}
+      {!locked && <LinkInputPanelHost />}
+      {(home || locked) && <HomeMate covered={locked} />}
       <div
         data-rail-row=""
         style={{
@@ -337,43 +320,46 @@ export function App() {
             pointerEvents: home ? "none" : "auto",
           }}
         >
-          {board && <HomeScreen />}
-          {view === "settings" && <SettingsScreen />}
+          {board && !locked && <HomeScreen />}
+          {view === "settings" && !locked && <SettingsScreen />}
         </div>
         {!controlOff && <Rail side="right" panels={rails.right} theme={theme} away={away} />}
       </div>
       {/* The panels crewmates are building, out of sight (docs/personal-panels.md, "Built apart"). */}
       {!controlOff && <PanelDrafts />}
-      {board && <HomePrompt />}
-      {board && <PanelRemoveBar />}
+      {board && !locked && <HomePrompt />}
+      {board && !locked && <PanelRemoveBar />}
       {/* Above the rails, the cards and the input: a Tasks row's summary, or a
           task key's - in Settings too, where its keys rest the same way. */}
       {/* Crewmate summaries use this level only when the rails leave no clear place. */}
       <div data-summary-overlay-root="" />
-      <PeekSummary />
+      {!locked && <PeekSummary />}
       {/* Why changes are off on the Mac this one controls (docs/view.md). */}
-      {home && <ViewPill />}
-      {home && controlOff && <ControlOffTakeOver />}
-      <TopBar
-        view={view}
-        onSettings={() => setView("settings")}
-        onBack={settingsBack}
-        backButtonRef={backButtonRef}
-      />
+      {home && !locked && <ViewPill />}
+      {home && !locked && controlOff && <ControlOffTakeOver />}
+      {!locked && (
+        <TopBar
+          view={view}
+          onSettings={() => setView("settings")}
+          onBack={settingsBack}
+          backButtonRef={backButtonRef}
+        />
+      )}
       {/* The key a mouse click's command has, home or Settings, under the next keys. */}
-      <KeyReminder />
+      {!locked && <KeyReminder />}
       {/* Cursorless hats over the words the window shows, only while Settings turns them on. */}
-      {hatsOn && (
+      {hatsOn && !locked && (
         <Suspense fallback={null}>
           <HatsOverlay />
         </Suspense>
       )}
       {/* The keys that may finish a two-key shortcut, home or Settings, under search. */}
-      <NextKeysHint />
+      {!locked && <NextKeysHint />}
       {/* A file a panel's server kept, over the window on the captain's press in that panel. */}
-      {!controlOff && <PanelFileViewer />}
+      {!controlOff && !locked && <PanelFileViewer />}
       {/* Over everything, home or Settings: the window's commands by name. */}
-      <CommandSearch />
+      {!locked && <CommandSearch />}
+      {locked && <DailyLockCover />}
     </div>
   );
 }

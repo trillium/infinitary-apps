@@ -1,13 +1,15 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, test } from "@playwright/test";
+import { chromium, expect, test } from "@playwright/test";
 import * as m from "@shared/i18n/messages.generated";
 import { communicationDir } from "../../src/main/commandServer/commandServerIo";
 import { DAILY_LOCK_ANSWERS } from "../../src/shared/dailyLock";
 import { dailyLockLines } from "../../src/shared/dailyLockActions";
+import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { newestFeedLine } from "./rails";
+import { linkOf } from "./webViewLink";
 import { pressWindowKey } from "./windowKeys";
 
 /**
@@ -25,6 +27,12 @@ test("the daily lock covers the window at launch and Return alone opens it", asy
     await expect(cover).toContainText(m.dailyLockTitle());
     await expect(topbar).toHaveCount(0);
     await page.screenshot({ path: test.info().outputPath("locked.png") });
+
+    // The switch turned off takes the cover down, and turned on brings it back: today is still unconfirmed.
+    await page.evaluate(() => window.infinitary.dailyLock.set(false));
+    await expect(cover).toHaveCount(0);
+    await page.evaluate(() => window.infinitary.dailyLock.set(true));
+    await expect(cover.getByRole("button", { name: m.dailyLockConfirm() })).toBeFocused();
 
     // Command search and Settings, by their keys, stay shut under the cover.
     await pressWindowKey(app, "K", ["meta"]);
@@ -46,40 +54,70 @@ test("the daily lock covers the window at launch and Return alone opens it", asy
   }
 });
 
-test("Talon's word opens the lock with Cursorless off, and is refused in words when none shows", async () => {
-  // The command server's folder lives in the temp folder the app is started with.
-  const temp = scratchDir("infinitary-daily-lock-tmp-");
-  const folder = communicationDir({ TMPDIR: temp });
-  const { app, page, close } = await launchApp({
+for (const hats of [false, true])
+  test(`Talon's word opens the lock with Cursorless ${hats ? "on" : "off"}, and is refused in words when none shows`, async () => {
+    // The command server's folder lives in the temp folder the app is started with.
+    const temp = scratchDir("infinitary-daily-lock-tmp-");
+    const folder = communicationDir({ TMPDIR: temp });
+    const { app, page, close } = await launchApp({
+      withMockProvider: true,
+      dailyLock: true,
+      hats,
+      env: { TMPDIR: temp },
+    });
+    let sent = 0;
+    async function say(): Promise<unknown> {
+      const uuid = `00000000-0000-4000-8000-${String(++sent).padStart(12, "0")}`;
+      const response = join(folder, "response.json");
+      rmSync(response, { force: true });
+      writeFileSync(
+        join(folder, "request.json"),
+        JSON.stringify({ uuid, commandId: "infinitary.confirmDailyLock", args: [] }),
+      );
+      await pressWindowKey(app, "F17", ["meta", "shift"]);
+      await expect
+        .poll(() => existsSync(response) && readFileSync(response, "utf8").endsWith("\n"), {
+          timeout: 20_000,
+        })
+        .toBe(true);
+      return (JSON.parse(readFileSync(response, "utf8")) as { error: unknown }).error;
+    }
+    try {
+      const cover = page.locator("[data-daily-lock]");
+      await expect(cover).toBeVisible();
+      await expect.poll(() => existsSync(folder), { timeout: 30_000 }).toBe(true);
+      expect(await say()).toBeNull();
+      await expect(cover).toHaveCount(0);
+      expect(await say()).toBe(DAILY_LOCK_ANSWERS.none);
+    } finally {
+      await close();
+    }
+  });
+
+test("a press in a browser on the web view opens the window with it", async () => {
+  const port = await claimedPort();
+  const launched = await launchApp({
     withMockProvider: true,
     dailyLock: true,
-    env: { TMPDIR: temp },
+    env: {
+      INFINITARY_WEB_VIEW: "1",
+      INFINITARY_WEB_VIEW_PORT: String(port),
+      INFINITARY_WEB_VIEW_REACH: "full",
+    },
   });
-  let sent = 0;
-  async function say(): Promise<unknown> {
-    const uuid = `00000000-0000-4000-8000-${String(++sent).padStart(12, "0")}`;
-    const response = join(folder, "response.json");
-    rmSync(response, { force: true });
-    writeFileSync(
-      join(folder, "request.json"),
-      JSON.stringify({ uuid, commandId: "infinitary.confirmDailyLock", args: [] }),
-    );
-    await pressWindowKey(app, "F17", ["meta", "shift"]);
-    await expect
-      .poll(() => existsSync(response) && readFileSync(response, "utf8").endsWith("\n"), {
-        timeout: 20_000,
-      })
-      .toBe(true);
-    return (JSON.parse(readFileSync(response, "utf8")) as { error: unknown }).error;
-  }
+  const browser = await chromium.launch();
   try {
-    const cover = page.locator("[data-daily-lock]");
+    const cover = launched.page.locator("[data-daily-lock]");
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    await page.goto(await linkOf(launched, port));
+    const confirm = page.getByRole("button", { name: m.dailyLockConfirm() });
+    await expect(confirm).toBeVisible({ timeout: 30_000 });
     await expect(cover).toBeVisible();
-    await expect.poll(() => existsSync(folder), { timeout: 30_000 }).toBe(true);
-    expect(await say()).toBeNull();
+    await confirm.click();
+    await expect(page.locator("[data-daily-lock]")).toHaveCount(0);
     await expect(cover).toHaveCount(0);
-    expect(await say()).toBe(DAILY_LOCK_ANSWERS.none);
   } finally {
-    await close();
+    await browser.close();
+    await launched.close();
   }
 });

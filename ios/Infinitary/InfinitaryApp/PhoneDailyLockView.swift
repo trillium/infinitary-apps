@@ -100,8 +100,6 @@ struct PhoneDailyLockView: View {
                 .buttonStyle(PhoneChoiceStyle(.primary))
                 .keyboardShortcut(.defaultAction)
                 .accessibilityIdentifier("daily-lock-confirm")
-            Text(PhoneMessages.phoneDailyLockHint())
-                .font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted)
             Text(PhoneMessages.phoneDailyLockCrew(count: session.projectPills.working))
                 .font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted)
                 .accessibilityIdentifier("daily-lock-crew")

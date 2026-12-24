@@ -3884,7 +3884,6 @@ public enum PhoneMessages {
     public static func `phoneDailyLockBody`() -> String { PhoneWords.format("phoneDailyLockBody", []) }
     public static func `phoneDailyLockConfirm`() -> String { PhoneWords.format("phoneDailyLockConfirm", []) }
     public static func `phoneDailyLockCrew`(`count`: Int) -> String { PhoneWords.format("phoneDailyLockCrew", [`count`]) }
-    public static func `phoneDailyLockHint`() -> String { PhoneWords.format("phoneDailyLockHint", []) }
     public static func `phoneDailyLockTitle`() -> String { PhoneWords.format("phoneDailyLockTitle", []) }
     public static func `phoneFilterCounts`(`idle`: String, `waiting`: String, `working`: String) -> String { PhoneWords.format("phoneFilterCounts", [`idle`, `waiting`, `working`]) }
     public static func `phoneFilterProject`() -> String { PhoneWords.format("phoneFilterProject", []) }
@@ -13191,7 +13190,6 @@ extension PhoneWords {
         "phoneDailyLockBody": [],
         "phoneDailyLockConfirm": [],
         "phoneDailyLockCrew": ["count"],
-        "phoneDailyLockHint": [],
         "phoneDailyLockTitle": [],
         "phoneFilterCounts": ["idle", "waiting", "working"],
         "phoneFilterProject": [],

@@ -4829,7 +4829,6 @@
         <item quantity="one">Your crew keeps working: %1$s task running</item>
         <item quantity="other">Your crew keeps working: %1$s tasks running</item>
     </plurals>
-    <string name="phoneDailyLockHint">Say “visualized” or press Return</string>
     <string name="phoneDailyLockTitle">Money visualization first</string>
     <string name="phoneFilterCounts">%2$s بانتظارك · %3$s قيد العمل · %1$s خامل</string>
     <string name="phoneFilterProject">المشروع</string>

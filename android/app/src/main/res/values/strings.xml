@@ -4293,7 +4293,6 @@
         <item quantity="one">Your crew keeps working: %1$s task running</item>
         <item quantity="other">Your crew keeps working: %1$s tasks running</item>
     </plurals>
-    <string name="phoneDailyLockHint">Say “visualized” or press Return</string>
     <string name="phoneDailyLockTitle">Money visualization first</string>
     <string name="phoneFilterCounts">%2$s waiting on you · %3$s working · %1$s idle</string>
     <string name="phoneFilterProject">Project</string>

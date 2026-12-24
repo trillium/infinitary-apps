@@ -244,10 +244,10 @@ try {
   // The phone lists it, so its home sends which stop a waiting automation rule has and each integration row's Use on.
   const integrationUseOnChange = "integration-use-on";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${integrationUseOnChange}.md`))) throw new Error(`No contract change ${integrationUseOnChange}`);
-  // The phone lists it, so its home keeps Open the page and End the page on a card page's note (docs/card-pages.md).
   // The phone lists it and draws the lock once its home lists it too (docs/daily-lock.md).
   const dailyLockChange = "daily-lock";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${dailyLockChange}.md`))) throw new Error(`No contract change ${dailyLockChange}`);
+  // The phone lists it, so its home keeps Open the page and End the page on a card page's note (docs/card-pages.md).
   const cardPagesChange = "card-pages";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${cardPagesChange}.md`))) throw new Error(`No contract change ${cardPagesChange}`);
   // The phone lists it because it leaves out its own steps lead for a body holding the host's, so its home sends that body whole.

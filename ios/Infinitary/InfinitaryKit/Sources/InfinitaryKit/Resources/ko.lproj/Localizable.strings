@@ -3742,7 +3742,6 @@
 "phoneCrewSummaryOpenTask" = "작업 열기";
 "phoneDailyLockBody" = "Take your 3 minutes, then confirm to open today.";
 "phoneDailyLockConfirm" = "I did it";
-"phoneDailyLockHint" = "Say “visualized” or press Return";
 "phoneDailyLockTitle" = "Money visualization first";
 "phoneFilterCounts" = "내 응답 대기 %2$@ · 작업 중 %3$@ · 유휴 %1$@";
 "phoneFilterProject" = "프로젝트";

@@ -3884,7 +3884,6 @@ object PhoneMessages {
     fun `phoneDailyLockBody`(): String = PhoneWords.format("phoneDailyLockBody", listOf())
     fun `phoneDailyLockConfirm`(): String = PhoneWords.format("phoneDailyLockConfirm", listOf())
     fun `phoneDailyLockCrew`(`count`: Int): String = PhoneWords.format("phoneDailyLockCrew", listOf(`count`), count = `count`)
-    fun `phoneDailyLockHint`(): String = PhoneWords.format("phoneDailyLockHint", listOf())
     fun `phoneDailyLockTitle`(): String = PhoneWords.format("phoneDailyLockTitle", listOf())
     fun `phoneFilterCounts`(`idle`: String, `waiting`: String, `working`: String): String = PhoneWords.format("phoneFilterCounts", listOf(`idle`, `waiting`, `working`))
     fun `phoneFilterProject`(): String = PhoneWords.format("phoneFilterProject", listOf())

@@ -466,7 +466,9 @@ import Observation
     private func invoke(_ channel: String, changes: Bool, args: [Any], waits: Bool = true) async throws -> Data {
         guard !Task.isCancelled, contact == "in-reach", let socket, !removed else { throw PhoneError.unavailable }
         if changes, let reason = changeRefusal, !(messagesWhileReading && Self.plainWords(channel, args)),
-           !(homeUpdates && Self.homeUpdateAsk(channel, args)) {
+           !(homeUpdates && Self.homeUpdateAsk(channel, args)),
+           // Confirming the day is asked across a split too (`daily-lock.md`), or the cover would never open.
+           channel != PhoneRequest.dailyLockConfirm.rawValue {
             throw PhoneError.refused(reason)
         }
         nextID += 1
@@ -495,11 +497,13 @@ import Observation
     public func confirmDailyLock() async {
         guard let before = dailyLock, before.locked else { return }
         dailyLockRefusal = nil
-        dailyLock?.locked = false
+        var drawn = before
+        drawn.locked = false
+        dailyLock = drawn
         do { dailyLock = try await request(.dailyLockConfirm, as: PhoneDailyLock.self) }
         catch {
             // A push that arrived meanwhile is newer than what the press covered.
-            if dailyLock?.day == before.day { dailyLock = before }
+            if dailyLock == drawn { dailyLock = before }
             dailyLockRefusal = error.localizedDescription
         }
     }

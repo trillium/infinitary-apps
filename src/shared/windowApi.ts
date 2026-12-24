@@ -1328,7 +1328,6 @@ export type FirstmateApi = {
       setChannel: (channel: UpdateChannel) => Promise<HomeUpdate>;
     };
   };
-  /** The release notes the app showed (docs/release-notes.md "Reading a note again"). */
   /** The daily lock (docs/daily-lock.md): the first mate's computer's, on every screen. */
   dailyLock: {
     get: () => Promise<DailyLockState>;
@@ -1336,6 +1335,7 @@ export type FirstmateApi = {
     set: (on: boolean) => Promise<DailyLockState>;
     onChange: (listener: (state: DailyLockState) => void) => () => void;
   };
+  /** The release notes the app showed (docs/release-notes.md "Reading a note again"). */
   releaseNotes: {
     list: () => Promise<ReleaseNotesView>;
     /** Brings a shown note forward: the one for `version`, or else the newest that listed changes. */

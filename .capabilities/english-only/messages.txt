@@ -319,7 +319,6 @@ panelChangeTaskKeyNames
 phoneDailyLockBody
 phoneDailyLockConfirm
 phoneDailyLockCrew
-phoneDailyLockHint
 phoneDailyLockTitle
 phoneModelSharedListHeld
 phoneReadAloud

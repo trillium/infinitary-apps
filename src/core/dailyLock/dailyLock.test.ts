@@ -16,6 +16,7 @@ describe("the daily lock's day", () => {
   let pushed: DailyLockState[];
 
   beforeEach(() => {
+    at = Date.parse("2026-12-24T16:10:00Z");
     userDataDir = scratchDir("infinitary-daily-lock-");
     db = openDatabase(userDataDir);
     settings = new SettingsStore(db);
@@ -57,6 +58,16 @@ describe("the daily lock's day", () => {
     home.tick();
     expect(pushed.at(-1)).toMatchObject({ locked: true, day: "2026-12-25" });
     expect(pushed).toHaveLength(2);
+  });
+
+  it("still pushes the new day when a screen reads it before the home looks", () => {
+    // Thu, Dec 24 2026, 3:59 AM Pacific.
+    at = Date.parse("2026-12-24T11:59:00Z");
+    const home = lock();
+    at = Date.parse("2026-12-24T12:00:00Z");
+    expect(home.get().day).toBe("2026-12-24");
+    home.tick();
+    expect(pushed.map((state) => state.day)).toEqual(["2026-12-24"]);
   });
 
   it("starts the day at 4:00 on the morning the clocks spring forward", () => {

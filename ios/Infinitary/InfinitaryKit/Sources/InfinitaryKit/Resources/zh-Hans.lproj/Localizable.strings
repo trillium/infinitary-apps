@@ -3742,7 +3742,6 @@
 "phoneCrewSummaryOpenTask" = "打开任务";
 "phoneDailyLockBody" = "Take your 3 minutes, then confirm to open today.";
 "phoneDailyLockConfirm" = "I did it";
-"phoneDailyLockHint" = "Say “visualized” or press Return";
 "phoneDailyLockTitle" = "Money visualization first";
 "phoneFilterCounts" = "%2$@ 个等你处理 · %3$@ 个进行中 · %1$@ 个空闲";
 "phoneFilterProject" = "项目";

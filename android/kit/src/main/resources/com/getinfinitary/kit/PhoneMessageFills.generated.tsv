@@ -3878,7 +3878,6 @@ phoneCrewSummaryOpenTask
 phoneDailyLockBody		
 phoneDailyLockConfirm		
 phoneDailyLockCrew	count	count
-phoneDailyLockHint		
 phoneDailyLockTitle		
 phoneFilterCounts	idle,waiting,working	
 phoneFilterProject		

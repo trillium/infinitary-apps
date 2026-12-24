@@ -3742,7 +3742,6 @@
 "phoneCrewSummaryOpenTask" = "Aufgabe öffnen";
 "phoneDailyLockBody" = "Take your 3 minutes, then confirm to open today.";
 "phoneDailyLockConfirm" = "I did it";
-"phoneDailyLockHint" = "Say “visualized” or press Return";
 "phoneDailyLockTitle" = "Money visualization first";
 "phoneFilterCounts" = "%2$@ warten auf dich · %3$@ in Arbeit · %1$@ im Leerlauf";
 "phoneFilterProject" = "Projekt";

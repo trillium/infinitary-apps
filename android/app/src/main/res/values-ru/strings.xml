@@ -4561,7 +4561,6 @@
         <item quantity="one">Your crew keeps working: %1$s task running</item>
         <item quantity="other">Your crew keeps working: %1$s tasks running</item>
     </plurals>
-    <string name="phoneDailyLockHint">Say “visualized” or press Return</string>
     <string name="phoneDailyLockTitle">Money visualization first</string>
     <string name="phoneFilterCounts">ждут вас: %2$s · в работе: %3$s · простаивают: %1$s</string>
     <string name="phoneFilterProject">Проект</string>

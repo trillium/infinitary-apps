@@ -4,6 +4,7 @@ import type { TaskBoard } from "@shared/tasks";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../design";
 import { thisDesktop } from "../design/core/desktop";
+import { isTouchOnly } from "../design/core/device";
 import { focusWithRing } from "../design/focus";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { followDailyLockFailures } from "./dailyLockKeys";
@@ -63,7 +64,8 @@ export function DailyLockCover() {
         >
           {m.dailyLockConfirm()}
         </Button>
-        <p className="fm-daily-lock-note">{m.dailyLockHint()}</p>
+        {/* No key hint where there is no keyboard (docs/web-view.md). */}
+        {!isTouchOnly() && <p className="fm-daily-lock-note">{m.dailyLockHint()}</p>}
         {running !== null && (
           <p className="fm-daily-lock-note">{m.dailyLockCrew({ count: running })}</p>
         )}

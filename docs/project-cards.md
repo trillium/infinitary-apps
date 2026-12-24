@@ -44,7 +44,7 @@ A phone has no project focus and no task board, so the card's Focus and Open on 
 - **The panel's rows**, from the keyboard with the arrows and Enter.
 - **Command search**: Open <project> rows (`projectCardRows.ts`) beside the Focus on <project> rows (`projectSearchRows.ts`). A project's Open row is offered with one project too, since a card is worth opening where a focus is not.
 - **A task key's project part**: a click or Enter on the project part of a key the window draws opens the project's card; the number part still opens the task (`SplitKeyLink`, `src/renderer/src/cards/TaskKey.tsx`). The same holds for a key in a card's body or a task record's body (`taskKeyGesture`). A key in a panel's own frame, and any key while the switch is off, still opens the task.
-- **Commands**: Show projects, Focus on this project, Open project on task board and Ask about this project, each a named command in command search, the last three acting on the project card on screen.
+- **Commands**: Show projects, Focus on this project, Open project on task board and Ask about this project, each a named command in command search, the last three acting on the project card on screen; with no project card on screen they put the cursor on the projects list instead, to pick one.
 
 The window-side opening is `openProject` (`src/renderer/src/plugins/point/openProject.ts`), the way `openKnowledge.ts` opens the Knowledge browser; it answers false while the panel is off or the board does not list the project, and the key then opens its task.
 

@@ -888,8 +888,21 @@ export class WindowEditor extends WindowEditorBase {
 
   takenText(range: Range): string | undefined {
     return this.takenWords({ type: "character", start: range.start, end: range.end })
-      ?.map(({ line, from, to }) => line.text.slice(from, to))
+      ?.map(({ line, spans }) => spans.map(([from, to]) => line.text.slice(from, to)).join(""))
       .join("\n");
+  }
+
+  /**
+   * Each range's words as its first measure took them. A held highlight is
+   * measured again on every scan and scroll, and once an end line changes a
+   * new take of it could no longer be read, so its lines would fall back to
+   * the document's, another column's included.
+   */
+  private readonly measured = new WeakMap<GeneralizedRange, TakenPart[] | null>();
+
+  private measuredWords(range: GeneralizedRange): TakenPart[] | null {
+    if (!this.measured.has(range)) this.measured.set(range, this.takenWords(range));
+    return this.measured.get(range) ?? null;
   }
 
   /** Whether a range holds the whole file's words, whatever lines are its first and last. */
@@ -998,10 +1011,10 @@ export class WindowEditor extends WindowEditorBase {
 
   rectsOf(range: GeneralizedRange): DOMRect[] {
     // A line whose text changed since the range named it draws nothing; the other lines still do.
-    const taken = this.takenWords(range);
+    const taken = this.measuredWords(range);
     if (taken)
-      return taken.flatMap(({ line, from, to }) =>
-        lineMoved(line) ? [] : lineRects(line, from, to),
+      return taken.flatMap(({ line, spans }) =>
+        lineMoved(line) ? [] : spans.flatMap(([from, to]) => lineRects(line, from, to)),
       );
     const first = range.type === "line" ? range.start : range.start.line;
     const last = range.type === "line" ? range.end : range.end.line;
@@ -1019,7 +1032,7 @@ export class WindowEditor extends WindowEditorBase {
   /** Where the words of a range that sit in a card are drawn, as each card's page measured them. */
   async cardBoxesOf(range: GeneralizedRange): Promise<CardBoxes[]> {
     // A take of the window's own lines selects none of a card's words drawn between its two ends.
-    if (this.takenWords(range)) return [];
+    if (this.measuredWords(range)) return [];
     const first = range.type === "line" ? range.start : range.start.line;
     const last = range.type === "line" ? range.end : range.end.line;
     const out: CardBoxes[] = [];

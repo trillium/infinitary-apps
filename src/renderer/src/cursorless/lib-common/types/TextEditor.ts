@@ -51,9 +51,10 @@ export interface TextEditor {
   isEqual(other: TextEditor): boolean;
 
   /**
-   * Infinitary: the words a take of `range` selects where the host lays them
-   * out other than as the document's lines between its two ends, which a copy
-   * reads in place of the document's text; undefined where they are the same.
+   * Infinitary: the words a take of `range` selects, which the host can lay
+   * out other than as the document's lines between its two ends; a copy reads
+   * them in place of the document's text. Undefined where the document's text
+   * stands for the range.
    */
   takenText?(range: Range): string | undefined;
 }

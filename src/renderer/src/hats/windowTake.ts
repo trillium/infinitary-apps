@@ -9,8 +9,32 @@ export function before(a: Point, b: Point): boolean {
   return (a.node.compareDocumentPosition(b.node) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
 }
 
-/** The characters `from` to `to` of one line's text that a selection holds. */
-export type TakenPart = { line: HatLine; from: number; to: number };
+/**
+ * The characters of one line's text that a selection holds, as spans from
+ * one character to another: a piece the page lets no selection hold, such as
+ * a thread line's time, splits them.
+ */
+export type TakenPart = { line: HatLine; spans: [number, number][] };
+
+/**
+ * Whether the page lets a selection hold an element's words. `user-select`
+ * is not inherited, so an element left at `auto` takes its parent's answer,
+ * as Chromium uses it.
+ */
+function selectable(element: Element, memo: Map<Element, boolean>): boolean {
+  const known = memo.get(element);
+  if (known !== undefined) return known;
+  const style = getComputedStyle(element);
+  const value = style.userSelect || style.webkitUserSelect;
+  const answer =
+    value === "none"
+      ? false
+      : value !== "auto" ||
+        element.parentElement === null ||
+        selectable(element.parentElement, memo);
+  memo.set(element, answer);
+  return answer;
+}
 
 /**
  * The part of each line the page's one selection from `from` to `to` holds,
@@ -21,11 +45,16 @@ export type TakenPart = { line: HatLine; from: number; to: number };
  */
 export function takenParts(lines: readonly HatLine[], from: Point, to: Point): TakenPart[] {
   const out: TakenPart[] = [];
+  const memo = new Map<Element, boolean>();
   for (const line of lines) {
-    let first = Number.POSITIVE_INFINITY;
-    let last = Number.NEGATIVE_INFINITY;
+    const spans: [number, number][] = [];
+    // Characters between two held pieces, such as the space joining a row's cells, are held too.
+    let joins = false;
     for (const piece of line.segments) {
-      if (!piece.node.isConnected) continue;
+      if (!piece.node.isConnected) {
+        joins = false;
+        continue;
+      }
       const start =
         piece.node === from.node
           ? Math.max(from.offset, piece.from)
@@ -39,10 +68,17 @@ export function takenParts(lines: readonly HatLine[], from: Point, to: Point): T
             ? piece.to
             : null;
       if (start === null || end === null || start > end) continue;
-      first = Math.min(first, piece.at + start - piece.from);
-      last = Math.max(last, piece.at + end - piece.from);
+      if (!selectable(piece.element, memo)) {
+        joins = false;
+        continue;
+      }
+      const span: [number, number] = [piece.at + start - piece.from, piece.at + end - piece.from];
+      const last = spans[spans.length - 1];
+      if (last && joins) last[1] = span[1];
+      else spans.push(span);
+      joins = true;
     }
-    if (first <= last) out.push({ line, from: first, to: last });
+    if (spans.length) out.push({ line, spans });
   }
   return out;
 }

@@ -148,15 +148,13 @@ export async function phraseBegins(): Promise<{ clipboard: string; prePhrase: st
 }
 
 /**
- * Says "copy <anchor> past <active>", and returns the words it handed the
- * clipboard and the boxes its flash drew, measured as the window adds them,
- * since a flash goes after a moment.
+ * Says "copy" on a target, and returns the words it handed the clipboard and
+ * the boxes its flash drew, measured as the window adds them, since a flash
+ * goes after a moment.
  */
-export async function copyRange(
-  anchor: ReturnType<typeof takeHatTarget>,
-  active: ReturnType<typeof takeHatTarget>,
+export async function copyAndFlash(
+  target: Record<string, unknown>,
 ): Promise<{ copied: string[]; flashed: DOMRect[] }> {
-  const target = { type: "range", anchor, active, excludeAnchor: false, excludeActive: false };
   const copied = vi.spyOn(windowIde.clipboard, "writeText").mockResolvedValue(undefined);
   const flashed: DOMRect[] = [];
   const keep = (records: MutationRecord[]) => {

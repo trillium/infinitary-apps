@@ -138,7 +138,13 @@ export function panelConsentBody(input: {
         ]
       : []),
     ...(summary.moves
-      ? [row(said("cardConsentMoves"), saidMark(said("cardConsentMovesValue"), "dd") + saidMark(said("cardConsentMovesFastPath"), "dd"))]
+      ? [
+          row(
+            said("cardConsentMoves"),
+            saidMark(said("cardConsentMovesValue"), "dd") +
+              saidMark(said("cardConsentMovesFastPath"), "dd"),
+          ),
+        ]
       : []),
     // Each setting it may change, one value each, named in the captain's language.
     ...(changesOf(summary).length > 0
@@ -192,7 +198,9 @@ function permissionLines(summary: ConsentSummary): string[] {
     ...summary.integrations.map((use) =>
       saidMark(said("cardConsentUsesLine", { integration: use.integration, names: namesOf(use) })),
     ),
-    ...(summary.moves ? [saidMark(said("cardConsentMovesLine")), saidMark(said("cardConsentMovesFastPath"))] : []),
+    ...(summary.moves
+      ? [saidMark(said("cardConsentMovesLine")), saidMark(said("cardConsentMovesFastPath"))]
+      : []),
     ...changesOf(summary).map((name) =>
       saidMark(said("cardConsentChangesLine", { setting: { m: panelChangeLabel(name) } })),
     ),
@@ -259,7 +267,13 @@ function detailRows(summary: ConsentSummary): string {
         ]
       : []),
     ...(summary.moves
-      ? [row(said("cardConsentMoves"), saidMark(said("cardConsentMovesDetail"), "dd") + saidMark(said("cardConsentMovesFastPath"), "dd"))]
+      ? [
+          row(
+            said("cardConsentMoves"),
+            saidMark(said("cardConsentMovesDetail"), "dd") +
+              saidMark(said("cardConsentMovesFastPath"), "dd"),
+          ),
+        ]
       : []),
     ...(changesOf(summary).length > 0
       ? [

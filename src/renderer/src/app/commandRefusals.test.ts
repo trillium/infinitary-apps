@@ -6,6 +6,7 @@ import type { TaskView } from "@shared/tasks";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { lendTaskTabs, taskTabsOf } from "../cards/taskTabs";
 import { applyHats, hatsView, resetHats } from "../hats/hatsState";
+import { lendAreaTabs } from "./areaTabs";
 import { cardReadyForCommands } from "./cardStage";
 import { commandRefusal, type RefusalState, type WindowFacts } from "./commandRefusals";
 import { newKey } from "./stack";
@@ -589,6 +590,37 @@ describe("why a window command cannot run now", () => {
       );
     } finally {
       unlend();
+    }
+  });
+
+  // The captain's ask that Next tab and Previous tab move between the tabs of the area the
+  // keyboard is in, the conversation's Everything and Cards counting as two: command search offers
+  // them there while the area lends its tabs, and refuses them as before with the switch off.
+  it("offers Next tab and Previous tab where the area lends tabs, unless the switch is off", () => {
+    const conversation = { ...HOME, conversation: { view: "everything" as const } };
+    const settings = { ...HOME, view: "settings" as const };
+    const tabs = (ids: string[]) => ({
+      tabs: ids.map((id) => ({ id, label: id })),
+      shown: 0,
+      choose: () => {},
+    });
+    const unlend = [
+      lendAreaTabs("conversation", tabs(["everything", "cards"])),
+      lendAreaTabs("settings", tabs(["appearance", "keyboard"])),
+    ];
+    try {
+      for (const command of ["cards.next-tab", "cards.previous-tab"] as const) {
+        expect(commandRefusal(command, conversation, CLEAR)).toBeNull();
+        expect(commandRefusal(command, settings, CLEAR)).toBeNull();
+        expect(commandRefusal(command, { ...conversation, nextTabFollowsView: false }, CLEAR)).toBe(
+          "This card has no tabs",
+        );
+        expect(commandRefusal(command, { ...settings, nextTabFollowsView: false }, CLEAR)).toBe(
+          "Settings is open",
+        );
+      }
+    } finally {
+      for (const each of unlend) each();
     }
   });
 

@@ -3434,6 +3434,7 @@
 "panelChangeModelUseWhen" = "モデルを使える時間と条件";
 "panelChangeModelsCheck" = "新しいモデルを確認";
 "panelChangeNewOpensCards" = "新着の数から新しいカードを開く";
+"panelChangeNextTabFollowsView" = "Next tab follows the view";
 "panelChangeNoDelete" = "パネルがあなたのものを削除することはありません。何も変更されていません。";
 "panelChangeNotAsked" = "設定を変更できるのは、このパネル内でのあなた自身のクリックやキー操作だけです。何も変更していません。";
 "panelChangeNotGranted" = "このパネルは %1$@ を変更できません。何も変更していません。";
@@ -3468,6 +3469,7 @@
 "panelChangeUsageUnit" = "使用量の単位";
 "panelChangeVoiceModel" = "音声モデル";
 "panelChangeWindowSize" = "文字サイズ";
+"panelChangeWindowTitleNamesView" = "Window title names the view";
 "panelChangeWindowWash" = "ウインドウの色合い";
 "panelCollapse" = "%1$@ を折りたたむ";
 "panelCommandGone" = "そのパネルは今ここにありません";
@@ -6502,6 +6504,8 @@
 "settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
 "settingsKeyboardLineEnders" = "Line enders";
 "settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
+"settingsKeyboardNextTabFollowsView" = "Next tab follows the view";
+"settingsKeyboardNextTabFollowsViewDescription" = "Next tab and Previous tab move between the tabs of the view you are in, such as the conversation's Everything and Cards or the Settings tabs. Off, they move only between a task's tabs.";
 "settingsKeyboardNoKey" = "キーなし";
 "settingsKeyboardNoMatch" = "一致するコマンドはありません";
 "settingsKeyboardNotTyping" = "入力中以外";
@@ -6578,6 +6582,8 @@
 "settingsKeyboardWarningOption" = "ショートカットにすると、%1$@ ではどのテキスト欄にも入力できなくなります。";
 "settingsKeyboardWarningOptionTypes" = "%2$@ では「%1$@」が入力されますが、ショートカットにすると、どのテキスト欄でもこのキーからは入力できなくなります。";
 "settingsKeyboardWhereLabel" = "%1$@ の %2$@ が使える場所";
+"settingsKeyboardWindowTitleNamesView" = "Window title names the view";
+"settingsKeyboardWindowTitleNamesViewDescription" = "The window's title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.";
 "settingsLanguage" = "言語";
 "settingsLanguageDefault" = "%1$@（既定）";
 "settingsLanguageDescription" = "Infinitary に表示される言葉と、一等航海士と乗組員があなたに書く言語です。";

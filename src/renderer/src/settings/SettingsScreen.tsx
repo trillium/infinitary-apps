@@ -2,6 +2,7 @@ import type { ThisMac } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
 import type { CommandId } from "@shared/keyboard";
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
+import { useSettingsAreaTabs } from "../app/areaTabs";
 import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import { useRestLabel } from "../design";
@@ -172,6 +173,11 @@ export function SettingsScreen() {
     setTabId(section.id);
     tabList.current?.querySelector<HTMLElement>(`#${CSS.escape(tabDomId(section.id))}`)?.focus();
   };
+  // Next tab and Previous tab step these tabs as the arrows do (docs/view-follow.md).
+  useSettingsAreaTabs(offered, tab?.id, phone, (id) => {
+    setTabId(id);
+    tabList.current?.querySelector<HTMLElement>(`#${CSS.escape(tabDomId(id))}`)?.focus();
+  });
   if (phone && !pageOpen) {
     return (
       <SettingsList

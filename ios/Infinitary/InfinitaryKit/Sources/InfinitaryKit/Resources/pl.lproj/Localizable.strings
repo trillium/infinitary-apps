@@ -3434,6 +3434,7 @@
 "panelChangeModelUseWhen" = "When a model may be used";
 "panelChangeModelsCheck" = "Sprawdzenie nowych modeli";
 "panelChangeNewOpensCards" = "Open new cards from the new count";
+"panelChangeNextTabFollowsView" = "Next tab follows the view";
 "panelChangeNoDelete" = "Panel nigdy nie usuwa niczego, co należy do ciebie. Niczego nie zmieniono.";
 "panelChangeNotAsked" = "Ustawienie zmienia tylko twoje własne kliknięcie lub naciśnięcie klawisza w tym panelu. Niczego nie zmieniono.";
 "panelChangeNotGranted" = "Ten panel nie może zmieniać ustawienia „%1$@”. Niczego nie zmieniono.";
@@ -3468,6 +3469,7 @@
 "panelChangeUsageUnit" = "Jak liczone jest użycie";
 "panelChangeVoiceModel" = "Model głosu";
 "panelChangeWindowSize" = "Rozmiar tekstu";
+"panelChangeWindowTitleNamesView" = "Window title names the view";
 "panelChangeWindowWash" = "Zabarwienie okna";
 "panelCollapse" = "Zwiń panel %1$@";
 "panelCommandGone" = "Jego panelu teraz tu nie ma";
@@ -6502,6 +6504,8 @@
 "settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
 "settingsKeyboardLineEnders" = "Line enders";
 "settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
+"settingsKeyboardNextTabFollowsView" = "Next tab follows the view";
+"settingsKeyboardNextTabFollowsViewDescription" = "Next tab and Previous tab move between the tabs of the view you are in, such as the conversation's Everything and Cards or the Settings tabs. Off, they move only between a task's tabs.";
 "settingsKeyboardNoKey" = "Brak skrótu";
 "settingsKeyboardNoMatch" = "Żadne polecenie nie pasuje";
 "settingsKeyboardNotTyping" = "Poza pisaniem";
@@ -6578,6 +6582,8 @@
 "settingsKeyboardWarningOption" = "Gdy ten klawisz stanie się skrótem, %1$@ nie będzie już pisać w żadnym polu tekstowym.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ wpisuje „%1$@”, a gdy ten klawisz stanie się skrótem, żadne pole tekstowe nie przyjmie już z niego tego znaku.";
 "settingsKeyboardWhereLabel" = "Gdzie działa skrót %2$@ polecenia %1$@";
+"settingsKeyboardWindowTitleNamesView" = "Window title names the view";
+"settingsKeyboardWindowTitleNamesViewDescription" = "The window's title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.";
 "settingsLanguage" = "Język";
 "settingsLanguageDefault" = "%1$@ (domyślny)";
 "settingsLanguageDescription" = "Słowa, które pokazuje Infinitary, oraz język, w którym piszą do ciebie twój pierwszy oficer i załoga.";

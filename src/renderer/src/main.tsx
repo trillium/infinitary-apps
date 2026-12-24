@@ -11,6 +11,7 @@ import { hydratePreferences } from "./app/preferences";
 import { countPresses } from "./app/presses";
 import { useShellStore } from "./app/store";
 import { followUnsentWords } from "./app/unsentWords";
+import { followWindowTitle } from "./app/windowTitle";
 import { registerDesignFixtures } from "./design/fixtures";
 import { OverlayRoot } from "./overlay/OverlayRoot";
 import { isCardOverlayPage } from "./overlay/overlayPage";
@@ -112,6 +113,8 @@ void Promise.all([hydratePreferences(), documentLanguage()]).then(async ([, comp
   followAmbientMusic();
   // Words not yet sent hold an app's restart onto its home's version (docs/view.md).
   followUnsentWords();
+  // The window's title names the view, for voice tools that read it (docs/view-follow.md, "The window title").
+  followWindowTitle();
   createRoot(container).render(
     <React.StrictMode>
       <LanguageRoot />

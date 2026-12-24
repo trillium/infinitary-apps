@@ -66,6 +66,7 @@ import { homeNoticeParts } from "../settings/homeUpdateWords";
 import { checkModels, offersModelCheck } from "../settings/modelChecks";
 import { startSecretsMove } from "../settings/secretsMove";
 import { askWrapped } from "../settings/wrappedAsk";
+import { areaTabStep } from "./areaTabs";
 import { canGoBack, goBackToCard } from "./cardBack";
 import { cardReadyForCommands, cardStage } from "./cardStage";
 import { windowCommandLabels } from "./commandLabels";
@@ -620,8 +621,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "task.edit-tags": editTags,
   "task.fast-path": () => toShownPart(fastPathButton, (button) => button.click()),
   "cards.show-browser": () => toTab("cards.show-browser"),
-  "cards.next-tab": () => toTab("cards.next-tab"),
-  "cards.previous-tab": () => toTab("cards.previous-tab"),
+  "cards.next-tab": () =>
+    (areaTabStep(useShellStore.getState(), 1) ?? (() => toTab("cards.next-tab")))(),
+  "cards.previous-tab": () =>
+    (areaTabStep(useShellStore.getState(), -1) ?? (() => toTab("cards.previous-tab")))(),
   "settings.open": () => useShellStore.getState().setView("settings"),
   "settings.keyboard": () =>
     openSettingsAt("keyboard", KEYBOARD_SEARCH, (search) => search.focus({ preventScroll: true })),

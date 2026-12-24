@@ -6508,6 +6508,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     ],
     "cursorless-card-cursor": true,
     "cursorless-engine": true,
+    "window-title-names-view": true,
+    "next-tab-follows-view": true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,
@@ -111258,6 +111260,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open new cards from the new count`;
   }
+  function panelChangeNextTabFollowsView() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñéẋţ ţáƀ ƒöļļöŵš ţĥé ṽîéŵ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Next tab follows the view‬`;
+    }
+    return `Next tab follows the view`;
+  }
   function panelChangeNoDelete() {
     switch (currentLanguage()) {
       case "ar":
@@ -112377,6 +112388,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Text size‬`;
     }
     return `Text size`;
+  }
+  function panelChangeWindowTitleNamesView() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵîñðöŵ ţîţļé ñáɱéš ţĥé ṽîéŵ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Window title names the view‬`;
+    }
+    return `Window title names the view`;
   }
   function panelChangeWindowWash() {
     switch (currentLanguage()) {
@@ -193964,6 +193984,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.`;
   }
+  function settingsKeyboardNextTabFollowsView() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñéẋţ ţáƀ ƒöļļöŵš ţĥé ṽîéŵ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Next tab follows the view‬`;
+    }
+    return `Next tab follows the view`;
+  }
+  function settingsKeyboardNextTabFollowsViewDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñéẋţ ţáƀ áñð Þŕéṽîöûš ţáƀ ɱöṽé ƀéţŵééñ ţĥé ţáƀš öƒ ţĥé ṽîéŵ ýöû áŕé îñ, šûçĥ áš ţĥé çöñṽéŕšáţîöñ'š Éṽéŕýţĥîñĝ áñð Çáŕðš öŕ ţĥé Šéţţîñĝš ţáƀš. Öƒƒ, ţĥéý ɱöṽé öñļý ƀéţŵééñ á ţášķ'š ţáƀš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Next tab and Previous tab move between the tabs of the view you are in, such as the conversation's Everything and Cards or the Settings tabs. Off, they move only between a task's tabs.‬`;
+    }
+    return `Next tab and Previous tab move between the tabs of the view you are in, such as the conversation's Everything and Cards or the Settings tabs. Off, they move only between a task's tabs.`;
+  }
   function settingsKeyboardNoKey() {
     switch (currentLanguage()) {
       case "ar":
@@ -196502,6 +196540,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Where ‬${key}‮ for ‬${command}‮ works‬`;
     }
     return `Where ${key} for ${command} works`;
+  }
+  function settingsKeyboardWindowTitleNamesView() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵîñðöŵ ţîţļé ñáɱéš ţĥé ṽîéŵ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Window title names the view‬`;
+    }
+    return `Window title names the view`;
+  }
+  function settingsKeyboardWindowTitleNamesViewDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé ŵîñðöŵ'š ţîţļé šáýš ŵĥîçĥ ṽîéŵ áñð ţáƀ ýöû áŕé îñ, šûçĥ áš Îñƒîñîţáŕý - Çöñṽéŕšáţîöñ - Çáŕðš, šö á ṽöîçé ţööļ çáñ çĥööšé îţš çöɱɱáñðš ƀý îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The window's title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.‬`;
+    }
+    return `The window's title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.`;
   }
   function settingsLanguage() {
     switch (currentLanguage()) {
@@ -285416,6 +285472,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeModelUseWhen,
     panelChangeModelsCheck,
     panelChangeNewOpensCards,
+    panelChangeNextTabFollowsView,
     panelChangeNoDelete,
     panelChangeNotAsked,
     panelChangeNotGranted,
@@ -285450,6 +285507,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeUsageUnit,
     panelChangeVoiceModel,
     panelChangeWindowSize,
+    panelChangeWindowTitleNamesView,
     panelChangeWindowWash,
     panelCollapse,
     panelCommandGone,
@@ -287732,6 +287790,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardLineEnderWordsDescription,
     settingsKeyboardLineEnders,
     settingsKeyboardLineEndersDescription,
+    settingsKeyboardNextTabFollowsView,
+    settingsKeyboardNextTabFollowsViewDescription,
     settingsKeyboardNoKey,
     settingsKeyboardNoMatch,
     settingsKeyboardNotTyping,
@@ -287808,6 +287868,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardWarningOption,
     settingsKeyboardWarningOptionTypes,
     settingsKeyboardWhereLabel,
+    settingsKeyboardWindowTitleNamesView,
+    settingsKeyboardWindowTitleNamesViewDescription,
     settingsLanguage,
     settingsLanguageDefault,
     settingsLanguageDescription,
@@ -293261,6 +293323,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeModelUseWhen": [],
     "panelChangeModelsCheck": [],
     "panelChangeNewOpensCards": [],
+    "panelChangeNextTabFollowsView": [],
     "panelChangeNoDelete": [],
     "panelChangeNotAsked": [],
     "panelChangeNotGranted": ["setting"],
@@ -293295,6 +293358,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeUsageUnit": [],
     "panelChangeVoiceModel": [],
     "panelChangeWindowSize": [],
+    "panelChangeWindowTitleNamesView": [],
     "panelChangeWindowWash": [],
     "panelCollapse": ["title"],
     "panelCommandGone": [],
@@ -295577,6 +295641,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardLineEnderWordsDescription": [],
     "settingsKeyboardLineEnders": [],
     "settingsKeyboardLineEndersDescription": [],
+    "settingsKeyboardNextTabFollowsView": [],
+    "settingsKeyboardNextTabFollowsViewDescription": [],
     "settingsKeyboardNoKey": [],
     "settingsKeyboardNoMatch": [],
     "settingsKeyboardNotTyping": [],
@@ -295653,6 +295719,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardWarningOption": ["key"],
     "settingsKeyboardWarningOptionTypes": ["character", "key"],
     "settingsKeyboardWhereLabel": ["command", "key"],
+    "settingsKeyboardWindowTitleNamesView": [],
+    "settingsKeyboardWindowTitleNamesViewDescription": [],
     "settingsLanguage": [],
     "settingsLanguageDefault": ["language"],
     "settingsLanguageDescription": [],

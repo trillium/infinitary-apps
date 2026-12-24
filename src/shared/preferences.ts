@@ -315,6 +315,23 @@ export const appearanceSchema = z.strictObject({
    */
   fastPathPresses: z.boolean().optional(),
   /**
+   * Whether the window's title names the view and tab the keyboard is in,
+   * `Infinitary - Conversation - Cards`, so a voice tool can choose its
+   * commands by it (docs/view-follow.md, "The window title"). Missing means on,
+   * on a fresh install and an older one. The core keeps it in a row of its
+   * own, written only while off, so an older build never meets it.
+   */
+  windowTitleNamesView: z.boolean().optional(),
+  /**
+   * Whether Next tab and Previous tab step the tabs of the area the keyboard
+   * is in, the conversation's Everything and Cards and the Settings tabs,
+   * before a task card's own (docs/view-follow.md, "Next tab and Previous
+   * tab"). Missing means on, on a fresh install and an older one. The core
+   * keeps it in a row of its own, written only while off, so an older build
+   * never meets it.
+   */
+  nextTabFollowsView: z.boolean().optional(),
+  /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means
    * off, on a fresh install and an older one. The core keeps it in a row of

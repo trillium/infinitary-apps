@@ -3434,6 +3434,7 @@
 "panelChangeModelUseWhen" = "متى يمكن استخدام نموذج";
 "panelChangeModelsCheck" = "التحقق من نماذج جديدة";
 "panelChangeNewOpensCards" = "فتح البطاقات الجديدة من عددها";
+"panelChangeNextTabFollowsView" = "Next tab follows the view";
 "panelChangeNoDelete" = "لا تحذف اللوحة أي شيء يخصك أبدًا. لم يتغير شيء.";
 "panelChangeNotAsked" = "لا يغيّر إعدادًا إلا نقرك أو ضغطك مفتاحًا بنفسك في هذه اللوحة. لم يتغير شيء.";
 "panelChangeNotGranted" = "لا يمكن لهذه اللوحة تغيير %1$@. لم يتغير شيء.";
@@ -3468,6 +3469,7 @@
 "panelChangeUsageUnit" = "طريقة احتساب الاستخدام";
 "panelChangeVoiceModel" = "نموذج الصوت";
 "panelChangeWindowSize" = "حجم النص";
+"panelChangeWindowTitleNamesView" = "Window title names the view";
 "panelChangeWindowWash" = "تلوين النافذة";
 "panelCollapse" = "طي %1$@";
 "panelCommandGone" = "لوحتها غير موجودة الآن";
@@ -6502,6 +6504,8 @@
 "settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
 "settingsKeyboardLineEnders" = "Line enders";
 "settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
+"settingsKeyboardNextTabFollowsView" = "Next tab follows the view";
+"settingsKeyboardNextTabFollowsViewDescription" = "Next tab and Previous tab move between the tabs of the view you are in, such as the conversation's Everything and Cards or the Settings tabs. Off, they move only between a task's tabs.";
 "settingsKeyboardNoKey" = "بلا مفتاح";
 "settingsKeyboardNoMatch" = "لا يطابق أي أمر";
 "settingsKeyboardNotTyping" = "في غير أثناء الكتابة";
@@ -6578,6 +6582,8 @@
 "settingsKeyboardWarningOption" = "لن يكتب %1$@ في أي حقل نص بعد أن يصبح اختصارًا.";
 "settingsKeyboardWarningOptionTypes" = "يكتب %2$@ «%1$@»، ولن يقبله أي حقل نص من هذا المفتاح بعد أن يصبح اختصارًا.";
 "settingsKeyboardWhereLabel" = "أين يعمل %2$@ لـ %1$@";
+"settingsKeyboardWindowTitleNamesView" = "Window title names the view";
+"settingsKeyboardWindowTitleNamesViewDescription" = "The window's title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.";
 "settingsLanguage" = "اللغة";
 "settingsLanguageDefault" = "%1$@ (الافتراضية)";
 "settingsLanguageDescription" = "الكلمات التي يعرضها Infinitary، واللغة التي يكتب بها إليك نائب القبطان والطاقم.";

@@ -3434,6 +3434,7 @@
 "panelChangeModelUseWhen" = "모델을 사용할 수 있는 때";
 "panelChangeModelsCheck" = "새 모델 확인";
 "panelChangeNewOpensCards" = "새 카드 수에서 새 카드 열기";
+"panelChangeNextTabFollowsView" = "Next tab follows the view";
 "panelChangeNoDelete" = "패널은 내 것을 절대 삭제하지 않아요. 아무것도 바뀌지 않았어요.";
 "panelChangeNotAsked" = "이 패널 안에서 직접 클릭하거나 키를 누를 때만 설정이 바뀝니다. 아무것도 바뀌지 않았습니다.";
 "panelChangeNotGranted" = "이 패널은 %1$@을(를) 바꿀 수 없습니다. 아무것도 바뀌지 않았습니다.";
@@ -3468,6 +3469,7 @@
 "panelChangeUsageUnit" = "사용량 단위";
 "panelChangeVoiceModel" = "음성 모델";
 "panelChangeWindowSize" = "글자 크기";
+"panelChangeWindowTitleNamesView" = "Window title names the view";
 "panelChangeWindowWash" = "창 색조";
 "panelCollapse" = "%1$@ 접기";
 "panelCommandGone" = "해당 패널이 지금 여기에 없어요";
@@ -6502,6 +6504,8 @@
 "settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
 "settingsKeyboardLineEnders" = "Line enders";
 "settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
+"settingsKeyboardNextTabFollowsView" = "Next tab follows the view";
+"settingsKeyboardNextTabFollowsViewDescription" = "Next tab and Previous tab move between the tabs of the view you are in, such as the conversation's Everything and Cards or the Settings tabs. Off, they move only between a task's tabs.";
 "settingsKeyboardNoKey" = "키 없음";
 "settingsKeyboardNoMatch" = "일치하는 명령이 없어요";
 "settingsKeyboardNotTyping" = "입력 중이 아닐 때";
@@ -6578,6 +6582,8 @@
 "settingsKeyboardWarningOption" = "단축키로 정하면 어떤 입력란에서도 %1$@ 키로 입력할 수 없게 돼요.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ 키를 누르면 “%1$@” 글자가 입력되지만, 단축키로 정하면 어떤 입력란에서도 이 키로 그 글자를 입력할 수 없게 돼요.";
 "settingsKeyboardWhereLabel" = "%1$@의 %2$@ 키가 작동하는 곳";
+"settingsKeyboardWindowTitleNamesView" = "Window title names the view";
+"settingsKeyboardWindowTitleNamesViewDescription" = "The window's title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.";
 "settingsLanguage" = "언어";
 "settingsLanguageDefault" = "%1$@(기본)";
 "settingsLanguageDescription" = "Infinitary가 보여 주는 말, 그리고 일등항해사와 선원들이 여러분에게 쓰는 언어예요.";

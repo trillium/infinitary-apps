@@ -648,6 +648,11 @@ The appearance it hands a view carries `cursorlessCardCursor` only for a view wh
 
 The line enders switch and words (`docs/composer.md`, "Line enders") are the `lineEnders` settings row, written only once one of them is changed, so a profile with nothing chosen needs no migration and an older build never reads it.
 
+## The window title and Next tab following the view
+
+The window title naming the view and Next tab following it (`docs/view-follow.md`) are the `window-title-names-view` and `next-tab-follows-view` settings rows, each written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the rows, keeping its plain title and its Next tab.
+The appearance it hands a view carries `windowTitleNamesView` and `nextTabFollowsView` only for a view whose hello lists the `window-title-names-view` and `next-tab-follows-view` changes (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
 ## Task keys
 
 Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.

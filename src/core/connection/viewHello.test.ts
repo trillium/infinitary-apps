@@ -138,6 +138,29 @@ describe("a look sent to a view that may not know the line height for hats", () 
   });
 });
 
+// The window title naming the view and Next tab following it join the look; an older Mac's view
+// reads the look strictly, so a view whose hello does not list a change is sent the look without
+// its field.
+describe("a look sent to a view that may not know the switches that follow the view", () => {
+  const older = { protocolVersion: "16.0.0", system: "macos", changes: ["hats-line-height"] };
+  const look = { theme: "dark", size: 100, windowTitleNamesView: false, nextTabFollowsView: false };
+
+  it("leaves out each field the view's hello does not list", () => {
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(older))).toEqual({
+      theme: "dark",
+      size: 100,
+    });
+    const titleOnly = { ...older, changes: ["hats-line-height", "window-title-names-view"] };
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(titleOnly))).toEqual({
+      theme: "dark",
+      size: 100,
+      windowTitleNamesView: false,
+    });
+    const both = { ...titleOnly, changes: [...titleOnly.changes, "next-tab-follows-view"] };
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(both))).toEqual(look);
+  });
+});
+
 it("answers and pushes an android phone as ios to a connected view that does not list android-system", async () => {
   const pixel: DeviceView = {
     id: "pixel",

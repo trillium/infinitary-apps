@@ -3434,6 +3434,7 @@
 "panelChangeModelUseWhen" = "Khi nào được dùng một mô hình";
 "panelChangeModelsCheck" = "Kiểm tra mô hình mới";
 "panelChangeNewOpensCards" = "Mở thẻ mới từ số thẻ mới";
+"panelChangeNextTabFollowsView" = "Next tab follows the view";
 "panelChangeNoDelete" = "Bảng không bao giờ xóa bất kỳ dữ liệu nào của bạn. Không có gì thay đổi.";
 "panelChangeNotAsked" = "Chỉ thao tác nhấp hoặc nhấn phím của chính bạn trong bảng này mới đổi được cài đặt. Không có gì thay đổi.";
 "panelChangeNotGranted" = "Bảng này không được phép thay đổi %1$@. Không có gì thay đổi.";
@@ -3468,6 +3469,7 @@
 "panelChangeUsageUnit" = "Cách tính mức sử dụng";
 "panelChangeVoiceModel" = "Mô hình giọng nói";
 "panelChangeWindowSize" = "Cỡ chữ";
+"panelChangeWindowTitleNamesView" = "Window title names the view";
 "panelChangeWindowWash" = "Lớp phủ cửa sổ";
 "panelCollapse" = "Thu gọn %1$@";
 "panelCommandGone" = "Bảng của lệnh này hiện không có ở đây";
@@ -6502,6 +6504,8 @@
 "settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
 "settingsKeyboardLineEnders" = "Line enders";
 "settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
+"settingsKeyboardNextTabFollowsView" = "Next tab follows the view";
+"settingsKeyboardNextTabFollowsViewDescription" = "Next tab and Previous tab move between the tabs of the view you are in, such as the conversation's Everything and Cards or the Settings tabs. Off, they move only between a task's tabs.";
 "settingsKeyboardNoKey" = "Không có phím";
 "settingsKeyboardNoMatch" = "Không có lệnh nào khớp";
 "settingsKeyboardNotTyping" = "Khi không gõ";
@@ -6578,6 +6582,8 @@
 "settingsKeyboardWarningOption" = "Khi đã thành phím tắt, %1$@ sẽ không còn gõ được vào ô nhập văn bản nào nữa.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ gõ ra “%1$@”, nhưng khi phím này đã thành phím tắt, sẽ không ô nhập văn bản nào nhận ký tự đó từ phím này nữa.";
 "settingsKeyboardWhereLabel" = "Nơi phím %2$@ cho %1$@ hoạt động";
+"settingsKeyboardWindowTitleNamesView" = "Window title names the view";
+"settingsKeyboardWindowTitleNamesViewDescription" = "The window's title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.";
 "settingsLanguage" = "Ngôn ngữ";
 "settingsLanguageDefault" = "%1$@ (mặc định)";
 "settingsLanguageDescription" = "Ngôn ngữ hiển thị trên Infinitary, và ngôn ngữ thuyền phó cùng thủy thủ đoàn dùng để viết cho bạn.";

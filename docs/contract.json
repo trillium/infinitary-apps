@@ -123452,6 +123452,12 @@
           "fastPathPresses": {
             "type": "boolean"
           },
+          "windowTitleNamesView": {
+            "type": "boolean"
+          },
+          "nextTabFollowsView": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
           },
@@ -136342,6 +136348,12 @@
               "fastPathPresses": {
                 "type": "boolean"
               },
+              "windowTitleNamesView": {
+                "type": "boolean"
+              },
+              "nextTabFollowsView": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
               },
@@ -138368,6 +138380,12 @@
             "type": "boolean"
           },
           "fastPathPresses": {
+            "type": "boolean"
+          },
+          "windowTitleNamesView": {
+            "type": "boolean"
+          },
+          "nextTabFollowsView": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -141053,6 +141071,12 @@
                 "type": "boolean"
               },
               "fastPathPresses": {
+                "type": "boolean"
+              },
+              "windowTitleNamesView": {
+                "type": "boolean"
+              },
+              "nextTabFollowsView": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -165205,6 +165229,8 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "window-title-names-view",
+                      "next-tab-follows-view",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -165930,6 +165956,8 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "window-title-names-view",
+                      "next-tab-follows-view",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -166875,6 +166903,8 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "window-title-names-view",
+                      "next-tab-follows-view",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -200970,6 +201000,8 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "window-title-names-view",
+                      "next-tab-follows-view",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -201695,6 +201727,8 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "window-title-names-view",
+                      "next-tab-follows-view",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -202500,6 +202534,8 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "window-title-names-view",
+                      "next-tab-follows-view",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -203119,6 +203155,12 @@
                 "type": "boolean"
               },
               "fastPathPresses": {
+                "type": "boolean"
+              },
+              "windowTitleNamesView": {
+                "type": "boolean"
+              },
+              "nextTabFollowsView": {
                 "type": "boolean"
               },
               "taskKeyNames": {

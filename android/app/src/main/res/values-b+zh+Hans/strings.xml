@@ -3825,6 +3825,7 @@
     <string name="panelChangeModelUseWhen">模型何时可以使用</string>
     <string name="panelChangeModelsCheck">检查新模型</string>
     <string name="panelChangeNewOpensCards">从新卡片数打开新卡片</string>
+    <string name="panelChangeNextTabFollowsView">Next tab follows the view</string>
     <string name="panelChangeNoDelete">面板从不删除你的任何内容。没有任何更改。</string>
     <string name="panelChangeNotAsked">只有你在此面板中亲自点按或按键才会更改设置。没有任何更改。</string>
     <string name="panelChangeNotGranted">此面板不能更改 %1$s。没有任何更改。</string>
@@ -3859,6 +3860,7 @@
     <string name="panelChangeUsageUnit">用量的计量方式</string>
     <string name="panelChangeVoiceModel">语音模型</string>
     <string name="panelChangeWindowSize">文字大小</string>
+    <string name="panelChangeWindowTitleNamesView">Window title names the view</string>
     <string name="panelChangeWindowWash">窗口底色</string>
     <string name="panelCollapse">收起 %1$s</string>
     <string name="panelCommandGone">它的面板现在不在这里</string>
@@ -7236,6 +7238,8 @@
     <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
     <string name="settingsKeyboardLineEnders">Line enders</string>
     <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
+    <string name="settingsKeyboardNextTabFollowsView">Next tab follows the view</string>
+    <string name="settingsKeyboardNextTabFollowsViewDescription">Next tab and Previous tab move between the tabs of the view you are in, such as the conversation\'s Everything and Cards or the Settings tabs. Off, they move only between a task\'s tabs.</string>
     <string name="settingsKeyboardNoKey">无按键</string>
     <string name="settingsKeyboardNoMatch">没有匹配的命令</string>
     <string name="settingsKeyboardNotTyping">不在打字时</string>
@@ -7312,6 +7316,8 @@
     <string name="settingsKeyboardWarningOption">设为快捷键后，%1$s 将无法再在任何文本框中输入。</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s 会输入“%1$s”，设为快捷键后，任何文本框都无法再通过这个键输入它。</string>
     <string name="settingsKeyboardWhereLabel">%1$s 的 %2$s 在哪里生效</string>
+    <string name="settingsKeyboardWindowTitleNamesView">Window title names the view</string>
+    <string name="settingsKeyboardWindowTitleNamesViewDescription">The window\'s title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.</string>
     <string name="settingsLanguage">语言</string>
     <string name="settingsLanguageDefault">%1$s（默认）</string>
     <string name="settingsLanguageDescription">Infinitary 显示的文字，以及你的大副和船员给你写信时使用的语言。</string>

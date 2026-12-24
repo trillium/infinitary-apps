@@ -33,6 +33,7 @@ import {
   washValue,
 } from "./settingValues";
 import { DEFAULT_USAGE_UNIT, usageUnitSchema } from "./usage";
+import { viewFollowLines } from "./viewFollowActions";
 
 /** What a crew labels change's Activity line says each choice shows. */
 // i18n-exempt: a catalog action's Activity line without doneSaid stays English (docs/i18n.md, "Saved facts")
@@ -51,6 +52,7 @@ const CREW_LABEL_DONE: Record<CrewLabels, string> = {
 export const appearanceLines = {
   ...hatsLines,
   ...lineEnderLines,
+  ...viewFollowLines,
   "window-wash": {
     fields: ["washStrength"],
     area: "appearance",

@@ -29,6 +29,7 @@ import { useWindowedRows } from "../design/core/windowedRows";
 import { focusWithRing } from "../design/focus";
 import { SpokenMark } from "../design/voice/CallControls";
 import { answerCame } from "./answerCard";
+import { useConversationViewTabs } from "./areaTabs";
 import {
   type ConversationLoaded,
   conversationReadingPlaceId,
@@ -583,6 +584,13 @@ export function ConversationCard({
     if (entry.view === undefined && entry.opened === undefined && !answerCame(before, entry))
       landing.current = landingOf(entry);
   }
+  const chooseView = (next: ConversationView) => {
+    landing.current = VIEW_START[next];
+    setView(next);
+    useShellStore.getState().setConversationView(next);
+  };
+  // Next tab and Previous tab step Everything and Cards (docs/view-follow.md).
+  useConversationViewTabs(view, shown, chooseView);
   /** Whether the reader stands at the foot, where a new round keeps them. */
   const atFoot = useRef(visit?.atFoot ?? true);
   /** A pressed round not drawn yet when the open landed: brought into the drawn rounds, then landed on. */
@@ -829,11 +837,7 @@ export function ConversationCard({
               { value: "everything", label: m.shellConversationEverything() },
               { value: "cards", label: m.shellConversationCards() },
             ]}
-            onChange={(next) => {
-              landing.current = VIEW_START[next];
-              setView(next);
-              useShellStore.getState().setConversationView(next);
-            }}
+            onChange={chooseView}
           />
         </span>
       }

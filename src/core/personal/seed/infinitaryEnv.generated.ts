@@ -1662,6 +1662,7 @@ declare module "@infinitary/contracts" {
     | "model-pins"
     | "models-check"
     | "new-opens-cards"
+    | "next-tab-follows-view"
     | "notifications"
     | "panel"
     | "panel-collapse"
@@ -1692,6 +1693,7 @@ declare module "@infinitary/contracts" {
     | "usage-unit"
     | "voice-model"
     | "window-size"
+    | "window-title-names-view"
     | "window-wash";
 
   /**

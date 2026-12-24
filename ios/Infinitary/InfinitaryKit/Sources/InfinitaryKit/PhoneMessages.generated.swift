@@ -3568,6 +3568,7 @@ public enum PhoneMessages {
     public static func `panelChangeModelUseWhen`() -> String { PhoneWords.format("panelChangeModelUseWhen", []) }
     public static func `panelChangeModelsCheck`() -> String { PhoneWords.format("panelChangeModelsCheck", []) }
     public static func `panelChangeNewOpensCards`() -> String { PhoneWords.format("panelChangeNewOpensCards", []) }
+    public static func `panelChangeNextTabFollowsView`() -> String { PhoneWords.format("panelChangeNextTabFollowsView", []) }
     public static func `panelChangeNoDelete`() -> String { PhoneWords.format("panelChangeNoDelete", []) }
     public static func `panelChangeNotAsked`() -> String { PhoneWords.format("panelChangeNotAsked", []) }
     public static func `panelChangeNotGranted`(`setting`: String) -> String { PhoneWords.format("panelChangeNotGranted", [`setting`]) }
@@ -3602,6 +3603,7 @@ public enum PhoneMessages {
     public static func `panelChangeUsageUnit`() -> String { PhoneWords.format("panelChangeUsageUnit", []) }
     public static func `panelChangeVoiceModel`() -> String { PhoneWords.format("panelChangeVoiceModel", []) }
     public static func `panelChangeWindowSize`() -> String { PhoneWords.format("panelChangeWindowSize", []) }
+    public static func `panelChangeWindowTitleNamesView`() -> String { PhoneWords.format("panelChangeWindowTitleNamesView", []) }
     public static func `panelChangeWindowWash`() -> String { PhoneWords.format("panelChangeWindowWash", []) }
     public static func `panelCollapse`(`title`: String) -> String { PhoneWords.format("panelCollapse", [`title`]) }
     public static func `panelCommandGone`() -> String { PhoneWords.format("panelCommandGone", []) }
@@ -6750,6 +6752,8 @@ public enum PhoneMessages {
     public static func `settingsKeyboardLineEnderWordsDescription`() -> String { PhoneWords.format("settingsKeyboardLineEnderWordsDescription", []) }
     public static func `settingsKeyboardLineEnders`() -> String { PhoneWords.format("settingsKeyboardLineEnders", []) }
     public static func `settingsKeyboardLineEndersDescription`() -> String { PhoneWords.format("settingsKeyboardLineEndersDescription", []) }
+    public static func `settingsKeyboardNextTabFollowsView`() -> String { PhoneWords.format("settingsKeyboardNextTabFollowsView", []) }
+    public static func `settingsKeyboardNextTabFollowsViewDescription`() -> String { PhoneWords.format("settingsKeyboardNextTabFollowsViewDescription", []) }
     public static func `settingsKeyboardNoKey`() -> String { PhoneWords.format("settingsKeyboardNoKey", []) }
     public static func `settingsKeyboardNoMatch`() -> String { PhoneWords.format("settingsKeyboardNoMatch", []) }
     public static func `settingsKeyboardNotTyping`() -> String { PhoneWords.format("settingsKeyboardNotTyping", []) }
@@ -6826,6 +6830,8 @@ public enum PhoneMessages {
     public static func `settingsKeyboardWarningOption`(`key`: String) -> String { PhoneWords.format("settingsKeyboardWarningOption", [`key`]) }
     public static func `settingsKeyboardWarningOptionTypes`(`character`: String, `key`: String) -> String { PhoneWords.format("settingsKeyboardWarningOptionTypes", [`character`, `key`]) }
     public static func `settingsKeyboardWhereLabel`(`command`: String, `key`: String) -> String { PhoneWords.format("settingsKeyboardWhereLabel", [`command`, `key`]) }
+    public static func `settingsKeyboardWindowTitleNamesView`() -> String { PhoneWords.format("settingsKeyboardWindowTitleNamesView", []) }
+    public static func `settingsKeyboardWindowTitleNamesViewDescription`() -> String { PhoneWords.format("settingsKeyboardWindowTitleNamesViewDescription", []) }
     public static func `settingsLanguage`() -> String { PhoneWords.format("settingsLanguage", []) }
     public static func `settingsLanguageDefault`(`language`: String) -> String { PhoneWords.format("settingsLanguageDefault", [`language`]) }
     public static func `settingsLanguageDescription`() -> String { PhoneWords.format("settingsLanguageDescription", []) }
@@ -12863,6 +12869,7 @@ extension PhoneWords {
         "panelChangeModelUseWhen": [],
         "panelChangeModelsCheck": [],
         "panelChangeNewOpensCards": [],
+        "panelChangeNextTabFollowsView": [],
         "panelChangeNoDelete": [],
         "panelChangeNotAsked": [],
         "panelChangeNotGranted": ["setting"],
@@ -12897,6 +12904,7 @@ extension PhoneWords {
         "panelChangeUsageUnit": [],
         "panelChangeVoiceModel": [],
         "panelChangeWindowSize": [],
+        "panelChangeWindowTitleNamesView": [],
         "panelChangeWindowWash": [],
         "panelCollapse": ["title"],
         "panelCommandGone": [],
@@ -16045,6 +16053,8 @@ extension PhoneWords {
         "settingsKeyboardLineEnderWordsDescription": [],
         "settingsKeyboardLineEnders": [],
         "settingsKeyboardLineEndersDescription": [],
+        "settingsKeyboardNextTabFollowsView": [],
+        "settingsKeyboardNextTabFollowsViewDescription": [],
         "settingsKeyboardNoKey": [],
         "settingsKeyboardNoMatch": [],
         "settingsKeyboardNotTyping": [],
@@ -16121,6 +16131,8 @@ extension PhoneWords {
         "settingsKeyboardWarningOption": ["key"],
         "settingsKeyboardWarningOptionTypes": ["character", "key"],
         "settingsKeyboardWhereLabel": ["command", "key"],
+        "settingsKeyboardWindowTitleNamesView": [],
+        "settingsKeyboardWindowTitleNamesViewDescription": [],
         "settingsLanguage": [],
         "settingsLanguageDefault": ["language"],
         "settingsLanguageDescription": [],

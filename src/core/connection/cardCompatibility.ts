@@ -76,6 +76,10 @@ export const HATS_LINE_HEIGHT = contractChange("hats-line-height");
 export const CURSORLESS_CARD_CURSOR = contractChange("cursorless-card-cursor");
 /** The Fast path presses on a task's record, rows and tiles, in the look (`fast-path-presses.md`). */
 export const FAST_PATH_PRESSES = contractChange("fast-path-presses");
+/** The window title naming the view, in the look (`window-title-names-view.md`). */
+export const WINDOW_TITLE_NAMES_VIEW = contractChange("window-title-names-view");
+/** Next tab following the view, in the look (`next-tab-follows-view.md`). */
+export const NEXT_TAB_FOLLOWS_VIEW = contractChange("next-tab-follows-view");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
 /** Sizes below 100 in the look (`smaller-sizes.md`). */

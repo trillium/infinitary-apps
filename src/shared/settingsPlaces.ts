@@ -268,6 +268,16 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   { section: "keyboard", item: "keyboard-typing-mark", title: m.settingsKeyboardTypingMark },
   { section: "keyboard", item: "line-enders", title: m.settingsKeyboardLineEnders },
   { section: "keyboard", item: "line-ender-words", title: m.settingsKeyboardLineEnderWords },
+  {
+    section: "keyboard",
+    item: "window-title-names-view",
+    title: m.settingsKeyboardWindowTitleNamesView,
+  },
+  {
+    section: "keyboard",
+    item: "next-tab-follows-view",
+    title: m.settingsKeyboardNextTabFollowsView,
+  },
   { section: "keyboard", item: "cursorless", title: m.settingsKeyboardCursorless },
   {
     section: "keyboard",

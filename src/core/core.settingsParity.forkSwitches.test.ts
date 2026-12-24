@@ -250,4 +250,29 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     });
     expect(on.lines).toEqual(["line enders on"]);
   });
+
+  // The captain's ask for a window title that names the view and a Next tab that follows it, reached
+  // by typed words: the first mate reads each on in a fresh home and turns it off and on as its
+  // Settings switch does.
+  it.each([
+    ["window-title-names-view", "windowTitleNamesView", "window title naming the view"],
+    ["next-tab-follows-view", "nextTabFollowsView", "Next tab following the view"],
+  ] as const)(
+    "reads %s on, and turns it off and on as its Settings switch does",
+    async (action, field, words) => {
+      const line = async () =>
+        JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+          (each: { action: string }) => each.action === action,
+        ).current;
+      const was = await appearance();
+      expect(await line()).toEqual({ on: true });
+      const off = await asked(action, { on: false });
+      expect(await appearance()).toEqual({ ...was, [field]: false });
+      expect(off.lines).toEqual([`${words} off`]);
+      expect(await line()).toEqual({ on: false });
+      const on = await asked(action, { on: true });
+      expect(await appearance()).toEqual(was);
+      expect(on.lines).toEqual([`${words} on`]);
+    },
+  );
 });

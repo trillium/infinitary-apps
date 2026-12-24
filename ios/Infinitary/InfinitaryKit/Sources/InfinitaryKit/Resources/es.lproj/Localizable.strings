@@ -3434,6 +3434,7 @@
 "panelChangeModelUseWhen" = "Cuándo se puede usar un modelo";
 "panelChangeModelsCheck" = "Buscar modelos nuevos";
 "panelChangeNewOpensCards" = "Abrir las tarjetas nuevas desde el número de nuevas";
+"panelChangeNextTabFollowsView" = "Next tab follows the view";
 "panelChangeNoDelete" = "Un panel nunca borra nada tuyo. No se cambió nada.";
 "panelChangeNotAsked" = "Solo tu propio clic o pulsación de tecla en este panel cambia un ajuste. No se cambió nada.";
 "panelChangeNotGranted" = "Este panel no puede cambiar %1$@. No se cambió nada.";
@@ -3468,6 +3469,7 @@
 "panelChangeUsageUnit" = "Cómo se cuenta el uso";
 "panelChangeVoiceModel" = "Modelo de voz";
 "panelChangeWindowSize" = "Tamaño del texto";
+"panelChangeWindowTitleNamesView" = "Window title names the view";
 "panelChangeWindowWash" = "Velo de la ventana";
 "panelCollapse" = "Contraer %1$@";
 "panelCommandGone" = "Su panel no está aquí ahora";
@@ -6502,6 +6504,8 @@
 "settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
 "settingsKeyboardLineEnders" = "Line enders";
 "settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
+"settingsKeyboardNextTabFollowsView" = "Next tab follows the view";
+"settingsKeyboardNextTabFollowsViewDescription" = "Next tab and Previous tab move between the tabs of the view you are in, such as the conversation's Everything and Cards or the Settings tabs. Off, they move only between a task's tabs.";
 "settingsKeyboardNoKey" = "Sin tecla";
 "settingsKeyboardNoMatch" = "Ningún comando coincide";
 "settingsKeyboardNotTyping" = "Cuando no escribes";
@@ -6578,6 +6582,8 @@
 "settingsKeyboardWarningOption" = "%1$@ dejará de escribir en cualquier campo de texto en cuanto sea un atajo.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ escribe «%1$@», y ningún campo de texto lo aceptará de esta tecla en cuanto sea un atajo.";
 "settingsKeyboardWhereLabel" = "Dónde funciona %2$@ para %1$@";
+"settingsKeyboardWindowTitleNamesView" = "Window title names the view";
+"settingsKeyboardWindowTitleNamesViewDescription" = "The window's title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.";
 "settingsLanguage" = "Idioma";
 "settingsLanguageDefault" = "%1$@ (predeterminado)";
 "settingsLanguageDescription" = "Las palabras que muestra Infinitary y el idioma en que te escriben tu primer oficial y tu tripulación.";

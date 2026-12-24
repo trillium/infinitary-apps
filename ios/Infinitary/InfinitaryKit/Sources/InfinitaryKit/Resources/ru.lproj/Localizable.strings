@@ -3434,6 +3434,7 @@
 "panelChangeModelUseWhen" = "Когда можно использовать модель";
 "panelChangeModelsCheck" = "Проверить наличие новых моделей";
 "panelChangeNewOpensCards" = "Открывать новые карточки по их числу";
+"panelChangeNextTabFollowsView" = "Next tab follows the view";
 "panelChangeNoDelete" = "Панель никогда не удаляет ваши данные. Ничего не изменено.";
 "panelChangeNotAsked" = "Настройку меняет только ваш собственный клик или нажатие клавиши в этой панели. Ничего не изменено.";
 "panelChangeNotGranted" = "Эта панель не может менять настройку %1$@. Ничего не изменено.";
@@ -3468,6 +3469,7 @@
 "panelChangeUsageUnit" = "Как считается использование";
 "panelChangeVoiceModel" = "Голосовая модель";
 "panelChangeWindowSize" = "Размер текста";
+"panelChangeWindowTitleNamesView" = "Window title names the view";
 "panelChangeWindowWash" = "Тонировка окна";
 "panelCollapse" = "Свернуть панель %1$@";
 "panelCommandGone" = "Панели этой команды сейчас нет";
@@ -6502,6 +6504,8 @@
 "settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
 "settingsKeyboardLineEnders" = "Line enders";
 "settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
+"settingsKeyboardNextTabFollowsView" = "Next tab follows the view";
+"settingsKeyboardNextTabFollowsViewDescription" = "Next tab and Previous tab move between the tabs of the view you are in, such as the conversation's Everything and Cards or the Settings tabs. Off, they move only between a task's tabs.";
 "settingsKeyboardNoKey" = "Нет клавиши";
 "settingsKeyboardNoMatch" = "Нет подходящих команд";
 "settingsKeyboardNotTyping" = "Не во время набора";
@@ -6578,6 +6582,8 @@
 "settingsKeyboardWarningOption" = "Как только %1$@ станет сочетанием для команды, в текстовых полях оно больше ничего не напечатает.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ печатает «%1$@»; как только это сочетание станет командой, ни одно текстовое поле больше не получит от него этот символ.";
 "settingsKeyboardWhereLabel" = "Где работает %2$@ для команды «%1$@»";
+"settingsKeyboardWindowTitleNamesView" = "Window title names the view";
+"settingsKeyboardWindowTitleNamesViewDescription" = "The window's title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.";
 "settingsLanguage" = "Язык";
 "settingsLanguageDefault" = "%1$@ (по умолчанию)";
 "settingsLanguageDescription" = "Язык надписей Infinitary и язык, на котором вам пишут старпом и экипаж.";

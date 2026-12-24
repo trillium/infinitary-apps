@@ -338,11 +338,13 @@ describe("the hold on the fork's pull-request-only pushes (scripts/journey-statu
     const none = await step(at, ["branch", "--base", base], undefined, {
       env: { ...RUN, HOLD_PENDING: "true" },
     });
+    expect(none.code).toBe(0);
     expect(none.posted).toEqual([]);
     const plain = await step(at, ["branch", "--base", base], undefined, {
       held: { [head]: [failed] },
       env: RUN,
     });
+    expect(plain.code).toBe(0);
     expect(plain.posted).toEqual([]);
   });
 });

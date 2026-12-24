@@ -1,0 +1,39 @@
+# A pull request's version holds until GitHub lists its ci run
+
+- Status: kept (upstream main a5f3b9c006 has no such check)
+- Commits: none yet (named once it lands on the fork's main)
+- Upstream change: none
+- Present in the tree: `.github/workflows/fork-ci-listed.yml` `scripts/fork-ci-listed.mjs` `tests/fork-ci-listed.test.ts` `.github/actions-event-policy.json` `docs/testing.md` `docs/public-ci.md` `release-notes/changes/fork-ci-listed.json`
+
+## What
+
+Every version of a pull request on the fork, `trillium/infinitary-apps`, gets one more check, `Pull request · Wait for the ci run`.
+It starts on `pull_request_target`, so GitHub lists it with the quick checks the moment a pull request opens, is reopened or gets a push.
+It reads `ci.yml`'s runs every 10 seconds and passes once GitHub lists a `pull_request` run at the event's commit, from the pull request's branch; a run of a branch push, or at another commit, does not count.
+While it runs, the app reads the version's checks as still running, so no merge goes out; from then on, the ci run's own row holds the version until that run finishes, as it always did.
+When GitHub lists no ci run within 15 minutes, it fails, and the version holds as failed: GitHub starts no `pull_request` run while a pull request conflicts with its base, or for a commit whose message asks to skip ci. Running the job again once the run is listed passes it.
+It runs on GitHub's hosted `ubuntu-24.04`, checks out only its script from the default branch and reads only run lists.
+
+## Why
+
+GitHub lists a pull request's `pull_request` runs, ci's among them, only once it has made the pull request's merge commit, while `pull_request_target` runs list at once.
+On the fork the three quick checks (the check-file flag, the Careful review check and the contributor agreement) run on its own Linux runner and finish in seconds, so for up to two minutes a version's listed checks had all finished and the app read it as passed.
+Between Dec 22 and Dec 24 GitHub listed ci a median 2 seconds after the quick checks, but 13 of 42 versions waited more than 30 seconds and the longest 116.
+Two pull requests merged in that gap: #335 merged 32 seconds before GitHub listed its ci run, and #394's merge was approved 17 seconds before its ci run was listed; that run then failed its browser tests.
+A branch rule on main requiring a ci check would hold the merge too, but the app reads a required check that has not reported as one nothing is running for, so the crewmate would be told to read once more and then report a blocker, and the fork ledger's pushes to main would need a way past the rule.
+The gap is upstream's too, for any project whose pull request checks include a quick one beside slower `pull_request` runs; the fork does not change the app's reading for it.
+
+## For the merge
+
+`.github/actions-event-policy.json` lists `.github/workflows/fork-ci-listed.yml` as a fourth path, since `tests/actions-event-policy.test.ts` holds that file to every workflow that starts on `pull_request_target`; the fork's own Actions policy on GitHub allows every event on every workflow, so the file is the only place that names it. A merge that takes upstream's version of the file puts the line back.
+`docs/public-ci.md`, "The pull request event policy", and `docs/testing.md`, "What a pull request runs", each have one sentence beginning "In the fork" that a merge keeping upstream's version puts back.
+`tests/fork-ci-listed.test.ts` fails when `ci.yml`'s `pull_request` trigger starts on an event this workflow does not, so a merge that changes ci's events changes this workflow's in the same change.
+An upstream pull request leaves all of these lines out.
+
+## Turning it back
+
+Delete `.github/workflows/fork-ci-listed.yml`, its script and test, and its line in `.github/actions-event-policy.json`, or disable the workflow with `PUT repos/trillium/infinitary-apps/actions/workflows/fork-ci-listed.yml/disable`.
+
+## Where it lives
+
+.github/workflows/fork-ci-listed.yml, scripts/fork-ci-listed.mjs, tests/fork-ci-listed.test.ts, .github/actions-event-policy.json (one path), docs/testing.md and docs/public-ci.md (one sentence each), release-notes/changes/fork-ci-listed.json.

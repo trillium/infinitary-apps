@@ -29,6 +29,7 @@ Vision and interaction: `.claude/skills/infinitary-design/readme.md`.
 ## Rules no check will stop you from breaking
 
 - **Signing.** Never package with release `electron-builder.yml`; leave `pnpm dev`, `pnpm codesign:local`, `pnpm package:mac` and a packaging run with `electron-builder.fork.yml` to the person (`docs/local-code-signing.md`, "In a crewmate's working copy").
+- **The nightly home install** (fork only) runs `scripts/fork-home-install.sh` under the captain's standing direction `d:fork-always-sign-and-install`, which covers its signing and install without a card (`docs/rebuild.md`, "The nightly home install").
 - **Replacing the running app.** Never `mv`, `ditto` or `cp` a bundle in a home's app folder by hand, which crashed the run agent (FORK-168): install and switch only through `scripts/app-switch.sh`, outside the app's own process tree (`docs/rebuild.md`, "Switching between two builds").
 - **A fix for a live outage** reaches the Mac through `scripts/app-hotfix.sh`, built from the running commit, never by waiting for main; its packaging run signs only where the captain's standing direction for that Mac covers it (`docs/rebuild.md`, "The hotfix lane").
 - **Sign-ins.** No real Claude sign-in or home folders in tests or probes; use `tests/e2e/launch.ts` (`docs/e2e-contracts.md`, `docs/claude-client.md`) and follow the [lab-copy safeguards](docs/testing.md#copying-a-real-record-for-a-lab-run).

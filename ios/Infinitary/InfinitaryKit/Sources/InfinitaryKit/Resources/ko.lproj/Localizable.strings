@@ -1326,6 +1326,8 @@
 "commandCallToggleWords" = "음성, 대화, 전화, 말하기, 끊기";
 "commandCancel" = "취소";
 "commandCancelWords" = "나가기, 닫기, 뒤로";
+"commandCardsBack" = "Go back to the last card you used";
+"commandCardsBackWords" = "back, previous, last, history, return, undo";
 "commandCardsChoice1" = "추천 선택지 누르기";
 "commandCardsChoice1Words" = "카드, 버튼, 기본, 첫째";
 "commandCardsChoice2" = "두 번째 선택지 누르기";
@@ -3351,6 +3353,7 @@
 "panelChangeAutomationPauseAll" = "모든 자동화 일시 중지";
 "panelChangeAutomationState" = "자동화 일시 중지 또는 재개";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "카드 크기";
 "panelChangeChoiceLeavesAtOnce" = "선택하면 바로 다음 카드로 이동";
 "panelChangeCopyStop" = "다른 컴퓨터의 사본 보관 중지";
@@ -4727,6 +4730,7 @@
 "refuseARecordingIsRunning" = "녹음 중이에요";
 "refuseBrowserTabCannotBeFound" = "브라우저 탭은 페이지의 그림이라 그 안의 단어는 찾을 수 없어요";
 "refuseCallsAreNotInThisBuild" = "이 빌드에는 통화가 없어요";
+"refuseCardBackIsOff" = "Going back to the last card is off in Settings, Appearance";
 "refuseCardIsComingUp" = "카드가 아직 나타나는 중이에요";
 "refuseCloseTheOpenDialogFirst" = "열린 대화상자를 먼저 닫으세요";
 "refuseCommandSearchIsOpen" = "명령 검색이 열려 있어요";
@@ -4744,6 +4748,7 @@
 "refuseNoCardIsShown" = "표시된 카드가 없어요";
 "refuseNoCardIsShownOrPutAside" = "표시된 카드도 치워 둔 카드도 없어요";
 "refuseNoCardThreadIsReadAboveIts" = "최신 메시지보다 위를 읽고 있는 카드 스레드가 없어요";
+"refuseNoCardToGoBackTo" = "No earlier card to go back to";
 "refuseNoCardsAreOpen" = "열린 카드가 없습니다";
 "refuseNoKeyForCommand" = "지금은 키가 없어 누를 것이 없습니다";
 "refuseNoMessageFieldFocused" = "커서가 있는 메시지 입력란이 필요합니다";
@@ -5084,6 +5089,8 @@
 "settingsAddRepositoryNew" = "새 저장소";
 "settingsAddRepositoryNext" = "여기서 추가한 저장소는 %2$@에 들어가고, 그 작업은 작업 키 %1$@를 써요.";
 "settingsAddRepositoryTitle" = "저장소 추가";
+"settingsAppearanceCardBack" = "Go back to the last card you used";
+"settingsAppearanceCardBackDescription" = "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.";
 "settingsAppearanceCardFull" = "전체";
 "settingsAppearanceCardMaximized" = "최대화";
 "settingsAppearanceCardSize" = "기본 카드 크기";

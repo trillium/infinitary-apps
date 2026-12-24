@@ -123364,6 +123364,9 @@
           "choiceLeavesAtOnce": {
             "type": "boolean"
           },
+          "cardBack": {
+            "type": "boolean"
+          },
           "buildContents": {
             "type": "boolean"
           },
@@ -136248,6 +136251,9 @@
               "choiceLeavesAtOnce": {
                 "type": "boolean"
               },
+              "cardBack": {
+                "type": "boolean"
+              },
               "buildContents": {
                 "type": "boolean"
               },
@@ -138268,6 +138274,9 @@
             "type": "boolean"
           },
           "choiceLeavesAtOnce": {
+            "type": "boolean"
+          },
+          "cardBack": {
             "type": "boolean"
           },
           "buildContents": {
@@ -140947,6 +140956,9 @@
                 "type": "boolean"
               },
               "choiceLeavesAtOnce": {
+                "type": "boolean"
+              },
+              "cardBack": {
                 "type": "boolean"
               },
               "buildContents": {
@@ -165069,6 +165081,7 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "card-back",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
@@ -165791,6 +165804,7 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "card-back",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
@@ -166732,6 +166746,7 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "card-back",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
@@ -200825,6 +200840,7 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "card-back",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
@@ -201547,6 +201563,7 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "card-back",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
@@ -202348,6 +202365,7 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "card-back",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
@@ -202889,6 +202907,9 @@
                 "type": "boolean"
               },
               "choiceLeavesAtOnce": {
+                "type": "boolean"
+              },
+              "cardBack": {
                 "type": "boolean"
               },
               "buildContents": {

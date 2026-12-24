@@ -29,7 +29,8 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  *   Not walked here: the window closed answer ("no page"), which the window
  *   command's unit tests cover.
  * - Also walked: a card gone to by its id with `window run cards.go-to --target`, and
- *   its Done pressed from the command (`cards.done`); an unknown id exits 2 and an
+ *   its Done pressed from the command (`cards.done`), then gone back to with `cards.back`,
+ *   which exits 1 with the window's reason while no card was used; an unknown id exits 2 and an
  *   unknown screen exits 2, a screen with no live connection exits 1.
  * - Also walked: `card open --newest` shows the card created last, which the stack
  *   would show last, the captain's one command for the most recently created card.
@@ -195,6 +196,11 @@ test("the outside command goes to a card by its id and presses its Done", async 
   expect(shut.exitCode, shut.stdout).toBe(1);
   expect(shut.stdout).toContain("Infinitary is not open on iphone.");
 
+  // No card was used in this window yet, so there is none to go back to.
+  const early = await run(line, ["window", "run", "cards.back"]);
+  expect(early.exitCode, early.stdout).toBe(1);
+  expect(early.stdout).toContain(m.refuseNoCardToGoBackTo());
+
   // The second card is gone to by its id, and its Done leaves it while the first stays.
   const went = await run(line, ["window", "run", "cards.go-to", "--target", "note-second"]);
   expect(went.exitCode, went.stdout).toBe(0);
@@ -205,6 +211,12 @@ test("the outside command goes to a card by its id and presses its Done", async 
   expect(done.exitCode, done.stdout).toBe(0);
   await expectNoCard(page, seeded.second);
   await expect(shownCard(page, seeded.first)).toBeVisible();
+
+  // Going back shows the card just finished, closed, in front of the one that was up.
+  await cardsArrived(app);
+  const back = await run(line, ["window", "run", "cards.back"]);
+  expect(back.exitCode, back.stdout).toBe(0);
+  await expect(page.locator('[data-past-card="note-second"]')).toBeVisible();
 });
 
 test("the outside command opens the card created last", async () => {

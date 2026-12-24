@@ -92,6 +92,7 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "account-use-when": "shared",
   "new-opens-cards": "window",
   "choice-leaves-at-once": "window",
+  "card-back": "window",
   "build-contents": "window",
   "crew-finishes-declared": "window",
   "send-opens-conversation": "window",

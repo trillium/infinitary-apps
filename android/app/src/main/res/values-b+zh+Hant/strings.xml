@@ -1557,6 +1557,8 @@
     <string name="commandCallToggleWords">語音, 說話, 電話, 講話, 掛斷</string>
     <string name="commandCancel">取消</string>
     <string name="commandCancelWords">跳出, 關閉, 返回</string>
+    <string name="commandCardsBack">Go back to the last card you used</string>
+    <string name="commandCardsBackWords">back, previous, last, history, return, undo</string>
     <string name="commandCardsChoice1">按下建議的選項</string>
     <string name="commandCardsChoice1Words">卡片, 按鈕, 預設, 第一個</string>
     <string name="commandCardsChoice2">按下第二個選項</string>
@@ -3742,6 +3744,7 @@
     <string name="panelChangeAutomationPauseAll">暫停所有自動化</string>
     <string name="panelChangeAutomationState">暫停或恢復自動化</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">卡片大小</string>
     <string name="panelChangeChoiceLeavesAtOnce">選擇後立即前往下一張卡片</string>
     <string name="panelChangeCopyStop">停止在另一台電腦上保留副本</string>
@@ -5331,6 +5334,7 @@
     <string name="refuseARecordingIsRunning">正在錄音</string>
     <string name="refuseBrowserTabCannotBeFound">瀏覽器分頁顯示的是網頁的圖片，因此無法尋找其中的文字</string>
     <string name="refuseCallsAreNotInThisBuild">這個版本沒有通話功能</string>
+    <string name="refuseCardBackIsOff">Going back to the last card is off in Settings, Appearance</string>
     <string name="refuseCardIsComingUp">卡片正在顯示</string>
     <string name="refuseCloseTheOpenDialogFirst">請先關閉開啟中的對話框</string>
     <string name="refuseCommandSearchIsOpen">指令搜尋已開啟</string>
@@ -5348,6 +5352,7 @@
     <string name="refuseNoCardIsShown">目前沒有顯示卡片</string>
     <string name="refuseNoCardIsShownOrPutAside">目前沒有顯示或放到一旁的卡片</string>
     <string name="refuseNoCardThreadIsReadAboveIts">沒有卡片討論串停在最新訊息之前</string>
+    <string name="refuseNoCardToGoBackTo">No earlier card to go back to</string>
     <string name="refuseNoCardsAreOpen">沒有開啟的卡片</string>
     <string name="refuseNoKeyForCommand">現在沒有按鍵，所以無從按下</string>
     <string name="refuseNoMessageFieldFocused">需要游標所在的訊息輸入框</string>
@@ -5730,6 +5735,8 @@
     <string name="settingsAddRepositoryNew">新增存放庫</string>
     <string name="settingsAddRepositoryNext">在這裡加入的存放庫會成為 %2$s 的一部分，它的任務使用任務編號前綴 %1$s。</string>
     <string name="settingsAddRepositoryTitle">加入存放庫</string>
+    <string name="settingsAppearanceCardBack">Go back to the last card you used</string>
+    <string name="settingsAppearanceCardBackDescription">Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.</string>
     <string name="settingsAppearanceCardFull">全寬</string>
     <string name="settingsAppearanceCardMaximized">最大化</string>
     <string name="settingsAppearanceCardSize">預設卡片大小</string>

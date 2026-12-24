@@ -50,6 +50,8 @@
   "settingsAddRepositoryNew": "New repository",
   "settingsAddRepositoryNext": "A repository added here joins {project}, and its tasks take the task key {key}.",
   "settingsAddRepositoryTitle": "Add a repository",
+  "settingsAppearanceCardBack": "Go back to the last card you used",
+  "settingsAppearanceCardBackDescription": "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.",
   "settingsAppearanceCardFull": "Full",
   "settingsAppearanceCardMaximized": "Maximized",
   "settingsAppearanceCardSize": "Default card size",

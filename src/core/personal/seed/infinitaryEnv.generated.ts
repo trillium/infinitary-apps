@@ -1569,6 +1569,7 @@ declare module "@infinitary/contracts" {
     | "automation-pause-all"
     | "automation-state"
     | "build-contents"
+    | "card-back"
     | "card-size"
     | "choice-leaves-at-once"
     | "copy-stop"

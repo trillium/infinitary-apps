@@ -205,6 +205,7 @@ describe("the command catalog", () => {
       "cards.previous",
       "cards.next",
       "cards.next-new",
+      "cards.back", // The captain's ask for a "card back" command, 2026-12-23.
       "cards.view",
       // INF-10197's approved plan: the conversation is the center's third view, stepped to by ⌥⌘← and ⌥⌘→.
       "views.left",

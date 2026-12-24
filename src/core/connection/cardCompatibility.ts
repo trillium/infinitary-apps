@@ -62,6 +62,8 @@ export const SIDE_BY_SIDE_VIEWS = contractChange("side-by-side-views");
 export const NEW_OPENS_CARDS = contractChange("new-opens-cards");
 /** A choice leaving its card at once, in the look (`choice-leaves-at-once.md`). */
 export const CHOICE_LEAVES_AT_ONCE = contractChange("choice-leaves-at-once");
+/** Going back to the last card used, in the look (`card-back.md`). */
+export const CARD_BACK = contractChange("card-back");
 /** The app finishing what a crewmate declared, in the look (`crew-finishes-declared.md`). */
 export const CREW_FINISHES_DECLARED = contractChange("crew-finishes-declared");
 /** The list of what a build adds, in the look (`build-contents.md`). */

@@ -87,6 +87,8 @@ clientCopyStepCurrent
 clientCopyStepDone
 clientCopyStepNext
 clientCopyStepSkipped
+commandCardsBack
+commandCardsBackWords
 commandCardsSnooze
 commandCardsSnoozeHour
 commandCardsSnoozeTomorrow
@@ -256,6 +258,7 @@ menuExportTrail
 nowPanelRowSnoozedUntil
 panelChangeAccountUseWhen
 panelChangeBuildContents
+panelChangeCardBack
 panelChangeChoiceLeavesAtOnce
 panelChangeCrewFinishesDeclared
 panelChangeCrewSimpleOnly
@@ -303,10 +306,12 @@ placeUseWhenWaitModelsDays
 placeUseWhenWaitModelsLater
 placeUseWhenWaitModelsOpen
 placeUseWhenWaitOpen
+refuseCardBackIsOff
 refuseCursorlessIsOff
 refuseHatsAreHidden
 refuseHatsInBrowserPage
 refuseNoCardIsNew
+refuseNoCardToGoBackTo
 refuseNoKeyForCommand
 refuseNoMessageFieldFocused
 refuseNoPanelsToGoTo
@@ -344,6 +349,8 @@ secretsAskTemplateIntro
 secretsAskUnreadableHow
 secretsAskUnreadableTitle
 secretsDroppedKept
+settingsAppearanceCardBack
+settingsAppearanceCardBackDescription
 settingsAppearanceChoiceLeavesAtOnce
 settingsAppearanceChoiceLeavesAtOnceDescription
 settingsAppearanceCrewFinishesDeclared

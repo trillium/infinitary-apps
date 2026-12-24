@@ -96,6 +96,7 @@ export type RefusalState = Pick<
       | "listOpen"
       | "viewBand"
       | "newOpensCards"
+      | "cardBack"
     >
   >;
 
@@ -110,6 +111,8 @@ export type WindowFacts = {
   viewerOpen?: boolean;
   /** This window keeps an interaction trail to export: the app's own windows do, a browser page does not. */
   trailKept?: boolean;
+  /** A card was used before the one on screen (./cardBack.ts). */
+  cardBack?: boolean;
   /** The selection is not the stage entry that finished appearing. */
   cardArriving?: boolean;
   /** The shown Browser tab offers Point at over its page. */
@@ -452,6 +455,11 @@ const REFUSALS: Readonly<
     return newCardIndex(shown, at, s.unreadCardIds, s.newPass) < 0
       ? m.refuseEachNewCardWasAlreadyShown()
       : null;
+  },
+  // From anywhere, Settings included, as Go to a card is.
+  "cards.back": (s, facts) => {
+    if (s.cardBack === false) return m.refuseCardBackIsOff();
+    return facts.cardBack ? null : m.refuseNoCardToGoBackTo();
   },
   // A saved look, chosen from anywhere, as the crew grouping is.
   "cards.view": () => null,

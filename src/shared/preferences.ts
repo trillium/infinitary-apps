@@ -264,6 +264,13 @@ export const appearanceSchema = z.strictObject({
    */
   choiceLeavesAtOnce: z.boolean().optional(),
   /**
+   * Whether Go back to the last card you used works (docs/keyboard.md, "Going
+   * back to a card"). Missing means on, on a fresh install and an older one.
+   * The core keeps it in a row of its own, written only while off, so an
+   * older build never meets it.
+   */
+  cardBack: z.boolean().optional(),
+  /**
    * Whether Settings lists what this build adds to the upstream version it
    * stands on (docs/alpha.md, "Fork versions"). Missing means on, on a fresh
    * install and an older one. The core keeps it in a row of its own, written

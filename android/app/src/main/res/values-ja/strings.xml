@@ -1557,6 +1557,8 @@
     <string name="commandCallToggleWords">音声, 話す, 電話, しゃべる, 切る</string>
     <string name="commandCancel">キャンセル</string>
     <string name="commandCancelWords">エスケープ, 閉じる, 戻る</string>
+    <string name="commandCardsBack">Go back to the last card you used</string>
+    <string name="commandCardsBackWords">back, previous, last, history, return, undo</string>
     <string name="commandCardsChoice1">推奨の選択肢を押す</string>
     <string name="commandCardsChoice1Words">カード, ボタン, 既定, 最初</string>
     <string name="commandCardsChoice2">2番目の選択肢を押す</string>
@@ -3742,6 +3744,7 @@
     <string name="panelChangeAutomationPauseAll">すべての自動化を一時停止</string>
     <string name="panelChangeAutomationState">自動化の一時停止と再開</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">カードのサイズ</string>
     <string name="panelChangeChoiceLeavesAtOnce">選んだらすぐ次のカードへ進む</string>
     <string name="panelChangeCopyStop">別のコンピュータでのコピー保持をやめる</string>
@@ -5331,6 +5334,7 @@
     <string name="refuseARecordingIsRunning">録音中です</string>
     <string name="refuseBrowserTabCannotBeFound">ブラウザタブはページの画像なので、その言葉は検索できません</string>
     <string name="refuseCallsAreNotInThisBuild">このビルドには通話がありません</string>
+    <string name="refuseCardBackIsOff">Going back to the last card is off in Settings, Appearance</string>
     <string name="refuseCardIsComingUp">カードはまだ表示中です</string>
     <string name="refuseCloseTheOpenDialogFirst">開いているダイアログを先に閉じてください</string>
     <string name="refuseCommandSearchIsOpen">コマンド検索が開いています</string>
@@ -5348,6 +5352,7 @@
     <string name="refuseNoCardIsShown">カードが表示されていません</string>
     <string name="refuseNoCardIsShownOrPutAside">表示中のカードも脇に置いたカードもありません</string>
     <string name="refuseNoCardThreadIsReadAboveIts">最新メッセージより上を読んでいるカードのスレッドはありません</string>
+    <string name="refuseNoCardToGoBackTo">No earlier card to go back to</string>
     <string name="refuseNoCardsAreOpen">開いているカードはありません</string>
     <string name="refuseNoKeyForCommand">今はキーがないため、押すものがありません</string>
     <string name="refuseNoMessageFieldFocused">カーソルがあるメッセージ欄が必要です</string>
@@ -5730,6 +5735,8 @@
     <string name="settingsAddRepositoryNew">新しいリポジトリ</string>
     <string name="settingsAddRepositoryNext">ここで追加したリポジトリは %2$s に加わり、そのタスクはタスクキー %1$s を使います。</string>
     <string name="settingsAddRepositoryTitle">リポジトリを追加</string>
+    <string name="settingsAppearanceCardBack">Go back to the last card you used</string>
+    <string name="settingsAppearanceCardBackDescription">Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.</string>
     <string name="settingsAppearanceCardFull">フル</string>
     <string name="settingsAppearanceCardMaximized">最大化</string>
     <string name="settingsAppearanceCardSize">カードの標準サイズ</string>

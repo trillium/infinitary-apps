@@ -188,6 +188,16 @@ The card leaves your stack and waits in the list's put-aside group and under Wai
 When the time comes it returns on top as a new card, and opening it early ends the snooze.
 In a terminal, `infinitary-axi card act <card id> snooze --until tomorrow` does the same, and with no `--until` it snoozes for 1 hour.
 
+## Going back to a card
+
+Press ⌥⌘B (Ctrl+Alt+B on Linux and Windows) to see the last card you used: one you pressed, filled in, replied on or opened in this window.
+Press it again for the card you used before that one.
+In command search it is **Go back to the last card you used**.
+A card you already answered opens read-only with the choice you made, and closing it returns you to the card you came from.
+A card you put aside comes back to the stack.
+With [Talon](https://talonvoice.com), copy `talon/infinitary_app.py` and `talon/infinitary_card_back.talon` from the project's repository into your Talon user folder and say "card back".
+To turn it off, use **Go back to the last card you used** in Settings, Appearance.
+
 ## Maximizing a card
 
 **Maximize card**, the arrows just before the minus in a card's corner, gives the card the window's full height for a long read; press **Restore card** or Esc to give it its usual size.

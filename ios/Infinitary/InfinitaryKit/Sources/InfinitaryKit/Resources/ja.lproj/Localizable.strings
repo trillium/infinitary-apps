@@ -1326,6 +1326,8 @@
 "commandCallToggleWords" = "音声, 話す, 電話, しゃべる, 切る";
 "commandCancel" = "キャンセル";
 "commandCancelWords" = "エスケープ, 閉じる, 戻る";
+"commandCardsBack" = "Go back to the last card you used";
+"commandCardsBackWords" = "back, previous, last, history, return, undo";
 "commandCardsChoice1" = "推奨の選択肢を押す";
 "commandCardsChoice1Words" = "カード, ボタン, 既定, 最初";
 "commandCardsChoice2" = "2番目の選択肢を押す";
@@ -3351,6 +3353,7 @@
 "panelChangeAutomationPauseAll" = "すべての自動化を一時停止";
 "panelChangeAutomationState" = "自動化の一時停止と再開";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "カードのサイズ";
 "panelChangeChoiceLeavesAtOnce" = "選んだらすぐ次のカードへ進む";
 "panelChangeCopyStop" = "別のコンピュータでのコピー保持をやめる";
@@ -4727,6 +4730,7 @@
 "refuseARecordingIsRunning" = "録音中です";
 "refuseBrowserTabCannotBeFound" = "ブラウザタブはページの画像なので、その言葉は検索できません";
 "refuseCallsAreNotInThisBuild" = "このビルドには通話がありません";
+"refuseCardBackIsOff" = "Going back to the last card is off in Settings, Appearance";
 "refuseCardIsComingUp" = "カードはまだ表示中です";
 "refuseCloseTheOpenDialogFirst" = "開いているダイアログを先に閉じてください";
 "refuseCommandSearchIsOpen" = "コマンド検索が開いています";
@@ -4744,6 +4748,7 @@
 "refuseNoCardIsShown" = "カードが表示されていません";
 "refuseNoCardIsShownOrPutAside" = "表示中のカードも脇に置いたカードもありません";
 "refuseNoCardThreadIsReadAboveIts" = "最新メッセージより上を読んでいるカードのスレッドはありません";
+"refuseNoCardToGoBackTo" = "No earlier card to go back to";
 "refuseNoCardsAreOpen" = "開いているカードはありません";
 "refuseNoKeyForCommand" = "今はキーがないため、押すものがありません";
 "refuseNoMessageFieldFocused" = "カーソルがあるメッセージ欄が必要です";
@@ -5084,6 +5089,8 @@
 "settingsAddRepositoryNew" = "新しいリポジトリ";
 "settingsAddRepositoryNext" = "ここで追加したリポジトリは %2$@ に加わり、そのタスクはタスクキー %1$@ を使います。";
 "settingsAddRepositoryTitle" = "リポジトリを追加";
+"settingsAppearanceCardBack" = "Go back to the last card you used";
+"settingsAppearanceCardBackDescription" = "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.";
 "settingsAppearanceCardFull" = "フル";
 "settingsAppearanceCardMaximized" = "最大化";
 "settingsAppearanceCardSize" = "カードの標準サイズ";

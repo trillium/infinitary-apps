@@ -61,6 +61,7 @@ export const newOpensCardsValue = (c: unknown) => ({ on: look(c).newOpensCards ?
 export const choiceLeavesAtOnceValue = (c: unknown) => ({
   on: look(c).choiceLeavesAtOnce ?? true,
 });
+export const cardBackValue = (c: unknown) => ({ on: look(c).cardBack ?? true });
 export const crewFinishesDeclaredValue = (c: unknown) => ({
   on: look(c).crewFinishesDeclared ?? true,
 });

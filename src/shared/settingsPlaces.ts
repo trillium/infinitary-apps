@@ -339,6 +339,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "choice-leaves-at-once",
     title: m.settingsAppearanceChoiceLeavesAtOnce,
   },
+  { section: "appearance", item: "card-back", title: m.settingsAppearanceCardBack },
   {
     section: "appearance",
     item: "send-opens-conversation",

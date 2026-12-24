@@ -1326,6 +1326,8 @@
 "commandCallToggleWords" = "Stimme, sprechen, Telefon, reden, auflegen";
 "commandCancel" = "Abbrechen";
 "commandCancelWords" = "Esc, schließen, zurück, abbrechen";
+"commandCardsBack" = "Go back to the last card you used";
+"commandCardsBackWords" = "back, previous, last, history, return, undo";
 "commandCardsChoice1" = "Die empfohlene Wahl drücken";
 "commandCardsChoice1Words" = "Karte, Taste, Schaltfläche, Standard, erste";
 "commandCardsChoice2" = "Die zweite Wahl drücken";
@@ -3351,6 +3353,7 @@
 "panelChangeAutomationPauseAll" = "Alle Automatisierungen pausieren";
 "panelChangeAutomationState" = "Automatisierung pausieren oder fortsetzen";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "Kartengröße";
 "panelChangeChoiceLeavesAtOnce" = "Nach einer Wahl sofort zur nächsten Karte";
 "panelChangeCopyStop" = "Kopie auf einem anderen Computer nicht mehr führen";
@@ -4727,6 +4730,7 @@
 "refuseARecordingIsRunning" = "Eine Aufnahme läuft";
 "refuseBrowserTabCannotBeFound" = "Der Tab „Browser“ zeigt ein Bild einer Seite, darum lassen sich seine Wörter nicht finden";
 "refuseCallsAreNotInThisBuild" = "Anrufe sind in diesem Build nicht enthalten";
+"refuseCardBackIsOff" = "Going back to the last card is off in Settings, Appearance";
 "refuseCardIsComingUp" = "Die Karte wird noch eingeblendet";
 "refuseCloseTheOpenDialogFirst" = "Schließ zuerst den offenen Dialog";
 "refuseCommandSearchIsOpen" = "Die Befehlssuche ist offen";
@@ -4744,6 +4748,7 @@
 "refuseNoCardIsShown" = "Es wird keine Karte angezeigt";
 "refuseNoCardIsShownOrPutAside" = "Keine Karte wird angezeigt oder liegt beiseite";
 "refuseNoCardThreadIsReadAboveIts" = "Kein Kartenverlauf ist oberhalb seiner neuesten Nachricht gelesen";
+"refuseNoCardToGoBackTo" = "No earlier card to go back to";
 "refuseNoCardsAreOpen" = "Keine Karten sind offen";
 "refuseNoKeyForCommand" = "Hat gerade keine Taste, also gibt es nichts zu drücken";
 "refuseNoMessageFieldFocused" = "Braucht ein Nachrichtenfeld mit dem Cursor darin";
@@ -5084,6 +5089,8 @@
 "settingsAddRepositoryNew" = "Neues Repository";
 "settingsAddRepositoryNext" = "Ein hier hinzugefügtes Repository gehört zu %2$@, und seine Aufgaben tragen das Aufgabenkürzel %1$@.";
 "settingsAddRepositoryTitle" = "Ein Repository hinzufügen";
+"settingsAppearanceCardBack" = "Go back to the last card you used";
+"settingsAppearanceCardBackDescription" = "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.";
 "settingsAppearanceCardFull" = "Voll";
 "settingsAppearanceCardMaximized" = "Maximiert";
 "settingsAppearanceCardSize" = "Standardgröße der Karten";

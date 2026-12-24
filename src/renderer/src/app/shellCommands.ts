@@ -66,6 +66,7 @@ import { homeNoticeParts } from "../settings/homeUpdateWords";
 import { checkModels, offersModelCheck } from "../settings/modelChecks";
 import { startSecretsMove } from "../settings/secretsMove";
 import { askWrapped } from "../settings/wrappedAsk";
+import { canGoBack, goBackToCard } from "./cardBack";
 import { cardReadyForCommands, cardStage } from "./cardStage";
 import { windowCommandLabels } from "./commandLabels";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
@@ -514,6 +515,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.previous": () => onShownCard((stage) => stage.page(-1), true),
   "cards.next": () => onShownCard((stage) => stage.page(1), true),
   "cards.next-new": () => onShownCard((stage) => stage.showNew(), true),
+  "cards.back": () => void goBackToCard(useShellStore),
   "cards.view": () => {
     const s = useShellStore.getState();
     // Side by side it moves the keyboard between the list and the card,
@@ -860,6 +862,7 @@ function windowFacts(s: ShellState): WindowFacts {
   const entryId = shownEntry(s)?.id;
   return {
     cardArriving: entryId !== undefined && !cardReadyForCommands(s, entryId),
+    cardBack: canGoBack(s),
     dialogOpen: modalOpen(),
     onCall: callOn(useCallStore.getState()),
     viewerPointAt: viewerPointAt() !== null,

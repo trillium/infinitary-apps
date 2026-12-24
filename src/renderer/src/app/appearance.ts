@@ -78,6 +78,8 @@ export type AppearanceSlice = {
    * up while it is sent (docs/card-threads.md, "A choice leaves at once").
    */
   choiceLeavesAtOnce: boolean;
+  /** Whether Go back to the last card you used works (docs/keyboard.md, "Going back to a card"). */
+  cardBack: boolean;
   /** Whether Settings lists what this build adds (docs/alpha.md, "Fork versions"). */
   buildContents: boolean;
   /** Whether the app finishes what a crewmate declared (docs/delivery-rigor.md). */
@@ -149,6 +151,7 @@ export type AppearanceSlice = {
   setSideBySideViews: (on: boolean) => void;
   setNewOpensCards: (on: boolean) => void;
   setChoiceLeavesAtOnce: (on: boolean) => void;
+  setCardBack: (on: boolean) => void;
   setCrewFinishesDeclared: (on: boolean) => void;
   setBuildContents: (on: boolean) => void;
   setSendOpensConversation: (on: boolean) => void;
@@ -188,6 +191,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     sideBySideViews: overlay ? false : (appearance.sideBySideViews ?? true),
     newOpensCards: appearance.newOpensCards ?? true,
     choiceLeavesAtOnce: appearance.choiceLeavesAtOnce ?? true,
+    cardBack: appearance.cardBack ?? true,
     buildContents: appearance.buildContents ?? true,
     crewFinishesDeclared: appearance.crewFinishesDeclared ?? true,
     sendOpensConversation: appearance.sendOpensConversation ?? true,
@@ -289,6 +293,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         sideBySideViews: s.sideBySideViews,
         newOpensCards: s.newOpensCards,
         choiceLeavesAtOnce: s.choiceLeavesAtOnce,
+        cardBack: s.cardBack,
         buildContents: s.buildContents,
         crewFinishesDeclared: s.crewFinishesDeclared,
         sendOpensConversation: s.sendOpensConversation,
@@ -327,6 +332,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     sideBySideViews: true,
     newOpensCards: true,
     choiceLeavesAtOnce: true,
+    cardBack: true,
     buildContents: true,
     crewFinishesDeclared: true,
     sendOpensConversation: true,
@@ -436,6 +442,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setChoiceLeavesAtOnce: (choiceLeavesAtOnce) => {
       set({ choiceLeavesAtOnce });
       saveAppearance("choiceLeavesAtOnce", { choiceLeavesAtOnce });
+    },
+    setCardBack: (cardBack) => {
+      set({ cardBack });
+      saveAppearance("cardBack", { cardBack });
     },
     setCrewFinishesDeclared: (crewFinishesDeclared) => {
       set({ crewFinishesDeclared });

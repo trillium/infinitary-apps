@@ -1785,6 +1785,8 @@
     <string name="commandCallToggleWords">голос, говорить, телефон, разговор, положить трубку</string>
     <string name="commandCancel">Отменить</string>
     <string name="commandCancelWords">escape, esc, закрыть, назад</string>
+    <string name="commandCardsBack">Go back to the last card you used</string>
+    <string name="commandCardsBackWords">back, previous, last, history, return, undo</string>
     <string name="commandCardsChoice1">Нажать рекомендуемый вариант</string>
     <string name="commandCardsChoice1Words">карточка, кнопка, по умолчанию, первый</string>
     <string name="commandCardsChoice2">Нажать второй вариант</string>
@@ -4126,6 +4128,7 @@
     <string name="panelChangeAutomationPauseAll">Поставить на паузу все автоматизации</string>
     <string name="panelChangeAutomationState">Поставить на паузу или возобновить автоматизацию</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">Размер карточек</string>
     <string name="panelChangeChoiceLeavesAtOnce">Сразу переходить к следующей карточке после выбора</string>
     <string name="panelChangeCopyStop">Перестать хранить копию на другом компьютере</string>
@@ -5928,6 +5931,7 @@
     <string name="refuseARecordingIsRunning">Идёт запись</string>
     <string name="refuseBrowserTabCannotBeFound">На вкладке «Браузер» показано изображение страницы, поэтому текст в ней не найти</string>
     <string name="refuseCallsAreNotInThisBuild">Звонков нет в этой сборке</string>
+    <string name="refuseCardBackIsOff">Going back to the last card is off in Settings, Appearance</string>
     <string name="refuseCardIsComingUp">Карточка ещё появляется</string>
     <string name="refuseCloseTheOpenDialogFirst">Сначала закройте открытое диалоговое окно</string>
     <string name="refuseCommandSearchIsOpen">Открыт поиск команд</string>
@@ -5945,6 +5949,7 @@
     <string name="refuseNoCardIsShown">Ни одна карточка не показана</string>
     <string name="refuseNoCardIsShownOrPutAside">Нет показанных или убранных в сторону карточек</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Ни одна переписка карточки не прокручена выше последнего сообщения</string>
+    <string name="refuseNoCardToGoBackTo">No earlier card to go back to</string>
     <string name="refuseNoCardsAreOpen">Открытых карточек нет</string>
     <string name="refuseNoKeyForCommand">Сейчас у него нет клавиши, нажимать нечего</string>
     <string name="refuseNoMessageFieldFocused">Нужно поле сообщения с курсором</string>
@@ -6369,6 +6374,8 @@
     <string name="settingsAddRepositoryNew">Новый репозиторий</string>
     <string name="settingsAddRepositoryNext">Репозиторий, добавленный здесь, войдёт в проект %2$s, а его задачи получат префикс %1$s.</string>
     <string name="settingsAddRepositoryTitle">Добавить репозиторий</string>
+    <string name="settingsAppearanceCardBack">Go back to the last card you used</string>
+    <string name="settingsAppearanceCardBackDescription">Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.</string>
     <string name="settingsAppearanceCardFull">Полный</string>
     <string name="settingsAppearanceCardMaximized">Развёрнутый</string>
     <string name="settingsAppearanceCardSize">Размер карточек по умолчанию</string>

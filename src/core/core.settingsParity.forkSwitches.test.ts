@@ -102,6 +102,24 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(on.lines).toEqual(["choices move to the next card at once"]);
   });
 
+  // The captain's "card back" ask behind the fork's rule that a feature asked for ships behind a
+  // setting on by default: the first mate reads and turns the switch for going back to a card.
+  it("reads going back to the last card used on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "card-back",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("card-back", { on: false });
+    expect(await appearance()).toEqual({ ...was, cardBack: false });
+    expect(off.lines).toEqual(["going back to the last card used off"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("card-back", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["going back to the last card used on"]);
+  });
+
   // The captain's SCR-1799 ask behind the fork's rule that a feature asked for ships behind a
   // setting on by default: the first mate reads and turns the switch for the app finishing what
   // a crewmate declared.

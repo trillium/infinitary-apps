@@ -242,6 +242,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "side-by-side-views": { unreadable: "later" },
   "new-opens-cards": { unreadable: "later" },
   "choice-leaves-at-once": { unreadable: "later" },
+  "card-back": { unreadable: "later" },
   "build-contents": { unreadable: "later" },
   "crew-finishes-declared": { unreadable: "later" },
   "send-opens-conversation": { unreadable: "later" },

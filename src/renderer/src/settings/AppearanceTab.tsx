@@ -172,6 +172,8 @@ export function AppearanceTab() {
   const setCrewLabels = useShellStore((s) => s.setCrewLabels);
   const choiceLeavesAtOnce = useShellStore((s) => s.choiceLeavesAtOnce);
   const setChoiceLeavesAtOnce = useShellStore((s) => s.setChoiceLeavesAtOnce);
+  const cardBack = useShellStore((s) => s.cardBack);
+  const setCardBack = useShellStore((s) => s.setCardBack);
   const sendOpensConversation = useShellStore((s) => s.sendOpensConversation);
   const setSendOpensConversation = useShellStore((s) => s.setSendOpensConversation);
   const crewGrouping = useShellStore((s) => s.crewGrouping);
@@ -369,6 +371,19 @@ export function AppearanceTab() {
               checked={choiceLeavesAtOnce}
               aria-label={m.settingsAppearanceChoiceLeavesAtOnce()}
               onChange={setChoiceLeavesAtOnce}
+            />
+          }
+        />
+        <SettingRow
+          id="card-back"
+          error={errorFor("cardBack")}
+          title={m.settingsAppearanceCardBack()}
+          description={m.settingsAppearanceCardBackDescription()}
+          control={
+            <Switch
+              checked={cardBack}
+              aria-label={m.settingsAppearanceCardBack()}
+              onChange={setCardBack}
             />
           }
         />

@@ -812,6 +812,7 @@ export class SettingsStore {
       ...(this.get("side-by-side-views") === false ? { sideBySideViews: false } : {}),
       ...(this.get("new-opens-cards") === false ? { newOpensCards: false } : {}),
       ...(this.get("choice-leaves-at-once") === false ? { choiceLeavesAtOnce: false } : {}),
+      ...(this.get("card-back") === false ? { cardBack: false } : {}),
       ...(this.get("build-contents") === false ? { buildContents: false } : {}),
       ...(this.get("crew-finishes-declared") === false ? { crewFinishesDeclared: false } : {}),
       ...(this.get("send-opens-conversation") === false ? { sendOpensConversation: false } : {}),
@@ -855,7 +856,8 @@ export class SettingsStore {
    * other choice, which an older build reads (`crewLabelsOf`), as the list view is
    * `card-view`, and side-by-side views are `side-by-side-views`, kept only
    * while off, as "N new" opening cards is `new-opens-cards`, a choice
-   * leaving at once `choice-leaves-at-once`, the list of what a build
+   * leaving at once `choice-leaves-at-once`, going back to the last card
+   * used `card-back`, the list of what a build
    * adds `build-contents`, the app finishing what a crewmate declared
    * `crew-finishes-declared`, a sent message opening the conversation
    * `send-opens-conversation` and the line height for Cursorless hats
@@ -901,6 +903,7 @@ export class SettingsStore {
       sideBySideViews,
       newOpensCards,
       choiceLeavesAtOnce,
+      cardBack,
       buildContents,
       crewFinishesDeclared,
       sendOpensConversation,
@@ -947,6 +950,8 @@ export class SettingsStore {
     else this.remove("new-opens-cards");
     if (choiceLeavesAtOnce === false) this.set("choice-leaves-at-once", false);
     else this.remove("choice-leaves-at-once");
+    if (cardBack === false) this.set("card-back", false);
+    else this.remove("card-back");
     if (buildContents === false) this.set("build-contents", false);
     else this.remove("build-contents");
     if (crewFinishesDeclared === false) this.set("crew-finishes-declared", false);

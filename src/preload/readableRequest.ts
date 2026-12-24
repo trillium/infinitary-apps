@@ -270,6 +270,7 @@ export const REQUEST_COPY = {
     fallback: "Could not save the tool calls setting. Please try again.",
     prefix: "Could not save the tool calls setting: ",
   },
+  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
   "inf:settings:type-at-cursor:set": {
     fallback: "Could not save the type at the cursor setting. Please try again.",
     prefix: "Could not save the type at the cursor setting: ",

@@ -4,6 +4,7 @@ import {
   type SentToolCall,
   TOOL_NAME_SHOWN,
 } from "@shared/toolActivity";
+import { ToolContent } from "../connector/mediaContent";
 import { PicturedAnswer } from "../connector/screenshotTool";
 import { redactDeep, redactObserveText } from "../observe/redact";
 import type { BoundTool, ToolOutput } from "../session/tools";
@@ -331,6 +332,7 @@ export async function watchConnectorCall<T>(
   try {
     const value = await call();
     const pictured = value instanceof PicturedAnswer;
+    const media = value instanceof ToolContent;
     recordToolActivity({
       kind: "tool",
       tool: name,
@@ -339,8 +341,8 @@ export async function watchConnectorCall<T>(
       started,
       ok: true,
       args,
-      returned: asJson(pictured ? value.value : value),
-      pictures: pictured ? value.pictures.length : 0,
+      returned: asJson(pictured ? value.value : media ? value.withoutBytes() : value),
+      pictures: pictured ? value.pictures.length : media ? value.pictures : 0,
     });
     return value;
   } catch (error) {

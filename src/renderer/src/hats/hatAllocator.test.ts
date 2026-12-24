@@ -1,7 +1,8 @@
+import { type CursorlessEngineSettings, DEFAULT_CURSORLESS_ENGINE } from "@shared/cursorlessEngine";
 import { DEFAULT_HATS } from "@shared/hats";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import type { TokenHat } from "../cursorless/lib-common/index";
-import { allocateOver, forgetHats } from "./hatAllocator";
+import { allocateOver, configureEngine, editorsOver, forgetHats } from "./hatAllocator";
 import type { HatLine } from "./hatTargets";
 
 /** Read-only lines as the scan makes them; `owner` stands for the box the line's slots belong to. */
@@ -18,7 +19,6 @@ function linesOf(texts: string[], owners: object[] = texts.map(() => ({}))): Hat
     shown: { from: 0, to: text.length },
     top: at * 20,
     left: 0,
-    yShift: 0,
   }));
 }
 
@@ -137,6 +137,23 @@ describe("hats while the text above them is edited", () => {
     text.data = "aa\n\naa\naa";
     expect(hatsOf([text], 0)).toEqual(["0:blue", "2:green", "3:red"]);
   });
+
+  /** Intent (FORK-959): offsets count through the page's text, so the next line's word lands where the shorter line's lost word was. */
+  it("holds the next line's hat when the line above it loses the word whose place that hat moves to", () => {
+    forgetHats();
+    const above = { data: "aa aa" };
+    const below = { data: "aa" };
+    const hatsNow = () =>
+      allocateOver([above, below].flatMap(nodeLines), DEFAULT_HATS, { x: 0, y: 0 })
+        .map(
+          ({ token: { range }, hatStyle }) =>
+            `${range.start.line}:${range.start.character} ${hatStyle}`,
+        )
+        .sort();
+    expect(hatsNow()).toEqual(["0:0 default", "0:3 blue", "1:0 green"]);
+    above.data = "aa";
+    expect(hatsNow()).toEqual(["0:0 default", "1:0 green"]);
+  });
 });
 
 /** Intent: hats match VS Code (FORK-70 review): lodash's deburr folds only Latin-1 and Latin Extended-A, so a Vietnamese letter stays unknown and bare. */
@@ -182,5 +199,67 @@ describe("hats written down from Cursorless's documented rules", () => {
       hats.map((hat) => [hat.token.range.start.line, `${hat.hatStyle} ${hat.grapheme}`]),
     );
     expect(byLine).toEqual({ 0: "default a", 1: "default b" });
+  });
+
+  /** Intent (FORK-61 review, FORK-25 part code-scopes): a block of code ranks by distance down the window beside its prose, down the window's text. */
+  it("gives a block of code near the cursor a hat before far prose, when the window has more words than hats", () => {
+    forgetHats();
+    const block = {};
+    const lines = linesOf(Array.from({ length: 8 }, () => "a"));
+    const last = lines[7];
+    if (last) last.code = { block, language: "typescript" };
+    // Six hats take a letter; the cursor sits on the last prose line, the code line is one line away, and the two farthest prose lines stay bare.
+    const hats = allocateOver(lines, DEFAULT_HATS, { x: 0, y: 120 });
+    const hatted = hats
+      .map((hat) =>
+        hat.token.editor.id.startsWith("code") ? "code" : `page ${hat.token.range.start.line}`,
+      )
+      .sort();
+    expect(hatted).toEqual(["code", "page 2", "page 3", "page 4", "page 5", "page 6"]);
+  });
+
+  /** Intent (FORK-61 review): the cursor stays on the window's own text, so a card's code that the focus is nearest to is never where a command with no hat runs. */
+  it("keeps the cursor on the window's own text when a card's code is the nearest line", () => {
+    forgetHats();
+    const lines = linesOf(["prose words", "const a = 1;"]);
+    const card = lines[1];
+    if (card) {
+      card.code = { block: {}, language: "typescript" };
+      card.inFrame = { frame: 1 } as unknown as HatLine["inFrame"];
+    }
+    const editors = editorsOver(lines, { x: 0, y: 20 });
+    expect(editors.nearest).toBe(editors.page);
+  });
+});
+
+/**
+ * Intent: word separators are a setting, so hats can match VS Code (the captain's answer on the Cursorless hats card,
+ * Dec 17). Each expected hat is written down from VS Code's own words for `cursorless.wordSeparators`: a separator
+ * keeps an identifier one word.
+ */
+describe("Settings' word separators", () => {
+  afterEach(() => configureEngine(DEFAULT_CURSORLESS_ENGINE));
+
+  function engine(change: Partial<CursorlessEngineSettings>): void {
+    configureEngine({ ...DEFAULT_CURSORLESS_ENGINE, ...change });
+  }
+
+  /** The words that wear a hat over `text`. */
+  function hatWords(text: string): string[] {
+    return allocate([text])
+      .map((hat) => hat.slice(0, hat.indexOf(": ")))
+      .sort();
+  }
+
+  it("splits a hyphenated identifier at VS Code's default, and keeps it one word under one hat once - is a separator", () => {
+    expect(hatWords("alpha-beta")).toEqual(["-", "alpha", "beta"]);
+    engine({ wordSeparators: ["_", "-"] });
+    expect(hatWords("alpha-beta")).toEqual(["alpha-beta"]);
+  });
+
+  it("splits a snake_case identifier once _ is no longer a separator", () => {
+    expect(hatWords("gamma_delta")).toEqual(["gamma_delta"]);
+    engine({ wordSeparators: ["-"] });
+    expect(hatWords("gamma_delta")).toEqual(["_", "delta", "gamma"]);
   });
 });

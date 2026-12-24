@@ -271,6 +271,13 @@ export const appearanceSchema = z.strictObject({
    */
   buildContents: z.boolean().optional(),
   /**
+   * Whether the app finishes what a crewmate declared: a show_merge_card call
+   * that stopped on running checks, and a report's ready_for_review
+   * (docs/delivery-rigor.md). Missing means on. The core keeps it in a row of
+   * its own, written only while off, so an older build never meets it.
+   */
+  crewFinishesDeclared: z.boolean().optional(),
+  /**
    * Whether a message sent from the main message box opens the conversation,
    * with the card its reply shows brought in front of it (docs/composer.md,
    * "The conversation"). Missing means on, on a fresh install and an older
@@ -286,6 +293,13 @@ export const appearanceSchema = z.strictObject({
    * older build never meets it.
    */
   hatsLineHeight: z.boolean().optional(),
+  /**
+   * Whether a Cursorless take or point on a card body's words starts the body's
+   * visual mode or cursor, so one selection path serves the preset's keys
+   * (docs/hats.md). Missing means on. The core keeps it in a row of its own,
+   * written only while off, so an older build never meets it.
+   */
+  cursorlessCardCursor: z.boolean().optional(),
   /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means

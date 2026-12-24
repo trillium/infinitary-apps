@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-crew-finishes-declared-5de7d622c",
+      "reason": "Names a landed commit in the fork's .capabilities/crew-finishes-declared.md; it changes no code a person runs."
+    }
+  ]
+}

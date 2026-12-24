@@ -8,6 +8,7 @@ import {
   VITEST_RUN_MAX_PROCESSORS,
 } from "../scripts/heavy-run-place.ts";
 import { MAC_UNIT_FILES } from "../scripts/mac-unit-tests.ts";
+import { OWN_PART_FILES } from "../scripts/reach-own-part.ts";
 import {
   laterParts,
   localRunNeeds,
@@ -545,9 +546,13 @@ describe("the pull request's direct-reader round", () => {
   // not inside the step's 30, so a wide selection runs as parts on a machine
   // each. The fixture is the committed records: every file they measured, as
   // a change that reaches them all selects them, with its measured seconds.
+  // A file that takes its own part is left out: tests/reach-own-part.test.ts
+  // owns where it goes, whether or not the records hold its time.
   describe("a selection holding more measured time than one part", () => {
     const timings = reachTimings();
-    const files = Object.keys(timings).toSorted();
+    const files = Object.keys(timings)
+      .filter((file) => !OWN_PART_FILES.includes(file))
+      .toSorted();
     const seconds = (part: readonly string[]) =>
       part.reduce((sum, file) => sum + (timings[file] ?? 0), 0);
 

@@ -135,7 +135,9 @@ export function useWholeWordGroups(card: RefObject<HTMLElement | null>, enabled:
 /** Whether a group's buttons, on one row and shrunk to fit, hold a word wider than their own box. */
 function breaksAWord(group: HTMLElement): boolean {
   const buttons = [...group.querySelectorAll<HTMLElement>("button")];
-  const pairs = [...group.querySelectorAll<HTMLElement>("[data-card-footer-pair]")];
+  const pairs = [
+    ...group.querySelectorAll<HTMLElement>("[data-card-footer-pair], [data-card-footer-end]"),
+  ];
   const kept = buttons.map((b) => [b.style.flexShrink, b.style.overflowWrap] as const);
   const { flexWrap } = group.style;
   const shown = pairs.map((p) => p.style.display);

@@ -1,0 +1,26 @@
+# The iPhone alpha rebuilds and reinstalls itself after a merge
+
+- Status: kept (compared with upstream main c24fdfca9 and release v0.8.20 205dcebba)
+- Commits: none yet (named once it lands on the fork's main)
+- Upstream change: none
+- Present in the tree: `scripts/phone-alpha.ts` `tests/phone-alpha.test.ts` `docs/ios.md`
+
+## What
+
+`scripts/phone-alpha.ts` runs as a launchd job in the login session of a Mac the owner's iPhone is paired with. Every five minutes it brings its own checkout to the fork's main and, when a merge changed the phone app, builds the alpha (phone-alpha-variant.md), signs it with that Mac's Apple development identity and installs it over the alpha on the phone. Merges share a build, at most one an hour; one build runs at a time; a phone out of reach gets its build when it answers; the newest three builds are kept for going back; the name under the alpha's icon carries the build's month, day, hour and minute; `.switch/phone-install.json` in the Mac's Infinitary app folder records which alpha is on the phone. `docs/ios.md` ("The alpha rebuilds itself after a merge") holds the rules and the commands that start, stop and ask it.
+
+## Why
+
+The fork's owner wants each merge that changes the phone app on their phone without a click. Upstream's phone app reaches testers through TestFlight, which the fork's alpha does not use. This is a repo rule for the fork's own Mac and phone, not an app change.
+
+## Where it lives
+
+scripts/phone-alpha.ts, tests/phone-alpha.test.ts, docs/ios.md ("The alpha rebuilds itself after a merge"), docs/test-cohorts.md (one row).
+
+## Checked against upstream
+
+Upstream main c24fdfca9 and v0.8.20 have no script that installs the phone app on a device: `scripts/release-phone.sh` archives for TestFlight.
+
+## For the merge
+
+Keep. Upstream has no equivalent. The build settings follow `scripts/release-phone.sh` and `scripts/build-phone-tailscale.sh`: an upstream change to how either links the Tailscale library changes the same settings here.

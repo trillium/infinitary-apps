@@ -16193,6 +16193,175 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Nothing answered at ${where}/${operation}. Many servers end in /v1.`;
   }
+  function accountsCustomApiOllamaConflict(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لدى Ollama بالفعل نموذج كان Infinitary سيُعدّه لـ ${model}، لكنه مضبوط بشكل مختلف. تركه Infinitary دون تغيير؛ احذفه في Ollama أو اختر نموذجًا آخر.`;
+      case "de":
+        return `Ollama hat bereits ein Modell, das Infinitary für ${model} einrichten würde, aber anders konfiguriert. Infinitary hat es unverändert gelassen; entferne es in Ollama oder wähle ein anderes Modell.`;
+      case "es":
+        return `Ollama ya tiene un modelo que Infinitary prepararía para ${model}, pero configurado de otra forma. Infinitary lo dejó sin cambios; elimínalo en Ollama o elige otro modelo.`;
+      case "fr":
+        return `Ollama a déjà un modèle qu’Infinitary préparerait pour ${model}, mais configuré autrement. Infinitary l’a laissé tel quel ; supprimez-le dans Ollama ou choisissez un autre modèle.`;
+      case "ja":
+        return `Ollama には、Infinitary が ${model} 用に用意するモデルがすでにありますが、設定が異なります。Infinitary は変更しませんでした。Ollama で削除するか、別のモデルを選んでください。`;
+      case "ko":
+        return `Ollama에는 Infinitary가 ${model}용으로 준비할 모델이 이미 있지만 설정이 달라요. Infinitary는 그대로 두었어요. Ollama에서 삭제하거나 다른 모델을 고르세요.`;
+      case "pl":
+        return `Ollama ma już model, który Infinitary skonfigurowałoby dla ${model}, ale ustawiony inaczej. Infinitary zostawiło go bez zmian; usuń go w Ollama albo wybierz inny model.`;
+      case "pt-BR":
+        return `O Ollama já tem um modelo que o Infinitary prepararia para ${model}, mas configurado de outro jeito. O Infinitary o deixou como estava; remova-o no Ollama ou escolha outro modelo.`;
+      case "ru":
+        return `В Ollama уже есть модель, которую Infinitary подготовил бы для ${model}, но с другой настройкой. Infinitary оставил её без изменений; удалите её в Ollama или выберите другую модель.`;
+      case "vi":
+        return `Ollama đã có một mô hình mà Infinitary sẽ thiết lập cho ${model}, nhưng được cấu hình khác. Infinitary đã để nguyên; hãy xóa nó trong Ollama hoặc chọn mô hình khác.`;
+      case "zh-Hans":
+        return `Ollama 中已有 Infinitary 会为 ${model} 准备的模型，但配置不同。Infinitary 没有改动它；请在 Ollama 中删除它，或选择其他模型。`;
+      case "zh-Hant":
+        return `Ollama 中已有 Infinitary 會為 ${model} 準備的模型，但設定不同。Infinitary 沒有更動它；請在 Ollama 中刪除它，或選擇其他模型。`;
+      case "en-XA":
+        return `[Öļļáɱá áļŕéáðý ĥáš á ɱöðéļ ţĥáţ Îñƒîñîţáŕý ŵöûļð šéţ ûþ ƒöŕ ${model}, çöñƒîĝûŕéð ðîƒƒéŕéñţļý. Îñƒîñîţáŕý ļéƒţ îţ ûñçĥáñĝéð; ŕéɱöṽé îţ îñ Öļļáɱá öŕ çĥööšé áñöţĥéŕ ɱöðéļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ollama already has a model that Infinitary would set up for ‬${model}‮, configured differently. Infinitary left it unchanged; remove it in Ollama or choose another model.‬`;
+    }
+    return `Ollama already has a model that Infinitary would set up for ${model}, configured differently. Infinitary left it unchanged; remove it in Ollama or choose another model.`;
+  }
+  function accountsCustomApiOllamaInfo(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يعرض Ollama معلومات كافية عن ${model} ليتمكن Infinitary من إعداده. اسحب النموذج مرة أخرى أو اختر نموذجًا آخر.`;
+      case "de":
+        return `Ollama meldet nicht genug über ${model}, damit Infinitary es einrichten kann. Lade das Modell erneut oder wähle ein anderes.`;
+      case "es":
+        return `Ollama no informa lo suficiente sobre ${model} para que Infinitary lo configure. Vuelve a descargar el modelo o elige otro.`;
+      case "fr":
+        return `Ollama ne fournit pas assez d'informations sur ${model} pour qu'Infinitary le configure. Téléchargez à nouveau le modèle ou choisissez-en un autre.`;
+      case "ja":
+        return `Ollama が ${model} について、Infinitary が設定するのに十分な情報を返していません。モデルをもう一度取得するか、別のモデルを選んでください。`;
+      case "ko":
+        return `Ollama가 ${model}에 대해 Infinitary가 설정할 만큼의 정보를 알려주지 않아요. 모델을 다시 받거나 다른 모델을 고르세요.`;
+      case "pl":
+        return `Ollama nie podaje o ${model} dość informacji, aby Infinitary mogło go skonfigurować. Pobierz model ponownie albo wybierz inny.`;
+      case "pt-BR":
+        return `O Ollama não informa o suficiente sobre ${model} para o Infinitary configurá-lo. Baixe o modelo de novo ou escolha outro.`;
+      case "ru":
+        return `Ollama сообщает о модели ${model} недостаточно сведений, чтобы Infinitary мог её настроить. Загрузите модель заново или выберите другую.`;
+      case "vi":
+        return `Ollama không báo đủ thông tin về ${model} để Infinitary thiết lập. Hãy tải lại mô hình hoặc chọn mô hình khác.`;
+      case "zh-Hans":
+        return `Ollama 没有提供足够的 ${model} 信息，Infinitary 无法对其进行设置。请重新拉取该模型或选择其他模型。`;
+      case "zh-Hant":
+        return `Ollama 沒有提供足夠的 ${model} 資訊，Infinitary 無法對其進行設定。請重新拉取該模型或選擇其他模型。`;
+      case "en-XA":
+        return `[Öļļáɱá ðöéš ñöţ ŕéþöŕţ éñöûĝĥ áƀöûţ ${model} ƒöŕ Îñƒîñîţáŕý ţö šéţ îţ ûþ. Þûļļ ţĥé ɱöðéļ áĝáîñ öŕ çĥööšé áñöţĥéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ollama does not report enough about ‬${model}‮ for Infinitary to set it up. Pull the model again or choose another.‬`;
+    }
+    return `Ollama does not report enough about ${model} for Infinitary to set it up. Pull the model again or choose another.`;
+  }
+  function accountsCustomApiOllamaMemory(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يتسع ${model} في ذاكرة الرسوميات في Ollama مع نافذة من 65,536 رمزًا. أغلق نماذج أخرى أو اختر نموذجًا أصغر ثم احفظ مرة أخرى.`;
+      case "de":
+        return `${model} passt mit einem Fenster von 65.536 Tokens nicht in den Grafikspeicher von Ollama. Schließe andere Modelle oder wähle ein kleineres, dann speichere erneut.`;
+      case "es":
+        return `${model} no cabe en la memoria gráfica de Ollama con una ventana de 65 536 tokens. Cierra otros modelos o elige uno más pequeño y vuelve a guardar.`;
+      case "fr":
+        return `${model} ne tient pas dans la mémoire graphique d’Ollama avec une fenêtre de 65 536 jetons. Fermez d’autres modèles ou choisissez-en un plus petit, puis enregistrez à nouveau.`;
+      case "ja":
+        return `${model} は 65,536 トークンのウィンドウでは Ollama のグラフィックスメモリに収まりません。ほかのモデルを閉じるか、より小さいモデルを選んでから、もう一度保存してください。`;
+      case "ko":
+        return `${model}은(는) 65,536토큰 창으로는 Ollama의 그래픽 메모리에 들어가지 않아요. 다른 모델을 닫거나 더 작은 모델을 고른 다음 다시 저장하세요.`;
+      case "pl":
+        return `${model} nie mieści się w pamięci graficznej Ollama przy oknie 65 536 tokenów. Zamknij inne modele albo wybierz mniejszy, a potem zapisz ponownie.`;
+      case "pt-BR":
+        return `${model} não cabe na memória gráfica do Ollama com uma janela de 65.536 tokens. Feche outros modelos ou escolha um menor e salve de novo.`;
+      case "ru":
+        return `Модель ${model} не помещается в видеопамять Ollama с окном в 65 536 токенов. Закройте другие модели или выберите поменьше и сохраните снова.`;
+      case "vi":
+        return `${model} không vừa bộ nhớ đồ họa của Ollama với cửa sổ 65.536 token. Hãy đóng các mô hình khác hoặc chọn mô hình nhỏ hơn rồi lưu lại.`;
+      case "zh-Hans":
+        return `${model} 在 65,536 个词元的窗口下放不进 Ollama 的显存。请关闭其他模型或选择更小的模型，然后再次保存。`;
+      case "zh-Hant":
+        return `${model} 在 65,536 個詞元的視窗下放不進 Ollama 的顯示記憶體。請關閉其他模型或選擇較小的模型，然後再儲存一次。`;
+      case "en-XA":
+        return `[${model} ðöéšñ'ţ ƒîţ îñ Öļļáɱá'š ĝŕáþĥîçš ɱéɱöŕý ŵîţĥ á 65,536-ţöķéñ ŵîñðöŵ. Çļöšé öţĥéŕ ɱöðéļš öŕ çĥööšé á šɱáļļéŕ öñé, ţĥéñ šáṽé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ doesn't fit in Ollama's graphics memory with a 65,536-token window. Close other models or choose a smaller one, then save again.‬`;
+    }
+    return `${model} doesn't fit in Ollama's graphics memory with a 65,536-token window. Close other models or choose a smaller one, then save again.`;
+  }
+  function accountsCustomApiOllamaOld() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إصدار Ollama هذا أقدم من 0.34.2. يحتاج Infinitary إلى 0.34.2 أو أحدث حتى تفشل المطالبة الطويلة جدًا بدل أن تُقطع. حدّث Ollama ثم احفظ مرة أخرى.`;
+      case "de":
+        return `Dieses Ollama ist älter als 0.34.2. Infinitary braucht diese Version, damit ein zu langer Prompt scheitert, statt gekürzt zu werden. Aktualisiere Ollama und speichere dann erneut.`;
+      case "es":
+        return `Esta versión de Ollama es anterior a la 0.34.2, que Infinitary necesita para que un prompt demasiado largo falle en lugar de recortarse. Actualiza Ollama y vuelve a guardar.`;
+      case "fr":
+        return `Cette version d’Ollama est antérieure à 0.34.2, dont Infinitary a besoin pour qu’une requête trop longue échoue au lieu d’être tronquée. Mettez Ollama à jour, puis enregistrez à nouveau.`;
+      case "ja":
+        return `この Ollama は 0.34.2 より古いバージョンです。長すぎるプロンプトを切り詰めずにエラーにするため、Infinitary は 0.34.2 以降を必要とします。Ollama を更新してから、もう一度保存してください。`;
+      case "ko":
+        return `이 Ollama는 0.34.2보다 오래된 버전이에요. 너무 긴 프롬프트가 잘리지 않고 실패하도록 Infinitary에 0.34.2 이상이 필요해요. Ollama를 업데이트한 다음 다시 저장하세요.`;
+      case "pl":
+        return `Ta wersja Ollama jest starsza niż 0.34.2, której Infinitary potrzebuje, aby zbyt długi prompt kończył się błędem, a nie był ucinany. Zaktualizuj Ollama, a potem zapisz ponownie.`;
+      case "pt-BR":
+        return `Este Ollama é anterior à versão 0.34.2, que o Infinitary exige para que um prompt longo demais falhe em vez de ser cortado. Atualize o Ollama e salve de novo.`;
+      case "ru":
+        return `Эта версия Ollama старше 0.34.2, а Infinitary нужна именно она, чтобы слишком длинный запрос завершался ошибкой, а не обрезался. Обновите Ollama и сохраните снова.`;
+      case "vi":
+        return `Phiên bản Ollama này cũ hơn 0.34.2. Infinitary cần bản 0.34.2 trở lên để lời nhắc quá dài báo lỗi thay vì bị cắt. Hãy cập nhật Ollama rồi lưu lại.`;
+      case "zh-Hans":
+        return `此 Ollama 版本低于 0.34.2。Infinitary 需要 0.34.2 或更高版本，这样过长的提示会报错而不是被截断。请更新 Ollama，然后再次保存。`;
+      case "zh-Hant":
+        return `這個 Ollama 版本低於 0.34.2。Infinitary 需要 0.34.2 或更新版本，這樣過長的提示會失敗而不是被截斷。請更新 Ollama，然後再儲存一次。`;
+      case "en-XA":
+        return `[Ţĥîš Öļļáɱá îš öļðéŕ ţĥáñ 0.34.2, ŵĥîçĥ Îñƒîñîţáŕý ñééðš šö á þŕöɱþţ ţĥáţ îš ţöö ļöñĝ ƒáîļš îñšţéáð öƒ ƀéîñĝ çûţ. Ûþðáţé Öļļáɱá, ţĥéñ šáṽé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This Ollama is older than 0.34.2, which Infinitary needs so a prompt that is too long fails instead of being cut. Update Ollama, then save again.‬`;
+    }
+    return `This Ollama is older than 0.34.2, which Infinitary needs so a prompt that is too long fails instead of being cut. Update Ollama, then save again.`;
+  }
+  function accountsCustomApiOllamaWindow(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يتسع ${model} لنافذة من 65,536 رمزًا، وهي ما يحتاجه Infinitary مع Ollama. اختر نموذجًا بنافذة سياق أكبر.`;
+      case "de":
+        return `${model} fasst kein Fenster von 65.536 Tokens, das Infinitary mit Ollama braucht. Wähle ein Modell mit größerem Kontextfenster.`;
+      case "es":
+        return `${model} no admite una ventana de 65 536 tokens, que Infinitary necesita con Ollama. Elige un modelo con una ventana de contexto mayor.`;
+      case "fr":
+        return `${model} ne peut pas contenir une fenêtre de 65 536 jetons, dont Infinitary a besoin avec Ollama. Choisissez un modèle avec une fenêtre de contexte plus grande.`;
+      case "ja":
+        return `${model} は、Infinitary が Ollama で必要とする 65,536 トークンのウィンドウに対応していません。コンテキストウィンドウがより大きいモデルを選んでください。`;
+      case "ko":
+        return `${model}은(는) Infinitary가 Ollama에서 필요로 하는 65,536토큰 창을 담을 수 없어요. 컨텍스트 창이 더 큰 모델을 고르세요.`;
+      case "pl":
+        return `${model} nie mieści okna 65 536 tokenów, którego Infinitary potrzebuje w Ollama. Wybierz model z większym oknem kontekstu.`;
+      case "pt-BR":
+        return `${model} não comporta uma janela de 65.536 tokens, de que o Infinitary precisa no Ollama. Escolha um modelo com janela de contexto maior.`;
+      case "ru":
+        return `Модель ${model} не вмещает окно в 65 536 токенов, которое нужно Infinitary с Ollama. Выберите модель с большим контекстным окном.`;
+      case "vi":
+        return `${model} không chứa được cửa sổ 65.536 token mà Infinitary cần trên Ollama. Hãy chọn mô hình có cửa sổ ngữ cảnh lớn hơn.`;
+      case "zh-Hans":
+        return `${model} 无法容纳 65,536 个词元的窗口，而这是 Infinitary 在 Ollama 上所需的。请选择上下文窗口更大的模型。`;
+      case "zh-Hant":
+        return `${model} 無法容納 65,536 個詞元的視窗，而這是 Infinitary 在 Ollama 上所需的。請選擇上下文視窗更大的模型。`;
+      case "en-XA":
+        return `[${model} çáñ'ţ ĥöļð á 65,536-ţöķéñ ŵîñðöŵ, ŵĥîçĥ Îñƒîñîţáŕý ñééðš öñ Öļļáɱá. Çĥööšé á ɱöðéļ ŵîţĥ á ļáŕĝéŕ çöñţéẋţ ŵîñðöŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ can't hold a 65,536-token window, which Infinitary needs on Ollama. Choose a model with a larger context window.‬`;
+    }
+    return `${model} can't hold a 65,536-token window, which Infinitary needs on Ollama. Choose a model with a larger context window.`;
+  }
   function accountsCustomApiOperationAddress() {
     switch (currentLanguage()) {
       case "ar":
@@ -16458,6 +16627,237 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your first mate could not prepare this connection. Try again.‬`;
     }
     return `Your first mate could not prepare this connection. Try again.`;
+  }
+  function accountsCustomApiPresetLines() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبدأ النماذج التي تضيفها من هذا الخادم مجانية وعلى «أعمال بسيطة فقط». الأسعار تحت الاسم والسعر؛ و«أعمال بسيطة فقط» في سطر النموذج المحفوظ.`;
+      case "de":
+        return `Modelle, die du von diesem Server hinzufügst, starten als Kostenlos und nur für einfache Arbeit. Die Preise findest du unter Name und Preis; Nur einfache Arbeit steht in der Zeile des gespeicherten Modells.`;
+      case "es":
+        return `Los modelos que añadas desde este servidor empiezan como Gratis y Solo trabajo simple. Los precios están en Nombre y precio; Solo trabajo simple está en la línea del modelo guardado.`;
+      case "fr":
+        return `Les modèles ajoutés depuis ce serveur démarrent en Gratuit et Travail simple uniquement. Les prix se trouvent sous Nom et prix ; Travail simple uniquement se règle sur la ligne du modèle enregistré.`;
+      case "ja":
+        return `このサーバーから追加したモデルは、無料かつ「簡単な作業のみ」で始まります。価格は「名前と価格」で、「簡単な作業のみ」は保存したモデルの行で変更できます。`;
+      case "ko":
+        return `이 서버에서 추가한 모델은 무료와 간단한 작업만으로 시작합니다. 가격은 이름과 가격에서, 간단한 작업만은 저장된 모델의 줄에서 바꿀 수 있습니다.`;
+      case "pl":
+        return `Modele dodane z tego serwera zaczynają jako Bezpłatne i tylko do prostej pracy. Ceny są w polu Nazwa i cena; przełącznik Simple work only widnieje w wierszu zapisanego modelu.`;
+      case "pt-BR":
+        return `Os modelos que você adiciona deste servidor começam como Grátis e Somente trabalho simples. Os preços ficam em Nome e preço; Somente trabalho simples fica na linha do modelo salvo.`;
+      case "ru":
+        return `Модели, добавленные с этого сервера, начинаются как «Бесплатно» и «Только простая работа». Цены — в разделе «Название и цена», а «Только простая работа» — на строке сохранённой модели.`;
+      case "vi":
+        return `Các mô hình bạn thêm từ máy chủ này bắt đầu ở trạng thái Miễn phí và Chỉ việc đơn giản. Giá nằm ở Tên và giá; Chỉ việc đơn giản nằm trên dòng của mô hình đã lưu.`;
+      case "zh-Hans":
+        return `从此服务器添加的模型默认为免费且仅限简单工作。价格在“名称和价格”中；“仅限简单工作”在已保存模型的那一行。`;
+      case "zh-Hant":
+        return `從此伺服器新增的模型預設為免費且僅限簡單工作。價格在「名稱和價格」中；「僅限簡單工作」在已儲存模型的那一行。`;
+      case "en-XA":
+        return `[Ṁöðéļš ýöû áðð ƒŕöɱ ţĥîš šéŕṽéŕ šţáŕţ Ƒŕéé áñð Šîɱþļé ŵöŕķ öñļý. Þŕîçéš áŕé ûñðéŕ Ñáɱé áñð þŕîçé; Šîɱþļé ŵöŕķ öñļý îš öñ ţĥé šáṽéð ɱöðéļ’š ļîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Models you add from this server start Free and Simple work only. Prices are under Name and price; Simple work only is on the saved model’s line.‬`;
+    }
+    return `Models you add from this server start Free and Simple work only. Prices are under Name and price; Simple work only is on the saved model’s line.`;
+  }
+  function accountsCustomApiPresetLlamaCpp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `llama.cpp server`;
+      case "de":
+        return `llama.cpp server`;
+      case "es":
+        return `llama.cpp server`;
+      case "fr":
+        return `llama.cpp server`;
+      case "ja":
+        return `llama.cpp server`;
+      case "ko":
+        return `llama.cpp server`;
+      case "pl":
+        return `Serwer llama.cpp`;
+      case "pt-BR":
+        return `llama.cpp server`;
+      case "ru":
+        return `llama.cpp server`;
+      case "vi":
+        return `llama.cpp server`;
+      case "zh-Hans":
+        return `llama.cpp server`;
+      case "zh-Hant":
+        return `llama.cpp server`;
+      case "en-XA":
+        return `[ļļáɱá.çþþ šéŕṽéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮llama.cpp server‬`;
+    }
+    return `llama.cpp server`;
+  }
+  function accountsCustomApiPresetLlamaCppPort() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يستمع خادم llama.cpp إلى المنفذ 9931 افتراضيًا. تستخدم الإصدارات الأقدم وأمثلة Docker المنفذ 8080: غيّر العنوان إن كان هذا حالك.`;
+      case "de":
+        return `Der llama.cpp-Server lauscht standardmäßig auf Port 9931. Ältere Builds und Docker-Beispiele nutzen Port 8080: Ändere die Adresse, falls deiner das tut.`;
+      case "es":
+        return `El servidor de llama.cpp escucha por defecto en el puerto 9931. Las compilaciones antiguas y los ejemplos de Docker usan el puerto 8080: cambia la dirección si es tu caso.`;
+      case "fr":
+        return `Le serveur llama.cpp écoute par défaut sur le port 9931. Les anciennes versions et les exemples Docker utilisent le port 8080 : modifiez l’adresse si c’est le vôtre.`;
+      case "ja":
+        return `llama.cpp サーバーの既定ポートは 9931 です。古いビルドや Docker の例では 8080 を使います。該当する場合はアドレスを変更してください。`;
+      case "ko":
+        return `llama.cpp 서버의 기본 포트는 9931입니다. 이전 빌드와 Docker 예제는 8080을 사용하므로, 해당하면 주소를 바꾸세요.`;
+      case "pl":
+        return `Serwer llama.cpp domyślnie nasłuchuje na porcie 9931. Starsze wersje i przykłady Dockera używają portu 8080: zmień adres, jeśli twój tak robi.`;
+      case "pt-BR":
+        return `O servidor llama.cpp escuta na porta 9931 por padrão. Builds antigos e exemplos de Docker usam a porta 8080: mude o endereço se for o seu caso.`;
+      case "ru":
+        return `Сервер llama.cpp по умолчанию слушает порт 9931. Старые сборки и примеры Docker используют порт 8080: измените адрес, если у вас так.`;
+      case "vi":
+        return `Máy chủ llama.cpp mặc định lắng nghe cổng 9931. Các bản dựng cũ và ví dụ Docker dùng cổng 8080: hãy đổi địa chỉ nếu máy bạn dùng cổng đó.`;
+      case "zh-Hans":
+        return `llama.cpp 服务器默认监听 9931 端口。旧版本和 Docker 示例使用 8080 端口，如果你的是这样，请修改地址。`;
+      case "zh-Hant":
+        return `llama.cpp 伺服器預設監聽 9931 連接埠。舊版本和 Docker 範例使用 8080 連接埠，若你的是這樣，請修改位址。`;
+      case "en-XA":
+        return `[ļļáɱá.çþþ šéŕṽéŕ ļîšţéñš öñ þöŕţ 9931 ƀý ðéƒáûļţ. Öļðéŕ ƀûîļðš áñð Ðöçķéŕ éẋáɱþļéš ûšé þöŕţ 8080: çĥáñĝé ţĥé áððŕéšš îƒ ýöûŕš ðöéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮llama.cpp server listens on port 9931 by default. Older builds and Docker examples use port 8080: change the address if yours does.‬`;
+    }
+    return `llama.cpp server listens on port 9931 by default. Older builds and Docker examples use port 8080: change the address if yours does.`;
+  }
+  function accountsCustomApiPresetMlx() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `MLX server`;
+      case "de":
+        return `MLX server`;
+      case "es":
+        return `MLX server`;
+      case "fr":
+        return `MLX server`;
+      case "ja":
+        return `MLX server`;
+      case "ko":
+        return `MLX server`;
+      case "pl":
+        return `Serwer MLX`;
+      case "pt-BR":
+        return `MLX server`;
+      case "ru":
+        return `MLX server`;
+      case "vi":
+        return `MLX server`;
+      case "zh-Hans":
+        return `MLX server`;
+      case "zh-Hant":
+        return `MLX server`;
+      case "en-XA":
+        return `[ṀĻẊ šéŕṽéŕ ~~~~]`;
+      case "ar-XB":
+        return `‮MLX server‬`;
+    }
+    return `MLX server`;
+  }
+  function accountsCustomApiPresetOllama() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Ollama`;
+      case "de":
+        return `Ollama`;
+      case "es":
+        return `Ollama`;
+      case "fr":
+        return `Ollama`;
+      case "ja":
+        return `Ollama`;
+      case "ko":
+        return `Ollama`;
+      case "pl":
+        return `Ollama`;
+      case "pt-BR":
+        return `Ollama`;
+      case "ru":
+        return `Ollama`;
+      case "vi":
+        return `Ollama`;
+      case "zh-Hans":
+        return `Ollama`;
+      case "zh-Hant":
+        return `Ollama`;
+      case "en-XA":
+        return `[Öļļáɱá ~~]`;
+      case "ar-XB":
+        return `‮Ollama‬`;
+    }
+    return `Ollama`;
+  }
+  function accountsCustomApiPresetSizes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يذكر هذا الخادم حجم النافذة. اكتب الأحجام لكل سطر، أو استخدم الأحجام التي يقترحها الحفظ.`;
+      case "de":
+        return `Dieser Server nennt keine Fenstergröße. Gib die Größen je Zeile ein oder nutze die Größen, die Speichern anbietet.`;
+      case "es":
+        return `Este servidor no indica el tamaño de ventana. Escribe los tamaños de cada línea o usa los que ofrece Guardar.`;
+      case "fr":
+        return `Ce serveur n’indique pas de taille de fenêtre. Saisissez les tailles de chaque ligne ou utilisez celles que propose Enregistrer.`;
+      case "ja":
+        return `このサーバーはウィンドウサイズを示しません。各行のサイズを入力するか、保存時に提示されるサイズを使ってください。`;
+      case "ko":
+        return `이 서버는 창 크기를 알려주지 않습니다. 각 줄의 크기를 입력하거나 저장이 제안하는 크기를 사용하세요.`;
+      case "pl":
+        return `Ten serwer nie podaje rozmiaru okna. Wpisz rozmiary każdego wiersza albo użyj rozmiarów, które proponuje Zapis.`;
+      case "pt-BR":
+        return `Este servidor não informa o tamanho da janela. Digite os tamanhos de cada linha ou use os que Salvar oferece.`;
+      case "ru":
+        return `Этот сервер не сообщает размер окна. Введите размеры для каждой строки или используйте те, что предложит «Сохранить».`;
+      case "vi":
+        return `Máy chủ này không nêu kích thước cửa sổ. Hãy nhập kích thước cho từng dòng, hoặc dùng kích thước mà Lưu đề xuất.`;
+      case "zh-Hans":
+        return `此服务器不提供窗口大小。请为每行输入大小，或使用“保存”提供的大小。`;
+      case "zh-Hant":
+        return `此伺服器不提供視窗大小。請為每行輸入大小，或使用「儲存」提供的大小。`;
+      case "en-XA":
+        return `[Ţĥîš šéŕṽéŕ ðöéš ñöţ šţáţé á ŵîñðöŵ šîžé. Ţýþé éáçĥ ļîñé’š šîžéš, öŕ ûšé ţĥé šîžéš Šáṽé öƒƒéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This server does not state a window size. Type each line’s sizes, or use the sizes Save offers.‬`;
+    }
+    return `This server does not state a window size. Type each line’s sizes, or use the sizes Save offers.`;
+  }
+  function accountsCustomApiPresetsLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابدأ من خادم محلي`;
+      case "de":
+        return `Mit einem lokalen Server beginnen`;
+      case "es":
+        return `Empezar con un servidor local`;
+      case "fr":
+        return `Partir d’un serveur local`;
+      case "ja":
+        return `ローカルサーバーから始める`;
+      case "ko":
+        return `로컬 서버로 시작`;
+      case "pl":
+        return `Zacznij od serwera lokalnego`;
+      case "pt-BR":
+        return `Começar com um servidor local`;
+      case "ru":
+        return `Начать с локального сервера`;
+      case "vi":
+        return `Bắt đầu từ máy chủ cục bộ`;
+      case "zh-Hans":
+        return `从本地服务器开始`;
+      case "zh-Hant":
+        return `從本機伺服器開始`;
+      case "en-XA":
+        return `[Šţáŕţ ƒŕöɱ á ļöçáļ šéŕṽéŕ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Start from a local server‬`;
+    }
+    return `Start from a local server`;
   }
   function accountsCustomApiPriceCacheRead() {
     switch (currentLanguage()) {
@@ -21313,6 +21713,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Setup token‬`;
     }
     return `Setup token`;
+  }
+  function accountsSetupTokenWindows() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å šéţûþ ţöķéñ îš ñöţ ûšéð ŵîţĥ Çļáûðé Çöðé öñ Ŵîñðöŵš ýéţ, ƀéçáûšé ţĥé çļîéñţ ţĥéŕé ðöéš ñöţ ŕéçéîṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.‬`;
+    }
+    return `A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.`;
   }
   function accountsSignInNoAnswer(input2) {
     const name = input2.name;
@@ -84888,6 +85297,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Handed to your first mate, which does it with its own tools`;
   }
+  function feedHeavyRunWaited(input2) {
+    const computer = input2.computer;
+    const minutes = input2.minutes;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵáîţéð ${minutes} ɱîñûţéš îñ ţĥé ĥéáṽý-ŕûñ ļîñé öñ ${computer} ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waited ‬${minutes}‮ minutes in the heavy-run line on ‬${computer}`;
+    }
+    return `Waited ${minutes} minutes in the heavy-run line on ${computer}`;
+  }
   function feedLineKeptByDirection(input2) {
     const direction = input2.direction;
     switch (currentLanguage()) {
@@ -101472,6 +101892,468 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `now heard from you`;
   }
+  function listenFieldHint() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šáý á ñûɱƀéŕ, á çĥöîçé, öŕ ñéẋţ, ƀáçķ, ŕéþéáţ öŕ šţöþ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Say a number, a choice, or next, back, repeat or stop‬`;
+    }
+    return `Say a number, a choice, or next, back, repeat or stop`;
+  }
+  function listenFieldLabel() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥáţ ýöû šáý ~~~~]`;
+      case "ar-XB":
+        return `‮What you say‬`;
+    }
+    return `What you say`;
+  }
+  function listenFiguresLabel() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé çáŕð'š çĥáŕţš ~~~~~~]`;
+      case "ar-XB":
+        return `‮The card's charts‬`;
+    }
+    return `The card's charts`;
+  }
+  function listenLost() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý Ļîšţéñ çáññöţ ŕéáçĥ ýöûŕ ƒîŕšţ ɱáţé. Šţáŕţ Îñƒîñîţáŕý öñ ţĥîš çöɱþûţéŕ, ţĥéñ šţáŕţ Ļîšţéñ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary Listen cannot reach your first mate. Start Infinitary on this computer, then start Listen again.‬`;
+    }
+    return `Infinitary Listen cannot reach your first mate. Start Infinitary on this computer, then start Listen again.`;
+  }
+  function listenNoCards() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñö çáŕðš áŕé ŵáîţîñĝ. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮No cards are waiting.‬`;
+    }
+    return `No cards are waiting.`;
+  }
+  function listenNoFigures() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš çáŕð ĥáš ñö çĥáŕţš. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card has no charts.‬`;
+    }
+    return `This card has no charts.`;
+  }
+  function listenPosition(input2) {
+    const count = input2.count;
+    const position = input2.position;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çáŕð ${position} öƒ ${count} ~~~]`;
+      case "ar-XB":
+        return `‮Card ‬${position}‮ of ‬${count}`;
+    }
+    return `Card ${position} of ${count}`;
+  }
+  function listenRiskChart() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥöŵ ŕîšķý ţĥîš çĥáñĝé îš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How risky this change is‬`;
+    }
+    return `How risky this change is`;
+  }
+  function listenSaysAnswered(input2) {
+    const answer = input2.answer;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${answer}. ~]`;
+      case "ar-XB":
+        return `${answer}‮.‬`;
+    }
+    return `${answer}.`;
+  }
+  function listenSaysCard(input2) {
+    const count = input2.count;
+    const position = input2.position;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çáŕð ${position} öƒ ${count}: ${title} ~~~~]`;
+      case "ar-XB":
+        return `‮Card ‬${position}‮ of ‬${count}‮: ‬${title}`;
+    }
+    return `Card ${position} of ${count}: ${title}`;
+  }
+  function listenSaysChanged() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš çáŕð çĥáñĝéð. ~~~~~~]`;
+      case "ar-XB":
+        return `‮This card changed.‬`;
+    }
+    return `This card changed.`;
+  }
+  function listenSaysChoiceDefault(input2) {
+    const label = input2.label;
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${number2}: ${label}, ţĥé šûĝĝéšţéð çĥöîçé. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${number2}‮: ‬${label}‮, the suggested choice.‬`;
+    }
+    return `${number2}: ${label}, the suggested choice.`;
+  }
+  function listenSaysChoiceWindowOnly(input2) {
+    const label = input2.label;
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${number2}: ${label}, öñļý îñ Îñƒîñîţáŕý'š ŵîñðöŵ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${number2}‮: ‬${label}‮, only in Infinitary's window.‬`;
+    }
+    return `${number2}: ${label}, only in Infinitary's window.`;
+  }
+  function listenSaysChoices() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ýöûŕ çĥöîçéš: ~~~~~]`;
+      case "ar-XB":
+        return `‮Your choices:‬`;
+    }
+    return `Your choices:`;
+  }
+  function listenSaysConfirm(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${label}. Šáý ýéš ţö šéñð îţ, öŕ ñö. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${label}‮. Say yes to send it, or no.‬`;
+    }
+    return `${label}. Say yes to send it, or no.`;
+  }
+  function listenSaysFirst() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš îš ţĥé ƒîŕšţ çáŕð. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This is the first card.‬`;
+    }
+    return `This is the first card.`;
+  }
+  function listenSaysFirstAnswer() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé çáŕð'š ǫûéšţîöñš ñééð áñšŵéŕš ƒîŕšţ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The card's questions need answers first.‬`;
+    }
+    return `The card's questions need answers first.`;
+  }
+  function listenSaysGone() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ çáŕð ŵáš áñšŵéŕéð öŕ çļöšéð šöɱéŵĥéŕé éļšé. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That card was answered or closed somewhere else.‬`;
+    }
+    return `That card was answered or closed somewhere else.`;
+  }
+  function listenSaysLast() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ŵáš ţĥé ļášţ çáŕð. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That was the last card.‬`;
+    }
+    return `That was the last card.`;
+  }
+  function listenSaysNeedsAnswer() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš ǫûéšţîöñ ñééðš áñ áñšŵéŕ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This question needs an answer.‬`;
+    }
+    return `This question needs an answer.`;
+  }
+  function listenSaysNew(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å ñéŵ çáŕð: ${title} ~~~~]`;
+      case "ar-XB":
+        return `‮A new card: ‬${title}`;
+    }
+    return `A new card: ${title}`;
+  }
+  function listenSaysNote(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šáý ${label} ŵĥéñ ýöû ĥáṽé ĥéáŕð îţ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Say ‬${label}‮ when you have heard it.‬`;
+    }
+    return `Say ${label} when you have heard it.`;
+  }
+  function listenSaysOnlyOne() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Þîçķ öñé çĥöîçé. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick one choice.‬`;
+    }
+    return `Pick one choice.`;
+  }
+  function listenSaysOption(input2) {
+    const label = input2.label;
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${number2}: ${label}. ~]`;
+      case "ar-XB":
+        return `${number2}‮: ‬${label}‮.‬`;
+    }
+    return `${number2}: ${label}.`;
+  }
+  function listenSaysOptionRecommended(input2) {
+    const label = input2.label;
+    const number2 = input2.number;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${number2}: ${label}, ŕéçöɱɱéñðéð. ~~~~~~]`;
+      case "ar-XB":
+        return `${number2}‮: ‬${label}‮, recommended.‬`;
+    }
+    return `${number2}: ${label}, recommended.`;
+  }
+  function listenSaysOptional() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš öñé îš öþţîöñáļ. Šáý šķîþ ţö ķééþ ţĥé çáŕð'š áñšŵéŕ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This one is optional. Say skip to keep the card's answer.‬`;
+    }
+    return `This one is optional. Say skip to keep the card's answer.`;
+  }
+  function listenSaysOwnWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öŕ šáý ýöûŕ öŵñ ŵöŕðš. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Or say your own words.‬`;
+    }
+    return `Or say your own words.`;
+  }
+  function listenSaysRefused(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñöţ šéñţ: ${reason} ~~~~]`;
+      case "ar-XB":
+        return `‮Not sent: ‬${reason}`;
+    }
+    return `Not sent: ${reason}`;
+  }
+  function listenSaysSayAnswer() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šáý ýöûŕ áñšŵéŕ. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Say your answer.‬`;
+    }
+    return `Say your answer.`;
+  }
+  function listenSaysSent(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šéñţ: ${label}. ~~~]`;
+      case "ar-XB":
+        return `‮Sent: ‬${label}‮.‬`;
+    }
+    return `Sent: ${label}.`;
+  }
+  function listenSaysSeveral() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ýöû çáñ þîçķ ɱöŕé ţĥáñ öñé, šûçĥ áš 1 áñð 3. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You can pick more than one, such as 1 and 3.‬`;
+    }
+    return `You can pick more than one, such as 1 and 3.`;
+  }
+  function listenSaysUnheard(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Î ðîðñ'ţ çáţçĥ “${words2}”. Šáý á ñûɱƀéŕ öŕ á çĥöîçé, öŕ šáý ŕéþéáţ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮I didn't catch “‬${words2}‮”. Say a number or a choice, or say repeat.‬`;
+    }
+    return `I didn't catch “${words2}”. Say a number or a choice, or say repeat.`;
+  }
+  function listenSaysWindowOnly(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${label} îš þŕéššéð öñļý îñ Îñƒîñîţáŕý'š ŵîñðöŵ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${label}‮ is pressed only in Infinitary's window.‬`;
+    }
+    return `${label} is pressed only in Infinitary's window.`;
+  }
+  function listenTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý Ļîšţéñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary Listen‬`;
+    }
+    return `Infinitary Listen`;
+  }
+  function listenWaiting() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ýöûŕ ƒîŕšţ ɱáţé öñ ţĥîš çöɱþûţéŕ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for your first mate on this computer‬`;
+    }
+    return `Waiting for your first mate on this computer`;
+  }
+  function listenWordsBack() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ƀáçķ, þŕéṽîöûš, þŕéṽîöûš çáŕð, ĝö ƀáçķ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮back, previous, previous card, go back‬`;
+    }
+    return `back, previous, previous card, go back`;
+  }
+  function listenWordsChoices() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[çĥöîçéš, öþţîöñš, ŵĥáţ áŕé ɱý çĥöîçéš ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮choices, options, what are my choices‬`;
+    }
+    return `choices, options, what are my choices`;
+  }
+  function listenWordsDown() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ðöŵñ, šçŕöļļ ðöŵñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮down, scroll down‬`;
+    }
+    return `down, scroll down`;
+  }
+  function listenWordsFiller() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[öþţîöñ, ñûɱƀéŕ, çĥöîçé, þîçķ, þŕéšš, çĥööšé, šéļéçţ, ţĥé, áñð ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮option, number, choice, pick, press, choose, select, the, and‬`;
+    }
+    return `option, number, choice, pick, press, choose, select, the, and`;
+  }
+  function listenWordsNext() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ñéẋţ, ñéẋţ çáŕð ~~~~~]`;
+      case "ar-XB":
+        return `‮next, next card‬`;
+    }
+    return `next, next card`;
+  }
+  function listenWordsNo() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ñö, ñöþé, çáñçéļ, ðöñ'ţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮no, nope, cancel, don't‬`;
+    }
+    return `no, nope, cancel, don't`;
+  }
+  function listenWordsNumbers() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[öñé, ţŵö, ţĥŕéé, ƒöûŕ, ƒîṽé, šîẋ, šéṽéñ, éîĝĥţ, ñîñé, ţéñ ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮one, two, three, four, five, six, seven, eight, nine, ten‬`;
+    }
+    return `one, two, three, four, five, six, seven, eight, nine, ten`;
+  }
+  function listenWordsOrdinals() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ƒîŕšţ, šéçöñð, ţĥîŕð, ƒöûŕţĥ, ƒîƒţĥ, šîẋţĥ, šéṽéñţĥ, éîĝĥţĥ, ñîñţĥ, ţéñţĥ ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮first, second, third, fourth, fifth, sixth, seventh, eighth, ninth, tenth‬`;
+    }
+    return `first, second, third, fourth, fifth, sixth, seventh, eighth, ninth, tenth`;
+  }
+  function listenWordsRepeat() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ŕéþéáţ, áĝáîñ, šáý áĝáîñ, ŵĥáţ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮repeat, again, say again, what‬`;
+    }
+    return `repeat, again, say again, what`;
+  }
+  function listenWordsSkip() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[šķîþ, šķîþ îţ, ļéáṽé îţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮skip, skip it, leave it‬`;
+    }
+    return `skip, skip it, leave it`;
+  }
+  function listenWordsStop() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[šţöþ, ǫûîéţ, ĥûšĥ, þáûšé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮stop, quiet, hush, pause‬`;
+    }
+    return `stop, quiet, hush, pause`;
+  }
+  function listenWordsSummary() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[šûɱɱáŕý, ŕéáð îţ áĝáîñ, ƒŕöɱ ţĥé ţöþ, šţáŕţ öṽéŕ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮summary, read it again, from the top, start over‬`;
+    }
+    return `summary, read it again, from the top, start over`;
+  }
+  function listenWordsUp() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ûþ, šçŕöļļ ûþ ~~~~~]`;
+      case "ar-XB":
+        return `‮up, scroll up‬`;
+    }
+    return `up, scroll up`;
+  }
+  function listenWordsYes() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ýéš, ýéáĥ, ýéþ, šéñð, šéñð îţ, çöñƒîŕɱ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮yes, yeah, yep, send, send it, confirm‬`;
+    }
+    return `yes, yeah, yep, send, send it, confirm`;
+  }
   function localYesAllow() {
     switch (currentLanguage()) {
       case "ar":
@@ -108515,6 +109397,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `When a task asks before it spends more`;
   }
+  function panelChangeCrewFinishesDeclared() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéţ ţĥé áþþ ƒîñîšĥ ŵĥáţ á çŕéŵɱáţé ðéçļáŕéð ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let the app finish what a crewmate declared‬`;
+    }
+    return `Let the app finish what a crewmate declared`;
+  }
   function panelChangeCrewGrouping() {
     switch (currentLanguage()) {
       case "ar":
@@ -108776,6 +109667,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The crew's speed‬`;
     }
     return `The crew's speed`;
+  }
+  function panelChangeCursorlessCardCursor() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ûšéš ţĥé çáŕð çûŕšöŕ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless uses the card cursor‬`;
+    }
+    return `Cursorless uses the card cursor`;
+  }
+  function panelChangeCursorlessEngine() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ŵöŕð šéþáŕáţöŕš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless word separators‬`;
+    }
+    return `Cursorless word separators`;
   }
   function panelChangeCustomConnectionFile() {
     switch (currentLanguage()) {
@@ -138085,6 +138994,179 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Don't save`;
   }
+  function secretsAskDropChanged() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ƒîļé ŵéñţ áŵáý öŕ ŵáš šţîļļ çĥáñĝîñĝ. Ðŕöþ îţ áĝáîñ öñçé îţ ĥáš ƒîñîšĥéð çöþýîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That file went away or was still changing. Drop it again once it has finished copying.‬`;
+    }
+    return `That file went away or was still changing. Drop it again once it has finished copying.`;
+  }
+  function secretsAskDropChoose() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥööšé ƒîļé ~~~~]`;
+      case "ar-XB":
+        return `‮Choose file‬`;
+    }
+    return `Choose file`;
+  }
+  function secretsAskDropExtra() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ƒîļé ñáɱéš šéçŕéţš ţĥîš çáŕð ðöéš ñöţ ášķ ƒöŕ, šö Îñƒîñîţáŕý ţööķ ñöţĥîñĝ áñð ļéƒţ ţĥé ƒîļé ŵĥéŕé îţ îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That file names secrets this card does not ask for, so Infinitary took nothing and left the file where it is.‬`;
+    }
+    return `That file names secrets this card does not ask for, so Infinitary took nothing and left the file where it is.`;
+  }
+  function secretsAskDropFilled(input2) {
+    const file = input2.file;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒîļļéð ƒŕöɱ ${file}. Šáṽé ķééþš îţ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Filled from ‬${file}‮. Save keeps it.‬`;
+    }
+    return `Filled from ${file}. Save keeps it.`;
+  }
+  function secretsAskDropNotFile() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ðîð ñöţ ţáķé ţĥáţ: îţ îš ñöţ á þļáîñ ƒîļé öƒ ýöûŕš (á ļîñķ, á ƒöļðéŕ öŕ áñöţĥéŕ ûšéŕ'š ƒîļé). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary did not take that: it is not a plain file of yours (a link, a folder or another user's file).‬`;
+    }
+    return `Infinitary did not take that: it is not a plain file of yours (a link, a folder or another user's file).`;
+  }
+  function secretsAskDropNotRemoved() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ĥöļðš ţĥé ṽáļûé ƀûţ çöûļð ñöţ ŕéɱöṽé ţĥé ƒîļé. Ðéļéţé îţ ýöûŕšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary holds the value but could not remove the file. Delete it yourself.‬`;
+    }
+    return `Infinitary holds the value but could not remove the file. Delete it yourself.`;
+  }
+  function secretsAskDropNotText() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ðîð ñöţ ţáķé ţĥáţ ƒîļé: îţ îš ñöţ ţéẋţ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary did not take that file: it is not text.‬`;
+    }
+    return `Infinitary did not take that file: it is not text.`;
+  }
+  function secretsAskDropNote() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ŕéáðš ţĥé ƒîļé öñçé, ŕéɱöṽéš îţ, áñð ñéṽéŕ šĥöŵš îţš ṽáļûé ţö ţĥé çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary reads the file once, removes it, and never shows its value to the crew.‬`;
+    }
+    return `Infinitary reads the file once, removes it, and never shows its value to the crew.`;
+  }
+  function secretsAskDropNothing() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ƒîļé ĝáṽé ñö ṽáļûé ƒöŕ ţĥîš çáŕð. Ƒîļļ îñ ţĥé ţéɱþļáţé áñð ðŕöþ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That file gave no value for this card. Fill in the template and drop it again.‬`;
+    }
+    return `That file gave no value for this card. Fill in the template and drop it again.`;
+  }
+  function secretsAskDropShow() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ ðŕöþ ƒöļðéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show drop folder‬`;
+    }
+    return `Show drop folder`;
+  }
+  function secretsAskDropTarget() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ðŕöþ á ƒîļé ĥéŕé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Drop a file here‬`;
+    }
+    return `Drop a file here`;
+  }
+  function secretsAskDropTemplate() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šáṽé ţéɱþļáţé ~~~~~]`;
+      case "ar-XB":
+        return `‮Save template‬`;
+    }
+    return `Save template`;
+  }
+  function secretsAskDropTemplateNotSaved() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çöûļð ñöţ šáṽé ţĥé ţéɱþļáţé. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not save the template.‬`;
+    }
+    return `Could not save the template.`;
+  }
+  function secretsAskDropTemplateSaved(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šáṽéð ${name} îñ Ðöŵñļöáðš. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved ‬${name}‮ in Downloads.‬`;
+    }
+    return `Saved ${name} in Downloads.`;
+  }
+  function secretsAskDropTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öŕ áñšŵéŕ ŵîţĥ á ƒîļé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Or answer with a file‬`;
+    }
+    return `Or answer with a file`;
+  }
+  function secretsAskDropTooLarge() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ðîð ñöţ ţáķé ţĥáţ ƒîļé: îţ îš ļáŕĝéŕ ţĥáñ 8 ṀîƁ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary did not take that file: it is larger than 8 MiB.‬`;
+    }
+    return `Infinitary did not take that file: it is larger than 8 MiB.`;
+  }
+  function secretsAskDropWaits() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šéçŕéţš šţöŕáĝé îš ñöţ öþéñ, šö Îñƒîñîţáŕý ŕéáð ñöţĥîñĝ. Öþéñ îţ, ţĥéñ ðŕöþ ţĥé ƒîļé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets storage is not open, so Infinitary read nothing. Open it, then drop the file again.‬`;
+    }
+    return `Secrets storage is not open, so Infinitary read nothing. Open it, then drop the file again.`;
+  }
+  function secretsAskDropWebWhere() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţö áñšŵéŕ ŵîţĥ á ƒîļé, ðŕöþ îţ îñţö ţĥé ðŕöþ ƒöļðéŕ öñ ţĥé çöɱþûţéŕ Îñƒîñîţáŕý ŕûñš öñ, öŕ öþéñ ţĥé áþþ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To answer with a file, drop it into the drop folder on the computer Infinitary runs on, or open the app there.‬`;
+    }
+    return `To answer with a file, drop it into the drop folder on the computer Infinitary runs on, or open the app there.`;
+  }
+  function secretsAskDropWhich() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ ţéļļ ŵĥîçĥ šéçŕéţ ţĥáţ ƒîļé îš ƒöŕ. Ûšé ţĥé ţéɱþļáţé, öŕ ðŕöþ öñé ƒîļé ƒöŕ öñé šéçŕéţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not tell which secret that file is for. Use the template, or drop one file for one secret.‬`;
+    }
+    return `Infinitary could not tell which secret that file is for. Use the template, or drop one file for one secret.`;
+  }
   function secretsAskElsewhere() {
     switch (currentLanguage()) {
       case "ar":
@@ -138216,6 +139298,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Type each secret‬`;
     }
     return `Type each secret`;
+  }
+  function secretsAskFileAny() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åŕŕîṽéš áš á ŵĥöļé ƒîļé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Arrives as a whole file‬`;
+    }
+    return `Arrives as a whole file`;
+  }
+  function secretsAskFilePattern(input2) {
+    const pattern = input2.pattern;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åŕŕîṽéš áš á ŵĥöļé ƒîļé ñáɱéð ļîķé ${pattern} ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Arrives as a whole file named like ‬${pattern}`;
+    }
+    return `Arrives as a whole file named like ${pattern}`;
   }
   function secretsAskGone() {
     switch (currentLanguage()) {
@@ -139070,6 +140171,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Save secret`;
   }
+  function secretsAskScope(input2) {
+    const scope = input2.scope;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñééðš: ${scope} ~~~]`;
+      case "ar-XB":
+        return `‮Needs: ‬${scope}`;
+    }
+    return `Needs: ${scope}`;
+  }
   function secretsAskSetUpKeyring() {
     switch (currentLanguage()) {
       case "ar":
@@ -139364,6 +140475,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Secrets still cannot read its key‬`;
     }
     return `Secrets still cannot read its key`;
+  }
+  function secretsAskTemplateAsIs() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ðŕöþ ţĥáţ ƒîļé áš îţ îš, ñöţ çöþîéð îñţö ţĥîš öñé. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Drop that file as it is, not copied into this one.‬`;
+    }
+    return `Drop that file as it is, not copied into this one.`;
+  }
+  function secretsAskTemplateEmpty() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å ļîñé ţĥáţ šţáýš éɱþţý îš ŕéáð áš ñöţĥîñĝ; ðéļéţé îţ ţö ļéáṽé ţĥáţ šéçŕéţ öûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A line that stays empty is read as nothing; delete it to leave that secret out.‬`;
+    }
+    return `A line that stays empty is read as nothing; delete it to leave that secret out.`;
+  }
+  function secretsAskTemplateIntro() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒîļļ îñ éáçĥ ṽáļûé, ţĥéñ ðŕöþ ţĥîš ƒîļé öñ ţĥé ášķ çáŕð öŕ îñ îţš ðŕöþ ƒöļðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fill in each value, then drop this file on the ask card or in its drop folder.‬`;
+    }
+    return `Fill in each value, then drop this file on the ask card or in its drop folder.`;
   }
   function secretsAskTitleMany(input2) {
     const count = formatNumber(input2.count);
@@ -139981,6 +141119,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${name}‮ needs Windows Hello before it can approve. On ‬${name}‮, set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options.‬`;
     }
     return `${name} needs Windows Hello before it can approve. On ${name}, set up a PIN, fingerprint or face in Windows Settings, Accounts, Sign-in options.`;
+  }
+  function secretsDroppedKept(input2) {
+    const file = input2.file;
+    const secrets = input2.secrets;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ķéþţ ${secrets} ƒŕöɱ ţĥé ðŕöþþéð ƒîļé ${file}. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Kept ‬${secrets}‮ from the dropped file ‬${file}‮.‬`;
+    }
+    return `Kept ${secrets} from the dropped file ${file}.`;
   }
   function secretsEnrollConfirmHere() {
     switch (currentLanguage()) {
@@ -144237,6 +145386,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮After you press a choice on a card, the next card comes up while it is sent. A choice that fails comes back with the reason.‬`;
     }
     return `After you press a choice on a card, the next card comes up while it is sent. A choice that fails comes back with the reason.`;
+  }
+  function settingsAppearanceCrewFinishesDeclared() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéţ ţĥé áþþ ƒîñîšĥ ŵĥáţ á çŕéŵɱáţé ðéçļáŕéð ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let the app finish what a crewmate declared‬`;
+    }
+    return `Let the app finish what a crewmate declared`;
+  }
+  function settingsAppearanceCrewFinishesDeclaredDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéñ á çŕéŵɱáţé'š ɱéŕĝé çáŕð çáļļ šţöþþéð öñ ŕûññîñĝ çĥéçķš, ţĥé áþþ šĥöŵš ţĥáţ çáŕð îţšéļƒ öñçé ţĥéý þášš áţ ţĥé šáɱé ṽéŕšîöñ, áñð šţáŕţš ţĥé ŕéṽîéŵ á ƀûîļðéŕ ðéçļáŕéð ŕéáðý. Ţûŕñéð öƒƒ, ýöûŕ ƒîŕšţ ɱáţé áñð ţĥé çŕéŵɱáţé áŕé ŵöķéñ áš ƀéƒöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.‬`;
+    }
+    return `When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.`;
   }
   function settingsAppearanceCrewGroupedByComputer() {
     switch (currentLanguage()) {
@@ -155488,6 +156655,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Ask me on a card when this program presses a button it may not`;
   }
+  function settingsConnectorBatch() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéţ þŕöĝŕáɱš ŕéáð áñð ƒîñîšĥ ɱáñý çáŕðš áţ öñçé ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let programs read and finish many cards at once‬`;
+    }
+    return `Let programs read and finish many cards at once`;
+  }
+  function settingsConnectorBatchNote() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å çöññéçţéð þŕöĝŕáɱ ɱáý ŕéáð ɱáñý çáŕðš, öŕ þŕéšš Ðöñé öñ ɱáñý ñöţéš, îñ öñé çáļļ îñšţéáð öƒ öñé çáļļ ƒöŕ éáçĥ çáŕð. Ţûŕñ îţ öƒƒ ţö šéŕṽé öñļý ţĥé öñé-çáŕð ţööļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.‬`;
+    }
+    return `A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.`;
+  }
   function settingsConnectorCardAllow() {
     switch (currentLanguage()) {
       case "ar":
@@ -158421,6 +159606,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `While your crew works on a computer, it stays awake while plugged in, unless your standing directions say otherwise. It reads your standing directions, the local time, and whether that computer is plugged in or on battery.`;
   }
+  function settingsDecisionUseBotCommentsName() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šçŕééñ ƀöţ çöɱɱéñţš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Screen bot comments‬`;
+    }
+    return `Screen bot comments`;
+  }
+  function settingsDecisionUseBotCommentsReads() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ɓéƒöŕé ýöûŕ çŕéŵɱáţé îš ţöļð áƀöûţ ñéŵ çöɱɱéñţš öñ á þûļļ ŕéǫûéšţ, á çöɱɱéñţ ƀý á ƀöţ, šûçĥ áš á šķîþþéð-ŕéṽîéŵ ñöţîçé öŕ á šûççéššƒûļ ðéþļöý, ţĥáţ þļáîñļý ñééðš ñöţĥîñĝ îš ļéƒţ öûţ öƒ ţĥé ñöţîçé. Îţ ŕéáðš ţĥé ƀöţ'š ñáɱé, ŵĥéŕé ţĥé çöɱɱéñţ îš áñð îţš ŵöŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Before your crewmate is told about new comments on a pull request, a comment by a bot, such as a skipped-review notice or a successful deploy, that plainly needs nothing is left out of the notice. It reads the bot's name, where the comment is and its words.‬`;
+    }
+    return `Before your crewmate is told about new comments on a pull request, a comment by a bot, such as a skipped-review notice or a successful deploy, that plainly needs nothing is left out of the notice. It reads the bot's name, where the comment is and its words.`;
+  }
   function settingsDecisionUseCardReaderChoice() {
     switch (currentLanguage()) {
       case "ar":
@@ -159806,6 +161009,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮as usual‬`;
     }
     return `as usual`;
+  }
+  function settingsDecisionsAnswerBotNothing() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[þļáîñļý ñééðš ñöţĥîñĝ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮plainly needs nothing‬`;
+    }
+    return `plainly needs nothing`;
+  }
+  function settingsDecisionsAnswerBotWork() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ɱáý ñééð á ļööķ ~~~~~]`;
+      case "ar-XB":
+        return `‮may need a look‬`;
+    }
+    return `may need a look`;
   }
   function settingsDecisionsAnswerComputerKeep() {
     switch (currentLanguage()) {
@@ -181358,6 +182579,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Web view`;
   }
+  function settingsGeneralWebViewBeside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نائب القبطان يعمل في الخلفية على هذا الكمبيوتر، لذا تعرض هذه النافذة عرض الويب لذلك التشغيل وروابطه.`;
+      case "de":
+        return `Dein erster Offizier läuft im Hintergrund auf diesem Computer, daher zeigt dieses Fenster die Webansicht dieses Laufs und deren Links.`;
+      case "es":
+        return `Tu primer oficial se ejecuta en segundo plano en este ordenador, así que esta ventana muestra la vista web de esa ejecución y sus enlaces.`;
+      case "fr":
+        return `Votre second tourne en arrière-plan sur cet ordinateur ; cette fenêtre montre donc la vue web de cette exécution et ses liens.`;
+      case "ja":
+        return `一等航海士はこのコンピュータでバックグラウンド実行されているため、このウィンドウにはその実行のWebビューとリンクが表示されます。`;
+      case "ko":
+        return `일등항해사가 이 컴퓨터에서 백그라운드로 실행되고 있으므로, 이 창에는 그 실행의 웹 보기와 링크가 표시됩니다.`;
+      case "pt-BR":
+        return `Seu imediato roda em segundo plano neste computador, então esta janela mostra a visualização web dessa execução e seus links.`;
+      case "ru":
+        return `Ваш старпом работает в фоне на этом компьютере, поэтому в этом окне показан веб-вид этого запуска и его ссылки.`;
+      case "vi":
+        return `Thuyền phó của bạn chạy nền trên máy tính này, nên cửa sổ này hiển thị chế độ xem web của lần chạy đó và các liên kết của nó.`;
+      case "zh-Hans":
+        return `你的大副在这台电脑上于后台运行，所以此窗口显示的是该次运行的网页视图和链接。`;
+      case "zh-Hant":
+        return `你的大副在這台電腦上於背景執行，所以此視窗顯示的是該次執行的網頁檢視與連結。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ŕûñš îñ ţĥé ƀáçķĝŕöûñð öñ ţĥîš çöɱþûţéŕ, šö ţĥîš ŵîñðöŵ šĥöŵš ţĥáţ ŕûñ'š ŵéƀ ṽîéŵ áñð ļîñķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate runs in the background on this computer, so this window shows that run's web view and links.‬`;
+    }
+    return `Your first mate runs in the background on this computer, so this window shows that run's web view and links.`;
+  }
   function settingsGeneralWebViewCode() {
     switch (currentLanguage()) {
       case "ar":
@@ -181720,6 +182972,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The web view did not start: ‬${reason}`;
     }
     return `The web view did not start: ${reason}`;
+  }
+  function settingsGeneralWebViewReach() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صلاحية الصفحة`;
+      case "de":
+        return `Reichweite der Seite`;
+      case "es":
+        return `Alcance de la página`;
+      case "fr":
+        return `Portée de la page`;
+      case "ja":
+        return `ページの権限`;
+      case "ko":
+        return `페이지 권한`;
+      case "pt-BR":
+        return `Alcance da página`;
+      case "ru":
+        return `Доступ страницы`;
+      case "vi":
+        return `Quyền của trang`;
+      case "zh-Hans":
+        return `页面权限`;
+      case "zh-Hant":
+        return `頁面權限`;
+      case "en-XA":
+        return `[Þáĝé ŕéáçĥ ~~~~]`;
+      case "ar-XB":
+        return `‮Page reach‬`;
+    }
+    return `Page reach`;
+  }
+  function settingsGeneralWebViewReachDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `«المشاهدة» تتيح للصفحة القراءة فقط. «التصرف كأنك أنت» تتيح للصفحة فعل كل ما تستطيعه. تغييرها أثناء تشغيل عرض الويب يعيد تشغيله بروابط جديدة.`;
+      case "de":
+        return `Zusehen lässt eine Seite nur lesen. Wie du handeln lässt eine Seite alles tun, was du kannst. Eine Änderung bei laufender Webansicht startet sie neu, mit neuen Links.`;
+      case "es":
+        return `Observar deja que una página solo lea. Actuar como tú deja que una página haga todo lo que tú puedes. Cambiarlo con la vista web activa la reinicia, con enlaces nuevos.`;
+      case "fr":
+        return `Observer laisse une page seulement lire. Agir comme vous laisse une page faire tout ce que vous pouvez. Le changer pendant que la vue web est active la relance, avec de nouveaux liens.`;
+      case "ja":
+        return `「見るだけ」では、ページは読み取りだけができます。「あなたとして操作」では、あなたができることをすべてページが行えます。Webビューがオンのときに変更すると、新しいリンクで再起動します。`;
+      case "ko":
+        return `보기만은 페이지가 읽기만 하게 합니다. 나처럼 실행은 페이지가 내가 할 수 있는 모든 일을 하게 합니다. 웹 보기가 켜진 동안 바꾸면 새 링크로 다시 시작됩니다.`;
+      case "pt-BR":
+        return `Observar deixa uma página apenas ler. Agir como você deixa uma página fazer tudo o que você pode. Mudar isso com a visualização web ativa a reinicia, com novos links.`;
+      case "ru":
+        return `«Наблюдать» позволяет странице только читать. «Действовать как вы» позволяет странице делать всё, что можете вы. Если изменить это при включённом веб-виде, он запустится заново с новыми ссылками.`;
+      case "vi":
+        return `Quan sát cho phép trang chỉ đọc. Hành động như bạn cho phép trang làm mọi việc bạn làm được. Đổi khi chế độ xem web đang bật sẽ khởi động lại với các liên kết mới.`;
+      case "zh-Hans":
+        return `“只看”让页面只能读取。“以你的身份操作”让页面能做你能做的一切。网页视图开启时更改会重新启动它，并生成新链接。`;
+      case "zh-Hant":
+        return `「只看」讓頁面只能讀取。「以你的身分操作」讓頁面能做你能做的一切。網頁檢視開啟時更改會重新啟動，並產生新連結。`;
+      case "en-XA":
+        return `[Ŵáţçĥ ļéţš á þáĝé öñļý ŕéáð. Åçţ áš ýöû ļéţš á þáĝé ðö ŵĥáţéṽéŕ ýöû çáñ. Çĥáñĝîñĝ îţ ŵĥîļé ţĥé ŵéƀ ṽîéŵ îš öñ šţáŕţš îţ áĝáîñ, ŵîţĥ ñéŵ ļîñķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Watch lets a page only read. Act as you lets a page do whatever you can. Changing it while the web view is on starts it again, with new links.‬`;
+    }
+    return `Watch lets a page only read. Act as you lets a page do whatever you can. Changing it while the web view is on starts it again, with new links.`;
+  }
+  function settingsGeneralWebViewReachFull() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التصرف كأنك أنت`;
+      case "de":
+        return `Wie du handeln`;
+      case "es":
+        return `Actuar como tú`;
+      case "fr":
+        return `Agir comme vous`;
+      case "ja":
+        return `あなたとして操作`;
+      case "ko":
+        return `나처럼 실행`;
+      case "pt-BR":
+        return `Agir como você`;
+      case "ru":
+        return `Действовать как вы`;
+      case "vi":
+        return `Hành động như bạn`;
+      case "zh-Hans":
+        return `以你的身份操作`;
+      case "zh-Hant":
+        return `以你的身分操作`;
+      case "en-XA":
+        return `[Åçţ áš ýöû ~~~~]`;
+      case "ar-XB":
+        return `‮Act as you‬`;
+    }
+    return `Act as you`;
+  }
+  function settingsGeneralWebViewReachWatch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشاهدة`;
+      case "de":
+        return `Zusehen`;
+      case "es":
+        return `Observar`;
+      case "fr":
+        return `Observer`;
+      case "ja":
+        return `見るだけ`;
+      case "ko":
+        return `보기만`;
+      case "pt-BR":
+        return `Observar`;
+      case "ru":
+        return `Наблюдать`;
+      case "vi":
+        return `Quan sát`;
+      case "zh-Hans":
+        return `只看`;
+      case "zh-Hant":
+        return `只看`;
+      case "en-XA":
+        return `[Ŵáţçĥ ~~]`;
+      case "ar-XB":
+        return `‮Watch‬`;
+    }
+    return `Watch`;
   }
   function settingsGeneralWordsAct() {
     switch (currentLanguage()) {
@@ -190012,6 +191388,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cursorless`;
   }
+  function settingsKeyboardCursorlessCardCursor() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ûšéš ţĥé çáŕð çûŕšöŕ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless uses the card cursor‬`;
+    }
+    return `Cursorless uses the card cursor`;
+  }
+  function settingsKeyboardCursorlessCardCursorDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å ţáķé, þŕé öŕ þöšţ öñ ţĥé ŵöŕðš öƒ á çáŕð ɱöṽéš ţĥé çáŕð'š öŵñ çûŕšöŕ öŕ šéļéçţîöñ, šö ýöûŕ ķéýš çáŕŕý öñ ƒŕöɱ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A take, pre or post on the words of a card moves the card's own cursor or selection, so your keys carry on from it.‬`;
+    }
+    return `A take, pre or post on the words of a card moves the card's own cursor or selection, so your keys carry on from it.`;
+  }
   function settingsKeyboardCursorlessCheatsheet() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -190204,6 +191598,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮While hats show, space lines apart so each hat sits above its word, not over the line above.‬`;
     }
     return `While hats show, space lines apart so each hat sits above its word, not over the line above.`;
+  }
+  function settingsKeyboardCursorlessSeparators() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵöŕð šéþáŕáţöŕš ~~~~~]`;
+      case "ar-XB":
+        return `‮Word separators‬`;
+    }
+    return `Word separators`;
+  }
+  function settingsKeyboardCursorlessSeparatorsDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥáŕáçţéŕš ţĥáţ ĵöîñ ŵöŕðš îñţö öñé îðéñţîƒîéŕ, áš _ ðöéš îñ ĥéļļö_ŵöŕļð, šö ţĥé ŵĥöļé îðéñţîƒîéŕ ŵéáŕš öñé ĥáţ. Ţýþé éáçĥ çĥáŕáçţéŕ, ŵîţĥ öŕ ŵîţĥöûţ šþáçéš ƀéţŵééñ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.‬`;
+    }
+    return `Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.`;
   }
   function settingsKeyboardCursorlessShapes() {
     switch (currentLanguage()) {
@@ -222703,6 +224115,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Infinitary keeps this for a server you added in Integrations and gives it to the server each time it starts, without asking: adding it with the server was your consent. Remove the server there to forget it.‬`;
     }
     return `Infinitary keeps this for a server you added in Integrations and gives it to the server each time it starts, without asking: adding it with the server was your consent. Remove the server there to forget it.`;
+  }
+  function settingsSecretsKeptFromDroppedFile(input2) {
+    const file = input2.file;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ķéþţ ƒŕöɱ á ðŕöþþéð ƒîļé: ${file} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Kept from a dropped file: ‬${file}`;
+    }
+    return `Kept from a dropped file: ${file}`;
   }
   function settingsSecretsKeptLeftOver() {
     switch (currentLanguage()) {
@@ -275281,6 +276703,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This computer can control your first mate on ${name} again.`;
   }
+  function viewCursorlessEngineUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš Çûŕšöŕļéšš ŵöŕð šéþáŕáţöŕš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its Cursorless word separators from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to read and change its Cursorless word separators from here.`;
+  }
   function viewDevicesAddAbilitiesUpdateThere(input2) {
     const mac = input2.mac;
     switch (currentLanguage()) {
@@ -280168,6 +281600,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsCustomApiNotSavedRow,
     accountsCustomApiNothingAnswered,
     accountsCustomApiNothingAnsweredV1,
+    accountsCustomApiOllamaConflict,
+    accountsCustomApiOllamaInfo,
+    accountsCustomApiOllamaMemory,
+    accountsCustomApiOllamaOld,
+    accountsCustomApiOllamaWindow,
     accountsCustomApiOperationAddress,
     accountsCustomApiOutput,
     accountsCustomApiOutputFor,
@@ -280176,6 +281613,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsCustomApiPause,
     accountsCustomApiPausedHint,
     accountsCustomApiPrepareFailed,
+    accountsCustomApiPresetLines,
+    accountsCustomApiPresetLlamaCpp,
+    accountsCustomApiPresetLlamaCppPort,
+    accountsCustomApiPresetMlx,
+    accountsCustomApiPresetOllama,
+    accountsCustomApiPresetSizes,
+    accountsCustomApiPresetsLabel,
     accountsCustomApiPriceCacheRead,
     accountsCustomApiPriceCacheWrite,
     accountsCustomApiPriceFree,
@@ -280309,6 +281753,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsSetupTokenClient,
     accountsSetupTokenMissing,
     accountsSetupTokenRow,
+    accountsSetupTokenWindows,
     accountsSignInNoAnswer,
     accountsTokenLogin,
     accountsTokenLoginAccount,
@@ -282054,6 +283499,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedFirstmateStepFiledWhy,
     feedGuidanceKeepsPlace,
     feedHandedToFirstmate,
+    feedHeavyRunWaited,
     feedLineKeptByDirection,
     feedLineKeptOnCard,
     feedMerged,
@@ -282527,6 +283973,55 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     knowledgeDirectionActivityNoLongerHeard,
     knowledgeDirectionActivityNotHeard,
     knowledgeDirectionActivityNowHeard,
+    listenFieldHint,
+    listenFieldLabel,
+    listenFiguresLabel,
+    listenLost,
+    listenNoCards,
+    listenNoFigures,
+    listenPosition,
+    listenRiskChart,
+    listenSaysAnswered,
+    listenSaysCard,
+    listenSaysChanged,
+    listenSaysChoiceDefault,
+    listenSaysChoiceWindowOnly,
+    listenSaysChoices,
+    listenSaysConfirm,
+    listenSaysFirst,
+    listenSaysFirstAnswer,
+    listenSaysGone,
+    listenSaysLast,
+    listenSaysNeedsAnswer,
+    listenSaysNew,
+    listenSaysNote,
+    listenSaysOnlyOne,
+    listenSaysOption,
+    listenSaysOptionRecommended,
+    listenSaysOptional,
+    listenSaysOwnWords,
+    listenSaysRefused,
+    listenSaysSayAnswer,
+    listenSaysSent,
+    listenSaysSeveral,
+    listenSaysUnheard,
+    listenSaysWindowOnly,
+    listenTitle,
+    listenWaiting,
+    listenWordsBack,
+    listenWordsChoices,
+    listenWordsDown,
+    listenWordsFiller,
+    listenWordsNext,
+    listenWordsNo,
+    listenWordsNumbers,
+    listenWordsOrdinals,
+    listenWordsRepeat,
+    listenWordsSkip,
+    listenWordsStop,
+    listenWordsSummary,
+    listenWordsUp,
+    listenWordsYes,
     localYesAllow,
     localYesAsksTo,
     localYesCliAllowed,
@@ -282733,6 +284228,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeChoiceLeavesAtOnce,
     panelChangeCopyStop,
     panelChangeCostLimit,
+    panelChangeCrewFinishesDeclared,
     panelChangeCrewGrouping,
     panelChangeCrewLabels,
     panelChangeCrewModelNames,
@@ -282741,6 +284237,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeCrewSlots,
     panelChangeCrewSlotsReset,
     panelChangeCrewSpeed,
+    panelChangeCursorlessCardCursor,
+    panelChangeCursorlessEngine,
     panelChangeCustomConnectionFile,
     panelChangeDecisionModel,
     panelChangeDecisionUseOff,
@@ -283503,10 +285001,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAskCheckAgain,
     secretsAskClosed,
     secretsAskDontSave,
+    secretsAskDropChanged,
+    secretsAskDropChoose,
+    secretsAskDropExtra,
+    secretsAskDropFilled,
+    secretsAskDropNotFile,
+    secretsAskDropNotRemoved,
+    secretsAskDropNotText,
+    secretsAskDropNote,
+    secretsAskDropNothing,
+    secretsAskDropShow,
+    secretsAskDropTarget,
+    secretsAskDropTemplate,
+    secretsAskDropTemplateNotSaved,
+    secretsAskDropTemplateSaved,
+    secretsAskDropTitle,
+    secretsAskDropTooLarge,
+    secretsAskDropWaits,
+    secretsAskDropWebWhere,
+    secretsAskDropWhich,
     secretsAskElsewhere,
     secretsAskEmpty,
     secretsAskEnded,
     secretsAskFields,
+    secretsAskFileAny,
+    secretsAskFilePattern,
     secretsAskGone,
     secretsAskHowMany,
     secretsAskHowOne,
@@ -283530,6 +285049,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAskReplaces,
     secretsAskSaveMany,
     secretsAskSaveOne,
+    secretsAskScope,
     secretsAskSetUpKeyring,
     secretsAskStale,
     secretsAskStillLocked,
@@ -283539,6 +285059,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAskStillNoKeyringTitle,
     secretsAskStillNoStoreTitle,
     secretsAskStillUnreadableTitle,
+    secretsAskTemplateAsIs,
+    secretsAskTemplateEmpty,
+    secretsAskTemplateIntro,
     secretsAskTitleMany,
     secretsAskTitleOne,
     secretsAskTitleTwo,
@@ -283555,6 +285078,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsBringReplaces,
     secretsDeny,
     secretsDevicesNeedsWindowsHello,
+    secretsDroppedKept,
     secretsEnrollConfirmHere,
     secretsEnrollConfirmOn,
     secretsEnrollConfirmReason,
@@ -283661,6 +285185,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCardWide,
     settingsAppearanceChoiceLeavesAtOnce,
     settingsAppearanceChoiceLeavesAtOnceDescription,
+    settingsAppearanceCrewFinishesDeclared,
+    settingsAppearanceCrewFinishesDeclaredDescription,
     settingsAppearanceCrewGroupedByComputer,
     settingsAppearanceCrewGroupedByProject,
     settingsAppearanceCrewGrouping,
@@ -283999,6 +285525,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorAnswerNote,
     settingsConnectorAnswerPage,
     settingsConnectorAsks,
+    settingsConnectorBatch,
+    settingsConnectorBatchNote,
     settingsConnectorCardAllow,
     settingsConnectorCardFrom,
     settingsConnectorCardIntro,
@@ -284091,6 +285619,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionUseActionReviewReads,
     settingsDecisionUseAwakeName,
     settingsDecisionUseAwakeReads,
+    settingsDecisionUseBotCommentsName,
+    settingsDecisionUseBotCommentsReads,
     settingsDecisionUseCardReaderChoice,
     settingsDecisionUseCardReaderCost,
     settingsDecisionUseCardReaderName,
@@ -284133,6 +285663,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionsAnswerAwakeSleep,
     settingsDecisionsAnswerAwakeTimed,
     settingsDecisionsAnswerAwakeUsual,
+    settingsDecisionsAnswerBotNothing,
+    settingsDecisionsAnswerBotWork,
     settingsDecisionsAnswerComputerKeep,
     settingsDecisionsAnswerComputerNamed,
     settingsDecisionsAnswerComputerOther,
@@ -284736,6 +286268,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralStartAtLoginDescription,
     settingsGeneralTasksPurged,
     settingsGeneralWebView,
+    settingsGeneralWebViewBeside,
     settingsGeneralWebViewCode,
     settingsGeneralWebViewCopied,
     settingsGeneralWebViewCopy,
@@ -284749,6 +286282,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralWebViewListeningWatch,
     settingsGeneralWebViewNoTailnet,
     settingsGeneralWebViewProblem,
+    settingsGeneralWebViewReach,
+    settingsGeneralWebViewReachDescription,
+    settingsGeneralWebViewReachFull,
+    settingsGeneralWebViewReachWatch,
     settingsGeneralWordsAct,
     settingsGeneralWordsActDescription,
     settingsGeneralYourPanels,
@@ -284975,6 +286512,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardClashSame,
     settingsKeyboardClashStarts,
     settingsKeyboardCursorless,
+    settingsKeyboardCursorlessCardCursor,
+    settingsKeyboardCursorlessCardCursorDescription,
     settingsKeyboardCursorlessCheatsheet,
     settingsKeyboardCursorlessCheatsheetDescription,
     settingsKeyboardCursorlessColors,
@@ -284984,6 +286523,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardCursorlessHeightDescription,
     settingsKeyboardCursorlessLineHeight,
     settingsKeyboardCursorlessLineHeightDescription,
+    settingsKeyboardCursorlessSeparators,
+    settingsKeyboardCursorlessSeparatorsDescription,
     settingsKeyboardCursorlessShapes,
     settingsKeyboardCursorlessShapesDescription,
     settingsKeyboardCursorlessShowOnStart,
@@ -285915,6 +287456,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSecretsHistoryExported,
     settingsSecretsKeptDecisionModels,
     settingsSecretsKeptForProgram,
+    settingsSecretsKeptFromDroppedFile,
     settingsSecretsKeptLeftOver,
     settingsSecretsKeptLiveVoice,
     settingsSecretsKeptSignIn,
@@ -287411,6 +288953,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewBrowserHttpUpdateThere,
     viewCheatsheetUpdateThere,
     viewControlOnAgain,
+    viewCursorlessEngineUpdateThere,
     viewDevicesAddAbilitiesUpdateThere,
     viewFromHomeOnly,
     viewFromHomeOnlyThere,
@@ -287832,6 +289375,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsCustomApiNotSavedRow": [],
     "accountsCustomApiNothingAnswered": ["operation", "where"],
     "accountsCustomApiNothingAnsweredV1": ["operation", "where"],
+    "accountsCustomApiOllamaConflict": ["model"],
+    "accountsCustomApiOllamaInfo": ["model"],
+    "accountsCustomApiOllamaMemory": ["model"],
+    "accountsCustomApiOllamaOld": [],
+    "accountsCustomApiOllamaWindow": ["model"],
     "accountsCustomApiOperationAddress": [],
     "accountsCustomApiOutput": [],
     "accountsCustomApiOutputFor": ["name"],
@@ -287840,6 +289388,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsCustomApiPause": [],
     "accountsCustomApiPausedHint": [],
     "accountsCustomApiPrepareFailed": [],
+    "accountsCustomApiPresetLines": [],
+    "accountsCustomApiPresetLlamaCpp": [],
+    "accountsCustomApiPresetLlamaCppPort": [],
+    "accountsCustomApiPresetMlx": [],
+    "accountsCustomApiPresetOllama": [],
+    "accountsCustomApiPresetSizes": [],
+    "accountsCustomApiPresetsLabel": [],
     "accountsCustomApiPriceCacheRead": [],
     "accountsCustomApiPriceCacheWrite": [],
     "accountsCustomApiPriceFree": [],
@@ -287973,6 +289528,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsSetupTokenClient": [],
     "accountsSetupTokenMissing": [],
     "accountsSetupTokenRow": [],
+    "accountsSetupTokenWindows": [],
     "accountsSignInNoAnswer": ["name"],
     "accountsTokenLogin": ["login"],
     "accountsTokenLoginAccount": [],
@@ -289718,6 +291274,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedFirstmateStepFiledWhy": ["change", "why"],
     "feedGuidanceKeepsPlace": ["task"],
     "feedHandedToFirstmate": [],
+    "feedHeavyRunWaited": ["computer", "minutes"],
     "feedLineKeptByDirection": ["direction"],
     "feedLineKeptOnCard": [],
     "feedMerged": [],
@@ -290191,6 +291748,55 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "knowledgeDirectionActivityNoLongerHeard": [],
     "knowledgeDirectionActivityNotHeard": [],
     "knowledgeDirectionActivityNowHeard": [],
+    "listenFieldHint": [],
+    "listenFieldLabel": [],
+    "listenFiguresLabel": [],
+    "listenLost": [],
+    "listenNoCards": [],
+    "listenNoFigures": [],
+    "listenPosition": ["count", "position"],
+    "listenRiskChart": [],
+    "listenSaysAnswered": ["answer"],
+    "listenSaysCard": ["count", "position", "title"],
+    "listenSaysChanged": [],
+    "listenSaysChoiceDefault": ["label", "number"],
+    "listenSaysChoiceWindowOnly": ["label", "number"],
+    "listenSaysChoices": [],
+    "listenSaysConfirm": ["label"],
+    "listenSaysFirst": [],
+    "listenSaysFirstAnswer": [],
+    "listenSaysGone": [],
+    "listenSaysLast": [],
+    "listenSaysNeedsAnswer": [],
+    "listenSaysNew": ["title"],
+    "listenSaysNote": ["label"],
+    "listenSaysOnlyOne": [],
+    "listenSaysOption": ["label", "number"],
+    "listenSaysOptionRecommended": ["label", "number"],
+    "listenSaysOptional": [],
+    "listenSaysOwnWords": [],
+    "listenSaysRefused": ["reason"],
+    "listenSaysSayAnswer": [],
+    "listenSaysSent": ["label"],
+    "listenSaysSeveral": [],
+    "listenSaysUnheard": ["words"],
+    "listenSaysWindowOnly": ["label"],
+    "listenTitle": [],
+    "listenWaiting": [],
+    "listenWordsBack": [],
+    "listenWordsChoices": [],
+    "listenWordsDown": [],
+    "listenWordsFiller": [],
+    "listenWordsNext": [],
+    "listenWordsNo": [],
+    "listenWordsNumbers": [],
+    "listenWordsOrdinals": [],
+    "listenWordsRepeat": [],
+    "listenWordsSkip": [],
+    "listenWordsStop": [],
+    "listenWordsSummary": [],
+    "listenWordsUp": [],
+    "listenWordsYes": [],
     "localYesAllow": [],
     "localYesAsksTo": [],
     "localYesCliAllowed": ["devices"],
@@ -290397,6 +292003,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeChoiceLeavesAtOnce": [],
     "panelChangeCopyStop": [],
     "panelChangeCostLimit": [],
+    "panelChangeCrewFinishesDeclared": [],
     "panelChangeCrewGrouping": [],
     "panelChangeCrewLabels": [],
     "panelChangeCrewModelNames": [],
@@ -290405,6 +292012,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeCrewSlots": [],
     "panelChangeCrewSlotsReset": [],
     "panelChangeCrewSpeed": [],
+    "panelChangeCursorlessCardCursor": [],
+    "panelChangeCursorlessEngine": [],
     "panelChangeCustomConnectionFile": [],
     "panelChangeDecisionModel": [],
     "panelChangeDecisionUseOff": [],
@@ -291167,10 +292776,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAskCheckAgain": [],
     "secretsAskClosed": [],
     "secretsAskDontSave": [],
+    "secretsAskDropChanged": [],
+    "secretsAskDropChoose": [],
+    "secretsAskDropExtra": [],
+    "secretsAskDropFilled": ["file"],
+    "secretsAskDropNotFile": [],
+    "secretsAskDropNotRemoved": [],
+    "secretsAskDropNotText": [],
+    "secretsAskDropNote": [],
+    "secretsAskDropNothing": [],
+    "secretsAskDropShow": [],
+    "secretsAskDropTarget": [],
+    "secretsAskDropTemplate": [],
+    "secretsAskDropTemplateNotSaved": [],
+    "secretsAskDropTemplateSaved": ["name"],
+    "secretsAskDropTitle": [],
+    "secretsAskDropTooLarge": [],
+    "secretsAskDropWaits": [],
+    "secretsAskDropWebWhere": [],
+    "secretsAskDropWhich": [],
     "secretsAskElsewhere": [],
     "secretsAskEmpty": [],
     "secretsAskEnded": [],
     "secretsAskFields": [],
+    "secretsAskFileAny": [],
+    "secretsAskFilePattern": ["pattern"],
     "secretsAskGone": [],
     "secretsAskHowMany": [],
     "secretsAskHowOne": [],
@@ -291194,6 +292824,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAskReplaces": ["version"],
     "secretsAskSaveMany": [],
     "secretsAskSaveOne": [],
+    "secretsAskScope": ["scope"],
     "secretsAskSetUpKeyring": [],
     "secretsAskStale": [],
     "secretsAskStillLocked": [],
@@ -291203,6 +292834,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAskStillNoKeyringTitle": [],
     "secretsAskStillNoStoreTitle": [],
     "secretsAskStillUnreadableTitle": [],
+    "secretsAskTemplateAsIs": [],
+    "secretsAskTemplateEmpty": [],
+    "secretsAskTemplateIntro": [],
     "secretsAskTitleMany": ["count"],
     "secretsAskTitleOne": ["name"],
     "secretsAskTitleTwo": ["first", "second"],
@@ -291219,6 +292853,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsBringReplaces": ["version"],
     "secretsDeny": [],
     "secretsDevicesNeedsWindowsHello": ["name"],
+    "secretsDroppedKept": ["file", "secrets"],
     "secretsEnrollConfirmHere": [],
     "secretsEnrollConfirmOn": ["computer", "home"],
     "secretsEnrollConfirmReason": ["device", "home"],
@@ -291325,6 +292960,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCardWide": [],
     "settingsAppearanceChoiceLeavesAtOnce": [],
     "settingsAppearanceChoiceLeavesAtOnceDescription": [],
+    "settingsAppearanceCrewFinishesDeclared": [],
+    "settingsAppearanceCrewFinishesDeclaredDescription": [],
     "settingsAppearanceCrewGroupedByComputer": [],
     "settingsAppearanceCrewGroupedByProject": [],
     "settingsAppearanceCrewGrouping": [],
@@ -291663,6 +293300,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorAnswerNote": [],
     "settingsConnectorAnswerPage": [],
     "settingsConnectorAsks": [],
+    "settingsConnectorBatch": [],
+    "settingsConnectorBatchNote": [],
     "settingsConnectorCardAllow": [],
     "settingsConnectorCardFrom": ["service"],
     "settingsConnectorCardIntro": ["service"],
@@ -291755,6 +293394,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionUseActionReviewReads": [],
     "settingsDecisionUseAwakeName": [],
     "settingsDecisionUseAwakeReads": [],
+    "settingsDecisionUseBotCommentsName": [],
+    "settingsDecisionUseBotCommentsReads": [],
     "settingsDecisionUseCardReaderChoice": [],
     "settingsDecisionUseCardReaderCost": [],
     "settingsDecisionUseCardReaderName": [],
@@ -291797,6 +293438,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionsAnswerAwakeSleep": [],
     "settingsDecisionsAnswerAwakeTimed": [],
     "settingsDecisionsAnswerAwakeUsual": [],
+    "settingsDecisionsAnswerBotNothing": [],
+    "settingsDecisionsAnswerBotWork": [],
     "settingsDecisionsAnswerComputerKeep": [],
     "settingsDecisionsAnswerComputerNamed": [],
     "settingsDecisionsAnswerComputerOther": [],
@@ -292400,6 +294043,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralStartAtLoginDescription": [],
     "settingsGeneralTasksPurged": ["count"],
     "settingsGeneralWebView": [],
+    "settingsGeneralWebViewBeside": [],
     "settingsGeneralWebViewCode": [],
     "settingsGeneralWebViewCopied": [],
     "settingsGeneralWebViewCopy": [],
@@ -292413,6 +294057,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralWebViewListeningWatch": ["addresses"],
     "settingsGeneralWebViewNoTailnet": [],
     "settingsGeneralWebViewProblem": ["reason"],
+    "settingsGeneralWebViewReach": [],
+    "settingsGeneralWebViewReachDescription": [],
+    "settingsGeneralWebViewReachFull": [],
+    "settingsGeneralWebViewReachWatch": [],
     "settingsGeneralWordsAct": [],
     "settingsGeneralWordsActDescription": [],
     "settingsGeneralYourPanels": [],
@@ -292639,6 +294287,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardClashSame": ["command", "keys", "place"],
     "settingsKeyboardClashStarts": ["command", "keys", "place"],
     "settingsKeyboardCursorless": [],
+    "settingsKeyboardCursorlessCardCursor": [],
+    "settingsKeyboardCursorlessCardCursorDescription": [],
     "settingsKeyboardCursorlessCheatsheet": [],
     "settingsKeyboardCursorlessCheatsheetDescription": [],
     "settingsKeyboardCursorlessColors": [],
@@ -292648,6 +294298,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardCursorlessHeightDescription": [],
     "settingsKeyboardCursorlessLineHeight": [],
     "settingsKeyboardCursorlessLineHeightDescription": [],
+    "settingsKeyboardCursorlessSeparators": [],
+    "settingsKeyboardCursorlessSeparatorsDescription": [],
     "settingsKeyboardCursorlessShapes": [],
     "settingsKeyboardCursorlessShapesDescription": [],
     "settingsKeyboardCursorlessShowOnStart": [],
@@ -293579,6 +295231,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsHistoryExported": [],
     "settingsSecretsKeptDecisionModels": [],
     "settingsSecretsKeptForProgram": [],
+    "settingsSecretsKeptFromDroppedFile": ["file"],
     "settingsSecretsKeptLeftOver": [],
     "settingsSecretsKeptLiveVoice": [],
     "settingsSecretsKeptSignIn": [],
@@ -295075,6 +296728,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewBrowserHttpUpdateThere": ["mac"],
     "viewCheatsheetUpdateThere": ["mac"],
     "viewControlOnAgain": ["name"],
+    "viewCursorlessEngineUpdateThere": ["mac"],
     "viewDevicesAddAbilitiesUpdateThere": ["mac"],
     "viewFromHomeOnly": ["mac"],
     "viewFromHomeOnlyThere": [],
@@ -298014,7 +299668,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           left: number().finite(),
           font: number().finite().positive().max(1e3),
           /** 0 for read-only text, 1 for a text box that can be written, 2 for one that cannot. */
-          field: union([literal(0), literal(1), literal(2)])
+          field: union([literal(0), literal(1), literal(2)]),
+          /** The block of code the line is in and its language, for Cursorless's language scopes (docs/hats.md, "Code scopes"); absent for other words. */
+          code: tuple([number().int().nonnegative(), string().max(32)]).nullish()
         })
       ).max(FRAME_HATS_LINES_MAX),
       /** The whole value of each text box in `lines`, by owner, which keeps hats on an edited box's later lines. */
@@ -299871,8 +301527,40 @@ ${FRAME_TAG_SCRIPT}
     }
     readForm();
   }`;
+  const CODE_LANGUAGE_ALIASES = {
+    ts: "typescript",
+    typescript: "typescript",
+    tsx: "typescriptreact",
+    typescriptreact: "typescriptreact",
+    js: "javascript",
+    mjs: "javascript",
+    cjs: "javascript",
+    javascript: "javascript",
+    jsx: "javascriptreact",
+    javascriptreact: "javascriptreact",
+    py: "python",
+    python: "python",
+    json: "json",
+    jsonc: "jsonc",
+    css: "css",
+    html: "html",
+    sh: "shellscript",
+    bash: "shellscript",
+    zsh: "shellscript",
+    shell: "shellscript",
+    shellscript: "shellscript",
+    yaml: "yaml",
+    yml: "yaml",
+    go: "go",
+    golang: "go",
+    rust: "rust",
+    rs: "rust"
+  };
   const FRAME_HATS_SCRIPT = `
   var hatsRound = { seq: 0, lines: [] };
+  var hatsPast = [];
+  // The window keeps the placement that was current 30 s ago beside newer ones, so a read is kept for 30 s after a newer read replaced it, however long it stood before; the count only bounds memory.
+  var HATS_PAST_MS = 30000, HATS_PAST_MAX = 256;
   var hatsIds = new WeakMap();
   var hatsNextId = 1;
   var HATS_REJECT = "script,style,noscript,template,svg,title,select,option,[data-inf-hats-mirror]";
@@ -299881,10 +301569,27 @@ ${FRAME_TAG_SCRIPT}
   var hatsHost = null, hatsShadow = null, hatsArmed = false, hatsTimer = 0;
   var hatsSheet = null, hatsLeading = null, hatsOwn = null;
   var HATS_FOLLOW = "a[href], button, [role=button], [role=link], [role=tab], summary, label, [data-inf-action], [data-inf-draft]";
+  var HATS_LANGUAGES = ${JSON.stringify(CODE_LANGUAGE_ALIASES)};
   function hatsIdOf(thing) {
     var id = hatsIds.get(thing);
     if (!id) { id = hatsNextId++; hatsIds.set(thing, id); }
     return id;
+  }
+  // The block of code a unit is in and the language its pre or code names, as the window's own scan reads it (codeBlockOf in hatTargets.ts); null for any other words.
+  function hatsCodeOf(unit) {
+    var pre = unit.closest("pre");
+    if (!pre) return null;
+    var names = [];
+    [pre, pre.querySelector("code")].forEach(function (element) {
+      if (!element) return;
+      names.push(element.getAttribute("data-language") || "");
+      Array.prototype.forEach.call(element.classList, function (name) { names.push(name); });
+    });
+    for (var at = 0; at < names.length; at++) {
+      var word = names[at].toLowerCase().replace(/^(language|lang)[-_:]/, "");
+      if (Object.prototype.hasOwnProperty.call(HATS_LANGUAGES, word)) return [hatsIdOf(pre), HATS_LANGUAGES[word]];
+    }
+    return null;
   }
   function hatsFieldOf(node) {
     if (node.localName === "textarea") return !HATS_SECRET.test(node.autocomplete || "") ? node : null;
@@ -299941,11 +301646,22 @@ ${FRAME_TAG_SCRIPT}
     }
     return hatsShadow;
   }
+  // The part of a text box its words show in: Chromium cuts a one-line box's words off inside its padding, and shows a box of many lines' words in its padding too.
+  function hatsSight(field) {
+    var box = field.getBoundingClientRect(), left = box.left, right = box.right;
+    if (field.localName === "input") {
+      var style = getComputedStyle(field);
+      left = box.left + field.clientLeft + (Number.parseFloat(style.paddingLeft) || 0);
+      right = box.left + field.clientLeft + field.clientWidth - (Number.parseFloat(style.paddingRight) || 0);
+    }
+    return { left: left, top: box.top, right: right, bottom: box.bottom };
+  }
+  // The copy sits as far up and to the side as the box is scrolled, so a character's rectangle in it is where the box draws that character.
   function hatsMirror(field) {
     var style = getComputedStyle(field), rect = field.getBoundingClientRect(), mirror = document.createElement("div");
-    ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "textTransform", "textIndent", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "tabSize"].forEach(function (name) { mirror.style[name] = style[name]; });
+    ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "textTransform", "textIndent", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "tabSize", "direction"].forEach(function (name) { mirror.style[name] = style[name]; });
     var borders = Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.borderRightWidth);
-    mirror.style.position = "fixed"; mirror.style.left = rect.left + "px"; mirror.style.top = rect.top + "px";
+    mirror.style.position = "fixed"; mirror.style.left = (rect.left - field.scrollLeft) + "px"; mirror.style.top = (rect.top - field.scrollTop) + "px";
     mirror.style.boxSizing = "border-box"; mirror.style.width = (field.clientWidth + (Number.isFinite(borders) ? borders : 0)) + "px";
     mirror.style.visibility = "hidden"; mirror.style.pointerEvents = "none";
     mirror.style.whiteSpace = field.localName === "textarea" ? "pre-wrap" : "pre"; mirror.style.overflowWrap = "break-word";
@@ -299972,9 +301688,9 @@ ${FRAME_TAG_SCRIPT}
     return pieces;
   }
   // The characters of a line that show inside its clip and the box of the first one; null when none shows.
-  function hatsShownOf(pieces, clipFor, shift, range) {
+  function hatsShownOf(pieces, clipFor, range) {
     var fits = function (rect, clip) {
-      var x = rect.left + rect.width / 2, y = rect.top + shift + rect.height / 2;
+      var x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
       return x >= clip.left && x <= clip.right && y >= clip.top && y <= clip.bottom;
     };
     var from = -1, to = -1, first = null;
@@ -299983,8 +301699,8 @@ ${FRAME_TAG_SCRIPT}
       range.setStart(piece.node, piece.from); range.setEnd(piece.node, piece.to);
       var whole = range.getBoundingClientRect();
       if (!whole.width && !whole.height) return;
-      var inside = whole.left >= clip.left && whole.right <= clip.right && whole.top + shift >= clip.top && whole.bottom + shift <= clip.bottom;
-      if (!inside && (whole.right < clip.left || whole.left > clip.right || whole.bottom + shift < clip.top || whole.top + shift > clip.bottom)) return;
+      var inside = whole.left >= clip.left && whole.right <= clip.right && whole.top >= clip.top && whole.bottom <= clip.bottom;
+      if (!inside && (whole.right < clip.left || whole.left > clip.right || whole.bottom < clip.top || whole.top > clip.bottom)) return;
       for (var k = piece.from; k < piece.to; k++) {
         if (!inside) {
           range.setStart(piece.node, k); range.setEnd(piece.node, k + 1);
@@ -299996,7 +301712,7 @@ ${FRAME_TAG_SCRIPT}
           range.setStart(piece.node, k); range.setEnd(piece.node, k + 1);
           var char = range.getBoundingClientRect();
           if (!/\\S/.test(piece.node.data.charAt(k)) || (!char.width && !char.height)) continue;
-          from = line; first = { left: char.left, width: char.width, top: char.top + shift, height: char.height, element: piece.element };
+          from = line; first = { left: char.left, width: char.width, top: char.top, height: char.height, element: piece.element };
         }
         to = line + 1;
       }
@@ -300118,14 +301834,14 @@ ${FRAME_TAG_SCRIPT}
     var range = document.createRange(), lines = [], flat = [], values = [], mirrors = [];
     runs.forEach(function (one) {
       var owner = hatsIdOf(one.field || one.unit);
-      var shift = 0, clip = null, element, clipFor;
+      var code = one.field ? null : hatsCodeOf(one.unit);
+      var clip = null, element, clipFor;
       if (one.field) {
         element = one.field;
         var mirror = hatsMirror(one.field); mirrors.push(mirror);
         one.segments = [{ node: mirror.firstChild, at: 0, length: one.text.length, element: one.field }];
-        shift = -one.field.scrollTop;
-        var box = one.field.getBoundingClientRect();
-        clip = { left: Math.max(view.left, box.left), top: Math.max(view.top, box.top), right: Math.min(view.right, box.right), bottom: Math.min(view.bottom, box.bottom) };
+        var sight = hatsSight(one.field);
+        clip = { left: Math.max(view.left, sight.left), top: Math.max(view.top, sight.top), right: Math.min(view.right, sight.right), bottom: Math.min(view.bottom, sight.bottom) };
         clipFor = function () { return clip; };
         if (values.length < 64) values.push([owner, one.text.slice(0, ${FRAME_HATS_LINE_MAX} * 8)]);
       } else {
@@ -300137,32 +301853,37 @@ ${FRAME_TAG_SCRIPT}
         var text = one.text.slice(cut[0], Math.min(cut[1], cut[0] + ${FRAME_HATS_LINE_MAX}));
         if (!/\\S/.test(text)) return;
         var pieces = hatsPieces(one, cut[0], cut[0] + text.length);
-        var shown = hatsShownOf(pieces, clipFor, shift, range);
+        var shown = hatsShownOf(pieces, clipFor, range);
         if (!shown) return;
         var hit = document.elementFromPoint(shown.first.left + shown.first.width / 2, shown.first.top + shown.first.height / 2);
         if (!hit || !(element.contains(hit) || hit.contains(element) || shown.first.element.contains(hit) || hit.contains(shown.first.element))) return;
-        flat.push({ pieces: pieces, text: text, field: one.field || null, base: cut[0], shift: shift, pre: one.pre });
+        flat.push({ pieces: pieces, text: text, field: one.field || null, base: cut[0], pre: one.pre, code: code });
         lines.push({
           owner: owner, base: (one.index || 0) * 10000000 + (one.field || one.pre ? cut[0] : 0), text: text, from: shown.from, to: Math.min(shown.to, text.length),
           top: shown.first.top, left: shown.first.left, font: Number.parseFloat(getComputedStyle(shown.first.element).fontSize) || 14,
-          field: one.field ? (one.field.readOnly || one.field.disabled ? 2 : 1) : 0
+          field: one.field ? (one.field.readOnly || one.field.disabled ? 2 : 1) : 0,
+          code: code
         });
       });
     });
     mirrors.forEach(function (mirror) { mirror.remove(); });
+    var now = Date.now();
+    hatsRound.until = now;
+    hatsPast = hatsPast.concat(hatsRound).filter(function (past) { return now - past.until < HATS_PAST_MS; }).slice(-HATS_PAST_MAX);
     hatsRound = { seq: data.seq, lines: flat };
     post({ type: "hats-lines", document: documentId, seq: data.seq, lines: lines, values: values });
   }
-  // The rectangles of characters AT to TO of a line, which the window draws a flash or highlight over; none when no end was asked for.
+  // The rectangles of characters AT to TO of a line, which the window draws a flash or highlight over; none when no end was asked for. A text box's are cut to the part of it that shows: the words it has scrolled out of sight lie outside it, over other text.
   function hatsBoxes(line, at, to, mirrors, range) {
     var out = [];
     if (!line || !Number.isSafeInteger(at) || !Number.isSafeInteger(to) || at < 0 || to <= at || to > line.text.length) return out;
     line.pieces.forEach(function (piece) {
       var start = Math.max(at, piece.at), end = Math.min(to, piece.at + (piece.to - piece.from));
-      var node = piece.node;
+      var node = piece.node, sight = null;
       if (end <= start || out.length >= 64) return;
       if (line.field) {
         if (!line.field.isConnected) return;
+        sight = hatsSight(line.field);
         var mirror = mirrors.get(line.field) || hatsMirror(line.field);
         mirrors.set(line.field, mirror);
         node = mirror.firstChild;
@@ -300170,7 +301891,15 @@ ${FRAME_TAG_SCRIPT}
       if (!node || !node.isConnected) return;
       try {
         range.setStart(node, piece.from + start - piece.at); range.setEnd(node, piece.from + end - piece.at);
-        Array.prototype.forEach.call(range.getClientRects(), function (rect) { if (out.length < 64) out.push([rect.left, rect.top, rect.width, rect.height]); });
+        Array.prototype.forEach.call(range.getClientRects(), function (rect) {
+          var left = rect.left, top = rect.top, width = rect.width, height = rect.height;
+          if (sight) {
+            left = Math.max(left, sight.left); top = Math.max(top, sight.top);
+            width = Math.min(rect.right, sight.right) - left; height = Math.min(rect.bottom, sight.bottom) - top;
+            if (width <= 0 || height <= 0) return;
+          }
+          if (out.length < 64) out.push([left, top, width, height]);
+        });
       } catch (e) { return; }
     });
     return out;
@@ -300195,7 +301924,7 @@ ${FRAME_TAG_SCRIPT}
           try {
             range.setStart(node, piece.from + at - piece.at); range.setEnd(node, piece.from + at - piece.at + 1);
             var rect = range.getBoundingClientRect();
-            point = [rect.left + rect.width / 2, rect.top + line.shift];
+            point = [rect.left + rect.width / 2, rect.top];
           } catch (e) { point = null; }
         }
       }
@@ -300235,12 +301964,62 @@ ${FRAME_TAG_SCRIPT}
     hatsEdit(box, box.selectionStart, box.selectionEnd, text);
     reply("done");
   }
+  // Where a hat line's character is in visualWords' text, the character visual mode draws; null when that character is not shown or the read no longer says what the page does.
+  function hatsVisualAt(words, line, at, step) {
+    var piece = line.pieces.filter(function (one) { return at >= one.at && at < one.at + (one.to - one.from); })[0];
+    if (!piece) return null;
+    var index = visualIndex(words, piece.node, piece.from + at - piece.at);
+    if (index === null || !visualHas(words, index)) return null;
+    // The read shows a source newline as a space except in preformatted text.
+    var shownChar = words.text[index];
+    if ((line.pre || shownChar !== "\\n" ? shownChar : " ") !== line.text[at]) return null;
+    var code = words.text.charCodeAt(index);
+    if (step < 0 && code >= 0xdc00 && code <= 0xdfff && index > 0) index -= 1;
+    return index;
+  }
+  // A Cursorless take, pre or post on a card body's read-only words starts the body's visual mode or its cursor (docs/hats.md, "Cursorless on the card cursor"). Like every act it names words of the read and is refused when they moved; the window's own cursor request answers the draw (cardTake.ts), and no words are posted.
+  function hatsMark(data, line, from, to, reply, round) {
+    if (line.field) { reply("none"); return; }
+    var tail = line, tailTo = to;
+    if (data.lineEnd !== undefined) {
+      tail = Number.isSafeInteger(data.lineEnd) && data.lineEnd > data.line ? round.lines[data.lineEnd] : null;
+      tailTo = data.endTo;
+      var endWord = typeof data.endWord === "string" ? data.endWord : "";
+      if (!tail || tail.field || !Number.isSafeInteger(tailTo) || tailTo > tail.text.length || !endWord || endWord.length > tailTo || tail.text.slice(tailTo - endWord.length, tailTo) !== endWord || !hatsLive(tail, tailTo - endWord.length, tailTo)) { reply("moved"); return; }
+    }
+    var words = visualWords();
+    var a = hatsVisualAt(words, line, from, 1), c = hatsVisualAt(words, tail, tailTo - 1, -1);
+    // The place after a word that ends its block (before a line break, at a cell's end) holds a space only the read adds; the cursor goes on the word's last shown character instead.
+    if (data.act === "cursor" && a === null) { for (var back = from - 1; back >= 0 && a === null; back--) a = hatsVisualAt(words, line, back, 1); c = a; }
+    if (a === null || c === null || c < a || (data.act === "cursor" && c !== a)) { reply("moved"); return; }
+    visual.vim = data.vim === true;
+    visual.page = Number(data.page) > 0 ? Number(data.page) : 400;
+    visual.goal = null; visual.typingFrom = null; visual.typingField = null; visual.clicked = null; visual.kept = null;
+    // A take ends Point at as a click on a word does, and replaces any cursor or selection already drawn.
+    if (annotation.mode) { annotation.mode = false; annotation.current = null; paintAnnotations(); post({ type: "point-exit" }); }
+    var drawn;
+    if (data.act === "cursor") drawn = cursorDraw(words, a, { focus: "card" });
+    else {
+      if (document.activeElement === document.body || !document.activeElement) { document.body.tabIndex = -1; document.body.focus({ preventScroll: true }); }
+      drawn = visualDraw(words, a, c);
+    }
+    reply(drawn ? "done" : "moved");
+  }
   function hatsAct(data) {
     if (data.act === "insert") { hatsInsert(data); return; }
-    var line = data.seq === hatsRound.seq && Number.isSafeInteger(data.line) ? hatsRound.lines[data.line] : null;
+    // A spoken phrase names the hats drawn when it began, which an earlier read may hold; each line is still checked live below.
+    var round = data.seq === hatsRound.seq ? hatsRound : hatsPast.filter(function (past) { return past.seq === data.seq; })[0];
+    var line = round && Number.isSafeInteger(data.line) ? round.lines[data.line] : null;
     var reply = function (result) { post({ type: "hats-acted", document: documentId, seq: data.seq, result: result }); };
     if (!line) { reply("moved"); return; }
     var from = data.from, to = data.to, word = typeof data.word === "string" ? data.word : "";
+    // A take of one block of code may run on to a later line of the same block; the later line is checked as the first is.
+    var tail = null;
+    if (data.lineEnd !== undefined && data.act === "take") {
+      tail = data.act === "take" && Number.isSafeInteger(data.lineEnd) && data.lineEnd > data.line ? round.lines[data.lineEnd] : null;
+      var endWord = typeof data.endWord === "string" ? data.endWord : "";
+      if (!tail || tail.field || line.field || !line.code || !tail.code || tail.code[0] !== line.code[0] || !Number.isSafeInteger(data.endTo) || data.endTo < 1 || data.endTo > tail.text.length || to !== line.text.length || !endWord || tail.text.slice(0, data.endTo) !== endWord || !hatsLive(tail, 0, data.endTo)) { reply("moved"); return; }
+    }
     // A caret, or an insertion, is a place between characters: the word names the characters beside it.
     var empty = from === to && (data.act === "caret" || data.act === "edit");
     if (!Number.isSafeInteger(from) || !Number.isSafeInteger(to) || from < 0 || to < from || to > line.text.length) { reply("moved"); return; }
@@ -300253,6 +302032,7 @@ ${FRAME_TAG_SCRIPT}
       var current = line.field.value.slice(line.base + from, line.base + from + word.length);
       if (!line.field.isConnected || current !== word) { reply("moved"); return; }
     } else if (!hatsLive(line, from, to)) { reply("moved"); return; }
+    if (data.act === "visual" || data.act === "cursor") { hatsMark(data, line, from, to, reply, round); return; }
     if (data.act === "caret") {
       line.field.focus({ preventScroll: true });
       line.field.setSelectionRange(line.base + from, line.base + from);
@@ -300289,12 +302069,13 @@ ${FRAME_TAG_SCRIPT}
       reply("done");
       return;
     }
-    var last = line.pieces.filter(function (piece) { return to > piece.at && to <= piece.at + (piece.to - piece.from); })[0];
+    var end = tail ? data.endTo : to;
+    var last = (tail || line).pieces.filter(function (piece) { return end > piece.at && end <= piece.at + (piece.to - piece.from); })[0];
     var selection = window.getSelection();
     if (!first || !last || !selection) { reply("moved"); return; }
     var span = document.createRange();
     span.setStart(first.node, first.from + from - first.at);
-    span.setEnd(last.node, last.from + to - last.at);
+    span.setEnd(last.node, last.from + end - last.at);
     selection.removeAllRanges();
     selection.addRange(span);
     reply("done");
@@ -303048,7 +304829,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-VLUpOdOiLc+Ui/cANf1RLKXhtT+2AZ0YOWmQm1MC4rI=";
+  const FRAME_BRIDGE_SHA256 = "sha256-7mLxIV+ezIZ79px6zKGSnpssMR9K0k1qHU84aRg5rcc=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -305602,6 +307383,8 @@ ${FRAME_KEYBOARD_SCRIPT}
       "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless"
     ],
     "hats-line-height": true,
+    "cursorless-card-cursor": true,
+    "cursorless-engine": true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,
@@ -305665,6 +307448,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "new-opens-cards": true,
     "choice-leaves-at-once": true,
     "build-contents": true,
+    "crew-finishes-declared": true,
     "send-opens-conversation": true,
     "task-key-names": true,
     "ambient-music": true,
@@ -305816,6 +307600,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
     "connector-zoom": [
+      "consent",
+      "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
+    ],
+    "connector-batch": [
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
@@ -314346,6 +316134,22 @@ ${startersHtml()}`;
       })
     }
   });
+  function panelComputerLoad(load) {
+    if (!load) return { status: "unknown" };
+    return {
+      status: load.status,
+      runs: load.runs.map((run) => ({
+        taskId: run.taskId,
+        state: run.state,
+        ahead: run.ahead,
+        ...run.priority === void 0 ? {} : { priority: run.priority },
+        demand: { cpu: run.demand.cpu, memoryBytes: run.demand.memoryBytes },
+        ...run.diskFreeBytes !== void 0 ? { reason: "disk" } : run.reason === void 0 ? {} : { reason: run.reason },
+        ...run.ageMs === void 0 ? {} : { ageMs: run.ageMs },
+        ...run.runningMs === void 0 ? {} : { runningMs: run.runningMs }
+      }))
+    };
+  }
   const RESOURCE_SAMPLE_MS = 250;
   const RESOURCE_MAX_SAMPLE_MS = 5e3;
   const RESOURCE_MAX_AGE_MS = 1e4;
@@ -314537,7 +316341,8 @@ ${startersHtml()}`;
       computers: view.computers.map((computer) => ({
         computerId: computer.computerId,
         label: computer.label,
-        reading: panelReading(computer.reading)
+        reading: panelReading(computer.reading),
+        load: panelComputerLoad(computer.load)
       }))
     };
   }
@@ -314842,6 +316647,7 @@ ${startersHtml()}`;
     "limits",
     "context-limit"
   ]);
+  const customOllamaIssueSchema = _enum(["old", "info", "window", "memory", "conflict"]);
   const customProtocolSchema = _enum([
     "openai-completions",
     "openai-responses",
@@ -315029,6 +316835,11 @@ ${startersHtml()}`;
   });
   const customApiConnectInputSchema = customApiInputSchema.omit({ mode: true }).extend({
     /**
+     * The ids of lines kept to Simple work only (`docs/routing.md`, "Simple work only"),
+     * set on the saved connection's slot record at Save, never kept in the connection.
+     */
+    simpleOnlyModels: array(string().min(1).max(256)).max(100).optional(),
+    /**
      * On a computer that runs work, Use or Approve again from one of the first
      * mate's computer's connections: each model line whose check counts there,
      * as that computer holds it, with what its check found. Never a key, a
@@ -315102,6 +316913,11 @@ ${startersHtml()}`;
     allowStorageDefault: boolean(),
     /** The person made an exception for this address's DNS answers. */
     addressException: boolean().optional(),
+    /**
+     * The server answers as Ollama: a draft's model lines take their sizes from
+     * the prepared model, so Save needs none typed.
+     */
+    ollama: literal(true).optional(),
     compaction: customCompactionSchema.optional(),
     /**
      * A connection approved from the connection file: its key there, and
@@ -315152,7 +316968,9 @@ ${startersHtml()}`;
          */
         settingsRefused: literal(true).optional(),
         /** The check ran out of time at this reasoning level, after the ones before it passed. */
-        timedOutAt: customCheckTimeoutSchema.optional()
+        timedOutAt: customCheckTimeoutSchema.optional(),
+        /** The server answers as Ollama and refused this model on its native path. */
+        ollama: customOllamaIssueSchema.optional()
       })
     )
   });
@@ -315166,7 +316984,9 @@ ${startersHtml()}`;
     /** A base address to offer instead, when the one entered ends in an operation. */
     suggestion: string().optional(),
     /** `address`: the address, key or form was refused; `list`: the server's model list failed. */
-    stage: _enum(["address", "list"])
+    stage: _enum(["address", "list"]),
+    /** The server answers as Ollama and this refusal is its own (an Ollama too old for the native path). */
+    ollama: customOllamaIssueSchema.optional()
   });
   object({
     view: customApiViewSchema.optional(),
@@ -317962,7 +319782,7 @@ ${startersHtml()}`;
       line: /* @__PURE__ */ saidPart("feedReviewBranchHasCommit")
     }
   ];
-  const CONVERSATION_FULL_LINE = "the conversation grew too long for the model - try again";
+  const CONVERSATION_FULL_LINE = "the conversation grew too long for the model - the app tries again on its own";
   const RULES = [
     ...GIT_RULES,
     ...REVIEW_COPY_RULES,

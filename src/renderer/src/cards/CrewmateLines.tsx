@@ -1,3 +1,4 @@
+import { codeLanguageOfPath } from "@shared/codeLanguages";
 import {
   type CrewLine,
   type CrewPicture,
@@ -15,6 +16,7 @@ import { FactDot, PlanMark } from "../design/core/TaskFacts";
 import { useWindowedRows } from "../design/core/windowedRows";
 import { useCardFind } from "./cardFind";
 import { cardOfBlock } from "./crewmateState";
+import { SaidText } from "./SaidText";
 import { SentRows } from "./SentRows";
 
 /**
@@ -211,11 +213,14 @@ function ToolLine({
             )}
           </span>
           {open && diff && (
-            <div className="fm-crew-diff" data-crew-diff="">
+            <div
+              className="fm-crew-diff"
+              data-crew-diff=""
+              data-language={codeLanguageOfPath(line.target) ?? undefined}
+            >
               {diff.lines.map((row, index) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: a diff's rows are its order.
                 <div key={index} data-diff={row.kind}>
-                  {row.kind === "added" ? "+ " : row.kind === "removed" ? "- " : "  "}
                   {row.text}
                 </div>
               ))}
@@ -399,9 +404,12 @@ export function CrewmateLines({
       {live && (
         <div className="fm-crew-row">
           <Line line={{ kind: "live", id: "live" }} mark={<Dot />} tone="hot">
-            <div className="fm-crew-said fm-crew-live" data-crew-live="">
-              {live}
-            </div>
+            <SaidText
+              className="fm-crew-said"
+              data-crew-live=""
+              text={live}
+              tail={<span className="fm-crew-caret" aria-hidden="true" />}
+            />
           </Line>
         </div>
       )}
@@ -436,7 +444,7 @@ const Row = memo(function Row({
     case "said":
       return (
         <Line line={line} mark={<Dot />}>
-          <div className="fm-crew-said">{line.text}</div>
+          <SaidText className="fm-crew-said" text={line.text} />
         </Line>
       );
     case "tool":

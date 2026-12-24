@@ -11,6 +11,8 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasTestTag
@@ -18,10 +20,13 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import com.getinfinitary.kit.ApprovalKey
 import com.getinfinitary.kit.ApprovalKeys
+import com.getinfinitary.kit.CardReadSetting
 import com.getinfinitary.kit.JoinedMac
 import com.getinfinitary.kit.PhoneAutomationPage
 import com.getinfinitary.kit.PhoneDotTone
@@ -39,7 +44,9 @@ import com.getinfinitary.kit.SecretsHome
 import com.getinfinitary.kit.StandInComputer
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonElement
+import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -69,6 +76,30 @@ class PhoneSettingsScreensTest : PhoneScreenFixture() {
         compose.onNodeWithTag("phone-theme").assertExists()
         picture("settings-appearance")
     }
+
+    /**
+     * Read cards aloud on Appearance (docs/android.md, "Reading a card aloud"), the iPhone's switch: on from the start,
+     * and a press turns it off on this phone, which keeps it off.
+     */
+    @Test fun readCardsAloudStartsOnAndAPressTurnsItOff() {
+        val saved = PreferencesSaved(context)
+        CardReader.use(context, saved)
+        inReach(StandInComputer(), appearance = PhoneAppearance(saved))
+        compose.onNodeWithTag("settings-button").performClick()
+        compose.onNodeWithTag("settings-side-phone").performClick()
+        compose.onNodeWithTag("settings-appearance").performClick()
+        // Scrolling to the hint under the switch brings the whole row into the picture.
+        compose.onNodeWithText(PhoneMessages.`phoneReadSettingHint`()).performScrollTo()
+        val row = compose.onNodeWithTag("phone-read-cards-aloud")
+        row.assertIsOn()
+        picture("settings-read-cards-aloud")
+        row.performClick()
+        row.assertIsOff()
+        assertFalse(CardReader.enabled)
+        assertFalse("The phone keeps the switch off", CardReadSetting.saved(PreferencesSaved(context)))
+    }
+
+    @After fun readingOnAgain() = CardReader.enable(true)
 
     /**
      * INF-15150: Back on a Settings page starts with an arrow pointing toward the side it goes back to, as the iPhone's

@@ -71,7 +71,12 @@ beforeEach(async () => {
           };
         },
       },
-      settings: { onHats: () => () => {}, getHats: () => new Promise(() => {}) },
+      settings: {
+        onHats: () => () => {},
+        getHats: () => new Promise(() => {}),
+        onCursorlessEngine: () => () => {},
+        getCursorlessEngine: () => new Promise(() => {}),
+      },
     },
   });
   document.body.innerHTML = `<p style="font:16px monospace;margin:8px">alpha beta</p>

@@ -32,13 +32,16 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [infinitary-axi served as an MCP connector](axi-connector.md) | kept | none |
 | [A connected program reads and moves the cards each screen shows](connector-screens.md) | kept | none |
 | [A connected program zooms Infinitary's window on a computer it names](connector-zoom.md) | kept | none |
+| [A connected program reads many cards, or presses Done on many, in one call](connector-batch.md) | kept | none |
 | [A connected program takes a picture of a screen as it is drawn now](connector-screen-pictures.md) | kept | none |
 | [A connected program limited to one project's cards](connector-client-project.md) | kept | none |
 | [A client's private answer page](connector-answer-page.md) | kept | none |
 | [A read-only log page for the first mate](first-mate-log-page.md) | kept | none |
 | [Fork versions and builds that take no upstream updates](fork-versions-and-updates-off.md) | kept | none |
+| [Fork builds are signed with the owner's Apple team certificate](fork-signs-with-apple-team.md) | kept | none |
 | [Set up a Mac over ssh with one script](setup-mac-over-ssh.md) | kept | none |
 | [A moved task drops its old repository's publication origin](moved-task-drops-old-publication.md) | kept | none |
+| [The first mate goes on past Claude Code's autocompact thrash stop](first-mate-goes-on-past-thrash.md) | kept | none |
 | [Read a runbook's files in the app](runbook-viewer.md) | kept | none |
 | [Task keys written with the project's name](descriptive-task-keys.md) | kept | none |
 | [Client copy export and Glimmervoid diagram layout](client-copy-and-diagram-layout.md) | kept | none |
@@ -48,9 +51,12 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Ask on each change as a fork project's Target project](ask-on-each-change-target.md) | kept | none |
 | [A task browser's loopback connections held in a relay process](browser-loopback-relay.md) | kept | none |
 | [Crewmates stop a server by ending only the program listening on its port](crew-port-stop-listener-only.md) | kept | none |
+| [Ollama, llama.cpp and MLX presets in the Custom API form](local-server-presets.md) | kept | none |
 | [First mate tool fixes: card-less answer and flat review_of](first-mate-tool-refusals.md) | kept | none |
 | [Fork CI and test gate fixes](fork-ci-and-test-gates.md) | kept | none |
 | [The phone app built as the fork's own alpha beside the App Store app](phone-alpha-variant.md) | kept | none |
+| [Tests that a part of a card's picture lands in its place in the phone's viewer](card-picture-place-tests.md) | kept | none |
+| [The iPhone alpha rebuilds and reinstalls itself after a merge](phone-alpha-auto-rebuild.md) | kept | none |
 | [An older desktop window keeps its cards when first mate cards name projects](older-desktop-card-projects.md) | kept | none |
 | [Going back from a run from source deletes the record files first](source-run-way-back.md) | kept | none |
 | [The card list's put-aside line and rows show the keyboard's focus](card-list-put-aside-focus.md) | kept | none |
@@ -58,20 +64,24 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Use when rules in the one account pick](use-when-rules.md) | kept | none |
 | [The app switch keeps a hold and the fixes a Mac must keep](app-switch-hold-and-kept-fixes.md) | kept | none |
 | [A hotfix lane builds a reviewed outage fix onto the running commit](app-hotfix-lane.md) | kept | none |
+| [The load line recovers from a failed save or unreadable holds file](load-line-recovers-from-failed-save.md) | kept | none |
 | [A Claude client file that cannot run reads as an unusable client](unrunnable-claude-client.md) | kept | none |
 | [An interaction trail of each press, exported from the Help menu](interaction-trail.md) | kept | none |
 | [Upstream catch-up and its fix-ups](upstream-catch-up-fixups.md) | partly superseded | `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` |
 | [A custom API check accepts a reply that repeats its one call](custom-api-check-repeated-call.md) | kept | none |
+| [A Custom API connection to Ollama runs on native chat with a window that never cuts a prompt](ollama-native-window.md) | kept | none |
 | [A narrow tradeoff chart lists its options at the body's size](tradeoff-chart-narrow-list.md) | kept | none |
 | [The merge helper for the nightly upstream merge](merge-helper.md) | kept | none |
 | [The ACP client, tool server and readings shared outside Antigravity](acp-shared-client.md) | kept | none |
 | [A reply in the Conversation keeps a tile for each card it acted on](reply-card-tiles.md) | kept | none |
 | [Make a setup token on any computer with a pasted code](setup-token-on-any-computer.md) | kept | none |
 | [Snooze a card until a time](card-snooze.md) | kept | none |
+| [Answer a Secrets ask by dropping a credentials file](secrets-answer-by-dropped-file.md) | kept | none |
 | [The window asks to update an older Mac in its own language](update-there-in-the-window-language.md) | kept | none |
 | [Secrets says which state its storage is in and what repairs it](secrets-storage-states.md) | kept | none |
 | [A Mac whose search path finds GNU coreutils first is added and updated with the Mac's own stat and mktemp](mac-own-stat-and-mktemp.md) | kept | none |
 | [The phone's Conversation keeps its page when the computer leaves reach](phone-conversation-keeps-page.md) | kept | none |
+| [A phone connection attempt closed during its upgrade answer still ends](phone-close-during-upgrade.md) | kept | none |
 | [Keep a model to Simple work only](simple-work-only.md) | kept | none |
 | [The phone presses a computer's Update it](phone-presses-update-it.md) | partly superseded | `202e491df` |
 | [A task a Use when or Use on limit holds waits and says why](limit-holds-say-their-wait.md) | partly superseded | `64f3a0a2e` |
@@ -80,6 +90,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Command search focuses a project by typing its name](project-search-focus.md) | kept | none |
 | [A card body laid out as a pannable canvas in the card frame](card-body-canvas.md) | kept | none |
 | [Ambient music journey reads presence from events, not the Mac's state](ambient-music-presence-events.md) | kept | none |
+| [Screen bot comments with the decision model](bot-comment-screen.md) | kept | none |
 | [The card list groups its rows by project, and a web view page keeps its own project pick](card-list-project-groups.md) | kept | none |
 | [The local door answers every action over HTTP](axi-http-commands.md) | kept | none |
 | [A push to main names its landed commits in this ledger](landed-commit-naming.md) | kept | none |
@@ -89,6 +100,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The card list beside a card shows every card's title](card-list-column-titles.md) | kept | none |
 | [A Mac nobody is logged in to copies files and runs task commands](helpers-before-electron-is-ready.md) | kept | none |
 | [A choice moves to the next card at once and comes back when refused](choice-leaves-at-once.md) | kept | none |
+| [The app finishes a crewmate's standing merge card call and starts the review it declared ready](crew-finishes-declared.md) | kept | none |
 | [Cursorless hats over the window's words, on by default with a switch](cursorless-hats.md) | kept | none |
 | [A Cursorless panel and card list what the window's spoken commands do](cursorless-cheatsheet.md) | kept | none |
 | [One loop for the computers' readings, and a limit on what waits for a web view page](one-readings-loop.md) | partly superseded | `e8824c959` |
@@ -96,9 +108,19 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Every app write of a repository's git config waits its turn](repository-config-writes-queued.md) | partly superseded | `d0e8c437d` |
 | [A sent message opens the conversation](send-opens-conversation.md) | kept | none |
 | [The phone reads a card aloud in the phone's own voice](phone-read-a-card-aloud.md) | kept | none |
+| [A phone card draws within an iPhone's main-thread stack](phone-card-fits-iphone-stack.md) | kept | none |
+| [A task's record on the phone has the Mac record's pin](phone-record-pin.md) | kept | none |
 | [A busy connection keeps up, and a cut send says it may have arrived](busy-link-keeps-up.md) | partly superseded | `fd5fcf102` `7485b56d6` |
 | [The size check leaves upstream's files alone and holds the fork's own](size-check-leaves-upstream-files.md) | kept | none |
+| [A task branch with a pull request runs the branch check once](ci-pull-request-only.md) | kept | none |
+| [The fork's own pull request checks may run on its own Linux runner](intake-checks-on-the-fork-runner.md) | kept | none |
 | [A test that a kept merge approval held back by a working crewmate merges after the next merge](kept-approval-after-busy-turn.md) | kept | none |
+| [A running job and a long heavy-run wait wake a model only when it has something to do](quiet-job-and-line-waits.md) | kept | none |
+| [Infinitary Listen, a second app that speaks cards](infinitary-listen.md) | kept | none |
+| [Work a load hold starts through pnpm stays in the hold's process group](held-playwright.md) | kept | none |
+| [A crewmate's own words show bold, code and lists](crewmate-reply-formatting.md) | kept | none yet (upstream pull request 1165) |
+| [The app counts its own GitHub calls](github-call-count.md) | kept | none |
+| [A panel reads each computer's line of waiting runs](panel-computer-load.md) | kept | none |
 
 ## How it was checked
 

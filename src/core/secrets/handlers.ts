@@ -27,6 +27,7 @@ export function secretsHandlers(
     "inf:secrets:enroll-confirm": (input) => services.secrets.confirmEnrollment(input),
     "inf:secrets:decide": (input) => services.secrets.decideRemotely(input),
     "inf:secrets:keep": (input) => services.secrets.keep(input),
+    "inf:secrets:keep-file": (input) => services.secrets.keepFile(input),
     "inf:secrets:bring": (input) => services.secretBrings.bringInto(input),
   };
 }

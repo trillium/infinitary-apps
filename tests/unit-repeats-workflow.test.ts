@@ -8,12 +8,17 @@ const jobs = loadYamlFile(".github/workflows/ci.yml").jobs as Record<string, Job
 // parts past the ones that start at once starts nothing
 // (release-workflows-pr-checks.test.ts holds a wider change's, INF-5493).
 const needs = { "code-checks": { outputs: { "reach-parts": "" } } };
-const selected = (event: string, sweep = event !== "pull_request") =>
+const selected = (
+  event: string,
+  sweep = event !== "pull_request",
+  vars: Record<string, string> = {},
+) =>
   Object.entries(jobs)
     .filter(
       ([, job]) =>
         job.if === undefined ||
-        workflowValue(job.if, { github: { event_name: event }, inputs: { sweep }, needs }) === true,
+        workflowValue(job.if, { github: { event_name: event }, inputs: { sweep }, needs, vars }) ===
+          true,
     )
     .map(([name]) => name)
     .sort();
@@ -45,6 +50,16 @@ describe("PR CI leaves edited-unit rounds to local proof", () => {
     expect(selected("workflow_dispatch", false)).toEqual(["build", "code-checks"]);
   });
 
+  // The fork's own variable CI_PULL_REQUEST_ONLY leaves a task branch's check
+  // to its pull request; a push keeps only the journeys list, which no pull
+  // request run has and whose status the merge reading needs.
+  it("starts only the journeys list on a push when CI_PULL_REQUEST_ONLY is true, and the pull request's jobs as before", () => {
+    const only = { CI_PULL_REQUEST_ONLY: "true" };
+    expect(selected("push", false, only)).toEqual(["journeys-list"]);
+    expect(selected("pull_request", false, only)).toEqual(selected("pull_request", false));
+    expect(selected("push", false)).toContain("code-checks");
+  });
+
   it.each([
     ["push", ["browser-tests", "journeys-list", "reached-tests", "reached-tests-parts"]],
     ["workflow_dispatch", []],
@@ -53,5 +68,41 @@ describe("PR CI leaves edited-unit rounds to local proof", () => {
       ["build", "code-checks", "integration-tests", "probe-tests", ...reached, "unit-tests"].sort(),
     );
     expect(jobs["integration-tests"]?.strategy?.matrix?.shard).toEqual([1, 2]);
+  });
+});
+
+// The fork's CI_PULL_REQUEST_ONLY also leaves two pushed-branch jobs to their
+// pull request: share-page.yml's browsers and docs-site.yml's build-and-check
+// (.capabilities/ci-pull-request-only.md). Their one job-level `if:` is
+// evaluated here the way ci.yml's conditions are above.
+describe("share page and docs site leave a pushed branch to its pull request", () => {
+  const pullRequestOnly = { CI_PULL_REQUEST_ONLY: "true" };
+  const runs = (file: string, job: string, event: string, vars: Record<string, string> = {}) => {
+    const condition = (loadYamlFile(file).jobs as Record<string, Job>)[job]?.if;
+    return (
+      condition === undefined ||
+      workflowValue(condition, { github: { event_name: event }, inputs: {}, needs: {}, vars }) ===
+        true
+    );
+  };
+  const jobsUnderTest = [
+    [".github/workflows/share-page.yml", "browsers"],
+    [".github/workflows/docs-site.yml", "build-and-check"],
+  ] as const;
+
+  it.each(jobsUnderTest)("%s %s skips a push when CI_PULL_REQUEST_ONLY is true", (file, job) => {
+    expect(runs(file, job, "push", pullRequestOnly)).toBe(false);
+  });
+
+  it.each(jobsUnderTest)(
+    "%s %s runs a push when CI_PULL_REQUEST_ONLY is unset or another value",
+    (file, job) => {
+      expect(runs(file, job, "push")).toBe(true);
+      expect(runs(file, job, "push", { CI_PULL_REQUEST_ONLY: "false" })).toBe(true);
+    },
+  );
+
+  it.each(jobsUnderTest)("%s %s runs a pull request, with the variable on", (file, job) => {
+    expect(runs(file, job, "pull_request", pullRequestOnly)).toBe(true);
   });
 });

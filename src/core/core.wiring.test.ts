@@ -13,6 +13,7 @@ import { type MockProviderServer, startMockProvider } from "../../tests/e2e/mock
 import { latestContext } from "../../tests/e2e/providerRequest";
 import { fakeHost, quotaFixture, waitFor } from "../../tests/helpers/bootedCore";
 import { followCrewWatches } from "../../tests/helpers/crewWatches";
+import { disposableCustody } from "../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { interruptedJobNote } from "./bootRecovery";
 import { createKeyIdentity } from "./devices/identity";
@@ -452,6 +453,47 @@ describe("the core's stop", () => {
       expect(watches.running()).toBe(1);
       await core.dispose();
       expect(watches.running()).toBe(0);
+    } finally {
+      await core.services.workspace.poolSettled();
+      await core.services.workspace.deletionsSettled();
+      await catalogRefreshesSettled();
+      delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
+      vi.unstubAllEnvs();
+      rmSync(userDataDir, { recursive: true, force: true });
+      rmSync(quotaDir, { recursive: true, force: true });
+    }
+  }, 60_000);
+
+  // Intent: a phone gate run ends by itself once its part passed (FORK-1399). Its runner holds
+  // the home in its own process, so a folder still watched after the stop keeps that process alive.
+  it("ends the watch on every waiting ask's drop folder, one still being made included", async () => {
+    vi.stubEnv("PI_OFFLINE", "1");
+    const userDataDir = scratchDir("infinitary-core-drop-watch-");
+    const quotaDir = quotaFixture("infinitary-core-drop-watch-quota-");
+    const watches = () =>
+      process.getActiveResourcesInfo().filter((held) => held === "FSEventWrap").length;
+    const before = watches();
+    const core = await startCore({
+      ...fakeHost(userDataDir).host,
+      secrets: {
+        custody: disposableCustody(),
+        authentication: { available: async () => true, confirm: async () => true },
+      },
+    });
+    const ask = (id: string) =>
+      core.services.secrets.askToKeep(null, {
+        id,
+        reason: "Read the shop's charges",
+        secrets: [{ name: "Stripe key" }],
+      });
+    try {
+      const running = watches();
+      expect(await ask("waiting")).toEqual({ ask: "waiting", state: "waiting" });
+      expect(watches()).toBe(running + 1);
+      const opening = ask("opening");
+      const stopped = core.dispose();
+      await Promise.all([opening, stopped]);
+      expect(watches()).toBe(before);
     } finally {
       await core.services.workspace.poolSettled();
       await core.services.workspace.deletionsSettled();

@@ -1,4 +1,9 @@
 import {
+  type CursorlessEngineSettings,
+  separatorsFrom,
+  separatorsText,
+} from "@shared/cursorlessEngine";
+import {
   HAT_COLORS,
   HAT_SHAPES,
   type HatColor,
@@ -10,6 +15,7 @@ import { useState } from "react";
 import { useShellStore } from "../app/store";
 import { Switch } from "../design";
 import { saveCheatsheet, useCheatsheet } from "../hats/cheatsheetState";
+import { saveCursorlessEngine, useCursorlessEngine } from "../hats/cursorlessEngineState";
 import { saveHats, saveTypeAtCursor, useHats } from "../hats/hatsState";
 import { ROW_GAP, SettingRow } from "./settingRows";
 
@@ -147,6 +153,55 @@ function PercentRow({
   );
 }
 
+/**
+ * The word separators as one line of characters, read a character at a time
+ * when the field loses focus or takes Enter, so `_-` and `_ -` save the same.
+ */
+function SeparatorsRow({
+  value,
+  disabled,
+  error,
+  onSave,
+}: {
+  value: readonly string[];
+  disabled: boolean;
+  error: string | null;
+  onSave: (wordSeparators: string[]) => void;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const commit = () => {
+    if (draft === null) return;
+    setDraft(null);
+    const next = separatorsFrom(draft);
+    if (next.join("") !== value.join("")) onSave(next);
+  };
+  const title = m.settingsKeyboardCursorlessSeparators();
+  return (
+    <SettingRow
+      id="cursorless-separators"
+      error={error}
+      title={title}
+      description={m.settingsKeyboardCursorlessSeparatorsDescription()}
+      control={
+        <input
+          type="text"
+          spellCheck={false}
+          autoComplete="off"
+          style={{ width: "calc(var(--space-6) * 3)", fontFamily: "var(--font-mono)" }}
+          aria-label={title}
+          disabled={disabled}
+          value={draft ?? separatorsText(value)}
+          onChange={(event) => setDraft(event.target.value)}
+          onBlur={commit}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") commit();
+          }}
+        />
+      }
+    />
+  );
+}
+
 export function CursorlessRows() {
   const { settings, read, refused, typeAtCursor } = useHats();
   const cheatsheet = useCheatsheet();
@@ -164,12 +219,26 @@ export function CursorlessRows() {
       setSaveError(error instanceof Error ? error.message : String(error)),
     );
   };
+  const engine = useCursorlessEngine();
+  const [engineError, setEngineError] = useState<string | null>(null);
+  const writeEngine = (next: CursorlessEngineSettings) => {
+    setEngineError(null);
+    void saveCursorlessEngine(next).catch((error: unknown) =>
+      setEngineError(error instanceof Error ? error.message : String(error)),
+    );
+  };
   const off = !read || !settings.enabled;
   const lineHeight = useShellStore((s) => s.hatsLineHeight);
   const setLineHeight = useShellStore((s) => s.setHatsLineHeight);
   const lineHeightError = useShellStore((s) =>
     s.appearanceError?.choice === "hatsLineHeight" ? s.appearanceError.message : null,
   );
+  const cardCursor = useShellStore((s) => s.cursorlessCardCursor);
+  const setCardCursor = useShellStore((s) => s.setCursorlessCardCursor);
+  const cardCursorError = useShellStore((s) =>
+    s.appearanceError?.choice === "cursorlessCardCursor" ? s.appearanceError.message : null,
+  );
+  const engineOff = off || !engine.read;
   return (
     <div data-cursorless-settings="" style={{ marginBottom: ROW_GAP }}>
       <SettingRow
@@ -251,6 +320,20 @@ export function CursorlessRows() {
         }
       />
       <SettingRow
+        id="cursorless-card-cursor"
+        error={cardCursorError}
+        title={m.settingsKeyboardCursorlessCardCursor()}
+        description={m.settingsKeyboardCursorlessCardCursorDescription()}
+        control={
+          <Switch
+            aria-label={m.settingsKeyboardCursorlessCardCursor()}
+            checked={cardCursor}
+            disabled={off}
+            onChange={setCardCursor}
+          />
+        }
+      />
+      <SettingRow
         id="cursorless-colors"
         title={m.settingsKeyboardCursorlessColors()}
         description={m.settingsKeyboardCursorlessColorsDescription()}
@@ -305,6 +388,12 @@ export function CursorlessRows() {
         max={100}
         disabled={off}
         onSave={(verticalOffset) => write({ ...settings, verticalOffset })}
+      />
+      <SeparatorsRow
+        value={engine.settings.wordSeparators}
+        disabled={engineOff}
+        error={engineError ?? engine.refused}
+        onSave={(wordSeparators) => writeEngine({ ...engine.settings, wordSeparators })}
       />
     </div>
   );

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "app-hotfix-signing-case-after-runner-settings",
+      "reason": "The hotfix script's test turns commit signing on after the test run's own git settings, so its signing-failure case sees git refuse to sign again, and the test's runs of the script end by the load clock's wall cap instead of a wall-clock limit a busy Mac reaches; only how the project is checked changes."
+    }
+  ]
+}

@@ -270,6 +270,15 @@ A model saved before has none, reads as having none and keeps its proofs: the ch
 An older app drops the object when it reads the file, so the model's fingerprint no longer matches and it sends nothing until the person checks it again.
 The format revision stays at 1.
 
+## Custom connections to Ollama
+
+`custom-auth.json` gains the optional `ollama` (true when the server answered as a current Ollama, false when it did not), and a model proof gains `ollama: true` when the model was checked on Ollama's native path (`docs/custom-api.md`, "Ollama's native path"); its fingerprint binds the proof.
+A connection saved before `ollama` existed reads it as unset: its first turn asks the server once each time the connection opens, and a current Ollama is checked again natively, so it moves without being saved again.
+Only a server that answered the version route as something other than Ollama is saved as `false`; a server that does not answer, or an Ollama older than 0.34.2, leaves it unset and is asked again the next time the connection opens.
+An older app that only rechecks the line writes the file back with `ollama: true` kept, so this build still reads the line as native and holds its `/v1` proofs as unchecked until a native check; only an older app's Save drops the fact, and this build then asks again on the first turn.
+Save, or a saved connection's first turn, creates one model of its own in the person's Ollama for each model, with a name that starts `fm3000-context-`, and never changes or deletes one it did not create.
+The format revision stays at 1.
+
 ## Integration name repairs
 
 An automatic GitHub name repair saves the distinct name in the existing `integrations/settings.json` shape, preserving paused state and disabled actions.
@@ -603,6 +612,12 @@ The appearance it hands a view carries `newOpensCards` only for a view whose hel
 A choice pressed on a card leaving at once while it is sent (`docs/card-threads.md`, "A choice leaves at once") is the `choice-leaves-at-once` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps each card up until its choice is answered.
 The appearance it hands a view carries `choiceLeavesAtOnce` only for a view whose hello lists the `choice-leaves-at-once` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## The app finishing what a crewmate declared
+
+The app finishing a crewmate's standing show_merge_card call and starting the review a builder's report declared ready (`docs/delivery-rigor.md`, "A standing merge card call") is the `crew-finishes-declared` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row.
+The appearance it hands a view carries `crewFinishesDeclared` only for a view whose hello lists the `crew-finishes-declared` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+A standing call is the `standingMerge` field of the task's delivery record, which an older build ignores.
+
 ## What's in this build
 
 Listing what the installed build adds to its upstream version (`docs/alpha.md`, "Fork versions") is the `build-contents` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build, which has no list, ignores the row.
@@ -619,6 +634,12 @@ The appearance it hands a view carries `sendOpensConversation` only for a view w
 Spacing the window's lines apart while Cursorless hats show (`docs/hats.md`, "Line height for hats") is the `hats-line-height` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps its own spacing.
 It is part of the look rather than the `hats` row, whose strict schema an older build would refuse whole if it met a new field.
 The appearance it hands a view carries `hatsLineHeight` only for a view whose hello lists the `hats-line-height` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
+## Cursorless uses the card cursor
+
+Whether a Cursorless take or pre or post on a card body's words starts the card's visual mode or cursor (`docs/hats.md`, "Cursorless on the card cursor") is the `cursorless-card-cursor` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build never meets it.
+It is part of the look rather than the `hats` row, whose strict schema an older build would refuse whole if it met a new field.
+The appearance it hands a view carries `cursorlessCardCursor` only for a view whose hello lists the `cursorless-card-cursor` change (`unreadLook`).
 
 ## Task keys
 
@@ -1351,6 +1372,13 @@ The format revision therefore stays at 1.
 
 `connector/connector.json` may carry `zoomOff: true` beside `services`, the person's Let programs zoom your windows turned off (`docs/screens.md`, "Zoom"); it is written only while the switch is off, and a write with the switch on leaves it out.
 An earlier build serves no `zoom` tool, so the field changes nothing there; its next write drops it, so a later build reads the switch on again and the person turns it off again.
+This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
+The format revision therefore stays at 1.
+
+## A connected program's batch switch
+
+`connector/connector.json` may carry `batchOff: true` beside `services`, the person's Let programs read and finish many cards at once turned off (`docs/connector.md`, "Many cards in one call"); it is written only while the switch is off.
+An earlier build serves no `read_cards` or `done_many`, so the field changes nothing there; its next write drops it, so a later build reads the switch on again and the person turns it off again.
 This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
 The format revision therefore stays at 1.
 

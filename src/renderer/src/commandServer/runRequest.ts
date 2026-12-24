@@ -1,5 +1,6 @@
 import { CURSORLESS_OFF_WORDS, type WindowRunResult } from "@shared/windowRun";
 import type { TokenHat } from "../cursorless/lib-common/index";
+import { scopeHandlerCache } from "../cursorless/lib-engine/processTargets/modifiers/scopeHandlers/ScopeHandlerCache";
 import { UNKNOWN } from "../cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
 import { cheatsheetView } from "../hats/cheatsheetState";
 import { refusalOf } from "../hats/cursorlessSupport";
@@ -25,7 +26,7 @@ import {
 } from "../hats/windowEditor";
 import type { CommandRunner } from "../hats/windowIde";
 import { isWebViewPage } from "../webView/webViewPage";
-import { cursorlessEngine, nameHats, setPrePhraseVersion } from "./engineHost";
+import { cursorlessEngine, loadCodeLanguages, nameHats, setPrePhraseVersion } from "./engineHost";
 
 // i18n-exempt: the answers of a Talon command, read where Talon prints them
 const WORDS = {
@@ -207,6 +208,10 @@ export async function runCommandServerRequest(
         }
         await placeNow(asksForPhraseStart(args), context.prePhrase);
         const engine = await cursorlessEngine();
+        await loadCodeLanguages(engine);
+        // The engine keeps the last pairs and items it found by a document's address and version. VS Code raises the
+        // version with each change; the window measures new documents per command that start at the same version.
+        scopeHandlerCache.clear();
         const value = await engine.commandApi.runCommandSafe(...args);
         return {
           ran: true,

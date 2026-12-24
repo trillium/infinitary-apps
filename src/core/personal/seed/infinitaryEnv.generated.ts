@@ -133,7 +133,35 @@ declare module "@infinitary/contracts" {
       computerId: string | null;
       label: string;
       reading: PanelComputerResourceReading;
+      /** Absent from an older window: unknown, never an empty line. */
+      load?: PanelComputerLoad;
     }[];
+  };
+
+  /**
+   * One computer's line of declared heavy runs (\`docs/heavy-runs.md\`). \`unknown\`
+   * means the computer sent no line or the link is down: a \`runs\` it carries is
+   * the last one seen, stale. No \`runs\` means nothing is known, never an empty line.
+   */
+  export type PanelComputerLoad = {
+    status: "fresh" | "unknown";
+    runs?: PanelComputerLoadRun[];
+  };
+
+  export type PanelComputerLoadRun = {
+    taskId: string;
+    state: "waiting" | "running";
+    /** Runs waiting ahead of it; running runs are not counted. */
+    ahead: number;
+    /** 0 urgent, 1 high, 3 low; absent means normal (2). */
+    priority?: number;
+    demand: { cpu: number; memoryBytes: number };
+    /** \`disk\`: the line holds it because its task's disk reads under the floor; the free bytes stay out. */
+    reason?: "line" | "capacity" | "pressure" | "unavailable" | "disk";
+    /** Milliseconds since it joined the line, on the owning computer's own clock. */
+    ageMs?: number;
+    /** Milliseconds since admission; absent when none was saved. */
+    runningMs?: number;
   };
 
   /** One window of one account's quota, as the app's own sensor reads it. */
@@ -1545,6 +1573,7 @@ declare module "@infinitary/contracts" {
     | "choice-leaves-at-once"
     | "copy-stop"
     | "cost-limit"
+    | "crew-finishes-declared"
     | "crew-grouping"
     | "crew-labels"
     | "crew-model-names"
@@ -1554,6 +1583,7 @@ declare module "@infinitary/contracts" {
     | "crew-slots-reset"
     | "model-use-when"
     | "crew-speed"
+    | "cursorless-engine"
     | "custom-connection-file"
     | "decision-model"
     | "decision-use-off"
@@ -1567,6 +1597,7 @@ declare module "@infinitary/contracts" {
     | "font"
     | "hats"
     | "hats-line-height"
+    | "cursorless-card-cursor"
     | "hats-type-at-cursor"
     | "home-move-cancel"
     | "inbox-link"

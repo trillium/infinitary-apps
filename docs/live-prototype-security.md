@@ -488,6 +488,14 @@ The recording warning is advice, not a security boundary, and there is no additi
 This still requires the person's matching native press in that same focused frame; a card cannot manufacture a press or borrow one from another frame.
 The message adds no frame permission, network access or host action declaration; sandbox tokens and CSP sources stay unchanged, and the bridge hash is repinned with its script.
 
+## Cursorless on the card cursor
+
+A Cursorless take, pre or post on the shown card body's read-only words starts the body's visual mode or cursor through the bridge's existing `hats-act` message, with the acts `visual` and `cursor` (`docs/keyboard.md`, "Cursorless on the card cursor").
+The window registers its own cursor request first (`armCardTake`, the same single request slot every window start uses), so the bridge's `visual-moved` answer is honored under the rules of "Selecting words by keys": a frame that was not asked cannot start the mode, and a request expires after 250 ms.
+`hats-act` comes only from `window.parent` for the current document and a read the window made; the bridge checks every named word, and the first and last characters of a multi-line take, against its read and the shown text, refuses a text box's line, and posts no words.
+A page's script can forge its own read, so it can make the window name only that card's own words; it cannot start the mode, since only the window's request is answered, and it cannot reach another frame.
+The message adds no frame permission, network access or host action declaration; sandbox tokens and CSP sources stay unchanged, and the bridge hash is repinned with its script.
+
 ## Finding in a card
 
 Finding words in the shown card (`docs/keyboard.md`, "Finding in the shown card") never sends the words the person typed into a card's document.
@@ -516,5 +524,7 @@ A page's own script can post its own answer: the window takes each only for the 
 `hats-moved` carries no words, only that the page scrolled or changed, and an `insert` act writes the window's own word into the text box the page already holds focus in, never a secret one.
 Line height for hats reaches the page only as a number: the bridge drops one that is not between 1 and 10, sets it as the page's line height in a style sheet it builds itself, never from the window's text, and takes the sheet away when the window sends none, so the page keeps its own style sheets.
 The page's own spacing that a drawing keeps goes into that sheet's rules as property values, never into its text.
+A `hats-lines` line may also carry the block of code it is in and a language id the bridge looks up in a fixed list; a forged id reaches only which grammar reads those words in the window.
+A `take` over several lines of one block asks the page to select between two of its own lines, and the page refuses an end that moved or lies in another block.
 An edit goes only into a text box the page shows, through the box's own edit commands, so the page sees it as typing; it never reaches a secret, read-only or disabled box.
 The messages add no frame permission, network access or host action declaration; sandbox tokens and CSP sources stay unchanged, and the bridge hash is repinned with its script.

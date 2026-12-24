@@ -335,6 +335,7 @@ export function createApi(
       state: () => invoke("inf:webview:state"),
       set: (on) => invoke("inf:webview:set", on),
       setKeyless: (on) => invoke("inf:webview:keyless:set", on),
+      setReach: (reach) => invoke("inf:webview:reach", reach),
     },
     cardOverlay: {
       settings: () => invoke("inf:overlay:settings"),
@@ -672,6 +673,15 @@ export function createApi(
       setCursorlessCheatsheet: (setting) =>
         readableRequest("inf:settings:cursorless-cheatsheet:set", () =>
           invoke("inf:settings:cursorless-cheatsheet:set", setting),
+        ),
+      onCursorlessEngine: (listener) => subscribe("inf:settings:cursorless-engine", listener),
+      getCursorlessEngine: () =>
+        readableRequest("inf:settings:cursorless-engine:get", () =>
+          invoke("inf:settings:cursorless-engine:get"),
+        ),
+      setCursorlessEngine: (setting) =>
+        readableRequest("inf:settings:cursorless-engine:set", () =>
+          invoke("inf:settings:cursorless-engine:set", setting),
         ),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),
       readRunbook: (id) => invoke("inf:settings:runbooks:files", id),
@@ -1145,6 +1155,27 @@ export function createApi(
       action: (input) => invoke("inf:secrets:action", input),
       rehearse: (input) => invoke("inf:secrets:rehearse", input),
       keep: (input) => invoke("inf:secrets:keep", input),
+      keepFile: (input) => invoke("inf:secrets:keep-file", input),
+      openDrop: (pass) =>
+        readableRequest("inf:app:open-secret-drop", () => invoke("inf:app:open-secret-drop", pass)),
+      saveTemplate: (pass) =>
+        readableRequest("inf:app:save-secret-template", () =>
+          invoke("inf:app:save-secret-template", pass),
+        ),
+      removeCopy: (file) =>
+        readableRequest("inf:app:remove-dropped-file", () => {
+          // Only a file the person handed to this window has a path to remove.
+          const path = files.pathForFile(file);
+          if (!path) throw new Error("This file could not be removed. Delete it yourself.");
+          return invoke("inf:app:remove-dropped-file", path);
+        }),
+      pathOf: (file) => {
+        try {
+          return files.pathForFile(file);
+        } catch {
+          return "";
+        }
+      },
       bring: (input) => invoke("inf:secrets:bring", input),
       exportHistory: () => invoke("inf:secrets:export"),
       onChange: (listener) => subscribe("inf:secrets:changed", listener),
@@ -1189,6 +1220,8 @@ export function createApi(
       removeConnector: (name) => invoke("inf:connector:remove", name),
       connectorZoom: () => invoke("inf:connector:zoom:get"),
       setConnectorZoom: (on) => invoke("inf:connector:zoom:set", on),
+      connectorBatch: () => invoke("inf:connector:batch:get"),
+      setConnectorBatch: (on) => invoke("inf:connector:batch:set", on),
       connectorAnswerLink: (name, how, base) =>
         base === undefined
           ? invoke("inf:connector:answer-link", name, how)

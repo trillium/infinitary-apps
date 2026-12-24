@@ -52,6 +52,9 @@ jobs:
   # Its name leads with what started it (scripts/ci-job-names.mjs).
   build-and-check:
     name: ${{ github.event_name == 'pull_request' && 'Pull request · Docs site build and check (Linux)' || 'Branch push · Docs site build and check (Linux)' }}
+    # With the repository variable CI_PULL_REQUEST_ONLY set to true, a push
+    # skips this job and the branch's pull request runs it (.capabilities/ci-pull-request-only.md).
+    if: ${{ !(github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true') }}
     # An outside contributor's pull request takes hosted Ubuntu before the
     # variables (docs/public-ci.md, "Outside contributors").
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').light || vars.LINUX_RUNNER || 'ubuntu-24.04' }}

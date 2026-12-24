@@ -173,6 +173,8 @@ URLSession's WebSocket reports no bytes before a whole message arrives, so silen
 The phone works out its preferred address order once a connection first reaches its address, not on every frame (INF-2773).
 Each round dials every saved and nearby address together (INF-2157): private IPv4 candidates first and the rest a quarter second later (`ReadOnlySession.privateLead`, RFC 8305's attempt delay), so the private network wins when both answer.
 The first attempt whose WebSocket opens (`PinnedTransport.opened`, after the pinned TLS, the phone's key and the upgrade) is kept and greeted; the others are closed before any hello, so each round makes one welcomed connection.
+A cancel that meets an attempt's own upgrade answer leaves its connection open with no task to close it, since URLSession then reports the socket cancelled and then opened (FORK-1068).
+So once the computer's pinned key has passed, `PinnedTransport.close` waits for the upgrade to open or fail before it ends the session, and ends it `PinnedTransport.closeGrace` (10 s) after the close when the upgrade is still unanswered; a close before the key passed ends the session at once and refuses the handshake that follows.
 A round dials saved and nearby addresses directly first, and when Tailscale in this app is enabled, asks for its proxy after `PhoneTailscaleRoutePolicy.tailscaleLead` (1.5 s) in the same `ReadOnlySession.dialLimit` round — waiting for a starting device until the round ends — so whichever opens first wins; the round fails once every attempt failed or none opened within `ReadOnlySession.dialLimit`, cancelling its transports so a stalled TLS handshake does not inherit the socket's longer lifetime.
 Failed rounds wait 2, 4 and 8 s and so on, each up to a quarter longer at random, never past `ReadOnlySession.longestWait`, so a computer that comes back is found within 15 s.
 A connection that ends before its catch-up showed counts as a failed round, even once the computer was in reach on it, so a read the phone refuses on every connection, such as a board it cannot read, waits longer each round instead of dialing again at once; only a connection whose catch-up showed sets the next round to dial at once (#1955; `PhoneRoundWaitTests`, Android's `PhoneSessionTest`).
@@ -603,7 +605,7 @@ On iOS 26 the sheet's top bar draws two matching circles, as Apple's own sheets 
 Each row has its name, one current-state line and a chevron, with no icon save the computer's glyph on its own row, and opens its page inside the same sheet on iPhone and iPad alike.
 The computer's row says its reach and, while the phone keeps other computers, how many (`phoneSettingsMoreComputers`); Notifications says On or Off, and Secrets approvals On, Off, Confirm on the computer or Set up approvals again.
 The computer's page holds, under its computers, what this phone can do there and that the conversation stays on the computer, then Infinitary on the computer with its update, then Tailscale in this app.
-Appearance holds Theme, Text size, Language, Swipe to decide, Group crew animation, Read cards aloud ("Reading a card aloud" below) and, on a device that folds, Split at the fold, each this device's own; Integrations holds Google on the computer it controls (below); Secrets approvals holds the existing Approves secret uses switch while the computer offers it.
+Appearance holds Theme, Text size, Language, Swipe to decide, Group crew animation, Read cards aloud ("Reading a card aloud" below), Show a pin on each task ("The pin on a task's record" below) and, on a device that folds, Split at the fold, each this device's own; Integrations holds Google on the computer it controls (below); Secrets approvals holds the existing Approves secret uses switch while the computer offers it.
 Projects, Intelligence, Runbooks, Usage and Automation are the computer's own pages ("Settings pages in the computer's words", below).
 Back goes one page back, from a page under a section to that section and from a section to the list on that section's side, Command-[ presses Back, Done closes from any page, and Command-Comma opens the list.
 The sheet keeps its own Command-Comma, since the bar's behind it does not answer while the sheet shows.
@@ -972,7 +974,7 @@ One press starts the task with no ask, as on the Mac, and the row shows Starting
 A tap on a row held open closes its Start instead of opening the task.
 `PhoneRowMoves` in the shared package ports these rules, their words come from their Mac owners through the generated `PhoneRowMoveWords`, and `PhoneRowMovesTests` replays the Mac board's and the Mac row's own readings, recorded by `scripts/generate-phone-scene.ts`, and fails when the Mac's row shows a kind of control the long press does not know.
 The task record follows the Mac's record card (INF-2928 piece 2, the captain's direction A) and opens as a sheet, as before, except on a foldable's pages, where it opens in the Tasks panel's place.
-Its top row is the Mac's status pill, with the Tasks list's mark and word, then the pill's reason in its tone, the priority mark of an urgent, high or low open or active task, and the key; the title sits under it.
+Its top row is the Mac's status pill, with the Tasks list's mark and word, then the pill's reason in its tone, the priority mark of an urgent, high or low open or active task, the key, and at the row's end the pin ("The pin on a task's record" below); the title sits under it.
 While a start is in flight the record says Starting with no wait line under it, as the Mac's host leaves the start wait out.
 Its tabs are the Mac's: Info, Timeline, Cards and Files with their counts, Activity and Crewmate, each shown only when the Mac shows it; a task with only Info shows none.
 Info follows the Mac's order: what needs attention, where a failed or interrupted task's newest problem names the computer where it says this computer, as a window on another computer does (`docs/i18n.md`, "On the phone"), a charted filing's Why, how a closed task closed, then Part of, Waits on, Holds up and Parts, each key opening that task's record in the same sheet, or in the panel's place on a foldable's pages.
@@ -1228,6 +1230,22 @@ While a person has it off there is no speaker button, no ⌥⌘S, no speaker but
   It stands behind `CardSpeech`, so another voice can take its place; `INFINITARY_TEST_SPEECH_CLOCK=<seconds>` swaps in `ClockSpeech`, a stand-in whose line takes that long at speed 1, for the journeys.
 - A real phone is the only place the sound is heard; `TestFlight` builds carry it.
 
+## The pin on a task's record
+
+A task's record ends its top row with the Mac record's pin (`RecordPaneChrome`): outlined in `muted` on a task that is not pinned, filled in `text` on one that is, on every record whatever the task's state (`PhoneRecordPin`).
+A press sends the Mac's own `inf:task:pin`, so the task lists under Pinned on the phone and on every computer's window, and Pin and Unpin in a Tasks row's long press stay as they are.
+The glyph turns at the tap and keeps what was asked until the record has read itself again after the computer's answer, so it never flips back in between.
+A refusal turns it back and says why on the record's own line, and while the phone cannot change anything the pin is dim.
+Its touch target is 44 points and reaches past the row, so the row stays as tall as its pill and the title keeps its place.
+VoiceOver hears Pin or Unpin with the task's key, the words the long press uses.
+From a keyboard Tab puts the accent ring around the pin's glyph, scrolling the record back to its top when the pin is out of sight, and Return or Space presses it.
+Tab again, Escape or scrolling the pin away takes the ring off, so no key presses a pin nobody sees, and the Crewmate tab stops following its end while the pin is ringed (`recordPinKeys`).
+Without the ring, Escape closes a record shown as a sheet; one in the panel's place on a foldable goes back by ⌘[ and leaves Escape alone.
+
+Show a pin on each task, on the Appearance page of Settings, is this device's own switch (`@AppStorage("phone-record-pin")`, `PhoneRecordPin.shownKey`): it starts on, and off takes the pin off the record and leaves the long press alone.
+From a keyboard the down arrow goes on from the last switch above to Read cards aloud and then to this one and brings it into view, the up arrow comes back the same way, and Return or Space turns it (`arrowsReachRecordPin`).
+`talk-tasks` drives both the pin and its switch, a refusal among them.
+
 ## Google in Settings
 
 Settings → Integrations has a Google row for the computer the phone controls, showing who is signed in, with Sign in and Sign out (INF-3454's phone part, the captain's choices where=settings and how=catch); the list's Integrations line names the signed-in account or says Not signed in.
@@ -1330,7 +1348,8 @@ Each setting replaces a default the project file sets at its top level for the A
 | --- | --- | --- |
 | `INF_BASE_ID` (the app, `.notifications`, `.widget`, `.tests` and `.uitests` ids derive from it) | `com.getinfinitary.app` | `com.trillium.infinitary` |
 | `INF_TEAM` | `Y44V95NP6K` | `85PWBA3B59` |
-| `INF_DISPLAY_NAME` (the Home Screen name) | Infinitary | Infinitary α |
+| `INF_DISPLAY_NAME` (the Home Screen name) | Infinitary | α and the upstream release the fork carries, such as α 0.8.20 |
+| `MARKETING_VERSION` (the version Settings, About and the computer's Devices list show) | the phone release's own, such as 0.32.0 (`scripts/release-phone.sh`) | that upstream release, such as 0.8.20 |
 | `INF_ICON` | `AppIcon` | `AppIcon-Alpha`, the design skill's app icon with an alpha mark |
 | `INF_LINK_SCHEME` (widget and notification links) | `infinitary` | `infinitary-alpha` |
 | `INF_PUSHES` | `YES` | `NO` |
@@ -1354,11 +1373,62 @@ The alpha shares none of the App Store app's connection details: its phone key, 
 It shares them with the fork's stable variant instead ("One shared place for the stable and the alpha").
 `INFINITARY_ICON_VARIANT=alpha` makes `scripts/render-phone-icon.mjs` write the alpha icon the way "Generated and bundled assets" describes.
 
+## The alpha rebuilds itself after a merge
+
+`scripts/phone-alpha.ts` keeps the alpha on one iPhone level with the fork's main, with no click.
+It runs as a background job in the login session of a Mac the iPhone is paired with, because signing needs that session's keychain; GitHub never starts it and holds none of its signing material.
+Every five minutes the job brings its own checkout to main, which also updates the script it runs, and decides:
+
+| What it finds | What it does |
+| --- | --- |
+| No merge since the last build changes `ios/Infinitary` (tests aside), `scripts/build-phone-tailscale.sh`, `scripts/phone-bundle-loads.ts` or the job's own script | Nothing |
+| The last build started less than an hour ago | Waits for the hour to end; every merge until then shares the next build |
+| The newest such merge is under 10 minutes old | Waits for merges to settle, at most 30 minutes from the first one |
+| Otherwise | Builds main's newest commit once, signed with the Mac's Apple development identity, and installs it over the alpha |
+| Another run holds the job's folder | Ends at once, so one build runs at a time |
+| The phone cannot be read, or refuses while it is locked | Keeps the build, logs `devicectl`'s reason and tries again every five minutes, with no new build |
+| The build fails | Tries the same code again hourly, three times in all, then waits for the next merge that changes one of those |
+
+A build counts as installed only when the phone's own list of apps shows its build number, which is the local date and time the build started (`20261222.1920`).
+The name under its icon is that date and time without the year (`12/22 19:20`), so the Home Screen says when the build on the phone was made.
+It takes the place of the name `Alpha.xcconfig` gives ("The release a fork phone build names") everywhere iOS names the app, the App Shortcuts' phrases for Siri included, and changes only with an install; the app's version stays the upstream release.
+An install closes the alpha if it is open.
+After each install, a kept build put back included, the job writes `.switch/phone-install.json` in the Mac's Infinitary app folder: the alpha's `version` (`0.8.20+20261222.1920`), the `commit` it was built from and the day it was installed (`installedAt`).
+The record is meant to be quoted in public release notes, so it holds no time of day beyond the build number's; a Mac with no Infinitary app folder gets no record.
+The job builds the alpha without the place it shares with the stable build ("One shared place for the stable and the alpha"): that needs an App Group in the provisioning profile, which takes an Apple account signed in to Xcode or an App Store Connect key, and that Mac has neither, so this alpha keeps a key and computers of its own.
+The signing certificate and the profile each last a year; once either ends, builds fail until one of those two renews them.
+The job runs outside the computer's line for heavy runs, which takes only a crewmate's own runs; it asks Xcode for at most four jobs, and launchd runs it below the Mac's other work.
+
+Everything the job keeps is in `~/Library/Application Support/infinitary-phone-alpha`: the phone's id (`config.json`, never in the repository), what it built and installed (`state.json`), its checkout, the newest three builds (`builds/`), Xcode's last output (`build.log`) and one line per look (`log.txt`).
+
+| To | Run |
+| --- | --- |
+| Start the job, or start it again after moving the phone or the Mac | `node scripts/phone-alpha.ts install-agent --device <id from xcrun devicectl list devices>` |
+| Build main now, whatever changed | `node scripts/phone-alpha.ts tick --now` |
+| Put a kept build back | `node scripts/phone-alpha.ts install <build>`; the next phone app merge replaces it |
+| Stop the job | `node scripts/phone-alpha.ts remove-agent`; the app and the builds stay |
+
+A run ends with a failure while main's phone app does not build, so `--wrap "<command>"` on `install-agent` can hand the job to a health check that reports its exit.
+A version of the script that cannot start cannot fetch its own fix: once the fix is on main, run `install-agent` again from a current checkout.
+
 ## The fork's stable variant
 
-`Stable.xcconfig` builds a second personal build, "Infinitary S", beside the alpha: `INF_BASE_ID` `com.trillium.infinitary.stable`, team `85PWBA3B59`, icon `AppIcon-Stable` (the design skill's app icon with an S mark), link scheme `infinitary-stable` and `INF_PUSHES = NO`.
+`Stable.xcconfig` builds a second personal build, named S and the upstream release such as "S 0.8.20", beside the alpha: `INF_BASE_ID` `com.trillium.infinitary.stable`, team `85PWBA3B59`, icon `AppIcon-Stable` (the design skill's app icon with an S mark), link scheme `infinitary-stable` and `INF_PUSHES = NO`.
 `StableSimulator.xcconfig` is its unsigned simulator build, embedding `SimulatorStable*.entitlements`.
 Neither build is the App Store app, which another team signs; iOS opens a Keychain group or an app group only to apps of one team, so the App Store app stays a separate phone with its own key and the only app that gets card notifications.
+
+## The release a fork phone build names
+
+Both overlays include `UpstreamRelease.xcconfig`, whose `INF_UPSTREAM_RELEASE` is the newest stable release tag of upstream's that the upstream commit the fork carries holds (`.capabilities/upstream-sync.md`), such as `v0.8.20`.
+Each overlay takes it as `MARKETING_VERSION` and ends `INF_DISPLAY_NAME` with it, so every build of the alpha or the stable build names the release it carries with no hand edit, and its build number stays the time stamp its build job passes.
+The alpha that `scripts/phone-alpha.ts` builds has the release as its version only: its name is the build's date and time ("The alpha rebuilds itself after a merge").
+The name leaves out "Infinitary": a Home Screen label as long as "Infinitary α 0.8.20" is cut short, and the icon already says which app it is.
+Upstream's alpha tags and the fork's own release tags, which carry `-alpha.N` or a `+` build stamp, never name a phone build.
+
+`node scripts/refresh-upstream-release.ts [<upstream commit>]` rewrites the file from that commit's tags (`scripts/upstream-release.ts`); it refuses a commit that holds no stable release tag, or one older than the file records, since either means the clone lacks upstream's tags.
+The merge helper runs it with the merge's upstream side and stages the file (`.capabilities/merge/README.md`, step 3), and `tests/upstream-release.test.ts` fails until the file names the same upstream commit as `.capabilities/upstream-sync.md`.
+So a fork build carrying a newer upstream release takes it from the merge that brings it in, and the phone builds that follow a merge pick it up.
+No setting in the app can change the name, since iOS reads it from the installed app.
 
 ## One shared place for the stable and the alpha
 
@@ -1665,6 +1735,7 @@ Last, open again with Split at the fold back on and the app in Arabic, the fixtu
 On the iPhone the same part checks the column and the strip and that Split at the fold never shows.
 Half-folded poses stay with pictures taken for a change.
 The card-first layout's two narrow cases, which no device's screen reaches at the default text size, are app-hosted checks in the rest part (`PhoneNarrowLayoutTests`): the shipped workspace in a window narrowed as an iPad's can be, where the sidebar folds for the card and the message box stays and types, and the open Duo's folded Home at a width where the pager stacks over the message box, where the pager still moves to another card and the message box types.
+An iPhone gives an app's main thread 1008K of stack and a simulator 8176K, so a card view that outgrows an iPhone's closes the app there and passes every journey here; `PhoneCardStackTests`, app-hosted in the rest part, draws the sample's first card in the shipped workspace and reads the deepest use against 1008K.
 A gate whose named parts none of its devices runs refuses to start, rather than passing having checked nothing.
 A part added to the journey runs on the iPhone alone until its row names another device.
 The native journey is tests in `PhoneJourney`, one per part (`scripts/phone-test-plan.ts`): three join parts (`join-read`, `join-activity`, `join-away`), three talk parts (`talk-compose`, `talk-tasks`, `talk-drafts`), three cards parts (`cards-merge`, `cards-form`, `cards-media`), `cards-files` (a card's files as rows, Open with progress, Cancel and a refusal, and the system viewer with its share sheet, on the iPhone and the iPad, INF-7850), `address` (join by its address), `pick` (a card pager pick across a workspace redraw), `cards-revise` (a revision while the thread shows, then the thread's minus), `cards-notes` (notes on a card's parts and selected words, queued and sent as one reply, INF-3296), `cards-diagram` (a card's map opened live in its cover, and a finger on the map in the card scrolling the card, INF-3881), `cards-drafts` (a card's picks and words shared with another screen through the test home's real core, one change per typing pause, and a pick made out of reach sent on return, INF-5445), `screens` (a program reading the phone's front card through the test home's real connector, bringing another card to it, its press drawn and ended, and its press taking the card off Home, `docs/screens.md`), `cards-run` (an automation rule's run card drawn with its rows, a pick kept on its row when an earlier row leaves and cleared when its row's own card changes, and Send my picks answering each row's own card, which its crewmate is told), `cards-new` ("N new" walking four new cards once with the computer taking each sighting and again with it refusing every one, then the refused sightings sent again once back in reach, and a slow first card passed before it drew shown again once, INF-7399), `cards-reads` (a crewmate's card reading the record live through the test home's real core, refused an undeclared read and view, kept as drawn once ended on screen or beside the shown card, and showing its author's words as a past card, INF-5531), `cards-copy` (a tap on a card's Copy putting its whole block of text to take out on the clipboard, pasted into the card's reply field to read it, outside request #501), four keyboard parts (`keyboard-pinned`, `keyboard-scrolling`: the message box and a card's reply with the keyboard up, INF-2568; `keyboard-ways-out`: each way out of that keyboard, INF-3106; `body-field`: a text box inside a card's body with the keyboard up, INF-3427), `card-questions` (the answers line's stepper through a decision's questions, by tap and by key, a plan card's careful review tick on each part's row, apart from every approach option, photographed, INF-7994, a two-heading tradeoff chart listing its options so its question fits the card's view, and a press on a listed option picking it, and a batch project-setup card's rows, per-row setting change, untick and Add projects submit, INF-9448), `tasks-rest` (a task waiting on others and one put off by you listed last in Working under their sub-lines, INF-7344), `google` (Google's row in Settings, INF-3454), `settings-pages` (Settings' Projects, Intelligence, Runbooks, Usage and Automation, INF-3563), `panels` (the Panels tab from a fixture panel on the test home's real core, then that panel's title-row buttons, its cards on Home and its taps that open a task, INF-3830, and a text box in one of its cards typed in with the keyboard up, INF-4350, and on an iPhone on its side with the card's title row scrolled away, INF-6926), `move-reach` (a move's reach check the test home's real core asks the phone, then Reach it at another address out of reach, refused at another key and a closed port and kept where the home answers, on the iPhone and the iPad), `call` (a call with the first mate on the test home's stand-in voice, `tests/helpers/phoneCall.ts`: the phone's test tone heard there, the card in front followed, Mute, the chip on another tab, and each way a call ends, on the iPhone and the iPad), `push` (the one ask, the grant and registration, and a card push that arrives with Infinitary in the background, keeping the relay's words since a simulated push runs no notification part, and whose tap brings Infinitary back, INF-4794), `weak-link` (the `PhoneWeakLinkTests` class alone, on the Mac), and `rest`, which runs the character and past choices with the other app-hosted tests and any test no other part names, except the tests of the phone check's own tools (`PHONE_TOOL_TESTS`).
@@ -2032,6 +2103,8 @@ Native hero pictures use the same crop in both themes from the simulator's full-
 `talk-compose` chooses a project-owned picture from the disposable photo library, types a message, pastes a copied screenshot from the box's menu (INF-10513), opens a waiting photo by a tap at its own page, closes it with the photo kept, removes one from the viewer and one by its cross, opens one on the iPad by Tab and Return and closes it by Escape (`verifyWaitingPhotos`), and checks the real Mac’s captain actor, both pictures' bytes and last turn.
 `talk-tasks` pulls the task search down, closes it, opens it again by Find a task's key, then searches and starts an on-request task, checks that the real Mac ran it, and interrupts its turn.
 Before that it pins the harbour task from its long press, checks that it lists under Pinned above every group and takes the `tasks-pinned` picture, then unpins it back under its state (INF-3127).
+Those long presses run with Show a pin on each task off, which the part turns off first and checks across a relaunch; it then turns the switch on and pins and unpins both tasks from their records (`pinFromRecord`), on the iPad with the switch and one of those presses by keys.
+On the iPad it also rings the pin with Tab from the end of the Crewmate tab, once just before a steer's answer arrives and once with the brief unfolded, and finds the pin in view each time (`ringRecordPinFromCrewmateEnd`, `recordPinStaysReachable`).
 It also presses the Start in the harbour task's long press, which sends the Mac's start with no ask, and pins and unpins a Done task from its long press, which keeps Open record.
 The fixture then gives that real task’s saved workspace and session the Interrupted state used by recovery; the phone continues it and sends a steer that the held mock-provider turn actually reads.
 That steer carries a photo, which first opens by a tap and by Tab, Return and Escape inside the record's sheet; `cards-carried` does the same for a card's field, then types in the message box while the card's photo is still ringed (`openPhoneWaitingPhotoByKeys`).
@@ -2097,7 +2170,7 @@ Before the gate starts any phone work, `scripts/phone-activity.ts` publishes a p
 Each invocation owns one uniquely named JSON file containing only `schemaVersion: 1`, its `pid` and `processStartedAt`, the normalized `LC_ALL=C TZ=UTC /bin/ps -o lstart=` reading for that PID.
 The supervisor stays alive through teardown and removes only its own file after cleanup; this is activity reporting, with no lock, admission wait, heartbeat or age expiry.
 The paired reader is dotfiles-private's `hosts/PHONE_ACTIVITY.md` contract and idle-reboot watchdog; producer and reader must merge together before the lock removals are complete.
-A dealt job's gate step is stopped at 30 minutes, inside the job's 34, or 46 for the first job of a check dealt into several jobs, which builds and uploads the app before its gate, so an over-long gate fails the job and still keeps its results; the phone release's dealt jobs keep the same limits, and a job dealt nothing keeps its gate step's 90 minutes.
+A dealt job's gate step is stopped at 30 minutes, inside the job's 94 (34 for its own run plus 60 for a wait behind another project's make check), or 106 (46 for its own run) for the first job of a check dealt into several jobs, which builds and uploads the app before its gate, so an over-long gate fails the job and still keeps its results; the phone release's dealt jobs keep the same limits, and a job dealt nothing keeps its gate step's 90 minutes.
 Both sequential and parallel device lanes must finish within that same limit.
 Two full checks at once, one on each of the Mac mini's virtual Macs, starve each other: their parts ran past XCTest's 20-minute allowance, and one check ran past the 90 minutes too (INF-2052).
 Xcode collects no diagnostics after a failed test (`-collect-test-diagnostics never`), since its collection held each failed part for ten minutes and the gate keeps its own failure logs (INF-2052).

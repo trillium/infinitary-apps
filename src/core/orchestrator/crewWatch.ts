@@ -34,6 +34,12 @@ import { MainCheckWatcher } from "./mainCheckWake";
 import { refusedKind } from "./promptContext";
 import { sendQuietLooks } from "./quietLook";
 import { RunWatcher } from "./runWatch";
+import {
+  cancelOnMessage,
+  dropStanding,
+  type FinishDeps,
+  finishStanding,
+} from "./standingMergeCard";
 import { TAG_LOOK_MS } from "./tagWaits";
 import { ModelWaitError, NotAcceptedError } from "./taskMoves";
 import type { Ticker } from "./ticker";
@@ -135,6 +141,7 @@ export class CrewWatch {
               console.warn("[crew] kept merge after passed checks failed:", caught);
             });
           },
+          ...(options.mergeCardSteps ? { standing: this.standingCalls() } : {}),
           readsBranch: (record) => readsOwnBranch(record, this.core),
           versionAwaited: (record) => this.core.cards.awaitsVersion(record.id),
           working: (record) =>
@@ -147,6 +154,7 @@ export class CrewWatch {
           readLocalTip: (taskId) => recordLocalTip(this.core.options, taskId, this.core.now()),
         })
       : undefined;
+    options.inbox.onEnqueue((row) => cancelOnMessage(options.tasks, row));
     const readMainChecks = options.readMainChecks;
     this.mainCheckWake = readMainChecks
       ? new MainCheckWatcher({
@@ -159,6 +167,36 @@ export class CrewWatch {
           },
         })
       : undefined;
+  }
+
+  /** The task's standing show_merge_card call, finished by the app once its checks pass. */
+  standingCalls() {
+    const { options } = this.core;
+    const deps: FinishDeps = {
+      tasks: options.tasks,
+      show: (taskId, accept) => {
+        const runtime = this.core.tasks.get(taskId);
+        const steps = options.mergeCardSteps;
+        if (!runtime || !steps) return Promise.resolve(false);
+        return this.core.crewmateCards.whileShowing(taskId, async () => {
+          const walk = await steps(taskId, undefined);
+          const request = accept(walk);
+          if (!request) return false;
+          const outcome = { shown: false };
+          await this.core.crewmateCards.showMergeCard(runtime, walk, request, outcome);
+          return outcome.shown;
+        });
+      },
+    };
+    return {
+      finish: (taskId: string) => {
+        if (options.crewFinishesDeclared?.() !== false) return finishStanding(deps, taskId);
+        // Switched off after the call stood: nothing is shown, and the crewmate is woken as before.
+        dropStanding(options.tasks, taskId);
+        return Promise.resolve(false);
+      },
+      drop: (taskId: string) => dropStanding(options.tasks, taskId),
+    };
   }
 
   /** The quit: the watchdog's registrations on the shared ticker and its idle-client look are undone. */

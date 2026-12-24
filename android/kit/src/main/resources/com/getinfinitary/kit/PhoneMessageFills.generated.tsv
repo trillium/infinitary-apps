@@ -282,6 +282,11 @@ accountsCustomApiNotSavedField
 accountsCustomApiNotSavedRow		
 accountsCustomApiNothingAnswered	operation,where	
 accountsCustomApiNothingAnsweredV1	operation,where	
+accountsCustomApiOllamaConflict	model	
+accountsCustomApiOllamaInfo	model	
+accountsCustomApiOllamaMemory	model	
+accountsCustomApiOllamaOld		
+accountsCustomApiOllamaWindow	model	
 accountsCustomApiOperationAddress		
 accountsCustomApiOutput		
 accountsCustomApiOutputFor	name	
@@ -290,6 +295,13 @@ accountsCustomApiOversized	model
 accountsCustomApiPause		
 accountsCustomApiPausedHint		
 accountsCustomApiPrepareFailed		
+accountsCustomApiPresetLines		
+accountsCustomApiPresetLlamaCpp		
+accountsCustomApiPresetLlamaCppPort		
+accountsCustomApiPresetMlx		
+accountsCustomApiPresetOllama		
+accountsCustomApiPresetSizes		
+accountsCustomApiPresetsLabel		
 accountsCustomApiPriceCacheRead		
 accountsCustomApiPriceCacheWrite		
 accountsCustomApiPriceFree		
@@ -423,6 +435,7 @@ accountsSavedResetUsedChecking	account
 accountsSetupTokenClient		
 accountsSetupTokenMissing		
 accountsSetupTokenRow		
+accountsSetupTokenWindows		
 accountsSignInNoAnswer	name	
 accountsTokenLogin	login	
 accountsTokenLoginAccount		
@@ -2354,6 +2367,7 @@ feedFirstmateStepFiled	change
 feedFirstmateStepFiledWhy	change,why	
 feedGuidanceKeepsPlace	task	
 feedHandedToFirstmate		
+feedHeavyRunWaited	computer,minutes	
 feedLineKeptByDirection	direction	
 feedLineKeptOnCard		
 feedMerged		
@@ -3061,6 +3075,55 @@ knowledgePanelWhyConnect
 knowledgePanelZoomIn		
 knowledgePanelZoomOut		
 knowledgePanelZoomSaid	percent	
+listenFieldHint		
+listenFieldLabel		
+listenFiguresLabel		
+listenLost		
+listenNoCards		
+listenNoFigures		
+listenPosition	count,position	
+listenRiskChart		
+listenSaysAnswered	answer	
+listenSaysCard	count,position,title	
+listenSaysChanged		
+listenSaysChoiceDefault	label,number	
+listenSaysChoiceWindowOnly	label,number	
+listenSaysChoices		
+listenSaysConfirm	label	
+listenSaysFirst		
+listenSaysFirstAnswer		
+listenSaysGone		
+listenSaysLast		
+listenSaysNeedsAnswer		
+listenSaysNew	title	
+listenSaysNote	label	
+listenSaysOnlyOne		
+listenSaysOption	label,number	
+listenSaysOptionRecommended	label,number	
+listenSaysOptional		
+listenSaysOwnWords		
+listenSaysRefused	reason	
+listenSaysSayAnswer		
+listenSaysSent	label	
+listenSaysSeveral		
+listenSaysUnheard	words	
+listenSaysWindowOnly	label	
+listenTitle		
+listenWaiting		
+listenWordsBack		
+listenWordsChoices		
+listenWordsDown		
+listenWordsFiller		
+listenWordsNext		
+listenWordsNo		
+listenWordsNumbers		
+listenWordsOrdinals		
+listenWordsRepeat		
+listenWordsSkip		
+listenWordsStop		
+listenWordsSummary		
+listenWordsUp		
+listenWordsYes		
 localYesAllow		
 localYesAsksTo		
 localYesCliAllowed	devices	
@@ -3420,6 +3483,7 @@ panelChangeCardSize
 panelChangeChoiceLeavesAtOnce		
 panelChangeCopyStop		
 panelChangeCostLimit		
+panelChangeCrewFinishesDeclared		
 panelChangeCrewGrouping		
 panelChangeCrewLabels		
 panelChangeCrewModelNames		
@@ -3428,6 +3492,8 @@ panelChangeCrewSimpleOnly
 panelChangeCrewSlots		
 panelChangeCrewSlotsReset		
 panelChangeCrewSpeed		
+panelChangeCursorlessCardCursor		
+panelChangeCursorlessEngine		
 panelChangeCustomConnectionFile		
 panelChangeDecisionModel		
 panelChangeDecisionUseOff		
@@ -4014,6 +4080,8 @@ phoneRecordParts
 phoneRecordPartsClosed	closed,total	
 phoneRecordPartsDo	count	count
 phoneRecordPartsProgress	closed,open	
+phoneRecordPinSetting		
+phoneRecordPinSettingScope	device	
 phoneRecordPlanCount	done,total	
 phoneRecordPlanSkipped		
 phoneRecordProgress		
@@ -5054,10 +5122,31 @@ secretsAskByFirstMate
 secretsAskCheckAgain		
 secretsAskClosed		
 secretsAskDontSave		
+secretsAskDropChanged		
+secretsAskDropChoose		
+secretsAskDropExtra		
+secretsAskDropFilled	file	
+secretsAskDropNotFile		
+secretsAskDropNotRemoved		
+secretsAskDropNotText		
+secretsAskDropNote		
+secretsAskDropNothing		
+secretsAskDropShow		
+secretsAskDropTarget		
+secretsAskDropTemplate		
+secretsAskDropTemplateNotSaved		
+secretsAskDropTemplateSaved	name	
+secretsAskDropTitle		
+secretsAskDropTooLarge		
+secretsAskDropWaits		
+secretsAskDropWebWhere		
+secretsAskDropWhich		
 secretsAskElsewhere		
 secretsAskEmpty		
 secretsAskEnded		
 secretsAskFields		
+secretsAskFileAny		
+secretsAskFilePattern	pattern	
 secretsAskGone		
 secretsAskHowMany		
 secretsAskHowOne		
@@ -5081,6 +5170,7 @@ secretsAskReplaceTwo	first,second
 secretsAskReplaces	version	
 secretsAskSaveMany		
 secretsAskSaveOne		
+secretsAskScope	scope	
 secretsAskSetUpKeyring		
 secretsAskStale		
 secretsAskStillLocked		
@@ -5090,6 +5180,9 @@ secretsAskStillNoKeyringHow
 secretsAskStillNoKeyringTitle		
 secretsAskStillNoStoreTitle		
 secretsAskStillUnreadableTitle		
+secretsAskTemplateAsIs		
+secretsAskTemplateEmpty		
+secretsAskTemplateIntro		
 secretsAskTitleMany	count	count
 secretsAskTitleOne	name	
 secretsAskTitleTwo	first,second	
@@ -5106,6 +5199,7 @@ secretsBringPicks
 secretsBringReplaces	version	
 secretsDeny		
 secretsDevicesNeedsWindowsHello	name	
+secretsDroppedKept	file,secrets	
 secretsEnrollConfirmHere		
 secretsEnrollConfirmOn	computer,home	
 secretsEnrollConfirmReason	device,home	
@@ -5212,6 +5306,8 @@ settingsAppearanceCardUsual
 settingsAppearanceCardWide		
 settingsAppearanceChoiceLeavesAtOnce		
 settingsAppearanceChoiceLeavesAtOnceDescription		
+settingsAppearanceCrewFinishesDeclared		
+settingsAppearanceCrewFinishesDeclaredDescription		
 settingsAppearanceCrewGroupedByComputer		
 settingsAppearanceCrewGroupedByProject		
 settingsAppearanceCrewGrouping		
@@ -5550,6 +5646,8 @@ settingsConnectorAnswerNew
 settingsConnectorAnswerNote		
 settingsConnectorAnswerPage		
 settingsConnectorAsks		
+settingsConnectorBatch		
+settingsConnectorBatchNote		
 settingsConnectorCardAllow		
 settingsConnectorCardFrom	service	
 settingsConnectorCardIntro	service	
@@ -5642,6 +5740,8 @@ settingsDecisionUseActionReviewName
 settingsDecisionUseActionReviewReads		
 settingsDecisionUseAwakeName		
 settingsDecisionUseAwakeReads		
+settingsDecisionUseBotCommentsName		
+settingsDecisionUseBotCommentsReads		
 settingsDecisionUseCardReaderChoice		
 settingsDecisionUseCardReaderCost		
 settingsDecisionUseCardReaderName		
@@ -5684,6 +5784,8 @@ settingsDecisionsAnswerAwakeNone
 settingsDecisionsAnswerAwakeSleep		
 settingsDecisionsAnswerAwakeTimed		
 settingsDecisionsAnswerAwakeUsual		
+settingsDecisionsAnswerBotNothing		
+settingsDecisionsAnswerBotWork		
 settingsDecisionsAnswerComputerKeep		
 settingsDecisionsAnswerComputerNamed		
 settingsDecisionsAnswerComputerOther		
@@ -6287,6 +6389,7 @@ settingsGeneralStartAtLogin
 settingsGeneralStartAtLoginDescription		
 settingsGeneralTasksPurged	count	count
 settingsGeneralWebView		
+settingsGeneralWebViewBeside		
 settingsGeneralWebViewCode		
 settingsGeneralWebViewCopied		
 settingsGeneralWebViewCopy		
@@ -6300,6 +6403,10 @@ settingsGeneralWebViewListeningFull	addresses
 settingsGeneralWebViewListeningWatch	addresses	
 settingsGeneralWebViewNoTailnet		
 settingsGeneralWebViewProblem	reason	
+settingsGeneralWebViewReach		
+settingsGeneralWebViewReachDescription		
+settingsGeneralWebViewReachFull		
+settingsGeneralWebViewReachWatch		
 settingsGeneralWordsAct		
 settingsGeneralWordsActDescription		
 settingsGeneralYourPanels		
@@ -6526,6 +6633,8 @@ settingsKeyboardClashPlaceWindow
 settingsKeyboardClashSame	command,keys,place	
 settingsKeyboardClashStarts	command,keys,place	
 settingsKeyboardCursorless		
+settingsKeyboardCursorlessCardCursor		
+settingsKeyboardCursorlessCardCursorDescription		
 settingsKeyboardCursorlessCheatsheet		
 settingsKeyboardCursorlessCheatsheetDescription		
 settingsKeyboardCursorlessColors		
@@ -6535,6 +6644,8 @@ settingsKeyboardCursorlessHeight
 settingsKeyboardCursorlessHeightDescription		
 settingsKeyboardCursorlessLineHeight		
 settingsKeyboardCursorlessLineHeightDescription		
+settingsKeyboardCursorlessSeparators		
+settingsKeyboardCursorlessSeparatorsDescription		
 settingsKeyboardCursorlessShapes		
 settingsKeyboardCursorlessShapesDescription		
 settingsKeyboardCursorlessShowOnStart		
@@ -7466,6 +7577,7 @@ settingsSecretsForgottenThere	mac
 settingsSecretsHistoryExported		
 settingsSecretsKeptDecisionModels		
 settingsSecretsKeptForProgram		
+settingsSecretsKeptFromDroppedFile	file	
 settingsSecretsKeptLeftOver		
 settingsSecretsKeptLiveVoice		
 settingsSecretsKeptSignIn		
@@ -8962,6 +9074,7 @@ viewBrowserAddressUpdateThere	mac
 viewBrowserHttpUpdateThere	mac	
 viewCheatsheetUpdateThere	mac	
 viewControlOnAgain	name	
+viewCursorlessEngineUpdateThere	mac	
 viewDevicesAddAbilitiesUpdateThere	mac	
 viewFromHomeOnly	mac	
 viewFromHomeOnlyThere		

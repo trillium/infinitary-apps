@@ -1,9 +1,9 @@
 # Fork CI and test gate fixes
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149`
+- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a` `54c0a13cd` `5d14adba6`
 - Upstream change: none
-- Present in the tree: `scripts/limits-fork.ts`
+- Present in the tree: `scripts/limits-fork.ts` `tests/helpers/playwrightEngines.ts`
 
 ## What
 
@@ -19,6 +19,8 @@ The person-word integration test starts its stand-in copies with Node's default 
 
 The release-notes test's fixture sets `GIT_ALLOW_BARE_ADD=1` on the git commands it runs in its scratch repository, so its `git add -A` passes a git guard on the search path that refuses a bare whole-tree add without that variable.
 
+The fresh-home and phone-scene tests run the git their homes' boots chain at the test run's own priority (`tests/helpers/unclampedQos.ts`), and the fresh-home file waits for a boot that outlived its test before it takes its environment stubs off, so the next test starts with the HOME and Claude client it found.
+
 The phone journeys' checks that something never comes, panels-files' cancelled Show and homes' notification question asked once, hold their 3 seconds on the wall clock and read every half second (`staysAway` in PhoneWaits.swift).
 The rest part's check that a tap on Got it while the reply types leaves the note in place holds its 2 seconds the same way (`phoneStaysUnsatisfied` on the button's absence).
 
@@ -26,6 +28,18 @@ The phone keyboard helper answers a key's readiness only from the app's newest k
 It also reads backboardd's deferring rules for the app: a registration read before the app's newest rules answers only while those rules still route keyboard focus to its context, so a wait that begins after the app comes back to the front holds until the recreated context registers.
 
 Every unit test file that mocks a module runs in `unit-isolated`, and the shared `pure` and `unit` projects refuse `vi.mock` and `vi.doMock`, naming the isolated list.
+
+On a GitHub-hosted Linux runner, a job that passes `webkit: "true"` to `browser-chromium` restores WebKit's browser folder and its Ubuntu packages from one Actions cache keyed by the Playwright version and the runner image, restored before Chromium's install and saved once the WebKit install passed. A hit installs the saved packages without refreshing apt's index. Keep this at an upstream merge: a conflict in `.github/actions/browser-chromium/action.yml` keeps the restore before Chromium and the direct install on a hit.
+
+The branch check runs `src/core/axi/connectorLauncher.test.ts` as a part of its own, on a machine no other test shares, past the parts the other tests a change reaches take. Each of those parts starts at most two integration files at once.
+
+The three tests that install from a stand-in npm registry start the pinned pnpm itself: `tests/helpers/pinnedPnpm.ts` asks the computer's pnpm, with its own settings, for the file the pinned version runs from.
+
+The installed-update fixtures reach `@electron/asar` through `app-builder-lib`, the package that depends on it, instead of the copy pnpm lifts.
+
+The phone check's dealt jobs are stopped at 94 minutes, and job 1 of a check of several at 106, where they were 34 and 46: the 60 added is the wait behind another project's make check, whose step is stopped at 60 minutes. An undealt job keeps 345.
+
+The tall step diagram test installs Chromium's headless shell and WebKit into Playwright's cache before launching them, where they are missing, with the project's own Playwright and without its cleanup of other copies' browsers, and closes only a browser it launched.
 
 ## Why
 
@@ -48,7 +62,23 @@ Node 26 refuses `--experimental-transform-types` and exits before running anythi
 
 The release-notes fixture runs git with only `PATH`, `HOME` and its own git settings, so the app's git launcher, finding no `INFINITARY_GIT_DIR`, steps aside to the next git on the search path; on a Mac where that is a guard refusing a bare `git add -A` unless `GIT_ALLOW_BARE_ADD` is set, all 46 cases failed at `Fixture.commit`. Staging only the files a case writes would not do: `pin` commits the files the CLI's `manifest --write` wrote.
 
+On a busy Mac, in a run of the tests that read a change, the fresh-home boot spent 12.7 s of 15.5 s seeding the personal workspace, a chain of git the product runs below the UI, so `the fresh home on a computer with Claude Code reads as one without, and never runs it` and `a disposable home publishes the scene facts without device-management data` ran out their 5 s limits. The timed-out boot kept running with its own throwaway HOME, so the file's next test took that HOME as its own and failed too.
+
+`src/core/axi/connectorLauncher.test.ts` runs for minutes, but with no time on record the split into parts weighed it as a typical 4 seconds and put it beside the heaviest integration files. That part lost a hosted runner of 16 GB in three runs of a pull request and in one of two measured rounds of run 51258577925. By itself the file leaves 8.2 GB free there.
+
+The part it left ran as short of memory without it: 653 MiB free with four integration files at once, and 622 MiB with three. `integrationWorkers` counts 2 GiB for each file with its programs, but `recordReader.integration.test.ts` holds 3.6 to 4.3 GB and a child of 1 GB, `placedCallbacks.test.ts` 2.5 to 3.4 GB and `signInResume.test.ts` 2.4 to 2.8 GB. Memory was lowest while those three were at work together.
+
+The fork's Macs carry nixpkgs' pnpm 12.9.0 while the project pins 11.1.2. Pointed at the tests' stand-in registry, that pnpm asked it for pnpm 11.1.2 first and got a 404, so 4 cases of tests/pnpm-action.test.ts, tests/check-installed-packages.test.ts and tests/apply-skipped-patches.test.ts failed on such a Mac, while CI, whose pnpm is the pinned one, passed them.
+
+pnpm 11.1.2 drops the lifted `@electron/asar` link when it installs the 0.8.20 lockfile, which moved the package from 3.4.1 to 4.3.4, over an older install, and no later install brings it back. A clean install, as CI's is, has the link, while tests/installed-update-fixtures.test.ts could not find the package in the fork's older working copies.
+
+The fork's dealt phone jobs ran with 34 and 46 minutes and a job that waited behind another project's 60-minute make check had nothing left for its own checks.
+
+On a Mac whose Playwright cache held no `webkit-2336`, since only CI installs it, both WebKit groups of `tall-diagram-frames.test.ts` failed at launch on untouched main 7c2e9e2857, and the close after them then threw on a browser that never started. Where the cache also lacked Chromium's headless shell, at 43febfb51d, all four groups failed, and the failed WebKit launches left two temporary profiles that the run's end refused. `pnpm test:repeats` selects the file as a direct reader of many changes, so its first round failed before an edited file's rounds ran. Installing on first use keeps every case running, as the demo recorder installs Playwright's FFmpeg, where skipping a missing engine would weaken the test. Playwright's install also deletes each cached browser that no Playwright copy it has seen install still uses, which can be one another working copy launches, so the test's install skips that.
+
 ## Where it lives
+
+.github/actions/browser-chromium/action.yml
 
 .github/workflows/source-journeys.yml, scripts/unit-reach.ts, tests/mac-unit-gates.test.ts
 
@@ -67,6 +97,18 @@ docs/testing.md ("The latency check"), tests/e2e/latency.check.spec.ts (its skip
 src/main/personWord.integration.test.ts (`NODE_SOURCE`), tests/helpers/sourceImports.preload.mjs, release-notes/changes/person-word-test-node-26.json
 
 tests/release-notes.test.ts (`Fixture.git`'s environment), release-notes/changes/release-notes-test-bare-add-guard.json
+
+tests/browser-fresh-home.test.ts (its own `readHome` and `afterEach`), tests/phone-scene-projection.test.ts, docs/test-cohorts.md ("Budgets"), release-notes/changes/boot-tests-busy-mac.json
+
+scripts/reach-own-part.ts, scripts/reach.vitest.config.ts, scripts/unit-repeats.ts (`reachParts`, `sharedParts`, the summary's `ownPartLines` and the `--config` of `reachArgs`), scripts/unit-reach-links.ts (the split owners' row lists tests/reach-own-part.test.ts), tests/reach-own-part.test.ts, tests/unit-repeats.test.ts (the split tests' files leave out `OWN_PART_FILES`), docs/testing.md ("Notes"), docs/test-cohorts.md, release-notes/changes/launcher-test-own-part.json
+
+tests/helpers/pinnedPnpm.ts, tests/helpers/npmRegistryStandIn.ts (`pnpmInstall`), docs/testing.md ("pnpm's own download"), release-notes/changes/stand-in-registry-pinned-pnpm.json
+
+tests/fixtures/installed-updates/readVersion.ts, tests/installed-update-fixtures.test.ts (`asarPath`), release-notes/changes/installed-update-asar-lookup.json
+
+.github/workflows/phone.yml (native-phone's `timeout-minutes`), tests/phone-ci.test.ts, tests/phone-release-dealing.test.ts, release-notes/changes/phone-job-limit-shared-mac-wait.json
+
+tests/helpers/playwrightEngines.ts (installEngines), tests/tall-diagram-frames.test.ts, docs/testing.md ("The browser layer"), docs/test-cohorts.md ("Budgets"), release-notes/changes/tall-diagram-test-installs-engines.json
 
 ## Checked against upstream
 
@@ -90,7 +132,16 @@ Upstream main 529cddca9 has no module-mock refusal: its tests/helpers/pureProjec
 
 Upstream main bbaf6e999 still names `journeys.yml` and `verify.yml` with `perf` as the latency check's routes, in docs/testing.md and the spec's skip reason; the doc fix can be offered upstream.
 
+Upstream main c6e78e76da still runs the git of tests/browser-fresh-home.test.ts and tests/phone-scene-projection.test.ts below the UI, and the fresh-home file takes its stubs off before a timed-out boot ends; the fix can be offered upstream.
+
+Upstream main 8bc38014de has no `src/core/axi/connectorLauncher.test.ts`, which came with the fork's MCP connector, so the part of its own is fork-only. It has the three files above and the same `integrationWorkers`, so its branch check can run as short of memory on a hosted 16 GB runner.
+
+Upstream main 89478f18fb still starts whichever `pnpm` is on the search path in tests/helpers/npmRegistryStandIn.ts, the same file as v0.8.20's, so the three tests fail the same way on a computer whose pnpm is not the pinned one; the fix can be offered upstream.
+The same commit still asks for `@electron/asar` from `electron-builder` in both installed-update files, so that test fails the same way in a working copy installed before its lockfile moved the package; the fix can be offered upstream.
+
 ## For the merge
+
+Keep the dealt phone limits at 94 and 106 (job 1 of several at 106) and the 60 in phone.yml's comment; upstream's 34 and 46 return otherwise.
 
 Re-check at the merge: upstream's CI regrouping may already cover Chromium.
 
@@ -109,3 +160,11 @@ Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's
 The fork's own rows of the limits ledger live in scripts/limits-fork.ts, so take upstream's scripts/limits.ts whole and keep only the fork's import, its two spread lines and the `CLIENT_COPY_PAGE_MAX_CHARS` row in upstream's entry for src/shared/work.ts. A new limit in a file upstream's ledger does not name goes in scripts/limits-fork.ts. The file is there because both sides' rows together pass the 1,800-line size line.
 
 Keep the latency check's run by hand in docs/testing.md and its skip reason through a conflict there, unless upstream's change gives the check a Mac runner that draws on its own graphics card.
+
+Keep the `vi.mock` of `utilityQos` in tests/browser-fresh-home.test.ts and tests/phone-scene-projection.test.ts, and the fresh-home `afterEach` that waits for `boot` before `vi.unstubAllEnvs()`, through a conflict there. Keep the helper's `readHome` imported under another name, so every test's `readHome` call, the Chromium test upstream's f1ce1b8766 added included, reaches the file's own `readHome`, whose boot the `afterEach` waits for.
+
+Keep `reachParts` handing its files to `withOwnParts` through a conflict in scripts/unit-repeats.ts, with upstream's own split as the body of `sharedParts`; the list of files stays in scripts/reach-own-part.ts. Keep the `--config` of `reachArgs` too, unless upstream's own limit starts no more than two integration files on a 16 GB runner. Keep tests/reach-own-part.test.ts in the row of scripts/unit-reach-links.ts that owns scripts/unit-reach-split-links.ts, and the split tests' files in tests/unit-repeats.test.ts free of `OWN_PART_FILES`.
+
+Keep `pinnedPnpm` in `pnpmInstall` through a conflict in tests/helpers/npmRegistryStandIn.ts: without it, the three tests fail again on a Mac whose own pnpm is not the pinned version.
+
+Keep the `app-builder-lib` lookup of `@electron/asar` in tests/installed-update-fixtures.test.ts and tests/fixtures/installed-updates/readVersion.ts through a conflict there, unless upstream's version also asks a package that depends on it.

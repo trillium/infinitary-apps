@@ -61,11 +61,17 @@ export const newOpensCardsValue = (c: unknown) => ({ on: look(c).newOpensCards ?
 export const choiceLeavesAtOnceValue = (c: unknown) => ({
   on: look(c).choiceLeavesAtOnce ?? true,
 });
+export const crewFinishesDeclaredValue = (c: unknown) => ({
+  on: look(c).crewFinishesDeclared ?? true,
+});
 export const buildContentsValue = (c: unknown) => ({ on: look(c).buildContents ?? true });
 export const sendOpensConversationValue = (c: unknown) => ({
   on: look(c).sendOpensConversation ?? true,
 });
 export const hatsLineHeightValue = (c: unknown) => ({ on: look(c).hatsLineHeight ?? true });
+export const cursorlessCardCursorValue = (c: unknown) => ({
+  on: look(c).cursorlessCardCursor ?? true,
+});
 export const taskKeyNamesValue = (c: unknown) => ({ on: look(c).taskKeyNames ?? false });
 export const ambientMusicValue = (c: unknown) => ({
   on: look(c).ambientMusic ?? false,

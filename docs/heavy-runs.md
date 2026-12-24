@@ -177,8 +177,9 @@ The wake carries the reading's tied machines with each one's task keys (`machine
 The crewmate decides whether shutting down costs more than it frees; the app stops nothing, and a working or waiting task is never asked this way.
 When a finished task's run still counts as running in a computer's line while another run waits there, the first mate hears it once for that run (`line-blocked`, `LineBlocked` in `src/core/placed/leftBehindNotices.ts`), with the same list; this reads the line facts the resource feed already carries and stops nothing.
 It tells only once that computer's own list names the run, which it does only after the task's close has finished its own cleanup there; a list that cannot be read, or a computer without the list, tells nothing.
-A fresh line reading with a run still waiting after 30 minutes queues a first-mate wake (`line-wait`).
-The home remembers the wake by computer and hold ID, including across restarts.
+A fresh line reading with a run still waiting after 30 minutes tells the home once for that run, by computer and hold ID, including across restarts.
+It queues a first-mate wake (`line-wait`) only when the first mate has something to do about it, read from typed facts alone: a task it could move to a computer with room (`movable`), or a run held for disk space (`run.diskFreeBytes`).
+Any other long wait, such as one with no computer to move to or only kept tasks, shows on its task as a timeline line (`feedHeavyRunWaited`, with `lineWait` carrying the hold ID) and starts no first mate turn; a run that stalls while it holds the line wakes its own crewmate ("A quiet run").
 It names the run's declaration, wait, place and reason, and the running holds with their task state, declarations and time since admission when known.
 When the line last compared its first waiting run for room, the wake names that run's ask beside the room the line compared it against (`lineRoom`): the sampled room less what running runs reserve, or installed memory less the margin when nothing runs, never the sampled room alone, which can show many gigabytes the line does not have.
 It also names other computers that take work, have a fresh empty line, have no reported pressure that blocks admission, and whose fresh processor and memory room fit the declaration.
@@ -349,8 +350,10 @@ The line persists only the task id, request id, declaration, group id, birth sta
 Beside it, `load/restart-places.json` keeps each place a restart ended: its task id, hold id, declaration, join time, the passing window it had used and when it goes.
 The join time is that computer's own wall clock in milliseconds, so a run's wait survives a restart.
 It is additive: a hold saved without one takes the time the line first reads it after an update, saved once, and older code ignores the field.
-Only that join-time save is best-effort: when it fails, the restored holds still show and the time is saved with the line's next change, while a failure to save any change to the holds themselves still stops the line as before.
-It writes before answering admission and refuses admissions when its saved state cannot be read or written.
+Only that join-time save is best-effort: when it fails, the restored holds still show and the time is saved with the line's next change, while a failure to save any change to the holds themselves still stops the line.
+It writes before answering admission and refuses admissions, and the listing, while its saved state cannot be read or written.
+That refusal lasts only as long as the failure: it logs the first cause once, and each later check, claim or listing tries the step again, writing the holds it has or reading the file again, and drops the refusal when it works.
+A file that has gone is read as empty; one that exists but cannot be read is never treated as empty or written over.
 A failed declaration store leaves independent measured Use available and marks last-known declarations unavailable, never ended.
 It stores no command, arguments, environment or credentials.
 A hold without verified launch evidence, such as one older code saved, keeps its processor declaration until the group ends; on Windows a hold restored running takes its launch from the table as a new one does, from a program born after its saved admission ("On Windows").
@@ -536,6 +539,8 @@ The home reads standing overrides through `TaskService.passingOverridesForComput
 Closed tasks remain eligible because a declared process group can survive its task closing; `overridePasses` retains the recorded hold and version scope.
 Every computer that takes work runs the home's contract major, so the home asks each one for its load and grants it the load capability.
 The iPhone and iPad app retains its existing surface and ignores these optional facts.
+A panel reads each computer's line through `computers.resources` (`load` on each computer, `panelComputerLoad` in `src/shared/panelLoad.ts`): task id, state, runs ahead, priority, demand, reason, `ageMs` and `runningMs`, with no run id, process count, free room, disk figure, command or path.
+A computer that sends no line reads `unknown` with no runs, never an empty line (`personal-panels.md`).
 
 ## Checks
 

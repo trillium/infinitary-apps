@@ -29,6 +29,7 @@ import { isOfferedAntigravityModel } from "../antigravity/antigravityModelChoice
 import { openingReasoning } from "../session/session";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { ModelRules } from "./modelRules";
+import { RemoteSimpleOnly } from "./remoteSimpleOnly";
 import type { PiModelRef, SlottedRef } from "./routingEngine";
 
 /**
@@ -119,6 +120,7 @@ export type ModelSlotsOptions = {
   ) => { speed: CrewSpeed; at: number } | undefined;
   reasoningCapabilities?: (ref: PiModelRef) => ReasoningCapabilities | undefined;
   accounts: () => AccountModels[];
+
   quotaModels: () => ModelsCatalogView | undefined;
   /**
    * What the user named outside the slots - routing pins and the Firstmate
@@ -158,6 +160,12 @@ export class ModelSlots {
   }
 
   /**
+   * Model ids a form kept to Simple work only on a computer that runs work, taken once when
+   * that connection's account first lists them, before they are placed.
+   */
+  readonly remoteSimpleOnly = new RemoteSimpleOnly();
+
+  /**
    * Seeds never-seen offerings from the starter map and records newcomers
    * on the ones that have been seen. Returns the newcomers so the caller
    * can announce them exactly once; a first-time seed for a provider
@@ -182,8 +190,13 @@ export class ModelSlots {
     for (const account of this.options.accounts()) {
       const announce = this.options.canAnnounce?.(account.accountId) ?? true;
       const listed = announce ? this.listedKeysOf([account]) : new Set<string>();
+      const claimed = new Set(this.remoteSimpleOnly.claim(account.accountId));
       for (const model of account.models) {
         const key = offeringKey(model);
+        if (claimed.has(model.id) && !seen.has(key)) {
+          simpleOnlyKeys.add(key);
+          state.simpleOnly = [...simpleOnlyKeys].sort();
+        }
         if (seen.has(key)) continue;
         seen.add(key);
         state.seen.push(key);

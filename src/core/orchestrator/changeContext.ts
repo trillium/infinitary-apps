@@ -102,6 +102,14 @@ export type ChangeDeliveryOptions = {
    * comment is read and a contribution's activity wakes as before.
    */
   commentsWatched?: () => boolean;
+  /**
+   * The bot comment screen (docs/forge.md, "Comments on a pull request"):
+   * the ids of the bot comments the decision model answered need nothing,
+   * which the comment wake leaves out. Absent, every comment wakes.
+   */
+  screenBotComments?: (
+    comments: import("../decisions/botCommentScreen").BotComment[],
+  ) => Promise<ReadonlySet<number>>;
   /** Test seam for disposable forge fixtures without real remote heads. */
   validateRange?: (dir: string, branch: string, forge: Forge, head?: string) => Promise<void>;
   /** Test seam for a repair declaration's git facts (`lineageFacts`). */

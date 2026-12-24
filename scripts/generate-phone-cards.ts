@@ -42,6 +42,8 @@ await bundle("readAloudScript.ts", "PhoneCardRead", "CardRead.generated.js");
 await bundle("panelHost.ts", "PhonePanelHost", "PanelHost.generated.js");
 await bundle("cardHost.ts", "PhoneCardHost", "CardHost.generated.js", ANDROID_WEBVIEW_TARGET, androidDirectory);
 await bundle("panelHost.ts", "PhonePanelHost", "PanelHost.generated.js", ANDROID_WEBVIEW_TARGET, androidDirectory);
+// Reading a card aloud on Android: the script the card body starts in its frame, which answers the trusted page by message.
+await bundle("../../../src/shared/readAloudFrame.ts", "PhoneCardRead", "CardRead.generated.js", ANDROID_WEBVIEW_TARGET, androidDirectory);
 const runner = await openModuleRunner();
 try {
   const { frameFontFileNames } = await runner.import<{ frameFontFileNames(): string[] }>(join(REPO_ROOT, "src/renderer/src/plugins/frames/frameStylesheet.ts"));

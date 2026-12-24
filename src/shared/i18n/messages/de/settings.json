@@ -1202,6 +1202,7 @@
     "other": "{count} Aufgaben endgültig gelöscht."
   },
   "settingsGeneralWebView": "Webansicht",
+  "settingsGeneralWebViewBeside": "Dein erster Offizier läuft im Hintergrund auf diesem Computer, daher zeigt dieses Fenster die Webansicht dieses Laufs und deren Links.",
   "settingsGeneralWebViewCode": "Code für den Link der Webansicht, zum Öffnen mit der Kamera eines Telefons",
   "settingsGeneralWebViewCopied": "Kopiert",
   "settingsGeneralWebViewCopy": "Link kopieren",
@@ -1213,6 +1214,10 @@
   "settingsGeneralWebViewListeningWatch": "Hört auf {addresses}. Eine Seite sieht nur zu.",
   "settingsGeneralWebViewNoTailnet": "Dieser Computer hat keine Tailscale-Adresse, daher kann nur er sie öffnen.",
   "settingsGeneralWebViewProblem": "Die Webansicht wurde nicht gestartet: {reason}",
+  "settingsGeneralWebViewReach": "Reichweite der Seite",
+  "settingsGeneralWebViewReachDescription": "Zusehen lässt eine Seite nur lesen. Wie du handeln lässt eine Seite alles tun, was du kannst. Eine Änderung bei laufender Webansicht startet sie neu, mit neuen Links.",
+  "settingsGeneralWebViewReachFull": "Wie du handeln",
+  "settingsGeneralWebViewReachWatch": "Zusehen",
   "settingsGeneralYourPanels": "Deine Panels",
   "settingsGeneralYourPanelsOn": "Die Panels, die dein erster Offizier für dich gebaut hat, und die, die du hinzugefügt hast. Aus blendet sie alle aus, bis du sie wieder einschaltest.",
   "settingsGeneralYourPanelsSafeMode": "Ausgeschaltet, weil die App zweimal direkt nach dem Start geschlossen wurde. Schalte sie wieder ein, wenn du so weit bist.",

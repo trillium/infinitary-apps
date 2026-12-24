@@ -26,17 +26,27 @@ export async function actOnCardLine(
     to: number;
     text?: string;
     block?: "start" | "center" | "end";
+    /** A take of one block of code that runs on to this later line of the same read, as far as `to` of it. */
+    end?: { line: HatLine; to: number };
   },
 ): Promise<CardActResult> {
   const where = line.inFrame;
   const controller = where ? controllerOf(where.frame) : null;
   if (!where || !controller) return "moved";
   if (ask.act !== "scroll") focusFrame(where.frame);
+  const { end, ...rest } = ask;
   const result = await controller.hatsAct({
     seq: where.seq,
     line: where.index,
     word: ask.from === ask.to ? beside(line.text, ask.from) : line.text.slice(ask.from, ask.to),
-    ...ask,
+    ...rest,
+    ...(end?.line.inFrame
+      ? {
+          lineEnd: end.line.inFrame.index,
+          endTo: end.to,
+          endWord: end.line.text.slice(0, end.to),
+        }
+      : {}),
   });
   return result ?? "moved";
 }

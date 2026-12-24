@@ -10,6 +10,7 @@ import {
 } from "../claudeTokenFolder";
 import { appCostLimitViewSchema, costLimitSchema } from "../costLimit";
 import { cheatsheetSettingsSchema } from "../cursorlessCheatsheet";
+import { cursorlessEngineSchema } from "../cursorlessEngine";
 import { dictationSettingsSchema } from "../dictation";
 import { hatsSettingsSchema } from "../hats";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";
@@ -401,6 +402,21 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([cheatsheetSettingsSchema]),
     response: cheatsheetSettingsSchema,
+  },
+  // Word separators (docs/hats.md, "The setting"): a row of its own too.
+  "inf:settings:cursorless-engine:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: cursorlessEngineSchema,
+  },
+  "inf:settings:cursorless-engine:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([cursorlessEngineSchema]),
+    response: cursorlessEngineSchema,
   },
   "inf:settings:runbooks:get": {
     effect: "read",

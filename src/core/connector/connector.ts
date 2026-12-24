@@ -520,6 +520,7 @@ export class Connector {
                 .filter(
                   (tool) =>
                     served(tool, allowed) &&
+                    this.tools.offered(tool) &&
                     (kept?.project === undefined ||
                       (CLIENT_TOOLS as readonly string[]).includes(tool.name)),
                 )

@@ -8,6 +8,8 @@ import { contractChange, listsChange } from "./contractChanges";
 const SECRETS_ASK = contractChange("secrets-ask");
 /** Bringing secrets from another tool (`secrets-bring.md`). */
 const SECRETS_BRING = contractChange("secrets-bring");
+/** A dropped file for an ask, with a scope and a file mark on its secrets (`secrets-ask-file.md`). */
+const SECRETS_ASK_FILE = contractChange("secrets-ask-file");
 
 /** A card's Use a saved reset (`use-saved-reset.md`). */
 const USE_SAVED_RESET = contractChange("use-saved-reset");
@@ -69,6 +71,15 @@ export function readsKeepGoing(
  */
 export function readsSecretKeep(changes?: readonly string[]): boolean {
   return listsChange(changes, SECRETS_ASK);
+}
+
+/**
+ * Whether a view reads an ask's drop strip, scope and file marks
+ * (`secrets-ask-file.md`). One without it gets the same Keep offer without
+ * them, because it reads the offer strictly and would draw no Keep at all.
+ */
+export function readsSecretFile(changes?: readonly string[]): boolean {
+  return listsChange(changes, SECRETS_ASK_FILE);
 }
 
 /**
@@ -212,6 +223,8 @@ export interface ActionReads {
   keepGoing: boolean;
   /** Keep in Secrets on an ask to keep a secret (`readsSecretKeep`); absent reads as true. */
   secretKeep?: boolean;
+  /** The drop strip and marks on an ask's Keep offer (`readsSecretFile`); absent reads as true. */
+  secretFile?: boolean;
   /** Turn on on the event screen's offer (`readsEventScreenOffer`); absent reads as true. */
   eventScreen?: boolean;
   /** Bring into Secrets on a bring card (`readsSecretBring`); absent reads as true. */
@@ -252,6 +265,7 @@ export function actionReadsFor(hello: {
     taskAllow: readsTaskAllow(hello.protocolVersion, hello.changes),
     keepGoing: readsKeepGoing(hello.protocolVersion, hello.changes, hello.system),
     secretKeep: readsSecretKeep(hello.changes),
+    secretFile: readsSecretFile(hello.changes),
     eventScreen: readsEventScreenOffer(hello.changes, hello.system),
     secretBring: readsSecretBring(hello.changes),
     savedReset: readsSavedReset(hello.changes),
@@ -341,6 +355,32 @@ function unread(action: unknown, reads: ActionReads): boolean {
   return !reads.keepGoing && effect.kind === "host" && effect.op === "keep-going-on-credits";
 }
 
+/** An ask's Keep offer without what only a view listing `secrets-ask-file` reads. */
+function plainKeepOffer(action: unknown, reads: ActionReads): unknown {
+  if (reads.secretFile !== false || !action || typeof action !== "object") return action;
+  const effect = effectOf(action);
+  if (effect.kind !== "host" || effect.op !== "secrets-keep") return action;
+  const arg = (effect as { arg?: unknown }).arg;
+  if (typeof arg !== "string") return action;
+  try {
+    const offer = JSON.parse(arg) as { fields?: Record<string, unknown>[] } & Record<
+      string,
+      unknown
+    >;
+    const { drop: _d, template: _t, ...rest } = offer;
+    const plain = {
+      ...rest,
+      fields: (offer.fields ?? []).map(({ scope: _s, file: _f, filled: _l, ...field }) => field),
+    };
+    return {
+      ...(action as Record<string, unknown>),
+      effect: { ...(effect as Record<string, unknown>), arg: JSON.stringify(plain) },
+    };
+  } catch {
+    return action;
+  }
+}
+
 function stripDeclineOfferEffect(action: unknown, reads: ActionReads): unknown {
   if (reads.offerAnswers !== false || !action || typeof action !== "object") return action;
   const effect = effectOf(action);
@@ -371,6 +411,7 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
     reads.taskAllow &&
     reads.keepGoing &&
     reads.secretKeep !== false &&
+    reads.secretFile !== false &&
     reads.eventScreen !== false &&
     reads.secretBring !== false &&
     reads.savedReset !== false &&
@@ -405,7 +446,10 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
           .filter((action) => !unread(action, reads))
           .map((action) =>
             withoutUnreadActions(
-              updateComputerAsOpen(stripDeclineOfferEffect(action, reads), reads),
+              plainKeepOffer(
+                updateComputerAsOpen(stripDeclineOfferEffect(action, reads), reads),
+                reads,
+              ),
               reads,
             ),
           )
@@ -421,6 +465,7 @@ export function frameWithoutUnreadActions(text: string, reads: ActionReads): str
     (!reads.taskAllow && text.includes(TASK_ALLOW_MARK)) ||
     (!reads.keepGoing && text.includes(KEEP_GOING_MARK)) ||
     (reads.secretKeep === false && text.includes(SECRET_KEEP_MARK)) ||
+    (reads.secretFile === false && text.includes(SECRET_KEEP_MARK)) ||
     (reads.eventScreen === false && text.includes(EVENT_SCREEN_MARK)) ||
     (reads.secretBring === false && text.includes(SECRET_BRING_MARK)) ||
     (reads.savedReset === false && text.includes(SAVED_RESET_MARK)) ||

@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "local-server-presets",
+      "kind": "feature",
+      "area": "subscriptions",
+      "title": "Start a custom API from Ollama, llama.cpp or MLX",
+      "body": "Adding a custom API now has Ollama, llama.cpp server and MLX server buttons above the address. A button fills in the name, the server's usual address, the Chat Completions format and no key, then lists the server's models. Each model you add starts Free and Simple work only, and a llama.cpp server's context window fills in on its own.",
+      "docsSite": [
+        "subscriptions-and-quota"
+      ],
+      "provenance": {
+        "origin": "change"
+      },
+      "picture": {
+        "dark": "local-server-presets-dark.webp",
+        "light": "local-server-presets-light.webp",
+        "alt": "The Add a custom API form with Ollama, llama.cpp server and MLX server buttons above the name, and the llama.cpp server button pressed: its name, its address on port 9931 and a note about port 8080 are filled in."
+      }
+    }
+  ],
+  "exclusions": []
+}

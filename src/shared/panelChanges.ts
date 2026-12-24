@@ -117,6 +117,8 @@ export const PANEL_CHANGES = {
     "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless",
   ],
   "hats-line-height": true,
+  "cursorless-card-cursor": true,
+  "cursorless-engine": true,
   "firstmate-model": true,
   "firstmate-account": true,
   "crew-slots": true,
@@ -180,6 +182,7 @@ export const PANEL_CHANGES = {
   "new-opens-cards": true,
   "choice-leaves-at-once": true,
   "build-contents": true,
+  "crew-finishes-declared": true,
   "send-opens-conversation": true,
   "task-key-names": true,
   "ambient-music": true,
@@ -331,6 +334,10 @@ export const PANEL_CHANGES = {
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
   ],
   "connector-zoom": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "connector-batch": [
     "consent",
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
   ],

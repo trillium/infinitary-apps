@@ -107,8 +107,8 @@ export type TypedFailure = {
   bypassWithheld?: true;
   /**
    * The turn failed on the model's context limit (`turn_failed`'s
-   * `contextOverflow`): its crewmate goes on in a new conversation, whatever
-   * words the provider used.
+   * `contextOverflow`): the line says so whatever words the provider used,
+   * and a crewmate's says it goes on in a new conversation.
    */
   contextOverflow?: true;
 };
@@ -214,8 +214,13 @@ const REVIEW_COPY_RULES: readonly Rule[] = [
   },
 ];
 
-/** The model's context limit, as the first mate's own failure reads it. */
-const CONVERSATION_FULL_LINE = "the conversation grew too long for the model - try again";
+/**
+ * The model's context limit, as the first mate's own failure reads it: the
+ * app tries its words again on its own, in a new conversation after the
+ * first overflow (`FirstmateAgent.closeTurn`), so nobody is asked to.
+ */
+const CONVERSATION_FULL_LINE =
+  "the conversation grew too long for the model - the app tries again on its own";
 
 /**
  * The same limit for a crewmate's turn, which never goes again into that
@@ -358,6 +363,7 @@ export function plainProblemSaid(
   if (typed?.cutOff?.class === "no_headroom" && typed.cutOff.model)
     return saidPart(typed.cutOff.freeLimit ? "feedModelFreeLimitSpent" : "feedModelCreditsRanOut");
   if (typed?.cutOff) return CUT_OFF_LINES[typed.cutOff.class];
+  if (typed?.contextOverflow) return CONVERSATION_FULL_LINE;
   const raw = error?.trim() ?? "";
   if (!raw) return PLAIN_PROBLEM_FALLBACK;
   const rules = typed ? WORD_RULES : RULES;

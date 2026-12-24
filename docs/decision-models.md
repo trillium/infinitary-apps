@@ -200,7 +200,7 @@ Settings words each row from the catalog in the window's language (`DecisionsGro
 Each entry has a kind:
 
 - `always-on`: Infinitary needs it to work; its switch shows on and locked (task classification).
-- `default-on`: on until the person turns it off (reply checks, which Settings names Propose standing direction, the computer question, the awake question, the reviewer question, the saved-reset question, the merge question and the action review).
+- `default-on`: on until the person turns it off (reply checks, which Settings names Propose standing direction, the computer question, the awake question, the reviewer question, the saved-reset question, the merge question, the action review and, in this fork, the bot comment screen).
 - `needs-ok`: off until the person agrees to its own disclosure in the consent dialog, once (the event screen, the reader check and requests inside a job, below).
 
 The person's switches are their own settings row, `decision-uses`, holding only the uses they switched.
@@ -219,6 +219,8 @@ The listed uses are:
   It is on by default for the same reason as the computer question.
 - `event-screen`, Screen automation events: a new event of an automation that says what it waits for is asked `match`, `unrelated` or `unclear`, and only `unrelated` keeps it from the first mate (`docs/automation.md`, "The event screen").
   Its disclosure names what leaves: each event's summary, such as an email's sender and subject, which anyone who can email the person writes.
+- `bot-comments`, Screen bot comments: before a pull request comment wake, each new comment a bot wrote is asked `work`, `nothing` or `unclear` from the bot's name, the comment's kind, its file and line and its words with HTML comments and images taken out, kept to 10,000 characters with both ends (`src/core/decisions/botCommentScreen.ts`), and only `nothing` keeps it out of the wake (`docs/forge.md`, "Comments on a pull request").
+  The fork ships it on, as it does every feature it adds, and a failed or doubtful answer changes nothing, because only `nothing` leaves a comment out.
 - `card-reader`, Reader check on cards: two readings of a crewmate's card once it is up, told to its author as facts (`docs/card-authoring.md`, "The reader check").
   It needs the person's OK because it asks four questions on every crewmate card, which on the person's own models costs a few seconds and some allowance each time.
 - `saved-reset`, Use a saved reset or wait: when work waits on a Codex account whose Use saved resets on their own is on, and no account at that level has room, the question reads the account's plan, each allowance's percent left and hours until it refills, its saved resets and which work waits, and answers `use` or `wait`; an abstention waits (`docs/quota.md`, "Saved resets on their own").

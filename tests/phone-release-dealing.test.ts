@@ -101,7 +101,7 @@ describe("the phone release's dealt call", () => {
         workflowValue(native.strategy.matrix.include, { inputs: { device: "" }, needs }),
       ).toEqual(jobs);
       expect(workflowValue(native.strategy["fail-fast"], { needs })).toBe(false);
-      // Each is a dealt job, stopped at the dealt limits: 46 minutes for the first, which builds and shares the app.
+      // Each is a dealt job, stopped at the dealt limits: 106 minutes for the first, which builds and shares the app.
       expect(
         jobs.map((matrix) =>
           workflowValue(native["timeout-minutes"], {
@@ -109,7 +109,7 @@ describe("the phone release's dealt call", () => {
             strategy: { "job-total": jobs.length },
           }),
         ),
-      ).toEqual(jobs.map((_, index) => (index === 0 ? 46 : 34)));
+      ).toEqual(jobs.map((_, index) => (index === 0 ? 106 : 94)));
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

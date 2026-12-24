@@ -72,5 +72,5 @@ export function startHomeAccounts({
     },
     claude: { access: () => claudeBackend.access(), keychain: host.keychain, mayAsk: true },
   });
-  return { own, claudeBackend, tokenDir };
+  return { own, claudeBackend, tokenDir, piBackend };
 }

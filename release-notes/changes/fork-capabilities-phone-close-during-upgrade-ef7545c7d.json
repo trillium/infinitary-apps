@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-phone-close-during-upgrade-ef7545c7d",
+      "reason": "Names a landed commit in the fork's .capabilities/phone-close-during-upgrade.md; it changes no code a person runs."
+    }
+  ]
+}

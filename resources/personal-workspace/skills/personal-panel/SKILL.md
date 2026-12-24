@@ -173,6 +173,9 @@ Only an undeclared read throws at the call.
 Its `computers` array names the home with `computerId: null` and each paired work computer by id and label.
 A fresh `reading` carries `ageMs`, `memoryUsedBytes` when the reading has a figure, and an `observation` with CPU idle fraction, logical CPU count, installed memory and Mac pressure.
 Show `memoryUsedBytes` divided by installed memory as RAM used, and installed memory minus the figure as free.
+Each computer also has `load`, its line of declared heavy runs: `status` and `runs`, each run with `taskId`, `state` (waiting or running), `ahead` (runs waiting before it), `priority` (absent is normal; 0 urgent, 1 high, 3 low), `demand`, `reason` (line, capacity, pressure, unavailable or disk), `ageMs` (time waited) and `runningMs`.
+`status: "unknown"` with no `runs` means the computer sent no line, and a window older than this field gives no `load`: show unknown, never an empty line.
+`unknown` with `runs` is the last line seen, old: mark it so.
 A missing figure is unknown: show RAM as unavailable, never as zero and never by adding the raw counts.
 `memoryPressure` is an optional Mac fact (`normal`, `warning` or `critical`); absent is not zero and not a capacity number.
 These are computer readings, not task limits or guaranteed capacity.

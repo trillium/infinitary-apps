@@ -4,6 +4,7 @@ import { basename, isAbsolute, join } from "node:path";
 import { ACCOUNT_LABEL_MAX } from "@shared/accounts";
 import * as m from "@shared/i18n/messages.generated";
 import { contractChange } from "../connection/contractChanges";
+import { hostPlatform } from "../platform";
 import { checkClaudeClient, compareVersions } from "./claudeCli";
 import { OWN_FOLDER_PREFIX } from "./claudeTranscript";
 
@@ -35,16 +36,34 @@ export class SetupTokenMissing extends Error {
  */
 export const DESCRIPTOR_CLIENT_FLOOR = "2.1.337";
 
-/** A file token is refused when this client cannot be shown to read descriptor 3. */
+/** The sentence a refused token shows: Windows is refused whatever its client's version, so updating cannot help there. */
+export function setupTokenRefusalText(platform: NodeJS.Platform = hostPlatform()): string {
+  return platform === "win32" ? m.accountsSetupTokenWindows() : m.accountsSetupTokenClient();
+}
+
+/** A setup token, from a file, program or pool, is refused when this client cannot be shown to read descriptor 3. */
 export class SetupTokenClientTooOld extends Error {
-  constructor() {
-    super(m.accountsSetupTokenClient());
+  constructor(platform: NodeJS.Platform = hostPlatform()) {
+    super(setupTokenRefusalText(platform));
     this.name = "SetupTokenClientTooOld";
   }
 }
 
-export function clientReadsTokenDescriptor(version: string | undefined): boolean {
-  return version !== undefined && compareVersions(version, DESCRIPTOR_CLIENT_FLOOR) >= 0;
+/**
+ * Windows is refused too: the real client there, started as the session
+ * starts it, never received the token from descriptor 3 (a hosted Windows
+ * runner's request log stayed empty on 2.1.x while Linux's showed it), so a
+ * token there would start a client signed out.
+ */
+export function clientReadsTokenDescriptor(
+  version: string | undefined,
+  platform: NodeJS.Platform = hostPlatform(),
+): boolean {
+  return (
+    platform !== "win32" &&
+    version !== undefined &&
+    compareVersions(version, DESCRIPTOR_CLIENT_FLOOR) >= 0
+  );
 }
 
 /** The installed client's version, or none when it is missing or did not say. */
@@ -115,25 +134,17 @@ export function readAccountSetupToken(tokenDir: string, file: string): string {
   return text;
 }
 
-export type HandedToken = { token: string; handoff: "env" | "descriptor" };
-
-/**
- * What a session was given. A string is the run's program or pool, which
- * stays on the environment. A descriptor hand is this account's token file.
- */
-export type SetupTokenHand = string | { token: string; handoff: "descriptor" };
+/** What a session was given; every token, whatever its source, goes on descriptor 3. */
+export type HandedToken = { token: string };
 
 /** Reads the session's token. A missing file refuses; any other failure is no token. */
 export async function readHandedToken(
-  read: ((accountId: string) => Promise<SetupTokenHand | undefined>) | undefined,
+  read: ((accountId: string) => Promise<HandedToken | undefined>) | undefined,
   accountId: string,
 ): Promise<HandedToken | undefined> {
   if (!read) return undefined;
   try {
-    const value = await read(accountId);
-    if (!value) return undefined;
-    if (typeof value === "string") return { token: value, handoff: "env" };
-    return value;
+    return await read(accountId);
   } catch (error) {
     if (error instanceof SetupTokenMissing || error instanceof SetupTokenClientTooOld) throw error;
     return undefined;
@@ -153,12 +164,20 @@ export async function accountSessionToken(input: {
   fileToken: (accountId: string) => Promise<string | undefined>;
   /** Absent, the installed client is read. A test names the version it stands in for. */
   clientVersion?: () => Promise<string | undefined>;
-}): Promise<SetupTokenHand | undefined> {
-  if (input.route === "program" || input.route === "pool") return input.readRunToken();
+  /** Absent, this computer's. A test names the one it stands in for. */
+  platform?: NodeJS.Platform;
+}): Promise<HandedToken | undefined> {
+  const hand = async (token: string): Promise<HandedToken> => {
+    const version = await (input.clientVersion ?? installedClientVersion)();
+    if (!clientReadsTokenDescriptor(version, input.platform))
+      throw new SetupTokenClientTooOld(input.platform);
+    return { token };
+  };
+  if (input.route === "program" || input.route === "pool") {
+    const run = await input.readRunToken();
+    return run ? hand(run) : undefined;
+  }
   if (await input.commandSet()) return undefined;
   const file = await input.fileToken(input.accountId);
-  if (!file) return undefined;
-  const version = await (input.clientVersion ?? installedClientVersion)();
-  if (!clientReadsTokenDescriptor(version)) throw new SetupTokenClientTooOld();
-  return { token: file, handoff: "descriptor" };
+  return file ? hand(file) : undefined;
 }

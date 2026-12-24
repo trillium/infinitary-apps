@@ -22,7 +22,7 @@ import {
   voiceClipSchema,
   voiceStatusSchema,
 } from "../voice";
-import { webViewStateSchema } from "../webViewSetting";
+import { webViewReachSchema, webViewStateSchema } from "../webViewSetting";
 import { windowRunAnswerSchema, windowRunAskedSchema } from "../windowRun";
 import { type ChannelDeclaration, okSchema } from "./common";
 import { runbookFolderRequestSchema } from "./ownWindow";
@@ -102,6 +102,30 @@ export const shellChannels = {
     effect: "change",
     surface: "host",
     request: z.tuple([]),
+    response: okSchema,
+  },
+  // An ask card's drop folder (docs/secrets.md, "Answering with a file"), shown
+  // only by a window on the first mate's own computer, where the folder is. The
+  // request is the card's one-time Save pass; the core answers the folder.
+  "inf:app:open-secret-drop": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.string().min(1).max(64)]),
+    response: okSchema,
+  },
+  // An ask card's template, saved into Downloads by the host on Save template.
+  "inf:app:save-secret-template": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.string().min(1).max(64)]),
+    response: z.object({ savedAs: z.string() }),
+  },
+  // The captain's own copy of a file a window sent as bytes to the first mate's
+  // computer, removed on the window's computer once the home answers taken.
+  "inf:app:remove-dropped-file": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.string().min(1).max(4096)]),
     response: okSchema,
   },
   // The notice over the window opened beside Infinitary started by a command
@@ -218,6 +242,45 @@ export const shellChannels = {
   "inf:webview:keyless:set": {
     effect: "change",
     surface: "host",
+    request: z.tuple([z.boolean()]),
+    response: webViewStateSchema,
+  },
+  // The reach a page of the web view gets, saved and, while it listens, applied by starting it again.
+  "inf:webview:reach": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([webViewReachSchema]),
+    response: webViewStateSchema,
+  },
+  // The web view of the first mate a command runs, for the window's own program beside it
+  // (docs/web-view.md, "A window beside a command"): the command serves it, the window shows
+  // and sets it here. The state holds the run's links and token, so only that program asks
+  // these, never the window's page nor the command (`PROGRAM_ONLY_CHANNELS`).
+  "inf:run-web-view:state": {
+    effect: "read",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([]),
+    response: webViewStateSchema,
+  },
+  "inf:run-web-view:set": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([z.boolean()]),
+    response: webViewStateSchema,
+  },
+  "inf:run-web-view:reach": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([webViewReachSchema]),
+    response: webViewStateSchema,
+  },
+  "inf:run-web-view:keyless": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
     request: z.tuple([z.boolean()]),
     response: webViewStateSchema,
   },

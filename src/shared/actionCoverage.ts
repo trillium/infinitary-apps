@@ -67,6 +67,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "credential",
     "The captain's typed values on an ask card the app drew, sent with its one-time pass; never a first mate operation or an agent-authored form",
   ],
+  "inf:secrets:keep-file": [
+    "credential",
+    "A file the captain dropped or chose for an ask card the app drew, sent with its one-time pass; the home reads and removes it, and no agent receives the value",
+  ],
   "inf:secrets:bring": [
     "credential",
     "The captain's ticks on a bring card the app drew, sent with its one-time pass; it carries no value and is never a first mate operation",
@@ -189,6 +193,18 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:devices:link-at": [
     "credential",
     `One step of joining another ${COMPUTER.one} by its address on the captain's click, asked only by the window's own program of the command it started; the link it answers never reaches a page or a command`,
+  ],
+  "inf:run-web-view:set": [
+    "window",
+    "The web view switch of the command's first mate, which hands out links holding the run's token; set by the window's own program where the person sees the links, never by a page or a command",
+  ],
+  "inf:run-web-view:reach": [
+    "window",
+    "The web view reach of the command's first mate, which decides whether a page may act as the person; set by the window's own program, never by a page or a command",
+  ],
+  "inf:run-web-view:keyless": [
+    "window",
+    "The command's first mate's switch for opening its web view with no link from the person's own tailnet devices; set by the window's own program where the person sees it, never by a page or a command",
   ],
   "inf:devices:update": [
     "credential",
@@ -720,6 +736,18 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "window",
     "Shows the Kept working files folder on the first mate's computer whose window asked",
   ],
+  "inf:app:save-secret-template": [
+    "window",
+    "Saves an ask card's template into the Downloads of the computer whose window asked",
+  ],
+  "inf:app:remove-dropped-file": [
+    "window",
+    "Removes the file a window sent to the first mate's computer, on the computer whose window asked",
+  ],
+  "inf:app:open-secret-drop": [
+    "window",
+    "Shows an ask card's drop folder on the first mate's computer whose window asked",
+  ],
   "inf:app:open-runbook-folder": [
     "window",
     "Shows a runbook's folder on the computer whose window asked",
@@ -783,6 +811,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "inf:overlay:settings:set": [
     "window",
     "This computer's system-wide key for the card overlay, held by this computer's keyboard and set where the person presses it",
+  ],
+  "inf:webview:reach": [
+    "window",
+    "This computer's web view reach, which decides whether a page may act as the person; set where the person sees the web view's links, never by a page or a command",
   ],
   "inf:webview:set": [
     "window",

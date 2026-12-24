@@ -3,6 +3,9 @@ import type { PanelCommand, ShellCommandId } from "@shared/keyboard";
 import { keymapSnapshot, presetKeymap } from "@shared/keymap";
 import { expect } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { editorsOver } from "../../src/renderer/src/hats/hatAllocator";
+import { readFrameLines } from "../../src/renderer/src/hats/hatFrames";
+import { type HatLine, scanHatLines } from "../../src/renderer/src/hats/hatTargets";
 import { ANNOTATION_TITLE } from "../fixtures/cardAnnotations";
 import { type Answers, type FakeBridge, fakeBridge } from "./bridge";
 import { seededHome } from "./freshHome";
@@ -28,14 +31,56 @@ export const cursorChar = (title = ANNOTATION_TITLE) =>
   inCardBody(title, () => document.querySelector("[data-inf-cursor]")?.textContent ?? "");
 export const strip = () => document.querySelector("[data-visual-keys]");
 
-/** The seeded home's card titled `title` under the Vim keys; `input` is the seed's (`seededHome`). */
+/**
+ * The window's editor over the body's real read, as the Talon door reads it
+ * for each command, and where `words` sit in it: `line` and `from`..`to` on
+ * the first page line of `frame` holding them, `next` the first later
+ * non-blank line of that frame (-1 when none).
+ */
+export async function placeWords(words: string, frame: HTMLIFrameElement) {
+  // The body's first read can come back before its words are laid out, so the read is taken until it holds them.
+  const holds = (one: HatLine) => one.inFrame?.frame === frame && one.text.includes(words);
+  let read: HatLine[] = [];
+  await expect
+    .poll(async () => {
+      read = await readFrameLines(null);
+      return read.some(holds);
+    })
+    .toBe(true);
+  const scan = scanHatLines();
+  try {
+    const all = [...scan.lines, ...read];
+    const editors = editorsOver(all, { x: 0, y: 0 });
+    const pageLines = all.filter((one) => !one.field);
+    const line = pageLines.findIndex(holds);
+    const from = (pageLines[line]?.text ?? "").indexOf(words);
+    const next = pageLines.findIndex(
+      (one, index) => index > line && one.inFrame?.frame === frame && one.text.trim() !== "",
+    );
+    if (!editors.page) throw new Error("no page editor");
+    return {
+      page: editors.page,
+      code: editors.code ?? [],
+      line,
+      from,
+      to: from + words.length,
+      next,
+      pageLines,
+    };
+  } finally {
+    scan.release();
+  }
+}
+
+/** The seeded home's card titled `title` under the Vim keys (or the Emacs keys); `input` is the seed's (`seededHome`). */
 export async function vimWindow(
   title = ANNOTATION_TITLE,
   input?: unknown,
+  preset: "vim" | "emacs" = "vim",
 ): Promise<{ bridge: FakeBridge; frame: HTMLIFrameElement; home: Answers }> {
   const home = await seededHome(input);
   const bridge = fakeBridge(home);
-  const vim = { saved: presetKeymap("vim"), unreadable: false };
+  const vim = { saved: presetKeymap(preset), unreadable: false };
   bridge.answer("inf:keyboard:keymap", keymapSnapshot(vim, 1));
   // The window tells main its panels' commands and installs the keys main answers.
   bridge.answer("inf:keyboard:panels", (panels) =>

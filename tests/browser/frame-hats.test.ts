@@ -47,6 +47,7 @@ type Line = {
   top: number;
   left: number;
   field: 0 | 1 | 2;
+  code?: [number, string] | null;
 };
 type Heard = { type: string; [key: string]: unknown };
 
@@ -112,6 +113,9 @@ async function act(
     word: string;
     text?: string;
     block?: string;
+    lineEnd?: number;
+    endTo?: number;
+    endWord?: string;
   },
 ): Promise<unknown> {
   host.heard.length = 0;
@@ -145,6 +149,88 @@ test("preformatted text is cut at its newlines and a text box's lines carry its 
   expect(note?.field).toBe(1);
   const values = host.heard.find((m) => m.type === "hats-lines")?.values as [number, string][];
   expect(values.some(([, value]) => value === "remove this word")).toBe(true);
+});
+
+/** Intent (FORK-25, approved part code-scopes): a card's fenced code names its block and language, so the window's language scopes read it as a file. */
+test("lines of a fenced block carry one block and its language, and other words carry none", async () => {
+  const host = await mounted(
+    `<p>Prose</p><pre><code class="language-ts">const a = 1;\nconst b = 2;</code></pre><pre><code class="language-cobol">MOVE A TO B</code></pre><pre><code>plain words</code></pre>`,
+    "",
+  );
+  const lines = await read(host, 1);
+  const named = (text: string) => lines.find((line) => line.text === text);
+  expect(named("const a = 1;")?.code?.[1]).toBe("typescript");
+  expect(named("const b = 2;")?.code).toEqual(named("const a = 1;")?.code);
+  expect(named("Prose")?.code ?? null).toBeNull();
+  expect(named("MOVE A TO B")?.code ?? null).toBeNull();
+  expect(named("plain words")?.code ?? null).toBeNull();
+  for (const message of host.heard.filter((m) => m.type === "hats-lines"))
+    expect(frameMessageSchema.safeParse({ fm: FRAME_BRIDGE_VERSION, ...message }).success).toBe(
+      true,
+    );
+});
+
+/** Intent (FORK-25, approved part code-scopes): "take funk" on a card's code selects every line of the function, which the page selects as one. */
+test("a take runs over the lines of one block of code, and refuses to run into another block or prose", async () => {
+  const host = await mounted(
+    `<p>Prose</p><pre><code class="language-ts">function a() {\n  return 1;\n}</code></pre><pre><code class="language-ts">const b = 2;</code></pre><p>After</p>`,
+    "",
+  );
+  const lines = await read(host, 1);
+  const at = (text: string) => lines.findIndex((line) => line.text === text);
+  const first = at("function a() {");
+  const last = at("}");
+  const seen = { act: "take", line: first, from: 0, to: 14, word: "function a() {" };
+  expect(await act(host, 1, { ...seen, lineEnd: last, endTo: 1, endWord: "}" })).toBe("done");
+  expect((await inFrame(() => String(window.getSelection()), null)).replaceAll("\n\n", "\n")).toBe(
+    "function a() {\n  return 1;\n}",
+  );
+  const other = at("const b = 2;");
+  expect(await act(host, 1, { ...seen, lineEnd: other, endTo: 12, endWord: "const b = 2;" })).toBe(
+    "moved",
+  );
+  expect(await act(host, 1, { ...seen, lineEnd: at("After"), endTo: 5, endWord: "After" })).toBe(
+    "moved",
+  );
+  expect(await act(host, 1, { ...seen, lineEnd: last, endTo: 1, endWord: "x" })).toBe("moved");
+});
+
+/** Intent (FORK-61 review): a spoken phrase names the hats drawn when it began, which a newer read may have followed, and the page still acts on words that read as they did. */
+test("a word of an earlier read is taken while it still reads as it did, and refused once it changed", async () => {
+  const host = await mounted(`<p>Alpha beta</p><p id="two">Gamma delta</p>`, "");
+  const first = await read(host, 1);
+  for (let seq = 2; seq <= 8; seq++) await read(host, seq);
+  const at = first.findIndex((line) => line.text === "Alpha beta");
+  expect(await act(host, 1, { act: "take", line: at, from: 0, to: 5, word: "Alpha" })).toBe("done");
+  const gamma = first.findIndex((line) => line.text === "Gamma delta");
+  await inFrame(() => {
+    const text = document.querySelector("#two")?.firstChild as Text;
+    text.data = "Omega delta";
+  }, null);
+  expect(await act(host, 1, { act: "take", line: gamma, from: 0, to: 5, word: "Gamma" })).toBe(
+    "moved",
+  );
+});
+
+/** Intent (FORK-61 review): the page keeps a read for the span after a newer one replaced it, not after it was made, so a read that stood a quiet minute still serves the phrase that names it. */
+test("a read that stood a quiet minute is kept for 30 seconds after a newer read replaced it", async () => {
+  const host = await mounted(`<p>Alpha beta</p>`, "");
+  const first = await read(host, 1);
+  const at = first.findIndex((line) => line.text === "Alpha beta");
+  const take = () => act(host, 1, { act: "take", line: at, from: 0, to: 5, word: "Alpha" });
+  const start = Date.now();
+  const clock = (ms: number) =>
+    inFrame((at) => {
+      Date.now = () => at;
+    }, start + ms);
+  await clock(60_000);
+  await read(host, 2);
+  await clock(80_000);
+  await read(host, 3);
+  expect(await take()).toBe("done");
+  await clock(100_000);
+  await read(host, 4);
+  expect(await take()).toBe("moved");
 });
 
 test("a text box with a secret value is never read, however it is marked", async () => {
@@ -270,6 +356,48 @@ test("a place that names an end answers the rectangles of its characters", async
   expect(boxes[0]?.[0]?.[2]).toBeGreaterThan(40);
   expect(boxes[0]?.[0]?.[2]).toBeLessThan(55);
   expect(boxes[1]).toEqual([]);
+});
+
+/** Intent (FORK-1422): Talon's flash and highlight, and a scroll to a word, land on the word itself when a card's text box is scrolled inside. */
+test("the rectangles of a text box's words are where the words show, however far the box is scrolled", async () => {
+  // Rows of 20px in a box that shows three of them, its first row's top at the body's 8px margin.
+  const words = ["amber", "bronze", "copper", "denim", "ebony", "garnet", "hazel", "indigo"];
+  const host = await mounted(
+    `<textarea id="box" style="display:block;border:0;padding:0;line-height:20px;height:60px">${words.join("\n")}</textarea>`,
+    "",
+  );
+  const scrollTo = (top: number) =>
+    inFrame((to) => {
+      const box = document.getElementById("box") as HTMLTextAreaElement;
+      box.scrollTop = to;
+      return box.scrollTop;
+    }, top);
+  /** The row of the box, from its top as it shows, that the middle of each word's rectangle is in. */
+  const rows = async (seq: number, lines: Line[], asked: string[]) => {
+    host.heard.length = 0;
+    host.post({
+      type: "hats-place",
+      document: host.document(),
+      seq,
+      at: asked.map((word) => [lines.findIndex((line) => line.text === word), 0, word.length]),
+    });
+    await expect.poll(() => host.heard.some((m) => m.type === "hats-placed")).toBe(true);
+    const boxes = host.heard.find((m) => m.type === "hats-placed")?.boxes as number[][][];
+    return boxes.map(([rect]) =>
+      Math.floor(((rect?.[1] ?? Number.NaN) + (rect?.[3] ?? 0) / 2 - 8) / 20),
+    );
+  };
+  const top = await read(host, 1);
+  expect(await rows(1, top, ["amber", "copper"])).toEqual([0, 2]);
+
+  expect(await scrollTo(80)).toBe(80);
+  const scrolled = await read(host, 2);
+  expect(scrolled.map((line) => line.text)).toEqual(["ebony", "garnet", "hazel"]);
+  expect(await rows(2, scrolled, ["ebony", "hazel"])).toEqual([0, 2]);
+
+  // The box scrolls on before the page is read again: the words are measured where they are now.
+  expect(await scrollTo(100)).toBe(100);
+  expect(await rows(2, scrolled, ["garnet", "hazel"])).toEqual([0, 1]);
 });
 
 test("read-only text cannot be edited, and an act for a read the page did not make is refused", async () => {
@@ -544,3 +672,69 @@ test("a picture that finishes loading after a read sends one move message", asyn
   }, null);
   await expect.poll(moved).toBe(1);
 });
+
+/** Intent (FORK-1423): in a one-line text box of a card scrolled sideways, each hat sits over the word it names, and flash and highlight follow. Where a word really is comes from Chromium's own caret lookup, never from the copy the page measures in. */
+for (const [name, dir, scrolled] of [
+  ["part way", "ltr", 200],
+  ["to its end", "ltr", 10_000],
+  ["part way, in a box written from right to left", "rtl", -200],
+] as const)
+  test(`the words of a one-line box scrolled ${name} are the ones that show, and are placed and measured where they show`, async () => {
+    const words =
+      "alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa";
+    // The padding hides about three characters on each side: Chromium cuts the words off at it.
+    const host = await mounted(
+      `<input id="box" type="text" dir="${dir}" style="font:16px monospace;width:224px;box-sizing:border-box;border:1px solid;padding:4px 32px" value="${words}">`,
+      "",
+    );
+    /** The place in the box's text that Chromium puts a caret for a click at each `x`. */
+    const carets = (at: number[]) =>
+      inFrame((all) => {
+        const box = document.getElementById("box") as HTMLInputElement;
+        const edge = box.getBoundingClientRect();
+        return all.map((x) => {
+          const found = document.caretPositionFromPoint(x, edge.top + edge.height / 2);
+          return found?.offsetNode === box ? found.offset : -1;
+        });
+      }, at);
+    const sight = await inFrame((to) => {
+      const box = document.getElementById("box") as HTMLInputElement;
+      box.scrollLeft = to;
+      const edge = box.getBoundingClientRect();
+      return { scrolled: box.scrollLeft, left: edge.left + 33, right: edge.right - 33 };
+    }, scrolled);
+    expect(Math.abs(sight.scrolled)).toBeGreaterThan(100);
+
+    const [line, ...more] = await read(host, 1);
+    expect(more).toEqual([]);
+    if (!line) throw new Error("the box was not read");
+    const ends = (await carets([sight.left + 1, sight.right - 1])).sort((a, b) => a - b);
+    expect(Math.abs(line.from - (ends[0] ?? Number.NaN))).toBeLessThanOrEqual(1);
+    expect(Math.abs(line.to - (ends[1] ?? Number.NaN))).toBeLessThanOrEqual(1);
+
+    // One hat over each character that shows, then the first whole word that shows, then the whole line.
+    const shown = Array.from({ length: line.to - line.from }, (_, n) => line.from + n);
+    const start = words.indexOf(" ", line.from) + 1;
+    const end = words.indexOf(" ", start);
+    host.heard.length = 0;
+    host.post({
+      type: "hats-place",
+      document: host.document(),
+      seq: 1,
+      at: [...shown.map((at) => [0, at]), [0, start, end], [0, 0, words.length]],
+    });
+    await expect.poll(() => host.heard.some((m) => m.type === "hats-placed")).toBe(true);
+    const placed = host.heard.find((m) => m.type === "hats-placed");
+    const points = placed?.points as [number, number][];
+    // A little before a character's middle, a caret goes before that character.
+    expect(await carets(points.slice(0, shown.length).map(([x]) => x - 2))).toEqual(shown);
+    const boxes = placed?.boxes as number[][][];
+    const [word] = boxes[shown.length] ?? [];
+    const [whole] = boxes[shown.length + 1] ?? [];
+    const [left = Number.NaN, , width = Number.NaN] = word ?? [];
+    expect(await carets([left + 2, left + width - 2])).toEqual([start, end]);
+    // Chromium rounds how far a box scrolls up to a whole pixel, so at its end the line may stop just short of the edge.
+    const [from = Number.NaN, , span = Number.NaN] = whole ?? [];
+    expect(Math.abs(from - sight.left)).toBeLessThan(1);
+    expect(Math.abs(from + span - sight.right)).toBeLessThan(1);
+  });

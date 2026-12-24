@@ -1,0 +1,120 @@
+/* Infinitary Listen's window: the card's figures fill it, and the one field
+   the captain's dictation types into sits at the foot (docs/listen.md). */
+@import "../../renderer/src/design/tokens/colors.css";
+@import "../../renderer/src/design/tokens/typography.css";
+@import "../../renderer/src/design/tokens/spacing.css";
+@import "../../renderer/src/design/tokens/effects.css";
+@import "../../renderer/src/design/tokens/fonts.css";
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg-0);
+  color: var(--fg-2);
+}
+
+/* Above every class's own display, so a hidden part never draws. */
+.listen [hidden] {
+  display: none;
+}
+
+.listen {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  height: 100%;
+  padding: var(--space-5) var(--space-6) var(--space-5);
+  gap: var(--space-4);
+}
+
+.listen-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.listen-position {
+  flex: none;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  color: var(--fg-3);
+  text-transform: uppercase;
+}
+
+.listen-title {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  color: var(--fg-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.listen-status {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: var(--text-md);
+}
+
+.listen-figures {
+  min-height: 0;
+  overflow: auto;
+}
+
+.listen-figures iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.listen-empty {
+  margin: var(--space-7) 0 0;
+  text-align: center;
+  color: var(--fg-3);
+  font-size: var(--text-md);
+}
+
+.listen-say {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.listen-say-label {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.listen-said {
+  height: var(--prompt-height);
+  padding: 0 var(--space-5);
+  border-radius: var(--prompt-radius);
+  border: 1px solid var(--line-1);
+  background: var(--bg-1);
+  color: var(--fg-1);
+  font: inherit;
+  font-size: var(--text-md);
+}
+
+.listen-said::placeholder {
+  color: var(--fg-3);
+}
+
+.listen-said:focus-visible {
+  outline: none;
+  border-color: var(--line-2);
+  box-shadow: var(--focus-ring);
+}

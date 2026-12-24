@@ -27,6 +27,7 @@ import type { Computer, SignInsNow } from "./computers/computers";
 import { startHomeComputerPort } from "./computers/homeComputerPort";
 import { startHomeConnector } from "./connector/homeConnector";
 import type { CoreServices } from "./coreServices";
+import { botCommentScreen } from "./decisions/botCommentScreen";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
 import { startHomeQuestions } from "./decisions/homeQuestions";
 import { startCorrections } from "./decisions/startCorrections";
@@ -229,7 +230,7 @@ export async function createServices(
   // A sign-in or sign-out first holds the Firstmate's seat off the account
   // it rewrites (W1 S9); late-bound because the agent is built below.
   let holdSeat: ((accountId: string) => Promise<() => void>) | undefined;
-  const { own, claudeBackend, tokenDir } = startHomeAccounts({
+  const { own, claudeBackend, tokenDir, piBackend } = startHomeAccounts({
     host,
     paths,
     standIns,
@@ -541,6 +542,8 @@ export async function createServices(
     ticker,
   });
   const { availableModels, slots, routableModels, router } = homeRouting;
+  piBackend.custom.keep = (p, ids) =>
+    ids.forEach((i) => void slots.setSimpleOnly(`${p}/${i}`, true));
   const homeFactories = startHomeSessionFactories({
     paths,
     version: host.app.version,
@@ -703,6 +706,7 @@ export async function createServices(
     inbox,
     broadcastEvent,
     beforeAct,
+    screenBotComments: (comments) => botCommentScreen(decisions)(comments),
     boardRows: () => taskProtocol.board().tasks,
     later: {
       supervisor: () => supervisor,

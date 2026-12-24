@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "card-code-blocks-name-a-language",
+      "reason": "One sentence in the card-authoring text asks agents to name a code block's language, and an unused query file goes; the result is covered by the code scopes note already shipped."
+    }
+  ]
+}

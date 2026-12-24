@@ -499,6 +499,8 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
           font: z.number().finite().positive().max(1_000),
           /** 0 for read-only text, 1 for a text box that can be written, 2 for one that cannot. */
           field: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+          /** The block of code the line is in and its language, for Cursorless's language scopes (docs/hats.md, "Code scopes"); absent for other words. */
+          code: z.tuple([z.number().int().nonnegative(), z.string().max(32)]).nullish(),
         }),
       )
       .max(FRAME_HATS_LINES_MAX),
@@ -923,7 +925,7 @@ export type HostMessage =
       type: "hats-act";
       document: string;
       seq: number;
-      act: "take" | "follow" | "edit" | "insert" | "scroll" | "caret";
+      act: "take" | "follow" | "edit" | "insert" | "scroll" | "caret" | "visual" | "cursor";
       line: number;
       from: number;
       to: number;
@@ -931,6 +933,17 @@ export type HostMessage =
       text?: string;
       /** Where `scroll` puts the word in the page's view; the nearest edge when absent. */
       block?: "start" | "center" | "end";
+      /** A `take` of one block of code, or a `visual` over several lines of the body, that runs on to line `lineEnd` of the read, ending at `endTo`; `word` then runs to the end of `line`, and `endWord` is the characters of `lineEnd` before `endTo`. */
+      lineEnd?: number;
+      endTo?: number;
+      endWord?: string;
+      /**
+       * `visual` starts the card's visual mode on the characters, `cursor` its
+       * cursor on the one character (docs/hats.md); `vim` and `page` are what
+       * the window's own visual start would carry.
+       */
+      vim?: boolean;
+      page?: number;
     }
   /**
    * The document may report its drawing. `latePictures`: the host's pictures can arrive long after the body,

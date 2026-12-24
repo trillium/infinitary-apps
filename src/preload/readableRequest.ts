@@ -240,6 +240,8 @@ export const REQUEST_COPY = {
   "inf:settings:hats:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:cursorless-cheatsheet:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
   "inf:settings:cursorless-cheatsheet:set": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:settings:cursorless-engine:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
+  "inf:settings:cursorless-engine:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:runbooks:set": {
     fallback: "Could not save this runbook. Please try again.",
     prefix: "",
@@ -309,6 +311,9 @@ export const REQUEST_COPY = {
   },
   "inf:retention:kept-files:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:retention:kept-files:remove": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:app:save-secret-template": { fallback: m.secretsAskDropTemplateNotSaved(), prefix: "" },
+  "inf:app:remove-dropped-file": { fallback: m.secretsAskDropNotRemoved(), prefix: "" },
+  "inf:app:open-secret-drop": { fallback: m.settingsRunbooksOpenFailed(), prefix: "" },
   "inf:app:open-kept-files": { fallback: m.settingsRunbooksOpenFailed(), prefix: "" },
   "inf:keyboard:save": {
     fallback: "Could not save these keys. Please try again.",

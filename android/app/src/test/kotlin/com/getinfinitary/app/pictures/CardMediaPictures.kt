@@ -10,11 +10,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.getinfinitary.app.CardLogReader
 import com.getinfinitary.app.CardLogState
+import com.getinfinitary.app.CardReadingStrip
 import com.getinfinitary.app.CardSound
 import com.getinfinitary.app.CardSoundStrip
 import com.getinfinitary.app.LocalPalette
 import com.getinfinitary.app.PhoneLook
 import com.getinfinitary.app.PhoneTheme
+import com.getinfinitary.kit.CardReading
 import com.getinfinitary.kit.PhoneLogBlocks
 import java.util.Locale
 
@@ -40,5 +42,21 @@ fun CardSoundPicture() = PhoneLook {
         CardSoundStrip(caption, CardSound.State.Loading, 0.0, 20.0, onToggle = {}, onSeek = {})
         CardSoundStrip(caption, CardSound.State.Playing, 7.0, 20.0, onToggle = {}, onSeek = {})
         CardSoundStrip(caption, CardSound.State.Ended, 20.0, 20.0, onToggle = {}, onSeek = {})
+    }
+}
+
+/**
+ * A card's reading strip (docs/android.md, "Reading a card aloud") in the states a person meets: reading the title at
+ * the start, paused part way at 1.25 times, and on the last line at twice the speed, where Next is off.
+ */
+@Composable
+fun CardReadingPicture() = PhoneLook {
+    Column(
+        Modifier.fillMaxSize().background(LocalPalette.current.background).padding(vertical = PhoneTheme.space5),
+        verticalArrangement = Arrangement.spacedBy(PhoneTheme.space4),
+    ) {
+        CardReadingStrip(CardReading.Phase.Reading, 0, 9, 1.0, {}, {}, {}, {}, {})
+        CardReadingStrip(CardReading.Phase.Paused, 3, 9, 1.25, {}, {}, {}, {}, {})
+        CardReadingStrip(CardReading.Phase.Reading, 8, 9, 2.0, {}, {}, {}, {}, {})
     }
 }

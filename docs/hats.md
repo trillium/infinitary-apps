@@ -25,8 +25,18 @@ Type at the cursor in input boxes is a row of its own (`type-at-cursor`, `inf:se
 | Hat size | `cursorless.hatSizeAdjustment` | 0 percent |
 | Hat height | `cursorless.hatVerticalOffset` | 0 percent |
 | Line height for hats | none: Infinitary's own, this Mac's look | on |
+| Cursorless uses the card cursor | none: Infinitary's own, this Mac's look | on |
+| Word separators | `cursorless.wordSeparators` | `_` |
 
-VS Code's other Cursorless settings stay at their defaults: penalties, stability, redraw delay, word separators, theme colors and keyboard mode.
+VS Code's other Cursorless settings stay at their defaults: penalties, stability, redraw delay, theme colors and keyboard mode.
+
+Word separators are a saved row of their own, `settings.cursorlessEngine` (`src/shared/cursorlessEngine.ts`), read and written through `inf:settings:cursorless-engine:get` and `:set` and pushed whole on `inf:settings:cursorless-engine`, never keys of the strict `settings.hats`, for the same reason as the Cheatsheet panel switch ("The cheatsheet").
+That row is not strict, so a key a later build adds is dropped instead of resetting the row, and a row that cannot be read is VS Code's default.
+A separator is one character that is not a space; the Word separators field reads each character typed, with or without spaces between them, when it loses focus or takes Enter, and shows them with a space between.
+A separator joins words into one identifier, so with `-` among them `alpha-beta` is one word under one hat, as in VS Code.
+The window hands them to its copy of the engine as the engine's own configuration whenever the row changes, whether or not hats show (`configureEngine` in `hatAllocator.ts`), so the hats and a spoken command's words split identifiers the same way, and a command spoken while hats are hidden splits them as saved too; until the row is read the window places hats with VS Code's defaults and places them again once it is.
+The first mate reaches them through the `cursorless-engine` line of the action catalog, with the value `{ wordSeparators }`; a panel granted that line may change them on the captain's own click, as it may the hats row, and cannot read them (`src/shared/panelChanges.ts`, `src/shared/panelSettings.ts`).
+A window that views another Mac's first mate asks the first mate for them, and says to update there when the first mate does not list `cursorless-engine-settings`.
 
 ## Show or hide hats
 
@@ -63,7 +73,8 @@ The first mate turns it with the `hats-line-height` line of the action catalog, 
 
 `src/renderer/src/hats/hatTargets.ts` reads the window's own document as lines of text, and a line is the unit Annotate lights: a paragraph, a bullet or a table row, across bold words and links, never one text node.
 The nearest ancestor that is not inline groups the text, a table row joins its cells with a space, a preformatted run and a text box's value are cut at each newline, and a button, a flex item or an inline-block stands alone.
-A text box's value is laid out by a hidden mirror as the box does.
+A text box's value is laid out by a hidden mirror as the box does, placed as far up and to the side as the box is scrolled, so a word is measured where the box draws it.
+A one-line box cuts its words off inside its padding, so only the words between its paddings wear hats (`fieldSight`).
 A line that is partly scrolled out of view keeps only its visible span.
 Text clipped by an ancestor that hides or scrolls its overflow, such as a row cut by an ellipsis or a pane scrolled past its edge, keeps only the part that shows, and a message box's words under another layer, such as command search, wear no hat.
 Another part of a word's own control laid over it does not hide it: a theme tile's unseen radio covers the tile, and its name still wears a hat.
@@ -89,9 +100,9 @@ The Cursorless engine loads only once the switch is on: the overlay is a lazy ch
 
 The allocator is Cursorless's own, vendored with the rest of its engine from cursorless-dev/cursorless at 3c77c47 (MIT) in `src/renderer/src/cursorless/` (`README.md` there names what was kept and changed).
 Talon can run Cursorless commands on those hats (`docs/talon-door.md`).
-A spoken command whose target or destination is the cursor, while the cursor is in a text box the engine does not edit, a card or panel frame, or the task browser's page, is answered with Cursorless's fallback, which Talon types in that box, except in a password box, which is refused, and with Settings → Keyboard's "Type at the cursor in input boxes" off, when nothing is typed (`docs/talon-door.md`, "The fallback").
-Scout opens the card's find with the named words.
-`src/renderer/src/hats/hatAllocator.ts` is the Infinitary IDE adapter: it joins the page's read-only lines into one text editor and makes each text box an editor over its whole value (`windowEditor.ts`), puts the reference cursor on the line nearest the focused control or the middle of the window, and runs `allocateHats` with Cursorless's balanced stability, so a hat stays on its word while the page changes: each page line's offsets belong to the run of its paragraph, bullet or row it came from (`slotFor`; a button or chip inside a paragraph splits it into runs that each keep their own identity), not to its place among the lines in view, so scrolling keeps every hat, and when the text of a node changes the slots of the lines after the edit follow their lines (`carried`); a text box's offsets are its own text's, so scrolling keeps every hat there too, and an edit moves the box's old hats by the edit before the next allocation (`movedByEdit`), so the hats after it stay on their words.
+A spoken command whose target or destination is the cursor, while the cursor is in a text box the engine does not edit, a card or panel frame, or the task browser's page, is answered with Cursorless's fallback, which Talon types in that box (`docs/talon-door.md`, "The fallback").
+Scout opens the card's find with the named words, and wherever Find in this card is refused it is refused in the same words.
+`src/renderer/src/hats/hatAllocator.ts` is the Infinitary IDE adapter: it joins the page's read-only lines into one text editor and makes each text box an editor over its whole value (`windowEditor.ts`), ranks from the text box that holds focus while it shows text, as Cursorless ranks from the editor with focus, so the words being typed keep their hats when a panel's words answer later, and otherwise puts the reference cursor on the line nearest the focused control or the middle of the window, and runs `allocateHats` with Cursorless's balanced stability, so a hat stays on its word while the page changes: each page line has a slot, a number that belongs to the run of its paragraph, bullet or row it came from (`slotFor`; a button or chip inside a paragraph splits it into runs that each keep their own identity), not to its place among the lines in view, and the old hats move to where their lines' slots are now before each allocation (`movedWithLines`), so scrolling keeps every hat, and when the text of a node changes the slots of the lines after the edit follow their lines (`carried`); a text box's offsets are its own text's, so scrolling keeps every hat there too, and an edit moves the box's old hats by the edit before the next allocation (`movedByEdit`), so the hats after it stay on their words.
 A message box that holds text and shows none of it, because a card covers it or it is scrolled away, is still an editor a command can write in, and wears no hats.
 A Talon command that selects a line made of several pieces, such as a link inside a paragraph, selects from the first piece to the last (`windowEditor.ts`); a line of a card's own page is read by its bridge, and a Talon command on such words goes through that page (`docs/talon-door.md`); the reference cursor stays on a line of the window's own text.
 A hat is a style over one character of a word: grey with no colour, or a colour and a shape when they are on, costing one point each.
@@ -127,7 +138,8 @@ The window draws every hat, never the page, so one allocation, one set of colors
 Each read arms one `hats-moved` in the page: the first scroll, change, typed character, loaded picture or ended animation after it says so, a moment later and with no time limit, and the window's next read arms it again, so the window reads again and its hats follow; a page born after a read (a card body rebuilt, a panel that finishes loading) says so when it is ready, and the hats of a card that closes go with it.
 A line is in view as a whole when its paragraph, bullet or row shows, so a link or bold word scrolled out of view keeps its characters in the line and the hats after it stay put; words in a closed `<details>` other than its summary wear no hat.
 A hat action goes back as `hats-act` after the window gives the frame its focus, since a page may click or edit only while its frame holds focus: `take` selects the word in the frame, `follow` clicks its link or button, `edit` chucks, changes or inserts in a text box of the card, leaving the caret there, `caret` puts a text box's caret between two characters, and `scroll` scrolls the page to the word and takes no focus.
-A `hats-place` entry that names an end also answers the rectangles of those characters, which Talon's flash and highlight draw over until the page reads again.
+A `hats-place` entry that names an end also answers the rectangles of those characters, which Talon's flash and highlight draw over until the page reads again; for a word in a text box, they count how far the box is scrolled when the page measures them.
+In a text box, the window's or a card's, the rectangles are cut to the part that shows, so characters the box has scrolled out of sight draw nothing.
 Bring from a text box of a card sends `insert`, which writes the word into the box the page holds focus in, never a secret one.
 A word is acted on only while the page still reads it as it did at the read, so a card that rewrites its text in between gets `moved`.
 The window shows its own hats first and the pages' when they answer, keeping the pages' last hats drawn and allocated meanwhile, so a card's hat neither blinks nor changes letter and a page that never answers costs only its own hats.
@@ -135,8 +147,39 @@ Escape leaves hat mode at once, even while a page has not answered.
 The bridge answers `hats-acted` with `done`, `moved` (the page changed since the read), `none` (nothing to follow) or `locked` (read-only text, a read-only or disabled box, or a word outside a text box), and the window says so in words.
 `hats-read` also carries the line height Line height for hats sets, or none, and `hats-space` carries only that, with no sequence number and no answer: the bridge keeps the rule in a constructed style sheet adopted by the document, so it adds no node the page or its own watch sees, and a change of it arms nothing new but says `hats-moved` once a read armed it, since the page's height changes with it.
 Every message carries the document id, each but `hats-space` a sequence number, and the window takes an answer only for the sequence it asked.
+The page keeps each read for 30 seconds after a newer read replaced it, the span the window keeps a phrase's placement beside newer ones, so a spoken phrase that names hats drawn when it began still acts on that read's words while each still reads as it did, and refuses once it changed.
 A secret field is never read, placed or edited, and a card's page cannot learn more than it already shows.
 `docs/live-prototype-security.md`, "Hats in a card" holds the permissions.
+
+## Code scopes
+
+A block of code is a file in its language, so Cursorless's language scopes ("function", "class", "key" and the others whose queries read one syntax tree) work on it as in VS Code.
+The file holds only the lines in view, as everything in view is what wears a hat, so a function partly scrolled out is taken and copied in part.
+The window and a card's bridge name a block by its `pre`: the language comes from a `language-ts` or `lang-py` class or a `data-language` on the `pre` or its `code`, read by `codeLanguageOf` (`src/shared/codeLanguages.ts`, which also lists the 13 language ids and the grammar each uses: TypeScript, TSX, JavaScript, JSX, Python, JSON, JSON with comments, CSS, HTML, shell, YAML, Go and Rust).
+The card-authoring text asks an agent to write each block as `<pre><code class="language-ts">` (`src/core/prompts/cardContract.ts`), so a block on a real card is meant to name its language.
+A block that names no such language stays plain text in the page's editor, where only the scopes that read text alone work, pairs and items among them.
+In a card such a block's lines are selected together only on the card cursor ("Cursorless on the card cursor"): with that switch off, and on a panel's page or a past card, a pair over several of them, such as "curly" on a function's body, is refused in words, since the page's own selection runs over several lines only in a block that names its language.
+`editorsOf` (`hatAllocator.ts`) makes each named block an editor of its own (`windowEditor.ts`, `code:<n>`, stable while the page changes), so its lines are the file the grammar parses, and its words rank by distance down the window's text beside the page's, through `sharedRanking`.
+A crewmate's Edit diff is a block too, when its path names a language: its added and unchanged rows are the file, and its removed rows stay plain text outside it.
+A card page's blocks arrive as the `code` pair (block id, language) on each `hats-lines` line (`frameHatsScript.ts`); a line's blank neighbours are not read, so the parsed file has no blank lines.
+While a block is in view, `loadCodeLanguages` (`commandServer/engineHost.ts`) reads the grammar and Cursorless's own queries for each language in view and for each language a hat the command names sits in (a card's code that the window's own scan does not read), and only then does the engine ask for a scope.
+The grammars are `@cursorless/tree-sitter-wasms`' files and the parser is web-tree-sitter's, both bundled by the build (`commandServer/windowTreeSitter.ts`) and read from the app, never fetched from outside; the window's policy already allows WebAssembly (`wasm-unsafe-eval`, `docs/architecture.md`, section 4), so the policy is unchanged.
+The queries are Cursorless's, copied for those ids at the pinned commit into `src/renderer/src/cursorless/queries/` (`README.md` there), and each loads when its language is first met.
+The grammars, parser wasm and queries are built into the renderer's assets and are the app's only addition; the package that holds the grammars is a build-time input, so the packaged app carries no second copy.
+A take that runs over several lines of a card's block selects them as one, inside that block only: `hats-act` carries the later line (`lineEnd`, `endTo`, `endWord`), and the page refuses it, in words, when either end moved or the later line is in another block or in prose.
+While Cursorless uses the card cursor is on, a take over several lines of a block in the shown card's body is one visual selection instead, as any other take on those words is; this block take applies while the switch is off, and on a panel's page or a past card.
+Code is read-only, so scopes select, copy and flash there and the edits stay refused in words.
+Pairs ("round", "curly", "quad" and the rest) and the comma-separated item need no grammar: Cursorless finds them by searching a document's whole text, so they work on the page's words, a card's words, a block of code and a text box alike, and over several lines of a card where any other take can.
+That search counts characters through `getText()`, so `WindowDocument` (`windowEditor.ts`) gives and takes offsets in that same text.
+Cursorless keeps the last pairs and items it found by a document's address and version, and the window makes new documents for each command, so the Talon door clears what it kept before each one (`commandServer/runRequest.ts`).
+Lines run down the window whatever column they are in, so a range over several of the window's own lines leaves out the lines another column draws between its two ends (`WindowEditor.setSelections`).
+
+## Cursorless on the card cursor
+
+Cursorless uses the card cursor, on by default and greyed while Cursorless is off, is part of the look (`cursorlessCardCursor`, the `cursorless-card-cursor` row, written only while off, and the first mate's `cursorless-card-cursor` line), like Line height for hats.
+While it is on, a take or point on read-only words of the shown card's body, a multi-line take over them, and a pre or post there, go through `hats-act` with the acts `visual` and `cursor` (`src/renderer/src/hats/cardTake.ts`, `hatsMark` in `frameHatsScript.ts`) instead of `take`: the window makes its own cursor request first (`armCardTake` in `cardVisual.ts`), and the page checks the words against its read, as for any act, and draws the card's own visual selection or cursor, posting no words.
+The act reaches only the body of the shown card, never a text box, a panel's page or a past card, and only a take, pre or post (`SetSelection`) or a hat-mode take reaches it; a selection another command sets first, such as a copy's, keeps the page selection.
+`docs/keyboard.md`, "Cursorless on the card cursor" holds what the keys do, and `docs/live-prototype-security.md`, "Cursorless on the card cursor" the permissions.
 
 ## Hat colors
 
@@ -165,12 +208,16 @@ The page's rows come from one place:
   The same file lists the scopes, modifiers, paired delimiters and marks that work.
 - `scripts/generate-cursorless-cheatsheet.ts` writes `src/panels/cursorless/data.generated.ts` from both; `pnpm check` runs it with `--check`, and `src/renderer/src/hats/cheatsheetBuild.test.ts` fails when the file is stale.
 
-Vertical ranges, a compound target that needs a cursor on each of several targets, are left off, and a code scope such as a function is left off too, since the window holds no syntax trees.
+Vertical ranges, a compound target that needs a cursor on each of several targets, are left off, and a code scope such as a function is left off too, since it finds text only on a block of code ("Code scopes").
 
 ## Tests
 
 `src/shared/hats.test.ts` holds the model and the key resolution.
-`src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls, and which letters stay bare.
+`src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls or the text above it changes, which letters stay bare, and the word separators splitting or joining an identifier.
+`src/renderer/src/commandServer/webTreeSitter.test.ts` runs Cursorless's own queries over each bundled grammar and finds a scope in a sample of each language.
+`tests/browser/cursorless-door-pairs.test.ts` takes pairs and items on the page's words, a card's words, code and a message box, and again after the text changed since the last command, and over several lines with other words beside them, and `tests/e2e/cursorless-pair-scopes.spec.ts` does so in the built app.
+`tests/browser/cursorless-door-code.test.ts` runs "take funk" and "take key" on code in a real layout, and `tests/e2e/cursorless-code-scopes.spec.ts` runs it in a card of the packaged window under its own policy.
+`src/core/storage/settingsStore.test.ts` holds the separators row's default, a row it cannot read, and that saving it leaves the hats row alone; `src/shared/hatsActions.test.ts` holds the first mate's `cursorless-engine` line.
 `src/renderer/src/hats/hatsState.test.ts` holds the switch, the toggle and the key recording.
 `src/renderer/src/hats/hatActions.test.ts` holds which fields chuck, change and bring may write, and copy's write and its notice.
 `tests/browser/hats-line-height.test.tsx` draws the real window with a card whose title wraps: each hat over its second line sits below the letters of the first while the setting is on, a four-line draft written while it is off shows every line once it turns on, with a hat on each, grows again with a bigger hat and keeps a hat on each line as it turns off, and the command, hidden hats, Cursorless off and the Settings switch by keys each give the title its own spacing back.
@@ -179,19 +226,27 @@ Vertical ranges, a compound target that needs a cursor on each of several target
 `src/core/core.settingsParity.forkSwitches.test.ts` reads Line height for hats on in a fresh home and turns it off and on through the first mate's `app_change`, as its Settings switch does.
 `tests/browser/hats-settings.test.tsx` draws the real window: a card's title wears a hat on every word, and Settings, Appearance puts hats on its tabs and theme tiles and none on a row's title or description.
 `tests/browser/hats-scan.test.ts` scans a real layout: a bullet with bold words and a link, a table row, a button and a preformatted block as lines, clipped and scrolled text, a covered message box and the measuring a busy window needs, counted, never timed.
-`tests/browser/frame-hats.test.ts` runs the real bridge in a sandboxed frame: line grouping, secret fields, take, follow, chuck and its refusals, and placement.
+`tests/browser/frame-hats.test.ts` runs the real bridge in a sandboxed frame: line grouping, secret fields, take, follow, chuck and its refusals, placement, in a one-line box scrolled sideways too, and the rectangles of a text box's words however far the box is scrolled.
+`tests/browser/hats-focused-box.test.ts` holds that a focused text box ranks first, though a button's corner is nearer its middle than its own lines, so its words keep their hats when more of the window's words join.
+`tests/browser/hats-sideways-box.test.ts` scrolls a one-line box of the window sideways, read from the left and from the right, and holds each hat, flash and highlight against the character Chromium itself puts a caret at.
 `tests/browser/hats-overlay-pages.test.tsx` runs the overlay over a stand-in page: a page that never answers costs only its own hats, a card's hat keeps its letter across a rescan, a closed card's hats go, hat mode holds its keys until the fresh read lands, and Escape leaves at once.
 `tests/browser/hat-frames-places.test.ts` holds that a point a page answers outside the part of the frame that shows draws no hat.
 `src/renderer/src/hats/hatActions.frame.test.ts` holds a card's words acted on through the frame (focus first, edit, bring into a card's box).
 `src/renderer/src/plugins/frames/frameHatsAsk.test.ts` holds the window's questions to a page: numbering, a late or silent answer, and a frame that goes.
 `tests/browser/card-hats-note-box.test.tsx` chucks a word in Annotate's note box.
+`tests/browser/cursorless-engine-settings.test.tsx` draws the real window: the Word separators row starts at VS Code's default and saves what is typed, and a saved `-` joins a hyphenated word in the message box under one hat; with hats hidden, a separator saved there changes the word "take token" selects.
 `tests/e2e/cursorless-frame-hats.spec.ts` takes and chucks words by their hats inside a card, brings a word of the card and of the window into the card's text box, finds none over a password box, and, in a fill panel, shows hats over the first rows, moves them with a scroll inside the panel and takes a word there.
 `tests/e2e/hats-view.spec.ts` joins a second app to a first mate as its window: one run reads and saves the first mate's Cursorless row, the other withholds `hats-settings` and expects the update-there words and no hats.
+`tests/browser/cursorless-card-cursor.test.tsx` draws the real window and plays SetSelection's calls over the page's real read: a take on "queue" then `e` selects "queue sent", a take with the cursor showing leaves one mark, pre and post put the cursor on the word's first character, the one after it and, at a block's end or before a line break, the last one, and a take over two lines is one selection.
+`tests/browser/cursorless-card-cursor-emacs.test.tsx` holds that Ctrl-F's move extends the same take, and `tests/browser/cursorless-card-cursor-off.test.tsx` that a take keeps the page selection and pre is refused while the switch is off.
+`src/core/core.settingsParity.forkSwitches.test.ts` reads the switch on and turns it off and on through the first mate's line, as it does Line height for hats.
 `tests/browser/cursorless-cheatsheet.test.ts` runs every action of the support table through the engine in a real page (a working row must run, any other row must be refused in the table's words), the listed scopes, modifiers, paired delimiters and marks, and Talon's `cursorless.showCheatsheet`.
 `tests/e2e/cursorless-cheatsheet.spec.ts` opens the card by ⌃⌥/ (a Mac's key), by command search and by the door request.
 A window started again reads the row once more when its first mate answers (`rereadHats`, held by `hatsState.test.ts` and, through the store's return to reach, `store.reconnect.test.ts`).
 A journey's launch (`launchApp`) saves the hats row off in the launched folder before the app starts, unless the journey passes `hats: true` or already saved a row, so a journey that does not test hats keeps its pixels and hit tests and the board counts no task.
 A folder seeded at another schema is left unopened and its row is turned off through the app; a journey that starts a first mate on a folder before launching a window on it saves the row first, and a window joined to another first mate leaves that first mate's row alone.
 A browser test's home keeps hats on but saves Line height for hats off before its seed and boot (`tests/helpers/browserFreshHome.ts`), so a browser test that measures a layout measures the window's own spacing; the seeds of `tests/browser/hats-line-height.test.tsx` and `tests/browser/hats-line-height-cards.test.tsx` turn it on.
+The phone check's test home saves the Cheatsheet panel switch off before its core boots (`seedCheatsheetOff`, `tests/helpers/phoneCheatsheetOff.ts`): a computer serves the Cursorless panel to a phone as one of the app's own panels, and the phone parts count only the panels their own steps open, as the panels and project-filter parts do when they wait for the Panels tab to leave.
+The Cursorless panel is set to no project, so it would stay on Panels under every focus.
 `tests/e2e/cursorless-hats.spec.ts` starts with Cursorless on, turns it off and on again in Settings, turns Line height for hats off by its switch's keys and on from command search, hides and shows hats from command search, and takes, copies, brings, follows and chucks words by their hats with real keys under the default Vim preset.
 It also scrolls the message by a line and expects each hat to stay, and, on a Mac, starts hat mode with a card's frame focused and expects the frame to hear no key.

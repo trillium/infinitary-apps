@@ -25,6 +25,9 @@ const ENGLISH_ONLY_LISTS = ".capabilities/english-only";
 /** Then the list of upstream's code files the size check leaves alone, rewritten from the merge's upstream side. */
 const UPSTREAM_FILES_REFRESH = "scripts/refresh-upstream-files.ts";
 const UPSTREAM_FILES_LIST = ".capabilities/upstream-code-files.txt";
+/** Then the upstream release the fork's phone builds take their version and Home Screen name from. */
+const UPSTREAM_RELEASE_REFRESH = "scripts/refresh-upstream-release.ts";
+const UPSTREAM_RELEASE_RECORD = "ios/Infinitary/UpstreamRelease.xcconfig";
 /** The generators of step 3, in the order they must run: the phone's strings first, since the rest read them. */
 const GENERATORS = [
   ["script", "generate:messages"],
@@ -207,6 +210,11 @@ function runGenerators(git, root, upstream) {
     if (r.status !== 0) failures.push({ generator: UPSTREAM_FILES_REFRESH, error: (r.stderr || r.stdout).trim().split("\n").slice(-6).join("\n") });
     else git.out(["add", "--", UPSTREAM_FILES_LIST]);
   }
+  if (existsSync(join(root, UPSTREAM_RELEASE_REFRESH))) {
+    const r = run("node", [UPSTREAM_RELEASE_REFRESH, upstream], { cwd: root, env });
+    if (r.status !== 0) failures.push({ generator: UPSTREAM_RELEASE_REFRESH, error: (r.stderr || r.stdout).trim().split("\n").slice(-6).join("\n") });
+    else git.out(["add", "--", UPSTREAM_RELEASE_RECORD]);
+  }
   for (const [kind, what] of GENERATORS) {
     const command = kind === "script" ? pkg.scripts?.[what] : what;
     if (!command) {
@@ -341,7 +349,9 @@ function finishPipeline({ git, root, upstream, resultRev, ours, base, finishing,
   const forkPaths = git.lines(["diff", "--name-only", "--diff-filter=AM", base, ours]);
   const forkGenerated = generatedSet(git, forkPaths);
   // These three kinds have their own merge rules above; .capabilities is fork-only and never merges with upstream.
-  const skip = (p) => classify(p, forkGenerated, languages) !== "hand" || p.startsWith(".capabilities/");
+  // Step 3 rewrites the upstream release record whole, so the lines it replaced are meant to go.
+  const skip = (p) =>
+    classify(p, forkGenerated, languages) !== "hand" || p.startsWith(".capabilities/") || p === UPSTREAM_RELEASE_RECORD;
   const refs = { base, ours, theirs: upstream };
   const survived = survivalCheck(git, root, refs, resultRev, skip);
 

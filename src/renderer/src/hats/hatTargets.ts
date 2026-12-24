@@ -1,3 +1,4 @@
+import { type CodeLanguageId, codeLanguageOf } from "@shared/codeLanguages";
 import { HAT_SCAN_LIMIT } from "@shared/hats";
 import { CONTROLS } from "./doorPress";
 
@@ -38,8 +39,17 @@ export type HatFrameLine = {
   scale: number;
 };
 
+/** The block of code a line belongs to, whose words are one file for the language scopes (docs/hats.md, "Code scopes"). */
+export type HatCode = {
+  /** Stays with the block while the page changes, and is the same object for each of its lines. */
+  block: object;
+  language: CodeLanguageId;
+};
+
 export type HatLine = {
   text: string;
+  /** The preformatted block of code the line is a line of, when its language is one the window parses. */
+  code?: HatCode | null;
   /** What keeps the line's hats on its words as the page changes (`slotFor`): a box, an element or the frame's own number. */
   owner: object;
   /** The owner's whole text, and where the line starts in it. */
@@ -56,8 +66,6 @@ export type HatLine = {
   shown: { from: number; to: number } | null;
   top: number;
   left: number;
-  /** A text box's scroll, which the mirror does not have. */
-  yShift: number;
 };
 
 export type HatScan = {
@@ -229,7 +237,26 @@ function visibleBox(rect: DOMRect): boolean {
   );
 }
 
-/** The mirror that lays a text box's value out as a page would, to measure its words. */
+/**
+ * The part of a text box its words show in. Chromium cuts a one-line box's
+ * words off inside its padding, and shows a box of many lines' words in its
+ * padding too.
+ */
+export function fieldSight(field: Field): DOMRect {
+  const box = field.getBoundingClientRect();
+  if (field instanceof HTMLTextAreaElement) return box;
+  const style = getComputedStyle(field);
+  const left = box.left + field.clientLeft + (Number.parseFloat(style.paddingLeft) || 0);
+  const right =
+    box.left + field.clientLeft + field.clientWidth - (Number.parseFloat(style.paddingRight) || 0);
+  return new DOMRect(left, box.top, Math.max(0, right - left), box.height);
+}
+
+/**
+ * The mirror that lays a text box's value out as a page would, to measure its
+ * words. It sits as far up and to the side as the box is scrolled, so a
+ * character's rectangle in it is where the box draws that character.
+ */
 export function mirrorOf(field: HTMLTextAreaElement | HTMLInputElement): HTMLDivElement {
   const style = getComputedStyle(field);
   const rect = field.getBoundingClientRect();
@@ -253,11 +280,12 @@ export function mirrorOf(field: HTMLTextAreaElement | HTMLInputElement): HTMLDiv
     "borderLeftWidth",
     "boxSizing",
     "tabSize",
+    "direction",
   ] as const)
     mirror.style[property] = style[property];
   mirror.style.position = "fixed";
-  mirror.style.left = `${rect.left}px`;
-  mirror.style.top = `${rect.top}px`;
+  mirror.style.left = `${rect.left - field.scrollLeft}px`;
+  mirror.style.top = `${rect.top - field.scrollTop}px`;
   // The box's text area: a scrollbar takes width from it, and the mirror has none.
   const borders =
     Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.borderRightWidth);
@@ -272,11 +300,9 @@ export function mirrorOf(field: HTMLTextAreaElement | HTMLInputElement): HTMLDiv
   return mirror;
 }
 
-function pointFits(x: number, y: number, clip: DOMRect | null, yShift: number): boolean {
-  const top = y + yShift;
-  if (clip && (top < clip.top || top > clip.bottom || x < clip.left || x > clip.right))
-    return false;
-  return x >= 0 && x <= window.innerWidth && top >= 0 && top <= window.innerHeight;
+function pointFits(x: number, y: number, clip: DOMRect | null): boolean {
+  if (clip && (y < clip.top || y > clip.bottom || x < clip.left || x > clip.right)) return false;
+  return x >= 0 && x <= window.innerWidth && y >= 0 && y <= window.innerHeight;
 }
 
 /** The first and last characters of a line that show, measured only when the line is not whole in view. */
@@ -286,7 +312,6 @@ function shownSpan(
   base: number,
   length: number,
   clip: DOMRect | null,
-  yShift: number,
 ): { from: number; to: number } | null {
   let from = -1;
   let to = -1;
@@ -295,7 +320,7 @@ function shownSpan(
     range.setEnd(node, base + at + 1);
     const rect = range.getBoundingClientRect();
     if (rect.width === 0 && rect.height === 0) continue;
-    if (!pointFits(rect.left + rect.width / 2, rect.top + rect.height / 2, clip, yShift)) continue;
+    if (!pointFits(rect.left + rect.width / 2, rect.top + rect.height / 2, clip)) continue;
     if (from < 0) from = at;
     to = at + 1;
   }
@@ -336,7 +361,30 @@ function unitOf(element: Element, memo: Map<Element, boolean>): Element {
   return (at.localName === "td" || at.localName === "th" ? at.closest("tr") : null) ?? at;
 }
 
+/** The block of code a unit is in, named by the language of its `pre` or its `code`: a class such as `language-ts` or a `data-language`. */
+export function codeBlockOf(unit: Element): HatCode | null {
+  // A crewmate's edit diff: its added and unchanged rows are the file's lines in the language its path names, and its removed rows stay plain text outside the file.
+  const diff = unit.closest("[data-crew-diff]");
+  if (diff) {
+    const kind = unit.closest("[data-diff]")?.getAttribute("data-diff");
+    const language = codeLanguageOf([diff.getAttribute("data-language") ?? ""]);
+    return language && (kind === "added" || kind === "context")
+      ? { block: ownerOf(diff, -1), language }
+      : null;
+  }
+  const pre = unit.closest("pre");
+  if (!pre) return null;
+  const code = pre.querySelector("code");
+  const names = [pre, code].flatMap((element) =>
+    element ? [element.getAttribute("data-language") ?? "", ...element.classList] : [],
+  );
+  const language = codeLanguageOf(names);
+  return language ? { block: ownerOf(pre, -1), language } : null;
+}
+
 type Run = {
+  /** The block of code the run's words are in. */
+  code?: HatCode | null;
   /** The text box, or the box the run's words belong to. */
   field: Field | null;
   unit: Element;
@@ -348,14 +396,12 @@ type Run = {
   cell: Element | null;
   fontPx: () => number;
   clip: DOMRect | null;
-  yShift: number;
 };
 
 /** The characters of a line that show, and the box of its first word, over its pieces. */
 function measureLine(
   range: Range,
   pieces: HatSegment[],
-  yShift: number,
 ): { shown: { from: number; to: number }; first: DOMRect; piece: HatSegment } | null {
   let from = -1;
   let to = -1;
@@ -367,11 +413,10 @@ function measureLine(
     range.setEnd(piece.node, piece.to);
     const rect = range.getBoundingClientRect();
     if (rect.width === 0 && rect.height === 0) continue;
-    const moved = new DOMRect(rect.left, rect.top + yShift, rect.width, rect.height);
-    if (!visibleBox(moved)) continue;
-    const span = wholeInView(moved, piece.clip)
+    if (!visibleBox(rect)) continue;
+    const span = wholeInView(rect, piece.clip)
       ? { from: 0, to: length }
-      : shownSpan(range, piece.node, piece.from, length, piece.clip, yShift);
+      : shownSpan(range, piece.node, piece.from, length, piece.clip);
     if (!span) continue;
     if (from < 0 || piece.at + span.from < from) from = piece.at + span.from;
     to = Math.max(to, piece.at + span.to);
@@ -417,19 +462,20 @@ function addLines(out: HatLine[], range: Range, run: Run, owner: (start: number)
           clip: segment.clip,
         });
     }
-    const measured = measureLine(range, pieces, run.yShift);
+    const measured = measureLine(range, pieces);
     if (!measured) continue;
     const { first, piece } = measured;
     if (
       !hitsWord(
         run.field ?? piece.element,
         first.left + first.width / 2,
-        first.top + run.yShift + first.height / 2,
+        first.top + first.height / 2,
       )
     )
       continue;
     out.push({
       text,
+      code: run.code,
       owner: run.field ?? owner(start),
       ownerText: run.field ? run.field.value : text,
       ownerBase: run.field ? start : 0,
@@ -438,9 +484,8 @@ function addLines(out: HatLine[], range: Range, run: Run, owner: (start: number)
       inFrame: null,
       fontPx: run.fontPx(),
       shown: measured.shown,
-      top: first.top + run.yShift,
+      top: first.top,
       left: first.left,
-      yShift: run.yShift,
     });
   }
 }
@@ -494,6 +539,7 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
       document.body.append(mirror);
       mirrors.push(mirror);
       const field = node;
+      const sight = fieldSight(field);
       runs.push({
         field,
         unit: field,
@@ -506,13 +552,12 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
             at: 0,
             length: field.value.length,
             element: field,
-            clip: field.getBoundingClientRect(),
+            clip: sight,
           },
         ],
         cell: null,
         fontPx: () => Number.parseFloat(getComputedStyle(field).fontSize) || 14,
-        clip: field.getBoundingClientRect(),
-        yShift: -field.scrollTop,
+        clip: sight,
       });
       counted += 1;
       continue;
@@ -535,6 +580,7 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
       const index: number = unitRuns.get(unit) ?? 0;
       unitRuns.set(unit, index + 1);
       run = {
+        code: codeBlockOf(unit),
         field: null,
         unit,
         index,
@@ -544,7 +590,6 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
         cell: null,
         fontPx: () => Number.parseFloat(getComputedStyle(parent).fontSize) || 14,
         clip: null,
-        yShift: 0,
       };
       runs.push(run);
       counted += 1;

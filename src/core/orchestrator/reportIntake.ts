@@ -849,6 +849,7 @@ export class ReportIntake {
       ...(captainWords ? { captainWordsFrom: captainWords.from, captainWords } : {}),
       ...(result ? { result } : {}),
       ...(checkBack ? { checkBack } : {}),
+      ...(declared?.readyForReview ? { readyForReview: true as const } : {}),
     };
     const withWhole = () => (Object.keys(whole).length ? { whole } : {});
     if (declared?.finished) return { finished: true, ...needs, ...withWhole() };

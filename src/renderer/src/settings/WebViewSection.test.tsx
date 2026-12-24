@@ -1,6 +1,7 @@
 import { WEB_VIEW_OFF } from "@shared/webViewSetting";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { linkAddress, webViewWords } from "./WebViewSection";
+import { linkAddress, WebViewSectionView, webViewWords } from "./WebViewSection";
 
 describe("the web view's words in Settings", () => {
   const on = {
@@ -31,5 +32,30 @@ describe("the web view's words in Settings", () => {
       "[fd7a:115c:a1e0::5]:47624",
     );
     expect(linkAddress("not a link")).toBe("not a link");
+  });
+});
+
+describe("the web view section's reach pick", () => {
+  const draw = (state: Parameters<typeof WebViewSectionView>[0]["state"]) =>
+    renderToStaticMarkup(
+      <WebViewSectionView
+        state={state}
+        saving={false}
+        error={null}
+        onSwitch={() => {}}
+        onReach={() => {}}
+        onKeyless={() => {}}
+      />,
+    );
+
+  it("marks the saved reach pressed, whether or not it listens", () => {
+    const markup = draw({ ...WEB_VIEW_OFF, savedReach: "full" });
+    expect(markup).toMatch(/<input[^>]*checked=""[^>]*value="full"/);
+    expect(markup).not.toMatch(/<input[^>]*checked=""[^>]*value="watch"/);
+  });
+
+  it("says the web view is a command's when the window sits beside one", () => {
+    expect(draw({ ...WEB_VIEW_OFF, beside: true })).toContain("data-web-view-beside");
+    expect(draw(WEB_VIEW_OFF)).not.toContain("data-web-view-beside");
   });
 });

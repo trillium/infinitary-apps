@@ -10,6 +10,7 @@ import {
   type TextDocumentChangeEvent,
   type TextEditor,
 } from "../cursorless/lib-common/index";
+import type { SharedRanking } from "../cursorless/lib-engine/util/allocateHats/getRankedTokens";
 import { type CardBoxes, cardRectsNow } from "./frameActs";
 import {
   BoxEditor,
@@ -27,9 +28,13 @@ export type CommandRunner = (id: string) => Promise<{ ran: boolean; message: str
 /** The editors of the window as the last placement made them (`hatAllocator.ts`). */
 export type WindowEditors = {
   page: WindowEditor | null;
+  /** Each block of code in the window or a card's page, a file of its own in its language. */
+  code?: readonly WindowEditor[];
   boxes: readonly BoxEditor[];
   /** The editor the hats were ranked from. */
   nearest: TextEditor;
+  /** Set when blocks of code stand beside prose: the editors whose words rank as one list. */
+  sharedRanking?: SharedRanking;
 };
 
 /**
@@ -37,7 +42,9 @@ export type WindowEditors = {
  * read-only text and each text box are editors, as the last placement saw
  * them. The members the engine reads and a window has no answer to refuse in
  * words; the rest is the engine's own stand-in IDE (`FakeIDE`), which reads
- * defaults, since the window's scan decides when hats are placed.
+ * defaults, since the window's scan decides when hats are placed. Its
+ * configuration holds Settings' word separators (`configureEngine` in
+ * `hatAllocator.ts`) and VS Code's defaults otherwise.
  */
 export class WindowIde extends FakeIDE {
   runMode: RunMode = "production";
@@ -86,7 +93,11 @@ export class WindowIde extends FakeIDE {
 
   get visibleTextEditors(): TextEditor[] {
     return this.editors
-      ? [...(this.editors.page ? [this.editors.page] : []), ...this.editors.boxes]
+      ? [
+          ...(this.editors.page ? [this.editors.page] : []),
+          ...(this.editors.code ?? []),
+          ...this.editors.boxes,
+        ]
       : [];
   }
 
@@ -141,17 +152,25 @@ export class WindowIde extends FakeIDE {
     }
   }
 
-  /** Cursorless's custom actions: the id is a window command's, which runs as command search runs it. */
-  findInDocument(query: string): Promise<void> {
-    openCardFind(false);
+  /**
+   * Scout runs Find in this card as its key does, so wherever Find is refused
+   * scout is refused in Find's own words, and no Find is left open for the next
+   * card to show with the words in it.
+   */
+  async findInDocument(query: string): Promise<void> {
+    const answer = await this.runner?.("cards.find");
+    if (!answer?.ran) throw new Error(answer?.message || NOT_IN_WINDOW("scout"));
     setCardFindWords(query);
-    return Promise.resolve();
+    // Find's field drew and selected its old words before the runner answered;
+    // opening it again, already open, selects these as ⌘F leaves its words.
+    openCardFind(false);
   }
 
   findInWorkspace(): Promise<void> {
     return Promise.reject(new Error(NOT_IN_WINDOW("scout all")));
   }
 
+  /** Cursorless's custom actions: the id is a window command's, which runs as command search runs it. */
   async executeCommand<T>(command: string): Promise<T | undefined> {
     const before = document.activeElement;
     const answer = await this.runner?.(command);

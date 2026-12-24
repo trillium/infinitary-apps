@@ -30,6 +30,7 @@ struct PhoneSettingsSheet: View {
     @FocusState private var foldFocused: Bool
     @FocusState private var pencilFocused: Bool
     @FocusState private var readFocused: Bool
+    @FocusState private var recordPinFocused: Bool
     /// This device's own Read cards aloud switch, on until a person turns it off (docs/ios.md, "Reading a card aloud").
     @AppStorage(CardReader.enabledKey) private var readCardsAloud = true
     @FocusState private var groupingFocused: Bool
@@ -577,8 +578,11 @@ struct PhoneSettingsSheet: View {
             if appearance.foldSeen { foldSplit(appearance) }
             if appearance.pencilSeen { pencilTop(appearance) }
             readCardsAloudRow
+            PhoneRecordPinRow(device: label, focused: $recordPinFocused)
             if groupingShown { crewGrouping(appearance) }
         }
+        .arrowsReachRecordPin(from: appearance.pencilSeen ? $pencilFocused : appearance.foldSeen ? $foldFocused : $swipeFocused,
+                              read: $readFocused, pin: $recordPinFocused)
     }
 
     /// Group crew animation is this device's own choice (docs/ios.md, "Grouping the crew"), shown as the computer

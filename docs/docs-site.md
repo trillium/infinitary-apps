@@ -36,6 +36,7 @@ Two pages are written from the app's own data, so neither tells a person somethi
   Each change shows its title, with its detail folded under it in a disclosure, as the app's What's new card folds every change under "All N changes".
   What's new shows the five newest stables, a release heading each (`## 0.8.7`), and ends with "Every release", a line linking each stable that changed something to its own page, so a release stays on the site once newer ones push it off What's new.
   A stable that changed nothing a person sees gets no page of its own.
+  In this fork, a release named with its build time takes a dash for the plus sign too (`0.8.20+20261221.2350` is `/whats-new/0-8-20-20261221-2350/`), since the site builder drops a plus sign from a page's address and a link that kept it would lead nowhere.
   The Discord announcement of a stable links to its own page and waits for the site to serve it (`docs/alpha.md`, "Announcing a stable").
   The pages are not in the sidebar; What's new links to them.
   They combine local stable tags with the archived stable manifests, newest first, without repeating a version.
@@ -144,6 +145,7 @@ It also opens the home page with the system asking for dark and then for light, 
 `--origin <address>` opens the pages at that address instead of serving `dist/`, and fails on anything the site's security policy blocks.
 
 `.github/workflows/docs-site.yml` runs the build, the check, the site's tests (`pnpm --dir docs-site test`: the publish checks' and the Markdown step's) and a publish rehearsal on each pushed task branch and pull request that touches `docs-site/`, the token and font files it reads, the app icon, the What's new script, the language list, the release-notes ledger or the workflow itself (a catalog message edit starts nothing: the site reads only the catalog's folder names, and a new language adds its words file under `docs-site/`), with the full history the What's new page reads.
+With the repository variable `CI_PULL_REQUEST_ONLY` set to `true`, a push of a task branch skips this run and its pull request runs it (`.capabilities/ci-pull-request-only.md`).
 A pushed branch's run, and the publish, fetch only `main`'s history, every release tag (`v*`, stable and alpha) and the commit they check, with plain `git fetch` as the branch check does (`docs/testing.md`, "A pushed branch"), and leave out the repository's other branches; a pull request's run checks out its merge commit with every branch and tag.
 It holds no secret and publishes nothing.
 

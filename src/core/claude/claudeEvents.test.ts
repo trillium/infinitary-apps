@@ -193,6 +193,32 @@ describe("fmEventsFromClaudeMessage, a turn's outcome", () => {
     ).toBeUndefined();
   });
 
+  it("FORK-1159: marks the client's blocking limit and autocompact thrash stops as the context limit", () => {
+    // Both stops as Claude Code 2.1.234 (Agent SDK 0.3.234) ends them: a
+    // synthetic assistant message typed `invalid_request` in its own words,
+    // then an error result naming the reason, which no API request refused.
+    const blocked = "Prompt is too long";
+    expect(
+      turn(
+        apiErrorMessage("invalid_request", blocked),
+        successResult({ is_error: true, result: blocked, terminal_reason: "blocking_limit" }),
+      ).failure,
+    ).toEqual({ error: blocked, contextOverflow: true });
+    const thrash =
+      "Autocompact is thrashing: the context refilled to the limit within 3 turns of the previous compact, 3 times in a row. A file being read or a tool output is likely too large for the context window. Try reading in smaller chunks, or use /clear to start fresh.";
+    expect(
+      turn(
+        apiErrorMessage("invalid_request", thrash),
+        successResult({ is_error: true, result: thrash, terminal_reason: "rapid_refill_breaker" }),
+      ).failure,
+    ).toEqual({ error: thrash, contextOverflow: true });
+    // A stop the client classes elsewhere keeps no such mark.
+    expect(
+      turn(successResult({ is_error: true, result: "Model error", terminal_reason: "model_error" }))
+        .failure,
+    ).toEqual({ error: "Model error" });
+  });
+
   it("marks an answer that kept running past the output cap, from its typed error alone", () => {
     // The shape the client ends with once its three carry-ons also hit the
     // cap (measured on 2.1.234 and 2.1.283): a synthetic assistant message

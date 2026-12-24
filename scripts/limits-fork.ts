@@ -11,6 +11,12 @@ type Rests = Record<"record" | "outside" | "physical", (way: string) => LimitEnt
 
 /** Takes the ledger's own words for a fact: reading them from limits.ts would meet them before that file has set them. */
 export const forkLimits = ({ record, outside, physical }: Rests): Record<string, Record<string, LimitEntry>> => ({
+  // One batch call's answer travels back through the connector's door (docs/connector.md, "Many cards in one call").
+  "src/core/connector/batchTools.ts": {
+    BATCH_MAX: physical(
+      "a longer list is refused naming 50, and nothing is read or pressed; the program sends the rest in another call",
+    ),
+  },
   // Talon's command-server protocol (docs/talon-door.md): the client writes the request and reads the answer within its own timeout.
   "src/main/commandServer/commandServerIo.ts": {
     REQUEST_MAX_AGE_MS: outside(
@@ -20,6 +26,12 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
   "src/main/commandServer/commandServerDoor.ts": {
     CLIPBOARD_MAX_CHARS: physical(
       "a paste of a longer clipboard is answered with words saying it is too long, and nothing is pasted; the ask the page answers holds at most this many characters",
+    ),
+  },
+  // The bot comment screen (docs/forge.md, "Comments on a pull request").
+  "src/core/decisions/botCommentScreen.ts": {
+    LIMIT: physical(
+      "a longer comment goes to the model with its first 7,500 and last 2,500 characters and a mark where the middle is left out, so a review's closing summary still shows",
     ),
   },
   // The interaction trail (docs/interaction-trail.md): what one side keeps on

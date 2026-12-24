@@ -120,6 +120,8 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   "inf:settings:hats": (_channel, listener) => window.infinitary.settings.onHats(listener),
   "inf:settings:cursorless-cheatsheet": (_channel, listener) =>
     window.infinitary.settings.onCursorlessCheatsheet(listener),
+  "inf:settings:cursorless-engine": (_channel, listener) =>
+    window.infinitary.settings.onCursorlessEngine(listener),
   "inf:sharing": (_channel, listener) => window.infinitary.settings.onSharing(listener),
   // Cards shared as links: no read names it; Settings and the Share panel subscribe directly.
   "inf:card-links": (_channel, listener) => window.infinitary.cardLinks.onChange(listener),
@@ -291,7 +293,8 @@ export function firstmateReadApi(): ReadApi {
       if (name === "projects.list" && board) {
         return presentProjects(value as ProjectView[], projectBoard(board).tasks);
       }
-      // Panels receive installed memory, the one figure and pressure. The
+      // Panels receive installed memory, the one figure, pressure and each
+      // computer's line of runs. The
       // published reading keeps the raw counts; this projection is what
       // stops a panel from computing its own RAM used.
       if (name === "computers.resources")

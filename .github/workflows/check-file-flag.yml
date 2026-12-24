@@ -12,7 +12,8 @@ name: check-file-flag
 # default branch (pull_request_target) rather than from the pull request's
 # own files, checks out only its scripts from that branch, never the pull
 # request's code, reads the changed file names from GitHub as data, uses no
-# secret beyond its own token, and runs on GitHub's own machines.
+# secret beyond its own token, and runs on GitHub's own machines for an
+# outside pull request.
 
 on:
   pull_request_target:
@@ -36,7 +37,10 @@ concurrency:
 jobs:
   flag:
     name: ${{ github.event_name == 'workflow_dispatch' && 'Manual request' || 'Pull request' }} · Check-file flag
-    runs-on: ubuntu-24.04
+    # The fork's intake queue takes only this project's own pull request and a
+    # hand start: an outside pull request's write token stays on GitHub's
+    # throwaway machines (docs/public-ci.md, "Outside contributors").
+    runs-on: ${{ (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON(vars.LINUX_QUEUES || '{}').intake || 'ubuntu-24.04' }}
     # GitHub refuses a label on a pull request to a token without pull
     # request writes, even with issue writes. Issue writes stay for the
     # comment and for making the label the first time it is used.

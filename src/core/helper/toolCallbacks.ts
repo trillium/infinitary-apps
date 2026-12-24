@@ -83,6 +83,8 @@ const FOLLOWUP_BUILD_ROWS = contractChange("followup-build-rows");
 const FOLLOWUP_OFFER = contractChange("followup-offer");
 /** A report's waits on other tasks reach a home only once it keeps them. */
 const REPORT_WAITS_ON = contractChange("report-waits-on");
+/** A report with ready_for_review reaches a home only once it starts the review itself. */
+const REPORT_READY_FOR_REVIEW = contractChange("report-ready-for-review");
 const CREW_STOP = contractChange("crew-stop");
 /** A tasks query's `tag` filter reaches a home only once it reads it. */
 const TASKS_TAG = contractChange("tasks-tag");
@@ -174,6 +176,29 @@ function olderHomeStoryRefusal(
  * the order they happened.
  */
 export function toolCallbacks(
+  asks: TaskAsks,
+  folders: ReturnType<PlacedTasks["folders"]>,
+  options: ToolCallbackOptions,
+): CrewmateToolDelegate {
+  const callbacks = homeCallbacks(asks, folders, options);
+  const reported = callbacks.onReport;
+  if (!reported) return callbacks;
+  return {
+    ...callbacks,
+    // An older home drops ready_for_review and would take the report as an
+    // ordinary one, so nothing is sent.
+    onReport: (report, summary, declared, toolSignal) =>
+      declared?.readyForReview &&
+      !listsChange(options.homeChanges?.() ?? null, REPORT_READY_FOR_REVIEW)
+        ? Promise.resolve(
+            // i18n-exempt: served to the crewmate as a tool answer
+            `Refused: ${HOME.the} runs an older Infinitary that cannot keep a ${appTool("report")}'s ready_for_review. Nothing was reported; ${appTool("report")} again without it, with needs_firstmate asking for the review.`,
+          )
+        : reported(report, summary, declared, toolSignal),
+  };
+}
+
+function homeCallbacks(
   asks: TaskAsks,
   folders: ReturnType<PlacedTasks["folders"]>,
   options: ToolCallbackOptions,

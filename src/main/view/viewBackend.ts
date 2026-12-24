@@ -142,6 +142,8 @@ const COMPUTER_SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
 /** Settings -> Secrets from a view (`secrets-from-a-view.md`). */
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
 const CURSORLESS_CHEATSHEET_SWITCH = contractChange("cursorless-cheatsheet-switch");
+/** Cursorless's word separators, a row beside the hats row (`cursorless-engine-settings.md`). */
+const CURSORLESS_ENGINE_SETTINGS = contractChange("cursorless-engine-settings");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
 const SECRET_APPROVER_FROM_CONTROLLER = contractChange("secret-approver-from-controller");
@@ -230,6 +232,7 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   // The Cursorless row, whole, after every write there, so this Mac's window draws hats by the first mate's switch.
   "inf:settings:hats",
   "inf:settings:cursorless-cheatsheet",
+  "inf:settings:cursorless-engine",
   // The captain's panels, drawn here from the first mate's own files.
   "inf:plugins:personal",
   "inf:plugins:db",
@@ -238,6 +241,11 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
 // The Cheatsheet panel switch beside the hats row (`cursorless-cheatsheet-switch.md`).
 const CHEATSHEET_CHANNELS: ReadonlySet<string> = new Set(
   ["get", "set"].map((verb) => `inf:settings:cursorless-cheatsheet:${verb}`),
+);
+
+// Word separators beside the hats row (`cursorless-engine-settings.md`).
+const ENGINE_CHANNELS: ReadonlySet<string> = new Set(
+  ["get", "set"].map((verb) => `inf:settings:cursorless-engine:${verb}`),
 );
 
 /** A panel being built shows only in a window on the first mate's own computer. */
@@ -1011,6 +1019,11 @@ export class ViewBackend {
       !listsChange(this.link.state().homeChanges, CURSORLESS_CHEATSHEET_SWITCH)
     )
       throw new Error(m.viewCheatsheetUpdateThere({ mac: this.homeName() }));
+    if (
+      ENGINE_CHANNELS.has(channel) &&
+      !listsChange(this.link.state().homeChanges, CURSORLESS_ENGINE_SETTINGS)
+    )
+      throw new Error(m.viewCursorlessEngineUpdateThere({ mac: this.homeName() }));
     // A home without the change keeps no trail to read (docs/interaction-trail.md).
     if (
       channel === "inf:trail:records" &&

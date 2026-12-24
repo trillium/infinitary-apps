@@ -247,6 +247,7 @@ The retired teaching kind is no longer published; ongoing work and requested int
 Crew speed has a per-model write (`inf:models:speed:set`), the placed speed read (`inf:work:speed`), and optional speed fields on model rows (`speed`, `speeds`, and `servedSpeed`, the speed a reply last served for a provider whose replies name it), work computers' sign-in model rows (`speeds`, `speedsUntil`, `servedSpeed`, `servedSpeedAt`), task shapes (`override_speed`) and the placed spec (`speed`).
 Speed capability stays on the executing computer; only the requested setting is read from the home.
 Keeping a model to simple work has a per-model write (`inf:models:simple-only:set`) and an optional `simpleOnly` field on model rows (`simple-work-only.md`); a side without the change draws no such field and reads the row at the levels it lists.
+The custom connection request (`inf:accounts:custom:connect`) takes an optional `simpleOnlyModels` list of model ids, the lines the form keeps to simple work, which the Save that follows sets by provider and id (`custom-api-presets.md`); a side without the change drops it.
 
 A project's setup (`inf:repos:setup`) takes an optional `key`, the task key its tasks are numbered with, which the home refuses in words when another project has it (`docs/fleet.md`, "Choosing a task key").
 Only the home's own window asks it.
@@ -361,7 +362,7 @@ A fresh reading may carry `memoryUsedBytes`, installed memory the home counts as
 The `computers.resources` panel read, the `inf:computers:resources` request and its push share these live observations (`docs/helper.md`, "Shared live readings").
 The request is read-only and open to paired views but not work connections, and a panel must declare the read to subscribe.
 The push goes to a view as a `live` frame, outside the numbering, and to a phone not at all (`computer-readings-live`, `docs/connection.md`, "Live pushes").
-The published reading keeps every raw count, and a panel is handed installed memory, the memory-used figure and Mac pressure, never the raw counts.
+The published reading keeps every raw count, and a panel is handed installed memory, the memory-used figure, Mac pressure and each computer's line of declared runs (`load`), never the raw counts.
 
 ### Files
 

@@ -343,6 +343,7 @@ Design every captain control to work from a view without waiting for a prompt or
   Its computers and phones, the addresses they find it at, and its Knowledge are asked there (`reach: "views"`, the `devices-from-a-view` contract change), as the captain at another computer, and so is Settings → Secrets (`secrets-from-a-view`, "Settings on a view", below), answered only to a computer's window whose hello lists that change, never to a phone.
   The Cursorless hats row (`inf:settings:hats:get` and `:set`, and its push `inf:settings:hats`) is asked there too (`hats-settings`), of a first mate that lists the change; of one without it the window says to update it there and sends nothing (`docs/hats.md`).
   So are the requests of its type-at-cursor switch (`inf:settings:type-at-cursor:get` and `:set`, `hats-type-at-cursor`), with the same answer from a first mate without the change.
+  So are Cursorless's word separators (`inf:settings:cursorless-engine:get` and `:set`, and its push), of a first mate that lists `cursorless-engine-settings`, with the same words to update there.
   Whatever started the first mate, a view asks every other request (`docs/connection.md`, "Requests").
 
 Only the pushes a view shows reach the window (`VIEW_PUSHES`): the feed's events, the cards and their threads, quota, model names, the task board, a sign-in's steps, the sign-ins where projects live, integrations, Diagnostics, and the first mate's computers and phones with their addresses, nearby computers, sign-ins, presence and resources.

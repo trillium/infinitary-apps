@@ -403,6 +403,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       // the task channel with its keys.
       (services.browserData ?? services.browsers)?.closeAll();
       services.taskCommands?.close();
+      services.secrets.stop();
       // Every MCP server program the app started stops with it.
       void services.integrations.dispose();
       services.taskProtocol.dispose();

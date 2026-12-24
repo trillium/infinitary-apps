@@ -68,12 +68,14 @@ import type {
   ClaudeTokenMintRequest,
 } from "./claudeTokenFolder";
 import type { ConnectorTick } from "./connector";
+import type { ConnectorBatch } from "./connectorBatch";
 import type { ConnectorZoom } from "./connectorZoom";
 import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";
 import type { CrewPicture, CrewResultText, CrewSendResult } from "./crewTranscript";
 import type { CheatsheetSettings } from "./cursorlessCheatsheet";
+import type { CursorlessEngineSettings } from "./cursorlessEngine";
 import type {
   CustomApiAddress,
   CustomApiConnectInput,
@@ -224,6 +226,8 @@ import type {
   SecretAction,
   SecretEntryInput,
   SecretKeep,
+  SecretKeepFile,
+  SecretKeepFileInput,
   SecretKeepInput,
   SecretRehearsal,
   SecretRehearsalInput,
@@ -290,6 +294,16 @@ export type FirstmateApi = {
     rehearse: (input: SecretRehearsalInput) => Promise<SecretRehearsal>;
     /** Keep on an ask card: its one-time pass and the values typed into its masked fields. */
     keep: (input: SecretKeepInput) => Promise<SecretKeep>;
+    /** A file for an ask card: its pass and a path or bytes (`secrets-ask-file`). */
+    keepFile: (input: SecretKeepFileInput) => Promise<SecretKeepFile>;
+    /** Shows an ask's drop folder; only a window on the first mate's computer can. */
+    openDrop: (pass: string) => Promise<{ ok: true }>;
+    /** Saves an ask's template into this computer's Downloads. */
+    saveTemplate: (pass: string) => Promise<{ savedAs: string }>;
+    /** Removes this computer's copy of a file whose bytes the first mate's computer took. */
+    removeCopy: (file: File) => Promise<{ ok: true }>;
+    /** The path of a dropped or chosen file on this computer, or "" when it has none. */
+    pathOf: (file: File) => string;
     /** Bring into Secrets on a bring card: its pass and the ticked rows, never a value. */
     bring: (input: SecretBringInput) => Promise<SecretBringAnswer>;
     exportHistory: () => Promise<{ saved: boolean }>;
@@ -579,6 +593,9 @@ export type FirstmateApi = {
     state: () => Promise<import("./webViewSetting").WebViewState>;
     set: (on: boolean) => Promise<import("./webViewSetting").WebViewState>;
     setKeyless: (on: boolean) => Promise<import("./webViewSetting").WebViewState>;
+    setReach: (
+      reach: import("./webViewSetting").WebViewReachChoice,
+    ) => Promise<import("./webViewSetting").WebViewState>;
   };
   cardOverlay: {
     settings: () => Promise<import("./cardOverlay").CardOverlay>;
@@ -1135,6 +1152,10 @@ export type FirstmateApi = {
     onCursorlessCheatsheet: (listener: (setting: CheatsheetSettings) => void) => () => void;
     getCursorlessCheatsheet: () => Promise<CheatsheetSettings>;
     setCursorlessCheatsheet: (setting: CheatsheetSettings) => Promise<CheatsheetSettings>;
+    /** Word separators of the same group, pushed whole after every write (docs/hats.md, "The setting"). */
+    onCursorlessEngine: (listener: (setting: CursorlessEngineSettings) => void) => () => void;
+    getCursorlessEngine: () => Promise<CursorlessEngineSettings>;
+    setCursorlessEngine: (setting: CursorlessEngineSettings) => Promise<CursorlessEngineSettings>;
     getRunbooks: () => Promise<RunbookView[]>;
     /** A runbook's files for the viewer, read-only (docs/runbooks.md, "Viewing a runbook"). */
     readRunbook: (id: string) => Promise<RunbookFiles>;
@@ -1649,6 +1670,8 @@ export type FirstmateApi = {
     /** Whether connected programs may zoom Infinitary's windows (Let programs zoom your windows). */
     connectorZoom: () => Promise<ConnectorZoom>;
     setConnectorZoom: (on: boolean) => Promise<ConnectorZoom>;
+    connectorBatch: () => Promise<ConnectorBatch>;
+    setConnectorBatch: (on: boolean) => Promise<ConnectorBatch>;
     /** Makes (or replaces), reads or ends a client's answer page address; null when it has none. */
     connectorAnswerLink: (
       name: string,

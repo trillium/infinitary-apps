@@ -1181,6 +1181,7 @@
     "other": "{count}件のタスクを消去しました。"
   },
   "settingsGeneralWebView": "Webビュー",
+  "settingsGeneralWebViewBeside": "一等航海士はこのコンピュータでバックグラウンド実行されているため、このウィンドウにはその実行のWebビューとリンクが表示されます。",
   "settingsGeneralWebViewCode": "Webビューのリンクのコード。スマートフォンのカメラで開けます",
   "settingsGeneralWebViewCopied": "コピーしました",
   "settingsGeneralWebViewCopy": "リンクをコピー",
@@ -1192,6 +1193,10 @@
   "settingsGeneralWebViewListeningWatch": "{addresses}で待ち受け中です。ページは見るだけです。",
   "settingsGeneralWebViewNoTailnet": "このコンピュータにはTailscaleアドレスがないため、このコンピュータでのみ開けます。",
   "settingsGeneralWebViewProblem": "Webビューを開始できませんでした: {reason}",
+  "settingsGeneralWebViewReach": "ページの権限",
+  "settingsGeneralWebViewReachDescription": "「見るだけ」では、ページは読み取りだけができます。「あなたとして操作」では、あなたができることをすべてページが行えます。Webビューがオンのときに変更すると、新しいリンクで再起動します。",
+  "settingsGeneralWebViewReachFull": "あなたとして操作",
+  "settingsGeneralWebViewReachWatch": "見るだけ",
   "settingsGeneralYourPanels": "あなたのパネル",
   "settingsGeneralYourPanelsOn": "一等航海士があなたのために作ったパネルと、あなたが追加したパネルです。オフにすると、オンに戻すまですべて取り下げられます。",
   "settingsGeneralYourPanelsSafeMode": "起動直後にアプリが2回閉じたため、オフにしました。準備ができたらオンに戻してください。",

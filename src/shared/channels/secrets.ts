@@ -12,6 +12,8 @@ import {
   secretEnrollConfirmSchema,
   secretEnrollInputSchema,
   secretEntryInputSchema,
+  secretKeepFileInputSchema,
+  secretKeepFileSchema,
   secretKeepInputSchema,
   secretKeepSchema,
   secretRehearsalInputSchema,
@@ -73,6 +75,18 @@ export const secretsChannels = {
     reach: "views",
     request: z.tuple([secretKeepInputSchema]),
     response: secretKeepSchema,
+  },
+  // A file for an ask card (docs/secrets.md, "Answering with a file"): the
+  // window sends a dropped or chosen file with the card's one-time pass, by
+  // path on the first mate's computer or as bytes from another. The home
+  // reads it, removes it and fills the card; Save keeps it. Never reads a
+  // value back.
+  "inf:secrets:keep-file": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([secretKeepFileInputSchema]),
+    response: secretKeepFileSchema,
   },
   // Bring into Secrets on a bring card (docs/secrets.md, "Bringing secrets from
   // another tool"): the window that shows it sends the card's one-time pass and

@@ -47,7 +47,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `integrations.md`: integrations, how every surface reaches a service outside the person's projects, and GitHub's events.
 - `secrets.md`: secrets, their custody and exact-operation authority.
 - `tool-repetition.md`: how repeated completed operations are noticed.
-- `connector.md`: programs that connect through `infinitary-axi mcp`, their 29 tools, named consents, admins and chat relay.
+- `connector.md`: programs that connect through `infinitary-axi mcp`, their 31 tools, named consents, admins and chat relay.
 - `screens.md`: which card each window and phone shows in front, a program's ask to bring one to the front, its press drawn there, and its zoom of a computer's window.
 - `axi-commands.md`: task commands in a crewmate's shell, their launcher, the task channel and a shell's limit.
 - `task-browser.md`: a task's own browser, which its crewmate drives.
@@ -120,6 +120,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `connection.md`: the connection paired devices use.
 - `view.md`: the app as a view of another Mac.
 - `web-view.md`: the window served to a browser by the first mate's computer.
+- `listen.md`: Infinitary Listen, a second app on the same first mate that shows a card's charts and speaks its points and choices.
 - `helper.md`: running work for another computer with no window, and the one writer of each store under `userData/work/`.
 - `harness-policies.md`: Infinitary as the harness, each control it provides beside Claude Code's and Codex's, what Claude Code and Antigravity still enforce, and the Claude permission mode chosen from a Claude Code policy.
 - `managed-policy.md`: the administrator policy an organization sets on a computer, its sources, the strictest-wins merge and its Settings rows.

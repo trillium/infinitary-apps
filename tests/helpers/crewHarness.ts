@@ -363,6 +363,8 @@ export type SetupExtras = {
   prepareChange?: CrewSupervisorOptions["prepareChange"];
   /** show_merge_card's walk to the card (INF-3717 piece 2); served with prepareChange. */
   mergeCardSteps?: CrewSupervisorOptions["mergeCardSteps"];
+  /** The fork's `crew-finishes-declared` switch; absent, on. */
+  crewFinishesDeclared?: CrewSupervisorOptions["crewFinishesDeclared"];
   validateLocalStory?: CrewSupervisorOptions["validateLocalStory"];
   checkChange?: (taskId: string, input?: CheckChangeInput) => Promise<string>;
   readWorkflow?: CrewSupervisorOptions["readWorkflow"];
@@ -786,6 +788,7 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
       : {}),
     ...(extras.prepareChange ? { prepareChange: extras.prepareChange } : {}),
     ...(extras.mergeCardSteps ? { mergeCardSteps: extras.mergeCardSteps } : {}),
+    ...(extras.crewFinishesDeclared ? { crewFinishesDeclared: extras.crewFinishesDeclared } : {}),
     ...(extras.validateLocalStory ? { validateLocalStory: extras.validateLocalStory } : {}),
     ...(extras.checkChange ? { checkChange: extras.checkChange } : {}),
     ...(extras.readWorkflow ? { readWorkflow: extras.readWorkflow } : {}),

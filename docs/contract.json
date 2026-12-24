@@ -29114,6 +29114,10 @@
                           "addressException": {
                             "type": "boolean"
                           },
+                          "ollama": {
+                            "type": "boolean",
+                            "const": true
+                          },
                           "compaction": {
                             "type": "object",
                             "properties": {
@@ -29525,6 +29529,16 @@
                                     "level",
                                     "reached",
                                     "levels"
+                                  ]
+                                },
+                                "ollama": {
+                                  "type": "string",
+                                  "enum": [
+                                    "old",
+                                    "info",
+                                    "window",
+                                    "memory",
+                                    "conflict"
                                   ]
                                 }
                               },
@@ -31261,6 +31275,15 @@
                 "minLength": 1,
                 "maxLength": 256
               },
+              "simpleOnlyModels": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
               "homeChecks": {
                 "maxItems": 100,
                 "type": "array",
@@ -31646,6 +31669,10 @@
               },
               "addressException": {
                 "type": "boolean"
+              },
+              "ollama": {
+                "type": "boolean",
+                "const": true
               },
               "compaction": {
                 "type": "object",
@@ -32059,6 +32086,16 @@
                         "reached",
                         "levels"
                       ]
+                    },
+                    "ollama": {
+                      "type": "string",
+                      "enum": [
+                        "old",
+                        "info",
+                        "window",
+                        "memory",
+                        "conflict"
+                      ]
                     }
                   },
                   "required": [
@@ -32169,6 +32206,16 @@
                 "enum": [
                   "address",
                   "list"
+                ]
+              },
+              "ollama": {
+                "type": "string",
+                "enum": [
+                  "old",
+                  "info",
+                  "window",
+                  "memory",
+                  "conflict"
                 ]
               }
             },
@@ -32329,6 +32376,10 @@
           },
           "addressException": {
             "type": "boolean"
+          },
+          "ollama": {
+            "type": "boolean",
+            "const": true
           },
           "compaction": {
             "type": "object",
@@ -32741,6 +32792,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -33019,6 +33080,10 @@
           "addressException": {
             "type": "boolean"
           },
+          "ollama": {
+            "type": "boolean",
+            "const": true
+          },
           "compaction": {
             "type": "object",
             "properties": {
@@ -33430,6 +33495,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -33603,6 +33678,10 @@
           "addressException": {
             "type": "boolean"
           },
+          "ollama": {
+            "type": "boolean",
+            "const": true
+          },
           "compaction": {
             "type": "object",
             "properties": {
@@ -34014,6 +34093,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -52499,6 +52588,15 @@
                 "minLength": 1,
                 "maxLength": 256
               },
+              "simpleOnlyModels": {
+                "maxItems": 100,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
               "homeChecks": {
                 "maxItems": 100,
                 "type": "array",
@@ -52889,6 +52987,10 @@
               },
               "addressException": {
                 "type": "boolean"
+              },
+              "ollama": {
+                "type": "boolean",
+                "const": true
               },
               "compaction": {
                 "type": "object",
@@ -53302,6 +53404,16 @@
                         "reached",
                         "levels"
                       ]
+                    },
+                    "ollama": {
+                      "type": "string",
+                      "enum": [
+                        "old",
+                        "info",
+                        "window",
+                        "memory",
+                        "conflict"
+                      ]
                     }
                   },
                   "required": [
@@ -53412,6 +53524,16 @@
                 "enum": [
                   "address",
                   "list"
+                ]
+              },
+              "ollama": {
+                "type": "string",
+                "enum": [
+                  "old",
+                  "info",
+                  "window",
+                  "memory",
+                  "conflict"
                 ]
               }
             },
@@ -53993,6 +54115,10 @@
           "addressException": {
             "type": "boolean"
           },
+          "ollama": {
+            "type": "boolean",
+            "const": true
+          },
           "compaction": {
             "type": "object",
             "properties": {
@@ -54404,6 +54530,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -54578,6 +54714,10 @@
           "addressException": {
             "type": "boolean"
           },
+          "ollama": {
+            "type": "boolean",
+            "const": true
+          },
           "compaction": {
             "type": "object",
             "properties": {
@@ -54989,6 +55129,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -55261,6 +55411,10 @@
           "addressException": {
             "type": "boolean"
           },
+          "ollama": {
+            "type": "boolean",
+            "const": true
+          },
           "compaction": {
             "type": "object",
             "properties": {
@@ -55672,6 +55826,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -55843,6 +56007,10 @@
           "addressException": {
             "type": "boolean"
           },
+          "ollama": {
+            "type": "boolean",
+            "const": true
+          },
           "compaction": {
             "type": "object",
             "properties": {
@@ -56254,6 +56422,16 @@
                     "level",
                     "reached",
                     "levels"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -57277,6 +57455,10 @@
             "addressException": {
               "type": "boolean"
             },
+            "ollama": {
+              "type": "boolean",
+              "const": true
+            },
             "compaction": {
               "type": "object",
               "properties": {
@@ -57688,6 +57870,16 @@
                       "level",
                       "reached",
                       "levels"
+                    ]
+                  },
+                  "ollama": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "info",
+                      "window",
+                      "memory",
+                      "conflict"
                     ]
                   }
                 },
@@ -66110,6 +66302,52 @@
       }
     },
     "inf:connector:zoom:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
+        ]
+      }
+    },
+    "inf:connector:batch:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
+        ]
+      }
+    },
+    "inf:connector:batch:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -123129,10 +123367,16 @@
           "buildContents": {
             "type": "boolean"
           },
+          "crewFinishesDeclared": {
+            "type": "boolean"
+          },
           "sendOpensConversation": {
             "type": "boolean"
           },
           "hatsLineHeight": {
+            "type": "boolean"
+          },
+          "cursorlessCardCursor": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -136007,10 +136251,16 @@
               "buildContents": {
                 "type": "boolean"
               },
+              "crewFinishesDeclared": {
+                "type": "boolean"
+              },
               "sendOpensConversation": {
                 "type": "boolean"
               },
               "hatsLineHeight": {
+                "type": "boolean"
+              },
+              "cursorlessCardCursor": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -138023,10 +138273,16 @@
           "buildContents": {
             "type": "boolean"
           },
+          "crewFinishesDeclared": {
+            "type": "boolean"
+          },
           "sendOpensConversation": {
             "type": "boolean"
           },
           "hatsLineHeight": {
+            "type": "boolean"
+          },
+          "cursorlessCardCursor": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -140696,10 +140952,16 @@
               "buildContents": {
                 "type": "boolean"
               },
+              "crewFinishesDeclared": {
+                "type": "boolean"
+              },
               "sendOpensConversation": {
                 "type": "boolean"
               },
               "hatsLineHeight": {
+                "type": "boolean"
+              },
+              "cursorlessCardCursor": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -144627,6 +144889,72 @@
         },
         "required": [
           "enabled"
+        ]
+      }
+    },
+    "inf:settings:cursorless-engine:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "wordSeparators": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\S$"
+            }
+          }
+        },
+        "required": [
+          "wordSeparators"
+        ]
+      }
+    },
+    "inf:settings:cursorless-engine:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "wordSeparators": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^\\S$"
+                }
+              }
+            },
+            "required": [
+              "wordSeparators"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "wordSeparators": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\S$"
+            }
+          }
+        },
+        "required": [
+          "wordSeparators"
         ]
       }
     },
@@ -149883,6 +150211,73 @@
         ]
       }
     },
+    "inf:secrets:keep-file": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "pass": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 255
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "bytes": {
+                "type": "string",
+                "maxLength": 11200000
+              },
+              "show": {
+                "type": "boolean",
+                "const": true
+              },
+              "template": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "pass"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "taken": {
+            "type": "boolean"
+          },
+          "words": {
+            "type": "string"
+          },
+          "template": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "taken"
+        ]
+      }
+    },
     "inf:secrets:bring": {
       "effect": "change",
       "reach": "views",
@@ -150616,6 +151011,9 @@
                 "copied": {
                   "type": "boolean",
                   "const": true
+                },
+                "dropped": {
+                  "type": "string"
                 },
                 "forTask": {
                   "type": "boolean",
@@ -151641,6 +152039,9 @@
                 "copied": {
                   "type": "boolean",
                   "const": true
+                },
+                "dropped": {
+                  "type": "string"
                 },
                 "forTask": {
                   "type": "boolean",
@@ -153182,6 +153583,9 @@
                   "type": "boolean",
                   "const": true
                 },
+                "dropped": {
+                  "type": "string"
+                },
                 "forTask": {
                   "type": "boolean",
                   "const": true
@@ -153906,6 +154310,380 @@
           "welcomedAt",
           "firstTurnAt",
           "gateOpen"
+        ]
+      }
+    },
+    "inf:run-web-view:state": {
+      "effect": "read",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "saved": {
+            "type": "boolean"
+          },
+          "fromLaunch": {
+            "type": "boolean"
+          },
+          "reach": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          },
+          "savedReach": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          },
+          "beside": {
+            "type": "boolean"
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "phoneLink": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "keyless": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on",
+          "saved",
+          "fromLaunch",
+          "reach",
+          "savedReach",
+          "beside",
+          "addresses",
+          "links",
+          "phoneLink",
+          "problem",
+          "keyless"
+        ]
+      }
+    },
+    "inf:run-web-view:set": {
+      "effect": "change",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "saved": {
+            "type": "boolean"
+          },
+          "fromLaunch": {
+            "type": "boolean"
+          },
+          "reach": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          },
+          "savedReach": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          },
+          "beside": {
+            "type": "boolean"
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "phoneLink": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "keyless": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on",
+          "saved",
+          "fromLaunch",
+          "reach",
+          "savedReach",
+          "beside",
+          "addresses",
+          "links",
+          "phoneLink",
+          "problem",
+          "keyless"
+        ]
+      }
+    },
+    "inf:run-web-view:reach": {
+      "effect": "change",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "saved": {
+            "type": "boolean"
+          },
+          "fromLaunch": {
+            "type": "boolean"
+          },
+          "reach": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          },
+          "savedReach": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          },
+          "beside": {
+            "type": "boolean"
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "phoneLink": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "keyless": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on",
+          "saved",
+          "fromLaunch",
+          "reach",
+          "savedReach",
+          "beside",
+          "addresses",
+          "links",
+          "phoneLink",
+          "problem",
+          "keyless"
+        ]
+      }
+    },
+    "inf:run-web-view:keyless": {
+      "effect": "change",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "saved": {
+            "type": "boolean"
+          },
+          "fromLaunch": {
+            "type": "boolean"
+          },
+          "reach": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          },
+          "savedReach": {
+            "type": "string",
+            "enum": [
+              "watch",
+              "full"
+            ]
+          },
+          "beside": {
+            "type": "boolean"
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "phoneLink": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "problem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "keyless": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on",
+          "saved",
+          "fromLaunch",
+          "reach",
+          "savedReach",
+          "beside",
+          "addresses",
+          "links",
+          "phoneLink",
+          "problem",
+          "keyless"
         ]
       }
     },
@@ -164256,6 +165034,8 @@
                       "hats",
                       "hats-type-at-cursor",
                       "hats-line-height",
+                      "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -164291,6 +165071,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "crew-finishes-declared",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -164976,6 +165757,8 @@
                       "hats",
                       "hats-type-at-cursor",
                       "hats-line-height",
+                      "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -165011,6 +165794,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "crew-finishes-declared",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -165915,6 +166699,8 @@
                       "hats",
                       "hats-type-at-cursor",
                       "hats-line-height",
+                      "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -165950,6 +166736,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "crew-finishes-declared",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -171832,6 +172619,9 @@
                   },
                   "needsFirstmate": {
                     "type": "string"
+                  },
+                  "readyForReview": {
+                    "type": "boolean"
                   },
                   "captainWordsFrom": {
                     "type": "string"
@@ -179130,6 +179920,20 @@
                             },
                             "replace": {
                               "type": "string"
+                            },
+                            "scope": {
+                              "type": "string"
+                            },
+                            "file": {
+                              "anyOf": [
+                                {
+                                  "type": "boolean",
+                                  "const": true
+                                },
+                                {
+                                  "type": "string"
+                                }
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -187586,6 +188390,10 @@
                     "addressException": {
                       "type": "boolean"
                     },
+                    "ollama": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "compaction": {
                       "type": "object",
                       "properties": {
@@ -187997,6 +188805,16 @@
                               "level",
                               "reached",
                               "levels"
+                            ]
+                          },
+                          "ollama": {
+                            "type": "string",
+                            "enum": [
+                              "old",
+                              "info",
+                              "window",
+                              "memory",
+                              "conflict"
                             ]
                           }
                         },
@@ -199975,6 +200793,8 @@
                       "hats",
                       "hats-type-at-cursor",
                       "hats-line-height",
+                      "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -200010,6 +200830,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "crew-finishes-declared",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -200695,6 +201516,8 @@
                       "hats",
                       "hats-type-at-cursor",
                       "hats-line-height",
+                      "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -200730,6 +201553,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "crew-finishes-declared",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -201494,6 +202318,8 @@
                       "hats",
                       "hats-type-at-cursor",
                       "hats-line-height",
+                      "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -201529,6 +202355,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "crew-finishes-declared",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -201883,6 +202710,23 @@
         ]
       }
     },
+    "inf:settings:cursorless-engine": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "wordSeparators": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\S$"
+            }
+          }
+        },
+        "required": [
+          "wordSeparators"
+        ]
+      }
+    },
     "inf:shell:preferences": {
       "payload": {
         "type": "object",
@@ -202056,10 +202900,16 @@
               "buildContents": {
                 "type": "boolean"
               },
+              "crewFinishesDeclared": {
+                "type": "boolean"
+              },
               "sendOpensConversation": {
                 "type": "boolean"
               },
               "hatsLineHeight": {
+                "type": "boolean"
+              },
+              "cursorlessCardCursor": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -209991,6 +210841,10 @@
                           "addressException": {
                             "type": "boolean"
                           },
+                          "ollama": {
+                            "type": "boolean",
+                            "const": true
+                          },
                           "compaction": {
                             "type": "object",
                             "properties": {
@@ -210402,6 +211256,16 @@
                                     "level",
                                     "reached",
                                     "levels"
+                                  ]
+                                },
+                                "ollama": {
+                                  "type": "string",
+                                  "enum": [
+                                    "old",
+                                    "info",
+                                    "window",
+                                    "memory",
+                                    "conflict"
                                   ]
                                 }
                               },
@@ -212995,6 +213859,10 @@
                           "addressException": {
                             "type": "boolean"
                           },
+                          "ollama": {
+                            "type": "boolean",
+                            "const": true
+                          },
                           "compaction": {
                             "type": "object",
                             "properties": {
@@ -213406,6 +214274,16 @@
                                     "level",
                                     "reached",
                                     "levels"
+                                  ]
+                                },
+                                "ollama": {
+                                  "type": "string",
+                                  "enum": [
+                                    "old",
+                                    "info",
+                                    "window",
+                                    "memory",
+                                    "conflict"
                                   ]
                                 }
                               },
@@ -219065,6 +219943,10 @@
                   "addressException": {
                     "type": "boolean"
                   },
+                  "ollama": {
+                    "type": "boolean",
+                    "const": true
+                  },
                   "compaction": {
                     "type": "object",
                     "properties": {
@@ -219476,6 +220358,16 @@
                             "level",
                             "reached",
                             "levels"
+                          ]
+                        },
+                        "ollama": {
+                          "type": "string",
+                          "enum": [
+                            "old",
+                            "info",
+                            "window",
+                            "memory",
+                            "conflict"
                           ]
                         }
                       },
@@ -220945,6 +221837,15 @@
                   "minLength": 1,
                   "maxLength": 256
                 },
+                "simpleOnlyModels": {
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
                 "homeChecks": {
                   "maxItems": 100,
                   "type": "array",
@@ -221331,6 +222232,10 @@
                 },
                 "addressException": {
                   "type": "boolean"
+                },
+                "ollama": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "compaction": {
                   "type": "object",
@@ -221744,6 +222649,16 @@
                           "reached",
                           "levels"
                         ]
+                      },
+                      "ollama": {
+                        "type": "string",
+                        "enum": [
+                          "old",
+                          "info",
+                          "window",
+                          "memory",
+                          "conflict"
+                        ]
                       }
                     },
                     "required": [
@@ -221853,6 +222768,16 @@
                   "enum": [
                     "address",
                     "list"
+                  ]
+                },
+                "ollama": {
+                  "type": "string",
+                  "enum": [
+                    "old",
+                    "info",
+                    "window",
+                    "memory",
+                    "conflict"
                   ]
                 }
               },
@@ -222007,6 +222932,10 @@
             },
             "addressException": {
               "type": "boolean"
+            },
+            "ollama": {
+              "type": "boolean",
+              "const": true
             },
             "compaction": {
               "type": "object",
@@ -222419,6 +223348,16 @@
                       "level",
                       "reached",
                       "levels"
+                    ]
+                  },
+                  "ollama": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "info",
+                      "window",
+                      "memory",
+                      "conflict"
                     ]
                   }
                 },
@@ -222678,6 +223617,10 @@
             "addressException": {
               "type": "boolean"
             },
+            "ollama": {
+              "type": "boolean",
+              "const": true
+            },
             "compaction": {
               "type": "object",
               "properties": {
@@ -223089,6 +224032,16 @@
                       "level",
                       "reached",
                       "levels"
+                    ]
+                  },
+                  "ollama": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "info",
+                      "window",
+                      "memory",
+                      "conflict"
                     ]
                   }
                 },
@@ -223255,6 +224208,10 @@
             "addressException": {
               "type": "boolean"
             },
+            "ollama": {
+              "type": "boolean",
+              "const": true
+            },
             "compaction": {
               "type": "object",
               "properties": {
@@ -223666,6 +224623,16 @@
                       "level",
                       "reached",
                       "levels"
+                    ]
+                  },
+                  "ollama": {
+                    "type": "string",
+                    "enum": [
+                      "old",
+                      "info",
+                      "window",
+                      "memory",
+                      "conflict"
                     ]
                   }
                 },

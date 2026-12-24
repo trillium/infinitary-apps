@@ -12,6 +12,7 @@ import {
 } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import { waitCap } from "./helpers/loadClock.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // Intent (FORK-765, part hotfix-build): scripts/app-hotfix.sh builds the running bundle's own commit
@@ -20,7 +21,12 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 // stops and says the captain must be asked. It runs here on a scratch repository, a stand-in
 // build and the real app-switch.sh install, under a scratch home.
 
-vi.setConfig({ testTimeout: 60_000 });
+const BUDGET_MS = 60_000;
+vi.setConfig({ testTimeout: BUDGET_MS });
+// spawnSync holds the event loop, so the test's own limit cannot end a script that hangs: the
+// script carries the wall cap the test's budget gets (docs/test-cohorts.md, "Budgets"), not a
+// wall-clock limit of its own, which would end a script a busy Mac is only holding.
+const SCRIPT_MS = waitCap(BUDGET_MS);
 
 const script = resolve("scripts/app-hotfix.sh");
 const realSwitch = resolve("scripts/app-switch.sh");
@@ -189,7 +195,7 @@ function hotfix(
         PATH: `${join(w.root, "clock")}:${process.env.PATH}`,
         ...env,
       },
-      timeout: 45_000,
+      timeout: SCRIPT_MS,
       killSignal: "SIGKILL",
     },
   );
@@ -309,7 +315,7 @@ describe.runIf(onMac)("scripts/app-hotfix.sh", () => {
       {
         encoding: "utf8",
         env: { ...GIT_ENV, HOME: w.root, PATH: `${bin}:${process.env.PATH}` },
-        timeout: 45_000,
+        timeout: SCRIPT_MS,
         killSignal: "SIGKILL",
       },
     );
@@ -341,11 +347,18 @@ describe.runIf(onMac)("scripts/app-hotfix.sh", () => {
   it("says why git failed when a commit cannot be applied for a reason other than a conflict", () => {
     const w = world();
     const fix = w.edit("fix", "app.txt", "one\ntwo\nthree fixed\n");
-    // A signing program that fails stops the cherry-pick's commit without any conflict.
-    git(w.repo, "config", "commit.gpgsign", "true");
-    git(w.repo, "config", "gpg.program", "false");
-    const r = hotfix(w, [fix]);
-    expect(r.status).toBe(1);
+    // A signing program that fails stops the cherry-pick's commit without any conflict. The test run
+    // turns signing off in git's environment config (tests/helpers/runnerGitSettings.ts), which
+    // outranks every settings file, so the case turns it on in entries after the run's, read last.
+    const n = Number(process.env.GIT_CONFIG_COUNT ?? "0");
+    const r = hotfix(w, [fix], [], {
+      GIT_CONFIG_COUNT: String(n + 2),
+      [`GIT_CONFIG_KEY_${n}`]: "commit.gpgsign",
+      [`GIT_CONFIG_VALUE_${n}`]: "true",
+      [`GIT_CONFIG_KEY_${n + 1}`]: "gpg.program",
+      [`GIT_CONFIG_VALUE_${n + 1}`]: "false",
+    });
+    expect(r.status, r.stderr + r.stdout).toBe(1);
     expect(r.stderr).toContain("not by a conflict");
     expect(r.stderr).toMatch(/sign/i);
     expect(r.stderr).not.toContain("already there");

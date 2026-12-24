@@ -32,6 +32,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/SimulatorStable.entitlements",
     "ios/Infinitary/SimulatorStableNotifications.entitlements",
     "ios/Infinitary/SimulatorStableWidget.entitlements",
+    // The upstream release both fork variants take their version and Home Screen name from.
+    "ios/Infinitary/UpstreamRelease.xcconfig",
     "ios/Infinitary/InfinitaryApp/Assets.xcassets/Contents.json",
     "ios/Infinitary/InfinitaryApp/Assets.xcassets/LaunchBackground.colorset/Contents.json",
     "ios/Infinitary/InfinitaryApp/Fonts/Font-licenses.txt",
@@ -430,6 +432,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "tests/helpers/phoneTaskFiles.ts",
   ] },
   { parts: [...family("talk"), "tasks-rest", ...family("task")], files: [
+    "ios/Infinitary/InfinitaryApp/PhoneRecordPin.swift",
     "ios/Infinitary/InfinitaryApp/PhoneTaskRecord.swift",
     "ios/Infinitary/InfinitaryApp/PhoneTasks.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneRowMoves.swift",

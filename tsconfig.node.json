@@ -31,7 +31,14 @@
     "src/main/**/*.ts",
     "src/preload/**/*.ts",
     "src/shared/**/*.ts",
+    // Infinitary Listen's main process, preload and shared readers (docs/listen.md).
+    "src/listen/main/**/*.ts",
+    "src/listen/preload/**/*.ts",
+    "src/listen/shared/**/*.ts",
+    // The risk chart's geometry, which Listen's main process draws a merge card's risk chart from.
+    "src/renderer/src/design/cards/riskRadar.ts",
     "electron.vite.config.ts",
+    "electron.vite.listen.config.ts",
     "vitest.config.ts",
     "scripts/**/*.ts",
     // The docs site's languages; its scripts and checks read them here (docs/docs-site.md, "Languages").
@@ -161,7 +168,6 @@
     // Numbers the e2e specs read from their owner: the frame watchdog's pace
     // and misses, and the knowledge graph's camera steps.
     "src/renderer/src/plugins/frames/frameController.ts",
-    "src/renderer/src/plugins/frames/frameAnswerValues.ts",
     "src/renderer/src/plugins/frames/frameHatsAsk.ts",
     "src/renderer/src/app/draftSync.ts",
     "src/renderer/src/plugins/frames/frameLink.ts",

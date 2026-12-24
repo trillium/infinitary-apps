@@ -101,6 +101,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import com.getinfinitary.kit.CardReading
 import com.getinfinitary.kit.PhoneMessageHint
 import com.getinfinitary.kit.PhoneCard
 import com.getinfinitary.kit.PhoneMessages
@@ -179,8 +180,8 @@ fun PhoneWorkspace(
     // The reach line's and the focus row's height under the bar, which the new card's notice sits below.
     var underBar by remember { mutableStateOf(0.dp) }
     val haze = remember { HazeState() }
-    // A card's sound clip pauses when the captain leaves the app, as on the iPhone; their next press plays it on.
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { CardSound.pause() }
+    // A card's sound clip and a reading pause when the captain leaves the app, as on the iPhone; their next press plays on.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { CardSound.pause(); CardReader.handle(CardReading.Event.LeftFront) }
     val call by session.call.shown.collectAsState()
     val window = LocalActivity.current
     // Android keeps the microphone from an app out of sight, so a call ends as the captain leaves; a window made again
@@ -459,6 +460,8 @@ fun PhoneWorkspace(
                 PhoneKeyCommand.NextQuestion, PhoneKeyCommand.PreviousQuestion -> homeUp && CardQuestionKeys.step(back = event.isShiftPressed)
                 // Turns the shown card over to its thread or back, while Home shows with nothing over it.
                 PhoneKeyCommand.TurnCard -> homeUp && CardTurnKeys.press()
+                // Ctrl+Alt+S reads the shown card aloud or stops it, as Option-Command-S does on the iPhone.
+                PhoneKeyCommand.ReadCard -> event.nativeKeyEvent.repeatCount == 0 && homeUp && CardReadKeys.press()
                 // Ctrl+[ goes back where Back would: from a record over Home or in the panel's place. A record holding the
                 // focus answers it itself (`TaskRecord`), and Settings in its own sheet.
                 PhoneKeyCommand.Back -> when {

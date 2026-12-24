@@ -19,6 +19,7 @@ import { requestCharacterEmote } from "../character/emoteSignal";
 import { stageNow } from "../character/stageClock";
 import { changesOff, changesOffWords, isView, linkCameBack } from "../devices/viewWords";
 import { rereadCheatsheet } from "../hats/cheatsheetState";
+import { rereadCursorlessEngine } from "../hats/cursorlessEngineState";
 import { rereadHats } from "../hats/hatsState";
 import {
   beginPointing,
@@ -410,6 +411,7 @@ function readOnceAgain(): void {
   readBrowserPolicy();
   rereadHats();
   rereadCheatsheet();
+  rereadCursorlessEngine();
 }
 
 function readBoard(): Promise<void> {

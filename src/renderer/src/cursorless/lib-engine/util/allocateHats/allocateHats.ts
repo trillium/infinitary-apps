@@ -16,7 +16,7 @@ import type {
 } from "../../tokenGraphemeSplitter";
 import { chooseTokenHat } from "./chooseTokenHat";
 import { getHatRankingContext } from "./getHatRankingContext";
-import { getRankedTokens } from "./getRankedTokens";
+import { getRankedTokens, type SharedRanking } from "./getRankedTokens";
 
 export interface HatCandidate {
   grapheme: Grapheme;
@@ -34,6 +34,7 @@ interface AllocateHatsOptions {
   hatStability: HatStability;
   activeTextEditor: TextEditor | undefined;
   visibleTextEditors: readonly TextEditor[];
+  sharedRanking?: SharedRanking;
 }
 
 /**
@@ -64,6 +65,7 @@ export function allocateHats({
   hatStability,
   activeTextEditor,
   visibleTextEditors,
+  sharedRanking,
 }: AllocateHatsOptions): TokenHat[] {
   /**
    * Maps from tokens to their forced hat, if any
@@ -85,6 +87,7 @@ export function allocateHats({
     activeTextEditor,
     visibleTextEditors,
     forcedHatMap,
+    sharedRanking,
   );
 
   /**

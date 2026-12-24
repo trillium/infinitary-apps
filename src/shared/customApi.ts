@@ -58,6 +58,14 @@ export const customApiFailureCategorySchema = z.enum([
   "context-limit",
 ]);
 export type CustomApiFailureCategory = z.infer<typeof customApiFailureCategorySchema>;
+/**
+ * Why an Ollama connection's model was refused on its native path, beside a
+ * category: `old` an Ollama older than 0.34.2, `window` a model trained for
+ * less than 65,536 tokens, `memory` no room in the server's graphics memory
+ * for that window, `conflict` an existing alias set up differently.
+ */
+export const customOllamaIssueSchema = z.enum(["old", "info", "window", "memory", "conflict"]);
+export type CustomOllamaIssue = z.infer<typeof customOllamaIssueSchema>;
 export const customProtocolSchema = z.enum([
   "openai-completions",
   "openai-responses",
@@ -381,6 +389,11 @@ export type CustomApiInput = z.infer<typeof customApiInputSchema>;
  */
 export const customApiConnectInputSchema = customApiInputSchema.omit({ mode: true }).extend({
   /**
+   * The ids of lines kept to Simple work only (`docs/routing.md`, "Simple work only"),
+   * set on the saved connection's slot record at Save, never kept in the connection.
+   */
+  simpleOnlyModels: z.array(z.string().min(1).max(256)).max(100).optional(),
+  /**
    * On a computer that runs work, Use or Approve again from one of the first
    * mate's computer's connections: each model line whose check counts there,
    * as that computer holds it, with what its check found. Never a key, a
@@ -500,6 +513,11 @@ export const customApiViewSchema = z.object({
   allowStorageDefault: z.boolean(),
   /** The person made an exception for this address's DNS answers. */
   addressException: z.boolean().optional(),
+  /**
+   * The server answers as Ollama: a draft's model lines take their sizes from
+   * the prepared model, so Save needs none typed.
+   */
+  ollama: z.literal(true).optional(),
   compaction: customCompactionSchema.optional(),
   /**
    * A connection approved from the connection file: its key there, and
@@ -554,6 +572,8 @@ export const customApiViewSchema = z.object({
       settingsRefused: z.literal(true).optional(),
       /** The check ran out of time at this reasoning level, after the ones before it passed. */
       timedOutAt: customCheckTimeoutSchema.optional(),
+      /** The server answers as Ollama and refused this model on its native path. */
+      ollama: customOllamaIssueSchema.optional(),
     }),
   ),
 });
@@ -575,6 +595,8 @@ export const customApiFailureSchema = z.object({
   suggestion: z.string().optional(),
   /** `address`: the address, key or form was refused; `list`: the server's model list failed. */
   stage: z.enum(["address", "list"]),
+  /** The server answers as Ollama and this refusal is its own (an Ollama too old for the native path). */
+  ollama: customOllamaIssueSchema.optional(),
 });
 export type CustomApiFailure = z.infer<typeof customApiFailureSchema>;
 /**

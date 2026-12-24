@@ -1181,6 +1181,7 @@
     "other": "Đã xóa {count} tác vụ."
   },
   "settingsGeneralWebView": "Chế độ xem web",
+  "settingsGeneralWebViewBeside": "Thuyền phó của bạn chạy nền trên máy tính này, nên cửa sổ này hiển thị chế độ xem web của lần chạy đó và các liên kết của nó.",
   "settingsGeneralWebViewCode": "Mã của liên kết chế độ xem web, để mở bằng camera điện thoại",
   "settingsGeneralWebViewCopied": "Đã sao chép",
   "settingsGeneralWebViewCopy": "Sao chép liên kết",
@@ -1192,6 +1193,10 @@
   "settingsGeneralWebViewListeningWatch": "Đang lắng nghe tại {addresses}. Một trang chỉ được xem.",
   "settingsGeneralWebViewNoTailnet": "Máy tính này không có địa chỉ Tailscale, nên chỉ máy này mở được.",
   "settingsGeneralWebViewProblem": "Chế độ xem web không bật được: {reason}",
+  "settingsGeneralWebViewReach": "Quyền của trang",
+  "settingsGeneralWebViewReachDescription": "Quan sát cho phép trang chỉ đọc. Hành động như bạn cho phép trang làm mọi việc bạn làm được. Đổi khi chế độ xem web đang bật sẽ khởi động lại với các liên kết mới.",
+  "settingsGeneralWebViewReachFull": "Hành động như bạn",
+  "settingsGeneralWebViewReachWatch": "Quan sát",
   "settingsGeneralYourPanels": "Bảng của bạn",
   "settingsGeneralYourPanelsOn": "Các bảng thuyền phó đã xây dựng cho bạn và những bảng bạn tự thêm. Tắt sẽ hạ tất cả xuống cho đến khi bạn bật lại.",
   "settingsGeneralYourPanelsSafeMode": "Đã tự tắt sau khi ứng dụng đóng hai lần ngay sau khi khởi chạy. Hãy bật lại khi bạn sẵn sàng.",

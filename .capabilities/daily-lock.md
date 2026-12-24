@@ -23,4 +23,4 @@ Upstream has no lock of any kind over its window or phone app.
 
 ## For the merge
 
-Keep. The edits to upstream files are small hooks: App.tsx returns the cover early, HomeMate takes `covered`, shellCommands refuses commands, mainWindow takes the door's switch from commandServerSwitch.ts, and ReadOnlySession.swift reads the lock among the reach reads.
+Keep. The edits to upstream files are small hooks: App.tsx keeps one tree, folding the rails as Settings does, leaving out each covered part on `locked` and drawing the cover over it, HomeMate takes `covered`, shellCommands refuses commands, mainWindow takes the door's switch from commandServerSwitch.ts, and ReadOnlySession.swift reads the lock among the reach reads.

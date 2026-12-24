@@ -7,8 +7,12 @@ import { DAILY_LOCK_ANSWERS } from "../../src/shared/dailyLock";
 import { dailyLockLines } from "../../src/shared/dailyLockActions";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
+import { MOCK_PANEL_ID, MOCK_PANEL_REPORT, MOCK_PANEL_TITLE } from "./crewScripts";
 import { launchApp } from "./launch";
+import { promptInput } from "./prompt";
+import { providerMessages } from "./providerRequest";
 import { newestFeedLine } from "./rails";
+import { PERSONAL_PANEL_PROMPT_MARKER, personalPanels } from "./scenarios/personalPanels";
 import { linkOf } from "./webViewLink";
 import { pressWindowKey } from "./windowKeys";
 
@@ -93,6 +97,49 @@ for (const hats of [false, true])
       await close();
     }
   });
+
+test("a crewmate photographs and places a panel while the lock shows", async () => {
+  test.setTimeout(300_000);
+  const { page, mockProvider, close } = await launchApp({
+    withMockProvider: true,
+    scenarios: [personalPanels],
+    dailyLock: true,
+  });
+  try {
+    const cover = page.locator("[data-daily-lock]");
+    await page.evaluate(() => window.infinitary.dailyLock.set(false));
+    const input = promptInput(page);
+    await input.fill(`${PERSONAL_PANEL_PROMPT_MARKER} ${MOCK_PANEL_TITLE}`);
+    await input.press("Enter");
+    // Locked again before the crewmate has built anything: all its panel work runs under the cover.
+    await page.evaluate(() => window.infinitary.dailyLock.set(true));
+    await expect(cover).toBeVisible();
+    const captures = () =>
+      (mockProvider?.requestBodies() ?? [])
+        .map((body) =>
+          providerMessages(body)
+            .filter((message) => message.role === "tool")
+            .map((message) => message.text)
+            .filter((text) => text.startsWith(`Captured "${MOCK_PANEL_ID}"`)),
+        )
+        .reduce((most, each) => (each.length > most.length ? each : most), []);
+    await expect
+      .poll(() => mockProvider?.requestBodies().some((body) => body.includes(MOCK_PANEL_REPORT)), {
+        timeout: 180_000,
+      })
+      .toBe(true);
+    const [draft, placed] = captures();
+    expect(draft).toContain("drawn out of sight");
+    expect(placed).toContain("docked on the captain's rail");
+    await expect(cover).toBeVisible();
+
+    await page.keyboard.press("Enter");
+    await expect(cover).toHaveCount(0);
+    await expect(page.locator(`[data-rail] [data-side-panel="${MOCK_PANEL_ID}"]`)).toBeVisible();
+  } finally {
+    await close();
+  }
+});
 
 test("a press in a browser on the web view opens the window with it", async () => {
   const port = await claimedPort();

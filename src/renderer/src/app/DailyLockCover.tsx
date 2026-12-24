@@ -7,7 +7,6 @@ import { thisDesktop } from "../design/core/desktop";
 import { isTouchOnly } from "../design/core/device";
 import { focusWithRing } from "../design/focus";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
-import { followDailyLockFailures } from "./dailyLockKeys";
 import { confirmDailyLock } from "./dailyLockState";
 import { WindowControls } from "./TopBar";
 import "./dailyLock.css";
@@ -37,7 +36,6 @@ export function DailyLockCover() {
   const button = useRef<HTMLButtonElement>(null);
   const running = useRunningTasks();
   const [failure, setFailure] = useState<string | null>(null);
-  useEffect(() => followDailyLockFailures((error) => setFailure(wordsOf(error))), []);
   // Again when the window comes back to the front, so Return always has the button.
   useEffect(() => {
     const focus = () => {
@@ -56,6 +54,7 @@ export function DailyLockCover() {
         <p>{m.dailyLockBody()}</p>
         <Button
           ref={button}
+          data-daily-lock-confirm=""
           variant="primary"
           onClick={() => {
             setFailure(null);

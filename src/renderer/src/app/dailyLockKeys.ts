@@ -1,20 +1,10 @@
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { isWebViewPage } from "../webView/webViewPage";
-import { confirmDailyLock, dailyLocked } from "./dailyLockState";
+import { dailyLocked } from "./dailyLockState";
 import { useShellStore } from "./store";
 
 /** Quit, hide, minimize and close stay the system's while the cover shows. */
 const SYSTEM_KEYS = new Set(["q", "h", "m", "w"]);
-
-/** A confirmation by key that failed, for the cover to say: this listener draws nothing itself. */
-let listener: ((error: unknown) => void) | null = null;
-
-export function followDailyLockFailures(next: (error: unknown) => void): () => void {
-  listener = next;
-  return () => {
-    if (listener === next) listener = null;
-  };
-}
 
 /**
  * While the cover shows, Return and Space confirm and every other key of the
@@ -45,7 +35,8 @@ export function followDailyLockKeys(): () => void {
       !event.ctrlKey &&
       !event.altKey
     )
-      void confirmDailyLock().catch((error: unknown) => listener?.(error));
+      // The cover's own button, so a key and a click share one confirmation and one failure line.
+      document.querySelector<HTMLButtonElement>("[data-daily-lock-confirm]")?.click();
   };
   window.addEventListener("keydown", take, true);
   window.addEventListener("keyup", take, true);

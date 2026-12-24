@@ -1,10 +1,9 @@
 import { heldProjectFocus, projectFocus } from "../../app/projectFocus";
 import { useShellStore } from "../../app/store";
-import type { SidePanelContribution } from "../contributions";
 import { pluginHost, useContributions } from "../host";
 import { emitPanelCard } from "../panelCards";
+import { railStore } from "../railStore";
 import { boardOnScreen } from "../reads/appExecutor";
-import type { ContributionRegistry } from "../registry";
 
 /**
  * Pointing at a project from the app's own surfaces (docs/project-cards.md):
@@ -22,13 +21,6 @@ const CARD_PREFIX = "project:";
 
 /** A project's card id on the stack; it is one card per project, so a second open brings it forward. */
 export const projectCardKey = (projectId: string): string => `${CARD_PREFIX}${projectId}`;
-
-/** Whether the window has the Projects panel's card to open now. */
-export function projectCardsHere(
-  panels: Pick<ContributionRegistry<SidePanelContribution>, "get"> = pluginHost.sidePanels,
-): boolean {
-  return panels.get(PROJECTS_PANEL)?.cards?.[CARD_VIEW] !== undefined;
-}
 
 export function useProjectCardsHere(): boolean {
   return useContributions(pluginHost.sidePanels).some(
@@ -134,9 +126,21 @@ export function startProjectCardFocus(): () => void {
       projectFocus.pick(card.before);
     }
   };
-  for (const id of [...held.keys()]) if (!known.has(id)) release(id);
-  writeHeld(held);
-  return useShellStore.subscribe((state) => {
+  const releaseLeftovers = () => {
+    for (const id of [...held.keys()]) if (!known.has(id)) release(id);
+    writeHeld(held);
+  };
+  // The saved focus is the layout's, which reads null until the core's record is adopted.
+  let stopWaiting = () => {};
+  if (railStore.hydrated()) releaseLeftovers();
+  else {
+    stopWaiting = railStore.subscribe(() => {
+      if (!railStore.hydrated()) return;
+      stopWaiting();
+      releaseLeftovers();
+    });
+  }
+  const stopStore = useShellStore.subscribe((state) => {
     const now = openCards(state.records);
     for (const id of now) {
       if (!known.has(id)) {
@@ -147,4 +151,8 @@ export function startProjectCardFocus(): () => void {
     known = now;
     writeHeld(held);
   });
+  return () => {
+    stopWaiting();
+    stopStore();
+  };
 }

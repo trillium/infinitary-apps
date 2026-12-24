@@ -54,6 +54,7 @@ Opening a card focuses the window on that project while the card is open (the ca
 The card goes up first and the focus after, so the focus the window had is known when the card appears.
 Hide lets go: the focus the window had before comes back, but only while the window is still focused on the card's project, so a focus the person changed meanwhile is kept (`startProjectCardFocus`).
 Paging away from the card keeps it and its focus.
+A hidden card hands the focus it found to any card opened over it that names its project, so the last Hide never restores a project whose card is gone. The window's storage keeps which focus each open card set, and the next start lets go of one a card set before the window closed, once the saved layout is read, since the stack starts empty and the focus reads as All projects until then.
 Opening a card that is already open, or one of the project the window is already focused on, changes nothing to let go of.
 
 ## The switch

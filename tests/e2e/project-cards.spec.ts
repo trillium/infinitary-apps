@@ -7,7 +7,7 @@ import { panelBody, panelElement } from "./frames";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { shownPanelCardBody } from "./panelCards";
-import { taskKeyLinks, taskKeyPart } from "./rails";
+import { recordCard, taskKeyLinks, taskKeyPart } from "./rails";
 import { shownEntry } from "./stack";
 import { pressKey } from "./windowKeys";
 
@@ -95,7 +95,7 @@ test("a row of the Projects panel puts up the project's card, and Escape lets it
     // An arrow moves between the card's own controls.
     const stops = body.locator("[data-project-stop]");
     await pressKey(stops.first(), "ArrowDown");
-    await expect(stops.first()).not.toBeFocused();
+    await expect(stops.nth(1)).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(entry).toHaveCount(0);
   } finally {
@@ -115,7 +115,7 @@ test("the project part of a task key opens the card and its number part the task
     const key = taskKeyLinks(page).filter({ hasText: running.key }).first();
     await expect(key).toBeVisible({ timeout: 30_000 });
     await taskKeyPart(key, "number").click();
-    await expect(shownEntry(page)).toContainText("Print the spring posters");
+    await expect(recordCard(page)).toBeVisible();
     await page.keyboard.press("Escape");
     await taskKeyPart(key, "project").click();
     await expect(shownEntry(page).locator(`[data-panel-card^="${PANEL}/project:"]`)).toBeVisible();

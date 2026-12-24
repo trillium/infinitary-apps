@@ -9,6 +9,7 @@ import { resizeWindow } from "./layout";
 import { shownPanelCardBody } from "./panelCards";
 import { taskKeyLinks, taskKeyPart } from "./rails";
 import { shownEntry } from "./stack";
+import { pressKey } from "./windowKeys";
 
 /**
  * A project's card (docs/project-cards.md; FORK-1282's approved part 1): "having a card to go to
@@ -93,8 +94,7 @@ test("a row of the Projects panel puts up the project's card, and Escape lets it
     ).toBeVisible();
     // An arrow moves between the card's own controls.
     const stops = body.locator("[data-project-stop]");
-    await stops.first().focus();
-    await page.keyboard.press("ArrowDown");
+    await pressKey(stops.first(), "ArrowDown");
     await expect(stops.first()).not.toBeFocused();
     await page.keyboard.press("Escape");
     await expect(entry).toHaveCount(0);

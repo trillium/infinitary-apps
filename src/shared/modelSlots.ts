@@ -295,6 +295,7 @@ export const TRACKED_FAMILIES: Readonly<
  * generation (docs/model-lists.md); an entry here is how a person answers
  * that failure without moving the default. Keyed provider, then starter id.
  */
+// i18n-exempt: text that is not shown - only the catalog checks and their tests read these reasons
 export const HELD_BACK: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   "anthropic-claude": {
     "claude-opus-5-5":

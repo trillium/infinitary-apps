@@ -1,7 +1,7 @@
 # A command goes back to the last card you used
 
 - Status: kept (compared with upstream v0.8.20 205dcebba, the release the fork carries)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `b36974bf5`
 - Upstream change: none
 - Present in the tree: `src/renderer/src/app/cardBack.ts` `src/renderer/src/app/cardBack.test.ts` `src/shared/contract-changes/card-back.md` `talon/infinitary_card_back.talon` `tests/talon-card-back.test.ts` `tests/browser/card-back-list-column.test.tsx` `tests/e2e/card-back.spec.ts`
 

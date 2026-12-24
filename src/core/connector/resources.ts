@@ -1,0 +1,78 @@
+import { ToolRefused } from "./toolRefusals";
+
+/**
+ * The resources a service reads and subscribes to (docs/connector.md,
+ * "Resources"): two fixed ones and two by template, each the same data its
+ * tool answers.
+ */
+export const CONNECTOR_RESOURCES = [
+  {
+    uri: "infinitary://cards",
+    name: "cards",
+    title: "Open cards",
+    description: "The open cards with their version, as the cards tool lists them.",
+    mimeType: "application/json",
+  },
+  {
+    uri: "infinitary://conversation",
+    name: "conversation",
+    title: "Conversation with the first mate",
+    description: "The newest page of the conversation with the first mate.",
+    mimeType: "application/json",
+  },
+] as const;
+
+export const CONNECTOR_RESOURCE_TEMPLATES = [
+  {
+    uriTemplate: "infinitary://card/{id}",
+    name: "card",
+    title: "One card",
+    description:
+      "One card by id with its words, buttons, questions, version and thread; an ended card reads as its past card.",
+    mimeType: "application/json",
+  },
+  {
+    uriTemplate: "infinitary://task/{key}",
+    name: "task",
+    title: "One task",
+    description: "One task by key: its goal, state and what it waits on.",
+    mimeType: "application/json",
+  },
+] as const;
+
+const CARD_URI = /^infinitary:\/\/card\/([^/?#]+)$/;
+const TASK_URI = /^infinitary:\/\/task\/([^/?#]+)$/;
+
+/** A template's value as the client percent-encoded it, within the tool input's own bound. */
+function segmentOf(pattern: RegExp, uri: string, max: number): string | undefined {
+  const raw = pattern.exec(uri)?.[1];
+  if (raw === undefined) return undefined;
+  try {
+    const value = decodeURIComponent(raw);
+    return value.length > 0 && value.length <= max ? value : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The tool and input that read a resource. */
+export function resourceTool(uri: string): [name: string, input: Record<string, unknown>] {
+  if (uri === "infinitary://cards") return ["cards", {}];
+  if (uri === "infinitary://conversation") return ["conversation", {}];
+  const card = segmentOf(CARD_URI, uri, 128);
+  if (card !== undefined) return ["card", { card, full: true, thread: true }];
+  const task = segmentOf(TASK_URI, uri, 64);
+  if (task !== undefined) return ["task", { key: task }];
+  throw new ToolRefused(
+    `${uri} is not a resource of this server; resources/list and resources/templates/list name them`,
+  );
+}
+
+/** Whether a URI names one of the connector's resources; existence is the read's to say. */
+export function isResourceUri(uri: string): boolean {
+  return (
+    CONNECTOR_RESOURCES.some((one) => one.uri === uri) ||
+    segmentOf(CARD_URI, uri, 128) !== undefined ||
+    segmentOf(TASK_URI, uri, 64) !== undefined
+  );
+}

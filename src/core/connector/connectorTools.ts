@@ -1,6 +1,5 @@
 import { randomUUID } from "node:crypto";
 import { ANYTHING_ELSE_ANSWER, CARD_WRITTEN_MAX, type CardAnswer } from "@shared/cardAnswers";
-import { CARD_MEDIA_TYPES } from "@shared/cardPictures";
 import {
   CARD_SEARCH_LIMIT_MAX,
   type CardSearchAnswer,
@@ -60,6 +59,8 @@ import {
   WHO_ALLOWS,
 } from "./connectorConsentWords";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
+import { cardMediaContent } from "./mediaContent";
+import { resourceTool } from "./resources";
 import {
   PicturedAnswer,
   type ScreenshotAsk,
@@ -118,97 +119,6 @@ export type ConnectorHost = {
 
 export { ToolConflict, ToolRefused };
 
-/** One item of an MCP tool result's content (the 2025-06-18 schema's text, image, audio and embedded resource). */
-export type McpContent =
-  | { type: "text"; text: string }
-  | { type: "image" | "audio"; data: string; mimeType: string }
-  | {
-      type: "resource";
-      resource: { uri: string; mimeType: string; blob: string };
-    };
-
-/** A tool's answer that is MCP content as it stands, such as a picture a client shows, never JSON text. */
-export class ToolContent {
-  constructor(readonly content: McpContent[]) {}
-}
-
-/**
- * The resources a service reads and subscribes to (docs/connector.md,
- * "Resources"): two fixed ones and two by template, each the same data its
- * tool answers.
- */
-export const CONNECTOR_RESOURCES = [
-  {
-    uri: "infinitary://cards",
-    name: "cards",
-    title: "Open cards",
-    description: "The open cards with their version, as the cards tool lists them.",
-    mimeType: "application/json",
-  },
-  {
-    uri: "infinitary://conversation",
-    name: "conversation",
-    title: "Conversation with the first mate",
-    description: "The newest page of the conversation with the first mate.",
-    mimeType: "application/json",
-  },
-] as const;
-
-export const CONNECTOR_RESOURCE_TEMPLATES = [
-  {
-    uriTemplate: "infinitary://card/{id}",
-    name: "card",
-    title: "One card",
-    description:
-      "One card by id with its words, buttons, questions, version and thread; an ended card reads as its past card.",
-    mimeType: "application/json",
-  },
-  {
-    uriTemplate: "infinitary://task/{key}",
-    name: "task",
-    title: "One task",
-    description: "One task by key: its goal, state and what it waits on.",
-    mimeType: "application/json",
-  },
-] as const;
-
-const CARD_URI = /^infinitary:\/\/card\/([^/?#]+)$/;
-const TASK_URI = /^infinitary:\/\/task\/([^/?#]+)$/;
-
-/** A template's value as the client percent-encoded it, within the tool input's own bound. */
-function segmentOf(pattern: RegExp, uri: string, max: number): string | undefined {
-  const raw = pattern.exec(uri)?.[1];
-  if (raw === undefined) return undefined;
-  try {
-    const value = decodeURIComponent(raw);
-    return value.length > 0 && value.length <= max ? value : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-/** The tool and input that read a resource. */
-function resourceTool(uri: string): [name: string, input: Record<string, unknown>] {
-  if (uri === "infinitary://cards") return ["cards", {}];
-  if (uri === "infinitary://conversation") return ["conversation", {}];
-  const card = segmentOf(CARD_URI, uri, 128);
-  if (card !== undefined) return ["card", { card, full: true, thread: true }];
-  const task = segmentOf(TASK_URI, uri, 64);
-  if (task !== undefined) return ["task", { key: task }];
-  throw new ToolRefused(
-    `${uri} is not a resource of this server; resources/list and resources/templates/list name them`,
-  );
-}
-
-/** Whether a URI names one of the connector's resources; existence is the read's to say. */
-export function isResourceUri(uri: string): boolean {
-  return (
-    CONNECTOR_RESOURCES.some((one) => one.uri === uri) ||
-    segmentOf(CARD_URI, uri, 128) !== undefined ||
-    segmentOf(TASK_URI, uri, 64) !== undefined
-  );
-}
-
 export type Card = {
   id: string;
   title: string;
@@ -266,8 +176,6 @@ function taskLine(task: TaskRow): Record<string, unknown> {
 const CALL_WAIT_SECONDS = 50;
 /** How long show_card waits for the screen to say it shows the card, in milliseconds. */
 const SHOWN_WAIT_MS = 5_000;
-/** How much of a recording or a file one card_media read answers by default, under the door's piece of 1 MiB. */
-const MEDIA_PIECE = 1_000_000;
 
 const text = (max = 20_000) => z.string().min(1).max(max);
 const answer = z.strictObject({
@@ -325,43 +233,6 @@ export function served(tool: Tool, allowed: Pick<Allowed, "abilities" | "grants"
 }
 
 type Caller = { service: string; channelsSeen?: string[] };
-
-const AUDIO_TYPES: readonly string[] = [
-  CARD_MEDIA_TYPES.m4a,
-  CARD_MEDIA_TYPES.mp3,
-  CARD_MEDIA_TYPES.wav,
-];
-
-/**
- * A recording's or a file's piece as MCP content: a whole GIF or sound clip
- * as the client shows it, anything else or any part as an embedded resource
- * with a line giving its size and where the next part starts.
- */
-function pieceContent(
-  uri: string,
-  mimeType: string,
-  piece: { data: string; offset: number; size: number },
-  more: Record<string, unknown> = {},
-): ToolContent {
-  const length = Buffer.byteLength(piece.data, "base64");
-  const whole = piece.offset === 0 && length >= piece.size;
-  const next = piece.offset + length;
-  const about = {
-    ...more,
-    size: piece.size,
-    offset: piece.offset,
-    length,
-    ...(next < piece.size ? { next } : {}),
-  };
-  if (whole && mimeType === CARD_MEDIA_TYPES.gif)
-    return new ToolContent([{ type: "image", data: piece.data, mimeType }]);
-  if (whole && AUDIO_TYPES.includes(mimeType))
-    return new ToolContent([{ type: "audio", data: piece.data, mimeType }]);
-  return new ToolContent([
-    { type: "resource", resource: { uri, mimeType, blob: piece.data } },
-    { type: "text", text: JSON.stringify(about) },
-  ]);
-}
 
 export class ConnectorTools {
   private readonly now: () => number;
@@ -1137,44 +1008,7 @@ export class ConnectorTools {
           caller,
         ) => {
           await this.mediaInScope(caller.service, input);
-          if (input.kind === "picture") {
-            const picture = (await this.host.dispatch("inf:cards:picture", [input.id])) as {
-              contentType: string;
-              data: string;
-            };
-            return new ToolContent([
-              { type: "image", data: picture.data, mimeType: picture.contentType },
-            ]);
-          }
-          if (input.kind === "media") {
-            const piece = (await this.host.dispatch("inf:cards:media", [
-              input.id,
-              input.offset ?? 0,
-              input.length ?? MEDIA_PIECE,
-            ])) as { contentType: string; size: number; data: string };
-            return pieceContent(
-              `infinitary://media/${encodeURIComponent(input.id)}`,
-              piece.contentType,
-              {
-                data: piece.data,
-                offset: input.offset ?? 0,
-                size: piece.size,
-              },
-            );
-          }
-          if (!input.name)
-            throw new ToolRefused("A file is read by its card id as id and its name as name");
-          const piece = (await this.host.dispatch("inf:cards:file", [
-            input.id,
-            input.name,
-            input.offset ?? 0,
-          ])) as { name: string; bytes: number; sha256: string; offset: number; data: string };
-          return pieceContent(
-            `infinitary://card/${encodeURIComponent(input.id)}/file/${encodeURIComponent(input.name)}`,
-            "application/octet-stream",
-            { data: piece.data, offset: piece.offset, size: piece.bytes },
-            { name: piece.name, sha256: piece.sha256 },
-          );
+          return cardMediaContent((channel, args) => this.host.dispatch(channel, args), input);
         },
       }),
       t({

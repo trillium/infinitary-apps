@@ -69,7 +69,7 @@ With a `filter` it searches open and ended cards ("Searching cards" below).
 `window_run` of `cards.done`, `cards.decline` or `cards.choice-N` needs the `answer` ability too, refused in `choose`'s words before any screen is asked; with it, `window_run` asks the screen which button it would press (`dry`) and presses that button as `choose` does, through `inf:cards:act` or `inf:cards:note-done`, so the same consents are checked, read from the button, and one that needs the person there is refused; every other command runs on the screen as its key would.
 `window_run` of `size.larger`, `size.smaller` or `size.reset` is refused while Let programs zoom your windows is off (`docs/screens.md`, "Zoom").
 A service ticked before `commands` existed does not hold it until Settings ticks it; Settings offers that tick only when the home lists the `window-run-screens` change, since an older home refuses it (`abilitiesToTick` in `ConnectorsSection.tsx`), and a view that does not list it reads the services without `commands` (`withoutNewerServiceFields` in `cardCompatibility.ts`).
-`card_media` answers as MCP content the client can show: a picture or a whole GIF as an image, a whole sound clip as audio, and anything else, such as a recording, a part of one or a file, as an embedded resource with a text item giving its size, and the next offset when the part does not reach the end.
+`card_media` answers as MCP content the client can show: a picture or a whole GIF as an image, a whole sound clip as audio, and anything else, such as a recording, a part of one or a file, as an embedded resource with a text item giving its size, and the next offset when the part does not reach the end (`cardMediaContent` in `mediaContent.ts`).
 A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.
 
 
@@ -410,6 +410,6 @@ A cleared ability or consent applies on the service's next call; a newly ticked 
 ## A new feature
 
 A new tool goes in `connectorTools.ts` under one of the seven abilities, or under a consent when what it does is that consent's alone, and in the table above.
-A new resource goes in `CONNECTOR_RESOURCES` or `CONNECTOR_RESOURCE_TEMPLATES` with the tool that reads it (`resourceTool`), and in `ResourceWatch`'s pushes that can change it.
+A new resource goes in `CONNECTOR_RESOURCES` or `CONNECTOR_RESOURCE_TEMPLATES` with the tool that reads it (`resourceTool`, all three in `resources.ts`), and in `ResourceWatch`'s pushes that can change it.
 A new consent kind goes in `CONSENT_KINDS`, `consentKindsOf`, the catalog words in every language and this page, under a contract change of its own that keeps it from the homes and views that do not know it, as `connector-admin` does, with its refused presses kept outside `picks` (`NEWER_KINDS` in `store.ts`).
 A new host operation that leaves its work to a page goes in `OPENS_PAGE` (`grants.ts`).

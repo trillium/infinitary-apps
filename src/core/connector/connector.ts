@@ -19,18 +19,16 @@ import { z } from "zod";
 import { asTheConnector, connectorNow } from "../askedFromTheCommand";
 import { watchConnectorCall } from "../toolActivity/toolActivity";
 import {
-  CONNECTOR_RESOURCE_TEMPLATES,
-  CONNECTOR_RESOURCES,
   type ConnectorHost,
   ConnectorTools,
-  isResourceUri,
   served,
   ToolConflict,
-  ToolContent,
   ToolRefused,
 } from "./connectorTools";
 import { ConnectorGrantRefused, type RefusalAsk } from "./grants";
 import { ConnectorAnswers } from "./homeAnswers";
+import { ToolContent } from "./mediaContent";
+import { CONNECTOR_RESOURCE_TEMPLATES, CONNECTOR_RESOURCES, isResourceUri } from "./resources";
 import { ResourceWatch } from "./resourceWatch";
 import { PicturedAnswer } from "./screenshotTool";
 import {

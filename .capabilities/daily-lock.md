@@ -1,7 +1,7 @@
 # A daily lock until the money visualization is confirmed
 
 - Status: kept (compared with upstream main; upstream has no lock)
-- Commits: named after it lands
+- Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
 - Present in the tree: `src/core/dailyLock/` `src/shared/dailyLock.ts` `src/renderer/src/app/DailyLockCover.tsx` `ios/Infinitary/InfinitaryApp/PhoneDailyLockView.swift` `talon/infinitary_lock.talon` `docs/daily-lock.md` `src/shared/contract-changes/daily-lock.md`
 

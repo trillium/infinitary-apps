@@ -63,7 +63,7 @@ struct PhoneLineEndersTests {
         #expect(!rig.wait.waiting)
     }
 
-    /// Review of 5bd47d44e9: a correction earlier in a draft that already ends in an ender must not send it.
+    /// A correction earlier in a draft that already ends in an ender starts no wait.
     @Test func anEditBeforeTheEnderStartsNoWait() {
         let rig = Rig()
         rig.text = "fix the tpyo bravely"
@@ -71,6 +71,15 @@ struct PhoneLineEndersTests {
         #expect(!rig.wait.waiting)
         rig.type("fix the typo bravely.")
         #expect(rig.wait.waiting)
+    }
+
+    /// Dictating ' bravely' after a word that also ends in y is an edit at the end, not one earlier in the draft.
+    @Test func anInsertionAtTheEndInTheLettersTheBoxEndedInStartsAWait() {
+        let rig = Rig()
+        rig.text = "Ship it today"
+        rig.type("Ship it today bravely")
+        #expect(rig.wait.waiting)
+        #expect(PhoneLineEnders.editEnd(old: "bravelyy", new: "bravely") == 7)
     }
 
     @Test func aFurtherEditEndsTheWait() {

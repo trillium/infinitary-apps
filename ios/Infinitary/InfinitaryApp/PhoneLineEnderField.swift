@@ -30,13 +30,16 @@ private struct PhoneLineEnderTint: ViewModifier {
             // the box as it then stands, not as it stood when the box appeared.
             .onChange(of: text, initial: true) { _, text in
                 wait.send = send
-                wait.reading = { .init(text: text, settings: session.lineEnders, blocked: blocked()) }
+                wait.reading = { [unowned wait] in .init(text: text, settings: session.lineEnders, blocked: wait.blocked) }
                 // A text set from outside (sent, restored, recalled, put in by a card) ends a wait on the old one.
                 wait.replaced(text)
             }
             // Switching it off, or changing its words, or the box becoming busy, ends a wait too.
             .onChange(of: session.lineEnders) { wait.cancel() }
-            .onChange(of: blocked()) { _, blocked in if blocked { wait.cancel() } }
+            .onChange(of: blocked(), initial: true) { _, blocked in
+                wait.blocked = blocked
+                if blocked { wait.cancel() }
+            }
             .onDisappear { wait.cancel(); wait.send = { _ in } }
     }
 }

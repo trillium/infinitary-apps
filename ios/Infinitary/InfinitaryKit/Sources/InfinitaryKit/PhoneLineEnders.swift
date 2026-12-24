@@ -40,8 +40,11 @@ public enum PhoneLineEnders {
     /// Where the edit that turned `old` into `new` ends in `new`, in UTF-16 units: the text after it is the same in both.
     public static func editEnd(old: String, new: String) -> Int {
         let a = Array(old.utf16), b = Array(new.utf16)
+        var head = 0
+        while head < a.count, head < b.count, a[head] == b[head] { head += 1 }
+        // The shared tail stops at the shared head, so text added in the same letters the box ended in still counts.
         var same = 0
-        while same < a.count, same < b.count, a[a.count - 1 - same] == b[b.count - 1 - same] { same += 1 }
+        while same < a.count - head, same < b.count - head, a[a.count - 1 - same] == b[b.count - 1 - same] { same += 1 }
         return b.count - same
     }
 
@@ -76,6 +79,8 @@ public final class PhoneLineEnderWait {
 
     /// The box is tinted.
     public private(set) var waiting = false
+    /// Something holds the box now; the box's view writes it, so `reading` never has to capture that view.
+    public var blocked = false
     public var reading: () -> Reading = { Reading(text: "", settings: nil, blocked: true) }
     /// Takes the text without the word, which may be empty; it clears the box and sends what is left to send.
     public var send: (String) -> Void = { _ in }

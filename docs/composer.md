@@ -689,7 +689,7 @@ The wait is `PhoneLineEnderWait` in the kit: the field's text is bound through `
 After one second the word goes and the box sends as its Send button does (the wait's closures are made again with every text, so it reads and sends the box as it then stands), and a refused send keeps the text without the word.
 A wait starts only on an edit that ends at or after the ender, as on the desktop, so a correction earlier in a draft that already ends in one sends nothing.
 The phone has no open-code-block rule: a word last inside an open fence starts a wait too.
-The box takes the send as its Send button does, so the keyboard goes away where the desktop keeps focus.
+The message box and a card's reply take the send as their Send buttons do, so the keyboard goes away where the desktop keeps focus; a task's message box keeps it.
 Escape on a keyboard ends the wait; the Return key keeps adding a line.
 The phone cannot see an input method's composition, so a word still being composed can start a wait that the next keystroke ends.
 The Android app has none: the captain uses no Android phone and set aside the rule that both phone apps change together for this feature (`docs/principles.md`, "The two phone apps stay equal"), so its generated files only follow the shared generators.

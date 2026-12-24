@@ -821,12 +821,15 @@ class PhoneSession(
             "live" -> when (frame["channel"].text) {
                 PhoneContract.callLive -> PhoneCallLive.read(frame["payload"])?.let { (id, live) -> call.heard(id, live) }
                 "inf:cards:draft" -> frame["payload"]?.let(PhoneCardDraft::read)?.let(drafts::heard)
-                // The first mate hands this phone a screen command; the answer goes back by `inf:view:answer`.
-                "inf:view:ask" -> frame["payload"]?.let(::answerWindowRun)
                 // The computers that keep a copy, and the routes, as the home now lists them.
                 PhoneStandbyContract.routes -> PhoneTakeOver.routed(_mac.value, frame["payload"])?.let(::updateMac)
                 // The home checks a move's addresses from this phone before the move (`home-move-reach-phone`).
-                PhoneMoveReach.ASK_CHANNEL -> PhoneMoveReach.ask(frame["payload"], _mac.value.deviceId)?.let(moveReach::answerReach)
+                // The same live frame carries the first mate's screen commands, answered by `inf:view:answer`: one branch, since
+                // a second `when` entry for the channel would never run.
+                PhoneMoveReach.ASK_CHANNEL -> {
+                    val reach = PhoneMoveReach.ask(frame["payload"], _mac.value.deviceId)
+                    if (reach != null) moveReach.answerReach(reach) else frame["payload"]?.let(::answerWindowRun)
+                }
                 // The first mate moved: keep where the new home answers, then end this connection so the next round dials there.
                 PhoneHomeMove.MOVED_CHANNEL -> PhoneHomeMove.followed(_mac.value, frame["payload"])?.let { followed ->
                     updateMac(followed)
@@ -847,6 +850,7 @@ class PhoneSession(
     private fun answerWindowRun(ask: JsonElement) {
         val id = ask["id"].text ?: return
         val channel = ask["channel"].text ?: return
+        if (channel != "inf:window:run" && channel != "inf:window:commands") return
         scope.launch {
             val result = windowRuns.answer(channel, ask["args"].list)
             runCatching { change(PhoneCardRequest.`viewAnswer`, listOf(JsonPrimitive(id), PhoneJson.obj("ok" to JsonPrimitive(true), "result" to result))) }

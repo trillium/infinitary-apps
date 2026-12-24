@@ -1578,7 +1578,8 @@ import Observation
             }
             // FORK-446: the first mate hands this phone a screen command; the answer goes back by `inf:view:answer`.
             if frame["channel"] as? String == "inf:view:ask", let payload = frame["payload"],
-               let value = try? PhoneJSON.read(payload), let id = value["id"].text, let channel = value["channel"].text {
+               let value = try? PhoneJSON.read(payload), let id = value["id"].text, let channel = value["channel"].text,
+               channel == "inf:window:run" || channel == "inf:window:commands" {
                 answerWindowRun(id: id, channel: channel, args: value["args"].list)
             }
             // The first mate moved: keep where the new home answers, then end this connection and dial there.

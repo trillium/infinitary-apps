@@ -353,6 +353,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsAppearanceFastPathPresses,
   },
   { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
+  { section: "subscriptions", item: "fable-account", title: m.settingsFableTitle },
   { section: "subscriptions", item: "recommendation-tool", title: m.settingsRecToolTitle },
   { section: "general", item: "web-view", title: m.settingsGeneralWebView },
   { section: "general", item: "web-view-reach", title: m.settingsGeneralWebViewReach },

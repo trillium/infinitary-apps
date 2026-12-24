@@ -9,14 +9,15 @@ import { resizeWindow } from "./layout";
 import { shownPanelCardBody } from "./panelCards";
 import { recordCard, taskKeyLinks, taskKeyPart } from "./rails";
 import { shownEntry } from "./stack";
-import { pressKey } from "./windowKeys";
+import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
  * A project's card (docs/project-cards.md; FORK-1282's approved part 1): "having a card to go to
  * for the actual project would be great".
  *
  * - Promised result: a row of the Projects panel puts up the project's wide card with its counts
- *   and sections; Escape lets it go; with the Project cards switch off the panel is gone.
+ *   and sections; Escape lets it go, after which a card command (Focus on this project) lands on the
+ *   list; with the Project cards switch off the panel is gone.
  * - Data: a fresh home with five seeded tasks in Scratch, the one project there is: one running,
  *   one idle, one queued, one in the backlog and one done, the queued task waiting on the running one.
  * - Window focus: the project pill shows with two projects, so the focus a card sets and Hide lets go is
@@ -98,6 +99,9 @@ test("a row of the Projects panel puts up the project's card, and Escape lets it
     await expect(stops.nth(1)).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(entry).toHaveCount(0);
+    // With no card up, a card command lands on the list instead of doing nothing.
+    await runFromSearch(app.app, page, `panel:${PANEL}/focus`);
+    await expect(row).toBeFocused();
   } finally {
     await app.close();
   }

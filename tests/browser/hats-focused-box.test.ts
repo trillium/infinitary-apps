@@ -11,7 +11,9 @@ import { openSize } from "./window";
  * later: the box's words ranked behind the window's other text. Cursorless
  * ranks from the editor that holds focus. The layout puts a button's corner
  * nearer the box's middle than the box's own lines, as the card's Approve
- * button sat over the tall message box in the journey's window.
+ * button sat over the tall message box in the journey's window. Hats rank
+ * from the focused box's caret (FORK-909), so the caret sits where typing
+ * leaves it, at the end of the box's text.
  *
  * Every word is "ab", so each choice is forced by Cursorless's documented
  * rules (cursorless.org, "Hat assignment"): the nearest word picks first, a
@@ -67,9 +69,10 @@ test("the box that holds focus ranks first, so its words keep their hats when mo
   const box = root.querySelector<HTMLTextAreaElement>("#box") as HTMLTextAreaElement;
   const button = root.querySelector<HTMLButtonElement>("#approve") as HTMLButtonElement;
   box.focus();
+  box.setSelectionRange(box.value.length, box.value.length);
 
   const first = placeFromFocus();
-  // The box's last line is nearest its middle, then the lines above it; the button picks after all three.
+  // The caret's line, the box's last, picks first, then the lines above it; the button picks after all three.
   expect(boxHats(first, box)).toEqual({ 0: "blue b", 1: "default a", 2: "default b" });
   const onButton = first.find((hat) => hat.line.segments[0]?.element === button);
   expect(onButton && `${onButton.style} ${onButton.grapheme}`).toBe("green b");

@@ -6461,6 +6461,11 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Beim Einschalten von Cursorless erscheinen die Hüte sofort. Sonst bleiben sie verborgen, bis du sie zeigst.";
 "settingsKeyboardCursorlessSize" = "Hutgröße";
 "settingsKeyboardCursorlessSizeDescription" = "Wie viel größer oder kleiner als normal die Hüte gezeichnet werden, in Prozent.";
+"settingsKeyboardCursorlessStability" = "Hat stability";
+"settingsKeyboardCursorlessStabilityBalanced" = "Balanced";
+"settingsKeyboardCursorlessStabilityDescription" = "How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.";
+"settingsKeyboardCursorlessStabilityGreedy" = "Greedy";
+"settingsKeyboardCursorlessStabilityStable" = "Stable";
 "settingsKeyboardFree" = "Kein anderer Befehl nutzt sie.";
 "settingsKeyboardHeading" = "Tastatur";
 "settingsKeyboardJobChangesInputSource" = "%1$@ wechselt die Eingabequelle";

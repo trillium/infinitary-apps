@@ -7436,6 +7436,11 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">When Cursorless turns on, the hats show at once. Otherwise they stay hidden until you show them.</string>
     <string name="settingsKeyboardCursorlessSize">Hat size</string>
     <string name="settingsKeyboardCursorlessSizeDescription">How much larger or smaller than normal the hats draw, in percent.</string>
+    <string name="settingsKeyboardCursorlessStability">Hat stability</string>
+    <string name="settingsKeyboardCursorlessStabilityBalanced">Balanced</string>
+    <string name="settingsKeyboardCursorlessStabilityDescription">How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.</string>
+    <string name="settingsKeyboardCursorlessStabilityGreedy">Greedy</string>
+    <string name="settingsKeyboardCursorlessStabilityStable">Stable</string>
     <string name="settingsKeyboardFree">No other command uses it.</string>
     <string name="settingsKeyboardHeading">Keyboard</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s changes the input source</string>

@@ -37,6 +37,8 @@ export type HatFrameLine = {
   index: number;
   /** The frame's scale in the window, which maps the page's pixels to the window's. */
   scale: number;
+  /** Where the page's cursor sits in this line, when it does (`hats-lines`). */
+  cursor?: number;
 };
 
 /** The block of code a line belongs to, whose words are one file for the language scopes (docs/hats.md, "Code scopes"). */

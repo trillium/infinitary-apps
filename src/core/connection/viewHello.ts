@@ -43,6 +43,8 @@ import {
   GOOGLE_ACCOUNTS,
   GOOGLE_ACCOUNTS_UNREAD,
   HATS_LINE_HEIGHT,
+  HATS_STABILITY,
+  HATS_STABILITY_UNREAD,
   HOME_ADDED_ADDRESSES,
   INTEGRATION_RUNS_AT,
   INTEGRATION_USE_ON,
@@ -235,5 +237,7 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, ANDROID_SYSTEM) ? [] : ["androidSystem"]),
     // A switch's policy reason, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, REMOTE_ALLOW_LIST) ? [] : ["abilityFixedPolicy"]),
+    // Hat stability, which an older view's strict hats row cannot read.
+    ...(listsChange(hello.changes, HATS_STABILITY) ? [] : [HATS_STABILITY_UNREAD]),
   ];
 }

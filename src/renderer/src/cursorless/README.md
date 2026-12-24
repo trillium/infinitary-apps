@@ -32,6 +32,10 @@ Changes from upstream, each only to run here:
 - `queries/` comes from `resources/queries` for the languages the window bundles (`src/shared/codeLanguages.ts`) and the files they import; the grammars are `@cursorless/tree-sitter-wasms`, read by `../commandServer/windowTreeSitter.ts`.
 - `lib-common/cheatsheet/getCheatsheetInfo.ts` has `getDefaultCheatsheetInfo`, and `getDefaultSpokenFormEntries` (the default map's entries, which `getDefaultSpokenFormEntriesOf` builds), so a person's Talon file can be laid over them
   (`../hats/cheatsheetBuild.ts`).
+- `lib-engine/actions/Scroll.ts` calls an editor's `revealRangeAt` when it
+  has one, with the targets' own characters, in place of `revealLine`: one
+  line of the window's text can be a whole paragraph, so crown, center and
+  bottom place the word itself (`src/renderer/src/hats/windowEditor.ts`).
 - `lib-common/index.ts` and `lib-engine/index.ts` drop the exports of the
   files left out, and `lib-common/index.ts` exports `FakeCapabilities`.
 - `lib-common/ide/fake/FakeCapabilities.ts` types `commands` as `CommandCapabilityMap`, so the window's IDE can answer an action (`WindowCapabilities` in `src/renderer/src/hats/windowIde.ts`).

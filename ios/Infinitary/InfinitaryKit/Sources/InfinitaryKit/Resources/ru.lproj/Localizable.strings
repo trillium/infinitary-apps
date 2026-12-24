@@ -6461,6 +6461,11 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Когда Cursorless включается, шляпы появляются сразу. Иначе они скрыты, пока вы их не покажете.";
 "settingsKeyboardCursorlessSize" = "Размер шляп";
 "settingsKeyboardCursorlessSizeDescription" = "Насколько шляпы крупнее или мельче обычного, в процентах.";
+"settingsKeyboardCursorlessStability" = "Hat stability";
+"settingsKeyboardCursorlessStabilityBalanced" = "Balanced";
+"settingsKeyboardCursorlessStabilityDescription" = "How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.";
+"settingsKeyboardCursorlessStabilityGreedy" = "Greedy";
+"settingsKeyboardCursorlessStabilityStable" = "Stable";
 "settingsKeyboardFree" = "Другие команды это сочетание не используют.";
 "settingsKeyboardHeading" = "Клавиатура";
 "settingsKeyboardJobChangesInputSource" = "Сочетание %1$@ меняет источник ввода";

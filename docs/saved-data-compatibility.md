@@ -889,6 +889,12 @@ Keep cards maximized and whether cards are maximized now live in a settings row 
 An older build reads `appearance` strictly, so neither goes in it, and it still reads theme, size and wash; it ignores the new row and opens cards at Default card size.
 A look written without them keeps the saved row.
 
+## Hat stability
+
+Settings' Hat stability lives in a settings row of its own, `hats-stability`, beside the `hats` row (`SettingsStore.getHats` and `setHats`).
+An older build reads `hats` strictly, so the pick never goes in it; that build ignores the new row and ranks hats as it always did.
+A hats row written without a pick, as a view from before it writes one, keeps the saved row; no row means greedy.
+
 ## The language choice
 
 The language the captain chose in Settings → Appearance lives in a settings row of its own, `language`, beside the `appearance` row (`SettingsStore.getAppearance` and `setAppearance`).

@@ -144,7 +144,7 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
     });
 
-    await test.step("turn Cursorless off in Settings, Keyboard: no hats, then turn it on again", async () => {
+    await test.step("turn Cursorless off in Settings, Keyboard: no hats, then turn it on again and pick Balanced hat stability", async () => {
       await pressWindowKey(app, "k", ["meta"]);
       const search = commandSearch(page);
       await search.field.fill("keyboard");
@@ -165,6 +165,12 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       await expect(search.dialog).toHaveCount(0);
       await row.getByRole("switch").click();
       await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
+      // FORK-909: hat stability starts at Greedy, as the captain likes it; the scroll step below is about
+      // VS Code's Balanced, under which a word keeps its hat, so it is picked here and Greedy comes back after it.
+      const stability = page.locator('[data-setting="cursorless-stability"]').getByRole("combobox");
+      await expect(stability).toHaveValue("greedy");
+      await stability.selectOption("balanced");
+      await expect(stability).toHaveValue("balanced");
     });
 
     await test.step("Line height for hats spaces the lines while hats show, and its switch and command turn it off and on by keys", async () => {
@@ -199,7 +205,7 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       await expect(page.locator('[data-setting="cursorless"]')).toHaveCount(0);
     });
 
-    await test.step("a word keeps its hat when the message scrolls by a line", async () => {
+    await test.step("a word keeps its hat when the message scrolls by a line, under Balanced hat stability", async () => {
       const lines = Array.from({ length: 14 }, (_, n) => `row${n} river${n} stone${n}`);
       await promptInput(page).fill(lines.join("\n"));
       const hatsByWord = () =>
@@ -225,6 +231,23 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       expect(kept.length).toBeGreaterThan(2);
       for (const word of kept) expect(after[word], word).toBe(before[word]);
       await promptInput(page).fill("alpha beta gamma");
+    });
+
+    await test.step("pick Greedy hat stability again, the default the rest of this journey runs under", async () => {
+      // Under Balanced a word elsewhere in the window keeps a hat it had, such as "quick" in the
+      // Cursorless panel's "quick fix", so the rarer-letter step below ranks the message's words
+      // from the caret only under Greedy, as Cursorless's hat assignment page describes.
+      await pressWindowKey(app, "k", ["meta"]);
+      const search = commandSearch(page);
+      await search.field.fill("keyboard");
+      await pressWindowKey(app, "Enter");
+      const stability = page.locator('[data-setting="cursorless-stability"]').getByRole("combobox");
+      await expect(stability).toHaveValue("balanced");
+      await stability.selectOption("greedy");
+      await expect(stability).toHaveValue("greedy");
+      await pressWindowKey(app, "Escape");
+      await expect(promptInput(page)).toBeVisible();
+      await expect(page.locator('[data-setting="cursorless"]')).toHaveCount(0);
     });
 
     await test.step("a grey hat is named by its character alone", async () => {

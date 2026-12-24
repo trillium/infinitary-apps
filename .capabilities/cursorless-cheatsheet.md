@@ -15,7 +15,7 @@ Cursorless has a help page of what it supports; a person who speaks to Infinitar
 
 ## Where it lives
 
-src/panels/cursorless (manifest, panel, card, generated data), src/shared/surfaces.ts and src/shared/plugins/frameLib.ts (the folder and its gate), src/core/personal/appPanelsServed.ts and src/renderer/src/plugins/builtin/index.ts (the gate on each side), src/core/storage/settingsStore.ts and the `inf:settings:cursorless-cheatsheet` channels (the switch), src/shared/hatsActions.ts (the catalog line), src/renderer/src/settings/CursorlessRows.tsx (the row), src/renderer/src/commandServer/runRequest.ts (the door), talon/infinitary_cursorless.py, src/renderer/src/hats/cursorlessSupport.ts, docs/hats.md, docs/talon-door.md, docs/keyboard.md, and the catalog words, English only (`.capabilities/english-only/messages.txt`).
+src/panels/cursorless (manifest, panel, card, generated data), src/shared/surfaces.ts and src/shared/plugins/frameLib.ts (the folder and its gate), src/core/personal/appPanelsServed.ts and src/renderer/src/plugins/builtin/index.ts (the gate on each side), src/core/storage/settingsStore.ts and the `inf:settings:cursorless-cheatsheet` channels (the switch), src/main/view/hatsRequests.ts (the switch's requests refused to a home without it), src/shared/hatsActions.ts (the catalog line), src/renderer/src/settings/CursorlessRows.tsx (the row), src/renderer/src/commandServer/runRequest.ts (the door), talon/infinitary_cursorless.py, src/renderer/src/hats/cursorlessSupport.ts, docs/hats.md, docs/talon-door.md, docs/keyboard.md, and the catalog words, English only (`.capabilities/english-only/messages.txt`).
 
 ## Checked against upstream
 

@@ -144635,6 +144635,14 @@
             "type": "integer",
             "minimum": -100,
             "maximum": 100
+          },
+          "stability": {
+            "type": "string",
+            "enum": [
+              "greedy",
+              "balanced",
+              "stable"
+            ]
           }
         },
         "required": [
@@ -144761,6 +144769,14 @@
                 "type": "integer",
                 "minimum": -100,
                 "maximum": 100
+              },
+              "stability": {
+                "type": "string",
+                "enum": [
+                  "greedy",
+                  "balanced",
+                  "stable"
+                ]
               }
             },
             "required": [
@@ -144886,6 +144902,14 @@
             "type": "integer",
             "minimum": -100,
             "maximum": 100
+          },
+          "stability": {
+            "type": "string",
+            "enum": [
+              "greedy",
+              "balanced",
+              "stable"
+            ]
           }
         },
         "required": [
@@ -202867,6 +202891,14 @@
             "type": "integer",
             "minimum": -100,
             "maximum": 100
+          },
+          "stability": {
+            "type": "string",
+            "enum": [
+              "greedy",
+              "balanced",
+              "stable"
+            ]
           }
         },
         "required": [

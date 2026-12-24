@@ -250,4 +250,32 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     });
     expect(on.lines).toEqual(["line enders on"]);
   });
+
+  // FORK-909, the captain's "I like greedy hat reallocation in cursorless", and his standing
+  // direction that the first mate changes a setting for him: it reads Hat stability greedy in a
+  // fresh home and sets it as the Settings row does, keeping the rest of the hats row as saved.
+  // Each Activity line names the whole line's value, Show hats at start among it, so a change to
+  // that switch is said too.
+  it("reads hat stability greedy, sets it to balanced and back as its Settings row does, and says Show hats at start", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
+        (each: { action: string }) => each.action === "hats",
+      ).current;
+    const hats = () => core.dispatch("inf:settings:hats:get", []);
+    const was = await hats();
+    expect(await line()).toEqual({ enabled: true, showOnStart: true, stability: "greedy" });
+    const balanced = await asked("hats", { stability: "balanced" });
+    expect(await hats()).toEqual({ ...was, stability: "balanced" });
+    expect(balanced.lines).toEqual(["Cursorless hats on, shown at start, hat stability balanced"]);
+    expect(await line()).toEqual({ enabled: true, showOnStart: true, stability: "balanced" });
+    const greedy = await asked("hats", { stability: "greedy" });
+    expect(await hats()).toEqual({ ...was, stability: "greedy" });
+    expect(greedy.lines).toEqual(["Cursorless hats on, shown at start, hat stability greedy"]);
+    const hidden = await asked("hats", { showOnStart: false });
+    expect(await hats()).toEqual({ ...was, showOnStart: false, stability: "greedy" });
+    expect(hidden.lines).toEqual(["Cursorless hats on, hidden at start, hat stability greedy"]);
+    const shown = await asked("hats", { showOnStart: true });
+    expect(await hats()).toEqual({ ...was, stability: "greedy" });
+    expect(shown.lines).toEqual(["Cursorless hats on, shown at start, hat stability greedy"]);
+  });
 });

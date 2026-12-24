@@ -7677,6 +7677,11 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Quand Cursorless s’active, les chapeaux s’affichent aussitôt. Sinon ils restent masqués jusqu’à ce que vous les affichiez.</string>
     <string name="settingsKeyboardCursorlessSize">Taille des chapeaux</string>
     <string name="settingsKeyboardCursorlessSizeDescription">De combien les chapeaux sont plus grands ou plus petits que la normale, en pourcentage.</string>
+    <string name="settingsKeyboardCursorlessStability">Hat stability</string>
+    <string name="settingsKeyboardCursorlessStabilityBalanced">Balanced</string>
+    <string name="settingsKeyboardCursorlessStabilityDescription">How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.</string>
+    <string name="settingsKeyboardCursorlessStabilityGreedy">Greedy</string>
+    <string name="settingsKeyboardCursorlessStabilityStable">Stable</string>
     <string name="settingsKeyboardFree">Aucune autre commande ne l’utilise.</string>
     <string name="settingsKeyboardHeading">Clavier</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s change de source de saisie</string>

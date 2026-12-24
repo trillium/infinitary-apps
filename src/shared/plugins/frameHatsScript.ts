@@ -194,8 +194,8 @@ export const FRAME_HATS_SCRIPT = `
       post({ type: "hats-moved", document: documentId });
     }, 150);
   }
-  // Typing, a picture that loads and a transition or animation that ends move words without a mutation or a scroll.
-  ["scroll", "input", "transitionend", "animationend", "load"].forEach(function (name) { window.addEventListener(name, hatsTellMoved, true); });
+  // Typing, a picture that loads and a transition or animation that ends move words without a mutation or a scroll; a cursor that moves ranks the hats from somewhere else.
+  ["scroll", "input", "transitionend", "animationend", "load", "selectionchange", "focusin", "focusout"].forEach(function (name) { window.addEventListener(name, hatsTellMoved, true); });
   // The window hears only its own load; an element's load stops at the document.
   document.addEventListener("load", hatsTellMoved, true);
   var hatsWatch = new MutationObserver(hatsTellMoved);
@@ -337,7 +337,61 @@ export const FRAME_HATS_SCRIPT = `
     hatsRound.until = now;
     hatsPast = hatsPast.concat(hatsRound).filter(function (past) { return now - past.until < HATS_PAST_MS; }).slice(-HATS_PAST_MAX);
     hatsRound = { seq: data.seq, lines: flat };
-    post({ type: "hats-lines", document: documentId, seq: data.seq, lines: lines, values: values });
+    var cursor = hatsCursor(flat), read = { type: "hats-lines", document: documentId, seq: data.seq, lines: lines, values: values };
+    if (cursor) read.cursor = cursor;
+    post(read);
+  }
+  // Where the page's cursor is, as a line of the read and a place in it, which the window ranks hats from: the caret of the text box that holds focus, the card cursor's character while it is drawn, the caret of the text box the page last focused, or the end a selection was made toward. None in a secret box, or off the lines read.
+  function hatsCursor(flat) {
+    var active = document.activeElement;
+    var box = active && (active.localName === "input" || active.localName === "textarea");
+    // A caret put in a box leaves the card cursor drawn, so the box wins while the page holds focus; once focus goes back to the card, the page still names the box active, and the card cursor wins. The card cursor draws no selection, so only its own place says where it is (FRAME_VISUAL_SCRIPT).
+    if (visual.mode === "cursor" && !(box && document.hasFocus())) return visual.c ? hatsTextPlace(flat, visual.c.node, visual.c.offset) : null;
+    if (box) {
+      var field = hatsFieldOf(active);
+      var at = field && (field.selectionDirection === "backward" ? field.selectionStart : field.selectionEnd);
+      if (!field || !Number.isSafeInteger(at)) return null;
+      for (var i = 0; i < flat.length; i++) {
+        if (flat[i].field === field && at >= flat[i].base && at <= flat[i].base + flat[i].text.length) return [i, at - flat[i].base];
+      }
+      return null;
+    }
+    var selection = window.getSelection();
+    return selection ? hatsTextPlace(flat, selection.focusNode, selection.focusOffset) : null;
+  }
+  function hatsTextPlace(flat, node, offset) {
+    if (!node || node.nodeType !== 3) return null;
+    for (var j = 0; j < flat.length; j++) {
+      if (flat[j].field) continue;
+      for (var k = 0; k < flat[j].pieces.length; k++) {
+        var piece = flat[j].pieces[k], place = piece.at + offset - piece.from;
+        if (piece.node === node && offset >= piece.from && offset <= piece.to && place <= flat[j].text.length) return [j, place];
+      }
+    }
+    return null;
+  }
+  // The page's own scrollers that hold an element, nearest first, then the page itself when it scrolls.
+  function hatsScrollers(element) {
+    var out = [], page = document.scrollingElement;
+    for (var at = element.parentElement; at && at !== document.body && at !== document.documentElement; at = at.parentElement) {
+      var overflow = getComputedStyle(at).overflowY;
+      if ((overflow === "auto" || overflow === "scroll") && at.scrollHeight > at.clientHeight) out.push(at);
+    }
+    if (page && page.scrollHeight > page.clientHeight) out.push(page);
+    return out;
+  }
+  // Puts the box from TOP to BOTTOM at BLOCK of what each scroller of the page shows, less the reading margin the window's own bringIntoView keeps (the --space-6 token, at most a quarter of the sight); with no block, a box out of sight moves only as far as its nearer edge. The page never scrolls the window: the window measures the words and moves its own.
+  function hatsScrollTo(element, top, bottom, block) {
+    hatsScrollers(element).forEach(function (scroller) {
+      var start = scroller === document.scrollingElement ? 0 : scroller.getBoundingClientRect().top + scroller.clientTop;
+      var end = start + scroller.clientHeight, context = parseFloat(getComputedStyle(scroller).getPropertyValue("--space-6")) || 24, margin = Math.min(context, Math.max(0, (end - start) / 4));
+      start += margin; end -= margin;
+      if (!block && top >= start && bottom <= end) return;
+      var move = block === "start" ? top - start : block === "end" ? bottom - end : block === "center" ? (top + bottom - start - end) / 2 : top < start || bottom - top > end - start ? top - start : bottom - end;
+      var before = scroller.scrollTop;
+      scroller.scrollTop += move;
+      top -= scroller.scrollTop - before; bottom -= scroller.scrollTop - before;
+    });
   }
   // The rectangles of characters AT to TO of a line, which the window draws a flash or highlight over; none when no end was asked for. A text box's are cut to the part of it that shows: the words it has scrolled out of sight lie outside it, over other text.
   function hatsBoxes(line, at, to, mirrors, range) {
@@ -370,11 +424,18 @@ export const FRAME_HATS_SCRIPT = `
     });
     return out;
   }
+  // The read of that number: the newest, or one kept for 30 seconds after a newer one replaced it.
+  function hatsRoundOf(seq) {
+    return seq === hatsRound.seq ? hatsRound : hatsPast.filter(function (past) { return past.seq === seq; })[0];
+  }
   function hatsPlace(data) {
     var mirrors = new Map(), points = [], boxes = [], range = document.createRange();
-    if (data.seq !== hatsRound.seq || !Array.isArray(data.at)) { post({ type: "hats-placed", document: documentId, seq: data.seq, points: [], boxes: [] }); return; }
+    // A spoken phrase measures in the read it began with, as hatsAct acts in it; a kept read's words are measured only while they still read as they did.
+    var round = hatsRoundOf(data.seq);
+    if (!round || !Array.isArray(data.at)) { post({ type: "hats-placed", document: documentId, seq: data.seq, points: [], boxes: [] }); return; }
     data.at.slice(0, ${FRAME_HATS_LINES_MAX} * 64).forEach(function (hat) {
-      var line = Array.isArray(hat) ? hatsRound.lines[hat[0]] : null, at = Array.isArray(hat) ? hat[1] : -1, point = null;
+      var line = Array.isArray(hat) ? round.lines[hat[0]] : null, at = Array.isArray(hat) ? hat[1] : -1, point = null;
+      if (line && round !== hatsRound && !hatsStill(line, at, Array.isArray(hat) && hat[2] !== undefined ? hat[2] : at + 1)) line = null;
       if (line && Number.isSafeInteger(at) && at >= 0 && at < line.text.length) {
         var piece = line.pieces.filter(function (one) { return at >= one.at && at < one.at + (one.to - one.from); })[0];
         var node = piece && piece.node;
@@ -419,6 +480,12 @@ export const FRAME_HATS_SCRIPT = `
       var live = piece.node.data.slice(piece.from + start - piece.at, piece.from + end - piece.at);
       return (line.pre ? live : live.replace(/\\n/g, " ")) === line.text.slice(start, end);
     });
+  }
+  // The characters FROM to TO of a line, a text box's included, still read as they did at the read.
+  function hatsStill(line, from, to) {
+    if (!Number.isSafeInteger(from) || !Number.isSafeInteger(to) || from < 0 || to <= from || to > line.text.length) return false;
+    if (line.field) return line.field.isConnected && line.field.value.slice(line.base + from, line.base + to) === line.text.slice(from, to);
+    return hatsLive(line, from, to);
   }
   // Writes into the text box the page holds focus in, never a secret one: the window's bring from a card's box.
   function hatsInsert(data) {
@@ -474,7 +541,7 @@ export const FRAME_HATS_SCRIPT = `
   function hatsAct(data) {
     if (data.act === "insert") { hatsInsert(data); return; }
     // A spoken phrase names the hats drawn when it began, which an earlier read may hold; each line is still checked live below.
-    var round = data.seq === hatsRound.seq ? hatsRound : hatsPast.filter(function (past) { return past.seq === data.seq; })[0];
+    var round = hatsRoundOf(data.seq);
     var line = round && Number.isSafeInteger(data.line) ? round.lines[data.line] : null;
     var reply = function (result) { post({ type: "hats-acted", document: documentId, seq: data.seq, result: result }); };
     if (!line) { reply("moved"); return; }
@@ -517,8 +584,15 @@ export const FRAME_HATS_SCRIPT = `
     if (data.act === "scroll") {
       var target = line.field || (first && first.element);
       if (!target) { reply("moved"); return; }
-      var block = data.block === "start" || data.block === "center" || data.block === "end" ? data.block : "nearest";
-      target.scrollIntoView({ block: block, behavior: "instant" });
+      var block = data.block === "start" || data.block === "center" || data.block === "end" ? data.block : null;
+      var mirrors = new Map(), rects = hatsBoxes(line, from, to, mirrors, document.createRange());
+      mirrors.forEach(function (mirror) { mirror.remove(); });
+      var box = target.getBoundingClientRect(), top = box.top, bottom = box.bottom;
+      if (rects.length) {
+        top = Math.min.apply(null, rects.map(function (rect) { return rect[1]; }));
+        bottom = Math.max.apply(null, rects.map(function (rect) { return rect[1] + rect[3]; }));
+      }
+      hatsScrollTo(target, top, bottom, block);
       reply("done");
       return;
     }

@@ -2,11 +2,11 @@ import { z } from "zod";
 import type { ActionLine } from "./actions";
 import type { CheatsheetSettings } from "./cursorlessCheatsheet";
 import { type CursorlessEngineSettings, cursorlessEngineSchema } from "./cursorlessEngine";
-import type { HatsSettings } from "./hats";
+import { DEFAULT_HAT_STABILITY, HAT_STABILITY_CHOICES, type HatsSettings } from "./hats";
 import type { Appearance } from "./preferences";
 import { cursorlessCardCursorValue, hatsLineHeightValue } from "./settingValues";
 
-/** The catalog lines for the Cursorless switch, Show hats at start, the line height for hats, Cursorless using the card cursor and the word separators (docs/hats.md). */
+/** The catalog lines for the Cursorless switch, Show hats at start, Hat stability, the line height for hats, Cursorless using the card cursor and the word separators (docs/hats.md). */
 export const hatsLines = {
   hats: {
     area: "general",
@@ -14,26 +14,46 @@ export const hatsLines = {
     change: "inf:settings:hats:set",
     current: "inf:settings:hats:get",
     value: z
-      .strictObject({ enabled: z.boolean().optional(), showOnStart: z.boolean().optional() })
-      .refine((v) => v.enabled !== undefined || v.showOnStart !== undefined, {
-        // i18n-exempt: served to the first mate, a model, never shown
-        message: "hats needs enabled or showOnStart",
-      }),
+      .strictObject({
+        enabled: z.boolean().optional(),
+        showOnStart: z.boolean().optional(),
+        stability: z.enum(HAT_STABILITY_CHOICES).optional(),
+      })
+      .refine(
+        (v) => v.enabled !== undefined || v.showOnStart !== undefined || v.stability !== undefined,
+        {
+          // i18n-exempt: served to the first mate, a model, never shown
+          message: "hats needs enabled, showOnStart or stability",
+        },
+      ),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Turn Cursorless hats (Settings, Keyboard) on or off, or choose whether they show when it turns on. The colors, shapes, size and height rows stay in Settings.",
+    line: "Turn Cursorless hats (Settings, Keyboard) on or off, choose whether they show when it turns on, or set Hat stability: greedy (the default) gives the words nearest the cursor the best hats every time it moves, balanced keeps a hat unless a much better one is free, stable keeps every hat it can. The colors, shapes, size and height rows stay in Settings.",
     toRequest: (v, c) => [
       {
         ...(c as HatsSettings),
         ...(v.enabled === undefined ? {} : { enabled: v.enabled as boolean }),
         ...(v.showOnStart === undefined ? {} : { showOnStart: v.showOnStart as boolean }),
+        ...(v.stability === undefined
+          ? {}
+          : { stability: v.stability as HatsSettings["stability"] }),
       },
     ],
     readValue: (c) => ({
       enabled: (c as HatsSettings).enabled,
       showOnStart: (c as HatsSettings).showOnStart,
+      stability: (c as HatsSettings).stability ?? DEFAULT_HAT_STABILITY,
     }),
+    // The trail passes the whole value read after the change, so the line names every part of it,
+    // in the 64 characters an Activity line's title keeps whole (`TASK_TITLE_MAX`).
     // i18n-exempt: served to the first mate, a model, never shown
-    done: (v) => `Cursorless hats ${v.enabled === false ? "off" : v.enabled ? "on" : "unchanged"}`,
+    done: (v) =>
+      [
+        `Cursorless hats ${v.enabled === false ? "off" : v.enabled ? "on" : "unchanged"}`,
+        ...(v.showOnStart === undefined
+          ? []
+          : [v.showOnStart ? "shown at start" : "hidden at start"]),
+        ...(v.stability === undefined ? [] : [`hat stability ${v.stability}`]),
+      ].join(", "),
   },
   "cursorless-cheatsheet": {
     area: "general",

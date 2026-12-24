@@ -101,7 +101,16 @@ async function readOne(frame: HTMLIFrameElement, leading: number | null): Promis
       ownerBase: line.field ? line.base : 0,
       segments: [],
       field: null,
-      inFrame: { frame, seq: read.seq, index, scale, writable: line.field },
+      inFrame: {
+        frame,
+        seq: read.seq,
+        index,
+        scale,
+        writable: line.field,
+        ...(read.cursor?.[0] === index
+          ? { cursor: Math.min(read.cursor[1], line.text.length) }
+          : {}),
+      },
       fontPx: line.font * scale,
       shown: { from: line.from, to: line.to },
       top,

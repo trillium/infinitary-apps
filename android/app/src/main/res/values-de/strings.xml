@@ -7436,6 +7436,11 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Beim Einschalten von Cursorless erscheinen die Hüte sofort. Sonst bleiben sie verborgen, bis du sie zeigst.</string>
     <string name="settingsKeyboardCursorlessSize">Hutgröße</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Wie viel größer oder kleiner als normal die Hüte gezeichnet werden, in Prozent.</string>
+    <string name="settingsKeyboardCursorlessStability">Hat stability</string>
+    <string name="settingsKeyboardCursorlessStabilityBalanced">Balanced</string>
+    <string name="settingsKeyboardCursorlessStabilityDescription">How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.</string>
+    <string name="settingsKeyboardCursorlessStabilityGreedy">Greedy</string>
+    <string name="settingsKeyboardCursorlessStabilityStable">Stable</string>
     <string name="settingsKeyboardFree">Kein anderer Befehl nutzt sie.</string>
     <string name="settingsKeyboardHeading">Tastatur</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s wechselt die Eingabequelle</string>

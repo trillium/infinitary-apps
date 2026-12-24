@@ -21,15 +21,24 @@ class Scroll implements SimpleAction {
     const selectionGroups = groupBy(targets, (t: Target) => t.editor);
 
     const lines = Array.from(selectionGroups, ([editor, targets]) => {
-      return { lineNumber: getLineNumber(targets, this.at), editor };
+      return {
+        lineNumber: getLineNumber(targets, this.at),
+        range: getContentRange(targets),
+        editor,
+      };
     });
 
     const originalEditor = this.ide.activeEditableTextEditor;
 
     for (const lineWithEditor of lines) {
-      await this.ide
-        .getEditableTextEditor(lineWithEditor.editor)
-        .revealLine(lineWithEditor.lineNumber, this.at);
+      const editor = this.ide.getEditableTextEditor(lineWithEditor.editor);
+      // Infinitary: a window editor scrolls to the targets' own characters,
+      // since one of its lines can be a whole paragraph (README).
+      if ("revealRangeAt" in editor) {
+        await editor.revealRangeAt(lineWithEditor.range, this.at);
+      } else {
+        await editor.revealLine(lineWithEditor.lineNumber, this.at);
+      }
     }
 
     // If necessary focus back original editor
@@ -80,6 +89,12 @@ export class ScrollToBottom extends Scroll {
   constructor(ide: IDE) {
     super(ide, RevealLineAt.bottom);
   }
+}
+
+function getContentRange(targets: Target[]) {
+  return targets
+    .map((target) => target.contentRange)
+    .reduce((range, next) => range.union(next));
 }
 
 function getLineNumber(targets: Target[], at: RevealLineAt) {

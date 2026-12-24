@@ -6461,6 +6461,11 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "عند تشغيل Cursorless تظهر القبعات فورًا. وإلا تبقى مخفية حتى تظهرها.";
 "settingsKeyboardCursorlessSize" = "حجم القبعة";
 "settingsKeyboardCursorlessSizeDescription" = "مقدار تكبير القبعات أو تصغيرها عن المعتاد، بالنسبة المئوية.";
+"settingsKeyboardCursorlessStability" = "Hat stability";
+"settingsKeyboardCursorlessStabilityBalanced" = "Balanced";
+"settingsKeyboardCursorlessStabilityDescription" = "How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.";
+"settingsKeyboardCursorlessStabilityGreedy" = "Greedy";
+"settingsKeyboardCursorlessStabilityStable" = "Stable";
 "settingsKeyboardFree" = "لا يستخدمه أي أمر آخر.";
 "settingsKeyboardHeading" = "لوحة المفاتيح";
 "settingsKeyboardJobChangesInputSource" = "%1$@ يغيّر مصدر الإدخال";

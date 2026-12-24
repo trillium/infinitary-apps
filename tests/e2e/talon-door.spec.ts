@@ -9,7 +9,7 @@ import { cardBody, cardBodyElement } from "./frames";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
-import { clickInBody, showCard, shownEntry } from "./stack";
+import { cardScroller, clickInBody, showCard, shownCard, shownEntry } from "./stack";
 import { focusOn, pressWindowKey } from "./windowKeys";
 
 /**
@@ -21,9 +21,11 @@ import { focusOn, pressWindowKey } from "./windowKeys";
  */
 
 /**
- * Three cards on disposable data: one with an Approve button, one with a Merge
- * button, which names a merge effect that has no task to merge, and one whose
- * button's label is two words.
+ * Cards on disposable data: one with an Approve button, one with a Merge
+ * button, which names a merge effect that has no task to merge, one whose
+ * button's label is two words, one with a text box, and one whose body is
+ * long enough to scroll inside the card, with "jury" in the middle of a long
+ * paragraph.
  */
 function seedCards(userDataDir: string): void {
   const db = openDatabase(userDataDir);
@@ -61,6 +63,20 @@ function seedCards(userDataDir: string): void {
       body: `<p>Ship the release today</p><input type="text" name="file" aria-label="File name" value="remove this word">`,
       actions: [{ id: "approve", label: "Approve", variant: "primary", default: true }],
       priority: 5,
+    } as never);
+    const filler = (n: number) =>
+      `<p>Paragraph ${n} talks about the plan for the week and the steps that come after it, so the card grows tall.</p>`;
+    cards.upsert({
+      ...base,
+      id: "card-door-long",
+      title: "Read the long plan",
+      body: [
+        ...Array.from({ length: 6 }, (_, n) => filler(n + 1)),
+        "<p>The long paragraph starts here and keeps going for several lines in a row. It names the review, the release, the notes and the pictures. It names the people who read it next and the order they read it in. In its middle it names the jury, who decide the last step. Then it names the drafts, the fixes and the checks that run before each one. It ends with the date the plan closes.</p>",
+        ...Array.from({ length: 8 }, (_, n) => filler(n + 7)),
+      ].join(""),
+      actions: [{ id: "approve", label: "Approve", variant: "primary", default: true }],
+      priority: 3,
     } as never);
   } finally {
     db.close();
@@ -146,6 +162,15 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
     expect(answer.uuid).toBe(uuid);
     return answer;
   }
+  /**
+   * Hats rank from the cursor and from the words in sight, so a hat read just after this test or a
+   * command moves the cursor or focus, or scrolls, can be one the next round gives another word.
+   * Talon's recompute answers once the hats are drawn again, and a person reads the hats drawn after
+   * the move, as the step then does.
+   */
+  async function hatsDrawnAgain(): Promise<void> {
+    expect((await ask("cursorless.recomputeDecorations", [])).error).toBeNull();
+  }
   try {
     // Talon's client stops when the folder is missing, before it writes a request or presses the key,
     // so the app has made it with no press.
@@ -182,6 +207,8 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
 
     await test.step("a command that opens a box leaves the cursor in it", async () => {
       await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await hatsDrawnAgain();
+      const focused = await hatOver(page, "beta");
       const answer = await ask("cursorless.command", [
         {
           version: 7,
@@ -192,7 +219,11 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
             commandId: "focus.main-message",
             target: {
               type: "primitive",
-              mark: { type: "decoratedSymbol", symbolColor: beta.style, character: beta.char },
+              mark: {
+                type: "decoratedSymbol",
+                symbolColor: focused.style,
+                character: focused.char,
+              },
             },
           },
         },
@@ -304,6 +335,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       await showCard(page, "Ready to merge");
       // Wait for the card page's first read: a command names hats as they are after it.
       await hatOver(page, "Merge", cardBodyElement(page, "Ready to merge"));
+      await hatsDrawnAgain();
       const scouted = await hatOver(
         page,
         "Merge",
@@ -332,6 +364,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       await expect(find).toBeVisible();
       await expect(find).toHaveValue("Merge");
       await focusOn(find);
+      await hatsDrawnAgain();
       const before = await promptInput(page).inputValue();
       const brought = await hatOver(page, "beta");
       const answer = await ask(
@@ -375,6 +408,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
         await showCard(page, title);
         // Wait for the card page's first read: a command names hats as they are after it.
         await hatOver(page, bodyWord, cardBodyElement(page, title));
+        await hatsDrawnAgain();
         const hat = await hatOver(
           page,
           label,
@@ -467,6 +501,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
     });
 
     await test.step("take block on a word of a link selects the paragraph it sits in, across the link", async () => {
+      await hatsDrawnAgain();
       const weekly = await hatOver(page, "weekly");
       const answer = await ask("cursorless.command", [
         {
@@ -525,6 +560,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       await showCard(page, "Ready to publish");
       // Wait for the card page's first read: a command names hats as they are after it.
       await hatOver(page, "Send", cardBodyElement(page, "Ready to publish"));
+      await hatsDrawnAgain();
       const answer = await ask("cursorless.command", [
         {
           version: 7,
@@ -561,14 +597,18 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
     /** Intent (the captain's answer on the review of FORK-57, "build Talon on card words"): Talon takes, scrolls to and chucks words inside a card's own page. */
     await test.step("take, crown and chuck on a hat over a card's words run through the card's page", async () => {
       await showCard(page, "Name the export");
+      // Only a hat over the card's own page counts: the window's hint under the message box says "this" too.
       const onWord = async (word: string) => {
-        const hat = await hatOver(page, word);
+        const hat = await hatOver(page, word, cardBodyElement(page, "Name the export"));
         return {
           type: "primitive",
           mark: { type: "decoratedSymbol", symbolColor: hat.style, character: hat.char },
         };
       };
       const body = cardBody(page, "Name the export");
+      // Wait for the card page's first read: a command names hats as they are after it.
+      await onWord("release");
+      await hatsDrawnAgain();
       let answer = await ask("cursorless.command", [
         {
           version: 7,
@@ -594,6 +634,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       await expect
         .poll(() => body.locator("body").evaluate(() => String(getSelection())))
         .toBe("release ");
+      await hatsDrawnAgain();
       answer = await ask("cursorless.command", [
         {
           version: 7,
@@ -604,6 +645,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       ]);
       expect(answer.error).toBeNull();
       await focusOn(promptInput(page));
+      await hatsDrawnAgain();
       answer = await ask("cursorless.command", [
         {
           version: 7,
@@ -618,6 +660,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       await expect(promptInput(page)).toBeFocused();
       // "change" removes a word of the card's box and leaves the caret there, with no refusal.
       await clickInBody(body.getByLabel("File name"));
+      await hatsDrawnAgain();
       answer = await ask("cursorless.command", [
         {
           version: 7,
@@ -629,6 +672,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       expect(answer.error).toBeNull();
       await expect(body.getByLabel("File name")).toHaveValue(" word");
       await expect(body.getByLabel("File name")).toBeFocused();
+      await hatsDrawnAgain();
       // "bring" to the cursor in a card's box is answered with the fallback, which Talon types there; the window writes nothing in the box.
       answer = await ask(
         "cursorless.command",
@@ -653,9 +697,102 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       await expect(body.getByLabel("File name")).toHaveValue(" word");
     });
 
+    /**
+     * Intent (FORK-909, the captain: "I can crown jury, for example, and that will move the screens area to
+     * the ... J token, which would let me navigate the cards"): crown, center and bottom on a word of a long
+     * card put that word, not its paragraph's first line, at the top, middle and bottom of what the card's
+     * body shows, less its reading margin (the --space-6 token), and the card itself stays where it was.
+     */
+    await test.step("crown, center and bottom on a word of a long card put that word at the top, middle and bottom of the card", async () => {
+      const title = "Read the long plan";
+      await showCard(page, title);
+      const frame = cardBodyElement(page, title);
+      const card = shownCard(page, title);
+      /** The word's and the card body's places in the window, and the card's top. */
+      const where = async () => {
+        const at = await frame.boundingBox();
+        const sight = await cardScroller(page).evaluate((el) => {
+          const box = el.getBoundingClientRect();
+          const token = Number.parseFloat(getComputedStyle(el).getPropertyValue("--space-6"));
+          return { top: box.top + el.clientTop, height: el.clientHeight, margin: token };
+        });
+        const word = await cardBody(page, title)
+          .locator("p", { hasText: "jury" })
+          .evaluate((p) => {
+            const text = [...p.childNodes].find(
+              (node): node is Text => node instanceof Text && node.data.includes("jury"),
+            );
+            const range = document.createRange();
+            const start = text?.data.indexOf("jury") ?? 0;
+            range.setStart(text as Text, start);
+            range.setEnd(text as Text, start + 4);
+            const box = range.getBoundingClientRect();
+            return { top: box.top, bottom: box.bottom };
+          });
+        return {
+          top: (at?.y ?? 0) + word.top,
+          middle: (at?.y ?? 0) + (word.top + word.bottom) / 2,
+          bottom: (at?.y ?? 0) + word.bottom,
+          sight,
+          card: (await card.boundingBox())?.y ?? 0,
+        };
+      };
+      for (const [name, edge, start] of [
+        ["crown", "top", 0.5],
+        ["center", "middle", 0.25],
+        ["bottom", "bottom", 0.5],
+      ] as const) {
+        // Each command starts with the word in sight and away from where it goes. Where the word's
+        // line falls follows Line height for hats and the system's fonts, so the start is measured:
+        // the word's middle at that share of the card body's height.
+        const from = await where();
+        await cardScroller(page).evaluate(
+          (el, by) => el.scrollBy({ top: by, behavior: "instant" }),
+          from.middle - (from.sight.top + from.sight.height * start),
+        );
+        await hatsDrawnAgain();
+        const hat = await hatOver(page, "jury", frame);
+        const before = await where();
+        const answer = await ask("cursorless.command", [
+          {
+            version: 7,
+            spokenForm: `${name} jury`,
+            usePrePhraseSnapshot: false,
+            action: {
+              name: { crown: "scrollToTop", center: "scrollToCenter", bottom: "scrollToBottom" }[
+                name
+              ],
+              target: {
+                type: "primitive",
+                mark: { type: "decoratedSymbol", symbolColor: hat.style, character: hat.char },
+              },
+            },
+          },
+        ]);
+        expect(answer.error).toBeNull();
+        const place = (sight: { top: number; height: number; margin: number }) =>
+          ({
+            top: sight.top + sight.margin,
+            middle: sight.top + sight.height / 2,
+            bottom: sight.top + sight.height - sight.margin,
+          })[edge];
+        await expect
+          .poll(async () => {
+            const after = await where();
+            return Math.abs(after[edge] - place(after.sight)) <= 2;
+          })
+          .toBe(true);
+        // The card's own place, to a fraction of a pixel a scroll's rounding can move.
+        expect(Math.abs((await where()).card - before.card)).toBeLessThan(1);
+      }
+      // The steps below read the hats over the shorter card's words.
+      await showCard(page, "Name the export");
+    });
+
     await test.step("a phrase names the hats drawn when it began, after words were typed and the overlay drew again", async () => {
       await focusOn(promptInput(page));
       await promptInput(page).fill("alpha beta gamma");
+      await hatsDrawnAgain();
       const before = await hatOver(page, "beta");
       // Talon's client touches this file as a phrase begins; its time is the phrase's start.
       writeFileSync(join(folder, "signals", "prePhrase"), "");
@@ -698,6 +835,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
 
     await test.step("a command that opens the command search from the message keeps the cursor in that box", async () => {
       await focusOn(promptInput(page));
+      await hatsDrawnAgain();
       // The step above hid and showed the hats, which chooses every hat afresh, so beta's hat may differ from the first one read.
       const searched = await hatOver(page, "beta");
       const answer = await ask("cursorless.command", [

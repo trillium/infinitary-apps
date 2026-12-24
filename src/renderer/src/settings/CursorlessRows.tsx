@@ -4,10 +4,13 @@ import {
   separatorsText,
 } from "@shared/cursorlessEngine";
 import {
+  DEFAULT_HAT_STABILITY,
   HAT_COLORS,
   HAT_SHAPES,
+  HAT_STABILITY_CHOICES,
   type HatColor,
   type HatShape,
+  type HatStabilityChoice,
   type HatsSettings,
 } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
@@ -49,6 +52,12 @@ const SHAPE_WORDS: Record<Exclude<HatShape, "default">, () => string> = {
   ex: m.hatsShapeEx,
   crosshairs: m.hatsShapeCrosshairs,
   eye: m.hatsShapeEye,
+};
+
+const STABILITY_WORDS: Record<HatStabilityChoice, () => string> = {
+  greedy: m.settingsKeyboardCursorlessStabilityGreedy,
+  balanced: m.settingsKeyboardCursorlessStabilityBalanced,
+  stable: m.settingsKeyboardCursorlessStabilityStable,
 };
 
 function Checks<K extends string>({
@@ -374,6 +383,30 @@ export function CursorlessRows() {
         disabled={engineOff}
         error={engineError ?? engine.refused}
         onSave={(wordSeparators) => writeEngine({ ...engine.settings, wordSeparators })}
+      />
+      <SettingRow
+        id="cursorless-stability"
+        title={m.settingsKeyboardCursorlessStability()}
+        description={m.settingsKeyboardCursorlessStabilityDescription()}
+        control={
+          <select
+            aria-label={m.settingsKeyboardCursorlessStability()}
+            value={settings.stability ?? DEFAULT_HAT_STABILITY}
+            disabled={off}
+            onChange={(event) => {
+              const stability = HAT_STABILITY_CHOICES.find(
+                (choice) => choice === event.target.value,
+              );
+              if (stability) write({ ...settings, stability });
+            }}
+          >
+            {HAT_STABILITY_CHOICES.map((choice) => (
+              <option key={choice} value={choice}>
+                {STABILITY_WORDS[choice]()}
+              </option>
+            ))}
+          </select>
+        }
       />
     </div>
   );

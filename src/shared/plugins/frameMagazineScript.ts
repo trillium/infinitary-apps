@@ -39,13 +39,24 @@ export const FRAME_MAGAZINE_SCRIPT = `
     var old = document.querySelectorAll("[data-inf-band-break]");
     for (var i = 0; i < old.length; i++) old[i].remove();
     if (!document.body || !magazine.on || magazine.page <= 0 || root.getAttribute("data-inf-maximized") !== "reading") return;
-    var budget = 2 * Math.max(120, magazine.page - 48), used = 0, cuts = [];
+    // Two columns draw only when the body fits two of them; one column holds no band to cut.
+    var bodyStyle = getComputedStyle(document.body);
+    var columnWidth = parseFloat(bodyStyle.columnWidth), columnGap = parseFloat(bodyStyle.columnGap) || 0;
+    var inner = document.body.clientWidth - (parseFloat(bodyStyle.paddingLeft) || 0) - (parseFloat(bodyStyle.paddingRight) || 0);
+    if (columnWidth > 0 && inner < 2 * columnWidth + columnGap) return;
+    var budget = 2 * Math.max(120, magazine.page - 48), used = 0, cuts = [], prev = null, first = null;
     magazineFlow(document.body, []).forEach(function (node) {
       var spans = getComputedStyle(node).columnSpan === "all";
-      if (spans) { used = 0; return; }
+      if (spans) { used = 0; prev = null; first = null; return; }
       var height = magazineHeight(node);
-      if (used > 0 && used + height > budget) { cuts.push(node); used = 0; }
+      if (used > 0 && used + height > budget) {
+        // A heading stays with its first line: the cut goes before the heading, unless it opens the piece.
+        if (prev && prev !== first && /^h[1-6]$/.test(prev.localName)) { cuts.push(prev); used = magazineHeight(prev); first = prev; }
+        else { cuts.push(node); used = 0; first = node; }
+      }
+      if (!first) first = node;
       used += height;
+      prev = node;
     });
     cuts.forEach(function (node) {
       var marker = document.createElement("div");

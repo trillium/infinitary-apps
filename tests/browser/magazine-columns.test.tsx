@@ -23,11 +23,19 @@ const prose = (count: number, tag: string) =>
   Array.from({ length: count }, (_, at) => `<p data-${tag}="${at}">${PARAGRAPH} (${at})</p>`).join(
     "",
   );
+/** A heading before every paragraph, so a cut that falls on a paragraph meets the heading before it. */
+const headed = (count: number, tag: string) =>
+  Array.from(
+    { length: count },
+    (_, at) => `<h3>Part ${at}</h3><p data-${tag}="${at}">${PARAGRAPH} (${at})</p>`,
+  ).join("");
 const BODY =
   `<h2>Plan</h2>${prose(6, "a")}` +
+  `<details data-open open><summary>Open notes</summary><p>${PARAGRAPH}</p></details>` +
+  `<details data-closed><summary>Closed notes</summary><p>${PARAGRAPH}</p></details>` +
   `<div class="inf-panel" data-panel><p>One panel that must stay whole across the foot of a column. ${PARAGRAPH}</p><p>${PARAGRAPH}</p></div>` +
   `<table data-table><tr><th>Plan</th><th>Ships</th></tr><tr><td>One</td><td>Tuesday</td></tr></table>` +
-  prose(40, "b");
+  headed(24, "b");
 const PREVIEW_BODY = `<style>.page { display: grid; grid-template-columns: 200px 1fr; }</style><div class="page"><nav>Releases</nav><p>Release page</p></div>`;
 
 type Read = {
@@ -40,6 +48,11 @@ type Read = {
   table: { left: number; width: number };
   markers: number;
   tallest: number;
+  openBreak: string;
+  closedBreak: string;
+  afterHeading: number;
+  columnPx: number;
+  innerWidth: number;
 };
 
 /** Reads the body's document; it runs in the frame from its source, so it calls nothing outside itself. */
@@ -62,7 +75,20 @@ function readBody(): Read {
   const starts = [0, ...markerTops, table.bottom + scrollY].sort((x, y) => x - y);
   const ends = [...markerTops, tableTop, body.bottom + scrollY].sort((x, y) => x - y);
   const pieces = starts.map((start, at) => (ends[at] as number) - start);
+  const bodyStyle = getComputedStyle(document.body);
+  const breakOf = (selector: string) =>
+    getComputedStyle(document.querySelector(selector) as Element).breakInside;
   return {
+    openBreak: breakOf("details[data-open]"),
+    closedBreak: breakOf("details[data-closed]"),
+    afterHeading: markers.filter((marker) =>
+      /^H[1-6]$/.test(marker.previousElementSibling?.tagName ?? ""),
+    ).length,
+    columnPx: Number.parseFloat(bodyStyle.columnWidth),
+    innerWidth:
+      document.body.clientWidth -
+      (Number.parseFloat(bodyStyle.paddingLeft) || 0) -
+      (Number.parseFloat(bodyStyle.paddingRight) || 0),
     marked: document.documentElement.getAttribute("data-inf-maximized"),
     columns: document.documentElement.getAttribute("data-inf-columns"),
     lefts,
@@ -106,6 +132,14 @@ async function open(): Promise<void> {
   await openWindow(bridge);
   await showCard(READING);
   await bodyDrawn(READING);
+  // On the stage the card keeps today's layout, switch on or not.
+  expect(
+    await inCardBody(READING, () => ({
+      columns: document.documentElement.getAttribute("data-inf-columns"),
+      count: getComputedStyle(document.body).columnCount,
+      markers: document.querySelectorAll("[data-inf-band-break]").length,
+    })),
+  ).toEqual({ columns: null, count: "auto", markers: 0 });
   await maximize();
   await expect.poll(async () => (await inCardBody(READING, readBody)).marked).toBe("reading");
 }
@@ -127,6 +161,11 @@ test("a maximized prose card reads in two balanced columns at 1,382 and 1,100 px
     const gap = (on.lefts[1] as number) - (on.lefts[0] as number) - on.columnWidth;
     expect(Math.round(gap)).toBe(48);
     expect(on.panelPieces).toBe(1);
+    // An open folded section flows on; a closed one stays whole.
+    expect(on.openBreak).toBe("auto");
+    expect(on.closedBreak).toBe("avoid");
+    // A cut never leaves a heading at a piece's foot.
+    expect(on.afterHeading).toBe(0);
     // The table keeps today's breakout width but spans both columns: it starts over the first
     // column, ends over the second, and sits centred on the pair.
     const first = on.lefts[0] as number;
@@ -147,7 +186,54 @@ test("a maximized prose card reads in two balanced columns at 1,382 and 1,100 px
     expect(off.markers).toBe(0);
   }
 
+  // A body too narrow for two columns (a thread open beside the card, or Size 150% in the
+  // smallest window) draws one column and drops no hairline into it.
+  let narrow = 1_100;
+  for (; narrow > 600; narrow -= 60) {
+    await setup(narrow, true);
+    await new Promise((done) => setTimeout(done, 300));
+    const read = await inCardBody(READING, readBody);
+    if (read.innerWidth < 2 * read.columnPx + 48) break;
+  }
+  await expect
+    .poll(
+      async () => {
+        const read = await inCardBody(READING, readBody);
+        return { columns: read.lefts.length, markers: read.markers };
+      },
+      { message: `one column at ${narrow}px` },
+    )
+    .toEqual({ columns: 1, markers: 0 });
+
+  // The chrome's box over the body is a band across both columns only where it reaches the
+  // body; a change bar's part stays whole.
   await setup(1_382, true);
+  const chart = await inCardBody(READING, async () => {
+    const spacer = document.createElement("div");
+    spacer.setAttribute("data-inf-inset", "");
+    spacer.style.float = "right";
+    document.body.prepend(spacer);
+    const root = document.documentElement.style;
+    const measure = async (width: number) => {
+      root.setProperty("--inf-inset-width", `${width}px`);
+      root.setProperty("--inf-inset-height", "120px");
+      await new Promise((done) => requestAnimationFrame(() => done(null)));
+      const style = getComputedStyle(spacer);
+      return { span: style.columnSpan, height: Number.parseFloat(style.height) };
+    };
+    const reaching = await measure(600);
+    const clear = await measure(10);
+    spacer.remove();
+    const part = document.querySelector("p[data-a]") as HTMLElement;
+    part.setAttribute("data-inf-changed", "");
+    const whole = getComputedStyle(part).breakInside;
+    part.removeAttribute("data-inf-changed");
+    return { reaching, clear, whole };
+  });
+  expect(chart.reaching).toEqual({ span: "all", height: 120 });
+  expect(chart.clear.height).toBe(0);
+  expect(chart.whole).toBe("avoid");
+
   await showCard(PREVIEW);
   await bodyDrawn(PREVIEW);
   await maximize();

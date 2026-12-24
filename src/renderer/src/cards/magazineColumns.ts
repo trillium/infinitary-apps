@@ -31,7 +31,7 @@ export const MAGAZINE_COLUMNS_STYLE = `
     columns: 40ch 2; column-gap: 48px; column-rule: 1px solid var(--line-1);
   }
   ${ON} body:has([data-inf-bars]) { max-width: calc(${MEASURE} + ${CHANGE_GUTTER_PX}px); }
-  ${ON} body :is(.inf-panel, [class]:not(.inf-muted, .inf-mono), [style], figure, table, pre, fieldset, details, blockquote, li, img, svg, tr, [data-inf-changed]) {
+  ${ON} body :where(.inf-panel, [class]:not(.inf-muted, .inf-mono), [style], figure, table, pre, fieldset, details, blockquote, li, img, svg, tr, [data-inf-changed]) {
     break-inside: avoid;
   }
   ${ON} body details[open] { break-inside: auto; }

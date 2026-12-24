@@ -505,12 +505,14 @@ A change bar sits at its part's start less 10px, so it stands beside the part in
 The risk chart's spacer becomes a band across both columns as tall as the chart, only where the chart reaches over the body: the height is the chart's when its width reaches past the body's left edge and zero otherwise.
 
 A band of words between two spanning parts that is taller than one screen would put the reader down a long left column and back up for the right one.
-`magazineBands` cuts it into pieces one screen high, with an empty spanning `data-inf-band-break` marker (a hairline) before the part where a piece's two columns together would pass two reading heights less 48px.
+`magazineBands` cuts it into pieces one screen high, with an empty spanning `data-inf-band-break` marker (a hairline) before the part where a piece's two columns together would pass twice the reading height less 48px each, that is 2 × (page − 48).
 It starts from no markers each time, so it gives the same cuts however often it runs: on the width message, a new `page`, a folded section's `toggle`, a picture's `load` and every resize of the document.
+A heading is never left at a piece's foot: the cut goes before it.
+When the body is too narrow for two 40ch columns and the gap (Size 150% in the smallest window, or a thread open beside the card), one column draws and nothing is cut.
 A part taller than a screen on its own is never cut.
 Find in this card, Point at, the hats and the reading place read the same words in the same order, since the markers hold none.
 `tests/browser/magazine-columns.test.tsx` draws a card at 1,382 and 1,100px with the switch on and off.
-The iPhone, iPad and Android apps never maximize a card, so they never receive `columns`; their card hosts carry the bridge text and are regenerated with it.
+The iPhone, iPad and Android apps send no maximized mark, so they never receive `columns`; their card hosts carry the bridge text and are regenerated with it.
 
 ## Whole-window size (FI3-489)
 

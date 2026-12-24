@@ -36,6 +36,7 @@ import { asTheConnector } from "../askedFromTheCommand";
 import { plainWords } from "../axi/cardWords";
 import type { ScreenPictureTaken } from "../devices/screenPictures";
 import type { Screens } from "../devices/screens";
+import { connectCardsHeld, whoAllows } from "./adminWords";
 import { type BatchDeps, type DoneEntry, doneManyTool, readCardsTool } from "./batchTools";
 import type { CardHolds, Hold } from "./cardGate";
 import { cardFilterShown, cardsDescription, searchedCards } from "./cardSearchTool";
@@ -361,14 +362,6 @@ const CONSENT_GLOSS: Record<ConsentKind, string> = {
   install: "install (adding a panel or updating a computer)",
   stop: "stop (Stop task)",
 };
-
-/** Who lets a program do more, said where a refusal or a description names what it lacks. */
-const whoAllows = (admins: boolean) =>
-  `only the captain${admins ? ", or a program the captain made an admin," : ""} can allow it`;
-
-/** Why a connect card's buttons are held back from every program, said beside what else is. */
-const connectCardsHeld = () =>
-  `${adminsOffWords()}, so no program presses a connect card's Allow or Not now, whatever consent it holds, until the captain turns that on.`;
 
 /** Why a program not allowed to answer has no choose, said where it reads a card. */
 const notAnswering = (admins: boolean) =>

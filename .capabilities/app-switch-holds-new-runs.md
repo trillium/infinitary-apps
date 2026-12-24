@@ -7,7 +7,7 @@
 
 ## What
 
-While `scripts/app-switch.sh switch` or `rollback` waits under `--wait-idle`, the running build's heavy-run line starts no new run, and the switch no longer counts a run that only waits in line as busy. The running runs end by themselves, the waiting ones keep their place, and new runs start again after 60 minutes at the latest for as long again (`--hold-runs`), in the Mac's quiet hours, and as soon as the switch ends or dies. A waiting run's command tells its crewmate why it waits.
+While `scripts/app-switch.sh switch` or `rollback` waits under `--wait-idle`, the running build's heavy-run line starts no new run, and the switch no longer counts a run that only waits in line as busy. The running runs end by themselves, the waiting ones keep their place, and new runs start again in the Mac's quiet hours, and as soon as the switch ends or dies. Heavy runs can stand still for as long as the wait the switch was given; `--hold-runs 0` turns that off. A waiting run's command tells its crewmate why it waits.
 
 ## Why
 

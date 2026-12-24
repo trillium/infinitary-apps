@@ -92,10 +92,10 @@ async function crew(t: TestContext) {
     line.dispose();
   });
   /** One crew run of so many seconds, as a task's shell starts it from the running build. */
-  const start = (task: string, seconds: number) => {
+  const start = (task: string, seconds: number, command = "infinitary-load-axi") => {
     const shell = channel.grant(task, { load: line.forTask(task) });
     const child = spawn(
-      join(w.apps, "Infinitary.app/Contents/Resources/axi-bin/infinitary-load-axi"),
+      join(w.apps, "Infinitary.app/Contents/Resources/axi-bin", command),
       ["run", "--processors", "0.5", "--memory-mib", "64", "--", "/bin/sleep", String(seconds)],
       { cwd: w.root, env: hostEnv({ ...shell.env }), stdio: ["ignore", "ignore", "pipe"] },
     );
@@ -104,7 +104,12 @@ async function crew(t: TestContext) {
     child.stderr?.on("data", (chunk) => {
       errors += String(chunk);
     });
-    return { task, errors: () => errors, ended: once(child, "exit").then(([code]) => code) };
+    return {
+      task,
+      pid: child.pid ?? Number.NaN,
+      errors: () => errors,
+      ended: once(child, "exit").then(([code]) => code),
+    };
   };
   const state = (task: string) => line.snapshot().runs.find((run) => run.taskId === task)?.state;
   const states = () => line.snapshot().runs.map((run) => run.state);
@@ -120,7 +125,7 @@ function switchPid(w: World): number | undefined {
 }
 
 /** The switch, beside this process's own line, which a synchronous run would stop. */
-function switchTo(c: Crew, extra: string[]) {
+function switchTo(c: Crew, extra: string[], env: NodeJS.ProcessEnv = {}) {
   const child = spawn(
     "bash",
     [
@@ -132,7 +137,7 @@ function switchTo(c: Crew, extra: string[]) {
       `test -e "$APP_SWITCH_LIVE/Contents/Resources/answers"`,
       ...extra,
     ],
-    { env: { ...process.env, HOME: c.w.home }, stdio: ["ignore", "pipe", "pipe"] },
+    { env: { ...process.env, HOME: c.w.home, ...env }, stdio: ["ignore", "pipe", "pipe"] },
   );
   let output = "";
   for (const stream of [child.stdout, child.stderr])
@@ -194,20 +199,51 @@ describe.skipIf(!onMac)("scripts/app-switch.sh among crew runs", { concurrent: t
     expect(existsSync(c.ask)).toBe(false);
   });
 
-  it("lets new runs start again between two asks when a run outlasts the first", async (t) => {
+  // The running runs of the measured morning ended within 60 minutes 83% of the time and within 90
+  // minutes 92%, so an ask that ends before a 90-minute wait does loses the switch that later gap.
+  it("asks the line once for the whole of a 90-minute wait", async (t) => {
     const c = await crew(t);
     c.start("long", 60);
     await until(() => c.state("long") === "running");
-    switchTo(c, ["--wait-idle", "40", "--hold-runs", "4"]);
+    const started = Math.floor(Date.now() / 1000);
+    switchTo(c, ["--wait-idle", "5400"]);
     await until(() => existsSync(c.ask));
-    const next = c.start("next", 1);
-    await until(() => next.errors().includes("switch to another build"));
-    expect(c.state("next")).toBe("waiting");
-    expect(await next.ended, next.errors()).toBe(0);
-    await until(() => existsSync(c.ask));
-    c.start("later", 1);
-    await until(() => c.state("later") === "waiting");
-    expect(c.state("long")).toBe("running");
+    const { until: end } = JSON.parse(readFileSync(c.ask, "utf8")) as { until: number };
+    expect(end - started).toBeGreaterThanOrEqual(5400);
+    c.start("next", 1);
+    await until(() => c.state("next") === "waiting");
+  });
+
+  it("goes once nothing runs, though a run has just asked and no line has named it yet", async (t) => {
+    const c = await crew(t);
+    // The script's own process list, which holds the first look that shows no load run until the test
+    // has started one: a run whose command begins right after that look.
+    const bin = join(c.w.root, "looks");
+    const [looked, go] = [join(bin, "looked"), join(bin, "go")];
+    mkdirSync(bin);
+    writeFileSync(
+      join(bin, "ps"),
+      `#!/bin/bash
+shown="$(/bin/ps "$@")"
+printf '%s\\n' "$shown"
+[[ "$*" == *pgid* && ! -e "${looked}" ]] || exit 0
+! grep -F "${c.w.apps}/" <<<"$shown" | grep -qE "load-(supervisor|run)" || exit 0
+touch "${looked}"
+until [[ -e "${go}" ]]; do sleep 0.05; done
+`,
+      { mode: 0o755 },
+    );
+    const s = switchTo(c, ["--wait-idle", "30"], { PATH: `${bin}:${process.env.PATH}` });
+    await until(() => existsSync(looked));
+    // Paused before its first step, so it has asked no line when the switch goes on.
+    const fresh = c.start("fresh", 1, "infinitary-load-run");
+    process.kill(fresh.pid, "SIGSTOP");
+    writeFileSync(go, "");
+    expect(await s.ended, s.output()).toBe(0);
+    expect(readResult(c.w.apps).state).toBe("switched");
+    expect(live(c.w)).toBe("0.8.17-fork.2");
+    process.kill(fresh.pid, "SIGCONT");
+    expect(await fresh.ended, fresh.errors()).toBe(0);
   });
 
   it("holds nothing back once it is killed outright, though its ask stays behind", async (t) => {
@@ -253,12 +289,14 @@ describe.skipIf(!onMac)("scripts/app-switch.sh among crew runs", { concurrent: t
     c.start("long", 60);
     await until(() => c.state("long") === "running");
     setHold(c.w);
-    // Five minutes before the hold no switch starts any more, 15 seconds from here.
-    switchTo(c, ["--wait-hold", "--wait-idle", "50", ...at("00:54:45")]);
+    // Five minutes before the hold no switch starts any more, 15 seconds from here, while the wait has
+    // minutes left and the long run still goes: only the hold can let the next run start.
+    switchTo(c, ["--wait-hold", "--wait-idle", "300", ...at("00:54:45")]);
     await until(() => existsSync(c.ask));
     const next = c.start("next", 1);
     await until(() => c.state("next") === "waiting");
     expect(await next.ended, next.errors()).toBe(0);
+    expect(c.state("long")).toBe("running");
     expect(existsSync(c.ask)).toBe(false);
   });
 

@@ -78,8 +78,8 @@ The kept bundles live in a side folder, `app-side` beside the app folder, never 
 scripts/app-switch.sh install <bundle.app>
 scripts/app-switch.sh verify <bundle.app>
 scripts/app-switch.sh facts <bundle.app>
-scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--wait-idle <seconds>] [--hold-runs <duration>] [--min-gap <duration>] [--force] [--wait-hold]
-scripts/app-switch.sh rollback [--detach] [--wait-idle <seconds>] [--hold-runs <duration>] [--wait-hold]
+scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--wait-idle <seconds>] [--hold-runs 0] [--min-gap <duration>] [--force] [--wait-hold]
+scripts/app-switch.sh rollback [--detach] [--wait-idle <seconds>] [--hold-runs 0] [--wait-hold]
 scripts/app-switch.sh status
 scripts/app-switch.sh hold set <from> <to> <zone> | show | clear
 scripts/app-switch.sh fix add <name> <commit>... | remove <name> | list
@@ -165,9 +165,9 @@ Crew load runs overlap, so on a busy Mac a moment with none may not come within 
 While a switch or rollback waits under `--wait-idle`, it writes `app-switch-ask.json` beside each load line's saved holds (`load/` in the data folder, and `work/load/` for the agent that works for another home), and the running build's line then starts no new run and answers with the runs that only wait (`docs/heavy-runs.md`, "An app switch").
 The running runs end by themselves, and the wait lasts as long as the longest of them still has to go: nothing here stops a run.
 A waiting run that a line's answer names does not count as busy: it cannot start while the ask stands, and the switch ends its wrapper as any quit of the app does, keeping its place in line.
-The ask stands for `--hold-runs` at a time, 60 minutes unless it names another duration in `--min-gap`'s form, and between two asks new runs start for as long again, so a run that outlasts an ask never stops the crew for a whole long wait; `--hold-runs 0` never asks.
-It is withdrawn where the hold begins, since no switch starts there, and made again after it.
-Once nothing runs, it stands until the switch has its result, the automatic switch back included, so no run starts between the last look at the load runs and the agents' stop, or from a new bundle that is about to be switched back.
+One ask stands from the wait's first look until the switch has its result, the automatic switch back included, so no run starts between the look that found nothing running and the agents' stop, or from a new bundle that is about to be switched back.
+Heavy runs may therefore stand still for as long as the `--wait-idle` you name; `--hold-runs 0` never asks.
+The ask is withdrawn only where the hold begins, since no switch starts there, and made again after it.
 Its file names the switch's process and an end time, so an ask whose switch was killed holds nothing back.
 A running build from before this answers no ask: its new runs start as before, and its waiting runs count as busy, since it may start one the moment the running ones end.
 A load run that outlasts `--wait-idle` still refuses the switch.

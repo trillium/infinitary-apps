@@ -395,6 +395,10 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
             aria-orientation="vertical"
             aria-label={m.cardMiniMapSections()}
             onKeyDown={onKeyDown}
+            // place() leaves the stop alone while the keys are among the names, so it runs again once they leave, with a scroll or none.
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) place();
+            }}
           >
             {names.map((name, index) => (
               <button
@@ -404,7 +408,10 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
                 tabIndex={index === inView ? 0 : -1}
                 aria-current={index === inView ? "location" : undefined}
                 style={{ top: name.at }}
-                onClick={() => scrollTo(name.top - NAME_LANDING)}
+                onClick={() => {
+                  setCurrent(index);
+                  scrollTo(name.top - NAME_LANDING);
+                }}
               >
                 {name.name}
               </button>

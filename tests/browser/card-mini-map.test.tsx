@@ -24,8 +24,8 @@ import { openSize, openWindow } from "./window";
  * drawing of itself pinned at its right, with a box over the part in view;
  * its section names scroll the body to their heading, a press and a drag on
  * the map scroll it as VS Code's does, the wheel over it scrolls the body,
- * and the names are one Tab stop, after the body's last control, that the
- * arrows move through. A regular-width card keeps its whole width, Settings,
+ * and the names are one Tab stop, after the body's last control, on the
+ * section in view or the one just pressed, that the arrows move through. A regular-width card keeps its whole width, Settings,
  * Appearance turns the map off and on, and the map going while its card
  * stays shown leaves the body its usual 20px right padding. The conversation,
  * which opens at 720px between the regular and wide sizes, gets the map too.
@@ -200,9 +200,49 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   expect(viewOnMap().top).toBeCloseTo(300 * scale(), 0);
   expect(viewOnMap().height).toBeCloseTo(body().clientHeight * scale(), 0);
 
-  // Section: pressing a section's name brings its heading to the body's top.
+  // Section: pressing a section's name brings its heading to the body's top. At the body's start
+  // the first name is the map's Tab stop.
+  const buttons = () => [
+    ...(map() as HTMLElement).querySelectorAll<HTMLButtonElement>(
+      "[data-card-mini-map-names] button",
+    ),
+  ];
+  const stops = () =>
+    buttons()
+      .filter((button) => button.tabIndex === 0)
+      .map((button) => button.textContent);
+  await scrollBodyTo(0);
+  await expect.poll(stops).toEqual([SECTIONS[0]]);
   await userEvent.click(nameButton(SECTIONS[2]));
   await expect.poll(() => headingBelowTop(SECTIONS[2])).toBeCloseTo(8, 0);
+
+  // Section: Tab from the body's last control lands on the name of the section in view, the names'
+  // one Tab stop: the pressed one when the keys come back to the body with no scroll, and the one a
+  // scroll brings. The arrows move among the names with the ring and Enter goes to the section.
+  const toBodyEnd = async () => {
+    (cardBodyFrame(WIDE_TITLE) as HTMLIFrameElement).focus({ preventScroll: true });
+    await inCardBody(WIDE_TITLE, () =>
+      document.querySelector("summary")?.focus({ preventScroll: true }),
+    );
+  };
+  const scrolled = body().scrollTop;
+  await toBodyEnd();
+  expect(body().scrollTop).toBe(scrolled);
+  await expect.poll(stops).toEqual([SECTIONS[2]]);
+  await userEvent.keyboard("{Tab}");
+  expect(document.activeElement?.textContent).toBe(SECTIONS[2]);
+  expect(document.activeElement?.getAttribute("aria-current")).toBe("location");
+  await userEvent.keyboard("{ArrowUp}");
+  expect(document.activeElement?.textContent).toBe(SECTIONS[1]);
+  expect((document.activeElement as HTMLElement).matches(":focus-visible")).toBe(true);
+  await userEvent.keyboard("{Enter}");
+  await expect.poll(() => headingBelowTop(SECTIONS[1])).toBeCloseTo(8, 0);
+  await toBodyEnd();
+  await scrollBodyTo(0);
+  await expect.poll(stops).toEqual([SECTIONS[0]]);
+  await userEvent.keyboard("{Tab}");
+  expect(document.activeElement).toBe(buttons()[0]);
+  expect(document.activeElement?.getAttribute("aria-current")).toBe("location");
 
   // Section: a press on the map puts the box's middle under the pointer, and a drag carries it along.
   await scrollBodyTo(0);
@@ -230,35 +270,6 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
     new WheelEvent("wheel", { deltaY: 120, bubbles: true, cancelable: true }),
   );
   await expect.poll(() => body().scrollTop).toBeCloseTo(before + 120, 0);
-
-  // Section: Tab from the body's last control lands on the name of the section in view, the names'
-  // one Tab stop; the arrows move among them with the ring and Enter goes to the section. The keys
-  // start in the body, so the name the press above left focused lets go and the stop follows the scroll.
-  (cardBodyFrame(WIDE_TITLE) as HTMLIFrameElement).focus({ preventScroll: true });
-  await inCardBody(WIDE_TITLE, () =>
-    document.querySelector("summary")?.focus({ preventScroll: true }),
-  );
-  await scrollBodyTo(0);
-  const buttons = () => [
-    ...(map() as HTMLElement).querySelectorAll<HTMLButtonElement>(
-      "[data-card-mini-map-names] button",
-    ),
-  ];
-  await expect
-    .poll(() =>
-      buttons()
-        .filter((button) => button.tabIndex === 0)
-        .map((button) => button.textContent),
-    )
-    .toEqual([SECTIONS[0]]);
-  await userEvent.keyboard("{Tab}");
-  expect(document.activeElement).toBe(buttons()[0]);
-  expect(document.activeElement?.getAttribute("aria-current")).toBe("location");
-  await userEvent.keyboard("{ArrowDown}{ArrowDown}");
-  expect(document.activeElement?.textContent).toBe(SECTIONS[2]);
-  expect((document.activeElement as HTMLElement).matches(":focus-visible")).toBe(true);
-  await userEvent.keyboard("{Enter}");
-  await expect.poll(() => headingBelowTop(SECTIONS[2])).toBeCloseTo(8, 0);
 
   // Section: opening the folded section draws the map taller and names its heading.
   const drawnHeight =

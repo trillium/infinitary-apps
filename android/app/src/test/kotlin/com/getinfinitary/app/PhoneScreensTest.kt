@@ -1597,6 +1597,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         )
         val computer = StandInComputer()
         val session = inReach(computer, cards = JsonArray(listOf(note)))
+        until { compose.onAllNodesWithTag("card-c-note").fetchSemanticsNodes().isNotEmpty() }
         ask(computer, "ask-10", "cards.done")
         assertEquals("ran", answerTo(computer, "ask-10")["message"].text)
         until { computer.invokes.any { it["channel"].text == PhoneCardRequest.`noteDone`.raw && it["args"].list[0].text == "c-note" } }
@@ -1616,6 +1617,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         )
         val computer = StandInComputer()
         inReach(computer, cards = JsonArray(listOf(card)))
+        until { compose.onAllNodesWithTag("card-c-two").fetchSemanticsNodes().isNotEmpty() }
         ask(computer, "ask-11", "cards.decline")
         assertEquals("ran", answerTo(computer, "ask-11")["message"].text)
         until { computer.invokes.any { it["channel"].text == PhoneCardRequest.`act`.raw } }

@@ -67,7 +67,7 @@ permissions:
 jobs:
   replace-older-request:
     name: Manual request · Replace an older request of the same Android check
-    if: github.workflow == 'android' && github.ref != 'refs/heads/main' && github.run_attempt == '1'
+    if: github.repository != 'trillium/infinitary-apps' && github.workflow == 'android' && github.ref != 'refs/heads/main' && github.run_attempt == '1'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     # Replacing is housekeeping: it never decides whether the requested parts passed.
@@ -87,7 +87,7 @@ jobs:
           selection: ${{ toJSON(inputs) }}
 
   play-pictures:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.parts == 'play-listing' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && github.event_name == 'workflow_dispatch' && inputs.parts == 'play-listing' }}
     name: Manual request · Play listing pictures
     uses: ./.github/workflows/android-play-pictures.yml
     with:
@@ -95,7 +95,7 @@ jobs:
       trigger: Manual request
 
   checks:
-    if: ${{ inputs.parts != 'play-listing' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && inputs.parts != 'play-listing' }}
     name: ${{ format('{0} · Android build, JVM tests and pictures (Linux)', inputs.trigger || 'Manual request') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -207,7 +207,7 @@ jobs:
   # sample (android-release-launch.yml). It runs wherever the journeys do; a release also runs it on the signed bundle
   # it uploads.
   release-launch:
-    if: ${{ inputs.journeys && inputs.parts != 'play-listing' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && inputs.journeys && inputs.parts != 'play-listing' }}
     name: ${{ format('{0} · Release bundle launch', inputs.trigger || 'Manual request') }}
     uses: ./.github/workflows/android-release-launch.yml
     with:
@@ -215,7 +215,7 @@ jobs:
       trigger: ${{ inputs.trigger || 'Manual request' }}
 
   request:
-    if: ${{ inputs.journeys && inputs.parts != 'play-listing' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && inputs.journeys && inputs.parts != 'play-listing' }}
     name: ${{ format('{0} · Choose the Android journeys (Linux)', inputs.trigger || 'Manual request') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10

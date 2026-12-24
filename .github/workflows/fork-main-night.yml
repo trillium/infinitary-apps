@@ -1,16 +1,16 @@
 name: fork-main-night
 
 # The fork's nightly main check (.capabilities/fork-ci-and-test-gates.md). A
-# fork's pushes to main start no full check (main.yml's push jobs are guarded
-# to infinitary-labs), so this run dispatches main.yml on main once a night,
-# and share-page.yml with it, unless main has not moved since its last
-# finished run. A run that skipped every check finished nothing, so it does
-# not count. 06:00 UTC is 10 PM
-# Pacific standard time and 11 PM daylight time, outside the 1 to 6:30 AM
-# hold on ultra. GitHub reads a schedule only from the default branch.
+# fork's pushes to main start no push job of main.yml (its conditions read
+# infinitary-labs), so this run dispatches main.yml and share-page.yml on main
+# once a night, unless main has not moved since its last run that finished
+# with a result; a run whose checks all skipped finished nothing, so it does
+# not count. 06:17 UTC is 10:17 PM Pacific standard time and 11:17 PM daylight
+# time, outside the 1 to 6:30 AM hold on ultra. GitHub reads a schedule only
+# from the default branch.
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:

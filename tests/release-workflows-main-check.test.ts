@@ -874,6 +874,18 @@ describe("the fork's nightly main check", () => {
     ).toContain("Main push · Compare with checked batches");
   });
 
+  it("runs a fork's dispatched main check as the full check's lanes, with no alpha cut", () => {
+    const dispatched = runJobNames("main.yml", {
+      github: { event_name: "workflow_dispatch", repository_owner: "trillium", sha },
+      needs: { find: { outputs: findOutputs }, sort: { result: "success", outputs: sortOutputs } },
+    });
+    expect(dispatched.some((name) => name.startsWith("Manual request · Desktop checks"))).toBe(
+      true,
+    );
+    expect(dispatched.some((name) => name.startsWith("Manual request · Linux startup"))).toBe(true);
+    expect(dispatched.some((name) => name.includes("Start the alpha cut"))).toBe(false);
+  });
+
   it("starts the night at an hour outside ultra's 1 to 6:30 AM hold, in both Pacific offsets", () => {
     const night = loadYamlFile(".github/workflows/fork-main-night.yml") as {
       on: { schedule: { cron: string }[] };

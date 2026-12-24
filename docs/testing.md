@@ -932,7 +932,7 @@ Its length has two lines, the captain's picks, built as the prompt budget's two 
 
 Main's check is the desktop app's release check (INF-2498, the captain: "the main check should be clarified to be specifically about the desktop app's release").
 Its passing run is what the desktop app's alpha is cut from; the phone app releases through its own checks (`ios-release.yml`).
-A push to `main` starts `main.yml` (INF-2146, the captain's approved plan, direction B), which calls the full check for files no merge batch built ("The swept batch").
+A push to `main` in infinitary-labs starts `main.yml` (INF-2146, the captain's approved plan, direction B), which calls the full check for files no merge batch built ("The swept batch"); a fork's pushes start none of its push jobs, and the fork's night dispatches it instead (`.capabilities/fork-ci-and-test-gates.md`, "The fork's nightly main check").
 A batch merges with the person's own sign-in, so its merge is a push like any other and starts the run itself.
 Beside the full check it calls `linux-startup.yml`, the Linux automatic startup fixtures (INF-2441); a push the swept batch covered runs neither, since the batch ran both.
 A push whose every changed file is in the phone app or the docs starts no run (INF-2492, the captain's decision "Skip pushes that change only the phone app or the docs"): its `paths` filter excludes `ios/`, `android/`, `docs/`, `primitives/`, `release-notes/changes/` and `docs-site/`.
@@ -943,6 +943,7 @@ Other docs breaks that only a unit test reads, such as `tests/served-boundary.te
 The full check is `verify.yml`'s checks part (`part: checks`, `all_journeys: false`): the Linux checks, and the three Mac lanes with only the journeys tagged `MAC_ONLY_TAG` beside the unit, client, replay and package stages.
 It runs no old journey set (INF-2480, the captain: "old set at the release check only, from the first piece on"): every alpha runs every journey on Linux and the Mac itself, or reuses the swept batch's (`docs/alpha.md`, "Full alpha checks, inherited stable checks").
 It replaces the nightly full check, which requested it and the phone check on `main` once a night.
+The fork's own night (`.github/workflows/fork-main-night.yml`, 06:17 UTC) dispatches `main.yml` and `share-page.yml` on `main` once a night, unless main has not moved since its last run that finished with a result.
 Main runs no phone check (INF-2492, the captain: "remove phone check from main altogether. we run all phone check parts at release"): `ios-release.yml` calls `phone.yml` once at its resolved source before each TestFlight upload, naming no device, and that call runs every part on the iPhone and the parts about the iPad and the iPhone Duo on each, dealt into jobs of at most 20 recorded minutes that run side by side, each on its own phone Mac ("Native phone checks").
 The workflow's concurrency group never cancels a run in progress, so GitHub keeps the running run and at most one waiting run; a newer push replaces the waiting one, and a burst of merges is checked once at its newest version.
 No check starts while the previous check's alpha is being cut (INF-2465, the captain: "i want to make it so that the next main check keeps queueing all merges until the alpha is actually cut successfully, not while the alpha cut is still happening").

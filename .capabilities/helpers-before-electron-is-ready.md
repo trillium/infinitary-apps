@@ -1,7 +1,7 @@
 # A Mac nobody is logged in to copies files and runs task commands
 
 - Status: kept (compared with upstream main 31016ebd7; upstream still forks both helpers as utility processes only)
-- Commits: `5696eb882` none yet (named once it lands on the fork's main)
+- Commits: `5696eb882` `b19b4760b`
 - Upstream change: none
 
 ## What

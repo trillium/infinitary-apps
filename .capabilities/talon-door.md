@@ -17,7 +17,7 @@ A person who works by voice names any word or button on the screen with Cursorle
 
 ## Where it lives
 
-src/main/commandServer (the files and the key), src/main/windowRuns.ts and src/shared/windowRun.ts (the `command-server` ask), src/renderer/src/commandServer (the engine and the requests it answers), src/renderer/src/cursorless (the vendored engine), src/renderer/src/hats/windowEditor.ts, windowIde.ts and windowScopes.ts, talon/ (Talon's side), docs/talon-door.md.
+src/main/commandServer (the files, the key and the folder's removal at quit), the two hooks in src/main/mainWindow.ts (each main window follows the key; the app takes the folder away on `will-quit`), src/main/windowRuns.ts and src/shared/windowRun.ts (the `command-server` ask), src/renderer/src/commandServer (the engine and the requests it answers), src/renderer/src/cursorless (the vendored engine), src/renderer/src/hats/windowEditor.ts, windowIde.ts and windowScopes.ts, talon/ (Talon's side), docs/talon-door.md.
 
 ## Checked against upstream
 
@@ -27,4 +27,4 @@ Upstream main 260ee2de9 and v0.8.18 have no Cursorless support of any kind.
 
 Keep. Upstream v0.8.18's window ask schema has no `command-server` kind; add it to `windowRunAskSchema` with the result's `value` and `warnings`. The new packages in package.json (lodash-es, itertools, vscode-uri, immer, immutability-helper, uuid, tinycolor2, nearley, moo, web-tree-sitter, @cursorless/tree-sitter-wasms and @cursorless/talon-tools) come with the vendored engine.
 
-The app leaves the command server folder in its temp folder when it quits, so any journey that starts the app with an environment of its own gives it its own TMPDIR, as tests/e2e/user-data-folder.spec.ts does; otherwise the run ends with "left 1 temp entry behind".
+Keep the `will-quit` hook in src/main/mainWindow.ts: the app takes away the command server folder its windows served as it quits, so a journey's run root keeps nothing of a quit app. A journey that starts the app with an environment of its own still gives it its own TMPDIR, as tests/e2e/user-data-folder.spec.ts does, so a close that has to kill the app leaves nothing in the run root either; otherwise the run ends with "left 1 temp entry behind".

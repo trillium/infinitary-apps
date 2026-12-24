@@ -1,3 +1,4 @@
+import { rmSync } from "node:fs";
 import type { WindowRunAnswer, WindowRunAsk } from "@shared/windowRun";
 import type { WebContents } from "electron";
 import {
@@ -127,13 +128,37 @@ export type CommandServerSwitch = {
   onChange: (listener: (enabled: boolean) => void) => () => void;
 };
 
+/** The folders a window of this app made or answered in, which the app takes away as it quits. */
+const servedFolders = new Set<string>();
+
+/**
+ * Takes away each folder a window of this app served, with what Talon left in
+ * it, as the app quits (docs/talon-door.md), so a quit app leaves nothing in
+ * the temp folder. A folder no window served stays, since another Infinitary
+ * of this user, with a data folder of its own, may answer in it. Synchronous,
+ * because a `will-quit` listener cannot hold the quit for a promise; a folder
+ * it cannot take away is logged, never thrown, so the quit's later listeners
+ * still run.
+ */
+export function removeServedFolders(): void {
+  for (const dir of servedFolders) {
+    try {
+      rmSync(dir, { recursive: true, force: true });
+    } catch (error) {
+      console.warn("command server", error instanceof Error ? error.message : error);
+    }
+  }
+  servedFolders.clear();
+}
+
 /**
  * Serves the command key in one main window: a press of it, from Talon or a
  * hand, reads the request file and answers it through the window's page.
  * The folder exists while the Cursorless switch is on, since Talon's client
  * stops when it is missing, before it writes a request or presses the key;
  * with the switch off no folder is made and the key is left to the page, so
- * no engine loads and nothing answers.
+ * no engine loads and nothing answers. The app takes the folder away as it
+ * quits (`removeServedFolders`).
  */
 export function followCommandServerKey(
   contents: WebContents,
@@ -144,8 +169,12 @@ export function followCommandServerKey(
   retryMs: number = SWITCH_RETRY_MS,
 ): void {
   let on = false;
+  const ready = async (io: CommandServerIo) => {
+    await io.initialize();
+    servedFolders.add(dir);
+  };
   const open = () =>
-    new CommandServerIo(dir).initialize().catch((error: unknown) => {
+    ready(new CommandServerIo(dir)).catch((error: unknown) => {
       console.warn("command server", error instanceof Error ? error.message : error);
     });
   const follow = (enabled: boolean) => {
@@ -173,7 +202,7 @@ export function followCommandServerKey(
     line = line.then(async () => {
       try {
         const io = new CommandServerIo(dir);
-        await io.initialize();
+        await ready(io);
         await serveCommandServerRequest(io, ask, readClipboard);
       } catch (error) {
         console.warn("command server", error instanceof Error ? error.message : error);

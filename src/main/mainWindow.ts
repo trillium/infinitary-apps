@@ -8,7 +8,7 @@ import { app, BrowserWindow, clipboard } from "electron";
 import { hostDesktop, hostPlatform } from "../core/platform";
 import { installAppMenu, resetAllKeysAfterAsking } from "./appMenu";
 import { followWindowMenu } from "./browserMenu";
-import { followCommandServerKey } from "./commandServer/commandServerDoor";
+import { followCommandServerKey, removeServedFolders } from "./commandServer/commandServerDoor";
 import type { FrameMountRegistry } from "./frames/frameMounts";
 import { broadcast, onPush } from "./ipc";
 import { followWindowCommands, moveCommands, shellCommands } from "./keyboard";
@@ -186,6 +186,7 @@ export function openMainWindow(start: MainWindowStart): {
   // Whether this copy can check for updates, for the app menu's Check for Updates….
   let updatesChecked = true;
   const win = createMainWindow(start);
+  app.once("will-quit", removeServedFolders);
   // Every reader of the window's keys follows each install (docs/keyboard.md):
   // the page through its push, and the app menu, built again.
   shell.keymap.subscribe((snapshot) => broadcast("inf:keyboard:keymap", snapshot));

@@ -16,6 +16,7 @@ import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { openGroup, pressRow, recordCard, taskKey } from "./rails";
 import { cardReply, shownCard } from "./stack";
+import { MAC_ONLY_TAG } from "./tags";
 import { taskTabs } from "./taskBrowser";
 import { seedCrewTranscript } from "./transcriptFixtures";
 import {
@@ -278,7 +279,11 @@ function seededHome(): string {
   return userDataDir;
 }
 
-test("chat leaves a card's own reply as it was, and does nothing where a task's card draws no Crewmate box", async () => {
+// Tagged without a skip: Linux runs every step but the clear key's chord, which only a Mac has
+// by default, so the Mac run is the one that proves that chord empties nothing on a no-box card.
+test("chat leaves a card's own reply as it was, and does nothing where a task's card draws no Crewmate box", {
+  tag: MAC_ONLY_TAG,
+}, async () => {
   test.setTimeout(120_000);
   const launched = await launchApp({ userDataDir: seededHome(), withMockProvider: true });
   try {

@@ -56,6 +56,7 @@ import {
 import type { ResumeAccount } from "./crewSupervisorOptions";
 import { CrewTurn } from "./crewTurn";
 import { customConnectionGone } from "./customConnection";
+import { foldRestarts, stillOnLane } from "./foldRestarts";
 import { notePersonalRead } from "./personalRead";
 import { premiumWaitAt } from "./premiumHold";
 import { keptOn, reopenedOn } from "./reopenedOn";
@@ -470,6 +471,7 @@ export class CrewSessions {
       "agent",
       taskId,
     );
+    foldRestarts(this.core.options.inbox, taskId);
   }
 
   /**
@@ -620,7 +622,7 @@ export class CrewSessions {
   ): Row[] {
     if (!rows.some((row) => row.facts?.kind === "conversation-restart")) return [...rows];
     return rowsWithStanding(
-      rows,
+      stillOnLane(this.core.options.inbox, rows),
       restartStanding(this.core.options.tasks, this.core.options.tasks.get(taskId)),
     );
   }
@@ -630,6 +632,7 @@ export class CrewSessions {
    * the turn about to start so it rides that turn and a clean end acks it.
    */
   claimConversationRestart(taskId: string, already: readonly number[]): InboxRow[] {
+    foldRestarts(this.core.options.inbox, taskId);
     const claimed = new Set(already);
     const leading = this.core.options.inbox
       .pending(taskId, this.core.now(), { maxAttempts: INBOX_ATTEMPT_MAX })

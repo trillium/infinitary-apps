@@ -129,6 +129,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A panel reads each computer's line of waiting runs](panel-computer-load.md) | kept | none |
 | [Generated phone words that change only their words start no iPhone part; generated Android files start no journey](generated-phone-files-skip-phones.md) | kept | none |
 | [A Fast path press puts a task's waiting heavy runs first](fast-path-press.md) | kept | none |
+| [A conversation that never took a turn reopens under its own id](reopen-unused-conversation.md) | kept | none |
 
 ## How it was checked
 

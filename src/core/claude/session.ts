@@ -24,6 +24,7 @@ import {
 import { ClaudeRollingSession } from "./claudeRollingSession";
 import { acquireSessionLease } from "./claudeStoreLease";
 import { ClaudeTranscriptLookup, carryTranscript } from "./claudeTranscript";
+import { neverTurned } from "./neverTurned";
 import { readHandedToken } from "./setupTokens";
 
 /**
@@ -185,21 +186,24 @@ export function createClaudeSessionFactory(deps: ClaudeSessionDeps): SessionFact
     clock: SessionClock,
     env: NodeJS.ProcessEnv,
   ): Promise<ModelSession> => {
-    // The client resumes what it has recorded. An id it has no transcript
-    // for (a crash before its first turn, or the client's own sweep) cannot
-    // resume, so the session starts fresh under a new id rather than failing
-    // every attach on a stale one; the app's copy of the old one stays.
+    // The client resumes what it has recorded. A conversation that took turns
+    // and has no transcript now (the client's own sweep) cannot resume, so the
+    // session starts fresh under a new id rather than failing every attach on a
+    // stale one; the app's copy of the old one stays. One that never took a
+    // turn starts under its own id (`neverTurned`).
     const requested = record.resume?.backend === "claude" ? record.resume.sessionId : undefined;
     const transcripts = new ClaudeTranscriptLookup(configDirFor(deps, accountId), spec.cwd);
     const recorded =
       requested !== undefined &&
       (await carryTranscript(transcripts, deps.loginFolders?.() ?? [], spec.cwd, requested));
-    if (requested !== undefined && !recorded) {
+    const unused =
+      requested !== undefined && !recorded && neverTurned(records(record.dir), requested);
+    if (requested !== undefined && !recorded && !unused) {
       noteTo(deps)(`the client has no transcript for session ${requested}; starting fresh`);
     }
     // The session id is the app's, minted before the client starts, so the
     // owner records the real resumable id the moment the session attaches.
-    const sessionId = recorded ? (requested as string) : randomUUID();
+    const sessionId = recorded || unused ? (requested as string) : randomUUID();
     // The store lease is per client, taken as each one attaches (`attach`).
     const session: ClaudeRollingSession = new ClaudeRollingSession(
       sessionId,

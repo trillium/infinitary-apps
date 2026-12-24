@@ -39,6 +39,7 @@ import type { WorkspaceService } from "../workspace/workspaceService";
 import { type CrewmateSpec, crewmateRenewedNote, crewmateRestartText } from "./crewSession";
 import type { AccountAttachment } from "./crewSupervisorOptions";
 import { type SaveThere, updatePauseLine } from "./crewUpdates";
+import { conversationRestartWake } from "./turnWakes";
 import { RESTART_REPLAY_NOTE, renderWake } from "./wakes";
 
 fakeCrewTimersEachTest();
@@ -1502,6 +1503,79 @@ describe("CrewSupervisor", () => {
       );
       expect(crewmate.promptCalls[0]).toContain("Goal: count the rivets.");
       expect(crewmate.promptCalls[0]).toMatch(/carry on$/);
+    },
+  );
+
+  // FORK-1634: a task's next turn gets one restart message with one copy of its
+  // brief. The waiting rows are as a parked task stacked them, one per reopen.
+  it.each([
+    { oldest: "unopenable", rules: 0 },
+    // A repair's rules are told nowhere else, so a later failed reopen keeps them.
+    { oldest: "repair", rules: 1 },
+  ] as const)(
+    "tells the next turn once of waiting restarts, the oldest $oldest",
+    async ({ oldest, rules }) => {
+      const crewmate = fakeCrewmate({
+        sessionId: NEW_CLAUDE,
+        resume: { backend: "claude", sessionId: NEW_CLAUDE },
+      });
+      const { supervisor, tasks, inbox } = setup(crewmate, {
+        alsoServes: ["claude"],
+        bind: async (accountId) => ({ backend: "claude", accountId: accountId ?? "" }),
+      });
+      seedTask(tasks, {
+        id: "t-parked",
+        title: "Old task",
+        prompt: "old work",
+        repoId: null,
+        repoDir: "/tmp/repo",
+        worktreeDir: "/tmp/wt",
+        branch: "fm/task-t-parked",
+        sessionFile: OLD_CLAUDE,
+        accountId: "acct_signed_in",
+        status: "idle",
+        createdAt: Date.now(),
+      });
+      tasks.recordBrief("t-parked", ["Goal: count the rivets."]);
+      const stacked = [
+        oldest === "repair"
+          ? ({ from: "c0", changed: "repair", level: "normal", at: 1 } as const)
+          : ({ from: "c0", changed: "unopenable" } as const),
+        { from: "c1", changed: "unopenable" } as const,
+        { from: "c2", changed: "unopenable" } as const,
+      ];
+      for (const restart of stacked)
+        inbox.enqueueWake(
+          "t-parked",
+          conversationRestartWake({
+            restart,
+            taskKey: tasks.get("t-parked")?.key ?? "",
+            brief: "Goal: count the rivets.",
+            earlier: `/saved/${restart.from}.jsonl`,
+          }),
+          "agent",
+          "t-parked",
+        );
+
+      // The reopen opens another conversation, which queues one more restart.
+      await supervisor.steer.steerCrewmate("t-parked", "carry on");
+      await tick();
+      const prompt = crewmate.promptCalls[0] ?? "";
+      const count = (words: string) => prompt.split(words).length - 1;
+      expect(count("Your conversation has restarted")).toBe(1);
+      expect(count("Goal: count the rivets.")).toBe(1);
+      expect(count("merge approval covers")).toBe(rules);
+      expect(prompt).toContain("/saved/c0.jsonl");
+      expect(prompt).not.toContain("/saved/c1.jsonl");
+      expect(prompt).toMatch(/carry on$/);
+
+      crewmate.finishPrompt();
+      await tick();
+      expect(
+        [...inbox.allFor("t-parked"), ...inbox.inFlight("t-parked")].filter(
+          (row) => row.facts?.kind === "conversation-restart",
+        ),
+      ).toEqual([]);
     },
   );
 

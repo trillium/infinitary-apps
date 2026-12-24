@@ -522,7 +522,9 @@ test("a host that repeats the view it rests on still gets the block it rests on"
   const first = settledViews(heard).at(-1)?.block as number;
   const repeat = setInterval(() => host.show(resting), 50);
   try {
-    await expect.poll(() => settledViews(heard).at(-1)?.block, { timeout: 3000 }).toBeGreaterThan(first);
+    await expect
+      .poll(() => settledViews(heard).at(-1)?.block, { timeout: 3000 })
+      .toBeGreaterThan(first);
   } finally {
     clearInterval(repeat);
   }

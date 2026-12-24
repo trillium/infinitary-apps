@@ -673,8 +673,8 @@ The iPhone, iPad and Android apps never receive `columns`, because their card ho
 ## The card mini-map
 
 The captain asked for a mini-map on every card, the way VS Code shows one beside the editor.
-A card whose body is at least 720px wide (`MAP_MIN_BODY_WIDTH`), and whose body scrolls itself, draws a small copy of its whole body at the body's right, 112px wide (`src/renderer/src/cards/CardMiniMap.tsx`).
-That is a Wide card, which every card is unless the host sizes it otherwise (`requestedCardWidth`), a Full card and every maximized card.
+A card whose body is at least 700px wide (`MAP_MIN_BODY_WIDTH`), and whose body scrolls itself, draws a small copy of its whole body at the body's right, 112px wide (`src/renderer/src/cards/CardMiniMap.tsx`).
+That is a Wide card, which every card is unless the host sizes it otherwise (`requestedCardWidth`), the conversation, which opens at 720px (`CONVERSATION_WIDTH`), a Full card and every maximized card.
 A regular card's 560px body, which the host gives only a short plain note (`decidedCardWidth`), keeps its whole width, as does a card dragged narrower than that, and so does a panel's card, whose body scrolls its own page.
 The map takes room, not words: the body's right padding grows by `MAP_ROOM`, so the frame lays out narrower, and the map stands in that padding, pinned beside the body's scroller as the body scrolls.
 The body's own width decides, never its padding, so the room the map takes never undoes the decision, and a card the stage prepares keeps the same room without drawing the map, so its body draws at the width it is shown at.

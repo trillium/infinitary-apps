@@ -25,8 +25,11 @@ const MAP_EDGE = 12;
 const MAP_GAP = 16;
 /** The room the map takes past the body's usual 20 px of right padding. */
 export const MAP_ROOM = MAP_GAP + MAP_WIDTH + MAP_EDGE - 20;
-/** A regular card's body (560 px) stays whole; a wide one (800 px) and a full one take the map. */
-export const MAP_MIN_BODY_WIDTH = 720;
+/**
+ * A regular card's body (560 px) stays whole; the conversation's (720 px, inside its
+ * borders 718), a wide card's (800 px) and a full one's take the map.
+ */
+export const MAP_MIN_BODY_WIDTH = 700;
 /** The tallest drawing, in the window's pixels; a longer body is drawn shorter, as well as narrower. */
 const MAP_TALLEST = 8_192;
 /** The least room between two names' tops, one name's height and a pixel. */

@@ -185,7 +185,10 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
     'A working-copy picture is an <img> whose src is its working-copy-relative path - a PNG, JPEG or WebP - and whose alt says what it proves, beside the sentence it illustrates; the host shows it fitted and whole. Pictures in one <figure class="inf-pictures"> are a group: the first large, the rest thumbnails, a <figcaption> as caption. A card holds up to 64 MB of pictures; never encode one into the body or name one by URL.',
   ),
   "Prose uses theme tokens, --font-mono and inf-mono, inf-muted, inf-row, inf-grid and inf-panel classes; <details> takes a <summary>, <mark> holds the one thing to notice, <kbd> a key.",
-  'A block of code is <pre><code class="language-ts">, naming its language (ts, tsx, js, jsx, py, json, css, html, sh, yaml, go or rs); a block with no language class gets no code scopes (the function, class and similar targets a person can name by voice).',
+  readBy(
+    ["crewmate", "figures"],
+    'A block of code is <pre><code class="language-ts">, naming its language (ts, tsx, js, jsx, py, json, css, html, sh, yaml, go or rs); a block with no language class gets no code scopes (the function, class and similar targets a person can name by voice).',
+  ),
   // INF-6293: the tradeoff chart is one shared block, said here once for
   // every author and card; a review or pull request comment card adds only
   // that its table is required with the as-built row. The first mate reads
@@ -242,7 +245,7 @@ export const FIRSTMATE_CARD_AUTHORING = renderInstructions(CARD_AUTHORING_PARTS,
 export const FIRSTMATE_TRADEOFFS_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "tradeoffs");
 /** The first mate's questions guide: how a card's question fields are built. */
 export const FIRSTMATE_QUESTIONS_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "questions");
-/** The first mate's figures guide: how a card's figure is drawn. */
+/** The first mate's figures guide: how a card's figure is drawn and a block of code names its language. */
 export const FIRSTMATE_FIGURES_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "figures");
 
 /**

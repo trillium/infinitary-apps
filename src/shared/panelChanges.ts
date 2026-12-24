@@ -116,6 +116,10 @@ export const PANEL_CHANGES = {
     "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless",
   ],
   "hats-line-height": true,
+  "line-enders": [
+    "ruling",
+    "Line enders are the captain's own, in Settings → Keyboard, since they send messages",
+  ],
   "cursorless-card-cursor": true,
   "cursorless-engine": true,
   "firstmate-model": true,
@@ -172,6 +176,10 @@ export const PANEL_CHANGES = {
     "consent",
     "Whether the captain's words carry their click's authority is the captain's own screen or words, never a panel's",
   ],
+  "tool-activity": [
+    "consent",
+    "Whether tool calls show on a page the captain's devices can open is the captain's own choice, never a panel's",
+  ],
   "window-wash": true,
   "window-size": true,
   "crew-model-names": true,
@@ -180,9 +188,11 @@ export const PANEL_CHANGES = {
   "side-by-side-views": true,
   "new-opens-cards": true,
   "choice-leaves-at-once": true,
+  "card-back": true,
   "build-contents": true,
   "crew-finishes-declared": true,
   "send-opens-conversation": true,
+  "fast-path-presses": true,
   "task-key-names": true,
   "ambient-music": true,
   // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.

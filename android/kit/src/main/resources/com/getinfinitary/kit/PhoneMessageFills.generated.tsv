@@ -1409,6 +1409,8 @@ commandCallToggle
 commandCallToggleWords		
 commandCancel		
 commandCancelWords		
+commandCardsBack		
+commandCardsBackWords		
 commandCardsChoice1		
 commandCardsChoice1Words		
 commandCardsChoice2		
@@ -1645,6 +1647,8 @@ commandTaskCloseDone
 commandTaskCloseDoneWords		
 commandTaskEditTags		
 commandTaskEditTagsWords		
+commandTaskFastPath		
+commandTaskFastPathWords		
 commandTaskMoveComputer		
 commandTaskMoveComputerWords		
 commandTaskSwitchModel		
@@ -3349,12 +3353,15 @@ nowPanelBoardAskStart	key
 nowPanelBoardAskStartAgain	key	
 nowPanelBoardBroughtCard		
 nowPanelBoardCancel		
+nowPanelBoardCannotFastPath		
 nowPanelBoardCannotMove		
 nowPanelBoardCannotPin		
 nowPanelBoardCardGone		
 nowPanelBoardDoneCardShown	key	
 nowPanelBoardDoneContinued	key	
 nowPanelBoardDoneDropped	key	
+nowPanelBoardDoneFastPath	key	
+nowPanelBoardDoneLeftFastPath	key	
 nowPanelBoardDonePinned	key	
 nowPanelBoardDoneQueued	key	
 nowPanelBoardDoneStartedAgain	key	
@@ -3376,6 +3383,7 @@ nowPanelBoardEmptyLanded
 nowPanelBoardEmptyQueued		
 nowPanelBoardEmptyWaiting		
 nowPanelBoardEmptyWorking		
+nowPanelBoardFastPathDetail		
 nowPanelBoardFindLabel		
 nowPanelBoardFindPlaceholder		
 nowPanelBoardHint	enter,space	
@@ -3384,6 +3392,7 @@ nowPanelBoardLabel
 nowPanelBoardLandedAsks		
 nowPanelBoardLaneDropped		
 nowPanelBoardLaneEarlier		
+nowPanelBoardLeaveFastPathDetail		
 nowPanelBoardListLabel	count,lane	count
 nowPanelBoardMenuContinue		
 nowPanelBoardMenuContinueDetail		
@@ -3513,6 +3522,7 @@ panelChangeAutomationEdit
 panelChangeAutomationPauseAll		
 panelChangeAutomationState		
 panelChangeBuildContents		
+panelChangeCardBack		
 panelChangeCardSize		
 panelChangeChoiceLeavesAtOnce		
 panelChangeCopyStop		
@@ -3536,6 +3546,7 @@ panelChangeDeviceKeep
 panelChangeDeviceRename		
 panelChangeDeviceTryAgain		
 panelChangeDictation		
+panelChangeFastPathPresses		
 panelChangeFirstmateAccount		
 panelChangeFirstmateModel		
 panelChangeFont		
@@ -5058,6 +5069,7 @@ refuseACardCoversTheProjects
 refuseARecordingIsRunning		
 refuseBrowserTabCannotBeFound		
 refuseCallsAreNotInThisBuild		
+refuseCardBackIsOff		
 refuseCardIsComingUp		
 refuseCloseTheOpenDialogFirst		
 refuseCommandSearchIsOpen		
@@ -5065,6 +5077,7 @@ refuseCursorlessIsOff
 refuseDevicesOn	home	
 refuseEachNewCardWasAlreadyShown		
 refuseEveryProjectIsShown		
+refuseFastPathButtonsAreOff		
 refuseFirstMateCannotControl		
 refuseFirstMateShownNow		
 refuseHatsAreHidden		
@@ -5075,6 +5088,7 @@ refuseNoCardIsNew
 refuseNoCardIsShown		
 refuseNoCardIsShownOrPutAside		
 refuseNoCardThreadIsReadAboveIts		
+refuseNoCardToGoBackTo		
 refuseNoCardsAreOpen		
 refuseNoKeyForCommand		
 refuseNoMessageFieldFocused		
@@ -5105,6 +5119,7 @@ refuseShowAStartedTaskThatCanMove
 refuseShowAStartedTaskThatCanSwitchModel		
 refuseShowAStartedTasksRecordFirst		
 refuseShowATaggableTasksRecordFirst		
+refuseShowAnOpenTasksRecordFirst		
 refuseTabIsOnComputer	computer,tab	
 refuseThatTabIsAlreadyShown		
 refuseThereIsNoOtherTabToGo		
@@ -5434,6 +5449,8 @@ settingsAddRepositoryLabel	project
 settingsAddRepositoryNew		
 settingsAddRepositoryNext	key,project	
 settingsAddRepositoryTitle		
+settingsAppearanceCardBack		
+settingsAppearanceCardBackDescription		
 settingsAppearanceCardFull		
 settingsAppearanceCardMaximized		
 settingsAppearanceCardSize		
@@ -5460,6 +5477,8 @@ settingsAppearanceCrewLabelsShort
 settingsAppearanceCrewModelNames		
 settingsAppearanceCrewModelNamesDescription		
 settingsAppearanceCrewNotGrouped		
+settingsAppearanceFastPathPresses		
+settingsAppearanceFastPathPressesDescription		
 settingsAppearanceHeading		
 settingsAppearanceKeepMaximized		
 settingsAppearanceKeepMaximizedDescription		
@@ -6847,6 +6866,10 @@ settingsKeyboardJobUndoes	key
 settingsKeyboardKeysAnywhereCtrl		
 settingsKeyboardKeysAnywhereMac		
 settingsKeyboardKeysCommandMac		
+settingsKeyboardLineEnderWords		
+settingsKeyboardLineEnderWordsDescription		
+settingsKeyboardLineEnders		
+settingsKeyboardLineEndersDescription		
 settingsKeyboardNoKey		
 settingsKeyboardNoMatch		
 settingsKeyboardNotTyping		
@@ -8078,6 +8101,28 @@ settingsTakeOverQuit	name
 settingsTakeOverSay	name,when	
 settingsTakeOverSlept	name	
 settingsTakeOverTaking		
+settingsToolActivityIntro		
+settingsToolActivityOff		
+settingsToolActivityPageConnecting		
+settingsToolActivityPageCrew		
+settingsToolActivityPageCut		
+settingsToolActivityPageError		
+settingsToolActivityPageFirstMate		
+settingsToolActivityPageLive		
+settingsToolActivityPageNothing		
+settingsToolActivityPageOffline		
+settingsToolActivityPageOk		
+settingsToolActivityPagePictures		
+settingsToolActivityPagePolling		
+settingsToolActivityPageRan		
+settingsToolActivityPageRecent		
+settingsToolActivityPageReturned		
+settingsToolActivityPageTitle		
+settingsToolActivityPageWaiting		
+settingsToolActivityPageYou		
+settingsToolActivityTitle		
+settingsToolActivityToggle		
+settingsToolActivityWhere	port	
 settingsTwoHomes		
 settingsTwoHomesNamed	other	
 settingsTwoHomesStay	name	
@@ -8842,6 +8887,8 @@ taskBrowserStoppedQuit
 taskBrowserStoppedTaskClosed		
 taskChecksRequiredNotReported		
 taskChecksWaitingForBatch		
+taskFastPathOff		
+taskFastPathOn		
 taskFilesListen		
 taskFilesNone		
 taskFilesOpenPicture	alt	
@@ -9273,6 +9320,7 @@ viewHomeUpdateStarting	name
 viewHomeUpdateTryAgain		
 viewHomeUpdateWaitingFor	tasks	
 viewLineControlOff		
+viewLineEndersUpdateThere	mac	
 viewModelCheckUpdateThere	mac	
 viewOwnListOutOfReach	mac	
 viewOwnUpdatePastHome	version	

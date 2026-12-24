@@ -15,7 +15,15 @@ import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useCommandKeys } from "../app/keyHints";
 import { useDrawnTaskKey } from "../app/taskKeyNames";
-import { Badge, Button, IconButton, PinGlyph, pinActionLabel } from "../design";
+import {
+  Badge,
+  Button,
+  FastPathGlyph,
+  fastPathActionLabel,
+  IconButton,
+  PinGlyph,
+  pinActionLabel,
+} from "../design";
 import { useCardFindField } from "../design/cards/CardFind";
 import { CardCorner } from "../design/cards/CardSize";
 import { useFindFieldRoom } from "../design/cards/findFieldRoom";
@@ -105,6 +113,7 @@ export function RecordPaneChrome({
   tabs,
   middle,
   pin,
+  fastPath,
   startInFlight = false,
   failures = 0,
 }: {
@@ -123,6 +132,12 @@ export function RecordPaneChrome({
    * corner, filled while the task is pinned to the top of Tasks.
    */
   pin?: { pinned: boolean; onToggle: () => void } | undefined;
+  /**
+   * The record's Fast path or Leave fast path: a bolt before the pin, filled
+   * while the task is at Urgent. Absent for closed work and while the
+   * Fast path presses setting is off.
+   */
+  fastPath?: { on: boolean; onToggle: () => void } | undefined;
   /** The card's tab strip, under the title, when the task has more than Info. */
   tabs?: React.ReactNode;
   /** Title, tabs and body give way together while the top row stays pinned. */
@@ -130,6 +145,7 @@ export function RecordPaneChrome({
 }) {
   const shownKey = useDrawnTaskKey(taskKey ?? "");
   const keyCut = useCutWords(taskKey ? shownKey : undefined);
+  const fastPathKeys = useCommandKeys("task.fast-path");
   // The find field stands where the status reason and the key were while it is open.
   const findField = useCardFindField();
   const findRoom = useFindFieldRoom();
@@ -248,6 +264,20 @@ export function RecordPaneChrome({
         {/* One wrapper whether or not the pin shows, so the corner's Hide is
             never remounted when the record's facts load and a press holds. */}
         <span style={{ display: "inline-flex", alignItems: "center", marginInlineStart: "auto" }}>
+          {fastPath && taskKey ? (
+            <IconButton
+              label={fastPathActionLabel(fastPath.on, shownKey)}
+              keys={fastPathKeys.keys}
+              aria-keyshortcuts={fastPathKeys["aria-keyshortcuts"]}
+              size={28}
+              data-record-fast-path={fastPath.on ? "on" : "off"}
+              aria-pressed={fastPath.on ? "true" : "false"}
+              onClick={fastPath.onToggle}
+              style={{ color: fastPath.on ? "var(--fg-1)" : "var(--fg-3)" }}
+            >
+              <FastPathGlyph on={fastPath.on} />
+            </IconButton>
+          ) : null}
           {pin && taskKey ? (
             <IconButton
               label={pinActionLabel(pin.pinned, shownKey)}

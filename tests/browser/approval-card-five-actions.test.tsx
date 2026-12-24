@@ -3,6 +3,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { CARD_DRAG_MIN, CARD_SIZES } from "../../src/renderer/src/cards/cardGeometry";
 import { fakeBridge } from "./bridge";
+import { brokenWords } from "./brokenWords";
 import { box, frames, part, shown } from "./cardBodyRoom";
 import { seededHome, subscribed } from "./freshHome";
 import { answerStack, stageAtRest } from "./stack";
@@ -31,14 +32,13 @@ const INPUT = {
 };
 
 /**
- * A footer button as the captain sees it: its label, how many lines the label takes, whether a
- * word in it is wider than the button (read with word breaks off, so a word the card would break
- * shows), and its box.
+ * A footer button as the captain sees it: its label, how many lines the label takes, the words
+ * drawn broken in it, and its box.
  */
 type Drawn = {
   label: string;
   lines: number;
-  broken: boolean;
+  broken: string[];
   box: DOMRect;
   isDefault: boolean;
   chat: boolean;
@@ -59,14 +59,10 @@ function drawnButtons(): Drawn[] {
       range.selectNodeContents(node);
       for (const rect of range.getClientRects()) tops.add(Math.round(rect.top));
     }
-    const kept = button.style.overflowWrap;
-    button.style.overflowWrap = "normal";
-    const broken = button.scrollWidth > button.clientWidth + 0.5;
-    button.style.overflowWrap = kept;
     return {
       label: label.trim(),
       lines: tops.size,
-      broken,
+      broken: brokenWords(button),
       box: box(button),
       isDefault: button.hasAttribute("data-card-action-default"),
       chat: button.hasAttribute("data-card-chat"),
@@ -104,8 +100,8 @@ function expectFooterRule(offered: Card, drawn: Drawn[], where: string) {
   );
   // Labels may wrap at their spaces; a word is never broken inside its button.
   expect(
-    drawn.filter((button) => button.broken).map((button) => button.label),
-    `labels with a word broken inside, ${where}`,
+    drawn.flatMap((button) => button.broken),
+    `words broken inside a button, ${where}`,
   ).toEqual([]);
   // The default never sits alone on a row: Chat shares the last one, at its trailing edge.
   const rows = [...new Set(drawn.map((button) => Math.round(button.box.top)))];

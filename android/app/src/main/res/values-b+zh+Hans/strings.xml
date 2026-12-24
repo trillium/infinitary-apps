@@ -1565,6 +1565,8 @@
     <string name="commandCallToggleWords">语音, 说话, 电话, 讲话, 挂断</string>
     <string name="commandCancel">取消</string>
     <string name="commandCancelWords">退出, 关闭, 返回</string>
+    <string name="commandCardsBack">Go back to the last card you used</string>
+    <string name="commandCardsBackWords">back, previous, last, history, return, undo</string>
     <string name="commandCardsChoice1">点击推荐的选项</string>
     <string name="commandCardsChoice1Words">卡片, 按钮, 默认, 第一个</string>
     <string name="commandCardsChoice2">点击第二个选项</string>
@@ -1801,6 +1803,8 @@
     <string name="commandTaskCloseDoneWords">完成, 结束, 已完成, 做完, 关闭, 记录, 任务</string>
     <string name="commandTaskEditTags">编辑任务的标签</string>
     <string name="commandTaskEditTagsWords">标签, 标记, 分类, 类别, 记录, 任务</string>
+    <string name="commandTaskFastPath">Fast path or leave fast path for the task</string>
+    <string name="commandTaskFastPathWords">fast path, urgent, priority, first, queue, line, heavy run, task</string>
     <string name="commandTaskMoveComputer">将任务移到另一台电脑</string>
     <string name="commandTaskMoveComputerWords">电脑, 计算机, 设备, 移动, 迁移, 记录</string>
     <string name="commandTaskSwitchModel">切换任务的模型</string>
@@ -3590,12 +3594,15 @@
     <string name="nowPanelBoardAskStartAgain">再次开始 %1$s 吗？它的船员会在同一段对话中继续，并消耗你的套餐额度。</string>
     <string name="nowPanelBoardBroughtCard">已把它的合并卡片调到前面。只有卡片自己的按钮能合并。</string>
     <string name="nowPanelBoardCancel">取消</string>
+    <string name="nowPanelBoardCannotFastPath">This board cannot change the fast path here.</string>
     <string name="nowPanelBoardCannotMove">这个看板不能把任务移到这里。</string>
     <string name="nowPanelBoardCannotPin">这个看板不能在这里固定任务。</string>
     <string name="nowPanelBoardCardGone">它的合并卡片已不再显示。</string>
     <string name="nowPanelBoardDoneCardShown">已显示 %1$s 的卡片。</string>
     <string name="nowPanelBoardDoneContinued">已告诉 %1$s 的船员继续。</string>
     <string name="nowPanelBoardDoneDropped">%1$s 已放弃。它的记录会保留。</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s is on the fast path.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s left the fast path.</string>
     <string name="nowPanelBoardDonePinned">%1$s 已固定在任务顶部。</string>
     <string name="nowPanelBoardDoneQueued">%1$s 已排队。它可能会立即开始。</string>
     <string name="nowPanelBoardDoneStartedAgain">%1$s 已作为新任务重新开始。</string>
@@ -3619,6 +3626,7 @@
     <string name="nowPanelBoardEmptyQueued">没有排队的任务</string>
     <string name="nowPanelBoardEmptyWaiting">没有等你处理的事</string>
     <string name="nowPanelBoardEmptyWorking">没有进行中的任务</string>
+    <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">在任务看板中查找</string>
     <string name="nowPanelBoardFindPlaceholder">查找任务</string>
     <string name="nowPanelBoardHint">方向键移动 · %1$s 打开 · %2$s 菜单</string>
@@ -3627,6 +3635,7 @@
     <string name="nowPanelBoardLandedAsks">任务已放下，会询问一次。取消会把它放回原处。</string>
     <string name="nowPanelBoardLaneDropped">已放弃 · 7 天</string>
     <string name="nowPanelBoardLaneEarlier">更早的匹配</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Puts its priority back · at once</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="other">%2$s，%1$s 个任务</item>
     </plurals>
@@ -3776,6 +3785,7 @@
     <string name="panelChangeAutomationPauseAll">暂停所有自动化</string>
     <string name="panelChangeAutomationState">暂停或恢复自动化</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">卡片大小</string>
     <string name="panelChangeChoiceLeavesAtOnce">选择后立即转到下一张卡片</string>
     <string name="panelChangeCopyStop">停止在另一台电脑上保留副本</string>
@@ -3799,6 +3809,7 @@
     <string name="panelChangeDeviceRename">重命名设备</string>
     <string name="panelChangeDeviceTryAgain">重试电脑</string>
     <string name="panelChangeDictation">听写</string>
+    <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">大副的账号</string>
     <string name="panelChangeFirstmateModel">大副的模型</string>
     <string name="panelChangeFont">字体</string>
@@ -5463,6 +5474,7 @@
     <string name="refuseARecordingIsRunning">正在录音</string>
     <string name="refuseBrowserTabCannotBeFound">浏览器标签页显示的是网页的图片，因此无法查找其中的文字</string>
     <string name="refuseCallsAreNotInThisBuild">此版本不包含通话功能</string>
+    <string name="refuseCardBackIsOff">Going back to the last card is off in Settings, Appearance</string>
     <string name="refuseCardIsComingUp">卡片正在显示</string>
     <string name="refuseCloseTheOpenDialogFirst">请先关闭打开的对话框</string>
     <string name="refuseCommandSearchIsOpen">命令搜索已打开</string>
@@ -5470,6 +5482,7 @@
     <string name="refuseDevicesOn">设备在 %1$s 上</string>
     <string name="refuseEachNewCardWasAlreadyShown">每张新卡片都已显示过</string>
     <string name="refuseEveryProjectIsShown">所有项目都已显示</string>
+    <string name="refuseFastPathButtonsAreOff">Fast path buttons are off in Settings, Appearance</string>
     <string name="refuseFirstMateCannotControl">这台电脑无法控制它</string>
     <string name="refuseFirstMateShownNow">已在显示</string>
     <string name="refuseHatsAreHidden">帽子已隐藏</string>
@@ -5480,6 +5493,7 @@
     <string name="refuseNoCardIsShown">没有显示任何卡片</string>
     <string name="refuseNoCardIsShownOrPutAside">没有显示或放到一边的卡片</string>
     <string name="refuseNoCardThreadIsReadAboveIts">没有哪张卡片的讨论停在最新消息之上</string>
+    <string name="refuseNoCardToGoBackTo">No earlier card to go back to</string>
     <string name="refuseNoCardsAreOpen">没有打开的卡片</string>
     <string name="refuseNoKeyForCommand">现在没有按键，所以无从按下</string>
     <string name="refuseNoMessageFieldFocused">需要光标所在的消息输入框</string>
@@ -5510,6 +5524,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">请先显示一个已开始且可以切换模型的任务的信息</string>
     <string name="refuseShowAStartedTasksRecordFirst">请先显示一个已开始任务的记录</string>
     <string name="refuseShowATaggableTasksRecordFirst">请先显示一个所在项目有标签的任务的记录</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Show the record of an open or active task first</string>
     <string name="refuseTabIsOnComputer">%2$s 在 %1$s 上</string>
     <string name="refuseThatTabIsAlreadyShown">该标签页已在显示</string>
     <string name="refuseThereIsNoOtherTabToGo">没有其他标签页可前往</string>
@@ -5867,6 +5882,8 @@
     <string name="settingsAddRepositoryNew">新建仓库</string>
     <string name="settingsAddRepositoryNext">在这里添加的仓库会加入 %2$s，它的任务使用任务编号前缀 %1$s。</string>
     <string name="settingsAddRepositoryTitle">添加仓库</string>
+    <string name="settingsAppearanceCardBack">Go back to the last card you used</string>
+    <string name="settingsAppearanceCardBackDescription">Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.</string>
     <string name="settingsAppearanceCardFull">全宽</string>
     <string name="settingsAppearanceCardMaximized">最大化</string>
     <string name="settingsAppearanceCardSize">默认卡片大小</string>
@@ -5893,6 +5910,8 @@
     <string name="settingsAppearanceCrewModelNames">船员模型名称</string>
     <string name="settingsAppearanceCrewModelNamesDescription">船员只使用一个轨道时显示模型名称。</string>
     <string name="settingsAppearanceCrewNotGrouped">船员动画未分组</string>
+    <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
     <string name="settingsAppearanceHeading">外观</string>
     <string name="settingsAppearanceKeepMaximized">保持卡片最大化</string>
     <string name="settingsAppearanceKeepMaximizedDescription">最大化一张卡片后，所有卡片都会保持最大化，直到你还原其中一张。</string>
@@ -6164,7 +6183,7 @@
     <string name="settingsClaudeTokensCancel">取消</string>
     <string name="settingsClaudeTokensClose">关闭</string>
     <string name="settingsClaudeTokensCodeLabel">页面显示的代码（如果有）</string>
-    <string name="settingsClaudeTokensDescription">此文件夹中的每个文件都是各自的 Claude 账户，优先于浏览器登录。账户上的“优先用于船员工作”决定船员先用哪一个。无需导入。令牌文件账户需要 Mac 应用。</string>
+    <string name="settingsClaudeTokensDescription">此文件夹中的每个文件都是各自的 Claude 账户，优先于浏览器登录。账户上的“优先用于船员工作”决定船员先用哪一个。无需导入。令牌文件账户需要 Mac 或 Linux 应用。</string>
     <string name="settingsClaudeTokensDigest">指纹 %1$s</string>
     <string name="settingsClaudeTokensFolder">文件夹：%1$s</string>
     <string name="settingsClaudeTokensFolderMissing">文件夹还不存在。添加令牌时会创建它。</string>
@@ -7339,6 +7358,10 @@
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl 或 Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘、⌃ 或 ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ 或 ⌃</string>
+    <string name="settingsKeyboardLineEnderWords">Line ender words</string>
+    <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
+    <string name="settingsKeyboardLineEnders">Line enders</string>
+    <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
     <string name="settingsKeyboardNoKey">无按键</string>
     <string name="settingsKeyboardNoMatch">没有匹配的命令</string>
     <string name="settingsKeyboardNotTyping">不在打字时</string>
@@ -8618,6 +8641,28 @@
     <string name="settingsTakeOverSay">这台电脑可以运行你的大副，并保留着大副记录的副本，时间为 %2$s。%1$s 无法联系时，它可以接手。</string>
     <string name="settingsTakeOverSlept">%1$s 说它要进入睡眠，现在无法联系。</string>
     <string name="settingsTakeOverTaking">正在接手...</string>
+    <string name="settingsToolActivityIntro">Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.</string>
+    <string name="settingsToolActivityOff">Off, nothing is kept and the page does not answer.</string>
+    <string name="settingsToolActivityPageConnecting">Connecting</string>
+    <string name="settingsToolActivityPageCrew">crew</string>
+    <string name="settingsToolActivityPageCut">characters not shown</string>
+    <string name="settingsToolActivityPageError">error</string>
+    <string name="settingsToolActivityPageFirstMate">first mate</string>
+    <string name="settingsToolActivityPageLive">Live</string>
+    <string name="settingsToolActivityPageNothing">Nothing came back.</string>
+    <string name="settingsToolActivityPageOffline">Not reached; trying again</string>
+    <string name="settingsToolActivityPageOk">ok</string>
+    <string name="settingsToolActivityPagePictures">pictures</string>
+    <string name="settingsToolActivityPagePolling">Checking every 2 seconds</string>
+    <string name="settingsToolActivityPageRan">Ran</string>
+    <string name="settingsToolActivityPageRecent">Recent calls</string>
+    <string name="settingsToolActivityPageReturned">Returned</string>
+    <string name="settingsToolActivityPageTitle">Tool calls</string>
+    <string name="settingsToolActivityPageWaiting">Waiting for the first call. Each Infinitary tool call and command shows here when it ends.</string>
+    <string name="settingsToolActivityPageYou">you</string>
+    <string name="settingsToolActivityTitle">Tool calls on a display</string>
+    <string name="settingsToolActivityToggle">Show tool calls on a display</string>
+    <string name="settingsToolActivityWhere">The page is /live on port %1$s of the first mate\'s computer.</string>
     <string name="settingsTwoHomes">另一台电脑在自己接手后，也说它在运行你的大副。</string>
     <string name="settingsTwoHomesNamed">%1$s 在自己接手后，也说它在运行你的大副。</string>
     <string name="settingsTwoHomesStay">这台电脑继续跟随 %1$s。请在任意一台的 设置 → 设备 中保留一个；另一个随后会停止运行你的大副并保留一份副本。</string>
@@ -9414,6 +9459,8 @@
     <string name="taskBrowserStoppedTaskClosed">任务关闭时已停止</string>
     <string name="taskChecksRequiredNotReported">必需，未报告</string>
     <string name="taskChecksWaitingForBatch">等待这批改动</string>
+    <string name="taskFastPathOff">Leave fast path</string>
+    <string name="taskFastPathOn">Fast path</string>
     <string name="taskFilesListen">收听</string>
     <string name="taskFilesNone">这个任务的卡片还没有文件、图片、录屏或声音片段。</string>
     <string name="taskFilesOpenPicture">打开图片：%1$s</string>
@@ -9871,6 +9918,7 @@
     <string name="viewHomeUpdateTryAgain">重试</string>
     <string name="viewHomeUpdateWaitingFor">正在等待 %1$s 完成正在运行的内容。</string>
     <string name="viewLineControlOff">无法从这里控制</string>
+    <string name="viewLineEndersUpdateThere">Update Infinitary on %1$s to read and change its line enders from here.</string>
     <string name="viewModelCheckUpdateThere">请先更新 %1$s 上的 Infinitary，再在这里检查新模型。</string>
     <string name="viewOwnListOutOfReach">%1$s 无法联系。恢复联系后请重试。</string>
     <string name="viewOwnUpdatePastHome">这台电脑跟随大副所在的电脑，那台电脑运行的是 %1$s。请先更新那台电脑。</string>

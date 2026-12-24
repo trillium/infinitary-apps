@@ -264,6 +264,13 @@ export const appearanceSchema = z.strictObject({
    */
   choiceLeavesAtOnce: z.boolean().optional(),
   /**
+   * Whether Go back to the last card you used works (docs/keyboard.md, "Going
+   * back to a card"). Missing means on, on a fresh install and an older one.
+   * The core keeps it in a row of its own, written only while off, so an
+   * older build never meets it.
+   */
+  cardBack: z.boolean().optional(),
+  /**
    * Whether Settings lists what this build adds to the upstream version it
    * stands on (docs/alpha.md, "Fork versions"). Missing means on, on a fresh
    * install and an older one. The core keeps it in a row of its own, written
@@ -300,6 +307,13 @@ export const appearanceSchema = z.strictObject({
    * written only while off, so an older build never meets it.
    */
   cursorlessCardCursor: z.boolean().optional(),
+  /**
+   * Whether the window draws the Fast path presses on a task's record, the
+   * Tasks rows and the board tiles (docs/task-graph.md, "Priority"). Missing
+   * means on. The core keeps it in a row of its own, written only while off,
+   * so an older build never meets it.
+   */
+  fastPathPresses: z.boolean().optional(),
   /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means

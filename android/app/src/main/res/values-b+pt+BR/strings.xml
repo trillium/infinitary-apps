@@ -1717,6 +1717,8 @@
     <string name="commandCallToggleWords">voz, falar, telefone, conversar, desligar</string>
     <string name="commandCancel">Cancelar</string>
     <string name="commandCancelWords">sair, fechar, voltar</string>
+    <string name="commandCardsBack">Go back to the last card you used</string>
+    <string name="commandCardsBackWords">back, previous, last, history, return, undo</string>
     <string name="commandCardsChoice1">Pressionar a escolha recomendada</string>
     <string name="commandCardsChoice1Words">cartão, botão, padrão, primeira</string>
     <string name="commandCardsChoice2">Pressionar a segunda escolha</string>
@@ -1953,6 +1955,8 @@
     <string name="commandTaskCloseDoneWords">concluído, concluir, terminar, terminado, completo, encerrar, fechar, registro, tarefa</string>
     <string name="commandTaskEditTags">Editar as etiquetas da tarefa</string>
     <string name="commandTaskEditTagsWords">etiquetas, etiqueta, tag, categoria, tipo, registro, tarefa</string>
+    <string name="commandTaskFastPath">Fast path or leave fast path for the task</string>
+    <string name="commandTaskFastPathWords">fast path, urgent, priority, first, queue, line, heavy run, task</string>
     <string name="commandTaskMoveComputer">Mover a tarefa para outro computador</string>
     <string name="commandTaskMoveComputerWords">computador, máquina, mover, dispositivo, registro</string>
     <string name="commandTaskSwitchModel">Trocar o modelo da tarefa</string>
@@ -3824,12 +3828,15 @@
     <string name="nowPanelBoardAskStartAgain">Iniciar %1$s de novo? O tripulante dela continua na mesma conversa e gasta a franquia do seu plano.</string>
     <string name="nowPanelBoardBroughtCard">O cartão de mesclagem dela veio para a frente. Só o botão do próprio cartão mescla.</string>
     <string name="nowPanelBoardCancel">Cancelar</string>
+    <string name="nowPanelBoardCannotFastPath">This board cannot change the fast path here.</string>
     <string name="nowPanelBoardCannotMove">Este quadro não pode mover tarefas para cá.</string>
     <string name="nowPanelBoardCannotPin">Este quadro não pode fixar tarefas aqui.</string>
     <string name="nowPanelBoardCardGone">O cartão de mesclagem dela não está mais aberto.</string>
     <string name="nowPanelBoardDoneCardShown">O cartão de %1$s está à mostra.</string>
     <string name="nowPanelBoardDoneContinued">O tripulante de %1$s foi avisado para continuar.</string>
     <string name="nowPanelBoardDoneDropped">%1$s abandonada. O registro dela fica.</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s is on the fast path.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s left the fast path.</string>
     <string name="nowPanelBoardDonePinned">%1$s está fixada no topo de Tarefas.</string>
     <string name="nowPanelBoardDoneQueued">%1$s está na fila. Pode iniciar na hora.</string>
     <string name="nowPanelBoardDoneStartedAgain">%1$s foi iniciada de novo como uma tarefa nova.</string>
@@ -3855,6 +3862,7 @@
     <string name="nowPanelBoardEmptyQueued">Nada na fila</string>
     <string name="nowPanelBoardEmptyWaiting">Nada aguarda você</string>
     <string name="nowPanelBoardEmptyWorking">Nada em andamento</string>
+    <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">Buscar no quadro de tarefas</string>
     <string name="nowPanelBoardFindPlaceholder">Buscar uma tarefa</string>
     <string name="nowPanelBoardHint">Setas movem · %1$s abre · %2$s menu</string>
@@ -3863,6 +3871,7 @@
     <string name="nowPanelBoardLandedAsks">O bloco foi solto e pergunta uma vez. Cancelar o devolve.</string>
     <string name="nowPanelBoardLaneDropped">abandonadas · 7 d</string>
     <string name="nowPanelBoardLaneEarlier">resultados anteriores</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Puts its priority back · at once</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="one">%2$s, %1$s tarefa</item>
         <item quantity="many">%2$s, %1$s tarefas</item>
@@ -4032,6 +4041,7 @@
     <string name="panelChangeAutomationPauseAll">Pausar todas as automações</string>
     <string name="panelChangeAutomationState">Pausar ou retomar uma automação</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">Tamanho dos cartões</string>
     <string name="panelChangeChoiceLeavesAtOnce">Ir para o próximo cartão assim que você escolher</string>
     <string name="panelChangeCopyStop">Parar de manter uma cópia em outro computador</string>
@@ -4055,6 +4065,7 @@
     <string name="panelChangeDeviceRename">Renomear um dispositivo</string>
     <string name="panelChangeDeviceTryAgain">Tentar um computador de novo</string>
     <string name="panelChangeDictation">Ditado</string>
+    <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">A conta do imediato</string>
     <string name="panelChangeFirstmateModel">O modelo do imediato</string>
     <string name="panelChangeFont">Fontes</string>
@@ -5861,6 +5872,7 @@
     <string name="refuseARecordingIsRunning">Há uma gravação em andamento</string>
     <string name="refuseBrowserTabCannotBeFound">A aba Navegador mostra uma imagem de uma página, então as palavras dela não podem ser buscadas</string>
     <string name="refuseCallsAreNotInThisBuild">As ligações não estão nesta versão</string>
+    <string name="refuseCardBackIsOff">Going back to the last card is off in Settings, Appearance</string>
     <string name="refuseCardIsComingUp">O cartão ainda está aparecendo</string>
     <string name="refuseCloseTheOpenDialogFirst">Feche primeiro a caixa de diálogo aberta</string>
     <string name="refuseCommandSearchIsOpen">A busca de comandos está aberta</string>
@@ -5868,6 +5880,7 @@
     <string name="refuseDevicesOn">Dispositivos está em %1$s</string>
     <string name="refuseEachNewCardWasAlreadyShown">Cada cartão novo já foi mostrado</string>
     <string name="refuseEveryProjectIsShown">Todos os projetos estão sendo mostrados</string>
+    <string name="refuseFastPathButtonsAreOff">Fast path buttons are off in Settings, Appearance</string>
     <string name="refuseFirstMateCannotControl">Este computador não pode controlá-lo</string>
     <string name="refuseFirstMateShownNow">Ele já está sendo exibido</string>
     <string name="refuseHatsAreHidden">Os chapéus estão ocultos</string>
@@ -5878,6 +5891,7 @@
     <string name="refuseNoCardIsShown">Nenhum cartão está sendo mostrado</string>
     <string name="refuseNoCardIsShownOrPutAside">Nenhum cartão está sendo mostrado nem foi deixado de lado</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Nenhuma conversa de cartão está sendo lida acima da última mensagem</string>
+    <string name="refuseNoCardToGoBackTo">No earlier card to go back to</string>
     <string name="refuseNoCardsAreOpen">Não há cartões abertos</string>
     <string name="refuseNoKeyForCommand">Não tem tecla agora, então não há o que pressionar</string>
     <string name="refuseNoMessageFieldFocused">Precisa de um campo de mensagem com o cursor nele</string>
@@ -5908,6 +5922,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Mostre primeiro a Info de uma tarefa iniciada que possa trocar de modelo</string>
     <string name="refuseShowAStartedTasksRecordFirst">Mostre primeiro o registro de uma tarefa iniciada</string>
     <string name="refuseShowATaggableTasksRecordFirst">Mostre primeiro o registro de uma tarefa cujo projeto tenha etiquetas</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Show the record of an open or active task first</string>
     <string name="refuseTabIsOnComputer">%2$s está em %1$s</string>
     <string name="refuseThatTabIsAlreadyShown">Essa aba já está sendo mostrada</string>
     <string name="refuseThereIsNoOtherTabToGo">Não há outra aba para onde ir</string>
@@ -6293,6 +6308,8 @@
     <string name="settingsAddRepositoryNew">Novo repositório</string>
     <string name="settingsAddRepositoryNext">Um repositório adicionado aqui entra em %2$s, e as tarefas dele usam a chave das tarefas %1$s.</string>
     <string name="settingsAddRepositoryTitle">Adicionar um repositório</string>
+    <string name="settingsAppearanceCardBack">Go back to the last card you used</string>
+    <string name="settingsAppearanceCardBackDescription">Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.</string>
     <string name="settingsAppearanceCardFull">Completo</string>
     <string name="settingsAppearanceCardMaximized">Maximizado</string>
     <string name="settingsAppearanceCardSize">Tamanho padrão dos cartões</string>
@@ -6319,6 +6336,8 @@
     <string name="settingsAppearanceCrewModelNames">Nomes dos modelos da tripulação</string>
     <string name="settingsAppearanceCrewModelNamesDescription">Mostra os nomes dos modelos enquanto os tripulantes usam só uma órbita.</string>
     <string name="settingsAppearanceCrewNotGrouped">Animação da tripulação sem agrupar</string>
+    <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
     <string name="settingsAppearanceHeading">Aparência</string>
     <string name="settingsAppearanceKeepMaximized">Manter os cartões maximizados</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Depois que você maximiza um cartão, todos ficam maximizados até você restaurar um.</string>
@@ -6596,7 +6615,7 @@
     <string name="settingsClaudeTokensCancel">Cancelar</string>
     <string name="settingsClaudeTokensClose">Fechar</string>
     <string name="settingsClaudeTokensCodeLabel">Código da página, se ela mostrar um</string>
-    <string name="settingsClaudeTokensDescription">Cada arquivo desta pasta é sua própria conta Claude, antes de um login no navegador. Preferir para o trabalho da tripulação na conta escolhe qual a tripulação usa primeiro. Não há nada para importar. Contas de arquivo de token precisam do app para Mac.</string>
+    <string name="settingsClaudeTokensDescription">Cada arquivo desta pasta é sua própria conta Claude, antes de um login no navegador. Preferir para o trabalho da tripulação na conta escolhe qual a tripulação usa primeiro. Não há nada para importar. Contas de arquivo de token precisam do app para Mac ou Linux.</string>
     <string name="settingsClaudeTokensDigest">Impressão digital %1$s</string>
     <string name="settingsClaudeTokensFolder">Pasta: %1$s</string>
     <string name="settingsClaudeTokensFolderMissing">A pasta ainda não existe. Adicionar um token a cria.</string>
@@ -7821,6 +7840,10 @@
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl ou Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ ou ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ ou ⌃</string>
+    <string name="settingsKeyboardLineEnderWords">Line ender words</string>
+    <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
+    <string name="settingsKeyboardLineEnders">Line enders</string>
+    <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
     <string name="settingsKeyboardNoKey">Sem tecla</string>
     <string name="settingsKeyboardNoMatch">Nenhum comando corresponde</string>
     <string name="settingsKeyboardNotTyping">Quando não estiver digitando</string>
@@ -9148,6 +9171,28 @@
     <string name="settingsTakeOverSay">Este computador pode executar seu imediato e mantém uma cópia do registro dele, de %2$s. Ele pode assumir enquanto %1$s estiver fora de alcance.</string>
     <string name="settingsTakeOverSlept">%1$s avisou que ia entrar em repouso e está fora de alcance.</string>
     <string name="settingsTakeOverTaking">Assumindo...</string>
+    <string name="settingsToolActivityIntro">Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.</string>
+    <string name="settingsToolActivityOff">Off, nothing is kept and the page does not answer.</string>
+    <string name="settingsToolActivityPageConnecting">Connecting</string>
+    <string name="settingsToolActivityPageCrew">crew</string>
+    <string name="settingsToolActivityPageCut">characters not shown</string>
+    <string name="settingsToolActivityPageError">error</string>
+    <string name="settingsToolActivityPageFirstMate">first mate</string>
+    <string name="settingsToolActivityPageLive">Live</string>
+    <string name="settingsToolActivityPageNothing">Nothing came back.</string>
+    <string name="settingsToolActivityPageOffline">Not reached; trying again</string>
+    <string name="settingsToolActivityPageOk">ok</string>
+    <string name="settingsToolActivityPagePictures">pictures</string>
+    <string name="settingsToolActivityPagePolling">Checking every 2 seconds</string>
+    <string name="settingsToolActivityPageRan">Ran</string>
+    <string name="settingsToolActivityPageRecent">Recent calls</string>
+    <string name="settingsToolActivityPageReturned">Returned</string>
+    <string name="settingsToolActivityPageTitle">Tool calls</string>
+    <string name="settingsToolActivityPageWaiting">Waiting for the first call. Each Infinitary tool call and command shows here when it ends.</string>
+    <string name="settingsToolActivityPageYou">you</string>
+    <string name="settingsToolActivityTitle">Tool calls on a display</string>
+    <string name="settingsToolActivityToggle">Show tool calls on a display</string>
+    <string name="settingsToolActivityWhere">The page is /live on port %1$s of the first mate\'s computer.</string>
     <string name="settingsTwoHomes">Outro computador também diz que executa seu imediato, depois de assumir por conta própria.</string>
     <string name="settingsTwoHomesNamed">%1$s também diz que executa seu imediato, depois de assumir por conta própria.</string>
     <string name="settingsTwoHomesStay">Este computador fica com %1$s. Mantenha um em Ajustes → Dispositivos em qualquer um dos dois; o outro então deixa de executar seu imediato e mantém uma cópia.</string>
@@ -9976,6 +10021,8 @@
     <string name="taskBrowserStoppedTaskClosed">parou quando a tarefa foi encerrada</string>
     <string name="taskChecksRequiredNotReported">obrigatória, não relatada</string>
     <string name="taskChecksWaitingForBatch">aguardando seu lote</string>
+    <string name="taskFastPathOff">Leave fast path</string>
+    <string name="taskFastPathOn">Fast path</string>
     <string name="taskFilesListen">Ouvir</string>
     <string name="taskFilesNone">Nenhum cartão desta tarefa tem ainda um arquivo, imagem, gravação ou clipe de som.</string>
     <string name="taskFilesOpenPicture">Abrir imagem: %1$s</string>
@@ -10459,6 +10506,7 @@
     <string name="viewHomeUpdateTryAgain">Tentar de novo</string>
     <string name="viewHomeUpdateWaitingFor">Esperando %1$s terminar o que está rodando.</string>
     <string name="viewLineControlOff">não pode ser controlado daqui</string>
+    <string name="viewLineEndersUpdateThere">Update Infinitary on %1$s to read and change its line enders from here.</string>
     <string name="viewModelCheckUpdateThere">Atualize o Infinitary em %1$s antes de verificar novos modelos aqui.</string>
     <string name="viewOwnListOutOfReach">%1$s está fora de alcance. Tente de novo quando ele voltar.</string>
     <string name="viewOwnUpdatePastHome">Este computador acompanha o computador do imediato, que executa a %1$s. Atualize aquele computador primeiro.</string>

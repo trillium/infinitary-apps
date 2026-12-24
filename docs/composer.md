@@ -284,7 +284,7 @@ A round is one thing the captain did and what came back: a message and the reply
   A view whose home does not list the change takes no message in parts, so the main message box keeps such a message whole and says it is too long for the other computer at once (`too-large-for-home`), and says the same when the link refuses one it measured as fitting (`FRAME_REFUSAL`).
   Every text paste over 20 lines or 2,000 characters becomes a file chip (`file · N lines · N KB`), not inline text.
   Short pastes remain inline with normalized line endings.
-- Files hold the exact clipboard text, including line endings, in memory until send.
+- Files hold the exact clipboard text, including line endings, in memory until send; only a closing line ender is taken out ("Line enders").
   Up to four files, 5 MB UTF-8 each; refusals are spoken beside the field without changing held files.
   A chip shows no path and cannot put text back inline.
   Its icon and words are one button that opens its whole text read-only over the window ("Text waiting to be sent" under "Files").
@@ -504,6 +504,36 @@ It differs from the prompt only where a card needs it to:
 - ⇧⌘L, wherever focus is in the window, puts focus in the shown card's reply with its words and caret as they were; it is a window command (`docs/keyboard.md`, "Who runs a window command"), and the empty reply field shows that key at its far end until it has focus or words.
 
 Thread messages render with `white-space: pre-wrap`, so a multi-line reply keeps its lines.
+
+## Line enders
+
+A line ender is a word that, last in a message box, sends what stands before it (`src/shared/lineEnders.ts`).
+It works on Mac and Linux desktop and in the web view; the phone apps have none.
+
+The boxes that take one are the first mate's message box, the card layer's message box, a card's reply row and the Crewmate tab's box.
+A card body's fields, a picture's notes and command search never do.
+
+- **Match.**
+  The last word only, whole and in any case, with any punctuation after it ignored; a word joined to what precedes it by a hyphen, slash, dot or underscore, or wrapped in quotes, is no ender.
+- **What goes.**
+  The word and the joiner that led into it: "status, bravely." sends "status.".
+- **The wait.**
+  The box is tinted for one second, then the word goes and the rest is sent exactly as Enter would send it.
+  The tint adds no words and moves nothing, and focus stays in the field.
+- **What starts it.**
+  Only an edit made in that box, typed, pasted, dictated or deleted back to the word, at the end of its draft.
+  A restored, recalled or synced draft, undo and redo, an input method's composition, a recording and a send under way start nothing, and neither does text inside an open code block.
+- **What ends it.**
+  Any further edit, Escape, or the message passing between the window and the card layer.
+  After Escape the same word in the same place does not start another wait.
+  Enter during the wait sends at once.
+- **The word alone.**
+  The field clears, and sends only when files or pictures wait with it.
+- **A send that fails** keeps the text, without the word.
+- **A long paste** that becomes a chip loses the word first, then sends.
+
+Settings → Keyboard → Line enders holds the switch and the words, saved with the first mate as the `lineEnders` settings row (`docs/saved-data-compatibility.md`, "Line enders").
+It starts on with bravely, beverly, gravely, briefly and lap; the first mate changes it through the `line-enders` action.
 
 ## Tests
 

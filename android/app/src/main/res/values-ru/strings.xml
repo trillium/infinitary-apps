@@ -1793,6 +1793,8 @@
     <string name="commandCallToggleWords">голос, говорить, телефон, разговор, положить трубку</string>
     <string name="commandCancel">Отменить</string>
     <string name="commandCancelWords">escape, esc, закрыть, назад</string>
+    <string name="commandCardsBack">Go back to the last card you used</string>
+    <string name="commandCardsBackWords">back, previous, last, history, return, undo</string>
     <string name="commandCardsChoice1">Нажать рекомендуемый вариант</string>
     <string name="commandCardsChoice1Words">карточка, кнопка, по умолчанию, первый</string>
     <string name="commandCardsChoice2">Нажать второй вариант</string>
@@ -2029,6 +2031,8 @@
     <string name="commandTaskCloseDoneWords">готово, завершить, завершена, выполнена, закрыть, журнал, задача</string>
     <string name="commandTaskEditTags">Изменить метки задачи</string>
     <string name="commandTaskEditTagsWords">метки, метка, ярлык, ярлыки, категория, вид, журнал, задача</string>
+    <string name="commandTaskFastPath">Fast path or leave fast path for the task</string>
+    <string name="commandTaskFastPathWords">fast path, urgent, priority, first, queue, line, heavy run, task</string>
     <string name="commandTaskMoveComputer">Перенести задачу на другой компьютер</string>
     <string name="commandTaskMoveComputerWords">компьютер, mac, машина, перенести, устройство, журнал</string>
     <string name="commandTaskSwitchModel">Сменить модель задачи</string>
@@ -3941,12 +3945,15 @@
     <string name="nowPanelBoardAskStartAgain">Запустить задачу %1$s снова? Её член экипажа продолжит в том же разговоре и будет расходовать лимит вашего тарифа.</string>
     <string name="nowPanelBoardBroughtCard">Карточка слияния выведена вперёд. Слить можно только кнопкой на самой карточке.</string>
     <string name="nowPanelBoardCancel">Отменить</string>
+    <string name="nowPanelBoardCannotFastPath">This board cannot change the fast path here.</string>
     <string name="nowPanelBoardCannotMove">Эта доска не может перемещать сюда задачи.</string>
     <string name="nowPanelBoardCannotPin">Эта доска не может закреплять здесь задачи.</string>
     <string name="nowPanelBoardCardGone">Её карточки слияния больше нет.</string>
     <string name="nowPanelBoardDoneCardShown">Карточка задачи %1$s показана.</string>
     <string name="nowPanelBoardDoneContinued">Члену экипажа задачи %1$s сказали продолжать.</string>
     <string name="nowPanelBoardDoneDropped">Задача %1$s снята. Её журнал сохранён.</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s is on the fast path.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s left the fast path.</string>
     <string name="nowPanelBoardDonePinned">Задача %1$s закреплена вверху списка задач.</string>
     <string name="nowPanelBoardDoneQueued">Задача %1$s в очереди. Она может начаться сразу.</string>
     <string name="nowPanelBoardDoneStartedAgain">Задача %1$s снова запущена как новая задача.</string>
@@ -3973,6 +3980,7 @@
     <string name="nowPanelBoardEmptyQueued">В очереди пусто</string>
     <string name="nowPanelBoardEmptyWaiting">Вас ничего не ждёт</string>
     <string name="nowPanelBoardEmptyWorking">В работе пусто</string>
+    <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">Поиск по доске задач</string>
     <string name="nowPanelBoardFindPlaceholder">Найти задачу</string>
     <string name="nowPanelBoardHint">Стрелки — перемещение · %1$s — открыть · %2$s — меню</string>
@@ -3981,6 +3989,7 @@
     <string name="nowPanelBoardLandedAsks">Плитка опущена и спросит один раз. «Отменить» вернёт её.</string>
     <string name="nowPanelBoardLaneDropped">снято · 7 д</string>
     <string name="nowPanelBoardLaneEarlier">более ранние совпадения</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Puts its priority back · at once</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="one">%2$s, %1$s задача</item>
         <item quantity="few">%2$s, %1$s задачи</item>
@@ -4160,6 +4169,7 @@
     <string name="panelChangeAutomationPauseAll">Поставить на паузу все автоматизации</string>
     <string name="panelChangeAutomationState">Поставить на паузу или возобновить автоматизацию</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">Размер карточек</string>
     <string name="panelChangeChoiceLeavesAtOnce">Сразу переходить к следующей карточке после выбора</string>
     <string name="panelChangeCopyStop">Перестать хранить копию на другом компьютере</string>
@@ -4183,6 +4193,7 @@
     <string name="panelChangeDeviceRename">Переименовать устройство</string>
     <string name="panelChangeDeviceTryAgain">Повторить попытку для компьютера</string>
     <string name="panelChangeDictation">Диктовка</string>
+    <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">Аккаунт старпома</string>
     <string name="panelChangeFirstmateModel">Модель старпома</string>
     <string name="panelChangeFont">Шрифты</string>
@@ -6060,6 +6071,7 @@
     <string name="refuseARecordingIsRunning">Идёт запись</string>
     <string name="refuseBrowserTabCannotBeFound">На вкладке «Браузер» показано изображение страницы, поэтому текст в ней не найти</string>
     <string name="refuseCallsAreNotInThisBuild">Звонков нет в этой сборке</string>
+    <string name="refuseCardBackIsOff">Going back to the last card is off in Settings, Appearance</string>
     <string name="refuseCardIsComingUp">Карточка ещё появляется</string>
     <string name="refuseCloseTheOpenDialogFirst">Сначала закройте открытое диалоговое окно</string>
     <string name="refuseCommandSearchIsOpen">Открыт поиск команд</string>
@@ -6067,6 +6079,7 @@
     <string name="refuseDevicesOn">Раздел «Устройства» доступен только там: %1$s</string>
     <string name="refuseEachNewCardWasAlreadyShown">Все новые карточки уже показаны</string>
     <string name="refuseEveryProjectIsShown">Показаны все проекты</string>
+    <string name="refuseFastPathButtonsAreOff">Fast path buttons are off in Settings, Appearance</string>
     <string name="refuseFirstMateCannotControl">Этот компьютер не может им управлять</string>
     <string name="refuseFirstMateShownNow">Он показан сейчас</string>
     <string name="refuseHatsAreHidden">Шляпы скрыты</string>
@@ -6077,6 +6090,7 @@
     <string name="refuseNoCardIsShown">Ни одна карточка не показана</string>
     <string name="refuseNoCardIsShownOrPutAside">Нет показанных или убранных в сторону карточек</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Ни одна переписка карточки не прокручена выше последнего сообщения</string>
+    <string name="refuseNoCardToGoBackTo">No earlier card to go back to</string>
     <string name="refuseNoCardsAreOpen">Открытых карточек нет</string>
     <string name="refuseNoKeyForCommand">Сейчас у него нет клавиши, нажимать нечего</string>
     <string name="refuseNoMessageFieldFocused">Нужно поле сообщения с курсором</string>
@@ -6107,6 +6121,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Сначала покажите сведения запущенной задачи, которая может сменить модель</string>
     <string name="refuseShowAStartedTasksRecordFirst">Сначала покажите журнал запущенной задачи</string>
     <string name="refuseShowATaggableTasksRecordFirst">Сначала покажите журнал задачи, в проекте которой есть метки</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Show the record of an open or active task first</string>
     <string name="refuseTabIsOnComputer">Раздел «%2$s» есть только на компьютере %1$s</string>
     <string name="refuseThatTabIsAlreadyShown">Эта вкладка уже показана</string>
     <string name="refuseThereIsNoOtherTabToGo">Нет другой вкладки для перехода</string>
@@ -6506,6 +6521,8 @@
     <string name="settingsAddRepositoryNew">Новый репозиторий</string>
     <string name="settingsAddRepositoryNext">Репозиторий, добавленный здесь, войдёт в проект %2$s, а его задачи получат префикс %1$s.</string>
     <string name="settingsAddRepositoryTitle">Добавить репозиторий</string>
+    <string name="settingsAppearanceCardBack">Go back to the last card you used</string>
+    <string name="settingsAppearanceCardBackDescription">Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.</string>
     <string name="settingsAppearanceCardFull">Полный</string>
     <string name="settingsAppearanceCardMaximized">Развёрнутый</string>
     <string name="settingsAppearanceCardSize">Размер карточек по умолчанию</string>
@@ -6532,6 +6549,8 @@
     <string name="settingsAppearanceCrewModelNames">Названия моделей экипажа</string>
     <string name="settingsAppearanceCrewModelNamesDescription">Показывать названия моделей, пока члены экипажа занимают только одну орбиту.</string>
     <string name="settingsAppearanceCrewNotGrouped">Анимация экипажа без групп</string>
+    <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
     <string name="settingsAppearanceHeading">Оформление</string>
     <string name="settingsAppearanceKeepMaximized">Оставлять карточки развёрнутыми</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Если развернуть карточку, все карточки остаются развёрнутыми, пока вы не вернёте одной из них прежний размер.</string>
@@ -6812,7 +6831,7 @@
     <string name="settingsClaudeTokensCancel">Отменить</string>
     <string name="settingsClaudeTokensClose">Закрыть</string>
     <string name="settingsClaudeTokensCodeLabel">Код со страницы, если она его показывает</string>
-    <string name="settingsClaudeTokensDescription">Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно. Аккаунтам из файлов токенов нужно приложение для Mac.</string>
+    <string name="settingsClaudeTokensDescription">Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно. Аккаунтам из файлов токенов нужно приложение для Mac или Linux.</string>
     <string name="settingsClaudeTokensDigest">Отпечаток %1$s</string>
     <string name="settingsClaudeTokensFolder">Папка: %1$s</string>
     <string name="settingsClaudeTokensFolderMissing">Папки ещё нет. Она появится, когда вы добавите токен.</string>
@@ -8062,6 +8081,10 @@
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl или Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ или ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ или ⌃</string>
+    <string name="settingsKeyboardLineEnderWords">Line ender words</string>
+    <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
+    <string name="settingsKeyboardLineEnders">Line enders</string>
+    <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
     <string name="settingsKeyboardNoKey">Нет клавиши</string>
     <string name="settingsKeyboardNoMatch">Нет подходящих команд</string>
     <string name="settingsKeyboardNotTyping">Не во время набора</string>
@@ -9413,6 +9436,28 @@
     <string name="settingsTakeOverSay">Этот компьютер может запускать вашего старпома и хранит копию его журнала, сделанную %2$s. Он может принять роль, пока компьютер %1$s вне досягаемости.</string>
     <string name="settingsTakeOverSlept">Компьютер %1$s сообщил, что уходит в сон, и теперь вне досягаемости.</string>
     <string name="settingsTakeOverTaking">Принятие роли…</string>
+    <string name="settingsToolActivityIntro">Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.</string>
+    <string name="settingsToolActivityOff">Off, nothing is kept and the page does not answer.</string>
+    <string name="settingsToolActivityPageConnecting">Connecting</string>
+    <string name="settingsToolActivityPageCrew">crew</string>
+    <string name="settingsToolActivityPageCut">characters not shown</string>
+    <string name="settingsToolActivityPageError">error</string>
+    <string name="settingsToolActivityPageFirstMate">first mate</string>
+    <string name="settingsToolActivityPageLive">Live</string>
+    <string name="settingsToolActivityPageNothing">Nothing came back.</string>
+    <string name="settingsToolActivityPageOffline">Not reached; trying again</string>
+    <string name="settingsToolActivityPageOk">ok</string>
+    <string name="settingsToolActivityPagePictures">pictures</string>
+    <string name="settingsToolActivityPagePolling">Checking every 2 seconds</string>
+    <string name="settingsToolActivityPageRan">Ran</string>
+    <string name="settingsToolActivityPageRecent">Recent calls</string>
+    <string name="settingsToolActivityPageReturned">Returned</string>
+    <string name="settingsToolActivityPageTitle">Tool calls</string>
+    <string name="settingsToolActivityPageWaiting">Waiting for the first call. Each Infinitary tool call and command shows here when it ends.</string>
+    <string name="settingsToolActivityPageYou">you</string>
+    <string name="settingsToolActivityTitle">Tool calls on a display</string>
+    <string name="settingsToolActivityToggle">Show tool calls on a display</string>
+    <string name="settingsToolActivityWhere">The page is /live on port %1$s of the first mate\'s computer.</string>
     <string name="settingsTwoHomes">Другой компьютер тоже сообщает, что запускает вашего старпома: он сам принял роль.</string>
     <string name="settingsTwoHomesNamed">Компьютер %1$s тоже сообщает, что запускает вашего старпома: он сам принял роль.</string>
     <string name="settingsTwoHomesStay">Этот компьютер остаётся с компьютером %1$s. Выберите, какой из двух оставить, в разделе Настройки → Устройства на любом из них — другой перестанет запускать вашего старпома и сохранит копию.</string>
@@ -10257,6 +10302,8 @@
     <string name="taskBrowserStoppedTaskClosed">остановлен при закрытии задачи</string>
     <string name="taskChecksRequiredNotReported">обязательна, не сообщила</string>
     <string name="taskChecksWaitingForBatch">ждёт своего пакета</string>
+    <string name="taskFastPathOff">Leave fast path</string>
+    <string name="taskFastPathOn">Fast path</string>
     <string name="taskFilesListen">Слушать</string>
     <string name="taskFilesNone">Ни в одной карточке этой задачи пока нет файла, изображения, записи или звукового фрагмента.</string>
     <string name="taskFilesOpenPicture">Открыть изображение: %1$s</string>
@@ -10753,6 +10800,7 @@
     <string name="viewHomeUpdateTryAgain">Попробовать снова</string>
     <string name="viewHomeUpdateWaitingFor">Ожидание, пока завершится текущая работа: %1$s.</string>
     <string name="viewLineControlOff">отсюда управлять нельзя</string>
+    <string name="viewLineEndersUpdateThere">Update Infinitary on %1$s to read and change its line enders from here.</string>
     <string name="viewModelCheckUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы проверять новые модели отсюда.</string>
     <string name="viewOwnListOutOfReach">Компьютер %1$s вне досягаемости. Попробуйте снова, когда он вернётся.</string>
     <string name="viewOwnUpdatePastHome">Этот компьютер следует за компьютером старпома, на котором работает версия %1$s. Сначала обновите тот компьютер.</string>

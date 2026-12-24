@@ -4,6 +4,7 @@ import {
   Button,
   Disclosure,
   Empty,
+  FastPathGlyph,
   FeedLine,
   GroupedChecks,
   GroupedPills,
@@ -66,7 +67,7 @@ export const STAGE_ONLY_EXPORTS: readonly string[] = [
  * question (piece 7), the overflow-title helpers a panel may use, and what
  * an automation rule says, which Settings and the Automation panel share.
  * The blocked-by and wait projections and the shared minute clock draw nothing themselves.
- * The pin button's Pin and Unpin words, and which pinned work is past the board's week, draw nothing.
+ * The pin and Fast path buttons' words, and which pinned work is past the board's week, draw nothing.
  * The keys that walk a menu and a popover's open-and-close motion draw nothing either.
  * A task key written with its project's name, the names a panel reads for it and the context that carries them are words, not a look.
  */
@@ -125,6 +126,8 @@ export const HELPER_EXPORTS: readonly string[] = [
   "PIN_WORDS",
   "UNPIN_LABEL",
   "pinActionLabel",
+  "FAST_PATH_WORDS",
+  "fastPathActionLabel",
   "pinnedPastWeek",
   "closedPastWeek",
   "stepMenuFocus",
@@ -213,6 +216,10 @@ export function UiKitGallery() {
       </Item>
       <Item name="Disclosure">
         <Disclosure label="Landed" count={7} defaultOpen={false} />
+      </Item>
+      <Item name="FastPathGlyph">
+        <FastPathGlyph on={false} />
+        <FastPathGlyph on />
       </Item>
       <Item name="PinGlyph">
         <PinGlyph pinned={false} />

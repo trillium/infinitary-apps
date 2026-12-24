@@ -1945,6 +1945,8 @@
     <string name="commandCallToggleWords">صوت, تحدث, هاتف, كلام, إنهاء المكالمة</string>
     <string name="commandCancel">إلغاء</string>
     <string name="commandCancelWords">هروب, إغلاق, رجوع</string>
+    <string name="commandCardsBack">Go back to the last card you used</string>
+    <string name="commandCardsBackWords">back, previous, last, history, return, undo</string>
     <string name="commandCardsChoice1">ضغط الخيار الموصى به</string>
     <string name="commandCardsChoice1Words">بطاقة, زر, افتراضي, أول</string>
     <string name="commandCardsChoice2">ضغط الخيار الثاني</string>
@@ -2181,6 +2183,8 @@
     <string name="commandTaskCloseDoneWords">تم, إنهاء, منتهية, مكتملة, إغلاق, سجل, مهمة</string>
     <string name="commandTaskEditTags">تعديل وسوم المهمة</string>
     <string name="commandTaskEditTagsWords">وسوم, وسم, تصنيف, فئة, نوع, سجل, مهمة</string>
+    <string name="commandTaskFastPath">Fast path or leave fast path for the task</string>
+    <string name="commandTaskFastPathWords">fast path, urgent, priority, first, queue, line, heavy run, task</string>
     <string name="commandTaskMoveComputer">نقل المهمة إلى حاسوب آخر</string>
     <string name="commandTaskMoveComputerWords">حاسوب, جهاز, نقل, سجل</string>
     <string name="commandTaskSwitchModel">تبديل نموذج المهمة</string>
@@ -4175,12 +4179,15 @@
     <string name="nowPanelBoardAskStartAgain">بدء %1$s من جديد؟ يواصل فرد الطاقم في المحادثة نفسها ويستهلك من رصيد باقتك.</string>
     <string name="nowPanelBoardBroughtCard">أُظهرت بطاقة الدمج الخاصة بها. وحده زر البطاقة نفسها يدمج.</string>
     <string name="nowPanelBoardCancel">إلغاء</string>
+    <string name="nowPanelBoardCannotFastPath">This board cannot change the fast path here.</string>
     <string name="nowPanelBoardCannotMove">لا يمكن لهذا اللوح نقل المهام إلى هنا.</string>
     <string name="nowPanelBoardCannotPin">لا يمكن لهذا اللوح تثبيت المهام هنا.</string>
     <string name="nowPanelBoardCardGone">لم تعد بطاقة الدمج الخاصة بها معروضة.</string>
     <string name="nowPanelBoardDoneCardShown">عُرضت بطاقة %1$s.</string>
     <string name="nowPanelBoardDoneContinued">طُلب من فرد الطاقم في %1$s أن يواصل.</string>
     <string name="nowPanelBoardDoneDropped">أُسقطت %1$s. يبقى سجلها.</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s is on the fast path.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s left the fast path.</string>
     <string name="nowPanelBoardDonePinned">ثُبّتت %1$s في أعلى المهام.</string>
     <string name="nowPanelBoardDoneQueued">أُضيفت %1$s إلى قائمة الانتظار. قد تبدأ فورًا.</string>
     <string name="nowPanelBoardDoneStartedAgain">بدأت %1$s من جديد كمهمة جديدة.</string>
@@ -4209,6 +4216,7 @@
     <string name="nowPanelBoardEmptyQueued">لا شيء في قائمة الانتظار</string>
     <string name="nowPanelBoardEmptyWaiting">لا شيء بانتظارك</string>
     <string name="nowPanelBoardEmptyWorking">لا شيء قيد العمل</string>
+    <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">البحث في لوح المهام</string>
     <string name="nowPanelBoardFindPlaceholder">البحث عن مهمة</string>
     <string name="nowPanelBoardHint">الأسهم للتنقل · %1$s للفتح · %2$s للقائمة</string>
@@ -4217,6 +4225,7 @@
     <string name="nowPanelBoardLandedAsks">أُفلتت البطاقة وتسأل مرة واحدة. الإلغاء يعيدها.</string>
     <string name="nowPanelBoardLaneDropped">أُسقطت · 7 أيام</string>
     <string name="nowPanelBoardLaneEarlier">نتائج بحث أقدم</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Puts its priority back · at once</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="zero">%2$s، %1$s مهمة</item>
         <item quantity="one">%2$s، %1$s مهمة</item>
@@ -4416,6 +4425,7 @@
     <string name="panelChangeAutomationPauseAll">إيقاف كل الأتمتة مؤقتًا</string>
     <string name="panelChangeAutomationState">إيقاف أتمتة مؤقتًا أو استئنافها</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">حجم البطاقات</string>
     <string name="panelChangeChoiceLeavesAtOnce">الانتقال إلى البطاقة التالية فور الاختيار</string>
     <string name="panelChangeCopyStop">إيقاف الاحتفاظ بنسخة على حاسوب آخر</string>
@@ -4439,6 +4449,7 @@
     <string name="panelChangeDeviceRename">إعادة تسمية جهاز</string>
     <string name="panelChangeDeviceTryAgain">إعادة محاولة حاسوب</string>
     <string name="panelChangeDictation">الإملاء</string>
+    <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">حساب نائب القبطان</string>
     <string name="panelChangeFirstmateModel">نموذج نائب القبطان</string>
     <string name="panelChangeFont">الخطوط</string>
@@ -6458,6 +6469,7 @@
     <string name="refuseARecordingIsRunning">يجري تسجيل الآن</string>
     <string name="refuseBrowserTabCannotBeFound">تعرض علامة تبويب المتصفح صورة لصفحة، لذا لا يمكن البحث في كلماتها</string>
     <string name="refuseCallsAreNotInThisBuild">المكالمات غير موجودة في هذا الإصدار</string>
+    <string name="refuseCardBackIsOff">Going back to the last card is off in Settings, Appearance</string>
     <string name="refuseCardIsComingUp">ما زالت البطاقة تظهر</string>
     <string name="refuseCloseTheOpenDialogFirst">أغلق مربع الحوار المفتوح أولًا</string>
     <string name="refuseCommandSearchIsOpen">البحث في الأوامر مفتوح</string>
@@ -6465,6 +6477,7 @@
     <string name="refuseDevicesOn">الأجهزة على %1$s</string>
     <string name="refuseEachNewCardWasAlreadyShown">سبق عرض كل بطاقة جديدة</string>
     <string name="refuseEveryProjectIsShown">كل المشاريع معروضة</string>
+    <string name="refuseFastPathButtonsAreOff">Fast path buttons are off in Settings, Appearance</string>
     <string name="refuseFirstMateCannotControl">لا يمكن لهذا الكمبيوتر التحكم فيه</string>
     <string name="refuseFirstMateShownNow">إنه معروض الآن</string>
     <string name="refuseHatsAreHidden">القبعات مخفية</string>
@@ -6475,6 +6488,7 @@
     <string name="refuseNoCardIsShown">لا توجد بطاقة معروضة</string>
     <string name="refuseNoCardIsShownOrPutAside">لا توجد بطاقة معروضة أو موضوعة جانبًا</string>
     <string name="refuseNoCardThreadIsReadAboveIts">لا توجد سلسلة بطاقة مقروءة حتى ما قبل أحدث رسائلها</string>
+    <string name="refuseNoCardToGoBackTo">No earlier card to go back to</string>
     <string name="refuseNoCardsAreOpen">لا توجد بطاقات مفتوحة</string>
     <string name="refuseNoKeyForCommand">لا يوجد مفتاح له الآن، فلا شيء يمكن الضغط عليه</string>
     <string name="refuseNoMessageFieldFocused">يتطلب حقل رسالة يوجد فيه المؤشر</string>
@@ -6505,6 +6519,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">اعرض أولًا معلومات مهمة بدأت ويمكنها تبديل نموذجها</string>
     <string name="refuseShowAStartedTasksRecordFirst">اعرض أولًا سجل مهمة بدأت</string>
     <string name="refuseShowATaggableTasksRecordFirst">اعرض أولًا سجل مهمة لمشروعها وسوم</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Show the record of an open or active task first</string>
     <string name="refuseTabIsOnComputer">%2$s على %1$s</string>
     <string name="refuseThatTabIsAlreadyShown">علامة التبويب هذه معروضة بالفعل</string>
     <string name="refuseThereIsNoOtherTabToGo">لا توجد علامة تبويب أخرى للانتقال إليها</string>
@@ -6932,6 +6947,8 @@
     <string name="settingsAddRepositoryNew">مستودع جديد</string>
     <string name="settingsAddRepositoryNext">ينضم المستودع الذي تضيفه هنا إلى %2$s، وتأخذ مهامه رمز المهام %1$s.</string>
     <string name="settingsAddRepositoryTitle">إضافة مستودع</string>
+    <string name="settingsAppearanceCardBack">Go back to the last card you used</string>
+    <string name="settingsAppearanceCardBackDescription">Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.</string>
     <string name="settingsAppearanceCardFull">كامل</string>
     <string name="settingsAppearanceCardMaximized">مكبّر</string>
     <string name="settingsAppearanceCardSize">حجم البطاقة الافتراضي</string>
@@ -6958,6 +6975,8 @@
     <string name="settingsAppearanceCrewModelNames">أسماء نماذج الطاقم</string>
     <string name="settingsAppearanceCrewModelNamesDescription">إظهار أسماء النماذج ما دام أفراد الطاقم يشغلون مدارًا واحدًا فقط.</string>
     <string name="settingsAppearanceCrewNotGrouped">رسوم الطاقم المتحركة بلا تجميع</string>
+    <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
     <string name="settingsAppearanceHeading">المظهر</string>
     <string name="settingsAppearanceKeepMaximized">إبقاء البطاقات مكبّرة</string>
     <string name="settingsAppearanceKeepMaximizedDescription">بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.</string>
@@ -7244,7 +7263,7 @@
     <string name="settingsClaudeTokensCancel">إلغاء</string>
     <string name="settingsClaudeTokensClose">إغلاق</string>
     <string name="settingsClaudeTokensCodeLabel">الرمز من الصفحة، إن عرضت واحدًا</string>
-    <string name="settingsClaudeTokensDescription">كل ملف في هذا المجلد حساب Claude خاص به، قبل تسجيل الدخول في المتصفح. «التفضيل لعمل الطاقم» على الحساب يختار أي حساب يستخدمه الطاقم أولاً. لا حاجة إلى استيراد أي شيء. حسابات ملفات الرموز تحتاج تطبيق Mac.</string>
+    <string name="settingsClaudeTokensDescription">كل ملف في هذا المجلد حساب Claude خاص به، قبل تسجيل الدخول في المتصفح. «التفضيل لعمل الطاقم» على الحساب يختار أي حساب يستخدمه الطاقم أولاً. لا حاجة إلى استيراد أي شيء. حسابات ملفات الرموز تحتاج تطبيق Mac أو Linux.</string>
     <string name="settingsClaudeTokensDigest">البصمة %1$s</string>
     <string name="settingsClaudeTokensFolder">المجلد: %1$s</string>
     <string name="settingsClaudeTokensFolderMissing">المجلد غير موجود بعد. إضافة رمز تنشئه.</string>
@@ -8544,6 +8563,10 @@
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl أو Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘ أو ⌃ أو ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ أو ⌃</string>
+    <string name="settingsKeyboardLineEnderWords">Line ender words</string>
+    <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
+    <string name="settingsKeyboardLineEnders">Line enders</string>
+    <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
     <string name="settingsKeyboardNoKey">بلا مفتاح</string>
     <string name="settingsKeyboardNoMatch">لا يطابق أي أمر</string>
     <string name="settingsKeyboardNotTyping">في غير أثناء الكتابة</string>
@@ -9943,6 +9966,28 @@
     <string name="settingsTakeOverSay">يمكن لهذا الحاسوب تشغيل نائب القبطان، ويحتفظ بنسخة من سجله تعود إلى %2$s. ويمكنه التولي ما دام %1$s خارج المتناول.</string>
     <string name="settingsTakeOverSlept">قال %1$s إنه سيدخل في وضع السكون، وهو خارج المتناول.</string>
     <string name="settingsTakeOverTaking">جارٍ التولي...</string>
+    <string name="settingsToolActivityIntro">Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.</string>
+    <string name="settingsToolActivityOff">Off, nothing is kept and the page does not answer.</string>
+    <string name="settingsToolActivityPageConnecting">Connecting</string>
+    <string name="settingsToolActivityPageCrew">crew</string>
+    <string name="settingsToolActivityPageCut">characters not shown</string>
+    <string name="settingsToolActivityPageError">error</string>
+    <string name="settingsToolActivityPageFirstMate">first mate</string>
+    <string name="settingsToolActivityPageLive">Live</string>
+    <string name="settingsToolActivityPageNothing">Nothing came back.</string>
+    <string name="settingsToolActivityPageOffline">Not reached; trying again</string>
+    <string name="settingsToolActivityPageOk">ok</string>
+    <string name="settingsToolActivityPagePictures">pictures</string>
+    <string name="settingsToolActivityPagePolling">Checking every 2 seconds</string>
+    <string name="settingsToolActivityPageRan">Ran</string>
+    <string name="settingsToolActivityPageRecent">Recent calls</string>
+    <string name="settingsToolActivityPageReturned">Returned</string>
+    <string name="settingsToolActivityPageTitle">Tool calls</string>
+    <string name="settingsToolActivityPageWaiting">Waiting for the first call. Each Infinitary tool call and command shows here when it ends.</string>
+    <string name="settingsToolActivityPageYou">you</string>
+    <string name="settingsToolActivityTitle">Tool calls on a display</string>
+    <string name="settingsToolActivityToggle">Show tool calls on a display</string>
+    <string name="settingsToolActivityWhere">The page is /live on port %1$s of the first mate\'s computer.</string>
     <string name="settingsTwoHomes">يقول حاسوب آخر أيضًا إنه يشغّل نائب القبطان، بعد أن تولى بنفسه.</string>
     <string name="settingsTwoHomesNamed">يقول %1$s أيضًا إنه يشغّل نائب القبطان، بعد أن تولى بنفسه.</string>
     <string name="settingsTwoHomesStay">يبقى هذا الحاسوب مع %1$s. أبقِ على واحد من الإعدادات ← الأجهزة على أي منهما، فيتوقف الآخر عن تشغيل نائب القبطان ويحتفظ بنسخة.</string>
@@ -10819,6 +10864,8 @@
     <string name="taskBrowserStoppedTaskClosed">أُوقف عند إغلاق المهمة</string>
     <string name="taskChecksRequiredNotReported">مطلوب، لم يُبلَّغ عنه</string>
     <string name="taskChecksWaitingForBatch">بانتظار دفعتها</string>
+    <string name="taskFastPathOff">Leave fast path</string>
+    <string name="taskFastPathOn">Fast path</string>
     <string name="taskFilesListen">استمع</string>
     <string name="taskFilesNone">لا تحمل أي بطاقة لهذه المهمة ملفًا أو صورة أو تسجيلًا أو مقطعًا صوتيًا بعد.</string>
     <string name="taskFilesOpenPicture">فتح الصورة: %1$s</string>
@@ -11341,6 +11388,7 @@
     <string name="viewHomeUpdateTryAgain">حاول مرة أخرى</string>
     <string name="viewHomeUpdateWaitingFor">في انتظار أن تُنهي %1$s ما يعمل الآن.</string>
     <string name="viewLineControlOff">لا يمكن التحكم فيه من هنا</string>
+    <string name="viewLineEndersUpdateThere">Update Infinitary on %1$s to read and change its line enders from here.</string>
     <string name="viewModelCheckUpdateThere">حدّث Infinitary على %1$s قبل التحقق من نماذج جديدة هنا.</string>
     <string name="viewOwnListOutOfReach">%1$s خارج المتناول. حاول مرة أخرى عند عودته.</string>
     <string name="viewOwnUpdatePastHome">يتبع هذا الحاسوب حاسوب نائب القبطان، الذي يشغّل %1$s. حدِّث ذلك الحاسوب أولًا.</string>

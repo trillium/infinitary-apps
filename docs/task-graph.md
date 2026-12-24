@@ -69,7 +69,18 @@ The first mate sets it with `create_task`, `spawn_crewmate` and `update_task`, a
 It orders the ready query above, the board's lanes, the Tasks rows and the first mate's task list, and the heavy-run line starts waiting runs by it, then by the memory their task holds, then by join time ([Heavy runs](heavy-runs.md), "Capacity and pressure").
 Inside each card priority group, the card stack puts the cards about more urgent work first, and a priority change re-sorts it without moving the shown card ([Card threads](card-threads.md)).
 It never changes a consent, a check or a merge rule, and it never stops, pauses or puts back a running run.
-The task record's facts row names a priority other than normal, Urgent, High or Low, and nothing in the window sets it.
+The task record's facts row names a priority other than normal, Urgent, High or Low.
+
+### The captain's fast path
+
+Fast path is the captain's press for priority 0, so the task's waiting heavy runs go ahead of every other run in each computer's line ([Heavy runs](heavy-runs.md), "The captain's fast path").
+`inf:task:fast-path(taskId, on, from?)` (`taskRowChannels.ts`) writes it through `TaskService.setFastPath` (`taskFastPath.ts`), the task record's one writer, as the captain, naming the panel a press came from.
+The press writes one quiet note on the timeline, with no feed line, holding `fastPath: "on"` and the priority the task had (`from`); the line's own follow of the record sends the new order to every computer, as it does for any priority write.
+Leave fast path restores the latest priority other than 0 the task's history holds, read newest first: a priority edit after the press, such as the first mate's, wins over the priority the press kept, and normal (2) stands when the history holds none, as for a priority 0 the first mate set at the start.
+Pressing it where it already is, or leaving it where it is not, changes nothing; closed work and a missing task refuse and write nothing.
+The record's head draws it before Pin, a Tasks row draws a bolt beside the pin, and a board tile's menu lists it, each only for open or active work and `PanelProps.tasks.fastPath`, a desktop window's move under the `moves` grant gated like `tasks.pin`; the window command `task.fast-path` (`docs/keyboard.md`) presses the record's own.
+Settings, Appearance, Fast path buttons (`fast-path-presses`, on by default in every home) hides the presses only: the channel, every task's priority and the first mate's priority 0 stay as they are.
+A phone keeps the Urgent mark and has no press.
 
 ## A queued task's go
 

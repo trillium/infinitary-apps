@@ -458,6 +458,21 @@ export const KEYBOARD_COMMANDS = {
       { key: "}", meta: true, alt: true, shift: true },
     ],
   },
+  // A letter, not the next new card's bracket mirrored: with ⌥ held a Mac reports a bracket as
+  // the quote it types, which no chord matches, while a letter falls back to its physical key.
+  "cards.back": {
+    get label() {
+      return m.commandCardsBack();
+    },
+    get searchWords() {
+      return searchWords(m.commandCardsBackWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [{ key: "b", meta: true, alt: true }],
+  },
   // The list view of the main stage (docs/renderer.md, "The list view"),
   // shared by every window; the key is the switch beside the pager's.
   "cards.view": {
@@ -1064,6 +1079,22 @@ export const KEYBOARD_COMMANDS = {
     keys: [],
     get searchWords() {
       return searchWords(m.commandTaskEditTagsWords());
+    },
+  },
+  // The shown task record's Fast path or Leave fast path (docs/task-graph.md,
+  // "Priority"): presses the record's own button, so a task at Urgent goes
+  // back to the priority it had.
+  "task.fast-path": {
+    get label() {
+      return m.commandTaskFastPath();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "edit",
+    keys: [{ key: "f", meta: true, alt: true, shift: true }],
+    get searchWords() {
+      return searchWords(m.commandTaskFastPathWords());
     },
   },
   "cards.show-browser": {

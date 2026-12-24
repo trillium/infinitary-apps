@@ -112,7 +112,8 @@ export type CardSlice = {
   replyErrors: Record<string, string>;
   replyNotices: Record<string, ComposerNotice>;
   replyPastes: Record<string, PastedText[]>;
-  attachReplyPaste: (cardId: string, text: string, name?: string) => void;
+  /** False when the chip was refused. */
+  attachReplyPaste: (cardId: string, text: string, name?: string) => boolean;
   removeReplyPaste: (cardId: string, id: string) => void;
   replyFiles: Record<string, AttachedFile[]>;
   attachReplyFiles: (cardId: string, items: AttachedFile[]) => AttachedFile[];
@@ -835,10 +836,12 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
         replyDrafts: { ...s.replyDrafts, [cardId]: text },
         replyErrors: withoutKey(s.replyErrors, cardId),
       })),
-    attachReplyPaste: (cardId, text, name) =>
+    attachReplyPaste: (cardId, text, name) => {
+      let taken = false;
       set((s) => {
         const held = s.replyPastes[cardId] ?? [];
         const refusal = pasteRefusal(text, held.length);
+        taken = !refusal;
         return refusal
           ? { replyNotices: { ...s.replyNotices, [cardId]: refusal } }
           : {
@@ -850,7 +853,9 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
                 ],
               },
             };
-      }),
+      });
+      return taken;
+    },
     removeReplyPaste: (cardId, id) =>
       set((s) => ({
         replyPastes: {

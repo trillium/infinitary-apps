@@ -1334,6 +1334,8 @@
 "commandCallToggleWords" = "głos, rozmowa, telefon, mów, rozłącz się";
 "commandCancel" = "Anuluj";
 "commandCancelWords" = "escape, esc, zamknij, wróć";
+"commandCardsBack" = "Go back to the last card you used";
+"commandCardsBackWords" = "back, previous, last, history, return, undo";
 "commandCardsChoice1" = "Naciśnij polecaną opcję";
 "commandCardsChoice1Words" = "karta, przycisk, domyślna, pierwsza";
 "commandCardsChoice2" = "Naciśnij drugą opcję";
@@ -1570,6 +1572,8 @@
 "commandTaskCloseDoneWords" = "gotowe, zakończ, zakończone, ukończ, zamknij, dziennik, zadanie";
 "commandTaskEditTags" = "Edytuj etykiety zadania";
 "commandTaskEditTagsWords" = "etykiety, etykieta, tag, tagi, kategoria, rodzaj, dziennik, zadanie";
+"commandTaskFastPath" = "Fast path or leave fast path for the task";
+"commandTaskFastPathWords" = "fast path, urgent, priority, first, queue, line, heavy run, task";
 "commandTaskMoveComputer" = "Przenieś zadanie na inny komputer";
 "commandTaskMoveComputerWords" = "komputer, mac, maszyna, przenieś, urządzenie, dziennik";
 "commandTaskSwitchModel" = "Zmień model zadania";
@@ -3232,12 +3236,15 @@
 "nowPanelBoardAskStartAgain" = "Uruchomić zadanie %1$@ ponownie? Jego członek załogi kontynuuje w tej samej rozmowie i zużywa limit twojego planu.";
 "nowPanelBoardBroughtCard" = "Wysunięto na pierwszy plan jego kartę scalenia. Scala tylko przycisk na samej karcie.";
 "nowPanelBoardCancel" = "Anuluj";
+"nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
 "nowPanelBoardCannotMove" = "Ta tablica nie może tu przenosić zadań.";
 "nowPanelBoardCannotPin" = "Ta tablica nie może tu przypinać zadań.";
 "nowPanelBoardCardGone" = "Jego karta scalenia nie jest już wyświetlana.";
 "nowPanelBoardDoneCardShown" = "Karta zadania %1$@ jest wyświetlona.";
 "nowPanelBoardDoneContinued" = "Członkowi załogi zadania %1$@ polecono kontynuować.";
 "nowPanelBoardDoneDropped" = "Zadanie %1$@ porzucone. Jego dziennik pozostaje.";
+"nowPanelBoardDoneFastPath" = "%1$@ is on the fast path.";
+"nowPanelBoardDoneLeftFastPath" = "%1$@ left the fast path.";
 "nowPanelBoardDonePinned" = "Zadanie %1$@ jest przypięte na górze listy Zadania.";
 "nowPanelBoardDoneQueued" = "Zadanie %1$@ jest w kolejce. Może uruchomić się od razu.";
 "nowPanelBoardDoneStartedAgain" = "Zadanie %1$@ uruchomiono ponownie jako nowe zadanie.";
@@ -3258,6 +3265,7 @@
 "nowPanelBoardEmptyQueued" = "Nic w kolejce";
 "nowPanelBoardEmptyWaiting" = "Nic na ciebie nie czeka";
 "nowPanelBoardEmptyWorking" = "Nic nie jest w toku";
+"nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "Znajdź na tablicy zadań";
 "nowPanelBoardFindPlaceholder" = "Znajdź zadanie";
 "nowPanelBoardHint" = "Strzałki przesuwają · %1$@ otwiera · %2$@ menu";
@@ -3266,6 +3274,7 @@
 "nowPanelBoardLandedAsks" = "Kafelek trafił na miejsce i pyta raz. „Anuluj” cofa go z powrotem.";
 "nowPanelBoardLaneDropped" = "porzucone · 7 dni";
 "nowPanelBoardLaneEarlier" = "wcześniejsze wyniki";
+"nowPanelBoardLeaveFastPathDetail" = "Puts its priority back · at once";
 "nowPanelBoardMenuContinue" = "Kontynuuj";
 "nowPanelBoardMenuContinueDetail" = "Podejmuje pracę tam, gdzie się zatrzymała";
 "nowPanelBoardMenuDropDetail" = "Pyta raz";
@@ -3385,6 +3394,7 @@
 "panelChangeAutomationPauseAll" = "Zapauzowanie wszystkich automatyzacji";
 "panelChangeAutomationState" = "Zapauzowanie lub wznowienie automatyzacji";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "Rozmiar karty";
 "panelChangeChoiceLeavesAtOnce" = "Move to the next card as soon as you choose";
 "panelChangeCopyStop" = "Zakończenie przechowywania kopii na innym komputerze";
@@ -3408,6 +3418,7 @@
 "panelChangeDeviceRename" = "Zmiana nazwy urządzenia";
 "panelChangeDeviceTryAgain" = "Ponowna próba z komputerem";
 "panelChangeDictation" = "Dyktowanie";
+"panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "Konto pierwszego oficera";
 "panelChangeFirstmateModel" = "Model pierwszego oficera";
 "panelChangeFont" = "Czcionki";
@@ -4859,6 +4870,7 @@
 "refuseARecordingIsRunning" = "Trwa nagrywanie";
 "refuseBrowserTabCannotBeFound" = "Zakładka „Przeglądarka” pokazuje obraz strony, więc nie da się w niej szukać słów";
 "refuseCallsAreNotInThisBuild" = "Ta wersja nie zawiera połączeń głosowych";
+"refuseCardBackIsOff" = "Going back to the last card is off in Settings, Appearance";
 "refuseCardIsComingUp" = "Karta jeszcze się pojawia";
 "refuseCloseTheOpenDialogFirst" = "Najpierw zamknij otwarte okno dialogowe";
 "refuseCommandSearchIsOpen" = "Wyszukiwanie poleceń jest otwarte";
@@ -4866,6 +4878,7 @@
 "refuseDevicesOn" = "Sekcja „Urządzenia” jest na komputerze %1$@";
 "refuseEachNewCardWasAlreadyShown" = "Każdą nową kartę już pokazano";
 "refuseEveryProjectIsShown" = "Wszystkie projekty są pokazane";
+"refuseFastPathButtonsAreOff" = "Fast path buttons are off in Settings, Appearance";
 "refuseFirstMateCannotControl" = "Ten komputer nie może nim sterować";
 "refuseFirstMateShownNow" = "Jest teraz pokazany";
 "refuseHatsAreHidden" = "Hats are hidden";
@@ -4876,6 +4889,7 @@
 "refuseNoCardIsShown" = "Żadna karta nie jest pokazana";
 "refuseNoCardIsShownOrPutAside" = "Żadna karta nie jest pokazana ani odłożona na bok";
 "refuseNoCardThreadIsReadAboveIts" = "Żaden wątek karty nie jest czytany powyżej najnowszej wiadomości";
+"refuseNoCardToGoBackTo" = "No earlier card to go back to";
 "refuseNoCardsAreOpen" = "Żadna karta nie jest otwarta";
 "refuseNoKeyForCommand" = "Has no key now, so there is nothing to press";
 "refuseNoMessageFieldFocused" = "Needs a message field with the caret in it";
@@ -4906,6 +4920,7 @@
 "refuseShowAStartedTaskThatCanSwitchModel" = "Najpierw pokaż zakładkę „Informacje” uruchomionego zadania, które może zmienić model";
 "refuseShowAStartedTasksRecordFirst" = "Najpierw pokaż dziennik uruchomionego zadania";
 "refuseShowATaggableTasksRecordFirst" = "Najpierw pokaż dziennik zadania, którego projekt ma etykiety";
+"refuseShowAnOpenTasksRecordFirst" = "Show the record of an open or active task first";
 "refuseTabIsOnComputer" = "Zakładka %2$@ jest na komputerze %1$@";
 "refuseThatTabIsAlreadyShown" = "Ta zakładka jest już pokazana";
 "refuseThereIsNoOtherTabToGo" = "Nie ma innej zakładki, do której można przejść";
@@ -5221,6 +5236,8 @@
 "settingsAddRepositoryNew" = "Nowe repozytorium";
 "settingsAddRepositoryNext" = "Repozytorium dodane tutaj dołącza do projektu %2$@, a jego zadania otrzymują prefiks zadań %1$@.";
 "settingsAddRepositoryTitle" = "Dodaj repozytorium";
+"settingsAppearanceCardBack" = "Go back to the last card you used";
+"settingsAppearanceCardBackDescription" = "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.";
 "settingsAppearanceCardFull" = "Pełna";
 "settingsAppearanceCardMaximized" = "Zmaksymalizowana";
 "settingsAppearanceCardSize" = "Domyślny rozmiar karty";
@@ -5247,6 +5264,8 @@
 "settingsAppearanceCrewModelNames" = "Crew model names";
 "settingsAppearanceCrewModelNamesDescription" = "Show model names while crewmates use only one orbit.";
 "settingsAppearanceCrewNotGrouped" = "Animacja załogi bez grupowania";
+"settingsAppearanceFastPathPresses" = "Fast path buttons";
+"settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceHeading" = "Wygląd";
 "settingsAppearanceKeepMaximized" = "Utrzymuj karty zmaksymalizowane";
 "settingsAppearanceKeepMaximizedDescription" = "Po zmaksymalizowaniu karty każda karta pozostaje zmaksymalizowana, dopóki którejś nie przywrócisz.";
@@ -5505,7 +5524,7 @@
 "settingsClaudeTokensCancel" = "Cancel";
 "settingsClaudeTokensClose" = "Close";
 "settingsClaudeTokensCodeLabel" = "Code from the page, if it shows one";
-"settingsClaudeTokensDescription" = "Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac app.";
+"settingsClaudeTokensDescription" = "Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac or Linux app.";
 "settingsClaudeTokensDigest" = "Fingerprint %1$@";
 "settingsClaudeTokensFolder" = "Folder: %1$@";
 "settingsClaudeTokensFolderMissing" = "The folder is not there yet. Adding a token creates it.";
@@ -6605,6 +6624,10 @@
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl lub Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ lub ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ lub ⌃";
+"settingsKeyboardLineEnderWords" = "Line ender words";
+"settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
+"settingsKeyboardLineEnders" = "Line enders";
+"settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
 "settingsKeyboardNoKey" = "Brak skrótu";
 "settingsKeyboardNoMatch" = "Żadne polecenie nie pasuje";
 "settingsKeyboardNotTyping" = "Poza pisaniem";
@@ -7812,6 +7835,28 @@
 "settingsTakeOverSay" = "Ten komputer może uruchamiać twojego pierwszego oficera i przechowuje kopię jego dziennika (%2$@). Może przejąć pracę, gdy komputer %1$@ jest poza zasięgiem.";
 "settingsTakeOverSlept" = "Komputer %1$@ zgłosił, że przechodzi w stan uśpienia, i jest poza zasięgiem.";
 "settingsTakeOverTaking" = "Przejmowanie roli...";
+"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
+"settingsToolActivityOff" = "Off, nothing is kept and the page does not answer.";
+"settingsToolActivityPageConnecting" = "Connecting";
+"settingsToolActivityPageCrew" = "crew";
+"settingsToolActivityPageCut" = "characters not shown";
+"settingsToolActivityPageError" = "error";
+"settingsToolActivityPageFirstMate" = "first mate";
+"settingsToolActivityPageLive" = "Live";
+"settingsToolActivityPageNothing" = "Nothing came back.";
+"settingsToolActivityPageOffline" = "Not reached; trying again";
+"settingsToolActivityPageOk" = "ok";
+"settingsToolActivityPagePictures" = "pictures";
+"settingsToolActivityPagePolling" = "Checking every 2 seconds";
+"settingsToolActivityPageRan" = "Ran";
+"settingsToolActivityPageRecent" = "Recent calls";
+"settingsToolActivityPageReturned" = "Returned";
+"settingsToolActivityPageTitle" = "Tool calls";
+"settingsToolActivityPageWaiting" = "Waiting for the first call. Each Infinitary tool call and command shows here when it ends.";
+"settingsToolActivityPageYou" = "you";
+"settingsToolActivityTitle" = "Tool calls on a display";
+"settingsToolActivityToggle" = "Show tool calls on a display";
+"settingsToolActivityWhere" = "The page is /live on port %1$@ of the first mate's computer.";
 "settingsTwoHomes" = "Inny komputer też twierdzi, że działa na nim twój pierwszy oficer, po własnym przejęciu pracy.";
 "settingsTwoHomesNamed" = "Komputer %1$@ też twierdzi, że działa na nim twój pierwszy oficer, po własnym przejęciu pracy.";
 "settingsTwoHomesStay" = "Ten komputer pozostaje przy komputerze %1$@. Zostaw jeden z nich w sekcji Ustawienia → Urządzenia na dowolnym z tych komputerów; drugi przestanie wtedy uruchamiać twojego pierwszego oficera i będzie przechowywać kopię.";
@@ -8560,6 +8605,8 @@
 "taskBrowserStoppedTaskClosed" = "zatrzymana przy zamknięciu zadania";
 "taskChecksRequiredNotReported" = "wymagane, niezgłoszone";
 "taskChecksWaitingForBatch" = "czekają na swój pakiet";
+"taskFastPathOff" = "Leave fast path";
+"taskFastPathOn" = "Fast path";
 "taskFilesListen" = "Posłuchaj";
 "taskFilesNone" = "Żadna karta tego zadania nie zawiera jeszcze pliku, obrazu, nagrania ani klipu dźwiękowego.";
 "taskFilesOpenPicture" = "Otwórz obraz: %1$@";
@@ -8978,6 +9025,7 @@
 "viewHomeUpdateTryAgain" = "Spróbuj ponownie";
 "viewHomeUpdateWaitingFor" = "Waiting for %1$@ to finish what is running.";
 "viewLineControlOff" = "nie można nim sterować stąd";
+"viewLineEndersUpdateThere" = "Update Infinitary on %1$@ to read and change its line enders from here.";
 "viewModelCheckUpdateThere" = "Zaktualizuj Infinitary na komputerze %1$@, zanim sprawdzisz tutaj, czy są nowe modele.";
 "viewOwnListOutOfReach" = "Komputer %1$@ jest poza zasięgiem. Spróbuj ponownie, gdy wróci.";
 "viewOwnUpdatePastHome" = "Ten komputer podąża za komputerem pierwszego oficera, na którym działa wersja %1$@. Najpierw zaktualizuj tamten komputer.";

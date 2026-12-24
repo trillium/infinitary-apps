@@ -102,6 +102,24 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(on.lines).toEqual(["choices move to the next card at once"]);
   });
 
+  // The captain's "card back" ask behind the fork's rule that a feature asked for ships behind a
+  // setting on by default: the first mate reads and turns the switch for going back to a card.
+  it("reads going back to the last card used on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "card-back",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("card-back", { on: false });
+    expect(await appearance()).toEqual({ ...was, cardBack: false });
+    expect(off.lines).toEqual(["going back to the last card used off"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("card-back", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["going back to the last card used on"]);
+  });
+
   // The captain's SCR-1799 ask behind the fork's rule that a feature asked for ships behind a
   // setting on by default: the first mate reads and turns the switch for the app finishing what
   // a crewmate declared.
@@ -158,6 +176,24 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(on.lines).toEqual(["sending opens the conversation"]);
   });
 
+  // FORK-1265 (fast-path-press): the first mate reads the Fast path presses on and turns them
+  // off and on as their Settings switch does.
+  it("reads the Fast path presses on, and turns them off and on as their Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "fast-path-presses",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("fast-path-presses", { on: false });
+    expect(await appearance()).toEqual({ ...was, fastPathPresses: false });
+    expect(off.lines).toEqual(["the Fast path presses hidden"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("fast-path-presses", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["the Fast path presses drawn"]);
+  });
+
   // FORK-910, the captain's "a line height toggle inside Infinitary to make it so that the hats
   // sit outside of the text", reached by typed words: the first mate reads it on in a fresh home
   // and turns it off and on as its Settings switch does.
@@ -193,5 +229,25 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     const on = await asked("cursorless-card-cursor", { on: true });
     expect(await appearance()).toEqual(was);
     expect(on.lines).toEqual(["Cursorless uses the card cursor on"]);
+  });
+
+  // The captain's line enders ask: the words that auto submit are a setting, on by default
+  // with their own words, which the first mate reads and changes as Settings, Keyboard does.
+  it("reads line enders on with the captain's words, and turns them off and on as its Settings row does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
+        (each: { action: string }) => each.action === "line-enders",
+      ).current;
+    const words = ["bravely", "beverly", "gravely", "briefly", "lap"];
+    expect(await line()).toEqual({ enabled: true, words });
+    const off = await asked("line-enders", { enabled: false });
+    expect(await line()).toEqual({ enabled: false, words });
+    expect(off.lines).toEqual(["line enders off"]);
+    const on = await asked("line-enders", { enabled: true });
+    expect(await core.dispatch("inf:settings:line-enders:get", [])).toEqual({
+      enabled: true,
+      words,
+    });
+    expect(on.lines).toEqual(["line enders on"]);
   });
 });

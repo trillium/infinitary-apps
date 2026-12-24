@@ -102,9 +102,8 @@ function oneRowWidth(group: HTMLElement): number {
  * more rows instead; every other group keeps one row, whose labels wrap
  * only at spaces.
  *
- * It reads each group as one row with every button shrunk to its share and
- * no break allowed inside a word: a button whose word is wider than its box
- * overflows it. The reading is the same whichever way the group is drawn,
+ * It reads each group as one row with every button shrunk to its share
+ * (`breaksAWord`). The reading is the same whichever way the group is drawn,
  * so the footer never flips back and forth.
  */
 export function useWholeWordGroups(card: RefObject<HTMLElement | null>, enabled: boolean) {
@@ -132,29 +131,55 @@ export function useWholeWordGroups(card: RefObject<HTMLElement | null>, enabled:
   return wrapping;
 }
 
-/** Whether a group's buttons, on one row and shrunk to fit, hold a word wider than their own box. */
+/**
+ * In CSS px: less than the least step layout places a box on, 1/64 of a
+ * screen pixel (0.005 on a 3x screen), so a word one step short of room
+ * counts, and more than the noise in a box's reading.
+ */
+const LAYOUT_ROUNDING = 0.001;
+
+/**
+ * Whether a group's buttons, on one row and shrunk to fit, hold a word with
+ * no room between their own paddings. A button's `scrollWidth` cannot say
+ * so: a word spills into the padding, where its key stands, before it
+ * overflows the button (FORK-1520). So each button's shrunk width is
+ * compared with its min-content width, the least that keeps its longest
+ * word whole.
+ *
+ * The pending word every button holds, unseen until its press, is left out
+ * of that width: it is longer than a short label such as Not now, and would
+ * take a card off its one row where every label fits. Pressed, it may run on
+ * into the padding (`Button`), so it counts only once it overflows the
+ * button itself. It is there in both states, so a press moves no button.
+ */
 function breaksAWord(group: HTMLElement): boolean {
-  const buttons = [...group.querySelectorAll<HTMLElement>("button")];
-  const pairs = [
-    ...group.querySelectorAll<HTMLElement>("[data-card-footer-pair], [data-card-footer-end]"),
-  ];
-  const kept = buttons.map((b) => [b.style.flexShrink, b.style.overflowWrap] as const);
-  const { flexWrap } = group.style;
-  const shown = pairs.map((p) => p.style.display);
+  const all = (selector: string) => [...group.querySelectorAll<HTMLElement>(selector)];
+  const buttons = all("button");
+  const pairs = all("[data-card-footer-pair], [data-card-footer-end]");
+  const pendingWords = all("[data-button-pending]");
+  const read = [group, ...pairs, ...buttons, ...pendingWords];
+  const kept = read.map((element) => element.style.cssText);
+  const widths = () => buttons.map((button) => button.getBoundingClientRect().width);
+
   group.style.flexWrap = "nowrap";
   for (const pair of pairs) pair.style.display = "contents";
-  for (const b of buttons) {
-    b.style.flexShrink = "1";
-    b.style.overflowWrap = "normal";
+  for (const { style } of buttons) {
+    style.flexShrink = "1";
+    style.overflowWrap = "normal";
   }
-  const breaks = buttons.some((b) => b.scrollWidth > b.clientWidth + 0.5);
-  group.style.flexWrap = flexWrap;
-  pairs.forEach((pair, i) => {
-    pair.style.display = shown[i] ?? "";
+  const overflows = buttons.some((button) => button.scrollWidth > button.clientWidth + 0.5);
+  const shrunk = widths();
+
+  for (const { style } of pendingWords) style.overflowWrap = "anywhere";
+  for (const { style } of buttons) {
+    style.width = "min-content";
+    style.maxWidth = "none";
+    style.flexShrink = "0";
+  }
+  const needed = widths();
+
+  read.forEach((element, i) => {
+    element.style.cssText = kept[i] ?? "";
   });
-  buttons.forEach((b, i) => {
-    b.style.flexShrink = kept[i]?.[0] ?? "";
-    b.style.overflowWrap = kept[i]?.[1] ?? "";
-  });
-  return breaks;
+  return overflows || needed.some((width, i) => width > (shrunk[i] ?? 0) + LAYOUT_ROUNDING);
 }

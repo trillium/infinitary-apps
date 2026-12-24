@@ -101,6 +101,13 @@ Both operations carry stable operation identities and clear the shell cap and sh
 A timeout is an unknown outcome, not evidence that the host did nothing.
 Windows starts no supervisor and sends no receipt; the line takes a run's launch from its own process table there instead ("On Windows").
 
+## The captain's fast path
+
+A task at priority 0 (Urgent) starts its waiting runs before any other waiting run, in the home's line and, through the home's order, in each work computer's line.
+The captain's Fast path press writes that priority (`docs/task-graph.md`, "The captain's fast path"), and Leave fast path puts back the one it had.
+The fast path never stops or pauses a running run, and never skips the room or memory-pressure checks below: a fast-path run still waits for room and for pressure to ease.
+While a fast-path run waits for room, normal runs stop passing it once its passing window ends.
+
 ## Capacity and pressure
 
 Admission consumes the existing completed resource sample, not another CPU sampling loop.

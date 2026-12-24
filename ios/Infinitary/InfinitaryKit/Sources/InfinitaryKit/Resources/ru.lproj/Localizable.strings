@@ -1334,6 +1334,8 @@
 "commandCallToggleWords" = "голос, говорить, телефон, разговор, положить трубку";
 "commandCancel" = "Отменить";
 "commandCancelWords" = "escape, esc, закрыть, назад";
+"commandCardsBack" = "Go back to the last card you used";
+"commandCardsBackWords" = "back, previous, last, history, return, undo";
 "commandCardsChoice1" = "Нажать рекомендуемый вариант";
 "commandCardsChoice1Words" = "карточка, кнопка, по умолчанию, первый";
 "commandCardsChoice2" = "Нажать второй вариант";
@@ -1570,6 +1572,8 @@
 "commandTaskCloseDoneWords" = "готово, завершить, завершена, выполнена, закрыть, журнал, задача";
 "commandTaskEditTags" = "Изменить метки задачи";
 "commandTaskEditTagsWords" = "метки, метка, ярлык, ярлыки, категория, вид, журнал, задача";
+"commandTaskFastPath" = "Fast path or leave fast path for the task";
+"commandTaskFastPathWords" = "fast path, urgent, priority, first, queue, line, heavy run, task";
 "commandTaskMoveComputer" = "Перенести задачу на другой компьютер";
 "commandTaskMoveComputerWords" = "компьютер, mac, машина, перенести, устройство, журнал";
 "commandTaskSwitchModel" = "Сменить модель задачи";
@@ -3232,12 +3236,15 @@
 "nowPanelBoardAskStartAgain" = "Запустить задачу %1$@ снова? Её член экипажа продолжит в том же разговоре и будет расходовать лимит вашего тарифа.";
 "nowPanelBoardBroughtCard" = "Карточка слияния выведена вперёд. Слить можно только кнопкой на самой карточке.";
 "nowPanelBoardCancel" = "Отменить";
+"nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
 "nowPanelBoardCannotMove" = "Эта доска не может перемещать сюда задачи.";
 "nowPanelBoardCannotPin" = "Эта доска не может закреплять здесь задачи.";
 "nowPanelBoardCardGone" = "Её карточки слияния больше нет.";
 "nowPanelBoardDoneCardShown" = "Карточка задачи %1$@ показана.";
 "nowPanelBoardDoneContinued" = "Члену экипажа задачи %1$@ сказали продолжать.";
 "nowPanelBoardDoneDropped" = "Задача %1$@ снята. Её журнал сохранён.";
+"nowPanelBoardDoneFastPath" = "%1$@ is on the fast path.";
+"nowPanelBoardDoneLeftFastPath" = "%1$@ left the fast path.";
 "nowPanelBoardDonePinned" = "Задача %1$@ закреплена вверху списка задач.";
 "nowPanelBoardDoneQueued" = "Задача %1$@ в очереди. Она может начаться сразу.";
 "nowPanelBoardDoneStartedAgain" = "Задача %1$@ снова запущена как новая задача.";
@@ -3258,6 +3265,7 @@
 "nowPanelBoardEmptyQueued" = "В очереди пусто";
 "nowPanelBoardEmptyWaiting" = "Вас ничего не ждёт";
 "nowPanelBoardEmptyWorking" = "В работе пусто";
+"nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "Поиск по доске задач";
 "nowPanelBoardFindPlaceholder" = "Найти задачу";
 "nowPanelBoardHint" = "Стрелки — перемещение · %1$@ — открыть · %2$@ — меню";
@@ -3266,6 +3274,7 @@
 "nowPanelBoardLandedAsks" = "Плитка опущена и спросит один раз. «Отменить» вернёт её.";
 "nowPanelBoardLaneDropped" = "снято · 7 д";
 "nowPanelBoardLaneEarlier" = "более ранние совпадения";
+"nowPanelBoardLeaveFastPathDetail" = "Puts its priority back · at once";
 "nowPanelBoardMenuContinue" = "Продолжить";
 "nowPanelBoardMenuContinueDetail" = "Продолжает работу с места остановки";
 "nowPanelBoardMenuDropDetail" = "Спросит один раз";
@@ -3385,6 +3394,7 @@
 "panelChangeAutomationPauseAll" = "Поставить на паузу все автоматизации";
 "panelChangeAutomationState" = "Поставить на паузу или возобновить автоматизацию";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "Размер карточек";
 "panelChangeChoiceLeavesAtOnce" = "Сразу переходить к следующей карточке после выбора";
 "panelChangeCopyStop" = "Перестать хранить копию на другом компьютере";
@@ -3408,6 +3418,7 @@
 "panelChangeDeviceRename" = "Переименовать устройство";
 "panelChangeDeviceTryAgain" = "Повторить попытку для компьютера";
 "panelChangeDictation" = "Диктовка";
+"panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "Аккаунт старпома";
 "panelChangeFirstmateModel" = "Модель старпома";
 "panelChangeFont" = "Шрифты";
@@ -4859,6 +4870,7 @@
 "refuseARecordingIsRunning" = "Идёт запись";
 "refuseBrowserTabCannotBeFound" = "На вкладке «Браузер» показано изображение страницы, поэтому текст в ней не найти";
 "refuseCallsAreNotInThisBuild" = "Звонков нет в этой сборке";
+"refuseCardBackIsOff" = "Going back to the last card is off in Settings, Appearance";
 "refuseCardIsComingUp" = "Карточка ещё появляется";
 "refuseCloseTheOpenDialogFirst" = "Сначала закройте открытое диалоговое окно";
 "refuseCommandSearchIsOpen" = "Открыт поиск команд";
@@ -4866,6 +4878,7 @@
 "refuseDevicesOn" = "Раздел «Устройства» доступен только там: %1$@";
 "refuseEachNewCardWasAlreadyShown" = "Все новые карточки уже показаны";
 "refuseEveryProjectIsShown" = "Показаны все проекты";
+"refuseFastPathButtonsAreOff" = "Fast path buttons are off in Settings, Appearance";
 "refuseFirstMateCannotControl" = "Этот компьютер не может им управлять";
 "refuseFirstMateShownNow" = "Он показан сейчас";
 "refuseHatsAreHidden" = "Шляпы скрыты";
@@ -4876,6 +4889,7 @@
 "refuseNoCardIsShown" = "Ни одна карточка не показана";
 "refuseNoCardIsShownOrPutAside" = "Нет показанных или убранных в сторону карточек";
 "refuseNoCardThreadIsReadAboveIts" = "Ни одна переписка карточки не прокручена выше последнего сообщения";
+"refuseNoCardToGoBackTo" = "No earlier card to go back to";
 "refuseNoCardsAreOpen" = "Открытых карточек нет";
 "refuseNoKeyForCommand" = "Сейчас у него нет клавиши, нажимать нечего";
 "refuseNoMessageFieldFocused" = "Нужно поле сообщения с курсором";
@@ -4906,6 +4920,7 @@
 "refuseShowAStartedTaskThatCanSwitchModel" = "Сначала покажите сведения запущенной задачи, которая может сменить модель";
 "refuseShowAStartedTasksRecordFirst" = "Сначала покажите журнал запущенной задачи";
 "refuseShowATaggableTasksRecordFirst" = "Сначала покажите журнал задачи, в проекте которой есть метки";
+"refuseShowAnOpenTasksRecordFirst" = "Show the record of an open or active task first";
 "refuseTabIsOnComputer" = "Раздел «%2$@» есть только на компьютере %1$@";
 "refuseThatTabIsAlreadyShown" = "Эта вкладка уже показана";
 "refuseThereIsNoOtherTabToGo" = "Нет другой вкладки для перехода";
@@ -5221,6 +5236,8 @@
 "settingsAddRepositoryNew" = "Новый репозиторий";
 "settingsAddRepositoryNext" = "Репозиторий, добавленный здесь, войдёт в проект %2$@, а его задачи получат префикс %1$@.";
 "settingsAddRepositoryTitle" = "Добавить репозиторий";
+"settingsAppearanceCardBack" = "Go back to the last card you used";
+"settingsAppearanceCardBackDescription" = "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.";
 "settingsAppearanceCardFull" = "Полный";
 "settingsAppearanceCardMaximized" = "Развёрнутый";
 "settingsAppearanceCardSize" = "Размер карточек по умолчанию";
@@ -5247,6 +5264,8 @@
 "settingsAppearanceCrewModelNames" = "Названия моделей экипажа";
 "settingsAppearanceCrewModelNamesDescription" = "Показывать названия моделей, пока члены экипажа занимают только одну орбиту.";
 "settingsAppearanceCrewNotGrouped" = "Анимация экипажа без групп";
+"settingsAppearanceFastPathPresses" = "Fast path buttons";
+"settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceHeading" = "Оформление";
 "settingsAppearanceKeepMaximized" = "Оставлять карточки развёрнутыми";
 "settingsAppearanceKeepMaximizedDescription" = "Если развернуть карточку, все карточки остаются развёрнутыми, пока вы не вернёте одной из них прежний размер.";
@@ -5505,7 +5524,7 @@
 "settingsClaudeTokensCancel" = "Отменить";
 "settingsClaudeTokensClose" = "Закрыть";
 "settingsClaudeTokensCodeLabel" = "Код со страницы, если она его показывает";
-"settingsClaudeTokensDescription" = "Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно. Аккаунтам из файлов токенов нужно приложение для Mac.";
+"settingsClaudeTokensDescription" = "Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно. Аккаунтам из файлов токенов нужно приложение для Mac или Linux.";
 "settingsClaudeTokensDigest" = "Отпечаток %1$@";
 "settingsClaudeTokensFolder" = "Папка: %1$@";
 "settingsClaudeTokensFolderMissing" = "Папки ещё нет. Она появится, когда вы добавите токен.";
@@ -6605,6 +6624,10 @@
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl или Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ или ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ или ⌃";
+"settingsKeyboardLineEnderWords" = "Line ender words";
+"settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
+"settingsKeyboardLineEnders" = "Line enders";
+"settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
 "settingsKeyboardNoKey" = "Нет клавиши";
 "settingsKeyboardNoMatch" = "Нет подходящих команд";
 "settingsKeyboardNotTyping" = "Не во время набора";
@@ -7812,6 +7835,28 @@
 "settingsTakeOverSay" = "Этот компьютер может запускать вашего старпома и хранит копию его журнала, сделанную %2$@. Он может принять роль, пока компьютер %1$@ вне досягаемости.";
 "settingsTakeOverSlept" = "Компьютер %1$@ сообщил, что уходит в сон, и теперь вне досягаемости.";
 "settingsTakeOverTaking" = "Принятие роли…";
+"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
+"settingsToolActivityOff" = "Off, nothing is kept and the page does not answer.";
+"settingsToolActivityPageConnecting" = "Connecting";
+"settingsToolActivityPageCrew" = "crew";
+"settingsToolActivityPageCut" = "characters not shown";
+"settingsToolActivityPageError" = "error";
+"settingsToolActivityPageFirstMate" = "first mate";
+"settingsToolActivityPageLive" = "Live";
+"settingsToolActivityPageNothing" = "Nothing came back.";
+"settingsToolActivityPageOffline" = "Not reached; trying again";
+"settingsToolActivityPageOk" = "ok";
+"settingsToolActivityPagePictures" = "pictures";
+"settingsToolActivityPagePolling" = "Checking every 2 seconds";
+"settingsToolActivityPageRan" = "Ran";
+"settingsToolActivityPageRecent" = "Recent calls";
+"settingsToolActivityPageReturned" = "Returned";
+"settingsToolActivityPageTitle" = "Tool calls";
+"settingsToolActivityPageWaiting" = "Waiting for the first call. Each Infinitary tool call and command shows here when it ends.";
+"settingsToolActivityPageYou" = "you";
+"settingsToolActivityTitle" = "Tool calls on a display";
+"settingsToolActivityToggle" = "Show tool calls on a display";
+"settingsToolActivityWhere" = "The page is /live on port %1$@ of the first mate's computer.";
 "settingsTwoHomes" = "Другой компьютер тоже сообщает, что запускает вашего старпома: он сам принял роль.";
 "settingsTwoHomesNamed" = "Компьютер %1$@ тоже сообщает, что запускает вашего старпома: он сам принял роль.";
 "settingsTwoHomesStay" = "Этот компьютер остаётся с компьютером %1$@. Выберите, какой из двух оставить, в разделе Настройки → Устройства на любом из них — другой перестанет запускать вашего старпома и сохранит копию.";
@@ -8560,6 +8605,8 @@
 "taskBrowserStoppedTaskClosed" = "остановлен при закрытии задачи";
 "taskChecksRequiredNotReported" = "обязательна, не сообщила";
 "taskChecksWaitingForBatch" = "ждёт своего пакета";
+"taskFastPathOff" = "Leave fast path";
+"taskFastPathOn" = "Fast path";
 "taskFilesListen" = "Слушать";
 "taskFilesNone" = "Ни в одной карточке этой задачи пока нет файла, изображения, записи или звукового фрагмента.";
 "taskFilesOpenPicture" = "Открыть изображение: %1$@";
@@ -8978,6 +9025,7 @@
 "viewHomeUpdateTryAgain" = "Попробовать снова";
 "viewHomeUpdateWaitingFor" = "Ожидание, пока завершится текущая работа: %1$@.";
 "viewLineControlOff" = "отсюда управлять нельзя";
+"viewLineEndersUpdateThere" = "Update Infinitary on %1$@ to read and change its line enders from here.";
 "viewModelCheckUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы проверять новые модели отсюда.";
 "viewOwnListOutOfReach" = "Компьютер %1$@ вне досягаемости. Попробуйте снова, когда он вернётся.";
 "viewOwnUpdatePastHome" = "Этот компьютер следует за компьютером старпома, на котором работает версия %1$@. Сначала обновите тот компьютер.";

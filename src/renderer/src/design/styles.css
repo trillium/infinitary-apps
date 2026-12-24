@@ -713,3 +713,12 @@ html[data-panel-dragging] iframe {
     display: none;
   }
 }
+
+/* A message box about to send on a line ender (docs/composer.md, "Line enders"): a tint over
+   whatever the box stands on, and nothing that moves. !important, since a box sets its own
+   `background` inline, which would drop the image. */
+[data-voice-input-shell]:has([data-line-ender]),
+.inf-reply-pill:has([data-line-ender]),
+.fm-crew-compose:has([data-line-ender]) {
+  background-image: linear-gradient(var(--accent-dim), var(--accent-dim)) !important;
+}

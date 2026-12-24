@@ -1334,6 +1334,8 @@
 "commandCallToggleWords" = "語音, 說話, 電話, 講話, 掛斷";
 "commandCancel" = "取消";
 "commandCancelWords" = "跳出, 關閉, 返回";
+"commandCardsBack" = "Go back to the last card you used";
+"commandCardsBackWords" = "back, previous, last, history, return, undo";
 "commandCardsChoice1" = "按下建議的選項";
 "commandCardsChoice1Words" = "卡片, 按鈕, 預設, 第一個";
 "commandCardsChoice2" = "按下第二個選項";
@@ -1570,6 +1572,8 @@
 "commandTaskCloseDoneWords" = "完成, 結束, 已完成, 做完, 關閉, 紀錄, 任務";
 "commandTaskEditTags" = "編輯任務的標籤";
 "commandTaskEditTagsWords" = "標籤, 標記, 分類, 類別, 紀錄, 任務";
+"commandTaskFastPath" = "Fast path or leave fast path for the task";
+"commandTaskFastPathWords" = "fast path, urgent, priority, first, queue, line, heavy run, task";
 "commandTaskMoveComputer" = "把任務移到另一台電腦";
 "commandTaskMoveComputerWords" = "電腦, 機器, 移動, 裝置, 紀錄";
 "commandTaskSwitchModel" = "切換任務的模型";
@@ -3232,12 +3236,15 @@
 "nowPanelBoardAskStartAgain" = "再次開始 %1$@ 嗎？船員會在同一段對話中繼續，並使用你的方案額度。";
 "nowPanelBoardBroughtCard" = "已把它的合併卡片帶到前面。只有卡片自己的按鈕能合併。";
 "nowPanelBoardCancel" = "取消";
+"nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
 "nowPanelBoardCannotMove" = "這個看板無法把任務移到這裡。";
 "nowPanelBoardCannotPin" = "這個看板無法在這裡釘選任務。";
 "nowPanelBoardCardGone" = "它的合併卡片已不再顯示。";
 "nowPanelBoardDoneCardShown" = "已顯示 %1$@ 的卡片。";
 "nowPanelBoardDoneContinued" = "已告訴 %1$@ 的船員繼續。";
 "nowPanelBoardDoneDropped" = "%1$@ 已放棄。它的紀錄會保留。";
+"nowPanelBoardDoneFastPath" = "%1$@ is on the fast path.";
+"nowPanelBoardDoneLeftFastPath" = "%1$@ left the fast path.";
 "nowPanelBoardDonePinned" = "%1$@ 已釘選在任務頂端。";
 "nowPanelBoardDoneQueued" = "%1$@ 已排入佇列。它可能會立即開始。";
 "nowPanelBoardDoneStartedAgain" = "%1$@ 已作為新任務重新開始。";
@@ -3258,6 +3265,7 @@
 "nowPanelBoardEmptyQueued" = "沒有排入佇列的任務";
 "nowPanelBoardEmptyWaiting" = "沒有等你處理的事";
 "nowPanelBoardEmptyWorking" = "沒有進行中的任務";
+"nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "在任務看板中搜尋";
 "nowPanelBoardFindPlaceholder" = "搜尋任務";
 "nowPanelBoardHint" = "方向鍵移動 · %1$@ 開啟 · %2$@ 選單";
@@ -3266,6 +3274,7 @@
 "nowPanelBoardLandedAsks" = "任務已放下，會詢問一次。取消會把它放回原處。";
 "nowPanelBoardLaneDropped" = "已放棄 · 7 天";
 "nowPanelBoardLaneEarlier" = "較早的相符項目";
+"nowPanelBoardLeaveFastPathDetail" = "Puts its priority back · at once";
 "nowPanelBoardMenuContinue" = "繼續";
 "nowPanelBoardMenuContinueDetail" = "從停下的地方接著工作";
 "nowPanelBoardMenuDropDetail" = "詢問一次";
@@ -3385,6 +3394,7 @@
 "panelChangeAutomationPauseAll" = "暫停所有自動化";
 "panelChangeAutomationState" = "暫停或恢復自動化";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "卡片大小";
 "panelChangeChoiceLeavesAtOnce" = "選擇後立即前往下一張卡片";
 "panelChangeCopyStop" = "停止在另一台電腦上保留副本";
@@ -3408,6 +3418,7 @@
 "panelChangeDeviceRename" = "重新命名裝置";
 "panelChangeDeviceTryAgain" = "重試電腦";
 "panelChangeDictation" = "聽寫";
+"panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "大副的帳號";
 "panelChangeFirstmateModel" = "大副的模型";
 "panelChangeFont" = "字體";
@@ -4859,6 +4870,7 @@
 "refuseARecordingIsRunning" = "正在錄音";
 "refuseBrowserTabCannotBeFound" = "瀏覽器分頁顯示的是網頁的圖片，因此無法尋找其中的文字";
 "refuseCallsAreNotInThisBuild" = "這個版本沒有通話功能";
+"refuseCardBackIsOff" = "Going back to the last card is off in Settings, Appearance";
 "refuseCardIsComingUp" = "卡片正在顯示";
 "refuseCloseTheOpenDialogFirst" = "請先關閉開啟中的對話框";
 "refuseCommandSearchIsOpen" = "指令搜尋已開啟";
@@ -4866,6 +4878,7 @@
 "refuseDevicesOn" = "裝置在 %1$@ 上";
 "refuseEachNewCardWasAlreadyShown" = "每張新卡片都已顯示過";
 "refuseEveryProjectIsShown" = "所有專案都已顯示";
+"refuseFastPathButtonsAreOff" = "Fast path buttons are off in Settings, Appearance";
 "refuseFirstMateCannotControl" = "這台電腦無法控制它";
 "refuseFirstMateShownNow" = "已在顯示";
 "refuseHatsAreHidden" = "帽子已隱藏";
@@ -4876,6 +4889,7 @@
 "refuseNoCardIsShown" = "目前沒有顯示卡片";
 "refuseNoCardIsShownOrPutAside" = "目前沒有顯示或放到一旁的卡片";
 "refuseNoCardThreadIsReadAboveIts" = "沒有卡片討論串停在最新訊息之前";
+"refuseNoCardToGoBackTo" = "No earlier card to go back to";
 "refuseNoCardsAreOpen" = "沒有開啟的卡片";
 "refuseNoKeyForCommand" = "現在沒有按鍵，所以無從按下";
 "refuseNoMessageFieldFocused" = "需要游標所在的訊息輸入框";
@@ -4906,6 +4920,7 @@
 "refuseShowAStartedTaskThatCanSwitchModel" = "請先顯示一項已開始且可以切換模型的任務資訊";
 "refuseShowAStartedTasksRecordFirst" = "請先顯示一項已開始任務的紀錄";
 "refuseShowATaggableTasksRecordFirst" = "請先顯示一項所在專案有標籤的任務的紀錄";
+"refuseShowAnOpenTasksRecordFirst" = "Show the record of an open or active task first";
 "refuseTabIsOnComputer" = "%2$@ 在 %1$@ 上";
 "refuseThatTabIsAlreadyShown" = "那個分頁已經顯示";
 "refuseThereIsNoOtherTabToGo" = "沒有其他分頁可以前往";
@@ -5221,6 +5236,8 @@
 "settingsAddRepositoryNew" = "新增存放庫";
 "settingsAddRepositoryNext" = "在這裡加入的存放庫會成為 %2$@ 的一部分，它的任務使用任務編號前綴 %1$@。";
 "settingsAddRepositoryTitle" = "加入存放庫";
+"settingsAppearanceCardBack" = "Go back to the last card you used";
+"settingsAppearanceCardBackDescription" = "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.";
 "settingsAppearanceCardFull" = "全寬";
 "settingsAppearanceCardMaximized" = "最大化";
 "settingsAppearanceCardSize" = "預設卡片大小";
@@ -5247,6 +5264,8 @@
 "settingsAppearanceCrewModelNames" = "船員模型名稱";
 "settingsAppearanceCrewModelNamesDescription" = "船員只使用一個軌道時，顯示模型名稱。";
 "settingsAppearanceCrewNotGrouped" = "船員動畫未分組";
+"settingsAppearanceFastPathPresses" = "Fast path buttons";
+"settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceHeading" = "外觀";
 "settingsAppearanceKeepMaximized" = "讓卡片保持最大化";
 "settingsAppearanceKeepMaximizedDescription" = "最大化一張卡片後，所有卡片都會保持最大化，直到你還原其中一張。";
@@ -5505,7 +5524,7 @@
 "settingsClaudeTokensCancel" = "取消";
 "settingsClaudeTokensClose" = "關閉";
 "settingsClaudeTokensCodeLabel" = "頁面顯示的代碼（如果有）";
-"settingsClaudeTokensDescription" = "此資料夾中的每個檔案都是各自的 Claude 帳號，優先於瀏覽器登入。帳號上的「優先用於船員工作」決定船員先用哪一個。無需匯入。權杖檔案帳號需要 Mac 應用程式。";
+"settingsClaudeTokensDescription" = "此資料夾中的每個檔案都是各自的 Claude 帳號，優先於瀏覽器登入。帳號上的「優先用於船員工作」決定船員先用哪一個。無需匯入。權杖檔案帳號需要 Mac 或 Linux 應用程式。";
 "settingsClaudeTokensDigest" = "指紋 %1$@";
 "settingsClaudeTokensFolder" = "資料夾：%1$@";
 "settingsClaudeTokensFolderMissing" = "資料夾尚未存在。新增權杖時會建立它。";
@@ -6605,6 +6624,10 @@
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl 或 Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘、⌃ 或 ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ 或 ⌃";
+"settingsKeyboardLineEnderWords" = "Line ender words";
+"settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
+"settingsKeyboardLineEnders" = "Line enders";
+"settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
 "settingsKeyboardNoKey" = "沒有按鍵";
 "settingsKeyboardNoMatch" = "沒有符合的指令";
 "settingsKeyboardNotTyping" = "沒在打字時";
@@ -7812,6 +7835,28 @@
 "settingsTakeOverSay" = "這台電腦可以執行你的大副，並保留著大副紀錄的副本，時間為 %2$@。%1$@ 連絡不上時，它可以接手。";
 "settingsTakeOverSlept" = "%1$@ 說它要進入睡眠，現在連絡不上。";
 "settingsTakeOverTaking" = "正在接手...";
+"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
+"settingsToolActivityOff" = "Off, nothing is kept and the page does not answer.";
+"settingsToolActivityPageConnecting" = "Connecting";
+"settingsToolActivityPageCrew" = "crew";
+"settingsToolActivityPageCut" = "characters not shown";
+"settingsToolActivityPageError" = "error";
+"settingsToolActivityPageFirstMate" = "first mate";
+"settingsToolActivityPageLive" = "Live";
+"settingsToolActivityPageNothing" = "Nothing came back.";
+"settingsToolActivityPageOffline" = "Not reached; trying again";
+"settingsToolActivityPageOk" = "ok";
+"settingsToolActivityPagePictures" = "pictures";
+"settingsToolActivityPagePolling" = "Checking every 2 seconds";
+"settingsToolActivityPageRan" = "Ran";
+"settingsToolActivityPageRecent" = "Recent calls";
+"settingsToolActivityPageReturned" = "Returned";
+"settingsToolActivityPageTitle" = "Tool calls";
+"settingsToolActivityPageWaiting" = "Waiting for the first call. Each Infinitary tool call and command shows here when it ends.";
+"settingsToolActivityPageYou" = "you";
+"settingsToolActivityTitle" = "Tool calls on a display";
+"settingsToolActivityToggle" = "Show tool calls on a display";
+"settingsToolActivityWhere" = "The page is /live on port %1$@ of the first mate's computer.";
 "settingsTwoHomes" = "另一台電腦在自己接手後，也說它在執行你的大副。";
 "settingsTwoHomesNamed" = "%1$@ 在自己接手後，也說它在執行你的大副。";
 "settingsTwoHomesStay" = "這台電腦繼續跟隨 %1$@。請在任一台的 設定 → 裝置 中保留一個；另一個隨後會停止執行你的大副並保留一份副本。";
@@ -8560,6 +8605,8 @@
 "taskBrowserStoppedTaskClosed" = "任務關閉時已停止";
 "taskChecksRequiredNotReported" = "必要，未回報";
 "taskChecksWaitingForBatch" = "等待批次";
+"taskFastPathOff" = "Leave fast path";
+"taskFastPathOn" = "Fast path";
 "taskFilesListen" = "收聽";
 "taskFilesNone" = "這個任務的卡片還沒有檔案、圖片、錄影或聲音片段。";
 "taskFilesOpenPicture" = "開啟圖片：%1$@";
@@ -8978,6 +9025,7 @@
 "viewHomeUpdateTryAgain" = "再試一次";
 "viewHomeUpdateWaitingFor" = "正在等待 %1$@ 完成正在執行的內容。";
 "viewLineControlOff" = "無法從這裡控制";
+"viewLineEndersUpdateThere" = "Update Infinitary on %1$@ to read and change its line enders from here.";
 "viewModelCheckUpdateThere" = "請先更新 %1$@ 上的 Infinitary，再在這裡檢查新模型。";
 "viewOwnListOutOfReach" = "%1$@ 連絡不上。恢復連絡後請再試一次。";
 "viewOwnUpdatePastHome" = "這台電腦跟隨大副所在的電腦，那台電腦執行的是 %1$@。請先更新那台電腦。";

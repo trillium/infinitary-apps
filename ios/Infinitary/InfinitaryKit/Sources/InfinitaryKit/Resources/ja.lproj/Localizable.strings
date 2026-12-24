@@ -1334,6 +1334,8 @@
 "commandCallToggleWords" = "音声, 話す, 電話, しゃべる, 切る";
 "commandCancel" = "キャンセル";
 "commandCancelWords" = "エスケープ, 閉じる, 戻る";
+"commandCardsBack" = "Go back to the last card you used";
+"commandCardsBackWords" = "back, previous, last, history, return, undo";
 "commandCardsChoice1" = "推奨の選択肢を押す";
 "commandCardsChoice1Words" = "カード, ボタン, 既定, 最初";
 "commandCardsChoice2" = "2番目の選択肢を押す";
@@ -1570,6 +1572,8 @@
 "commandTaskCloseDoneWords" = "完了, 終了, 済み, 閉じる, 記録, タスク";
 "commandTaskEditTags" = "タスクのタグを編集";
 "commandTaskEditTagsWords" = "タグ, ラベル, 分類, 種類, 記録, タスク";
+"commandTaskFastPath" = "Fast path or leave fast path for the task";
+"commandTaskFastPathWords" = "fast path, urgent, priority, first, queue, line, heavy run, task";
 "commandTaskMoveComputer" = "タスクを別のコンピューターへ移す";
 "commandTaskMoveComputerWords" = "コンピューター, マック, マシン, 移動, デバイス, 記録";
 "commandTaskSwitchModel" = "タスクのモデルを切り替える";
@@ -3232,12 +3236,15 @@
 "nowPanelBoardAskStartAgain" = "%1$@ を再び開始しますか？担当の乗組員が同じ会話で続け、プランの利用枠を消費します。";
 "nowPanelBoardBroughtCard" = "マージカードを前面に表示しました。マージするのはカード自身のボタンだけです。";
 "nowPanelBoardCancel" = "キャンセル";
+"nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
 "nowPanelBoardCannotMove" = "このボードでは、ここにタスクを移動できません。";
 "nowPanelBoardCannotPin" = "このボードでは、ここでタスクを固定できません。";
 "nowPanelBoardCardGone" = "マージカードはもう表示されていません。";
 "nowPanelBoardDoneCardShown" = "%1$@ のカードを表示しました。";
 "nowPanelBoardDoneContinued" = "%1$@ の担当の乗組員に続けるよう伝えました。";
 "nowPanelBoardDoneDropped" = "%1$@ を取りやめました。記録は残ります。";
+"nowPanelBoardDoneFastPath" = "%1$@ is on the fast path.";
+"nowPanelBoardDoneLeftFastPath" = "%1$@ left the fast path.";
 "nowPanelBoardDonePinned" = "%1$@ をタスクの先頭に固定しました。";
 "nowPanelBoardDoneQueued" = "%1$@ を待機中にしました。すぐに開始する場合があります。";
 "nowPanelBoardDoneStartedAgain" = "%1$@ を新しいタスクとして再び開始しました。";
@@ -3258,6 +3265,7 @@
 "nowPanelBoardEmptyQueued" = "待機中のものはありません";
 "nowPanelBoardEmptyWaiting" = "あなたを待っているものはありません";
 "nowPanelBoardEmptyWorking" = "作業中のものはありません";
+"nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "タスクボードで検索";
 "nowPanelBoardFindPlaceholder" = "タスクを検索";
 "nowPanelBoardHint" = "矢印キーで移動 · %1$@ で開く · %2$@ でメニュー";
@@ -3266,6 +3274,7 @@
 "nowPanelBoardLandedAsks" = "タイルをドロップしました。一度だけ確認します。キャンセルすると元に戻ります。";
 "nowPanelBoardLaneDropped" = "取りやめ · 7日";
 "nowPanelBoardLaneEarlier" = "以前の該当タスク";
+"nowPanelBoardLeaveFastPathDetail" = "Puts its priority back · at once";
 "nowPanelBoardMenuContinue" = "続行";
 "nowPanelBoardMenuContinueDetail" = "止まったところから作業を再開";
 "nowPanelBoardMenuDropDetail" = "一度だけ確認";
@@ -3385,6 +3394,7 @@
 "panelChangeAutomationPauseAll" = "すべての自動化を一時停止";
 "panelChangeAutomationState" = "自動化の一時停止と再開";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "カードのサイズ";
 "panelChangeChoiceLeavesAtOnce" = "選んだらすぐ次のカードへ進む";
 "panelChangeCopyStop" = "別のコンピュータでのコピー保持をやめる";
@@ -3408,6 +3418,7 @@
 "panelChangeDeviceRename" = "デバイスの名前を変更";
 "panelChangeDeviceTryAgain" = "コンピュータを再試行";
 "panelChangeDictation" = "音声入力";
+"panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "一等航海士のアカウント";
 "panelChangeFirstmateModel" = "一等航海士のモデル";
 "panelChangeFont" = "フォント";
@@ -4859,6 +4870,7 @@
 "refuseARecordingIsRunning" = "録音中です";
 "refuseBrowserTabCannotBeFound" = "ブラウザタブはページの画像なので、その言葉は検索できません";
 "refuseCallsAreNotInThisBuild" = "このビルドには通話がありません";
+"refuseCardBackIsOff" = "Going back to the last card is off in Settings, Appearance";
 "refuseCardIsComingUp" = "カードはまだ表示中です";
 "refuseCloseTheOpenDialogFirst" = "開いているダイアログを先に閉じてください";
 "refuseCommandSearchIsOpen" = "コマンド検索が開いています";
@@ -4866,6 +4878,7 @@
 "refuseDevicesOn" = "デバイスは %1$@ にあります";
 "refuseEachNewCardWasAlreadyShown" = "新着カードはすべて表示済みです";
 "refuseEveryProjectIsShown" = "すべてのプロジェクトが表示されています";
+"refuseFastPathButtonsAreOff" = "Fast path buttons are off in Settings, Appearance";
 "refuseFirstMateCannotControl" = "このコンピュータからは操作できません";
 "refuseFirstMateShownNow" = "すでに表示中です";
 "refuseHatsAreHidden" = "帽子は非表示です";
@@ -4876,6 +4889,7 @@
 "refuseNoCardIsShown" = "カードが表示されていません";
 "refuseNoCardIsShownOrPutAside" = "表示中のカードも脇に置いたカードもありません";
 "refuseNoCardThreadIsReadAboveIts" = "最新メッセージより上を読んでいるカードのスレッドはありません";
+"refuseNoCardToGoBackTo" = "No earlier card to go back to";
 "refuseNoCardsAreOpen" = "開いているカードはありません";
 "refuseNoKeyForCommand" = "今はキーがないため、押すものがありません";
 "refuseNoMessageFieldFocused" = "カーソルがあるメッセージ欄が必要です";
@@ -4906,6 +4920,7 @@
 "refuseShowAStartedTaskThatCanSwitchModel" = "先に、モデルを切り替えられる開始済みタスクの情報を表示してください";
 "refuseShowAStartedTasksRecordFirst" = "先に開始済みのタスクの記録を表示してください";
 "refuseShowATaggableTasksRecordFirst" = "先にタグのあるプロジェクトのタスクの記録を表示してください";
+"refuseShowAnOpenTasksRecordFirst" = "Show the record of an open or active task first";
 "refuseTabIsOnComputer" = "%2$@ は %1$@ にあります";
 "refuseThatTabIsAlreadyShown" = "そのタブはすでに表示されています";
 "refuseThereIsNoOtherTabToGo" = "移動できる他のタブがありません";
@@ -5221,6 +5236,8 @@
 "settingsAddRepositoryNew" = "新しいリポジトリ";
 "settingsAddRepositoryNext" = "ここで追加したリポジトリは %2$@ に加わり、そのタスクはタスクキー %1$@ を使います。";
 "settingsAddRepositoryTitle" = "リポジトリを追加";
+"settingsAppearanceCardBack" = "Go back to the last card you used";
+"settingsAppearanceCardBackDescription" = "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.";
 "settingsAppearanceCardFull" = "フル";
 "settingsAppearanceCardMaximized" = "最大化";
 "settingsAppearanceCardSize" = "カードの標準サイズ";
@@ -5247,6 +5264,8 @@
 "settingsAppearanceCrewModelNames" = "乗組員のモデル名";
 "settingsAppearanceCrewModelNamesDescription" = "乗組員が1つの軌道だけを使うとき、モデル名を表示します。";
 "settingsAppearanceCrewNotGrouped" = "乗組員のアニメーションをまとめないようにしました";
+"settingsAppearanceFastPathPresses" = "Fast path buttons";
+"settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceHeading" = "外観";
 "settingsAppearanceKeepMaximized" = "カードを最大化したままにする";
 "settingsAppearanceKeepMaximizedDescription" = "カードを最大化すると、どれかを元に戻すまで、すべてのカードが最大化されたままになります。";
@@ -5505,7 +5524,7 @@
 "settingsClaudeTokensCancel" = "キャンセル";
 "settingsClaudeTokensClose" = "閉じる";
 "settingsClaudeTokensCodeLabel" = "ページにコードが表示された場合はそのコード";
-"settingsClaudeTokensDescription" = "このフォルダの各ファイルは、ブラウザーでのサインインより先に、それぞれ独自の Claude アカウントです。アカウントの「乗組員の作業で優先」が、乗組員が最初に使うアカウントを選びます。取り込みは不要です。トークンファイルのアカウントには Mac アプリが必要です。";
+"settingsClaudeTokensDescription" = "このフォルダの各ファイルは、ブラウザーでのサインインより先に、それぞれ独自の Claude アカウントです。アカウントの「乗組員の作業で優先」が、乗組員が最初に使うアカウントを選びます。取り込みは不要です。トークンファイルのアカウントには Mac または Linux アプリが必要です。";
 "settingsClaudeTokensDigest" = "フィンガープリント %1$@";
 "settingsClaudeTokensFolder" = "フォルダ: %1$@";
 "settingsClaudeTokensFolderMissing" = "フォルダがまだありません。トークンを追加すると作成されます。";
@@ -6605,6 +6624,10 @@
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl か Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘、⌃、⌥ のいずれか";
 "settingsKeyboardKeysCommandMac" = "⌘ か ⌃";
+"settingsKeyboardLineEnderWords" = "Line ender words";
+"settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
+"settingsKeyboardLineEnders" = "Line enders";
+"settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
 "settingsKeyboardNoKey" = "キーなし";
 "settingsKeyboardNoMatch" = "一致するコマンドはありません";
 "settingsKeyboardNotTyping" = "入力中以外";
@@ -7812,6 +7835,28 @@
 "settingsTakeOverSay" = "このコンピューターは一等航海士を実行でき、その記録のコピー (%2$@ 時点) を置いています。%1$@ と連絡がつかない間、引き継げます。";
 "settingsTakeOverSlept" = "%1$@ はスリープすると伝えたあと、連絡がつきません。";
 "settingsTakeOverTaking" = "引き継いでいます...";
+"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
+"settingsToolActivityOff" = "Off, nothing is kept and the page does not answer.";
+"settingsToolActivityPageConnecting" = "Connecting";
+"settingsToolActivityPageCrew" = "crew";
+"settingsToolActivityPageCut" = "characters not shown";
+"settingsToolActivityPageError" = "error";
+"settingsToolActivityPageFirstMate" = "first mate";
+"settingsToolActivityPageLive" = "Live";
+"settingsToolActivityPageNothing" = "Nothing came back.";
+"settingsToolActivityPageOffline" = "Not reached; trying again";
+"settingsToolActivityPageOk" = "ok";
+"settingsToolActivityPagePictures" = "pictures";
+"settingsToolActivityPagePolling" = "Checking every 2 seconds";
+"settingsToolActivityPageRan" = "Ran";
+"settingsToolActivityPageRecent" = "Recent calls";
+"settingsToolActivityPageReturned" = "Returned";
+"settingsToolActivityPageTitle" = "Tool calls";
+"settingsToolActivityPageWaiting" = "Waiting for the first call. Each Infinitary tool call and command shows here when it ends.";
+"settingsToolActivityPageYou" = "you";
+"settingsToolActivityTitle" = "Tool calls on a display";
+"settingsToolActivityToggle" = "Show tool calls on a display";
+"settingsToolActivityWhere" = "The page is /live on port %1$@ of the first mate's computer.";
 "settingsTwoHomes" = "別のコンピューターも、自分で引き継いだあと一等航海士を実行していると言っています。";
 "settingsTwoHomesNamed" = "%1$@ も、自分で引き継いだあと一等航海士を実行していると言っています。";
 "settingsTwoHomesStay" = "このコンピューターは %1$@ のままです。どちらかの 設定 → デバイス で一方を残してください。もう一方は一等航海士の実行をやめ、コピーを置きます。";
@@ -8560,6 +8605,8 @@
 "taskBrowserStoppedTaskClosed" = "タスクの終了とともに停止しました";
 "taskChecksRequiredNotReported" = "必須、未報告";
 "taskChecksWaitingForBatch" = "一括プルリクエスト待ち";
+"taskFastPathOff" = "Leave fast path";
+"taskFastPathOn" = "Fast path";
 "taskFilesListen" = "聴く";
 "taskFilesNone" = "このタスクのカードには、まだファイル、画像、録画、サウンドクリップがありません。";
 "taskFilesOpenPicture" = "画像を開く: %1$@";
@@ -8978,6 +9025,7 @@
 "viewHomeUpdateTryAgain" = "もう一度試す";
 "viewHomeUpdateWaitingFor" = "%1$@ が実行中の処理を終えるのを待っています。";
 "viewLineControlOff" = "ここからは操作できません";
+"viewLineEndersUpdateThere" = "Update Infinitary on %1$@ to read and change its line enders from here.";
 "viewModelCheckUpdateThere" = "ここで新しいモデルを確認するには、%1$@ の Infinitary をアップデートしてください。";
 "viewOwnListOutOfReach" = "%1$@ と連絡がつきません。連絡がついたら、もう一度お試しください。";
 "viewOwnUpdatePastHome" = "このコンピューターは一等航海士のコンピューターに追従しており、そちらは %1$@ を実行しています。先にそちらのコンピューターをアップデートしてください。";

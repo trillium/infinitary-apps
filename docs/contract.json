@@ -3439,6 +3439,73 @@
         ]
       }
     },
+    "inf:task:fast-path": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "panel": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              }
+            },
+            "required": [
+              "panel"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 3
+      },
+      "response": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "ok"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "const": false
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ok",
+              "text"
+            ]
+          }
+        ]
+      }
+    },
     "inf:task:tags": {
       "effect": "change",
       "reach": "views",
@@ -123866,6 +123933,9 @@
           "choiceLeavesAtOnce": {
             "type": "boolean"
           },
+          "cardBack": {
+            "type": "boolean"
+          },
           "buildContents": {
             "type": "boolean"
           },
@@ -123879,6 +123949,9 @@
             "type": "boolean"
           },
           "cursorlessCardCursor": {
+            "type": "boolean"
+          },
+          "fastPathPresses": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -136750,6 +136823,9 @@
               "choiceLeavesAtOnce": {
                 "type": "boolean"
               },
+              "cardBack": {
+                "type": "boolean"
+              },
               "buildContents": {
                 "type": "boolean"
               },
@@ -136763,6 +136839,9 @@
                 "type": "boolean"
               },
               "cursorlessCardCursor": {
+                "type": "boolean"
+              },
+              "fastPathPresses": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -138772,6 +138851,9 @@
           "choiceLeavesAtOnce": {
             "type": "boolean"
           },
+          "cardBack": {
+            "type": "boolean"
+          },
           "buildContents": {
             "type": "boolean"
           },
@@ -138785,6 +138867,9 @@
             "type": "boolean"
           },
           "cursorlessCardCursor": {
+            "type": "boolean"
+          },
+          "fastPathPresses": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -141451,6 +141536,9 @@
               "choiceLeavesAtOnce": {
                 "type": "boolean"
               },
+              "cardBack": {
+                "type": "boolean"
+              },
               "buildContents": {
                 "type": "boolean"
               },
@@ -141464,6 +141552,9 @@
                 "type": "boolean"
               },
               "cursorlessCardCursor": {
+                "type": "boolean"
+              },
+              "fastPathPresses": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -145427,6 +145518,85 @@
         },
         "required": [
           "wordSeparators"
+        ]
+      }
+    },
+    "inf:settings:line-enders:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[\\p{L}\\p{M}\\p{N}'’]+$"
+            }
+          }
+        },
+        "required": [
+          "enabled",
+          "words"
+        ]
+      }
+    },
+    "inf:settings:line-enders:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "words": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[\\p{L}\\p{M}\\p{N}'’]+$"
+                }
+              }
+            },
+            "required": [
+              "enabled",
+              "words"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[\\p{L}\\p{M}\\p{N}'’]+$"
+            }
+          }
+        },
+        "required": [
+          "enabled",
+          "words"
         ]
       }
     },
@@ -149920,6 +150090,36 @@
       }
     },
     "inf:settings:words-act:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:tool-activity:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:tool-activity:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -165667,9 +165867,11 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "card-back",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
+                      "fast-path-presses",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -166389,9 +166591,11 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "card-back",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
+                      "fast-path-presses",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -167330,9 +167534,11 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "card-back",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
+                      "fast-path-presses",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -201520,9 +201726,11 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "card-back",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
+                      "fast-path-presses",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -202242,9 +202450,11 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "card-back",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
+                      "fast-path-presses",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -203043,9 +203253,11 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "card-back",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
+                      "fast-path-presses",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -203386,6 +203598,27 @@
         ]
       }
     },
+    "inf:settings:line-enders": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[\\p{L}\\p{M}\\p{N}'’]+$"
+            }
+          }
+        },
+        "required": [
+          "enabled",
+          "words"
+        ]
+      }
+    },
     "inf:settings:cursorless-cheatsheet": {
       "payload": {
         "type": "object",
@@ -203586,6 +203819,9 @@
               "choiceLeavesAtOnce": {
                 "type": "boolean"
               },
+              "cardBack": {
+                "type": "boolean"
+              },
               "buildContents": {
                 "type": "boolean"
               },
@@ -203599,6 +203835,9 @@
                 "type": "boolean"
               },
               "cursorlessCardCursor": {
+                "type": "boolean"
+              },
+              "fastPathPresses": {
                 "type": "boolean"
               },
               "taskKeyNames": {

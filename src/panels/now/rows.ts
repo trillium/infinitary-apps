@@ -344,7 +344,21 @@ export function isCardOnly(task: PanelTaskRow): boolean {
   return !task.key && Boolean(task.minimizedCardId);
 }
 
-/** What a row offers while the pointer or the keyboard rests on it: its Start, and Pin or Unpin. */
+/**
+ * Whether a task is on the captain's fast path (priority 0, Urgent), or null
+ * where it has none to press: closed work, and a card with no task behind it.
+ */
+export function isOnFastPath(task: PanelTaskRow): boolean | null {
+  if (isCardOnly(task) || !task.key) return null;
+  if (task.status !== "open" && task.status !== "active") return null;
+  return task.priority === 0;
+}
+
+/**
+ * What a row offers while the pointer or the keyboard rests on it: its Start, and Pin or Unpin.
+ * A desktop row adds Fast path from `isOnFastPath`; it stays out of this reading, which the phones'
+ * row moves are generated from, so phones get none.
+ */
 export type RowControls = { start: RowStart | null; pin: "pin" | "unpin" | null };
 
 /**

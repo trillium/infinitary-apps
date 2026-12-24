@@ -238,6 +238,8 @@ export const REQUEST_COPY = {
   },
   "inf:settings:hats:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
   "inf:settings:hats:set": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:settings:line-enders:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
+  "inf:settings:line-enders:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:cursorless-cheatsheet:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
   "inf:settings:cursorless-cheatsheet:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:cursorless-engine:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
@@ -262,6 +264,11 @@ export const REQUEST_COPY = {
   "inf:settings:words-act:set": {
     fallback: "Could not save your words setting. Please try again.",
     prefix: "Could not save your words setting: ",
+  },
+  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
+  "inf:settings:tool-activity:set": {
+    fallback: "Could not save the tool calls setting. Please try again.",
+    prefix: "Could not save the tool calls setting: ",
   },
   "inf:settings:notifications:set": {
     fallback: "Could not save notifications. Please try again.",

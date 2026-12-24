@@ -85,7 +85,7 @@ test("a row's pin keeps its task at the top of Tasks by keys and by the pointer,
     await expect(nowRow(page, firstKey)).toBeVisible();
     await expect(list.locator('[data-now-group="pinned"]')).toHaveCount(0);
 
-    await test.step("by keys: → reaches the row's Start, → its pin, Enter pins it", async () => {
+    await test.step("by keys: → reaches the row's Start, → its Fast path, → its pin, Enter pins it", async () => {
       await promptInput(page).click();
       let region = await focusedRegion(page);
       while (region !== "panel:now") region = await regionAfter(app, page, region, "F6");
@@ -97,9 +97,11 @@ test("a row's pin keeps its task at the top of Tasks by keys and by the pointer,
       await page.keyboard.press("ArrowRight");
       await expect(focused('[data-now-start="pn-first"]')).toHaveCount(1);
       await page.keyboard.press("ArrowRight");
+      await expect(focused('[data-now-fast-path="pn-first"]')).toHaveCount(1);
+      await page.keyboard.press("ArrowRight");
       await expect(focused('[data-now-pin="pn-first"]')).toHaveCount(1);
       await page.keyboard.press("ArrowLeft");
-      await expect(focused('[data-now-start="pn-first"]')).toHaveCount(1);
+      await expect(focused('[data-now-fast-path="pn-first"]')).toHaveCount(1);
       await page.keyboard.press("ArrowRight");
       await page.keyboard.press("Enter");
       await expect.poll(() => pinnedAt(page, "pn-first")).not.toBeNull();

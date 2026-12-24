@@ -66,6 +66,7 @@ import { homeNoticeParts } from "../settings/homeUpdateWords";
 import { checkModels, offersModelCheck } from "../settings/modelChecks";
 import { startSecretsMove } from "../settings/secretsMove";
 import { askWrapped } from "../settings/wrappedAsk";
+import { canGoBack, goBackToCard } from "./cardBack";
 import { cardReadyForCommands, cardStage } from "./cardStage";
 import { windowCommandLabels } from "./commandLabels";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
@@ -217,6 +218,9 @@ const moveComputerButton = (entryId: string) =>
 
 /** The shown record's Model value, a button where its model menu may switch the task. */
 const modelMenuButton = (entryId: string) => shownPart(entryId, "[data-record-model-menu]");
+
+/** The shown record's Fast path or Leave fast path, drawn while the press is on and the work is open. */
+const fastPathButton = (entryId: string) => shownPart(entryId, "[data-record-fast-path]");
 
 const closeDoneButton = (entryId: string) => shownPart(entryId, "[data-record-close-done]:enabled");
 
@@ -514,6 +518,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.previous": () => onShownCard((stage) => stage.page(-1), true),
   "cards.next": () => onShownCard((stage) => stage.page(1), true),
   "cards.next-new": () => onShownCard((stage) => stage.showNew(), true),
+  "cards.back": () => void goBackToCard(useShellStore),
   "cards.view": () => {
     const s = useShellStore.getState();
     // Side by side it moves the keyboard between the list and the card,
@@ -613,6 +618,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "task.close-done": () => toShownPart(closeDoneButton, (button) => button.click()),
   // The click itself: the menu opens with focus on its first tag.
   "task.edit-tags": editTags,
+  "task.fast-path": () => toShownPart(fastPathButton, (button) => button.click()),
   "cards.show-browser": () => toTab("cards.show-browser"),
   "cards.next-tab": () => toTab("cards.next-tab"),
   "cards.previous-tab": () => toTab("cards.previous-tab"),
@@ -860,6 +866,7 @@ function windowFacts(s: ShellState): WindowFacts {
   const entryId = shownEntry(s)?.id;
   return {
     cardArriving: entryId !== undefined && !cardReadyForCommands(s, entryId),
+    cardBack: canGoBack(s),
     dialogOpen: modalOpen(),
     onCall: callOn(useCallStore.getState()),
     viewerPointAt: viewerPointAt() !== null,
@@ -924,6 +931,11 @@ function windowFacts(s: ShellState): WindowFacts {
     taskCloseDone: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && closeDoneButton(id) !== null;
+    })(),
+    fastPathPressesOff: useShellStore.getState().fastPathPresses === false,
+    taskFastPath: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && fastPathButton(id) !== null;
     })(),
     taskEditTags: (() => {
       const id = shownEntry(useShellStore.getState())?.id;

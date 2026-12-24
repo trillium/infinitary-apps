@@ -35,12 +35,15 @@ function setup(passed: () => WordsPassed = () => words(), seq = { now: 1 }) {
     connectorHolds: (service) => service === "zapier",
   });
   const change = tools.find((tool) => tool.name === "app_change");
-  if (!change) throw new Error("Missing app_change");
+  const state = tools.find((tool) => tool.name === "app_state");
+  if (!change || !state) throw new Error("Missing app_change or app_state");
   const run = async (params: Record<string, unknown>) =>
     (await change.run(params as never)).text as string;
+  const read = async (params: Record<string, unknown>) =>
+    (await state.run(params as never)).text as string;
   const changes = () =>
     calls.filter((call) => /:(later|remove|pause|set|cancel)/.test(call.channel));
-  return { run, calls, changes, seq };
+  return { run, read, calls, changes, seq };
 }
 
 // Intent: FORK-737 part 2 - the click-only Settings buttons run on the captain's cited typed words.
@@ -57,6 +60,39 @@ describe("Settings buttons on the captain's words", () => {
     );
     expect(answer.onYourWords).toBe(true);
     expect(calls.find((call) => call.channel === "inf:update:later")?.args).toEqual([]);
+  });
+
+  // Intent: the fork's prompt trim (docs/orchestrator-contract.md, "How a trim works") moved the action
+  // names from app_change's schema to app_state, so what a click-only line takes must be readable there.
+  it("finds an action by app_state's names, reads what its value holds, and runs it by that name", async () => {
+    const { run, read, calls } = setup();
+    const index = JSON.parse(await read({})) as { areas: { area: string; actions: string[] }[] };
+    expect(index.areas.find(({ area }) => area === "general")?.actions).toContain(
+      "kept-files-remove",
+    );
+    const one = JSON.parse(await read({ action: "kept-files-remove" }));
+    expect(one).toMatchObject({ onCitedWords: "runs", readback: true });
+    expect(one.line).toContain("args is");
+    // An action the first mate runs itself keeps its rules there too.
+    const aside = JSON.parse(await read({ action: "card-aside" }));
+    expect(aside.line).toContain("never on your own judgment");
+    expect(aside.onCitedWords).toBeUndefined();
+    expect(JSON.parse(await read({ action: "update-later" })).readback).toBeUndefined();
+    await run({
+      action: "update-later",
+      value: { args: [] },
+      evidence: "put off the update",
+      from: "turn",
+    });
+    expect(calls.filter((call) => call.channel === "inf:update:later")).toHaveLength(1);
+  });
+
+  it("refuses a name no action has, saying where the names are, and sends nothing", async () => {
+    const { run, calls } = setup();
+    expect(await run({ action: "postpone-update", value: {}, evidence: "put it off" })).toBe(
+      'No such app action "postpone-update". Bare app_state lists them.',
+    );
+    expect(calls).toEqual([]);
   });
 
   it("refuses the same act with no citation and changes nothing", async () => {

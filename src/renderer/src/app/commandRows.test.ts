@@ -159,6 +159,8 @@ describe("command search's list", () => {
       },
       { id: "cards.next", label: "Show the next card", keys: "⇧⌘]", refusal: null },
       { id: "cards.next-new", label: "Show the next new card", keys: "⌥⇧⌘]", refusal: null },
+      // The captain's ask for a "card back" command: found by the words "card" and "back".
+      { id: "cards.back", label: "Go back to the last card you used", keys: "⌥⌘B", refusal: null },
       // INF-8704's approved plan: one command switches the card stack to its list and back.
       {
         id: "cards.view",
@@ -271,6 +273,7 @@ describe("command search's list", () => {
       ["cards.previous", "⇧⌘["],
       ["cards.next", "⌘J"],
       ["cards.next-new", "⌥⇧⌘]"],
+      ["cards.back", "⌥⌘B"],
       ["cards.view", "⇧⌘U"],
       ["cards.minimize", "⇧⌘M"],
       ["cards.minimize-all", "⌥⇧⌘M"],

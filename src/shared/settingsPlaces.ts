@@ -273,6 +273,8 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   { section: "keyboard", item: "keyboard-reminders", title: m.settingsKeyboardReminders },
   { section: "keyboard", item: "keyboard-typing-mark", title: m.settingsKeyboardTypingMark },
+  { section: "keyboard", item: "line-enders", title: m.settingsKeyboardLineEnders },
+  { section: "keyboard", item: "line-ender-words", title: m.settingsKeyboardLineEnderWords },
   { section: "keyboard", item: "cursorless", title: m.settingsKeyboardCursorless },
   {
     section: "keyboard",
@@ -346,10 +348,16 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "choice-leaves-at-once",
     title: m.settingsAppearanceChoiceLeavesAtOnce,
   },
+  { section: "appearance", item: "card-back", title: m.settingsAppearanceCardBack },
   {
     section: "appearance",
     item: "send-opens-conversation",
     title: m.settingsAppearanceSendOpensConversation,
+  },
+  {
+    section: "appearance",
+    item: "fast-path-presses",
+    title: m.settingsAppearanceFastPathPresses,
   },
   { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
   { section: "subscriptions", item: "recommendation-tool", title: m.settingsRecToolTitle },

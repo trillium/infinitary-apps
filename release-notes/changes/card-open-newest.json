@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "card-open-newest",
+      "kind": "feature",
+      "area": "other",
+      "title": "Open your newest card from the terminal with infinitary-axi card open --newest",
+      "body": "infinitary-axi card open --newest brings Infinitary's window to the front and shows the card that arrived last, wherever it sits in your stack or among the cards you put aside. On a computer whose window controls a first mate on another computer, it opens the card in that computer's own window; --on names another computer's window instead. infinitary-axi card list now shows when each card was created.",
+      "noPicture": "This is a terminal command; the card it opens looks as it always does.",
+      "noDocsSite": "The docs site names one infinitary-axi card verb, card act snooze, beside the Snooze it presses, and describes none of the command's other card verbs or window run; docs/axi-commands.md covers them.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

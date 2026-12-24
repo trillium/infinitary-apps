@@ -96,6 +96,7 @@ export type RefusalState = Pick<
       | "listOpen"
       | "viewBand"
       | "newOpensCards"
+      | "cardBack"
     >
   >;
 
@@ -110,6 +111,8 @@ export type WindowFacts = {
   viewerOpen?: boolean;
   /** This window keeps an interaction trail to export: the app's own windows do, a browser page does not. */
   trailKept?: boolean;
+  /** A card was used before the one on screen (./cardBack.ts). */
+  cardBack?: boolean;
   /** The selection is not the stage entry that finished appearing. */
   cardArriving?: boolean;
   /** The shown Browser tab offers Point at over its page. */
@@ -142,6 +145,10 @@ export type WindowFacts = {
    * whose project has tags or that carries tags.
    */
   taskEditTags?: boolean;
+  /** The shown record draws its Fast path press: open or active work, with the presses on. */
+  taskFastPath?: boolean;
+  /** Settings, Appearance has the Fast path buttons off, so no record draws one. */
+  fastPathPressesOff?: boolean;
   answerDoneReady?: boolean;
   /** The shown card offers Share in its menu (docs/card-links.md). */
   shareReady?: boolean;
@@ -453,6 +460,11 @@ const REFUSALS: Readonly<
       ? m.refuseEachNewCardWasAlreadyShown()
       : null;
   },
+  // From anywhere, Settings included, as Go to a card is.
+  "cards.back": (s, facts) => {
+    if (s.cardBack === false) return m.refuseCardBackIsOff();
+    return facts.cardBack ? null : m.refuseNoCardToGoBackTo();
+  },
   // A saved look, chosen from anywhere, as the crew grouping is.
   "cards.view": () => null,
   "views.left": () => null,
@@ -560,6 +572,12 @@ const REFUSALS: Readonly<
     facts.taskSwitchModel ? null : m.refuseShowAStartedTaskThatCanSwitchModel(),
   "task.close-done": (_s, facts) =>
     facts.taskCloseDone ? null : m.refuseShowAStartedTasksRecordFirst(),
+  "task.fast-path": (_s, facts) =>
+    facts.taskFastPath
+      ? null
+      : facts.fastPathPressesOff
+        ? m.refuseFastPathButtonsAreOff()
+        : m.refuseShowAnOpenTasksRecordFirst(),
   "task.edit-tags": (_s, facts) =>
     facts.taskEditTags ? null : m.refuseShowATaggableTasksRecordFirst(),
   "cards.show-browser": (s) => tabRefusal(s, "cards.show-browser"),

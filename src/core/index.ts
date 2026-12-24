@@ -32,6 +32,7 @@ import { type Standbys, standbyCopies } from "./standby/wiring";
 import { giveCacheBackAtRest } from "./storage/cacheAtRest";
 import { schedulePendingQueryIndexes } from "./storage/queryIndexes";
 import { recordStartAtLogin } from "./storage/startAtLoginRecord";
+import { startToolActivity } from "./toolActivity/toolActivity";
 import { homeViewWindows } from "./viewWindows";
 import { openHere, openWindowOn } from "./windowRunChannels";
 import { holdCleanups } from "./workspace/git";
@@ -284,6 +285,8 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   const stopSendingCustom = events.subscribe((channel) => {
     if (channel === "inf:models:changed") services.deviceSignIns.sendCustomDefinitions();
   });
+  // Each tool call and command shows on the live feed while its setting is on (docs/tool-activity.md).
+  const stopToolActivity = startToolActivity(services);
   const answer = createCoreDispatcher({
     services,
     host,
@@ -390,6 +393,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       stopCopiesPolicy();
       standbys?.dispose();
       stopAppPanels();
+      stopToolActivity();
       services.jobs.disposeAll();
       services.ticker.stop();
       services.corrections?.stop();

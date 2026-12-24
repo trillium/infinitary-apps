@@ -58,6 +58,8 @@ export {
 // question in the task record's own sentences.
 export { feedRelativeAge } from "@shared/relativeAge";
 export { foldForSearch } from "@shared/searchText";
+// A task's fast path: Fast path and Leave fast path in the record's own words.
+export { FAST_PATH_WORDS, fastPathActionLabel } from "@shared/taskFastPath";
 export { displayTaskKey } from "@shared/taskKeys";
 // A task's pin (INF-3127): Pin and Unpin in the record's own words.
 export {
@@ -91,6 +93,7 @@ export { WaitingPictures, type WaitingPicturesProps } from "./cards/WaitingPictu
 export { Badge, type BadgeProps, type BadgeTone } from "./core/Badge";
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from "./core/Button";
 export type { ImageAttachment } from "./core/ComposerField";
+export { FastPathGlyph } from "./core/FastPathGlyph";
 export {
   GroupedChecks,
   type GroupedChecksOption,

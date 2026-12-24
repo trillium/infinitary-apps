@@ -243,6 +243,21 @@ export const talkChannels = {
       z.object({ ok: z.literal(false), text: z.string().min(1) }),
     ]),
   },
+  // The captain's fast path (docs/task-graph.md, "Priority"): priority 0, which
+  // every computer's heavy-run line starts first, or the priority the press
+  // found back. The record's head, the Tasks rows and the board tiles, on the
+  // captain's click or key; a press a panel made names that panel. A refusal
+  // comes back as text and writes nothing.
+  "inf:task:fast-path": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(64), z.boolean(), taskMoveFromSchema.optional()]),
+    response: z.discriminatedUnion("ok", [
+      okSchema,
+      z.object({ ok: z.literal(false), text: z.string().min(1) }),
+    ]),
+  },
   // The task record's Edit tags (docs/task-tags.md): the task's tags become
   // exactly these of its project's, by id, as the captain's own, and each
   // change writes one quiet line on its timeline. A refusal comes back as

@@ -78,6 +78,8 @@ export type AppearanceSlice = {
    * up while it is sent (docs/card-threads.md, "A choice leaves at once").
    */
   choiceLeavesAtOnce: boolean;
+  /** Whether Go back to the last card you used works (docs/keyboard.md, "Going back to a card"). */
+  cardBack: boolean;
   /** Whether Settings lists what this build adds (docs/alpha.md, "Fork versions"). */
   buildContents: boolean;
   /** Whether the app finishes what a crewmate declared (docs/delivery-rigor.md). */
@@ -87,6 +89,7 @@ export type AppearanceSlice = {
    * (docs/composer.md, "The conversation").
    */
   sendOpensConversation: boolean;
+  fastPathPresses: boolean;
   /**
    * Whether the window spaces its lines apart while Cursorless hats show
    * (docs/hats.md, "Line height for hats").
@@ -149,9 +152,11 @@ export type AppearanceSlice = {
   setSideBySideViews: (on: boolean) => void;
   setNewOpensCards: (on: boolean) => void;
   setChoiceLeavesAtOnce: (on: boolean) => void;
+  setCardBack: (on: boolean) => void;
   setCrewFinishesDeclared: (on: boolean) => void;
   setBuildContents: (on: boolean) => void;
   setSendOpensConversation: (on: boolean) => void;
+  setFastPathPresses: (on: boolean) => void;
   setHatsLineHeight: (on: boolean) => void;
   setCursorlessCardCursor: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
@@ -188,9 +193,11 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     sideBySideViews: overlay ? false : (appearance.sideBySideViews ?? true),
     newOpensCards: appearance.newOpensCards ?? true,
     choiceLeavesAtOnce: appearance.choiceLeavesAtOnce ?? true,
+    cardBack: appearance.cardBack ?? true,
     buildContents: appearance.buildContents ?? true,
     crewFinishesDeclared: appearance.crewFinishesDeclared ?? true,
     sendOpensConversation: appearance.sendOpensConversation ?? true,
+    fastPathPresses: appearance.fastPathPresses ?? true,
     hatsLineHeight: appearance.hatsLineHeight ?? true,
     cursorlessCardCursor: appearance.cursorlessCardCursor ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
@@ -289,9 +296,11 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         sideBySideViews: s.sideBySideViews,
         newOpensCards: s.newOpensCards,
         choiceLeavesAtOnce: s.choiceLeavesAtOnce,
+        cardBack: s.cardBack,
         buildContents: s.buildContents,
         crewFinishesDeclared: s.crewFinishesDeclared,
         sendOpensConversation: s.sendOpensConversation,
+        fastPathPresses: s.fastPathPresses,
         hatsLineHeight: s.hatsLineHeight,
         cursorlessCardCursor: s.cursorlessCardCursor,
         taskKeyNames: s.taskKeyNames,
@@ -327,9 +336,11 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     sideBySideViews: true,
     newOpensCards: true,
     choiceLeavesAtOnce: true,
+    cardBack: true,
     buildContents: true,
     crewFinishesDeclared: true,
     sendOpensConversation: true,
+    fastPathPresses: true,
     hatsLineHeight: true,
     cursorlessCardCursor: true,
     taskKeyNames: false,
@@ -437,6 +448,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       set({ choiceLeavesAtOnce });
       saveAppearance("choiceLeavesAtOnce", { choiceLeavesAtOnce });
     },
+    setCardBack: (cardBack) => {
+      set({ cardBack });
+      saveAppearance("cardBack", { cardBack });
+    },
     setCrewFinishesDeclared: (crewFinishesDeclared) => {
       set({ crewFinishesDeclared });
       saveAppearance("crewFinishesDeclared", { crewFinishesDeclared });
@@ -444,6 +459,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setBuildContents: (buildContents) => {
       set({ buildContents });
       saveAppearance("buildContents", { buildContents });
+    },
+    setFastPathPresses: (fastPathPresses) => {
+      set({ fastPathPresses });
+      saveAppearance("fastPathPresses", { fastPathPresses });
     },
     setSendOpensConversation: (sendOpensConversation) => {
       set({ sendOpensConversation });

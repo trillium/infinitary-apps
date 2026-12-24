@@ -126,6 +126,9 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
     MAX_WAITING_BYTES: physical("a page that reads nothing is disconnected; it reloads by itself when it is back"),
     LOG_BUDGET: physical("the rest of a page's lines in that window are dropped and counted in one line; read them again with ?refresh=1"),
   },
+  "src/main/toolActivity/feedServer.ts": {
+    STREAMS_MAX: physical("one more page following the stream is answered 503; it reads /live/recent every 2 seconds instead"),
+  },
   "src/shared/logLinks.ts": {
     LOG_LINK_NAME_MAX: physical("a longer device name is refused; use a shorter one"),
     LOG_CONVERSATION_LIMIT_MAX: physical("a larger limit is cut to this many entries; page back with the cursor"),

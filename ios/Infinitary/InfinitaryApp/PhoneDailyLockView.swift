@@ -23,32 +23,17 @@ private struct PhoneDailyLockWindow: UIViewRepresentable {
     /// A window made by hand hears no scene phase, and the crew moves only while it is active.
     let phase: ScenePhase
 
-    @MainActor final class Coordinator: NSObject {
+    final class Coordinator {
         var session: ReadOnlySession?
         var appearance: PhoneAppearance?
         var phase = ScenePhase.active
         private var window: UIWindow?
         private var host: Host?
 
-        /// The app under the cover takes the keyboard back as its cards draw, and a hardware key would then act
-        /// beneath the lock: while the cover shows, its window is the key one.
-        private func holdKeys() {
-            guard let window else { return }
-            window.makeKey()
-            host?.becomeFirstResponder()
-        }
-
-        @objc private func keyed(_ note: Notification) {
-            guard let other = note.object as? UIWindow, other !== window else { return }
-            // Asked again after the other window's own change has landed.
-            Task { @MainActor in self.holdKeys() }
-        }
-
-        func follow(_ anchor: UIView) {
+        @MainActor func follow(_ anchor: UIView) {
             guard let under = anchor.window else { return }
             guard let session, let appearance, let scene = under.windowScene else {
                 guard let window else { return }
-                NotificationCenter.default.removeObserver(self, name: UIWindow.didBecomeKeyNotification, object: nil)
                 window.isHidden = true
                 self.window = nil
                 host = nil
@@ -72,16 +57,13 @@ private struct PhoneDailyLockWindow: UIViewRepresentable {
                 cover.accessibilityViewIsModal = true
                 window = cover
                 cover.makeKeyAndVisible()
-                NotificationCenter.default.addObserver(self, selector: #selector(keyed(_:)),
-                                                       name: UIWindow.didBecomeKeyNotification, object: nil)
-                holdKeys()
             }
             window?.overrideUserInterfaceStyle = under.overrideUserInterfaceStyle
         }
     }
 
-    /// A first responder of the cover's own, so its window has one to give the keys to. Return is a UIKit key
-    /// command, as the card's chords are: a SwiftUI shortcut never fires in a window made by hand.
+    /// The cover's first responder. Return is a UIKit key command, as the card's chords are: a SwiftUI shortcut
+    /// did not fire in this window, which is made by hand.
     final class Host: UIHostingController<AnyView> {
         var confirm: (() -> Void)?
         override var canBecomeFirstResponder: Bool { true }

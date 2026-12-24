@@ -20,6 +20,7 @@ import { usePopoverPresence } from "../design/motion";
 import { showFirstMate } from "../devices/FirstMateSwitcher";
 import { sectionWaitsForUpdate, showsSection } from "../devices/viewWords";
 import { pluginHost } from "../plugins/host";
+import { openProject, useProjectCardsHere } from "../plugins/point/openProject";
 import { beginPointing, settingsPlaceState } from "../plugins/point/settingsPlace";
 import { useBuildContents } from "../settings/BuildContentsRow";
 import { type CardSearchRow, cardSearchRows } from "./cardSearchRows";
@@ -29,6 +30,7 @@ import { type CommandRow, commandRows, selectedSearchIndex, stepSelection } from
 import { useCrewGroupingShown } from "./crewGroupingShown";
 import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchRows";
 import { goToPlace, noPlaceWords, type PlaceRow, placeRows } from "./goTo";
+import { type ProjectCardRow, projectCardRows } from "./projectCardRows";
 import { projectFocus, useProjectFocus } from "./projectFocus";
 import { type ProjectSearchRow, projectSearchRows } from "./projectSearchRows";
 import { type SettingSearchRow, settingSearchRows } from "./settingSearchRows";
@@ -71,6 +73,7 @@ type SearchRow =
   | CommandRow
   | FirstMateSearchRow
   | ProjectSearchRow
+  | ProjectCardRow
   | CardSearchRow
   | SettingSearchRow
   | PlaceRow;
@@ -80,7 +83,7 @@ function rowIdentity(row: SearchRow): string {
   if ("cardId" in row) return `card:${row.cardId}`;
   if ("setting" in row) return `setting:${row.setting.section}:${row.setting.item}`;
   if ("firstMateId" in row) return `first-mate:${row.firstMateId}`;
-  if ("projectId" in row) return `project:${row.projectId}`;
+  if ("projectId" in row) return `${"card" in row ? "project-card" : "project"}:${row.projectId}`;
   return `command:${row.id}`;
 }
 
@@ -125,6 +128,7 @@ function SearchPanel({
   const includeCards = picks === null && (only === "cards" || (only === null && typed));
   const includeSettings = picks === null && (only === "settings" || (only === null && typed));
   const focus = useProjectFocus();
+  const cardsHere = useProjectCardsHere();
   const { projectNames } = focus;
   const { labels } = useTaskKeyNames();
   const groupingShown = useCrewGroupingShown();
@@ -168,7 +172,10 @@ function SearchPanel({
   // Each kept first mate by its computer's name, after the window's commands.
   const firstMates = only || picks !== null ? [] : firstMateSearchRows(shell.firstMates, query);
   // Each project the top bar's pill offers, found by "filter by project" and its name.
-  const projects = only || picks !== null ? [] : projectSearchRows(focus, query);
+  const projects: (ProjectSearchRow | ProjectCardRow)[] =
+    only || picks !== null
+      ? []
+      : [...projectSearchRows(focus, query), ...projectCardRows(focus.pills, cardsHere, query)];
   const settings = includeSettings
     ? settingSearchRows(query, {
         thisMac: shell.thisMac,
@@ -263,7 +270,8 @@ function SearchPanel({
     } else if ("projectId" in row) {
       if (row.refusal !== null) return;
       closeCommandSearch();
-      projectFocus.pick(row.projectId);
+      if ("card" in row) openProject(row.projectId);
+      else projectFocus.pick(row.projectId);
     } else if ("cardId" in row) {
       if (noPlaceWords("card", row.cardId) !== null) return;
       closeCommandSearch();

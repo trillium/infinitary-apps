@@ -58,6 +58,7 @@ import { lendAskSchema, lentDraftSchema } from "./overlayDraft";
 import { appPanelsSchema } from "./personal/appPanels";
 import { personalSnapshotSchema, personalStoreChangeSchema } from "./personal/manifest";
 import { shellPreferencesSchema } from "./preferences";
+import { projectCardsSettingsSchema } from "./projectCards";
 import { authNoticeSchema, authPromptSchema } from "./providers";
 import { quotaSnapshotViewSchema } from "./quota";
 import { releaseNotesViewSchema } from "./releaseTracking";
@@ -399,6 +400,8 @@ export const pushContract = {
   "inf:settings:dictation": { payload: dictationSettingsSchema, surface: "core" },
   // The Cursorless switch and its hat rows, whole, after every write (docs/hats.md).
   "inf:settings:hats": { payload: hatsSettingsSchema, surface: "core" },
+  // The Project cards switch, whole, after every write (docs/project-cards.md).
+  "inf:settings:project-cards": { payload: projectCardsSettingsSchema, surface: "core" },
   // The Cheatsheet panel switch, whole, after every write (docs/hats.md, "The cheatsheet").
   "inf:settings:cursorless-cheatsheet": { payload: cheatsheetSettingsSchema, surface: "core" },
   // Word separators, whole, after every write (docs/hats.md, "The setting").

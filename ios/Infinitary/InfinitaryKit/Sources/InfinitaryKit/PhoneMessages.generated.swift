@@ -1595,8 +1595,18 @@ public enum PhoneMessages {
     public static func `commandPanelNowGroupWords`() -> String { PhoneWords.format("commandPanelNowGroupWords", []) }
     public static func `commandPanelNowTagFilter`() -> String { PhoneWords.format("commandPanelNowTagFilter", []) }
     public static func `commandPanelNowTagFilterWords`() -> String { PhoneWords.format("commandPanelNowTagFilterWords", []) }
+    public static func `commandPanelProjectsAsk`() -> String { PhoneWords.format("commandPanelProjectsAsk", []) }
+    public static func `commandPanelProjectsAskWords`() -> String { PhoneWords.format("commandPanelProjectsAskWords", []) }
+    public static func `commandPanelProjectsBoard`() -> String { PhoneWords.format("commandPanelProjectsBoard", []) }
+    public static func `commandPanelProjectsBoardWords`() -> String { PhoneWords.format("commandPanelProjectsBoardWords", []) }
+    public static func `commandPanelProjectsFocus`() -> String { PhoneWords.format("commandPanelProjectsFocus", []) }
+    public static func `commandPanelProjectsFocusWords`() -> String { PhoneWords.format("commandPanelProjectsFocusWords", []) }
+    public static func `commandPanelProjectsOpen`() -> String { PhoneWords.format("commandPanelProjectsOpen", []) }
+    public static func `commandPanelProjectsOpenWords`() -> String { PhoneWords.format("commandPanelProjectsOpenWords", []) }
     public static func `commandPanelsGoTo`() -> String { PhoneWords.format("commandPanelsGoTo", []) }
     public static func `commandPanelsGoToWords`() -> String { PhoneWords.format("commandPanelsGoToWords", []) }
+    public static func `commandProjectCardOpen`(`name`: String) -> String { PhoneWords.format("commandProjectCardOpen", [`name`]) }
+    public static func `commandProjectCardOpenWords`() -> String { PhoneWords.format("commandProjectCardOpenWords", []) }
     public static func `commandProjectFocusClear`() -> String { PhoneWords.format("commandProjectFocusClear", []) }
     public static func `commandProjectFocusClearWords`() -> String { PhoneWords.format("commandProjectFocusClearWords", []) }
     public static func `commandProjectFocusGroup`() -> String { PhoneWords.format("commandProjectFocusGroup", []) }
@@ -4707,6 +4717,51 @@ public enum PhoneMessages {
     public static func `projectsMoveRunbooks`(`count`: Int, `project`: String) -> String { PhoneWords.format("projectsMoveRunbooks", [`count`, `project`]) }
     public static func `projectsMoveTitleInto`(`project`: String, `repositories`: String) -> String { PhoneWords.format("projectsMoveTitleInto", [`project`, `repositories`]) }
     public static func `projectsMoveTitleOwn`(`repositories`: String) -> String { PhoneWords.format("projectsMoveTitleOwn", [`repositories`]) }
+    public static func `projectsPanelBatch`() -> String { PhoneWords.format("projectsPanelBatch", []) }
+    public static func `projectsPanelCardAsk`() -> String { PhoneWords.format("projectsPanelCardAsk", []) }
+    public static func `projectsPanelCardAskWords`(`name`: String) -> String { PhoneWords.format("projectsPanelCardAskWords", [`name`]) }
+    public static func `projectsPanelCardBoard`() -> String { PhoneWords.format("projectsPanelCardBoard", []) }
+    public static func `projectsPanelCardFocus`() -> String { PhoneWords.format("projectsPanelCardFocus", []) }
+    public static func `projectsPanelCardFocused`() -> String { PhoneWords.format("projectsPanelCardFocused", []) }
+    public static func `projectsPanelCardMissing`() -> String { PhoneWords.format("projectsPanelCardMissing", []) }
+    public static func `projectsPanelCardNoRepository`() -> String { PhoneWords.format("projectsPanelCardNoRepository", []) }
+    public static func `projectsPanelCardRepositories`() -> String { PhoneWords.format("projectsPanelCardRepositories", []) }
+    public static func `projectsPanelCardTitle`() -> String { PhoneWords.format("projectsPanelCardTitle", []) }
+    public static func `projectsPanelChecks`() -> String { PhoneWords.format("projectsPanelChecks", []) }
+    public static func `projectsPanelCountDone`() -> String { PhoneWords.format("projectsPanelCountDone", []) }
+    public static func `projectsPanelCountOpen`() -> String { PhoneWords.format("projectsPanelCountOpen", []) }
+    public static func `projectsPanelCountWaiting`() -> String { PhoneWords.format("projectsPanelCountWaiting", []) }
+    public static func `projectsPanelCountWorking`() -> String { PhoneWords.format("projectsPanelCountWorking", []) }
+    public static func `projectsPanelDoneMore`(`count`: Int) -> String { PhoneWords.format("projectsPanelDoneMore", [`count`]) }
+    public static func `projectsPanelEmptyDone`() -> String { PhoneWords.format("projectsPanelEmptyDone", []) }
+    public static func `projectsPanelEmptyHolds`() -> String { PhoneWords.format("projectsPanelEmptyHolds", []) }
+    public static func `projectsPanelEmptyNext`() -> String { PhoneWords.format("projectsPanelEmptyNext", []) }
+    public static func `projectsPanelEmptyWaiting`() -> String { PhoneWords.format("projectsPanelEmptyWaiting", []) }
+    public static func `projectsPanelEmptyWorking`() -> String { PhoneWords.format("projectsPanelEmptyWorking", []) }
+    public static func `projectsPanelFrees`(`count`: Int) -> String { PhoneWords.format("projectsPanelFrees", [`count`]) }
+    public static func `projectsPanelNextBacklog`() -> String { PhoneWords.format("projectsPanelNextBacklog", []) }
+    public static func `projectsPanelNextQueued`() -> String { PhoneWords.format("projectsPanelNextQueued", []) }
+    public static func `projectsPanelNoLine`() -> String { PhoneWords.format("projectsPanelNoLine", []) }
+    public static func `projectsPanelNoWait`() -> String { PhoneWords.format("projectsPanelNoWait", []) }
+    public static func `projectsPanelNone`() -> String { PhoneWords.format("projectsPanelNone", []) }
+    public static func `projectsPanelOnRequest`() -> String { PhoneWords.format("projectsPanelOnRequest", []) }
+    public static func `projectsPanelOpenCard`() -> String { PhoneWords.format("projectsPanelOpenCard", []) }
+    public static func `projectsPanelOpenTask`() -> String { PhoneWords.format("projectsPanelOpenTask", []) }
+    public static func `projectsPanelPage`(`from`: String, `to`: String, `total`: String) -> String { PhoneWords.format("projectsPanelPage", [`from`, `to`, `total`]) }
+    public static func `projectsPanelPageNext`() -> String { PhoneWords.format("projectsPanelPageNext", []) }
+    public static func `projectsPanelPagePrevious`() -> String { PhoneWords.format("projectsPanelPagePrevious", []) }
+    public static func `projectsPanelRowLabel`(`name`: String) -> String { PhoneWords.format("projectsPanelRowLabel", [`name`]) }
+    public static func `projectsPanelRowOpen`(`count`: Int) -> String { PhoneWords.format("projectsPanelRowOpen", [`count`]) }
+    public static func `projectsPanelRowWaiting`(`count`: Int) -> String { PhoneWords.format("projectsPanelRowWaiting", [`count`]) }
+    public static func `projectsPanelSectionDone`() -> String { PhoneWords.format("projectsPanelSectionDone", []) }
+    public static func `projectsPanelSectionHolds`() -> String { PhoneWords.format("projectsPanelSectionHolds", []) }
+    public static func `projectsPanelSectionNext`() -> String { PhoneWords.format("projectsPanelSectionNext", []) }
+    public static func `projectsPanelSectionWaiting`() -> String { PhoneWords.format("projectsPanelSectionWaiting", []) }
+    public static func `projectsPanelSectionWorking`() -> String { PhoneWords.format("projectsPanelSectionWorking", []) }
+    public static func `projectsPanelSummaryWaiting`(`count`: Int) -> String { PhoneWords.format("projectsPanelSummaryWaiting", [`count`]) }
+    public static func `projectsPanelWaitsOn`(`keys`: String) -> String { PhoneWords.format("projectsPanelWaitsOn", [`keys`]) }
+    public static func `projectsPanelWorkingIdle`() -> String { PhoneWords.format("projectsPanelWorkingIdle", []) }
+    public static func `projectsPanelWorkingNow`() -> String { PhoneWords.format("projectsPanelWorkingNow", []) }
     public static func `projectsPickerAll`() -> String { PhoneWords.format("projectsPickerAll", []) }
     public static func `projectsPickerCancel`() -> String { PhoneWords.format("projectsPickerCancel", []) }
     public static func `projectsPickerClear`() -> String { PhoneWords.format("projectsPickerClear", []) }
@@ -6367,6 +6422,8 @@ public enum PhoneMessages {
     public static func `settingsGeneralModelStranded`(`model`: String) -> String { PhoneWords.format("settingsGeneralModelStranded", [`model`]) }
     public static func `settingsGeneralNotify`() -> String { PhoneWords.format("settingsGeneralNotify", []) }
     public static func `settingsGeneralNotifyDescription`() -> String { PhoneWords.format("settingsGeneralNotifyDescription", []) }
+    public static func `settingsGeneralProjectCards`() -> String { PhoneWords.format("settingsGeneralProjectCards", []) }
+    public static func `settingsGeneralProjectCardsDescription`() -> String { PhoneWords.format("settingsGeneralProjectCardsDescription", []) }
     public static func `settingsGeneralPurge`() -> String { PhoneWords.format("settingsGeneralPurge", []) }
     public static func `settingsGeneralPurgeButton`() -> String { PhoneWords.format("settingsGeneralPurgeButton", []) }
     public static func `settingsGeneralPurgeConfirm`() -> String { PhoneWords.format("settingsGeneralPurgeConfirm", []) }
@@ -9118,6 +9175,7 @@ public enum PhoneMessages {
     public static func `viewPillNewer`(`name`: String) -> String { PhoneWords.format("viewPillNewer", [`name`]) }
     public static func `viewPillNewerHears`(`name`: String) -> String { PhoneWords.format("viewPillNewerHears", [`name`]) }
     public static func `viewPillOlderHears`(`name`: String) -> String { PhoneWords.format("viewPillOlderHears", [`name`]) }
+    public static func `viewProjectCardsUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewProjectCardsUpdateThere", [`mac`]) }
     public static func `viewReturnPasteLabel`(`name`: String) -> String { PhoneWords.format("viewReturnPasteLabel", [`name`]) }
     public static func `viewReturnPasteLead`(`name`: String) -> String { PhoneWords.format("viewReturnPasteLead", [`name`]) }
     public static func `viewReturnPastePlaceholder`() -> String { PhoneWords.format("viewReturnPastePlaceholder", []) }
@@ -10809,8 +10867,18 @@ extension PhoneWords {
         "commandPanelNowGroupWords": [],
         "commandPanelNowTagFilter": [],
         "commandPanelNowTagFilterWords": [],
+        "commandPanelProjectsAsk": [],
+        "commandPanelProjectsAskWords": [],
+        "commandPanelProjectsBoard": [],
+        "commandPanelProjectsBoardWords": [],
+        "commandPanelProjectsFocus": [],
+        "commandPanelProjectsFocusWords": [],
+        "commandPanelProjectsOpen": [],
+        "commandPanelProjectsOpenWords": [],
         "commandPanelsGoTo": [],
         "commandPanelsGoToWords": [],
+        "commandProjectCardOpen": ["name"],
+        "commandProjectCardOpenWords": [],
         "commandProjectFocusClear": [],
         "commandProjectFocusClearWords": [],
         "commandProjectFocusGroup": [],
@@ -13921,6 +13989,51 @@ extension PhoneWords {
         "projectsMoveRunbooks": ["count", "project"],
         "projectsMoveTitleInto": ["project", "repositories"],
         "projectsMoveTitleOwn": ["repositories"],
+        "projectsPanelBatch": [],
+        "projectsPanelCardAsk": [],
+        "projectsPanelCardAskWords": ["name"],
+        "projectsPanelCardBoard": [],
+        "projectsPanelCardFocus": [],
+        "projectsPanelCardFocused": [],
+        "projectsPanelCardMissing": [],
+        "projectsPanelCardNoRepository": [],
+        "projectsPanelCardRepositories": [],
+        "projectsPanelCardTitle": [],
+        "projectsPanelChecks": [],
+        "projectsPanelCountDone": [],
+        "projectsPanelCountOpen": [],
+        "projectsPanelCountWaiting": [],
+        "projectsPanelCountWorking": [],
+        "projectsPanelDoneMore": ["count"],
+        "projectsPanelEmptyDone": [],
+        "projectsPanelEmptyHolds": [],
+        "projectsPanelEmptyNext": [],
+        "projectsPanelEmptyWaiting": [],
+        "projectsPanelEmptyWorking": [],
+        "projectsPanelFrees": ["count"],
+        "projectsPanelNextBacklog": [],
+        "projectsPanelNextQueued": [],
+        "projectsPanelNoLine": [],
+        "projectsPanelNoWait": [],
+        "projectsPanelNone": [],
+        "projectsPanelOnRequest": [],
+        "projectsPanelOpenCard": [],
+        "projectsPanelOpenTask": [],
+        "projectsPanelPage": ["from", "to", "total"],
+        "projectsPanelPageNext": [],
+        "projectsPanelPagePrevious": [],
+        "projectsPanelRowLabel": ["name"],
+        "projectsPanelRowOpen": ["count"],
+        "projectsPanelRowWaiting": ["count"],
+        "projectsPanelSectionDone": [],
+        "projectsPanelSectionHolds": [],
+        "projectsPanelSectionNext": [],
+        "projectsPanelSectionWaiting": [],
+        "projectsPanelSectionWorking": [],
+        "projectsPanelSummaryWaiting": ["count"],
+        "projectsPanelWaitsOn": ["keys"],
+        "projectsPanelWorkingIdle": [],
+        "projectsPanelWorkingNow": [],
         "projectsPickerAll": [],
         "projectsPickerCancel": [],
         "projectsPickerClear": [],
@@ -15581,6 +15694,8 @@ extension PhoneWords {
         "settingsGeneralModelStranded": ["model"],
         "settingsGeneralNotify": [],
         "settingsGeneralNotifyDescription": [],
+        "settingsGeneralProjectCards": [],
+        "settingsGeneralProjectCardsDescription": [],
         "settingsGeneralPurge": [],
         "settingsGeneralPurgeButton": [],
         "settingsGeneralPurgeConfirm": [],
@@ -18332,6 +18447,7 @@ extension PhoneWords {
         "viewPillNewer": ["name"],
         "viewPillNewerHears": ["name"],
         "viewPillOlderHears": ["name"],
+        "viewProjectCardsUpdateThere": ["mac"],
         "viewReturnPasteLabel": ["name"],
         "viewReturnPasteLead": ["name"],
         "viewReturnPastePlaceholder": [],
@@ -18608,6 +18724,11 @@ extension PhoneWords {
         "projectsMoveOpenTasks": "count",
         "projectsMovePanels": "count",
         "projectsMoveRunbooks": "count",
+        "projectsPanelDoneMore": "count",
+        "projectsPanelFrees": "count",
+        "projectsPanelRowOpen": "count",
+        "projectsPanelRowWaiting": "count",
+        "projectsPanelSummaryWaiting": "count",
         "projectsPickerCount": "count",
         "projectsSetupBatchTitle": "count",
         "projectsSetupPanels": "count",

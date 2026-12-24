@@ -2835,6 +2835,86 @@
       <string>%1$ld Leitfäden aus den Dateien der verschobenen Repositorys kommen ausgeschaltet zu %2$@; füge jeden dort erneut hinzu, um ihn zu nutzen.</string>
     </dict>
   </dict>
+  <key>projectsPanelDoneMore</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld more finished, on the task board</string>
+      <key>other</key>
+      <string>%1$ld more finished, on the task board</string>
+    </dict>
+  </dict>
+  <key>projectsPanelFrees</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>frees %1$ld task</string>
+      <key>other</key>
+      <string>frees %1$ld tasks</string>
+    </dict>
+  </dict>
+  <key>projectsPanelRowOpen</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld open</string>
+      <key>other</key>
+      <string>%1$ld open</string>
+    </dict>
+  </dict>
+  <key>projectsPanelRowWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld waiting</string>
+      <key>other</key>
+      <string>%1$ld waiting</string>
+    </dict>
+  </dict>
+  <key>projectsPanelSummaryWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld waiting</string>
+      <key>other</key>
+      <string>%1$ld waiting</string>
+    </dict>
+  </dict>
   <key>projectsPickerCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

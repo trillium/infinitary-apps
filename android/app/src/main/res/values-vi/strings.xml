@@ -1745,8 +1745,18 @@
     <string name="commandPanelNowGroupWords">sắp xếp, nhãn, thứ tự</string>
     <string name="commandPanelNowTagFilter">Lọc tác vụ theo nhãn</string>
     <string name="commandPanelNowTagFilterWords">nhãn</string>
+    <string name="commandPanelProjectsAsk">Ask about this project</string>
+    <string name="commandPanelProjectsAskWords">project, card, question, draft</string>
+    <string name="commandPanelProjectsBoard">Open project on task board</string>
+    <string name="commandPanelProjectsBoardWords">project, card, kanban, columns</string>
+    <string name="commandPanelProjectsFocus">Focus on this project</string>
+    <string name="commandPanelProjectsFocusWords">project, card, filter</string>
+    <string name="commandPanelProjectsOpen">Show projects</string>
+    <string name="commandPanelProjectsOpenWords">projects, project cards, list, overview</string>
     <string name="commandPanelsGoTo">Đi tới một bảng</string>
     <string name="commandPanelsGoToWords">chuyển, mở, nhảy tới, bảng, thanh, hiện</string>
+    <string name="commandProjectCardOpen">Open %1$s</string>
+    <string name="commandProjectCardOpenWords">project, card, open, overview</string>
     <string name="commandProjectFocusClear">Hiện tất cả dự án</string>
     <string name="commandProjectFocusClearWords">lọc theo dự án, lọc, tập trung, dự án, xóa lọc</string>
     <string name="commandProjectFocusGroup">Dự án</string>
@@ -5060,6 +5070,66 @@
     </plurals>
     <string name="projectsMoveTitleInto">Chuyển %2$s vào %1$s?</string>
     <string name="projectsMoveTitleOwn">Chuyển %1$s thành dự án riêng?</string>
+    <string name="projectsPanelBatch">waiting on a batch</string>
+    <string name="projectsPanelCardAsk">Ask about it</string>
+    <string name="projectsPanelCardAskWords">What is going on in %1$s?</string>
+    <string name="projectsPanelCardBoard">Open on task board</string>
+    <string name="projectsPanelCardFocus">Focus on this project</string>
+    <string name="projectsPanelCardFocused">Focused on this project</string>
+    <string name="projectsPanelCardMissing">The board does not list this project now.</string>
+    <string name="projectsPanelCardNoRepository">No repository</string>
+    <string name="projectsPanelCardRepositories">Repositories</string>
+    <string name="projectsPanelCardTitle">Project</string>
+    <string name="projectsPanelChecks">waiting on checks</string>
+    <string name="projectsPanelCountDone">Done in 7 days</string>
+    <string name="projectsPanelCountOpen">Open</string>
+    <string name="projectsPanelCountWaiting">Waiting on you</string>
+    <string name="projectsPanelCountWorking">Working now</string>
+    <plurals name="projectsPanelDoneMore">
+        <item quantity="one">%1$s more finished, on the task board</item>
+        <item quantity="other">%1$s more finished, on the task board</item>
+    </plurals>
+    <string name="projectsPanelEmptyDone">Nothing finished in the last 7 days.</string>
+    <string name="projectsPanelEmptyHolds">No open task holds others back.</string>
+    <string name="projectsPanelEmptyNext">Nothing is queued or in the backlog.</string>
+    <string name="projectsPanelEmptyWaiting">Nothing waits on you.</string>
+    <string name="projectsPanelEmptyWorking">Nothing is working now.</string>
+    <plurals name="projectsPanelFrees">
+        <item quantity="one">frees %1$s task</item>
+        <item quantity="other">frees %1$s tasks</item>
+    </plurals>
+    <string name="projectsPanelNextBacklog">Backlog</string>
+    <string name="projectsPanelNextQueued">Queued</string>
+    <string name="projectsPanelNoLine">No report yet</string>
+    <string name="projectsPanelNoWait">starts when nothing holds it</string>
+    <string name="projectsPanelNone">No project has open work.</string>
+    <string name="projectsPanelOnRequest">waits for your word</string>
+    <string name="projectsPanelOpenCard">Open card</string>
+    <string name="projectsPanelOpenTask">Open</string>
+    <string name="projectsPanelPage">%1$s–%2$s of %3$s</string>
+    <string name="projectsPanelPageNext">Next page</string>
+    <string name="projectsPanelPagePrevious">Previous page</string>
+    <string name="projectsPanelRowLabel">Open the card of %1$s</string>
+    <plurals name="projectsPanelRowOpen">
+        <item quantity="one">%1$s open</item>
+        <item quantity="other">%1$s open</item>
+    </plurals>
+    <plurals name="projectsPanelRowWaiting">
+        <item quantity="one">%1$s waiting</item>
+        <item quantity="other">%1$s waiting</item>
+    </plurals>
+    <string name="projectsPanelSectionDone">Done in 7 days</string>
+    <string name="projectsPanelSectionHolds">Holds work back</string>
+    <string name="projectsPanelSectionNext">Next</string>
+    <string name="projectsPanelSectionWaiting">Waiting on you</string>
+    <string name="projectsPanelSectionWorking">Working</string>
+    <plurals name="projectsPanelSummaryWaiting">
+        <item quantity="one">%1$s waiting</item>
+        <item quantity="other">%1$s waiting</item>
+    </plurals>
+    <string name="projectsPanelWaitsOn">waits on %1$s</string>
+    <string name="projectsPanelWorkingIdle">idle</string>
+    <string name="projectsPanelWorkingNow">working now</string>
     <string name="projectsPickerAll">Tất cả dự án</string>
     <string name="projectsPickerCancel">Hủy</string>
     <string name="projectsPickerClear">Xóa chọn</string>
@@ -6829,6 +6899,8 @@
     <string name="settingsGeneralModelStranded">%1$s — không thể chạy thuyền phó của bạn</string>
     <string name="settingsGeneralNotify">Thông báo khi thuyền phó cần tôi</string>
     <string name="settingsGeneralNotifyDescription">Thông báo nhẹ nhàng trên máy tính của bạn cho các quyết định và báo cáo khi cửa sổ đang ở nền. Điện thoại và máy tính bảng theo cài đặt thông báo của riêng chúng.</string>
+    <string name="settingsGeneralProjectCards">Project cards</string>
+    <string name="settingsGeneralProjectCardsDescription">Show a Projects panel and a card for each project that gathers what waits on you, what is running, what holds work back and what finished this week. Open a card from the panel, from command search, or from the project part of a task key.</string>
     <string name="settingsGeneralPurge">Xóa sạch dữ liệu tác vụ</string>
     <string name="settingsGeneralPurgeButton">Xóa sạch</string>
     <string name="settingsGeneralPurgeConfirm">Xác nhận xóa sạch</string>
@@ -9710,6 +9782,7 @@
     <string name="viewPillNewer">%1$s đang chạy bản Infinitary mới hơn. Hãy cập nhật Infinitary trên máy tính này để thực hiện thay đổi.</string>
     <string name="viewPillNewerHears">%1$s đang chạy bản Infinitary mới hơn. Thuyền phó của bạn vẫn nhận được tin nhắn, và các nút sẽ hiện lại sau khi bạn cập nhật Infinitary trên máy tính này.</string>
     <string name="viewPillOlderHears">%1$s đang chạy bản Infinitary cũ hơn. Thuyền phó của bạn vẫn nhận được tin nhắn, và các nút sẽ hiện lại sau khi bạn cập nhật Infinitary trên máy đó.</string>
+    <string name="viewProjectCardsUpdateThere">Update Infinitary on %1$s to read and change its Project cards switch from here.</string>
     <string name="viewReturnPasteLabel">Địa chỉ mà trình duyệt của bạn dừng lại sau khi rời %1$s</string>
     <string name="viewReturnPasteLead">Hãy duyệt trên trang của %1$s. Trình duyệt của bạn sẽ dừng ở một trang không thể truy cập được. Hãy sao chép địa chỉ của trang đó và dán vào đây.</string>
     <string name="viewReturnPastePlaceholder">dán địa chỉ vào đây</string>

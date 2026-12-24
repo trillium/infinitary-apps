@@ -192,6 +192,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "kept-files": { unreadable: "later" },
   dictation: { unreadable: "home" },
   "cursorless-cheatsheet": { unreadable: "later" },
+  "project-cards": { unreadable: "later" },
   "hats-line-height": { unreadable: "later" },
   "cursorless-card-cursor": { unreadable: "later" },
   "cursorless-engine": { unreadable: "later" },

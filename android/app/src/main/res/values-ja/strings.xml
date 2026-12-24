@@ -1745,8 +1745,18 @@
     <string name="commandPanelNowGroupWords">並べ替え, タグ, 順序</string>
     <string name="commandPanelNowTagFilter">タグでタスクを絞り込む</string>
     <string name="commandPanelNowTagFilterWords">タグ, ラベル</string>
+    <string name="commandPanelProjectsAsk">Ask about this project</string>
+    <string name="commandPanelProjectsAskWords">project, card, question, draft</string>
+    <string name="commandPanelProjectsBoard">Open project on task board</string>
+    <string name="commandPanelProjectsBoardWords">project, card, kanban, columns</string>
+    <string name="commandPanelProjectsFocus">Focus on this project</string>
+    <string name="commandPanelProjectsFocusWords">project, card, filter</string>
+    <string name="commandPanelProjectsOpen">Show projects</string>
+    <string name="commandPanelProjectsOpenWords">projects, project cards, list, overview</string>
     <string name="commandPanelsGoTo">パネルに移動</string>
     <string name="commandPanelsGoToWords">切り替え, 開く, ジャンプ, パネル, レール, 表示</string>
+    <string name="commandProjectCardOpen">Open %1$s</string>
+    <string name="commandProjectCardOpenWords">project, card, open, overview</string>
     <string name="commandProjectFocusClear">すべてのプロジェクトを表示</string>
     <string name="commandProjectFocusClearWords">プロジェクトで絞り込む, フィルター, 絞り込み, プロジェクト, 解除</string>
     <string name="commandProjectFocusGroup">プロジェクト</string>
@@ -5060,6 +5070,66 @@
     </plurals>
     <string name="projectsMoveTitleInto">%2$s を %1$s に移動しますか？</string>
     <string name="projectsMoveTitleOwn">%1$s を単独のプロジェクトに移動しますか？</string>
+    <string name="projectsPanelBatch">waiting on a batch</string>
+    <string name="projectsPanelCardAsk">Ask about it</string>
+    <string name="projectsPanelCardAskWords">What is going on in %1$s?</string>
+    <string name="projectsPanelCardBoard">Open on task board</string>
+    <string name="projectsPanelCardFocus">Focus on this project</string>
+    <string name="projectsPanelCardFocused">Focused on this project</string>
+    <string name="projectsPanelCardMissing">The board does not list this project now.</string>
+    <string name="projectsPanelCardNoRepository">No repository</string>
+    <string name="projectsPanelCardRepositories">Repositories</string>
+    <string name="projectsPanelCardTitle">Project</string>
+    <string name="projectsPanelChecks">waiting on checks</string>
+    <string name="projectsPanelCountDone">Done in 7 days</string>
+    <string name="projectsPanelCountOpen">Open</string>
+    <string name="projectsPanelCountWaiting">Waiting on you</string>
+    <string name="projectsPanelCountWorking">Working now</string>
+    <plurals name="projectsPanelDoneMore">
+        <item quantity="one">%1$s more finished, on the task board</item>
+        <item quantity="other">%1$s more finished, on the task board</item>
+    </plurals>
+    <string name="projectsPanelEmptyDone">Nothing finished in the last 7 days.</string>
+    <string name="projectsPanelEmptyHolds">No open task holds others back.</string>
+    <string name="projectsPanelEmptyNext">Nothing is queued or in the backlog.</string>
+    <string name="projectsPanelEmptyWaiting">Nothing waits on you.</string>
+    <string name="projectsPanelEmptyWorking">Nothing is working now.</string>
+    <plurals name="projectsPanelFrees">
+        <item quantity="one">frees %1$s task</item>
+        <item quantity="other">frees %1$s tasks</item>
+    </plurals>
+    <string name="projectsPanelNextBacklog">Backlog</string>
+    <string name="projectsPanelNextQueued">Queued</string>
+    <string name="projectsPanelNoLine">No report yet</string>
+    <string name="projectsPanelNoWait">starts when nothing holds it</string>
+    <string name="projectsPanelNone">No project has open work.</string>
+    <string name="projectsPanelOnRequest">waits for your word</string>
+    <string name="projectsPanelOpenCard">Open card</string>
+    <string name="projectsPanelOpenTask">Open</string>
+    <string name="projectsPanelPage">%1$s–%2$s of %3$s</string>
+    <string name="projectsPanelPageNext">Next page</string>
+    <string name="projectsPanelPagePrevious">Previous page</string>
+    <string name="projectsPanelRowLabel">Open the card of %1$s</string>
+    <plurals name="projectsPanelRowOpen">
+        <item quantity="one">%1$s open</item>
+        <item quantity="other">%1$s open</item>
+    </plurals>
+    <plurals name="projectsPanelRowWaiting">
+        <item quantity="one">%1$s waiting</item>
+        <item quantity="other">%1$s waiting</item>
+    </plurals>
+    <string name="projectsPanelSectionDone">Done in 7 days</string>
+    <string name="projectsPanelSectionHolds">Holds work back</string>
+    <string name="projectsPanelSectionNext">Next</string>
+    <string name="projectsPanelSectionWaiting">Waiting on you</string>
+    <string name="projectsPanelSectionWorking">Working</string>
+    <plurals name="projectsPanelSummaryWaiting">
+        <item quantity="one">%1$s waiting</item>
+        <item quantity="other">%1$s waiting</item>
+    </plurals>
+    <string name="projectsPanelWaitsOn">waits on %1$s</string>
+    <string name="projectsPanelWorkingIdle">idle</string>
+    <string name="projectsPanelWorkingNow">working now</string>
     <string name="projectsPickerAll">すべてのプロジェクト</string>
     <string name="projectsPickerCancel">キャンセル</string>
     <string name="projectsPickerClear">クリア</string>
@@ -6829,6 +6899,8 @@
     <string name="settingsGeneralModelStranded">%1$s — 一等航海士を実行できません</string>
     <string name="settingsGeneralNotify">一等航海士が呼んでいるときに通知</string>
     <string name="settingsGeneralNotifyDescription">ウインドウがバックグラウンドにあるとき、判断と報告をコンピューターに控えめな通知で知らせます。スマートフォンとタブレットはそれぞれの通知設定に従います。</string>
+    <string name="settingsGeneralProjectCards">Project cards</string>
+    <string name="settingsGeneralProjectCardsDescription">Show a Projects panel and a card for each project that gathers what waits on you, what is running, what holds work back and what finished this week. Open a card from the panel, from command search, or from the project part of a task key.</string>
     <string name="settingsGeneralPurge">タスクのデータを消去</string>
     <string name="settingsGeneralPurgeButton">消去</string>
     <string name="settingsGeneralPurgeConfirm">消去を確定</string>
@@ -9710,6 +9782,7 @@
     <string name="viewPillNewer">%1$s では新しいバージョンの Infinitary が使われています。変更するには、このコンピュータの Infinitary を更新してください。</string>
     <string name="viewPillNewerHears">%1$s の Infinitary のほうが新しいです。一等航海士はあなたのメッセージを引き続き受け取ります。このコンピューターの Infinitary を更新するとボタンが戻ります。</string>
     <string name="viewPillOlderHears">%1$s の Infinitary のほうが古いです。一等航海士はあなたのメッセージを引き続き受け取ります。そちらの Infinitary を更新するとボタンが戻ります。</string>
+    <string name="viewProjectCardsUpdateThere">Update Infinitary on %1$s to read and change its Project cards switch from here.</string>
     <string name="viewReturnPasteLabel">%1$s のあとブラウザが止まったページのアドレス</string>
     <string name="viewReturnPasteLead">%1$s のページで承認してください。そのあとブラウザは、表示できないページで止まります。そのページのアドレスをコピーして、ここに貼り付けてください。</string>
     <string name="viewReturnPastePlaceholder">アドレスを貼り付け</string>

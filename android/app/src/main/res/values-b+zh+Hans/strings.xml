@@ -1745,8 +1745,18 @@
     <string name="commandPanelNowGroupWords">排序, 标签, 顺序</string>
     <string name="commandPanelNowTagFilter">按标签筛选任务</string>
     <string name="commandPanelNowTagFilterWords">标签, 分类</string>
+    <string name="commandPanelProjectsAsk">Ask about this project</string>
+    <string name="commandPanelProjectsAskWords">project, card, question, draft</string>
+    <string name="commandPanelProjectsBoard">Open project on task board</string>
+    <string name="commandPanelProjectsBoardWords">project, card, kanban, columns</string>
+    <string name="commandPanelProjectsFocus">Focus on this project</string>
+    <string name="commandPanelProjectsFocusWords">project, card, filter</string>
+    <string name="commandPanelProjectsOpen">Show projects</string>
+    <string name="commandPanelProjectsOpenWords">projects, project cards, list, overview</string>
     <string name="commandPanelsGoTo">前往面板</string>
     <string name="commandPanelsGoToWords">切换, 打开, 跳转, 面板, 侧栏, 显示</string>
+    <string name="commandProjectCardOpen">Open %1$s</string>
+    <string name="commandProjectCardOpenWords">project, card, open, overview</string>
     <string name="commandProjectFocusClear">显示所有项目</string>
     <string name="commandProjectFocusClearWords">按项目筛选, 筛选, 聚焦, 项目, 清除</string>
     <string name="commandProjectFocusGroup">项目</string>
@@ -5060,6 +5070,66 @@
     </plurals>
     <string name="projectsMoveTitleInto">把 %2$s 移入 %1$s？</string>
     <string name="projectsMoveTitleOwn">把 %1$s 移入一个单独的项目？</string>
+    <string name="projectsPanelBatch">waiting on a batch</string>
+    <string name="projectsPanelCardAsk">Ask about it</string>
+    <string name="projectsPanelCardAskWords">What is going on in %1$s?</string>
+    <string name="projectsPanelCardBoard">Open on task board</string>
+    <string name="projectsPanelCardFocus">Focus on this project</string>
+    <string name="projectsPanelCardFocused">Focused on this project</string>
+    <string name="projectsPanelCardMissing">The board does not list this project now.</string>
+    <string name="projectsPanelCardNoRepository">No repository</string>
+    <string name="projectsPanelCardRepositories">Repositories</string>
+    <string name="projectsPanelCardTitle">Project</string>
+    <string name="projectsPanelChecks">waiting on checks</string>
+    <string name="projectsPanelCountDone">Done in 7 days</string>
+    <string name="projectsPanelCountOpen">Open</string>
+    <string name="projectsPanelCountWaiting">Waiting on you</string>
+    <string name="projectsPanelCountWorking">Working now</string>
+    <plurals name="projectsPanelDoneMore">
+        <item quantity="one">%1$s more finished, on the task board</item>
+        <item quantity="other">%1$s more finished, on the task board</item>
+    </plurals>
+    <string name="projectsPanelEmptyDone">Nothing finished in the last 7 days.</string>
+    <string name="projectsPanelEmptyHolds">No open task holds others back.</string>
+    <string name="projectsPanelEmptyNext">Nothing is queued or in the backlog.</string>
+    <string name="projectsPanelEmptyWaiting">Nothing waits on you.</string>
+    <string name="projectsPanelEmptyWorking">Nothing is working now.</string>
+    <plurals name="projectsPanelFrees">
+        <item quantity="one">frees %1$s task</item>
+        <item quantity="other">frees %1$s tasks</item>
+    </plurals>
+    <string name="projectsPanelNextBacklog">Backlog</string>
+    <string name="projectsPanelNextQueued">Queued</string>
+    <string name="projectsPanelNoLine">No report yet</string>
+    <string name="projectsPanelNoWait">starts when nothing holds it</string>
+    <string name="projectsPanelNone">No project has open work.</string>
+    <string name="projectsPanelOnRequest">waits for your word</string>
+    <string name="projectsPanelOpenCard">Open card</string>
+    <string name="projectsPanelOpenTask">Open</string>
+    <string name="projectsPanelPage">%1$s–%2$s of %3$s</string>
+    <string name="projectsPanelPageNext">Next page</string>
+    <string name="projectsPanelPagePrevious">Previous page</string>
+    <string name="projectsPanelRowLabel">Open the card of %1$s</string>
+    <plurals name="projectsPanelRowOpen">
+        <item quantity="one">%1$s open</item>
+        <item quantity="other">%1$s open</item>
+    </plurals>
+    <plurals name="projectsPanelRowWaiting">
+        <item quantity="one">%1$s waiting</item>
+        <item quantity="other">%1$s waiting</item>
+    </plurals>
+    <string name="projectsPanelSectionDone">Done in 7 days</string>
+    <string name="projectsPanelSectionHolds">Holds work back</string>
+    <string name="projectsPanelSectionNext">Next</string>
+    <string name="projectsPanelSectionWaiting">Waiting on you</string>
+    <string name="projectsPanelSectionWorking">Working</string>
+    <plurals name="projectsPanelSummaryWaiting">
+        <item quantity="one">%1$s waiting</item>
+        <item quantity="other">%1$s waiting</item>
+    </plurals>
+    <string name="projectsPanelWaitsOn">waits on %1$s</string>
+    <string name="projectsPanelWorkingIdle">idle</string>
+    <string name="projectsPanelWorkingNow">working now</string>
     <string name="projectsPickerAll">所有项目</string>
     <string name="projectsPickerCancel">取消</string>
     <string name="projectsPickerClear">清除</string>
@@ -6829,6 +6899,8 @@
     <string name="settingsGeneralModelStranded">%1$s——无法运行你的大副</string>
     <string name="settingsGeneralNotify">大副需要我时通知我</string>
     <string name="settingsGeneralNotifyDescription">窗口在后台时，在你的电脑上为决定和汇报发送一条安静的通知。手机和平板电脑按各自的通知设置提醒。</string>
+    <string name="settingsGeneralProjectCards">Project cards</string>
+    <string name="settingsGeneralProjectCardsDescription">Show a Projects panel and a card for each project that gathers what waits on you, what is running, what holds work back and what finished this week. Open a card from the panel, from command search, or from the project part of a task key.</string>
     <string name="settingsGeneralPurge">清除任务数据</string>
     <string name="settingsGeneralPurgeButton">清除</string>
     <string name="settingsGeneralPurgeConfirm">确认清除</string>
@@ -9710,6 +9782,7 @@
     <string name="viewPillNewer">%1$s 上的 Infinitary 版本较新。请更新这台电脑上的 Infinitary 后再进行更改。</string>
     <string name="viewPillNewerHears">%1$s 上的 Infinitary 更新。你的大副仍能收到你的消息，在这台电脑上更新 Infinitary 后按钮就会回来。</string>
     <string name="viewPillOlderHears">%1$s 上的 Infinitary 更旧。你的大副仍能收到你的消息，在那里更新 Infinitary 后按钮就会回来。</string>
+    <string name="viewProjectCardsUpdateThere">Update Infinitary on %1$s to read and change its Project cards switch from here.</string>
     <string name="viewReturnPasteLabel">%1$s 之后你的浏览器停留的地址</string>
     <string name="viewReturnPasteLead">请在 %1$s 的页面上批准。之后你的浏览器会停在一个无法访问的页面。复制该页面的地址，粘贴到这里。</string>
     <string name="viewReturnPastePlaceholder">粘贴地址</string>

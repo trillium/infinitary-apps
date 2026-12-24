@@ -87,6 +87,7 @@ import { raiseMoveCard, showMoveCardPast } from "./phoneMoveCard";
 import { phoneMoveReachControls } from "./phoneMoveReach";
 import { phoneNewCards } from "./phoneNewCards";
 import { phonePanelControls } from "./phonePanels";
+import { seedProjectCardsOff } from "./phoneProjectCardsOff";
 import { projectFilterCommand } from "./phoneProjectFilter";
 import { pointSenderAtRelay, startPhonePushRelay } from "./phonePushRelay";
 import { CARD_RECORDINGS } from "./phoneRecordings";
@@ -207,6 +208,7 @@ export async function startPhoneHome(
   );
   if (options.settings) seedPhoneSettings(root, userData);
   seedCheatsheetOff(userData);
+  seedProjectCardsOff(userData);
   const call = options.call ? await startPhoneCall(userData) : undefined;
   let secretConfirms = 0;
   /** INF-5265: the cards `homes-card` made on this home. */

@@ -15,6 +15,7 @@ import {
   uiSizeSchema,
   washStrengthSchema,
 } from "./preferences";
+import { projectCardsLines } from "./projectCardsActions";
 import {
   buildContentsValue,
   choiceLeavesAtOnceValue,
@@ -47,6 +48,7 @@ const CREW_LABEL_DONE: Record<CrewLabels, string> = {
  */
 export const appearanceLines = {
   ...hatsLines,
+  ...projectCardsLines,
   "window-wash": {
     fields: ["washStrength"],
     area: "appearance",

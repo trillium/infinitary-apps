@@ -58766,6 +58766,78 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `tags, label`;
   }
+  function commandPanelProjectsAsk() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åšķ áƀöûţ ţĥîš þŕöĵéçţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask about this project‬`;
+    }
+    return `Ask about this project`;
+  }
+  function commandPanelProjectsAskWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[þŕöĵéçţ, çáŕð, ǫûéšţîöñ, ðŕáƒţ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮project, card, question, draft‬`;
+    }
+    return `project, card, question, draft`;
+  }
+  function commandPanelProjectsBoard() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öþéñ þŕöĵéçţ öñ ţášķ ƀöáŕð ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open project on task board‬`;
+    }
+    return `Open project on task board`;
+  }
+  function commandPanelProjectsBoardWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[þŕöĵéçţ, çáŕð, ķáñƀáñ, çöļûɱñš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮project, card, kanban, columns‬`;
+    }
+    return `project, card, kanban, columns`;
+  }
+  function commandPanelProjectsFocus() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒöçûš öñ ţĥîš þŕöĵéçţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Focus on this project‬`;
+    }
+    return `Focus on this project`;
+  }
+  function commandPanelProjectsFocusWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[þŕöĵéçţ, çáŕð, ƒîļţéŕ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮project, card, filter‬`;
+    }
+    return `project, card, filter`;
+  }
+  function commandPanelProjectsOpen() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ þŕöĵéçţš ~~~~~]`;
+      case "ar-XB":
+        return `‮Show projects‬`;
+    }
+    return `Show projects`;
+  }
+  function commandPanelProjectsOpenWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[þŕöĵéçţš, þŕöĵéçţ çáŕðš, ļîšţ, öṽéŕṽîéŵ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮projects, project cards, list, overview‬`;
+    }
+    return `projects, project cards, list, overview`;
+  }
   function commandPanelsGoTo() {
     switch (currentLanguage()) {
       case "ar":
@@ -58827,6 +58899,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮switch, open, jump, panel, rail, show‬`;
     }
     return `switch, open, jump, panel, rail, show`;
+  }
+  function commandProjectCardOpen(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öþéñ ${name} ~~]`;
+      case "ar-XB":
+        return `‮Open ‬${name}`;
+    }
+    return `Open ${name}`;
+  }
+  function commandProjectCardOpenWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[þŕöĵéçţ, çáŕð, öþéñ, öṽéŕṽîéŵ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮project, card, open, overview‬`;
+    }
+    return `project, card, open, overview`;
   }
   function commandProjectFocusClear() {
     switch (currentLanguage()) {
@@ -181413,6 +181504,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A quiet notification on your computers for decisions and reports while the window is in the background. Phones and tablets follow their own notification settings.`;
   }
+  function settingsGeneralProjectCards() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Þŕöĵéçţ çáŕðš ~~~~~]`;
+      case "ar-XB":
+        return `‮Project cards‬`;
+    }
+    return `Project cards`;
+  }
+  function settingsGeneralProjectCardsDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ á Þŕöĵéçţš þáñéļ áñð á çáŕð ƒöŕ éáçĥ þŕöĵéçţ ţĥáţ ĝáţĥéŕš ŵĥáţ ŵáîţš öñ ýöû, ŵĥáţ îš ŕûññîñĝ, ŵĥáţ ĥöļðš ŵöŕķ ƀáçķ áñð ŵĥáţ ƒîñîšĥéð ţĥîš ŵééķ. Öþéñ á çáŕð ƒŕöɱ ţĥé þáñéļ, ƒŕöɱ çöɱɱáñð šéáŕçĥ, öŕ ƒŕöɱ ţĥé þŕöĵéçţ þáŕţ öƒ á ţášķ ķéý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show a Projects panel and a card for each project that gathers what waits on you, what is running, what holds work back and what finished this week. Open a card from the panel, from command search, or from the project part of a task key.‬`;
+    }
+    return `Show a Projects panel and a card for each project that gathers what waits on you, what is running, what holds work back and what finished this week. Open a card from the panel, from command search, or from the project part of a task key.`;
+  }
   function settingsGeneralPurge() {
     switch (currentLanguage()) {
       case "ar":
@@ -278035,6 +278144,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${name} has an older Infinitary. Your first mate still hears your messages, and buttons come back once Infinitary there is updated.`;
   }
+  function viewProjectCardsUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš Þŕöĵéçţ çáŕðš šŵîţçĥ ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its Project cards switch from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to read and change its Project cards switch from here.`;
+  }
   function viewReturnPasteLabel(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -282718,8 +282837,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandPanelNowGroupWords,
     commandPanelNowTagFilter,
     commandPanelNowTagFilterWords,
+    commandPanelProjectsAsk,
+    commandPanelProjectsAskWords,
+    commandPanelProjectsBoard,
+    commandPanelProjectsBoardWords,
+    commandPanelProjectsFocus,
+    commandPanelProjectsFocusWords,
+    commandPanelProjectsOpen,
+    commandPanelProjectsOpenWords,
     commandPanelsGoTo,
     commandPanelsGoToWords,
+    commandProjectCardOpen,
+    commandProjectCardOpenWords,
     commandProjectFocusClear,
     commandProjectFocusClearWords,
     commandProjectFocusGroup,
@@ -286213,6 +286342,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralModelStranded,
     settingsGeneralNotify,
     settingsGeneralNotifyDescription,
+    settingsGeneralProjectCards,
+    settingsGeneralProjectCardsDescription,
     settingsGeneralPurge,
     settingsGeneralPurgeButton,
     settingsGeneralPurgeConfirm,
@@ -288964,6 +289095,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewPillNewer,
     viewPillNewerHears,
     viewPillOlderHears,
+    viewProjectCardsUpdateThere,
     viewReturnPasteLabel,
     viewReturnPasteLead,
     viewReturnPastePlaceholder,
@@ -290490,8 +290622,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandPanelNowGroupWords": [],
     "commandPanelNowTagFilter": [],
     "commandPanelNowTagFilterWords": [],
+    "commandPanelProjectsAsk": [],
+    "commandPanelProjectsAskWords": [],
+    "commandPanelProjectsBoard": [],
+    "commandPanelProjectsBoardWords": [],
+    "commandPanelProjectsFocus": [],
+    "commandPanelProjectsFocusWords": [],
+    "commandPanelProjectsOpen": [],
+    "commandPanelProjectsOpenWords": [],
     "commandPanelsGoTo": [],
     "commandPanelsGoToWords": [],
+    "commandProjectCardOpen": ["name"],
+    "commandProjectCardOpenWords": [],
     "commandProjectFocusClear": [],
     "commandProjectFocusClearWords": [],
     "commandProjectFocusGroup": [],
@@ -293985,6 +294127,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralModelStranded": ["model"],
     "settingsGeneralNotify": [],
     "settingsGeneralNotifyDescription": [],
+    "settingsGeneralProjectCards": [],
+    "settingsGeneralProjectCardsDescription": [],
     "settingsGeneralPurge": [],
     "settingsGeneralPurgeButton": [],
     "settingsGeneralPurgeConfirm": [],
@@ -296736,6 +296880,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewPillNewer": ["name"],
     "viewPillNewerHears": ["name"],
     "viewPillOlderHears": ["name"],
+    "viewProjectCardsUpdateThere": ["mac"],
     "viewReturnPasteLabel": ["name"],
     "viewReturnPasteLead": ["name"],
     "viewReturnPastePlaceholder": [],
@@ -307246,6 +307391,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "cursorless",
     "knowledge",
     "now",
+    "projects",
     "batches-panel"
   ];
   const FRAME_SANDBOX_TOKENS = ["allow-scripts"];
@@ -307344,6 +307490,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "panels-switch": ["consent", "The panels switch is the captain's consent to run panels at all"],
     dictation: true,
     hats: true,
+    "project-cards": true,
     "cursorless-cheatsheet": [
       "ruling",
       "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless"

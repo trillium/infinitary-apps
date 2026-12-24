@@ -28,6 +28,32 @@ describe("an app panel's change grant", () => {
   });
 });
 
+// Intent (FORK-1282 part 1): the Projects panel is open only while the Project cards switch is on,
+// and a home with no settings to read keeps it shut, as it keeps the cheatsheet's.
+describe("the Project cards gate", () => {
+  const open = (enabled: boolean | null) =>
+    appPanelGates({
+      scheduler: { rules: () => [] },
+      keptJobs: { list: () => [] },
+      runbooks: { list: () => [] },
+      ...(enabled === null
+        ? {}
+        : {
+            settings: {
+              getHats: () => ({ enabled: false }),
+              getCursorlessCheatsheet: () => ({ enabled: false }),
+              getProjectCards: () => ({ enabled }),
+            },
+          }),
+    })["project-cards"];
+
+  it("follows the switch alone, and is shut with no settings", () => {
+    expect(open(true)).toBe(true);
+    expect(open(false)).toBe(false);
+    expect(open(null)).toBe(false);
+  });
+});
+
 // Intent (FORK-907 part cheatsheet-panel): the Cursorless panel is open only while the Cursorless
 // switch and the Cheatsheet panel switch are both on, in every home.
 describe("the Cursorless cheatsheet gate", () => {
@@ -39,6 +65,7 @@ describe("the Cursorless cheatsheet gate", () => {
       settings: {
         getHats: () => ({ enabled: hats }),
         getCursorlessCheatsheet: () => ({ enabled: cheatsheet }),
+        getProjectCards: () => ({ enabled: true }),
       },
     })["cursorless-cheatsheet"];
 

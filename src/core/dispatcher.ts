@@ -1193,6 +1193,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:hats", services.settings.getHats());
       return services.settings.getHats();
     },
+    "inf:settings:project-cards:get": () => services.settings.getProjectCards(),
+    "inf:settings:project-cards:set": (setting) => {
+      services.settings.setProjectCards(setting);
+      emit("inf:settings:project-cards", services.settings.getProjectCards());
+      return services.settings.getProjectCards();
+    },
     "inf:settings:cursorless-cheatsheet:get": () => services.settings.getCursorlessCheatsheet(),
     "inf:settings:cursorless-cheatsheet:set": (setting) => {
       services.settings.setCursorlessCheatsheet(setting);

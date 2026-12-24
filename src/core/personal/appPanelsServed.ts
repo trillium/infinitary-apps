@@ -25,6 +25,7 @@ export function appPanelGates(from: GateSources): AppPanelGates {
     knowledge: from.knowledge?.held() ?? false,
     automation: from.scheduler.rules().length > 0 || from.keptJobs.list().length > 0,
     "cursorless-cheatsheet": cheatsheetShows(from.settings),
+    "project-cards": from.settings?.getProjectCards().enabled ?? false,
     // Read on every feed line and project event (`watchAppPanels`), so from the last walk.
     ...runbookGatesOf(from.runbooks.list({ kept: true })),
   };
@@ -43,6 +44,7 @@ type GateSources = {
   settings?: {
     getHats(): { enabled: boolean };
     getCursorlessCheatsheet(): { enabled: boolean };
+    getProjectCards(): { enabled: boolean };
   };
   knowledge?: { held(): boolean };
   scheduler: { rules(): readonly unknown[] };
@@ -182,6 +184,8 @@ export function watchAppPanels(options: {
     // Either Cursorless switch turning opens or shuts the cheatsheet's gate.
     if (channel === "inf:settings:hats" || channel === "inf:settings:cursorless-cheatsheet")
       return readAgain();
+    // The Project cards switch opens or shuts the Projects panel's gate.
+    if (channel === "inf:settings:project-cards") return readAgain();
     if (channel !== "inf:event") return;
     const type = (payload as { type?: unknown } | null)?.type;
     if (typeof type === "string" && (GATE_EVENTS.has(type) || type.startsWith("repo_")))

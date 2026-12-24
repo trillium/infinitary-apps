@@ -28,6 +28,7 @@ import {
 } from "../plugins/point/settingsPlace";
 import { appReadExecutor, readBoardWithoutClosed } from "../plugins/reads/appExecutor";
 import { resyncReads, retryFailedReads } from "../plugins/reads/resync";
+import { rereadProjectCards } from "../projects/projectCardsState";
 import type { AccountArrival } from "../settings/accountArrival";
 import { readSecretsOffer } from "../settings/secretsTabOf";
 import { detectVoiceSupport } from "../voice/voiceInput";
@@ -411,6 +412,7 @@ function readOnceAgain(): void {
   readBrowserPolicy();
   rereadHats();
   rereadCheatsheet();
+  rereadProjectCards();
   rereadCursorlessEngine();
 }
 

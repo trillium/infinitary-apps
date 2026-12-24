@@ -144807,6 +144807,61 @@
         ]
       }
     },
+    "inf:settings:project-cards:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      }
+    },
+    "inf:settings:project-cards:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "enabled"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      }
+    },
     "inf:settings:cursorless-cheatsheet:get": {
       "effect": "read",
       "reach": "views",
@@ -165002,6 +165057,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "project-cards",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
@@ -165724,6 +165780,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "project-cards",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
@@ -166665,6 +166722,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "project-cards",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
@@ -200758,6 +200816,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "project-cards",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
@@ -201480,6 +201539,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "project-cards",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
@@ -202281,6 +202341,7 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "project-cards",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
@@ -202658,6 +202719,19 @@
           "shapes",
           "sizeAdjustment",
           "verticalOffset"
+        ]
+      }
+    },
+    "inf:settings:project-cards": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
         ]
       }
     },

@@ -237,10 +237,12 @@ export async function actionRequest(
     const runbooks = await dispatch("inf:settings:runbooks:get", []);
     const hats = await dispatch("inf:settings:hats:get", []);
     const cheatsheet = await dispatch("inf:settings:cursorless-cheatsheet:get", []);
+    const projectCards = await dispatch("inf:settings:project-cards:get", []);
     const surfaces = listSurfaces(current as Layout, personal, {
       knowledge,
       automation,
       "cursorless-cheatsheet": hats.enabled && cheatsheet.enabled,
+      "project-cards": projectCards.enabled,
       ...runbookGatesOf(runbooks),
     });
     const find = (name: string) => {

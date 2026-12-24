@@ -183,6 +183,7 @@ import type {
   ShellPreferences,
 } from "./preferences";
 import type { PrivateSiteChange, PrivateSitesView } from "./privateSites";
+import type { ProjectCardsSettings } from "./projectCards";
 import type { ProjectPanelView } from "./projectPanels";
 import type { AuthNotice, AuthPromptView, ProviderView } from "./providers";
 import type {
@@ -1145,6 +1146,10 @@ export type FirstmateApi = {
     onHats: (listener: (setting: HatsSettings) => void) => () => void;
     getHats: () => Promise<HatsSettings>;
     setHats: (setting: HatsSettings) => Promise<HatsSettings>;
+    /** The Project cards switch, pushed whole after every write (docs/project-cards.md). */
+    onProjectCards: (listener: (setting: ProjectCardsSettings) => void) => () => void;
+    getProjectCards: () => Promise<ProjectCardsSettings>;
+    setProjectCards: (setting: ProjectCardsSettings) => Promise<ProjectCardsSettings>;
     /** The Cheatsheet panel switch of the same group, pushed whole after every write (docs/hats.md, "The cheatsheet"). */
     onCursorlessCheatsheet: (listener: (setting: CheatsheetSettings) => void) => () => void;
     getCursorlessCheatsheet: () => Promise<CheatsheetSettings>;

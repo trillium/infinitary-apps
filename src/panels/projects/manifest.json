@@ -1,0 +1,38 @@
+{
+  "api": 1,
+  "title": "Projects",
+  "placement": { "x": "right", "y": "bottom" },
+  "order": 15,
+  "size": "content",
+  "presence": { "code": true },
+  "reads": ["tasks.board"],
+  "cards": {
+    "project": { "view": "project", "title": "Project", "width": "wide", "height": "fill" }
+  },
+  "commands": [
+    {
+      "id": "open",
+      "label": "Show projects",
+      "asks": "open",
+      "words": ["projects", "project cards", "list", "overview"]
+    },
+    {
+      "id": "focus",
+      "label": "Focus on this project",
+      "asks": "focus",
+      "words": ["project", "card", "filter"]
+    },
+    {
+      "id": "board",
+      "label": "Open project on task board",
+      "asks": "board",
+      "words": ["project", "card", "kanban", "columns"]
+    },
+    {
+      "id": "ask",
+      "label": "Ask about this project",
+      "asks": "ask",
+      "words": ["project", "card", "question", "draft"]
+    }
+  ]
+}

@@ -143,6 +143,8 @@ const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
 /** The Cursorless hats row a window reads and saves (`hats-settings.md`). */
 const HATS_SETTINGS = contractChange("hats-settings");
 const CURSORLESS_CHEATSHEET_SWITCH = contractChange("cursorless-cheatsheet-switch");
+/** The Project cards switch a window reads and saves (`project-cards-switch.md`). */
+const PROJECT_CARDS_SWITCH = contractChange("project-cards-switch");
 /** Cursorless's word separators, a row beside the hats row (`cursorless-engine-settings.md`). */
 const CURSORLESS_ENGINE_SETTINGS = contractChange("cursorless-engine-settings");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
@@ -233,6 +235,7 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   // The Cursorless row, whole, after every write there, so this Mac's window draws hats by the first mate's switch.
   "inf:settings:hats",
   "inf:settings:cursorless-cheatsheet",
+  "inf:settings:project-cards",
   "inf:settings:cursorless-engine",
   // The captain's panels, drawn here from the first mate's own files.
   "inf:plugins:personal",
@@ -246,6 +249,11 @@ const HATS_CHANNELS: ReadonlySet<string> = new Set(
 // The Cheatsheet panel switch beside the hats row (`cursorless-cheatsheet-switch.md`).
 const CHEATSHEET_CHANNELS: ReadonlySet<string> = new Set(
   ["get", "set"].map((verb) => `inf:settings:cursorless-cheatsheet:${verb}`),
+);
+
+// The Project cards switch (`project-cards-switch.md`).
+const PROJECT_CARDS_CHANNELS: ReadonlySet<string> = new Set(
+  ["get", "set"].map((verb) => `inf:settings:project-cards:${verb}`),
 );
 
 // Word separators beside the hats row (`cursorless-engine-settings.md`).
@@ -1025,6 +1033,11 @@ export class ViewBackend {
       !listsChange(this.link.state().homeChanges, CURSORLESS_CHEATSHEET_SWITCH)
     )
       throw new Error(m.viewCheatsheetUpdateThere({ mac: this.homeName() }));
+    if (
+      PROJECT_CARDS_CHANNELS.has(channel) &&
+      !listsChange(this.link.state().homeChanges, PROJECT_CARDS_SWITCH)
+    )
+      throw new Error(m.viewProjectCardsUpdateThere({ mac: this.homeName() }));
     if (
       ENGINE_CHANNELS.has(channel) &&
       !listsChange(this.link.state().homeChanges, CURSORLESS_ENGINE_SETTINGS)

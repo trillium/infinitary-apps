@@ -2483,6 +2483,86 @@
       <string>옮기는 저장소의 파일에서 온 런북 %1$ld개는 꺼진 채로 %2$@에 들어가요. 쓰려면 그곳에서 각각 다시 추가하세요.</string>
     </dict>
   </dict>
+  <key>projectsPanelDoneMore</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld more finished, on the task board</string>
+      <key>other</key>
+      <string>%1$ld more finished, on the task board</string>
+    </dict>
+  </dict>
+  <key>projectsPanelFrees</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>frees %1$ld task</string>
+      <key>other</key>
+      <string>frees %1$ld tasks</string>
+    </dict>
+  </dict>
+  <key>projectsPanelRowOpen</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld open</string>
+      <key>other</key>
+      <string>%1$ld open</string>
+    </dict>
+  </dict>
+  <key>projectsPanelRowWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld waiting</string>
+      <key>other</key>
+      <string>%1$ld waiting</string>
+    </dict>
+  </dict>
+  <key>projectsPanelSummaryWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld waiting</string>
+      <key>other</key>
+      <string>%1$ld waiting</string>
+    </dict>
+  </dict>
   <key>projectsPickerCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

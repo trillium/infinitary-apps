@@ -208,6 +208,10 @@ function framePoint(
       need("focusProject");
       return answer("point.focusProject", { projectId });
     },
+    openBoard: async (projectId) => {
+      need("openBoard");
+      return answer("point.openBoard", { projectId });
+    },
   };
 }
 

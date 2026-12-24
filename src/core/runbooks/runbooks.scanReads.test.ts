@@ -278,6 +278,7 @@ describe("the kept runbook scan", () => {
         knowledge: false,
         automation: false,
         "cursorless-cheatsheet": false,
+        "project-cards": false,
         "runbook-batches": false,
       });
       expect(programsWithheld(withheld, { repoId: null })).toBeUndefined();

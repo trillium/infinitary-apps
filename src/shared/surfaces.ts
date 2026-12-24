@@ -6,6 +6,7 @@ import automationManifest from "../panels/automation/manifest.json" with { type:
 import cursorlessManifest from "../panels/cursorless/manifest.json" with { type: "json" };
 import knowledgeManifest from "../panels/knowledge/manifest.json" with { type: "json" };
 import nowManifest from "../panels/now/manifest.json" with { type: "json" };
+import projectsManifest from "../panels/projects/manifest.json" with { type: "json" };
 import type { PersonalManifest } from "./personal/contracts";
 import {
   DEFAULT_PERSONAL_ORDER,
@@ -50,10 +51,16 @@ export type AppPanelFolder = {
  * while a saved automation rule exists or a job is kept running past its
  * task's close (docs/automation.md, "The Automation panel"); `cursorless-cheatsheet` while
  * the Cursorless switch and the Cheatsheet panel switch are both on (docs/hats.md,
- * "The cheatsheet"); `runbook-<id>` while that built-in runbook is on, for the panels
+ * "The cheatsheet"); `project-cards` while the Project cards switch is on
+ * (docs/project-cards.md); `runbook-<id>` while that built-in runbook is on, for the panels
  * it shows (docs/runbooks.md, "Panels").
  */
-export type AppPanelGate = "knowledge" | "automation" | "cursorless-cheatsheet" | RunbookPanelGate;
+export type AppPanelGate =
+  | "knowledge"
+  | "automation"
+  | "cursorless-cheatsheet"
+  | "project-cards"
+  | RunbookPanelGate;
 
 /** The gate a built-in runbook's panels wait on: the runbook being on. */
 export type RunbookPanelGate = `runbook-${string}`;
@@ -117,6 +124,12 @@ export const APP_PANEL_FOLDERS: readonly AppPanelFolder[] = [
     manifest: personalManifestSchema.parse(cursorlessManifest),
     views: ["cheatsheet"],
     gate: "cursorless-cheatsheet",
+  },
+  {
+    id: "projects",
+    manifest: personalManifestSchema.parse(projectsManifest),
+    views: ["project"],
+    gate: "project-cards",
   },
   {
     id: "batches-panel",

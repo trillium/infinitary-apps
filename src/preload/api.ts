@@ -659,6 +659,15 @@ export function createApi(
         readableRequest("inf:settings:hats:get", () => invoke("inf:settings:hats:get")),
       setHats: (setting) =>
         readableRequest("inf:settings:hats:set", () => invoke("inf:settings:hats:set", setting)),
+      onProjectCards: (listener) => subscribe("inf:settings:project-cards", listener),
+      getProjectCards: () =>
+        readableRequest("inf:settings:project-cards:get", () =>
+          invoke("inf:settings:project-cards:get"),
+        ),
+      setProjectCards: (setting) =>
+        readableRequest("inf:settings:project-cards:set", () =>
+          invoke("inf:settings:project-cards:set", setting),
+        ),
       onCursorlessCheatsheet: (listener) =>
         subscribe("inf:settings:cursorless-cheatsheet", listener),
       getCursorlessCheatsheet: () =>

@@ -1182,6 +1182,8 @@
   "settingsGeneralModelStranded": "{model} — cannot run your first mate",
   "settingsGeneralNotify": "Notify me when my first mate needs me",
   "settingsGeneralNotifyDescription": "A quiet notification on your computers for decisions and reports while the window is in the background. Phones and tablets follow their own notification settings.",
+  "settingsGeneralProjectCards": "Project cards",
+  "settingsGeneralProjectCardsDescription": "Show a Projects panel and a card for each project that gathers what waits on you, what is running, what holds work back and what finished this week. Open a card from the panel, from command search, or from the project part of a task key.",
   "settingsGeneralPurge": "Purge task data",
   "settingsGeneralPurgeButton": "Purge",
   "settingsGeneralPurgeConfirm": "Confirm purge",

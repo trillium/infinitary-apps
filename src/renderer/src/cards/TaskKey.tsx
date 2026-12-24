@@ -14,6 +14,7 @@ import {
 } from "../design/panel/TaskKey";
 import { personsClick } from "../hats/doorPress";
 import { useLitTaskId } from "../plugins/point/litTask";
+import { openProject } from "../plugins/point/openProject";
 import { openTaskFromKey } from "../plugins/point/openTask";
 import { taskPeek } from "../plugins/point/taskPeek";
 import { useTaskLinks } from "./taskLinks";
@@ -111,9 +112,11 @@ function SplitKeyLink({
       projectLit={projectLit}
       numberText={numberText}
       onRest={(part, anchor) => (part === "project" ? projectRest : taskRest)(anchor)}
-      onOpen={(_part, event) => {
+      onOpen={(part, event) => {
         if (!personsClick(event.nativeEvent)) return;
         taskPeek.release(event.currentTarget);
+        // The project part opens its project's card while the Projects panel is on (docs/project-cards.md).
+        if (part === "project" && openProject(task.projectId)) return;
         open(event.currentTarget);
       }}
     >

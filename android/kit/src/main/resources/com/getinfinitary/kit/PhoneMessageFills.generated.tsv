@@ -1589,8 +1589,18 @@ commandPanelNowGroup
 commandPanelNowGroupWords		
 commandPanelNowTagFilter		
 commandPanelNowTagFilterWords		
+commandPanelProjectsAsk		
+commandPanelProjectsAskWords		
+commandPanelProjectsBoard		
+commandPanelProjectsBoardWords		
+commandPanelProjectsFocus		
+commandPanelProjectsFocusWords		
+commandPanelProjectsOpen		
+commandPanelProjectsOpenWords		
 commandPanelsGoTo		
 commandPanelsGoToWords		
+commandProjectCardOpen	name	
+commandProjectCardOpenWords		
 commandProjectFocusClear		
 commandProjectFocusClearWords		
 commandProjectFocusGroup		
@@ -4701,6 +4711,51 @@ projectsMovePanels	count,project	count
 projectsMoveRunbooks	count,project	count
 projectsMoveTitleInto	project,repositories	
 projectsMoveTitleOwn	repositories	
+projectsPanelBatch		
+projectsPanelCardAsk		
+projectsPanelCardAskWords	name	
+projectsPanelCardBoard		
+projectsPanelCardFocus		
+projectsPanelCardFocused		
+projectsPanelCardMissing		
+projectsPanelCardNoRepository		
+projectsPanelCardRepositories		
+projectsPanelCardTitle		
+projectsPanelChecks		
+projectsPanelCountDone		
+projectsPanelCountOpen		
+projectsPanelCountWaiting		
+projectsPanelCountWorking		
+projectsPanelDoneMore	count	count
+projectsPanelEmptyDone		
+projectsPanelEmptyHolds		
+projectsPanelEmptyNext		
+projectsPanelEmptyWaiting		
+projectsPanelEmptyWorking		
+projectsPanelFrees	count	count
+projectsPanelNextBacklog		
+projectsPanelNextQueued		
+projectsPanelNoLine		
+projectsPanelNoWait		
+projectsPanelNone		
+projectsPanelOnRequest		
+projectsPanelOpenCard		
+projectsPanelOpenTask		
+projectsPanelPage	from,to,total	
+projectsPanelPageNext		
+projectsPanelPagePrevious		
+projectsPanelRowLabel	name	
+projectsPanelRowOpen	count	count
+projectsPanelRowWaiting	count	count
+projectsPanelSectionDone		
+projectsPanelSectionHolds		
+projectsPanelSectionNext		
+projectsPanelSectionWaiting		
+projectsPanelSectionWorking		
+projectsPanelSummaryWaiting	count	count
+projectsPanelWaitsOn	keys	
+projectsPanelWorkingIdle		
+projectsPanelWorkingNow		
 projectsPickerAll		
 projectsPickerCancel		
 projectsPickerClear		
@@ -6361,6 +6416,8 @@ settingsGeneralModelDescription
 settingsGeneralModelStranded	model	
 settingsGeneralNotify		
 settingsGeneralNotifyDescription		
+settingsGeneralProjectCards		
+settingsGeneralProjectCardsDescription		
 settingsGeneralPurge		
 settingsGeneralPurgeButton		
 settingsGeneralPurgeConfirm		
@@ -9112,6 +9169,7 @@ viewPillControlOff	name
 viewPillNewer	name	
 viewPillNewerHears	name	
 viewPillOlderHears	name	
+viewProjectCardsUpdateThere	mac	
 viewReturnPasteLabel	name	
 viewReturnPasteLead	name	
 viewReturnPastePlaceholder		

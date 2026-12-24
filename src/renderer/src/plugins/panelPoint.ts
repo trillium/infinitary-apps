@@ -16,6 +16,7 @@ import { isHeldEntry, shownEntry } from "../app/stack";
 import { type ShellState, useShellStore } from "../app/store";
 import { hearFrameOut } from "./frames/frameFocus";
 import { pluginHost } from "./host";
+import { emitNamedCard } from "./panelCards";
 import { useLitTaskId } from "./point/litTask";
 import { openTask } from "./point/openTask";
 import { beginPointing, offersSettingsSection, settingsPlaceState } from "./point/settingsPlace";
@@ -233,6 +234,16 @@ export function panelPoint(panel: string, page: PointPage): PanelPoint {
       projectFocus.pick(id);
       return true;
     },
+    openBoard: async (projectId) => {
+      need("openBoard");
+      const id = idOf("openBoard", projectId);
+      if (!boardOnScreen()?.projects.some((project) => project.id === id)) return false;
+      if (!(await page.gate())) return false;
+      const shell = useShellStore.getState();
+      if (shell.view !== "home") shell.setView("home");
+      projectFocus.pick(id);
+      return emitNamedCard("now", "board", { focus: "tiles" }) !== null;
+    },
     openSettings: async (section, item) => {
       const parsed = settingsShowSchema.safeParse({
         section,
@@ -319,6 +330,10 @@ export function framePointAction(
       case "point.focusProject":
         return point.focusProject(
           ((arg as { projectId?: unknown } | null)?.projectId ?? null) as string | null,
+        );
+      case "point.openBoard":
+        return point.openBoard(
+          ((arg as { projectId?: unknown } | null)?.projectId ?? "") as string,
         );
       case PANEL_DRAFT_ACTION:
         return point.draft(arg?.text as string);

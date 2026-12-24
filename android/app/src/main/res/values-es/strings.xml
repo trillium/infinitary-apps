@@ -1897,8 +1897,18 @@
     <string name="commandPanelNowGroupWords">ordenar, etiquetas, orden</string>
     <string name="commandPanelNowTagFilter">Filtrar tareas por etiqueta</string>
     <string name="commandPanelNowTagFilterWords">etiquetas, tags</string>
+    <string name="commandPanelProjectsAsk">Ask about this project</string>
+    <string name="commandPanelProjectsAskWords">project, card, question, draft</string>
+    <string name="commandPanelProjectsBoard">Open project on task board</string>
+    <string name="commandPanelProjectsBoardWords">project, card, kanban, columns</string>
+    <string name="commandPanelProjectsFocus">Focus on this project</string>
+    <string name="commandPanelProjectsFocusWords">project, card, filter</string>
+    <string name="commandPanelProjectsOpen">Show projects</string>
+    <string name="commandPanelProjectsOpenWords">projects, project cards, list, overview</string>
     <string name="commandPanelsGoTo">Ir a un panel</string>
     <string name="commandPanelsGoToWords">cambiar, abrir, saltar, panel, barra, mostrar</string>
+    <string name="commandProjectCardOpen">Open %1$s</string>
+    <string name="commandProjectCardOpenWords">project, card, open, overview</string>
     <string name="commandProjectFocusClear">Mostrar todos los proyectos</string>
     <string name="commandProjectFocusClearWords">filtrar por proyecto, filtrar, enfocar, proyecto, borrar</string>
     <string name="commandProjectFocusGroup">Proyectos</string>
@@ -5412,6 +5422,66 @@
     </plurals>
     <string name="projectsMoveTitleInto">¿Mover %2$s a %1$s?</string>
     <string name="projectsMoveTitleOwn">¿Mover %1$s a un proyecto propio?</string>
+    <string name="projectsPanelBatch">waiting on a batch</string>
+    <string name="projectsPanelCardAsk">Ask about it</string>
+    <string name="projectsPanelCardAskWords">What is going on in %1$s?</string>
+    <string name="projectsPanelCardBoard">Open on task board</string>
+    <string name="projectsPanelCardFocus">Focus on this project</string>
+    <string name="projectsPanelCardFocused">Focused on this project</string>
+    <string name="projectsPanelCardMissing">The board does not list this project now.</string>
+    <string name="projectsPanelCardNoRepository">No repository</string>
+    <string name="projectsPanelCardRepositories">Repositories</string>
+    <string name="projectsPanelCardTitle">Project</string>
+    <string name="projectsPanelChecks">waiting on checks</string>
+    <string name="projectsPanelCountDone">Done in 7 days</string>
+    <string name="projectsPanelCountOpen">Open</string>
+    <string name="projectsPanelCountWaiting">Waiting on you</string>
+    <string name="projectsPanelCountWorking">Working now</string>
+    <plurals name="projectsPanelDoneMore">
+        <item quantity="one">%1$s more finished, on the task board</item>
+        <item quantity="other">%1$s more finished, on the task board</item>
+    </plurals>
+    <string name="projectsPanelEmptyDone">Nothing finished in the last 7 days.</string>
+    <string name="projectsPanelEmptyHolds">No open task holds others back.</string>
+    <string name="projectsPanelEmptyNext">Nothing is queued or in the backlog.</string>
+    <string name="projectsPanelEmptyWaiting">Nothing waits on you.</string>
+    <string name="projectsPanelEmptyWorking">Nothing is working now.</string>
+    <plurals name="projectsPanelFrees">
+        <item quantity="one">frees %1$s task</item>
+        <item quantity="other">frees %1$s tasks</item>
+    </plurals>
+    <string name="projectsPanelNextBacklog">Backlog</string>
+    <string name="projectsPanelNextQueued">Queued</string>
+    <string name="projectsPanelNoLine">No report yet</string>
+    <string name="projectsPanelNoWait">starts when nothing holds it</string>
+    <string name="projectsPanelNone">No project has open work.</string>
+    <string name="projectsPanelOnRequest">waits for your word</string>
+    <string name="projectsPanelOpenCard">Open card</string>
+    <string name="projectsPanelOpenTask">Open</string>
+    <string name="projectsPanelPage">%1$s–%2$s of %3$s</string>
+    <string name="projectsPanelPageNext">Next page</string>
+    <string name="projectsPanelPagePrevious">Previous page</string>
+    <string name="projectsPanelRowLabel">Open the card of %1$s</string>
+    <plurals name="projectsPanelRowOpen">
+        <item quantity="one">%1$s open</item>
+        <item quantity="other">%1$s open</item>
+    </plurals>
+    <plurals name="projectsPanelRowWaiting">
+        <item quantity="one">%1$s waiting</item>
+        <item quantity="other">%1$s waiting</item>
+    </plurals>
+    <string name="projectsPanelSectionDone">Done in 7 days</string>
+    <string name="projectsPanelSectionHolds">Holds work back</string>
+    <string name="projectsPanelSectionNext">Next</string>
+    <string name="projectsPanelSectionWaiting">Waiting on you</string>
+    <string name="projectsPanelSectionWorking">Working</string>
+    <plurals name="projectsPanelSummaryWaiting">
+        <item quantity="one">%1$s waiting</item>
+        <item quantity="other">%1$s waiting</item>
+    </plurals>
+    <string name="projectsPanelWaitsOn">waits on %1$s</string>
+    <string name="projectsPanelWorkingIdle">idle</string>
+    <string name="projectsPanelWorkingNow">working now</string>
     <string name="projectsPickerAll">Todos los proyectos</string>
     <string name="projectsPickerCancel">Cancelar</string>
     <string name="projectsPickerClear">Borrar</string>
@@ -7287,6 +7357,8 @@
     <string name="settingsGeneralModelStranded">%1$s — no puede ejecutar a tu primer oficial</string>
     <string name="settingsGeneralNotify">Avisarme cuando mi primer oficial me necesite</string>
     <string name="settingsGeneralNotifyDescription">Una notificación discreta en tus computadoras para decisiones e informes mientras la ventana está en segundo plano. Los teléfonos y las tabletas siguen su propia configuración de notificaciones.</string>
+    <string name="settingsGeneralProjectCards">Project cards</string>
+    <string name="settingsGeneralProjectCardsDescription">Show a Projects panel and a card for each project that gathers what waits on you, what is running, what holds work back and what finished this week. Open a card from the panel, from command search, or from the project part of a task key.</string>
     <string name="settingsGeneralPurge">Eliminar los datos de las tareas</string>
     <string name="settingsGeneralPurgeButton">Eliminar</string>
     <string name="settingsGeneralPurgeConfirm">Confirmar la eliminación</string>
@@ -10298,6 +10370,7 @@
     <string name="viewPillNewer">%1$s tiene una versión más reciente de Infinitary. Actualiza Infinitary en esta computadora para hacer cambios.</string>
     <string name="viewPillNewerHears">%1$s tiene un Infinitary más reciente. Tu primer oficial sigue escuchando tus mensajes, y los botones vuelven cuando se actualice Infinitary en esta computadora.</string>
     <string name="viewPillOlderHears">%1$s tiene un Infinitary más antiguo. Tu primer oficial sigue escuchando tus mensajes, y los botones vuelven cuando se actualice Infinitary allí.</string>
+    <string name="viewProjectCardsUpdateThere">Update Infinitary on %1$s to read and change its Project cards switch from here.</string>
     <string name="viewReturnPasteLabel">La dirección en la que terminó tu navegador después de %1$s</string>
     <string name="viewReturnPasteLead">Aprueba en la página de %1$s. Tu navegador terminará en una página a la que no se puede llegar. Copia la dirección de esa página y pégala aquí.</string>
     <string name="viewReturnPastePlaceholder">pega la dirección</string>

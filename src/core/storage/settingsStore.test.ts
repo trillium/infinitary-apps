@@ -1007,6 +1007,30 @@ describe("SettingsStore Cheatsheet panel switch", () => {
 });
 
 /**
+ * Intent (FORK-1282 part 1, the captain's standing direction d-3c69tv): the Project cards switch is
+ * on in every home, kept in a row of its own, and a row nothing can read is on.
+ */
+describe("SettingsStore Project cards switch", () => {
+  it("is on in a home that never saved it, and when its row cannot be read", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    expect(settings.getProjectCards()).toEqual({ enabled: true });
+    db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)").run(
+      "projectCards",
+      '{"enabled":"later"}',
+    );
+    expect(settings.getProjectCards()).toEqual({ enabled: true });
+  });
+
+  it("saves off without changing the Cheatsheet switch", () => {
+    const settings = new SettingsStore(openInMemoryDatabase());
+    settings.setProjectCards({ enabled: false });
+    expect(settings.getProjectCards()).toEqual({ enabled: false });
+    expect(settings.getCursorlessCheatsheet()).toEqual({ enabled: true });
+  });
+});
+
+/**
  * Intent: word separators are a setting (the captain's answer on the Cursorless
  * hats card, Dec 17), kept in a row of their own so a build that does not know
  * them never resets the strict `hats` row, and VS Code's default (`_`) where

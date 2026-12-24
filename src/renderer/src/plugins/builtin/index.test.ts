@@ -222,6 +222,30 @@ describe("the built-in plugin", () => {
   });
 });
 
+describe("the Projects panel's gate", () => {
+  // Intent (FORK-1282 part 1): the Projects panel, its project card and its four commands exist only
+  // while the Project cards switch is on; with it off nothing of them is registered.
+  it("registers the panel, its card view and its commands only where its gate is open", () => {
+    const shut = appLikeHost();
+    registerBuiltinPlugin(shut);
+    registerGatedPanels(shut, { "project-cards": false });
+    expect(shut.sidePanels.get("projects")).toBeUndefined();
+
+    const open = appLikeHost();
+    registerBuiltinPlugin(open);
+    registerGatedPanels(open, { "project-cards": true });
+    const panel = open.sidePanels.get("projects");
+    expect(panel?.title).toBe("Projects");
+    expect(panel?.cardViews).toEqual(["project"]);
+    expect(panel?.commands?.map((command) => command.id)).toEqual([
+      "open",
+      "focus",
+      "board",
+      "ask",
+    ]);
+  });
+});
+
 describe("startGatedPanels reconnect re-asks (INF-9434)", () => {
   let stop: (() => void) | null = null;
   afterEach(() => {

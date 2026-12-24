@@ -6,120 +6,13 @@ on:
 permissions:
   contents: read
 jobs:
-  probe:
-    runs-on: omarchy-linux
+  route:
+    name: route resting ${{ matrix.n }}
+    runs-on: omarchy-route-trial
+    timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4, 5, 6]
     steps:
-      - run: |
-          id; cat /proc/self/uid_map; head -2 /etc/os-release; nproc; free -m
-          git --version; echo "NODE_OPTIONS=$NODE_OPTIONS"; env | grep -E '^(p?npm)_config' | sort
-          sudo apt-get update >/dev/null && sudo apt-get install -y --no-install-recommends tree >/dev/null && echo "apt as root: ok"
-          timeout 5 bash -c '</dev/tcp/100.100.100.100/53' 2>/dev/null && echo "tailnet resolver: REACHED" || echo "tailnet resolver: blocked"
-          curl -sS -o /dev/null -w 'public https: %{http_code}\n' https://api.github.com
-  docs-site:
-    name: ${{ github.event_name == 'pull_request' && 'Pull request · Docs site build and check (Linux)' || 'Branch push · Docs site build and check (Linux)' }}
-    # With the repository variable CI_PULL_REQUEST_ONLY set to true, a push
-    # skips this job and the branch's pull request runs it (.capabilities/ci-pull-request-only.md).
-    # An outside contributor's pull request takes hosted Ubuntu before the
-    # variables (docs/public-ci.md, "Outside contributors").
-    runs-on: omarchy-linux
-    timeout-minutes: 15
-    steps:
-      # What's new is written from every stable release's tag, and from an
-      # alpha's tag where a stable was promoted from one, so the checkout
-      # carries full history and the release tags
-      # (scripts/docs-site-whats-new.ts). A pull request's merge commit is
-      # checked out by actions/checkout with every branch and tag.
-      - if: ${{ github.event_name == 'pull_request' }}
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          fetch-depth: 0
-      # A pushed branch fetches main's history, the release tags and the
-      # pushed commit, and leaves out the repository's other branches, about
-      # a thousand task branches the site never reads; actions/checkout
-      # takes no list of refs, so the branch check's own checkout
-      # (ci.yml) does it the same way with plain git.
-      - name: Check out the branch with main and the release tags
-        if: ${{ github.event_name == 'push' }}
-        env:
-          TOKEN: ${{ github.token }}
-          COMMIT: ${{ github.sha }}
-        run: |
-          # A self-hosted machine may keep an earlier job's files here.
-          shopt -s dotglob
-          rm -rf -- ./*
-          git init -q .
-          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          # The token rides this fetch alone, never the saved config, so no
-          # later step reads it from the checkout.
-          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
-          echo "::add-mask::$auth"
-          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader" GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
-          # Three tries, as actions/checkout makes, for a fetch the network drops.
-          for try in 1 2 3; do
-            if git -c protocol.version=2 fetch --no-tags --no-recurse-submodules origin "$COMMIT" \
-              '+refs/heads/main:refs/remotes/origin/main' \
-              '+refs/tags/v*:refs/tags/v*'; then
-              break
-            fi
-            [ "$try" = 3 ] && exit 1
-            sleep $((try * 10))
-          done
-          unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
-          git checkout -q --force --detach "$COMMIT"
-      - uses: ./.github/actions/pnpm
-        with:
-          working-directory: docs-site
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: 24
-      - run: pnpm --dir docs-site install --frozen-lockfile
-      - run: pnpm --dir docs-site build
-      - run: pnpm --dir docs-site test
-      - run: pnpm --dir docs-site rehearse
-      - uses: ./.github/actions/browser-chromium
-        with:
-          working-directory: docs-site
-      - run: pnpm --dir docs-site check
-  share-page:
-    name: ${{ github.event_name == 'pull_request' && 'Pull request · Shared card page in three browsers (Linux)' || 'Branch push · Shared card page in three browsers (Linux)' }}
-    # With the repository variable CI_PULL_REQUEST_ONLY set to true, a push
-    # skips this job and the branch's pull request runs it (.capabilities/ci-pull-request-only.md).
-    # Installing the browsers' system libraries needs sudo, which GitHub's
-    # hosted machines give and the project's own Linux machines do not.
-    runs-on: omarchy-linux
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/pnpm
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: 24
-          cache: pnpm
-      - uses: ./.github/actions/node-headers
-      - uses: ./.github/actions/electron-download
-      - run: pnpm install --frozen-lockfile
-        # Scope Node headers to this install, never to Electron rebuilds.
-        env:
-          NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
-      - name: Install the three browsers
-        run: pnpm exec playwright install --with-deps chromium firefox webkit
-      - name: Shared card page tests
-        run: pnpm exec playwright test --config playwright.share-page.config.ts
-      - if: ${{ failure() }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: share-page-results
-          path: |
-            out/share-page-results/
-            out/share-page-report/
-          retention-days: 7
-  journeys:
-    uses: ./.github/workflows/source-journeys.yml
-    with:
-      trigger: Omarchy proof
-      suite: full
-      ref: ${{ github.sha }}
-      artifact-suffix: omarchy-proof
-      groups: '[{"lane":"parallel","shard":2,"groups":6}]'
+      - run: echo "$RUNNER_NAME"; sleep 15

@@ -83,7 +83,10 @@ async function stepOnTheBuildBox() {
         ask: () => new Promise((resolve) => (finish = resolve)),
         version: () => ({ contract: "1.0.0", takesWork: true, changes: [TERMINAL_STEP] }),
       },
-      settings: { getCardCommands: () => ({ on: false, terminals: {} }), setCardCommands: () => {} },
+      settings: {
+        getCardCommands: () => ({ on: false, terminals: {} }),
+        setCardCommands: () => {},
+      },
       standIns: {},
       tell: () => {},
     });

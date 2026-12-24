@@ -14,7 +14,6 @@ import { WORDS_SWITCH_ACTIONS, type WordsPassed } from "@shared/wordsAuthority";
 import { loadImages } from "../attachments";
 import { inSeatCommands, seatTool } from "../axi/appToolWords";
 import { readCardPress } from "../connector/cardPress";
-import { cardCommandsHome } from "../terminalStep/cardCommandsHome";
 import type { CoreDispatch } from "../dispatcher";
 import { protectedPlaces } from "../files/fileReach";
 import { hostEnv } from "../hostEnv";
@@ -64,6 +63,7 @@ import { type BoundTool, bindTool } from "../session/tools";
 import type { TaskRecord } from "../storage/taskRecordTypes";
 import type { SettleRefusal } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
+import { cardCommandsHome } from "../terminalStep/cardCommandsHome";
 import { locateProject, renderLocated } from "../workspace/projectLocator";
 import {
   ANSWER_ONLY_REFUSAL,

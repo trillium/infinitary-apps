@@ -17,7 +17,7 @@ import type { StandIns } from "../standIns";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { TaskService } from "../tasks/taskService";
 import { CardCommandsHome, setCardCommandsHome } from "./cardCommandsHome";
-import { installedHere } from "./installedHere";
+import { localTerminals } from "./localTerminals";
 import { endOfDirectRun, runInTerminal } from "./opener";
 import { type TerminalStepComputer, TerminalSteps } from "./terminalSteps";
 
@@ -69,7 +69,7 @@ export function startTerminalSteps({
     save: (saved) => settings.setCardCommands(saved),
     computers,
     isHome: (id) => id === TERMINAL_HOME_ID,
-    localInstalled: () => installedHere(hostPlatform()),
+    localInstalled: () => localTerminals(hostPlatform()),
     ask: (id, channel, args) => workDevices.ask(id, channel, args),
   });
   setCardCommandsHome(cardCommands);

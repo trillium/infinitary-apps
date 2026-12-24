@@ -118,7 +118,9 @@ describe("Run in Terminal", () => {
     const f = setup({
       on: ["dev-1"],
       front: ["dev-1"],
-      computers: [{ id: "dev-1", name: "Build box", opens: false, connected: true, current: false }],
+      computers: [
+        { id: "dev-1", name: "Build box", opens: false, connected: true, current: false },
+      ],
     });
     expect(f.steps.check(f.press, "task-1")).toEqual({
       refused: "words",
@@ -221,7 +223,9 @@ describe("Run in Terminal", () => {
       opened: () => {},
       offerAgain: () => {},
       say: () => {},
-      computers: () => [{ id: "this-mac", name: "Studio", opens: true, connected: true, current: true }],
+      computers: () => [
+        { id: "this-mac", name: "Studio", opens: true, connected: true, current: true },
+      ],
       cardCommands: () => ({ on: false, terminal: () => "wezterm" }),
       end: async () => ({ status: "unknown" }),
       inFrontOf: () => true,
@@ -284,7 +288,9 @@ describe("Run on a computer", () => {
     await f.steps.start(f.press);
     expect(f.opened[0]?.computer).toBe("dev-1");
     expect(f.opened[0]?.run).toMatchObject({ direct: true, terminal: "wezterm", forward: false });
-    expect(f.said[0]).toBe("Started in a terminal on Build box. It runs at once, and the window closes when the command exits with status 0.");
+    expect(f.said[0]).toBe(
+      "Started in a terminal on Build box. It runs at once, and the window closes when the command exits with status 0.",
+    );
   });
 
   it("keeps today's press when the switch is off", () => {
@@ -296,11 +302,14 @@ describe("Run on a computer", () => {
     const f = setup({
       on: ["dev-1"],
       front: [],
-      computers: [{ id: "dev-1", name: "Build box", opens: true, connected: false, current: false }],
+      computers: [
+        { id: "dev-1", name: "Build box", opens: true, connected: false, current: false },
+      ],
     });
     expect(f.steps.check(f.press, "task-1", true)).toEqual({
       refused: "words",
-      words: "Build box is not connected, so nothing ran. Connect it, or copy the command and run it there.",
+      words:
+        "Build box is not connected, so nothing ran. Connect it, or copy the command and run it there.",
     });
   });
 

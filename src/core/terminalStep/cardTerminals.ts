@@ -21,6 +21,7 @@ export function installedTerminals(
   platform: NodeJS.Platform,
   found: (program: string) => string | undefined,
   systemOpens: () => boolean,
+  // i18n-exempt: macOS folder names, never drawn for a person
   appFolders: readonly string[] = ["/Applications", join(homedir(), "Applications")],
 ): CardTerminal[] {
   const has = (app: string) => appFolders.some((folder) => existsSync(join(folder, app)));
@@ -31,7 +32,10 @@ export function installedTerminals(
       "system",
     ];
   if (platform === "win32") return ["system"];
-  return [...(found("wezterm") ? (["wezterm"] as const) : []), ...(systemOpens() ? (["system"] as const) : [])];
+  return [
+    ...(found("wezterm") ? (["wezterm"] as const) : []),
+    ...(systemOpens() ? (["system"] as const) : []),
+  ];
 }
 
 /**
@@ -50,10 +54,19 @@ export function terminalOpenCommand(
     if (terminal === "wezterm")
       return {
         program: "/usr/bin/open",
-        args: [...(forward ? [] : ["-g"]), "-n", "-a", "WezTerm", "--args", "start", "--", "/bin/sh", file],
+        args: [
+          ...(forward ? [] : ["-g"]),
+          "-n",
+          "-a",
+          "WezTerm",
+          "--args",
+          "start",
+          "--",
+          "/bin/sh",
+          file,
+        ],
       };
-    if (terminal === "iterm")
-      return { program: "/usr/bin/open", args: ["-a", "iTerm", file] };
+    if (terminal === "iterm") return { program: "/usr/bin/open", args: ["-a", "iTerm", file] };
     return undefined;
   }
   if (platform === "linux" && terminal === "wezterm") {

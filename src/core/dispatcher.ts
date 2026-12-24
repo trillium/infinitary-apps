@@ -54,13 +54,13 @@ import { appearanceHandlers } from "./dispatcher/appearanceHandlers";
 import { automationHandlers } from "./dispatcher/automationHandlers";
 import { batchNameFiles, saveWithBatchName } from "./dispatcher/batchNameSave";
 import { browserHandlers, NO_TASK_BROWSERS } from "./dispatcher/browserHandlers";
+import { cardCommandsHandlers } from "./dispatcher/cardCommandsHandlers";
 import { cardMediaHandlers } from "./dispatcher/cardMedia";
 import {
   type CoreHandlers,
   catalogLines,
   createCatalogDispatch,
 } from "./dispatcher/catalogDispatch";
-import { cardCommandsHandlers } from "./dispatcher/cardCommandsHandlers";
 import { ChangeLines } from "./dispatcher/changeLines";
 import { connectorHandlers } from "./dispatcher/connectorHandlers";
 import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";

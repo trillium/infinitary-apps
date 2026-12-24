@@ -206,7 +206,7 @@ export async function runInTerminal(
     });
     const open = options.standIn
       ? { program: options.standIn, args: [file] }
-      : ((run.terminal &&
+      : (run.terminal &&
           // A terminal the computer no longer has is the system's own, never a run that opens nothing.
           installedTerminals(options.platform, onPath(env), () => true).includes(run.terminal) &&
           terminalOpenCommand(
@@ -216,7 +216,7 @@ export async function runInTerminal(
             run.forward === true,
             onPath(env),
           )) ||
-        openCommand(file, options.platform, env, onPath(env)));
+        openCommand(file, options.platform, env, onPath(env));
     if (!open) return { status: "no-terminal" };
     if (!(await started(open, env))) return { status: "no-terminal" };
     if (windows) {

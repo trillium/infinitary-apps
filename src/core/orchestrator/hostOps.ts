@@ -41,9 +41,9 @@ import {
 import type { CrewStop } from "@shared/tasks";
 import { TERMINAL_STEP_OP } from "@shared/terminalStep";
 import { askedFromAView, askingViewLists } from "../askedFromAView";
-import { CARD_COMMANDS_ANYWHERE } from "../connection/terminalStepCompatibility";
 import { connectorNow } from "../askedFromTheCommand";
 import { inSeatCommands, seatTool } from "../axi/appToolWords";
+import { CARD_COMMANDS_ANYWHERE } from "../connection/terminalStepCompatibility";
 import { ConnectorGrantRefused, lacksToEnd } from "../connector/grants";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";

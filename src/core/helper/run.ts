@@ -141,7 +141,7 @@ import {
 import { keptRoots, runKeptJobHere } from "../tasks/keptRunning";
 import { FIRST_MATE_LEFT_DIR } from "../tasks/leftBehind";
 import { leftBehindHere } from "../tasks/leftoverPrograms";
-import { installedHere } from "../terminalStep/installedHere";
+import { localTerminals } from "../terminalStep/localTerminals";
 import { endOfDirectRun, runInTerminal } from "../terminalStep/opener";
 import { keepWorkBelowUi } from "../workPriority";
 import { deleteTree } from "../workspace/deleteTree";
@@ -1211,7 +1211,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       }
       if (channel === TERMINAL_LIST_ORDER) {
         cardCommandOrders[TERMINAL_LIST_ORDER].request.parse(args);
-        return installedHere(hostPlatform());
+        return localTerminals(hostPlatform());
       }
       if (channel === FSEVENTSD_AUTO_OFF_ORDER) {
         resourceOrders[FSEVENTSD_AUTO_OFF_ORDER].request.parse(args);

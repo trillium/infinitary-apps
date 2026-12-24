@@ -38,9 +38,7 @@ export class CardCommandsHome {
   /** The terminal a press on `computerId` opens: the person's pick, else WezTerm, which the computer replaces with the system's own when it lacks it. */
   terminal(computerId: string): CardTerminal {
     const known = this.installed.get(computerId);
-    return (
-      this.deps.saved().terminals[computerId] ?? (known ? defaultTerminal(known) : "wezterm")
-    );
+    return this.deps.saved().terminals[computerId] ?? (known ? defaultTerminal(known) : "wezterm");
   }
 
   /** A computer as the button's label and a press read it, or undefined for one the home does not know. */

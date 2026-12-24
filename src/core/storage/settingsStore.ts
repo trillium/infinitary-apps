@@ -14,6 +14,7 @@ import {
   allowanceReaderOffersSchema,
 } from "@shared/allowanceReader";
 import { ownStylesSchema } from "@shared/ambientOwn";
+import { type ApprovalMode, approvalModeSchema, DEFAULT_APPROVAL_MODE } from "@shared/approvalMode";
 import {
   type CardCommandsSaved,
   cardCommandsSavedSchema,

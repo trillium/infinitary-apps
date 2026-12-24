@@ -56,7 +56,9 @@ function runOnLabel(item: Record<string, unknown>, reads: TerminalStepReads): un
   if (!reads.anywhere) return item;
   let on: string[];
   try {
-    on = terminalStepPressSchema.parse(JSON.parse(String((item.effect as { arg?: unknown }).arg))).on;
+    on = terminalStepPressSchema.parse(
+      JSON.parse(String((item.effect as { arg?: unknown }).arg)),
+    ).on;
   } catch {
     return item;
   }
@@ -139,7 +141,9 @@ export function terminalStepFor(value: unknown, reads: TerminalStepReads): unkno
  * turns only on the computers it stands in front of, in any order.
  */
 function readsKey(reads: TerminalStepReads): string {
-  return reads.reads ? `${reads.anywhere ? "anywhere " : ""}${JSON.stringify([...reads.here].sort())}` : "";
+  return reads.reads
+    ? `${reads.anywhere ? "anywhere " : ""}${JSON.stringify([...reads.here].sort())}`
+    : "";
 }
 
 /** A frame parsed from its text with its terminal steps as this window reads them. */

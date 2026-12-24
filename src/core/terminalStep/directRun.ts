@@ -1,6 +1,5 @@
 import { execFile } from "node:child_process";
-import { rm } from "node:fs/promises";
-import { readFile } from "node:fs/promises";
+import { readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { DIRECT_WAIT_MS, outputTail, type TerminalStepResult } from "@shared/terminalStep";
 
@@ -57,7 +56,8 @@ export function directWatch(
   const started = Date.now();
   let hidden = 0;
   return async (dir) => {
-    const output = async () => outputTail(await readFile(join(dir, "output"), "utf8").catch(() => ""));
+    const output = async () =>
+      outputTail(await readFile(join(dir, "output"), "utf8").catch(() => ""));
     const tty = (await readFile(join(dir, "tty"), "utf8").catch(() => "")).trim();
     const running = await readFile(join(dir, "running"), "utf8").then(
       () => true,

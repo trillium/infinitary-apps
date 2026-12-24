@@ -70,7 +70,10 @@ export type TerminalStepsHost = {
  */
 export class TerminalSteps {
   /** The computer each pressed step opens on, from its click's check to its start. */
-  private readonly chosen = new Map<string, { computer: string; direct: boolean; forward: boolean }>();
+  private readonly chosen = new Map<
+    string,
+    { computer: string; direct: boolean; forward: boolean }
+  >();
   /** A local terminal and a paired window cannot claim the same step. */
   private readonly running = new Map<string, StepReceipt>();
 
@@ -157,9 +160,15 @@ export class TerminalSteps {
     const pick = pickComputer(on, here, states);
     if (!pick) return { refused: "changed" };
     if (!pick.connected)
-      return { refused: "words", words: m.cardRequiredActionTerminalOffline({ computer: pick.name }) };
+      return {
+        refused: "words",
+        words: m.cardRequiredActionTerminalOffline({ computer: pick.name }),
+      };
     if (!pick.current)
-      return { refused: "words", words: m.cardRequiredActionTerminalOlder({ computer: pick.name }) };
+      return {
+        refused: "words",
+        words: m.cardRequiredActionTerminalOlder({ computer: pick.name }),
+      };
     this.chosen.set(taskId, { computer: pick.id, direct: true, forward: here.includes(pick.id) });
     return undefined;
   }
@@ -251,7 +260,9 @@ export class TerminalSteps {
       // A direct run that came back waiting goes on, so the card is offered again and the run's end is heard by its id.
       while (result.status === "waiting") {
         this.waiting(press.task, action, computer, result);
-        result = await this.host.end(computerId, run.runId).catch(() => ({ status: "unknown" }) as const);
+        result = await this.host
+          .end(computerId, run.runId)
+          .catch(() => ({ status: "unknown" }) as const);
       }
     } catch {
       result = { status: "unknown" };

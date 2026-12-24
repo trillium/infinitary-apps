@@ -755,6 +755,7 @@ The routes:
 Only its first command, the refusal in CI mode, stops it.
 
 A crewmate runs `pnpm check:changed` (`scripts/check-changed.ts`, INF-2588 fix 1) before every push, on a CI-mode computer or not: Biome on the files its branch changed, the design adherence lint on the changed renderer files, every node script `pnpm check` runs (its project lints and generated-file `--check` scripts, read from `package.json`), the pull request's release-notes check once the branch has a commit, the size headroom ("The size check's warning line"), the phone contract flag ("What a pull request runs"), and the whole-project typecheck.
+In a checkout that has `.capabilities`, the fork's ledger, `node .capabilities/name-landed.mjs --check` runs from the same base each time the release-notes check does, so a change whose ledger entry the landing job could not use fails before the push (`.capabilities/README.md`, "Keeping it current").
 They run side by side, as many at once as the job has cores (`scripts/job-cores.ts`) and its computer's memory holds at 2 GiB a step, room for the largest, so a lint or a missing release note fails before the push instead of in the pull request's check.
 A step that loads the app through a Vite module runner holds about 0.9 GB, so cores alone are no bound: an 11-core, 9 GB Linux guest with no swap runs four at once, where eleven ran it out of memory beside the test files sharing it.
 Started all at once they hold more memory than the two-processor Linux runner has beside the tests it runs.

@@ -1,5 +1,5 @@
 import { execFileSync, spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { matchesGlob, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { batchBase } from "./affected-phone.ts";
@@ -267,6 +267,8 @@ export function recheckSteps(recheck: { moved: boolean; changed: readonly string
   return recheck.moved ? "typecheck" : "none";
 }
 
+const FORK_LEDGER = ".capabilities/name-landed.mjs";
+
 const TYPECHECK: Step = { label: "typecheck", command: "node", args: ["scripts/typecheck.ts", "--pretty"] };
 
 const NOTES_RECHECK: Record<NotesRecheck, string> = {
@@ -334,8 +336,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       command: "node",
       args: ["scripts/release-notes.ts", "change", "--base", base],
     };
+    // It reads the branch's commits, as the release-notes check does, so it runs whenever that runs.
+    const forkLedger: Step[] = existsSync(FORK_LEDGER)
+      ? [{ label: "fork ledger", command: "node", args: [FORK_LEDGER, "--check", base] }]
+      : [];
     // It takes about two seconds and 200 MB, so it needs no place of its own.
-    if (notes) steps.push(releaseNotes);
+    if (notes) steps.push(releaseNotes, ...forkLedger);
     if (scope === "typecheck") steps.push(TYPECHECK);
     if (scope === "full") {
       const biome = biomeStep(files);
@@ -359,7 +365,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       // branch's first one; before that there is nothing to push. The pass
       // keeps the commit it read (`recordProof`), so a later run checks again
       // when the commits change and the working copy does not.
-      if (base !== head) steps.push(releaseNotes);
+      if (base !== head) steps.push(releaseNotes, ...forkLedger);
       else console.log("check:changed: no commit since the base yet, so the release-notes check waits");
       // The branch check's size headroom, against the same base, uncommitted
       // edits included.

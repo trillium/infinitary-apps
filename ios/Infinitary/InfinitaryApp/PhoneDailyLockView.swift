@@ -58,6 +58,7 @@ private struct PhoneDailyLockWindow: UIViewRepresentable {
             let root = AnyView(PhoneDailyLockView(session: session)
                 .environment(appearance).environment(\.scenePhase, phase).font(PhoneFont.body).tint(PhoneTheme.accent)
                 .foregroundStyle(PhoneTheme.text))
+            host?.confirm = { Task { await session.confirmDailyLock() } }
             if let host {
                 host.rootView = root
             } else {
@@ -65,6 +66,7 @@ private struct PhoneDailyLockWindow: UIViewRepresentable {
                 let cover = UIWindow(windowScene: scene)
                 cover.windowLevel = .alert + 1
                 let made = Host(rootView: root)
+                made.confirm = { Task { await session.confirmDailyLock() } }
                 host = made
                 cover.rootViewController = made
                 cover.accessibilityViewIsModal = true
@@ -78,9 +80,17 @@ private struct PhoneDailyLockWindow: UIViewRepresentable {
         }
     }
 
-    /// A first responder of the cover's own, so its window has one to give the keys to.
+    /// A first responder of the cover's own, so its window has one to give the keys to. Return is a UIKit key
+    /// command, as the card's chords are: a SwiftUI shortcut never fires in a window made by hand.
     final class Host: UIHostingController<AnyView> {
+        var confirm: (() -> Void)?
         override var canBecomeFirstResponder: Bool { true }
+        override var keyCommands: [UIKeyCommand]? {
+            let command = UIKeyCommand(input: "\r", modifierFlags: [], action: #selector(confirmByKey))
+            command.wantsPriorityOverSystemBehavior = true
+            return [command]
+        }
+        @objc private func confirmByKey() { confirm?() }
         override func viewDidAppear(_ animated: Bool) { super.viewDidAppear(animated); becomeFirstResponder() }
     }
 
@@ -134,7 +144,6 @@ struct PhoneDailyLockView: View {
                 .font(PhoneFont.subheadline).foregroundStyle(PhoneTheme.secondary)
             Button(PhoneMessages.phoneDailyLockConfirm()) { Task { await session.confirmDailyLock() } }
                 .buttonStyle(PhoneChoiceStyle(.primary))
-                .keyboardShortcut(.defaultAction)
                 .accessibilityIdentifier("daily-lock-confirm")
             Text(PhoneMessages.phoneDailyLockCrew(count: session.projectPills.working))
                 .font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted)

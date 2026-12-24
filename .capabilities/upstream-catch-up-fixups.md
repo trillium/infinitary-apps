@@ -61,6 +61,8 @@ c8823ea9c also keeps four merged files under the 1,800-line warning line. It cha
 
 Take upstream's version of the lines 9194a0b66, 7062dd69e, 0819078be and 42fea9674 change.
 
+A merge that reaches upstream's 96f990a75 conflicts in src/core/claude/claudeModelCatalog.test.ts on its vitest import line, beside the two imports 42fea9674 added. The fork has no lines of its own in that file, so take upstream's file whole.
+
 Before restoring something a merge drops, look for the upstream commit that removed it: a rule upstream wrote and then deleted is not a fork feature. The merge of a5f3b9c006 had first kept one and then took it out: upstream's own old rule that only Claude runs a crewmate outside Full access.
 
 The fork's first mate tools weigh more than upstream's, so in codingSession.summaryFits.test.ts and codingSession.roomCut.test.ts the message after a failed summary is 1,000 tokens, not a whole 10,000-token step, which no longer fits the window there. Keep the small message when upstream changes those tests. The window test in codingSession.roomCut.test.ts is also filled with short exchanges first, so the stretch where a trimmed reply's message still goes does not close when a tool's words change, and it reads the turn after the first cut one. That fill sends some two hundred messages, so the test has 30 seconds, as its slow siblings do; on a busy CI runner it passed the default 5.

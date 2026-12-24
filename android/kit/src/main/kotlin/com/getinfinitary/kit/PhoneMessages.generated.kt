@@ -1845,7 +1845,7 @@ object PhoneMessages {
     fun `cursorlessPanelCardMeaning`(): String = PhoneWords.format("cursorlessPanelCardMeaning", listOf())
     fun `cursorlessPanelCardNoMatch`(): String = PhoneWords.format("cursorlessPanelCardNoMatch", listOf())
     fun `cursorlessPanelCardNote1`(): String = PhoneWords.format("cursorlessPanelCardNote1", listOf())
-    fun `cursorlessPanelCardNote2`(): String = PhoneWords.format("cursorlessPanelCardNote2", listOf())
+    fun `cursorlessPanelCardNote2`(`form`: String): String = PhoneWords.format("cursorlessPanelCardNote2", listOf(`form`))
     fun `cursorlessPanelCardNote3`(): String = PhoneWords.format("cursorlessPanelCardNote3", listOf())
     fun `cursorlessPanelCardNote4`(): String = PhoneWords.format("cursorlessPanelCardNote4", listOf())
     fun `cursorlessPanelCardNote5`(): String = PhoneWords.format("cursorlessPanelCardNote5", listOf())

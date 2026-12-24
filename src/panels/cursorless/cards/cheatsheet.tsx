@@ -4,7 +4,14 @@ import type { CheatsheetItem, CheatsheetSection } from "../data";
 import * as m from "../messages.generated";
 import styles from "../panel.css";
 import { useWords, type WordsView } from "../useWords";
-import { filterSections, itemMatches, matchingKeys, onlyOn, spokenParts } from "../words";
+import {
+  filterSections,
+  itemMatches,
+  matchingKeys,
+  onlyOn,
+  sentenceStart,
+  spokenParts,
+} from "../words";
 
 /**
  * The Cursorless cheatsheet (docs/hats.md, "The cheatsheet"): the panel's one
@@ -120,6 +127,8 @@ export default function CursorlessCheatsheet({ card, reads }: PanelProps) {
     [data, hats, query],
   );
   const keys = useMemo(() => matchingKeys(data.hatModeKeys, query), [data, query]);
+  // A Talon file that gives snip make no words leaves nothing to refuse by voice, so its note goes too.
+  const snipMake = data.actionWords.generateSnippet;
   const nothing =
     sections.length === 0 &&
     box.length === 0 &&
@@ -198,7 +207,9 @@ export default function CursorlessCheatsheet({ card, reads }: PanelProps) {
         <Block title={m.cursorlessPanelCardNotes()}>
           <ul className="fm-cheatsheet-notes">
             <li>{m.cursorlessPanelCardNote1()}</li>
-            <li>{m.cursorlessPanelCardNote2()}</li>
+            {snipMake ? (
+              <li>{m.cursorlessPanelCardNote2({ form: sentenceStart(snipMake) })}</li>
+            ) : null}
             <li>{m.cursorlessPanelCardNote3()}</li>
             <li>{m.cursorlessPanelCardNote4()}</li>
             {source === "own" ? null : <li>{m.cursorlessPanelCardNote5()}</li>}

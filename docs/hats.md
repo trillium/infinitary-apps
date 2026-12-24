@@ -197,6 +197,7 @@ The hats' colours are the `--hat-*` tokens of `src/renderer/src/design/tokens/co
 
 Cursorless's own help page lists what its spoken commands do; the Cursorless panel, `src/panels/cursorless/`, lists what they do in this window.
 It is an app panel folder on the right rail, open only while the Cursorless switch and the Cheatsheet panel switch of Settings → Keyboard → Cursorless are both on (`gate: "cursorless-cheatsheet"`, `docs/ui-plugins.md`, "A folder that waits on a gate").
+Its manifest declares no presence of its own, so the rail draws it the moment its gate opens, as it does Activity, rather than waiting for its page to say it shows (`rail.show`).
 The Cheatsheet panel switch is a saved row of its own, `settings.cursorlessCheatsheet` (`src/shared/cursorlessCheatsheet.ts`), read and written through `inf:settings:cursorless-cheatsheet:get` and `:set`, pushed whole on `inf:settings:cursorless-cheatsheet`, and on in every home.
 It is never a key of `settings.hats`, which is strict: a build that did not know the key would read the row as unreadable and reset the hat colors and shapes.
 The first mate reaches it through the `cursorless-cheatsheet` line of the action catalog; a panel cannot read or change it.

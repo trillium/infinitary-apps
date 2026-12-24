@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { AsyncLocalStorage } from "node:async_hooks";
 
 /**
@@ -46,13 +47,16 @@ export function countedGitHubCalls(
 ): typeof fetch {
   // Each API address and resource (core, search, graphql) has its own allowance.
   const tallies = new Map<string, Tally>();
-  const count = (input: RequestInfo | URL, response: Response) => {
+  const count = (input: RequestInfo | URL, init: RequestInit | undefined, response: Response) => {
     const used = Number(response.headers.get("x-ratelimit-used") ?? Number.NaN);
     const reset = Number(response.headers.get("x-ratelimit-reset") ?? Number.NaN);
     if (!Number.isFinite(used) || !Number.isFinite(reset)) return;
     const url = new URL(input instanceof Request ? input.url : String(input));
     const resource = response.headers.get("x-ratelimit-resource") ?? "core";
-    const key = `${url.host} ${resource}`;
+    // Each account signed in to one host has its own allowance, so a signed call is tallied apart by a short piece of its sign-in's digest.
+    const authorization = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined)).get("authorization");
+    const account = authorization ? ` ${createHash("sha256").update(authorization).digest("base64url").slice(0, 6)}` : "";
+    const key = `${url.host} ${resource}${account}`;
     let tally = tallies.get(key);
     // A slow answer from the last window: its used count and its "spent" are not this one's.
     if (tally && reset < tally.reset) return;
@@ -94,7 +98,7 @@ export function countedGitHubCalls(
   const counted = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const response = await base(input, init);
     try {
-      count(input, response);
+      count(input, init, response);
     } catch (error) {
       // A full disk must not turn an answered request, a merge among them, into a failed one.
       console.warn("[forge] could not count a GitHub call:", error);

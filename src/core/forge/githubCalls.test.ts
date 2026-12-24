@@ -41,9 +41,9 @@ function setup() {
   return {
     counted,
     lines,
-    call: async (answer: Answer, fetcher: typeof fetch = counted) => {
+    call: async (answer: Answer, fetcher: typeof fetch = counted, init?: RequestInit) => {
       next = answer;
-      await fetcher(URL_);
+      await fetcher(URL_, init);
     },
     pass: (ms: number) => {
       now += ms;
@@ -94,6 +94,16 @@ describe("the GitHub calls log", () => {
       `${HEADLINE} 1 of 5000, ${later} 1 counted, 0 unchanged and 0 refused: other 1`,
       `${HEADLINE} 5000 of 5000, ${later} 2 counted, 0 unchanged and 0 refused: other 2`,
     ]);
+  });
+
+  it("keeps two accounts on one host apart, so one account's count does not hide the other's", async () => {
+    const { lines, call } = setup();
+    await call({ used: 100 }, undefined, { headers: { authorization: "token one" } });
+    await call({ used: 40 }, undefined, { headers: { authorization: "token two" } });
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toMatch(/^api\.github\.com core [A-Za-z0-9_-]{6}: used 100 of 5000, /);
+    expect(lines[1]).toMatch(/^api\.github\.com core [A-Za-z0-9_-]{6}: used 40 of 5000, /);
+    expect(lines[0].split(":")[0]).not.toBe(lines[1].split(":")[0]);
   });
 
   it("keeps GraphQL's allowance apart from the REST one", async () => {

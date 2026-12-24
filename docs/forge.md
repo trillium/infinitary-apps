@@ -2516,6 +2516,7 @@ The app builds a new client for each call, so the store lives in the home's forg
 
 Every program signed in as the same person shares one hourly allowance, and GitHub names no caller, so the app tallies its own calls (`src/core/forge/githubCalls.ts`) and writes them to `forges/github-calls.log` in the data folder, a file that keeps its newest lines.
 A line holds GitHub's own `X-RateLimit-Used` and limit for one allowance (the REST `core` one and GraphQL's are separate), the time it resets, when the app's count for that window began, and its calls since then by the part that made them.
+Each account signed in to a host has its own allowance, so a call made with an account's sign-in is tallied on its own line, marked by a six-character piece of that sign-in's digest; an unsigned call keeps the plain line.
 Unchanged (304) answers and calls refused because the allowance is spent are counted apart, since neither raises GitHub's used count.
 Used above the app's count is what other programs spent, or what this app spent before the count began: a restart starts the count again.
 `GET /rate_limit` is not read, because it reports a different counter from the one GitHub enforces.

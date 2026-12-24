@@ -97,7 +97,7 @@ test("a message ending in a line ender is tinted, then sends without the word; a
   const heard = vi.spyOn(voiceController, "finish").mockResolvedValue("spoken aloud bravely");
   useShellStore.setState({ recording: true, voiceField: null });
   useShellStore.getState().acceptRecording();
-  await expect.poll(() => field().value).toBe("spoken aloud bravely");
+  await expect.poll(() => field().value).toBe("spoken aloud bravely ");
   await expect.poll(waiting).toBe(true);
   heard.mockRestore();
   await clear();

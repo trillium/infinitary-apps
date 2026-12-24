@@ -65,7 +65,7 @@ test("a line to a crewmate ending in a line ender sends without the word, and a 
   // Section: words from the built-in dictation start the wait.
   await userEvent.click(field);
   focusedDictationField()?.insert("spoken aloud bravely");
-  await expect.element(field).toHaveValue("spoken aloud bravely");
+  await expect.element(field).toHaveValue("spoken aloud bravely ");
   await expect.poll(waiting).toBe(true);
   await clear();
 

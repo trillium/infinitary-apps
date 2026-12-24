@@ -71,7 +71,7 @@ test("a card's reply ending in a line ender sends without the word, and a refuse
   // Section: words from the built-in dictation start the wait.
   await userEvent.click(box());
   focusedDictationField()?.insert("spoken aloud bravely");
-  expect(box().value).toBe("spoken aloud bravely");
+  expect(box().value).toBe("spoken aloud bravely ");
   await expect.poll(waiting).toBe(true);
   await clear();
 

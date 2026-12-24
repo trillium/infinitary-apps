@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "morning-note-digest",
+      "kind": "feature",
+      "title": "Get one morning note for the notes that ask you nothing",
+      "body": "Each morning, the notes from the day before that ask you nothing come together in one note, Notes from yesterday: one line each, with a link to its task, and every note's words folded below. Those notes then leave your stack and their tasks close. A note that names work still to do, or whose task has another card up, stays where it is. Turn it off with Daily note digest in the Uses list on the Models board in Settings → Intelligence. A note's Done button now reads Got it while another card about its task waits, so pressing it no longer takes that card away.",
+      "area": "cards",
+      "provenance": {
+        "origin": "change"
+      },
+      "picture": {
+        "dark": "morning-note-digest-dark.webp",
+        "light": "morning-note-digest-light.webp",
+        "alt": "The Notes from yesterday card says three notes from yesterday asked nothing, lists each with its task's key and title, and folds What each note said under them, above Got it."
+      },
+      "docsSite": ["cards-and-decisions"]
+    }
+  ],
+  "exclusions": []
+}

@@ -38309,6 +38309,49 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Copy`;
   }
+  function cardNoteDigestOpening(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Öñé ñöţé ƒŕöɱ ýéšţéŕðáý ášķéð ýöû ñöţĥîñĝ. Îţš ŵöŕðš áŕé ĥéŕé, áñð îţš ţášķ çļöšéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[${count} ñöţéš ƒŕöɱ ýéšţéŕðáý ášķéð ýöû ñöţĥîñĝ. Ţĥéîŕ ŵöŕðš áŕé ĥéŕé, áñð ţĥéîŕ ţášķš çļöšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮One note from yesterday asked you nothing. Its words are here, and its task closes.‬`;
+          default:
+            return `${count}‮ notes from yesterday asked you nothing. Their words are here, and their tasks close.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `One note from yesterday asked you nothing. Its words are here, and its task closes.`;
+      default:
+        return `${count} notes from yesterday asked you nothing. Their words are here, and their tasks close.`;
+    }
+  }
+  function cardNoteDigestTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñöţéš ƒŕöɱ ýéšţéŕðáý ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Notes from yesterday‬`;
+    }
+    return `Notes from yesterday`;
+  }
+  function cardNoteDigestWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥáţ éáçĥ ñöţé šáîð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮What each note said‬`;
+    }
+    return `What each note said`;
+  }
   function cardNoteDiscardHint() {
     switch (currentLanguage()) {
       case "ar":
@@ -160308,6 +160351,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `At a merge request, compare the card, changed file names and counts, task origin, review and your words with your standing directions. No diff is sent.`;
   }
+  function settingsDecisionUseNoteDigestName() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ðáîļý ñöţé ðîĝéšţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Daily note digest‬`;
+    }
+    return `Daily note digest`;
+  }
+  function settingsDecisionUseNoteDigestReads() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Éáçĥ ɱöŕñîñĝ, ţĥé ñöţéš ƒŕöɱ ţĥé ðáý ƀéƒöŕé ţĥáţ ášķ ýöû ñöţĥîñĝ ĝö îñţö öñé ñöţé, öñé ļîñé éáçĥ, áñð ţĥéîŕ ţášķš çļöšé. Å ñöţé ţĥáţ ñáɱéš ŵöŕķ šţîļļ ţö ðö, öŕ ŵĥöšé ţášķ ĥáš áñöţĥéŕ çáŕð öþéñ, šţáýš öûţ. Îţ ŕéáðš éáçĥ šûçĥ ñöţé'š ţîţļé áñð ŵöŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each morning, the notes from the day before that ask you nothing go into one note, one line each, and their tasks close. A note that names work still to do, or whose task has another card open, stays out. It reads each such note's title and words.‬`;
+    }
+    return `Each morning, the notes from the day before that ask you nothing go into one note, one line each, and their tasks close. A note that names work still to do, or whose task has another card open, stays out. It reads each such note's title and words.`;
+  }
   function settingsDecisionUseReplyChecksName() {
     switch (currentLanguage()) {
       case "ar":
@@ -161282,6 +161343,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮outside the allowed job‬`;
     }
     return `outside the allowed job`;
+  }
+  function settingsDecisionsAnswerNoteFinished() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ñöţĥîñĝ ļéƒţ ţö ðö ~~~~~~]`;
+      case "ar-XB":
+        return `‮nothing left to do‬`;
+    }
+    return `nothing left to do`;
+  }
+  function settingsDecisionsAnswerNoteUnfinished() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ŵöŕķ šţîļļ ţö ðö ~~~~~~]`;
+      case "ar-XB":
+        return `‮work still to do‬`;
+    }
+    return `work still to do`;
   }
   function settingsDecisionsAnswerOpeningSays() {
     switch (currentLanguage()) {
@@ -282147,6 +282226,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardNoteCommentLabel,
     cardNoteCopied,
     cardNoteCopy,
+    cardNoteDigestOpening,
+    cardNoteDigestTitle,
+    cardNoteDigestWords,
     cardNoteDiscardHint,
     cardNoteEdit,
     cardNoteEditUnavailable,
@@ -285614,6 +285696,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionUseKindReads,
     settingsDecisionUseMergeName,
     settingsDecisionUseMergeReads,
+    settingsDecisionUseNoteDigestName,
+    settingsDecisionUseNoteDigestReads,
     settingsDecisionUseReplyChecksName,
     settingsDecisionUseReplyChecksReads,
     settingsDecisionUseReviewerName,
@@ -285645,6 +285729,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionsAnswerEventUnrelated,
     settingsDecisionsAnswerJobInside,
     settingsDecisionsAnswerJobOutside,
+    settingsDecisionsAnswerNoteFinished,
+    settingsDecisionsAnswerNoteUnfinished,
     settingsDecisionsAnswerOpeningSays,
     settingsDecisionsAnswerOpeningUnsaid,
     settingsDecisionsAnswerOpeningUnsure,
@@ -289919,6 +290005,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardNoteCommentLabel": [],
     "cardNoteCopied": [],
     "cardNoteCopy": [],
+    "cardNoteDigestOpening": ["count"],
+    "cardNoteDigestTitle": [],
+    "cardNoteDigestWords": [],
     "cardNoteDiscardHint": [],
     "cardNoteEdit": [],
     "cardNoteEditUnavailable": [],
@@ -293386,6 +293475,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionUseKindReads": [],
     "settingsDecisionUseMergeName": [],
     "settingsDecisionUseMergeReads": [],
+    "settingsDecisionUseNoteDigestName": [],
+    "settingsDecisionUseNoteDigestReads": [],
     "settingsDecisionUseReplyChecksName": [],
     "settingsDecisionUseReplyChecksReads": [],
     "settingsDecisionUseReviewerName": [],
@@ -293417,6 +293508,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionsAnswerEventUnrelated": [],
     "settingsDecisionsAnswerJobInside": [],
     "settingsDecisionsAnswerJobOutside": [],
+    "settingsDecisionsAnswerNoteFinished": [],
+    "settingsDecisionsAnswerNoteUnfinished": [],
     "settingsDecisionsAnswerOpeningSays": [],
     "settingsDecisionsAnswerOpeningUnsaid": [],
     "settingsDecisionsAnswerOpeningUnsure": [],

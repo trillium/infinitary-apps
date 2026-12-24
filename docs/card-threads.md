@@ -872,3 +872,21 @@ A snoozed card's place is `aside` with `until` (`ownPlace`), and `cardPlaceWords
 The list's put-aside fold, command search and the Tasks rows say "Snoozed until" its time; the card's task stays under Waiting on you.
 `emit_card` refuses an author's button with the id `snooze`, which is the app's own.
 Snooze is never a footer button, so it ends no work and the corner stays the one way a card leaves without an answer (`docs/card-authoring.md`).
+
+## The morning digest
+
+Each morning, the crewmates' notes from the day before that ask the captain nothing go into one first mate note, and their tasks close.
+`src/core/decisions/noteDigest.ts` owns it: `NoteDigest.tick` runs on the shared tick and at boot, once a local day from 7:00 AM (`NOTE_DIGEST_HOUR`; a development run's `INFINITARY_NOTE_DIGEST_HOUR` names another hour), and the `note-digest-day` settings row keeps the day it last ran, written in the same commit as the digest note.
+It reads the crewmate notes on the stack whose newest offer (`CardService.shownAt`) fell on the day before, by the local clock; an older note stays where it is.
+Typed facts keep a note out without asking about it: another open card asks about its task (`asksAbout`); it carries steps, an after-merge list or a live attachment, or asks, continues or awaits its author; it is snoozed; a reply under it waits on its author; or its task holds a step for the captain, waits in the backlog (`backlogSince`), or has a turn starting or running (`activity`).
+The `note-digest` decision use then reads each other note's title and whole words, folded sections included, and answers `finished`, `unfinished` or `unclear`; only `finished` goes in, so a note that names work still to do stays open.
+The digest goes up through `CardService.addRecordedFirstmateNote`: one line per note, its task's key, which links to the task, and its title, then every note's words under a fold.
+Only then is each note read through its own button as the app's press (`CrewSupervisor.readForDigest`, `CardService.pressNote` by `host`): Done on an answer note closes its task answered, and Got it on any other tells its crewmate as the captain's Got it does, and its task closes when the crewmate reports finished.
+The digest never withdraws a note: its author's withdrawal of an answer note would reopen the message it answered.
+A morning whose every question failed posts nothing and asks again an hour later, until the day ends; a failed question about one note leaves that note out.
+Turning off Daily note digest in the Uses list on the Models board in Settings → Intelligence stops it: no note is read and none goes up.
+
+### Done waits on the task's other cards
+
+`CardService.answerNoteForTask` names no answer note while another open card with choices is about the same task, its own or its reviewer's.
+Done closes the task, and a closing task's cards come down (`retireTaskCards`), which would take an unanswered plan card with it; so that note reads Got it until the other card is answered.

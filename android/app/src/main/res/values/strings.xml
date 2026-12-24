@@ -1193,6 +1193,12 @@
     <string name="cardNoteCommentLabel">Comment on this part</string>
     <string name="cardNoteCopied">Copied</string>
     <string name="cardNoteCopy">Copy</string>
+    <plurals name="cardNoteDigestOpening">
+        <item quantity="one">One note from yesterday asked you nothing. Its words are here, and its task closes.</item>
+        <item quantity="other">%1$s notes from yesterday asked you nothing. Their words are here, and their tasks close.</item>
+    </plurals>
+    <string name="cardNoteDigestTitle">Notes from yesterday</string>
+    <string name="cardNoteDigestWords">What each note said</string>
     <string name="cardNoteDiscardHint">Cancel discards your comment. Queue keeps it.</string>
     <string name="cardNoteEdit">Edit</string>
     <string name="cardNoteEditUnavailable">Editing is unavailable in this view</string>
@@ -6420,6 +6426,8 @@
     <string name="settingsDecisionUseKindReads">Each new task runs on a model that fits the work, so easy tasks spend less of your plan\'s allowance. It reads the task\'s title, goal and your words, its project and related work.</string>
     <string name="settingsDecisionUseMergeName">Merge under your directions</string>
     <string name="settingsDecisionUseMergeReads">At a merge request, compare the card, changed file names and counts, task origin, review and your words with your standing directions. No diff is sent.</string>
+    <string name="settingsDecisionUseNoteDigestName">Daily note digest</string>
+    <string name="settingsDecisionUseNoteDigestReads">Each morning, the notes from the day before that ask you nothing go into one note, one line each, and their tasks close. A note that names work still to do, or whose task has another card open, stays out. It reads each such note\'s title and words.</string>
     <string name="settingsDecisionUseReplyChecksName">Propose standing direction</string>
     <string name="settingsDecisionUseReplyChecksReads">When you tell your first mate how you like things done, it offers to keep that as a standing direction for the project, so you don\'t have to say it again. It reads your new replies, the conversation around them and the card you answered.</string>
     <string name="settingsDecisionUseReviewerName">Choose a model for reviews</string>
@@ -6451,6 +6459,8 @@
     <string name="settingsDecisionsAnswerEventUnrelated">plainly unrelated</string>
     <string name="settingsDecisionsAnswerJobInside">inside the allowed job</string>
     <string name="settingsDecisionsAnswerJobOutside">outside the allowed job</string>
+    <string name="settingsDecisionsAnswerNoteFinished">nothing left to do</string>
+    <string name="settingsDecisionsAnswerNoteUnfinished">work still to do</string>
     <string name="settingsDecisionsAnswerOpeningSays">opening says what it means</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">opening doesn\'t say what it means</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">opening: can\'t tell</string>

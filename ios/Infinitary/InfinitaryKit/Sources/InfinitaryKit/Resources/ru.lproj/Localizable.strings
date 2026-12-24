@@ -962,6 +962,8 @@
 "cardNoteCommentLabel" = "Комментарий к этой части";
 "cardNoteCopied" = "Скопировано";
 "cardNoteCopy" = "Скопировать";
+"cardNoteDigestTitle" = "Notes from yesterday";
+"cardNoteDigestWords" = "What each note said";
 "cardNoteDiscardHint" = "«Отменить» отбрасывает ваш комментарий. «В очередь» сохраняет его.";
 "cardNoteEdit" = "Изменить";
 "cardNoteEditUnavailable" = "В этом виде редактирование недоступно";
@@ -5545,6 +5547,8 @@
 "settingsDecisionUseKindReads" = "Каждая новая задача выполняется на модели, подходящей для этой работы, поэтому простые задачи расходуют меньше лимита вашего тарифа. Читает название и цель задачи, ваши слова, её проект и связанную работу.";
 "settingsDecisionUseMergeName" = "Слияние по вашим указаниям";
 "settingsDecisionUseMergeReads" = "При запросе слияния модель сопоставляет карточку, имена изменённых файлов и число строк, источник задачи, результат проверки и ваши слова с постоянными указаниями. Текст изменений не отправляется.";
+"settingsDecisionUseNoteDigestName" = "Daily note digest";
+"settingsDecisionUseNoteDigestReads" = "Each morning, the notes from the day before that ask you nothing go into one note, one line each, and their tasks close. A note that names work still to do, or whose task has another card open, stays out. It reads each such note's title and words.";
 "settingsDecisionUseReplyChecksName" = "Предлагать постоянное указание";
 "settingsDecisionUseReplyChecksReads" = "Когда вы говорите старпому, как вам нравится, чтобы всё делалось, он предлагает сохранить это как постоянное указание для проекта, чтобы вам не пришлось повторять. Читает ваши новые ответы, разговор вокруг них и карточку, на которую вы ответили.";
 "settingsDecisionUseReviewerName" = "Выбирать модель для ревью";
@@ -5576,6 +5580,8 @@
 "settingsDecisionsAnswerEventUnrelated" = "явно не относится";
 "settingsDecisionsAnswerJobInside" = "в рамках разрешённого задания";
 "settingsDecisionsAnswerJobOutside" = "вне разрешённого задания";
+"settingsDecisionsAnswerNoteFinished" = "nothing left to do";
+"settingsDecisionsAnswerNoteUnfinished" = "work still to do";
 "settingsDecisionsAnswerOpeningSays" = "начало говорит, что это значит";
 "settingsDecisionsAnswerOpeningUnsaid" = "начало не говорит, что это значит";
 "settingsDecisionsAnswerOpeningUnsure" = "начало: не удалось определить";

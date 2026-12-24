@@ -1136,6 +1136,12 @@
     <string name="cardNoteCommentLabel">Nhận xét về phần này</string>
     <string name="cardNoteCopied">Đã sao chép</string>
     <string name="cardNoteCopy">Sao chép</string>
+    <plurals name="cardNoteDigestOpening">
+        <item quantity="one">One note from yesterday asked you nothing. Its words are here, and its task closes.</item>
+        <item quantity="other">%1$s notes from yesterday asked you nothing. Their words are here, and their tasks close.</item>
+    </plurals>
+    <string name="cardNoteDigestTitle">Notes from yesterday</string>
+    <string name="cardNoteDigestWords">What each note said</string>
     <string name="cardNoteDiscardHint">Hủy sẽ xóa nhận xét của bạn. Xếp hàng sẽ giữ lại.</string>
     <string name="cardNoteEdit">Sửa</string>
     <string name="cardNoteEditUnavailable">Không thể sửa trong chế độ xem này</string>
@@ -6204,6 +6210,8 @@
     <string name="settingsDecisionUseKindReads">Mỗi tác vụ mới chạy trên một mô hình phù hợp với công việc, giúp các tác vụ dễ tốn ít hạn mức gói của bạn hơn. Nó đọc tiêu đề, mục tiêu và lời của bạn, cùng dự án và công việc liên quan.</string>
     <string name="settingsDecisionUseMergeName">Hợp nhất theo chỉ dẫn của bạn</string>
     <string name="settingsDecisionUseMergeReads">Khi có yêu cầu hợp nhất, mô hình đối chiếu thẻ, tên tệp đã đổi và số dòng, nguồn gốc nhiệm vụ, kết quả đánh giá và lời bạn với các chỉ dẫn thường trực. Nội dung khác biệt không được gửi đi.</string>
+    <string name="settingsDecisionUseNoteDigestName">Daily note digest</string>
+    <string name="settingsDecisionUseNoteDigestReads">Each morning, the notes from the day before that ask you nothing go into one note, one line each, and their tasks close. A note that names work still to do, or whose task has another card open, stays out. It reads each such note\'s title and words.</string>
     <string name="settingsDecisionUseReplyChecksName">Đề xuất chỉ dẫn cố định</string>
     <string name="settingsDecisionUseReplyChecksReads">Khi bạn nói với thuyền phó cách bạn muốn mọi việc được làm, thuyền phó sẽ đề nghị lưu lại thành chỉ dẫn cho dự án để bạn không phải nhắc lại. Nó đọc các phản hồi mới của bạn, cuộc trò chuyện xung quanh và thẻ bạn vừa trả lời.</string>
     <string name="settingsDecisionUseReviewerName">Chọn mô hình để rà soát</string>
@@ -6235,6 +6243,8 @@
     <string name="settingsDecisionsAnswerEventUnrelated">rõ ràng không liên quan</string>
     <string name="settingsDecisionsAnswerJobInside">thuộc công việc đã cho phép</string>
     <string name="settingsDecisionsAnswerJobOutside">ngoài công việc đã cho phép</string>
+    <string name="settingsDecisionsAnswerNoteFinished">nothing left to do</string>
+    <string name="settingsDecisionsAnswerNoteUnfinished">work still to do</string>
     <string name="settingsDecisionsAnswerOpeningSays">phần mở đầu nói rõ ý nghĩa</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">phần mở đầu chưa nói rõ ý nghĩa</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">phần mở đầu: không xác định được</string>

@@ -470,30 +470,46 @@ export class CardService {
    * A live note's own button (INF-2794): Done on the marked answer note of
    * an active answer task closes that task as answered; Got it on any other
    * note reads it. Returns which it was, or undefined for a card that is not
-   * a live note. Only Got it acknowledges the note to its author.
+   * a live note. Only Got it acknowledges the note to its author. `host` is
+   * the morning digest pressing it once the digest holds the note's words
+   * (docs/card-threads.md, "The morning digest"), recorded as the app's press.
    */
-  pressNote(card: Card, submission?: unknown): "done" | "got-it" | undefined {
+  pressNote(
+    card: Card,
+    submission?: unknown,
+    by: "captain" | "host" = "captain",
+  ): "done" | "got-it" | undefined {
     if (!this.cards.has(card.id) || cardPresentation(card) !== "note") return undefined;
     if (card.taskId && this.answerNoteForTask(card.taskId)?.id === card.id) {
-      this.finishAnswer(card.taskId, submission);
+      this.finishAnswer(card.taskId, submission, by);
       return "done";
     }
-    this.readNote(card, NOTE_GOT_IT_LABEL, submission, true);
+    this.readNote(card, NOTE_GOT_IT_LABEL, submission, true, by);
     return "got-it";
   }
 
   /**
-   * The note leaves the stack as read, its past card naming the button the
-   * captain pressed. Only an ordinary read acknowledges its message; a marked
-   * saved answer's acknowledgement belongs to its Done.
+   * The note leaves the stack as read, its past card naming the button
+   * pressed. Only an ordinary read acknowledges its message; a marked saved
+   * answer's acknowledgement belongs to its Done.
    */
-  private readNote(card: Card, label: string, submission: unknown, acknowledge: boolean): void {
+  private readNote(
+    card: Card,
+    label: string,
+    submission: unknown,
+    acknowledge: boolean,
+    by: "captain" | "host",
+  ): void {
     this.host.cardStore.transaction(() => {
       this.host.cardStore.resolve(card.id, "close");
       this.evidence.noteAction(
         { ...card, actions: [{ id: NOTE_DONE_ACTION_ID, label }] },
         NOTE_DONE_ACTION_ID,
-        { closes: true, by: "captain", evidence: { source: "chrome", submission } },
+        {
+          closes: true,
+          by,
+          evidence: by === "host" ? { source: "host" } : { source: "chrome", submission },
+        },
       );
       if (acknowledge) this.host.captainResponded?.(card, "close");
     });
@@ -502,16 +518,12 @@ export class CardService {
   }
 
   /** The captain explicitly receipts a saved answer, not a presentation change. */
-  finishAnswer(taskId: string, submission?: unknown): boolean {
+  finishAnswer(taskId: string, submission?: unknown, by: "captain" | "host" = "captain"): boolean {
     const card = this.answerNoteForTask(taskId);
     if (!card) return false;
-    if (this.cards.has(card.id)) this.readNote(card, ANSWER_DONE_LABEL, submission, false);
+    if (this.cards.has(card.id)) this.readNote(card, ANSWER_DONE_LABEL, submission, false, by);
     this.host.captainResponded?.(card, "close");
-    return this.resolutions.record(
-      card,
-      { how: "answer-done", action: ANSWER_DONE_ACTION_ID },
-      "captain",
-    );
+    return this.resolutions.record(card, { how: "answer-done", action: ANSWER_DONE_ACTION_ID }, by);
   }
 
   /** The shown task-less question a decision row waits on, for the record's Decline (INF-3108). */
@@ -760,7 +772,12 @@ export class CardService {
     };
   }
 
-  /** Saved note eligibility survives reading it, a restart and the author leaving. */
+  /**
+   * Saved note eligibility survives reading it, a restart and the author
+   * leaving. A task with another open card that asks something has no answer
+   * note: Done closes the task, and the close would retire that unanswered
+   * card (`retireTaskCards`), so the note reads Got it until it is answered.
+   */
   answerNoteForTask(taskId: string): Card | undefined {
     const record = this.host.tasks.get(taskId);
     if (
@@ -770,14 +787,20 @@ export class CardService {
     )
       return;
     const head = this.host.cardStore.newestHeadForTask(taskId, "crewmate");
-    return head?.answering &&
-      head.actions === 0 &&
-      !head.continues &&
-      head.awaiting === undefined &&
-      head.status === "ready" &&
-      cardEmitter(head.id, taskId) === "crewmate"
-      ? this.host.cardStore.get(head.id)
-      : undefined;
+    if (
+      !head?.answering ||
+      head.actions !== 0 ||
+      head.continues ||
+      head.awaiting !== undefined ||
+      head.status !== "ready" ||
+      cardEmitter(head.id, taskId) !== "crewmate"
+    )
+      return undefined;
+    for (const card of this.cards.values()) {
+      if (card.id === head.id || card.actions.length === 0) continue;
+      if (card.taskId === taskId || reviewedTaskOf(card, this.host.tasks) === taskId) return;
+    }
+    return this.host.cardStore.get(head.id);
   }
 
   private stageVersion(card: Card): Card {

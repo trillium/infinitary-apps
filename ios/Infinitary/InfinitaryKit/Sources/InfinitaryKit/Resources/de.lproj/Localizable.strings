@@ -962,6 +962,8 @@
 "cardNoteCommentLabel" = "Diesen Teil kommentieren";
 "cardNoteCopied" = "Kopiert";
 "cardNoteCopy" = "Kopieren";
+"cardNoteDigestTitle" = "Notes from yesterday";
+"cardNoteDigestWords" = "What each note said";
 "cardNoteDiscardHint" = "Abbrechen verwirft deinen Kommentar. Vormerken behält ihn.";
 "cardNoteEdit" = "Bearbeiten";
 "cardNoteEditUnavailable" = "Bearbeiten ist in dieser Ansicht nicht möglich";
@@ -5545,6 +5547,8 @@
 "settingsDecisionUseKindReads" = "Jede neue Aufgabe läuft auf einem Modell, das zur Arbeit passt, damit einfache Aufgaben weniger vom Kontingent deines Tarifs verbrauchen. Gelesen werden Titel und Ziel der Aufgabe, deine Worte, ihr Projekt und verwandte Arbeit.";
 "settingsDecisionUseMergeName" = "Nach deinen Anweisungen zusammenführen";
 "settingsDecisionUseMergeReads" = "Bei einer Zusammenführung vergleicht das Modell Karte, geänderte Dateinamen und Zeilenzahlen, Aufgabenursprung, Prüfung und deine Worte mit deinen dauerhaften Anweisungen. Es erhält keinen Diff.";
+"settingsDecisionUseNoteDigestName" = "Daily note digest";
+"settingsDecisionUseNoteDigestReads" = "Each morning, the notes from the day before that ask you nothing go into one note, one line each, and their tasks close. A note that names work still to do, or whose task has another card open, stays out. It reads each such note's title and words.";
 "settingsDecisionUseReplyChecksName" = "Dauerhafte Vorgaben vorschlagen";
 "settingsDecisionUseReplyChecksReads" = "Wenn du deinem ersten Offizier sagst, wie du Dinge gern erledigt hast, bietet er an, das als dauerhafte Vorgabe für das Projekt zu behalten, damit du es nicht noch einmal sagen musst. Gelesen werden deine neuen Antworten, die Unterhaltung darum herum und die Karte, auf die du geantwortet hast.";
 "settingsDecisionUseReviewerName" = "Ein Modell für Reviews wählen";
@@ -5576,6 +5580,8 @@
 "settingsDecisionsAnswerEventUnrelated" = "eindeutig unpassend";
 "settingsDecisionsAnswerJobInside" = "gehört zum erlaubten Auftrag";
 "settingsDecisionsAnswerJobOutside" = "außerhalb des erlaubten Auftrags";
+"settingsDecisionsAnswerNoteFinished" = "nothing left to do";
+"settingsDecisionsAnswerNoteUnfinished" = "work still to do";
 "settingsDecisionsAnswerOpeningSays" = "Anfang sagt, was es bedeutet";
 "settingsDecisionsAnswerOpeningUnsaid" = "Anfang sagt nicht, was es bedeutet";
 "settingsDecisionsAnswerOpeningUnsure" = "Anfang: keine klare Antwort";

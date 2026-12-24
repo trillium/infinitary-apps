@@ -962,6 +962,8 @@
 "cardNoteCommentLabel" = "Skomentuj tę część";
 "cardNoteCopied" = "Skopiowano";
 "cardNoteCopy" = "Kopiuj";
+"cardNoteDigestTitle" = "Notes from yesterday";
+"cardNoteDigestWords" = "What each note said";
 "cardNoteDiscardHint" = "„Anuluj” odrzuca twój komentarz. „Do kolejki” go zachowuje.";
 "cardNoteEdit" = "Edytuj";
 "cardNoteEditUnavailable" = "Edycja jest niedostępna w tym widoku";
@@ -5545,6 +5547,8 @@
 "settingsDecisionUseKindReads" = "Każde nowe zadanie działa na modelu dopasowanym do pracy, więc łatwe zadania zużywają mniej limitu twojego planu. Odczytuje tytuł i cel zadania, twoje słowa, jego projekt i powiązaną pracę.";
 "settingsDecisionUseMergeName" = "Scalanie według twoich wytycznych";
 "settingsDecisionUseMergeReads" = "Gdy pojawia się prośba o scalenie, porównuje kartę, nazwy zmienionych plików i liczby zmienionych wierszy, pochodzenie zadania, recenzję i twoje słowa z twoimi stałymi wytycznymi. Treść zmian nie jest wysyłana.";
+"settingsDecisionUseNoteDigestName" = "Daily note digest";
+"settingsDecisionUseNoteDigestReads" = "Each morning, the notes from the day before that ask you nothing go into one note, one line each, and their tasks close. A note that names work still to do, or whose task has another card open, stays out. It reads each such note's title and words.";
 "settingsDecisionUseReplyChecksName" = "Proponowanie stałych wytycznych";
 "settingsDecisionUseReplyChecksReads" = "Gdy mówisz pierwszemu oficerowi, jak lubisz, żeby coś było robione, proponuje zachowanie tego jako stałej wytycznej dla projektu, żeby nie trzeba było tego powtarzać. Odczytuje twoje nowe odpowiedzi, rozmowę wokół nich i kartę, na którą odpowiadasz.";
 "settingsDecisionUseReviewerName" = "Wybór modelu do recenzji";
@@ -5576,6 +5580,8 @@
 "settingsDecisionsAnswerEventUnrelated" = "wyraźnie bez związku";
 "settingsDecisionsAnswerJobInside" = "w ramach dozwolonej pracy";
 "settingsDecisionsAnswerJobOutside" = "poza dozwoloną pracą";
+"settingsDecisionsAnswerNoteFinished" = "nothing left to do";
+"settingsDecisionsAnswerNoteUnfinished" = "work still to do";
 "settingsDecisionsAnswerOpeningSays" = "początek mówi, o co chodzi";
 "settingsDecisionsAnswerOpeningUnsaid" = "początek nie mówi, o co chodzi";
 "settingsDecisionsAnswerOpeningUnsure" = "początek: nie da się ocenić";

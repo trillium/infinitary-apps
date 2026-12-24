@@ -1024,6 +1024,9 @@ public enum PhoneMessages {
     public static func `cardNoteCommentLabel`() -> String { PhoneWords.format("cardNoteCommentLabel", []) }
     public static func `cardNoteCopied`() -> String { PhoneWords.format("cardNoteCopied", []) }
     public static func `cardNoteCopy`() -> String { PhoneWords.format("cardNoteCopy", []) }
+    public static func `cardNoteDigestOpening`(`count`: Int) -> String { PhoneWords.format("cardNoteDigestOpening", [`count`]) }
+    public static func `cardNoteDigestTitle`() -> String { PhoneWords.format("cardNoteDigestTitle", []) }
+    public static func `cardNoteDigestWords`() -> String { PhoneWords.format("cardNoteDigestWords", []) }
     public static func `cardNoteDiscardHint`() -> String { PhoneWords.format("cardNoteDiscardHint", []) }
     public static func `cardNoteEdit`() -> String { PhoneWords.format("cardNoteEdit", []) }
     public static func `cardNoteEditUnavailable`() -> String { PhoneWords.format("cardNoteEditUnavailable", []) }
@@ -5768,6 +5771,8 @@ public enum PhoneMessages {
     public static func `settingsDecisionUseKindReads`() -> String { PhoneWords.format("settingsDecisionUseKindReads", []) }
     public static func `settingsDecisionUseMergeName`() -> String { PhoneWords.format("settingsDecisionUseMergeName", []) }
     public static func `settingsDecisionUseMergeReads`() -> String { PhoneWords.format("settingsDecisionUseMergeReads", []) }
+    public static func `settingsDecisionUseNoteDigestName`() -> String { PhoneWords.format("settingsDecisionUseNoteDigestName", []) }
+    public static func `settingsDecisionUseNoteDigestReads`() -> String { PhoneWords.format("settingsDecisionUseNoteDigestReads", []) }
     public static func `settingsDecisionUseReplyChecksName`() -> String { PhoneWords.format("settingsDecisionUseReplyChecksName", []) }
     public static func `settingsDecisionUseReplyChecksReads`() -> String { PhoneWords.format("settingsDecisionUseReplyChecksReads", []) }
     public static func `settingsDecisionUseReviewerName`() -> String { PhoneWords.format("settingsDecisionUseReviewerName", []) }
@@ -5799,6 +5804,8 @@ public enum PhoneMessages {
     public static func `settingsDecisionsAnswerEventUnrelated`() -> String { PhoneWords.format("settingsDecisionsAnswerEventUnrelated", []) }
     public static func `settingsDecisionsAnswerJobInside`() -> String { PhoneWords.format("settingsDecisionsAnswerJobInside", []) }
     public static func `settingsDecisionsAnswerJobOutside`() -> String { PhoneWords.format("settingsDecisionsAnswerJobOutside", []) }
+    public static func `settingsDecisionsAnswerNoteFinished`() -> String { PhoneWords.format("settingsDecisionsAnswerNoteFinished", []) }
+    public static func `settingsDecisionsAnswerNoteUnfinished`() -> String { PhoneWords.format("settingsDecisionsAnswerNoteUnfinished", []) }
     public static func `settingsDecisionsAnswerOpeningSays`() -> String { PhoneWords.format("settingsDecisionsAnswerOpeningSays", []) }
     public static func `settingsDecisionsAnswerOpeningUnsaid`() -> String { PhoneWords.format("settingsDecisionsAnswerOpeningUnsaid", []) }
     public static func `settingsDecisionsAnswerOpeningUnsure`() -> String { PhoneWords.format("settingsDecisionsAnswerOpeningUnsure", []) }
@@ -10238,6 +10245,9 @@ extension PhoneWords {
         "cardNoteCommentLabel": [],
         "cardNoteCopied": [],
         "cardNoteCopy": [],
+        "cardNoteDigestOpening": ["count"],
+        "cardNoteDigestTitle": [],
+        "cardNoteDigestWords": [],
         "cardNoteDiscardHint": [],
         "cardNoteEdit": [],
         "cardNoteEditUnavailable": [],
@@ -14982,6 +14992,8 @@ extension PhoneWords {
         "settingsDecisionUseKindReads": [],
         "settingsDecisionUseMergeName": [],
         "settingsDecisionUseMergeReads": [],
+        "settingsDecisionUseNoteDigestName": [],
+        "settingsDecisionUseNoteDigestReads": [],
         "settingsDecisionUseReplyChecksName": [],
         "settingsDecisionUseReplyChecksReads": [],
         "settingsDecisionUseReviewerName": [],
@@ -15013,6 +15025,8 @@ extension PhoneWords {
         "settingsDecisionsAnswerEventUnrelated": [],
         "settingsDecisionsAnswerJobInside": [],
         "settingsDecisionsAnswerJobOutside": [],
+        "settingsDecisionsAnswerNoteFinished": [],
+        "settingsDecisionsAnswerNoteUnfinished": [],
         "settingsDecisionsAnswerOpeningSays": [],
         "settingsDecisionsAnswerOpeningUnsaid": [],
         "settingsDecisionsAnswerOpeningUnsure": [],
@@ -18488,6 +18502,7 @@ extension PhoneWords {
         "cardLinkNoteCount": "count",
         "cardLinkVoteCount": "count",
         "cardLinkVotesFromLink": "count",
+        "cardNoteDigestOpening": "count",
         "cardNoteQueued": "count",
         "cardNoteSend": "count",
         "cardPastPictures": "count",

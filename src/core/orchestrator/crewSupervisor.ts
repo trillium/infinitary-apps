@@ -1615,6 +1615,17 @@ export class CrewSupervisor {
   }
 
   /**
+   * The morning digest's read of a note it holds (docs/card-threads.md,
+   * "The morning digest"): the note's own button, pressed as the app's,
+   * which tells its author as the captain's Got it does.
+   */
+  readForDigest(cardId: string): void {
+    const card = this.cards.shown(cardId);
+    if (card && this.cards.pressNote(card, undefined, "host") === "got-it")
+      this.cardActions.tellCardClosed(card);
+  }
+
+  /**
    * The quit: every crewmate is let go of, a running turn cut, and nothing
    * more starts. The returned promise waits, at most `QUIT_SETTLE_MS`, for
    * the cut turns to settle so their usage is kept, and for a ready sweep

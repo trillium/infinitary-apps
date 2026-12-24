@@ -46,6 +46,7 @@ const NAMED = {
   INFINITARY_OPENROUTER_DECISIONS_BASE_URL: "http://127.0.0.1:9/openrouter",
   INFINITARY_OPENCODE_GO_DECISIONS_BASE_URL: "http://127.0.0.1:9/opencode-go-decisions",
   INFINITARY_RELEASE_NOTES_DIR: "/stand-ins/notes",
+  INFINITARY_NOTE_DIGEST_HOUR: "0",
 };
 
 describe("readStandIns", () => {
@@ -91,6 +92,7 @@ describe("readStandIns", () => {
       openRouterDecisionsBaseUrl: "http://127.0.0.1:9/openrouter",
       openCodeGoDecisionsBaseUrl: "http://127.0.0.1:9/opencode-go-decisions",
       releaseNotesDir: "/stand-ins/notes",
+      noteDigestHour: 0,
     });
   });
 
@@ -116,6 +118,7 @@ describe("readStandIns", () => {
       INFINITARY_JOINS_FROM_ANOTHER_MAC: "true",
       INFINITARY_SSH: "   ",
       INFINITARY_RELEASE_NOTES_DIR: "",
+      INFINITARY_NOTE_DIGEST_HOUR: "24",
     });
     expect(read).not.toHaveProperty("earlyLaunchMs");
     expect(read).not.toHaveProperty("inboxGraceMs");
@@ -125,5 +128,6 @@ describe("readStandIns", () => {
     expect(read.joinsFromAnotherMac).toBe(false);
     expect(read.ssh).toBeUndefined();
     expect(read.releaseNotesDir).toBeUndefined();
+    expect(read).not.toHaveProperty("noteDigestHour");
   });
 });

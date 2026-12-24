@@ -22,6 +22,7 @@ import { CARD_READINGS } from "./cardReader";
 import { CORRECTION_QUESTION } from "./correctionQuestion";
 import { EVENT_SCREEN_QUESTION } from "./eventScreen";
 import { mergeQuestion, readingQuestion } from "./mergeQuestion";
+import { NOTE_DIGEST_QUESTION } from "./noteDigest";
 import { tagQuestions } from "./tagQuestion";
 
 /**
@@ -111,6 +112,7 @@ const ASKED: Record<DecisionUseId, Record<string, DecisionQuestion>[]> = {
   ],
   "inside-job": [{ job: INSIDE_JOB_QUESTION }],
   "action-review": [{ review: ACTION_REVIEW_QUESTION }],
+  "note-digest": [{ note: NOTE_DIGEST_QUESTION }],
 };
 
 /** The options a question builds from the person's own computers or models. */

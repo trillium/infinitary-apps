@@ -34,6 +34,12 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
       "a longer comment goes to the model with its first 7,500 and last 2,500 characters and a mark where the middle is left out, so a review's closing summary still shows",
     ),
   },
+  // The morning note digest (docs/card-threads.md, "The morning digest").
+  "src/core/decisions/noteDigest.ts": {
+    NOTE_WORDS_LIMIT: physical(
+      "the question reads the note's head and tail with ... between; the digest keeps its whole words, and a note read as unclear stays open",
+    ),
+  },
   // The interaction trail (docs/interaction-trail.md): what one side keeps on
   // disk, what one record holds, and what an export carries.
   "src/core/interactionTrail/trailLog.ts": {

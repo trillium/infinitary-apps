@@ -7199,6 +7199,8 @@ public enum PhoneMessages {
     public static func `settingsPrivateSitesLead`() -> String { PhoneWords.format("settingsPrivateSitesLead", []) }
     public static func `settingsPrivateSitesOpen`() -> String { PhoneWords.format("settingsPrivateSitesOpen", []) }
     public static func `settingsPrivateSitesTitle`() -> String { PhoneWords.format("settingsPrivateSitesTitle", []) }
+    public static func `settingsProjectMap`() -> String { PhoneWords.format("settingsProjectMap", []) }
+    public static func `settingsProjectMapDescription`() -> String { PhoneWords.format("settingsProjectMapDescription", []) }
     public static func `settingsProjectsAccounts`() -> String { PhoneWords.format("settingsProjectsAccounts", []) }
     public static func `settingsProjectsAccountsDescription`() -> String { PhoneWords.format("settingsProjectsAccountsDescription", []) }
     public static func `settingsProjectsAccountsLine`(`accounts`: String) -> String { PhoneWords.format("settingsProjectsAccountsLine", [`accounts`]) }
@@ -16494,6 +16496,8 @@ extension PhoneWords {
         "settingsPrivateSitesLead": [],
         "settingsPrivateSitesOpen": [],
         "settingsPrivateSitesTitle": [],
+        "settingsProjectMap": [],
+        "settingsProjectMapDescription": [],
         "settingsProjectsAccounts": [],
         "settingsProjectsAccountsDescription": [],
         "settingsProjectsAccountsLine": ["accounts"],

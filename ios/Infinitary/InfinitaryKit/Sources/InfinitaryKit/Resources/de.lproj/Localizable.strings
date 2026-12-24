@@ -6946,6 +6946,8 @@
 "settingsPrivateSitesLead" = "Websites im Netz deines Büros, deines Zuhauses oder deines VPN, die Aufgabenbrowser öffnen dürfen. Die Liste gilt auf all deinen Computern.";
 "settingsPrivateSitesOpen" = "Website";
 "settingsPrivateSitesTitle" = "Private Websites";
+"settingsProjectMap" = "Project map";
+"settingsProjectMapDescription" = "Your first mate keeps each project's release stage, goal and gates, so you can see where it is going. A new task of a project with a goal is matched to a gate under Tag tasks automatically. Turning this off hides them and keeps what was recorded.";
 "settingsProjectsAccounts" = "Konten";
 "settingsProjectsAccountsDescription" = "Die Konten, mit denen die Arbeit dieses Projekts laufen darf. „Verwenden für“ eines Kontos änderst du unter Einstellungen → Intelligenz.";
 "settingsProjectsAccountsLine" = "Konten: %1$@";

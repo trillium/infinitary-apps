@@ -1547,3 +1547,10 @@ A crewmate lane row of kind `conversation-restart` may carry an optional `also`:
 It lives in the row's existing `payload` JSON, so no migration adds it, and a row saved before it carries none and reads as before.
 An older build reads past the key, since it reads a row's facts by the fields it knows, and serves the row without those words; the rows folded into it are gone, so it does not get them back.
 The format revision therefore stays at 1.
+
+## Project stages
+
+The release ladder, tracks, goals, gate results and task links (`docs/project-stages.md`) are `settings` rows whose keys start with `project-stages:`, and the Project map switch is the row `project-stages:off`, written only while it is off.
+A profile with nothing chosen needs no migration, and an older build ignores every such row.
+A row that cannot be read is treated as absent, so the default ladder shows, and a save never replaces it: the first mate's change is refused in words until the row is removed.
+The rows go through `SettingsStore.prefixed`.

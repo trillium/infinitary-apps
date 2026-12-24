@@ -7695,6 +7695,8 @@
     <string name="settingsPrivateSitesLead">Các trang trong mạng văn phòng, gia đình hoặc VPN mà trình duyệt tác vụ được phép mở. Danh sách này áp dụng trên tất cả máy tính của bạn.</string>
     <string name="settingsPrivateSitesOpen">Trang web</string>
     <string name="settingsPrivateSitesTitle">Trang riêng tư</string>
+    <string name="settingsProjectMap">Project map</string>
+    <string name="settingsProjectMapDescription">Your first mate keeps each project\'s release stage, goal and gates, so you can see where it is going. A new task of a project with a goal is matched to a gate under Tag tasks automatically. Turning this off hides them and keeps what was recorded.</string>
     <string name="settingsProjectsAccounts">Tài khoản</string>
     <string name="settingsProjectsAccountsDescription">Các tài khoản có thể dùng để chạy công việc của dự án này. Đổi mục Dùng cho của từng tài khoản trong Cài đặt → Trí tuệ.</string>
     <string name="settingsProjectsAccountsLine">Tài khoản: %1$s</string>

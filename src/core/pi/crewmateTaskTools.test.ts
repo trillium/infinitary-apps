@@ -154,6 +154,7 @@ const CALLS: Record<string, { params: Record<string, unknown>; callback: string 
     },
     callback: "knowledge.record",
   },
+  project_gates: { params: { action: "read" }, callback: "onProjectGates" },
   lint_panel: { params: { id: "weather" }, callback: "onLintPanel" },
   place_panel: { params: { id: "weather" }, callback: "onPlacePanel" },
   capture_panel: { params: { id: "weather" }, callback: "onCapturePanel" },

@@ -1580,4 +1580,54 @@ describe("the core, driven with no Electron in the process", () => {
     expect(snapshot?.providers[0]?.provider).toBe("codex");
     expect(await core.dispatch("inf:quota:snapshot", [])).not.toBeNull();
   });
+
+  // FORK-1149: a project's release map goes with its repositories when a move
+  // empties it, and never replaces the map of the project they join.
+  it("carries an emptied project's release map into the project it joins, and never over one that has results", async () => {
+    const setup = async (name: string, key: string) =>
+      (await core.dispatch("inf:repos:setup", [{ kind: "init", name, key }])).repo;
+    const rows = core.services.settings.prefixed("project-stages:");
+    const idOf = (repoId: string) => core.services.repos.projectOf(repoId)?.id ?? "";
+    const made: string[] = [];
+    try {
+      const a = await setup("map-a", "MPA");
+      const b = await setup("map-b", "MPB");
+      const c = await setup("map-c", "MPC");
+      made.push(a.id, b.id, c.id);
+      const goal = { stage: "beta", words: "Open to real people" };
+      const result = {
+        status: "passes",
+        evidence: "Cloned it fresh and ran it.",
+        commit: "a".repeat(40),
+        at: 1_000,
+      };
+      const [fromA, fromB, fromC] = [idOf(a.id), idOf(b.id), idOf(c.id)];
+      const task = core.services.tasks.create({
+        id: "map-link-task",
+        title: "Check the sign-in",
+        prompt: "p",
+        repoId: a.id,
+      });
+      rows.set(`p:${fromA}`, { goal, gates: [], results: {} });
+      rows.set(`l:${fromA}`, { [task.id]: { aim: "beta", setter: "captain" } });
+      // The project they join holds results and no goal: a guard that looks at the goal alone would replace them.
+      rows.set(`p:${fromB}`, { gates: [], results: { "runs-from-a-fresh-copy": [result] } });
+      await core.dispatch("inf:repos:move", [[a.id], "MPB"]);
+      expect(rows.get(`p:${fromB}`)).toMatchObject({
+        results: { "runs-from-a-fresh-copy": [result] },
+      });
+      expect(rows.get(`p:${fromB}`)).not.toHaveProperty("goal");
+      expect(rows.get(`l:${fromB}`)).toEqual({ [task.id]: { aim: "beta", setter: "captain" } });
+      expect(rows.has(`l:${fromA}`)).toBe(false);
+
+      // A project that holds nothing takes the map along.
+      rows.set(`p:${fromC}`, { goal, gates: [], results: {} });
+      rows.remove(`p:${fromB}`);
+      await core.dispatch("inf:repos:move", [[c.id], "MPB"]);
+      expect(rows.get(`p:${fromB}`)).toMatchObject({ goal });
+      expect(rows.has(`p:${fromC}`)).toBe(false);
+    } finally {
+      for (const id of made) if (core.services.repos.get(id)) core.services.repos.unregister(id);
+    }
+  });
 });

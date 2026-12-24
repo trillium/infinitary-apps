@@ -7941,6 +7941,8 @@
     <string name="settingsPrivateSitesLead">Sites on your office, home or VPN network that task browsers may open. The list applies on all your computers.</string>
     <string name="settingsPrivateSitesOpen">Site</string>
     <string name="settingsPrivateSitesTitle">Private sites</string>
+    <string name="settingsProjectMap">Project map</string>
+    <string name="settingsProjectMapDescription">Your first mate keeps each project\'s release stage, goal and gates, so you can see where it is going. A new task of a project with a goal is matched to a gate under Tag tasks automatically. Turning this off hides them and keeps what was recorded.</string>
     <string name="settingsProjectsAccounts">Accounts</string>
     <string name="settingsProjectsAccountsDescription">The accounts this project\'s work may run on. Change an account\'s Use on in Settings → Intelligence.</string>
     <string name="settingsProjectsAccountsLine">Accounts: %1$s</string>

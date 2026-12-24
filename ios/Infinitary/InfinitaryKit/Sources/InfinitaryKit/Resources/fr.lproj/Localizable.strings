@@ -6946,6 +6946,8 @@
 "settingsPrivateSitesLead" = "Les sites du réseau de votre bureau, de votre domicile ou de votre VPN que les navigateurs des tâches peuvent ouvrir. La liste s’applique à tous vos ordinateurs.";
 "settingsPrivateSitesOpen" = "Site";
 "settingsPrivateSitesTitle" = "Sites privés";
+"settingsProjectMap" = "Project map";
+"settingsProjectMapDescription" = "Your first mate keeps each project's release stage, goal and gates, so you can see where it is going. A new task of a project with a goal is matched to a gate under Tag tasks automatically. Turning this off hides them and keeps what was recorded.";
 "settingsProjectsAccounts" = "Comptes";
 "settingsProjectsAccountsDescription" = "Les comptes sur lesquels le travail de ce projet peut tourner. Modifiez le réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.";
 "settingsProjectsAccountsLine" = "Comptes : %1$@";

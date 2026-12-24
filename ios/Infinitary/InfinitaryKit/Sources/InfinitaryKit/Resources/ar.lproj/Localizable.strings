@@ -6946,6 +6946,8 @@
 "settingsPrivateSitesLead" = "مواقع على شبكة مكتبك أو منزلك أو شبكتك الافتراضية الخاصة يجوز لمتصفحات المهام فتحها. تنطبق القائمة على كل حواسيبك.";
 "settingsPrivateSitesOpen" = "موقع";
 "settingsPrivateSitesTitle" = "المواقع الخاصة";
+"settingsProjectMap" = "Project map";
+"settingsProjectMapDescription" = "Your first mate keeps each project's release stage, goal and gates, so you can see where it is going. A new task of a project with a goal is matched to a gate under Tag tasks automatically. Turning this off hides them and keeps what was recorded.";
 "settingsProjectsAccounts" = "الحسابات";
 "settingsProjectsAccountsDescription" = "الحسابات التي يمكن أن يعمل عليها عمل هذا المشروع. غيّر «الاستخدام في» لحساب من الإعدادات ← الذكاء.";
 "settingsProjectsAccountsLine" = "الحسابات: %1$@";

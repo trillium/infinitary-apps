@@ -82,6 +82,11 @@ export const APP_TOOL_COMMANDS = [
       { verb: "followup", tool: "file_followup", does: "file follow-ups", shows: ["short_title"] },
       { verb: "program", tool: "start_program", does: "start programs" },
       {
+        verb: "gates",
+        tool: "project_gates",
+        does: "read a project's release gates and record a check's result",
+      },
+      {
         verb: "tasks",
         tool: "tasks",
         does: "query the task record",

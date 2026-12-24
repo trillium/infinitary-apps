@@ -6946,6 +6946,8 @@
 "settingsPrivateSitesLead" = "タスクのブラウザーが開いてよい、オフィス、自宅、VPN のネットワーク上のサイトです。この一覧はすべてのコンピューターに適用されます。";
 "settingsPrivateSitesOpen" = "サイト";
 "settingsPrivateSitesTitle" = "プライベートサイト";
+"settingsProjectMap" = "Project map";
+"settingsProjectMapDescription" = "Your first mate keeps each project's release stage, goal and gates, so you can see where it is going. A new task of a project with a goal is matched to a gate under Tag tasks automatically. Turning this off hides them and keeps what was recorded.";
 "settingsProjectsAccounts" = "アカウント";
 "settingsProjectsAccountsDescription" = "このプロジェクトの作業に使えるアカウントです。アカウントの使用先は 設定 → インテリジェンス で変更します。";
 "settingsProjectsAccountsLine" = "アカウント: %1$@";

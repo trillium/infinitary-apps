@@ -8187,6 +8187,8 @@
     <string name="settingsPrivateSitesLead">Sites da rede do seu escritório, da sua casa ou da sua VPN que os navegadores das tarefas podem abrir. A lista vale em todos os seus computadores.</string>
     <string name="settingsPrivateSitesOpen">Site</string>
     <string name="settingsPrivateSitesTitle">Sites privados</string>
+    <string name="settingsProjectMap">Project map</string>
+    <string name="settingsProjectMapDescription">Your first mate keeps each project\'s release stage, goal and gates, so you can see where it is going. A new task of a project with a goal is matched to a gate under Tag tasks automatically. Turning this off hides them and keeps what was recorded.</string>
     <string name="settingsProjectsAccounts">Contas</string>
     <string name="settingsProjectsAccountsDescription">As contas em que o trabalho deste projeto pode rodar. Mude o “Usar em” de uma conta em Ajustes → Inteligência.</string>
     <string name="settingsProjectsAccountsLine">Contas: %1$s</string>

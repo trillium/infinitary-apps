@@ -9,6 +9,7 @@ import { checkChangeInputSchema } from "./checkRepair";
 import { crewResponseSchema } from "./crewResponses";
 import { CREW_STOP_OWNERS } from "./crewStopOwners";
 import { keptValidationInputSchema } from "./liveValidation";
+import { gateStatusSchema } from "./projectStages";
 import { keptRecoveryWaySchema, workWaitSchema } from "./recovery";
 import { requiredActionRevisionInputSchema } from "./requiredActions";
 import { placedCardAnswerSchema, placedCardSchema } from "./workCards";
@@ -111,6 +112,24 @@ export const WORK_TOOL_REQUESTS = {
         issue: z.number().int().optional(),
         offer: z.string().optional(),
         startAs: z.enum(["reproduce", "plan"]).optional(),
+      }),
+    }),
+    response: toolTextSchema,
+  },
+  /** A crewmate reads or records a project's gate result at the home (`project-stages.md`); an older home lacks it. */
+  "inf:work:project-gates": {
+    tool: "project_gates",
+    slot: "onProjectGates",
+    carries: ["input"],
+    effect: "change",
+    request: asked({
+      input: z.object({
+        action: z.enum(["read", "record"]),
+        project: z.string().optional(),
+        gate: z.string().optional(),
+        status: gateStatusSchema.optional(),
+        evidence: z.string().optional(),
+        commit: z.string().optional(),
       }),
     }),
     response: toolTextSchema,

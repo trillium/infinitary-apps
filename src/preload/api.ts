@@ -745,6 +745,8 @@ export function createApi(
       getUsageConnection: () => invoke("inf:settings:usage-connection:get"),
       saveUsageConnection: (input) => invoke("inf:settings:usage-connection:save", input),
       removeUsageConnection: () => invoke("inf:settings:usage-connection:remove"),
+      getProjectMap: () => invoke("inf:settings:project-map:get").then((read) => read.on),
+      setProjectMap: (on) => invoke("inf:settings:project-map:set", { on }).then((read) => read.on),
       getWordsAct: () => invoke("inf:settings:words-act:get"),
       setWordsAct: (enabled) =>
         readableRequest("inf:settings:words-act:set", () =>

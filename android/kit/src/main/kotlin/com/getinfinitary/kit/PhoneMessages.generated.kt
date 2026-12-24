@@ -7199,6 +7199,8 @@ object PhoneMessages {
     fun `settingsPrivateSitesLead`(): String = PhoneWords.format("settingsPrivateSitesLead", listOf())
     fun `settingsPrivateSitesOpen`(): String = PhoneWords.format("settingsPrivateSitesOpen", listOf())
     fun `settingsPrivateSitesTitle`(): String = PhoneWords.format("settingsPrivateSitesTitle", listOf())
+    fun `settingsProjectMap`(): String = PhoneWords.format("settingsProjectMap", listOf())
+    fun `settingsProjectMapDescription`(): String = PhoneWords.format("settingsProjectMapDescription", listOf())
     fun `settingsProjectsAccounts`(): String = PhoneWords.format("settingsProjectsAccounts", listOf())
     fun `settingsProjectsAccountsDescription`(): String = PhoneWords.format("settingsProjectsAccountsDescription", listOf())
     fun `settingsProjectsAccountsLine`(`accounts`: String): String = PhoneWords.format("settingsProjectsAccountsLine", listOf(`accounts`))

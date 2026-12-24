@@ -63,6 +63,7 @@ import { knowledgeHandlers } from "./dispatcher/knowledgeHandlers";
 import { localYesHandlers } from "./dispatcher/localYesHandlers";
 import { modelRuleHandlers } from "./dispatcher/modelRuleHandlers";
 import { projectHandlers } from "./dispatcher/projectHandlers";
+import { projectStagesHandlers } from "./dispatcher/projectStagesHandlers";
 import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
@@ -1080,6 +1081,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     ...browserHandlers(services),
 
     ...projectHandlers(services),
+    ...projectStagesHandlers(services),
 
     "inf:quota:snapshot": () => services.quota.latest() ?? null,
 

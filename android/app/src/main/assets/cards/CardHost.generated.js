@@ -208789,6 +208789,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Private sites`;
   }
+  function settingsProjectMap() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Þŕöĵéçţ ɱáþ ~~~~]`;
+      case "ar-XB":
+        return `‮Project map‬`;
+    }
+    return `Project map`;
+  }
+  function settingsProjectMapDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ķééþš éáçĥ þŕöĵéçţ'š ŕéļéášé šţáĝé, ĝöáļ áñð ĝáţéš, šö ýöû çáñ šéé ŵĥéŕé îţ îš ĝöîñĝ. Å ñéŵ ţášķ öƒ á þŕöĵéçţ ŵîţĥ á ĝöáļ îš ɱáţçĥéð ţö á ĝáţé ûñðéŕ Ţáĝ ţášķš áûţöɱáţîçáļļý. Ţûŕñîñĝ ţĥîš öƒƒ ĥîðéš ţĥéɱ áñð ķééþš ŵĥáţ ŵáš ŕéçöŕðéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate keeps each project's release stage, goal and gates, so you can see where it is going. A new task of a project with a goal is matched to a gate under Tag tasks automatically. Turning this off hides them and keeps what was recorded.‬`;
+    }
+    return `Your first mate keeps each project's release stage, goal and gates, so you can see where it is going. A new task of a project with a goal is matched to a gate under Tag tasks automatically. Turning this off hides them and keeps what was recorded.`;
+  }
   function settingsProjectsAccounts() {
     switch (currentLanguage()) {
       case "ar":
@@ -287702,6 +287720,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPrivateSitesLead,
     settingsPrivateSitesOpen,
     settingsPrivateSitesTitle,
+    settingsProjectMap,
+    settingsProjectMapDescription,
     settingsProjectsAccounts,
     settingsProjectsAccountsDescription,
     settingsProjectsAccountsLine,
@@ -295547,6 +295567,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPrivateSitesLead": [],
     "settingsPrivateSitesOpen": [],
     "settingsPrivateSitesTitle": [],
+    "settingsProjectMap": [],
+    "settingsProjectMapDescription": [],
     "settingsProjectsAccounts": [],
     "settingsProjectsAccountsDescription": [],
     "settingsProjectsAccountsLine": ["accounts"],
@@ -308125,6 +308147,11 @@ ${FRAME_KEYBOARD_SCRIPT}
       "not-a-setting",
       "Starts or stops a run of decision model requests; nothing is set"
     ],
+    "project-stages": [
+      "not-a-setting",
+      "Changes the project map's saved goals, tracks and links; nothing a panel sets"
+    ],
+    "project-map": ["ruling", "The Project map switch is the captain's own, in Settings → General"],
     "project-runs-on": true,
     "device-invite": ["credential", "Makes a joining link for a new computer"],
     "private-site-allow": ["consent", "Widens what every task browser may reach"],
@@ -314475,6 +314502,12 @@ ${startersHtml()}`;
        * change), so Settings → General offers that row on this Mac too.
        */
       wordsActs: literal(true).optional(),
+      /**
+       * The first mate's computer keeps the project map and its Project map
+       * switch (`inf:settings:project-map:*`, the `project-stages` contract
+       * change), so Settings → General offers that row on this Mac too.
+       */
+      projectMap: literal(true).optional(),
       /**
        * The first mate takes a whole set of pictures in one message (the
        * `message-picture-sets` contract change), so a message from this Mac may

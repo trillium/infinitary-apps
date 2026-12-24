@@ -25,7 +25,14 @@ type Card = {
   status: string;
   actions: { id: string; label: string; effect?: { kind: string; after?: string } }[];
 };
-type Task = { id: string; key: string; title: string; status: string; activity: string | null };
+type Task = {
+  id: string;
+  key: string;
+  title: string;
+  status: string;
+  activity: string | null;
+  time?: unknown;
+};
 
 let dir: string;
 let cards: Card[];
@@ -314,6 +321,39 @@ describe("resources", () => {
     expect((await listen(1000)).lines).toEqual([]);
     connector.pushed("inf:cards");
     expect((await listen(1000)).lines).toEqual([]);
+  });
+
+  // docs/task-record.md, "Where a task's time went": a task's detail reads its
+  // time from the clock, so two reads of an open task differ; a push that
+  // changed nothing the task records must still tell nobody.
+  it("tells nothing for a push that changed nothing an open task records, though its time reads the clock", async () => {
+    const connector = await reader();
+    const listen = (waitMs: number) => connector.listen("reader", { session, waitMs });
+    const opened = Date.now();
+    board[0] = {
+      ...(board[0] as Task),
+      get time() {
+        const now = Date.now();
+        return {
+          from: opened,
+          to: now,
+          open: true,
+          lanes: [
+            { lane: "nothing-recorded", spans: [{ from: opened, to: now }], totalMs: now - opened },
+          ],
+        };
+      },
+    };
+    await ask(connector, "resources/subscribe", { uri: "infinitary://task/INA-7" });
+    expect((await listen(1000)).lines).toEqual([]);
+
+    connector.pushed("inf:tasks");
+    expect((await listen(1000)).lines).toEqual([]);
+    (board[0] as Task).status = "done";
+    connector.pushed("inf:tasks");
+    expect((await listen(5000)).lines).toEqual([
+      '{"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"infinitary://task/INA-7"}}',
+    ]);
   });
 
   // The review of the resource watch: a service paused in Settings hears

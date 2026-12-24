@@ -33,7 +33,12 @@ import { handedTools, ownTools, type ToolLayerNow } from "./fork_toolLayer";
 import { ConnectorGrantRefused, type RefusalAsk } from "./grants";
 import { ConnectorAnswers } from "./homeAnswers";
 import { ToolContent } from "./mediaContent";
-import { CONNECTOR_RESOURCE_TEMPLATES, CONNECTOR_RESOURCES, isResourceUri } from "./resources";
+import {
+  CONNECTOR_RESOURCE_TEMPLATES,
+  CONNECTOR_RESOURCES,
+  comparedOf,
+  isResourceUri,
+} from "./resources";
 import { ResourceWatch } from "./resourceWatch";
 import { ConnectorStore, type ConnectorStoreOptions, type Held, SESSION_URIS_KEPT } from "./store";
 import { ToolConflict, ToolRefused } from "./toolRefusals";
@@ -262,10 +267,13 @@ export class Connector {
    * otherwise mark the buttons that service's grants hold back.
    */
   private readNow(uri: string): Promise<unknown> {
-    return asTheCore(() => this.tools.readResource(uri)).catch((error: unknown) => {
-      if (error instanceof ToolRefused) return { refused: error.message };
-      throw error;
-    });
+    return asTheCore(() => this.tools.readResource(uri)).then(
+      (value) => comparedOf(uri, value),
+      (error: unknown) => {
+        if (error instanceof ToolRefused) return { refused: error.message };
+        throw error;
+      },
+    );
   }
 
   /** The core's dispatch, bound once it exists: every tool asks the contract through it. */

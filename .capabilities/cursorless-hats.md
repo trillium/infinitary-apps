@@ -23,7 +23,7 @@ Upstream main 260ee2de9 and v0.8.18 have no Cursorless support of any kind (git 
 
 ## For the merge
 
-Keep. Upstream asks every Settings row for a place, and the Cursorless rows, Line height for hats, type at the cursor and word separators among them, have theirs in `src/shared/settingsPlaces.ts`, the number rows as the `cursorless-` family, which `tests/settings-place-coverage.test.ts` holds against the rows Settings draws. Regenerate the phone contract and `docs/contract.json` after the merge.
+Keep. Upstream asks every Settings row for a place, and the Cursorless rows, Line height for hats and word separators among them, have theirs in `src/shared/settingsPlaces.ts`, the number rows as the `cursorless-` family, which `tests/settings-place-coverage.test.ts` holds against the rows Settings draws. Regenerate the phone contract and `docs/contract.json` after the merge.
 
 Hats also sit over the words inside a card's frame through the frame bridge's `hats-*` messages, a hat's line is a paragraph, bullet or table row, and chuck and change work in Annotate's note box and in a card's text boxes, never in a secret box; Talon commands act on a card's words the same way through the page's bridge, including caret placement and flash. The rectangles the page answers for a flash or a highlight count the scroll of the text box the word is in, as the place of its hat does (`hatsMirror` in src/shared/plugins/frameHatsScript.ts).
 

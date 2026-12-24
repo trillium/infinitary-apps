@@ -402,6 +402,7 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([cursorlessEngineSchema]),
     response: cursorlessEngineSchema,
+  },
   // Keep promised steps open (docs/task-capture.md, "Promised steps stay open"): the first mate's
   // own switch, so a window on any computer reads and turns the one the first mate reads.
   "inf:settings:keep-promised-steps:get": {

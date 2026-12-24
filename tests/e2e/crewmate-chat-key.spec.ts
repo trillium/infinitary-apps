@@ -6,6 +6,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { CREWMATE_TAB_VIA } from "../../src/shared/provenance";
 import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
+import { cardsArrived } from "./cardArrival";
 import { launchClaudeCrew } from "./claudeCrew";
 import { crewComposer, crewmateView } from "./crewmateTab";
 import { CLAUDE_CREW_PROMPT_MARKER } from "./crewScripts";
@@ -47,9 +48,12 @@ const MAIN_WORDS = "what is left for the theme toggle";
  * the card's reply's key, a 100 ms wait, the words, and for a line ended
  * with a dictation ender a 50 ms wait and Enter. The events go through the
  * main process as a keyboard's do, with Talon's own waits between them, so
- * the words land wherever focus is when they arrive.
+ * the words land wherever focus is when they arrive. Like every journey key
+ * it waits for the shown card to finish arriving, which refuses its commands
+ * until then (`cardsArrived`).
  */
 async function sayChat(app: ElectronApplication, words: string, enter: boolean): Promise<void> {
+  await cardsArrived(app);
   await app.evaluate(
     async ({ BrowserWindow }, said) => {
       const contents = BrowserWindow.getAllWindows().find((win) =>

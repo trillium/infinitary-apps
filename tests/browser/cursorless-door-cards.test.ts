@@ -304,6 +304,23 @@ test("change on a card word gives the card's box focus back, and a caret in read
   }, 0);
 });
 
+/** Intent (the review of FORK-1411): a card page's editor holds a selection the window made up, so Cursorless's put-back after a command never acts on the page, even when the command began in the card. */
+test("a put-back on a card page's editor leaves the page's caret alone", async () => {
+  await withCardPage(async (editor, asked) => {
+    const [frame] = document.querySelectorAll("iframe");
+    const page = new WindowEditor(editor.lines.slice(1), [1, 2], 0);
+    page.goLive();
+    (frame as HTMLIFrameElement).focus();
+    beginCommand();
+    try {
+      await page.setSelections(page.selections);
+      expect(asked).toEqual([]);
+    } finally {
+      endCommand();
+    }
+  });
+});
+
 test("a selection over window text and a card page keeps the window's, and one over two card lines is refused", async () => {
   await withCardPage(async (editor, asked) => {
     editor.goLive();

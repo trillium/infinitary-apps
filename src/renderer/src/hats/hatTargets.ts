@@ -68,7 +68,10 @@ export type EmptyBoxLine = {
 
 export type HatLine = {
   text: string;
-  /** The preformatted block of code the line is a line of. */
+  /**
+   * The block of code the line is a line of: in the window, any `pre` and the added and unchanged rows of an Edit diff
+   * whose path names a language; in a card's page, only a block that names a language, the one kind its bridge reads.
+   */
   code?: HatCode | null;
   /** What keeps the line's hats on its words as the page changes (`slotFor`): a box, an element or the frame's own number. */
   owner: object;

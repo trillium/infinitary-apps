@@ -356,12 +356,16 @@ function cursorStaysInOpenedBox(opts: SetSelectionsOpts | undefined): boolean {
  * one selection, so a put-back reaches only the editor the command began in;
  * another editor's would move the cursor out of it. `owner` is the text box or
  * the card's frame the editor is the text of, null for the window's own text.
+ * A card's or panel's page never gets one: its editor's selection is one the
+ * window made up, which would put a caret at the start of the page's nearest line.
  */
 function restoreElsewhere(
   opts: SetSelectionsOpts | undefined,
   owner: Field | HTMLIFrameElement | null,
 ): boolean {
-  if (opts?.focusEditor === true || commandStart === null) return false;
+  if (opts?.focusEditor === true) return false;
+  if (owner instanceof HTMLIFrameElement) return true;
+  if (commandStart === null) return false;
   return owner === null ? isTextBox(commandStart) : owner !== commandStart;
 }
 

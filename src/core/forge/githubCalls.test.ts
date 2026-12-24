@@ -103,7 +103,7 @@ describe("the GitHub calls log", () => {
     expect(lines).toHaveLength(2);
     expect(lines[0]).toMatch(/^api\.github\.com core [A-Za-z0-9_-]{6}: used 100 of 5000, /);
     expect(lines[1]).toMatch(/^api\.github\.com core [A-Za-z0-9_-]{6}: used 40 of 5000, /);
-    expect(lines[0].split(":")[0]).not.toBe(lines[1].split(":")[0]);
+    expect(lines[0]?.split(":")[0]).not.toBe(lines[1]?.split(":")[0]);
   });
 
   it("keeps GraphQL's allowance apart from the REST one", async () => {

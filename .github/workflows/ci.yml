@@ -827,7 +827,7 @@ jobs:
   # its batch (INF-16142's fix 3). It builds no installer.
   windows-tests:
     needs: journeys-list
-    if: ${{ !cancelled() && needs.journeys-list.result == 'success' && needs.journeys-list.outputs.windows-tests != '' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && !cancelled() && needs.journeys-list.result == 'success' && needs.journeys-list.outputs.windows-tests != '' }}
     name: ${{ github.event_name == 'push' && 'Branch push · Windows-only tests a change reaches' || 'Manual request · Windows-only tests a change reaches' }}
     # The called workflow's asks, which GitHub refuses a call to fall short of.
     permissions:

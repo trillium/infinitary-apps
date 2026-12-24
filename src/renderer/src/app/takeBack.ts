@@ -16,11 +16,14 @@ export type NamedRound = LastRound & { askId: string; sentAt: number };
 /**
  * The newest message, while it may still be taken back: named by a core with
  * the take-back change (an older one gives no `askId` or `sentAt`), not taken
- * back, and inside the minute. The core checks again and refuses past it.
+ * back, and inside the minute or still waiting on a condense. The core checks
+ * again and refuses otherwise.
  */
 export function revertible(turn: LastTurn | null, now: number): NamedRound | null {
   if (!turn?.askId || turn.sentAt === undefined || turn.takenBack) return null;
-  return now - turn.sentAt <= TAKE_BACK_WINDOW_MS ? (turn as NamedRound) : null;
+  return turn.reply?.waiting || now - turn.sentAt <= TAKE_BACK_WINDOW_MS
+    ? (turn as NamedRound)
+    : null;
 }
 
 /** The message the strip's revert control names: the revertible newest one, on a window that may make changes. */
@@ -35,7 +38,8 @@ export function revertControlFor(
 /** How long until the newest message leaves the window, in ms; null once it has or never could. */
 export function revertibleFor(turn: LastTurn | null, now: number): number | null {
   const round = revertible(turn, now);
-  return round ? round.sentAt + TAKE_BACK_WINDOW_MS - now + 1 : null;
+  // A waiting message has no time limit; its next line redraws the strip.
+  return round && !round.reply?.waiting ? round.sentAt + TAKE_BACK_WINDOW_MS - now + 1 : null;
 }
 
 /** The last turn with the message `askId` marked taken back, wherever it stands. */

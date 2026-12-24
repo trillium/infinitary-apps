@@ -3942,6 +3942,7 @@
     <string name="panelChangeFont">Fonts</string>
     <string name="panelChangeHats">Cursorless hats settings</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHoldDuringCondense">Hold messages during a condense</string>
     <string name="panelChangeHomeMoveCancel">Cancel a move of the record</string>
     <string name="panelChangeHomeOnly">%1$s stays with the computer your first mate runs on. Change it in Infinitary\'s window there. Nothing was changed.</string>
     <string name="panelChangeInboxLink">Link an inbox</string>
@@ -7076,6 +7077,8 @@
     <string name="settingsGeneralFirstMateModel">First mate model</string>
     <string name="settingsGeneralFirstMateModelAccount">First mate model and account</string>
     <string name="settingsGeneralHeading">General</string>
+    <string name="settingsGeneralHoldDuringCondense">Hold messages during a condense</string>
+    <string name="settingsGeneralHoldDuringCondenseDescription">Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.</string>
     <string name="settingsGeneralKeptFiles">Keep a closed task\'s working files</string>
     <string name="settingsGeneralKeptFiles30Days">30 days</string>
     <string name="settingsGeneralKeptFiles90Days">90 days</string>
@@ -9484,8 +9487,11 @@
     <string name="shellLastTurnFromCommand">From %1$s</string>
     <string name="shellLastTurnPictureOnly">A picture</string>
     <string name="shellLastTurnRevert">Revert your last message</string>
+    <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">Reverted</string>
     <string name="shellLastTurnRevertedUnread">Reverted before your first mate read it</string>
+    <string name="shellLastTurnWaiting">Waiting for your first mate.</string>
+    <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">Working…</string>
     <string name="shellMainMessageConnectFirst">Connect a subscription first</string>
     <string name="shellMainMessagePickingKey">Settings is waiting for a dictation key</string>

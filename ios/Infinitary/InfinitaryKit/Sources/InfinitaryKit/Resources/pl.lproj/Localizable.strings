@@ -3423,6 +3423,7 @@
 "panelChangeFont" = "Czcionki";
 "panelChangeHats" = "Cursorless hats settings";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHoldDuringCondense" = "Hold messages during a condense";
 "panelChangeHomeMoveCancel" = "Anulowanie przeniesienia dziennika";
 "panelChangeHomeOnly" = "Ustawienie „%1$@” pozostaje przy komputerze, na którym działa twój pierwszy oficer. Zmień je tam, w oknie Infinitary. Niczego nie zmieniono.";
 "panelChangeInboxLink" = "Połączenie skrzynki odbiorczej";
@@ -6161,6 +6162,8 @@
 "settingsGeneralFirstMateModel" = "Model pierwszego oficera";
 "settingsGeneralFirstMateModelAccount" = "Model i konto pierwszego oficera";
 "settingsGeneralHeading" = "Ogólne";
+"settingsGeneralHoldDuringCondense" = "Hold messages during a condense";
+"settingsGeneralHoldDuringCondenseDescription" = "Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.";
 "settingsGeneralKeptFiles" = "Zachowuj pliki robocze zamkniętego zadania";
 "settingsGeneralKeptFiles30Days" = "30 dni";
 "settingsGeneralKeptFiles90Days" = "90 dni";
@@ -8353,8 +8356,11 @@
 "shellLastTurnFromCommand" = "Z polecenia %1$@";
 "shellLastTurnPictureOnly" = "Obraz";
 "shellLastTurnRevert" = "Cofnij swoją ostatnią wiadomość";
+"shellLastTurnRevertWaiting" = "Revert";
 "shellLastTurnReverted" = "Cofnięto";
 "shellLastTurnRevertedUnread" = "Cofnięto, zanim twój pierwszy oficer ją przeczytał";
+"shellLastTurnWaiting" = "Waiting for your first mate.";
+"shellLastTurnWaitingFold" = "Waiting while your first mate condenses.";
 "shellLastTurnWorking" = "Pracuje…";
 "shellMainMessageConnectFirst" = "Najpierw połącz subskrypcję";
 "shellMainMessagePickingKey" = "Ustawienia czekają na klawisz dyktowania";

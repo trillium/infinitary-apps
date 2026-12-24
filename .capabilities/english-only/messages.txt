@@ -307,6 +307,7 @@ panelChangeCursorlessEngine
 panelChangeFastPathPresses
 panelChangeHats
 panelChangeHatsLineHeight
+panelChangeHoldDuringCondense
 panelChangeModelUseWhen
 panelChangeNewOpensCards
 panelChangeSendOpensConversation
@@ -541,6 +542,8 @@ settingsDevicesTokenTitle
 settingsDevicesTokenUnavailable
 settingsDevicesTokenUpdate
 settingsForgeCommitIdentitySummary
+settingsGeneralHoldDuringCondense
+settingsGeneralHoldDuringCondenseDescription
 settingsGeneralWebView
 settingsGeneralWebViewBeside
 settingsGeneralWebViewCode
@@ -778,6 +781,9 @@ settingsUseWhenWhyTitle
 settingsUseWhenWhyToolSilent
 settingsUseWhenWhyToolUnlisted
 settingsUseWhenWhyToolUnset
+shellLastTurnRevertWaiting
+shellLastTurnWaiting
+shellLastTurnWaitingFold
 shellPanelSearchGroup
 shellPanelSearchLabel
 shellTaskSearchGroup

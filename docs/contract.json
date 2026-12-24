@@ -1524,6 +1524,9 @@
                         "type": "boolean",
                         "const": true
                       },
+                      "waiting": {
+                        "type": "string"
+                      },
                       "words": {
                         "type": "string"
                       }
@@ -1622,6 +1625,9 @@
                               "withdrawn": {
                                 "type": "boolean",
                                 "const": true
+                              },
+                              "waiting": {
+                                "type": "string"
                               },
                               "words": {
                                 "type": "string"
@@ -1770,6 +1776,9 @@
                             "withdrawn": {
                               "type": "boolean",
                               "const": true
+                            },
+                            "waiting": {
+                              "type": "string"
                             },
                             "words": {
                               "type": "string"
@@ -2305,6 +2314,9 @@
                             "withdrawn": {
                               "type": "boolean",
                               "const": true
+                            },
+                            "waiting": {
+                              "type": "string"
                             },
                             "words": {
                               "type": "string"
@@ -149491,7 +149503,37 @@
         "type": "boolean"
       }
     },
+    "inf:settings:hold-during-condense:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
     "inf:settings:tool-activity:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:hold-during-condense:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -165231,6 +165273,7 @@
                       "runbook",
                       "runbook-copy",
                       "personal-resources",
+                      "hold-during-condense",
                       "window-wash",
                       "window-size",
                       "crew-model-names",
@@ -165956,6 +165999,7 @@
                       "runbook",
                       "runbook-copy",
                       "personal-resources",
+                      "hold-during-condense",
                       "window-wash",
                       "window-size",
                       "crew-model-names",
@@ -166901,6 +166945,7 @@
                       "runbook",
                       "runbook-copy",
                       "personal-resources",
+                      "hold-during-condense",
                       "window-wash",
                       "window-size",
                       "crew-model-names",
@@ -184592,6 +184637,13 @@
                                   "type": "boolean",
                                   "const": true
                                 },
+                                "waiting": {
+                                  "type": "string"
+                                },
+                                "cleared": {
+                                  "type": "boolean",
+                                  "const": true
+                                },
                                 "askId": {
                                   "type": "string"
                                 }
@@ -191995,6 +192047,13 @@
                 "type": "string"
               },
               "withdrawn": {
+                "type": "boolean",
+                "const": true
+              },
+              "waiting": {
+                "type": "string"
+              },
+              "cleared": {
                 "type": "boolean",
                 "const": true
               },
@@ -200996,6 +201055,7 @@
                       "runbook",
                       "runbook-copy",
                       "personal-resources",
+                      "hold-during-condense",
                       "window-wash",
                       "window-size",
                       "crew-model-names",
@@ -201721,6 +201781,7 @@
                       "runbook",
                       "runbook-copy",
                       "personal-resources",
+                      "hold-during-condense",
                       "window-wash",
                       "window-size",
                       "crew-model-names",
@@ -202526,6 +202587,7 @@
                       "runbook",
                       "runbook-copy",
                       "personal-resources",
+                      "hold-during-condense",
                       "window-wash",
                       "window-size",
                       "crew-model-names",

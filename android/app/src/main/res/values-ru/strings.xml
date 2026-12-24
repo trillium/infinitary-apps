@@ -4198,6 +4198,7 @@
     <string name="panelChangeFont">Шрифты</string>
     <string name="panelChangeHats">Настройки шляп Cursorless</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHoldDuringCondense">Hold messages during a condense</string>
     <string name="panelChangeHomeMoveCancel">Отменить перенос журнала</string>
     <string name="panelChangeHomeOnly">%1$s относится к компьютеру, на котором работает ваш старпом. Измените это в окне Infinitary на нём. Ничего не изменено.</string>
     <string name="panelChangeInboxLink">Создать ссылку на команду Infinitary</string>
@@ -7528,6 +7529,8 @@
     <string name="settingsGeneralFirstMateModel">Модель старпома</string>
     <string name="settingsGeneralFirstMateModelAccount">Модель и аккаунт старпома</string>
     <string name="settingsGeneralHeading">Основные</string>
+    <string name="settingsGeneralHoldDuringCondense">Hold messages during a condense</string>
+    <string name="settingsGeneralHoldDuringCondenseDescription">Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.</string>
     <string name="settingsGeneralKeptFiles">Хранить рабочие файлы закрытой задачи</string>
     <string name="settingsGeneralKeptFiles30Days">30 дней</string>
     <string name="settingsGeneralKeptFiles90Days">90 дней</string>
@@ -10044,8 +10047,11 @@
     <string name="shellLastTurnFromCommand">Через %1$s</string>
     <string name="shellLastTurnPictureOnly">Изображение</string>
     <string name="shellLastTurnRevert">Отменить ваше последнее сообщение</string>
+    <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">Отменено</string>
     <string name="shellLastTurnRevertedUnread">Отменено до того, как старпом его прочитал</string>
+    <string name="shellLastTurnWaiting">Waiting for your first mate.</string>
+    <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">Работает…</string>
     <string name="shellMainMessageConnectFirst">Сначала подключите подписку</string>
     <string name="shellMainMessagePickingKey">Настройки ждут выбора клавиши диктовки</string>

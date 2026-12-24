@@ -4454,6 +4454,7 @@
     <string name="panelChangeFont">الخطوط</string>
     <string name="panelChangeHats">إعدادات قبعات Cursorless</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHoldDuringCondense">Hold messages during a condense</string>
     <string name="panelChangeHomeMoveCancel">إلغاء نقل السجل</string>
     <string name="panelChangeHomeOnly">%1$s يبقى على الحاسوب الذي يعمل عليه نائب القبطان. غيّره في نافذة Infinitary هناك. لم يتغير شيء.</string>
     <string name="panelChangeInboxLink">ربط صندوق وارد</string>
@@ -7980,6 +7981,8 @@
     <string name="settingsGeneralFirstMateModel">نموذج نائب القبطان</string>
     <string name="settingsGeneralFirstMateModelAccount">نموذج نائب القبطان وحسابه</string>
     <string name="settingsGeneralHeading">عام</string>
+    <string name="settingsGeneralHoldDuringCondense">Hold messages during a condense</string>
+    <string name="settingsGeneralHoldDuringCondenseDescription">Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.</string>
     <string name="settingsGeneralKeptFiles">الاحتفاظ بملفات عمل المهمة المغلقة</string>
     <string name="settingsGeneralKeptFiles30Days">30 يومًا</string>
     <string name="settingsGeneralKeptFiles90Days">90 يومًا</string>
@@ -10604,8 +10607,11 @@
     <string name="shellLastTurnFromCommand">من %1$s</string>
     <string name="shellLastTurnPictureOnly">صورة</string>
     <string name="shellLastTurnRevert">التراجع عن آخر رسالة لك</string>
+    <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">تم التراجع</string>
     <string name="shellLastTurnRevertedUnread">تم التراجع قبل أن يقرأها نائب القبطان</string>
+    <string name="shellLastTurnWaiting">Waiting for your first mate.</string>
+    <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">جارٍ العمل…</string>
     <string name="shellMainMessageConnectFirst">اربط اشتراكًا أولًا</string>
     <string name="shellMainMessagePickingKey">الإعدادات بانتظار مفتاح الإملاء</string>

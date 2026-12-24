@@ -3423,6 +3423,7 @@
 "panelChangeFont" = "字体";
 "panelChangeHats" = "Cursorless 帽子设置";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHoldDuringCondense" = "Hold messages during a condense";
 "panelChangeHomeMoveCancel" = "取消记录的迁移";
 "panelChangeHomeOnly" = "%1$@属于运行大副的那台电脑。请在那台电脑的 Infinitary 窗口中更改。没有任何更改。";
 "panelChangeInboxLink" = "关联收件箱";
@@ -6161,6 +6162,8 @@
 "settingsGeneralFirstMateModel" = "大副模型";
 "settingsGeneralFirstMateModelAccount" = "大副模型和账户";
 "settingsGeneralHeading" = "通用";
+"settingsGeneralHoldDuringCondense" = "Hold messages during a condense";
+"settingsGeneralHoldDuringCondenseDescription" = "Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.";
 "settingsGeneralKeptFiles" = "保留已关闭任务的工作文件";
 "settingsGeneralKeptFiles30Days" = "30 天";
 "settingsGeneralKeptFiles90Days" = "90 天";
@@ -8353,8 +8356,11 @@
 "shellLastTurnFromCommand" = "来自 %1$@";
 "shellLastTurnPictureOnly" = "一张图片";
 "shellLastTurnRevert" = "撤回你的上一条消息";
+"shellLastTurnRevertWaiting" = "Revert";
 "shellLastTurnReverted" = "已撤回";
 "shellLastTurnRevertedUnread" = "在你的大副读到之前已撤回";
+"shellLastTurnWaiting" = "Waiting for your first mate.";
+"shellLastTurnWaitingFold" = "Waiting while your first mate condenses.";
 "shellLastTurnWorking" = "处理中…";
 "shellMainMessageConnectFirst" = "请先连接一个订阅";
 "shellMainMessagePickingKey" = "设置正在等待听写按键";

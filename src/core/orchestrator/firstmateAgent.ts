@@ -25,7 +25,7 @@ import type { MessageFile } from "../overflow";
 import { FIRSTMATE_CONTRACT_VERSION, firstmatePromptSha } from "../pi/piResources";
 import type { ModelSession } from "../session/session";
 import { type AskRecord, askReceipt, FEEDBACK_FROM_APP_VIA } from "../storage/askStore";
-import { FIRSTMATE_RECIPIENT, INBOX_ATTEMPT_MAX } from "../storage/inboxStore";
+import { FIRSTMATE_RECIPIENT, INBOX_ATTEMPT_MAX, type InboxRow } from "../storage/inboxStore";
 import { FIRST_MATE_CALLER, watchTools } from "../toolActivity/toolActivity";
 import type { OpenWindow } from "../windowRunChannels";
 import type { DeliveryNote } from "./answerDelivery";
@@ -54,6 +54,7 @@ import {
   type TurnEnd,
   turnFailureReason,
 } from "./firstmateTurn";
+import { FoldHold } from "./foldHold";
 
 export type { FirstmateTurn } from "./firstmateTurn";
 
@@ -81,7 +82,14 @@ import {
   sourceAuthority,
   unnamedAuthority,
 } from "./turnSources";
-import { batchWakeKind, captainTurn, captainTurnRef, renderWake, type TypedWake } from "./wakes";
+import {
+  aboutCardIdFromRef,
+  batchWakeKind,
+  captainTurn,
+  captainTurnRef,
+  renderWake,
+  type TypedWake,
+} from "./wakes";
 
 /** The inbox ref of a captain turn parked on the firstmate lane (`./wakes`). */
 export { CAPTAIN_TURN_REF } from "./wakes";
@@ -172,6 +180,8 @@ export class FirstmateAgent {
   private contextRecoveryAttempted = false;
   /** The app's own steers into a running turn (a fold's recovery, a take back): never a captain's words to redeliver. */
   private recoverySteers = new Set<string>();
+  /** Steer texts that carry several messages (`carryHeld`). */
+  private batchedSteers = new Set<string>();
   private appDispatch?: CoreDispatch;
   /** Which account and model answer, and how the seat pauses, moves and comes back. */
   private readonly seat: FirstmateSeat;
@@ -310,6 +320,8 @@ export class FirstmateAgent {
   private readonly delivery: AnswerDeliveryCheck;
   /** Taking back the captain's newest message (docs/task-capture.md, "Taking back a message"). */
   private readonly takeBacks: TakeBacks;
+  /** Messages waiting while the conversation condenses (`./foldHold`). */
+  private readonly hold: FoldHold;
   /** Messages steered into the running turn that the session refused: a later turn reads them. */
   private unreadAsks = new Set<string>();
   /** Prospective provenance: one decision per served turn (R2). */
@@ -372,6 +384,15 @@ export class FirstmateAgent {
     const stranded = options.tasks.capture.listOpenAsks().map((ask) => ask.id);
     this.asks.reconcileStranded(this.delivery.waitingOnLane());
     this.delivery.reconcile(stranded);
+    this.hold = new FoldHold({
+      ...options,
+      now: this.now,
+      session: () => this.seat.session,
+      running: () => this.running,
+      noteFold: () => this.context.noteFold(),
+      carry: (session, rows) => this.carryHeld(session, rows),
+      drain: () => void this.drainInbox(),
+    });
     this.takeBacks = new TakeBacks({
       ...options,
       asks: this.asks,
@@ -379,6 +400,7 @@ export class FirstmateAgent {
       holds: (id) => this.holdsWords(id) || (this.running && this.turn.liveCaptain?.askId === id),
       steer: (input) => this.appSteer(input),
       forget: (id) => this.unreadAsks.delete(id),
+      waiting: (id) => this.hold.waiting(id),
       answerEnded: (id) => this.delivery.takenBack(id),
       drain: () => void this.drainInbox(),
     });
@@ -393,6 +415,7 @@ export class FirstmateAgent {
       delivery: this.delivery,
       takeBacks: this.takeBacks,
       pictures: this.pictures,
+      hold: this.hold,
       announceLimitCut: () => this.announceLimitCut(),
       sourceFacts: () => this.sourceRead.fresh(),
       runTurn: (...turn) => this.runTurn(...turn),
@@ -406,6 +429,7 @@ export class FirstmateAgent {
       asks: this.asks,
       decisions: this.decisions,
       quiet: this.quiet,
+      hold: this.hold,
       running: () => this.running,
       contextRecoveryAttempted: () => this.contextRecoveryAttempted,
       servedSources: () => this.lane.servedSources,
@@ -730,6 +754,7 @@ export class FirstmateAgent {
     const captainOnly = (context: string): ServedInput => ({
       framed: frameServedInput([{ kind: "context", body: context }, userSegment]),
     });
+    if (this.heldForFold(accepted)) return;
     if (this.delivery.servedAlone) {
       // The running turn is an answer-delivery retry, which may only show an
       // answer: a new message would meet its refusals if it rode in as a
@@ -761,6 +786,7 @@ export class FirstmateAgent {
       this.keptReceipt(ask.id);
       return;
     }
+    if (this.heldForFold(accepted)) return;
     if (this.delivery.servedAlone) {
       this.park(accepted);
       this.unreadAsks.add(ask.id);
@@ -806,6 +832,7 @@ export class FirstmateAgent {
     this.options.inbox.markDelivered(pending.map((row) => row.id));
     this.lane.serveSources(pending);
     this.delivery.adopt(pending);
+    this.hold.sent(pending);
     this.turn.aboutCardId = aboutCardId;
     // The live words ride no row: a cut-off turn parks them (runTurn).
     this.turn.liveCaptain = accepted;
@@ -924,25 +951,125 @@ export class FirstmateAgent {
     steer: AcceptedSteer,
     images: Array<{ mimeType: string; data: string }> | undefined,
   ): Promise<void> {
-    const { askId } = steer;
-    const id = this.park(steer);
-    this.expectRead(input.framed.text, askId ? [askId] : []);
-    if (askId) this.takeBacks.handing(askId, true);
+    await this.steerRows(session, input, [{ id: this.park(steer), steer }], images);
+  }
+
+  /** `steerRecorded`'s steer, for rows already on the lane: several messages may go in as one. */
+  private async steerRows(
+    session: ModelSession,
+    input: ServedInput,
+    rows: { id: number; steer: AcceptedSteer }[],
+    images: Array<{ mimeType: string; data: string }> | undefined,
+  ): Promise<boolean> {
+    const asks = rows.flatMap(({ steer }) => (steer.askId ? [steer.askId] : []));
+    this.expectRead(input.framed.text, asks);
+    for (const askId of asks) this.takeBacks.handing(askId, true);
+    if (rows.length > 1) this.batchedSteers.add(input.framed.text);
     try {
       await session.steer(input.framed.text, images);
-      this.options.inbox.ack([id]);
+      this.options.inbox.ack(rows.map((row) => row.id));
       this.decisions.noteSteer(input);
-      this.acceptedSteers.push(steer);
-      this.steerTexts.set(steer, input.framed.text);
+      for (const { steer } of rows) {
+        this.acceptedSteers.push(steer);
+        this.steerTexts.set(steer, input.framed.text);
+      }
       this.turn.seq += 1;
+      return true;
     } catch {
       this.context.delivery.refused(input.framed.text);
-      // The row stays pending; the next drain delivers it as a turn, and that
-      // turn reads the message, so this one does not judge it.
-      if (!askId) return;
-      this.unreadAsks.add(askId);
-      this.takeBacks.handing(askId);
+      // The rows stay pending; the next drain delivers them as a turn, and that
+      // turn reads the messages, so this one does not judge them.
+      for (const askId of asks) {
+        this.unreadAsks.add(askId);
+        this.takeBacks.handing(askId);
+      }
+      return false;
     }
+  }
+
+  /**
+   * A message sent while the conversation condenses waits on the lane
+   * (`./foldHold`). Answers whether it was kept there.
+   */
+  private heldForFold(accepted: AcceptedSteer): boolean {
+    if (!this.hold.holding) return false;
+    this.park(accepted);
+    const { askId } = accepted;
+    if (!askId) return true;
+    // A running turn must not judge a message it has not read.
+    if (this.running) this.unreadAsks.add(askId);
+    this.hold.mark(askId);
+    return true;
+  }
+
+  /** The messages that waited on a condense, steered into the running turn as one input. */
+  private carryHeld(session: ModelSession, rows: InboxRow[]): boolean {
+    // A turn that may only deliver an earlier answer takes no new message.
+    if (this.delivery.servedAlone) return false;
+    const served = this.pictures.serve(rows, session);
+    if (served.rows.length === 0) return false;
+    const held = served.rows.flatMap((row) => {
+      if (row.facts?.kind !== "captain-turn" || !row.facts.askId) return [];
+      const { askId, place, tagSuggestion } = row.facts;
+      const ask = this.options.tasks.capture.getAsk(askId);
+      if (!ask) return [];
+      const steer: AcceptedSteer = {
+        words: ask.text,
+        attachments: ask.attachments,
+        aboutCardId: aboutCardIdFromRef(row.ref),
+        askId,
+        ...(tagSuggestion ? { tagSuggestion } : {}),
+        ...(place ? { place } : {}),
+      };
+      return [{ id: row.id, steer, typedUnder: ask.typedUnder }];
+    });
+    const asks = held.map(({ steer }) => steer.askId as string);
+    for (const askId of asks) this.unreadAsks.delete(askId);
+    const newest = held.at(-1);
+    const context = this.context.forTurn(
+      undefined,
+      undefined,
+      newest?.typedUnder ??
+        (newest?.steer.aboutCardId ? { cardId: newest.steer.aboutCardId } : undefined),
+      undefined,
+      undefined,
+      newest?.steer.place,
+    );
+    session.setThinkingLevel(this.captainThinking);
+    void this.steerRows(session, servedTurn(context, served.rows), held, served.images).then(
+      (taken) => {
+        if (taken) return this.hold.sent(served.rows);
+        this.hold.stillWaiting(served.rows);
+      },
+    );
+    // A message the pictures step left behind no longer waits on a condense.
+    this.hold.stillWaiting(rows.filter((row) => !served.rows.includes(row)));
+    return true;
+  }
+
+  /**
+   * The messages a failed condensing turn left waiting go back on the lane
+   * behind the words they followed, due no sooner than those, so the retry
+   * reads everything in the order it was sent.
+   */
+  private requeueHeld(rows: InboxRow[], followed: number[], backOff: boolean): void {
+    const { inbox } = this.options;
+    const taken = new Set(inbox.withdraw(rows.map((row) => row.id)));
+    const ids = rows.flatMap((row) =>
+      taken.has(row.id) && row.facts
+        ? [
+            inbox.enqueue(
+              FIRSTMATE_RECIPIENT,
+              { facts: row.facts },
+              row.ref ?? undefined,
+              "captain",
+            ),
+          ]
+        : [],
+    );
+    const due = Math.max(0, ...followed.map((id) => inbox.get(id)?.nextAttemptAt ?? 0));
+    if (backOff && due > this.now()) inbox.releaseAfterProviderFailure(ids, { notBefore: due });
+    this.hold.stillWaiting(rows);
   }
 
   /**
@@ -965,7 +1092,10 @@ export class FirstmateAgent {
       .takeUndeliveredSteers()
       .filter((text) => !this.recoverySteers.has(text));
     this.recoverySteers.clear();
-    if (undelivered.length === 0) return accepted;
+    if (undelivered.length === 0) {
+      this.batchedSteers.clear();
+      return accepted;
+    }
     // Each text handed back is the steer it was sent as, oldest first: a
     // session may refuse one steer and take a later one. A text matching
     // none falls back to the newest steer left, as a queue delivering
@@ -973,10 +1103,15 @@ export class FirstmateAgent {
     const left = [...accepted];
     const unread = new Set<AcceptedSteer>();
     for (const text of undelivered) {
-      const at = left.findIndex((steer) => this.steerTexts.get(steer) === text);
-      const [steer] = left.splice(at >= 0 ? at : left.length - 1, 1);
-      if (steer) unread.add(steer);
+      // Messages that went in as one steer are unread together.
+      const batched = this.batchedSteers.has(text);
+      do {
+        const at = left.findIndex((steer) => this.steerTexts.get(steer) === text);
+        const [steer] = left.splice(at >= 0 ? at : left.length - 1, 1);
+        if (steer) unread.add(steer);
+      } while (batched && left.some((steer) => this.steerTexts.get(steer) === text));
     }
+    this.batchedSteers.clear();
     for (const steer of accepted) {
       if (!unread.has(steer)) continue;
       this.park(steer);
@@ -1520,6 +1655,8 @@ export class FirstmateAgent {
     const live = this.turn.liveCaptain;
     this.turn.liveCaptain = undefined;
     this.turn.servedPlace = undefined;
+    const held = failed ? this.hold.drop() : [];
+    const followed = (inboxRows ?? []).map((row) => row.id);
     if (failed) {
       // Retry drains the original words, never re-sends them. A thrown
       // turn's unread tail still uses redeliverUndeliveredSteers below.
@@ -1535,6 +1672,7 @@ export class FirstmateAgent {
           ? this.acceptedSteers.filter((entry) => !entry.askId || !this.turn.read.has(entry.askId))
           : [];
       const ids = words.map((entry) => this.park(entry));
+      followed.push(...ids);
       if (!pausing) {
         this.options.inbox.markDelivered(ids);
         this.options.inbox.releaseAfterProviderFailure(
@@ -1629,6 +1767,7 @@ export class FirstmateAgent {
     );
     this.running = false;
     const tookIn = this.redeliverUndeliveredSteers(session);
+    if (held.length > 0) this.requeueHeld(held, followed, !pausing && !recoverContext);
     if (recoverContext) this.seat.detach();
     this.quiet.clear();
     // The closing words are the line under every card reply this turn read -

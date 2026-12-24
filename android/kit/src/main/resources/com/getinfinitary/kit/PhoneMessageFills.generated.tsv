@@ -3551,6 +3551,7 @@ panelChangeFirstmateModel
 panelChangeFont		
 panelChangeHats		
 panelChangeHatsLineHeight		
+panelChangeHoldDuringCondense		
 panelChangeHomeMoveCancel		
 panelChangeHomeOnly	setting	
 panelChangeInboxLink		
@@ -6388,6 +6389,8 @@ settingsGeneralDictationRight
 settingsGeneralFirstMateModel		
 settingsGeneralFirstMateModelAccount		
 settingsGeneralHeading		
+settingsGeneralHoldDuringCondense		
+settingsGeneralHoldDuringCondenseDescription		
 settingsGeneralKeptFiles		
 settingsGeneralKeptFiles30Days		
 settingsGeneralKeptFiles90Days		
@@ -8634,8 +8637,11 @@ shellKeyReminderNotTyping
 shellLastTurnFromCommand	command	
 shellLastTurnPictureOnly		
 shellLastTurnRevert		
+shellLastTurnRevertWaiting		
 shellLastTurnReverted		
 shellLastTurnRevertedUnread		
+shellLastTurnWaiting		
+shellLastTurnWaitingFold		
 shellLastTurnWorking		
 shellMainMessageConnectFirst		
 shellMainMessagePickingKey		

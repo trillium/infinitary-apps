@@ -180,6 +180,8 @@ export type TakeBackHost = {
   holds(askId: string): boolean;
   /** Tells the running turn at once; best effort, as the refusal gate holds without it. */
   steer(input: ServedInput): void;
+  /** Whether the message waits on a condense, so it may be taken back however old. */
+  waiting?(askId: string): boolean;
   /** The message leaves the turn's unread list. */
   forget(askId: string): void;
   /** The answer check lets the message go: its retry still waiting and its notice come down. */
@@ -209,10 +211,12 @@ export class TakeBacks {
 
   constructor(private readonly host: TakeBackHost) {}
 
-  /** The captain takes back their newest message within the window. */
+  /** The captain takes back their newest message within the window, or one that is waiting. */
   takeBack(askId: string): TakeBackResult {
     const refusal = takeBackRefusal(this.host.tasks, askId, this.host.now());
-    if (refusal) return { outcome: "refused", reason: refusal };
+    const late = refusal === "not-newest" || refusal === "past-window";
+    if (refusal && !(late && this.host.waiting?.(askId)))
+      return { outcome: "refused", reason: refusal };
     if (!this.host.tasks.capture.takeBack(askId))
       return { outcome: "refused", reason: "taken-back" };
     return { outcome: this.after(askId) };

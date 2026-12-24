@@ -720,7 +720,22 @@ export const settingsChannels = {
     request: z.tuple([]),
     response: z.boolean(),
   },
+  // Whether messages wait while the first mate condenses (docs/inbox.md, "Held during a condense").
+  "inf:settings:hold-during-condense:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
   "inf:settings:tool-activity:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
+  "inf:settings:hold-during-condense:set": {
     effect: "change",
     surface: "core",
     reach: "views",

@@ -550,6 +550,7 @@ export function GeneralTab() {
   const presenceSave = useSettingSave(() => window.infinitary.presence.get());
   const notificationSave = useSettingSave(() => window.infinitary.settings.getNotifications());
   const wordsActSave = useSettingSave(() => window.infinitary.settings.getWordsAct());
+  const holdSave = useSettingSave(() => window.infinitary.settings.getHoldDuringCondense());
   const [presenceField, setPresenceField] = useState<keyof PresenceSettings>("startAtLogin");
   const presence = presenceSave.value;
   const notifications = notificationSave.value;
@@ -563,11 +564,21 @@ export function GeneralTab() {
   const [purgesKnowledge, setPurgesKnowledge] = useState(false);
 
   const wordsActsHere = !remote || thisMac.wordsActs === true;
+  const holdsHere = !remote || thisMac.holdsDuringCondense === true;
   useEffect(() => {
     if (!remote) void presenceSave.refresh();
     void notificationSave.refresh();
     if (wordsActsHere) void wordsActSave.refresh();
-  }, [remote, wordsActsHere, presenceSave.refresh, notificationSave.refresh, wordsActSave.refresh]);
+    if (holdsHere) void holdSave.refresh();
+  }, [
+    remote,
+    wordsActsHere,
+    holdsHere,
+    presenceSave.refresh,
+    notificationSave.refresh,
+    wordsActSave.refresh,
+    holdSave.refresh,
+  ]);
 
   useEffect(() => {
     let live = true;
@@ -687,6 +698,25 @@ export function GeneralTab() {
                 disabled={wordsActSave.value === null || wordsActSave.saving}
                 onChange={(enabled) =>
                   void wordsActSave.save(() => window.infinitary.settings.setWordsAct(enabled))
+                }
+              />
+            }
+          />
+        )}
+        {holdsHere && (
+          <SettingRow
+            id="hold-during-condense"
+            error={holdSave.error}
+            title={m.settingsGeneralHoldDuringCondense()}
+            description={m.settingsGeneralHoldDuringCondenseDescription()}
+            control={
+              <Switch
+                checked={holdSave.value ?? true}
+                disabled={holdSave.value === null || holdSave.saving}
+                onChange={(enabled) =>
+                  void holdSave.save(() =>
+                    window.infinitary.settings.setHoldDuringCondense(enabled),
+                  )
                 }
               />
             }

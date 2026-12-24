@@ -3814,6 +3814,7 @@
     <string name="panelChangeFont">字體</string>
     <string name="panelChangeHats">Cursorless 帽子設定</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHoldDuringCondense">Hold messages during a condense</string>
     <string name="panelChangeHomeMoveCancel">取消記錄的遷移</string>
     <string name="panelChangeHomeOnly">%1$s屬於執行大副的那台電腦。請在那台電腦的 Infinitary 視窗中變更。沒有任何更改。</string>
     <string name="panelChangeInboxLink">連結收件匣</string>
@@ -6850,6 +6851,8 @@
     <string name="settingsGeneralFirstMateModel">大副的模型</string>
     <string name="settingsGeneralFirstMateModelAccount">大副的模型和帳號</string>
     <string name="settingsGeneralHeading">一般</string>
+    <string name="settingsGeneralHoldDuringCondense">Hold messages during a condense</string>
+    <string name="settingsGeneralHoldDuringCondenseDescription">Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.</string>
     <string name="settingsGeneralKeptFiles">保留已關閉任務的工作檔案</string>
     <string name="settingsGeneralKeptFiles30Days">30 天</string>
     <string name="settingsGeneralKeptFiles90Days">90 天</string>
@@ -9204,8 +9207,11 @@
     <string name="shellLastTurnFromCommand">來自 %1$s</string>
     <string name="shellLastTurnPictureOnly">一張圖片</string>
     <string name="shellLastTurnRevert">撤回你的上一則訊息</string>
+    <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">已撤回</string>
     <string name="shellLastTurnRevertedUnread">在你的大副讀到之前已撤回</string>
+    <string name="shellLastTurnWaiting">Waiting for your first mate.</string>
+    <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">處理中…</string>
     <string name="shellMainMessageConnectFirst">請先連結一個訂閱方案</string>
     <string name="shellMainMessagePickingKey">設定正在等待聽寫按鍵</string>

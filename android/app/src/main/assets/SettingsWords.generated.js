@@ -26186,6 +26186,12 @@ ${events}` : prompt;
        */
       wordsActs: literal(true).optional(),
       /**
+       * The first mate's computer holds the switch Hold messages during a
+       * condense (the `hold-during-condense` contract change), so Settings →
+       * General offers that row on this Mac too.
+       */
+      holdsDuringCondense: literal(true).optional(),
+      /**
        * The first mate takes a whole set of pictures in one message (the
        * `message-picture-sets` contract change), so a message from this Mac may
        * carry more than four (docs/composer.md, "Paste and limits").
@@ -29222,6 +29228,13 @@ ${events}` : prompt;
      */
     withdrawn: literal(true).optional(),
     /**
+     * The id of the message while it waits for a condense to end, which may
+     * then be taken back however old it is (docs/inbox.md, "Held during a
+     * condense"). Any round that keeps this line names its message by it.
+     * Such a line is a status, never an answer (`answerIn`).
+     */
+    waiting: string().optional(),
+    /**
      * The Firstmate's closing words as it wrote them, line breaks kept, when
      * they differ from the one-line `text`: the conversation shows them
      * (docs/composer.md "The conversation"). Absent, it shows `text`.
@@ -30105,6 +30118,10 @@ ${events}` : prompt;
       words: string().optional(),
       /** Taken back before any turn read it (src/shared/lastTurn.ts). */
       withdrawn: literal(true).optional(),
+      /** The id of a message while it waits for a condense to end (src/shared/lastTurn.ts). */
+      waiting: string().optional(),
+      /** The waiting line comes down: the message went in and nothing answers it yet. */
+      cleared: literal(true).optional(),
       /**
        * The message the line stands beside: the newest, or one the captain
        * took back, whose undo the turn did or no turn read (docs/task-capture.md,

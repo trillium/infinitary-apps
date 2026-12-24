@@ -3423,6 +3423,7 @@
 "panelChangeFont" = "الخطوط";
 "panelChangeHats" = "إعدادات قبعات Cursorless";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHoldDuringCondense" = "Hold messages during a condense";
 "panelChangeHomeMoveCancel" = "إلغاء نقل السجل";
 "panelChangeHomeOnly" = "%1$@ يبقى على الحاسوب الذي يعمل عليه نائب القبطان. غيّره في نافذة Infinitary هناك. لم يتغير شيء.";
 "panelChangeInboxLink" = "ربط صندوق وارد";
@@ -6161,6 +6162,8 @@
 "settingsGeneralFirstMateModel" = "نموذج نائب القبطان";
 "settingsGeneralFirstMateModelAccount" = "نموذج نائب القبطان وحسابه";
 "settingsGeneralHeading" = "عام";
+"settingsGeneralHoldDuringCondense" = "Hold messages during a condense";
+"settingsGeneralHoldDuringCondenseDescription" = "Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.";
 "settingsGeneralKeptFiles" = "الاحتفاظ بملفات عمل المهمة المغلقة";
 "settingsGeneralKeptFiles30Days" = "30 يومًا";
 "settingsGeneralKeptFiles90Days" = "90 يومًا";
@@ -8353,8 +8356,11 @@
 "shellLastTurnFromCommand" = "من %1$@";
 "shellLastTurnPictureOnly" = "صورة";
 "shellLastTurnRevert" = "التراجع عن آخر رسالة لك";
+"shellLastTurnRevertWaiting" = "Revert";
 "shellLastTurnReverted" = "تم التراجع";
 "shellLastTurnRevertedUnread" = "تم التراجع قبل أن يقرأها نائب القبطان";
+"shellLastTurnWaiting" = "Waiting for your first mate.";
+"shellLastTurnWaitingFold" = "Waiting while your first mate condenses.";
 "shellLastTurnWorking" = "جارٍ العمل…";
 "shellMainMessageConnectFirst" = "اربط اشتراكًا أولًا";
 "shellMainMessagePickingKey" = "الإعدادات بانتظار مفتاح الإملاء";

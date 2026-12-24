@@ -1149,6 +1149,8 @@
   "settingsGeneralFirstMateModel": "First mate model",
   "settingsGeneralFirstMateModelAccount": "First mate model and account",
   "settingsGeneralHeading": "General",
+  "settingsGeneralHoldDuringCondense": "Hold messages during a condense",
+  "settingsGeneralHoldDuringCondenseDescription": "Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.",
   "settingsGeneralKeptFiles": "Keep a closed task's working files",
   "settingsGeneralKeptFiles30Days": "30 days",
   "settingsGeneralKeptFiles90Days": "90 days",

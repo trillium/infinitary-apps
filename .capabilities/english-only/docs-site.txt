@@ -18,4 +18,5 @@ settings.md#your-words-act-like-your-clicks
 subscriptions-and-quota.md#keeping-a-model-to-simple-work
 subscriptions-and-quota.md#opencodes-free-models
 subscriptions-and-quota.md#use-when-on-a-model
+the-first-mate.md#messages-sent-while-it-condenses
 troubleshooting.md#claude-code-will-not-run

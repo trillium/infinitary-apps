@@ -6566,6 +6566,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "consent",
       "Whether tool calls show on a page the captain's devices can open is the captain's own choice, never a panel's"
     ],
+    "hold-during-condense": true,
     "window-wash": true,
     "window-size": true,
     "crew-model-names": true,
@@ -110898,6 +110899,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Line height for hats`;
   }
+  function panelChangeHoldDuringCondense() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥöļð ɱéššáĝéš ðûŕîñĝ á çöñðéñšé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hold messages during a condense‬`;
+    }
+    return `Hold messages during a condense`;
+  }
   function panelChangeHomeMoveCancel() {
     switch (currentLanguage()) {
       case "ar":
@@ -181198,6 +181208,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮General‬`;
     }
     return `General`;
+  }
+  function settingsGeneralHoldDuringCondense() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥöļð ɱéššáĝéš ðûŕîñĝ á çöñðéñšé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hold messages during a condense‬`;
+    }
+    return `Hold messages during a condense`;
+  }
+  function settingsGeneralHoldDuringCondenseDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ṁéššáĝéš ýöû šéñð ŵĥîļé ýöûŕ ƒîŕšţ ɱáţé çöñðéñšéš îţš çöñṽéŕšáţîöñ ŵáîţ, ţĥéñ áŕŕîṽé ţöĝéţĥéŕ. Ûñţîļ ţĥéñ ýöû çáñ ŕéṽéŕţ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.‬`;
+    }
+    return `Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.`;
   }
   function settingsGeneralKeptFiles() {
     switch (currentLanguage()) {
@@ -259402,6 +259430,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Revert your last message`;
   }
+  function shellLastTurnRevertWaiting() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéṽéŕţ ~~]`;
+      case "ar-XB":
+        return `‮Revert‬`;
+    }
+    return `Revert`;
+  }
   function shellLastTurnReverted() {
     switch (currentLanguage()) {
       case "ar":
@@ -259467,6 +259504,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Reverted before your first mate read it‬`;
     }
     return `Reverted before your first mate read it`;
+  }
+  function shellLastTurnWaiting() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for your first mate.‬`;
+    }
+    return `Waiting for your first mate.`;
+  }
+  function shellLastTurnWaitingFold() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵáîţîñĝ ŵĥîļé ýöûŕ ƒîŕšţ ɱáţé çöñðéñšéš. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting while your first mate condenses.‬`;
+    }
+    return `Waiting while your first mate condenses.`;
   }
   function shellLastTurnWorking() {
     switch (currentLanguage()) {
@@ -285405,6 +285460,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeFont,
     panelChangeHats,
     panelChangeHatsLineHeight,
+    panelChangeHoldDuringCondense,
     panelChangeHomeMoveCancel,
     panelChangeHomeOnly,
     panelChangeInboxLink,
@@ -287376,6 +287432,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralFirstMateModel,
     settingsGeneralFirstMateModelAccount,
     settingsGeneralHeading,
+    settingsGeneralHoldDuringCondense,
+    settingsGeneralHoldDuringCondenseDescription,
     settingsGeneralKeptFiles,
     settingsGeneralKeptFiles30Days,
     settingsGeneralKeptFiles90Days,
@@ -289622,8 +289680,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellLastTurnFromCommand,
     shellLastTurnPictureOnly,
     shellLastTurnRevert,
+    shellLastTurnRevertWaiting,
     shellLastTurnReverted,
     shellLastTurnRevertedUnread,
+    shellLastTurnWaiting,
+    shellLastTurnWaitingFold,
     shellLastTurnWorking,
     shellMainMessageConnectFirst,
     shellMainMessagePickingKey,
@@ -293250,6 +293311,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeFont": [],
     "panelChangeHats": [],
     "panelChangeHatsLineHeight": [],
+    "panelChangeHoldDuringCondense": [],
     "panelChangeHomeMoveCancel": [],
     "panelChangeHomeOnly": ["setting"],
     "panelChangeInboxLink": [],
@@ -295221,6 +295283,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralFirstMateModel": [],
     "settingsGeneralFirstMateModelAccount": [],
     "settingsGeneralHeading": [],
+    "settingsGeneralHoldDuringCondense": [],
+    "settingsGeneralHoldDuringCondenseDescription": [],
     "settingsGeneralKeptFiles": [],
     "settingsGeneralKeptFiles30Days": [],
     "settingsGeneralKeptFiles90Days": [],
@@ -297467,8 +297531,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellLastTurnFromCommand": ["command"],
     "shellLastTurnPictureOnly": [],
     "shellLastTurnRevert": [],
+    "shellLastTurnRevertWaiting": [],
     "shellLastTurnReverted": [],
     "shellLastTurnRevertedUnread": [],
+    "shellLastTurnWaiting": [],
+    "shellLastTurnWaitingFold": [],
     "shellLastTurnWorking": [],
     "shellMainMessageConnectFirst": [],
     "shellMainMessagePickingKey": [],
@@ -309583,6 +309650,12 @@ ${FRAME_KEYBOARD_SCRIPT}
        */
       wordsActs: literal(true).optional(),
       /**
+       * The first mate's computer holds the switch Hold messages during a
+       * condense (the `hold-during-condense` contract change), so Settings →
+       * General offers that row on this Mac too.
+       */
+      holdsDuringCondense: literal(true).optional(),
+      /**
        * The first mate takes a whole set of pictures in one message (the
        * `message-picture-sets` contract change), so a message from this Mac may
        * carry more than four (docs/composer.md, "Paste and limits").
@@ -310549,6 +310622,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      * itself (docs/i18n.md, "Saved facts").
      */
     withdrawn: literal(true).optional(),
+    /**
+     * The id of the message while it waits for a condense to end, which may
+     * then be taken back however old it is (docs/inbox.md, "Held during a
+     * condense"). Any round that keeps this line names its message by it.
+     * Such a line is a status, never an answer (`answerIn`).
+     */
+    waiting: string().optional(),
     /**
      * The Firstmate's closing words as it wrote them, line breaks kept, when
      * they differ from the one-line `text`: the conversation shows them
@@ -315329,6 +315409,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       words: string().optional(),
       /** Taken back before any turn read it (src/shared/lastTurn.ts). */
       withdrawn: literal(true).optional(),
+      /** The id of a message while it waits for a condense to end (src/shared/lastTurn.ts). */
+      waiting: string().optional(),
+      /** The waiting line comes down: the message went in and nothing answers it yet. */
+      cleared: literal(true).optional(),
       /**
        * The message the line stands beside: the newest, or one the captain
        * took back, whose undo the turn did or no turn read (docs/task-capture.md,

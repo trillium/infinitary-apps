@@ -3814,6 +3814,7 @@
     <string name="panelChangeFont">Phông chữ</string>
     <string name="panelChangeHats">Cài đặt mũ Cursorless</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHoldDuringCondense">Hold messages during a condense</string>
     <string name="panelChangeHomeMoveCancel">Hủy việc chuyển hồ sơ</string>
     <string name="panelChangeHomeOnly">%1$s thuộc về máy tính nơi thuyền phó của bạn chạy. Hãy thay đổi trong cửa sổ Infinitary trên máy đó. Không có gì thay đổi.</string>
     <string name="panelChangeInboxLink">Liên kết hộp thư đến</string>
@@ -6850,6 +6851,8 @@
     <string name="settingsGeneralFirstMateModel">Mô hình của thuyền phó</string>
     <string name="settingsGeneralFirstMateModelAccount">Mô hình và tài khoản của thuyền phó</string>
     <string name="settingsGeneralHeading">Chung</string>
+    <string name="settingsGeneralHoldDuringCondense">Hold messages during a condense</string>
+    <string name="settingsGeneralHoldDuringCondenseDescription">Messages you send while your first mate condenses its conversation wait, then arrive together. Until then you can revert them.</string>
     <string name="settingsGeneralKeptFiles">Giữ tệp làm việc của tác vụ đã đóng</string>
     <string name="settingsGeneralKeptFiles30Days">30 ngày</string>
     <string name="settingsGeneralKeptFiles90Days">90 ngày</string>
@@ -9204,8 +9207,11 @@
     <string name="shellLastTurnFromCommand">Từ %1$s</string>
     <string name="shellLastTurnPictureOnly">Một ảnh</string>
     <string name="shellLastTurnRevert">Hoàn tác tin nhắn gần nhất của bạn</string>
+    <string name="shellLastTurnRevertWaiting">Revert</string>
     <string name="shellLastTurnReverted">Đã hoàn tác</string>
     <string name="shellLastTurnRevertedUnread">Đã hoàn tác trước khi thuyền phó của bạn đọc</string>
+    <string name="shellLastTurnWaiting">Waiting for your first mate.</string>
+    <string name="shellLastTurnWaitingFold">Waiting while your first mate condenses.</string>
     <string name="shellLastTurnWorking">Đang làm…</string>
     <string name="shellMainMessageConnectFirst">Hãy kết nối gói đăng ký trước</string>
     <string name="shellMainMessagePickingKey">Cài đặt đang chờ phím nhập giọng nói</string>

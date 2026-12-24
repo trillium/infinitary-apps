@@ -632,6 +632,13 @@ The appearance it hands a view carries `sendOpensConversation` only for a view w
 The Fast path buttons (`docs/task-graph.md`, "Priority") are the `fast-path-presses` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and draws no button.
 The appearance it hands a view carries `fastPathPresses` only for a view whose hello lists the `fast-path-presses` change (`unreadLook`).
 A press writes a task's priority and a history line with `data.fastPath`, `from` and `panel`; an older build keeps those fields in the history and ignores them, and reads the priority as it reads any other.
+
+## Messages held during a condense
+
+Holding messages while the first mate condenses (`docs/inbox.md`, "Held during a condense") is the `hold-during-condense` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and steers each message in as it is sent.
+While a message waits, its saved reply line (`captain_asks.reply`) carries `waiting`, the message's id; the column is emptied again once a turn takes the message.
+An older build drops the field and shows the line's words as an ordinary reply until the next one replaces it, and the waiting rows are ordinary parked captain turns, which it serves.
+
 ## Line height for hats
 
 Spacing the window's lines apart while Cursorless hats show (`docs/hats.md`, "Line height for hats") is the `hats-line-height` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps its own spacing.

@@ -36,6 +36,13 @@ export const lastTurnReplySchema = z.object({
    */
   withdrawn: z.literal(true).optional(),
   /**
+   * The id of the message while it waits for a condense to end, which may
+   * then be taken back however old it is (docs/inbox.md, "Held during a
+   * condense"). Any round that keeps this line names its message by it.
+   * Such a line is a status, never an answer (`answerIn`).
+   */
+  waiting: z.string().optional(),
+  /**
    * The Firstmate's closing words as it wrote them, line breaks kept, when
    * they differ from the one-line `text`: the conversation shows them
    * (docs/composer.md "The conversation"). Absent, it shows `text`.
@@ -43,6 +50,10 @@ export const lastTurnReplySchema = z.object({
   words: z.string().optional(),
 });
 export type LastTurnReply = z.infer<typeof lastTurnReplySchema>;
+
+/** The line as an answer to its message: none while the message only waits. */
+export const answerIn = (reply: LastTurnReply | null | undefined): LastTurnReply | null =>
+  reply && !reply.waiting ? reply : null;
 
 /** One round: a message of the captain's and the reply line kept beside it. */
 export const lastRoundSchema = z.object({

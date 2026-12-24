@@ -55,6 +55,13 @@ In [the whole conversation](#the-whole-conversation), a reverted message is stru
 On an iPhone or iPad the same icon sits beside the message.
 Touch and hold the message for **Revert your last message** or **Edit your last message**, which puts its words back in the box to send in its place.
 
+### Messages sent while it condenses
+
+A long conversation is condensed into a summary from time to time.
+A message you send meanwhile waits, says so under it, and can be taken back with the revert button beside it.
+When the condense ends, the waiting messages reach your first mate together, in the order you sent them.
+**Hold messages during a condense**, in **Settings** under **General**, turns this off.
+
 ### Add pictures and files
 
 Drag files onto the message box, or press **Add files**.

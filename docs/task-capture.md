@@ -263,6 +263,7 @@ They never repeat the captain's words, which are in its conversation.
 ## Taking back a message
 
 The captain may take back their newest message to the first mate within one minute of sending it (`TAKE_BACK_WINDOW_MS`, `src/shared/takeBack.ts`, one constant and not a setting).
+A message that waits on a condense may be taken back however old it is, and though newer ones followed it (`docs/inbox.md`, "Held during a condense").
 A view asks with `inf:conversation:take-back`, or sends a replacement with `replaces` on `inf:converse`, which takes back the newest message and opens the new one as its correction in one write; a replacement keeps no window, since the view marked the draft while the message could still be taken back.
 A call's voice sends one too when the captain's words after a pause finish its last request (`docs/live-voice.md`, "The bridge"); a call shows no draft, so its replacement keeps the window and replaces nothing past it.
 The message a spoken replacement took back shows nowhere, and gets no undo wake when its delivery record holds nothing it caused, as that wake lists it.

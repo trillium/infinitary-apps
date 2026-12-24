@@ -442,6 +442,33 @@ describe("a call", () => {
     calls.end(callId);
   });
 
+  /** The approved plan of the hold during a condense: a waiting line is "never as the reply". */
+  it("says nothing for a line saying a message waits, and speaks the answer that follows", async () => {
+    const callId = await startCall();
+    const request = standIn.askForWork("Start the release.");
+    await until(() => asked[0], "the request reaching the first mate");
+    broadcast({ type: "user_turn", text: "Start the release.", spoken: true, askId: "ask-1" });
+    broadcast({
+      type: "firstmate_reply",
+      text: m.shellLastTurnWaitingFold(),
+      eligibility: "queued",
+      waiting: "ask-1",
+      askId: "ask-1",
+    });
+    broadcast({ type: "firstmate_reply", text: "", cleared: true, askId: "ask-1" });
+    broadcast({ type: "firstmate_reply", text: "The release has started.", askId: "ask-1" });
+    const result = () =>
+      standIn.received.flatMap((message) =>
+        message.type === "conversation.item.create" &&
+        (message.item as { call_id?: string }).call_id === request
+          ? [message.item]
+          : [],
+      );
+    await until(() => result().length > 0, "the request's result");
+    expect(result()).toMatchObject([{ output: "The release has started." }]);
+    calls.end(callId);
+  });
+
   it("replaces only a message this call's voice asked for, and only when the voice says so", async () => {
     const earlier = await startCall();
     standIn.askForWork("Show me the board.");

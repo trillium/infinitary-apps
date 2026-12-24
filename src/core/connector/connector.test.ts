@@ -55,7 +55,7 @@ type Turn = {
   you: string;
   words?: string;
   askId?: string;
-  reply: { text: string; words?: string } | null;
+  reply: { text: string; words?: string; waiting?: string } | null;
 };
 let lastTurn: Turn | null;
 let takenBack: unknown[];
@@ -1131,6 +1131,46 @@ describe("talking to the first mate", () => {
     );
     expect(sent.reply).toBe("Sounds good.");
     expect(sent.message).toBe("ask-1");
+  });
+
+  /** The next message's round shows the line the first mate keeps while it condenses. */
+  async function holdingTalker() {
+    const connector = await talker();
+    const { host } = (connector as unknown as { tools: { host: { dispatch: unknown } } }).tools;
+    const answer = host.dispatch as (channel: string, args: unknown[]) => Promise<unknown>;
+    let reads = 0;
+    host.dispatch = async (channel: string, args: unknown[]) => {
+      // The hold ends after the program has read the waiting line once.
+      if (channel === "inf:conversation:last-turn" && lastTurn?.reply?.waiting && ++reads > 1)
+        lastTurn.reply = { text: "ok", words: "Sounds good." };
+      const out = await answer(channel, args);
+      if (channel === "inf:converse" && lastTurn)
+        lastTurn.reply = {
+          text: "Waiting while your first mate condenses.",
+          waiting: lastTurn.askId as string,
+        };
+      return out;
+    };
+    return connector;
+  }
+
+  /** The approved plan of the hold during a condense: a waiting line is "never as the reply". */
+  it("does not give a line saying the message waits as its reply", async () => {
+    const connector = await holdingTalker();
+    const sent = text(
+      await call(connector, "talker", "talk_to_first_mate", { words: "hello", wait_seconds: 0 }),
+    );
+    expect(sent.message).toBe("ask-1");
+    expect(sent.reply).toBe("none yet after 0 s");
+  });
+
+  /** The same plan line: the program's wait goes on to the answer that follows the hold. */
+  it("goes on waiting past that line for the answer", async () => {
+    const connector = await holdingTalker();
+    const sent = text(
+      await call(connector, "talker", "talk_to_first_mate", { words: "hello", wait_seconds: 5 }),
+    );
+    expect(sent.reply).toBe("Sounds good.");
   });
 
   it("does not take an earlier round with the same words for its own", async () => {

@@ -124,6 +124,7 @@ import { WindowScreens } from "./windowScreens";
 /** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
 const HOME_RESET = contractChange("home-reset");
 const WORDS_ACT_SWITCH = contractChange("words-act-switch");
+const HOLD_DURING_CONDENSE = contractChange("hold-during-condense");
 /** The first mate takes a whole set of pictures in one message (docs/composer.md, "Paste and limits"). */
 const PICTURE_SETS = contractChange("message-picture-sets");
 /** The first mate takes any attached file up to 25 MB together in one message (docs/composer.md, "Files"). */
@@ -918,6 +919,9 @@ export class ViewBackend {
         : {}),
       ...(listsChange(state.homeChanges, HOME_RESET) ? { homeResets: true as const } : {}),
       ...(listsChange(state.homeChanges, WORDS_ACT_SWITCH) ? { wordsActs: true as const } : {}),
+      ...(listsChange(state.homeChanges, HOLD_DURING_CONDENSE)
+        ? { holdsDuringCondense: true as const }
+        : {}),
       ...(listsChange(state.homeChanges, PICTURE_SETS) ? { pictureSets: true as const } : {}),
       ...(listsChange(state.homeChanges, ANY_FILES) ? { anyFiles: true as const } : {}),
       ...(listsChange(state.homeChanges, PANEL_SETTINGS) ? { panelSettings: true as const } : {}),

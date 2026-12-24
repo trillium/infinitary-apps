@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "hold-messages-during-a-condense",
+      "kind": "improvement",
+      "area": "message-box",
+      "title": "Messages you send while your first mate condenses now wait, then arrive together",
+      "body": "While your first mate condenses a long conversation into a summary, a message you send now waits instead of going into the middle of it, says so under it, and can be taken back. When the condense ends, the waiting messages arrive together, in order. Hold messages during a condense, in Settings under General, turns this off.",
+      "picture": {
+        "dark": "hold-messages-during-a-condense-dark.webp",
+        "light": "hold-messages-during-a-condense-light.webp",
+        "alt": "The conversation with the first mate during a condense: four messages, each with a Revert button and the line Waiting while your first mate condenses"
+      },
+      "docsSite": ["the-first-mate"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

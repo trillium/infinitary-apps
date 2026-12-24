@@ -3557,6 +3557,7 @@ public enum PhoneMessages {
     public static func `panelChangeFont`() -> String { PhoneWords.format("panelChangeFont", []) }
     public static func `panelChangeHats`() -> String { PhoneWords.format("panelChangeHats", []) }
     public static func `panelChangeHatsLineHeight`() -> String { PhoneWords.format("panelChangeHatsLineHeight", []) }
+    public static func `panelChangeHoldDuringCondense`() -> String { PhoneWords.format("panelChangeHoldDuringCondense", []) }
     public static func `panelChangeHomeMoveCancel`() -> String { PhoneWords.format("panelChangeHomeMoveCancel", []) }
     public static func `panelChangeHomeOnly`(`setting`: String) -> String { PhoneWords.format("panelChangeHomeOnly", [`setting`]) }
     public static func `panelChangeInboxLink`() -> String { PhoneWords.format("panelChangeInboxLink", []) }
@@ -6394,6 +6395,8 @@ public enum PhoneMessages {
     public static func `settingsGeneralFirstMateModel`() -> String { PhoneWords.format("settingsGeneralFirstMateModel", []) }
     public static func `settingsGeneralFirstMateModelAccount`() -> String { PhoneWords.format("settingsGeneralFirstMateModelAccount", []) }
     public static func `settingsGeneralHeading`() -> String { PhoneWords.format("settingsGeneralHeading", []) }
+    public static func `settingsGeneralHoldDuringCondense`() -> String { PhoneWords.format("settingsGeneralHoldDuringCondense", []) }
+    public static func `settingsGeneralHoldDuringCondenseDescription`() -> String { PhoneWords.format("settingsGeneralHoldDuringCondenseDescription", []) }
     public static func `settingsGeneralKeptFiles`() -> String { PhoneWords.format("settingsGeneralKeptFiles", []) }
     public static func `settingsGeneralKeptFiles30Days`() -> String { PhoneWords.format("settingsGeneralKeptFiles30Days", []) }
     public static func `settingsGeneralKeptFiles90Days`() -> String { PhoneWords.format("settingsGeneralKeptFiles90Days", []) }
@@ -8640,8 +8643,11 @@ public enum PhoneMessages {
     public static func `shellLastTurnFromCommand`(`command`: String) -> String { PhoneWords.format("shellLastTurnFromCommand", [`command`]) }
     public static func `shellLastTurnPictureOnly`() -> String { PhoneWords.format("shellLastTurnPictureOnly", []) }
     public static func `shellLastTurnRevert`() -> String { PhoneWords.format("shellLastTurnRevert", []) }
+    public static func `shellLastTurnRevertWaiting`() -> String { PhoneWords.format("shellLastTurnRevertWaiting", []) }
     public static func `shellLastTurnReverted`() -> String { PhoneWords.format("shellLastTurnReverted", []) }
     public static func `shellLastTurnRevertedUnread`() -> String { PhoneWords.format("shellLastTurnRevertedUnread", []) }
+    public static func `shellLastTurnWaiting`() -> String { PhoneWords.format("shellLastTurnWaiting", []) }
+    public static func `shellLastTurnWaitingFold`() -> String { PhoneWords.format("shellLastTurnWaitingFold", []) }
     public static func `shellLastTurnWorking`() -> String { PhoneWords.format("shellLastTurnWorking", []) }
     public static func `shellMainMessageConnectFirst`() -> String { PhoneWords.format("shellMainMessageConnectFirst", []) }
     public static func `shellMainMessagePickingKey`() -> String { PhoneWords.format("shellMainMessagePickingKey", []) }
@@ -12852,6 +12858,7 @@ extension PhoneWords {
         "panelChangeFont": [],
         "panelChangeHats": [],
         "panelChangeHatsLineHeight": [],
+        "panelChangeHoldDuringCondense": [],
         "panelChangeHomeMoveCancel": [],
         "panelChangeHomeOnly": ["setting"],
         "panelChangeInboxLink": [],
@@ -15689,6 +15696,8 @@ extension PhoneWords {
         "settingsGeneralFirstMateModel": [],
         "settingsGeneralFirstMateModelAccount": [],
         "settingsGeneralHeading": [],
+        "settingsGeneralHoldDuringCondense": [],
+        "settingsGeneralHoldDuringCondenseDescription": [],
         "settingsGeneralKeptFiles": [],
         "settingsGeneralKeptFiles30Days": [],
         "settingsGeneralKeptFiles90Days": [],
@@ -17935,8 +17944,11 @@ extension PhoneWords {
         "shellLastTurnFromCommand": ["command"],
         "shellLastTurnPictureOnly": [],
         "shellLastTurnRevert": [],
+        "shellLastTurnRevertWaiting": [],
         "shellLastTurnReverted": [],
         "shellLastTurnRevertedUnread": [],
+        "shellLastTurnWaiting": [],
+        "shellLastTurnWaitingFold": [],
         "shellLastTurnWorking": [],
         "shellMainMessageConnectFirst": [],
         "shellMainMessagePickingKey": [],

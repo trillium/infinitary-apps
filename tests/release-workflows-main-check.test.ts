@@ -842,3 +842,113 @@ describe("main's check of a push a batch partly covered", () => {
     expect(shown("[]", "false")).toEqual([]);
   });
 });
+
+// The fork's night (.capabilities/fork-ci-and-test-gates.md, "The fork's
+// nightly main check"): a fork's pushes to main start no full check, and
+// fork-main-night.yml dispatches main.yml once a night, unless main has not
+// moved since its last finished run. The decision is the night's own shell
+// script, run here against a stand-in gh that answers from recorded JSON.
+describe("the fork's nightly main check", () => {
+  const sha = "7c1e9a4b2d3f5061728394a5b6c7d8e9f0a1b2c3";
+
+  // A push's sort would call a full check: its outputs read the same in both
+  // owners' runs, so only the owner and the skipped sort differ.
+  const sortOutputs = { kind: "full", lanes: "[]", startup: "false", batch: "", pull: "" };
+  const findOutputs = { alphas: "[]", waited: "false" };
+
+  it("starts nothing for a fork's push to main, and the full check for infinitary-labs' push", () => {
+    const fork = runJobNames("main.yml", {
+      github: { event_name: "push", repository_owner: "trillium", sha },
+      // A skipped sort skips every job that reads its outputs.
+      needs: { find: { outputs: findOutputs }, sort: { result: "skipped", outputs: sortOutputs } },
+    });
+    expect(fork).toEqual([]);
+    expect(runJobNames("main.yml", {
+      github: { event_name: "push", repository_owner: "infinitary-labs", sha },
+      needs: { find: { outputs: findOutputs }, sort: { result: "success", outputs: sortOutputs } },
+    })).toContain("Main push · Compare with checked batches");
+  });
+
+  it("starts the night at an hour outside ultra's 1 to 6:30 AM hold, in both Pacific offsets", () => {
+    const night = loadYamlFile(".github/workflows/fork-main-night.yml") as {
+      on: { schedule: { cron: string }[] };
+    };
+    const [minute, hour] = night.on.schedule[0]!.cron.split(" ");
+    // UTC to Pacific: standard time is UTC-8, daylight time UTC-7.
+    for (const offset of [8, 7]) {
+      const pacific = (Number(hour) - offset + 24) % 24 + Number(minute) / 60;
+      expect(pacific < 1 || pacific >= 6.5).toBe(true);
+    }
+  });
+
+  /**
+   * The night's own script, run with a stand-in gh: branches/main answers the
+   * head sha, the runs list answers the finished runs (real jq applies each
+   * --jq), and a dispatch is recorded and not sent.
+   */
+  function nightWith(mainSha: string, runs: { conclusion: string; head_sha: string }[]) {
+    const dir = mkdtempSync(join(tmpdir(), "fork-night-"));
+    try {
+      const calls = join(dir, "calls.txt");
+      const branch = join(dir, "branch.json");
+      const list = join(dir, "runs.json");
+      writeFileSync(branch, JSON.stringify({ commit: { sha: mainSha } }));
+      writeFileSync(list, JSON.stringify({ workflow_runs: runs }));
+      writeFileSync(
+        join(dir, "gh"),
+        [
+          "#!/bin/sh",
+          `echo "$@" >> "${calls}"`,
+          'if [ "$1" = "workflow" ]; then exit 0; fi',
+          'source=' + `"${list}"`,
+          'case "$2" in *branches/main*) source=' + `"${branch}"` + ";; esac",
+          'filter=""; while [ $# -gt 0 ]; do [ "$1" = "--jq" ] && filter="$2"; shift; done',
+          'if [ -n "$filter" ]; then jq -r "$filter" "$source"; else cat "$source"; fi',
+        ].join("\n"),
+        { mode: 0o755 },
+      );
+      const night = loadYamlFile(".github/workflows/fork-main-night.yml") as {
+        jobs: Record<string, { steps: { run?: string }[] }>;
+      };
+      const script = night.jobs.night?.steps.find((step) => step.run)?.run ?? "";
+      // The bash on PATH may be a wrapper that resets PATH; /bin/bash keeps the stand-in gh first.
+      const result = spawnSync("/bin/bash", ["-e", "-c", script], {
+        env: {
+          PATH: `${dir}:${process.env.PATH ?? ""}`,
+          REPO: "trillium/infinitary-apps",
+          GH_TOKEN: "stand-in",
+        },
+        encoding: "utf8",
+      });
+      const recorded = readFileSync(calls, "utf8").split("\n").filter(Boolean);
+      return { status: result.status, out: result.stdout, recorded };
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  it("dispatches main's full check and the shared card page once when main moved since its last finished run", () => {
+    // A skipped run of a fork push is on main's sha but finished nothing.
+    const moved = nightWith("bbbb", [
+      { conclusion: "skipped", head_sha: "bbbb" },
+      { conclusion: "success", head_sha: "aaaa" },
+    ]);
+    expect(moved.status).toBe(0);
+    expect(moved.recorded).toEqual([
+      "api repos/trillium/infinitary-apps/branches/main --jq .commit.sha",
+      expect.stringContaining("api repos/trillium/infinitary-apps/actions/workflows/main.yml/runs"),
+      "workflow run main.yml --repo trillium/infinitary-apps --ref main",
+      "workflow run share-page.yml --repo trillium/infinitary-apps --ref main",
+    ]);
+  });
+
+  it("skips the night when main has not moved since its last finished run", () => {
+    const unmoved = nightWith("bbbb", [
+      { conclusion: "failure", head_sha: "bbbb" },
+      { conclusion: "skipped", head_sha: "bbbb" },
+    ]);
+    expect(unmoved.status).toBe(0);
+    expect(unmoved.out).toContain("no night");
+    expect(unmoved.recorded.some((call) => call.startsWith("workflow run"))).toBe(false);
+  });
+});

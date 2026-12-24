@@ -60,6 +60,15 @@ export function releaseToRecord(recorded: string | undefined, tags: Iterable<str
   return version;
 }
 
+/**
+ * Upstream's stable release tags among `upstream`, up to the release the fork carries, that a checkout holding the
+ * tags `held` lacks (scripts/fetch-upstream-release-tags.ts).
+ */
+export function releaseTagsToFetch(carried: string, upstream: Iterable<string>, held: Iterable<string>): string[] {
+  const have = new Set(held);
+  return [...upstream].filter((tag) => STABLE_TAG.test(tag) && !earlier(carried, tag.slice(1)) && !have.has(tag));
+}
+
 export function upstreamReleaseText(commit: string, version: string): string {
   return `${[...HEADER, `// Upstream commit: ${commit}`, `INF_UPSTREAM_RELEASE = ${version}`].join("\n")}\n`;
 }

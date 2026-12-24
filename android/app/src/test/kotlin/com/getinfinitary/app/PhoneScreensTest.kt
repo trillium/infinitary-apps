@@ -1636,6 +1636,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         )
         val computer = StandInComputer()
         inReach(computer, cards = JsonArray(listOf(card)))
+        until { compose.onAllNodesWithTag("card-c-two").fetchSemanticsNodes().isNotEmpty() }
         ask(computer, "ask-9", "cards.decline", false, "here", null, true)
         val result = answerTo(computer, "ask-9")
         assertEquals("would press", result["message"].text)

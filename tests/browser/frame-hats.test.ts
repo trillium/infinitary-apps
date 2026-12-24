@@ -119,6 +119,7 @@ async function act(
     word: string;
     text?: string;
     block?: string;
+    open?: boolean;
     lineEnd?: number;
     endTo?: number;
     endWord?: string;

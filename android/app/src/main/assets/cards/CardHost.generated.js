@@ -111505,6 +111505,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open the conversation when you send a message`;
   }
+  function panelChangeShortReload() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŕţ ŕéļöáð áƒţéŕ á çöñðéñšé ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Short reload after a condense‬`;
+    }
+    return `Short reload after a condense`;
+  }
   function panelChangeShowInDock() {
     switch (currentLanguage()) {
       case "ar":
@@ -284977,6 +284986,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeRunbook,
     panelChangeRunbookCopy,
     panelChangeSendOpensConversation,
+    panelChangeShortReload,
     panelChangeShowInDock,
     panelChangeShowWhatsNew,
     panelChangeSideBySideViews,
@@ -292824,6 +292834,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeRunbook": [],
     "panelChangeRunbookCopy": [],
     "panelChangeSendOpensConversation": [],
+    "panelChangeShortReload": [],
     "panelChangeShowInDock": [],
     "panelChangeShowWhatsNew": [],
     "panelChangeSideBySideViews": [],

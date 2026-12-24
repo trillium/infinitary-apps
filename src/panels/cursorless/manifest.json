@@ -4,7 +4,6 @@
   "placement": { "x": "right", "y": "bottom" },
   "order": 40,
   "size": "content",
-  "presence": { "code": true },
   "reads": ["settings.current", "cursorless.cheatsheet"],
   "cards": {
     "cheatsheet": {

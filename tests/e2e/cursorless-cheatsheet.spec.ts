@@ -7,7 +7,7 @@ import { launchApp } from "./launch";
 import { panelHeaderButton, shownPanelCard, shownPanelCardBody } from "./panelCards";
 import { MAC_ONLY_TAG } from "./tags";
 import { talonWordsInHome } from "./talonWordsFixtures";
-import { pressWindowKey, runFromSearch } from "./windowKeys";
+import { commandSearch, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
  * The Cursorless cheatsheet (docs/hats.md, "The cheatsheet"; FORK-907's approved
@@ -16,7 +16,9 @@ import { pressWindowKey, runFromSearch } from "./windowKeys";
  *
  * - Promised result: the wide cheatsheet card opens by its key ⌃⌥/ (a Mac's), by its command in
  *   command search and by the door request Talon's "cheatsheet" sends, each with
- *   the page's sections and a Find field that narrows them.
+ *   the page's sections and a Find field that narrows them; and after the Cheatsheet panel
+ *   switch goes off and back on, the panel is on its rail again within two seconds of
+ *   leaving Settings, every time (FORK-1272).
  * - Data: a fresh home with Cursorless on (the launcher's `hats: true`); the
  *   Cheatsheet panel switch is on by default.
  * - Completion signal: the shown card is the panel's `cheatsheet` card and its page
@@ -160,4 +162,29 @@ test("the page says so when there is no Talon file or it cannot be read", async 
       await expect(body.getByRole("cell", { name: "“char”" })).toBeVisible();
     }, home);
   }
+});
+
+test("turning the Cheatsheet panel switch off and on puts the panel back on its rail", async () => {
+  test.setTimeout(180_000);
+  await withCheatsheet(async ({ app, page }) => {
+    const section = page.locator(`[data-side-panel="${PANEL}"]`);
+    const row = page.locator('[data-setting="cursorless-cheatsheet"]');
+    for (let round = 1; round <= 3; round++) {
+      await test.step(`round ${round}: off takes the panel away, on brings it back`, async () => {
+        await pressWindowKey(app, "k", ["meta"]);
+        await commandSearch(page).field.fill("keyboard");
+        await pressWindowKey(app, "Enter");
+        await expect(row).toBeVisible();
+        await row.getByRole("switch").click();
+        await expect(row.getByRole("switch")).not.toBeChecked();
+        await expect(section).toHaveCount(0);
+        await row.getByRole("switch").click();
+        await expect(row.getByRole("switch")).toBeChecked();
+        await pressWindowKey(app, "Escape");
+        await expect(row).toHaveCount(0);
+        // The goal's bound: on its rail within two seconds of leaving Settings.
+        await expect(section).toBeVisible({ timeout: 2_000 });
+      });
+    }
+  });
 });

@@ -2,11 +2,16 @@ import { CARD_PRESENTATIONS, cardSchema } from "@shared/cards";
 import { frameTemplateSchema } from "@shared/plugins/frameDocument";
 import { READ_NAMES } from "@shared/reads";
 import { APP_PANEL_FOLDERS } from "@shared/surfaces";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useShellStore } from "../../app/store";
 import { resetShell, settle } from "../../app/storeTestKit";
 import { FramedPanelBody, type FramedPanelContent } from "../../personal/FramedPanelBody";
 import { orderSettingsSections, PluginHost, placeSidePanels } from "../host";
+import { panelRail } from "../panelRail";
+import { Rail } from "../Rail";
+import { railStore } from "../railStore";
 import {
   appPanelContent,
   observeTemplate,
@@ -220,6 +225,28 @@ describe("the built-in plugin", () => {
       "settings.current",
       "cursorless.cheatsheet",
     ]);
+  });
+
+  // Intent (FORK-1272): after the Cheatsheet panel switch went off and on, a window drew
+  // the Cursorless panel only once a later page of it said rail.show. The panel stands on
+  // its rail as soon as its gate registers it, before its page says anything.
+  it("draws the Cursorless panel on its rail as its gate opens, before its page says anything", () => {
+    const host = appLikeHost();
+    registerGatedPanels(host, { "cursorless-cheatsheet": true });
+    const panel = host.sidePanels.get("cursorless");
+    if (!panel) throw new Error("the open gate registered no Cursorless panel");
+    railStore.reset();
+    panelRail.forget("cursorless");
+    // Its own body needs the window's bridge; the rail's drawing of its place is what counts.
+    const markup = renderToStaticMarkup(
+      createElement(Rail, {
+        side: "right",
+        panels: [{ ...panel, Body: () => null }],
+        theme: "dark",
+      }),
+    );
+    expect(markup).toContain('data-side-panel="cursorless"');
+    expect(markup).not.toContain('<section hidden="" data-side-panel="cursorless"');
   });
 });
 

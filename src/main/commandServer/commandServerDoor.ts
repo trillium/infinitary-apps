@@ -6,6 +6,7 @@ import {
   communicationDir,
   RequestRefused,
 } from "./commandServerIo";
+import { TalonStateFile } from "./talonState";
 
 /**
  * The key Talon's command client presses after it writes a request: F17 with
@@ -121,7 +122,7 @@ export async function serveCommandServerRequest(
   await io.closeResponse();
 }
 
-/** What the door reads of the Cursorless switch: its state now, and a way to hear it change. */
+/** What the door reads of its switches: whether either is on now, and a way to hear that change. */
 export type CommandServerSwitch = {
   enabled: () => Promise<boolean>;
   onChange: (listener: (enabled: boolean) => void) => () => void;
@@ -130,10 +131,10 @@ export type CommandServerSwitch = {
 /**
  * Serves the command key in one main window: a press of it, from Talon or a
  * hand, reads the request file and answers it through the window's page.
- * The folder exists while the Cursorless switch is on, since Talon's client
- * stops when it is missing, before it writes a request or presses the key;
- * with the switch off no folder is made and the key is left to the page, so
- * no engine loads and nothing answers.
+ * The folder exists while the door's switch is on (`talonDoorSwitch`), since
+ * Talon's client stops when it is missing, before it writes a request or
+ * presses the key; with it off no folder is made and the key is left to the
+ * page, so no engine loads and nothing answers.
  */
 export function followCommandServerKey(
   contents: WebContents,
@@ -144,6 +145,7 @@ export function followCommandServerKey(
   retryMs: number = SWITCH_RETRY_MS,
 ): void {
   let on = false;
+  const state = new TalonStateFile(contents, dir);
   const open = () =>
     new CommandServerIo(dir).initialize().catch((error: unknown) => {
       console.warn("command server", error instanceof Error ? error.message : error);
@@ -151,6 +153,7 @@ export function followCommandServerKey(
   const follow = (enabled: boolean) => {
     on = enabled;
     if (enabled) void open();
+    state.setOn(enabled);
   };
   // A window opens before the app has finished starting, when the switch cannot be read yet.
   let retry: ReturnType<typeof setTimeout> | undefined;
@@ -164,6 +167,7 @@ export function followCommandServerKey(
   contents.once("destroyed", () => {
     stopHearing();
     clearTimeout(retry);
+    state.close();
   });
   // Each press is answered in turn, so a command spoken while a slow one runs is not lost.
   let line: Promise<void> = Promise.resolve();

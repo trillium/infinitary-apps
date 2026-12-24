@@ -6417,6 +6417,8 @@
 "settingsKeyboardAddBeside" = "다른 키 옆에 추가";
 "settingsKeyboardAnywhere" = "어디서나";
 "settingsKeyboardCancel" = "취소";
+"settingsKeyboardCardButtonWords" = "Say card buttons";
+"settingsKeyboardCardButtonWordsDescription" = "With Talon, saying a button's words exactly, such as not now, presses it on the card in front.";
 "settingsKeyboardCardOverlay" = "다른 앱 위에 카드 보이기";
 "settingsKeyboardCardOverlayArm" = "다른 앱 위의 카드는 아직 Arm Windows PC에서 작동하지 않아서 이 스위치는 꺼진 채로 있어요.";
 "settingsKeyboardCardOverlayChange" = "키 바꾸기";
@@ -8856,6 +8858,7 @@
 "updateWindowsShutdownTimeout" = "Infinitary가 종료되는 데 5분 넘게 걸려 업데이트를 중단했고, 아무것도 설치하지 않았습니다.";
 "viewBrowserAddressUpdateThere" = "여기에 주소를 입력하려면 %1$@의 Infinitary를 업데이트하세요.";
 "viewBrowserHttpUpdateThere" = "여기서 http로 사이트를 열려면 %1$@의 Infinitary를 업데이트하세요.";
+"viewCardButtonWordsUpdateThere" = "Update Infinitary on %1$@ to say a card's buttons from here.";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "이 컴퓨터에서 %1$@의 일등항해사를 다시 조작할 수 있어요.";
 "viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";

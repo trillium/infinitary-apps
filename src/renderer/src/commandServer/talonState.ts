@@ -1,0 +1,158 @@
+import {
+  cardVersion,
+  pressCardButtonSchema,
+  PRESS_CARD_BUTTON_REFUSALS as REFUSALS,
+  shortWordsOf,
+  type TalonState,
+} from "@shared/cardButtonWords";
+import type { WindowRunAnswer } from "@shared/windowRun";
+import { cardReadyForCommands } from "../app/cardStage";
+import { typingTarget } from "../app/notTypingKeys";
+import { pressForCommand } from "../app/pressInput";
+import { shownEntry } from "../app/stack";
+import { useShellStore } from "../app/store";
+import { CARD_BUTTONS } from "../cards/footerLift";
+import { cardButtonWordsView, onCardButtonWordsChange } from "./cardButtonWordsState";
+
+/** A footer button of the shown card as it is drawn: what Talon is told and what a said label presses. */
+type FooterButton = {
+  id: string;
+  label: string;
+  say: string[];
+  enabled: boolean;
+  element: HTMLButtonElement;
+};
+
+/** The words a button shows: not its key, its link votes or a label put aside while it is pending. */
+function shownLabel(button: Element): string {
+  const words: string[] = [];
+  const walk = (node: Node) => {
+    if (node.nodeType === Node.TEXT_NODE) words.push(node.textContent ?? "");
+    else if (
+      node instanceof Element &&
+      !node.matches('[aria-hidden="true"], [data-button-key], [data-link-button-votes]')
+    )
+      for (const child of node.childNodes) walk(child);
+  };
+  walk(button);
+  return words.join("").replace(/\s+/g, " ").trim();
+}
+
+function idOf(button: HTMLButtonElement): string | null {
+  const action = button.dataset.cardActionId;
+  if (action !== undefined) return action;
+  // The app's own buttons carry no action id; the prefix keeps theirs apart from a card's.
+  if (button.dataset.noteDone !== undefined) return "inf:note-done";
+  if (button.dataset.answerDoneControl !== undefined) return "inf:answer-done";
+  if (button.dataset.cardChat !== undefined) return "inf:chat";
+  return null;
+}
+
+/** The shown card's id, version and footer buttons; null while no card can be pressed. */
+function shownCardButtons(): { card: string; version: string; buttons: FooterButton[] } | null {
+  const s = useShellStore.getState();
+  if (s.view !== "home" || s.recording) return null;
+  const entry = shownEntry(s);
+  if (!entry || !cardReadyForCommands(s, entry.id)) return null;
+  const shown = `[data-card-layer] [data-stage-entry="shown"][data-stage-entry-id="${CSS.escape(entry.id)}"]`;
+  const found = document.querySelectorAll<HTMLButtonElement>(
+    `${shown} ${CARD_BUTTONS} button, ${shown} button[data-answer-done-control]`,
+  );
+  const buttons: FooterButton[] = [];
+  for (const element of new Set(found)) {
+    const id = idOf(element);
+    const label = shownLabel(element);
+    if (id === null || label === "") continue;
+    const enabled = !element.disabled && element.getAttribute("aria-disabled") !== "true";
+    const action = "actions" in entry ? entry.actions.find((one) => one.id === id) : undefined;
+    buttons.push({ id, label, say: action ? shortWordsOf(action) : [], enabled, element });
+  }
+  return { card: entry.id, version: cardVersion(entry), buttons };
+}
+
+function talonState(): TalonState {
+  const on = cardButtonWordsView().settings.enabled;
+  const shown = shownCardButtons();
+  const active = document.activeElement;
+  return {
+    card: shown?.card ?? null,
+    version: shown?.version ?? null,
+    buttons: on
+      ? (shown?.buttons ?? [])
+          .filter((b) => b.enabled)
+          .map(({ id, label, say }) => ({ id, label, ...(say.length > 0 ? { say } : {}) }))
+      : [],
+    // A frame's or a browser page's caret is out of sight, so either counts as typing.
+    typing:
+      active !== null &&
+      (typingTarget(active) ||
+        active instanceof HTMLIFrameElement ||
+        active.closest("[data-browser-page]") !== null),
+    cardButtonWords: on,
+  };
+}
+
+/** How long a burst of changes settles before the window reports it, once. */
+const SETTLE_MS = 50;
+
+/** Tells the main process what Talon may say, whenever it changes (`talon-state.json`). */
+export function followTalonState(): () => void {
+  let told = "";
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const tell = () => {
+    timer = undefined;
+    const next = talonState();
+    const text = JSON.stringify(next);
+    if (text === told) return;
+    told = text;
+    void window.infinitary.keyboard.reportTalonState(next).catch(() => {
+      told = "";
+    });
+  };
+  const soon = () => {
+    timer ??= setTimeout(tell, SETTLE_MS);
+  };
+  const stops = [useShellStore.subscribe(soon), onCardButtonWordsChange(soon)];
+  // The footer is read off the page, so what changes only there is heard from the page.
+  const drawn = new MutationObserver(soon);
+  drawn.observe(document.body, {
+    subtree: true,
+    childList: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: ["disabled", "aria-disabled", "data-stage-entry", "data-stage-entry-id"],
+  });
+  const heard = ["focusin", "focusout", "blur", "focus"] as const;
+  for (const name of heard) window.addEventListener(name, soon);
+  soon();
+  return () => {
+    for (const stop of stops) stop();
+    drawn.disconnect();
+    for (const name of heard) window.removeEventListener(name, soon);
+    clearTimeout(timer);
+  };
+}
+
+/**
+ * Presses the button Talon heard said, as its choice key would, only while the
+ * card and the version Talon was told are still the ones in front.
+ */
+export function pressSaidButton(args: readonly unknown[]): WindowRunAnswer {
+  const refuse = (message: string): WindowRunAnswer => ({ ran: false, message });
+  const asked = pressCardButtonSchema.safeParse(args[0]);
+  if (!asked.success) return refuse(REFUSALS.unreadable);
+  if (!cardButtonWordsView().settings.enabled) return refuse(REFUSALS.off);
+  const shown = shownCardButtons();
+  if (!shown) return refuse(REFUSALS.away);
+  if (shown.card !== asked.data.card) return refuse(REFUSALS.otherCard);
+  if (shown.version !== asked.data.version) return refuse(REFUSALS.changed);
+  const button = shown.buttons.find((b) => b.id === asked.data.button);
+  if (!button) return refuse(REFUSALS.missing);
+  if (!button.enabled) return refuse(REFUSALS.disabled);
+  const said = button.label.toLowerCase();
+  if (shown.buttons.filter((b) => b.label.toLowerCase() === said).length > 1)
+    return refuse(REFUSALS.shared);
+  // A spoken press records no input (./pressInput), so the command named here is never kept.
+  pressForCommand(button.element, "cards.choice-1", "voice");
+  return { ran: true, message: "" };
+}

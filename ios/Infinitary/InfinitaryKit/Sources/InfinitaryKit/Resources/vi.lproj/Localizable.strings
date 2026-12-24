@@ -6417,6 +6417,8 @@
 "settingsKeyboardAddBeside" = "Thêm cạnh các phím khác";
 "settingsKeyboardAnywhere" = "Mọi nơi";
 "settingsKeyboardCancel" = "Hủy";
+"settingsKeyboardCardButtonWords" = "Say card buttons";
+"settingsKeyboardCardButtonWordsDescription" = "With Talon, saying a button's words exactly, such as not now, presses it on the card in front.";
 "settingsKeyboardCardOverlay" = "Hiện thẻ phía trên ứng dụng khác";
 "settingsKeyboardCardOverlayArm" = "Tính năng hiện thẻ phía trên ứng dụng khác chưa hoạt động trên máy tính Windows dùng Arm, nên công tắc này vẫn tắt.";
 "settingsKeyboardCardOverlayChange" = "Đổi phím";
@@ -8854,6 +8856,7 @@
 "updateWindowsShutdownTimeout" = "Infinitary mất hơn năm phút để đóng, nên bản cập nhật đã dừng và chưa có gì được cài đặt.";
 "viewBrowserAddressUpdateThere" = "Cập nhật Infinitary trên %1$@ trước khi nhập địa chỉ ở đây.";
 "viewBrowserHttpUpdateThere" = "Cập nhật Infinitary trên %1$@ trước khi mở trang qua http ở đây.";
+"viewCardButtonWordsUpdateThere" = "Update Infinitary on %1$@ to say a card's buttons from here.";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "Máy tính này lại có thể điều khiển thuyền phó của bạn trên %1$@.";
 "viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";

@@ -7633,6 +7633,8 @@
     <string name="settingsKeyboardAddBeside">Adicionar ao lado das outras</string>
     <string name="settingsKeyboardAnywhere">Em qualquer lugar</string>
     <string name="settingsKeyboardCancel">Cancelar</string>
+    <string name="settingsKeyboardCardButtonWords">Say card buttons</string>
+    <string name="settingsKeyboardCardButtonWordsDescription">With Talon, saying a button\'s words exactly, such as not now, presses it on the card in front.</string>
     <string name="settingsKeyboardCardOverlay">Mostrar cartões sobre outros apps</string>
     <string name="settingsKeyboardCardOverlayArm">Os cartões sobre outros apps ainda não funcionam em um PC com Windows em Arm, então este botão fica desligado.</string>
     <string name="settingsKeyboardCardOverlayChange">Mudar tecla</string>
@@ -10335,6 +10337,7 @@
     <string name="updateWindowsShutdownTimeout">O Infinitary levou mais de cinco minutos para fechar, então a atualização parou e nada foi instalado.</string>
     <string name="viewBrowserAddressUpdateThere">Atualize o Infinitary em %1$s antes de digitar um endereço aqui.</string>
     <string name="viewBrowserHttpUpdateThere">Atualize o Infinitary em %1$s antes de abrir um site por http aqui.</string>
+    <string name="viewCardButtonWordsUpdateThere">Update Infinitary on %1$s to say a card\'s buttons from here.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">Este computador pode controlar seu imediato em %1$s de novo.</string>
     <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>

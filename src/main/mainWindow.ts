@@ -1,5 +1,4 @@
 import { join } from "node:path";
-import type { HatsSettings } from "@shared/hats";
 import { MAC_WINDOW_BUTTONS } from "@shared/macWindowButtons";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
@@ -9,6 +8,7 @@ import { hostDesktop, hostPlatform } from "../core/platform";
 import { installAppMenu, resetAllKeysAfterAsking } from "./appMenu";
 import { followWindowMenu } from "./browserMenu";
 import { followCommandServerKey } from "./commandServer/commandServerDoor";
+import { talonDoorSwitch } from "./commandServer/talonDoorSwitch";
 import type { FrameMountRegistry } from "./frames/frameMounts";
 import { broadcast, onPush } from "./ipc";
 import { followWindowCommands, moveCommands, shellCommands } from "./keyboard";
@@ -119,13 +119,7 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
   followCommandServerKey(
     win.webContents,
     (ask) => windowRuns.ask(ask),
-    {
-      enabled: async () => (await shell.dispatch("inf:settings:hats:get", [])).enabled,
-      onChange: (listener) =>
-        onPush((channel, payload) => {
-          if (channel === "inf:settings:hats") listener((payload as HatsSettings).enabled);
-        }),
-    },
+    talonDoorSwitch(shell, onPush),
     () => clipboard.readText(),
   );
   const { panel: panelCommand, ...pageCommands } = shellCommands(win);

@@ -1212,6 +1212,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:line-enders", services.settings.getLineEnders());
       return services.settings.getLineEnders();
     },
+    "inf:settings:card-button-words:get": () => services.settings.getCardButtonWords(),
+    "inf:settings:card-button-words:set": (setting) => {
+      services.settings.setCardButtonWords(setting);
+      emit("inf:settings:card-button-words", services.settings.getCardButtonWords());
+      return services.settings.getCardButtonWords();
+    },
     ...plainSettingsChannels(services),
     "inf:settings:words-act:get": () => services.settings.getWordsActLikeClicks(),
     "inf:settings:words-act:set": (enabled) => {

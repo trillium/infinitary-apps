@@ -6659,6 +6659,8 @@ settingsKeepHomeWaits
 settingsKeyboardAddBeside		
 settingsKeyboardAnywhere		
 settingsKeyboardCancel		
+settingsKeyboardCardButtonWords		
+settingsKeyboardCardButtonWordsDescription		
 settingsKeyboardCardOverlay		
 settingsKeyboardCardOverlayArm		
 settingsKeyboardCardOverlayChange		
@@ -9149,6 +9151,7 @@ updateWindowsNoCopy	page
 updateWindowsShutdownTimeout		
 viewBrowserAddressUpdateThere	mac	
 viewBrowserHttpUpdateThere	mac	
+viewCardButtonWordsUpdateThere	mac	
 viewCheatsheetUpdateThere	mac	
 viewControlOnAgain	name	
 viewCursorlessEngineUpdateThere	mac	

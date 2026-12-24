@@ -1,7 +1,9 @@
 # The Talon door
 
 Talon's command client can drive Cursorless in Infinitary's window, as it drives it in VS Code: it writes a request in a folder, presses a key, and the window runs the command on the hat a person sees.
-The door is part of Cursorless (`docs/hats.md`): while the Cursorless switch in Settings → Keyboard is off, the app makes no folder, the key is left alone and no engine loads.
+The same door presses a card's button when its label is said ("Saying a button's label").
+It is open while the Cursorless switch or the Say card buttons switch in Settings → Keyboard is on: with both off, the app makes no folder and the key is left alone.
+With Cursorless off (`docs/hats.md`), a Cursorless command is refused in words and no engine loads.
 
 ## The protocol
 
@@ -16,7 +18,7 @@ The folder, the files and the key are the ones Pokey's command server and Andrea
 | Signal | `signals/prePhrase` in the folder: Talon's client touches it as a phrase begins. Its modified time is the signal's version (`engineHost.ts`). |
 
 `src/main/commandServer/commandServerIo.ts` owns the files and `commandServerDoor.ts` the key and the order of a request: the main process reads it, asks the focused main window's page, and writes what the page answers.
-The folder is made, for this user alone (mode 0700), when a window starts with the Cursorless switch on and whenever the switch turns on, because Talon's client stops with "Communication directory not found" when it is missing, before it writes a request or presses the key.
+The folder is made, for this user alone (mode 0700), when a window starts with either switch on and whenever one turns on, because Talon's client stops with "Communication directory not found" when it is missing, before it writes a request or presses the key.
 A folder that another user, a link or the group could write in is refused: anyone who can write a request there can press the window's buttons.
 Presses are answered in turn, so a command spoken while a slow one runs waits for it and is then answered, never dropped.
 A command waits for the pages' next read and holds later reads until it ends; a `cursorless.recomputeDecorations` request only measures again and holds nothing.
@@ -43,9 +45,35 @@ The words press the default key of `cards.back`, ⌥⌘B, so they need `talon/in
 The file matches a Mac only; on Linux and Windows the same command answers Ctrl+Alt+B.
 `tests/talon-card-back.test.ts` holds that the key in the file, as a Mac reports it, runs the command.
 
+## Saying a button's label
+
+Saying the whole label of a button on the card in front, such as "not now", "allow for this task" or "chat", presses it.
+
+The window writes `talon-state.json` in the folder, for this user alone (mode 0600), whenever the card in front, its version, its buttons, the caret's place or the switch changes:
+
+| Key | What it holds |
+| --- | --- |
+| `card`, `version` | The card the choice keys press and its version as `infinitary-axi card show` prints it; both null while no card can be pressed. |
+| `buttons` | Each footer button a press would act on now, a note's Done or Got it and Chat included, as `id` and the `label` it shows, plus `say` for short words that name it. A button that is off is left out. |
+| `typing` | Whether the caret is in a text field, a frame or a browser page. |
+| `cardButtonWords` | The Say card buttons switch; off, `buttons` is empty. |
+
+`src/renderer/src/commandServer/talonState.ts` reads the buttons off the card as drawn and `src/main/commandServer/talonState.ts` writes the file, whole each time.
+The file is removed when both switches are off and when the window closes.
+
+`talon/infinitary_buttons.py` watches the file and fills the list `user.infinitary_card_button` with each label's whole spoken form, numbers and `&`, `%`, `+` said as words.
+No other part of a label presses it.
+A card's merge button also answers to "merge", since its label says how it merges, such as "Merge the pull request"; a merge past the branch rules or past failed checks takes its whole label.
+A one-word label that is a word for a key, such as "look" or "plus", is left out so it keeps typing its key, and two different labels that sound the same are both left out.
+`talon/infinitary_buttons.talon` matches `^{user.infinitary_card_button}$` in Infinitary's window while the list has a word, so a label wins over a one-word Infinitary command such as "chat" while its card is in front.
+
+A said label sends the request `infinitary.pressCardButton` with `{card, version, button}`, and the window presses it as the choice keys do.
+It refuses, in words Talon shows as a notification, when another card is in front, the card's version changed, the button is gone or off, two buttons on the card share the label, no card can be pressed, or the switch is off.
+Three guards hold as for every request: only the door's key starts one, the folder is the user's alone, and a press needs the version Talon was told.
+
 ## What it answers
 
-The page (`src/renderer/src/commandServer/runRequest.ts`) answers four ids, VS Code's own, so Talon's files need no change:
+The page (`src/renderer/src/commandServer/runRequest.ts`) answers four ids for Cursorless, VS Code's own, so Talon's files need no change; `infinitary.pressCardButton`, above, is the fifth:
 
 - `cursorless.command` runs a Cursorless command through the engine, with the full engine of `src/renderer/src/cursorless/`.
   A command's value comes back as `returnValue` when the request asks for it.
@@ -186,6 +214,8 @@ The captain's answer for this feature is that every button may be pressed this w
 
 ## Tests
 
+`tests/talon-card-buttons.test.ts` runs the Talon files' Python on a state file: the spoken forms, the labels left out and a folder another user could write in.
+`tests/e2e/talon-card-buttons.spec.ts` reads the file the app writes for an approval card and a note, presses by the words made from it and is refused for a redrawn card, another card, an off button and a missing one.
 `src/main/commandServer/commandServerDoor.test.ts` holds the files: the 3-second age, the one-line response, the lock and the key.
 `tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, following and taking a link, a button and an address with no dot by "link", a written-out address in a link, in plain words and in a message box, "take file" over two paragraphs in either drawing order, "take block" on the page and in a message box, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, highlights that outlive a change of text, each focus kind and the fallback it answers, a cursor named another way refused without a write into the nearest box, and scout asking the window for Find in this card.
 `tests/browser/cursorless-action-map.test.ts` runs comment on a card's word, on a range across lines, on the whole card, on the current selection, a second comment while a note box is open, and where Annotate cannot reach, fold and unfold in both directions, the mapped actions, scout all with its words, hover, the card and task a hat names, a command id on a task and its refusals, and the status line's words through the engine.

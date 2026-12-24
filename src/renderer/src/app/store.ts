@@ -18,6 +18,7 @@ import {
 import { requestCharacterEmote } from "../character/emoteSignal";
 import { stageNow } from "../character/stageClock";
 import { changesOff, changesOffWords, isView, linkCameBack } from "../devices/viewWords";
+import { rereadCardButtonWords } from "../commandServer/cardButtonWordsState";
 import { rereadCheatsheet } from "../hats/cheatsheetState";
 import { rereadCursorlessEngine } from "../hats/cursorlessEngineState";
 import { rereadHats } from "../hats/hatsState";
@@ -415,6 +416,7 @@ function readOnceAgain(): void {
   rereadCheatsheet();
   rereadCursorlessEngine();
   rereadLineEnders();
+  rereadCardButtonWords();
 }
 
 function readBoard(): Promise<void> {

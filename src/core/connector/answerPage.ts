@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { cardBodyMarkup, escapeHtml } from "@shared/cardBodyMarkup";
+import { cardVersion } from "@shared/cardButtonWords";
 import { CARD_PICTURE_HOST, parseCardPictureFileName } from "@shared/cardPictures";
 import type { QuestionReading } from "@shared/cardQuestions";
 import type { CardAction } from "@shared/cards";
@@ -7,7 +8,7 @@ import { APP_FRAME_SCHEME } from "@shared/csp";
 import { currentLanguage } from "@shared/i18n/current";
 import { textDirection } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
-import { type Card, versionOf } from "./connectorTools";
+import type { Card } from "./connectorTools";
 import { consentKindsOf, windowOnlyReason } from "./grants";
 import { askedOf } from "./windowAnswers";
 
@@ -210,7 +211,7 @@ const ENTER_SENDS_NOTHING =
  */
 export function cardPage(options: { card: Card; style: string; notice?: Notice }): string {
   const { card, style, notice } = options;
-  const version = versionOf(card);
+  const version = cardVersion(card);
   let pressable = false;
   const buttons = (card.actions ?? [])
     .map((action) => {

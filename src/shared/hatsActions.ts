@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ActionLine } from "./actions";
+import type { CardButtonWordsSettings } from "./cardButtonWords";
 import type { CheatsheetSettings } from "./cursorlessCheatsheet";
 import { type CursorlessEngineSettings, cursorlessEngineSchema } from "./cursorlessEngine";
 import type { HatsSettings } from "./hats";
@@ -90,5 +91,18 @@ export const hatsLines = {
     readValue: (c) => ({ wordSeparators: (c as CursorlessEngineSettings).wordSeparators }),
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `Cursorless word separators ${(v.wordSeparators as string[]).join(" ") || "none"}`,
+  },
+  "card-button-words": {
+    area: "general",
+    tier: "asked",
+    change: "inf:settings:card-button-words:set",
+    current: "inf:settings:card-button-words:get",
+    value: z.strictObject({ enabled: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Turn saying a card button's label to Talon to press it (Settings, Keyboard) on or off.",
+    toRequest: (v) => [{ enabled: v.enabled as boolean }],
+    readValue: (c) => ({ enabled: (c as CardButtonWordsSettings).enabled }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `Saying a card's button ${v.enabled ? "on" : "off"}`,
   },
 } as const satisfies Record<string, ActionLine>;

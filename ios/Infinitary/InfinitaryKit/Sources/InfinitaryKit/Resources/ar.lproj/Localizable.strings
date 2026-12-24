@@ -6417,6 +6417,8 @@
 "settingsKeyboardAddBeside" = "إضافة بجانب المفاتيح الأخرى";
 "settingsKeyboardAnywhere" = "في أي مكان";
 "settingsKeyboardCancel" = "إلغاء";
+"settingsKeyboardCardButtonWords" = "Say card buttons";
+"settingsKeyboardCardButtonWordsDescription" = "With Talon, saying a button's words exactly, such as not now, presses it on the card in front.";
 "settingsKeyboardCardOverlay" = "إظهار البطاقات فوق التطبيقات الأخرى";
 "settingsKeyboardCardOverlayArm" = "لا تعمل البطاقات فوق التطبيقات الأخرى بعد على جهاز Windows بمعالج Arm، لذا يبقى هذا المفتاح مطفأً.";
 "settingsKeyboardCardOverlayChange" = "تغيير المفتاح";
@@ -8854,6 +8856,7 @@
 "updateWindowsShutdownTimeout" = "استغرق Infinitary أكثر من خمس دقائق ليُغلق، لذا توقّف التحديث ولم يُثبَّت شيء.";
 "viewBrowserAddressUpdateThere" = "حدّث Infinitary على %1$@ قبل كتابة عنوان هنا.";
 "viewBrowserHttpUpdateThere" = "حدّث Infinitary على %1$@ قبل فتح موقع عبر http هنا.";
+"viewCardButtonWordsUpdateThere" = "Update Infinitary on %1$@ to say a card's buttons from here.";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "يمكن لهذا الحاسوب التحكم في نائب القبطان على %1$@ مجددًا.";
 "viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";

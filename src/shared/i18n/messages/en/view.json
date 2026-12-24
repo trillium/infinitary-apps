@@ -1,6 +1,7 @@
 {
   "viewBrowserAddressUpdateThere": "Update Infinitary on {mac} before typing an address here.",
   "viewBrowserHttpUpdateThere": "Update Infinitary on {mac} before opening a site over http here.",
+  "viewCardButtonWordsUpdateThere": "Update Infinitary on {mac} to say a card's buttons from here.",
   "viewCheatsheetUpdateThere": "Update Infinitary on {mac} to read and change its Cursorless cheatsheet switch from here.",
   "viewControlOnAgain": "This computer can control your first mate on {name} again.",
   "viewCursorlessEngineUpdateThere": "Update Infinitary on {mac} to read and change its Cursorless word separators from here.",

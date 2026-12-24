@@ -7392,6 +7392,8 @@
     <string name="settingsKeyboardAddBeside">Neben den anderen hinzufügen</string>
     <string name="settingsKeyboardAnywhere">Überall</string>
     <string name="settingsKeyboardCancel">Abbrechen</string>
+    <string name="settingsKeyboardCardButtonWords">Say card buttons</string>
+    <string name="settingsKeyboardCardButtonWordsDescription">With Talon, saying a button\'s words exactly, such as not now, presses it on the card in front.</string>
     <string name="settingsKeyboardCardOverlay">Karten über anderen Apps zeigen</string>
     <string name="settingsKeyboardCardOverlayArm">Karten über anderen Apps funktionieren auf einem Windows-PC mit Arm noch nicht, darum bleibt dieser Schalter aus.</string>
     <string name="settingsKeyboardCardOverlayChange">Taste ändern</string>
@@ -10041,6 +10043,7 @@
     <string name="updateWindowsShutdownTimeout">Infinitary brauchte mehr als fünf Minuten zum Beenden, daher wurde das Update abgebrochen und nichts installiert.</string>
     <string name="viewBrowserAddressUpdateThere">Aktualisiere Infinitary auf %1$s, bevor du hier eine Adresse eingibst.</string>
     <string name="viewBrowserHttpUpdateThere">Aktualisiere Infinitary auf %1$s, bevor du hier eine Seite über http öffnest.</string>
+    <string name="viewCardButtonWordsUpdateThere">Update Infinitary on %1$s to say a card\'s buttons from here.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">Dieser Computer kann deinen ersten Offizier auf %1$s wieder steuern.</string>
     <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>

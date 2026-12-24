@@ -1,3 +1,4 @@
+import { cardVersion } from "@shared/cardButtonWords";
 import { type CardPressValue, cardPressValueSchema } from "@shared/cardPress";
 import { ANYTHING_ELSE_ANSWER } from "@shared/cards";
 import type { ConsentKind } from "@shared/connector";
@@ -7,7 +8,7 @@ import { type WordsPassed, wordsScreenName } from "@shared/wordsAuthority";
 import { plainWords } from "../axi/cardWords";
 import { associatedTaskOf } from "../orchestrator/reviewCard";
 import { consentsAsked, type GateRecord } from "./cardGate";
-import { type Card, cardDetail, versionOf } from "./connectorTools";
+import { type Card, cardDetail } from "./connectorTools";
 import { needsWindow, windowOnlyReason } from "./grants";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 
@@ -81,7 +82,7 @@ export async function readCardPress(
     // i18n-exempt: served to the first mate, a model, never shown
     return refuse(`No open card ${id}; nothing was pressed. Read the open cards and cite one.`);
   const card = shared as unknown as Card;
-  const current = versionOf(card);
+  const current = cardVersion(card);
   if (current !== version)
     return refuse(
       // i18n-exempt: served to the first mate, a model, never shown

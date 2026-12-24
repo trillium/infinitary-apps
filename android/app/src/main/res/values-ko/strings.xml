@@ -7151,6 +7151,8 @@
     <string name="settingsKeyboardAddBeside">다른 키 옆에 추가</string>
     <string name="settingsKeyboardAnywhere">어디서나</string>
     <string name="settingsKeyboardCancel">취소</string>
+    <string name="settingsKeyboardCardButtonWords">Say card buttons</string>
+    <string name="settingsKeyboardCardButtonWordsDescription">With Talon, saying a button\'s words exactly, such as not now, presses it on the card in front.</string>
     <string name="settingsKeyboardCardOverlay">다른 앱 위에 카드 보이기</string>
     <string name="settingsKeyboardCardOverlayArm">다른 앱 위의 카드는 아직 Arm Windows PC에서 작동하지 않아서 이 스위치는 꺼진 채로 있어요.</string>
     <string name="settingsKeyboardCardOverlayChange">키 바꾸기</string>
@@ -9747,6 +9749,7 @@
     <string name="updateWindowsShutdownTimeout">Infinitary가 종료되는 데 5분 넘게 걸려 업데이트를 중단했고, 아무것도 설치하지 않았습니다.</string>
     <string name="viewBrowserAddressUpdateThere">여기에 주소를 입력하려면 %1$s의 Infinitary를 업데이트하세요.</string>
     <string name="viewBrowserHttpUpdateThere">여기서 http로 사이트를 열려면 %1$s의 Infinitary를 업데이트하세요.</string>
+    <string name="viewCardButtonWordsUpdateThere">Update Infinitary on %1$s to say a card\'s buttons from here.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">이 컴퓨터에서 %1$s의 일등항해사를 다시 조작할 수 있어요.</string>
     <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>

@@ -1,3 +1,4 @@
+import { PRESS_CARD_BUTTON } from "@shared/cardButtonWords";
 import type { SnoozeChoice } from "@shared/cardSnooze";
 import { FEEDBACK_DRAFT } from "@shared/feedback";
 import * as m from "@shared/i18n/messages.generated";
@@ -53,6 +54,7 @@ import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { thisDesktop } from "../design/core/desktop";
 import { installedKeymap } from "../design/core/installedKeys";
 import { focusWithRing } from "../design/focus";
+import { followTalonState, pressSaidButton } from "../commandServer/talonState";
 import { hatsView, startTaking, toggleHats } from "../hats/hatsState";
 import { giveFocusBack, moveInFrame } from "../plugins/frames/frameFocus";
 import { pluginHost } from "../plugins/host";
@@ -1145,6 +1147,8 @@ export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswe
   }
   // Talon's command client: the engine loads only now, never with the window.
   if (ask.kind === "command-server") {
+    // A said button needs no hats, so it is answered whatever the Cursorless switch says.
+    if (ask.commandId === PRESS_CARD_BUTTON) return pressSaidButton(ask.args);
     // With the Cursorless switch off nothing loads the engine, whoever asks.
     if (!hatsView().settings.enabled) return { ran: false, message: CURSORLESS_OFF_WORDS };
     const { runCommandServerRequest } = await import("../commandServer/runRequest");
@@ -1266,6 +1270,7 @@ export function followShellCommands(): () => void {
   const stopMoves = window.infinitary.keyboard.onMove(({ key, frame }) => {
     if (!handleFrameCursorMove(key, frame)) moveInFrame(key, frame);
   });
+  const stopTalonState = followTalonState();
   // A command asked from outside the window answers by the ask's id.
   const stopRuns = window.infinitary.keyboard.onRunAsked(({ id, ask }) => {
     void answerWindowRun(ask)
@@ -1282,6 +1287,7 @@ export function followShellCommands(): () => void {
     stopCommands();
     stopMoves();
     stopRuns();
+    stopTalonState();
   };
   void window.infinitary.keyboard
     .keymap()

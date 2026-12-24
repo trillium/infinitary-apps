@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { ANYTHING_ELSE_ANSWER, CARD_WRITTEN_MAX, type CardAnswer } from "@shared/cardAnswers";
+import { cardVersion } from "@shared/cardButtonWords";
 import type { QuestionReading } from "@shared/cardQuestions";
 import {
   CARD_SEARCH_LIMIT_MAX,
@@ -231,10 +232,6 @@ function pastForClient(past: PastCard): Record<string, unknown> {
   };
 }
 
-export function versionOf(card: Card): string {
-  return `${card.offerId ?? ""}/${card.lifecycleId ?? ""}`;
-}
-
 function readVersion(raw: string): { offerId?: string; lifecycleId?: string } {
   const at = raw.indexOf("/");
   if (at < 0 || raw.indexOf("/", at + 1) >= 0)
@@ -251,7 +248,7 @@ function cardSummary(card: Card, client = false): Record<string, unknown> {
     title: card.title,
     ...(client ? {} : { from: card.author ?? "firstmate" }),
     ...(card.taskId && !client ? { task: card.taskId } : {}),
-    version: versionOf(card),
+    version: cardVersion(card),
     buttons: (card.actions ?? []).map((one) => one.id),
   };
 }
@@ -551,7 +548,7 @@ export class ConnectorTools {
         );
       throw new ToolRefused(`No open card ${id}; cards lists the open ones`);
     }
-    if (versionOf(open) !== version)
+    if (cardVersion(open) !== version)
       throw new ToolConflict(
         `Card ${open.id} was redrawn since you read it, so nothing was pressed; read the card as it is now and choose again with its version`,
         version,
@@ -887,7 +884,7 @@ export class ConnectorTools {
       for (const card of open) {
         if (card.status !== undefined && card.status !== "ready") continue;
         const tag = this.store.tagForCard(service, channel, card.id);
-        const version = versionOf(card);
+        const version = cardVersion(card);
         if (tag?.version === version) continue;
         const made = tag ?? this.store.newTag(service, channel, "C", { card: card.id });
         this.store.versionSent(service, channel, made.tag, version);
@@ -998,7 +995,7 @@ export class ConnectorTools {
     const { service } = caller;
     const open = (await this.cards(service)).find((one) => one.id === tag.card);
     if (!open) throw new ToolRefused(`${tag.tag} is closed; its card is no longer open`);
-    if (seen !== versionOf(open)) {
+    if (seen !== cardVersion(open)) {
       // The sync above already sent the new version again under the same tag.
       throw new ToolRefused(
         `${tag.tag} was redrawn since it was sent, so nothing was pressed; the new version is waiting in chat_updates under the same tag`,
@@ -1511,7 +1508,7 @@ export class ConnectorTools {
                   : {
                       id: open.id,
                       title: open.title,
-                      version: versionOf(open),
+                      version: cardVersion(open),
                       actions: buttonsOf(open, this.host.holds(open.id)),
                       questions: questionsAskedOf(open),
                     },
@@ -1638,7 +1635,7 @@ export class ConnectorTools {
             if (peeked.press.action === undefined) {
               await this.host.dispatch("inf:cards:note-done", [
                 open.id,
-                { id: `connector-${randomUUID()}`, ...readVersion(versionOf(open)) },
+                { id: `connector-${randomUUID()}`, ...readVersion(cardVersion(open)) },
               ]);
               return { screen: on, command: input.command, card: open.id, done: "yes" };
             }
@@ -1647,7 +1644,7 @@ export class ConnectorTools {
               command: input.command,
               ...(await this.press(caller, {
                 card: open.id,
-                version: versionOf(open),
+                version: cardVersion(open),
                 button: peeked.press.action,
               })),
             };

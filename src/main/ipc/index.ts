@@ -39,6 +39,7 @@ import {
   shell as systemShell,
   type WebContents,
 } from "electron";
+import { reportTalonState } from "../commandServer/talonState";
 import { copyInWindow, showBrowserMenu } from "../browserMenu";
 import { ownBuildContents } from "../buildContents";
 import { callsHere } from "../callsHere";
@@ -409,6 +410,10 @@ export function registerIpc(options: IpcOptions): void {
   });
   handleInvoke("inf:keyboard:run-answer", rendererSource, (_event, id, answer) => {
     windowRuns.answered(id, answer);
+    return { ok: true as const };
+  });
+  handleInvoke("inf:keyboard:talon-state", rendererSource, (event, state) => {
+    reportTalonState(event.sender, state);
     return { ok: true as const };
   });
   handleInvoke("inf:keyboard:send", rendererSource, (event, press, frame, asked) => ({

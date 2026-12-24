@@ -202930,6 +202930,19 @@
         ]
       }
     },
+    "inf:settings:card-button-words": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      }
+    },
     "inf:shell:preferences": {
       "payload": {
         "type": "object",

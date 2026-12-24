@@ -6417,6 +6417,8 @@
 "settingsKeyboardAddBeside" = "ほかのキーに追加";
 "settingsKeyboardAnywhere" = "どこでも";
 "settingsKeyboardCancel" = "キャンセル";
+"settingsKeyboardCardButtonWords" = "Say card buttons";
+"settingsKeyboardCardButtonWordsDescription" = "With Talon, saying a button's words exactly, such as not now, presses it on the card in front.";
 "settingsKeyboardCardOverlay" = "ほかのアプリの上にカードを表示";
 "settingsKeyboardCardOverlayArm" = "ほかのアプリの上のカードは Arm の Windows PC ではまだ使えないため、このスイッチはオフのままです。";
 "settingsKeyboardCardOverlayChange" = "キーを変更";
@@ -8854,6 +8856,7 @@
 "updateWindowsShutdownTimeout" = "Infinitary の終了に5分以上かかったため、アップデートを中止し、何もインストールしませんでした。";
 "viewBrowserAddressUpdateThere" = "ここにアドレスを入力するには、%1$@ の Infinitary をアップデートしてください。";
 "viewBrowserHttpUpdateThere" = "ここで http のサイトを開くには、%1$@ の Infinitary をアップデートしてください。";
+"viewCardButtonWordsUpdateThere" = "Update Infinitary on %1$@ to say a card's buttons from here.";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "このコンピューターから %1$@ の一等航海士をまた操作できます。";
 "viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";

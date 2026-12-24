@@ -7151,6 +7151,8 @@
     <string name="settingsKeyboardAddBeside">Thêm cạnh các phím khác</string>
     <string name="settingsKeyboardAnywhere">Mọi nơi</string>
     <string name="settingsKeyboardCancel">Hủy</string>
+    <string name="settingsKeyboardCardButtonWords">Say card buttons</string>
+    <string name="settingsKeyboardCardButtonWordsDescription">With Talon, saying a button\'s words exactly, such as not now, presses it on the card in front.</string>
     <string name="settingsKeyboardCardOverlay">Hiện thẻ phía trên ứng dụng khác</string>
     <string name="settingsKeyboardCardOverlayArm">Tính năng hiện thẻ phía trên ứng dụng khác chưa hoạt động trên máy tính Windows dùng Arm, nên công tắc này vẫn tắt.</string>
     <string name="settingsKeyboardCardOverlayChange">Đổi phím</string>
@@ -9747,6 +9749,7 @@
     <string name="updateWindowsShutdownTimeout">Infinitary mất hơn năm phút để đóng, nên bản cập nhật đã dừng và chưa có gì được cài đặt.</string>
     <string name="viewBrowserAddressUpdateThere">Cập nhật Infinitary trên %1$s trước khi nhập địa chỉ ở đây.</string>
     <string name="viewBrowserHttpUpdateThere">Cập nhật Infinitary trên %1$s trước khi mở trang qua http ở đây.</string>
+    <string name="viewCardButtonWordsUpdateThere">Update Infinitary on %1$s to say a card\'s buttons from here.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">Máy tính này lại có thể điều khiển thuyền phó của bạn trên %1$s.</string>
     <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>

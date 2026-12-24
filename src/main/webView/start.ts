@@ -80,6 +80,8 @@ async function begin(
     "inf:voice:mic-access": none({ access: "unknown" }),
     "inf:devices:this-mac": () => shell.thisMac(),
     "inf:frames:alive": none({ ok: true }),
+    // A browser has no Talon door to say a button through.
+    "inf:keyboard:talon-state": none({ ok: true }),
     // A page answers a window command asked of the browser (docs/web-view.md, "Commands").
     "inf:keyboard:run-answer": (args) => {
       windowRuns.answered(String(args[0]), args[1]);

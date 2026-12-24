@@ -50,6 +50,10 @@ import { markWindowKeys } from "../app/windowKeysMark";
 import { Badge, Button, GroupedPills, Input, KeyCap, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { setInstalledKeymap, useInstalledKeymap } from "../design/core/installedKeys";
+import {
+  saveCardButtonWords,
+  useCardButtonWords,
+} from "../commandServer/cardButtonWordsState";
 import { CursorlessRows } from "./CursorlessRows";
 import {
   keysAfterPress,
@@ -321,6 +325,7 @@ export function KeyboardTab() {
       <div style={{ marginBottom: ROW_GAP }}>
         <KeyReminderRow />
         <TypingMarkRow />
+        <CardButtonWordsRow />
       </div>
       <LineEnderRows />
       <CursorlessRows />
@@ -971,6 +976,32 @@ function TypingMarkRow() {
           aria-label={m.settingsKeyboardTypingMark()}
           onChange={(next) => {
             void setKeyReminders({ typingMark: next }).catch(() => {});
+          }}
+        />
+      }
+    />
+  );
+}
+
+/** Saying a card button's label to Talon (docs/talon-door.md). */
+function CardButtonWordsRow() {
+  const { settings, read, refused } = useCardButtonWords();
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <SettingRow
+      id="card-button-words"
+      title={m.settingsKeyboardCardButtonWords()}
+      description={error ?? refused ?? m.settingsKeyboardCardButtonWordsDescription()}
+      control={
+        <Switch
+          checked={settings.enabled}
+          disabled={!read}
+          aria-label={m.settingsKeyboardCardButtonWords()}
+          onChange={(enabled) => {
+            setError(null);
+            void saveCardButtonWords({ enabled }).catch((failed: unknown) =>
+              setError(failed instanceof Error ? failed.message : String(failed)),
+            );
           }}
         />
       }

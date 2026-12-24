@@ -784,6 +784,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "window",
     "The window's answer to a command asked from outside it (infinitary-axi window run), sent back by the ask's id",
   ],
+  "inf:keyboard:talon-state": [
+    "window",
+    "What this window's card shows, told to its own computer so Talon can press a button by its label",
+  ],
   "inf:keyboard:save": [
     "window",
     "The keys installed in this computer's window, saved and installed whole there (docs/keyboard.md)",

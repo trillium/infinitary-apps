@@ -7151,6 +7151,8 @@
     <string name="settingsKeyboardAddBeside">ほかのキーに追加</string>
     <string name="settingsKeyboardAnywhere">どこでも</string>
     <string name="settingsKeyboardCancel">キャンセル</string>
+    <string name="settingsKeyboardCardButtonWords">Say card buttons</string>
+    <string name="settingsKeyboardCardButtonWordsDescription">With Talon, saying a button\'s words exactly, such as not now, presses it on the card in front.</string>
     <string name="settingsKeyboardCardOverlay">ほかのアプリの上にカードを表示</string>
     <string name="settingsKeyboardCardOverlayArm">ほかのアプリの上のカードは Arm の Windows PC ではまだ使えないため、このスイッチはオフのままです。</string>
     <string name="settingsKeyboardCardOverlayChange">キーを変更</string>
@@ -9747,6 +9749,7 @@
     <string name="updateWindowsShutdownTimeout">Infinitary の終了に5分以上かかったため、アップデートを中止し、何もインストールしませんでした。</string>
     <string name="viewBrowserAddressUpdateThere">ここにアドレスを入力するには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewBrowserHttpUpdateThere">ここで http のサイトを開くには、%1$s の Infinitary をアップデートしてください。</string>
+    <string name="viewCardButtonWordsUpdateThere">Update Infinitary on %1$s to say a card\'s buttons from here.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">このコンピューターから %1$s の一等航海士をまた操作できます。</string>
     <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>

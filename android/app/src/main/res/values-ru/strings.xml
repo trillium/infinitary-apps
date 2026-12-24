@@ -7874,6 +7874,8 @@
     <string name="settingsKeyboardAddBeside">Добавить к остальным</string>
     <string name="settingsKeyboardAnywhere">Везде</string>
     <string name="settingsKeyboardCancel">Отменить</string>
+    <string name="settingsKeyboardCardButtonWords">Say card buttons</string>
+    <string name="settingsKeyboardCardButtonWordsDescription">With Talon, saying a button\'s words exactly, such as not now, presses it on the card in front.</string>
     <string name="settingsKeyboardCardOverlay">Показывать карточки поверх других приложений</string>
     <string name="settingsKeyboardCardOverlayArm">Карточки поверх других приложений пока не работают на компьютере с Windows на Arm, поэтому этот переключатель остаётся выключенным.</string>
     <string name="settingsKeyboardCardOverlayChange">Изменить клавишу</string>
@@ -10629,6 +10631,7 @@
     <string name="updateWindowsShutdownTimeout">Закрытие Infinitary заняло больше пяти минут, поэтому обновление остановлено и ничего не установлено.</string>
     <string name="viewBrowserAddressUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы вводить адрес здесь.</string>
     <string name="viewBrowserHttpUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы открывать здесь сайты по http.</string>
+    <string name="viewCardButtonWordsUpdateThere">Update Infinitary on %1$s to say a card\'s buttons from here.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">Этот компьютер снова может управлять вашим старпомом на компьютере %1$s.</string>
     <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>

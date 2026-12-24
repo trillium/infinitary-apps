@@ -308,6 +308,7 @@ export function createApi(
       onCommand: (listener) => subscribe("inf:keyboard:command", listener),
       onRunAsked: (listener) => subscribe("inf:keyboard:run-asked", listener),
       answerRun: (id, answer) => invoke("inf:keyboard:run-answer", id, answer),
+      reportTalonState: (state) => invoke("inf:keyboard:talon-state", state),
       onMove: (listener) => subscribe("inf:keyboard:move", listener),
       onTaken: (listener) => subscribe("inf:keyboard:taken", () => listener()),
       run: (command) => invoke("inf:keyboard:run", command),
@@ -689,6 +690,15 @@ export function createApi(
       setCursorlessEngine: (setting) =>
         readableRequest("inf:settings:cursorless-engine:set", () =>
           invoke("inf:settings:cursorless-engine:set", setting),
+        ),
+      onCardButtonWords: (listener) => subscribe("inf:settings:card-button-words", listener),
+      getCardButtonWords: () =>
+        readableRequest("inf:settings:card-button-words:get", () =>
+          invoke("inf:settings:card-button-words:get"),
+        ),
+      setCardButtonWords: (setting) =>
+        readableRequest("inf:settings:card-button-words:set", () =>
+          invoke("inf:settings:card-button-words:set", setting),
         ),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),
       readRunbook: (id) => invoke("inf:settings:runbooks:files", id),

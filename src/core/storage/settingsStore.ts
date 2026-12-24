@@ -18,6 +18,11 @@ import { type ApprovalMode, approvalModeSchema, DEFAULT_APPROVAL_MODE } from "@s
 import { colorThemeSchema } from "@shared/colorThemes";
 import { type CostLimit, costLimitSchema, DEFAULT_COST_LIMIT } from "@shared/costLimit";
 import {
+  type CardButtonWordsSettings,
+  cardButtonWordsSettingsSchema,
+  DEFAULT_CARD_BUTTON_WORDS,
+} from "@shared/cardButtonWords";
+import {
   type CheatsheetSettings,
   cheatsheetSettingsSchema,
   DEFAULT_CHEATSHEET,
@@ -1205,6 +1210,16 @@ export class SettingsStore {
 
   setLineEnders(setting: LineEnderSettings): void {
     this.set("lineEnders", setting);
+  }
+
+  /** The switch for saying a card's button; a row this build cannot read is on. */
+  getCardButtonWords(): CardButtonWordsSettings {
+    const parsed = cardButtonWordsSettingsSchema.safeParse(this.get("cardButtonWords"));
+    return parsed.success ? parsed.data : { ...DEFAULT_CARD_BUTTON_WORDS };
+  }
+
+  setCardButtonWords(setting: CardButtonWordsSettings): void {
+    this.set("cardButtonWords", setting);
   }
 
   getRunbookStates(): Record<string, boolean> {

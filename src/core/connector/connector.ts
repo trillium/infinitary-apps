@@ -23,14 +23,7 @@ import type { MoveSignIn } from "../accounts/fork_moveSignIn";
 import { asTheConnector, connectorNow } from "../askedFromTheCommand";
 import { validSecretGive } from "../secrets/give";
 import { watchConnectorCall } from "../toolActivity/toolActivity";
-import {
-  CONNECTOR_RESOURCE_TEMPLATES,
-  CONNECTOR_RESOURCES,
-  type ConnectorHost,
-  type ConnectorTools,
-  isResourceUri,
-  ToolContent,
-} from "./connectorTools";
+import type { ConnectorHost, ConnectorTools } from "./connectorTools";
 import { connectionKeyFolder } from "./fork_accountTools";
 import { AdminAsks } from "./fork_adminAsks";
 import type { AdminControlsDeps, SecretGives } from "./fork_adminControls";
@@ -39,6 +32,8 @@ import { PicturedAnswer } from "./fork_picturedAnswer";
 import { handedTools, ownTools, type ToolLayerNow } from "./fork_toolLayer";
 import { ConnectorGrantRefused, type RefusalAsk } from "./grants";
 import { ConnectorAnswers } from "./homeAnswers";
+import { ToolContent } from "./mediaContent";
+import { CONNECTOR_RESOURCE_TEMPLATES, CONNECTOR_RESOURCES, isResourceUri } from "./resources";
 import { ResourceWatch } from "./resourceWatch";
 import { ConnectorStore, type ConnectorStoreOptions, type Held, SESSION_URIS_KEPT } from "./store";
 import { ToolConflict, ToolRefused } from "./toolRefusals";

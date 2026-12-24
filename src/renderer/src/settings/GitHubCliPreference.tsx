@@ -3,7 +3,7 @@ import type {
   GitHubCliPreferenceView,
   GitHubCliRow,
 } from "@shared/githubCliPreference";
-import { formatTime } from "@shared/i18n/format";
+import { formatDateTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useState } from "react";
 import { Switch } from "../design";
@@ -82,7 +82,7 @@ export function githubCliRowWords(row: GitHubCliRow): string {
   const { outcome } = row;
   if (outcome.ok)
     return m.settingsIntegrationsCliPassed({
-      time: formatTime(row.at),
+      time: formatDateTime(row.at),
       login: outcome.login,
       repo: outcome.repo || "-",
     });
@@ -92,7 +92,7 @@ export function githubCliRowWords(row: GitHubCliRow): string {
     : m.settingsIntegrationsCliFailedRetry({
         check,
         detail: outcome.detail,
-        time: formatTime(outcome.nextAt),
+        time: formatDateTime(outcome.nextAt),
       });
 }
 

@@ -1436,7 +1436,7 @@ export function IntegrationsTab({ googleOnly = false }: { googleOnly?: boolean }
           )}
           <GitHubCliProofLine computer={null} view={cliPreference} />
         </ComputerGroup>
-        <DeviceForgeRows />
+        <DeviceForgeRows cliPreference={cliPreference} />
       </section>
       <section
         className="fm-forges-box"

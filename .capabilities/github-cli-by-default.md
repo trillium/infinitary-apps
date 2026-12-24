@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main a5f3b9c006)
 - Commits: this change's commit
 - Upstream change: none
-- Present in the tree: `src/core/forge/preferGitHubCli.ts` `src/core/forge/startPreferGitHubCli.ts` `src/shared/githubCliPreference.ts` `docs/forge.md` `src/shared/contract-changes/github-cli-preferred.md`
+- Present in the tree: `src/core/forge/preferGitHubCli.ts` `src/core/forge/startPreferGitHubCli.ts` `src/shared/githubCliPreference.ts` `src/core/forge/githubCli.ts` `docs/forge.md` `src/shared/contract-changes/github-cli-preferred.md`
 
 ## What
 
@@ -23,4 +23,4 @@ Upstream's GitHub CLI sign-in is chosen by a click only and has no proof, prefer
 
 ## For the merge
 
-Keep. Upstream edits to `ForgeSignIns` or the forge-cli docs paragraph meet the small hooks above; the bulk is in fork-owned files.
+Keep. `readGitHubCliToken` in `src/core/forge/githubCli.ts` drops `GIT_CONFIG_PARAMETERS` from the environment it gives gh, because the app's git route empties the credential helpers there and gh then cannot read its own sign-in; upstream commit 0a5f5c190 reworks that file, so a merge must keep the deletion. Upstream edits to `ForgeSignIns` or the forge-cli docs paragraph meet the small hooks above; the bulk is in fork-owned files.

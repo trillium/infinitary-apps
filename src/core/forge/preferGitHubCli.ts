@@ -30,6 +30,9 @@ import type { ForgeSignIns } from "./signIns";
 
 const GITHUB_COM = "github.com";
 
+/** How old a pass on a sign-in already through GitHub CLI may be before a report proves it again. */
+const GITHUB_CLI_RECHECK_MS = 60 * 60_000;
+
 /** How long a saved token is given to leave, in tries this far apart. */
 const GONE_TRIES = 5;
 const GONE_EVERY_MS = 300;
@@ -66,7 +69,7 @@ async function readRepo(deps: SwitchDeps, token: string, repo: string): Promise<
       `${deps.apiBaseUrl.replace(/\/+$/, "")}/repos/${repo}`,
       {
         headers: {
-          // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+          // i18n-exempt: an HTTP header, never shown to a person
           Authorization: `Bearer ${token}`,
           Accept: "application/vnd.github+json",
           "X-GitHub-Api-Version": "2022-11-28",
@@ -102,13 +105,12 @@ export async function switchToGitHubCli(
     }
     return false;
   };
-  if (deps.forges.wayOf(host) === "cli") {
-    // Already through GitHub CLI: only a saved token left behind is still to go.
-    return (await goneAfter())
-      ? { ok: true, login: request.login ?? "", repo: "", switched: false }
-      : // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
-        fail("token-remains", "the app's own saved GitHub token is still held");
-  }
+  // A sign-in already through GitHub CLI is proved the same way, since GitHub may have refused it;
+  // only the replacement is skipped, and a saved token left behind is still to go.
+  const already = deps.forges.wayOf(host) === "cli";
+  if (already && !(await goneAfter()))
+    // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
+    return fail("token-remains", "the app's own saved GitHub token is still held");
   const program = deps.cli.find();
   // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
   if (!program) return fail("gh-missing", "GitHub CLI is not installed on this computer");
@@ -175,6 +177,7 @@ export async function switchToGitHubCli(
       : // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
         fail("cannot-read", "GitHub CLI cannot read the repositories checked", reading.login);
   }
+  if (already) return { ok: true, login: reading.login, repo: proved, switched: false };
   const switched: ForgeCliSignInResult = await deps.forges.signInWithCli(`https://${host}`);
   if (!switched.ok) {
     const check: GitHubCliCheck =
@@ -201,6 +204,8 @@ export async function switchToGitHubCli(
 /** One computer's schedule: the tries it has failed and when the next is due. */
 type Standing = {
   failures: number;
+  /** A "Sign in to GitHub" card waits on this computer, so a try without a row is still made. */
+  cardWaiting?: boolean;
   timer?: NodeJS.Timeout;
   running?: Promise<void>;
   row?: GitHubCliRow;
@@ -227,8 +232,8 @@ export type PreferOptions = {
   computers: PreferComputers;
   /** The `owner/name` repositories a computer works on, the home's own for null. */
   repos: (computer: string | null) => string[];
-  /** The rows changed: Settings reads them again. */
-  changed?: () => void;
+  /** One line of the code host's health log, for each pass and each check that kept a sign-in. */
+  health?: (host: string, line: string) => void;
   now?: () => number;
   log?: (line: string) => void;
   setTimer?: (run: () => void, ms: number) => NodeJS.Timeout;
@@ -249,6 +254,7 @@ export class PreferGitHubCli {
 
   private log(line: string): void {
     this.options.log?.(`[github-cli] ${line}`);
+    this.options.health?.(GITHUB_COM, `GitHub CLI: ${line}`);
   }
 
   private keyOf(computer: string | null): string {
@@ -268,7 +274,6 @@ export class PreferGitHubCli {
   /** What Settings draws: the setting and each computer's last try. */
   view(): GitHubCliPreferenceView {
     return {
-      enabled: this.options.enabled(),
       rows: [...this.standing.values()].flatMap((held) => (held.row ? [held.row] : [])),
     };
   }
@@ -291,14 +296,13 @@ export class PreferGitHubCli {
         if (held.row && !held.row.outcome.ok) delete held.row.outcome.nextAt;
       }
     }
-    this.options.changed?.();
   }
 
   /** A computer reported its sign-ins: tried now unless a failed try is waiting out its delay. */
   reported(deviceId: string): void {
     if (this.stopped || !this.options.enabled()) return;
     if (this.standing.get(deviceId)?.timer) return;
-    void this.tryComputer(deviceId);
+    void this.tryComputer(deviceId, this.standing.get(deviceId)?.cardWaiting);
   }
 
   stop(): void {
@@ -315,6 +319,11 @@ export class PreferGitHubCli {
   beforeCard(host: string, deviceId?: string): Promise<TriedFirst> | undefined {
     if (host !== GITHUB_COM || !this.options.enabled() || this.stopped) return undefined;
     const computer = deviceId ?? null;
+    // A sign-in already through GitHub CLI that the host refused is signed in again in GitHub CLI or by a code:
+    // the card goes up as it does without the setting. Only a saved token left behind is still for us to clear.
+    const held = this.standingOf(computer);
+    if (this.rowOf(computer)?.way === "cli" && !this.tokenLeft(held)) return undefined;
+    held.cardWaiting = true;
     return this.tryComputer(computer, true).then(() => {
       const row = this.standing.get(this.keyOf(computer))?.row;
       return {
@@ -322,6 +331,16 @@ export class PreferGitHubCli {
         askGh: row?.outcome.ok === false && row.outcome.check === "gh-signed-out",
       };
     });
+  }
+
+  private rowOf(computer: string | null): { login: string | null; way?: "cli" } | null {
+    return computer === null
+      ? this.options.homeRow()
+      : (this.options.computers.said(computer)?.row ?? null);
+  }
+
+  private tokenLeft(held: Standing): boolean {
+    return held.row?.outcome.ok === false && held.row.outcome.check === "token-remains";
   }
 
   private tryComputer(computer: string | null, forCard = false): Promise<void> {
@@ -348,13 +367,14 @@ export class PreferGitHubCli {
       }
       row = said.row;
     }
-    // A sign-in already through GitHub CLI is left alone, unless its last try found a saved token left.
-    const left = held.row?.outcome.ok === false && held.row.outcome.check === "token-remains";
-    if (row?.way === "cli" && !left && !forCard) {
-      if (held.row && !held.row.outcome.ok) delete held.row;
-      held.failures = 0;
+    // A sign-in already through GitHub CLI is proved again only once its last pass is old, so a computer's
+    // frequent reports cost no GitHub reads; a failed try waits out its own delay.
+    if (
+      row?.way === "cli" &&
+      held.row?.outcome.ok &&
+      this.now() - held.row.at < GITHUB_CLI_RECHECK_MS
+    )
       return;
-    }
     if (!row && !forCard) return;
     const request: GitHubCliProofRequest = {
       host: GITHUB_COM,
@@ -389,6 +409,7 @@ export class PreferGitHubCli {
     }
     if (answer.ok) {
       held.failures = 0;
+      delete held.cardWaiting;
       if (held.timer) clearTimeout(held.timer);
       delete held.timer;
       held.row = {
@@ -401,7 +422,6 @@ export class PreferGitHubCli {
         // i18n-exempt: English detail the fork shows beside the catalog's check words, and log text
         `${computer ?? "home"}: GitHub CLI passed${answer.switched ? " and the sign-in was replaced" : ""}`,
       );
-      this.options.changed?.();
       return;
     }
     this.fail(computer, held, answer.check, answer.detail, answer.login);
@@ -436,9 +456,8 @@ export class PreferGitHubCli {
     held.timer = (this.options.setTimer ?? ((run, ms) => setTimeout(run, ms)))(() => {
       delete held.timer;
       if (this.stopped || !this.options.enabled()) return;
-      void this.tryComputer(computer);
+      void this.tryComputer(computer, held.cardWaiting);
     }, wait);
     held.timer.unref?.();
-    this.options.changed?.();
   }
 }

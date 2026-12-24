@@ -752,8 +752,8 @@ export const FORGE_SIGN_IN_WAITING_ACTION = "sign-in-waiting";
 
 /** What the sign-in card adds where GitHub CLI was tried first and holds no sign-in (`github-cli-by-default.md`). */
 // i18n-exempt: a host card body, English like the cards beside it
-const GITHUB_CLI_ASK =
-  "GitHub CLI is installed here but not signed in to GitHub. Run <code>gh auth login</code> in a terminal and Infinitary picks it up by itself, or sign in with a code instead.";
+const githubCliAsk = (where: string): string =>
+  `<p>GitHub CLI is installed ${where} but not signed in to GitHub. Run <code>gh auth login</code> there in a terminal and Infinitary picks it up by itself, or sign in with a code instead.</p>`;
 
 /**
  * The one host card for a sign-in where projects live (git integration PR
@@ -796,7 +796,7 @@ export function forgeSignInCard(
       id,
       title,
       meta: there.place.label,
-      body: deviceForgeSignInBody(there.project, there.place, name),
+      body: `${deviceForgeSignInBody(there.project, there.place, name)}${options.askGh === true ? githubCliAsk(there.place.where) : ""}`,
       actions: [
         {
           id: "sign-in",
@@ -818,7 +818,8 @@ export function forgeSignInCard(
   const reauth = options.reauth ?? true;
   // A sign-in through GitHub CLI is signed in again in GitHub CLI itself, never here.
   const cli = reauth && options.cli === true;
-  const askGh = options.askGh === true ? `<p>${GITHUB_CLI_ASK}</p>` : "";
+  const askGh =
+    options.askGh === true ? githubCliAsk("on the computer your first mate runs on") : "";
   const waiting =
     waitingChanges === 0
       ? ""

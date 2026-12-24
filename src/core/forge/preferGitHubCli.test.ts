@@ -1,6 +1,5 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { githubCliRetryAfter } from "@shared/githubCliPreference";
 import { describe, expect, it, vi } from "vitest";
 import { integrationKeys } from "../../../tests/helpers/integrationKeys";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -204,14 +203,30 @@ describe("a computer whose GitHub CLI passes", () => {
     expect((await w.secrets.entries()).filter((entry) => !entry.discoverable)).toEqual([]);
   });
 
-  it("leaves a sign-in already through GitHub CLI alone", async () => {
+  it("proves a sign-in already through GitHub CLI without replacing it", async () => {
     const w = world();
     await signedInTheApp(w);
     await switchToGitHubCli(w.deps, request);
     w.calls.length = 0;
 
-    expect(await switchToGitHubCli(w.deps, request)).toMatchObject({ ok: true, switched: false });
-    expect(w.calls).toEqual([]);
+    expect(await switchToGitHubCli(w.deps, request)).toEqual({
+      ok: true,
+      login: "octo",
+      repo: REPO,
+      switched: false,
+    });
+    expect(w.calls).toEqual([`https://api.github.test/repos/${REPO} with GitHub CLI's token`]);
+  });
+
+  it("does not call a sign-in through GitHub CLI good when GitHub refuses GitHub CLI's token", async () => {
+    let refused = false;
+    const w = world({ cli: () => ({ token: refused ? "gho_revoked_0123456789" : CLI }) });
+    await signedInTheApp(w);
+    await switchToGitHubCli(w.deps, request);
+    refused = true;
+
+    expect(await switchToGitHubCli(w.deps, request)).toMatchObject({ ok: false, check: "refused" });
+    expect(w.forges.wayOf(HOST)).toBe("cli");
   });
 });
 
@@ -294,6 +309,7 @@ describe("the home's schedule over its computers", () => {
     } = {},
   ) {
     const timers: number[] = [];
+    const fires: (() => void)[] = [];
     let clock = 5_000;
     const asked = options.asked ?? [];
     const prefer = new PreferGitHubCli({
@@ -317,12 +333,13 @@ describe("the home's schedule over its computers", () => {
       repos: (computer) => (computer === null ? [REPO] : ["octo/on-mini1"]),
       now: () => clock,
       log: (line) => w.logs.push(line),
-      setTimer: (_run, ms) => {
+      setTimer: (run, ms) => {
         timers.push(ms);
+        fires.push(run);
         return setTimeout(() => {}, 0);
       },
     });
-    return { prefer, timers, asked, tick: (ms: number) => (clock += ms) };
+    return { prefer, timers, fires, asked, tick: (ms: number) => (clock += ms) };
   }
 
   it("switches the home and asks another computer with its row's login and repositories", async () => {
@@ -353,11 +370,11 @@ describe("the home's schedule over its computers", () => {
     await s.prefer.beforeCard(HOST);
 
     expect(w.forges.wayOf(HOST)).toBeUndefined();
-    expect(s.timers).toEqual([githubCliRetryAfter(1), githubCliRetryAfter(2)]);
-    expect(githubCliRetryAfter(2)).toBeGreaterThan(githubCliRetryAfter(1));
+    // One minute, then five: the waits grow.
+    expect(s.timers).toEqual([60_000, 300_000]);
     expect(s.prefer.view().rows[0]).toMatchObject({
       computer: null,
-      outcome: { ok: false, check: "gh-missing", nextAt: 5_000 + githubCliRetryAfter(2) },
+      outcome: { ok: false, check: "gh-missing", nextAt: 5_000 + 300_000 },
     });
     expect(w.logs.join("\n")).toContain("the present sign-in stays (gh-missing");
     s.prefer.stop();
@@ -393,7 +410,7 @@ describe("the home's schedule over its computers", () => {
     expect(await s.prefer.beforeCard(HOST)).toBeUndefined();
     expect(s.asked).toEqual([]);
     expect(w.forges.wayOf(HOST)).toBeUndefined();
-    expect(s.prefer.view()).toEqual({ enabled: false, rows: [] });
+    expect(s.prefer.view()).toEqual({ rows: [] });
 
     on = true;
     s.prefer.settingChanged();
@@ -422,6 +439,37 @@ describe("the home's schedule over its computers", () => {
     const second = schedule(signedOut, { said: null });
     expect(await second.prefer.beforeCard(HOST)).toEqual({ signedIn: false, askGh: true });
     second.prefer.stop();
+  });
+
+  it("raises the card as usual for a sign-in through GitHub CLI that GitHub refused", async () => {
+    let refused = false;
+    const w = world({ cli: () => ({ token: refused ? "gho_revoked_0123456789" : CLI }) });
+    await signedInTheApp(w);
+    await switchToGitHubCli(w.deps, request);
+    refused = true;
+    const s = schedule(w, { said: null });
+
+    expect(s.prefer.beforeCard(HOST)).toBeUndefined();
+    expect(s.prefer.view().rows).toEqual([]);
+    s.prefer.stop();
+  });
+
+  it("signs a computer in once gh auth login is done while its card waits", async () => {
+    let signedIn = false;
+    const w = world({
+      cli: () =>
+        signedIn ? { token: CLI } : { problem: "none", reason: "GitHub CLI holds no sign-in" },
+    });
+    const s = schedule(w, { said: null });
+
+    expect(await s.prefer.beforeCard(HOST)).toEqual({ signedIn: false, askGh: true });
+    expect(w.forges.wayOf(HOST)).toBeUndefined();
+
+    signedIn = true;
+    s.fires[0]?.();
+    await vi.waitFor(() => expect(w.forges.wayOf(HOST)).toBe("cli"));
+    expect(s.prefer.view().rows[0]).toMatchObject({ computer: null, outcome: { ok: true } });
+    s.prefer.stop();
   });
 
   it("tries nothing for another host", async () => {

@@ -103,7 +103,7 @@ export const githubCliRowSchema = z
 export type GitHubCliRow = z.infer<typeof githubCliRowSchema>;
 
 export const githubCliPreferenceViewSchema = z
-  .object({ enabled: z.boolean(), rows: z.array(githubCliRowSchema) })
+  .object({ rows: z.array(githubCliRowSchema) })
   .strict();
 export type GitHubCliPreferenceView = z.infer<typeof githubCliPreferenceViewSchema>;
 

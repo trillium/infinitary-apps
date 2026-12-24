@@ -1312,6 +1312,11 @@ export class ForgeSignIns {
     this.write(`${isoOf(this.now())} ${host} sign-in ${from} -> ${to} (${answer})`);
   }
 
+  /** One dated line of the health log from the fork's GitHub CLI preference (`preferGitHubCli.ts`). */
+  noteHealth(host: string, line: string): void {
+    this.write(`${isoOf(this.now())} ${host} ${line}`);
+  }
+
   /** A log that cannot be written never stops a read, a sign-in or a quit. */
   private write(line: string): void {
     this.log(line);

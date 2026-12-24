@@ -8,6 +8,7 @@ import {
   type ForgeServerView,
   forgeCliProblemText,
 } from "@shared/forges";
+import type { GitHubCliPreferenceView } from "@shared/githubCliPreference";
 import * as m from "@shared/i18n/messages.generated";
 import type { ComputerForges, DeviceSignInFlow, DeviceSignIns } from "@shared/signIns";
 import {
@@ -33,7 +34,7 @@ import { ForgeBrowserAside } from "./ForgeBrowserAside";
 import { forgeChipRank, forgeRowView, HostChip, KeyAside, type KeyForm } from "./ForgeSection";
 import { landOnForge } from "./forgeLanding";
 import { GitHubCliLine } from "./GitHubCliLine";
-import { GitHubCliProofLine, useGitHubCliPreference } from "./GitHubCliPreference";
+import { GitHubCliProofLine } from "./GitHubCliPreference";
 import { onDevice, useDeviceSignInsSave } from "./useDeviceSignIns";
 
 /**
@@ -212,8 +213,15 @@ function notMadeWords(
   return !flow.ended || (ended?.outcome === "failed" && !ended.expired) ? "" : press.problem;
 }
 
-/** Each computer that runs work as its own group, after the first mate's computer's. */
-export function DeviceForgeRows() {
+/**
+ * Each computer that runs work as its own group, after the first mate's computer's.
+ * `cliPreference` is the one read of GitHub CLI's tries that Settings, Integrations makes for all its rows.
+ */
+export function DeviceForgeRows({
+  cliPreference = null,
+}: {
+  cliPreference?: GitHubCliPreferenceView | null;
+}) {
   const { devices, send, orSay, refresh } = useDeviceSignInsSave();
   const home = useFirstMatePlace();
   const rows = deviceForgeRows(devices);
@@ -606,6 +614,7 @@ export function DeviceForgeRows() {
               return (
                 <div key={key} data-forge-block="">
                   <DeviceForgeRowLine
+                    cliPreference={cliPreference}
                     row={row}
                     starting={starting}
                     signingOut={doing === "sign-out"}
@@ -641,6 +650,7 @@ export function DeviceForgeRows() {
 }
 
 function DeviceForgeRowLine({
+  cliPreference,
   row,
   starting,
   signingOut,
@@ -650,6 +660,7 @@ function DeviceForgeRowLine({
   onSignOut,
   signInOff,
 }: {
+  cliPreference: GitHubCliPreferenceView | null;
   row: DeviceForgeRow;
   /** Asked there, and no code back yet. */
   starting: boolean;
@@ -663,7 +674,6 @@ function DeviceForgeRowLine({
   signInOff?: string;
 }) {
   const view = computerForgeRowView(row);
-  const cliPreference = useGitHubCliPreference();
   const notSignedIn = !row.signIn;
   // Signed in through GitHub CLI there, it signs in again there: the row checks again (Check now).
   const cli = row.signIn?.way === "cli";
@@ -764,7 +774,9 @@ function DeviceForgeRowLine({
           )}
         </span>
       </div>
-import { GitHubCliProofLine, useGitHubCliPreference } from "./GitHubCliPreference";
+      {row.host === "github.com" && (
+        <GitHubCliProofLine computer={row.deviceId} view={cliPreference} />
+      )}
       {(problem || notMade) && <NotMade deviceId={row.deviceId} words={problem || notMade} />}
     </>
   );

@@ -1,5 +1,6 @@
 import type { HostChildProcess, HostChildSpawner } from "@core/host";
 import { utilityProcess } from "electron";
+import { stopsWithoutWaiting } from "./stopWithoutWaiting";
 
 /**
  * A task browser's loopback relay, as a utility process: it holds the
@@ -14,11 +15,13 @@ import { utilityProcess } from "electron";
 export function createLoopbackRelaySpawner(entryPath: string): HostChildSpawner {
   return {
     spawn: (): HostChildProcess => {
-      const child = utilityProcess.fork(entryPath, [], {
-        // i18n-exempt: a process name the system lists, not the app's own words.
-        serviceName: "Infinitary Loopback Relay",
-        stdio: "ignore",
-      });
+      const child = stopsWithoutWaiting(
+        utilityProcess.fork(entryPath, [], {
+          // i18n-exempt: a process name the system lists, not the app's own words.
+          serviceName: "Infinitary Loopback Relay",
+          stdio: "ignore",
+        }),
+      );
       let exited = false;
       const exitListeners: ((code: number | null) => void)[] = [];
       child.once("exit", (code) => {

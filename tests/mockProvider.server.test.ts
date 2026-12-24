@@ -897,6 +897,7 @@ describe("the first mate holding its turn open for a steer", () => {
           title: FM_SEAT_STEERED_TITLE,
           body: expect.any(String),
           ask_id: ["da4ba1ad", "f0e1612c"],
+          owes: [],
         },
       },
     ]);
@@ -1155,7 +1156,7 @@ describe("the first mate's shared commands", () => {
     expect(answer.calls).toEqual([
       {
         name: "emit_card",
-        args: { title: expect.any(String), body: expect.stringContaining("<p>") },
+        args: { title: expect.any(String), body: expect.stringContaining("<p>"), owes: [] },
       },
     ]);
   });
@@ -1165,7 +1166,7 @@ describe("the first mate's shared commands", () => {
     expect((await firstmate(ANSWER_PROMPT_MARKER)).calls).toEqual([
       {
         name: "emit_card",
-        args: { title: MOCK_ANSWER_TITLE, body: MOCK_ANSWER_TEXT },
+        args: { title: MOCK_ANSWER_TITLE, body: MOCK_ANSWER_TEXT, owes: [] },
       },
     ]);
     expect((await firstmate(TALL_ANSWER_PROMPT_MARKER)).calls[0]?.args).toMatchObject({

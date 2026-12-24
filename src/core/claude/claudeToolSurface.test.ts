@@ -556,6 +556,9 @@ const EMIT_CARD_NESTED_CARRIERS: Record<string, string> = {
     "device-version with deviceId and minVersion",
   "required_actions[].completion<device-version>.minVersion":
     "device-version with deviceId and minVersion",
+  // FORK-1158 promised-steps: the typed list of steps a note still owes, said whole in the `owes` description.
+  "owes[].title": "[{title, goal}]",
+  "owes[].goal": "[{title, goal}]",
   "validation_request.request": "to that task's recorded gap requests by id",
   "validation_request.action": "binds an ordinary approval action",
   "validation_request.gaps": "the rest of one version in gaps",

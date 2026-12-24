@@ -2545,6 +2545,7 @@ hatsActionTake
 hatsAnswerActionNotRun	id	
 hatsAnswerAnnotateNoBox		
 hatsAnswerAnnotateUnreachable		
+hatsAnswerBoxTwoSteps		
 hatsAnswerCardPage		
 hatsAnswerCheatsheetOff		
 hatsAnswerControl	id	
@@ -2563,6 +2564,7 @@ hatsAnswerNotInWindow	what
 hatsAnswerNothingToFollow		
 hatsAnswerOneSelection		
 hatsAnswerReadOnly		
+hatsAnswerSecretBox		
 hatsAnswerUnknown	id	
 hatsAnswerUnknownCommand	id	
 hatsAnswerWebView		

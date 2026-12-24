@@ -2451,6 +2451,7 @@
 "hatsAnswerActionNotRun" = "%1$@ cannot run from a spoken command: it needs words, a choice or a file, or it is not a command";
 "hatsAnswerAnnotateNoBox" = "Annotate did not open a note box for those words in time; say it again";
 "hatsAnswerAnnotateUnreachable" = "Annotate reaches the words in a card's body, and that text is not in one";
+"hatsAnswerBoxTwoSteps" = "That box is written in two steps: say take and its hat to put the cursor in it, then bring air";
 "hatsAnswerCardPage" = "That selection runs over more than one line of a card's own page, which a Talon command cannot select";
 "hatsAnswerCheatsheetOff" = "The Cursorless cheatsheet is off in Settings, Keyboard";
 "hatsAnswerControl" = "%1$@ is a control on the page; take its hat to press it";
@@ -2468,7 +2469,8 @@
 "hatsAnswerNotInWindow" = "%1$@ has no meaning on Infinitary's window";
 "hatsAnswerNothingToFollow" = "There is no link or button there to follow";
 "hatsAnswerOneSelection" = "The window has one selection, so a command cannot add another";
-"hatsAnswerReadOnly" = "That text is read-only; only the message boxes and the text boxes of cards can be edited";
+"hatsAnswerReadOnly" = "That text is read-only; only text boxes can be edited, and never a secret one";
+"hatsAnswerSecretBox" = "A secret box is never written by a command";
 "hatsAnswerUnknown" = "Infinitary has no command %1$@";
 "hatsAnswerUnknownCommand" = "Infinitary does not answer %1$@";
 "hatsAnswerWebView" = "Cursorless does not run in a browser's page";

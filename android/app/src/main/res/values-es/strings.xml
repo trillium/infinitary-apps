@@ -2928,6 +2928,7 @@
     <string name="hatsAnswerActionNotRun">%1$s cannot run from a spoken command: it needs words, a choice or a file, or it is not a command</string>
     <string name="hatsAnswerAnnotateNoBox">Annotate did not open a note box for those words in time; say it again</string>
     <string name="hatsAnswerAnnotateUnreachable">Annotate reaches the words in a card\'s body, and that text is not in one</string>
+    <string name="hatsAnswerBoxTwoSteps">That box is written in two steps: say take and its hat to put the cursor in it, then bring air</string>
     <string name="hatsAnswerCardPage">That selection runs over more than one line of a card\'s own page, which a Talon command cannot select</string>
     <string name="hatsAnswerCheatsheetOff">The Cursorless cheatsheet is off in Settings, Keyboard</string>
     <string name="hatsAnswerControl">%1$s is a control on the page; take its hat to press it</string>
@@ -2945,7 +2946,8 @@
     <string name="hatsAnswerNotInWindow">%1$s has no meaning on Infinitary\'s window</string>
     <string name="hatsAnswerNothingToFollow">There is no link or button there to follow</string>
     <string name="hatsAnswerOneSelection">The window has one selection, so a command cannot add another</string>
-    <string name="hatsAnswerReadOnly">That text is read-only; only the message boxes and the text boxes of cards can be edited</string>
+    <string name="hatsAnswerReadOnly">That text is read-only; only text boxes can be edited, and never a secret one</string>
+    <string name="hatsAnswerSecretBox">A secret box is never written by a command</string>
     <string name="hatsAnswerUnknown">Infinitary has no command %1$s</string>
     <string name="hatsAnswerUnknownCommand">Infinitary does not answer %1$s</string>
     <string name="hatsAnswerWebView">Cursorless does not run in a browser\'s page</string>

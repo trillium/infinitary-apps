@@ -91469,6 +91469,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Annotate reaches the words in a card's body, and that text is not in one`;
   }
+  function hatsAnswerBoxTwoSteps() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ƀöẋ îš ŵŕîţţéñ îñ ţŵö šţéþš: šáý ţáķé áñð îţš ĥáţ ţö þûţ ţĥé çûŕšöŕ îñ îţ, ţĥéñ ƀŕîñĝ áîŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That box is written in two steps: say take and its hat to put the cursor in it, then bring air‬`;
+    }
+    return `That box is written in two steps: say take and its hat to put the cursor in it, then bring air`;
+  }
   function hatsAnswerCardPage() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -91628,11 +91637,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function hatsAnswerReadOnly() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Ţĥáţ ţéẋţ îš ŕéáð-öñļý; öñļý ţĥé ɱéššáĝé ƀöẋéš áñð ţĥé ţéẋţ ƀöẋéš öƒ çáŕðš çáñ ƀé éðîţéð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥáţ ţéẋţ îš ŕéáð-öñļý; öñļý ţéẋţ ƀöẋéš çáñ ƀé éðîţéð, áñð ñéṽéŕ á šéçŕéţ öñé ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮That text is read-only; only the message boxes and the text boxes of cards can be edited‬`;
+        return `‮That text is read-only; only text boxes can be edited, and never a secret one‬`;
     }
-    return `That text is read-only; only the message boxes and the text boxes of cards can be edited`;
+    return `That text is read-only; only text boxes can be edited, and never a secret one`;
+  }
+  function hatsAnswerSecretBox() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å šéçŕéţ ƀöẋ îš ñéṽéŕ ŵŕîţţéñ ƀý á çöɱɱáñð ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A secret box is never written by a command‬`;
+    }
+    return `A secret box is never written by a command`;
   }
   function hatsAnswerUnknown(input2) {
     const id2 = input2.id;
@@ -284405,6 +284423,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsAnswerActionNotRun,
     hatsAnswerAnnotateNoBox,
     hatsAnswerAnnotateUnreachable,
+    hatsAnswerBoxTwoSteps,
     hatsAnswerCardPage,
     hatsAnswerCheatsheetOff,
     hatsAnswerControl,
@@ -284423,6 +284442,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsAnswerNothingToFollow,
     hatsAnswerOneSelection,
     hatsAnswerReadOnly,
+    hatsAnswerSecretBox,
     hatsAnswerUnknown,
     hatsAnswerUnknownCommand,
     hatsAnswerWebView,
@@ -292260,6 +292280,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsAnswerActionNotRun": ["id"],
     "hatsAnswerAnnotateNoBox": [],
     "hatsAnswerAnnotateUnreachable": [],
+    "hatsAnswerBoxTwoSteps": [],
     "hatsAnswerCardPage": [],
     "hatsAnswerCheatsheetOff": [],
     "hatsAnswerControl": ["id"],
@@ -292278,6 +292299,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsAnswerNothingToFollow": [],
     "hatsAnswerOneSelection": [],
     "hatsAnswerReadOnly": [],
+    "hatsAnswerSecretBox": [],
     "hatsAnswerUnknown": ["id"],
     "hatsAnswerUnknownCommand": ["id"],
     "hatsAnswerWebView": [],

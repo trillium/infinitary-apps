@@ -2551,6 +2551,7 @@ public enum PhoneMessages {
     public static func `hatsAnswerActionNotRun`(`id`: String) -> String { PhoneWords.format("hatsAnswerActionNotRun", [`id`]) }
     public static func `hatsAnswerAnnotateNoBox`() -> String { PhoneWords.format("hatsAnswerAnnotateNoBox", []) }
     public static func `hatsAnswerAnnotateUnreachable`() -> String { PhoneWords.format("hatsAnswerAnnotateUnreachable", []) }
+    public static func `hatsAnswerBoxTwoSteps`() -> String { PhoneWords.format("hatsAnswerBoxTwoSteps", []) }
     public static func `hatsAnswerCardPage`() -> String { PhoneWords.format("hatsAnswerCardPage", []) }
     public static func `hatsAnswerCheatsheetOff`() -> String { PhoneWords.format("hatsAnswerCheatsheetOff", []) }
     public static func `hatsAnswerControl`(`id`: String) -> String { PhoneWords.format("hatsAnswerControl", [`id`]) }
@@ -2569,6 +2570,7 @@ public enum PhoneMessages {
     public static func `hatsAnswerNothingToFollow`() -> String { PhoneWords.format("hatsAnswerNothingToFollow", []) }
     public static func `hatsAnswerOneSelection`() -> String { PhoneWords.format("hatsAnswerOneSelection", []) }
     public static func `hatsAnswerReadOnly`() -> String { PhoneWords.format("hatsAnswerReadOnly", []) }
+    public static func `hatsAnswerSecretBox`() -> String { PhoneWords.format("hatsAnswerSecretBox", []) }
     public static func `hatsAnswerUnknown`(`id`: String) -> String { PhoneWords.format("hatsAnswerUnknown", [`id`]) }
     public static func `hatsAnswerUnknownCommand`(`id`: String) -> String { PhoneWords.format("hatsAnswerUnknownCommand", [`id`]) }
     public static func `hatsAnswerWebView`() -> String { PhoneWords.format("hatsAnswerWebView", []) }
@@ -11853,6 +11855,7 @@ extension PhoneWords {
         "hatsAnswerActionNotRun": ["id"],
         "hatsAnswerAnnotateNoBox": [],
         "hatsAnswerAnnotateUnreachable": [],
+        "hatsAnswerBoxTwoSteps": [],
         "hatsAnswerCardPage": [],
         "hatsAnswerCheatsheetOff": [],
         "hatsAnswerControl": ["id"],
@@ -11871,6 +11874,7 @@ extension PhoneWords {
         "hatsAnswerNothingToFollow": [],
         "hatsAnswerOneSelection": [],
         "hatsAnswerReadOnly": [],
+        "hatsAnswerSecretBox": [],
         "hatsAnswerUnknown": ["id"],
         "hatsAnswerUnknownCommand": ["id"],
         "hatsAnswerWebView": [],

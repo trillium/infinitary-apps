@@ -226,9 +226,9 @@ The app's own Tasks panel is an ordinary panel folder (`docs/ui-plugins.md`, "Th
 | `panel:now/board`, Open task board | puts the task board up at the front with focus on its tiles' stop (`docs/task-board.md`); the header's Open task board does the same without moving focus | ⌘B (kanban and columns find it too) |
 | `panel:cursorless/open`, Open cheatsheet | puts the Cursorless cheatsheet card up at the front (`docs/hats.md`, "The cheatsheet"); the header's Open cheatsheet does the same; the panel and its command exist only while the Cursorless and Cheatsheet panel switches are both on | ⌃⌥/ on a Mac; none on Linux and Windows, where Ctrl takes ⌘'s place and a chord a Mac holds ⌃ for has no key (cheatsheet, cheat, sheet, cursorless, reference, help and spoken find it) |
 | `panel:projects/open`, Show projects | the Projects panel, with focus on its list (`docs/project-cards.md`); the panel and these four commands exist only while the Project cards switch is on | none: chosen by name |
-| `panel:projects/focus`, Focus on this project | focuses the window on the project of the card on screen, as its button does | none: chosen by name |
-| `panel:projects/board`, Open project on task board | the task board with the window focused on the project of the card on screen | none: chosen by name |
-| `panel:projects/ask`, Ask about this project | starts the next message with the project's name, for you to finish | none: chosen by name |
+| `panel:projects/focus`, Focus on this project | focuses the window on the project of the card on screen, as its button does; with no card on screen it puts the cursor on the Projects list (docs/project-cards.md) | none: chosen by name |
+| `panel:projects/board`, Open project on task board | the task board with the window focused on the project of the card on screen; with no card on screen, the Projects list as above | none: chosen by name |
+| `panel:projects/ask`, Ask about this project | starts the next message with the project's name, for you to finish; with no card on screen, the Projects list as above | none: chosen by name |
 | `panel:now/board-find`, Find on task board | the board, with the caret in its Find | none: chosen by name |
 | `panel:now/board-backlog`, Show the backlog | the board, its Backlog list shown with focus on its rows | none: chosen by name |
 | `panel:now/board-done`, Show done tasks | the board, its Done · 7d list shown with focus on its rows | none: chosen by name |

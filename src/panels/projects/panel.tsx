@@ -15,9 +15,9 @@ import { projectCardId, railProjectsOf } from "./projects";
  * The Projects panel (docs/project-cards.md): the projects with open work,
  * the one with the most waiting on you first. A row opens that project's
  * card, and focuses the window on the project while the card is open. The
- * panel also hears the four commands that act on the card on screen: Show
- * projects, Focus on this project, Open project on task board and Ask about
- * this project.
+ * panel also hears four commands: Show projects, and Focus on this project,
+ * Open project on task board and Ask about this project, which act on the
+ * card on screen and, with none up, put the cursor on the list.
  */
 
 /** The project a card's id names, or null for a card that is not one. */

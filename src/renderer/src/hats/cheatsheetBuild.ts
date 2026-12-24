@@ -1,11 +1,16 @@
+import type { SpokenFormsEntry } from "@shared/cursorlessWords";
 import { HAT_ACTION_KEYS, HAT_ACTIONS } from "@shared/hats";
 import type {
   CheatsheetData,
   CheatsheetItem,
   CheatsheetSection,
 } from "../../../panels/cursorless/data";
-import { getDefaultCheatsheetInfo } from "../cursorless/lib-common/cheatsheet/getCheatsheetInfo";
+import {
+  getCheatsheetInfo,
+  getDefaultSpokenFormEntries,
+} from "../cursorless/lib-common/cheatsheet/getCheatsheetInfo";
 import { hatColorReferences, hatShapeReferences } from "../cursorless/lib-common/references";
+import type { SpokenFormEntry } from "../cursorless/lib-common/types/TalonSpokenForms";
 import {
   ACTION_SUPPORT,
   REFUSED_COMPOUND_TARGETS,
@@ -32,20 +37,45 @@ const KEPT_SECTIONS: Readonly<Record<string, readonly string[] | "all">> = {
   specialMarks: WORKING_MARKS,
 };
 
-/** Every color and shape with its spoken form, whether or not Cursorless turns it on by default: the card keeps the ones on in Settings. */
+/**
+ * Every color and shape with its spoken form, whether or not Cursorless turns
+ * it on by default: the card keeps the ones on in Settings. A form in the
+ * person's own file wins over Cursorless's.
+ */
 function hatStyleItems(
   references: Readonly<Record<string, { name: string; defaultSpokenForm: string }>>,
+  own: (id: string) => string | undefined,
 ): CheatsheetItem[] {
   return Object.entries(references).map(([id, { name, defaultSpokenForm }]) => ({
     id,
-    variations: [{ spokenForm: defaultSpokenForm, description: name }],
+    variations: [{ spokenForm: own(id) ?? defaultSpokenForm, description: name }],
   }));
+}
+
+/**
+ * Cursorless's own entries with the person's laid over them, one per type and
+ * id. The person's file wins whole for an entry it has, so a renamed word
+ * shows as they say it, and an id it spells with no words drops off the page
+ * as it does in Cursorless's own cheatsheet.
+ */
+function entriesOver(own: readonly SpokenFormsEntry[]): SpokenFormEntry[] {
+  const key = (entry: { type: string; id: string }) => `${entry.type}\0${entry.id}`;
+  const merged = new Map<string, SpokenFormEntry>(
+    getDefaultSpokenFormEntries().map((entry) => [key(entry), entry]),
+  );
+  // The file is Talon's own and its types are Cursorless's; the vendored type is the closed set they name.
+  for (const entry of own) merged.set(key(entry), entry as SpokenFormEntry);
+  return [...merged.values()];
 }
 
 type Rows = Readonly<Record<string, { where: string; means?: string } | undefined>>;
 
-export function buildCheatsheetData(): CheatsheetData {
-  const info = getDefaultCheatsheetInfo();
+/** The page's data: Cursorless's own words, or the person's laid over them when their Talon file is given. */
+export function buildCheatsheetData(own?: readonly SpokenFormsEntry[]): CheatsheetData {
+  const entries = entriesOver(own ?? []);
+  const info = getCheatsheetInfo(entries);
+  const ownForm = (type: string) => (id: string) =>
+    own?.find((entry) => entry.type === type && entry.id === id)?.spokenForms[0];
   const section = (id: string): CheatsheetSection => {
     const found = info.sections.find((candidate) => candidate.id === id);
     if (!found) throw new Error(`Cursorless's cheatsheet has no section ${id}`);
@@ -69,9 +99,10 @@ export function buildCheatsheetData(): CheatsheetData {
       )
       .map(meant);
 
-  // A kept id Cursorless no longer has fails the build, so the list cannot silently shrink.
+  // A kept id Cursorless no longer has fails the generator's build, so the list cannot silently shrink.
+  // A person's own file may turn a form off, which drops that row from the page, so only the stock build asks.
   for (const [id, kept] of Object.entries(KEPT_SECTIONS)) {
-    if (kept === "all") continue;
+    if (kept === "all" || own !== undefined) continue;
     const have = new Set(section(id).items.map((item) => item.id));
     const missing = kept.filter((name) => !have.has(name));
     if (missing.length > 0) throw new Error(`${id}: Cursorless has no ${missing.join(", ")}`);
@@ -113,8 +144,8 @@ export function buildCheatsheetData(): CheatsheetData {
     sections,
     boxActions: worksAt("box"),
     working: { any: sayable("any"), box: sayable("box"), refused: sayable("none") },
-    colors: hatStyleItems(hatColorReferences),
-    shapes: hatStyleItems(hatShapeReferences),
+    colors: hatStyleItems(hatColorReferences, ownForm("hatColor")),
+    shapes: hatStyleItems(hatShapeReferences, ownForm("hatShape")),
     hatModeKeys: HAT_ACTIONS.map((action) => ({
       keys: HAT_ACTION_KEYS[action] === "" ? "" : `⌃${HAT_ACTION_KEYS[action].toUpperCase()}`,
       action,

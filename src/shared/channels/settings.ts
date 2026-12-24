@@ -11,6 +11,7 @@ import {
 import { appCostLimitViewSchema, costLimitSchema } from "../costLimit";
 import { cheatsheetSettingsSchema } from "../cursorlessCheatsheet";
 import { cursorlessEngineSchema } from "../cursorlessEngine";
+import { spokenFormsAnswerSchema } from "../cursorlessWords";
 import { dictationSettingsSchema } from "../dictation";
 import { hatsSettingsSchema } from "../hats";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";
@@ -380,6 +381,14 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([]),
     response: cheatsheetSettingsSchema,
+  },
+  // The person's own Talon words, read from the computer whose window asks: a file of
+  // that computer's, so no first mate on another computer answers it (docs/hats.md, "The cheatsheet").
+  "inf:cursorless:spoken-forms": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([]),
+    response: spokenFormsAnswerSchema,
   },
   "inf:settings:cursorless-cheatsheet:set": {
     effect: "change",

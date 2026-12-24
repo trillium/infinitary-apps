@@ -1,6 +1,5 @@
 import { KEEP_BOTH } from "@shared/firstMateRoles";
 import {
-  type CoreInvokeChannel,
   type InvokeChannel,
   type InvokeRequest,
   type InvokeResponse,
@@ -118,7 +117,7 @@ export function createApi(
     grant: ReadGrant = {},
     held?: string,
   ): Promise<unknown> {
-    const entry: ReadEntry<CoreInvokeChannel, z.ZodType> = readCatalog[name];
+    const entry: ReadEntry<InvokeChannel, z.ZodType> = readCatalog[name];
     const request = entry.toRequest(entry.args.parse(args) as never, grant, held) as unknown[];
     const raw = await ipc.invoke(entry.channel, ...request);
     return readAnswer(invokeContract[entry.channel].response, raw);

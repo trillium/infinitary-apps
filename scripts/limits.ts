@@ -1380,6 +1380,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a card body's markup is at most 512 KiB (FRAME_TEMPLATE_MAX_BYTES), so a block's shown text never reaches 1 MiB; the frame's own copy still holds a longer one",
     ),
   },
+  "src/shared/cursorlessWords.ts": {
+    SPOKEN_FORMS_MAX_BYTES: physical("none yet: the page shows Cursorless's own words and says the Talon file could not be read"),
+  },
   "src/shared/plugins/frameDocument.ts": {
     FRAME_TEMPLATE_MAX_BYTES: physical(
       "every card is measured against it before it is shown and handed back to its author with each part's size (cardSizeRefusal); a card body over it still opens words only, its scripts off",

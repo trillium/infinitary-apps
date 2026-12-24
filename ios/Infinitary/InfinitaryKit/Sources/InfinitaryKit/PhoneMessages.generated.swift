@@ -1853,6 +1853,9 @@ public enum PhoneMessages {
     public static func `cursorlessPanelCardShapes`() -> String { PhoneWords.format("cursorlessPanelCardShapes", []) }
     public static func `cursorlessPanelCardSpokenForm`() -> String { PhoneWords.format("cursorlessPanelCardSpokenForm", []) }
     public static func `cursorlessPanelCardSubtitle`() -> String { PhoneWords.format("cursorlessPanelCardSubtitle", []) }
+    public static func `cursorlessPanelCardSubtitleMissing`() -> String { PhoneWords.format("cursorlessPanelCardSubtitleMissing", []) }
+    public static func `cursorlessPanelCardSubtitleOwn`() -> String { PhoneWords.format("cursorlessPanelCardSubtitleOwn", []) }
+    public static func `cursorlessPanelCardSubtitleUnreadable`() -> String { PhoneWords.format("cursorlessPanelCardSubtitleUnreadable", []) }
     public static func `cursorlessPanelCardTitle`() -> String { PhoneWords.format("cursorlessPanelCardTitle", []) }
     public static func `cursorlessPanelCount`(`count`: Int) -> String { PhoneWords.format("cursorlessPanelCount", [`count`]) }
     public static func `cursorlessPanelOpenRow`(`form`: String) -> String { PhoneWords.format("cursorlessPanelOpenRow", [`form`]) }
@@ -11145,6 +11148,9 @@ extension PhoneWords {
         "cursorlessPanelCardShapes": [],
         "cursorlessPanelCardSpokenForm": [],
         "cursorlessPanelCardSubtitle": [],
+        "cursorlessPanelCardSubtitleMissing": [],
+        "cursorlessPanelCardSubtitleOwn": [],
+        "cursorlessPanelCardSubtitleUnreadable": [],
         "cursorlessPanelCardTitle": [],
         "cursorlessPanelCount": ["count"],
         "cursorlessPanelOpenRow": ["form"],

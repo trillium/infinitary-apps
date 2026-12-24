@@ -7,7 +7,13 @@ import {
 } from "./crewTranscript";
 import type { FmEvent } from "./events";
 import { changesFeed } from "./feed";
-import type { CoreInvokeChannel, CorePushChannel, InvokeRequest, InvokeResponse } from "./ipc";
+import type {
+  CoreInvokeChannel,
+  CorePushChannel,
+  InvokeChannel,
+  InvokeRequest,
+  InvokeResponse,
+} from "./ipc";
 import {
   knowledgeConceptsArgsSchema,
   knowledgeDirectionArgsSchema,
@@ -41,10 +47,11 @@ import { usageWrappedQuerySchema, WRAPPED_POLL_MS } from "./usageWrapped";
  * The frame never holds IPC, never sees `window.infinitary`, and never
  * composes a query: it names a catalog entry its manifest declared, hands
  * over args the entry's own schema bounds, and the host executes and
- * pushes. Every entry maps to a `surface: "core"` channel of the contract
- * (src/shared/ipc.ts), so the catalog is named exactly once, where the
+ * pushes. Every entry maps to a channel of the contract (src/shared/ipc.ts),
+ * a `surface: "core"` one except `cursorless.cheatsheet`, which this window's
+ * own computer answers, so the catalog is named exactly once, where the
  * protocol lives, and a client other than the Electron renderer could serve
- * it from the same table (the reconciliation the proposal asked for).
+ * the core ones from the same table (the reconciliation the proposal asked for).
  *
  * Deliberately absent, by design: `cards.list` (a plugin must not read other
  * emitters' card content) and anything account- or auth-shaped.
@@ -125,7 +132,11 @@ export function frameReads(
   return { reads: [...reads, ...(views.length ? ["sql"] : [])], grant: { sql: [...views] } };
 }
 
-export type ReadEntry<C extends CoreInvokeChannel, A extends z.ZodType> = {
+export type ReadEntry<C extends InvokeChannel, A extends z.ZodType> = {
+  /**
+   * A core channel, which a window shows another computer's first mate through, or
+   * a host channel, which this window's own computer answers (`cursorless.cheatsheet`).
+   */
   channel: C;
   /** What a subscriber may pass; strict, so a stray key is a refusal. */
   args: A;
@@ -165,7 +176,7 @@ export type ReadEntry<C extends CoreInvokeChannel, A extends z.ZodType> = {
   description: string;
 };
 
-function entry<C extends CoreInvokeChannel, A extends z.ZodType>(
+function entry<C extends InvokeChannel, A extends z.ZodType>(
   definition: ReadEntry<C, A>,
 ): ReadEntry<C, A> {
   return definition;
@@ -764,6 +775,23 @@ export const readCatalog = {
     description:
       "The current value of each named app setting a panel may read: look, sound and a few switches.",
   }),
+  // The person's own Talon words, from this window's own computer (docs/hats.md,
+  // "The cheatsheet"): a host channel, so a window that shows another computer's
+  // first mate still reads the file on the computer Talon presses keys on. The
+  // window turns the answer into the page's data (`presentCheatsheet`).
+  "cursorless.cheatsheet": entry({
+    channel: "inf:cursorless:spoken-forms",
+    args: noArgs,
+    toRequest: () => [],
+    // The file changes when Talon reloads its words, with no event the app hears.
+    invalidate: {
+      pollMs: 5_000,
+      sameValue: (current, next) => JSON.stringify(current) === JSON.stringify(next),
+    },
+    // i18n-exempt: told to a panel's author and the crew, never shown in the window
+    description:
+      "The Cursorless cheatsheet's data: Cursorless's own spoken forms, or the person's own Talon words read on the window's computer.",
+  }),
   // The record, through SQL (plugin data surface, Phase B; src/shared/sql.ts):
   // a read-only query over the published views the plugin's grant names -
   // the host adds the grant, so a subscriber passes the query alone and a
@@ -789,6 +817,11 @@ export type ReadCatalog = typeof readCatalog;
 export type ReadName = keyof ReadCatalog;
 export type ReadArgs<N extends ReadName> = z.input<ReadCatalog[N]["args"]>;
 export type ReadResult<N extends ReadName> = InvokeResponse<ReadCatalog[N]["channel"]>;
+
+/** The reads a first mate's core answers itself; `cursorless.cheatsheet` is the window's computer's alone. */
+export type CoreReadName = {
+  [N in ReadName]: ReadCatalog[N]["channel"] extends CoreInvokeChannel ? N : never;
+}[ReadName];
 
 export const READ_NAMES = Object.keys(readCatalog) as ReadName[];
 

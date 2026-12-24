@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "cursorless-own-talon-words",
+      "kind": "improvement",
+      "title": "The Cursorless cheatsheet shows your own Talon words",
+      "body": "When Talon has written your spoken forms to ~/.cursorless/state.json on this computer, the Cursorless cheatsheet and its panel show your words, as Cursorless's own cheatsheet does. Without that file, or when it cannot be read, they show Cursorless's own words and say so under the title.",
+      "area": "settings",
+      "provenance": {
+        "origin": "change"
+      },
+      "noDocsSite": "The Keyboard page is written from the app's command list; no hand-written page covers Cursorless.",
+      "noPicture": "The change swaps the words on the cheatsheet page the earlier Cursorless cheatsheet note already pictures; no new view appears."
+    }
+  ],
+  "exclusions": []
+}

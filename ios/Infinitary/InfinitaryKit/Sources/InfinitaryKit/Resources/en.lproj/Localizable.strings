@@ -1762,11 +1762,14 @@
 "cursorlessPanelCardNote2" = "Snip make is refused here.";
 "cursorlessPanelCardNote3" = "Code scopes such as function and class work only on a block of code or a crewmate's edit in a language the app parses, find nothing on other words and are not listed on this page.";
 "cursorlessPanelCardNote4" = "The window has one selection, so a command that would add another is refused.";
-"cursorlessPanelCardNote5" = "These are Cursorless's own words; a Talon file of your own may speak some of them differently.";
+"cursorlessPanelCardNote5" = "These are Cursorless's own words; a Talon file of your own may speak some of them differently, and the page then shows yours.";
 "cursorlessPanelCardNotes" = "Notes";
 "cursorlessPanelCardShapes" = "Shapes";
 "cursorlessPanelCardSpokenForm" = "Spoken form";
 "cursorlessPanelCardSubtitle" = "What Cursorless does in Infinitary's window";
+"cursorlessPanelCardSubtitleMissing" = "What Cursorless does in Infinitary's window, in Cursorless's own words: this computer has no Talon file of your own words yet";
+"cursorlessPanelCardSubtitleOwn" = "What Cursorless does in Infinitary's window, in your own Talon words";
+"cursorlessPanelCardSubtitleUnreadable" = "What Cursorless does in Infinitary's window, in Cursorless's own words: the Talon file of your own words on this computer could not be read";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
 "devicesAbilityCardControlOff" = "Infinitary open there stops showing your first mate. It keeps taking work.";

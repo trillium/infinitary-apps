@@ -1847,6 +1847,9 @@ cursorlessPanelCardNotes
 cursorlessPanelCardShapes		
 cursorlessPanelCardSpokenForm		
 cursorlessPanelCardSubtitle		
+cursorlessPanelCardSubtitleMissing		
+cursorlessPanelCardSubtitleOwn		
+cursorlessPanelCardSubtitleUnreadable		
 cursorlessPanelCardTitle		
 cursorlessPanelCount	count	count
 cursorlessPanelOpenRow	form	

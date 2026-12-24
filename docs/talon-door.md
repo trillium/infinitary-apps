@@ -77,7 +77,7 @@ With Cursorless uses the card cursor on, a take or point on the shown card body'
 A "change" removes the word through the page and gives the card's frame focus back, whose page puts the caret in the box.
 A flash or highlight over a card's words is drawn over the rectangles the page measured (`hats-place` with an end), placed by the frame's position at each draw and dropped once the page reads again, so it never sits on other words.
 A page that changed since the hats were drawn refuses in words.
-A selection over two lines of a card's page is one visual selection when the lines are read-only words of the shown card's body, a block of code's included, and the switch is on; with it off, two lines of one block of code that names its language are selected as one in the page (docs/hats.md, "Code scopes") and any other two lines are refused; both hold where the window's own words sit between the two lines too.
+A selection over two lines of a card's page is one visual selection when the lines are read-only words of the shown card's body, a block of code's included, and the switch is on; with it off, two lines of one named block of code are selected as one in the page (docs/hats.md, "Code scopes") and any other two lines are refused, except for comment ("Comment is Annotate"); both hold where the window's own words sit between the two lines too.
 One across the window's text and a card's page keeps the window's text, and "follow link" and "take link" find no link there, since the page's own link scope is the window's alone.
 Copying several targets joins them as VS Code does, so "carve air and bat" removes both and puts both on the clipboard.
 Following presses the link or button the word sits in as a person's press: a task key, a link or a card's button answers as it does to a click, and a button that is disabled or gone is refused in words.
@@ -95,13 +95,61 @@ Flash and highlight draw over the words they name; a highlight is measured again
 A selection may span lines of the page, so "take file" selects the page's whole prose, leaving out the code blocks that are editors of their own, from the earliest place one of its lines starts in the page's own order to the latest place one ends, even where the page draws a list last item first.
 The window has one selection, so "append", "append pre", "append post", a take of two targets, and "change", "pour", "drink" and a snippet inserted at two targets, named in a custom command too, are refused in words before any text changes.
 An edit leaves the cursor where it was, moved by the text around it, in the box the command began in, and a put-back selection reaches only that box.
-Actions that mean nothing on a window (break point, rename, git, fold) are refused in words by name.
+Actions that mean nothing on a window (break point, indent, outdent, rename, extract, git and snippet making) are refused in words by name before the engine moves the selection, and the status line says so (`docs/hats.md`, "The status line"); "append" is refused by the one-selection rule above.
 Language scopes such as "function" and "class" work on a block of code that names one of the bundled languages (`docs/hats.md`, "Code scopes"); on any other words only the scopes that read text alone, such as line, token, word, sentence, pair and item, work.
 A command that asks for the phrase's hats (`usePrePhraseSnapshot`) names the hats the overlay had drawn when the phrase began: the last placement drawn at or before the moment Talon touched its signal, kept for 30 seconds beside newer ones.
 Every command of the phrase names them again as the window's text reads now: a hat in a message box moves with what was typed in the box since the phrase's last command and with each write the last command made, one write at a time, so a word between the two places of a move or a swap keeps its hat.
 It is dropped when a change reached its word or joined onto it: the hat stays only where the engine's tokenizer still finds a word at that place (typing "max" after "beta" makes another word).
 The window's text is measured again for every command, so words dictated a moment ago are there for a command that names no hat; "take that" and "follow that" reach text in a later phrase while it has not moved.
 A command whose word has moved or been relabelled since is refused in words, so a hat never presses or selects another word or button than the one it named.
+
+## Cursorless's actions as Infinitary's
+
+Each action the engine asks its host for runs a window command on the card or task under the hat, as command search runs it, after that card is shown (`runOnTarget`, `src/renderer/src/hats/hatActionMap.ts`).
+A press follows the press answer above: "follow" presses any button, a merge included.
+
+| Cursorless word | Infinitary action |
+| --- | --- |
+| follow | the link or button around the word is pressed |
+| follow split | `cards.show-browser`: the task's Browser tab beside the card; it does not navigate to the link |
+| scout | `cards.find` with the words typed in |
+| scout all | `panel:now/find`, with the words typed into the Tasks panel's find box; a panel that does not take them opens empty and the status line says so |
+| reference | `cards.point-at`, and for words in a card's body that offers Point at, those words are the pick |
+| define | `cards.show-info` |
+| type deaf | the project of the task under the hat becomes the project the window shows (`projectFocus.pick`) |
+| inspect | `cards.show-crewmate` |
+| quick fix | `focus.card-actions` |
+| hover | the label of the control under the hat, or its words in full when the window cuts them short, said in the status line; a word with none, and any word inside a card's page, is refused |
+| fold, unfold | the `<details>` section the word sits in, in the window or in a card's or panel's page, closes or opens; otherwise the card's thread closes or opens, only in the word's own direction |
+| crown, center, bottom | the word is scrolled to the top, middle or bottom |
+
+The card and task a hat acts on come from the hat's own line: the card whose stage entry holds it, and the task a recorded task key in the selected words names, else the one key its line holds, else the card's task.
+A card command on a hat outside every card is refused in words; a task view on a hat naming another task opens that task's own view: define its record, inspect its crewmate's work, the Browser tab its browser.
+The commands of the card list (next, previous, go to, minimize all) run on a hat outside every card.
+A hat outside a card names no card, and a task action there with no key to read is refused in words.
+
+### Comment is Annotate
+
+Cursorless's `comment` (`toggleLineComment`) opens Annotate on its target with the caret in the note box.
+The target is a word, a range, a line or the current selection of a card's body: the card's page selects it and the note box opens, as Annotate's own button does (`annotate-selection` in the card's bridge).
+Visual mode or the card cursor, when showing, ends with the words kept, so the box taking focus does not clear their highlight.
+Reference picks its words the same way once Point at is on, and does not press Point at off when it is already on; a pick then turns it off, as every pick does.
+A range across lines of one card, or the whole card, is selected in the card's page from its first line to its last (the bridge's `hats-act` take with an end line) and Annotate takes it as it takes one word.
+A named block of code is a file of its own (`docs/hats.md`, "Code scopes"), so a range can run over its lines or over the card's other words, and one from prose into the block is refused.
+Where Annotate cannot reach, which is every word outside a card's body, such as the conversation, a task row, a card's head or a text box, and a card that takes no Point at, `comment` is refused in words ("Annotate reaches the words in a card's body, and that text is not in one") and the status line shows them.
+
+## Command ids
+
+Cursorless sends a custom word as `executeCommand` with a command id and its target.
+The id is a window command of the catalog or a panel's, run on the card or task under the hat after that card is shown, or an action's id.
+Every action a person takes has an id: a setting or act of the app action catalog (`src/shared/actions.ts`) takes `action.<catalog id>` (`action.device-invite`), a window command keeps its own id, and every other act a person presses (card, task, chat, navigation, and the settings and device acts the catalog does not hold) is a row of `src/shared/uiActions.ts`, one id per act, named `action.<area>.<verb>`.
+Only the crew's own calls, plumbing, and steps a press starts inside a sign-in, a setup or a dialog have none.
+A task action (`action.task.start`, `.queue`, `.drop`, `.pin`, `.interrupt` and the like) runs on the task a recorded task key in the hat's words names (a key-shaped word like UTF-8 that names no task does not count), otherwise the card's task, through the same calls the record's buttons make.
+An action that needs words, a choice or a file a spoken id does not carry (a reply, a catalog line's value, an attachment) has its id so a word can be tied to it, and is refused in words until it can run (the window knows a catalog id only by its `action.` start, so an `action.` id with no row, a catalog line or a misspelling, is answered that it cannot run from a spoken command because it needs words, a choice or a file, or is not a command); a control the page draws where it is (a link, a settings exit) is refused in words that point at its own hat.
+The card's page and the section under the hat run from their id.
+An id that is neither is refused with the window's answer.
+
+`src/shared/uiActions.test.ts` reads the contract (`docs/contract.json`) and refuses a request channel that has no catalog line and no row in `uiActions.ts`, whose contract effect is not read, and that is not listed in `src/shared/uiActionsNot.ts` (the crew's own calls, the plumbing a press starts, and the sign-in, key and consent steps a spoken word does not run), so a new action comes with its id.
 
 ## The fallback
 
@@ -120,7 +168,7 @@ While focus is other, no other box is the active editor, so that refusal is neve
 
 Scout (`findInDocument`) runs Find in this card (`cards.find`) as the window's own command and then gives it the target's words, focused and selected as ⌘F leaves Find's words.
 Wherever Find in this card is refused, as with no card shown, on a panel's card, on a task's Browser tab or with Settings open, scout is refused in Find's own words, such as "No card is shown", so no Find is left open for the next card to show with the words in it.
-Scout all (`findInWorkspace`) stays refused by name.
+Scout all (`findInWorkspace`) runs the tasks panel's find (`panel:now/find`) with the target's words.
 
 ## A command that opens a box
 
@@ -138,7 +186,8 @@ The captain's answer for this feature is that every button may be pressed this w
 ## Tests
 
 `src/main/commandServer/commandServerDoor.test.ts` holds the files: the 3-second age, the one-line response, the lock and the key.
-`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, following and taking a link, a button and an address with no dot by "link", a written-out address in a link, in plain words and in a message box, "take file" over two paragraphs in either drawing order, "take block" on the page and in a message box, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, highlights that outlive a change of text, each focus kind and the fallback it answers, a cursor named another way refused without a write into the nearest box, and scout asking the window for Find in this card while scout all is refused by name.
+`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, following and taking a link, a button and an address with no dot by "link", a written-out address in a link, in plain words and in a message box, "take file" over two paragraphs in either drawing order, "take block" on the page and in a message box, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, highlights that outlive a change of text, each focus kind and the fallback it answers, a cursor named another way refused without a write into the nearest box, and scout asking the window for Find in this card.
+`tests/browser/cursorless-action-map.test.ts` runs comment on a card's word, on a range across lines, on the whole card, on the current selection, a second comment while a note box is open, and where Annotate cannot reach, fold and unfold in both directions, the mapped actions, scout all with its words, hover, the card and task a hat names, a command id on a task and its refusals, and the status line's words through the engine.
 `tests/browser/cursorless-scout-find.test.tsx` sends scout to the whole window as Talon's ask arrives from the main process: with no card shown it is refused in Find in this card's own words, the card that comes up next shows no Find, and on that card scout opens Find with the hat's word focused and selected.
 `tests/browser/cursorless-door-cards.test.ts` runs a card page's words through a stand-in page: take, follow, crown, caret, chuck and change, several chucks of one box last first, a read-only caret refused, a scroll keeping focus, a change giving the cursor back, the rectangles of a flash following the frame, and a change at two words refused before the page receives an edit.
 `tests/browser/cursorless-cheatsheet.test.ts` runs every action of the support table through the engine.

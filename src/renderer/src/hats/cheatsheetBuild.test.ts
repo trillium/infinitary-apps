@@ -12,7 +12,7 @@ it("is what the generator writes from the support table", () => {
   expect(CHEATSHEET_DATA).toEqual(JSON.parse(JSON.stringify(buildCheatsheetData())));
 });
 
-it("lists only actions the window answers, and no scout all or snip make", () => {
+it("lists only actions the window answers, and no snip make, append or rename", () => {
   const actions = CHEATSHEET_DATA.sections.find((section) => section.id === "actions")?.items ?? [];
   const rows = ACTION_SUPPORT as Readonly<Record<string, { where: string } | undefined>>;
   const listed = [...actions, ...CHEATSHEET_DATA.boxActions];
@@ -22,6 +22,6 @@ it("lists only actions the window answers, and no scout all or snip make", () =>
   const spoken = listed.flatMap((item) =>
     item.variations.map((variation) => variation.spokenForm.toLowerCase()),
   );
-  for (const refused of ["scout all", "snip make", "append", "fold", "rename", "hover"])
+  for (const refused of ["snip make", "append", "rename"])
     expect(spoken.filter((words) => words.startsWith(refused))).toEqual([]);
 });

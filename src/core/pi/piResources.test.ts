@@ -848,7 +848,7 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // INF-16337 finding 1 (the captain's start: an instruction tweak only) also puts words to copy from a step or a reply in such a block.
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   expect(hash(CARD_AUTHORING)).toBe(
-    "5a0ff9fdd1cc8fb1c5a2fbe6b6737b68a471e70cfc40dfeb7806f85ba47bc46e",
+    "16ee46ad1d54c957008aee1dd64c4c89e3d9053b34cb43e9813485bc2afdfed5",
   );
   // INF-416 piece H drops HANDOFF's restatement of reading the saved plan by key; the core still says it.
   // INF-976 widens the first mate's check before a start to filing, read off the built-on work.

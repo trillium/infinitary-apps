@@ -212,6 +212,20 @@ test("a word of an earlier read is taken while it still reads as it did, and ref
   );
 });
 
+/** Intent (FORK-61 review): a spoken phrase names the hats drawn when it began, so both ends of its range are lines of that read. */
+test("a take over lines of an earlier read ends on that read's line after a line above it went", async () => {
+  const host = await mounted(`<p id="top">Top</p><p>Alpha beta</p><p>Gamma delta</p>`, "");
+  const first = await read(host, 1);
+  const at = first.findIndex((line) => line.text === "Alpha beta");
+  await inFrame(() => document.querySelector("#top")?.remove(), null);
+  await read(host, 2);
+  const span = { act: "take", line: at, from: 0, to: 10, word: "Alpha beta" };
+  expect(await act(host, 1, { ...span, lineEnd: at + 1, endTo: 5, endWord: "Gamma" })).toBe("done");
+  expect((await inFrame(() => String(window.getSelection()), null)).replaceAll("\n\n", "\n")).toBe(
+    "Alpha beta\nGamma",
+  );
+});
+
 /** Intent (FORK-61 review): the page keeps a read for the span after a newer one replaced it, not after it was made, so a read that stood a quiet minute still serves the phrase that names it. */
 test("a read that stood a quiet minute is kept for 30 seconds after a newer read replaced it", async () => {
   const host = await mounted(`<p>Alpha beta</p>`, "");
@@ -251,6 +265,31 @@ test("a word is taken by selecting it, across the bold word's boundary", async (
     await act(host, 1, { act: "take", line: at, from, to: from + 11, word: "engine with" }),
   ).toBe("done");
   expect(await inFrame(() => String(window.getSelection()), null)).toBe("engine with");
+});
+
+/** Intent (the captain's Dec 17 words on FORK-25): comment on a range across a card's lines selects that range in the page, for Annotate to take. */
+test("a take that runs on to another line selects across the lines, and a changed end word refuses", async () => {
+  const host = await mounted();
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text.startsWith("Plain paragraph"));
+  const next = lines.findIndex((line) => line.text.startsWith("Press go"));
+  const first = lines[at]?.text ?? "";
+  const from = first.indexOf("paragraph");
+  const span = {
+    act: "take",
+    line: at,
+    from,
+    to: first.length,
+    word: first.slice(from),
+    lineEnd: next,
+    endTo: 5,
+    endWord: "Press",
+  };
+  expect(await act(host, 1, { ...span, endWord: "Prass" })).toBe("moved");
+  expect(await act(host, 1, span)).toBe("done");
+  expect(await inFrame(() => String(window.getSelection()).replace(/\s+/g, " "), null)).toBe(
+    "paragraph here Alpha Beta Gamma Press",
+  );
 });
 
 /** Intent (the captain's answer on the review of FORK-57): a Talon scroll to a card's word scrolls the card's own page to it. */

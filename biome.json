@@ -422,6 +422,7 @@
         "!src/core/orchestrator/briefWords.bounded.test.ts",
         "!src/core/core.boot.test.ts",
         "!src/core/core.boot.projectFiles.test.ts",
+        "!src/core/core.boot.tokenFiles.test.ts",
         "!src/core/core.capture.test.ts",
         "!src/core/core.lineWait.test.ts",
         "!src/core/core.connection.test.ts",

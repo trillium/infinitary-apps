@@ -925,7 +925,16 @@ export type HostMessage =
       type: "hats-act";
       document: string;
       seq: number;
-      act: "take" | "follow" | "edit" | "insert" | "scroll" | "caret" | "visual" | "cursor";
+      act:
+        | "take"
+        | "follow"
+        | "edit"
+        | "insert"
+        | "scroll"
+        | "caret"
+        | "fold"
+        | "visual"
+        | "cursor";
       line: number;
       from: number;
       to: number;
@@ -933,7 +942,9 @@ export type HostMessage =
       text?: string;
       /** Where `scroll` puts the word in the page's view; the nearest edge when absent. */
       block?: "start" | "center" | "end";
-      /** A `take` of one block of code, or a `visual` over several lines of the body, that runs on to line `lineEnd` of the read, ending at `endTo`; `word` then runs to the end of `line`, and `endWord` is the characters of `lineEnd` before `endTo`. */
+      /** What `fold` does to the closest `<details>` around the word: open it, close it, or toggle it when absent. */
+      open?: boolean;
+      /** A `take` whose two lines are in one block of code or both in none, or a `visual` over several lines of the body, that runs on to line `lineEnd` of the read, ending at `endTo`; `word` then runs to the end of `line`, and `endWord` is the characters of `lineEnd` before `endTo`. */
       lineEnd?: number;
       endTo?: number;
       endWord?: string;

@@ -54,8 +54,12 @@ export function countedGitHubCalls(
     const url = new URL(input instanceof Request ? input.url : String(input));
     const resource = response.headers.get("x-ratelimit-resource") ?? "core";
     // Each account signed in to one host has its own allowance, so a signed call is tallied apart by a short piece of its sign-in's digest.
-    const authorization = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined)).get("authorization");
-    const account = authorization ? ` ${createHash("sha256").update(authorization).digest("base64url").slice(0, 6)}` : "";
+    const authorization = new Headers(
+      init?.headers ?? (input instanceof Request ? input.headers : undefined),
+    ).get("authorization");
+    const account = authorization
+      ? ` ${createHash("sha256").update(authorization).digest("base64url").slice(0, 6)}`
+      : "";
     const key = `${url.host} ${resource}${account}`;
     let tally = tallies.get(key);
     // A slow answer from the last window: its used count and its "spent" are not this one's.

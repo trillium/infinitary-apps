@@ -2576,6 +2576,30 @@ hatsActionCopy
 hatsActionFollow		
 hatsActionPoint		
 hatsActionTake		
+hatsAnswerActionNotRun	id	
+hatsAnswerAnnotateNoBox		
+hatsAnswerAnnotateUnreachable		
+hatsAnswerCardPage		
+hatsAnswerCheatsheetOff		
+hatsAnswerControl	id	
+hatsAnswerFindEmpty		
+hatsAnswerMoved		
+hatsAnswerNeedsInput	id	
+hatsAnswerNoCard		
+hatsAnswerNoCaret		
+hatsAnswerNoHats		
+hatsAnswerNoLabel		
+hatsAnswerNoSection		
+hatsAnswerNoTask		
+hatsAnswerNoWindow		
+hatsAnswerNotAvailable		
+hatsAnswerNotInWindow	what	
+hatsAnswerNothingToFollow		
+hatsAnswerOneSelection		
+hatsAnswerReadOnly		
+hatsAnswerUnknown	id	
+hatsAnswerUnknownCommand	id	
+hatsAnswerWebView		
 hatsColorBlue		
 hatsColorGreen		
 hatsColorPink		
@@ -2601,6 +2625,12 @@ hatsShapeFrame
 hatsShapeHole		
 hatsShapePlay		
 hatsShapeWing		
+hatsWhatCopy		
+hatsWhatCursor		
+hatsWhatEditor		
+hatsWhatInsertLine		
+hatsWhatNotebook		
+hatsWhatPaste		
 hatsWordMoved		
 integrationsAheadAllow		
 integrationsAheadExact	path	

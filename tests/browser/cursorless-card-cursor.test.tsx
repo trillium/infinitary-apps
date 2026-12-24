@@ -72,7 +72,7 @@ test("a take on card words starts visual mode, replaces any mark, and pre and po
   await expect.poll(() => cursorChar()).toBe(" ");
 
   // A collapsed selection no Cursorless take, pre or post asked for keeps today's refusal.
-  await expect(selectWords("queue", "pre", SET)).rejects.toThrow(NO_CARET_WORDS);
+  await expect(selectWords("queue", "pre", SET)).rejects.toThrow(NO_CARET_WORDS());
 
   // A take over two lines of the body is one visual selection.
   const { page, line, from, next, pageLines } = await placeWords("queue", frame);

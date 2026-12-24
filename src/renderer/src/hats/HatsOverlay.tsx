@@ -33,6 +33,7 @@ import {
 } from "./hatFrames";
 import { type LineSpacing, spaceLinesForHats } from "./hatsLineHeight";
 import {
+  clearHatNotice,
   followRescan,
   type HatsView,
   hatReturnField,
@@ -108,7 +109,9 @@ export function HatsOverlay() {
   const active = hatsActive(view);
   const spaced = useShellStore((s) => s.hatsLineHeight);
   const [hats, setHatsState] = useState<PlacedHat[]>([]);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [keyNotice, setNotice] = useState<string | null>(null);
+  const commandNotice = view.notice;
+  const notice = keyNotice ?? commandNotice?.words ?? null;
   const isTaking = view.taking !== null;
   const hatsRef = useRef<PlacedHat[]>([]);
   /** The page lines and hats of the last round that landed, kept on screen and in the allocation while the next round waits for the pages. */
@@ -384,9 +387,13 @@ export function HatsOverlay() {
 
   useEffect(() => {
     if (!notice) return;
-    const timer = window.setTimeout(() => setNotice(null), 4000);
+    const version = commandNotice?.version;
+    const timer = window.setTimeout(() => {
+      setNotice(null);
+      clearHatNotice(version);
+    }, 4000);
     return () => window.clearTimeout(timer);
-  }, [notice]);
+  }, [notice, commandNotice?.version]);
 
   const legend = useMemo(
     () => [
@@ -405,7 +412,16 @@ export function HatsOverlay() {
     [view.settings.colors, view.settings.shapes],
   );
 
-  if (!active) return null;
+  // A refused command still says so with its hats hidden: Cursorless is on and its scopes work.
+  if (!active && !commandNotice) return null;
+  if (!active)
+    return (
+      <div className="hats-overlay" data-hats-overlay="">
+        <div className="hats-status" data-hats-status="" role="status">
+          <div>{notice}</div>
+        </div>
+      </div>
+    );
   const { sizeAdjustment, verticalOffset } = view.settings;
   return (
     <div className="hats-overlay" data-hats-overlay="" aria-hidden={taking ? undefined : true}>

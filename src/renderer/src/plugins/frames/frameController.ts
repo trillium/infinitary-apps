@@ -1151,7 +1151,7 @@ export class FrameController {
   }
 
   /** Where this frame's hat messages go: nowhere until its document is born, and never after it is gone. */
-  private hatsSend(): HatsSend | undefined {
+  hatsSend(): HatsSend | undefined {
     if (this.disposed || !this.ready || !this.documentId) return undefined;
     const document = this.documentId;
     return (message) => this.port.post({ fm: V, document, ...message } as HostMessage);

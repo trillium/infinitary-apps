@@ -1,5 +1,6 @@
 import { DEFAULT_HATS } from "@shared/hats";
-import { expect, test, vi } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
+import { useShellStore } from "../../src/renderer/src/app/store";
 import { useCardFind } from "../../src/renderer/src/cards/cardFind";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { Range } from "../../src/renderer/src/cursorless/lib-common/index";
@@ -147,8 +148,11 @@ test("with Cursorless off nothing runs", async () => {
  * that opened a box and moved focus into it must keep the cursor there.
  */
 test("a command that opens a box keeps the cursor in it", async () => {
+  const shown = useShellStore.getState();
+  useShellStore.setState({ cards: [{ id: "card-1" } as never], cardIndex: 0 });
+  onTestFinished(() => useShellStore.setState({ cards: shown.cards, cardIndex: shown.cardIndex }));
   const root = mount(
-    `<p>alpha beta</p><textarea id="reply" data-composer-field>draft</textarea><div id="slot"></div>`,
+    `<div data-stage-entry-id="card-1"><p>alpha beta</p><textarea id="reply" data-composer-field>draft</textarea><div id="slot"></div></div>`,
   );
   root.querySelector<HTMLTextAreaElement>("#reply")?.focus();
   const hat = drawHats().find((placed) => placed.word === "beta");
@@ -1481,7 +1485,7 @@ test("bring after this is refused on every focus the engine does not edit", asyn
   }
 });
 
-test("scout runs the window's Find in this card, gives it the target's words only once it ran, and scout all is refused by name", async () => {
+test("scout runs the window's Find in this card, gives it the target's words only once it ran, and scout all runs the tasks find", async () => {
   const root = mount(
     `<p>alpha beta</p><textarea data-composer-field style="width:300px">keep</textarea>`,
   );
@@ -1503,13 +1507,17 @@ test("scout runs the window's Find in this card, gives it the target's words onl
   expect(box.value).toBe("keep");
 
   useCardFind.setState({ open: false, words: "", current: 0, total: 0, focus: 0, found: null });
+  const found: string[] = [];
   const all = await runCommandServerRequest(
     "cursorless.command",
     [command({ name: "findInWorkspace", target: hatOn("beta") })],
-    noCommands,
+    async (id) => {
+      found.push(id);
+      return { ran: true, message: "ok" };
+    },
   );
-  expect(all.ran).toBe(false);
-  expect(all.message).toContain("scout all");
+  expect(all.ran).toBe(true);
+  expect(found).toEqual(["panel:now/find"]);
   expect(useCardFind.getState().open).toBe(false);
   expect(box.value).toBe("keep");
 });

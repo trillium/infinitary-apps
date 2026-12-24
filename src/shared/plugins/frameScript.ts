@@ -620,8 +620,8 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
       if (data.document !== documentId) return;
       cursorStepQuestion(data.step === -1 ? -1 : 1, data.fromButtons === true, data.top);
     } else if (data.type === "annotate-selection") {
-      // The phone's own Annotate in the selection's menu: the words selected now open the popover with its comment ready.
-      if (data.document === documentId) selectedAnnotation(true);
+      // The phone's own Annotate in the selection's menu, and Cursorless's comment: the words selected now open the popover with its comment ready. Visual mode or the cursor ends with the words kept, or the box taking focus would end it and clear them.
+      if (data.document === documentId && selectedAnnotation(true)) visualEnd(true, true);
     } else if (data.type === "reveal") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || !Number.isSafeInteger(data.start)) return;
       var stamp = document.querySelector("[data-inf-revision-offer]");
@@ -1062,4 +1062,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-on4YnnlgPOFv9M997U7N2D8+1eHJfAzhf6AbbDyeFMs=";
+export const FRAME_BRIDGE_SHA256 = "sha256-AZ055t69ITdbIp8mySbYm2FU3Ipicj6W8sKevGioWZU=";

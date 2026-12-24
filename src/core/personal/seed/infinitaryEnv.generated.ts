@@ -1786,6 +1786,7 @@ declare module "@infinitary/contracts" {
     | "models-check"
     | "new-opens-cards"
     | "next-tab-follows-view"
+    | "chat-beside"
     | "notifications"
     | "panel"
     | "panel-collapse"

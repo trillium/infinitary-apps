@@ -98,6 +98,7 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "model-use-when": "shared",
   "account-use-when": "shared",
   "new-opens-cards": "window",
+  "chat-beside": "window",
   "choice-leaves-at-once": "window",
   "card-back": "window",
   "read-cards-aloud": "window",

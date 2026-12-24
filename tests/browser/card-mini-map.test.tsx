@@ -24,8 +24,10 @@ import { openSize, openWindow } from "./window";
  * its section names scroll the body to their heading, a press and a drag on
  * the map scroll it as VS Code's does, the wheel over it scrolls the body,
  * and the names are one Tab stop the arrows move through. A regular-width
- * card keeps its whole width, and Settings, Appearance turns the map off and
- * on. Data: a crewmate's note on trimming a quarterly export, long enough to
+ * card keeps its whole width, Settings, Appearance turns the map off and on,
+ * and the map going while its card stays shown leaves the body's usual 20px
+ * right padding (a bug found in review, where the padding went to nothing).
+ * Data: a crewmate's note on trimming a quarterly export, long enough to
  * scroll, with a table, a drawing and a folded section.
  */
 
@@ -134,7 +136,7 @@ async function scrollBodyTo(top: number): Promise<void> {
   await nextFrame();
 }
 
-test("a wide card's mini-map is pinned at the body's right, follows and moves its scroll, names its sections, takes keys, leaves a regular card whole and goes with its switch", async () => {
+test("a wide card's mini-map is pinned at the body's right, follows and moves its scroll, names its sections, takes keys, leaves a regular card whole, goes with its switch and leaves the body its padding", async () => {
   const home = subscribed(
     await seededHome({
       notes: [
@@ -262,6 +264,18 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   expect(map()).toBeNull();
   expect(getComputedStyle(body()).paddingRight).toBe("20px");
   await flip(true);
+  await expect.poll(() => names()).toEqual(expect.arrayContaining([...SECTIONS]));
+  expect(getComputedStyle(body()).paddingRight).toBe(`${20 + MAP_ROOM}px`);
+
+  // Section: the map going while the card stays shown, as when the first mate turns it off, gives
+  // the body its usual padding back rather than none, and coming back takes its room again.
+  const { useShellStore } = await import("../../src/renderer/src/app/store");
+  const shownBody = body();
+  useShellStore.getState().setCardMiniMap(false);
+  await expect.poll(() => map()).toBeNull();
+  expect(body()).toBe(shownBody);
+  expect(getComputedStyle(body()).paddingRight).toBe("20px");
+  useShellStore.getState().setCardMiniMap(true);
   await expect.poll(() => names()).toEqual(expect.arrayContaining([...SECTIONS]));
   expect(getComputedStyle(body()).paddingRight).toBe(`${20 + MAP_ROOM}px`);
   expect([...new Set(bridge.unanswered)]).toEqual([]);

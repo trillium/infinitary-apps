@@ -863,10 +863,15 @@ describe("the fork's nightly main check", () => {
       needs: { find: { outputs: findOutputs }, sort: { result: "skipped", outputs: sortOutputs } },
     });
     expect(fork).toEqual([]);
-    expect(runJobNames("main.yml", {
-      github: { event_name: "push", repository_owner: "infinitary-labs", sha },
-      needs: { find: { outputs: findOutputs }, sort: { result: "success", outputs: sortOutputs } },
-    })).toContain("Main push · Compare with checked batches");
+    expect(
+      runJobNames("main.yml", {
+        github: { event_name: "push", repository_owner: "infinitary-labs", sha },
+        needs: {
+          find: { outputs: findOutputs },
+          sort: { result: "success", outputs: sortOutputs },
+        },
+      }),
+    ).toContain("Main push · Compare with checked batches");
   });
 
   it("starts the night at an hour outside ultra's 1 to 6:30 AM hold, in both Pacific offsets", () => {
@@ -876,7 +881,7 @@ describe("the fork's nightly main check", () => {
     const [minute, hour] = night.on.schedule[0]!.cron.split(" ");
     // UTC to Pacific: standard time is UTC-8, daylight time UTC-7.
     for (const offset of [8, 7]) {
-      const pacific = (Number(hour) - offset + 24) % 24 + Number(minute) / 60;
+      const pacific = ((Number(hour) - offset + 24) % 24) + Number(minute) / 60;
       expect(pacific < 1 || pacific >= 6.5).toBe(true);
     }
   });
@@ -900,7 +905,7 @@ describe("the fork's nightly main check", () => {
           "#!/bin/sh",
           `echo "$@" >> "${calls}"`,
           'if [ "$1" = "workflow" ]; then exit 0; fi',
-          'source=' + `"${list}"`,
+          "source=" + `"${list}"`,
           'case "$2" in *branches/main*) source=' + `"${branch}"` + ";; esac",
           'filter=""; while [ $# -gt 0 ]; do [ "$1" = "--jq" ] && filter="$2"; shift; done',
           'if [ -n "$filter" ]; then jq -r "$filter" "$source"; else cat "$source"; fi',

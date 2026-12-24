@@ -6,7 +6,11 @@
       "area": "tasks",
       "title": "Task keys show the project's name from the start, on the phone too",
       "body": "Write task keys with project names is now on by default, so a task key reads lighthouse-4 instead of LIGH-4 without changing a setting. The iPhone, iPad and Android apps have the same switch in Settings, Appearance, also on, and show the name in a card's head and the task record. A phone card also writes its project's full name on its own line under the card's top bar. Turn it off on either to see the short codes again.",
-      "noPicture": "Only the words of a key change; the phone's switch is one more row among the others.",
+      "picture": {
+        "dark": "task-key-names-on-dark.webp",
+        "light": "task-key-names-on-light.webp",
+        "alt": "A decision card on the desktop whose head reads harbour-survey-14, the project's name with the task's number, beside its Decision label, above the card's title and its Decline, Later and Merge buttons"
+      },
       "docsSite": [
         "settings",
         "iphone-and-ipad"

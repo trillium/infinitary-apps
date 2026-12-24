@@ -383,21 +383,33 @@ export class Connector {
     return this.store.get(service)?.state === "connected" && this.store.allowEverything(service);
   }
 
-  /** The Activity lines for an edit of the file; runs inside the store's constructor, so it reads nothing from the store. */
+  /** The Activity lines for an edit of the file; a closed edit is told inside the store's constructor, so this reads nothing from the store. */
   private saidEdit(service: string, before: Held, after: Held): void {
-    // As with the project tick: a limit replaces everything the program held, not the ticks kept beside it.
-    const all = before.everything && after.limited && !before.limited;
-    const from = all
-      ? { abilities: [...CONNECTOR_ABILITIES], grants: [...CONSENT_KINDS], everything: false }
-      : before;
+    let from = before;
+    // Disconnecting, or a new limit as with the project tick, takes everything the program held,
+    // not the ticks kept beside it.
+    if (before.everything && (!after.connected || (after.limited && !before.limited)))
+      from = {
+        ...before,
+        abilities: [...CONNECTOR_ABILITIES],
+        grants: [...CONSENT_KINDS],
+        everything: false,
+      };
+    // While Allow everything stays on, a kept tick dropped beside it takes nothing away.
+    else if (before.everything && after.everything)
+      from = {
+        ...before,
+        abilities: before.abilities.filter((one) => after.abilities.includes(one)),
+        grants: before.grants.filter((one) => after.grants.includes(one)),
+      };
     this.saidChange(service, from, after);
   }
 
   /** Up to two Activity lines for what a change did to a service's abilities, consents and Allow everything. */
   private saidChange(
     service: string,
-    before: Omit<Held, "limited"> | undefined,
-    after: Omit<Held, "limited"> | undefined,
+    before: Pick<Held, "abilities" | "grants" | "everything"> | undefined,
+    after: Pick<Held, "abilities" | "grants" | "everything"> | undefined,
   ): void {
     const wasEverything = before?.everything === true;
     const nowEverything = after?.everything === true;

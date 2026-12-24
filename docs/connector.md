@@ -283,7 +283,8 @@ The app's next write replaces such a file, so the app first copies it to `connec
 At start there is nothing to fall back on, so no program is connected until the file reads again.
 
 An edit that changes what a connected program holds writes the Activity lines of "Allow everything" above, naming the program and each ability or consent.
-A program let in by the edit is given everything it holds, and one the edit disconnects has it all taken.
+A program let in by the edit is given everything it holds, and one the edit disconnects has it all taken, every ability and consent where Allow everything was on.
+A kept tick dropped while Allow everything stays on takes nothing away, so it writes no line.
 The app then writes the file at once, so one edit is told once.
 An edit made while the app was closed is told at the next start, against `recorded`, what each connected program held at the app's last write, which the app keeps in the same file.
 A file with no `recorded`, such as one an earlier build wrote last, gives nothing to compare: an edit made to it before this build's first write is told by no line.
@@ -366,6 +367,7 @@ Read items are trimmed to the last 200 and unread items are kept up to 1,000 per
 
 `connector/connector.json` in the data folder, mode 0600: each service's state, abilities, grants, project, last use, the presses its grants did not cover, and its channels.
 `ConnectorStore` is its one writer in the app, and reads back what the captain writes there ("Writing a grant into the file"), `everything` included.
+`recorded`, what each connected program held at the app's last write, is how an edit made while the app was closed is told; an older build drops it (`docs/saved-data-compatibility.md`, "A connected program's recorded ticks").
 `everything` and `pressAsk` are fields an older build drops when it writes the file (`docs/saved-data-compatibility.md`, "A connected program's press card").
 A client's abilities are kept under `clientAbilities`, and its `abilities` and `grants` are written empty, so a build from before the limit, which drops `project`, serves it nothing (`docs/saved-data-compatibility.md`, "A connected program's one-project limit").
 A refused press on one of the eight newer consents, `standing` and those after it in `CONSENT_KINDS`, is kept under `everyButtonPicks`, apart from the `picks` an earlier build words in its own Settings ("A connected program's newer consents" there).

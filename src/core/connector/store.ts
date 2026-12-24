@@ -166,18 +166,26 @@ type KeptService = Service & { clientAbilities?: ConnectorAbility[]; everyButton
 
 /** What a connected service's saved ticks give it; a service that is not connected holds nothing. */
 export type Held = {
+  connected: boolean;
   abilities: ConnectorAbility[];
   grants: ConsentKind[];
   everything: boolean;
   limited: boolean;
 };
 
-const NOTHING: Held = { abilities: [], grants: [], everything: false, limited: false };
+const NOTHING: Held = {
+  connected: false,
+  abilities: [],
+  grants: [],
+  everything: false,
+  limited: false,
+};
 
 function heldOf(service: Service | undefined): Held {
   if (service?.state !== "connected") return NOTHING;
   const limited = service.project !== undefined;
   return {
+    connected: true,
     abilities: service.abilities,
     grants: service.grants,
     everything: service.everything === true && !limited,
@@ -202,6 +210,7 @@ function recordedOf(value: unknown): Recorded | undefined {
       .map(([name, one]) => [
         name,
         {
+          connected: true,
           abilities: listOf(one?.abilities, CONNECTOR_ABILITIES),
           grants: listOf(one?.grants, CONSENT_KINDS),
           everything: one?.everything === true,
@@ -378,6 +387,7 @@ export class ConnectorStore {
     this.seen = versionOfFile(this.file);
     // With no earlier list to fall back on, nothing is connected until the file reads again.
     const kept = this.readFile();
+    this.unread = kept === undefined;
     this.services = kept?.services ?? [];
     this.zoomOff = kept?.zoomOff === true;
     this.batchOff = kept?.batchOff === true;
@@ -385,8 +395,18 @@ export class ConnectorStore {
     this.settlePress();
     if (!kept) return;
     // With no record, as after an earlier build wrote the file, there is nothing to compare.
-    const changed = kept.recorded !== undefined && this.tellEdits(kept.recorded);
-    if (changed || kept.recorded === undefined) this.save();
+    const told = kept.recorded !== undefined && this.tellEdits(kept.recorded);
+    if (told || kept.recorded === undefined) this.saveRecord();
+  }
+
+  /** The write that follows a read: one that fails must not stop the app's start or a program's call, and the next save records it. */
+  private saveRecord(): void {
+    try {
+      this.save();
+    } catch (error) {
+      console.warn("[connector] could not record what programs hold", error);
+      this.changed();
+    }
   }
 
   /** Reports each service an edit left holding something else, and says whether there was one. */
@@ -471,6 +491,9 @@ export class ConnectorStore {
     return undefined;
   }
 
+  /** The file did not read at start, so the list holds nothing to compare a mended one with. */
+  private unread = false;
+
   /** The version of the file this store last read or wrote. */
   private seen: string | undefined;
 
@@ -490,7 +513,10 @@ export class ConnectorStore {
     const file = this.readFile();
     this.zoomOff = file?.zoomOff ?? this.zoomOff;
     this.batchOff = file?.batchOff ?? this.batchOff;
-    const before = recordOf(this.services);
+    // A file mended after an unreadable start is compared with its own record, as `load` does.
+    const mended = this.unread && file !== undefined;
+    const before = mended ? file.recorded : recordOf(this.services);
+    if (mended) this.unread = false;
     for (const edited of file?.services ?? []) {
       const held = this.services.find((one) => one.name === edited.name);
       if (held?.project) continue;
@@ -508,8 +534,9 @@ export class ConnectorStore {
     }
     this.settleCards();
     this.settlePress();
+    const told = before !== undefined && this.tellEdits(before);
     // Written at once when something is reported, so a quit before the next write does not report it again.
-    if (this.tellEdits(before)) this.save();
+    if (told || before === undefined) this.saveRecord();
     else this.changed();
   }
 
@@ -578,6 +605,8 @@ export class ConnectorStore {
     // Read before the rename, which keeps it: an edit landing right after would otherwise pass for this write.
     this.seen = versionOfFile(temp);
     renameSync(temp, this.file);
+    // The app's own list is in the file now, so a later edit is told against it.
+    this.unread = false;
     this.changed();
   }
 

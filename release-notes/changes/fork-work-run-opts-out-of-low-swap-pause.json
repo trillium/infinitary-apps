@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-work-run-opts-out-of-low-swap-pause",
+      "reason": "Internal: on a Mac, the work service and the first mate's run now opt out of the pause macOS applies when swap runs out; no screen changes."
+    }
+  ]
+}

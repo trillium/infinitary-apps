@@ -12967,14 +12967,19 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
       )
     };
   }
-  const SLOT_SPAN = 2 ** 24;
   class WindowDocument {
-    constructor(lines, starts, languageId = "plaintext", id = "window") {
+    constructor(lines, languageId = "plaintext", id = "window") {
       this.lines = lines;
-      this.starts = starts;
       this.languageId = languageId;
       this.uri = u.parse(`infinitary://${id.replace(":", "/")}`);
       this.filename = id;
+      let next = 0;
+      this.starts = lines.map((line) => {
+        const start = next;
+        next += line.text.length + 1;
+        return start;
+      });
+      this.length = Math.max(next - 1, 0);
       let hash = 0;
       if (languageId !== "plaintext")
         for (const line of lines)
@@ -12983,13 +12988,15 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
       this.version = hash;
     }
     lines;
-    starts;
     languageId;
     uri;
     filename;
     eol = "LF";
     /** The words as a version number: the engine's tree-sitter cache is keyed by it, so changed code is read again. */
     version;
+    /** Where each line starts in `getText()`. */
+    starts;
+    length;
     get lineCount() {
       return this.lines.length;
     }
@@ -13008,13 +13015,19 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
         last ? void 0 : "\n"
       );
     }
-    offsetAt(position) {
-      return (this.starts[position.line] ?? 0) + position.character;
+    offsetAt({ line, character }) {
+      if (line < 0) return 0;
+      const start = this.starts[line];
+      if (start === void 0) return this.length;
+      return start + Math.min(Math.max(character, 0), this.lines[line]?.text.length ?? 0);
     }
     positionAt(offset2) {
-      const found = this.starts.indexOf(Math.floor(offset2 / SLOT_SPAN) * SLOT_SPAN);
-      const line = found < 0 ? Math.max(this.lines.length - 1, 0) : found;
-      return new Position(line, offset2 - (this.starts[line] ?? 0));
+      const inText = Math.min(Math.max(offset2, 0), this.length);
+      const line = Math.max(
+        this.starts.findLastIndex((start) => start <= inText),
+        0
+      );
+      return new Position(line, inText - (this.starts[line] ?? 0));
     }
     getText(range2) {
       if (!range2) return this.lines.map((line) => line.text).join("\n");
@@ -13036,13 +13049,13 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
   let nextSlot = 0;
   let previous = [];
   let previousLines = [];
-  let previousStarts = [];
+  let previousSlots = [];
   function forgetAll() {
     slots = /* @__PURE__ */ new Map();
     nextSlot = 0;
     previous = [];
     previousLines = [];
-    previousStarts = [];
+    previousSlots = [];
   }
   function slotsOf(lines) {
     if (slots.size > KEPT_SLOTS) forgetAll();
@@ -13077,13 +13090,13 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
     document;
     visibleRanges;
     lines;
-    starts;
+    slots;
     /** Hats are ranked from a cursor on the line nearest the focused control, as in the window. */
     selections;
-    constructor(lines, starts, nearest) {
+    constructor(lines, slots2, nearest) {
       this.lines = lines;
-      this.starts = starts;
-      this.document = new WindowDocument(lines, starts);
+      this.slots = slots2;
+      this.document = new WindowDocument(lines);
       this.visibleRanges = lines.map(
         (line, index) => new Range(new Position(index, 0), new Position(index, line.text.length))
       );
@@ -13094,18 +13107,18 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
     }
   }
   const wordsOf = (text) => text.split(/\s+/).filter((word) => word !== "");
-  function carried(hats, before, starts, editor) {
+  function carried(hats, before, slots2, editor) {
     const lines = editor.lines;
-    const now = new Set(editor.starts);
-    const then = new Set(starts);
+    const lineOf = new Map(editor.slots.map((slot, line) => [slot, line]));
+    const then = new Set(slots2);
     const pairs = /* @__PURE__ */ new Map();
     const taken = /* @__PURE__ */ new Set();
     const candidates = [];
     for (const [from, was] of before.entries()) {
-      if (now.has(starts[from] ?? -1)) continue;
+      if (lineOf.has(slots2[from] ?? -1)) continue;
       const oldWords = wordsOf(was.text);
       for (const [to, line] of lines.entries()) {
-        if (then.has(editor.starts[to] ?? -1)) continue;
+        if (then.has(editor.slots[to] ?? -1)) continue;
         const words = new Set(wordsOf(line.text));
         const shared = oldWords.filter((word) => words.has(word)).length;
         if (shared * 2 > Math.max(oldWords.length, words.size)) candidates.push({ from, to, shared });
@@ -13120,16 +13133,13 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
     const kept = [];
     for (const hat of hats) {
       const from = hat.token.range.start.line;
-      if (now.has(starts[from] ?? -1)) {
-        kept.push(hat);
-        continue;
-      }
-      const to = pairs.get(from);
-      const was = before[from];
-      if (to === void 0 || !was) continue;
-      const nth = occurrences(was.text, hat.token.text).indexOf(hat.token.range.start.character);
-      const character = occurrences(lines[to]?.text ?? "", hat.token.text)[nth];
-      if (nth < 0 || character === void 0) continue;
+      const moved = movedTo(hat, before[from], {
+        same: lineOf.get(slots2[from] ?? -1),
+        paired: pairs.get(from),
+        lines
+      });
+      if (!moved) continue;
+      const { to, character } = moved;
       const start = new Position(to, character);
       const end = new Position(to, character + hat.token.text.length);
       const at = character + hat.hatRange.start.character - hat.token.range.start.character;
@@ -13146,6 +13156,15 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
     }
     return kept;
   }
+  function movedTo(hat, was, now) {
+    const from = hat.token.range.start.character;
+    if (now.same !== void 0) return { to: now.same, character: from };
+    if (now.paired === void 0 || !was) return null;
+    const nth = occurrences(was.text, hat.token.text).indexOf(from);
+    const character = occurrences(now.lines[now.paired]?.text ?? "", hat.token.text)[nth];
+    if (nth < 0 || character === void 0) return null;
+    return { to: now.paired, character };
+  }
   function occurrences(text, token) {
     const found = [];
     for (let at = text.indexOf(token); at >= 0 && token !== ""; at = text.indexOf(token, at + 1)) found.push(at);
@@ -13156,7 +13175,7 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
     if (lines.length === 0) {
       previous = [];
       previousLines = [];
-      previousStarts = [];
+      previousSlots = [];
       return "[]";
     }
     const distanceTo = (line) => (line.left - at.x) ** 2 + (line.top - at.y) ** 2;
@@ -13164,14 +13183,10 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
       (best, line, index) => distanceTo(line) < distanceTo(lines[best] ?? line) ? index : best,
       0
     );
-    const editor = new PhoneEditor(
-      lines,
-      slotsOf(lines).map((slot) => slot * SLOT_SPAN),
-      nearest
-    );
-    const kept = carried(previous, previousLines, previousStarts, editor);
+    const editor = new PhoneEditor(lines, slotsOf(lines), nearest);
+    const kept = carried(previous, previousLines, previousSlots, editor);
     previousLines = lines;
-    previousStarts = editor.starts;
+    previousSlots = editor.slots;
     previous = allocateHats({
       ide,
       tokenGraphemeSplitter: splitter,

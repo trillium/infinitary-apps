@@ -1,7 +1,7 @@
 # Fork builds are signed with the owner's Apple team certificate
 
 - Status: kept (compared with upstream main a5f3b9c006 and release v0.8.20 205dcebba)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `16aa4b236`
 - Upstream change: none
 
 ## What

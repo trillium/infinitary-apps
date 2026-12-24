@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "work-shell-groups-reach-both-doors",
+      "reason": "Restores what the command-door-on-every-mac note already says: on a computer that also runs work, the window's own command door refuses a program an agent's shell left running, even one that cleared its task's key. Nothing on screen changes."
+    }
+  ]
+}

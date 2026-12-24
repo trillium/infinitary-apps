@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-agent-file-word-line",
+      "reason": "The project's agent instructions say the fork's own rules in fewer words, with the detail left on the pages that already hold it; only how the project is documented changes."
+    }
+  ]
+}

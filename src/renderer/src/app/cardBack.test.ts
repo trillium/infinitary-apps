@@ -36,7 +36,13 @@ function owner() {
       closed.has(cardId) ? ({ ...open(cardId), endedAt: 1 } as unknown as PastCard) : null,
     ),
     minimize: vi.fn(async (cardId: string, minimized: boolean) => {
-      state().applyCards(state().cards.map((c) => (c.id === cardId ? { ...c, minimized } : c)));
+      state().applyCards(
+        state().cards.map((held) => {
+          if (held.id !== cardId) return held;
+          const { minimized: _was, ...rest } = held;
+          return minimized ? { ...rest, minimized: true as const } : rest;
+        }),
+      );
     }),
     list: vi.fn(async () => state().ownedCards),
     reply: vi.fn(async (cardId: string) => ({ cardId, messages: [] })),
@@ -125,9 +131,9 @@ describe("going back to the last card used", () => {
     const reading = (values: string[], picked: number) => ({
       answered: picked,
       of: 1,
-      changed: 0,
+      changed: picked,
       picked,
-      answers: [{ name: "day", values }],
+      answers: [{ name: "day", values, changed: picked > 0 }],
     });
     page("launch");
     state().setCardAnswers("launch", reading([], 0));

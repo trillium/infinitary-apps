@@ -738,7 +738,8 @@ A card only paged past is never used, and neither is one that Put every card asi
 
 - An open card comes up live with the keyboard's focus.
 - A card put aside or snoozed comes back to the stack first, as Go to a card brings it.
-- A closed card opens read-only, and hiding it returns to the open card it came up over. The next step gives its place on the stack to the card it shows.
+- A closed card opens read-only, and hiding it returns to the open card it came up over.
+  The next step gives its place on the stack to the card it shows.
 - A choice still being sent is waited for, so its card opens with the answer, or live again when the choice was refused; if the window moved to something else meanwhile, it stays there.
 - A card that is neither open nor kept as a closed one is passed over.
 

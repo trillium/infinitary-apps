@@ -7910,6 +7910,10 @@
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl или Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ или ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ или ⌃</string>
+    <string name="settingsKeyboardLineEnderWords">Line ender words</string>
+    <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
+    <string name="settingsKeyboardLineEnders">Line enders</string>
+    <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
     <string name="settingsKeyboardNoKey">Нет клавиши</string>
     <string name="settingsKeyboardNoMatch">Нет подходящих команд</string>
     <string name="settingsKeyboardNotTyping">Не во время набора</string>
@@ -10614,6 +10618,7 @@
     <string name="viewHomeUpdateTryAgain">Попробовать снова</string>
     <string name="viewHomeUpdateWaitingFor">Ожидание, пока завершится текущая работа: %1$s.</string>
     <string name="viewLineControlOff">отсюда управлять нельзя</string>
+    <string name="viewLineEndersUpdateThere">Update Infinitary on %1$s to read and change its line enders from here.</string>
     <string name="viewModelCheckUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы проверять новые модели отсюда.</string>
     <string name="viewOwnListOutOfReach">Компьютер %1$s вне досягаемости. Попробуйте снова, когда он вернётся.</string>
     <string name="viewOwnUpdatePastHome">Этот компьютер следует за компьютером старпома, на котором работает версия %1$s. Сначала обновите тот компьютер.</string>

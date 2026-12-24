@@ -144940,6 +144940,85 @@
         ]
       }
     },
+    "inf:settings:line-enders:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[\\p{L}\\p{M}\\p{N}'’]+$"
+            }
+          }
+        },
+        "required": [
+          "enabled",
+          "words"
+        ]
+      }
+    },
+    "inf:settings:line-enders:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "words": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[\\p{L}\\p{M}\\p{N}'’]+$"
+                }
+              }
+            },
+            "required": [
+              "enabled",
+              "words"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[\\p{L}\\p{M}\\p{N}'’]+$"
+            }
+          }
+        },
+        "required": [
+          "enabled",
+          "words"
+        ]
+      }
+    },
     "inf:settings:runbooks:get": {
       "effect": "read",
       "reach": "views",
@@ -202706,6 +202785,27 @@
           "shapes",
           "sizeAdjustment",
           "verticalOffset"
+        ]
+      }
+    },
+    "inf:settings:line-enders": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[\\p{L}\\p{M}\\p{N}'’]+$"
+            }
+          }
+        },
+        "required": [
+          "enabled",
+          "words"
         ]
       }
     },

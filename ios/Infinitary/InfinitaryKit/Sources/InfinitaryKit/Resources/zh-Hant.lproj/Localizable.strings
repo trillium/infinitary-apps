@@ -6453,6 +6453,10 @@
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl 或 Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘、⌃ 或 ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ 或 ⌃";
+"settingsKeyboardLineEnderWords" = "Line ender words";
+"settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
+"settingsKeyboardLineEnders" = "Line enders";
+"settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
 "settingsKeyboardNoKey" = "沒有按鍵";
 "settingsKeyboardNoMatch" = "沒有符合的指令";
 "settingsKeyboardNotTyping" = "沒在打字時";
@@ -8839,6 +8843,7 @@
 "viewHomeUpdateTryAgain" = "再試一次";
 "viewHomeUpdateWaitingFor" = "正在等待 %1$@ 完成正在執行的內容。";
 "viewLineControlOff" = "無法從這裡控制";
+"viewLineEndersUpdateThere" = "Update Infinitary on %1$@ to read and change its line enders from here.";
 "viewModelCheckUpdateThere" = "請先更新 %1$@ 上的 Infinitary，再在這裡檢查新模型。";
 "viewOwnListOutOfReach" = "%1$@ 連絡不上。恢復連絡後請再試一次。";
 "viewOwnUpdatePastHome" = "這台電腦跟隨大副所在的電腦，那台電腦執行的是 %1$@。請先更新那台電腦。";

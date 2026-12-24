@@ -7428,6 +7428,10 @@
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl or Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ or ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ or ⌃</string>
+    <string name="settingsKeyboardLineEnderWords">Line ender words</string>
+    <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
+    <string name="settingsKeyboardLineEnders">Line enders</string>
+    <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
     <string name="settingsKeyboardNoKey">No key</string>
     <string name="settingsKeyboardNoMatch">No command matches</string>
     <string name="settingsKeyboardNotTyping">When not typing</string>
@@ -10026,6 +10030,7 @@
     <string name="viewHomeUpdateTryAgain">Try again</string>
     <string name="viewHomeUpdateWaitingFor">Waiting for %1$s to finish what is running.</string>
     <string name="viewLineControlOff">cannot be controlled from here</string>
+    <string name="viewLineEndersUpdateThere">Update Infinitary on %1$s to read and change its line enders from here.</string>
     <string name="viewModelCheckUpdateThere">Update Infinitary on %1$s before checking for new models here.</string>
     <string name="viewOwnListOutOfReach">%1$s is out of reach. Try again once it is back.</string>
     <string name="viewOwnUpdatePastHome">This computer follows the first mate\'s computer, which runs %1$s. Update that computer first.</string>

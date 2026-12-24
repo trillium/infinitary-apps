@@ -7187,6 +7187,10 @@
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl か Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘、⌃、⌥ のいずれか</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ か ⌃</string>
+    <string name="settingsKeyboardLineEnderWords">Line ender words</string>
+    <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
+    <string name="settingsKeyboardLineEnders">Line enders</string>
+    <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
     <string name="settingsKeyboardNoKey">キーなし</string>
     <string name="settingsKeyboardNoMatch">一致するコマンドはありません</string>
     <string name="settingsKeyboardNotTyping">入力中以外</string>
@@ -9732,6 +9736,7 @@
     <string name="viewHomeUpdateTryAgain">もう一度試す</string>
     <string name="viewHomeUpdateWaitingFor">%1$s が実行中の処理を終えるのを待っています。</string>
     <string name="viewLineControlOff">ここからは操作できません</string>
+    <string name="viewLineEndersUpdateThere">Update Infinitary on %1$s to read and change its line enders from here.</string>
     <string name="viewModelCheckUpdateThere">ここで新しいモデルを確認するには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewOwnListOutOfReach">%1$s と連絡がつきません。連絡がついたら、もう一度お試しください。</string>
     <string name="viewOwnUpdatePastHome">このコンピューターは一等航海士のコンピューターに追従しており、そちらは %1$s を実行しています。先にそちらのコンピューターをアップデートしてください。</string>

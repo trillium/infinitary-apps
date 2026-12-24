@@ -6453,6 +6453,10 @@
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl ou Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ ou ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ ou ⌃";
+"settingsKeyboardLineEnderWords" = "Line ender words";
+"settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
+"settingsKeyboardLineEnders" = "Line enders";
+"settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
 "settingsKeyboardNoKey" = "Sem tecla";
 "settingsKeyboardNoMatch" = "Nenhum comando corresponde";
 "settingsKeyboardNotTyping" = "Quando não estiver digitando";
@@ -8839,6 +8843,7 @@
 "viewHomeUpdateTryAgain" = "Tentar de novo";
 "viewHomeUpdateWaitingFor" = "Esperando %1$@ terminar o que está rodando.";
 "viewLineControlOff" = "não pode ser controlado daqui";
+"viewLineEndersUpdateThere" = "Update Infinitary on %1$@ to read and change its line enders from here.";
 "viewModelCheckUpdateThere" = "Atualize o Infinitary em %1$@ antes de verificar novos modelos aqui.";
 "viewOwnListOutOfReach" = "%1$@ está fora de alcance. Tente de novo quando ele voltar.";
 "viewOwnUpdatePastHome" = "Este computador acompanha o computador do imediato, que executa a %1$@. Atualize aquele computador primeiro.";

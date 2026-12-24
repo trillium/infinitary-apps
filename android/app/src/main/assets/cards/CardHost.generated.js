@@ -193110,6 +193110,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `⌘ or ⌃`;
   }
+  function settingsKeyboardLineEnderWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîñé éñðéŕ ŵöŕðš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Line ender words‬`;
+    }
+    return `Line ender words`;
+  }
+  function settingsKeyboardLineEnderWordsDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šîñĝļé ŵöŕðš, šéþáŕáţéð ƀý çöɱɱáš. Öñļý ţĥé ļášţ ŵöŕð öƒ á ɱéššáĝé çöûñţš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Single words, separated by commas. Only the last word of a message counts.‬`;
+    }
+    return `Single words, separated by commas. Only the last word of a message counts.`;
+  }
+  function settingsKeyboardLineEnders() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîñé éñðéŕš ~~~~]`;
+      case "ar-XB":
+        return `‮Line enders‬`;
+    }
+    return `Line enders`;
+  }
+  function settingsKeyboardLineEndersDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéñ á ɱéššáĝé ƀöẋ éñðš ŵîţĥ öñé öƒ ţĥéšé ŵöŕðš, ţĥé ƀöẋ ţîñţš ƒöŕ á šéçöñð, ţĥé ŵöŕð îš ŕéɱöṽéð áñð ţĥé ŕéšţ îš šéñţ. Ķééþ ţýþîñĝ öŕ þŕéšš Éšçáþé ţö šţöþ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.‬`;
+    }
+    return `When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.`;
+  }
   function settingsKeyboardNoKey() {
     switch (currentLanguage()) {
       case "ar":
@@ -278059,6 +278095,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `cannot be controlled from here`;
   }
+  function viewLineEndersUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš ļîñé éñðéŕš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its line enders from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to read and change its line enders from here.`;
+  }
   function viewModelCheckUpdateThere(input2) {
     const mac = input2.mac;
     switch (currentLanguage()) {
@@ -286809,6 +286855,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardKeysAnywhereCtrl,
     settingsKeyboardKeysAnywhereMac,
     settingsKeyboardKeysCommandMac,
+    settingsKeyboardLineEnderWords,
+    settingsKeyboardLineEnderWordsDescription,
+    settingsKeyboardLineEnders,
+    settingsKeyboardLineEndersDescription,
     settingsKeyboardNoKey,
     settingsKeyboardNoMatch,
     settingsKeyboardNotTyping,
@@ -289248,6 +289298,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewHomeUpdateTryAgain,
     viewHomeUpdateWaitingFor,
     viewLineControlOff,
+    viewLineEndersUpdateThere,
     viewModelCheckUpdateThere,
     viewOwnListOutOfReach,
     viewOwnUpdatePastHome,
@@ -294610,6 +294661,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardKeysAnywhereCtrl": [],
     "settingsKeyboardKeysAnywhereMac": [],
     "settingsKeyboardKeysCommandMac": [],
+    "settingsKeyboardLineEnderWords": [],
+    "settingsKeyboardLineEnderWordsDescription": [],
+    "settingsKeyboardLineEnders": [],
+    "settingsKeyboardLineEndersDescription": [],
     "settingsKeyboardNoKey": [],
     "settingsKeyboardNoMatch": [],
     "settingsKeyboardNotTyping": [],
@@ -297049,6 +297104,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewHomeUpdateTryAgain": [],
     "viewHomeUpdateWaitingFor": ["tasks"],
     "viewLineControlOff": [],
+    "viewLineEndersUpdateThere": ["mac"],
     "viewModelCheckUpdateThere": ["mac"],
     "viewOwnListOutOfReach": ["mac"],
     "viewOwnUpdatePastHome": ["version"],
@@ -307684,6 +307740,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless"
     ],
     "hats-line-height": true,
+    "line-enders": [
+      "ruling",
+      "Line enders are the captain's own, in Settings → Keyboard, since they send messages"
+    ],
     "cursorless-card-cursor": true,
     "cursorless-engine": true,
     "firstmate-model": true,

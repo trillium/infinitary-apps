@@ -10,7 +10,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import WebSocket from "ws";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { terminalCode } from "../linkCommand";
-import { keylessPeerFor, ownerCheck, runTailscale, tailscaleCli } from "./tailnetOwner";
+import {
+  keylessPeerFor,
+  OWNER_COMMAND_MS,
+  ownerCheck,
+  runTailscale,
+  tailscaleCli,
+} from "./tailnetOwner";
 import {
   hostIsOurs,
   keylessAdmitted,
@@ -928,6 +934,8 @@ describe("a page with no key", () => {
       ws.send(JSON.stringify({ kind: "hello" }));
       expect(await code).toBe(4401);
     },
+    // Four Tailscale commands in a row, each allowed OWNER_COMMAND_MS, plus the socket.
+    4 * OWNER_COMMAND_MS + 5000,
   );
 
   // The Settings switch off: a device the check would admit is still refused with no key.

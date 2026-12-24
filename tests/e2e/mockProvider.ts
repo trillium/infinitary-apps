@@ -699,7 +699,8 @@ export async function startMockProvider(
           // tool asks; the Firstmate's cards carry none. The mock first
           // mate's own answers name the captain's message they answer, as
           // the prompt asks beside any wake (INF-11307); a spec's scripted
-          // calls go as written.
+          // calls go as written, but a first mate note with no buttons gains
+          // `owes: []` unless the call passes its own (`owingNothing`).
           const calls = isFirstmate
             ? (asWritten || !captainAsk
                 ? scripted

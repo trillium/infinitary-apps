@@ -417,8 +417,9 @@ export type EmittedCard = {
 };
 
 /**
- * The first mate's own card shown with a thread line (INF-5202): its id and
- * the words saying what that line did to the captain's question.
+ * The first mate's own card shown with a line of words after it (INF-5202):
+ * its id and the words saying what a thread line did to the captain's
+ * question, what `owes` filed, or both.
  */
 export type ShownWithLine = { shown: string; line: string };
 

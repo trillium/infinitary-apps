@@ -1,6 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
-import type { TaskBoard } from "@shared/tasks";
 import { workingCountsOf } from "@shared/nowPanel";
+import type { TaskBoard } from "@shared/tasks";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../design";
 import { thisDesktop } from "../design/core/desktop";
@@ -29,14 +29,14 @@ function useRunningTasks(): number | null {
   return running;
 }
 
+const wordsOf = (error: unknown) => (error instanceof Error ? error.message : String(error));
+
 /** The daily lock's words and its one button, over the crew animation (docs/daily-lock.md). */
 export function DailyLockCover() {
   const button = useRef<HTMLButtonElement>(null);
   const running = useRunningTasks();
   const [failure, setFailure] = useState<string | null>(null);
-  const fail = (error: unknown) =>
-    setFailure(error instanceof Error ? error.message : String(error));
-  useEffect(() => followDailyLockFailures(fail), []);
+  useEffect(() => followDailyLockFailures((error) => setFailure(wordsOf(error))), []);
   // Again when the window comes back to the front, so Return always has the button.
   useEffect(() => {
     const focus = () => {
@@ -58,7 +58,7 @@ export function DailyLockCover() {
           variant="primary"
           onClick={() => {
             setFailure(null);
-            void confirmDailyLock().catch(fail);
+            void confirmDailyLock().catch((error: unknown) => setFailure(wordsOf(error)));
           }}
         >
           {m.dailyLockConfirm()}

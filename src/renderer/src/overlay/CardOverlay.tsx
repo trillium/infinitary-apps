@@ -1,9 +1,9 @@
 import * as m from "@shared/i18n/messages.generated";
 import { holdsWords } from "@shared/overlayDraft";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { cardReadyForCommands, cardStage } from "../app/cardStage";
 import { DailyLockCover } from "../app/DailyLockCover";
 import { useDailyLock } from "../app/dailyLockState";
-import { cardReadyForCommands, cardStage } from "../app/cardStage";
 import { focusLanding } from "../app/focusLanding";
 import { guardLostFocus } from "../app/focusRecovery";
 import { guardHeldPresses } from "../app/heldKeys";

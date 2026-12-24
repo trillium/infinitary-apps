@@ -40,6 +40,7 @@ import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
 import { prepareComposerTurn } from "./composerTurn";
 import { contractChange, listsChange } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
+import { createDailyLock } from "./dailyLock/dailyLock";
 import { setDeviceAbility } from "./devices/abilityChanges";
 import { isCaptainInput } from "./devices/captainPlaces";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
@@ -77,6 +78,7 @@ import { changeLogLinks } from "./logLinks/change";
 import { isAllowedOpenExternalUrl } from "./openExternal";
 import { CardChoiceUnavailableError } from "./orchestrator/cardActions";
 import { projectFilterOf } from "./orchestrator/projectFilter";
+import { TICK_PERIOD_MS } from "./orchestrator/ticker";
 import type { OwnWindow } from "./ownWindow";
 import {
   appPanelChangeGrant,
@@ -101,8 +103,6 @@ import type { SignInReturns } from "./signInReturns";
 import { standbyHandlers } from "./standby/handlers";
 import type { Standbys } from "./standby/wiring";
 import { readStartAtLogin, recordStartAtLogin } from "./storage/startAtLoginRecord";
-import { createDailyLock } from "./dailyLock/dailyLock";
-import { TICK_PERIOD_MS } from "./orchestrator/ticker";
 import { DeviceTailscaleHub } from "./tailscale/deviceTailscale";
 import { ProjectKeyRefusal } from "./tasks/projectKey";
 import { recentFeed } from "./tasks/taskFeed";

@@ -865,7 +865,8 @@ export function createApi(
     },
     dailyLock: {
       get: () => invoke("inf:daily-lock:get"),
-      confirm: () => readableRequest("inf:daily-lock:confirm", () => invoke("inf:daily-lock:confirm")),
+      confirm: () =>
+        readableRequest("inf:daily-lock:confirm", () => invoke("inf:daily-lock:confirm")),
       set: (on) => readableRequest("inf:daily-lock:set", () => invoke("inf:daily-lock:set", on)),
       onChange: (listener) => subscribe("inf:daily-lock:changed", listener),
     },

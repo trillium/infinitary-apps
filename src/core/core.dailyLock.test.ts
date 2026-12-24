@@ -68,9 +68,8 @@ describe("who confirms the daily lock, through the whole core", () => {
     expect((await state()).locked).toBe(false);
     expect(operations()).toHaveLength(before + 1);
     const added = operations().at(-1);
-    const kept = core.services.tasks
-      .timeline(added?.id ?? "")
-      .find((event) => event.data?.onWords)?.data?.onWords;
+    const kept = core.services.tasks.timeline(added?.id ?? "").find((event) => event.data?.onWords)
+      ?.data?.onWords;
     expect(kept).toMatchObject({ words: "I did my visualization", action: "daily-lock-confirm" });
   });
 

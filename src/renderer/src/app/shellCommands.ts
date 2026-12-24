@@ -1,6 +1,6 @@
 import type { SnoozeChoice } from "@shared/cardSnooze";
-import { FEEDBACK_DRAFT } from "@shared/feedback";
 import { CONFIRM_DAILY_LOCK_COMMAND } from "@shared/dailyLock";
+import { FEEDBACK_DRAFT } from "@shared/feedback";
 import * as m from "@shared/i18n/messages.generated";
 import {
   COMMAND_IDS,
@@ -50,7 +50,6 @@ import {
   tabTaskOf,
 } from "../cards/taskTabs";
 import { crewOrbit } from "../character/crew/crewSignal";
-import { confirmDailyLockByWord, DAILY_LOCK_SHOWS, dailyLocked } from "./dailyLockState";
 import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { thisDesktop } from "../design/core/desktop";
 import { installedKeymap } from "../design/core/installedKeys";
@@ -74,6 +73,7 @@ import { windowCommandLabels } from "./commandLabels";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
 import { commandOffered, commandRows } from "./commandRows";
 import { callRefusal, mainMessageRefusal } from "./composer";
+import { confirmDailyLockByWord, DAILY_LOCK_SHOWS, dailyLocked } from "./dailyLockState";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
 import { goToPlace, noPlaceWords, placeExists, taskNamed } from "./goTo";

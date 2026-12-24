@@ -44,6 +44,7 @@ import { letterBox } from "../../src/core/phoneLetters";
 import { REQUIRED_ACTIONS_LEAD } from "../../src/renderer/src/cards/requiredActionsWords";
 import { contributorWords, THREAD_WHO_LABELS } from "../../src/renderer/src/cards/threadWords";
 import { CLAUDE_STEER_MARKER, MOCK_CLAUDE_STEERED_REPORT } from "../e2e/crewScripts";
+import { seedDailyLockOff } from "../e2e/hatsOff";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "../e2e/mockModels";
 import {
   ANSWER_PROMPT_MARKER,
@@ -65,7 +66,6 @@ import { keepHarbourCardFiles } from "./phoneCardFiles";
 import { phoneCardReadControls } from "./phoneCardReads";
 import { carriedHeard, raiseCarriedCard, showCarriedPast } from "./phoneCarried";
 import { phoneCatchUpCommands } from "./phoneCatchUp";
-import { seedDailyLockOff } from "../e2e/hatsOff";
 import { seedCheatsheetOff } from "./phoneCheatsheetOff";
 import { phoneChoiceBody, STALL_SCRIPT } from "./phoneChoiceCard";
 import { controlBody } from "./phoneControlBody";

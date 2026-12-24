@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 import { communicationDir } from "../../src/main/commandServer/commandServerIo";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
+import { newestFeedLine } from "./rails";
 import { pressWindowKey } from "./windowKeys";
 
 /**
@@ -32,7 +33,7 @@ test("the daily lock covers the window at launch and Return alone opens it", asy
     await page.keyboard.press("Enter");
     await expect(cover).toHaveCount(0);
     await expect(topbar).toBeVisible();
-    await expect(page.getByText(/Money visualization confirmed for /).first()).toBeVisible();
+    await expect(newestFeedLine(page)).toContainText("Money visualization confirmed for ");
     await page.screenshot({ path: test.info().outputPath("opened.png") });
   } finally {
     await close();

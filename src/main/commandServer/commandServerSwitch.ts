@@ -14,10 +14,7 @@ type Read = <C extends "inf:settings:hats:get" | "inf:daily-lock:get">(
  * the daily lock is, so the captain's word opens the lock with Cursorless off
  * (docs/daily-lock.md).
  */
-export function commandServerSwitch(
-  dispatch: Read,
-  subscribe: typeof onPush,
-): CommandServerSwitch {
+export function commandServerSwitch(dispatch: Read, subscribe: typeof onPush): CommandServerSwitch {
   let hats = false;
   let lock = false;
   return {

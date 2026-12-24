@@ -19,6 +19,7 @@ DEFAULT_KEY_WORDS = frozenset(
     slash backslash question exclamation star asterisk hash pound percent caret
     amper ampersand pipe plus equals underscore dollar tilde grave brick paren
     square brace angle
+    delete enter return escape space tab home end insert up down left right
     """.split()
 )
 
@@ -61,29 +62,21 @@ def spoken_form(label: str):
 
 def card_entries(state, key_words=DEFAULT_KEY_WORDS) -> dict:
     """
-    The Talon list for one state: each button's whole spoken label, and the
-    short words the window gives it, with the card, version and button it
-    stands for as the value, so a press names what was shown when the words
-    were matched and never a card drawn since.
+    The Talon list for one state: each button's whole spoken label, with the
+    card, version and button it stands for as the value, so a press names what
+    was shown when the words were matched and never a card drawn since.
     """
     if not isinstance(state, dict) or state.get("cardButtonWords") is not True:
         return {}
     card, version = state.get("card"), state.get("version")
     if not isinstance(card, str) or not isinstance(version, str):
         return {}
-    said, short = {}, {}
+    said = {}
     for button in state.get("buttons") or []:
-        for text, found in [(button["label"], said)] + [
-            (word, short) for word in button.get("say") or []
-        ]:
-            form = spoken_form(text)
-            if form is None or (" " not in form and form in key_words):
-                continue
-            found.setdefault(form, []).append(button)
-    # A button's own label comes first; short words two buttons claim name neither.
-    for form, buttons in short.items():
-        if form not in said and len(buttons) == 1:
-            said[form] = buttons
+        form = spoken_form(button["label"])
+        if form is None or (" " not in form and form in key_words):
+            continue
+        said.setdefault(form, []).append(button)
     entries = {}
     for form, buttons in said.items():
         # Buttons that read the same are sent on, so the window refuses them by

@@ -145,22 +145,70 @@ test("saying a button's label presses it on the card in front, and nothing else"
       await expect.poll(() => chosen("card-fm-words-approval")).toBe("no");
     });
 
-    await test.step("a note's Got it is said the same way", async () => {
+    await test.step("a card out of reach is neither told nor pressed", async () => {
       await askFirstmate(page, `${CARD_WORDS_PROMPT}note`);
       await expect.poll(labels, { timeout: 30_000 }).toContain("Got it");
-      expect(await press(spoken(state() as TalonState)["got it"] as Press)).toBeNull();
-      await expect.poll(() => state()?.card).not.toBe("card-fm-words-note");
+      const gotIt = spoken(state() as TalonState)["got it"] as Press;
+      await askFirstmate(page, `${CARD_WORDS_PROMPT}twins`);
+      // The note stays in front; the second card makes a list to rest in.
+      const view = (to: "list" | "stack") =>
+        page.locator(`[data-card-view-switch] [data-card-view="${to}"] button`);
+      await view("list").click();
+      await expect.poll(() => state()?.card).toBeNull();
+      expect(await press(gotIt)).toBe(PRESS_CARD_BUTTON_REFUSALS.away);
+      await view("stack").click();
+      await expect.poll(() => state()?.card).toBe(gotIt.card);
+      await pressWindowKey(app, "k", ["meta"]);
+      await expect.poll(() => state()?.card).toBeNull();
+      expect(await press(gotIt)).toBe(PRESS_CARD_BUTTON_REFUSALS.away);
+      await pressWindowKey(app, "Escape");
+      await expect.poll(() => state()?.card).toBe(gotIt.card);
+      expect(chosen("card-fm-words-note")).toBeNull();
     });
 
-    await test.step("Settings, Keyboard turns it off, and the file goes", async () => {
+    await test.step("a note's Got it is said the same way", async () => {
+      expect(await press(spoken(state() as TalonState)["got it"] as Press)).toBeNull();
+      await expect.poll(() => state()?.card).toBe("card-fm-words-twins");
+    });
+
+    await test.step("an open dialog holds the card's buttons back", async () => {
+      await expect.poll(labels).toContain("Keep it");
+      const keep = spoken(state() as TalonState)["keep it"] as Press;
+      await clickInBody(cardBody(page, "Two ways to keep it").getByRole("img"));
+      await expect(page.locator("[data-picture-viewer]")).toBeVisible();
+      await expect.poll(() => state()?.card).toBeNull();
+      expect(await press(keep)).toBe(PRESS_CARD_BUTTON_REFUSALS.away);
+      await pressWindowKey(app, "Escape");
+      await expect(page.locator("[data-picture-viewer]")).toHaveCount(0);
+    });
+
+    await test.step("two buttons that read the same are refused by name", async () => {
+      await expect.poll(() => state()?.card).toBe("card-fm-words-twins");
+      const keep = spoken(state() as TalonState)["keep it"] as Press;
+      expect(await press(keep)).toBe(PRESS_CARD_BUTTON_REFUSALS.shared);
+      expect(chosen("card-fm-words-twins")).toBeNull();
+    });
+
+    const keep = spoken(state() as TalonState)["keep it"] as Press;
+    const toggle = (setting: string) =>
+      page.locator(`[data-setting="${setting}"]`).getByRole("switch").first();
+
+    await test.step("turned off with Cursorless on, the file holds no buttons and a press is refused", async () => {
       await pressWindowKey(app, "k", ["meta"]);
       await commandSearch(page).field.fill("say card buttons");
       await page.keyboard.press("Enter");
-      const row = page.locator('[data-setting="card-button-words"]');
-      const toggle = row.getByRole("switch");
-      await expect(toggle).toBeChecked();
-      await toggle.click();
-      await expect(toggle).not.toBeChecked();
+      await expect(toggle("card-button-words")).toBeChecked();
+      await toggle("cursorless").click();
+      await expect(toggle("cursorless")).toBeChecked();
+      await toggle("card-button-words").click();
+      await expect(toggle("card-button-words")).not.toBeChecked();
+      await expect.poll(() => state()?.cardButtonWords).toBe(false);
+      expect(state()?.buttons).toEqual([]);
+      expect(await press(keep)).toBe(PRESS_CARD_BUTTON_REFUSALS.off);
+    });
+
+    await test.step("with both switches off the file goes", async () => {
+      await toggle("cursorless").click();
       await expect.poll(() => existsSync(stateFile)).toBe(false);
     });
   } finally {

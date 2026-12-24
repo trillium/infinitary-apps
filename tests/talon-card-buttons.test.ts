@@ -4,13 +4,6 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { communicationDir } from "../src/main/commandServer/commandServerIo";
 import { TALON_STATE_FILE } from "../src/main/commandServer/talonState";
-import { shortWordsOf } from "../src/shared/cardButtonWords";
-import {
-  MERGE_NOT_NOW_WORDS,
-  MERGE_WORDS,
-  REVIEW_CAREFULLY_WORDS,
-  SKIP_RULES_MERGE_WORDS,
-} from "../src/shared/vocabulary";
 import { scratchDir } from "./helpers/scratchDirs";
 
 /**
@@ -82,47 +75,6 @@ describe("the words Talon takes from a card's buttons", { timeout: 60_000 }, () 
     });
   });
 
-  it("takes merge, not now and review carefully as each its own words on a merge card", () => {
-    // The user's ask: "not now", "review carefully", "merge" each press their button.
-    const actions = [
-      { id: "merge", label: MERGE_WORDS.batch, effect: { kind: "merge", after: "close" } },
-      { id: "not-now", label: MERGE_NOT_NOW_WORDS },
-      { id: "review-carefully", label: REVIEW_CAREFULLY_WORDS },
-    ];
-    const card = {
-      ...state([]),
-      buttons: actions.map((one) => {
-        const say = shortWordsOf(one);
-        return { id: one.id, label: one.label, ...(say.length > 0 ? { say } : {}) };
-      }),
-    };
-    expect(entries(card)).toEqual({
-      "merge in the next batch": press("merge"),
-      merge: press("merge"),
-      "not now": press("not-now"),
-      "review carefully": press("review-carefully"),
-    });
-  });
-
-  it("asks a merge past the branch rules for its whole label", () => {
-    expect(
-      shortWordsOf({
-        label: SKIP_RULES_MERGE_WORDS,
-        effect: { kind: "merge", after: "close", review: "r1" },
-      }),
-    ).toEqual([]);
-  });
-
-  it("lets a button labelled Merge keep that word over another's short words", () => {
-    const card = state([["own", "Merge"]]);
-    expect(
-      entries({
-        ...card,
-        buttons: [...card.buttons, { id: "merge", label: MERGE_WORDS.batch, say: ["merge"] }],
-      }).merge,
-    ).toEqual(press("own"));
-  });
-
   it("says numbers and signs as words", () => {
     expect(
       Object.keys(
@@ -153,6 +105,8 @@ describe("the words Talon takes from a card's buttons", { timeout: 60_000 }, () 
             ["b", "+"],
             ["c", "Merge"],
             ["d", "Look again"],
+            // "delete" presses a key in Talon's community words.
+            ["e", "Delete"],
           ]),
         ),
       ),

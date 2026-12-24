@@ -2,23 +2,25 @@ import {
   cardVersion,
   pressCardButtonSchema,
   PRESS_CARD_BUTTON_REFUSALS as REFUSALS,
-  shortWordsOf,
   type TalonState,
 } from "@shared/cardButtonWords";
 import type { WindowRunAnswer } from "@shared/windowRun";
 import { cardReadyForCommands } from "../app/cardStage";
+import { available, modalOpen } from "../app/focusRecovery";
 import { typingTarget } from "../app/notTypingKeys";
 import { pressForCommand } from "../app/pressInput";
 import { shownEntry } from "../app/stack";
 import { useShellStore } from "../app/store";
 import { CARD_BUTTONS } from "../cards/footerLift";
+import { changesOff, isView } from "../devices/viewWords";
+import { isCardOverlayPage } from "../overlay/overlayPage";
+import { isWebViewPage } from "../webView/webViewPage";
 import { cardButtonWordsView, onCardButtonWordsChange } from "./cardButtonWordsState";
 
 /** A footer button of the shown card as it is drawn: what Talon is told and what a said label presses. */
 type FooterButton = {
   id: string;
   label: string;
-  say: string[];
   enabled: boolean;
   element: HTMLButtonElement;
 };
@@ -51,9 +53,11 @@ function idOf(button: HTMLButtonElement): string | null {
 /** The shown card's id, version and footer buttons; null while no card can be pressed. */
 function shownCardButtons(): { card: string; version: string; buttons: FooterButton[] } | null {
   const s = useShellStore.getState();
-  if (s.view !== "home" || s.recording) return null;
+  // Nothing is told or pressed where the choice keys press nothing (`choiceRefusal`).
+  if (s.view !== "home" || s.recording || s.commandSearchOpen || modalOpen()) return null;
+  if (changesOff(s.thisMac) && isView(s.thisMac)) return null;
   const entry = shownEntry(s);
-  if (!entry || !cardReadyForCommands(s, entry.id)) return null;
+  if (!entry || !cardReadyForCommands(s, entry.id) || s.pendingCardActions[entry.id]) return null;
   const shown = `[data-card-layer] [data-stage-entry="shown"][data-stage-entry-id="${CSS.escape(entry.id)}"]`;
   const found = document.querySelectorAll<HTMLButtonElement>(
     `${shown} ${CARD_BUTTONS} button, ${shown} button[data-answer-done-control]`,
@@ -64,8 +68,9 @@ function shownCardButtons(): { card: string; version: string; buttons: FooterBut
     const label = shownLabel(element);
     if (id === null || label === "") continue;
     const enabled = !element.disabled && element.getAttribute("aria-disabled") !== "true";
-    const action = "actions" in entry ? entry.actions.find((one) => one.id === id) : undefined;
-    buttons.push({ id, label, say: action ? shortWordsOf(action) : [], enabled, element });
+    // A card the list view hides is still drawn; a button that is off stays, to be refused as off.
+    if (enabled && !available(element)) continue;
+    buttons.push({ id, label, enabled, element });
   }
   return { card: entry.id, version: cardVersion(entry), buttons };
 }
@@ -78,9 +83,7 @@ function talonState(): TalonState {
     card: shown?.card ?? null,
     version: shown?.version ?? null,
     buttons: on
-      ? (shown?.buttons ?? [])
-          .filter((b) => b.enabled)
-          .map(({ id, label, say }) => ({ id, label, ...(say.length > 0 ? { say } : {}) }))
+      ? (shown?.buttons ?? []).filter((b) => b.enabled).map(({ id, label }) => ({ id, label }))
       : [],
     // A frame's or a browser page's caret is out of sight, so either counts as typing.
     typing:
@@ -97,6 +100,8 @@ const SETTLE_MS = 50;
 
 /** Tells the main process what Talon may say, whenever it changes (`talon-state.json`). */
 export function followTalonState(): () => void {
+  // Only the main window has a Talon door.
+  if (isWebViewPage() || isCardOverlayPage()) return () => {};
   let told = "";
   let timer: ReturnType<typeof setTimeout> | undefined;
   const tell = () => {
@@ -120,7 +125,15 @@ export function followTalonState(): () => void {
     childList: true,
     characterData: true,
     attributes: true,
-    attributeFilter: ["disabled", "aria-disabled", "data-stage-entry", "data-stage-entry-id"],
+    attributeFilter: [
+      "disabled",
+      "aria-disabled",
+      "aria-hidden",
+      "hidden",
+      "inert",
+      "data-stage-entry",
+      "data-stage-entry-id",
+    ],
   });
   const heard = ["focusin", "focusout", "blur", "focus"] as const;
   for (const name of heard) window.addEventListener(name, soon);

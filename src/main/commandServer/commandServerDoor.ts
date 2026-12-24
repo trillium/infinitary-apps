@@ -28,7 +28,7 @@ type Ask = (ask: WindowRunAsk) => Promise<WindowRunAnswer>;
 
 /** Talon deletes a response after it reads one; a second request waits this long for that. */
 export const RESPONSE_FREE_WAIT_MS = 2_000;
-/** How often a window asks again for the Cursorless switch while the app is still starting, and for how long. */
+/** How often a window asks again for the door's switch while the app is still starting, and for how long. */
 const SWITCH_RETRY_MS = 500;
 const SWITCH_RETRIES = 120;
 const RESPONSE_FREE_STEP_MS = 50;
@@ -139,7 +139,7 @@ export type CommandServerSwitch = {
 export function followCommandServerKey(
   contents: WebContents,
   ask: Ask,
-  cursorless: CommandServerSwitch,
+  door: CommandServerSwitch,
   readClipboard: () => string = () => "",
   dir: string = communicationDir(),
   retryMs: number = SWITCH_RETRY_MS,
@@ -158,12 +158,12 @@ export function followCommandServerKey(
   // A window opens before the app has finished starting, when the switch cannot be read yet.
   let retry: ReturnType<typeof setTimeout> | undefined;
   const learn = (triesLeft: number) => {
-    cursorless.enabled().then(follow, () => {
+    door.enabled().then(follow, () => {
       if (triesLeft > 0) retry = setTimeout(() => learn(triesLeft - 1), retryMs);
     });
   };
   learn(SWITCH_RETRIES);
-  const stopHearing = cursorless.onChange(follow);
+  const stopHearing = door.onChange(follow);
   contents.once("destroyed", () => {
     stopHearing();
     clearTimeout(retry);

@@ -47,7 +47,8 @@ def _state(folder: str):
 
 def _key_words() -> set:
     words = set()
-    for name in ("user.letter", "user.number_key", "user.symbol_key", "user.punctuation"):
+    lists = ("letter", "number_key", "symbol_key", "punctuation", "special_key", "arrow_key")
+    for name in (f"user.{one}" for one in lists):
         for declared in registry.lists.get(name, []):
             words.update(declared)
     return words | DEFAULT_KEY_WORDS

@@ -1,8 +1,4 @@
 import { z } from "zod";
-import { mergeEffectOf } from "./cardEffects";
-import { inLanguage } from "./i18n/current";
-import { SOURCE_LANGUAGE } from "./i18n/languages";
-import { MERGE_WORDS } from "./vocabulary";
 
 /**
  * Pressing a card's button by saying its label (docs/talon-door.md, "Saying a
@@ -29,36 +25,12 @@ export function cardVersion(card: {
   return `${card.offerId ?? ""}/${card.lifecycleId ?? ""}`;
 }
 
-/**
- * The short words for a card's merge button, whose label says how it merges
- * ("Merge the pull request"). A merge past the branch rules or past failed
- * checks takes its whole label, and so does "Send for review", which merges
- * nothing.
- */
-export function shortWordsOf(action: { label: string; effect?: unknown }): string[] {
-  if (!mergeEffectOf(action)) return [];
-  const plain = () => [
-    MERGE_WORDS["merge-pr"],
-    MERGE_WORDS.land,
-    MERGE_WORDS.batch,
-    MERGE_WORDS.whenChecksPass,
-    MERGE_WORDS.afterFixing,
-    MERGE_WORDS.onceApproved,
-  ];
-  // The home worded the label in its own language, which this window may not share.
-  return [...plain(), ...inLanguage(SOURCE_LANGUAGE, plain)].includes(action.label)
-    ? ["merge"]
-    : [];
-}
-
 /** What `talon-state.json` holds, read by `talon/infinitary_card_words.py`. */
 export const talonStateSchema = z.strictObject({
   card: z.string().nullable(),
   version: z.string().nullable(),
-  /** The footer buttons a press would act on now; `say` holds words that name one besides its label. */
-  buttons: z.array(
-    z.strictObject({ id: z.string(), label: z.string(), say: z.array(z.string()).optional() }),
-  ),
+  /** The footer buttons a press would act on now. */
+  buttons: z.array(z.strictObject({ id: z.string(), label: z.string() })),
   typing: z.boolean(),
   cardButtonWords: z.boolean(),
 });

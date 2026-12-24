@@ -4,7 +4,7 @@
       "id": "card-button-words",
       "kind": "feature",
       "title": "Press a card's button by saying its label",
-      "body": "With Talon, saying the whole label of a button on the card in front presses it, such as \"not now\", \"allow for this task\" or \"review carefully\". Saying \"merge\" presses a card's merge button. Copy the new infinitary_buttons files from the talon folder into your Talon user folder. Turn it off with the Say card buttons row in Settings \u2192 Keyboard.",
+      "body": "With Talon, saying the whole label of a button on the card in front presses it, such as \"not now\", \"allow for this task\" or \"review carefully\". Copy all the files in the talon folder into your Talon user folder. Turn it off with the Say card buttons row in Settings \u2192 Keyboard.",
       "area": "settings",
       "provenance": {
         "origin": "change"

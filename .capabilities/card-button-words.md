@@ -7,7 +7,7 @@
 
 ## What
 
-With Talon, saying the whole label of a footer button on the card in front presses it, and "merge" presses a card's merge button. The window writes `talon-state.json` in the Talon door's folder, `talon/infinitary_buttons.py` turns its labels into spoken words, and a said label sends the door request `infinitary.pressCardButton {card, version, button}`, refused for a changed card, an off button or a shared label. A switch in Settings, Keyboard, Say card buttons, is on by default and saved as its own row `settings.cardButtonWords`; the door's folder opens while it or Cursorless is on.
+With Talon, saying the whole label of a footer button on the card in front presses it. The window writes `talon-state.json` in the Talon door's folder, `talon/infinitary_buttons.py` turns its labels into spoken words, and a said label sends the door request `infinitary.pressCardButton {card, version, button}`, refused for a changed card, an off button or a shared label. A switch in Settings, Keyboard, Say card buttons, is on by default and saved as its own row `settings.cardButtonWords`; the door's folder opens while it or Cursorless is on.
 
 ## Why
 

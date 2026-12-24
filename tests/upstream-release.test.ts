@@ -6,6 +6,7 @@ import { carriedCommit } from "../scripts/upstream-files.ts";
 import {
   newestStableRelease,
   readUpstreamRelease,
+  releaseTagsToFetch,
   releaseToRecord,
   UPSTREAM_RELEASE,
   upstreamReleaseText,
@@ -60,5 +61,26 @@ describe("the release an upstream commit's tags name", () => {
     expect(() => releaseToRecord("0.8.20", ["v0.8.13", "v0.8.19"])).toThrow(
       "the newest stable release the upstream commit holds is 0.8.19, older than the recorded 0.8.20",
     );
+  });
+});
+
+describe("the upstream release tags the docs site's check fetches", () => {
+  // The fork's What's new reads each upstream release from its tag, which a squashed upstream merge leaves
+  // out of the fork's history, so the check fetches the ones it lacks from upstream
+  // (scripts/fetch-upstream-release-tags.ts). Upstream's tags as its repository lists them, and the fork's
+  // repository's own.
+  const upstream = [
+    "v0.8.13",
+    "v0.8.14",
+    "v0.8.19",
+    "v0.8.20",
+    "v0.8.20-alpha.241",
+    "v0.8.21",
+    "v0.8.21-alpha.247",
+  ];
+  const held = ["v0.8.13", "v0.8.14-alpha.93", "v0.8.20+20261221.2350", "v0.8.20+20261223.0906"];
+
+  it("are the stable ones up to the release the fork carries, but none the checkout holds", () => {
+    expect(releaseTagsToFetch("0.8.20", upstream, held)).toEqual(["v0.8.14", "v0.8.19", "v0.8.20"]);
   });
 });

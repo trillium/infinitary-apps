@@ -71,6 +71,7 @@ Prose corrections need a new alpha; a promotion whose source differs from its al
 They do not share highlights: a stable's are the captain's picks, written into its catalog at release and kept in its record, never in the notes themselves.
 
 A release's membership is the entries whose covered commits are in its source history, so it is exact: skipped releases are included, an unrelated branch's entries are not, and a promoted stable repeats nothing its alpha had.
+An entry's adding commit is read in the checkout's own history, or in the release's own when the checkout's history does not hold the release's source commit, as when a fork takes the release in as one squashed commit, which is not in the release's history.
 The release crewmate pins each published manifest after publication, with `node scripts/release-notes.ts manifest --version <v> --write`, and never rewrites it.
 `validate` recomputes each from its source commit and refuses a change.
 
